@@ -103,7 +103,7 @@ def build(k):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=20, radius=1.3, location=W(0.4, 35.0, 4.0))
     s.moon = bpy.context.object
     s.moon.name = "moon_disc"
-    s.moon.data.materials.append(k.mat("moon_disc", (0, 0, 0), emit=(0.75, 0.82, 1.0), emit_strength=2.2))
+    s.moon.data.materials.append(k.moon_face())
     s.moon.visible_shadow = False
     k.glow_light(W(2.7, -2.4, 1.0), kit.WARM, 6.0, 0.2, "spill_right", shadows=False)
     h = s.house = sets.House(k, at=HOUSE)

@@ -110,7 +110,7 @@ def emit(mat, strength):
 def outdoor(k):
     """The floor, the moon, far-off pairs of every colour, and the warm spill in front of the house. Returns the moon."""
     k.ground(0.0, color=(0.26, 0.17, 0.10))
-    moon = k.moon(0.30)
+    moon = k.moon()
     for i in range(44):                                                            # life at the edges: other people, far off
         a = math.radians(12 + 156 * hsh(i * 3 + 1))
         d = 7.0 + 26.0 * hsh(i * 5 + 2)
@@ -249,7 +249,7 @@ def build(k):
 
     # 1: the knot (3 to 2), as part 7 leaves it
     s.knot = k.line([(KR * math.sin(3 * a + math.pi / 2), 0.0, KR * math.sin(2 * a)) for a in (2 * math.pi * i / 360 for i in range(360))],
-                    "knot", color=kit.PAPER, radius=0.006, glow=2.0, cyclic=True)
+                    "knot", color=kit.PAPER, radius=0.0085, glow=1.0, cyclic=True)
 
     # the ones who work here
     s.LIB, s.DESK = W(-0.64, 0.05, 0.20), W(-1.66, 0.05, 1.00)

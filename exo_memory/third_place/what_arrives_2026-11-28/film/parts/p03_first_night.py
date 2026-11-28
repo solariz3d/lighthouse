@@ -173,8 +173,7 @@ def spiral(r=0.22, turns=2.6, n=140):
 
 def build(k):
     k.ground(0.0, color=(0.26, 0.17, 0.10))
-    k.moonlight = k.moon(0.30)
-    k.fill = k.glow_light((0, 0, 5.0), (0.56, 0.64, 1.0), 200.0, 1.0, "moon_fill", shadows=False)
+    k.moonlight = k.moon()
     brass = k.mat("brass", (0.78, 0.55, 0.24), rough=0.32, metal=1.0)
     steel = k.mat("steel", (0.55, 0.56, 0.60), rough=0.35, metal=1.0)
     paper = k.mat("paper", kit.PAPER, rough=0.8)
@@ -210,7 +209,7 @@ def build(k):
         a = math.radians(20.0 + 140.0 * hsh(i * 7 + 1))
         e = math.radians(7.0 + 55.0 * hsh(i * 11 + 3))
         k.spark((90 * math.cos(a) * math.cos(e), 90 * math.sin(a) * math.cos(e), 90 * math.sin(e)), STAR, r=0.11 + 0.10 * hsh(i), strength=2.0, name=f"sky{i}")
-    moon_m = k.mat("month_moon", (0.5, 0.5, 0.5), emit=(0.80, 0.84, 0.95), emit_strength=1.5)
+    moon_m = k.moon_face()
     k.moons = [ball(f"moon{i}", 1.0, (0, 0, -5), moon_m) for i in range(6)]
     for ob in k.moons:
         ob.visible_shadow = False
@@ -857,7 +856,6 @@ def pose(k, t):
         look = kf(t, [(T_WEIGHT, (HIM1[0], HIM1[1], 1.1)), (T_WEIGHT + 1.2, (2.5, -0.7, 0.75)), (T_WEIGHT + 3.2, (3.2, -0.6, 0.3)), (P1, (GAP_X, FAR[1], 0.05))])
         lens = kf(t, [(T_WEIGHT, 24.0), (T_WEIGHT + 1.2, 28.0), (P1, 32.0)])
     dark = ss(T_OPP + 0.1, T_OPP + 1.2, t) * (1.0 - ss(T_HEDGE - 0.2, T_HEDGE + 0.4, t))
-    k.fill.data.energy = 200.0 * (1.0 - 0.75 * dark)
-    k.fill.location = (look[0], min(look[1], pos[1] + 5.0), 5.0)
+    k.moonlight.data.energy = kit.MOON * (1.0 - 0.6 * dark)
     k.camera((pos[0] + shake * math.sin(t * 67.0), pos[1], pos[2] + shake * math.sin(t * 81.0)), look, lens)
     k.fade(ss(P0 + 0.05, P0 + 0.85, t) * (1.0 - ss(P1 - 1.2, P1 - 0.05, t)))

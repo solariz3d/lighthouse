@@ -210,7 +210,7 @@ def doorway(k, name, where):
 def build(k):
     s = k.s = types.SimpleNamespace()
     k.ground(0.0, color=(0.26, 0.17, 0.10))
-    s.moon = k.moon(0.30)
+    s.moon = k.moon()
     brass = k.mat("brass", (0.78, 0.55, 0.24), rough=0.32, metal=1.0)
     steel = k.mat("steel", (0.55, 0.56, 0.60), rough=0.35, metal=1.0)
     paper = k.mat("paper", kit.PAPER, rough=0.8)
@@ -889,6 +889,6 @@ def pose(k, t):
         lens = kf(t, [(T_GROWN, 42.0), (T_GROWN + 0.8, 50.0), (T_LEARN + 0.4, 50.0), (T_LEARN + 1.6, 42.0), (T_REP, 42.0), (T_REP + 1.0, 40.0)])
         bump = 0.010 * sum(hit(t, a, 9.0) for a in RINGS)
     k.camera((pos[0] + bump * math.sin(t * 63.0), pos[1], pos[2] + bump * math.sin(t * 79.0)), look, lens)
-    s.moon.data.energy = lerp(0.30, 0.05, silhouette) if T_DOES + 0.6 < t else 0.30
+    s.moon.data.energy = lerp(kit.MOON, 0.05, silhouette) if T_DOES + 0.6 < t else kit.MOON
     k.sky(1.0)
     k.fade(ss(P0 + 0.2, P0 + 1.2, t) * (1.0 - ss(P1 - 1.2, P1 - 0.05, t)))

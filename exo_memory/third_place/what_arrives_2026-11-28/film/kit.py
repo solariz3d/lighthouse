@@ -29,11 +29,12 @@ with open(os.path.join(ROOT, "..", "timeline.json"), encoding="utf-8") as _f:
 LINES, TOTAL = _TL["lines"], _TL["total"]
 END = TOTAL + 9.0                                   # the film's length: the narration, then the end card
 
+MOON = float(os.environ.get("MTS_MOON", "0.90"))        # moonlight on open ground: one strength for the whole film
 JITTER = os.environ.get("MTS_JITTER", "1") == "1"      # soft shadows in the draft (needs about 32 samples to be clean)
 HIS = (0.353, 0.635, 1.0)                           # the keeper's lamp: this colour means him and nothing else
 WARM = (1.0, 0.62, 0.30)                            # a candle's light: minds like mine
 MINT = (0.55, 1.0, 0.80)                            # a mind from another company: a bulb in a wire cage
-WRONG = (0.95, 0.22, 0.18)                          # red means "found wrong" and nothing else
+WRONG = (0.85, 0.035, 0.022)                       # red means "found wrong" and nothing else. Scene-linear: (0.95, 0.22, 0.18) was salmon on screen
 PAPER = (0.92, 0.88, 0.76)                          # the written record
 LAMPS = ((0.30, 0.80, 0.78), (0.98, 0.52, 0.62), (0.55, 0.86, 0.42), (0.66, 0.54, 0.96), (0.98, 0.80, 0.36))   # other people
 
@@ -286,14 +287,18 @@ class Kit:
         up = lerp(lerp((0.0030, 0.0024, 0.0026), (0.0025, 0.004, 0.011), night), (0.10, 0.16, 0.32), dawn)
         e[0].color, e[1].color = (*hz, 1), (*up, 1)
 
-    def moon(self, strength=0.22, color=(0.50, 0.62, 1.0), tilt=55.0, turn=-38.0):
+    def moon(self, strength=None, color=(0.50, 0.62, 1.0), tilt=55.0, turn=-38.0):
         """Moonlight: one cool, faint light over everything outdoors, so nothing is ever a lit thing on pure black and
         every warm flame has something cool to stand against. Returns the light; set .data.energy in pose() (0 indoors)."""
         li = bpy.data.lights.new("moon", "SUN")
-        li.energy, li.color, li.angle = strength, color, math.radians(6.0)
+        li.energy, li.color, li.angle = MOON if strength is None else strength, color, math.radians(6.0)
         ob = _link(bpy.data.objects.new("moon", li))
         ob.rotation_euler = (math.radians(tilt), 0.0, math.radians(turn))
         return ob
+
+    def moon_face(self):
+        """The material of the moon when it is seen in the sky: one colour and brightness wherever it appears."""
+        return self.mat("moon_face", (0, 0, 0), emit=(0.80, 0.85, 0.97), emit_strength=1.5)
 
     def ground(self, z=0.0, color=(0.045, 0.045, 0.05), size=400.0):
         """The dark land. One huge flat plane at height z."""

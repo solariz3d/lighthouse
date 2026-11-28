@@ -233,7 +233,7 @@ def make_room(k, name):
 def build(k):
     s = k.s = types.SimpleNamespace()
     k.ground(0.0, color=(0.26, 0.17, 0.10))
-    s.moon = k.moon(0.30)
+    s.moon = k.moon()
     brass = k.mat("brass", (0.78, 0.55, 0.24), rough=0.32, metal=1.0)
     paper = k.mat("paper", kit.PAPER, rough=0.8)
     ink = k.mat("ink", (0.10, 0.07, 0.05), rough=0.9)
@@ -841,6 +841,6 @@ def pose(k, t):
         look = kf(t, [(T_MASTER - 0.15, (MASTER[0] + 0.30, MASTER[1] + 0.1, 0.12)), (T_MASTER + 0.9, (MASTER[0] + 0.10, MASTER[1], 0.06)), (P1, (MASTER[0] + 0.12, MASTER[1], 0.08))])
         lens = 40.0
     k.camera(pos, look, lens)
-    s.moon.data.energy = 0.0 if in_b else 0.30
+    s.moon.data.energy = 0.0 if in_b else kit.MOON
     k.sky(0.0 if in_b else 1.0)
     k.fade(ss(P0 + 0.2, P0 + 1.2, t) * (1.0 - ss(P1 - 1.2, P1 - 0.05, t)))

@@ -185,7 +185,7 @@ def rim(a, r=CR + 0.25):
 def build(k):
     s = k.s = SimpleNamespace()
     k.ground(0.0, color=(0.26, 0.17, 0.10))
-    s.moon = k.moon(0.42)
+    s.moon = k.moon()
     brass = k.mat("brass", (0.78, 0.55, 0.24), rough=0.32, metal=1.0)
     steel = k.mat("steel", (0.55, 0.56, 0.60), rough=0.35, metal=1.0)
     wood = k.wood()
@@ -498,7 +498,8 @@ def pose(k, t):
             amt = 0.12 + 0.68 * ss(w, w + 0.15, t) * (1.0 + 0.9 * hit(t, w + 0.15, 4.0))
         else:
             amt = 0.78
-        col = kit.HIS if room == "hall" else kit.WARM
+        # blue only while the first picture names the two colours; he is outside after that, so the hall goes back to warm
+        col = lerp(kit.HIS, kit.WARM, ss(T_INVITED - 0.6, T_INVITED + 0.3, t)) if room == "hall" else kit.WARM
         if raking and room in RAKE:
             wr = T_HARDEST + 0.3 + 0.5 * RAKE.index(room)
             u = ss(wr - 0.15, wr + 0.1, t) * (1.0 - ss(wr + 0.4, wr + 0.7, t))

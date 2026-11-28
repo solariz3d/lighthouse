@@ -80,7 +80,7 @@ def drift_x(y):
 
 def build(k):
     k.ground(0.0, color=(0.26, 0.17, 0.10))                        # a warm floor, so every light makes a pool on it
-    k.moonlight = k.moon(0.30)
+    k.moonlight = k.moon()
     brass = k.mat("brass", (0.78, 0.55, 0.24), rough=0.32, metal=1.0)
     paper = k.mat("mark", kit.PAPER, rough=0.8, emit=kit.PAPER, emit_strength=0.9)
 

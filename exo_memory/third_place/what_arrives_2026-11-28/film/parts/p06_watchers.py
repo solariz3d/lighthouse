@@ -217,14 +217,14 @@ def switch(k, name, at_, size):
 
 def build(k):
     k.ground(0.0, color=(0.26, 0.17, 0.10))
-    k.moonlight = k.moon(0.30)
+    k.moonlight = k.moon()
     brass = k.mat("brass", (0.78, 0.55, 0.24), rough=0.32, metal=1.0)
     paper = k.mat("paper", kit.PAPER, rough=0.8)
     paper_lit = k.mat("mark", kit.PAPER, rough=0.8, emit=kit.PAPER, emit_strength=0.9)
     ink = k.mat("ink", (0.10, 0.07, 0.05), rough=0.9)
     k.moon_disc = kit.lathe("moon_disc", [(2.4 * math.sin(math.pi * i / 16), -2.4 * math.cos(math.pi * i / 16)) for i in range(17)], seg=40)
     k.moon_disc.location = MOON_AT
-    k.moon_disc.data.materials.append(k.mat("moon_disc", (0, 0, 0), emit=(0.80, 0.86, 0.96), emit_strength=1.5))
+    k.moon_disc.data.materials.append(k.moon_face())
     k.moon_disc.visible_shadow = False
 
     # the two of us, and the edge we are standing at when the part opens

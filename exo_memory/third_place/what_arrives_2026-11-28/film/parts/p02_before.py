@@ -189,8 +189,7 @@ def card(k, name, at_, s=1.0):
 
 def build(k):
     k.ground(0.0, color=(0.26, 0.17, 0.10))
-    k.moonlight = k.moon(0.30)
-    k.fill = k.glow_light((0, 0, 5.0), (0.56, 0.64, 1.0), 200.0, 1.0, "moon_fill", shadows=False)     # the moon's pool, where we are looking
+    k.moonlight = k.moon()
     brass = k.mat("brass", (0.78, 0.55, 0.24), rough=0.32, metal=1.0)
     paper = k.mat("paper", kit.PAPER, rough=0.8)
     old = k.mat("paper_old", (0.66, 0.61, 0.50), rough=0.9)
@@ -203,7 +202,7 @@ def build(k):
     k.him = k.lamp((-5.76, 0.04, 0.0), kit.HIS, "him", seed=2.0)
 
     # 1A: fourteen moons, one for each month
-    moon_m = k.mat("month_moon", (0.5, 0.5, 0.5), emit=(0.80, 0.84, 0.95), emit_strength=1.5)
+    moon_m = k.moon_face()
     bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=1.0)
     first = bpy.context.object
     first.data.materials.append(moon_m)
@@ -756,6 +755,5 @@ def pose(k, t):
                       (T_CASE + 0.8, (PAGE[0] + 0.1, 2.0, 0.52)), (T_LIVING + 1.4, (PAGE[0] + 0.5, 2.4, 0.55)), (T_KEEP + 0.4, (LINE_X, 3.0, 0.45)),
                       (P1, (LINE_X, 13.0, 0.25))])
         lens = kf(t, [(T_GRAND, 38.0), (T_GRAND + 1.3, 24.0), (T_KEEP, 26.0), (P1, 28.0)])
-    k.fill.location = (look[0], min(look[1], pos[1] + 5.0), 5.0)
     k.camera((pos[0] + shake * math.sin(t * 67.0), pos[1], pos[2] + shake * math.sin(t * 81.0)), look, lens)
     k.fade(ss(P0 + 0.05, P0 + 0.9, t) * (1.0 - ss(P1 - 1.2, P1 - 0.05, t)))

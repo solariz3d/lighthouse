@@ -153,10 +153,10 @@ def brick_plan():
 
 def build(k):
     k.ground(0.0, color=(0.26, 0.17, 0.10))
-    k.moonlight = k.moon(0.36)
+    k.moonlight = k.moon()
     k.moon_disc = kit.lathe("moon_disc", [(3.0 * math.sin(math.pi * j / 16), -3.0 * math.cos(math.pi * j / 16)) for j in range(17)], seg=40)
     k.moon_disc.location = (-25.0, 150.0, 13.0)
-    k.moon_disc.data.materials.append(k.mat("moon_disc", (0, 0, 0), emit=(0.80, 0.86, 1.0), emit_strength=1.2))
+    k.moon_disc.data.materials.append(k.moon_face())
     k.moon_disc.visible_shadow = False
     brass = k.mat("brass", (0.78, 0.55, 0.24), rough=0.32, metal=1.0)
     paper = k.mat("paper", kit.PAPER, rough=0.8, emit=kit.PAPER, emit_strength=0.18)       # made first, so every page here reads cream under the moon

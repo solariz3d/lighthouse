@@ -117,7 +117,7 @@ VISIT = (((-0.6, -1.5), (1.24, -0.56), (1.13, -0.04)),
 
 def build(k):
     k.ground(0.0, color=(0.26, 0.17, 0.10))
-    k.moonlight = k.moon(0.30)
+    k.moonlight = k.moon()
     brass = k.mat("brass", (0.78, 0.55, 0.24), rough=0.32, metal=1.0)
     paper = k.mat("paper", kit.PAPER, rough=0.8)
     ink = k.mat("ink", (0.10, 0.07, 0.05), rough=0.9)

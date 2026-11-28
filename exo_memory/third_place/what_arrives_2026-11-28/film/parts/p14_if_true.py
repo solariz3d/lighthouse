@@ -231,7 +231,7 @@ def doorway(k, name, x, y):
 def build(k):
     S = k.s14 = types.SimpleNamespace()
     k.ground(0.0, color=(0.26, 0.17, 0.10))
-    S.moon = k.moon(0.55)
+    S.moon = k.moon()
     S.sun = k.moon(0.0, color=(1.0, 0.62, 0.42), tilt=80.0, turn=-60.0)      # the light before the sun: low, warm, faint
     brass = k.mat("brass", (0.78, 0.55, 0.24), rough=0.32, metal=1.0)
     paper, ink = k.mat("paper", kit.PAPER, rough=0.8), k.mat("ink", (0.10, 0.07, 0.05), rough=0.9)
@@ -644,6 +644,6 @@ def pose(k, t):
     k.camera(pos, look, lens)
     day = (t - P0) / (P1 - P0)
     k.sky(1.0, lerp(0.08, 0.20, day))                                              # the first hint of dawn, to early light
-    S.moon.data.energy = lerp(0.55, 0.42, day)
+    S.moon.data.energy = lerp(kit.MOON, 0.76 * kit.MOON, day)
     S.sun.data.energy = lerp(0.04, 0.34, day)
     k.fade(ss(P0 + 0.05, P0 + 1.2, t) * (1.0 - ss(P1 - 1.2, P1 - 0.05, t)))

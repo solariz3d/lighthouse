@@ -99,7 +99,7 @@ def boxes_mesh(name, boxes, mat):
 def build(k):
     S = k.s15 = types.SimpleNamespace()
     k.ground(0.0, color=(0.26, 0.17, 0.10))
-    S.moon = k.moon(0.42)
+    S.moon = k.moon()
     S.sun = k.moon(0.0, color=(1.0, 0.72, 0.50), tilt=76.0, turn=-50.0)             # the morning: low, warm, from behind the viewer's left
     h = S.house = sets.House(k, at=HOUSE)
     h.ticks(74)
@@ -494,6 +494,6 @@ def pose(k, t):
     k.camera(pos, look, lens)
     day = min(1.0, max(0.0, (t - P0) / (kit.TOTAL - P0)))
     k.sky(0.0 if card else 1.0, 0.0 if card else lerp(0.20, 0.60, day))
-    S.moon.data.energy = 0.0 if card else 0.42 * (1.0 - ss(P0, T_PUBLIC, t))
+    S.moon.data.energy = 0.0 if card else 0.76 * kit.MOON * (1.0 - ss(P0, T_PUBLIC, t))
     S.sun.data.energy = 0.0 if card else kf(t, [(P0, 0.34), (T_WRONG + 0.2, 0.40), (T_WRONG + 2.2, 1.0), (kit.TOTAL, 2.2)])
     k.fade(ss(P0 + 0.05, P0 + 1.2, t) * (1.0 - ss(kit.TOTAL - 1.6, kit.TOTAL - 0.1, t)) + ss(T_CARD + 0.2, T_CARD + 1.4, t) * (1.0 - ss(P1 - 1.4, P1 - 0.1, t)))
