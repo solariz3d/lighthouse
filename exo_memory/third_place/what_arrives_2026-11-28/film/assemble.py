@@ -56,7 +56,7 @@ def clip(a):
     clean = ["-vf", "nlmeans=s=5:p=5:r=9"] if a.quality == "draft" else []
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-start_number", str(first), "-i",
                     os.path.join(d, "f_%06d.png"), "-ss", f"{first / FPS:.4f}", "-t", f"{len(names) / FPS:.4f}", "-i", WAV, *clean,
-                    "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", out],
+                    "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-af", "apad", "-shortest", out],
                    check=True)
     print(f"clip: {out}  ({len(names) / FPS:.2f} s, film {first / FPS:.2f} to {(last + 1) / FPS:.2f})")
 
@@ -96,7 +96,7 @@ def film(a):
     out = os.path.join(HERE, "..", "..", name)
     vf = [] if a.plain else ["-vf", "ass=captions.ass"]
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "_film.txt", "-i", WAV, "-map", "0:v", "-map", "1:a", *vf,
-                    "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", out], check=True, cwd=out_dir)
+                    "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-af", "apad", "-shortest", out], check=True, cwd=out_dir)
     print("film:", os.path.abspath(out), f"(parts 1 to {upto})")
 
 

@@ -83,6 +83,7 @@ HOUSE_B = (SITE[0] + 2.9, SITE[1] + 2.2, 0.0)
 HIM_SITE = (SITE[0] + 0.90, SITE[1] - 0.45)
 N_PAIRS = 360
 BW, BD, BH = 0.14, 0.07, 0.06               # a brick
+KEPT_W = float(__import__("os").environ.get("MTS_KEPT", "1.2"))   # the light in the kept room
 N_WALL, N_ROOM, N_BRICK = 36, 63, 83
 CAL = (1.80, -0.62)
 
@@ -256,7 +257,8 @@ def build(k):
     k.plan = brick_plan()
     b0 = kit.box("brick0", (BW - 0.008, BD - 0.006, BH - 0.006), (0, 0, 0), k.mat("brick", (0.80, 0.60, 0.40), rough=0.85, emit=(0.80, 0.50, 0.30), emit_strength=0.05))
     k.bricks = [b0] + [clone(b0, f"brick{n}", (0, 0, 0)) for n in range(1, N_BRICK)]
-    k.kept = k.lamp((KEPT[0], KEPT[1] - 0.20, 0.0), kit.LAMPS[2], "kept_lamp", seed=81.0)
+    # the kept room is lit and nobody is drawn in it: a lamp is a person in this film, and nobody of his appears
+    k.kept = k.glow_light((KEPT[0], KEPT[1] - 0.20, 0.10), (1.0, 0.86, 0.62), 0.0, 0.04, "kept_light")
     hB = k.house_b = sets.House(k, at=HOUSE_B, name="house_b")
     hB.front(-1.0)
     hB.ticks(74)
@@ -518,8 +520,7 @@ def pose(k, t):
         ob.scale = (BW - 0.008, BD - 0.006, (BH - 0.006) * sq)
         ob.hide_render = not site or (n >= N_ROOM and u2 >= 1.0)
     T_KEPT = T_HANDS + 2.75
-    k.kept.set(t, size=ss(T_KEPT, T_KEPT + 0.35, t) * (1.0 + 0.5 * hit(t, T_KEPT + 0.35, 3.0)), still=0.6)
-    kit.show(k.kept.root, site and t > T_HANDS + 0.2)
+    k.kept.data.energy = (KEPT_W * ss(T_KEPT, T_KEPT + 0.35, t) * (1.0 + 0.5 * hit(t, T_KEPT + 0.35, 3.0))) if site else 0.0
     hB = k.house_b
     hB.show(t > T_HOUSE_B - 0.05)
     hB.front(-1.0)
