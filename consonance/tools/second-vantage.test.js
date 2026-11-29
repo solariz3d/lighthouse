@@ -602,6 +602,56 @@ test('D632 the world check runs in the resolved repo, at that repo\'s claim-time
   assert.strictEqual(f.world.claimHead, other.shas[0]);
 });
 
+// D679: the row above names a commit made at test time, so its short sha changes with the clock's second, and about 1 run
+// in 26 the 7 characters were all digits (or, rarer, all letters). resolveRepo then dropped it as not a sha, and the claim
+// stayed in this repo: the red that "lost under load" (E's probe, 13 of 300 alone, every one all digits or all letters).
+// These rows forge a commit whose short sha is all digits or all letters, deterministically, so the case is always run.
+function d632Forged(name, want) {
+  const r = d632Repo(name, 1);
+  const tree = r.git('rev-parse', 'HEAD^{tree}').stdout.trim();
+  const who = 't <t@t> 1700000000 +0000';
+  for (let n = 0; n < 200000; n++) {
+    const body = `tree ${tree}\nauthor ${who}\ncommitter ${who}\n\nforged ${n}\n`;
+    const sha = require('node:crypto').createHash('sha1').update(`commit ${Buffer.byteLength(body)}\0${body}`).digest('hex');
+    if (!want.test(sha.slice(0, 7))) continue;
+    const env = { ...process.env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_AUTHOR_DATE: '1700000000 +0000',
+      GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t', GIT_COMMITTER_DATE: '1700000000 +0000' };
+    const made = D632_CP.spawnSync('git', ['-c', 'commit.gpgsign=false', 'commit-tree', tree, '-m', `forged ${n}`],
+      { cwd: r.dir, encoding: 'utf8', windowsHide: true, env }).stdout.trim();
+    assert.strictEqual(made, sha, 'git made the commit the forge computed');
+    assert.strictEqual(r.git('cat-file', '-e', `${sha}^{commit}`).status, 0, 'the forged commit is in the repo');
+    return { dir: r.dir, sha };
+  }
+  throw new Error(`no forged sha matched ${want}`);
+}
+
+test('D679 a commit whose short sha is ALL DIGITS, held only by another repo, sends the reader there', () => {
+  const other = d632Forged('digits', /^[0-9]{7}$/);
+  let root = null;
+  const f = sv.processRow({ ...ROW, sentences: [`Committed as \`${other.sha.slice(0, 7)}\` (1 file, +1).`] },
+    'artifact', sv.REPO, (b, r) => { root = r; return agree; }, [other.dir]);
+  assert.strictEqual(D632_PATH.resolve(root), D632_PATH.resolve(other.dir), 'an all-digit short sha is still a commit');
+  assert.strictEqual(f.repo.by, 'commit');
+});
+
+test('D679 a commit whose short sha is ALL LETTERS, held only by another repo, sends the reader there', () => {
+  const other = d632Forged('letters', /^[a-f]{7}$/);
+  let root = null;
+  const f = sv.processRow({ ...ROW, sentences: [`Committed as \`${other.sha.slice(0, 7)}\` (1 file, +1).`] },
+    'artifact', sv.REPO, (b, r) => { root = r; return agree; }, [other.dir]);
+  assert.strictEqual(D632_PATH.resolve(root), D632_PATH.resolve(other.dir), 'an all-letter short sha is still a commit');
+  assert.strictEqual(f.repo.by, 'commit');
+});
+
+test('D679 a seven-digit figure that is no commit anywhere leaves the claim in this repo', () => {
+  const other = d632Repo('figure', 1);
+  let root = null;
+  const f = sv.processRow({ ...ROW, sentences: ['events.log holds 2213000 lines'] },
+    'artifact', sv.REPO, (b, r) => { root = r; return agree; }, [other.dir]);
+  assert.strictEqual(root, sv.REPO);
+  assert.strictEqual(f.repo.by, 'default');
+});
+
 test('D632 the brief states the claim\'s time and head, and says live state is not to be judged', () => {
   const b = sv.brief({ ...svRow(['x']), turn_ts: '2026-10-17T15:42:46.274Z', head: 'f4485ee1' }, 'artifact', '/repo', seq('ID-9'));
   const task = b.slice(b.indexOf('</claim_ID-9>'));

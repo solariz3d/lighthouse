@@ -1,0 +1,10 @@
+M1 the old filter back (a letter AND a digit): CAUGHT
+  line: const shas = [...new Set((text.match(/\b[0-9a-f]{7,40}\b/gi) || []).filter(s => /[a-f]/i.test(s) && /[0-9]/.test(s)).map(s => s.toLowerCase()))];
+  red 2: D679 a commit whose short sha is ALL DIGITS, held only by another repo, sends the reader there | D679 a commit whose short sha is ALL LETTERS, held only by another repo, sends the reader there
+M2 a letter required: CAUGHT
+  line: const shas = [...new Set((text.match(/\b[0-9a-f]{7,40}\b/gi) || []).filter(s => /[a-f]/i.test(s)).map(s => s.toLowerCase()))];
+  red 1: D679 a commit whose short sha is ALL DIGITS, held only by another repo, sends the reader there
+M3 a digit required: CAUGHT
+  line: const shas = [...new Set((text.match(/\b[0-9a-f]{7,40}\b/gi) || []).filter(s => /[0-9]/.test(s)).map(s => s.toLowerCase()))];
+  red 1: D679 a commit whose short sha is ALL LETTERS, held only by another repo, sends the reader there
+restored: true

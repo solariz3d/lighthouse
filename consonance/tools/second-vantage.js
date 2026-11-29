@@ -178,8 +178,10 @@ function resolveRepo(row, tier, repoRoot, repos) {
     if (hit) { root = hit; by = 'path'; break; }
   }
   if (!root) {
-    const shas = [...new Set((text.match(/\b[0-9a-f]{7,40}\b/gi) || [])
-      .filter(s => /[a-f]/i.test(s) && /\d/.test(s)).map(s => s.toLowerCase()))];
+    // Every hex run of 7 to 40 is asked of git, figures and words included: hasCommit is the test of a sha, and a figure
+    // counts only if it IS a commit in a candidate. (D679: a filter here once kept only runs with a letter AND a digit,
+    // which dropped the ~4% of real short shas that are all digits or all letters and left those claims in this repo.)
+    const shas = [...new Set((text.match(/\b[0-9a-f]{7,40}\b/gi) || []).map(s => s.toLowerCase()))];
     if (shas.length) {
       const score = cands.map(c => shas.filter(s => hasCommit(c, s)).length);
       const best = Math.max(0, ...score);
