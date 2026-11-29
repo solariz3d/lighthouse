@@ -47,11 +47,16 @@ const commands = (home) => { const h = JSON.parse(fs.readFileSync(path.join(home
 const registered = (home, leaf) => commands(home).some((c) => new RegExp(`[\\\\/]${leaf.replace(/\./g, '\\.')}"?$`, 'i').test(c));
 const installed = (home, leaf) => fs.existsSync(path.join(home, '.claude', 'shell', leaf));
 const HELD = ['dispatch-gate.js', 'carrier-drift-watch.js'];
-const RULING = /plan_room_stretch_2026-11-13\.md:167/;
+const RULING = /plan_room_stretch_2026-11-13\.md:252/;   // AMENDED (D681): K3 re-ruled at its expiry, off D for good (:252); it was :167 until 2026-11-27
+// AMENDED (D681, the rule changed by name): the real K3 rows lost their HoldUntil at the re-ruling (:252, no date), so the rows below that test the
+// DATED-hold mechanism (HELD until a date, HOLD EXPIRED after it, the summary's dated count) put the old date back on their THROWAWAY copy. The
+// mechanism keeps its rows; the real data has its own row ("K3 (RED FIRST) the real data on D", below).
+const K3_ROW = "Hold = 'exo_memory/loop/plan_room_stretch_2026-11-13.md:252 - K3, off D for good'; HoldOn = @('D') }";
+const DATED = (body) => { if (body.split(K3_ROW).length !== 3) throw new Error('fixture anchor: the two K3 rows not found'); return body.split(K3_ROW).join(K3_ROW.replace(" }", "; HoldUntil = '2026-11-27' }")); };
 const skip = process.platform !== 'win32' && 'install.ps1 is Windows PowerShell';
 
 test('I7 (RED FIRST) a BARE run on D neither copies nor registers the two held hooks, and says HELD with the ruling and the date', { skip }, () => {
-  const repo = mkRepo(), home = mkHome();
+  const repo = mkRepo(DATED), home = mkHome();   // AMENDED (D681): the dated copy, see DATED
   const r = run(repo, home, [], 'D', '2026-11-13T12:00:00');
   for (const leaf of HELD) {
     assert.ok(!installed(home, leaf), `${leaf} was copied on machine D\n${r.out.slice(-1500)}`);
@@ -71,7 +76,7 @@ test('I7 the same bare run on L copies and registers them: the hold names D only
 });
 
 test('I7 -Check on D prints HELD in place of ABSENT and of DECLARED NOT REGISTERED', { skip }, () => {
-  const repo = mkRepo(), home = mkHome();
+  const repo = mkRepo(DATED), home = mkHome();   // AMENDED (D681): the dated copy, see DATED
   const r = run(repo, home, ['-Check'], 'D', '2026-11-13T12:00:00');
   for (const leaf of HELD) {
     const e = leaf.replace(/\./g, '\\.');
@@ -84,12 +89,29 @@ test('I7 -Check on D prints HELD in place of ABSENT and of DECLARED NOT REGISTER
 });
 
 test('I7 an EXPIRED hold: -Check prints HOLD EXPIRED (the line, not the exit code), and a bare run still writes nothing for it', { skip }, () => {
-  const repo = mkRepo(), home = mkHome();
+  const repo = mkRepo(DATED), home = mkHome();   // AMENDED (D681): the dated copy, see DATED
   const c = run(repo, home, ['-Check'], 'D', '2026-11-28T09:00:00');
   for (const leaf of HELD) assert.match(c.out, new RegExp(`HOLD EXPIRED\\s+${leaf.replace(/\./g, '\\.')}`), leaf);
   const r = run(repo, home, [], 'D', '2026-11-28T09:00:00');
   for (const leaf of HELD) { assert.ok(!installed(home, leaf), `${leaf} copied after expiry`); assert.ok(!registered(home, leaf), `${leaf} registered after expiry`); }
   assert.match(r.out, /HOLD EXPIRED\s+dispatch-gate\.js/);
+});
+
+// D681 (pane P, landing pane, 2026-11-29): K3 RE-RULED at its expiry: "off D for good, no date" (loop/plan_room_stretch_2026-11-13.md:252,
+// the librarian, d8a9c71c). The installer's own data now carries no HoldUntil and points at :252. This row reads the REAL data, unmutated.
+test('K3 (RED FIRST) the real data on D: both hooks HELD on the :252 ruling with no date, and never HOLD EXPIRED, years on', { skip }, () => {
+  const repo = mkRepo(), home = mkHome();
+  for (const now of ['2026-11-29T12:00:00', '2031-01-01T12:00:00']) {
+    const c = run(repo, home, ['-Check'], 'D', now);
+    for (const leaf of HELD) {
+      const e = leaf.replace(/\./g, '\\.');
+      assert.match(c.out, new RegExp(`HELD\\s+${e}: exo_memory/loop/plan_room_stretch_2026-11-13\\.md:252 `), `${leaf} on ${now}\n${c.out.slice(-1200)}`);
+      assert.doesNotMatch(c.out, new RegExp(`HELD\\s+${e}: [^\\n]*until`), `${leaf} carries no date`);
+      assert.doesNotMatch(c.out, new RegExp(`HOLD EXPIRED\\s+${e}`), `${leaf} never expires (${now})`);
+    }
+  }
+  const r = run(repo, home, [], 'D', '2031-01-01T12:00:00');
+  for (const leaf of HELD) { assert.ok(!installed(home, leaf), `${leaf} copied`); assert.ok(!registered(home, leaf), `${leaf} registered`); }
 });
 
 test('I7 every Lib row says which hooks need it (By), and each named hook is a $files row', () => {
@@ -110,7 +132,8 @@ test('I7 every Lib row says which hooks need it (By), and each named hook is a $
 // conflict this script refuses to decide" / "Resolve by hand, then drop Hold from the manifest entry") for K3's two dated holds on D, which
 // reads as an instruction to drop them. Two counters, two lines.
 const swapOnce = (body, a, b) => { if (body.split(a).length !== 2) throw new Error('fixture anchor not once: ' + a.slice(0, 60)); return body.replace(a, b); };
-const ONE_DATED = (body) => swapOnce(body, "To = 'carrier-drift-watch.js';\n     Hold = 'exo_memory/loop/plan_room_stretch_2026-11-13.md:167 - K3, off D'; HoldOn = @('D'); HoldUntil = '2026-11-27' }",
+// AMENDED (D681): from the DATED copy (the real rows carry no date since the re-ruling at :252)
+const ONE_DATED = (body) => swapOnce(DATED(body), "To = 'carrier-drift-watch.js';\n     Hold = 'exo_memory/loop/plan_room_stretch_2026-11-13.md:252 - K3, off D for good'; HoldOn = @('D'); HoldUntil = '2026-11-27' }",
   "To = 'carrier-drift-watch.js' }");
 const PLUS_CONFLICT = (body) => swapOnce(ONE_DATED(body), "To = 'hooks\\session-end.js' }", "To = 'hooks\\session-end.js'; Hold = $true }");
 

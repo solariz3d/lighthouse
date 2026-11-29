@@ -189,17 +189,18 @@ $files = @(
   # Added 2026-08-24 with its registration below, same commit, same reason as the two entries
   # above. This one is a PreToolUse gate, so it also needed Matcher support in $register -- an
   # unmatched PreToolUse hook fires on every tool call in the session.
-  # HELD ON D (Lap I, I7): K3 renewed the 09-21 hold ("NOT installed, on purpose", loop/install_D_2026-09-21.md:14) until 2026-11-27. A bare run
-  # on D neither copies nor registers it and says HELD; after the date -Check says HOLD EXPIRED and the run still writes nothing for it.
+  # HELD ON D (Lap I, I7): K3 renewed the 09-21 hold ("NOT installed, on purpose", loop/install_D_2026-09-21.md:14) until 2026-11-27, and at that
+  # expiry re-ruled it OFF D FOR GOOD, no date (loop/plan_room_stretch_2026-11-13.md:252, D681, 2026-11-29). A bare run on D neither copies nor
+  # registers it and says HELD; with no HoldUntil it never becomes HOLD EXPIRED. Reversible: his to veto.
   @{ From = 'consonance\hooks\dispatch-gate.js';          To = 'dispatch-gate.js';
-     Hold = 'exo_memory/loop/plan_room_stretch_2026-11-13.md:167 - K3, off D'; HoldOn = @('D'); HoldUntil = '2026-11-27' }
+     Hold = 'exo_memory/loop/plan_room_stretch_2026-11-13.md:252 - K3, off D for good'; HoldOn = @('D') }
   # Added 2026-08-24 with its registration below, same commit, same reason as the entries above.
   # It is a Stop hook rather than a PreCompact one ON PURPOSE: precompact.js resolves its script
   # under %USERPROFILE%\Desktop\lighthouse, which does not exist on the laptop, so the PreCompact
   # chain the record describes as "residue fired from checkpoint" has never run on this machine.
   # Copying that wiring would have shipped a trigger that is a no-op here. See the hook's header.
   @{ From = 'consonance\hooks\carrier-drift-watch.js';    To = 'carrier-drift-watch.js';
-     Hold = 'exo_memory/loop/plan_room_stretch_2026-11-13.md:167 - K3, off D'; HoldOn = @('D'); HoldUntil = '2026-11-27' }
+     Hold = 'exo_memory/loop/plan_room_stretch_2026-11-13.md:252 - K3, off D for good'; HoldOn = @('D') }
   # Added 2026-10-01 (D203, the keeper's approval 09:34) with its registration below, same commit, same reason as the entries above. THE SECOND READER,
   # in SHADOW: a PreToolUse hook on the two hand-back verbs that returns ALLOW at once and hands the message to a detached worker (Lib: it receives the job
   # on a pipe, not from the host). Plan: exo_memory/loop/plan_second_reader_d203_2026-10-01.md. Install it with -Only second-reader.js,second-reader-worker.js.
