@@ -96,3 +96,105 @@ Mutants, each a stale or useless key, in `app/test/edge-preview_mutation.test.js
   - Then I report it, with which input changed.
 - **U3:** "the key costs more than it saves".
 - **Falsifier:** a bank edit in mid-lap on t02 or ELYSIUM that does not keep the lane.
+
+## 2. Results
+
+### 2.1 What was built (t180, `d680-lanecheck-o` from 2269b4d)
+
+- `app/preview/edgejob.js`:
+  - `createLaneCache()`, `laneOf(cache, path, segments, mesh, pitLane)` and the key `laneInputs`;
+  - `runJob({ doc }, { laneCache })` returns `lane: { red, kept }`.
+  - `laneForExport` still runs with its self-check ON. There is no `selfCheck` flag anywhere: on a hit nothing runs.
+- `app/preview/edgeworker.js` holds one cache.
+  - The runner terminates the worker only on cancel or dispose, and the layer asks for one job at a time and never cancels it. So the cache
+    lives across edits.
+  - A fresh worker starts empty: one check, never a stale lane.
+- `app/preview/edgelayer.js` `state().laneRed`. `app/preview/preview.js` HUD: ` · pit lane: N problems the export would refuse` when N > 0.
+  - The apron is drawn all the same.
+- `MAP.md` (the edge's line) and `CHANGELOG.md`.
+
+### 2.2 The rows, red first
+
+checked: `node --test --test-name-pattern "lane check" app/test/edge-preview.test.js`, before any code → 6 of 6 red:
+- 5 fail with `J.createLaneCache is not a function`;
+- the HUD row fails with `laneRed` `undefined`.
+
+After the code → 6 of 6 green.
+
+The rows as they stand: 7, all on the real job or `laneOf`, none faked.
+- **Kept:** banked at s 2000.
+- **Run again:**
+  - banked at s 500;
+  - the lane moved onto the road (`offsetM` 12 → 0), which gives real reds;
+  - the far pass of the crossing rolled onto the lane (by place), with reds 2 → 18;
+  - a piece renamed to the lane's word (added after the mutants, §2.3).
+- **Soundness:** eight edits, each result equal to a fresh `laneForExport` in its reds (reason and detail) and its lane mesh's positions.
+  Kept exactly at `[false, true, false, false, false, true, false, true]`.
+- **The HUD:** with the lane's real reds, and with none.
+
+checked: `heavy-run … node --test app/test/edge-preview.test.js app/test/preview.test.js app/test/preview-lod.test.js app/test/export-selfcheck.test.js`
+→ tests 117, pass 117, fail 0 (`scratchpad/d680/lane-touched-2.tap`).
+- The guard `export-selfcheck.test.js`: 2 of 2, unchanged.
+
+### 2.3 Mutants, and the stale lane the first rows missed
+
+checked: `heavy-run … node --test app/test/edge-preview_mutation.test.js`.
+
+**Run 1** (`lane-mut.tap`): 34 tests, 31 pass, 3 fail. The fails were the three I had registered as "run to see":
+- L9 (the key without the piece ids, lengths and first s);
+- L10 (without the window's cells by s);
+- L11 (a 4 m window).
+
+**L9 was a real stale lane, not an equivalent.**
+- `anchorS` (`src/geom/pitlane.js`) takes the FIRST piece with the lane's word. Rename a piece far before the lane to that word and the lane
+  jumps to it.
+- Meanwhile every sample, every segment in the window and every cell in the region is unchanged. Only the ids in part (b) of the key see it.
+- A new row ("a piece far before the lane renamed to the lane's word") was written. Run by hand under L9 it fails with `kept: true`: a
+  stale lane at 450 m where a fresh check puts it at 50 m.
+- The key as built already held the ids. The rows did not test them until then.
+
+**L10 and L11 are EQUIVALENT by reading,** and were removed as E1 was, with the reason beside them in the harness.
+- L10: the window's cells are built from its samples and segments, which the key compares.
+- L11: the lane's reds are kept to within 2 m of the lane (`spanGaps`), each gap takes its nearest station's s, and the ray reaches 1 m
+  (`limits.js` `downforceRay.aheadM`). So road read 4-10 m out cannot change a kept result.
+- Empirically, the soundness row stayed exact under both.
+- The key keeps both parts anyway: they match what the code reads, and over-keying costs a miss, never a stale lane.
+
+**Run 2** (`lane-mut-2.tap`): tests 32, pass 32, fail 0.
+- The lane mutants: applied 9 / caught 9 / NOT APPLIED 0 (L1-L9).
+- The harness's other 21: applied 21 / caught 21 / NOT APPLIED 0.
+- CONTROL and the crash stand-in pass.
+
+**Correction:** in run 1, an edit to `edgejob.js`'s header comment landed while the harness was copying trees. It changed comments only, no
+anchor. Run 2 is on the finished files.
+
+### 2.4 The other harnesses that name the touched files
+
+checked: through heavy-run, before the stop (`scratchpad/d680/lane-<name>.tap`). All passed:
+
+| harness | tests | pass | fail |
+|---|---|---|---|
+| `app/test/mutation.test.js` | 114 | 114 | 0 |
+| `theme-mutation` | 51 | 51 | 0 |
+| `core-mutation` | 70 | 70 | 0 |
+| `core-xsec-mutation` | 35 | 35 | 0 |
+| `core_cup_mutation` | 50 | 50 | 0 |
+
+## 3. STOPPED here (the chair's pause, 16:29Z; his word at 10:28: "i think it is chill to pause all work for today")
+
+- **Pushed:** t180 `d680-apron-merge-c` at **398f130**, a WIP commit, fast-forward from 2269b4d.
+  - checked: `git ls-remote origin d680-apron-merge-c` → `398f13076fce`.
+  - push-gate `allow`; privacyScan `{"ok":true,"found":[]}`; keyscan of the 189 added lines `{}` (its control found every key term).
+- **Nothing running.**
+  - I stopped my chain (task `buudd5fyp`) while it was queued for the first timing run.
+  - checked: `heavy-run.js --status` → no exclusive hold, both slots free.
+  - checked: no node process of mine (`o-d680-lane`, `lanetime`, `t180-edge-mut`) in the process list.
+- **Not done:**
+  1. **The timing (ruling 3), so P1-P3 and the falsifier are UNSCORED.** The script is ready, local and uncommitted:
+     `scratchpad/d680/lanetime.js <tree> <name> <track>`. It runs one bank edit in mid-lap (away from the lane) and one at the lane's
+     middle, a cached job against a fresh one, and checks the edge is equal.
+     Next step: run it on t02 (`G:/consonance-scratch/o-d680/his/t02.t180track`) and ELYSIUM (`test/fixtures/elysium-2026-10-22.t180track`)
+     through heavy-run at BelowNormal.
+  2. P4 on his tracks (the kept edge equal to a fresh one) rides on the same script.
+  3. The CHANGELOG line says "not yet timed". It needs the measured figures once (1) has run.
+- **Worktree:** `C:/consonance-scratch/o-d680-lane/wt`, branch `d680-lanecheck-o` = 398f130, clean.
