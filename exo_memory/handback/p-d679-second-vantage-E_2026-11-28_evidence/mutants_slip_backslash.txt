@@ -1,0 +1,4 @@
+M1 the old filter back (a letter AND a digit): MISSED; red 3: D632 a commit the claim names that only another repo holds sends the reader to that repo | D632 the world check runs in the resolved repo, at that repo's claim-time head | D679 a commit whose short sha is ALL DIGITS, held only by another repo, sends the reader there
+M2 a letter required: CAUGHT; red 1: D679 a commit whose short sha is ALL DIGITS, held only by another repo, sends the reader there
+M3 a digit required: MISSED; red 2: D632 the world check runs in the resolved repo, at that repo's claim-time head | D679 a commit whose short sha is ALL DIGITS, held only by another repo, sends the reader there
+restored: true

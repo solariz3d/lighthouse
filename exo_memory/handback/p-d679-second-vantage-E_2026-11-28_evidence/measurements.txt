@@ -1,0 +1,41 @@
+== probe_alone.jsonl (summary line)
+{"summary":true,"N":300,"fails":13,"seconds":133.719,"t":"2026-11-29T02:11:07.060Z"}
+== probe2_base.jsonl (summary line)
+{"summary":true,"N":300,"fails":10,"cls":{"digits":10,"letters":0,"mixed":290},"clsFail":{"digits":10,"letters":0,"mixed":0},"seconds":132.549,"t":"2026-11-29T02:20:45.147Z"}
+== probe2_after.jsonl (summary line)
+{"summary":true,"N":300,"fails":0,"cls":{"digits":8,"letters":0,"mixed":292},"clsFail":{"digits":0,"letters":0,"mixed":0},"seconds":133.766,"t":"2026-11-29T02:22:59.581Z"}
+== probe_alone.jsonl failures: index, short sha, class, how resolved, readers spawned
+82 3988429 all digits default 1
+83 3988429 all digits default 1
+84 3988429 all digits default 1
+107 4755041 all digits default 1
+108 4755041 all digits default 1
+137 8145720 all digits default 1
+138 8145720 all digits default 1
+174 ffcbbfa all letters default 1
+240 2942773 all digits default 1
+241 2942773 all digits default 1
+242 2942773 all digits default 1
+276 4718276 all digits default 1
+277 4718276 all digits default 1
+== probe2_base.jsonl failures
+42 6059474 default 1
+43 6059474 default 1
+44 6059474 default 1
+82 2471125 default 1
+83 2471125 default 1
+84 2471125 default 1
+101 9726284 default 1
+102 9726284 default 1
+202 9000370 default 1
+231 7949243 default 1
+== red_first.tap (the new rows at the base code)
+not ok 42 - D679 a commit whose short sha is ALL DIGITS, held only by another repo, sends the reader there
+not ok 43 - D679 a commit whose short sha is ALL LETTERS, held only by another repo, sends the reader there
+# tests 46
+# pass 44
+# fail 2
+== green_after.tap (second-vantage.test.js, second-vantage.history.test.js, attached.test.js at the mend)
+# tests 58
+# pass 58
+# fail 0
