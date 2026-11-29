@@ -1,0 +1,6 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+CONTROL unmutated: exit 0
+  CAUGHT      a bare directory counts as dangling again (would rewrite working constants)
+
+  applied 1 · caught 1 · NOT APPLIED 0  (mutants 5-5 of 26)
+chunk 5-5: harness exit 0; generator is the green file after: true

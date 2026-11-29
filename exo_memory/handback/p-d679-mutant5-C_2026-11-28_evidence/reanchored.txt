@@ -1,0 +1,5 @@
+mutants 26 | mutant 5: a bare directory counts as dangling again (would rewrite working constants)
+  from: { cls: 'DANGLING', pat: /(?<![\w/.-])(?:exo_memory[\\/])?journal[\\/]\d{4}-\d{2}-\d{2}/g
+  to:   { cls: 'DANGLING', pat: /(?<![\w/.-])(?:exo_memory[\\/])?journal[\\/]/g
+  anchor occurrences in gen-consumer.js: 1
+  mutated line:   { cls: 'DANGLING', pat: /(?<![\w/.-])(?:exo_memory[\\/])?journal[\\/]/g, why: 'a dated entry pointing at the EMPTY journal/ rather than at
