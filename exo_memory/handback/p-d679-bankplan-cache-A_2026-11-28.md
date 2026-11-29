@@ -193,7 +193,7 @@ checked: `$S/prof1-1..3.out` → medians, ms. The runs: `fixstep.js` on the tip 
 - **U3** (a caller writes into a plan): did not occur.
   - checked: every reader of a bankPlan result reads `fn` or `key` only: `adapter.js:603, 647`; `even.js:67` (builtPhi, used at `:88` and `:429`); `extend.js:494, 918, 1199`.
   - The two writes into variables named `plan` (`even.js:214`, `extend.js:1150`) go to local arrays of their own. `finish.js:234` is its own function of the same name, not this one.
-  - *A correction to my own CHANGELOG line, made before the push:* it said a write into the frozen plan "would throw". These files are not in strict mode, so the write would be dropped silently. The line now says so.
+  - *A correction to my own CHANGELOG line, made before the push:* it said a write into the frozen plan "would throw". These files are not in strict mode, so the write would be dropped silently. The line now says so. *(Wrong: the files are in strict mode, and a write throws. See the CORRECTION in 2.12; restored in 57c2a96.)*
 - **U4** (a gain under 4 ms): did not occur. Paired by run, B- left gained 8.0, 7.3 and 5.9 ms, and B- right 7.4, 8.0 and 7.9.
 - **Degenerating:** did not occur. No second cut was needed, and every exactness row was seen red before green (2.2).
 
@@ -258,6 +258,12 @@ No harness anchor lies on a changed line (`grep` of each harness's replaced stri
 
 - `cnt1.out`'s counts are doubled, because my counter lines went in twice. They are halved in 2.4.
 - My CHANGELOG line said a write into a frozen plan "would throw". In these files, which are not in strict mode, the write is dropped silently. Corrected in the second commit (2.13).
+  - **CORRECTION (02:16Z, 11-29): the bullet above is wrong, and my first wording was right.** Found by B's read (`p-d679-bankplan-read-B_2026-11-28.md` §2); the librarian checked `adapter.js:35` at 5602380.
+    - checked: `grep -n "^'use strict'"` → `adapter.js:35`, `even.js:32`, `extend.js:39` (every reader of a plan, 2.6 U3); also `finish.js:17` and `app/preview/trackmodel.js:30`.
+    - So a write into a frozen plan from any of them throws.
+    - My check had been `head -5 | grep -c "use strict"`: each file's first five lines only, and every directive sits past line 5. So 5602380 put an error into the CHANGELOG and called it a correction.
+    - Restored in builder **`57c2a96`** (`CHANGELOG.md` only): "a write into one throws (these files are in strict mode)", and still "no code writes into one".
+    - The same error stands in 2.6's U3 sub-bullet; read it against this one.
 - My first X5 pushed a document even when a step made none, and then grabbed to the width Even had just set (so no new document). Both were the test's errors, fixed before any green was counted.
 - Registered 1.6 said the wrong keys turn each of X1 to X5 red. The harness runs them against X1b's pattern only. The whole-file run (2.2) is what shows X1, X2, X3 and X5 red; X4's red comes from the base and from P3 and P8, not from a wrong key.
 - Two evidence files were kept out of the evidence directory for the key scan (2.7, Evidence).
@@ -275,3 +281,9 @@ NEXT: B read the delta 0ba1da9..5602380 when the librarian routes it; then E tim
 BASE: C:/Users/nname/Downloads/t180-fresh 0ba1da9 (the packet's base; the work is on branch `d679-bankplan-cache-a` in `G:/consonance-scratch/a-d679/wt`)
 
 SOURCES: `$S/prof1-*.out`, `$S/cnt1.out`, `$S/sv679.out`, `$S/redwhole.out`, `$S/xr_red2.out`, `$S/xr_green1.out`, `$S/xr_green2.out`, `$S/mut.log`, `$S/mut-*.out`, `$S/suite.log`, `$S/suite.out`, `$S/df.log`, `$S/df-*.out`, `C:/Consonance/data/heavy-run.lock`, `C:/Consonance/data/push-gate.jsonl`, builder `src/core/{adapter,even,extend,finish}.js`, `p-d678-timings-E_2026-11-27.md:626-633`, `p-d678-even-build-A_2026-11-27.md` 5.5.
+
+### 2.14 The third commit (02:16Z, 11-29, at the chair's word: words only, no code, no run)
+
+- Builder **`57c2a96`**: `CHANGELOG.md` only, :85-86 now say a write into the frozen plan throws (see the CORRECTION in 2.12).
+- checked: the added lines plus the commit body → keyscan `{"keyLines":5,"terms":9,"termsHit":0,"hits":0}`, key shapes 0, local paths 0, his address 0.
+- checked: `git push origin d679-bankplan-cache-a` at 02:16:10Z → `5602380..57c2a96`; `git ls-remote` → `57c2a967d6ba`; `push-gate.jsonl` row 02:16:10.182Z, decision `allow`.
