@@ -1,0 +1,26 @@
+2026-11-29T03:21:39.550Z QUEUED at once (the chair's ruling): no game; heavy-run --status (exit 0):
+heavy-run status (C:\Consonance\data), read only:
+  EXCLUSIVE HOLD: none
+  slot 1: held by fbf98f8e pid 31104 (P D679 mutant 5 landing: mutate-gen-consumer mutants 13-19, since 2026-11-29T03:21:37.976Z)
+  slot 2: free
+
+2026-11-29T03:21:40.776Z machine before: {"t":"2026-11-29T03:21:39.762Z","game":[],"gameReadable":true,"hisApp":false,"contentManager":false,"busyPct":12.3,"locks":{"heavy-run.lock":{"pid":31104,"seat":"fbf98f8e","cmd":"P D679 mutant 5 landing: mutate-gen-consumer mutants 13-19","timing":false,"alive":true,"mine":false},"heavy-run.2.lock":null,"heavy-run.3.lock":null,"heavy-run.hold":null}}
+2026-11-29T03:21:40.777Z taking the exclusive hold (no slot) through heavy-run acquire(); it waits for any other hold to go
+2026-11-29T03:21:40.805Z HOLD TAKEN after 0 s: {"pid":24496,"seat":"a2122153","cmd":"E D678 N3: S13 D679b sculpt-frame, 0ba1da9 against 5602380 (the hold: sculpt-frame times only with BOTH slots held, so its two runs take the slots under this hold)","exclusive":true,"tree":"(not in a git tree)","started":"2026-11-29T03:21:40.804Z","token":"set","image":"node","holder_start":"2026-11-29T03:21:39.116Z"}
+2026-11-29T03:21:40.809Z started idle (cwd G:\consonance-scratch\e-d678t\ev): pid 2032
+2026-11-29T03:21:41.322Z the idle holder holds a slot
+2026-11-29T03:21:41.329Z started sf-session (cwd G:\consonance-scratch\e-d678t\wt-5602380): pid 31228
+2026-11-29T03:21:41.792Z hold seen: {"pid":24496,"seat":"a2122153","cmd":"E D678 N3: S13 D679b sculpt-frame, 0ba1da9 against 5602380 (the hold: sculpt-frame times only with BOTH slots held, so its two runs take the slots under this hold)","timing":false,"alive":true,"mine":false}
+2026-11-29T03:21:41.792Z heavy-run.2.lock taken by mine: {"pid":2032,"seat":"a2122153","cmd":"E D678 N3: S13 D679b sculpt-frame, 0ba1da9 against 5602380: this slot held IDLE on purpose (sculpt-frame times only while BOTH slots are held, its bothSlots rule)","timing":true,"alive":true,"mine":false}
+2026-11-29T03:36:50.524Z heavy-run.lock taken by mine: {"pid":31228,"seat":"a2122153","cmd":"E D678 N3: S13 D679b sculpt-frame, 0ba1da9 against 5602380","timing":true,"alive":true,"mine":false}
+2026-11-29T04:04:16.219Z sf-session exited 0 after 2555 s
+2026-11-29T04:04:16.267Z idle exited 0 after 2555 s
+2026-11-29T04:04:16.268Z the hold released
+2026-11-29T04:04:16.300Z after: heavy-run --status (exit 0):
+heavy-run status (C:\Consonance\data), read only:
+  EXCLUSIVE HOLD: none
+  slot 1: free
+  slot 2: free
+
+2026-11-29T04:04:17.529Z machine after: {"t":"2026-11-29T04:04:16.513Z","game":[],"gameReadable":true,"hisApp":false,"contentManager":false,"busyPct":8.8,"locks":{"heavy-run.lock":{"pid":1184,"seat":"fbf98f8e","cmd":"P D679 mutant 5 landing: mutate-gen-consumer mutants 20-25","timing":false,"alive":true,"mine":false},"heavy-run.2.lock":null,"heavy-run.3.lock":null,"heavy-run.hold":null}}
+2026-11-29T04:04:17.529Z session over; launched 2026-11-29T03:21:39.136Z (waited 2558 s in all)

@@ -1,0 +1,2 @@
+2026-11-29T02:27:07.436Z start: base 0ba1da9, tip 5602380, control 298eaf6; token NOT SET; machine {"t":"2026-11-29T02:27:06.428Z","game":[],"gameReadable":true,"hisApp":false,"contentManager":false,"busyPct":20.9,"locks":{"heavy-run.lock":null,"heavy-run.2.lock":{"pid":29892,"seat":"fbf98f8e","cmd":"P D679 mutant 5 landing: mutate-gen-consumer mutants 0-6 with a control","timing":false,"alive":true,"mine":false},"heavy-run.3.lock":null,"heavy-run.hold":null}}
+2026-11-29T02:27:07.438Z STOPPED before any run: no hold readable in C:/Consonance/data (ENOENT)

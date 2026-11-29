@@ -1,0 +1,30 @@
+sf: 0ba1da9 (0ba1da9) against 5602380 (5602380); 10 runs kept (5 / 5; 0 ended by a game); quiet by the record: 10 of 10; busy before each run 2.6-6.7 %
+
+EVERY SAMPLE (the first attempt; a retry after it in brackets; - none):
+  row 1 aqua                     0ba1da9: 3.8  3.8  3.9  3.7  3.9   |   5602380: 3.9  3.9  3.9  3.9  3.8
+  row 1 skyline                  0ba1da9: 3.6  3.7  4  3.8  3.8   |   5602380: 3.7  3.8  3.7  3.9  3.9
+  row 1 glass                    0ba1da9: 3.7  3.8  3.9  3.8  3.9   |   5602380: 3.8  3.7  3.9  3.7  4
+  row 1 aurora                   0ba1da9: 3.8  3.6  4  4.2  3.9   |   5602380: 3.8  4.1  3.9  3.8  3.8
+  row 1 sigil                    0ba1da9: 3.7  3.8  3.7  3.8  3.9   |   5602380: 3.8  3.9  3.6  4  3.7
+  row 2                          0ba1da9: 9.2 [10]  9.1 [9.6]  9 [9.5]  10.8 [9]  9.2 [9.9]   |   5602380: 9 [8.5]  9.2 [8.7]  9 [8.6]  9.2 [9.7]  8.8 [9.5]
+  row 3                          0ba1da9: 5  4.5  4.4  4.2  4.2   |   5602380: 4.4  4.2  4.6  4.3  4.3
+  row 4a                         0ba1da9: 13.7 [13.5]  13.2 [13.9]  13.1 [13.3]  13.8 [13.4]  14.4 [13.2]   |   5602380: 12.8 [12.9]  13.7 [13.3]  13.5 [13.4]  13.3 [12.8]  12.6 [13.7]
+  row 4b                         0ba1da9: 3.6  3.4  3.5  3.6  3.5   |   5602380: 3.5  3.5  3.6  3.5  3.6
+  (* a run not quiet by the record)
+  row 3 other bars, first attempt (release ms / longest ms / whole after ms): 0ba1da9: 2.1/37/1339; 2.1/37/1346; 2.1/39/1354; 2/40/1332; 1.7/36/1344  |  5602380: 1.9/44/1413; 1.7/37/1408; 1.7/35/1410; 1.8/39/1424; 1.8/35/1342
+  row 4a other bars, first attempt (release ms / longest ms / whole after ms): 0ba1da9: 0.5/46/215; 0.6/67/211; 0.6/51/214; 0.8/41/211; 0.5/41/214  |  5602380: 0.7/41/212; 0.7/51/217; 1/41/212; 0.7/41/215; 0.6/42/218
+  row 4b other bars, first attempt (release ms / longest ms / whole after ms): 0ba1da9: 11.3/35/106; 11.4/34/109; 11.6/34/106; 10.9/34/106; 10.9/35/106  |  5602380: 11.5/34/105; 11.6/34/105; 11.6/34/108; 11.2/34/107; 11.3/36/106
+
+VERDICTS (every run; 5602380 against 0ba1da9; rule: one-sided p < 0.01 AND the median more than the margin):
+  row 1 aqua       0ba1da9 median 3.800 (n 5), 5602380 3.900 (n 5); diff +0.100 (margin 0.3); above p 0.2024, below p 0.9762 -> not told; over the bar 6: 0/5 and 0/5
+  row 1 skyline    0ba1da9 median 3.800 (n 5), 5602380 3.800 (n 5); diff +0.000 (margin 0.3); above p 0.3849, below p 0.6548 -> not told; over the bar 6: 0/5 and 0/5
+  row 1 glass      0ba1da9 median 3.800 (n 5), 5602380 3.800 (n 5); diff +0.000 (margin 0.3); above p 0.6190, below p 0.5000 -> not told; over the bar 6: 0/5 and 0/5
+  row 1 aurora     0ba1da9 median 3.900 (n 5), 5602380 3.800 (n 5); diff -0.100 (margin 0.3); above p 0.6429, below p 0.4127 -> not told; over the bar 6: 0/5 and 0/5
+  row 1 sigil      0ba1da9 median 3.800 (n 5), 5602380 3.800 (n 5); diff +0.000 (margin 0.3); above p 0.4563, below p 0.6151 -> not told; over the bar 6: 0/5 and 0/5
+  row 2            0ba1da9 median 9.200 (n 5), 5602380 9.000 (n 5); diff -0.200 (margin 0.3); above p 0.9127, below p 0.1706 -> not told; over the bar 6: 5/5 and 5/5 — 0ba1da9 is over its bar in every run
+  row 3            0ba1da9 median 4.400 (n 5), 5602380 4.300 (n 5); diff -0.100 (margin 0.3); above p 0.6071, below p 0.4405 -> not told; over the bar 6: 0/5 and 0/5
+  row 4a           0ba1da9 median 13.700 (n 5), 5602380 13.300 (n 5); diff -0.400 (margin 0.3); above p 0.9008, below p 0.1230 -> not told; over the bar 6: 5/5 and 5/5 — 0ba1da9 is over its bar in every run
+  row 4b           0ba1da9 median 3.500 (n 5), 5602380 3.500 (n 5); diff +0.000 (margin 0.3); above p 0.5000, below p 0.7381 -> not told; over the bar 6: 0/5 and 0/5
+  across the cases: 5602380's median higher in 1, lower in 4, of 9 (one-sided sign p 0.9980; told at 8 of 9) -> not told
+
+quiet runs only: every run was quiet by the record, so this reading is the one above
