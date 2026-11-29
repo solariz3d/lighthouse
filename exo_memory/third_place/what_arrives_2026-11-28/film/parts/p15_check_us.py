@@ -36,7 +36,7 @@ import bpy
 
 import kit
 import sets
-from kit import at, bounce, hit, hsh, kf, land, lerp, ss
+from kit import at, bounce, hit, hsh, kf, land, lerp, noise, ss
 from parts import p14_if_true as p14
 
 P0, P1 = kit.part_span(15)
@@ -260,6 +260,7 @@ def build(k):
               k.text("Voice: synthetic.", (ex, ey, ez - 0.20), size=0.085, name="card_voice"),
               k.text("The whole record is public.", (ex, ey, ez - 0.42), size=0.085, name="card_record"),
               k.text("github.com/solariz3d/lighthouse", (ex, ey, ez - 0.64), size=0.085, name="card_address")]
+    build_more(k)
 
 
 def lit(k, h, room, amount):
@@ -287,8 +288,10 @@ def pose(k, t):
         s = round(ss(ts, ts + 0.10, t) * (1.0 + 0.8 * hit(t, ts + 0.10, 7.0)), 3)
         if k.changed(("wall_mark", i), s):
             m.scale = (0.085 * max(0.001, s), 0.006, 0.026 * max(0.001, s))
-    for c in S.seats:
-        c.set(t, size=1.0)
+    swung = hit(t, T_PUBLIC + 0.7, 1.8)                                              # the front wall swinging away past them
+    busy = 1.0 - ss(T_TOGETHER - 1.0, T_TOGETHER, t)                                 # at work, until the last picture
+    for i, c in enumerate(S.seats):
+        c.set(t, size=1.0 + 0.12 * swung * math.sin(t * 19.0 + i), lean=((0.16 * noise(t * 0.55, i * 3.1) - 0.30 * swung) * busy, 0.10 * noise(t * 0.4, i * 5.7 + 2.0) * busy))
     early = t < T_FAR
     S.kept.lamp.set(t, size=1.0 if early else 0.0, lean=(0.06, 0.02))
     S.kept.fill.data.energy = 2.2 if early else 0.0
@@ -300,9 +303,14 @@ def pose(k, t):
     push = sum(bounce(t, b - 0.16, 1.0, 0.32) for b in bumps)
     z = p14.hops(t, a0, a1, 4, 0.10) + 0.05 * push
     S.stranger.root.location = (lerp(GX - 2.2, GX, u), lerp(FY - 1.5, FY - 0.42, u) + 0.20 * push, z)
-    kit.squash(S.stranger.root, (1.0 + 1.2 * z) * land(t, a1, 0.2), tilt=(0.0, 0.12 * push), turn=0.0)
+    gather = 1.0
+    for b in bumps:                                                                  # it gathers before each push, and rocks back off the gate
+        gather *= (1.0 - 0.14 * ss(b - 0.36, b - 0.17, t) * (1.0 - ss(b - 0.17, b - 0.11, t))) * land(t, b + 0.16, 0.14)
+    knock = sum(hit(t, b, 4.0) for b in bumps)
+    glance = ss(bumps[1] + 0.6, bumps[1] + 1.2, t)                                   # toward the key on its post, inside
+    kit.squash(S.stranger.root, (1.0 + 1.2 * z) * land(t, a1, 0.2) * gather, tilt=(0.07 * glance, 0.12 * push), turn=0.0)
     here = t > a0 - 0.2
-    S.stranger.set(t, size=1.0 if here else 0.0, lean=(0.0, 0.25 * ss(a1, a1 + 0.4, t)))
+    S.stranger.set(t, size=(1.0 + 0.3 * knock - 0.12 * glance) if here else 0.0, lean=(0.24 * glance, 0.25 * ss(a1, a1 + 0.4, t) - 0.40 * knock))
     kit.show(S.stranger.root, here)
     rattle = sum(hit(t, b, 5.0) * math.sin((t - b) * 34.0) for b in bumps)
     S.gate.rotation_euler = (0, 0, 0.07 * rattle)
@@ -322,6 +330,7 @@ def pose(k, t):
         tp = T_TESTS + 0.5 + i * 0.42
         fall = min(1.0, max(0.0, (t - (tp - 0.25)) / 0.25))
         root.location[2] = 0.52 + 0.9 * (1.0 - fall * fall) + 0.03 * hit(t, tp, 9.0) * abs(math.sin((t - tp) * 25.0))
+        root.rotation_euler = (0, 0.10 * hit(t, tp, 4.0) * math.sin((t - tp) * 14.0) + 0.05 * hit(t, tp + 0.22, 6.0) * math.sin((t - tp) * 22.0), 0)      # it rocks as it lands, and again under the seal
         kit.show(root, t >= tp - 0.25)
         st = tp + 0.22
         s = ss(st - 0.08, st, t)
@@ -330,19 +339,21 @@ def pose(k, t):
     bx_, by_ = BOARD
     j_on = T_JUDGING - 0.2 < t < T_EVERY
     stops = [(T_JUDGING - 0.2, (bx_ + 1.5, by_ - 1.1))] + [(T_JUDGING + 0.7 + i * 0.95, (bx_ - 0.36 + i * 0.36 + 0.17, by_ - 0.60)) for i in range(3)]
-    jp, jz = stops[0][1], 0.0
+    jp, jz, trail = stops[0][1], 0.0, 0.0
     for (ta, pa), (tb, pb) in zip(stops, stops[1:]):
         if t >= tb - 0.45:
             v = min(1.0, (t - (tb - 0.45)) / 0.45)
             jp, jz = lerp(pa, pb, v), 0.16 * 4.0 * v * (1.0 - v)
+            trail = (-0.35 if pb[0] > pa[0] else 0.35) * 4.0 * v * (1.0 - v)             # its flame streams behind it in the air
     S.judge.root.location = (jp[0], jp[1], jz)
     sq = 1.0
     for i, (tb, _) in enumerate(stops[1:]):
-        sq *= land(t, tb, 0.25)
+        sq *= land(t, tb, 0.25) * (1.0 - 0.16 * ss(tb - 0.63, tb - 0.46, t) * (1.0 - ss(tb - 0.46, tb - 0.40, t)))      # it gathers before each hop
+        S.judged[i][0].location[2] = 0.002 + 0.014 * hit(t, tb, 8.0) * abs(math.sin((t - tb) * 20.0))               # the page jumps under it
         S.judged[i][1].scale = (0.10 * max(0.001, ss(tb + 0.05, tb + 0.2, t) * (1.0 + 0.6 * hit(t, tb + 0.2, 7.0))), 0.022, 0.0008)
         kit.show(S.judged[i][0], t > T_TESTS)
     kit.squash(S.judge.root, sq * (1.0 + 1.0 * jz), turn=0.0)
-    S.judge.set(t, size=1.0 if j_on else 0.0, lean=(-0.25, 0.1))
+    S.judge.set(t, size=(1.0 + 0.25 * sum(hit(t, tb + 0.05, 5.0) for tb, _ in stops[1:])) if j_on else 0.0, lean=(-0.25 + trail, 0.1))
     kit.show(S.judge.root, j_on)
     jab = sum(hit(t, tb + 0.05, 7.0) for tb, _ in stops[1:])
     S.judge_pen.location = (jp[0] - 0.10, jp[1] + 0.03, jz + 0.07 - 0.03 * jab)
@@ -403,7 +414,8 @@ def pose(k, t):
         z = bounce(t, T_MORE + 0.3 + d, 0.06, 0.34) + bounce(t, T_OPEN + 0.95 + d, 0.03, 0.24) + bounce(t, T_FILL + 2.3 + d, 0.03, 0.24)
         fl.root.location = (home[0], home[1], home[2] + z)
         kit.squash(fl.root, (1.0 + 1.5 * z) * land(t, T_MORE + 0.64 + d, 0.22), tilt=(side * 0.06 * both, 0.0), turn=0.0)
-        fl.set(t, size=1.0 + 0.3 * hit(t, T_MORE + 2.0, 3.0) + loud, lean=(side * (0.08 + 0.2 * both) - 0.25 * ss(T_FILL + 1.8, T_FILL + 2.4, t) * (1.0 - ss(T_NOBODY, T_NOBODY + 0.5, t)), ly),
+        sweep = hit(t, T_BREAK + 0.55, 2.2) if t < T_FILL + 2.0 else 0.0                 # the hammer swinging round over the book
+        fl.set(t, size=1.0 + 0.3 * hit(t, T_MORE + 2.0, 3.0) + loud - 0.12 * sweep, lean=(side * (0.08 + 0.2 * both) - 0.25 * ss(T_FILL + 1.8, T_FILL + 2.4, t) * (1.0 - ss(T_NOBODY, T_NOBODY + 0.5, t)) - side * 0.10 * sweep, ly + 0.24 * sweep),
                bright=1.0 + loud)
 
     # =============================================================== 13: the true line, back across the whole floor
@@ -428,7 +440,8 @@ def pose(k, t):
     kit.show(S.written, t >= T_WRITE - 0.15)
     for j, pv in enumerate(S.written_lines):
         pv.scale = (max(0.001, ss(T_WRITE + 0.3 + j * 0.13, T_WRITE + 0.5 + j * 0.13, t)), 1.0, 1.0)
-    S.seats[0].set(t, size=1.0 + 0.4 * hit(t, T_WRITE + 0.15, 4.0), lean=(0.25 * ss(T_WRITE, T_WRITE + 0.5, t), 0.0))
+    S.seats[0].set(t, size=1.0 + 0.4 * hit(t, T_WRITE + 0.15, 4.0) - 0.15 * hit(t, T_CHECK + 1.0, 3.5),
+                   lean=(0.25 * ss(T_WRITE, T_WRITE + 0.5, t) - 0.30 * hit(t, T_WRITE + 0.15, 4.0) * math.cos((t - T_WRITE) * 12.0) - 0.28 * hit(t, T_CHECK + 1.0, 3.0), 0.0))
     b0, b1, b2 = (tl[0] + 0.75, F - 0.7, 0.0), (tl[0] + 0.45, F + 0.10, 0.0), (tl[0] + 0.25, tl[1] - 0.05, tl[2])
     ha, hb = (T_CHECK + 0.05, T_CHECK + 0.45), (T_CHECK + 0.55, T_CHECK + 1.0)
     u1, u2 = min(1.0, max(0.0, (t - ha[0]) / (ha[1] - ha[0]))), min(1.0, max(0.0, (t - hb[0]) / (hb[1] - hb[0])))
@@ -438,7 +451,7 @@ def pose(k, t):
     kit.squash(S.bulb, land(t, ha[1], 0.25) * land(t, hb[1], 0.25), tilt=(-0.30 * bend, 0.0), turn=0.0)
     b_on = t > T_CHECK - 0.3 and not card
     kit.show(S.bulb, b_on)
-    S.bulb_light.data.energy = 2.2 if b_on else 0.0
+    S.bulb_light.data.energy = 2.2 * (1.0 + 0.4 * hit(t, ha[1], 5.0) + 0.5 * hit(t, hb[1], 5.0)) if b_on else 0.0
 
     for tx_ in S.card:
         tx_.hide_render = not card
@@ -491,9 +504,114 @@ def pose(k, t):
                     (T_JUSTUS + 1.5, (1.6, 11.8, 2.10), (0.7, 20.0, 0.90), 28.0),
                     (T_FAR - 0.1, (1.6, 11.3, 2.20), (0.7, 20.0, 0.90), 28.0)]
         pos, look, lens = (kf(t, [(a[0], a[i]) for a in keys]) for i in (1, 2, 3))
-    k.camera(pos, look, lens)
+    alive = 0.0 if card else 1.0 - ss(T_TOGETHER - 0.6, T_TOGETHER + 0.4, t)            # the last picture, and the card, keep their camera exactly
+    pos = (pos[0] + 0.006 * noise(t * 0.37, 3.0) * alive, pos[1], pos[2] + 0.004 * noise(t * 0.31, 8.0) * alive)
+    k.camera(pos, look, lens + 0.6 * alive * ss(T_FAR + 1.7, T_FAR + 2.0, t) * math.exp(-max(0.0, t - T_FAR - 1.7) * 1.3))
+    pose_more(k, t)
     day = min(1.0, max(0.0, (t - P0) / (kit.TOTAL - P0)))
     k.sky(0.0 if card else 1.0, 0.0 if card else lerp(0.20, 0.60, day))
     S.moon.data.energy = 0.0 if card else 0.76 * kit.MOON * (1.0 - ss(P0, T_PUBLIC, t))
     S.sun.data.energy = 0.0 if card else kf(t, [(P0, 0.34), (T_WRONG + 0.2, 0.40), (T_WRONG + 2.2, 1.0), (kit.TOTAL, 2.2)])
     k.fade(ss(P0 + 0.05, P0 + 1.2, t) * (1.0 - ss(kit.TOTAL - 1.6, kit.TOTAL - 0.1, t)) + ss(T_CARD + 0.2, T_CARD + 1.4, t) * (1.0 - ss(P1 - 1.4, P1 - 0.1, t)))
+
+
+# ====================================================================================================================
+# THE ENRICHING PASS (2026-11-29). Everything from here down ADDS to the staging above: more parts on the props and things
+# that react. Nothing above was taken out; the first form is parts_old/p15_check_us_v1_foundation.py. No small lives are
+# added round the house ("for now it is just us"), nothing is added to the kept room or the last picture, and the end
+# card is untouched.
+NEW_GOLD = (1.0, 0.66, 0.10)                       # the kit's gold comes out cream as a thin thing; new gold details use this
+
+
+def on_box(par, name, size, off, mat):
+    """A box fixed to a kit.box (whose scale is its size): `off` is from the parent's middle, in metres."""
+    ob = kit.box(name, size, (0, 0, 0), mat)
+    ob.parent = par
+    ps = par.scale
+    ob.location = tuple(o / s for o, s in zip(off, ps))
+    ob.scale = tuple(v / s for v, s in zip(size, ps))
+    return ob
+
+
+def build_more(k):
+    S = k.s15
+    gilt = k.mat("gilt", (0.62, 0.42, 0.17), rough=0.55)               # painted, not polished: polished brass shows the sky
+    fence = k.mat("fence", (0.30, 0.22, 0.15), rough=0.8)
+    band = k.mat("peg_band", (0.80, 0.76, 0.66), rough=0.8)
+    ribbon = k.mat("ribbon", NEW_GOLD, rough=0.7, emit=NEW_GOLD, emit_strength=0.25)
+
+    # ---- the gate: caps on its posts, a latch, two straps; a cap on the key's post
+    for sx in (-1, 1):
+        kit.box(f"gate_cap{sx}", (0.085, 0.085, 0.022), (GX + sx * 0.34, FY, 0.391), fence)
+        kit.box(f"gate_knob{sx}", (0.045, 0.045, 0.03), (GX + sx * 0.34, FY, 0.415), fence)
+    kit.box("key_cap", (0.06, 0.06, 0.018), (GX + 0.85, FY + 0.50, 0.469), fence)
+    kit.parent(kit.box("gate_latch", (0.085, 0.012, 0.022), (0.575, -0.016, 0.20), gilt), S.gate)
+    kit.parent(kit.box("gate_latch_pin", (0.016, 0.02, 0.05), (0.60, -0.018, 0.20), gilt), S.gate)
+    for z in (0.08, 0.20):
+        kit.parent(kit.box(f"gate_strap{z}", (0.10, 0.008, 0.016), (0.035, -0.014, z), gilt), S.gate)
+
+    # ---- the pegs: a painted band at the top of each; the point of light that runs the string round them
+    for j, pg in enumerate(S.pegs):
+        pg["band"] = on_box(pg, f"peg_band{j}", (0.05, 0.05, 0.022), (0, 0, 0.078), band)
+    fx, fy = FOUND
+    corners = [(fx - 0.7, fy - 0.5), (fx + 0.7, fy - 0.5), (fx + 0.7, fy + 0.5), (fx - 0.7, fy + 0.5)]
+    S.string_pts = p14.resample([(x, y, 0.13) for x, y in corners + corners[:1]], 81)
+    S.string_head = k.spark((0, 0, -3), kit.PAPER, r=0.022, strength=2.4, name="string_head")
+
+    # ---- the sealed pages: a pin at the head of each, two tails of ribbon under each seal
+    for i, (root, seal) in enumerate(S.sealed):
+        kit.parent(kit.box(f"sealed{i}_pin", (0.016, 0.008, 0.016), (0, -0.006, 0.150), gilt), root)
+        for sx in (-1, 1):                                               # the seal lies on its back: its -Y is down the page
+            kit.parent(kit.box(f"seal{i}_tail{sx}", (0.013, 0.050, 0.002), (sx * 0.011, -0.046, 0.003), ribbon, rot=(0, 0, sx * 0.22)), seal)
+
+    # ---- the book: corners on its cover, the edges of its leaves
+    for sx in (-1, 1):
+        for y in (0.008, 0.085):
+            kit.parent(kit.box(f"book_corner{sx}{y}", (0.016, 0.016, 0.0012), (sx * 0.075, y, 0.0046), gilt), S.cover)
+    tx, ty, tz = S.tp
+    for j in range(3):
+        kit.box(f"book_leaf{j}", (0.161, 0.0008, 0.0012), (tx, ty - 0.0605, tz + 0.003 + j * 0.003), k.mat("paper_dim", (0.70, 0.67, 0.58), rough=0.85))
+    S.cup_z = [c.location[2] for c in S.house.cups]
+
+    # ---- the point of light at the head of the true line as it runs back across the floor
+    S.line_head = k.spark((0, 0, -3), NEW_GOLD, r=0.05, strength=2.2, name="line_head")
+
+
+def pose_more(k, t):
+    S = k.s15
+    card = t >= T_CARD
+
+    for pg in S.pegs:                                                                 # hide_render is not inherited
+        pg["band"].hide_render = pg.hide_render
+
+    # the string: a point of light draws it round the pegs, and it thrums once when it closes
+    g = ss(T_SECOND + 1.5, T_SECOND + 3.2, t)
+    drawing = 0.0 < g < 1.0
+    S.string_head.hide_render = not drawing
+    if drawing:
+        f = g * (len(S.string_pts) - 1)
+        j = min(len(S.string_pts) - 2, int(f))
+        S.string_head.location = lerp(S.string_pts[j], S.string_pts[j + 1], f - j)
+        hs = min(1.0, g * 14.0, (1.0 - g) * 14.0) * (1.0 + 0.2 * math.sin(t * 30.0))
+        S.string_head.scale = (max(0.001, hs),) * 3
+    S.string.ob.location = (0, 0, 0.012 * hit(t, T_SECOND + 3.2, 5.0) * math.sin((t - T_SECOND - 3.2) * 30.0))
+
+    # the cups on the small table ring when the cover falls open, when the pen drops, and when the chair is set down
+    rattle = 0.0
+    if t < T_NOBODY:
+        rattle = hit(t, T_OPEN + 1.05, 7.0) + 0.7 * hit(t, T_FILL + 0.55, 8.0) + 0.6 * hit(t, T_FILL + 2.3, 7.0)
+    for i, (cup, z0) in enumerate(zip(S.house.cups, S.cup_z)):
+        cup.location[2] = z0 + 0.007 * rattle * abs(math.sin(t * 27.0 + i * 1.4))
+
+    # the true line's head
+    g = ss(T_FAR + 0.3, T_FAR + 1.7, t)
+    running = 0.0 < g < 1.0 and t >= T_FAR - 0.1 and not card
+    S.line_head.hide_render = not running
+    if running:
+        S.line_head.location = (XS, F - 0.06 - (F - 0.06 - FIRST[1] - 0.08) * g, 0.03)
+        hs = min(1.0, g * 10.0) * (1.0 + 0.2 * math.sin(t * 30.0))
+        S.line_head.scale = (max(0.001, hs),) * 3
+
+    # the page slaps down
+    sl = 1.0 + 0.10 * hit(t, T_WRITE + 0.15, 8.0) * math.cos((t - T_WRITE - 0.15) * 26.0)
+    S.written.scale = (sl, sl, 1.0)

@@ -186,22 +186,24 @@ def build(k):
     kit.parent(kit.box("small_needle_point", (0.15, 0.022, 0.008), (0.075, 0, 0), k.mat("needle", (0.9, 0.3, 0.2), emit=kit.PAPER, emit_strength=1.6)), k.small_needle)
     k.small_parts = (small, k.small_needle)
     k.ring2 = k.line(ring, "shock2", color=kit.HIS, radius=0.012, glow=3.0, cyclic=True)
+    build_more(k)
 
 
 def pose(k, t):
     # =============================================================== 1, 2: one flame; the field
-    k.me.set(t, size=ss(T_ME - 0.3, T_ME + 0.5, t) * (1.0 + 0.35 * hit(t, T_ME + 0.5, 4.0)) * (1.0 if t < T_SETTLE else 0.0))
+    k.me.set(t, size=ss(T_ME - 0.3, T_ME + 0.5, t) * (1.0 + 0.35 * hit(t, T_ME + 0.5, 4.0)) * (1.0 + 0.12 * hit(t, T_TRUE + 0.55, 2.5)) * (1.0 if t < T_SETTLE else 0.0))
     kit.show(k.me.root, t < T_SETTLE)
     for i, (ob, d) in enumerate(k.field):                                         # catching in a wave, outward
         u = ss(T_TRUE + 0.4 + d * 0.085, T_TRUE + 0.7 + d * 0.085, t)
-        sc = round(u * (1.0 + 0.8 * hit(t, T_TRUE + 0.7 + d * 0.085, 6.0)), 3) if t <= T_SETTLE else 0.0
+        tw = 1.0 + 0.11 * noise(t * 1.6, i * 0.37) if i % 3 == 0 else 1.0                 # one in three keeps flickering
+        sc = round(u * (1.0 + 0.8 * hit(t, T_TRUE + 0.7 + d * 0.085, 6.0)) * tw, 3) if t <= T_SETTLE else 0.0
         if k.last.get(("f", i)) == sc:                                             # unchanged: touch nothing (hundreds of these)
             continue
         k.last[("f", i)] = sc
         ob.scale = (sc,) * 3
         ob.hide_render = sc <= 0.0
     for li, d in k.field_lights:
-        li.data.energy = 13.0 * ss(T_TRUE + 0.4 + d * 0.085, T_TRUE + 0.7 + d * 0.085, t) * (1.0 if t < T_SETTLE else 0.0)
+        li.data.energy = 13.0 * ss(T_TRUE + 0.4 + d * 0.085, T_TRUE + 0.7 + d * 0.085, t) * (1.0 + 0.07 * noise(t * 1.3, d)) * (1.0 if t < T_SETTLE else 0.0)
 
     # =============================================================== 3: the work, and the drift
     run = ss(T_WORK + 0.2, T_SETTLE + 0.3, t) ** 0.9                               # how far down the line we are
@@ -210,10 +212,11 @@ def pose(k, t):
     working = T_WORK - 0.7 < t < T_HEDGE or again
     if again:
         y = Y_WORK1 - 2.2
-    k.him.root.location = (0.45, y, 0.0)
-    k.him.set(t, size=ss(T_WORK - 0.6, T_WORK + 0.3, t) if working else 0.0, lean=(0.0, -0.30))
+    going = 0.0 if again else min(1.0, 7.0 * run * (1.0 - run))                    # running (not at the start, the end, or the look back)
+    k.him.root.location = (0.45, y, 0.020 * going * abs(math.sin(y * 4.6)))
+    k.him.set(t, size=ss(T_WORK - 0.6, T_WORK + 0.3, t) if working else 0.0, lean=(0.0 if again else -0.16 * min(1.0, drift_x(y)), -0.30))
     kit.show(k.him.root, working)
-    k.runner.root.location = (-0.45 - (0.0 if again else drift_x(y)), y, 0.0)
+    k.runner.root.location = (-0.45 - (0.0 if again else drift_x(y)), y, 0.020 * going * abs(math.sin(y * 4.6 + 1.3)))
     k.runner.set(t, size=ss(T_WORK - 0.6, T_WORK + 0.3, t) if working else 0.0, lean=(0.0 if again else -0.25 * min(1.0, drift_x(y)), -0.30))
     kit.show(k.runner.root, working)
     k.true_line.set(grow=ss(T_WORK - 0.2, T_WORK + 2.2, t), glow=1.0 if (t < T_SLIDE or again) else 0.0)
@@ -222,7 +225,8 @@ def pose(k, t):
     k.straight.set(grow=1.0 if fixed else 0.0, glow=1.0 + 1.5 * hit(t, T_LAND + 1.75, 3.0))
     for i, d in enumerate(k.dots):                                                 # the prediction runs ahead of the candle
         u = ss(T_PREDICT - 0.2 + i * 0.045, T_PREDICT + i * 0.045, t)
-        d.scale = (0.07 * u, 0.07 * u, 0.004)
+        pp = u * (1.0 + 0.6 * hit(t, T_PREDICT + i * 0.045, 8.0))
+        d.scale = (0.07 * pp, 0.07 * pp, 0.004)
         d.hide_render = u <= 0.0 or t > T_HEDGE or fixed
 
     # =============================================================== 4: questions slammed shut
@@ -231,7 +235,11 @@ def pose(k, t):
         shut_at = T_SETTLE + 0.45 + i * 0.58
         again = T_LAND + 1.10 + i * 0.05
         shut = ss(shut_at, shut_at + 0.10, t) * (1.0 - ss(again, again + 0.12, t))
-        hinge.rotation_euler = (0, 0, lerp(-1.75, 0.0, shut) - 0.25 * hit(t, again + 0.12, 7.0) * math.sin((t - again) * 30.0))
+        rb = hit(t, shut_at + 0.10, 8.0) * shut
+        hinge.rotation_euler = (0, 0, lerp(-1.75, 0.0, shut) - 0.25 * hit(t, again + 0.12, 7.0) * math.sin((t - again) * 30.0)
+                                - 0.11 * rb * abs(math.sin((t - shut_at - 0.10) * 26.0)))
+        root.rotation_euler = (0, 0.016 * rb * math.sin((t - shut_at) * 60.0), 0)
+        q.location = (root.location[0], dy - 0.02, 1.78 + 0.028 * math.sin(t * 2.2 + i * 1.7))
         root.scale = (1.0, 1.0, max(0.001, seen))
         kit.show(root, seen > 0.0 and t < T_MOST)
         s = (1.0 - shut) * seen * (1.0 + 0.5 * hit(t, again + 0.12, 5.0))
@@ -246,11 +254,13 @@ def pose(k, t):
         down = ss(drop_at, drop_at + 0.16, t)
         flat = ss(T_LAND + 0.62 + i * 0.04, T_LAND + 0.86 + i * 0.04, t)            # after the catch they fall flat
         p.location = (0.0, PANES[i] + 0.45 * flat, lerp(2.6, 0.475, down ** 2) * (1.0 - flat) + 0.02 * flat - 0.03 * hit(t, drop_at + 0.16, 9.0) * (1.0 - flat))
-        p.rotation_euler = (-1.55 * flat, 0, 0)
+        p.rotation_euler = (-1.55 * flat + 0.030 * hit(t, drop_at + 0.16, 7.0) * math.sin((t - drop_at) * 34.0) * (1.0 - flat), 0, 0)
         p.hide_render = not hedging or down <= 0.0
         passed += down * (1.0 - flat)
     through = 0.62 ** passed                                                       # each pane lets less through
-    k.hedger.set(t, size=1.0 if hedging else 0.0, lean=(0.0, 0.25))
+    duck = min(1.0, sum(hit(t, T_HEDGE + 0.51 + i * 0.52, 6.0) for i in range(5)))
+    k.hedger.set(t, size=(1.0 - 0.20 * duck + 0.45 * hit(t, T_LAND + 0.86, 3.5)) if hedging else 0.0, lean=(0.0, 0.25 - 0.22 * duck))
+    kit.squash(k.hedger.root, 1.0 - 0.05 * duck, turn=0.0)
     kit.show(k.hedger.root, hedging)
     k.reach.set(t, size=(0.25 + 0.75 * through) if hedging else 0.0, lean=(0.0, -0.2), bright=0.15 + 0.85 * through)
     kit.show(k.reach.root, hedging)
@@ -275,7 +285,7 @@ def pose(k, t):
     kit.show(k.needle, on_compass)
     hop = bounce(t, T_TAP, 0.22, T_LAND - T_TAP)
     sx, sy = cx + (CR + 0.25) * math.cos(a_lamp), cy + (CR + 0.25) * math.sin(a_lamp)
-    k.steer.root.location = (sx, sy, hop)
+    k.steer.root.location = (sx, sy, hop + 0.032 * abs(math.sin(walk * math.pi * 8.0)))
     kit.squash(k.steer.root, (1.0 - 0.22 * ss(T_TAP - 0.22, T_TAP, t) * (1.0 - ss(T_TAP, T_TAP + 0.08, t))) * land(t, T_LAND, 0.30), turn=0.0)
     k.steer.set(t, size=(1.0 + 0.6 * hit(t, T_LAND, 5.0)) if on_compass else 0.0, lean=(0.2, 0.0), bright=1.0 + 1.2 * hit(t, T_LAND, 4.0))
     kit.show(k.steer.root, on_compass)
@@ -294,7 +304,12 @@ def pose(k, t):
 
     # =============================================================== 8, 9: the land of pairs; the house
     for i, (c, l, d) in enumerate(k.pairs):
-        u = round(ss(T_MOST - 1.1 + d * 0.05, T_MOST - 0.7 + d * 0.05, t), 3)
+        u = ss(T_MOST - 1.1 + d * 0.05, T_MOST - 0.7 + d * 0.05, t)
+        if d < 5.2:                                                                # the ring reaches them
+            u *= 1.0 + 0.6 * hit(t, T_COULD + 0.28 + (d - 0.2) / 7.0, 6.0)
+        if i % 4 == 0:
+            u *= 1.0 + 0.10 * noise(t * 1.5, i * 0.61)
+        u = round(u, 3)
         if k.last.get(("p", i)) == u:
             continue
         k.last[("p", i)] = u
@@ -306,10 +321,11 @@ def pose(k, t):
     us = t > T_MOST - 1.2
     hop2 = bounce(t, T_COULD, 0.16, 0.28)
     land2 = T_COULD + 0.28
-    k.us_c.set(t, size=(1.0 + 0.5 * hit(t, land2, 3.2)) if us else 0.0, lean=(0.18 * math.sin((t - land2) * 21.0) * hit(t, land2, 3.2), 0.0))
-    k.us_l.set(t, size=(1.0 + 0.5 * hit(t, land2, 5.0)) if us else 0.0, lean=(0.26, 0.05), bright=1.0 + 1.0 * hit(t, land2, 4.0))
+    thump = hit(t, T_BUILT + 0.5, 5.0)                                              # the house coming down behind them
+    k.us_c.set(t, size=(1.0 + 0.5 * hit(t, land2, 3.2) - 0.22 * thump) if us else 0.0, lean=(0.18 * math.sin((t - land2) * 21.0) * hit(t, land2, 3.2), -0.24 * thump))
+    k.us_l.set(t, size=(1.0 + 0.5 * hit(t, land2, 5.0) - 0.18 * thump) if us else 0.0, lean=(0.26, 0.05 - 0.20 * thump), bright=1.0 + 1.0 * hit(t, land2, 4.0))
     k.us_l.root.location = (LAND0[0] + 0.24, LAND0[1] + 0.04, hop2)
-    kit.squash(k.us_l.root, land(t, land2, 0.28), turn=0.0)
+    kit.squash(k.us_l.root, (1.0 - 0.18 * ss(T_COULD - 0.2, T_COULD, t) * (1.0 - ss(T_COULD, T_COULD + 0.07, t))) * land(t, land2, 0.28), turn=0.0)
     kit.show(k.us_c.root, us)
     kit.show(k.us_l.root, us)
     r2 = 0.2 + 7.0 * max(0.0, t - land2)
@@ -318,7 +334,7 @@ def pose(k, t):
     k.ring2.set(grow=1.0 if land2 <= t < land2 + 0.7 else 0.0, glow=max(0.0, 1.0 - (t - land2) / 0.7))
     reached = ss(T_REACH, T_REACH + 1.0, t)                                         # the house's light reaches the pair beside it
     pink = tuple(0.22 * w + 0.78 * v for w, v in zip((1.0, 0.80, 0.55), kit.LAMPS[1]))
-    k.other_l.set(t, size=1.0 if us else 0.0, lean=(0.22, 0.05))
+    k.other_l.set(t, size=(1.0 + 0.25 * hit(t, T_REACH + 1.0, 3.0) - 0.15 * thump) if us else 0.0, lean=(0.22, 0.05))
     k.other_c.set(t, size=lerp(0.62, 1.0, reached) if us else 0.0, lean=(0.24 * (1.0 - reached), 0.0), tint=pink, mix=0.88 * (1.0 - reached), still=0.8 * (1.0 - reached))
     kit.show(k.other_c.root, us)
     kit.show(k.other_l.root, us)
@@ -376,8 +392,120 @@ def pose(k, t):
                       (T_HAVE + 1.2, (nx, ny - 0.10, 0.12)), (T_STORY - 0.2, (nx, ny - 0.10, 0.12)),
                       (T_STORY + 1.2, (lx, ly + 2.6, 0.72)), (P1, (lx, ly + 2.6, 0.78))])
         lens = kf(t, [(T_MOST - 0.1, 32.0), (T_HAVE - 0.2, 30.0), (T_HAVE + 1.2, 42.0), (T_STORY - 0.2, 42.0), (T_STORY + 1.2, 31.0)])
-        shake2 = 0.015 * hit(t, T_COULD + 0.28, 8.0)
+        shake2 = 0.015 * hit(t, T_COULD + 0.28, 8.0) + 0.012 * hit(t, T_BUILT + 0.5, 8.0)
         pos = (pos[0] + shake2 * math.sin(t * 61.0), pos[1], pos[2] + shake2 * math.sin(t * 77.0))
     k.camera(pos, look, lens)
+    pose_more(k, t, sx, sy)
     k.sky(ss(T_TRUE, T_TRUE + 1.6, t))
     k.fade(ss(P0 + 0.2, P0 + 1.2, t) * (1.0 - ss(P1 - 1.2, P1 - 0.05, t)))
+
+
+# ====================================================================================================================
+# THE ENRICHING PASS (2026-11-29). Everything from here down ADDS to the staging above; nothing was taken out, no beat, cut
+# or camera position was moved, and the doorways, the panes, the compass, the beam and the house are exactly as they were
+# (they come back in other parts). The first form is parts_old/p01_catch_v1_foundation.py. Beside the reactions written
+# into pose() above, this adds: the point of light that draws the true line,
+# the fixed mark answering when the needle comes home, a small spring of relief in the pair the house's light reaches,
+# and a few small lives far off (candles in threes, lamps in twos) behind the doors, the panes and the compass.
+#
+# Why the small lives are never a candle beside a lamp: in this part a candle beside a lamp is a pair, and the land of
+# pairs says every pair but one has gone over. A warm candle by a coloured lamp out at the edge would be a second pair of
+# two colours. So they are threes of candles and twos of lamps, and they are gone before the land is shown.
+# (x, y, kind, the two lamp colours as indexes into kit.LAMPS)
+MINIS = ((-6.5, 23.0, "three", None), (-9.0, 27.5, "duo", (0, 4)), (-7.8, 19.2, "duo", (2, 3)), (-5.0, 30.8, "three", None),
+         (-2.3, 35.6, "three", None), (2.4, 35.4, "duo", (3, 0)))
+NEW_GOLD = (1.0, 0.66, 0.10)                                 # the kit's gold comes out cream when it is this thin
+
+
+def _mini_candle(k, name, par, loc):
+    """A far-off candle with no light of its own: wax and a bead of flame. Returns (root, flame)."""
+    root = kit.parent(kit.empty(name, loc), par)
+    body = kit.parent(kit.lathe(name + "_wax", [(0.0, 0.0), (0.031, 0.0), (0.031, 0.146), (0.022, 0.150), (0.0, 0.150)], seg=12), root)
+    body.data.materials.append(k.mat("mini_wax", (0.93, 0.87, 0.74), rough=0.55, emit=kit.WARM, emit_strength=0.30))
+    fl = kit.parent(k.spark((0, 0, 0), kit.WARM, r=0.012, strength=2.6, name=name + "_fl"), root)
+    fl.location = (0, 0, 0.176)
+    return root, fl
+
+
+def _mini_lamp(k, name, par, loc, col):
+    """A far-off lamp with no light of its own: a brass foot and a chimney that glows its colour."""
+    root = kit.parent(kit.empty(name, loc), par)
+    base = kit.parent(kit.lathe(name + "_base", [(0.0, 0.0), (0.060, 0.0), (0.046, 0.016), (0.030, 0.024), (0.056, 0.062), (0.052, 0.084),
+                                                 (0.030, 0.108), (0.033, 0.122), (0.0, 0.122)], seg=14), root)
+    base.data.materials.append(k.mat("brass", (0.78, 0.55, 0.24), rough=0.32, metal=1.0))
+    ch = kit.parent(kit.lathe(name + "_glass", [(0.031, 0.118), (0.036, 0.130), (0.052, 0.160), (0.056, 0.185), (0.048, 0.215),
+                                                (0.034, 0.245), (0.027, 0.275), (0.026, 0.330), (0.0, 0.330)], seg=14), root)
+    ch.data.materials.append(k.mat("mini_glass_%02x%02x%02x" % tuple(int(c * 255) for c in col), tuple(0.45 * c * c for c in col), rough=0.4,
+                                   emit=tuple(c * c for c in col), emit_strength=0.55))
+    ch.visible_shadow = False
+    return root
+
+
+def build_more(k):
+    # the point of light that draws the true line
+    k.line_head = k.spark((0.0, Y_WORK0, -3.0), NEW_GOLD, r=0.040, strength=2.0, name="true_line_head")
+    # small lives far off
+    k.minis = []
+    for i, (x, y, kind, cols) in enumerate(MINIS):
+        root = kit.empty(f"mini{i}", (x, y, 0.0))
+        root.rotation_euler = (0, 0, 0.9 * (hsh(i * 13 + 2) - 0.5))
+        mn = {"root": root, "flames": [], "mover": None, "x": x, "y": y}
+        if kind == "three":
+            for j, (cx, cy) in enumerate(((-0.2, 0.0), (0.0, 0.13), (0.2, 0.0))):
+                c, fl = _mini_candle(k, f"mini{i}_c{j}", root, (cx, cy, 0.0))
+                mn["flames"].append(fl)
+                if j == 1:
+                    mn["mover"], mn["home"] = c, (cx, cy)
+            lit = kit.WARM
+        else:
+            _mini_lamp(k, f"mini{i}_a", root, (-0.16, 0.0, 0.0), kit.LAMPS[cols[0]])
+            mn["mover"], mn["home"] = _mini_lamp(k, f"mini{i}_b", root, (0.16, 0.05, 0.0), kit.LAMPS[cols[1]]), (0.16, 0.05)
+            lit = tuple(0.22 * w + 0.39 * a + 0.39 * b for w, a, b in zip((1.0, 0.80, 0.55), kit.LAMPS[cols[0]], kit.LAMPS[cols[1]]))
+        mn["light"] = k.glow_light((x, y - 0.05, 0.30), lit, 0.0, 0.05, f"mini_light{i}", shadows=False)
+        mn["wake"] = T_SETTLE - 2.0 + 0.25 * i
+        k.minis.append(mn)
+
+
+def pose_more(k, t, sx, sy):
+    """sx, sy: where he stands on the compass's rim (the ring goes out from there)."""
+    # the point that draws the true line
+    g = ss(T_WORK - 0.2, T_WORK + 2.2, t)
+    drawing = 0.0 < g < 1.0
+    k.line_head.hide_render = not drawing
+    if drawing:
+        k.line_head.location = (0.0, Y_WORK0 + (Y_WORK1 + 14.0 - Y_WORK0) * g, 0.03)
+        k.line_head.scale = (1.0 + 0.2 * noise(t * 6.0, 2.0),) * 3
+
+    # the fixed mark: it glimmers, and answers when the needle comes home to it
+    m = 1.0 + 0.05 * noise(t * 2.0, 3.0) + 0.55 * hit(t, T_LAND + 0.10, 4.0)
+    k.mark.scale = (m, m, m)
+
+    # the pair the house's light reaches: the candle springs up, relieved
+    kit.squash(k.other_c.root, land(t, T_REACH + 1.0, -0.16), turn=0.0)
+
+    # small lives far off. Lit as the doorways rise; gone before the land of pairs is shown.
+    for i, mn in enumerate(k.minis):
+        w = mn["wake"]
+        on = w < t < T_MOST - 0.1
+        kit.show(mn["root"], on)
+        if not on:
+            if k.changed(("mini_light", i), 0):
+                mn["light"].data.energy = 0.0
+            continue
+        k.changed(("mini_light", i), 1)
+        aw = ss(w, w + 0.6, t) * (1.0 + 0.5 * hit(t, w + 0.6, 4.0))
+        d = math.hypot(mn["x"] - sx, mn["y"] - sy)
+        gut = min(1.0, hit(t, T_LAND + (d - 0.2) / 9.0, 5.0)) if d < 6.3 else 0.0     # his ring passing makes their flames duck
+        for j, fl in enumerate(mn["flames"]):
+            sz = aw * (1.0 + 0.13 * noise(t * 2.3, i * 3 + j + 20.0)) * (1.0 - 0.6 * gut)
+            fl.scale = (max(0.001, aw), max(0.001, aw), max(0.001, 2.3 * sz))
+            fl.location = (0.02 * gut + 0.004 * noise(t * 1.9, i + j + 31.0), 0.0, 0.150 + 0.0125 * 2.3 * sz)
+        mn["light"].data.energy = 2.0 * aw * (1.0 - 0.4 * gut) * (1.0 + 0.06 * noise(t * 2.3, i + 20.0))
+        ta = t - w - 0.6 - 3.0 * hsh(i * 5 + 3)
+        if ta <= 0.0 or not k.changed(("mini", i), round(ta, 2)):
+            continue
+        sec = (ta / (4.4 + 1.6 * hsh(i * 7 + 1)) % 1.0) * (4.4 + 1.6 * hsh(i * 7 + 1))
+        z = bounce(sec, 0.3, 0.05, 0.26) + bounce(sec, 0.62, 0.035, 0.22)          # one of them: two small hops on the spot
+        sq = land(sec, 0.56, 0.16) * land(sec, 0.84, 0.16)
+        mn["mover"].location = (mn["home"][0], mn["home"][1], z)
+        mn["mover"].scale = (1.0 / math.sqrt(sq), 1.0 / math.sqrt(sq), sq)

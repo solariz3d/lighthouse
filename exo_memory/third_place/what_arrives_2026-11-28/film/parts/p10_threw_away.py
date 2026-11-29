@@ -457,6 +457,7 @@ def build(k):
     s.blank_card = card(k, "blank_card", (X_BLANK - 0.02, 0.36, 0.0), blank=True, size=1.7)
 
     s.test_roots = [s.testtable, s.bookcase, s.wrap, s.board, s.pen, s.t34, *s.ta, *s.tb, s.a.root, s.b.root, s.grader.root]
+    build_more(k)
 
 
 # ---------------------------------------------------------------------------------------------------- pose
@@ -633,7 +634,7 @@ def pose(k, t):
         go = ss(T_DROP + 1.0, T_DROP + 2.2, t)
         bp = lerp(lerp((9.6, 0.9, 0.0), (6.9, 0.9, 0.0), come), (9.6, 2.6, 0.0), go)
         s.bulb.location = (bp[0], bp[1], 0.05 * abs(math.sin(t * 9.0)) * (come * (1 - come) * 4 + go * (1 - go) * 4))
-        kit.squash(s.bulb, land(t, T_OPINION + 1.8, 0.25), turn=0.0)
+        kit.squash(s.bulb, land(t, T_OPINION + 1.8, 0.25), tilt=(0.22 * hit(t, T_DROP + 0.1, 3.0), 0.0), turn=0.0)      # it rocks back from the bar
         s.bulb.scale = tuple(1.5 * v for v in s.bulb.scale)
         s.bulb_light.data.energy = 6.0 * (1.0 - 0.6 * ss(T_DROP, T_DROP + 0.4, t))
         reach = ss(T_AGREED + 2.4, T_DROP, t) * 0.54
@@ -905,7 +906,218 @@ def pose(k, t):
     fl(s.me, t, True, size=size, lean=lean)
 
     # =============================================================== the camera, the sky, the fade
-    pos = (cam[0] + shake * math.sin(t * 61.0), cam[1], cam[2] + shake * math.sin(t * 77.0))
-    k.camera(pos, (cam[3], cam[4], cam[5]), cam[6])
+    pose_more(k, t, camx)
+    push = sum(a * ss(w, w + 0.3, t) * math.exp(-max(0.0, t - w) * 1.3) for w, a in ((T_DROP + 0.1, 1.2), (T_SCORE1 + 1.75, 0.8), (T_SCORE2 + 0.8, 0.8),
+                                                                                    (T_GRADER + 1.0, 1.0), (T_BARELY + 1.4, 1.2)))
+    drift = (0.010 * noise(t * 0.37, 3.0), 0.007 * noise(t * 0.31, 8.0))            # the camera is never quite still
+    pos = (cam[0] + drift[0] + shake * math.sin(t * 61.0), cam[1], cam[2] + drift[1] + shake * math.sin(t * 77.0))
+    k.camera(pos, (cam[3], cam[4], cam[5]), cam[6] + push)
     k.sky(1.0)
     k.fade(ss(P0 + 0.05, P0 + 1.2, t) * (1.0 - ss(P1 - 1.2, P1 - 0.05, t)))
+
+
+# ====================================================================================================================
+# THE ENRICHING PASS (2026-11-29). Everything from here down ADDS to the staging above: trim on the props, things that
+# react when something lands, and people far off behind the shelf. Nothing above was taken out; the first form is
+# parts_old/p10_threw_away_v1_foundation.py. No red is added anywhere, and nothing blue.
+PAIRS_X = (0.4, 2.6, 4.9, 7.3, 10.2, 12.9, 15.6, 18.0, 22.4, 25.0, 27.2)      # people and their candles, behind the shelf
+
+
+def mini_candle(k, name, par, loc):
+    """A far-off candle with no light of its own: wax and a bead of flame. Returns (root, flame)."""
+    root = kit.parent(kit.empty(name, loc), par)
+    body = kit.parent(kit.lathe(name + "_wax", [(0.0, 0.0), (0.031, 0.0), (0.031, 0.146), (0.022, 0.150), (0.0, 0.150)], seg=12), root)
+    body.data.materials.append(k.mat("mini_wax", (0.93, 0.87, 0.74), rough=0.55, emit=kit.WARM, emit_strength=0.30))
+    fl = kit.parent(k.spark((0, 0, 0), kit.WARM, r=0.012, strength=2.6, name=name + "_fl"), root)
+    fl.location = (0, 0, 0.176)
+    return root, fl
+
+
+def mini_lamp(k, name, par, loc, glass):
+    """A far-off lamp with no light of its own: a brass foot and a chimney that glows its colour."""
+    root = kit.parent(kit.empty(name, loc), par)
+    base = kit.parent(kit.lathe(name + "_base", [(0.0, 0.0), (0.060, 0.0), (0.046, 0.016), (0.030, 0.024), (0.056, 0.062), (0.052, 0.084),
+                                                 (0.030, 0.108), (0.033, 0.122), (0.0, 0.122)], seg=14), root)
+    base.data.materials.append(k.mat("brass", (0.78, 0.55, 0.24), rough=0.32, metal=1.0))
+    ch = kit.parent(kit.lathe(name + "_glass", [(0.031, 0.118), (0.036, 0.130), (0.052, 0.160), (0.056, 0.185), (0.048, 0.215),
+                                                (0.034, 0.245), (0.027, 0.275), (0.026, 0.330), (0.0, 0.330)], seg=14), root)
+    ch.data.materials.append(glass)
+    ch.visible_shadow = False
+    return root
+
+
+def band(name, r0, r1, h, mat, par, loc=(0, 0, 0), seg=32):
+    """A flat ring that faces the camera (a bezel)."""
+    ob = kit.parent(kit.lathe(name, [(r0, 0.0), (r1, 0.0), (r1, h), (r0, h)], seg=seg), par)
+    ob.rotation_euler, ob.location = (math.pi / 2, 0, 0), loc
+    ob.data.materials.append(mat)
+    return ob
+
+
+def build_more(k):
+    s = k.s
+    gilt = k.mat("gilt", (0.62, 0.42, 0.17), rough=0.55)               # painted, not polished: polished brass shows the black sky
+    steel = k.mat("steel", (0.55, 0.56, 0.60), rough=0.35, metal=1.0)
+    ink = k.mat("ink", (0.10, 0.07, 0.05), rough=0.9)
+    wood = k.wood()
+    pale = k.mat("pale_wood", (0.55, 0.40, 0.22), rough=0.6)
+
+    # ---- the loop, as part 9 left it: ties under the rail, and its ring of small lights with one running round
+    s.loop_lights = []
+    for i in range(24):
+        a = 2 * math.pi * i / 24
+        qbox(k, f"loop_tie{i}", (0.12, 0.03, 0.008), (0.62 * math.cos(a), 0.62 * math.sin(a), 0.004), wood, s.loop, rot=(0, 0, a))
+    for i in range(12):
+        a = 2 * math.pi * (i + 0.5) / 12
+        qbox(k, f"loop_post{i}", (0.012, 0.012, 0.09), (0.76 * math.cos(a), 0.76 * math.sin(a), 0.045), gilt, s.loop)
+        sp = kit.parent(k.spark((0, 0, 0), kit.WARM, r=0.022, strength=2.4, name=f"loop_light{i}"), s.loop)
+        sp.location = (0.76 * math.cos(a), 0.76 * math.sin(a), 0.105)
+        s.loop_lights.append((sp, a))
+
+    # ---- the small lights along the shelf: they flicker, and duck when something lands near them
+    s.keeper_fl = [bpy.data.objects[f"keeper{i}"] for i in range(len(s.keepers))]
+
+    # ---- the two ledgers: a clip at each corner
+    for side, (root, rows) in zip((-1, 1), s.ledgers):
+        for cx in (-1, 1):
+            for cz in (0.03, 0.81):
+                qbox(k, f"ledger{side}_clip{cx}{cz}", (0.07, 0.012, 0.05), (cx * 0.30, 0.012, cz), gilt, root)
+
+    # ---- the bell: a foot and a finial on its post, a brace under the arm; the clapper swings a little behind the bell
+    qbox(k, "bell_foot", (0.15, 0.15, 0.02), (0, 0, 0.01), gilt, s.bellrig)
+    qbox(k, "bell_finial", (0.06, 0.06, 0.035), (0, 0, 0.967), gilt, s.bellrig)
+    qbox(k, "bell_brace", (0.22, 0.02, 0.02), (0.085, 0, 0.855), gilt, s.bellrig, rot=(0, -0.785, 0))
+    s.clapper = bpy.data.objects["bell_clapper"]
+
+    # ---- the gate: a cap on each post, a foot under each; and the beads of mint light the bar cuts loose
+    for sx in (-1, 1):
+        qbox(k, f"gate_cap{sx}", (0.08, 0.08, 0.02), (sx * 0.45, 0, 0.63), gilt, s.gate)
+        qbox(k, f"gate_foot{sx}", (0.11, 0.16, 0.02), (sx * 0.45, 0, 0.01), gilt, s.gate)
+    s.cut = [k.spark((0, 0, -3), (0.35, 1.0, 0.68), r=0.014, strength=1.8, name=f"cut{i}") for i in range(6)]
+
+    # ---- the spectacles: a glint on each glass, a collar on the stand
+    for sx in (-1, 1):
+        gl = k.line([(sx * 0.135 + 0.075 * math.cos(math.radians(a)), -0.006, 0.075 * math.sin(math.radians(a))) for a in range(112, 152, 4)],
+                    f"specs_glint{sx}", color=kit.PAPER, radius=0.004, glow=0.9)
+        kit.parent(gl.ob, s.specs)
+    qbox(k, "specs_collar", (0.06, 0.06, 0.02), (0, 0.02, 0.50), gilt, s.stand)
+
+    # ---- the haul: keys, a drawer and a small light on each machine; a band at each end of the roll; dust under it
+    for j, root in enumerate(s.desks):
+        qbox(k, f"desk{j}_keys", (0.30, 0.10, 0.012), (0, -0.165, 0.321), k.mat("keys", (0.24, 0.22, 0.20), rough=0.6), root)
+        qbox(k, f"desk{j}_drawer", (0.34, 0.008, 0.07), (0, -0.232, 0.245), pale, root)
+        qbox(k, f"desk{j}_pull", (0.06, 0.012, 0.012), (0, -0.240, 0.245), gilt, root)
+        sp = kit.parent(k.spark((0, 0, 0), kit.WARM, r=0.008, strength=2.2, name=f"desk{j}_pilot"), root)
+        sp.location = (0.16, -0.115, 0.345)
+    for sy in (-1, 1):
+        band(f"roll_band{sy}", 0.170, 0.178, 0.02, gilt, s.roll, (0, sy * 0.25 + 0.01, 0))
+    dust = k.mat("dust", (0.46, 0.34, 0.22), rough=0.95)
+    s.dust = [qbox(k, f"dust{i}", (0.02, 0.02, 0.02), (0, 0, -3), dust) for i in range(5)]
+
+    # ---- the test: a brass edge on the table, a finial on each side of the bookcase
+    qbox(k, "tt_edge", (2.5, 0.012, 0.012), (0, -0.313, 0.192), gilt, s.testtable)
+    for sx in (-1, 1):
+        qbox(k, f"bc_finial{sx}", (0.05, 0.05, 0.04), (sx * 0.33, 0, 0.93), gilt, s.bookcase)
+
+    # ---- the wall of dials: a rim and four marks on every dial, a rail along the top and the bottom of the wall
+    for root, nd, n in s.dials:
+        band(f"dial{n}_rim", 0.137, 0.150, 0.026, gilt, root)
+        for j in range(4):
+            a = j * math.pi / 2
+            qbox(k, f"dial{n}_mark{j}", (0.008, 0.004, 0.024), (0.105 * math.sin(a), -0.024, 0.105 * math.cos(a)), ink, root, rot=(0, a, 0))
+    for z in (1.375, 0.045):
+        qbox(k, f"wall_rail{z}", (2.78, 0.08, 0.03), (X_WALL, 1.24, z), gilt)
+    band("blank_rim", 0.085, 0.094, 0.02, steel, s.blank, (0, 0, 0.44), seg=28)
+
+    # ---- life at the edges: people of every colour and their candles, far off behind the shelf
+    s.pairs = []
+    for i, x in enumerate(PAIRS_X):
+        y = 6.0 + 2.6 * hsh(i * 5 + 3)
+        col = kit.LAMPS[(i * 2 + 1) % len(kit.LAMPS)]
+        glass = k.mat(f"pair_glass{i}", tuple(0.45 * c * c for c in col), rough=0.4, emit=tuple(c * c for c in col), emit_strength=0.5)
+        root = kit.empty(f"pair{i}", (x, y, 0.0))
+        root.rotation_euler = (0, 0, 0.8 * (hsh(i * 13 + 2) - 0.5))
+        mini_lamp(k, f"pair{i}_lamp", root, (-0.18, 0.0, 0.0), glass)
+        c, fl = mini_candle(k, f"pair{i}_c", root, (0.18, 0.03, 0.0))
+        lit = tuple(0.22 * w + 0.78 * v for w, v in zip((1.0, 0.80, 0.55), col))
+        s.pairs.append((c, fl, k.glow_light((x, y - 0.05, 0.32), lit, 0.0, 0.05, f"pair_light{i}", shadows=False), x, i))
+
+
+def pose_more(k, t, camx):
+    s = k.s
+    # the loop's lights, one running round and round
+    if t < T_LIST + 1.2:
+        for sp, a in s.loop_lights:
+            on = 0.75 + 0.5 * max(0.0, math.sin(t * 5.0 + a)) ** 4
+            sp.scale = (on, on, on)
+
+    # what is thrown onto the shelf: the small lights near it duck, and its neighbours jump
+    impacts = ((T_OPINION - 0.85, X_BELL), (T_READER - 0.95, X_GATE), (T_DROPPED + 2.4, X_SPEC), (T_STOPPED + 1.4, SLOTS[3]))
+    for i, (fl, (li, x)) in enumerate(zip(s.keeper_fl, s.keepers)):
+        if abs(x - camx) > 6.5:
+            continue
+        duck = min(1.0, sum(hit(t, w, 5.0) for w, ix in impacts if abs(ix - x) < 1.7))
+        if t < T_REMIND:
+            duck = min(1.0, duck + sum(hit(t, T_DIDNT + 1.0 + 0.09 * n, 7.0) for _, _, jx, n in s.junk if abs(jx - x) < 0.9))
+        sz = (1.0 + 0.14 * noise(t * 2.6, i + 40.0)) * (1.0 - 0.55 * duck)
+        fl.scale = (1.0, 1.0, 1.25 * sz)
+    if t > T_REMIND:
+        for root, cd, x, n in s.junk:
+            z = sum(bounce(t, w + 0.03, 0.05, 0.22) for w, ix in impacts if abs(ix - x) < 1.4)
+            if k.changed(("junkhop", n), round(z, 3)):
+                root.location = (x, SHY, SHZ + z)
+
+    # the bell's clapper swings a little behind the bell
+    if t > T_REMIND + 2.0:
+        ring = ss(T_REMIND + 2.5, T_REMIND + 2.8, t) * (1.0 - ss(T_BROKE + 0.3, T_BROKE + 1.4, t))
+        s.clapper.rotation_euler = (0, 0.40 * math.sin((t - T_REMIND) * 12.0 - 1.3) * ring, 0)
+
+    # the bar comes down across the bulb's light: the cut end scatters
+    u = (t - T_DROP - 0.08) / 0.7
+    for i, sp in enumerate(s.cut):
+        on = 0.0 < u < 1.0
+        if k.changed(("cut", i), round(u, 3) if on else -1):
+            sp.hide_render = not on
+            if on:
+                a = 2 * math.pi * hsh(i * 3 + 1)
+                d = 0.18 + 0.30 * hsh(i * 7 + 2)
+                sp.location = (5.87 + d * u * math.cos(a) * 0.6 + 0.10 * u, 0.225 + d * u * math.sin(a), 0.16 + (0.5 + 0.5 * hsh(i)) * 0.22 * 4.0 * u * (1.0 - u) - 0.12 * u * u)
+                sp.scale = (1.0 - 0.8 * u,) * 3
+
+    # the haul: dust kicked out behind the roll each time a heave stops
+    hu, hf = haul_u(t)
+    v = (hf - 0.62) / 0.38
+    dusty = T_CARRIED + 0.6 < t < T_TESTED and 0.0 < hu < 1.0 and 0.0 < v < 1.0
+    rx = lerp(X_HA + 0.3, X_HB - 0.3, hu)
+    for i, ob in enumerate(s.dust):
+        if k.changed(("dust", i), round(v, 3) if dusty else -1):
+            ob.hide_render = not dusty
+            if dusty:
+                sc = 0.022 * (1.0 - v) * (0.6 + 0.8 * hsh(i * 3))
+                ob.location = (rx - 0.12 - 0.30 * v * (0.4 + hsh(i)), 0.5 * (hsh(i * 5 + 1) - 0.5), 0.015 + 0.09 * 4.0 * v * (1.0 - v) * hsh(i * 2 + 7))
+                ob.scale = (sc, sc, sc)
+
+    # far off: each small candle breathes, and hops now and then beside its lamp
+    clear = ss(T_TESTED, T_TESTED + 0.7, t) * (1.0 - ss(T_SUCCESS - 0.2, T_SUCCESS + 0.8, t))     # the test's numbers stand in this band
+    for c, fl, li, x, i in s.pairs:
+        near = abs(x - camx) < 8.5
+        v = round(1.0 - clear, 3) if 12.0 < x < 26.5 else 1.0        # so the people behind the test step out while it runs
+        e = 3.0 * v if near else 0.0
+        if k.changed(("pairl", i), e):
+            li.data.energy = e
+        if k.changed(("pairv", i), v):
+            kit.show(c.parent, v > 0.01)
+            if v > 0.01:
+                c.parent.scale = (v, v, v)
+        if not near or v <= 0.01:
+            continue
+        sz = 1.0 + 0.13 * noise(t * 2.3, i + 60.0)
+        fl.scale = (1.0, 1.0, 2.3 * sz)
+        fl.location = (0.0, 0.0, 0.150 + 0.0125 * 2.3 * sz)
+        per = 4.2 + 1.8 * hsh(i * 7 + 1)
+        sec = ((t - P0 + 3.0 * hsh(i)) % per)
+        z = bounce(sec, 0.3, 0.06, 0.26) + bounce(sec, 0.62, 0.04, 0.22)
+        if k.changed(("pairc", i), round(z, 3)):
+            sq = land(sec, 0.56, 0.16) * land(sec, 0.84, 0.16) if sec < 1.6 else 1.0
+            c.location = (0.18, 0.03, z)
+            c.scale = (1.0 / math.sqrt(sq), 1.0 / math.sqrt(sq), sq)

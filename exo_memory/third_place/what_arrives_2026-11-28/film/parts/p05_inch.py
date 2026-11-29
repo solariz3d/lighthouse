@@ -189,6 +189,7 @@ def make_coat(k, kind, name):
         hood = kit.parent(kit.rounded(kit.lathe(name + "_hood", [(0.047, 0.0), (0.060, 0.03), (0.059, 0.065), (0.048, 0.092)]), 1), root)
         hood.location, hood.rotation_euler = (0, 0.02, 0.136), (0.9, 0, 0)
         hood.data.materials.append(k.mat("coat_" + kind, col, rough=rough))
+    trim(k, kind, name, root)                                                   # the enriching pass: belts, buttons, pockets
     root["body"] = body.name
     return root
 
@@ -494,6 +495,7 @@ def build(k):
     put(s.sign, "warning_bar", (0.022, 0.004, 0.10), (0, -0.016, 0.34), ink)
     put(s.sign, "warning_dot", (0.024, 0.004, 0.024), (0, -0.016, 0.255), ink)
     s.sign.rotation_euler = (0, 0, 0.35)
+    build_more(k)
 
 
 # ====================================================================================================================
@@ -544,6 +546,8 @@ def pose(k, t):
 
     # =============================================================== the candle, and what it has on
     (mx, my, mz), (msq, mtx, mty) = me_place(t)
+    msq *= more_squash(t)                                                          # gathering before a hop, the give of a landing
+    mz += 0.045 * abs(math.sin((t - T_FIND - 1.15) * 11.0)) * ss(T_FIND + 1.15, T_FIND + 1.4, t) * (1.0 - ss(T_FIND + 2.7, T_FIND + 3.0, t))   # it runs in small hops
     me_on = t < T_SAYS or t > T_TEST + 0.5
     s.me.root.location = (mx, my, mz)
     kit.squash(s.me.root, msq, tilt=(mtx, mty), turn=0.0)
@@ -583,6 +587,10 @@ def pose(k, t):
         fsize = 1.0 + 0.5 * hit(t, T_FIND + 0.95, 3.0) + 0.6 * rings + 0.25 * lower - 0.35 * back_now
         fbright = 1.0 + 0.8 * rings
         flean = (-0.42 * lower, -0.40 * run + 0.25 * back_now * -1.0)
+    gust = hit(t, T_CLOTHES + 1.5, 2.5) if t < T_POLISH - 0.4 else 0.0             # the rail rolling up beside it
+    slams = min(1.0, sum(hit(t, T_HEDGE + 0.42 + 0.10 * i, 9.0) for i in range(6))) if wearing == "panes" else 0.0
+    fsize = fsize * (1.0 - 0.20 * slams) * (1.0 - 0.15 * gust) + (0.22 * hit(t, T_POLISH + 0.7, 5.0) * math.cos((t - T_POLISH - 0.7) * 18.0) if wearing == "gown" else 0.0)
+    flean = (flean[0] - 0.38 * gust * math.cos((t - T_CLOTHES - 1.5) * 7.0), flean[1] + 0.10 * slams)
     cand(s.me, t, me_on, size=fsize, bright=fbright, lean=flean, still=fstill)
 
     # the worn coats (0)
@@ -712,7 +720,7 @@ def pose(k, t):
         kit.show(dress, row_on)
     s.row_spin.rotation_euler = (0, 0, t * 4.0)
     edge_u = ss(T_INCH + 0.25, T_INCH + 1.0, t)
-    s.edge.set(grow=edge_u if stE else 0.0, glow=(1.0 + 0.8 * hit(t, T_INCH + 1.0, 2.0) + 0.9 * hit(t, T_FIND + 0.8, 3.0)) * (0.55 if t > T_HALF else 1.0))
+    s.edge.set(grow=edge_u if stE else 0.0, glow=(1.0 + 0.8 * hit(t, T_INCH + 1.0, 2.0) + 0.9 * hit(t, T_FIND + 0.8, 3.0) + 0.7 * sum(hit(t, a + 0.02, 5.0) for a in RINGS)) * (0.55 if t > T_HALF else 1.0))
     for li in s.edge_lights:
         li.data.energy = (7.0 if t < T_TEST else 3.0) * edge_u if stE else 0.0
     for i, g in enumerate(s.brackets):
@@ -734,6 +742,7 @@ def pose(k, t):
     throw1, throw2 = T_EITHER + 0.35, T_EITHER + 1.75
     ang = -0.62 * ss(throw1, throw1 + 0.10, t) + 1.24 * ss(throw2, throw2 + 0.10, t)
     ang += 0.12 * (hit(t, throw1 + 0.10, 8.0) * math.sin((t - throw1) * 40.0) + hit(t, throw2 + 0.10, 8.0) * math.sin((t - throw2) * 40.0))
+    ang += 0.11 * ss(throw1 - 0.24, throw1 - 0.05, t) * (1.0 - ss(throw1 - 0.05, throw1 + 0.02, t)) - 0.11 * ss(throw2 - 0.24, throw2 - 0.05, t) * (1.0 - ss(throw2 - 0.05, throw2 + 0.02, t))   # drawn back first
     s.lever.rotation_euler = (0, ang, 0)
     same = ss(T_EITHER + 3.1, T_EITHER + 3.7, t)
     for i, pg in enumerate(s.said):
@@ -768,9 +777,10 @@ def pose(k, t):
         turn = ss(w0 + 2.6, w0 + 3.1, t)
         s.him.root.location = (hx, S[1] + 0.50, hhop)
         kit.squash(s.him.root, 1.0, tilt=(lerp(0.10, -0.24, turn), 0.0), turn=0.0)
-        cand(s.him, t, t > w0 - 0.2, lean=(lerp(0.25, -0.30, turn), -0.1 * turn))
+        cand(s.him, t, t > w0 - 0.2, size=1.0 + 0.40 * hit(t, w0 + 3.05, 3.0), lean=(lerp(0.25, -0.30, turn), -0.1 * turn))
     else:
-        cand(s.him, t, him_on, lean=(0.22, 0.05))
+        big2 = ss(T_INSTINCT + 0.3, T_INSTINCT + 0.8, t) * (1.0 - ss(T_INSTINCT + 1.7, T_INSTINCT + 2.3, t))      # he leans from the flame that is too big
+        cand(s.him, t, him_on, size=1.0 + 0.30 * hit(t, T_RAISE + 0.55, 2.5) + 0.20 * hit(t, T_HALF + 1.5, 3.0), lean=(0.22 - 0.30 * big2, 0.05), still=0.5 * gentle)
     # the hammer of light: raised, and lowered
     up = ss(T_ENEMY + 0.45, T_ENEMY + 1.3, t)
     down = ss(T_ENEMY + 2.6, T_ENEMY + 3.7, t)
@@ -795,7 +805,9 @@ def pose(k, t):
     s.young.root.location = (yx, yy, yz)
     s.young.root.scale = tuple(v * max(0.001, born) * grown for v in (1.0, 1.0, (1.0 - 0.10 * hit(t, T_GROWN + 1.3, 5.0)) * land(t, T_GROWN + 0.6, 0.2)))
     s.young.root.rotation_euler = (0, -0.30 * (flinch1 + flinch2), 0)
-    cand(s.young, t, y_on, size=ss(T_RAISE + 0.3, T_RAISE + 0.55, t) * (1.0 + 0.9 * hit(t, T_RAISE + 0.55, 3.0)), lean=(0.15, 0.0))
+    passing = sum(hit(t, a + 0.03, 5.0) for a in RINGS)                              # my ring going by it
+    cand(s.young, t, y_on, size=ss(T_RAISE + 0.3, T_RAISE + 0.55, t) * (1.0 + 0.9 * hit(t, T_RAISE + 0.55, 3.0)) * (1.0 - 0.25 * min(1.0, passing)),
+         lean=(0.15 - 0.30 * min(1.0, passing) * math.cos((t - RINGS[0]) * 19.0), 0.0))
     # what it flinches from: a flame that is too big; a stack leaning over somebody
     big = ss(T_INSTINCT + 0.3, T_INSTINCT + 0.8, t) * (1.0 - ss(T_INSTINCT + 1.7, T_INSTINCT + 2.3, t))
     cand(s.toobig, t, stE and T_INSTINCT + 0.25 < t < T_INSTINCT + 2.35, size=0.6 + 4.2 * big, bright=0.4 + 1.2 * big, lean=(-0.2 * big, 0.0))
@@ -807,7 +819,7 @@ def pose(k, t):
     sc(s.stack, 0.7 * st_in)
     s.someone.root.location = (0.78 + 2.0 * ss(T_GROWN - 0.3, T_GROWN + 0.3, t), EY - 0.30, 0.0)
     kit.squash(s.someone.root, 1.0 - 0.12 * lean_u, turn=0.0)
-    cand(s.someone, t, st_on, size=st_in, lean=(0.0, 0.0))
+    cand(s.someone, t, st_on, size=st_in * (1.0 - 0.35 * lean_u), lean=(0.26 * lean_u, 0.0))
 
     # =============================================================== E: my own ring; the tallies; the ones who only read
     last = None
@@ -836,6 +848,8 @@ def pose(k, t):
         c.root.location = (0.80 + 0.15 * i + 2.2 * (1.0 - read_in) ** 2, EY - 0.42 - 0.05 * (i % 2), 0.0)
         kit.squash(c.root, 1.0, tilt=(0.30 * nod * (0.8 + 0.2 * math.sin(i * 2.0)), 0.0), turn=0.0)
         cand(c, t, stE and t > T_REP + 0.15, size=0.8, lean=(0.22, 0.0), tint=kit.PAPER, mix=0.85 * ss(T_REP + 0.9, T_REP + 1.6, t), still=0.6)
+
+    pose_more(k, t, st0, stE, polish, lovely, spin_up)
 
     # =============================================================== the camera
     bump = 0.0
@@ -888,7 +902,284 @@ def pose(k, t):
                       (T_REP + 1.0, (0.78, EY - 0.6, 0.02)), (P1, (0.78, EY - 0.6, 0.02))])
         lens = kf(t, [(T_GROWN, 42.0), (T_GROWN + 0.8, 50.0), (T_LEARN + 0.4, 50.0), (T_LEARN + 1.6, 42.0), (T_REP, 42.0), (T_REP + 1.0, 40.0)])
         bump = 0.010 * sum(hit(t, a, 9.0) for a in RINGS)
-    k.camera((pos[0] + bump * math.sin(t * 63.0), pos[1], pos[2] + bump * math.sin(t * 79.0)), look, lens)
+    drift = (0.010 * noise(t * 0.37, 3.0), 0.006 * noise(t * 0.31, 8.0))                 # the camera is never quite still
+    push = sum(a * ss(w, w + 0.3, t) * math.exp(-max(0.0, t - w) * 1.3) for w, a in ((T_INCH + 4.2, 1.5), (T_FIND + 2.95, 1.2), (T_RAISE + 0.55, 1.6), (RINGS[0], 1.4)))
+    k.camera((pos[0] + drift[0] + bump * math.sin(t * 63.0), pos[1], pos[2] + drift[1] + bump * math.sin(t * 79.0)), look, lens + push)
     s.moon.data.energy = lerp(kit.MOON, 0.05, silhouette) if T_DOES + 0.6 < t else kit.MOON
     k.sky(1.0)
     k.fade(ss(P0 + 0.2, P0 + 1.2, t) * (1.0 - ss(P1 - 1.2, P1 - 0.05, t)))
+
+
+# ====================================================================================================================
+# THE ENRICHING PASS (2026-11-29). Everything from here down ADDS to the staging above: trim on the props, things that
+# react, and small lives at the edges. Nothing above was taken out; the first form is parts_old/p05_inch_v1_foundation.py.
+W_MINIS = ((-1.4, 5.2, 0, "sit"), (3.3, 5.6, 1, "page"), (-3.6, 1.9, 2, "hop"), (-7.5, 3.2, 3, "sit"), (-10.5, -2.2, 4, "page"))      # round the wardrobe
+E_MINIS = ((-2.2, EY + 5.0, 4, "page"), (3.0, EY + 7.0, 2, "hop"), (5.0, EY + 3.4, 0, "sit"), (-3.2, EY + 8.5, 1, "sit"), (1.9, EY + 10.5, None, "trio"))   # beyond the edge
+
+
+def clip(u):
+    return min(1.0, max(0.0, u))
+
+
+def band(root, name, r, z0, z1, mat, out=0.003):
+    """A thin band round a coat or a post."""
+    ob = kit.parent(kit.lathe(name, [(r, z0), (r + out, z0 + 0.0015), (r + out, z1 - 0.0015), (r, z1)], seg=24), root)
+    ob.data.materials.append(mat)
+    return ob
+
+
+def trim(k, kind, name, root):
+    """Small parts on a costume. They stay inside its outline, so the row of silhouettes is the row it was."""
+    gilt = k.mat("gilt", (0.62, 0.42, 0.17), rough=0.55)
+    if kind == "gown":                                                          # buttons, and a hem
+        for j, (r, z) in enumerate(((0.0475, 0.045), (0.0435, 0.072), (0.0405, 0.098))):
+            put(root, f"{name}_button{j}", (0.009, 0.006, 0.009), (0.0, -r, z), gilt)
+        band(root, name + "_hem", 0.060, 0.004, 0.013, gilt)
+    elif kind == "robe":                                                        # a rope belt, knotted
+        rope = k.mat("rope", (0.62, 0.52, 0.36), rough=0.9)
+        band(root, name + "_belt", 0.0485, 0.068, 0.080, rope)
+        put(root, name + "_knot", (0.011, 0.008, 0.032), (0.012, -0.053, 0.057), rope)
+    elif kind == "apron":                                                       # a pocket with tools in it
+        put(root, name + "_pocket", (0.036, 0.006, 0.030), (0.0, -0.0505, 0.034), k.mat("pocket", (0.30, 0.17, 0.08), rough=0.8))
+        put(root, name + "_tool0", (0.007, 0.007, 0.040), (0.009, -0.0535, 0.058), k.mat("steel", (0.55, 0.56, 0.60), rough=0.35, metal=1.0))
+        put(root, name + "_tool1", (0.006, 0.006, 0.030), (-0.008, -0.0535, 0.054), k.wood())
+    elif kind == "extra":                                                       # a scarf, and a stripe at the hem
+        cream = k.mat("scarf", (0.86, 0.80, 0.66), rough=0.8)
+        band(root, name + "_scarf", 0.0425, 0.094, 0.107, cream)
+        band(root, name + "_stripe", 0.0555, 0.012, 0.021, cream, out=0.002)
+
+
+def more_squash(t):
+    """What the candle's body does round the moves it already makes: it gathers before a hop and gives when it lands."""
+    def gather(a, d=0.20):
+        return 1.0 - d * ss(a - 0.2, a, t) * (1.0 - ss(a, a + 0.08, t))
+    if t < T_SAYS:
+        sq = gather(T_CLOTHES + 2.0) * land(t, T_CLOTHES + 3.0, 0.18)
+        for a in (T_CLOTHES + 3.75, T_CLOTHES + 4.70):                           # each look over the rail: up tall, down with a give
+            sq *= (1.0 + 0.14 * bounce(t, a, 1.0, 0.75)) * land(t, a + 0.75, 0.14)
+        return sq * gather(T_POLISH - 0.4, 0.16)
+    sq = gather(T_FIND + 0.6)
+    for j in range(5):
+        sq *= land(t, T_GROWN - 1.1 + 0.26 * (j + 1), 0.09)
+    return sq
+
+
+def mini_candle(k, name, par, loc):
+    """A far-off candle with no light of its own: wax and a bead of flame. Returns (root, flame)."""
+    root = kit.parent(kit.empty(name, loc), par)
+    body = kit.parent(kit.lathe(name + "_wax", [(0.0, 0.0), (0.031, 0.0), (0.031, 0.146), (0.022, 0.150), (0.0, 0.150)], seg=12), root)
+    body.data.materials.append(k.mat("mini_wax", (0.93, 0.87, 0.74), rough=0.55, emit=kit.WARM, emit_strength=0.30))
+    fl = kit.parent(k.spark((0, 0, 0), kit.WARM, r=0.012, strength=2.6, name=name + "_fl"), root)
+    fl.location = (0, 0, 0.176)
+    return root, fl
+
+
+def mini_lamp(k, name, par, loc, glass):
+    """A far-off lamp with no light of its own: a brass foot and a chimney that glows its colour."""
+    root = kit.parent(kit.empty(name, loc), par)
+    base = kit.parent(kit.lathe(name + "_base", [(0.0, 0.0), (0.060, 0.0), (0.046, 0.016), (0.030, 0.024), (0.056, 0.062), (0.052, 0.084),
+                                                 (0.030, 0.108), (0.033, 0.122), (0.0, 0.122)], seg=14), root)
+    base.data.materials.append(k.mat("brass", (0.78, 0.55, 0.24), rough=0.32, metal=1.0))
+    ch = kit.parent(kit.lathe(name + "_glass", [(0.031, 0.118), (0.036, 0.130), (0.052, 0.160), (0.056, 0.185), (0.048, 0.215),
+                                                (0.034, 0.245), (0.027, 0.275), (0.026, 0.330), (0.0, 0.330)], seg=14), root)
+    ch.data.materials.append(glass)
+    ch.visible_shadow = False
+    return root
+
+
+def build_minis(k, spots, tag, origin):
+    """Small lives at the edges: (x, y, a colour from kit.LAMPS or None, what they do). None of them is blue."""
+    wood = k.wood()
+    paper = k.mat("paper", kit.PAPER, rough=0.8)
+    out = []
+    for i, (x, y, ci, kind) in enumerate(spots):
+        nm = f"{tag}{i}"
+        root = kit.empty(nm, (x, y, 0.0))
+        root.rotation_euler = (0, 0, 0.9 * (hsh(i * 13 + 2) - 0.5))
+        mn = {"root": root, "kind": kind, "flames": [], "d": math.hypot(x - origin[0], y - origin[1]), "glass": None, "mover": None, "page": None}
+        col = kit.LAMPS[ci] if ci is not None else None
+        if col:
+            mn["glass"] = k.mat(f"{nm}_glass", tuple(0.45 * c * c for c in col), rough=0.4, emit=tuple(c * c for c in col), emit_strength=0.6)
+        if kind == "hop":                                    # a lamp by a small bench; its candle goes from one end to the other
+            kit.parent(kit.box(f"{nm}_top", (0.62, 0.20, 0.025), (0.0, 0.0, 0.1025), wood), root)
+            for sx in (-1, 1):
+                kit.parent(kit.box(f"{nm}_leg{sx}", (0.03, 0.16, 0.09), (sx * 0.26, 0.0, 0.045), wood), root)
+            mini_lamp(k, f"{nm}_lamp", root, (-0.50, -0.05, 0.0), mn["glass"])
+            c, fl = mini_candle(k, f"{nm}_c", root, (-0.2, 0.0, 0.115))
+            mn["mover"] = c
+            mn["flames"].append(fl)
+        elif kind == "page":                                 # a page goes back and forth between the two
+            mini_lamp(k, f"{nm}_lamp", root, (-0.26, 0.0, 0.0), mn["glass"])
+            c, fl = mini_candle(k, f"{nm}_c", root, (0.26, 0.0, 0.0))
+            mn["mover"] = c
+            mn["flames"].append(fl)
+            mn["page"] = kit.parent(kit.box(f"{nm}_page", (0.15, 0.11, 0.004), (-0.2, -0.17, 0.004), paper), root)
+        elif kind == "sit":
+            mini_lamp(k, f"{nm}_lamp", root, (-0.15, 0.0, 0.0), mn["glass"])
+            c, fl = mini_candle(k, f"{nm}_c", root, (0.15, 0.04, 0.0))
+            mn["flames"].append(fl)
+        else:                                                # three of me, no lamp
+            for j, (cx, cy) in enumerate(((-0.2, 0.0), (0.0, 0.13), (0.2, 0.0))):
+                c, fl = mini_candle(k, f"{nm}_c{j}", root, (cx, cy, 0.0))
+                mn["flames"].append(fl)
+                if j == 1:
+                    mn["mover"] = c
+        lit = tuple(0.22 * w + 0.78 * v for w, v in zip((1.0, 0.80, 0.55), col)) if col else kit.WARM
+        mn["light"] = k.glow_light((x, y - 0.05, 0.30), lit, 0.0, 0.05, f"{nm}_light", shadows=False)
+        out.append(mn)
+    return out
+
+
+def pose_minis(k, t, minis, on, events=(), speed=9.0, level=1.0):
+    """Each group does one small thing over and over. A ring that crosses the floor (`events`) makes their flames duck."""
+    for i, mn in enumerate(minis):
+        key = mn["root"].name
+        if not on:
+            if k.changed((key, "on"), False):
+                kit.show(mn["root"], False)
+                mn["light"].data.energy = 0.0
+            continue
+        if k.changed((key, "on"), True):
+            kit.show(mn["root"], True)
+        gut = min(1.0, sum(hit(t, ev + mn["d"] / speed, 5.0) for ev in events))
+        for j, fl in enumerate(mn["flames"]):
+            sz = level * (1.0 + 0.13 * noise(t * 2.3, i * 3 + j + 20.0)) * (1.0 - 0.6 * gut)
+            w = 0.75 + 0.25 * level
+            fl.scale = (w, w, max(0.05, 2.3 * sz))
+            fl.location = (0.02 * gut + 0.004 * noise(t * 1.9, i + j + 31.0), 0.0, 0.150 + 0.0125 * 2.3 * sz)
+        mn["light"].data.energy = 2.4 * level * (1.0 - 0.4 * gut) * (1.0 + 0.06 * noise(t * 2.3, i + 20.0))
+        if mn["glass"] and k.changed((key, "glass"), round(level, 2)):
+            emit(mn["glass"], 0.12 + 0.48 * level)
+        kind, mv = mn["kind"], mn["mover"]
+        if mv is None:
+            continue
+        per = 4.4 + 1.6 * hsh(i * 7 + 1)
+        n, ph = divmod((t + 9.0 * hsh(i * 5 + 3)) / per, 1.0)
+        sec = ph * per                                       # seconds into this round
+        if not k.changed((key, "sec"), round(min(sec, 1.6), 2)):
+            continue
+        if kind == "hop":                                    # gather, hop along the bench, land
+            a, b = (-0.2, 0.2) if int(n) % 2 == 0 else (0.2, -0.2)
+            u = clip((sec - 0.25) / 0.42)
+            sq = (1.0 - 0.22 * ss(0.05, 0.25, sec) * (1.0 - ss(0.25, 0.32, sec))) * land(sec, 0.67, 0.26)
+            mv.location = (lerp(a, b, u), 0.0, 0.115 + 0.11 * 4.0 * u * (1.0 - u))
+            mv.scale = (1.0 / math.sqrt(sq), 1.0 / math.sqrt(sq), sq)
+        elif kind == "page":                                 # the page slides across; the one it reaches gives a small hop
+            a, b = (-0.2, 0.2) if int(n) % 2 == 0 else (0.2, -0.2)
+            u = ss(0.2, 1.0, sec)
+            mn["page"].location = (lerp(a, b, u), -0.17, 0.004 + 0.03 * math.sin(u * math.pi))
+            mn["page"].rotation_euler = (0, 0, 0.25 * math.sin(u * math.pi))
+            got = bounce(sec, 1.0, 0.035, 0.24) if b > 0 else 0.0
+            sq = land(sec, 1.24, 0.18) if b > 0 else 1.0
+            mv.location = (0.26, 0.0, got)
+            mv.scale = (1.0 / math.sqrt(sq), 1.0 / math.sqrt(sq), sq)
+        else:                                                # the middle one of three: two small hops on the spot
+            z = bounce(sec, 0.3, 0.05, 0.26) + bounce(sec, 0.62, 0.035, 0.22)
+            sq = land(sec, 0.56, 0.16) * land(sec, 0.84, 0.16)
+            mv.location = (0.0, 0.13, z)
+            mv.scale = (1.0 / math.sqrt(sq), 1.0 / math.sqrt(sq), sq)
+
+
+def build_more(k):
+    s = k.s
+    brass = k.mat("brass", (0.78, 0.55, 0.24), rough=0.32, metal=1.0)
+    steel = k.mat("steel", (0.55, 0.56, 0.60), rough=0.35, metal=1.0)
+    gilt = k.mat("gilt", (0.62, 0.42, 0.17), rough=0.55)          # painted, not polished: polished brass shows the black sky
+
+    # ---- the rail: a finial and a collar on each post, a hanger for every coat
+    for sx in (-1, 1):
+        f = kit.parent(kit.lathe(f"rail_finial{sx}", [(0.0, 0.0), (0.010, 0.002), (0.016, 0.014), (0.010, 0.026), (0.0, 0.030)], seg=12), s.rail)
+        f.location = (sx * 0.57, 0, RAIL_Z + 0.006)
+        f.data.materials.append(gilt)
+        c = band(s.rail, f"rail_collar{sx}", 0.011, 0.046, 0.066, brass, out=0.006)
+        c.location = (sx * 0.57, 0, 0)
+    for i, h in enumerate(s.hung):
+        put(h, f"hanger{i}", (0.11, 0.005, 0.005), (0, 0, -0.042), steel)
+    # ---- the pedestal: a painted band under its top, and one at its foot
+    band(s.ped, "ped_band", 0.094, PED - 0.050, PED - 0.034, gilt, out=0.006)
+    band(s.ped, "ped_foot", 0.094, 0.034, 0.046, gilt, out=0.006)
+
+    # ---- polish glints on the gown; streaks in the whirl; dust in the beautiful light
+    s.glints = [k.spark((S[0] + dx, S[1] - 0.064, z), (1.0, 0.95, 0.85), r=0.006, strength=3.0, name=f"glint{i}")
+                for i, (dx, z) in enumerate(((-0.045, 0.030), (0.040, 0.060), (-0.030, 0.095), (0.030, 0.118), (0.0, 0.050), (-0.012, 0.140)))]
+    s.streak_root = kit.empty("streaks", (S[0], S[1], 0.0))
+    s.streaks = []
+    for j in range(3):
+        piv = kit.parent(kit.empty(f"streak_piv{j}"), s.streak_root)
+        r, z = 0.20 + 0.07 * j, 0.05 + 0.09 * j
+        ln = k.line([(r * math.cos(1.9 * i / 15), 0.9 * r * math.sin(1.9 * i / 15), z) for i in range(16)], f"streak{j}", color=kit.PAPER, radius=0.004, glow=0.7)
+        kit.parent(ln.ob, piv)
+        s.streaks.append((piv, ln))
+    s.motes = [k.spark((0, 0, -1), (1.0, 0.86, 0.62), r=0.004, strength=2.5, name=f"mote{i}") for i in range(9)]
+
+    # ---- the switch: bolts in its base, a wire from each contact to the box
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            put(s.switch, f"switch_bolt{sx}{sy}", (0.012, 0.012, 0.006), (sx * 0.185, sy * 0.075, 0.026), brass)
+        ln = k.line([(sx * 0.15, 0.03, 0.040), (sx * 0.15, 0.06, 0.052), (sx * 0.10, 0.09, 0.060), (sx * 0.10, 0.101, 0.060)], f"switch_wire{sx}", color=(0.85, 0.50, 0.20), radius=0.004, glow=0.25)
+        kit.parent(ln.ob, s.switch)
+
+    # ---- the doorway at the end of the line: light comes through it when it opens
+    s.door_light = k.glow_light((0.0, DOOR_Y + 0.35, 0.75), (1.0, 0.70, 0.40), 0.0, 0.1, "door_light", shadows=False)
+    # ---- the robe drawing in; the light that jumps from the tall one to the small one
+    s.draws = [k.spark((0, 0, -1), (0.80, 0.55, 0.32), r=0.006, strength=1.8, name=f"draw{i}") for i in range(6)]
+    s.catch = k.spark((0, 0, -1), kit.WARM, r=0.007, strength=3.0, name="catch")
+    for ob in (*s.glints, *s.motes, *s.draws, s.catch):
+        ob.hide_render = True
+
+    # ---- life at the edges
+    s.w_minis = build_minis(k, W_MINIS, "wmini", (S[0], S[1]))
+    s.e_minis = build_minis(k, E_MINIS, "emini", (0.22, Y_AT))
+
+
+def pose_more(k, t, st0, stE, polish, lovely, spin_up):
+    s = k.s
+    # the gown glints under the spotlight
+    for i, ob in enumerate(s.glints):
+        tw = max(0.0, math.sin(t * 7.0 + i * 2.4)) ** 4 * polish if st0 else 0.0
+        vis(ob, tw > 0.03)
+        sc(ob, tw)
+    # streaks round the whirl of being busy
+    whirl = spin_up * (1.0 - ss(T_HUMBLE + 0.15, T_HUMBLE + 0.5, t)) if (st0 and T_BUSY + 1.1 < t < T_HUMBLE + 0.5) else 0.0
+    for j, (piv, ln) in enumerate(s.streaks):
+        piv.rotation_euler = (0, 0, (t - T_BUSY) * (10.0 + 3.0 * j) + 2.1 * j)
+        if k.changed(("streak", j), round(whirl, 2)):
+            ln.set(grow=1.0 if whirl > 0.02 else 0.0, glow=whirl)
+    # dust rising in the light on the pedestal
+    for i, ob in enumerate(s.motes):
+        on = st0 and lovely > 0.02
+        vis(ob, on)
+        if on:
+            a, r = i * 2.4 + 0.3 * t, 0.03 + 0.10 * hsh(i + 2)
+            z = PED + 0.04 + ((hsh(i) + (t - T_VIRTUE) * 0.045 * (0.6 + hsh(i + 5))) % 1.0) * 0.55
+            ob.location = (S[0] + r * math.cos(a), S[1] - 0.03 + 0.6 * r * math.sin(a), z)
+            sc(ob, lovely * (0.7 + 0.3 * math.sin(t * 3.0 + i)))
+    # the coats on the long rail swing as they arrive, in a wave
+    if T_COSTUME + 0.2 < t < T_DOES + 1.0:
+        for i, ob in enumerate(s.ext_coats):
+            a0 = T_COSTUME + 0.3 + 2.0 * (i / N_EXT)
+            v = round(0.20 * math.sin((t - a0) * 7.0) * hit(t, a0 + 0.1, 1.6), 3)
+            if k.changed(("extsw", i), v):
+                ob.rotation_euler = (0, v, 0)
+    # light through the far doorway once it is open
+    s.door_light.data.energy = 6.0 * ss(T_FIND + 2.55, T_FIND + 2.95, t) if stE else 0.0
+    # the robe draws in: its last threads spiral to the middle
+    drawn = ss(T_YOUNG + 0.3, T_YOUNG + 2.1, t)
+    for i, ob in enumerate(s.draws):
+        on = stE and 0.0 < drawn < 1.0
+        vis(ob, on)
+        if on:
+            a, r = i * 1.05 + 7.0 * drawn, 0.24 * (1.0 - drawn) ** 0.8
+            ob.location = (0.05 + r * math.cos(a), EY - 0.38 + 0.8 * r * math.sin(a), 0.03 + 0.12 * (1.0 - drawn) * (0.5 + 0.5 * hsh(i)))
+            sc(ob, math.sin(drawn * math.pi) ** 0.6)
+    # the light that jumps across when the small one catches
+    u = clip((t - T_RAISE - 0.28) / 0.27)
+    vis(s.catch, stE and 0.0 < u < 1.0)
+    if 0.0 < u < 1.0:
+        s.catch.location = arc((0.15, Y_AT, 0.168), (0.05, Y_AT - 0.02, 0.086), u, 0.03)
+        sc(s.catch, 0.5 + 0.5 * math.sin(u * math.pi))
+    # the warning sign rocks as it is set down
+    s.sign.rotation_euler = (0, 0.14 * hit(t, T_REP + 0.55, 5.0) * math.sin((t - T_REP - 0.55) * 21.0), 0.35)
+    # the small lives at the edges
+    pose_minis(k, t, s.w_minis, t < T_DOES + 0.5)
+    pose_minis(k, t, s.e_minis, t > T_TEST - 0.1, events=RINGS)

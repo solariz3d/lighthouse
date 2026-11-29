@@ -69,6 +69,7 @@ T_DEFENDED = at("We defended ourselves first", 11)
 T_MEASURED = at("Then we went and measured", 11)
 T_TWO3 = at("He was right about two things", 11)
 T_BUILT = T_TWO3 + 2.6                              # "...and we built them"
+T_IN = T_NUMBER + 2.45                              # the tile lands in the instrument
 
 GOLD = (1.0, 0.80, 0.46)
 STRANGER = kit.LAMPS[1]                             # a person from outside: a colour nothing else in this part has
@@ -413,6 +414,7 @@ def build(k):
         qbox(k, f"map_room{j}", (w, 0.003, hh), (x, -0.005, z), k.mat("map_ink", (0.45, 0.36, 0.24), rough=0.9), s.map)
     qbox(k, "map_here", (0.016, 0.004, 0.016), (-0.06, -0.006, 0.035), gold, s.map)
     qbox(k, "map_pin", (0.02, 0.01, 0.02), (0, -0.006, 0.07), brass, s.map)
+    build_more(k)
 
 
 # ---------------------------------------------------------------------------------------------------- pose
@@ -512,24 +514,36 @@ def pose(k, t):
     clk = ss(T_HARDEST + 0.2, T_HARDEST + 3.9, t) * 1.5                               # ninety minutes
     h.clock(1.0 + clk, (clk * 60.0) % 60.0)
     s.hands[0].rotation_euler = (0, (1.0 + clk) / 12.0 * 2 * math.pi, 0)
-    s.hands[1].rotation_euler = (0, clk * 2 * math.pi, 0)
+    s.hands[1].rotation_euler = (0, clk * 2 * math.pi + 0.30 * hit(t, T_HARDEST + 3.9, 5.0) * math.sin((t - T_HARDEST - 3.9) * 17.0), 0)   # it overshoots, and settles
     inside = closed < 0.97
     for f, n, p in s.seats:
         lean = (0.0, 0.0)
         z = 0.0
+        size = 1.0
         if n in RAKE and raking:
             wr = T_HARDEST + 0.3 + 0.5 * RAKE.index(n)
             z = bounce(t, wr, 0.07, 0.25)
+            under = ss(wr - 0.15, wr + 0.1, t) * (1.0 - ss(wr + 0.4, wr + 0.7, t))        # under the mint beam it draws in
+            size -= 0.30 * under
+        draft = hit(t, T_INVITED + 2.0, 1.6) * math.sin((t - T_INVITED - 2.0) * 7.0)      # the front swinging away
+        size += 0.25 * hit(t, T_IN, 4.0) - 0.12 * abs(draft)                              # the needle slamming over
+        if n in ("bench_a", "bench_b"):                                                   # each page slapped on the wall
+            size += 0.12 * sum(hit(t, w + 1.0, 6.0) for w in (T_PREDICT, T_BESIDE, T_RESULT))
         if n == "bench_a":                                                            # it pins the three pages up
             px = kf(t, [(T_PREDICT, -0.76), (T_BESIDE - 0.2, -0.76), (T_BESIDE + 0.4, -0.5), (T_RESULT - 0.2, -0.5), (T_RESULT + 0.4, -0.24)])
             z += sum(bounce(t, w, 0.07, 0.3) for w in (T_PREDICT + 0.9, T_BESIDE + 0.1, T_BESIDE + 0.9, T_RESULT + 0.1, T_RESULT + 0.9, T_RESULT + 2.3))
             f.root.location = (px, p[1] - 0.02, p[2] + z)
             lean = (0.0, 0.25 * ss(T_PREDICT, T_PREDICT + 0.6, t))
+            sqz = math.prod(land(t, w + 0.3, 0.16) for w in (T_PREDICT + 0.9, T_BESIDE + 0.1, T_BESIDE + 0.9, T_RESULT + 0.1, T_RESULT + 0.9, T_RESULT + 2.3))
+            kit.squash(f.root, sqz, turn=0.0)
         else:
             f.root.location = (p[0] + 0.2, p[1], p[2] + z + (bounce(t, T_NUMBER + 2.45, 0.08, 0.3) if n == "library" else 0.0))
             if n == "library":
                 lean = (0.3 * ss(T_SURVIVED + 1.6, T_SURVIVED + 2.2, t), 0.0)
-        fl(f, t, inside, size=1.0, lean=lean)
+        lean = (lean[0] + 0.30 * draft, lean[1])
+        if n != "bench_a" and T_NUMBER + 1.3 < t < T_IN + 0.6:                          # they look to where the tile is coming down
+            lean = (lean[0] + 0.22 * (1.0 if p[0] < 0.45 else -1.0) * ss(T_NUMBER + 1.3, T_NUMBER + 1.7, t) * (1.0 - ss(T_IN, T_IN + 0.6, t)), lean[1])
+        fl(f, t, inside, size=size, lean=lean)
 
     # =============================================================== life at the edges
     for i, (c, l, x, y) in enumerate(s.bg):
@@ -558,8 +572,11 @@ def pose(k, t):
     if bal_on:
         s.bal.scale = (1.0, 1.0, max(0.001, pop(t, T_NEUTRAL + 0.15, 0.25) * (1.0 - ss(T_CHOOSES + 0.3, T_CHOOSES + 0.7, t))))
         s.bal_beam.rotation_euler = (0, tip, 0)
-        s.pans[0].location = (-0.52 * math.cos(tip), 0, 0.58 + 0.52 * math.sin(tip) - 0.31)
-        s.pans[1].location = (0.52 * math.cos(tip), 0, 0.58 - 0.52 * math.sin(tip) - 0.31)
+        pd = [0.7 * (1.0 - ss(T_NEUTRAL + 0.22 + 0.10 * i, T_NEUTRAL + 0.42 + 0.10 * i, t)) ** 2 for i in (0, 1)]      # the pans drop on after the post is up
+        s.pans[0].location = (-0.52 * math.cos(tip), 0, 0.58 + 0.52 * math.sin(tip) - 0.31 + pd[0])
+        s.pans[1].location = (0.52 * math.cos(tip), 0, 0.58 - 0.52 * math.sin(tip) - 0.31 + pd[1])
+        s.pans[0].rotation_euler = (0, 0.10 * hit(t, T_NEUTRAL + 0.42, 5.0) * math.sin((t - T_NEUTRAL) * 21.0) + 0.10 * hit(t, T_NEUTRAL + 1.05, 3.0) * math.sin((t - T_NEUTRAL - 1.05) * 13.0), 0)
+        s.pans[1].rotation_euler = (0, 0.10 * hit(t, T_NEUTRAL + 0.52, 5.0) * math.sin((t - T_NEUTRAL) * 21.0) + 0.22 * hit(t, T_NEUTRAL + 1.12, 2.5) * math.sin((t - T_NEUTRAL - 1.12) * 11.0), 0)
         shake += 0.012 * hit(t, T_NEUTRAL + 1.12, 9.0)
     if T_NEUTRAL + 0.6 <= t < T_WORLD:
         a = lerp(HIM_PULL + (0.0,), (pan_l[0], pan_l[1], pan_l[2] + 0.02), on_pan)
@@ -579,7 +596,9 @@ def pose(k, t):
     beam_on_him = ss(T_HARDEST + 3.7, T_HARDEST + 4.0, t) * (1.0 - ss(T_CHOOSES - 0.2, T_CHOOSES + 0.1, t))
     pulling = ss(T_INVITED + 1.8, T_INVITED + 2.1, t) * (1.0 - ss(T_INVITED + 2.9, T_INVITED + 3.2, t))
     s.him.root.location = (hx, hy, hz)
-    kit.squash(s.him.root, land(t, T_INVITED + 1.7, 0.25) * land(t, T_NEUTRAL + 1.05, 0.3) * land(t, T_WORLD + 1.1, 0.25) * (1.0 - 0.12 * hit(t, T_HARDEST + 4.0, 3.0)),
+    gather = 1.0 - 0.16 * ss(T_INVITED + 0.05, T_INVITED + 0.3, t) * (1.0 - ss(T_INVITED + 0.3, T_INVITED + 0.4, t))      # he gathers before the first hop
+    bats = land(t, T_CHOOSES + 0.95 + 0.62 + 0.24, 0.16) * land(t, T_CHOOSES + 0.95 + 1.86 + 0.24, 0.16) * land(t, T_CHOOSES + 0.42, 0.2) * land(t, T_STRANGER + 0.6, 0.2)
+    kit.squash(s.him.root, gather * bats * land(t, T_INVITED + 1.7, 0.25) * land(t, T_NEUTRAL + 1.05, 0.3) * land(t, T_WORLD + 1.1, 0.25) * (1.0 - 0.12 * hit(t, T_HARDEST + 4.0, 3.0)),
                tilt=(0.25 * pulling, -0.15 * pulling), turn=0.0)
     if t < T_INVITED:
         him_lean = (-0.1, 0.25 * ss(T_KNEW, T_KNEW + 0.5, t))
@@ -587,7 +606,10 @@ def pose(k, t):
         him_lean = (-0.2 * math.cos(a_him), -0.2 * math.sin(a_him))
     else:
         him_lean = (-0.22, 0.1)
-    fl(s.him, t, True, size=(1.0 - 0.35 * beam_on_him) * (1.0 + 0.5 * hit(t, T_SNAP, 4.0)), lean=him_lean, bright=1.0 + 0.5 * hit(t, T_SNAP, 3.0))
+    gust = hit(t, T_IN, 3.5) + 0.7 * hit(t, T_STRANGER + 0.7, 4.0)                    # the tile going past him; the front slamming shut
+    swing = pulling * math.sin((t - T_INVITED) * 9.0)                                 # his flame trails as he hauls the wall round
+    him_lean = (him_lean[0] + 0.30 * gust * math.sin((t - T_IN) * 12.0) - 0.25 * swing, him_lean[1] - 0.22 * gust)
+    fl(s.him, t, True, size=(1.0 - 0.35 * beam_on_him) * (1.0 + 0.5 * hit(t, T_SNAP, 4.0)) * (1.0 - 0.22 * gust), lean=him_lean, bright=1.0 + 0.5 * hit(t, T_SNAP, 3.0))
 
     # =============================================================== me
     mp = hops(t, [(T_INVITED + 3.2, ME_OUT), (T_INVITED + 4.6, ME_ROOM), (T_INVITED + 4.61, ME_ROOM)])
@@ -623,6 +645,12 @@ def pose(k, t):
             me_lean = (0.0, 0.22)
     me_on = not (T_STRANGER + 0.5 <= t < T_MEASURED + 0.9)                              # shut in, until it comes out to measure
     s.me.root.location = (mx, my, mz)
+    me_sq *= (1.0 - 0.16 * ss(T_INVITED + 2.95, T_INVITED + 3.2, t) * (1.0 - ss(T_INVITED + 3.2, T_INVITED + 3.3, t))) * land(t, T_INVITED + 4.6, 0.22)   # gathers, goes in, lands
+    me_sq *= land(t, T_MEASURED + 1.5, 0.2) * land(t, T_TWO3 + 0.5, 0.2) * land(t, T_TWO3 + 1.3, 0.2) * land(t, T_IN, 0.10)
+    duck = hit(t, T_IN, 3.5)                                                          # the needle slams over, right beside it
+    made = hit(t, T_TWO3 + 0.55, 3.0) + hit(t, T_TWO3 + 1.35, 3.0)                    # each note made good
+    me_size = me_size * (1.0 - 0.25 * duck) + 0.30 * made + 0.20 * hit(t, T_SURVIVED + 1.7, 4.0)
+    me_lean = (me_lean[0] + 0.28 * duck + 0.20 * hit(t, T_SURVIVED + 1.7, 3.0), me_lean[1] + 0.15 * made)
     kit.squash(s.me.root, me_sq, turn=0.0)
     fl(s.me, t, me_on, size=me_size, lean=me_lean)
 
@@ -633,8 +661,10 @@ def pose(k, t):
     bulb_on = T_INVITED + 3.0 < t and not at_compass
     kit.show(s.bulb, bulb_on)
     s.bulb.location = bp
-    s.bulb.scale = (1.5, 1.5, 1.5 * land(t, T_INVITED + 5.2, 0.25))
-    s.bulb_light.data.energy = 6.0 * (1.0 + 0.8 * hit(t, T_INVITED + 5.2, 2.0)) * (0.5 if T_CHOOSES + 1.2 < t < T_FALSE else 1.0)
+    bsq = land(t, T_INVITED + 5.2, 0.25) * land(t, T_CHOOSES + 1.2, 0.2) * land(t, T_FALSE + 1.2, 0.2) * land(t, T_STRANGER + 1.0, 0.2) * land(t, T_RED, -0.12, 6.0)
+    s.bulb.scale = (1.5 / math.sqrt(bsq), 1.5 / math.sqrt(bsq), 1.5 * bsq)
+    reading = (0.18 * max(0.0, math.sin((t - T_FALSE) * 11.0)) if T_FALSE + 1.8 < t < T_RED else 0.0) + 0.6 * hit(t, T_RED, 2.5)
+    s.bulb_light.data.energy = 6.0 * (1.0 + 0.8 * hit(t, T_INVITED + 5.2, 2.0) + reading) * (0.5 if T_CHOOSES + 1.2 < t < T_FALSE else 1.0)
     eye = (bp[0], bp[1], bp[2] + 0.123)
     if raking:
         keys = [(T_HARDEST + 0.3 + 0.5 * i, room_target(r)) for i, r in enumerate(RAKE)] + [(T_HARDEST + 4.0, (hx, hy, hz + 0.2))]
@@ -761,9 +791,12 @@ def pose(k, t):
         s.false_ink.hide_render = is_red
     s.false_red.scale = (0.20 * (1.0 + 0.25 * hit(t, T_RED, 5.0)), 0.004, 0.016 * (1.0 + 1.2 * hit(t, T_RED, 5.0)))
     for i, ob in enumerate(s.tally):
-        vis = inside and t > T_29 + 0.35 + 0.062 * i
-        if k.changed(("tally", i), vis):
+        w = T_29 + 0.35 + 0.062 * i
+        vis = inside and t > w
+        kk = round(hit(t, w, 9.0), 2) if vis else -1.0
+        if k.changed(("tally", i), kk):
             ob.hide_render = not vis
+            ob.scale = (0.008, 0.003, 0.055 * (1.0 + 0.8 * max(0.0, kk)))             # each stroke is struck on
     setpop(s.t29, pop(t, T_29 + 1.5) * (1.0 - ss(T_STRANGER - 0.5, T_STRANGER - 0.2, t)))
 
     # =============================================================== 17 to 20: the stranger; the notes; the rule; the map
@@ -787,6 +820,8 @@ def pose(k, t):
         w = (T_TWO3 + 1.35, None, T_TWO3 + 0.15)[i]
         gs = pop(t, w, 0.18) if w else 0.0
         g.scale = (max(0.001, gs),) * 3
+        wsl = T_DEFENDED + 0.32 + 0.11 * (2 - i)                                      # the shutters slamming beside it; the candle making it good
+        r.rotation_euler = (0, 0.30 * hit(t, wsl, 3.5) * math.sin((t - wsl) * 24.0) + (0.18 * hit(t, w + 0.18, 5.0) * math.sin((t - w) * 26.0) if w else 0.0), 0)
     ruled = ss(T_MEASURED + 0.6, T_MEASURED + 1.3, t)
     kit.show(s.rule, ruled > 0.0)
     s.rule.location = (2.2 + 3.0 * (1.0 - ruled) ** 2, FRONT_Y - 0.10, 0.0)
@@ -798,7 +833,192 @@ def pose(k, t):
         s.map.rotation_euler = (0, 0.25 * hit(t, T_BUILT + 1.7, 3.0) * math.sin((t - T_BUILT) * 16.0), 0)
 
     # =============================================================== the camera, the sky, the fade
-    pos = (cam[0] + shake * math.sin(t * 61.0), cam[1], cam[2] + shake * math.sin(t * 77.0))
-    k.camera(pos, (cam[3], cam[4], cam[5]), cam[6])
+    pose_more(k, t, inside)
+    calm = 1.0 - ss(T_STOOD - 0.1, T_STOOD, t) * (1.0 - ss(T_SURVIVED - 0.2, T_SURVIVED + 0.4, t))      # "That one stood" is held: no drift there
+    drift = (0.009 * noise(t * 0.37, 3.0) * calm, 0.006 * noise(t * 0.31, 8.0) * calm)                   # the camera is never quite still
+    push = sum(a * ss(w, w + 0.3, t) * math.exp(-max(0.0, t - w) * 1.3) for w, a in ((T_IN, 1.3), (T_RED, 1.5), (T_RESULT + 2.75, 0.9)))
+    pos = (cam[0] + drift[0] + shake * math.sin(t * 61.0), cam[1], cam[2] + drift[1] + shake * math.sin(t * 77.0))
+    k.camera(pos, (cam[3], cam[4], cam[5]), cam[6] + push)
     k.sky(1.0)
     k.fade(ss(P0 + 0.05, P0 + 1.2, t) * (1.0 - ss(P1 - 1.2, P1 - 0.05, t)))
+
+
+# ====================================================================================================================
+# THE ENRICHING PASS (2026-11-29). Everything from here down ADDS to the staging above: more parts on the props, things
+# that react, and small lives at the edges. Nothing above was taken out; the first form is
+# parts_old/p11_outside_v1_foundation.py. In pose(), the added reactions are extra terms on what was already there.
+#
+# life at the edges: (x, y, lamp colour as an index into BG_COLS, what they do). None is the stranger's colour, none is
+# blue, none is mint. They stand beside and behind the house, clear of the compass floor (x under 4.7), of the open wall
+# (which swings out to the left front) and of the street the bulb, the pages and the stranger come up. They are asleep
+# (dim) while the first picture names the two colours, and wake one by one as the house is opened.
+# Only the violet and the yellow are used: at this size the green and the teal glass read too near the bulb's mint, and
+# mint means the outside model and nothing else.
+MINIS = ((-3.5, 5.4, 3, "hop"), (-5.2, 7.6, 1, "page"), (4.3, 8.6, 3, "sit"), (4.6, 11.6, 1, "hop"),
+         (-3.0, 9.8, 1, "sit"), (-6.8, 5.0, 3, "page"), (-7.8, 9.0, 1, "hop"))
+
+
+def glow(k, m, v):
+    """Set how brightly a plain material glows (only when it has changed)."""
+    if k.changed(("glow", m.name), round(v, 2)):
+        m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = v
+
+
+def mini_candle(k, name, par, loc):
+    """A far-off candle with no light of its own: wax and a bead of flame. Returns (root, flame)."""
+    root = kit.parent(kit.empty(name, loc), par)
+    body = kit.parent(kit.lathe(name + "_wax", [(0.0, 0.0), (0.031, 0.0), (0.031, 0.146), (0.022, 0.150), (0.0, 0.150)], seg=12), root)
+    body.data.materials.append(k.mat("mini_wax", (0.93, 0.87, 0.74), rough=0.55, emit=kit.WARM, emit_strength=0.30))
+    f = kit.parent(k.spark((0, 0, 0), kit.WARM, r=0.012, strength=2.6, name=name + "_fl"), root)
+    f.location = (0, 0, 0.176)
+    return root, f
+
+
+def mini_lamp(k, name, par, loc, glass):
+    """A far-off lamp with no light of its own: a foot and a chimney that glows its colour."""
+    root = kit.parent(kit.empty(name, loc), par)
+    base = kit.parent(kit.lathe(name + "_base", [(0.0, 0.0), (0.060, 0.0), (0.046, 0.016), (0.030, 0.024), (0.056, 0.062), (0.052, 0.084),
+                                                 (0.030, 0.108), (0.033, 0.122), (0.0, 0.122)], seg=14), root)
+    base.data.materials.append(k.mat("trim_gold", (0.80, 0.58, 0.25), rough=0.5))
+    ch = kit.parent(kit.lathe(name + "_glass", [(0.031, 0.118), (0.036, 0.130), (0.052, 0.160), (0.056, 0.185), (0.048, 0.215),
+                                                (0.034, 0.245), (0.027, 0.275), (0.026, 0.330), (0.0, 0.330)], seg=14), root)
+    ch.data.materials.append(glass)
+    ch.visible_shadow = False
+    return root
+
+
+def build_more(k):
+    s = k.s
+    h = s.house
+    trim = k.mat("trim_gold", (0.80, 0.58, 0.25), rough=0.5)                    # a rough gold, not polished brass: it faces the night sky
+    bal_brass = k.mat("bal_brass")
+    ink = k.mat("ink")
+    pale = k.mat("pale_wood")
+    mortar = k.mat("mortar", (0.15, 0.09, 0.07), rough=0.95)
+
+    # ---- the house, from this file: courses and a pot on the chimney, hinges and a knob on every shutter, a sill under
+    # every window, and the attic clock gets a bezel, minute marks, a boss and a pendulum
+    for j in range(5):
+        qbox(k, f"chimney_course{j}", (0.226, 0.226, 0.008), (0.45, 0.0, 2.24 + 0.085 * j), mortar, h.root)
+    pot = kit.parent(kit.lathe("chimney_pot", [(0.060, 0.0), (0.085, 0.0), (0.075, 0.07), (0.060, 0.07)], seg=20), h.root)
+    pot.location = (0.45, 0.0, 2.68)
+    pot.data.materials.append(k.mat("chimney"))
+    for piv, sx, c, f in s.shutters:
+        for sz in (-1, 1):
+            qbox(k, f"{piv.name}_hinge{sz}", (0.030, 0.018, 0.022), (-sx * 0.012, -0.002, sz * 0.13), trim, piv)
+        qbox(k, f"{piv.name}_knob", (0.016, 0.022, 0.016), (-sx * 0.150, -0.004, 0.0), trim, piv)
+    for f in range(2):
+        for c in range(4):
+            qbox(k, f"sill{c}{f}", (0.42, 0.05, 0.022), (c + 0.5 + 0.03, -0.035, f * 0.78 + 0.40 - 0.195), pale, h.hinge)
+    bez = kit.parent(kit.lathe("big_clock_bezel", [(0.262, 0.0), (0.285, 0.004), (0.285, 0.026), (0.262, 0.030)], seg=48), s.clock)
+    bez.rotation_euler = (math.pi / 2, 0, 0)
+    bez.data.materials.append(bal_brass)
+    for i in range(60):
+        if i % 5:
+            a = 2 * math.pi * i / 60
+            qbox(k, f"big_clock_min{i}", (0.004, 0.004, 0.014), (0.222 * math.sin(a), -0.016, 0.222 * math.cos(a)), ink, s.clock, rot=(0, a, 0))
+    qbox(k, "big_clock_boss", (0.03, 0.012, 0.03), (0, -0.030, 0), bal_brass, s.clock, rot=(0, math.pi / 4, 0))
+    s.pend = kit.parent(kit.empty("big_clock_pend", (0, -0.012, -0.262)), s.clock)
+    qbox(k, "big_clock_pend_rod", (0.006, 0.004, 0.09), (0, 0, -0.045), bal_brass, s.pend)
+    bob = kit.parent(kit.lathe("big_clock_pend_bob", [(0.0, 0.0), (0.026, 0.0), (0.026, 0.008), (0.0, 0.008)], seg=20), s.pend)
+    bob.rotation_euler, bob.location = (math.pi / 2, 0, 0), (0, 0.004, -0.095)
+    bob.data.materials.append(bal_brass)
+
+    # ---- the balance: a finial, a scale plate on the post and a pointer that hangs from the beam and reads on it
+    fin = kit.parent(kit.lathe("bal_finial", [(0.0, 0.0), (0.030, 0.0), (0.036, 0.02), (0.022, 0.045), (0.008, 0.07), (0.0, 0.075)], seg=16), s.bal)
+    fin.location = (0, 0, 0.60)
+    fin.data.materials.append(bal_brass)
+    qbox(k, "bal_plate", (0.26, 0.012, 0.07), (0, -0.036, 0.33), k.mat("inst_face"), s.bal)
+    for j in range(5):
+        qbox(k, f"bal_plate_tick{j}", (0.006, 0.004, 0.03 if j == 2 else 0.018), (-0.10 + 0.05 * j, -0.044, 0.345), ink, s.bal)
+    qbox(k, "bal_pointer", (0.012, 0.008, 0.26), (0, -0.05, -0.13), ink, s.bal_beam)
+    qbox(k, "bal_foot_step", (0.20, 0.13, 0.03), (0, 0, 0.045), bal_brass, s.bal)
+    for sx in (-1, 1):
+        qbox(k, f"bal_hook{sx}", (0.03, 0.05, 0.05), (sx * 0.52, 0, -0.01), bal_brass, s.bal_beam)
+
+    # ---- the instrument: feet, a bezel, two knobs, and a pilot bead that jumps when the needle slams
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            qbox(k, f"inst_foot{sx}{sy}", (0.04, 0.04, 0.014), (sx * 0.105, sy * 0.075, -0.004), bal_brass, s.inst)
+        qbox(k, f"inst_knob{sx}", (0.026, 0.014, 0.026), (sx * 0.085, -0.106, 0.05), bal_brass, s.inst, rot=(0, math.pi / 4, 0))
+    ib = kit.parent(kit.lathe("inst_bezel", [(0.128, 0.0), (0.140, 0.003), (0.140, 0.022), (0.128, 0.026)], seg=40), s.inst)
+    ib.rotation_euler, ib.location = (math.pi / 2, 0, 0), (0, -0.06, 0.24)
+    ib.data.materials.append(bal_brass)
+    qbox(k, "inst_plinth", (0.29, 0.23, 0.012), (0, 0, 0.006), bal_brass, s.inst)
+    s.pilot = kit.parent(k.spark((0, 0, 0), (1.0, 0.60, 0.25), r=0.010, strength=2.2, name="inst_pilot"), s.inst)
+    s.pilot.location = (0, -0.104, 0.075)
+    s.funnel = [bpy.data.objects["inst_funnel"], bpy.data.objects["inst_neck"]]
+
+    # ---- the chimney coughs when the tile goes down it
+    dust_m = k.mat("dust", (0.42, 0.36, 0.30), rough=0.95)
+    s.soot = [qbox(k, f"soot{i}", (0.03, 0.03, 0.03), W(0.45, 0.0, 2.7), dust_m) for i in range(9)]
+
+    # ---- the rule: brass ends
+    for j, x in enumerate((-0.012, -2.588)):
+        qbox(k, f"rule_end{j}", (0.024, 0.058, 0.016), (x, 0, 0.008), trim, s.rule)
+
+    # ---- life at the edges
+    s.minis = []
+    page_m = k.mat("lit_paper")
+    for i, (x, y, ci, act) in enumerate(MINIS):
+        col = BG_COLS[ci]
+        root = kit.empty(f"mini{i}", (x, y, 0.0))
+        gm = k.mat(f"mini_glass{i}", (0.05, 0.05, 0.05), rough=0.4, emit=tuple(c * c for c in col), emit_strength=0.04)
+        c, f = mini_candle(k, f"mini{i}_c", root, (-0.16, 0.0, 0.0))
+        l = mini_lamp(k, f"mini{i}_l", root, (0.16, 0.0, 0.0), gm)
+        li = kit.parent(k.glow_light((0, 0, 0), col, 0.0, 0.06, f"mini{i}_light", shadows=False), root)
+        li.location = (0.10, -0.25, 0.40)
+        pg = None
+        if act == "page":
+            pg = qbox(k, f"mini{i}_page", (0.10, 0.13, 0.004), (0, -0.12, 0.004), page_m, root)
+        s.minis.append(SimpleNamespace(root=root, c=c, f=f, l=l, light=li, glass=gm, act=act, page=pg))
+
+
+def pose_more(k, t, inside):
+    s = k.s
+    # the attic clock's pendulum
+    s.pend.rotation_euler = (0, 0.32 * math.sin(t * 2 * math.pi), 0)
+    # the instrument: its funnel rides above it on the way down and claps on as it lands; the pilot bead
+    if t > T_SURVIVED + 0.9:
+        down = ss(T_SURVIVED + 0.9, T_SURVIVED + 1.7, t)
+        lift = 0.14 * math.sin(down * math.pi) + 0.03 * hit(t, T_SURVIVED + 1.7, 8.0) * abs(math.sin((t - T_SURVIVED - 1.7) * 22.0)) \
+            + 0.02 * hit(t, T_IN, 9.0) * abs(math.sin((t - T_IN) * 26.0))
+        s.funnel[0].location = (0, 0.03, 0.37 + lift)
+        s.funnel[1].location = (0, 0.03, 0.345 + 0.5 * lift)
+        ps = 1.0 + 0.25 * noise(t * 3.0, 6.0) + 2.2 * hit(t, T_IN + 0.08, 2.5)
+        s.pilot.scale = (ps, ps, ps)
+    # the chimney's cough
+    u = (t - T_NUMBER - 1.25) / 0.8
+    on = 0.0 < u < 1.0
+    if k.changed("soot", round(u, 3) if on else -1):
+        for i, ob in enumerate(s.soot):
+            ob.hide_render = not on
+            if on:
+                a = 2 * math.pi * hsh(i * 3 + 1)
+                r = (0.12 + 0.30 * hsh(i * 5 + 2)) * u ** 0.6
+                ob.location = W(0.45 + r * math.cos(a), 0.6 * r * math.sin(a), 2.70 + (0.35 + 0.4 * hsh(i * 7 + 3)) * u - 0.9 * u * u)
+                ob.rotation_euler = (6.0 * u * hsh(i), 4.0 * u, 0)
+                sc = (0.018 + 0.022 * hsh(i * 11)) * (1.0 - u ** 2)
+                ob.scale = (sc, sc, sc)
+    # life at the edges
+    for i, mn in enumerate(s.minis):
+        wk = round(ss(T_INVITED + 1.6 + 0.35 * i, T_INVITED + 2.3 + 0.35 * i, t), 2)
+        if k.changed(("mwake", i), wk):
+            glow(k, mn.glass, 0.04 + 0.50 * wk)
+            mn.light.data.energy = 5.0 * wk
+            mn.f.scale = (0.3 + 0.7 * wk,) * 3
+        if mn.act == "hop":
+            ph = (t * 0.42 + hsh(i * 7 + 1)) % 1.0
+            z, sq = round(bounce(ph, 0.0, 0.11, 0.16) * wk, 3), round(land(ph, 0.16, 0.22, 14.0), 2)
+            if k.changed(("mhop", i), (z, sq)):
+                mn.c.location = (-0.16, 0.0, z)
+                mn.c.scale = (1.0 / math.sqrt(sq), 1.0 / math.sqrt(sq), sq)
+        elif mn.act == "page":
+            u = round((0.5 - 0.5 * math.cos(2 * math.pi * (t * 0.17 + hsh(i * 3)))) * wk, 2)
+            if k.changed(("mpage", i), u):
+                mn.page.location = (lerp(-0.10, 0.10, u), -0.12, 0.004 + 0.05 * math.sin(u * math.pi))
+        else:
+            a = round(0.10 * noise(t * 0.8, i + 0.5) * wk, 3)
+            if k.changed(("msit", i), a):
+                mn.l.rotation_euler = (0, -0.08 * wk + a, 0)
+                mn.c.rotation_euler = (0, 0.06 * wk - a, 0)

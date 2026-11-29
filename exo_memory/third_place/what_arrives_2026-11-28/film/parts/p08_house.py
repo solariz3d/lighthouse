@@ -413,6 +413,7 @@ def build(k):
     stand(s.note, 0.45)
     s.note_spark = k.spark(s.NOTE, kit.PAPER, r=0.009, strength=2.5, name="note_spark")
     s.auto = [sheet(k, f"auto{i}", (0.10, 0.13))[0] for i in range(3)]
+    build_more(k, s)
 
 
 # ====================================================================== pose
@@ -426,7 +427,7 @@ def pose(k, t):
     up = ss(T_RUNS + 0.3, T_RUNS + 0.9, t)
     h.root.scale = (1.0, 1.0, max(0.001, up + 0.16 * hit(t, T_RUNS + 0.9, 6.0) * math.sin((t - T_RUNS - 0.9) * 22.0)))
     front_gone = t > T_BRING + 1.4
-    h.front(-1.0 if front_gone else 1.0 - ss(T_RUNS + 2.05, T_RUNS + 3.0, t))
+    h.front(-1.0 if front_gone else 1.0 - ss(T_RUNS + 2.05, T_RUNS + 3.0, t) + 0.04 * hit(t, T_RUNS + 3.0, 5.0) * abs(math.sin((t - T_RUNS - 3.0) * 13.0)))
     drop = ss(T_RUNS + 1.3, T_RUNS + 1.75, t)
     for ob, home, is_front in s.roof:
         ob.location = (home[0], home[1], home[2] + 2.6 * (1.0 - drop * drop) - 0.05 * hit(t, T_RUNS + 1.75, 9.0) * math.sin((t - T_RUNS - 1.75) * 30.0))
@@ -470,10 +471,13 @@ def pose(k, t):
                 (T_SAME + 1.0, cam(-0.50, 1.17, 1.75)), (T_MONTHS - 0.4, cam(-0.50, 1.17, 1.70)), (T_MONTHS + 0.4, cam(0.50, 1.17, 1.72)), (T_NOTES + 4.2, cam(0.56, 1.17, 1.62)),
                 (P1 - 1.0, cam(0.0, 1.00, 6.2)), (P1, cam(0.0, 1.00, 6.3))]
         pos, look = kf(t, [(a, b[0]) for a, b in keys]), kf(t, [(a, b[1]) for a, b in keys])
-        sh = 0.03 * hit(t, T_RUNS + 1.75, 8.0) + 0.02 * hit(t, T_DONE + 1.75, 9.0)
+        sh = 0.03 * hit(t, T_RUNS + 1.75, 8.0) + 0.02 * hit(t, T_DONE + 1.75, 9.0) + 0.008 * hit(t, T_MONTHS + 1.0, 9.0)
         pos = (pos[0] + sh * math.sin(t * 61.0), pos[1], pos[2] + sh * math.sin(t * 77.0))
         lens = 40.0
-    k.camera(pos, look, lens)
+    live = ss(T_RUNS + 1.5, T_RUNS + 3.0, t)                                       # the knot is picked up from a still camera
+    pos = (pos[0] + 0.006 * live * noise(t * 0.37, 3.0), pos[1], pos[2] + 0.004 * live * noise(t * 0.31, 8.0))
+    push = sum(a * ss(w, w + 0.3, t) * math.exp(-max(0.0, t - w) * 1.3) for w, a in ((T_NOTHING + 1.15, 1.0), (T_OPENS + 5.75, 0.9), (T_74 + 2.3, 1.2), (T_DOUBLE + 2.2, 1.0)))
+    k.camera(pos, look, lens + push)
 
     # =========================================================== 3: the lamp at the door; the page leaves for the library
     HALL, HAND = W(-1.62, -0.05, 0.0), W(-1.50, -0.10, 0.34)
@@ -495,7 +499,7 @@ def pose(k, t):
     s.him.root.location = hp
     kit.squash(s.him.root, land(t, him_land, 0.26), turn=0.0)
     kit.show(s.him.root, t > T_BRING)
-    s.him.set(t, size=(1.0 + 0.5 * hit(t, him_land, 4.0)) if t > T_BRING else 0.0, bright=1.0 + 0.9 * hit(t, T_RULING + 0.55, 3.0),
+    s.him.set(t, size=(1.0 + 0.5 * hit(t, him_land, 4.0) + 0.3 * hit(t, T_BRING + 1.1, 4.0)) if t > T_BRING else 0.0, bright=1.0 + 0.9 * hit(t, T_RULING + 0.55, 3.0),
               lean=(0.22, 0.04 - 0.25 * ss(T_RULING + 5.2, T_RULING + 5.8, t) * (1.0 - ss(T_OPENS - 0.2, T_OPENS, t))))
 
     # the page that is followed: from his hand to the library table, then (9) up to the desk, where it is cut
@@ -512,12 +516,16 @@ def pose(k, t):
     kit.show(s.ask, T_BRING + 0.9 < t and cut <= 0.0)
 
     # =========================================================== 4 to 8: the librarian, the ladder, the shelf
-    lx = kf(t, [(T_KEEPS + 0.05, 0.99), (T_KEEPS + 0.55, 0.30), (T_SHELF + 0.2, 0.30), (T_SHELF + 0.9, s.AX - 0.12), (T_NOTHING - 0.1, s.AX - 0.12),
-                (T_NOTHING + 0.7, s.GX - 0.11), (T_SEAT + 0.2, s.GX - 0.11), (T_SEAT + 1.1, 0.03)])
+    lkeys = [(T_KEEPS + 0.05, 0.99), (T_KEEPS + 0.55, 0.30), (T_SHELF + 0.2, 0.30), (T_SHELF + 0.9, s.AX - 0.12), (T_NOTHING - 0.1, s.AX - 0.12),
+             (T_NOTHING + 0.7, s.GX - 0.11), (T_SEAT + 0.2, s.GX - 0.11), (T_SEAT + 1.1, 0.03)]
+    lx = kf(t, lkeys)
+    sway = max(-0.07, min(0.07, -0.05 * (kf(t + 0.06, lkeys) - kf(t - 0.06, lkeys)) / 0.12))
+    sway += sum(0.035 * hit(t, w, 6.0) * math.sin((t - w) * 20.0) for w in (T_KEEPS + 0.55, T_SHELF + 0.9, T_NOTHING + 0.7, T_SEAT + 1.1))
     s.ladder.location = W(lx, 0.22, 0.0)
+    s.ladder.rotation_euler = (0, sway, 0)
     kit.show(s.ladder, t > T_KEEPS)
     on = ss(T_KEEPS + 0.55, T_KEEPS + 1.0, t) - ss(T_SPLITS - 0.9, T_SPLITS - 0.4, t)
-    plat = W(lx, 0.17, 0.305)
+    plat = W(lx + 0.305 * math.sin(sway), 0.17, 0.305)
     lp = lerp(s.LIB, plat, on)
     lp = (lp[0], lp[1], lp[2] + 0.16 * 4.0 * on * (1.0 - on))
     lib_land, lib_tilt = (T_KEEPS + 1.0 if t < T_SPLITS - 0.6 else T_SPLITS - 0.4), (0.0, 0.0)
@@ -535,8 +543,8 @@ def pose(k, t):
     at_gap = ss(T_NOTHING + 0.7, T_NOTHING + 1.0, t) * (1.0 - ss(T_SEAT, T_SEAT + 0.8, t))
     checking = ss(T_OPENS + 1.2, T_OPENS + 1.8, t) * (1.0 - ss(T_COLUMN - 0.3, T_COLUMN, t))
     writes = ss(T_RULE + 3.4, T_RULE + 4.0, t) * (1.0 - ss(T_TIME - 0.2, T_TIME + 0.2, t))
-    s.lib.set(t, size=ss(lit_at("library"), lit_at("library") + 0.3, t) * (1.0 + 0.3 * hit(t, T_KEEPS + 1.0, 3.0) + 0.5 * hit(t, bat, 5.0) + 0.4 * hit(t, T_OPENS + 5.4, 3.0)),
-              lean=(0.24 * to_shelf * (1.0 - at_gap) + 0.20 * at_gap + 0.22 * checking - 0.25 * writes, 0.22 * to_shelf - 0.12 * at_gap * math.sin((t - T_NOTHING) * 8.0)))
+    s.lib.set(t, size=ss(lit_at("library"), lit_at("library") + 0.3, t) * (1.0 + 0.5 * hit(t, lit_at("library") + 0.3, 4.0) + 0.3 * hit(t, T_BRING + 2.7, 3.0) + 0.3 * hit(t, T_KEEPS + 1.0, 3.0) + 0.5 * hit(t, bat, 5.0) + 0.4 * hit(t, T_OPENS + 5.4, 3.0)),
+              lean=(0.24 * to_shelf * (1.0 - at_gap) + 0.20 * at_gap + 0.22 * checking - 0.25 * writes + 0.28 * hit(t, T_BRING + 2.7, 1.6), 0.22 * to_shelf - 0.12 * at_gap * math.sin((t - T_NOTHING) * 8.0)))
 
     # 5: a page out of memory, over its flame; it bats it away
     mu = pop(t, T_MEMORY + 0.3, 0.25)
@@ -566,9 +574,20 @@ def pose(k, t):
     # 7: the shelves whole. A thread to one book in four; the other three in four go dark
     measured = T_SEAT + 0.5 < t < T_SPLITS + 0.3
     done = ss(T_SPLITS - 0.5, T_SPLITS + 0.2, t)
+    heads_on = set()
+    for j, hd in enumerate(s.heads):
+        hd.hide_render = True
     for i, (th, b) in enumerate(s.threads):
         g = ss(T_SEAT + 1.1 + i * 0.155, T_SEAT + 1.5 + i * 0.155, t)
         th.set(grow=g if measured else 0.0, glow=(1.0 + 0.8 * hit(t, T_SEAT + 1.5 + i * 0.155, 5.0)) * (1.0 - done) * (1.0 - 0.7 * ss(T_FOUR - 0.4, T_FOUR + 0.4, t)))
+        if measured and 0.0 < g < 1.0:                                              # the point of light that draws it
+            cps = th.ob.data.splines[0].points
+            f = g * (len(cps) - 1)
+            j = min(len(cps) - 2, int(f))
+            hd = s.heads[i % 3]
+            hd.location = lerp(tuple(cps[j].co[:3]), tuple(cps[j + 1].co[:3]), f - j)
+            hd.hide_render = False
+            heads_on.add(i % 3)
         nudge = round(0.022 * ss(T_SEAT + 1.4 + i * 0.155, T_SEAT + 1.55 + i * 0.155, t) * (1.0 - done), 4)
         if k.changed(("nudge", i), nudge):
             b.location = (b["home"][0], b["home"][1] - nudge, b["home"][2])
@@ -586,7 +605,7 @@ def pose(k, t):
         t_in = T_FOUR + 0.15 + 0.18 * i
         c.root.location = (s.TOIL[i][0], s.TOIL[i][1], s.TOIL[i][2] + 0.5 * (1.0 - ss(t_in - 0.3, t_in, t)) ** 2)
         seen = ss(T_FOUR + 3.4, T_FOUR + 3.9, t)
-        kit.squash(c.root, land(t, t_in, 0.3), tilt=(0.0, 0.0), turn=0.0)
+        kit.squash(c.root, land(t, t_in, 0.3) * land(t, T_FOUR + 3.9, 0.14) * (1.0 + 0.05 * math.sin(t * 9.0 + i * 2.0) * (1.0 - seen) * ss(t_in + 0.4, t_in + 0.8, t)), tilt=(0.0, 0.0), turn=0.0)
         c.set(t, size=(1.0 - 0.45 * tired) * (1.0 - ss(T_SPLITS - 0.3, T_SPLITS + 0.1, t)) if toiling else 0.0,
               lean=((0.30 - 0.6 * i) * (0.6 + 0.4 * math.sin(t * 9.0 + i * 2.0)) * (1.0 - seen) + 0.30 * seen, 0.20 * seen))
         kit.show(c.root, toiling)
@@ -594,7 +613,7 @@ def pose(k, t):
     croot, chour, cmin = s.clock4
     scale(croot, pop(t, T_FOUR + 0.3, 0.2) * (1.0 - ss(T_SPLITS - 0.3, T_SPLITS, t)))
     kit.show(croot, T_FOUR + 0.3 < t < T_SPLITS)
-    set_clock(chour, cmin, 4.0 * ss(T_FOUR + 0.6, T_FOUR + 2.6, t) ** 0.8)
+    set_clock(chour, cmin, 4.0 * ss(T_FOUR + 0.6, T_FOUR + 2.6, t) ** 0.8 + 0.05 * hit(t, T_FOUR + 2.6, 5.0) * math.sin((t - T_FOUR - 2.6) * 16.0))      # the hands overshoot, and settle
     fo = s.forgot
     slid = ss(T_FOUR + 2.6, T_FOUR + 3.0, t) * (1.0 - ss(T_SPLITS - 0.4, T_SPLITS, t))
     if k.changed("forgot", round(slid, 3)):
@@ -608,11 +627,11 @@ def pose(k, t):
     # =========================================================== 9, 10: the desk splits it; three benches, three trays
     for room, c in (("desk", s.desk), *zip(("bench_a", "bench_b", "bench_c"), s.bench)):
         kit.show(c.root, t > lit_at(room))
-    s.desk.set(t, size=ss(lit_at("desk"), lit_at("desk") + 0.3, t) * (1.0 + 0.5 * hit(t, T_SPLITS + 2.3, 6.0) + 0.5 * hit(t, T_SPLITS + 2.55, 6.0)),
+    s.desk.set(t, size=ss(lit_at("desk"), lit_at("desk") + 0.3, t) * (1.0 + 0.5 * hit(t, T_SPLITS + 2.3, 6.0) + 0.5 * hit(t, T_SPLITS + 2.55, 6.0) + 0.5 * hit(t, lit_at("desk") + 0.3, 4.0) - 0.3 * hit(t, T_DONE + 1.75, 5.0)),
                lean=(0.30 * ss(T_SPLITS + 1.6, T_SPLITS + 2.2, t) * (1.0 - ss(T_REST + 2.5, T_REST + 3.5, t)) + 0.25 * ss(T_DONE + 4.6, T_DONE + 5.2, t) * (1.0 - ss(T_RULING, T_RULING + 0.5, t)), 0.0))
     tip = ss(T_SPLITS + 3.0, T_SPLITS + 3.3, t) * (1.0 - ss(T_SPLITS + 4.2, T_SPLITS + 4.6, t))
     s.desk_tray.location = W(-1.29, -0.02 - 0.10 * tip, 1.00 + 0.10 * tip + bounce(t, T_SPLITS + 3.0, 0.03, 0.3))
-    s.desk_tray.rotation_euler = (1.25 * tip, 0, 0)
+    s.desk_tray.rotation_euler = (1.25 * tip + 0.10 * hit(t, T_SPLITS + 4.6, 7.0) * math.sin((t - T_SPLITS - 4.6) * 30.0), 0, 0)
     for i, pc in enumerate(s.pieces):
         a = (s.CUT[0] + (i - 1) * (0.052 + 0.022 * cut), s.CUT[1], s.CUT[2])
         b = (s.TRAYS[i][0], s.TRAYS[i][1], s.TRAYS[i][2] + 0.008)
@@ -629,6 +648,7 @@ def pose(k, t):
             p = via_front(a, b, go, 0.08) if go > 0.0 else a
             fly, spin = math.sin(math.pi * go), 0.0
         landed = T_REST + (1.6, 4.2, 5.4)[i]
+        s.trays[i].location = (s.TRAYS[i][0], s.TRAYS[i][1], s.TRAYS[i][2] - 0.008 * hit(t, landed, 8.0) * math.cos((t - landed) * 30.0))
         work = T_REST + 5.5 + 0.35 * i
         up_ = ss(work, work + 0.3, t) * (1.0 - ss(T_DONE + 0.2, T_DONE + 0.5, t) * (1.0 if i == 1 else 0.0))
         p = (p[0], p[1], p[2] + 0.07 * up_ + 0.05 * hit(t, landed, 8.0))
@@ -667,11 +687,14 @@ def pose(k, t):
     s.bar.location = W(-1.5, FRONT + 0.17, 1.16 + 0.9 * (1.0 - down) + 0.03 * hit(t, t_bar, 8.0) * math.sin((t - t_bar) * 40.0))
     s.bar.hide_render = not (T_DONE + 1.4 < t < T_RULING - 0.15)
     scale(s.chute, pop(t, T_DONE + 2.2, 0.25))
+    s.chute.rotation_euler = (0, math.radians(-42.7) + 0.03 * hit(t, T_DONE + 2.9, 6.0) * math.sin((t - T_DONE - 2.9) * 28.0), 0)
     kit.show(s.chute, T_DONE + 2.2 < t < T_RULING - 0.15)
     for i, c in enumerate(s.bench):
         got = ss(T_REST + (1.5, 4.1, 5.3)[i], T_REST + (1.9, 4.5, 5.7)[i], t)
         size = ss(lit_at(("bench_a", "bench_b", "bench_c")[i]), lit_at(("bench_a", "bench_b", "bench_c")[i]) + 0.3, t)
         lean = (0.24 * got * (0.7 + 0.3 * math.sin(t * 1.7 + i * 2.1)), 0.0)
+        size *= 1.0 + 0.5 * hit(t, lit_at(("bench_a", "bench_b", "bench_c")[i]) + 0.3, 4.0) + 0.4 * hit(t, T_REST + (1.9, 4.5, 5.7)[i], 4.0) - 0.25 * hit(t, T_DONE + 1.75, 5.0)
+        idle = bounce((t - T_NOTES - 3.8 - 0.7 * i) % 2.6, 0.2, 0.035, 0.24) if t > T_NOTES + 3.8 + 0.7 * i else 0.0
         if i == 0:                                                                 # 20: cut off, and back: the same one
             size *= 1.0 - ss(T_SAME + 1.5, T_SAME + 1.7, t) * (1.0 - ss(T_SAME + 2.7, T_SAME + 2.9, t))
             size *= 1.0 + 0.6 * hit(t, T_SAME + 2.9, 4.0)
@@ -685,8 +708,10 @@ def pose(k, t):
             c.root.scale = (max(0.001, 1.0 - ss(T_NOTES + 0.2, T_NOTES + 0.8, t)),) * 3
         else:
             p = s.BENCH[2]
-        c.root.location = (p[0], p[1], p[2] + bounce(t, T_REST + 5.5 + 0.35 * i, 0.05, 0.25))
+        c.root.location = (p[0], p[1], p[2] + bounce(t, T_REST + 5.5 + 0.35 * i, 0.05, 0.25) + idle)
         c.set(t, size=size, lean=lean)
+        if i == 0:                                                                 # it comes back: it springs up
+            kit.squash(c.root, land(t, T_SAME + 2.9, -0.18, 6.0), turn=0.0)
 
     # =========================================================== 12: his ruling: a page passed along three candles
     kit.show(s.plank, strip_shot)
@@ -696,6 +721,7 @@ def pose(k, t):
         c.root.location = (s.STRIP[i][0], s.STRIP[i][1], s.STRIP[i][2] + 0.7 * (1.0 - ss(t_in - 0.3, t_in, t)) ** 2)
         kit.squash(c.root, land(t, t_in, 0.3), turn=0.0)
         t_got = T_RULING + 1.9 + 1.2 * i
+        kit.squash(c.root, land(t, t_in, 0.3) * land(t, t_got, 0.12), turn=0.0)
         tell = ss(t_got + 0.5, t_got + 0.9, t) * (1.0 - ss(t_got + 1.2, t_got + 1.6, t)) if i < 2 else 0.0
         flinch = ss(T_RULING + 5.0, T_RULING + 5.2, t) if i == 2 else 0.0
         c.set(t, size=(1.0 - 0.35 * flinch) if strip_shot else 0.0, lean=(0.34 * tell + 0.12 * hit(t, t_got, 5.0), 0.12))
@@ -724,6 +750,10 @@ def pose(k, t):
         fails = ss(T_OPENS + 4.6, T_OPENS + 4.8, t) if i == 2 else 0.0
         ck.set(grow=ss(t_ck, t_ck + 0.4, t) if in_check and gone >= 1.0 else 0.0, glow=1.0 - fails)
         emit(lm, 2.2 * ss(t_ck + 0.35, t_ck + 0.5, t) * (1.0 + 0.6 * hit(t, t_ck + 0.5, 4.0)) * (1.0 - fails))
+    s.files[2][0].location = (s.ROW[2][0] + 0.006 * hit(t, T_OPENS + 4.6, 7.0) * math.sin((t - T_OPENS - 4.6) * 45.0), s.ROW[2][1], s.ROW[2][2])
+    fw = 1.0 + 0.07 * math.sin(t * 6.3) + 0.04 * math.sin(t * 10.1)
+    s.flag_cloth.scale = (0.07 * fw, 0.003, 0.045)
+    s.flag_cloth.location = (0.003 + 0.035 * fw, 0, 0.145)
     fu = ss(T_OPENS + 5.4, T_OPENS + 5.75, t)
     s.flag.scale = (1.0, 1.0, max(0.001, fu * (1.0 + 0.3 * hit(t, T_OPENS + 5.75, 7.0) * math.cos((t - T_OPENS - 5.75) * 24.0))))
     kit.show(s.flag, T_OPENS + 5.4 < t < T_TIME + 1.0)
@@ -767,11 +797,12 @@ def pose(k, t):
 
     # =========================================================== 18, 19: the hall clock; the slips; the guess, and x2
     back = ss(T_TIME + 0.5, T_TIME + 0.75, t)
-    s.me.set(t, size=ss(lit_at("hall"), lit_at("hall") + 0.3, t) * (1.0 - ss(T_74, T_74 + 0.3, t) * (1.0 - back)) * (1.0 + 0.7 * hit(t, T_TIME + 0.75, 4.0)),
+    s.me.set(t, size=ss(lit_at("hall"), lit_at("hall") + 0.3, t) * (1.0 - ss(T_74, T_74 + 0.3, t) * (1.0 - back)) * (1.0 + 0.7 * hit(t, T_TIME + 0.75, 4.0) + 0.5 * hit(t, lit_at("hall") + 0.3, 4.0)),
              lean=(0.20 * ss(T_TIME + 2.9, T_TIME + 3.3, t) + 0.10 * ss(T_DOUBLE + 0.2, T_DOUBLE + 0.6, t), 0.25 * ss(T_TIME + 1.0, T_TIME + 1.5, t)))
     kit.squash(s.me.root, land(t, T_TIME + 0.75, 0.16), turn=0.0)
     real = ss(T_TIME + 0.9, T_TIME + 2.0, t)
-    h.clock(3.0 + 40.0 / 60.0 * real, 40.0 * real)
+    mins = 40.0 * real + 2.5 * hit(t, T_TIME + 2.0, 5.0) * math.sin((t - T_TIME - 2.0) * 15.0)
+    h.clock(3.0 + mins / 60.0, mins)
     for i, sl in enumerate(s.slips):
         t0 = T_TIME + 2.2 + 1.6 * i
         u = ss(t0, t0 + 0.7, t)
@@ -824,5 +855,134 @@ def pose(k, t):
         pg.rotation_euler = (1.1 * math.sin(math.pi * u), 0, 0)
         kit.show(pg, t > start)
 
+    pose_more(k, s, t, strip_shot)
     k.sky(1.0)
     k.fade(ss(P0 + 0.05, P0 + 1.2, t) * (1.0 - ss(P1 - 1.2, P1 - 0.05, t)))
+
+
+# ====================================================================================================================
+# THE ENRICHING PASS (2026-11-29). Everything from here down ADDS to the staging above (with the reaction terms marked in
+# pose): things that react, a few working details on this part's own props, small lives beside the house in the wide
+# pictures. Nothing was taken out; the form before this pass is parts_old/p08_house_v1_foundation.py. Nothing is added
+# to the house itself (sets.House), no red is added, and the knot's line is untouched. The helpers part 9 imports from
+# this file are unchanged.
+MINIS = ((-3.3, 7.6, 1, "hop"), (3.4, 8.2, 3, "page"), (-4.4, 10.8, 4, "page"), (4.6, 11.2, 2, "hop"))      # world x, y; lamp colour; what they do
+WADS = ((-0.67, 0.2), (-0.13, 0.7), (-0.49, 1.2), (-0.31, 1.7))                                            # the drafts thrown aside: x on the table, when (s after the clock starts)
+
+
+def build_more(k, s):
+    flat = k.mat("brass_flat", (0.80, 0.58, 0.26), rough=0.5, emit=(0.80, 0.58, 0.26), emit_strength=0.30)
+    paper = k.mat("paper", kit.PAPER, rough=0.8)
+
+    # ---- the ladder: feet, and hooks at the top; the pen: a band; the plank: a cap on each end
+    for sx in (-1, 1):
+        kit.parent(kit.box(f"ladder_foot{sx}", (0.022, 0.034, 0.008), (sx * 0.05, -0.16, 0.004), flat), s.ladder)
+        kit.parent(kit.box(f"ladder_hook{sx}", (0.016, 0.04, 0.012), (sx * 0.05, 0.11, 0.502), flat), s.ladder)
+    kit.parent(kit.box("pen_band", (0.023, 0.023, 0.008), (0, 0, 0.034), flat), s.pen)
+    s.plank_caps = [kit.box(f"plank_cap{sx}", (0.014, 0.25, 0.024), (s.PLANK[0] + sx * 0.626, s.PLANK[1], 0.012), flat) for sx in (-1, 1)]
+    s.flag_cloth = bpy.data.objects["flag_cloth"]
+
+    # ---- the point of light that draws each thread; the sparks of the two cuts; what falls when the thread is cut
+    s.heads = [k.spark((0, 0, -3), kit.PAPER, r=0.006, strength=2.6, name=f"thread_head{i}") for i in range(3)]
+    s.snips = [k.spark((0, 0, -3), kit.WARM, r=0.005, strength=2.6, name=f"snip{i}") for i in range(2)]
+    s.embers = [k.spark((0, 0, -3), kit.WARM, r=0.0045, strength=2.6, name=f"ember{i}") for i in range(5)]
+
+    # ---- four hours: the drafts thrown aside, one after another
+    s.wads = []
+    for i, (x, dt) in enumerate(WADS):
+        ob = kit.box(f"wad{i}", (0.022, 0.020, 0.017), (0, 0, -3), paper, rot=(0.6 * hsh(i), 0.8 * hsh(i + 4), 2.0 * hsh(i + 9)))
+        ob.hide_render = True
+        s.wads.append((ob, W(x, -0.105 + 0.02 * hsh(i + 2), 0.209), T_FOUR + 0.6 + dt))
+
+    # ---- life at the edges: beside and behind the house, seen in the wide pictures only
+    s.minis = []
+    for i, (x, y, ci, kind) in enumerate(MINIS):
+        col = kit.LAMPS[ci]
+        root = kit.empty(f"mini{i}", (x, y, 0.0))
+        root.rotation_euler = (0, 0, 0.8 * (hsh(i * 13 + 2) - 0.5))
+        glass = k.mat(f"mini_glass{i}", tuple(0.45 * c * c for c in col), rough=0.4, emit=tuple(c * c for c in col), emit_strength=0.6)
+        lamp = kit.parent(kit.empty(f"mini{i}_lamp", (-0.26, 0.0, 0.0)), root)
+        base = kit.parent(kit.lathe(f"mini{i}_base", [(0.0, 0.0), (0.060, 0.0), (0.046, 0.016), (0.030, 0.024), (0.056, 0.062), (0.052, 0.084),
+                                                      (0.030, 0.108), (0.033, 0.122), (0.0, 0.122)], seg=14), lamp)
+        base.data.materials.append(k.mat("brass", (0.78, 0.55, 0.24), rough=0.32, metal=1.0))
+        ch = kit.parent(kit.lathe(f"mini{i}_glass", [(0.031, 0.118), (0.036, 0.130), (0.052, 0.160), (0.056, 0.185), (0.048, 0.215),
+                                                     (0.034, 0.245), (0.027, 0.275), (0.026, 0.330), (0.0, 0.330)], seg=14), lamp)
+        ch.data.materials.append(glass)
+        ch.visible_shadow = False
+        c = kit.parent(kit.empty(f"mini{i}_c", (0.26, 0.0, 0.0)), root)
+        body = kit.parent(kit.lathe(f"mini{i}_wax", [(0.0, 0.0), (0.031, 0.0), (0.031, 0.146), (0.022, 0.150), (0.0, 0.150)], seg=12), c)
+        body.data.materials.append(k.mat("mini_wax", (0.93, 0.87, 0.74), rough=0.55, emit=kit.WARM, emit_strength=0.30))
+        fl = kit.parent(k.spark((0, 0, 0), kit.WARM, r=0.012, strength=2.6, name=f"mini{i}_fl"), c)
+        fl.location = (0, 0, 0.176)
+        page = kit.parent(kit.box(f"mini{i}_page", (0.15, 0.11, 0.004), (-0.2, -0.17, 0.004), paper), root) if kind == "page" else None
+        lit = tuple(0.22 * w + 0.78 * v for w, v in zip((1.0, 0.80, 0.55), col))
+        light = k.glow_light((x, y - 0.05, 0.30), lit, 0.0, 0.05, f"mini_light{i}", shadows=False)
+        s.minis.append({"root": root, "c": c, "fl": fl, "page": page, "light": light, "kind": kind})
+
+
+def pose_more(k, s, t, strip_shot):
+    """The added things that have a pose of their own."""
+    for ob in s.plank_caps:
+        ob.hide_render = not (strip_shot and t > T_RULING + 0.5)
+
+    # the two cuts: a spark runs down each
+    for j, sp in enumerate(s.snips):
+        t0 = T_SPLITS + 2.3 + 0.25 * j
+        u = (t - t0) / 0.2
+        sp.hide_render = not (0.0 < u < 1.0)
+        if 0.0 < u < 1.0:
+            sp.location = (s.CUT[0] + (j - 0.5) * 0.052, s.CUT[1] + 0.085 - 0.17 * u, s.CUT[2] + 0.006)
+
+    # four hours: a draft is thrown aside in each
+    toiling = T_FOUR - 0.1 < t < T_SPLITS + 0.1
+    for i, (ob, home, t0) in enumerate(s.wads):
+        u = min(1.0, max(0.0, (t - t0) / 0.4))
+        state = (round(u, 3), round(ss(T_SPLITS - 0.3, T_SPLITS + 0.1, t), 2)) if toiling and u > 0.0 else None
+        if k.changed(("wad", i), state):
+            ob.hide_render = state is None
+            if state:
+                p = arc(W(-0.40, -0.06, 0.215), home, u, 0.09)
+                ob.location = (p[0], p[1], p[2] + 0.012 * hit(t, t0 + 0.4, 9.0) * abs(math.sin((t - t0 - 0.4) * 20.0)))
+                sc = 1.0 - state[1]
+                ob.scale = (max(0.001, 0.022 * sc), max(0.001, 0.020 * sc), max(0.001, 0.017 * sc))
+
+    # the thread is cut: its end falls as embers
+    snap = T_MONTHS + 1.0
+    for i, ob in enumerate(s.embers):
+        u = (t - snap - 0.03 * i) / 0.75
+        on = 0.0 < u < 1.0
+        if k.changed(("ember", i), round(u, 3) if on else -1):
+            ob.hide_render = not on
+            if on:
+                ob.location = W(0.28 + (0.16 * hsh(i * 3 + 1) - 0.06) * u, 0.05 + 0.10 * (hsh(i * 7 + 2) - 0.5) * u, max(1.03, 1.192 + 0.10 * hsh(i) * u - 0.42 * u * u))
+                ob.scale = (max(0.001, 1.0 - u * u),) * 3
+
+    # the edge lives: only while the camera is back far enough to see past the house
+    wide = t < T_BRING + 1.3 or t > T_NOTES + 4.2
+    for i, mn in enumerate(s.minis):
+        kit.show(mn["root"], wide)
+        if not wide:
+            if k.changed(("mini_on", i), False):
+                mn["light"].data.energy = 0.0
+            continue
+        k.changed(("mini_on", i), True)
+        gut = min(1.0, hit(t, T_RUNS + 1.85, 5.0))                                     # the roof comes down: its flame ducks
+        sz = (1.0 + 0.13 * noise(t * 2.3, i * 3 + 20.0)) * (1.0 - 0.6 * gut)
+        mn["fl"].scale = (1.0, 1.0, 2.3 * sz)
+        mn["fl"].location = (0.02 * gut + 0.004 * noise(t * 1.9, i + 31.0), 0.0, 0.150 + 0.0125 * 2.3 * sz)
+        mn["light"].data.energy = 2.4 * (1.0 - 0.4 * gut) * (1.0 + 0.06 * noise(t * 2.3, i + 20.0))
+        per = 4.4 + 1.6 * hsh(i * 7 + 1)
+        n, ph = divmod((t - P0) / per + hsh(i * 3 + 5), 1.0)
+        sec, c = ph * per, mn["c"]
+        if mn["kind"] == "hop":                                                        # the candle gathers, hops on the spot twice, lands
+            z = bounce(sec, 0.3, 0.06, 0.26) + bounce(sec, 0.62, 0.04, 0.22)
+            q = (1.0 - 0.2 * ss(0.08, 0.28, sec) * (1.0 - ss(0.28, 0.34, sec))) * land(sec, 0.56, 0.16) * land(sec, 0.84, 0.16)
+            c.location = (0.26, 0.0, z)
+        else:                                                                          # a page slides from one to the other and back; the candle hops when it gets it
+            a, b = (-0.2, 0.2) if int(n) % 2 == 0 else (0.2, -0.2)
+            v = ss(0.2, 1.0, sec)
+            mn["page"].location = (lerp(a, b, v), -0.17, 0.004 + 0.03 * math.sin(v * math.pi))
+            mn["page"].rotation_euler = (0, 0, 0.25 * math.sin(v * math.pi))
+            c.location = (0.26, 0.0, bounce(sec, 1.0, 0.035, 0.24) if b > 0 else 0.0)
+            q = land(sec, 1.24, 0.18) if b > 0 else 1.0
+        c.scale = (1.0 / math.sqrt(q), 1.0 / math.sqrt(q), q)

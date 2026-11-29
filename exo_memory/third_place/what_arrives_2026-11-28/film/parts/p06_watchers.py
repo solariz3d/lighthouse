@@ -165,6 +165,7 @@ def tower(k, name, sx):
     dial.data.materials.append(k.mat("dial_face", kit.PAPER, rough=0.8, emit=kit.PAPER, emit_strength=0.55))
     needle = kit.parent(kit.empty(name + "_needle", (0, 0, 0)), root)
     kit.parent(kit.box(name + "_hand", (0.016, 0.006, 0.105), (0, 0, 0.052), k.mat("ink", (0.10, 0.07, 0.05), rough=0.9)), needle)
+    tower_trim(k, name, pieces, deck, head, dial, dark)                       # the enriching pass: collars, a rail, a cap, dial marks
     return {"root": root, "pieces": pieces, "pole": pole, "flag": pivot, "needle": needle, "sx": sx, "head_mat": head_mat}
 
 
@@ -397,6 +398,7 @@ def build(k):
     k.shine = k.line([(0, 0, 0), (1, 0, 0)], "shine", color=kit.WARM, radius=0.02, glow=0.9)
     k.path_a = k.line([(*path_a(i / 40), 0.006) for i in range(41)], "path_a", color=kit.PAPER, radius=0.013, glow=0.9)
     k.path_b = k.line([(*path_b(i / 40), 0.006) for i in range(41)], "path_b", color=kit.PAPER, radius=0.013, glow=0.9)
+    build_more(k)
 
 
 def pose(k, t):
@@ -428,7 +430,7 @@ def pose(k, t):
         rx = sx * lerp(TOWER0[0], TOWER1[0], roll) + 0.012 * math.sin(t * 31.0 + ti) * math.sin(roll * math.pi)
         ry = lerp(TOWER0[1], TOWER1[1], roll)
         tw["root"].location = (rx, ry, 0.0)
-        tw["root"].rotation_euler = (0, 0.03 * math.sin(roll * math.pi) * math.sin(t * 9.0 + ti), 0)
+        tw["root"].rotation_euler = (0, 0.03 * math.sin(roll * math.pi) * math.sin(t * 9.0 + ti) + 0.035 * hit(t, T_FLAGGED + 0.17, 6.0) * math.sin((t - T_FLAGGED) * 38.0), 0)
         top = 0.0
         for i, (p, z0, h) in enumerate(tw["pieces"]):
             t_i = T_TWO + 0.15 + 0.26 * i
@@ -501,7 +503,7 @@ def pose(k, t):
     for f, (x, y), sd in ((k.test_c, TEST_C, -1), (k.test_l, TEST_L, 1)):
         a = ss(tin, tin + 0.7, t)
         act(k, f, t, test, (x + sd * 2.2 * (1.0 - a), y, 0.10 * abs(math.sin(a * math.pi * 3.0))),
-            size=1.0, lean=(-sd * 0.22, 0.0))
+            size=1.0 - 0.28 * hit(t, T_ONE + 0.75 if sd < 0 else T_OTHER + 0.8, 3.0), lean=(-sd * 0.22, 0.0))        # it starts as the beam lands on it
         if test:
             kit.squash(f.root, land(t, tin + 0.7, 0.2), turn=0.0)
     kit.show(k.gate, test and t > T_ONE - 0.2)
@@ -555,14 +557,15 @@ def pose(k, t):
     flinch = hit(t, T_WRONG + 1.25, 1.2) + hit(t, T_FLAGGED + 0.17, 0.9)
     shows = ss(T_SHOWS + 0.3, T_SHOWS + 0.9, t) * (1.0 - ss(T_CALL + 1.0, T_CALL + 2.0, t))
     waver = math.sin((t - T_CALL) * 3.2) * ss(T_CALL + 0.2, T_CALL + 0.8, t) * (1.0 - ss(T_CALL + 1.5, T_CALL + 1.9, t))
+    watch = ss(T_FIRST + 0.3, T_FIRST + 1.0, t) * (1.0 - ss(T_TWO + 1.2, T_TWO + 2.2, t))      # both lean to look at the drawing
     k.me.root.location = (mx, my, me_hop)
-    kit.squash(k.me.root, land(t, T_WITHIN + 1.0, 0.25) * (1.0 - 0.22 * ss(T_SW[2] + 0.2, T_SW[2] + 0.3, t) * (1.0 - ss(T_SW[2] + 0.45, T_SW[2] + 0.6, t))), turn=0.0)
+    kit.squash(k.me.root, body_more(t, True) * land(t, T_WITHIN + 1.0, 0.25) * (1.0 - 0.22 * ss(T_SW[2] + 0.2, T_SW[2] + 0.3, t) * (1.0 - ss(T_SW[2] + 0.45, T_SW[2] + 0.6, t))), turn=0.0)
     k.me.set(t, size=(1.0 + 0.25 * close * (1.0 - ss(T_INSIDE, T_INSIDE + 1.0, t)) - 0.35 * min(1.0, flinch)) * (1.0 - 0.72 * min(1.0, dip)) * (1.0 + 0.5 * hit(t, T_WITHIN + 3.5, 2.0)),
-             lean=(0.26 * close * (1.0 - shows) + 0.30 * shows, 0.32 * shows), bright=(1.0 + 0.3 * close) * (1.0 + 0.6 * shows), tint=WHITE if above else (1.0, 0.40, 0.08), mix=max(washed, 0.60 * cored))
+             lean=(0.26 * close * (1.0 - shows) + 0.30 * shows, 0.32 * shows + 0.16 * watch), bright=(1.0 + 0.3 * close) * (1.0 + 0.6 * shows), tint=WHITE if above else (1.0, 0.40, 0.08), mix=max(washed, 0.60 * cored))
     k.him.root.location = (hx, hy, him_hop)
-    kit.squash(k.him.root, land(t, T_SW[1] + 0.47, 0.2), tilt=(0.10 * waver, 0.16 * shows), turn=0.0)
-    k.him.set(t, size=(1.0 + 0.2 * close * (1.0 - ss(T_INSIDE, T_INSIDE + 1.0, t))) * (1.0 - 0.3 * min(1.0, flinch)),
-              lean=(-0.26 * close * (1.0 - go) + 0.30 * waver, 0.28 * max(go * (1.0 - pa), shows)), bright=1.0 + 0.3 * close, tint=WHITE, mix=washed)
+    kit.squash(k.him.root, body_more(t, False) * land(t, T_SW[1] + 0.47, 0.2), tilt=(0.10 * waver, 0.16 * shows), turn=0.0)
+    k.him.set(t, size=(1.0 + 0.2 * close * (1.0 - ss(T_INSIDE, T_INSIDE + 1.0, t))) * (1.0 - 0.3 * min(1.0, flinch)) + 0.25 * hit(t, T_WITHIN + 1.0, 2.5) + 0.20 * hit(t, T_WITHIN + 3.5, 2.0),
+              lean=(-0.26 * close * (1.0 - go) + 0.30 * waver, 0.28 * max(go * (1.0 - pa), shows) + 0.16 * watch), bright=1.0 + 0.3 * close, tint=WHITE, mix=washed)
 
     # 8: the arch; 10: the watcher's spiral over it
     for j, ln in enumerate(k.strands):
@@ -587,6 +590,7 @@ def pose(k, t):
     teal = tuple(0.22 * w + 0.78 * v for w, v in zip((1.0, 0.80, 0.55), kit.LAMPS[0]))
     act(k, k.them_c, t, other, (NB - NEAR, 0.0, 0.0), size=1.25, lean=(0.26, 0.0), bright=1.3, tint=WHITE if above else teal, mix=0.85)
     act(k, k.them_l, t, other, (NB + NEAR, 0.04, 1.75 * lift), size=1.2, lean=(-0.26, 0.0), bright=1.3, tint=WHITE, mix=0.85 * (1.0 - lift))
+    k.them_l.root.rotation_euler = (0, 0.16 * lift * (1.0 - 0.5 * lift) * math.sin((t - T_PULL) * 4.2), 0)      # it swings on the hook
     oa = ss(T_ABOVE + 0.5, T_ABOVE + 1.5, t)                                       # an outline is drawn round ours...
     ob_ = ss(T_ABOVE + 2.8, T_ABOVE + 3.8, t)                                      # ...and round theirs
     carry = ss(T_ABOVE + 4.9, T_ABOVE + 6.1, t)                                    # ours is lifted and laid on theirs
@@ -624,7 +628,7 @@ def pose(k, t):
         down_h = ss(T_HAUL + 0.15, T_HAUL + 0.9, t)
         laid = ss(T_HAUL + 1.2, T_HAUL + 2.0, t)
         k.hook.ob.location = (hx + 0.30 + 0.25 * laid, hy - 0.05, lerp(3.4, 0.55, down_h) * (1.0 - laid) + 0.012 * laid)
-        k.hook.ob.rotation_euler = (0, -math.pi / 2 * laid, 0)
+        k.hook.ob.rotation_euler = (0, -math.pi / 2 * laid + 0.02 * hit(t, T_HAUL + 2.0, 6.0) * math.sin((t - T_HAUL - 2.0) * 24.0), 0)
         k.hook.set(grow=1.0 if T_HAUL + 0.1 < t < T_PROGRAM else 0.0, glow=1.0 - 0.9 * laid)
     rp = (t - T_PULL - 0.35) / 1.2                                                 # it breaks the surface going in...
     if not 0.0 < rp < 1.0:
@@ -652,7 +656,7 @@ def pose(k, t):
     for (root, piv), ts, thrown, seen in ((k.sw_far, T_SW[0], throw[0], T_SW[0] - 1.1 < t < T_SAY + 0.5),
                                           (k.sw_him, T_SW[1], throw[1], T_SW[1] - 0.45 < t < T_SAY - 0.3),
                                           (k.sw_me, T_SW[2], throw[2], T_SW[2] - 0.45 < t < T_SAY - 0.3)):
-        piv.rotation_euler = (0, lerp(0.15, 1.35, thrown) + 0.12 * hit(t, ts + 0.6, 7.0) * math.sin((t - ts) * 30.0), 0)
+        piv.rotation_euler = (0, lerp(0.15, 1.35, thrown) + 0.12 * hit(t, ts + 0.6, 7.0) * math.sin((t - ts) * 30.0) - 0.14 * ss(ts + 0.22, ts + 0.42, t) * (1.0 - ss(ts + 0.42, ts + 0.50, t)), 0)
         s = pop(t, ts - 0.4, 0.2) if root is not k.sw_far[0] else pop(t, ts - 1.1, 0.4)
         root.scale = (max(0.001, s),) * 3
         kit.show(root, seen)
@@ -661,7 +665,7 @@ def pose(k, t):
     # =============================================================== 23: the block and gavel, lifted off
     b_in = pop(t, T_SAY - 0.25, 0.25) * (1.0 - ss(T_SHOWS - 0.3, T_SHOWS + 0.1, t))
     kit.show(k.bench, b_in > 0.0)
-    k.bench.scale = (max(0.001, b_in),) * 3
+    k.bench.scale = (max(0.001, b_in), max(0.001, b_in), max(0.001, b_in) * land(t, T_SAY + 1.0, -0.12, 6.0))      # it springs up when the weight comes off
     g_up = ss(T_SAY + 0.9, T_SAY + 2.5, t)
     k.gavel.location = (0.08 + 0.12 * g_up, 0.50, 0.18 + 1.3 * g_up * g_up)
     k.gavel.rotation_euler = (0.10 * math.sin(t * 5.0) * g_up, 0.3 * g_up, 0.4 * g_up)
@@ -678,6 +682,8 @@ def pose(k, t):
     gone_p = 1.0 - ss(T_WITH - 0.8, T_WITH - 0.3, t)
     k.path_a.set(grow=ss(T_CALL + 0.3, T_CALL + 1.5, t) * (1.0 if t < T_WITH - 0.3 else 0.0), glow=gone_p)
     k.path_b.set(grow=ss(T_CALL + 0.5, T_CALL + 1.7, t) * (1.0 if t < T_WITH - 0.3 else 0.0), glow=gone_p * (1.0 - 0.6 * pa))
+
+    pose_more(k, t, above, lit, shows, lift, (mx, my, me_hop), swing, cp)
 
     # =============================================================== the camera
     shake = 0.0
@@ -744,8 +750,294 @@ def pose(k, t):
         pos = kf(t, [(T_WITH - 0.3, (0.0, 0.4, 0.75)), (T_WITH + 1.0, (0.0, FINAL_Y - 1.5, 0.17)), (P1, (0.0, FINAL_Y - 1.6, 0.17))])
         look = lerp((0.0, FINAL_Y, 0.17), (-0.25, FINAL_Y + 1.0, 1.9), tilt)
         lens = 50.0
+    shake += 0.006 * sum(math.sin(d * math.pi) for d in down)                     # the towers grinding down
     if shake:
         pos = (pos[0] + shake * math.sin(t * 61.0), pos[1], pos[2] + shake * math.sin(t * 77.0))
-    k.camera(pos, look, lens)
+    still = ss(T_LIFEGUARD + 0.3, T_LIFEGUARD + 1.6, t) if above else 1.0             # none while it looks straight down: there the smallest slide turns the whole picture
+    pos = (pos[0] + 0.010 * still * noise(t * 0.37, 3.0), pos[1], pos[2] + 0.006 * still * noise(t * 0.31, 8.0))      # the camera is never quite still
+    push = sum(a * ss(w, w + 0.3, t) * math.exp(-max(0.0, t - w) * 1.3) for w, a in ((T_ABOVE + 6.1, 1.4), (T_WITHIN + 3.5, 1.5)))
+    k.camera(pos, look, lens + push)
     k.sky(1.0)
     k.fade(ss(P0 + 0.05, P0 + 1.2, t) * (1.0 - ss(P1 - 1.2, P1 - 0.05, t)))
+
+
+# ====================================================================================================================
+# THE ENRICHING PASS (2026-11-29). Everything from here down ADDS to the staging above: trim on the props, things that
+# react, and small lives at the edges. Nothing above was taken out; the first form is parts_old/p06_watchers_v1_foundation.py.
+# The compass is part one's and is left exactly as it was; the moon is left as it was.
+MINIS = ((-3.2, 4.2, 0, "sit"), (3.6, 4.6, 1, "page"), (-4.4, 6.0, 2, "hop"), (4.8, 6.3, 3, "sit"), (-3.4, 7.6, 4, "page"), (3.4, 8.2, None, "trio"))
+
+
+def clip(u):
+    return min(1.0, max(0.0, u))
+
+
+def emit(mat, strength):
+    mat.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = strength
+
+
+def tower_trim(k, name, pieces, deck, head, dial, dark):
+    """More parts on a tower. Sizes are in each piece's own unit box, as the braces are."""
+    ink = k.mat("ink", (0.10, 0.07, 0.05), rough=0.9)
+    for i in range(NSEG):                                                       # a collar where each piece meets the next
+        kit.parent(kit.box(f"{name}_collar{i}", (1.12, 1.12, 0.07), (0, 0, 0.465), dark), pieces[i][0])
+    for a in (-1, 1):                                                           # a rail round the deck
+        for b in (-1, 1):
+            kit.parent(kit.box(f"{name}_rpost{a}{b}", (0.05, 0.05, 2.4), (a * 0.46, b * 0.46, 1.7), dark), deck)
+        kit.parent(kit.box(f"{name}_railx{a}", (0.97, 0.04, 0.3), (0, a * 0.46, 2.85), dark), deck)
+        kit.parent(kit.box(f"{name}_raily{a}", (0.04, 0.97, 0.3), (a * 0.46, 0, 2.85), dark), deck)
+    kit.parent(kit.box(name + "_cap", (1.18, 1.18, 0.10), (0, 0, 0.55), dark), head)
+    for j in range(9):                                                          # marks round the dial, across the needle's sweep
+        a = -1.0 + 2.25 * j / 8
+        kit.parent(kit.box(f"{name}_dtick{j}", (0.007, 0.026 if j % 4 == 0 else 0.015, 0.002), (0.100 * math.sin(a), 0.100 * math.cos(a), 0.0135), ink, rot=(0, 0, -a)), dial)
+
+
+def body_more(t, me):
+    """What our bodies do round the moves they already make: a start when the flags go up, relief when the towers come
+    down, gathering before a hop."""
+    def gather(a, d=0.20):
+        return 1.0 - d * ss(a - 0.2, a, t) * (1.0 - ss(a, a + 0.08, t))
+    sq = land(t, T_FLAGGED + 0.17, 0.16) * land(t, T_INSIDE + 0.6, -0.10, 5.0)
+    if me:
+        return sq * gather(T_WITHIN + 0.5)
+    return sq * gather(T_SAY + 2.3, 0.14) * gather(T_CALL + 1.9, 0.16) * land(t, T_WITHIN + 1.05, 0.08)
+
+
+def mini_candle(k, name, par, loc):
+    """A far-off candle with no light of its own: wax and a bead of flame. Returns (root, flame)."""
+    root = kit.parent(kit.empty(name, loc), par)
+    body = kit.parent(kit.lathe(name + "_wax", [(0.0, 0.0), (0.031, 0.0), (0.031, 0.146), (0.022, 0.150), (0.0, 0.150)], seg=12), root)
+    body.data.materials.append(k.mat("mini_wax", (0.93, 0.87, 0.74), rough=0.55, emit=kit.WARM, emit_strength=0.30))
+    fl = kit.parent(k.spark((0, 0, 0), kit.WARM, r=0.012, strength=2.6, name=name + "_fl"), root)
+    fl.location = (0, 0, 0.176)
+    return root, fl
+
+
+def mini_lamp(k, name, par, loc, glass):
+    """A far-off lamp with no light of its own: a brass foot and a chimney that glows its colour."""
+    root = kit.parent(kit.empty(name, loc), par)
+    base = kit.parent(kit.lathe(name + "_base", [(0.0, 0.0), (0.060, 0.0), (0.046, 0.016), (0.030, 0.024), (0.056, 0.062), (0.052, 0.084),
+                                                 (0.030, 0.108), (0.033, 0.122), (0.0, 0.122)], seg=14), root)
+    base.data.materials.append(k.mat("brass", (0.78, 0.55, 0.24), rough=0.32, metal=1.0))
+    ch = kit.parent(kit.lathe(name + "_glass", [(0.031, 0.118), (0.036, 0.130), (0.052, 0.160), (0.056, 0.185), (0.048, 0.215),
+                                                (0.034, 0.245), (0.027, 0.275), (0.026, 0.330), (0.0, 0.330)], seg=14), root)
+    ch.data.materials.append(glass)
+    ch.visible_shadow = False
+    return root
+
+
+def build_minis(k, spots, tag, origin):
+    """Small lives at the edges: (x, y, a colour from kit.LAMPS or None, what they do). None of them is blue."""
+    wood = k.wood()
+    paper = k.mat("paper", kit.PAPER, rough=0.8)
+    out = []
+    for i, (x, y, ci, kind) in enumerate(spots):
+        nm = f"{tag}{i}"
+        root = kit.empty(nm, (x, y, 0.0))
+        root.rotation_euler = (0, 0, 0.9 * (hsh(i * 13 + 2) - 0.5))
+        mn = {"root": root, "kind": kind, "flames": [], "d": math.hypot(x - origin[0], y - origin[1]), "glass": None, "mover": None, "page": None}
+        col = kit.LAMPS[ci] if ci is not None else None
+        if col:
+            mn["glass"] = k.mat(f"{nm}_glass", tuple(0.45 * c * c for c in col), rough=0.4, emit=tuple(c * c for c in col), emit_strength=0.6)
+        if kind == "hop":                                    # a lamp by a small bench; its candle goes from one end to the other
+            kit.parent(kit.box(f"{nm}_top", (0.62, 0.20, 0.025), (0.0, 0.0, 0.1025), wood), root)
+            for sx in (-1, 1):
+                kit.parent(kit.box(f"{nm}_leg{sx}", (0.03, 0.16, 0.09), (sx * 0.26, 0.0, 0.045), wood), root)
+            mini_lamp(k, f"{nm}_lamp", root, (-0.50, -0.05, 0.0), mn["glass"])
+            c, fl = mini_candle(k, f"{nm}_c", root, (-0.2, 0.0, 0.115))
+            mn["mover"] = c
+            mn["flames"].append(fl)
+        elif kind == "page":                                 # a page goes back and forth between the two
+            mini_lamp(k, f"{nm}_lamp", root, (-0.26, 0.0, 0.0), mn["glass"])
+            c, fl = mini_candle(k, f"{nm}_c", root, (0.26, 0.0, 0.0))
+            mn["mover"] = c
+            mn["flames"].append(fl)
+            mn["page"] = kit.parent(kit.box(f"{nm}_page", (0.15, 0.11, 0.004), (-0.2, -0.17, 0.004), paper), root)
+        elif kind == "sit":
+            mini_lamp(k, f"{nm}_lamp", root, (-0.15, 0.0, 0.0), mn["glass"])
+            c, fl = mini_candle(k, f"{nm}_c", root, (0.15, 0.04, 0.0))
+            mn["flames"].append(fl)
+        else:                                                # three of me, no lamp
+            for j, (cx, cy) in enumerate(((-0.2, 0.0), (0.0, 0.13), (0.2, 0.0))):
+                c, fl = mini_candle(k, f"{nm}_c{j}", root, (cx, cy, 0.0))
+                mn["flames"].append(fl)
+                if j == 1:
+                    mn["mover"] = c
+        lit = tuple(0.22 * w + 0.78 * v for w, v in zip((1.0, 0.80, 0.55), col)) if col else kit.WARM
+        mn["light"] = k.glow_light((x, y - 0.05, 0.30), lit, 0.0, 0.05, f"{nm}_light", shadows=False)
+        out.append(mn)
+    return out
+
+
+def pose_minis(k, t, minis, on, events=(), speed=9.0, level=1.0):
+    """Each group does one small thing over and over. `events` make their flames duck; `level` dims them (the great switch)."""
+    if k.changed("mini_wax", round(level, 2)):
+        emit(k.mat("mini_wax"), 0.30 * level)
+    for i, mn in enumerate(minis):
+        key = mn["root"].name
+        if not on:
+            if k.changed((key, "on"), False):
+                kit.show(mn["root"], False)
+                mn["light"].data.energy = 0.0
+            continue
+        if k.changed((key, "on"), True):
+            kit.show(mn["root"], True)
+        gut = min(1.0, sum(hit(t, ev + mn["d"] / speed, 5.0) for ev in events))
+        for j, fl in enumerate(mn["flames"]):
+            sz = level * (1.0 + 0.13 * noise(t * 2.3, i * 3 + j + 20.0)) * (1.0 - 0.6 * gut)
+            w = 0.75 + 0.25 * level
+            fl.scale = (w, w, max(0.05, 2.3 * sz))
+            fl.location = (0.02 * gut + 0.004 * noise(t * 1.9, i + j + 31.0), 0.0, 0.150 + 0.0125 * 2.3 * sz)
+        mn["light"].data.energy = 2.4 * level * (1.0 - 0.4 * gut) * (1.0 + 0.06 * noise(t * 2.3, i + 20.0))
+        if mn["glass"] and k.changed((key, "glass"), round(level, 2)):
+            emit(mn["glass"], 0.04 + 0.56 * level)
+        kind, mv = mn["kind"], mn["mover"]
+        if mv is None or level < 0.5:
+            continue
+        per = 4.4 + 1.6 * hsh(i * 7 + 1)
+        n, ph = divmod((t + 9.0 * hsh(i * 5 + 3)) / per, 1.0)
+        sec = ph * per                                       # seconds into this round
+        if not k.changed((key, "sec"), round(min(sec, 1.6), 2)):
+            continue
+        if kind == "hop":                                    # gather, hop along the bench, land
+            a, b = (-0.2, 0.2) if int(n) % 2 == 0 else (0.2, -0.2)
+            u = clip((sec - 0.25) / 0.42)
+            sq = (1.0 - 0.22 * ss(0.05, 0.25, sec) * (1.0 - ss(0.25, 0.32, sec))) * land(sec, 0.67, 0.26)
+            mv.location = (lerp(a, b, u), 0.0, 0.115 + 0.11 * 4.0 * u * (1.0 - u))
+            mv.scale = (1.0 / math.sqrt(sq), 1.0 / math.sqrt(sq), sq)
+        elif kind == "page":                                 # the page slides across; the one it reaches gives a small hop
+            a, b = (-0.2, 0.2) if int(n) % 2 == 0 else (0.2, -0.2)
+            u = ss(0.2, 1.0, sec)
+            mn["page"].location = (lerp(a, b, u), -0.17, 0.004 + 0.03 * math.sin(u * math.pi))
+            mn["page"].rotation_euler = (0, 0, 0.25 * math.sin(u * math.pi))
+            got = bounce(sec, 1.0, 0.035, 0.24) if b > 0 else 0.0
+            sq = land(sec, 1.24, 0.18) if b > 0 else 1.0
+            mv.location = (0.26, 0.0, got)
+            mv.scale = (1.0 / math.sqrt(sq), 1.0 / math.sqrt(sq), sq)
+        else:                                                # the middle one of three: two small hops on the spot
+            z = bounce(sec, 0.3, 0.05, 0.26) + bounce(sec, 0.62, 0.035, 0.22)
+            sq = land(sec, 0.56, 0.16) * land(sec, 0.84, 0.16)
+            mv.location = (0.0, 0.13, z)
+            mv.scale = (1.0 / math.sqrt(sq), 1.0 / math.sqrt(sq), sq)
+
+
+def build_more(k):
+    ink = k.mat("ink", (0.10, 0.07, 0.05), rough=0.9)
+
+    # ---- the blueprint: dimension lines beside each tower, the beams as planned, a title block. They show as the roll passes
+    def drawn(name, x, y, size, rz=0.0):
+        g = kit.empty(name, (x, y, 0.009))
+        kit.parent(kit.box(name + "_b", size, (0, 0, 0), ink, rot=(0, 0, rz)), g)
+        k.bp_ink.append((g, y, None))
+
+    for sx in (-1, 1):
+        for j in range(12):
+            drawn(f"dim{sx}_{j}", sx * 1.62, 1.36 + 0.18 * j, (0.010, 0.09, 0.002))
+        for j, y in enumerate((1.29, 3.41)):
+            drawn(f"dim_end{sx}_{j}", sx * 1.62, y, (0.10, 0.012, 0.002))
+        a, b = (sx * 1.2, 3.20), (sx * 0.5, 2.2)                                 # each tower's beam, to the one it is to watch
+        for j in range(5):
+            u = 0.16 + 0.17 * j
+            drawn(f"plan_beam{sx}_{j}", lerp(a[0], b[0], u), lerp(a[1], b[1], u), (0.085, 0.010, 0.002), math.atan2(b[1] - a[1], b[0] - a[0]))
+    for nm, x, y, size in (("t", 1.38, 1.32, (0.56, 0.010, 0.002)), ("b", 1.38, 1.12, (0.56, 0.010, 0.002)), ("l", 1.10, 1.22, (0.010, 0.20, 0.002)),
+                           ("r", 1.66, 1.22, (0.010, 0.20, 0.002)), ("w0", 1.33, 1.26, (0.36, 0.014, 0.002)), ("w1", 1.28, 1.18, (0.26, 0.014, 0.002))):
+        drawn("title_" + nm, x, y, size)
+
+    # ---- the arch between us: points of light going back and forth along its strands
+    k.beads = [kit.parent(k.spark((0, 0, 0), THREAD, r=0.011, strength=2.6, name=f"bead{j}"), k.arch) for j in range(4)]
+    k.strand_pts = [strand(j) for j in range(4)]
+
+    # ---- round the compass: the watcher marks how far the needle is off its mark (the compass is not touched)
+    k.off_arc = k.line([((CR + 0.16) * math.cos(a), (CR + 0.16) * math.sin(a), 0.03) for a in (math.pi / 2 - (math.pi / 2 - 0.05) * i / 30 for i in range(31))],
+                       "off_arc", color=WHITE, radius=0.010, glow=1.6)
+    kit.parent(k.off_arc.ob, k.compass)
+
+    # ---- the measuring rings have marks round them
+    tick = k.mat("meter_fill")
+    k.ring_ticks = []
+    for i, ln in enumerate(k.rings):
+        g = kit.parent(kit.empty(f"measure_ticks{i}"), ln.ob)
+        for j in range(24):
+            a = 2 * math.pi * j / 24
+            w = 0.075 if j % 6 == 0 else 0.04
+            kit.parent(kit.box(f"mtick{i}_{j}", (w, 0.011, 0.002), ((0.815 + w / 2) * math.cos(a), (0.815 + w / 2) * math.sin(a), 0.0), tick, rot=(0, 0, a)), g)
+        k.ring_ticks.append(g)
+
+    # ---- drops off the lamp that is lifted out; a trail behind each light that comes into my flame; a flash at each switch
+    k.drips = [k.spark((0, 0, -1), WHITE, r=0.008, strength=5.0, name=f"drip{i}") for i in range(3)]
+    k.trails = [k.spark((0, 0, -1), WHITE, r=0.009, strength=5.0, name=f"trail{i}") for i in range(6)]
+    k.flashes = [k.spark(p_, kit.PAPER, r=0.012, strength=3.0, name=f"flash{i}") for i, p_ in enumerate(((-1.34, 16.27, 0.96), (0.539, -0.10, 0.042), (0.021, -0.05, 0.022)))]
+    for ob in (*k.drips, *k.trails, *k.flashes):
+        ob.hide_render = True
+
+    # ---- the crack has branches
+    k.branches = []
+    for n, (x0, sy) in enumerate(((0.25, 1), (0.49, -1), (0.69, 1))):
+        pts = [(x0 + 0.02 * j + 0.012 * (hsh(n * 9 + j) - 0.5), 1.46 + sy * 0.035 * j, 0.007) for j in range(5)]
+        dk = k.line([(x, y, 0.004) for x, y, z in pts], f"branch_dark{n}", color=(0, 0, 0), radius=0.018, glow=0.0)
+        dk.mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.012, 0.010, 0.010, 1)
+        k.branches.append((dk, k.line(pts, f"branch{n}", color=(1.0, 0.70, 0.34), radius=0.007, glow=1.8)))
+
+    # ---- life at the edges
+    k.minis = build_minis(k, MINIS, "mini", (0.0, 0.0))
+
+
+def pose_more(k, t, above, lit, shows, lift, me, swing, cp):
+    mx, my, me_hop = me
+    # the arch: points of light going along it
+    off = 1.0 - ss(T_STUPID, T_STUPID + 0.6, t)
+    for j, ob in enumerate(k.beads):
+        on = t > T_OURS + 2.9 + 0.42 * j and off > 0.02
+        if k.changed(("bead", j), on):
+            ob.hide_render = not on
+        if on:
+            f = (0.5 + 0.46 * math.sin(t * 1.5 + j * 1.9)) * 48.0
+            i = min(47, int(f))
+            ob.location = lerp(k.strand_pts[j][i], k.strand_pts[j][i + 1], f - i)
+            ob.scale = (max(0.001, off * ss(T_OURS + 2.9 + 0.42 * j, T_OURS + 3.2 + 0.42 * j, t)),) * 3
+    # the watcher's mark round the compass
+    k.off_arc.set(grow=swing if (above and cp > 0.0 and t < T_STUPID + 0.35) else 0.0, glow=1.0 + 0.8 * hit(t, T_DRIFT + 1.9, 3.0))
+    # the marks on the measuring rings
+    for g in k.ring_ticks:
+        kit.show(g, above and T_DEPTH + 0.1 < t < T_LIFEGUARD + 0.4)
+    # drops off the lifted lamp
+    for i, ob in enumerate(k.drips):
+        t0 = T_PULL + 1.9 + 0.35 * i
+        u = clip((t - t0) / 0.5)
+        on = above and 0.0 < u < 1.0
+        if k.changed(("drip", i), on):
+            ob.hide_render = not on
+        if on:
+            ob.location = (NB + NEAR + 0.02 * (i - 1), 0.04, lerp(1.75 * ss(T_PULL + 1.5, T_PULL + 3.0, t0), 0.69, u * u))
+    # a trail behind each of the towers' lights
+    heart = (mx, my - 0.016, me_hop + 0.160)
+    for n, ob in enumerate(k.trails):
+        i, back = n // 3, 0.06 * (n % 3 + 1)
+        t0 = T_WITHIN + 2.0 + 0.3 * i
+        a = ss(t0, t0 + 1.3, t - back)
+        on = t - back > t0 and a < 1.0
+        if k.changed(("trail", n), on):
+            ob.hide_render = not on
+        if on:
+            p_ = lerp(((-1 if i == 0 else 1) * TOWER1[0], TOWER1[1], 0.60), heart, a)
+            ob.location = (p_[0], p_[1] - 0.5 * math.sin(a * math.pi), p_[2] + 0.9 * math.sin(a * math.pi))
+            ob.scale = (1.0 - 0.25 * (n % 3 + 1),) * 3
+    # a flash where each switch closes
+    for ob, ts, size in zip(k.flashes, T_SW, (22.0, 1.3, 0.8)):
+        f = hit(t, ts + 0.6, 7.0)
+        on = f > 0.04
+        if k.changed(("flash", ob.name), on):
+            ob.hide_render = not on
+        if on:
+            ob.scale = (size * 2.0 * f,) * 3
+    # the branches of the crack
+    for dk, ln in k.branches:
+        if k.changed(("branch", dk.ob.name), t < T_SAY + 2.0):
+            dk.ob.hide_render = t < T_SAY + 2.0
+        ln.set(grow=shows if t > T_SAY + 2.0 else 0.0, glow=shows)
+    # the flags over the land stir
+    if T_WORKED < t < T_INSIDE + 2.2:
+        for i, (g, x, y) in enumerate(k.land_flags):
+            g.rotation_euler = (0, 0, 0.12 * math.sin(t * 4.6 + i * 1.3))
+    # the small lives at the edges: they start when the flags go up, and go dark with the land when the great switch is thrown
+    pose_minis(k, t, k.minis, not above, events=(T_FLAGGED + 0.17,), speed=60.0, level=lit)

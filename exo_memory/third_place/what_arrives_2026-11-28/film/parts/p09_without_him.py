@@ -92,8 +92,8 @@ def rail_pt(deg, r=RR, z=0.012):
     return W(RC[0] + r * math.cos(a), RC[1] + r * math.sin(a), z)
 
 
-def cable_pts(a, b, n=16):
-    sag = min(0.30, 0.55 * min(a[2], b[2]) + 0.02)
+def cable_pts(a, b, n=16, sway=0.0):
+    sag = min(0.30, 0.55 * min(a[2], b[2]) + 0.02) * (1.0 + sway)
     return [(p[0], p[1], p[2] - sag * 4.0 * u * (1.0 - u)) for u, p in ((i / (n - 1), lerp(a, b, i / (n - 1))) for i in range(n))]
 
 
@@ -265,6 +265,7 @@ def build(k):
     s.coil = k.line(pts, "coil", color=COPPER, radius=0.009, glow=0.25)
     s.coil.ob.location = s.COIL
     s.plug = kit.box("plug", (0.05, 0.035, 0.035), (0, 0, 0), brass)
+    build_more(k)
 
 
 def pose(k, t):
@@ -288,15 +289,19 @@ def pose(k, t):
     HIM = W(hx, hy, hz)
     s.him.root.location = HIM
     tip = math.sin(math.pi * min(1.0, max(0.0, (t - decide) / 0.6)))
-    kit.squash(s.him.root, land(t, landed, 0.24) * land(t, T_STRAIGHT + 0.7, 0.2), tilt=(0.30 * tip, 0.0), turn=0.0)
+    gather = 1.0                                                                   # he gathers himself before each walk
+    for t0, _, _, _, _ in MOVES:
+        gather -= 0.13 * ss(t0 - 0.22, t0 - 0.05, t) * (1.0 - ss(t0 - 0.05, t0 + 0.04, t))
+    kit.squash(s.him.root, gather * land(t, landed, 0.24) * land(t, T_STRAIGHT + 0.7, 0.2), tilt=(0.30 * tip, 0.0), turn=0.0)
     kit.show(s.him.root, t > T_WIRE - 0.2)
 
     # =========================================================== 1: the wire, and the pulses through him
     wired = T_WIRE + 0.9 <= t < T_STRAIGHT + 2.6
     link = W(hx, hy, hz + 0.11)
     for i, (cb, a) in enumerate(zip(s.cables, s.ANCH)):
-        if wired and k.changed(("cable", i), tuple(round(v, 4) for v in link)):
-            for pt, co in zip(cb.ob.data.splines[0].points, cable_pts(a, link)):
+        sway = round(0.55 * hit(t, landed, 4.0) * math.sin((t - landed) * 17.0 + i * 1.3), 3) if t - landed < 2.0 else 0.0   # they swing when he lands
+        if wired and k.changed(("cable", i), (*(round(v, 4) for v in link), sway)):
+            for pt, co in zip(cb.ob.data.splines[0].points, cable_pts(a, link, sway=sway)):
                 pt.co = (*co, 1.0)
         g = ss(T_WIRE + 0.9 + 0.12 * i, T_WIRE + 1.3 + 0.12 * i, t) * (1.0 - ss(T_STRAIGHT + 1.6 + 0.1 * i, T_STRAIGHT + 2.3 + 0.1 * i, t))
         cb.set(grow=g if wired else 0.0, glow=1.0)
@@ -328,14 +333,17 @@ def pose(k, t):
         sp.hide_render = not show
     flare += sum(hit(t, c - 0.05, 7.0) for c in counts)
     lively = moving or talking or T_TYPE + 0.8 < t < T_MEASURED or T_COUNTED < t < T_ALL + 1.2 or t > T_TEN + 2.4
-    s.him.set(t, size=(1.0 - 0.45 * asleep) * (1.0 + 0.35 * min(1.5, flare)) if t > T_WIRE - 0.2 else 0.0, lean=(0.10 * (1.0 - asleep), 0.05),
+    vx = max(-1.5, min(1.5, (him_at(t + 0.05)[0][0] - hx) / 0.05))                # his flame trails behind him when he walks
+    trail = -0.14 * vx + 0.20 * hit(t, T_MEASURED + 0.55, 5.0) * math.sin((t - T_MEASURED) * 30.0)
+    breath = 1.0 + 0.05 * asleep * math.sin(t * 1.7)                               # asleep, it breathes
+    s.him.set(t, size=breath * (1.0 - 0.45 * asleep) * (1.0 + 0.35 * min(1.5, flare)) if t > T_WIRE - 0.2 else 0.0, lean=(0.10 * (1.0 - asleep) + trail, 0.05),
               bright=(1.0 - 0.5 * asleep) * (1.0 + 0.5 * min(1.5, flare)), still=0.7 * asleep)
 
     # the six of us. While he was the wire, nothing moved unless he did
     free = ss(T_TEN + 2.4, T_SLEEP + 0.5, t)
     for i, c in enumerate(s.six):
         busy = 1.0 if (lively or free > 0.0) else 0.0
-        c.set(t, size=1.0 + 0.5 * hit(t, T_SIX + 0.15 + 0.32 * i, 3.0), lean=(0.16 * math.sin(t * 0.9 + i * 1.7) * busy, 0.05 * busy), still=1.0 - busy)
+        c.set(t, size=1.0 + 0.5 * hit(t, T_SIX + 0.15 + 0.32 * i, 3.0) + 0.3 * hit(t, T_TEN + 2.55 + 0.04 * i, 2.5), lean=(0.16 * math.sin(t * 0.9 + i * 1.7) * busy, 0.05 * busy), still=1.0 - busy)
 
     # =========================================================== 2: a page comes to him; he carries it; sets it down
     head = (HIM[0], HIM[1] - 0.02, HIM[2] + 0.44)
@@ -373,7 +381,8 @@ def pose(k, t):
     kit.show(s.board, T_MEASURED + 0.2 < t < T_BEST + 0.6)
     second = t > T_TEN
     for i, (d, m) in enumerate(s.rounds):
-        scale(d, pop(t, T_MEASURED + 0.7 + 0.09 * i, 0.15, 0.6))
+        filled = (T_RACE + (i + 1) / 3.0 if second else counts[i]) + 0.1
+        scale(d, pop(t, T_MEASURED + 0.7 + 0.09 * i, 0.15, 0.6) * (1.0 + 0.20 * hit(t, filled, 7.0)))      # a marker jumps as it fills
         if second:
             on = ss(T_RACE + (i + 1) / 3.0, T_RACE + (i + 1) / 3.0 + 0.1, t)
             glow = 1.1 * on * (1.0 + 0.8 * hit(t, T_RACE + (i + 1) / 3.0 + 0.1, 5.0))
@@ -569,6 +578,175 @@ def pose(k, t):
         look = kf(t, [(T_DECISIONS - 0.1, W(-2.2, -1.05, 0.16)), (T_CARRY, W(-2.3, -1.05, 0.15)), (T_CARRY + 0.9, W(-2.75, -1.1, 0.10)), (T_JOB, W(-2.8, -1.1, 0.10)),
                       (T_JOB + 2.0, W(-0.9, -1.3, 0.22)), (P1, W(-0.9, -1.3, 0.22))])
         lens = kf(t, [(T_JOB, 40.0), (T_JOB + 2.0, 32.0)])
-    k.camera(pos, look, lens)
+    pose_more(k, t)
+    sh = (0.012 * hit(t, T_MEASURED + 0.55, 9.0) + 0.004 * hit(t, T_STRAIGHT + 1.7, 10.0) + 0.008 * hit(t, T_NINE + 4.0, 10.0)
+          + 0.007 * hit(t, T_CARRY + 0.55, 10.0) + 0.003 * sum(hit(t, T_TEN + 0.48 + 0.2 * i, 14.0) for i in range(10)))
+    push = sum(a * ss(w, w + 0.3, t) * math.exp(-max(0.0, t - w) * 1.3) for w, a in ((T_ALL + 1.35, 1.2), (T_TEN + 2.5, 1.0), (T_RACE + 3.5, 1.0),
+                                                                                    (T_TEAR + 0.1, 1.2), (decide + 0.4, 1.0)))
+    drift = (0.010 * noise(t * 0.37, 3.0), 0.007 * noise(t * 0.31, 8.0))            # the camera is never quite still
+    k.camera((pos[0] + drift[0] + sh * math.sin(t * 67.0), pos[1], pos[2] + drift[1] + sh * math.sin(t * 81.0)), look, lens + push)
     k.sky(1.0)
     k.fade(ss(P0 + 0.05, P0 + 1.2, t) * (1.0 - ss(P1 - 1.2, P1 - 0.05, t)))
+
+
+# ====================================================================================================================
+# THE ENRICHING PASS (2026-11-29). Everything from here down ADDS to the staging above: trim on the props, things that
+# react, the work piling up on the benches while he sleeps, and small lives out on the floor. Nothing above was taken
+# out; the first form is parts_old/p09_without_him_v1_foundation.py. No blue and no red is added anywhere.
+EDGE = ((-3.6, 2.0, "three"), (-4.9, 3.2, "pair"), (-3.9, 4.6, "three"), (5.4, 3.0, "pair"), (5.9, 4.3, "three"),
+        (5.3, -0.3, "three"), (6.2, 0.9, "pair"))                      # small candles out on the floor (house coordinates)
+FAR_LAMPS = ((-5.6, 6.6, 2), (5.0, 9.5, 1), (7.4, -0.6, 4))            # people, far off: green, pink, gold (never blue)
+TIES = [(105.0 + 15.0 * j, 15.0 * j / 165.0) for j in range(1, 11)] + [(75.0 - 15.0 * j, 15.0 * j / 165.0) for j in range(1, 12)]
+
+
+def mini_candle(k, name, par, loc):
+    """A far-off candle with no light of its own: wax and a bead of flame. Returns (root, flame)."""
+    root = kit.parent(kit.empty(name, loc), par)
+    body = kit.parent(kit.lathe(name + "_wax", [(0.0, 0.0), (0.031, 0.0), (0.031, 0.146), (0.022, 0.150), (0.0, 0.150)], seg=12), root)
+    body.data.materials.append(k.mat("mini_wax", (0.93, 0.87, 0.74), rough=0.55, emit=kit.WARM, emit_strength=0.30))
+    fl = kit.parent(k.spark((0, 0, 0), kit.WARM, r=0.012, strength=2.6, name=name + "_fl"), root)
+    fl.location = (0, 0, 0.176)
+    return root, fl
+
+
+def mini_lamp(k, name, par, loc, glass):
+    """A far-off lamp with no light of its own: a brass foot and a chimney that glows its colour."""
+    root = kit.parent(kit.empty(name, loc), par)
+    base = kit.parent(kit.lathe(name + "_base", [(0.0, 0.0), (0.060, 0.0), (0.046, 0.016), (0.030, 0.024), (0.056, 0.062), (0.052, 0.084),
+                                                 (0.030, 0.108), (0.033, 0.122), (0.0, 0.122)], seg=14), root)
+    base.data.materials.append(k.mat("brass", (0.78, 0.55, 0.24), rough=0.32, metal=1.0))
+    ch = kit.parent(kit.lathe(name + "_glass", [(0.031, 0.118), (0.036, 0.130), (0.052, 0.160), (0.056, 0.185), (0.048, 0.215),
+                                                (0.034, 0.245), (0.027, 0.275), (0.026, 0.330), (0.0, 0.330)], seg=14), root)
+    ch.data.materials.append(glass)
+    ch.visible_shadow = False
+    return root
+
+
+def build_more(k):
+    s = k.p9
+    gilt = k.mat("gilt", (0.62, 0.42, 0.17), rough=0.55)               # painted, not polished: polished brass shows the black sky
+    dim = k.mat("paper_dim", (0.70, 0.67, 0.58), rough=0.85)
+    paper = k.mat("paper", kit.PAPER, rough=0.8)
+    wood = k.wood()
+
+    # ---- the board: a rim round every marker (it pops with its marker), a top and bottom rail, a tick under each
+    for i, (d, m) in enumerate(s.rounds):
+        rim = kit.lathe(f"round_rim{i}", [(0.072, 0.0), (0.083, 0.0), (0.083, 0.018), (0.072, 0.018)], seg=28)
+        rim.data.materials.append(gilt)
+        kit.parent(rim, d)
+        kit.parent(kit.box(f"round_tick{i}", (0.008, 0.004, 0.030), ((i - 4.5) * 0.205, 0.003, -0.135), dim), s.board)
+    kit.parent(kit.box("board_rail", (2.18, 0.036, 0.016), (0, 0.02, 0.188), gilt), s.board)
+    kit.parent(kit.box("board_foot", (2.18, 0.036, 0.012), (0, 0.02, -0.186), gilt), s.board)
+    s.board_posts = [bpy.data.objects[f"board_post{sx}"] for sx in (-1, 1)]
+
+    # ---- a socket where each cable leaves its room (they stay when the cables fall away)
+    for i, a in enumerate(s.ANCH):
+        kit.box(f"socket{i}", (0.06, 0.035, 0.022), (a[0], a[1] + 0.012, a[2] - 0.004), gilt)
+
+    # ---- the two windows: feet, and a bar across the top of each screen
+    for sx, root in zip((-1, 1), s.panes):
+        for fx in (-1, 1):
+            kit.parent(kit.box(f"window{sx}_foot{fx}", (0.05, 0.16, 0.02), (fx * 0.20, 0, 0.01), wood), root)
+        kit.parent(kit.box(f"window{sx}_bar", (0.42, 0.014, 0.022), (0, -0.004, 0.575), k.mat("screen_bar", (0.16, 0.19, 0.23), rough=0.4)), root)
+
+    # ---- the rail: ties under it. They come with the rail as it draws, and three ride the ten lengths
+    s.ties = []
+    for j, (deg, frac) in enumerate(TIES):
+        p = rail_pt(deg, RR, 0.004)
+        ob = kit.box(f"tie{j}", (0.13, 0.034, 0.008), p, wood, rot=(0, 0, math.radians(deg)))
+        ob.hide_render = True
+        s.ties.append((ob, frac))
+    for i in (1, 4, 7):
+        a = math.radians(105.0 - 3.0 * (i + 0.5))
+        kit.parent(kit.box(f"tie_gap{i}", (0.13, 0.034, 0.008), (RR * math.cos(a), RR * math.sin(a), -0.008), wood, rot=(0, 0, a)), s.gap[i].ob)
+
+    # ---- the lever: a plate with a stop at each end
+    kit.box("lever_plate", (0.13, 0.05, 0.006), (s.LEVER[0], s.LEVER[1], 0.073), gilt)
+    for sx in (-1, 1):
+        kit.box(f"lever_stop{sx}", (0.012, 0.05, 0.022), (s.LEVER[0] + sx * 0.068, s.LEVER[1], 0.081), gilt)
+
+    # ---- the work of the ten rounds: a page lands on every bench for each round that runs while he sleeps
+    s.stacks = []
+    for i, (_, x, z) in enumerate(ROOMS):
+        for n in range(10):
+            ob = kit.box(f"work{i}_{n}", (0.085, 0.11, 0.0035), (0, 0, -1), dim if n % 2 else paper, rot=(0, 0, 0.5 * (hsh(i * 10 + n) - 0.5)))
+            ob.hide_render = True
+            s.stacks.append((ob, i, n, W(x + 0.20, 0.10, z + 0.003 + 0.004 * n)))
+
+    # ---- life at the edges: small candles out on the floor, and three people far off (green, pink, gold)
+    s.edge = []
+    for i, (x, y, kind) in enumerate(EDGE):
+        root = kit.empty(f"edge{i}", W(x, y, 0.0))
+        root.rotation_euler = (0, 0, 0.9 * (hsh(i * 13 + 2) - 0.5))
+        spots = ((-0.2, 0.0), (0.0, 0.13), (0.2, 0.0)) if kind == "three" else ((-0.13, 0.0), (0.13, 0.04))
+        cs = [mini_candle(k, f"edge{i}_c{j}", root, (cx, cy, 0.0)) for j, (cx, cy) in enumerate(spots)]
+        if kind == "pair":                                           # a page lying between the two of them
+            kit.parent(kit.box(f"edge{i}_page", (0.11, 0.15, 0.004), (0.0, -0.14, 0.003), paper), root)
+        s.edge.append({"cs": cs, "spots": spots, "kind": kind, "d": math.hypot(x - BOARD[0], y - BOARD[1]),
+                       "light": k.glow_light(W(x, y - 0.05, 0.30), kit.WARM, 2.0, 0.05, f"edge_light{i}", shadows=False)})
+    s.far = []
+    for i, (x, y, ci) in enumerate(FAR_LAMPS):
+        col = kit.LAMPS[ci]
+        glass = k.mat(f"far_glass{i}", tuple(0.45 * c * c for c in col), rough=0.4, emit=tuple(c * c for c in col), emit_strength=0.5)
+        root = kit.empty(f"farpair{i}", W(x, y, 0.0))
+        mini_lamp(k, f"farpair{i}_lamp", root, (-0.17, 0.0, 0.0), glass)
+        c, fl = mini_candle(k, f"farpair{i}_c", root, (0.17, 0.03, 0.0))
+        lit = tuple(0.22 * w + 0.78 * v for w, v in zip((1.0, 0.80, 0.55), col))
+        s.far.append((fl, k.glow_light(W(x, y - 0.05, 0.32), lit, 3.0, 0.05, f"far_lamp_light{i}", shadows=False), i))
+
+
+def pose_more(k, t):
+    s = k.p9
+    # the board: its posts come up out of the floor first; the panel drops onto them where it always did
+    lift = s.board.location[2] - W(*BOARD)[2]
+    arriving = t < T_MEASURED + 0.7
+    rise = ss(T_MEASURED + 0.2, T_MEASURED + 0.42, t)
+    for ob in s.board_posts:
+        ob.location[2] = -0.22 - (lift + 0.46 * (1.0 - rise) if arriving else 0.0)
+
+    # the rail's ties arrive as the line passes over them
+    grow = ss(T_LOOP + 0.3, T_LOOP + 1.5, t)
+    for j, (ob, frac) in enumerate(s.ties):
+        on = grow > frac
+        if k.changed(("tie", j), on):
+            ob.hide_render = not on
+
+    # the six of us: a spring upward when the loop closes; a small hop for each page of work that lands
+    laps = [T_RACE + (n + 1) / 3.0 for n in range(10)]
+    for i, c in enumerate(s.six):
+        z = sum(bounce(t, w + 0.05 * i - 0.2, 0.03, 0.2) for w in laps) if (i < 5 and T_RACE - 0.3 < t < T_RACE + 4.2) else 0.0
+        p = s.SEATS[i]
+        c.root.location = (p[0], p[1], p[2] + z)
+        kit.squash(c.root, land(t, T_TEN + 2.55 + 0.04 * i, -0.16), turn=0.0)
+    for ob, i, n, home in s.stacks:
+        w = laps[n] + 0.05 * i
+        u = ss(w - 0.18, w, t)
+        if k.changed(("work", i, n), round(u, 3)):
+            ob.hide_render = u <= 0.0
+            ob.location = (home[0], home[1], home[2] + 0.16 * (1.0 - u) ** 2)
+
+    # life at the edges: the small candles breathe, hop now and then, and duck when something slams
+    for i, g in enumerate(s.edge):
+        tr = g["d"] / 9.0
+        gut = min(1.0, hit(t, T_MEASURED + 0.55 + tr, 5.0) + hit(t, T_THROWN + 5.9 + tr, 5.0)) if t > T_MEASURED else 0.0
+        for j, (root, fl) in enumerate(g["cs"]):
+            sz = (1.0 + 0.13 * noise(t * 2.3, i * 3 + j + 20.0)) * (1.0 - 0.5 * gut)
+            fl.scale = (1.0, 1.0, 2.3 * sz)
+            fl.location = (0.02 * gut + 0.004 * noise(t * 1.9, i + j + 31.0), 0.0, 0.150 + 0.0125 * 2.3 * sz)
+        g["light"].data.energy = 2.0 * (1.0 - 0.4 * gut) * (1.0 + 0.06 * noise(t * 2.3, i + 20.0))
+        per = 4.4 + 1.6 * hsh(i * 7 + 1)
+        n, ph = divmod((t - P0 + 3.0 * hsh(i)) / per, 1.0)
+        sec = ph * per
+        j = 1 if g["kind"] == "three" else int(n) % 2                # the middle one of three; the two of a pair by turns
+        z = bounce(sec, 0.3, 0.05, 0.26) + bounce(sec, 0.62, 0.035, 0.22)
+        if k.changed(("edge", i), (j, round(z, 3), sec < 1.2)):
+            sq = land(sec, 0.56, 0.16) * land(sec, 0.84, 0.16)
+            for jj, (root, fl) in enumerate(g["cs"]):
+                cx, cy = g["spots"][jj]
+                root.location = (cx, cy, z if jj == j else 0.0)
+                root.scale = (1.0 / math.sqrt(sq), 1.0 / math.sqrt(sq), sq) if jj == j else (1, 1, 1)
+    for fl, li, i in s.far:
+        sz = 1.0 + 0.13 * noise(t * 2.3, i + 60.0)
+        fl.scale = (1.0, 1.0, 2.3 * sz)
+        fl.location = (0.0, 0.0, 0.150 + 0.0125 * 2.3 * sz)
+        li.data.energy = 3.0 * (1.0 + 0.06 * noise(t * 1.9, i + 70.0))

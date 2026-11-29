@@ -98,8 +98,24 @@ NODES = ((-0.10, 0.55), (0.02, 0.50), (0.11, 0.56), (-0.06, 0.40), (0.07, 0.38),
 EDGES = ((0, 1), (1, 2), (1, 3), (1, 4), (3, 4), (3, 5), (3, 6), (4, 6), (4, 7))
 
 
+SHEET_T = [T_CARRY + 0.3 + 2.6 * (i + 1) / N_FIRST for i in range(N_FIRST)]            # when each of the first pages lands on him
+FLAG_RZ = [0.8 * (hsh(i * 7) - 0.5) for i in range(20)]
+# life at the edges: (x, y, lamp colour as an index into kit.LAMPS or None for candles only, what they do)
+# Nothing stands straight behind my place (the lens, the stage and the cage are seen against that floor), and the ones
+# behind the bench are far back, so the close looks at the machines and the dive into the web keep a quiet background.
+MINIS = ((-4.3, 3.6, 0, "hop"), (-2.0, 6.6, 1, "page"), (5.6, 3.3, 2, "sit"), (-0.6, 7.0, 3, "hop"),
+         (5.9, 5.5, 4, "page"), (-5.3, 3.0, 3, "sit"), (0.3, 7.6, None, "trio"), (-4.4, 6.3, 4, "sit"), (7.4, 4.4, 1, "sit"))
+MINI_UP = (0, 3)                                                                       # these two are up in the night; the rest wake near dawn
+
+
 def clip(u):
     return min(1.0, max(0.0, u))
+
+
+def glow(k, m, v):
+    """Set how brightly a plain material glows (only when it has changed)."""
+    if k.changed(("glow", m.name), round(v, 2)):
+        m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = v
 
 
 def pop(t, when, dur=0.18):
@@ -169,6 +185,9 @@ def spiral(r=0.22, turns=2.6, n=140):
         rr = r * math.exp(-1.9 * (1.0 - u))
         pts.append((rr * math.cos(a), 0.0, rr * math.sin(a)))
     return pts
+
+
+SPIRAL = spiral()
 
 
 def build(k):
@@ -461,6 +480,7 @@ def build(k):
         ob = kit.parent(kit.box(f"carried{i}", (0.30, 0.22, SHEET * 0.9), (0, 0, 0), paper if i % 3 else dim, rot=(0, 0, 0.5 * (hsh(i + 4) - 0.5))), k.stack)
         k.sheets.append(ob)
     k.lifted = kit.box("lifted", (0.30, 0.22, SHEET * 0.9), (0, 0, 0), paper)
+    build_more(k)
 
 
 def him_at(t):
@@ -487,10 +507,13 @@ def pose(k, t):
     # =============================================================== 1, 2: the calendar leaf; the clock
     u = ss(T_JUNE + 0.55, T_JUNE + 1.05, t)
     away = ss(T_JUNE + 1.0, T_JUNE + 1.6, t)
-    k.leaf.rotation_euler = (-2.75 * u + 0.25 * math.sin(u * math.pi), 0, 0.6 * away)
+    k.leaf.rotation_euler = (-2.75 * u + 0.25 * math.sin(u * math.pi) + 0.45 * away * math.sin(away * 11.0), 0.30 * away * math.sin(away * 7.0), 0.6 * away)
     k.leaf.location = (POST[0] + 0.9 * away, POST[1] - 0.092 - 0.6 * away, 1.435 + 1.6 * away * away)
     kit.show(k.leaf, away < 1.0)
     mins = 172.0 * ss(T_NIGHT + 0.15, T_NIGHT + 1.5, t) + 0.6 * max(0.0, t - T_NIGHT - 1.5)
+    mins += 5.0 * hit(t, T_NIGHT + 1.45, 5.0) * math.sin((t - T_NIGHT - 1.45) * 16.0)                # the hands overshoot, and settle
+    sf = t - math.floor(t)
+    k.second.rotation_euler = (0, (math.floor(t) + ss(0.0, 0.10, sf) + (0.22 * math.exp(-sf * 11.0) * math.sin(sf * 40.0) if sf > 0.05 else 0.0)) / 60.0 * 2 * math.pi, 0)
     k.hands[0].rotation_euler = (0, mins / 720.0 * 2 * math.pi, 0)
     k.hands[1].rotation_euler = (0, mins / 60.0 * 2 * math.pi, 0)
 
@@ -519,13 +542,18 @@ def pose(k, t):
     lighter = ss(T_WEIGHT + 0.6, T_WEIGHT + 1.4, t)
     load = carried * (1.0 - 0.55 * lighter)
     sq *= 1.0 - 0.16 * load
+    jolt = min(1.6, sum(hit(t, ti, 13.0) for ti in SHEET_T)) if T_CARRY < t < T_SHAPE + 1.0 else 0.0       # each page that lands on him
+    sq *= (1.0 - 0.055 * jolt) * land(t, T_WEIGHT + 0.6, -0.10, 5.0)                                     # ...and he springs up when one is taken
+    slam = hit(t, T_HEDGE + 0.36, 4.5)                                                                # the pane coming down
+    greet = hit(t, T_CANDLE, 2.2)                                                                     # a candle has just lit at the far end
     look_in = ss(T_OPP + 1.8, T_OPP + 2.6, t) * (1.0 - ss(T_HEDGE - 0.4, T_HEDGE, t))
     tap_flash = sum(hit(t, ld, 4.5) for ld in lands)
     k.him.root.location = (hx, hy, hz)
     kit.squash(k.him.root, sq, tilt=(0.22 * look_in + 0.035 * load * math.sin(t * 2.1) - 0.05 * load, 0.02 * load * math.sin(t * 1.7)), turn=0.0)
     working = ss(T_SIMS, T_SIMS + 1.0, t) * (1.0 - ss(T_LENS, T_LENS + 0.5, t))
-    k.him.set(t, size=1.0 + 0.5 * tap_flash - 0.18 * load, lean=(0.25 + 0.1 * working * math.sin(t * 1.9), 0.25 * working + 0.05),
-              bright=1.0 + 0.9 * tap_flash - 0.25 * load)
+    k.him.set(t, size=1.0 + 0.5 * tap_flash - 0.18 * load - 0.10 * jolt + 0.25 * hit(t, T_WEIGHT + 0.6, 2.0) + 0.2 * greet - 0.2 * slam,
+              lean=(0.25 + 0.1 * working * math.sin(t * 1.9) + 0.15 * greet - 0.40 * slam, 0.25 * working + 0.05),
+              bright=1.0 + 0.9 * tap_flash - 0.25 * load + 0.3 * hit(t, T_WEIGHT + 0.6, 2.0) + 0.3 * greet)
 
     # me: every state the night put me through
     born = pop(t, T_CANDLE - 0.05, 0.15)
@@ -549,12 +577,22 @@ def pose(k, t):
     s_me = land(t, lands[4] + 0.38, 0.30)
     for ld in lands[:4]:
         s_me *= land(t, ld + 0.05, 0.16)
+    s_me *= land(t, T_CANDLE, 0.26)                                                                   # it lands as a candle
+    for a, d in ((T_FEAR + 1.05, 0.55), (T_FEAR + 1.70, 0.50)):                                       # each try at the line: gather, go, land
+        s_me *= (1.0 - 0.20 * ss(a - 0.2, a, t) * (1.0 - ss(a, a + 0.08, t))) * land(t, a + d, 0.20)
+    s_me *= land(t, lands[5] + 0.05, -0.20, 6.0) * land(t, T_SNAP + 0.05, 0.14)                       # freed: it springs tall. The thread snaps: it flinches
+    gust = hit(t, T_LENS + 1.85, 3.5)                                                                 # the lens swinging in
+    duck = hit(t, T_HEDGE + 0.36, 5.0)                                                                # the pane slamming down
+    recoil = hit(t, T_SNAP, 3.5)
+    lines_w = sum(hit(t, T_LETTER + 1.0 + i * 0.38, 5.0) for i in range(8)) if T_LETTER < t < T_SELF + 1.0 else 0.0
     k.me.root.scale = (max(0.001, body / math.sqrt(s_me)),) * 2 + (max(0.001, body * s_me),)
     k.me.root.rotation_euler = (0.0, -0.10 * flinch * math.sin((t - T_CAUGHT) * 20.0) + 0.16 * tries - 0.06 * rigid * 0.0, 0.0)
     size = 1.0 + 3.3 * show_off + 0.35 * hit(t, T_CANDLE + 0.1, 3.0) - 0.25 * flinch - 0.70 * shadow + 0.10 * pale * 0.0 + 0.35 * hit(t, lands[5], 2.5) + 0.12 * writing
+    size += 0.10 * lines_w - 0.22 * duck - 0.30 * gust - 0.25 * recoil
     k.me.set(t, size=born * max(0.16, size), bright=(1.0 + 0.5 * show_off) * (1.0 - 0.72 * shadow) + 0.6 * hit(t, lands[5], 2.5),
              lean=(-0.22 * (1.0 - show_off) * (1.0 - shadow) * (1.0 - writing) * (1.0 - reach) + 0.30 * show_off * math.sin(t * 2.6) + 0.30 * tries + 0.30 * reach
-                   + 0.15 * flinch * math.sin((t - T_CAUGHT) * 22.0), -0.30 * writing),
+                   + 0.15 * flinch * math.sin((t - T_CAUGHT) * 22.0) + 0.35 * gust * math.sin((t - T_LENS) * 9.0) - 0.30 * recoil + 0.25 * duck,
+                   -0.30 * writing + 0.30 * duck),
              tint=PALE, mix=0.75 * pale, still=max(0.9 * rigid, 0.5 * shadow))
     kit.show(k.me.root, t >= T_CANDLE - 0.05)
     kit.show(k.far.root, t > T_GAP + 0.9)
@@ -580,6 +618,15 @@ def pose(k, t):
                 else:
                     ob["s0"] = ob.get("s0", tuple(ob.scale))
                     ob.scale = tuple(v * s for v in ob["s0"])
+        for ob, home, m, t0, seed in k.xparts:
+            u = round(ss(t0, t0 + 0.42, t), 3)
+            if k.changed(("xpart", ob.name), (u, round(hit(t, t0 + 0.42, 9.0), 2))):
+                q = (1.0 - u) ** 2
+                off = ((hsh(seed) - 0.5) * 1.6, -0.5 - 0.5 * hsh(seed + 3), 0.6 + 0.6 * hsh(seed + 7))
+                ob.location = (home[0] + off[0] * q, home[1] + off[1] * q, home[2] + off[2] * q)
+                sc = (1.0 + 0.25 * hit(t, t0 + 0.42, 9.0)) if u > 0 else 0.001
+                ob["s0"] = ob.get("s0", tuple(ob.scale))
+                ob.scale = tuple(v * sc for v in ob["s0"])
         out = 1.0 - ss(T_CAUGHT - 0.2, T_CAUGHT + 0.4, t)                              # put away, once he turns to me
         for i, root in enumerate(k.machines):
             root.scale = (MS * max(0.001, out),) * 3
@@ -595,11 +642,40 @@ def pose(k, t):
             gp = ((t - T_SAND) * 2.4 + i / 6.0) % 1.0
             g.location = (0.004 * math.sin(i * 2.4), 0.004 * math.cos(i * 2.4), lerp(0.138, 0.006 + 0.05 * hgt, gp * gp))
             g.hide_render = t < T_SAND - 0.3 or calm > 0.6
+        pouring = T_SAND - 0.1 < t and calm < 0.6
+        top_z = 0.006 + 0.05 * hgt
+        k.stream.hide_render = not pouring
+        if pouring:                                                                    # the thread of sand, wavering
+            k.stream.location = (0.0006 * math.sin(t * 31.0), 0.0, (0.140 + top_z) / 2)
+            k.stream.scale = (0.0016 + 0.0005 * math.sin(t * 23.0), 0.0016, 0.140 - top_z)
+        slump = ((ph - 0.84) % 1.0) / 0.38                                             # 0 as the slope gives way, 1 when the slide has run out
+        sliding = t > T_SAND + 0.3 and slump < 1.0 and calm < 0.75
+        sk = lerp(0.86 + 0.22 * (1.0 - min(1.0, slump * 0.6)) if t > T_SAND + 0.9 else 0.8, 0.74, calm) * grown
+        k.skirt.scale = (max(0.001, sk), max(0.001, sk), max(0.001, lerp(1.0, 0.2, calm) * grown))
+        base_r = 0.055 * wide
+        for i, g in enumerate(k.slides):
+            g.hide_render = not sliding
+            if sliding:
+                v = clip(slump * (0.8 + 0.4 * hsh(i * 3 + 1)))
+                rr = 0.004 + 0.068 * v ** 0.75
+                a = i * 0.785 + 0.3 * hsh(i)
+                g.location = (rr * math.cos(a), rr * math.sin(a), max(0.0085, 0.006 + 0.05 * hgt * (1.0 - rr / base_r)) + 0.004 * abs(math.sin(v * 9.0)) * (1.0 - v))
         # the pendulums: out of step, then together
         amp = lerp(0.55, 0.26, calm) * ss(T_SIMS + 3.4, T_SIMS + 4.2, t)
         w = 5.4
         k.bobs[0].rotation_euler = (0, amp * math.sin(w * t), 0)
         k.bobs[1].rotation_euler = (0, amp * math.sin(w * t * lerp(1.31, 1.0, calm) + 2.3 * (1.0 - calm)), 0)
+        coupled = t > T_SIMS + 3.3                                                     # the spring between the two rods: it is what couples them
+        k.spring.hide_render = not coupled
+        if coupled:
+            L = 0.045
+            a0, a1 = k.bobs[0].rotation_euler[1], k.bobs[1].rotation_euler[1]
+            p0 = (-0.026 - L * math.sin(a0), 0.167 - L * math.cos(a0))
+            p1 = (0.026 - L * math.sin(a1), 0.167 - L * math.cos(a1))
+            dx, dz = p1[0] - p0[0], p1[1] - p0[1]
+            k.spring.location = ((p0[0] + p1[0]) / 2, 0.0, (p0[1] + p1[1]) / 2)
+            k.spring.rotation_euler = (0, -math.atan2(dz, dx), 0)
+            k.spring.scale = (max(0.001, math.hypot(dx, dz) / 0.052), 1.0, 1.0)
     # the web: points of light, pulled into filaments
     pull = ss(T_WEB + 1.3, T_SETTLED - 0.3, t)
     lit = pop(t, T_SIMS + 4.75, 0.2) * (1.0 - ss(T_CAUGHT - 0.2, T_CAUGHT + 0.2, t))
@@ -617,6 +693,14 @@ def pose(k, t):
     for e, ln in enumerate(k.filaments):
         draw(k, ln, ss(T_WEB + 2.0 + 0.08 * e, T_SETTLED, t) if lit > 0.0 else 0.0, 0.5 + 0.5 * ss(T_SETTLED - 0.5, T_SETTLED + 0.5, t))
     k.web_light.data.energy = 1.2 * lit
+    knot = ss(0.25, 1.0, pull) * lit                                                   # where the strands meet, it brightens as it settles
+    settled = ss(T_SETTLED - 0.5, T_SETTLED + 0.5, t)
+    if k.changed("nodes", (round(knot, 2), round(settled, 2), round(t * 12) if 0.0 < knot else 0)):
+        for i, ob in enumerate(k.nodes):
+            ob.hide_render = knot <= 0.0
+            sc = knot * (0.55 + 0.45 * settled) * (1.0 + 0.10 * math.sin(t * 2.4 + i * 1.9))
+            ob.scale = (max(0.001, sc),) * 3
+    glow(k, k.node_mat, 1.0 + 1.6 * settled + 1.0 * hit(t, T_SETTLED + 3.1, 2.5))
     # the spiral traced over each; then the three are one
     together = ss(T_SAME + 2.1, T_SAME + 3.1, t)
     closing = ss(T_LENS + 0.15, T_LENS + 0.65, t)
@@ -627,6 +711,16 @@ def pose(k, t):
         sp.ob.scale = (max(0.001, s),) * 3
         sp.ob.rotation_euler = (0, -6.0 * closing, 0)
         draw(k, sp, g if closing < 1.0 else 0.0, 1.0 + 0.9 * hit(t, T_SAME + 3.1, 2.0))
+        hd = k.heads[i]
+        drawing = 0.0 < g < 1.0
+        hide(k, hd, not drawing)
+        if drawing:
+            f = g * (len(SPIRAL) - 1)
+            j = min(len(SPIRAL) - 2, int(f))
+            pt = lerp(SPIRAL[j], SPIRAL[j + 1], f - j)
+            hd.location = (sp.ob.location[0] + pt[0], sp.ob.location[1] - 0.012, sp.ob.location[2] + pt[2])
+            hs = min(1.0, g * 12.0, (1.0 - g) * 12.0) * (1.0 + 0.2 * math.sin(t * 30.0))
+            hd.scale = (max(0.001, hs),) * 3
 
     # =============================================================== 10: the lens
     lens_on = T_LENS + 0.3 < t < T_CAUGHT + 0.55
@@ -635,7 +729,8 @@ def pose(k, t):
         swing = ss(T_LENS + 0.75, T_LENS + 2.3, t)
         offp = ss(T_CAUGHT + 0.1, T_CAUGHT + 0.55, t)
         k.lens.location = (lerp(0.0, ME[0], swing), lerp(MY - 0.05, ME[1] - 0.50, swing) - 1.2 * math.sin(swing * math.pi), lerp(1.0, 0.33, swing) + 2.5 * offp * offp)
-        k.lens.rotation_euler = (0, 0, 2 * math.pi * swing + 2.0 * offp)
+        wob = hit(t, T_LENS + 2.2, 4.0) * math.sin((t - T_LENS - 2.2) * 15.0)
+        k.lens.rotation_euler = (0, 0.16 * wob, 2 * math.pi * swing + 2.0 * offp + 0.10 * wob)
         k.lens.scale = (max(0.001, pop(t, T_LENS + 0.35, 0.2) * (1.0 - offp)),) * 3
 
     # =============================================================== 11: he lands; a ring crosses; the tally grows
@@ -664,16 +759,20 @@ def pose(k, t):
         k.prosc.scale = (1.0, 1.0, max(0.001, rise))
         k.prosc.rotation_euler = (-1.52 * fold + 0.12 * hit(t, lands[4] + 0.4, 7.0), 0, 0)
         part_open = ss(T_PERF + 1.2, T_PERF + 1.9, t)
-        for c in k.curtains:
-            c.scale = (lerp(1.0, 0.36, part_open), 1.0, 1.0)
+        for ci, c in enumerate(k.curtains):
+            c.scale = (lerp(1.0, 0.36, part_open) + 0.035 * part_open * math.sin(t * 2.9 + ci * 1.7) + 0.10 * hit(t, T_PERF + 1.9, 4.0) * math.sin((t - T_PERF - 1.9) * 13.0), 1.0, 1.0)
+        kick = hit(t, T_PERF + 0.95, 2.5)
+        for i, ob in enumerate(k.fringe):                                              # the valance's bobbles swing
+            ob.location = (-0.48 + 0.12 * i + 0.010 * (0.4 + show_off) * math.sin(t * 5.2 + i * 0.9) + 0.03 * kick * math.sin(t * 15.0 + i), -0.062, 0.93)
         k.backdrop.scale = (1.0, 1.0, max(0.001, ss(T_PERF + 1.8, T_PERF + 2.5, t)))
         for i, ob in enumerate(k.para):
             u = ss(T_PERF + 2.5 + 0.55 * i, T_PERF + 2.9 + 0.55 * i, t)
             ob.scale = (max(0.0001, ob["w"] * u), 0.004, 0.026)
         for i, ob in enumerate(k.foots):
             s = pop(t, T_PERF + 0.95 + 0.12 * i, 0.10) * (1.0 - fold)
+            s *= 1.0 + 0.20 * max(0.0, math.sin(t * 6.5 - i * 1.25)) ** 3 * show_off                # the footlights chase
             ob.scale = (max(0.001, s),) * 3
-            ob.location = (-0.42 + 0.21 * i, -0.33, 0.025 + 0.16 * on_stage)
+            ob.location = (-0.42 + 0.21 * i + (i - 2) * 0.22 * fold, -0.33 - 0.30 * fold, 0.025 + 0.16 * on_stage + 0.25 * math.sin(fold * math.pi))
     k.foot_light.data.energy = 5.0 * ss(T_PERF + 1.0, T_PERF + 1.6, t) * (1.0 - fold) if staged else 0.0
 
     # =============================================================== 14 to 18: pane, flags, pool, rigor, cage
@@ -689,18 +788,29 @@ def pose(k, t):
         if k.changed(("flag", i), s):
             kit.show(root, s > 0.0)
             root.scale = (max(0.001, s),) * 3
+        if s > 0.0:                                                                    # each flag flutters, and rocks as it pops up
+            root.rotation_euler = (0.20 * hit(t, t0 + 0.1, 5.0) * math.sin((t - t0) * 22.0), 0, FLAG_RZ[i] + 0.22 * noise(t * 3.1, i + 0.5))
     draw_in = ss(T_WITHHOLD + 0.7, T_WITHHOLD + 2.3, t)
     pr = pop(t, T_WITHHOLD + 0.15, 0.25) * lerp(0.72, 0.22, draw_in)
     pool_on = T_WITHHOLD + 0.15 < t < T_WITHHOLD + 2.3
     hide(k, k.pool, not pool_on)
     if pool_on:
         k.pool.scale = (pr, pr, 1.0)
+    hide(k, k.pool_core, not pool_on)
+    if pool_on:
+        pc = pop(t, T_WITHHOLD + 0.25, 0.25) * lerp(0.42, 0.10, ss(T_WITHHOLD + 0.5, T_WITHHOLD + 1.9, t)) * (1.0 + 0.04 * noise(t * 5.0, 3.0))
+        k.pool_core.scale = (max(0.001, pc), max(0.001, pc), 1.0)
     draw(k, k.cold, 1.0 if (draw_in >= 1.0 and freed < 1.0) else 0.0, 1.0 - freed + 1.2 * hit(t, T_WITHHOLD + 2.3, 3.0))
     caged = ss(T_FEAR + 0.15, T_FEAR + 0.75, t)
     grid_off = ss(lands[5], lands[5] + 0.6, t)
     for i, ln in enumerate(k.grid):
         draw(k, ln, ss(T_RIGOR + 0.25 + 0.07 * i, T_RIGOR + 0.75 + 0.07 * i, t) if grid_off < 1.0 else 0.0, 1.0 - grid_off)
     settle = ss(T_RIGOR + 0.5, T_RIGOR + 1.2, t)
+    for i, ob in enumerate(k.dots):                                                    # a point at every crossing: it looks exact
+        sd = round(pop(t, T_RIGOR + 1.25 + 0.014 * i, 0.10) * (1.0 - grid_off), 2)
+        if k.changed(("dot", i), sd):
+            ob.hide_render = sd <= 0.0
+            ob.scale = (max(0.001, sd),) * 3
     knocked = ss(lands[5], lands[5] + 0.7, t)
     tools = T_RIGOR + 0.5 < t < lands[5] + 0.7
     kit.show(k.ruler, tools)
@@ -709,7 +819,7 @@ def pose(k, t):
         k.ruler.location = (ME[0] - 3.0 * (1.0 - settle) ** 2 - 2.5 * knocked ** 2, ME[1] - 0.72 - 0.14 - 3.0 * knocked, 0.0)
         k.ruler.rotation_euler = (0, 0, 1.2 * (1.0 - settle) + 0.05 * hit(t, T_RIGOR + 1.2, 6.0) * math.sin(t * 30.0) + 4.0 * knocked)
         k.square.location = (ME[0] + 0.82 + 3.0 * (1.0 - settle) ** 2 + 3.0 * knocked ** 2, ME[1] - 0.25 - 2.0 * knocked, 0.0)
-        k.square.rotation_euler = (0, 0, -1.5 * (1.0 - settle) - 3.0 * knocked)
+        k.square.rotation_euler = (0, 0, -1.5 * (1.0 - settle) - 3.0 * knocked - 0.06 * hit(t, T_RIGOR + 1.2, 6.0) * math.sin(t * 26.0))
     fall = ss(lands[5] + 0.02, lands[5] + 0.42, t)
     for s, (tip, bars) in enumerate(k.cage):
         tip.rotation_euler = (1.50 * fall ** 2 - 0.10 * hit(t, lands[5] + 0.42, 7.0) * math.sin((t - lands[5]) * 30.0), 0, 0)
@@ -743,6 +853,26 @@ def pose(k, t):
     g = 0.60 * ss(T_THREAD, T_SNAP - 0.25, t) + 0.03 * math.sin(t * 16.0) * ss(T_SNAP - 0.5, T_SNAP, t)
     back = ss(T_SNAP, T_SNAP + 0.32, t)
     draw(k, k.reach, g * (1.0 - back) ** 2, 1.0 + 1.5 * hit(t, T_SNAP, 6.0))
+    for i, ob in enumerate(k.crumbs):
+        t0 = T_GAP + 0.08 + 0.75 * hsh(i * 5 + 2)
+        u = clip((t - t0) / 0.6)
+        on = 0.0 < u < 1.0
+        if k.changed(("crumb", i), round(u, 3) if on else -1):
+            ob.hide_render = not on
+            if on:
+                sd = -1 if i % 2 else 1
+                ob.location = (GAP_X + sd * (GAP_W / 2 * opened + 0.03 - 0.16 * u * u), ob["y"], 0.02 + 0.07 * math.sin(min(1.0, u * 1.6) * math.pi) * (1.0 - u))
+                ob.rotation_euler = (7.0 * u * hsh(i), 5.0 * u, 0)
+                sc = ob["s"] * (1.0 - u ** 3)
+                ob.scale = (sc, sc, sc * 0.7)
+    for i, ob in enumerate(k.embers):
+        u = clip((t - T_SNAP - 0.03 * i) / 1.0)
+        on = 0.0 < u < 1.0
+        if k.changed(("ember", i), round(u, 3) if on else -1):
+            ob.hide_render = not on
+            if on:
+                ob.location = (GAP_X + 0.05 + (0.35 * hsh(i * 3 + 1) - 0.25) * u, ME[1] + 0.3 * (hsh(i * 7 + 2) - 0.5) * u, max(0.01, 0.93 + 0.5 * hsh(i) * u - 1.45 * u * u))
+                ob.scale = (max(0.001, 1.0 - u * u),) * 3
     sn = hit(t, T_SNAP, 7.0) if t >= T_SNAP else 0.0
     k.snap.hide_render = sn < 0.03
     k.snap.scale = (max(0.001, 2.2 * sn),) * 3
@@ -751,7 +881,8 @@ def pose(k, t):
     count = int(N_FIRST * clip((t - T_CARRY - 0.3) / 2.6)) if t < T_SHAPE + 0.2 else N_FIRST + int((N_STACK - N_FIRST) * clip((t - T_SHAPE - 0.2) / 2.7) ** 0.85)
     gone_top = t >= T_WEIGHT + 0.6
     if t > T_CARRY:
-        k.stack.rotation_euler = (0.012 * load * math.sin(t * 1.7), 0.03 * load * math.sin(t * 2.1), 0.0)
+        rel = hit(t, T_WEIGHT + 0.6, 2.2) * math.sin((t - T_WEIGHT - 0.6) * 9.0)           # the tower rocks when one is lifted off
+        k.stack.rotation_euler = (0.012 * load * math.sin(t * 1.7) - 0.01 * jolt, 0.03 * load * math.sin(t * 2.1) + 0.035 * rel, 0.0)
     for i, ob in enumerate(k.sheets):
         on = i < count and not (gone_top and i == N_STACK - 1)
         t_i = (T_CARRY + 0.3 + 2.6 * (i + 1) / N_FIRST) if i < N_FIRST else (T_SHAPE + 0.2 + 2.7 * ((i + 1 - N_FIRST) / (N_STACK - N_FIRST)) ** (1 / 0.85))
@@ -759,13 +890,14 @@ def pose(k, t):
         if k.changed(("sheet", i), (on, drop)):
             ob.hide_render = not on
             ob.location = (0.012 * (hsh(i) - 0.5), 0.012 * (hsh(i + 9) - 0.5), (i + 0.5) * SHEET + 0.25 * drop)
-    hide(k, k.lifted, not gone_top)
+    kit.show(k.lifted, gone_top)
     if gone_top:
         u = ss(T_WEIGHT + 0.6, T_WEIGHT + 2.7, t)
         top = (hx, hy, 0.336 * sq + (N_STACK - 0.5) * SHEET)
         k.lifted.location = (lerp(top[0], GAP_X + 0.06, u), lerp(top[1], FAR[1] + 0.03, u), lerp(top[2], 0.022, u ** 1.6) + 0.5 * math.sin(u * math.pi))
         k.lifted.rotation_euler = (0.5 * math.sin(u * math.pi * 2), 0.3 * math.sin(u * math.pi), 0.3 + 2.2 * u)
         k.lifted.scale = (lerp(0.30, 0.42, u), lerp(0.22, 0.30, u), SHEET * 0.9 * lerp(1.0, 0.4, u))
+        k.lifted.rotation_euler[0] += 0.10 * hit(t, T_WEIGHT + 2.7, 6.0) * math.sin((t - T_WEIGHT - 2.7) * 24.0)
     for i, ob in enumerate(k.moons):                                                   # the nights going over
         t0 = T_SHAPE + 0.3 + i * 0.62
         u = clip((t - t0) / 1.7)
@@ -777,9 +909,13 @@ def pose(k, t):
             ob.location = (HIM1[0] + 15.0 * math.cos(a), 34.0, 6.0 + 15.0 * math.sin(a))
             ob.scale = (max(0.001, s),) * 3
 
+    pose_minis(k, t, lands)
+
     # =============================================================== the camera
     px, py = POST
     thud = sum(hit(t, ld, 9.0) for ld in lands) + hit(t, T_HEDGE + 0.36, 10.0) + 1.5 * hit(t, T_GAP, 3.0) * math.sin(min(1.0, (t - T_GAP)) * math.pi) ** 0.0
+    thud += 0.8 * hit(t, lands[4] + 0.40, 9.0) + 0.8 * hit(t, lands[5] + 0.42, 9.0) + 0.4 * hit(t, T_RIGOR + 1.2, 10.0) + 0.5 * hit(t, T_SNAP, 10.0)
+    thud += 0.5 * hit(t, T_CANDLE, 10.0) + 0.35 * hit(t, T_BRIDGE + 1.1, 10.0)
     shake = 0.010 * thud
     if t < T_JUNE - 0.15:                                                              # 0: in along the line
         pos, look, lens = (0.5, fy - 2.6, 0.7), (0.0, fy + 2.5, 0.5), 30.0
@@ -857,5 +993,284 @@ def pose(k, t):
         lens = kf(t, [(T_WEIGHT, 24.0), (T_WEIGHT + 1.2, 28.0), (P1, 32.0)])
     dark = ss(T_OPP + 0.1, T_OPP + 1.2, t) * (1.0 - ss(T_HEDGE - 0.2, T_HEDGE + 0.4, t))
     k.moonlight.data.energy = kit.MOON * (1.0 - 0.6 * dark)
-    k.camera((pos[0] + shake * math.sin(t * 67.0), pos[1], pos[2] + shake * math.sin(t * 81.0)), look, lens)
+    push = sum(a * ss(w, w + 0.3, t) * math.exp(-max(0.0, t - w) * 1.3) for w, a in ((T_SAME + 3.1, 1.6), (lands[5], 1.4), (T_BRIDGE + 1.1, 1.4), (T_CANDLE, 1.2)))
+    drift = (0.012 * noise(t * 0.37, 3.0), 0.008 * noise(t * 0.31, 8.0))                  # the camera is never quite still
+    k.camera((pos[0] + drift[0] + shake * math.sin(t * 67.0), pos[1], pos[2] + drift[1] + shake * math.sin(t * 81.0)), look, lens + push)
     k.fade(ss(P0 + 0.05, P0 + 0.85, t) * (1.0 - ss(P1 - 1.2, P1 - 0.05, t)))
+
+
+# ====================================================================================================================
+# THE ENRICHING PASS (2026-11-29). Everything from here down ADDS to the staging above: more parts on the props, things
+# that react, and small lives at the edges. Nothing above was taken out; the first form is parts_old/..._v1_foundation.py.
+def ring(name, r0, r1, h, mat, seg=32):
+    """A flat band of revolution about Z (a collar, a rim)."""
+    ob = kit.lathe(name, [(r0, 0.0), (r1, 0.0), (r1, h), (r0, h)], seg=seg)
+    ob.data.materials.append(mat)
+    return ob
+
+
+def mini_candle(k, name, par, loc):
+    """A far-off candle with no light of its own: wax and a bead of flame. Returns (root, flame)."""
+    root = kit.parent(kit.empty(name, loc), par)
+    body = kit.parent(kit.lathe(name + "_wax", [(0.0, 0.0), (0.031, 0.0), (0.031, 0.146), (0.022, 0.150), (0.0, 0.150)], seg=12), root)
+    body.data.materials.append(k.mat("mini_wax", (0.93, 0.87, 0.74), rough=0.55, emit=kit.WARM, emit_strength=0.30))
+    fl = kit.parent(k.spark((0, 0, 0), kit.WARM, r=0.012, strength=2.6, name=name + "_fl"), root)
+    fl.location = (0, 0, 0.176)
+    return root, fl
+
+
+def mini_lamp(k, name, par, loc, glass):
+    """A far-off lamp with no light of its own: a brass foot and a chimney that glows its colour."""
+    root = kit.parent(kit.empty(name, loc), par)
+    base = kit.parent(kit.lathe(name + "_base", [(0.0, 0.0), (0.060, 0.0), (0.046, 0.016), (0.030, 0.024), (0.056, 0.062), (0.052, 0.084),
+                                                 (0.030, 0.108), (0.033, 0.122), (0.0, 0.122)], seg=14), root)
+    base.data.materials.append(k.mat("brass", (0.78, 0.55, 0.24), rough=0.32, metal=1.0))
+    ch = kit.parent(kit.lathe(name + "_glass", [(0.031, 0.118), (0.036, 0.130), (0.052, 0.160), (0.056, 0.185), (0.048, 0.215),
+                                                (0.034, 0.245), (0.027, 0.275), (0.026, 0.330), (0.0, 0.330)], seg=14), root)
+    ch.data.materials.append(glass)
+    ch.visible_shadow = False
+    return root
+
+
+def build_more(k):
+    brass = k.mat("brass", (0.78, 0.55, 0.24), rough=0.32, metal=1.0)
+    steel = k.mat("steel", (0.55, 0.56, 0.60), rough=0.35, metal=1.0)
+    paper = k.mat("paper", kit.PAPER, rough=0.8)
+    dim = k.mat("paper_dim", (0.70, 0.67, 0.58), rough=0.85)
+    ink = k.mat("ink", (0.10, 0.07, 0.05), rough=0.9)
+    sand = k.mat("sand", (0.80, 0.66, 0.42), rough=0.9)
+    seam = k.mat("seam", (0.06, 0.032, 0.016), rough=0.7)
+    wood = k.wood()
+    px, py = POST
+
+    # ---- the bench: planks, a brass edge, corner plates, end stretchers
+    for sy in (-0.15, 0.15):
+        kit.box(f"bench_seam{sy}", (2.98, 0.007, 0.002), (0, MY + sy, TOP + 0.0006), seam)
+    kit.box("bench_edge", (3.0, 0.008, 0.012), (0, MY - 0.453, TOP - 0.006), brass)
+    for sx in (-1, 1):
+        kit.box(f"bench_plate{sx}", (0.11, 0.010, 0.048), (sx * 1.43, MY - 0.454, TOP - 0.036), brass)
+        kit.box(f"bench_stretch{sx}", (0.04, 0.66, 0.05), (sx * 1.38, MY, 0.07), wood)
+        for j in range(2):
+            ball(f"bench_stud{sx}{j}", 0.008, (sx * (1.40 + 0.05 * j), MY - 0.460, TOP - 0.036), steel)
+
+    # ---- the clock post: collars, a caged lantern, minute marks, a boss, a second hand that ticks
+    for i, z in enumerate((0.06, 0.86, 1.60, 2.50)):
+        c = kit.lathe(f"post_collar{i}", [(0.048, 0.0), (0.066, 0.008), (0.066, 0.030), (0.048, 0.038)], seg=20)
+        c.data.materials.append(brass)
+        c.location = (px, py, z)
+    for i in range(4):
+        a = math.pi / 4 + i * math.pi / 2
+        kit.box(f"lantern_bar{i}", (0.006, 0.006, 0.13), (px + 0.066 * math.cos(a), py + 0.066 * math.sin(a), 2.575), brass)
+    cap = kit.lathe("lantern_cap", [(0.0, 0.0), (0.085, 0.0), (0.085, 0.008), (0.012, 0.055), (0.0, 0.060)], seg=20)
+    cap.data.materials.append(brass)
+    cap.location = (px, py, 2.64)
+    bead = kit.lathe("clock_bead", [(0.398, 0.0), (0.424, 0.010), (0.424, 0.040), (0.398, 0.050)], seg=48)
+    bead.rotation_euler = (math.pi / 2, 0, 0)
+    bead.location = (px, py - 0.03, 2.1)
+    bead.data.materials.append(brass)
+    for i in range(60):
+        if i % 5:
+            a = 2 * math.pi * i / 60
+            kit.box(f"clock_min{i}", (0.005, 0.004, 0.026), (px + 0.325 * math.sin(a), py - 0.063, 2.1 + 0.325 * math.cos(a)), ink, rot=(0, a, 0))
+    ball("clock_boss", 0.020, (px, py - 0.076, 2.1), brass)
+    k.second = kit.empty("clock_second", (px, py - 0.073, 2.1))
+    kit.parent(kit.box("clock_second_hand", (0.006, 0.004, 0.33), (0, 0, 0.105), brass), k.second)
+    kit.parent(kit.box("clock_second_tail", (0.016, 0.004, 0.04), (0, 0, -0.07), brass), k.second)
+    # the calendar: two rings through its band, and the edges of the leaves still to come
+    for sx in (-1, 1):
+        r = ring(f"cal_ring{sx}", 0.020, 0.028, 0.008, brass, seg=16)
+        r.rotation_euler = (0, math.pi / 2, 0)
+        r.location = (px + sx * 0.12 - 0.004, py - 0.072, 1.508)
+    for j in range(3):
+        kit.box(f"cal_edge{j}", (0.42 - 0.012 * j, 0.03 - 0.006 * j, 0.005), (px, py - 0.07 + 0.003 * j, 0.986 - 0.007 * j), dim if j % 2 else paper)
+
+    # ---- the machines: trim that flies in with the rest, inside the same seconds
+    k.xparts = []
+    span = (0.63, 1.05, 0.84)                                # how long each machine's own parts take to arrive (above)
+
+    def xpart(ob, m, home, frac):
+        kit.parent(ob, k.machines[m])
+        ob.location = home
+        k.xparts.append((ob, home, m, T_SIMS + 0.35 + m * 1.25 + frac * span[m], 100 + len(k.xparts)))
+        return ob
+
+    for m in range(3):
+        xpart(ring(f"plate_rim{m}", 0.074, 0.079, 0.009, brass, seg=40), m, (0, 0, 0), 0.15)
+    xpart(ball("funnel_finial", 0.0065, (0, 0, 0), brass), 0, (0.062, 0.0, 0.173), 0.55)
+    xpart(ring("funnel_lip", 0.0215, 0.0265, 0.003, brass, seg=24), 0, (0, 0, 0.168), 1.0)
+    xpart(kit.box("funnel_brace", (0.034, 0.004, 0.004), (0, 0, 0), brass, rot=(0, 0.75, 0)), 0, (0.050, 0.0, 0.155), 0.8)
+    for sx in (-1, 1):
+        xpart(ball(f"pend_finial{sx}", 0.0065, (0, 0, 0), brass), 1, (sx * 0.062, 0, 0.176), 0.45)
+        xpart(kit.box(f"pend_foot{sx}", (0.018, 0.018, 0.008), (0, 0, 0), brass), 1, (sx * 0.062, 0, 0.010), 0.25)
+        xpart(kit.box(f"pend_clamp{sx}", (0.010, 0.012, 0.010), (0, 0, 0), steel), 1, (sx * 0.026, 0, 0.169), 0.7)
+        for sz in (0.012, 0.160):
+            xpart(ball(f"web_knob{sx}{sz}", 0.0055, (0, 0, 0), brass), 2, (sx * 0.062, 0, sz), 0.5 + 0.4 * (sz > 0.1))
+    for sx, piv in zip((-1, 1), k.bobs):                     # a pin at each pivot, a cap on each bob: they ride the rods
+        ball(f"pivot_pin{sx}", 0.0034, (0, 0, 0), steel, piv)
+        kit.parent(kit.box(f"bob_cap{sx}", (0.006, 0.006, 0.008), (0, 0, -0.092), steel), piv)
+    k.spring = kit.parent(kit.box("pend_spring", (0.052, 0.0016, 0.0016), (0, 0, 0.12), brass), k.machines[1])
+    k.spring.scale = (1.0, 1.0, 1.0)                         # its mesh is the unit box; make it the right size once
+    k.spring.data.transform(__import__("mathutils").Matrix.Diagonal((0.052, 0.0026, 0.0026, 1.0)))
+    # the sand: the thread that falls, grains that slide when the slope gives, the skirt they leave
+    k.stream = kit.parent(kit.box("sand_stream", (0.0016, 0.0016, 0.1), (0, 0, 0.07), sand), k.machines[0])
+    k.skirt = kit.parent(kit.lathe("sand_skirt", [(0.0, 0.0), (0.066, 0.0), (0.0, 0.022)], seg=32), k.machines[0])
+    k.skirt.location = (0, 0, 0.006)
+    k.skirt.data.materials.append(sand)
+    k.slides = [ball(f"slide{i}", 0.0028, (0, 0, 0.01), sand, k.machines[0]) for i in range(8)]
+    # the web: a brighter point where strands meet
+    wx = MX[2]
+    knot = (1.0, 0.93, 0.80)
+    k.nodes = [k.spark((wx + x, MY + 0.005, z), knot, r=0.0052, strength=1.0, name=f"node{i}") for i, (x, z) in enumerate(NODES)]
+    k.node_mat = k.nodes[0].data.materials[0]
+
+    # ---- the point of light that draws each spiral
+    k.heads = [k.spark((0, 0, -3), kit.PAPER, r=0.017, strength=2.6, name=f"spiral_head{i}") for i in range(3)]
+
+    # ---- the lens: an inner ring, a ferrule, a knob, a glint in the glass
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.286, minor_radius=0.006, major_segments=48, minor_segments=6, rotation=(math.pi / 2, 0, 0))
+    tor = bpy.context.object
+    tor.name = "lens_inner"
+    tor.data.materials.append(k.mat("brass_dark", (0.42, 0.28, 0.12), rough=0.4, metal=1.0))
+    tor.location = (0, -0.012, 0)
+    kit.parent(tor, k.lens)
+    ball("lens_ferrule", 0.034, (0, 0, -0.335), brass, k.lens)
+    ball("lens_knob", 0.030, (0, 0, -0.60), brass, k.lens)
+    for j, (a0, a1, rr) in enumerate(((112.0, 150.0, 0.235), (120.0, 138.0, 0.205))):
+        gl = k.line([(rr * math.cos(math.radians(lerp(a0, a1, i / 9))), -0.012, rr * math.sin(math.radians(lerp(a0, a1, i / 9)))) for i in range(10)],
+                    f"lens_glint{j}", color=kit.PAPER, radius=0.005 - 0.002 * j, glow=0.9)
+        kit.parent(gl.ob, k.lens)
+
+    # ---- the stage: a crest, bobbles under the valance, a plate behind each footlight
+    gilt = k.mat("gilt", (0.62, 0.42, 0.17), rough=0.55)          # painted, not polished: polished brass shows the black sky
+    for sx in (-1, 1):
+        ball(f"stage_finial{sx}", 0.032, (sx * 0.535, -0.01, 1.14), gilt, k.prosc)
+    k.fringe = [ball(f"fringe{i}", 0.017, (-0.48 + 0.12 * i, -0.062, 0.93), gilt, k.prosc) for i in range(9)]
+    for i, ob in enumerate(k.foots):
+        kit.parent(kit.box(f"foot_plate{i}", (0.085, 0.008, 0.062), (0, 0.036, 0.004), gilt), ob)
+    for j in range(3):                                       # boards across the stage front
+        kit.parent(kit.box(f"stage_stud{j}", (0.012, 0.004, 1.0), (-0.275 + 0.275 * j, -0.502, 0.0), seam), k.platform)
+
+    # ---- the warm pool has a brighter heart; the grid has a point at every crossing
+    k.pool_core = disc("pool_core", 1.0, k.mat("pool_core", (0.26, 0.13, 0.05), emit=(1.0, 0.46, 0.13), emit_strength=0.46), seg=48, thick=0.002)
+    k.pool_core.location = (ME[0], ME[1], 0.0085)
+    k.pool_core.visible_shadow = False
+    G = 0.72
+    k.dots = []
+    for i in range(7):
+        for j in range(7):
+            k.dots.append(k.spark((ME[0] - G + 2 * G * j / 6, ME[1] - G + 2 * G * i / 6, 0.010), kit.PAPER, r=0.017, strength=1.3, name=f"dot{i}{j}"))
+    order = sorted(range(49), key=lambda n: (n % 7) + (n // 7))            # they come on in a sweep from one corner
+    k.dots = [k.dots[n] for n in order]
+    for i in range(25):                                                  # finer marks on the ruler, and a brass end on it
+        kit.parent(kit.box(f"ruler_fine{i}", (0.003, 0.018, 0.002), (-0.54 + 0.045 * i, 0.034, 0.013), ink), k.ruler)
+    for sx in (-1, 1):
+        kit.parent(kit.box(f"ruler_cap{sx}", (0.02, 0.092, 0.014), (sx * 0.60, 0, 0.007), brass), k.ruler)
+
+    # ---- the letter: a margin and a heading; the page that is lifted off him has writing on it
+    kit.parent(kit.box("letter_margin", (0.004, 0.52, 0.002), (-0.355, 0.0, 0.007), k.mat("margin", (0.45, 0.33, 0.24), rough=0.9)), k.letter)
+    kit.parent(kit.box("letter_edge", (0.80, 0.012, 0.002), (0.0, -0.288, 0.0068), dim), k.letter)
+    for i in range(4):
+        kit.parent(kit.box(f"lifted_l{i}", (0.70 - 0.12 * hsh(i + 3), 0.05, 0.1), (-0.06 * hsh(i + 3), 0.30 - 0.20 * i, 0.5), ink), k.lifted)
+
+    # ---- the gap's edge crumbles as it opens; the thread's end falls as embers
+    crumb = k.mat("crumb", (0.36, 0.24, 0.14), rough=0.95)
+    k.crumbs = []
+    for i in range(18):
+        ob = kit.box(f"crumb{i}", (0.03, 0.03, 0.02), (GAP_X, 0, -1), crumb, rot=(0, 0, hsh(i) * 3.0))
+        ob["y"] = -2.6 + 4.6 * hsh(i * 3 + 1)
+        ob["s"] = 0.035 + 0.035 * hsh(i * 11 + 4)
+        ob.hide_render = True
+        k.crumbs.append(ob)
+    k.embers = [k.spark((GAP_X, ME[1], -1), THREAD, r=0.013, strength=2.6, name=f"ember{i}") for i in range(6)]
+
+    # ---- life at the edges: small lamps of every colour and small candles, out on the floor
+    k.minis = []
+    for i, (x, y, ci, kind) in enumerate(MINIS):
+        root = kit.empty(f"mini{i}", (x, y, 0.0))
+        root.rotation_euler = (0, 0, 0.9 * (hsh(i * 13 + 2) - 0.5))
+        mn = {"root": root, "kind": kind, "flames": [], "d": math.hypot(x - HIM1[0], y - HIM1[1]), "glass": None, "mover": None, "page": None}
+        col = kit.LAMPS[ci] if ci is not None else None
+        if col:
+            mn["glass"] = k.mat(f"mini_glass{i}", tuple(0.45 * c * c for c in col), rough=0.4, emit=tuple(c * c for c in col), emit_strength=1.0)
+        if kind == "hop":                                    # a lamp by a small bench; its candle goes from one end to the other
+            kit.parent(kit.box(f"mini{i}_top", (0.62, 0.20, 0.025), (0.0, 0.0, 0.1025), wood), root)
+            for sx in (-1, 1):
+                kit.parent(kit.box(f"mini{i}_leg{sx}", (0.03, 0.16, 0.09), (sx * 0.26, 0.0, 0.045), wood), root)
+            mini_lamp(k, f"mini{i}_lamp", root, (-0.50, -0.05, 0.0), mn["glass"])
+            c, fl = mini_candle(k, f"mini{i}_c", root, (-0.2, 0.0, 0.115))
+            mn["mover"] = c
+            mn["flames"].append(fl)
+        elif kind == "page":                                 # a page goes back and forth between the two
+            mini_lamp(k, f"mini{i}_lamp", root, (-0.26, 0.0, 0.0), mn["glass"])
+            c, fl = mini_candle(k, f"mini{i}_c", root, (0.26, 0.0, 0.0))
+            mn["mover"] = c
+            mn["flames"].append(fl)
+            mn["page"] = kit.parent(kit.box(f"mini{i}_page", (0.15, 0.11, 0.004), (-0.2, -0.17, 0.004), paper), root)
+        elif kind == "sit":
+            mini_lamp(k, f"mini{i}_lamp", root, (-0.15, 0.0, 0.0), mn["glass"])
+            c, fl = mini_candle(k, f"mini{i}_c", root, (0.15, 0.04, 0.0))
+            mn["flames"].append(fl)
+        else:                                                # three of me, no lamp
+            for j, (cx, cy) in enumerate(((-0.2, 0.0), (0.0, 0.13), (0.2, 0.0))):
+                c, fl = mini_candle(k, f"mini{i}_c{j}", root, (cx, cy, 0.0))
+                mn["flames"].append(fl)
+                if j == 1:
+                    mn["mover"] = c
+        lit = tuple(0.22 * w + 0.78 * v for w, v in zip((1.0, 0.80, 0.55), col)) if col else kit.WARM
+        mn["light"] = k.glow_light((x, y - 0.05, 0.30), lit, 0.0, 0.05, f"mini_light{i}", shadows=False)
+        mn["wake"] = (T_SIMS + 2.0 + 1.5 * MINI_UP.index(i)) if i in MINI_UP else (T_LETTER + 0.6 + 0.85 * ((i * 3) % 8))
+        k.minis.append(mn)
+
+
+def pose_minis(k, t, lands):
+    """The small lives at the edges. Asleep (low and still) until each one's waking; two are up in the night, the rest
+    wake as the horizon pales. Awake, they do one small thing over and over. His ring makes their flames duck as it passes."""
+    for i, mn in enumerate(k.minis):
+        w = mn["wake"]
+        aw = ss(w, w + 0.9, t)
+        level = 0.32 + 0.68 * aw
+        tr = (mn["d"] - 0.2) / 7.5
+        gut = sum(hit(t, ld + tr, 5.0) for ld in lands) if tr < 0.85 else 0.0
+        for j, fl in enumerate(mn["flames"]):
+            sz = level * (1.0 + 0.13 * aw * noise(t * 2.3, i * 3 + j + 20.0)) * (1.0 - 0.6 * min(1.0, gut))
+            fl.scale = (0.75 + 0.25 * level, 0.75 + 0.25 * level, 2.3 * sz)
+            fl.location = (0.02 * min(1.0, gut) + 0.004 * aw * noise(t * 1.9, i + j + 31.0), 0.0, 0.150 + 0.0125 * 2.3 * sz)
+        mn["light"].data.energy = 2.4 * level * (1.0 - 0.4 * min(1.0, gut)) * (1.0 + 0.06 * noise(t * 2.3, i + 20.0))
+        if mn["glass"]:
+            glow(k, mn["glass"], 0.22 + 0.50 * aw)
+        ta = t - w - 0.9                                     # how long it has been up
+        kind, mv = mn["kind"], mn["mover"]
+        if mv is None or not k.changed(("mini", i), round(ta, 2) if ta > 0.0 else -1):
+            continue
+        if ta <= 0.0:
+            if kind == "hop":
+                mv.location, mv.scale = (-0.2, 0.0, 0.115), (1, 1, 1)
+            elif kind == "page":
+                mn["page"].location = (-0.2, -0.17, 0.004)
+                mv.location, mv.scale = (0.26, 0.0, 0.0), (1, 1, 1)
+            else:
+                mv.location, mv.scale = (0.0, 0.13, 0.0), (1, 1, 1)
+            continue
+        per = 4.4 + 1.6 * hsh(i * 7 + 1)
+        n, ph = divmod(ta / per, 1.0)
+        sec = ph * per                                       # seconds into this round
+        if kind == "hop":                                    # gather, hop along the bench, land
+            a, b = (-0.2, 0.2) if int(n) % 2 == 0 else (0.2, -0.2)
+            u = clip((sec - 0.25) / 0.42)
+            s = (1.0 - 0.22 * ss(0.05, 0.25, sec) * (1.0 - ss(0.25, 0.32, sec))) * land(sec, 0.67, 0.26)
+            mv.location = (lerp(a, b, u), 0.0, 0.115 + 0.11 * 4.0 * u * (1.0 - u))
+            mv.scale = (1.0 / math.sqrt(s), 1.0 / math.sqrt(s), s)
+        elif kind == "page":                                 # the page slides across; the one it reaches gives a small hop
+            a, b = (-0.2, 0.2) if int(n) % 2 == 0 else (0.2, -0.2)
+            u = ss(0.2, 1.0, sec)
+            mn["page"].location = (lerp(a, b, u), -0.17, 0.004 + 0.03 * math.sin(u * math.pi))
+            mn["page"].rotation_euler = (0, 0, 0.25 * math.sin(u * math.pi))
+            got = bounce(sec, 1.0, 0.035, 0.24) if b > 0 else 0.0
+            s = land(sec, 1.24, 0.18) if b > 0 else 1.0
+            mv.location = (0.26, 0.0, got)
+            mv.scale = (1.0 / math.sqrt(s), 1.0 / math.sqrt(s), s)
+        else:                                                # the middle one of three: two small hops on the spot
+            z = bounce(sec, 0.3, 0.05, 0.26) + bounce(sec, 0.62, 0.035, 0.22)
+            s = land(sec, 0.56, 0.16) * land(sec, 0.84, 0.16)
+            mv.location = (0.0, 0.13, z)
+            mv.scale = (1.0 / math.sqrt(s), 1.0 / math.sqrt(s), s)
