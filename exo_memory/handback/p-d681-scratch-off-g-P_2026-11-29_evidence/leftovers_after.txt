@@ -1,0 +1,9 @@
+leftovers · 2026-11-29T12:42:37.596Z · read-only
+tab proxies          UNCALIBRATED (read 0, and the control made none (0 → 0 → 0))
+worktrees            consonance-scratch/p-d681 9 linked + main
+strays               not scanned (give --strays <folder> --prefix <name>-)
+fake roots           0
+orphan browsers      0 headless roots whose parent is gone
+our long-running     2 (older than 120 min, infrastructure left out)
+  pid 1596  3h 6m  bash.exe  C:\Program Files\Git\bin\bash.exe "C:\Program Files\Git\bin\bash.exe" -c "source ~/.claude/shell-snapshots/snapshot-bash-179589…
+  pid 11372  3h 6m  bash.exe  C:\Program Files\Git\bin\..\usr\bin\bash.exe "C:\Program Files\Git\bin\..\usr\bin\bash.exe" -c "source ~/.claude/shell-snapshot…

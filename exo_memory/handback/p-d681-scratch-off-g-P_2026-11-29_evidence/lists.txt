@@ -1,0 +1,833 @@
+# D681 role 1: the lists behind the hand-back (pane P). Names and sizes only.
+
+## G:consonance-scratch entries that carry a room test prefix (janitor.js sourcePrefixes + roomTempName at d8a9c71c)
+
+gen-consumer-2x0UeC	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-3tHgl4	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-5MxIqK	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-9w0F0B	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-b5wLKu	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-dPgW4I	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-EFccA8	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-FfdZys	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-FtblT6	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-GzM1IM	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-h6Wguz	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-jCO1pZ	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-k0W0i4	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-LIANNe	0.012 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-mNG4TM	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-MydHYe	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-nLTcQS	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-O6VHj6	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-p13KdH	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-pBpREw	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-pcq4cB	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-pLl9HY	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-PvdERG	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-qe0eMv	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-QpiagZ	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-rRQQ1a	0.004 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-s96i2F	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-sPBQb5	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-UB3Qtl	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-v4ZPJb	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-V8sDOE	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-vQ4fr7	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-xO2ZaK	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-consumer-yT6pJG	0.018 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-crlf-cfg-2d98iA	0.000 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-crlf-out-rbVvMH	0.000 GB	copied to Z:, G: source removed; Z: copy KEPT
+gen-dirty-DWCXdz	0.000 GB	copied to Z:, G: source removed; Z: copy KEPT
+heavy-run-pk3o8a	0.000 GB	copied to Z:, G: source removed; Z: copy KEPT
+heavy-run-rYec2c	0.000 GB	copied to Z:, G: source removed; Z: copy KEPT
+js-suite-tmp-liD25j	0.000 GB	not copied: held, still on G:
+js-suite-tmp-NoM2lj	0.000 GB	not copied: held, still on G:
+
+## Non-prefix entries no exo_memory file names (copied to Z: before the correction; G: source removed; Z: copy KEPT)
+
+e1-film-trial	1.792 GB
+b-b7-fpbody-lookonly	0.448 GB
+b-b7-fpbody-main	0.448 GB
+b-b7-fpbody-lap	0.448 GB
+dz3-e-l12land	0.258 GB
+d454s5	0.023 GB
+d454s4	0.023 GB
+d454s3	0.023 GB
+d454s2	0.023 GB
+d454s	0.023 GB
+a-pitgap-base	0.017 GB
+b-v11-grids	0.014 GB
+b-v12-grids	0.014 GB
+b-v10-grids	0.013 GB
+b-v7-grids	0.013 GB
+b-v9-grids	0.012 GB
+b-v8-grids	0.012 GB
+e2-navcache	0.008 GB
+p-land-runs-to-c38d90a	0.006 GB
+a-d493	0.005 GB
+b-even-work	0.004 GB
+b-v5-grids	0.002 GB
+b-v6-grids	0.002 GB
+b-b8-runs	0.002 GB
+o-r2-work	0.002 GB
+c-o1	0.001 GB
+c-r1	0.001 GB
+o-c1-fast.txt	0.001 GB
+e-dark-replays	0.000 GB
+p-land-out-pass1-5119b34	0.000 GB
+p-land-out-bb99b7e	0.000 GB
+p-land-out-cfc7e15	0.000 GB
+p-land-out-c38a52a	0.000 GB
+p-land-out-2fb10fa	0.000 GB
+p-land-out-0500d0a	0.000 GB
+p-land-out-c38d90a	0.000 GB
+p-land-out-d134734	0.000 GB
+b-sources	0.000 GB
+head60.txt	0.000 GB
+o-pp-upd.json	0.000 GB
+b-n1n-out	0.000 GB
+b-n1l-out	0.000 GB
+b-n1k-out	0.000 GB
+b-n1i-out	0.000 GB
+b-n1h-out	0.000 GB
+b-n1j-out	0.000 GB
+b-n1d-out	0.000 GB
+b-n1f-out	0.000 GB
+b-n1c-out-try1-nobuild	0.000 GB
+d305-again	0.000 GB
+o-c1-extend.bak	0.000 GB
+o-hr-patchtest	0.000 GB
+c-downray	0.000 GB
+o-hr-3.carrier-drift.o-heavyrun.txt	0.000 GB
+o-hr-3.carrier-drift.o-hr-basewt.txt	0.000 GB
+o-route-work	0.000 GB
+o-hr-3.portable-paths.o-heavyrun.txt	0.000 GB
+o-c1-h-core_ramp.txt	0.000 GB
+o-hr-3.portable-paths.o-hr-basewt.txt	0.000 GB
+o-c1r-files.txt	0.000 GB
+b-trace-runner.txt	0.000 GB
+b-trace-hunter.txt	0.000 GB
+c-d679m5	0.000 GB
+d6.txt	0.000 GB
+b-gait_plan.before-control.cpp	0.000 GB
+o-hr-3.gen-consumer.o-heavyrun.txt	0.000 GB
+o-hr-3.gen-consumer.o-hr-basewt.txt	0.000 GB
+o-c1-h-core_xsec.txt	0.000 GB
+b-n1-shaped.js	0.000 GB
+b-fall-edit.js	0.000 GB
+o-c1-h-core_cup.txt	0.000 GB
+b-n1-research.js	0.000 GB
+b-n1-heelball.js	0.000 GB
+o-c1-unmoved.base.txt	0.000 GB
+o-c1-unmoved.branch.txt	0.000 GB
+o-c1-h-core_bank_flow.txt	0.000 GB
+b-back-run-cfg	0.000 GB
+e3-check	0.000 GB
+b-b7-cfg-off	0.000 GB
+b-b7-cfg-on	0.000 GB
+o-c1-h-core_piece.txt	0.000 GB
+b-n1-curves.js	0.000 GB
+b-back-run-full.log	0.000 GB
+b-n1-stance.js	0.000 GB
+o-hr-patch.js	0.000 GB
+o-hr-red.txt	0.000 GB
+b-ys-main.js	0.000 GB
+b-n1-first	0.000 GB
+o-c1-red.txt	0.000 GB
+b-n1-rowc.js	0.000 GB
+b-n1p-man	0.000 GB
+b-runner-pelvis-turn.js	0.000 GB
+o-hr-mutpatch.js	0.000 GB
+p-timer-bench2.js	0.000 GB
+o-c1-h-core_jump.txt	0.000 GB
+p-timer-bench.js	0.000 GB
+b-n1-heelrise.js	0.000 GB
+b-l12-conflict.txt	0.000 GB
+b-runner-stance-travel.js	0.000 GB
+b-his-build.cmd.err.txt	0.000 GB
+b-b7m4-check.cpp	0.000 GB
+b-b7m4-mutants.js	0.000 GB
+b-n1-ball.js	0.000 GB
+b-lookback-checks.cmd.err.txt	0.000 GB
+b-batch-land.cmd.err.txt	0.000 GB
+b-runner-proportions.js	0.000 GB
+o-c1-h-core_smooth_ramps.txt	0.000 GB
+rusttemp-before	0.000 GB
+p-timer-merge.js	0.000 GB
+b-n1-heel.js	0.000 GB
+o-c1r-mut.txt	0.000 GB
+b-n1-carry.js	0.000 GB
+b-n1-restbend.js	0.000 GB
+b-b7-red.cmd.err.txt	0.000 GB
+p-timer-mutants.js	0.000 GB
+b-runner-pelvis.js	0.000 GB
+b-n1-run.js	0.000 GB
+o-c1-mut.txt	0.000 GB
+b-runner-hips.js	0.000 GB
+b-n1-curves-msg.txt	0.000 GB
+b-n1-c-msg.txt	0.000 GB
+b-n1-trail.js	0.000 GB
+o-pitgap-flat.jsonl	0.000 GB
+o-pitgap-mut2.txt	0.000 GB
+b-n1.cmd	0.000 GB
+o-pitgap-straight.jsonl	0.000 GB
+b-n1-wip-msg.txt	0.000 GB
+b-n1-swingreach.js	0.000 GB
+o-pitgap-cup.jsonl	0.000 GB
+p-timer-changelog.js	0.000 GB
+b-n1.cmd.err.txt	0.000 GB
+b-yardstick-land.cmd.err.txt	0.000 GB
+b-fall-mutant.js	0.000 GB
+b-lookback-merge.cmd	0.000 GB
+p-chase-reread.txt	0.000 GB
+b-lookback-checks.cmd	0.000 GB
+o-c1-base-rows.txt	0.000 GB
+b-n1-bodyframe.js	0.000 GB
+b-pelvis-turn-25.json	0.000 GB
+b-tilt-35.json	0.000 GB
+b-tilt-45.json	0.000 GB
+b-b8r1.cmd	0.000 GB
+b-tilt-25.json	0.000 GB
+b-writers-full.cmd	0.000 GB
+b-pelvis-turn-35.json	0.000 GB
+b-pelvis-turn-45.json	0.000 GB
+b-n1-sinkmost.js	0.000 GB
+b-cadence-full.log	0.000 GB
+o-c1-unmoved.js	0.000 GB
+b-n2-edit1.js	0.000 GB
+b-e2-land.cmd.err.txt	0.000 GB
+b-n1b.cmd	0.000 GB
+b-clone-build.cmd.err.txt	0.000 GB
+o-pitgap-straight12.jsonl	0.000 GB
+o-pitgap-mut.txt	0.000 GB
+b-b7-green.cmd	0.000 GB
+b-fall-quiet.err.txt	0.000 GB
+b-fall-2.cmd	0.000 GB
+b-n1-carry-msg.txt	0.000 GB
+b-n1-sink-msg.txt	0.000 GB
+b-e3-land.cmd	0.000 GB
+b-floor-exp.cmd.err.txt	0.000 GB
+b-n1o.cmd	0.000 GB
+b-n2.cmd	0.000 GB
+b-n1l.cmd	0.000 GB
+b-n1n.cmd	0.000 GB
+b-n1j.cmd	0.000 GB
+b-n1m.cmd	0.000 GB
+b-n1h.cmd	0.000 GB
+b-n1i.cmd	0.000 GB
+b-n1k.cmd	0.000 GB
+b-back-run-full.cmd	0.000 GB
+b-settings-full.cmd	0.000 GB
+b-down-full.cmd	0.000 GB
+b-cadence-full.cmd	0.000 GB
+b-back-full.cmd	0.000 GB
+p-timer-green.log	0.000 GB
+b-idle-full.cmd	0.000 GB
+o-t3-amend-rows.js	0.000 GB
+b-n1-straddle-msg.txt	0.000 GB
+b-n1-fold-msg.txt	0.000 GB
+b-n1c.cmd	0.000 GB
+b-n1-full-wa.cmd	0.000 GB
+b-filteron-land2.cmd	0.000 GB
+b-filteron-land.cmd	0.000 GB
+b-e1-land.cmd	0.000 GB
+b-replay-land.cmd	0.000 GB
+b-n1d.cmd	0.000 GB
+b-e2-land.cmd	0.000 GB
+b-l12-land.cmd	0.000 GB
+b-b1-land.cmd	0.000 GB
+b-shape-pitch.js	0.000 GB
+o-t3-amend.hr.txt	0.000 GB
+b-b7m4-run.cmd	0.000 GB
+b-n1-full-ys.cmd	0.000 GB
+b-n1b.cmd.err.txt	0.000 GB
+b-n1-lead-msg.txt	0.000 GB
+b-n1f.cmd	0.000 GB
+b-n1g.cmd	0.000 GB
+b-n1-hb-msg.txt	0.000 GB
+b-fall-msg-red.txt	0.000 GB
+b-lookback-green.cmd.err.txt	0.000 GB
+b-b8-film.cmd	0.000 GB
+b-lookback-merge.cmd.err.txt	0.000 GB
+o-hr-fill1.js	0.000 GB
+o-c1-repair-runs.sh	0.000 GB
+b-v10-move.log	0.000 GB
+b-v11-move.log	0.000 GB
+b-v6-move.log	0.000 GB
+b-v7-move.log	0.000 GB
+b-v8-move.log	0.000 GB
+b-v9-move.log	0.000 GB
+b-v5-move.log	0.000 GB
+b-v4-move.log	0.000 GB
+b-floor-exp.cmd	0.000 GB
+b-ys-msg.txt	0.000 GB
+b-fall-quiet.cmd	0.000 GB
+p-writers-msg.txt	0.000 GB
+b-n1-trail-msg.txt	0.000 GB
+o-pitgap-reread-runs.sh	0.000 GB
+o-c1-head0b.js	0.000 GB
+b-lookback-green.cmd	0.000 GB
+b-seedline.cmd.err.txt	0.000 GB
+b-n1-bodyframe-msg.txt	0.000 GB
+o-hr-mut-go.sh	0.000 GB
+b-fall-msg-green.txt	0.000 GB
+b-n1-landhip-msg.txt	0.000 GB
+b-yardstick-land.cmd	0.000 GB
+o-c1-runs.sh	0.000 GB
+p-world-reread.out	0.000 GB
+b-n1-swingreach-msg.txt	0.000 GB
+o-hr-callers.txt	0.000 GB
+b-n1-holden-msg.txt	0.000 GB
+b-n1-after.cmd	0.000 GB
+o-c1-sharp2.post.txt	0.000 GB
+o-c1-sharp2.pre.txt	0.000 GB
+b-grid.py	0.000 GB
+b-ys.cmd	0.000 GB
+b-fall-1.cmd	0.000 GB
+b-n1-print-msg.txt	0.000 GB
+b-batch2-land.cmd.err.txt	0.000 GB
+p-timer-green.cmd	0.000 GB
+b-n1p.cmd	0.000 GB
+b-n1-cut.cmd	0.000 GB
+b-tilt-35.txt	0.000 GB
+b-tilt-25.txt	0.000 GB
+b-lookback-red3.cmd	0.000 GB
+b-tilt-45.txt	0.000 GB
+b-lookback-red4.cmd	0.000 GB
+b-lookback-red2.cmd	0.000 GB
+p-timer-red.cmd	0.000 GB
+o-c1-sharp.js	0.000 GB
+b-idle-cut.cmd	0.000 GB
+b-n1-print2-msg.txt	0.000 GB
+b-lookback-dbg.cmd	0.000 GB
+b-lookback-red.cmd	0.000 GB
+b-n1-first.cmd	0.000 GB
+b-e4-build.cmd.err.txt	0.000 GB
+b-writers-rows.cmd	0.000 GB
+o-c1-head0.js	0.000 GB
+b-floor-r0c.cmd	0.000 GB
+b-back-run-cut.cmd	0.000 GB
+b-n1e-red.cmd	0.000 GB
+b-clone-build.cmd	0.000 GB
+b-down-rows.cmd	0.000 GB
+b-settings-rows.cmd	0.000 GB
+b-b7-diag.cmd	0.000 GB
+b-back-run-rows.cmd	0.000 GB
+b-n1e-green.cmd	0.000 GB
+b-b7-red.cmd	0.000 GB
+p-timer-bench2.out	0.000 GB
+p-his-build.cmd	0.000 GB
+b-idle-rows.cmd	0.000 GB
+b-n2a.cmd	0.000 GB
+b-timer-errlvl-reread.cmd	0.000 GB
+b-b7-mutants.cmd	0.000 GB
+b-floor-r0b.cmd	0.000 GB
+b-batch-audio-quiet.cmd	0.000 GB
+b-floor-r0.cmd	0.000 GB
+o-t3-amend21.sh	0.000 GB
+b-cadence-yard.cmd	0.000 GB
+b-fall-3.cmd	0.000 GB
+b-seedline.cmd	0.000 GB
+b-back-run-trace.cmd	0.000 GB
+p-tmptest	0.000 GB
+o-t3-amend.sh	0.000 GB
+b-n1c.cmd.err.txt	0.000 GB
+b-lookback-red2.cmd.err.txt	0.000 GB
+b-e4-build.cmd	0.000 GB
+b-n1-hips-msg.txt	0.000 GB
+b-back-trail.cmd	0.000 GB
+p309c.js	0.000 GB
+p-world-reread.cmd	0.000 GB
+b-b7-green.cmd.err.txt	0.000 GB
+b-replay-land.cmd.err.txt	0.000 GB
+b-b7-lookcheck.cmd.err.txt	0.000 GB
+b-filteron-land.cmd.err.txt	0.000 GB
+b-f1-land.cmd.err.txt	0.000 GB
+p-lap-mut.cmd	0.000 GB
+b-floor-r0c.cmd.err.txt	0.000 GB
+b-b1-land.cmd.err.txt	0.000 GB
+b-lookback-red.cmd.err.txt	0.000 GB
+p-hrs-mut.cmd	0.000 GB
+od.sh	0.000 GB
+p-lap-mut-all.cmd	0.000 GB
+b-his-build-out-564ce1f.txt	0.000 GB
+p-lap-mut129.cmd	0.000 GB
+b-his-build-out-ae74f0c.txt	0.000 GB
+b-his-build-out-79326e4.txt	0.000 GB
+o-c1-sharp-er.out.txt.o-c1	0.000 GB
+b-his-build.cmd	0.000 GB
+p-lap-mut128.cmd	0.000 GB
+p-timer-merge.log	0.000 GB
+p-timer-mut.log	0.000 GB
+p-timer-red.log	0.000 GB
+p-timer-merge.cmd	0.000 GB
+b-n1f.cmd.err.txt	0.000 GB
+p-timer-low.cmd	0.000 GB
+o-hr-mut.log	0.000 GB
+p-timer-mut.cmd	0.000 GB
+o-c1-sharp-er.out.txt.o-t3	0.000 GB
+p-land.out	0.000 GB
+b-b1b-wait.txt	0.000 GB
+b-writers-full.log	0.000 GB
+b-writers-rows.log	0.000 GB
+b-down-rows-green.log	0.000 GB
+b-down-rows-red.log	0.000 GB
+o-t3-line1.txt	0.000 GB
+b-back-full.log	0.000 GB
+b-idle-cut.log	0.000 GB
+b-idle-full.log	0.000 GB
+b-settings-full.log	0.000 GB
+b-b1b-land.cmd.err.txt	0.000 GB
+b-b7-diag.cmd.err.txt	0.000 GB
+b-b7-films.cmd.err.txt	0.000 GB
+b-b7-five.cmd.err.txt	0.000 GB
+b-b7-four.cmd.err.txt	0.000 GB
+b-b7-mutants.cmd.err.txt	0.000 GB
+b-b7-three.cmd.err.txt	0.000 GB
+b-b7m4-run.cmd.err.txt	0.000 GB
+b-b8-film.cmd.err.txt	0.000 GB
+b-b8r1.cmd.err.txt	0.000 GB
+b-e1-land.cmd.err.txt	0.000 GB
+b-fall-1.cmd.err.txt	0.000 GB
+b-fall-2.cmd.err.txt	0.000 GB
+b-fall-3.cmd.err.txt	0.000 GB
+b-filteron-land2.cmd.err.txt	0.000 GB
+b-floor-r0.cmd.err.txt	0.000 GB
+b-floor-r0b.cmd.err.txt	0.000 GB
+b-l12-land.cmd.err.txt	0.000 GB
+b-lookback-dbg.cmd.err.txt	0.000 GB
+b-lookback-red3.cmd.err.txt	0.000 GB
+b-lookback-red4.cmd.err.txt	0.000 GB
+b-n1-after.cmd.err.txt	0.000 GB
+b-n1d.cmd.err.txt	0.000 GB
+b-n1e-green.cmd.err.txt	0.000 GB
+b-n1e-red.cmd.err.txt	0.000 GB
+b-n1g.cmd.err.txt	0.000 GB
+b-timer-errlvl-land.cmd.err.txt	0.000 GB
+b-toepop-land.cmd.err.txt	0.000 GB
+o-t3-amend21.hr.txt	0.000 GB
+p-his-build.run	0.000 GB
+o-t3-amend-go.log	0.000 GB
+b-b1-wait2.txt	0.000 GB
+b-clone-build-wait.txt	0.000 GB
+b-e1-wait.txt	0.000 GB
+b-e2-wait.txt	0.000 GB
+b-filteron-wait2.txt	0.000 GB
+b-l12-wait.txt	0.000 GB
+b-replay-wait.txt	0.000 GB
+b-timer-errlvl-wait.txt	0.000 GB
+b-toepop-land-wait.txt	0.000 GB
+b-yardstick-land-wait.txt	0.000 GB
+b-b7-lc-wait.txt	0.000 GB
+b-floor-exp-wait.txt	0.000 GB
+b-lookback-green-wait.txt	0.000 GB
+b-seedline-wait.txt	0.000 GB
+o-c1-er30.o-c1.txt	0.000 GB
+o-c1-er30.o-t3.txt	0.000 GB
+b-lookback-dbg-wait.txt	0.000 GB
+b-lookback-red-wait.txt	0.000 GB
+b-lookback-red2-wait.txt	0.000 GB
+b-lookback-red3-wait.txt	0.000 GB
+b-lookback-red4-wait.txt	0.000 GB
+b-lookback-checks-wait.txt	0.000 GB
+b-lookback-merge-wait.txt	0.000 GB
+b-b7-green-wait.txt	0.000 GB
+b-fall-1-wait.txt	0.000 GB
+b-fall-2-wait.txt	0.000 GB
+b-fall-3-wait.txt	0.000 GB
+b-b7-diag-wait.txt	0.000 GB
+b-b7-red-wait.txt	0.000 GB
+o-c1r-runs.log	0.000 GB
+o-pitgap-reread.log	0.000 GB
+b-floor-r0-wait.txt	0.000 GB
+b-floor-r0b-wait.txt	0.000 GB
+b-floor-r0c-wait.txt	0.000 GB
+b-floor-r0c-wait2.txt	0.000 GB
+b-b1-wait.txt	0.000 GB
+b-filteron-wait.txt	0.000 GB
+o-hr-suite.log	0.000 GB
+b-b1-land.cmd.out.txt	0.000 GB
+b-b1b-land.cmd.out.txt	0.000 GB
+b-batch-land.cmd.out.txt	0.000 GB
+b-batch2-land.cmd.out.txt	0.000 GB
+b-clone-build.cmd.out.txt	0.000 GB
+b-e1-land.cmd.out.txt	0.000 GB
+b-e2-land.cmd.out.txt	0.000 GB
+b-f1-land.cmd.out.txt	0.000 GB
+b-filteron-land2.cmd.out.txt	0.000 GB
+b-l12-land.cmd.out.txt	0.000 GB
+b-replay-land.cmd.out.txt	0.000 GB
+b-timer-errlvl-land.cmd.out.txt	0.000 GB
+b-toepop-land.cmd.out.txt	0.000 GB
+b-yardstick-land.cmd.out.txt	0.000 GB
+b-b7-lookcheck.cmd.out.txt	0.000 GB
+b-b7-three.cmd.out.txt	0.000 GB
+b-fall-quiet.out.txt	0.000 GB
+b-floor-exp.cmd.out.txt	0.000 GB
+b-lookback-green.cmd.out.txt	0.000 GB
+b-seedline.cmd.out.txt	0.000 GB
+b-n1-after.cmd.out.txt	0.000 GB
+b-b8-film.cmd.out.txt	0.000 GB
+b-lookback-dbg.cmd.out.txt	0.000 GB
+b-lookback-red.cmd.out.txt	0.000 GB
+b-lookback-red2.cmd.out.txt	0.000 GB
+b-lookback-red3.cmd.out.txt	0.000 GB
+b-lookback-red4.cmd.out.txt	0.000 GB
+b-lookback-checks.cmd.out.txt	0.000 GB
+b-lookback-merge.cmd.out.txt	0.000 GB
+b-b7-films.cmd.out.txt	0.000 GB
+b-b7-green.cmd.out.txt	0.000 GB
+b-fall-1.cmd.out.txt	0.000 GB
+b-fall-2.cmd.out.txt	0.000 GB
+b-fall-3.cmd.out.txt	0.000 GB
+b-b7-diag.cmd.out.txt	0.000 GB
+b-b7-five.cmd.out.txt	0.000 GB
+b-b7-four.cmd.out.txt	0.000 GB
+b-b7m4-run.cmd.out.txt	0.000 GB
+b-b7-red.cmd.out.txt	0.000 GB
+b-n1c.cmd.out.txt	0.000 GB
+b-n1d.cmd.out.txt	0.000 GB
+b-n1e-green.cmd.out.txt	0.000 GB
+b-n1e-red.cmd.out.txt	0.000 GB
+b-n1f.cmd.out.txt	0.000 GB
+b-n1g.cmd.out.txt	0.000 GB
+b-floor-r0.cmd.out.txt	0.000 GB
+b-floor-r0b.cmd.out.txt	0.000 GB
+b-floor-r0c.cmd.out.txt	0.000 GB
+b-n1.cmd.out.txt	0.000 GB
+b-n1b.cmd.out.txt	0.000 GB
+rusttemp-m	0.000 GB
+b-b7-mutants.cmd.out.txt	0.000 GB
+b-b8r1.cmd.out.txt	0.000 GB
+b-e4-build.cmd.out.txt	0.000 GB
+b-fall-mutant-saved	0.000 GB
+b-filteron-land.cmd.out.txt	0.000 GB
+b-his-build.cmd.out.txt	0.000 GB
+e5-duck	0.000 GB
+o-c1-sharp-er.out.txt.err	0.000 GB
+o-pitgap-cup.err	0.000 GB
+o-pitgap-flat.err	0.000 GB
+o-pitgap-panel.7e42.err	0.000 GB
+o-pitgap-straight-7e42.err	0.000 GB
+o-pitgap-straight.err	0.000 GB
+o-pitgap-straight12.err	0.000 GB
+rusttemp-after	0.000 GB
+rusttemp-final	0.000 GB
+rusttemp-green	0.000 GB
+rusttemp-mut	0.000 GB
+rusttemp-red	0.000 GB
+rusttemp-whole	0.000 GB
+
+## Non-prefix entries an exo_memory file names (archived; first citing file)
+
+course-before	44.475 GB	exo_memory/handback/p-d677-course-E_2026-11-15.md
+course-before-flat-colours	44.468 GB	exo_memory/handback/p-d677-course-E_2026-11-15.md
+mts	40.465 GB	exo_memory/handback/p-d680-z-move-phase1-P_2026-11-29.md
+d639	36.622 GB	exo_memory/handback/p-d639-landing-P_2026-11-03.md
+e1-film	23.326 GB	exo_memory/handback/p-d677-e1-E_2026-11-14.md
+a-corner-out	20.735 GB	exo_memory/handback/p-d677-chain-A_2026-11-15.md
+c-d676	17.898 GB	exo_memory/handback/p-b1-lean-C_2026-11-14.md
+l12-sw	12.546 GB	exo_memory/handback/p-d677-e2-E_2026-11-14.md
+c-f1	12.162 GB	exo_memory/handback/p-b2-clock-C_2026-11-15.md
+e2-film-trial	10.131 GB	exo_memory/handback/p-d677-e2-E_2026-11-14.md
+e4-fixed	10.020 GB	exo_memory/handback/p-b8-runner-B_2026-11-15.md
+course-after-v12	7.715 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+100style-data	4.841 GB	exo_memory/handback/p-d677-100style-E_2026-11-15.md
+b-b8-film-gait	4.780 GB	exo_memory/handback/p-b8-runner-B_2026-11-15.md
+b-b8-film-today	4.780 GB	exo_memory/handback/p-b8-runner-B_2026-11-15.md
+o-look	3.606 GB	exo_memory/handback/p-catch-seam-O_2026-11-15.md
+e-dark-film	3.599 GB	exo_memory/handback/p-d675-dark-figure-E_2026-11-13.md
+e-dark-film-landed	3.598 GB	exo_memory/handback/p-d675-dark-figure-E_2026-11-13.md
+e4-hang	3.584 GB	exo_memory/handback/p-d677-e3e4-E_2026-11-15.md
+c-d675-filter	3.137 GB	exo_memory/handback/p-d675-filter-C_2026-11-13.md
+b-floor-exp	1.867 GB	exo_memory/briefs/dreamzone2_the_game.md
+b-b7-film-flicks-lap	1.311 GB	exo_memory/handback/p-b7-look-B_2026-11-15.md
+b-b7-film-flicks-off	1.311 GB	exo_memory/handback/p-b7-look-B_2026-11-15.md
+e-d679sv	1.041 GB	exo_memory/handback/p-d679-second-vantage-E_2026-11-28.md
+b-b7-film-down-lookonly	0.957 GB	exo_memory/handback/p-b7-look-B_2026-11-15.md
+b-b7-film-down-lap	0.957 GB	exo_memory/handback/p-b7-look-B_2026-11-15.md
+b-b7-film-down-off	0.957 GB	exo_memory/handback/p-b7-look-B_2026-11-15.md
+c-d675-pacing	0.324 GB	exo_memory/handback/p-b7-look-B_2026-11-15.md
+dz3-e-landfilter	0.317 GB	exo_memory/handback/p-d675-filter-landing-E_2026-11-13.md
+dz3-e-mline	0.305 GB	exo_memory/handback/p-d677-cnow-P_2026-11-15.md
+dz3-e-dark	0.283 GB	exo_memory/handback/p-d675-dark-figure-E_2026-11-13.md
+o-smooth-work	0.278 GB	exo_memory/briefs/t180_banked_s_and_wall_hairpin.md
+dz3-e-yardstick	0.262 GB	exo_memory/handback/p-d675-timing-E_2026-11-13_logs/dark_session_repeat.json
+dz3-e-root	0.252 GB	exo_memory/handback/p-d677-e1-E_2026-11-14.md
+dz3-e-l185pop	0.249 GB	exo_memory/handback/p-l185-bar-restored-E_2026-11-13.md
+e-d678t	0.225 GB	exo_memory/handback/p-d678-timings-E_2026-11-27.md
+elysium-backup	0.218 GB	exo_memory/briefs/t180_unmakeable_shapes.md
+a-d679	0.183 GB	exo_memory/handback/p-d679-bankplan-cache-A_2026-11-28.md
+p454-lh-b	0.173 GB	exo_memory/handback/p-d454-review-P_2026-10-24.md
+p454-lh-c	0.173 GB	exo_memory/handback/p-d454-review-P_2026-10-24.md
+p454-lh-e	0.173 GB	exo_memory/handback/p-d454-review-P_2026-10-24.md
+p-timer-out	0.122 GB	exo_memory/handback/p-d675-timer-P_2026-11-14.md
+a-sgread	0.106 GB	exo_memory/handback/p-sharp-gate-read-A_2026-11-26.md
+c-d300	0.106 GB	exo_memory/handback/p-dirsguard-C_2026-10-11.md
+c-d296	0.102 GB	exo_memory/handback/p-d296read-B_2026-10-11.md
+e-d678	0.099 GB	exo_memory/handback/p-d678-ripple-read-E_2026-11-27.md
+a-d473	0.068 GB	exo_memory/handback/p-d473-A_2026-10-26.md
+dz3-e-cornercam	0.060 GB	exo_memory/handback/p-d677-cnow-P_2026-11-15.md
+oldnew-c38a52a	0.058 GB	exo_memory/handback/p-d677-head-room-E_2026-11-16.md
+o-n4a	0.037 GB	exo_memory/handback/p-d678-n4a-build-O_2026-11-27.md
+a-c1read	0.034 GB	exo_memory/handback/p-c1-landing-read-A_2026-11-26.md
+a-c1re	0.034 GB	exo_memory/handback/p-c1-landing-reread-A_2026-11-26.md
+a-bankcarry	0.032 GB	exo_memory/handback/p-bankcarry-A_2026-11-26.md
+o-d680	0.025 GB	exo_memory/handback/p-d680-apron-preview-O_2026-11-29.md
+a-d656-listen	0.022 GB	exo_memory/handback/p-d656-sound-A_2026-11-11.md
+p-gate	0.021 GB	exo_memory/handback/p-d675-locklap-P_2026-11-15.md
+b7-clips	0.020 GB	exo_memory/handback/p-d677-b7clips-E_2026-11-15.md
+a-d680	0.019 GB	exo_memory/handback/p-d680-apron-tunable-A_2026-11-29.md
+m1_traces	0.017 GB	exo_memory/handback/p-m1-root-law-A_2026-11-14.md
+a-pitgap-r1	0.017 GB	exo_memory/handback/p-pitgap-repair-A_2026-11-26.md
+b-wr-work	0.014 GB	exo_memory/handback/p-d677-right-width-B_2026-11-27.md
+m-base	0.014 GB	exo_memory/handback/p-crossfall-A0-A_2026-11-26.md
+m-cornerfloor	0.014 GB	exo_memory/loop/plan_t180_floors_and_wrap_2026-11-26.md
+m-adaptoff	0.014 GB	exo_memory/loop/plan_t180_floors_and_wrap_2026-11-26.md
+m-fitoff	0.014 GB	exo_memory/loop/plan_t180_floors_and_wrap_2026-11-26.md
+m-rowfloor-noasbuilt	0.014 GB	exo_memory/loop/plan_t180_floors_and_wrap_2026-11-26.md
+m-rowfloor	0.014 GB	exo_memory/loop/plan_t180_floors_and_wrap_2026-11-26.md
+b-t4-work	0.010 GB	exo_memory/handback/p-crossfall-A0-A_2026-11-26.md
+grip-bends-clips	0.010 GB	exo_memory/handback/p-d677-grip-film-E_2026-11-15.md
+b-hold-work	0.010 GB	exo_memory/handback/p-d678-width-hold-path-B_2026-11-27.md
+c-flowread2	0.010 GB	exo_memory/handback/p-smooth-bank-read2-C_2026-11-24.md
+clips-main-c38d90a-cut-from0	0.010 GB	exo_memory/handback/p-d677-main-c38d90a-film-E_2026-11-15.md
+wholebody-alone-a-chain-cut-from48	0.009 GB	exo_memory/handback/p-d677-wholebody-alone-E_2026-11-15.md
+newlegs-alone-b-n1-cut.NOT-OFFERED-starts-at-frame-0-old-pose	0.009 GB	exo_memory/handback/p-d677-newlegs-alone-E_2026-11-15.md
+newlegs-alone-b-n1-cut-from24	0.009 GB	exo_memory/handback/p-d677-newlegs-alone-E_2026-11-15.md
+cmu	0.008 GB	exo_memory/handback/p-d677-arm-wall-E_2026-11-16.md
+a-d482	0.008 GB	exo_memory/handback/p-d482-A_2026-10-26.md
+simtk_ja1	0.008 GB	exo_memory/handback/p-d675-yardstick-toe-E_2026-11-13.md
+o-flow-edgeprofile	0.007 GB	exo_memory/handback/p-dbl90-flow-O_2026-11-24.md
+e-dark-runs	0.007 GB	exo_memory/handback/p-d675-dark-figure-E_2026-11-13.md
+e1-runs	0.007 GB	exo_memory/handback/p-d677-e1-E_2026-11-14.md
+p-land-runs	0.005 GB	exo_memory/handback/p-d677-land-a-chain-P_2026-11-15.md
+c-t2	0.005 GB	exo_memory/handback/p-l259-byeye-C_2026-11-27.md
+c-flowread	0.005 GB	exo_memory/handback/p-smooth-bank-read-C_2026-11-24.md
+a-t4-a0	0.004 GB	exo_memory/handback/p-crossfall-A0-A_2026-11-26.md
+e-o1-repair2	0.004 GB	exo_memory/handback/p-d677-land-lh2-P_2026-11-27.md
+tmp	0.004 GB	exo_memory/handback/gate-tests-read_2026-08-31.md
+a-t1-scratch	0.003 GB	exo_memory/handback/p-unmakeable-T1-A_2026-11-26.md
+wholebody-alone-a-chain-cut-from24.NOT-OFFERED-arms-still-settling-from-old-pose	0.003 GB	exo_memory/handback/p-d677-wholebody-alone-E_2026-11-15.md
+b-b7-out	0.003 GB	exo_memory/handback/p-b7-look-B_2026-11-15.md
+grip90-3112032-clips.NOT-FOR-HIS-PAGE-old-animation	0.003 GB	exo_memory/briefs/dreamzone2_the_game.md
+mline-bends-clips	0.002 GB	exo_memory/handback/p-d677-mline-bends-E_2026-11-15.md
+100style-film	0.002 GB	exo_memory/handback/p-d677-100style-E_2026-11-15.md
+o-t3-work	0.002 GB	exo_memory/handback/p-faster-rows-prediction-B_2026-11-26.md
+a-d484	0.002 GB	exo_memory/handback/p-d484-A_2026-10-26.md
+b-n1-runs	0.002 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-b7-runs	0.002 GB	exo_memory/handback/p-b7-look-B_2026-11-15.md
+b-lookback-runs	0.002 GB	exo_memory/handback/p-b7-look-B_2026-11-15.md
+a-d678-p3	0.001 GB	exo_memory/handback/p-d678-even-banked-probe3-A_2026-11-27.md
+b-fr-work	0.001 GB	exo_memory/handback/p-faster-rows-aim-vs-rows-B_2026-11-26.md
+p-disk2	0.001 GB	exo_memory/handback/p-d677-disk2-P_2026-11-15.md
+e-o1-work	0.001 GB	exo_memory/handback/p-d677-o1-E_2026-11-26.md
+o-flow-renders	0.001 GB	exo_memory/briefs/t180_banked_s_and_wall_hairpin.md
+e-d301	0.001 GB	exo_memory/handback/p-handbackindex-E_2026-10-11.md
+b-sharp-work	0.001 GB	exo_memory/handback/p-d677-right-width-B_2026-11-27.md
+c-d297	0.001 GB	exo_memory/handback/p-d297read-B_2026-10-11.md
+fable-break	0.001 GB	exo_memory/librarian/2026-11-27.md
+p-disk	0.001 GB	exo_memory/briefs/lighthouse_the_room.md
+e-o1-repair	0.001 GB	exo_memory/handback/p-d677-o1-repair-E_2026-11-26.md
+e1-replays	0.001 GB	exo_memory/handback/p-d677-e1-E_2026-11-14.md
+b-fr-work-a	0.000 GB	exo_memory/handback/p-faster-rows-aim-vs-rows-B_2026-11-26.md
+b-lookback-out	0.000 GB	exo_memory/handback/p-d676-lookback-green-B_2026-11-14.md
+o-flow-figs	0.000 GB	exo_memory/briefs/t180_banked_s_and_wall_hairpin.md
+o-flow-local	0.000 GB	exo_memory/handback/p-dbl90-flow-O_2026-11-24.md
+p-land-out	0.000 GB	exo_memory/handback/p-d677-batch-P_2026-11-16.md
+b-fr-work-b	0.000 GB	exo_memory/handback/p-faster-rows-aim-vs-rows-B_2026-11-26.md
+b-writers-full	0.000 GB	exo_memory/handback/p-d677-land-writers-P_2026-11-16.md
+b-n1-control-rows.txt	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-batch-land-out	0.000 GB	exo_memory/handback/p-land-batch-B_2026-11-15.md
+e2-replays	0.000 GB	exo_memory/handback/p-d677-e2-E_2026-11-14.md
+b-back-full	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-cadence-full	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-settings-full	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-back-run-full	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+a-d678-even	0.000 GB	exo_memory/handback/p-d678-even-banked-probe2-A_2026-11-27.md
+b-n1p-out	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-idle-full	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+o-hr-base-c2	0.000 GB	exo_memory/handback/p-d678-heavyrun-stalls-O_2026-11-27.md
+a-d481	0.000 GB	exo_memory/handback/p-d481-A_2026-10-26.md
+b-batch2-land-out	0.000 GB	exo_memory/handback/p-land-batch2-B_2026-11-15.md
+b-down-full	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-n1q-out	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-f1-land-out	0.000 GB	exo_memory/handback/p-land-f1-B_2026-11-15.md
+b-replay-land-out	0.000 GB	exo_memory/handback/p-land-replay-B_2026-11-15.md
+b-n1-aside	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+e-bench-l185	0.000 GB	exo_memory/handback/p-d675-timing-E_2026-11-13_logs/l185_session_repeat.json
+e-bench-dark	0.000 GB	exo_memory/handback/p-d675-timing-E_2026-11-13_logs/dark_session_repeat.json
+b-n1-out-try1	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+fable-break-back	0.000 GB	exo_memory/librarian/2026-11-27.md
+a-d486	0.000 GB	exo_memory/handback/p-d486-A_2026-10-27.md
+b-b7m4-out	0.000 GB	exo_memory/handback/p-b7m4-chaser-B_2026-11-15.md
+b-n1-out	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-n1m-out	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-n1o-out	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-fall-out	0.000 GB	exo_memory/handback/p-fall-row-B_2026-11-14.md
+b-n1c-out	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-n1g-out	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+o-e3-out	0.000 GB	exo_memory/handback/p-dbl90-O_2026-11-24.md
+a-pitgap-out	0.000 GB	exo_memory/handback/p-c1-landing-read-A_2026-11-26.md
+b-b1b-land-out	0.000 GB	exo_memory/handback/p-land-b1b-B_2026-11-15.md
+b-b1-land-out	0.000 GB	exo_memory/handback/p-land-b1-B_2026-11-14.md
+b-e1-land-out	0.000 GB	exo_memory/handback/p-land-e1-B_2026-11-14.md
+b-e2-land-out	0.000 GB	exo_memory/handback/p-land-e2-B_2026-11-15.md
+b-l12-land-out	0.000 GB	exo_memory/handback/p-land-l12-B_2026-11-15.md
+b-filteron-land-out2	0.000 GB	exo_memory/handback/p-land-filteron-B_2026-11-14.md
+b-d679-work	0.000 GB	exo_memory/handback/p-d679-bankplan-read-B_2026-11-28.md
+b-timer-errlvl-land-out	0.000 GB	exo_memory/handback/p-d676-lookback-B_2026-11-14.md
+b-writers-red	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+c-d679	0.000 GB	exo_memory/handback/p-d679-leftovers-landing-P_2026-11-28.md
+b-toepop-land-out	0.000 GB	exo_memory/handback/p-land-toepop-B_2026-11-13.md
+c-d675-rowc2	0.000 GB	exo_memory/handback/p-d675-filter-C_2026-11-13.md
+c-d678	0.000 GB	exo_memory/handback/p-d678-consumer-t180-research-C_2026-11-27.md
+b-filteron-land-out	0.000 GB	exo_memory/handback/p-land-filteron-B_2026-11-14.md
+b-fall-quiet-out	0.000 GB	exo_memory/handback/p-fall-row-B_2026-11-14.md
+p-land-out-939878d-stopped	0.000 GB	exo_memory/handback/p-d677-land-a-chain-P_2026-11-15.md
+o-b7-out	0.000 GB	exo_memory/handback/p-dbl90-O_2026-11-24.md
+o-lb-out	0.000 GB	exo_memory/handback/p-dbl90-O_2026-11-24.md
+e-landfilter-logs	0.000 GB	exo_memory/handback/p-d675-filter-landing-E_2026-11-13.md
+e-bench-l12	0.000 GB	exo_memory/handback/p-d677-e1-E_2026-11-14.md
+b-back-run-trace	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-ys-out	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-settings-red	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-writers-ownline-red	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-writers-rows	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-b7-runs-lap	0.000 GB	exo_memory/handback/p-b7-look-B_2026-11-15.md
+b-cadence-ab	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-clone-build-out	0.000 GB	exo_memory/handback/p-land-filteron-B_2026-11-14.md
+b-yardstick-land-out	0.000 GB	exo_memory/handback/p-land-yardstick-B_2026-11-13.md
+b-idle-rows	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-idle-red	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-down-rows	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-interim-red	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-back-run-red	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-back-run-rows	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-back-red	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-down-rows-red	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+o-look-suite	0.000 GB	exo_memory/handback/p-dbl90-O_2026-11-24.md
+p-rows	0.000 GB	exo_memory/handback/p-d675-locklap-P_2026-11-15.md
+o-hr-chain.txt	0.000 GB	exo_memory/handback/p-d678-heavyrun-stalls-O_2026-11-27.md
+o-his-build	0.000 GB	exo_memory/handback/p-dbl90-O_2026-11-24.md
+o-hr-green.txt	0.000 GB	exo_memory/handback/p-d678-heavyrun-stalls-O_2026-11-27.md
+b-floor-out	0.000 GB	exo_memory/handback/p-d677-floor-light-B_2026-11-14.md
+e-reader-repair	0.000 GB	exo_memory/handback/p-reader-downray-repair-E_2026-11-26.md
+o-hr-mut.1-36.txt	0.000 GB	exo_memory/handback/p-d678-heavyrun-stalls-O_2026-11-27.md
+o-fall-out	0.000 GB	exo_memory/handback/p-close-O_2026-11-14.md
+d.txt	0.000 GB	exo_memory/handback/p-l119-helpers-B_2026-09-27.md
+o-hr-suite.txt	0.000 GB	exo_memory/handback/p-d678-heavyrun-stalls-O_2026-11-27.md
+b-settings-rows	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+o-hr-mut.37-72.txt	0.000 GB	exo_memory/handback/p-d678-heavyrun-stalls-O_2026-11-27.md
+o-hr-mut.73-108.txt	0.000 GB	exo_memory/handback/p-d678-heavyrun-stalls-O_2026-11-27.md
+e-oldnew-cfg-new	0.000 GB	exo_memory/handback/p-d677-old-new-film-E_2026-11-16.md
+e-oldnew-cfg-old	0.000 GB	exo_memory/handback/p-d677-old-new-film-E_2026-11-16.md
+e-chain-cfg	0.000 GB	exo_memory/handback/p-d677-wholebody-alone-E_2026-11-15.md
+e-main-cfg	0.000 GB	exo_memory/handback/p-d677-main-c38d90a-film-E_2026-11-15.md
+b-n1-cfg	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+o-hr-mut.109-142.txt	0.000 GB	exo_memory/handback/p-d678-heavyrun-stalls-O_2026-11-27.md
+b-b7-cfg-lap	0.000 GB	exo_memory/handback/p-b7-look-B_2026-11-15.md
+o-hr-base-c2.txt	0.000 GB	exo_memory/handback/p-d678-heavyrun-stalls-O_2026-11-27.md
+o-pitgap-panel.js	0.000 GB	exo_memory/handback/p-pitgap-read-O_2026-11-26.md
+o-hr-red.a57d800c.txt	0.000 GB	exo_memory/handback/p-d678-heavyrun-stalls-O_2026-11-27.md
+b-n1e-green	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-b7-mutants.js	0.000 GB	exo_memory/handback/p-b7-look-B_2026-11-15.md
+b-runner-pelvis-tiltcurve.js	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-n1e-red	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-n2a-out	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-b1-conflict.txt	0.000 GB	exo_memory/handback/p-land-b1-B_2026-11-14.md
+b-b8-out	0.000 GB	exo_memory/handback/p-b8-runner-B_2026-11-15.md
+b-shape-sweep.js	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+p-land-runs.before.sha	0.000 GB	exo_memory/handback/p-d677-land-a-chain-P_2026-11-15.md
+b-runner-steps.js	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+o-pitgap-probe.js	0.000 GB	exo_memory/handback/p-pitgap-read-O_2026-11-26.md
+o-pp-merge.js	0.000 GB	exo_memory/handback/p-d678-heavyrun-stalls-O_2026-11-27.md
+o-c1-sharp2.js	0.000 GB	exo_memory/handback/p-d677-build1-C1-repair-O_2026-11-26.md
+b-b8-gait.patch	0.000 GB	exo_memory/handback/p-b8-runner-B_2026-11-15.md
+o-pitgap-straight.js	0.000 GB	exo_memory/handback/p-pitgap-read-O_2026-11-26.md
+b-b1b-conflict.txt	0.000 GB	exo_memory/handback/p-land-b1b-B_2026-11-15.md
+b-timer-errlvl-conflict.txt	0.000 GB	exo_memory/handback/p-land-timer-errlvl-B_2026-11-14.md
+o-pitgap-panel.7e42.txt	0.000 GB	exo_memory/handback/p-pitgap-reread-O_2026-11-26.md
+p-timer-bench.out	0.000 GB	exo_memory/handback/p-d675-timer-P_2026-11-14.md
+b-e4-build.txt	0.000 GB	exo_memory/handback/p-land-e4-B_2026-11-15.md
+b-runner-stand.js	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+p-land.cmd	0.000 GB	exo_memory/handback/p-d677-batch-P_2026-11-16.md
+b-his-build.ps1	0.000 GB	exo_memory/handback/p-land-b1b-B_2026-11-15.md
+b-b7-five.cmd	0.000 GB	exo_memory/handback/p-b7-look-B_2026-11-15.md
+b-b7-films.cmd	0.000 GB	exo_memory/handback/p-b7-look-B_2026-11-15.md
+b-b8-fixcam-mine.patch	0.000 GB	exo_memory/handback/p-b8-runner-B_2026-11-15.md
+b-b7-films-README.txt	0.000 GB	exo_memory/handback/p-b7-look-B_2026-11-15.md
+o-c1-anchors.js	0.000 GB	exo_memory/handback/p-d677-build1-C1-O_2026-11-26.md
+b-batch2-land.cmd	0.000 GB	exo_memory/handback/p-land-batch2-B_2026-11-15.md
+b-batch-land.cmd	0.000 GB	exo_memory/handback/p-land-batch-B_2026-11-15.md
+b-f1-land.cmd	0.000 GB	exo_memory/handback/p-land-f1-B_2026-11-15.md
+b-clone-build.ps1	0.000 GB	exo_memory/handback/p-land-filteron-B_2026-11-14.md
+b-b1b-land.cmd	0.000 GB	exo_memory/handback/p-land-b1b-B_2026-11-15.md
+tenths.js	0.000 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+b-b7-four.cmd	0.000 GB	exo_memory/handback/p-b7-look-B_2026-11-15.md
+o-c1-sharp-er.js	0.000 GB	exo_memory/handback/p-d677-build1-C1-repair-O_2026-11-26.md
+mt2.out	0.000 GB	exo_memory/handback/p-land-ip-O_2026-11-15.md
+b-b7-three.cmd	0.000 GB	exo_memory/handback/p-b7-look-B_2026-11-15.md
+b-timer-errlvl-land.cmd	0.000 GB	exo_memory/handback/p-land-timer-errlvl-B_2026-11-14.md
+o-pitgap-straight-7e42.jsonl	0.000 GB	exo_memory/handback/p-pitgap-reread-O_2026-11-26.md
+b-scan-any.js	0.000 GB	exo_memory/handback/p-b7-look-B_2026-11-15.md
+b-yardstick-land-scan.js	0.000 GB	exo_memory/handback/p-land-toepop-B_2026-11-13.md
+b-yardstick-land-msg.txt	0.000 GB	exo_memory/handback/p-land-yardstick-B_2026-11-13.md
+b-toepop-land.cmd	0.000 GB	exo_memory/handback/p-land-toepop-B_2026-11-13.md
+b-b7-lookcheck.cmd	0.000 GB	exo_memory/handback/p-b7-look-B_2026-11-15.md
+p-land-md5.js	0.000 GB	exo_memory/handback/p-d677-batch-P_2026-11-16.md
+b-toepop-land-msg.txt	0.000 GB	exo_memory/handback/p-land-toepop-B_2026-11-13.md
+o-t3-amend-go.sh	0.000 GB	exo_memory/handback/p-unmakeable-T3-hand-O_2026-11-26.md
+o-c1-er30.js	0.000 GB	exo_memory/handback/p-d677-build1-C1-repair-O_2026-11-26.md
+p-his-build-out.txt	0.000 GB	exo_memory/handback/p-d677-batch-P_2026-11-16.md
+b-his-build-out-e6f5af4.txt	0.000 GB	exo_memory/handback/p-land-f1-B_2026-11-15.md
+b-his-build-out.txt	0.000 GB	exo_memory/handback/p-land-b1b-B_2026-11-15.md
+o-c1-runs.log	0.000 GB	exo_memory/handback/p-d677-land-lh2-P_2026-11-27.md
+p-tmptest2	0.000 GB	exo_memory/handback/p-d677-cnow-P_2026-11-15.md
+c-d289	0.000 GB	exo_memory/handback/p-ledgerrace-C_2026-10-11.md
+d454-e	0.000 GB	exo_memory/handback/p-d450-part3-C_2026-10-24.md
+
+## Copied entries outside consonance-scratch (first citing file, or none)
+
+G:\consonance-worktrees\a-d311a2-key	0.000 GB	exo_memory/handback/p-mistakebench-A_2026-10-12.md
+G:\consonance-worktrees\a-d311a3-key	0.000 GB	exo_memory/handback/p-mistakebench-A_2026-10-12.md
+G:\consonance-worktrees\a-d311a5-key	0.000 GB	exo_memory/handback/p-mistakebench-A_2026-10-12.md
+G:\consonance-worktrees\js-suite.orig	0.000 GB	NONE
+G:\consonance-worktrees\patch1.js	0.000 GB	exo_memory/handback/p-d473-E_2026-10-26_evidence/patch1.js
+G:\Consonance-tools\b9	1.334 GB	exo_memory/handback/p-consumer-frontdoor-E_2026-10-08.md
+G:\Consonance-tools\bakeoff_takes	0.018 GB	NONE
+G:\Consonance-tools\ComfyUI	21.083 GB	NONE
+G:\Consonance-tools\ComfyUI_windows_portable_nvidia_v0.38.0.7z	1.994 GB	NONE
+G:\Consonance-tools\earshot	2.665 GB	exo_memory/handback/p-d374-batch9-E_2026-10-17.md
+G:\Consonance-tools\higgs-tts3	21.870 GB	NONE
+G:\Consonance-tools\indextts25	28.961 GB	NONE
+G:\Consonance-tools\ponytail-room	0.000 GB	exo_memory/handback/p-d346-review1-E_2026-10-16.md
+G:\Consonance-tools\ponytail-src	0.023 GB	exo_memory/handback/p-d387-ponytail-fork-E_2026-10-18.md
+G:\Consonance-tools\qwen3-tts	16.555 GB	exo_memory/third_place/2026-09-26.md
+G:\Consonance-tools\scratch-A-d596	0.602 GB	exo_memory/handback/p-d596-pit-taper-A_2026-10-31.md
+G:\Consonance-tools\scratch-A-d605	0.008 GB	NONE
+G:\Consonance-tools\scratch-A-d609	2.154 GB	exo_memory/handback/p-d609-final-scene-A_2026-11-02.md
+G:\Consonance-tools\scratch-A-d614	3.772 GB	exo_memory/handback/p-d614-check-memory-A_2026-11-02.md
+G:\Consonance-tools\scratch-C-d615	3.885 GB	exo_memory/handback/p-d615-release-0438-C_2026-11-02.md
+G:\Consonance-tools\scratch-C-d623	0.000 GB	NONE
+G:\Consonance-tools\scratch-lib-ribbon	0.033 GB	exo_memory/handback/p-d624-ribbon-bank-E_2026-11-02.md
+G:\Consonance-tools\scratch-O-d593	1.029 GB	exo_memory/handback/p-d593-apron-shape-O_2026-10-31.md
+G:\Consonance-tools\scratch-O-d601	0.790 GB	exo_memory/handback/p-d601-first-apron-O_2026-11-01.md
+G:\Consonance-tools\scratch-O-d604	1.897 GB	exo_memory/handback/p-d604-slab-O_2026-11-01.md
+G:\Consonance-tools\scratch-O-d606	3.633 GB	exo_memory/handback/p-d604-slab-O_2026-11-01.md
+G:\Consonance-tools\scratch-O-d612	0.004 GB	exo_memory/handback/p-d612-mirror-checkbox-O_2026-11-02.md
+G:\Consonance-tools\scratch-O-d613	0.215 GB	exo_memory/handback/p-d613-test10-preview-O_2026-11-02.md
+G:\Consonance-tools\scratch-O-d622	0.505 GB	exo_memory/handback/p-d622-crossing-renders-O_2026-11-02.md
+G:\Consonance-tools\scratch-O-d627	0.019 GB	exo_memory/handback/p-d627-p3-everyturn-O_2026-11-03.md
+G:\Consonance-tools\scratch-O-d675	0.019 GB	exo_memory/handback/p-d675-run-frame-O_2026-11-13.md
+G:\Consonance-tools\scratch-P-d625	3.582 GB	exo_memory/handback/p-d625-land-0439-P_2026-11-03.md
+G:\Consonance-tools\serum-b8	0.148 GB	exo_memory/handback/p-d349-C_2026-10-16.md
+G:\Consonance-tools\stage-d635	0.016 GB	exo_memory/handback/p-d635-room-landing-C_2026-11-03.md
+G:\Consonance-tools\vantage-repos	0.219 GB	exo_memory/handback/p-d635-room-landing-C_2026-11-03.md
+G:\Consonance-tools\_licences	0.000 GB	NONE
+G:\consonance-tmp	0.000 GB	exo_memory/handback/p-d677-cnow-P_2026-11-15.md
+G:\consonance-fetch	0.000 GB	exo_memory/loop/packet_room_scratch_off_g_and_standing_reds_2026-11-29.md
+G:\b-eval	5.857 GB	exo_memory/handback/p-n1-legs-B_2026-11-15.md
+G:\oss-eval	1.030 GB	exo_memory/handback/p-d677-chain-A_2026-11-15.md
+G:\t180-backups	0.225 GB	exo_memory/handback/p-d680-z-move-phase1-P_2026-11-29.md
