@@ -177,3 +177,8 @@ elysium"; 13:42 "is there a way u can put the sci fi texture on the plain elysiu
 - **Not done:** no copy was moved out or deleted. A move-out of seven extras was proposed; his yes is needed.
 - **Open:** plain ELYSIUM was written again on 2026-10-31T22:56Z, after the other cars' laps (05:21Z to 06:58Z that day).
   Whether its road then was this road is not checked.
+
+## 2026-11-29 01:10 (D), the apron in the preview and tunable
+
+- His words: "we need to do the new release soon since I know its good, but before we do, one thing that sticks in my head, is the miss match between the in game export having the apron, and then it doesnt show in the preview in track builder, as well, I almost want to be able to let the user tweak the apron, so it comes normal how it is, but then can be tweaked in different ways from there, from how much room is on the edge for it to catch a tire like how it does now, to even how thick the bottom underside is, you know? It would add a new feature to the track builder preview"
+- Plan: `loop/packet_t180_apron_in_preview_and_tunable_2026-11-29.md`.
