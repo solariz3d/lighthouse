@@ -110,7 +110,13 @@ TAP's 6 failures:
 
 ## 5. The push
 
-Filled in below after the push, from the read-back.
+- fetch, then checked: `git merge-base --is-ancestor origin/main HEAD` → a fast-forward over 26def03c.
+- The scan of the 333 added lines and 84 message lines: emails other than noreply 0, account paths 0, key shapes 0, track names 0.
+- checked: `git push origin HEAD:main` from my worktree → `26def03c..993c770c HEAD -> main`.
+- checked: `git ls-remote origin refs/heads/main` → `993c770cea59d7f853529ac2cd95e8eb09442971`, equal to my HEAD.
+- **The push gate's decision:** checked: `push-gate.jsonl`'s last row → `2026-11-29T13:35:50.136Z`, `"decision":"allow"`, the scan of
+  `C:\consonance-scratch\p-d681-land`.
+- This §5 is a follow-up commit on top of 993c770c.
 
 BASE: C:\consonance-scratch\p-d681-land d8a9c71cf7982088fb5784913ba6b3fe1f625fe1
 SOURCES: S/run.log; S/js-suite.out; S/tap.out; S/land_red.txt; S/land_green.txt; S/land_mutants.txt; S/land_delta.txt; S/check_real.txt; git diff edd1a8f3 c88365f0; git log --diff-filter=A; exo_memory/third_place/what_arrives_2026-11-28/sources/history/A_july27_to_aug22.md:76-84; portable-paths.js
