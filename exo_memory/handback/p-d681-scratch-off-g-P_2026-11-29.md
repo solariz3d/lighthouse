@@ -166,11 +166,46 @@ our long-running     2 (older than 120 min, infrastructure left out)
 - Three of my own scratch scripts were broken by shell escaping (a regex, a CR). Each was caught by its guard or a syntax error before it touched a real path.
 - My 12:21Z per-folder table first read 0 copied, because it dropped copy rows (logged `live:false`). It was fixed before any figure left my scratch.
 
+- Added 13:40Z: §5's FLOOR fixtures (`C:\`, `C:\scr`) turned main red on portable-paths from 29eb38fe (12:45Z) until I baselined them at
+  26def03c (13:22Z). I had run heavy-run.test.js, not the guard. Details are in `p-d681-standing-reds-landing-P_2026-11-29.md` §3-§4.
+
 ## 8. What is owed by others
 
 - **A ruling: the five tool installs** (§4.4): which copy goes.
 - **Optional rulings:** the 39 prefix-scratch Z: copies (0.59 GB) and the 472 unnamed Z: copies (3.65 GB); either can be deleted on a word. Both lists are in `lists.txt`.
 - **mts, a-d680, o-d680, the two js-suite-tmp folders:** still on G:. Once their owners ring they need the same treatment: the scripts are `S/gact.js` (plan, caches, worktrees, nested, copy, remove), with `S/seq.js` to chain the steps.
+
+## 9. Added 13:40Z: the Third Place's film folder moved to C: (the chair's orders of 13:16Z)
+
+- **The landed path is `C:\Consonance\films\more_than_something`.** It is on C:, not Z:, because it is live work: his 01:23 rule is to make on C:
+  and archive on Z:.
+  - It was copied WHOLE, as the Third Place asked, with nothing pruned: about 44,000 draft frames plus each part's earlier versions.
+  - `G:\consonance-scratch\mts` is gone.
+  - checked: `ls -A G:\consonance-scratch` → only `a-d680`, `o-d680` and the two `js-suite-tmp-*`.
+- **Before:** the Third Place rang that its renders ended at 07:09 local and that it runs nothing until the move is done.
+  - checked: Win32_Process command lines naming `consonance-scratch\mts` → 0, at 13:2xZ.
+  - The script checks again before the copy and again right before the removal.
+- **The source:** checked: `zmove.js inventory` → 88,057 files, 48,305,705,674 B, 626 dirs, 0 links. The librarian's du figure of 46 GB is the
+  same size in GiB.
+- **The copy:** `S/mtsmove.js copy` under heavy-run at BelowNormal, with robocopy at Idle priority (`/E /XJ /COPY:DAT /DCOPY:DAT`).
+  - robocopy exit 1; its log `S/robo/mts-to-C.log` → Dirs 627/627 copied, Files 88,057/88,057, 0 skipped, 0 mismatch, 0 FAILED, 0 extras;
+    2 min 10 s, at 372 MB/s.
+- **The verify:** `zmove.js verify` → `ok: true`.
+  - Every file's relative path and size is equal on both sides, every dir is present, and C: holds nothing extra (dst_counts equal to
+    src_counts: 88,057 / 48,305,705,674 B / 626 / 0).
+  - The sha256 sample: 45 of 45 equal (40 seeded-random files and the 5 largest, the largest 325,532,232 B). The record is
+    `S/verify/mts-to-C.json`, at 13:38:54Z.
+- **The removal:** `S/mtsmove.js remove`, dry and then live, under heavy-run. Each run re-checked first:
+  - the verify is ok for this path;
+  - the source inventory equals the verify's;
+  - the sample re-hashes equal on C: (45/45, both runs);
+  - no process names mts;
+  - the source holds no link.
+  - Then `rmdir /s /q`. checked: `gact.log` 13:39:37Z → `removed G:\consonance-scratch\mts in 7 s; the folder is
+    C:\Consonance\films\more_than_something`.
+- **The drives now:** C: 304.9 GB free, still far above the 50 GB floor; G: 1,214.9 GB free.
+- **Not touched:** `C:\Consonance\blender` and `C:\Consonance\film-env`, which were already on C: (no move, no rebuild). The Third Place fixes its
+  own G: paths in `film\ENRICH.md`.
 
 BASE: C:\consonance-scratch\p-d681 edd1a8f3115e77c654008aa6e92e4946240ac068
 SOURCES: S/gact.log; S/gact.jsonl; S/classify.json; S/rm_dry.txt; S/rm_live.out; S/final.md; S/figs_copied.md; S/prefix.json; S/cited.json; S/cited2.json; S/hr-merge.txt; leftovers.js; heavy-run.js --status; consonance/tools/janitor.js; ls -A G:\
