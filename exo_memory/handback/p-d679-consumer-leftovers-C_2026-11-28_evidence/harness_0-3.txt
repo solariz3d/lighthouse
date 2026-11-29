@@ -1,0 +1,9 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+CONTROL unmutated: exit 0
+  CAUGHT      tauri.conf reverts to kind:code, so prose rules corrupt the bundle identifier
+  CAUGHT      build.rs drops out of the manifest (generated tree cannot compile)
+  CAUGHT      spread/ drops out (a declared glob resource; the build script fails)
+  CAUGHT      room-settings.json drops out (declared resource; build script fails)
+
+  applied 4 · caught 4 · NOT APPLIED 0  (mutants 0-3 of 26)
+chunk 0-3: harness exit 0; generator is the green file after: true

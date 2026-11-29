@@ -1,0 +1,108 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+CONTROL unmutated: exit 0, failing rows 0
+CAUGHT       the clean_ui row dropped (E's L246 note ships)  [its D679 row is red]
+               red: a full dry run over the real tree is clean and refuses nothing
+               red: RE-POINT: restoring the UNREACHABLE: prefix REFUSES the build
+               red: SEED: the registry ships and the private bytes do not
+               red: SEED: a seeded file that is missing on disk still reports missing
+               red: L038/A · and the produced tree carries no $<digit> that is not regex source
+               red: L038/A · a dirty tree is REFUSED, because the sha it would stamp is not earned
+               red: L038 · no [[wiki-link]] in the produced tree points at a card that is not there
+               red: D273: the output is a FRESH-HISTORY git repository: one commit, a neutral author, a clean tree, no remote, and a push goes nowhere
+               red: D273: generating into a directory that already holds a history is REFUSED before anything is written (fresh history means fresh)
+               red: D273/A: the six composer screens ship SCRUBBED, byte for byte A's acceptance hashes, each the length of its source
+               red: D273/A: the declared JS rows (26 of A + 1 Jev) and 12 Rust tests are declared in the OUTPUT, and plain in the SOURCE so the source suite still runs th
+               red: D273 lap 3: METHOD.md, INSTRUMENTS.md, dev/SPINE.md and consonance/AUTONOMY.md ship through the scan, and the README links no excluded jev/README.md
+               red: D273 lap 3 (A's catch): the GENERATED corrections-gate.js guards exactly what the source one guards (the muscle_map rule had emptied its regex)
+               red: D273: consonance/GATES.md ships, and the gate refusals' pointer resolves to it in the generated tree
+               red: D273 lap 4 (A13): the USB mode ships, scanned: the stick scripts, launch.ps1 and their tests, finding the repo the way the app does
+               red: D273 lap 4 (A14): the docs that name catch-ledger.js say this copy does not carry it; tools/README names resonance/atoms.jsonl as the data folder's
+               red: D273 lap 4 (C, the cold read C3/C4): a new user's memory starts blank: the generated memory/ holds only MEMORY.md, with no entries
+               red: D273 lap 5 (C4): the keeper's two record files ship in inheritance/, not record/, and no shipped text points at their old place
+               red: D273 lap 5 (A2): CONSUMER-STATUS.md ships only MEASURED (parity, identity-diff, cold read), for this commit; unmeasured it does not ship
+               red: D273 lap 5 (E): both launch files ship, launch.vbs beside launch.ps1, scanned, and launch.vbs finds launch.ps1 beside itself (no machine path)
+               red: D273 lap 5b: dev/dream/ ships as system (librarian ruling): its four files, scanned with no leak, and the runner sets the variable dream-gate checks
+               red: D273 lap 6 (A3): the PreCompact hook finds its script: exo_memory/loop/checkpoint.py ships (the scan passes it), so the registered hook is not silentl
+               red: D273 lap 6 (A4): what the docs say about jev-flags.js is true in a generated copy: not "in the repo", and the README counts the hooks by a command, no
+               red: D273 lap 6 (A5): the unshipped names the cold read listed are linked to the public record or say where they live
+               red: D273 lap 6 (LICENSE): the MIT LICENSE ships at the consumer root byte for byte, the copyright holder intact (the keeper's choice)
+               red: D273 lap 7: the NSIS installer images ship byte for byte, SCANNED (kind image), and the build is not refused
+               red: D273 lap 7 GUARD: every path the GENERATED tauri.conf.json references (frontendDist, resources, icons, nsis images, any other path-valued field) exist
+               red: D273 lap 7 (CRLF): under a global core.autocrlf=true the generated repo's HEAD carries every screen fixture byte for byte
+               red: D273 lap 7 (CRLF): the consumer ships its own .gitattributes: eol pinned, the binary list, *.bin and screens/** binary, and none of our two-machine me
+               red: D679: the track builder's research that is not named t180_ (clean_ui_design_sources, E's L246) is withheld
+               red: D454 PRIVATE: a run that requires the guard refuses with PRIV_PATTERN unset, dry or real, before it writes anything
+               red: D454 PRIVATE: the command line requires the guard: gen-consumer.js --dry with PRIV_PATTERN unset exits non-zero, naming PRIV_PATTERN
+               red: D454 (E §7): the consumer ships its own .gitignore keeping the build output out of git, and it ignores no shipped file
+CAUGHT       one game row dropped (the navmesh note ships)  [its D679 row is red]
+               red: a full dry run over the real tree is clean and refuses nothing
+               red: RE-POINT: restoring the UNREACHABLE: prefix REFUSES the build
+               red: SEED: the registry ships and the private bytes do not
+               red: SEED: a seeded file that is missing on disk still reports missing
+               red: L038/A · and the produced tree carries no $<digit> that is not regex source
+               red: L038/A · a dirty tree is REFUSED, because the sha it would stamp is not earned
+               red: L038 · no [[wiki-link]] in the produced tree points at a card that is not there
+               red: D273: the output is a FRESH-HISTORY git repository: one commit, a neutral author, a clean tree, no remote, and a push goes nowhere
+               red: D273: generating into a directory that already holds a history is REFUSED before anything is written (fresh history means fresh)
+               red: D273/A: the six composer screens ship SCRUBBED, byte for byte A's acceptance hashes, each the length of its source
+               red: D273/A: the declared JS rows (26 of A + 1 Jev) and 12 Rust tests are declared in the OUTPUT, and plain in the SOURCE so the source suite still runs th
+               red: D273 lap 3: METHOD.md, INSTRUMENTS.md, dev/SPINE.md and consonance/AUTONOMY.md ship through the scan, and the README links no excluded jev/README.md
+               red: D273 lap 3 (A's catch): the GENERATED corrections-gate.js guards exactly what the source one guards (the muscle_map rule had emptied its regex)
+               red: D273: consonance/GATES.md ships, and the gate refusals' pointer resolves to it in the generated tree
+               red: D273 lap 4 (A13): the USB mode ships, scanned: the stick scripts, launch.ps1 and their tests, finding the repo the way the app does
+               red: D273 lap 4 (A14): the docs that name catch-ledger.js say this copy does not carry it; tools/README names resonance/atoms.jsonl as the data folder's
+               red: D273 lap 4 (C, the cold read C3/C4): a new user's memory starts blank: the generated memory/ holds only MEMORY.md, with no entries
+               red: D273 lap 5 (C4): the keeper's two record files ship in inheritance/, not record/, and no shipped text points at their old place
+               red: D273 lap 5 (A2): CONSUMER-STATUS.md ships only MEASURED (parity, identity-diff, cold read), for this commit; unmeasured it does not ship
+               red: D273 lap 5 (E): both launch files ship, launch.vbs beside launch.ps1, scanned, and launch.vbs finds launch.ps1 beside itself (no machine path)
+               red: D273 lap 5b: dev/dream/ ships as system (librarian ruling): its four files, scanned with no leak, and the runner sets the variable dream-gate checks
+               red: D273 lap 6 (A3): the PreCompact hook finds its script: exo_memory/loop/checkpoint.py ships (the scan passes it), so the registered hook is not silentl
+               red: D273 lap 6 (A4): what the docs say about jev-flags.js is true in a generated copy: not "in the repo", and the README counts the hooks by a command, no
+               red: D273 lap 6 (A5): the unshipped names the cold read listed are linked to the public record or say where they live
+               red: D273 lap 6 (LICENSE): the MIT LICENSE ships at the consumer root byte for byte, the copyright holder intact (the keeper's choice)
+               red: D273 lap 7: the NSIS installer images ship byte for byte, SCANNED (kind image), and the build is not refused
+               red: D273 lap 7 GUARD: every path the GENERATED tauri.conf.json references (frontendDist, resources, icons, nsis images, any other path-valued field) exist
+               red: D273 lap 7 (CRLF): under a global core.autocrlf=true the generated repo's HEAD carries every screen fixture byte for byte
+               red: D273 lap 7 (CRLF): the consumer ships its own .gitattributes: eol pinned, the binary list, *.bin and screens/** binary, and none of our two-machine me
+               red: D679: the game's research of 11-13 and 11-15 is withheld (the game is a product build)
+               red: D454 PRIVATE: a run that requires the guard refuses with PRIV_PATTERN unset, dry or real, before it writes anything
+               red: D454 PRIVATE: the command line requires the guard: gen-consumer.js --dry with PRIV_PATTERN unset exits non-zero, naming PRIV_PATTERN
+               red: D454 (E §7): the consumer ships its own .gitignore keeping the build output out of git, and it ignores no shipped file
+CAUGHT       one game row marked UNREACHABLE (declared, not live)  [its D679 row is red]
+               red: a full dry run over the real tree is clean and refuses nothing
+               red: RE-POINT: restoring the UNREACHABLE: prefix REFUSES the build
+               red: SEED: the registry ships and the private bytes do not
+               red: SEED: a seeded file that is missing on disk still reports missing
+               red: L038/A · and the produced tree carries no $<digit> that is not regex source
+               red: L038/A · a dirty tree is REFUSED, because the sha it would stamp is not earned
+               red: L038 · no [[wiki-link]] in the produced tree points at a card that is not there
+               red: D273: the output is a FRESH-HISTORY git repository: one commit, a neutral author, a clean tree, no remote, and a push goes nowhere
+               red: D273: generating into a directory that already holds a history is REFUSED before anything is written (fresh history means fresh)
+               red: D273/A: the six composer screens ship SCRUBBED, byte for byte A's acceptance hashes, each the length of its source
+               red: D273/A: the declared JS rows (26 of A + 1 Jev) and 12 Rust tests are declared in the OUTPUT, and plain in the SOURCE so the source suite still runs th
+               red: D273 lap 3: METHOD.md, INSTRUMENTS.md, dev/SPINE.md and consonance/AUTONOMY.md ship through the scan, and the README links no excluded jev/README.md
+               red: D273 lap 3 (A's catch): the GENERATED corrections-gate.js guards exactly what the source one guards (the muscle_map rule had emptied its regex)
+               red: D273: consonance/GATES.md ships, and the gate refusals' pointer resolves to it in the generated tree
+               red: D273 lap 4 (A13): the USB mode ships, scanned: the stick scripts, launch.ps1 and their tests, finding the repo the way the app does
+               red: D273 lap 4 (A14): the docs that name catch-ledger.js say this copy does not carry it; tools/README names resonance/atoms.jsonl as the data folder's
+               red: D273 lap 4 (C, the cold read C3/C4): a new user's memory starts blank: the generated memory/ holds only MEMORY.md, with no entries
+               red: D273 lap 5 (C4): the keeper's two record files ship in inheritance/, not record/, and no shipped text points at their old place
+               red: D273 lap 5 (A2): CONSUMER-STATUS.md ships only MEASURED (parity, identity-diff, cold read), for this commit; unmeasured it does not ship
+               red: D273 lap 5 (E): both launch files ship, launch.vbs beside launch.ps1, scanned, and launch.vbs finds launch.ps1 beside itself (no machine path)
+               red: D273 lap 5b: dev/dream/ ships as system (librarian ruling): its four files, scanned with no leak, and the runner sets the variable dream-gate checks
+               red: D273 lap 6 (A3): the PreCompact hook finds its script: exo_memory/loop/checkpoint.py ships (the scan passes it), so the registered hook is not silentl
+               red: D273 lap 6 (A4): what the docs say about jev-flags.js is true in a generated copy: not "in the repo", and the README counts the hooks by a command, no
+               red: D273 lap 6 (A5): the unshipped names the cold read listed are linked to the public record or say where they live
+               red: D273 lap 6 (LICENSE): the MIT LICENSE ships at the consumer root byte for byte, the copyright holder intact (the keeper's choice)
+               red: D273 lap 7: the NSIS installer images ship byte for byte, SCANNED (kind image), and the build is not refused
+               red: D273 lap 7 GUARD: every path the GENERATED tauri.conf.json references (frontendDist, resources, icons, nsis images, any other path-valued field) exist
+               red: D273 lap 7 (CRLF): under a global core.autocrlf=true the generated repo's HEAD carries every screen fixture byte for byte
+               red: D273 lap 7 (CRLF): the consumer ships its own .gitattributes: eol pinned, the binary list, *.bin and screens/** binary, and none of our two-machine me
+               red: D679: the game's research of 11-13 and 11-15 is withheld (the game is a product build)
+               red: D454 PRIVATE: a run that requires the guard refuses with PRIV_PATTERN unset, dry or real, before it writes anything
+               red: D454 PRIVATE: the command line requires the guard: gen-consumer.js --dry with PRIV_PATTERN unset exits non-zero, naming PRIV_PATTERN
+               red: D454 (E §7): the consumer ships its own .gitignore keeping the build output out of git, and it ignores no shipped file
+CAUGHT       mutant 0: tauri.conf.json's rule becomes kind:code  [its D679 row is red]
+               red: D679: tauri.conf.json goes through the transform its OWN manifest rule names, and that one leaves a path-valued field alone
+applied 4 / caught 4 / NOT APPLIED 0; caught by the row written for it: 4 of 4
+generator is the green file after: true

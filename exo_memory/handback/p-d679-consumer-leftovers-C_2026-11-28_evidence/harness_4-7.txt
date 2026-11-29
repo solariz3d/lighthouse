@@ -1,0 +1,10 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+  CAUGHT      icons become kind:prose, so a .png is read as utf8 and silently corrupted
+  NOT APPLIED  a bare directory counts as dangling again (would rewrite working constants)
+               (anchor did not match — this mutation proves NOTHING)
+  CAUGHT      the named identifier replacement is removed (leak returns to a parsed field)
+  CAUGHT      the generator ships itself, exclusion list and all
+
+  applied 3 · caught 3 · NOT APPLIED 1  (mutants 4-7 of 26)
+  a NOT APPLIED mutant is not a pass: the harness never reached the code.
+chunk 4-7: harness exit 1; generator is the green file after: true

@@ -845,6 +845,26 @@ const EXCLUDE = {
     'research for the track builder (what separates a pass that goes under the road from one that holds), a product of the first keeper\'s, not for the room; the product laps stay out of the consumer',
   'exo_memory/research/t180_why_a_car_goes_through_a_road_2026-11-27.md':
     'research for the track builder (why a fast car goes through a road, and what a road can do), a product of the first keeper\'s, not for the room; the product laps stay out of the consumer',
+  /* D679 (pane C; the chair's packet of 2026-11-28, from P's N6 landing §3): product research whose name does not start t180_, so only a row by
+   * name withholds it (gen-consumer.test.js, the two D679 research rows). It shipped until now; the public history keeps it, and is not rewritten. */
+  'exo_memory/research/clean_ui_design_sources_2026-11-26.md':
+    'research for the track builder (what a clean whole-UI refactor of it could rest on, E\'s L246), a product of the first keeper\'s, not for the room; the product laps stay out of the consumer',
+  'exo_memory/research/heavy_footsteps_low_bass_read_2026-11-13.md':
+    'research for the game, a product build (how a heavy footstep and low bass are heard, for its stomp), not for the room; withheld by the D454 rule that a product\'s research stays out (the chair\'s routing, D679)',
+  'exo_memory/research/stomp_recordings_and_sonniss_licence_read_2026-11-13.md':
+    'research for the game, a product build (recorded footfalls and a sound library\'s licence, for its stomp), not for the room; withheld by the D454 rule that a product\'s research stays out (the chair\'s routing, D679)',
+  'exo_memory/research/open_locomotion_data_and_numbers_2026-11-15.md':
+    'research for the game, a product build (open data on human movement, for its runner), not for the room; withheld by the D454 rule that a product\'s research stays out (the chair\'s routing, D679)',
+  'exo_memory/research/open_source_procedural_animation_code_census_2026-11-15.md':
+    'research for the game, a product build (open-source procedural animation code, for its characters), not for the room; withheld by the D454 rule that a product\'s research stays out (the chair\'s routing, D679)',
+  'exo_memory/research/path_following_with_inertia_on_a_navmesh_2026-11-15.md':
+    'research for the game, a product build (following a path with inertia on a navigation mesh), not for the room; withheld by the D454 rule that a product\'s research stays out (the chair\'s routing, D679)',
+  'exo_memory/research/procedural_animation_techniques_open_materials_2026-11-15.md':
+    'research for the game, a product build (procedural animation techniques, for its characters), not for the room; withheld by the D454 rule that a product\'s research stays out (the chair\'s routing, D679)',
+  'exo_memory/research/quiet_standing_and_sprint_arm_2026-11-15.md':
+    'research for the game, a product build (quiet standing and the sprint arm, for its idle and runner), not for the room; withheld by the D454 rule that a product\'s research stays out (the chair\'s routing, D679)',
+  'exo_memory/research/running_foot_contact_and_foot_planting_2026-11-15.md':
+    'research for the game, a product build (a runner\'s foot contact and foot planting), not for the room; withheld by the D454 rule that a product\'s research stays out (the chair\'s routing, D679)',
   'consonance/tools/janitor-task.ps1':
     'UNREACHABLE: no rule reaches .ps1 under tools/, and it stays out by decision: it registers an unattended daily deleter, a fresh install schedules nothing by itself (the D273 dream-installer rule), and janitor.js ships for a hand run',
 };

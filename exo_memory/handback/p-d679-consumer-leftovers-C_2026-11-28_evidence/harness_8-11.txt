@@ -1,0 +1,8 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+  CAUGHT      the identifier shape check stops running
+  CAUGHT      a LEAK pattern is broadened until it collides with a synthetic fixture
+  CAUGHT      fixtures lose their exemption — DANGLING/MACHINE rewrite test data again
+  CAUGHT      fixtures get the full deidentify, restructuring paths a test keys on
+
+  applied 4 · caught 4 · NOT APPLIED 0  (mutants 8-11 of 26)
+chunk 8-11: harness exit 0; generator is the green file after: true

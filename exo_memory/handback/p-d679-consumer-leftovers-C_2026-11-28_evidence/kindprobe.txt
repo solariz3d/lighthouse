@@ -1,0 +1,13 @@
+the real tauri.conf.json: config and code give the same bytes: true (config identity 1; code dangling 0, identity 1, machine 0)
+DIFF "frontendDist": "../ui/muscle_map.md"
+    config -> { "frontendDist": "../ui/muscle_map.md" }
+    code   -> { "frontendDist": "../ui/a master in this line of record" }
+DIFF "publisher": "solariz3d"
+    config -> { "publisher": "solariz3d" }
+    code   -> { "publisher": "the keeper" }
+DIFF "copyright": "solariz3d 2026"
+    config -> { "copyright": "solariz3d 2026" }
+    code   -> { "copyright": "the keeper 2026" }
+same "identifier": "com.solariz3d.consonance"
+    config -> { "identifier": "com.consonance.app" }
+    code   -> { "identifier": "com.consonance.app" }

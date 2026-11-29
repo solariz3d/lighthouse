@@ -1,0 +1,168 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+✔ the manifest is an ALLOW-list — every entry names a file or a matched directory (0.9751ms)
+✔ every EXCLUDE carries a reason (0.116ms)
+✔ every ALLOW carries the classes it exempts, and exempts nothing globally (0.0932ms)
+✔ every resource tauri.conf DECLARES is produced by the manifest (22.6296ms)
+✔ build.rs and Cargo.lock ship — without them the tree cannot compile at all (19.3927ms)
+✔ the bundle identifier survives transformation as valid reverse-DNS (0.9475ms)
+✔ the generic prose rules never touch structured config (0.1051ms)
+✔ D679: tauri.conf.json goes through the transform its OWN manifest rule names, and that one leaves a path-valued field alone (17.9587ms)
+✔ binary files are never read as text (0.7599ms)
+✔ the scan catches a planted leak in the OUTPUT (0.8154ms)
+✔ a synthetic test fixture is NOT treated as a leak (0.1432ms)
+✔ the synthetic exemption is INERT today, and must fire the moment it is needed (0.2172ms)
+✔ a bare directory reference is not dangling; a dated file is (0.1106ms)
+✔ a dangling citation is RE-POINTED, and one with no destination is still rewritten to prose (0.385ms)
+✔ a full dry run over the real tree is clean and refuses nothing (11733.4471ms)
+✔ the generator does not ship itself (23.6582ms)
+✔ scan() itself refuses a corrupted bundle identifier (0.234ms)
+✔ scan() does not flag a capability identifier, which is legitimately not reverse-DNS (0.1177ms)
+✔ a test file is classified as a fixture (0.0995ms)
+✔ a fixture keeps its dangling reference — the assertion keys on it (0.1571ms)
+✔ a fixture keeps its path SHAPE — token identity only (0.0998ms)
+✔ the Rust test assertion the generator once broke is left alone (0.1383ms)
+✔ coordinates are SUBSTITUTED, not exempted — shape preserved, value gone (0.0881ms)
+✔ a fixture is exempt from REFERENCE classes and never from CONTENT classes (0.13ms)
+✔ unportable fixtures are REPORTED, and the report is not empty (2629.6803ms)
+✔ RE-POINT: the widening reaches the three tools gaps (0.1863ms)
+✔ RE-POINT: the fourth gap is CLOSED -- hooks/README.md ships (24.061ms)
+✔ RE-POINT: and it ships WITHOUT the machine state that kept it back (0.7569ms)
+✔ RE-POINT: entry 1 is ARMED — the baseline is reachable and withheld (25.4178ms)
+✔ RE-POINT: restoring the UNREACHABLE: prefix REFUSES the build (5070.5992ms)
+✔ RE-POINT: entry 6 names its SUBJECT, not the crash (0.2394ms)
+✔ SEED: the registry ships and the private bytes do not (4491.7821ms)
+✔ SEED: its shape is the one carrier-drift.js actually reads (0.167ms)
+✔ SEED: a seeded file that is missing on disk still reports missing (5071.8643ms)
+✔ DEBT: the exclusion set is charged for the references it orphans (2630.4721ms)
+✔ DEBT: the pattern is derived from EXCLUDE, so a seventh entry is charged automatically (5054.0471ms)
+✔ RESIDUAL: the private tree's path with the drive TEMPLATED out is caught and rewritten (0.2081ms)
+✔ RESIDUAL: the generated main.rs carries neither half of that sentence's private paths (68.7235ms)
+✔ L038 · HOSTNAME: the class catches a real one, and the OLD literal is gone from the fixture (1.0139ms)
+✔ L038 · HOSTNAME: the rewrite keeps the FIELD and replaces only the VALUE (0.3526ms)
+✔ L038 · a name on the OUTSIDE of a file: the destination path is scanned (0.141ms)
+✔ L038 · and the rename and the LINK to it land on the same string (25.1943ms)
+✔ L038 · dedangle RE-POINTS a dated citation instead of destroying it (0.2114ms)
+✔ L038 · THE ANTI-LOOSENING GUARD: the re-pointed classes still catch the old form (0.3568ms)
+✔ L038 · the CUTOFF is a pure function of the commit, and a hand-edit is detectable (214.2343ms)
+✔ L038 · every exo_memory/ entry is in exactly one column (24.4744ms)
+✔ L038 · SEED gains ONE sentence, and the transform refuses to be inert (0.8716ms)
+✔ L038 · the status document matches E's contract byte for byte (805.5323ms)
+✔ L038 · the sync-directory rewrite spares the tool built to detect it (0.0967ms)
+✔ L038 · a citation to an inheritance entry that is not in the tree REFUSES (2566.7769ms)
+✔ L038/A · every rewrite in this file EXPANDS its capture groups (0.2439ms)
+✔ L080 · the sweep catches a rewrite that emits a literal $1, and passes a price the build copied verbatim (3.8761ms)
+✔ L038/A · and the produced tree carries no $<digit> that is not regex source (3046.5638ms)
+✔ L038/A · a dirty tree is REFUSED, because the sha it would stamp is not earned (10422.9615ms)
+✔ L038/A · an overridden stamp is legible as one, in both documents (201.0098ms)
+✔ L038 · memory/ ships exactly the six, and a new card goes RED rather than shipping (20.6925ms)
+✔ L038 · ONE MASTER — no card name ships from two directories at once (23.8943ms)
+✔ L038 · a list item that loses its only link loses the ITEM (0.3742ms)
+✔ L038 · the index is FILTERED to what shipped, and cannot dangle (0.123ms)
+✔ L038 · no [[wiki-link]] in the produced tree points at a card that is not there (2667.349ms)
+✔ L038 · no transform changes whether a shipped file ends in a newline (2678.0246ms)
+✔ D273: the Jev tool family does not ship (retired, D164): every consonance/tools/jev-* file is EXCLUDED with a reason; the jev-flags hook still ships (44.7754ms)
+✔ D273: consonance/state-manifest.json and the root README.md ship, and the README keeps the About block the app checks (2573.7358ms)
+✔ D273: the output is a FRESH-HISTORY git repository: one commit, a neutral author, a clean tree, no remote, and a push goes nowhere (5210.2254ms)
+✔ D273: generating into a directory that already holds a history is REFUSED before anything is written (fresh history means fresh) (2577.0777ms)
+✔ D273: the FORK hook point sees every text file once with (body, to, kind), never a binary, and the scan reads what it returns (5202.4673ms)
+✔ D273/A: the six composer screens ship SCRUBBED, byte for byte A's acceptance hashes, each the length of its source (2590.5201ms)
+✔ D273/A: a screen is a WHOLE fixture, scrubbed same-length, and what the scrub cannot remove is a leak the scan reports (0.2617ms)
+✔ D273/A: githooks/pre-commit ships, LF, as the shell script commit-gate names (2589.0552ms)
+✔ D273/A: contamination and tj1-k-render do not ship, with their tests, each saying why (90.1461ms)
+✔ D273/A: the declared JS rows (26 of A + 1 Jev) and 12 Rust tests are declared in the OUTPUT, and plain in the SOURCE so the source suite still runs them (2356.0136ms)
+✔ D273/A: a declaration whose anchor is gone is REFUSED, not silently skipped (0.2403ms)
+✔ D273: a markdown LINK whose target is a record path becomes its text and the prose, never a link to prose (the root README carried 13) (0.2258ms)
+✔ D273 lap 3: METHOD.md, INSTRUMENTS.md, dev/SPINE.md and consonance/AUTONOMY.md ship through the scan, and the README links no excluded jev/README.md (2118.7546ms)
+✔ D273 lap 3 (A's catch): the GENERATED corrections-gate.js guards exactly what the source one guards (the muscle_map rule had emptied its regex) (2021.564ms)
+✔ D273 lap 3 (C): consumer-relabel.js and its two tests do not ship, each with C's reason (47.4322ms)
+✔ D273 lap 3: brief/frag-fork.md ships byte for byte (main.rs include_str!s it in a test, and the generated tree did not compile its tests without it) (2000.1079ms)
+✔ D273 lap 3: dev/shell/install-fresh-home.test.js ships beside the install.ps1 it tests (E, lap 2) (32.5381ms)
+✔ D273 lap 3: decoordinate swaps America/Regina for a zone that keeps the CLOCK (UTC-6, no daylight time), so time-keyed fixtures keep their meaning (9.9367ms)
+✔ D273 lap 3: the OS-user rule does not eat a "\n" escape followed by name = (it broke gen-consumer.build.test.js's control crate), and still takes every real path (0.2734ms)
+✔ D273: consonance/GATES.md ships, and the gate refusals' pointer resolves to it in the generated tree (1992.7802ms)
+✔ D273: identity-diff.js and its test do not ship (they need gen-consumer.js and the dev tree, as consumer-relabel does) (31.868ms)
+✔ D273: shippedSets() is exported and is what build() uses, so identity-diff can read it instead of copying (C, item 3) (2042.1416ms)
+✔ D273 lap 4 (A1, A2): github.com/solariz3d/<repo> URLs survive intact, no generated URL holds a space, and the clone instructions are the consumer's (2213.4689ms)
+✔ D273 lap 4: the app id com.solariz3d.consonance becomes com.consonance.app everywhere it ships, so stick-waiter registers the id tauri.conf carries (2006.2834ms)
+✔ D273 lap 4 (A4): a link whose TEXT is the record path becomes the prose ONCE, never "(a registration…) (a registration…)" (2180.8038ms)
+✔ D273 lap 4 (A13): the USB mode ships, scanned: the stick scripts, launch.ps1 and their tests, finding the repo the way the app does (2002.7235ms)
+✔ D273 lap 4 (A14): the docs that name catch-ledger.js say this copy does not carry it; tools/README names resonance/atoms.jsonl as the data folder's (2010.4847ms)
+✔ D273 lap 4 (A15): CONSUMER-STATUS's GATE line says the gate runs in the source repository, which carries the generator this tree lacks (0.3159ms)
+✔ D273 lap 4 (C, the cold read C3/C4): a new user's memory starts blank: the generated memory/ holds only MEMORY.md, with no entries (2009.5621ms)
+✔ D273 lap 5 (C4): the keeper's two record files ship in inheritance/, not record/, and no shipped text points at their old place (2156.407ms)
+✔ D273 lap 5 (A2): CONSUMER-STATUS.md ships only MEASURED (parity, identity-diff, cold read), for this commit; unmeasured it does not ship (4241.4202ms)
+✔ D273 lap 5 (A3): a record link and a commit sha that are on the PUBLIC lighthouse main become links there; anything not public stays as it was (2046.1505ms)
+✔ D273 lap 5 (A7): the dead targets resolve or become prose: COMMITTEE's memory/ note, SPINE's dev/PLAN.md, dev/shell/README's dev/dream/, the card's Third Place entry (2019.9963ms)
+✔ D273 lap 5 (B7): hooks/jev-flags.js and its test do not ship (install.ps1 no longer registers it; Jev retired) (32.4097ms)
+✔ D273 lap 5 (A9): CUTOFF.md calls the source record PUBLIC (the keeper, 2026-10-08), never private (0.1683ms)
+✔ D273 lap 5 (E): both launch files ship, launch.vbs beside launch.ps1, scanned, and launch.vbs finds launch.ps1 beside itself (no machine path) (2017.1873ms)
+✔ D273 lap 5b: dev/dream/ ships as system (librarian ruling): its four files, scanned with no leak, and the runner sets the variable dream-gate checks (2028.7547ms)
+✔ D273 lap 6 (A3): the PreCompact hook finds its script: exo_memory/loop/checkpoint.py ships (the scan passes it), so the registered hook is not silently dead (2012.7033ms)
+✔ D273 lap 6 (A4): what the docs say about jev-flags.js is true in a generated copy: not "in the repo", and the README counts the hooks by a command, not a fixed number (2069.3946ms)
+✔ D273 lap 6 (A5): the unshipped names the cold read listed are linked to the public record or say where they live (2030.4618ms)
+✔ D273 lap 6 (LICENSE): the MIT LICENSE ships at the consumer root byte for byte, the copyright holder intact (the keeper's choice) (1983.624ms)
+✔ D273 lap 6 (LICENSE): the exemption is the ONE registered copyright line; any other identity in a verbatim legal file is still a leak (0.2837ms)
+✔ D273 lap 7: the NSIS installer images ship byte for byte, SCANNED (kind image), and the build is not refused (1982.1532ms)
+✔ D273 lap 7 GUARD: every path the GENERATED tauri.conf.json references (frontendDist, resources, icons, nsis images, any other path-valued field) exists in the generated tree (3897.9972ms)
+✔ D273 lap 7 (CRLF): under a global core.autocrlf=true the generated repo's HEAD carries every screen fixture byte for byte (4469.8328ms)
+✔ D273 lap 7 (CRLF) GUARD: verifyCommitted reports a byte-exact file whose HEAD blob differs, as a commit under autocrlf=true makes it (123.951ms)
+✔ D273 lap 7 (CRLF): the consumer ships its own .gitattributes: eol pinned, the binary list, *.bin and screens/** binary, and none of our two-machine merge rules (1965.5485ms)
+✔ D454: the workshop tools added since 0.1.1 are withheld with a reason, janitor-task.ps1 is declared unreachable, and the product files added beside them ship (16.3661ms)
+✔ D454 1C.1: the bare owner/repo form of the project's own repos (solariz3d/consonance, solariz3d/lighthouse) survives; every ROLE or PROVENANCE use of the handle is still neutralised (2.2185ms)
+✔ D454: the t180 product research (exo_memory/research/t180_*) is withheld; the rest of research/ ships (15.9744ms)
+✖ D679: the track builder's research that is not named t180_ (clean_ui_design_sources, E's L246) is withheld (15.7756ms)
+✖ D679: the game's research of 11-13 and 11-15 is withheld (the game is a product build) (14.8531ms)
+✔ D454: the claim check ships with its unit splitter at the path the hook reads in a repository (exo_memory/loop/claimrec/units.js), so the gate a stranger turns on is not inert (15.2873ms)
+✔ D454: the four product-test cases that drive gen-consumer.js itself are DECLARED workshop, one by one, and the rest of their files stays live (1.0085ms)
+✔ D454 PRIVATE: with PRIV_PATTERN set, a line or a destination path matching it is a leak, and no report carries the matched text (0.5459ms)
+✔ D454 PRIVATE: a run that requires the guard refuses with PRIV_PATTERN unset, dry or real, before it writes anything (5805.9438ms)
+✔ D454 PRIVATE: the command line requires the guard: gen-consumer.js --dry with PRIV_PATTERN unset exits non-zero, naming PRIV_PATTERN (9692.7106ms)
+✔ D454 (E §7): the consumer ships its own .gitignore keeping the build output out of git, and it ignores no shipped file (2049.7867ms)
+ℹ tests 119
+ℹ suites 0
+ℹ pass 117
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 158796.8887
+
+✖ failing tests:
+
+test at consonance\tools\gen-consumer.test.js:2034:1
+✖ D679: the track builder's research that is not named t180_ (clean_ui_design_sources, E's L246) is withheld (15.7756ms)
+  AssertionError [ERR_ASSERTION]: exo_memory/research/clean_ui_design_sources_2026-11-26.md must be EXCLUDED, live, with its reason
+      at withheldByName (G:\consonance-scratch\lh-d679-c\consonance\tools\gen-consumer.test.js:2029:12)
+      at TestContext.<anonymous> (G:\consonance-scratch\lh-d679-c\consonance\tools\gen-consumer.test.js:2036:3)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at consonance\tools\gen-consumer.test.js:2039:1
+✖ D679: the game's research of 11-13 and 11-15 is withheld (the game is a product build) (14.8531ms)
+  AssertionError [ERR_ASSERTION]: exo_memory/research/heavy_footsteps_low_bass_read_2026-11-13.md must be EXCLUDED, live, with its reason
+      at withheldByName (G:\consonance-scratch\lh-d679-c\consonance\tools\gen-consumer.test.js:2029:12)
+      at TestContext.<anonymous> (G:\consonance-scratch\lh-d679-c\consonance\tools\gen-consumer.test.js:2043:3)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

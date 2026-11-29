@@ -1,0 +1,8 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+CONTROL unmutated: exit 0, failing rows 0
+CAUGHT       the clean_ui row DELETED (key and reason)  [its D679 row is red]; red rows 1
+               red: D679: the track builder's research that is not named t180_ (clean_ui_design_sources, E's L246) is withheld
+CAUGHT       one game row DELETED (the navmesh note; key and reason)  [its D679 row is red]; red rows 1
+               red: D679: the game's research of 11-13 and 11-15 is withheld (the game is a product build)
+applied 2 / caught 2 / NOT APPLIED 0; caught by the row written for it: 2 of 2
+generator is the green file after: true

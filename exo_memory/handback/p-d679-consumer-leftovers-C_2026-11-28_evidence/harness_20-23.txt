@@ -1,0 +1,8 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+  CAUGHT      SEED: a seed reaching NO manifest rule stops refusing — it protects nothing and reads as if it does
+  CAUGHT      SEED: seed drift is collected but never refuses the build
+  CAUGHT      DEBT: the counter uses a frozen list instead of Object.keys(EXCLUDE) — a 7th entry is free
+  CAUGHT      DEBT: .md drops out of the scanned extensions, so shipped prose owes nothing
+
+  applied 4 · caught 4 · NOT APPLIED 0  (mutants 20-23 of 26)
+chunk 20-23: harness exit 0; generator is the green file after: true

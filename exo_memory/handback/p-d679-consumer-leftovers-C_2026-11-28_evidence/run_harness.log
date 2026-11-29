@@ -1,0 +1,17 @@
+== chunk 0-3 start 22:04:40Z
+== chunk 0-3 exit 0 end 22:16:06Z: chunk 0-3: harness exit 0; generator is the green file after: true 
+== chunk 4-7 start 22:16:06Z
+== chunk 4-7 exit 1 end 22:22:48Z: chunk 4-7: harness exit 1; generator is the green file after: true 
+== chunk 8-11 start 22:22:48Z
+== chunk 8-11 exit 0 end 22:32:21Z: chunk 8-11: harness exit 0; generator is the green file after: true 
+== chunk 12-15 start 22:32:21Z
+== chunk 12-15 exit 0 end 22:40:41Z: chunk 12-15: harness exit 0; generator is the green file after: true 
+== chunk 16-19 start 22:40:41Z
+== chunk 16-19 exit 0 end 22:51:49Z: chunk 16-19: harness exit 0; generator is the green file after: true 
+== chunk 20-23 start 22:51:49Z
+== chunk 20-23 exit 0 end 23:01:17Z: chunk 20-23: harness exit 0; generator is the green file after: true 
+== chunk 24-25 start 23:01:17Z
+== chunk 24-25 exit 3 end 23:31:18Z: 
+== ALL DONE 23:31:19Z
+== chunk 24-25 (re-run) start 00:28:45Z
+== chunk 24-25 (re-run) exit 0 end 00:33:10Z

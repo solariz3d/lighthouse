@@ -1,0 +1,8 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+  CAUGHT      RE-POINT: entry 6 goes back to naming the crash instead of its subject
+  CAUGHT      SEED: the private registry is read instead of the seed — 38 KB of this record ships
+  CAUGHT      SEED: the key becomes `withdrawn`, so the tool is inert by the WRONG route
+  CAUGHT      SEED: ch4_corpus is shipped present-and-empty, flooding a stranger with CH4-ADDED
+
+  applied 4 · caught 4 · NOT APPLIED 0  (mutants 16-19 of 26)
+chunk 16-19: harness exit 0; generator is the green file after: true

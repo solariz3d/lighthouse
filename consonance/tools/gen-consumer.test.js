@@ -108,6 +108,20 @@ test('the generic prose rules never touch structured config', () => {
   assert.doesNotMatch(out, /com\.the keeper/, 'a prose rule reached a structured field');
 });
 
+test('D679: tauri.conf.json goes through the transform its OWN manifest rule names, and that one leaves a path-valued field alone', () => {
+  /* The rows above pass 'config' by hand, so a manifest rule that said kind:'code' left them green: mutant 0 of
+   * dev/mutation/mutate-gen-consumer.js survived at 22449900 (P's D679 landing, §4). On today's file the two kinds give the same bytes, so the
+   * harm is latent, and this row supplies the field that shows it: a relative path a JSON reader resolves, which the prose rules rewrite into
+   * words (../ui/muscle_map.md became "../ui/a master in this line of record"). */
+  const rel = 'consonance/src-tauri/tauri.conf.json';
+  const rule = G.collect().find((f) => f.from === rel);
+  assert.ok(rule && !G.EXCLUDE[rel], rel + ' must ship');
+  const src = '{\n  "identifier": "com.solariz3d.consonance",\n  "build": { "frontendDist": "../ui/muscle_map.md" }\n}\n';
+  const out = JSON.parse(G.transform(src, rule.kind).body);
+  assert.strictEqual(out.build.frontendDist, '../ui/muscle_map.md', 'a path-valued field was rewritten as prose (kind ' + rule.kind + ')');
+  assert.strictEqual(out.identifier, 'com.consonance.app', 'the named identifier replacement did not fire (kind ' + rule.kind + ')');
+});
+
 test('binary files are never read as text', () => {
   // Reading a .png as utf8 and writing it back corrupts it silently: right name, plausible size,
   // not an image. The manifest must mark them, and the build path must branch on that mark.
@@ -2004,6 +2018,34 @@ test('D454: the t180 product research (exo_memory/research/t180_*) is withheld; 
   const under = shipped.filter((f) => [f.from, String(f.to || '')].some((p) => p.replace(/\\/g, '/').startsWith(R + 't180_')));
   assert.deepStrictEqual(under.map((f) => f.from), [], 'a path under research/t180_ reached the shipped set');
   assert.ok(ships.has(R + 'the_pattern_in_felt_knowing.md'), 'the room\'s own research must still ship');
+});
+
+/* D679 (pane C, 2026-11-28): two routings of product research whose names do not start t180_, so the D454 research row above cannot see them.
+ * Both rows read the note on disk first: a note renamed or moved fails here by name, rather than passing over an absent file. */
+const withheldByName = (rels) => {
+  const shipped = new Set(G.collect().filter((f) => !G.EXCLUDE[f.from]).map((f) => f.from));
+  for (const k of rels) {
+    assert.ok(fs.existsSync(path.join(REPO, k)), k + ' is not on disk: it moved or was renamed, so route it again');
+    assert.ok(G.EXCLUDE[k] && !/^UNREACHABLE:/.test(G.EXCLUDE[k]), k + ' must be EXCLUDED, live, with its reason');
+    assert.ok(!shipped.has(k), k + ' reached the shipped set');
+  }
+};
+
+test('D679: the track builder\'s research that is not named t180_ (clean_ui_design_sources, E\'s L246) is withheld', () => {
+  /* It shipped from 11-26 to 11-28 only because of its name (P's D679 landing, §3). Same routing as D454: research for a product stays out. */
+  withheldByName(['exo_memory/research/clean_ui_design_sources_2026-11-26.md']);
+});
+
+test('D679: the game\'s research of 11-13 and 11-15 is withheld (the game is a product build)', () => {
+  /* The chair's routing under the librarian's lean, 2026-11-28 21:38Z; the keeper can reverse it. They shipped from 11-13 and 11-15 and stay in
+   * the public history, which is not rewritten. Withholding a note from a FUTURE consumer build is all this does. */
+  const R = 'exo_memory/research/';
+  withheldByName([
+    'heavy_footsteps_low_bass_read_2026-11-13.md', 'stomp_recordings_and_sonniss_licence_read_2026-11-13.md',
+    'open_locomotion_data_and_numbers_2026-11-15.md', 'open_source_procedural_animation_code_census_2026-11-15.md',
+    'path_following_with_inertia_on_a_navmesh_2026-11-15.md', 'procedural_animation_techniques_open_materials_2026-11-15.md',
+    'quiet_standing_and_sprint_arm_2026-11-15.md', 'running_foot_contact_and_foot_planting_2026-11-15.md',
+  ].map((n) => R + n));
 });
 
 test('D454: the claim check ships with its unit splitter at the path the hook reads in a repository (exo_memory/loop/claimrec/units.js), so the gate a stranger turns on is not inert', () => {
