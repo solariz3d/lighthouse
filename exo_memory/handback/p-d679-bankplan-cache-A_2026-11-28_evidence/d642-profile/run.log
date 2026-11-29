@@ -1,0 +1,6 @@
+heavy-run: waiting on an exclusive hold by a2122153 pid 12428 (E D678 N3: S14 D679b one more D642 pair, 57c2a96 against 0ba1da9, since 2026-11-29T04:07:19.566Z)
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+c1 exit 1 04:19:57Z
+c2 exit 0 04:19:58Z
+c3 exit 1 04:20:00Z
+cpu exit 1 04:20:01Z
