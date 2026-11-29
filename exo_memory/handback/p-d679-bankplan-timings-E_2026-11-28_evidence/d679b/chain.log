@@ -1,0 +1,8 @@
+2026-11-29T02:28:28.183Z chain start; status: {"t":"2026-11-29T02:28:27.168Z","game":[],"gameReadable":true,"hisApp":false,"contentManager":false,"busyPct":13.9,"locks":{"heavy-run.lock":null,"heavy-run.2.lock":{"pid":29892,"seat":"fbf98f8e","cmd":"P D679 mutant 5 landing: mutate-gen-consumer mutants 0-6 with a control","timing":false,"alive":true,"mine":false},"heavy-run.3.lock":null,"heavy-run.hold":null}}
+2026-11-29T02:28:28.404Z started s12: pid 30392
+2026-11-29T02:38:59.227Z s12 exited 0 after 631 s
+2026-11-29T02:38:59.445Z started s11: pid 19212
+2026-11-29T03:21:38.894Z s11 exited 0 after 2559 s
+2026-11-29T03:21:39.109Z started s13: pid 24496
+2026-11-29T04:04:17.538Z s13 exited 0 after 2558 s
+2026-11-29T04:04:17.538Z chain done

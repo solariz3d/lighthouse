@@ -1,0 +1,12 @@
+2026-11-29T02:51:46.780Z start df: 0ba1da9 = 0ba1da9 (0 changes) / 5602380 = 5602380 (0 changes), 5 runs each, alternated; my token set
+2026-11-29T02:54:35.378Z 1 0ba1da9 (0ba1da9): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167.1 s; busy before 3.3%
+2026-11-29T02:57:23.764Z 1 5602380 (5602380): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 166.9 s; busy before 5%
+2026-11-29T03:00:12.305Z 2 0ba1da9 (0ba1da9): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167.1 s; busy before 5.8%
+2026-11-29T03:03:00.651Z 2 5602380 (5602380): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 166.9 s; busy before 3.5%
+2026-11-29T03:06:24.425Z 3 0ba1da9 (0ba1da9): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 202.3 s; busy before 3.7%
+2026-11-29T03:09:13.122Z 3 5602380 (5602380): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167.3 s; busy before 5.2%
+2026-11-29T03:12:01.719Z 4 0ba1da9 (0ba1da9): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167.2 s; busy before 7.1%
+2026-11-29T03:15:25.510Z 4 5602380 (5602380): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 202.3 s; busy before 8.8%
+2026-11-29T03:18:14.026Z 5 0ba1da9 (0ba1da9): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167.1 s; busy before 5.3%
+2026-11-29T03:21:37.606Z 5 5602380 (5602380): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 202.2 s; busy before 5.4%
+2026-11-29T03:21:37.606Z done

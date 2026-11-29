@@ -89,3 +89,86 @@ His game is checked before each hold, before every run and every 30 s during. A 
 
 BASE: C:\Users\nname\Downloads\t180-fresh 5602380 against 0ba1da9 (control 298eaf6)
 SOURCES: the chair's ring of 02:15:55Z; `exo_memory/loop/packet_t180_bankplan_cache_on_D_2026-11-28.md:72`; `p-d679-bankplan-cache-A_2026-11-28.md` §1.4 and §2.4-2.5; `p-d679-bankplan-read-B_2026-11-28.md`; `git diff 0ba1da9 5602380 -- src/core/adapter.js`; the evidence folder's `hold680.js`, `chain680.js` and `ctl_hold680.log`
+
+## RESULTS (written 04:1xZ on 11-29)
+
+**Outcome:** the packet's bar is met on D.
+- **The fixture rows on 5602380 are all four within 20.7 ms, in all three runs:**
+  - B- left 15.1 / 15.3 / 14.7;
+  - B- right 14.4 / 14.1 / 14.6;
+  - flat left 12.7 / 12.9 / 12.3;
+  - flat right 11.5 / 11.5 / 11.2.
+- **The positive control is met:** 298eaf6 reads all four over.
+- **Nothing is told slower:** drag-frame (0 of 17), sculpt-frame (0 of 9) and D642.
+- **But D642 leans:** its secondary rolling p95 reads 0.3 ms higher on the tip at one-sided p 0.0098, and the tip fails 2× in 7 of 15 runs against 0ba1da9's 3. Neither is the scored rule, and both are said below.
+- **Predictions 12 to 16 hold.**
+
+**Where:** `p-d679-bankplan-timings-E_2026-11-28_evidence/d679b/`. It holds `chain.log`; `s12/` (`hold680.log`, `fix-1..3.out`, `fixctl-298eaf6.out`, `d642/`); `s11/`; and `s13/`. Each `analysis.txt` is `analyse678.js`'s, unchanged.
+
+### The holds
+
+| hold | written | runs from | released | drain |
+|---|---|---|---|---|
+| S12: the fixtures, the control, D642 | 02:28:28Z | 02:36:23Z | 02:38:59Z | 7.9 min, P's mutant-5 slot |
+| S11: drag-frame | about 02:39:01Z | 02:51:46Z | 03:21:37Z | 12.7 min |
+| S13: sculpt-frame | 03:21:40Z | both slots at 03:36:50Z | 04:04:16Z | 15.2 min |
+
+- **The sessions were whole:** S11 and S13 each ran 5 whole rounds. Every round started well inside the 88 min check: the last round of each began at a hold age of about 37 min.
+- **His game:** not seen. The game list was empty in all 50 timed runs, before each hold and during.
+- **Nothing stopped,** and the three worktrees have 0 changes afterwards.
+- **"Quiet by the record"** sees locks and games only.
+
+### The verdicts
+
+**Even's fixture rows, `fixstep.js` on 5602380** (the median of 5 steps, ms):
+
+| row | run 1 | run 2 | run 3 | verdict | 0ba1da9 (S10, mine) | 298eaf6 now (the control) |
+|---|---|---|---|---|---|---|
+| flat, left | 12.7 | 12.9 | 12.3 | **within** | 12.6 / 13.5 / 12.9 | 31.4 |
+| flat, right | 11.5 | 11.5 | 11.2 | **within** | 11.3 / 11.5 / 11.6 | 23.9 |
+| B-, left | 15.1 | 15.3 | 14.7 | **within**, by 5.4 to 6.0 | 21.8 / 22.1 / 23.3 | 50.6 |
+| B-, right | 14.4 | 14.1 | 14.6 | **within**, by 6.1 to 6.6 | 21.4 / 21.3 / 21.5 | 46.8 |
+
+- **The positive control is met:** all four rows read over 20.7 ms on 298eaf6.
+- **On B-, bankPlan in a step** is 3.7 to 4.2 ms on the tip, against 11.5 to 12.0 at 0ba1da9 (S10). toSegments is 6.6 to 7.0, against 13.0 to 13.9.
+- **Flat is as it was:** every flat median is within 0.6 ms of S10's.
+- **Prediction 12 holds** (all four within), and **13 holds** (the control is over). My unwanted outcome, a B- row at the bar, did not occur. The highest B- median is 15.3.
+
+**S11, drag-frame** (5602380 against 0ba1da9, 5 + 5): **not told in any of 17 cases, and not across the board.**
+- 5602380 is higher in 5 and lower in 6 (sign p 0.9755).
+- Row 9 is read, on S8's A/A: 1.731 against 1.663, above p 0.2738. 0ba1da9 sits at its bar (1 of 5 fail at 2×, the tip 2 of 5).
+- The smallest above p is 0.0238 (row 6, +0.3 against a margin of 0.67), then 0.0278 (row 2 aqua, +0.2 against 0.3). Neither reaches 0.01 or its margin.
+- **Prediction 14 holds.**
+
+**S13, sculpt-frame** (5602380 against 0ba1da9, 5 + 5): **not told in any of 9 cases.**
+- 5602380 is higher in 1 and lower in 4 (sign p 0.9980). Nothing is told faster either: row 4a is −0.4 ms with below p 0.1230.
+- Rows 2 and 4a are over 6 ms on both trees in every run, as before.
+- **Prediction 15 holds.**
+
+**D642, in S12** (5602380 against 0ba1da9, 15 + 15): **not told by the rule.**
+- The ratio is 1.980 against 1.930: +0.050 against a margin of 0.10, above p 0.0566.
+- 0ba1da9 sits at its bar: 3 of 15 fail at 2×.
+- **Prediction 16 holds by its registered terms.**
+- **Said because it leans:**
+  - the tip fails 2× in 7 of 15 runs, against 3;
+  - the secondary rolling p95 is 7.1 against 6.8 ms, one-sided above p 0.0098;
+  - the ratio's own p is 0.0566.
+  - Secondaries are not scored, and 0.3 ms on a p95 is under every margin the room uses. But three readings leaning the same way are worth one more D642 pair on D if the chair wants the lean settled. This is a suggestion, not a verdict.
+  - **inferred, not measured:** D642's scene plans its documents through the same `bankPlan`. If a cost was added, the per-call `frozenDown` walk on a document not yet seen is where I would look first.
+
+### The predictions, scored
+
+| # | prediction | result |
+|---|---|---|
+| 12 | all four fixture rows within 20.7 ms | **holds** (B- 14.1–15.3, flat 11.2–12.9) |
+| 13 | the control over on all four | **holds** |
+| 14 | drag-frame not told | **holds** (0 of 17) |
+| 15 | sculpt-frame not told | **holds** (0 of 9) |
+| 16 | D642 not told, and 0ba1da9 at its bar | **holds** (3 of 15 fail at the base); the lean is above |
+
+**What D resolves:**
+- drag-frame: 0.31 to 3.01 a case (S8's A/A);
+- sculpt-frame: 0.31 to 1.61 ms (S3);
+- D642: 0.28 in the ratio (S1).
+
+**"Not told" means not told from noise at these counts.**
