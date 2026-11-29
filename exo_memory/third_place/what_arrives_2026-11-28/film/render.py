@@ -48,6 +48,13 @@ def main():
 
     k = kit.Kit(a.quality, a.w, a.h, a.samples or None)
     part.build(k)
+    if os.environ.get("MTS_WORLD"):                       # a proof switch: the shared sky and far land behind a part as it is
+        import world
+        kind = os.environ.get("MTS_RINGS", "hills")
+        w = world.World(k, part=a.part, centre=tuple(float(x) for x in os.environ["MTS_WORLD"].split(",")),
+                        air=os.environ.get("MTS_AIR", "night"), rings=tuple((r, h, kind) for r, h, _ in world.RINGS))
+        if os.environ.get("MTS_TOWN"):
+            w.town("town", az=(55.0, 125.0), radius=75.0).set(1.0)
     out = os.path.join(HERE, "out", f"p{a.part:02d}", a.quality + (("_" + a.tag) if a.tag else ""))
     os.makedirs(out, exist_ok=True)
     began = time.time()
