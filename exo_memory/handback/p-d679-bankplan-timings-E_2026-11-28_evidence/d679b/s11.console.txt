@@ -1,0 +1,19 @@
+2026-11-29T02:38:59.872Z QUEUED at once (the chair's ruling): no game; heavy-run --status (exit 0):
+heavy-run status (C:\Consonance\data), read only:
+  EXCLUSIVE HOLD: none
+  slot 1: held by fbf98f8e pid 13484 (P D679 mutant 5 landing: mutate-gen-consumer mutants 7-12, since 2026-11-29T02:38:59.528Z)
+  slot 2: free
+
+2026-11-29T02:39:01.088Z machine before: {"t":"2026-11-29T02:39:00.082Z","game":[],"gameReadable":true,"hisApp":false,"contentManager":false,"busyPct":12.5,"locks":{"heavy-run.lock":{"pid":13484,"seat":"fbf98f8e","cmd":"P D679 mutant 5 landing: mutate-gen-consumer mutants 7-12","timing":false,"alive":true,"mine":false},"heavy-run.2.lock":null,"heavy-run.3.lock":null,"heavy-run.hold":null}}
+2026-11-29T02:39:01.093Z started df-session (cwd G:\consonance-scratch\e-d678t\wt-0ba1da9): pid 28784
+2026-11-29T02:39:02.104Z hold seen: {"pid":28784,"seat":"a2122153","cmd":"E D678 N3: S11 D679b drag-frame, 0ba1da9 against 5602380","timing":false,"alive":true,"mine":false}
+2026-11-29T02:51:46.549Z heavy-run.lock taken by mine: {"pid":28784,"seat":"a2122153","cmd":"E D678 N3: S11 D679b drag-frame, 0ba1da9 against 5602380","timing":true,"alive":true,"mine":false}
+2026-11-29T03:21:37.619Z df-session exited 0 after 2557 s
+2026-11-29T03:21:37.653Z after: heavy-run --status (exit 0):
+heavy-run status (C:\Consonance\data), read only:
+  EXCLUSIVE HOLD: none
+  slot 1: free
+  slot 2: free
+
+2026-11-29T03:21:38.884Z machine after: {"t":"2026-11-29T03:21:37.869Z","game":[],"gameReadable":true,"hisApp":false,"contentManager":false,"busyPct":12.4,"locks":{"heavy-run.lock":{"pid":31104,"seat":"fbf98f8e","cmd":"P D679 mutant 5 landing: mutate-gen-consumer mutants 13-19","timing":false,"alive":true,"mine":false},"heavy-run.2.lock":null,"heavy-run.3.lock":null,"heavy-run.hold":null}}
+2026-11-29T03:21:38.885Z session over; launched 2026-11-29T02:38:59.471Z (waited 2559 s in all)
