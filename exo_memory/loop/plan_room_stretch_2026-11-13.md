@@ -248,3 +248,18 @@ since the wake contradicts.
 
 **Tier and order:** prove it (a gate of the room's own). P builds it on a branch; O lands it with pane R's half. For tonight's
 handoff: W4 on L warns and does not refuse, so L runs the old form until this lands there.
+
+## K3 re-ruled, 2026-11-29 05:1x (librarian, D), on the expiry pane E found (`handback/p-d681-standing-reds-E_2026-11-29.md` §3, branch e-d681-standing-reds)
+
+**K3: off D for good, no date.** `dispatch-gate.js` and `carrier-drift-watch.js` stay uninstalled on D as EXCLUDED BY RULING.
+- The reasons in `landed_live_2026-11-13/00_lap_i_spec.md:636-639` are standing facts, not a wait:
+  - both were not installed on purpose on 09-21;
+  - carrier-drift-watch costs 4 to 5 s at every turn end, and its output reaches no one;
+  - W4 does not reuse dispatch-gate.
+- A renewal with a fresh date would be the "renewed by habit" failure that the spec names at `:459`.
+- Reversible; his to veto.
+- The installer data follows this line: `HoldUntil` is dropped, and the pointer points here.
+
+**K2 (`:162-166`)** ended 2026-11-27 and is unscored. It is to be scored by a seat that is not this one, from the note hook's ledger, when routed. Not started.
+
+**Filing:** project research (T-180, the game) goes in `loop/` or the project's own folder, not `research/`, which rides into every seat's shell. The six T-180 notes of 11-27 stay where they are, because they are cited and now accounted for in CH-4.
