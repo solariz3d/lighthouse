@@ -1,0 +1,4 @@
+{"fx":"flat","hold":"left","calls":{"pieceOffsets":6,"toSegments+cache":8,"bankPlan":9},"distinctDocs":{"pieceOffsets":4,"toSegments+cache":4,"bankPlan":4},"docsSeen":4}
+{"fx":"flat","hold":"right","calls":{"pieceOffsets":6,"toSegments+cache":8,"bankPlan":9},"distinctDocs":{"pieceOffsets":4,"toSegments+cache":4,"bankPlan":4},"docsSeen":4}
+{"fx":"B-","hold":"left","calls":{"pieceOffsets":6,"toSegments+cache":8,"bankPlan":9},"distinctDocs":{"pieceOffsets":4,"toSegments+cache":4,"bankPlan":4},"docsSeen":4}
+{"fx":"B-","hold":"right","calls":{"pieceOffsets":6,"toSegments+cache":8,"bankPlan":9},"distinctDocs":{"pieceOffsets":4,"toSegments+cache":4,"bankPlan":4},"docsSeen":4}
