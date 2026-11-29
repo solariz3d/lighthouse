@@ -1,0 +1,32 @@
+2026-11-29T04:17:33.205Z start d642: 0ba1da9 = 0ba1da9 (0 changes) / 57c2a96 = 57c2a96 (0 changes), 15 runs each, alternated; my token set
+2026-11-29T04:17:38.115Z 1 0ba1da9 (0ba1da9): ratio 1.86 (rolling 7, early 3.8) pass; 3.5 s; busy before 13.2%
+2026-11-29T04:17:42.839Z 1 57c2a96 (57c2a96): ratio 2.06 (rolling 7.2, early 3.5) fail; 3.3 s; busy before 10.5%
+2026-11-29T04:17:47.600Z 2 0ba1da9 (0ba1da9): ratio 2.05 (rolling 7, early 3.4) fail; 3.3 s; busy before 5.6%
+2026-11-29T04:17:52.377Z 2 57c2a96 (57c2a96): ratio 2.07 (rolling 7.6, early 3.7) fail; 3.4 s; busy before 4%
+2026-11-29T04:17:57.265Z 3 0ba1da9 (0ba1da9): ratio 2.05 (rolling 8, early 3.9) fail; 3.5 s; busy before 4.7%
+2026-11-29T04:18:02.074Z 3 57c2a96 (57c2a96): ratio 1.65 (rolling 7.3, early 4.4) pass; 3.4 s; busy before 11.2%
+2026-11-29T04:18:06.907Z 4 0ba1da9 (0ba1da9): ratio 1.84 (rolling 7.4, early 4) pass; 3.4 s; busy before 7.9%
+2026-11-29T04:18:11.522Z 4 57c2a96 (57c2a96): ratio 2.26 (rolling 7.7, early 3.4) fail; 3.2 s; busy before 6.8%
+2026-11-29T04:18:16.332Z 5 0ba1da9 (0ba1da9): ratio 2.09 (rolling 7.9, early 3.8) fail; 3.4 s; busy before 4.9%
+2026-11-29T04:18:21.094Z 5 57c2a96 (57c2a96): ratio 2.34 (rolling 8.6, early 3.7) fail; 3.3 s; busy before 2.9%
+2026-11-29T04:18:25.942Z 6 0ba1da9 (0ba1da9): ratio 1.9 (rolling 6.8, early 3.6) pass; 3.4 s; busy before 8.1%
+2026-11-29T04:18:30.551Z 6 57c2a96 (57c2a96): ratio 1.99 (rolling 7, early 3.5) pass; 3.2 s; busy before 3.7%
+2026-11-29T04:18:35.313Z 7 0ba1da9 (0ba1da9): ratio 2.19 (rolling 7.4, early 3.4) fail; 3.3 s; busy before 4.6%
+2026-11-29T04:18:39.951Z 7 57c2a96 (57c2a96): ratio 2.02 (rolling 7, early 3.5) fail; 3.2 s; busy before 3.3%
+2026-11-29T04:18:44.654Z 8 0ba1da9 (0ba1da9): ratio 1.93 (rolling 6.7, early 3.5) pass; 3.3 s; busy before 3.2%
+2026-11-29T04:18:49.269Z 8 57c2a96 (57c2a96): ratio 2.08 (rolling 7.2, early 3.5) fail; 3.2 s; busy before 4.5%
+2026-11-29T04:18:54.074Z 9 0ba1da9 (0ba1da9): ratio 1.95 (rolling 7.3, early 3.8) pass; 3.4 s; busy before 5.3%
+2026-11-29T04:18:58.699Z 9 57c2a96 (57c2a96): ratio 1.99 (rolling 7, early 3.5) pass; 3.2 s; busy before 5.6%
+2026-11-29T04:19:03.542Z 10 0ba1da9 (0ba1da9): ratio 1.87 (rolling 7, early 3.7) pass; 3.4 s; busy before 4.8%
+2026-11-29T04:19:08.272Z 10 57c2a96 (57c2a96): ratio 1.93 (rolling 6.7, early 3.5) pass; 3.3 s; busy before 3.7%
+2026-11-29T04:19:13.074Z 11 0ba1da9 (0ba1da9): ratio 1.8 (rolling 6.9, early 3.9) pass; 3.4 s; busy before 4.1%
+2026-11-29T04:19:17.681Z 11 57c2a96 (57c2a96): ratio 2.07 (rolling 7.2, early 3.5) fail; 3.2 s; busy before 3.9%
+2026-11-29T04:19:22.512Z 12 0ba1da9 (0ba1da9): ratio 1.89 (rolling 7.2, early 3.8) pass; 3.4 s; busy before 2.9%
+2026-11-29T04:19:27.086Z 12 57c2a96 (57c2a96): ratio 2.11 (rolling 7.3, early 3.5) fail; 3.2 s; busy before 6.1%
+2026-11-29T04:19:31.777Z 13 0ba1da9 (0ba1da9): ratio 1.82 (rolling 6.5, early 3.6) pass; 3.3 s; busy before 3.4%
+2026-11-29T04:19:36.518Z 13 57c2a96 (57c2a96): ratio 2.1 (rolling 8, early 3.8) fail; 3.3 s; busy before 5.6%
+2026-11-29T04:19:41.196Z 14 0ba1da9 (0ba1da9): ratio 2.28 (rolling 7.6, early 3.3) fail; 3.2 s; busy before 6%
+2026-11-29T04:19:45.920Z 14 57c2a96 (57c2a96): ratio 1.92 (rolling 6.9, early 3.6) pass; 3.3 s; busy before 3.7%
+2026-11-29T04:19:50.628Z 15 0ba1da9 (0ba1da9): ratio 2.07 (rolling 7.1, early 3.4) fail; 3.3 s; busy before 2.9%
+2026-11-29T04:19:55.211Z 15 57c2a96 (57c2a96): ratio 2.14 (rolling 7.2, early 3.3) fail; 3.2 s; busy before 5.9%
+2026-11-29T04:19:55.211Z done

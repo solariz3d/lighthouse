@@ -1,0 +1,16 @@
+heavy-run: waiting on fbf98f8e pid 1184 (P D679 mutant 5 landing: mutate-gen-consumer mutants 20-25, since 2026-11-29T04:04:17.357Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 1184 (P D679 mutant 5 landing: mutate-gen-consumer mutants 20-25, since 2026-11-29T04:04:17.357Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 1184 (P D679 mutant 5 landing: mutate-gen-consumer mutants 20-25, since 2026-11-29T04:04:17.357Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 1184 (P D679 mutant 5 landing: mutate-gen-consumer mutants 20-25, since 2026-11-29T04:04:17.357Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 1184 (P D679 mutant 5 landing: mutate-gen-consumer mutants 20-25, since 2026-11-29T04:04:17.357Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 1184 (P D679 mutant 5 landing: mutate-gen-consumer mutants 20-25, since 2026-11-29T04:04:17.357Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 1184 (P D679 mutant 5 landing: mutate-gen-consumer mutants 20-25, since 2026-11-29T04:04:17.357Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 1184 (P D679 mutant 5 landing: mutate-gen-consumer mutants 20-25, since 2026-11-29T04:04:17.357Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 1184 (P D679 mutant 5 landing: mutate-gen-consumer mutants 20-25, since 2026-11-29T04:04:17.357Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 1184 (P D679 mutant 5 landing: mutate-gen-consumer mutants 20-25, since 2026-11-29T04:04:17.357Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 1184 (P D679 mutant 5 landing: mutate-gen-consumer mutants 20-25, since 2026-11-29T04:04:17.357Z) — it holds this tree
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+2026-11-29T04:17:32.739Z start: base 0ba1da9, tip 57c2a96; token set; machine {"t":"2026-11-29T04:17:31.724Z","game":[],"gameReadable":true,"hisApp":false,"contentManager":false,"busyPct":5.1,"locks":{"heavy-run.lock":{"pid":12428,"seat":"a2122153","cmd":"E D678 N3: S14 D679b one more D642 pair, 57c2a96 against 0ba1da9","timing":true,"alive":true,"mine":true},"heavy-run.2.lock":null,"heavy-run.3.lock":null,"heavy-run.hold":{"pid":12428,"seat":"a2122153","cmd":"E D678 N3: S14 D679b one more D642 pair, 57c2a96 against 0ba1da9","timing":false,"alive":true,"mine":true}}}
+2026-11-29T04:17:32.741Z my hold stands, started 2026-11-29T04:07:19.566Z
+2026-11-29T04:19:55.218Z D642 ended: exit 0, 142.3 s
+2026-11-29T04:19:55.218Z done
