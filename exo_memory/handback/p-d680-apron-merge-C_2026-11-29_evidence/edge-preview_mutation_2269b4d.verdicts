@@ -1,0 +1,26 @@
+ok 1 - CONTROL: the whole of edge-preview.test.js passes on an unmutated copy
+ok 2 - a crashed inner run reads NOT TESTED, never a verdict (the crash stand-in, D352)
+ok 3 - mutant E1 the job builds a closed lap's path open: applied, and caught by "to 1e-6 m: a closed lap \\(F1\\)"
+ok 4 - mutant E2 the preview's composition skips the apron's joint weld: applied, and caught by "to 1e-6 m: a closed lap \\(F1\\)"
+ok 5 - mutant E3 the job ignores the pit lane: applied, and caught by "to 1e-6 m: an open track with a pit lane"
+ok 6 - mutant E4 the job ignores the document's apron width: applied, and caught by "to 1e-6 m: the same lap with a 3.5 m apron"
+ok 7 - mutant E5 the job's positions are off by a tenth of a millimetre: applied, and caught by "to 1e-6 m: a closed lap \\(F1\\)"
+ok 8 - mutant E6 the renderer draws the edge at any distance: applied, and caught by "row 2"
+ok 9 - mutant E7 the renderer draws no edge in the AC look: applied, and caught by "row 2"
+ok 10 - mutant E8 a stale edge is hidden only within TOUCH_M of changed road, not the edge's reach: applied, and caught by "sculpt drag"
+ok 11 - mutant E9 an open track's old ends do not count as changed: applied, and caught by "grows by a piece"
+ok 12 - mutant E10 other edge options keep the last edge drawn: applied, and caught by "other edge options"
+ok 13 - mutant E11 a stale chunk is hidden whole wherever a run of it touches changed road: applied, and caught by "banked in its middle \\(F1\\)"
+ok 14 - mutant E12 a drag frame is drawn as the document's current edge: applied, and caught by "sculpt drag"
+ok 15 - mutant E13 a drag frame is judged again on every update: applied, and caught by "sculpt drag"
+ok 16 - mutant E14 the preview draws the apron in the export's own material, not shaded from the road it draws: applied, and caught by "row 4"
+ok 17 - mutant E15 the preview cuts the edge at another distance: applied, and caught by "row 4"
+ok 18 - mutant E16 the preview never tells the layer the document: applied, and caught by "row 4"
+ok 19 - mutant E17 the runner takes another job's answer: applied, and caught by "warm worker"
+ok 20 - mutant E18 cancel() keeps the busy worker: applied, and caught by "warm worker"
+ok 21 - mutant E20 the stale reach ignores the underside's depth: applied, and caught by "edge options"
+ok 22 - mutant E21 the document's edge options drop the slope and the depth: applied, and caught by "edge options"
+ok 23 - mutant E19 a failed document is asked for again: applied, and caught by "is not asked for again"
+# tests 23
+# pass 23
+# fail 0

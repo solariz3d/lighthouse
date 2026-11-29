@@ -1,0 +1,4 @@
+not ok 1 - no file of the app turns the self-check off, and the page has no toggle for it
+    +   'preview\\edgejob.js'
+    0: 'preview\\edgejob.js'
+ok 2 - asking the exporter to skip the check does nothing: exportTrack never receives a selfCheck, so it runs on

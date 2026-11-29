@@ -1,0 +1,8 @@
+ok 1 - control: on the unmutated copy every row the mutants name passes
+not ok 2 - mutation R9 the slope may go down to 24°: applied, and caught by "a slope or a depth outside its measured range is refused by name…"
+not ok 3 - mutation R10 the slope may go up to 31°: applied, and caught by "a slope or a depth outside its measured range is refused by name…"
+not ok 4 - mutation R11 the depth may go up from 1.1 m: applied, and caught by "a slope or a depth outside its measured range is refused by name…"
+not ok 5 - mutation R12 the depth may go down to 1.6 m: applied, and caught by "a slope or a depth outside its measured range is refused by name…"
+# tests 5
+# pass 1
+# fail 4

@@ -1,0 +1,8 @@
+{"label":"t02 before 1","ms":14583,"chunks":128,"vertices":1094331,"heapMB":232,"closed":true,"pit":true,"km":25.05}
+{"label":"t02 after 1","ms":19095,"chunks":128,"vertices":1094331,"heapMB":225,"closed":true,"pit":true,"km":25.05}
+{"label":"ely before 1","ms":15955,"chunks":144,"vertices":1218795,"heapMB":229,"closed":true,"pit":true,"km":27.59}
+{"label":"ely after 1","ms":19850,"chunks":144,"vertices":1218795,"heapMB":229,"closed":true,"pit":true,"km":27.59}
+{"label":"t02 before 2","ms":14197,"chunks":128,"vertices":1094331,"heapMB":219,"closed":true,"pit":true,"km":25.05}
+{"label":"t02 after 2","ms":18025,"chunks":128,"vertices":1094331,"heapMB":216,"closed":true,"pit":true,"km":25.05}
+{"label":"ely before 2","ms":15573,"chunks":144,"vertices":1218795,"heapMB":245,"closed":true,"pit":true,"km":27.59}
+{"label":"ely after 2","ms":19702,"chunks":144,"vertices":1218795,"heapMB":239,"closed":true,"pit":true,"km":27.59}

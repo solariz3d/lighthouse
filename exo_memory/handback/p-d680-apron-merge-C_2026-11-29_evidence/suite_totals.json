@@ -1,0 +1,11 @@
+{
+ "files": 401,
+ "green": 400,
+ "failed": 1,
+ "crashed": 0,
+ "tests": 5371,
+ "pass": 5346,
+ "fail": 1,
+ "skipped": 21,
+ "cancelled": 0
+}
