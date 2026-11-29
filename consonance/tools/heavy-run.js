@@ -166,6 +166,74 @@ function checkDisk({ paths, free = freeBytes, total = janitorTotal, log }) {
   return low;
 }
 
+// D681 role 1 (pane P): THE DISK FLOOR, one row so October does not come back. RED when the drive holding the OS temp dir (C: on D) has under
+// FLOOR_FREE_BYTES free, or the scratch root holds over FLOOR_SCRATCH_BYTES. It is a WARNING only: it changes no exit code and refuses nothing
+// (checkDisk above refuses). It shows on --status, and a seat's run (one with a mount to post through) posts a red floor to the board at most
+// once in FLOOR_POST_EVERY_MS, measuring at most once in FLOOR_CHECK_EVERY_MS; the times sit in <data>/disk-floor.json.
+const FLOOR_FREE_BYTES = 50e9;
+const FLOOR_SCRATCH_BYTES = 100e9;
+const FLOOR_WALK_MS = 3000;
+const FLOOR_CHECK_EVERY_MS = 10 * 60e3;
+const FLOOR_POST_EVERY_MS = 6 * 3600e3;
+/** Bytes under `root`, by lstat (a link is never followed). Stops once past `capBytes` (over) or past `deadlineMs` (cut). */
+function treeBytes(root, { capBytes = Infinity, deadlineMs = Infinity, now = () => Date.now() } = {}) {
+  try { fs.lstatSync(root); } catch (e) { if (e.code === 'ENOENT') return { bytes: 0, cut: false, over: false, absent: true }; throw e; }
+  const t0 = now(), stack = [root];
+  let bytes = 0;
+  while (stack.length) {
+    if (now() - t0 > deadlineMs) return { bytes, cut: true, over: false };
+    const d = stack.pop();
+    let ents;
+    try { ents = fs.readdirSync(d, { withFileTypes: true }); } catch (e) { if (e.code === 'ENOENT' || e.code === 'EPERM' || e.code === 'EACCES') continue; throw e; }   // gone or locked mid-walk
+    for (const e of ents) {
+      if (e.isSymbolicLink()) continue;
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) { stack.push(p); continue; }
+      try { bytes += fs.lstatSync(p).size; } catch (er) { if (er.code !== 'ENOENT' && er.code !== 'EPERM' && er.code !== 'EBUSY') throw er; }
+      if (bytes > capBytes) return { bytes, cut: false, over: true };
+    }
+  }
+  return { bytes, cut: false, over: false };
+}
+/** The floor row: { red, text }. Every input is injectable; an unreadable figure is said in the text and is not red. */
+function diskFloor({ env = process.env, drive, root, free = freeBytes, size } = {}) {
+  const drv = drive || path.parse(require('os').tmpdir()).root;
+  const scr = root || require('./scratch.js').scratchRoot(env);
+  const gb = (b) => (b / 1e9).toFixed(1);
+  let red = false; const parts = [];
+  try {
+    const b = free(drv);
+    if (b < FLOOR_FREE_BYTES) { red = true; parts.push(`${drv} has ${gb(b)} GB free, under ${FLOOR_FREE_BYTES / 1e9} GB`); } else parts.push(`${drv} ${gb(b)} GB free`);
+  } catch (e) { parts.push(`could not read the free space of ${drv} (${e.code || e.message})`); }
+  try {
+    const s = (size || ((r) => treeBytes(r, { capBytes: FLOOR_SCRATCH_BYTES, deadlineMs: FLOOR_WALK_MS })))(scr);
+    if (s.bytes > FLOOR_SCRATCH_BYTES) { red = true; parts.push(`scratch root ${scr} holds ${s.over ? 'at least ' : ''}${gb(s.bytes)} GB, over ${FLOOR_SCRATCH_BYTES / 1e9} GB`); }
+    else if (s.cut) parts.push(`scratch root ${scr} at least ${gb(s.bytes)} GB (the walk was cut short)`);
+    else parts.push(`scratch root ${scr} ${gb(s.bytes)} GB${s.absent ? ' (absent)' : ''}`);
+  } catch (e) { parts.push(`could not measure scratch root ${scr} (${e.code || e.message})`); }
+  const text = `DISK FLOOR: ${red ? 'RED' : 'ok'} — ${parts.join('; ')}${red ? '. Run node consonance/tools/janitor.js (a dry run), and archive what is not scratch to Z:' : ''}`;
+  return { red, text };
+}
+/** From a seat's run: measure the floor (at most every 10 min) and post it to the board when red (at most every 6 h). No mount: nothing. */
+function reportFloor({ dataDir, env = process.env, url, now = () => Date.now(), log = () => {}, floor = () => diskFloor({ env }), post } = {}) {
+  const mount = url !== undefined ? url : seatMountUrl({ dataDir, env });
+  if (!mount || !dataDir) return null;
+  const file = path.join(dataDir, 'disk-floor.json');
+  let rec = {};
+  try { rec = JSON.parse(fs.readFileSync(file, 'utf8')) || {}; } catch (e) { if (e.code !== 'ENOENT' && !(e instanceof SyntaxError)) throw e; }
+  const t = now(), ago = (k) => (Number.isFinite(Date.parse(rec[k])) ? t - Date.parse(rec[k]) : Infinity);
+  if (ago('posted_at') < FLOOR_POST_EVERY_MS || ago('checked_at') < FLOOR_CHECK_EVERY_MS) return null;
+  const f = floor();
+  rec.checked_at = new Date(t).toISOString();
+  if (f.red) {
+    log(`heavy-run: ${f.text}`);
+    (post || ((u, text) => require('child_process').spawn(process.execPath, [__filename, '--post-board', u, text], { detached: true, stdio: 'ignore', windowsHide: true }).unref()))(mount, `heavy-run: ${f.text}`);
+    rec.posted_at = rec.checked_at;
+  }
+  fs.writeFileSync(file, JSON.stringify(rec));
+  return f;
+}
+
 const PROFILE_FIELDS = {
   shape: { env: 'CONSONANCE_HEAVY_SHAPE', parse: (v) => (/^(spread|lowest)$/.test(String(v).trim()) ? String(v).trim() : undefined) },
   cpus: { env: 'CONSONANCE_HEAVY_CPUS', parse: (v) => (/^[0-9]+$/.test(String(v).trim()) && Number(v) >= 1 ? Number(v) : undefined) },
@@ -422,7 +490,7 @@ function acquire({
   maxWaitMs = Number(process.env.CONSONANCE_HEAVY_WAIT_MS) || MAX_WAIT_MS, pollMs = POLL_MS,
   alive = pidAlive, confirmGone = pidGone, identify = processIdentity, log = (s) => process.stderr.write(s + '\n'), now = () => Date.now(), sleep = sleepSync,
   writes, diskFree = freeBytes, diskTotal = janitorTotal, heavy, exclusive = false, holdMaxMs = HOLD_MAX_MS, holdOnly = false, pauseMs, timing = false,
-  idleSample = idleSampleTree, idleReport, idleWindowMs = IDLE_WINDOW_MS, idleCpuS = IDLE_CPU_S,
+  idleSample = idleSampleTree, idleReport, idleWindowMs = IDLE_WINDOW_MS, idleCpuS = IDLE_CPU_S, floorReport,
 } = {}) {
   let dir = dataDir === undefined ? manifestDataDir() : dataDir;
   if (dataDir === undefined && !dir) { dir = appDefaultDataDir(); fs.mkdirSync(dir, { recursive: true }); }
@@ -438,6 +506,7 @@ function acquire({
   }
 
   checkDisk({ paths: writes || writePaths(env), free: diskFree, total: diskTotal, log });   // D287: refuses (throws) under the floor; a nested run returned above
+  try { (floorReport || (() => reportFloor({ dataDir: dir, env, log })))(); } catch (e) { log(`heavy-run: the disk floor could not be checked (${e.code || e.message}); not checked`); }   // D681: a warning, never a refusal
   const myTree = tree !== undefined ? tree : resolveTree();
   const token = crypto.randomUUID();
   const t0 = now();
@@ -748,10 +817,11 @@ function status({ dataDir, env = process.env, slots, alive = pidAlive, confirmGo
 
 /** The --status report: one line for the hold, one per slot, and a GATE line saying why when the exit is 1. Returns { text, code }: code 1
  *  while an exclusive hold stands or a live slot of another run is marked a timing session (--timing), else 0. */
-function statusReport(s) {
+function statusReport(s, floor) {
   const who = (h) => (h && !h.unreadable ? describe(h) : `an unreadable file (${h && h.unreadable})`);
   const H = s.hold;
   const lines = [`heavy-run status (${s.dir}), read only:`];
+  if (floor && floor.text) lines.push(`  ${floor.text}`);   // D681: the disk floor, a warning only; it never changes the code below
   if (H.state === 'none') lines.push('  EXCLUSIVE HOLD: none');
   else if (H.state === 'stands') lines.push(`  EXCLUSIVE HOLD: STANDS — ${who(H.holder)}. Run nothing, light or heavy, until it is gone.${H.holder && H.holder.pause ? ` A pause: it binds until ${pauseEnd(H.holder)}; it ends with node consonance/tools/heavy-run.js --resume.` : ''}${H.note ? ` (${H.note})` : ''}`);
   else if (H.state === 'yours') lines.push(`  EXCLUSIVE HOLD: yours — ${who(H.holder)}; this run is its holder or the holder's child`);
@@ -769,7 +839,7 @@ function statusReport(s) {
   return { text: lines.join('\n') + '\n', code: why.length ? 1 : 0 };
 }
 
-module.exports = { describeHolder: describe, status, statusReport, gamesIn, readProcesses, holdLimitMs, PAUSE_MAX_MS, runCli,IDLE_WINDOW_MS, IDLE_CPU_S, IDLE_CHECK_MS, idleSampleTree, seatMountUrl, postBoardVia, reportIdle, HOLD_NAME, HOLD_MAX_MS, runCli, acquire, hold, cpuMask, spreadMask, coreMasks, applyCap, profile, pidAlive, pidGone, processIdentity, sameHolder, START_TOLERANCE_MS, IDENTITY_RECHECK_MS, slotCount, slotFile, resolveTree, checkDisk, writePaths, freeBytes, LOCK_NAME, TOKEN_ENV, MAX_WAIT_MS, YOUNG_MS, DEFAULT_SLOTS, MAX_SLOTS, NON_GIT_TREE, DISK_WARN_BYTES, DISK_REFUSE_BYTES };
+module.exports = { describeHolder: describe, status, statusReport, gamesIn, readProcesses, holdLimitMs, PAUSE_MAX_MS, runCli,IDLE_WINDOW_MS, IDLE_CPU_S, IDLE_CHECK_MS, idleSampleTree, seatMountUrl, postBoardVia, reportIdle, HOLD_NAME, HOLD_MAX_MS, runCli, acquire, hold, cpuMask, spreadMask, coreMasks, applyCap, profile, pidAlive, pidGone, processIdentity, sameHolder, START_TOLERANCE_MS, IDENTITY_RECHECK_MS, slotCount, slotFile, resolveTree, checkDisk, writePaths, freeBytes, treeBytes, diskFloor, reportFloor, FLOOR_FREE_BYTES, FLOOR_SCRATCH_BYTES, LOCK_NAME, TOKEN_ENV, MAX_WAIT_MS, YOUNG_MS, DEFAULT_SLOTS, MAX_SLOTS, NON_GIT_TREE, DISK_WARN_BYTES, DISK_REFUSE_BYTES };
 
 // D663: `node heavy-run.js --run [--exclusive] --cmd "<what>" -- <program> [args...]` runs one program under the lock (and the hold, with --exclusive) and exits
 // with its code. For a run that is not node (a Blender bake, a game run over 10 s, a timing session's own binary): GATES.md, "The heavy-run lock".
@@ -963,7 +1033,9 @@ if (require.main === module && process.argv[2] === '--run') {
 // D675: `node consonance/tools/heavy-run.js --status` — who holds each slot and the exclusive hold, read only; exits 1 while a hold stands, 2 when it cannot read.
 if (require.main === module && process.argv[2] === '--status') {
   try {
-    const r = statusReport(status());
+    let floor = null;
+    try { floor = diskFloor(); } catch (e) { floor = { red: false, text: `DISK FLOOR: could not be checked (${e.code || e.message})` }; }
+    const r = statusReport(status(), floor);
     process.stdout.write(r.text);
     process.exitCode = r.code;
   } catch (e) {
