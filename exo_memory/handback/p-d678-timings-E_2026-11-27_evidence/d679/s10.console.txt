@@ -1,0 +1,8 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+2026-11-28T23:58:08.479Z start: base c522ea6, tip 0ba1da9, control 298eaf6; token set; machine {"t":"2026-11-28T23:58:07.472Z","game":[],"gameReadable":true,"hisApp":false,"contentManager":false,"busyPct":4.8,"locks":{"heavy-run.lock":{"pid":28688,"seat":"a2122153","cmd":"E D678 N3: S10 D642 and the Even fixture rows, c522ea6 against 0ba1da9 (D679)","timing":true,"alive":true,"mine":true},"heavy-run.2.lock":null,"heavy-run.3.lock":null,"heavy-run.hold":{"pid":28688,"seat":"a2122153","cmd":"E D678 N3: S10 D642 and the Even fixture rows, c522ea6 against 0ba1da9 (D679)","timing":false,"alive":true,"mine":true}}}
+2026-11-29T00:00:32.135Z D642 ended: exit 0, 143.7 s
+2026-11-29T00:00:35.261Z fix-1 (0ba1da9): exit 0, 1.7 s, busy before 6.7%
+2026-11-29T00:00:38.378Z fix-2 (0ba1da9): exit 0, 1.7 s, busy before 6.4%
+2026-11-29T00:00:41.494Z fix-3 (0ba1da9): exit 0, 1.7 s, busy before 5.2%
+2026-11-29T00:00:45.889Z fixctl-298eaf6 (298eaf6): exit 0, 3 s, busy before 3.8%
+2026-11-29T00:00:45.889Z done

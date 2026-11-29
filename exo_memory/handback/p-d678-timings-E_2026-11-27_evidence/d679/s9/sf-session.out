@@ -1,0 +1,13 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+2026-11-29T00:00:48.856Z start sf: c522ea6 = c522ea6 (0 changes) / 0ba1da9 = 0ba1da9 (0 changes), 5 runs each, alternated; my token set
+2026-11-29T00:03:33.276Z 1 c522ea6 (c522ea6): row 1 ok, row 2 FAIL, row 3 ok, row 4a FAIL, row 4b ok, row 5 ok; 163 s; busy before 3.6%
+2026-11-29T00:06:17.655Z 1 0ba1da9 (0ba1da9): row 1 ok, row 2 FAIL, row 3 ok, row 4a FAIL, row 4b ok, row 5 ok; 162.9 s; busy before 7%
+2026-11-29T00:09:02.209Z 2 c522ea6 (c522ea6): row 1 ok, row 2 FAIL, row 3 ok, row 4a FAIL, row 4b ok, row 5 ok; 163.1 s; busy before 2.9%
+2026-11-29T00:11:46.676Z 2 0ba1da9 (0ba1da9): row 1 ok, row 2 FAIL, row 3 ok, row 4a FAIL, row 4b ok, row 5 ok; 163 s; busy before 5.7%
+2026-11-29T00:14:31.176Z 3 c522ea6 (c522ea6): row 1 ok, row 2 FAIL, row 3 ok, row 4a FAIL, row 4b ok, row 5 ok; 163.1 s; busy before 2.9%
+2026-11-29T00:17:15.868Z 3 0ba1da9 (0ba1da9): row 1 ok, row 2 FAIL, row 3 ok, row 4a FAIL, row 4b ok, row 5 ok; 163.3 s; busy before 4%
+2026-11-29T00:20:00.367Z 4 c522ea6 (c522ea6): row 1 ok, row 2 FAIL, row 3 ok, row 4a FAIL, row 4b ok, row 5 ok; 163.1 s; busy before 5.8%
+2026-11-29T00:22:45.210Z 4 0ba1da9 (0ba1da9): row 1 ok, row 2 FAIL, row 3 ok, row 4a FAIL, row 4b ok, row 5 ok; 163.4 s; busy before 5%
+2026-11-29T00:25:30.161Z 5 c522ea6 (c522ea6): row 1 ok, row 2 FAIL, row 3 ok, row 4a FAIL, row 4b ok, row 5 ok; 163.5 s; busy before 3.9%
+2026-11-29T00:28:14.699Z 5 0ba1da9 (0ba1da9): row 1 ok, row 2 FAIL, row 3 ok, row 4a FAIL, row 4b ok, row 5 ok; 163.1 s; busy before 3.8%
+2026-11-29T00:28:14.699Z done

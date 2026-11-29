@@ -1,0 +1,26 @@
+2026-11-29T00:00:46.387Z QUEUED at once (the chair's ruling): no game; heavy-run --status (exit 0):
+heavy-run status (C:\Consonance\data), read only:
+  EXCLUSIVE HOLD: none
+  slot 1: free
+  slot 2: free
+
+2026-11-29T00:00:47.602Z machine before: {"t":"2026-11-29T00:00:46.596Z","game":[],"gameReadable":true,"hisApp":false,"contentManager":false,"busyPct":8.2,"locks":{"heavy-run.lock":null,"heavy-run.2.lock":null,"heavy-run.3.lock":null,"heavy-run.hold":null}}
+2026-11-29T00:00:47.603Z taking the exclusive hold (no slot) through heavy-run acquire(); it waits for any other hold to go
+2026-11-29T00:00:47.634Z HOLD TAKEN after 0 s: {"pid":15596,"seat":"a2122153","cmd":"E D678 N3: S9 sculpt-frame, c522ea6 against 0ba1da9 (D679) (the hold: sculpt-frame times only with BOTH slots held, so its two runs take the slots under this hold)","exclusive":true,"tree":"(not in a git tree)","started":"2026-11-29T00:00:47.634Z","token":"set","image":"node","holder_start":"2026-11-29T00:00:46.121Z"}
+2026-11-29T00:00:47.639Z started idle (cwd G:\consonance-scratch\e-d678t\ev): pid 5440
+2026-11-29T00:00:48.150Z the idle holder holds a slot
+2026-11-29T00:00:48.154Z started sf-session (cwd G:\consonance-scratch\e-d678t\wt-0ba1da9): pid 16660
+2026-11-29T00:00:48.617Z hold seen: {"pid":15596,"seat":"a2122153","cmd":"E D678 N3: S9 sculpt-frame, c522ea6 against 0ba1da9 (D679) (the hold: sculpt-frame times only with BOTH slots held, so its two runs take the slots under this hold)","timing":false,"alive":true,"mine":false}
+2026-11-29T00:00:48.617Z heavy-run.lock taken by mine: {"pid":5440,"seat":"a2122153","cmd":"E D678 N3: S9 sculpt-frame, c522ea6 against 0ba1da9 (D679): this slot held IDLE on purpose (sculpt-frame times only while BOTH slots are held, its bothSlots rule)","timing":true,"alive":true,"mine":false}
+2026-11-29T00:00:48.617Z heavy-run.2.lock taken by mine: {"pid":16660,"seat":"a2122153","cmd":"E D678 N3: S9 sculpt-frame, c522ea6 against 0ba1da9 (D679)","timing":true,"alive":true,"mine":false}
+2026-11-29T00:28:14.711Z sf-session exited 0 after 1647 s
+2026-11-29T00:28:15.111Z idle exited 0 after 1647 s
+2026-11-29T00:28:15.111Z the hold released
+2026-11-29T00:28:15.145Z after: heavy-run --status (exit 0):
+heavy-run status (C:\Consonance\data), read only:
+  EXCLUSIVE HOLD: none
+  slot 1: free
+  slot 2: free
+
+2026-11-29T00:28:16.378Z machine after: {"t":"2026-11-29T00:28:15.364Z","game":[],"gameReadable":true,"hisApp":false,"contentManager":false,"busyPct":3.6,"locks":{"heavy-run.lock":null,"heavy-run.2.lock":null,"heavy-run.3.lock":null,"heavy-run.hold":null}}
+2026-11-29T00:28:16.378Z session over; launched 2026-11-29T00:00:46.138Z (waited 1650 s in all)

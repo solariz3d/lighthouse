@@ -1,0 +1,22 @@
+2026-11-28T23:01:20.079Z start df: c522ea6-a = c522ea6 (0 changes) / c522ea6-b = c522ea6 (0 changes) / c522ea6 = c522ea6 (0 changes) / 0ba1da9 = 0ba1da9 (0 changes), 5 runs each, alternated; my token set
+2026-11-28T23:04:09.215Z 1 c522ea6-a (c522ea6): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167.7 s; busy before 7.1%
+2026-11-28T23:06:57.800Z 1 c522ea6-b (c522ea6): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167.1 s; busy before 4.3%
+2026-11-28T23:09:46.089Z 1 c522ea6 (c522ea6): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 166.8 s; busy before 3.8%
+2026-11-28T23:12:34.564Z 1 0ba1da9 (0ba1da9): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167 s; busy before 5.4%
+2026-11-28T23:15:23.152Z 2 c522ea6-a (c522ea6): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167.1 s; busy before 3.7%
+2026-11-28T23:18:11.577Z 2 c522ea6-b (c522ea6): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167 s; busy before 4.4%
+2026-11-28T23:20:59.909Z 2 c522ea6 (c522ea6): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 166.9 s; busy before 6.3%
+2026-11-28T23:23:48.388Z 2 0ba1da9 (0ba1da9): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167 s; busy before 3.6%
+2026-11-28T23:26:36.967Z 3 c522ea6-a (c522ea6): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167.1 s; busy before 3.5%
+2026-11-28T23:29:25.418Z 3 c522ea6-b (c522ea6): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167 s; busy before 7.6%
+2026-11-28T23:32:13.789Z 3 c522ea6 (c522ea6): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 166.9 s; busy before 6.4%
+2026-11-28T23:35:02.394Z 3 0ba1da9 (0ba1da9): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167.2 s; busy before 4.8%
+2026-11-28T23:38:25.895Z 4 c522ea6-a (c522ea6): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 202.1 s; busy before 5.3%
+2026-11-28T23:41:14.332Z 4 c522ea6-b (c522ea6): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167 s; busy before 5.6%
+2026-11-28T23:44:03.010Z 4 c522ea6 (c522ea6): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167.2 s; busy before 2.9%
+2026-11-28T23:46:51.348Z 4 0ba1da9 (0ba1da9): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 166.9 s; busy before 3.4%
+2026-11-28T23:49:39.979Z 5 c522ea6-a (c522ea6): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167.2 s; busy before 3.5%
+2026-11-28T23:52:28.485Z 5 c522ea6-b (c522ea6): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167.1 s; busy before 7.7%
+2026-11-28T23:55:16.899Z 5 c522ea6 (c522ea6): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167 s; busy before 6.2%
+2026-11-28T23:58:05.197Z 5 0ba1da9 (0ba1da9): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 166.9 s; busy before 5.3%
+2026-11-28T23:58:05.197Z done

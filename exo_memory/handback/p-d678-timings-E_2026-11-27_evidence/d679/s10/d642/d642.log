@@ -1,0 +1,32 @@
+2026-11-28T23:58:08.608Z start d642: c522ea6 = c522ea6 (0 changes) / 0ba1da9 = 0ba1da9 (0 changes), 15 runs each, alternated; my token set
+2026-11-28T23:58:13.297Z 1 c522ea6 (c522ea6): ratio 2.09 (rolling 7, early 3.4) fail; 3.3 s; busy before 3.1%
+2026-11-28T23:58:17.994Z 1 0ba1da9 (0ba1da9): ratio 1.9 (rolling 6.5, early 3.4) pass; 3.3 s; busy before 4.8%
+2026-11-28T23:58:22.833Z 2 c522ea6 (c522ea6): ratio 2.2 (rolling 8, early 3.6) fail; 3.4 s; busy before 2.6%
+2026-11-28T23:58:27.545Z 2 0ba1da9 (0ba1da9): ratio 1.88 (rolling 6.5, early 3.4) pass; 3.3 s; busy before 3.8%
+2026-11-28T23:58:32.232Z 3 c522ea6 (c522ea6): ratio 1.84 (rolling 6.5, early 3.5) pass; 3.3 s; busy before 6.5%
+2026-11-28T23:58:36.912Z 3 0ba1da9 (0ba1da9): ratio 1.96 (rolling 7.1, early 3.6) pass; 3.2 s; busy before 3.1%
+2026-11-28T23:58:41.746Z 4 c522ea6 (c522ea6): ratio 1.82 (rolling 7.5, early 4.1) pass; 3.4 s; busy before 5%
+2026-11-28T23:58:46.455Z 4 0ba1da9 (0ba1da9): ratio 2.12 (rolling 7.2, early 3.4) fail; 3.3 s; busy before 3.2%
+2026-11-28T23:58:51.294Z 5 c522ea6 (c522ea6): ratio 2.1 (rolling 7.7, early 3.7) fail; 3.4 s; busy before 4.5%
+2026-11-28T23:58:56.173Z 5 0ba1da9 (0ba1da9): ratio 1.83 (rolling 7, early 3.8) pass; 3.5 s; busy before 2.6%
+2026-11-28T23:59:00.988Z 6 c522ea6 (c522ea6): ratio 1.78 (rolling 6.9, early 3.9) pass; 3.4 s; busy before 3.7%
+2026-11-28T23:59:05.679Z 6 0ba1da9 (0ba1da9): ratio 2.07 (rolling 7.3, early 3.5) fail; 3.2 s; busy before 2.8%
+2026-11-28T23:59:10.492Z 7 c522ea6 (c522ea6): ratio 1.71 (rolling 6.8, early 4) pass; 3.4 s; busy before 6%
+2026-11-28T23:59:15.215Z 7 0ba1da9 (0ba1da9): ratio 1.84 (rolling 6.6, early 3.6) pass; 3.3 s; busy before 3%
+2026-11-28T23:59:20.063Z 8 c522ea6 (c522ea6): ratio 1.83 (rolling 7, early 3.8) pass; 3.4 s; busy before 4.7%
+2026-11-28T23:59:24.949Z 8 0ba1da9 (0ba1da9): ratio 1.75 (rolling 6.8, early 3.9) pass; 3.4 s; busy before 5.9%
+2026-11-28T23:59:29.796Z 9 c522ea6 (c522ea6): ratio 1.9 (rolling 8.1, early 4.3) pass; 3.4 s; busy before 4.2%
+2026-11-28T23:59:34.611Z 9 0ba1da9 (0ba1da9): ratio 1.92 (rolling 6.8, early 3.6) pass; 3.4 s; busy before 3.8%
+2026-11-28T23:59:39.454Z 10 c522ea6 (c522ea6): ratio 2.13 (rolling 7.4, early 3.5) fail; 3.4 s; busy before 2.7%
+2026-11-28T23:59:44.327Z 10 0ba1da9 (0ba1da9): ratio 1.77 (rolling 6.9, early 3.9) pass; 3.4 s; busy before 6.2%
+2026-11-28T23:59:49.058Z 11 c522ea6 (c522ea6): ratio 2.03 (rolling 6.9, early 3.4) fail; 3.3 s; busy before 4.9%
+2026-11-28T23:59:53.952Z 11 0ba1da9 (0ba1da9): ratio 1.73 (rolling 6.9, early 4) pass; 3.4 s; busy before 3.9%
+2026-11-28T23:59:58.766Z 12 c522ea6 (c522ea6): ratio 1.79 (rolling 6.8, early 3.8) pass; 3.4 s; busy before 3.8%
+2026-11-29T00:00:03.589Z 12 0ba1da9 (0ba1da9): ratio 1.94 (rolling 7.3, early 3.7) pass; 3.4 s; busy before 3.9%
+2026-11-29T00:00:08.322Z 13 c522ea6 (c522ea6): ratio 1.87 (rolling 6.5, early 3.5) pass; 3.3 s; busy before 4.2%
+2026-11-29T00:00:13.157Z 13 0ba1da9 (0ba1da9): ratio 1.75 (rolling 7.1, early 4.1) pass; 3.4 s; busy before 3.1%
+2026-11-29T00:00:17.819Z 14 c522ea6 (c522ea6): ratio 2.2 (rolling 7.4, early 3.4) fail; 3.2 s; busy before 3.3%
+2026-11-29T00:00:22.633Z 14 0ba1da9 (0ba1da9): ratio 1.79 (rolling 7, early 3.9) pass; 3.4 s; busy before 4.6%
+2026-11-29T00:00:27.423Z 15 c522ea6 (c522ea6): ratio 1.7 (rolling 6.8, early 4) pass; 3.4 s; busy before 2.9%
+2026-11-29T00:00:32.129Z 15 0ba1da9 (0ba1da9): ratio 1.65 (rolling 6.9, early 4.2) pass; 3.3 s; busy before 2.9%
+2026-11-29T00:00:32.129Z done

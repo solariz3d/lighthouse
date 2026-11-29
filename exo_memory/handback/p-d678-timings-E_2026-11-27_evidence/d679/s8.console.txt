@@ -1,0 +1,19 @@
+2026-11-28T22:58:15.139Z QUEUED at once (the chair's ruling): no game; heavy-run --status (exit 0):
+heavy-run status (C:\Consonance\data), read only:
+  EXCLUSIVE HOLD: none
+  slot 1: held by 0845a868 pid 424 (C D679: mutate-gen-consumer.js mutants 20-23, since 2026-11-28T22:51:49.435Z)
+  slot 2: free
+
+2026-11-28T22:58:17.153Z machine before: {"t":"2026-11-28T22:58:16.143Z","game":[],"gameReadable":true,"hisApp":false,"contentManager":false,"busyPct":11.1,"locks":{"heavy-run.lock":{"pid":424,"seat":"0845a868","cmd":"C D679: mutate-gen-consumer.js mutants 20-23","timing":false,"alive":true,"mine":false},"heavy-run.2.lock":null,"heavy-run.3.lock":null,"heavy-run.hold":null}}
+2026-11-28T22:58:17.159Z started df-session (cwd G:\consonance-scratch\e-d678t\wt-c522ea6): pid 9760
+2026-11-28T22:58:18.170Z hold seen: {"pid":9760,"seat":"a2122153","cmd":"E D678 N3: S8 drag-frame, the row 9 A/A and the pair c522ea6 against 0ba1da9 (D679)","timing":false,"alive":true,"mine":false}
+2026-11-28T23:01:19.905Z heavy-run.lock taken by mine: {"pid":9760,"seat":"a2122153","cmd":"E D678 N3: S8 drag-frame, the row 9 A/A and the pair c522ea6 against 0ba1da9 (D679)","timing":true,"alive":true,"mine":false}
+2026-11-28T23:58:05.208Z df-session exited 0 after 3588 s
+2026-11-28T23:58:05.242Z after: heavy-run --status (exit 0):
+heavy-run status (C:\Consonance\data), read only:
+  EXCLUSIVE HOLD: none
+  slot 1: free
+  slot 2: free
+
+2026-11-28T23:58:06.473Z machine after: {"t":"2026-11-28T23:58:05.458Z","game":[],"gameReadable":true,"hisApp":false,"contentManager":false,"busyPct":3.9,"locks":{"heavy-run.lock":null,"heavy-run.2.lock":null,"heavy-run.3.lock":null,"heavy-run.hold":null}}
+2026-11-28T23:58:06.473Z session over; launched 2026-11-28T22:58:14.717Z (waited 3592 s in all)

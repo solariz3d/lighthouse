@@ -1,0 +1,8 @@
+2026-11-28T22:58:14.470Z chain start; status: {"t":"2026-11-28T22:58:13.466Z","game":[],"gameReadable":true,"hisApp":false,"contentManager":false,"busyPct":13.3,"locks":{"heavy-run.lock":{"pid":424,"seat":"0845a868","cmd":"C D679: mutate-gen-consumer.js mutants 20-23","timing":false,"alive":true,"mine":false},"heavy-run.2.lock":null,"heavy-run.3.lock":null,"heavy-run.hold":null}}
+2026-11-28T22:58:14.690Z started s8: pid 30284
+2026-11-28T23:58:06.482Z s8 exited 0 after 3592 s
+2026-11-28T23:58:06.712Z started s10: pid 28688
+2026-11-29T00:00:45.900Z s10 exited 0 after 159 s
+2026-11-29T00:00:46.113Z started s9: pid 15596
+2026-11-29T00:28:16.385Z s9 exited 0 after 1650 s
+2026-11-29T00:28:16.385Z chain done
