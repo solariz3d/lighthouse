@@ -1,0 +1,89 @@
+{"label":"grabs flat #0","pieces":0,"kinds":"","carried":0,"rounded":0,"hitSame":true,"ok":false,"dPlan":[],"dHit":[],"dSeg":["toSegments threw EMPTY"]}
+{"label":"grabs flat #1","pieces":6,"kinds":"rrrrrr","carried":0,"rounded":0,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs flat #2","pieces":6,"kinds":"rrrrrr","carried":0,"rounded":0,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs flat #3","pieces":6,"kinds":"rrrrrr","carried":0,"rounded":0,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs flat #4","pieces":6,"kinds":"rrrrrr","carried":0,"rounded":0,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs flat #5","pieces":6,"kinds":"rrrrrr","carried":0,"rounded":0,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs flat #6","pieces":6,"kinds":"rrrrrr","carried":0,"rounded":0,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs flat #7","pieces":6,"kinds":"rrrrrr","carried":0,"rounded":0,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs flat #8","pieces":6,"kinds":"rrrrrr","carried":0,"rounded":0,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs flat #9","pieces":6,"kinds":"rrrrrr","carried":0,"rounded":0,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs flat #10","pieces":6,"kinds":"rrrrrr","carried":0,"rounded":0,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs flat #11","pieces":6,"kinds":"rrrrrr","carried":0,"rounded":0,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs B- #0","pieces":0,"kinds":"","carried":0,"rounded":0,"hitSame":true,"ok":false,"dPlan":[],"dHit":[],"dSeg":["toSegments threw EMPTY"]}
+{"label":"grabs B- #1","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs B- #2","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs B- #3","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs B- #4","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs B- #5","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs B- #6","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs B- #7","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs B- #8","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs B- #9","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs B- #10","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs B- #11","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs B+ #0","pieces":0,"kinds":"","carried":0,"rounded":0,"hitSame":true,"ok":false,"dPlan":[],"dHit":[],"dSeg":["toSegments threw EMPTY"]}
+{"label":"grabs B+ #1","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs B+ #2","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs B+ #3","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs B+ #4","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs B+ #5","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs B+ #6","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs B+ #7","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs B+ #8","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs B+ #9","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs B+ #10","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"grabs B+ #11","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"tube between banked","pieces":6,"kinds":"rrrTTT","carried":1,"rounded":1,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"tube between banked, grabs #0","pieces":0,"kinds":"","carried":0,"rounded":0,"hitSame":true,"ok":false,"dPlan":[],"dHit":[],"dSeg":["toSegments threw EMPTY"]}
+{"label":"tube between banked, grabs #1","pieces":6,"kinds":"rrrTTT","carried":1,"rounded":1,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"tube between banked, grabs #2","pieces":6,"kinds":"rrrTTT","carried":1,"rounded":1,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"tube between banked, grabs #3","pieces":6,"kinds":"rrrTTT","carried":1,"rounded":1,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"banked tube","pieces":5,"kinds":"rrTTT","carried":1,"rounded":1,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"banked tube, grabs #0","pieces":0,"kinds":"","carried":0,"rounded":0,"hitSame":true,"ok":false,"dPlan":[],"dHit":[],"dSeg":["toSegments threw EMPTY"]}
+{"label":"banked tube, grabs #1","pieces":5,"kinds":"rrTTT","carried":1,"rounded":1,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"banked tube, grabs #2","pieces":5,"kinds":"rrTTT","carried":1,"rounded":1,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"banked tube, grabs #3","pieces":5,"kinds":"rrTTT","carried":1,"rounded":1,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"flight #0","pieces":0,"kinds":"","carried":0,"rounded":0,"hitSame":true,"ok":false,"dPlan":[],"dHit":[],"dSeg":["toSegments threw EMPTY"],"msg":"Jump placed: move its landing by hand."}
+{"label":"flight #1","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"flight #2","pieces":10,"kinds":"rrrrrrrrFr","carried":3,"rounded":3,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"flight #3","pieces":11,"kinds":"rrrrrrrrFrr","carried":4,"rounded":4,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"flight #4","pieces":12,"kinds":"rrrrrrrrFrrr","carried":5,"rounded":5,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"flight #5","pieces":12,"kinds":"rrrrrrrrFrrr","carried":5,"rounded":5,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"refine B- piece 2 roundOnce false","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[],"knotsBefore":7,"knotsAfter":19}
+{"label":"refine B- piece 2 roundOnce true","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[],"knotsBefore":7,"knotsAfter":19}
+{"label":"refine B- piece 3 roundOnce false","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[],"knotsBefore":7,"knotsAfter":19}
+{"label":"refine B- piece 3 roundOnce true","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[],"knotsBefore":7,"knotsAfter":19}
+{"label":"refine B- piece 5 roundOnce false","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[],"knotsBefore":7,"knotsAfter":19}
+{"label":"refine B- piece 5 roundOnce true","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[],"knotsBefore":7,"knotsAfter":19}
+{"label":"refine after grab B-","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"refine Bhold piece 2 roundOnce false","pieces":9,"kinds":"rrrrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[],"knotsBefore":7,"knotsAfter":19}
+{"label":"refine Bhold piece 2 roundOnce true","pieces":9,"kinds":"rrrrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[],"knotsBefore":7,"knotsAfter":19}
+{"label":"refine Bhold piece 3 roundOnce false","pieces":9,"kinds":"rrrrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[],"knotsBefore":7,"knotsAfter":19}
+{"label":"refine Bhold piece 3 roundOnce true","pieces":9,"kinds":"rrrrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[],"knotsBefore":7,"knotsAfter":19}
+{"label":"refine Bhold piece 5 roundOnce false","pieces":9,"kinds":"rrrrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[],"knotsBefore":7,"knotsAfter":19}
+{"label":"refine Bhold piece 5 roundOnce true","pieces":9,"kinds":"rrrrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[],"knotsBefore":7,"knotsAfter":19}
+{"label":"refine after grab Bhold","pieces":9,"kinds":"rrrrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"walk even step 0","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"walk even step 1","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"walk even step 2","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"walk even step 3","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"walk even step 4","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"walk even2 step 0","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"walk even2 step 1","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"walk 0 undo","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[],"msg":"undid: pieces p2, p3, p4, p5… reshaped"}
+{"label":"walk 1 undo","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[],"msg":"undid: pieces p2, p3, p4, p5… reshaped"}
+{"label":"walk 2 undo","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[],"msg":"undid: pieces p6, p7 reshaped"}
+{"label":"walk 3 undo","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[],"msg":"undid: pieces p5, p6 reshaped"}
+{"label":"walk 4 redo","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[],"msg":"redid: pieces p5, p6 reshaped"}
+{"label":"walk 5 redo","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[],"msg":"redid: pieces p6, p7 reshaped"}
+{"label":"walk 6 undo","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[],"msg":"undid: pieces p6, p7 reshaped"}
+{"label":"walk grab after undo","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"walk undo that grab","pieces":7,"kinds":"rrrrrrr","carried":2,"rounded":2,"hitSame":true,"ok":true,"dPlan":[],"dHit":[],"dSeg":[]}
+{"label":"walk opened","r1":true,"r2":true,"said":"Even: 13.5 m wide from 0.20 km to 0.44 km, back to the road within 50 m either s"}
+{"label":"rotation of 20","docs":20,"askedAgain":60,"sameObjectAgain":0,"differing":0}
+{"label":"edge: getter","note":"not a builder document","keptStale":true,"staleDiffers":true}
+{"label":"edge: hidden knots","note":"not a builder document","keptAfterWrite":true}
+{"label":"edge: a cycle under a frozen top","note":"not a builder document; not frozen all the way down","result":"planned"}
+{"label":"write into a plan","fromStrictEntry":"threw TypeError","fromStrictArray":"threw TypeError","fromSloppy":"dropped silently","stillThere":true}
+{"label":"TOTAL","rows":83,"bad":6}
