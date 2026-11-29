@@ -110,3 +110,4 @@ tentative yes. Both go forward on branches with pictures for his eye before anyt
 ## 2026-11-29 01:02 (D), his first hands-on with the combined build 0ba1da9
 
 - His words: "sculpting might be a chill first iteration that isnt dog water"
+- 01:06: "I defintelly think it could be better, but more testing is required for sure, i have a feeling its already at a good state and i need to just learn to use it effectively, besides the sculpt what else should i test"
