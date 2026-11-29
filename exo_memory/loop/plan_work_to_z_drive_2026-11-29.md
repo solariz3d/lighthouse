@@ -54,6 +54,13 @@ before its copy verifies. Destination root: `Z:\consonance\`.
    - `node consonance/tools/portable-paths.js` lists the known sites;
    - its own packet, prove it, with a dry run and a rollback;
    - `lighthouse\consonance\src-tauri\target` (18 GB, a build cache) is not copied; it rebuilds on Z:.
+6b. **The Third Place's tools**, when it rings that they are free (its message, 01:20):
+    - `C:\Consonance\blender` (portable) moves to `Z:\consonance\tools\blender`.
+    - `C:\Consonance\film-env` is **made again** on Z:, not moved, because a venv carries absolute paths. Same Python 3.12.10 and the
+      same package versions (torch 2.14.1+cu130, numpy 2.5.5, soundfile 0.14.0, pillow 13.0.0). Then its `in_concert` copies move
+      beside it.
+    - **mts** (all of it, not only what_arrives) moves only when the Third Place rings that nothing of its holds a path into it. Its
+      render, its painters and its join use absolute G: paths.
 7. **Timings re-baselined:** every registered timing comparison (D642, drag-frame, sculpt-frame, the Even fixture rows) was read
    with the checkouts on C: and G:. After the move, the first timing session runs a new base on Z: before comparing anything. A
    build from the HDD is slower; the bars are about the app, not the build.
