@@ -120,6 +120,28 @@ paint material first, so the indices differ by one and the names do not.
 - **U5:** "the worker runs out of memory on a long track". Then no edge is drawn and the HUD says why; the page stays.
 - **Degenerating:** an equality row that was never red, a cut widened after the timing to pass, or the composition left twice after the merge.
 
+### 1.7 The shared signature: O's answer to A's proposal (the chair's relay of 07:13Z, delivered to O 07:57Z)
+
+**Yes, as proposed.** The preview calls A's functions as they are. It needs no geometry-only entry and no entry without a scene: the worker runs the export's own
+scene functions on its own lean mesh (`app/preview/edgejob.js`), so whatever `withUnderskin` and `withApron` take, the preview takes too.
+
+What the merge needs, all on my side or at the merge, none of it in A's files:
+1. `src/export/edgelay.js` `layEdge` becomes
+   `const a = apronSettingsOf(o); withApron(withUnderskin(scene, mesh, segs, { depthM: a.depthM }), mesh, segs, { widthM: a.widthM, slopeDeg: a.slopeDeg, depthM: a.depthM, lane })`,
+   then `withLightHull` as now. The light hull reads no depth or slope constant (`lighthull.js:34-35` takes only `ringCells` and `RUN_COLUMNS`), so it needs nothing new.
+2. **One question for A, the only one:** do `apronSettingsOf(o)`'s option keys equal the document field names (`edgeApronM`, `edgeApronSlopeDeg`, `undersideDepthM`)? If yes,
+   `edgeOptsOf(doc)` copies the set fields and `coreshell.js` spreads it into the export options (`opts = { ...edgeOptsOf(doc()), ...opts }`), so a value set in the document
+   reaches the export and the preview by one path. If A's keys differ, `edgeOptsOf` maps to A's, and I need the names.
+3. `edgeReachM(o)` (how far a change of road can move the edge, used by the stale rule) becomes `apronSettingsOf(o).widthM + apronSettingsOf(o).depthM`. Today it is the width plus
+   `UNDERSKIN_OFFSET_M` (1.5). A deeper underside must widen what is hidden after an edit, or a stale skin could show beside moved road.
+   inferred: the depth bounds the skin's horizontal reach (it hangs along the road's normal, `underskin.js:46`); measured only at today's 1.5.
+4. At the merge, `fromwords.js`'s `withApron(withUnderskin(…))` line becomes one `layEdge(boxed, mesh, segs, o, laneSpan)` call, so the composition exists once. The
+   falsifier stays as registered (§1.2): the merged branch still calls `withApron(` from `fromwords.js` directly.
+5. My row 1 (preview against export, 1e-6 m) gains a case with a slope and a depth set, once A's fields exist. Then A's values are proven to reach the preview.
+
+checked: `grep -n "require|UNDERSKIN_OFFSET_M|function withLightHull" src/export/lighthull.js` (wt, 0ba1da9) → requires `ringCells` and `RUN_COLUMNS` only, no offset constant.
+checked: `exo_memory/handback/p-d680-apron-tunable-A_2026-11-29.md:26-37, 142` → the fields, the resolver, and A's note that the signature is agreed.
+
 ## 2. Results
 
 *(after the code)*
