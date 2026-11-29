@@ -1,0 +1,1 @@
+scan hits on a config-kind publisher field: [{"cls":"IDENTITY","why":"the keeper's public handle (the consumer repo, solariz3d/consonance, is its own name)","rel":"consonance/src-tauri/tauri.conf.json","line":2,"text":"\"publisher\": \"solariz3d\"","n":1}]

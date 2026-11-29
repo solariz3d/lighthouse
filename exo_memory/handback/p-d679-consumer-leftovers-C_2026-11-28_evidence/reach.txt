@@ -1,0 +1,38 @@
+== lh-d679-base 4f189e3a gen-consumer.js sha256 7f698288f31fa19d
+tree G:\consonance-scratch\lh-d679-base
+collect(): 552 entries; under research/t180_: 9
+  EXCLUDED exo_memory/research/t180_be_like_water_2026-09-28.md
+  EXCLUDED exo_memory/research/t180_car_how_it_works_2026-11-27.md
+  EXCLUDED exo_memory/research/t180_cars_body_against_box_2026-11-27.md
+  EXCLUDED exo_memory/research/t180_cars_clipping_potential_2026-11-27.md
+  EXCLUDED exo_memory/research/t180_math_tools_2026-09-28.md
+  EXCLUDED exo_memory/research/t180_soft_contact_simulation_2026-11-27.md
+  EXCLUDED exo_memory/research/t180_track_mathematics_2026-09-28.md
+  EXCLUDED exo_memory/research/t180_what_separates_a_break_2026-11-27.md
+  EXCLUDED exo_memory/research/t180_why_a_car_goes_through_a_road_2026-11-27.md
+collected from inside a research/ subfolder: 0
+collected with _evidence in the path (source or destination): 0
+manifest dir rules under exo_memory/research: exo_memory/research match /\.md$/
+  on disk: exo_memory/research/t180_soft_contact_simulation_2026-11-27_evidence/ (9 files)
+  on disk: exo_memory/research/t180_what_separates_a_break_2026-11-27_evidence/ (32 files)
+shipped: 484; shipped under research/t180_ (source or destination): 0
+research/ notes shipped: 27
+== lh-d679-c 4f189e3a + the D679 change, gen-consumer.js sha256 7da76eb1efda2651
+tree G:\consonance-scratch\lh-d679-c
+collect(): 552 entries; under research/t180_: 9
+  EXCLUDED exo_memory/research/t180_be_like_water_2026-09-28.md
+  EXCLUDED exo_memory/research/t180_car_how_it_works_2026-11-27.md
+  EXCLUDED exo_memory/research/t180_cars_body_against_box_2026-11-27.md
+  EXCLUDED exo_memory/research/t180_cars_clipping_potential_2026-11-27.md
+  EXCLUDED exo_memory/research/t180_math_tools_2026-09-28.md
+  EXCLUDED exo_memory/research/t180_soft_contact_simulation_2026-11-27.md
+  EXCLUDED exo_memory/research/t180_track_mathematics_2026-09-28.md
+  EXCLUDED exo_memory/research/t180_what_separates_a_break_2026-11-27.md
+  EXCLUDED exo_memory/research/t180_why_a_car_goes_through_a_road_2026-11-27.md
+collected from inside a research/ subfolder: 0
+collected with _evidence in the path (source or destination): 0
+manifest dir rules under exo_memory/research: exo_memory/research match /\.md$/
+  on disk: exo_memory/research/t180_soft_contact_simulation_2026-11-27_evidence/ (9 files)
+  on disk: exo_memory/research/t180_what_separates_a_break_2026-11-27_evidence/ (32 files)
+shipped: 475; shipped under research/t180_ (source or destination): 0
+research/ notes shipped: 18

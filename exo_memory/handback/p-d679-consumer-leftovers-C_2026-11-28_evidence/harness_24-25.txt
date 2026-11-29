@@ -1,0 +1,6 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+  CAUGHT      RESIDUAL: the templated private-tree path stops being rewritten
+  CAUGHT      RESIDUAL: the templated form drops out of the MACHINE leak class
+
+  applied 2 · caught 2 · NOT APPLIED 0  (mutants 24-25 of 26)
+chunk 24-25: harness exit 0; generator is the green file after: true

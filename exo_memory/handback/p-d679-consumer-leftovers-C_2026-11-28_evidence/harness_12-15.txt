@@ -1,0 +1,8 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+  CAUGHT      the coordinate substitution is removed (latitude ships)
+  CAUGHT      unportable fixtures stop being reported (silent again)
+  CAUGHT      RE-POINT: the tools predicate reverts, reopening three gaps and disarming entry 1
+  CAUGHT      RE-POINT: entry 1 declares itself UNREACHABLE again while a rule reaches it
+
+  applied 4 · caught 4 · NOT APPLIED 0  (mutants 12-15 of 26)
+chunk 12-15: harness exit 0; generator is the green file after: true
