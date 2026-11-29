@@ -2,7 +2,7 @@
   "_": "Exemption list for portable-paths.js. Every entry is a site that EXISTS today. A site not listed here fails the guard. Removing a site from the code and re-running --update is always welcome; adding one requires a deliberate --update and shows up in the diff.",
   "generated_by": "node consonance/tools/portable-paths.js --update",
   "counts": {
-    "BENIGN-TEST": 432,
+    "BENIGN-TEST": 437,
     "BENIGN-FIXTURE": 15,
     "REVIEW": 8,
     "DISGUISED": 15,
@@ -10,8 +10,8 @@
     "FATAL-USER": 7,
     "FATAL-DEFAULT": 8,
     "FATAL-TEST-READ": 2,
-    "FATAL-SHIPPED-INSTRUCTION": 1,
-    "BENIGN-RECORD": 2
+    "BENIGN-RECORD": 2,
+    "FATAL-SHIPPED-INSTRUCTION": 1
   },
   "sites": [
     {
@@ -2384,6 +2384,34 @@
       "file": "consonance/tools/heavy-run.test.js",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
+      "text": "assert.match(a.text, /could not read the free space of C:\\\\ \\(ENOENT\\)/);",
+      "key": "consonance/tools/heavy-run.test.js\u0000assert.match(a.text, /could not read the free space of C:\\\\ \\(ENOENT\\)/);\u0000#1"
+    },
+    {
+      "file": "consonance/tools/heavy-run.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert.match(f.text, /^DISK FLOOR: ok — C:\\\\ 277\\.6 GB free; scratch root C:\\\\scr 0\\.5 GB/);",
+      "key": "consonance/tools/heavy-run.test.js\u0000assert.match(f.text, /^DISK FLOOR: ok — C:\\\\ 277\\.6 GB free; scratch root C:\\\\scr 0\\.5 GB/);\u0000#1"
+    },
+    {
+      "file": "consonance/tools/heavy-run.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert.match(f.text, /C:\\\\ has 42\\.5 GB free, under 50 GB/);",
+      "key": "consonance/tools/heavy-run.test.js\u0000assert.match(f.text, /C:\\\\ has 42\\.5 GB free, under 50 GB/);\u0000#1"
+    },
+    {
+      "file": "consonance/tools/heavy-run.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert.match(f.text, /scratch root C:\\\\scr holds 123\\.4 GB, over 100 GB/);",
+      "key": "consonance/tools/heavy-run.test.js\u0000assert.match(f.text, /scratch root C:\\\\scr holds 123\\.4 GB, over 100 GB/);\u0000#1"
+    },
+    {
+      "file": "consonance/tools/heavy-run.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
       "text": "assert.match(logs.join('\\n'), /could not read the free space of G:\\\\ \\(ENOENT\\); not checked/);",
       "key": "consonance/tools/heavy-run.test.js\u0000assert.match(logs.join('\\n'), /could not read the free space of G:\\\\ \\(ENOENT\\); not checked/);\u0000#1"
     },
@@ -2414,6 +2442,13 @@
       "verdict": "BENIGN-TEST",
       "text": "assert.strictEqual(logs.length, 1); assert.match(logs[0], /WARNING: C:\\\\ has 30\\.0 GB free, under 50 GB/);",
       "key": "consonance/tools/heavy-run.test.js\u0000assert.strictEqual(logs.length, 1); assert.match(logs[0], /WARNING: C:\\\\ has 30\\.0 GB free, under 50 GB/);\u0000#1"
+    },
+    {
+      "file": "consonance/tools/heavy-run.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "const fakeFloor = (freeGb, scratchGb, extra = {}) => H.diskFloor({ drive: 'C:\\\\', root: 'C:\\\\scr', free: () => freeGb * GB, size: () => ({ bytes: scratchGb * GB }), ...extra });",
+      "key": "consonance/tools/heavy-run.test.js\u0000const fakeFloor = (freeGb, scratchGb, extra = {}) => H.diskFloor({ drive: 'C:\\\\', root: 'C:\\\\scr', free: () => freeGb * GB, size: () => ({ bytes: scratchGb * GB }), ...extra });\u0000#1"
     },
     {
       "file": "consonance/tools/heavy-run.test.js",
