@@ -144,7 +144,177 @@ checked: `exo_memory/handback/p-d680-apron-tunable-A_2026-11-29.md:26-37, 142` �
 
 ## 2. Results
 
-*(after the code)*
+**In one line:** the preview now draws the apron's top, its join and the underside skin, built off the page by the export's own composition (one file,
+`src/export/edgelay.js`), in the export's materials, within 800 m of the eye. It equals the export to 0 m on the fixtures and on 25 of his tracks. A changed stretch is
+hidden until the new edge arrives, and the rest stays drawn. On his 25 km laps that wait is 17-19 s, against the 15 s I registered (P3 missed).
+Tip: t180 `d680-apron-preview-o` at **`46a00ca`**, pushed (push-gate allow, privacyScan found [], keyscan of the 784 published lines {}, control > 0; `git ls-remote origin d680-apron-preview-o` → 46a00ca7). No install, no release, no merge.
+
+### 2.1 What was built (t180 branch `d680-apron-preview-o`, from 0ba1da9)
+
+- **`src/export/edgelay.js`** (new): the export's edge composition, in one place.
+  - `layEdge(scene, mesh, segs, o, lane)` is `withUnderskin`, then `withApron({ widthM, lane })`, then `withLightHull` (unless `o.lightHull === false`): the call
+    `fromwords.js:317-319` makes.
+  - `edgeScene(…)` is `layEdge`, then `flattenForAc`, then `weldSeams`, then `weldApronJoints`, keeping only the edge classes, then `mergeForAc`.
+  - `edgeOptsOf(doc)` copies the document's set edge fields by the agreed keys (`edgeApronM`, `edgeApronSlopeDeg`, `undersideDepthM`; §1.7, the chair's 07:59Z relay).
+  - `edgeReachM(o)` = the apron's width + the underside's depth (defaults 2 + 1.5): how far a change of road can move the edge.
+  - **Until the merge**, `layEdge` reads only `edgeApronM`, as the export does at 0ba1da9. `fromwords.js` (A's file) is not touched, so the export still composes
+    its own call. That is the one copy left, and it closes at the merge (§2.7).
+- **`app/preview/edgejob.js`, `edgeworker.js`, `edgerunner.js`** (new): the edge built off the page in one warm worker, through those functions.
+  - The job resolves the document as the overlap check does, builds the path as the export does (step 2, closed as the track is), and uses a lean mesh (the
+    edge reads only the road's own vertices; equal to the full mesh's, measured in §1.1). It lays the pit lane as `laneForExport` lays it.
+  - Its arrays are transferred to the page, never copied back.
+- **`app/preview/edgelayer.js`** (new): which part of the last built edge may still be drawn while a newer one is building (2.3).
+- **`app/preview/renderer.js`**: a new frame input, `extras.edge = { batches, materialOf, far }`. It is drawn after the road, in both looks, only the chunks
+  whose box lies within `far` of the eye. It never goes through `chunksOf`.
+- **`app/preview/preview.js`**:
+  - The layer is told the document on each refresh, and the frame passes the edge with `far: LOD_FAR` (800 m).
+  - The apron's material is `apronMaterial(road)` of the road material the preview itself draws; the skin's is the export's `t180b_underskin`.
+  - The packet's "the road's asphalt a little darker; the skin's dark" is the export's own rule, not a second one.
+- **`app/preview/index.js`**: the runner is made at mount. A page with no Web Worker draws no edge, and the HUD says "apron not shown: <why>".
+- **`MAP.md`**: lines for the five new files. **`CHANGELOG.md`**: one entry, quoting his 01:10.
+
+### 2.2 The rows: red first, then green
+
+All in `app/test/edge-preview.test.js` (new):
+- **Row 1, equality to 1e-6 m**, in 4 cases:
+  - F1 closed;
+  - F1 with a 3.5 m apron;
+  - light-hull, open, against the TEST export;
+  - level-end, open with a pit lane.
+- **Edge options:** the keys, and the reach growing with depth.
+- **Row 2:** the far cut, in both looks.
+- **Row 3, stale**, in 5 cases:
+  - an open track grows by a piece;
+  - F1 banked in its middle;
+  - a sculpt drag;
+  - other edge options;
+  - one job at a time.
+- **Row 4:** the live preview hands the renderer the edge of the document on screen, in the export's shade.
+- **Row 5:** the runner, the failed document, and a page with no Worker.
+
+Red at 0ba1da9: the preview had no edge, so every row failed on its first assertion. The edge-options row was red on its own (actual `{ edgeApronM: 3 }`), after a
+first red that was my syntax error (below).
+
+checked: `node --test app/test/edge-preview.test.js app/test/preview.test.js app/test/preview-lod.test.js` (wt, final files) → tests 106, pass 106, fail 0
+(`C:/…/scratchpad/d680/tap-touched-2.txt`).
+
+### 2.3 The stale rule, as built
+
+- While a newer edge builds, the last one is drawn **per run of 256 vertices** (`RUN_V`).
+- A run is hidden when its box lies within `edgeReachM + 0.5 m` of any road that changed. The changed road is found by comparing each piece's road vertices,
+  old against new.
+- On an open track, the old end faces count as changed: an append changes the export's end faces (§1, the row-3 v1 premise was wrong).
+- The decision is made once per document update, not per frame. A drag is judged once per drag key.
+- A document with other edge options hides the whole last edge: its shape differs everywhere.
+- **U2's unit:** every vertex drawn while stale lies within **0.04 m** (2 × the light hull's LIGHT_TOL_M) of the new edge's surface. Chosen after measuring:
+  - exact vertex identity is impossible, because the light hull re-picks its rows;
+  - in diag4, 4,734 vertices sat over 0.04 m near a change (max 2.35 m), and real moves reach 1.996 m.
+- **U3 part-miss, as registered:** a sculpt in the middle moves all the road after it, so the edge after it is hidden until the new one arrives.
+
+### 2.4 Predictions, scored
+
+- **P1, held.** Equal, and exactly 0, not merely under 1e-6:
+  - row 1, 4 cases;
+  - row 4 local, **25 of his tracks compared, all equal, worst 0 m, 10,399,250 vertices**;
+  - ELYSIUM (the registered row-1 case, run on its own): **equal, worst 0 m, 144 chunks, 1,218,795 vertices**, a closed lap with a pit lane through the real export. The job took 18,144 ms in node, the export 71,304 ms, heap 1,721 MB.
+    checked: `C:/…/scratchpad/d680/row4ely2.out` → `{"tracks":1,"equal":1,"notEqual":0,"skipped":0}`.
+  - Not compared:
+    - t27 does not open (BAD_DOC, schema);
+    - **t14 is refused by the export** (validation red: downforce-ray-gap), and by the TEST export too ("this track is closed"), so no export exists to compare
+      against.
+  - The summary line of `row4his.out` says `notEqual 1`. That is my script counting the refusal as unequal: correction, there is no unequal track.
+
+  checked: `G:/consonance-scratch/o-d680/row4his.out` summary + per-track lines; `C:/…/scratchpad/d680/row4test.out` (t14 by the TEST export) → as above.
+- **P2:** E's, after (frame timing is E's). Row 2 shows the cut holds: nothing beyond 800 m is drawn.
+- **P3, MISSED.**
+  - In node, `edgejob.runJob`: t02 16,818 ms against the registered "under 15 s"; the slowest is t05 at 18,596 ms. Heap max 1,698 MB (t17). U5 did not occur.
+  - In the real page (headless Chrome, software GL), ELYSIUM's worker job took 33,795 ms in run 1 and 33,913 ms in run 2.
+  - All of it measured at BelowNormal, 8 of 16 CPUs, with another seat's heavy run in the other slot.
+  - So on his biggest laps the changed stretch is hidden for roughly 17-34 s after an edit. The 100 km fixture's edge was not run (correction: registered in P3,
+    not done).
+
+### 2.5 The outcomes I would not want
+
+- **U1:** did not happen (P1).
+- **U2:** the drag and stale rows hold 0.04 m. Two mutants that widen what is drawn are caught (E8, E12).
+- **U3:** the whole-track blink does not happen on a local edit (row 3, the banked case: the rest stays drawn). The part-miss is as registered.
+- **U4:** E's to measure.
+- **U5:** did not happen on 25 tracks in node; ELYSIUM ran in the worker.
+- **Degenerating:**
+  - every row was red first;
+  - the cut was not widened (800 m, LOD_FAR, as registered);
+  - the composition is still left twice until the merge (§2.7). That is the one registered falsifier still open.
+
+### 2.6 Mutation
+
+- **`app/test/edge-preview_mutation.test.js`** (new, 21 mutants):
+  - run 2: **applied 21 / caught 21 / NOT APPLIED 0**, with CONTROL and the crash stand-in ok (`C:/…/scratchpad/d680/mut-edge-preview_mutation-2.tap`, tests 23,
+    pass 23).
+  - Run 1 was applied 19 / caught 17 / NOT APPLIED 0, with two misses, both mine:
+    - **E1** (the path at step 4) was **EQUIVALENT**: 0 m over F1, level-end and three of his tracks (`stepcmp.js`). The mesh takes each piece's exact start
+      frame from the path. Replaced by "a closed lap's path built open", shown red alone.
+    - **E8 named the wrong row:** a bank change moves only road inside the window, so it was repointed to the drag row, which catches it.
+- **The harnesses naming touched files, whole:**
+
+  | harness | tests | pass | fail | file |
+  |---|---|---|---|---|
+  | `mutation.test.js` | 114 | 114 | 0 | `G:/…/o-d680/mut-mutation.tap` |
+  | `theme-mutation.test.js` | 51 | 51 | 0 | `C:/…/d680/mut2-theme-mutation.tap` |
+  | `core_cup_mutation.test.js` | 50 | 50 | 0 | `G:/…/mut-core_cup_mutation.tap` |
+  | `core-mutation.test.js` | 70 | 70 | 0 | `C:/…/d680/mut2-core-mutation.tap` |
+  | `core-xsec-mutation.test.js` | 35 | 35 | 0 | `C:/…/d680/mut2-core-xsec-mutation.tap` |
+
+  - theme-mutation's run 1 was 51 / 50 / 1: S12 NOT APPLIED, because my edit moved its anchor. Fixed by putting the edge before `time`.
+  - My first harness list missed core-mutation and core-xsec-mutation (correction).
+- **Static anchor sweep**, all 6 harnesses: 82 anchors, 1 whose count is not 1. `mutation.test.js` `"if (e.gen !== gen) {"` occurs twice in `renderer.js`, at 0ba1da9
+  too: pre-existing, not mine.
+
+### 2.7 For the merge with A (all at the merge, none in A's files)
+
+1. `fromwords.js:317` becomes one `layEdge(boxed, mesh, segs, o, laneSpan)` call. Then the composition exists once, and row 1 still holds. Re-check E2 then:
+   once both sides share `edgelay.js`, an edit there moves both, and row 1 cannot and should not see it.
+2. `coreshell.js:1691`: `opts = { ...edgeOptsOf(doc()), ...opts }`.
+3. `layEdge` calls `apronSettingsOf(o)`, and passes `{ depthM }` to `withUnderskin` and `{ widthM, slopeDeg, depthM, lane }` to `withApron`.
+4. Row 1 gains a case with a slope and a depth set.
+
+### 2.8 The pictures, for his page
+
+- **On Z:** `Z:/consonance-archive/2026-11-29-d680-apron-preview-O/apron-in-the-preview.html` (12.56 MB, self-contained, 27 PNGs at 1600×900 embedded), with
+  `pics/`, `pictures.js`, `pictures.html`, `mkpage.js` and `pictures2.out` beside it.
+  - **The pane has no Artifact tool** (`154f9310`), so the librarian publishes it.
+  - It is ELYSIUM, his own committed fixture, so it may go on his page.
+- **What it shows:** his three 10-31 spots, from above, from the side and from below. Each view has 3 shots:
+  - the preview as at 0ba1da9 (the same frame with `extras.edge` withheld; `report.json` shows `beforeEdgeDrawn: null` for all 9);
+  - the preview now;
+  - the exported kn5, read back from its bytes (224,614,155 bytes) and drawn by the same renderer from the same camera. Only the kn5's nodes within 300 m of
+    the spot are drawn.
+  - Every image is brightened ×2.2 in the page's CSS, the same on all.
+- **The real page and worker:**
+  - `app/preview/index.js` mount, with `edgeworker.js` through `edgerunner.js`, in headless Chrome (`--mute-audio`, title zz-headless-test);
+  - the edge was current after 33,913 ms: 144 chunks; every shot handed the renderer 144 batches and 1,218,795 vertices, with the export's material.
+  - Tab proxies: "UNCALIBRATED (read 0, and the control made none (0 → 0 → 0))". Orphan browsers: 0.
+- **Looked at:** 12 of the 27, all 6 cup shots from run 1, then from run 2 bank side (before, now, export) and bank below (before, now, export). In each the
+  preview's apron band and skin outline sit where the kn5's do.
+  - Differences: the preview's own road lines and grid lattice, and the export side's 300 m cut.
+  - Not looked at: the other 15 (`inferred:` same, from the equal vertices).
+
+### 2.9 Corrections (mine)
+
+- §1's heading says "07:4xZ"; it was committed at 07:28Z.
+- **Row 1 lacks ELYSIUM**, though I registered it as a case. Built in the row, its export alone took 72 s, so it was run on its own instead (P1 above).
+- I wrote "t01 biggest"; t02 and t03 are 25.05 km.
+- My first picture run was queued with output on G: after his 01:25 word, before the relay reached me. I stopped it by task id before it started, and redid it
+  on C:.
+- Other errors along the way:
+  - a sed lost the backslash in `GRIP\d{3}`;
+  - comparing by material index was changed to comparing by name;
+  - the length × 1.05 edit broke the joints;
+  - hiding whole chunks drew only 2-3 of 8, so runs are now drawn partially;
+  - the failed-document re-run was found by reading, and its guard shown red without it;
+  - the edge-options test's first red was my syntax error (an apostrophe in a single-quoted name).
+- The draft of this section said I had looked at all 18 run-1 pictures; I had looked at 6.
+- The 100 km fixture was registered in P3 and not run.
+- My first ELYSIUM equality run used `row4test.js`, the variant I had made to force t14 through the TEST export, so the export refused the closed lap ("this track is closed"). That measured nothing. It was re-run with `row4his.js`, which takes the real export for a closed lap.
 
 BASE: C:\Users\nname\Downloads\t180-fresh 0ba1da9
 
