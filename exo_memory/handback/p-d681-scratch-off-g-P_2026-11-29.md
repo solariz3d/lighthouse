@@ -207,6 +207,51 @@ our long-running     2 (older than 120 min, infrastructure left out)
 - **Not touched:** `C:\Consonance\blender` and `C:\Consonance\film-env`, which were already on C: (no move, no rebuild). The Third Place fixes its
   own G: paths in `film\ENRICH.md`.
 
+## 10. Added 16:31Z: the five Consonance-tools entries, and where I STOPPED at his 10:28 pause
+
+The librarian ruled at 16:06Z (his 10:06 word, "not sure what that is") that the five are room installs nobody recorded, so their G: copies were to
+be removed and the Z: copies kept. **Work then paused at his 10:28 word (16:28Z).** The chair's PAUSE was sent at 16:29:16Z and delivered to me at
+16:30:35Z. The librarian's hold note is in main at 948b93a4, 16:29:06Z. Both arrived after the step below.
+
+**Re-verify, before any delete** (`S/five.js verify`, heavy-run at BelowNormal, 16:10:58Z-16:16:02Z): every Z: copy was equal to its G: source.
+
+| entry | G: = Z: | check |
+|---|---|---|
+| ComfyUI | 58,296 files, 21,083,233,905 B, 5,960 dirs, 0 links | every path and size, nothing extra; sample 45/45 |
+| ComfyUI_windows_portable_nvidia_v0.38.0.7z | 1 file, 1,994,326,521 B | full sha256 equal (8f137eac345707fd…) |
+| higgs-tts3 | 36,914 files, 21,869,821,295 B, 4,579 dirs, 0 links | every path and size, nothing extra; sample 45/45 |
+| indextts25 | 75,355 files, 28,961,493,699 B, 8,808 dirs, 0 links | every path and size, nothing extra; sample 45/45 |
+| _licences | 10 files, 184,330 B | every path and size, nothing extra; sample 7/7 |
+| **all** | **170,576 files, 73,909,059,750 B** | |
+
+**The removal** (`S/five.js remove`, dry at 16:17:46Z-16:21:04Z, live under heavy-run):
+- Each entry was re-checked first: its verify ok, its source unchanged, the sample re-hashed equal on Z:, no running process naming it, no link
+  inside.
+- Each was then removed by `S/rmbg.ps1`, which puts its own process into Windows background mode (low I/O priority) and refuses any tree holding
+  a reparse point. I tested it on throwaway folders first: it removed a plain one and refused one holding a junction, leaving the target intact.
+- The timeline (`S/gact.log`):
+  - 16:25:50Z ComfyUI removed. 16:26:05Z the .7z removed. 16:27:48Z higgs-tts3 removed. **All before his 10:28 word.**
+  - 16:29:05Z indextts25 started. 16:29:14Z it **STOPPED part-way**: .NET's recursive delete refused two READ-ONLY git pack files (git marks its
+    packs that way).
+    - What remained on G: was 2 files, 35,838,689 B, 4 dirs: `index-tts\.git\objects\pack\pack-6f40….idx` and `.pack`.
+    - Both were checked in FULL sha256 against their Z: twins: equal.
+  - 16:29:57Z, not yet knowing of the pause, I finished it. rmbg.ps1 now clears the read-only flag on a link-free tree first. **indextts25's
+    remainder and `_licences` were removed**, and then the empty `G:\Consonance-tools` (plain `rmdir`, which refuses a non-empty folder).
+- **Against the pause order:**
+  - Finishing indextts25 matches "a removal that has already started must not be left half-done: finish removing only what has verified".
+  - **Removing `_licences` does not match it.** That removal had not started when he paused, and the order says do not delete. It is 10 files,
+    184,330 B, and its Z: copy is verified.
+  - The librarian's "both copies kept" (948b93a4) is not the state; e6a20e27 corrects it.
+
+**The state I stopped in, at 16:31Z:**
+- **G:** none of the five; `G:\Consonance-tools` is gone. Of ours, only `G:\consonance-scratch\{a-d680, o-d680, js-suite-tmp-liD25j,
+  js-suite-tmp-NoM2lj}` remain, untouched.
+- **Z:** all five under `Z:\consonance\archive\g-Consonance-tools\`, as verified above. Nothing on Z: was touched.
+- **Running:** nothing of mine. checked: `heavy-run.js --status` → both slots free; no process runs five.js, mtsmove.js, gact.js, rmbg.ps1,
+  seq.js or run.js.
+- **To undo, on his word only:** robocopy each entry from `Z:\consonance\archive\g-Consonance-tools\<name>` back to `G:\Consonance-tools\<name>`,
+  then verify. Not done, because work is paused.
+
 BASE: C:\consonance-scratch\p-d681 edd1a8f3115e77c654008aa6e92e4946240ac068
 SOURCES: S/gact.log; S/gact.jsonl; S/classify.json; S/rm_dry.txt; S/rm_live.out; S/final.md; S/figs_copied.md; S/prefix.json; S/cited.json; S/cited2.json; S/hr-merge.txt; leftovers.js; heavy-run.js --status; consonance/tools/janitor.js; ls -A G:\
 NEXT: librarian read this hand-back and rule on §8 when it reaches you; P lands role 2 (the standing reds) once this rings
