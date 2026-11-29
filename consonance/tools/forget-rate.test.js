@@ -278,6 +278,13 @@ const ACKNOWLEDGED_DEPARTURES = [
    'the Astra shell became a generator writing outside the repo; the committed copy was a carrier'],
   ['exo_memory/loop/battery_run1_T2_text_2026-09-16.md', '62a4f3a', 10383,
    'the first T2 text was withdrawn before dispatch; its committed source exposed all eight planted defects'],
+  // The three below: added 2026-11-29 by pane E (D681), their bytes and reason from git, not from a commit message.
+  ['exo_memory/third_place/what_arrives_2026-11-28/sources/history/02_journal_aug02-11_cycles.md', 'be02b68a', 86,
+   'an empty stub, one title line naming a reader task and no report (git show be02b68a^:<path>); added at 101cd88e and deleted 93 s later in the Third Place audit commit that wrote HISTORY.md and notes A to F. The commit message does not name the three; this reason is read from the files'],
+  ['exo_memory/third_place/what_arrives_2026-11-28/sources/history/03_journal_aug15-17.md', 'be02b68a', 79,
+   'an empty stub, one title line naming a reader task and no report (git show be02b68a^:<path>); added at 101cd88e and deleted 93 s later in the Third Place audit commit that wrote HISTORY.md and notes A to F. The commit message does not name the three; this reason is read from the files'],
+  ['exo_memory/third_place/what_arrives_2026-11-28/sources/history/04_journal_aug18-22.md', 'be02b68a', 79,
+   'an empty stub, one title line naming a reader task and no report (git show be02b68a^:<path>); added at 101cd88e and deleted 93 s later in the Third Place audit commit that wrote HISTORY.md and notes A to F. The commit message does not name the three; this reason is read from the files'],
 ];
 
 test('exo_memory/ has lost from the reading path ONLY the acknowledged departures (all-time)', () => {
