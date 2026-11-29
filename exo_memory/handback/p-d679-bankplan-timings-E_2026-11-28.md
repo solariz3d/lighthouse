@@ -210,3 +210,52 @@ SOURCES: the chair's ring of 02:15:55Z; `exo_memory/loop/packet_t180_bankplan_ca
 - Before D642 it checks that **my own exclusive hold stands** (`holdage678.js`) and that the hold's token is set.
 - **Its control** (no hold on the machine, 04:06:40Z) wrote "STOPPED before any run: no hold readable in C:/Consonance/data (ENOENT)", and nothing ran.
 - His game is checked before and every 30 s during. A game ends my child only, and nothing of his is closed.
+
+## S14 RESULTS (written 04:2xZ on 11-29)
+
+**Outcome: SETTLED SLOWER, by the rule registered at 37dea2b3 before the run.** Prediction 17 is wrong.
+- **The ratio:** 57c2a96's median is 2.070 against 0ba1da9's 1.930. The difference is +0.140, past the 0.10 margin, at one-sided above p 0.0379 (< 0.05).
+- **The 2× bar:** the tip fails it in 10 of 15 runs, against the base's 6 of 15. The base sits at its bar (its own runs both pass and fail), as in S10 and S12.
+- **So:** the bank-plan memo costs D642 more than its margin on D. S12's lean (+0.050, p 0.0566, 7 of 15 against 3) was the same effect, read below the rule.
+- **What this does NOT say:** why. The `frozenDown` walk on documents the memo has not seen is still only my named guess. A's profile is the instrument for it, and I infer nothing from timings.
+- **What it does not undo:** the packet's bar. Even's B- step on this code is 14.1–15.3 ms (S12), down from 21.3–23.3.
+- **The tension for the chair:** the memo trades a ~6.5 ms cut in Even's drag step for a told cost in D642's extra-bank drag. On the tip, D642's own 2× row fails in 10 of 15 runs on D.
+
+**Where:** `_evidence/d679b/s14/`: `hold681.log`; `d642/` (`d642.log`, `d642.jsonl`, `analysis.txt`, `analyse678.js`'s, unchanged); `s14.console.txt`.
+
+### The hold
+
+| hold | written | runs from | released | drain |
+|---|---|---|---|---|
+| S14: D642 15 + 15 | 04:07:19Z | 04:17:32Z | 04:19:55Z | 10.2 min, P's mutant-5 slot 1 |
+
+- **Every run was whole:** 30 runs kept, 15 + 15, alternated, base first.
+- **His game:** not seen; the game list was empty in all 30 runs.
+- **Quiet by the record:** 30 of 30, busy 2.9–13.2 % before each run.
+- **The worktrees** `wt-0ba1da9` and `wt-57c2a96` have 0 changes.
+- **A** profiled outside the hold; by the order, heavy-run parks it while my hold stands. I did not check whether anything ran beside my runs; "quiet by the record" sees only locks and games.
+
+### Every sample (ratio, `analysis.txt`)
+
+- **0ba1da9:** 1.86 2.05 2.05 1.84 2.09 1.9 2.19 1.93 1.95 1.87 1.8 1.89 1.82 2.28 2.07
+- **57c2a96:** 2.06 2.07 1.65 2.26 2.34 1.99 2.02 2.08 1.99 1.93 2.07 2.11 2.1 1.92 2.14
+
+**The secondaries** are information only and not scored. This time they do NOT lean:
+- rolling p95: 7.2 against 7.1, above p 0.2449;
+- early p95: 3.5 against 3.7, above p 0.8786.
+
+So S12's p 0.0098 on the rolling p95 did not reproduce. The ratio's lean did.
+
+### Scored against the registration
+
+| registered outcome | condition | met? |
+|---|---|---|
+| SETTLED SLOWER | told by the rule | **yes**: +0.140 > 0.10, p 0.0379 < 0.05 |
+| SETTLED NOT SLOWER | not told, median within 0.10 | no |
+| UNSETTLED | not told, median past 0.10 | no |
+
+**Prediction 17 (SETTLED NOT SLOWER): wrong.**
+- **My basis** was S12's +0.050, half the margin. The new draw gave nearly three times that.
+- **How the two pairs differ:** the base medians are the same (1.930 in both), and the tip moved from 1.980 to 2.070.
+- **Spread:** D resolves about 0.28 in this ratio at 15 + 15 (S1). So two pairs 0.09 apart in the tip's median are within D's spread. Both lean the same way, and one of them is told.
+- **No pooling,** as registered. I run no third pair without the chair.

@@ -287,3 +287,61 @@ SOURCES: `$S/prof1-*.out`, `$S/cnt1.out`, `$S/sv679.out`, `$S/redwhole.out`, `$S
 - Builder **`57c2a96`**: `CHANGELOG.md` only, :85-86 now say a write into the frozen plan throws (see the CORRECTION in 2.12).
 - checked: the added lines plus the commit body → keyscan `{"keyLines":5,"terms":9,"termsHit":0,"hits":0}`, key shapes 0, local paths 0, his address 0.
 - checked: `git push origin d679-bankplan-cache-a` at 02:16:10Z → `5602380..57c2a96`; `git ls-remote` → `57c2a967d6ba`; `push-gate.jsonl` row 02:16:10.182Z, decision `allow`.
+
+## 3. The D642 profile on 57c2a96 (04:06Z to 04:25Z, 11-29, at the chair's word: no code, scratch only)
+
+**The question.** E's D642 pair leans slower on the tip (+0.050 in the ratio, p 0.0566; rolling p95 7.1 against 6.8 ms). E's mechanism: a drag makes a new document every step, most of them miss the memo, and each miss pays the `frozenDown` walk. Asked:
+- what share of a D642 step is `frozenDown`;
+- how many `bankPlan` calls hit the memo and how many miss, per step.
+
+**How.** Both runs are ordinary heavy-run holds at BelowNormal, not `--timing`. The first parked behind E's exclusive S14 hold (from 04:07:19Z), as designed, and ran after it.
+- **Counters** (`p642/patch642.js`, on a `git archive 57c2a96` copy in `$S/p642/tree`, never committed):
+  - in `bankPlan`, it counts asks, hits, misses kept, and misses not frozen;
+  - it times, with hrtime, the `frozenDown` walk at bankPlan's call, `planOf` and the plan's freeze;
+  - it counts the objects the walk newly visits;
+  - `app/test/prof642.test.js`, a copy of D642's row 1 ("dragging the extra bank back toward level"), takes a snapshot of the counters around each of the 60 moves of each drag.
+  - 3 runs, 04:19:5xZ to 04:20:00Z. Summarised by `sum642.js` → `d642-profile/sum642.out`.
+- **Node's profiler**, with no counters: `--cpu-prof` on D642 row 1, unpatched. First one run on 57c2a96. Then 0ba1da9 (`$S/base0`) and 57c2a96 (`$S/p642/pure`), alternated, 3 each, 04:20:2xZ to 04:20:43Z. `cpusum.js` adds up each function's own time.
+
+### 3.1 Hits and misses, per step
+
+checked: `d642-profile/c{1,2,3}.json`, the totals over each drag's 60 moves, identical in all 3 runs:
+
+| drag | asks | hits | misses, kept | misses, not frozen | per move |
+|---|---|---|---|---|---|
+| rolling | 114 | 6 | 108 | 0 | 1.9 asks: 0.1 hit, 1.8 miss |
+| early 1 | 60 | 6 | 54 | 0 | 1 ask: 0.1 hit, 0.9 miss |
+| early 2 | 60 | 6 | 54 | 0 | 1 ask: 0.1 hit, 0.9 miss |
+
+- **E's description holds:** in D642's drag the memo almost never answers. Every document is frozen all the way down, so every miss is planned and kept; and nearly every document is asked once only.
+- The 6 hits are at moves 50 to 55 of every drag. inferred: the drag has stopped moving the bank there (it ends at −12.63°), so the same document is asked again. Not checked.
+
+### 3.2 The share of a step that is `frozenDown`
+
+checked: `d642-profile/sum642.out` → the mean per move over the 60 moves; the share is the walk's time summed over the drag's moves, divided by the moves' time.
+
+| drag | move median, ms | `frozenDown` per move, ms | objects walked per move | its share of the move | share on the p95 moves | `planOf` per move, ms | `bankPlan` share of the move |
+|---|---|---|---|---|---|---|---|
+| rolling (3 runs) | 5.74 / 5.93 / 5.98 | 0.040 / 0.035 / 0.043 | 47.1 | **0.72% / 0.63% / 0.74%** | 0.64% / 0.71% / 0.89% | 2.09 / 2.08 / 2.21 | 38.9% / 38.0% / 38.7% |
+| early 1 | 3.00 / 3.33 / 3.07 | 0.016 / 0.016 / 0.017 | 16.2 | 0.57% / 0.48% / 0.56% | 1.01% / 0.52% / 0.76% | 0.60 / 0.64 / 0.60 | 21.5% / 19.9% / 20.8% |
+| early 2 | 2.92 / 3.34 / 2.92 | 0.020 / 0.023 / 0.019 | 16.2 | 0.70% / 0.66% / 0.70% | 2.76% / 2.09% / 0.53% | 0.56 / 0.66 / 0.54 | 20.8% / 20.0% / 20.3% |
+
+- The plan's freeze: 0.001 ms a move. The slowest single walk in any move: 0.32 ms (an early drag), in the rolling drag 0.19 ms.
+- **The profiler agrees.** checked: `d642-profile/cmp-*-{1,2,3}.selfms.json` and `cpu.selfms.json` → `frozenDown`'s own time over the whole process (four drags and their mounts, about 1.4 s) is 6.1 / 6.8 / 8.2 / 8.5 ms on 57c2a96, about 0.5%.
+- **Garbage collection** is not higher on the tip: 49.3 / 49.3 / 40.6 ms against 0ba1da9's 49.1 / 50.6 / 54.5.
+- **The planner's own time** varies more between runs than between the trees:
+  - 0ba1da9, `bankPlan` plus `docSamples`: 24.3 / 20.4 / 25.4 ms;
+  - 57c2a96, `bankPlan` plus `planOf` plus `docSamples`: 19.1 / 31.1 / 22.3 ms.
+
+### 3.3 What this explains, and what it does not
+
+- **`frozenDown` is under 1% of a D642 move: about 0.04 ms on a rolling move of about 6 ms.** It is mostly paid on misses (all of its time is on misses kept; 0 on hits, because a known document's walk stops at the WeakSet).
+- **It cannot by itself make the 0.3 ms in the rolling p95.** The walk on the moves that set the p95 is 0.6–0.9% of them, about 0.05–0.07 ms.
+- inferred: the memo's other costs on a miss are smaller still (the freeze is 0.001 ms; a Map set and an eviction). So by these measures the memo adds about 0.05 ms to a rolling move, and nothing else in the profile moved by more than the runs' own spread.
+- inferred: the lean in E's pair is either noise at D642's bar (0ba1da9 itself fails 2× in 3 of 15) or a cost these instruments do not see. Candidates are where the memo keeps 8 plans alive (their closures hold the runs' samples), or frozen plans read differently by the engine. I did not measure either.
+- **The profiled runs are not timings:** under counters and `--cpu-prof` the ratio reads 1.62–2.93, and the row fails in 5 of the 10 runs it was read in (c1, c3, cpu, `cmp/pure-2`, `cmp/base0-3`), on both trees. E's session is the verdict.
+- **On the cheaper frozen check the chair names:** it can save at most the walk, about 0.04 ms a rolling move, under 1% of it. I would not expect it to move D642 by its 0.10 margin. Not written, as asked.
+
+**Its falsifier:** this explanation is wrong if E's pair tells slower and a profile with the walk replaced by a constant `true` (a scratch run, never shipped) removes the lean.
+
+SOURCES (section 3): the chair's dispatch of 04:06Z; `p-d679-bankplan-timings-E_2026-11-28.md:148-157`; `$S/p642/run.log`, `c{1,2,3}.json`, `c{1,2,3}.out`, `cpu.out`, `cmp.log`, `cmp/*.out`, `cmp/*/*.cpuprofile`; builder 57c2a96 `src/core/adapter.js:442-450`, `app/test/core-extra-bank-drag-cost.test.js:74-103`. Copied in: `p-d679-bankplan-cache-A_2026-11-28_evidence/d642-profile/` (not the .cpuprofile files, which carry local paths; their sums are there).

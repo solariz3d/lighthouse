@@ -1,0 +1,26 @@
+[31m✖ D642: dragging the extra bank back toward level on his p2 (a moving first ramp), the first time, costs a move within 2 × the same drag with the bank early (p95) [90m(1143.3724ms)[39m[39m
+[34mℹ rolling (first drag) p95 7.2 ms a move, early p95 3.5 ms: 2.05 ×; both ended at -12.63°[39m
+[34mℹ tests 1[39m
+[34mℹ suites 0[39m
+[34mℹ pass 0[39m
+[34mℹ fail 1[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 1304.9385[39m
+
+[31m✖ failing tests:[39m
+
+test at app\test\prof642.test.js:95:1
+[31m✖ D642: dragging the extra bank back toward level on his p2 (a moving first ramp), the first time, costs a move within 2 × the same drag with the bank early (p95) [90m(1143.3724ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: the rolling drag's p95 is 7.2 ms a move, the early drag's 3.5 ms: 2.05 ×, over 2 ×
+      at TestContext.<anonymous> [90m(G:\consonance-scratch\a-d679\p642\tree\[39mapp\test\prof642.test.js:103:10[90m)[39m
+  [90m    at async Test.run (node:internal/test_runner/test:1125:7)[39m
+  [90m    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [33mfalse[39m,
+    expected: [33mtrue[39m,
+    operator: [32m'=='[39m,
+    diff: [32m'simple'[39m
+  }
