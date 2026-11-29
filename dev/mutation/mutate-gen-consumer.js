@@ -41,9 +41,12 @@ const MUTANTS = [
     from: "match: /\\.(png|ico|icns)$/, kind: 'binary'",
     to:   "match: /\\.(png|ico|icns)$/, kind: 'prose'" },
 
+  /* RE-ANCHORED 2026-11-28 (D679, pane C). L038 (103cd0bf) re-pointed this rule to the form below, and the old anchor
+   * (`/exo_memory\/journal\/\d{4}-\d{2}-\d{2}/g`) matched nothing from then on: NOT APPLIED on every run, so the mutation
+   * guarded nothing. Same mutation as before, on today's rule: the date drops out, so a bare journal/ directory is flagged. */
   { name: 'a bare directory counts as dangling again (would rewrite working constants)',
-    from: "{ cls: 'DANGLING', pat: /exo_memory\\/journal\\/\\d{4}-\\d{2}-\\d{2}/g",
-    to:   "{ cls: 'DANGLING', pat: /exo_memory\\/journal\\//g" },
+    from: "{ cls: 'DANGLING', pat: /(?<![\\w/.-])(?:exo_memory[\\\\/])?journal[\\\\/]\\d{4}-\\d{2}-\\d{2}/g",
+    to:   "{ cls: 'DANGLING', pat: /(?<![\\w/.-])(?:exo_memory[\\\\/])?journal[\\\\/]/g" },
 
   { name: 'the named identifier replacement is removed (leak returns to a parsed field)',
     from: "  rep('\"com.solariz3d.consonance\"', '\"com.consonance.app\"');",

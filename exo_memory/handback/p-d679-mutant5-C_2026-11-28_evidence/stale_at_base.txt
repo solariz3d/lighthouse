@@ -1,0 +1,2 @@
+mutant 5: a bare directory counts as dangling again (would rewrite working constants)
+  anchor occurrences in gen-consumer.js at a6345084: 0
