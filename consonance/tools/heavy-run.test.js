@@ -1704,3 +1704,66 @@ test('a killed run\'s parent is removed by the next run; a live owner\'s, an uno
   assert.ok(!fs.existsSync(path.join(root, 'heavy-run-dead01')), 'the dead owner\'s parent is gone, with what was in it');
   for (const n of ['heavy-run-live01', 'heavy-run-nown01', 'heavy-run-junk01', 'other-dead01']) assert.ok(fs.existsSync(path.join(root, n)), n + ' must be kept');
 });
+
+// ---- D681 role 1 (pane P): THE DISK FLOOR, so October does not come back (C: hit 0 bytes on 2026-10-10 from leaked test scratch). One row:
+// RED when the temp drive (C: here) has under 50 GB free, or the scratch root holds over 100 GB. It shows on --status (statusReport's second
+// argument) and, from a seat's run, on the board at most once in six hours while red. It never changes an exit code and never refuses.
+const fakeFloor = (freeGb, scratchGb, extra = {}) => H.diskFloor({ drive: 'C:\\', root: 'C:\\scr', free: () => freeGb * GB, size: () => ({ bytes: scratchGb * GB }), ...extra });
+
+test('FLOOR (RED FIRST) C: under 50 GB free is red, naming the drive and the figure', () => {
+  const f = fakeFloor(42.5, 3);
+  assert.strictEqual(f.red, true);
+  assert.match(f.text, /^DISK FLOOR: RED/);
+  assert.match(f.text, /C:\\ has 42\.5 GB free, under 50 GB/);
+});
+
+test('FLOOR (RED FIRST) a scratch root over 100 GB is red, naming the root and its size', () => {
+  const f = fakeFloor(400, 123.4);
+  assert.strictEqual(f.red, true);
+  assert.match(f.text, /scratch root C:\\scr holds 123\.4 GB, over 100 GB/);
+});
+
+test('FLOOR (RED FIRST) a roomy drive and a small scratch root are ok, with both figures shown', () => {
+  const f = fakeFloor(277.6, 0.5);
+  assert.strictEqual(f.red, false);
+  assert.match(f.text, /^DISK FLOOR: ok — C:\\ 277\.6 GB free; scratch root C:\\scr 0\.5 GB/);
+});
+
+test('FLOOR (RED FIRST) an unreadable drive or a walk cut short is said, never a silent ok', () => {
+  const a = fakeFloor(0, 0, { free: () => { throw Object.assign(new Error('x'), { code: 'ENOENT' }); } });
+  assert.match(a.text, /could not read the free space of C:\\ \(ENOENT\)/);
+  const b = fakeFloor(300, 0, { size: () => ({ bytes: 7 * GB, cut: true }) });
+  assert.match(b.text, /at least 7\.0 GB \(the walk was cut short\)/);
+});
+
+test('FLOOR (RED FIRST) the scratch walk stops once past the cap and never follows a link', () => {
+  const d = tmp();
+  fs.mkdirSync(path.join(d, 'a')); fs.writeFileSync(path.join(d, 'a', 'one'), Buffer.alloc(600)); fs.writeFileSync(path.join(d, 'two'), Buffer.alloc(600));
+  const out = tmp(); fs.writeFileSync(path.join(out, 'big'), Buffer.alloc(5000));
+  try { fs.symlinkSync(out, path.join(d, 'link'), 'junction'); } catch (_) { /* no link rights: the walk is still measured */ }
+  try {
+    assert.deepStrictEqual(H.treeBytes(d, { capBytes: 1e9 }), { bytes: 1200, cut: false, over: false });
+    const capped = H.treeBytes(d, { capBytes: 500 });
+    assert.strictEqual(capped.over, true); assert.strictEqual(capped.bytes, 600, 'it stops at the first file past the cap');
+    assert.deepStrictEqual(H.treeBytes(path.join(d, 'no-such')), { bytes: 0, cut: false, over: false, absent: true });
+  } finally { try { fs.unlinkSync(path.join(d, 'link')); } catch (_) { /* never made */ } }   // the link alone; its target is left to tmp()'s cleanup
+});
+
+test('FLOOR (RED FIRST) --status shows the floor row second, after the header, and a red floor leaves the exit code alone', () => {
+  const s = { dir: 'D', slots: [{ k: 1, state: 'free' }], hold: { state: 'none' }, holdStands: false, timingSlots: [] };
+  const r = H.statusReport(s, fakeFloor(10, 1));
+  assert.strictEqual(r.text.split('\n')[1], '  ' + fakeFloor(10, 1).text);
+  assert.strictEqual(r.code, 0);
+  assert.strictEqual(H.statusReport(s).text.includes('DISK FLOOR'), false, 'no floor given, no row');
+});
+
+test('FLOOR (RED FIRST) from a seat\'s run a red floor is posted once, then not again for six hours; ok is never posted; no mount, no walk', () => {
+  const d = tmp(); const posted = []; let walks = 0; let t = Date.parse('2026-11-29T10:00:00Z');
+  const run = (red, url = 'http://127.0.0.1:1/mcp/P') => H.reportFloor({ dataDir: d, now: () => t, url, log: () => {}, post: (u, text) => posted.push(text),
+    floor: () => { walks++; return { red, text: red ? 'DISK FLOOR: RED — x' : 'DISK FLOOR: ok — y' }; } });
+  run(true); assert.strictEqual(posted.length, 1); assert.match(posted[0], /DISK FLOOR: RED/);
+  t += 3600e3; run(true); assert.strictEqual(posted.length, 1, 'an hour later: not again');
+  t += 6 * 3600e3; run(true); assert.strictEqual(posted.length, 2, 'past six hours: again');
+  t += 7 * 3600e3; run(false); assert.strictEqual(posted.length, 2, 'ok is not posted');
+  const before = walks; run(true, null); assert.strictEqual(walks, before, 'no mount: nothing measured');
+});
