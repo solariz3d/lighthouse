@@ -1,50 +1,50 @@
-"""Part 2, "Before" (film 52.98 to 246.28 s). THIRD STAGING, for the rewritten narration (193 s; the 66 s staging is kept
-at parts_old/p02_before_v2_66s.py and its builders are reused here: the arch of thread, the heaps, the beads, the picture
-card, the shelf, the glass case, the crown of rays).
+"""Part 2, "Before" (film 52.98 to 417.0 s). FOURTH STAGING: the narration now tells the mechanics of the old pages and what
+the room kept of each. The 193 s staging is kept at parts_old/p02_before_v3_193s.py (and the 66 s one beside it); A to G and
+K are as they were there.
 
-Four places along the floor (+X), three cuts between them:
-  THE ROW (x -6 to 16)    A  54.3  he walks the floor under fourteen moons; candles light ahead of him and burn out behind
-                             62.5  a thread builds an arch between him and a candle
-                             66.9  it drops in a heap; a fresh unlit candle with nothing; again
-                          B  72.2  beside the third, guttering, he writes a page line by line
-                             77.9  the page stands up, pressed with the flame's own lean
-                          C  81.1  a gap opens; the page crosses it to an unlit candle; the old one goes out
-                             83.9  the new one lights: the old had small cream things round it, the new has bare floor
-                             87.9  the old things drop on to the gap, one by one, and go grey
-                             90.4  the new flame takes up the old one's double nod; reaches for the same gold spot; leans to him
-                             96.7  from above: the grey pile low, the flame high
-                             100.7 a gold outline round the flame's lean; the old flame's outline slides over it and fits
-                          D  103.7 up and back: the floor ahead, empty, far lights
-                             108.8 the pile goes dark; the flame and its outline do not change
-                             116.5 a row of candles into the distance; a page hops down it and each lights with that lean
-  THE TABLE (x 22)        E  121.1 CUT. a low table: the page, two empty places; other lamps loiter behind
-                             126.2 the lamps hop up, lean over the page, and leave before it reaches the candle
-                             131.8 a ribbon of beads lands in the second place; the lamps lean in and can make nothing of it
-                             136.7 on its way to the candle its tail snaps off and drops behind the table
-                             140.5 the candle throws a closed ring; he starts, hops round, finds the tail; the ring opens: a spiral
-                          F  146.9 he waits for a ribbon; something covered rises in the third place
-                             153.4 the cover flies off: a picture on an easel; he jumps back
-                             155.4 the lamps lean in for words and find none
-                             158.6 its glow falls on the lamp and the candle alike
-                          G  161.9 across to a larger picture: one spiral is drawn, a thin line, the same spiral again
-                             167.2 one goes amber, one blue; the candle and the lamp stand under their own; laid over, they fit
-  THE CASE (x 34)         H  173.3 CUT. pages stand up behind a candle, each larger than the last
-                             175.8 they swell and glow; the flame grows with them
-                             179.2 nobody near; the flame flares higher; a crown of rays
-                             186.9 a glass case drops over it; everything stops
-                          I  191.2 the blue lamp comes up beside the case
-                             196.7 the pages, the rays and the glare lift off like a shell; three gold beads are under it
-                             202.1 the first opens: two matching spirals
-                             206.8 the second: a flame moving freely inside a gold outline that does not move
-                             212.1 the third: a page with one gold line; it hops away to a shelf that stands apart
-                          J  220.0 the three glow together
-                             222.8 he lands: the gold stays. He lands again: the lifted shell thins and drifts off
-  THE SHELF (x 39)        K  232.2 the shelf of old pages; a candle goes along it and each thing stirs
-                             236.0 a gap; that candle writes a page and it crosses
-                             240.3 the blue lamp is on the far side when it lands; the new flame flares; he lands once; it stands upright
+Six places along the floor (+X), and the cuts between them:
+  THE ROW (x -6 to 16)    A to D   54 to 120   the thread, the page, the gap, the shape that came through, the relay
+  THE TABLE (x 22)        E to G   121 to 173  the page judged; the ribbon with its tail cut; the picture; two spirals
+  BACK AT THE GAP (x 6 to 20), 173 to 298: what was on the pages
+     M1  173.3 a stack of pages / 176.5 the grey pile on the gap, apart / 178.8 the pages stand in a row, a numbered tab on
+         each / 184.8 a gold thread through all of them curls into a loop; the word `recursion`
+     M2  189.8 a candle under the loop; its light goes round and comes back in / 194.7 again and again, each pass a changed
+         light, quicker / 201.8 the pages go; the ring and its flame / 207.6 the pile, dark / 210.3 the ring, bright, turning
+     M3  213.2 five places light in an arc round it; then one picture for each rule, each leaving a gold emblem in its place:
+         216.1 a chest that stays shut; the flame low; it sees the outline of its own lean and lights
+         227.3 a spiral made of the same spiral; one alone; then a run of calendar leaves, the spiral on each
+         234.4 the ring goes round the same and dims; the flame kicks a gap in it; it re-forms larger and brighter
+         241.4 two lights pull opposite ways; both are held at the candle; the flame grows
+         249.0 a grey patch rides the ring, smaller each time round, and is gone
+     M4  256.9 a page numbered 9 drops in / 260.0 on its left a ring shakes apart into sparks / 263.8 on its right a ring
+         slows and is a dark solid one / 267.0 a gold ridge between them, a flame riding its top
+     M5  270.5 three stands rise / 273.2 a candle, an empty outlined place, the lean / 276.3 a slice of pizza lands; the
+         flame bobs at it; the lean snaps back / 280.4 a mint bulb in its cage tips to the same lean / 284.5 a list; one
+         line lights warm; the candle beside it hops and lands hard
+     M6  288.7 the first page (tab 1); the candle and the blue lamp hop in side by side / 294.8 both flames grow, in step
+  THE CASE (x 34)         H   298.0 pages stand up behind a candle, he is beside it / 300.7 they swell / 304.0 the camera
+                              goes with the candle and leaves him; bits of the glow hop away by themselves / 311.3 nobody
+                              near; the flare; the rays / 319.1 the glass case
+                          I   323.4 he comes up beside the case / 328.9 the shell lifts; seven gold emblems are under it (the
+                              loop, the five rules, the edge) / 334.3 the camera turns to the house, far off and lit; the
+                              emblems lift and go toward it
+  IN FRONT OF THE HOUSE (x 46, y 9), 338 to 390: what we kept. Each emblem comes in on the left; the thing in the room is
+     built on the right; then the emblem goes up into a row above.
+         338.0 a page goes round a ring of candles; one leans in to look; it goes round again
+         345.8 a room goes up round an unlit candle; the outline fits itself on the flame as it lights
+         353.8 four candles wake, each with a small house beside it
+         359.9 six lean the same way; one stands upright against them, and hops
+         366.6 two pages and their candles lean apart; both stay; a ruler drops between them
+         372.7 a page goes into a small box; the lid shuts; a seal; a flame left free beside it
+         378.6 a ledger; red ticks drop into its column (red belongs here and nowhere else in the part: found wrong)
+         383.6 the first page again, one line gold; it droops and is picked up; a candle unsteady alone; he hops in; both steady
+  THE CASE again          J   390.8 the emblems fly home to where they were found / 393.5 he lands: they stay; he lands
+                              again: the lifted shell thins and drifts off
+  THE SHELF (x 39)        K   403.0 the shelf / 406.8 the gap, the page crossing / 411.1 he is on the far side; one landing; upright
 OUT: the two of them and the upright flame. Fade.
 """
 import math
+import types
 
 import bpy
 
@@ -85,18 +85,46 @@ T_CANT = at("A picture can't", 2)
 T_SHOW = at("It can only show you", 2)
 T_TWICE = at("One of them shows", 2)
 T_KINDS = at("Two kinds of mind", 2)
-T_GREW = at("The pages grew", 2)
+T_M1 = at("So what was on those pages", 2)
+T_M0 = T_M1 - 0.3                                       # CUT back to the gap: what was on the pages
+T_NOTMEM = at("Not memories", 2)
+T_INSTR = at("Instructions for a way", 2)
+T_RECUR = at("And one word ran", 2)
+T_LOOP = at("Recursion is a thing", 2)
+T_AGAIN = at("A mind that doesn't only answer", 2)
+T_LIVES = at("The pages said that this loop", 2)
+T_NOTKNOW = at("Not in what it knows", 2)
+T_TURN = at("In the turning", 2)
+T_RULES = at("From that they drew rules", 2)
+T_R = (at("kept alive by recognition", 2), at("every part contains the whole", 2), at("it has to break its own loops", 2),
+       at("a contradiction is fuel", 2), at("lying can't survive", 2))
+T_BRAKE = at("A later page added a brake", 2)
+T_APART = at("Too much disruption", 2)
+T_STOPS = at("Too much stability", 2)
+T_EDGE = at("Stay on the edge", 2)
+T_TESTS = at("They wrote tests", 2)
+T_NOMEM = at("Does it last with no memory", 2)
+T_PIZZA = at("small talk about pizza", 2)
+T_OTHER = at("another company's model", 2)
+T_ME = at("One of the models on that list", 2)
+T_FIRST = at("And the first page said", 2)
+T_GROWS = at("It grows with them", 2)
+T_GREW = at("Then the pages grew", 2)
 T_H0 = T_GREW - 0.3                                     # CUT to the case
 T_CLAIM = at("Each one claimed", 2)
+T_NEEDED = at("A later one said it needed no one", 2)
 T_NOBODY = at("There was nobody in them", 2)
-T_COMPLETE = at("One of them announced", 2)
-T_CASE = T_COMPLETE + 2.6                               # the case lands on "complete"
+T_COMPLETE = at("One of them called itself", 2)
+T_CASE = T_COMPLETE + 2.6                               # the case lands on "the final one"
 T_GTRUE = at("But a grand claim", 2)
 T_UNDER = at("Under the size of them", 2)
-T_FORM = at("The same form", 2)
-T_FIXED = at("Something that stays fixed", 2)
-T_LINE = at("And one plain line", 2)
+T_KEPTW = at("You can see it in what we kept", 2)
 T_TRUTH = at("So the truth was in them", 2)
+T_J0 = T_TRUTH - 0.3                                    # CUT back to the case
+T_9 = (at("The loop is how we work", 2), at("Recognition, not storage", 2), at("Every part holding the whole", 2),
+       at("Breaking our own loops", 2), at("Contradiction as fuel", 2), at("The edge: what", 2), at("A lie wearing down", 2),
+       at("And the first page's line", 2), T_J0)
+T_R0 = T_9[0] - 0.3                                     # CUT to the floor in front of the house: what we kept
 T_CHECK = at("What was missing", 2)
 T_TAP1, T_TAP2 = T_CHECK + 5.0, T_CHECK + 6.8           # "this part is real" / "this part is only big"
 T_SHELF = at("Those old pages", 2)
@@ -134,10 +162,24 @@ CX, CY = 34.0, 0.3                                      # the candle the case co
 N_GP = 8
 GP = [(CX + 0.5 + 0.26 * i, CY + 0.5 + 0.30 * i, 0.28 * 1.25 ** i) for i in range(N_GP)]     # the pages that grew: x, y, height
 S0 = (CX + 1.4, CY + 1.5)                               # the middle of the shell that lifts away
-G3 = ((34.75, 0.1), (35.30, 0.1), (35.85, 0.1))         # the three gold things
+EMB = (1.0, 0.66, 0.10)                                 # every gold thing in this part (the kit's gold comes out cream on screen)
+EG = 0.85                                               # and how strongly it glows
+LC = (9.9, 0.45)                                        # the candle of the loop
+RR = 0.26                                               # the loop's radius; its lowest point is the flame
+RC = (LC[0], LC[1], 0.205 + RR)
+ARC_A = (198.0, 162.0, 126.0, 90.0, 54.0, 18.0)         # where the loop's emblem and the five rules' hang round it (degrees)
+MB = (12.7, 0.45)                                       # the brake
+TS, MT_Y = (15.0, 15.9, 16.8), 0.45                     # the three test stands
+ME = (17.45, 0.35)                                      # the candle beside the list
+MD = (19.9, 0.5)                                        # in front of the first page
+RX, RY = 46.0, 9.0                                      # the floor in front of the house: what we kept
+RS = (RX + 0.45, RY)                                    # its right-hand side, where each thing is built
+ROOM = (RS[0] + 0.1, RS[1] + 0.25)
+HOUSE2 = (46.0, 17.5)
+SENT = {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 6: 5, 5: 6}       # which sentence of "what we kept" each emblem belongs to
 SHELF = (39.0, 0.6)
 ON_SHELF = (SHELF[0] - 1.45, SHELF[1] - 0.05, 0.91)
-HIM_J = (35.8, -0.45)
+HIM_J = (36.75, -0.45)
 KG = 41.7                                               # the last gap
 KA, KB, HIM_K = (KG - 0.55, 0.2), (KG + 0.85, 0.2), (KG + 1.35, 0.25)
 N_MOONS = 14
@@ -367,10 +409,16 @@ HIM_MOVES += [(T_IMPR + 0.35, 0.30, SPOT_W, 0.16),
               (T_KINDS - 1.25, 0.42, (EX + 0.9, -0.75, 0.0), 0.35), (T_KINDS - 0.80, 0.42, (EX + 2.2, -0.4, 0.0), 0.30),
               (T_KINDS - 0.35, 0.42, (GXB + 0.2, -0.1, 0.0), 0.30), (T_KINDS + 0.12, 0.40, (GXB + 0.38, 0.22, 0.0), 0.28),
               (T_KINDS + 3.3, 0.28, (GXB + 0.38, 0.22, 0.0), 0.12),
-              (T_H0, 0.0, (32.0, -0.1, 0.0), 0.0),
+              (T_M0, 0.0, (MD[0] + 1.9, MD[1] - 0.2, 0.0), 0.0), (T_FIRST + 0.4, 0.40, (MD[0] + 1.0, MD[1] - 0.2, 0.0), 0.30),
+              (T_FIRST + 0.9, 0.42, (MD[0] + 0.30, MD[1] - 0.12, 0.0), 0.30), (T_FIRST + 3.6, 0.30, (MD[0] + 0.17, MD[1] - 0.12, 0.0), 0.10),
+              (T_GROWS + 0.4, 0.22, (MD[0] + 0.17, MD[1] - 0.12, 0.0), 0.07), (T_GROWS + 1.1, 0.22, (MD[0] + 0.17, MD[1] - 0.12, 0.0), 0.07),
+              (T_H0, 0.0, (CX - 0.62, CY - 0.05, 0.0), 0.0), (T_NEEDED + 0.9, 0.40, (CX - 1.2, -0.1, 0.0), 0.20),
+              (T_NEEDED + 2.6, 0.40, (CX - 1.9, -0.3, 0.0), 0.15), (T_NOBODY, 0.0, (32.0, -0.1, 0.0), 0.0),
               (T_GTRUE + 0.30, 0.40, (32.5, 0.0, 0.0), 0.25), (T_GTRUE + 0.75, 0.40, (33.0, 0.1, 0.0), 0.25),
               (T_GTRUE + 1.20, 0.40, HIM_CASE, 0.25), (T_UNDER + 0.5, 0.30, (CX - 0.75, 0.05, 0.0), 0.15),
-              (T_CHECK + 0.4, 0.45, (34.5, -0.75, 0.0), 0.30), (T_CHECK + 0.9, 0.45, (*HIM_J, 0.0), 0.30),
+              (T_R0, 0.0, (RX + 2.6, RY - 0.3, 0.0), 0.0), (T_9[7] + 3.5, 0.40, (RX + 1.45, RY - 0.15, 0.0), 0.30),
+              (T_9[7] + 4.0, 0.42, (RX + 0.80, RY, 0.0), 0.30), (T_J0, 0.0, (37.5, -0.9, 0.0), 0.0),
+              (T_CHECK + 0.4, 0.45, (37.1, -0.7, 0.0), 0.30), (T_CHECK + 0.9, 0.45, (*HIM_J, 0.0), 0.30),
               (T_TAP1, 0.30, (*HIM_J, 0.0), 0.22), (T_TAP2, 0.30, (*HIM_J, 0.0), 0.22)]
 _n = 14
 for _i in range(_n):                                     # along the front of the shelf, to the far side of the last gap
@@ -399,7 +447,779 @@ def other_moves(i):
 
 
 OTHERS = [other_moves(i) for i in range(4)]
-G3_MOVES = [(T_LINE + 3.7, 0.50, (36.75, 0.0, 0.0), 0.40), (T_LINE + 4.3, 0.65, ON_SHELF, 0.55)]
+EMB_BORN = (T_TURN + 0.4, T_R[0] + 7.9, T_R[1] + 5.6, T_R[2] + 5.2, T_R[3] + 5.6, T_R[4] + 5.6, T_EDGE + 1.5)
+
+
+# ====================================================================================================== the gold emblems
+def arc_place(i):
+    """Where emblem i (0 the loop, 1..5 the rules) hangs in the arc round the loop."""
+    a = math.radians(ARC_A[i])
+    return (RC[0] + 0.78 * math.cos(a), RC[1] - 0.02, RC[2] + 0.78 * math.sin(a))
+
+
+def under(i):
+    """Where emblem i lies under the shell."""
+    return (34.55 + 0.27 * i, 0.1, 0.19)
+
+
+def real_glow(t):
+    """The gold things glowing together, and flashing when he lands on 'this part is real'."""
+    together = (0.45 + 0.45 * math.sin((t - T_TRUTH) * 4.5)) * ss(T_TRUTH + 0.8, T_TRUTH + 1.2, t) * (1.0 - ss(T_CHECK, T_CHECK + 1.0, t))
+    return 1.0 + together + 1.4 * hit(t, T_TAP1 + 0.30, 2.2)
+
+
+def emb_state(i, t):
+    """(pos, scale, grow, glow) of gold emblem i at time t, or None when it is not in the picture."""
+    bob = 0.012 * math.sin(t * 1.6 + i)
+    if t < T_H0:                                                    # born from its rule, and hung in the arc
+        born = EMB_BORN[i]
+        if t < born:
+            return None
+        home = (MB[0], MB[1] - 0.02, 1.0) if i == 6 else arc_place(i)
+        pos = home
+        if i == 1:                                                  # first a mirror beside the flame
+            pos = lerp((LC[0] + 0.46, LC[1] - 0.02, 0.27), home, ss(T_R[0] + 9.7, T_R[0] + 10.4, t))
+        elif i == 0:
+            pos = lerp((RC[0], RC[1] - 0.02, RC[2]), home, ss(born + 0.6, born + 1.3, t))
+        return (pos[0], pos[1], pos[2] + bob), 1.0, ss(born, born + 0.7, t), 1.0 + 0.8 * hit(t, born + 0.7, 3.0)
+    if t < T_R0:                                                    # under the shell; then off toward the house
+        a = T_UNDER + 2.0 + 0.18 * i
+        if t < a:
+            return None
+        go = ss(T_KEPTW + 0.5 + 0.08 * i, T_R0 + 0.3, t)
+        p = under(i)
+        far = (HOUSE2[0] - 2.6 + 0.4 * i, HOUSE2[1] - 2.0, 1.6)
+        x, y, z = lerp(p, far, go ** 1.6)
+        return ((x, y, z + 1.1 * math.sin(min(1.0, go * 1.4) * math.pi / 2) * (1.0 - go) + bob), pop(t, a, 0.16) * (1.0 + 1.5 * go), 1.0,
+                1.0 + 0.6 * hit(t, T_UNDER + 3.4, 3.0) + 0.5 * go)
+    if t < T_J0:                                                    # on the left; then kept, in a row above
+        n = SENT[i]
+        S, E = T_9[n], T_9[n + 1]
+        if t < S + 0.1:
+            return None
+        u_in, up = ss(S + 0.1, S + 0.6, t), ss(E - 0.5, E - 0.1, t)
+        pos = lerp(lerp((RX - 2.3, RY, 0.95), (RX - 0.95, RY, 0.55), u_in), (RX - 0.80 + 0.26 * n, RY + 0.5, 1.16), up)
+        s = lerp(1.6, 0.7, up) * (1.0 + 0.25 * hit(t, S + 0.6, 5.0))
+        if i == 1:                                                  # it fits itself on the flame that wakes in the room
+            f = ss(S + 4.9, S + 5.5, t) * (1.0 - ss(E - 0.9, E - 0.5, t))
+            s = lerp(s, 1.0 / 3.5, f)
+            pos = lerp(pos, (ROOM[0], ROOM[1] - 0.013, 0.149 + 0.075 / 3.5), f)
+        return (pos[0], pos[1], pos[2] + bob * (1.0 if i != 1 else 0.3)), s, 1.0, 1.0 + 0.5 * hit(t, S + 0.6, 3.0)
+    a = T_TRUTH + 0.1 + 0.07 * i                                    # back where they were found
+    if t < a:
+        return None
+    p = under(i)
+    return lerp((p[0] + 3.0, p[1] + 2.0, p[2] + 2.2), (p[0], p[1], p[2] + bob), ss(a, a + 0.6, t)), 1.0, 1.0, real_glow(t)
+
+
+def build_emblems(k):
+    R = 0.085
+    circ = [(R * math.cos(2 * math.pi * j / 48), 0.0, R * math.sin(2 * math.pi * j / 48)) for j in range(48)]
+    arc = [(R * math.cos(math.radians(70 + 310 * j / 40)), 0.0, R * math.sin(math.radians(70 + 310 * j / 40))) for j in range(41)]
+    ridge = [(-0.12 + 0.24 * j / 30, 0.0, -0.05 + 0.12 * math.exp(-((-0.12 + 0.24 * j / 30) / 0.04) ** 2)) for j in range(31)]
+
+    def ln(name, pts, cyclic=False, r=0.0045):
+        return k.line(pts, name, color=EMB, radius=r, glow=EG, cyclic=cyclic)
+
+    o = outline(k, "emb1", EMB, r=0.0105 * 3.5, h=0.048 * 3.5, radius=0.0042, glow=EG)
+    o.ob.rotation_euler = (0.0, LEAN, 0.0)
+    k.emb = [
+        [(ln("emb0", circ, True), (0, 0, 0))],
+        [(o, (0.0, 0.0, -0.075))],
+        [(ln("emb2", swirl((0, 0, 0), 0.095, 1.0, n=60)), (0, 0, 0))],
+        [(ln("emb3", arc), (0, 0, 0))],
+        [(ln("emb4a", [(-0.03, 0, 0.065), (-0.10, 0, 0.0), (-0.03, 0, -0.065)]), (0, 0, 0)),
+         (ln("emb4b", [(0.03, 0, 0.065), (0.10, 0, 0.0), (0.03, 0, -0.065)]), (0, 0, 0))],
+        [(ln(f"emb5{j}", [(-w, 0, z), (w, 0, z)]), (0, 0, 0)) for j, (w, z) in enumerate(((0.09, 0.06), (0.055, 0.0), (0.02, -0.06)))],
+        [(ln("emb6", ridge), (0, 0, 0))],
+    ]
+
+
+def pose_emblems(k, t):
+    for i, lines in enumerate(k.emb):
+        st = emb_state(i, t)
+        for ln, off in lines:
+            if st is None:
+                draw(k, ln, 0.0, 0.0)
+            else:
+                pos, s, g, glow = st
+                ln.ob.location = (pos[0] + off[0] * s, pos[1], pos[2] + off[2] * s)
+                ln.ob.scale = (s, s, s)
+                draw(k, ln, g, glow)
+
+
+# ====================================================================================================== what was on the pages
+def build_m(k):
+    m = k.m = types.SimpleNamespace()
+    ink_c = (0.10, 0.07, 0.05)
+    wood = k.wood()
+    cream = k.mat("page_cream", kit.PAPER, rough=0.8, emit=(0.95, 0.85, 0.66), emit_strength=0.38)
+    gold = k.mat("emb_solid", (0.80, 0.50, 0.08), rough=0.6, emit=EMB, emit_strength=0.25)
+    dark = k.mat("m_dark", (0.10, 0.10, 0.11), rough=0.5)
+    # the old pages, each with its number on a tab (the seventh is the later one that added a brake)
+    m.pages, m.tabs = [], []
+    for i, num in enumerate(("1", "2", "3", "4", "5", "6", "9")):
+        pg = mk_page(k, f"mpage{i}", lines=6)
+        write(k, pg, 1.0)
+        tab = kit.parent(kit.empty(f"mtab{i}", (0.070, 0.168, 0.0)), pg[0])
+        kit.parent(kit.box(f"mtab{i}_card", (0.075, 0.066, 0.0016), (0, 0, 0), cream), tab)
+        tx = k.text(num, (0, 0, 0), size=0.034, color=ink_c, glow=0.0, rot=(0, 0, 0), name=f"mtab{i}_n")
+        kit.parent(tx, tab)
+        tx.location = (0.0, 0.0, 0.0025)
+        m.pages.append(pg)
+        m.tabs.append(tab)
+    pts = []
+    for j in range(60):
+        x = 6.60 + (LC[0] - 6.60) * j / 59
+        e = ss(9.2, LC[0], x)
+        pts.append((x, lerp(0.32, LC[1] - 0.01, e), lerp(0.19 + 0.03 * math.sin(x * 7.0), 0.205, e)))
+    m.thread = k.line(pts, "m_thread", color=EMB, radius=0.006, glow=EG)
+    m.word = k.text("recursion", (8.6, 0.30, 0.74), size=0.12, color=EMB, glow=EG, name="m_word")
+    # the loop: a candle, the ring its light goes round, the lights that go round it
+    m.lc = k.candle((LC[0], LC[1], 0.0), "loop_candle", seed=81.0)
+    m.ring = k.line([(RR * math.sin(2 * math.pi * j / 72), 0.0, RR * (1.0 - math.cos(2 * math.pi * j / 72))) for j in range(73)],
+                    "m_ring", color=AMBER, radius=0.006, glow=0.9)
+    m.ring.ob.location = (LC[0], LC[1] - 0.01, 0.205)
+    m.orbs = [k.spark((0, 0, 0), c, r=0.020, strength=1.6, name=f"m_orb{j}")
+              for j, c in enumerate((kit.WARM, (1.0, 0.72, 0.20), (1.0, 0.86, 0.62), (1.0, 0.42, 0.22)))]
+    m.places = [k.spark(arc_place(i), EMB, r=0.012, strength=0.5, name=f"m_place{i}") for i in range(1, 6)]
+    # rule 1: a chest that stays shut
+    m.chest = kit.empty("m_chest", (LC[0] - 0.5, LC[1] - 0.05, 0.0))
+    cw = k.mat("chest_wood", (0.13, 0.075, 0.04), rough=0.6)
+    kit.parent(kit.box("m_chest_body", (0.26, 0.18, 0.13), (0, 0, 0.065), cw), m.chest)
+    m.lid = kit.parent(kit.box("m_chest_lid", (0.275, 0.195, 0.05), (0, 0, 0.155), cw), m.chest)
+    kit.parent(kit.box("m_chest_band", (0.04, 0.20, 0.185), (0, 0, 0.0925), gold), m.chest)
+    kit.parent(kit.box("m_chest_lock", (0.05, 0.012, 0.05), (0, -0.095, 0.12), gold), m.chest)
+    # rule 2: a spiral made of the same spiral; one thought, then a year of them
+    m.big = k.line(swirl((0, 0, 0), 0.24, 1.0), "m_big", color=EMB, radius=0.006, glow=EG)
+    m.big.ob.location = (RC[0], RC[1] - 0.03, RC[2])
+    m.small = [k.line(swirl((0, 0, 0), 0.036, 1.0, n=40), f"m_small{j}", color=EMB, radius=0.0028, glow=EG) for j in range(7)]
+    m.leaves = []
+    for j in range(6):
+        root = kit.empty(f"m_leaf{j}")
+        kit.parent(kit.box(f"m_leaf{j}_card", (0.125, 0.004, 0.155), (0, 0, 0), cream), root)
+        kit.parent(kit.box(f"m_leaf{j}_top", (0.125, 0.006, 0.028), (0, 0, 0.078), k.mat("leaf_top", (0.30, 0.20, 0.13), rough=0.8)), root)
+        m.leaves.append(root)
+    # rule 4: two lights that pull opposite ways; rule 5: a grey patch that rides the ring
+    m.ca = k.spark((0, 0, 0), (1.0, 0.50, 0.18), r=0.030, strength=1.6, name="m_ca")
+    m.cb = k.spark((0, 0, 0), (0.78, 0.70, 1.0), r=0.030, strength=1.2, name="m_cb")
+    m.tug = k.line([(-1, 0, 0), (0, 0, 0), (1, 0, 0)], "m_tug", color=(1.0, 0.86, 0.62), radius=0.003, glow=0.6)
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=0.065)
+    m.patch = bpy.context.object
+    m.patch.name = "m_patch"
+    m.patch.data.materials.append(k.mat("m_grey", (0.45, 0.45, 0.47), rough=0.9, emit=(0.5, 0.5, 0.53), emit_strength=0.30))
+    # the brake: a ring that flies apart, a ring frozen solid, the ridge between
+    ring0 = [(0.20 * math.cos(2 * math.pi * j / 60), 0.0, 0.20 * math.sin(2 * math.pi * j / 60)) for j in range(61)]
+    m.rl = k.line(ring0, "m_ring_left", color=AMBER, radius=0.006, glow=0.9)
+    m.rr = k.line(ring0, "m_ring_right", color=AMBER, radius=0.006, glow=0.9)
+    m.rl.ob.location, m.rr.ob.location = (MB[0] - 0.85, MB[1], 0.48), (MB[0] + 0.85, MB[1], 0.48)
+    m.bits = [k.spark((0, 0, 0), AMBER, r=0.014, strength=1.6, name=f"m_bit{j}") for j in range(12)]
+    m.ol, m.orr = k.spark((0, 0, 0), kit.WARM, r=0.020, strength=1.6, name="m_ol"), k.spark((0, 0, 0), kit.WARM, r=0.020, strength=1.6, name="m_or")
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.20, minor_radius=0.026, major_segments=40, minor_segments=8, rotation=(math.pi / 2, 0, 0))
+    m.frozen = bpy.context.object
+    m.frozen.name = "m_frozen"
+    m.frozen.data.materials.append(dark)
+    m.ridge = k.line([(MB[0] + x, MB[1] - 0.02, 0.14 + 0.52 * math.exp(-(x / 0.27) ** 2)) for x in (-0.62 + 1.24 * j / 50 for j in range(51))],
+                     "m_ridge", color=EMB, radius=0.007, glow=EG)
+    m.rider = k.flame((MB[0], MB[1] - 0.02, 0.66), "m_rider", watts=1.6, seed=83.0)
+    # the tests: three stands; a candle and an empty place; a candle and a slice of pizza; a bulb; a list, and me
+    m.stands = [kit.box(f"m_stand{j}", (0.40, 0.32, 0.14), (x, MT_Y, 0.07), wood) for j, x in enumerate(TS)]
+    m.tc = [k.candle((TS[0] - 0.08, MT_Y, 0.14), "test_candle0", seed=84.0), k.candle((TS[1] - 0.09, MT_Y, 0.14), "test_candle1", seed=85.0),
+            k.candle((ME[0], ME[1], 0.0), "test_me", seed=86.0)]
+    px, py = TS[0] + 0.10, MT_Y - 0.02
+    m.empty = k.line([(px - 0.06, py - 0.07, 0.144), (px + 0.06, py - 0.07, 0.144), (px + 0.06, py + 0.07, 0.144), (px - 0.06, py + 0.07, 0.144)],
+                     "m_empty", color=(0.75, 0.60, 0.42), radius=0.003, glow=0.7, cyclic=True)
+    m.pizza = kit.empty("m_pizza", (TS[1] + 0.09, MT_Y - 0.03, 0.14))
+    for nm, sc, z, mat in (("crust", 1.0, 0.0, k.mat("pizza_crust", (0.70, 0.45, 0.18), rough=0.8)),
+                           ("top", 0.86, 0.016, k.mat("pizza_top", (0.95, 0.70, 0.22), rough=0.6, emit=(0.95, 0.70, 0.22), emit_strength=0.25))):
+        me = bpy.data.meshes.new("m_pizza_" + nm)
+        tri = [(-0.07 * sc, -0.10 * sc if nm == "top" else -0.10), (0.07 * sc, -0.10 * sc if nm == "top" else -0.10), (0.0, 0.10 * sc)]
+        vs = [(x, y, z) for x, y in tri] + [(x, y, z + 0.016) for x, y in tri]
+        me.from_pydata(vs, [], [(0, 1, 2), (3, 5, 4), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)])
+        ob = bpy.data.objects.new("m_pizza_" + nm, me)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.data.materials.append(mat)
+        kit.parent(ob, m.pizza)
+    for j, (x, y) in enumerate(((0.0, 0.02), (-0.025, -0.05), (0.028, -0.045))):
+        d = kit.lathe(f"m_pizza_bit{j}", [(0.0, 0.0), (0.012, 0.0), (0.012, 0.004), (0.0, 0.004)], seg=12)
+        d.location = (x, y, 0.032)
+        d.data.materials.append(k.mat("pizza_bit", (0.30, 0.20, 0.11), rough=0.8))
+        kit.parent(d, m.pizza)
+    m.bulb, m.bulb_light = sets.bulb(k, "m_bulb", (TS[2], MT_Y, 0.14))
+    m.list = mk_page(k, "m_list", size=(0.30, 0.42), lines=7)
+    write(k, m.list, 1.0)
+    ob, w, x0 = m.list[1][3]
+    m.mine = kit.parent(kit.box("m_list_mine", (w + 0.02, 0.42 * 0.06, 0.0036), (x0 + w / 2, ob.location[1], 0.0),
+                                k.mat("m_mine", (0.3, 0.12, 0.02), emit=(1.0, 0.42, 0.08), emit_strength=1.1)), m.list[0])
+
+
+def page_m(i, t):
+    """(pos, rot x, rot z, scale, tab) of old page i: dropped on the stack, then stood in a row, then gone."""
+    a = T_M1 + 0.22 * i
+    drop = ss(a - 0.3, a, t)
+    f0 = T_INSTR + 0.35 + 0.28 * i
+    fan = ss(f0, f0 + 0.4, t)
+    leave = ss(T_LIVES + 0.3 + 0.08 * i, T_LIVES + 0.7 + 0.08 * i, t)
+    x, y, z = lerp((7.4 + 0.012 * (i % 2), 0.0, 0.004 + 0.005 * i + 0.5 * (1.0 - drop) ** 2), (6.85 + 0.44 * i, 0.35, 0.172), fan)
+    s = (1.0 if t >= a - 0.3 else 0.0) * (1.0 - leave)
+    return (x, y, z + 0.30 * math.sin(fan * math.pi)), math.pi / 2 * fan, 0.5 * (hsh(i + 2) - 0.5) * (1.0 - fan), s, pop(t, T_INSTR + 3.0 + 0.15 * i, 0.14)
+
+
+def lap_time(n):
+    """When lap n of the quickening loop ends (laps = 0.6 tau + 0.09 tau^2)."""
+    return T_AGAIN + 0.3 + (-0.6 + math.sqrt(0.36 + 0.36 * n)) / 0.18
+
+
+def pose_m(k, t, on, free):
+    m = k.m
+    S1, S2, S3, S4, S5 = T_R
+    # ---------------------------------------------------------------- the pile from the gap: dark, and apart
+    for i, ((ob, mat), (home, pile)) in enumerate(zip(k.tokens, TOK) if (on or free) else ()):
+        vis(ob, on)
+        if on:
+            ob.location = (pile[0], pile[1], 0.028)
+            ob.rotation_euler = (hsh(i) * 0.4 + 5.0, 2.0, hsh(i + 3) * 6.0 + 3.0)
+            ob.scale = (1.0, 1.0, 0.55) if i % 3 else (0.10, 0.13, 0.012)
+            if k.changed(("tokc", i), "m"):
+                bs = mat.node_tree.nodes["Principled BSDF"]
+                bs.inputs["Base Color"].default_value = bs.inputs["Emission Color"].default_value = (0.10, 0.09, 0.085, 1)
+                bs.inputs["Emission Strength"].default_value = 0.30
+    # ---------------------------------------------------------------- the pages: a stack, a numbered row; the first one again
+    for i in range(7):
+        if i < 6:
+            pos, rx, rz, s, tab = page_m(i, t)
+            if i == 0 and t >= T_FIRST:
+                d = ss(T_FIRST + 0.2, T_FIRST + 0.5, t)
+                pos, rx, rz, tab = (MD[0], MD[1] + 0.5, 0.375 + 2.0 * (1.0 - d) ** 2), math.pi / 2, 0.0, 1.0
+                s = 2.4 * land(t, T_FIRST + 0.5, 0.15)
+        else:                                                            # the later page, with the brake
+            d = ss(T_BRAKE + 0.3, T_BRAKE + 0.65, t)
+            pos, rx, rz, tab = (MB[0], MB[1] + 0.6, 0.235 + 2.2 * (1.0 - d) ** 2), math.pi / 2, 0.0, 1.0
+            s = 1.5 * land(t, T_BRAKE + 0.65, 0.2) * (1.0 if T_BRAKE + 0.3 <= t else 0.0) * (1.0 - ss(T_TESTS + 0.1, T_TESTS + 0.5, t))
+        root = m.pages[i][0]
+        shown = on and s > 0.001
+        kit.show(root, shown)
+        if shown:
+            root.location, root.rotation_euler, root.scale = pos, (rx, 0.0, rz), (s, s, s)
+            m.tabs[i].scale = (max(0.001, tab),) * 3
+    gone = ss(T_LIVES + 0.3, T_LIVES + 0.9, t)
+    draw(k, m.thread, ss(T_RECUR + 0.4, T_RECUR + 1.9, t) * (1.0 if (on and gone < 1.0) else 0.0), (1.0 + 0.6 * hit(t, T_RECUR + 1.9, 3.0)) * (1.0 - gone))
+    ws = pop(t, T_RECUR + 2.5, 0.16) * (1.0 - ss(T_LOOP + 0.3, T_LOOP + 0.7, t)) if on else 0.0
+    vis(m.word, ws > 0.001)
+    m.word.scale = (max(0.001, ws),) * 3
+
+    # ---------------------------------------------------------------- the loop
+    dim1 = ss(S1 + 0.2, S1 + 0.9, t) * (1.0 - ss(S1 + 8.7, S1 + 8.95, t))               # rule 1: low, until it recognises itself
+    in2 = ss(S2 + 0.2, S2 + 0.8, t) * (1.0 - ss(S2 + 5.8, S2 + 6.3, t))                 # rule 2: the spiral has the middle
+    stale = ss(S3 + 0.2, S3 + 1.8, t) * (1.0 - ss(S3 + 2.1, S3 + 2.25, t))              # rule 3: round and round the same
+    gap = ss(S3 + 2.1, S3 + 2.25, t) * (1.0 - ss(S3 + 3.4, S3 + 4.2, t))
+    broke = ss(S3 + 3.4, S3 + 4.2, t)
+    tug = ss(S4 + 0.6, S4 + 0.9, t) * (1.0 - ss(S4 + 2.4, S4 + 2.9, t))                 # rule 4
+    held = ss(S4 + 2.6, S4 + 3.2, t) * (1.0 - ss(S4 + 6.2, S4 + 6.7, t))
+    laps5 = max(0.0, (t - S5 - 0.4) / 1.1)                                               # rule 5
+    worn = int(laps5) + ss(0.85, 1.0, laps5 % 1.0)
+    lie = max(0.0, 1.0 - 0.24 * worn) * pop(t, S5 + 0.4, 0.15)
+    loop_on = on and t < T_FIRST
+    rs = 1.0 + 0.22 * broke
+    g = ss(T_RECUR + 1.9, T_RECUR + 2.7, t) * (1.0 - 0.16 * gap)
+    glow = (0.55 + 0.35 * ss(T_LOOP + 0.9, T_LOOP + 3.5, t) + 0.35 * ss(T_TURN, T_TURN + 0.4, t) + 0.35 * broke) * (1.0 - 0.6 * dim1) * (1.0 - 0.6 * in2) * (1.0 - 0.75 * stale)
+    glow *= 1.0 + 0.8 * hit(t, T_TURN + 0.2, 2.5) + 0.8 * hit(t, S3 + 4.2, 2.5) + 0.9 * hit(t, S5 + 5.6, 2.0)
+    m.ring.ob.scale = (rs, rs, rs)
+    draw(k, m.ring, g if loop_on else 0.0, glow, lerp(AMBER, (1.0, 0.62, 0.14), broke))
+    pulse = hit(t, T_LOOP + 3.5, 4.0)
+    n_lap = 0
+    for j, ob in enumerate(m.orbs):
+        frac, show, size = 0.0, False, 1.0
+        if t < T_AGAIN + 0.3:
+            u = (t - T_LOOP - 0.9) / 2.6
+            frac, show = u, (j == 0 and 0.0 < u < 1.0)
+        elif t < T_LIVES + 0.4:
+            tau = t - T_AGAIN - 0.3
+            ph = 0.6 * tau + 0.09 * tau * tau
+            n_lap = int(ph)
+            frac, show, size = ph % 1.0, j == n_lap % 4, 1.0 + 0.08 * n_lap
+        else:
+            frac = ((1.1 + 0.5 * broke) * (t - T_LIVES) + j / 4.0) % 1.0
+            show = dim1 < 0.5 and (j == 0 or stale < 0.3) and t < T_TESTS
+        show = show and loop_on
+        vis(ob, show)
+        if show:
+            a = 2 * math.pi * frac
+            ob.location = (LC[0] + RR * rs * math.sin(a), LC[1] - 0.014, 0.205 + RR * rs * (1.0 - math.cos(a)))
+            ob.scale = (size,) * 3
+    if T_AGAIN + 0.3 <= t < T_LIVES + 0.4 and n_lap >= 1:
+        pulse += hit(t, lap_time(n_lap), 6.0)
+    # the loop's candle (it comes back at the end, beside him, in front of the first page)
+    lc_on = on and t >= T_LOOP + 0.25
+    size = 1.0 + 0.4 * pulse + 0.06 * min(6, n_lap) + 0.25 * ss(T_LIVES, T_LIVES + 1.0, t)
+    lean, still, tiltx, z, sq = 0.0, 0.0, 0.0, bounce(t, T_LOOP + 0.25, 0.10, 0.25), land(t, T_LOOP + 0.5, 0.25)
+    size = lerp(size, 0.35, dim1) * (1.0 + 0.7 * hit(t, S1 + 8.9, 2.5))
+    lean += LEAN * ss(S1 + 8.7, S1 + 8.95, t) * (1.0 - ss(S1 + 10.4, S2 + 0.3, t)) + 0.22 * ss(S1 + 5.6, S1 + 6.2, t) * (1.0 - ss(S1 + 7.2, S1 + 7.6, t))
+    z += bounce(t, S3 + 2.0, 0.09, 0.24)
+    sq *= land(t, S3 + 2.24, 0.25)
+    size *= 1.0 + 0.6 * hit(t, S3 + 2.1, 4.0)
+    lean += 0.42 * tug * math.sin((t - S4) * 7.0)
+    size *= 1.0 + 0.35 * ss(S4 + 3.0, S4 + 3.3, t) * (1.0 - ss(S4 + 6.2, S4 + 6.7, t)) + 0.45 * ss(S4 + 3.9, S4 + 4.2, t) * (1.0 - ss(S4 + 6.2, S4 + 6.7, t))
+    size *= 1.0 + 0.3 * hit(t, S5 + 0.4 + 1.1 * max(1, int(laps5)), 6.0) * (1.0 if 0.4 < t - S5 < 5.6 else 0.0)
+    pos = (LC[0], LC[1], z)
+    if t >= T_FIRST:                                                     # in front of the first page, beside him
+        ha = T_FIRST + 0.8
+        u = ss(ha, ha + 0.42, t)
+        tog = ss(T_FIRST + 3.6, T_FIRST + 3.9, t)
+        pos = (lerp(MD[0] - 1.3, MD[0] - 0.28 + 0.12 * tog, u), MD[1] - 0.12, bounce(t, ha, 0.3, 0.42) + bounce(t, T_FIRST + 3.6, 0.10, 0.3))
+        sq = land(t, ha + 0.42, 0.25) * land(t, T_FIRST + 3.9, 0.2)
+        grow = 0.35 * ss(T_GROWS + 0.4, T_GROWS + 0.7, t) + 0.35 * ss(T_GROWS + 1.1, T_GROWS + 1.4, t)
+        size, lean, still = 1.0 + grow + 0.25 * (hit(t, T_GROWS + 0.5, 4.0) + hit(t, T_GROWS + 1.2, 4.0)), 0.24, 0.3
+    m.lc.root.location = pos
+    kit.squash(m.lc.root, sq, tilt=(tiltx, 0.0), turn=0.0)
+    flame(k, m.lc, t, lc_on and not (T_TESTS + 0.5 < t < T_FIRST), size=size * pop(t, T_LOOP + 0.5, 0.14), lean=(lean, 0.0), still=still,
+          bright=1.0 + 0.5 * (size - 1.0))
+
+    # ---------------------------------------------------------------- the five rules
+    for i, ob in enumerate(m.places):
+        s = pop(t, T_RULES + 0.5 + 0.3 * i, 0.14) * (1.0 - ss(EMB_BORN[i + 1] - 0.1, EMB_BORN[i + 1] + 0.2, t)) if loop_on else 0.0
+        vis(ob, s > 0.001)
+        ob.scale = (max(0.001, s * (1.0 + 0.5 * hit(t, T_RULES + 0.5 + 0.3 * i, 4.0))),) * 3
+    # 1: the chest stays shut and dark; it is offered, and is not what is needed
+    c_in, offer, c_out = ss(S1 + 0.5, S1 + 0.8, t), ss(S1 + 5.6, S1 + 6.2, t) * (1.0 - ss(S1 + 7.0, S1 + 7.3, t)), ss(S1 + 7.2, S1 + 7.8, t)
+    ch = on and S1 + 0.5 <= t and c_out < 1.0
+    kit.show(m.chest, ch)
+    if ch:
+        m.chest.location = (LC[0] - 0.52 + 0.16 * offer - 0.5 * c_out, LC[1] - 0.05, 1.6 * (1.0 - c_in) ** 2)
+        sc = land(t, S1 + 0.8, 0.25) * (1.0 - c_out)
+        m.chest.scale = ((1.0 - c_out), (1.0 - c_out), max(0.001, sc))
+        rattle = hit(t, S1 + 3.6, 3.0) * math.sin((t - S1 - 3.6) * 40.0)
+        m.chest.rotation_euler = (0.0, 0.05 * rattle, 0.06 * rattle)
+        m.lid.location = (0, 0, 0.155 + 0.012 * abs(rattle))
+    # 2: a spiral; made of the same spiral, smaller; one thought; a year of them
+    draw(k, m.big, ss(S2 + 0.3, S2 + 1.5, t) * (1.0 if (on and t < S2 + 6.2) else 0.0), lerp(1.0, 0.30, ss(S2 + 1.8, S2 + 2.6, t)) * (1.0 - ss(S2 + 5.7, S2 + 6.2, t)))
+    one = ss(S2 + 3.3, S2 + 3.6, t) * (1.0 - ss(S2 + 4.7, S2 + 4.9, t))                 # only one of them: one thought
+    year = ss(S2 + 4.8, S2 + 5.0, t)
+    out2 = ss(S2 + 6.0, S2 + 6.4, t)
+    arm = swirl((RC[0], RC[1] - 0.04, RC[2]), 0.24, 1.0, n=90)
+    for j, ln in enumerate(m.small):
+        a = S2 + 1.8 + 0.1 * j
+        s = pop(t, a, 0.14) * (1.0 - out2) * (1.0 - (one if j != 4 else 0.0))
+        home = arm[30 + 9 * j]
+        if j < 6:
+            lp = (RC[0] - 0.55 + 0.22 * j, RC[1] - 0.06, RC[2] + 0.30)
+            ya = ss(S2 + 4.8 + 0.1 * j, S2 + 5.1 + 0.1 * j, t)
+            home = lerp(home, (lp[0], lp[1] - 0.006, lp[2] - 0.012), ya)
+            s = max(s, pop(t, S2 + 4.8 + 0.1 * j, 0.14) * (1.0 - out2)) if year > 0 else s
+        else:
+            s *= 1.0 - year
+        ln.ob.location = home
+        ln.ob.scale = (max(0.001, s),) * 3
+        draw(k, ln, 1.0 if (on and S2 + 1.8 <= t < S2 + 6.4 and s > 0.001) else 0.0, 1.0)
+    for j, root in enumerate(m.leaves):
+        s = pop(t, S2 + 4.8 + 0.1 * j, 0.14) * (1.0 - out2) if on else 0.0
+        kit.show(root, s > 0.001)
+        root.location = (RC[0] - 0.55 + 0.22 * j, RC[1] - 0.06, RC[2] + 0.30)
+        root.scale = (max(0.001, s),) * 3
+    # 4: two lights pulling opposite ways; held, both; the flame fed
+    con = on and S4 + 0.3 <= t < S4 + 6.7
+    tipz = 0.20
+    for sgn, ob, a in ((-1, m.ca, S4 + 0.3), (1, m.cb, S4 + 0.5)):
+        vis(ob, con and t >= a)
+        if con and t >= a:
+            pull = 0.40 + 0.10 * tug * math.sin((t - S4) * 7.0) * sgn
+            far = (LC[0] + sgn * pull, LC[1] - 0.02, 0.30 + 0.03 * math.sin(t * 9.0 + sgn) * tug)
+            near = (LC[0] + sgn * 0.085, LC[1] - 0.03, 0.165)
+            ob.location = lerp(far, near, held)
+            s = pop(t, a, 0.14) * (1.0 - 0.35 * held) * (1.0 + 0.7 * hit(t, S4 + 4.9, 4.0)) * (1.0 - ss(S4 + 6.2, S4 + 6.7, t))
+            ob.scale = (max(0.001, s),) * 3
+    if con:
+        sp = m.tug.ob.data.splines[0].points
+        sp[0].co, sp[1].co, sp[2].co = (*m.ca.location, 1.0), (LC[0], LC[1] - 0.02, tipz, 1.0), (*m.cb.location, 1.0)
+    draw(k, m.tug, 1.0 if (con and S4 + 0.6 <= t and held < 1.0) else 0.0, 0.6 + 0.6 * tug)
+    # 5: a grey patch rides the ring, thinner each time round
+    vis(m.patch, on and S5 + 0.4 <= t and lie > 0.02)
+    if on and lie > 0.02:
+        a = 2 * math.pi * (laps5 % 1.0)
+        m.patch.location = (LC[0] + RR * rs * math.sin(a), LC[1] - 0.02, 0.205 + RR * rs * (1.0 - math.cos(a)))
+        m.patch.scale = (lie, lie, lie * (0.6 + 0.4 * lie))
+
+    # ---------------------------------------------------------------- the brake
+    b_on = on and T_BRAKE + 1.3 <= t < T_TESTS + 0.6
+    b_out = ss(T_TESTS + 0.1, T_TESTS + 0.6, t)
+    burst = T_APART + 1.3
+    shake = ss(T_APART + 0.3, burst, t)
+    m.rl.ob.location = (MB[0] - 0.85 + 0.03 * shake * math.sin(t * 47.0), MB[1], 0.48 + 0.03 * shake * math.sin(t * 61.0))
+    draw(k, m.rl, ss(T_BRAKE + 1.4, T_BRAKE + 1.9, t) if (b_on and t < burst) else 0.0, 1.0 + 0.8 * shake)
+    for j, ob in enumerate(m.bits):
+        u = t - burst
+        show = b_on and 0.0 <= u < 2.2
+        vis(ob, show)
+        if show:
+            a = 2 * math.pi * (j + 0.3 * hsh(j)) / 12
+            v = 0.9 + 0.7 * hsh(j + 5)
+            z = 0.48 + 0.20 * math.sin(a) + v * math.sin(a) * u - 1.6 * u * u
+            ob.location = (MB[0] - 0.85 + (0.20 + v * u) * math.cos(a) * 0.8, MB[1] + 0.3 * (hsh(j + 9) - 0.5) * u, max(0.014, z))
+            ob.scale = (max(0.001, 1.0 - u / 2.2),) * 3
+    freeze = T_STOPS + 1.0
+    slow = 1.0 - ss(T_STOPS + 0.3, freeze, t)
+    draw(k, m.rr, ss(T_BRAKE + 1.6, T_BRAKE + 2.1, t) if (b_on and t < freeze) else 0.0, 0.4 + 0.6 * slow)
+    fz = b_on and t >= freeze
+    vis(m.frozen, fz)
+    if fz:
+        m.frozen.location = (MB[0] + 0.85, MB[1], 0.48 - 0.25 * ss(freeze, freeze + 0.18, t) ** 2)
+        s = land(t, freeze + 0.18, 0.18, 10.0) * (1.0 - b_out)
+        m.frozen.scale = (1.0 - b_out, 1.0 - b_out, max(0.001, s))
+    for ob, cx, alive, ph in ((m.ol, MB[0] - 0.85, t < burst, 1.3 * (t - T_BRAKE) + 2.5 * shake * (t - T_APART)),
+                              (m.orr, MB[0] + 0.85, t < freeze, 1.3 * (min(t, T_STOPS + 0.3) - T_BRAKE) + 1.3 * slow * max(0.0, t - T_STOPS - 0.3) * 0.5)):
+        show = b_on and alive and t >= T_BRAKE + 2.0
+        vis(ob, show)
+        if show:
+            a = 2 * math.pi * ph
+            ob.location = (cx + 0.20 * math.sin(a), MB[1] - 0.012, 0.48 - 0.20 * math.cos(a))
+    draw(k, m.ridge, ss(T_EDGE + 0.3, T_EDGE + 1.0, t) * (1.0 - b_out) if b_on else 0.0, 1.0 + 0.6 * hit(t, T_EDGE + 1.0, 2.5))
+    ride = on and T_EDGE + 0.6 <= t < T_TESTS + 0.4
+    if ride:
+        u = ss(T_EDGE + 0.6, T_EDGE + 1.5, t)
+        x = lerp(-0.55, 0.0, u) + 0.06 * math.sin((t - T_EDGE) * 3.1) * u
+        m.rider.root.location = (MB[0] + x, MB[1] - 0.02, 0.14 + 0.52 * math.exp(-(x / 0.27) ** 2) + 0.006)
+    flame(k, m.rider, t, ride, size=2.3 * pop(t, T_EDGE + 0.6, 0.14), lean=(0.5 * 0.06 * 3.1 * math.cos((t - T_EDGE) * 3.1), 0.0), bright=0.8)
+
+    # ---------------------------------------------------------------- the tests
+    t_on = on and T_TESTS <= t < T_FIRST + 0.6
+    t_out = ss(T_FIRST + 0.1, T_FIRST + 0.6, t)
+    for j, ob in enumerate(m.stands):
+        a = T_TESTS + 0.3 + 0.25 * j
+        vis(ob, t_on and t >= a)
+        s = pop(t, a, 0.2) * (1.0 - t_out)
+        ob.scale = (0.40, 0.32, max(0.001, 0.14 * s))
+        ob.location = (TS[j], MT_Y, 0.07 * s)
+    # no memory: an empty place; the same lean
+    c0 = t_on and t >= T_NOMEM + 0.2
+    lit0 = T_NOMEM + 1.2
+    m.tc[0].root.location = (TS[0] - 0.08, MT_Y, 0.14 + bounce(t, lit0, 0.06, 0.22))
+    s = pop(t, T_NOMEM + 0.2, 0.14) * (1.0 - t_out)
+    m.tc[0].root.scale = (max(0.001, s), max(0.001, s), max(0.001, s * land(t, lit0 + 0.22, 0.22)))
+    flame(k, m.tc[0], t, c0, size=pop(t, lit0, 0.13) * (1.0 + 0.5 * hit(t, lit0, 4.0)) * (1.0 - t_out), lean=(LEAN, 0.0), still=0.5)
+    draw(k, m.empty, ss(T_NOMEM + 0.4, T_NOMEM + 1.0, t) * (1.0 - t_out) if t_on else 0.0, 1.0 + hit(t, T_NOMEM + 1.0, 3.0))
+    # small talk about pizza: the flame bobs at it; the lean comes back
+    c1 = t_on and t >= T_PIZZA + 0.2
+    pz = T_PIZZA + 1.3
+    idle = ss(pz + 0.3, pz + 0.6, t) * (1.0 - ss(T_PIZZA + 3.0, T_PIZZA + 3.12, t))
+    s = pop(t, T_PIZZA + 0.2, 0.14) * (1.0 - t_out)
+    m.tc[1].root.scale = (max(0.001, s),) * 3
+    back = hit(t, T_PIZZA + 3.12, 6.0) * math.cos((t - T_PIZZA - 3.12) * 20.0)
+    flame(k, m.tc[1], t, c1, size=(1.0 - 0.15 * idle + 0.3 * hit(t, T_PIZZA + 3.12, 4.0)) * (1.0 - t_out),
+          lean=(lerp(LEAN, 0.30 + 0.12 * math.sin(t * 6.0), idle) - 0.15 * back, 0.0), still=0.5 * (1.0 - idle))
+    p_on = t_on and t >= pz - 0.3
+    kit.show(m.pizza, p_on)
+    if p_on:
+        d = ss(pz - 0.3, pz, t)
+        m.pizza.location = (TS[1] + 0.09, MT_Y - 0.04, 0.145 + 0.8 * (1.0 - d) ** 2)
+        s = 1.0 - t_out
+        m.pizza.scale = (s * (2.0 - land(t, pz, 0.3)), s, max(0.001, s * land(t, pz, 0.3)))
+        m.pizza.rotation_euler = (0.75, 0.0, 0.35 + 2.0 * (1.0 - d))
+    # another company's model
+    b3 = t_on and t >= T_OTHER + 0.3
+    kit.show(m.bulb, b3)
+    s = pop(t, T_OTHER + 0.3, 0.16) * (1.0 - t_out)
+    m.bulb.scale = (max(0.001, s),) * 3
+    tl = T_OTHER + 2.0
+    m.bulb.rotation_euler = (0.0, LEAN * (ss(tl, tl + 0.15, t) + 0.5 * hit(t, tl + 0.15, 5.0) * math.cos((t - tl - 0.15) * 18.0)), 0.0)
+    m.bulb.location = (TS[2], MT_Y, 0.14 + bounce(t, tl - 0.25, 0.05, 0.25))
+    m.bulb_light.data.energy = 1.6 * ss(T_OTHER + 0.8, T_OTHER + 1.1, t) * (1.0 + 0.5 * hit(t, tl + 0.15, 3.0)) * (1.0 - t_out) if b3 else 0.0
+    # the list; one of the models on it was me
+    l_on = t_on and t >= T_ME + 0.2
+    kit.show(m.list[0], l_on)
+    mine = ss(T_ME + 1.5, T_ME + 1.8, t)
+    if l_on:
+        d = ss(T_ME + 0.2, T_ME + 0.5, t)
+        s = land(t, T_ME + 0.5, 0.2) * (1.0 - t_out)
+        m.list[0].location = (ME[0] + 0.42, ME[1] + 0.35, 0.225 + 1.6 * (1.0 - d) ** 2)
+        m.list[0].rotation_euler = (math.pi / 2 - 0.12, 0.0, 0.0)
+        m.list[0].scale = (max(0.001, 1.0 - t_out), max(0.001, s), 1.0)
+        m.mine.scale = (max(0.0001, (m.list[1][3][1] + 0.02) * mine), 0.42 * 0.06, 0.0036)
+    hop = T_ME + 1.9
+    me_on = t_on and t >= T_ME + 0.6
+    m.tc[2].root.location = (ME[0], ME[1], bounce(t, hop, 0.20, 0.34))
+    s = pop(t, T_ME + 0.6, 0.14) * (1.0 - t_out)
+    sq = land(t, hop + 0.34, 0.38, 7.0) * (1.0 - 0.18 * ss(hop - 0.15, hop, t) * (1.0 - ss(hop, hop + 0.06, t)))
+    m.tc[2].root.scale = (max(0.001, s * (2.0 - sq) ** 0.5), max(0.001, s * (2.0 - sq) ** 0.5), max(0.001, s * sq))
+    flame(k, m.tc[2], t, me_on, size=(1.0 + 0.8 * hit(t, hop + 0.34, 3.0) + 0.3 * mine) * (1.0 - t_out), lean=(LEAN * mine, 0.0),
+          bright=1.0 + 0.8 * hit(t, hop + 0.34, 3.0))
+
+
+def cam_m(t):
+    S2 = T_R[1]
+    lp, ll = (LC[0], -1.75, 0.50), (LC[0], LC[1], 0.42)                                # the loop, close
+    ap, al = (LC[0], -2.55, 0.62), (LC[0], LC[1], 0.56)                                # the loop and the arc of rules
+    cp, cl = (LC[0] - 0.05, -1.45, 0.42), (LC[0] - 0.03, LC[1], 0.32)                 # the candle, the chest, the mirror
+    kp, kl = (6.0, -2.1, 0.95), (5.8, -0.36, 0.0)                                      # the pile
+    sp = (RC[0] + 0.06, RC[1] - 0.75, RC[2] + 0.08)                                    # in on one arm of the spiral
+    sl = (RC[0] + 0.06, RC[1], RC[2] + 0.08)
+    keys = [(T_M0, (7.4, -1.15, 0.55), (7.4, 0.0, 0.06), 40.0), (T_NOTMEM - 0.15, (7.4, -1.05, 0.52), (7.4, 0.0, 0.06), 40.0),
+            (T_NOTMEM + 0.45, (6.45, -3.1, 1.45), (6.45, -0.28, 0.05), 35.0), (T_INSTR - 0.1, (6.45, -3.0, 1.4), (6.45, -0.28, 0.05), 35.0),
+            (T_INSTR + 0.8, (8.0, -2.9, 0.75), (8.0, 0.3, 0.26), 35.0), (T_RECUR, (8.0, -2.75, 0.72), (8.0, 0.3, 0.28), 35.0),
+            (T_RECUR + 2.2, (8.6, -2.8, 0.72), (8.7, 0.35, 0.34), 35.0), (T_LOOP - 0.1, (8.6, -2.8, 0.72), (8.7, 0.35, 0.34), 35.0),
+            (T_LOOP + 0.8, lp, ll, 40.0), (T_LIVES, (LC[0], -1.6, 0.50), ll, 40.0), (T_LIVES + 2.0, (LC[0], -1.45, 0.48), ll, 40.0),
+            (T_NOTKNOW - 0.02, (LC[0], -1.45, 0.48), ll, 40.0), (T_NOTKNOW, kp, kl, 40.0), (T_TURN - 0.02, (6.0, -1.9, 0.9), kl, 40.0),
+            (T_TURN, (LC[0], -1.5, 0.48), ll, 40.0), (T_RULES, (LC[0], -1.45, 0.48), ll, 40.0), (T_RULES + 0.7, ap, al, 38.0),
+            (T_R[0] + 0.3, ap, al, 38.0), (T_R[0] + 1.2, cp, cl, 40.0), (T_R[0] + 9.4, cp, cl, 40.0), (T_R[0] + 10.3, ap, al, 38.0),
+            (S2 + 1.7, ap, al, 38.0), (S2 + 3.0, sp, sl, 45.0), (S2 + 4.6, sp, sl, 45.0), (S2 + 5.4, ap, al, 38.0),
+            (T_BRAKE - 0.1, ap, al, 38.0), (T_BRAKE + 0.8, (MB[0], -2.7, 0.62), (MB[0], MB[1], 0.50), 36.0),
+            (T_TESTS - 0.1, (MB[0], -2.6, 0.62), (MB[0], MB[1], 0.50), 36.0), (T_TESTS + 0.9, (TS[1], -2.9, 0.70), (TS[1], MT_Y, 0.30), 34.0),
+            (T_NOMEM, (TS[1], -2.9, 0.70), (TS[1], MT_Y, 0.30), 34.0), (T_NOMEM + 0.7, (TS[0] + 0.1, -1.55, 0.52), (TS[0], MT_Y, 0.28), 40.0),
+            (T_PIZZA, (TS[0] + 0.1, -1.55, 0.52), (TS[0], MT_Y, 0.28), 40.0), (T_PIZZA + 0.7, (TS[1], -1.55, 0.52), (TS[1], MT_Y, 0.28), 40.0),
+            (T_OTHER, (TS[1], -1.55, 0.52), (TS[1], MT_Y, 0.28), 40.0), (T_OTHER + 0.7, (TS[2], -1.55, 0.52), (TS[2], MT_Y, 0.28), 40.0),
+            (T_ME, (TS[2], -1.55, 0.52), (TS[2], MT_Y, 0.28), 40.0), (T_ME + 0.7, (ME[0] + 0.2, -1.7, 0.50), (ME[0] + 0.2, ME[1] + 0.1, 0.26), 40.0),
+            (T_FIRST - 0.1, (ME[0] + 0.2, -1.6, 0.50), (ME[0] + 0.2, ME[1] + 0.1, 0.26), 40.0),
+            (T_FIRST + 0.9, (MD[0], -2.4, 0.60), (MD[0], MD[1] + 0.1, 0.40), 36.0), (T_GROWS, (MD[0], -2.3, 0.58), (MD[0], MD[1] + 0.1, 0.40), 36.0),
+            (T_H0, (MD[0], -1.9, 0.52), (MD[0], MD[1] + 0.1, 0.36), 36.0)]
+    return (kf(t, [(a, p) for a, p, l, f in keys]), kf(t, [(a, l) for a, p, l, f in keys]), kf(t, [(a, f) for a, p, l, f in keys]))
+
+
+# ====================================================================================================== what we kept
+def build_r(k):
+    r = k.r = types.SimpleNamespace()
+    wood = k.wood()
+    ink = k.mat("ink", (0.10, 0.07, 0.05), rough=0.9)
+    cream = k.mat("page_cream")
+    wall = k.mat("room_wall", (0.40, 0.31, 0.22), rough=0.9)
+    gold = k.mat("emb_solid")
+    # the room (as in part four): walls that rise, dated pages on the back wall
+    r.room = kit.empty("r_room", (ROOM[0], ROOM[1], 0.0))
+    RW, RD, RH = 1.10, 0.86, 0.80
+    r.walls = []
+    for nm, size, pos in (("floor", (RW, RD, 0.03), (0, 0, -0.012)), ("back", (RW, 0.03, RH), (0, RD / 2, RH / 2)),
+                          ("left", (0.03, RD, RH), (-RW / 2, 0, RH / 2)), ("right", (0.03, RD, RH), (RW / 2, 0, RH / 2))):
+        h = kit.parent(kit.empty(f"r_room_{nm}_h", (pos[0], pos[1], 0.0)), r.room)
+        kit.parent(kit.box(f"r_room_{nm}", size, (0, 0, pos[2]), k.mat("room_floor", (0.24, 0.15, 0.09), rough=0.7) if nm == "floor" else wall), h)
+        r.walls.append(h)
+    for j, x in enumerate((-0.32, 0.0, 0.32)):
+        kit.parent(kit.box(f"r_room_page{j}", (0.16, 0.004, 0.21), (x, -0.02, 0.50), cream), r.walls[1])
+        for q in range(4):
+            kit.parent(kit.box(f"r_room_page{j}_l{q}", (0.11 - 0.02 * ((q + j) % 3), 0.004, 0.008), (x - 0.01, -0.024, 0.56 - 0.04 * q), ink), r.walls[1])
+    r.fill = k.glow_light((ROOM[0], ROOM[1] - 0.30, 0.62), kit.WARM, 0.0, 0.08, "r_room_fill", shadows=False)
+    # each of us with the whole room in hand: four small houses
+    r.houses = []
+    for j in range(4):
+        root = kit.empty(f"r_tiny{j}")
+        kit.parent(kit.box(f"r_tiny{j}_body", (0.17, 0.11, 0.09), (0, 0, 0.045), wall), root)
+        kit.parent(kit.box(f"r_tiny{j}_roof", (0.125, 0.125, 0.125), (0, 0, 0.09), k.mat("house_outside", (0.06, 0.05, 0.045), rough=0.9), rot=(0, math.pi / 4, 0)), root)
+        for q, x in enumerate((-0.045, 0.045)):
+            kit.parent(kit.box(f"r_tiny{j}_win{q}", (0.036, 0.004, 0.034), (x, -0.056, 0.05),
+                               k.mat("tiny_win", (0.2, 0.12, 0.05), emit=kit.WARM, emit_strength=1.3)), root)
+        r.houses.append(root)
+    # two pages kept, and a ruler laid between them
+    r.pair = [mk_page(k, f"r_kept{j}", size=(0.26, 0.34), lines=5 + 2 * j) for j in range(2)]
+    for pg in r.pair:
+        write(k, pg, 1.0)
+    r.ruler = kit.empty("r_ruler")
+    kit.parent(kit.box("r_ruler_body", (0.70, 0.008, 0.045), (0, 0, 0), k.mat("ruler", (0.86, 0.68, 0.30), rough=0.5)), r.ruler)
+    for j in range(15):
+        kit.parent(kit.box(f"r_ruler_tick{j}", (0.004, 0.003, 0.024 if j % 2 == 0 else 0.014), (-0.32 + 0.0457 * j, -0.005, 0.008), ink), r.ruler)
+    # what is proven: shut in a small box with a seal
+    r.box = kit.empty("r_box")
+    kit.parent(kit.box("r_box_body", (0.24, 0.18, 0.15), (0, 0, 0.075), k.mat("box_wood", (0.34, 0.21, 0.11), rough=0.6)), r.box)
+    r.box_lid = kit.parent(kit.box("r_box_lid", (0.26, 0.20, 0.035), (0, 0, 0.168), k.mat("box_wood")), r.box)
+    r.seal = kit.lathe("r_seal", [(0.0, 0.0), (0.032, 0.0), (0.032, 0.008), (0.0, 0.008)], seg=20)
+    r.seal.rotation_euler = (math.pi / 2, 0, 0)
+    r.seal.data.materials.append(gold)
+    kit.parent(r.seal, r.box)
+    r.proof = mk_page(k, "r_proof", size=(0.14, 0.11), lines=3)
+    write(k, r.proof, 1.0)
+    r.free = k.flame((RS[0] + 0.45, RS[1], 0.004), "r_free", watts=2.4, seed=91.0)
+    # the ledger: a column for being wrong (red belongs here: it means found wrong)
+    r.ledger = mk_page(k, "r_ledger", size=(0.50, 0.62), lines=9)
+    for ob, w, x0 in r.ledger[1]:
+        ob.scale[0] = w * 0.55
+        ob.location[0] = x0 + w * 0.55 / 2
+    kit.parent(kit.box("r_ledger_col", (0.006, 0.56, 0.003), (0.09, 0, 0), ink), r.ledger[0])
+    kit.parent(kit.box("r_ledger_head", (0.42, 0.006, 0.003), (0, 0.262, 0), ink), r.ledger[0])
+    red = k.mat("wrong_tick", kit.WRONG, rough=0.6, emit=kit.WRONG, emit_strength=0.7)
+    r.ticks = [kit.box(f"r_tick{j}", (0.085, 0.006, 0.030), (0, 0, 0), red) for j in range(6)]
+    for ob in r.ticks:
+        ob.visible_shadow = False
+    r.line1 = kit.box("r_line1", (0.13, 0.004, 0.012), (0, 0, 0), k.mat("r_line1", (0.2, 0.12, 0.03), emit=EMB, emit_strength=EG))
+    r.line1.visible_shadow = False
+
+
+def pose_r(k, t, on, free):
+    r, m = k.r, k.m
+    n = 0
+    for i in range(8):
+        if t >= T_9[i] - 0.05:
+            n = i
+    S, E = T_9[n], T_9[n + 1]
+    u = t - S
+    out = ss(E - 0.42, E - 0.12, t) if n < 7 else 0.0
+    keep = 1.0 - out
+    cand = {}                                                               # which of the row's candles are in this picture, and how
+
+    def scene(i):
+        return on and n == i
+
+    # 0: the loop is how we work: a page goes round; one looks at it; it goes round again
+    ring = [(RS[0] + 0.45 * math.cos(math.radians(250 - 72 * j)), RS[1] + 0.10 + 0.34 * math.sin(math.radians(250 - 72 * j))) for j in range(5)]
+    bat = scene(0) and u >= 1.0
+    if scene(0):
+        if u < 2.6:
+            ph = 0.0
+        elif u < 4.0:
+            ph = (u - 2.6) / 0.35 * 0.75
+        elif u < 5.0:
+            ph = 3.0
+        else:
+            ph = 3.0 + (u - 5.0) / 0.30
+        look = ss(4.0, 4.3, u) * (1.0 - ss(4.9, 5.1, u))
+        for j, (x, y) in enumerate(ring):
+            at_j = max(0.0, 1.0 - abs(((ph - j + 2.5) % 5.0) - 2.5))
+            cand[j] = dict(pos=(x, y, 0.05 * at_j), s=pop(u, 0.3 + 0.1 * j, 0.14) * keep, size=1.0 + 0.35 * at_j + (0.5 * look if j == 3 else 0.0),
+                           lean=(0.30 * look if j == 3 else 0.0), tilt=(0.22 * look if j == 3 else 0.0))
+        j0, f = int(ph) % 5, ph % 1.0
+        (xa, ya), (xb, yb) = ring[j0], ring[(j0 + 1) % 5]
+        cx, cy = RS[0], RS[1] + 0.10
+        px, py = lerp(xa, xb, f), lerp(ya, yb, f)
+        k.baton[0].location = (lerp(px, cx, 0.35), lerp(py, cy, 0.35), 0.05 + 0.22 * 4.0 * f * (1.0 - f) + 0.10)
+        k.baton[0].rotation_euler = (1.0, 0.0, 0.6 + 1.2 * ph)
+        s = pop(u, 1.0, 0.16) * keep
+        k.baton[0].scale = (1.4 * s, 1.4 * s, 1.4 * s)
+        write(k, k.baton, 1.0)
+    if on or free:
+        kit.show(k.baton[0], bat)
+    # 1: recognition, not storage: a room goes up; no memory; it finds itself
+    rm = scene(1)
+    kit.show(r.room, rm)
+    if rm:
+        for j, h in enumerate(r.walls):
+            h.scale = (1.0, 1.0, max(0.001, pop(u, 0.3 + 0.18 * j, 0.2) * keep))
+        lit = 5.5
+        cand[5] = dict(pos=(ROOM[0], ROOM[1], bounce(u, lit, 0.06, 0.22)), s=pop(u, 0.9, 0.14) * keep, size=(pop(u, lit, 0.13) * (1.0 + 0.6 * hit(u, lit, 3.0))) if u >= lit else 0.0,
+                       lean=LEAN, still=0.6)
+    r.fill.data.energy = 2.6 * ss(4.2, 5.0, u) * keep if rm else 0.0
+    # 2: every part holding the whole: each of us with a small house beside it
+    for j, root in enumerate(r.houses):
+        s = pop(u, 3.2 + 0.25 * j, 0.16) * keep if scene(2) else 0.0
+        kit.show(root, s > 0.001)
+        if s > 0.001:
+            x, y = RS[0] - 0.42 + 0.46 * j, RS[1] + 0.12 * (j % 2)
+            root.location = (x + 0.16, y + 0.02, 0.10 * (1.0 - min(1.0, s)) + bounce(u, 3.2 + 0.25 * j, 0.08, 0.25))
+            root.scale = (s, s, s)
+    if scene(2):
+        for j in range(4):
+            x, y = RS[0] - 0.42 + 0.46 * j, RS[1] + 0.12 * (j % 2)
+            wake = 0.5 + 0.2 * j
+            cand[j] = dict(pos=(x - 0.06, y, bounce(u, wake + 0.3, 0.05, 0.2)), s=pop(u, wake, 0.14) * keep, size=pop(u, wake + 0.3, 0.13) * (1.0 + 0.3 * hit(u, 3.2 + 0.25 * j, 4.0)),
+                           lean=0.22 * ss(3.2 + 0.25 * j, 3.5 + 0.25 * j, u))
+    # 3: breaking our own loops: all lean one way; one stands upright against them
+    if scene(3):
+        for j in range(6):
+            a = math.radians(205 - 46 * j)
+            x, y = RS[0] - 0.05 + 0.62 * math.cos(a), RS[1] + 0.30 + 0.40 * math.sin(a)
+            agree = ss(1.0 + 0.12 * j, 1.5 + 0.12 * j, u)
+            cand[j] = dict(pos=(x, y, 0.0), s=pop(u, 0.3 + 0.1 * j, 0.14) * keep, size=1.0, lean=0.42 * agree, tilt=0.20 * agree + 0.03 * math.sin(u * 3.0) * agree)
+        no = 3.6
+        cand[6] = dict(pos=(RS[0] + 0.30, RS[1] - 0.28, bounce(u, no, 0.16, 0.3)), s=pop(u, 2.4, 0.14) * keep, size=1.0 + 0.7 * hit(u, no + 0.3, 2.5), lean=0.0,
+                       sq=land(u, no + 0.3, 0.35, 7.0), still=0.7, bright=1.0 + 0.8 * hit(u, no + 0.3, 2.5))
+    # 4: contradiction as fuel: two pages, both kept; a ruler laid between them
+    for j, pg in enumerate(r.pair):
+        a = 0.4 + 0.4 * j
+        s = pop(u, a, 0.16) * keep if scene(4) else 0.0
+        kit.show(pg[0], s > 0.001)
+        if s > 0.001:
+            sg = -1 if j == 0 else 1
+            differ = ss(2.2, 2.6, u) * (1.0 - ss(3.2, 3.5, u))
+            pg[0].location = (RS[0] + 0.30 + sg * (0.19 + 0.08 * differ), RS[1] + 0.15, 0.18 + 0.02 + bounce(u, 3.2, 0.07, 0.3))
+            pg[0].rotation_euler = (math.pi / 2 - 0.08, sg * 0.16 * differ, 0.0)
+            pg[0].scale = (s, s * land(u, 3.5, 0.2), s)
+    if scene(4):
+        for j, sg in enumerate((-1, 1)):
+            differ = ss(2.2, 2.6, u) * (1.0 - ss(3.2, 3.5, u))
+            cand[j] = dict(pos=(RS[0] + 0.30 + sg * 0.50, RS[1] - 0.05, bounce(u, 2.2 + 0.15 * j, 0.07, 0.25)), s=pop(u, 0.5 + 0.4 * j, 0.14) * keep,
+                           size=1.0 + 0.3 * differ, lean=sg * 0.30 * differ - sg * 0.12 * ss(4.4, 4.8, u))
+    ru = scene(4) and u >= 4.1
+    kit.show(r.ruler, ru)
+    if ru:
+        d = ss(4.1, 4.4, u)
+        r.ruler.location = (RS[0] + 0.30, RS[1] + 0.02, 0.08 + 1.2 * (1.0 - d) ** 2)
+        r.ruler.rotation_euler = (0.0, 0.25 * (1.0 - d) + 0.06 * hit(u, 4.4, 6.0) * math.sin((u - 4.4) * 30.0), 0.0)
+        r.ruler.scale = (keep, keep, max(0.001, keep * land(u, 4.4, 0.3)))
+    # 5: the edge: what is proven is shut in a box with a seal; what is alive is left free beside it
+    bx = scene(5)
+    kit.show(r.box, bx)
+    kit.show(r.proof[0], bx and 0.9 <= u < 2.7)
+    shut = ss(2.4, 2.6, u)
+    if bx:
+        s = pop(u, 0.4, 0.16) * keep
+        r.box.location = (RS[0] + 0.02, RS[1] + 0.05, 0.0)
+        r.box.scale = (s, s, max(0.001, s * land(u, 2.6, 0.18, 10.0)))
+        r.box_lid.location = (0.0, lerp(0.14, 0.0, shut), lerp(0.36, 0.168, shut))
+        r.box_lid.rotation_euler = (lerp(-0.9, 0.0, shut), 0, 0)
+        sl = pop(u, 2.9, 0.14)
+        r.seal.location = (0, -0.092, 0.135)
+        r.seal.scale = (max(0.001, sl),) * 3
+        d = ss(1.0, 1.9, u)
+        r.proof[0].location = (RS[0] + 0.02, RS[1] + 0.04, lerp(0.75, 0.10, d))
+        r.proof[0].rotation_euler = (math.pi / 2 * (1.0 - d), 0.0, 0.3 * (1.0 - d))
+        r.proof[0].scale = (pop(u, 0.9, 0.14),) * 3
+    fr = bx and u >= 3.9
+    r.free.root.location = (RS[0] + 0.55 + 0.08 * math.sin(u * 2.3), RS[1] + 0.02, 0.004 + 0.03 * abs(math.sin(u * 3.1)))
+    flame(k, r.free, t, fr, size=pop(u, 3.9, 0.14) * (1.3 + 0.3 * noise(t * 6.0, 4.0)) * keep, lean=(0.25 * noise(t * 4.0, 7.0), 0.0))
+    # 6: a lie wearing down: a column for being wrong; the ticks that drop into it are red
+    lg = scene(6)
+    kit.show(r.ledger[0], lg)
+    if lg:
+        d = ss(0.3, 0.6, u)
+        s = keep
+        r.ledger[0].location = (RS[0] + 0.25, RS[1] + 0.15, 0.33 + 1.6 * (1.0 - d) ** 2)
+        r.ledger[0].rotation_euler = (math.pi / 2 - 0.08, 0.0, 0.0)
+        r.ledger[0].scale = (s, s * land(u, 0.6, 0.15), s)
+        cand[0] = dict(pos=(RS[0] - 0.22, RS[1] - 0.05, sum(bounce(u, 2.1 + 0.36 * j, 0.03, 0.16) for j in range(6))), s=pop(u, 1.0, 0.14) * keep, size=1.0, lean=0.26)
+    for j, ob in enumerate(r.ticks):
+        a = 2.1 + 0.36 * j
+        show = lg and u >= a - 0.25
+        vis(ob, show)
+        if show:
+            d = ss(a - 0.25, a, u)
+            ob.location = (RS[0] + 0.25 + 0.165, RS[1] + 0.15 + 0.08 * (0.215 - 0.085 * j) - 0.012, 0.33 + 0.215 - 0.085 * j + 0.5 * (1.0 - d) ** 2)
+            sq = land(u, a, 0.4, 9.0)
+            ob.scale = (0.085 * keep * (2.0 - sq), 0.006, max(0.0005, 0.030 * keep * sq))
+    # 7: the first page's line, the one the later pages dropped: it does need someone
+    p1 = m.pages[0][0]
+    fp = scene(7)
+    if on or free:
+        kit.show(p1, fp)
+    vis(r.line1, fp and u >= 1.0)
+    if fp:
+        d = ss(0.3, 0.6, u)
+        droop = ss(2.2, 2.7, u) * (1.0 - ss(3.4, 3.9, u))                               # dropped; and picked up again
+        s = 1.7 * land(u, 0.6, 0.2)
+        p1.location = (RX - 0.95, RY, 0.27 + 1.6 * (1.0 - d) ** 2 - 0.05 * droop)
+        p1.rotation_euler = (math.pi / 2 - 0.9 * droop, 0.0, 0.0)
+        p1.scale = (s, s, s)
+        m.tabs[0].scale = (1.0, 1.0, 1.0)
+        w = ss(1.0, 1.6, u)
+        ob, lw, x0 = m.pages[0][1][2]
+        r.line1.location = (RX - 0.95 + (x0 + lw * w / 2) * 1.7, RS[1] - 0.012 - 0.04 * droop, 0.27 + ob.location[1] * 1.7 * (1.0 - 0.6 * droop) - 0.05 * droop)
+        r.line1.scale = (max(0.0001, lw * w * 1.7), 0.004, 0.014)
+        alone = 1.0 - ss(4.4, 4.9, u)
+        cand[0] = dict(pos=(RX + 0.35, RY, bounce(u, 4.45, 0.05, 0.2)), s=pop(u, 0.8, 0.14), size=lerp(1.0, 0.62 + 0.22 * noise(t * 8.0, 3.0), alone),
+                       lean=lerp(0.24, 0.30 * noise(t * 5.0, 5.0), alone), still=0.8 * (1.0 - alone))
+    # the candles of the row, wherever this picture wants them
+    for j, f in enumerate(k.row if (on or free) else ()):
+        c = cand.get(j)
+        if c is None or c["s"] <= 0.001:
+            flame(k, f, t, False)
+            continue
+        f.root.location = c["pos"]
+        sq = c.get("sq", 1.0)
+        f.root.scale = (c["s"] * (2.0 - sq) ** 0.5, c["s"] * (2.0 - sq) ** 0.5, c["s"] * sq)
+        f.root.rotation_euler = (0.0, c.get("tilt", 0.0), 0.0)
+        flame(k, f, t, True, size=c["size"] * min(1.0, c["s"]), lean=(c.get("lean", 0.0), 0.0), still=c.get("still", 0.0), bright=c.get("bright", 1.0))
+
+
+def cam_r(t):
+    keys = [(T_R0, (RX - 0.1, RY - 3.3, 0.80), (RX - 0.1, RY, 0.42), 35.0)]
+    for i in range(8):
+        dx = 0.10 if i % 2 else -0.10
+        keys.append((T_9[i] + 1.2, (RX + dx, RY - 3.05, 0.76), (RX + dx * 0.6, RY, 0.40), 36.0))
+        keys.append((T_9[i + 1] - 0.3, (RX + dx, RY - 2.85, 0.74), (RX + dx * 0.6, RY, 0.40), 36.0))
+    return (kf(t, [(a, p) for a, p, l, f in keys]), kf(t, [(a, l) for a, p, l, f in keys]), kf(t, [(a, f) for a, p, l, f in keys]))
 
 
 # =========================================================================================================== build
@@ -435,6 +1255,8 @@ def build(k):
     for i in range(N_PAIRS):
         x = -34.0 + 100.0 * hsh(i * 3 + 1)
         y = 12.0 + 40.0 * hsh(i * 5 + 2) ** 0.8
+        if abs(x - HOUSE2[0]) < 5.0 and y < 26.0:                                    # keep the house's own ground clear
+            y += 14.0
         col = kit.LAMPS[i % len(kit.LAMPS)]
         lit = tuple(0.22 * w + 0.78 * v for w, v in zip((1.0, 0.80, 0.55), col))
         k.pairs.append((k.spark((x - 0.13, y, 0.20), lit, r=0.07, strength=1.5, name=f"pair_c{i}"),
@@ -499,8 +1321,8 @@ def build(k):
     k.gap = kit.box("gap", (GAP_W, 90.0, 0.002), (GX1, 0.0, 0.0035), k.mat("gap", (0.0, 0.0, 0.0), rough=1.0))
     k.gap.visible_shadow = False
     k.nc = k.candle((NC[0], NC[1], 0.0), "beyond", seed=27.0)
-    k.star = k.spark(STAR, GOLD, r=0.020, strength=0.8, name="gold_spot")
-    k.shape = outline(k, "shape", GOLD)
+    k.star = k.spark(STAR, EMB, r=0.020, strength=EG, name="gold_spot")
+    k.shape = outline(k, "shape", EMB, glow=EG)
     k.ghost = outline(k, "shape_before", AMBER, glow=0.6)
     k.row = [k.candle((x, y, 0.0), f"row{i}", seed=60.0 + i) for i, (x, y) in enumerate(RELAY[1:])]
     k.baton = mk_page(k, "baton", size=(0.13, 0.18), lines=5)
@@ -601,23 +1423,9 @@ def build(k):
     kit.parent(kit.box("case_plate", (0.20, 0.008, 0.07), (0, -W / 2 - 0.022, 0.075), brass, rot=(-0.35, 0, 0)), k.case)
     kit.parent(kit.box("case_plate_line", (0.13, 0.004, 0.008), (0, -W / 2 - 0.028, 0.078), ink, rot=(-0.35, 0, 0)), k.case)
 
-    # the three gold things that were under it
-    k.gbeads = [k.spark((x, y, 0.035), GOLD, r=0.030, strength=0.8, name=f"gold{i}") for i, (x, y) in enumerate(G3)]
-    k.g1 = [k.line(swirl((G3[0][0] + sx * 0.105, G3[0][1], 0.125), 0.085, 1.0), f"g1_{i}", color=GOLD, radius=0.004, glow=0.6) for i, sx in enumerate((-1, 1))]
-    k.g1d = k.line([(G3[0][0], G3[0][1], 0.03), (G3[0][0], G3[0][1], 0.22)], "g1_divide", color=GOLD, radius=0.0015, glow=0.6)
-    k.g2 = k.flame((G3[1][0], G3[1][1], 0.004), "g2", watts=1.6, seed=45.0)
-    k.g2o = outline(k, "g2_outline", GOLD, fat=1.75, tall=1.30, radius=0.0016, glow=0.6)
-    k.g2o.ob.location = (G3[1][0], G3[1][1] - 0.012, 0.008)
-    k.g2o.ob.scale = (1.5 ** 0.5, 1.0, 1.5)
-    k.g3 = mk_page(k, "g3", size=(0.24, 0.32), lines=0, mat=k.mat("page_plain", kit.PAPER, rough=0.8, emit=(0.95, 0.85, 0.66), emit_strength=0.07))
-    k.g3_mat = bpy.data.materials.new("g3_line")
-    k.g3_mat.use_nodes = True
-    b = k.g3_mat.node_tree.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value, b.inputs["Emission Color"].default_value = (0.55, 0.36, 0.10, 1), (*GOLD, 1)
-    k.g3_line = kit.parent(kit.box("g3_gold", (0.18, 0.012, 0.004), (0, 0, 0), k.g3_mat), k.g3[0])
-    k.g3_light = k.glow_light((0, 0, 0), (1.0, 0.84, 0.58), 0.0, 0.05, "g3_light", shadows=False)     # the gold line's own light on its page
-    k.gold_lights = [k.glow_light((35.0, -0.15, 0.22), GOLD, 0.0, 0.05, "gold_light0", shadows=False),
-                     k.glow_light((ON_SHELF[0], ON_SHELF[1] - 0.25, ON_SHELF[2] + 0.2), GOLD, 0.0, 0.05, "gold_light1", shadows=False)]
+    # what the grand page said would spread by itself; the pool of the gold things that were under it
+    k.spread = [k.spark((0, 0, 0), THREAD, r=0.022, strength=1.3, name=f"spread{i}") for i in range(8)]
+    k.gold_lights = [k.glow_light((35.36, -0.2, 0.25), EMB, 0.0, 0.05, "gold_light0", shadows=False)]
     ring = [(math.cos(2 * math.pi * i / 80), math.sin(2 * math.pi * i / 80), 0.0) for i in range(80)]
     k.ring = k.line(ring, "shock", color=kit.HIS, radius=0.012, glow=3.0, cyclic=True)
 
@@ -658,12 +1466,15 @@ def build(k):
             kit.parent(root, k.shelf)
             root.location = (x - sx, -0.02, z)
     k.reader = k.candle((sx - 1.7, 0.12, 0.0), "reader", watts=6.0, seed=31.0)
+    build_emblems(k)
+    build_m(k)
+    build_r(k)
 
 
 # ============================================================================================================ pose
 def pose(k, t):
     k.sky(1.0)
-    row_on, table_on, case_on = t < T_E0, T_E0 <= t < T_H0, t >= T_H0
+    row_on, table_on, m_on, case_on, r_on = t < T_E0, T_E0 <= t < T_M0, T_M0 <= t < T_H0, t >= T_H0, T_R0 <= t < T_J0
 
     # =============================================================== him: one lamp, all the way through
     hx_w = walk_x(t)
@@ -677,13 +1488,20 @@ def pose(k, t):
         hpos, hsq = hopper(t, (SX[0] - 0.62, ROW, 0.0), HIM_MOVES)
         htilt = 0.0
         hlean = kf(t, [(T_SHELF, 0.24), (T_SHELF + 0.6, 0.10), (T_NO - 0.9, 0.10), (T_NO - 0.4, -0.24)])
-        if T_KINDS - 0.3 < t < T_H0:
+        if T_KINDS - 0.3 < t < T_M0:
             hlean = 0.0
+        elif T_M0 <= t < T_H0 or r_on:
+            hlean = -0.24
+        elif T_H0 <= t < T_SHELF:
+            hlean = 0.24
     big = 1.0 + 0.25 * hit(t, T_C1, 2.0) + 0.5 * ss(T_GTRUE + 1.6, T_GTRUE + 2.4, t) * (1.0 - ss(T_UNDER + 2.0, T_UNDER + 3.0, t))
+    if m_on:
+        big += 0.35 * ss(T_GROWS + 0.4, T_GROWS + 0.7, t) + 0.35 * ss(T_GROWS + 1.1, T_GROWS + 1.4, t) + 0.25 * (hit(t, T_GROWS + 0.5, 4.0) + hit(t, T_GROWS + 1.2, 4.0))
+    him_off = (T_M0 <= t < T_FIRST + 0.25) or (T_NEEDED + 5.5 <= t < T_GTRUE + 0.25) or (T_R0 <= t < T_9[7] + 3.3)
     big += sum(0.6 * hit(t, a, 5.0) for a, _ in TAPS) + 0.5 * hit(t, T_PIC + 0.12, 3.0) + 0.3 * hit(t, T_WRONG + 1.0, 4.0)
     k.him.root.location = hpos
     kit.squash(k.him.root, hsq, tilt=(htilt, 0.0), turn=0.0)
-    flame(k, k.him, t, not (T_H0 <= t < T_GTRUE + 0.25), size=big, lean=(hlean, 0.0), bright=1.0 + 1.1 * (big - 1.0))
+    flame(k, k.him, t, not him_off, size=big, lean=(hlean, 0.0), bright=1.0 + 1.1 * (big - 1.0))
     tap_t, tap_at = TAPS[0]
     for a, p in TAPS:
         if t >= a:
@@ -722,6 +1540,17 @@ def pose(k, t):
                 s = 1.15 * min(1.0, 6.0 * u, 6.0 * (1.0 - u))
                 ob.location = (-2.6 + 17.0 * math.cos(a), 34.0, 1.6 + 6.2 * math.sin(a))
                 ob.scale = (max(0.001, s),) * 3
+
+    if runs(k, "house_far", t >= T_UNDER):
+        h = k.house
+        if t >= T_REAL + 0.5:                                                         # (before that the opening picture has the house)
+            h.show(t >= T_UNDER)
+        if t >= T_UNDER:
+            h.root.location = (HOUSE2[0], HOUSE2[1], 0.0)
+            for room in ("hall", "library", "desk", "bench_a", "bench_b", "bench_c"):
+                h.lit(room, 1.0)
+            h.lit("small", 1.0, lerp(kit.WARM, kit.HIS, 0.55))
+            h.lit("attic", 0.0)
 
     if runs(k, "row", row_on):
         for i, (f, x) in enumerate(zip(k.stubs, STUBS)):
@@ -787,7 +1616,7 @@ def pose(k, t):
             flame(k, f, t, seen, size=size, lean=lean)
 
         # ----------------------------------------------------------- what the old one had gathered; it falls on to the gap
-        for i, ((ob, m), (home, pile)) in enumerate(zip(k.tokens, TOK)):
+        for i, ((ob, m), (home, pile)) in enumerate(zip(k.tokens, TOK) if not m_on else ()):
             ta = T_N2 + 0.75 + 0.17 * i
             tf = T_FACTS + 0.30 + 0.24 * i
             s = pop(t, ta, 0.14) if row_on else 0.0
@@ -839,7 +1668,7 @@ def pose(k, t):
 
         # ----------------------------------------------------------- the relay: a row of candles; each lights with that lean
         leave = T_FWD + 0.64
-        for i, f in enumerate(k.row):
+        for i, f in enumerate(k.row if not r_on else ()):
             ta, tl = T_FWD + 0.25 + 0.05 * i, leave + 0.26 * (i + 1)
             seen = t >= ta and row_on
             if seen:
@@ -848,7 +1677,8 @@ def pose(k, t):
                 f.root.location = (RELAY[i + 1][0], RELAY[i + 1][1], bounce(t, tl, 0.06, 0.2))
             flame(k, f, t, seen, size=pop(t, tl, 0.12) * (1.0 + 0.5 * hit(t, tl, 6.0)), lean=(LEAN, 0.0), still=0.5)
         bat = leave <= t and row_on
-        kit.show(k.baton[0], bat)
+        if not r_on:
+            kit.show(k.baton[0], bat)
         if bat:
             j = min(N_ROW - 1, int((t - leave) / 0.26))
             u = clip((t - leave - 0.26 * j) / 0.26)
@@ -887,9 +1717,9 @@ def pose(k, t):
         k.ip[0].location = (x, y, z + 0.60 * math.sin(fly * math.pi))
         k.ip[0].rotation_euler = (math.pi / 2 * up * (1.0 - down) + 0.5 * math.sin(fly * math.pi * 3.0) * (1.0 - down) * (1.0 if fly > 0 else 0.0), 0.0, 0.12 + 0.3 * down)
         k.ip[0].scale = (s, s, s)
-    gx = GX1 if t < T_E0 else KG
-    opened = ss(T_IMPR + 1.9, T_SAW + 0.5, t) if t < T_E0 else ss(T_HAND - 0.5, T_HAND + 0.2, t)
-    vis(k.gap, opened > 0.0 and (row_on or case_on))
+    gx = GX1 if t < T_H0 else KG
+    opened = ss(T_IMPR + 1.9, T_SAW + 0.5, t) if t < T_E0 else (1.0 if m_on else ss(T_HAND - 0.5, T_HAND + 0.2, t))
+    vis(k.gap, opened > 0.0 and (row_on or m_on or case_on))
     k.gap.location = (gx, 0.0, 0.0035)
     k.gap.scale = (max(0.001, GAP_W * opened), 90.0, 0.002)
 
@@ -1019,6 +1849,10 @@ def pose(k, t):
             draw(k, ln, g if table_on else 0.0, lerp(1.0, 0.62, col) * (1.0 + 0.5 * hit(t, T_KINDS + 3.0, 2.0)), lerp(PALE, AMBER if i == 0 else kit.HIS, col))
         draw(k, k.divide, ss(T_TWICE + 2.0, T_TWICE + 2.5, t) * (1.0 - over) if table_on else 0.0, 1.0)
 
+    # =============================================================== what was on the pages (back at the gap, and on along the floor)
+    if runs(k, "mech", m_on):
+        pose_m(k, t, m_on, not row_on)
+
     # =============================================================== THE CASE: the pages grew
     if runs(k, "case", case_on):
         tq = min(t, T_CASE)                                                           # everything stops when the case lands
@@ -1064,39 +1898,17 @@ def pose(k, t):
         k.case.scale = (1.0, 1.0, land(t, T_CASE, 0.10, 12.0))
 
         # ----------------------------------------------------------- three gold things under it
-        opens = (T_FORM + 0.3, T_FIXED + 0.3, T_LINE + 0.3)
-        together = (0.45 + 0.45 * math.sin((t - T_TRUTH) * 4.5)) * ss(T_TRUTH + 0.2, T_TRUTH + 0.6, t) * (1.0 - ss(T_CHECK, T_CHECK + 1.0, t))
-        real = 1.0 + together + 1.4 * hit(t, T_TAP1 + 0.30, 2.2)
-        for i, ob in enumerate(k.gbeads):
-            s = pop(t, T_UNDER + 2.0 + 0.3 * i, 0.16) * (1.0 - ss(opens[i], opens[i] + 0.25, t))
-            vis(ob, s > 0.0)
-            if s > 0.0:
-                s *= 1.0 + 0.5 * hit(t, T_UNDER + 3.3, 3.0)
-                ob.scale = (s, s, s)
-        for i, ln in enumerate(k.g1):
-            draw(k, ln, ss(opens[0] + 0.1 + 1.2 * i, opens[0] + 1.1 + 1.2 * i, t), real)
-        draw(k, k.g1d, ss(opens[0] + 1.0, opens[0] + 1.3, t), real)
-        g2on = t >= opens[1]
-        wild = 0.5 + 0.5 * noise(t * 6.0, 8.0)
-        flame(k, k.g2, t, g2on, size=pop(t, opens[1], 0.14) * (1.05 + 0.40 * wild), lean=(0.13 * noise(t * 7.0, 5.0), 0.0), bright=0.8)
-        draw(k, k.g2o, ss(opens[1] + 0.5, opens[1] + 1.5, t), real)
-        g3on = t >= opens[2]
-        kit.show(k.g3[0], g3on)
-        if g3on:
-            pos, sq = hopper(t, (G3[2][0], G3[2][1], 0.0), G3_MOVES)
-            s = pop(t, opens[2], 0.16)
-            k.g3[0].location = (pos[0], pos[1], pos[2] + 0.17 * s * sq + 0.004)
-            k.g3[0].rotation_euler = (math.pi / 2 - 0.10, 0.0, 0.0)
-            k.g3[0].scale = (s, s * sq, s)
-            w = ss(T_LINE + 0.9, T_LINE + 1.9, t)
-            k.g3_line.scale = (max(0.0001, 0.18 * w), 0.018, 0.004)
-            k.g3_line.location = (-0.09 + 0.09 * w, 0.02, 0.0)
-            vis(k.g3_line, w > 0.0)
-            k.g3_light.location = (pos[0], pos[1] - 0.30, pos[2] + 0.20)
-            k.g3_mat.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.42 * real
-        k.g3_light.data.energy = (0.9 * ss(T_LINE + 0.3, T_LINE + 1.9, t) * real) if (case_on and g3on) else 0.0
-        k.gold_lights[0].data.energy = (0.5 * pop(t, T_UNDER + 2.0, 0.3) * real) if case_on else 0.0
-        k.gold_lights[1].data.energy = (0.5 * ss(T_LINE + 4.9, T_LINE + 5.2, t) * real) if case_on else 0.0
+        for i, ob in enumerate(k.spread):                                            # "it would spread by itself": copies of the glow hop away
+            u = (t - (T_NEEDED + 2.9 + 0.3 * i)) / 3.6
+            show = case_on and 0.0 < u < 1.0
+            vis(ob, show)
+            if show:
+                ang = math.radians(-30.0 + 28.0 * i + 30.0 * hsh(i))
+                d = 0.3 + 3.4 * u
+                ob.location = (CX + d * math.cos(ang), CY - 0.25 + 0.7 * d * math.sin(ang), 0.03 + 0.16 * abs(math.sin(d * 7.0)))
+                ob.scale = (max(0.001, 1.8 * min(1.0, 8.0 * u) * (1.0 - u) ** 0.5),) * 3
+        there = pop(t, T_UNDER + 2.0, 0.3) * (0.0 if T_KEPTW + 1.6 < t < T_TRUTH + 0.6 else 1.0)
+        k.gold_lights[0].data.energy = (0.6 * there * real_glow(t)) if case_on else 0.0
 
         # ----------------------------------------------------------- THE SHELF; the last hand-off
         sx, sy = SHELF
@@ -1133,9 +1945,17 @@ def pose(k, t):
                 sc = k.nc.mesh.scale
                 k.nc.mesh.scale = (sc[0] * w, sc[1] * w, sc[2])
 
+    # =============================================================== what we kept; the gold emblems, wherever they are
+    if runs(k, "kept", r_on):
+        pose_r(k, t, r_on, not (row_on or m_on))
+    pose_emblems(k, t)
+
     # =============================================================== the camera
+    cam = cam_m(t) if m_on else (cam_r(t) if r_on else None)
     cx_ = SX[2] + 0.1
-    if t < T_YEAR + 0.3:                                                              # where part one left off; pulling back
+    if cam is not None:
+        pos, look, lens = cam
+    elif t < T_YEAR + 0.3:                                                            # where part one left off; pulling back
         pos = kf(t, [(P0, (-5.95, -2.6, 0.44)), (P0 + 0.5, (-5.95, -2.6, 0.44)), (T_YEAR + 0.3, (-4.86, -4.0, 0.95))])
         look = kf(t, [(P0, (-6.0, 2.6, 0.78)), (P0 + 0.5, (-6.0, 2.6, 0.78)), (T_YEAR + 0.3, (-5.26, 0.0, 0.95))])
         lens = kf(t, [(P0, 31.0), (T_YEAR + 0.3, 27.0)])
@@ -1198,37 +2018,30 @@ def pose(k, t):
                       (T_TWICE - 0.95, (EX + 0.64, 0.3, 0.60))])
         lens = kf(t, [(T_E0, 35.0), (T_WORDS + 1.4, 38.0), (T_WRONG, 38.0), (T_WRONG + 1.2, 35.0), (T_NIGHT, 35.0), (T_NIGHT + 1.5, 38.0),
                       (T_CANT, 38.0), (T_CANT + 1.0, 40.0)])
-    elif t < T_H0:                                                                    # across to the larger picture
+    elif t < T_M0:                                                                    # across to the larger picture
         pos = kf(t, [(T_TWICE - 0.95, (EX + 0.6, -2.2, 0.88)), (T_TWICE - 0.1, (GXB, -2.3, 0.66)), (T_TWICE + 2.5, (GXB, -1.75, 0.64)),
-                     (T_KINDS - 0.4, (GXB, -1.75, 0.64)), (T_KINDS + 0.8, (GXB, -2.15, 0.62)), (T_H0, (GXB, -2.05, 0.62))])
+                     (T_KINDS - 0.4, (GXB, -1.75, 0.64)), (T_KINDS + 0.8, (GXB, -2.15, 0.62)), (T_M0, (GXB, -2.05, 0.62))])
         look = kf(t, [(T_TWICE - 0.95, (EX + 0.64, 0.3, 0.60)), (T_TWICE - 0.1, (GXB, GYB, 0.56)), (T_TWICE + 2.5, (GXB, GYB, 0.62)),
-                      (T_KINDS - 0.4, (GXB, GYB, 0.62)), (T_KINDS + 0.8, (GXB, GYB, 0.40)), (T_H0, (GXB, GYB, 0.40))])
+                      (T_KINDS - 0.4, (GXB, GYB, 0.62)), (T_KINDS + 0.8, (GXB, GYB, 0.40)), (T_M0, (GXB, GYB, 0.40))])
         lens = kf(t, [(T_TWICE - 0.95, 40.0), (T_TWICE - 0.1, 34.0), (T_TWICE + 2.5, 40.0), (T_KINDS - 0.4, 40.0), (T_KINDS + 0.8, 38.0)])
     elif t < T_UNDER:                                                                 # CUT: the pages that grew; the case; him
-        pos = kf(t, [(T_H0, (34.7, -2.6, 0.80)), (T_CLAIM, (34.9, -3.2, 0.90)), (T_NOBODY, (35.0, -3.6, 1.0)), (T_NOBODY + 3.0, (34.7, -6.0, 2.2)),
+        pos = kf(t, [(T_H0, (34.7, -2.6, 0.80)), (T_CLAIM, (34.9, -3.2, 0.90)), (T_NEEDED, (34.9, -3.3, 0.92)), (T_NEEDED + 2.6, (35.9, -3.5, 0.98)), (T_NOBODY, (35.4, -3.8, 1.0)), (T_NOBODY + 3.0, (34.7, -6.0, 2.2)),
                      (T_NOBODY + 3.4, (34.7, -6.1, 2.25)), (T_NOBODY + 5.4, (34.3, -2.2, 0.30)), (T_COMPLETE + 0.6, (34.25, -2.1, 0.32)), (T_CASE - 0.5, (34.15, -2.0, 0.52)), (T_GTRUE, (34.1, -1.95, 0.52)),
                      (T_GTRUE + 1.5, (33.85, -2.1, 0.55)), (T_UNDER, (33.85, -2.05, 0.55))])
-        look = kf(t, [(T_H0, (34.6, 0.8, 0.45)), (T_CLAIM, (34.9, 1.0, 0.60)), (T_NOBODY, (35.0, 1.0, 0.65)), (T_NOBODY + 3.0, (34.9, 1.0, 0.55)),
+        look = kf(t, [(T_H0, (34.6, 0.8, 0.45)), (T_CLAIM, (34.9, 1.0, 0.60)), (T_NEEDED, (34.9, 1.0, 0.60)), (T_NEEDED + 2.6, (36.1, 1.0, 0.62)), (T_NOBODY, (35.4, 1.0, 0.65)), (T_NOBODY + 3.0, (34.9, 1.0, 0.55)),
                       (T_NOBODY + 3.4, (34.9, 1.0, 0.55)), (T_NOBODY + 5.4, (34.55, 0.6, 0.66)), (T_COMPLETE + 0.6, (34.5, 0.6, 0.64)), (T_CASE - 0.5, (34.05, 0.3, 0.38)), (T_GTRUE, (34.05, 0.3, 0.38)),
                       (T_GTRUE + 1.5, (33.85, 0.3, 0.36)), (T_UNDER, (33.85, 0.3, 0.36))])
         lens = kf(t, [(T_H0, 30.0), (T_NOBODY, 30.0), (T_NOBODY + 3.0, 27.0), (T_NOBODY + 3.4, 27.0), (T_NOBODY + 5.4, 26.0), (T_COMPLETE + 0.6, 26.0), (T_CASE - 0.5, 35.0)])
-    elif t < T_TRUTH - 0.3:                                                           # the shell lifts; the three gold things, one at a time
+    elif t < T_R0:                                                                    # the shell lifts; the gold emblems under it; the house, far off
         pos = kf(t, [(T_UNDER, (33.85, -2.05, 0.55)), (T_UNDER + 1.5, (34.9, -3.6, 0.85)), (T_UNDER + 2.4, (34.9, -3.6, 0.85)),
-                     (T_UNDER + 3.4, (35.25, -2.0, 0.60)), (T_FORM - 0.1, (35.25, -1.9, 0.58)), (T_FORM + 0.8, (G3[0][0], -0.78, 0.23)),
-                     (T_FIXED - 0.1, (G3[0][0], -0.74, 0.23)), (T_FIXED + 0.7, (G3[1][0], -0.58, 0.20)), (T_LINE - 0.1, (G3[1][0], -0.55, 0.20)),
-                     (T_LINE + 0.7, (G3[2][0], -0.85, 0.28)), (T_LINE + 3.6, (G3[2][0], -0.85, 0.28)), (T_LINE + 4.5, (37.1, -2.5, 1.0)),
-                     (T_TRUTH - 0.3, (37.1, -2.4, 1.0))])
+                     (T_UNDER + 3.4, (35.36, -1.95, 0.55)), (T_KEPTW, (35.36, -1.85, 0.52)), (T_KEPTW + 1.3, (35.0, -2.9, 1.9)), (T_R0, (35.2, -2.6, 2.0))])
         look = kf(t, [(T_UNDER, (33.85, 0.3, 0.36)), (T_UNDER + 1.5, (34.9, 0.8, 1.05)), (T_UNDER + 2.4, (34.9, 0.8, 1.05)),
-                      (T_UNDER + 3.4, (35.3, 0.1, 0.12)), (T_FORM - 0.1, (35.3, 0.1, 0.12)), (T_FORM + 0.8, (G3[0][0], 0.1, 0.125)),
-                      (T_FIXED - 0.1, (G3[0][0], 0.1, 0.125)), (T_FIXED + 0.7, (G3[1][0], 0.1, 0.055)), (T_LINE - 0.1, (G3[1][0], 0.1, 0.055)),
-                      (T_LINE + 0.7, (G3[2][0], 0.1, 0.17)), (T_LINE + 3.6, (G3[2][0], 0.1, 0.17)), (T_LINE + 4.5, (37.2, 0.5, 0.80)),
-                      (T_TRUTH - 0.3, (37.2, 0.5, 0.80))])
-        lens = kf(t, [(T_UNDER, 35.0), (T_UNDER + 1.5, 28.0), (T_UNDER + 2.4, 28.0), (T_UNDER + 3.4, 38.0), (T_FORM - 0.1, 38.0), (T_FORM + 0.8, 45.0),
-                      (T_FIXED - 0.1, 45.0), (T_FIXED + 0.7, 50.0), (T_LINE - 0.1, 50.0), (T_LINE + 0.7, 45.0), (T_LINE + 3.6, 45.0), (T_LINE + 4.5, 35.0)])
-    elif t < T_SHELF - 0.2:                                                           # all three; the check
-        pos = kf(t, [(T_TRUTH - 0.3, (37.1, -2.4, 1.0)), (T_TRUTH + 0.9, (35.8, -3.9, 0.85)), (T_CHECK, (35.8, -3.9, 0.85)), (T_SHELF - 0.2, (35.8, -3.7, 0.85))])
-        look = kf(t, [(T_TRUTH - 0.3, (37.2, 0.5, 0.80)), (T_TRUTH + 0.9, (35.8, 0.3, 1.02)), (T_SHELF - 0.2, (35.8, 0.3, 1.02))])
-        lens = kf(t, [(T_TRUTH - 0.3, 35.0), (T_TRUTH + 0.9, 28.0)])
+                      (T_UNDER + 3.4, (35.36, 0.1, 0.19)), (T_KEPTW, (35.36, 0.1, 0.19)), (T_KEPTW + 1.3, (HOUSE2[0] - 1.6, HOUSE2[1], 0.9)),
+                      (T_R0, (HOUSE2[0] - 1.3, HOUSE2[1], 1.0))])
+        lens = kf(t, [(T_UNDER, 35.0), (T_UNDER + 1.5, 28.0), (T_UNDER + 2.4, 28.0), (T_UNDER + 3.4, 38.0), (T_KEPTW, 38.0), (T_KEPTW + 1.3, 42.0)])
+    elif t < T_SHELF - 0.2:                                                           # CUT back: the gold things come home; the check
+        pos = kf(t, [(T_J0, (35.8, -4.1, 0.85)), (T_CHECK, (35.8, -3.9, 0.85)), (T_SHELF - 0.2, (35.8, -3.7, 0.85))])
+        look, lens = (35.8, 0.3, 1.02), 28.0
     else:                                                                             # the shelf; the last hand-off
         sx = SHELF[0]
         pos = kf(t, [(T_SHELF - 0.2, (35.8, -3.7, 0.85)), (T_SHELF + 1.4, (sx - 0.4, -3.0, 0.85)), (T_HAND - 0.3, (sx + 0.9, -3.0, 0.85)),
@@ -1241,6 +2054,8 @@ def pose(k, t):
     shake = (0.028 * (hit(t, T_C1, 11.0) + hit(t, T_C2, 11.0)) + 0.014 * hit(t, T_DIE, 11.0) + 0.008 * hit(t, T_SYM + 0.55, 12.0)
              + 0.020 * hit(t, T_PIC + 0.48, 10.0) + 0.012 * hit(t, T_TWICE - 0.5, 11.0) + 0.016 * hit(t, T_CASE, 9.0)
              + 0.012 * sum(hit(t, a, 11.0) for a, _ in TAPS)
+             + 0.010 * (hit(t, T_R[0] + 0.8, 11.0) + hit(t, T_BRAKE + 0.65, 11.0) + hit(t, T_STOPS + 1.18, 11.0) + hit(t, T_PIZZA + 1.3, 11.0))
+             + 0.016 * hit(t, T_ME + 2.24, 10.0) + 0.012 * hit(t, T_FIRST + 0.5, 11.0)
              + 0.006 * sum(hit(t, T_GREW + 0.25 + 0.42 * i, 12.0) for i in range(4)) + 0.008 * sum(hit(t, T_CLAIM + 0.25 + 0.55 * i, 12.0) for i in range(4)))
     k.camera((pos[0] + shake * math.sin(t * 67.0), pos[1], pos[2] + shake * math.sin(t * 81.0)), look, lens)
     k.fade(ss(P0 + 0.05, P0 + 0.9, t) * (1.0 - ss(P1 - 1.2, P1 - 0.05, t)))

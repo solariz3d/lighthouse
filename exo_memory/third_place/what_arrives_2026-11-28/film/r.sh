@@ -23,6 +23,9 @@ case "$what" in
   still)
     n=$1; t=$2; tag=${3:-one}
     blend "still p$n" --part $n --at $t --tag $tag --redo ;;
+  fstill)   # one still in the finish pass: N T [tag] [w] [h]
+    n=$1; t=$2; tag=${3:-fin}; w=${4:-1920}; h=${5:-1080}
+    blend "final still p$n" --part $n --at $t --tag $tag --quality final --w $w --h $h --redo ;;
   full)
     for n in "$@"; do
       blend "full p$n" --part $n
