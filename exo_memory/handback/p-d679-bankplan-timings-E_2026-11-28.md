@@ -172,3 +172,41 @@ SOURCES: the chair's ring of 02:15:55Z; `exo_memory/loop/packet_t180_bankplan_ca
 - D642: 0.28 in the ratio (S1).
 
 **"Not told" means not told from noise at these counts.**
+
+## S14: ONE MORE D642 PAIR, REGISTERED BEFORE THE RUN (04:1xZ on 11-29)
+
+**The order** (the chair, 04:06:10Z, on the librarian's ruling of 04:05Z): one more D642 pair, **57c2a96 against 0ba1da9**, 15 + 15, under the same registered rule. What counts as settled either way is registered before the run, and committed. It runs in one `--run --exclusive --timing` hold through heavy-run's queue. A profiles the same thing outside my hold, with no timing figures.
+
+### The trees
+
+- **57c2a96** (`origin/d679-bankplan-cache-a`) is one commit on 5602380, and it changes `CHANGELOG.md` only. `git diff --quiet 5602380 57c2a96 -- src app test` exits 0, so the code is the code S12 timed.
+- `wt-57c2a96` is new, a detached worktree with 0 changes. `wt-0ba1da9` is S12's, with 0 changes.
+- **The timed file** is `app/test/core-extra-bank-drag-cost.test.js`, the same blob (ba0b4fc) at both shas.
+- **This pair is a fresh draw.** It is not pooled with S12's 15 + 15, and S12's runs are not carried over.
+
+### The rule, unchanged
+
+- 15 runs each, alternated, base first.
+- **"Slower":** a one-sided exact MWU at p < 0.05, AND the tip's median ratio more than 0.10 above the base's.
+- **"At its bar":** the base's own runs both pass and fail at 2×.
+
+### What counts as settled, registered now
+
+- **SETTLED SLOWER:** this pair is told slower by the rule. The memo then costs D642 more than its margin, and the lean in S12 was real. The mechanism I named (the `frozenDown` walk on documents the memo has not seen) is then A's profile's to confirm or drop. I do not infer it from timings.
+- **SETTLED NOT SLOWER:** this pair is NOT told by the rule, AND the tip's median ratio is at most 0.10 above the base's. That means any cost the memo adds to D642 is inside the rule's margin on two pairs of two.
+- **UNSETTLED:** not told, but the tip's median ratio is more than 0.10 above the base's (a lean past the margin without p < 0.05). I say so, and I run no third pair without the chair.
+- **Information, not scored,** reported as in S12: each tree's count of runs failing at 2×, and the secondaries (rolling p95, early p95). They do not move the verdict either way. S12's lean was read from them, and that is why it is re-run rather than ruled on.
+
+### Prediction, registered now
+
+17. **SETTLED NOT SLOWER.**
+    - **Basis:** S12's own difference was +0.050, half the margin. D resolves about 0.28 in this ratio at 15 + 15 (S1).
+    - **Against it:** told slower, or UNSETTLED.
+    - **If it is told slower,** both S12's three leaning readings and this pair point the same way. I will say the memo slows D642 by more than its margin, not that it is noise.
+
+### The program
+
+**`hold681.js`** is hold680.js with the fixture rows removed and nothing else changed.
+- Before D642 it checks that **my own exclusive hold stands** (`holdage678.js`) and that the hold's token is set.
+- **Its control** (no hold on the machine, 04:06:40Z) wrote "STOPPED before any run: no hold readable in C:/Consonance/data (ENOENT)", and nothing ran.
+- His game is checked before and every 30 s during. A game ends my child only, and nothing of his is closed.
