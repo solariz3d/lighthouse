@@ -98,3 +98,180 @@ Evidence: `p-d679-bankplan-cache-A_2026-11-28_evidence/`.
 - the positive control: the timer run on 298eaf6 still reads over.
 
 SOURCES: the packet (above); `p-d678-timings-E_2026-11-27.md:583-637`; builder 0ba1da9 `src/core/adapter.js:366-564`, `src/core/even.js:74-100, 300-459`, `src/core/sculpt.js:40-56`; `prof0-*.out`, `cnt0.out`.
+
+## 2. Results (written 01:10Z on, 11-29)
+
+`$S` below is `G:/consonance-scratch/a-d679` on D (scratch, not committed). The evidence named here is copied into `p-d679-bankplan-cache-A_2026-11-28_evidence/`.
+
+### 2.1 The commit
+
+- Builder **`d7d57d8`** on `d679-bankplan-cache-a`, from 0ba1da9, by named paths: `src/core/adapter.js`, `test/core_plancache.test.js` (new), `test/core_plancache_mutation.test.js` (new), `MAP.md`, `CHANGELOG.md`. 5 files, 283 insertions, 3 deletions.
+- Cut 1 only. Cut 2 (a pieceOffsets memo) was **not** made: its registered condition (a B- median over 18.0 ms after cut 1) did not hold (2.4).
+- The change: `bankPlan` is now a wrapper over the unchanged planner (renamed `planOf`).
+  - It keeps a plan only for a document frozen all the way down (`frozenDown`, a WeakSet of objects already found frozen), by the document's identity, in a Map of the 8 documents asked most recently (`PLAN_MAX`).
+  - A hit is moved last, so a drag's base is never the oldest.
+  - The plan and each entry are frozen.
+  - A document that can still change is planned afresh at every ask, as at 0ba1da9.
+
+### 2.2 Exactness, and red before green
+
+- checked: `$S/xr_red2.out` and the X8b run (the new rows on the base code: 0ba1da9 plus the test file only) → 10 rows. **X4, X6, X7, X8 and X8b are red.** X1, X1b, X2, X3 and X5 are green: a memo that does not exist cannot answer wrongly.
+- checked: `$S/redwhole.out` (`redwhole.js`, each wrong key against the WHOLE file, 01:08Z) →
+  - **P1, keyed by the first piece:** X1, X1b, X2, X3, X5 and X8 red (6 of 10);
+  - **P2, keyed by the document's name:** X1, X1b, X3 and X5 red (4 of 10).
+  - So each of X1, X2, X3 and X5 has been seen red under a deliberately wrong key, as 1.6 registered. X4 is red at 0ba1da9 and under P3 and P8 (below).
+  - X2 stayed green under P2. inferred: the documents X2 meets under one name happen to share a plan; I did not check which. X1b and X3 catch P2.
+- checked: `$S/mut-core_plancache_mutation.out` (heavy-run, 00:51:09–00:51:22Z) → tests 10, pass 10, fail 0, the CONTROL green; **applied 8 / caught 8 / NOT APPLIED 0**. The mutants and the rows that caught them:
+  - P1 and P2, the wrong keys: X1b;
+  - P3, a document not frozen is kept: X4|X7;
+  - P4, frozen at the top taken for frozen all the way down: X7;
+  - P5, the plan handed out unfrozen: X6;
+  - P6, no eviction: X8;
+  - P7, a hit not moved last: X8b;
+  - P8, the bank samples of a channel that can be written in place are kept: X4.
+- checked: `$S/xr_green1.out` (00:42:26Z) → `core_plancache`, `core_segcache` and `core_stepcache`, 20 of 20 pass on the cut. `$S/xr_green2.out` → `core_plancache` 10 of 10.
+
+**What the rows cover:**
+- **X1, X1b and X2:** the fixtures (flat and every banked fixture, at every start) and Even's results at every hold. Each plan is set against the plan of the same document copied unfrozen: every key, every null, every value every 0.5 m and at both ends, `Object.is`.
+- **X3:** Even's drag (values 15, 15.5, 16, 15.5, 14) on flat, B-, B+ and Bhold, on T1 and T2b, at left, right and centre. The documents, `changed` and `shiftAt` every 5 m are the same as on unfrozen copies.
+- **X5:** an Undo/Redo walk through the shell.
+- **X6:** the plan is frozen.
+- **X7:** a document frozen only at the top.
+- **X8:** the bound of 8.
+- **X8b:** the drag's base is kept.
+
+### 2.3 His saved files
+
+- His 27 tracks, 16 undo files, 50 backups and the autosave were copied to `$S/cp679` as t01–t27, t28–t43, b01–b50 and a01.
+- checked: `$S/sv679.out` (heavy-run, 00:50:33–00:50:56Z, `sv679.js`, the tip against the base) →
+  - files 94, documents 487;
+  - **`serialize(parse())` the same on the tip and at 0ba1da9: 486 of 486**, different 0;
+  - 1 document refused by both trees; refused on one side only: 0;
+  - frozen all the way down: 486 of 486;
+  - X1, each plan against its unfrozen copy: 486 checked, **0 bad**; the second ask handed back the kept plan 486 of 486;
+  - X2, the segments of every track and present: 93 checked, **0 bad**;
+  - errors 0.
+- **The copies are deleted:** `rm -rf $S/cp679`. Then checked: `find $S -name "*.t180*"` → 14, all in the two trees' `test/fixtures` (the repository's own fixtures, 7 in each), none of his.
+
+### 2.4 Time, on D (indicative; E's run is the verdict)
+
+checked: `$S/prof1-1..3.out` → medians, ms. The runs: `fixstep.js` on the tip ×3, heavy-run `--exclusive --timing` at BelowNormal, the hold taken after P's run left slot 1, ending 00:50:08Z. `$S/prof1-acs.txt` → no acs.exe.
+
+| row | 0ba1da9 (1.1), runs 1 / 2 / 3 | tip, runs 1 / 2 / 3 | bankPlan in a step, tip |
+|---|---|---|---|
+| flat left | 13.5 / 14.2 / 14.0 | 13.4 / 13.5 / 12.8 | 0.1–0.3 |
+| flat right | 12.4 / 11.5 / 11.4 | 11.0 / 11.2 / 11.3 | 0.1–0.2 |
+| B- left | 23.0 / 22.6 / 23.1 | **15.0 / 15.3 / 17.2** | 3.7–4.0 |
+| B- right | 21.6 / 22.2 / 22.1 | **14.2 / 14.2 / 14.2** | 3.6–4.1 |
+
+- All twelve medians on the tip are within 20.7 ms on D.
+- The B- split on the tip, ms (0ba1da9 in brackets):
+  - toSegments 6.5–7.0 (13.4–15.0);
+  - pieceOffsets 4.5–5.0 (9.9–11.2);
+  - bankPlan 3.6–4.1 (11.4–13.1).
+
+**Why it moved, counted.** checked: `$S/cnt1.out` (`cnt679.js` on `$S/probe2`, the tip with counter lines) → one warmed step, on either fixture and either edge, asks for the plan **9 times on 4 documents and computes it 3 times, on 3**. At 0ba1da9 it computed 9 times on 4 (`cnt0.out`). The step's base is the document kept from the step before.
+
+*Correction to my own probe:* `cnt1.out` prints 18 and 6, because my counter lines went into the copy twice (`grep -n __CNT` → lines 445, 446, 454 and 455). Every count in it is halved here.
+
+**The positive control** (the timer still reads over on 298eaf6) was not re-run by me. E's D679 run read 298eaf6 over on all four rows (`p-d678-timings-E_2026-11-27.md:626-633`), and E's timing of the tip carries it again.
+
+### 2.5 The predictions, scored
+
+- **P1** (every B- median 12.5–16.5 ms): **refuted on one row of six.** B- left run 3 read 17.2; the other five read 14.2–15.3.
+- **P2** (every flat median within 1.0 ms of today's run for the same row and run number): **refuted on two of six,** both faster:
+  - flat left run 3, 14.0 → 12.8 (1.2 ms);
+  - flat right run 1, 12.4 → 11.0 (1.4 ms).
+  - inferred: the flat step also asks bankPlan for a plan it now keeps, which I had counted as no gain. I did not measure whether the 1.2 and 1.4 ms are that or the machine.
+- **P3** (bankPlan's inclusive share of a B- step at most 5.0 ms): **held**, 3.6–4.1.
+- **P4** (cut 2 not needed): **held.** No B- median was over 18.0, so cut 2 was not made.
+
+### 2.6 The unwelcome outcomes
+
+- **U1** (exact, and still over 20.7): did not occur on D. E's run decides it.
+- **U2** (Even's documents not frozen all the way down, so no hit): did not occur. The count shows 6 of 9 asks answered from the memo, and 486 of 486 of his documents parse frozen all the way down.
+- **U3** (a caller writes into a plan): did not occur.
+  - checked: every reader of a bankPlan result reads `fn` or `key` only: `adapter.js:603, 647`; `even.js:67` (builtPhi, used at `:88` and `:429`); `extend.js:494, 918, 1199`.
+  - The two writes into variables named `plan` (`even.js:214`, `extend.js:1150`) go to local arrays of their own. `finish.js:234` is its own function of the same name, not this one.
+  - *A correction to my own CHANGELOG line, made before the push:* it said a write into the frozen plan "would throw". These files are not in strict mode, so the write would be dropped silently. The line now says so.
+- **U4** (a gain under 4 ms): did not occur. Paired by run, B- left gained 8.0, 7.3 and 5.9 ms, and B- right 7.4, 8.0 and 7.9.
+- **Degenerating:** did not occur. No second cut was needed, and every exactness row was seen red before green (2.2).
+
+### 2.7 A pre-existing finding: the bank-sample memo answered a written channel with its old samples
+
+- At 0ba1da9, `docSamples` (`adapter.js`, the `BANK_DOC` WeakMap) keeps a piece's bank samples keyed by the bank channel array. It checks only the knot vector's identity and the length, and never that the channel is frozen.
+- An unfrozen document whose `phi` array was written in place after a plan was made got back the samples from before the write. X4 went red at 0ba1da9 for this reason, before any code of mine.
+- No document the builder makes reaches it, because they are all frozen (486 of 486 of his).
+- Fixed in `d7d57d8`: only a frozen channel with frozen knots is kept. Mutant P8 (that check removed) is caught by X4.
+
+**Evidence.** Copied into `p-d679-bankplan-cache-A_2026-11-28_evidence/`: prof1-*, cnt1.out, sv679.*, redwhole.*, xr_red*.out, xr_green2.out, mut.log and the harness outputs. Two outputs stay in `$S` only, `mut-core_cup_mutation.out` and `xr_green1.out`: each holds an existing repository row name with a common word that the reference-key scan counts (hits 2 and 3), so they are cited by path and not copied. checked: keyscan over the evidence and this file after the removal: hits 0.
+
+### 2.8 Every mutation harness that names the touched file, whole
+
+checked: `$S/mut.log` and `$S/mut-<harness>.out` (one heavy-run hold at BelowNormal, 00:51:09–01:06:05Z, the worktree before the commit: `src/`, `tools/` and `app/` the same bytes as `d7d57d8`; only CHANGELOG.md and MAP.md changed after) → each harness fails 0. Counts are from each harness's own lines: `^✔ (mutant|mutation).*applied, and caught`, `^✖ (mutant|mutation)` and `NOT APPLIED: the string occurs`.
+
+| harness | tests pass | applied / caught / NOT APPLIED |
+|---|---|---|
+| core_plancache (new) | 10 / 10 | 8 / 8 / 0 |
+| core_bank_corners | 16 / 16 | 14 / 14 / 0 |
+| core_chord | 17 / 17 | 15 / 15 / 0 |
+| core_cup | 50 / 50 | 48 / 48 / 0 |
+| core_jump | 29 / 29 | 27 / 27 / 0 |
+| core_right_width | 37 / 37 | 35 / 35 / 0 |
+| core_roll_carry | 10 / 10 | 8 / 8 / 0 |
+| core_xsec | 69 / 69 | 67 / 67 / 0 |
+| core-close (app/test) | 63 / 63 | 59 / 59 / 0 |
+
+No harness anchor lies on a changed line (`grep` of each harness's replaced strings against the diff, before the run). All anchors still applied, which the NOT APPLIED 0 in each row confirms.
+
+### 2.9 The whole suite once at the tip, and Even's harness
+
+- checked: `$S/suite.log`, `$S/suite.out` (heavy-run at BelowNormal, 01:06:57–01:26:39Z) → every test file but the mutation harnesses, 357 files (`ls test/*.test.js app/test/*.test.js | grep -v mutation`, the D678 unit, 354 then and 3 more since, one of them `core_plancache`):
+  - tests 4,010, pass 3,984, **fail 2**, cancelled 0, skipped 21, todo 3.
+- **The 2 failures are both wall-time rows of `app/test/drag-frame.test.js`:**
+  - row 1, "a 1,000 m turn dragged in every look: the work frames' p95 is within one frame at 165 Hz (6.0 ms)";
+  - row 8, "a 1,000 m piece with a left edge typed, stretched on an empty track: … p95 within one frame at 144 Hz (6.9 ms)".
+  - P's own js-suite (`heavy-run.lock`, "P D679 leftovers landing: js-suite and TAP at the merge 6468ed17", from 01:08:52Z) ran on the machine for the whole of mine. Row 1 failed the same way in D678's suite under load (`p-d678-even-build-A_2026-11-27.md` 5.5).
+  - The file alone, tip against 0ba1da9, is in 2.10.
+- checked: `$S/mut-core_even_mutation.out` (the same hold, to 01:27:13Z) → `core_even_mutation` tests 64, pass 64, fail 0; **applied 62 / caught 62 / NOT APPLIED 0**. It is not one that names `adapter.js`; I ran it because Even is the caller this packet is for.
+
+### 2.10 The two wall-time rows, alone
+
+- checked: `$S/df.log`, `$S/df-{wt,base0}-{1,2}.out` → `app/test/drag-frame.test.js` alone, run alternately on the tip and on 0ba1da9 (`$S/base0`, `git archive 0ba1da9`; `diff -rq` against the worktree → only `src/core/adapter.js` differs). The runs: heavy-run `--exclusive --timing` at BelowNormal, 01:52:03–02:03:11Z, after P's suite had left; no acs.exe.
+
+| run | tip | 0ba1da9 |
+|---|---|---|
+| 1 | tests 9, pass 9, fail 0 | tests 9, pass 9, fail 0 |
+| 2 | tests 9, pass 9, fail 0 | tests 9, pass 9, fail 0 |
+
+- **The suite has no functional red that 0ba1da9 lacks.** Its 2 failures are the two wall-time rows read while two suites shared the machine, and both pass alone on either tree.
+
+### 2.11 Against the packet's bar
+
+- **B- left and B- right within 20.7:** on D, all six medians are 14.2–17.2 (2.4). **E's run is the verdict.**
+- **Flat stays within:** 11.0–13.5 on D.
+- **Exactness rows green:** 10 of 10, each seen red first (2.2). His files: 486 of 486 the same bytes, 0 bad plans, 0 bad segments (2.3).
+- **The whole suite:** no functional red that 0ba1da9 lacks (2.9, 2.10). Every harness that names `adapter.js`: fail 0, NOT APPLIED 0 (2.8).
+- **Not done by me:** the positive control on 298eaf6 (E's, 2.4); E's three fresh runs on the tip.
+
+### 2.12 Corrections, mine
+
+- `cnt1.out`'s counts are doubled, because my counter lines went in twice. They are halved in 2.4.
+- My CHANGELOG line said a write into a frozen plan "would throw". In these files, which are not in strict mode, the write is dropped silently. Corrected in the second commit (2.13).
+- My first X5 pushed a document even when a step made none, and then grabbed to the width Even had just set (so no new document). Both were the test's errors, fixed before any green was counted.
+- Registered 1.6 said the wrong keys turn each of X1 to X5 red. The harness runs them against X1b's pattern only. The whole-file run (2.2) is what shows X1, X2, X3 and X5 red; X4's red comes from the base and from P3 and P8, not from a wrong key.
+- Two evidence files were kept out of the evidence directory for the key scan (2.7, Evidence).
+- P1 and P2 were refuted on 1 and 2 rows of six (2.5).
+
+### 2.13 The second commit and the push
+
+- Builder **`5602380`**: `CHANGELOG.md` only (the correction in 2.12).
+- checked: the scan over the whole branch, `git diff 0ba1da9..HEAD` added lines plus both commit bodies → keyscan `{"keyLines":5,"terms":9,"termsHit":0,"hits":0}`, key shapes 0, local paths 0, his address 0.
+- checked: `git push origin d679-bankplan-cache-a` at 02:03:43Z → a new branch; `git ls-remote origin refs/heads/d679-bankplan-cache-a` → `5602380648f1`; `push-gate.jsonl` row 02:03:43.709Z, this seat, `G:/consonance-scratch/a-d679/wt`, `d679-bankplan-cache-a`, decision `allow`.
+- No merge to main, no install, no exe. The worktree `$S/wt` and `$S/base0` are kept for B and E.
+
+NEXT: B read the delta 0ba1da9..5602380 when the librarian routes it; then E time the tip (fixstep ×3, all four rows, and the 298eaf6 control) when B's read is in.
+
+BASE: C:/Users/nname/Downloads/t180-fresh 0ba1da9 (the packet's base; the work is on branch `d679-bankplan-cache-a` in `G:/consonance-scratch/a-d679/wt`)
+
+SOURCES: `$S/prof1-*.out`, `$S/cnt1.out`, `$S/sv679.out`, `$S/redwhole.out`, `$S/xr_red2.out`, `$S/xr_green1.out`, `$S/xr_green2.out`, `$S/mut.log`, `$S/mut-*.out`, `$S/suite.log`, `$S/suite.out`, `$S/df.log`, `$S/df-*.out`, `C:/Consonance/data/heavy-run.lock`, `C:/Consonance/data/push-gate.jsonl`, builder `src/core/{adapter,even,extend,finish}.js`, `p-d678-timings-E_2026-11-27.md:626-633`, `p-d678-even-build-A_2026-11-27.md` 5.5.

@@ -1,0 +1,18 @@
+[32m✔ X1: on every fixture and start, and on Even's results there, the plan asked twice of a document frozen all the way down equals its unfrozen copy's [90m(2828.385ms)[39m[39m
+[32m✔ X1b: two documents that differ only in one piece's bank, with the same name and the same first piece, each get their own plan [90m(53.5723ms)[39m[39m
+[32m✔ X2: toSegments on a frozen document equals toSegments on its unfrozen copy, segment for segment [90m(1068.0052ms)[39m[39m
+[32m✔ X3: Even's drag, step after step on one base, equals Even on the base copied unfrozen: the same bytes, the same pieces changed, the same shift [90m(5608.3541ms)[39m[39m
+[32m✔ X4: a document that is not frozen, written in place after a plan, is planned afresh [90m(17.4025ms)[39m[39m
+[32m✔ X5: an Undo/Redo walk through the shell, at every document the plan equals its unfrozen copy's [90m(243.556ms)[39m[39m
+[32m✔ X6: the plan is frozen, the array and every entry, so a reader that writes into one throws [90m(2.5065ms)[39m[39m
+[32m✔ X7: a document frozen all the way down is planned once; one that is not is planned at every ask [90m(6.2419ms)[39m[39m
+[32m✔ X8: only the documents asked most recently are kept: after 20 others a document is planned afresh, and its plan still equals its unfrozen copy's [90m(37.736ms)[39m[39m
+[32m✔ X8b: a drag's base, asked at every step among 3 new documents a step, is planned once over 10 steps [90m(50.8848ms)[39m[39m
+[34mℹ tests 10[39m
+[34mℹ suites 0[39m
+[34mℹ pass 10[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 10035.244[39m

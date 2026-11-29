@@ -1,0 +1,19 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+core_plancache_mutation start 00:51:09Z
+core_plancache_mutation exit 0 00:51:22Z
+core_bank_corners_mutation start 00:51:22Z
+core_bank_corners_mutation exit 0 00:52:10Z
+core_chord_mutation start 00:52:11Z
+core_chord_mutation exit 0 00:52:32Z
+core_cup_mutation start 00:52:32Z
+core_cup_mutation exit 0 00:53:52Z
+core_jump_mutation start 00:53:52Z
+core_jump_mutation exit 0 00:54:19Z
+core_right_width_mutation start 00:54:19Z
+core_right_width_mutation exit 0 00:56:27Z
+core_roll_carry_mutation start 00:56:27Z
+core_roll_carry_mutation exit 0 00:56:30Z
+core_xsec_mutation start 00:56:30Z
+core_xsec_mutation exit 0 01:00:02Z
+core-close-mutation start 01:00:02Z
+core-close-mutation exit 0 01:06:05Z

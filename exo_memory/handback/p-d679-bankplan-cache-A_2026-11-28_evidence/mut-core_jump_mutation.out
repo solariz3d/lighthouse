@@ -1,0 +1,37 @@
+[32m✔ control: the unmutated copy passes every row of core_jump.test.js [90m(5004.3749ms)[39m[39m
+[32m✔ a crashed inner run reads NOT TESTED, never a verdict (the crash stand-in, D352) [90m(318.3491ms)[39m[39m
+[32m✔ mutation J1 a core flight's gap is a hole again (gap-in-road): applied, and caught by row 2 [90m(1042.0052ms)[39m[39m
+[32m✔ mutation J2 any core gap followed by road counts as a flight, with no pose on it (a planted hole is exempt): applied, and caught by row 2 [90m(1277.2909ms)[39m[39m
+[32m✔ mutation J2b a landing behind its take-off is red again: applied, and caught by row 2 [90m(1229.5798ms)[39m[39m
+[32m✔ mutation J3 a track with a jump is refused again (NOT_YET): applied, and caught by row 4 [90m(482.8791ms)[39m[39m
+[32m✔ mutation J4 the landing is linked across the jump (its start not held): applied, and caught by row 4 [90m(528.6533ms)[39m[39m
+[32m✔ mutation J5 the close's model skips the flight (no displacement, no heading or pitch reset): applied, and caught by row 4 [90m(1730.4068ms)[39m[39m
+[32m✔ mutation J6 the net pitch is not counted again from a jump, nor its turn added: applied, and caught by row 4 [90m(947.9621ms)[39m[39m
+[32m✔ mutation J7 the landing pitch and the jumps' turns are left out of the net angles: applied, and caught by row 4 [90m(920.8016ms)[39m[39m
+[32m✔ mutation J8 the model's pitch is not cut at the flight: applied, and caught by row 4 [90m(1763.1058ms)[39m[39m
+[32m✔ mutation J8c the model leaves out the landing's sideways offset turning with the take-off: applied, and caught by row 4 [90m(903.1644ms)[39m[39m
+[32m✔ mutation J9 a lap that ends in a jump is not refused by name: applied, and caught by row 4 [90m(943.8143ms)[39m[39m
+[32m✔ mutation J11 two jumps in a row are accepted by the document (land on road first not enforced): applied, and caught by row 1 [90m(430.9588ms)[39m[39m
+[32m✔ mutation J12 a landing that does not start level at its flight's bank is accepted: applied, and caught by row 1 [90m(435.1215ms)[39m[39m
+[32m✔ mutation J13 a landing pitch past vertical is accepted: applied, and caught by row 1 [90m(442.2564ms)[39m[39m
+[32m✔ mutation J14 an empty track is not refused by name: applied, and caught by row 1 [90m(429.8115ms)[39m[39m
+[32m✔ mutation J15 a landing that is not the head is moved anyway: applied, and caught by row 1 [90m(426.0329ms)[39m[39m
+[32m✔ mutation J16 the landing is not where its pose says (a metre further on): applied, and caught by row 1 [90m(433.0522ms)[39m[39m
+[32m✔ mutation J17 an old jump opens at its lip, its ramp forgotten (the roads after it move): applied, and caught by row 6 [90m(411.6506ms)[39m[39m
+[32m✔ mutation J18 the mirror of a saved jump does not cross to the other side: applied, and caught by row 6 [90m(414.5845ms)[39m[39m
+[32m✔ mutation J20 the lip's height is dropped from the take-off (a step at a raised lip): applied, and caught by row 8 [90m(724.305ms)[39m[39m
+[32m✔ mutation J21 the lip's slopes are dropped from the take-off tangent (a kink at the lip): applied, and caught by row 8 [90m(747.6283ms)[39m[39m
+[32m✔ mutation J22 the landing does not turn with the lip's tilt: applied, and caught by row 8 [90m(563.2756ms)[39m[39m
+[32m✔ mutation J23 the landing's height is from the route's end, not the lifted lip: applied, and caught by row 8 [90m(760.0818ms)[39m[39m
+[32m✔ mutation J24 the flight's curve ignores where it takes off (from the route's end again): applied, and caught by row 8 [90m(748.228ms)[39m[39m
+[32m✔ mutation J25 the segment cache forgets the lip (a re-brushed lip keeps the old flight): applied, and caught by row 8 [90m(730.8142ms)[39m[39m
+[32m✔ mutation J26 the close's model leaves out the lip's tilt after a jump: applied, and caught by row 8 [90m(560.2696ms)[39m[39m
+[32m✔ mutation J27 the close's net turn leaves out the lip's tilt: applied, and caught by row 8 [90m(742.9297ms)[39m[39m
+[34mℹ tests 29[39m
+[34mℹ suites 0[39m
+[34mℹ pass 29[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 26143.2498[39m

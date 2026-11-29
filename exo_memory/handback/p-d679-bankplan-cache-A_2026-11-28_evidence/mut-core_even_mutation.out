@@ -1,0 +1,134 @@
+[32m✔ CONTROL: core_even.test.js, sculpt-even.test.js, sculpt-even-sentence.test.js, validate_lines_between.test.js, core_knots.test.js and passclear.test.js pass whole on an unmutated copy [90m(2966.9032ms)[39m[39m
+[32m✔ a crashed inner run reads NOT TESTED, never a verdict (the crash stand-in, D352) [90m(297.8676ms)[39m[39m
+[32m✔ mutant H1 the held rim's reference eases from a window end still in a taper (the registered C1b rule, U4): applied, and caught by "F1-F7: from T1" [90m(474.9355ms)[39m[39m
+[34mℹ H1 the held rim's reference eases from a window end still in a taper (the registered C1b rule, U4): 1 of 1 run tests failed[39m
+[32m✔ mutant H2 the held rim is read on the other side of the section: applied, and caught by "rim held|K2 and K3" [90m(600.5309ms)[39m[39m
+[34mℹ H2 the held rim is read on the other side of the section: 5 of 5 run tests failed[39m
+[32m✔ mutant H3 the held rim is read unturned by the bank (flat-road arithmetic on a banked road): applied, and caught by "K2 and K3" [90m(533.9581ms)[39m[39m
+[34mℹ H3 the held rim is read unturned by the bank (flat-road arithmetic on a banked road): 3 of 3 run tests failed[39m
+[32m✔ mutant H4 the centre does not rise or fall with the bank as it moves sideways: applied, and caught by "K2 and K3" [90m(576.2978ms)[39m[39m
+[34mℹ H4 the centre does not rise or fall with the bank as it moves sideways: 3 of 3 run tests failed[39m
+[32m✔ mutant H5 the centre moves in the plane of the bank channel, not the road as built (call 10): applied, and caught by "K2 and K3" [90m(565.3547ms)[39m[39m
+[34mℹ H5 the centre moves in the plane of the bank channel, not the road as built (call 10): 2 of 3 run tests failed[39m
+[32m✔ mutant H9 the held rim is read back from the window's ends even where they disagree (the road's own width changing across the window): applied, and caught by "A1-1|A1-4" [90m(242.6535ms)[39m[39m
+[34mℹ H9 the held rim is read back from the window's ends even where they disagree (the road's own width changing across the window): 1 of 1 run tests failed[39m
+[32m✔ mutant H8 the centre is not moved to hold the rim (hold is read as centre): applied, and caught by "rim held" [90m(410.3647ms)[39m[39m
+[34mℹ H8 the centre is not moved to hold the rim (hold is read as centre): 2 of 2 run tests failed[39m
+[32m✔ mutant W1 no margin at the value beyond the run (its first span still ramping): applied, and caught by "first metre|one piece" [90m(445.126ms)[39m[39m
+[34mℹ W1 no margin at the value beyond the run (its first span still ramping): 2 of 3 run tests failed[39m
+[32m✔ mutant W5 the window does not reach back over a coarse piece before the run (the carry side: its last span's slope carried into the run): applied, and caught by "coarse knots" [90m(400.8044ms)[39m[39m
+[34mℹ W5 the window does not reach back over a coarse piece before the run (the carry side: its last span's slope carried into the run): 1 of 1 run tests failed[39m
+[32m✔ mutant W2 the ramp is a step: every control point in the window set to the value: applied, and caught by "one piece|designed ease" [90m(371.2942ms)[39m[39m
+[34mℹ W2 the ramp is a step: every control point in the window set to the value: 2 of 2 run tests failed[39m
+[32m✔ mutant W3 the window is not stopped at the open end: applied, and caught by "open end" [90m(343.9646ms)[39m[39m
+[34mℹ W3 the window is not stopped at the open end: 2 of 2 run tests failed[39m
+[32m✔ mutant W4 the bank is levelled too: applied, and caught by "K5" [90m(415.6276ms)[39m[39m
+[34mℹ W4 the bank is levelled too: 1 of 1 run tests failed[39m
+[32m✔ mutant X1m the knots over the window's reaches are not cut: applied, and caught by "X1|X3" [90m(637.2047ms)[39m[39m
+[34mℹ X1m the knots over the window's reaches are not cut: 7 of 7 run tests failed[39m
+[32m✔ mutant X2m the reaches are cut to 7.5 m, not 3.75: applied, and caught by "X1|X3" [90m(677.2891ms)[39m[39m
+[34mℹ X2m the reaches are cut to 7.5 m, not 3.75: 4 of 7 run tests failed[39m
+[32m✔ mutant X3m the near reach is not cut: applied, and caught by "X1" [90m(454.3736ms)[39m[39m
+[34mℹ X3m the near reach is not cut: 4 of 4 run tests failed[39m
+[32m✔ mutant X4m the far reach is not cut: applied, and caught by "X1" [90m(451.7335ms)[39m[39m
+[34mℹ X4m the far reach is not cut: 4 of 4 run tests failed[39m
+[32m✔ mutant X5m the window is not taken again on the cut track (the carry side still reaches back): applied, and caught by "coarse knots" [90m(398.9231ms)[39m[39m
+[34mℹ X5m the window is not taken again on the cut track (the carry side still reaches back): 1 of 1 run tests failed[39m
+[32m✔ mutant X6m Even does not ask for one rounding (each knot rounds its new points): applied, and caught by "X1" [90m(493.6014ms)[39m[39m
+[34mℹ X6m Even does not ask for one rounding (each knot rounds its new points): 2 of 4 run tests failed[39m
+[32m✔ mutant X7m refineKnots ignores roundOnce: applied, and caught by "roundOnce" [90m(439.7496ms)[39m[39m
+[34mℹ X7m refineKnots ignores roundOnce: 1 of 2 run tests failed[39m
+[32m✔ mutant X8m the round-once insertion leaves its new points unrounded: applied, and caught by "roundOnce" [90m(453.1169ms)[39m[39m
+[34mℹ X8m the round-once insertion leaves its new points unrounded: 1 of 2 run tests failed[39m
+[32m✔ mutant X9m the round-once insertion reads every knot's span on the knots it started with: applied, and caught by "roundOnce" [90m(445.5394ms)[39m[39m
+[34mℹ X9m the round-once insertion reads every knot's span on the knots it started with: 1 of 2 run tests failed[39m
+[32m✔ mutant X10m the first sentence does not say what holds beyond the stretch: applied, and caught by "W3" [90m(444.2603ms)[39m[39m
+[34mℹ X10m the first sentence does not say what holds beyond the stretch: 1 of 1 run tests failed[39m
+[32m✔ mutant X11m the release's check reads the old road on its own knots (the middle's l and h laid on the wrong control points): applied, and caught by "E1 and E2|E5" [90m(708.2822ms)[39m[39m
+[34mℹ X11m the release's check reads the old road on its own knots (the middle's l and h laid on the wrong control points): 3 of 4 run tests failed[39m
+[32m✔ mutant B1m the pass clearance ignores `to` (every station from `from` to the end leads): applied, and caught by "row 11" [90m(380.2261ms)[39m[39m
+[34mℹ B1m the pass clearance ignores `to` (every station from `from` to the end leads): 1 of 1 run tests failed[39m
+[32m✔ mutant B2m the guard on Even's step reads only the window's first station: applied, and caught by "B2" [90m(559.2643ms)[39m[39m
+[34mℹ B2m the guard on Even's step reads only the window's first station: 1 of 1 run tests failed[39m
+[32m✔ mutant B3m the guard on Even's step starts its read at the window's end: applied, and caught by "B2" [90m(556.4937ms)[39m[39m
+[34mℹ B3m the guard on Even's step starts its read at the window's end: 1 of 1 run tests failed[39m
+[32m✔ mutant B4m Even's result is frozen shallow again (its changed pieces left unfrozen, so every offset read converts the whole lap): applied, and caught by "B4" [90m(495.18ms)[39m[39m
+[34mℹ B4m Even's result is frozen shallow again (its changed pieces left unfrozen, so every offset read converts the whole lap): 3 of 3 run tests failed[39m
+[32m✔ mutant G1m the pass-clearance guard runs on Even's step again: applied, and caught by "G1" [90m(797.8149ms)[39m[39m
+[34mℹ G1m the pass-clearance guard runs on Even's step again: 1 of 1 run tests failed[39m
+[32m✔ mutant G2m Even's release runs no pass-clearance guard: applied, and caught by "G1|B2" [90m(679.1991ms)[39m[39m
+[34mℹ G2m Even's release runs no pass-clearance guard: 2 of 2 run tests failed[39m
+[32m✔ mutant G3m Even's release measures the road against itself (the dragged road), not the road before the drag: applied, and caught by "G1|B2" [90m(687.5287ms)[39m[39m
+[34mℹ G3m Even's release measures the road against itself (the dragged road), not the road before the drag: 2 of 2 run tests failed[39m
+[32m✔ mutant G4m a refused release keeps the dragged road: applied, and caught by "G1|B2" [90m(863.9102ms)[39m[39m
+[34mℹ G4m a refused release keeps the dragged road: 2 of 2 run tests failed[39m
+[32m✔ mutant C1m the cut track is not kept (every step cuts again): applied, and caught by "C1" [90m(344.6264ms)[39m[39m
+[34mℹ C1m the cut track is not kept (every step cuts again): 1 of 1 run tests failed[39m
+[32m✔ mutant C2m the cut is kept per document, whatever the run: applied, and caught by "C1" [90m(378.4789ms)[39m[39m
+[34mℹ C2m the cut is kept per document, whatever the run: 1 of 1 run tests failed[39m
+[32m✔ mutant A1m1 an end is tested at 10 m only (a grab just beyond it reads as at rest): applied, and caught by "A1-6" [90m(378.7696ms)[39m[39m
+[34mℹ A1m1 an end is tested at 10 m only (a grab just beyond it reads as at rest): 1 of 1 run tests failed[39m
+[32m✔ mutant A1m2 an end with no road beyond it reads as at rest: applied, and caught by "A1-6" [90m(376.1351ms)[39m[39m
+[34mℹ A1m2 an end with no road beyond it reads as at rest: 1 of 1 run tests failed[39m
+[32m✔ mutant A1m3 the other end is not asked to head toward the end at rest (or match it, at the track's start): applied, and caught by "A1-1|A1-3" [90m(414.2563ms)[39m[39m
+[34mℹ A1m3 the other end is not asked to head toward the end at rest (or match it, at the track's start): 2 of 2 run tests failed[39m
+[32m✔ mutant A1m6 the fallback 'keep' lays nothing (the edge moves with the width): applied, and caught by "A1-3|A1-4" [90m(434.0522ms)[39m[39m
+[34mℹ A1m6 the fallback 'keep' lays nothing (the edge moves with the width): 2 of 2 run tests failed[39m
+[32m✔ mutant A1m7 the kept edge's move is read without the line's move: applied, and caught by "A1-5" [90m(433.8398ms)[39m[39m
+[34mℹ A1m7 the kept edge's move is read without the line's move: 1 of 1 run tests failed[39m
+[32m✔ mutant A1m8 a banked stretch is not said to be banked: applied, and caught by "A1-7" [90m(577.4494ms)[39m[39m
+[34mℹ A1m8 a banked stretch is not said to be banked: 2 of 3 run tests failed[39m
+[32m✔ mutant A1m10 the words drop how far the kept edge moved: applied, and caught by "W1|W4" [90m(535.9042ms)[39m[39m
+[34mℹ A1m10 the words drop how far the kept edge moved: 2 of 2 run tests failed[39m
+[32m✔ mutant A1m11 the words drop the bank: applied, and caught by "W5" [90m(451.7091ms)[39m[39m
+[34mℹ A1m11 the words drop the bank: 1 of 1 run tests failed[39m
+[32m✔ mutant A1m12 the check job is sent no reading (its words cannot be said): applied, and caught by "E5|E6" [90m(797.6496ms)[39m[39m
+[34mℹ A1m12 the check job is sent no reading (its words cannot be said): 3 of 4 run tests failed[39m
+[32m✔ mutant A1m13 the words say a kept edge with no reading as if read: applied, and caught by "W7" [90m(390.302ms)[39m[39m
+[34mℹ A1m13 the words say a kept edge with no reading as if read: 1 of 1 run tests failed[39m
+[32m✔ mutant R1 a closed lap's start line inside the window is not refused: applied, and caught by "closed lap" [90m(490.8505ms)[39m[39m
+[34mℹ R1 a closed lap's start line inside the window is not refused: 1 of 1 run tests failed[39m
+[32m✔ mutant R2 a run across the start line is refused as no run, not by the line: applied, and caught by "closed lap" [90m(465.6984ms)[39m[39m
+[34mℹ R2 a run across the start line is refused as no run, not by the line: 1 of 1 run tests failed[39m
+[32m✔ mutant R3 a jump within reach is not refused: applied, and caught by "jump" [90m(352.7291ms)[39m[39m
+[34mℹ R3 a jump within reach is not refused: 1 of 1 run tests failed[39m
+[32m✔ mutant R4 a tube is not refused: applied, and caught by "tube" [90m(350.5568ms)[39m[39m
+[34mℹ R4 a tube is not refused: 1 of 1 run tests failed[39m
+[32m✔ mutant R5 a split width is not refused: applied, and caught by "tube" [90m(378.9904ms)[39m[39m
+[34mℹ R5 a split width is not refused: 1 of 1 run tests failed[39m
+[32m✔ mutant R6 a width under 0.5 m is taken: applied, and caught by "refuses by name, and changes nothing" [90m(369.3585ms)[39m[39m
+[34mℹ R6 a width under 0.5 m is taken: 1 of 1 run tests failed[39m
+[32m✔ mutant R7 a width over 400 m is taken: applied, and caught by "refuses by name, and changes nothing" [90m(382.5882ms)[39m[39m
+[34mℹ R7 a width over 400 m is taken: 1 of 1 run tests failed[39m
+[32m✔ mutant R8 a width that is not a number is taken: applied, and caught by "refuses by name, and changes nothing" [90m(340.4759ms)[39m[39m
+[34mℹ R8 a width that is not a number is taken: 1 of 1 run tests failed[39m
+[32m✔ mutant R9 a run that ends on a jump is taken: applied, and caught by "jump" [90m(335.5198ms)[39m[39m
+[34mℹ R9 a run that ends on a jump is taken: 1 of 1 run tests failed[39m
+[32m✔ mutant S1 the drag is not snapped to 0.5 m: applied, and caught by "snaps" [90m(389.6138ms)[39m[39m
+[34mℹ S1 the drag is not snapped to 0.5 m: 1 of 1 run tests failed[39m
+[32m✔ mutant S2 the typed width is snapped: applied, and caught by "typed" [90m(771.0776ms)[39m[39m
+[34mℹ S2 the typed width is snapped: 1 of 3 run tests failed[39m
+[32m✔ mutant S3 the drag drops the run's selection (its handles go): applied, and caught by "snaps" [90m(386.3315ms)[39m[39m
+[34mℹ S3 the drag drops the run's selection (its handles go): 1 of 1 run tests failed[39m
+[32m✔ mutant S4 a jump within reach opens the drag anyway: applied, and caught by "refuses by name and changes nothing" [90m(355.7261ms)[39m[39m
+[34mℹ S4 a jump within reach opens the drag anyway: 1 of 1 run tests failed[39m
+[32m✔ mutant S5 the drag forgets the rim it holds (both rims move): applied, and caught by "snaps" [90m(456.6557ms)[39m[39m
+[34mℹ S5 the drag forgets the rim it holds (both rims move): 1 of 1 run tests failed[39m
+[32m✔ mutant E1m the release starts no check (the second sentence is never said): applied, and caught by "E1 and E2" [90m(747.3636ms)[39m[39m
+[34mℹ E1m the release starts no check (the second sentence is never said): 3 of 3 run tests failed[39m
+[32m✔ mutant E4m the check's words are said on a track changed since (an Undo meanwhile): applied, and caught by "E4" [90m(489.9893ms)[39m[39m
+[34mℹ E4m the check's words are said on a track changed since (an Undo meanwhile): 1 of 1 run tests failed[39m
+[32m✔ mutant E2m the job does not read the middle's move between the two tracks (it says 0.0 m): applied, and caught by "E1 and E2|E5" [90m(946.8907ms)[39m[39m
+[34mℹ E2m the job does not read the middle's move between the two tracks (it says 0.0 m): 3 of 4 run tests failed[39m
+[32m✔ mutant E3m linesBetween stops a station short of its end: applied, and caught by "E3" [90m(626.6855ms)[39m[39m
+[34mℹ E3m linesBetween stops a station short of its end: 2 of 2 run tests failed[39m
+[32m✔ mutant E3n linesBetween reads the speed from its own stations, not the lap: applied, and caught by "E3" [90m(620.1159ms)[39m[39m
+[34mℹ E3n linesBetween reads the speed from its own stations, not the lap: 1 of 2 run tests failed[39m
+[34mℹ tests 64[39m
+[34mℹ suites 0[39m
+[34mℹ pass 64[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 34095.0294[39m

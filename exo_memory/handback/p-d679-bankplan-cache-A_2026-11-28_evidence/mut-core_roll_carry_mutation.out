@@ -1,0 +1,26 @@
+[32m✔ CONTROL: the whole of core_roll_carry.test.js passes on an unmutated copy of src/, tools/ and app/ [90m(399.0568ms)[39m[39m
+[32m✔ a crashed inner run reads NOT TESTED, never a verdict (the crash stand-in) [90m(266.2019ms)[39m[39m
+[32m✔ mutant R1 no joint is ever carried: applied, and caught by "row 1" [90m(362.1683ms)[39m[39m
+[34mℹ R1 no joint is ever carried: 1 of 1 run tests failed[39m
+[32m✔ mutant R2 every joint between two roads is carried (a roll that turns back, a bank held): applied, and caught by "row 4" [90m(328.1633ms)[39m[39m
+[34mℹ R2 every joint between two roads is carried (a roll that turns back, a bank held): 1 of 1 run tests failed[39m
+[32m✔ mutant R3 the roll passes the joint at rest: applied, and caught by "row 1|row 3" [90m(383.5123ms)[39m[39m
+[34mℹ R3 the roll passes the joint at rest: 2 of 2 run tests failed[39m
+[32m✔ mutant R4 the next piece's first half is not carried: applied, and caught by "row 1|row 3" [90m(374.1315ms)[39m[39m
+[34mℹ R4 the next piece's first half is not carried: 2 of 2 run tests failed[39m
+[32m✔ mutant R5 a piece carried at both ends starts from rest: applied, and caught by "row 1|row 3" [90m(381.8878ms)[39m[39m
+[34mℹ R5 a piece carried at both ends starts from rest: 2 of 2 run tests failed[39m
+[32m✔ mutant R6 the carried half ends at rest: applied, and caught by "row 1|row 3" [90m(375.0155ms)[39m[39m
+[34mℹ R6 the carried half ends at rest: 2 of 2 run tests failed[39m
+[32m✔ mutant R7 the carried half ignores the bank as built at its middle: applied, and caught by "row 2|row 3" [90m(375.3492ms)[39m[39m
+[34mℹ R7 the carried half ignores the bank as built at its middle: 1 of 2 run tests failed[39m
+[32m✔ mutant R9 the cache keeps a piece built before its next one carried it: applied, and caught by "row 5" [90m(375.0725ms)[39m[39m
+[34mℹ R9 the cache keeps a piece built before its next one carried it: 1 of 1 run tests failed[39m
+[34mℹ tests 10[39m
+[34mℹ suites 0[39m
+[34mℹ pass 10[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 3672.0525[39m

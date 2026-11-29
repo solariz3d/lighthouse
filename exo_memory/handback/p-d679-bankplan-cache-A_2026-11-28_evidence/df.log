@@ -1,0 +1,35 @@
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: waiting on fbf98f8e pid 5048 (P D679 leftovers landing: js-suite and TAP at the merge 6468ed17, since 2026-11-29T01:08:52.302Z) — it holds this tree
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+wt 1 start 01:52:03Z
+wt 1 exit 0 01:54:50Z
+base0 1 start 01:54:50Z
+base0 1 exit 0 01:57:37Z
+wt 2 start 01:57:37Z
+wt 2 exit 0 02:00:24Z
+base0 2 start 02:00:24Z
+base0 2 exit 0 02:03:11Z
+INFO: No tasks are running which match the specified criteria.
