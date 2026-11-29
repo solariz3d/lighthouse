@@ -1,0 +1,163 @@
+[32m✔ X1: on every fixture and start, and on Even's results there, the plan asked twice of a document frozen all the way down equals its unfrozen copy's [90m(5512.6768ms)[39m[39m
+[32m✔ X1b: two documents that differ only in one piece's bank, with the same name and the same first piece, each get their own plan [90m(96.7122ms)[39m[39m
+[32m✔ X2: toSegments on a frozen document equals toSegments on its unfrozen copy, segment for segment [90m(1437.8832ms)[39m[39m
+[32m✔ X3: Even's drag, step after step on one base, equals Even on the base copied unfrozen: the same bytes, the same pieces changed, the same shift [90m(8636.1399ms)[39m[39m
+[31m✖ X4: a document that is not frozen, written in place after a plan, is planned afresh [90m(11.305ms)[39m[39m
+[32m✔ X5: an Undo/Redo walk through the shell, at every document the plan equals its unfrozen copy's [90m(424.2115ms)[39m[39m
+[31m✖ X6: the plan is frozen, the array and every entry, so a reader that writes into one throws [90m(1.6584ms)[39m[39m
+[31m✖ X7: a document frozen all the way down is planned once; one that is not is planned at every ask [90m(3.2314ms)[39m[39m
+[31m✖ X8: only the documents asked most recently are kept: after 20 others a document is planned afresh, and its plan still equals its unfrozen copy's [90m(2.7961ms)[39m[39m
+[34mℹ tests 9[39m
+[34mℹ suites 0[39m
+[34mℹ pass 5[39m
+[34mℹ fail 4[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 16267.7089[39m
+
+[31m✖ failing tests:[39m
+
+test at test\core_plancache.test.js:113:1
+[31m✖ X4: a document that is not frozen, written in place after a plan, is planned afresh [90m(11.305ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: B-: after piece 1's bank was written in place
+  [32m+ actual[39m [31m- expected[39m
+  
+  [32m+[39m [
+  [32m+[39m   'piece 1: key differs',
+  [32m+[39m   'piece 1: fn null, want set'
+  [32m+[39m ]
+  [31m-[39m []
+  
+      at TestContext.<anonymous> [90m(G:\consonance-scratch\a-d679\probe\[39mtest\core_plancache.test.js:120:12[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [ [32m'piece 1: key differs'[39m, [32m'piece 1: fn null, want set'[39m ],
+    expected: [],
+    operator: [32m'deepStrictEqual'[39m,
+    diff: [32m'simple'[39m
+  }
+
+test at test\core_plancache.test.js:145:1
+[31m✖ X6: the plan is frozen, the array and every entry, so a reader that writes into one throws [90m(1.6584ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: frozen document: the plan is frozen
+      at TestContext.<anonymous> [90m(G:\consonance-scratch\a-d679\probe\[39mtest\core_plancache.test.js:148:12[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [33mfalse[39m,
+    expected: [33mtrue[39m,
+    operator: [32m'=='[39m,
+    diff: [32m'simple'[39m
+  }
+
+test at test\core_plancache.test.js:154:1
+[31m✖ X7: a document frozen all the way down is planned once; one that is not is planned at every ask [90m(3.2314ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: the frozen document: the same plan comes back
+  
+  [
+    {
+      fn: null,
+      key: ''
+    },
+    {
+      fn: null,
+      key: ''
+    },
+    {
+      fn: [Function: fn],
+      key: '#200,260,0,-0.00034705032000000003,-0.0832920768,0.08329207679889095,-0.00034705031999537894,-0.34906585'
+    },
+    {
+      fn: null,
+      key: ''
+    },
+    {
+      fn: null,
+      key: ''
+    },
+    {
+      fn: null,
+      key: ''
+    },
+    {
+      fn: [Function: fn],
+      key: '#440,590,-0.34906585,0.00030995206000972164,0.18597123599584098,0,0.0006199041200000002,0'
+    }
+  ]
+  
+      at TestContext.<anonymous> (G:\consonance-scratch\a-d679\probe\test\core_plancache.test.js:156:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [Array],
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\core_plancache.test.js:163:1
+[31m✖ X8: only the documents asked most recently are kept: after 20 others a document is planned afresh, and its plan still equals its unfrozen copy's [90m(2.7961ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: asked again at once: kept
+  
+  [
+    {
+      fn: null,
+      key: ''
+    },
+    {
+      fn: null,
+      key: ''
+    },
+    {
+      fn: [Function: fn],
+      key: '#200,260,0,-0.00034705032000000003,-0.0832920768,0.08329207679889095,-0.00034705031999537894,-0.34906585'
+    },
+    {
+      fn: null,
+      key: ''
+    },
+    {
+      fn: null,
+      key: ''
+    },
+    {
+      fn: null,
+      key: ''
+    },
+    {
+      fn: [Function: fn],
+      key: '#440,590,-0.34906585,0.00030995206000972164,0.18597123599584098,0,0.0006199041200000002,0'
+    }
+  ]
+  
+      at TestContext.<anonymous> (G:\consonance-scratch\a-d679\probe\test\core_plancache.test.js:165:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [Array],
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

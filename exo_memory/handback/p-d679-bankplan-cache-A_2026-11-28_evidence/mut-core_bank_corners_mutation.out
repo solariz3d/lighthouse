@@ -1,0 +1,38 @@
+[32m✔ CONTROL: the whole of core_bank_corners.test.js passes on an unmutated copy of src/, tools/ and app/ [90m(13326.1285ms)[39m[39m
+[32m✔ a crashed inner run reads NOT TESTED, never a verdict (the crash stand-in) [90m(287.856ms)[39m[39m
+[32m✔ mutant C1 no corner is rounded: applied, and caught by "row 1|row 2" [90m(1497.9703ms)[39m[39m
+[34mℹ C1 no corner is rounded: 2 of 4 run tests failed[39m
+[32m✔ mutant C2 a window never grows past its first try: applied, and caught by "row 1|row 2" [90m(1573.3124ms)[39m[39m
+[34mℹ C2 a window never grows past its first try: 2 of 4 run tests failed[39m
+[32m✔ mutant C3 the bar is ten times looser: applied, and caught by "row 1|row 2" [90m(1532.4441ms)[39m[39m
+[34mℹ C3 the bar is ten times looser: 2 of 4 run tests failed[39m
+[32m✔ mutant C4 windows that would overlap are kept apart: applied, and caught by "row 1|row 2|row 3" [90m(2007.1583ms)[39m[39m
+[34mℹ C4 windows that would overlap are kept apart: 2 of 5 run tests failed[39m
+[32m✔ mutant C6 the segments carry no roll rate, so each eases its roll to rest at its ends: applied, and caught by "row 6" [90m(425.7826ms)[39m[39m
+[34mℹ C6 the segments carry no roll rate, so each eases its roll to rest at its ends: 1 of 1 run tests failed[39m
+[32m✔ mutant C7 a window may cross a joint: applied, and caught by "row 7|row 8" [90m(10649.3519ms)[39m[39m
+[34mℹ C7 a window may cross a joint: 1 of 2 run tests failed[39m
+[32m✔ mutant C8 a corner at a joint is rounded as if inside a piece: applied, and caught by "row 1|row 2|row 7|row 8" [90m(12398.2463ms)[39m[39m
+[34mℹ C8 a corner at a joint is rounded as if inside a piece: 1 of 6 run tests failed[39m
+[32m✔ mutant C13 a corner that reaches two pins is rounded at the first only: applied, and caught by "row 2" [90m(459.6581ms)[39m[39m
+[34mℹ C13 a corner that reaches two pins is rounded at the first only: 1 of 1 run tests failed[39m
+[32m✔ mutant C9 the bank's own turning points are not pinned: applied, and caught by "row 9" [90m(381.3392ms)[39m[39m
+[34mℹ C9 the bank's own turning points are not pinned: 1 of 1 run tests failed[39m
+[32m✔ mutant C11 at a joint a window starts from whatever acceleration the bank has there: applied, and caught by "row 2|row 10" [90m(1089.3856ms)[39m[39m
+[34mℹ C11 at a joint a window starts from whatever acceleration the bank has there: 1 of 2 run tests failed[39m
+[32m✔ mutant C12 a window that overshoots is used: applied, and caught by "row 2|row 10" [90m(1013.6178ms)[39m[39m
+[34mℹ C12 a window that overshoots is used: 1 of 2 run tests failed[39m
+[32m✔ mutant C14 a window may re-lay a turning road's bank by any amount: applied, and caught by "row 11" [90m(894.586ms)[39m[39m
+[34mℹ C14 a window may re-lay a turning road's bank by any amount: 1 of 1 run tests failed[39m
+[32m✔ mutant C10 a corner inside a piece is first tried where the runs meet, whether or not that covers it: applied, and caught by "row 2" [90m(447.3721ms)[39m[39m
+[34mℹ C10 a corner inside a piece is first tried where the runs meet, whether or not that covers it: 1 of 1 run tests failed[39m
+[32m✔ mutant C5 the cache keeps a piece whose corner the next piece rounds: applied, and caught by "row 5" [90m(459.7937ms)[39m[39m
+[34mℹ C5 the cache keeps a piece whose corner the next piece rounds: 1 of 1 run tests failed[39m
+[34mℹ tests 16[39m
+[34mℹ suites 0[39m
+[34mℹ pass 16[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 48504.7766[39m

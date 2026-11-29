@@ -1,0 +1,80 @@
+[32m✔ CONTROL: both right-width row files pass on an unmutated copy of src/, tools/ and app/ [90m(3722.2317ms)[39m[39m
+[32m✔ a crashed inner run reads NOT TESTED, never a verdict (the crash stand-in, D352) [90m(256.3239ms)[39m[39m
+[32m✔ mutant R1 a piece flagged split with wd 0 everywhere counts as split: applied, and caught [90m(3768.5393ms)[39m[39m
+[34mℹ R1 a piece flagged split with wd 0 everywhere counts as split: 2 of 29 run tests failed[39m
+[32m✔ mutant R2 a split track is written with the schema before core/7: applied, and caught [90m(3709.8941ms)[39m[39m
+[34mℹ R2 a split track is written with the schema before core/7: 2 of 29 run tests failed[39m
+[32m✔ mutant R3 every split piece writes its wd, used or not: applied, and caught [90m(3755.6096ms)[39m[39m
+[34mℹ R3 every split piece writes its wd, used or not: 2 of 29 run tests failed[39m
+[32m✔ mutant R4 a text with wd reads back without its split flag: applied, and caught [90m(3709.6672ms)[39m[39m
+[34mℹ R4 a text with wd reads back without its split flag: 2 of 29 run tests failed[39m
+[32m✔ mutant R5 roadPiece drops the split flag: applied, and caught [90m(2886.6833ms)[39m[39m
+[34mℹ R5 roadPiece drops the split flag: 13 of 29 run tests failed[39m
+[32m✔ mutant R6 an unspecified wd on a split piece does not continue from the piece before: applied, and caught [90m(3762.4114ms)[39m[39m
+[34mℹ R6 an unspecified wd on a split piece does not continue from the piece before: 1 of 29 run tests failed[39m
+[32m✔ mutant R8 a split piece is not checked at all: applied, and caught [90m(3749.9418ms)[39m[39m
+[34mℹ R8 a split piece is not checked at all: 1 of 29 run tests failed[39m
+[32m✔ mutant R9 a right side of 0 m or less is not refused: applied, and caught [90m(3710.8009ms)[39m[39m
+[34mℹ R9 a right side of 0 m or less is not refused: 1 of 29 run tests failed[39m
+[32m✔ mutant R10 a split tube is not refused by the document: applied, and caught [90m(3785.6818ms)[39m[39m
+[34mℹ R10 a split tube is not refused by the document: 1 of 29 run tests failed[39m
+[32m✔ mutant R11 the cross-section ignores wd: applied, and caught [90m(2896.0877ms)[39m[39m
+[34mℹ R11 the cross-section ignores wd: 4 of 29 run tests failed[39m
+[32m✔ mutant R12 the LEFT side is widened instead: applied, and caught [90m(2958.4422ms)[39m[39m
+[34mℹ R12 the LEFT side is widened instead: 4 of 29 run tests failed[39m
+[32m✔ mutant R13 the right side is narrowed by the same ratio: applied, and caught [90m(2931.9307ms)[39m[39m
+[34mℹ R13 the right side is narrowed by the same ratio: 4 of 29 run tests failed[39m
+[32m✔ mutant R14 a width-split piece is not built on the cross-section path: applied, and caught [90m(3096.2146ms)[39m[39m
+[34mℹ R14 a width-split piece is not built on the cross-section path: 4 of 29 run tests failed[39m
+[32m✔ mutant R15 a typed right width does not split the piece: applied, and caught [90m(2883.9431ms)[39m[39m
+[34mℹ R15 a typed right width does not split the piece: 14 of 29 run tests failed[39m
+[32m✔ mutant R16 a split head does not carry its split on: applied, and caught [90m(2249.8546ms)[39m[39m
+[34mℹ R16 a split head does not carry its split on: 4 of 29 run tests failed[39m
+[32m✔ mutant R17 a right width brought back to the width is not ended at 0: applied, and caught [90m(3673.9219ms)[39m[39m
+[34mℹ R17 a right width brought back to the width is not ended at 0: 2 of 29 run tests failed[39m
+[32m✔ mutant R18 the right width has no change floor of its own (1 m): applied, and caught [90m(3764.2537ms)[39m[39m
+[34mℹ R18 the right width has no change floor of its own (1 m): 1 of 29 run tests failed[39m
+[32m✔ mutant R19 a right width with no start shape does not follow the width's: applied, and caught [90m(3734.8686ms)[39m[39m
+[34mℹ R19 a right width with no start shape does not follow the width's: 1 of 29 run tests failed[39m
+[32m✔ mutant R20 the right width's two-share ramp is not the width's: applied, and caught [90m(3757.1612ms)[39m[39m
+[34mℹ R20 the right width's two-share ramp is not the width's: 1 of 29 run tests failed[39m
+[32m✔ mutant R21 Extend does not refuse a split tube itself (the document still does): applied, and caught [90m(3699.6861ms)[39m[39m
+[34mℹ R21 Extend does not refuse a split tube itself (the document still does): 1 of 29 run tests failed[39m
+[32m✔ mutant R22 close does not join wd at the seam: applied, and caught [90m(3730.0965ms)[39m[39m
+[34mℹ R22 close does not join wd at the seam: 1 of 29 run tests failed[39m
+[32m✔ mutant R23 close joins a split end to an unsplit one: applied, and caught [90m(3800.0172ms)[39m[39m
+[34mℹ R23 close joins a split end to an unsplit one: 1 of 29 run tests failed[39m
+[32m✔ mutant R24 a run with a right width is saved: applied, and caught [90m(3777.8366ms)[39m[39m
+[34mℹ R24 a run with a right width is saved: 1 of 29 run tests failed[39m
+[32m✔ mutant R25 Sharp probes a split head with its sides equal: applied, and caught [90m(2969.3315ms)[39m[39m
+[34mℹ R25 Sharp probes a split head with its sides equal: 1 of 29 run tests failed[39m
+[32m✔ mutant R26 a saved piece at a split head is refused in the stored channel's name: applied, and caught [90m(3763.2803ms)[39m[39m
+[34mℹ R26 a saved piece at a split head is refused in the stored channel's name: 2 of 29 run tests failed[39m
+[32m✔ mutant R27 any joint refused at a split head is said as the right width's: applied, and caught [90m(3744.8355ms)[39m[39m
+[34mℹ R27 any joint refused at a split head is said as the right width's: 1 of 29 run tests failed[39m
+[32m✔ mutant R28 SPLIT_HEAD gives the width with all its decimals, not as his field shows it: applied, and caught [90m(3737.4633ms)[39m[39m
+[34mℹ R28 SPLIT_HEAD gives the width with all its decimals, not as his field shows it: 1 of 29 run tests failed[39m
+[32m✔ mutant P6 a right width typed as the width is shown is measured from the width's hidden decimals: applied, and caught [90m(3744.1387ms)[39m[39m
+[34mℹ P6 a right width typed as the width is shown is measured from the width's hidden decimals: 3 of 29 run tests failed[39m
+[32m✔ mutant P7 a later right width change typed as the width is shown is measured from its hidden decimals: applied, and caught [90m(3725.6757ms)[39m[39m
+[34mℹ P7 a later right width change typed as the width is shown is measured from its hidden decimals: 1 of 29 run tests failed[39m
+[32m✔ mutant P8 a right width typed as the width is shown is the width also beside a typed width: applied, and caught [90m(3750.0902ms)[39m[39m
+[34mℹ P8 a right width typed as the width is shown is the width also beside a typed width: 1 of 29 run tests failed[39m
+[32m✔ mutant P1 the right width is sent as typed, not as its difference from the width: applied, and caught [90m(3748.9218ms)[39m[39m
+[34mℹ P1 the right width is sent as typed, not as its difference from the width: 3 of 29 run tests failed[39m
+[32m✔ mutant P2 a right width's change is sent against the head's width, not the width at its mark: applied, and caught [90m(3733.9581ms)[39m[39m
+[34mℹ P2 a right width's change is sent against the head's width, not the width at its mark: 1 of 29 run tests failed[39m
+[32m✔ mutant P3 the shell's head reads no wd: applied, and caught [90m(3711.5926ms)[39m[39m
+[34mℹ P3 the shell's head reads no wd: 1 of 29 run tests failed[39m
+[32m✔ mutant P4 the field shows the width, not the right width: applied, and caught [90m(3738.7085ms)[39m[39m
+[34mℹ P4 the field shows the width, not the right width: 1 of 29 run tests failed[39m
+[32m✔ mutant P5 the right width's early ramp is not the width's: applied, and caught [90m(3725.7165ms)[39m[39m
+[34mℹ P5 the right width's early ramp is not the width's: 1 of 29 run tests failed[39m
+[34mℹ tests 37[39m
+[34mℹ suites 0[39m
+[34mℹ pass 37[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 127919.0076[39m

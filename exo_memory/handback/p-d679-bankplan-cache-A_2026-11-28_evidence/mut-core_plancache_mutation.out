@@ -1,0 +1,26 @@
+[32m✔ CONTROL: the whole of core_plancache.test.js passes on an unmutated copy of src/, tools/ and app/ [90m(9291.2717ms)[39m[39m
+[32m✔ a crashed inner run reads NOT TESTED, never a verdict (the crash stand-in) [90m(271.4962ms)[39m[39m
+[32m✔ mutant P1 the memo is keyed by the first piece: applied, and caught by "X1b" [90m(388.8536ms)[39m[39m
+[34mℹ P1 the memo is keyed by the first piece: 1 of 1 run tests failed[39m
+[32m✔ mutant P2 the memo is keyed by the document's name: applied, and caught by "X1b" [90m(374.5127ms)[39m[39m
+[34mℹ P2 the memo is keyed by the document's name: 1 of 1 run tests failed[39m
+[32m✔ mutant P3 a document that is not frozen is kept too: applied, and caught by "X4|X7" [90m(401.1445ms)[39m[39m
+[34mℹ P3 a document that is not frozen is kept too: 2 of 2 run tests failed[39m
+[32m✔ mutant P4 frozen at the top is taken for frozen all the way down: applied, and caught by "X7" [90m(394.3272ms)[39m[39m
+[34mℹ P4 frozen at the top is taken for frozen all the way down: 1 of 1 run tests failed[39m
+[32m✔ mutant P5 the plan is handed out unfrozen: applied, and caught by "X6" [90m(376.8644ms)[39m[39m
+[34mℹ P5 the plan is handed out unfrozen: 1 of 1 run tests failed[39m
+[32m✔ mutant P6 the memo never forgets a document: applied, and caught by "X8" [90m(469.8497ms)[39m[39m
+[34mℹ P6 the memo never forgets a document: 1 of 2 run tests failed[39m
+[32m✔ mutant P7 a hit is not moved last, so a drag's base is forgotten as the oldest: applied, and caught by "X8b" [90m(405.2068ms)[39m[39m
+[34mℹ P7 a hit is not moved last, so a drag's base is forgotten as the oldest: 1 of 1 run tests failed[39m
+[32m✔ mutant P8 the bank samples of a channel that can be written in place are kept: applied, and caught by "X4" [90m(386.025ms)[39m[39m
+[34mℹ P8 the bank samples of a channel that can be written in place are kept: 1 of 1 run tests failed[39m
+[34mℹ tests 10[39m
+[34mℹ suites 0[39m
+[34mℹ pass 10[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 12805.9552[39m

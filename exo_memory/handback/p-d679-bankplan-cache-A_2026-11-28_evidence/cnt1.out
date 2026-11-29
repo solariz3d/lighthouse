@@ -1,0 +1,4 @@
+{"fx":"flat","hold":"left","calls":{"bankPlan asked":18,"plan computed":6},"distinctDocs":{"bankPlan asked":4,"plan computed":3},"docsSeen":4}
+{"fx":"flat","hold":"right","calls":{"bankPlan asked":18,"plan computed":6},"distinctDocs":{"bankPlan asked":4,"plan computed":3},"docsSeen":4}
+{"fx":"B-","hold":"left","calls":{"bankPlan asked":18,"plan computed":6},"distinctDocs":{"bankPlan asked":4,"plan computed":3},"docsSeen":4}
+{"fx":"B-","hold":"right","calls":{"bankPlan asked":18,"plan computed":6},"distinctDocs":{"bankPlan asked":4,"plan computed":3},"docsSeen":4}

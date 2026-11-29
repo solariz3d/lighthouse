@@ -1,0 +1,2 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+{"files":94,"docs":487,"parseRefusedBoth":1,"parseRefusedOneSide":0,"serializeSame":486,"serializeDiffer":0,"frozenDown":486,"notFrozenDown":0,"planChecked":486,"planBad":0,"planKeptSecondAsk":486,"segsChecked":93,"segsBad":0,"errors":0}
