@@ -1,0 +1,26 @@
+2026-11-30T12:25:49.047Z heavy-run --wait-game: exit 0: heavy-run --wait-game: no game of his running.
+2026-11-30T12:25:53.478Z leftovers before: {"proxies":{"state":"UNCALIBRATED","count":null},"orphanBrowsers":[]}
+2026-11-30T12:25:56.207Z status before: (exit 0)
+heavy-run status (C:\Consonance\data), read only:
+  DISK FLOOR: ok — C:\ 303.2 GB free; scratch root C:\consonance-scratch 2.7 GB
+  EXCLUSIVE HOLD: none
+  slot 1: free
+  slot 2: free
+
+2026-11-30T12:25:56.207Z taking the exclusive hold (no slot) through heavy-run acquire(); it waits for any other hold and every other run to go
+2026-11-30T12:25:59.047Z HOLD TAKEN after 3 s: {"pid":22240,"seat":"a2122153","cmd":"E D680 S2: sculpt-frame 0ba1da9 against fb28063 (the hold: sculpt-frame times only with BOTH slots held, so my two runs take the slots under this hold)","exclusive":true,"tree":"(not in a git tree)","started":"2026-11-30T12:25:59.047Z","token":"set","image":"node","holder_start":"2026-11-30T12:25:48.766Z"}
+2026-11-30T12:25:59.053Z started idle (cwd C:\consonance-scratch\e-d680\ev): pid 31360
+2026-11-30T12:25:59.562Z the idle holder holds a slot
+2026-11-30T12:25:59.567Z started rounds (cwd C:\consonance-scratch\e-d680\wt-fb28063): pid 7652
+2026-11-30T12:56:12.217Z rounds exited 0 after 1813 s
+2026-11-30T12:56:13.099Z idle exited 0 after 1814 s
+2026-11-30T12:56:13.100Z the hold released
+2026-11-30T12:56:17.895Z leftovers after: {"proxies":{"state":"UNCALIBRATED","count":null},"orphanBrowsers":[]}
+2026-11-30T12:56:20.759Z status after: (exit 0)
+heavy-run status (C:\Consonance\data), read only:
+  DISK FLOOR: ok — C:\ 303.2 GB free; scratch root C:\consonance-scratch 2.7 GB
+  EXCLUSIVE HOLD: none
+  slot 1: free
+  slot 2: free
+
+2026-11-30T12:56:21.981Z machine after: {"t":"2026-11-30T12:56:20.977Z","game":[],"gameReadable":true,"hisApp":false,"contentManager":false,"busyPct":6.7,"locks":{"heavy-run.lock":null,"heavy-run.2.lock":null,"heavy-run.3.lock":null,"heavy-run.hold":null}}

@@ -1,0 +1,1 @@
+{"label":"37ddc15","sha":"37ddc15","track":"t02.t180track","roadFromClick":8782,"dressedAnswerFromClick":1686,"dressedAnswerFromNav":2345,"drawnFromClick":28153,"jobs":3,"undressedPosts":1,"firstPostFromClick":-25,"firstPostDressed":false,"texFirstAt":2338,"undersideTris":0,"timedOut":false,"errors":0,"minFreeGB":43.5}

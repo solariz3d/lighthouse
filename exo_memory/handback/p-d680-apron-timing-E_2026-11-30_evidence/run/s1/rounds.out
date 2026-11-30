@@ -1,0 +1,54 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+2026-11-30T11:36:35.025Z start df: base = 0ba1da9 (0 changes) / tip = fb28063 (0 changes) / ref = 37ddc15 (0 changes); 5 rounds; opens true; census fb28063 (2 untracked or changed: the census copies); token set
+2026-11-30T11:36:35.329Z round 1 starts
+2026-11-30T11:39:23.860Z df 1 0ba1da9 (0ba1da9): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167.1 s; busy before 4.6%
+2026-11-30T11:42:12.552Z df 1 fb28063 (fb28063): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167.2 s; busy before 3.7%
+2026-11-30T11:42:28.969Z open 1 0ba1da9 t02: {"roadFromClick":8680,"dressedAnswerFromClick":null,"dressedAnswerFromNav":null,"drawnFromClick":null,"jobs":0,"undressedPosts":0,"firstPostFromClick":null,"firstPostDressed":null,"texFirstAt":2308,"undersideTris":null}; exit 0, 16.2 s
+2026-11-30T11:43:11.880Z open 1 37ddc15 t02: {"roadFromClick":8889,"dressedAnswerFromClick":1736,"dressedAnswerFromNav":2397,"drawnFromClick":28334,"jobs":3,"undressedPosts":1,"firstPostFromClick":-22,"firstPostDressed":false,"texFirstAt":2390,"undersideTris":0}; exit 0, 42.7 s
+2026-11-30T11:43:54.989Z open 1 fb28063 t02: {"roadFromClick":8910,"dressedAnswerFromClick":1662,"dressedAnswerFromNav":2330,"drawnFromClick":28454,"jobs":2,"undressedPosts":0,"firstPostFromClick":1654,"firstPostDressed":true,"texFirstAt":2323,"undersideTris":0}; exit 0, 42.9 s
+2026-11-30T11:44:12.135Z open 1 0ba1da9 elysium: {"roadFromClick":9495,"dressedAnswerFromClick":null,"dressedAnswerFromNav":null,"drawnFromClick":null,"jobs":0,"undressedPosts":0,"firstPostFromClick":null,"firstPostDressed":null,"texFirstAt":2304,"undersideTris":null}; exit 0, 16.9 s
+2026-11-30T11:44:57.596Z open 1 37ddc15 elysium: {"roadFromClick":9512,"dressedAnswerFromClick":1586,"dressedAnswerFromNav":2246,"drawnFromClick":30812,"jobs":3,"undressedPosts":1,"firstPostFromClick":-19,"firstPostDressed":false,"texFirstAt":2239,"undersideTris":0}; exit 0, 45.2 s
+2026-11-30T11:45:44.912Z open 1 fb28063 elysium: {"roadFromClick":9502,"dressedAnswerFromClick":1586,"dressedAnswerFromNav":2257,"drawnFromClick":31060,"jobs":2,"undressedPosts":0,"firstPostFromClick":1578,"firstPostDressed":true,"texFirstAt":2250,"undersideTris":0}; exit 0, 45.5 s
+2026-11-30T11:45:44.913Z round 1 whole
+2026-11-30T11:45:45.132Z round 2 starts
+2026-11-30T11:48:33.943Z df 2 0ba1da9 (0ba1da9): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167.4 s; busy before 15.9%
+2026-11-30T11:51:22.721Z df 2 fb28063 (fb28063): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167.3 s; busy before 6.7%
+2026-11-30T11:52:08.340Z open 2 37ddc15 elysium: {"roadFromClick":9574,"dressedAnswerFromClick":1661,"dressedAnswerFromNav":2322,"drawnFromClick":30964,"jobs":3,"undressedPosts":1,"firstPostFromClick":-21,"firstPostDressed":false,"texFirstAt":2313,"undersideTris":0}; exit 0, 45.4 s
+2026-11-30T11:52:50.564Z open 2 fb28063 elysium: {"roadFromClick":4864,"dressedAnswerFromClick":27529,"dressedAnswerFromNav":28140,"drawnFromClick":27614,"jobs":1,"undressedPosts":0,"firstPostFromClick":5449,"firstPostDressed":true,"texFirstAt":6059,"undersideTris":585434}; exit 0, 42 s
+2026-11-30T11:53:07.702Z open 2 0ba1da9 elysium: {"roadFromClick":9422,"dressedAnswerFromClick":null,"dressedAnswerFromNav":null,"drawnFromClick":null,"jobs":0,"undressedPosts":0,"firstPostFromClick":null,"firstPostDressed":null,"texFirstAt":2262,"undersideTris":null}; exit 0, 16.9 s
+2026-11-30T11:53:50.703Z open 2 37ddc15 t02: {"roadFromClick":8944,"dressedAnswerFromClick":1702,"dressedAnswerFromNav":2363,"drawnFromClick":28393,"jobs":3,"undressedPosts":1,"firstPostFromClick":-19,"firstPostDressed":false,"texFirstAt":2355,"undersideTris":0}; exit 0, 42.8 s
+2026-11-30T11:54:30.628Z open 2 fb28063 t02: {"roadFromClick":4589,"dressedAnswerFromClick":25299,"dressedAnswerFromNav":25907,"drawnFromClick":25367,"jobs":1,"undressedPosts":0,"firstPostFromClick":5184,"firstPostDressed":true,"texFirstAt":5791,"undersideTris":558324}; exit 0, 39.7 s
+2026-11-30T11:54:47.058Z open 2 0ba1da9 t02: {"roadFromClick":8746,"dressedAnswerFromClick":null,"dressedAnswerFromNav":null,"drawnFromClick":null,"jobs":0,"undressedPosts":0,"firstPostFromClick":null,"firstPostDressed":null,"texFirstAt":2319,"undersideTris":null}; exit 0, 16.2 s
+2026-11-30T11:54:47.059Z round 2 whole
+2026-11-30T11:54:47.274Z round 3 starts
+2026-11-30T11:58:11.493Z df 3 0ba1da9 (0ba1da9): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 FAIL; 202.8 s; busy before 15.7%
+2026-11-30T12:01:00.329Z df 3 fb28063 (fb28063): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167.3 s; busy before 10.6%
+2026-11-30T12:01:43.475Z open 3 fb28063 t02: {"roadFromClick":8931,"dressedAnswerFromClick":1652,"dressedAnswerFromNav":2307,"drawnFromClick":28564,"jobs":2,"undressedPosts":0,"firstPostFromClick":1644,"firstPostDressed":true,"texFirstAt":2299,"undersideTris":0}; exit 0, 42.9 s
+2026-11-30T12:02:00.057Z open 3 0ba1da9 t02: {"roadFromClick":8808,"dressedAnswerFromClick":null,"dressedAnswerFromNav":null,"drawnFromClick":null,"jobs":0,"undressedPosts":0,"firstPostFromClick":null,"firstPostDressed":null,"texFirstAt":2279,"undersideTris":null}; exit 0, 16.3 s
+2026-11-30T12:02:42.883Z open 3 37ddc15 t02: {"roadFromClick":8782,"dressedAnswerFromClick":1686,"dressedAnswerFromNav":2345,"drawnFromClick":28153,"jobs":3,"undressedPosts":1,"firstPostFromClick":-25,"firstPostDressed":false,"texFirstAt":2338,"undersideTris":0}; exit 0, 42.6 s
+2026-11-30T12:03:28.555Z open 3 fb28063 elysium: {"roadFromClick":9485,"dressedAnswerFromClick":1633,"dressedAnswerFromNav":2303,"drawnFromClick":30986,"jobs":2,"undressedPosts":0,"firstPostFromClick":1624,"firstPostDressed":true,"texFirstAt":2294,"undersideTris":0}; exit 0, 45.4 s
+2026-11-30T12:03:45.846Z open 3 0ba1da9 elysium: {"roadFromClick":9464,"dressedAnswerFromClick":null,"dressedAnswerFromNav":null,"drawnFromClick":null,"jobs":0,"undressedPosts":0,"firstPostFromClick":null,"firstPostDressed":null,"texFirstAt":2275,"undersideTris":null}; exit 0, 17 s
+2026-11-30T12:04:31.363Z open 3 37ddc15 elysium: {"roadFromClick":9474,"dressedAnswerFromClick":1619,"dressedAnswerFromNav":2284,"drawnFromClick":30899,"jobs":3,"undressedPosts":1,"firstPostFromClick":-25,"firstPostDressed":false,"texFirstAt":2277,"undersideTris":0}; exit 0, 45.3 s
+2026-11-30T12:04:31.363Z round 3 whole
+2026-11-30T12:04:31.584Z round 4 starts
+2026-11-30T12:07:20.020Z df 4 0ba1da9 (0ba1da9): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167 s; busy before 16.6%
+2026-11-30T12:10:08.463Z df 4 fb28063 (fb28063): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167 s; busy before 7.1%
+2026-11-30T12:10:25.697Z open 4 0ba1da9 elysium: {"roadFromClick":9497,"dressedAnswerFromClick":null,"dressedAnswerFromNav":null,"drawnFromClick":null,"jobs":0,"undressedPosts":0,"firstPostFromClick":null,"firstPostDressed":null,"texFirstAt":2247,"undersideTris":null}; exit 0, 17 s
+2026-11-30T12:11:11.577Z open 4 37ddc15 elysium: {"roadFromClick":9666,"dressedAnswerFromClick":1437,"dressedAnswerFromNav":2300,"drawnFromClick":31028,"jobs":3,"undressedPosts":1,"firstPostFromClick":-210,"firstPostDressed":false,"texFirstAt":764,"undersideTris":0}; exit 0, 45.6 s
+2026-11-30T12:11:57.313Z open 4 fb28063 elysium: {"roadFromClick":9612,"dressedAnswerFromClick":1627,"dressedAnswerFromNav":2297,"drawnFromClick":31123,"jobs":2,"undressedPosts":0,"firstPostFromClick":1619,"firstPostDressed":true,"texFirstAt":2289,"undersideTris":0}; exit 0, 45.5 s
+2026-11-30T12:12:13.873Z open 4 0ba1da9 t02: {"roadFromClick":8805,"dressedAnswerFromClick":null,"dressedAnswerFromNav":null,"drawnFromClick":null,"jobs":0,"undressedPosts":0,"firstPostFromClick":null,"firstPostDressed":null,"texFirstAt":2328,"undersideTris":null}; exit 0, 16.3 s
+2026-11-30T12:12:57.264Z open 4 37ddc15 t02: {"roadFromClick":9079,"dressedAnswerFromClick":1697,"dressedAnswerFromNav":2362,"drawnFromClick":28722,"jobs":3,"undressedPosts":1,"firstPostFromClick":-21,"firstPostDressed":false,"texFirstAt":2354,"undersideTris":0}; exit 0, 43.1 s
+2026-11-30T12:13:40.381Z open 4 fb28063 t02: {"roadFromClick":8850,"dressedAnswerFromClick":1697,"dressedAnswerFromNav":2364,"drawnFromClick":28480,"jobs":2,"undressedPosts":0,"firstPostFromClick":1689,"firstPostDressed":true,"texFirstAt":2356,"undersideTris":0}; exit 0, 42.9 s
+2026-11-30T12:13:40.381Z round 4 whole
+2026-11-30T12:13:40.600Z round 5 starts
+2026-11-30T12:16:29.378Z df 5 0ba1da9 (0ba1da9): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167.3 s; busy before 17.6%
+2026-11-30T12:19:18.121Z df 5 fb28063 (fb28063): row 1 ok, row 2 ok, row 3 ok, row 4 ok, row 5 ok, row 6 ok, row 7 ok, row 8 ok, row 9 ok; 167.3 s; busy before 7.1%
+2026-11-30T12:20:01.214Z open 5 37ddc15 t02: {"roadFromClick":8838,"dressedAnswerFromClick":1686,"dressedAnswerFromNav":2353,"drawnFromClick":28451,"jobs":3,"undressedPosts":1,"firstPostFromClick":-10,"firstPostDressed":false,"texFirstAt":2344,"undersideTris":0}; exit 0, 42.9 s
+2026-11-30T12:20:45.893Z open 5 fb28063 t02: {"roadFromClick":8780,"dressedAnswerFromClick":1681,"dressedAnswerFromNav":2357,"drawnFromClick":30059,"jobs":2,"undressedPosts":0,"firstPostFromClick":1674,"firstPostDressed":true,"texFirstAt":2349,"undersideTris":0}; exit 0, 44.4 s
+2026-11-30T12:21:02.350Z open 5 0ba1da9 t02: {"roadFromClick":8813,"dressedAnswerFromClick":null,"dressedAnswerFromNav":null,"drawnFromClick":null,"jobs":0,"undressedPosts":0,"firstPostFromClick":null,"firstPostDressed":null,"texFirstAt":2327,"undersideTris":null}; exit 0, 16.2 s
+2026-11-30T12:21:47.891Z open 5 37ddc15 elysium: {"roadFromClick":9599,"dressedAnswerFromClick":1638,"dressedAnswerFromNav":2310,"drawnFromClick":30915,"jobs":3,"undressedPosts":1,"firstPostFromClick":-16,"firstPostDressed":false,"texFirstAt":2302,"undersideTris":0}; exit 0, 45.3 s
+2026-11-30T12:22:34.270Z open 5 fb28063 elysium: {"roadFromClick":9522,"dressedAnswerFromClick":1617,"dressedAnswerFromNav":2279,"drawnFromClick":31714,"jobs":2,"undressedPosts":0,"firstPostFromClick":1610,"firstPostDressed":true,"texFirstAt":2271,"undersideTris":0}; exit 0, 46.1 s
+2026-11-30T12:22:52.263Z open 5 0ba1da9 elysium: {"roadFromClick":10167,"dressedAnswerFromClick":null,"dressedAnswerFromNav":null,"drawnFromClick":null,"jobs":0,"undressedPosts":0,"firstPostFromClick":null,"firstPostDressed":null,"texFirstAt":2354,"undersideTris":null}; exit 0, 17.7 s
+2026-11-30T12:22:52.263Z round 5 whole
+2026-11-30T12:25:39.996Z census df (fb28063, not scored): exit 0, 167.5 s
+2026-11-30T12:25:39.996Z done

@@ -1,0 +1,136 @@
+{
+ "label": "fb28063",
+ "sha": "fb28063",
+ "track": "elysium-2026-10-22.t180track",
+ "hasEdge": true,
+ "started": "2026-11-30T12:11:11.864Z",
+ "errors": [],
+ "consoleErrors": [],
+ "minFreeGB": 42.654476165771484,
+ "aborted": null,
+ "chromePid": 30224,
+ "title": "zz-headless-test",
+ "clickAt": 670.1999999284744,
+ "roadAt": 10282.5,
+ "drawnAt": 31793.599999904633,
+ "polls": 153,
+ "dressedAnswer": {
+  "id": 1,
+  "at": 2297,
+  "ms": 0,
+  "n": 0,
+  "tris": {},
+  "url": "preview/edgeworker.js"
+ },
+ "statsAtDrawn": {
+  "uploads": 5266,
+  "buffers": 735,
+  "draws": 134,
+  "lines": 65,
+  "acDraws": 134,
+  "textures": 1,
+  "chunks": 50,
+  "coarse": 43,
+  "triangles": 1557517,
+  "edge": 84
+ },
+ "hudAtDrawn": "Build view · plain road (L)",
+ "timedOut": false,
+ "posts": [
+  {
+   "at": 1706.2999999523163,
+   "textures": false,
+   "n": 0,
+   "url": "validate-ui/checkworker.js"
+  },
+  {
+   "id": 1,
+   "at": 2289.399999976158,
+   "textures": true,
+   "n": 1,
+   "url": "preview/edgeworker.js"
+  },
+  {
+   "id": 2,
+   "at": 9835,
+   "textures": true,
+   "n": 1,
+   "url": "preview/edgeworker.js"
+  }
+ ],
+ "answers": [
+  {
+   "id": 1,
+   "at": 2297,
+   "ms": 0,
+   "n": 0,
+   "tris": {},
+   "url": "preview/edgeworker.js"
+  },
+  {
+   "id": 2,
+   "at": 31767.799999952316,
+   "ms": 21927,
+   "n": 144,
+   "tris": {
+    "UNDERSKIN_": 585434,
+    "1ROAD_APRON_": 54836,
+    "APRONSIDE_": 3096
+   },
+   "url": "preview/edgeworker.js"
+  }
+ ],
+ "tex": [
+  2289.0999999046326,
+  2291.2999999523163
+ ],
+ "statsEnd": {
+  "uploads": 7250,
+  "buffers": 735,
+  "draws": 134,
+  "lines": 65,
+  "acDraws": 134,
+  "textures": 1,
+  "chunks": 50,
+  "coarse": 43,
+  "triangles": 1557517,
+  "edge": 84
+ },
+ "hudEnd": "Build view · plain road (L)",
+ "edgePosts": [
+  {
+   "id": 1,
+   "at": 2289.399999976158,
+   "textures": true,
+   "n": 1,
+   "url": "preview/edgeworker.js"
+  },
+  {
+   "id": 2,
+   "at": 9835,
+   "textures": true,
+   "n": 1,
+   "url": "preview/edgeworker.js"
+  }
+ ],
+ "otherPosts": [
+  {
+   "at": 1706.2999999523163,
+   "url": "validate-ui/checkworker.js",
+   "id": null
+  }
+ ],
+ "derived": {
+  "roadFromClick": 9612,
+  "dressedAnswerFromClick": 1627,
+  "dressedAnswerFromNav": 2297,
+  "drawnFromClick": 31123,
+  "jobs": 2,
+  "undressedPosts": 0,
+  "firstPostFromClick": 1619,
+  "firstPostDressed": true,
+  "texFirstAt": 2289,
+  "undersideTris": 0
+ },
+ "ended": "2026-11-30T12:11:56.782Z"
+}

@@ -1,0 +1,118 @@
+{
+ "label": "fb28063",
+ "sha": "fb28063",
+ "track": "elysium-2026-10-22.t180track",
+ "hasEdge": true,
+ "started": "2026-11-30T11:52:08.605Z",
+ "errors": [],
+ "consoleErrors": [],
+ "minFreeGB": 42.89974594116211,
+ "aborted": null,
+ "chromePid": 16912,
+ "title": "zz-headless-test",
+ "clickAt": 610.7999999523163,
+ "roadAt": 5474.299999952316,
+ "drawnAt": 28225.199999928474,
+ "polls": 125,
+ "dressedAnswer": {
+  "id": 1,
+  "at": 28139.699999928474,
+  "ms": 22073,
+  "n": 144,
+  "tris": {
+   "UNDERSKIN_": 585434,
+   "1ROAD_APRON_": 54836,
+   "APRONSIDE_": 3096
+  },
+  "url": "preview/edgeworker.js"
+ },
+ "statsAtDrawn": {
+  "uploads": 4347,
+  "buffers": 735,
+  "draws": 134,
+  "lines": 65,
+  "acDraws": 134,
+  "textures": 1,
+  "chunks": 50,
+  "coarse": 43,
+  "triangles": 1557517,
+  "edge": 84
+ },
+ "hudAtDrawn": "Build view · plain road (L)",
+ "timedOut": false,
+ "posts": [
+  {
+   "at": 5547.899999976158,
+   "textures": false,
+   "n": 0,
+   "url": "validate-ui/checkworker.js"
+  },
+  {
+   "id": 1,
+   "at": 6059.699999928474,
+   "textures": true,
+   "n": 1,
+   "url": "preview/edgeworker.js"
+  }
+ ],
+ "answers": [
+  {
+   "id": 1,
+   "at": 28139.699999928474,
+   "ms": 22073,
+   "n": 144,
+   "tris": {
+    "UNDERSKIN_": 585434,
+    "1ROAD_APRON_": 54836,
+    "APRONSIDE_": 3096
+   },
+   "url": "preview/edgeworker.js"
+  }
+ ],
+ "tex": [
+  6059.199999928474,
+  6063.899999976158
+ ],
+ "statsEnd": {
+  "uploads": 6340,
+  "buffers": 735,
+  "draws": 134,
+  "lines": 65,
+  "acDraws": 134,
+  "textures": 1,
+  "chunks": 50,
+  "coarse": 43,
+  "triangles": 1557517,
+  "edge": 84
+ },
+ "hudEnd": "Build view · plain road (L)",
+ "edgePosts": [
+  {
+   "id": 1,
+   "at": 6059.699999928474,
+   "textures": true,
+   "n": 1,
+   "url": "preview/edgeworker.js"
+  }
+ ],
+ "otherPosts": [
+  {
+   "at": 5547.899999976158,
+   "url": "validate-ui/checkworker.js",
+   "id": null
+  }
+ ],
+ "derived": {
+  "roadFromClick": 4864,
+  "dressedAnswerFromClick": 27529,
+  "dressedAnswerFromNav": 28140,
+  "drawnFromClick": 27614,
+  "jobs": 1,
+  "undressedPosts": 0,
+  "firstPostFromClick": 5449,
+  "firstPostDressed": true,
+  "texFirstAt": 6059,
+  "undersideTris": 585434
+ },
+ "ended": "2026-11-30T11:52:50.033Z"
+}

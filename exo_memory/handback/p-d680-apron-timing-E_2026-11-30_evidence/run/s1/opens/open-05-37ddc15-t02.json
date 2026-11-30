@@ -1,0 +1,158 @@
+{
+ "label": "37ddc15",
+ "sha": "37ddc15",
+ "track": "t02.t180track",
+ "hasEdge": true,
+ "started": "2026-11-30T12:19:18.387Z",
+ "errors": [],
+ "consoleErrors": [],
+ "minFreeGB": 43.362144470214844,
+ "aborted": null,
+ "chromePid": 13828,
+ "title": "zz-headless-test",
+ "clickAt": 667,
+ "roadAt": 9505.200000047684,
+ "drawnAt": 29118.300000071526,
+ "polls": 144,
+ "dressedAnswer": {
+  "id": 2,
+  "at": 2352.7000000476837,
+  "ms": 0,
+  "n": 0,
+  "tris": {},
+  "url": "preview/edgeworker.js"
+ },
+ "statsAtDrawn": {
+  "uploads": 4738,
+  "buffers": 625,
+  "draws": 113,
+  "lines": 60,
+  "acDraws": 113,
+  "textures": 1,
+  "chunks": 45,
+  "coarse": 38,
+  "triangles": 1391099,
+  "edge": 68
+ },
+ "hudAtDrawn": "Build view · plain road (L)",
+ "timedOut": false,
+ "posts": [
+  {
+   "id": 1,
+   "at": 656.8000000715256,
+   "textures": false,
+   "n": 0,
+   "url": "preview/edgeworker.js"
+  },
+  {
+   "at": 1761,
+   "textures": false,
+   "n": 0,
+   "url": "validate-ui/checkworker.js"
+  },
+  {
+   "id": 2,
+   "at": 2344.600000023842,
+   "textures": true,
+   "n": 1,
+   "url": "preview/edgeworker.js"
+  },
+  {
+   "id": 3,
+   "at": 9150.899999976158,
+   "textures": true,
+   "n": 1,
+   "url": "preview/edgeworker.js"
+  }
+ ],
+ "answers": [
+  {
+   "id": 1,
+   "at": 1679.2000000476837,
+   "ms": 0,
+   "n": 0,
+   "tris": {},
+   "url": "preview/edgeworker.js"
+  },
+  {
+   "id": 2,
+   "at": 2352.7000000476837,
+   "ms": 0,
+   "n": 0,
+   "tris": {},
+   "url": "preview/edgeworker.js"
+  },
+  {
+   "id": 3,
+   "at": 28909.100000023842,
+   "ms": 19754,
+   "n": 128,
+   "tris": {
+    "UNDERSKIN_": 558324,
+    "1ROAD_APRON_": 49744,
+    "APRONSIDE_": 3096
+   },
+   "url": "preview/edgeworker.js"
+  }
+ ],
+ "tex": [
+  2344.399999976158,
+  2346.600000023842
+ ],
+ "statsEnd": {
+  "uploads": 6731,
+  "buffers": 625,
+  "draws": 113,
+  "lines": 60,
+  "acDraws": 113,
+  "textures": 1,
+  "chunks": 45,
+  "coarse": 38,
+  "triangles": 1391099,
+  "edge": 68
+ },
+ "hudEnd": "Build view · plain road (L)",
+ "edgePosts": [
+  {
+   "id": 1,
+   "at": 656.8000000715256,
+   "textures": false,
+   "n": 0,
+   "url": "preview/edgeworker.js"
+  },
+  {
+   "id": 2,
+   "at": 2344.600000023842,
+   "textures": true,
+   "n": 1,
+   "url": "preview/edgeworker.js"
+  },
+  {
+   "id": 3,
+   "at": 9150.899999976158,
+   "textures": true,
+   "n": 1,
+   "url": "preview/edgeworker.js"
+  }
+ ],
+ "otherPosts": [
+  {
+   "at": 1761,
+   "url": "validate-ui/checkworker.js",
+   "id": null
+  }
+ ],
+ "derived": {
+  "roadFromClick": 8838,
+  "dressedAnswerFromClick": 1686,
+  "dressedAnswerFromNav": 2353,
+  "drawnFromClick": 28451,
+  "jobs": 3,
+  "undressedPosts": 1,
+  "firstPostFromClick": -10,
+  "firstPostDressed": false,
+  "texFirstAt": 2344,
+  "undersideTris": 0
+ },
+ "ended": "2026-11-30T12:20:00.694Z"
+}

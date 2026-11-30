@@ -1,0 +1,26 @@
+2026-11-30T11:36:23.275Z heavy-run --wait-game: exit 0: heavy-run --wait-game: no game of his running.
+2026-11-30T11:36:28.081Z leftovers before: {"proxies":{"state":"UNCALIBRATED","count":null},"orphanBrowsers":[]}
+2026-11-30T11:36:30.804Z status before: (exit 0)
+heavy-run status (C:\Consonance\data), read only:
+  DISK FLOOR: ok — C:\ 305.4 GB free; scratch root C:\consonance-scratch 2.7 GB
+  EXCLUSIVE HOLD: none
+  slot 1: free
+  slot 2: free
+
+2026-11-30T11:36:30.805Z taking the exclusive hold (no slot) through heavy-run acquire(); it waits for any other hold and every other run to go
+2026-11-30T11:36:33.692Z HOLD TAKEN after 3 s: {"pid":20248,"seat":"a2122153","cmd":"E D680 S1: drag-frame 0ba1da9 against fb28063, and the opens (t02, ELYSIUM on 0ba1da9, 37ddc15, fb28063) (the hold: sculpt-frame times only with BOTH slots held, so my two runs take the slots under this hold)","exclusive":true,"tree":"(not in a git tree)","started":"2026-11-30T11:36:33.692Z","token":"set","image":"node","holder_start":"2026-11-30T11:36:22.991Z"}
+2026-11-30T11:36:33.698Z started idle (cwd C:\consonance-scratch\e-d680\ev): pid 27536
+2026-11-30T11:36:34.211Z the idle holder holds a slot
+2026-11-30T11:36:34.215Z started rounds (cwd C:\consonance-scratch\e-d680\wt-fb28063): pid 2312
+2026-11-30T12:25:40.008Z rounds exited 0 after 2946 s
+2026-11-30T12:25:40.168Z idle exited 0 after 2946 s
+2026-11-30T12:25:40.169Z the hold released
+2026-11-30T12:25:44.672Z leftovers after: {"proxies":{"state":"UNCALIBRATED","count":null},"orphanBrowsers":[]}
+2026-11-30T12:25:47.513Z status after: (exit 0)
+heavy-run status (C:\Consonance\data), read only:
+  DISK FLOOR: ok — C:\ 303.2 GB free; scratch root C:\consonance-scratch 2.7 GB
+  EXCLUSIVE HOLD: none
+  slot 1: free
+  slot 2: free
+
+2026-11-30T12:25:48.742Z machine after: {"t":"2026-11-30T12:25:47.734Z","game":[],"gameReadable":true,"hisApp":false,"contentManager":false,"busyPct":5,"locks":{"heavy-run.lock":null,"heavy-run.2.lock":null,"heavy-run.3.lock":null,"heavy-run.hold":null}}

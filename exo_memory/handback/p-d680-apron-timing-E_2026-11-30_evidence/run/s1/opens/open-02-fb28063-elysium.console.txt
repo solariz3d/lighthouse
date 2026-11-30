@@ -1,0 +1,1 @@
+{"label":"fb28063","sha":"fb28063","track":"elysium-2026-10-22.t180track","roadFromClick":4864,"dressedAnswerFromClick":27529,"dressedAnswerFromNav":28140,"drawnFromClick":27614,"jobs":1,"undressedPosts":0,"firstPostFromClick":5449,"firstPostDressed":true,"texFirstAt":6059,"undersideTris":585434,"timedOut":false,"errors":0,"minFreeGB":42.9}

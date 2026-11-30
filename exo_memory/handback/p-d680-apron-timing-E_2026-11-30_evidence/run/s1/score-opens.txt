@@ -1,0 +1,23 @@
+opens: 30 rows; failed or aborted: 0; timed out: 0; page errors: 0; console errors: 0; titles: zz-headless-test; min free 42.7 GB
+
+== t02
+0ba1da9: road ready 8.7 / 8.7 / 8.8 / 8.8 / 8.8 s (median 8.8); right edge from the click - s (median -); drawn -; from navigation -
+   jobs: 0 jobs (0 undressed; first - at - s; underside -); 0 jobs (0 undressed; first - at - s; underside -); 0 jobs (0 undressed; first - at - s; underside -); 0 jobs (0 undressed; first - at - s; underside -); 0 jobs (0 undressed; first - at - s; underside -)
+37ddc15: road ready 8.9 / 8.9 / 8.8 / 9.1 / 8.8 s (median 8.9); right edge from the click 28.3 / 28.2 / 28.1 / 28.5 / 28.2 s (median 28.2); drawn 28.3 / 28.4 / 28.2 / 28.7 / 28.5; from navigation 29.0 / 28.9 / 28.8 / 29.1 / 28.9
+   jobs: 1 job (0 undressed; first dressed at 8.5 s; underside 558324); 1 job (0 undressed; first dressed at 8.6 s; underside 558324); 1 job (0 undressed; first dressed at 8.4 s; underside 558324); 1 job (0 undressed; first dressed at 8.7 s; underside 558324); 1 job (0 undressed; first dressed at 8.5 s; underside 558324)
+fb28063: road ready 8.9 / 4.6 / 8.9 / 8.8 / 8.8 s (median 8.8); right edge from the click 28.2 / 25.3 / 28.4 / 28.3 / 28.2 s (median 28.2); drawn 28.5 / 25.4 / 28.6 / 28.5 / 30.1; from navigation 28.9 / 25.9 / 29.0 / 29.0 / 28.8
+   jobs: 1 job (0 undressed; first dressed at 8.6 s; underside 558324); 1 job (0 undressed; first dressed at 5.2 s; underside 558324); 1 job (0 undressed; first dressed at 8.6 s; underside 558324); 1 job (0 undressed; first dressed at 8.5 s; underside 558324); 1 job (0 undressed; first dressed at 8.4 s; underside 558324)
+ROW 2 the fix: fb28063 28.2 s against 37ddc15 28.2 s, ratio 0.998 (0.2 % lower); one-sided p (37ddc15 above) 0.2738: NOT told faster
+ROW 2 the road: fb28063 8.8 s against 0ba1da9 8.8 s, ratio 1.005; one-sided p (fb28063 above) 0.2103: not told slower
+ROW 3: fb28063 opens with an undressed edge job or more than one job: 0 of 5; the control (37ddc15 first job undressed): 5 of 5
+
+== elysium
+0ba1da9: road ready 9.5 / 9.4 / 9.5 / 9.5 / 10.2 s (median 9.5); right edge from the click - s (median -); drawn -; from navigation -
+   jobs: 0 jobs (0 undressed; first - at - s; underside -); 0 jobs (0 undressed; first - at - s; underside -); 0 jobs (0 undressed; first - at - s; underside -); 0 jobs (0 undressed; first - at - s; underside -); 0 jobs (0 undressed; first - at - s; underside -)
+37ddc15: road ready 9.5 / 9.6 / 9.5 / 9.7 / 9.6 s (median 9.6); right edge from the click 30.8 / 30.8 / 30.9 / 30.9 / 30.9 s (median 30.9); drawn 30.8 / 31.0 / 30.9 / 31.0 / 30.9; from navigation 31.4 / 31.5 / 31.5 / 31.8 / 31.6
+   jobs: 1 job (0 undressed; first dressed at 9.1 s; underside 585434); 1 job (0 undressed; first dressed at 9.2 s; underside 585434); 1 job (0 undressed; first dressed at 9.1 s; underside 585434); 1 job (0 undressed; first dressed at 9.3 s; underside 585434); 1 job (0 undressed; first dressed at 9.2 s; underside 585434)
+fb28063: road ready 9.5 / 4.9 / 9.5 / 9.6 / 9.5 s (median 9.5); right edge from the click 30.9 / 27.5 / 30.9 / 31.1 / 31.7 s (median 30.9); drawn 31.1 / 27.6 / 31.0 / 31.1 / 31.7; from navigation 31.6 / 28.1 / 31.6 / 31.8 / 32.3
+   jobs: 1 job (0 undressed; first dressed at 9.1 s; underside 585434); 1 job (0 undressed; first dressed at 5.4 s; underside 585434); 1 job (0 undressed; first dressed at 9.1 s; underside 585434); 1 job (0 undressed; first dressed at 9.2 s; underside 585434); 1 job (0 undressed; first dressed at 9.1 s; underside 585434)
+ROW 2 the fix: fb28063 30.9 s against 37ddc15 30.9 s, ratio 1.001 (-0.1 % lower); one-sided p (37ddc15 above) 0.8452: NOT told faster
+ROW 2 the road: fb28063 9.5 s against 0ba1da9 9.5 s, ratio 1.001; one-sided p (fb28063 above) 0.4206: not told slower
+ROW 3: fb28063 opens with an undressed edge job or more than one job: 0 of 5; the control (37ddc15 first job undressed): 5 of 5

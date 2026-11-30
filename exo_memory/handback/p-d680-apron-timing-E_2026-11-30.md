@@ -177,3 +177,150 @@ kept but not scored):
 - **The empty document's own cost** is a job answered in 0 to 7 ms. It will be reported as measured.
 
 The re-derivation is `rederive680.js` in the evidence folder (written now, before the session ends).
+
+## RESULTS (scored 13:0xZ on 11-30, after both sessions)
+
+**In one line: fb28063 is not told slower than 0ba1da9 anywhere.** That covers drag-frame (0 of 17), sculpt-frame (0 of 9) and
+road ready on both tracks. **It is also not told faster than 37ddc15 to the right edge, in this session's order:**
+- the ratio is 0.998 on t02 and 1.001 on ELYSIUM;
+- in 18 of the 20 branch-tree opens (37ddc15 10 of 10, fb28063 8 of 10), the page's texture set arrived BEFORE the restored
+  track, and in that order 37ddc15 also builds the track's edge once, with the set (the amendment above).
+
+The fix's gain shows only in the other order, B's. That order came up in one fb28063 open per track in-session and in my
+un-held smoke runs. It is never 5 + 5, so it is not scored.
+
+**Prediction 3 is refuted on its "faster" clause.** Predictions 1, 2, 4 (on the track's jobs), 5 and 6 hold, with the leans
+and the row 9 overlap below said plainly.
+
+### The sessions
+
+- **S1:** 11:36:33Z to 12:25:40Z (2,946 s), drag-frame 0ba1da9 against fb28063, 5 rounds, with 30 opens.
+- **S2:** 12:25:59Z to 12:56:13Z (1,814 s), sculpt-frame, 5 rounds.
+- Each session ran under one exclusive holdOnly hold, with both slots mine and `--timing`. The idle holder held its slot in
+  both sessions (`run/s*/session.log`).
+- No game, no app of his, no lock but mine at any run: 10 of 10 runs per session are quiet by the record.
+- Busy before a run was 3.7 to 17.6% in S1 and 5.2 to 18.1% in S2. inferred: the load is his own background programs
+  outside heavy-run.
+
+checked: `node ev/analyse680.js run/s1 df` → `run/s1/score-df.txt`
+checked: `node ev/analyse680.js run/s2 sf` → `run/s2/score-sf.txt`
+
+**A correction to the instrument, made before reading any verdict.** `analyse678.js`'s quiet test accepts only locks whose
+cmd starts `E D678 N3`, so it marked my own D680 hold as foreign, and its quiet section came out empty (0 of 10).
+`analyse680.js` is that file with the one regex changed to `/^E D680/` (a one-line diff). The every-run verdicts are identical
+under both. `run/s*/analysis.txt` is the unfixed run, kept.
+
+### Row 1: the frame rows
+
+**drag-frame, 17 cases: not told slower in any; across the board, higher in 5 and lower in 6 (sign p 0.9755).**
+- The largest rise is row 3 at 1,000 m: 2.7 to 3.1 ms, p 0.0635, against a margin of 0.3.
+- **Row 9's ratio is LOWER on fb28063:** 1.749 to 1.528, p 0.0278 the other way. 0ba1da9 sits at its bar (over in 1 of 5).
+- **Row 9's secondaries are both HIGHER on fb28063, past p 0.01:**
+  - rolling p95: 27.7 to 30.1 ms, p 0.0079;
+  - flat p95: 15.9 to 19.5 ms, p 0.0040.
+  - Secondaries are said, not scored, by B's rule.
+- **The census shows why** (`run/s1/census-df.jsonl`, fb28063 once). At the start of both of row 9's timed drags the HUD reads
+  "building the apron". The 21 km track's edge job runs inside the timed drag: 3,505 to 3,738 ms in the worker, underside
+  78,120 to 100,388.
+  - So the apron's own job is in row 9's drags.
+  - The ratio fell because the flat leg, the denominator, rose more (+3.6 ms) than the rolling leg (+2.4 ms). **The lower
+    ratio is not an improvement.**
+  - 0ba1da9 has no apron, so this is what the apron costs, not a regression in the drag.
+- **The census also shows what drag-frame does NOT measure.** In 16 of the 19 timed drags the census saw (all but row 7's placed drag and row 9's two), the test page
+  made one edge job, undressed, with 0 underside, and drew no edge (`edgeDrawn` 0).
+  - So those rows time the drag without an apron on screen.
+  - Row 7's placed drag drew 2 edge runs (underside 372, a 50 ms job).
+  - inferred: the frame pages never announce a texture set; the census did not time when that undressed job went.
+
+**sculpt-frame, 9 cases: not told slower in any; across the board, higher in 6 and lower in 2 (sign p 0.2539).**
+- **Rows 2 and 4a are over the 6 ms bar on BOTH trees in every run** (5 of 5 and 5 of 5). Today the bar cannot tell them
+  apart on this machine.
+- **Both lean the tip's way:**
+  - row 2: 9.0 to 9.2 ms, p 0.0714;
+  - row 4a: 13.3 to 13.6 ms, p 0.0556 (+0.3, at the margin);
+  - said, not scored.
+- **The census:** at no sculpt drag's start or end was the apron building. Its jobs were 249 to 264 ms. Each page made 3 edge
+  jobs (1 undressed, then 2 dressed) and drew 3 to 18 edge runs.
+- **O's U4 is not seen.** Its words were "told slower in a sculpt-frame row on a closed lap, because the edge's job or its
+  stale test lands in the drag": no row is told slower, and no job was building at a drag.
+
+The census exited 1 because of those same two bar fails (`# pass 4`, `# fail 2`), not a broken census.
+
+### Row 2: open to the right edge (5 + 5 + 5 per track, the amended measure)
+
+checked: `node ev/rederive680.js run/s1 && node ev/analyse680opens.js run/s1 opens-corrected.jsonl` → `run/s1/score-opens.txt`
+
+| track | 0ba1da9 road | 37ddc15 road / right edge | fb28063 road / right edge | the fix (fb28063 / 37ddc15) | the road (fb28063 / 0ba1da9) |
+|---|---|---|---|---|---|
+| t02 | 8.8 s | 8.9 / 28.2 s | 8.8 / 28.2 s | ratio 0.998, p 0.2738: **not told faster** | 1.005, p 0.2103: not slower |
+| ELYSIUM | 9.5 s | 9.6 / 30.9 s | 9.5 / 30.9 s | ratio 1.001, p 0.8452: **not told faster** | 1.001, p 0.4206: not slower |
+
+- All 30 opens exited 0, with 0 page errors, 0 console errors and the title zz-headless-test throughout.
+- **The registered derived fields** (`open680.js` as written, `opens.jsonl`) read the empty document's answer as "the right
+  edge" (about 1.7 s). They are not told faster either (0.991, 1.005). They are kept beside the corrected reading.
+- **B's order, unscored:**
+  - fb28063 round 2: the set came 0.6 s after the track. The road was ready at 4.6 s (t02) and 4.9 s (ELYSIUM). There was one
+    dressed edge job, and the right edge came at **25.3 s and 27.5 s**.
+  - The smoke runs (no hold, n 1): fb28063 29.5 s, 37ddc15 42.3 s.
+  - B measured 39.6 s.
+  - **No 37ddc15 open in the session had that order, so the fix's gain is seen, not measured.**
+- **What decides the order (inferred, not this packet's question).** When the set comes early (about 2.3 s), road ready is
+  about 8.8 s on all three trees, 0ba1da9 included. When it comes late (smoke, and round 2's fb28063), it is about 4.6 to
+  4.8 s.
+  - So an early texture load appears to delay the road by about 4 s whatever the tree.
+  - It is not the apron: 0ba1da9 has none.
+  - What makes the set early in one open and late in the next is unmeasured.
+- **The missing measurement:** if the room wants the fix's gain as a number, it needs 5 + 5 opens of 37ddc15 and fb28063 with
+  the set held until after the track's first update.
+
+### Row 3: does the 10 s set-wait fire on a normal open
+
+**No.**
+- fb28063 opens with an undressed track job, or more than one track job: **0 of 5 (t02) and 0 of 5 (ELYSIUM).**
+- The control holds: 37ddc15's first edge job went undressed in 5 of 5 and 5 of 5, so the detector is live.
+- In the one late-set open per track (round 2), the wait ended when the set arrived, 0.6 s after the track, far inside 10 s.
+- **On prediction 4's own words ("exactly one edge job") it is refuted:** 8 of 10 fb28063 opens posted 2 edge jobs. One was the
+  empty start document, dressed, answered in 7 ms. The track always got exactly one, dressed.
+
+### Predictions, scored
+
+1. **drag-frame not told slower:** HOLDS (0 of 17, not across).
+   - Its risk, named in advance, came true in the secondaries only: the edge job runs inside row 9's drags (p95s +2.4 and
+     +3.6 ms).
+2. **sculpt-frame not told slower:** HOLDS (0 of 9).
+   - Rows 2 and 4a lean the tip's way at p 0.07 and 0.06, and both trees are over the bar there.
+3. **REFUTED on "fb28063 told faster on both tracks"** (as the amendment expected).
+   - fb28063 within 25 to 35 s on t02: holds (25.3 to 28.4 s).
+   - 37ddc15 within 38 to 48 s: wrong (28.1 to 28.5 s).
+   - Road not told slower: holds.
+   - ELYSIUM 28 to 40 s: holds (27.5 to 31.7 s; round 2's 27.5 is just under).
+   - **Its basis was wrong:** I took B's order as the only order.
+4. **The wait fires in 0 of 10:** HOLDS. "Exactly one edge job": refuted on its words, holds on the track's jobs.
+5. **The underside:** HOLDS. It was 558,324 in 10 of 10 dressed t02 track answers and 585,434 in 10 of 10 ELYSIUM, on both
+   branch trees.
+6. **Memory:** HOLDS.
+   - Opens: minimum free 42.7 GB.
+   - Frame runs: 48.0 to 48.2 GB after each.
+   - The 8 GB guard never fired.
+   - Free after: 47.9 GB.
+
+### Leftovers and what was left running
+
+- leftovers `--json` was read before and after each session.
+  - TabProxyWindows: UNCALIBRATED, count null, both times. The proxy counter cannot count on this machine, so this is said,
+    not a pass.
+  - Orphan browsers: 0 both times.
+- After S2: 0 chrome.exe and 0 windows titled zz-headless.
+- heavy-run `--status` after: no hold, both slots free.
+- Nothing of his was closed.
+- The worktrees (`C:/consonance-scratch/e-d680/wt-*`) are kept, 0 changes except the census copy's 2 untracked files.
+
+### Corrections, including my own
+
+- **The registration's prediction 3 assumed B's order.** Round 1's raw records showed the other order. I amended the measure
+  mid-S1, before scoring (f15c931, 6ce1314), and kept the registered reading beside it.
+- **`analyse678.js`'s quiet regex was stale for this session** (above).
+- **The fb28063 smoke row's "2 jobs"** came from the harness before it recorded worker URLs, counting the checker's post.
+  Fixed before the session; the smoke files are kept as they were.
+
+BASE: C:/Users/nname/Downloads/t180-fresh fb28063

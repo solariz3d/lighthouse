@@ -1,0 +1,64 @@
+{
+ "label": "0ba1da9",
+ "sha": "0ba1da9",
+ "track": "elysium-2026-10-22.t180track",
+ "hasEdge": false,
+ "started": "2026-11-30T11:52:50.845Z",
+ "errors": [],
+ "consoleErrors": [],
+ "minFreeGB": 45.00563049316406,
+ "aborted": null,
+ "chromePid": 22908,
+ "title": "zz-headless-test",
+ "clickAt": 640.2999999523163,
+ "roadAt": 10061.799999952316,
+ "drawnAt": null,
+ "polls": 44,
+ "timedOut": false,
+ "posts": [
+  {
+   "at": 1686.3999999761581,
+   "textures": false,
+   "n": 0,
+   "url": "validate-ui/checkworker.js"
+  }
+ ],
+ "answers": [],
+ "tex": [
+  2261.6999999284744,
+  2262
+ ],
+ "statsEnd": {
+  "uploads": 2134,
+  "buffers": 315,
+  "draws": 50,
+  "lines": 65,
+  "acDraws": 50,
+  "textures": 1,
+  "chunks": 50,
+  "coarse": 43,
+  "triangles": 1218314
+ },
+ "hudEnd": "Build view · plain road (L)",
+ "edgePosts": [],
+ "otherPosts": [
+  {
+   "at": 1686.3999999761581,
+   "url": "validate-ui/checkworker.js",
+   "id": null
+  }
+ ],
+ "derived": {
+  "roadFromClick": 9422,
+  "dressedAnswerFromClick": null,
+  "dressedAnswerFromNav": null,
+  "drawnFromClick": null,
+  "jobs": 0,
+  "undressedPosts": 0,
+  "firstPostFromClick": null,
+  "firstPostDressed": null,
+  "texFirstAt": 2262,
+  "undersideTris": null
+ },
+ "ended": "2026-11-30T11:53:07.168Z"
+}

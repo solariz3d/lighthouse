@@ -1,0 +1,6 @@
+2026-11-30T11:36:22.979Z chain start
+2026-11-30T11:36:22.985Z started s1: pid 20248
+2026-11-30T12:25:48.752Z s1 exited 0 after 2966 s
+2026-11-30T12:25:48.757Z started s2: pid 22240
+2026-11-30T12:56:21.991Z s2 exited 0 after 1833 s
+2026-11-30T12:56:21.991Z chain done

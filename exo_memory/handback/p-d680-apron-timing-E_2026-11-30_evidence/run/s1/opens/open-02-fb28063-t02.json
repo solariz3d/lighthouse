@@ -1,0 +1,118 @@
+{
+ "label": "fb28063",
+ "sha": "fb28063",
+ "track": "t02.t180track",
+ "hasEdge": true,
+ "started": "2026-11-30T11:53:50.989Z",
+ "errors": [],
+ "consoleErrors": [],
+ "minFreeGB": 43.332542419433594,
+ "aborted": null,
+ "chromePid": 21908,
+ "title": "zz-headless-test",
+ "clickAt": 608.1000000238419,
+ "roadAt": 5197.100000023842,
+ "drawnAt": 25975.200000047684,
+ "polls": 120,
+ "dressedAnswer": {
+  "id": 1,
+  "at": 25907.300000071526,
+  "ms": 20111,
+  "n": 128,
+  "tris": {
+   "UNDERSKIN_": 558324,
+   "1ROAD_APRON_": 49744,
+   "APRONSIDE_": 3096
+  },
+  "url": "preview/edgeworker.js"
+ },
+ "statsAtDrawn": {
+  "uploads": 3921,
+  "buffers": 625,
+  "draws": 113,
+  "lines": 60,
+  "acDraws": 113,
+  "textures": 1,
+  "chunks": 45,
+  "coarse": 38,
+  "triangles": 1391099,
+  "edge": 68
+ },
+ "hudAtDrawn": "Build view · plain road (L)",
+ "timedOut": false,
+ "posts": [
+  {
+   "at": 5271.200000047684,
+   "textures": false,
+   "n": 0,
+   "url": "validate-ui/checkworker.js"
+  },
+  {
+   "id": 1,
+   "at": 5792,
+   "textures": true,
+   "n": 1,
+   "url": "preview/edgeworker.js"
+  }
+ ],
+ "answers": [
+  {
+   "id": 1,
+   "at": 25907.300000071526,
+   "ms": 20111,
+   "n": 128,
+   "tris": {
+    "UNDERSKIN_": 558324,
+    "1ROAD_APRON_": 49744,
+    "APRONSIDE_": 3096
+   },
+   "url": "preview/edgeworker.js"
+  }
+ ],
+ "tex": [
+  5791.400000095367,
+  5794.5
+ ],
+ "statsEnd": {
+  "uploads": 5908,
+  "buffers": 625,
+  "draws": 113,
+  "lines": 60,
+  "acDraws": 113,
+  "textures": 1,
+  "chunks": 45,
+  "coarse": 38,
+  "triangles": 1391099,
+  "edge": 68
+ },
+ "hudEnd": "Build view · plain road (L)",
+ "edgePosts": [
+  {
+   "id": 1,
+   "at": 5792,
+   "textures": true,
+   "n": 1,
+   "url": "preview/edgeworker.js"
+  }
+ ],
+ "otherPosts": [
+  {
+   "at": 5271.200000047684,
+   "url": "validate-ui/checkworker.js",
+   "id": null
+  }
+ ],
+ "derived": {
+  "roadFromClick": 4589,
+  "dressedAnswerFromClick": 25299,
+  "dressedAnswerFromNav": 25907,
+  "drawnFromClick": 25367,
+  "jobs": 1,
+  "undressedPosts": 0,
+  "firstPostFromClick": 5184,
+  "firstPostDressed": true,
+  "texFirstAt": 5791,
+  "undersideTris": 558324
+ },
+ "ended": "2026-11-30T11:54:30.104Z"
+}
