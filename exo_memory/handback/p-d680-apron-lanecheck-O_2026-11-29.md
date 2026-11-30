@@ -258,3 +258,136 @@ within one run.
 - push-gate `allow`; privacyScan `{"ok":true,"found":[]}`; keyscan of the added lines `{}`.
 
 Nothing of mine is running: the background chain exited 0.
+
+## 5. Role 4 (the chair, 2026-11-30 09:03Z; the librarian's ruling at c6fb54c9, "Ruling on role 3"): BLOCKED before the mutants, on a stopped run
+
+**State.** Items 1-4 are built and committed locally on t180 `d680-lanecheck-o` at **f1f4936**, which is not pushed.
+- checked: `git -C C:/consonance-scratch/o-d680-lane/wt log -1 --format=%h` → `f1f4936`; `git status --short` → clean.
+- The remote branch `d680-apron-merge-c` is still at 1520a7d; this lap has not pushed to it.
+- **What blocks it:** the prove-it mutant runs for items 1 and 2 have not completed.
+  - Claude Code stopped my background heavy-run chain because the machine ran critically low on memory while the session was idle.
+  - Its notice says not to start the run again unless asked. I am waiting for the keeper's or the chair's word to restart it.
+  - checked: the chain's output → the touched-tests run exited 0, then `[killed]` during `edge-preview_mutation`, whose tap holds 107 bytes.
+  - After the stop, no node process of mine was running, and 47.9 GB was free (Win32_OperatingSystem).
+  - heavy-run showed slot 1 as "a stale lock, dead: c88002b1 … edge-preview_mutation", which the next runner takes over.
+- The base is the chair's 1520a7d. I worked in my own worktree `C:/consonance-scratch/o-d680-lane/wt` (branch `d680-lanecheck-o`), not in `t180-fresh`.
+
+### 5.1 Item 1: the preview's underside is the page's Export's
+
+**What was built.**
+- `src/export/edgelay.js` `edgeScene(mesh, segs, o, lane, road)` lays the edge on the road it is given.
+- `app/preview/edgejob.js` `runJob({ doc, textures })` dresses the road with `withTextureSet` first, as `fromwords.js` buildFromSegments does.
+- The set travels packed as the export's own process gets it. `app/export/exportjob.js` `packSet` and `unpackSet` are now exported, and `edgerunner.js` `packTextures(set, doc)` packs the slots of every piece. On every fixture I checked, road segment ids equal piece ids.
+- The route is index.js → runner → worker → job.
+- `edgelayer.js` `setTextures(set)` stores the set. An edge is held by (document, dress), where dress is the set's materials plus each piece's slots. Another set asks again, and the shown edge stays drawn as stale meanwhile.
+- `preview.js` `setTextureSet` passes the set whatever surface is drawn.
+
+**Red first.**
+- Row 1 with the page's set (`createCoreTextures`, asphalt by default, the set `app/index.html` passes to Export and Test export) ran on 1520a7d's code: **6 of 6 red**, all at `UNDERSKIN_|t180b_underskin #0: the same vertices`.
+  - checked: `scratchpad/d680/r4-row1-red.tap`.
+  - Exported against previewed position lengths: 2907/23247, 3123/28539, 2835/21483, 3267/32067, 5631/26058, 37080/45228.
+- After the fix: **7 of 7 green.** That includes a new case, F1 with a solid surface and no set.
+
+**The cost, as asked** (the ruling: "If the job then costs much more, say so with the figure").
+- checked: `heavy-run --priority belownormal … node --max-old-space-size=8192 scratchpad/d680/r4time.js <wt> <name> <track>`, exit 0; output `scratchpad/d680/r4time-{t02,elysium}.out`.
+- t02 was read from the C: copy, and nothing was written to G:.
+- Each track ran four jobs in turn: dressed, undressed, dressed, undressed.
+
+| | t02 (25.0 km) | ELYSIUM (27.6 km) |
+|---|---|---|
+| job, dressed (two runs) | 22,599 / 22,753 ms, mean 22,676 | 25,874 / 28,263 ms, mean 27,069 |
+| job, undressed | 22,182 / 22,194 ms, mean 22,188 | 27,741 / 24,617 ms, mean 26,179 |
+| underside triangles, dressed / undressed | 558,324 / 969,830 | 585,434 / 1,081,564 |
+| building the set (done on the page anyway) | 615 ms | 625 ms |
+| the packed set's texture bytes | 5,592,532 | 5,592,532 |
+
+- **The job costs +2.2% on t02 and +3.4% on ELYSIUM.**
+  - ELYSIUM's undressed pair spans 3.1 s, which is wider than the difference between dressed and undressed.
+  - That is not "much more", so **I kept the first form (the job gets the set)** and did not propose the other.
+- The drawn underside is 411,506 triangles smaller on t02 (969,830 − 558,324), which matches the ruling's "about 411,500". On ELYSIUM it is 496,130 smaller.
+- **Not measured:** the structured clone of the 5.6 MB of images at each `postMessage`.
+  - inferred: the job reads only the materials and the slots, so the images could be left out of the pack. That would be a later change, not this one.
+
+### 5.2 Item 2: the HUD never counts another lap's lane
+
+**Which way I went: no new state.**
+- `edgelayer.js` `update(doc, track, { brush })` asks for nothing while the shell's brush drag is open. `preview.js` passes `!!st.brush`, which the shell already holds.
+- `state().laneRed` is the shown edge's count only while that edge is `current`, and null while it is stale.
+- I did not use `track.drag`: `trackmodel.dragFrame` can return null or 'same', so it does not say that a brush is open.
+
+**Red first** (`scratchpad/d680/r4-rows-red.tap`): **5 of 5 new rows red**, each for its own reason.
+- the runner sent no textures;
+- `L.setTextures is not a function`;
+- B's replay as a row asked for the open lap;
+- laneRed was 3 while stale;
+- the preview asked for the dragged document.
+
+B's replay as a row:
+- The rows use F1 with a lane on p5 (30-270 m) and a Climb at s0 745, r 80, k 8e-3. The order allowed a fixture that reproduces it.
+- That gives 3 reds before the drag, 4 on the open lap, and 3 once re-closed (`scratchpad/d680/openred2.js`).
+- t02 itself has 0 lane reds, so it cannot show the count.
+
+**The replay on t02 itself, through the real layer** (`r4time.js … t02replay … replay 12500`, exit 0): a Climb at s0 12,500 m, r 80, 5e-4.
+
+| what | result |
+|---|---|
+| jobs asked | `["unedited", "closed"]`, none for the open lap |
+| the re-closed lap's job | `kept: true`, 16,190 ms (the first job took 20,482 ms) |
+| counts while building | only null |
+| after | `current`, laneRed 0 |
+
+- So on his lap, the open lap's job no longer costs the re-closed lap its kept lane.
+- On F1 the re-close changes p6, which sits beside the lane, so the key misses correctly there (`replayf1.js`: kept false for s0 745/600/400). That is why the kept-lane case is shown on t02.
+
+### 5.3 Items 3 and 4 (just do it)
+
+- The HUD appends `· building the apron…` while `edgeLayer.state().building`.
+- On an open track the lane line reads `pit lane: N problems a Test export would list as warnings`. A closed lap's still says `the export would refuse`.
+- No new test for item 3. Item 4 is covered by the amended HUD row (below).
+
+### 5.4 A fault of my own, found before commit: the page dropped the set
+
+- `app/preview/index.js:70` wrapped the runner as `(d) => edgeRunner.run(d)`. On the real page the set therefore never reached the worker, while every edge row passed, because each row hands the preview its own `edgeRun`.
+- I added **row 18d** to `app/test/core-pieces-ui.test.js` (the only test that mounts the real `index.js`). It uses a fake Worker on the page. The mount asks undressed; the page announces the set; the first job answers; the second ask must carry the set.
+- checked: it is **red** with the old line restored ("the set reaches the edge's worker", actual null) and **green** with `(d, set) => edgeRunner.run(d, set)`. That swap is one hand-made mutant: applied 1 / caught 1 / NOT APPLIED 0.
+- On the way, the row's first form failed with `RangeError: Array buffer allocation failed`. Its `deepEqual` diffed the 5.6 MB pack against null. It now asserts that the set is present first, then compares materials, slots and image names and sizes.
+
+### 5.5 Tests
+
+**Amended by name, with a comment at each:**
+- Row 5's runner message is now `{ id, doc, textures: null }`.
+- The HUD row: level-end is an OPEN track, so it now expects the Test-export wording. A closed case was added (F1 with its lane, 3 reds), which expects "the export would refuse".
+
+**Runs:**
+- checked: `node --test app/test/edge-preview.test.js` → **32 / 32 pass**.
+- checked: `node --test app/test/core-pieces-ui.test.js` → **68 / 68 pass**.
+- checked: heavy-run, the 25 test files that require a touched file (`scratchpad/d680/r4-touched.tap`, taken before row 18d and the index.js fix) → **405 / 405 pass**.
+
+**Mutants: NOT RUN.**
+- `app/test/edge-preview_mutation.test.js` now holds 42 mutants.
+- **E4, E12, E16, E19 and L8 were re-anchored by name.** Their lines were rewritten by this change; each makes the same edit.
+- 12 were added:
+  - T1-T8 for the set: the job ignores it; the runner sends none; the pack has no slots; the layer asks without it; the layer holds an edge by document alone; setTextures doesn't re-ask; the preview never passes it; another set is drawn as current.
+  - H1-H4 for the HUD: the open lap is asked for; a stale count is shown; the brush flag is dropped; an open track's line says "refuse".
+- checked: every anchor occurs exactly once (`scratchpad/d680/anch.js` → 42, no ANCHOR line).
+- Still owed:
+  - this harness whole;
+  - `export-isolated-mutation` (names exportjob.js);
+  - `core_apron_tunable_mutation` (edgelay.js);
+  - `theme-mutation`, `core_cup_mutation`, `core-mutation` and `core-xsec-mutation` (preview.js).
+- I will report them as `applied N / caught N / NOT APPLIED N`.
+
+### 5.6 Not built, as ordered
+
+These go to him in plain words:
+- the lane count beside the checker's "0 red";
+- Slope above 25.4° giving up the wheel catch.
+
+### 5.7 Corrections
+
+- `index.js` dropped the set (§5.4), and I found it myself before commit.
+- My first big edit, a bash heredoc, failed on quoting and applied nothing. Edits since go through script files.
+- The first CHANGELOG draft carried B's "27 reds" and an "about 5 s" I had not re-derived. Both were taken out before commit.
+- The runner row first left an unhandled cancelled promise (a second `run` cancelled the first). Each send now has its own runner.
+
+**Remaining once the restart is given:** the mutant runs above, through heavy-run at BelowNormal. Then push-gate, privacyScan and the keyscan, the push of f1f4936 to `d680-apron-merge-c`, and this section completed with the counts.
