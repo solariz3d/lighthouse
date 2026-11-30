@@ -183,3 +183,11 @@ elysium"; 13:42 "is there a way u can put the sci fi texture on the plain elysiu
 - His words: "we need to do the new release soon since I know its good, but before we do, one thing that sticks in my head, is the miss match between the in game export having the apron, and then it doesnt show in the preview in track builder, as well, I almost want to be able to let the user tweak the apron, so it comes normal how it is, but then can be tweaked in different ways from there, from how much room is on the edge for it to catch a tire like how it does now, to even how thick the bottom underside is, you know? It would add a new feature to the track builder preview"
 - Plan: `loop/packet_t180_apron_in_preview_and_tunable_2026-11-29.md`.
 - 2026-11-29 10:06 (D), on the apron settings, narrow or widened: "keep the aprons how they were normally, and that is how they spawn before user tweak". Read as: today's apron is the default every track starts with (as built), and the settings ship with the ranges as built. Widening (the hull following the setting) is not asked for now.
+
+## 2026-11-30 08:55 (D), his answers on the apron build
+
+Asked (by the librarian, 08:54): 1 build it? 2 the slope grab, keep it? 3 slope range 25-30 or stop at 25.4 (past 25.4 the apron no longer catches a dropping wheel)? 4 should the checker panel count pit-lane problems too? 5 the bank-edit speed-up?
+- His words: "1. yes 2. yes? 3. up to you. 4. yes?"
+- 3, the librarian's call (his "up to you"): the range stays 25 to 30. The default stays 25 (the catch he praised on 10-31), and the page already says in plain words what a steeper slope gives up. A range of 25 to 25.4 would leave a knob with nothing to turn.
+- 5 not answered: the bank-edit speed-up (57c2a96) stays out of this build (a named trade needs a named yes).
+- Plan: `loop/packet_t180_apron_build_and_checker_lane_2026-11-30.md`.

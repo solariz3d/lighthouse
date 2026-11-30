@@ -111,3 +111,8 @@ tentative yes. Both go forward on branches with pictures for his eye before anyt
 
 - His words: "sculpting might be a chill first iteration that isnt dog water"
 - 01:06: "I defintelly think it could be better, but more testing is required for sure, i have a feeling its already at a good state and i need to just learn to use it effectively, besides the sculpt what else should i test"
+
+## 2026-11-30 08:55 (D), the grab along the slope: keep
+
+- Asked: keep the slope grab (on a bank the grabbed point leaves the cursor by 1.5 to 2 m; a tube no longer rolls when its wall is pulled sideways)?
+- His words: "2. yes?" Read as keep, tentatively. It stays in the build; if his hands say otherwise later, it is one line in `zonegrab.js` `follow`.
