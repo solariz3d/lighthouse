@@ -145,3 +145,35 @@ So, by `session680.js` in D679's S13 form:
 - And I wrote prediction 2's unwelcome outcome. Default to refuted: each prediction stands only as the run reads.
 
 BASE: C:/Users/nname/Downloads/t180-fresh fb28063
+
+## AMENDMENT DURING S1, BEFORE ANY SCORING (11:5xZ on 11-30, round 2 running)
+
+Round 1's raw open records (`run/s1/opens/open-01-*.json`, posts and answers by id) show a case the registration did not foresee.
+
+**The empty start document gets an edge job of its own.** In the session the page announced the set at about 2.3 s on its clock:
+2,322 ms on fb28063 and 2,389 ms on 37ddc15. That is before the restored track's first update, at about 9.2 s. So:
+- **fb28063:** job 1 was the empty document, dressed, answered in 7 ms with 0 chunks. Job 2 was t02, dressed, answered at
+  28,859 ms with 128 chunks and 558,324 underside triangles.
+- **37ddc15:** jobs 1 and 2 were the empty document. Job 1 was undressed, as built: it has no wait. Job 2 was dressed. Both had
+  0 chunks. Job 3 was t02, **dressed**, answered at 28,972 ms with 128 chunks and 558,324 triangles.
+- So **under the hold, 37ddc15 also builds the track's edge once, with the set.** B's two-jobs-per-open happens only when the
+  set arrives AFTER the track's first update. That is what my smoke run had: no hold, the set at 6.1 s, the track at about
+  5 s. The fix makes the order not matter; what this session measures is the other order.
+- The page is also slower to build the road under the hold: about 9 s from the click, against 4.7 s in the smoke run.
+  - inferred: heavy-run caps a run to 8 of 16 CPUs.
+
+**The corrected measures, applied the same way to every open from its raw record** (the derived fields `open680.js` wrote are
+kept but not scored):
+- **Right edge** is the first answer to a dressed edge job **with chunks** (n > 0): the restored track's edge, not the empty
+  document's.
+- **Row 3's "fired"** is an edge job posted without the set **for a document with pieces**. That is a job whose answer has
+  chunks, or, if it had none, an undressed job posted after the track's first update.
+  - An undressed job for the empty start document (37ddc15's job 1) is the old code working as built, so it counts for the
+    control and not as "fired".
+- **Prediction 4's "exactly one edge job"** is read on its words AND on the track's jobs. On its words it is already refuted
+  in round 1: fb28063 posts two edge jobs, one of them for the empty document.
+- **Prediction 3's "fb28063 told faster" is now expected to fail** in this condition, for the reason above. It stays scored
+  as registered.
+- **The empty document's own cost** is a job answered in 0 to 7 ms. It will be reported as measured.
+
+The re-derivation is `rederive680.js` in the evidence folder (written now, before the session ends).
