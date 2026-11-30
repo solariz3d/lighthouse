@@ -422,3 +422,46 @@ checked: `scratchpad/d680/r4guard.js` (one harness at a time through heavy-run a
 - **My own direct runs** of the same file (32 / 32, about 60 s) were never measured for memory, so they do not rule this out.
 - After the stop: 49.1 GB free; heavy-run slot 1 free. Nothing of mine is running. No other harness was started; f1f4936 is still not pushed.
 - **What I would do next, if given the word:** run `edge-preview.test.js` alone, row by row (`--test-name-pattern` per row), under the same 8 GB guard with a 10 s log, to find the row; fix it red-first if it is a real fault; then the harnesses as ordered.
+
+### 5.9 The cause (the chair, 10:36Z; the librarian 04:36, 82a2cab3): four assertions of my own rows, not the copy
+
+**Step 0: the real tree against the copy, both flat.** All three runs were guarded, through heavy-run at BelowNormal, with a 10 s log in `scratchpad/d680/g-*.log`.
+
+| run | result | min free | time |
+|---|---|---|---|
+| `edge-preview.test.js` whole in the real worktree (`g-step0-real.log`) | 32 / 32 | 48.4 GB | about 52 s |
+| the same in a copy built exactly as `tree()` builds it (`copytree.js`; the copy's `app/test` holds 1 file; the page's set builds in it, 529 ms, one 5,592,532-byte image) (`g-step0-copy.log`) | 32 / 32 | 48.2 GB | |
+| the harness's exact inner spawn on that copy: `runTests(dir)` verbatim, spec to stdout and a TAP copy through `spawnSync` (`r4inner.js`, `g-step0-inner.log`) | 32 / 32, status 0 | 48.3 GB | 51,854 ms |
+
+- So nothing the rows read is missing from the copy, and the CONTROL is not the cause. The chair's first branch ("something the new rows read is missing from the copy") is **refuted**.
+- My §5.8 placement "inside the CONTROL" was **wrong**. I took it from the empty outer TAP, but that TAP held no line even after the CONTROL must have finished.
+
+**Then mutant by mutant, each alone** (the harness narrowed with `--test-name-pattern "^mutant <id> "`; the guard sampling every 2 s, stricter than ordered, because the first drop went 18.3 → 2.9 GB inside one 10 s tick):
+- E1 to T1 (29 mutants): every one caught, min free 48.2-48.9 GB.
+- **T2: stopped under 8 GB.** Free memory went 48.6 → 7.1 GB in 24 s, about 1.9 GB/s, with no row reported (`g-m-T2.log`).
+- To have each assertion red before its fix, T4, T6 and T7 were also run alone:
+  - **T4** stopped under 8 GB (7.5 GB);
+  - **T7** stopped under 8 GB (4.9 GB);
+  - **T6** was caught, but went down to 9.2 GB.
+
+**The cause, and why it grew instead of failing loudly.**
+- Four assertions in rows I wrote this lap compared a texture set, or its pack, WHOLE: `edge-preview.test.js` row 5 (`made[0].sent` against the pack), and row 3's `runs` twice, and row 4's `asked`.
+- A set carries one 5.6 MB DDS image. When the fault each row guards appears (exactly what T2, T4, T6 and T7 make), the `deepEqual` fails and its message renders the image element by element.
+- inferred: node's assert diff and inspect over a 5.6-million-element array. Not profiled, and which process held the memory was not measured.
+- The `--max-old-space-size=4096` cap on the inner run did not stop it. inferred: the growth was outside that heap, or in a process the cap does not cover.
+- Row 18d hit the same class on a smaller scale as `RangeError: Array buffer allocation failed` (§5.4). I fixed that row and did not look for the same pattern in the others. **That is my miss.**
+- In the 10:32 whole-harness run, T2 is the 31st test. After a CONTROL of about 52 s and mutants of about 3-5 s each, that places it at about two minutes, where the drop began.
+
+**The fix, red first** (t180 `57d355c` on `d680-lanecheck-o`, local).
+- A set is compared by identity (`named`).
+- A pack is compared by its small fields, with each image's `dds` shown as its byte count, and the images compared byte for byte apart (`assertSamePack`).
+- The comment at the helpers names the mutants and the figures.
+- Red: T2, T4 and T7 under the guard, each stopped under 8 GB; T6 dipped to 9.2 GB.
+- Green: **T2, T4, T6 and T7 each caught (1 of 1 run tests failed), min free 48.7 GB.**
+- `edge-preview.test.js` whole: **32 / 32**.
+
+**Left as it is, and why.**
+- The harnesses' inner runs (`test/inner_run.js`, shared by every harness) put no memory bound on a child.
+- A bound there would turn this class into a loud failure for every harness. It is shared code, outside this packet's files, so I propose it rather than build it.
+
+**Not yet run under the fixed rows:** T3, T5, T8, H1-H4 and L9, alone. They run with the whole harness next, under the same guard.
