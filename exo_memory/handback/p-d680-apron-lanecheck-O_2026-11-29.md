@@ -198,3 +198,63 @@ checked: through heavy-run, before the stop (`scratchpad/d680/lane-<name>.tap`).
   2. P4 on his tracks (the kept edge equal to a fresh one) rides on the same script.
   3. The CHANGELOG line says "not yet timed". It needs the measured figures once (1) has run.
 - **Worktree:** `C:/consonance-scratch/o-d680-lane/wt`, branch `d680-lanecheck-o` = 398f130, clean.
+
+## 4. Resumed (the chair, 2026-11-30 07:13Z; his word 01:09, "track builder work"): the timing, scored
+
+**The t02 copy.** checked: `cp G:/…/his/t02.t180track C:/consonance-scratch/o-d680/his/` then `cmp` → equal.
+- The run read the C: copy. Nothing was written to G:, and the G: copy is untouched.
+
+**The run.** checked: `heavy-run --priority belownormal … node --max-old-space-size=8192 scratchpad/d680/lanetime.js <tree at 398f130>
+<name> <track>`. Exit 0 on both; heavy-run capped it to 8 of 16 CPUs. Output: `scratchpad/d680/lanetime-{t02,elysium}.out` (summary
+numbers only). Each track had:
+- one job to fill the cache;
+- the key timed on a hit;
+- a bank sculpt (`phi`, r 40 m, δ 0.15) half a lap from the lane's middle ("away");
+- the same at the lane's middle ("at").
+
+Each edit is a cached job, then a fresh job with no cache, compared chunk by chunk (every position and index exactly) and in the red count.
+
+| | t02 | ELYSIUM |
+|---|---|---|
+| closed, lap, lane length | yes, 25,046 m, 800 m | yes, 27,592 m, 800 m |
+| lane reds | 0 | 0 |
+| first job (check runs) | 20,103 ms | 24,038 ms |
+| key on a hit | 36 ms | 41 ms |
+| away: kept / cached ms / fresh ms / saved | true / 16,125 / 20,787 / 4,662 | true / 19,114 / 25,873 / 6,759 |
+| at: kept / cached ms / fresh ms / saved | false / 22,737 / 23,491 / 754 | false / 25,470 / 24,531 / −939 |
+| every cached result equal to fresh | true, true | true, true |
+
+**Scored against §1.4.**
+
+- **P1, the key under 300 ms:** HELD.
+  - 36 and 41 ms on a hit.
+  - A miss builds it twice, once to compare and once to store. inferred: about 80 ms; not timed separately.
+- **P2, an away edit keeps the lane: HELD** on both. **P2's time: MISSED as written.**
+  - I predicted C's check-off times from another run: 14.2-14.6 s on t02 and 15.6-16.0 s on ELYSIUM, ± 0.5.
+  - Measured 16.1 s and 19.1 s.
+  - The whole run was slower: its own fresh jobs took 20.8 and 25.9 s, where C's check-on took 18.0-19.1 and 19.7-19.9.
+  - Against this run's own fresh jobs, the kept lane saved 4.7 s and 6.8 s. C's measured check cost was +4.2 and +4.0 s.
+  - The cross-run baseline was the error in the prediction, not the cache. A within-run comparison is the one to quote.
+- **P3, an edit at the lane re-runs: HELD** on both. **P3's time: MISSED as written**, for the same reason (22.7 and 25.5 s against
+  18.0-19.9).
+  - Within the run, the re-run cost what a fresh job cost: −0.8 s and +0.9 s.
+  - That ±1 s is this run's noise, by inference from these two pairs alone, not measured separately. Both savings above exceed it.
+- **P4, the kept edge equals a fresh one on his tracks: HELD** on all four comparisons, exactly.
+- **The falsifier** ("a bank edit in mid-lap on t02 or ELYSIUM that does not keep the lane"): **did not fire.**
+- **U1:** not seen. **U2:** not seen; the closed lap did not move the window on a bank edit. **U3:** not seen (about 40 ms against 4.7-6.8 s
+  saved).
+
+**Limits, named:**
+- One run each (n = 1).
+- Bank edits only. A mid-lap edit that moves the road (heading or pitch) changes the s or the position of everything after it. On a closed
+  lap that may reach the lane. Not tested. inferred: it misses, which costs time, not correctness.
+- Both lanes had 0 reds, so the HUD line was not seen on his tracks. Its rows use the level-end lane laid on the road (1611 reds).
+
+**Corrections:** P2's and P3's times were predicted against another seat's run on another occasion. They should have been stated as savings
+within one run.
+
+**CHANGELOG:** "not yet timed" was replaced with the measured figures. t180 `d680-apron-merge-c` is at **1520a7d**.
+- checked: `git ls-remote origin d680-apron-merge-c` → `1520a7de`.
+- push-gate `allow`; privacyScan `{"ok":true,"found":[]}`; keyscan of the added lines `{}`.
+
+Nothing of mine is running: the background chain exited 0.
