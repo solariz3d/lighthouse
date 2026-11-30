@@ -191,3 +191,7 @@ Asked (by the librarian, 08:54): 1 build it? 2 the slope grab, keep it? 3 slope 
 - 3, the librarian's call (his "up to you"): the range stays 25 to 30. The default stays 25 (the catch he praised on 10-31), and the page already says in plain words what a steeper slope gives up. A range of 25 to 25.4 would leave a knob with nothing to turn.
 - 5 not answered: the bank-edit speed-up (57c2a96) stays out of this build (a named trade needs a named yes).
 - Plan: `loop/packet_t180_apron_build_and_checker_lane_2026-11-30.md`.
+
+## 2026-11-30 13:26 (D), install
+
+- His words: "yes install new build" (landing-1130-apron 3e4c4e4, installer sha256 9a20bb53). Dispatched to P with a backup of 0ba1da9's exe first.
