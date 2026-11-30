@@ -1,0 +1,5 @@
+{"id":"control","applied":true,"exit":0,"pass":"3","fail":"0","assertion":"","minFreeGB":48}
+{"id":"T2","applied":true,"exit":1,"pass":"0","fail":"1","assertion":"AssertionError [ERR_ASSERTION]: the page's set, packed\n  + actual - expected","minFreeGB":48.3}
+{"id":"T4","applied":true,"exit":1,"pass":"0","fail":"1","assertion":"AssertionError [ERR_ASSERTION]: the first job carries the set\n  + actual - expected","minFreeGB":48.1}
+{"id":"T7","applied":true,"exit":1,"pass":"0","fail":"1","assertion":"AssertionError [ERR_ASSERTION]: the set announced (the asphalt the preview draws as its plain road): asked again with it\n  + actual - expected","minFreeGB":48.1}
+git status: ""

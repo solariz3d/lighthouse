@@ -1,0 +1,9 @@
+{"at":"job for the unedited lap just started","building":true,"shown":"none","chunks":0,"hidden":0,"ms":null,"error":null,"laneRed":null,"hudLine":null}
+{"at":"unedited lap shown","building":false,"shown":"current","chunks":128,"hidden":0,"ms":20750,"error":null,"laneRed":0}
+{"at":"drag open","brushOpen":true,"openLapClosed":false}
+{"at":"after the drag refresh","building":false,"shown":"stale","chunks":128,"hidden":0,"ms":20750,"error":null,"laneRed":null}
+{"at":"released","closedAgain":true,"openWasClosed":false,"msg":"the lap is closed again: closing it took back 26% of your climb (closed in 2 step(s): 0.210 mm, tangent 4.7e-8 rad)"}
+{"at":"after the release refresh","brushAfter":false,"building":true,"shown":"stale","chunks":128,"hidden":0,"ms":20750,"error":null,"laneRed":null}
+{"at":"job for the closed lap just started","building":true,"shown":"stale","chunks":128,"hidden":0,"ms":20750,"error":null,"laneRed":null,"hudLine":null}
+{"at":"closed lap shown","building":false,"shown":"current","chunks":128,"hidden":0,"ms":15825,"error":null,"laneRed":0}
+jobs [{"tag":"unedited","red":0,"kept":false},{"tag":"closed","red":0,"kept":true}]

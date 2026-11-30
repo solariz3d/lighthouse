@@ -1,0 +1,4 @@
+page drawn edge vs node job with the page set: {"n":[128,128],"unequal":2,"bad":[{"i":126,"cls":"1ROAD_APRON_","differ":["normals"]},{"i":127,"cls":"APRONSIDE_","differ":["normals"]}]}
+UNDERSKIN_ page Export kn5 vs node job with the set: {"triangles":[558324,558324],"onlyKn5":0,"onlyJob":0}
+1ROAD_APRON_ page Export kn5 vs node job with the set: {"triangles":[49744,49744],"onlyKn5":0,"onlyJob":0}
+APRONSIDE_ page Export kn5 vs node job with the set: {"triangles":[3096,3096],"onlyKn5":0,"onlyJob":0}
