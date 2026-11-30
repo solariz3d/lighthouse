@@ -1,0 +1,3 @@
+2026-11-30T11:33:46.352Z start df: base = 0ba1da9 (0 changes) / tip = fb28063 (0 changes) / ref = 37ddc15 (0 changes); 1 rounds; opens true; census fb28063 (2 untracked or changed: the census copies); token NOT SET
+2026-11-30T11:33:46.681Z STOPPED before round 1: no hold readable in C:/Consonance/data (ENOENT)
+2026-11-30T11:33:46.682Z done

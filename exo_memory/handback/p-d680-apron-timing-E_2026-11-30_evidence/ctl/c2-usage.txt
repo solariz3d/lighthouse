@@ -1,0 +1,1 @@
+usage: node rounds680.js <out dir> <N> <df|sf> base=<tree> tip=<tree> [ref=<tree>] [opens] [census=<tree>]
