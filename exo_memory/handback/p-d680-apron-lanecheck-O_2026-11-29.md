@@ -465,3 +465,45 @@ checked: `scratchpad/d680/r4guard.js` (one harness at a time through heavy-run a
 - A bound there would turn this class into a loud failure for every harness. It is shared code, outside this packet's files, so I propose it rather than build it.
 
 **Not yet run under the fixed rows:** T3, T5, T8, H1-H4 and L9, alone. They run with the whole harness next, under the same guard.
+
+### 5.10 The harnesses, counted; pushed (role 4 complete)
+
+checked: `scratchpad/d680/r4guard.js` ran each harness through heavy-run at BelowNormal, ONE AT A TIME on `57d355c`, sampling free memory every 2 s (log `scratchpad/d680/r4-mem-<harness>.log`, TAP `r4-<harness>.tap`). No run came near the floor: the lowest free memory over all seven was 47.5 GB.
+
+A mutant row passes only when its edit applied (the anchor occurs exactly once) and a named row failed. So for each harness, applied = caught = the passing mutant rows, and the control and stand-in rows are counted apart.
+
+| harness (the touched file it names) | tests | pass | controls and stand-ins | mutants: applied / caught / NOT APPLIED |
+|---|---|---|---|---|
+| `edge-preview_mutation` (edgejob, edgelayer, edgerunner, preview.js, edgelay) | 44 | 44 | 2 | **42 / 42 / 0** |
+| `export-isolated-mutation` (exportjob.js) | 13 | 13 | 1 | **12 / 12 / 0** |
+| `core_apron_tunable_mutation` (edgelay.js), after the fix below | 30 | 30 | 1 | **29 / 29 / 0** |
+| `theme-mutation` (preview.js) | 51 | 51 | 3 | **48 / 48 / 0** |
+| `core_cup_mutation` (preview.js) | 50 | 50 | 2 | **48 / 48 / 0** |
+| `core-mutation` (preview.js) | 70 | 70 | 5 | **65 / 65 / 0** |
+| `core-xsec-mutation` (preview.js) | 35 | 35 | 4 | **31 / 31 / 0** |
+
+The "NOT TESTED" and "NOT CAUGHT" strings in those TAPs come from the stand-in rows' names and diagnostics, which pass. No mutant verdict reads either.
+
+**One harness was red, and the fault was my own from the lane-check lap.**
+- `core_apron_tunable_mutation` first ran 28 / 30. Its control failed (`MODULE_NOT_FOUND`: the copy of `edge-preview.test.js` requires `test/geom_fixtures.js`), and W5 failed with it.
+- 398f130 (my lane check) added that require. This harness copies `edge-preview.test.js` (its EDGE) but not the fixture module.
+- checked: `git show 1520a7d:test/core_apron_tunable_mutation.test.js | grep -c geom_fixtures` → 0, while the same check on `app/test/edge-preview.test.js` at 1520a7d → 1. So the harness was red at the chair's base, and nobody saw it: §2.4 of the lane-check lap ran five other harnesses and not this one.
+- Fixed in t180 `37ddc15`: the harness's tree copies `test/geom_fixtures.js`, as the edge harness's does. The fixture module requires nothing. AMENDED BY NAME, with a comment at the line. Re-run alone under the guard: **30 / 30**, min free 48.1 GB.
+
+**Pushed.**
+- checked: keyscan of every added line in `1520a7d..HEAD` → `{}`; push-gate → `allow`; privacyScan → `{"ok":true,"found":[]}`.
+- checked: `git ls-remote origin d680-apron-merge-c` → `1520a7de` before (fast-forward checked with `merge-base --is-ancestor`), and **`37ddc156` after**.
+- The branch carries three commits: `f1f4936` (items 1-4), `57d355c` (the whole-set assertions, §5.9) and `37ddc15` (the apron harness's copy).
+
+**For B's re-read: the diff is `1520a7d..37ddc15`.** Beyond the packet's own files it touches:
+- `app/preview/index.js` (§5.4);
+- `app/test/core-pieces-ui.test.js` (row 18d);
+- `test/core_apron_tunable_mutation.test.js` (above).
+
+**Corrections added in this pass.**
+- §5.8 placed the memory drop "inside the CONTROL". That was **wrong**: it was mutant T2 (§5.9).
+- The apron harness was red at the base from my own 398f130, and the lane-check lap's §2.4 did not run it.
+
+**Proposed, not built:** a memory bound on the harnesses' inner runs in `test/inner_run.js`. It is shared by every harness and outside this packet, and would turn a runaway failure message into a loud failure (§5.9).
+
+**Nothing of mine is running.** heavy-run slot 1 was released by the last run.
