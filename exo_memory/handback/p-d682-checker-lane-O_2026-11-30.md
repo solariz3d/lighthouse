@@ -57,3 +57,66 @@ Only the summary counts and the short strings are compared, never an object whol
 ## 6. Not built (the chair: "Not now")
 
 - Slope above 25.4° giving up the wheel catch, which goes to him in plain words.
+
+## Role 1b: three harness copies (the chair 16:59Z; the packet's "Ruling on P's stop", 49ccca3a)
+
+Tier: check it, with the three harnesses run whole. **Only test files changed.** t180 **`3e4c4e4`** on `d682-checker-lane-o` (pushed).
+
+### The fixes (each AMENDED BY NAME, with a comment at the line)
+- **`app/test/edge-preview_mutation.test.js` `tree()` and `test/core_apron_tunable_mutation.test.js` `copyTree()`:**
+  - Both now copy `app/test/palette-fakedom.js`.
+  - My ec5864a made `edge-preview.test.js:402` require it. The file requires nothing.
+- **`app/test/mutation.test.js` `runMutant`:**
+  - It now copies `app/export/exportjob.js`.
+  - `exportjob.js` requires nothing at load: it reaches its exporter modules through `loadCjs` at run time (`grep -n require app/export/exportjob.js` → none).
+
+### This is wrong in the ruling and in P's account: the third break dates from f1f4936, not 46a00ca
+checked: `git show <c>:app/preview/edgerunner.js | grep -c "require('../export/exportjob.js')"` gives:
+
+| commit | count |
+|---|---|
+| 46a00ca | 0 |
+| 398f130 | 0 |
+| 1520a7d | 0 |
+| **f1f4936** | **1** |
+| ec5864a | 1 |
+
+- The require came with my D680 role-4 commit `f1f4936`, 2026-11-30 03:41 local (`packSet` for the page's set; `edgejob.js` takes `unpackSet` from the same file).
+- checked: my lane-check lap ran this harness on 398f130 (`scratchpad/d680/lane-mutation.test.tap`): **114 / 114**, with A15-A20 "applied, and caught".
+- P traced the chain `index.js → edgerunner.js` correctly. That chain exists from 46a00ca, but it only reached `exportjob.js` at f1f4936.
+
+### How long each named row tested nothing (inferred from the commits above, not from runs at each one)
+- **A15-A20** (`mutation.test.js`): from f1f4936 to 3e4c4e4, about 7.5 h.
+  - **My miss:** role 4's §5.10 ran seven harnesses "that name the touched files". `app/test/mutation.test.js` names `preview.js` and `index.js` too, and I left it out. That run would have shown the break at once.
+- **W5** (`core_apron_tunable_mutation`): it tested nothing twice:
+  - from 398f130 (2026-11-29 10:29) to 37ddc15 (2026-11-30 05:06), the `geom_fixtures.js` copy (§5.10);
+  - then from ec5864a (09:03) to now.
+- **The edge harness:** its CONTROL was red from ec5864a to now. Its mutants did not report as caught in that time (P's TAP shows only the CONTROL row red).
+
+### Red first, then green
+- checked: `scratchpad/d680/r7red.tap`: the three control rows alone on ec5864a's tests, under the guard (min free 43.4 GB) → **all three `not ok`**:
+  - the edge CONTROL and the apron control fail on `MODULE_NOT_FOUND` at `app/test/edge-preview.test.js:402`;
+  - the core control fails on "the unmutated copy fails: … render_proof.test.js".
+- checked: `scratchpad/d680/r7green.tap`: the same three rows after the fix → **all three `ok`** (min free 42.7 GB).
+
+### The three harnesses WHOLE, one at a time, under the guard
+checked: `scratchpad/d680/r4guard.js` sampled every 2 s through heavy-run at BelowNormal (`r4-<harness>.tap`, `r4-mem-<harness>.log`). No run came near the floor.
+
+| harness | tests / pass | controls and stand-ins | mutants: applied / caught / NOT APPLIED | min free |
+|---|---|---|---|---|
+| `edge-preview_mutation` | 44 / 44 | 2 | **42 / 42 / 0** | 43.0 GB |
+| `core_apron_tunable_mutation` | 30 / 30 | 1 | **29 / 29 / 0** | 43.3 GB |
+| `app/test/mutation.test.js` | 114 / 114 | 4 | **110 / 110 / 0** | 42.6 GB |
+
+**Read, as ordered:**
+- A15-A20 each read "applied, and caught by" the row it names (DPR, DPR edges, keys, keys in the frame loop, mount failure, probe), TAP 19-24.
+- W5 reads "applied, and caught by "edge options:…"", TAP 26.
+- No row reads NOT TESTED or NOT APPLIED. The only matches for those strings are in the stand-in rows' names.
+
+### Pushed
+- checked: keyscan of `ec5864a..HEAD` → `{}`; push-gate → `allow`; privacyScan → `{"ok":true,"found":[]}`.
+- checked: `git ls-remote origin d682-checker-lane-o` → `ec5864a9` before, **`3e4c4e42`** after.
+- The diff is 3 files, +10 lines, all in tests.
+
+### Parked, as ruled
+The process gap is not built: a change that adds a require to a file a harness copies should run that harness's CONTROL. This lap's three breaks are all that class, and all three were mine.
