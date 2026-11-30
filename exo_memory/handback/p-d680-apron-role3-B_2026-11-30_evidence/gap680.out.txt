@@ -1,0 +1,1 @@
+{"previewVertices":993449,"exportTriangles":558324,"maxM":0.01941736383585003,"p99M":0.01588204594607385,"p90M":0.00989572927339714,"medianM":0,"over1mm":332006,"over1cm":97260,"over2cm":0}

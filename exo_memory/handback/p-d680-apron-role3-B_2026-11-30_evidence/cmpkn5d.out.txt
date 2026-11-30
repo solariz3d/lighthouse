@@ -1,0 +1,5 @@
+UNDERSKIN_ {"previewArea":1019274.986,"previewVerts":507938,"pageExport":{"area":1019169.253,"verts":302185,"previewVertsMissing":205753},"nodePlain":{"area":1019274.986,"verts":507938,"previewVertsMissing":0},"nodeTextured":{"area":1019169.253,"verts":302185,"previewVertsMissing":205753}}
+1ROAD_APRON_ {"previewArea":109819.236,"previewVerts":59987,"pageExport":{"area":109819.236,"verts":59987,"previewVertsMissing":0},"nodePlain":{"area":109819.236,"verts":59987,"previewVertsMissing":0},"nodeTextured":{"area":109819.236,"verts":59987,"previewVertsMissing":0}}
+APRONSIDE_ {"previewArea":1709.064,"previewVerts":1784,"pageExport":{"area":1709.064,"verts":1784,"previewVertsMissing":0},"nodePlain":{"area":1709.064,"verts":1784,"previewVertsMissing":0},"nodeTextured":{"area":1709.064,"verts":1784,"previewVertsMissing":0}}
+page kn5 vs node textured kn5, meshes (pos+idx): {"meshes":[250,250],"same":249,"differ":1,"differNames":{"1ROAD_p38_chun":1},"wholeFileSame":false}
+textured kn5, base vs branch: {"base":"75252fbb2cddc44e","branch":"75252fbb2cddc44e","same":true}
