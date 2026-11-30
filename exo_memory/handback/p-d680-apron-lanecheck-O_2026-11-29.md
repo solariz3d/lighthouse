@@ -507,3 +507,43 @@ The "NOT TESTED" and "NOT CAUGHT" strings in those TAPs come from the stand-in r
 **Proposed, not built:** a memory bound on the harnesses' inner runs in `test/inner_run.js`. It is shared by every harness and outside this packet, and would turn a runaway failure message into a loud failure (§5.9).
 
 **Nothing of mine is running.** heavy-run slot 1 was released by the last run.
+
+### 5.11 One edge job at an open (the chair 11:15Z; the librarian 05:15, 5b8f5469; B's re-read §4.5)
+
+**Which way I went: the layer waits for the set.** The other form was to announce the set before the layer's first ask. I did not take it, because `app/index.html` mounts the road surface LAST on purpose, so that the preview is already listening; reordering the page would risk the announcement it guards.
+- `app/preview/edgelayer.js` `createEdgeLayer({ run, waitForSet })`, where `waitForSet` is `{ ms, setTimeout, clearTimeout }`. While it waits, `update` asks for nothing.
+- The first `setTextures` ends the wait, and an announced `null` (a solid colour) counts. So the first job carries the page's set.
+- **The fallback:** if no announcement comes within `ms` of the first update, the ask goes undressed. A road surface that failed to start therefore cannot hang the edge.
+- A wait given no timer is refused with a TypeError.
+- While it waits, `state().building` is true, so the HUD says "building the apron…".
+- `preview.js` takes `edgeSetWaitMs` and builds the timers from the window, as its own `scheduleFull` does. `index.js` sets `EDGE_SET_WAIT_MS = 10000`.
+- A layer made without `waitForSet` behaves exactly as before: the edge rows and every other caller.
+- inferred: 10 s is my choice, not a measurement. B's run asked at 5.0 s, and the page builds the asphalt set in about 0.6 s (§5, the cost table), so the announcement should come well inside it. If it comes later, the result is the old two-job open, never a hang.
+
+**Red first** (on 37ddc15's code, the rows written before the fix; `scratchpad/d680/g-r5red.out`, guarded, min free 48.4 GB):
+
+| row | red on 37ddc15 | green on fb28063 |
+|---|---|---|
+| core-pieces-ui row 18d (AMENDED BY NAME: it pinned the two-job order) | "the mount asks for no edge before the page announces its set" | ok |
+| edge-preview "set wait: the first edge job carries the texture set…; one job at the open, not two" | "nothing is asked before the page announces its set" | ok |
+| edge-preview "set wait: with no announcement the fallback asks undressed…" | "waiting, with one fallback set for 10 s…" | ok |
+
+Row 18d now asserts four things:
+- nothing is sent at mount;
+- after `'t180:textures'`, exactly one job is sent, and it carries the set (its small fields compared, never the pack whole, per §5.9);
+- once its answer is drawn, nothing more is asked.
+
+**Check it** (`scratchpad/d680/r5touched.tap`, through heavy-run under the guard):
+- checked: the 24 test files that load `preview.js`, `index.js` or `edgelayer.js`, harnesses excluded → **383 / 383 pass, 0 fail**, min free 38.7 GB.
+- The mutation harnesses were not run (tier "check it"); their anchors were checked:
+  - `edge-preview_mutation` had one anchor moved, T6 (`setTextures` now calls `endWait()` first). RE-ANCHORED BY NAME; the mutant still drops the ask. `anch.js` → all 42 anchors occur exactly once.
+  - The other five harnesses naming these files (core, core-xsec, theme, core_cup, `app/test/mutation.test.js`): no anchor holds any changed line (grep of the old text of each changed line → 0).
+
+**Pushed.**
+- checked: keyscan of `37ddc15..HEAD` → `{}`; push-gate → `allow`; privacyScan → `{"ok":true,"found":[]}`.
+- checked: `git ls-remote origin d680-apron-merge-c` → `37ddc156` before, **`fb280634`** after.
+- t180 **`fb28063`** carries the code, rows, re-anchor, CHANGELOG (Fixed: "Opening a track builds its apron and underside once, not twice") and the MAP.md edge line.
+
+**For E:** the open-to-right-edge time should now be about one job plus the wait for the announcement (inferred, not timed here). B measured job 1 at 5.0 s plus 19.5 s on t02, against about 39.6 s before.
+
+**Held, as ordered:** B's index.js mutant for `edgeRun`, and the memory bound for `test/inner_run.js`.
