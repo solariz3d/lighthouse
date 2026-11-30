@@ -1,0 +1,4 @@
+open: {"closed":false,"laneRed":1611,"ms":1141}
+close: {"closed":true,"changed":true,"ms":3208,"message":"closed: laid 2070 m of new road from the end to the start (2 pieces); nothing already built moved"}
+closed lap: {"laneRed":1611}
+export: {"name":"ExportError","code":"RED","reds":1611,"reasons":["self-intersection","downforce-ray-gap"],"ms":1451,"msg":"RED: validation is red, nothing written: self-intersection [the pit lane (1ROAD_PIT_body_0, lane s 84.1) meets the road (1ROAD_p1_body_0)] at s 184.0–184.0 m (a"}

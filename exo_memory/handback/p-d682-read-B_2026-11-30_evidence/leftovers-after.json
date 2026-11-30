@@ -1,0 +1,32 @@
+{
+ "at": "2026-11-30T15:07:27.718Z",
+ "minAgeMin": 120,
+ "strays": null,
+ "straysAt": null,
+ "proxies": {
+  "state": "UNCALIBRATED",
+  "count": null,
+  "titles": {},
+  "how": "read 0, and the control made none (0 → 0 → 0)"
+ },
+ "worktrees": [
+  {
+   "label": "Desktop/lighthouse",
+   "dir": "C:\\Users\\nname\\Desktop\\lighthouse",
+   "linked": 9
+  }
+ ],
+ "fakeRoots": [],
+ "processes": [
+  {
+   "pid": 18640,
+   "ppid": 18780,
+   "name": "tail.exe",
+   "started": "2026-11-29T16:08:42.875Z",
+   "ageMin": 1378,
+   "seat": null,
+   "cmd": "C:\\Program Files\\Git\\usr\\bin\\tail.exe \"C:\\Program Files\\Git\\usr\\bin\\tail.exe\" -n +1 -f C:/Users/nname/AppData/Local/Temp/claude/e1275915e2cd5544/c88002b1-74d8-4036-8cc0-f64aefbeabff/scratchpad/d680/lane-mut.tap"
+  }
+ ],
+ "orphanBrowsers": []
+}
