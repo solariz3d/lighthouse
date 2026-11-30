@@ -391,3 +391,34 @@ These go to him in plain words:
 - The runner row first left an unhandled cancelled promise (a second `run` cancelled the first). Each send now has its own runner.
 
 **Remaining once the restart is given:** the mutant runs above, through heavy-run at BelowNormal. Then push-gate, privacyScan and the keyscan, the push of f1f4936 to `d680-apron-merge-c`, and this section completed with the counts.
+
+### 5.8 The restart (the chair, 10:31Z; the librarian 04:31, fe84b2ea): STOPPED UNDER 8 GB in edge-preview_mutation, its CONTROL
+
+checked: `scratchpad/d680/r4guard.js` (one harness at a time through heavy-run at BelowNormal, os.freemem every 10 s, taskkill /T on my own child under 8 GB). The memory log, whole:
+
+```
+2026-11-30T10:32:13.433Z start app/test/edge-preview_mutation.test.js, free 49.1 GB of 61.4 GB
+2026-11-30T10:32:23.444Z free 48.4 GB
+2026-11-30T10:32:33.457Z free 48.3 GB
+2026-11-30T10:32:43.461Z free 48.2 GB
+2026-11-30T10:32:53.461Z free 48.2 GB
+2026-11-30T10:33:03.474Z free 48.1 GB
+2026-11-30T10:33:13.475Z free 48.8 GB
+2026-11-30T10:33:23.486Z free 48.9 GB
+2026-11-30T10:33:33.499Z free 48.4 GB
+2026-11-30T10:33:43.515Z free 48.7 GB
+2026-11-30T10:33:53.523Z free 48.3 GB
+2026-11-30T10:34:03.532Z free 48.5 GB
+2026-11-30T10:34:13.536Z free 48.7 GB
+2026-11-30T10:34:23.546Z free 37.7 GB
+2026-11-30T10:34:33.557Z free 18.3 GB
+2026-11-30T10:34:43.558Z free 2.9 GB
+2026-11-30T10:34:43.559Z UNDER 8 GB: stopping edge-preview_mutation (taskkill /T on my child 6232)
+2026-11-30T10:34:43.646Z edge-preview_mutation: exit 1, tests null, pass null, fail null, min free 2.9 GB, STOPPED UNDER 8 GB (2.9 GB)
+```
+
+- **Where:** the tap holds only `TAP version 13`, so no test had finished. The harness's first test is `CONTROL: the whole of edge-preview.test.js passes on an unmutated copy` (edge-preview_mutation.test.js:99), so the drop came inside that inner run (`node --max-old-space-size=4096 --test app/test/edge-preview.test.js` in a temp copy). The 09:29Z kill (§5) came at the same harness's start.
+- **What it is not:** the V8 heap is capped at 4 GB in the inner run, so 45 GB in 30 s is memory outside the heap: ArrayBuffers. inferred: something in the file, run in that copy, allocates buffers without bound. The row-18d failure (§5.4) was the same class: a `deepEqual` diff of the 5.6 MB pack, which failed to allocate. Not yet found; I have not run anything since the stop.
+- **My own direct runs** of the same file (32 / 32, about 60 s) were never measured for memory, so they do not rule this out.
+- After the stop: 49.1 GB free; heavy-run slot 1 free. Nothing of mine is running. No other harness was started; f1f4936 is still not pushed.
+- **What I would do next, if given the word:** run `edge-preview.test.js` alone, row by row (`--test-name-pattern` per row), under the same 8 GB guard with a 10 s log, to find the row; fix it red-first if it is a real fault; then the harnesses as ordered.
