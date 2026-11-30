@@ -77,3 +77,29 @@ menu).
 - His checklist holds only what needs his hands: how the apron looks in the preview against the game, and how a tuned apron drives.
 
 NEXT: chair dispatches role 1 to O and role 2 to A now; role 3 to B when both have rung and are merged; then E.
+
+## Ruling on role 3 (librarian, D, 2026-11-30 03:1x), from B's hand-back
+
+Read: `handback/p-d680-apron-role3-B_2026-11-30.md` §2-§3 (room 29809942). Q1 holds (0 of 341 files differ but the time stamp); Undo,
+Redo, Save, Reopen and the refusals work; the apron and its side are exact against the page's own Export. Two things are wrong, and
+both are mended before E times anything.
+
+**Role 4, pane O (it built the edge layer and the lane check). Tier: prove it (export geometry and a cache).**
+1. **The preview draws the underside the page's Export writes (B §2.8).** Lay the preview's edge with the page's texture set, so the
+   light hull thins it as the Export does. My lean: the first of B's two forms (the job gets the set). It also draws about 411,500 fewer
+   triangles on t02. If the job then costs much more, say so with the figure and propose the other form; do not pick it silently.
+   - Row 1 exports with the set the page passes (`app/index.html:690`), for both Export and Test export. Red first: on 1520a7d, row 1
+     with the set must go red on the underside, as t02 does (0.0194 m).
+2. **The HUD never shows a lane count that is not the shown lap's (B §2.5).** While the edge is stale, no count.
+   - And the drag's open lap should not start an edge job at all, if that can be done without a new state: it is the source of the 27
+     reds and of the cache miss after every Bend or Climb on a closed lap (B §2.4, about 5 s on t02). Your call how; say which.
+   - Red first: B's `layerreplay.js` (evidence folder) as a row, climb at 12,500 on t02 or a fixture that reproduces it.
+3. **A word while the apron builds (B §2.6, item 1).** The HUD says so, as it does for the road ("building the road…"). Just do it.
+4. **The open-lap wording (B §2.6, item 2).** On an open lap the line does not say "the export would refuse"; a Test export lays it
+   with warnings. Just do it.
+- Not now, for him: the HUD's lane count beside the checker's "0 red" (item 3), and the Slope range above 25.4° giving up the wheel
+  catch (B §2.6). Both go to him in plain words.
+- Then **B short re-read** of O's diff (it registered §2.8 and §2.5). Then **E times**: the preview's frame rows against 0ba1da9, with the
+  drawn underside triangle count beside them. No build, no install without his word.
+
+NEXT: chair dispatches role 4 to O on d680-apron-merge-c 1520a7d now; B's short re-read when O rings; then E.
