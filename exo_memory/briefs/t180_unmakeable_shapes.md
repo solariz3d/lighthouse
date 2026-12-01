@@ -195,3 +195,7 @@ Asked (by the librarian, 08:54): 1 build it? 2 the slope grab, keep it? 3 slope 
 ## 2026-11-30 13:26 (D), install
 
 - His words: "yes install new build" (landing-1130-apron 3e4c4e4, installer sha256 9a20bb53). Dispatched to P with a backup of 0ba1da9's exe first.
+
+## 2026-11-30 23:51 (D), after his organic test of the apron build
+- His words: "the apron changes work, but I want the slope angle change to be able to go down to 0 which would be flat right? People could make a flat apron on the top of the crest of the banking if they want, then make a little deeper underside depth M, it works tho just needs more room to tweak"
+- Plan: `loop/packet_t180_apron_wider_ranges_2026-11-30.md` (D683). Held for him: does 0° mean level with the ground, or continuing the road's own cross-slope (today's meaning)?
