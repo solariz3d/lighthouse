@@ -1,0 +1,82 @@
+    if (process.env.PART === '7') {
+      const KD = process.env.KN5DIR; fs.mkdirSync(KD, { recursive: true });
+      const KEY = { 'edge apron width in metres': 'edgeApronM', 'edge apron slope in degrees': 'edgeApronSlopeDeg', 'underside depth in metres': 'undersideDepthM' };
+      const hashesReady = async () => { for (let i = 0; i < 120; i++) { const h = await lastHashes(); if (h) return h; await sleep(500); } return null; };
+      out.hashes = {}; out.docs = {}; out.exports = {};
+      const save7 = () => fs.writeFileSync(path.join(OUT, 'page683-p7.json'), JSON.stringify(out));
+      step('p7-load', await load('tip', auto(T02), null, 'track'));
+      const w0 = await waitEdge(0); const h0 = await hashesReady(); out.hashes.default = h0; out.docs.default = await ev('return window.__saved;');
+      await focus(SPOT); step('p7-first-edge', { waitedMs: w0, edges: await edges(), hud: await hud(), posts: await ev('return window.__posts;'), shots: await shots('p7-default') });
+      const exportTagged = async (tag) => {
+        await ev(`window.__upload = true; window.__kn5done = 0; window.__kn5tag = ${JSON.stringify(tag)}; return true;`);
+        const ex0 = await ev('return window.__exported.length;'); await closeMenu(); const fo = await openMenu('m-file'); const t0 = Date.now(); const clicked = fo && await clickId('export');
+        for (let i = 0; i < 600; i++) { await sleep(500); if ((await ev('return window.__exported.length;')) > ex0) break; const st = await status(); if (i > 6 && /not exported|export failed|nothing written|refus|red:/i.test(st || '')) break; }
+        await sleep(800);
+        const r = { clicked, ms: Date.now() - t0, exportedNow: (await ev('return window.__exported.length;')) > ex0, kn5Bytes: await ev('return window.__kn5done || 0;'), status: await status(), banner: await ev("const b = document.getElementById('exportbanner'); return b ? b.textContent.slice(0, 300) : null;") };
+        await closeMenu(); out.exports[tag] = r; save7(); return r;
+      };
+      const setOne = async (tag, aria, val) => {
+        const n = await edgeCount(), t = await typeInto(aria, val); await closeMenu(); await sleep(1500);
+        const f = fields(await docNow()), took = !!f && Math.abs((f[KEY[aria]] ?? NaN) - Number(val)) < 1e-9;
+        const waited = took ? await waitEdge(n, 180000) : null; const h = took ? await hashesReady() : null;
+        return { tag, typed: t, fields: f, took, waited, jobsSince: (await edgeCount()) - n, status: await status(), hud: await hud(), h };
+      };
+      const back = async (tag, want, h) => {   // Undo, Redo, Undo: each must give back its edge bit for bit
+        await undoRedo(`undo-${tag}`, false); const hu = await hashesReady();
+        await undoRedo(`redo-${tag}`, true); const hr = await hashesReady();
+        await undoRedo(`undo2-${tag}`, false); const hu2 = await hashesReady();
+        return { undoSameAsBefore: JSON.stringify(hu) === JSON.stringify(want), redoSameAsSet: JSON.stringify(hr) === JSON.stringify(h), undoAgainSameAsBefore: JSON.stringify(hu2) === JSON.stringify(want), fieldsAfter: fields(await docNow()) };
+      };
+      // the default's own export first (the control: the page's Export with no knob touched)
+      step('p7-export', { tag: 'default', ...(await exportTagged('default')) });
+      const SET = [['slope-0', 'edge apron slope in degrees', '0'], ['slope-30', 'edge apron slope in degrees', '30'], ['depth-1.2', 'underside depth in metres', '1.2'], ['depth-3', 'underside depth in metres', '3'],
+        ['width-0', 'edge apron width in metres', '0'], ['width-10', 'edge apron width in metres', '10']];
+      for (const [tag, aria, val] of SET) {
+        const r = await setOne(tag, aria, val);
+        if (!r.took) { await focus(SPOT); step('p7-set', { ...r, h: undefined, refused: true, shots: await shots('p7-' + tag + '-refused') }); continue; }
+        out.hashes[tag] = r.h; out.docs[tag] = await ev('return window.__saved;');
+        await focus(SPOT); const sh = await shots('p7-' + tag);
+        step('p7-set', { ...r, h: undefined, edges: (await edges()).slice(-1), shots: sh });
+        step('p7-export', { tag, ...(await exportTagged(tag)) });
+        step('p7-back', { tag, ...(await back(tag, h0, r.h)) });
+        save7();
+      }
+      // his combination: flat on the crest of the banking with a deeper underside (slope 0, depth 3), shot at the crest, exported, saved and reopened
+      const c1 = await setOne('combo-slope-0', 'edge apron slope in degrees', '0'), c2 = await setOne('combo-depth-3', 'underside depth in metres', '3');
+      out.hashes.combo = c2.h; out.docs.combo = await ev('return window.__saved;');
+      await focus(SPOT); step('p7-combo', { c1: { ...c1, h: undefined }, c2: { ...c2, h: undefined }, shots: await shots('p7-combo-crest') });
+      step('p7-export', { tag: 'combo', ...(await exportTagged('combo')) });
+      const nm = await ev("const i = document.getElementById('name'); if (!i) return null; const q = i.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2, !!i.offsetParent];");
+      let saveStep = { nameField: nm };
+      if (nm && nm[2]) {
+        await click(nm[0], nm[1]); await tap('a', 'KeyA', 65, 2); await send('Input.insertText', { text: 'zz-b-d683' }); await sleep(200);
+        saveStep.fileMenu = await openMenu('m-file'); saveStep.clicked = await clickId('save'); await sleep(2500); await closeMenu();
+        const saved = await ev('return window.__savedTracks;'), key = Object.keys(saved)[0]; out.savedKey = key; out.savedText = saved[key];
+        let f = null; try { f = fields(D.parse(saved[key])); } catch (e) { f = { parseError: e.message }; } saveStep = { ...saveStep, savedKey: key, fields: f, status: await status() };
+      }
+      step('p7-save', saveStep); save7();
+      if (out.savedText) {
+        step('p7-reopen-load', await load('tip', null, { [out.savedKey]: out.savedText }, 'reopen'));
+        const fm = await openMenu('m-file');
+        const opened = await ev("const h = document.querySelector('#open .menu-list-head'); if (!h) return null; const q = h.getBoundingClientRect(); return { at: [q.left + q.width / 2, q.top + q.height / 2], visible: !!h.offsetParent };");
+        const how = { fileMenu: fm, list: !!opened };
+        if (opened && opened.visible) {
+          await click(opened.at[0], opened.at[1]); await sleep(1200);
+          const item = await ev(`const it = [...document.querySelectorAll('#open *')].find((x) => x.children.length === 0 && [${JSON.stringify(String(out.savedKey))}, ${JSON.stringify(String(out.savedKey).replace(/^eq-/, ''))}].includes(x.textContent.trim()) && x.offsetParent); if (!it) return null; const q = it.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2];`);
+          how.item = !!item;
+          if (item) { const n = await edgeCount(); await click(item[0], item[1]); await sleep(1500); how.waitedMs = await waitEdge(n); }
+          await closeMenu();
+        }
+        const hh = await hashesReady(); const d = await docNow(); await focus(SPOT);
+        await openTrack(); const vals = await ev("return ['edge apron width in metres', 'edge apron slope in degrees', 'underside depth in metres'].map((a) => { const i = document.querySelector('input[aria-label=\"' + a + '\"]'); return i ? i.value : null; });"); await closeMenu();
+        step('p7-reopened', { how, fields: fields(d), menuValues: vals, sameEdgeAsCombo: JSON.stringify(hh) === JSON.stringify(out.hashes.combo), hud: await hud(), shots: await shots('p7-reopened') });
+      }
+      // U1 (A section 7): a narrow flat apron over the shallowest underside, width 0.86, slope 0 (kept from the combination), depth 1.2
+      const u = [await setOne('u1-width', 'edge apron width in metres', '0.86'), await setOne('u1-depth', 'underside depth in metres', '1.2')];
+      out.hashes.u1 = u[1].h; out.docs.u1 = await ev('return window.__saved;');
+      await focus(500); const flatShots = await shots('p7-u1-flat-s500'); await focus(SPOT); const bankShots = await shots('p7-u1-bank');
+      step('p7-u1', { set: u.map((x) => ({ ...x, h: undefined })), shots: [...flatShots, ...bankShots] });
+      step('p7-export', { tag: 'u1', ...(await exportTagged('u1')) });
+      save7();
+      throw new Error('PART 7 done');
+    }

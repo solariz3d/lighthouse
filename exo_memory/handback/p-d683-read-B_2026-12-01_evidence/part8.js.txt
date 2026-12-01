@@ -1,0 +1,48 @@
+    if (process.env.PART === '8') {
+      // D683 item 4: the crest of t16's 30-degree bank at s CREST_S, shot from outside, above and behind the HIGH edge, for each setting PART 7 saved (its autosave text).
+      // The camera is put there with his own controls: focus(s) (above and behind the station), a right-button drag to aim (0.004 rad a pixel, preview.js onMove),
+      // wheel notches to fly in (4 m each along the view, cameras.js zoom/move), a second drag to aim at the crest. The aim is computed in node from the path.
+      const P7 = JSON.parse(fs.readFileSync(process.env.P7JSON, 'utf8'));
+      const DOCR = require(path.join(T, 'src/core/document.js')), { resolveDoc } = require(path.join(T, 'app/core/overlapjob.js')), PTH = require(path.join(T, 'src/geom/path.js')), PR = require(path.join(T, 'src/geom/profile.js'));
+      const CS = Number(process.env.CREST_S || 3000);
+      const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add3 = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], mul3 = (a, k) => [a[0] * k, a[1] * k, a[2] * k], unit3 = (a) => mul3(a, 1 / Math.hypot(a[0], a[1], a[2]));
+      const yp = (d) => [Math.atan2(d[0], d[2]), Math.asin(Math.max(-1, Math.min(1, d[1])))];
+      const geom = (txt) => {
+        const doc = DOCR.parse(JSON.parse(txt).doc), r = resolveDoc(doc), p0 = PTH.buildPath(r.segments, { start: r.start, closed: r.closed }), p = r.lift ? r.lift(p0) : p0;
+        const m = p.samples.reduce((b, x) => (Math.abs(x.s - CS) < Math.abs(b.s - CS) ? x : b)), prof = PR.normalize(r.segments[m.seg].profile);
+        const uMax = Math.max(...prof.u), [X, Y] = PR.offsetAt(prof, uMax), hiSign = m.L[1] >= 0 ? 1 : -1;   // the high side: +L when L rises
+        const edge = add3(add3(m.pos, mul3(m.L, hiSign * X)), mul3(m.U, Y));
+        const out3 = unit3([hiSign * m.L[0], 0, hiSign * m.L[2]]);   // outward, level
+        const eye0 = add3(add3(m.pos, mul3(m.U, 35)), mul3(m.T, -45));   // preview.js focus(s)
+        const A = add3(add3(add3(edge, mul3(out3, 4)), [0, 6, 0]), mul3(m.T, -12)), look = add3(edge, mul3(m.T, 8));
+        return { edge, eye0, A, look, roll: m.roll, uMax };
+      };
+      const drag = async (dYaw, dPitch) => {   // look(): yaw -= dYaw (dYaw + turns right), pitch += dPitch; a drag dx px gives dYaw = 0.004 dx, dy px gives dPitch = -0.004 dy
+        const dx = dYaw / 0.004, dy = -dPitch / 0.004, x0 = W / 2, y0 = H / 2, n = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / 20));
+        await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: x0, y: y0, button: 'none' });
+        await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: x0, y: y0, button: 'right', buttons: 2, clickCount: 1 });
+        for (let i = 1; i <= n; i++) await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: x0 + dx * i / n, y: y0 + dy * i / n, button: 'right', buttons: 2 });
+        await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: x0 + dx, y: y0 + dy, button: 'right', buttons: 0, clickCount: 1 });
+        await sleep(300);
+        await tap('Escape', 'Escape', 27); await sleep(200);   // the look's menu flag, if any, let go
+      };
+      const wheel = async (k) => { for (let i = 0; i < k; i++) { await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: W / 2, y: H / 2, deltaX: 0, deltaY: -100 }); await sleep(60); } };
+      out.crest = {};
+      for (const tag of (process.env.TAGS || 'default,slope-0,slope-30,combo,u1').split(',')) {
+        const txt = P7.docs && P7.docs[tag]; if (!txt) { step('p8-skip', { tag, why: 'no document saved for it' }); continue; }
+        const g = geom(txt);
+        step('p8-load', { tag, ...(await load('tip', txt, null, 'crest-' + tag)) });
+        const w = await waitEdge(0); await sleep(1500);
+        await focus(CS); await sleep(800);
+        // focus's own view: from eye0 at the station's centre (not the edge)
+        const centre = (() => { const doc = DOCR.parse(JSON.parse(txt).doc), r = resolveDoc(doc), p0x = PTH.buildPath(r.segments, { start: r.start, closed: r.closed }), px = r.lift ? r.lift(p0x) : p0x; return px.samples.reduce((b, x) => (Math.abs(x.s - CS) < Math.abs(b.s - CS) ? x : b)).pos; })();
+        const [yF, pF] = yp(unit3(sub3(centre, g.eye0))), toA = sub3(g.A, g.eye0), distA = Math.hypot(...toA), [yA, pA] = yp(unit3(toA));
+        await drag(yF - yA, pA - pF);
+        const notches = Math.round(distA / 4); await wheel(notches); await sleep(500);
+        const eye1 = add3(g.eye0, mul3(unit3(toA), notches * 4)), [yL, pL] = yp(unit3(sub3(g.look, eye1)));
+        await drag(yA - yL, pL - pA); await sleep(1200);
+        const sh = [await shot(`p8-crest-${tag}`)];
+        step('p8-crest', { tag, waited: w, rollDeg: +(g.roll * 180 / Math.PI).toFixed(2), uMax: g.uMax, notches, fields: fields(await docNow()), hud: await hud(), shots: sh });
+      }
+      throw new Error('PART 8 done');
+    }

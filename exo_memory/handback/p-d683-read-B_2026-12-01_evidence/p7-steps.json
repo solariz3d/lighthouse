@@ -1,0 +1,318 @@
+[
+ {
+  "name": "p7-load",
+  "t": "10:05:21",
+  "tag": "track",
+  "loadMs": 4054
+ },
+ {
+  "name": "p7-first-edge",
+  "t": "10:05:32",
+  "waitedMs": 8588
+ },
+ {
+  "name": "p7-export",
+  "t": "10:06:07",
+  "tag": "default",
+  "clicked": true,
+  "ms": 34258,
+  "exportedNow": true,
+  "kn5Bytes": 55123198,
+  "warnings": "9",
+  "done": true
+ },
+ {
+  "name": "p7-set",
+  "t": "10:06:19",
+  "tag": "slope-0",
+  "took": true,
+  "fields": {
+   "edgeApronSlopeDeg": 0
+  },
+  "waited": 5354,
+  "jobsSince": 1,
+  "typedAfter": "0"
+ },
+ {
+  "name": "p7-export",
+  "t": "10:06:54",
+  "tag": "slope-0",
+  "clicked": true,
+  "ms": 34702,
+  "exportedNow": true,
+  "kn5Bytes": 55546482,
+  "warnings": "2",
+  "done": true
+ },
+ {
+  "name": "p7-back",
+  "t": "10:07:19",
+  "tag": "slope-0",
+  "undoSameAsBefore": true,
+  "redoSameAsSet": true,
+  "undoAgainSameAsBefore": true,
+  "fieldsAfter": {}
+ },
+ {
+  "name": "p7-set",
+  "t": "10:07:30",
+  "tag": "slope-30",
+  "took": true,
+  "fields": {
+   "edgeApronSlopeDeg": 30
+  },
+  "waited": 5630,
+  "jobsSince": 1,
+  "typedAfter": "30"
+ },
+ {
+  "name": "p7-export",
+  "t": "10:08:03",
+  "tag": "slope-30",
+  "clicked": true,
+  "ms": 32152,
+  "exportedNow": true,
+  "kn5Bytes": 55105686,
+  "warnings": "9",
+  "done": true
+ },
+ {
+  "name": "p7-back",
+  "t": "10:08:28",
+  "tag": "slope-30",
+  "undoSameAsBefore": true,
+  "redoSameAsSet": true,
+  "undoAgainSameAsBefore": true,
+  "fieldsAfter": {}
+ },
+ {
+  "name": "p7-set",
+  "t": "10:08:39",
+  "tag": "depth-1.2",
+  "took": true,
+  "fields": {
+   "undersideDepthM": 1.2
+  },
+  "waited": 4293,
+  "jobsSince": 1,
+  "typedAfter": "1.2"
+ },
+ {
+  "name": "p7-export",
+  "t": "10:09:10",
+  "tag": "depth-1.2",
+  "clicked": true,
+  "ms": 30603,
+  "exportedNow": true,
+  "kn5Bytes": 55124614,
+  "warnings": "9",
+  "done": true
+ },
+ {
+  "name": "p7-back",
+  "t": "10:09:32",
+  "tag": "depth-1.2",
+  "undoSameAsBefore": true,
+  "redoSameAsSet": true,
+  "undoAgainSameAsBefore": true,
+  "fieldsAfter": {}
+ },
+ {
+  "name": "p7-set",
+  "t": "10:09:43",
+  "tag": "depth-3",
+  "took": true,
+  "fields": {
+   "undersideDepthM": 3
+  },
+  "waited": 4811,
+  "jobsSince": 1,
+  "typedAfter": "3"
+ },
+ {
+  "name": "p7-export",
+  "t": "10:10:21",
+  "tag": "depth-3",
+  "clicked": true,
+  "ms": 37307,
+  "exportedNow": true,
+  "kn5Bytes": 55798710,
+  "warnings": "2",
+  "done": true
+ },
+ {
+  "name": "p7-back",
+  "t": "10:10:46",
+  "tag": "depth-3",
+  "undoSameAsBefore": true,
+  "redoSameAsSet": true,
+  "undoAgainSameAsBefore": true,
+  "fieldsAfter": {}
+ },
+ {
+  "name": "p7-set",
+  "t": "10:10:54",
+  "tag": "width-0",
+  "took": true,
+  "fields": {
+   "edgeApronM": 0
+  },
+  "waited": 1922,
+  "jobsSince": 1,
+  "typedAfter": "0"
+ },
+ {
+  "name": "p7-export",
+  "t": "10:11:24",
+  "tag": "width-0",
+  "clicked": true,
+  "ms": 28566,
+  "exportedNow": true,
+  "kn5Bytes": 62016054,
+  "warnings": "9",
+  "done": true
+ },
+ {
+  "name": "p7-back",
+  "t": "10:11:46",
+  "tag": "width-0",
+  "undoSameAsBefore": true,
+  "redoSameAsSet": true,
+  "undoAgainSameAsBefore": true,
+  "fieldsAfter": {}
+ },
+ {
+  "name": "p7-set",
+  "t": "10:11:58",
+  "tag": "width-10",
+  "took": true,
+  "fields": {
+   "edgeApronM": 10
+  },
+  "waited": 5361,
+  "jobsSince": 1,
+  "typedAfter": "10"
+ },
+ {
+  "name": "p7-export",
+  "t": "10:12:32",
+  "tag": "width-10",
+  "clicked": true,
+  "ms": 33698,
+  "exportedNow": true,
+  "kn5Bytes": 57043122,
+  "warnings": "14",
+  "done": true
+ },
+ {
+  "name": "p7-back",
+  "t": "10:12:57",
+  "tag": "width-10",
+  "undoSameAsBefore": true,
+  "redoSameAsSet": true,
+  "undoAgainSameAsBefore": true,
+  "fieldsAfter": {}
+ },
+ {
+  "name": "p7-combo",
+  "t": "10:13:17",
+  "combo": [
+   {
+    "took": true,
+    "fields": {
+     "edgeApronSlopeDeg": 0
+    },
+    "waited": 5868
+   },
+   {
+    "took": true,
+    "fields": {
+     "edgeApronSlopeDeg": 0,
+     "undersideDepthM": 3
+    },
+    "waited": 4558
+   }
+  ]
+ },
+ {
+  "name": "p7-export",
+  "t": "10:13:50",
+  "tag": "combo",
+  "clicked": true,
+  "ms": 32191,
+  "exportedNow": true,
+  "kn5Bytes": 55216742,
+  "warnings": "2",
+  "done": true
+ },
+ {
+  "name": "p7-save",
+  "t": "10:13:53",
+  "fields": {
+   "edgeApronSlopeDeg": 0,
+   "undersideDepthM": 3
+  },
+  "clicked": true,
+  "savedKey": "eq-zz-b-d683"
+ },
+ {
+  "name": "p7-reopen-load",
+  "t": "10:13:56",
+  "tag": "reopen",
+  "loadMs": 2335
+ },
+ {
+  "name": "p7-reopened",
+  "t": "10:14:13",
+  "fields": null,
+  "menuValues": [
+   "2",
+   "0",
+   "3"
+  ],
+  "sameEdgeAsCombo": true,
+  "how": {
+   "fileMenu": true,
+   "list": true,
+   "item": true,
+   "waitedMs": 8502
+  }
+ },
+ {
+  "name": "p7-u1",
+  "t": "10:14:37",
+  "set": [
+   {
+    "tag": "u1-width",
+    "took": true,
+    "fields": {
+     "edgeApronM": 0.86,
+     "edgeApronSlopeDeg": 0,
+     "undersideDepthM": 3
+    },
+    "waited": 6388
+   },
+   {
+    "tag": "u1-depth",
+    "took": true,
+    "fields": {
+     "edgeApronM": 0.86,
+     "edgeApronSlopeDeg": 0,
+     "undersideDepthM": 1.2
+    },
+    "waited": 5624
+   }
+  ]
+ },
+ {
+  "name": "p7-export",
+  "t": "10:15:12",
+  "tag": "u1",
+  "clicked": true,
+  "ms": 34261,
+  "exportedNow": true,
+  "kn5Bytes": 55101414,
+  "warnings": "2",
+  "done": true
+ }
+]
