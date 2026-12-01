@@ -201,3 +201,5 @@ Asked (by the librarian, 08:54): 1 build it? 2 the slope grab, keep it? 3 slope 
 - Plan: `loop/packet_t180_apron_wider_ranges_2026-11-30.md` (D683). Held for him: does 0° mean level with the ground, or continuing the road's own cross-slope (today's meaning)?
 
 - 2026-12-01 04:55 (D), his install word: "ye" (to "Install it now?", landing-1201-apron-ranges 0dfbee3, installer sha256 a983b6de). Dispatched to P with a backup of 3e4c4e4's exe first.
+
+- 2026-12-01 12:13 (D), his release word: "do the release it will be good". Plan: `loop/packet_t180_release_0441_2026-12-01.md` (0.4.41 from 0dfbee3; v0.4.40 already exists).
