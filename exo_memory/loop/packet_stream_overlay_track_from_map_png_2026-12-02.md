@@ -31,3 +31,12 @@ NEXT: chair dispatches one pane when this ring lands; the pane rings the librari
 - The headless picture goes to the librarian beside a picture of the same widget on a track with a racing line, so the two can be
   compared by eye before he sees it.
 - The mock-up he means is the Design artifact "Stream Overlay Looks", https://claude.ai/artifact/C2Z8kCRjPq86M2idjdsL5n (the Light look on eight tracks). Read it (Artifact read) as the look to match.
+
+## Amended 09:5x, his words 09:58: "yes it looks so fucking good, like how the ones with elevation really shows it in 3D"
+- The elevation is part of the look he wants, and map.png has none. So the traced strokes take their HEIGHT from the track's own road
+  surfaces: read the track's kn5 road meshes (the materials `data/surfaces.ini` marks as road), and give each traced point the height
+  of the road under it. Then the overlay's own view choice (straight above, or tilted where height earns it) and its height-to-brightness
+  work as they do for a racing line.
+- Python's own library only, as built: a small kn5 reader for vertices and material names is enough. If a track's kn5 cannot be read,
+  draw it flat and say so on the status page.
+- His driving can fill height too (the car's y on the stretches he drives), but only after the kn5 route is tried.
