@@ -14,3 +14,4 @@
 - Prior room work: `research/kurzgesagt_visual_storytelling_2026-11-28.md`, `research/animation_craft_and_engines_2026-11-28.md`,
   and the Third Place's films (`third_place/what_arrives_2026-11-28/film/`, `third_place/in_concert_v2_2026-11-27/`).
 - 02:54 (L): "what about, an in a nutshell series of educational videos that targets children instead of general population? But see, how indepth could the content be for children to even understand?"
+- 02:55 (L): "i feel like it should be a mix inbetween 3-5 and 6-9" (so roughly 4 to 7; the librarian proposed layering: one simple core line everyone gets, plus a "whoa" layer for the older end)
