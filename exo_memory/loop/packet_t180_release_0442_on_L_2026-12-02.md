@@ -257,3 +257,14 @@ Every reader is CLEAN: L274 (ruled 00:3x, C's six lines to apply), Q1 5a15701 (B
   attribution, and read as ordinary comments. His 00:17 concern was quoting him and looking unprofessional. They join the
   held in-code sweep ("Ruled 01:2x"), and I tell him plainly.
 - Then P goes on: his tracks, the version, B's review, push, tag, release, notes, install.
+
+## Ruled 03:3x, after O's B4 fix (`handback/p-l275-q4-comments-O_2026-12-02.md` "B4", git-blob de54a822, read)
+
+- **8f2accf stands.** It is one line, test-only, and I read the diff. B4 is applied and caught, 15/15. O's parser-based
+  recheck of all 43 harnesses finds that Q4 changed only B4. The other 3 "not exactly once" anchors are as their harnesses
+  expect.
+- **P goes on as ruled at 03:2x:**
+  - re-squash Q4 as c41ca0f plus 8f2accf on b354083, with a plain message;
+  - check that the tree equals 8f2accf's;
+  - run core-bank-carry-mutation alone, then the two timing rows against 98ff3b0 under one exclusive hold;
+  - then his tracks, the version, B's review, the release and the install.
