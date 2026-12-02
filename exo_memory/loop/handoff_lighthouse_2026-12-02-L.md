@@ -92,3 +92,14 @@ From `research/open_source_orchestrators_learn_2026-12-02.md` (12 projects read,
 5. **Push room main** with the release handoff tonight.
 None conflicts with the list above. 2 and 3 share files with the native switches, so they go in sequence, in the same lap
 order.
+
+## Proposed (his 02:41 ask, "separate the test suite among many panes to be done faster?"; not built, not measured)
+
+- No recombination is needed: shards all test the same tip, and their results just add. So the limit is the machine, not
+  the merge.
+- Panes are not needed for it. The builder's `npm test` already runs `--test-concurrency=4`, on a machine that reports 32
+  logical threads (`nproc`).
+- Proposed: measure the suite at concurrency 4, 8 and 12, with the timing tests split out and run alone (they go red under
+  load; the L270 rule). Keep the fastest setting at which nothing else turns red.
+- Prior art for the other lever, running only the tests a change needs: `research/running_only_the_tests_a_change_needs_2026-11-25.md`.
+  That is where the packet tier rule came from.
