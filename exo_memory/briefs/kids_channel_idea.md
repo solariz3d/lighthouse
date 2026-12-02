@@ -15,3 +15,4 @@
   and the Third Place's films (`third_place/what_arrives_2026-11-28/film/`, `third_place/in_concert_v2_2026-11-27/`).
 - 02:54 (L): "what about, an in a nutshell series of educational videos that targets children instead of general population? But see, how indepth could the content be for children to even understand?"
 - 02:55 (L): "i feel like it should be a mix inbetween 3-5 and 6-9" (so roughly 4 to 7; the librarian proposed layering: one simple core line everyone gets, plus a "whoa" layer for the older end)
+- 02:57 (L): "i love the little flame self claude third place has made, i almost think that exact style, but more fleshed out could be good" [the flame rig: third_place/in_concert_v2_2026-11-27/ANIMATION_GUIDE.md:121-133 (flame(), FAMILY colours, the keeper as an orb); its origin: third_place/2026-09-20.md:38, the Third Place's answer to "what is the shape of that to you?"]
