@@ -2,15 +2,8 @@
 
 **For** `briefs/kids_channel_idea.md`, packet `loop/packet_kids_channel_research_2026-12-02.md`. Pane A on L, 2026-12-02.
 
-**How it was read:**
-- **Read in full (the text itself):** Lillard & Peterson 2011, Kostyrka-Allchorne et al. 2019 (the authors' manuscript), Essex et al. 2025,
-  and Leonard, Garcia & Schulz 2020.
-- **Read partly (verbatim):** Namazi & Sadeghi 2024.
-- **Abstract via search only, not read in full:** marked **[abstract]**. Most publisher, PubMed and CORE pages refused the fetch (403,
-  402, cookie walls, captchas).
-- **Not confirmed at all:** marked **[unconfirmed]**.
-
-Every search used generic words only.
+**Read in full:** Lillard & Peterson 2011, Kostyrka-Allchorne 2019, Essex 2025, Leonard 2020; Namazi 2024 partly. **[abstract]** = abstract via
+search only (most publisher/PubMed/CORE pages refused the fetch); **[unconfirmed]** = not confirmed. Searches used generic words only.
 
 ## The answer first
 
@@ -45,50 +38,33 @@ Every search used generic words only.
 
 ### 1. The pacing study and what followed
 
-- **Lillard & Peterson 2011** (*Pediatrics* 128:644–649, doi:10.1542/peds.2010-1919; read in full):
-  - **Design:** 60 four-year-olds watched 9 min of a fast-paced fantastical cartoon, a realistic educational cartoon, or drew.
-    - Fast show: a complete scene change every **11 s** on average, characters "almost constantly rapidly moving".
-    - Educational show: every **34 s**.
-  - **Result:** the fast group scored worse on an EF composite (P = .01, partial eta² = .15) and waited less on delay of gratification
-    (P = .03, partial eta² = .12). The educational and drawing groups did not differ.
-  - **Limits the authors state:** they "cannot tell exactly what features ... created the effects". They speculated that fantasy was
-    part of it. Only 4-year-olds were tested. They "do not know how long the negative effects persist".
-- **Lillard, Drell, Richey, Boguszewski & Smith 2015** (*Developmental Psychology* 51(6):792–805, doi:10.1037/a0039097) [abstract]:
-  - Study 1 (N = 160, ages 4 and 6): EF was impaired after two different fast and fantastical shows, compared with a slow realistic show
-    or play.
-  - Study 3 (N = 80, age 4) crossed pace with fantasy: "only fantastical shows, regardless of their pacing" disrupted EF.
-- **Kostyrka-Allchorne, Cooper & Simpson 2019** (*Cognitive Development*; read in full, as the authors' manuscript; journal from
-  search, volume not confirmed):
-  - **Design:** 187 four-year-olds watched purpose-made videos of an actor reading a story, varying realism × pace with everything else
-    held constant.
-  - **Inhibition:** "Irrespective of the pace, watching the videos which presented unrealistic stories **improved** children's response
-    inhibition."
-  - **Attention:** fast pace gave faster (more automatic) responding "only when the story was realistic".
-  - **Their reading:** realism, not pace, drives inhibition. Some features "can provide a buffer against the negative effects of exposure
-    to fast pace".
-  - **Their limits:** fantasy may have raised motivation rather than inhibition directly. One video set only. The baseline task may have
-    damped the effects.
-  - **This is the opposite sign to Lillard 2015 for fantasy,** so the fantasy story is contested too.
-- **Essex, Bedford, Gliga & Smith 2025** (*Developmental Science* 28:e70008, doi:10.1111/desc.70008; read in full):
-  - **Design:** 36 toddlers aged **18 months**, 7 min of cartoons with or without fantastical events, the clips **matched on visual
-    saliency**.
-  - **Result:** fantastical clips reduced endogenous control (worse anti-saccade inhibition). There was no change in stimulus-driven
-    attention (fixation durations, orienting speed).
-  - **Their limits:** a "modest sample size and a single measure of EFs". The mechanism is unknown.
-  - **What it adds:** the harm is not in the flashing, cutting surface. It is in processing impossible events.
-- **Hinten, Scarf & Imuta 2025** (*Developmental Science*, doi:10.1111/desc.70069) [abstract and press; full text refused, 403]:
-  - **Pace:** 19 studies, 1,431 children aged 1.5–10, **no significant effect** overall. Attention and inhibitory control were hit harder
-    than higher-order EF within the pace analysis.
-  - **Fantasy:** 16 studies, 121 effect sizes, 1,297 children aged 1.5–6, worse performance right after fantastical than realistic media
-    (inhibitory control and flexibility, not reliably working memory). Heterogeneity was large.
-  - **Pooled effect sizes and CIs: not obtained** [unconfirmed]. A 2026 commentary (Lillard) and a reply (Hinten & Imuta) argue the
-    mechanism. Their titles name "fantastical interference in narrative comprehension" [abstract].
-- **Namazi & Sadeghi 2024** (*BMC Psychology* 12:226, doi:10.1186/s40359-024-01738-1; read partly):
-  - A systematic review of 15 experiments, 1,855 children aged 2–7, with exposure from 3.5 to 40 min. Narrative synthesis, no pooled sizes.
-  - "The impact of pacing on attention is discernible, particularly in bottom-up attention processes", and "the negative effect of
-    fantasy on inhibitory control".
-  - **Limits it states:** only 7 studies had a pre-test, 8 controlled media exposure, and 4 considered SES.
-  - A New Zealand thesis with two meta-analyses reports weak, non-significant links for both pace and fantasy [abstract; unconfirmed].
+- **Lillard & Peterson 2011** (read in full): 60 four-year-olds, 9 min of a fast fantastical cartoon (a full scene change every **11 s**,
+  characters "almost constantly rapidly moving"), a realistic educational one (every **34 s**), or drawing. The fast group did worse on an EF
+  composite (P = .01, partial eta² = .15) and on delay of gratification (P = .03, partial eta² = .12); the other two did not differ.
+  - **Their limits:** they "cannot tell exactly what features ... created the effects" (fantasy suspected); 4-year-olds only; they "do not
+    know how long the negative effects persist".
+- **Lillard et al. 2015** [abstract]: Study 1 (N = 160, ages 4 and 6), EF impaired after two fast fantastical shows against a slow realistic
+  show or play. Study 3 (N = 80, age 4) crossed pace with fantasy: "only fantastical shows, regardless of their pacing" disrupted EF.
+- **Kostyrka-Allchorne, Cooper & Simpson 2019** (read, the authors' manuscript): 187 four-year-olds, purpose-made videos of an actor reading
+  a story, realism × pace, all else held constant.
+  - "Irrespective of the pace, watching the videos which presented unrealistic stories **improved** children's response inhibition."
+  - Fast pace gave faster, more automatic responding "only when the story was realistic". Some features "can provide a buffer" against fast pace.
+  - **Their limits:** fantasy may have raised motivation, not inhibition; one video set; the baseline task may have damped effects.
+  - **The opposite sign to Lillard 2015 for fantasy,** so the fantasy story is contested too.
+- **Essex, Bedford, Gliga & Smith 2025** (read): 36 toddlers aged **18 months**, 7 min of cartoons with or without fantastical events,
+  **matched on visual saliency**. Fantasy reduced endogenous control (anti-saccade inhibition), with no change in stimulus-driven attention.
+  Their limits: a "modest sample size and a single measure of EFs". **It adds:** the cost is not in the flashing surface but in processing
+  impossible events.
+- **Hinten, Scarf & Imuta 2025** [abstract and press; full text 403]:
+  - **Pace:** 19 studies, 1,431 children aged 1.5–10, **no significant effect** (attention and inhibition hit harder than higher-order EF).
+  - **Fantasy:** 16 studies, 121 effect sizes, 1,297 children aged 1.5–6, worse right after fantastical than realistic media (inhibition and
+    flexibility, not reliably working memory); heterogeneity large.
+  - **Pooled effect sizes and CIs not obtained** [unconfirmed]. The 2026 commentary and reply argue the mechanism; one title names
+    "fantastical interference in narrative comprehension" [abstract].
+- **Namazi & Sadeghi 2024** (read partly): 15 experiments, 1,855 children aged 2–7, 3.5–40 min of viewing, narrative synthesis only.
+  "The impact of pacing on attention is discernible, particularly in bottom-up attention processes", and "the negative effect of fantasy on
+  inhibitory control". Its limits: only 7 studies had a pre-test, 8 controlled media exposure, and 4 considered SES. A New Zealand thesis
+  with two meta-analyses reports weak, non-significant links for both [abstract; unconfirmed].
 
 **What replicated, and what did not:**
 - **Replicated:** a short-lived drop in some EF tasks after brief fantastical viewing, found by several labs across ages 1.5 to 6.
@@ -160,31 +136,19 @@ Every search used generic words only.
 
 ## Sources
 
-- Lillard, A. S., & Peterson, J. (2011). The immediate impact of different types of television on young children's executive function.
-  *Pediatrics*, 128(4), 644–649. doi:10.1542/peds.2010-1919. PDF:
+- Lillard & Peterson (2011), *Pediatrics* 128(4):644–649, doi:10.1542/peds.2010-1919;
   https://uva.theopenscholar.com/files/early-development-lab/files/the_immediate_impact_8.pdf (read)
-- Lillard, A. S., Drell, M. B., Richey, E. M., Boguszewski, K., & Smith, E. D. (2015). Further examination of the immediate impact of
-  television on children's executive function. *Developmental Psychology*, 51(6), 792–805. doi:10.1037/a0039097 [abstract]
-- Kostyrka-Allchorne, K., Cooper, N. R., & Simpson, A. (2019). Disentangling the effects of video pace and story realism on children's
-  attention and response inhibition. *Cognitive Development* (volume not confirmed). Manuscript:
-  https://repository.essex.ac.uk/24124/3/P41%20uploaded%20version.pdf (read)
-- Essex, C., Bedford, R., Gliga, T., & Smith, T. J. (2025). Toddlers viewing fantastical cartoons. *Developmental Science*, 28, e70008.
-  doi:10.1111/desc.70008. https://ueaeprints.uea.ac.uk/98633/ (read)
-- Hinten, A. E., Scarf, D., & Imuta, K. (2025). Meta-analytic review of the short-term effects of media exposure on children's attention and
-  executive functions. *Developmental Science*. doi:10.1111/desc.70069 [abstract; press: psypost.org, 2025-12-02]. The 2026 Lillard
-  commentary (doi:10.1111/desc.70143) and the reply (doi:10.1111/desc.70177) were not read.
-- Namazi, S. A., & Sadeghi, S. (2024). The immediate impacts of TV programs on preschoolers' executive functions and attention: a systematic
-  review. *BMC Psychology*, 12, 226. doi:10.1186/s40359-024-01738-1. https://pmc.ncbi.nlm.nih.gov/articles/PMC11044375 (read partly)
-- Schunk, D. H., Hanson, A. R., & Cox, P. D. (1987). Peer-model attributes and children's achievement behaviors. *Journal of Educational
-  Psychology*, 79(1), 54–61 [abstract]
-- Schunk, D. H., & Hanson, A. R. (1985). Peer models: influence on children's self-efficacy and achievement. *Journal of Educational
-  Psychology*, 77(3) [unconfirmed]
-- Leonard, J. A., Lee, Y., & Schulz, L. E. (2017). Infants make more attempts to achieve a goal when they see adults persist. *Science*,
-  357, 1290–1294 [abstract]. https://news.mit.edu/2017/babies-try-harder-seeing-adults-0921
-- Leonard, J. A., Garcia, A., & Schulz, L. E. (2020). How adults' actions, outcomes, and testimony affect preschoolers' persistence. *Child
-  Development*, 91(4), 1254–1271. doi:10.1111/cdev.13305. https://dspace.mit.edu/handle/1721.1/123110 (read)
-- Sayfan, L., & Lagattuta, K. H. (2009). Scaring the monster away. *Child Development*, 80(6), 1756–1774. Via
+- Lillard, Drell, Richey, Boguszewski & Smith (2015), *Developmental Psychology* 51(6):792–805, doi:10.1037/a0039097 [abstract]
+- Kostyrka-Allchorne, Cooper & Simpson (2019), "Disentangling the effects of video pace and story realism…", *Cognitive Development*
+  (volume not confirmed); https://repository.essex.ac.uk/24124/3/P41%20uploaded%20version.pdf (read)
+- Essex, Bedford, Gliga & Smith (2025), *Developmental Science* 28:e70008, doi:10.1111/desc.70008; https://ueaeprints.uea.ac.uk/98633/ (read)
+- Hinten, Scarf & Imuta (2025), *Developmental Science*, doi:10.1111/desc.70069 [abstract; press psypost.org 2025-12-02]; the 2026 commentary
+  (doi:10.1111/desc.70143) and reply (doi:10.1111/desc.70177) were not read
+- Namazi & Sadeghi (2024), *BMC Psychology* 12:226, doi:10.1186/s40359-024-01738-1; https://pmc.ncbi.nlm.nih.gov/articles/PMC11044375 (partly)
+- Schunk, Hanson & Cox (1987), *Journal of Educational Psychology* 79(1):54–61 [abstract]; Schunk & Hanson (1985), same journal 77(3)
+  [unconfirmed]
+- Leonard, Lee & Schulz (2017), *Science* 357:1290–1294 [abstract]; https://news.mit.edu/2017/babies-try-harder-seeing-adults-0921
+- Leonard, Garcia & Schulz (2020), *Child Development* 91(4):1254–1271, doi:10.1111/cdev.13305; https://dspace.mit.edu/handle/1721.1/123110 (read)
+- Sayfan & Lagattuta (2009), *Child Development* 80(6):1756–1774, via
   https://www.bps.org.uk/research-digest/what-do-young-children-know-about-managing-fear (read)
-- Rasmussen, E. E., et al. (2016). Relation between active mediation, exposure to *Daniel Tiger's Neighborhood*, and US preschoolers' social
-  and emotional development. *Journal of Children and Media* [abstract: 127 children aged 2–6, 10 episodes over two weeks; gains with
-  active mediation]
+- Rasmussen et al. (2016), *Journal of Children and Media* [abstract: 127 children aged 2–6, 10 episodes in two weeks; gains with parent talk]
