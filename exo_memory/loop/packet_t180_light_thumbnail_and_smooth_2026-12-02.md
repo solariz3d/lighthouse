@@ -53,3 +53,13 @@ NEXT: chair dispatches Part 1 (one pane) and Part 2's CM reading (another pane) 
   is large so it does not alias). The car, trail and lit road ahead are drawn live on top at the widget's size, as now.
 - The builder's thumbnail is the same: render at the master size, downsample to the file's size with a box or Lanczos filter.
 - Check: the 420 × 440 widget made this way beside today's, at 1:1, pictures to the librarian before him.
+
+## Amended 10:07, his words: "it also needs to be aware of formatting for how the track sits once its drawn, coast is more long than it is wide, so it could glitch out when it comes to more compacted tracks say like miandros"
+Measured (map.ini): Coast 4,438 × 2,458 m (1.8 : 1, long); `Miandros` 560 × 575 m (about square, compact). The widget is 420 × 440, the CM
+thumbnail wider than tall. So the framing is part of the drawing:
+- Fit without stretching or cropping, same margin on every track. Choose the map's rotation (yaw) so its long axis lies along the frame's
+  long side when that fills the frame better; a tilted view counts its own projected shape.
+- Line width and glow scale with how much road is in how much space, not only with the frame size: a compact or tightly packed track
+  (Miandros) must not turn into a blob, and a sprawling one (Coast) must not go hairline. State the rule in the hand-back.
+- The check set is at least Coast (long), Miandros (compact), Elysium and Test 1 (tilted), one track taller than wide, at the master size
+  and at the widget and thumbnail sizes: pictures to the librarian.
