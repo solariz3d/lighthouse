@@ -70,3 +70,9 @@ TIER for the harness: check it — seen at once: yes (a run starts and logs, or 
 4. **What it must never do:** touch his saved settings beyond the run (restore everything), send keys or clicks to the screen, or push
    anything outside the room.
 The plan goes to the librarian (one look), then R4 builds it and runs the measurements as before. The car's AI script copy stays local.
+
+## Amended 14:0x, the product target (his words 14:01, verbatim in briefs/t180_export_ai_line.md)
+The plan ranks **(1) the general AI first:** on ANY track it finishes laps at a steady, decent pace, never stalls, and recovers when lost
+(R1: the car's AI has no stuck check, reset or recovery at all), with a skill dial the user turns (R2: a track script can set the stock AI's
+level, top speed and grip per car). Most users want background cars to overtake while they do stunts. **(2) The stretch: tuned to his
+pace**, measured against R3's laps. R4's harness measures both: completion rate and lap-time spread for (1), gap to his lap for (2).
