@@ -133,3 +133,4 @@ tentative yes. Both go forward on branches with pictures for his eye before anyt
 - 06:53 (L): "just try and make the same track or piece as the one i showed you, and then you can see for yourself what the generation system does"
 - 07:13 (L), on the l279-test build (1293bee) in the builder's preview: "it looks perfect in the previewer"
 - 07:23 (L), after driving the l279-test export in AC: "it worked just as good as the original apron, i saved a replay with the telemetry for you to see even". Files: Documents\Assetto Corsa\replay\AC_021226-072300_O_ohyeah2389_t180_mach6_t180b_apron_test_banking_test_.acreplay (490,602 B) and aim\telemetry_dump.act (365,888 B), both 07:23:00.
+- 07:24 (L): "there were multiple times i went over both sides precisely to test the wheel grab"
