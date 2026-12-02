@@ -225,3 +225,15 @@ Every reader is CLEAN: L274 (ruled 00:3x, C's six lines to apply), Q1 5a15701 (B
   - O rebases Q4 onto **b354083**, as "Ruled 02:1x" step 2 says;
   - C re-reads cc19720, the six-line diff only (C §2.1 and :687 applied as ruled 00:3x).
 - P squashes Q4 when O's proof is in and B's quote net on the merged tree is clean. Then the suite.
+
+## Ruled 02:3x, after O's Q4 rebase (`handback/p-l275-q4-comments-O_2026-12-02.md` "Q4 rebased for the landing", git-blob 3a5d4420)
+
+- **The rebase holds,** at c41ca0f on b354083:
+  - 8 conflicts resolved, 0 markers;
+  - strip proof 452 of 456, with the 4 outside being Q4b's by-design code lines, each differing on exactly its one line;
+  - B's grep on 667 files, 0 unparsed;
+  - B's quote nets give the same 25 and the same 40 as B's CLEAN read at Q4d, a set difference of 0.
+- **c41ca0f stays.** It takes a room reference ("the hand-back §7") out of a Q1 comment that P's grep passed. That is the
+  no-room-paths rule, comment-only and inside the proof.
+- **P squashes c41ca0f onto landing-0442 now** with a plain message, runs the added-lines grep on that squash, then the
+  whole suite once ("Ruled 02:1x" step 3).
