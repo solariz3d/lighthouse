@@ -60,3 +60,19 @@ apply" above in the same turn.
 Skipped, with the reason: Grok's reviewer vote (journal/2026-08-11.md:90-93, 45/45 confirmed over a set ~18% wrong). Only
 its stop-and-show-gaps half is taken, inside item 6. Also skipped: Codex's single host (both machines must be online) and
 Grok's loop re-sample (opaque).
+
+## Proposed from open-source orchestrators (his 01:42 ask; NOT yet approved by him)
+
+From `research/open_source_orchestrators_learn_2026-12-02.md` (12 projects read, each sorted as disposable or carried):
+- **Into the messaging switch (item 1 above):** treat ANY open dialog in a seat as not idle. OpenRig documents a sent message
+  becoming the answer to an open dialog. It is the open risk in the match file's Watch out 4, and it applies to today's
+  typed delivery too.
+- **File leases enforced at commit** (MCP Agent Mail): a pane reserves its packet's files; a pre-commit guard refuses
+  commits to another's; the lease expires if the pane dies. Row 5.1.
+- **Status computed when read, from stored facts; one failed probe is not death** (Agent Orchestrator). Rows 2.14, 7.6.
+- **The landing train bisects a red batch** (Gas Town's Refinery; the queue does not need disposable agents). Row 5.5.
+- **A heavy-run slot that must be renewed** (Agent Mail). First check whether heavy-run.js already recovers a dead holder.
+- **A wake cap per day for standing orders, and tiers for what reaches him** (Agent Deck). Rows 6.1, 2.6.
+- **Failures routed back to the owning seat** (Agent Orchestrator). Row 5.5.
+- **Carry a seat's conversation into a new worktree** (CCManager). Fits the native-worktree switch.
+- A second reader on a different model is still unbuilt, since OpenRig 10-30.
