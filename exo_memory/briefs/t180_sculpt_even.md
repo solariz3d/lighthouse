@@ -139,3 +139,5 @@ tentative yes. Both go forward on branches with pictures for his eye before anyt
 - 07:32 (L): "can you make like a little graphic, showing how the apron works and screenshots from the replay showing the wheels on the apron? Like an infographic for what the apron is for the track builder. will be like a lore building ad i will send into the community discord lmfao"
 
 - **07:38, his word, on the release:** "yes release it" (answering: the apron is ready by the drive's evidence; release, and whether it waits for the AI-line fix, are his).
+
+- 07:57 (L), on the infographic: "damnit i thought it would be real pics from the replay, damn i am dumb, but thx anyway, see u later". **My miss, not his:** his 07:32 ask said "screenshots from the replay", and my packet turned that into "drawn from replay data". For D: real in-game screenshots need AC's replay viewer open, so his hands or his OK to run AC. C §10 gives the frames to stop on (H3 13.80 s, L2 18.96 s).
