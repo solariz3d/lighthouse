@@ -1,0 +1,5 @@
+TALLY
+ 13 lap | all other files byte-equal; AI byte-equal
+ 17 test | same refusal
+ 31 lap | same refusal
+ 27 test | all other files byte-equal; AI differs: size/n, first moved # m, last moved # m

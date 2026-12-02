@@ -1,0 +1,8 @@
+ℹ tests 14 ℹ pass 9 ℹ fail 5  (base)
+ℹ tests 14 ℹ pass 14 ℹ fail 0  (br)
+✖ L283: an open line starts and ends on stations END_IN_M (1.5 m) into its road, and a closed line keeps its first station (0.7088ms)
+✖ L283: an open line's first point has road all round it (F7, a hill and a jump, test export): AC's look from it, which can point any way, finds road (398.6766ms)
+✖ L283: an open road too short to hold a line 1.5 m in from both ends is refused by name, TOO_SHORT (0.2484ms)
+✖ L283: both ends of an open line have road all round them (F5, a flat road banked 30°, test export) (142.5263ms)
+✖ a climb to 80° (no station near vertical) is not touched: every point stays on its own station (2.2345ms)
+✖ failing tests:

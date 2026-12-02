@@ -1,0 +1,88 @@
+F1 lap            all other files byte-equal; AI byte-equal
+F1 test           same refusal: TEST_CLOSED
+F2 lap        all other files byte-equal; AI byte-equal
+F2 test       same refusal: TEST_CLOSED
+F3 lap          same refusal: OPEN_LOOP
+F3 test         all other files byte-equal; AI differs: size 6556->6556, n 71->71, first moved 2.000 m, last moved 2.000 m
+F4 lap  same refusal: OPEN_LOOP
+F4 test all other files byte-equal; AI differs: size 4716->4716, n 51->51, first moved 2.000 m, last moved 2.000 m
+F5 lap                   same refusal: OPEN_LOOP
+F5 test                  all other files byte-equal; AI differs: size 3796->3796, n 41->41, first moved 2.000 m, last moved 2.000 m
+F6 lap                     same refusal: OPEN_LOOP
+F6 test                    all other files byte-equal; AI differs: size 6188->6188, n 67->67, first moved 2.000 m, last moved 0.000 m
+F7 lap                     same refusal: OPEN_LOOP
+F7 test                    all other files byte-equal; AI differs: size 5084->5084, n 55->55, first moved 2.000 m, last moved 0.000 m
+F8 lap                     same refusal: OPEN_LOOP
+F8 test                    all other files byte-equal; AI differs: size 4716->4716, n 51->51, first moved 2.000 m, last moved 2.000 m
+F9 lap                              same refusal: OPEN_LOOP
+F9 test                             same refusal: Error
+fx-pitching-loop lap                     all other files byte-equal; AI byte-equal
+fx-pitching-loop test                    same refusal: TEST_CLOSED
+extra-bank-short-2026-11-10.t180track lap            same refusal: OPEN_LOOP
+extra-bank-short-2026-11-10.t180track test           all other files byte-equal; AI differs: size 17320->17320, n 188->188, first moved 2.000 m, last moved 0.000 m
+extra-turn-short-2026-11-10.t180track lap            same refusal: OPEN_LOOP
+extra-turn-short-2026-11-10.t180track test           all other files byte-equal; AI differs: size 17320->17320, n 188->188, first moved 2.000 m, last moved 0.000 m
+level-end-2026-11-09.t180track lap                   same refusal: OPEN_LOOP
+level-end-2026-11-09.t180track test                  all other files byte-equal; AI differs: size 46116->46116, n 501->501, first moved 2.000 m, last moved 2.000 m
+light-hull-2026-11-02.t180track lap                  same refusal: OPEN_LOOP
+light-hull-2026-11-02.t180track test                 all other files byte-equal; AI differs: size 44828->44828, n 487->487, first moved 2.000 m, last moved 0.000 m
+stadium-100km.t180track lap                          all other files byte-equal; AI byte-equal
+stadium-100km.t180track test                         same refusal: TEST_CLOSED
+tube-cases-2026-11-02.t180track lap                  same refusal: OPEN_LOOP
+tube-cases-2026-11-02.t180track test                 all other files byte-equal; AI differs: size 31672->31672, n 344->344, first moved 2.000 m, last moved 0.000 m
+finish-banked-end-leaves-road.core2.json lap         same refusal: RED
+finish-banked-end-leaves-road.core2.json test        same refusal: TEST_CLOSED
+t01.t180track lap                                    same refusal: OPEN_LOOP
+t01.t180track test                                   all other files byte-equal; AI differs: size 301508->301508, n 3277->3277, first moved 2.000 m, last moved 0.000 m
+t02.t180track lap                                    all other files byte-equal; AI byte-equal
+t02.t180track test                                   same refusal: TEST_CLOSED
+t03.t180track lap                                    all other files byte-equal; AI byte-equal
+t03.t180track test                                   same refusal: TEST_CLOSED
+t04.t180track lap                                    all other files byte-equal; AI byte-equal
+t04.t180track test                                   same refusal: TEST_CLOSED
+t05.t180track lap                                    all other files byte-equal; AI byte-equal
+t05.t180track test                                   same refusal: TEST_CLOSED
+t06.t180track lap                                    same refusal: OPEN_LOOP
+t06.t180track test                                   all other files byte-equal; AI differs: size 92116->92116, n 1001->1001, first moved 2.000 m, last moved 2.000 m
+t07.t180track lap                                    same refusal: OPEN_LOOP
+t07.t180track test                                   all other files byte-equal; AI differs: size 221284->221284, n 2405->2405, first moved 2.000 m, last moved 0.000 m
+t08.t180track lap                                    same refusal: OPEN_LOOP
+t08.t180track test                                   all other files byte-equal; AI differs: size 35352->35352, n 384->384, first moved 2.000 m, last moved 0.000 m
+t09.t180track lap                                    same refusal: OPEN_LOOP
+t09.t180track test                                   all other files byte-equal; AI differs: size 92852->92852, n 1009->1009, first moved 2.000 m, last moved 0.000 m
+t10.t180track lap                                    all other files byte-equal; AI byte-equal
+t10.t180track test                                   same refusal: TEST_CLOSED
+t11.t180track lap                                    all other files byte-equal; AI byte-equal
+t11.t180track test                                   same refusal: TEST_CLOSED
+t12.t180track lap                                    same refusal: OPEN_LOOP
+t12.t180track test                                   all other files byte-equal; AI differs: size 92116->92116, n 1001->1001, first moved 2.000 m, last moved 2.000 m
+t13.t180track lap                                    same refusal: OPEN_LOOP
+t13.t180track test                                   all other files byte-equal; AI differs: size 234072->234072, n 2544->2544, first moved 2.000 m, last moved 0.000 m
+t14.t180track lap                                    same refusal: RED
+t14.t180track test                                   same refusal: TEST_CLOSED
+t15.t180track lap                                    all other files byte-equal; AI byte-equal
+t15.t180track test                                   same refusal: TEST_CLOSED
+t16.t180track lap                                    all other files byte-equal; AI byte-equal
+t16.t180track test                                   same refusal: TEST_CLOSED
+t17.t180track lap                                    all other files byte-equal; AI byte-equal
+t17.t180track test                                   same refusal: TEST_CLOSED
+t18.t180track lap                                    same refusal: OPEN_LOOP
+t18.t180track test                                   all other files byte-equal; AI differs: size 46116->46116, n 501->501, first moved 2.000 m, last moved 2.000 m
+t19.t180track lap                                    same refusal: OPEN_LOOP
+t19.t180track test                                   all other files byte-equal; AI differs: size 84388->84388, n 917->917, first moved 2.000 m, last moved 0.000 m
+t20.t180track lap                                    same refusal: OPEN_LOOP
+t20.t180track test                                   all other files byte-equal; AI differs: size 34892->34892, n 379->379, first moved 2.000 m, last moved 0.000 m
+t21.t180track lap                                    same refusal: OPEN_LOOP
+t21.t180track test                                   all other files byte-equal; AI differs: size 161024->161024, n 1750->1750, first moved 2.000 m, last moved 0.000 m
+t22.t180track lap                                    same refusal: OPEN_LOOP
+t22.t180track test                                   all other files byte-equal; AI differs: size 15388->15388, n 167->167, first moved 2.000 m, last moved 0.000 m
+t23.t180track lap                                    same refusal: OPEN_LOOP
+t23.t180track test                                   all other files byte-equal; AI differs: size 17320->17320, n 188->188, first moved 2.000 m, last moved 0.000 m
+t24.t180track lap                                    same refusal: OPEN_LOOP
+t24.t180track test                                   all other files byte-equal; AI differs: size 17320->17320, n 188->188, first moved 2.000 m, last moved 0.000 m
+t25.t180track lap                                    same refusal: OPEN_LOOP
+t25.t180track test                                   all other files byte-equal; AI differs: size 7752->7752, n 84->84, first moved 2.000 m, last moved 0.000 m
+t26.t180track lap                                    same refusal: OPEN_LOOP
+t26.t180track test                                   all other files byte-equal; AI differs: size 30752->30752, n 334->334, first moved 2.000 m, last moved 0.000 m
+t27.t180track lap                                    same refusal: PARSE
+t27.t180track test                                   same refusal: PARSE
