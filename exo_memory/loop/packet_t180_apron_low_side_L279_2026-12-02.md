@@ -138,3 +138,15 @@ Treating it as a limit was my error.
   least two other fixtures (B's banked fixture, and a left-hand banked turn), the preview's apron and the export's apron lie
   the same, mirrored on both sides.
 - No change to any saved track and no per-track setting. The rule is the generator's.
+
+## Ruled 06:5x: C's read is CLEAN (`handback/p-l279-control-C_2026-12-02.md`, "Read of A's build", git-blob 2c43d4a1; read)
+
+- C1 to C8 hold, from C's own stations and fixtures. Low side = high side's break within 0.01° (42.6599 / 42.6600 at s 1000).
+  The high side is 0.4.42's to 0.001. Mirrored 260/260. Unbanked and unset-slope exports byte-equal on 20/20. Preview =
+  plankAt within 0.0002°. 0 words of his.
+- C1(d) failed as C worded it; C names its own wording as the error (§5). Accepted.
+- **For his drive, named and not blocking:**
+  - from 60° to 90° of roll the low side hangs straight down, a 2 m vertical skirt, and the hull holds under it (0.375 m
+    clear);
+  - where the two rims differ, the break differs by that difference.
+- **Next: the test install** (`loop/packet_t180_apron_test_install_L279_2026-12-02.md`), B, now.
