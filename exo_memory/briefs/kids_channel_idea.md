@@ -32,3 +32,4 @@
 - 03:31 (L): "should it be Carrie the light?" [librarian's lean: keep "Carry". The spelling holds the double meaning. "Carrie" reads as a girl's name and drops the verb, and it brings in the Stephen King title. Unweighed beyond that.]
 - 03:32 (L): "Carry the Light" [the title as he settled it: no comma, title case; the flame is named Carry]
 - 03:32 (L): "what about carry the flame? better than generic \"light\"?" [librarian's lean: keep "Light". At 03:14 he said the character need not be a flame. Light also stands for knowledge, kindness and memory, which covers all three kinds of episode. And "carry the flame" literally tells small children to carry fire. Unweighed against sources.]
+- 03:33 (L): "okay you right" (the title stays Carry the Light)
