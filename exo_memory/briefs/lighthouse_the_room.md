@@ -586,3 +586,4 @@ carry it, so this brief does.
 - 2026-11-28 07:32 (L): "yes instal now, and make all relevant handoffs on the repos for desktop to see, leaving soon so good point to end trackbuilder work for the night"
 
 - 2026-11-29 01:14 (D): "do you think we can move all of that to the HDD and always store our work there instead of the c drive SSD? and future work too"; 01:15: "well i want all of our work to go on the Z drive". Plan: `loop/plan_work_to_z_drive_2026-11-29.md`.
+- 2026-12-02 00:12 (L), after the wake report and "Want me to install 0.4.41 here?": "yes install the new build for both consonance and track builder. WAIT on the four questions"

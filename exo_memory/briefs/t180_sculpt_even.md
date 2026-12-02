@@ -116,3 +116,4 @@ tentative yes. Both go forward on branches with pictures for his eye before anyt
 
 - Asked: keep the slope grab (on a bank the grabbed point leaves the cursor by 1.5 to 2 m; a tube no longer rolls when its wall is pulled sideways)?
 - His words: "2. yes?" Read as keep, tentatively. It stays in the build; if his hands say otherwise later, it is one line in `zonegrab.js` `follow`.
+- 2026-12-02 00:12 (L): "yes install the new build for both consonance and track builder. WAIT on the four questions"
