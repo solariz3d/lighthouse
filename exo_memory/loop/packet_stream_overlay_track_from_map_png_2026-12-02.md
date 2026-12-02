@@ -40,3 +40,6 @@ NEXT: chair dispatches one pane when this ring lands; the pane rings the librari
 - Python's own library only, as built: a small kn5 reader for vertices and material names is enough. If a track's kn5 cannot be read,
   draw it flat and say so on the status page.
 - His driving can fill height too (the car's y on the stretches he drives), but only after the kn5 route is tried.
+- **His correction, 09:59:** "coast isnt FLAT, just relatively speaking to say elysium or test 1 it is". So the height layer must show a
+  modest track's own hills: brightness and thickness scale to THIS track's height range, not a fixed one set by the T-180 tracks. Whether
+  the tilted view is chosen stays the overlay's own rule (overlap), and the hand-back says which view Coast gets and why.
