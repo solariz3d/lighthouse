@@ -166,3 +166,12 @@ Ring the librarian at each stop and at the end. Nothing is pushed to builder `ma
     comment. Put it back on its own line, and show the test asserts it: one mutant of the label goes red.
 - **The rule for the rest of the landing:** P's merge greps the added lines of every merged branch for lap ids, room paths
   and quotes of him, before the suite. A hit is a stop.
+
+## Ruled 01:4x, after A's cap (`handback/p-l275-q1-apron-level-A_2026-12-02.md` §6, §7, git-blob 5f6db7a5; §7.2, §7.8 read)
+
+- **One cap per depth stands, as A built it.** The ruling's intent was "3° under where the hull breaks". A measured that the
+  break moves with the underside's depth, not with the bank. A single 24.75° cap would break Q1-2 (0° level) at the default
+  depth. The table steps down to the row at or under the depth, so a depth between rows takes the lower cap. 2,945
+  bank×depth×slope cases pass, and the checks go red with the cap removed.
+- **B's Q1 read waits for F1 and F2** ("Ruled 01:3x"), then reads Q1 on A's tip after them. B also checks the per-depth
+  message on a 30° bank at 1.5 m and 3 m.
