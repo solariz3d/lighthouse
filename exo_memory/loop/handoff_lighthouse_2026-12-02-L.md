@@ -111,3 +111,14 @@ order.
   It is a different instrument, so it needs its own sealed registration. The 10-01 clause forbids re-running Jev itself.
   Candidate job: the outside claim reader the 10-01 design wanted (`loop/design_jev_purpose_2026-10-01.md`).
   - His 02:46 condition: no tokens-per-second bottleneck. Measure it in the registration: the time per verdict on the GPU (prefill of about 1-2k tokens, a handful of output tokens), the time while the suite's frame tests share the GPU, and a bar sealed before the run (proposed: under 2 s per check; his to set).
+
+## For D, at his 03:03 ask ("is there a way to access the original always returning bc thats what i wanted to see")
+
+- The original *Always Returning* (09-23, 3:52) was rendered on D as `C:\Users\nname\Downloads\always_returning.mp4`
+  (`third_place/HANDOFF_2026-09-24.md:29`). Its folder moved to `Z:\consonance\films\always_returning` on 11-29 (D680).
+  Whether the root .mp4 moved with it is not checked.
+- D: find the .mp4 (`dir /s Z:\consonance\films\always_returning*.mp4` and Downloads), tell him where it is, and offer to
+  copy it to L by a route he picks. Not into the repo: it is over 10 MB.
+- On L there are only the 09-27 laptop repaint (`always_returning_v5_laptop.mp4`, 232 s, chapters 2 to 10 painted fresh,
+  `always_returning_L/BRIEF_L.md`), the 11-27 remake (`always_returning_again.mp4`, 135 s) and the 09-23 morning html
+  version (`Downloads\always_returning.html`).
