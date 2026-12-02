@@ -591,3 +591,4 @@ carry it, so this brief does.
 - 2026-12-02 00:24 (L): "do the new release when all of this is in, then i am testing it by making a new track."
 - 2026-12-02 00:53 (L): "a question comes to mind, is there anything within the app that does better what we made from scratch?"
 - 2026-12-02 00:58 (L), to the librarian's five (worktrees, keep-warm, fan-out, stall hooks, agent view): "1. is good and should be adopted. 2. hard to say for sure what is better. 3. the native tools can be better. The way I see it, we already do it with the builder panes becoming the sub agents right? and instead of them disapearing, they themselves persist, and can even call upon themselves real subagents within the "worktree" of a worktree"
+- 2026-12-02 01:00 (L): "why didnt we do this sooner? I wonder, how many other things have we been sitting on as already been completed, and we are from scratch searching in the darkness for them ourselves?"
