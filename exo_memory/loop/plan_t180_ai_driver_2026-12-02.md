@@ -61,3 +61,12 @@ lines for both would come from his laps or the road surfaces, local only). Commu
   AMENDED section). Every run since restores all files it changes.
 
 NEXT: chair dispatches P1 (a builder pane) and P2 (E, build only, no runs) now; each rings the librarian when built; P3 follows P1.
+
+## Read 15:5x: P1 (A, `handback/p-d691-p1-A_2026-12-02.md`, git-blob 01efd3d7; builder `d691-speed-profile-a` 5d10860, pushed)
+- Built: `src/export/speedprofile.js`; every export adds `ai/t180_profile.csv` (per metre: position, target, floor, ceiling, air, holds) and
+  warns on stretches no speed holds. Byte-equal: 387 of 387 base files and all 40 AI lines unchanged; only the CSV is new.
+- **A's "this is wrong, in part":** no grip fits his laps on the CENTRELINE, because he drives 10.7 m (A) and 9.4 m (B) off it at the median,
+  up to 56 m, on banked, curved walls; read at his own place, 99 % of his rows fit at grip 2.196. So the profile is right for a car on the
+  centreline, which is exactly what the AI line is. **Ruled:** accept it for target (1), the general AI, at skill below 1. For target (2),
+  his pace, a later part **P1b** builds a racing line across the road's width (his offsets as the evidence) and reads the profile on it.
+- **Next: P3** (the local AI driver reading the CSV), built and checked without AC; its first runs wait for him, with the harness.
