@@ -30,3 +30,4 @@ NEXT: chair dispatches one pane when this ring lands; the pane rings the librari
 - **The gauge stays exactly as it is.** No change to the inputs widget.
 - The headless picture goes to the librarian beside a picture of the same widget on a track with a racing line, so the two can be
   compared by eye before he sees it.
+- The mock-up he means is the Design artifact "Stream Overlay Looks", https://claude.ai/artifact/C2Z8kCRjPq86M2idjdsL5n (the Light look on eight tracks). Read it (Artifact read) as the look to match.
