@@ -525,8 +525,14 @@ function openLaps(rows) {
  * "+N more open", and still named stale after a day. Only the choice of head moved.
  *
  * A LAP WITH NO FINITE `at` IS NEVER SKIPPED: its age cannot be told, and skipping it could hide a live lap.
+ *
+ * THE 24-HOUR FLOOR ("Ruled 05:2x"): a lap is skipped only when a later lap was filed after its last row AND that last row is
+ * more than STALE_MS old at `now`, the stale rule's own floor and its own comparison (strictly greater). Laps run in
+ * parallel: replayed over the real ledger, the rule without the floor passed over a LIVE lap 100 times (median 7 min, 88
+ * while the panes held it) and the pulse went quiet each time; with the floor it keeps 99 of them, and the abandoned lap it
+ * is for (L262, five days) is still skipped. The cost, stated: an abandoned lap can stay the head for up to a day.
  */
-function headLap(rows) {
+function headLap(rows, now = Date.now()) {
   const open = openLaps(rows);
   if (!open.length) return null;
   const last = new Map();
@@ -538,6 +544,7 @@ function headLap(rows) {
   return open.find((o) => {
     const t = last.get(o.lap);
     if (!Number.isFinite(t)) return true;
+    if (!(now - t > STALE_MS)) return true;   // the floor: a lap touched within a day is never skipped
     return !filings.some((f) => f.lap !== o.lap && f.at > t);
   }) || null;
 }
@@ -1286,8 +1293,8 @@ function owedVisit(opts = {}) {
   if (!ledger) return { state: 'unknown', why: 'cannot locate the ledger' };
   const led = readLedger(ledger);
   if (led.missing) return { state: 'unknown', why: 'no ledger at ' + ledger };
-  const head = headLap(led.rows);   // L277: never a lap another lap has been filed after
-  if (!head) return { state: 'n/a', why: openLaps(led.rows).length ? 'no live open lap: every open lap has a later lap filed after it' : 'no open lap' };
+  const head = headLap(led.rows, now);   // L277: never a lap another lap has been filed after (and over a day old)
+  if (!head) return { state: 'n/a', why: openLaps(led.rows).length ? 'no live open lap: every open lap has a later lap filed after its last row, which is over a day old' : 'no open lap' };
   if (head.holder !== 'panes') return { state: 'n/a', lap: head.lap, holder: head.holder, why: 'the panes are not the holder' };
   const store = path.dirname(ledger);
   const board = opts.board !== undefined ? opts.board : path.join(store, 'board.jsonl');
@@ -1338,7 +1345,7 @@ function line(opts = {}) {
   // The contract "prints nothing, exits 0" is about HAVING NOTHING TO SAY. Here there is something
   // to say, so silence now means the ledger is CLEAN rather than merely quiet \u2014 which is what a
   // reader has always been entitled to assume it meant.
-  let head = headLap(led.rows);   // L277: never a lap another lap has been filed after (`open` still counts them all)
+  let head = headLap(led.rows, now);   // L277: never a lap another lap has been filed after, over a day ago (`open` still counts them all)
   let headUnwitnessed = false;
   if (!head && cl.length && un.laps.length && un.laps[0].lap === cl[0].lap) {
     head = cl[0].newest;   // the newest lap IS the dead one \u2014 name it as the chain's position
