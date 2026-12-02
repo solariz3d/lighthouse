@@ -175,3 +175,9 @@ Ring the librarian at each stop and at the end. Nothing is pushed to builder `ma
   bank×depth×slope cases pass, and the checks go red with the cap removed.
 - **B's Q1 read waits for F1 and F2** ("Ruled 01:3x"), then reads Q1 on A's tip after them. B also checks the per-depth
   message on a 30° bank at 1.5 m and 3 m.
+
+## Ruled 01:4x, after O's Q4d (`handback/p-l275-q4-comments-O_2026-12-02.md` "Q4d", git-blob c7845ced)
+
+- **The six extra lines stay in.** They are the same kind as B's three (his quote with only the attribution removed), and
+  his 00:17 word covers them. B re-reads the one commit f5a97b0..86764f2, all nine lines, and checks O's commit-message
+  count against the diff (O flagged that it says "Seven").
