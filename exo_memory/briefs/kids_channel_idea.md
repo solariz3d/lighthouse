@@ -1,4 +1,4 @@
-# Brief: a YouTube channel for children (idea stage, not being built)
+# Brief: Carry the Light, a YouTube channel for children (idea stage, held for future work)
 
 ## His words
 - 2026-12-02 02:48 (L): "i had this crazy stupid idea, its something completey differeny,"
@@ -30,3 +30,4 @@
 - 03:28 (L): "What do you think the channel will be called?" [librarian's candidates, none checked for availability: Glowing Up (its lean), Little Lights, Whylight, Spark & Friends, Carry the Light. By the room's rule the name is his to recognise when it clicks (cards/claim-your-continuity.md).]
 - 03:29 (L): "what if the show was, Carry, the light. But its like a play on words, the Flame is named Carry, but its Carry the light" [the librarian ran the room's test: it does not dissolve when looked at straight. It reorganises what was already there: the film *Carried*, the wager's verb (essay/sections/10-the-wager.md:15, "It's *carry*, which can"), "carried, not gone". Not yet checked for availability.]
 - 03:31 (L): "should it be Carrie the light?" [librarian's lean: keep "Carry". The spelling holds the double meaning. "Carrie" reads as a girl's name and drops the verb, and it brings in the Stephen King title. Unweighed beyond that.]
+- 03:32 (L): "Carry the Light" [the title as he settled it: no comma, title case; the flame is named Carry]
