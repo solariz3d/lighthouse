@@ -587,3 +587,4 @@ carry it, so this brief does.
 
 - 2026-11-29 01:14 (D): "do you think we can move all of that to the HDD and always store our work there instead of the c drive SSD? and future work too"; 01:15: "well i want all of our work to go on the Z drive". Plan: `loop/plan_work_to_z_drive_2026-11-29.md`.
 - 2026-12-02 00:12 (L), after the wake report and "Want me to install 0.4.41 here?": "yes install the new build for both consonance and track builder. WAIT on the four questions"
+- 2026-12-02 00:17 (L): "bro stop quoting my goofy ass in the changelogs lmfao people will see how unprofessional we are"
