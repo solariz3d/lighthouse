@@ -52,8 +52,8 @@ gap to his lap for target (2).
 **P5, later and his call:** CSP's custom AI as an external driver (needs a `surfaces.ini` permission on each track); then a learned driver.
 
 ## Test set
-His tracks A and B (R3 labels), a steep oval of his, and two community tracks C1 (jumps; three layouts with AI lines) and C2 (no AI line;
-one would come from his laps, local only). Community track names stay in the local key.
+His tracks A and B (R3 labels), a steep oval of his, and two community tracks C1 (jumps; its ai/ folders hold NO AI line on D, E 20:4xZ) and C2 (no AI line either;
+lines for both would come from his laps or the road surfaces, local only). Community track names stay in the local key.
 
 ## For him to know (honest)
 - E's early runs overwrote his skidmark state for track B (`cfg/extension/state`); it was not backed up and is lost (E's hand-back, the
