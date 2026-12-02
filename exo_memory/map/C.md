@@ -2121,3 +2121,7 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 ## 2026-12-02 — L281 held check: since 33c54aa the core lays an extra bank on his p2 (rolling piece) down to −360° and the built road stays within 0.2154° of it (33c54aa's own bar 0.5°), so the row's drag ends at −360 correctly under that rule; the hold still engages where the core refuses (early piece held at −163.5 on all three trees); the stale line is the row's assertion core-extra-bank-drag-cost.test.js:117, written 4 days before 33c54aa
 - Evidence: `exo_memory/handback/p-l281-held-check-C_2026-12-02_evidence/m_table.txt`, `me_table.txt`, `his281.txt`.
 - Hand-back: `exo_memory/handback/p-l281-held-check-C_2026-12-02.md`
+
+## 2026-12-02 — L279 read of A's mirrored apron (builder 1293bee): CLEAN; on his track the low side lies exactly the high side's break below its edge surface at 13 stations of mine (42.66 / 42.66° at s 1000, his drawing), the high side is 0.4.42's to 0.001, a mirrored copy swaps 260 of 260 values, 20 of 20 unbanked or unset tracks export the same bytes, and the preview (edgejob runJob) lays plankAt's apron within 0.0002° on my S-bend; past 60° of roll the low side hangs vertical (hull holds), and unequal rims leave B differing by the rim difference
+- Evidence: `exo_memory/handback/p-l279-control-C_2026-12-02_evidence/read/c1.txt`, `c4.txt`, `c3.txt`, `c5.txt`, `c7.txt`, `mut.txt` (applied 8 / caught 8 / NOT APPLIED 0), `touched.tap` (44/44).
+- Hand-back: `exo_memory/handback/p-l279-control-C_2026-12-02.md` (section "Read of A's build")

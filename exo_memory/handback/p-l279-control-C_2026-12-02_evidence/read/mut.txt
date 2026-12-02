@@ -1,0 +1,10 @@
+{"label":"control (unmutated)","ms":48268,"res":{"export_apron_low_side.test.js":{"code":0,"fails":[]},"export_apron_level.test.js":{"code":0,"fails":[]},"export_apron.test.js":{"code":0,"fails":[]}}}
+{"label":"M1 the sign back (2406936's rule: its src exactly, the rest of the diff being comments)","ms":42797,"res":{"export_apron_low_side.test.js":{"code":1,"fails":[]},"export_apron_level.test.js":{"code":1,"fails":[]},"export_apron.test.js":{"code":1,"fails":[]}}}
+{"label":"M2 the roll halved on both sides","ms":44735,"res":{"export_apron_low_side.test.js":{"code":1,"fails":[]},"export_apron_level.test.js":{"code":1,"fails":[]},"export_apron.test.js":{"code":0,"fails":[]}}}
+{"label":"M3 the low side at the slope from X (no roll; the high side kept)","ms":43708,"res":{"export_apron_low_side.test.js":{"code":1,"fails":[]},"export_apron_level.test.js":{"code":1,"fails":[]},"export_apron.test.js":{"code":0,"fails":[]}}}
+{"label":"M4 the cap dropped","ms":44419,"res":{"export_apron_low_side.test.js":{"code":1,"fails":[]},"export_apron_level.test.js":{"code":1,"fails":[]},"export_apron.test.js":{"code":1,"fails":[]}}}
+{"label":"M5 the cap dropped on the low side only","ms":43513,"res":{"export_apron_low_side.test.js":{"code":1,"fails":[]},"export_apron_level.test.js":{"code":1,"fails":[]},"export_apron.test.js":{"code":1,"fails":[]}}}
+{"label":"M6 the low side twice the roll","ms":45010,"res":{"export_apron_low_side.test.js":{"code":1,"fails":[]},"export_apron_level.test.js":{"code":1,"fails":[]},"export_apron.test.js":{"code":0,"fails":[]}}}
+{"label":"M7 the low side 0.05° short of the mirror","ms":44115,"res":{"export_apron_low_side.test.js":{"code":1,"fails":[]},"export_apron_level.test.js":{"code":0,"fails":[]},"export_apron.test.js":{"code":0,"fails":[]}}}
+{"label":"M8 the guard reads the old low side (passclear slopeOf: the roll's sign kept)","ms":47589,"res":{"export_apron_low_side.test.js":{"code":0,"fails":[]},"export_apron_level.test.js":{"code":1,"fails":[]},"export_apron.test.js":{"code":0,"fails":[]}}}
+applied 8 / caught 8 / NOT APPLIED 0

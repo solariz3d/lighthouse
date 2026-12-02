@@ -1,0 +1,5 @@
+heavy-run status (C:\Consonance\data), read only:
+  DISK FLOOR: ok — C:\ 465.0 GB free; scratch root C:\Users\zackn\AppData\Local\Temp at least 2.7 GB (the walk was cut short)
+  EXCLUSIVE HOLD: none
+  slot 1: free
+  slot 2: free

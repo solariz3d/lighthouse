@@ -1,0 +1,17 @@
+{"track":1,"unparsed":"BAD_DOC"}
+{"track":2,"closed":false,"pieces":2,"L":10100,"bankedPieces":1,"apron":{"edgeApronSlopeDeg":0,"undersideDepthM":3},"pitLane":false}
+{"track":3,"closed":false,"pieces":3,"L":1660,"bankedPieces":2,"apron":{},"pitLane":false}
+{"track":4,"closed":true,"pieces":39,"L":13233,"bankedPieces":37,"apron":{"edgeApronM":2},"pitLane":true}
+{"track":5,"closed":false,"pieces":3,"L":750,"bankedPieces":2,"apron":{},"pitLane":false}
+{"track":6,"closed":false,"pieces":3,"L":900,"bankedPieces":2,"apron":{},"pitLane":false}
+{"track":7,"closed":false,"pieces":3,"L":650,"bankedPieces":2,"apron":{},"pitLane":false}
+{"track":8,"closed":false,"pieces":2,"L":2000,"bankedPieces":1,"apron":{},"pitLane":false}
+{"track":9,"closed":true,"pieces":13,"L":3793,"bankedPieces":8,"apron":{},"pitLane":false}
+{"track":10,"closed":false,"pieces":2,"L":2000,"bankedPieces":1,"apron":{},"pitLane":false}
+{"track":11,"closed":false,"pieces":2,"L":2000,"bankedPieces":1,"apron":{},"pitLane":false}
+{"track":12,"closed":false,"pieces":1,"L":1000,"bankedPieces":0,"apron":{},"pitLane":false}
+{"track":13,"closed":false,"pieces":2,"L":3500,"bankedPieces":1,"apron":{},"pitLane":false}
+{"track":14,"closed":false,"pieces":1,"L":1000,"bankedPieces":0,"apron":{},"pitLane":false}
+{"track":15,"closed":false,"pieces":1,"L":1000,"bankedPieces":0,"apron":{},"pitLane":false}
+{"track":16,"closed":false,"pieces":3,"L":2406,"bankedPieces":2,"apron":{},"pitLane":false}
+{"track":17,"unparsed":"BAD_DOC"}

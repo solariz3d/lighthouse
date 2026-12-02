@@ -1,0 +1,3 @@
+diff added lines: 127 lines; lap id 0; the word lap 0; his name 0; 5-word runs of his 0
+commit message: 29 lines; lap id 0; the word lap 0; his name 0; 5-word runs of his 0
+his quotes read: 11, 5-word runs: 205

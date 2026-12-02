@@ -1,0 +1,9 @@
+sbend (tip): preview against plankAt, worst |diff| 0.0002° over 8 stations x 2 sides
+sbend (tip): the two sides' fall from X, worst |right - left| 0.0002° (both turns, both signs of bank)
+sbend mirrored (tip): every value swaps sides, worst |diff| 0.0000
+sbend: the high side against 2406936 (fall from X and to level), worst |diff| 0.0000°; the low side to level, 2406936 -> tip: 180: -10 -> -17.6209; 230: -10 -> -31.4985; 300: -9.9999 -> -47.6831; 420: -10 -> -40.4598; 520: -10 -> -38.5877; 600: -13.0477 -> -72.7978; 700: -14.9999 -> -74.7502
+edgeuneq s 60: rho 0; high (right) rim 10 fall from X 0 B 10; low (left) rim 10 fall from X 0 B 10; B high - B low 0.0000
+edgeuneq s 200: rho 7.9359; high (left) rim 13.7583 fall from X 7.9359 B 21.6942; low (right) rim 10 fall from X 7.9359 B 17.9359; B high - B low 3.7583
+edgeuneq s 300: rho 23.5518; high (left) rim 21.1536 fall from X 23.5518 B 44.7055; low (right) rim 10 fall from X 23.5518 B 33.5518; B high - B low 11.1537
+edgeuneq s 350: rho 25; high (left) rim 21.8395 fall from X 25 B 46.8395; low (right) rim 10 fall from X 25.0001 B 35.0001; B high - B low 11.8394
+edgeuneq s 400: rho 25; high (left) rim 21.8394 fall from X 25 B 46.8394; low (right) rim 10 fall from X 24.9999 B 34.9999; B high - B low 11.8395

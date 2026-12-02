@@ -1,0 +1,274 @@
+TAP version 13
+# Subtest: row 1: on a flat open road each cell gets two aprons, their outer row widthM out and widthM·tan(25°) below the edge row (2.0 m: 0.93 m; 1.5 m: 0.70 m)
+ok 1 - row 1: on a flat open road each cell gets two aprons, their outer row widthM out and widthM·tan(25°) below the edge row (2.0 m: 0.93 m; 1.5 m: 0.70 m)
+  ---
+  duration_ms: 41.0749
+  type: 'test'
+  ...
+# Subtest: row 2: the wedge is closed: each plank's tip row is in its cell's skin, its run meeting the skin's own edge vertices; no face points into the hull; the top faces up, the run down
+ok 2 - row 2: the wedge is closed: each plank's tip row is in its cell's skin, its run meeting the skin's own edge vertices; no face points into the hull; the top faces up, the run down
+  ---
+  duration_ms: 10.311
+  type: 'test'
+  ...
+# Subtest: row 3: the road's own nodes are the same objects in the same places; a skin with an apron is that skin with its runs appended; the planks are appended, with one material added, and the skin's in the road's shade
+ok 3 - row 3: the road's own nodes are the same objects in the same places; a skin with an apron is that skin with its runs appended; the planks are appended, with one material added, and the skin's in the road's shade
+  ---
+  duration_ms: 7.2744
+  type: 'test'
+  ...
+# Subtest: row 4: a wall side (a cup at 90°) gets no plank, only its side face from the edge to the skin; a closed tube ring gets none, a seam row gets none
+ok 4 - row 4: a wall side (a cup at 90°) gets no plank, only its side face from the edge to the skin; a closed tube ring gets none, a seam row gets none
+  ---
+  duration_ms: 191.7804
+  type: 'test'
+  ...
+# Subtest: row 5: a side whose edge zone turns down (e < 0) is open, and its apron starts at the zone's outer row, the mesh's last column
+ok 5 - row 5: a side whose edge zone turns down (e < 0) is open, and its apron starts at the zone's outer row, the mesh's last column
+  ---
+  duration_ms: 86.9142
+  type: 'test'
+  ...
+# Subtest: row 6: width 0: no apron, and a side face from the edge row straight down to the skin's edge row
+ok 6 - row 6: width 0: no apron, and a side face from the edge row straight down to the skin's edge row
+  ---
+  duration_ms: 5.1184
+  type: 'test'
+  ...
+# Subtest: row 7: only the top is physics (<prefix>APRON_<cell>_L/R); the join and side face are APRONSIDE_ scenery; never "seam"; a darker material; bad options refused
+ok 7 - row 7: only the top is physics (<prefix>APRON_<cell>_L/R); the join and side face are APRONSIDE_ scenery; never "seam"; a darker material; bad options refused
+  ---
+  duration_ms: 11.8039
+  type: 'test'
+  ...
+# Subtest: row 8: the aprons of consecutive cells meet, across a piece join too: each cell's first outer row is the last cell's last, to a millimetre
+ok 8 - row 8: the aprons of consecutive cells meet, across a piece join too: each cell's first outer row is the last cell's last, to a millimetre
+  ---
+  duration_ms: 77.258
+  type: 'test'
+  ...
+# Subtest: row 9: the full export: the kn5 carries the aprons, the road meshes are the same at width 0 and 2, and the downforce-ray check finds no gap at the aprons
+ok 9 - row 9: the full export: the kn5 carries the aprons, the road meshes are the same at width 0 and 2, and the downforce-ray check finds no gap at the aprons
+  ---
+  duration_ms: 2738.2737
+  type: 'test'
+  ...
+# Subtest: row 10: the pit lane's side gets no apron over the lane's span; the other side, and the lane's side away from it, do
+ok 10 - row 10: the pit lane's side gets no apron over the lane's span; the other side, and the lane's side away from it, do
+  ---
+  duration_ms: 2486.2915
+  type: 'test'
+  ...
+# Subtest: row 11: a gripped piece's aprons are its own grip surface (1GRIP070_APRON_…), an ungripped piece's 1ROAD_APRON_
+ok 11 - row 11: a gripped piece's aprons are its own grip surface (1GRIP070_APRON_…), an ungripped piece's 1ROAD_APRON_
+  ---
+  duration_ms: 2071.3219
+  type: 'test'
+  ...
+# Subtest: row 12: the D563 wheel: 0.86 m out the physics apron is 0.40 m below the edge row, within 0.1 m of the 0.31 m the wheel was measured to fall
+ok 12 - row 12: the D563 wheel: 0.86 m out the physics apron is 0.40 m below the edge row, within 0.1 m of the 0.31 m the wheel was measured to fall
+  ---
+  duration_ms: 11.5605
+  type: 'test'
+  ...
+# Subtest: row 13: what is drawn is the physics: on a flat, a banked and a cupped edge every apron top is drawn as it is, its run under it in its drawn skin, and no other apron mesh is drawn (no lip)
+ok 13 - row 13: what is drawn is the physics: on a flat, a banked and a cupped edge every apron top is drawn as it is, its run under it in its drawn skin, and no other apron mesh is drawn (no lip)
+  ---
+  duration_ms: 32.5242
+  type: 'test'
+  ...
+# Subtest: row 14: the pit lane is one outline: a drawn physics apron runs from the main apron before the lane, round its ends and along its outer edge, back onto the main apron after it, with its join; the D563 wheel case holds on the lane's edge
+ok 14 - row 14: the pit lane is one outline: a drawn physics apron runs from the main apron before the lane, round its ends and along its outer edge, back onto the main apron after it, with its join; the D563 wheel case holds on the lane's edge
+  ---
+  duration_ms: 2527.4207
+  type: 'test'
+  ...
+# Subtest: row 15: the apron wears the road's own asphalt a little darker: t180b_apron is the road material's texture with its ambient, diffuse and specular at LIP_SHADE, on the tops and the joins
+ok 15 - row 15: the apron wears the road's own asphalt a little darker: t180b_apron is the road material's texture with its ambient, diffuse and specular at LIP_SHADE, on the tops and the joins
+  ---
+  duration_ms: 30.9218
+  type: 'test'
+  ...
+# Subtest: row 16: every apron top is exactly apronOf's, byte for byte, and the run under it, in its skin, is apronOf's run; all drawn (visible, renderable, casting shadows)
+ok 16 - row 16: every apron top is exactly apronOf's, byte for byte, and the run under it, in its skin, is apronOf's run; all drawn (visible, renderable, casting shadows)
+  ---
+  duration_ms: 33.8868
+  type: 'test'
+  ...
+# Subtest: row 17: the physics apron is byte for byte what the user drove (pinned at a93ae51), on a flat, a banked and a cupped edge
+ok 17 - row 17: the physics apron is byte for byte what the user drove (pinned at a93ae51), on a flat, a banked and a cupped edge
+  ---
+  duration_ms: 22.3014
+  type: 'test'
+  ...
+# Subtest: row 18: the pit IS the track: nothing clips, nothing overlaps in one plane, no sliver under 1 cm (all round the lane), and no open edge drawn round either end
+ok 18 - row 18: the pit IS the track: nothing clips, nothing overlaps in one plane, no sliver under 1 cm (all round the lane), and no open edge drawn round either end
+  ---
+  duration_ms: 2776.4606
+  type: 'test'
+  ...
+# Subtest: row 19: the lane's drawn edge carries one texture along it: no face triangle edge round the lane squeezes more than 1 texture repeat into a metre
+ok 19 - row 19: the lane's drawn edge carries one texture along it: no face triangle edge round the lane squeezes more than 1 texture repeat into a metre
+  ---
+  duration_ms: 2137.6935
+  type: 'test'
+  ...
+# Subtest: row 20: on a road cupped 15.5° with a pit lane (his case): no lip anywhere, and the outline's plank is drawn and has its join
+ok 20 - row 20: on a road cupped 15.5° with a pit lane (his case): no lip anywhere, and the outline's plank is drawn and has its join
+  ---
+  duration_ms: 2076.3646
+  type: 'test'
+  ...
+# Subtest: row 21: the lane surface wears the road texture at the road scale where it narrows too: on every lane triangle u changes 0.1 a metre, within 10%
+ok 21 - row 21: the lane surface wears the road texture at the road scale where it narrows too: on every lane triangle u changes 0.1 a metre, within 10%
+  ---
+  duration_ms: 2226.3842
+  type: 'test'
+  ...
+# Subtest: row 22: the lane's ends have no cap and no step: no plank triangle lies across the road there, the lane is at most 0.1 m wide where it leaves and rejoins, and a join triangle across the road faces out of the lane
+ok 22 - row 22: the lane's ends have no cap and no step: no plank triangle lies across the road there, the lane is at most 0.1 m wide where it leaves and rejoins, and a join triangle across the road faces out of the lane
+  ---
+  duration_ms: 2148.6227
+  type: 'test'
+  ...
+# Subtest: row 23: the road is a hull: on a flat road the skin is 1.5 m under it all across, and each run goes from the plank tip only down and in to the skin edge
+ok 23 - row 23: the road is a hull: on a flat road the skin is 1.5 m under it all across, and each run goes from the plank tip only down and in to the skin edge
+  ---
+  duration_ms: 8.1992
+  type: 'test'
+  ...
+# Subtest: row 24: the slab does not cut itself: on flat, banked, cupped and turned-down edges and the pit lap, no drawn triangle clips another, within one mesh or between meshes
+ok 24 - row 24: the slab does not cut itself: on flat, banked, cupped and turned-down edges and the pit lap, no drawn triangle clips another, within one mesh or between meshes
+  ---
+  duration_ms: 5585.2173
+  type: 'test'
+  ...
+# Subtest: row 25: the hull's bottom is one smooth curve tip to tip: on a banked and two cupped edges each run only flattens from the tip in and runs on into the skin with no corner, and the bottom keeps 0.15 m off the road
+ok 25 - row 25: the hull's bottom is one smooth curve tip to tip: on a banked and two cupped edges each run only flattens from the tip in and runs on into the skin with no corner, and the bottom keeps 0.15 m off the road
+  ---
+  duration_ms: 164.8219
+  type: 'test'
+  ...
+# Subtest: row 26: beside the pit lane the hull's bottom has no step: on a cupped road the skin under the lane's side of the road, 0.5 m in from its edge, changes depth by at most 0.03 m a metre over the 40 m before the leave and after the rejoin
+ok 26 - row 26: beside the pit lane the hull's bottom has no step: on a cupped road the skin under the lane's side of the road, 0.5 m in from its edge, changes depth by at most 0.03 m a metre over the 40 m before the leave and after the rejoin
+  ---
+  duration_ms: 2123.6629
+  type: 'test'
+  ...
+# Subtest: row 27: the planks meet across a piece joint where the road's column count goes from even to odd: each side's plank ends on the next piece's first row to a millimetre, its outer row and the run under it too
+ok 27 - row 27: the planks meet across a piece joint where the road's column count goes from even to odd: each side's plank ends on the next piece's first row to a millimetre, its outer row and the run under it too
+  ---
+  duration_ms: 1999.2698
+  type: 'test'
+  ...
+# Subtest: row 28: every plank hangs at the apron's own slope from the road's frame, on a cupped piece with an edge zone on one side as on a symmetric one: 25° below the lateral, in the cross-section
+ok 28 - row 28: every plank hangs at the apron's own slope from the road's frame, on a cupped piece with an edge zone on one side as on a symmetric one: 25° below the lateral, in the cross-section
+  ---
+  duration_ms: 5024.3767
+  type: 'test'
+  ...
+# Subtest: row 29: the run under every plank bends evenly into the skin: no more than 5° in any 0.3 m of it, and no more than 3° where it meets the skin's first span, on two cupped pieces with an edge zone on one side, a symmetric cup and a flat road
+ok 29 - row 29: the run under every plank bends evenly into the skin: no more than 5° in any 0.3 m of it, and no more than 3° where it meets the skin's first span, on two cupped pieces with an edge zone on one side, a symmetric cup and a flat road
+  ---
+  duration_ms: 902.4898
+  type: 'test'
+  ...
+# Subtest: row 30: the export's own composition at a set slope and depth: on a flat road the skin is that depth under the road, and every run bends into it within row 29's bar
+ok 30 - row 30: the export's own composition at a set slope and depth: on a flat road the skin is that depth under the road, and every run bends into it within row 29's bar
+  ---
+  duration_ms: 308.4153
+  type: 'test'
+  ...
+# Subtest: row 31: a flat apron and a deeper underside: at slopes 0, 10 and 20° over 2 and 3 m, on a flat road, a banked turn and a cup, the hull keeps rows 2, 23, 25 and 29
+ok 31 - row 31: a flat apron and a deeper underside: at slopes 0, 10 and 20° over 2 and 3 m, on a flat road, a banked turn and a cup, the hull keeps rows 2, 23, 25 and 29
+  ---
+  duration_ms: 486.0806
+  type: 'test'
+  ...
+# Subtest: row 32: a deeper plank keeps today's hull: on a flat road a 3 m apron at today's slope and depth, and a 2 m one at 30° over 1.2 m, run only down and in to a skin at the set depth
+ok 32 - row 32: a deeper plank keeps today's hull: on a flat road a 3 m apron at today's slope and depth, and a 2 m one at 30° over 1.2 m, run only down and in to a skin at the set depth
+  ---
+  duration_ms: 12.6972
+  type: 'test'
+  ...
+# Subtest: row 33: under a 2 or 3 m underside the hull's bottom on a 57° cup is still one curve: each run only flattens from the tip in, at 10, 20 and 30°
+ok 33 - row 33: under a 2 or 3 m underside the hull's bottom on a 57° cup is still one curve: each run only flattens from the tip in, at 10, 20 and 30°
+  ---
+  duration_ms: 57.2425
+  type: 'test'
+  ...
+# Subtest: row 1: with no roll the level plank is the road-relative one, to the byte (a flat road, a cup, a climbing turn); unset, a bank is laid road-relative
+ok 34 - row 1: with no roll the level plank is the road-relative one, to the byte (a flat road, a cup, a climbing turn); unset, a bank is laid road-relative
+  ---
+  duration_ms: 310.2262
+  type: 'test'
+  ...
+# Subtest: row 2: on a road banked 30° the plank at a set 0, 15 and 30° lies that far below level on the high side (held at the cap) and mirrored on the low, within 0.1°, on world axes
+ok 35 - row 2: on a road banked 30° the plank at a set 0, 15 and 30° lies that far below level on the high side (held at the cap) and mirrored on the low, within 0.1°, on world axes
+  ---
+  duration_ms: 17.5687
+  type: 'test'
+  ...
+# Subtest: row 4: Undo and Redo of a set slope on a banked track bring back its text and its edge bit for bit
+ok 36 - row 4: Undo and Redo of a set slope on a banked track bring back its text and its edge bit for bit
+  ---
+  duration_ms: 104.407
+  type: 'test'
+  ...
+# Subtest: row 6: on a closed lap that banks, at 0, 15 and 30° the final-scene check finds nothing the unset apron does not: no crack, no fold, no open edge of its own
+ok 37 - row 6: on a closed lap that banks, at 0, 15 and 30° the final-scene check finds nothing the unset apron does not: no crack, no fold, no open edge of its own
+  ---
+  duration_ms: 20544.9047
+  type: 'test'
+  ...
+# Subtest: row 7: where level means nothing the roll used fades: past 90° or with the section vertical none, between 60° and 90° part, never more than 30°
+ok 38 - row 7: where level means nothing the roll used fades: past 90° or with the section vertical none, between 60° and 90° part, never more than 30°
+  ---
+  duration_ms: 0.9717
+  type: 'test'
+  ...
+# Subtest: row 8: the pass-clearance rule reads the same plank: on the bank a set slope's apron points lie at the slope below level, and with none set, at the road's tilt
+ok 39 - row 8: the pass-clearance rule reads the same plank: on the bank a set slope's apron points lie at the slope below level, and with none set, at the road's tilt
+  ---
+  duration_ms: 5.1805
+  type: 'test'
+  ...
+# Subtest: row 9: the cap holds the hull: on banks of 10, 20, 30 and 55° over 1.2, 1.5 and 3 m, at 0, 15 and 30°, row 31's checks pass; the table rises with depth; row 31's red case holds, its plank at the cap, not 50° from the road
+ok 40 - row 9: the cap holds the hull: on banks of 10, 20, 30 and 55° over 1.2, 1.5 and 3 m, at 0, 15 and 30°, row 31's checks pass; the table rises with depth; row 31's red case holds, its plank at the cap, not 50° from the road
+  ---
+  duration_ms: 405.9307
+  type: 'test'
+  ...
+# Subtest: row 9: where the cap binds the page says so with the angle it laid, in Track ▸ Edge apron and on the status line; where it does not, nothing is said
+ok 41 - row 9: where the cap binds the page says so with the angle it laid, in Track ▸ Edge apron and on the status line; where it does not, nothing is said
+  ---
+  duration_ms: 29.842
+  type: 'test'
+  ...
+# Subtest: row 1: on a cupped bowl banking up to 30°, the low side falls as far from the road as the high side, and the high side lies at the slope below level
+ok 42 - row 1: on a cupped bowl banking up to 30°, the low side falls as far from the road as the high side, and the high side lies at the slope below level
+  ---
+  duration_ms: 408.7416
+  type: 'test'
+  ...
+# Subtest: row 2: on a turn banked 30°, either way, at 0, 15 and 30° over 1.5 m the high side lies at the slope below level (held at the cap) and the low side mirrors it
+ok 43 - row 2: on a turn banked 30°, either way, at 0, 15 and 30° over 1.5 m the high side lies at the slope below level (held at the cap) and the low side mirrors it
+  ---
+  duration_ms: 451.2039
+  type: 'test'
+  ...
+# Subtest: row 3: with no bank the plank from level is the road-relative plank to the byte (flat, cupped, a climbing turn), at 0, 15, 25 and 30°
+ok 44 - row 3: with no bank the plank from level is the road-relative plank to the byte (flat, cupped, a climbing turn), at 0, 15, 25 and 30°
+  ---
+  duration_ms: 156.8842
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 38713.6711
