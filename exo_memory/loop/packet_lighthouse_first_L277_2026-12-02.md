@@ -96,3 +96,5 @@ Read: A native (`handback/p-l277-native-A_2026-12-02.md`, git-blob c1205994); O 
 **L280 (next, after L277 lands):** port the floor rule into `main.rs` `chain_state_from`, red first with a Rust test of B's
 shapes (F3, F3b, F4, L262). Build only in a worktree with its own target directory, never `C:\build\lighthouse-target`, and
 install nothing: the running Consonance is never rebuilt or relaunched without his word.
+
+**Lap ids corrected 06:2x (the ledger numbers them; the chair's note, read):** the app's floor copy in main.rs is **L282**, not L280. The cheaper rolling drag is **L280**, not L281. The held-check read is **L281**, not L282. The ledger (`lap.jsonl`, via lap-row.js) is the master; the numbers in this packet's collation above are the wrong ones, kept as trace.
