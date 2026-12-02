@@ -18,6 +18,7 @@ lap on any track at a steady, decent pace, never stays stuck, with a skill dial 
   cannot be driven, and the builder should say so (R7 §3, inferred from mechanics).
 - **Jumps:** the speed at the lip sets the landing; a window from the gap's geometry and the car's drag (R7, inferred; the harness
   measures it).
+- **The stock AI never left neutral** in the run he watched (S1c): throttle near full, gear N for all 2,518 replay frames, so it crawled on the jets alone (E, `p-d690-r4-E_2026-12-02.md` ADDED 20:5xZ). Why it never shifted is not read yet (the car's gearbox setup in data.acd, or AC's AI shifter); P3's driver must own the gear as well as the pedals.
 - **The yardstick exists:** his 53 clean laps on 16 tracks; per-metre profiles of 144.828 s (track A) and 85.494 s (track B) (R3, O).
 - **A learned driver: later.** Assetto Corsa Gym is days per track and 2D; Trackmania's learners need a fast simulator (R5, P; R7).
 - **The AI-line crash** is most likely CSP's `SAFE_NORMALS_RAYCASTING` (on on D, default off): the L handoff carries the check (R2 §1.5).
