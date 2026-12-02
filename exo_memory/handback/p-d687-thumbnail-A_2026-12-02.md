@@ -125,3 +125,15 @@ neither: it is his call.
 - The track name in P's comment (§1), caught by reading the file before the commit, not by a scan (the keyscan does not carry it).
 
 Scripts (scratch, `$SO` = this seat's scratchpad): `$SO/d687_lappin.js`, `$SO/d687_touched.tap`, `C:/consonance-scratch/a-d687/{dbg.js,pic.js,sheet.js}`.
+
+## 8. Correction (17:00Z): P's final module is the one on the branch
+
+§1 and §6 said P's later lightmap.js (multi-line layout, framing) was still owed. That is wrong. The chair's ring of 16:34:57Z
+(delivered 16:59Z) names P's final module, `exo_memory/handback/p-d687-light-smooth-P_2026-12-02_evidence/module/lightmap.js`, and it
+is byte-identical to the file I took:
+
+    checked: cmp <P's evidence module> C:/consonance-scratch/p-d687/lightmap.js → identical; both 444 lines, sha256 ff6344099bb638789a12…
+    checked: diff (CR stripped) <P's evidence module> src/export/lightmap.js on b8bf5a2 → line 90 only (the track name in the comment, §1)
+
+So the branch carries P's final module, with multi-line layout, framing and paintCar, already. Nothing is owed from P, and the
+branch does not change.
