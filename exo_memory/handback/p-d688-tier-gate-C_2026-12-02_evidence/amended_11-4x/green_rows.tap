@@ -1,0 +1,48 @@
+✔ a packet without a TIER line is refused, and the reason gives the line it needs (1.429ms)
+✔ a TIER line in the wrong form is refused, quoting the line (0.3003ms)
+✔ a TIER line far below the top does not count as near the top (0.1191ms)
+✔ a just-do-it packet with a check set is refused, with the line that tripped it (2.9188ms)
+✔ a just-do-it packet is refused for each heavy check: a picture round, mutants, a full suite, a wait on a review (1.3395ms)
+✔ a just-do-it packet that says it carries no check set, or quotes his words about suites, is allowed (0.4547ms)
+✔ the landing's own suite is not this lap's check: "the whole suite once at the landing" is allowed in just do it and check it (0.6083ms)
+✔ a clause wrapped across a line break is read whole: "the whole suite once at the / landing" is allowed (0.2124ms)
+✔ a check-it packet's rows taken from a reader's hand-back evidence do not count as test files it runs (0.2251ms)
+✔ a line that only starts with the word "tier" is not a TIER line (0.1306ms)
+✔ a prove-it packet with a harness, mutants and the full suite is allowed (0.142ms)
+✔ a check-it packet may name two touched test files, and is refused at three or with a harness (0.6985ms)
+✔ a mistake not seen at once, or not cheap to undo, makes it prove it: a lower tier with a "no" is refused (0.1658ms)
+✔ prove it by default is refused: seen at once and cheap to undo raises only after a miss, in an Amended section (0.105ms)
+✔ prove it with "yes; yes" is allowed when it names its prove-it category, and refused when the name is not one (ruled 11:0x) (0.8904ms)
+✔ an Amended section that says what went wrong may raise the tier, and its heavier checks are allowed (0.421ms)
+✔ an Amended raise that does not say what went wrong is refused (0.0771ms)
+✔ an Amended cut-down to just do it is checked as just do it: a check set left in the body is refused (0.1364ms)
+✔ an Amended section may not lower the tier while it says a mistake is not seen at once (0.062ms)
+✔ a cut-down to just do it that strikes its old heavy steps through is allowed (0.5615ms)
+✔ a packet dated before the gate is not held to it (0.1039ms)
+✔ the room's own D688 packet passes its gate (0.363ms)
+✔ under-tiering is refused: a just-do-it or check-it packet whose named files or subject touch a prove-it area, with the area named (1.0534ms)
+✔ a prove-it area only cited, or named as not touched, is not under-tiering: a path:line citation, a BASE line, a "do not touch" (0.4873ms)
+✔ the Amended override allows under-tiering only for the area it names, and only with both reasons (1.0471ms)
+✔ a release packet without its review of the just-do-it and check-it diffs is refused; naming it is allowed (COMMITTEE.md:103) (0.1504ms)
+✔ the room's D689 packet passes its gate (0.289ms)
+✔ the hook denies a Write of a packet without TIER, and allows one with it (98.496ms)
+✔ the hook leaves every other file alone (87.2327ms)
+✔ the hook judges an Edit by the file it would leave: removing the TIER line is refused (98.0534ms)
+✔ the hook fails open: an unreadable payload, an Edit of a missing file, an Edit whose old text is not there (182.7726ms)
+✔ the hook denies a git commit that carries a packet without TIER, and allows other commits (1021.081ms)
+✔ the hook does not judge a packet named on a commit that leaves it unchanged (354.5582ms)
+✔ a just-do-it lap is timed from his own words to the hand-back ring that names it (0.8935ms)
+✔ with his turn not on the board, his words are timed by the HH:MM the dispatch quotes; a relay of the quote is not his turn (0.3219ms)
+✔ a lap whose packet says just do it counts; a lap that is neither said nor packeted just do it does not (2.9401ms)
+✔ a lap cut down to just do it counts from its first just-do-it dispatch, once, and rows before --since are not read (0.2117ms)
+✔ an empty board has no laps, and says so (0.1699ms)
+✔ HH:MM is taken on the dispatch's local day, or the day before when it is later than the dispatch (0.0672ms)
+✔ a landed lap named by a later fix lap came back wrong, counted per tier; more than 1 in 5 just-do-it laps wrong moves the line (0.715ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1930.9913

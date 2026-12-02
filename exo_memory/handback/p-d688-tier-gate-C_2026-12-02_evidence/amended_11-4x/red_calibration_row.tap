@@ -1,0 +1,65 @@
+✔ a packet without a TIER line is refused, and the reason gives the line it needs (0.9841ms)
+✔ a TIER line in the wrong form is refused, quoting the line (0.2739ms)
+✔ a TIER line far below the top does not count as near the top (0.1075ms)
+✔ a just-do-it packet with a check set is refused, with the line that tripped it (2.6395ms)
+✔ a just-do-it packet is refused for each heavy check: a picture round, mutants, a full suite, a wait on a review (1.4252ms)
+✔ a just-do-it packet that says it carries no check set, or quotes his words about suites, is allowed (0.4034ms)
+✔ the landing's own suite is not this lap's check: "the whole suite once at the landing" is allowed in just do it and check it (0.5901ms)
+✔ a clause wrapped across a line break is read whole: "the whole suite once at the / landing" is allowed (0.2355ms)
+✔ a check-it packet's rows taken from a reader's hand-back evidence do not count as test files it runs (0.2414ms)
+✔ a line that only starts with the word "tier" is not a TIER line (0.1707ms)
+✔ a prove-it packet with a harness, mutants and the full suite is allowed (0.093ms)
+✔ a check-it packet may name two touched test files, and is refused at three or with a harness (0.4237ms)
+✔ a mistake not seen at once, or not cheap to undo, makes it prove it: a lower tier with a "no" is refused (0.152ms)
+✔ prove it by default is refused: seen at once and cheap to undo raises only after a miss, in an Amended section (0.1241ms)
+✔ prove it with "yes; yes" is allowed when it names its prove-it category, and refused when the name is not one (ruled 11:0x) (0.8911ms)
+✔ an Amended section that says what went wrong may raise the tier, and its heavier checks are allowed (0.2762ms)
+✔ an Amended raise that does not say what went wrong is refused (0.0562ms)
+✔ an Amended cut-down to just do it is checked as just do it: a check set left in the body is refused (0.1048ms)
+✔ an Amended section may not lower the tier while it says a mistake is not seen at once (0.0445ms)
+✔ a cut-down to just do it that strikes its old heavy steps through is allowed (0.1754ms)
+✔ a packet dated before the gate is not held to it (0.0276ms)
+✔ the room's own D688 packet passes its gate (0.2351ms)
+✔ under-tiering is refused: a just-do-it or check-it packet whose named files or subject touch a prove-it area, with the area named (0.4827ms)
+✔ a prove-it area only cited, or named as not touched, is not under-tiering: a path:line citation, a BASE line, a "do not touch" (0.3409ms)
+✖ this is wrong, found by calibration: a title that only dates the work by an install, and a saved track used as an input, are not under-tiering (0.5819ms)
+✔ the Amended override allows under-tiering only for the area it names, and only with both reasons (0.6231ms)
+✔ a release packet without its review of the just-do-it and check-it diffs is refused; naming it is allowed (COMMITTEE.md:103) (0.1275ms)
+✔ the room's D689 packet passes its gate (0.2291ms)
+✔ the hook denies a Write of a packet without TIER, and allows one with it (96.8001ms)
+✔ the hook leaves every other file alone (85.2069ms)
+✔ the hook judges an Edit by the file it would leave: removing the TIER line is refused (94.9119ms)
+✔ the hook fails open: an unreadable payload, an Edit of a missing file, an Edit whose old text is not there (177.2868ms)
+✔ the hook denies a git commit that carries a packet without TIER, and allows other commits (942.6909ms)
+✔ the hook does not judge a packet named on a commit that leaves it unchanged (329.0349ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 33
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1805.2492
+
+✖ failing tests:
+
+test at consonance\hooks\tier-gate.test.js:219:1
+✖ this is wrong, found by calibration: a title that only dates the work by an install, and a saved track used as an input, are not under-tiering (0.5819ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'deny' !== 'allow'
+  
+      at TestContext.<anonymous> (C:\consonance-scratch\c-d688b\wt\consonance\hooks\tier-gate.test.js:222:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'deny',
+    expected: 'allow',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

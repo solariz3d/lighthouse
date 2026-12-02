@@ -1,0 +1,68 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+control (unmutated copy) tier-gate.test.js                       pass 34 fail 0
+control (unmutated copy) tier-time.test.js                       pass 9 fail 0
+ 1 every packet is dated before the gate                                         pass 11 fail 23  CAUGHT
+ 2 a TIER line anywhere counts as near the top                                   pass 33 fail 1  CAUGHT
+ 3 no TIER line is allowed                                                       pass 28 fail 6  CAUGHT
+ 4 a TIER line in the wrong form is allowed                                      pass 33 fail 1  CAUGHT
+ 5 any line starting "tier" is a TIER line                                       pass 33 fail 1  CAUGHT
+ 6 "seen at once" is not read                                                    pass 25 fail 9  CAUGHT
+ 7 prove it by category: any named category passes                               pass 33 fail 1  CAUGHT
+ 8 prove it by category: the category is not read                                pass 32 fail 2  CAUGHT
+ 9 a lower tier with a "no" is allowed                                           pass 33 fail 1  CAUGHT
+10 prove it by default is allowed                                                pass 33 fail 1  CAUGHT
+11 an Amended TIER line is ignored                                               pass 31 fail 3  CAUGHT
+12 a raise that does not say what went wrong is allowed                          pass 33 fail 1  CAUGHT
+13 an Amended lowering with a "no" is allowed                                    pass 33 fail 1  CAUGHT
+14 just do it: a check set is allowed                                            pass 31 fail 3  CAUGHT
+15 just do it: a picture round is allowed                                        pass 23 fail 11  CAUGHT
+16 just do it: mutants are allowed                                               pass 33 fail 1  CAUGHT
+17 just do it: a full suite is allowed                                           pass 31 fail 3  CAUGHT
+18 just do it: a wait on a review is allowed                                     pass 23 fail 11  CAUGHT
+19 a negated check counts                                                        pass 33 fail 1  CAUGHT
+20 the landing's own suite counts as this lap's                                  pass 32 fail 2  CAUGHT
+21 quoted words count as steps                                                   pass 32 fail 2  CAUGHT
+22 a struck step counts                                                          pass 33 fail 1  CAUGHT
+23 wrapped lines are read one by one                                             pass 33 fail 1  CAUGHT
+24 check it: a harness is allowed                                                pass 33 fail 1  CAUGHT
+25 check it: three test files are allowed                                        pass 33 fail 1  CAUGHT
+26 check it: a hand-back's evidence test file counts                             pass 33 fail 1  CAUGHT
+27 no file is a packet                                                           pass 31 fail 3  CAUGHT
+28 every file is a packet                                                        pass 32 fail 2  CAUGHT
+29 an Edit is judged by the file before it                                       pass 33 fail 1  CAUGHT
+30 an Edit of a file it cannot read fails closed                                 pass 33 fail 1  CAUGHT
+31 an Edit whose old text is missing fails closed                                pass 33 fail 1  CAUGHT
+32 an unreadable payload fails closed                                            pass 33 fail 1  CAUGHT
+33 a deny is not written                                                         pass 31 fail 3  CAUGHT
+34 the ledger is not written                                                     pass 33 fail 1  CAUGHT
+35 a staged packet is not read                                                   pass 33 fail 1  CAUGHT
+36 a packet named on the command line is not read                                pass 33 fail 1  CAUGHT
+37 git -C is not followed                                                        pass 33 fail 1  CAUGHT
+38 a named path unchanged from HEAD is read too                                  pass 33 fail 1  CAUGHT
+39 under-tiering is not checked                                                  pass 31 fail 3  CAUGHT
+40 src/export/ in a path is not an area                                          pass 32 fail 2  CAUGHT
+41 a hook file is not an area                                                    pass 33 fail 1  CAUGHT
+42 a saved-track format phrase is not an area                                    pass 33 fail 1  CAUGHT
+43 .env is not an area                                                           pass 33 fail 1  CAUGHT
+44 install in the subject is not an area                                         pass 32 fail 2  CAUGHT
+45 the subject is not read                                                       pass 32 fail 2  CAUGHT
+46 a subject that only dates the work counts                                     pass 33 fail 1  CAUGHT
+47 a path cited at a line counts as touched                                      pass 33 fail 1  CAUGHT
+48 a test file counts as touched                                                 pass 33 fail 1  CAUGHT
+49 a BASE line counts as touched                                                 pass 33 fail 1  CAUGHT
+50 a negated area counts as touched                                              pass 33 fail 1  CAUGHT
+51 any override covers every area                                                pass 33 fail 1  CAUGHT
+52 an override with "no" for a reason counts                                     pass 33 fail 1  CAUGHT
+53 a release packet needs no review                                              pass 33 fail 1  CAUGHT
+54 a review need not say what it covered                                         pass 33 fail 1  CAUGHT
+55 the release category does not make a release packet                           pass 33 fail 1  CAUGHT
+56 any title mentioning a release is a release packet                            pass 33 fail 1  CAUGHT
+57 a fix sentence is not needed                                                  pass 7 fail 2  CAUGHT
+58 a lap that never landed counts as wrong                                       pass 8 fail 1  CAUGHT
+59 the line moves at 1 in 5 exactly                                              pass 8 fail 1  CAUGHT
+60 the line moves only past 1 in 2                                               pass 8 fail 1  CAUGHT
+61 the tier is the first dispatch, not the one that landed                       pass 8 fail 1  CAUGHT
+62 the tier is set at the first landing only (D686 hides as unknown)             pass 8 fail 1  CAUGHT
+63 a wrong lap counts at the tier it has at the end, not when the fix came       pass 8 fail 1  CAUGHT
+
+applied 63 / caught 63 / NOT APPLIED 0   (0 survived)

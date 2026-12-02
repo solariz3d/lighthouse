@@ -1,0 +1,158 @@
+packet_watcher_liveness_2026-09-02.md
+  own: no TIER -> allow
+  as just do it: REFUSED, areas a hook or gate.
+    a hook or gate: **A is in `consonance/tools/commit-gate.js` and the hooks. C is in `lap-row.js`. E is in `consonance/ui/*`.** None is yours.
+    TOUCHES: a hook or gate — seen at once: <why it is visible>; cheap to undo: <why it is cheap to undo>
+packet_window_inert_2026-09-02.md
+  own: no TIER -> allow
+  as just do it: allowed
+packet_wake_C_E_2026-11-25.md
+  own: no TIER -> allow
+  as just do it: refused for another reason: It is just do it, and carries mutants:
+packet_third_run_reg_2026-09-08.md
+  own: no TIER -> allow
+  as just do it: allowed
+packet_turbo_preset_A_2026-11-26.md
+  own: no TIER -> allow
+  as just do it: allowed
+packet_two_doors_build_2026-09-02.md
+  own: no TIER -> allow
+  as just do it: refused for another reason: It is just do it, and carries mutants:
+packet_two_map_2026-09-08.md
+  own: no TIER -> allow
+  as just do it: allowed
+packet_vantage_two_regs_2026-09-08.md
+  own: no TIER -> allow
+  as just do it: refused for another reason: It is just do it, and carries mutants:
+packet_t180_width_hold_ripple_2026-11-27.md
+  own: no TIER -> allow
+  as just do it: refused for another reason: It is just do it, and carries mutants:
+packet_t180_themed_marks_A_2026-11-26.md
+  own: no TIER -> allow
+  as just do it: allowed
+packet_t180_undo_ghost_A_2026-11-25.md
+  own: no TIER -> allow
+  as just do it: allowed
+packet_t180_unmakeable_shapes_2026-11-26.md
+  own: no TIER -> allow
+  as just do it: refused for another reason: It is just do it, and carries mutants:
+packet_t180_width_hold_path_2026-11-27.md
+  own: no TIER -> allow
+  as just do it: refused for another reason: It is just do it, and carries mutants:
+packet_t180_sculpt_even_build_on_D_2026-11-27.md
+  own: no TIER -> allow
+  as just do it: REFUSED, areas src/core/.
+    src/core/: - **Call 10, the centre.** The level moves the centre within the road's own plane, and that plane is the road AS BUILT: the bank plan's rol
+    TOUCHES: src/core/ — seen at once: <why it is visible>; cheap to undo: <why it is cheap to undo>
+packet_t180_shadow_tracks_BO_2026-11-26.md
+  own: no TIER -> allow
+  as just do it: allowed
+packet_t180_test_install_2_on_L_2026-11-27.md
+  own: no TIER -> allow
+  as just do it: REFUSED, areas install.
+    install: # Packet (on L; the landing role of the first test install): a second test build on L, with the three fixes the reads found
+    TOUCHES: install — seen at once: <why it is visible>; cheap to undo: <why it is cheap to undo>
+packet_t180_test_install_on_L_2026-11-27.md
+  own: no TIER -> allow
+  as just do it: REFUSED, areas install.
+    install: # Packet (on L; a landing role, the chair picks the pane): one test build of tonight's two branches, installed on L at his word
+    TOUCHES: install — seen at once: <why it is visible>; cheap to undo: <why it is cheap to undo>
+packet_t180_theme_colours_A_2026-11-26.md
+  own: no TIER -> allow
+  as just do it: allowed
+packet_t180_sculpt_even_banked_probe3_2026-11-27.md
+  own: no TIER -> allow
+  as just do it: allowed
+packet_t180_sculpt_even_build_2026-11-27.md
+  own: no TIER -> allow
+  as just do it: REFUSED, areas src/core/.
+    src/core/: - The core level and the control as the plan's sections 3, 4 and 6 and its build estimate say; the control is named Even (`src/core/level.j
+    TOUCHES: src/core/ — seen at once: <why it is visible>; cheap to undo: <why it is cheap to undo>
+packet_t180_resume_on_L_2026-11-27.md
+  own: no TIER -> allow
+  as just do it: refused for another reason: It is just do it, and carries mutants:
+packet_t180_row7_E_2026-11-26.md
+  own: no TIER -> allow
+  as just do it: allowed
+packet_t180_save_the_driven_s_A_2026-11-25.md
+  own: no TIER -> allow
+  as just do it: allowed
+packet_t180_save_the_s_A_2026-11-25.md
+  own: no TIER -> allow
+  as just do it: REFUSED, areas src/core/.
+    src/core/: - Saved pieces are a feature: `app/core/piecesui.js` (its header: "SAVE AS PIECE (a name, written to the app's pieces folder)"; the library
+    TOUCHES: src/core/ — seen at once: <why it is visible>; cheap to undo: <why it is cheap to undo>
+packet_t180_sculpt_even_2026-11-27.md
+  own: no TIER -> allow
+  as just do it: allowed
+packet_t180_sculpt_even_banked_probe2_2026-11-27.md
+  own: no TIER -> allow
+  as just do it: allowed
+packet_t180_release_0443_on_L_2026-12-02.md
+  own: no TIER -> deny (It has no TIER line in its first 15 lines. Add one near the top:)
+  as just do it: REFUSED, areas src/export/, install, release.
+    src/export/: - `C:\Consonance\t180-wt-l283`, branch `l283-ai-rays` at 1293bee, with an untracked `src/export/acrays.js`. A started it before the 07:34
+    install: - `gh release create` with the installer and the plain notes;
+    release: # Packet (on L; the landing role P, the reviewer B): release 0.4.43, the mirrored apron
+    TOUCHES: src/export/ — seen at once: <why it is visible>; cheap to undo: <why it is cheap to undo>
+packet_t180_release_0441_2026-12-01.md
+  own: no TIER -> allow
+  as just do it: REFUSED, areas install, release.
+    install: - Build the installer.
+    release: # Packet: release 0.4.41 from `landing-1201-apron-ranges` 0dfbee3 (D684)
+    TOUCHES: install — seen at once: <why it is visible>; cheap to undo: <why it is cheap to undo>
+packet_t180_release_0442_on_L_2026-12-02.md
+  own: no TIER -> deny (It has no TIER line in its first 15 lines. Add one near the top:)
+  as just do it: REFUSED, areas src/core/, install, release.
+    src/core/: - **`src/core/README.md:273` goes in, to O now,** on the same branch after d5fd06f. It is the same quote as `app/README.md:87-88`, a docs l
+    install: # Packet L275 (on L; three builds in parallel, then one landing): his three answers, the comment sweep, release 0.4.42, install on L
+    release: # Packet L275 (on L; three builds in parallel, then one landing): his three answers, the comment sweep, release 0.4.42, install on L
+    TOUCHES: src/core/ — seen at once: <why it is visible>; cheap to undo: <why it is cheap to undo>
+packet_t180_refactor_plan_C_2026-11-26.md
+  own: no TIER -> allow
+  as just do it: allowed
+packet_t180_reference_overlay_B_2026-11-26.md
+  own: no TIER -> allow
+  as just do it: REFUSED, areas src/export/.
+    src/export/: - **"The total shape"**: draw the AI line's ribbon first (step 1, cheap and sure). Then report whether the road mesh from the track's `.k
+    TOUCHES: src/export/ — seen at once: <why it is visible>; cheap to undo: <why it is cheap to undo>
+packet_t180_pickup_on_D_2026-11-27.md
+  own: no TIER -> allow
+  as just do it: allowed
+packet_t180_piece_ghost_A_2026-11-25.md
+  own: no TIER -> allow
+  as just do it: allowed
+packet_t180_night_on_D_2026-11-27.md
+  own: no TIER -> allow
+  as just do it: REFUSED, areas install.
+    install: Trial-merge on c522ea6: the width hold `l264-extend-holds-width-b` 15e7d62 and the Even tool's final tip. The touched tier and the harnesses 
+    TOUCHES: install — seen at once: <why it is visible>; cheap to undo: <why it is cheap to undo>
+packet_t180_overlay_and_sculpt_carry_2026-11-27.md
+  own: no TIER -> allow
+  as just do it: refused for another reason: It is just do it, and carries mutants:
+packet_t180_n4a_resume_on_L_2026-11-28.md
+  own: no TIER -> allow
+  as just do it: REFUSED, areas install.
+    install: 3. **Only when** both harness halves are green, the suite holds by section 2, and roles 2 and 3 have rung: build the exe and the installer, h
+    TOUCHES: install — seen at once: <why it is visible>; cheap to undo: <why it is cheap to undo>
+packet_t180_landing_B_2026-11-26.md
+  own: no TIER -> allow
+  as just do it: REFUSED, areas install.
+    install: - Build the installer from the merged tip (as L244a did: `handback/p-l244-theme-colours-A_2026-11-26.md` section 1; no build while his T-180 
+    TOUCHES: install — seen at once: <why it is visible>; cheap to undo: <why it is cheap to undo>
+packet_t180_left_column_A_2026-11-26.md
+  own: no TIER -> allow
+  as just do it: allowed
+packet_t180_light_thumbnail_and_smooth_2026-12-02.md
+  own: no TIER -> deny (It has no TIER line in its first 15 lines. Add one near the top:)
+  as just do it: REFUSED, areas src/export/.
+    src/export/: # Packet: smooth Light maps at any size, and every exported track gets a Light thumbnail (D, 2026-12-02 10:0x)
+    TOUCHES: src/export/ — seen at once: <why it is visible>; cheap to undo: <why it is cheap to undo>
+packet_t180_install_0441_on_L_2026-12-02.md
+  own: no TIER -> deny (It has no TIER line in its first 15 lines. Add one near the top:)
+  as just do it: REFUSED, areas install, release.
+    install: # Packet (on L; one landing role, P): install the released T-180 0.4.41 on the laptop
+    release: # Packet (on L; one landing role, P): install the released T-180 0.4.41 on the laptop
+    TOUCHES: install — seen at once: <why it is visible>; cheap to undo: <why it is cheap to undo>
+
+40 packets; as just do it, 15 refused for a prove-it area

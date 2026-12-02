@@ -1,0 +1,389 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+✔ row 1: one rule — the D273 block is the same text in all five hooks, and none still names C:\Consonance (9.2814ms)
+✔ row 2: a stranger with no ~/.consonance.json gets the folders under their own home, as the app's defaults (3.6616ms)
+✔ row 3: a config naming its folders gives them (BOM and padding as the app reads them); blank, non-string or not-JSON falls back to the default (20.4489ms)
+✔ row 4: the env overrides each hook had still win over the rule (12.9285ms)
+✔ row 5: a real hook in a stranger's home (sourced-stop, no override) writes its ledger under THAT home, never C:\Consonance (82.1293ms)
+    GATE MODE ARMS: flip via env
+    MUTATION (classifier): applied 4 / caught 4 / NOT APPLIED 0
+    MUTATION (contract): applied 7 / caught 7 / NOT APPLIED 0   (items 1, 2a, 2b, 3, 4, 5, 6)
+✔ SETUP — both gate-mode arms were constructed (a suite that cannot build its arms says so HERE, in red) (0.6141ms)
+✔ a dispatch citing a real commit routes an object (0.2049ms)
+✔ a dispatch citing a repo path routes an object (0.1125ms)
+✔ the path:line citation format counts (0.0649ms)
+✔ prose with no citation is caught, however long and however confident (0.0605ms)
+✔ a sha-shaped string that does not resolve is not a citation (0.0582ms)
+✔ a path-shaped string that does not exist is not a citation (0.1377ms)
+✔ the interrupt carve-out is explicit and lands in the text the receiver reads (0.0713ms)
+✔ empty and non-string text never throw (0.0627ms)
+✔ an uncited dispatch is QUESTIONED in both modes, and STOPPED only in ask (140.0474ms)
+✔ the question names the cost rather than reciting a rule — on the channel each mode emits (140.8587ms)
+✔ the librarian's verb is gated too, and the question addresses the right seat, in both modes (142.5968ms)
+✔ every other tool passes untouched — this gate has exactly two verbs (157.8194ms)
+✔ raise_pull is deliberately not a dispatch verb (0.1297ms)
+✔ malformed stdin fails OPEN — a gate that breaks a dispatch is worse than none (38.2597ms)
+✔ a payload with no tool_input fails OPEN in both modes (130.9367ms)
+✔ CONTRACT 1 — the question text is byte-identical across modes, and equals the one source (148.1902ms)
+✔ CONTRACT 2 — print: systemMessage present and permissionDecision ABSENT; ask: both present (132.4762ms)
+✔ CONTRACT 3 — the row's mode reports what was EMITTED, not what the constant says (215.2995ms)
+✔ CONTRACT 4 — the mode is read from ONE place, and both values are exercised (129.7193ms)
+✔ CONTRACT 5 — the report splits the cited-rate BY MODE and refuses a pooled figure (89.2842ms)
+✔ CONTRACT 6 — [interrupt] is exempt in BOTH modes, unchanged (85.6904ms)
+✔ findCitationDetail returns the token, and findCitation still returns only the kind (0.3601ms)
+✔ a gated dispatch records the target and the citation, and NEVER the token or the text (70.1313ms)
+✔ a test run is quarantined whole, and real rows around it are kept (0.4245ms)
+✔ the values alone are not enough — a quadruple spread over minutes is KEPT, and reported (0.1427ms)
+✔ a partial test run is left in place and reported as an orphan (0.0887ms)
+✔ a real uncited dispatch that happens to be 43 chars is NOT quarantined on its own (0.0458ms)
+✔ MUTATION — deleting the CONSONANCE_DATA line makes the ledger rows reappear (3983.9714ms)
+✔ MUTATION — every guard in the classifier is load-bearing (11.0599ms)
+✔ MUTATION — the six contract clauses are load-bearing (4264.7883ms)
+✔ RESTORED — the gate source is byte-identical to what was loaded; no mutant touched it (0.8447ms)
+  ok  D454: pythonExe() resolves as install.ps1 does: a python.exe on PATH outside \WindowsApps\ first, the Store stub never
+  ok  the manifest yields the hooks, and enough of them to be a real check
+  ok  a commented-out manifest line (a retired entry kept verbatim) is not a hook
+  ok  ready-stop.js: the guard is in the source
+  ok  ready-stop.js: the guard precedes the entry point
+  ok  ready-stop.js: speaks without the variable, silent with it
+  ok  ready-prompt.js: the guard is in the source
+  ok  ready-prompt.js: the guard precedes the entry point
+  ok  ready-prompt.js: speaks without the variable, silent with it
+  ok  session-start.js: the guard is in the source
+  ok  session-start.js: the guard precedes the entry point
+  ok  session-start.js: speaks without the variable, silent with it
+  ok  userprompt-submit.js: the guard is in the source
+  ok  userprompt-submit.js: the guard precedes the entry point
+  ok  userprompt-submit.js: speaks without the variable, silent with it
+  ok  stop.js: the guard is in the source
+  ok  stop.js: the guard precedes the entry point
+  ok  stop.js: speaks without the variable, silent with it
+  ok  session-end.js: the guard is in the source
+  ok  session-end.js: the guard precedes the entry point
+  ok  session-end.js: speaks without the variable, silent with it
+  ok  precompact.js: the guard is in the source
+  ok  precompact.js: the guard precedes the entry point
+  ok  precompact.js: speaks without the variable, silent with it
+  ok  l2-overseer.js: the guard is in the source
+  ok  l2-overseer.js: the guard precedes the entry point
+  ok  l2-overseer.js: speaks without the variable, silent with it
+  ok  l3-overseer.js: the guard is in the source
+  ok  l3-overseer.js: the guard precedes the entry point
+  ok  l3-overseer.js: speaks without the variable, silent with it
+  ok  sessionstart-ambient.js: the guard is in the source
+  ok  sessionstart-ambient.js: the guard precedes the entry point
+  ok  sessionstart-ambient.js: speaks without the variable, silent with it
+  ok  userprompt_pulse.py: the guard is in the source
+  ok  userprompt_pulse.py: the guard precedes the entry point
+  ok  userprompt_pulse.py: speaks without the variable, silent with it
+  ok  board-digest.js: the guard is in the source
+  ok  board-digest.js: the guard precedes the entry point
+  ok  board-digest.js: speaks without the variable, silent with it
+  ok  transcript-watch.js: the guard is in the source
+  ok  transcript-watch.js: the guard precedes the entry point
+  ok  transcript-watch.js: speaks without the variable, silent with it
+  ok  dream-watch.js: the guard is in the source
+  ok  dream-watch.js: the guard precedes the entry point
+  ok  ferry-watch.js: the guard is in the source
+  ok  ferry-watch.js: the guard precedes the entry point
+  ok  sourced-stop.js: the guard is in the source
+  ok  sourced-stop.js: the guard precedes the entry point
+  ok  findings-return.js: the guard is in the source
+  ok  findings-return.js: the guard precedes the entry point
+  ok  usage-ledger.js: the guard is in the source
+  ok  usage-ledger.js: the guard precedes the entry point
+  ok  model-switch-note.js: the guard is in the source
+  ok  model-switch-note.js: the guard precedes the entry point
+  ok  precompact-preserve.js: the guard is in the source
+  ok  precompact-preserve.js: the guard precedes the entry point
+  ok  precompact-preserve.js: speaks without the variable, silent with it
+  ok  sessionstart-state.js: the guard is in the source
+  ok  sessionstart-state.js: the guard precedes the entry point
+  ok  sessionstart-body.js: the guard is in the source
+  ok  sessionstart-body.js: the guard precedes the entry point
+  ok  sessionstart-body.js: speaks without the variable, silent with it
+  ok  sessionstart-pinned.js: the guard is in the source
+  ok  sessionstart-pinned.js: the guard precedes the entry point
+  ok  dispatch-gate.js: the guard is in the source
+  ok  dispatch-gate.js: the guard precedes the entry point
+  ok  carrier-drift-watch.js: the guard is in the source
+  ok  carrier-drift-watch.js: the guard precedes the entry point
+  ok  carrier-drift-watch.js: speaks without the variable, silent with it
+  ok  second-reader.js: the guard is in the source
+  ok  second-reader.js: the guard precedes the entry point
+  ok  second-reader-note.js: the guard is in the source
+  ok  second-reader-note.js: the guard precedes the entry point
+  ok  sources-gate.js: the guard is in the source
+  ok  sources-gate.js: the guard precedes the entry point
+  ok  wake-gate.js: the guard is in the source
+  ok  wake-gate.js: the guard precedes the entry point
+  ok  reply-slot.js: the guard is in the source
+  ok  reply-slot.js: the guard precedes the entry point
+  ok  push-gate.js: the guard is in the source
+  ok  push-gate.js: the guard precedes the entry point
+  ok  delete-gate.js: the guard is in the source
+  ok  delete-gate.js: the guard precedes the entry point
+  ok  ask-ending.js: the guard is in the source
+  ok  ask-ending.js: the guard precedes the entry point
+  ok  release-chime.js: the guard is in the source
+  ok  release-chime.js: the guard precedes the entry point
+  ok  tier-gate.js: the guard is in the source
+  ok  tier-gate.js: the guard precedes the entry point
+  ok  the runner sets the variable it asks the hooks to honour
+
+  NOT BEHAVIOURALLY PROVEN (19/35): dream-watch.js, ferry-watch.js, sourced-stop.js, findings-return.js, usage-ledger.js, model-switch-note.js, sessionstart-state.js, sessionstart-pinned.js, dispatch-gate.js, second-reader.js, second-reader-note.js, sources-gate.js, wake-gate.js, reply-slot.js, push-gate.js, delete-gate.js, ask-ending.js, release-chime.js, tier-gate.js
+  These are silent in this fixture with OR without the variable — they need a board.jsonl
+  and a Main capture that this suite has no hermetic seam for, so their emit path is never
+  reached and a green spawn would measure nothing. Covered by lexical + placement only,
+  which is weaker. Give either hook a CONSONANCE_DATA seam (dream-watch.js:256 is the
+  pattern) and it promotes itself here with no edit to this file.
+
+dream-gate: 90 passed, 0 failed
+✔ C:\consonance-scratch\c-d688b\wt\consonance\hooks\dream-gate.test.js (25590.295ms)
+✔ RED: a push whose diff ADDS a line with a key is refused, naming the file and line and the kind, never the secret (770.1033ms)
+✔ RED: every packet shape is caught (sk-ant-, ghp_, AKIA, a private-key header), each by its kind (721.3846ms)
+✔ pass: a clean push is allowed, silently (no output), and logged as allow (729.2242ms)
+✔ pass: a key the push REMOVES is leaving, not arriving: allowed (1003.4213ms)
+✔ RED, no upstream: a new branch is scanned from its merge base with origin's default branch (758.7307ms)
+✔ RED: `git -C <repo> push` from another directory scans that repo; a push after && in a chain is seen (1012.6951ms)
+✔ RED: the Bash tool's MSYS paths are read as Git Bash means them: /c/Users/... and /tmp/... (1050.8449ms)
+✔ RED (A H3): a key ADDED in one unpushed commit and REMOVED in the next is in the pushed history: refused, naming the commit (847.686ms)
+✔ RED (A H1): the FIRST push to an EMPTY remote scans the whole history (378.6832ms)
+✔ RED (A H2): a remote NOT called origin, no upstream: what it lacks is scanned (846.1319ms)
+✔ RED (A §4): `cd <repo> && git push` from a session in ANOTHER directory scans the cd's repo (1130.2304ms)
+✔ pass: a heredoc that only MENTIONS git push is not a push (550.9062ms)
+✔ FAILS CLOSED (RED FIRST): a push the gate cannot scan (not a git repo) is REFUSED, saying why; a malformed payload and another tool still pass (164.5432ms)
+✔ FAILS CLOSED: a throw inside the gate on a push (a cwd that is not a path) refuses the push, saying the gate itself failed (48.3653ms)
+✔ FAILS CLOSED: a git call that fails inside the scan (the remote-tracking refs unreadable) refuses the push, saying why (871.711ms)
+✔ a command that is not a push is ignored: no scan, no row (475.6621ms)
+✔ cygpath is looked for on PATH, then under this machine's own Program Files folders, never a drive letter written into the hook (0.2257ms)
+✔ APP RULE (D454): with CONSONANCE_DATA unset and data_dir empty, a push with a key is still refused and the refusal is recorded under USERPROFILE/.consonance (753.2498ms)
+✔ RED (ruling 6) on the recorded commit: the gate's range scan over 3de92e53 finds its one file over 10 MB, by path and size (90.0959ms)
+✔ RED (ruling 6): a push carrying a file over 10 MB is refused, naming the file and its size; the ledger records it (937.8524ms)
+✔ pass (ruling 6): exactly 10 MB is not over it; a big file the remote already has is not sent again, so it is not refused (1752.2564ms)
+✔ RED (ruling 6): a key and a large file in one push are both named; the key refusal keeps its own text (877.2113ms)
+✔ a packet without a TIER line is refused, and the reason gives the line it needs (1.5077ms)
+✔ a TIER line in the wrong form is refused, quoting the line (0.371ms)
+✔ a TIER line far below the top does not count as near the top (0.2531ms)
+✔ a just-do-it packet with a check set is refused, with the line that tripped it (3.6809ms)
+✔ a just-do-it packet is refused for each heavy check: a picture round, mutants, a full suite, a wait on a review (1.7613ms)
+✔ a just-do-it packet that says it carries no check set, or quotes his words about suites, is allowed (0.6196ms)
+✔ the landing's own suite is not this lap's check: "the whole suite once at the landing" is allowed in just do it and check it (0.8822ms)
+✔ a clause wrapped across a line break is read whole: "the whole suite once at the / landing" is allowed (0.6009ms)
+✔ a check-it packet's rows taken from a reader's hand-back evidence do not count as test files it runs (0.3314ms)
+✔ a line that only starts with the word "tier" is not a TIER line (0.3195ms)
+✔ a prove-it packet with a harness, mutants and the full suite is allowed (0.1562ms)
+✔ a check-it packet may name two touched test files, and is refused at three or with a harness (0.7398ms)
+✔ a mistake not seen at once, or not cheap to undo, makes it prove it: a lower tier with a "no" is refused (0.1397ms)
+✔ prove it by default is refused: seen at once and cheap to undo raises only after a miss, in an Amended section (0.0769ms)
+✔ prove it with "yes; yes" is allowed when it names its prove-it category, and refused when the name is not one (ruled 11:0x) (0.9138ms)
+✔ an Amended section that says what went wrong may raise the tier, and its heavier checks are allowed (0.3484ms)
+✔ an Amended raise that does not say what went wrong is refused (0.0819ms)
+✔ an Amended cut-down to just do it is checked as just do it: a check set left in the body is refused (0.124ms)
+✔ an Amended section may not lower the tier while it says a mistake is not seen at once (0.0518ms)
+✔ a cut-down to just do it that strikes its old heavy steps through is allowed (0.1754ms)
+✔ a packet dated before the gate is not held to it (0.0419ms)
+✔ the room's own D688 packet passes its gate (0.2957ms)
+✔ under-tiering is refused: a just-do-it or check-it packet whose named files or subject touch a prove-it area, with the area named (0.5783ms)
+✔ a prove-it area only cited, or named as not touched, is not under-tiering: a path:line citation, a BASE line, a "do not touch" (0.6298ms)
+✔ this is wrong, found by calibration: a title that only dates the work by an install, and a saved track used as an input, are not under-tiering (0.6358ms)
+✔ the Amended override allows under-tiering only for the area it names, and only with both reasons (0.4848ms)
+✔ a release packet without its review of the just-do-it and check-it diffs is refused; naming it is allowed (COMMITTEE.md:103) (0.1707ms)
+✔ the room's D689 packet passes its gate (0.3019ms)
+✔ the hook denies a Write of a packet without TIER, and allows one with it (114.2812ms)
+✔ the hook leaves every other file alone (107.2011ms)
+✔ the hook judges an Edit by the file it would leave: removing the TIER line is refused (109.367ms)
+✔ the hook fails open: an unreadable payload, an Edit of a missing file, an Edit whose old text is not there (195.8094ms)
+✔ the hook denies a git commit that carries a packet without TIER, and allows other commits (1010.716ms)
+✔ the hook does not judge a packet named on a commit that leaves it unchanged (346.0883ms)
+✔ the manifest is an ALLOW-list — every entry names a file or a matched directory (1.2992ms)
+✔ every EXCLUDE carries a reason (0.1832ms)
+✔ every ALLOW carries the classes it exempts, and exempts nothing globally (0.1475ms)
+✔ every resource tauri.conf DECLARES is produced by the manifest (29.2627ms)
+✔ build.rs and Cargo.lock ship — without them the tree cannot compile at all (23.2802ms)
+✔ the bundle identifier survives transformation as valid reverse-DNS (0.9035ms)
+✔ the generic prose rules never touch structured config (0.0982ms)
+✔ D679: tauri.conf.json goes through the transform its OWN manifest rule names, and that one leaves a path-valued field alone (21.4555ms)
+✔ binary files are never read as text (1.4834ms)
+✔ the scan catches a planted leak in the OUTPUT (1.8358ms)
+✔ a synthetic test fixture is NOT treated as a leak (0.3811ms)
+✔ the synthetic exemption is INERT today, and must fire the moment it is needed (0.4988ms)
+✔ a bare directory reference is not dangling; a dated file is (0.1846ms)
+✔ a dangling citation is RE-POINTED, and one with no destination is still rewritten to prose (0.627ms)
+✔ a full dry run over the real tree is clean and refuses nothing (14739.7185ms)
+✔ the generator does not ship itself (21.8094ms)
+✔ scan() itself refuses a corrupted bundle identifier (0.2644ms)
+✔ scan() does not flag a capability identifier, which is legitimately not reverse-DNS (0.1282ms)
+✔ a test file is classified as a fixture (0.1375ms)
+✔ a fixture keeps its dangling reference — the assertion keys on it (0.109ms)
+✔ a fixture keeps its path SHAPE — token identity only (0.0934ms)
+✔ the Rust test assertion the generator once broke is left alone (0.0554ms)
+✔ coordinates are SUBSTITUTED, not exempted — shape preserved, value gone (0.0664ms)
+✔ a fixture is exempt from REFERENCE classes and never from CONTENT classes (0.1329ms)
+✔ unportable fixtures are REPORTED, and the report is not empty (3014.4095ms)
+✔ RE-POINT: the widening reaches the three tools gaps (0.2083ms)
+✔ RE-POINT: the fourth gap is CLOSED -- hooks/README.md ships (21.601ms)
+✔ RE-POINT: and it ships WITHOUT the machine state that kept it back (0.8915ms)
+✔ RE-POINT: entry 1 is ARMED — the baseline is reachable and withheld (18.4507ms)
+✔ RE-POINT: restoring the UNREACHABLE: prefix REFUSES the build (5705.1377ms)
+✔ RE-POINT: entry 6 names its SUBJECT, not the crash (0.2391ms)
+✔ SEED: the registry ships and the private bytes do not (4964.1704ms)
+✔ SEED: its shape is the one carrier-drift.js actually reads (0.1489ms)
+✔ SEED: a seeded file that is missing on disk still reports missing (5559.7762ms)
+✔ DEBT: the exclusion set is charged for the references it orphans (2773.3755ms)
+✔ DEBT: the pattern is derived from EXCLUDE, so a seventh entry is charged automatically (5512.0937ms)
+✔ RESIDUAL: the private tree's path with the drive TEMPLATED out is caught and rewritten (0.2481ms)
+✔ RESIDUAL: the generated main.rs carries neither half of that sentence's private paths (72.3296ms)
+✔ L038 · HOSTNAME: the class catches a real one, and the OLD literal is gone from the fixture (0.931ms)
+✔ L038 · HOSTNAME: the rewrite keeps the FIELD and replaces only the VALUE (0.4234ms)
+✔ L038 · a name on the OUTSIDE of a file: the destination path is scanned (0.2098ms)
+✔ L038 · and the rename and the LINK to it land on the same string (16.9965ms)
+✔ L038 · dedangle RE-POINTS a dated citation instead of destroying it (0.2048ms)
+✔ L038 · THE ANTI-LOOSENING GUARD: the re-pointed classes still catch the old form (0.2426ms)
+✔ L038 · the CUTOFF is a pure function of the commit, and a hand-edit is detectable (225.3579ms)
+✔ L038 · every exo_memory/ entry is in exactly one column (20.3367ms)
+✔ L038 · SEED gains ONE sentence, and the transform refuses to be inert (0.8563ms)
+✔ L038 · the status document matches E's contract byte for byte (940.5713ms)
+✔ L038 · the sync-directory rewrite spares the tool built to detect it (0.141ms)
+✔ L038 · a citation to an inheritance entry that is not in the tree REFUSES (2839.242ms)
+✔ L038/A · every rewrite in this file EXPANDS its capture groups (0.2901ms)
+✔ L080 · the sweep catches a rewrite that emits a literal $1, and passes a price the build copied verbatim (4.5063ms)
+✔ L038/A · and the produced tree carries no $<digit> that is not regex source (3251.9188ms)
+✔ L038/A · a dirty tree is REFUSED, because the sha it would stamp is not earned (12996.383ms)
+✔ L038/A · an overridden stamp is legible as one, in both documents (242.847ms)
+✔ L038 · memory/ ships exactly the six, and a new card goes RED rather than shipping (19.091ms)
+✔ L038 · ONE MASTER — no card name ships from two directories at once (17.9929ms)
+✔ L038 · a list item that loses its only link loses the ITEM (0.4098ms)
+✔ L038 · the index is FILTERED to what shipped, and cannot dangle (0.1522ms)
+✔ L038 · no [[wiki-link]] in the produced tree points at a card that is not there (2940.0398ms)
+✔ L038 · no transform changes whether a shipped file ends in a newline (2881.4889ms)
+✔ D273: the Jev tool family does not ship (retired, D164): every consonance/tools/jev-* file is EXCLUDED with a reason; the jev-flags hook still ships (34.4832ms)
+✔ D273: consonance/state-manifest.json and the root README.md ship, and the README keeps the About block the app checks (2767.7952ms)
+✔ D273: the output is a FRESH-HISTORY git repository: one commit, a neutral author, a clean tree, no remote, and a push goes nowhere (5443.7568ms)
+✔ D273: generating into a directory that already holds a history is REFUSED before anything is written (fresh history means fresh) (2829.507ms)
+✔ D273: the FORK hook point sees every text file once with (body, to, kind), never a binary, and the scan reads what it returns (5730.9017ms)
+✔ D273/A: the six composer screens ship SCRUBBED, byte for byte A's acceptance hashes, each the length of its source (2837.1293ms)
+✔ D273/A: a screen is a WHOLE fixture, scrubbed same-length, and what the scrub cannot remove is a leak the scan reports (0.2962ms)
+✔ D273/A: githooks/pre-commit ships, LF, as the shell script commit-gate names (2545.2841ms)
+✔ D273/A: contamination and tj1-k-render do not ship, with their tests, each saying why (57.9644ms)
+✔ D273/A: the declared JS rows (26 of A + 1 Jev) and 12 Rust tests are declared in the OUTPUT, and plain in the SOURCE so the source suite still runs them (2433.552ms)
+✔ D273/A: a declaration whose anchor is gone is REFUSED, not silently skipped (0.356ms)
+✔ D273: a markdown LINK whose target is a record path becomes its text and the prose, never a link to prose (the root README carried 13) (0.3179ms)
+✔ D273 lap 3: METHOD.md, INSTRUMENTS.md, dev/SPINE.md and consonance/AUTONOMY.md ship through the scan, and the README links no excluded jev/README.md (2397.0416ms)
+✔ D273 lap 3 (A's catch): the GENERATED corrections-gate.js guards exactly what the source one guards (the muscle_map rule had emptied its regex) (2446.8035ms)
+✔ D273 lap 3 (C): consumer-relabel.js and its two tests do not ship, each with C's reason (46.15ms)
+✔ D273 lap 3: brief/frag-fork.md ships byte for byte (main.rs include_str!s it in a test, and the generated tree did not compile its tests without it) (2421.349ms)
+✔ D273 lap 3: dev/shell/install-fresh-home.test.js ships beside the install.ps1 it tests (E, lap 2) (32.7868ms)
+✔ D273 lap 3: decoordinate swaps America/Regina for a zone that keeps the CLOCK (UTC-6, no daylight time), so time-keyed fixtures keep their meaning (10.0716ms)
+✔ D273 lap 3: the OS-user rule does not eat a "\n" escape followed by name = (it broke gen-consumer.build.test.js's control crate), and still takes every real path (0.2944ms)
+✔ D273: consonance/GATES.md ships, and the gate refusals' pointer resolves to it in the generated tree (2419.3259ms)
+✔ D273: identity-diff.js and its test do not ship (they need gen-consumer.js and the dev tree, as consumer-relabel does) (33.1633ms)
+✔ D273: shippedSets() is exported and is what build() uses, so identity-diff can read it instead of copying (C, item 3) (2408.2764ms)
+✔ D273 lap 4 (A1, A2): github.com/solariz3d/<repo> URLs survive intact, no generated URL holds a space, and the clone instructions are the consumer's (2541.0696ms)
+✔ D273 lap 4: the app id com.solariz3d.consonance becomes com.consonance.app everywhere it ships, so stick-waiter registers the id tauri.conf carries (2373.9501ms)
+✔ D273 lap 4 (A4): a link whose TEXT is the record path becomes the prose ONCE, never "(a registration…) (a registration…)" (2588.3626ms)
+✔ D273 lap 4 (A13): the USB mode ships, scanned: the stick scripts, launch.ps1 and their tests, finding the repo the way the app does (2375.1588ms)
+✔ D273 lap 4 (A14): the docs that name catch-ledger.js say this copy does not carry it; tools/README names resonance/atoms.jsonl as the data folder's (2506.3717ms)
+✔ D273 lap 4 (A15): CONSUMER-STATUS's GATE line says the gate runs in the source repository, which carries the generator this tree lacks (0.3846ms)
+✔ D273 lap 4 (C, the cold read C3/C4): a new user's memory starts blank: the generated memory/ holds only MEMORY.md, with no entries (2465.4233ms)
+✔ D273 lap 5 (C4): the keeper's two record files ship in inheritance/, not record/, and no shipped text points at their old place (2934.2456ms)
+✔ D273 lap 5 (A2): CONSUMER-STATUS.md ships only MEASURED (parity, identity-diff, cold read), for this commit; unmeasured it does not ship (5651.4661ms)
+✔ D273 lap 5 (A3): a record link and a commit sha that are on the PUBLIC lighthouse main become links there; anything not public stays as it was (2789.0741ms)
+✔ D273 lap 5 (A7): the dead targets resolve or become prose: COMMITTEE's memory/ note, SPINE's dev/PLAN.md, dev/shell/README's dev/dream/, the card's Third Place entry (2743.9515ms)
+✔ D273 lap 5 (B7): hooks/jev-flags.js and its test do not ship (install.ps1 no longer registers it; Jev retired) (32.9379ms)
+✔ D273 lap 5 (A9): CUTOFF.md calls the source record PUBLIC (the keeper, 2026-10-08), never private (0.1563ms)
+✔ D273 lap 5 (E): both launch files ship, launch.vbs beside launch.ps1, scanned, and launch.vbs finds launch.ps1 beside itself (no machine path) (2680.9295ms)
+✔ D273 lap 5b: dev/dream/ ships as system (librarian ruling): its four files, scanned with no leak, and the runner sets the variable dream-gate checks (2732.8275ms)
+✔ D273 lap 6 (A3): the PreCompact hook finds its script: exo_memory/loop/checkpoint.py ships (the scan passes it), so the registered hook is not silently dead (2695.5265ms)
+✔ D273 lap 6 (A4): what the docs say about jev-flags.js is true in a generated copy: not "in the repo", and the README counts the hooks by a command, not a fixed number (2686.6906ms)
+✔ D273 lap 6 (A5): the unshipped names the cold read listed are linked to the public record or say where they live (2756.3408ms)
+✔ D273 lap 6 (LICENSE): the MIT LICENSE ships at the consumer root byte for byte, the copyright holder intact (the keeper's choice) (2770.8219ms)
+✔ D273 lap 6 (LICENSE): the exemption is the ONE registered copyright line; any other identity in a verbatim legal file is still a leak (0.3141ms)
+✔ D273 lap 7: the NSIS installer images ship byte for byte, SCANNED (kind image), and the build is not refused (2748.4341ms)
+✔ D273 lap 7 GUARD: every path the GENERATED tauri.conf.json references (frontendDist, resources, icons, nsis images, any other path-valued field) exists in the generated tree (5493.3566ms)
+✔ D273 lap 7 (CRLF): under a global core.autocrlf=true the generated repo's HEAD carries every screen fixture byte for byte (4847.9055ms)
+✔ D273 lap 7 (CRLF) GUARD: verifyCommitted reports a byte-exact file whose HEAD blob differs, as a commit under autocrlf=true makes it (146.7224ms)
+✔ D273 lap 7 (CRLF): the consumer ships its own .gitattributes: eol pinned, the binary list, *.bin and screens/** binary, and none of our two-machine merge rules (2740.7514ms)
+✔ D454: the workshop tools added since 0.1.1 are withheld with a reason, janitor-task.ps1 is declared unreachable, and the product files added beside them ship (19.4129ms)
+✔ D454 1C.1: the bare owner/repo form of the project's own repos (solariz3d/consonance, solariz3d/lighthouse) survives; every ROLE or PROVENANCE use of the handle is still neutralised (2.7185ms)
+✔ D454: the t180 product research (exo_memory/research/t180_*) is withheld; the rest of research/ ships (18.814ms)
+✔ D679: the track builder's research that is not named t180_ (clean_ui_design_sources, E's L246) is withheld (17.6849ms)
+✔ D679: the game's research of 11-13 and 11-15 is withheld (the game is a product build) (18.274ms)
+✔ D454: the claim check ships with its unit splitter at the path the hook reads in a repository (exo_memory/loop/claimrec/units.js), so the gate a stranger turns on is not inert (18.199ms)
+✔ D454: the four product-test cases that drive gen-consumer.js itself are DECLARED workshop, one by one, and the rest of their files stays live (1.1589ms)
+✔ D454 PRIVATE: with PRIV_PATTERN set, a line or a destination path matching it is a leak, and no report carries the matched text (0.7827ms)
+✔ D454 PRIVATE: a run that requires the guard refuses with PRIV_PATTERN unset, dry or real, before it writes anything (15286.1034ms)
+✔ D454 PRIVATE: the command line requires the guard: gen-consumer.js --dry with PRIV_PATTERN unset exits non-zero, naming PRIV_PATTERN (13175.6525ms)
+✔ D454 (E §7): the consumer ships its own .gitignore keeping the build output out of git, and it ignores no shipped file (2784.7809ms)
+✔ E1 (RED on the recorded case) at 8e85ff11^ board-digest.js requires ./blind.js and blind.js is no manifest row; at 8e85ff11 it is (763.2517ms)
+✔ E1 every literal relative require of an installed source resolves to an installed file, today (25.8043ms)
+✔ E1 the parse sees double-quoted requires and a require of a parent folder (the critic's probe took single quotes only) (0.2781ms)
+✔ E3 every installed file that no $register row runs carries a reason: a `Wiring` field citing path:line (2.3683ms)
+✔ E3 a row without its reason is caught; Lib rows and registered rows are not asked for one (0.3996ms)
+  ok   RED FIRST: syncing ONE file does not register the hooks the keeper excluded
+  ok   RED FIRST: a BARE run honours the exclusion too — the operator is not the control
+  ok   MUTANT 1 — an -Only that filters nothing registers everything, and test 1 catches it
+  ok   MUTANT 2 — drop the Excluded guard and the 2026-09-07 defect returns, and test 2 catches it
+  ok   -Only with a name the manifest does not carry REFUSES and writes nothing
+  ok   -Only is REFUSED with -Check: a report over a subset reads as a report
+  ok   re-pointing sourced-stop.js does not take ready-stop.js with it
+  ok   POSITIVE CONTROL: a fresh install of this repo, checked immediately, is GREEN
+  ok   an installable hook on no manifest entry turns -Check RED and is NAMED
+  ok   a hook declared deliberately unmanaged prints its REASON and is not red
+  ok   an EXCLUDED hook that is live anyway is RED — the ruling is checked, not assumed
+  ok   ON D (D105), both overseers live are EXCLUDED BUT LIVE — the D answer is withdrawn, -Check is RED
+  ok   ON D (D105), both overseers ABSENT are EXCLUDED BY RULING, correctly absent, and -Check is GREEN
+  ok   ON D, stop.js live is STILL EXCLUDED BUT LIVE — the answer named the overseers, not stop.js
+  ok   WHICH PYTHON: with Python39 and Python314 installed, the installer picks Python314 (numeric, not string)
+  ok   WHICH PYTHON: a bare Python3 (no minor digits) counts as 0 and loses to Python39
+  ok   WHICH PYTHON: a single install is still found — the sort changes the ORDER, never the reach
+  ok   D205 RED FIRST: a FRESH PreToolUse whose first entry carries a Matcher yields exactly ONE group (the matcher group), not a stray empty one
+  ok   D205 RED FIRST: an UNMATCHED PreToolUse entry registered AFTER a matcher group lands in a group with NO matcher, never in the matcher group
+  ok   D205: an UNMATCHED entry registered BEFORE the matcher entry gets its matcher-less group, the matcher group stays pure, and there is no third group
+  ok   D205: re-running adds nothing: the file is identical after a second run (no growth, no new empty group)
+  ok   D205 RED FIRST: a stray EMPTY group left by the old installer (the state on D) is removed by the next run, and nothing else changes: the matcher group and every other event are identical
+  ok   D205: an empty group on an event this run does NOT register for is left alone (it prunes only what it touched)
+  ok   D205: a group that holds a real hook is never pruned, even one with no matcher (a hook this script does not manage stays)
+  ok   D205: an unmatched entry joins an EXISTING matcher-less group on its event (it does not make a second one)
+  ok   D205 MUTANT 1: the placeholder group is seeded for EVERY new event again (with the prune off, so the seeding fix is what is measured), and the fresh-PreToolUse test catches it
+  ok   D205 MUTANT 2: an unmatched entry goes to the LAST group again, and the unmatched-after test catches it
+  ok   D205 MUTANT 3: no matcher-less group is made when none exists, and the unmatched-after test catches it
+  ok   D205 MUTANT 4: the prune never removes anything, and the stray-group test catches it
+  ok   D205 MUTANT 5: a prune is not counted as a change, so a run that only prunes writes nothing, and the stray-group test catches it
+  ok   D205 MUTANT 6: the prune reaches events this run did not register for, and the untouched-event test catches it
+  ok   D205 MUTANT 7: the prune removes a group that holds a hook, and the foreign-hook test catches it
+  ok   D212/D215: a fresh PreToolUse gets TWO matcher groups: the second reader on its two verbs, the SOURCES gate on those plus chair_inject; the gate file is installed byte-identical
+  ok   D212/D215: on the state D had before the gate (the second reader alone) the gate gets its OWN group after it, the second reader's group is untouched, and every other event and setting is identical
+  ok   D212: re-running the gate install changes nothing (the file is byte-identical, "already correct")
+  ok   D215: the gate registered in the second reader's group (the D212 state) is MOVED to its own group on the widened matcher: said as REMATCH, the second reader untouched, nothing else changed
+  ok   D215: the move is idempotent: a second run says "already correct" and changes nothing
+  ok   D215: a hook the installer does NOT manage that sits in the old group stays exactly where it is when the gate is moved out
+  ok   D215: a gate registered with NO matcher (hand-edited) is moved to its matcher group, and the matcher-less group it empties is pruned
+  ok   D215: an entry WITHOUT a matcher is never moved (the rule is for matcher-scoped hooks only): re-running the unmatched-entry fixtures is unchanged
+  ok   D215 MUTANT 1: the move is switched off (a hook found under another matcher is "already correct" again), and the migration test catches it
+  ok   D215 MUTANT 2: a hook is dropped from its group and never kept, and the second reader goes missing
+  ok   D215 MUTANT 3: the hook is also moved out of its OWN matcher group, so a second run is never "already correct", and the idempotence test catches it
+  ok   D215 MUTANT 4: the move reaches entries WITHOUT a matcher, and the unmatched-entry fixture catches it
+  ok   D218: on a home that already has Stop hooks, the reply slot is APPENDED to Stop once, every other Stop hook and every other event is byte-identical, and a second run changes nothing
+  ok   D218: a fresh machine gets reply-slot.js and sources-gate.js in the SAME directory (the hook requires the gate beside it), each byte-identical to the repo's
+  ok   D454: hooks/README names exactly the files of install.ps1 $unmanaged as not in the installer list, and says how many
+  ok   D631: an entry with its own Timeout is registered with it (the second reader's note, PostToolUse, 30 s); an entry without one keeps 10
+  ok   R1: the second reader and its note are excluded: a bare run and an -Only run of all three register neither, and say so
+
+49 passed, 0 failed
+✔ C:\consonance-scratch\c-d688b\wt\consonance\tools\install-only.test.js (58087.1265ms)
+✔ a just-do-it lap is timed from his own words to the hand-back ring that names it (1.1528ms)
+✔ with his turn not on the board, his words are timed by the HH:MM the dispatch quotes; a relay of the quote is not his turn (0.1968ms)
+✔ a lap whose packet says just do it counts; a lap that is neither said nor packeted just do it does not (2.5133ms)
+✔ a lap cut down to just do it counts from its first just-do-it dispatch, once, and rows before --since are not read (0.1927ms)
+✔ an empty board has no laps, and says so (0.1787ms)
+✔ HH:MM is taken on the dispatch's local day, or the day before when it is later than the dispatch (0.0639ms)
+✔ a landed lap named by a later fix lap came back wrong, counted per tier; more than 1 in 5 just-do-it laps wrong moves the line (1.2187ms)
+✔ came back wrong means after landing: a lap reopened to fix itself counts, a fix before the lap landed does not, and a lap counts at the tier it landed at (0.3028ms)
+ℹ tests 227
+ℹ suites 0
+ℹ pass 227
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 201382.7722

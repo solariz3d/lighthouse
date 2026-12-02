@@ -1,0 +1,8 @@
+ok   under-tiered: just do it editing src/export/: deny (want deny), exit 0, 79 ms
+     tier gate (D688): packet_livecheck_d688b_2026-12-02.md is refused. It is just do it, and it touches a prove-it area: src/export/.
+ok   just do it, a cited path only: allow (want allow), exit 0, 52 ms
+ok   under-tiered, with the Amended override: allow (want allow), exit 0, 52 ms
+ok   release without its review: deny (want deny), exit 0, 50 ms
+     tier gate (D688): packet_livecheck_d688b_2026-12-02.md is refused. It is a release packet and names no review of the just-do-it and check-it diffs since the last review (COMMITTEE.md:103). Add:
+ok   release with its review: allow (want allow), exit 0, 49 ms
+5 of 5 as wanted

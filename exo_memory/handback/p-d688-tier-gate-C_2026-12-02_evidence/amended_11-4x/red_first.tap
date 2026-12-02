@@ -1,0 +1,124 @@
+✔ a packet without a TIER line is refused, and the reason gives the line it needs (1.2723ms)
+✔ a TIER line in the wrong form is refused, quoting the line (0.3982ms)
+✔ a TIER line far below the top does not count as near the top (0.1667ms)
+✔ a just-do-it packet with a check set is refused, with the line that tripped it (1.757ms)
+✔ a just-do-it packet is refused for each heavy check: a picture round, mutants, a full suite, a wait on a review (0.4505ms)
+✔ a just-do-it packet that says it carries no check set, or quotes his words about suites, is allowed (0.6002ms)
+✔ the landing's own suite is not this lap's check: "the whole suite once at the landing" is allowed in just do it and check it (0.6137ms)
+✔ a clause wrapped across a line break is read whole: "the whole suite once at the / landing" is allowed (0.2209ms)
+✔ a check-it packet's rows taken from a reader's hand-back evidence do not count as test files it runs (0.274ms)
+✔ a line that only starts with the word "tier" is not a TIER line (0.1867ms)
+✔ a prove-it packet with a harness, mutants and the full suite is allowed (0.1786ms)
+✔ a check-it packet may name two touched test files, and is refused at three or with a harness (0.1719ms)
+✔ a mistake not seen at once, or not cheap to undo, makes it prove it: a lower tier with a "no" is refused (0.0809ms)
+✔ prove it by default is refused: seen at once and cheap to undo raises only after a miss, in an Amended section (0.1118ms)
+✔ prove it with "yes; yes" is allowed when it names its prove-it category, and refused when the name is not one (ruled 11:0x) (0.4191ms)
+✔ an Amended section that says what went wrong may raise the tier, and its heavier checks are allowed (0.2299ms)
+✔ an Amended raise that does not say what went wrong is refused (0.0693ms)
+✔ an Amended cut-down to just do it is checked as just do it: a check set left in the body is refused (0.1114ms)
+✔ an Amended section may not lower the tier while it says a mistake is not seen at once (0.0566ms)
+✔ a cut-down to just do it that strikes its old heavy steps through is allowed (0.1291ms)
+✔ a packet dated before the gate is not held to it (0.054ms)
+✔ the room's own D688 packet passes its gate (0.2938ms)
+✖ under-tiering is refused: a just-do-it or check-it packet whose named files or subject touch a prove-it area, with the area named (0.8518ms)
+✔ a prove-it area only cited, or named as not touched, is not under-tiering: a path:line citation, a BASE line, a "do not touch" (0.2135ms)
+✖ the Amended override allows under-tiering only for the area it names, and only with both reasons (0.2534ms)
+✖ a release packet without its review of the just-do-it and check-it diffs is refused; naming it is allowed (COMMITTEE.md:103) (0.1761ms)
+✔ the room's D689 packet passes its gate (0.2206ms)
+✔ the hook denies a Write of a packet without TIER, and allows one with it (100.3041ms)
+✔ the hook leaves every other file alone (86.2051ms)
+✔ the hook judges an Edit by the file it would leave: removing the TIER line is refused (89.8212ms)
+✔ the hook fails open: an unreadable payload, an Edit of a missing file, an Edit whose old text is not there (166.799ms)
+✔ the hook denies a git commit that carries a packet without TIER, and allows other commits (954.3856ms)
+✔ the hook does not judge a packet named on a commit that leaves it unchanged (321.2707ms)
+✔ a just-do-it lap is timed from his own words to the hand-back ring that names it (1.1673ms)
+✔ with his turn not on the board, his words are timed by the HH:MM the dispatch quotes; a relay of the quote is not his turn (0.195ms)
+✔ a lap whose packet says just do it counts; a lap that is neither said nor packeted just do it does not (2.6825ms)
+✔ a lap cut down to just do it counts from its first just-do-it dispatch, once, and rows before --since are not read (0.2013ms)
+✔ an empty board has no laps, and says so (0.272ms)
+✔ HH:MM is taken on the dispatch's local day, or the day before when it is later than the dispatch (0.1207ms)
+✖ a landed lap named by a later fix lap came back wrong, counted per tier; more than 1 in 5 just-do-it laps wrong moves the line (0.2627ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 36
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1808.0842
+
+✖ failing tests:
+
+test at consonance\hooks\tier-gate.test.js:191:1
+✖ under-tiering is refused: a just-do-it or check-it packet whose named files or subject touch a prove-it area, with the area named (0.8518ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'allow' !== 'deny'
+  
+      at TestContext.<anonymous> (C:\consonance-scratch\c-d688b\wt\consonance\hooks\tier-gate.test.js:193:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'allow',
+    expected: 'deny',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at consonance\hooks\tier-gate.test.js:217:1
+✖ the Amended override allows under-tiering only for the area it names, and only with both reasons (0.2534ms)
+  AssertionError [ERR_ASSERTION]: an override for another area does not cover src/export/
+  
+  'allow' !== 'deny'
+  
+      at TestContext.<anonymous> (C:\consonance-scratch\c-d688b\wt\consonance\hooks\tier-gate.test.js:223:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'allow',
+    expected: 'deny',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at consonance\hooks\tier-gate.test.js:231:1
+✖ a release packet without its review of the just-do-it and check-it diffs is refused; naming it is allowed (COMMITTEE.md:103) (0.1761ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'allow' !== 'deny'
+  
+      at TestContext.<anonymous> (C:\consonance-scratch\c-d688b\wt\consonance\hooks\tier-gate.test.js:234:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'allow',
+    expected: 'deny',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at consonance\tools\tier-time.test.js:79:1
+✖ a landed lap named by a later fix lap came back wrong, counted per tier; more than 1 in 5 just-do-it laps wrong moves the line (0.2627ms)
+  TypeError: T.wrongCounts is not a function
+      at TestContext.<anonymous> (C:\consonance-scratch\c-d688b\wt\consonance\tools\tier-time.test.js:89:15)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)

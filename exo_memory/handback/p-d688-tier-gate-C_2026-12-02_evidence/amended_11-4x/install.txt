@@ -1,0 +1,19 @@
+D688 Amended 11:4x install, 2026-12-02, from the worktree at 3a41f4025 (dev/shell/install.ps1 installs from $PSScriptRoot)
+
+before (backups in C:\consonance-scratch\c-d688b\backup, kept):
+  b7af3438751e9cf484ff51919988df833fe36fcced48937c0ddda340914d53ee  ~/.claude/settings.json
+  b7af3438751e9cf484ff51919988df833fe36fcced48937c0ddda340914d53ee  backup/settings.json.before-d688b
+  7c9426c211b7f70485d821bab796d46e1238818c09896f80563485d0f9383fe0  ~/.claude/shell/hooks/tier-gate.js   (the D688 install)
+  7c9426c211b7f70485d821bab796d46e1238818c09896f80563485d0f9383fe0  backup/tier-gate.js.before-d688b
+-Check -Only is refused by the installer ("Restrict the action, never the audit"); bare -Check, read-only, tier-gate lines:
+  DRIFT    hooks\tier-gate.js
+  (also DRIFT sessionstart-ambient.js, not this lap's; left as it is)
+-Only tier-gate.js:
+  -Only: 1 of 42 manifest entr(ies), 1 of 30 registration entr(ies). EVERYTHING ELSE IS UNTOUCHED, NOT VERIFIED.
+  synced   hooks\tier-gate.js
+after:
+  68d19f1926e43bc74fc40b4da2942c572e76e42390afe77a724ba0df00cbb648  ~/.claude/shell/hooks/tier-gate.js
+  68d19f1926e43bc74fc40b4da2942c572e76e42390afe77a724ba0df00cbb648  worktree consonance/hooks/tier-gate.js
+  git blob: installed b7c5853e3758cd68ba365ef48d6fa7d7ca5f3930 = HEAD:consonance/hooks/tier-gate.js b7c5853e3758cd68ba365ef48d6fa7d7ca5f3930 (at 3a41f4025 and at 72da24f35)
+  b7af3438751e9cf484ff51919988df833fe36fcced48937c0ddda340914d53ee  ~/.claude/settings.json   (unchanged: the registration was already there)
+rollback: copy backup/tier-gate.js.before-d688b over ~/.claude/shell/hooks/tier-gate.js
