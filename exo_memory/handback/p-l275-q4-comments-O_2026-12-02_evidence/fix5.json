@@ -1,0 +1,8 @@
+[
+ ["app/core/griplayer.js", "THE TRACK COLOURED BY GRIP (a preview view that colours pieces by grip, with the value in the hover label;", "THE TRACK COLOURED BY GRIP (each piece coloured by its grip, its value in the hover label;"],
+ ["src/core/extend.js", "(2026-11-05, no bumps: every change smooth all around)", "(2026-11-05, no bumps: every change smooth from end to end)"],
+ ["src/core/extend.js", "held to the route's comfort length, smooth all around, where", "held to the route's comfort length, smooth from end to end, where"],
+ ["test/core_changes.test.js", "// The minimums keep it smooth all around: every change's", "// The minimums keep every change smooth: every change's"],
+ ["src/export/pitlane.js", "(reported as z-fighting stripes on the pit's rejoin, seen from above)", "(stripes on the pit's rejoin, seen from above)"],
+ ["test/export_apron.test.js", "// On the pit's rejoin from above, z-fighting stripes. Not two surfaces", "// Stripes on the pit's rejoin, seen from above. Not two surfaces"]
+]

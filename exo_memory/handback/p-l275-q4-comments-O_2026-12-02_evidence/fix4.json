@@ -1,0 +1,5 @@
+[
+ ["src/core/piece.js", "ACROSS THE START LINE of a CLOSED lap (\"Short way across start\"; from > to) it is", "ACROSS THE START LINE of a CLOSED lap (from > to: the run crosses the start line) it is"],
+ ["app/test/share-install.test.js", "// Amended this row BY NAME: an obvious \"export into AC\" sits beside Export, so the button is", "// Amended this row BY NAME: the button that installs into Assetto Corsa sits beside Export, so it is"],
+ ["test/export_apron.test.js", "a flat join from the outer row to the\n// skin, the \"flat surface\" seen from below; then", "a flat join from the outer row to the\n// skin, which showed as a flat face from below; then"]
+]

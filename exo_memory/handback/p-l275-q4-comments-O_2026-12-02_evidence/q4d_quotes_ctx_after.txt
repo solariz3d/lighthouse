@@ -1,0 +1,55 @@
+== app/core/buildmenu.js:23 "toggle that stood before Close the loop. IN SCULPT every command that places or closes is disabled, its reason"
+   base: app/core/buildmenu.js: …he shell's st.sculpt and nothing else (mid-drag the shell refuses: "finish the brush drag first"); Tab does the same. It replaced the "Brush
+== app/core/centreline.js:38 "heartline1 moved from undefined to 0"
+   base: app/core/centreline.js: …/** THE REASON IN THE USER'S WORDS (a refusal once named an internal field, 
+== app/core/panel.js:499 "extra turn °"
+   base: app/core/panel.js: …// the changes the options carry, in order (L140, the user: "it adds something called extra turn"): a row reads 
+== app/core/panel.js:499 "extra turn 2 °"
+   base: app/core/panel.js: …// the changes the options carry, in order (L140, the user: "it adds something called extra turn"): a row reads "extra turn °" (
+== app/core/panel.js:544 "): the box reads"
+   base: app/core/panel.js: …for a field left as shown, which has no target (the user, 2026-10-31: the boxes "need a more informative name and a hover that explains them
+== app/core/panel.js:544 ", and its tooltip is EARLY_TITLE's words for THAT row; the aria-label keeps"
+   base: app/core/panel.js: …n, which has no target (the user, 2026-10-31: the boxes "need a more informative name and a hover that explains them"): the box reads "early
+== app/core/panel.js:768 "box, its mode and channel selects and its"
+   base: app/core/panel.js: …O 2026-10-20 14:53). Sculpt is a MODE (st.sculpt), set by Build ▸ Sculpt mode (app/core/buildmenu.js) or by Tab; it replaced the brush's "on
+== app/index.html:515 "is there unsaved work?"
+   base: app/index.html: …// UNSAVED WORK (the user, 2026-10-03): the builder sets closeDirty to 
+== app/camera/cameras.js:208 "0.0123× at −89°"
+   base: app/test/camera.test.js: …// ── the user's feel: flying was slower the more the view looked down when W or S was held with Q or E (
+== app/test/core-extra-handles.test.js:340 "90° needs N m from its mark, it has M m (shorter, it rolls faster than it can be ridden smoothly)"
+   base: app/test/core-extra-handles.test.js: …faster than the bar; the user, 2026-11-10, on the extra bank: "now the same thing happens when I want to bank the turn that u fixed"). Was: 
+== app/test/core-extra-handles.test.js:352 "no preview of this piece: BAD_LENGTH: extend needs a positive length, got 0"
+   base: app/test/core-extra-handles.test.js: …// (his screenshot, 2026-11-10: 
+== app/test/core-next-ghost-after-bank.test.js:1 "no preview of this piece: ghost: the candidate must extend the placed track (the same segments, then more)"
+   base: app/test/core-next-ghost-after-bank.test.js: …ion i cant even add extra banking back to the other way". His picture (t180_extra_bank_inverted_2026-11-05.png) shows, in red in the panel: 
+== app/test/core-readout-display.test.js:381 "then bank °"
+   base: app/test/core-second-bank-panel.test.js: …d, by the plan's amendments at the user's words, exo_memory/loop/plan_l139_second_change_every_field_2026-11-05.md): - the two fixed fields 
+== app/test/core-xsec-mutation.test.js:20 "xsec panel: the bank field takes 360 and −540 and reads them back (S1 iv)"
+   base: app/test/core-xsec.test.js: …D THIS ROW BY NAME (the user, 18:21-18:24: the bank "continues after 360 forever instead of resetting back to 0 ... same for -360"): it was 
+== app/test/preview.test.js:602 "a key held BEFORE Ctrl (Shift for Ctrl+Shift+Z, or W) means Ctrl never flies on that press"
+   base: app/test/preview.test.js: …NDED THIS ROW BY NAME (reported, 14:51: "Down left control only works when no other inputs are being pushed"): it was the Space/Ctrl rule's 
+== app/test/preview.test.js:633 "Ctrl then Z WITHIN 200 ms leaves the camera untouched from the very start"
+   base: app/test/preview.test.js: …NDED THIS ROW BY NAME (reported, 12:53: "space works instantly to go up, but control lags before going down"): it was the Space/Ctrl rule's 
+== app/test/preview.test.js:717 "FREE VIEW · SIGIL LOOK (L)"
+   base: app/test/preview.test.js: …// The user's 0.4.8 screenshot ( 
+== app/test/reference-panel.test.js:1 "Line and Road lie on each other under one nudge"
+   base: app/test/reference-panel.test.js: …n height. Road is set down on its own road under the line's first point, so it is flush with his road, as a layout with no AI line is. Was: 
+== app/test/share-install.test.js:312 "export into AC"
+   base: app/test/share-install.test.js: …// Amended this row BY NAME: the user asked for an obvious 
+== app/test/validate-ui-worker.test.js:1 "). The worker runs app/validate-ui/checkjob.js; the page talks to it through checkrunner.js; the panel (index."
+   base: app/test/validate-ui-worker.test.js: …te-ui-worker.test.js The track checker OFF the window's thread (the user, 2026-10-14: placing a piece on ELYSIUM froze the window; "option 2
+== src/core/continuity.js:1 "a C2 check on the document, not on a sampled path"
+   base: src/core/continuity.js: …o path is sampled, no difference is taken over metres. (The user, 2026-10-25, TEST 10: "there is still a bump its not smooth"; and the aim: 
+== src/core/finish.js:258 "0 curvature here"
+   base: src/core/finish.js: …dow's two ends; on a lap, the seam and the joints into his own banked curves) the other side's added bank is 0 everywhere, so the row reads 
+== src/core/readout.js:48 "turn 0, at start"
+   base: src/core/turnby.js: …0° that way ENDS still turning: on the user's TEST TRACK 3 (a copy) a 750 m piece turns −90.0° and ends at −24°/100 m, and the next piece's 
+== src/export/trackfiles.js:11 "the higher it is, the softer is the collision"
+   base: src/export/trackfiles.js: …VALUE (2026-10-30, at the user's yes). §4c's 0.0002 is the measured origin; the default is a quarter of it, 0.00005, a firmer contact (CSP: 
+== src/validate/bounds.js:1 "Handles: the continuous parameters sculpt mode drags, bounded live by physics"
+   base: src/validate/bounds.js: … the sculpt handles (the user, 12:22: "you can also sculp pieces, and then even create and save your own unqiue pieces"; ARCHITECTURE.md:46 
+== test/core_width_at_start_f.test.js:1 ": the road flared out in a short wedge at the joint;"
+   base: test/core_width_at_start_f.test.js: …at_start_f.test.js THE WIDTH AT START TAKES F TOO (the user, 2026-10-30 22:23, a 1,000 m piece after a 32 m road with width 55 ticked "start
+== test/export_apron.test.js:545 "pit-leave-low"
+   base: test/export_apron.test.js: …// The user 2026-11-02, on the pit's leave from below (
+quotes attributed at base, still in a comment, not in code: [33m27[39m
