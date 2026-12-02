@@ -34,3 +34,4 @@
 - 03:32 (L): "what about carry the flame? better than generic \"light\"?" [librarian's lean: keep "Light". At 03:14 he said the character need not be a flame. Light also stands for knowledge, kindness and memory, which covers all three kinds of episode. And "carry the flame" literally tells small children to carry fire. Unweighed against sources.]
 - 03:33 (L): "okay you right" (the title stays Carry the Light)
 - 03:34 (L): "maybe eventually it will pay for our claude would be good, damn 300 a month is pricey" [a first revenue goal: about $300 a month. The research pass checks the made-for-kids earnings per 1,000 views; the librarian's rough guess of about $1, from memory, is unchecked.]
+- 03:35 (L): "it could be the most important thing we do with lighthouse"
