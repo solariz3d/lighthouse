@@ -89,3 +89,15 @@ because other creators' track names stay out of committed files.
   driven laps (R3's profiles) or the track's road surfaces, and that it is for local testing (a line for another creator's track is not
   ours to publish).
 - The harness records jumps: take-off speed, landing point, and whether the car landed on road.
+
+## Amended 14:1x, two more research parts (his words 14:07: "do you think it could be vital for us to research more about how assetto does AI and perhaps other projects who do racing AI")
+TIER: check it — seen at once: yes (research reports); cheap to undo: yes (reading only, nothing installed or launched)
+- **R6, how AC's own AI works, deeper than R2:** the stock AI's model as far as it is documented or reverse-read by the community (ai.ini
+  parameters, how it brakes and picks a speed from the line, the level/aggression/caution knobs, how it handles grip it cannot see), and
+  Custom Shaders Patch's AI work (its custom-AI shared-memory interface, the track-script AI setters R2 found, traffic and drift AI mods).
+  Official and CSP sources first; forum posts marked as such. No AC launches.
+- **R7, other racing-AI projects, ranked by how close their problem is to a T-180 (3D roads, loops, inverted sections, jumps, 800+ km/h):**
+  Trackmania's AI drivers (loops, wall rides, jumps; e.g. the learned-driver projects, check names and code), BeamNG's AI (3D roads,
+  jumps, recovery), TORCS / Speed Dreams robots (open-source classical racing lines and speed profiles), GT Sophy, rFactor/iRacing AI
+  where documented. For each: how it gets a line and a speed, how it handles air time and recovery, what is open-source and its licence,
+  and what we could take.
