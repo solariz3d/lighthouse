@@ -51,3 +51,22 @@ On a t180 branch from main 2406936 (or from da00342 if it builds on the end fix)
 or installed. The prove-it parts (export files, the AI line's bytes) carry their checks; closed lines change only where the plan says.
 
 NEXT: chair dispatches R1-R5 to five free panes when this ring lands; each pane rings the librarian with its hand-back.
+
+## Amended 13:5x, R4 becomes a harness first (his words 13:55-13:57)
+- 13:55: "when assetto launches, it doesnt auto go into the game, you need to click the drive button once the map and car load in"
+- 13:57: "i think the way to go is write a custom csp script solely for the process of making this bullshit, which means we have to plan that out first"
+
+TIER for the harness: check it — seen at once: yes (a run starts and logs, or it does not); cheap to undo: yes (a local CSP script, removed by deleting its folder; nothing shipped or pushed outside the room)
+
+**R4 plans the harness before building it:** a Custom Shaders Patch Lua script used only for testing AI on D. The plan names:
+1. **How it starts a session with nothing clicked:** the call or setting in CSP's Lua SDK (on disk:
+   `G:\SteamLibrary\steamapps\common\assettocorsa\extension\internal\lua-sdk\`, read only) that presses Drive or skips the start screen;
+   which script kind can call it (app, track script, car script, "online" script) and how it is enabled for a run without changing his
+   own CSP settings for good (backed up and restored, as race.ini).
+2. **What it records, to a file per run:** each AI car's progress along the line, speed and position per tick (or every 0.1 s), lap times,
+   time in the air, stalls (no progress for N seconds), and where it left the road; plus whether the AI line loaded.
+3. **How a run ends by itself:** after N laps, a time limit or a stall, the script ends the session or the pane kills acs.exe, and the
+   record is flushed first.
+4. **What it must never do:** touch his saved settings beyond the run (restore everything), send keys or clicks to the screen, or push
+   anything outside the room.
+The plan goes to the librarian (one look), then R4 builds it and runs the measurements as before. The car's AI script copy stays local.
