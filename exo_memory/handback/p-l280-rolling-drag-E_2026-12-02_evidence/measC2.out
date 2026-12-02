@@ -1,0 +1,56 @@
+heavy-run status (C:\Consonance\data), read only:
+  DISK FLOOR: ok — C:\ 459.1 GB free; scratch root <home>\AppData\Local\Temp at least 2.7 GB (the walk was cut short)
+  EXCLUSIVE HOLD: STANDS — 8bcb0f46 pid 37892 ("pane, since 2026-12-02T13:18:08.349Z). Run nothing, light or heavy, until it is gone.
+  slot 1: held by 8bcb0f46 pid 37892 ("pane, since 2026-12-02T13:18:08.349Z)
+  slot 2: free
+  GATE: exit 1 — an exclusive hold stands. Run nothing, light or heavy.
+heavy-run: waiting on an exclusive hold by 8bcb0f46 pid 37892 ("pane, since 2026-12-02T13:18:08.349Z)
+== bpeq: branch against step C
+track 1: 3 pieces, 0 with a window: same
+track 2: 39 pieces, 16 with a window: same
+track 3: 3 pieces, 2 with a window: same
+track 4: 3 pieces, 1 with a window: same
+track 5: 3 pieces, 2 with a window: same
+track 6: 2 pieces, 1 with a window: same
+track 7: 13 pieces, 7 with a window: same
+track 8: 2 pieces, 1 with a window: same
+track 9: 2 pieces, 1 with a window: same
+track 10: 1 pieces, 0 with a window: same
+track 11: 2 pieces, 1 with a window: same
+track 12: 1 pieces, 0 with a window: same
+track 13: 1 pieces, 0 with a window: same
+track 14: 3 pieces, 2 with a window: same
+tracks: 14 of 14 the same (bankPlan keys and toSegments)
+drag probes: 54 answers same; 54 lays, keys same (5a20cad16ed1e638 / 5a20cad16ed1e638)
+sweep: 1c48ae013492d6c2 (2088, 1102 hold) vs 1c48ae013492d6c2 (2088, 1102 hold): same; 1244 vs 1244 lays (1025 with a window), keys same
+== replay: branch, then C
+C:/Consonance/t180-wt-e-l280: 5 cold replays; per-probe median 1.15 1.32 1.24 1.29 1.25; total ms 81 86 84 86 82; answers all as recorded: true
+<anonymous_script>:1
+
+
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>)
+    at Object.<anonymous> (<home>\AppData\Local\Temp\claude\8e9709f509cfea85\a2122153-a37e-41a6-a86f-534267ec0565\scratchpad\l280e\replay.js:7:157)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.18.0
+== stages on C
+first probe: {"probeBase+channelFn":6.36,"copy":0.04,"secondRamp":2.44,"appendPiece":0.08,"extend AFTER":0.28,"bankPlan":1.87,"reader":0.73}
+the other 53 calls: 53 probes, 1.294 ms a probe all told; by stage, ms a probe:
+  probeBase+channelFn    0.004  (0%)
+  copy                   0.030  (2%)
+  secondRamp             0.204  (16%)
+  appendPiece            0.045  (3%)
+  extend AFTER           0.188  (15%)
+  bankPlan               0.575  (44%)
+  reader                 0.226  (17%)
+== split: branch then C, 4 pairs
+branch 
+{"cold95":7.24,"warm95":5.75,"early95":4,"ratioCold":1.811,"ratioWarm":1.437,"coldMed":5.37,"warmMed":4.05,"earlyMed":3.03}
+stepC 

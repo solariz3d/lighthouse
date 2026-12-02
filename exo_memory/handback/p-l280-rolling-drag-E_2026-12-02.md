@@ -327,6 +327,64 @@ heavy-run normal slot):
 - If no exact piece gives that, the answer is the registered unwelcome one: no room without a cost elsewhere.
 - A second session needs the chair's word and a clear tasklist, as before.
 
+## 7. Step C, measured before anything is built (chair's GO at 13:17Z; nothing of C is on the branch)
+
+**The answer so far: the one piece measured whole is exact but small, about 0.12 to 0.17 ms a probe against the ~0.3 ms a
+rolling move needs.** The other piece is not measured yet, because his driving stopped the run (below).
+
+**Where the branch's probe goes now** (checked: `measC.out`, "stages on the branch", 2 runs of 53 probes):
+- 1.42 to 1.46 ms a probe;
+- the bank plan 0.55 to 0.57 ms;
+- the fit (`secondRamp`) 0.26 to 0.32;
+- the reader 0.25 to 0.27;
+- the extend of the 200 m after 0.21.
+
+The drag split there (`split-br.out`, 4 pairs, informal): the branch's cold ratio 1.38 / 1.72 / 1.97 (min / median / max)
+against base 1.85 / 1.91 / 2.20.
+
+**C1, the probe's fit keeps its elimination** (`protoC.js`, a scratch copy; not built).
+- While a probe lays its road, `fitWithHold` keeps its band elimination: the multipliers, the swaps and the reduced
+  band. It is kept by the samples it fits at and the free points, which are the same for every probe of a drag.
+- It then replays that elimination, in the same order, on the next right-hand side.
+- checked: `measC2.out`, bpeq of the branch against the copy:
+  - 14 of 14 tracks the same;
+  - the 54 drag probes the same;
+  - the 2,088-probe sweep the same.
+
+  **Exact.**
+- checked: `measC2.out`, "stages on C": 1.294 ms a probe.
+  - The fit fell to 0.204 ms, from 0.26 to 0.32 on the branch.
+  - The 200 m after fell to 0.188, from 0.21; its own fits gain little.
+  - So **about 0.12 to 0.17 ms a probe**.
+- inferred, from the session: the median needs the rolling p95 down from 6.95 to about 6.6 ms, so about 0.35 ms a move.
+  C1 alone would bring the median to about 1.66, not 1.6. And nothing in C touches the one reading over 1.85 (2.05, the
+  session's first pair), which looks like p95 noise of ±0.5 ms on 60 moves.
+- **Not measured:** the replay of C1 failed: I gave `replay.js` a relative path, which `require` reads as a package
+  name. The C1 half of the drag split was cut by the stop.
+
+**C2, the rolling road's window search (its turning reads):** not measured.
+- From §1: the rolling road costs about 0.7 ms a move more than the early road at the median, on the branch (`measC.out`
+  split, warm against early).
+- How much of that is the turning reads is the measurement owed.
+
+**Stopped by the driving condition (checked: tasklist 13:18:49Z → `"Content Manager.exe"`).**
+- The C1 run was queued at 13:16Z, before the condition arrived at 13:18:38Z. It waited behind O's exclusive hold, then
+  took a normal slot at **13:18:43Z, inside his driving window**.
+- I stopped it at about 13:18:5xZ (TaskStop). No process of it was left (a WMI search for its command lines found
+  none). heavy-run reports its lock dead and hands it on.
+- So about 10 to 20 s of my run overlapped Content Manager. That is a slip: I had not checked the tasklist before the
+  queued run took its slot, because the condition did not exist yet when I queued it.
+- The label printed whole in that lock: "pane E: L280 step C prototype, exactness and cost (normal slot)". So quoting
+  inside a `.cmd` file works.
+
+**What I propose:**
+1. When the tasklist is clear: measure C2, and C1's split. One normal-slot run, the tasklist checked before it.
+2. Then build only what the two together show reaching ~0.35 ms a move, each exact by bpeq, with its own rows and
+   mutants.
+3. If they do not reach it, the answer is the registered unwelcome one. A + B (4393a07) stay as a real, exact gain:
+   −14.7% on the rolling p95, the median 1.91 → 1.69, base 3 of 8 red → branch 1 of 8. But no room under 2× without a
+   cost elsewhere.
+
 ## 5. Corrections so far
 
 - My first profiler script lost a backslash in the shell (`.replace(/\\/g …)` collapsed). I rewrote it with the file

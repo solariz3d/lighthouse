@@ -1,0 +1,8 @@
+base {"cold95":6.8,"warm95":5.26,"early95":3.62,"ratioCold":1.879,"ratioWarm":1.452,"coldMed":5.23,"warmMed":3.67,"earlyMed":2.92}
+branch {"cold95":7.28,"warm95":4.91,"early95":4.11,"ratioCold":1.77,"ratioWarm":1.193,"coldMed":5.11,"warmMed":3.83,"earlyMed":3.27}
+base {"cold95":7.56,"warm95":5.03,"early95":4.08,"ratioCold":1.852,"ratioWarm":1.233,"coldMed":5.47,"warmMed":3.78,"earlyMed":2.99}
+branch {"cold95":8.24,"warm95":4.86,"early95":4.18,"ratioCold":1.97,"ratioWarm":1.161,"coldMed":5.9,"warmMed":3.81,"earlyMed":2.98}
+base {"cold95":7.83,"warm95":5.86,"early95":4.04,"ratioCold":1.94,"ratioWarm":1.453,"coldMed":5.76,"warmMed":4.31,"earlyMed":3.05}
+branch {"cold95":7,"warm95":5.54,"early95":5.08,"ratioCold":1.379,"ratioWarm":1.091,"coldMed":5.41,"warmMed":4.46,"earlyMed":3.55}
+base {"cold95":8.61,"warm95":5.95,"early95":3.91,"ratioCold":2.201,"ratioWarm":1.52,"coldMed":5.58,"warmMed":4.56,"earlyMed":2.96}
+branch {"cold95":7.2,"warm95":5,"early95":4.34,"ratioCold":1.66,"ratioWarm":1.152,"coldMed":5.08,"warmMed":4.1,"earlyMed":3.26}
