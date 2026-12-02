@@ -45,3 +45,15 @@ NEXT: chair dispatches one free pane when this ring lands; the pane rings the li
    undo: yes`. Without a named category it stays refused, as C built it. Reason: the CLAUDE.md tiers put installs, pushes and releases in
    prove it by category even when a backup makes them cheap to undo, so the two answers alone cannot decide those. One row red first.
 Then land on room main and install the one hook (`dev/shell/install.ps1 -Only tier-gate.js`), backup first, read back.
+
+## Amended 11:4x, the other half (his words 11:40: "we cant let it erode our build quality over time", after 11:39 "refreshing to work faster again damn but at the same time")
+The gate as landed stops OVER-testing. Erosion is the opposite drift: risky work labelled "just do it" to go fast. So:
+1. **The gate refuses under-tiering too:** a packet marked "just do it" (or "check it") whose named files or subject touch a prove-it area
+   is refused with the area named: `src/export/`, `src/core/`, saved-track formats, install, push, release, credentials, a hook or gate.
+   Overridable only by an Amended line saying why the touched part is visible and cheap to undo.
+2. **The review net is kept:** before each release, a reviewer reads every "just do it" and "check it" diff since the last review
+   (COMMITTEE.md:103), and the release runs the full suite once. The release packet names that review; the gate refuses a release packet
+   without it.
+3. **Registered falsifier, so erosion shows as a number:** `tier-time.js` also counts, per tier, the laps that came back wrong after
+   landing (a fix lap that names an earlier one). If just-do-it laps come back wrong more than 1 in 5 over a month, the line between tiers
+   is in the wrong place and gets moved, said to him with the count.
