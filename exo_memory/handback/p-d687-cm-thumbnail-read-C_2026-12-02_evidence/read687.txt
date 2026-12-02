@@ -1,0 +1,7 @@
+# ELYSIUM's installed ui/ (AC content/tracks, the first of 9 elysium folders by name; read-only, copied to scratch), read 2026-12-02
+preview.png 355x200 bytes 284288 first deflate block type 0 (0 = stored) colours 1 [["24,26,30,255",71000]]
+outline.png 365x192 bytes 280600 first deflate block type 0 (0 = stored) colours 2 [["0,0,0,0",67569],["255,255,255,255",2511]]
+# the 7 other elysium folders (the 9th entry is a .zip, not a folder): every preview.png 284288 bytes (stat), dated 2026-10-17..2026-11-03
+# CM: source cloned read-only at gro-ove/actools e5e5c94b8dee7511def0b670bfd5dbb233831c11 (2026-06-17), AssemblyInfo 0.8.2870.40271
+# his CM log 2026-12-02: 09:44:48.431: → [App:110] CreateAndRun_InitializeBase(): App version: 0.8.2895.40668 (x86, Windows 10)
+# display: system dpi 96, two screens 2560x1440 (GetDpiForSystem, Screen.AllScreens)
