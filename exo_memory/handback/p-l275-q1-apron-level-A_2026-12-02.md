@@ -180,3 +180,43 @@ Packet: `exo_memory/loop/packet_t180_release_0442_on_L_2026-12-02.md`, its head 
 - **Name check** (`namecheck.js`, 27 names) on the added lines: 0 hits. No word of his in any builder file, comment or the commit message.
 - **No picture was made.**
 - **No process of mine is left running.**
+
+## 6. The cap, as ruled 01:1x (packet `:111-131`, room c556c90a): the method, registered before any run
+
+Written before the sweep ran. Nothing below §6 was measured when this section was committed.
+
+**What is measured.** The plank's fall from the road on a bank's high side, F = the set slope + the roll the plank is turned by (`underskin.js levelRoll`,
+bounded at 30°). Row 31 fails where F is large, so the cap bounds F.
+
+**The instrument.** `l275/cap.js <tree>` (scratch), run on builder 8fea62c as committed, so there is no cap yet.
+- **The road:** row 31's own banked road, `extend(createDoc, { length: 60, family: 'bowl', first: { w: 20, c: 0, phi: b } })`. Width 2 m, the default and row 31's.
+- **Banks b:** 10°, 20°, 30°, and H, the steepest roll in his tracks. H is measured by `l275/bank.js` from the scratch copies (`l275/cp/tracks`) as the largest
+  |asin(L·up)| over the path's samples. If H is over 30°, the plank's roll is still bounded at 30° and I say so.
+- **Depths:** row 31's 2 and 3 m, and also the knob's ends, 1.2 m and the default 1.5 m. The cap must hold at the depth most tracks keep.
+  The figure is reported per depth as well, so the row-31-only figure (2 and 3 m) can be read separately.
+- **The sweep:** F from b (slope 0) up in 1° steps by setting slope = F − min(b, 30) straight into `layEdge`. The document's 30° slope limit is not
+  applied, because a 10° bank cannot otherwise reach the failing fall. The step between the last pass and the first fail is refined at 0.25°.
+- **Pass means every check row 31 makes on a banked road:**
+  - row 2 (the top faces the world's up; the run's normals point down);
+  - row 23 (each run point is down and in from the last);
+  - row 29 (≤ 5° in 0.3 m, ≤ 3° at the skin's join);
+  - row 25 (a run only flattens going in, within 1°, and the bottom stays ≥ 0.15 m off the road);
+  - the control (more than 20 plank rows read).
+- **The figure per bank** is the largest F at which every F' from b up to it passes, taken as the lowest over the four depths.
+
+**The controls.** The cap goes into `plankAt`, `hullScaleAt` and pass clearance's plank, as F ≤ cap. Then the three mutation harnesses
+(apron_mutation, underskin_mutation, core_apron_tunable_mutation) run through heavy-run twice:
+- with the cap at the lowest figure, where their controls must pass. If a control fails there, I bisect the cap down with the controls in 1° steps,
+  and that value replaces the figure.
+- with the cap set, at 3° under.
+
+**The cap:** 3° under the lowest figure, named in `underskin.js` with its table.
+
+**Predicted, before the run:**
+- The 30° bank's figure lies in the ruling's bracket, 45–50° (row 31 passes 15° on a 30° bank and fails 20°).
+- The figures on the other banks fall within 3° of it, because the break is a function of the fall, not of the bank.
+
+**Falsifier (any one fires):**
+- The figures across the four banks spread more than 5°. Then "a fall from the road" is the wrong unit for the cap, and I say so before building.
+- Row 31's own cases at depths 2 and 3 m on the 30° bank do not reproduce today's result (15° passes, 20° fails).
+- A control fails at the final cap.
