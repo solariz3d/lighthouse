@@ -129,3 +129,4 @@ tentative yes. Both go forward on branches with pictures for his eye before anyt
 - 05:56 (L): "but wait, we only tested those values as ones that worked, doesnt mean others dont" [Right. apron.js:97-103: wheelCaught matches ONE recorded wheel drop (0.86 m out, 0.31 m under, within 0.1 m). It is "as the default does", not a measured failure edge. The clamp is withdrawn.]
 - 05:57 (L): "just make the gen system how I see it and want it first, then when I make the track I will test it. I wager it will still work" [The build is the mirror as drawn, no clamp, then his test track.]
 - 05:58 (L): "but see just reminding you, not just the track, but the generation system itself"
+- 06:32 (L), on A's before/after picture (handback/p-l279-measure-A_2026-12-02_evidence/midbank_mirror_vs_0442.png): "image looks good"
