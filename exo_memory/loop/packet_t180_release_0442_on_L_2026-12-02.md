@@ -1,0 +1,97 @@
+# Packet L275 (on L; three builds in parallel, then one landing): his three answers, the comment sweep, release 0.4.42, install on L
+
+**His word, 00:24** (verbatim in `briefs/lighthouse_the_room.md`): "do the new release when all of this is in, then i am
+testing it by making a new track."
+- "All of this" is four things: Q1, Q3, Q4 and L274 (the changelog without his quotes).
+- **Q2 (the bankplan cache, 57c2a96) is NOT in.** It is unanswered.
+- His answers of 00:15 and 00:22 are verbatim in `briefs/t180_sculpt_even.md` and `briefs/t180_unmakeable_shapes.md`.
+- **Every changelog line and release note in this packet: no quote of him and no paraphrase of him as him**
+  (memory no-quotes-in-changelogs; L274). His words stay in the room only, never in a builder file or commit message.
+- Base for every builder role: builder origin `main` **98ff3b0** (v0.4.41). Each role works on its own branch in its own
+  worktree.
+- Each builder registers its proving rows before the code, runs the tests of the files it touches plus the harnesses
+  those name, and does not run the whole suite. The whole suite runs once, at the landing.
+
+## Role Q1 (builder A; reader B): the apron's slope is measured from level
+
+- **His answer:** level. Today the slope is measured "down from the road's lateral" (`app/core/coreshell.js:1272`), so on a
+  banked turn 0° tilts with the bank. B measured it on D683: §4 of `handback/p-d683-read-B_2026-12-01.md`, "a banked turn
+  at 0° (road-relative, as built)".
+- **The change:** the apron's Slope is measured from level, against gravity. 0° is a flat, level shelf on either side
+  of any bank; 30° drops 30° below level on either side.
+  - On a flat road, every export is byte-equal to today's.
+  - The Track ▸ Edge apron menu text says "from level".
+  - The CHANGELOG line states the change plainly.
+- **Questions to answer in the plan:**
+  - Is a saved track that set a slope under the old meaning re-read, or kept? Say which, and why.
+  - On a cupped road, where is the edge measured?
+  - Does a slope steeper than the road's own fall on the low side still catch a wheel? B §4 said about 60° on a 30°
+    bank under the old meaning.
+- **Rows:**
+  - flat road unchanged, byte for byte;
+  - on B's banked fixture, 0° level on both sides within 0.1°;
+  - preview = export;
+  - Undo and Redo bit for bit;
+  - his 27 tracks (D's copies are on D; on L, his tracks folder copied to scratch first) save the same when they never
+    set a slope.
+- **B reads** and uses it like him: builds a banked turn and sets 0°, 15° and 30°, with pictures.
+
+## Role Q3 (builder E; reader C after its L274 read): a new piece starts steady after a grab at the end
+
+- **His answer: yes.** The drift: after a grab or nudge that reaches the road's end, Extend carries what the grab put
+  there along the whole new piece. For example, 12 m sideways and 1.6 m up over 100 m after one width grab, or 40.5 m over
+  1,000 m after a sideways nudge (`handback/p-l270-read-ghost-E_2026-11-28.md` §4;
+  `handback/p-l270-n4a-files-C_2026-11-28.md` §5).
+  - The width already holds (`l264-extend-holds-width-b` 15e7d62, in 0.4.41). Do the same for what a grab adds.
+- **What must NOT change:** what the road itself was doing before any grab carries on. A circle with no handle touched
+  stays a circle (`src/core/extend.js:2`, `:114`). Only the part a grab or nudge added stops at the end, held at its end
+  value.
+  - If the code cannot tell the two apart, stop and say so before building.
+- **Rows:**
+  - E's §4 cases at 0 drift after the fix, and red on 98ff3b0;
+  - a constant turn with no grab, extended, byte-equal to today;
+  - the ghost still lies on the placed piece (L270's 34 ghost cases at 0 m);
+  - his tracks open and save the same.
+- **C reads** it, varying what E fixed.
+
+## Role Q4 (builder O; reader B after Q1): the builder's code comments, without his words
+
+- **His answer:** "I think so". A found the scope (`handback/p-l274-changelog-plain-A_2026-12-02.md` §5): 159 files, 297
+  dated references to the user, some quoting him.
+- **The change: COMMENTS ONLY.**
+  - Remove his words, references to him as a person, and room lap ids and room paths from comments in `src/`, `app/`,
+    `test/`, `scripts/` and `src-tauri/src`.
+  - Keep what a comment explains about the code, in plain words.
+- **No code token changes.** Prove it: for each changed `.js` file, the file with comments stripped is byte-equal before
+  and after. Use a tokenizer already in the repo, or node's own parser via `node --check` plus a strip script. Name the
+  method. For `.rs` files, do the same with a comment-stripping pass, or leave `.rs` out and say so.
+- **O starts now on 98ff3b0 and lands last.** At the landing it is rebased onto the merge of Q1 and Q3. Comment conflicts
+  are O's to resolve, with the same strip-equal proof after the rebase.
+- **B reads** it: samples 30 files, plus every file Q1 or Q3 touched; and greps the result for "the user", "his ",
+  "keeper", "L2", "D6" and the room's paths.
+
+## The landing (P)
+
+1. **Merge onto `main` 98ff3b0, in order:**
+   - L274 `l274-changelog-plain` (after C's read is CLEAN);
+   - Q1;
+   - Q3;
+   - Q4 rebased last.
+   
+   Each is merged only after its reader says CLEAN.
+2. **The whole suite once on the tip,** read by verdict. A functional red is a stop. A timing red is read against 98ff3b0
+   under one exclusive hold, interleaved, by the L270 rule. D642 is known at its bar on L.
+3. **His tracks** (copies in scratch): open and save the same as on 98ff3b0, except where Q1's answer above says a set
+   slope changes.
+4. **Version 0.4.42,** and a CHANGELOG section in plain words. B reviews the release commit (as at D684) for truth and
+   for no words of his.
+5. **Push `main`, tag `v0.4.42`, and `gh release create`** with the installer and the plain notes. Read each back, as at
+   D684 §6.
+6. **Then the release notes of v0.4.39 to v0.4.41 get C's plain text** (L274), each read back.
+7. **Install 0.4.42 on L**, as at L273:
+   - only after checking his app and game are not running;
+   - backups `.before-l275-0441` first;
+   - read back the hash and version.
+   - Do not launch his app. He is testing it by making a new track.
+
+Ring the librarian at each stop and at the end. Nothing is pushed to builder `main` before every reader is CLEAN.
