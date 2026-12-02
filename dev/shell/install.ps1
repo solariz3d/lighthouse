@@ -186,6 +186,9 @@ $files = @(
   # Lap W, W3 (2026-11-13): the body line, one line of facts at every start. Its registration ships in the same commit (below). Install
   # with -Only sessionstart-body.js; a full install would overwrite other drifted hooks (00_lap_w_spec.md:371).
   @{ From = 'consonance\hooks\sessionstart-body.js';      To = 'sessionstart-body.js' }
+  # D689 (2026-12-02): the seat's pinned carry, exo_memory/pinned/<seat>.md, word for word after a compaction and at a resume. Its registration
+  # ships in the same commit (below). Install with -Only sessionstart-pinned.js.
+  @{ From = 'consonance\hooks\sessionstart-pinned.js';    To = 'sessionstart-pinned.js' }
   # Added 2026-08-24 with its registration below, same commit, same reason as the two entries
   # above. This one is a PreToolUse gate, so it also needed Matcher support in $register -- an
   # unmatched PreToolUse hook fires on every tool call in the session.
@@ -335,6 +338,8 @@ $register = @(
   @{ Event = 'SessionStart';     Rel = 'sessionstart-state.js';       Runner = 'node' }
   # Lap W, W3: the body line, every source (startup, resume, compact), no matcher. It never blocks a start.
   @{ Event = 'SessionStart';     Rel = 'sessionstart-body.js';        Runner = 'node' }
+  # D689: the pinned carry; it serves sources compact and resume (it reads the source itself), no matcher. It never blocks a start.
+  @{ Event = 'SessionStart';     Rel = 'sessionstart-pinned.js';      Runner = 'node' }
   # L213: the usage ledger's wake row (a resume's cold-cache cost). Its turn rows ride settings.statusLine, registered by the block after the hook loop.
   @{ Event = 'SessionStart';     Rel = 'usage-ledger.js';             Runner = 'node' }
   # L214: the model-switch note, on the PreModelSwitch event (2.1.251; its input keys were probed on 2.1.330). No matcher: it sees every requested switch.

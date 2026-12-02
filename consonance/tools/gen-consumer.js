@@ -994,6 +994,7 @@ const STAYS_PRIVATE = {
   'librarian': 'per-seat, per-machine, by its own README',
   'loop': 'this record\'s registrations and rulings (one named file ships: SHIPS_FROM_PRIVATE above)',
   'map': 'per-seat, per-machine, by its own README',
+  'pinned': 'per-seat, like map/ and librarian/: each seat\'s own carry, written by that seat only and put back after a compaction (D689, sessionstart-pinned.js); a consumer\'s seats start with none',
   'third_place': 'already gitignored',
   'muscle_map.md': 'this collaboration\'s catalogue of its own catches',
   /* C's §4: the files that were in NEITHER column, found by subtracting both lists from the

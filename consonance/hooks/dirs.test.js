@@ -19,7 +19,7 @@ const { spawnSync } = require('child_process');
 
 const REPO = path.join(__dirname, '..', '..');
 const HOOKS = ['dev/shell/hooks/session-start.js', 'consonance/hooks/sessionstart-state.js', 'consonance/hooks/findings-return.js', 'consonance/hooks/sourced-stop.js', 'consonance/hooks/precompact-preserve.js',
-  'consonance/hooks/blind.js'];   // D273 lap 5 (cold read 2, B9): blind.js joined with the same block, verbatim; the block's own comment lists the first five
+  'consonance/hooks/blind.js', 'consonance/hooks/sessionstart-pinned.js'];   // D689: sessionstart-pinned.js joined with the same block, verbatim   // D273 lap 5 (cold read 2, B9): blind.js joined with the same block, verbatim; the block's own comment lists the first five
 const text = (h) => fs.readFileSync(path.join(REPO, h), 'utf8').replace(/\r\n/g, '\n');
 const blockOf = (t) => { const a = t.indexOf('// D273 dirs: begin'), b = t.indexOf('// D273 dirs: end'); return a < 0 || b < 0 ? null : t.slice(a, b + '// D273 dirs: end'.length); };
 /** consonanceDir from a hook's own block, run with this env (no hook body runs). */
