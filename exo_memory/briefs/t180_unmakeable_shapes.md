@@ -207,3 +207,6 @@ Asked (by the librarian, 08:54): 1 build it? 2 the slope grab, keep it? 3 slope 
 - OPEN for him after 0.4.42 (librarian, 01:1x): on a steep bank, a level apron set steep on the OUTER edge falls more than the hull can follow (A, handback/p-l275-q1-apron-level-A_2026-12-02.md §4); 0.4.42 caps it and says so. A hull for steep planks would be its own design. Not asked yet.
 - 2026-12-02 05:29 (L): his 0.4.42 test. On a banked turn the low-side apron does not mirror the high side ("if a tire clips off there is no apron to save it"). His words verbatim are in briefs/t180_sculpt_even.md (05:29). Measured in L279: loop/packet_t180_apron_low_side_L279_2026-12-02.md.
 - 06:40 (L): "one thing i forgot to mention every day lol, we still havent tested if tracks properly export to blender for the people that want that extra final hand made touch" [Planned for D, where Blender 5.2.3 is installed: loop/handoff_t180_2026-11-28-L.md, "12-02 06:4x".]
+
+## 2026-12-02 10:03 (D), Light thumbnails for every exported track
+- His words: see `loop/packet_t180_light_thumbnail_and_smooth_2026-12-02.md` (verbatim at its top). Smooth Light maps at any size; the builder draws each track's layout in the Light look for Content Manager.

@@ -1,0 +1,46 @@
+# Packet: smooth Light maps at any size, and every exported track gets a Light thumbnail (D, 2026-12-02 10:0x)
+
+**His words, 10:03:** "I like the bigger resolution images like that, but it also shows how unsmooth the image is when its higher res, we need
+to smooth out how it looks too, and make it so that the tracks can be seen at that size how it is drawn, we will use the same technique to
+create a thumbnail for each track the trackbuilder makes, so it will have these images, and drawn layout on the thumbnail in content
+manager, you see what I mean? Most of the time, it will be tiny and doesnt need the detail I am asking for now, but it should allow you to
+see it in higher resolution too with nice smoothing to support it, if you look at the artifact now you will see what I mean"
+
+What he looked at: https://claude.ai/artifact/52z5iSH2KR2ADXH19FnDqj (Elysium and Test 1, the mock-up's code and data drawn large).
+The look he chose: https://claude.ai/artifact/C2Z8kCRjPq86M2idjdsL5n, `project/Tracks.dc.html` (the Light map maker on eight tracks).
+
+## Why it is rough at size (read by the librarian)
+- The mock-up's tracks are sampled about every 45 m (Elysium: 552 points over 25 km), and each step is drawn as its own straight stroke,
+  depth-sorted one by one. Large, the steps show as facets, and every joint shows (butt caps, a separate casing per segment).
+- Small, none of that is visible, which is why it looked clean in the mock-up.
+
+## Part 1, the drawing (shared by the overlay and the builder): smooth at any size
+- Resample the line to a spacing set by the OUTPUT's pixel size (a centripetal Catmull-Rom through the points, or the builder's own exact
+  road where it exists), so a 2400 px image has no visible facets and a 200 px one wastes nothing.
+- Draw in runs, not single segments: a run of similar depth is one path with round joins, so no joints show; depth order is kept between
+  runs (where the road passes over itself).
+- Line widths, glow and the lit stretch scale with the output size, as the mock-up's do at 608 px.
+- Check by eye at 200, 600 and 2400 px on Elysium and Test 1 (pictures to the librarian before him).
+- The overlay (`Desktop/stream-overlay`, O is in it) takes the same drawing when Part 1 is done; one renderer, not two.
+
+## Part 2, the builder: the Light thumbnail in Content Manager
+Today (t180 main 2406936, `src/export/trackfiles.js:179-194`): `ui/outline.png` 365×192 is the road white on transparent; `ui/preview.png`
+355×200 is a plain backdrop ON PURPOSE. 2026-10-12, his ELYSIUM in Content Manager: CM lays outline.png over preview.png, and a road drawn
+into both showed two offset outlines. Do not repeat that.
+- **First, read how CM uses the two files** (its docs or source, and one of his tracks in CM's own folder), and say which file should
+  carry the Light drawing so it shows once: the Light map in preview.png with outline.png kept as CM wants it, or another way. That is
+  the design call; it goes to the librarian before building.
+- The drawing is made from the builder's EXACT road (the centreline and heights the export already has), the view chosen by the same
+  rule as the overlay (tilted only where it clears an overlap), in the Light look, still (no car).
+- Sizes: written larger than CM's default so it holds up when viewed big, antialiased (the export's own PNG writer, no new dependency;
+  supersample if its rasteriser is hard-edged). Name the size and the file size in the hand-back.
+- Every other exported file byte-equal on the fixtures and his tracks; only `ui/**/preview.png` (and outline.png if the design call says so)
+  change. Layouts (`src/export/layouts.js:76-77`) get theirs too.
+- Tier: check it. Red first: a test that the preview carries the road (drawn pixels, not a flat backdrop) and is the same for the same
+  track twice (deterministic).
+
+## Order
+Part 1 and Part 2's CM reading can run at once (different panes). Part 2's drawing waits for Part 1's renderer and the design call.
+It joins the next release with the mirrored apron and the AI-line fix. No install or release without his word.
+
+NEXT: chair dispatches Part 1 (one pane) and Part 2's CM reading (another pane) when this ring lands; each rings the librarian with pictures or the design call.
