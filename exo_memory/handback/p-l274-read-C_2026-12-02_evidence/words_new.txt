@@ -1,0 +1,39 @@
+control checked
+== "i think": substring lines 0; whole-word hits 0
+== "rlly": substring lines 0; whole-word hits 0
+== "tho": substring lines 87; whole-word hits 0
+== "ye": substring lines 61; whole-word hits 0
+== "lol": substring lines 0; whole-word hits 0
+== "kinda": substring lines 0; whole-word hits 0
+== "u": substring lines 101; whole-word hits 2
+   686: …dator orders its findings by (reason, s, u), so the order they arrive in does not…
+   1099: …  - Cross-sections as a turning angle ψ(u) that works past vertical.…
+== "lmao": substring lines 0; whole-word hits 0
+== "lmfao": substring lines 0; whole-word hits 0
+== "bro": substring lines 16; whole-word hits 0
+== "gonna": substring lines 0; whole-word hits 0
+== "wanna": substring lines 0; whole-word hits 0
+== "tbh": substring lines 0; whole-word hits 0
+== "idk": substring lines 0; whole-word hits 0
+== "imo": substring lines 0; whole-word hits 0
+== "yeah": substring lines 0; whole-word hits 0
+== "yep": substring lines 0; whole-word hits 0
+== "nah": substring lines 0; whole-word hits 0
+== "pls": substring lines 0; whole-word hits 0
+== "cuz": substring lines 0; whole-word hits 0
+== "goofy": substring lines 0; whole-word hits 0
+== "sorta": substring lines 0; whole-word hits 0
+== "ngl": substring lines 53; whole-word hits 0
+== "fr": substring lines 303; whole-word hits 3
+   755: …se was the shared `.picker` grid, `60px 1fr`: a `1fr` track will not shrink below …
+   755: …e shared `.picker` grid, `60px 1fr`: a `1fr` track will not shrink below its items…
+   755: …ne). The field column is now `minmax(0, 1fr)` and fields are held to their track; …
+== "rn": substring lines 199; whole-word hits 0
+== "doesnt": substring lines 0; whole-word hits 0
+== "dont": substring lines 0; whole-word hits 0
+== "cant": substring lines 0; whole-word hits 0
+== "wont": substring lines 0; whole-word hits 0
+== "isnt": substring lines 0; whole-word hits 0
+== "thats": substring lines 0; whole-word hits 0
+== "im": substring lines 192; whole-word hits 0
+== "ive": substring lines 122; whole-word hits 0

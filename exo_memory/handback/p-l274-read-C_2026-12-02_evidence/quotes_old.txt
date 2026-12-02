@@ -1,0 +1,92 @@
+quotes 261 on 168 lines; found in app/src code 174; found only in comments 35; not found 52
+
+-- found ONLY in comments (read each):
+  :16 "old tracks stay the same, it allows for new tracks to have the individual sides of width"  <- src/core/document.js:34:// wd (D677 (b); the user, 2026-11-26 23:00: "yes, old tracks stay the same, it allows for new tracks to have the individual sides of wi
+  :31 "the refactor looks good enough"  <- app/index.html:54:    /* L249, THE CHROME REFACTOR (the user, 2026-11-26 04:49: "the refactor looks good enough"; the spec is the lighthouse repo's briefs/t180_
+  :32 "yes handle colors per theme"  <- app/core/handles.js:136:// L244 (the user, 2026-11-26 02:23: "yes handle colors per theme"): every mark drawn in one of the field hues wears that field's theme 
+  :32 "I like the blur i think..."  <- app/core/markwindow.js:5:// L251 (the user, 2026-11-26 04:49, on the blur mock: "I like the blur i think..."): THE WINDOWS ARE ELEMENTS over the stage, no longe
+  :32 "way too cluttered"  <- app/core/secondtick.js:35:// L241 (the user, 2026-11-26, his screenshot "it is way too cluttered the UI representing the turns"): AT REST a mark is one small do
+  :195 "Grip 100%"  <- app/core/panel.js:560:  // at 100 (AC's own road, what every track has unless told otherwise) the line says nothing: "Grip 100%" under a field that reads 100 wa
+  :237 "At start"  <- app/install/index.js:4://   Assetto with its setting go into `more` (the page's ⋯ menu; without one, into root as before). At startup, with no folder remembered
+  :279 "Equation track"  <- app/test/core-readout-display.test.js:720:  // AMENDED (the column laid out for space): the "Equation track" heading is gone, the track line is the column's fir
+  :352 "ex…"  <- app/test/share-install.test.js:382:// A review found: the main Export's result was cut to "ex…" in the header note (cut on purpose, so the bar never overflows:
+  :414 "sigil look"  <- app/test/preview.test.js:712:  // the HUD names this surface "plain road" (it said "sigil look", which since 0.4.6 reads as the page's SIGIL look; the next test
+  :470 "look here"  <- app/test/sculpt-tools.test.js:43: *  rows on it would then fail on the lap, not on a defect: look here first. */
+  :503 "closed: bent the last 2 pieces (508 m) by up to 4.0 m"  <- app/core/closejob.js:19://     `report` is the one line the user reads ("closed: bent the last 2 pieces (508 m) by up to 4.0 m"). When none proves: converged fa
+  :507 "bubbles underwater"  <- app/test/sound-bands.test.js:4:// a place -28.3, an undo -30.4 and the loop close -20.2; the old tick, which read as "bubbles underwater", measured -45.7 alone.
+  :511 "holds above"  <- app/validate-ui/index.js:109:      // "holds above N km/h" (information): where the centreline faces the ground, the slowest speed that keeps the car on it
+  :519 "the track itself"  <- src/core/finish.js:434: * section of the track itself, it is the closed loop generator gaining the nuance".) THE CLOSED LAP BANKED, not only the road Finish add
+  :539 "no verdict"  <- app/test/core-bank-carry-mutation.test.js:68:// D352: a crashed inner run is no verdict. The stand-in puts the machine's crash (test/inner_run.js STANDIN) at th
+  :558 "No overlap and no red on the closed track"  <- app/test/overlap-lap.test.js:2:// On ELYSIUM's newest save, Close's preview said "No overlap and no red on the closed track" and the checker then said "lap FAIL
+  :567 "sigil look"  <- app/test/preview.test.js:712:  // the HUD names this surface "plain road" (it said "sigil look", which since 0.4.6 reads as the page's SIGIL look; the next test
+  :597 "after a sculpt … only the edited piece … uploaded"  <- app/test/preview.test.js:137:// (app/preview/renderer.js CHUNKS). This replaced "a sculpt uploads only the edited piece": a chunk is baked to world space, so
+  :643 "to show your cursor press ESC"  <- app/core/handles.js:540:  // (reported: no "to show your cursor press ESC" window): NO POINTER LOCK. The pointer used to be locked on a press so a drag never st
+  :652 "Grip 100%"  <- app/core/panel.js:560:  // at 100 (AC's own road, what every track has unless told otherwise) the line says nothing: "Grip 100%" under a field that reads 100 wa
+  :685 "sculpt (shape only)"  <- app/core/panel.js:772:  // the brush's "on" box, its mode and channel selects and its "sculpt (shape only)" box. In Sculpt a press on the road and a drag is the
+  :703 "Too short"  <- app/core/coreshell.js:848:    /** TO FLOOR: …and on the floor (height 0). Too short a piece is refused by name with the length that works (FLOOR_TOO_SHORT), as 
+  :721 "holds above N km/h"  <- app/validate-ui/index.js:109:      // "holds above N km/h" (information): where the centreline faces the ground, the slowest speed that keeps the car on it
+  :726 "heartline1 moved from undefined to 0"  <- app/core/centreline.js:39: * THE REASON IN THE USER'S WORDS (a refusal once named an internal field, "heartline1 moved from undefined to 0"). `d` is what routeM
+  :734 "1.47–1.51 km (p3), 1.48–1.51 km (p3)"  <- app/validate-ui/redgroups.js:18:// PLACES (a review of the first grouped list: "1.47–1.51 km (p3), 1.48–1.51 km (p3)" were two lines for one place). Each group 
+  :734 "N places"  <- app/core/coreshell.js:69:const overlapPlacesText = (ck, segs, o) => RG.placesText({ places: RG.groupReds(ck.overlaps, segs, o).flatMap((g) => g.places) });   //
+  :952 "Make…"  <- app/texmaker/index.js:10:// WHERE IT MOUNTS (proposed): the texture panel (app/texture/panel.js) gives each slot a "Make…" button that
+  :966 "not checked yet"  <- app/validate-ui/colour.js:27:// PENDING: a station not checked yet, while a drag is open (validation's result.pendingFrom). It is never shown as
+  :991 "exported…"  <- app/test/exportbanner.test.js:5://   2  follow, for the routes that report through one say(): "exporting", "building" or "writing" runs it, then "exported…" end
+  :1028 "red if wrong"  <- src/export/markers.js:1:// markers.js: the marker checks of docs/ARCHITECTURE.md §5c ("Checks before export (red if wrong)"), run on a scene
+  :1126 "test/*.test.js"  <- app/test/export-csp.test.js:1:// export-csp.test.js: node --test app/test/*.test.js
+  :1264 "Make…"  <- app/texmaker/index.js:10:// WHERE IT MOUNTS (proposed): the texture panel (app/texture/panel.js) gives each slot a "Make…" button that
+  :1337 "nullnull"  <- app/test/palette-fakedom.js:3:// String(argument), so a stray null becomes the text "null" here exactly as it does in the WebView (a review's "nullnull").
+  :1348 "0 jumps"  <- app/test/validate-ui-jumps.test.js:11:// A reported issue (2026-09-27): "The counter says '0 jumps' with a jump
+
+-- not found in app/ or src/ (read each):
+  :12 "the miss match between the in game export having the apron, and then it doesnt show in the preview in track builder"
+  :13 "it works tho just needs more room to tweak"
+  :69 "place the climb with Extend first"
+  :71 "from at most 628.5, got 500"
+  :71 "447 m still holds: from at least 553"
+  :88 "no preview of this piece: the candidate must extend the placed track"
+  :141 "AC_TIME_1 tilts 15° from level"
+  :161 "Only the selected pieces"
+  :177 "Build view · plain road (L)"
+  :185 "at 15645–16487, 17797–18651 and 19773–19789 m"
+  :279 "T-180 Track builder"
+  :279 "open · last extend 0 ms"
+  :289 "low overhead"
+  :333 "the bank on the lap stopped about 5% past its smoothness limit at one point (p4)"
+  :345 "Requires Custom Shaders Patch (CSP)"
+  :345 "Not built"
+  :358 "another road passes less than 1 m over this one here"
+  :387 "the range must have b > a, got [200, 200]"
+  :413 "CHASE VIE…"
+  :498 " opens a small box holding the fields it always had, with its button. The left column keeps the track line, Undo and Redo, length, turn, cli"
+  :498 " box) are folded under "
+  :507 "a glass ting"
+  :522 "key-up KeyW came 2.9 s late (host late)"
+  :522 "Host late"
+  :538 "the named test never reported: the mutant was NOT TESTED"
+  :539 "native crash 3221225477 in <file>: the mutant was NOT TESTED"
+  :558 "The lap fails: the car leaves the road at 23.93 km"
+  :582 "new road from the end to the start (moves nothing)"
+  :585 "tightest at this width: 24.2 m"
+  :605 "preview centre shows road"
+  :606 "a gap in the road well before the head stays red through two appends in a row"
+  :613 "undid: the start line or grid moved"
+  :613 "undid: piece p43 placed"
+  :640 "needs at least 2503 m"
+  :651 "2 pieces · 300 m · turn +60.0° · climb 0.0° · plain"
+  :671 "Grip like…"
+  :673 "Grip like…"
+  :678 "Holds the car only above N km/h"
+  :694 "can't close using only the last N m (pX–pY): ... widen the window or reshape the end"
+  :719 "the jump is red"
+  :724 "a language of pieces"
+  :735 "the road overlaps itself (32): at 1.40–1.43 km (p3), ...; the road rolls too fast (1): ..."
+  :750 "(p1–p2)"
+  :763 "too narrow for a two-column grid"
+  :774 "Width like…"
+  :780 "Pieces (paused)"
+  :913 "lag until the first piece is put down"
+  :920 "FIXTURE FILE CHANGED"
+  :970 "two roads are stacked less than 2 m apart here"
+  :1282 "Starter phrases"
+  :1310 "planned, not built"
+  :1326 "skip self-intersection check"
