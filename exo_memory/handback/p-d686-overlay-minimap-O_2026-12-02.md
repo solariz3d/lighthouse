@@ -277,3 +277,13 @@ What I see, for the librarian to check by eye:
 
 SOURCES: the packet's amended sections at b1ed508f; stream-overlay `git log` (992ce40 → 932bc06); `trace_probe.py`,
 `snapshot2.py`, `mut.py` output; the pictures in `pics2`; `py -m unittest discover -s tests`; `/status`, `/map`, `ls maps/`.
+
+## Framing, for the 10:07 note (chair 16:08Z)
+
+The height step made no new framing choice. The overlay's existing fit is the no-stretch, no-crop one:
+- checked: `web/overlay.js` `MapWidget.prototype.prepare` → `s = Math.min((w - 2 * pad) / sw, (h - 2 * pad) / sh)`;
+- that is one scale for both axes, centred, with a 22k px margin;
+- Coast (wider than tall) therefore fits its width, with empty space above and below (see `compare_coast_elysium.png`).
+
+Rotating the long axis onto the frame and line width that follows road density were not built here. They arrive with P's
+drawing, routed by the librarian.
