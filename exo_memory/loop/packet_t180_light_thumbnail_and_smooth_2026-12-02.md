@@ -89,3 +89,15 @@ Part 1 holds: the six pictures and the before/after crop read by the librarian (
 - **Then in parallel:** O puts the module in the overlay (master-size base cached once per track, scaled down with high-quality
   smoothing, car live on top: the 10:06 amendment); a builder pane writes Part 2: the raster painter for the plan (no canvas in the
   exporter, P §5) into `ui/outline.png` at 730 × 384, as ruled 10:1x.
+
+## Cut down 10:3x, his words 10:32: "what about this takes so long? Do we need to extensively test the shit instead of building it straight up to see if we can? I feel like the tests waste way too much time for what they give, instead of testing a little, build, if its wrong do more tests, not wait hours only for it to come back wrong"
+His catch, and the tier rule agrees (CLAUDE.md: a visible change is "just do it" or "check it"; his eyes check it in seconds). I loaded
+visible drawing work with a check set of five tracks at three sizes, pictures to me before each step, and a serial order. Now:
+- **Overlay: just do it.** P hands the module as it stands now (single line, paintCar) to O immediately; O puts it in the overlay with
+  master-then-scale and restarts it. Racing-line tracks get it at once. P's multi-line layout for Coast follows into the same overlay when
+  ready; no five-track check set, no picture round. He looks on his stream; what he sees wrong is fixed then.
+- **Framing (10:07):** built in by P with the multi-line step; one look at Coast and Miandros, not a check set.
+- **Builder thumbnail (Part 2): check it, lightly.** The painter is built and looked at once (one outline.png). The only automatic check
+  kept is the existing one that every other exported file is byte-equal (an export file he can't see by looking), plus the one test that
+  outline.png is drawn and identical twice. The release's full suite runs once, at the release.
+- Pictures to the librarian only where his eyes are not on it (the builder's outline before a release).
