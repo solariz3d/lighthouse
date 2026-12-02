@@ -52,7 +52,7 @@ function edgeInset(W, H, E, O, sideRoad, label, flip) {
   // the extension of the road's last segment past the edge (dashed), and the arc from it to the apron
   const ext = [E[0] + Math.cos(seg) * 2.4, E[1] + Math.sin(seg) * 2.4], r = 1.15;
   const a0 = seg, a1 = ap, steps = 24, arc = []; for (let i = 0; i <= steps; i++) { const a = a0 + wrap(a1 - a0) * i / steps; arc.push([E[0] + Math.cos(a) * r, E[1] + Math.sin(a) * r]); }
-  const mid = a0 + wrap(a1 - a0) / 2, lab = [E[0] + Math.cos(mid) * (r + 1.15), E[1] + Math.sin(mid) * (r + 1.15)];   // the label clear of both lines, on the arc's bisector
+  const mid = a0 + wrap(a1 - a0) / 2, lab = [E[0] + Math.cos(mid) * (r + 1.5), E[1] + Math.sin(mid) * (r + 1.5)];   // the label clear of both lines, on the arc's bisector
   const poly = (P) => P.map((p) => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ');
   const brk = Math.abs(deg(wrap(ap - seg))), shown = sec.breakDeg || brk;
   return { brk, svg: `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
@@ -61,18 +61,18 @@ function edgeInset(W, H, E, O, sideRoad, label, flip) {
     <line x1="${X(E[0])}" y1="${Y(E[1])}" x2="${X(ext[0])}" y2="${Y(ext[1])}" stroke="${DIM}" stroke-width="3" stroke-dasharray="10 8"/>
     <line x1="${X(E[0])}" y1="${Y(E[1])}" x2="${X(O[0])}" y2="${Y(O[1])}" stroke="${ACCENT}" stroke-width="12" stroke-linecap="round"/>
     <polyline points="${poly(arc)}" fill="none" stroke="${ACCENT}" stroke-width="3"/>
-    <text x="${X(lab[0])}" y="${Y(lab[1]) + 12}" text-anchor="middle" font-size="34" font-weight="700" fill="${ACCENT}">${f1(shown)}°</text>
-    <text x="${flip ? W - 18 : 18}" y="40" text-anchor="${flip ? 'end' : 'start'}" font-size="27" font-weight="600" fill="${TXT}">${label}</text>
+    <text x="${X(lab[0]) + (flip ? 26 : 0)}" y="${Y(lab[1]) + 12}" text-anchor="middle" font-size="34" font-weight="700" fill="${ACCENT}">${f1(shown)}°</text>
+    <text x="${flip ? W - 18 : 18}" y="${H - 16}" text-anchor="${flip ? 'end' : 'start'}" font-size="27" font-weight="600" fill="${TXT}">${label}</text>
   </svg>` };
 }
 
-const sw = 900, sh = 470, S = sectionSvg(sw, sh);
+const sw = 900, sh = 400, S = sectionSvg(sw, sh);
 const leftRoad = road.filter((p) => p[0] < L[0] + 4), rightRoad = road.filter((p) => p[0] > R[0] - 4);
-const inL = edgeInset(500, 225, L, OL, leftRoad, 'High side, enlarged', false), inR = edgeInset(500, 225, R, OR, rightRoad, 'Low side, enlarged', true);
+const inL = edgeInset(500, 190, L, OL, leftRoad, 'High side, enlarged', false), inR = edgeInset(500, 190, R, OR, rightRoad, 'Low side, enlarged', true);
 const labels = `
   <text x="${S.X(L[0]) - 10}" y="${S.Y(L[1]) - 34}" text-anchor="middle" font-size="28" font-weight="600" fill="${TXT}">high side</text>
   <text x="${S.X(R[0]) + 10}" y="${S.Y(OR[1]) + 52}" text-anchor="middle" font-size="28" font-weight="600" fill="${TXT}">low side</text>
-  <text x="${S.X(L[0]) - 10}" y="${sh - 70}" text-anchor="start" font-size="25" fill="${DIM}">road, 31 m across,</text><text x="${S.X(L[0]) - 10}" y="${sh - 40}" text-anchor="start" font-size="25" fill="${DIM}">banked ${f1(Math.abs(bank))}°</text>
+  <text x="${sw - 20}" y="60" text-anchor="end" font-size="25" fill="${DIM}">road, 31 m across,</text><text x="${sw - 20}" y="90" text-anchor="end" font-size="25" fill="${DIM}">banked ${f1(Math.abs(bank))}°</text>
   <text x="${S.X((L[0] + R[0]) / 2) + 10}" y="${S.Y(Math.min(...under.map((p) => p[1]))) + 40}" text-anchor="middle" font-size="26" fill="${DIM}">underside, ${sec.apronOpts.undersideDepthM} m deep</text>
   <text x="${S.X(OR[0]) + 6}" y="${S.Y(0) - 12}" text-anchor="end" font-size="22" fill="${DIM}">level</text>`;
 
@@ -81,18 +81,18 @@ const lapPanel = LAP ? `
     <h2>From a real lap</h2>
     <p class="lead">${LAP.lead}</p>
     <div class="row">${LAP.moments.map((m) => `<figure><img src="${m.img}"><figcaption><b>${m.side}</b> · ${m.caption}</figcaption></figure>`).join('')}</div>
-    <p class="note">Drawn from replay data on the builder's own 3D view: the dots are the car's four wheel centres from the replay, at the frame named. These are not game screenshots.</p>
+    <p class="note"><span class="dot a"></span>a wheel over the apron &nbsp; <span class="dot w"></span>a wheel on the road. Drawn from replay data: the car's four wheel centres from the replay, placed on the builder's own 3D view of the same track. These are not game screenshots.</p>
   </section>` : `<section class="p pending"><h2>From a real lap</h2><p class="lead">(this panel waits for the replay moments)</p></section>`;
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><title>zz-headless-test</title><style>
   html,body{margin:0;background:${BG};}
   body{width:1600px;font-family:Bahnschrift,'Segoe UI',sans-serif;color:${TXT};box-sizing:border-box;padding:56px 80px 0}
-  h1{font-size:80px;line-height:1;margin:0 0 16px;font-weight:700;letter-spacing:-.01em}
+  h1{font-size:72px;line-height:1;margin:0 0 12px;font-weight:700;letter-spacing:-.01em}
   h1 span{color:${ACCENT}}
   .sub{font-size:33px;color:${TXT};margin:0 0 6px;max-width:1300px;line-height:1.3}
   .brand{font-size:24px;color:${DIM};margin:0 0 24px}
-  .p{border-top:2px solid ${LINE};padding:24px 0 20px}
-  h2{font-size:42px;margin:0 0 12px;font-weight:700}
+  .p{border-top:2px solid ${LINE};padding:20px 0 14px}
+  h2{font-size:40px;margin:0 0 10px;font-weight:700}
   .lead{font-size:29px;line-height:1.38;margin:0 0 10px;max-width:1440px}
   .lead b{color:${ACCENT};font-weight:700}
   .second{font-size:27px;color:${DIM};margin:6px 0 0;max-width:1380px;line-height:1.35}
@@ -102,13 +102,13 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><title>zz-headles
   .cap b{color:${TXT}}
   .row{display:flex;gap:40px;margin-top:10px}
   figure{margin:0;flex:1}
-  figure img{width:100%;border-radius:10px;display:block}
+  figure img{width:100%;height:300px;object-fit:cover;object-position:50% 50%;border-radius:10px;display:block}
   figcaption{font-size:24px;color:${DIM};margin-top:10px;line-height:1.35}
   figcaption b{color:${TXT}}
-  .note{font-size:22px;color:${DIM};margin:14px 0 0}
+  .note{font-size:22px;color:${DIM};margin:14px 0 0;line-height:1.4}.dot{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:3px solid #15171C}.dot.a{background:${ACCENT}}.dot.w{background:#fff}
   .tweak{display:flex;gap:56px;margin-top:6px}
-  .tweak div{font-size:28px;line-height:1.3}
-  .tweak b{display:block;font-size:44px;color:${TXT};font-weight:700}
+  .tweak div{font-size:27px;line-height:1.3}
+  .tweak b{display:block;font-size:38px;color:${TXT};font-weight:700}
   .tweak span{color:${DIM};font-size:24px}
   .pending{opacity:.5}
 </style></head><body>
@@ -127,8 +127,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><title>zz-headles
   </section>
   ${lapPanel}
   <section class="p">
-    <h2>What you can tweak</h2>
-    <p class="second" style="margin:0 0 18px">Track ▸ Edge apron, per track:</p>
+    <h2>What you can tweak <span style="font-size:28px;font-weight:400;color:${DIM}">· Track ▸ Edge apron, per track</span></h2>
     <div class="tweak">
       <div><b>Width</b>0 to 10 m<br><span>default 2 m · 0 turns it off</span></div>
       <div><b>Slope</b>0 to 30°<br><span>measured from level</span></div>

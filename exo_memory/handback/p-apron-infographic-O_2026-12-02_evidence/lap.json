@@ -1,0 +1,15 @@
+{
+ "lead": "Two moments from a real drive on a banked test track. Each time a wheel crossed the edge the apron held it: in 5,644 wheel-frames, no wheel went under the road, the apron or the hull.",
+ "moments": [
+  {
+   "img": "moment_H3_460.png",
+   "side": "High side",
+   "caption": "10° of bank, 404 km/h. The left wheels ride the level apron, the front one 0.36 m above it, as on the road."
+  },
+  {
+   "img": "moment_L2_632.png",
+   "side": "Low side",
+   "caption": "34° of bank, 673 km/h. The right wheels ride the apron as it falls about 64° below level, the front one 0.26 m above it."
+  }
+ ]
+}

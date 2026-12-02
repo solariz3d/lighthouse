@@ -1,0 +1,575 @@
+{
+ "start": {
+  "docStart": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "heading": 0,
+   "pitch": 0
+  },
+  "pathS0": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "T": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "gridPoint": {
+  "replay": [
+   -0.03,
+   0,
+   43.04
+  ],
+  "builderPathAtS43": [
+   0,
+   0,
+   44
+  ],
+  "builderSurfaceY": {
+   "kind": "road",
+   "y": 0.0001075074341007018,
+   "n": [
+    0.0035835581266506255,
+    0.9999935790349622,
+    0
+   ]
+  }
+ },
+ "offCentre": {
+  "replayRoadPoint": [
+   14.57,
+   2.521,
+   153.614
+  ],
+  "replayNormal": [
+   -0.2921,
+   0.9563,
+   -0.0081
+  ],
+  "builder": {
+   "kind": "road",
+   "y": 2.521,
+   "n": [
+    -0.2921,
+    0.9563,
+    -0.0081
+   ]
+  },
+  "dy": 0,
+  "normalAngleDeg": 0.58
+ },
+ "wheels": [
+  {
+   "crossing": "H1",
+   "frame": 349,
+   "wheel": "FL",
+   "over": "apron",
+   "heightAboveVerticalM": 0.381,
+   "alongNormalM": 0.381,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "H1",
+   "frame": 349,
+   "wheel": "FR",
+   "over": "road",
+   "heightAboveVerticalM": 0.402,
+   "alongNormalM": 0.384,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "H1",
+   "frame": 349,
+   "wheel": "RL",
+   "over": "apron",
+   "heightAboveVerticalM": 0.37,
+   "alongNormalM": 0.37,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "H1",
+   "frame": 349,
+   "wheel": "RR",
+   "over": "road",
+   "heightAboveVerticalM": 0.401,
+   "alongNormalM": 0.384,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "H1",
+   "frame": 328,
+   "wheel": "FL",
+   "over": "apron",
+   "heightAboveVerticalM": 0.381,
+   "alongNormalM": 0.381,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "H1",
+   "frame": 328,
+   "wheel": "FR",
+   "over": "road",
+   "heightAboveVerticalM": 0.404,
+   "alongNormalM": 0.388,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "H1",
+   "frame": 328,
+   "wheel": "RL",
+   "over": "apron",
+   "heightAboveVerticalM": 0.387,
+   "alongNormalM": 0.387,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "H1",
+   "frame": 328,
+   "wheel": "RR",
+   "over": "road",
+   "heightAboveVerticalM": 0.387,
+   "alongNormalM": 0.372,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "H2",
+   "frame": 414,
+   "wheel": "FL",
+   "over": "road",
+   "heightAboveVerticalM": 0.417,
+   "alongNormalM": 0.389,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "H2",
+   "frame": 414,
+   "wheel": "FR",
+   "over": "road",
+   "heightAboveVerticalM": 0.419,
+   "alongNormalM": 0.391,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "H2",
+   "frame": 414,
+   "wheel": "RL",
+   "over": "apron",
+   "heightAboveVerticalM": 0.36,
+   "alongNormalM": 0.36,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "H2",
+   "frame": 414,
+   "wheel": "RR",
+   "over": "road",
+   "heightAboveVerticalM": 0.402,
+   "alongNormalM": 0.375,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "H2",
+   "frame": 401,
+   "wheel": "FL",
+   "over": "apron",
+   "heightAboveVerticalM": 0.374,
+   "alongNormalM": 0.374,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "H2",
+   "frame": 401,
+   "wheel": "FR",
+   "over": "road",
+   "heightAboveVerticalM": 0.415,
+   "alongNormalM": 0.39,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "H2",
+   "frame": 401,
+   "wheel": "RL",
+   "over": "apron",
+   "heightAboveVerticalM": 0.38,
+   "alongNormalM": 0.38,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "H2",
+   "frame": 401,
+   "wheel": "RR",
+   "over": "road",
+   "heightAboveVerticalM": 0.392,
+   "alongNormalM": 0.368,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "H3",
+   "frame": 460,
+   "wheel": "FL",
+   "over": "apron",
+   "heightAboveVerticalM": 0.357,
+   "alongNormalM": 0.357,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "H3",
+   "frame": 460,
+   "wheel": "FR",
+   "over": "road",
+   "heightAboveVerticalM": 0.501,
+   "alongNormalM": 0.452,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "H3",
+   "frame": 460,
+   "wheel": "RL",
+   "over": "apron",
+   "heightAboveVerticalM": 0.377,
+   "alongNormalM": 0.377,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "H3",
+   "frame": 460,
+   "wheel": "RR",
+   "over": "road",
+   "heightAboveVerticalM": 0.403,
+   "alongNormalM": 0.364,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "H3",
+   "frame": 452,
+   "wheel": "FL",
+   "over": "apron",
+   "heightAboveVerticalM": 0.36,
+   "alongNormalM": 0.36,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "H3",
+   "frame": 452,
+   "wheel": "FR",
+   "over": "road",
+   "heightAboveVerticalM": 0.434,
+   "alongNormalM": 0.394,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "H3",
+   "frame": 452,
+   "wheel": "RL",
+   "over": "apron",
+   "heightAboveVerticalM": 0.388,
+   "alongNormalM": 0.388,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "H3",
+   "frame": 452,
+   "wheel": "RR",
+   "over": "road",
+   "heightAboveVerticalM": 0.374,
+   "alongNormalM": 0.34,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "L1",
+   "frame": 538,
+   "wheel": "FL",
+   "over": "road",
+   "heightAboveVerticalM": 0.381,
+   "alongNormalM": 0.381,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "L1",
+   "frame": 538,
+   "wheel": "FR",
+   "over": "road",
+   "heightAboveVerticalM": 0.365,
+   "alongNormalM": 0.364,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "L1",
+   "frame": 538,
+   "wheel": "RL",
+   "over": "road",
+   "heightAboveVerticalM": 0.377,
+   "alongNormalM": 0.376,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "L1",
+   "frame": 538,
+   "wheel": "RR",
+   "over": "apron",
+   "heightAboveVerticalM": 0.388,
+   "alongNormalM": 0.304,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "L1",
+   "frame": 545,
+   "wheel": "FL",
+   "over": "road",
+   "heightAboveVerticalM": 0.387,
+   "alongNormalM": 0.386,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "L1",
+   "frame": 545,
+   "wheel": "FR",
+   "over": "apron",
+   "heightAboveVerticalM": 0.425,
+   "alongNormalM": 0.323,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "L1",
+   "frame": 545,
+   "wheel": "RL",
+   "over": "road",
+   "heightAboveVerticalM": 0.363,
+   "alongNormalM": 0.362,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "L1",
+   "frame": 545,
+   "wheel": "RR",
+   "over": "apron",
+   "heightAboveVerticalM": 0.446,
+   "alongNormalM": 0.341,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "L2",
+   "frame": 632,
+   "wheel": "FL",
+   "over": "road",
+   "heightAboveVerticalM": 0.369,
+   "alongNormalM": 0.35,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "L2",
+   "frame": 632,
+   "wheel": "FR",
+   "over": "apron",
+   "heightAboveVerticalM": 0.595,
+   "alongNormalM": 0.263,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "L2",
+   "frame": 632,
+   "wheel": "RL",
+   "over": "road",
+   "heightAboveVerticalM": 0.378,
+   "alongNormalM": 0.359,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "L2",
+   "frame": 632,
+   "wheel": "RR",
+   "over": "apron",
+   "heightAboveVerticalM": 0.581,
+   "alongNormalM": 0.258,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "L2",
+   "frame": 650,
+   "wheel": "FL",
+   "over": "road",
+   "heightAboveVerticalM": 0.389,
+   "alongNormalM": 0.362,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "L2",
+   "frame": 650,
+   "wheel": "FR",
+   "over": "apron",
+   "heightAboveVerticalM": 0.769,
+   "alongNormalM": 0.301,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "L2",
+   "frame": 650,
+   "wheel": "RL",
+   "over": "road",
+   "heightAboveVerticalM": 0.327,
+   "alongNormalM": 0.304,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "L2",
+   "frame": 650,
+   "wheel": "RR",
+   "over": "apron",
+   "heightAboveVerticalM": 0.902,
+   "alongNormalM": 0.354,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "L3",
+   "frame": 874,
+   "wheel": "FL",
+   "over": "road",
+   "heightAboveVerticalM": 0.64,
+   "alongNormalM": 0.25,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "L3",
+   "frame": 874,
+   "wheel": "FR",
+   "over": "none",
+   "heightAboveVerticalM": null,
+   "alongNormalM": null,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "L3",
+   "frame": 874,
+   "wheel": "RL",
+   "over": "road",
+   "heightAboveVerticalM": 0.686,
+   "alongNormalM": 0.269,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "L3",
+   "frame": 874,
+   "wheel": "RR",
+   "over": "none",
+   "heightAboveVerticalM": null,
+   "alongNormalM": null,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "L3",
+   "frame": 885,
+   "wheel": "FL",
+   "over": "none",
+   "heightAboveVerticalM": null,
+   "alongNormalM": null,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "L3",
+   "frame": 885,
+   "wheel": "FR",
+   "over": "none",
+   "heightAboveVerticalM": null,
+   "alongNormalM": null,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "L3",
+   "frame": 885,
+   "wheel": "RL",
+   "over": "none",
+   "heightAboveVerticalM": null,
+   "alongNormalM": null,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "L3",
+   "frame": 885,
+   "wheel": "RR",
+   "over": "none",
+   "heightAboveVerticalM": null,
+   "alongNormalM": null,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "end",
+   "frame": 1403,
+   "wheel": "FL",
+   "over": "none",
+   "heightAboveVerticalM": null,
+   "alongNormalM": null,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "end",
+   "frame": 1403,
+   "wheel": "FR",
+   "over": "none",
+   "heightAboveVerticalM": null,
+   "alongNormalM": null,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "end",
+   "frame": 1403,
+   "wheel": "RL",
+   "over": "none",
+   "heightAboveVerticalM": null,
+   "alongNormalM": null,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "end",
+   "frame": 1403,
+   "wheel": "RR",
+   "over": "none",
+   "heightAboveVerticalM": null,
+   "alongNormalM": null,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "end",
+   "frame": 1405,
+   "wheel": "FL",
+   "over": "none",
+   "heightAboveVerticalM": null,
+   "alongNormalM": null,
+   "replayOverApron": true
+  },
+  {
+   "crossing": "end",
+   "frame": 1405,
+   "wheel": "FR",
+   "over": "none",
+   "heightAboveVerticalM": null,
+   "alongNormalM": null,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "end",
+   "frame": 1405,
+   "wheel": "RL",
+   "over": "none",
+   "heightAboveVerticalM": null,
+   "alongNormalM": null,
+   "replayOverApron": false
+  },
+  {
+   "crossing": "end",
+   "frame": 1405,
+   "wheel": "RR",
+   "over": "none",
+   "heightAboveVerticalM": null,
+   "alongNormalM": null,
+   "replayOverApron": true
+  }
+ ]
+}
