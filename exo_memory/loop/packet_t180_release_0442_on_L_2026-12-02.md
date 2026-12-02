@@ -107,3 +107,25 @@ Ring the librarian at each stop and at the end. Nothing is pushed to builder `ma
 - **The bank and cup after a grab (E §4) are NOT in 0.4.42.** They run on today too, on 98ff3b0 as well. It is the same
   kind of drift, but it needs its own guard (`extend.js:1156`, older tracks' rolling heads). It goes to him as a question
   after the release, held in `briefs/t180_sculpt_even.md`.
+
+## Ruled 01:1x, after A's Q1 build (`handback/p-l275-q1-apron-level-A_2026-12-02.md`, git-blob 1e245de5; §1, §4 read)
+
+- **A's fourth answer stands:** a track that never sets a slope keeps today's road-relative 25°, byte for byte. Only a SET
+  slope is measured from level.
+  - Reason: his 11-29 10:06 word that the aprons stay as they were until he tweaks them
+    (`briefs/t180_unmakeable_shapes.md:185`).
+  - The menu says it: unset follows the road's tilt.
+- **Row 31: option 2, a cap, with the cap MEASURED rather than picked.**
+  - The plank's fall from the road is capped where the hull rule still holds. On the fixture that is between 45° (passes:
+    15° on a 30° bank) and 50° (fails).
+  - A finds the largest fall at which row 31 and the three mutation harnesses' controls pass, on banks of 10°, 20°, 30°
+    and the steepest bank in his tracks. A sets the cap 3° under the lowest of those, and names it.
+- **When the cap binds, the plank is shallower than the set number.** The page must say so in plain words at that turn,
+  in the Track ▸ Edge apron menu and the status line, with the angle it laid. The CHANGELOG line says it too, plainly.
+- **Option 1 (a hull for steep planks) is not in 0.4.42.** It is a question for him later, held with the bank question.
+- **Option 3 (land with a known break) is refused.** A hull rising into the skin is a broken export.
+- **Then B reads:**
+  - B uses it like him: a banked turn at 0°, 15° and 30°, set on both edges;
+  - B sees the cap's message on a 30° bank;
+  - B checks his tracks with no slope set are byte-equal;
+  - pictures.
