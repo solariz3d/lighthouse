@@ -21,3 +21,25 @@ At his word of 01:27 (verbatim in `briefs/lighthouse_the_room.md`): every change
 - `crossSessionInbound: "accept"` for the seats.
 - Native worktrees with `worktree.baseRef: "head"`.
 - Each of these lands in git (room code and the installer), and the D-side settings go in the list above as they are made.
+
+## Learn-from list (his 01:29: "not a switch, it is just to learn from them with things we might miss")
+
+From `research/codex_learn_2026-12-02.md` and `research/xai_coding_learn_2026-12-02.md` (agent-written, URLs cited). Ranked by
+the librarian; where BOTH platforms converge it ranks higher. Each item needs a check against native Claude Code before
+building (the Codex agent did not check that).
+1. **Hand-backs a machine checks** (both): a schema plus a status (completed, failed or cancelled), in place of a regex over
+   the trailer. Rows 2.20, 3.1.
+2. **"Done" judged by non-author reviewers, with a no-progress pause** (xAI /goal vote; Codex P0/P1 severity threshold). Our
+   second reader and claim check exist but are off. Rows 3.14, 3.15, 7.17.
+3. **Pinned verbatim carry across compaction** (both: Codex pinned history kept outside the budget; xAI compaction mode
+   settings). Our room-side carry is prose that the summary drops first. Rows 4.9, 4.10.
+4. **A budget that pauses, not kills** (both: xAI agent/token budget; Codex goal token budget). Row 2.19.
+5. **A worktree snapshot before delete, keep N** (Codex). Rows 5.7, 3.12.
+6. **Gate rules with match/not_match examples tested at load** (Codex), and **a changed hook skipped until re-approved**
+   (Codex). Rows 3.11, 3.12, 3.18.
+7. **A refusal brake:** stop a seat after 3 refusals in a row (Codex). Row 2.19.
+8. **Stuck-loop recovery as it happens** (xAI). Row 7.12.
+9. **An "interrupted" stamp distinct from "stale"** (Codex). Rows 2.14, 7.6.
+10. **Per-pair message limits; steer/queue/interject** (xAI). Row 2.10.
+Already ours or further: the board, wait-for-all, builder-does-not-land, fail-closed hooks (xAI fails open; Codex added a
+block option in 0.173), the git-carried record between machines.
