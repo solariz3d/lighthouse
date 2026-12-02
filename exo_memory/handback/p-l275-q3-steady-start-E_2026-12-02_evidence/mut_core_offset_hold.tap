@@ -1,0 +1,115 @@
+TAP version 13
+# Subtest: CONTROL: the offset hold's row file passes on an unmutated copy of src/, tools/ and app/
+ok 1 - CONTROL: the offset hold's row file passes on an unmutated copy of src/, tools/ and app/
+  ---
+  duration_ms: 1423.8065
+  type: 'test'
+  ...
+# Subtest: a crashed inner run reads NOT TESTED, never a verdict (the crash stand-in)
+ok 2 - a crashed inner run reads NOT TESTED, never a verdict (the crash stand-in)
+  ---
+  duration_ms: 348.8271
+  type: 'test'
+  ...
+# Subtest: mutant O1 the offsets are never held: they go on at the grab's slope, as before: applied, and caught
+ok 3 - mutant O1 the offsets are never held: they go on at the grab's slope, as before: applied, and caught
+  ---
+  duration_ms: 1194.3652
+  type: 'test'
+  ...
+# O1 the offsets are never held: they go on at the grab's slope, as before: 5 of 9 run tests failed
+# Subtest: mutant O2 a typed offset is held at the head's value instead of reached: applied, and caught
+ok 4 - mutant O2 a typed offset is held at the head's value instead of reached: applied, and caught
+  ---
+  duration_ms: 1405.4154
+  type: 'test'
+  ...
+# O2 a typed offset is held at the head's value instead of reached: 1 of 9 run tests failed
+# Subtest: mutant O3 only the sideways offset is held, the height goes on: applied, and caught
+ok 5 - mutant O3 only the sideways offset is held, the height goes on: applied, and caught
+  ---
+  duration_ms: 1775.9153
+  type: 'test'
+  ...
+# O3 only the sideways offset is held, the height goes on: 2 of 9 run tests failed
+# Subtest: mutant O4 the turn is held too (a clothoid brought to rest like an offset): applied, and caught
+ok 6 - mutant O4 the turn is held too (a clothoid brought to rest like an offset): applied, and caught
+  ---
+  duration_ms: 1489.2681
+  type: 'test'
+  ...
+# O4 the turn is held too (a clothoid brought to rest like an offset): 1 of 9 run tests failed
+# Subtest: mutant O5 a level head is held too (the hold's knots inserted after every head): applied, and caught
+ok 7 - mutant O5 a level head is held too (the hold's knots inserted after every head): applied, and caught
+  ---
+  duration_ms: 1394.1394
+  type: 'test'
+  ...
+# O5 a level head is held too (the hold's knots inserted after every head): 2 of 9 run tests failed
+# Subtest: mutant O6 an offsets-only hold ramps over the whole piece, not the first knot span: applied, and caught
+ok 8 - mutant O6 an offsets-only hold ramps over the whole piece, not the first knot span: applied, and caught
+  ---
+  duration_ms: 1254.1421
+  type: 'test'
+  ...
+# O6 an offsets-only hold ramps over the whole piece, not the first knot span: 2 of 9 run tests failed
+# Subtest: mutant O7 Turn by is told only of the width, not the offsets: applied, and caught
+ok 9 - mutant O7 Turn by is told only of the width, not the offsets: applied, and caught
+  ---
+  duration_ms: 1453.0525
+  type: 'test'
+  ...
+# O7 Turn by is told only of the width, not the offsets: 1 of 9 run tests failed
+# Subtest: mutant O8 layHold never lays the offsets: applied, and caught
+ok 10 - mutant O8 layHold never lays the offsets: applied, and caught
+  ---
+  duration_ms: 1241.6897
+  type: 'test'
+  ...
+# O8 layHold never lays the offsets: 5 of 9 run tests failed
+# Subtest: mutant O9 the held pair is not set again on the new first knot: applied, and caught
+not ok 11 - mutant O9 the held pair is not set again on the new first knot: applied, and caught
+  ---
+  duration_ms: 1480.0262
+  type: 'test'
+  location: 'C:\\Consonance\\t180-wt-e-l275\\test\\core_offset_hold_mutation.test.js:61:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT CAUGHT: 9 pass, 0 fail'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\Consonance\t180-wt-e-l275\test\core_offset_hold_mutation.test.js:72:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# O9 the held pair is not set again on the new first knot: 0 of 9 run tests failed
+# Subtest: mutant O10 the joint is not held: rampControl overwrites the head's value and slope too: applied, and caught
+ok 12 - mutant O10 the joint is not held: rampControl overwrites the head's value and slope too: applied, and caught
+  ---
+  duration_ms: 1138.6853
+  type: 'test'
+  ...
+# O10 the joint is not held: rampControl overwrites the head's value and slope too: 5 of 9 run tests failed
+# Subtest: mutant O11 the offsets come to rest at 0, not at the head's value: applied, and caught
+ok 13 - mutant O11 the offsets come to rest at 0, not at the head's value: applied, and caught
+  ---
+  duration_ms: 1256.7194
+  type: 'test'
+  ...
+# O11 the offsets come to rest at 0, not at the head's value: 5 of 9 run tests failed
+1..13
+# tests 13
+# suites 0
+# pass 12
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16921.5385

@@ -1,0 +1,4 @@
+{"tree":"base","case":"f cheap, l at head (as shown)","ghostStationsOnNewPiece":97,"shared":5,"sharedWorstM":0,"linearWorstM":0,"linearAt":2100,"placedSpacingIn2000to2030":[2]}
+{"tree":"base","case":"control: turn 60/100 typed, no offset","ghostStationsOnNewPiece":97,"shared":5,"sharedWorstM":0.000295,"linearWorstM":0.004353,"linearAt":2079.08,"placedSpacingIn2000to2030":[2]}
+{"tree":"branch","case":"f cheap, l at head (as shown)","ghostStationsOnNewPiece":97,"shared":5,"sharedWorstM":0,"linearWorstM":0.000778,"linearAt":2010.42,"placedSpacingIn2000to2030":[2]}
+{"tree":"branch","case":"control: turn 60/100 typed, no offset","ghostStationsOnNewPiece":97,"shared":5,"sharedWorstM":0.000295,"linearWorstM":0.004353,"linearAt":2079.08,"placedSpacingIn2000to2030":[2]}

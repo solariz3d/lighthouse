@@ -1,0 +1,5 @@
+heavy-run status (C:\Consonance\data), read only:
+  DISK FLOOR: ok — C:\ 470.5 GB free; scratch root <home>\AppData\Local\Temp at least 2.4 GB (the walk was cut short)
+  EXCLUSIVE HOLD: none
+  slot 1: held by 8bcb0f46 pid 14784 ("pane, since 2026-12-02T06:50:42.582Z)
+  slot 2: held by 6fe15f0a pid 24736 ("L275, since 2026-12-02T06:49:15.185Z)

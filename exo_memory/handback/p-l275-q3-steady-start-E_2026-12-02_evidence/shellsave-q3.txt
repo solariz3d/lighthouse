@@ -1,0 +1,17 @@
+{"tracks":16,"tracksSame":16,"saves":86,"savesSame":86,"opened":14,"restoredPast":36}
+[33m1[39m same opened past [33m0[39m future [33m0[39m saves [33m1[39m 
+[33m2[39m same opened past [33m0[39m future [33m0[39m saves [33m1[39m 
+[33m3[39m same opened past [33m2[39m future [33m0[39m saves [33m5[39m 
+[33m4[39m same opened past [33m2[39m future [33m0[39m saves [33m5[39m 
+[33m5[39m same opened past [33m2[39m future [33m0[39m saves [33m5[39m 
+[33m6[39m same opened past [33m2[39m future [33m0[39m saves [33m5[39m 
+[33m7[39m same opened past [33m16[39m future [33m0[39m saves [33m33[39m 
+[33m8[39m same opened past [33m2[39m future [33m0[39m saves [33m5[39m 
+[33m9[39m same opened past [33m2[39m future [33m0[39m saves [33m5[39m 
+[33m10[39m same opened past [33m1[39m future [33m0[39m saves [33m3[39m 
+[33m11[39m same opened past [33m2[39m future [33m0[39m saves [33m5[39m 
+[33m12[39m same opened past [33m1[39m future [33m0[39m saves [33m3[39m 
+[33m13[39m same opened past [33m1[39m future [33m0[39m saves [33m3[39m 
+[33m14[39m same opened past [33m3[39m future [33m0[39m saves [33m7[39m 
+[33m15[39m same not a core track (no eq- prefix): the shell does not list it past [90mundefined[39m future [90mundefined[39m saves [33m0[39m 
+[33m16[39m same not a core track (no eq- prefix): the shell does not list it past [90mundefined[39m future [90mundefined[39m saves [33m0[39m 

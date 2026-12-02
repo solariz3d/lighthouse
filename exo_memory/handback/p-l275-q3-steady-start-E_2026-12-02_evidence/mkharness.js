@@ -1,0 +1,15 @@
+const fs = require('fs'), path = require('path'), W = process.argv[2];
+const src = fs.readFileSync(path.join(W, 'test/core_width_hold_mutation.test.js'), 'utf8').replace(/\r\n/g, '\n');
+let tail = src.slice(src.indexOf('const FILES'));
+const r = (a, b) => { if (tail.split(a).length !== 2) throw new Error('anchor ' + a); tail = tail.replace(a, () => b); };
+r("[['app/test', 'core-width-hold.test.js']]", "[['app/test', 'core-offset-hold.test.js']]");
+r("'t180-hold-mut-'", "'t180-offset-mut-'");
+r('CONTROL: the hold', 'CONTROL: the offset hold');
+r('(the crash stand-in, D352)', '(the crash stand-in)');
+r('// D352: a crashed inner run is no verdict.', '// a crashed inner run is no verdict.');
+const f = path.join(W, 'test/core_offset_hold_mutation.test.js'), head = fs.readFileSync(f, 'utf8');
+if (head.includes('const FILES')) throw new Error('already appended');
+fs.writeFileSync(f, head + tail);
+const ex = fs.readFileSync(path.join(W, 'src/core/extend.js'), 'utf8').replace(/\r\n/g, '\n');
+const M = require(f).MUTANTS;
+for (const m of M) for (const [, a] of m.edits) console.log(m.id.slice(0, 4), ex.split(a).length - 1);

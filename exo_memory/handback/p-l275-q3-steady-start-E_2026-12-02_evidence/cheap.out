@@ -1,0 +1,8 @@
+{"tree":"base","case":"turn 60/100 typed, no offset","shared":1005,"cheapStations":1097,"worstM":0.000295,"at":2100.000000000002}
+{"tree":"base","case":"climb 8/100 typed, no offset","shared":1005,"cheapStations":1097,"worstM":0.00004,"at":2100.000000000002}
+{"tree":"base","case":"as shown after a 2 m sideways nudge","shared":1005,"cheapStations":1097,"worstM":0,"at":2049.999999999998}
+{"tree":"base","case":"turn 60/100 typed after the nudge","shared":1005,"cheapStations":1097,"worstM":0.000295,"at":2100.000000000002}
+{"tree":"branch","case":"turn 60/100 typed, no offset","shared":1005,"cheapStations":1097,"worstM":0.000295,"at":2100.000000000002}
+{"tree":"branch","case":"climb 8/100 typed, no offset","shared":1005,"cheapStations":1097,"worstM":0.00004,"at":2100.000000000002}
+{"tree":"branch","case":"as shown after a 2 m sideways nudge","shared":1005,"cheapStations":1097,"worstM":0,"at":2051.999999999998}
+{"tree":"branch","case":"turn 60/100 typed after the nudge","shared":1005,"cheapStations":1097,"worstM":0.000295,"at":2100.000000000002}

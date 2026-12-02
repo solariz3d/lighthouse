@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: control: the unmutated copy of smoothramps.js passes every row of core_smooth_ramps.test.js
+ok 1 - control: the unmutated copy of smoothramps.js passes every row of core_smooth_ramps.test.js
+  ---
+  duration_ms: 541.4906
+  type: 'test'
+  ...
+# Subtest: mutation S1 the Bloss cubic instead of the quintic: applied, and caught by "row 9: the shape is the quintic…"
+ok 2 - mutation S1 the Bloss cubic instead of the quintic: applied, and caught by "row 9: the shape is the quintic…"
+  ---
+  duration_ms: 228.9142
+  type: 'test'
+  ...
+# Subtest: mutation S2 the ends not pinned to zero curvature: applied, and caught by "row 1: Smooth ramps takes every bank…"
+ok 3 - mutation S2 the ends not pinned to zero curvature: applied, and caught by "row 1: Smooth ramps takes every bank…"
+  ---
+  duration_ms: 225.4479
+  type: 'test'
+  ...
+# Subtest: mutation S14 the fit used even where it turns back (uneven knots): applied, and caught by "row 3: each re-laid ramp…"
+ok 4 - mutation S14 the fit used even where it turns back (uneven knots): applied, and caught by "row 3: each re-laid ramp…"
+  ---
+  duration_ms: 242.7309
+  type: 'test'
+  ...
+# Subtest: mutation S15 the knot-average read not pinned at its ends: applied, and caught by "row 3: each re-laid ramp…"
+ok 5 - mutation S15 the knot-average read not pinned at its ends: applied, and caught by "row 3: each re-laid ramp…"
+  ---
+  duration_ms: 241.374
+  type: 'test'
+  ...
+# Subtest: mutation S16 the monotone test reads every ramp as rising: applied, and caught by "row 5: a track laid by this build is already smooth…"
+ok 6 - mutation S16 the monotone test reads every ramp as rising: applied, and caught by "row 5: a track laid by this build is already smooth…"
+  ---
+  duration_ms: 234.509
+  type: 'test'
+  ...
+# Subtest: mutation S3 the blend aimed at the start value (the ramp left to its pinned end): applied, and caught by "row 9: the shape is the quintic…"
+ok 7 - mutation S3 the blend aimed at the start value (the ramp left to its pinned end): applied, and caught by "row 9: the shape is the quintic…"
+  ---
+  duration_ms: 234.9319
+  type: 'test'
+  ...
+# Subtest: mutation S4 a held ramp laid over the whole piece: applied, and caught by "row 3: each re-laid ramp…"
+ok 8 - mutation S4 a held ramp laid over the whole piece: applied, and caught by "row 3: each re-laid ramp…"
+  ---
+  duration_ms: 591.4344
+  type: 'test'
+  ...
+# Subtest: mutation S5 the hold read one knot early: applied, and caught by "row 3: each re-laid ramp…"
+ok 9 - mutation S5 the hold read one knot early: applied, and caught by "row 3: each re-laid ramp…"
+  ---
+  duration_ms: 229.4588
+  type: 'test'
+  ...
+# Subtest: mutation S6 a channel that leaves with a slope counts as a ramp: applied, and caught by "row 8: a channel that changes…"
+ok 10 - mutation S6 a channel that leaves with a slope counts as a ramp: applied, and caught by "row 8: a channel that changes…"
+  ---
+  duration_ms: 387.8368
+  type: 'test'
+  ...
+# Subtest: mutation S7 a channel that arrives with a slope counts as a ramp: applied, and caught by "row 8: a channel that changes…"
+ok 11 - mutation S7 a channel that arrives with a slope counts as a ramp: applied, and caught by "row 8: a channel that changes…"
+  ---
+  duration_ms: 218.9181
+  type: 'test'
+  ...
+# Subtest: mutation S8 a bump counts as a ramp: applied, and caught by "row 8: a channel that changes…"
+ok 12 - mutation S8 a bump counts as a ramp: applied, and caught by "row 8: a channel that changes…"
+  ---
+  duration_ms: 222.6831
+  type: 'test'
+  ...
+# Subtest: mutation S9 a piece too short is re-laid anyway: applied, and caught by "row 8: a channel that changes…"
+ok 13 - mutation S9 a piece too short is re-laid anyway: applied, and caught by "row 8: a channel that changes…"
+  ---
+  duration_ms: 204.4011
+  type: 'test'
+  ...
+# Subtest: mutation S10 the route channels re-laid too: applied, and caught by "row 2: the route is the same bytes…"
+ok 14 - mutation S10 the route channels re-laid too: applied, and caught by "row 2: the route is the same bytes…"
+  ---
+  duration_ms: 231.1997
+  type: 'test'
+  ...
+# Subtest: mutation S17 the edge ramp laid over half its span (it arrives while the cup is still high): applied, and caught by "row 10: a piece that ramps cup and edge together…"
+ok 15 - mutation S17 the edge ramp laid over half its span (it arrives while the cup is still high): applied, and caught by "row 10: a piece that ramps cup and edge together…"
+  ---
+  duration_ms: 205.6812
+  type: 'test'
+  ...
+# Subtest: mutation S18 moved read exactly (an unrounded clamp point counts as a change): applied, and caught by "row 10: a piece that ramps cup and edge together…"
+ok 16 - mutation S18 moved read exactly (an unrounded clamp point counts as a change): applied, and caught by "row 10: a piece that ramps cup and edge together…"
+  ---
+  duration_ms: 218.4553
+  type: 'test'
+  ...
+# Subtest: mutation S11 every ramp counts as moved (a smooth track is rewritten): applied, and caught by "row 5: a track laid by this build is already smooth…"
+ok 17 - mutation S11 every ramp counts as moved (a smooth track is rewritten): applied, and caught by "row 5: a track laid by this build is already smooth…"
+  ---
+  duration_ms: 218.7674
+  type: 'test'
+  ...
+# Subtest: mutation S12 a re-laid channel is not kept: applied, and caught by "row 1: Smooth ramps takes every bank…"
+ok 18 - mutation S12 a re-laid channel is not kept: applied, and caught by "row 1: Smooth ramps takes every bank…"
+  ---
+  duration_ms: 237.2168
+  type: 'test'
+  ...
+# Subtest: mutation S13 nothing moved, but a new document anyway: applied, and caught by "row 6: an empty track…"
+ok 19 - mutation S13 nothing moved, but a new document anyway: applied, and caught by "row 6: an empty track…"
+  ---
+  duration_ms: 205.4856
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5182.9299

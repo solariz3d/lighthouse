@@ -1,0 +1,358 @@
+TAP version 13
+# Subtest: CONTROL: the whole of core_cup.test.js and core_cup_readers.test.js pass on an unmutated copy of src/, tools/ and app/
+ok 1 - CONTROL: the whole of core_cup.test.js and core_cup_readers.test.js pass on an unmutated copy of src/, tools/ and app/
+  ---
+  duration_ms: 12349.8178
+  type: 'test'
+  ...
+# Subtest: a crashed inner run reads NOT TESTED, never a verdict (the crash stand-in, D352)
+ok 2 - a crashed inner run reads NOT TESTED, never a verdict (the crash stand-in, D352)
+  ---
+  duration_ms: 351.7644
+  type: 'test'
+  ...
+# Subtest: mutant M1 (K1a-1) a cup piece renders the legacy profile (the r cap applies): applied, and caught by "row 1a"
+ok 3 - mutant M1 (K1a-1) a cup piece renders the legacy profile (the r cap applies): applied, and caught by "row 1a"
+  ---
+  duration_ms: 380.612
+  type: 'test'
+  ...
+# M1 (K1a-1) a cup piece renders the legacy profile (the r cap applies): 1 of 2 run tests failed
+# Subtest: mutant M2 (K1a-2) only the left edge is cupped: applied, and caught by "row 1a"
+ok 4 - mutant M2 (K1a-2) only the left edge is cupped: applied, and caught by "row 1a"
+  ---
+  duration_ms: 389.7605
+  type: 'test'
+  ...
+# M2 (K1a-2) only the left edge is cupped: 2 of 2 run tests failed
+# Subtest: mutant M3 (K1a-3) c is taken as radians: applied, and caught by "row 1a"
+ok 5 - mutant M3 (K1a-3) c is taken as radians: applied, and caught by "row 1a"
+  ---
+  duration_ms: 364.8384
+  type: 'test'
+  ...
+# M3 (K1a-3) c is taken as radians: 2 of 2 run tests failed
+# Subtest: mutant M4 (K2-3) a non-cumulative shape: each quarter's own rise, not the running total: applied, and caught by "row 1a"
+ok 6 - mutant M4 (K2-3) a non-cumulative shape: each quarter's own rise, not the running total: applied, and caught by "row 1a"
+  ---
+  duration_ms: 374.9396
+  type: 'test'
+  ...
+# M4 (K2-3) a non-cumulative shape: each quarter's own rise, not the running total: 2 of 2 run tests failed
+# Subtest: mutant M5 (K2-1) MAX raised to 165: applied, and caught by "row 2"
+ok 7 - mutant M5 (K2-1) MAX raised to 165: applied, and caught by "row 2"
+  ---
+  duration_ms: 512.8905
+  type: 'test'
+  ...
+# M5 (K2-1) MAX raised to 165: 3 of 7 run tests failed
+# Subtest: mutant M6 (K2-2) no guard on the document: applied, and caught by "row 2"
+ok 8 - mutant M6 (K2-2) no guard on the document: applied, and caught by "row 2"
+  ---
+  duration_ms: 500.1883
+  type: 'test'
+  ...
+# M6 (K2-2) no guard on the document: 3 of 7 run tests failed
+# Subtest: mutant M8 Extend does not refuse a typed cup past 150: applied, and caught by "row 2 \\(iii\\)"
+ok 9 - mutant M8 Extend does not refuse a typed cup past 150: applied, and caught by "row 2 \\(iii\\)"
+  ---
+  duration_ms: 530.6438
+  type: 'test'
+  ...
+# M8 Extend does not refuse a typed cup past 150: 1 of 3 run tests failed
+# Subtest: mutant M9 Extend does not refuse a first-piece cup past 150: applied, and caught by "row 2 PLANTED"
+ok 10 - mutant M9 Extend does not refuse a first-piece cup past 150: applied, and caught by "row 2 PLANTED"
+  ---
+  duration_ms: 1595.9513
+  type: 'test'
+  ...
+# M9 Extend does not refuse a first-piece cup past 150: 1 of 1 run tests failed
+# Subtest: mutant M10 the brush has no cup channel: applied, and caught by "row 2 \\(iii\\)"
+ok 11 - mutant M10 the brush has no cup channel: applied, and caught by "row 2 \\(iii\\)"
+  ---
+  duration_ms: 484.5965
+  type: 'test'
+  ...
+# M10 the brush has no cup channel: 1 of 3 run tests failed
+# Subtest: mutant M10c the document guard has no tolerance for a solver's float noise at the limit: applied, and caught by "ends flat"
+ok 12 - mutant M10c the document guard has no tolerance for a solver's float noise at the limit: applied, and caught by "ends flat"
+  ---
+  duration_ms: 558.1054
+  type: 'test'
+  ...
+# M10c the document guard has no tolerance for a solver's float noise at the limit: 1 of 1 run tests failed
+# Subtest: mutant M29 (R2) no morph: a cup after a legacy piece starts on the cup shape, not the legacy one: applied, and caught by "R2"
+ok 13 - mutant M29 (R2) no morph: a cup after a legacy piece starts on the cup shape, not the legacy one: applied, and caught by "R2"
+  ---
+  duration_ms: 1074.578
+  type: 'test'
+  ...
+# M29 (R2) no morph: a cup after a legacy piece starts on the cup shape, not the legacy one: 4 of 8 run tests failed
+# Subtest: mutant M30 (R2) the morph carries no difference (the legacy shape is dropped inside the road): applied, and caught by "R2"
+ok 14 - mutant M30 (R2) the morph carries no difference (the legacy shape is dropped inside the road): applied, and caught by "R2"
+  ---
+  duration_ms: 1027.0944
+  type: 'test'
+  ...
+# M30 (R2) the morph carries no difference (the legacy shape is dropped inside the road): 4 of 8 run tests failed
+# Subtest: mutant M31 (R2) the morph never fades (the legacy difference stays for the whole piece): applied, and caught by "R2"
+ok 15 - mutant M31 (R2) the morph never fades (the legacy difference stays for the whole piece): applied, and caught by "R2"
+  ---
+  duration_ms: 1685.3735
+  type: 'test'
+  ...
+# M31 (R2) the morph never fades (the legacy difference stays for the whole piece): 1 of 8 run tests failed
+# Subtest: mutant M11 (K3-1) c is left out of the joint test between two cup pieces: applied, and caught by "row 3"
+ok 16 - mutant M11 (K3-1) c is left out of the joint test between two cup pieces: applied, and caught by "row 3"
+  ---
+  duration_ms: 1137.9741
+  type: 'test'
+  ...
+# M11 (K3-1) c is left out of the joint test between two cup pieces: 1 of 11 run tests failed
+# Subtest: mutant M12 (K3-2) c is reset after a flight, like the heading rate: applied, and caught by "row 3"
+ok 17 - mutant M12 (K3-2) c is reset after a flight, like the heading rate: applied, and caught by "row 3"
+  ---
+  duration_ms: 1174.4351
+  type: 'test'
+  ...
+# M12 (K3-2) c is reset after a flight, like the heading rate: 1 of 11 run tests failed
+# Subtest: mutant M13 (K3-3) c is left out of the closure rows: applied, and caught by "row 3 \\(iii\\)"
+ok 18 - mutant M13 (K3-3) c is left out of the closure rows: applied, and caught by "row 3 \\(iii\\)"
+  ---
+  duration_ms: 698.4518
+  type: 'test'
+  ...
+# M13 (K3-3) c is left out of the closure rows: 1 of 1 run tests failed
+# Subtest: mutant M14 (K3-4) a legacy piece hands over the family's nominal edge, not the one it renders: applied, and caught by "row 3|row 7"
+ok 19 - mutant M14 (K3-4) a legacy piece hands over the family's nominal edge, not the one it renders: applied, and caught by "row 3|row 7"
+  ---
+  duration_ms: 1166.1806
+  type: 'test'
+  ...
+# M14 (K3-4) a legacy piece hands over the family's nominal edge, not the one it renders: 1 of 13 run tests failed
+# Subtest: mutant M15 the legacy ↔ cup joint is not checked: applied, and caught by "row 3 \\(iv\\)"
+ok 20 - mutant M15 the legacy ↔ cup joint is not checked: applied, and caught by "row 3 \\(iv\\)"
+  ---
+  duration_ms: 1033.045
+  type: 'test'
+  ...
+# M15 the legacy ↔ cup joint is not checked: 1 of 8 run tests failed
+# Subtest: mutant M16 a piece extended after a cup piece is a legacy piece: applied, and caught by "row 3"
+ok 21 - mutant M16 a piece extended after a cup piece is a legacy piece: applied, and caught by "row 3"
+  ---
+  duration_ms: 1731.7733
+  type: 'test'
+  ...
+# M16 a piece extended after a cup piece is a legacy piece: 2 of 11 run tests failed
+# Subtest: mutant M17 (K1b-1) the blend is dropped: each segment steps to its own profile: applied, and caught by "row 1b"
+ok 22 - mutant M17 (K1b-1) the blend is dropped: each segment steps to its own profile: applied, and caught by "row 1b"
+  ---
+  duration_ms: 1215.0346
+  type: 'test'
+  ...
+# M17 (K1b-1) the blend is dropped: each segment steps to its own profile: 12 of 13 run tests failed
+# Subtest: mutant M18 the weight inversion is wrong (z = y, no Newton polish): applied, and caught by "row 1b"
+ok 23 - mutant M18 the weight inversion is wrong (z = y, no Newton polish): applied, and caught by "row 1b"
+  ---
+  duration_ms: 3009.1247
+  type: 'test'
+  ...
+# M18 the weight inversion is wrong (z = y, no Newton polish): 6 of 13 run tests failed
+# Subtest: mutant M19 a segment where c falls does not swap the pair: applied, and caught by "row 1b"
+ok 24 - mutant M19 a segment where c falls does not swap the pair: applied, and caught by "row 1b"
+  ---
+  duration_ms: 2353.2698
+  type: 'test'
+  ...
+# M19 a segment where c falls does not swap the pair: 6 of 13 run tests failed
+# Subtest: mutant M20 a width change is not a chord: the run keeps the start width: applied, and caught by "row 1b"
+ok 25 - mutant M20 a width change is not a chord: the run keeps the start width: applied, and caught by "row 1b"
+  ---
+  duration_ms: 2546.9589
+  type: 'test'
+  ...
+# M20 a width change is not a chord: the run keeps the start width: 1 of 13 run tests failed
+# Subtest: mutant M33 (R1) atSegment ignores the distance into the segment: applied, and caught by "atSegment"
+ok 26 - mutant M33 (R1) atSegment ignores the distance into the segment: applied, and caught by "atSegment"
+  ---
+  duration_ms: 516.9052
+  type: 'test'
+  ...
+# M33 (R1) atSegment ignores the distance into the segment: 2 of 2 run tests failed
+# Subtest: mutant M34 (R1) the marker layout reads segment.profile: applied, and caught by "marker layout"
+ok 27 - mutant M34 (R1) the marker layout reads segment.profile: applied, and caught by "marker layout"
+  ---
+  duration_ms: 551.0034
+  type: 'test'
+  ...
+# M34 (R1) the marker layout reads segment.profile: 1 of 1 run tests failed
+# Subtest: mutant M35 (R1) validation reads segment.profile: applied, and caught by "validation"
+ok 28 - mutant M35 (R1) validation reads segment.profile: applied, and caught by "validation"
+  ---
+  duration_ms: 580.9556
+  type: 'test'
+  ...
+# M35 (R1) validation reads segment.profile: 1 of 2 run tests failed
+# Subtest: mutant M36 (R1) the export sections read segment.profile: applied, and caught by "export sections"
+ok 29 - mutant M36 (R1) the export sections read segment.profile: applied, and caught by "export sections"
+  ---
+  duration_ms: 538.7734
+  type: 'test'
+  ...
+# M36 (R1) the export sections read segment.profile: 1 of 1 run tests failed
+# Subtest: mutant M37 (R1) the water reads segment.profile: applied, and caught by "water"
+ok 30 - mutant M37 (R1) the water reads segment.profile: applied, and caught by "water"
+  ---
+  duration_ms: 711.1388
+  type: 'test'
+  ...
+# M37 (R1) the water reads segment.profile: 1 of 1 run tests failed
+# Subtest: mutant M38 (R1) the camera's span reads segment.profile: applied, and caught by "camera"
+ok 31 - mutant M38 (R1) the camera's span reads segment.profile: applied, and caught by "camera"
+  ---
+  duration_ms: 671.2445
+  type: 'test'
+  ...
+# M38 (R1) the camera's span reads segment.profile: 1 of 1 run tests failed
+# Subtest: mutant M39 (R1) the readers evaluate a word document font-transition blend too (its validation and layout change): applied, and caught by "font-transition"
+ok 32 - mutant M39 (R1) the readers evaluate a word document font-transition blend too (its validation and layout change): applied, and caught by "font-transition"
+  ---
+  duration_ms: 487.5261
+  type: 'test'
+  ...
+# M39 (R1) the readers evaluate a word document font-transition blend too (its validation and layout change): 1 of 1 run tests failed
+# Subtest: mutant M40 (R1) the adapter does not mark a cup segment (the readers then take its target for the whole segment): applied, and caught by "validation"
+ok 33 - mutant M40 (R1) the adapter does not mark a cup segment (the readers then take its target for the whole segment): applied, and caught by "validation"
+  ---
+  duration_ms: 580.1259
+  type: 'test'
+  ...
+# M40 (R1) the adapter does not mark a cup segment (the readers then take its target for the whole segment): 1 of 2 run tests failed
+# Subtest: mutant M41 (R3) no reverse morph: a cup that closes onto a legacy start is drawn to its own shape: applied, and caught by "R3"
+ok 34 - mutant M41 (R3) no reverse morph: a cup that closes onto a legacy start is drawn to its own shape: applied, and caught by "R3"
+  ---
+  duration_ms: 3440.3028
+  type: 'test'
+  ...
+# M41 (R3) no reverse morph: a cup that closes onto a legacy start is drawn to its own shape: 8 of 12 run tests failed
+# Subtest: mutant M42 (R3) the reverse morph never fades in (the tail keeps the cup shape): applied, and caught by "R3"
+ok 35 - mutant M42 (R3) the reverse morph never fades in (the tail keeps the cup shape): applied, and caught by "R3"
+  ---
+  duration_ms: 3642.002
+  type: 'test'
+  ...
+# M42 (R3) the reverse morph never fades in (the tail keeps the cup shape): 8 of 12 run tests failed
+# Subtest: mutant M43 (R3) the reverse morph carries no difference (the legacy shape is dropped): applied, and caught by "R3"
+ok 36 - mutant M43 (R3) the reverse morph carries no difference (the legacy shape is dropped): applied, and caught by "R3"
+  ---
+  duration_ms: 3181.621
+  type: 'test'
+  ...
+# M43 (R3) the reverse morph carries no difference (the legacy shape is dropped): 8 of 12 run tests failed
+# Subtest: mutant M44 (R3) close() does not hold the cup at the legacy start edge: applied, and caught by "R3"
+ok 37 - mutant M44 (R3) close() does not hold the cup at the legacy start edge: applied, and caught by "R3"
+  ---
+  duration_ms: 6893.8701
+  type: 'test'
+  ...
+# M44 (R3) close() does not hold the cup at the legacy start edge: 3 of 12 run tests failed
+# Subtest: mutant M45 (R3) close() never refuses a seam it cannot fade: applied, and caught by "R3"
+ok 38 - mutant M45 (R3) close() never refuses a seam it cannot fade: applied, and caught by "R3"
+  ---
+  duration_ms: 7482.3368
+  type: 'test'
+  ...
+# M45 (R3) close() never refuses a seam it cannot fade: 1 of 12 run tests failed
+# Subtest: mutant M47 (R3) the mirror: a cup START does not fade out of the legacy END: applied, and caught by "R3"
+ok 39 - mutant M47 (R3) the mirror: a cup START does not fade out of the legacy END: applied, and caught by "R3"
+  ---
+  duration_ms: 7002.0725
+  type: 'test'
+  ...
+# M47 (R3) the mirror: a cup START does not fade out of the legacy END: 1 of 12 run tests failed
+# Subtest: mutant M50 (R3) a cup followed by a legacy piece inside the track is not faded (only the lap seam is): applied, and caught by "R3"
+ok 40 - mutant M50 (R3) a cup followed by a legacy piece inside the track is not faded (only the lap seam is): applied, and caught by "R3"
+  ---
+  duration_ms: 6703.7345
+  type: 'test'
+  ...
+# M50 (R3) a cup followed by a legacy piece inside the track is not faded (only the lap seam is): 1 of 12 run tests failed
+# Subtest: mutant M48 (R3) validation does not red a joint step: applied, and caught by "R3"
+ok 41 - mutant M48 (R3) validation does not red a joint step: applied, and caught by "R3"
+  ---
+  duration_ms: 7266.7748
+  type: 'test'
+  ...
+# M48 (R3) validation does not red a joint step: 1 of 12 run tests failed
+# Subtest: mutant M49 (R3) jointSteps ignores the lap seam: applied, and caught by "R3"
+ok 42 - mutant M49 (R3) jointSteps ignores the lap seam: applied, and caught by "R3"
+  ---
+  duration_ms: 6359.2207
+  type: 'test'
+  ...
+# M49 (R3) jointSteps ignores the lap seam: 2 of 12 run tests failed
+# Subtest: mutant M21 a legacy piece is rendered as a cup piece at c = 0: applied, and caught by "row 5"
+ok 43 - mutant M21 a legacy piece is rendered as a cup piece at c = 0: applied, and caught by "row 5"
+  ---
+  duration_ms: 395.1928
+  type: 'test'
+  ...
+# M21 a legacy piece is rendered as a cup piece at c = 0: 1 of 4 run tests failed
+# Subtest: mutant M22 a /2 piece is read as a cup piece: applied, and caught by "row 5"
+ok 44 - mutant M22 a /2 piece is read as a cup piece: applied, and caught by "row 5"
+  ---
+  duration_ms: 409.2596
+  type: 'test'
+  ...
+# M22 a /2 piece is read as a cup piece: 2 of 4 run tests failed
+# Subtest: mutant M23 a legacy piece's text carries a c array: applied, and caught by "row 5"
+ok 45 - mutant M23 a legacy piece's text carries a c array: applied, and caught by "row 5"
+  ---
+  duration_ms: 382.5097
+  type: 'test'
+  ...
+# M23 a legacy piece's text carries a c array: 2 of 4 run tests failed
+# Subtest: mutant M24 (K5-2) the schema is still core/2: applied, and caught by "row 5"
+ok 46 - mutant M24 (K5-2) the schema is still core/2: applied, and caught by "row 5"
+  ---
+  duration_ms: 408.3133
+  type: 'test'
+  ...
+# M24 (K5-2) the schema is still core/2: 1 of 4 run tests failed
+# Subtest: mutant M25 a cup brush is allowed to reach a legacy piece: applied, and caught by "row 5e"
+ok 47 - mutant M25 a cup brush is allowed to reach a legacy piece: applied, and caught by "row 5e"
+  ---
+  duration_ms: 412.05
+  type: 'test'
+  ...
+# M25 a cup brush is allowed to reach a legacy piece: 1 of 1 run tests failed
+# Subtest: mutant M26 (K6-3) the cup feeds the roll: applied, and caught by "row 6"
+ok 48 - mutant M26 (K6-3) the cup feeds the roll: applied, and caught by "row 6"
+  ---
+  duration_ms: 1215.5419
+  type: 'test'
+  ...
+# M26 (K6-3) the cup feeds the roll: 2 of 2 run tests failed
+# Subtest: mutant M27 (K7-1) cupToDeg reads the wrong station of the document: applied, and caught by "row 7"
+ok 49 - mutant M27 (K7-1) cupToDeg reads the wrong station of the document: applied, and caught by "row 7"
+  ---
+  duration_ms: 823.6487
+  type: 'test'
+  ...
+# M27 (K7-1) cupToDeg reads the wrong station of the document: 2 of 2 run tests failed
+# Subtest: mutant M28 (K7-2) a legacy piece reads the nominal edge (w and r ignored): applied, and caught by "row 7"
+ok 50 - mutant M28 (K7-2) a legacy piece reads the nominal edge (w and r ignored): applied, and caught by "row 7"
+  ---
+  duration_ms: 373.3232
+  type: 'test'
+  ...
+# M28 (K7-2) a legacy piece reads the nominal edge (w and r ignored): 1 of 2 run tests failed
+1..50
+# tests 50
+# suites 0
+# pass 50
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 99345.909

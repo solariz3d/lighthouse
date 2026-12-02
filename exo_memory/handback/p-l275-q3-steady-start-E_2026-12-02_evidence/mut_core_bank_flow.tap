@@ -1,0 +1,331 @@
+TAP version 13
+# Subtest: CONTROL: the flowing-bank and roll-instrument files pass whole on an unmutated copy of src/ and tools/
+ok 1 - CONTROL: the flowing-bank and roll-instrument files pass whole on an unmutated copy of src/ and tools/
+  ---
+  duration_ms: 6719.9813
+  type: 'test'
+  ...
+# Subtest: mutant R1 bankShape 'flow' is refused as an unknown shape: applied, and caught by "flow|built"
+ok 2 - mutant R1 bankShape 'flow' is refused as an unknown shape: applied, and caught by "flow|built"
+  ---
+  duration_ms: 310.2148
+  type: 'test'
+  ...
+# R1 bankShape 'flow' is refused as an unknown shape: 23 of 27 run tests failed
+# Subtest: mutant R2 through on another channel is not refused: applied, and caught by "flow 8"
+ok 3 - mutant R2 through on another channel is not refused: applied, and caught by "flow 8"
+  ---
+  duration_ms: 273.9418
+  type: 'test'
+  ...
+# R2 through on another channel is not refused: 1 of 4 run tests failed
+# Subtest: mutant R3 through with a bank shape other than 'flow' is not refused: applied, and caught by "flow 8"
+ok 4 - mutant R3 through with a bank shape other than 'flow' is not refused: applied, and caught by "flow 8"
+  ---
+  duration_ms: 246.5474
+  type: 'test'
+  ...
+# R3 through with a bank shape other than 'flow' is not refused: 1 of 4 run tests failed
+# Subtest: mutant R4 a flowing bank with no first target is not refused: applied, and caught by "flow 8"
+ok 5 - mutant R4 a flowing bank with no first target is not refused: applied, and caught by "flow 8"
+  ---
+  duration_ms: 238.4096
+  type: 'test'
+  ...
+# R4 a flowing bank with no first target is not refused: 1 of 4 run tests failed
+# Subtest: mutant R5 through with the bank's changes is not refused: applied, and caught by "flow 8"
+ok 6 - mutant R5 through with the bank's changes is not refused: applied, and caught by "flow 8"
+  ---
+  duration_ms: 294.0201
+  type: 'test'
+  ...
+# R5 through with the bank's changes is not refused: 1 of 4 run tests failed
+# Subtest: mutant R6 a through that is not a list is not refused: applied, and caught by "flow 8"
+ok 7 - mutant R6 a through that is not a list is not refused: applied, and caught by "flow 8"
+  ---
+  duration_ms: 240.2301
+  type: 'test'
+  ...
+# R6 a through that is not a list is not refused: 1 of 4 run tests failed
+# Subtest: mutant R7 a mark that is not a number is not refused: applied, and caught by "flow 8"
+ok 8 - mutant R7 a mark that is not a number is not refused: applied, and caught by "flow 8"
+  ---
+  duration_ms: 241.9602
+  type: 'test'
+  ...
+# R7 a mark that is not a number is not refused: 1 of 4 run tests failed
+# Subtest: mutant R8 a mark before the one before it is not refused: applied, and caught by "flow 8"
+ok 9 - mutant R8 a mark before the one before it is not refused: applied, and caught by "flow 8"
+  ---
+  duration_ms: 238.9859
+  type: 'test'
+  ...
+# R8 a mark before the one before it is not refused: 1 of 4 run tests failed
+# Subtest: mutant R9 a mark under 5 m after the one before is not refused: applied, and caught by "flow 8"
+ok 10 - mutant R9 a mark under 5 m after the one before is not refused: applied, and caught by "flow 8"
+  ---
+  duration_ms: 340.5425
+  type: 'test'
+  ...
+# R9 a mark under 5 m after the one before is not refused: 1 of 4 run tests failed
+# Subtest: mutant R10 a mark past the piece's length is not refused: applied, and caught by "flow 8"
+ok 11 - mutant R10 a mark past the piece's length is not refused: applied, and caught by "flow 8"
+  ---
+  duration_ms: 366.7493
+  type: 'test'
+  ...
+# R10 a mark past the piece's length is not refused: 1 of 4 run tests failed
+# Subtest: mutant M1 the through marks are dropped (only the first target is passed): applied, and caught by "flow 1|flow 9"
+ok 12 - mutant M1 the through marks are dropped (only the first target is passed): applied, and caught by "flow 1|flow 9"
+  ---
+  duration_ms: 547.6281
+  type: 'test'
+  ...
+# M1 the through marks are dropped (only the first target is passed): 3 of 8 run tests failed
+# Subtest: mutant M2 the first target is passed at the piece's end, not at its transition: applied, and caught by "flow 1"
+ok 13 - mutant M2 the first target is passed at the piece's end, not at its transition: applied, and caught by "flow 1"
+  ---
+  duration_ms: 240.5244
+  type: 'test'
+  ...
+# M2 the first target is passed at the piece's end, not at its transition: 3 of 7 run tests failed
+# Subtest: mutant K1 no knot is inserted at a mark: applied, and caught by "flow"
+ok 14 - mutant K1 no knot is inserted at a mark: applied, and caught by "flow"
+  ---
+  duration_ms: 4187.9527
+  type: 'test'
+  ...
+# K1 no knot is inserted at a mark: 1 of 21 run tests failed
+# Subtest: mutant K2 a mark takes a knot as far as 10 m away for its own: applied, and caught by "flow"
+ok 15 - mutant K2 a mark takes a knot as far as 10 m away for its own: applied, and caught by "flow"
+  ---
+  duration_ms: 5319.3914
+  type: 'test'
+  ...
+# K2 a mark takes a knot as far as 10 m away for its own: 1 of 21 run tests failed
+# Subtest: mutant S1 the joint's slope is not carried (the bank starts level-rated): applied, and caught by "flow 4"
+ok 16 - mutant S1 the joint's slope is not carried (the bank starts level-rated): applied, and caught by "flow 4"
+  ---
+  duration_ms: 497.3704
+  type: 'test'
+  ...
+# S1 the joint's slope is not carried (the bank starts level-rated): 2 of 6 run tests failed
+# Subtest: mutant S2 the head's slope is dropped at the call (held or not): applied, and caught by "flow 4"
+ok 17 - mutant S2 the head's slope is dropped at the call (held or not): applied, and caught by "flow 4"
+  ---
+  duration_ms: 504.2901
+  type: 'test'
+  ...
+# S2 the head's slope is dropped at the call (held or not): 2 of 6 run tests failed
+# Subtest: mutant S3 the end is not held at rest when the last mark is at the piece's end: applied, and caught by "flow 4"
+ok 18 - mutant S3 the end is not held at rest when the last mark is at the piece's end: applied, and caught by "flow 4"
+  ---
+  duration_ms: 489.8386
+  type: 'test'
+  ...
+# S3 the end is not held at rest when the last mark is at the piece's end: 1 of 6 run tests failed
+# Subtest: mutant S4 the start's curvature is not held at 0: applied, and caught by "flow 4"
+ok 19 - mutant S4 the start's curvature is not held at 0: applied, and caught by "flow 4"
+  ---
+  duration_ms: 468.2332
+  type: 'test'
+  ...
+# S4 the start's curvature is not held at 0: 4 of 6 run tests failed
+# Subtest: mutant S5 the marks are not passed (their rows dropped): applied, and caught by "flow 1"
+ok 20 - mutant S5 the marks are not passed (their rows dropped): applied, and caught by "flow 1"
+  ---
+  duration_ms: 562.1275
+  type: 'test'
+  ...
+# S5 the marks are not passed (their rows dropped): 2 of 7 run tests failed
+# Subtest: mutant S6 the least SLOPE, not the least bending (D1 for D2 in the Gram matrix): applied, and caught by "flow"
+ok 21 - mutant S6 the least SLOPE, not the least bending (D1 for D2 in the Gram matrix): applied, and caught by "flow"
+  ---
+  duration_ms: 6861.6742
+  type: 'test'
+  ...
+# S6 the least SLOPE, not the least bending (D1 for D2 in the Gram matrix): 1 of 21 run tests failed
+# Subtest: mutant S7 the Gram matrix is read at one point per span (the middle), not three: applied, and caught by "flow"
+ok 22 - mutant S7 the Gram matrix is read at one point per span (the middle), not three: applied, and caught by "flow"
+  ---
+  duration_ms: 5699.7038
+  type: 'test'
+  ...
+# S7 the Gram matrix is read at one point per span (the middle), not three: 3 of 21 run tests failed
+# Subtest: mutant S8 tension at the plan's first answer (λ = 0.03): applied, and caught by "flow"
+ok 23 - mutant S8 tension at the plan's first answer (λ = 0.03): applied, and caught by "flow"
+  ---
+  duration_ms: 5182.5981
+  type: 'test'
+  ...
+# S8 tension at the plan's first answer (λ = 0.03): 1 of 21 run tests failed
+# Subtest: mutant S9 the control points are stored to 3 places, not the bank's 9: applied, and caught by "flow"
+ok 24 - mutant S9 the control points are stored to 3 places, not the bank's 9: applied, and caught by "flow"
+  ---
+  duration_ms: 4758.0727
+  type: 'test'
+  ...
+# S9 the control points are stored to 3 places, not the bank's 9: 5 of 21 run tests failed
+# Subtest: mutant J1 the joint's roll acceleration is not carried (the start held at 0, as before): applied, and caught by "flow 4"
+ok 25 - mutant J1 the joint's roll acceleration is not carried (the start held at 0, as before): applied, and caught by "flow 4"
+  ---
+  duration_ms: 412.159
+  type: 'test'
+  ...
+# J1 the joint's roll acceleration is not carried (the start held at 0, as before): 2 of 6 run tests failed
+# Subtest: mutant J2 the joint's roll acceleration is not passed at the call: applied, and caught by "flow 4"
+ok 26 - mutant J2 the joint's roll acceleration is not passed at the call: applied, and caught by "flow 4"
+  ---
+  duration_ms: 475.9819
+  type: 'test'
+  ...
+# J2 the joint's roll acceleration is not passed at the call: 2 of 6 run tests failed
+# Subtest: mutant J3 after a flight the flight is read as road (its channel at its end): applied, and caught by "flow 4"
+ok 27 - mutant J3 after a flight the flight is read as road (its channel at its end): applied, and caught by "flow 4"
+  ---
+  duration_ms: 405.3879
+  type: 'test'
+  ...
+# J3 after a flight the flight is read as road (its channel at its end): 1 of 6 run tests failed
+# Subtest: mutant P1 a turning mark is not held at rest: applied, and caught by "flow 5|flow 11"
+ok 28 - mutant P1 a turning mark is not held at rest: applied, and caught by "flow 5|flow 11"
+  ---
+  duration_ms: 420.1848
+  type: 'test'
+  ...
+# P1 a turning mark is not held at rest: 1 of 5 run tests failed
+# Subtest: mutant P2 every mark that does NOT turn is held at rest instead: applied, and caught by "flow"
+ok 29 - mutant P2 every mark that does NOT turn is held at rest instead: applied, and caught by "flow"
+  ---
+  duration_ms: 5089.4571
+  type: 'test'
+  ...
+# P2 every mark that does NOT turn is held at rest instead: 6 of 21 run tests failed
+# Subtest: mutant B1 the curve is not held inside the range: applied, and caught by "drawn 1|drawn 3|drawn 5"
+ok 30 - mutant B1 the curve is not held inside the range: applied, and caught by "drawn 1|drawn 3|drawn 5"
+  ---
+  duration_ms: 6112.5671
+  type: 'test'
+  ...
+# B1 the curve is not held inside the range: 2 of 8 run tests failed
+# Subtest: mutant B2 the curve is not held on the marks' side between two of one sign: applied, and caught by "drawn 1|drawn 3|drawn 4|drawn 10"
+ok 31 - mutant B2 the curve is not held on the marks' side between two of one sign: applied, and caught by "drawn 1|drawn 3|drawn 4|drawn 10"
+  ---
+  duration_ms: 4768.1856
+  type: 'test'
+  ...
+# B2 the curve is not held on the marks' side between two of one sign: 1 of 8 run tests failed
+# Subtest: mutant B3 the curve is held every 2 m, not every 0.25 m: applied, and caught by "drawn"
+ok 32 - mutant B3 the curve is held every 2 m, not every 0.25 m: applied, and caught by "drawn"
+  ---
+  duration_ms: 6469.9609
+  type: 'test'
+  ...
+# B3 the curve is held every 2 m, not every 0.25 m: 2 of 14 run tests failed
+# Subtest: mutant B4 the bank the piece starts from is left out of the range: applied, and caught by "drawn"
+ok 33 - mutant B4 the bank the piece starts from is left out of the range: applied, and caught by "drawn"
+  ---
+  duration_ms: 750.3229
+  type: 'test'
+  ...
+# B4 the bank the piece starts from is left out of the range: 9 of 14 run tests failed
+# Subtest: mutant B5 the least bending is laid even where it leaves what the marks ask: applied, and caught by "drawn 1|drawn 3|drawn 5"
+ok 34 - mutant B5 the least bending is laid even where it leaves what the marks ask: applied, and caught by "drawn 1|drawn 3|drawn 5"
+  ---
+  duration_ms: 5804.6614
+  type: 'test'
+  ...
+# B5 the least bending is laid even where it leaves what the marks ask: 3 of 8 run tests failed
+# Subtest: mutant B6 the curve is held every 2 m AND not read once more (the final read): applied, and caught by "drawn|flow"
+ok 35 - mutant B6 the curve is held every 2 m AND not read once more (the final read): applied, and caught by "drawn|flow"
+  ---
+  duration_ms: 6174.8859
+  type: 'test'
+  ...
+# B6 the curve is held every 2 m AND not read once more (the final read): 1 of 29 run tests failed
+# Subtest: mutant G1 a row taken is never let go (its multiplier never read): applied, and caught by "qp"
+ok 36 - mutant G1 a row taken is never let go (its multiplier never read): applied, and caught by "qp"
+  ---
+  duration_ms: 240.6014
+  type: 'test'
+  ...
+# G1 a row taken is never let go (its multiplier never read): 1 of 6 run tests failed
+# Subtest: mutant G2 the full step goes the wrong way: applied, and caught by "qp"
+ok 37 - mutant G2 the full step goes the wrong way: applied, and caught by "qp"
+  ---
+  duration_ms: 258.4253
+  type: 'test'
+  ...
+# G2 the full step goes the wrong way: 3 of 6 run tests failed
+# Subtest: mutant G3 the multipliers are not moved with a step: applied, and caught by "qp"
+ok 38 - mutant G3 the multipliers are not moved with a step: applied, and caught by "qp"
+  ---
+  duration_ms: 270.5768
+  type: 'test'
+  ...
+# G3 the multipliers are not moved with a step: 1 of 6 run tests failed
+# Subtest: mutant G4 rows no curve meets give the point reached, not none: applied, and caught by "qp"
+ok 39 - mutant G4 rows no curve meets give the point reached, not none: applied, and caught by "qp"
+  ---
+  duration_ms: 237.058
+  type: 'test'
+  ...
+# G4 rows no curve meets give the point reached, not none: 2 of 6 run tests failed
+# Subtest: mutant G5 the equality rows are left out of the step (the marks not kept): applied, and caught by "qp|drawn 5"
+ok 40 - mutant G5 the equality rows are left out of the step (the marks not kept): applied, and caught by "qp|drawn 5"
+  ---
+  duration_ms: 293.4659
+  type: 'test'
+  ...
+# G5 the equality rows are left out of the step (the marks not kept): 1 of 6 run tests failed
+# Subtest: mutant D1 a row with no free point is skipped, not checked (finding 3): applied, and caught by "drawn 7"
+ok 41 - mutant D1 a row with no free point is skipped, not checked (finding 3): applied, and caught by "drawn 7"
+  ---
+  duration_ms: 229.6005
+  type: 'test'
+  ...
+# D1 a row with no free point is skipped, not checked (finding 3): 1 of 4 run tests failed
+# Subtest: mutant D2 rows that outnumber their free points are not refused before the solve (finding 2): applied, and caught by "drawn 2"
+ok 42 - mutant D2 rows that outnumber their free points are not refused before the solve (finding 2): applied, and caught by "drawn 2"
+  ---
+  duration_ms: 238.3529
+  type: 'test'
+  ...
+# D2 rows that outnumber their free points are not refused before the solve (finding 2): 1 of 4 run tests failed
+# Subtest: mutant N1 a refusal names no room (the search not run): applied, and caught by "drawn 2|drawn 6"
+ok 43 - mutant N1 a refusal names no room (the search not run): applied, and caught by "drawn 2|drawn 6"
+  ---
+  duration_ms: 1667.0265
+  type: 'test'
+  ...
+# N1 a refusal names no room (the search not run): 1 of 5 run tests failed
+# Subtest: mutant N2 the room named is one metre short of what lays: applied, and caught by "drawn 6"
+ok 44 - mutant N2 the room named is one metre short of what lays: applied, and caught by "drawn 6"
+  ---
+  duration_ms: 388.0442
+  type: 'test'
+  ...
+# N2 the room named is one metre short of what lays: 1 of 4 run tests failed
+# Subtest: mutant W1 a plain piece's built road is not read: applied, and caught by "drawn 3|drawn 4"
+ok 45 - mutant W1 a plain piece's built road is not read: applied, and caught by "drawn 3|drawn 4"
+  ---
+  duration_ms: 393.7601
+  type: 'test'
+  ...
+# W1 a plain piece's built road is not read: 2 of 5 run tests failed
+# Subtest: mutant W2 a corner's built road is not read: applied, and caught by "drawn 9|drawn 11|built"
+ok 46 - mutant W2 a corner's built road is not read: applied, and caught by "drawn 9|drawn 11|built"
+  ---
+  duration_ms: 5958.9869
+  type: 'test'
+  ...
+# W2 a corner's built road is not read: 1 of 13 run tests failed
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 91970.0889

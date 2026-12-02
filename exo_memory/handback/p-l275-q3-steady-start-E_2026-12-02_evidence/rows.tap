@@ -1,0 +1,310 @@
+TAP version 13
+# Subtest: after a lateral nudge at the head, Extend as shown ends a 100 m and a 1,000 m piece at the head's l, level, and is on it from the ramp's end
+ok 1 - after a lateral nudge at the head, Extend as shown ends a 100 m and a 1,000 m piece at the head's l, level, and is on it from the ramp's end
+  ---
+  duration_ms: 343.4843
+  type: 'test'
+  ...
+# Subtest: after a height nudge at the head, Extend as shown ends a 100 m and a 1,000 m piece at the head's h, level, and is on it from the ramp's end
+ok 2 - after a height nudge at the head, Extend as shown ends a 100 m and a 1,000 m piece at the head's h, level, and is on it from the ramp's end
+  ---
+  duration_ms: 191.1461
+  type: 'test'
+  ...
+# Subtest: the held offset joins the nudged road with no kink and swings past the head's value by no more than its second control point
+ok 3 - the held offset joins the nudged road with no kink and swings past the head's value by no more than its second control point
+  ---
+  duration_ms: 74.487
+  type: 'test'
+  ...
+# Subtest: after a width grab near the head (both offsets left changing), the next 100 m piece ends at the head's width, line and height, all level
+ok 4 - after a width grab near the head (both offsets left changing), the next 100 m piece ends at the head's width, line and height, all level
+  ---
+  duration_ms: 41.0351
+  type: 'test'
+  ...
+# Subtest: a hill that ends short of the head leaves Extend as it was: the new piece on its own knots, its height 0
+ok 5 - a hill that ends short of the head leaves Extend as it was: the new piece on its own knots, its height 0
+  ---
+  duration_ms: 141.0936
+  type: 'test'
+  ...
+# Subtest: a constant turn extended as shown stays a circle, on the piece's own knots
+ok 6 - a constant turn extended as shown stays a circle, on the piece's own knots
+  ---
+  duration_ms: 37.6563
+  type: 'test'
+  ...
+# Subtest: a rate brush on the turn at the head carries on: the next piece keeps turning harder (a clothoid stays a clothoid)
+ok 7 - a rate brush on the turn at the head carries on: the next piece keeps turning harder (a clothoid stays a clothoid)
+  ---
+  duration_ms: 17.5081
+  type: 'test'
+  ...
+# Subtest: Turn by after a sideways nudge at the head lays the turn it lays with no nudge, and the line comes to rest
+ok 8 - Turn by after a sideways nudge at the head lays the turn it lays with no nudge, and the line comes to rest
+  ---
+  duration_ms: 134.2343
+  type: 'test'
+  ...
+# Subtest: a typed offset target is not held: it is reached
+ok 9 - a typed offset target is not held: it is reached
+  ---
+  duration_ms: 88.6352
+  type: 'test'
+  ...
+# Subtest: L264: after a width brush at the head, three Extends with the width left as shown each end at the head's width, level (19.1 brushed +1.37: 20.463 m)
+ok 10 - L264: after a width brush at the head, three Extends with the width left as shown each end at the head's width, level (19.1 brushed +1.37: 20.463 m)
+  ---
+  duration_ms: 122.7433
+  type: 'test'
+  ...
+# Subtest: L264: the held width joins the brushed road with no kink (value and slope continuous), stays within 5 mm of the head's width and is on it from 40 m; 400 m and 10 m pieces too
+ok 11 - L264: the held width joins the brushed road with no kink (value and slope continuous), stays within 5 mm of the head's width and is on it from 40 m; 400 m and 10 m pieces too
+  ---
+  duration_ms: 79.1502
+  type: 'test'
+  ...
+# Subtest: L264: a width TYPED after a brush still goes where it is typed (22, and 20.46 as the field shows it)
+ok 12 - L264: a width TYPED after a brush still goes where it is typed (22, and 20.46 as the field shows it)
+  ---
+  duration_ms: 46.5594
+  type: 'test'
+  ...
+# Subtest: L264: a level head is not touched: Extend with the width left as shown lays every width control point at the head's width, as before
+ok 13 - L264: a level head is not touched: Extend with the width left as shown lays every width control point at the head's width, as before
+  ---
+  duration_ms: 16.7533
+  type: 'test'
+  ...
+# Subtest: L264: only the width is held: the turn and the climb, and the bank, cup, edges and right width, brushed at the head, go on at the head's rate as before
+ok 14 - L264: only the width is held: the turn and the climb, and the bank, cup, edges and right width, brushed at the head, go on at the head's rate as before
+  ---
+  duration_ms: 213.2113
+  type: 'test'
+  ...
+# Subtest: L268: after every head of E's table the held width is within 1 mm of the head's from the end of its ramp (the first knot span, 20 m) on
+ok 15 - L268: after every head of E's table the held width is within 1 mm of the head's from the end of its ramp (the first knot span, 20 m) on
+  ---
+  duration_ms: 255.7011
+  type: 'test'
+  ...
+# Subtest: L268: after every head of E's table the hold keeps a smooth joint, ends exactly at the head's width, level, and still goes past it the way the head was heading
+ok 16 - L268: after every head of E's table the hold keeps a smooth joint, ends exactly at the head's width, level, and still goes past it the way the head was heading
+  ---
+  duration_ms: 245.8578
+  type: 'test'
+  ...
+# Subtest: L268: a held width beside a typed bank, cup or edge on a short piece keeps the knots the bank piece has, so the ramp lays within a few tenths of its quintic
+ok 17 - L268: a held width beside a typed bank, cup or edge on a short piece keeps the knots the bank piece has, so the ramp lays within a few tenths of its quintic
+  ---
+  duration_ms: 5.3574
+  type: 'test'
+  ...
+# Subtest: D678: after a width brush, Turn by -90 over 200 lays the same path as from a level head (the hold does not move the turn)
+ok 18 - D678: after a width brush, Turn by -90 over 200 lays the same path as from a level head (the hold does not move the turn)
+  ---
+  duration_ms: 58.2382
+  type: 'test'
+  ...
+# Subtest: D678: after a width brush, a corner of 30 with an extra 20 from 50, or from 10 (inside the hold), lays the same path as from a level head
+ok 19 - D678: after a width brush, a corner of 30 with an extra 20 from 50, or from 10 (inside the hold), lays the same path as from a level head
+  ---
+  duration_ms: 81.6006
+  type: 'test'
+  ...
+# Subtest: D678: after a width brush, Sharp -60 R40 ramp 8 lays the same path as from a level head
+ok 20 - D678: after a width brush, Sharp -60 R40 ramp 8 lays the same path as from a level head
+  ---
+  duration_ms: 266.3645
+  type: 'test'
+  ...
+# Subtest: D678: after a width brush, Turn by and the corner list still hold the width: within 1 mm of the head's from 20 m on, ending there level, the joint smooth
+ok 21 - D678: after a width brush, Turn by and the corner list still hold the width: within 1 mm of the head's from 20 m on, ending there level, the joint smooth
+  ---
+  duration_ms: 42.5185
+  type: 'test'
+  ...
+# Subtest: D678: after a steep grab or a brush, Sharp ramp 1 leaves the head at the head's width slope, within half a stored step of width over a third of its first knot span
+ok 22 - D678: after a steep grab or a brush, Sharp ramp 1 leaves the head at the head's width slope, within half a stored step of width over a third of its first knot span
+  ---
+  duration_ms: 249.7498
+  type: 'test'
+  ...
+# Subtest: row 1: toSegments: segMFor absent or undefined is the same segments; a piece with its own chord length is that many chords of the same length in all
+ok 23 - row 1: toSegments: segMFor absent or undefined is the same segments; a piece with its own chord length is that many chords of the same length in all
+  ---
+  duration_ms: 111.8981
+  type: 'test'
+  ...
+# Subtest: row 2: the coarse ghost: few chords whatever the length, the placed pieces' segments the same objects, the same end of road, and a short piece unchanged
+ok 24 - row 2: the coarse ghost: few chords whatever the length, the placed pieces' segments the same objects, the same end of road, and a short piece unchanged
+  ---
+  duration_ms: 1063.7754
+  type: 'test'
+  ...
+# Subtest: row 3: the release is byte for byte what it was: the placed mesh and two full ghosts hash to what c2d7cb5 (0.4.7) made
+ok 25 - row 3: the release is byte for byte what it was: the placed mesh and two full ghosts hash to what c2d7cb5 (0.4.7) made
+  ---
+  duration_ms: 196.0136
+  type: 'test'
+  ...
+# Subtest: row 4: the cheap ghost: at most 64 stations on its new piece, the same end, the placed path and mesh untouched, a full ghost after it the full ghost, the handles where the full ghost's are
+ok 26 - row 4: the cheap ghost: at most 64 stations on its new piece, the same end, the placed path and mesh untouched, a full ghost after it the full ghost, the handles where the full ghost's are
+  ---
+  duration_ms: 263.5724
+  type: 'test'
+  ...
+# Subtest: row 5: the documents are byte for byte what they were: pieces placed and corners solved, hashed (taken at c2d7cb5; since L264 the corners' width holds the head's), and basisN is basis, channelValue is channelAt(...).v, and extendCorner answers the same fields with the same object
+ok 27 - row 5: the documents are byte for byte what they were: pieces placed and corners solved, hashed (taken at c2d7cb5; since L264 the corners' width holds the head's), and basisN is basis, channelValue is channelAt(...).v, and extendCorner answers the same fields with the same object
+  ---
+  duration_ms: 130.7445
+  type: 'test'
+  ...
+# Subtest: row 6 (E's review §0): a kept answer is never handed back across a non-finite number: kh null kept, then kh NaN, Infinity or -Infinity refused by name, as on a fresh document
+ok 28 - row 6 (E's review §0): a kept answer is never handed back across a non-finite number: kh null kept, then kh NaN, Infinity or -Infinity refused by name, as on a fresh document
+  ---
+  duration_ms: 79.9196
+  type: 'test'
+  ...
+# Subtest: row 7 (E's review §1b): a document frozen at the top only, its pieces array open, keeps no answer, so an edit in place is answered afresh
+ok 29 - row 7 (E's review §1b): a document frozen at the top only, its pieces array open, keeps no answer, so an edit in place is answered afresh
+  ---
+  duration_ms: 7.3401
+  type: 'test'
+  ...
+# Subtest: 2a: a 50 m circle turning left, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+ok 30 - 2a: a 50 m circle turning left, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+  ---
+  duration_ms: 27.2897
+  type: 'test'
+  ...
+# Subtest: 2a: a 50 m circle turning right, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+ok 31 - 2a: a 50 m circle turning right, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+  ---
+  duration_ms: 11.6414
+  type: 'test'
+  ...
+# Subtest: 2a: a 200 m circle turning left, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+ok 32 - 2a: a 200 m circle turning left, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+  ---
+  duration_ms: 8.7075
+  type: 'test'
+  ...
+# Subtest: 2a: a 200 m circle turning right, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+ok 33 - 2a: a 200 m circle turning right, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+  ---
+  duration_ms: 9.4144
+  type: 'test'
+  ...
+# Subtest: 2a: a 1000 m circle turning left, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+ok 34 - 2a: a 1000 m circle turning left, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+  ---
+  duration_ms: 15.198
+  type: 'test'
+  ...
+# Subtest: 2a: a 1000 m circle turning right, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+ok 35 - 2a: a 1000 m circle turning right, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+  ---
+  duration_ms: 10.1002
+  type: 'test'
+  ...
+# Subtest: 2b: a clothoid (κ = s/A², A² = 80,000 m², to 1/200) turning left, extended 200 m with no handle, keeps growing at 1/A²
+ok 36 - 2b: a clothoid (κ = s/A², A² = 80,000 m², to 1/200) turning left, extended 200 m with no handle, keeps growing at 1/A²
+  ---
+  duration_ms: 6.3489
+  type: 'test'
+  ...
+# Subtest: 2b: a clothoid (κ = s/A², A² = 80,000 m², to 1/200) turning right, extended 200 m with no handle, keeps growing at 1/A²
+ok 37 - 2b: a clothoid (κ = s/A², A² = 80,000 m², to 1/200) turning right, extended 200 m with no handle, keeps growing at 1/A²
+  ---
+  duration_ms: 5.2088
+  type: 'test'
+  ...
+# Subtest: a handle target is reached at the transition with zero channel slope, and the start still holds value and slope (ref 09 §2)
+ok 38 - a handle target is reached at the transition with zero channel slope, and the start still holds value and slope (ref 09 §2)
+  ---
+  duration_ms: 2.9712
+  type: 'test'
+  ...
+# Subtest: extend refuses a closed track, a bad length and an unknown channel, by name
+ok 39 - extend refuses a closed track, a bad length and an unknown channel, by name
+  ---
+  duration_ms: 1.3807
+  type: 'test'
+  ...
+# Subtest: D521 row 1: on his piece the rounded bank starts at the joint: 3.0° by 10 m, 9.0° by 20 m, 27.0° at the middle, -54.05° at the end, and rolls no faster than real tracks
+ok 40 - D521 row 1: on his piece the rounded bank starts at the joint: 3.0° by 10 m, 9.0° by 20 m, 27.0° at the middle, -54.05° at the end, and rolls no faster than real tracks
+  ---
+  duration_ms: 14.9362
+  type: 'test'
+  ...
+# Subtest: D521 row 2: the rounded bank is C2 at both joints: value, slope and second derivative continue across the straight's end and are steady at its own end
+ok 41 - D521 row 2: the rounded bank is C2 at both joints: value, slope and second derivative continue across the straight's end and are steady at its own end
+  ---
+  duration_ms: 2.4835
+  type: 'test'
+  ...
+# Subtest: D521 row 3: his corner still turns exactly 11.70°, and the other channels keep their ramps (the turn rate within 1e-4 rad/m of today's)
+ok 42 - D521 row 3: his corner still turns exactly 11.70°, and the other channels keep their ramps (the turn rate within 1e-4 rad/m of today's)
+  ---
+  duration_ms: 19.4395
+  type: 'test'
+  ...
+# Subtest: D521 row 4: without bankShape the bank is laid exactly as before (Close, Finish and every caller but the panel): his piece and a plain bank ramp keep their bytes
+ok 43 - D521 row 4: without bankShape the bank is laid exactly as before (Close, Finish and every caller but the panel): his piece and a plain bank ramp keep their bytes
+  ---
+  duration_ms: 4.8872
+  type: 'test'
+  ...
+# Subtest: D521 row 5: the rounding is a quarter of a short ramp, so a 24 m bank still has its steady middle, and the shape itself is C2 with S(0) = 0, S(1) = 1
+ok 44 - D521 row 5: the rounding is a quarter of a short ramp, so a 24 m bank still has its steady middle, and the shape itself is C2 with S(0) = 0, S(1) = 1
+  ---
+  duration_ms: 0.8627
+  type: 'test'
+  ...
+# Subtest: L135 6: a second bank is refused by name where the contract says: from at or before 0, before the first ramp ends, at or past the end; a second change on any channel but the bank; a second bank with no first
+ok 45 - L135 6: a second bank is refused by name where the contract says: from at or before 0, before the first ramp ends, at or past the end; a second change on any channel but the bank; a second bank with no first
+  ---
+  duration_ms: 21.222
+  type: 'test'
+  ...
+# Subtest: L135 7: no second bank, the same bytes as before: eight extend calls equal their base documents, and `second: undefined` / `second: null` change nothing
+ok 46 - L135 7: no second bank, the same bytes as before: eight extend calls equal their base documents, and `second: undefined` / `second: null` change nothing
+  ---
+  duration_ms: 36.2359
+  type: 'test'
+  ...
+# Subtest: L135 8: mirror on insert negates both banks: a saved piece that banks +30° and then +10° from 609 m goes in mirrored at −30° and −10°
+ok 47 - L135 8: mirror on insert negates both banks: a saved piece that banks +30° and then +10° from 609 m goes in mirrored at −30° and −10°
+  ---
+  duration_ms: 7.715
+  type: 'test'
+  ...
+# Subtest: L135 6b: a second ramp of 0.5 m (from 749.5 on a 750 m piece) is refused by name, and the message names the shortest it may be
+ok 48 - L135 6b: a second ramp of 0.5 m (from 749.5 on a 750 m piece) is refused by name, and the message names the shortest it may be
+  ---
+  duration_ms: 0.7305
+  type: 'test'
+  ...
+# Subtest: 6c: a second ramp just under the comfort length (172.4 m for a 30° change) is laid where the built road holds it; under the fit floor it is refused; at the comfort length it is laid
+ok 49 - 6c: a second ramp just under the comfort length (172.4 m for a 30° change) is laid where the built road holds it; under the fit floor it is refused; at the comfort length it is laid
+  ---
+  duration_ms: 7.4744
+  type: 'test'
+  ...
+# Subtest: L135 6d (a guard): a second ramp at the minimum is laid and the BUILT road holds within 0.5° of the hold up to from (30° and 90° changes)
+ok 50 - L135 6d (a guard): a second ramp at the minimum is laid and the BUILT road holds within 0.5° of the hold up to from (30° and 90° changes)
+  ---
+  duration_ms: 98.2652
+  type: 'test'
+  ...
+1..50
+# tests 50
+# suites 0
+# pass 50
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2054.5169

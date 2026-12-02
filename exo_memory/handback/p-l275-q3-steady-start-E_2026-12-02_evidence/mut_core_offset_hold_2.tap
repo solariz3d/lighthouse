@@ -1,0 +1,109 @@
+heavy-run: waiting on 8bcb0f46 pid 14784 ("pane, since 2026-12-02T06:50:42.582Z) and 6fe15f0a pid 24736 ("L275, since 2026-12-02T06:49:15.185Z) — all 2 slots are held
+heavy-run: waiting on 8bcb0f46 pid 14784 ("pane, since 2026-12-02T06:50:42.582Z) and 6fe15f0a pid 24736 ("L275, since 2026-12-02T06:49:15.185Z) — all 2 slots are held
+heavy-run: waiting on 8bcb0f46 pid 14784 ("pane, since 2026-12-02T06:50:42.582Z) and 6fe15f0a pid 24736 ("L275, since 2026-12-02T06:49:15.185Z) — all 2 slots are held
+heavy-run: waiting on 8bcb0f46 pid 14784 ("pane, since 2026-12-02T06:50:42.582Z) and 6fe15f0a pid 24736 ("L275, since 2026-12-02T06:49:15.185Z) — all 2 slots are held
+heavy-run: waiting on 8bcb0f46 pid 14784 ("pane, since 2026-12-02T06:50:42.582Z) and 6fe15f0a pid 24736 ("L275, since 2026-12-02T06:49:15.185Z) — all 2 slots are held
+heavy-run: waiting on 8bcb0f46 pid 14784 ("pane, since 2026-12-02T06:50:42.582Z) and 6fe15f0a pid 24736 ("L275, since 2026-12-02T06:49:15.185Z) — all 2 slots are held
+heavy-run: waiting on 8bcb0f46 pid 14784 ("pane, since 2026-12-02T06:50:42.582Z) and 6fe15f0a pid 24736 ("L275, since 2026-12-02T06:49:15.185Z) — all 2 slots are held
+heavy-run: waiting on 8bcb0f46 pid 14784 ("pane, since 2026-12-02T06:50:42.582Z) and 6fe15f0a pid 24736 ("L275, since 2026-12-02T06:49:15.185Z) — all 2 slots are held
+heavy-run: waiting on 8bcb0f46 pid 14784 ("pane, since 2026-12-02T06:50:42.582Z) and 6fe15f0a pid 24736 ("L275, since 2026-12-02T06:49:15.185Z) — all 2 slots are held
+heavy-run: waiting on 8bcb0f46 pid 14784 ("pane, since 2026-12-02T06:50:42.582Z) and 6fe15f0a pid 24736 ("L275, since 2026-12-02T06:49:15.185Z) — all 2 slots are held
+TAP version 13
+# Subtest: CONTROL: the offset hold's row file passes on an unmutated copy of src/, tools/ and app/
+ok 1 - CONTROL: the offset hold's row file passes on an unmutated copy of src/, tools/ and app/
+  ---
+  duration_ms: 1948.2649
+  type: 'test'
+  ...
+# Subtest: a crashed inner run reads NOT TESTED, never a verdict (the crash stand-in)
+ok 2 - a crashed inner run reads NOT TESTED, never a verdict (the crash stand-in)
+  ---
+  duration_ms: 454.0374
+  type: 'test'
+  ...
+# Subtest: mutant O1 the offsets are never held: they go on at the grab's slope, as before: applied, and caught
+ok 3 - mutant O1 the offsets are never held: they go on at the grab's slope, as before: applied, and caught
+  ---
+  duration_ms: 1900.9209
+  type: 'test'
+  ...
+# O1 the offsets are never held: they go on at the grab's slope, as before: 5 of 10 run tests failed
+# Subtest: mutant O2 a typed offset is held at the head's value instead of reached: applied, and caught
+ok 4 - mutant O2 a typed offset is held at the head's value instead of reached: applied, and caught
+  ---
+  duration_ms: 2139.4077
+  type: 'test'
+  ...
+# O2 a typed offset is held at the head's value instead of reached: 1 of 10 run tests failed
+# Subtest: mutant O3 only the sideways offset is held, the height goes on: applied, and caught
+ok 5 - mutant O3 only the sideways offset is held, the height goes on: applied, and caught
+  ---
+  duration_ms: 1908.2861
+  type: 'test'
+  ...
+# O3 only the sideways offset is held, the height goes on: 2 of 10 run tests failed
+# Subtest: mutant O4 the turn is held too (a clothoid brought to rest like an offset): applied, and caught
+ok 6 - mutant O4 the turn is held too (a clothoid brought to rest like an offset): applied, and caught
+  ---
+  duration_ms: 2154.1555
+  type: 'test'
+  ...
+# O4 the turn is held too (a clothoid brought to rest like an offset): 1 of 10 run tests failed
+# Subtest: mutant O5 a level head is held too (the hold's knots inserted after every head): applied, and caught
+ok 7 - mutant O5 a level head is held too (the hold's knots inserted after every head): applied, and caught
+  ---
+  duration_ms: 1949.5129
+  type: 'test'
+  ...
+# O5 a level head is held too (the hold's knots inserted after every head): 2 of 10 run tests failed
+# Subtest: mutant O6 an offsets-only hold ramps over the whole piece, not the first knot span: applied, and caught
+ok 8 - mutant O6 an offsets-only hold ramps over the whole piece, not the first knot span: applied, and caught
+  ---
+  duration_ms: 1602.9046
+  type: 'test'
+  ...
+# O6 an offsets-only hold ramps over the whole piece, not the first knot span: 2 of 10 run tests failed
+# Subtest: mutant O7 Turn by is told only of the width, not the offsets: applied, and caught
+ok 9 - mutant O7 Turn by is told only of the width, not the offsets: applied, and caught
+  ---
+  duration_ms: 2045.7785
+  type: 'test'
+  ...
+# O7 Turn by is told only of the width, not the offsets: 1 of 10 run tests failed
+# Subtest: mutant O8 layHold never lays the offsets: applied, and caught
+ok 10 - mutant O8 layHold never lays the offsets: applied, and caught
+  ---
+  duration_ms: 1613.841
+  type: 'test'
+  ...
+# O8 layHold never lays the offsets: 6 of 10 run tests failed
+# Subtest: mutant O9 the held pair is not set again on the new first knot: applied, and caught
+ok 11 - mutant O9 the held pair is not set again on the new first knot: applied, and caught
+  ---
+  duration_ms: 1897.0355
+  type: 'test'
+  ...
+# O9 the held pair is not set again on the new first knot: 1 of 10 run tests failed
+# Subtest: mutant O10 the joint is not held: rampControl overwrites the head's value and slope too: applied, and caught
+ok 12 - mutant O10 the joint is not held: rampControl overwrites the head's value and slope too: applied, and caught
+  ---
+  duration_ms: 1493.4437
+  type: 'test'
+  ...
+# O10 the joint is not held: rampControl overwrites the head's value and slope too: 6 of 10 run tests failed
+# Subtest: mutant O11 the offsets come to rest at 0, not at the head's value: applied, and caught
+ok 13 - mutant O11 the offsets come to rest at 0, not at the head's value: applied, and caught
+  ---
+  duration_ms: 1739.4743
+  type: 'test'
+  ...
+# O11 the offsets come to rest at 0, not at the head's value: 5 of 10 run tests failed
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22936.8067

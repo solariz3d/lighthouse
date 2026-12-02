@@ -1,0 +1,180 @@
+TAP version 13
+# Subtest: after a lateral nudge at the head, Extend as shown ends a 100 m and a 1,000 m piece at the head's l, level, and is on it from the ramp's end
+not ok 1 - after a lateral nudge at the head, Extend as shown ends a 100 m and a 1,000 m piece at the head's l, level, and is on it from the ramp's end
+  ---
+  duration_ms: 165.957
+  type: 'test'
+  location: 'C:\\Consonance\\t180-wt-e-l275-base\\app\\test\\core-offset-hold.test.js:36:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    100 m: ends at the head's l, level
+    [32m+ actual[39m [31m- expected[39m
+    
+    [39m  {
+    [32m+[39m   m: -0.04216499999999999,
+    [32m+[39m   v: -2.5518
+    [31m-[39m   m: 0,
+    [31m-[39m   v: 1.6647
+    [39m  }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    v: 1.6647
+    m: 0
+  actual:
+    v: -2.5518
+    m: -0.04216499999999999
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Consonance\t180-wt-e-l275-base\app\test\core-offset-hold.test.js:42:14)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# Subtest: after a height nudge at the head, Extend as shown ends a 100 m and a 1,000 m piece at the head's h, level, and is on it from the ramp's end
+not ok 2 - after a height nudge at the head, Extend as shown ends a 100 m and a 1,000 m piece at the head's h, level, and is on it from the ramp's end
+  ---
+  duration_ms: 87.8356
+  type: 'test'
+  location: 'C:\\Consonance\\t180-wt-e-l275-base\\app\\test\\core-offset-hold.test.js:36:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    100 m: ends at the head's h, level
+    [32m+ actual[39m [31m- expected[39m
+    
+    [39m  {
+    [32m+[39m   m: -0.04216499999999999,
+    [32m+[39m   v: -2.5518
+    [31m-[39m   m: 0,
+    [31m-[39m   v: 1.6647
+    [39m  }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    v: 1.6647
+    m: 0
+  actual:
+    v: -2.5518
+    m: -0.04216499999999999
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Consonance\t180-wt-e-l275-base\app\test\core-offset-hold.test.js:42:14)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: the held offset joins the nudged road with no kink and swings past the head's value by no more than its second control point
+not ok 3 - the held offset joins the nudged road with no kink and swings past the head's value by no more than its second control point
+  ---
+  duration_ms: 80.9867
+  type: 'test'
+  location: 'C:\\Consonance\\t180-wt-e-l275-base\\app\\test\\core-offset-hold.test.js:48:1'
+  failureType: 'testCodeFailure'
+  error: 'inside the ramp within 0.2811999999999999 m: 0.8433000000000002'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\Consonance\t180-wt-e-l275-base\app\test\core-offset-hold.test.js:54:10)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: after a width grab near the head (both offsets left changing), the next 100 m piece ends at the head's width, line and height, all level
+not ok 4 - after a width grab near the head (both offsets left changing), the next 100 m piece ends at the head's width, line and height, all level
+  ---
+  duration_ms: 41.4153
+  type: 'test'
+  location: 'C:\\Consonance\\t180-wt-e-l275-base\\app\\test\\core-offset-hold.test.js:57:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    l ends at the head's value, level
+    [32m+ actual[39m [31m- expected[39m
+    
+    [39m  {
+    [32m+[39m   m: 0.13050000000000014,
+    [32m+[39m   v: 11.9974
+    [31m-[39m   m: 0,
+    [31m-[39m   v: -1.0526
+    [39m  }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    v: -1.0526
+    m: 0
+  actual:
+    v: 11.9974
+    m: 0.13050000000000014
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Consonance\t180-wt-e-l275-base\app\test\core-offset-hold.test.js:68:44)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: a hill that ends short of the head leaves Extend as it was: the new piece on its own knots, its height 0
+ok 5 - a hill that ends short of the head leaves Extend as it was: the new piece on its own knots, its height 0
+  ---
+  duration_ms: 128.0497
+  type: 'test'
+  ...
+# Subtest: a constant turn extended as shown stays a circle, on the piece's own knots
+ok 6 - a constant turn extended as shown stays a circle, on the piece's own knots
+  ---
+  duration_ms: 35.7305
+  type: 'test'
+  ...
+# Subtest: a rate brush on the turn at the head carries on: the next piece keeps turning harder (a clothoid stays a clothoid)
+ok 7 - a rate brush on the turn at the head carries on: the next piece keeps turning harder (a clothoid stays a clothoid)
+  ---
+  duration_ms: 17.3371
+  type: 'test'
+  ...
+# Subtest: Turn by after a sideways nudge at the head lays the turn it lays with no nudge, and the line comes to rest
+not ok 8 - Turn by after a sideways nudge at the head lays the turn it lays with no nudge, and the line comes to rest
+  ---
+  duration_ms: 147.7451
+  type: 'test'
+  location: 'C:\\Consonance\\t180-wt-e-l275-base\\app\\test\\core-offset-hold.test.js:104:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the line ends at the head's value, level
+    [32m+ actual[39m [31m- expected[39m
+    
+    [39m  {
+    [32m+[39m   m: -0.04216500000000005,
+    [32m+[39m   v: -6.7683
+    [31m-[39m   m: 0,
+    [31m-[39m   v: 1.6647
+    [39m  }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    v: 1.6647
+    m: 0
+  actual:
+    v: -6.7683
+    m: -0.04216500000000005
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Consonance\t180-wt-e-l275-base\app\test\core-offset-hold.test.js:113:10)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: a typed offset target is not held: it is reached
+ok 9 - a typed offset target is not held: it is reached
+  ---
+  duration_ms: 67.6794
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 4
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 944.5521
