@@ -126,6 +126,12 @@ the answer to a specific failure, and the comment above the function usually nam
 
 ## Beside this folder, not part of the app
 
+- `consonance/tools/journal-gap.js` and `journal-gap.test.js` (L277): his lines in the briefs against the journal, by date. For a date
+  it prints one line: his lines that day in `exo_memory/briefs/*.md` (stamped `- <date or HH:MM> (L|D)`), in how many briefs, whether
+  `exo_memory/journal/<date>.md` exists, and the stamped lines it could not read as his. `--to <date>` gives a line per day and the
+  count of days with his lines and no journal. It does not judge which lines are room side. A Node tool, not part of the app; its
+  fuller entry is in `consonance/tools/README.md`.
+
 - `consonance/tools/landing-train.js` (L194): the landing train for dreamzone-3. Panes mark branches READY; it merges them in
   its own worktree, checks the batch under the exclusive hold and the memory gate, scans (credentials and privacy, failing
   closed), fast-forwards and pushes main, and promotes the checked build into his checkout when no game runs. A check that
