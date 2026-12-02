@@ -1,0 +1,44 @@
+installed: ~/.claude/shell/board-digest.js  mtime 2026-11-13T04:29:49  sha256 \e0f0c6baf63c3a3
+repo: consonance/hooks/board-digest.js at ebc29400  sha256 54000799b795833a
+diff (installed < > repo, CRLF stripped):
+314a315,320
+>   // D677 (pane P, 2026-11-23): THE API-ERROR LINE READS A ROLLING DAY, NOT THE CALENDAR DAY. Every row before local midnight is
+>   // dropped below, so a pane whose 403 came at 23:55 vanished from the API-error line at 00:00 though it never replied; a js-suite
+>   // run that began at 00:04 went red on exactly that, and a row with the clock at 00:00:30 reproduces it. A pane is down until it
+>   // replies, so the API-error line reads each pane's newest line from the last 24 hours, whatever the calendar says.
+>   const API_WINDOW_MS = 24 * 60 * 60 * 1000;
+>   const apiFrom = Date.now() - API_WINDOW_MS;
+354a361
+>   const windowRows = [], windowPerSecond = new Map();   // the API-error line's rolling day (above), under the same filters as below
+362a370,377
+>     if (ts >= apiFrom) {
+>       const wp = String(e.pane || '');
+>       if (UUID_RE.test(wp) && wp !== sessionId) {
+>         const wk = `${wp}@${Math.floor(ts / 1000)}`;
+>         windowPerSecond.set(wk, (windowPerSecond.get(wk) || 0) + 1);
+>         if (e.role === 'assistant') windowRows.push({ pane: wp, ts, key: wk, text: String(e.text || '').replace(/\s+/g, ' ').trim() });
+>       }
+>     }
+370a386,393
+>   // Each pane's newest line in the rolling day (replayed history skipped, as below); a pane is down when that line is an API error.
+>   const newestAny = new Map();
+>   for (const r of windowRows) {
+>     if (windowPerSecond.get(r.key) > BURST_THRESHOLD) continue;
+>     const prev = newestAny.get(r.pane);
+>     if (!prev || r.ts >= prev.ts) newestAny.set(r.pane, r);
+>   }
+>   const apiPanes = [...newestAny.entries()].filter(([, r]) => API_ERROR_RE.test(r.text)).sort((a, b) => b[1].ts - a[1].ts);
+419c442
+<   if (panes.size === 0 && silent.length === 0) emit(null);
+---
+>   if (panes.size === 0 && silent.length === 0 && apiPanes.length === 0) emit(null);
+440c463,465
+<   for (const pane of [...[...panes.keys()].sort((a, b) => panes.get(a).last - panes.get(b).last), ...silent]) {
+---
+>   // A pane that is down but has said nothing today is named too (D677), so the API-error line can call it by its letter.
+>   const apiOnly = apiPanes.map(([p]) => p).filter((p) => !panes.has(p) && !silent.includes(p));
+>   for (const pane of [...[...panes.keys()].sort((a, b) => panes.get(a).last - panes.get(b).last), ...silent, ...apiOnly]) {
+530c555
+<   const apiDown = rows.filter(([, p]) => API_ERROR_RE.test(p.newest)).map(([pane, p]) => `${names[pane] || '?'} (${span(now - p.newestAt)} ago)`);
+---
+>   const apiDown = apiPanes.map(([pane, r]) => `${names[pane] || '?'} (${span(now - r.ts)} ago)`);   // the rolling day (D677), not `rows`

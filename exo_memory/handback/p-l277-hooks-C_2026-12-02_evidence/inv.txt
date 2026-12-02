@@ -1,0 +1,243 @@
+
+# ambient.js
+   installer: $files:93 lib
+   installed: ambient.js (=repo)
+
+# ask-ending.js  ==> INSTALLER REGISTERS, NOT REGISTERED ON L | installed, not registered
+   src: consonance/hooks/ask-ending.js
+   installer: $files:231; $register:367 Stop
+   installed: hooks/ask-ending.js (=repo)
+
+# ask-surface.js
+   src: consonance/hooks/ask-surface.js
+   installer: $unmanaged:404
+
+# baton-wake-stop.js
+   src: consonance/hooks/baton-wake-stop.js
+   installer: $unmanaged:406
+
+# blind.js
+   src: consonance/hooks/blind.js
+   installer: $files:152 lib
+   installed: blind.js (=repo)
+
+# board-digest.js  ==> REGISTERED ON L, NO $register ROW (installer: Wiring note, not wired by default)
+   src: consonance/hooks/board-digest.js
+   installer: $files:153 wiring-note
+   installed: board-digest.js (DIFFERS e0f0c6baf63c vs repo 54000799b795)
+   settings: UserPromptSubmit @settings.json:52
+
+# carrier-drift-watch.js
+   src: consonance/hooks/carrier-drift-watch.js
+   installer: $files:202 hold; $register:345 Stop
+   installed: carrier-drift-watch.js (=repo)
+   settings: Stop @settings.json:101
+
+# claim-check.js
+   src: consonance/hooks/claim-check.js
+   installer: $unmanaged:410
+
+# delete-gate.js
+   src: consonance/hooks/delete-gate.js
+   installer: $files:230; $register:364 PreToolUse[Bash|PowerShell]
+   installed: hooks/delete-gate.js (=repo)
+   settings: PreToolUse[Bash|PowerShell] @settings.json:151
+
+# dispatch-gate.js
+   src: consonance/hooks/dispatch-gate.js
+   installer: $files:195 hold; $register:339 PreToolUse[mcp__consonance__chair_inject|mcp__consonance__call_chair]
+   installed: dispatch-gate.js (=repo)
+   settings: PreToolUse[mcp__consonance__chair_inject|mcp__consonance__call_chair] @settings.json:136
+
+# dream-watch.js  ==> REGISTERED ON L, NO $register ROW (installer: Wiring note, not wired by default)
+   src: consonance/hooks/dream-watch.js
+   installer: $files:159 wiring-note
+   installed: dream-watch.js (=repo)
+   settings: UserPromptSubmit @settings.json:62
+
+# ferry-watch.js  ==> REGISTERED ON L, NO $register ROW (installer: Wiring note, not wired by default)
+   src: consonance/hooks/ferry-watch.js
+   installer: $files:161 wiring-note
+   installed: ferry-watch.js (=repo)
+   settings: UserPromptSubmit @settings.json:67
+
+# findings-return.js
+   src: consonance/hooks/findings-return.js
+   installer: $files:164; $register:265 UserPromptSubmit
+   installed: findings-return.js (=repo)
+   settings: UserPromptSubmit @settings.json:80
+
+# fresh-guard.js
+   installer: $files:94 lib
+
+# jev-flags.js  ==> EXCLUDED BUT REGISTERED ON L
+   src: consonance/hooks/jev-flags.js
+   installer: $unmanaged:412; $register:270 UserPromptSubmit EXCLUDED
+   installed: hooks/jev-flags.js (=repo)
+   settings: UserPromptSubmit @settings.json:85
+
+# l2-overseer-worker.js
+   src: dev/shell/hooks/l2-overseer-worker.js
+   installer: $files:134 lib
+   installed: hooks/l2-overseer-worker.js (=repo)
+
+# l2-overseer.js  ==> installed, not registered
+   src: dev/shell/hooks/l2-overseer.js
+   installer: $files:133; $register:311 Stop EXCLUDED
+   installed: hooks/l2-overseer.js (=repo)
+
+# l3-overseer-worker.js
+   src: dev/shell/hooks/l3-overseer-worker.js
+   installer: $files:136 lib
+   installed: hooks/l3-overseer-worker.js (=repo)
+
+# l3-overseer.js  ==> installed, not registered
+   src: dev/shell/hooks/l3-overseer.js
+   installer: $files:135; $register:313 Stop EXCLUDED
+   installed: hooks/l3-overseer.js (=repo)
+
+# live-mirror-stop.js
+   src: consonance/hooks/live-mirror-stop.js
+   installer: $unmanaged:408
+
+# model-switch-note.js
+   src: consonance/hooks/model-switch-note.js
+   installer: $files:169; $register:336 PreModelSwitch
+   installed: model-switch-note.js (=repo)
+   settings: PreModelSwitch @settings.json:183
+
+# precompact-preserve.js
+   src: consonance/hooks/precompact-preserve.js
+   installer: $files:182; $register:329 PreCompact
+   installed: precompact-preserve.js (=repo)
+   settings: PreCompact @settings.json:120
+
+# precompact.js
+   src: dev/shell/hooks/precompact.js
+   installer: $files:132; $register:322 PreCompact
+   installed: hooks/precompact.js (=repo)
+   settings: PreCompact @settings.json:124
+
+# push-gate.js
+   src: consonance/hooks/push-gate.js
+   installer: $files:229; $register:362 PreToolUse[Bash|PowerShell]
+   installed: hooks/push-gate.js (DIFFERS e9bd2ce8b7ab vs repo 9a6a0ee8922f)
+   settings: PreToolUse[Bash|PowerShell] @settings.json:146
+
+# ready-prompt.js
+   src: dev/shell/hooks/ready-prompt.js
+   installer: $files:107; $register:320 UserPromptSubmit
+   installed: hooks/ready-prompt.js (=repo)
+   settings: UserPromptSubmit @settings.json:76
+
+# ready-stop.js
+   src: dev/shell/hooks/ready-stop.js
+   installer: $files:106; $register:319 Stop
+   installed: hooks/ready-stop.js (=repo)
+   settings: Stop @settings.json:110
+
+# ready.js
+   installer: $files:105 lib
+
+# release-chime.js  ==> INSTALLER REGISTERS, NOT REGISTERED ON L | installed, not registered
+   src: consonance/hooks/release-chime.js
+   installer: $files:236; $register:369 PostToolUse[Bash|PowerShell]
+   installed: hooks/release-chime.js (=repo)
+
+# reply-slot.js  ==> INSTALLER REGISTERS, NOT REGISTERED ON L | installed, not registered
+   src: consonance/hooks/reply-slot.js
+   installer: $files:223; $register:353 Stop
+   installed: hooks/reply-slot.js (=repo)
+
+# room-reader.md
+   installer: $unmanaged:86
+
+# second-reader-note.js  ==> installed, not registered
+   src: consonance/hooks/second-reader-note.js
+   installer: $files:211; $register:373 PostToolUse[mcp__consonance__call_chair] EXCLUDED
+   installed: hooks/second-reader-note.js (=repo)
+
+# second-reader-worker.js
+   src: consonance/hooks/second-reader-worker.js
+   installer: $files:208 lib
+   installed: hooks/second-reader-worker.js (=repo)
+
+# second-reader.js  ==> installed, not registered
+   src: consonance/hooks/second-reader.js
+   installer: $files:207; $register:350 PreToolUse[mcp__consonance__call_librarian|mcp__consonance__call_chair] EXCLUDED
+   installed: hooks/second-reader.js (=repo)
+
+# session-end.js
+   src: dev/shell/hooks/session-end.js
+   installer: $files:131; $register:321 SessionEnd
+   installed: hooks/session-end.js (=repo)
+   settings: SessionEnd @settings.json:172
+
+# session-start.js
+   src: dev/shell/hooks/session-start.js
+   installer: $files:111; $register:249 SessionStart
+   installed: hooks/session-start.js (=repo)
+   settings: SessionStart @settings.json:26
+
+# sessionstart-ambient.js  ==> REGISTERED ON L, NO $register ROW (installer: Wiring note, not wired by default)
+   src: dev/shell/hooks/sessionstart-ambient.js
+   installer: $files:138 wiring-note
+   installed: sessionstart-ambient.js (=repo)
+   settings: SessionStart @settings.json:13
+
+# sessionstart-body.js
+   src: consonance/hooks/sessionstart-body.js
+   installer: $files:188; $register:332 SessionStart
+   installed: sessionstart-body.js (=repo)
+   settings: SessionStart @settings.json:31
+
+# sessionstart-state.js
+   src: consonance/hooks/sessionstart-state.js
+   installer: $files:185; $register:330 SessionStart
+   installed: sessionstart-state.js (=repo)
+   settings: SessionStart @settings.json:22
+
+# sourced-stop.js
+   src: consonance/hooks/sourced-stop.js
+   installer: $files:163; $register:315 Stop
+   installed: sourced-stop.js (=repo)
+   settings: Stop @settings.json:96
+
+# sources-gate.js  ==> INSTALLER REGISTERS, NOT REGISTERED ON L | installed, not registered
+   src: consonance/hooks/sources-gate.js
+   installer: $files:215; $register:356 PreToolUse[mcp__consonance__call_librarian|mcp__consonance__call_chair|mcp__consonance__chair_inject]
+   installed: hooks/sources-gate.js (=repo)
+
+# stop.js  ==> installed, not registered
+   src: dev/shell/hooks/stop.js
+   installer: $files:130; $register:296 Stop EXCLUDED
+   installed: hooks/stop.js (=repo)
+
+# transcript-watch.js  ==> REGISTERED ON L, NO $register ROW (installer: Wiring note, not wired by default)
+   src: consonance/hooks/transcript-watch.js
+   installer: $files:157 wiring-note
+   installed: transcript-watch.js (=repo)
+   settings: UserPromptSubmit @settings.json:57
+
+# usage-ledger.js
+   src: consonance/hooks/usage-ledger.js
+   installer: $files:167; $register:334 SessionStart
+   installed: usage-ledger.js (=repo)
+   settings: SessionStart @settings.json:36
+
+# userprompt_pulse.py
+   src: dev/shell/hooks/userprompt_pulse.py
+   installer: $files:140; $register:263 UserPromptSubmit
+   installed: userprompt_pulse.py (=repo)
+   settings: UserPromptSubmit @settings.json:47
+
+# userprompt-submit.js  ==> installed, not registered
+   src: dev/shell/hooks/userprompt-submit.js
+   installer: $files:128 wiring-note
+   installed: hooks/userprompt-submit.js (=repo)
+
+# wake-gate.js
+   src: consonance/hooks/wake-gate.js
+   installer: $files:219; $register:359 PreToolUse[mcp__consonance__call_chair]
+   installed: hooks/wake-gate.js (=repo)
+   settings: PreToolUse[mcp__consonance__call_chair] @settings.json:161

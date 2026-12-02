@@ -1,0 +1,37 @@
+installed: ~/.claude/shell/hooks/push-gate.js  mtime 2026-11-14T00:25:08  sha256 \e9bd2ce8b7ab7fc
+repo: consonance/hooks/push-gate.js at ebc29400  sha256 9a6a0ee8922ff05a
+diff (installed < > repo, CRLF stripped):
+18,19c18,20
+< // FAILS OPEN on any error of its own (no git, not a repo, a git call that fails or passes its 6 s timeout, the 8 s watchdog, a payload it does not recognise): a
+< // hook bug must never trap a seat. Every decision is logged to <data dir>/push-gate.jsonl when there is one, with the file, line, commit and kind, never the line.
+---
+> // FAILS CLOSED FOR A PUSH (D677, 2026-11-15, the chair's order of 13:43Z; it failed OPEN until then and let a push through unscanned on "not a
+> // git repo"): an error of its own on a push (not a repo, a git call that fails or passes its 6 s timeout, the 8 s watchdog, a throw) REFUSES the
+> // push and says why. What is not a push (another tool, a command that does not push, a payload it does not recognise) passes: nothing to gate. Every decision is logged to <data dir>/push-gate.jsonl when there is one, with the file, line, commit and kind, never the line.
+198a200,206
+> // D677 (P, the chair's order of 13:43Z, 2026-11-15): A PUSH THE GATE CANNOT SCAN IS REFUSED. The gate failed OPEN on its own errors and let
+> // pane O's push through unscanned on "not a git repo". A push gate fails CLOSED: an error in the scan, a throw, or a hang past the watchdog
+> // now refuses the push with the reason. What is not a push (another tool, a command that does not push, a payload it cannot read) still
+> // passes, since there is nothing to gate.
+> const errorReasonOf = (error, where) => `push refused (G1, credentials before a push): the push gate could not scan this push (${error}${where ? ' in ' + where : ''}), and a gate that cannot look does not pass it. `
+>   + 'Run the push from the repository itself (cd <repo> && git push, or git -C <repo> push), or fix what failed, then push again. Why: consonance/GATES.md, the push gate.';
+> let pushSeen = false;
+204c212
+<   setTimeout(() => process.exit(0), WATCHDOG_MS).unref();   // fail OPEN on a hang
+---
+>   setTimeout(() => (pushSeen ? emitDeny(errorReasonOf(`the scan took over ${WATCHDOG_MS / 1000} s`)) : process.exit(0)), WATCHDOG_MS).unref();   // a push that hangs the scan is refused
+208a217
+>   pushSeen = true;
+210c219
+<   let d; try { d = decide(command, payload.cwd || process.cwd()); } catch (e) { record(dir, { seat, decision: 'error', error: String(e && e.message || e).slice(0, 120) }); return process.exit(0); }
+---
+>   let d; try { d = decide(command, payload.cwd || process.cwd()); } catch (e) { const msg = String(e && e.message || e).slice(0, 120); record(dir, { seat, decision: 'deny-error', error: msg }); return emitDeny(errorReasonOf('the gate itself failed: ' + msg)); }
+211a221
+>   if (d.decision === 'allow-error') d = { ...d, decision: 'deny-error' };
+212a223
+>   if (d.decision === 'deny-error') return emitDeny(errorReasonOf(d.error, d.dir));
+217c228,229
+< if (require.main === module) { try { main(); } catch (_) { process.exit(0); } }   // fail OPEN, without exception
+---
+> // A throw anywhere: a push is refused (fails CLOSED, D677); anything else passes, since there is nothing to gate.
+> if (require.main === module) { try { main(); } catch (e) { if (pushSeen) emitDeny(errorReasonOf('the gate itself failed: ' + String(e && e.message || e).slice(0, 120))); else process.exit(0); } }

@@ -2109,3 +2109,7 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 ## 2026-12-02 — L275 Q3 read: E's offset hold (builder 52964f6) ends every new piece's l and h on the head's value after a nudge or grab in 82 of 82 rows I varied (across joints, Undo/Redo, Even, Sharp, 5-25 m pieces, typed fields, a second Extend), each drifting by slope × length at 98ff3b0; a road no handle touched extends to the same bytes (60 of 60 typed random tracks, his 37 history heads); E's joint, Turn-by and ghost accounts all hold; CLEAN
 - Evidence: `exo_memory/handback/p-l275-read-q3-C_2026-12-02_evidence/v_cmp.txt`, `joint_cmp.txt`, `g_cmp.txt`, `h_cmp.txt`, `e_cmp.txt`, `w_base.txt`, `r3_tip.jsonl`, `mut_offset_hold.tap` (applied 11 / caught 11 / NOT APPLIED 0).
 - Hand-back: `exo_memory/handback/p-l275-read-q3-C_2026-12-02.md`
+
+## 2026-12-02 — L277 hooks read: on L the installer's four (sources-gate, reply-slot, ask-ending, release-chime) are installed and unregistered and jev-flags is Excluded but registered (settings.json:85), as found; also L runs the push gate from before D677 (fails OPEN on its own errors, installed 11-14) and an older board-digest, and five hooks are registered with no $register row (two ruled "not wired"); native Claude Code records no hook contents, so item 4 needs content-hash approval with a run-time guard that runs the last approved bytes
+- Evidence: `exo_memory/handback/p-l277-hooks-C_2026-12-02_evidence/inv.txt`, `diff_push-gate.txt`, `diff_board-digest.txt`.
+- Hand-back: `exo_memory/handback/p-l277-hooks-C_2026-12-02.md`
