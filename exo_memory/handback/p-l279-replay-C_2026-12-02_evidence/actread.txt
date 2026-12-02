@@ -1,0 +1,13 @@
+LAP_BEACON at [33m1480[39m rate [33m100[39m n [33m7145[39m secs 71.45 min 0.000 max 0.000 first 0.000,0.000,0.000 last 0.000,0.000,0.000 end of data [33m31128[39m
+STEERANGLE at [33m44712[39m rate [33m20[39m n [33m1431[39m secs 71.55 min -179.672 max 56.487 first 0.000,0.000,0.000 last 0.000,0.000,0.000 end of data [33m51504[39m
+SPEED at [33m51504[39m rate [33m20[39m n [33m1431[39m secs 71.55 min 0.000 max 247.555 first 0.000,0.405,0.649 last 40.230,40.367,40.509 end of data [33m58296[39m
+THROTTLE at [33m58296[39m rate [33m20[39m n [33m1431[39m secs 71.55 min 0.000 max 100.000 first 0.000,0.000,0.000 last 0.000,0.000,0.000 end of data [33m65088[39m
+BRAKE at [33m65088[39m rate [33m20[39m n [33m1431[39m secs 71.55 min 0.000 max 100.000 first 0.000,0.000,0.000 last 0.000,0.000,0.000 end of data [33m71880[39m
+GEAR at [33m71880[39m rate [33m20[39m n [33m1431[39m secs 71.55 min 0.000 max 6.000 first 0.000,0.000,0.000 last 6.000,6.000,6.000 end of data [33m78672[39m
+CLUTCH at [33m85464[39m rate [33m20[39m n [33m1431[39m secs 71.55 min 0.000 max 100.000 first 100.000,100.000,100.000 last 98.000,100.000,94.000 end of data [33m92256[39m
+RPMS at [33m92256[39m rate [33m20[39m n [33m1431[39m secs 71.55 min 0.000 max 9345.000 first 0.000,0.000,0.000 last 1209.000,1201.000,1208.000 end of data [33m99048[39m
+SPLINE_POSITION at [33m99048[39m rate [33m20[39m n [33m1431[39m secs 71.55 min 0.000 max 0.000 first 0.000,0.000,0.000 last 0.000,0.000,0.000 end of data [33m105840[39m
+SUS_TRAVEL_LF at [33m105840[39m rate [33m200[39m n [33m14288[39m secs 71.44 min -282.993 max 172.690 first 0.000,0.000,0.035 last -17.965,-17.943,-17.934 end of data [33m164060[39m
+SUS_TRAVEL_RF at [33m164060[39m rate [33m200[39m n [33m14288[39m secs 71.44 min -280.668 max 181.951 first 0.000,0.000,0.043 last -17.966,-17.938,-17.992 end of data [33m222280[39m
+SUS_TRAVEL_LR at [33m222280[39m rate [33m200[39m n [33m14288[39m secs 71.44 min -402.635 max 169.246 first 0.000,-0.000,0.027 last -18.006,-17.993,-18.059 end of data [33m280500[39m
+SUS_TRAVEL_RR at [33m280500[39m rate [33m200[39m n [33m14288[39m secs 71.44 min -406.294 max 194.960 first 0.000,0.000,0.026 last -18.017,-18.062,-18.052 end of data [33m338720[39m

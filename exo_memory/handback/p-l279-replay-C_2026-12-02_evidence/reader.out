@@ -1,0 +1,29 @@
+{"track":"t180b_apron_test_banking_test","car":"ohyeah2389_t180_mach6","N":1413,"dt":0.03,"dur":42.39,"km":5.223,"jumps":[{"i":96,"t":2.88,"m":44},{"i":1411,"t":42.33,"m":2080},{"i":1412,"t":42.36,"m":593513938944}],"tris":{"road":626200,"apron":20200,"skin":136600}}
+wheel centre over the road, its height above the road (m): n 5002, min 0.238, p01 0.246, p50 0.37, p99 0.415, max 0.484
+wheel-frames by surface under it {"road":5002,"apron":432,"none":210} frames with no body hit [33m99[39m
+moments: 25
+  low side, frames 271-271 (t 8.13-8.13 s, 46.3-46.3 m driven), 64.8 km/h, roll 0.0, wheels 0, rho 0, apron to level 0, min height over apron 0.381
+  high side, frames 272-274 (t 8.16-8.22 s, 46.8-47.9 m driven), 65.7 km/h, roll 0.0/0.0/0.0, wheels 0, rho 0.01/0.02, apron to level 0, min height over apron 0.383
+  low side, frames 275-275 (t 8.25-8.25 s, 48.5-48.5 m driven), 68.1 km/h, roll 0.0, wheels 0, rho 0, apron to level 0, min height over apron 0.383
+  high side, frames 276-276 (t 8.28-8.28 s, 49.1-49.1 m driven), 68.5 km/h, roll 0.0, wheels 0, rho 0, apron to level 0, min height over apron 0.383
+  low side, frames 277-278 (t 8.31-8.34 s, 49.7-50.2 m driven), 68.7 km/h, roll 0.0/-0.0, wheels 02, rho 0/-0.01, apron to level 0, min height over apron 0.377
+  high side, frames 279-279 (t 8.37-8.37 s, 50.8-50.8 m driven), 68.8 km/h, roll 0.0, wheels 02, rho 0, apron to level 0, min height over apron 0.377
+  low side, frames 280-281 (t 8.4-8.43 s, 51.4-51.9 m driven), 68.8 km/h, roll -0.0/-0.0, wheels 02, rho -0.02/-0.01, apron to level 0, min height over apron 0.376
+  high side, frames 282-282 (t 8.46-8.46 s, 52.5-52.5 m driven), 69 km/h, roll 0.0, wheels 02, rho 0.02, apron to level 0, min height over apron 0.378
+  low side, frames 283-283 (t 8.49-8.49 s, 53.1-53.1 m driven), 69.5 km/h, roll -0.0, wheels 02, rho -0.01, apron to level 0, min height over apron 0.378
+  high side, frames 284-286 (t 8.52-8.58 s, 53.7-54.9 m driven), 70.1 km/h, roll 0.0/0.0/0.0, wheels 02, rho 0.02/0.01/0, apron to level 0, min height over apron 0.378
+  low side, frames 287-287 (t 8.61-8.61 s, 55.5-55.5 m driven), 72.9 km/h, roll -0.0, wheels 02, rho -0.01, apron to level 0, min height over apron 0.38
+  high side, frames 288-289 (t 8.64-8.67 s, 56.1-56.7 m driven), 74 km/h, roll 0.0/0.0, wheels 02, rho 0.01/0.03, apron to level 0, min height over apron 0.38
+  low side, frames 290-291 (t 8.7-8.73 s, 57.3-58 m driven), 76.2 km/h, roll -0.0/-0.0, wheels 02, rho -0.02/-0.01, apron to level 0, min height over apron 0.38
+  high side, frames 292-293 (t 8.76-8.79 s, 58.6-59.3 m driven), 78.4 km/h, roll 0.0/0.0, wheels 02, rho 0.01/0.02, apron to level 0, min height over apron 0.38
+  low side, frames 294-296 (t 8.82-8.88 s, 60-61.4 m driven), 80.7 km/h, roll 0.0/-0.0/-0.0, wheels 02, rho 0/-0.02/-0.01, apron to level 0, min height over apron 0.38
+  high side, frames 297-300 (t 8.91-9 s, 62.1-64.2 m driven), 84.2 km/h, roll 0.0/0.0/0.0/0.0, wheels 02, rho 0/0.01/0.02, apron to level 0.1/0/0.2, min height over apron 0.381
+  low side, frames 301-302 (t 9.03-9.06 s, 65-65.7 m driven), 89.1 km/h, roll -0.0/0.0, wheels 02, rho -0.02/0, apron to level 0.2/0/0.1, min height over apron 0.38
+  high side, frames 303-368 (t 9.09-11.04 s, 66.5-145.7 m driven), 91.6 km/h, roll 0.0/0.0/0.1/0.1/0.1/0.2/0.2/0.2/0.3/0.3/0.3/0.3/0.4/0.4/0.4/0.5/0.5/0.5/0.6/0.5/0.6/0.6/0.6/0.7/0.7/0.7/0.8/0.8/0.8/0.8/0.9/0.9/0.9/1.0/1.0/1.0/1.1/1.1/1.1/1.1/1.2/1.3/1.3/1.3/1.4/1.4/1.5/1.5/1.6/1.6/1.6/1.7/1.8/1.8/1.8/1.9/1.9/2.0/2.0/2.0/2.1/2.2/2.3/2.3/2.4/2.4, wheels 02, rho 0.02/0.04/0.07, apron to level 0.4/0.1/0.2/0.5, min height over apron 0.366
+  high side, frames 381-414 (t 11.43-12.42 s, 170.8-252.3 m driven), 247.6 km/h, roll 3.1/3.2/3.3/3.4/3.4/13.1/3.5/3.6/3.7/3.8/8.3/15.1/4.0/4.0/4.1/4.2/4.3/4.3/4.5/4.6/4.6/4.7/4.8/4.8/4.9/4.9/5.0/5.1/5.2/5.3/5.3/5.4/5.5/5.6, wheels 02, rho 3.15/3.23/3.26, apron to level 0.5, min height over apron 0.36
+  high side, frames 439-462 (t 13.17-13.86 s, 324.8-398.6 m driven), 358.7 km/h, roll 7.8/7.9/8.0/8.1/8.2/8.3/8.4/8.5/8.6/8.7/8.8/8.9/9.0/9.1/9.2/9.3/9.4/9.5/9.6/9.6/9.7/9.8/9.9/10.0, wheels 023, rho 7.84/7.93/8.03, apron to level 0.4, min height over apron 0.356
+  low side, frames 538-556 (t 16.14-16.68 s, 701.6-785 m driven), 541.5 km/h, roll 19.2/19.4/19.5/19.6/19.8/19.9/20.0/20.2/20.3/20.4/20.6/20.7/20.9/21.0/21.2/21.3/21.4/21.6/21.8, wheels 31, rho -19.24/-19.38/-19.48, apron to level 38.3/38.5/38.8/39.3, min height over apron 0.295
+  low side, frames 630-657 (t 18.9-19.71 s, 1166.5-1322.3 m driven), 669.5 km/h, roll 33.4/33.5/33.7/33.9/34.1/34.2/34.4/34.6/34.8/35.0/35.1/35.3/35.5/35.6/35.8/36.0/36.2/36.4/36.5/36.7/36.9/37.0/37.2/37.4/37.5/37.7/37.9/38.1, wheels 13, rho -33.37/-33.52/-33.73, apron to level 63.4/63.6/63.5/63.7, min height over apron 0.256
+  low side, frames 870-893 (t 26.1-26.79 s, 2746.1-2907.1 m driven), 837.3 km/h, roll 81.6/81.8/82.0/82.2/82.5/82.6/82.9/83.1/83.3/83.5/83.7/84.0/84.2/84.4/84.6/84.8/85.0/85.1/85.3/85.4/85.4/70.5/85.4/85.3, wheels 13, rho -81.61/-81.81/-82.02, apron to level 90, min height over apron 0.231
+  low side, frames 1398-1405 (t 41.94-42.15 s, 5209.3-5217.5 m driven), 141.5 km/h, roll 157.1/157.2/157.3/157.3/157.4/157.5/157.6/157.7, wheels 230, rho -156.72/-156.8/-156.9, apron to level 23.9/23.8/23.7/23.6, min height over apron 0.387
+  ? side, frames 1406-1409 (t 42.18-42.27 s, 5218.6-5222.2 m driven), 0 km/h, roll , wheels 01, rho , apron to level 23.6/23.5, min height over apron 0.419

@@ -1,0 +1,5977 @@
+[
+ {
+  "side": "low",
+  "i0": 271,
+  "i1": 271,
+  "frames": [
+   {
+    "i": 271,
+    "t": 8.13,
+    "kmh": 64.8,
+    "roll": 0,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "low",
+      "rho": 0,
+      "apron": 0.381,
+      "road": null,
+      "skin": 2.076,
+      "apronLevelDeg": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "high",
+  "i0": 272,
+  "i1": 274,
+  "frames": [
+   {
+    "i": 272,
+    "t": 8.16,
+    "kmh": 65.7,
+    "roll": 0.01,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.01,
+      "apron": 0.383,
+      "road": null,
+      "skin": 2.033,
+      "apronLevelDeg": 0
+     }
+    ]
+   },
+   {
+    "i": 273,
+    "t": 8.19,
+    "kmh": 66.6,
+    "roll": 0.02,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.02,
+      "apron": 0.383,
+      "road": null,
+      "skin": 1.99,
+      "apronLevelDeg": 0
+     }
+    ]
+   },
+   {
+    "i": 274,
+    "t": 8.22,
+    "kmh": 67.4,
+    "roll": 0.02,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.02,
+      "apron": 0.383,
+      "road": null,
+      "skin": 1.873,
+      "apronLevelDeg": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "low",
+  "i0": 275,
+  "i1": 275,
+  "frames": [
+   {
+    "i": 275,
+    "t": 8.25,
+    "kmh": 68.1,
+    "roll": 0,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "low",
+      "rho": 0,
+      "apron": 0.383,
+      "road": null,
+      "skin": 1.832,
+      "apronLevelDeg": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "high",
+  "i0": 276,
+  "i1": 276,
+  "frames": [
+   {
+    "i": 276,
+    "t": 8.28,
+    "kmh": 68.5,
+    "roll": 0,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0,
+      "apron": 0.383,
+      "road": null,
+      "skin": 1.795,
+      "apronLevelDeg": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "low",
+  "i0": 277,
+  "i1": 278,
+  "frames": [
+   {
+    "i": 277,
+    "t": 8.31,
+    "kmh": 68.7,
+    "roll": 0,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "low",
+      "rho": 0,
+      "apron": 0.382,
+      "road": null,
+      "skin": 1.762,
+      "apronLevelDeg": 0
+     },
+     {
+      "k": 2,
+      "side": "low",
+      "rho": 0,
+      "apron": 0.377,
+      "road": null,
+      "skin": 2.065,
+      "apronLevelDeg": 0
+     }
+    ]
+   },
+   {
+    "i": 278,
+    "t": 8.34,
+    "kmh": 68.8,
+    "roll": -0.01,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "low",
+      "rho": -0.01,
+      "apron": 0.381,
+      "road": null,
+      "skin": 1.733,
+      "apronLevelDeg": 0
+     },
+     {
+      "k": 2,
+      "side": "low",
+      "rho": -0.01,
+      "apron": 0.378,
+      "road": null,
+      "skin": 2.006,
+      "apronLevelDeg": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "high",
+  "i0": 279,
+  "i1": 279,
+  "frames": [
+   {
+    "i": 279,
+    "t": 8.37,
+    "kmh": 68.8,
+    "roll": 0,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0,
+      "apron": 0.382,
+      "road": null,
+      "skin": 1.708,
+      "apronLevelDeg": 0
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0,
+      "apron": 0.377,
+      "road": null,
+      "skin": 1.876,
+      "apronLevelDeg": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "low",
+  "i0": 280,
+  "i1": 281,
+  "frames": [
+   {
+    "i": 280,
+    "t": 8.4,
+    "kmh": 68.8,
+    "roll": -0.02,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "low",
+      "rho": -0.02,
+      "apron": 0.382,
+      "road": null,
+      "skin": 1.684,
+      "apronLevelDeg": 0
+     },
+     {
+      "k": 2,
+      "side": "low",
+      "rho": -0.02,
+      "apron": 0.376,
+      "road": null,
+      "skin": 1.822,
+      "apronLevelDeg": 0
+     }
+    ]
+   },
+   {
+    "i": 281,
+    "t": 8.43,
+    "kmh": 68.8,
+    "roll": -0.01,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "low",
+      "rho": -0.01,
+      "apron": 0.383,
+      "road": null,
+      "skin": 1.661,
+      "apronLevelDeg": 0
+     },
+     {
+      "k": 2,
+      "side": "low",
+      "rho": -0.01,
+      "apron": 0.377,
+      "road": null,
+      "skin": 1.776,
+      "apronLevelDeg": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "high",
+  "i0": 282,
+  "i1": 282,
+  "frames": [
+   {
+    "i": 282,
+    "t": 8.46,
+    "kmh": 69,
+    "roll": 0.02,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.02,
+      "apron": 0.382,
+      "road": null,
+      "skin": 1.639,
+      "apronLevelDeg": 0
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.02,
+      "apron": 0.378,
+      "road": null,
+      "skin": 1.737,
+      "apronLevelDeg": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "low",
+  "i0": 283,
+  "i1": 283,
+  "frames": [
+   {
+    "i": 283,
+    "t": 8.49,
+    "kmh": 69.5,
+    "roll": -0.01,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "low",
+      "rho": -0.01,
+      "apron": 0.382,
+      "road": null,
+      "skin": 1.547,
+      "apronLevelDeg": 0
+     },
+     {
+      "k": 2,
+      "side": "low",
+      "rho": -0.01,
+      "apron": 0.378,
+      "road": null,
+      "skin": 1.702,
+      "apronLevelDeg": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "high",
+  "i0": 284,
+  "i1": 286,
+  "frames": [
+   {
+    "i": 284,
+    "t": 8.52,
+    "kmh": 70.1,
+    "roll": 0.02,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.02,
+      "apron": 0.383,
+      "road": null,
+      "skin": 1.528,
+      "apronLevelDeg": 0
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.02,
+      "apron": 0.378,
+      "road": null,
+      "skin": 1.672,
+      "apronLevelDeg": 0
+     }
+    ]
+   },
+   {
+    "i": 285,
+    "t": 8.55,
+    "kmh": 70.9,
+    "roll": 0.01,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.01,
+      "apron": 0.384,
+      "road": null,
+      "skin": 1.511,
+      "apronLevelDeg": 0
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.01,
+      "apron": 0.378,
+      "road": null,
+      "skin": 1.646,
+      "apronLevelDeg": 0
+     }
+    ]
+   },
+   {
+    "i": 286,
+    "t": 8.58,
+    "kmh": 71.9,
+    "roll": 0,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0,
+      "apron": 0.385,
+      "road": null,
+      "skin": 1.495,
+      "apronLevelDeg": 0
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0,
+      "apron": 0.379,
+      "road": null,
+      "skin": 1.554,
+      "apronLevelDeg": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "low",
+  "i0": 287,
+  "i1": 287,
+  "frames": [
+   {
+    "i": 287,
+    "t": 8.61,
+    "kmh": 72.9,
+    "roll": -0.01,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "low",
+      "rho": -0.01,
+      "apron": 0.385,
+      "road": null,
+      "skin": 1.479,
+      "apronLevelDeg": 0
+     },
+     {
+      "k": 2,
+      "side": "low",
+      "rho": -0.01,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.536,
+      "apronLevelDeg": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "high",
+  "i0": 288,
+  "i1": 289,
+  "frames": [
+   {
+    "i": 288,
+    "t": 8.64,
+    "kmh": 74,
+    "roll": 0.01,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.01,
+      "apron": 0.385,
+      "road": null,
+      "skin": 1.464,
+      "apronLevelDeg": 0
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.01,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.521,
+      "apronLevelDeg": 0
+     }
+    ]
+   },
+   {
+    "i": 289,
+    "t": 8.67,
+    "kmh": 75.1,
+    "roll": 0.03,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.03,
+      "apron": 0.385,
+      "road": null,
+      "skin": 1.45,
+      "apronLevelDeg": 0
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.03,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.507,
+      "apronLevelDeg": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "low",
+  "i0": 290,
+  "i1": 291,
+  "frames": [
+   {
+    "i": 290,
+    "t": 8.7,
+    "kmh": 76.2,
+    "roll": -0.02,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "low",
+      "rho": -0.02,
+      "apron": 0.386,
+      "road": null,
+      "skin": 1.437,
+      "apronLevelDeg": 0
+     },
+     {
+      "k": 2,
+      "side": "low",
+      "rho": -0.02,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.495,
+      "apronLevelDeg": 0
+     }
+    ]
+   },
+   {
+    "i": 291,
+    "t": 8.73,
+    "kmh": 77.3,
+    "roll": -0.01,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "low",
+      "rho": -0.01,
+      "apron": 0.386,
+      "road": null,
+      "skin": 1.425,
+      "apronLevelDeg": 0
+     },
+     {
+      "k": 2,
+      "side": "low",
+      "rho": -0.01,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.485,
+      "apronLevelDeg": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "high",
+  "i0": 292,
+  "i1": 293,
+  "frames": [
+   {
+    "i": 292,
+    "t": 8.76,
+    "kmh": 78.4,
+    "roll": 0.01,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.01,
+      "apron": 0.386,
+      "road": null,
+      "skin": 1.414,
+      "apronLevelDeg": 0
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.01,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.475,
+      "apronLevelDeg": 0
+     }
+    ]
+   },
+   {
+    "i": 293,
+    "t": 8.79,
+    "kmh": 79.6,
+    "roll": 0.02,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.02,
+      "apron": 0.386,
+      "road": null,
+      "skin": 1.404,
+      "apronLevelDeg": 0
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.02,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.466,
+      "apronLevelDeg": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "low",
+  "i0": 294,
+  "i1": 296,
+  "frames": [
+   {
+    "i": 294,
+    "t": 8.82,
+    "kmh": 80.7,
+    "roll": 0,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "low",
+      "rho": 0,
+      "apron": 0.386,
+      "road": null,
+      "skin": 1.395,
+      "apronLevelDeg": 0
+     },
+     {
+      "k": 2,
+      "side": "low",
+      "rho": 0,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.457,
+      "apronLevelDeg": 0
+     }
+    ]
+   },
+   {
+    "i": 295,
+    "t": 8.85,
+    "kmh": 81.9,
+    "roll": -0.02,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "low",
+      "rho": -0.02,
+      "apron": 0.386,
+      "road": null,
+      "skin": 1.387,
+      "apronLevelDeg": 0
+     },
+     {
+      "k": 2,
+      "side": "low",
+      "rho": -0.02,
+      "apron": 0.381,
+      "road": null,
+      "skin": 1.447,
+      "apronLevelDeg": 0
+     }
+    ]
+   },
+   {
+    "i": 296,
+    "t": 8.88,
+    "kmh": 83,
+    "roll": -0.01,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "low",
+      "rho": -0.01,
+      "apron": 0.386,
+      "road": null,
+      "skin": 1.381,
+      "apronLevelDeg": 0
+     },
+     {
+      "k": 2,
+      "side": "low",
+      "rho": -0.01,
+      "apron": 0.381,
+      "road": null,
+      "skin": 1.436,
+      "apronLevelDeg": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "high",
+  "i0": 297,
+  "i1": 300,
+  "frames": [
+   {
+    "i": 297,
+    "t": 8.91,
+    "kmh": 84.2,
+    "roll": 0,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0,
+      "apron": 0.386,
+      "road": null,
+      "skin": 1.375,
+      "apronLevelDeg": 0.1
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0,
+      "apron": 0.381,
+      "road": null,
+      "skin": 1.426,
+      "apronLevelDeg": 0
+     }
+    ]
+   },
+   {
+    "i": 298,
+    "t": 8.94,
+    "kmh": 85.4,
+    "roll": 0.01,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.01,
+      "apron": 0.386,
+      "road": null,
+      "skin": 1.367,
+      "apronLevelDeg": 0.1
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.01,
+      "apron": 0.381,
+      "road": null,
+      "skin": 1.418,
+      "apronLevelDeg": 0
+     }
+    ]
+   },
+   {
+    "i": 299,
+    "t": 8.97,
+    "kmh": 86.6,
+    "roll": 0.02,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.02,
+      "apron": 0.386,
+      "road": null,
+      "skin": 1.357,
+      "apronLevelDeg": 0.1
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.02,
+      "apron": 0.381,
+      "road": null,
+      "skin": 1.412,
+      "apronLevelDeg": 0
+     }
+    ]
+   },
+   {
+    "i": 300,
+    "t": 9,
+    "kmh": 87.8,
+    "roll": 0.03,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.03,
+      "apron": 0.386,
+      "road": null,
+      "skin": 1.345,
+      "apronLevelDeg": 0.2
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.03,
+      "apron": 0.381,
+      "road": null,
+      "skin": 1.409,
+      "apronLevelDeg": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "low",
+  "i0": 301,
+  "i1": 302,
+  "frames": [
+   {
+    "i": 301,
+    "t": 9.03,
+    "kmh": 89.1,
+    "roll": -0.02,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "low",
+      "rho": -0.02,
+      "apron": 0.386,
+      "road": null,
+      "skin": 1.332,
+      "apronLevelDeg": 0.2
+     },
+     {
+      "k": 2,
+      "side": "low",
+      "rho": -0.02,
+      "apron": 0.381,
+      "road": null,
+      "skin": 1.408,
+      "apronLevelDeg": 0
+     }
+    ]
+   },
+   {
+    "i": 302,
+    "t": 9.06,
+    "kmh": 90.3,
+    "roll": 0,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "low",
+      "rho": 0,
+      "apron": 0.387,
+      "road": null,
+      "skin": 1.313,
+      "apronLevelDeg": 0.2
+     },
+     {
+      "k": 2,
+      "side": "low",
+      "rho": 0,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.408,
+      "apronLevelDeg": 0.1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "high",
+  "i0": 303,
+  "i1": 368,
+  "frames": [
+   {
+    "i": 303,
+    "t": 9.09,
+    "kmh": 91.6,
+    "roll": 0.02,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.02,
+      "apron": 0.388,
+      "road": null,
+      "skin": 1.298,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.02,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.405,
+      "apronLevelDeg": 0.1
+     }
+    ]
+   },
+   {
+    "i": 304,
+    "t": 9.12,
+    "kmh": 92.8,
+    "roll": 0.04,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.04,
+      "apron": 0.388,
+      "road": null,
+      "skin": 1.283,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.04,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.401,
+      "apronLevelDeg": 0.1
+     }
+    ]
+   },
+   {
+    "i": 305,
+    "t": 9.15,
+    "kmh": 94.1,
+    "roll": 0.07,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.07,
+      "apron": 0.389,
+      "road": null,
+      "skin": 1.206,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.07,
+      "apron": 0.379,
+      "road": null,
+      "skin": 1.395,
+      "apronLevelDeg": 0.2
+     }
+    ]
+   },
+   {
+    "i": 306,
+    "t": 9.18,
+    "kmh": 95.4,
+    "roll": 0.08,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.08,
+      "apron": 0.389,
+      "road": null,
+      "skin": 1.188,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.08,
+      "apron": 0.379,
+      "road": null,
+      "skin": 1.387,
+      "apronLevelDeg": 0.2
+     }
+    ]
+   },
+   {
+    "i": 307,
+    "t": 9.21,
+    "kmh": 96.8,
+    "roll": 0.12,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.12,
+      "apron": 0.39,
+      "road": null,
+      "skin": 1.169,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.12,
+      "apron": 0.379,
+      "road": null,
+      "skin": 1.376,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 308,
+    "t": 9.24,
+    "kmh": 98.1,
+    "roll": 0.17,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.17,
+      "apron": 0.39,
+      "road": null,
+      "skin": 1.214,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.17,
+      "apron": 0.379,
+      "road": null,
+      "skin": 1.441,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 309,
+    "t": 9.27,
+    "kmh": 99.4,
+    "roll": 0.22,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.22,
+      "apron": 0.39,
+      "road": null,
+      "skin": 1.195,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.22,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.347,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 310,
+    "t": 9.3,
+    "kmh": 100.8,
+    "roll": 0.21,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.21,
+      "apron": 0.391,
+      "road": null,
+      "skin": 1.176,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.21,
+      "apron": 0.379,
+      "road": null,
+      "skin": 1.327,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 311,
+    "t": 9.33,
+    "kmh": 102.2,
+    "roll": 0.27,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.27,
+      "apron": 0.39,
+      "road": null,
+      "skin": 1.158,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.27,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.303,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 312,
+    "t": 9.36,
+    "kmh": 103.6,
+    "roll": 0.29,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.29,
+      "apron": 0.39,
+      "road": null,
+      "skin": 1.14,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.29,
+      "apron": 0.381,
+      "road": null,
+      "skin": 1.274,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 313,
+    "t": 9.39,
+    "kmh": 105,
+    "roll": 0.3,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.3,
+      "apron": 0.39,
+      "road": null,
+      "skin": 1.124,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.3,
+      "apron": 0.381,
+      "road": null,
+      "skin": 1.242,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 314,
+    "t": 9.42,
+    "kmh": 106.3,
+    "roll": 0.35,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.35,
+      "apron": 0.389,
+      "road": null,
+      "skin": 1.109,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.35,
+      "apron": 0.382,
+      "road": null,
+      "skin": 1.201,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 315,
+    "t": 9.45,
+    "kmh": 107.7,
+    "roll": 0.36,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.36,
+      "apron": 0.388,
+      "road": null,
+      "skin": 1.096,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.36,
+      "apron": 0.382,
+      "road": null,
+      "skin": 1.163,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 316,
+    "t": 9.48,
+    "kmh": 109.2,
+    "roll": 0.37,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.37,
+      "apron": 0.387,
+      "road": null,
+      "skin": 1.083,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.37,
+      "apron": 0.383,
+      "road": null,
+      "skin": 1.127,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 317,
+    "t": 9.51,
+    "kmh": 110.6,
+    "roll": 0.41,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.41,
+      "apron": 0.387,
+      "road": null,
+      "skin": 0.997,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.41,
+      "apron": 0.383,
+      "road": null,
+      "skin": 1.095,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 318,
+    "t": 9.54,
+    "kmh": 112.1,
+    "roll": 0.46,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.46,
+      "apron": 0.387,
+      "road": null,
+      "skin": 0.975,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.46,
+      "apron": 0.383,
+      "road": null,
+      "skin": 0.994,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 319,
+    "t": 9.57,
+    "kmh": 113.6,
+    "roll": 0.47,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.47,
+      "apron": 0.387,
+      "road": null,
+      "skin": 0.957,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.47,
+      "apron": 0.384,
+      "road": null,
+      "skin": 0.971,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 320,
+    "t": 9.6,
+    "kmh": 115.2,
+    "roll": 0.49,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.49,
+      "apron": 0.388,
+      "road": null,
+      "skin": 0.938,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.49,
+      "apron": 0.384,
+      "road": null,
+      "skin": 0.946,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 321,
+    "t": 9.63,
+    "kmh": 116.7,
+    "roll": 0.55,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.55,
+      "apron": 0.388,
+      "road": null,
+      "skin": 0.92,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.55,
+      "apron": 0.384,
+      "road": null,
+      "skin": 0.929,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 322,
+    "t": 9.66,
+    "kmh": 118.3,
+    "roll": 0.53,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.53,
+      "apron": 0.388,
+      "road": null,
+      "skin": 0.903,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.53,
+      "apron": 0.384,
+      "road": null,
+      "skin": 0.912,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 323,
+    "t": 9.69,
+    "kmh": 119.9,
+    "roll": 0.58,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.58,
+      "apron": 0.388,
+      "road": null,
+      "skin": 0.891,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.58,
+      "apron": 0.384,
+      "road": null,
+      "skin": 0.89,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 324,
+    "t": 9.72,
+    "kmh": 121.5,
+    "roll": 0.61,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.61,
+      "apron": 0.388,
+      "road": null,
+      "skin": 0.887,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.61,
+      "apron": 0.385,
+      "road": null,
+      "skin": 0.863,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 325,
+    "t": 9.75,
+    "kmh": 123.2,
+    "roll": 0.63,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.63,
+      "apron": 0.386,
+      "road": null,
+      "skin": 0.891,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.63,
+      "apron": 0.385,
+      "road": null,
+      "skin": 0.83,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 326,
+    "t": 9.78,
+    "kmh": 124.8,
+    "roll": 0.68,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.68,
+      "apron": 0.384,
+      "road": null,
+      "skin": 0.903,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.68,
+      "apron": 0.386,
+      "road": null,
+      "skin": 0.795,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 327,
+    "t": 9.81,
+    "kmh": 126.5,
+    "roll": 0.71,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.71,
+      "apron": 0.382,
+      "road": null,
+      "skin": 0.92,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.71,
+      "apron": 0.387,
+      "road": null,
+      "skin": 0.75,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 328,
+    "t": 9.84,
+    "kmh": 128.3,
+    "roll": 0.72,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.72,
+      "apron": 0.381,
+      "road": null,
+      "skin": 0.94,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.72,
+      "apron": 0.388,
+      "road": null,
+      "skin": 0.727,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 329,
+    "t": 9.87,
+    "kmh": 130,
+    "roll": 0.78,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.78,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.029,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.78,
+      "apron": 0.388,
+      "road": null,
+      "skin": 0.659,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 330,
+    "t": 9.9,
+    "kmh": 131.8,
+    "roll": 0.78,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.78,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.053,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.78,
+      "apron": 0.389,
+      "road": null,
+      "skin": 0.657,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 331,
+    "t": 9.93,
+    "kmh": 133.6,
+    "roll": 0.84,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.84,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.081,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.84,
+      "apron": 0.389,
+      "road": null,
+      "skin": 0.666,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 332,
+    "t": 9.96,
+    "kmh": 135.4,
+    "roll": 0.84,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.84,
+      "apron": 0.379,
+      "road": null,
+      "skin": 1.114,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.84,
+      "apron": 0.389,
+      "road": null,
+      "skin": 0.74,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 333,
+    "t": 9.99,
+    "kmh": 137.3,
+    "roll": 0.89,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.89,
+      "apron": 0.379,
+      "road": null,
+      "skin": 1.168,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.89,
+      "apron": 0.389,
+      "road": null,
+      "skin": 0.765,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 334,
+    "t": 10.02,
+    "kmh": 139.1,
+    "roll": 0.93,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.93,
+      "apron": 0.378,
+      "road": null,
+      "skin": 1.21,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.93,
+      "apron": 0.389,
+      "road": null,
+      "skin": 0.8,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 335,
+    "t": 10.05,
+    "kmh": 141,
+    "roll": 0.94,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.94,
+      "apron": 0.378,
+      "road": null,
+      "skin": 1.256,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.94,
+      "apron": 0.389,
+      "road": null,
+      "skin": 0.86,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 336,
+    "t": 10.08,
+    "kmh": 142.9,
+    "roll": 0.99,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 0.99,
+      "apron": 0.378,
+      "road": null,
+      "skin": 1.299,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 0.99,
+      "apron": 0.388,
+      "road": null,
+      "skin": 0.92,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 337,
+    "t": 10.11,
+    "kmh": 144.8,
+    "roll": 1.04,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.04,
+      "apron": 0.379,
+      "road": null,
+      "skin": 1.34,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 1.04,
+      "apron": 0.387,
+      "road": null,
+      "skin": 0.997,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 338,
+    "t": 10.14,
+    "kmh": 146.7,
+    "roll": 1.03,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.03,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.447,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 1.03,
+      "apron": 0.386,
+      "road": null,
+      "skin": 1.147,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 339,
+    "t": 10.17,
+    "kmh": 148.6,
+    "roll": 1.06,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.06,
+      "apron": 0.382,
+      "road": null,
+      "skin": 1.399,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 1.06,
+      "apron": 0.384,
+      "road": null,
+      "skin": 1.186,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 340,
+    "t": 10.2,
+    "kmh": 150.6,
+    "roll": 1.1,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.1,
+      "apron": 0.384,
+      "road": null,
+      "skin": 1.433,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 1.1,
+      "apron": 0.382,
+      "road": null,
+      "skin": 1.34,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 341,
+    "t": 10.23,
+    "kmh": 152.5,
+    "roll": 1.12,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.12,
+      "apron": 0.386,
+      "road": null,
+      "skin": 1.469,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 1.12,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.434,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 342,
+    "t": 10.26,
+    "kmh": 154.5,
+    "roll": 1.14,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.14,
+      "apron": 0.387,
+      "road": null,
+      "skin": 1.522,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 1.14,
+      "apron": 0.378,
+      "road": null,
+      "skin": 1.531,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 343,
+    "t": 10.29,
+    "kmh": 156.6,
+    "roll": 1.2,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.2,
+      "apron": 0.386,
+      "road": null,
+      "skin": 1.563,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 1.2,
+      "apron": 0.376,
+      "road": null,
+      "skin": 1.661,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 344,
+    "t": 10.32,
+    "kmh": 158.6,
+    "roll": 1.26,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.26,
+      "apron": 0.385,
+      "road": null,
+      "skin": 1.662,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 1.26,
+      "apron": 0.375,
+      "road": null,
+      "skin": 1.722,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 345,
+    "t": 10.35,
+    "kmh": 160.6,
+    "roll": 1.3,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.3,
+      "apron": 0.384,
+      "road": null,
+      "skin": 1.701,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 1.3,
+      "apron": 0.374,
+      "road": null,
+      "skin": 1.777,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 346,
+    "t": 10.38,
+    "kmh": 162.7,
+    "roll": 1.31,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.31,
+      "apron": 0.383,
+      "road": null,
+      "skin": 1.738,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 1.31,
+      "apron": 0.373,
+      "road": null,
+      "skin": 1.825,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 347,
+    "t": 10.41,
+    "kmh": 164.8,
+    "roll": 1.36,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.36,
+      "apron": 0.383,
+      "road": null,
+      "skin": 1.773,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 1.36,
+      "apron": 0.371,
+      "road": null,
+      "skin": 1.881,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 348,
+    "t": 10.44,
+    "kmh": 166.9,
+    "roll": 1.42,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.42,
+      "apron": 0.382,
+      "road": null,
+      "skin": 1.806,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 1.42,
+      "apron": 0.37,
+      "road": null,
+      "skin": 1.919,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 349,
+    "t": 10.47,
+    "kmh": 169,
+    "roll": 1.48,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.48,
+      "apron": 0.381,
+      "road": null,
+      "skin": 1.836,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 1.48,
+      "apron": 0.369,
+      "road": null,
+      "skin": 2.01,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 350,
+    "t": 10.5,
+    "kmh": 171.1,
+    "roll": 1.49,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.49,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.863,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 1.49,
+      "apron": 0.369,
+      "road": null,
+      "skin": 2.038,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 351,
+    "t": 10.53,
+    "kmh": 173.3,
+    "roll": 1.56,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.56,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.887,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 1.56,
+      "apron": 0.368,
+      "road": null,
+      "skin": 2.063,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 352,
+    "t": 10.56,
+    "kmh": 175.4,
+    "roll": 1.57,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.57,
+      "apron": 0.379,
+      "road": null,
+      "skin": 1.909,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 1.57,
+      "apron": 0.367,
+      "road": null,
+      "skin": 2.086,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 353,
+    "t": 10.59,
+    "kmh": 177.6,
+    "roll": 1.65,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.65,
+      "apron": 0.379,
+      "road": null,
+      "skin": 1.928,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 1.65,
+      "apron": 0.367,
+      "road": null,
+      "skin": 2.105,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 354,
+    "t": 10.62,
+    "kmh": 179.8,
+    "roll": 1.68,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.68,
+      "apron": 0.378,
+      "road": null,
+      "skin": 2.005,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 1.68,
+      "apron": 0.366,
+      "road": null,
+      "skin": 2.122,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 355,
+    "t": 10.65,
+    "kmh": 182,
+    "roll": 1.77,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.77,
+      "apron": 0.378,
+      "road": null,
+      "skin": 2.02,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 356,
+    "t": 10.68,
+    "kmh": 184.3,
+    "roll": 1.8,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.8,
+      "apron": 0.377,
+      "road": null,
+      "skin": 2.033,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 357,
+    "t": 10.71,
+    "kmh": 186.6,
+    "roll": 1.83,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.83,
+      "apron": 0.377,
+      "road": null,
+      "skin": 2.045,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 358,
+    "t": 10.74,
+    "kmh": 188.9,
+    "roll": 1.87,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.87,
+      "apron": 0.376,
+      "road": null,
+      "skin": 2.055,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 359,
+    "t": 10.77,
+    "kmh": 191.2,
+    "roll": 1.91,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.91,
+      "apron": 0.375,
+      "road": null,
+      "skin": 2.064,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 360,
+    "t": 10.8,
+    "kmh": 193.5,
+    "roll": 1.96,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 1.96,
+      "apron": 0.375,
+      "road": null,
+      "skin": 2.073,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 361,
+    "t": 10.83,
+    "kmh": 195.9,
+    "roll": 2.01,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 2.01,
+      "apron": 0.374,
+      "road": null,
+      "skin": 2.08,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 362,
+    "t": 10.86,
+    "kmh": 198.3,
+    "roll": 2.05,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 2.05,
+      "apron": 0.374,
+      "road": null,
+      "skin": 2.088,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 363,
+    "t": 10.89,
+    "kmh": 200.7,
+    "roll": 2.1,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 2.1,
+      "apron": 0.373,
+      "road": null,
+      "skin": 2.095,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 364,
+    "t": 10.92,
+    "kmh": 203.1,
+    "roll": 2.18,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 2.18,
+      "apron": 0.373,
+      "road": null,
+      "skin": 2.102,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 365,
+    "t": 10.95,
+    "kmh": 205.5,
+    "roll": 2.26,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 2.26,
+      "apron": 0.373,
+      "road": null,
+      "skin": 2.111,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 366,
+    "t": 10.98,
+    "kmh": 208,
+    "roll": 2.31,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 2.31,
+      "apron": 0.372,
+      "road": null,
+      "skin": 2.12,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 367,
+    "t": 11.01,
+    "kmh": 210.5,
+    "roll": 2.36,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 2.36,
+      "apron": 0.372,
+      "road": null,
+      "skin": 2.13,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 368,
+    "t": 11.04,
+    "kmh": 213,
+    "roll": 2.4,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 2.4,
+      "apron": 0.371,
+      "road": null,
+      "skin": 2.142,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "high",
+  "i0": 381,
+  "i1": 414,
+  "frames": [
+   {
+    "i": 381,
+    "t": 11.43,
+    "kmh": 247.6,
+    "roll": 3.15,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 3.15,
+      "apron": 0.373,
+      "road": null,
+      "skin": 2.164,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 382,
+    "t": 11.46,
+    "kmh": 250.4,
+    "roll": 3.23,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 3.23,
+      "apron": 0.373,
+      "road": null,
+      "skin": 2.144,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 383,
+    "t": 11.49,
+    "kmh": 253.2,
+    "roll": 3.26,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 3.26,
+      "apron": 0.373,
+      "road": null,
+      "skin": 2.107,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 384,
+    "t": 11.52,
+    "kmh": 256.1,
+    "roll": 3.37,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 3.37,
+      "apron": 0.374,
+      "road": null,
+      "skin": 2.082,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 385,
+    "t": 11.55,
+    "kmh": 259,
+    "roll": 3.42,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 3.42,
+      "apron": 0.376,
+      "road": null,
+      "skin": 2.053,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 386,
+    "t": 11.58,
+    "kmh": 261.9,
+    "roll": 13.09,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 13.09,
+      "apron": 0.377,
+      "road": null,
+      "skin": 1.961,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 387,
+    "t": 11.61,
+    "kmh": 264.8,
+    "roll": 3.55,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 3.55,
+      "apron": 0.378,
+      "road": null,
+      "skin": 1.925,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 388,
+    "t": 11.64,
+    "kmh": 267.7,
+    "roll": 3.63,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 3.63,
+      "apron": 0.379,
+      "road": null,
+      "skin": 1.885,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 3.63,
+      "apron": 0.361,
+      "road": null,
+      "skin": 2.141,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 389,
+    "t": 11.67,
+    "kmh": 270.6,
+    "roll": 3.71,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 3.71,
+      "apron": 0.379,
+      "road": null,
+      "skin": 1.827,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 3.71,
+      "apron": 0.364,
+      "road": null,
+      "skin": 2.082,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 390,
+    "t": 11.7,
+    "kmh": 273.5,
+    "roll": 3.76,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 3.77,
+      "apron": 0.379,
+      "road": null,
+      "skin": 1.78,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 3.77,
+      "apron": 0.364,
+      "road": null,
+      "skin": 1.961,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 391,
+    "t": 11.73,
+    "kmh": 276.5,
+    "roll": 8.29,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 8.29,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.733,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 8.29,
+      "apron": 0.364,
+      "road": null,
+      "skin": 1.879,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 392,
+    "t": 11.76,
+    "kmh": 279.4,
+    "roll": 15.14,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 15.14,
+      "apron": 0.381,
+      "road": null,
+      "skin": 1.627,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 15.14,
+      "apron": 0.365,
+      "road": null,
+      "skin": 1.81,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 393,
+    "t": 11.79,
+    "kmh": 282.4,
+    "roll": 4,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 4,
+      "apron": 0.381,
+      "road": null,
+      "skin": 1.564,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 4,
+      "apron": 0.367,
+      "road": null,
+      "skin": 1.736,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 394,
+    "t": 11.82,
+    "kmh": 285.3,
+    "roll": 4.03,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 4.03,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.522,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 4.03,
+      "apron": 0.369,
+      "road": null,
+      "skin": 1.584,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 395,
+    "t": 11.85,
+    "kmh": 288.2,
+    "roll": 4.11,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 4.11,
+      "apron": 0.378,
+      "road": null,
+      "skin": 1.488,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 4.11,
+      "apron": 0.372,
+      "road": null,
+      "skin": 1.494,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 396,
+    "t": 11.88,
+    "kmh": 291.1,
+    "roll": 4.2,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 4.2,
+      "apron": 0.376,
+      "road": null,
+      "skin": 1.462,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 4.2,
+      "apron": 0.374,
+      "road": null,
+      "skin": 1.407,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 397,
+    "t": 11.91,
+    "kmh": 294,
+    "roll": 4.27,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 4.27,
+      "apron": 0.374,
+      "road": null,
+      "skin": 1.442,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 4.27,
+      "apron": 0.375,
+      "road": null,
+      "skin": 1.263,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 398,
+    "t": 11.94,
+    "kmh": 296.9,
+    "roll": 4.35,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 4.36,
+      "apron": 0.373,
+      "road": null,
+      "skin": 1.427,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 4.36,
+      "apron": 0.377,
+      "road": null,
+      "skin": 1.197,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 399,
+    "t": 11.97,
+    "kmh": 299.8,
+    "roll": 4.48,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 4.48,
+      "apron": 0.374,
+      "road": null,
+      "skin": 1.485,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 4.48,
+      "apron": 0.378,
+      "road": null,
+      "skin": 1.223,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 400,
+    "t": 12,
+    "kmh": 302.6,
+    "roll": 4.56,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 4.56,
+      "apron": 0.374,
+      "road": null,
+      "skin": 1.479,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 4.56,
+      "apron": 0.379,
+      "road": null,
+      "skin": 1.194,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 401,
+    "t": 12.03,
+    "kmh": 305.5,
+    "roll": 4.64,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 4.64,
+      "apron": 0.373,
+      "road": null,
+      "skin": 1.479,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 4.64,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.165,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 402,
+    "t": 12.06,
+    "kmh": 308.3,
+    "roll": 4.7,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 4.7,
+      "apron": 0.373,
+      "road": null,
+      "skin": 1.487,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 4.7,
+      "apron": 0.38,
+      "road": null,
+      "skin": 1.164,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 403,
+    "t": 12.09,
+    "kmh": 311.1,
+    "roll": 4.76,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 4.76,
+      "apron": 0.373,
+      "road": null,
+      "skin": 1.503,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 4.76,
+      "apron": 0.379,
+      "road": null,
+      "skin": 1.177,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 404,
+    "t": 12.12,
+    "kmh": 313.9,
+    "roll": 4.81,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 4.81,
+      "apron": 0.373,
+      "road": null,
+      "skin": 1.527,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 4.81,
+      "apron": 0.379,
+      "road": null,
+      "skin": 1.202,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 405,
+    "t": 12.15,
+    "kmh": 316.6,
+    "roll": 4.87,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 4.87,
+      "apron": 0.372,
+      "road": null,
+      "skin": 1.479,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 4.87,
+      "apron": 0.378,
+      "road": null,
+      "skin": 1.182,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 406,
+    "t": 12.18,
+    "kmh": 319.4,
+    "roll": 4.93,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 4.93,
+      "apron": 0.372,
+      "road": null,
+      "skin": 1.523,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 4.93,
+      "apron": 0.377,
+      "road": null,
+      "skin": 1.233,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 407,
+    "t": 12.21,
+    "kmh": 322.1,
+    "roll": 5,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 5,
+      "apron": 0.371,
+      "road": null,
+      "skin": 1.575,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 5,
+      "apron": 0.376,
+      "road": null,
+      "skin": 1.348,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 408,
+    "t": 12.24,
+    "kmh": 324.8,
+    "roll": 5.1,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 5.1,
+      "apron": 0.37,
+      "road": null,
+      "skin": 1.649,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 5.1,
+      "apron": 0.375,
+      "road": null,
+      "skin": 1.417,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 409,
+    "t": 12.27,
+    "kmh": 327.5,
+    "roll": 5.19,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 5.19,
+      "apron": 0.369,
+      "road": null,
+      "skin": 1.772,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 5.19,
+      "apron": 0.374,
+      "road": null,
+      "skin": 1.495,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 410,
+    "t": 12.3,
+    "kmh": 330.1,
+    "roll": 5.27,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 5.27,
+      "apron": 0.368,
+      "road": null,
+      "skin": 1.844,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 5.27,
+      "apron": 0.372,
+      "road": null,
+      "skin": 1.582,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 411,
+    "t": 12.33,
+    "kmh": 332.7,
+    "roll": 5.34,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 5.34,
+      "apron": 0.366,
+      "road": null,
+      "skin": 1.924,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 5.34,
+      "apron": 0.37,
+      "road": null,
+      "skin": 1.737,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 412,
+    "t": 12.36,
+    "kmh": 335.3,
+    "roll": 5.43,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 5.43,
+      "apron": 0.364,
+      "road": null,
+      "skin": 2.012,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 5.43,
+      "apron": 0.367,
+      "road": null,
+      "skin": 1.838,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 413,
+    "t": 12.39,
+    "kmh": 337.8,
+    "roll": 5.51,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 5.51,
+      "apron": 0.361,
+      "road": null,
+      "skin": 2.166,
+      "apronLevelDeg": 0.5
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 5.51,
+      "apron": 0.364,
+      "road": null,
+      "skin": 1.938,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   },
+   {
+    "i": 414,
+    "t": 12.42,
+    "kmh": 340.1,
+    "roll": 5.59,
+    "wheels": [
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 5.59,
+      "apron": 0.36,
+      "road": null,
+      "skin": 2.108,
+      "apronLevelDeg": 0.5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "high",
+  "i0": 439,
+  "i1": 462,
+  "frames": [
+   {
+    "i": 439,
+    "t": 13.17,
+    "kmh": 358.7,
+    "roll": 7.84,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 7.84,
+      "apron": 0.368,
+      "road": null,
+      "skin": 2.15,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 440,
+    "t": 13.2,
+    "kmh": 360.9,
+    "roll": 7.92,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 7.93,
+      "apron": 0.372,
+      "road": null,
+      "skin": 1.968,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 7.93,
+      "apron": 0.374,
+      "road": null,
+      "skin": 2.059,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 441,
+    "t": 13.23,
+    "kmh": 363.1,
+    "roll": 8.03,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 8.03,
+      "apron": 0.37,
+      "road": null,
+      "skin": 1.852,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 8.03,
+      "apron": 0.381,
+      "road": null,
+      "skin": 1.846,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 442,
+    "t": 13.26,
+    "kmh": 365.3,
+    "roll": 8.12,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 8.12,
+      "apron": 0.37,
+      "road": null,
+      "skin": 1.68,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 8.12,
+      "apron": 0.379,
+      "road": null,
+      "skin": 1.578,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 443,
+    "t": 13.29,
+    "kmh": 367.5,
+    "roll": 8.2,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 8.2,
+      "apron": 0.371,
+      "road": null,
+      "skin": 1.549,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 8.2,
+      "apron": 0.375,
+      "road": null,
+      "skin": 1.394,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 444,
+    "t": 13.32,
+    "kmh": 369.8,
+    "roll": 8.35,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 8.35,
+      "apron": 0.37,
+      "road": null,
+      "skin": 1.522,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 8.35,
+      "apron": 0.372,
+      "road": null,
+      "skin": 1.229,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 445,
+    "t": 13.35,
+    "kmh": 372.1,
+    "roll": 8.43,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 8.43,
+      "apron": 0.367,
+      "road": null,
+      "skin": 1.414,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 8.43,
+      "apron": 0.37,
+      "road": null,
+      "skin": 1.088,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 446,
+    "t": 13.38,
+    "kmh": 374.4,
+    "roll": 8.53,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 8.53,
+      "apron": 0.363,
+      "road": null,
+      "skin": 1.24,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 8.53,
+      "apron": 0.371,
+      "road": null,
+      "skin": 0.879,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 447,
+    "t": 13.41,
+    "kmh": 376.6,
+    "roll": 8.64,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 8.64,
+      "apron": 0.359,
+      "road": null,
+      "skin": 1.168,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 8.64,
+      "apron": 0.374,
+      "road": null,
+      "skin": 0.768,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 448,
+    "t": 13.44,
+    "kmh": 378.8,
+    "roll": 8.73,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 8.73,
+      "apron": 0.357,
+      "road": null,
+      "skin": 1.11,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 8.73,
+      "apron": 0.378,
+      "road": null,
+      "skin": 0.684,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 449,
+    "t": 13.47,
+    "kmh": 380.9,
+    "roll": 8.79,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 8.79,
+      "apron": 0.361,
+      "road": null,
+      "skin": 1.089,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 8.79,
+      "apron": 0.382,
+      "road": null,
+      "skin": 0.55,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 450,
+    "t": 13.5,
+    "kmh": 383,
+    "roll": 8.89,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 8.89,
+      "apron": 0.364,
+      "road": null,
+      "skin": 1.089,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 8.89,
+      "apron": 0.386,
+      "road": null,
+      "skin": 0.493,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 451,
+    "t": 13.53,
+    "kmh": 385.1,
+    "roll": 9.03,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 9.03,
+      "apron": 0.363,
+      "road": null,
+      "skin": 1.104,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 9.03,
+      "apron": 0.388,
+      "road": null,
+      "skin": 0.463,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 452,
+    "t": 13.56,
+    "kmh": 387.2,
+    "roll": 9.08,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 9.08,
+      "apron": 0.361,
+      "road": null,
+      "skin": 1.138,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 9.08,
+      "apron": 0.389,
+      "road": null,
+      "skin": 0.451,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 3,
+      "side": "high",
+      "rho": 9.08,
+      "apron": 0.366,
+      "road": null,
+      "skin": 2.335,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 453,
+    "t": 13.59,
+    "kmh": 389.3,
+    "roll": 9.17,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 9.17,
+      "apron": 0.357,
+      "road": null,
+      "skin": 1.274,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 9.17,
+      "apron": 0.386,
+      "road": null,
+      "skin": 0.46,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 3,
+      "side": "high",
+      "rho": 9.17,
+      "apron": 0.363,
+      "road": null,
+      "skin": 2.34,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 454,
+    "t": 13.62,
+    "kmh": 391.4,
+    "roll": 9.3,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 9.3,
+      "apron": 0.357,
+      "road": null,
+      "skin": 1.365,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 9.3,
+      "apron": 0.385,
+      "road": null,
+      "skin": 0.498,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 455,
+    "t": 13.65,
+    "kmh": 393.5,
+    "roll": 9.36,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 9.36,
+      "apron": 0.358,
+      "road": null,
+      "skin": 1.453,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 9.36,
+      "apron": 0.384,
+      "road": null,
+      "skin": 0.57,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 456,
+    "t": 13.68,
+    "kmh": 395.6,
+    "roll": 9.46,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 9.46,
+      "apron": 0.36,
+      "road": null,
+      "skin": 1.558,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 9.46,
+      "apron": 0.383,
+      "road": null,
+      "skin": 0.733,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 457,
+    "t": 13.71,
+    "kmh": 397.8,
+    "roll": 9.57,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 9.58,
+      "apron": 0.361,
+      "road": null,
+      "skin": 1.761,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 9.58,
+      "apron": 0.383,
+      "road": null,
+      "skin": 0.881,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 458,
+    "t": 13.74,
+    "kmh": 399.9,
+    "roll": 9.62,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 9.62,
+      "apron": 0.361,
+      "road": null,
+      "skin": 1.796,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 9.62,
+      "apron": 0.383,
+      "road": null,
+      "skin": 1.032,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 459,
+    "t": 13.77,
+    "kmh": 402.1,
+    "roll": 9.72,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 9.73,
+      "apron": 0.36,
+      "road": null,
+      "skin": 1.939,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 9.73,
+      "apron": 0.381,
+      "road": null,
+      "skin": 1.241,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 460,
+    "t": 13.8,
+    "kmh": 404.3,
+    "roll": 9.79,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "high",
+      "rho": 9.79,
+      "apron": 0.356,
+      "road": null,
+      "skin": 2.104,
+      "apronLevelDeg": 0.4
+     },
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 9.79,
+      "apron": 0.377,
+      "road": null,
+      "skin": 1.517,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 461,
+    "t": 13.83,
+    "kmh": 406.5,
+    "roll": 9.91,
+    "wheels": [
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 9.91,
+      "apron": 0.369,
+      "road": null,
+      "skin": 1.826,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   },
+   {
+    "i": 462,
+    "t": 13.86,
+    "kmh": 408.7,
+    "roll": 10,
+    "wheels": [
+     {
+      "k": 2,
+      "side": "high",
+      "rho": 10.01,
+      "apron": 0.356,
+      "road": null,
+      "skin": 2.069,
+      "apronLevelDeg": 0.4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "low",
+  "i0": 538,
+  "i1": 556,
+  "frames": [
+   {
+    "i": 538,
+    "t": 16.14,
+    "kmh": 541.5,
+    "roll": 19.24,
+    "wheels": [
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -19.24,
+      "apron": 0.304,
+      "road": null,
+      "skin": 2.462,
+      "apronLevelDeg": 38.3
+     }
+    ]
+   },
+   {
+    "i": 539,
+    "t": 16.17,
+    "kmh": 542.9,
+    "roll": 19.38,
+    "wheels": [
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -19.38,
+      "apron": 0.329,
+      "road": null,
+      "skin": 2.297,
+      "apronLevelDeg": 38.5
+     }
+    ]
+   },
+   {
+    "i": 540,
+    "t": 16.2,
+    "kmh": 544.4,
+    "roll": 19.48,
+    "wheels": [
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -19.48,
+      "apron": 0.338,
+      "road": null,
+      "skin": 2.17,
+      "apronLevelDeg": 38.8
+     }
+    ]
+   },
+   {
+    "i": 541,
+    "t": 16.23,
+    "kmh": 545.9,
+    "roll": 19.61,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -19.61,
+      "apron": 0.3,
+      "road": null,
+      "skin": 2.458,
+      "apronLevelDeg": 39.3
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -19.61,
+      "apron": 0.338,
+      "road": null,
+      "skin": 2.079,
+      "apronLevelDeg": 39.1
+     }
+    ]
+   },
+   {
+    "i": 542,
+    "t": 16.26,
+    "kmh": 547.4,
+    "roll": 19.75,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -19.75,
+      "apron": 0.328,
+      "road": null,
+      "skin": 2.439,
+      "apronLevelDeg": 39.6
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -19.75,
+      "apron": 0.339,
+      "road": null,
+      "skin": 2.015,
+      "apronLevelDeg": 39.4
+     }
+    ]
+   },
+   {
+    "i": 543,
+    "t": 16.29,
+    "kmh": 549,
+    "roll": 19.91,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -19.91,
+      "apron": 0.329,
+      "road": null,
+      "skin": 2.344,
+      "apronLevelDeg": 39.9
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -19.91,
+      "apron": 0.343,
+      "road": null,
+      "skin": 1.926,
+      "apronLevelDeg": 39.6
+     }
+    ]
+   },
+   {
+    "i": 544,
+    "t": 16.32,
+    "kmh": 550.6,
+    "roll": 20.03,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -20.03,
+      "apron": 0.327,
+      "road": null,
+      "skin": 2.324,
+      "apronLevelDeg": 40.1
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -20.03,
+      "apron": 0.343,
+      "road": null,
+      "skin": 1.934,
+      "apronLevelDeg": 40
+     }
+    ]
+   },
+   {
+    "i": 545,
+    "t": 16.35,
+    "kmh": 552.2,
+    "roll": 20.22,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -20.22,
+      "apron": 0.323,
+      "road": null,
+      "skin": 2.291,
+      "apronLevelDeg": 40.5
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -20.22,
+      "apron": 0.341,
+      "road": null,
+      "skin": 1.941,
+      "apronLevelDeg": 40.2
+     }
+    ]
+   },
+   {
+    "i": 546,
+    "t": 16.38,
+    "kmh": 553.8,
+    "roll": 20.3,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -20.3,
+      "apron": 0.32,
+      "road": null,
+      "skin": 2.269,
+      "apronLevelDeg": 40.7
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -20.3,
+      "apron": 0.337,
+      "road": null,
+      "skin": 1.961,
+      "apronLevelDeg": 40.5
+     }
+    ]
+   },
+   {
+    "i": 547,
+    "t": 16.41,
+    "kmh": 555.4,
+    "roll": 20.45,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -20.45,
+      "apron": 0.319,
+      "road": null,
+      "skin": 2.259,
+      "apronLevelDeg": 41
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -20.45,
+      "apron": 0.332,
+      "road": null,
+      "skin": 2.038,
+      "apronLevelDeg": 40.8
+     }
+    ]
+   },
+   {
+    "i": 548,
+    "t": 16.44,
+    "kmh": 556.9,
+    "roll": 20.61,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -20.62,
+      "apron": 0.318,
+      "road": null,
+      "skin": 2.261,
+      "apronLevelDeg": 41.3
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -20.62,
+      "apron": 0.327,
+      "road": null,
+      "skin": 2.07,
+      "apronLevelDeg": 41.1
+     }
+    ]
+   },
+   {
+    "i": 549,
+    "t": 16.47,
+    "kmh": 558.4,
+    "roll": 20.72,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -20.72,
+      "apron": 0.317,
+      "road": null,
+      "skin": 2.273,
+      "apronLevelDeg": 41.6
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -20.72,
+      "apron": 0.323,
+      "road": null,
+      "skin": 2.124,
+      "apronLevelDeg": 41.3
+     }
+    ]
+   },
+   {
+    "i": 550,
+    "t": 16.5,
+    "kmh": 559.9,
+    "roll": 20.9,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -20.9,
+      "apron": 0.315,
+      "road": null,
+      "skin": 2.301,
+      "apronLevelDeg": 41.8
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -20.9,
+      "apron": 0.32,
+      "road": null,
+      "skin": 2.169,
+      "apronLevelDeg": 41.7
+     }
+    ]
+   },
+   {
+    "i": 551,
+    "t": 16.53,
+    "kmh": 561.5,
+    "roll": 21.02,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -21.02,
+      "apron": 0.313,
+      "road": null,
+      "skin": 2.329,
+      "apronLevelDeg": 42.2
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -21.02,
+      "apron": 0.319,
+      "road": null,
+      "skin": 2.223,
+      "apronLevelDeg": 41.9
+     }
+    ]
+   },
+   {
+    "i": 552,
+    "t": 16.56,
+    "kmh": 563,
+    "roll": 21.2,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -21.2,
+      "apron": 0.312,
+      "road": null,
+      "skin": 2.367,
+      "apronLevelDeg": 42.4
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -21.2,
+      "apron": 0.316,
+      "road": null,
+      "skin": 2.274,
+      "apronLevelDeg": 42.2
+     }
+    ]
+   },
+   {
+    "i": 553,
+    "t": 16.59,
+    "kmh": 564.5,
+    "roll": 21.32,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -21.33,
+      "apron": 0.309,
+      "road": null,
+      "skin": 2.473,
+      "apronLevelDeg": 42.7
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -21.33,
+      "apron": 0.311,
+      "road": null,
+      "skin": 2.323,
+      "apronLevelDeg": 42.5
+     }
+    ]
+   },
+   {
+    "i": 554,
+    "t": 16.62,
+    "kmh": 566.1,
+    "roll": 21.45,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -21.45,
+      "apron": 0.304,
+      "road": null,
+      "skin": 2.513,
+      "apronLevelDeg": 43
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -21.45,
+      "apron": 0.307,
+      "road": null,
+      "skin": 2.388,
+      "apronLevelDeg": 42.8
+     }
+    ]
+   },
+   {
+    "i": 555,
+    "t": 16.65,
+    "kmh": 567.6,
+    "roll": 21.58,
+    "wheels": [
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -21.58,
+      "apron": 0.301,
+      "road": null,
+      "skin": 2.483,
+      "apronLevelDeg": 43
+     }
+    ]
+   },
+   {
+    "i": 556,
+    "t": 16.68,
+    "kmh": 569.2,
+    "roll": 21.78,
+    "wheels": [
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -21.78,
+      "apron": 0.295,
+      "road": null,
+      "skin": 2.528,
+      "apronLevelDeg": 43.4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "low",
+  "i0": 630,
+  "i1": 657,
+  "frames": [
+   {
+    "i": 630,
+    "t": 18.9,
+    "kmh": 669.5,
+    "roll": 33.37,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -33.37,
+      "apron": 0.257,
+      "road": null,
+      "skin": 2.689,
+      "apronLevelDeg": 63.4
+     }
+    ]
+   },
+   {
+    "i": 631,
+    "t": 18.93,
+    "kmh": 671.3,
+    "roll": 33.52,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -33.52,
+      "apron": 0.26,
+      "road": null,
+      "skin": 2.651,
+      "apronLevelDeg": 63.6
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -33.52,
+      "apron": 0.256,
+      "road": null,
+      "skin": 2.746,
+      "apronLevelDeg": 63.5
+     }
+    ]
+   },
+   {
+    "i": 632,
+    "t": 18.96,
+    "kmh": 673,
+    "roll": 33.73,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -33.73,
+      "apron": 0.263,
+      "road": null,
+      "skin": 2.613,
+      "apronLevelDeg": 63.7
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -33.73,
+      "apron": 0.258,
+      "road": null,
+      "skin": 2.664,
+      "apronLevelDeg": 63.7
+     }
+    ]
+   },
+   {
+    "i": 633,
+    "t": 18.99,
+    "kmh": 674.7,
+    "roll": 33.87,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -33.87,
+      "apron": 0.264,
+      "road": null,
+      "skin": 2.58,
+      "apronLevelDeg": 63.9
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -33.87,
+      "apron": 0.261,
+      "road": null,
+      "skin": 2.633,
+      "apronLevelDeg": 63.8
+     }
+    ]
+   },
+   {
+    "i": 634,
+    "t": 19.02,
+    "kmh": 676.4,
+    "roll": 34.07,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -34.07,
+      "apron": 0.268,
+      "road": null,
+      "skin": 2.539,
+      "apronLevelDeg": 64.1
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -34.07,
+      "apron": 0.264,
+      "road": null,
+      "skin": 2.603,
+      "apronLevelDeg": 64
+     }
+    ]
+   },
+   {
+    "i": 635,
+    "t": 19.05,
+    "kmh": 678,
+    "roll": 34.2,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -34.21,
+      "apron": 0.272,
+      "road": null,
+      "skin": 2.491,
+      "apronLevelDeg": 64.3
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -34.21,
+      "apron": 0.267,
+      "road": null,
+      "skin": 2.561,
+      "apronLevelDeg": 64.1
+     }
+    ]
+   },
+   {
+    "i": 636,
+    "t": 19.08,
+    "kmh": 679.7,
+    "roll": 34.4,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -34.4,
+      "apron": 0.276,
+      "road": null,
+      "skin": 2.438,
+      "apronLevelDeg": 64.4
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -34.4,
+      "apron": 0.271,
+      "road": null,
+      "skin": 2.513,
+      "apronLevelDeg": 64.3
+     }
+    ]
+   },
+   {
+    "i": 637,
+    "t": 19.11,
+    "kmh": 681.3,
+    "roll": 34.59,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -34.59,
+      "apron": 0.281,
+      "road": null,
+      "skin": 2.379,
+      "apronLevelDeg": 64.6
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -34.59,
+      "apron": 0.276,
+      "road": null,
+      "skin": 2.46,
+      "apronLevelDeg": 64.5
+     }
+    ]
+   },
+   {
+    "i": 638,
+    "t": 19.14,
+    "kmh": 683,
+    "roll": 34.77,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -34.77,
+      "apron": 0.285,
+      "road": null,
+      "skin": 2.322,
+      "apronLevelDeg": 64.8
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -34.77,
+      "apron": 0.281,
+      "road": null,
+      "skin": 2.409,
+      "apronLevelDeg": 64.7
+     }
+    ]
+   },
+   {
+    "i": 639,
+    "t": 19.17,
+    "kmh": 684.6,
+    "roll": 34.95,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -34.95,
+      "apron": 0.29,
+      "road": null,
+      "skin": 2.198,
+      "apronLevelDeg": 65
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -34.95,
+      "apron": 0.287,
+      "road": null,
+      "skin": 2.346,
+      "apronLevelDeg": 64.9
+     }
+    ]
+   },
+   {
+    "i": 640,
+    "t": 19.2,
+    "kmh": 686.3,
+    "roll": 35.12,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -35.12,
+      "apron": 0.295,
+      "road": null,
+      "skin": 2.127,
+      "apronLevelDeg": 65.1
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -35.12,
+      "apron": 0.293,
+      "road": null,
+      "skin": 2.22,
+      "apronLevelDeg": 65.1
+     }
+    ]
+   },
+   {
+    "i": 641,
+    "t": 19.23,
+    "kmh": 687.9,
+    "roll": 35.3,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -35.3,
+      "apron": 0.301,
+      "road": null,
+      "skin": 2.056,
+      "apronLevelDeg": 65.3
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -35.3,
+      "apron": 0.298,
+      "road": null,
+      "skin": 2.143,
+      "apronLevelDeg": 65.2
+     }
+    ]
+   },
+   {
+    "i": 642,
+    "t": 19.26,
+    "kmh": 689.6,
+    "roll": 35.47,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -35.47,
+      "apron": 0.307,
+      "road": null,
+      "skin": 1.992,
+      "apronLevelDeg": 65.5
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -35.47,
+      "apron": 0.302,
+      "road": null,
+      "skin": 2.064,
+      "apronLevelDeg": 65.4
+     }
+    ]
+   },
+   {
+    "i": 643,
+    "t": 19.29,
+    "kmh": 691.2,
+    "roll": 35.64,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -35.64,
+      "apron": 0.313,
+      "road": null,
+      "skin": 1.922,
+      "apronLevelDeg": 65.7
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -35.64,
+      "apron": 0.307,
+      "road": null,
+      "skin": 1.991,
+      "apronLevelDeg": 65.5
+     }
+    ]
+   },
+   {
+    "i": 644,
+    "t": 19.32,
+    "kmh": 692.8,
+    "roll": 35.81,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -35.81,
+      "apron": 0.324,
+      "road": null,
+      "skin": 1.861,
+      "apronLevelDeg": 65.8
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -35.81,
+      "apron": 0.312,
+      "road": null,
+      "skin": 1.911,
+      "apronLevelDeg": 65.7
+     }
+    ]
+   },
+   {
+    "i": 645,
+    "t": 19.35,
+    "kmh": 694.4,
+    "roll": 35.99,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -35.99,
+      "apron": 0.328,
+      "road": null,
+      "skin": 1.745,
+      "apronLevelDeg": 66
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -35.99,
+      "apron": 0.323,
+      "road": null,
+      "skin": 1.835,
+      "apronLevelDeg": 65.9
+     }
+    ]
+   },
+   {
+    "i": 646,
+    "t": 19.38,
+    "kmh": 696,
+    "roll": 36.17,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -36.17,
+      "apron": 0.329,
+      "road": null,
+      "skin": 1.709,
+      "apronLevelDeg": 66.2
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -36.17,
+      "apron": 0.329,
+      "road": null,
+      "skin": 1.686,
+      "apronLevelDeg": 66.1
+     }
+    ]
+   },
+   {
+    "i": 647,
+    "t": 19.41,
+    "kmh": 697.6,
+    "roll": 36.36,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -36.36,
+      "apron": 0.327,
+      "road": null,
+      "skin": 1.712,
+      "apronLevelDeg": 66.4
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -36.36,
+      "apron": 0.335,
+      "road": null,
+      "skin": 1.588,
+      "apronLevelDeg": 66.3
+     }
+    ]
+   },
+   {
+    "i": 648,
+    "t": 19.44,
+    "kmh": 699.1,
+    "roll": 36.5,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -36.5,
+      "apron": 0.321,
+      "road": null,
+      "skin": 1.742,
+      "apronLevelDeg": 66.6
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -36.5,
+      "apron": 0.342,
+      "road": null,
+      "skin": 1.487,
+      "apronLevelDeg": 66.4
+     }
+    ]
+   },
+   {
+    "i": 649,
+    "t": 19.47,
+    "kmh": 700.6,
+    "roll": 36.66,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -36.67,
+      "apron": 0.314,
+      "road": null,
+      "skin": 1.864,
+      "apronLevelDeg": 66.8
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -36.67,
+      "apron": 0.35,
+      "road": null,
+      "skin": 1.403,
+      "apronLevelDeg": 66.6
+     }
+    ]
+   },
+   {
+    "i": 650,
+    "t": 19.5,
+    "kmh": 702,
+    "roll": 36.86,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -36.86,
+      "apron": 0.302,
+      "road": null,
+      "skin": 1.94,
+      "apronLevelDeg": 66.9
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -36.86,
+      "apron": 0.355,
+      "road": null,
+      "skin": 1.365,
+      "apronLevelDeg": 66.8
+     }
+    ]
+   },
+   {
+    "i": 651,
+    "t": 19.53,
+    "kmh": 703.4,
+    "roll": 37.02,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -37.02,
+      "apron": 0.292,
+      "road": null,
+      "skin": 2.034,
+      "apronLevelDeg": 67.1
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -37.02,
+      "apron": 0.358,
+      "road": null,
+      "skin": 1.38,
+      "apronLevelDeg": 67
+     }
+    ]
+   },
+   {
+    "i": 652,
+    "t": 19.56,
+    "kmh": 704.8,
+    "roll": 37.21,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -37.21,
+      "apron": 0.285,
+      "road": null,
+      "skin": 2.144,
+      "apronLevelDeg": 67.3
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -37.21,
+      "apron": 0.357,
+      "road": null,
+      "skin": 1.455,
+      "apronLevelDeg": 67.2
+     }
+    ]
+   },
+   {
+    "i": 653,
+    "t": 19.59,
+    "kmh": 706.2,
+    "roll": 37.36,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -37.36,
+      "apron": 0.284,
+      "road": null,
+      "skin": 2.322,
+      "apronLevelDeg": 67.4
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -37.36,
+      "apron": 0.349,
+      "road": null,
+      "skin": 1.579,
+      "apronLevelDeg": 67.4
+     }
+    ]
+   },
+   {
+    "i": 654,
+    "t": 19.62,
+    "kmh": 707.7,
+    "roll": 37.55,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -37.56,
+      "apron": 0.283,
+      "road": null,
+      "skin": 2.464,
+      "apronLevelDeg": 67.6
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -37.56,
+      "apron": 0.332,
+      "road": null,
+      "skin": 1.752,
+      "apronLevelDeg": 67.5
+     }
+    ]
+   },
+   {
+    "i": 655,
+    "t": 19.65,
+    "kmh": 709.3,
+    "roll": 37.74,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -37.74,
+      "apron": 0.273,
+      "road": null,
+      "skin": 2.619,
+      "apronLevelDeg": 67.8
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -37.74,
+      "apron": 0.311,
+      "road": null,
+      "skin": 2.019,
+      "apronLevelDeg": 67.7
+     }
+    ]
+   },
+   {
+    "i": 656,
+    "t": 19.68,
+    "kmh": 710.9,
+    "roll": 37.89,
+    "wheels": [
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -37.89,
+      "apron": 0.289,
+      "road": null,
+      "skin": 2.317,
+      "apronLevelDeg": 67.9
+     }
+    ]
+   },
+   {
+    "i": 657,
+    "t": 19.71,
+    "kmh": 712.6,
+    "roll": 38.1,
+    "wheels": [
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -38.1,
+      "apron": 0.265,
+      "road": null,
+      "skin": 2.571,
+      "apronLevelDeg": 68.1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "low",
+  "i0": 870,
+  "i1": 893,
+  "frames": [
+   {
+    "i": 870,
+    "t": 26.1,
+    "kmh": 837.3,
+    "roll": 81.6,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -81.61,
+      "apron": 0.281,
+      "road": null,
+      "skin": 2.13,
+      "apronLevelDeg": 90
+     }
+    ]
+   },
+   {
+    "i": 871,
+    "t": 26.13,
+    "kmh": 837.5,
+    "roll": 81.81,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -81.81,
+      "apron": 0.281,
+      "road": null,
+      "skin": 2.077,
+      "apronLevelDeg": 90
+     }
+    ]
+   },
+   {
+    "i": 872,
+    "t": 26.16,
+    "kmh": 837.7,
+    "roll": 82.02,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -82.02,
+      "apron": 0.275,
+      "road": null,
+      "skin": 1.944,
+      "apronLevelDeg": 90
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -82.02,
+      "apron": 0.281,
+      "road": null,
+      "skin": 2.132,
+      "apronLevelDeg": 90
+     }
+    ]
+   },
+   {
+    "i": 873,
+    "t": 26.19,
+    "kmh": 837.8,
+    "roll": 82.24,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -82.24,
+      "apron": 0.268,
+      "road": null,
+      "skin": 1.868,
+      "apronLevelDeg": 90
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -82.24,
+      "apron": 0.265,
+      "road": null,
+      "skin": 2.075,
+      "apronLevelDeg": 90
+     }
+    ]
+   },
+   {
+    "i": 874,
+    "t": 26.22,
+    "kmh": 838,
+    "roll": 82.45,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -82.45,
+      "apron": 0.266,
+      "road": null,
+      "skin": 1.788,
+      "apronLevelDeg": 90
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -82.45,
+      "apron": 0.231,
+      "road": null,
+      "skin": 2.003,
+      "apronLevelDeg": 90
+     }
+    ]
+   },
+   {
+    "i": 875,
+    "t": 26.25,
+    "kmh": 838.3,
+    "roll": 82.64,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -82.65,
+      "apron": 0.286,
+      "road": null,
+      "skin": 1.722,
+      "apronLevelDeg": 90
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -82.65,
+      "apron": 0.234,
+      "road": null,
+      "skin": 1.893,
+      "apronLevelDeg": 90
+     }
+    ]
+   },
+   {
+    "i": 876,
+    "t": 26.28,
+    "kmh": 838.5,
+    "roll": 82.89,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -82.9,
+      "apron": 0.292,
+      "road": null,
+      "skin": 1.574,
+      "apronLevelDeg": 90
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -82.9,
+      "apron": 0.236,
+      "road": null,
+      "skin": 1.829,
+      "apronLevelDeg": 90
+     }
+    ]
+   },
+   {
+    "i": 877,
+    "t": 26.31,
+    "kmh": 838.9,
+    "roll": 83.12,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -83.13,
+      "apron": 0.295,
+      "road": null,
+      "skin": 1.479,
+      "apronLevelDeg": 90
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -83.13,
+      "apron": 0.239,
+      "road": null,
+      "skin": 1.749,
+      "apronLevelDeg": 90
+     }
+    ]
+   },
+   {
+    "i": 878,
+    "t": 26.34,
+    "kmh": 839.2,
+    "roll": 83.27,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -83.3,
+      "apron": 0.297,
+      "road": null,
+      "skin": 1.385,
+      "apronLevelDeg": 90
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -83.3,
+      "apron": 0.24,
+      "road": null,
+      "skin": 1.645,
+      "apronLevelDeg": 90
+     }
+    ]
+   },
+   {
+    "i": 879,
+    "t": 26.37,
+    "kmh": 839.5,
+    "roll": 83.48,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -83.51,
+      "apron": 0.304,
+      "road": null,
+      "skin": 1.298,
+      "apronLevelDeg": 90
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -83.51,
+      "apron": 0.244,
+      "road": null,
+      "skin": 1.465,
+      "apronLevelDeg": 90
+     }
+    ]
+   },
+   {
+    "i": 880,
+    "t": 26.4,
+    "kmh": 839.8,
+    "roll": 83.69,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -83.72,
+      "apron": 0.303,
+      "road": null,
+      "skin": 1.14,
+      "apronLevelDeg": 90
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -83.72,
+      "apron": 0.245,
+      "road": null,
+      "skin": 1.335,
+      "apronLevelDeg": 90
+     }
+    ]
+   },
+   {
+    "i": 881,
+    "t": 26.43,
+    "kmh": 840,
+    "roll": 83.98,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -84,
+      "apron": 0.294,
+      "road": null,
+      "skin": 1.113,
+      "apronLevelDeg": 90
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -84,
+      "apron": 0.248,
+      "road": null,
+      "skin": 1.202,
+      "apronLevelDeg": 90
+     }
+    ]
+   },
+   {
+    "i": 882,
+    "t": 26.46,
+    "kmh": 840.3,
+    "roll": 84.19,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -84.2,
+      "apron": 0.279,
+      "road": null,
+      "skin": 1.028,
+      "apronLevelDeg": 90
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -84.2,
+      "apron": 0.248,
+      "road": null,
+      "skin": 1.052,
+      "apronLevelDeg": 90
+     }
+    ]
+   },
+   {
+    "i": 883,
+    "t": 26.49,
+    "kmh": 840.5,
+    "roll": 84.42,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -84.43,
+      "apron": 0.246,
+      "road": null,
+      "skin": 0.961,
+      "apronLevelDeg": 90
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -84.43,
+      "apron": 0.249,
+      "road": null,
+      "skin": 0.827,
+      "apronLevelDeg": 90
+     }
+    ]
+   },
+   {
+    "i": 884,
+    "t": 26.52,
+    "kmh": 840.8,
+    "roll": 84.63,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -84.63,
+      "apron": 0.247,
+      "road": null,
+      "skin": 0.95,
+      "apronLevelDeg": 90
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -84.63,
+      "apron": 0.249,
+      "road": null,
+      "skin": 0.683,
+      "apronLevelDeg": 90
+     }
+    ]
+   },
+   {
+    "i": 885,
+    "t": 26.55,
+    "kmh": 841.1,
+    "roll": 84.85,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -84.85,
+      "apron": 0.248,
+      "road": null,
+      "skin": 0.973,
+      "apronLevelDeg": 90
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -84.85,
+      "apron": 0.25,
+      "road": null,
+      "skin": 0.526,
+      "apronLevelDeg": 90
+     }
+    ]
+   },
+   {
+    "i": 886,
+    "t": 26.58,
+    "kmh": 841.3,
+    "roll": 85,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -85.04,
+      "apron": 0.247,
+      "road": null,
+      "skin": 0.998,
+      "apronLevelDeg": 90
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -85.04,
+      "apron": 0.25,
+      "road": null,
+      "skin": 0.482,
+      "apronLevelDeg": 90
+     }
+    ]
+   },
+   {
+    "i": 887,
+    "t": 26.61,
+    "kmh": 841.5,
+    "roll": 85.14,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -85.24,
+      "apron": 0.249,
+      "road": null,
+      "skin": 1.052,
+      "apronLevelDeg": 90
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -85.24,
+      "apron": 0.25,
+      "road": null,
+      "skin": 0.508,
+      "apronLevelDeg": 90
+     }
+    ]
+   },
+   {
+    "i": 888,
+    "t": 26.64,
+    "kmh": 841.7,
+    "roll": 85.27,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -85.49,
+      "apron": 0.247,
+      "road": null,
+      "skin": 1.132,
+      "apronLevelDeg": 90
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -85.49,
+      "apron": 0.25,
+      "road": null,
+      "skin": 0.65,
+      "apronLevelDeg": 90
+     }
+    ]
+   },
+   {
+    "i": 889,
+    "t": 26.67,
+    "kmh": 841.9,
+    "roll": 85.36,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -85.71,
+      "apron": 0.248,
+      "road": null,
+      "skin": 1.324,
+      "apronLevelDeg": 90
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -85.71,
+      "apron": 0.249,
+      "road": null,
+      "skin": 0.78,
+      "apronLevelDeg": 90
+     }
+    ]
+   },
+   {
+    "i": 890,
+    "t": 26.7,
+    "kmh": 842.1,
+    "roll": 85.38,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -85.9,
+      "apron": 0.247,
+      "road": null,
+      "skin": 1.459,
+      "apronLevelDeg": 90
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -85.9,
+      "apron": 0.249,
+      "road": null,
+      "skin": 1.019,
+      "apronLevelDeg": 90
+     }
+    ]
+   },
+   {
+    "i": 891,
+    "t": 26.73,
+    "kmh": 842.3,
+    "roll": 70.45,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -70.59,
+      "apron": 0.245,
+      "road": null,
+      "skin": 1.624,
+      "apronLevelDeg": 90
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -70.59,
+      "apron": 0.249,
+      "road": null,
+      "skin": 1.212,
+      "apronLevelDeg": 90
+     }
+    ]
+   },
+   {
+    "i": 892,
+    "t": 26.76,
+    "kmh": 842.5,
+    "roll": 85.37,
+    "wheels": [
+     {
+      "k": 1,
+      "side": "low",
+      "rho": -86.23,
+      "apron": 0.242,
+      "road": null,
+      "skin": 1.823,
+      "apronLevelDeg": 90
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -86.23,
+      "apron": 0.251,
+      "road": null,
+      "skin": 1.441,
+      "apronLevelDeg": 90
+     }
+    ]
+   },
+   {
+    "i": 893,
+    "t": 26.79,
+    "kmh": 842.7,
+    "roll": 85.35,
+    "wheels": [
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -86.46,
+      "apron": 0.239,
+      "road": null,
+      "skin": 1.74,
+      "apronLevelDeg": 90
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "low",
+  "i0": 1398,
+  "i1": 1405,
+  "frames": [
+   {
+    "i": 1398,
+    "t": 41.94,
+    "kmh": 141.5,
+    "roll": 157.07,
+    "wheels": [
+     {
+      "k": 2,
+      "side": "low",
+      "rho": -156.72,
+      "apron": 0.453,
+      "road": null,
+      "skin": 1.904,
+      "apronLevelDeg": 23.9
+     }
+    ]
+   },
+   {
+    "i": 1399,
+    "t": 41.97,
+    "kmh": 141.2,
+    "roll": 157.17,
+    "wheels": [
+     {
+      "k": 2,
+      "side": "low",
+      "rho": -156.8,
+      "apron": 0.548,
+      "road": null,
+      "skin": 1.636,
+      "apronLevelDeg": 23.8
+     }
+    ]
+   },
+   {
+    "i": 1400,
+    "t": 42,
+    "kmh": 140.9,
+    "roll": 157.29,
+    "wheels": [
+     {
+      "k": 2,
+      "side": "low",
+      "rho": -156.9,
+      "apron": 0.644,
+      "road": null,
+      "skin": 1.343,
+      "apronLevelDeg": 23.8
+     }
+    ]
+   },
+   {
+    "i": 1401,
+    "t": 42.03,
+    "kmh": 140.8,
+    "roll": 157.34,
+    "wheels": [
+     {
+      "k": 2,
+      "side": "low",
+      "rho": -156.94,
+      "apron": 0.743,
+      "road": null,
+      "skin": 1.019,
+      "apronLevelDeg": 23.7
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -156.94,
+      "apron": 0.387,
+      "road": null,
+      "skin": 2.093,
+      "apronLevelDeg": 23.7
+     }
+    ]
+   },
+   {
+    "i": 1402,
+    "t": 42.06,
+    "kmh": 140.8,
+    "roll": 157.36,
+    "wheels": [
+     {
+      "k": 2,
+      "side": "low",
+      "rho": -156.95,
+      "apron": 0.843,
+      "road": null,
+      "skin": 0.681,
+      "apronLevelDeg": 23.7
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -156.95,
+      "apron": 0.476,
+      "road": null,
+      "skin": 1.835,
+      "apronLevelDeg": 23.7
+     }
+    ]
+   },
+   {
+    "i": 1403,
+    "t": 42.09,
+    "kmh": 0,
+    "roll": 157.48,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "low",
+      "rho": -157.04,
+      "apron": 0.447,
+      "road": null,
+      "skin": 1.928,
+      "apronLevelDeg": 23.8
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -157.04,
+      "apron": 0.566,
+      "road": null,
+      "skin": 1.546,
+      "apronLevelDeg": 23.6
+     }
+    ]
+   },
+   {
+    "i": 1404,
+    "t": 42.12,
+    "kmh": 0,
+    "roll": 157.55,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "low",
+      "rho": -157.1,
+      "apron": 0.562,
+      "road": null,
+      "skin": 1.623,
+      "apronLevelDeg": 23.7
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -157.1,
+      "apron": 0.657,
+      "road": null,
+      "skin": 1.217,
+      "apronLevelDeg": 23.6
+     }
+    ]
+   },
+   {
+    "i": 1405,
+    "t": 42.15,
+    "kmh": 0,
+    "roll": 157.67,
+    "wheels": [
+     {
+      "k": 0,
+      "side": "low",
+      "rho": -157.2,
+      "apron": 0.68,
+      "road": null,
+      "skin": 1.279,
+      "apronLevelDeg": 23.7
+     },
+     {
+      "k": 3,
+      "side": "low",
+      "rho": -157.2,
+      "apron": 0.749,
+      "road": null,
+      "skin": 0.806,
+      "apronLevelDeg": 23.6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "side": "?",
+  "i0": 1406,
+  "i1": 1409,
+  "frames": [
+   {
+    "i": 1406,
+    "t": 42.18,
+    "kmh": 0,
+    "roll": null,
+    "wheels": [
+     {
+      "k": 0,
+      "side": null,
+      "rho": null,
+      "apron": 0.798,
+      "road": null,
+      "skin": 0.902,
+      "apronLevelDeg": 23.6
+     },
+     {
+      "k": 1,
+      "side": null,
+      "rho": null,
+      "apron": 0.419,
+      "road": null,
+      "skin": 2.056,
+      "apronLevelDeg": 23.6
+     }
+    ]
+   },
+   {
+    "i": 1407,
+    "t": 42.21,
+    "kmh": 0,
+    "roll": null,
+    "wheels": [
+     {
+      "k": 1,
+      "side": null,
+      "rho": null,
+      "apron": 0.541,
+      "road": null,
+      "skin": 1.761,
+      "apronLevelDeg": 23.6
+     }
+    ]
+   },
+   {
+    "i": 1408,
+    "t": 42.24,
+    "kmh": 0,
+    "roll": null,
+    "wheels": [
+     {
+      "k": 1,
+      "side": null,
+      "rho": null,
+      "apron": 0.673,
+      "road": null,
+      "skin": 1.347,
+      "apronLevelDeg": 23.6
+     }
+    ]
+   },
+   {
+    "i": 1409,
+    "t": 42.27,
+    "kmh": 0,
+    "roll": null,
+    "wheels": [
+     {
+      "k": 1,
+      "side": null,
+      "rho": null,
+      "apron": 0.812,
+      "road": null,
+      "skin": 0.978,
+      "apronLevelDeg": 23.5
+     }
+    ]
+   }
+  ]
+ }
+]

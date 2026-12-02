@@ -1,0 +1,4 @@
+parseTelemetry on .act: [1mnull[22m
+first 16 uint32: 4294966529 512 6 0 112 0 0 0 4228902528 243 4228902488 243 102 520 48 0
+printable runs >= 6: [33m1732[39m ["ohyeah2389_t180_mach6","t180b_apron_test_banking_test","LAP_BEACON","8tB38c","YJ@=!{","5w7j6 ","`zJ7>@","D!:/L!",">.(8@@","\\L-<}d",">J{C>m<","(@0x/@2"]
+replay telemetry tail: [1mnull[22m
