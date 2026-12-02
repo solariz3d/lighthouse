@@ -1,0 +1,36 @@
+{
+ "sha": "8db0817",
+ "files": 664,
+ "unparsed": [],
+ "counts": {
+  "the user": {
+   "comment": 221,
+   "code": 51
+  },
+  "D6 (any)": {
+   "comment": 3,
+   "code": 156
+  },
+  "D6nn id": {
+   "comment": 1,
+   "code": 138
+  },
+  "L2 (any)": {
+   "comment": 6,
+   "code": 155
+  },
+  "his ": {
+   "comment": 0,
+   "code": 174
+  },
+  "L2nn id": {
+   "comment": 0,
+   "code": 50
+  },
+  "loop/": {
+   "comment": 0,
+   "code": 3
+  }
+ },
+ "commentHits": 231
+}

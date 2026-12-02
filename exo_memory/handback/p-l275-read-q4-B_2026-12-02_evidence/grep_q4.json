@@ -1,0 +1,1423 @@
+{
+ "sha": "8db0817",
+ "files": 664,
+ "unparsed": [],
+ "counts": {
+  "the user": {
+   "comment": 221,
+   "code": 51
+  },
+  "D6 (any)": {
+   "comment": 3,
+   "code": 156
+  },
+  "D6nn id": {
+   "comment": 1,
+   "code": 138
+  },
+  "L2 (any)": {
+   "comment": 6,
+   "code": 155
+  },
+  "his ": {
+   "comment": 0,
+   "code": 174
+  },
+  "L2nn id": {
+   "comment": 0,
+   "code": 50
+  },
+  "loop/": {
+   "comment": 0,
+   "code": 3
+  }
+ },
+ "hits": [
+  {
+   "p": "the user",
+   "f": "app/camera/cameras.js",
+   "line": 11,
+   "text": "//     free      flown by the user; it starts where the previous camera was, and does NOT follow the head"
+  },
+  {
+   "p": "the user",
+   "f": "app/closer.js",
+   "line": 25,
+   "text": "* awaited: it returns null when there is nothing unsaved (close as before), or the user's choice, 'save' | 'discard' | 'cancel'."
+  },
+  {
+   "p": "the user",
+   "f": "app/closer.js",
+   "line": 26,
+   "text": "* 'cancel' leaves the window open: the one case the handler does not destroy, because the user chose it. 'save' awaits `save()`,"
+  },
+  {
+   "p": "the user",
+   "f": "app/core/centreline.js",
+   "line": 39,
+   "text": "* THE REASON IN THE USER'S WORDS (a refusal once named an internal field, \"heartline1 moved from undefined to 0\"). `d` is what routeMovedDetail returns. A tube's roll axis is its own"
+  },
+  {
+   "p": "the user",
+   "f": "app/core/closejob.js",
+   "line": 19,
+   "text": "//     `report` is the one line the user reads (\"closed: bent the last 2 pieces (508 m) by up to 4.0 m\"). When none proves: converged false, nothing to apply,"
+  },
+  {
+   "p": "the user",
+   "f": "app/core/closejob.js",
+   "line": 24,
+   "text": "//                      segment cache and the tests know a piece by its object: Finish to start leaves the user's pieces as the very same ones), and frozen as the core's are"
+  },
+  {
+   "p": "the user",
+   "f": "app/core/closeworker.js",
+   "line": 6,
+   "text": "//        { serial, ok: false, refused: { code, message } }        the core refused the close (a CoreError: its words are the message the user reads)"
+  },
+  {
+   "p": "the user",
+   "f": "app/core/coreshell.js",
+   "line": 22,
+   "text": "// state.recovery, never applied behind the user's back: restore() takes it, discardRecovery() clears it. A damaged autosave's bytes are"
+  },
+  {
+   "p": "the user",
+   "f": "app/core/coreshell.js",
+   "line": 210,
+   "text": "/** the release's message. Under half kept, the drag was undone and the user is told what to do; under 0.9, how much was taken back; otherwise as before. */"
+  },
+  {
+   "p": "the user",
+   "f": "app/core/coreshell.js",
+   "line": 534,
+   "text": "// the WHOLE-LAP close's protected stretch (the old one-click close, and the whole-lap route of closeBest): the stretch edited last AND the user's straights,"
+  },
+  {
+   "p": "the user",
+   "f": "app/core/coreshell.js",
+   "line": 580,
+   "text": "// the grab is sharp by itself, so Sharp's own sentence (for the tick the user turns on) is not said at every step; any other note is"
+  },
+  {
+   "p": "the user",
+   "f": "app/core/coreshell.js",
+   "line": 631,
+   "text": "// the lap's START PIECES are tried first, the window left as the drag made it, so the user's bend is kept whole (measured: 100% kept, against 51-55% by the window tries,"
+  },
+  {
+   "p": "the user",
+   "f": "app/core/coreshell.js",
+   "line": 654,
+   "text": "const byStart = !!startTry && r.tried === startTry;   // the start pieces closed it, so the drag is as the user made it, and those pieces moved"
+  },
+  {
+   "p": "the user",
+   "f": "app/core/coreshell.js",
+   "line": 1063,
+   "text": "// the correction goes round the stretch edited last AND the user's straights: close.js spreads it over every piece it"
+  },
+  {
+   "p": "the user",
+   "f": "app/core/coreshell.js",
+   "line": 1543,
+   "text": "* CUT THE SELECTED PIECES OUT (2026-10-17): select and cut leaves two open ends, and the user chooses how to connect them. src/core/piece.js"
+  },
+  {
+   "p": "the user",
+   "f": "app/core/coreshell.js",
+   "line": 1547,
+   "text": "* The user connects the two ends with Extend or Close, and saves under a new name to keep the old track."
+  },
+  {
+   "p": "the user",
+   "f": "app/core/coreshell.js",
+   "line": 1667,
+   "text": "/** Put a prepared core document in front of the user, as opening one does: fresh history, nothing to undo. */"
+  },
+  {
+   "p": "the user",
+   "f": "app/core/coreshell.js",
+   "line": 1673,
+   "text": "* fitted from, both picked by the user from their own reads/ folder. It opens OPEN (close it with one click), with a fresh"
+  },
+  {
+   "p": "the user",
+   "f": "app/core/coreshell.js",
+   "line": 1730,
+   "text": "// exported, and the EMPTY folder the user made in the picker is removed WHATEVER the outcome (an open loop, a red, a narrow grid, a failure, a success): it was made for an"
+  },
+  {
+   "p": "the user",
+   "f": "app/core/coreshell.js",
+   "line": 1914,
+   "text": "/** The road pieces the user built exactly straight and level (κh, κv and φ all exactly 0): close.js is told to go round them. */"
+  },
+  {
+   "p": "D6 (any)",
+   "f": "app/core/coreshell.js",
+   "line": 1001,
+   "text": "// Even's pass clearance (D623) is read once, at the release (endBrush), not on each step: on a 27.6 km lap it was 1.8 s of a 2.5 s step"
+  },
+  {
+   "p": "D6nn id",
+   "f": "app/core/coreshell.js",
+   "line": 1001,
+   "text": "// Even's pass clearance (D623) is read once, at the release (endBrush), not on each step: on a 27.6 km lap it was 1.8 s of a 2.5 s step"
+  },
+  {
+   "p": "the user",
+   "f": "app/core/exportwords.js",
+   "line": 1,
+   "text": "// exportwords.js: the export's warnings in the user's words, for the message the app shows."
+  },
+  {
+   "p": "the user",
+   "f": "app/core/exportwords.js",
+   "line": 8,
+   "text": "// goes: the kn5 already gets unique names, and there is nothing for the user to do. Any other warning keeps its words, with its references taken off."
+  },
+  {
+   "p": "the user",
+   "f": "app/core/flightlayer.js",
+   "line": 3,
+   "text": "// flight takes from the take-off to the landing. NOTHING is computed about the air (no arc, no fall, no ramp: the user drives the jump in AC and moves the landing), so the line is only there to show"
+  },
+  {
+   "p": "the user",
+   "f": "app/core/overwrite.js",
+   "line": 34,
+   "text": "/** A local date and time the user reads, yyyy-mm-dd hh:mm, or null for none. */"
+  },
+  {
+   "p": "the user",
+   "f": "app/core/panel.js",
+   "line": 443,
+   "text": "// A field the user EMPTIED (blank where it showed a value) is 0, for the fields where 0 is a value."
+  },
+  {
+   "p": "the user",
+   "f": "app/core/panel.js",
+   "line": 741,
+   "text": "// where the end points now and how far it is off the grid, so the user can see the alignment before and after"
+  },
+  {
+   "p": "the user",
+   "f": "app/core/pitui.js",
+   "line": 15,
+   "text": "// The lane geometry's refusals (src/geom/pitlane.js), in the user's words"
+  },
+  {
+   "p": "the user",
+   "f": "app/core/textures.js",
+   "line": 8,
+   "text": "//   ctl.addImage(name, bytes)     a PNG or JPG the user has the right to use (src/texture/image.js decodes it here, so a bad file is refused by"
+  },
+  {
+   "p": "the user",
+   "f": "app/core/trackmenu.js",
+   "line": 9,
+   "text": "//   developerItems(ctx)  File ▸ Developer: Open example… (the \"Local example\" section, a real track's fit and read from the user's own reads folder)"
+  },
+  {
+   "p": "the user",
+   "f": "app/export/export.js",
+   "line": 1,
+   "text": "// export.js: the app's Export button, minus the button. It checks where the user wants the track, runs"
+  },
+  {
+   "p": "the user",
+   "f": "app/export/export.js",
+   "line": 3,
+   "text": "// each folder's files for the native side to write into the folder the user picked (src-tauri/src/lib.rs write_export)."
+  },
+  {
+   "p": "the user",
+   "f": "app/export/export.js",
+   "line": 24,
+   "text": "// THE EMPTY FOLDER: the user makes a folder named after the track directly in content\\tracks (\"T-180 TUBE OVAL\") and picks it. It is"
+  },
+  {
+   "p": "the user",
+   "f": "app/export/export.js",
+   "line": 51,
+   "text": "/** If `dir` is `…\\content\\tracks\\<name>` exactly (nothing deeper), { parent: …\\content\\tracks, name } spelled as the user's path was; else null. */"
+  },
+  {
+   "p": "the user",
+   "f": "app/export/node-shim.js",
+   "line": 3,
+   "text": "// app then hands the files it wrote to the native side, which puts them in the folder the user picked."
+  },
+  {
+   "p": "the user",
+   "f": "app/index.html",
+   "line": 463,
+   "text": "// View ▸ Reference track…: another installed track's road under the user's, see-through (app/reference/panel.js); made on first use, read only"
+  },
+  {
+   "p": "the user",
+   "f": "app/index.html",
+   "line": 477,
+   "text": "// the page's LOCAL time as yyyy-mm-dd_hhmmss: a backup's name (src-tauri/src/backups.rs checks the form; the user reads it)"
+  },
+  {
+   "p": "the user",
+   "f": "app/index.html",
+   "line": 709,
+   "text": "// File ▸ Export for Blender… (app/menubar/blenderexport.js): the open track as a .glb in a folder of its own, and the .fbx through the user's own Blender"
+  },
+  {
+   "p": "the user",
+   "f": "app/install/index.js",
+   "line": 42,
+   "text": "// a Cancel at the overwrite question (r.cancelled) is the user's choice, not a failure: the banner is cleared and the note says what was left"
+  },
+  {
+   "p": "the user",
+   "f": "app/install/install.js",
+   "line": 23,
+   "text": "//   await see.enabled()           -> false unless the user turned on the setting \"See it in Assetto (launches the game)\""
+  },
+  {
+   "p": "the user",
+   "f": "app/install/install.js",
+   "line": 27,
+   "text": "const EW = require('../core/exportwords.js');   // the export's warnings in the user's words"
+  },
+  {
+   "p": "the user",
+   "f": "app/install/install.js",
+   "line": 77,
+   "text": "// and the CSP need (a review's finding), since this button is the main path and the first-start card shows once; every line in the user's words"
+  },
+  {
+   "p": "the user",
+   "f": "app/menubar/blenderexport.js",
+   "line": 1,
+   "text": "// blenderexport.js: File ▸ Export for Blender…: the open track as a .glb (and, with the user's own Blender, an .fbx) in a folder of"
+  },
+  {
+   "p": "the user",
+   "f": "app/menubar/blenderexport.js",
+   "line": 13,
+   "text": "// folder it did not write; with the FBX ticked it then runs the user's Blender headless, no window, below-normal priority."
+  },
+  {
+   "p": "the user",
+   "f": "app/onboarding/guide.js",
+   "line": 1,
+   "text": "// guide.js: the guided first track as a STEP MACHINE, with no DOM (the USER builds the"
+  },
+  {
+   "p": "the user",
+   "f": "app/onboarding/guide.js",
+   "line": 8,
+   "text": "//     guide.observe(shellState)          marks a step done when the user has made that move (never makes it for them)"
+  },
+  {
+   "p": "the user",
+   "f": "app/onboarding/guide.js",
+   "line": 13,
+   "text": "//   · a step is DONE when the user has done the move, seen in the shell's own state (pieces extended, a brush stroke, the"
+  },
+  {
+   "p": "the user",
+   "f": "app/onboarding/guide.js",
+   "line": 56,
+   "text": "// moving forward passes over a step the user has already done (a loop closed early is not asked for again);"
+  },
+  {
+   "p": "the user",
+   "f": "app/onboarding/guide.js",
+   "line": 70,
+   "text": "/** Look at the shell's state: the user's own moves mark steps done, and the current step's completion advances. */"
+  },
+  {
+   "p": "the user",
+   "f": "app/onboarding/index.js",
+   "line": 7,
+   "text": "// itself (guide.js observe); the user can close it at any step, and the app is the same with it closed. On FIRST RUN"
+  },
+  {
+   "p": "the user",
+   "f": "app/preview/batches.js",
+   "line": 8,
+   "text": "// Colour is per placed word, so the user sees where one piece ends: a stable hue"
+  },
+  {
+   "p": "the user",
+   "f": "app/preview/edgelayer.js",
+   "line": 14,
+   "text": "//                                          one and then goes, so a long track's edge still lands while the user keeps editing). Then the stale test below, ONCE, not per frame."
+  },
+  {
+   "p": "the user",
+   "f": "app/preview/index.js",
+   "line": 32,
+   "text": "// And a REFERENCE TRACK, another track's road drawn see-through under the user's own (app/reference/panel.js sends it; nothing of it enters the document):"
+  },
+  {
+   "p": "the user",
+   "f": "app/preview/preview.js",
+   "line": 12,
+   "text": "//   p.setTextureSet(set, kind)   with the surface the panel has CHOSEN: 'asphalt' or 'solid' draw the SIGIL surface (below), 'image' (the user's picture) draws the set;"
+  },
+  {
+   "p": "the user",
+   "f": "app/preview/preview.js",
+   "line": 135,
+   "text": "// A REFERENCE TRACK: another track's road (src/reference/ribbon.js), drawn see-through under the user's, never picked, never in the document,"
+  },
+  {
+   "p": "the user",
+   "f": "app/preview/preview.js",
+   "line": 459,
+   "text": "reference: referenceNow(),   // another track's road, see-through under the user's (renderer.js drawReference)"
+  },
+  {
+   "p": "the user",
+   "f": "app/preview/preview.js",
+   "line": 644,
+   "text": "/** Whether the last release kept the user's bend by moving the lap's start pieces, and that is still the document (an undo or any later edit ends it). */"
+  },
+  {
+   "p": "the user",
+   "f": "app/preview/renderer.js",
+   "line": 588,
+   "text": "// another track's road goes down BEFORE the user's: it writes no depth, so the user's road is drawn over it wherever they overlap (the user's road in front)"
+  },
+  {
+   "p": "the user",
+   "f": "app/preview/renderer.js",
+   "line": 588,
+   "text": "// another track's road goes down BEFORE the user's: it writes no depth, so the user's road is drawn over it wherever they overlap (the user's road in front)"
+  },
+  {
+   "p": "the user",
+   "f": "app/preview/renderer.js",
+   "line": 588,
+   "text": "// another track's road goes down BEFORE the user's: it writes no depth, so the user's road is drawn over it wherever they overlap (the user's road in front)"
+  },
+  {
+   "p": "L2 (any)",
+   "f": "app/preview/renderer.js",
+   "line": 9,
+   "text": "//   const r = createRenderer(gl)            gl: a WebGL1 or WebGL2 context"
+  },
+  {
+   "p": "the user",
+   "f": "app/reference/panel.js",
+   "line": 2,
+   "text": "// Assetto Corsa (content/tracks, each layout) and shows the picked one's road under the user's, see-through, at true scale (src/reference/ribbon.js)."
+  },
+  {
+   "p": "the user",
+   "f": "app/reference/panel.js",
+   "line": 13,
+   "text": "//   nudge; Road is set down on its own road under the line's first point, so it is flush with the user's (the second repair)."
+  },
+  {
+   "p": "the user",
+   "f": "app/shell.js",
+   "line": 4,
+   "text": "// The user builds the track, not the app. So the shell holds what the user"
+  },
+  {
+   "p": "the user",
+   "f": "app/shell.js",
+   "line": 4,
+   "text": "// The user builds the track, not the app. So the shell holds what the user"
+  },
+  {
+   "p": "the user",
+   "f": "app/shell.js",
+   "line": 19,
+   "text": "// it. On the next start an autosave left behind is OFFERED as state.recovery, never applied behind the user's back:"
+  },
+  {
+   "p": "the user",
+   "f": "app/shell.js",
+   "line": 28,
+   "text": "const EW = require('./core/exportwords.js');   // the export's warnings in the user's words"
+  },
+  {
+   "p": "the user",
+   "f": "app/shell.js",
+   "line": 180,
+   "text": "/** Save the selected run as the user's own named piece; it joins the palette and the library file. */"
+  },
+  {
+   "p": "the user",
+   "f": "app/shell.js",
+   "line": 239,
+   "text": "/** Put a prepared document in front of the user, as opening one does: fresh history, nothing to undo. */"
+  },
+  {
+   "p": "the user",
+   "f": "app/shell.js",
+   "line": 243,
+   "text": "* EXPORT the open track as an AC track folder into `dir`, the folder the user picked (app/export/export.js). The AC"
+  },
+  {
+   "p": "the user",
+   "f": "app/shell.js",
+   "line": 253,
+   "text": "// the EMPTY folder the user made in the picker goes WHATEVER the outcome (refused, red, failed or written); see app/core/coreshell.js exportTo"
+  },
+  {
+   "p": "the user",
+   "f": "app/sound.js",
+   "line": 30,
+   "text": "// (Chromium's rule: no sound before the user acts)."
+  },
+  {
+   "p": "the user",
+   "f": "app/test/blenderexport.test.js",
+   "line": 49,
+   "text": "/** The native write, stood in for: the files into dir/folder, then (fbx) the user's Blender with the bundled script. */"
+  },
+  {
+   "p": "the user",
+   "f": "app/test/chrome-mute.test.js",
+   "line": 11,
+   "text": "//      zz-headless-test, so a window a run leaves behind is told from the user's at a glance; a file that only renders sound through soundrender.js"
+  },
+  {
+   "p": "the user",
+   "f": "app/test/core-close-preview.test.js",
+   "line": 32,
+   "text": "/** A NEAR lap in front of the user (adopted, as opening one does): openLap's lap closed whole, opened, one turn's inner control points nudged 1e-4"
+  },
+  {
+   "p": "the user",
+   "f": "app/test/core-close-preview.test.js",
+   "line": 33,
+   "text": "*  rad/m; it ends 8.87 m from its start (measured), as a lap the user is about to close does. openLap's own lap ends ~300 m past its start. */"
+  },
+  {
+   "p": "the user",
+   "f": "app/test/core-extra-bank-drag-cost.test.js",
+   "line": 66,
+   "text": "// a change made from its handle, the user's way in: the extra handle or the offer"
+  },
+  {
+   "p": "the user",
+   "f": "app/test/core-extra-handles-glitches.test.js",
+   "line": 4,
+   "text": "// A change \"made from its handle\" goes through the extra handle where the panel has one, else through the offer the earlier panel had: the same act, the user's way in."
+  },
+  {
+   "p": "the user",
+   "f": "app/test/core-extra-handles-glitches.test.js",
+   "line": 61,
+   "text": "// a change made from its handle, the user's way in: the extra handle or the offer"
+  },
+  {
+   "p": "the user",
+   "f": "app/test/core-pieces-ui.test.js",
+   "line": 1029,
+   "text": "// the user EMPTIES counts as 0 (and the box shows 0 once the change is committed), for every field where 0 is a value. A field left as shown still continues"
+  },
+  {
+   "p": "the user",
+   "f": "app/test/core-readout-display.test.js",
+   "line": 510,
+   "text": "// the user empties is 0 (core-pieces-ui.test.js rows 22-22c); a field left as shown still sends no target (the typed-back-to-20 line above)"
+  },
+  {
+   "p": "the user",
+   "f": "app/test/core-shell.test.js",
+   "line": 295,
+   "text": "// ── The EMPTY folder the user made in the picker goes whatever the outcome (left behind, it shows as an errored track in Content Manager) ──"
+  },
+  {
+   "p": "the user",
+   "f": "app/test/core-shell.test.js",
+   "line": 369,
+   "text": "// The page's own Export (this shell, not app/shell.js) shows the export's warnings in the user's words: the CSP need, and no source"
+  },
+  {
+   "p": "the user",
+   "f": "app/test/core-undo-persist.test.js",
+   "line": 82,
+   "text": "// one-time: the next thing the user does clears it"
+  },
+  {
+   "p": "the user",
+   "f": "app/test/export-csp.test.js",
+   "line": 39,
+   "text": "// AMENDED: the warning is shown in the user's words (app/core/exportwords.js): the CSP need, with no doc, section or ini key; the core's own text stays in the core"
+  },
+  {
+   "p": "the user",
+   "f": "app/test/export-words.test.js",
+   "line": 2,
+   "text": "// THE EXPORT'S WARNINGS IN THE USER'S WORDS (a review of the export's warnings asked for it). The export core (src/export) writes its warnings for the"
+  },
+  {
+   "p": "the user",
+   "f": "app/test/export-words.test.js",
+   "line": 4,
+   "text": "// the CSP need stays (in plain words), the internal mesh-name note goes (the kn5 already gets unique names; nothing for the user to do), and no line keeps"
+  },
+  {
+   "p": "the user",
+   "f": "app/test/export.test.js",
+   "line": 4,
+   "text": "// Here writeExport writes them into a temp folder, as the native side does into the folder the user picked."
+  },
+  {
+   "p": "the user",
+   "f": "app/test/export.test.js",
+   "line": 62,
+   "text": "s.adopt(doc);   // put a prepared document in front of the user, as opening a file would"
+  },
+  {
+   "p": "the user",
+   "f": "app/test/jump-ui.test.js",
+   "line": 2,
+   "text": "// THE FREE JUMP, UI HALF (Jump instead of Extend: the user moves a blank straight piece around, and finds it by trial and error, driving it in the game;"
+  },
+  {
+   "p": "the user",
+   "f": "app/test/jump-ui.test.js",
+   "line": 5,
+   "text": "// pure modules, fake hosts for the panel; NO real window (no pointer lock or focus while the user is at the PC). Rows:"
+  },
+  {
+   "p": "the user",
+   "f": "app/test/onboarding.test.js",
+   "line": 58,
+   "text": "// ── the user's moves, seen through the real core shell: the guide never makes them ──"
+  },
+  {
+   "p": "the user",
+   "f": "app/test/overwrite.test.js",
+   "line": 201,
+   "text": "// A Cancel is the user's choice, not a failure: the banner is cleared, as a cancelled export leaves it alone, and the note still says what was left."
+  },
+  {
+   "p": "the user",
+   "f": "app/test/preview-lod-frame.test.js",
+   "line": 80,
+   "text": "// File ▸ Open, the row: the user's path"
+  },
+  {
+   "p": "the user",
+   "f": "app/test/redgroups.test.js",
+   "line": 4,
+   "text": "// synthetic layout of segments, so nothing of the user's is read."
+  },
+  {
+   "p": "the user",
+   "f": "app/test/sculpt-tools.test.js",
+   "line": 132,
+   "text": "// PIECES first (the first and last road pieces), so the user's bend is kept whole; that put one try ahead of the window. Was: four tries, the window first."
+  },
+  {
+   "p": "the user",
+   "f": "app/test/sculpt-tools.test.js",
+   "line": 379,
+   "text": "// A ruling on a measured report: KEEP THE USER'S WHOLE BEND. Away from the seam a closed-lap release first closes"
+  },
+  {
+   "p": "the user",
+   "f": "app/test/share-install.test.js",
+   "line": 381,
+   "text": "// the row above). The whole result now also shows in the page's banner row, where the startup card sits, uncut, until the user closes it with ✕."
+  },
+  {
+   "p": "the user",
+   "f": "app/test/sky-crisp.test.js",
+   "line": 2,
+   "text": "// Every night sky is drawn at the user's own pixels. The canvas is native (preview.js backingSize: css x devicePixelRatio), so a"
+  },
+  {
+   "p": "the user",
+   "f": "app/test/sky-crisp.test.js",
+   "line": 18,
+   "text": "//   6  the stars can be seen (the user looks at them): in the river, the aurora and the city, the median star stands at least 10 levels over"
+  },
+  {
+   "p": "the user",
+   "f": "app/texture/panel.js",
+   "line": 4,
+   "text": "//   ctl.addImage(name, bytes)      a PNG or JPG the user dropped in, under a name the document can write (textures.js"
+  },
+  {
+   "p": "the user",
+   "f": "app/texture/panel.js",
+   "line": 103,
+   "text": "/** A texture name from a file name: `Kerb Stripes.PNG` → `kerb-stripes`. The user may change it before adding. */"
+  },
+  {
+   "p": "the user",
+   "f": "app/validate-ui/labels.js",
+   "line": 3,
+   "text": "// words are what the user reads; the rule id and its source go in the TOOLTIP (title), where the docs, the tests and a"
+  },
+  {
+   "p": "the user",
+   "f": "app/validate-ui/redgroups.js",
+   "line": 20,
+   "text": "// place ends on, so they always share a piece, and the user reads one line per place. A place keeps where it starts (s, s0: a click goes there), where it ends, the pieces it"
+  },
+  {
+   "p": "the user",
+   "f": "app/validate-ui/redgroups.js",
+   "line": 21,
+   "text": "// spans, every reason and plain description it merged, and how many reds it covers. The group is the kind the user reads (\"the road"
+  },
+  {
+   "p": "the user",
+   "f": "scripts/prove_render.js",
+   "line": 64,
+   "text": "* run never shares a browser with the user's app or another run's, and never writes into the user's webview storage"
+  },
+  {
+   "p": "the user",
+   "f": "scripts/prove_render.js",
+   "line": 64,
+   "text": "* run never shares a browser with the user's app or another run's, and never writes into the user's webview storage"
+  },
+  {
+   "p": "the user",
+   "f": "scripts/prove_render.js",
+   "line": 69,
+   "text": "* THE USER'S AUTOSAVE IS PUT BACK. The app writes its unsaved track to <app data>/autosave.t180auto from the Rust"
+  },
+  {
+   "p": "the user",
+   "f": "src-tauri/src/ac.rs",
+   "line": 3,
+   "text": "// INSTALL TO AC. The user picks the AC folder once (the one holding content/tracks); it is remembered in the app's data"
+  },
+  {
+   "p": "the user",
+   "f": "src-tauri/src/ac.rs",
+   "line": 20,
+   "text": "// What it changes in race.ini: [RACE] TRACK and CONFIG_TRACK only (every other line kept byte-exact), so the user's"
+  },
+  {
+   "p": "the user",
+   "f": "src-tauri/src/ac.rs",
+   "line": 551,
+   "text": "// At startup the user can choose where the track folder is: the startup card"
+  },
+  {
+   "p": "the user",
+   "f": "src-tauri/src/ac.rs",
+   "line": 552,
+   "text": "// asks root_status, which says what is remembered and, only when nothing is, what Steam finds, and REMEMBERS NOTHING (the user answers the card)"
+  },
+  {
+   "p": "the user",
+   "f": "src-tauri/src/backups.rs",
+   "line": 10,
+   "text": "// The stamp is the page's LOCAL time (the user reads it), checked here to be exactly yyyy-mm-dd_hhmmss; without one, UTC is used."
+  },
+  {
+   "p": "the user",
+   "f": "src-tauri/src/blender.rs",
+   "line": 2,
+   "text": "// blenderFiles: <name>.glb and README.txt); this side writes them into the folder the user picked, and, when asked and when Blender"
+  },
+  {
+   "p": "the user",
+   "f": "src-tauri/src/blender.rs",
+   "line": 3,
+   "text": "// is found, runs the user's own Blender headless with the bundled script (src/export/blender_fbx.py) to add <name>.fbx beside them."
+  },
+  {
+   "p": "the user",
+   "f": "src-tauri/src/blender.rs",
+   "line": 5,
+   "text": "// FINDING BLENDER, as ac.rs finds Assetto Corsa: a path the user set in Settings (blender_path.txt in the app data folder) wins;"
+  },
+  {
+   "p": "the user",
+   "f": "src-tauri/src/blender.rs",
+   "line": 38,
+   "text": "/// Remember the Blender the user picked in Settings. Refused unless it is a blender.exe."
+  },
+  {
+   "p": "the user",
+   "f": "src-tauri/src/blender.rs",
+   "line": 127,
+   "text": "/// Run the user's Blender on `glb` to write `fbx`, with no window and at below-normal priority; the script is written to `data` first."
+  },
+  {
+   "p": "the user",
+   "f": "src-tauri/src/lib.rs",
+   "line": 2,
+   "text": "// runs in the webview (no mesh data over IPC). What only native code can do is keep the user's files,"
+  },
+  {
+   "p": "the user",
+   "f": "src-tauri/src/lib.rs",
+   "line": 10,
+   "text": "//   into a folder of their own, and the FBX through the user's own Blender, headless"
+  },
+  {
+   "p": "the user",
+   "f": "src-tauri/src/lib.rs",
+   "line": 11,
+   "text": "//   write_export(dir, folder, files): an exported track into the folder the user picked (never an AC install's other tracks)"
+  },
+  {
+   "p": "the user",
+   "f": "src-tauri/src/lib.rs",
+   "line": 17,
+   "text": "// Tracks live in <app data>/tracks/<name>.t180track and the user's pieces in <app data>/library.t180lib, as the"
+  },
+  {
+   "p": "the user",
+   "f": "src-tauri/src/lib.rs",
+   "line": 114,
+   "text": "// SAVED PIECES: runs of pieces the user kept from their tracks, one `<name>.t180piece` each in the app's `pieces` folder (the text is the page's, schema"
+  },
+  {
+   "p": "the user",
+   "f": "src-tauri/src/lib.rs",
+   "line": 369,
+   "text": "// folder the user picked. The same guards as app/export/export.js, again here, because this is the side that writes."
+  },
+  {
+   "p": "the user",
+   "f": "src-tauri/src/lib.rs",
+   "line": 939,
+   "text": "/// Launches the game. Refused unless the user turned the setting on; the builder's own tests never call this."
+  },
+  {
+   "p": "the user",
+   "f": "src-tauri/src/reference.rs",
+   "line": 1,
+   "text": "// reference.rs (a first look):the installed tracks the user may show as a REFERENCE, a shadow layer under their own road"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/adapter.js",
+   "line": 34,
+   "text": "// after it is the user's landing, which starts there. The cross-section starts afresh after the air (nothing morphs across a flight)."
+  },
+  {
+   "p": "the user",
+   "f": "src/core/bankswing.js",
+   "line": 35,
+   "text": "// ripple there is a change the user did not ask for. Measured on three 100 m straights, 40° over 100 m each way: the worst change before s0 was 0.148° (rounded)"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/close.js",
+   "line": 16,
+   "text": "// The weight: control points of the stretch edited last get wEdit ≫ 1, so the correction goes round them (the user's work is not"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/close.js",
+   "line": 30,
+   "text": "// the road AFTER a jump is the user's LANDING: it starts at the flight's pose, level and at the flight's bank, and is not C1 with the take-off"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/close.js",
+   "line": 31,
+   "text": "// (document.js landingProblem), so the close holds its first two control points in EVERY channel: the landing's pose and start are the user's, never solved"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/close.js",
+   "line": 243,
+   "text": "// landing pitch plus the road after it, and no kv before that jump reaches it. Its heading TURN adds to the net heading (a constant: the user's)"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/close.js",
+   "line": 333,
+   "text": "// a track WITH JUMPS closes like any other (the landing's pose is the user's and stays as it is; see parameters, positionJacobian and netRows)."
+  },
+  {
+   "p": "the user",
+   "f": "src/core/close.js",
+   "line": 461,
+   "text": "* (the whole lap, kept for when the user asks for it). Returns piece indices."
+  },
+  {
+   "p": "the user",
+   "f": "src/core/document.js",
+   "line": 5,
+   "text": "// after it starts at that pose; the user places it by hand and tunes it by driving. Nothing is solved or generated between (no ramp, no arc)."
+  },
+  {
+   "p": "the user",
+   "f": "src/core/extend.js",
+   "line": 519,
+   "text": "/** The most of a change's budget a first ramp under it may take (turnby.js keeps its own copy for a corner): a first ramp sharper than that is already the user's to judge. */"
+  },
+  {
+   "p": "L2 (any)",
+   "f": "src/core/extend.js",
+   "line": 441,
+   "text": "* over `base.length` in its own shape, the change by b − a from length − L2), then a straight after it; the adapter builds its bank (src/core/adapter.js bankPlan, the"
+  },
+  {
+   "p": "L2 (any)",
+   "f": "src/core/extend.js",
+   "line": 443,
+   "text": "* path) from 20 m before the change to 20 m into the next piece. The shortest L2 from `own` (the change alone at the bar) up to `cap` (the share's ceiling) whose peak is"
+  },
+  {
+   "p": "L2 (any)",
+   "f": "src/core/extend.js",
+   "line": 475,
+   "text": "/** The built road's peak roll acceleration (÷ the bar) of the probe track for a change of b − a over L2 at the end of the first ramp, base (builtMin's header). Kept. */"
+  },
+  {
+   "p": "L2 (any)",
+   "f": "src/core/extend.js",
+   "line": 486,
+   "text": "// (one plan for secondRamp: the step from 0 by the C2 quintic over [L − L2, L], its SECOND_SUB knots in extend's order), so the road is extend's to the bit, and a probe"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 1,
+   "text": "// finish.js: FINISH TO START (2026-10-12, ELYSIUM: aligning the last turn onto the starting straight by hand is hard). Close bends the pieces the user built until the end meets the"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 3,
+   "text": "// the bar). Finish to start ADDS road instead and moves nothing the user built:"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 7,
+   "text": "//                                                            An end already at the start (NEAR_M, NEAR_RAD) adds no road: `window` is the user's last pieces, bent, and `plan.word` is 'BEND'"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 219,
+   "text": "* the user's own bank (a roll laid LAST, after the turns) keeps it: the bank is a lean into the curve against gravity, and rolling the road upright inside the turn"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 229,
+   "text": "* under ROLL_FREE (TEST 10 closed by a plain bend of its last piece: p1 wobbles 0.19° from the seam row, p9 0.07° from the user's roll's end) the first press brings"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 231,
+   "text": "* A bank the user laid under ROLL_FREE on purpose is another matter and is kept: see the joint-pin rule at the box below."
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 255,
+   "text": "// a piece is named as eased only where a pin takes away a bank the plan would have given (the user's own bank and a straight's plan none already: TEST 10's p10, p20)"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 264,
+   "text": "// ends; on a lap, the seam and the joints into the user's own banked curves) the other side's added bank is 0 everywhere, so the row reads \"0 curvature here\": with"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 296,
+   "text": "// THE PLAN NEVER TAKES AWAY A BANK THE USER LAID. A piece is THE USER'S when a point its JOINTS pin carries a bank (a straight the user banked"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 296,
+   "text": "// THE PLAN NEVER TAKES AWAY A BANK THE USER LAID. A piece is THE USER'S when a point its JOINTS pin carries a bank (a straight the user banked"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 296,
+   "text": "// THE PLAN NEVER TAKES AWAY A BANK THE USER LAID. A piece is THE USER'S when a point its JOINTS pin carries a bank (a straight the user banked"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 300,
+   "text": "// piece the user's, 12° off the earlier press's.)"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 301,
+   "text": "// On a piece of the user's a free point's FAR SIDE is its share, or the bank it carries when that is larger and leans the same way; its box runs from the FLOOR (the"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 304,
+   "text": "// share: the bent TEST 10's p1, the user's by a 0.19° wobble at its end, went 12° off the earlier press's from a start at the wobble where its share leans the other way). So"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 306,
+   "text": "// carried the other way is replaced. On a piece that is not the user's every box and start is as before"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 435,
+   "text": "* Not banked: a piece the user banked or rolled (a bank point past ROLL_FREE: that bank stays byte for byte, and the joints into it keep it), a piece that is"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 523,
+   "text": "// nothing on the lap is both upright and curved (every curve the user's own bank: TEST TRACK 10, ELYSIUM, the reported save): nothing to bank, and no path built"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 568,
+   "text": "// A SECOND PRESS CHANGES NOTHING. A piece the first press banked past ROLL_FREE read as the user's own bank on the next, so the"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 573,
+   "text": "// with it in the set; the pieces the plan would still change the most are the user's own bank after all and are dropped (the farthest half each round: a piece of"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 574,
+   "text": "// the user's beside one of the press's moves that one a little too; a piece the plan could not move at all is the user's, see below), and the plan is run again without"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 574,
+   "text": "// the user's beside one of the press's moves that one a little too; a piece the plan could not move at all is the user's, see below), and the plan is run again without"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 577,
+   "text": "// it is. On a lap of the user's own banks every candidate is dropped within a few runs and the press is the earlier press's, a few plans dearer (TEST 10 closed by a bend: 0.3 s"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 585,
+   "text": "// a candidate the plan could not move at all (no point free of the pins, a flip's stretch and the window's edge rows: a six-point piece of the user's on its own,"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 589,
+   "text": "// the user's own bank is far from the plan's on it (tens of degrees); a piece of this press's bank beside it is moved by its company a little (p1 of the t10-shaped"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/finish.js",
+   "line": 590,
+   "text": "// lap: 3.7° with its roll straight in the set, 1e-11 without). The farthest half goes each round, so the user's pieces go first and the press's stay"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/jump.js",
+   "line": 1,
+   "text": "// jump.js: A JUMP AS A FREE FLIGHT (it replaces an earlier solved gap and generated landing ramp). The user presses Jump instead of Extend, then"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/level.js",
+   "line": 18,
+   "text": "// shape that would lift the car off is never placed, and never clamped: the user is told the length that does it."
+  },
+  {
+   "p": "the user",
+   "f": "src/core/piece.js",
+   "line": 134,
+   "text": "// ramp reached depended on the pitch it took off at; none was saved (checked: no flight in the user's pieces), so it is refused by name, not guessed"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/piece.js",
+   "line": 256,
+   "text": "/** A width as the panel's fields show it (app/core/panel.js show and near2, the same arithmetic): the number SPLIT_HEAD gives is the one the user sees, and typed as the"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/piece.js",
+   "line": 299,
+   "text": "* Select and cut, leaving two open ends for the user to connect: `doc.pieces[from..to]` (inclusive; on a closed lap"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/sculpt.js",
+   "line": 114,
+   "text": "/** Road pieces a and b (a before b) are C1-linked in `channel`: no flight between them (the landing starts at the user's pose), and an optional channel on both. */"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/sculpt.js",
+   "line": 122,
+   "text": "// the joints: road piece a, then road piece b (a flight between them breaks the C1 link in EVERY channel: the landing starts at the user's pose)"
+  },
+  {
+   "p": "the user",
+   "f": "src/core/sculpt.js",
+   "line": 166,
+   "text": "* SHARP_NOTE is the sentence the app shows when the user turns sharp on."
+  },
+  {
+   "p": "the user",
+   "f": "src/core/smoothramps.js",
+   "line": 3,
+   "text": "// NOT reshape on load: this is the one way an existing track gets them, and it runs only when the user asks."
+  },
+  {
+   "p": "the user",
+   "f": "src/core/turnby.js",
+   "line": 23,
+   "text": "// turn are amber), so a short sharp turn is the user's to judge by driving it; how sharp a builder turn can be is still to measure."
+  },
+  {
+   "p": "the user",
+   "f": "src/core/turnby.js",
+   "line": 230,
+   "text": "* the user's own to judge by driving it), and an extra corner has none either, so it can go on bending on a shorter section (2026-11-10: a 125 m −90° corner"
+  },
+  {
+   "p": "L2 (any)",
+   "f": "src/doc/connector.js",
+   "line": 76,
+   "text": "/** The three connector words for parameters (θ1 quanta, L2 m, c1 quanta), from the head state. */"
+  },
+  {
+   "p": "the user",
+   "f": "src/doc/equation.js",
+   "line": 18,
+   "text": "// THE LOADER, equationToDoc(eq): the equation as an ordinary document, so the user can open a reverse-engineered track"
+  },
+  {
+   "p": "the user",
+   "f": "src/doc/library.js",
+   "line": 9,
+   "text": "//   serializeLibrary(lib) -> text · parseLibrary(text) -> lib                  the user's whole library"
+  },
+  {
+   "p": "the user",
+   "f": "src/doc/library.js",
+   "line": 19,
+   "text": "// library holds the user's pieces only; the built-ins come from the program, so a newer builder's built-ins are not"
+  },
+  {
+   "p": "the user",
+   "f": "src/doc/pitlane.js",
+   "line": 20,
+   "text": "// adding divergeM and mergeM: the ease is a shape the user sets, and leaving it implicit would hide a length the"
+  },
+  {
+   "p": "the user",
+   "f": "src/doc/vocab.js",
+   "line": 98,
+   "text": "// design ruling): it takes the previous road word's font, through the transition ramp, and the user changes"
+  },
+  {
+   "p": "the user",
+   "f": "src/export/blender.js",
+   "line": 4,
+   "text": "// among them; `ai: false` leaves the AI line out. Nothing else is touched: no AC folder, no Blender run (the FBX step is the app's, through the user's Blender)."
+  },
+  {
+   "p": "the user",
+   "f": "src/export/blender.js",
+   "line": 51,
+   "text": "/** The command line that turns <glb> into <fbx> with the user's Blender and the bundled script (src/export/blender_fbx.py): no window, nothing saved but the FBX. */"
+  },
+  {
+   "p": "the user",
+   "f": "src/export/catch.js",
+   "line": 27,
+   "text": "// holds is the user's re-export and one fast pass. A catch that does not hold costs triangles and nothing else that is known."
+  },
+  {
+   "p": "the user",
+   "f": "src/export/fromwords.js",
+   "line": 259,
+   "text": "// a jump's reach is the user's to tune by driving it in AC, so it WARNS, in plain words, and never blocks. Each line starts"
+  },
+  {
+   "p": "the user",
+   "f": "src/export/fromwords.js",
+   "line": 342,
+   "text": "// the fin guard reads the mesh about to be written; a ray cast down cannot see a sheet standing up across the road, and the user would find one by"
+  },
+  {
+   "p": "the user",
+   "f": "src/export/fromwords.js",
+   "line": 419,
+   "text": "*   · not the dominant FONT's width: a font is a starting shape, and the user sculpts width and wall per word."
+  },
+  {
+   "p": "the user",
+   "f": "src/export/pitboxes.js",
+   "line": 9,
+   "text": "//   - the material: the floor material of the road segment it lies on (a made texture or the user's picture), or the road's own t180b_road"
+  },
+  {
+   "p": "the user",
+   "f": "src/export/pitlane.js",
+   "line": 159,
+   "text": "* the same material, so the same diffuse texture, under every setting (a made texture, the user's picture). An untextured floor changes"
+  },
+  {
+   "p": "the user",
+   "f": "src/geom/mesh.js",
+   "line": 24,
+   "text": "// the seam is the honest step between the two fonts the user placed side by side (a transition piece is the document's"
+  },
+  {
+   "p": "the user",
+   "f": "src/geom/path.js",
+   "line": 34,
+   "text": "// GROWING FROM THE OPEN END (the user builds the track, coaster-builder style). Everything a segment"
+  },
+  {
+   "p": "the user",
+   "f": "src/geom/path.js",
+   "line": 123,
+   "text": "// a core segment (heartline1 given: adapter.js xsecSegments, a closed tube's roll axis) keeps the road's centre ON THE CURVE the user drew while it is not rolled:"
+  },
+  {
+   "p": "the user",
+   "f": "src/geom/path.js",
+   "line": 161,
+   "text": "* A FREE FLIGHT (the user places the landing by hand): a segment with `to` = { x: [left, up, forward], theta, p } ENDS at that pose, in its own"
+  },
+  {
+   "p": "D6 (any)",
+   "f": "src/lookmatch/metric.js",
+   "line": 4,
+   "text": "//   srgbToLab([r, g, b])            8-bit sRGB (D65) → CIELAB { L, a, b }"
+  },
+  {
+   "p": "the user",
+   "f": "src/markers/layout.js",
+   "line": 49,
+   "text": "// (9.3 m of air nose to tail); pole 10 m behind the line (its nose 6.7 m from the line). The user stretches or condenses it from here."
+  },
+  {
+   "p": "the user",
+   "f": "src/reference/ribbon.js",
+   "line": 1,
+   "text": "// ribbon.js (a first look): ANOTHER TRACK'S ROAD AS A SHADOW LAYER, read from its Assetto Corsa AI line. The user picks an installed track"
+  },
+  {
+   "p": "the user",
+   "f": "src/reference/ribbon.js",
+   "line": 2,
+   "text": "// (and layout) from AC's content/tracks; its ai/fast_lane.ai is read here and drawn under the user's road at TRUE SCALE, see-through and never"
+  },
+  {
+   "p": "the user",
+   "f": "src/reference/ribbon.js",
+   "line": 140,
+   "text": "* Where the reference goes. By default its start goes at the anchor (the user's track start, { pos, T }), facing the same way along the ground,"
+  },
+  {
+   "p": "the user",
+   "f": "src/reference/ribbon.js",
+   "line": 142,
+   "text": "* There is NO scale, on purpose: 1 m of the reference is 1 m of the user's road."
+  },
+  {
+   "p": "the user",
+   "f": "src/texture/warnings.js",
+   "line": 19,
+   "text": "// The red is a level shown, not a refusal: whether a red budget stops an export is the user's call."
+  },
+  {
+   "p": "the user",
+   "f": "src/validate/index.js",
+   "line": 150,
+   "text": "/** segment j is the equation core's FLIGHT (src/core/adapter.js): word 'core', part 'gap', carrying its pose (to), followed by road (the landing the user placed). */"
+  },
+  {
+   "p": "the user",
+   "f": "src/validate/index.js",
+   "line": 456,
+   "text": "}   // (not asked, it is not listed as unchecked: the export does not ask, and its warnings are the user's words; it warns on the rule itself)"
+  },
+  {
+   "p": "the user",
+   "f": "src/validate/index.js",
+   "line": 517,
+   "text": "// no flight to check. It is RED, with that reason, and never a throw: validation runs under the user's hand, and a"
+  },
+  {
+   "p": "the user",
+   "f": "src/validate/index.js",
+   "line": 519,
+   "text": "// THE FREE JUMP (the equation core's flight): the user places the landing and tunes it by driving it in the game,"
+  },
+  {
+   "p": "the user",
+   "f": "src/validate/index.js",
+   "line": 521,
+   "text": "// A landing placed BEHIND its take-off is a WARNING, never a red: the user put it there"
+  },
+  {
+   "p": "the user",
+   "f": "src/validate/index.js",
+   "line": 576,
+   "text": "// the user tunes jumps by driving them. The lap still fails (`where`) on a stall, a leave of the surface, or a jump whose landing lip is not ahead."
+  },
+  {
+   "p": "the user",
+   "f": "src/validate/index.js",
+   "line": 587,
+   "text": "if (jp.pending || jp.free) continue;   // a free jump is the user's to tune by driving; the lap proof says nothing about it"
+  },
+  {
+   "p": "the user",
+   "f": "test/core_close.test.js",
+   "line": 31,
+   "text": "// the user's work is not moved: the last piece's share of the change, per channel (the registered measure)"
+  },
+  {
+   "p": "the user",
+   "f": "test/core_close_joint.test.js",
+   "line": 9,
+   "text": "// the joint INTO the first laid piece is not read (the piece before it is the user's and the two points after it are linked to it: the close moves none of them):"
+  },
+  {
+   "p": "the user",
+   "f": "test/core_close_local.test.js",
+   "line": 9,
+   "text": "// The laps (measured): a NEAR lap ends 8.87 m from its start, as a lap the user is about to close does; the FAR lap"
+  },
+  {
+   "p": "the user",
+   "f": "test/core_cut.test.js",
+   "line": 2,
+   "text": "// CUT (src/core/piece.js cutRun, 2026-10-17: select and cut leaves two open ends, and the user then chooses how to connect them)."
+  },
+  {
+   "p": "the user",
+   "f": "test/core_finish.test.js",
+   "line": 6,
+   "text": "//   3  a track is finished: new pieces only (every piece the user built is the very same object), the loop is closed, and the new road reaches the start"
+  },
+  {
+   "p": "the user",
+   "f": "test/core_finish.test.js",
+   "line": 151,
+   "text": "// any lap with a red in the user's own road), so that lap closes although the checker fails it on the track's own drop; the assertion after this one holds that."
+  },
+  {
+   "p": "the user",
+   "f": "test/core_finish_bank.test.js",
+   "line": 185,
+   "text": "// 6.12 g at the design speed: the user's bank, not a drift. Re-pinned at SIDE_BANKED_G + 0.5; the flat closer's 10.68 g is the figure this row guards against"
+  },
+  {
+   "p": "the user",
+   "f": "test/core_joint_c2.test.js",
+   "line": 19,
+   "text": "//      (where it meets the user's last piece), at every joint of its own and at the seam, to TOL_CLOSE. RED before: cupHome's LINEAR fade is C1 at both ends by"
+  },
+  {
+   "p": "the user",
+   "f": "test/core_joint_c2.test.js",
+   "line": 29,
+   "text": "//   7  through Close: the roll straight Finish lays is C2 where it meets the user's last piece (it is laid by extend, so it follows row 1). Its exit joint is"
+  },
+  {
+   "p": "the user",
+   "f": "test/core_jump.test.js",
+   "line": 4,
+   "text": "// landing is ordinary road that starts there; the user places it by hand and tunes it by driving. CHANGED: every row below is restated for the"
+  },
+  {
+   "p": "the user",
+   "f": "test/core_jump.test.js",
+   "line": 8,
+   "text": "//   4  close(): a lap with a free jump closes, whole and local; the flight and the landing's start are the user's; the model predicts across the jump; FLIGHT_AT_END"
+  },
+  {
+   "p": "the user",
+   "f": "test/core_piece.test.js",
+   "line": 381,
+   "text": "// CHANGED (the free jump): the landing after a run's leading jump is the user's own piece, NOT C1 with the take-off, so it goes in AS SAVED: level (turn and"
+  },
+  {
+   "p": "the user",
+   "f": "test/core_right_width.test.js",
+   "line": 180,
+   "text": "// stored channel's name (\"JOINT: piece 3 (p4): wd starts at 0, the previous piece ends at 3.5 ...\"), where the field the user sees is \"right width m\". Nothing was laid wrong."
+  },
+  {
+   "p": "the user",
+   "f": "test/core_tube_open.test.js",
+   "line": 4,
+   "text": "// (src/geom/path.js: x − hl·U), so closing a tube dropped the floor 7 m under the curve the user drew and opening it lifted the floor back: the hump, and the"
+  },
+  {
+   "p": "the user",
+   "f": "test/core_tube_open.test.js",
+   "line": 7,
+   "text": "//   1  the road's centre is ON THE CURVE the user drew at every station of the closing and opening pieces (≤ 1 cm)"
+  },
+  {
+   "p": "D6 (any)",
+   "f": "test/core_width_hold_mutation.test.js",
+   "line": 40,
+   "text": "// the width is laid on them by layHold, whose mutants D3 to D6 are N1, N4 and N5 on the new lines."
+  },
+  {
+   "p": "the user",
+   "f": "test/doc-head.test.js",
+   "line": 3,
+   "text": "// the user grows an OPEN track from its end. Append, remove and replace at the head are the core edits, each one"
+  },
+  {
+   "p": "the user",
+   "f": "test/export_pittexture.test.js",
+   "line": 7,
+   "text": "//   3  the user's own picture on every word: the same"
+  },
+  {
+   "p": "the user",
+   "f": "test/geom_sculpt.test.js",
+   "line": 1,
+   "text": "// geom_sculpt.test.js: node --test test/geom_sculpt.test.js. Sculpting pieces and saving the user's own unique pieces."
+  },
+  {
+   "p": "the user",
+   "f": "test/join.test.js",
+   "line": 2,
+   "text": "// The join between the document model and the geometry core, WHEN THE USER BUILDS (docs/INTERFACES.md §4, §4b):"
+  },
+  {
+   "p": "the user",
+   "f": "test/validate_incremental.test.js",
+   "line": 1,
+   "text": "// Tests for validation while the user builds (docs/INTERFACES.md §4): validate() on an OPEN track, and revalidate() after appending one segment at the head,"
+  },
+  {
+   "p": "the user",
+   "f": "test/vocab-corpus.test.js",
+   "line": 67,
+   "text": "// CHANGED: the median jump's miss is a WARNING (amber), not a red: the user tunes jumps by driving them. The row's claim (the median one misses) stands"
+  }
+ ]
+}

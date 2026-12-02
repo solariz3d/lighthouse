@@ -1,0 +1,14 @@
+{
+ "method": "node v24.18.0 bundled acorn 8.16.0: parse + token stream + position-free syntax tree",
+ "base": "98ff3b0",
+ "new": "8db0817",
+ "files": 1,
+ "ok": 1,
+ "byExt": {
+  "js": {
+   "n": 1,
+   "ok": 1
+  }
+ },
+ "failed": []
+}

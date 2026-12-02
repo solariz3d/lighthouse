@@ -1,0 +1,5 @@
+CHANGELOG.md
+MAP.md
+app/test/core-offset-hold.test.js
+src/core/extend.js
+test/core_offset_hold_mutation.test.js

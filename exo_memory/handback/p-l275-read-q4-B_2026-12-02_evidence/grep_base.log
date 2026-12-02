@@ -1,0 +1,56 @@
+{
+ "sha": "98ff3b0",
+ "files": 664,
+ "unparsed": [],
+ "counts": {
+  "the user": {
+   "comment": 992,
+   "code": 52
+  },
+  "his ": {
+   "comment": 300,
+   "code": 174
+  },
+  "L2 (any)": {
+   "comment": 350,
+   "code": 155
+  },
+  "L2nn id": {
+   "comment": 344,
+   "code": 50
+  },
+  "D6 (any)": {
+   "comment": 503,
+   "code": 156
+  },
+  "D6nn id": {
+   "comment": 501,
+   "code": 138
+  },
+  "exo_memory": {
+   "comment": 131,
+   "code": 0
+  },
+  "handback": {
+   "comment": 81,
+   "code": 0
+  },
+  "briefs/": {
+   "comment": 21,
+   "code": 0
+  },
+  "lighthouse": {
+   "comment": 77,
+   "code": 0
+  },
+  "keeper": {
+   "comment": 38,
+   "code": 0
+  },
+  "loop/": {
+   "comment": 43,
+   "code": 3
+  }
+ },
+ "commentHits": 3381
+}

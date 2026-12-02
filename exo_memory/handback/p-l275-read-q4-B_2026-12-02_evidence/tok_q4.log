@@ -1,0 +1,33 @@
+{
+ "method": "node v24.18.0 bundled acorn 8.16.0: parse + token stream + position-free syntax tree",
+ "base": "98ff3b0",
+ "new": "8db0817",
+ "files": 453,
+ "ok": 452,
+ "byExt": {
+  "js": {
+   "n": 442,
+   "ok": 441
+  },
+  "html": {
+   "n": 1,
+   "ok": 1
+  },
+  "css": {
+   "n": 5,
+   "ok": 5
+  },
+  "rs": {
+   "n": 5,
+   "ok": 5
+  }
+ },
+ "failed": [
+  {
+   "f": "app/test/preview-speed.test.js",
+   "ext": "js",
+   "ok": false,
+   "why": "parse: base Do not know how to serialize a BigInt | new Do not know how to serialize a BigInt"
+  }
+ ]
+}

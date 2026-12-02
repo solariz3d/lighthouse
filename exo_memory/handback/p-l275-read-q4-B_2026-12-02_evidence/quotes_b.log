@@ -1,0 +1,127 @@
+{
+ "phrases": 55,
+ "withCode": 18,
+ "noCodeStillInComments": 29
+}
+
+### "0.0123× at −89°"
+  in comments: app/camera/cameras.js:211, app/test/camera.test.js:278
+  at base: app/test/camera.test.js:278:// ── the user's feel: flying was slower the more the view looked down when W or S was held with Q or E ("0.0123× at −89°",
+
+### "heartline1 moved from undefined to 0"
+  in comments: app/core/centreline.js:39
+  at base: app/core/centreline.js:39: * THE REASON IN THE USER'S WORDS (a refusal once named an internal field, "heartline1 moved from undefined to 0"). `d` is what routeMovedDetail returns. A tube's roll axis is its own
+
+### "closed: bent the last 2 pieces (508 m) by up to 4.0 m"
+  in comments: app/core/closejob.js:19, app/core/coreshell.js:1077
+  at base: app/core/closejob.js:19://     `report` is the one line the user reads ("closed: bent the last 2 pieces (508 m) by up to 4.0 m"). When none proves: converged false, nothing to apply,
+
+### "a preview view that colours pieces by grip, with the value in the hover label"
+  in comments: app/core/griplayer.js:1
+  at base: app/core/griplayer.js:1:// griplayer.js: THE TRACK COLOURED BY GRIP (the user: "a preview view that colours pieces by grip, with the value in the hover label"; the hover label is app/core/labels.js, which adds
+
+### "to a piece's readout when its grip is not 100 or this view is on). A canvas over the preview (#preview), redrawn every animation frame like"
+  in comments: app/core/griplayer.js:2
+  at base: (no attribution on the same line)
+
+### "extra turn °"
+  in comments: app/core/panel.js:500
+  at base: app/core/panel.js:502:  // (L140, the user: "it adds something called extra turn"): a row reads "extra turn °" ("extra turn 2 °" for the second), as its handle is labelled, and is named so
+
+### "extra turn 2 °"
+  in comments: app/core/panel.js:500
+  at base: app/core/panel.js:502:  // (L140, the user: "it adds something called extra turn"): a row reads "extra turn °" ("extra turn 2 °" for the second), as its handle is labelled, and is named so
+
+### "): the box reads"
+  in comments: app/core/panel.js:546
+  at base: app/core/panel.js:548:  // (the user, 2026-10-31: the boxes "need a more informative name and a hover that explains them"): the box reads "early", and its tooltip is EARLY_TITLE's
+
+### "box, its mode and channel selects and its"
+  in comments: app/core/panel.js:769
+  at base: (no attribution on the same line)
+
+### "is there unsaved work?"
+  in comments: app/index.html:515
+  at base: app/index.html:515:  // UNSAVED WORK (the user, 2026-10-03): the builder sets closeDirty to "is there unsaved work?"; the X then asks Save / Don't
+
+### "only the selected pieces"
+  in comments: app/menubar/blenderexport.js:14
+  at base: (no attribution on the same line)
+
+### "no preview of this piece: BAD_LENGTH: extend needs a positive length, got 0"
+  in comments: app/test/core-extra-handles.test.js:352
+  at base: app/test/core-extra-handles.test.js:354:// (his screenshot, 2026-11-10: "no preview of this piece: BAD_LENGTH: extend needs a positive length, got 0" under a length field reading 125): the ghost writes its
+
+### "then bank °"
+  in comments: app/test/core-readout-display.test.js:383, app/test/core-second-bank-panel.test.js:5
+  at base: app/test/core-readout-display.test.js:383:  // AMENDED (L135, position only, pane C): the second bank's two fields, "then bank °" and "from (m)", sit directly under bank (the user's ask; plan_l135_second_bank_2026-11-04.
+
+### "xsec panel: the bank field takes 360 and −540 and reads them back (S1 iv)"
+  in comments: app/test/core-xsec-mutation.test.js:20
+  at base: (no attribution on the same line)
+
+### "the handle is on the overlay"
+  in comments: app/test/drag-frame.test.js:69
+  at base: (no attribution on the same line)
+
+### "Ctrl then Z WITHIN 200 ms leaves the camera untouched from the very start"
+  in comments: app/test/preview.test.js:634
+  at base: (no attribution on the same line)
+
+### "FREE VIEW · SIGIL LOOK (L)"
+  in comments: app/test/preview.test.js:717
+  at base: app/test/preview.test.js:718:// The user's 0.4.8 screenshot ( "FREE VIEW · SIGIL LOOK (L)" under Skyline): the plain surface is the ROAD's, drawn in every page look, so the HUD names
+
+### "Line and Road lie on each other under one nudge"
+  in comments: app/test/reference-panel.test.js:13
+  at base: (no attribution on the same line)
+
+### "export into AC"
+  in comments: app/test/share-install.test.js:176, app/test/share-install.test.js:312, src-tauri/src/lib.rs:704
+  at base: app/test/share-install.test.js:176:// Amended this row BY NAME: the user asked for an obvious "export into AC" beside Export, so the button is "Export to Assetto Corsa" (was "Install to AC")
+           app/test/share-install.test.js:314:// The user, 01:34: Export to Assetto Corsa on an OPEN track writes the TEST export into AC instead of refusing,
+
+### "an open loop is not installed: the refusal is the Export button's own, and nothing is written"
+  in comments: app/test/share-install.test.js:215
+  at base: (no attribution on the same line)
+
+### "a C2 check on the document, not on a sampled path"
+  in comments: src/core/continuity.js:3
+  at base: (no attribution on the same line)
+
+### "smooth all around"
+  in comments: src/core/extend.js:315, src/core/extend.js:371, test/core_changes.test.js:98
+  at base: src/core/extend.js:315: * RAISED TO 31.5 (L139, the keeper 2026-11-05 07:00Z: "we dont want the bumps, we want the transmutations to be smooth all around the board"; pane E's Amendment B and its
+           test/core_bank_ramp.test.js:147:  // AMENDED L139 (rule changed: K 15 -> 31.5, the keeper's 07:00Z "smooth all around"): a bank change at its minimum now peaks at 1.875·Δ/(31.5·√Δ) = 0.0595·√Δ °/m, over the
+           test/core_changes.test.js:99:// The minimums are the keeper's ruling of 07:00Z ("smooth all around", pane E 711d7d10): every change's own peak under its bar on the built road (scratch smooth.js, the hand-back).
+
+### "0 curvature here"
+  in comments: src/core/finish.js:264
+  at base: src/core/finish.js:265:  // ends; on a lap, the seam and the joints into his own banked curves) the other side's added bank is 0 everywhere, so the row reads "0 curvature here": with
+
+### "Short way across start"
+  in comments: src/core/piece.js:56
+  at base: app/core/coreshell.js:1146:      // (the user: "Short way across start"): on a CLOSED lap a shift-click takes the SHORTER way round, by road length; across the start line it is from > to
+           app/test/core-pieces-ui.test.js:64:// (the user: "Short way across start"; a review on 62f5d39 found the last piece then p1 selected the whole lap)
+           src/core/piece.js:56: * The pieces of a run in lap order. ACROSS THE START LINE of a CLOSED lap (the user: "Short way across start"; from > to) it is pieces from..last, then
+
+### "turn 0, at start"
+  in comments: src/core/readout.js:58, src/core/readout.js:149, src/core/turnby.js:3, test/core_turnby.test.js:3
+  at base: (no attribution on the same line)
+
+### "z-fighting stripes"
+  in comments: src/export/pitlane.js:43, test/export_apron.test.js:528
+  at base: src/export/pitlane.js:43: * THE LANE'S TEXTURE WHERE IT NARROWS (D593, the user 18:54, on the pit's rejoin from above: "z-fighting stripes"). mesh.js lays a piece's u across from the piece's own
+           test/export_apron.test.js:528:// D593, the user 18:54, on the pit's rejoin from above: "z-fighting stripes". Not two surfaces (row 18 counts those, 0): the merge part's texture, stretched 80
+
+### "the higher it is, the softer is the collision"
+  in comments: src/export/trackfiles.js:21
+  at base: (no attribution on the same line)
+
+### "a roughly constant fall … fits better than g + k·v²"
+  in comments: src/validate/jumps.js:7
+  at base: (no attribution on the same line)
+
+### "pit-leave-low"
+  in comments: test/export_apron.test.js:546, test/export_apron.test.js:661
+  at base: test/export_apron.test.js:661:// The user 2026-11-02, on the pit's leave from below ("pit-leave-low"): a seam in the bottom. The hull hangs deeper under an edge that rises (underskin.js

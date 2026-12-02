@@ -1,0 +1,53 @@
+{
+ "all": {
+  "code": 0,
+  "changedFiles": 453,
+  "byteEqualStripped": 453,
+  "failed": 0,
+  "err": ""
+ },
+ "chosen": {
+  "code": 0,
+  "changedFiles": 20,
+  "byteEqualStripped": 20,
+  "failed": 0
+ },
+ "code": {
+  "code": 1,
+  "changedFiles": 20,
+  "byteEqualStripped": 0,
+  "failed": 20,
+  "caught": 20,
+  "notCaught": []
+ },
+ "comment": {
+  "code": 0,
+  "changedFiles": 20,
+  "byteEqualStripped": 20,
+  "failed": 0,
+  "caught": 0,
+  "notCaught": [
+   "app/index.html",
+   "app/themes/aqua.css",
+   "app/themes/glass.css",
+   "src-tauri/src/ac.rs",
+   "src-tauri/src/backups.rs",
+   "src-tauri/src/kn5road.rs",
+   "src-tauri/src/lib.rs",
+   "src-tauri/src/reference.rs",
+   "app/core/coreshell.js",
+   "app/test/texture-page.test.js",
+   "test/export_apron.test.js",
+   "src/core/extend.js",
+   "test/core_cup_fixtures.test.js",
+   "src/core/document.js",
+   "app/core/panel.js",
+   "app/test/core-pieces-ui.test.js",
+   "app/test/share-install.test.js",
+   "app/test/theme.test.js",
+   "app/test/reference-panel.test.js",
+   "app/test/core-shell.test.js"
+  ]
+ },
+ "restored": true
+}

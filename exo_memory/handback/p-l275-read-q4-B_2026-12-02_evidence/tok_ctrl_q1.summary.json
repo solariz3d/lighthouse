@@ -1,0 +1,112 @@
+{
+ "method": "node v24.18.0 bundled acorn 8.16.0: parse + token stream + position-free syntax tree",
+ "base": "98ff3b0",
+ "new": "8fea62c",
+ "files": 15,
+ "ok": 0,
+ "byExt": {
+  "md": {
+   "n": 1,
+   "ok": 0
+  },
+  "js": {
+   "n": 13,
+   "ok": 0
+  },
+  "?": {
+   "n": 1,
+   "ok": 0
+  }
+ },
+ "failed": [
+  {
+   "f": "CHANGELOG.md",
+   "ext": "md",
+   "ok": false,
+   "why": "type md not checked"
+  },
+  {
+   "f": "app/core/coreshell.js",
+   "ext": "js",
+   "ok": false,
+   "why": "token count 33362 -> 33397"
+  },
+  {
+   "f": "app/menubar/items.js",
+   "ext": "js",
+   "ok": false,
+   "why": "token 699: \"string\\u0001'Slope (°)'\" -> \"string\\u0001'Slope from level (°)'\""
+  },
+  {
+   "f": "app/test/edge-preview.test.js",
+   "ext": "js",
+   "ok": false,
+   "why": "token count 13191 -> 13282"
+  },
+  {
+   "f": "app/test/export-apron-tunable.test.js",
+   "ext": "js",
+   "ok": false,
+   "why": "token count 3269 -> 3255"
+  },
+  {
+   "f": "app/validate-ui/panel.js",
+   "ext": "js",
+   "ok": false,
+   "why": "token count 2097 -> 2104"
+  },
+  {
+   "f": "src/export/apron.js",
+   "ext": "js",
+   "ok": false,
+   "why": "token count 12829 -> 13037"
+  },
+  {
+   "f": "src/export/edgelay.js",
+   "ext": "js",
+   "ok": false,
+   "why": "token count 402 -> 414"
+  },
+  {
+   "f": "src/export/fromwords.js",
+   "ext": "js",
+   "ok": false,
+   "why": "token count 6866 -> 6872"
+  },
+  {
+   "f": "src/export/underskin.js",
+   "ext": "js",
+   "ok": false,
+   "why": "token count 9352 -> 10321"
+  },
+  {
+   "f": "src/validate/index.js",
+   "ext": "js",
+   "ok": false,
+   "why": "token count 12777 -> 12785"
+  },
+  {
+   "f": "src/validate/passclear.js",
+   "ext": "js",
+   "ok": false,
+   "why": "token count 3429 -> 4005"
+  },
+  {
+   "f": "test/core_apron_tunable.test.js",
+   "ext": "js",
+   "ok": false,
+   "why": "token count 1258 -> 1266"
+  },
+  {
+   "f": "test/export_apron.test.js",
+   "ext": "js",
+   "ok": false,
+   "why": "token count 23975 -> 24020"
+  },
+  {
+   "f": "test/export_apron_level.test.js",
+   "ok": false,
+   "why": "not at base"
+  }
+ ]
+}

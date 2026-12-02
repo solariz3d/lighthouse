@@ -1,0 +1,7 @@
+tok q4 exit 0
+tok control q1 exit 0
+ocheck exit 0
+grep q4 exit 0
+grep base exit 0
+quotes exit 0
+exit 0
