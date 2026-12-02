@@ -1,0 +1,75 @@
+// tier-time.test.js - node --test consonance/tools/tier-time.test.js   (D688, item 4)
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert');
+const T = require('./tier-time.js');
+
+const OFF = -360;   // UTC-6, the room's zone
+const at = (hhmmss) => Date.parse(`2026-12-02T${hhmmss}Z`);
+const chair = (ts, text) => ({ ts: at(ts), pane: 'chair', role: 'committee', text });
+const user = (ts, text, pane = 'main-session') => ({ ts: at(ts), pane, role: 'user', text });
+const JDI = 'TIER: just do it — seen at once: yes; cheap to undo: yes';
+
+test('a just-do-it lap is timed from his own words to the hand-back ring that names it', () => {
+  const rows = [
+    user('16:32:33', 'but then I see, what about this takes so long? Do we need to extensively test'),
+    chair('16:33:13', 'chair injected (chair: m) -> c88002b1 [delivered and received]: D686 same lap, NOW, and JUST DO IT. His 10:32: "what about this takes so long? Do we need'),
+    chair('16:34:00', 'call_librarian P -> LIB [Received]: "D687 module ready"'),
+    chair('16:35:46', 'call_librarian O -> LIB [Received]: "D686 cut down: overlay 292d615, restarted"'),
+  ];
+  const [l] = T.laps(rows, { offMin: OFF });
+  assert.strictEqual(l.lap, 'D686');
+  assert.strictEqual(l.hisBy, 'his row');
+  assert.strictEqual(l.his, at('16:32:33'));
+  assert.strictEqual(l.ring, at('16:35:46'));
+  assert.strictEqual(l.ringPane, 'O');
+  assert.strictEqual(l.minutes, 3.2);
+});
+
+test('with his turn not on the board, his words are timed by the HH:MM the dispatch quotes; a relay of the quote is not his turn', () => {
+  const rows = [
+    user('16:32:50', '<pasted_content id="x"> [librarian:LIB] what about this takes so long? Do we need'),
+    chair('16:33:13', 'chair injected (chair: m) -> c88 [delivered]: D686 JUST DO IT. His 10:32: "what about this takes so long? Do we need'),
+  ];
+  const [l] = T.laps(rows, { offMin: OFF });
+  assert.strictEqual(l.hisBy, 'by HH:MM');
+  assert.strictEqual(l.his, at('16:32:00'));
+  assert.strictEqual(l.ring, null);
+  assert.strictEqual(l.minutes, null);
+});
+
+test('a lap whose packet says just do it counts; a lap that is neither said nor packeted just do it does not', () => {
+  const rows = [
+    chair('17:00:00', 'chair injected (chair: m) -> a1 [delivered]: D690: the colour. The packet is exo_memory/loop/packet_colour_2026-12-02.md.'),
+    chair('17:01:00', 'chair injected (chair: m) -> b2 [delivered]: D691: the export. The packet is exo_memory/loop/packet_export_2026-12-02.md.'),
+    chair('17:05:00', 'call_librarian A -> LIB [Received]: "D690 done"'),
+  ];
+  const readPacket = (n) => n === 'packet_colour_2026-12-02.md' ? `# Colour\n\n${JDI}\n` : '# Export\n\nTIER: prove it — seen at once: no; cheap to undo: no\n';
+  const list = T.laps(rows, { offMin: OFF, readPacket });
+  assert.deepStrictEqual(list.map((l) => l.lap), ['D690']);
+  assert.strictEqual(list[0].his, null);
+});
+
+test('a lap cut down to just do it counts from its first just-do-it dispatch, once, and rows before --since are not read', () => {
+  const rows = [
+    chair('15:00:00', 'chair injected (chair: m) -> a1 [delivered]: D700: the export, prove it.'),
+    chair('16:00:00', 'chair injected (chair: m) -> a1 [delivered]: D700 same lap, just do it.'),
+    chair('16:05:00', 'chair injected (chair: m) -> a1 [delivered]: D700 same lap, just do it, again.'),
+    chair('16:10:00', 'chair injected (chair: m) -> a1 [delivered]: D701 just do it.'),
+  ];
+  const list = T.laps(rows, { offMin: OFF });
+  assert.deepStrictEqual(list.map((l) => l.lap), ['D700', 'D701']);
+  assert.strictEqual(list[0].dispatched, at('16:00:00'));
+  assert.deepStrictEqual(T.laps(rows, { offMin: OFF, since: at('16:07:00') }).map((l) => l.lap), ['D701']);
+});
+
+test('an empty board has no laps, and says so', () => {
+  assert.deepStrictEqual(T.laps([], { offMin: OFF }), []);
+  assert.match(T.table([], OFF), /no just-do-it laps/);
+});
+
+test('HH:MM is taken on the dispatch\'s local day, or the day before when it is later than the dispatch', () => {
+  assert.strictEqual(T.localClockBefore(10, 32, at('16:33:13'), OFF), at('16:32:00'));
+  assert.strictEqual(T.localClockBefore(23, 50, Date.parse('2026-12-03T06:10:00Z'), OFF), Date.parse('2026-12-03T05:50:00Z'));
+  assert.strictEqual(T.localClockBefore(23, 59, Date.parse('2026-12-03T06:10:00Z'), OFF) <= Date.parse('2026-12-03T06:10:00Z'), true);
+});

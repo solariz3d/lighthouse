@@ -1,0 +1,3 @@
+board C:/Consonance/data/board.jsonl, 217403 rows, since 2026-11-30T06:00:00.000Z
+lap    seat      day         his words           dispatched  in front of him (ring)  minutes
+D686   c88002b1  2026-12-02  10:32:33 (his row)  10:33:13    10:35:46 (O)            3.2

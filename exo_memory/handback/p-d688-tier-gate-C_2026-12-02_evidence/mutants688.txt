@@ -1,0 +1,39 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+control (unmutated copy)                                        pass 25 fail 0
+ 1 every packet is dated before the gate                                         pass 9 fail 16  CAUGHT
+ 2 a TIER line anywhere counts as near the top                                   pass 24 fail 1  CAUGHT
+ 3 no TIER line is allowed                                                       pass 19 fail 6  CAUGHT
+ 4 a TIER line in the wrong form is allowed                                      pass 24 fail 1  CAUGHT
+ 5 any line starting "tier" is a TIER line                                       pass 24 fail 1  CAUGHT
+ 6 "seen at once" is not read                                                    pass 19 fail 6  CAUGHT
+ 7 a lower tier with a "no" is allowed                                           pass 24 fail 1  CAUGHT
+ 8 prove it by default is allowed                                                pass 24 fail 1  CAUGHT
+ 9 an Amended TIER line is ignored                                               pass 23 fail 2  CAUGHT
+10 a raise that does not say what went wrong is allowed                          pass 24 fail 1  CAUGHT
+11 an Amended lowering with a "no" is allowed                                    pass 24 fail 1  CAUGHT
+12 just do it: a check set is allowed                                            pass 23 fail 2  CAUGHT
+13 just do it: a picture round is allowed                                        pass 17 fail 8  CAUGHT
+14 just do it: mutants are allowed                                               pass 24 fail 1  CAUGHT
+15 just do it: a full suite is allowed                                           pass 23 fail 2  CAUGHT
+16 just do it: a wait on a review is allowed                                     pass 17 fail 8  CAUGHT
+17 a negated check counts                                                        pass 24 fail 1  CAUGHT
+18 the landing's own suite counts as this lap's                                  pass 23 fail 2  CAUGHT
+19 quoted words count as steps                                                   pass 25 fail 0  SURVIVED
+20 wrapped lines are read one by one                                             pass 24 fail 1  CAUGHT
+21 check it: a harness is allowed                                                pass 25 fail 0  SURVIVED
+22 check it: three test files are allowed                                        pass 24 fail 1  CAUGHT
+23 check it: a hand-back's evidence test file counts                             pass 24 fail 1  CAUGHT
+24 no file is a packet                                                           pass 22 fail 3  CAUGHT
+25 every file is a packet                                                        pass 23 fail 2  CAUGHT
+26 an Edit is judged by the file before it                                       pass 24 fail 1  CAUGHT
+27 an Edit of a file it cannot read fails closed                                 pass 24 fail 1  CAUGHT
+28 an Edit whose old text is missing fails closed                                pass 24 fail 1  CAUGHT
+29 an unreadable payload fails closed                                            pass 24 fail 1  CAUGHT
+30 a deny is not written                                                         pass 22 fail 3  CAUGHT
+31 the ledger is not written                                                     pass 24 fail 1  CAUGHT
+32 a staged packet is not read                                                   pass 24 fail 1  CAUGHT
+33 a packet named on the command line is not read                                pass 24 fail 1  CAUGHT
+34 git -C is not followed                                                        pass 24 fail 1  CAUGHT
+35 a named path unchanged from HEAD is read too                                  pass 25 fail 0  SURVIVED
+
+applied 35 / caught 32 / NOT APPLIED 0   (3 survived)

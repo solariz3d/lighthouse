@@ -1,0 +1,3 @@
+Write of a non-packet: 36 ms median, 38 max
+Bash git status: 36 ms median, 39 max
+Write of a packet: 39 ms median, 40 max

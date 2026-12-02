@@ -1,0 +1,384 @@
+TAP version 13
+# Subtest: a packet without a TIER line is refused, and the reason gives the line it needs
+not ok 1 - a packet without a TIER line is refused, and the reason gives the line it needs
+  ---
+  duration_ms: 1.3896
+  type: 'test'
+  location: 'C:\\consonance-scratch\\c-d688\\wt\\consonance\\hooks\\tier-gate.test.js:31:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'allow' !== 'deny'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'deny'
+  actual: 'allow'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\c-d688\wt\consonance\hooks\tier-gate.test.js:33:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.start (node:internal/test_runner/test:1015:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+# Subtest: a TIER line in the wrong form is refused, quoting the line
+not ok 2 - a TIER line in the wrong form is refused, quoting the line
+  ---
+  duration_ms: 0.1576
+  type: 'test'
+  location: 'C:\\consonance-scratch\\c-d688\\wt\\consonance\\hooks\\tier-gate.test.js:37:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'allow' !== 'deny'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'deny'
+  actual: 'allow'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\c-d688\wt\consonance\hooks\tier-gate.test.js:39:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+# Subtest: a TIER line far below the top does not count as near the top
+not ok 3 - a TIER line far below the top does not count as near the top
+  ---
+  duration_ms: 0.1133
+  type: 'test'
+  location: 'C:\\consonance-scratch\\c-d688\\wt\\consonance\\hooks\\tier-gate.test.js:43:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'allow' !== 'deny'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'deny'
+  actual: 'allow'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\c-d688\wt\consonance\hooks\tier-gate.test.js:46:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: a just-do-it packet with a check set is refused, with the line that tripped it
+not ok 4 - a just-do-it packet with a check set is refused, with the line that tripped it
+  ---
+  duration_ms: 0.0717
+  type: 'test'
+  location: 'C:\\consonance-scratch\\c-d688\\wt\\consonance\\hooks\\tier-gate.test.js:49:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'allow' !== 'deny'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'deny'
+  actual: 'allow'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\c-d688\wt\consonance\hooks\tier-gate.test.js:51:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: a just-do-it packet is refused for each heavy check: a picture round, mutants, a full suite, a wait on a review
+not ok 5 - a just-do-it packet is refused for each heavy check: a picture round, mutants, a full suite, a wait on a review
+  ---
+  duration_ms: 0.0954
+  type: 'test'
+  location: 'C:\\consonance-scratch\\c-d688\\wt\\consonance\\hooks\\tier-gate.test.js:55:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    - send the pictures to the librarian before him
+    
+    'allow' !== 'deny'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'deny'
+  actual: 'allow'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\c-d688\wt\consonance\hooks\tier-gate.test.js:63:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: a just-do-it packet that says it carries no check set, or quotes his words about suites, is allowed
+ok 6 - a just-do-it packet that says it carries no check set, or quotes his words about suites, is allowed
+  ---
+  duration_ms: 0.1151
+  type: 'test'
+  ...
+# Subtest: a prove-it packet with a harness, mutants and the full suite is allowed
+ok 7 - a prove-it packet with a harness, mutants and the full suite is allowed
+  ---
+  duration_ms: 0.057
+  type: 'test'
+  ...
+# Subtest: a check-it packet may name two touched test files, and is refused at three or with a harness
+not ok 8 - a check-it packet may name two touched test files, and is refused at three or with a harness
+  ---
+  duration_ms: 0.0902
+  type: 'test'
+  location: 'C:\\consonance-scratch\\c-d688\\wt\\consonance\\hooks\\tier-gate.test.js:78:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'allow' !== 'deny'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'deny'
+  actual: 'allow'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\c-d688\wt\consonance\hooks\tier-gate.test.js:83:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: a mistake not seen at once, or not cheap to undo, makes it prove it: a lower tier with a "no" is refused
+not ok 9 - a mistake not seen at once, or not cheap to undo, makes it prove it: a lower tier with a "no" is refused
+  ---
+  duration_ms: 0.093
+  type: 'test'
+  location: 'C:\\consonance-scratch\\c-d688\\wt\\consonance\\hooks\\tier-gate.test.js:90:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    TIER: just do it — seen at once: no; cheap to undo: yes
+    
+    'allow' !== 'deny'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'deny'
+  actual: 'allow'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\c-d688\wt\consonance\hooks\tier-gate.test.js:93:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: prove it by default is refused: seen at once and cheap to undo raises only after a miss, in an Amended section
+not ok 10 - prove it by default is refused: seen at once and cheap to undo raises only after a miss, in an Amended section
+  ---
+  duration_ms: 0.1236
+  type: 'test'
+  location: 'C:\\consonance-scratch\\c-d688\\wt\\consonance\\hooks\\tier-gate.test.js:98:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'allow' !== 'deny'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'deny'
+  actual: 'allow'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\c-d688\wt\consonance\hooks\tier-gate.test.js:100:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: an Amended section that says what went wrong may raise the tier, and its heavier checks are allowed
+ok 11 - an Amended section that says what went wrong may raise the tier, and its heavier checks are allowed
+  ---
+  duration_ms: 0.0761
+  type: 'test'
+  ...
+# Subtest: an Amended raise that does not say what went wrong is refused
+not ok 12 - an Amended raise that does not say what went wrong is refused
+  ---
+  duration_ms: 0.1113
+  type: 'test'
+  location: 'C:\\consonance-scratch\\c-d688\\wt\\consonance\\hooks\\tier-gate.test.js:111:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'allow' !== 'deny'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'deny'
+  actual: 'allow'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\c-d688\wt\consonance\hooks\tier-gate.test.js:114:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: an Amended cut-down to just do it is checked as just do it: a check set left in the body is refused
+not ok 13 - an Amended cut-down to just do it is checked as just do it: a check set left in the body is refused
+  ---
+  duration_ms: 0.1146
+  type: 'test'
+  location: 'C:\\consonance-scratch\\c-d688\\wt\\consonance\\hooks\\tier-gate.test.js:118:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'allow' !== 'deny'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'deny'
+  actual: 'allow'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\c-d688\wt\consonance\hooks\tier-gate.test.js:122:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: a packet dated before the gate is not held to it
+ok 14 - a packet dated before the gate is not held to it
+  ---
+  duration_ms: 0.0482
+  type: 'test'
+  ...
+# Subtest: the room's own D688 packet passes its gate
+ok 15 - the room's own D688 packet passes its gate
+  ---
+  duration_ms: 0.8664
+  type: 'test'
+  ...
+# Subtest: the hook denies a Write of a packet without TIER, and allows one with it
+not ok 16 - the hook denies a Write of a packet without TIER, and allows one with it
+  ---
+  duration_ms: 48.5456
+  type: 'test'
+  location: 'C:\\consonance-scratch\\c-d688\\wt\\consonance\\hooks\\tier-gate.test.js:148:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(denied(no))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\c-d688\wt\consonance\hooks\tier-gate.test.js:152:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: the hook leaves every other file alone
+ok 17 - the hook leaves every other file alone
+  ---
+  duration_ms: 77.9907
+  type: 'test'
+  ...
+# Subtest: the hook judges an Edit by the file it would leave: removing the TIER line is refused
+not ok 18 - the hook judges an Edit by the file it would leave: removing the TIER line is refused
+  ---
+  duration_ms: 38.015
+  type: 'test'
+  location: 'C:\\consonance-scratch\\c-d688\\wt\\consonance\\hooks\\tier-gate.test.js:165:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(denied(out))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\c-d688\wt\consonance\hooks\tier-gate.test.js:170:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: the hook fails open: an unreadable payload, an Edit of a missing file, an Edit whose old text is not there
+ok 19 - the hook fails open: an unreadable payload, an Edit of a missing file, an Edit whose old text is not there
+  ---
+  duration_ms: 155.886
+  type: 'test'
+  ...
+# Subtest: the hook denies a git commit that carries a packet without TIER, and allows other commits
+not ok 20 - the hook denies a git commit that carries a packet without TIER, and allows other commits
+  ---
+  duration_ms: 174.1831
+  type: 'test'
+  location: 'C:\\consonance-scratch\\c-d688\\wt\\consonance\\hooks\\tier-gate.test.js:184:1'
+  failureType: 'testCodeFailure'
+  error: 'named path'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\c-d688\wt\consonance\hooks\tier-gate.test.js:191:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 7
+# fail 13
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 555.5542

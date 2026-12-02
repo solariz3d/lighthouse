@@ -1,0 +1,98 @@
+# 1. Today's packets (dated 2026-12-02), as they stand at origin/main 991c9f61: what the gate says on their next write or commit
+packet_kids_channel_research_2026-12-02.md                 no TIER line
+packet_lighthouse_first_L277_2026-12-02.md                 no TIER line
+packet_room_tier_gate_2026-12-02.md                        allow
+packet_stream_overlay_track_from_map_png_2026-12-02.md     no TIER line
+packet_t180_ai_line_guard_L283_on_D_2026-12-02.md          not in the form
+packet_t180_apron_infographic_2026-12-02.md                no TIER line
+packet_t180_apron_low_side_L279_2026-12-02.md              no TIER line
+packet_t180_apron_test_install_L279_2026-12-02.md          no TIER line
+packet_t180_changelog_unquote_2026-12-02.md                no TIER line
+packet_t180_ci_red_L278_2026-12-02.md                      no TIER line
+packet_t180_install_0441_on_L_2026-12-02.md                no TIER line
+packet_t180_light_thumbnail_and_smooth_2026-12-02.md       no TIER line
+packet_t180_release_0442_on_L_2026-12-02.md                no TIER line
+packet_t180_release_0443_on_L_2026-12-02.md                no TIER line
+
+# 2. The newest 40 packets, their own TIER line removed and judged as if just do it, then as if check it (name, tier, what tripped; packet text not quoted)
+packet_t180_label_blur_C_2026-11-26.md                     just do it  allow
+packet_t180_label_blur_C_2026-11-26.md                     check it    allow
+packet_t180_landing_B_2026-11-26.md                        just do it  carries a full suite
+packet_t180_landing_B_2026-11-26.md                        check it    carries a full suite
+packet_t180_left_column_A_2026-11-26.md                    just do it  allow
+packet_t180_left_column_A_2026-11-26.md                    check it    allow
+packet_t180_light_thumbnail_and_smooth_2026-12-02.md       just do it  carries a picture round
+packet_t180_light_thumbnail_and_smooth_2026-12-02.md       check it    allow
+packet_t180_n4a_resume_on_L_2026-11-28.md                  just do it  carries mutants
+packet_t180_n4a_resume_on_L_2026-11-28.md                  check it    carries a harness
+packet_t180_night_on_D_2026-11-27.md                       just do it  carries mutants
+packet_t180_night_on_D_2026-11-27.md                       check it    carries mutants
+packet_t180_overlay_and_sculpt_carry_2026-11-27.md         just do it  carries mutants
+packet_t180_overlay_and_sculpt_carry_2026-11-27.md         check it    carries mutants
+packet_t180_pickup_on_D_2026-11-27.md                      just do it  allow
+packet_t180_pickup_on_D_2026-11-27.md                      check it    allow
+packet_t180_piece_ghost_A_2026-11-25.md                    just do it  allow
+packet_t180_piece_ghost_A_2026-11-25.md                    check it    allow
+packet_t180_refactor_plan_C_2026-11-26.md                  just do it  allow
+packet_t180_refactor_plan_C_2026-11-26.md                  check it    allow
+packet_t180_reference_overlay_B_2026-11-26.md              just do it  allow
+packet_t180_reference_overlay_B_2026-11-26.md              check it    allow
+packet_t180_release_0441_2026-12-01.md                     just do it  carries a full suite
+packet_t180_release_0441_2026-12-01.md                     check it    carries a full suite
+packet_t180_release_0442_on_L_2026-12-02.md                just do it  carries a full suite
+packet_t180_release_0442_on_L_2026-12-02.md                check it    carries a full suite
+packet_t180_release_0443_on_L_2026-12-02.md                just do it  carries a full suite
+packet_t180_release_0443_on_L_2026-12-02.md                check it    carries a full suite
+packet_t180_resume_on_L_2026-11-27.md                      just do it  carries mutants
+packet_t180_resume_on_L_2026-11-27.md                      check it    carries mutants
+packet_t180_row7_E_2026-11-26.md                           just do it  allow
+packet_t180_row7_E_2026-11-26.md                           check it    allow
+packet_t180_save_the_driven_s_A_2026-11-25.md              just do it  allow
+packet_t180_save_the_driven_s_A_2026-11-25.md              check it    carries a harness
+packet_t180_save_the_s_A_2026-11-25.md                     just do it  allow
+packet_t180_save_the_s_A_2026-11-25.md                     check it    allow
+packet_t180_sculpt_even_2026-11-27.md                      just do it  allow
+packet_t180_sculpt_even_2026-11-27.md                      check it    allow
+packet_t180_sculpt_even_banked_probe2_2026-11-27.md        just do it  allow
+packet_t180_sculpt_even_banked_probe2_2026-11-27.md        check it    allow
+packet_t180_sculpt_even_banked_probe3_2026-11-27.md        just do it  allow
+packet_t180_sculpt_even_banked_probe3_2026-11-27.md        check it    allow
+packet_t180_sculpt_even_build_2026-11-27.md                just do it  allow
+packet_t180_sculpt_even_build_2026-11-27.md                check it    carries a harness
+packet_t180_sculpt_even_build_on_D_2026-11-27.md           just do it  carries mutants
+packet_t180_sculpt_even_build_on_D_2026-11-27.md           check it    carries a harness
+packet_t180_shadow_tracks_BO_2026-11-26.md                 just do it  allow
+packet_t180_shadow_tracks_BO_2026-11-26.md                 check it    allow
+packet_t180_test_install_2_on_L_2026-11-27.md              just do it  carries a full suite
+packet_t180_test_install_2_on_L_2026-11-27.md              check it    carries a full suite
+packet_t180_test_install_on_L_2026-11-27.md                just do it  carries a full suite
+packet_t180_test_install_on_L_2026-11-27.md                check it    carries a full suite
+packet_t180_theme_colours_A_2026-11-26.md                  just do it  allow
+packet_t180_theme_colours_A_2026-11-26.md                  check it    allow
+packet_t180_themed_marks_A_2026-11-26.md                   just do it  allow
+packet_t180_themed_marks_A_2026-11-26.md                   check it    allow
+packet_t180_undo_ghost_A_2026-11-25.md                     just do it  allow
+packet_t180_undo_ghost_A_2026-11-25.md                     check it    allow
+packet_t180_unmakeable_shapes_2026-11-26.md                just do it  carries mutants
+packet_t180_unmakeable_shapes_2026-11-26.md                check it    carries mutants
+packet_t180_width_hold_path_2026-11-27.md                  just do it  carries mutants
+packet_t180_width_hold_path_2026-11-27.md                  check it    carries a harness
+packet_t180_width_hold_ripple_2026-11-27.md                just do it  carries mutants
+packet_t180_width_hold_ripple_2026-11-27.md                check it    carries a harness
+packet_third_run_reg_2026-09-08.md                         just do it  allow
+packet_third_run_reg_2026-09-08.md                         check it    allow
+packet_turbo_preset_A_2026-11-26.md                        just do it  allow
+packet_turbo_preset_A_2026-11-26.md                        check it    allow
+packet_two_doors_build_2026-09-02.md                       just do it  carries mutants
+packet_two_doors_build_2026-09-02.md                       check it    carries mutants
+packet_two_map_2026-09-08.md                               just do it  allow
+packet_two_map_2026-09-08.md                               check it    allow
+packet_vantage_two_regs_2026-09-08.md                      just do it  carries mutants
+packet_vantage_two_regs_2026-09-08.md                      check it    carries mutants
+packet_wake_C_E_2026-11-25.md                              just do it  carries mutants
+packet_wake_C_E_2026-11-25.md                              check it    carries a harness
+packet_watcher_liveness_2026-09-02.md                      just do it  allow
+packet_watcher_liveness_2026-09-02.md                      check it    allow
+packet_window_inert_2026-09-02.md                          just do it  allow
+packet_window_inert_2026-09-02.md                          check it    allow
+denials: 37 of 80

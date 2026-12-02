@@ -234,6 +234,11 @@ $files = @(
   # `gh release create` or a `git push` that updated main on t180, consonance or lighthouse SUCCEEDED; one chime per 2 minutes; "chime": false in ~/.consonance.json silences it. It prints
   # nothing, never blocks and fails silent. A NEW registration (the keeper asked for it). Install with -Only release-chime.js.
   @{ From = 'consonance\hooks\release-chime.js';           To = 'hooks\release-chime.js' }
+  # Added 2026-12-02 (D688; the keeper 10:37: "it isnt dont do tests, its not take up 2-4 hours doing one damn thing that could be done in 5 mins") with its
+  # registration below, same commit. TIER-GATE DENIES a lap packet (exo_memory/loop/packet_*.md, written, edited or committed) with no TIER line near the top,
+  # or with checks its tier does not allow (a just-do-it packet's check set, picture round, mutants, full suite or review wait; a check-it packet's harness or
+  # third test file). It fails open on any error. Install with -Only tier-gate.js.
+  @{ From = 'consonance\hooks\tier-gate.js';               To = 'hooks\tier-gate.js' }
 )
 
 # What this script REGISTERS. Only these are ever touched in settings.json; anything else found
@@ -368,6 +373,10 @@ $register = @(
   # RELEASE-CHIME (D281): after a Bash or PowerShell call. Reads the command and what came back, and exits at once unless a release or a push to main really shipped.
   @{ Event = 'PostToolUse';      Rel = 'hooks\release-chime.js';      Runner = 'node';
      Matcher = 'Bash|PowerShell' }
+  # TIER-GATE (D688): the file tools and the two shell tools, exact names. It exits at once unless the file is a lap packet, or the command is a git commit
+  # carrying one.
+  @{ Event = 'PreToolUse';       Rel = 'hooks\tier-gate.js';          Runner = 'node';
+     Matcher = 'Write|Edit|MultiEdit|Bash|PowerShell' }
   # The second reader's same-turn note (D631 (b)), on call_chair only: the one ring the narrowed reader reads (D631, amended). It waits, bounded at 25 s, for
   # the worker's row (7.1 s median, 10.3 s p90), so it carries its own Timeout; every entry without one is registered at 10 s as before.
   @{ Event = 'PostToolUse';      Rel = 'hooks\second-reader-note.js'; Runner = 'node';
