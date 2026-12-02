@@ -52,3 +52,16 @@ people will see how unprofessional we are".
 
 **Standing from tonight on:** a changelog line or release note never quotes him or paraphrases his words as his. It states
 the change.
+
+## Ruled 00:2x, after A's builder role (`handback/p-l274-changelog-plain-A_2026-12-02.md`, git-blob 0770816e; §3 to §5 read)
+
+- **A's class-B edits stand** (him named as a person: "the S he drew", "the user's … lap", "the author's judgment"). C can
+  still name one it would reverse.
+- **The near-the-line lines stay as A left them.** They are the changelog's own reasons, an unnamed suggestion, and an
+  audio model's words.
+- **The reader role goes to C now,** on builder `l274-changelog-plain` fd81ec2 against 98ff3b0, as this packet says.
+  - C also reads the three release notes on GitHub (v0.4.39 to v0.4.41) against A's new lines, and names the text each
+    should carry. The landing uses C's text.
+- **The 159 source files with his words in comments (A §5) are NOT this lap.** They are his Q4, "clean up the internal
+  notes in the code comments", answered "I think so" at 00:15. They get their own packet after L274 lands, with the
+  same reader rule.
