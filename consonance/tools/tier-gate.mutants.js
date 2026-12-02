@@ -14,7 +14,10 @@ const { spawnSync } = require('child_process');
 
 const HERE = __dirname, REPO = path.resolve(HERE, '..', '..');
 const SRC = 'tier-gate.js', SUITE = 'tier-gate.test.js';
-const COPY = [['consonance/hooks', [SRC, SUITE]], ['consonance/tools', ['scratch.js']], ['exo_memory/loop', ['packet_room_tier_gate_2026-12-02.md']]];
+const COPY = [['consonance/hooks', [SRC, SUITE]], ['consonance/tools', ['scratch.js', 'tier-time.js', 'tier-time.test.js']],
+  ['exo_memory/loop', ['packet_room_tier_gate_2026-12-02.md', 'packet_room_pinned_carry_2026-12-02.md']]];
+// Amended 11:4x: where each mutated file lives, and the suite that must go red for it (tier-time.js's falsifier has its own)
+const HOME = { 'tier-gate.js': ['consonance/hooks', SUITE], 'tier-time.js': ['consonance/tools', 'tier-time.test.js'] };
 
 const MUTANTS = [
   // ---- the top TIER line ----
@@ -38,9 +41,9 @@ const MUTANTS = [
   ['just do it: mutants are allowed', SRC, String.raw`  ['mutants', /\bmutants?\b|\bmutation\b/i],` + '\n' + String.raw`  ['a full suite', /\b(?:full|whole|entire)\s+(?:test\s+)?suite\b/i],` + '\n  [\'a wait', String.raw`  ['a full suite', /\b(?:full|whole|entire)\s+(?:test\s+)?suite\b/i],` + '\n  [\'a wait'],
   ['just do it: a full suite is allowed', SRC, String.raw`  ['a full suite', /\b(?:full|whole|entire)\s+(?:test\s+)?suite\b/i],` + '\n  [\'a wait', "  ['a wait"],
   ['just do it: a wait on a review is allowed', SRC, "  ['a wait on a review',", "  ['a wait on a review', /$^/], ['x',"],
-  ['a negated check counts', SRC, '        if (!NEGATION.test(line.slice(0, m.index)) && ', '        if ('],
+  ['a negated check counts', SRC, '        if (!NEGATION.test(line.slice(0, m.index)) && !NOT_THIS_LAP', '        if (!NOT_THIS_LAP'],   // re-anchored (Amended 11:4x): areasTouched has the same opening
   ['the landing\'s own suite counts as this lap\'s', SRC, ' && !NOT_THIS_LAP.test(line.slice(m.index + m[0].length))', ''],
-  ['quoted words count as steps', SRC, '    const line = unquoted(raw);', '    const line = raw;'],
+  ['quoted words count as steps', SRC, '    const line = unquoted(raw);\n    for (const [what, re] of patterns) {', '    const line = raw;\n    for (const [what, re] of patterns) {'],   // re-anchored (Amended 11:4x): areasTouched has the same line
   ['a struck step counts', SRC, '|“[^”]*”|~~.*?~~/g', '|“[^”]*”/g'],
   ['wrapped lines are read one by one', SRC, '  const body = logical(lines.filter(', '  const body = (lines.filter('],
   // ---- check it ----
@@ -61,6 +64,32 @@ const MUTANTS = [
   ['a packet named on the command line is not read', SRC, '    for (const p of named) out.push(', '    for (const p of []) out.push('],
   ['git -C is not followed', SRC, '    if (c) dir = path.resolve(', '    if (false) dir = path.resolve('],
   ['a named path unchanged from HEAD is read too', SRC, "      .filter((p) => gitOut(top, ['status', '--porcelain', '--', p]).trim() !== '');", ''],
+  // ---- Amended 11:4x: under-tiering ----
+  ['under-tiering is not checked', SRC, "  if (tierNow.tier !== 'prove it') {\n    const open = areasTouched(", "  if (false) {\n    const open = areasTouched("],
+  ['src/export/ in a path is not an area', SRC, "  ['src/export/', /\\bsrc[\\\\/]export[\\\\/]/i,", "  ['src/export/', /$^/,"],
+  ['a hook file is not an area', SRC, "/\\bconsonance[\\\\/]hooks[\\\\/][\\w.-]+\\.js\\b|", "/"],
+  ['a saved-track format phrase is not an area', SRC, "  ['a saved-track format', /\\bsaved?[- ]track (?:files?|formats?)\\b|", "  ['a saved-track format', /$^|"],
+  ['.env is not an area', SRC, "  ['credentials', /(?:^|[\\s(`'\"\\\\/])\\.env\\b|", "  ['credentials', /$^|"],
+  ['install in the subject is not an area', SRC, "/\\binstall(?:s|ed|ing|er)?\\b/i, /install/i],", "/$^/, /install/i],"],
+  ['the subject is not read', SRC, "    if (subject && inTitle && inTitle.test(subject)) {", "    if (false) {"],
+  ['a subject that only dates the work counts', SRC, ".replace(/\\b(?:after|before|since|until|from)\\s+(?:the\\s+|his\\s+|an?\\s+|its\\s+)?[\\w.-]+/gi, ' ');", ";"],
+  ['a path cited at a line counts as touched', SRC, " && !/:\\d/.test(tok) &&", " &&"],
+  ['a test file counts as touched', SRC, " && !/(?:\\.test|\\.spec|\\.mutants|_test)\\.[cm]?[jt]s$/i.test(tok)) { hit", ") { hit"],
+  ['a BASE line counts as touched', SRC, "      if (CITED.test(raw)) continue;\n", ""],
+  ['a negated area counts as touched', SRC, "        if (!NEGATION.test(line.slice(0, m.index)) && !/:\\d/", "        if (!/:\\d/"],
+  ['any override covers every area', SRC, ".filter((h) => !overrides.some((o) => AREAS.find((a) => a[0] === h.area)[3].test(o)));", ".filter((h) => !overrides.length);"],
+  ['an override with "no" for a reason counts', SRC, "        if (o && !NOT_A_REASON.test(o[2].trim()) && !NOT_A_REASON.test(o[3].trim())) overrides.push(o[1]);", "        if (o) overrides.push(o[1]);"],
+  // ---- Amended 11:4x: the review net ----
+  ['a release packet needs no review', SRC, "    if (!lines.some((l) => REVIEW_RE.test(unquoted(l)))) return refuse(", "    if (false) return refuse("],
+  ['a review need not say what it covered', SRC, "\\.md\\b.*?\\bsince\\s+(?:[0-9a-f]{7,40}\\b|\\d{4}-\\d{2}-\\d{2}\\b|v?\\d+\\.\\d+(?:\\.\\d+)?\\b)/i;", "\\.md\\b/i;"],
+  ['the release category does not make a release packet', SRC, " || releaseByTier) {", ") {"],
+  ['any title mentioning a release is a release packet', SRC, "const RELEASE_TITLE = /\\brelease\\s+v?\\d+\\.\\d+(?:\\.\\d+)?\\b/i;", "const RELEASE_TITLE = /\\brelease/i;"],
+  // ---- Amended 11:4x: tier-time.js, the registered falsifier ----
+  ['a fix sentence is not needed', 'tier-time.js', "        if (!FIX.test(s)) continue;\n", ""],
+  ['a lap that never landed counts as wrong', 'tier-time.js', "y && y.landedAt != null && y.landedAt < r.ts) wrong.add", "y) wrong.add"],
+  ['the line moves at 1 in 5 exactly', 'tier-time.js', "j.wrong / j.landed > WRONG_MAX;", "j.wrong / j.landed >= WRONG_MAX;"],
+  ['the line moves only past 1 in 2', 'tier-time.js', "const WRONG_MAX = 1 / 5;", "const WRONG_MAX = 1 / 2;"],
+  ['the tier is the first dispatch, not the one that landed', 'tier-time.js', "      if (cur.landedAt == null) cur.tier = dispatchTier(body, readPacket) || cur.tier;", "      if (cur.tier == null) cur.tier = dispatchTier(body, readPacket);"],
 ];
 
 function tree() {
@@ -68,9 +97,9 @@ function tree() {
   for (const [rel, files] of COPY) { fs.mkdirSync(path.join(dir, rel), { recursive: true }); for (const f of files) fs.copyFileSync(path.join(REPO, rel, f), path.join(dir, rel, f)); }
   return dir;
 }
-function run(dir) {
+function run(dir, suiteRel = path.join('consonance', 'hooks', SUITE)) {
   const env = { ...process.env }; for (const k of Object.keys(env)) if (/^CONSONANCE_/.test(k) && k !== 'CONSONANCE_HEAVY_RUN_TOKEN' && k !== 'CONSONANCE_OS_TMP') delete env[k];
-  const r = spawnSync(process.execPath, ['--test', '--test-concurrency=1', path.join(dir, 'consonance', 'hooks', SUITE)], { encoding: 'utf8', env, timeout: 180 * 1000, windowsHide: true });
+  const r = spawnSync(process.execPath, ['--test', '--test-concurrency=1', path.join(dir, suiteRel)], { encoding: 'utf8', env, timeout: 180 * 1000, windowsHide: true });
   const o = (r.stdout + r.stderr).replace(/\x1b\[[0-9;]*m/g, ''), n = (k) => Number((o.match(new RegExp(`^ℹ ${k} (\\d+)`, 'm')) || [])[1]);
   return { pass: n('pass'), fail: n('fail'), hung: r.status === null || !Number.isFinite(n('pass')) };
 }
@@ -78,10 +107,13 @@ function run(dir) {
 function main() {
   require('./heavy-run.js').hold({ cmd: 'tier-gate.mutants' });   // ONE HEAVY RUNNER PER TREE
   const onlyAt = process.argv.indexOf('--only'), only = onlyAt > 0 ? Number(process.argv[onlyAt + 1]) : null;
-  const read = (f) => fs.readFileSync(path.join(REPO, 'consonance', 'hooks', f), 'utf8').replace(/\r\n/g, '\n');
-  const control = (() => { const d = tree(); try { return run(d); } finally { fs.rmSync(d, { recursive: true, force: true }); } })();
-  console.log(`control (unmutated copy)                                        pass ${control.pass} fail ${control.fail}`);
-  if (!(control.fail === 0 && control.pass > 0)) { console.log('CONTROL NOT GREEN - no mutant result means anything'); process.exitCode = 1; return; }
+  const read = (f) => fs.readFileSync(path.join(REPO, HOME[f][0], f), 'utf8').replace(/\r\n/g, '\n');
+  // the control runs every suite a mutant is judged by (Amended 11:4x: tier-time.test.js too), each on an unmutated copy
+  for (const [dir, suite] of [...new Set(Object.values(HOME).map((h) => h.join('/')))].map((s) => s.split(/\/(?=[^/]+$)/))) {
+    const control = (() => { const d = tree(); try { return run(d, path.join(dir, suite)); } finally { fs.rmSync(d, { recursive: true, force: true }); } })();
+    console.log(`control (unmutated copy) ${suite.padEnd(39)} pass ${control.pass} fail ${control.fail}`);
+    if (!(control.fail === 0 && control.pass > 0)) { console.log('CONTROL NOT GREEN - no mutant result means anything'); process.exitCode = 1; return; }
+  }
   let applied = 0, caught = 0, notApplied = 0;
   MUTANTS.forEach(([name, file, anchor, repl], i) => {
     if (only != null && only !== i + 1) return;
@@ -90,8 +122,8 @@ function main() {
     applied++;
     const d = tree();
     try {
-      fs.writeFileSync(path.join(d, 'consonance', 'hooks', file), src.replace(anchor, () => repl));
-      const r = run(d), ok = r.fail > 0 || r.hung; if (ok) caught++;
+      fs.writeFileSync(path.join(d, HOME[file][0], file), src.replace(anchor, () => repl));
+      const r = run(d, path.join(HOME[file][0], HOME[file][1])), ok = r.fail > 0 || r.hung; if (ok) caught++;
       console.log(`${label} pass ${r.pass} fail ${r.fail}  ${ok ? (r.hung ? 'CAUGHT (the suite hung or crashed)' : 'CAUGHT') : 'SURVIVED'}`);
     } finally { fs.rmSync(d, { recursive: true, force: true }); }
   });

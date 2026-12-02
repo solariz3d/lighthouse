@@ -73,3 +73,52 @@ test('HH:MM is taken on the dispatch\'s local day, or the day before when it is 
   assert.strictEqual(T.localClockBefore(23, 50, Date.parse('2026-12-03T06:10:00Z'), OFF), Date.parse('2026-12-03T05:50:00Z'));
   assert.strictEqual(T.localClockBefore(23, 59, Date.parse('2026-12-03T06:10:00Z'), OFF) <= Date.parse('2026-12-03T06:10:00Z'), true);
 });
+
+// ── Amended 11:4x, item 3: the registered falsifier ──────────────────────────────────────────────────────────────
+
+test('a landed lap named by a later fix lap came back wrong, counted per tier; more than 1 in 5 just-do-it laps wrong moves the line', () => {
+  const rows = [
+    chair('10:00:00', 'chair injected (chair: m) -> a1 [delivered]: D700: the dot, just do it.'),
+    chair('10:05:00', 'call_librarian A -> LIB [Received]: "D700 live"'),
+    chair('10:10:00', 'chair injected (chair: m) -> b2 [delivered]: D701: the corner, just do it.'),
+    chair('10:15:00', 'call_librarian B -> LIB [Received]: "D701 live"'),
+    chair('10:20:00', 'chair injected (chair: m) -> c3 [delivered]: D702: the gate.\nTIER: prove it (a gate) — seen at once: no; cheap to undo: yes'),
+    chair('10:40:00', 'call_librarian C -> LIB [Received]: "D702 landed"'),
+    chair('11:00:00', 'chair injected (chair: m) -> a1 [delivered]: D703: fix D700\'s dot, it froze on his stream. Do it after D701 and D702. just do it.'),
+  ];
+  const c = T.wrongCounts(rows, {});
+  assert.deepStrictEqual([c['just do it'].landed, c['just do it'].wrong], [2, 1]);
+  assert.deepStrictEqual(c['just do it'].wrongLaps, ['D700']);
+  assert.deepStrictEqual([c['prove it'].landed, c['prove it'].wrong], [1, 0], 'D702 is named, but not in a sentence that fixes it');
+  const v = T.verdict(c);
+  assert.strictEqual(v.move, true);
+  assert.match(v.text, /1 of 2/);
+  // exactly 1 in 5 is not more than 1 in 5
+  const five = [];
+  for (let i = 0; i < 5; i++) {
+    five.push(chair(`12:0${i}:00`, `chair injected (chair: m) -> a1 [delivered]: D71${i}: thing ${i}, just do it.`));
+    five.push(chair(`12:0${i}:30`, `call_librarian A -> LIB [Received]: "D71${i} live"`));
+  }
+  five.push(chair('13:00:00', 'chair injected (chair: m) -> a1 [delivered]: D720: fix D713, it came back wrong.'));
+  const v5 = T.verdict(T.wrongCounts(five, {}));
+  assert.strictEqual(v5.move, false);
+  assert.match(v5.text, /1 of 5/);
+});
+
+test('came back wrong means after landing: a lap reopened to fix itself counts, a fix before the lap landed does not, and a lap counts at the tier it landed at', () => {
+  const rows = [
+    chair('10:00:00', 'chair injected (chair: m) -> a1 [delivered]: D730: the corner, just do it.'),
+    chair('10:05:00', 'call_librarian A -> LIB [Received]: "D730 live"'),
+    chair('10:30:00', 'chair injected (chair: m) -> a1 [delivered]: D730 same lap: fix the corner, it drew a pixel off.'),
+    chair('11:00:00', 'chair injected (chair: m) -> b2 [delivered]: D731: the colour, just do it.'),
+    chair('11:02:00', 'chair injected (chair: m) -> c3 [delivered]: D732: fix D731\'s colour name before it lands.'),
+    chair('11:05:00', 'call_librarian B -> LIB [Received]: "D731 live"'),
+    chair('12:00:00', 'chair injected (chair: m) -> d4 [delivered]: D733: the export, prove it.'),
+    chair('12:01:00', 'chair injected (chair: m) -> d4 [delivered]: D733 same lap, cut down: just do it.'),
+    chair('12:05:00', 'call_librarian D -> LIB [Received]: "D733 live"'),
+  ];
+  const c = T.wrongCounts(rows, {});
+  assert.deepStrictEqual(c['just do it'].laps.sort(), ['D730', 'D731', 'D733'], 'D733 landed as just do it, its last dispatch before the ring');
+  assert.deepStrictEqual(c['just do it'].wrongLaps, ['D730'], 'D730 reopened to fix itself after landing; D731 was fixed before it landed');
+  assert.strictEqual(c['prove it'].landed, 0);
+});

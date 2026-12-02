@@ -167,6 +167,10 @@ the answer to a specific failure, and the comment above the function usually nam
 - `consonance/hooks/tier-gate.js` and `tier-gate.test.js` (D688, C): a `PreToolUse` hook on Write, Edit, MultiEdit and the two shell tools that DENIES a
   lap packet (`exo_memory/loop/packet_*.md`, dated 2026-12-02 or later by its name) when it has no `TIER: just do it | check it | prove it — seen at once:
   yes/no; cheap to undo: yes/no` line in its first 15 lines, or carries checks its tier does not allow (`decide`, the pure rule; the deny names the line
-  that tripped it). An "Amended" section may raise the tier after a miss. It fails open on any error and writes `<data>/tier-gate.jsonl`. Its mutants
-  are `consonance/tools/tier-gate.mutants.js`; registration is `dev/shell/install.ps1` (`-Only tier-gate.js`). `consonance/tools/tier-time.js` (and
-  its test) reads the board and prints, per just-do-it lap, the minutes from his words to the hand-back ring that says the thing is in front of him.
+  that tripped it). An "Amended" section may raise the tier after a miss. Since Amended 11:4x (D688 reopened) it also refuses UNDER-tiering: a just-do-it
+  or check-it packet whose paths or subject touch a prove-it area (`AREAS`, `areasTouched`; overridden only by an Amended `TOUCHES:` line saying why
+  it is seen at once and cheap to undo), and a release packet with no `REVIEW:` line naming its review of the diffs since the last one. It fails open
+  on any error and writes `<data>/tier-gate.jsonl`. Its mutants are `consonance/tools/tier-gate.mutants.js` (both suites); registration is
+  `dev/shell/install.ps1` (`-Only tier-gate.js`). `consonance/tools/tier-time.js` (and its test) reads the board and prints, per just-do-it lap, the
+  minutes from his words to the hand-back ring that says the thing is in front of him, and the registered falsifier: per tier, the landed laps a later
+  fix came back to (`wrongCounts`, `verdict`; more than 1 in 5 just-do-it laps moves the line, over 30 days by default).

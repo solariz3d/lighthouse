@@ -131,7 +131,9 @@ test('prove it by default is refused: seen at once and cheap to undo raises only
 
 test('prove it with "yes; yes" is allowed when it names its prove-it category, and refused when the name is not one (ruled 11:0x)', () => {
   for (const cat of ['install', 'a gate', 'push, release', 'stored data']) {
-    const d = G.decide(packet(`TIER: prove it (${cat}) — seen at once: yes; cheap to undo: yes`, '- the mutation harness'), { name: NAME });
+    // Amended 11:4x: naming the release category makes it a release packet, which names its review (the review net), so that case carries one
+    const review = /release/.test(cat) ? '\nREVIEW: exo_memory/handback/p-review-B_2026-12-02.md — the just-do-it and check-it diffs since 0.4.43' : '';
+    const d = G.decide(packet(`TIER: prove it (${cat}) — seen at once: yes; cheap to undo: yes`, '- the mutation harness' + review), { name: NAME });
     assert.strictEqual(d.decision, 'allow', cat);
     assert.strictEqual(d.tier, 'prove it', cat);
   }
@@ -183,6 +185,79 @@ test('a packet dated before the gate is not held to it', () => {
 
 test('the room\'s own D688 packet passes its gate', () => {
   const p = path.join(__dirname, '..', '..', 'exo_memory', 'loop', 'packet_room_tier_gate_2026-12-02.md');
+  assert.strictEqual(G.decide(fs.readFileSync(p, 'utf8'), { name: path.basename(p) }).decision, 'allow');
+});
+
+// ── Amended 11:4x: under-tiering, the override, the review net ────────────────────────────────────────────────────
+
+test('under-tiering is refused: a just-do-it or check-it packet whose named files or subject touch a prove-it area, with the area named', () => {
+  const exp = G.decide(packet(JUST, '- change src/export/trackfiles.js so the outline is drawn'), { name: NAME });
+  assert.strictEqual(exp.decision, 'deny');
+  assert.match(exp.reason, /src\/export\//);
+  const hook = G.decide(packet(CHECK, '- edit consonance/hooks/tier-gate.js and run tier-gate.test.js'), { name: NAME });
+  assert.strictEqual(hook.decision, 'deny');
+  assert.match(hook.reason, /a hook or gate/);
+  const subj = G.decide(`# Packet: install the overlay on his machine (D, 2026-12-02)\n\n${JUST}\n\n- copy it over\n`, { name: NAME });
+  assert.strictEqual(subj.decision, 'deny');
+  assert.match(subj.reason, /install/);
+  for (const [area, line] of [['src/core/', '- touch src/core/doc.js'], ['a saved-track format', '- add a field to the saved track format'],
+    ['a hook or gate', '- edit consonance/hooks/sessionstart-pinned.js so it reads one more line'],
+    ['credentials', '- read the key from .env']]) {
+    const d = G.decide(packet(JUST, line), { name: NAME });
+    assert.strictEqual(d.decision, 'deny', area);
+    assert.ok(d.reason.includes(area), `${area} named in: ${d.reason.split('\n')[0]}`);
+  }
+});
+
+test('a prove-it area only cited, or named as not touched, is not under-tiering: a path:line citation, a BASE line, a "do not touch"', () => {
+  for (const body of ['- CM reads the sizes the app writes (src/export/trackfiles.js:179-194)', 'BASE: C:/t180 2406936 (src/export/layouts.js:76-77)',
+    'SOURCES: src/core/doc.js and consonance/hooks/sessionstart-pinned.js (read this turn)',
+    '- do not touch src/core/ or consonance/hooks/', '- the overlay only; "push it to install" were his words']) {
+    assert.strictEqual(G.decide(packet(CHECK, body), { name: NAME }).decision, 'allow', body);
+  }
+  assert.strictEqual(G.decide(packet(PROVE, '- change src/export/trackfiles.js'), { name: NAME }).decision, 'allow', 'prove it may touch anything');
+});
+
+test('this is wrong, found by calibration: a title that only dates the work by an install, and a saved track used as an input, are not under-tiering', () => {
+  // packet_t180_theme_colours_A_2026-11-26.md: "Packet L244 (pane A; on L): per-theme handle colours, after the install"
+  const title = `# Packet L244 (pane A; on L): per-theme handle colours, after the install\n\n${JUST}\n\n- the handles take the theme's colour\n`;
+  assert.strictEqual(G.decide(title, { name: NAME }).decision, 'allow');
+  // packet_t180_undo_ghost_A / pickup_on_D: a saved track named as the input, or its format's version said, is not a change to the format
+  for (const body of ['- open his `%APPDATA%\\com.t180\\tracks\\s.t180b.core` and take two pictures', '- a track saved on L is `t180b.core/7`; open it and look']) {
+    assert.strictEqual(G.decide(packet(JUST, body), { name: NAME }).decision, 'allow', body);
+  }
+  assert.strictEqual(G.decide(`# Packet: install the overlay (D)\n\n${JUST}\n`, { name: NAME }).decision, 'deny', 'an install that is the subject is still refused');
+});
+
+test('the Amended override allows under-tiering only for the area it names, and only with both reasons', () => {
+  const touch = '- change src/export/trackfiles.js so the outline is drawn';
+  const ok = `${packet(JUST, touch)}\n## Amended 12:0x\nTOUCHES: src/export/ — seen at once: the outline shows in CM on the next open; cheap to undo: one file, reverted with git\n`;
+  assert.strictEqual(G.decide(ok, { name: NAME }).decision, 'allow');
+  const other = `${packet(JUST, touch)}\n## Amended 12:0x\nTOUCHES: install — seen at once: yes it is; cheap to undo: one file\n`;
+  const d = G.decide(other, { name: NAME });
+  assert.strictEqual(d.decision, 'deny', 'an override for another area does not cover src/export/');
+  assert.match(d.reason, /TOUCHES: src\/export\//, 'the refusal gives the override line to write');
+  const bare = `${packet(JUST, touch)}\n## Amended 12:0x\nTOUCHES: src/export/ — seen at once: no; cheap to undo: yes\n`;
+  assert.strictEqual(G.decide(bare, { name: NAME }).decision, 'deny', 'a "no" is not a reason it is visible');
+  const top = `${packet(JUST, touch)}\nTOUCHES: src/export/ — seen at once: the outline shows in CM; cheap to undo: one file\n`;
+  assert.strictEqual(G.decide(top, { name: NAME }).decision, 'deny', 'outside an Amended section it is no override');
+});
+
+test('a release packet without its review of the just-do-it and check-it diffs is refused; naming it is allowed (COMMITTEE.md:103)', () => {
+  const rel = (extra = '') => `# Packet: release 0.4.44 (L, 2026-12-02)\n\n${tier('prove it (release)', 'yes', 'yes')}\n\n- build, sign, publish\n${extra}`;
+  const d = G.decide(rel(), { name: NAME });
+  assert.strictEqual(d.decision, 'deny');
+  assert.match(d.reason, /REVIEW:/);
+  assert.strictEqual(G.decide(rel('REVIEW: exo_memory/handback/p-review-B_2026-12-02.md — the just-do-it and check-it diffs since 0.4.43\n'), { name: NAME }).decision, 'allow');
+  assert.strictEqual(G.decide(rel('REVIEW: exo_memory/handback/p-review-B_2026-12-02.md\n'), { name: NAME }).decision, 'deny', 'a review with no "since" does not say what it covered');
+  const byCat = `# Packet: ship it\n\n${tier('prove it (push, release)', 'yes', 'yes')}\n`;
+  assert.strictEqual(G.decide(byCat, { name: NAME }).decision, 'deny', 'a TIER line naming the release category makes it a release packet');
+  const notRel = `# Packet: why CI is red on every release\n\n${tier('prove it', 'no', 'yes')}\n`;
+  assert.strictEqual(G.decide(notRel, { name: NAME }).decision, 'allow', 'a title that only mentions releases is not a release');
+});
+
+test('the room\'s D689 packet passes its gate', () => {
+  const p = path.join(__dirname, '..', '..', 'exo_memory', 'loop', 'packet_room_pinned_carry_2026-12-02.md');
   assert.strictEqual(G.decide(fs.readFileSync(p, 'utf8'), { name: path.basename(p) }).decision, 'allow');
 });
 

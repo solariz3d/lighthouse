@@ -19,6 +19,12 @@
 // - just do it carries no heavy check: a check set, a picture round to the librarian, mutants or a mutation harness, a full suite, a step that waits
 //   on a review. check it may name one or two test files and no harness. prove it carries anything. A heavy check that is negated on its line
 //   ("no check set") or sits inside quotation marks (his words) does not count.
+// - UNDER-TIERING (Amended 11:4x; his 11:40, "we cant let it erode our build quality over time"): just do it or check it is refused when it touches
+//   a prove-it area (AREAS: src/export/, src/core/, a saved-track format, install, push, release, credentials, a hook or gate), by a path in the
+//   body or the area's word in the title's subject. A path cited at a line, on a BASE:/SOURCES:/Evidence: line, negated, quoted, or a test file's
+//   is read or run, not touched. The one override is a `TOUCHES: <area> — seen at once: …; cheap to undo: …` line in an Amended section.
+// - THE REVIEW NET: a release packet (a "release 0.4.43" title, or a prove-it category naming release) carries a `REVIEW: <a .md> — … since <sha,
+//   date or version>` line, its review of the just-do-it and check-it diffs since the last review (COMMITTEE.md:103).
 //
 // DENY, NOT ASK: bypass-permissions mode overrides "ask" (dispatch-gate.js, KNOWN LIMIT), and the deny carries the reason and the line.
 // FAILS OPEN, as dispatch-gate does: an unreadable payload, a file it cannot read, an Edit it cannot apply, a git error, a throw: allow. The gate
@@ -62,6 +68,32 @@ const HARNESS = [
   ['mutants', /\bmutants?\b|\bmutation\b/i],
   ['a full suite', /\b(?:full|whole|entire)\s+(?:test\s+)?suite\b/i],
 ];
+// Amended 11:4x (his 11:40, "we cant let it erode our build quality over time"): UNDER-tiering is refused too. A just-do-it or check-it packet whose
+// named files or subject touch a prove-it area is refused with the area named. [area, in the body (paths and the few phrases specific enough to
+// name a file), in the subject (the title line), what an Amended TOUCHES line must say to name it]. The body is read for paths only, never for the
+// bare words: nearly every packet says "push" or "install" about its landing, and that is not what the lap touches. A path cited at a line
+// (src/export/layouts.js:76) is read, not touched, and so is a BASE:/SOURCES: line.
+const AREAS = [
+  ['src/export/', /\bsrc[\\/]export[\\/]/i, /\bexport(?:s|ed|ing|er)?\b/i, /export/i],
+  ['src/core/', /\bsrc[\\/]core[\\/]/i, null, /\bcore\b/i],
+  // the phrases only: a saved track's file name or its format's version string (t180b.core/7) names an input, not a change to the format,
+  // which lives in src/core/ (calibration, packet_t180_undo_ghost_A and pickup_on_D)
+  ['a saved-track format', /\bsaved?[- ]track (?:files?|formats?)\b|\btrack[- ]file formats?\b|\bsave (?:file )?formats?\b/i, /\bsaved?[- ]track (?:files?|formats?)\b|\bsave (?:file )?formats?\b|\bfile formats?\b/i, /saved?[- ]track|format/i],
+  ['install', /\binstall\.ps1\b|\binstall-[\w-]+\.(?:js|ps1)\b|\binstaller\b/i, /\binstall(?:s|ed|ing|er)?\b/i, /install/i],
+  ['push', /\bpush-gate\.js\b|\blanding-train\.js\b/i, /\bpush(?:es|ed|ing)?\b/i, /push/i],
+  ['release', /\brelease[\w-]*\.(?:js|cjs|ps1|ya?ml)\b/i, /\breleas(?:e|es|ed|ing)\b/i, /releas/i],
+  ['credentials', /(?:^|[\s(`'"\\/])\.env\b|\bcredentials?\.json\b|\.pem\b|\bid_rsa\b/i, /\bcredentials?\b|\bsecrets?\b|\bpasswords?\b|\bapi[- ]keys?\b/i, /credential/i],
+  ['a hook or gate', /\bconsonance[\\/]hooks[\\/][\w.-]+\.js\b|\bdev[\\/]shell[\\/]hooks[\\/]|\b[\w-]+-gate\.js\b/i, /\bhooks?\b|\bgates?\b/i, /hook|gate/i],
+];
+// The only override: a line in an Amended section saying why the touched part is visible and cheap to undo.
+const TOUCHES_FORM = 'TOUCHES: <area> — seen at once: <why it is visible>; cheap to undo: <why it is cheap to undo>';
+const TOUCHES_RE = /^\s*(?:[-*>]\s*)?(?:\*\*)?TOUCHES(?:\*\*)?\s*:\s*(.+?)\s*[—–-]+\s*seen at once:\s*(.+?)\s*;\s*cheap to undo:\s*(.+?)\s*$/i;
+const NOT_A_REASON = /^(?:no\b|yes\.?$|n\/a\b|-+$)/i;
+const CITED = /^BASE:|^SOURCES:|^\s*-?\s*Evidence:/i;
+// The review net (COMMITTEE.md:103): a release packet names its review of every just-do-it and check-it diff since the last one.
+const RELEASE_TITLE = /\brelease\s+v?\d+\.\d+(?:\.\d+)?\b/i;
+const REVIEW_FORM = 'REVIEW: <the review, a .md path> — the just-do-it and check-it diffs since <sha, date or version>';
+const REVIEW_RE = /^\s*(?:[-*>]\s*)?(?:\*\*)?REVIEW(?:\*\*)?\s*:.*?[\w./\\-]+\.md\b.*?\bsince\s+(?:[0-9a-f]{7,40}\b|\d{4}-\d{2}-\d{2}\b|v?\d+\.\d+(?:\.\d+)?\b)/i;
 const TEST_FILE = /[\w./\\-]*\b[\w-]+(?:\.test|\.spec|_test|_mutation)\.(?:js|cjs|mjs|ts|rs|py)\b/gi;
 const NEGATION = /\b(?:no|not|without|never|nor|skip|skips|skipped|drop|dropped|cut|instead of)\b[^.;:]*$/i;
 // after the match, in the same clause: the landing's or a release's own run (the landing pane runs the suite, not the lap; COMMITTEE.md), or a
@@ -106,6 +138,33 @@ function firstHit(lines, patterns) {
   return null;
 }
 
+/** The prove-it areas a packet touches: [{ area, line }], each area once. title: the subject line or null; body: its logical lines (no TIER or
+ * TOUCHES lines). A body match counts unless it is negated earlier on its line, sits in quotes or a strike, is a path cited at a line, or is on
+ * a BASE:/SOURCES:/Evidence: line. */
+function areasTouched(title, body) {
+  const out = [];
+  for (const [area, inBody, inTitle] of AREAS) {
+    // a subject word that only dates the work ("after the install", packet_t180_theme_colours_A) is not the subject
+    const subject = title && unquoted(title).replace(/\b(?:after|before|since|until|from)\s+(?:the\s+|his\s+|an?\s+|its\s+)?[\w.-]+/gi, ' ');
+    if (subject && inTitle && inTitle.test(subject)) { out.push({ area, line: title.trim() }); continue; }
+    let hit = null;
+    for (const raw of body) {
+      if (CITED.test(raw)) continue;
+      const line = unquoted(raw);
+      const g = new RegExp(inBody.source, inBody.flags.includes('g') ? inBody.flags : inBody.flags + 'g');
+      for (let m; (m = g.exec(line));) {
+        const tok = /^[^\s`'"()\],;]*/.exec(line.slice(m.index))[0];
+        // a test file's path is run, not touched (a check-it lap runs a hook's own tests)
+        if (!NEGATION.test(line.slice(0, m.index)) && !/:\d/.test(tok) && !/(?:\.test|\.spec|\.mutants|_test)\.[cm]?[jt]s$/i.test(tok)) { hit = raw.trim(); break; }
+        if (m[0].length === 0) g.lastIndex++;
+      }
+      if (hit) break;
+    }
+    if (hit) out.push({ area, line: hit });
+  }
+  return out;
+}
+
 /** The date in a packet's file name (YYYY-MM-DD), or null. */
 const dateOf = (name) => { const m = /(\d{4}-\d{2}-\d{2})/.exec(String(name || '')); return m ? m[1] : null; };
 
@@ -130,14 +189,19 @@ function decide(text, { name } = {}) {
   if (!anyNo(t0) && t0.tier === 'prove it' && t0.category != null && !namesCategory(t0.category)) return refuse(`It says prove it (${t0.category}), and "${t0.category}" is not a prove-it category. With "seen at once: yes; cheap to undo: yes", prove it stands only by its category, one of: ${CATEGORIES.slice(0, -1).join(', ')}, a gate (~/.claude/CLAUDE.md, the tiers):\n  ${t0.line}`);
   if (!anyNo(t0) && t0.tier === 'prove it' && !namesCategory(t0.category)) return refuse(`It says prove it, yet a mistake would be seen at once and is cheap to undo:\n  ${t0.line}\nEscalate on failure, never by default: start at just do it or check it, and raise it in a section headed "Amended" that says what went wrong. Prove it by category (export, geometry, stored data, install, push, release, credentials, concurrency, a gate) names it: TIER: prove it (install) — seen at once: yes; cheap to undo: yes`);
 
-  // Amended sections: the last TIER line in them is the tier now
+  // Amended sections: the last TIER line in them is the tier now; a TOUCHES line in them is the under-tiering override
   let tierNow = t0, amendedAt = lines.findIndex((l) => AMENDED.test(l));
+  const overrides = [];
   if (amendedAt >= 0) {
     for (let i = amendedAt; i < lines.length; i++) {
       if (!AMENDED.test(lines[i])) continue;
       let end = lines.findIndex((l, j) => j > i && HEADING.test(l) && !/^\s*#{4,6}\s/.test(l));
       if (end < 0) end = lines.length;
       const sec = lines.slice(i + 1, end);
+      for (const l of sec) {
+        const o = TOUCHES_RE.exec(unquoted(l));
+        if (o && !NOT_A_REASON.test(o[2].trim()) && !NOT_A_REASON.test(o[3].trim())) overrides.push(o[1]);
+      }
       const tl = sec.find((l) => TIER_START.test(l));
       if (!tl) continue;
       const t = parseTier(tl);
@@ -149,7 +213,24 @@ function decide(text, { name } = {}) {
     }
   }
 
-  const body = logical(lines.filter((l) => !TIER_START.test(l)));
+  const body = logical(lines.filter((l) => !TIER_START.test(l) && !/^\s*(?:[-*>]\s*)?(?:\*\*)?TOUCHES(?:\*\*)?\s*:/i.test(l)));
+  const titleLine = lines.slice(0, TOP_LINES).find((l) => /^\s*#\s/.test(l)) || null;
+
+  // Amended 11:4x: under-tiering. A prove-it area touched by a lower tier is refused unless an Amended TOUCHES line names it with both reasons.
+  if (tierNow.tier !== 'prove it') {
+    const open = areasTouched(titleLine, body).filter((h) => !overrides.some((o) => AREAS.find((a) => a[0] === h.area)[3].test(o)));
+    if (open.length) {
+      const named = open.map((h) => h.area).join(', ');
+      return refuse(`It is ${tierNow.tier}, and it touches a prove-it area: ${named}.\n${open.map((h) => `  ${h.area}: ${h.line}`).join('\n')}\nRaise it to prove it (${open[0].area.replace(/^a /, '')}), or, if the touched part is genuinely visible and cheap to undo, say why in a section headed "Amended":\n  ${TOUCHES_FORM.replace('<area>', open[0].area)}`);
+    }
+  }
+
+  // Amended 11:4x: the review net. A release packet names its review of the just-do-it and check-it diffs since the last review.
+  const releaseByTier = [t0, tierNow].some((t) => t.category && t.category.split(/\s*(?:,|\band\b|\+|\/)\s*/).some((c) => isCategory(c) && /releas/i.test(c)));
+  if ((titleLine && RELEASE_TITLE.test(unquoted(titleLine))) || releaseByTier) {
+    if (!lines.some((l) => REVIEW_RE.test(unquoted(l)))) return refuse(`It is a release packet and names no review of the just-do-it and check-it diffs since the last review (COMMITTEE.md:103). Add:\n  ${REVIEW_FORM}\nThe release still runs the full suite once.`);
+  }
+
   if (tierNow.tier === 'just do it') {
     const hit = firstHit(body, HEAVY);
     if (hit) return refuse(`It is just do it, and carries ${hit.what}:\n  ${hit.line}\nA just-do-it lap is made, looked at and handed back; heavier checks come after a miss, in an Amended section that raises the tier. A step kept as a trace can be struck through (~~…~~).`);

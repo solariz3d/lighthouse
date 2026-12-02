@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// tier-time.js - node consonance/tools/tier-time.js [--since <ISO>] [--board <path>] [--json]     (D688, item 4; reads only)
+// tier-time.js - node consonance/tools/tier-time.js [--since <ISO>] [--wrong-since <ISO>] [--board <path>] [--json]     (D688, item 4, and Amended 11:4x item 3; reads only)
 //
 // For each just-do-it lap, the time from his words to the thing in front of him. The keeper, 2026-12-02 10:37: "its not take up 2-4 hours doing one
 // damn thing that could be done in 5 mins". This is the number that says whether the tier gate (consonance/hooks/tier-gate.js) moved it.
@@ -76,6 +76,72 @@ function laps(rows, { since = 0, offMin = -new Date().getTimezoneOffset(), readP
   return out;
 }
 
+// ── Amended 11:4x, item 3: the registered falsifier (packet_room_tier_gate_2026-12-02.md) ─────────────────────────────────────────────────
+// Erosion shows as a number: per tier, how many landed laps came back wrong. A lap LANDED when a hand-back ring names it after a dispatch of it;
+// its tier is the one its last dispatch before that ring states (a TIER line in the dispatch, else its packet's top TIER line, else the words
+// "just do it", "check it", "prove it", in that order). It CAME BACK WRONG when a dispatch after it landed has a sentence with "fix" in it that
+// names it: a fix lap naming an earlier one, or the lap reopened to fix itself. More than 1 in 5 just-do-it laps wrong over the window (a month by default) means the line between the tiers is in the wrong
+// place: it moves, and he is told with the count.
+const WRONG_MAX = 1 / 5;
+const LAP_ALL = /\b([DL]\d{2,4}[a-z]?)\b/g;
+const FIX = /\bfix(?:es|ed|ing)?\b/i;
+
+/** The tier a dispatch's text states, or null. */
+function dispatchTier(body, readPacket) {
+  const { parseTier } = require('../hooks/tier-gate.js');
+  for (const l of String(body).split(/\r?\n/)) { const t = parseTier(l); if (t) return t.tier; }
+  for (const m of String(body).matchAll(PACKET)) { const t = readPacket(m[1]); const pt = t && packetTier(t); if (pt) return pt; }
+  for (const w of ['just do it', 'check it', 'prove it']) if (new RegExp(`\\b${w}\\b`, 'i').test(body)) return w;
+  return null;
+}
+
+/** Per tier: { landed, wrong, laps, wrongLaps } over the rows at or after `since`. rows as laps(); readPacket(name) -> text or null. */
+function wrongCounts(rows, { since = 0, readPacket = () => null } = {}) {
+  const lapsSeen = new Map();   // lap -> { tier, landedAt }
+  const out = {};
+  for (const t of ['just do it', 'check it', 'prove it', 'unknown']) out[t] = { landed: 0, wrong: 0, laps: [], wrongLaps: [] };
+  const wrong = new Set();
+  for (const r of rows) {
+    if (!r || r.pane !== 'chair' || typeof r.ts !== 'number' || r.ts < since) continue;
+    const text = String(r.text || '');
+    const d = DISPATCH.exec(text);
+    if (d) {
+      const body = d[2], lap = (LAP.exec(body) || [])[1];
+      if (!lap) continue;
+      // a fix sentence names the earlier, landed laps that came back wrong
+      for (const s of body.split(/(?<=[.;!?])\s+|\r?\n/)) {
+        if (!FIX.test(s)) continue;
+        // its own id counts too: a landed lap reopened to fix itself ("D730 same lap: fix …") came back wrong; a fix before landing does not count
+        for (const m of s.matchAll(LAP_ALL)) { const y = lapsSeen.get(m[1]); if (y && y.landedAt != null && y.landedAt < r.ts) wrong.add(m[1]); }
+      }
+      const cur = lapsSeen.get(lap) || { tier: null, landedAt: null };
+      if (cur.landedAt == null) cur.tier = dispatchTier(body, readPacket) || cur.tier;   // the last dispatch before it landed
+      lapsSeen.set(lap, cur);
+      continue;
+    }
+    const g = RING.exec(text);
+    if (g) for (const [lap, v] of lapsSeen) if (v.landedAt == null && new RegExp(`\\b${lap}\\b`).test(g[2])) v.landedAt = r.ts;
+  }
+  for (const [lap, v] of lapsSeen) {
+    if (v.landedAt == null) continue;
+    const c = out[v.tier || 'unknown'];
+    c.landed++; c.laps.push(lap);
+    if (wrong.has(lap)) { c.wrong++; c.wrongLaps.push(lap); }
+  }
+  return out;
+}
+
+/** The falsifier's reading: { move, text }. move is true when more than 1 in 5 landed just-do-it laps came back wrong. */
+function verdict(counts) {
+  const j = counts['just do it'];
+  const per = ['just do it', 'check it', 'prove it', 'unknown'].map((t) => `${t} ${counts[t].wrong} of ${counts[t].landed}${counts[t].wrongLaps.length ? ` (${counts[t].wrongLaps.join(', ')})` : ''}`).join(' · ');
+  const move = j.landed > 0 && j.wrong / j.landed > WRONG_MAX;
+  const head = move
+    ? `MOVE THE LINE: ${j.wrong} of ${j.landed} just-do-it laps came back wrong, more than 1 in 5. Tell him, with this count.`
+    : `the line holds: ${j.wrong} of ${j.landed} just-do-it laps came back wrong (moves at more than 1 in 5).`;
+  return { move, text: `${head}\ncame back wrong after landing, per tier: ${per}` };
+}
+
 function table(list, offMin) {
   if (!list.length) return 'no just-do-it laps in this window';
   const lines = ['lap    seat      day         his words           dispatched  in front of him (ring)  minutes'];
@@ -109,10 +175,16 @@ function main(argv) {
   rows.sort((a, b) => (a.ts || 0) - (b.ts || 0));
   const readPacket = (name) => { try { return fs.readFileSync(path.join(repo, 'exo_memory', 'loop', path.basename(name)), 'utf8'); } catch (_) { return null; } };
   const list = laps(rows, { since, offMin, readPacket });
-  if (argv.includes('--json')) console.log(JSON.stringify(list, null, 2));
-  else console.log(`board ${board}, ${rows.length} rows, since ${new Date(since).toISOString()}\n` + table(list, offMin));
+  // the falsifier's window: --wrong-since, else the 30 days before now
+  const wrongSince = arg('--wrong-since') ? Date.parse(arg('--wrong-since')) : now - 30 * 86400000;
+  if (!Number.isFinite(wrongSince)) throw new Error(`tier-time: --wrong-since ${arg('--wrong-since')} is not a date`);
+  const counts = wrongCounts(rows, { since: wrongSince, readPacket });
+  const v = verdict(counts);
+  if (argv.includes('--json')) console.log(JSON.stringify({ laps: list, wrong: { since: new Date(wrongSince).toISOString(), counts, move: v.move } }, null, 2));
+  else console.log(`board ${board}, ${rows.length} rows, since ${new Date(since).toISOString()}\n` + table(list, offMin)
+    + `\n\ncame back wrong, since ${new Date(wrongSince).toISOString()}:\n${v.text}`);
 }
 
 if (require.main === module) { try { main(process.argv.slice(2)); } catch (e) { console.error(String(e && e.message || e)); process.exit(1); } }
 
-module.exports = { laps, packetTier, localClockBefore, table };
+module.exports = { laps, packetTier, localClockBefore, table, wrongCounts, verdict, dispatchTier, WRONG_MAX };
