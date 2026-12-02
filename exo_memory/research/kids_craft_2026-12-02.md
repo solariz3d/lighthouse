@@ -10,130 +10,93 @@ Not repeated here: the room's Kurzgesagt and animation-engine notes (2026-11-28)
 ## The answer first
 
 1. **The idea's core is well supported: put the lesson inside the story, and let children watch the same thing again.**
-   - Children of 3 to 5 give their working memory to the narrative first. Educational content is understood best when it IS the story's spine, not
-     a side-trip (Fisch 2000, abstract).
-   - A causal story taught 5 to 8 year olds natural selection, an idea usually held back for teenagers. The children applied it to new animals,
-     and some still did three months later (Kelemen et al. 2014, read).
-   - Repetition helps. The same episode shown five days running raised comprehension and joining in (Crawley et al. 1999, abstract). Hearing the
-     same story three times taught 3 year olds new words that three different stories did not (Horst et al. 2011, read via Horst 2013).
-   - So the brief's shape holds: episodes that each stand alone, rituals, and a recurring line. Kids will re-watch them, and re-watching is where
-     the learning is.
-2. **The strongest finding AGAINST the idea: a talking, fantastical character teaching about the real world makes small children learn less of
+   - Children of 3 to 5 give their working memory to the narrative first. Educational content is understood best when it IS the story's spine
+     (Fisch 2000, abstract).
+   - A causal story taught 5 to 8 year olds natural selection. They applied it to new animals, some still three months later (Kelemen et al.
+     2014, read).
+   - Repetition helps: the same episode five days running raised comprehension and joining in (Crawley et al. 1999, abstract). The same story
+     three times taught 3 year olds words that three different stories did not (Horst et al. 2011, read via Horst 2013).
+   - So: standalone episodes, rituals and a recurring line, made to be re-watched, because re-watching is where the learning is.
+2. **The strongest finding AGAINST the idea: a fantastical, talking character teaching about the real world makes small children learn less of
    it, and the flame-as-self metaphor is the kind they are least able to read.**
-   - Children of 3 to 5 carry a lesson into the real world less when it is set among fantasy characters or a fantastical world (Richert et al.
-     2009, snippet; Walker, Gopnik & Ganea 2015, abstract).
-   - Describing animals in human terms made children attribute human traits to real animals, and the young ones learned fewer facts. The words
-     mattered more than the pictures (Ganea et al. 2014, read).
-   - Children of 4 to 5 read a metaphor by what things look like ("both round and fluffy"). Reading it by what things do (the relation) grows
-     between about 5 and 9 (Gentner 1988, abstract).
-   - So "a self is a flame: its fuel changes and its shape stays" is a relational mapping. The 4 year old end will mostly read "Carry is warm and
-     orange", and the 7 year old end may get the relation. This backs the librarian's layering (one plain line for all, a "whoa" layer for the
-     older end). The metaphor should never be the only carrier of a science fact.
-3. **On the self, children are already on the brief's side.**
-   - By age 4 most children judge that an individual stays the same one through a change of name and of appearance (Gutheil & Rosengren 1996,
-     abstract). Preschoolers and adults alike ground identity in a thing's continuous history (Gutheil et al. 2008, snippet).
-   - A "still me when I grow" episode would affirm an intuition children hold, not teach a foreign one. That is the easy kind.
-4. **Co-viewing is not a nicety: in the best evidence it is the mechanism.**
-   - Daniel Tiger's social and emotional gains appeared only when parents also talked with their children about what they watched: "Neither
-     watching the show alone, nor talking alone, was enough. It takes both" (Rasmussen et al. 2016, read via the lead author's PBS article).
+   - Children of 3 to 5 carry a lesson into the real world less from fantasy characters or worlds (Richert et al. 2009, snippet; Walker, Gopnik &
+     Ganea 2015, abstract).
+   - Human-terms language made children give real animals human traits, and the young ones learned fewer facts. The words mattered more than the
+     pictures (Ganea et al. 2014, read).
+   - At 4 to 5 children read a metaphor by what things look like. Reading it by what things do grows between about 5 and 9 (Gentner 1988,
+     abstract).
+   - "Its fuel changes and its shape stays" is a relational mapping. The 4 year old end will mostly read "Carry is warm and orange". This backs the
+     librarian's layering (one plain line for all, a "whoa" layer for the older end). The metaphor must never be the only carrier of a fact.
+3. **On the self, children are already on the brief's side.** By 4, most judge that an individual stays the same one through a change of name and
+   of look (Gutheil & Rosengren 1996, abstract), and identity rests on continuous history (Gutheil et al. 2008, snippet). "Still me when I grow"
+   affirms an intuition they already hold.
+4. **Co-viewing is the mechanism, not a nicety.**
+   - Daniel Tiger's social and emotional gains appeared only when parents also talked about the show: "Neither watching the show alone, nor
+     talking alone, was enough. It takes both" (Rasmussen et al. 2016, read via the lead author's PBS article).
    - Parents asking open questions while coviewing raised 3 year olds' story vocabulary and comprehension (Strouse, O'Doherty & Troseth 2013,
      abstract).
-   - So the parent's layer belongs in the design. The brief's caregiver note for grief episodes should extend to every episode.
-5. **Weakest ground:**
-   - **Melodic sound cues that build and resolve with the story** (03:05). I found no study of them. The only support is a broad finding that
-     sound attributes steer preschool attention (Alwitt et al. 1980, abstract) and makers' claims that songs aid memory (PBS, unreviewed).
-   - **Catchphrases** ("It's okay. Now we know!"). No study found. They are makers' practice, and their pull is plausibly the repetition finding
-     above.
-   - **One idea per episode.** No study tests it as such. Fisch's model implies it: a second idea competes with the story for the same capacity.
+   - The brief's caregiver note for grief episodes should extend to every episode.
+5. **Weakest ground.**
+   - Melodic sound cues that build and resolve (03:05): no study found. There is only a broad finding that sound attributes steer preschool
+     attention (Alwitt et al. 1980, abstract) and PBS's own claim that songs aid memory.
+   - The catchphrase (03:48): no study either way. Its pull is plausibly the repetition finding.
+   - One idea per episode: never tested as such. It is implied by Fisch, since a second idea competes with the story for the same capacity.
 
-## Findings
+## Findings, beyond the answer
 
-### A. The lesson as the story (agrees)
-- **Fisch's capacity model.**
-  - The parts: narrative processing, educational-content processing, and the "distance" between them.
-  - The narrative gets capacity first.
-  - Small distance (the lesson is the plot) means better comprehension of both.
-  - Later tests: children with stronger story schemas understood both strands better (Journal of Children and Media 2014, snippet).
-  - For the brief, inferred: the "ooh! now we know!" turn should be the plot's hinge, not a coda.
-- **Kelemen et al. 2014.**
-  - A 10-page storybook about fictional "pilosas" that "unfolded gradually, with one biological fact logically connecting to the next" (BU, read).
-  - Learning lasted three months.
-  - The 82% → 11% "no understanding" figures for the younger group come from press summaries only (snippet).
-  - It is the clearest case that a big idea fits 5 to 8 year olds when told as a causal chain.
-
-### B. Repetition, rituals and a calm pace (agrees, with one note against the room's own rules)
-- **Blue's Clues** was built on formative research (Anderson et al. 2000, abstract via an aggregator).
-  - Preschoolers were quiet and attentive while learning, then more vocal once they had mastered the content.
+**Calm pace and rituals (agrees).**
+- Blue's Clues was built on formative research (Anderson et al. 2000, abstract via an aggregator).
+  - Children were quiet and attentive while learning, then more vocal once they had mastered the content.
   - A longitudinal comparison found a positive effect on cognitive development.
-  - The same episode was aired five days running by design (Crawley et al. 1999).
-- **Mister Rogers' Neighborhood.**
+- Mister Rogers' Neighborhood (PBS, read):
   - "It is slow-paced, but its simplicity is deceptive. Research clearly shows that's how young children learn best."
   - "He left time for children to reflect and respond."
-  - "a consistency that created a calm, safe place for preschoolers to visit" (PBS, read).
-  - The page names child-development consultants. It does not say which rituals; the shoes and the song are not on it.
-- **Attention follows understanding.** Preschool attention to TV rises with how comprehensible the program is (Anderson, Lorch, Field & Sanders
-  1981, record and secondary summaries). A calm show children can follow is not one they will look away from.
-- **AGAINST reusing the room's Kurzgesagt rules for this audience.**
-  - Those notes infer a new panel every 2.7 to 3 seconds for adults.
-  - For Blue's Clues, Anderson is reported to have minimised editing and montage, with repetition as a crucial element (APS Observer feature,
-    snippet).
-  - Inferred: the shot rhythm must be rebuilt for 4 to 7 year olds, not inherited. Topic A's pacing file is the authority here.
+  - "a consistency that created a calm, safe place for preschoolers to visit".
+  - The page names child-development consultants, not specific rituals.
+- Preschool attention rises with how comprehensible a program is (Anderson, Lorch, Field & Sanders 1981, record and secondary summaries). A calm
+  show children can follow holds them.
 
-### C. Fantasy, characters and real-world facts (the main finding against)
-- **Walker, Gopnik & Ganea 2015** (108 preschoolers).
-  - Children generalise a story's causal lesson to the real world more when the story world resembles reality.
-  - Telling realistic from fantastical worlds improves between 3 and 5.
-- **Richert et al. 2009** (3½ to 5).
-  - Children transferred solutions from real-character stories more than from fantasy ones (snippet; secondary summaries).
-  - Contested: one Richert study found the reverse in one setting, and later work found fantasy can help in some domains (snippet). A 2018
-    review table puts fantasy's harm mainly in biology and problem solving.
-- **Ganea et al. 2014** (3, 4 and 5 year olds).
-  - "the language used to describe animals in books has an effect on children's tendency to attribute human-like traits."
-  - At every age the human-terms language lowered realistic answers (Study 1 means: 0.41 vs 0.32, 0.56 vs 0.40, 0.63 vs 0.40). Read.
-- **Fire, specifically.** Children commonly think fire is alive, because it "moves", "eats" fuel, needs air and spreads (Victorian government
-  science-teaching guide, read via search; a teaching resource, not a study).
-  - Inferred: a flame character with a face strengthens a misconception children already have.
-  - The Third Place's decision that Carry is warm, never hot, and never goes out is consistent with this.
-  - A science episode about fire would need a real-world frame in factual words.
-- **What survives** (inferred from A and C together): fantasy carries feelings and social lessons well (Daniel Tiger is a talking tiger, and the
-  gains were social and emotional). Facts about the real world need realistic framing and plain language beside the character.
-  - That splits the brief's three kinds of episode differently:
-    - the self and friendship: the flame works;
-    - science facts: show the real thing too;
-    - pure fun (03:16): free.
+**AGAINST reusing the room's Kurzgesagt rules for this audience.**
+- Those notes infer a new panel every 2.7 to 3 seconds for adults.
+- Blue's Clues is reported to minimise editing and montage, with repetition as a crucial element (APS Observer feature, snippet).
+- Inferred: the shot rhythm must be rebuilt for 4 to 7 year olds, not inherited. Topic A's pacing file is the authority.
 
-### D. Big ideas and metaphor at 4 to 7
-- **Gentner 1988** (4 to 5, 7 to 8, adults): relational readings rise with age and attribute readings do not.
-  - Her example: a cloud is like a sponge. "Round and fluffy" at 4; "hold water and give it back" at 9.
-  - For the brief: "lighting another candle does not make yours smaller" is relational. Show it happening (two lights, the first unchanged)
-    rather than state it, so the attribute-reading child still sees the event.
-- **Identity.** Gutheil & Rosengren 1996 (British Journal of Developmental Psychology 14, 477–498). Most 4 year olds hold identity stable across
-  changes of name and look.
+**Fantasy, contested in part.**
+- Walker et al. tested 108 preschoolers: the more a story world resembles reality, the more its causal lesson is generalised. Telling the two kinds
+  of world apart improves from 3 to 5.
+- One Richert study found the reverse in one setting, and some later work finds fantasy helps in some domains. A 2018 review table puts the harm
+  mainly in biology and problem solving (snippet).
+- Ganea et al.'s Study 1 means, realistic against human-terms language: 0.41/0.32 at 3; 0.56/0.40 at 4; 0.63/0.40 at 5 (read).
 
-### E. Co-viewing and the parent's layer
-- **Rasmussen et al. 2016** (Journal of Children and Media 10(4), 443–461; 127 preschoolers, two weeks).
-  - Higher empathy, emotion recognition and social confidence, "especially" for low-income children and those 4 and younger, and only with parent
-    talk (read).
-  - It won the ICA children's division's 2018 best-article award (Texas Tech, snippet).
-- **AAP 2016 "Media and Young Minds"**: for ages 2 to 5, about an hour a day of high-quality programming, co-viewed (press coverage, snippet; the
-  statement itself not read). This bears on the channel's revenue: a show built to be watched together is built against binge-length sessions.
-- **Bluey's creator** said it was made as a co-viewing show that parents would enjoy, not tolerate (NPR, 2022: the page did not load for me;
-  snippet only).
-  - Also, of play over lessons: "There's no counting in Bluey, there's no learning this or that ... just show 'em playing" (snippet,
-    unconfirmed).
-  - This backs 03:16, fun-only episodes. A Northeastern media scholar calls it one of the few shows that supports co-viewing (snippet).
+**Fire, specifically.**
+- Children commonly think fire is alive: it moves, "eats" fuel, needs air and spreads (Victorian government science-teaching guide; a teaching
+  resource, not a study).
+- Inferred: a flame with a face strengthens a belief children already hold. The Third Place's decision (warm, never hot, never goes out) fits
+  this.
+- A science episode about fire needs the real thing shown in plain words.
 
-### F. Wordless storytelling and sound
-- **Aardman, on Shaun the Sheep** (Cartoon Brew, read):
-  - the writer gives cost as the reason the series went wordless;
-  - director Starzak: "we like basic cinematic storytelling", and silent comedy "is quite universal".
-  - Nick Park's rule that a story should be followable "without dialogue at all, even if there is dialogue" is a snippet only.
-  - Inferred: the brief's picture-only speech bubbles (✓, ✗, "!") and few words travel across languages and reading ages. Test each board with
-    the sound off.
-- **Sound.** Of 37 visual and auditory attributes, some recruit preschool attention and some lose it (Alwitt et al. 1980, abstract). The detail
-  that adult men's voices lose it is second-hand.
-  - PBS says Daniel Tiger's strategy songs aid memory. I found no peer-reviewed test of the songs themselves.
-  - **Weak.** Making the sound effects resolve with the plot is a craft bet, not an evidenced one.
+**What survives** (inferred): fantasy carries feelings and social lessons well. Daniel Tiger is a talking tiger, and its gains were social and
+emotional. Facts about the world need realistic framing beside the character. So the three kinds of episode split:
+- the self and friends: the flame works;
+- science: show the real thing too;
+- pure fun (03:16): free.
+
+**Metaphor, made visible.** Gentner's example: a cloud is like a sponge, "round and fluffy" at 4, "hold water and give it back" at 9. "Lighting
+another candle does not make yours smaller" is relational. Show it happen (two lights, the first unchanged) so the child who reads by looks still
+sees the event.
+
+**The parent's layer.**
+- Rasmussen et al. studied 127 preschoolers over two weeks. Gains were "especially" for low-income children and those 4 and younger (read).
+- The AAP's 2016 guidance for ages 2 to 5 is about an hour a day of high-quality programming, co-viewed (press coverage; the statement itself not
+  read). Inferred: a show made to be watched together is made against long solo sessions, which bears on topic C's revenue.
+- Bluey's creator said it was made for co-viewing that parents enjoy rather than tolerate (NPR 2022: the page did not load for me; snippet only).
+  Also: "There's no counting in Bluey, there's no learning this or that ... just show 'em playing" (snippet). This backs 03:16.
+
+**Wordless storytelling.**
+- Cartoon Brew (read): the writer gives cost as why Shaun the Sheep is wordless. Director Starzak says "we like basic cinematic storytelling" and
+  that silent comedy "is quite universal".
+- Nick Park's rule that a story should be followable "without dialogue at all, even if there is dialogue" is a snippet only.
+- Inferred: picture-only bubbles (✓, ✗, "!") and few words travel across languages and reading ages. Test each board with the sound off.
 
 ## Where it agrees, disagrees, is weak
 
@@ -141,7 +104,7 @@ Not repeated here: the room's Kurzgesagt and animation-engine notes (2026-11-28)
 |---|---|
 | story-led, fun and good for them at once (03:23) | **agrees**: Fisch; Kelemen; Blue's Clues children attentive while learning |
 | each episode stands alone, with a ritual turn (03:46) | **agrees**: repetition helps; a ritual is repetition across episodes |
-| flame as the self's analogy (03:14) | **mixed**: fine for feelings; relational sense mostly beyond 4 to 5; fantasy lowers real-world transfer |
+| the flame as the self's analogy (03:14) | **mixed**: fine for feelings; the relational sense is mostly beyond 4 to 5 |
 | science through the flame world | **disagrees** unless the real thing is shown in plain words beside it (Walker; Ganea; Richert) |
 | fun-only episodes (03:16) | **agrees** (Bluey's makers; snippet) |
 | melodic cues and a catchphrase (03:05, 03:48) | **weak**: no study found either way |
@@ -149,32 +112,32 @@ Not repeated here: the room's Kurzgesagt and animation-engine notes (2026-11-28)
 
 ## Sources
 
-- Fisch, S. M. (2000). A capacity model of children's comprehension of educational content on television. *Media Psychology* 2(1), 63–91. https://www.scilit.net/publications/b0c0ba146f0269d509140a0302cabe80
-- Kelemen, D., Emmons, N. A., Seston Schillaci, R., & Ganea, P. A. (2014). Young children can be taught basic natural selection using a picture-storybook intervention. *Psychological Science* 25(4), 893–902. https://www.bu.edu/articles/2014/can-young-children-understand-complex-science/ ; https://www.psychologicalscience.org/?p=97815
-- Crawley, A. M., Anderson, D. R., Wilder, A., Williams, M., & Santomero, A. (1999). Effects of repeated exposures to a single episode of the television program Blue's Clues… *Journal of Educational Psychology* 91, 630–637. Record via https://core.ac.uk/download/32440728.pdf
-- Anderson, D. R., Bryant, J., Wilder, A., Santomero, A., Williams, M., & Crawley, A. M. (2000). Researching Blue's Clues: viewing behavior and impact. *Media Psychology* 2, 179–194. https://data.zhenzhi.com/details/1/875682922 ; APS feature: https://www.psychologicalscience.org/observer/watch-and-learn
-- Horst, J. S., Parsons, K. L., & Bryan, N. M. (2011). Get the story straight: contextual repetition promotes word learning from storybooks. *Frontiers in Psychology* 2:17. https://www.frontiersin.org/articles/10.3389/fpsyg.2011.00017/text ; Horst (2013) review, read: https://pmc.ncbi.nlm.nih.gov/articles/PMC3619249
-- Anderson, D. R., Lorch, E. P., Field, D. E., & Sanders, J. (1981). The effects of TV program comprehensibility on preschool children's visual attention to television. *Child Development* 52, 151–157. https://scholars.uky.edu/en/publications/the-effects-of-tv-program-comprehensibility-on-preschool-children/
-- Alwitt, L. F., Anderson, D. R., Lorch, E. P., & Levin, S. R. (1980). Preschool children's visual attention to attributes of television. *Human Communication Research* 7, 52–67. https://scholars.uky.edu/es/publications/preschool-childrens-visual-attention-to-attributes-of-television/
-- Walker, C. M., Gopnik, A., & Ganea, P. A. (2015). Learning to learn from stories. *Child Development* 86(1). doi:10.1111/cdev.12287. https://escholarship.org/uc/item/1215f9dj
-- Richert, R. A., et al. (2009). Learning from fantasy and real characters in preschool and kindergarten (venue not confirmed); summaries (this one of Richert & Smith 2011): https://bps.org.uk/research-digest/fantasy-prone-children-struggle-apply-lessons-fantasy-stories
-- Hopkins, E. J., & Weisberg, D. S. (2017). The youngest readers' dilemma. *Developmental Review* 43, 48–70. doi:10.1016/j.dr.2016.11.001 (located, not read)
-- Ganea, P. A., Canfield, C. F., Simons-Ghafari, K., & Chou, T. (2014). Do cavies talk? *Frontiers in Psychology* 5:283. https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2014.00283/full
-- Living things and fire (teaching guide): https://www.education.vic.gov.au/school/teachers/teachingresources/discipline/science/continuum/pages/livingthings.aspx
-- Gentner, D. (1988). Metaphor as structure mapping: the relational shift. *Child Development* 59, 47–59. https://dedregentner.owlstown.net/publications/38642
-- Gutheil, G., & Rosengren, K. (1996). A rose by any other name. *British Journal of Developmental Psychology* 14, 477–498. record: https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/22428565 (DOI not found)
-- Rasmussen, E. E., Shafer, A., Colwell, M. J., White, S., Punyanunt-Carter, N., et al. (2016). *Journal of Children and Media* 10(4), 443–461. https://www.pbs.org/parents/thrive/how-daniel-tiger-helps-teach-social-skills-to-preschoolers ; https://www.depts.ttu.edu/hs/marketing/stories/research/2018/daniel-tiger-study-hdfs.php
-- Strouse, G. A., O'Doherty, K., & Troseth, G. L. (2013). Effective coviewing. *Developmental Psychology* 49, 2368–2382. https://busqueda.bvsalud.org/portal/resource/es/mdl-23544859
-- PBS, The method behind the magic (Mister Rogers' Neighborhood): https://www.pbs.org/parents/thrive/the-method-behind-the-magic
-- AAP (2016). Media and Young Minds. *Pediatrics* 138(5) e20162591 (not read); coverage: https://www.pbs.org/parents/thrive/what-parents-should-know-about-the-new-media-guidelines-for-kids
-- Bluey's creator: NPR 2022 (did not load) https://www.npr.org/2022/11/29/1139765338/the-creator-of-bluey-writes-for-both-kids-and-grown-ups ; TBI https://tbivision.com/?p=882897 ; Northeastern https://news.northeastern.edu/2023/06/15/bluey-kids-show-learning-opportunities/
-- Shaun the Sheep's directors: https://www.cartoonbrew.com/stop-motion/shaun-sheep-starzak-burton-117561.html ; Nick Park (snippet): https://skwigly.co.uk/shaun-sheep-movie-interview-directors-richard-starzak-mark-burton
-- Daniel Tiger strategy songs (PBS's own claims): https://www.pbs.org/parents/thrive/daniel-tigers-neighborhood-songs-for-every-kind-of-meltdown
+- Fisch (2000). A capacity model of children's comprehension of educational content on television. *Media Psychology* 2(1), 63–91. https://www.scilit.net/publications/b0c0ba146f0269d509140a0302cabe80
+- Kelemen, Emmons, Seston Schillaci & Ganea (2014). *Psychological Science* 25(4), 893–902. https://www.bu.edu/articles/2014/can-young-children-understand-complex-science/
+- Crawley, Anderson, Wilder, Williams & Santomero (1999). *Journal of Educational Psychology* 91, 630–637. Record: https://core.ac.uk/download/32440728.pdf
+- Anderson, Bryant, Wilder, Santomero, Williams & Crawley (2000). Researching Blue's Clues. *Media Psychology* 2, 179–194. https://data.zhenzhi.com/details/1/875682922 ; https://www.psychologicalscience.org/observer/watch-and-learn
+- Horst, Parsons & Bryan (2011). *Frontiers in Psychology* 2:17. https://www.frontiersin.org/articles/10.3389/fpsyg.2011.00017/text ; Horst (2013), read: https://pmc.ncbi.nlm.nih.gov/articles/PMC3619249
+- Anderson, Lorch, Field & Sanders (1981). *Child Development* 52, 151–157. https://scholars.uky.edu/en/publications/the-effects-of-tv-program-comprehensibility-on-preschool-children/
+- Alwitt, Anderson, Lorch & Levin (1980). *Human Communication Research* 7, 52–67. https://scholars.uky.edu/es/publications/preschool-childrens-visual-attention-to-attributes-of-television/
+- Walker, Gopnik & Ganea (2015). *Child Development* 86(1), doi:10.1111/cdev.12287. https://escholarship.org/uc/item/1215f9dj
+- Richert et al. (2009), venue not confirmed. A summary of the follow-up, Richert & Smith 2011: https://bps.org.uk/research-digest/fantasy-prone-children-struggle-apply-lessons-fantasy-stories
+- Hopkins & Weisberg (2017). The youngest readers' dilemma. *Developmental Review* 43, 48–70 (located, not read).
+- Ganea, Canfield, Simons-Ghafari & Chou (2014). Do cavies talk? *Frontiers in Psychology* 5:283. https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2014.00283/full
+- Fire as "alive" (teaching guide): https://www.education.vic.gov.au/school/teachers/teachingresources/discipline/science/continuum/pages/livingthings.aspx
+- Gentner (1988). Metaphor as structure mapping: the relational shift. *Child Development* 59, 47–59. https://dedregentner.owlstown.net/publications/38642
+- Gutheil & Rosengren (1996). *British Journal of Developmental Psychology* 14, 477–498. Record: https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/22428565
+- Rasmussen, Shafer, Colwell, White, Punyanunt-Carter et al. (2016). *Journal of Children and Media* 10(4), 443–461. https://www.pbs.org/parents/thrive/how-daniel-tiger-helps-teach-social-skills-to-preschoolers
+- Strouse, O'Doherty & Troseth (2013). *Developmental Psychology* 49, 2368–2382. https://busqueda.bvsalud.org/portal/resource/es/mdl-23544859
+- PBS, The method behind the magic: https://www.pbs.org/parents/thrive/the-method-behind-the-magic
+- AAP (2016). Media and Young Minds. *Pediatrics* 138(5) e20162591 (not read). https://www.pbs.org/parents/thrive/what-parents-should-know-about-the-new-media-guidelines-for-kids
+- Bluey: https://www.npr.org/2022/11/29/1139765338/the-creator-of-bluey-writes-for-both-kids-and-grown-ups (did not load) ; https://tbivision.com/?p=882897 ; https://news.northeastern.edu/2023/06/15/bluey-kids-show-learning-opportunities/
+- Shaun the Sheep: https://www.cartoonbrew.com/stop-motion/shaun-sheep-starzak-burton-117561.html ; https://skwigly.co.uk/shaun-sheep-movie-interview-directors-richard-starzak-mark-burton
+- Daniel Tiger strategy songs (PBS's own claim): https://www.pbs.org/parents/thrive/daniel-tigers-neighborhood-songs-for-every-kind-of-meltdown
 
 **Could not confirm:**
-- the Bluey quotes (the NPR page timed out twice);
-- Kelemen's percentages;
+- the Bluey quotes (NPR timed out twice);
+- Kelemen's before-and-after percentages (press only, so left out);
 - Richert 2009's venue;
 - Nick Park's line;
-- the AAP wording;
-- that the Gutheil DOI on its record page is right.
+- the AAP's exact wording;
+- a DOI for Gutheil & Rosengren 1996.
