@@ -129,3 +129,17 @@ Ring the librarian at each stop and at the end. Nothing is pushed to builder `ma
   - B sees the cap's message on a 30° bank;
   - B checks his tracks with no slope set are byte-equal;
   - pictures.
+
+## Ruled 01:2x, after O's Q4 build (`handback/p-l275-q4-comments-O_2026-12-02.md`, git-blob d0ba515d; §1, §2, §5 read)
+
+- **B reads Q4 NOW** (B is idle; A's Q1 is still on its cap). B reads Q1 when A rings again. Q4's read is as the packet
+  says: sample 30 files, plus every file Q1 or Q3 touched, plus the greps, plus re-running O's strip proof on its own
+  choice of files.
+- **Q4b, new, to O now:** his QUOTED words outside comments, from O §5.
+  - The 12 lines in 8 files that name him and open a quote (test names and strings; `incode_quotes_after.txt`), and the
+    matching lines in `app/README.md`. Reword them plainly: the name says what the test checks, never his words.
+  - **Proof:** each renamed test still runs and passes, with the same count of tests per file before and after. A grep
+    shows no runner, `--test-name-pattern` or script names a changed title. O states the method.
+  - Same branch line: on top of 8db0817, so it rebases with Q4. B's read includes it.
+- **NOT in 0.4.42:** the other ~965 in-code lines in O §5 (lap ids, the identifiers `his`/`hisPiece`, "the user" in
+  names). They have no quote of him. Held as a later sweep with its own proof, in the brief.
