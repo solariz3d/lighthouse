@@ -218,3 +218,63 @@ sized, not started.
 The packet's plan default ("the overlay (O) and the builder thumbnail (Part 2) take the drawing, unless the output says
 otherwise") therefore holds **for racing-line tracks and for the builder**. For the overlay's stroke tracks it waits on
 that multi-line layout, which is a routing call for the chair.
+
+## 10. Amended 16:22Z: the 10:06 amendment, master then scaled (chair 16:07Z, delivered 16:19Z)
+
+His words, 10:06: *"but see, we should base the original stream overlay on the enlarged image, then make it smaller from
+there to fit into the stream size overlay"*.
+
+**Verdict: master-then-scale gives the cleanest widget of the three ways tried, and it is the way to build it.**
+
+The check pictures are in `exo_memory/handback/p-d687-light-smooth-P_2026-12-02_evidence/master-then-scale/`:
+- **`elysium_420x440_pair.png`, `test1_420x440_pair.png`:** the order's 1:1 check. The top row holds three widgets at 1:1:
+  today's, the smooth drawing drawn straight at 420 × 440, and the smooth drawing as master 1680 × 1760 scaled into the
+  widget. The bottom row is one box of each at 3×, nearest-neighbour, so the pixels are the real ones.
+  - Today's core is speckled with a bead at every joint, and its loops have corners.
+  - Drawn straight, the beads are gone.
+  - Master-then-scaled has evenly soft edges and a core whose width does not flicker from pixel to pixel.
+- `elysium_420x440_widget_car.png`, `test1_420x440_widget_car.png`, and today's `…_old_car.png`: the widgets alone, at
+  1:1.
+- `elysium_1680x1760_new_car.png`, `test1_1680x1760_new_car.png`: the master-size pictures.
+- `…_730x384_outline_none.png` (see-through, as the file would be) and `…_730x384_outline.png` (laid on the backdrop):
+  the builder path. The master is 2920 × 1536, box-filtered 4 × 4 down to 730 × 384.
+
+The car, trail and lit stretch in all three widgets are drawn by the same `paintCar`, so a pair differs only in the
+road. **Today's car is not today's car code;** it uses the same numbers (§2).
+
+**How it was built (the 10:06 items, in scratch, with stream-overlay not touched):**
+1. **The master is the output at 4× its size: 1680 × 1760 for the widget, 2920 × 1536 for the outline.** This is an
+   assumption. The order says "the 52z5iSH2 page's scale", and this seat cannot read that page (§2). 4× was chosen
+   because it halves cleanly twice to 420 × 440.
+   - Every width in the drawing is proportional to the frame (k = min(w,h)/420, above the 0.55 floor). So a master
+     scaled down has exactly the widget's widths, only drawn with 16 samples a pixel.
+   - checked: the page's info at 16:20Z → kMaster 4, kWidget 1.
+2. **The overlay path** (render.html mode `widget`):
+   - `layout(map, 4w, 4h)`, then `paint` with the road only, into an offscreen canvas;
+   - shrink by halving with `imageSmoothingQuality 'high'` (1680 → 840 → 420), the last step at the exact size;
+   - then `layout(map, w, h)` and `paintCar` live at widget size.
+
+   The two layouts' geometry agrees because the fit is linear in the frame size. inferred: from `fit()`; not checked
+   pixel by pixel.
+
+   The master can be dropped once scaled; only the 420 × 440 base needs keeping. It costs 55–63 ms once per track and
+   view (page info). The master's 1680 × 1760 × 4 B is 11.8 MB while it lives.
+3. **The builder path** (mode `outline`): `paint` at 2920 × 1536, then a 4 × 4 box filter on **premultiplied** colour,
+   so see-through edges do not darken. In t180 the raster painter (Part 2) would paint the master and box it the same
+   way. Its cost at 4.5 M pixels in plain JS is not measured.
+4. **`paintCar(g, plan, car, opts)` is now exported**: the car alone, for a caller that caches the road. Module now
+   338 lines, sha256 `262f0646bbd6bfca…`. Tests 4/4 again: `node --test --test-reporter=tap lightmap.test.js`.
+
+**Seen in the outline pictures, for Part 2 and for him:**
+- **The Light look is made for a dark ground.** On the see-through file laid over a light ground, the dark casing reads
+  as a grey tube, and the white start and end marks vanish. Over CM's dark preview it reads as meant.
+- **A track taller than the frame sits small in the wide 730 × 384 outline.** That is the 10:07 framing amendment, ruled
+  as my next (the librarian, 10:2x).
+
+**Not done here:**
+- The CM 24 px icon beside today's white silhouette (the 10:1x ruling's "for him"): it needs the builder's silhouette,
+  which is Part 2's.
+- The 10:07 framing and the multi-line layout: ruled next, started after this ring.
+
+Sheets made with `node sheet.js` (scratch), headless and muted, page title zz-headless-test. TabProxyWindow 0 before
+and after each of the three runs this round; this run's chrome.exe 0 after.
