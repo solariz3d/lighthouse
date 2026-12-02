@@ -43,3 +43,20 @@ building (the Codex agent did not check that).
 10. **Per-pair message limits; steer/queue/interject** (xAI). Row 2.10.
 Already ours or further: the board, wait-for-all, builder-does-not-land, fail-closed hooks (xAI fails open; Codex added a
 block option in 0.173), the git-carried record between machines.
+
+## Approved for after 0.4.42 (his 01:40: "yes sounds good. do it all after.")
+
+In this order, each one checked against native Claude Code before it is built. Every machine-side change goes into "D must
+apply" above in the same turn.
+1. Native switches: cross-session messaging, `crossSessionInbound: "accept"`, native worktrees with `worktree.baseRef: "head"`.
+2. Pinned carry: a short pinned file per seat, re-injected word for word after every compaction (Codex).
+3. Fixed-form hand-backs: a header block (status, files, checked or inferred, NEXT) that the gate validates (both).
+4. A changed or unregistered hook waits for approval (Codex). Includes the L hook drift the inventory found: four
+   installer hooks are missing from settings, and jev-flags is registered though marked excluded.
+5. A refusal brake: 3 refusals in a row stop the seat and it asks (Codex).
+6. A goal budget that pauses instead of killing (both).
+7. Gate rules that carry block and allow examples, tested at load (Codex).
+8. An "interrupted" status distinct from "stale" (Codex).
+Skipped, with the reason: Grok's reviewer vote (journal/2026-08-11.md:90-93, 45/45 confirmed over a set ~18% wrong). Only
+its stop-and-show-gaps half is taken, inside item 6. Also skipped: Codex's single host (both machines must be online) and
+Grok's loop re-sample (opaque).

@@ -600,3 +600,5 @@ carry it, so this brief does.
 - 2026-12-02 01:28 (L): "I wonder, do you think it could be ideal to look into how open AI does their codex, or even XAIs agentic coding platform"
 - 01:29 (L), to the librarian's "an idea mine, not a switch": "yes its not a switch, it is just to learn from them with things we might miss"
 - STATE (librarian, 01:2x): two read-only research agents started: research/codex_learn_2026-12-02.md and research/xai_coding_learn_2026-12-02.md, each matched against the match file's OURS-ONLY and PARTIAL rows.
+- 2026-12-02 01:40 (L), to the librarian's seven picks from Codex and Grok Build (1 pinned carry, 2 fixed-form hand-backs, 3 re-approve changed hooks, 4 refusal brake, 5 goal budget that pauses, 6 self-testing gate rules, 7 "interrupted" status; skip the reviewer vote, the single host and the loop re-sample): "yes sounds good. do it all after."
+- STATE (librarian, 01:4x): queued after 0.4.42, in loop/handoff_lighthouse_2026-12-02-L.md "Approved for after 0.4.42". Order: native switches and settings first, then picks 1 and 2, then 3 to 7. Each is checked against native Claude Code before it is built.
