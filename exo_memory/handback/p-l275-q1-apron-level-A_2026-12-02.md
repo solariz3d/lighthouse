@@ -220,3 +220,118 @@ bounded at 30°). Row 31 fails where F is large, so the cap bounds F.
 - The figures across the four banks spread more than 5°. Then "a fall from the road" is the wrong unit for the cap, and I say so before building.
 - Row 31's own cases at depths 2 and 3 m on the 30° bank do not reproduce today's result (15° passes, 20° fails).
 - A control fails at the final cap.
+
+## 7. The cap, measured and built (checked unless marked)
+
+**Builder:** branch `l275-q1-apron-level` at **64c00f593ab1c7dee0e562115c4b231236eac983** (on 8fea62c; local, NOT pushed).
+
+### 7.1 What the sweep found (`l275/cap.js`, `cap2.js`; outputs `out/cap_*.out`, `out/cap2.out`, `out/cap3.json` in my scratch)
+
+- **H, his steepest bank** (`bank.js` on the 16 copies, 14 readable): 90°, then 80° (two tracks), 55°, 52°, 42°. My plank's roll correction is
+  bounded at 30° and fades to none from 60° to 90° (`levelRoll`), so a plank turns fully up to 60°, partly at 80° (by 10°) and not at all at 90°.
+  I swept 55° (his steepest at full turn) and 80° (partial). At 90° there is no turn, so the cap cannot bind there. This deviates from §6's
+  single "H"; I am naming it here.
+- **The figure does not move with the bank. It moves with the underside's depth.** The largest fall from the road that passes row 31's hull checks:
+
+  | depth | 10° | 20° | 30° | 55° | 80° |
+  |---|---|---|---|---|---|
+  | 1.2 m | 27.75 | 27.75 | 27.75 | 27.75 | 27.75 |
+  | 1.5 m | 34 | 34 | 34 | 34 | 34 |
+  | 2 m | passes to its reach (40) | 42.75 | 42.75 | 42.75 | passes to its reach |
+  | 3 m | passes to its reach | passes to its reach | 55.25 | passes to its reach | passes to its reach |
+
+  Every failure is row 23's, "not down and in from the last". The cases at 1.2–3 m on the 30° bank, swept at every 0.1 m and every whole-degree
+  slope 0–30 (`out/cap3.json`), give the **table**: 1.2 → 27.75, 1.3 → 30, 1.4 → 32, 1.5 → 34, 1.6 → 36, 1.7 → 37.75, 1.8 → 39.5, 1.9 → 41.25,
+  2.0 → 42.75, 2.1 → 44.25, 2.2 → 45.75, 2.3 → 47, 2.4 → 48.25, 2.5 → 49.5, 2.6 → 50.75, 2.7 → 51.75, 2.8 → 53, 2.9 → 54, 3.0 → 55.25. Each figure
+  is the lowest last-passing fall over the slopes that failed within their reach.
+- **Row 2's top, which I keep apart:** "top within 36.9° of up" fails at 55° and 80° at every slope, because the plank is turned by 30° at most
+  (§1) and is not level there. That is not the hull. Within the knob's range it never fails at 30° or under.
+
+### 7.2 The cap as built: one per depth, not one for all (a deviation from the ruling's letter, named)
+
+- **The ruling's letter, applied with my registered depths,** gives one cap: 27.75 − 3 = **24.75° from the road**. Built that way it breaks packet
+  row Q1-2. At the default 1.5 m, 0° on B's 30° bank would lie 5.25° above level on the high side, not level. It would also hold back every bank
+  over 24.75° even at 3 m, where the hull holds to 55°.
+- **So I built the cap from the table:** `underskin.js LEVEL_FALL_TABLE`, `levelFallMax(depth)` = the figure at the deepest row not deeper than
+  the track's underside, minus `LEVEL_FALL_MARGIN_DEG` = 3. That is 24.75° at 1.2 m, 31° at 1.5 m, 39.75° at 2 m and 52.25° at 3 m. It is still
+  "3° under the lowest of the banks", at each depth.
+- **For ruling:** if one cap is wanted, it is one constant (24.75), and Q1-2 then has to be re-read at 1.5 m.
+- **What binding means:** a set slope s on a side whose roll turns it by rc falls min(s + rc, max(s, cap)) from the road. A slope already past
+  the cap keeps its own fall, so on a road with no roll nothing changes. The pass-clearance rule reads the same fall (`passclear.js slopeOf`).
+- **On a 30° bank at the default depth** the high side lies 1° below level at any slope from 2° up. 0° is level and 1° lies 1° below.
+
+### 7.3 Where it binds, the page says so (checked: rows Q1-9)
+
+- **Status line**, when the slope or the depth is set, e.g. on B's 30° bank at 15° over 1.5 m:
+  "edge apron slope 15°. Held back on the banking: where the road banks 30° (at 0.00 km) the outer apron lies 1° below level, not 15° below.
+  Over this underside depth an apron may fall at most 31° from the road, or the underside cannot be built under it; a deeper underside allows more."
+- **Track ▸ Edge apron:** the same sentence on its warning line, ahead of the wheel line (`edgeApronLimits().capText`). The range line adds that
+  a steep bank holds the high side back, and still says "Unset, the apron follows the road's tilt at 25°".
+- **Not said:** with no bank, with the slope unset, or at 15° over 3 m on 30° (52.25° is not reached).
+- **Source of the words:** `apron.js levelCapOf` reads the path's L, U and s, and `levelCapText` words it. The shell keeps one path per road
+  (`coreshell.js apronCapOf`).
+- **CHANGELOG** [Unreleased]: the line now says where the apron is held back, with the three depths' caps, and that the menu and the status
+  line say it. Plain, none of his words.
+
+### 7.4 The rows (checked; outputs `out/t3_*.out`, `out/t4_*.out`; every run through heavy-run except the one in 7.7)
+
+- **The built cap everywhere** (`cap4.js`, unpatched): banks 10/20/30/55/80 × 19 depths × 31 slopes, **2,945 cases, 0 fail** the hull's checks.
+- **Seen red** (a copy with `levelFallMax` returning 90): row 31 RED again ("20° over 2 m, banked 30°: 180 faults", the same count as before),
+  and Q1-9 RED ("10° bank, 1.2 m, 30°: 240 faults"). Q1-9's words row is red there too, because nothing binds.
+- **export_apron_level 8 of 8:**
+  - Q1-2 and Q1-8 amended by name: the high side at the cap, the low side at the slope.
+  - New Q1-9 (×2):
+    - the hull on four banks × 1.2/1.5/3 m × 0/15/30°, the table rising, and row 31's case at the cap;
+    - the words: levelCapOf's 1° and 31°, nothing at the cap itself, nothing with no bank, the status line and the menu on and off.
+- **The touched files' rows: 134 of 134** (export_apron with **row 31 green**, underskin, passclear, core_edgeapron, core_apron_tunable,
+  export-apron-tunable, export-apron-setting, core-pass-clearance, edge-preview, core-trackmenu, export-author).
+- **The harnesses: 80 of 84 first, every control green:**
+  - apron_mutation: "the unmutated copy passes every row of export_apron.test.js".
+  - underskin_mutation: "…every row of underskin.test.js and export_apron.test.js".
+  - core_apron_tunable_mutation: "…every row the mutants name".
+  - The 4 failures were NOT APPLIED. M1, M2, M3 and M5's anchors in `edgelay.js` had moved with my Q1 build, because layEdge now hands on
+    `level`. Three underskin anchors (U23, U26, U27) had moved the same way. **My §3 said only that the controls failed on row 31. These 7 stale
+    anchors were also in the 74 of 84, and I did not see them.** All 7 are amended by name, each the same mutation. The rerun is in 7.5.
+- **Bytes, unset, base 98ff3b0 against the branch** (`bytes.js`): fixtures 16 of 16 readable identical (4 unreadable on both); his copies
+  14 of 14 readable identical (2 unreadable on both); none sets a slope.
+
+### 7.5 Falsifier and predictions (§6), scored
+
+- **Banks spread more than 5°:** did not fire. 0° spread at each depth wherever a case failed.
+- **"Row 31's own cases at 2 and 3 m on the 30° bank do not reproduce today's (15° passes, 20° fails)": FIRED as worded.**
+  - At 2 m, 15° fails (it falls 45°, past 42.75), and 20° fails with 180 faults as before.
+  - At 3 m, 20° passes (50° is under 55.25).
+  - The "15° passes" half came from the ruling's bracket (45–50°). That bracket read my Q1-6 final-scene result at 15°, not row 31, and I
+    copied it into my falsifier without checking.
+- **Prediction 1** (the 30° figure in 45–50°): **wrong.** It is 42.75° at 2 m, 55.25° at 3 m and 34° at the default 1.5 m.
+- **Prediction 2** (other banks within 3°): held.
+- **"A control fails at the final cap":** did not fire (7.4).
+- **The controls with the cap at the figure itself** (margin 0, a copy): all 3 pass (`out/t5_m0.out`). So the controls do not lower the figure.
+- **After the anchors were amended:** core_apron_tunable_mutation 31 of 31 (`out/t4_mut.out`), so the harnesses are **84 of 84**; export_apron_level + underskin 18 of 18.
+
+### 7.6 The commit (checked)
+
+- **Builder `64c00f5`,** 9 files: `src/export/underskin.js` (`LEVEL_FALL_TABLE`, `levelFallMax`, `levelFall`, `plankAt`, `hullScaleAt`,
+  `hullPlank`'s depth), `src/export/apron.js` (`levelCapOf`, `levelCapText`, the depth handed to `hullPlank`), `src/validate/passclear.js`,
+  `app/core/coreshell.js` (`apronCapOf`, `withCap`, `edgeApronLimits` `cap`/`capText`), `app/menubar/items.js`, `CHANGELOG.md`,
+  `test/export_apron_level.test.js`, `test/underskin_mutation.test.js` and `test/core_apron_tunable_mutation.test.js` (anchors, by name).
+- **Name check** (`namecheck.js`, 27 names) on the 191 added lines: 0 hits. No word of his in any file, comment, the CHANGELOG line or the commit message.
+- **Not pushed.** Worktrees `t180-wt-l275` and `t180-wt-l275-base` are removed (O's `t180-wt-o-l275` is O's). Scratch copies `red/` and `m0/` are deleted.
+
+### 7.7 Hygiene and my slips (checked)
+
+- **I ran `export_apron_level.test.js` once directly**, not through heavy-run: 8 tests, about 15 s. No hold stood (the status read "EXCLUSIVE HOLD:
+  none" at 07:11Z and 07:22Z). Every other run went through heavy-run at BelowNormal (cap sweep, cap table, t3, t4, t5). `cap.js`, at a second each,
+  ran directly.
+- **I first read the table wrong.** I took a slope that passed to the end of its reach as a limit, which gave 30 at every depth. I re-read it with
+  the failing slopes only before building.
+- **The 7 stale mutation anchors** were mine from the first Q1 build, unseen in §3 (7.4).
+- **His tracks:** only the scratch copies were read (`bank.js`, `bytes.js`); the output names them #n. No picture was made, and no process is left running.
+
+### 7.8 Open, for the librarian
+
+- **One cap per depth** (built) against **one cap of 24.75°** (the ruling's letter with my depths); 7.2.
+- **His 90° roll gets no turn**, so the cap has nothing to bind there. Whether a level apron should mean anything past 60° was my Q1 design
+  (`levelRoll`'s fade) and is not changed here.
+- **B's read**, per the plan: the 30° bank at the default depth now lays the high side 1° below level at 15° and 30°. The message on the status
+  line and in the menu is what B should see.
