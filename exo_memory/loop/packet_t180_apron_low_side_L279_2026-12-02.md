@@ -68,3 +68,29 @@ are equal, so nothing changes. Saved tracks need no migration: the field means t
 **C reads** A's branch, varying the check: C's own stations, the mirrored track, and an unbanked track byte-equal.
 
 The release is decided after C's CLEAN. The librarian tells him first.
+
+## Amended 05:5x, his drawing (supersedes the low-side half of "Ruled 05:5x")
+
+His picture (`C:\Users\zackn\OneDrive\Pictures\midbank_section.png`, his words in the brief at 05:52) shows the low side's
+apron falling as steeply away from the road as the high side's does. "At least v0.4.41's fall" (15.5° below the edge) is
+too shallow for that.
+
+**The rule now: mirror the break.**
+- **High side:** unchanged from 0.4.42. It is laid from level, with the existing cap. Call its angle below the road's edge
+  surface `B`.
+- **Low side:** laid at the same `B` below the road's edge surface, in the mirrored direction. Where 0.4.42's level would
+  already fall further, keep the further one.
+- **An unbanked road:** both sides are equal, as today, and byte-equal to 0.4.42.
+
+**Red first on his track:**
+- s 600 and s 1000: the low side's angle below the edge surface equals the high side's to within 0.01°;
+- the high side equals 0.4.42's;
+- both signs of bank;
+- an unbanked road byte-equal.
+
+**Also report:**
+- the low side's outer drop in metres against the 3 m underside, and whether the hull still follows (name any station where
+  it can't);
+- re-render the mid-bank picture.
+
+C's read varies the check as before.
