@@ -1,0 +1,3 @@
+M1 a line with no tag counts as his: applied yes; tests 9, fail 1
+M2 the journal is always found: applied yes; tests 9, fail 6
+M3 a heading does not date the lines under it: applied yes; tests 9, fail 4
