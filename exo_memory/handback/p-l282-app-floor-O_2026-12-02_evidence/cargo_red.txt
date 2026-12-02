@@ -1,0 +1,19 @@
+test chain_state_tests::an_empty_ledger_is_a_defined_shape_and_not_an_error ... ok
+test chain_state_tests::a_row_stamped_in_the_future_reads_as_zero_old_rather_than_wrapping ... ok
+test chain_state_tests::a_filed_lap_is_never_resurrected_from_its_own_earlier_row ... ok
+test chain_state_tests::the_newest_unfiled_row_is_the_position ... ok
+test chain_state_tests::an_older_unfiled_lap_is_counted_and_does_not_take_the_position ... ok
+test chain_state_tests::the_shape_carries_no_verdict_words ... ok
+test chain_state_tests::a_half_written_last_line_is_counted_and_the_reading_still_stands ... ok
+test chain_state_tests::the_head_lap_floor_agrees_with_chain_status_js_on_the_shared_shapes ... FAILED
+thread 'chain_state_tests::the_head_lap_floor_agrees_with_chain_status_js_on_the_shared_shapes' (25164) panicked at src\main.rs:23260:9:
+the app's head disagrees with chain-status.js:
+F2 abandoned days ago: skipped: want None, got open=true lap=Some("X")
+F2 abandoned days ago: skipped: the reason was None
+F4 24 h + 1 ms: skipped: want None, got open=true lap=Some("X")
+F4 24 h + 1 ms: skipped: the reason was None
+F5 last row 50 h old, the filing 10 h after it: skipped against now: want None, got open=true lap=Some("X")
+F5 last row 50 h old, the filing 10 h after it: skipped against now: the reason was None
+L262 five days on, L276 filed after it: skipped: want None, got open=true lap=Some("L262")
+L262 five days on, L276 filed after it: skipped: the reason was None
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 1354 filtered out; finished in 0.01s

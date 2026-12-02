@@ -1,0 +1,10 @@
+{"shape":"F1 filed over within 24 h: stays head","expected":"X","js":"X"}
+{"shape":"F2 abandoned days ago: skipped","expected":null,"js":null}
+{"shape":"F3 last row exactly 24 h old: stays head","expected":"X","js":"X"}
+{"shape":"F3b 24 h - 1 ms: stays head","expected":"X","js":"X"}
+{"shape":"F4 24 h + 1 ms: skipped","expected":null,"js":null}
+{"shape":"F5 last row 50 h old, the filing 10 h after it: skipped against now","expected":null,"js":null}
+{"shape":"L262 five days on, L276 filed after it: skipped","expected":null,"js":null}
+{"shape":"L262 12 h old, L276 filed at 6 h: stays head (the floor's cost)","expected":"L262","js":"L262"}
+{"shape":"an old lap nothing was filed after: stays head","expected":"X","js":"X"}
+{"shapes":9,"jsAgreesWithFixture":9}

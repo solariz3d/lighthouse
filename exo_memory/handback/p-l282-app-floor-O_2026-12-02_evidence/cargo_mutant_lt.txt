@@ -1,0 +1,12 @@
+test chain_state_tests::a_filed_lap_is_never_resurrected_from_its_own_earlier_row ... ok
+test chain_state_tests::an_empty_ledger_is_a_defined_shape_and_not_an_error ... ok
+test chain_state_tests::the_newest_unfiled_row_is_the_position ... ok
+test chain_state_tests::a_row_stamped_in_the_future_reads_as_zero_old_rather_than_wrapping ... ok
+test chain_state_tests::an_older_unfiled_lap_is_counted_and_does_not_take_the_position ... ok
+test chain_state_tests::the_shape_carries_no_verdict_words ... ok
+test chain_state_tests::the_head_lap_floor_agrees_with_chain_status_js_on_the_shared_shapes ... FAILED
+test chain_state_tests::a_half_written_last_line_is_counted_and_the_reading_still_stands ... ok
+thread 'chain_state_tests::the_head_lap_floor_agrees_with_chain_status_js_on_the_shared_shapes' (26988) panicked at src\main.rs:23308:9:
+the app's head disagrees with chain-status.js:
+F3 last row exactly 24 h old: stays head: want Some("X"), got open=false lap=None
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 1354 filtered out; finished in 0.00s
