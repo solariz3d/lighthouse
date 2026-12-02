@@ -103,3 +103,80 @@ Packet: `exo_memory/loop/packet_t180_release_0442_on_L_2026-12-02.md`, its head 
 - on F5 at 0° either plank is more than 0.1° off level;
 - the preview and the export differ;
 - the final-scene check finds a crack or a fold on F5 at a set slope.
+
+## 2. What was built (checked)
+
+**Branch `l275-q1-apron-level`, commit `8fea62cedc619b05dc8c0ca0487c09aae802e846`**, on 98ff3b0, 15 files. It is NOT pushed. Both of my worktrees
+(`t180-wt-l275` and the base copy `t180-wt-l275-base`) are removed; the branch lives in `C:\Users\zackn\Downloads\t180-track-builder`.
+
+- **`src/export/underskin.js`.**
+  - `hullPlank(.., level, up)`.
+  - `levelRoll`: the roll used, clamped to ±30°, faded out from 60° to 90° of roll, and faded out as the section turns vertical.
+  - `plankAt`: one side of one row; with no roll it returns the plank object itself.
+  - `plankIn`: the world's up turned into a cell node's frame.
+  - `rowDepths`: each side's plank, and each side's lift test.
+  - `hullDepth`: a turned plank's further fall is added inside its lead and its cap.
+  - `skinOf`'s columns are decided track-wide (`liftAll`) wherever any row turns.
+  - `hullScaleAt`: a level plank keeps its worst high-side drop clear.
+- **`src/export/apron.js`.**
+  - `apronSettingsOf` gains `level` (true only when the track sets a slope).
+  - `apronOf` and the pit lane's `outlineMeshes` lay each row's plank with `plankAt`, in the cell's frame (`M`).
+- **`src/export/edgelay.js`:** hands `level` to the skin and the apron.
+- **`src/validate/passclear.js`:** each station's section with that station's rolls, memoised, and the pair reach bounded at ±30°.
+- **`fromwords.js`, `validate/index.js`, `app/validate-ui/panel.js`, `app/core/coreshell.js`:** pass `level` through (`edgeApronSlopeFromLevel`). The
+  pass-clearance guard compares it.
+- **The menu (`app/menubar/items.js`):** "Slope from level (°)", with help that says unset follows the road's tilt at 25° and that on a bank 0° is a level shelf.
+- **The CHANGELOG:** a plain Changed line under [Unreleased], with no word of his.
+
+**Found while building, my own mistakes:**
+
+- **I first worked out level against +Y of the mesh.** A road cell's mesh is in its node's frame, and that frame carries the bank (rotation parts 0.5 on F5).
+  So the first build changed nothing on F5, and the first probe, read in the same frame, agreed with it. The fix is `plankIn`: the probe now reads world
+  axes, and the cell-frame up is turned in from the node's matrix.
+- **I ran the first test chain directly, not through heavy-run.** No hold was live (checked). Every run after it went through heavy-run.
+
+## 3. The rows (checked: `out/t2_level.out`, `out/t2_rows.out`, `out/t2_mut.out`, `out/b_*.json` in my scratch `l275/`)
+
+| row | result |
+|---|---|
+| Q1-1 no roll, byte for byte | **green.** In-repo: a flat road, a 40° cup and a turning climb at 0/15/25/30°, level = road-relative, node for node. Base 98ff3b0 against branch (`bytes.js`, each edge and save text as sha256): the 20 test fixtures, slope unset, 16 of 16 readable identical; slope set to 15°, all 8 with no roll identical and 7 that roll differ (intended). 4 fixtures are unreadable on BOTH trees. |
+| Q1-2 F5 (30° bank) | **green.** At 0, 15 and 30° both sides lie exactly that far below level (60 rows a side). Red on 98ff3b0: it measured +30° and −30° at 0° (`probe.js`). |
+| Q1-3 preview = export | **green.** A new case in `edge-preview` row 1 (a road banked 30°, slope 0°, the TEST export), to 1e-6 m. |
+| Q1-4 Undo and Redo | **green.** The text and the edge come back bit for bit. |
+| Q1-5 his tracks | **green.** Scratch copies of his 16 on L: none sets a slope; 14 readable, each with identical save text and edge, base against branch. 2 are unreadable on BOTH trees. |
+| Q1-6 the hull on a bank | **green** on the closed fixture `finish-banked-end-leaves-road` (a TEST export) at 0, 15, 25 and 30°: the final-scene check finds nothing the unset apron does not (`steps.js`). It took three fixes to get there, each red first: (a) the skin's depth was capped at the default's, so 25/30° gave 7 folds and open edges; (b) the depth stepped where the roll began, 0.2 m, then 0.051 m at 0°; (c) skin columns were decided cell by cell, so 10 mm opened at a joint. |
+| Q1-7 the fades | **green.** |
+| Q1-8 pass clearance | **green.** The rule's plank lies at the slope below level on the bank. |
+| existing rows | **117 of 118** across export_apron, underskin, passclear, core_edgeapron, core_apron_tunable, export-apron-tunable, export-apron-setting, core-pass-clearance and edge-preview. Amended by name: two `apronSettingsOf` objects gain `level`; the aria label "from level"; row 31's "top faces up" is read against the world's up in the node's frame (on a flat road, the road's own up, as before). |
+| **row 31 (D683 guard)** | **RED: at 20° over 2 m on a 30° bank, 180 faults.** "not down and in from the last" at the run's last points on the high side. There the plank falls 50° from the road (tip 2.4 m under the edge), the skin's edge sits only 0.2 m under the tip, and the run leaves the tip at least 30° down, so it dips and rises into the skin. Two tries failed and are reverted: a wider ease (never triggered) and a chord floor under deep tips (it broke 10°). **Not fixed.** |
+| harnesses | apron_mutation, underskin_mutation and core_apron_tunable_mutation: 74 of 84 pass. **Their controls fail on row 31** (the unmutated copy must pass every row), so their verdicts on this tree do not count. Not rerun. |
+
+**Falsifier, as registered:**
+
+- **Did not fire:** a byte on a road with no roll or with the slope unset; F5 at 0° within 0.1°; preview against export; a crack or fold on F5 or the banked lap at a set slope.
+- **The hull guard I named under Q1-6 (export_apron rows 23/25/29, whose checks row 31 carries) is RED at 20° on a 30° bank.** By my own registration, Q1-6 is not wholly green.
+
+## 4. Where I stopped, and what is open
+
+- **The plank itself is right, as asked.** On a bank, a set slope is level-referenced on both sides, and nothing changes where the road does not roll or the
+  slope is unset.
+- **What is not done is the hull under a high-side plank that falls far past the road (roughly slope + bank ≥ 50°).**
+  - Its run must arrive going down and in, which needs a skin hung deeper under a deep tip, and that needs a design for how the skin eases back.
+  - My one try (a chord floor) moved the failure to 10°.
+  - **This may be a case of "can't be done as asked" with today's hull rule: a level apron 20–30° below level on a 30° bank's outer edge falls 50–60° from the
+    road, steeper than any plank the hull was designed under** (D683 ranges 0–30° road-relative). The options I see, for the librarian or him:
+    1. design the hull's run for steep planks;
+    2. cap the level correction so the plank never falls more than about 45° from the road (on a 30° bank, 30° then means 15° below level on the outer edge);
+    3. land it with row 31 marked as a known case.
+- **Not done:**
+  - his 27 tracks on D (not on L);
+  - the timing of the per-station clearance sections on a long track: they are memoised, but not measured.
+  - The pass-clearance depth inward of the edge still uses the plain 4 m ease, with no widening (none was kept).
+- **The menu help states the catch for a level road only.** No change was made to `wheelCaught`.
+
+## 5. Hygiene (checked)
+
+- **His tracks:** copied to scratch first (`l275/cp/`, 16 tracks and 13 undo files); only the copies were read. The probes name no track (`#n`).
+- **Name check** (`namecheck.js`, 27 names) on the added lines: 0 hits. No word of his in any builder file, comment or the commit message.
+- **No picture was made.**
+- **No process of mine is left running.**
