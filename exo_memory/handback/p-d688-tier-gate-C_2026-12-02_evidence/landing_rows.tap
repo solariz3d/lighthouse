@@ -1,0 +1,1443 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+TAP version 13
+#     GATE MODE ARMS: flip via env
+#     MUTATION (classifier): applied 4 / caught 4 / NOT APPLIED 0
+#     MUTATION (contract): applied 7 / caught 7 / NOT APPLIED 0   (items 1, 2a, 2b, 3, 4, 5, 6)
+# Subtest: SETUP — both gate-mode arms were constructed (a suite that cannot build its arms says so HERE, in red)
+ok 1 - SETUP — both gate-mode arms were constructed (a suite that cannot build its arms says so HERE, in red)
+  ---
+  duration_ms: 0.5978
+  type: 'test'
+  ...
+# Subtest: a dispatch citing a real commit routes an object
+ok 2 - a dispatch citing a real commit routes an object
+  ---
+  duration_ms: 0.1739
+  type: 'test'
+  ...
+# Subtest: a dispatch citing a repo path routes an object
+ok 3 - a dispatch citing a repo path routes an object
+  ---
+  duration_ms: 0.1028
+  type: 'test'
+  ...
+# Subtest: the path:line citation format counts
+ok 4 - the path:line citation format counts
+  ---
+  duration_ms: 0.0585
+  type: 'test'
+  ...
+# Subtest: prose with no citation is caught, however long and however confident
+ok 5 - prose with no citation is caught, however long and however confident
+  ---
+  duration_ms: 0.0563
+  type: 'test'
+  ...
+# Subtest: a sha-shaped string that does not resolve is not a citation
+ok 6 - a sha-shaped string that does not resolve is not a citation
+  ---
+  duration_ms: 0.0397
+  type: 'test'
+  ...
+# Subtest: a path-shaped string that does not exist is not a citation
+ok 7 - a path-shaped string that does not exist is not a citation
+  ---
+  duration_ms: 0.0394
+  type: 'test'
+  ...
+# Subtest: the interrupt carve-out is explicit and lands in the text the receiver reads
+ok 8 - the interrupt carve-out is explicit and lands in the text the receiver reads
+  ---
+  duration_ms: 0.0352
+  type: 'test'
+  ...
+# Subtest: empty and non-string text never throw
+ok 9 - empty and non-string text never throw
+  ---
+  duration_ms: 0.0472
+  type: 'test'
+  ...
+# Subtest: an uncited dispatch is QUESTIONED in both modes, and STOPPED only in ask
+ok 10 - an uncited dispatch is QUESTIONED in both modes, and STOPPED only in ask
+  ---
+  duration_ms: 105.1769
+  type: 'test'
+  ...
+# Subtest: the question names the cost rather than reciting a rule — on the channel each mode emits
+ok 11 - the question names the cost rather than reciting a rule — on the channel each mode emits
+  ---
+  duration_ms: 105.5732
+  type: 'test'
+  ...
+# Subtest: the librarian's verb is gated too, and the question addresses the right seat, in both modes
+ok 12 - the librarian's verb is gated too, and the question addresses the right seat, in both modes
+  ---
+  duration_ms: 106.9917
+  type: 'test'
+  ...
+# Subtest: every other tool passes untouched — this gate has exactly two verbs
+ok 13 - every other tool passes untouched — this gate has exactly two verbs
+  ---
+  duration_ms: 116.9883
+  type: 'test'
+  ...
+# Subtest: raise_pull is deliberately not a dispatch verb
+ok 14 - raise_pull is deliberately not a dispatch verb
+  ---
+  duration_ms: 0.0699
+  type: 'test'
+  ...
+# Subtest: malformed stdin fails OPEN — a gate that breaks a dispatch is worse than none
+ok 15 - malformed stdin fails OPEN — a gate that breaks a dispatch is worse than none
+  ---
+  duration_ms: 30.403
+  type: 'test'
+  ...
+# Subtest: a payload with no tool_input fails OPEN in both modes
+ok 16 - a payload with no tool_input fails OPEN in both modes
+  ---
+  duration_ms: 112.528
+  type: 'test'
+  ...
+# Subtest: CONTRACT 1 — the question text is byte-identical across modes, and equals the one source
+ok 17 - CONTRACT 1 — the question text is byte-identical across modes, and equals the one source
+  ---
+  duration_ms: 103.9419
+  type: 'test'
+  ...
+# Subtest: CONTRACT 2 — print: systemMessage present and permissionDecision ABSENT; ask: both present
+ok 18 - CONTRACT 2 — print: systemMessage present and permissionDecision ABSENT; ask: both present
+  ---
+  duration_ms: 102.0369
+  type: 'test'
+  ...
+# Subtest: CONTRACT 3 — the row's mode reports what was EMITTED, not what the constant says
+ok 19 - CONTRACT 3 — the row's mode reports what was EMITTED, not what the constant says
+  ---
+  duration_ms: 159.7469
+  type: 'test'
+  ...
+# Subtest: CONTRACT 4 — the mode is read from ONE place, and both values are exercised
+ok 20 - CONTRACT 4 — the mode is read from ONE place, and both values are exercised
+  ---
+  duration_ms: 104.0319
+  type: 'test'
+  ...
+# Subtest: CONTRACT 5 — the report splits the cited-rate BY MODE and refuses a pooled figure
+ok 21 - CONTRACT 5 — the report splits the cited-rate BY MODE and refuses a pooled figure
+  ---
+  duration_ms: 66.2184
+  type: 'test'
+  ...
+# Subtest: CONTRACT 6 — [interrupt] is exempt in BOTH modes, unchanged
+ok 22 - CONTRACT 6 — [interrupt] is exempt in BOTH modes, unchanged
+  ---
+  duration_ms: 61.8931
+  type: 'test'
+  ...
+# Subtest: findCitationDetail returns the token, and findCitation still returns only the kind
+ok 23 - findCitationDetail returns the token, and findCitation still returns only the kind
+  ---
+  duration_ms: 0.1586
+  type: 'test'
+  ...
+# Subtest: a gated dispatch records the target and the citation, and NEVER the token or the text
+ok 24 - a gated dispatch records the target and the citation, and NEVER the token or the text
+  ---
+  duration_ms: 54.2562
+  type: 'test'
+  ...
+# Subtest: a test run is quarantined whole, and real rows around it are kept
+ok 25 - a test run is quarantined whole, and real rows around it are kept
+  ---
+  duration_ms: 0.3506
+  type: 'test'
+  ...
+# Subtest: the values alone are not enough — a quadruple spread over minutes is KEPT, and reported
+ok 26 - the values alone are not enough — a quadruple spread over minutes is KEPT, and reported
+  ---
+  duration_ms: 0.1185
+  type: 'test'
+  ...
+# Subtest: a partial test run is left in place and reported as an orphan
+ok 27 - a partial test run is left in place and reported as an orphan
+  ---
+  duration_ms: 0.0665
+  type: 'test'
+  ...
+# Subtest: a real uncited dispatch that happens to be 43 chars is NOT quarantined on its own
+ok 28 - a real uncited dispatch that happens to be 43 chars is NOT quarantined on its own
+  ---
+  duration_ms: 0.0372
+  type: 'test'
+  ...
+# Subtest: MUTATION — deleting the CONSONANCE_DATA line makes the ledger rows reappear
+ok 29 - MUTATION — deleting the CONSONANCE_DATA line makes the ledger rows reappear
+  ---
+  duration_ms: 3050.4575
+  type: 'test'
+  ...
+# Subtest: MUTATION — every guard in the classifier is load-bearing
+ok 30 - MUTATION — every guard in the classifier is load-bearing
+  ---
+  duration_ms: 7.6473
+  type: 'test'
+  ...
+# Subtest: MUTATION — the six contract clauses are load-bearing
+ok 31 - MUTATION — the six contract clauses are load-bearing
+  ---
+  duration_ms: 3299.6321
+  type: 'test'
+  ...
+# Subtest: RESTORED — the gate source is byte-identical to what was loaded; no mutant touched it
+ok 32 - RESTORED — the gate source is byte-identical to what was loaded; no mutant touched it
+  ---
+  duration_ms: 0.5512
+  type: 'test'
+  ...
+#   ok  D454: pythonExe() resolves as install.ps1 does: a python.exe on PATH outside \\WindowsApps\\ first, the Store stub never
+#   ok  the manifest yields the hooks, and enough of them to be a real check
+#   ok  a commented-out manifest line (a retired entry kept verbatim) is not a hook
+#   ok  ready-stop.js: the guard is in the source
+#   ok  ready-stop.js: the guard precedes the entry point
+#   ok  ready-stop.js: speaks without the variable, silent with it
+#   ok  ready-prompt.js: the guard is in the source
+#   ok  ready-prompt.js: the guard precedes the entry point
+#   ok  ready-prompt.js: speaks without the variable, silent with it
+#   ok  session-start.js: the guard is in the source
+#   ok  session-start.js: the guard precedes the entry point
+#   ok  session-start.js: speaks without the variable, silent with it
+#   ok  userprompt-submit.js: the guard is in the source
+#   ok  userprompt-submit.js: the guard precedes the entry point
+#   ok  userprompt-submit.js: speaks without the variable, silent with it
+#   ok  stop.js: the guard is in the source
+#   ok  stop.js: the guard precedes the entry point
+#   ok  stop.js: speaks without the variable, silent with it
+#   ok  session-end.js: the guard is in the source
+#   ok  session-end.js: the guard precedes the entry point
+#   ok  session-end.js: speaks without the variable, silent with it
+#   ok  precompact.js: the guard is in the source
+#   ok  precompact.js: the guard precedes the entry point
+#   ok  precompact.js: speaks without the variable, silent with it
+#   ok  l2-overseer.js: the guard is in the source
+#   ok  l2-overseer.js: the guard precedes the entry point
+#   ok  l2-overseer.js: speaks without the variable, silent with it
+#   ok  l3-overseer.js: the guard is in the source
+#   ok  l3-overseer.js: the guard precedes the entry point
+#   ok  l3-overseer.js: speaks without the variable, silent with it
+#   ok  sessionstart-ambient.js: the guard is in the source
+#   ok  sessionstart-ambient.js: the guard precedes the entry point
+#   ok  sessionstart-ambient.js: speaks without the variable, silent with it
+#   ok  userprompt_pulse.py: the guard is in the source
+#   ok  userprompt_pulse.py: the guard precedes the entry point
+#   ok  userprompt_pulse.py: speaks without the variable, silent with it
+#   ok  board-digest.js: the guard is in the source
+#   ok  board-digest.js: the guard precedes the entry point
+#   ok  board-digest.js: speaks without the variable, silent with it
+#   ok  transcript-watch.js: the guard is in the source
+#   ok  transcript-watch.js: the guard precedes the entry point
+#   ok  transcript-watch.js: speaks without the variable, silent with it
+#   ok  dream-watch.js: the guard is in the source
+#   ok  dream-watch.js: the guard precedes the entry point
+#   ok  ferry-watch.js: the guard is in the source
+#   ok  ferry-watch.js: the guard precedes the entry point
+#   ok  sourced-stop.js: the guard is in the source
+#   ok  sourced-stop.js: the guard precedes the entry point
+#   ok  findings-return.js: the guard is in the source
+#   ok  findings-return.js: the guard precedes the entry point
+#   ok  usage-ledger.js: the guard is in the source
+#   ok  usage-ledger.js: the guard precedes the entry point
+#   ok  model-switch-note.js: the guard is in the source
+#   ok  model-switch-note.js: the guard precedes the entry point
+#   ok  precompact-preserve.js: the guard is in the source
+#   ok  precompact-preserve.js: the guard precedes the entry point
+#   ok  precompact-preserve.js: speaks without the variable, silent with it
+#   ok  sessionstart-state.js: the guard is in the source
+#   ok  sessionstart-state.js: the guard precedes the entry point
+#   ok  sessionstart-body.js: the guard is in the source
+#   ok  sessionstart-body.js: the guard precedes the entry point
+#   ok  sessionstart-body.js: speaks without the variable, silent with it
+#   ok  dispatch-gate.js: the guard is in the source
+#   ok  dispatch-gate.js: the guard precedes the entry point
+#   ok  carrier-drift-watch.js: the guard is in the source
+#   ok  carrier-drift-watch.js: the guard precedes the entry point
+#   ok  carrier-drift-watch.js: speaks without the variable, silent with it
+#   ok  second-reader.js: the guard is in the source
+#   ok  second-reader.js: the guard precedes the entry point
+#   ok  second-reader-note.js: the guard is in the source
+#   ok  second-reader-note.js: the guard precedes the entry point
+#   ok  sources-gate.js: the guard is in the source
+#   ok  sources-gate.js: the guard precedes the entry point
+#   ok  wake-gate.js: the guard is in the source
+#   ok  wake-gate.js: the guard precedes the entry point
+#   ok  reply-slot.js: the guard is in the source
+#   ok  reply-slot.js: the guard precedes the entry point
+#   ok  push-gate.js: the guard is in the source
+#   ok  push-gate.js: the guard precedes the entry point
+#   ok  delete-gate.js: the guard is in the source
+#   ok  delete-gate.js: the guard precedes the entry point
+#   ok  ask-ending.js: the guard is in the source
+#   ok  ask-ending.js: the guard precedes the entry point
+#   ok  release-chime.js: the guard is in the source
+#   ok  release-chime.js: the guard precedes the entry point
+#   ok  tier-gate.js: the guard is in the source
+#   ok  tier-gate.js: the guard precedes the entry point
+#   ok  the runner sets the variable it asks the hooks to honour
+#   NOT BEHAVIOURALLY PROVEN (18/34): dream-watch.js, ferry-watch.js, sourced-stop.js, findings-return.js, usage-ledger.js, model-switch-note.js, sessionstart-state.js, dispatch-gate.js, second-reader.js, second-reader-note.js, sources-gate.js, wake-gate.js, reply-slot.js, push-gate.js, delete-gate.js, ask-ending.js, release-chime.js, tier-gate.js
+#   These are silent in this fixture with OR without the variable — they need a board.jsonl
+#   and a Main capture that this suite has no hermetic seam for, so their emit path is never
+#   reached and a green spawn would measure nothing. Covered by lexical + placement only,
+#   which is weaker. Give either hook a CONSONANCE_DATA seam (dream-watch.js:256 is the
+#   pattern) and it promotes itself here with no edit to this file.
+# dream-gate: 88 passed, 0 failed
+# Subtest: C:\\consonance-scratch\\c-d688\\wt\\consonance\\hooks\\dream-gate.test.js
+ok 2 - C:\\consonance-scratch\\c-d688\\wt\\consonance\\hooks\\dream-gate.test.js
+  ---
+  duration_ms: 17796.8364
+  type: 'test'
+  ...
+# Subtest: RED: a push whose diff ADDS a line with a key is refused, naming the file and line and the kind, never the secret
+ok 34 - RED: a push whose diff ADDS a line with a key is refused, naming the file and line and the kind, never the secret
+  ---
+  duration_ms: 592.0229
+  type: 'test'
+  ...
+# Subtest: RED: every packet shape is caught (sk-ant-, ghp_, AKIA, a private-key header), each by its kind
+ok 35 - RED: every packet shape is caught (sk-ant-, ghp_, AKIA, a private-key header), each by its kind
+  ---
+  duration_ms: 591.4794
+  type: 'test'
+  ...
+# Subtest: pass: a clean push is allowed, silently (no output), and logged as allow
+ok 36 - pass: a clean push is allowed, silently (no output), and logged as allow
+  ---
+  duration_ms: 575.1367
+  type: 'test'
+  ...
+# Subtest: pass: a key the push REMOVES is leaving, not arriving: allowed
+ok 37 - pass: a key the push REMOVES is leaving, not arriving: allowed
+  ---
+  duration_ms: 801.3106
+  type: 'test'
+  ...
+# Subtest: RED, no upstream: a new branch is scanned from its merge base with origin's default branch
+ok 38 - RED, no upstream: a new branch is scanned from its merge base with origin's default branch
+  ---
+  duration_ms: 597.1531
+  type: 'test'
+  ...
+# Subtest: RED: `git -C <repo> push` from another directory scans that repo; a push after && in a chain is seen
+ok 39 - RED: `git -C <repo> push` from another directory scans that repo; a push after && in a chain is seen
+  ---
+  duration_ms: 757.1201
+  type: 'test'
+  ...
+# Subtest: RED: the Bash tool's MSYS paths are read as Git Bash means them: /c/Users/... and /tmp/...
+ok 40 - RED: the Bash tool's MSYS paths are read as Git Bash means them: /c/Users/... and /tmp/...
+  ---
+  duration_ms: 831.7888
+  type: 'test'
+  ...
+# Subtest: RED (A H3): a key ADDED in one unpushed commit and REMOVED in the next is in the pushed history: refused, naming the commit
+ok 41 - RED (A H3): a key ADDED in one unpushed commit and REMOVED in the next is in the pushed history: refused, naming the commit
+  ---
+  duration_ms: 674.5092
+  type: 'test'
+  ...
+# Subtest: RED (A H1): the FIRST push to an EMPTY remote scans the whole history
+ok 42 - RED (A H1): the FIRST push to an EMPTY remote scans the whole history
+  ---
+  duration_ms: 315.882
+  type: 'test'
+  ...
+# Subtest: RED (A H2): a remote NOT called origin, no upstream: what it lacks is scanned
+ok 43 - RED (A H2): a remote NOT called origin, no upstream: what it lacks is scanned
+  ---
+  duration_ms: 701.2138
+  type: 'test'
+  ...
+# Subtest: RED (A §4): `cd <repo> && git push` from a session in ANOTHER directory scans the cd's repo
+ok 44 - RED (A §4): `cd <repo> && git push` from a session in ANOTHER directory scans the cd's repo
+  ---
+  duration_ms: 996.4425
+  type: 'test'
+  ...
+# Subtest: pass: a heredoc that only MENTIONS git push is not a push
+ok 45 - pass: a heredoc that only MENTIONS git push is not a push
+  ---
+  duration_ms: 473.3532
+  type: 'test'
+  ...
+# Subtest: FAILS CLOSED (RED FIRST): a push the gate cannot scan (not a git repo) is REFUSED, saying why; a malformed payload and another tool still pass
+ok 46 - FAILS CLOSED (RED FIRST): a push the gate cannot scan (not a git repo) is REFUSED, saying why; a malformed payload and another tool still pass
+  ---
+  duration_ms: 133.8147
+  type: 'test'
+  ...
+# Subtest: FAILS CLOSED: a throw inside the gate on a push (a cwd that is not a path) refuses the push, saying the gate itself failed
+ok 47 - FAILS CLOSED: a throw inside the gate on a push (a cwd that is not a path) refuses the push, saying the gate itself failed
+  ---
+  duration_ms: 33.568
+  type: 'test'
+  ...
+# Subtest: FAILS CLOSED: a git call that fails inside the scan (the remote-tracking refs unreadable) refuses the push, saying why
+ok 48 - FAILS CLOSED: a git call that fails inside the scan (the remote-tracking refs unreadable) refuses the push, saying why
+  ---
+  duration_ms: 742.279
+  type: 'test'
+  ...
+# Subtest: a command that is not a push is ignored: no scan, no row
+ok 49 - a command that is not a push is ignored: no scan, no row
+  ---
+  duration_ms: 369.5185
+  type: 'test'
+  ...
+# Subtest: cygpath is looked for on PATH, then under this machine's own Program Files folders, never a drive letter written into the hook
+ok 50 - cygpath is looked for on PATH, then under this machine's own Program Files folders, never a drive letter written into the hook
+  ---
+  duration_ms: 0.1616
+  type: 'test'
+  ...
+# Subtest: APP RULE (D454): with CONSONANCE_DATA unset and data_dir empty, a push with a key is still refused and the refusal is recorded under USERPROFILE/.consonance
+ok 51 - APP RULE (D454): with CONSONANCE_DATA unset and data_dir empty, a push with a key is still refused and the refusal is recorded under USERPROFILE/.consonance
+  ---
+  duration_ms: 870.6197
+  type: 'test'
+  ...
+# Subtest: RED (ruling 6) on the recorded commit: the gate's range scan over 3de92e53 finds its one file over 10 MB, by path and size
+ok 52 - RED (ruling 6) on the recorded commit: the gate's range scan over 3de92e53 finds its one file over 10 MB, by path and size
+  ---
+  duration_ms: 102.2233
+  type: 'test'
+  ...
+# Subtest: RED (ruling 6): a push carrying a file over 10 MB is refused, naming the file and its size; the ledger records it
+ok 53 - RED (ruling 6): a push carrying a file over 10 MB is refused, naming the file and its size; the ledger records it
+  ---
+  duration_ms: 863.2264
+  type: 'test'
+  ...
+# Subtest: pass (ruling 6): exactly 10 MB is not over it; a big file the remote already has is not sent again, so it is not refused
+ok 54 - pass (ruling 6): exactly 10 MB is not over it; a big file the remote already has is not sent again, so it is not refused
+  ---
+  duration_ms: 1448.93
+  type: 'test'
+  ...
+# Subtest: RED (ruling 6): a key and a large file in one push are both named; the key refusal keeps its own text
+ok 55 - RED (ruling 6): a key and a large file in one push are both named; the key refusal keeps its own text
+  ---
+  duration_ms: 692.5417
+  type: 'test'
+  ...
+# Subtest: a packet without a TIER line is refused, and the reason gives the line it needs
+ok 56 - a packet without a TIER line is refused, and the reason gives the line it needs
+  ---
+  duration_ms: 0.8106
+  type: 'test'
+  ...
+# Subtest: a TIER line in the wrong form is refused, quoting the line
+ok 57 - a TIER line in the wrong form is refused, quoting the line
+  ---
+  duration_ms: 0.2556
+  type: 'test'
+  ...
+# Subtest: a TIER line far below the top does not count as near the top
+ok 58 - a TIER line far below the top does not count as near the top
+  ---
+  duration_ms: 0.0945
+  type: 'test'
+  ...
+# Subtest: a just-do-it packet with a check set is refused, with the line that tripped it
+ok 59 - a just-do-it packet with a check set is refused, with the line that tripped it
+  ---
+  duration_ms: 1.2139
+  type: 'test'
+  ...
+# Subtest: a just-do-it packet is refused for each heavy check: a picture round, mutants, a full suite, a wait on a review
+ok 60 - a just-do-it packet is refused for each heavy check: a picture round, mutants, a full suite, a wait on a review
+  ---
+  duration_ms: 0.375
+  type: 'test'
+  ...
+# Subtest: a just-do-it packet that says it carries no check set, or quotes his words about suites, is allowed
+ok 61 - a just-do-it packet that says it carries no check set, or quotes his words about suites, is allowed
+  ---
+  duration_ms: 0.1764
+  type: 'test'
+  ...
+# Subtest: the landing's own suite is not this lap's check: "the whole suite once at the landing" is allowed in just do it and check it
+ok 62 - the landing's own suite is not this lap's check: "the whole suite once at the landing" is allowed in just do it and check it
+  ---
+  duration_ms: 0.8005
+  type: 'test'
+  ...
+# Subtest: a clause wrapped across a line break is read whole: "the whole suite once at the / landing" is allowed
+ok 63 - a clause wrapped across a line break is read whole: "the whole suite once at the / landing" is allowed
+  ---
+  duration_ms: 0.189
+  type: 'test'
+  ...
+# Subtest: a check-it packet's rows taken from a reader's hand-back evidence do not count as test files it runs
+ok 64 - a check-it packet's rows taken from a reader's hand-back evidence do not count as test files it runs
+  ---
+  duration_ms: 0.1516
+  type: 'test'
+  ...
+# Subtest: a line that only starts with the word "tier" is not a TIER line
+ok 65 - a line that only starts with the word "tier" is not a TIER line
+  ---
+  duration_ms: 0.14
+  type: 'test'
+  ...
+# Subtest: a prove-it packet with a harness, mutants and the full suite is allowed
+ok 66 - a prove-it packet with a harness, mutants and the full suite is allowed
+  ---
+  duration_ms: 0.0573
+  type: 'test'
+  ...
+# Subtest: a check-it packet may name two touched test files, and is refused at three or with a harness
+ok 67 - a check-it packet may name two touched test files, and is refused at three or with a harness
+  ---
+  duration_ms: 0.1689
+  type: 'test'
+  ...
+# Subtest: a mistake not seen at once, or not cheap to undo, makes it prove it: a lower tier with a "no" is refused
+ok 68 - a mistake not seen at once, or not cheap to undo, makes it prove it: a lower tier with a "no" is refused
+  ---
+  duration_ms: 0.0754
+  type: 'test'
+  ...
+# Subtest: prove it by default is refused: seen at once and cheap to undo raises only after a miss, in an Amended section
+ok 69 - prove it by default is refused: seen at once and cheap to undo raises only after a miss, in an Amended section
+  ---
+  duration_ms: 0.0594
+  type: 'test'
+  ...
+# Subtest: prove it with "yes; yes" is allowed when it names its prove-it category, and refused when the name is not one (ruled 11:0x)
+ok 70 - prove it with "yes; yes" is allowed when it names its prove-it category, and refused when the name is not one (ruled 11:0x)
+  ---
+  duration_ms: 0.2352
+  type: 'test'
+  ...
+# Subtest: an Amended section that says what went wrong may raise the tier, and its heavier checks are allowed
+ok 71 - an Amended section that says what went wrong may raise the tier, and its heavier checks are allowed
+  ---
+  duration_ms: 0.1276
+  type: 'test'
+  ...
+# Subtest: an Amended raise that does not say what went wrong is refused
+ok 72 - an Amended raise that does not say what went wrong is refused
+  ---
+  duration_ms: 0.0652
+  type: 'test'
+  ...
+# Subtest: an Amended cut-down to just do it is checked as just do it: a check set left in the body is refused
+ok 73 - an Amended cut-down to just do it is checked as just do it: a check set left in the body is refused
+  ---
+  duration_ms: 0.0669
+  type: 'test'
+  ...
+# Subtest: an Amended section may not lower the tier while it says a mistake is not seen at once
+ok 74 - an Amended section may not lower the tier while it says a mistake is not seen at once
+  ---
+  duration_ms: 0.0366
+  type: 'test'
+  ...
+# Subtest: a cut-down to just do it that strikes its old heavy steps through is allowed
+ok 75 - a cut-down to just do it that strikes its old heavy steps through is allowed
+  ---
+  duration_ms: 0.0674
+  type: 'test'
+  ...
+# Subtest: a packet dated before the gate is not held to it
+ok 76 - a packet dated before the gate is not held to it
+  ---
+  duration_ms: 0.0227
+  type: 'test'
+  ...
+# Subtest: the room's own D688 packet passes its gate
+ok 77 - the room's own D688 packet passes its gate
+  ---
+  duration_ms: 0.6412
+  type: 'test'
+  ...
+# Subtest: the hook denies a Write of a packet without TIER, and allows one with it
+ok 78 - the hook denies a Write of a packet without TIER, and allows one with it
+  ---
+  duration_ms: 83.1844
+  type: 'test'
+  ...
+# Subtest: the hook leaves every other file alone
+ok 79 - the hook leaves every other file alone
+  ---
+  duration_ms: 73.2999
+  type: 'test'
+  ...
+# Subtest: the hook judges an Edit by the file it would leave: removing the TIER line is refused
+ok 80 - the hook judges an Edit by the file it would leave: removing the TIER line is refused
+  ---
+  duration_ms: 79.0284
+  type: 'test'
+  ...
+# Subtest: the hook fails open: an unreadable payload, an Edit of a missing file, an Edit whose old text is not there
+ok 81 - the hook fails open: an unreadable payload, an Edit of a missing file, an Edit whose old text is not there
+  ---
+  duration_ms: 148.7292
+  type: 'test'
+  ...
+# Subtest: the hook denies a git commit that carries a packet without TIER, and allows other commits
+ok 82 - the hook denies a git commit that carries a packet without TIER, and allows other commits
+  ---
+  duration_ms: 830.7731
+  type: 'test'
+  ...
+# Subtest: the hook does not judge a packet named on a commit that leaves it unchanged
+ok 83 - the hook does not judge a packet named on a commit that leaves it unchanged
+  ---
+  duration_ms: 277.063
+  type: 'test'
+  ...
+# Subtest: the manifest is an ALLOW-list — every entry names a file or a matched directory
+ok 84 - the manifest is an ALLOW-list — every entry names a file or a matched directory
+  ---
+  duration_ms: 1.0051
+  type: 'test'
+  ...
+# Subtest: every EXCLUDE carries a reason
+ok 85 - every EXCLUDE carries a reason
+  ---
+  duration_ms: 0.1824
+  type: 'test'
+  ...
+# Subtest: every ALLOW carries the classes it exempts, and exempts nothing globally
+ok 86 - every ALLOW carries the classes it exempts, and exempts nothing globally
+  ---
+  duration_ms: 0.0772
+  type: 'test'
+  ...
+# Subtest: every resource tauri.conf DECLARES is produced by the manifest
+ok 87 - every resource tauri.conf DECLARES is produced by the manifest
+  ---
+  duration_ms: 17.1272
+  type: 'test'
+  ...
+# Subtest: build.rs and Cargo.lock ship — without them the tree cannot compile at all
+ok 88 - build.rs and Cargo.lock ship — without them the tree cannot compile at all
+  ---
+  duration_ms: 13.8528
+  type: 'test'
+  ...
+# Subtest: the bundle identifier survives transformation as valid reverse-DNS
+ok 89 - the bundle identifier survives transformation as valid reverse-DNS
+  ---
+  duration_ms: 0.7551
+  type: 'test'
+  ...
+# Subtest: the generic prose rules never touch structured config
+ok 90 - the generic prose rules never touch structured config
+  ---
+  duration_ms: 0.09
+  type: 'test'
+  ...
+# Subtest: D679: tauri.conf.json goes through the transform its OWN manifest rule names, and that one leaves a path-valued field alone
+ok 91 - D679: tauri.conf.json goes through the transform its OWN manifest rule names, and that one leaves a path-valued field alone
+  ---
+  duration_ms: 12.8804
+  type: 'test'
+  ...
+# Subtest: binary files are never read as text
+ok 92 - binary files are never read as text
+  ---
+  duration_ms: 0.9652
+  type: 'test'
+  ...
+# Subtest: the scan catches a planted leak in the OUTPUT
+ok 93 - the scan catches a planted leak in the OUTPUT
+  ---
+  duration_ms: 0.9645
+  type: 'test'
+  ...
+# Subtest: a synthetic test fixture is NOT treated as a leak
+ok 94 - a synthetic test fixture is NOT treated as a leak
+  ---
+  duration_ms: 0.1768
+  type: 'test'
+  ...
+# Subtest: the synthetic exemption is INERT today, and must fire the moment it is needed
+ok 95 - the synthetic exemption is INERT today, and must fire the moment it is needed
+  ---
+  duration_ms: 0.2127
+  type: 'test'
+  ...
+# Subtest: a bare directory reference is not dangling; a dated file is
+ok 96 - a bare directory reference is not dangling; a dated file is
+  ---
+  duration_ms: 0.1038
+  type: 'test'
+  ...
+# Subtest: a dangling citation is RE-POINTED, and one with no destination is still rewritten to prose
+ok 97 - a dangling citation is RE-POINTED, and one with no destination is still rewritten to prose
+  ---
+  duration_ms: 0.3753
+  type: 'test'
+  ...
+# Subtest: a full dry run over the real tree is clean and refuses nothing
+ok 98 - a full dry run over the real tree is clean and refuses nothing
+  ---
+  duration_ms: 10548.8462
+  type: 'test'
+  ...
+# Subtest: the generator does not ship itself
+ok 99 - the generator does not ship itself
+  ---
+  duration_ms: 14.9858
+  type: 'test'
+  ...
+# Subtest: scan() itself refuses a corrupted bundle identifier
+ok 100 - scan() itself refuses a corrupted bundle identifier
+  ---
+  duration_ms: 0.1965
+  type: 'test'
+  ...
+# Subtest: scan() does not flag a capability identifier, which is legitimately not reverse-DNS
+ok 101 - scan() does not flag a capability identifier, which is legitimately not reverse-DNS
+  ---
+  duration_ms: 0.0815
+  type: 'test'
+  ...
+# Subtest: a test file is classified as a fixture
+ok 102 - a test file is classified as a fixture
+  ---
+  duration_ms: 0.0826
+  type: 'test'
+  ...
+# Subtest: a fixture keeps its dangling reference — the assertion keys on it
+ok 103 - a fixture keeps its dangling reference — the assertion keys on it
+  ---
+  duration_ms: 0.0765
+  type: 'test'
+  ...
+# Subtest: a fixture keeps its path SHAPE — token identity only
+ok 104 - a fixture keeps its path SHAPE — token identity only
+  ---
+  duration_ms: 0.0645
+  type: 'test'
+  ...
+# Subtest: the Rust test assertion the generator once broke is left alone
+ok 105 - the Rust test assertion the generator once broke is left alone
+  ---
+  duration_ms: 0.0326
+  type: 'test'
+  ...
+# Subtest: coordinates are SUBSTITUTED, not exempted — shape preserved, value gone
+ok 106 - coordinates are SUBSTITUTED, not exempted — shape preserved, value gone
+  ---
+  duration_ms: 0.043
+  type: 'test'
+  ...
+# Subtest: a fixture is exempt from REFERENCE classes and never from CONTENT classes
+ok 107 - a fixture is exempt from REFERENCE classes and never from CONTENT classes
+  ---
+  duration_ms: 0.0808
+  type: 'test'
+  ...
+# Subtest: unportable fixtures are REPORTED, and the report is not empty
+ok 108 - unportable fixtures are REPORTED, and the report is not empty
+  ---
+  duration_ms: 2136.1569
+  type: 'test'
+  ...
+# Subtest: RE-POINT: the widening reaches the three tools gaps
+ok 109 - RE-POINT: the widening reaches the three tools gaps
+  ---
+  duration_ms: 0.2015
+  type: 'test'
+  ...
+# Subtest: RE-POINT: the fourth gap is CLOSED -- hooks/README.md ships
+ok 110 - RE-POINT: the fourth gap is CLOSED -- hooks/README.md ships
+  ---
+  duration_ms: 15.45
+  type: 'test'
+  ...
+# Subtest: RE-POINT: and it ships WITHOUT the machine state that kept it back
+ok 111 - RE-POINT: and it ships WITHOUT the machine state that kept it back
+  ---
+  duration_ms: 0.5768
+  type: 'test'
+  ...
+# Subtest: RE-POINT: entry 1 is ARMED — the baseline is reachable and withheld
+ok 112 - RE-POINT: entry 1 is ARMED — the baseline is reachable and withheld
+  ---
+  duration_ms: 12.2626
+  type: 'test'
+  ...
+# Subtest: RE-POINT: restoring the UNREACHABLE: prefix REFUSES the build
+ok 113 - RE-POINT: restoring the UNREACHABLE: prefix REFUSES the build
+  ---
+  duration_ms: 4125.2224
+  type: 'test'
+  ...
+# Subtest: RE-POINT: entry 6 names its SUBJECT, not the crash
+ok 114 - RE-POINT: entry 6 names its SUBJECT, not the crash
+  ---
+  duration_ms: 0.1928
+  type: 'test'
+  ...
+# Subtest: SEED: the registry ships and the private bytes do not
+ok 115 - SEED: the registry ships and the private bytes do not
+  ---
+  duration_ms: 3812.3077
+  type: 'test'
+  ...
+# Subtest: SEED: its shape is the one carrier-drift.js actually reads
+ok 116 - SEED: its shape is the one carrier-drift.js actually reads
+  ---
+  duration_ms: 0.1386
+  type: 'test'
+  ...
+# Subtest: SEED: a seeded file that is missing on disk still reports missing
+ok 117 - SEED: a seeded file that is missing on disk still reports missing
+  ---
+  duration_ms: 4191.3707
+  type: 'test'
+  ...
+# Subtest: DEBT: the exclusion set is charged for the references it orphans
+ok 118 - DEBT: the exclusion set is charged for the references it orphans
+  ---
+  duration_ms: 2063.2603
+  type: 'test'
+  ...
+# Subtest: DEBT: the pattern is derived from EXCLUDE, so a seventh entry is charged automatically
+ok 119 - DEBT: the pattern is derived from EXCLUDE, so a seventh entry is charged automatically
+  ---
+  duration_ms: 4140.7024
+  type: 'test'
+  ...
+# Subtest: RESIDUAL: the private tree's path with the drive TEMPLATED out is caught and rewritten
+ok 120 - RESIDUAL: the private tree's path with the drive TEMPLATED out is caught and rewritten
+  ---
+  duration_ms: 0.1755
+  type: 'test'
+  ...
+# Subtest: RESIDUAL: the generated main.rs carries neither half of that sentence's private paths
+ok 121 - RESIDUAL: the generated main.rs carries neither half of that sentence's private paths
+  ---
+  duration_ms: 56.0107
+  type: 'test'
+  ...
+# Subtest: L038 · HOSTNAME: the class catches a real one, and the OLD literal is gone from the fixture
+ok 122 - L038 · HOSTNAME: the class catches a real one, and the OLD literal is gone from the fixture
+  ---
+  duration_ms: 1.0552
+  type: 'test'
+  ...
+# Subtest: L038 · HOSTNAME: the rewrite keeps the FIELD and replaces only the VALUE
+ok 123 - L038 · HOSTNAME: the rewrite keeps the FIELD and replaces only the VALUE
+  ---
+  duration_ms: 0.4787
+  type: 'test'
+  ...
+# Subtest: L038 · a name on the OUTSIDE of a file: the destination path is scanned
+ok 124 - L038 · a name on the OUTSIDE of a file: the destination path is scanned
+  ---
+  duration_ms: 0.2299
+  type: 'test'
+  ...
+# Subtest: L038 · and the rename and the LINK to it land on the same string
+ok 125 - L038 · and the rename and the LINK to it land on the same string
+  ---
+  duration_ms: 14.2877
+  type: 'test'
+  ...
+# Subtest: L038 · dedangle RE-POINTS a dated citation instead of destroying it
+ok 126 - L038 · dedangle RE-POINTS a dated citation instead of destroying it
+  ---
+  duration_ms: 0.1477
+  type: 'test'
+  ...
+# Subtest: L038 · THE ANTI-LOOSENING GUARD: the re-pointed classes still catch the old form
+ok 127 - L038 · THE ANTI-LOOSENING GUARD: the re-pointed classes still catch the old form
+  ---
+  duration_ms: 0.2119
+  type: 'test'
+  ...
+# Subtest: L038 · the CUTOFF is a pure function of the commit, and a hand-edit is detectable
+ok 128 - L038 · the CUTOFF is a pure function of the commit, and a hand-edit is detectable
+  ---
+  duration_ms: 189.3541
+  type: 'test'
+  ...
+# Subtest: L038 · every exo_memory/ entry is in exactly one column
+ok 129 - L038 · every exo_memory/ entry is in exactly one column
+  ---
+  duration_ms: 14.0201
+  type: 'test'
+  ...
+# Subtest: L038 · SEED gains ONE sentence, and the transform refuses to be inert
+ok 130 - L038 · SEED gains ONE sentence, and the transform refuses to be inert
+  ---
+  duration_ms: 0.6705
+  type: 'test'
+  ...
+# Subtest: L038 · the status document matches E's contract byte for byte
+ok 131 - L038 · the status document matches E's contract byte for byte
+  ---
+  duration_ms: 766.152
+  type: 'test'
+  ...
+# Subtest: L038 · the sync-directory rewrite spares the tool built to detect it
+ok 132 - L038 · the sync-directory rewrite spares the tool built to detect it
+  ---
+  duration_ms: 0.0934
+  type: 'test'
+  ...
+# Subtest: L038 · a citation to an inheritance entry that is not in the tree REFUSES
+ok 133 - L038 · a citation to an inheritance entry that is not in the tree REFUSES
+  ---
+  duration_ms: 2128.7207
+  type: 'test'
+  ...
+# Subtest: L038/A · every rewrite in this file EXPANDS its capture groups
+ok 134 - L038/A · every rewrite in this file EXPANDS its capture groups
+  ---
+  duration_ms: 0.2367
+  type: 'test'
+  ...
+# Subtest: L080 · the sweep catches a rewrite that emits a literal $1, and passes a price the build copied verbatim
+ok 135 - L080 · the sweep catches a rewrite that emits a literal $1, and passes a price the build copied verbatim
+  ---
+  duration_ms: 3.1633
+  type: 'test'
+  ...
+# Subtest: L038/A · and the produced tree carries no $<digit> that is not regex source
+ok 136 - L038/A · and the produced tree carries no $<digit> that is not regex source
+  ---
+  duration_ms: 2468.7697
+  type: 'test'
+  ...
+# Subtest: L038/A · a dirty tree is REFUSED, because the sha it would stamp is not earned
+ok 137 - L038/A · a dirty tree is REFUSED, because the sha it would stamp is not earned
+  ---
+  duration_ms: 9869.0741
+  type: 'test'
+  ...
+# Subtest: L038/A · an overridden stamp is legible as one, in both documents
+ok 138 - L038/A · an overridden stamp is legible as one, in both documents
+  ---
+  duration_ms: 190.7411
+  type: 'test'
+  ...
+# Subtest: L038 · memory/ ships exactly the six, and a new card goes RED rather than shipping
+ok 139 - L038 · memory/ ships exactly the six, and a new card goes RED rather than shipping
+  ---
+  duration_ms: 13.9928
+  type: 'test'
+  ...
+# Subtest: L038 · ONE MASTER — no card name ships from two directories at once
+ok 140 - L038 · ONE MASTER — no card name ships from two directories at once
+  ---
+  duration_ms: 13.0841
+  type: 'test'
+  ...
+# Subtest: L038 · a list item that loses its only link loses the ITEM
+ok 141 - L038 · a list item that loses its only link loses the ITEM
+  ---
+  duration_ms: 0.7219
+  type: 'test'
+  ...
+# Subtest: L038 · the index is FILTERED to what shipped, and cannot dangle
+ok 142 - L038 · the index is FILTERED to what shipped, and cannot dangle
+  ---
+  duration_ms: 0.3364
+  type: 'test'
+  ...
+# Subtest: L038 · no [[wiki-link]] in the produced tree points at a card that is not there
+ok 143 - L038 · no [[wiki-link]] in the produced tree points at a card that is not there
+  ---
+  duration_ms: 2165.5717
+  type: 'test'
+  ...
+# Subtest: L038 · no transform changes whether a shipped file ends in a newline
+ok 144 - L038 · no transform changes whether a shipped file ends in a newline
+  ---
+  duration_ms: 2191.9181
+  type: 'test'
+  ...
+# Subtest: D273: the Jev tool family does not ship (retired, D164): every consonance/tools/jev-* file is EXCLUDED with a reason; the jev-flags hook still ships
+ok 145 - D273: the Jev tool family does not ship (retired, D164): every consonance/tools/jev-* file is EXCLUDED with a reason; the jev-flags hook still ships
+  ---
+  duration_ms: 25.1488
+  type: 'test'
+  ...
+# Subtest: D273: consonance/state-manifest.json and the root README.md ship, and the README keeps the About block the app checks
+ok 146 - D273: consonance/state-manifest.json and the root README.md ship, and the README keeps the About block the app checks
+  ---
+  duration_ms: 2167.6078
+  type: 'test'
+  ...
+# Subtest: D273: the output is a FRESH-HISTORY git repository: one commit, a neutral author, a clean tree, no remote, and a push goes nowhere
+ok 147 - D273: the output is a FRESH-HISTORY git repository: one commit, a neutral author, a clean tree, no remote, and a push goes nowhere
+  ---
+  duration_ms: 3913.0584
+  type: 'test'
+  ...
+# Subtest: D273: generating into a directory that already holds a history is REFUSED before anything is written (fresh history means fresh)
+ok 148 - D273: generating into a directory that already holds a history is REFUSED before anything is written (fresh history means fresh)
+  ---
+  duration_ms: 2141.6544
+  type: 'test'
+  ...
+# Subtest: D273: the FORK hook point sees every text file once with (body, to, kind), never a binary, and the scan reads what it returns
+ok 149 - D273: the FORK hook point sees every text file once with (body, to, kind), never a binary, and the scan reads what it returns
+  ---
+  duration_ms: 4246.7051
+  type: 'test'
+  ...
+# Subtest: D273/A: the six composer screens ship SCRUBBED, byte for byte A's acceptance hashes, each the length of its source
+ok 150 - D273/A: the six composer screens ship SCRUBBED, byte for byte A's acceptance hashes, each the length of its source
+  ---
+  duration_ms: 2110.0008
+  type: 'test'
+  ...
+# Subtest: D273/A: a screen is a WHOLE fixture, scrubbed same-length, and what the scrub cannot remove is a leak the scan reports
+ok 151 - D273/A: a screen is a WHOLE fixture, scrubbed same-length, and what the scrub cannot remove is a leak the scan reports
+  ---
+  duration_ms: 0.2157
+  type: 'test'
+  ...
+# Subtest: D273/A: githooks/pre-commit ships, LF, as the shell script commit-gate names
+ok 152 - D273/A: githooks/pre-commit ships, LF, as the shell script commit-gate names
+  ---
+  duration_ms: 2124.6812
+  type: 'test'
+  ...
+# Subtest: D273/A: contamination and tj1-k-render do not ship, with their tests, each saying why
+ok 153 - D273/A: contamination and tj1-k-render do not ship, with their tests, each saying why
+  ---
+  duration_ms: 51.5471
+  type: 'test'
+  ...
+# Subtest: D273/A: the declared JS rows (26 of A + 1 Jev) and 12 Rust tests are declared in the OUTPUT, and plain in the SOURCE so the source suite still runs them
+ok 154 - D273/A: the declared JS rows (26 of A + 1 Jev) and 12 Rust tests are declared in the OUTPUT, and plain in the SOURCE so the source suite still runs them
+  ---
+  duration_ms: 2129.8333
+  type: 'test'
+  ...
+# Subtest: D273/A: a declaration whose anchor is gone is REFUSED, not silently skipped
+ok 155 - D273/A: a declaration whose anchor is gone is REFUSED, not silently skipped
+  ---
+  duration_ms: 0.2498
+  type: 'test'
+  ...
+# Subtest: D273: a markdown LINK whose target is a record path becomes its text and the prose, never a link to prose (the root README carried 13)
+ok 156 - D273: a markdown LINK whose target is a record path becomes its text and the prose, never a link to prose (the root README carried 13)
+  ---
+  duration_ms: 0.2073
+  type: 'test'
+  ...
+# Subtest: D273 lap 3: METHOD.md, INSTRUMENTS.md, dev/SPINE.md and consonance/AUTONOMY.md ship through the scan, and the README links no excluded jev/README.md
+ok 157 - D273 lap 3: METHOD.md, INSTRUMENTS.md, dev/SPINE.md and consonance/AUTONOMY.md ship through the scan, and the README links no excluded jev/README.md
+  ---
+  duration_ms: 2084.8232
+  type: 'test'
+  ...
+# Subtest: D273 lap 3 (A's catch): the GENERATED corrections-gate.js guards exactly what the source one guards (the muscle_map rule had emptied its regex)
+ok 158 - D273 lap 3 (A's catch): the GENERATED corrections-gate.js guards exactly what the source one guards (the muscle_map rule had emptied its regex)
+  ---
+  duration_ms: 2091.1339
+  type: 'test'
+  ...
+# Subtest: D273 lap 3 (C): consumer-relabel.js and its two tests do not ship, each with C's reason
+ok 159 - D273 lap 3 (C): consumer-relabel.js and its two tests do not ship, each with C's reason
+  ---
+  duration_ms: 37.7672
+  type: 'test'
+  ...
+# Subtest: D273 lap 3: brief/frag-fork.md ships byte for byte (main.rs include_str!s it in a test, and the generated tree did not compile its tests without it)
+ok 160 - D273 lap 3: brief/frag-fork.md ships byte for byte (main.rs include_str!s it in a test, and the generated tree did not compile its tests without it)
+  ---
+  duration_ms: 2072.664
+  type: 'test'
+  ...
+# Subtest: D273 lap 3: dev/shell/install-fresh-home.test.js ships beside the install.ps1 it tests (E, lap 2)
+ok 161 - D273 lap 3: dev/shell/install-fresh-home.test.js ships beside the install.ps1 it tests (E, lap 2)
+  ---
+  duration_ms: 26.6359
+  type: 'test'
+  ...
+# Subtest: D273 lap 3: decoordinate swaps America/Regina for a zone that keeps the CLOCK (UTC-6, no daylight time), so time-keyed fixtures keep their meaning
+ok 162 - D273 lap 3: decoordinate swaps America/Regina for a zone that keeps the CLOCK (UTC-6, no daylight time), so time-keyed fixtures keep their meaning
+  ---
+  duration_ms: 9.9661
+  type: 'test'
+  ...
+# Subtest: D273 lap 3: the OS-user rule does not eat a "\\n" escape followed by name = (it broke gen-consumer.build.test.js's control crate), and still takes every real path
+ok 163 - D273 lap 3: the OS-user rule does not eat a "\\n" escape followed by name = (it broke gen-consumer.build.test.js's control crate), and still takes every real path
+  ---
+  duration_ms: 0.2674
+  type: 'test'
+  ...
+# Subtest: D273: consonance/GATES.md ships, and the gate refusals' pointer resolves to it in the generated tree
+ok 164 - D273: consonance/GATES.md ships, and the gate refusals' pointer resolves to it in the generated tree
+  ---
+  duration_ms: 2100.1773
+  type: 'test'
+  ...
+# Subtest: D273: identity-diff.js and its test do not ship (they need gen-consumer.js and the dev tree, as consumer-relabel does)
+ok 165 - D273: identity-diff.js and its test do not ship (they need gen-consumer.js and the dev tree, as consumer-relabel does)
+  ---
+  duration_ms: 25.4831
+  type: 'test'
+  ...
+# Subtest: D273: shippedSets() is exported and is what build() uses, so identity-diff can read it instead of copying (C, item 3)
+ok 166 - D273: shippedSets() is exported and is what build() uses, so identity-diff can read it instead of copying (C, item 3)
+  ---
+  duration_ms: 2118.8586
+  type: 'test'
+  ...
+# Subtest: D273 lap 4 (A1, A2): github.com/solariz3d/<repo> URLs survive intact, no generated URL holds a space, and the clone instructions are the consumer's
+ok 167 - D273 lap 4 (A1, A2): github.com/solariz3d/<repo> URLs survive intact, no generated URL holds a space, and the clone instructions are the consumer's
+  ---
+  duration_ms: 2274.3473
+  type: 'test'
+  ...
+# Subtest: D273 lap 4: the app id com.solariz3d.consonance becomes com.consonance.app everywhere it ships, so stick-waiter registers the id tauri.conf carries
+ok 168 - D273 lap 4: the app id com.solariz3d.consonance becomes com.consonance.app everywhere it ships, so stick-waiter registers the id tauri.conf carries
+  ---
+  duration_ms: 2081.4744
+  type: 'test'
+  ...
+# Subtest: D273 lap 4 (A4): a link whose TEXT is the record path becomes the prose ONCE, never "(a registration…) (a registration…)"
+ok 169 - D273 lap 4 (A4): a link whose TEXT is the record path becomes the prose ONCE, never "(a registration…) (a registration…)"
+  ---
+  duration_ms: 2290.176
+  type: 'test'
+  ...
+# Subtest: D273 lap 4 (A13): the USB mode ships, scanned: the stick scripts, launch.ps1 and their tests, finding the repo the way the app does
+ok 170 - D273 lap 4 (A13): the USB mode ships, scanned: the stick scripts, launch.ps1 and their tests, finding the repo the way the app does
+  ---
+  duration_ms: 2092.5793
+  type: 'test'
+  ...
+# Subtest: D273 lap 4 (A14): the docs that name catch-ledger.js say this copy does not carry it; tools/README names resonance/atoms.jsonl as the data folder's
+ok 171 - D273 lap 4 (A14): the docs that name catch-ledger.js say this copy does not carry it; tools/README names resonance/atoms.jsonl as the data folder's
+  ---
+  duration_ms: 2108.3735
+  type: 'test'
+  ...
+# Subtest: D273 lap 4 (A15): CONSUMER-STATUS's GATE line says the gate runs in the source repository, which carries the generator this tree lacks
+ok 172 - D273 lap 4 (A15): CONSUMER-STATUS's GATE line says the gate runs in the source repository, which carries the generator this tree lacks
+  ---
+  duration_ms: 0.3268
+  type: 'test'
+  ...
+# Subtest: D273 lap 4 (C, the cold read C3/C4): a new user's memory starts blank: the generated memory/ holds only MEMORY.md, with no entries
+ok 173 - D273 lap 4 (C, the cold read C3/C4): a new user's memory starts blank: the generated memory/ holds only MEMORY.md, with no entries
+  ---
+  duration_ms: 2072.8765
+  type: 'test'
+  ...
+# Subtest: D273 lap 5 (C4): the keeper's two record files ship in inheritance/, not record/, and no shipped text points at their old place
+ok 174 - D273 lap 5 (C4): the keeper's two record files ship in inheritance/, not record/, and no shipped text points at their old place
+  ---
+  duration_ms: 2268.5931
+  type: 'test'
+  ...
+# Subtest: D273 lap 5 (A2): CONSUMER-STATUS.md ships only MEASURED (parity, identity-diff, cold read), for this commit; unmeasured it does not ship
+ok 175 - D273 lap 5 (A2): CONSUMER-STATUS.md ships only MEASURED (parity, identity-diff, cold read), for this commit; unmeasured it does not ship
+  ---
+  duration_ms: 4431.3571
+  type: 'test'
+  ...
+# Subtest: D273 lap 5 (A3): a record link and a commit sha that are on the PUBLIC lighthouse main become links there; anything not public stays as it was
+ok 176 - D273 lap 5 (A3): a record link and a commit sha that are on the PUBLIC lighthouse main become links there; anything not public stays as it was
+  ---
+  duration_ms: 2130.4175
+  type: 'test'
+  ...
+# Subtest: D273 lap 5 (A7): the dead targets resolve or become prose: COMMITTEE's memory/ note, SPINE's dev/PLAN.md, dev/shell/README's dev/dream/, the card's Third Place entry
+ok 177 - D273 lap 5 (A7): the dead targets resolve or become prose: COMMITTEE's memory/ note, SPINE's dev/PLAN.md, dev/shell/README's dev/dream/, the card's Third Place entry
+  ---
+  duration_ms: 2094.8419
+  type: 'test'
+  ...
+# Subtest: D273 lap 5 (B7): hooks/jev-flags.js and its test do not ship (install.ps1 no longer registers it; Jev retired)
+ok 178 - D273 lap 5 (B7): hooks/jev-flags.js and its test do not ship (install.ps1 no longer registers it; Jev retired)
+  ---
+  duration_ms: 24.3272
+  type: 'test'
+  ...
+# Subtest: D273 lap 5 (A9): CUTOFF.md calls the source record PUBLIC (the keeper, 2026-10-08), never private
+ok 179 - D273 lap 5 (A9): CUTOFF.md calls the source record PUBLIC (the keeper, 2026-10-08), never private
+  ---
+  duration_ms: 0.121
+  type: 'test'
+  ...
+# Subtest: D273 lap 5 (E): both launch files ship, launch.vbs beside launch.ps1, scanned, and launch.vbs finds launch.ps1 beside itself (no machine path)
+ok 180 - D273 lap 5 (E): both launch files ship, launch.vbs beside launch.ps1, scanned, and launch.vbs finds launch.ps1 beside itself (no machine path)
+  ---
+  duration_ms: 2124.9525
+  type: 'test'
+  ...
+# Subtest: D273 lap 5b: dev/dream/ ships as system (librarian ruling): its four files, scanned with no leak, and the runner sets the variable dream-gate checks
+ok 181 - D273 lap 5b: dev/dream/ ships as system (librarian ruling): its four files, scanned with no leak, and the runner sets the variable dream-gate checks
+  ---
+  duration_ms: 2120.1329
+  type: 'test'
+  ...
+# Subtest: D273 lap 6 (A3): the PreCompact hook finds its script: exo_memory/loop/checkpoint.py ships (the scan passes it), so the registered hook is not silently dead
+ok 182 - D273 lap 6 (A3): the PreCompact hook finds its script: exo_memory/loop/checkpoint.py ships (the scan passes it), so the registered hook is not silently dead
+  ---
+  duration_ms: 2121.7882
+  type: 'test'
+  ...
+# Subtest: D273 lap 6 (A4): what the docs say about jev-flags.js is true in a generated copy: not "in the repo", and the README counts the hooks by a command, not a fixed number
+ok 183 - D273 lap 6 (A4): what the docs say about jev-flags.js is true in a generated copy: not "in the repo", and the README counts the hooks by a command, not a fixed number
+  ---
+  duration_ms: 2153.745
+  type: 'test'
+  ...
+# Subtest: D273 lap 6 (A5): the unshipped names the cold read listed are linked to the public record or say where they live
+ok 184 - D273 lap 6 (A5): the unshipped names the cold read listed are linked to the public record or say where they live
+  ---
+  duration_ms: 2119.5883
+  type: 'test'
+  ...
+# Subtest: D273 lap 6 (LICENSE): the MIT LICENSE ships at the consumer root byte for byte, the copyright holder intact (the keeper's choice)
+ok 185 - D273 lap 6 (LICENSE): the MIT LICENSE ships at the consumer root byte for byte, the copyright holder intact (the keeper's choice)
+  ---
+  duration_ms: 2128.6033
+  type: 'test'
+  ...
+# Subtest: D273 lap 6 (LICENSE): the exemption is the ONE registered copyright line; any other identity in a verbatim legal file is still a leak
+ok 186 - D273 lap 6 (LICENSE): the exemption is the ONE registered copyright line; any other identity in a verbatim legal file is still a leak
+  ---
+  duration_ms: 0.2912
+  type: 'test'
+  ...
+# Subtest: D273 lap 7: the NSIS installer images ship byte for byte, SCANNED (kind image), and the build is not refused
+ok 187 - D273 lap 7: the NSIS installer images ship byte for byte, SCANNED (kind image), and the build is not refused
+  ---
+  duration_ms: 2122.7685
+  type: 'test'
+  ...
+# Subtest: D273 lap 7 GUARD: every path the GENERATED tauri.conf.json references (frontendDist, resources, icons, nsis images, any other path-valued field) exists in the generated tree
+ok 188 - D273 lap 7 GUARD: every path the GENERATED tauri.conf.json references (frontendDist, resources, icons, nsis images, any other path-valued field) exists in the generated tree
+  ---
+  duration_ms: 4181.2836
+  type: 'test'
+  ...
+# Subtest: D273 lap 7 (CRLF): under a global core.autocrlf=true the generated repo's HEAD carries every screen fixture byte for byte
+ok 189 - D273 lap 7 (CRLF): under a global core.autocrlf=true the generated repo's HEAD carries every screen fixture byte for byte
+  ---
+  duration_ms: 3936.1253
+  type: 'test'
+  ...
+# Subtest: D273 lap 7 (CRLF) GUARD: verifyCommitted reports a byte-exact file whose HEAD blob differs, as a commit under autocrlf=true makes it
+ok 190 - D273 lap 7 (CRLF) GUARD: verifyCommitted reports a byte-exact file whose HEAD blob differs, as a commit under autocrlf=true makes it
+  ---
+  duration_ms: 120.4565
+  type: 'test'
+  ...
+# Subtest: D273 lap 7 (CRLF): the consumer ships its own .gitattributes: eol pinned, the binary list, *.bin and screens/** binary, and none of our two-machine merge rules
+ok 191 - D273 lap 7 (CRLF): the consumer ships its own .gitattributes: eol pinned, the binary list, *.bin and screens/** binary, and none of our two-machine merge rules
+  ---
+  duration_ms: 2096.9426
+  type: 'test'
+  ...
+# Subtest: D454: the workshop tools added since 0.1.1 are withheld with a reason, janitor-task.ps1 is declared unreachable, and the product files added beside them ship
+ok 192 - D454: the workshop tools added since 0.1.1 are withheld with a reason, janitor-task.ps1 is declared unreachable, and the product files added beside them ship
+  ---
+  duration_ms: 13.2597
+  type: 'test'
+  ...
+# Subtest: D454 1C.1: the bare owner/repo form of the project's own repos (solariz3d/consonance, solariz3d/lighthouse) survives; every ROLE or PROVENANCE use of the handle is still neutralised
+ok 193 - D454 1C.1: the bare owner/repo form of the project's own repos (solariz3d/consonance, solariz3d/lighthouse) survives; every ROLE or PROVENANCE use of the handle is still neutralised
+  ---
+  duration_ms: 2.7831
+  type: 'test'
+  ...
+# Subtest: D454: the t180 product research (exo_memory/research/t180_*) is withheld; the rest of research/ ships
+ok 194 - D454: the t180 product research (exo_memory/research/t180_*) is withheld; the rest of research/ ships
+  ---
+  duration_ms: 16.7975
+  type: 'test'
+  ...
+# Subtest: D679: the track builder's research that is not named t180_ (clean_ui_design_sources, E's L246) is withheld
+ok 195 - D679: the track builder's research that is not named t180_ (clean_ui_design_sources, E's L246) is withheld
+  ---
+  duration_ms: 12.4714
+  type: 'test'
+  ...
+# Subtest: D679: the game's research of 11-13 and 11-15 is withheld (the game is a product build)
+ok 196 - D679: the game's research of 11-13 and 11-15 is withheld (the game is a product build)
+  ---
+  duration_ms: 12.9453
+  type: 'test'
+  ...
+# Subtest: D454: the claim check ships with its unit splitter at the path the hook reads in a repository (exo_memory/loop/claimrec/units.js), so the gate a stranger turns on is not inert
+ok 197 - D454: the claim check ships with its unit splitter at the path the hook reads in a repository (exo_memory/loop/claimrec/units.js), so the gate a stranger turns on is not inert
+  ---
+  duration_ms: 13.2536
+  type: 'test'
+  ...
+# Subtest: D454: the four product-test cases that drive gen-consumer.js itself are DECLARED workshop, one by one, and the rest of their files stays live
+ok 198 - D454: the four product-test cases that drive gen-consumer.js itself are DECLARED workshop, one by one, and the rest of their files stays live
+  ---
+  duration_ms: 0.8977
+  type: 'test'
+  ...
+# Subtest: D454 PRIVATE: with PRIV_PATTERN set, a line or a destination path matching it is a leak, and no report carries the matched text
+ok 199 - D454 PRIVATE: with PRIV_PATTERN set, a line or a destination path matching it is a leak, and no report carries the matched text
+  ---
+  duration_ms: 0.4663
+  type: 'test'
+  ...
+# Subtest: D454 PRIVATE: a run that requires the guard refuses with PRIV_PATTERN unset, dry or real, before it writes anything
+ok 200 - D454 PRIVATE: a run that requires the guard refuses with PRIV_PATTERN unset, dry or real, before it writes anything
+  ---
+  duration_ms: 6219.6884
+  type: 'test'
+  ...
+# Subtest: D454 PRIVATE: the command line requires the guard: gen-consumer.js --dry with PRIV_PATTERN unset exits non-zero, naming PRIV_PATTERN
+ok 201 - D454 PRIVATE: the command line requires the guard: gen-consumer.js --dry with PRIV_PATTERN unset exits non-zero, naming PRIV_PATTERN
+  ---
+  duration_ms: 10555.172
+  type: 'test'
+  ...
+# Subtest: D454 (E §7): the consumer ships its own .gitignore keeping the build output out of git, and it ignores no shipped file
+ok 202 - D454 (E §7): the consumer ships its own .gitignore keeping the build output out of git, and it ignores no shipped file
+  ---
+  duration_ms: 2164.652
+  type: 'test'
+  ...
+# Subtest: E1 (RED on the recorded case) at 8e85ff11^ board-digest.js requires ./blind.js and blind.js is no manifest row; at 8e85ff11 it is
+ok 203 - E1 (RED on the recorded case) at 8e85ff11^ board-digest.js requires ./blind.js and blind.js is no manifest row; at 8e85ff11 it is
+  ---
+  duration_ms: 608.307
+  type: 'test'
+  ...
+# Subtest: E1 every literal relative require of an installed source resolves to an installed file, today
+ok 204 - E1 every literal relative require of an installed source resolves to an installed file, today
+  ---
+  duration_ms: 15.2616
+  type: 'test'
+  ...
+# Subtest: E1 the parse sees double-quoted requires and a require of a parent folder (the critic's probe took single quotes only)
+ok 205 - E1 the parse sees double-quoted requires and a require of a parent folder (the critic's probe took single quotes only)
+  ---
+  duration_ms: 0.1116
+  type: 'test'
+  ...
+# Subtest: E3 every installed file that no $register row runs carries a reason: a `Wiring` field citing path:line
+ok 206 - E3 every installed file that no $register row runs carries a reason: a `Wiring` field citing path:line
+  ---
+  duration_ms: 0.938
+  type: 'test'
+  ...
+# Subtest: E3 a row without its reason is caught; Lib rows and registered rows are not asked for one
+ok 207 - E3 a row without its reason is caught; Lib rows and registered rows are not asked for one
+  ---
+  duration_ms: 0.2439
+  type: 'test'
+  ...
+#   ok   RED FIRST: syncing ONE file does not register the hooks the keeper excluded
+#   ok   RED FIRST: a BARE run honours the exclusion too — the operator is not the control
+#   ok   MUTANT 1 — an -Only that filters nothing registers everything, and test 1 catches it
+#   ok   MUTANT 2 — drop the Excluded guard and the 2026-09-07 defect returns, and test 2 catches it
+#   ok   -Only with a name the manifest does not carry REFUSES and writes nothing
+#   ok   -Only is REFUSED with -Check: a report over a subset reads as a report
+#   ok   re-pointing sourced-stop.js does not take ready-stop.js with it
+#   ok   POSITIVE CONTROL: a fresh install of this repo, checked immediately, is GREEN
+#   ok   an installable hook on no manifest entry turns -Check RED and is NAMED
+#   ok   a hook declared deliberately unmanaged prints its REASON and is not red
+#   ok   an EXCLUDED hook that is live anyway is RED — the ruling is checked, not assumed
+#   ok   ON D (D105), both overseers live are EXCLUDED BUT LIVE — the D answer is withdrawn, -Check is RED
+#   ok   ON D (D105), both overseers ABSENT are EXCLUDED BY RULING, correctly absent, and -Check is GREEN
+#   ok   ON D, stop.js live is STILL EXCLUDED BUT LIVE — the answer named the overseers, not stop.js
+#   ok   WHICH PYTHON: with Python39 and Python314 installed, the installer picks Python314 (numeric, not string)
+#   ok   WHICH PYTHON: a bare Python3 (no minor digits) counts as 0 and loses to Python39
+#   ok   WHICH PYTHON: a single install is still found — the sort changes the ORDER, never the reach
+#   ok   D205 RED FIRST: a FRESH PreToolUse whose first entry carries a Matcher yields exactly ONE group (the matcher group), not a stray empty one
+#   ok   D205 RED FIRST: an UNMATCHED PreToolUse entry registered AFTER a matcher group lands in a group with NO matcher, never in the matcher group
+#   ok   D205: an UNMATCHED entry registered BEFORE the matcher entry gets its matcher-less group, the matcher group stays pure, and there is no third group
+#   ok   D205: re-running adds nothing: the file is identical after a second run (no growth, no new empty group)
+#   ok   D205 RED FIRST: a stray EMPTY group left by the old installer (the state on D) is removed by the next run, and nothing else changes: the matcher group and every other event are identical
+#   ok   D205: an empty group on an event this run does NOT register for is left alone (it prunes only what it touched)
+#   ok   D205: a group that holds a real hook is never pruned, even one with no matcher (a hook this script does not manage stays)
+#   ok   D205: an unmatched entry joins an EXISTING matcher-less group on its event (it does not make a second one)
+#   ok   D205 MUTANT 1: the placeholder group is seeded for EVERY new event again (with the prune off, so the seeding fix is what is measured), and the fresh-PreToolUse test catches it
+#   ok   D205 MUTANT 2: an unmatched entry goes to the LAST group again, and the unmatched-after test catches it
+#   ok   D205 MUTANT 3: no matcher-less group is made when none exists, and the unmatched-after test catches it
+#   ok   D205 MUTANT 4: the prune never removes anything, and the stray-group test catches it
+#   ok   D205 MUTANT 5: a prune is not counted as a change, so a run that only prunes writes nothing, and the stray-group test catches it
+#   ok   D205 MUTANT 6: the prune reaches events this run did not register for, and the untouched-event test catches it
+#   ok   D205 MUTANT 7: the prune removes a group that holds a hook, and the foreign-hook test catches it
+#   ok   D212/D215: a fresh PreToolUse gets TWO matcher groups: the second reader on its two verbs, the SOURCES gate on those plus chair_inject; the gate file is installed byte-identical
+#   ok   D212/D215: on the state D had before the gate (the second reader alone) the gate gets its OWN group after it, the second reader's group is untouched, and every other event and setting is identical
+#   ok   D212: re-running the gate install changes nothing (the file is byte-identical, "already correct")
+#   ok   D215: the gate registered in the second reader's group (the D212 state) is MOVED to its own group on the widened matcher: said as REMATCH, the second reader untouched, nothing else changed
+#   ok   D215: the move is idempotent: a second run says "already correct" and changes nothing
+#   ok   D215: a hook the installer does NOT manage that sits in the old group stays exactly where it is when the gate is moved out
+#   ok   D215: a gate registered with NO matcher (hand-edited) is moved to its matcher group, and the matcher-less group it empties is pruned
+#   ok   D215: an entry WITHOUT a matcher is never moved (the rule is for matcher-scoped hooks only): re-running the unmatched-entry fixtures is unchanged
+#   ok   D215 MUTANT 1: the move is switched off (a hook found under another matcher is "already correct" again), and the migration test catches it
+#   ok   D215 MUTANT 2: a hook is dropped from its group and never kept, and the second reader goes missing
+#   ok   D215 MUTANT 3: the hook is also moved out of its OWN matcher group, so a second run is never "already correct", and the idempotence test catches it
+#   ok   D215 MUTANT 4: the move reaches entries WITHOUT a matcher, and the unmatched-entry fixture catches it
+#   ok   D218: on a home that already has Stop hooks, the reply slot is APPENDED to Stop once, every other Stop hook and every other event is byte-identical, and a second run changes nothing
+#   ok   D218: a fresh machine gets reply-slot.js and sources-gate.js in the SAME directory (the hook requires the gate beside it), each byte-identical to the repo's
+#   ok   D454: hooks/README names exactly the files of install.ps1 $unmanaged as not in the installer list, and says how many
+#   ok   D631: an entry with its own Timeout is registered with it (the second reader's note, PostToolUse, 30 s); an entry without one keeps 10
+#   ok   R1: the second reader and its note are excluded: a bare run and an -Only run of all three register neither, and say so
+# 49 passed, 0 failed
+# Subtest: C:\\consonance-scratch\\c-d688\\wt\\consonance\\tools\\install-only.test.js
+ok 7 - C:\\consonance-scratch\\c-d688\\wt\\consonance\\tools\\install-only.test.js
+  ---
+  duration_ms: 45741.215
+  type: 'test'
+  ...
+# Subtest: a just-do-it lap is timed from his own words to the hand-back ring that names it
+ok 209 - a just-do-it lap is timed from his own words to the hand-back ring that names it
+  ---
+  duration_ms: 0.8204
+  type: 'test'
+  ...
+# Subtest: with his turn not on the board, his words are timed by the HH:MM the dispatch quotes; a relay of the quote is not his turn
+ok 210 - with his turn not on the board, his words are timed by the HH:MM the dispatch quotes; a relay of the quote is not his turn
+  ---
+  duration_ms: 0.1653
+  type: 'test'
+  ...
+# Subtest: a lap whose packet says just do it counts; a lap that is neither said nor packeted just do it does not
+ok 211 - a lap whose packet says just do it counts; a lap that is neither said nor packeted just do it does not
+  ---
+  duration_ms: 1.4949
+  type: 'test'
+  ...
+# Subtest: a lap cut down to just do it counts from its first just-do-it dispatch, once, and rows before --since are not read
+ok 212 - a lap cut down to just do it counts from its first just-do-it dispatch, once, and rows before --since are not read
+  ---
+  duration_ms: 0.7115
+  type: 'test'
+  ...
+# Subtest: an empty board has no laps, and says so
+ok 213 - an empty board has no laps, and says so
+  ---
+  duration_ms: 0.2673
+  type: 'test'
+  ...
+# Subtest: HH:MM is taken on the dispatch's local day, or the day before when it is later than the dispatch
+ok 214 - HH:MM is taken on the dispatch's local day, or the day before when it is later than the dispatch
+  ---
+  duration_ms: 0.0621
+  type: 'test'
+  ...
+1..214
+# tests 214
+# suites 0
+# pass 214
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 236407.9429

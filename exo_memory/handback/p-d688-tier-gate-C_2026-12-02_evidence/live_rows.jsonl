@@ -1,0 +1,3 @@
+{"ts":"2026-12-02T17:14:06.983Z","seat":"0845a868-38f2-4cc2-b45a-431e0c088fb1","tool":"Write","file":"packet_livetest_2026-12-02.md","decision":"deny","tier":null}
+{"ts":"2026-12-02T17:14:09.456Z","seat":"0845a868-38f2-4cc2-b45a-431e0c088fb1","tool":"Write","file":"packet_livetest_2026-12-02.md","decision":"deny","tier":null}
+{"ts":"2026-12-02T17:14:12.309Z","seat":"0845a868-38f2-4cc2-b45a-431e0c088fb1","tool":"Write","file":"packet_livetest_2026-12-02.md","decision":"allow","tier":"prove it"}

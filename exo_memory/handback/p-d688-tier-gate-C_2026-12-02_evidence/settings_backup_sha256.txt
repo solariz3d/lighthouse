@@ -1,0 +1,3 @@
+52994f99bbc83ca9a97b76786f40ca4c52e97ce820f176ebdfa7564159d8d9ba */c/Users/nname/.claude/settings.json
+52994f99bbc83ca9a97b76786f40ca4c52e97ce820f176ebdfa7564159d8d9ba *C:/consonance-scratch/c-d688/backup/settings.json.before-d688
+ls: cannot access '/c/Users/nname/.claude/shell/hooks/tier-gate.js': No such file or directory

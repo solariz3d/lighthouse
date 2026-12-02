@@ -1,0 +1,2 @@
+1 difference(s)
+  .hooks.PreToolUse.3: undefined -> {"matcher":"Write|Edit|MultiEdit|Bash|PowerShell","hooks":[{"type":"command","command":"\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\nname\\.claude\\shell\\hooks\\tier-gate.js\"","timeout":10}

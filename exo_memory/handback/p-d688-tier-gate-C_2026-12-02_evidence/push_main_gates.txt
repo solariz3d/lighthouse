@@ -1,0 +1,2 @@
+push-gate {"decision":"allow","scanned":[{"dir":"C:\\consonance-scratch\\c-d688\\wt","remote":"origin","src":"HEAD"}]}
+privacyScan {"ok":true,"found":[]}
