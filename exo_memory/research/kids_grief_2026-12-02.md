@@ -87,77 +87,50 @@ the full text or only an abstract was read. "Cited only" means a figure seen onl
 
 ## Findings in detail
 
-**Language** (all practitioner guidance; Zero to Three alone gives a reference list, and it is not tied to the wording advice):
-- **CBUK** names "lost", "passed away", "gone to the stars" and "gone to sleep" as confusing.
-  - Children "may try to look for something that is lost."
-  - Some "find it difficult to go to sleep if they associate this with dying."
-  - Say "his heart stopped working and this meant his body stopped working."
-  - "Repetition is how young children process new information." Play straight away is normal ("puddle jumping").
-- **AAP** (Schonfeld & Nasir, 2024): "gone to sleep" or "a long journey" can make a child "afraid to fall asleep or travel
-  anywhere".
-- **Zero to Three:** "Children may also develop fear of going to sleep themselves, or of having someone they love go to
-  sleep."
-- **NPR** (2019, Rosemarie Truglio, Sesame Workshop): "We put the dog to sleep… I go to sleep every night. Am I going to die?"
-- **Dougy Center:**
-  - Use the scripts "Mommy died. Her body stopped working." (ages 2–4) and "Daddy's heart stopped working." (5–8).
-  - Ages 5–8 "worry that their wishes or thoughts caused the person to die".
-  - "Having fun or laughing is not disrespectful."
-- **UNICEF** (Dr Lisa Damour): "his body stopped working, and we won't get to see him again." Look for magical thinking:
-  "You did nothing wrong."
-- **Winston's Wish** is now part of CBUK, so its guidance is the same page.
+**Language** (practitioner guidance; Zero to Three alone has a reference list, not tied to the wording advice):
+- CBUK: "lost", "passed away", "gone to the stars", "gone to sleep" confuse; children "may try to look for something that is
+  lost"; some "find it difficult to go to sleep if they associate this with dying"; say "his heart stopped working and this
+  meant his body stopped working"; "repetition is how young children process new information"; play at once is normal.
+- AAP (Schonfeld & Nasir 2024): "gone to sleep" or "a long journey" can make a child "afraid to fall asleep or travel
+  anywhere". Zero to Three: "Children may also develop fear of going to sleep themselves". NPR (Truglio, Sesame, 2019):
+  "We put the dog to sleep… I go to sleep every night. Am I going to die?"
+- Dougy: "Mommy died. Her body stopped working." (2–4), "Daddy's heart stopped working." (5–8); ages 5–8 "worry that their
+  wishes or thoughts caused the person to die"; "having fun or laughing is not disrespectful". UNICEF (Damour): "his body
+  stopped working, and we won't get to see him again"; "You did nothing wrong." Winston's Wish is now part of CBUK.
 
-**How 4- to 7-year-olds understand death:**
-- Most children grasp irreversibility, nonfunctionality and universality between 5 and 7 (Speece & Brent 1984).
-- In 188 British and Pakistani children of 4–7 (Panagiotaki et al. 2015):
-  - irreversibility came first, with no age difference;
-  - causality came last (mean 0.10 of 2), "not present before 8".
-- Biological understanding begins around 5–6, with a model of how the body keeps us alive (Slaughter 2005).
-- Teaching that body model to 3- to 5-year-olds advanced their grasp of death (Slaughter & Lyons 2003, n = 60).
-- Biological and afterlife ideas **coexist**: "even 4- to 6-year-olds stated that biological processes ceased at death"
-  while attributing thoughts to the dead (Bering & Bjorklund 2004), and spiritual ideas are "layered on top" and grow with
-  age (Longbottom & Slaughter 2018).
-- inferred: a show can state the biology and leave the beliefs to families, as every guidance page does.
-- **What predicts understanding is mixed.** Parents' talk and experience of a death show positive, null and negative effects
-  across small studies. Open family talk predicted understanding in 114 Chinese 5–6-year-olds (Liu & Liu 2024).
+**Understanding:**
+- Irreversibility, nonfunctionality and universality mostly by 5–7 (Speece & Brent 1984). In 188 children of 4–7,
+  irreversibility first with no age difference, causality last (0.10 of 2), "not present before 8" (Panagiotaki et al. 2015).
+- Biology of death arrives around 5–6 with a model of how the body keeps us alive (Slaughter 2005); teaching that model to
+  3–5-year-olds advanced it (Slaughter & Lyons 2003, n = 60).
+- Biology and afterlife coexist: "even 4- to 6-year-olds stated that biological processes ceased at death" while giving the
+  dead thoughts (Bering & Bjorklund 2004); spiritual ideas are "layered on top" (Longbottom & Slaughter 2018). inferred: state
+  the biology, leave beliefs to families, as every guidance page does.
+- Predictors are mixed (parents' talk, experience: positive, null and negative in small studies); open family talk predicted
+  understanding in 114 Chinese 5–6-year-olds (Liu & Liu 2024).
 
 **The shows:**
-- **Mr. Hooper.** A team of experts in child psychology, development and religion was led by research director Lewis
-  Bernstein (Wikipedia, citing Davis 2008 and Truglio et al. 2001).
-  - In the episode: "Mr. Hooper died. He is dead." / "He's gotta come back." / "It has to be this way… because."
-  - Pre-test, cited only: 73% of 4–5-year-olds understood he was dead, and 88% of those that he would not come back. About
-    a quarter of 3-year-olds understood. No parent reported a negative reaction.
-  - Whether Thanksgiving was chosen or a coincidence is disputed between the sources.
-- **Daniel Tiger 320** (2018): "when something dies, it is no longer breathing or moving". The strategy song is "Ask
-  questions about what happened. It might help."
-- **When Families Grieve** (2010): "You won't. Uncle Jack is dead."
-  - Made with the US defence psychological-health centre, and "meant for parents and children to watch together".
-  - Its evaluation figures (95% used the kit, 83% "more appropriate language") come from search snippets only, from a
-    Sesame-funded study: **unconfirmed**.
-- **Bluey, "Copycat"** (2019): "Are you sure he won't get better?" / "Yeah, I'm sure."
-  - Bluey then replays the death in play with her family.
-  - Commentary comes from one clinical psychologist's blog (secondary). I found no maker interview.
-- **Mister Rogers 1101** (1970): the fish is buried and Rogers talks about his childhood dog. Its later video has the
-  producers' line "an adult be present". Whether finding the dead fish was unplanned is unconfirmed.
+- Mr. Hooper: experts in child psychology, development and religion led by research director Lewis Bernstein (Wikipedia,
+  citing Davis 2008, Truglio et al. 2001). "Mr. Hooper died. He is dead." / "He's gotta come back." / "It has to be this
+  way… because." Pre-test, cited only: 73% of 4–5s understood he was dead, 88% of those that he would not come back; about a
+  quarter of 3s; no parent reported a negative reaction. Thanksgiving chosen or coincidence: the sources disagree.
+- Daniel Tiger 320 (2018): "when something dies, it is no longer breathing or moving"; song "Ask questions about what
+  happened. It might help." When Families Grieve (2010): "You won't. Uncle Jack is dead."; "meant for parents and children to
+  watch together"; its evaluation figures (95% used the kit, 83% "more appropriate language") are snippets of a Sesame-funded
+  study: unconfirmed. Bluey "Copycat" (2019): "Are you sure he won't get better?" / "Yeah, I'm sure."; then replayed in play;
+  expert view from one clinician's blog only. Rogers 1101 (1970): a burial, his childhood dog; producers: "an adult be present".
 
 **Mistakes and mindset:**
-- **The three syntheses:**
-  - Sisk et al. 2018: interventions d = 0.08 [0.02, 0.14]; only 2 effect sizes for children.
-  - Macnamara & Burgoyne 2023: d = 0.05, not significant after bias correction; the best studies give 0.02.
-  - Burnette et al. 2023: 0.14 for focal groups under high fidelity.
-  - Tipton et al. 2023 attribute the disagreement to method.
-- **Yeager et al. 2019** (US ninth-graders): +0.10 grade points for lower achievers only.
-- **Young children:**
-  - "You are a good drawer" led 4-year-olds to give up after a failure, and "you did a good job drawing" did not (Cimpian et
-    al. 2007, n = 24; read via a summary).
-  - "So smart": about 60% cheated, against about 40% for performance praise or none (Zhao et al. 2017, n = 300, ages 3 and 5;
-    read via press pages).
-  - Praise of effort at 14–38 months predicted beliefs at 7–8 (Gunderson et al. 2013, correlational, n = 53).
-- **Errors:**
-  - "Errorful learning followed by corrective feedback is beneficial" (Metcalfe 2017; no ages in the abstract).
-  - Error feedback helped 213 kindergartners of mean age 6.4 (Ger & Roebers 2024).
-  - Children of 4–7 lowered, then rebuilt, their trust in an informant who was wrong once (Ronfard & Lane).
-  - Two-year-olds learned a tool task from others' mistakes (Chung & Huang 2025).
-- **Not found:** any study of a character happily admitting a mistake and what that does to young viewers.
+- Syntheses: Sisk et al. 2018 d = 0.08 [0.02, 0.14] (2 effect sizes for children); Macnamara & Burgoyne 2023 d = 0.05, not
+  significant after bias correction, best studies 0.02; Burnette et al. 2023 0.14 for focal groups at high fidelity; Tipton
+  et al. 2023: the split is method. Yeager et al. 2019 (US ninth-graders): +0.10 grade points, lower achievers only.
+- Young children: "You are a good drawer" led 4-year-olds to give up after failure, "you did a good job drawing" did not
+  (Cimpian et al. 2007, n = 24, via a summary); "so smart" ~60% cheated vs ~40% (Zhao et al. 2017, n = 300, ages 3 and 5, via
+  press pages); effort praise at 14–38 months predicted beliefs at 7–8 (Gunderson et al. 2013, correlational, n = 53).
+- Errors: "errorful learning followed by corrective feedback is beneficial" (Metcalfe 2017, no ages); error feedback helped
+  213 kindergartners, mean 6.4 (Ger & Roebers 2024); 4–7s rebuilt trust in an informant wrong once (Ronfard & Lane);
+  2-year-olds learned from others' mistakes (Chung & Huang 2025). Not found: any study of a character gladly admitting a
+  mistake and its effect on young viewers.
 
 ## Sources
 
@@ -173,14 +146,12 @@ Language:
 
 Understanding of death (A = abstract only, F = full text):
 - Speece & Brent (1984), *Child Development* 55:1671–1686 (A): https://pubmed.ncbi.nlm.nih.gov/6510050/
-- Slaughter (2005), *Australian Psychologist* 40(3):179–186 (A).
-- Slaughter & Lyons (2003), *Cognitive Psychology* 46:1–30 (A).
+- Abstracts only (A): Slaughter (2005), *Australian Psychologist* 40(3):179–186; Slaughter & Lyons (2003), *Cognitive Psychology* 46:1–30.
 - Slaughter & Griffiths (2007), *Clinical Child Psychology and Psychiatry* 12(4):525–535 (A): https://journals.sagepub.com/doi/10.1177/1359104507080980
 - Panagiotaki, Nobes, Ashraf & Aubby (2015), *British Journal of Developmental Psychology* 33:31–44 (F): https://ueaeprints.uea.ac.uk/id/document/10695
 - Panagiotaki, Hopkins, Nobes, Ward & Griffiths (2018), *Journal of Experimental Child Psychology* 166:96–115 (F, accepted manuscript): https://ueaeprints.uea.ac.uk/id/eprint/64305/
 - Longbottom & Slaughter (2018), *Philosophical Transactions of the Royal Society B* 373:20170267 (F, through a summarising fetch): https://pmc.ncbi.nlm.nih.gov/articles/PMC6053990
-- Bering & Bjorklund (2004), *Developmental Psychology* 40:217–233 (A).
-- Harris & Giménez (2005), *Journal of Cognition and Culture* 5:143–164 (A).
+- Abstracts only (A): Bering & Bjorklund (2004), *Developmental Psychology* 40:217–233; Harris & Giménez (2005), *Journal of Cognition and Culture* 5:143–164.
 - Liu & Liu (2024), *Frontiers in Psychology* 15, doi 10.3389/fpsyg.2024.1376253 (F).
 - Rosengren, Gutiérrez & Schein (2014), *SRCD Monographs* 79(1): not reached; no numbers used.
 
@@ -193,18 +164,11 @@ Shows:
 
 Mindset and errors:
 - Sisk, Burgoyne, Sun, Butler & Macnamara (2018), *Psychological Science* 29(4):549–571 (F): https://englelab.gatech.edu/articles/2018/Sisk,%20Burgoyne%20et%20al.%20(2018)%20-%20Mindset%20and%20Academic%20Achievement.pdf
-- Macnamara & Burgoyne (2023), *Psychological Bulletin* 149(3–4):133–173 (A).
-- Burnette et al. (2023), *Psychological Bulletin* 149(3–4):174–205 (A).
+- Abstracts only (A): Macnamara & Burgoyne (2023), *Psychological Bulletin* 149(3–4):133–173; Burnette et al. (2023), *Psychological Bulletin* 149(3–4):174–205.
 - Tipton et al. (2023), *Psychological Bulletin* 149(3–4):229–241 (F, in part): https://pmc.ncbi.nlm.nih.gov/articles/PMC10495100/
 - Yeager et al. (2019), *Nature* 573:364–369 (F): https://pmc.ncbi.nlm.nih.gov/articles/PMC6786290/
 - Gunderson et al. (2013), *Child Development* 84(5):1526–1541 (A).
 - Cimpian, Arce, Markman & Dweck (2007), *Psychological Science* 18(4):314–316, read via https://bps.org.uk/research-digest/how-praise-children
 - Zhao, Heyman, Chen & Lee (2017), *Psychological Science* 28(12):1868–1870, read via https://www.psychologicalscience.org/publications/observer/obsonline/praising-kids-smarts-may-lead-to-cheating.html
-- Haimovitz & Dweck (2016), *Psychological Science* 27(6):859–869 (A).
-- Li & Bates (2019), *Journal of Experimental Psychology: General* 148(9):1640–1655 (A).
-- Metcalfe (2017), *Annual Review of Psychology* 68:465–489 (A).
-- Ger & Roebers (2024), *British Journal of Developmental Psychology* 42(4):478–494 (A).
-- Chung & Huang (2025), *Journal of Experimental Child Psychology* 260:106338 (A).
-- Peterson et al. (2025), *British Journal of Educational Psychology* 95(1):124–142 (A).
-- Danovitch et al. (2019), *Child Development* 90(3):924–939 (A).
+- Abstracts only (A): Haimovitz & Dweck (2016), *Psychological Science* 27(6):859–869; Li & Bates (2019), *Journal of Experimental Psychology: General* 148(9):1640–1655; Metcalfe (2017), *Annual Review of Psychology* 68:465–489; Ger & Roebers (2024), *British Journal of Developmental Psychology* 42(4):478–494; Chung & Huang (2025), *Journal of Experimental Child Psychology* 260:106338; Peterson et al. (2025), *British Journal of Educational Psychology* 95(1):124–142; Danovitch et al. (2019), *Child Development* 90(3):924–939.
 - Ronfard & Lane, *Child Development* (author preprint; year not checked).
