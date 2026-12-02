@@ -128,3 +128,4 @@ tentative yes. Both go forward on branches with pictures for his eye before anyt
 - 05:54 (L): "but if your wheel goes off the edge in the inside, the apron can still catch ur wheel without it clipping into the track, remember, even though the apron should look nice, the whole point of it is to stop the wheels from dropping under the track and clipping through it"
 - 05:56 (L): "but wait, we only tested those values as ones that worked, doesnt mean others dont" [Right. apron.js:97-103: wheelCaught matches ONE recorded wheel drop (0.86 m out, 0.31 m under, within 0.1 m). It is "as the default does", not a measured failure edge. The clamp is withdrawn.]
 - 05:57 (L): "just make the gen system how I see it and want it first, then when I make the track I will test it. I wager it will still work" [The build is the mirror as drawn, no clamp, then his test track.]
+- 05:58 (L): "but see just reminding you, not just the track, but the generation system itself"

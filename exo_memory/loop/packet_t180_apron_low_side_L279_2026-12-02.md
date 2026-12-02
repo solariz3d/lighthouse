@@ -129,3 +129,12 @@ Treating it as a limit was my error.
 - Also report, per side per station, where the recorded wheel point (0.86 m out, 0.31 m under the edge) sits against the
   apron: above it (the wheel falls further onto it) or below it.
 - The real test is his drive in the game. The release decision comes after it.
+
+## Added 05:58, his reminder: the generator itself, not his track
+
+- The change goes in the shared generator (`underskin.js` `plankAt`), so every banked track the export and the preview make
+  gets the mirror. His track is one fixture among several, not the target.
+- The preview reaches the same code through `app/preview/edgejob.js` → `src/export/edgelay.js` `edgeScene`. Show it: on at
+  least two other fixtures (B's banked fixture, and a left-hand banked turn), the preview's apron and the export's apron lie
+  the same, mirrored on both sides.
+- No change to any saved track and no per-track setting. The rule is the generator's.
