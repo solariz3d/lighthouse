@@ -82,6 +82,7 @@ test('a file of exactly 2,000 bytes is whole and carries no cut line', () => {
   const r = run(w, { source: 'compact', cwd: w.cwd });
   assert.ok(r.ctx.includes(body));
   assert.ok(!/\bcut\b/i.test(r.ctx));
+  assert.deepStrictEqual(ledger(w).filter((x) => x.event === 'emitted').map((x) => [x.bytes, x.cut]), [[2000, false]], 'the ledger records it whole, not cut');
 });
 
 test('a missing file injects nothing and the start goes on', () => {
