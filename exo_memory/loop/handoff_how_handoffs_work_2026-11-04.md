@@ -109,3 +109,9 @@ later tonight to write the handoffs".
   to account for.
 - **Things only the other machine can find** (a snag in a recipe, a stale tool, a stall) go in the receiving machine's notes the night
   they are found, and into its next handoff's "From the last handoff" as corrections to the recipe. Example: `loop/stall_trace_rebuilder_pull_cargo_toml_2026-11-11.md`.
+
+## Added 2026-12-02 13:2x (D, the librarian): push before you point
+L's 12-02 handoff told D to "redo the landing from 1293bee", but `l279-apron-low-side` 1293bee was never pushed (L stopped mid-release when
+he closed it), so D could not reach it (`loop/handoff_t180_2026-12-02-D.md`, "FIRST on L"). Rule: a handoff names only commits and
+branches that `git ls-remote origin` shows; anything local is pushed first, or named as "LOCAL ONLY, not reachable from the other machine".
+To build tonight (his usage is saved for then): a check that refuses a `handoff_*.md` naming a builder or room sha that is not on origin.
