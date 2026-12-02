@@ -1,0 +1,53 @@
+# Packet: AI that drives a T-180, well and at pace. Research first, then the plan, then the build if it is ready (D, 2026-12-02 13:3x)
+
+TIER: check it — seen at once: yes (research reports and AC lap times he can read); cheap to undo: yes (nothing lands on main; branches only)
+
+**His words:**
+- 13:29: "do you think we could start research into how we could get AIs to drive T-180s not just well, but at a decent pace?"
+- 13:30: "we also have the whole open source project of the t-180 from ohyeah to look through + my racing telemetry" / "github"
+- 13:33: "lets just do it now while I sleep ... keep researching extensively with the room to find out everything we need to know, then plan for the build thoroughly for the handoff to the laptop. If you feel like youre on a roll, fuck it, and just build it as well and push all to the track builder repo."
+- His answers 13:3x: branch pushes so the laptop can see them (no merge to main, no release, no install); work until 23:00, then hand off;
+  **AC may be launched on D** to test AI cars and time laps (race.ini backed up and restored each run; he is asleep, so no game of his
+  is running); **the car's scripts: local copies only**, nothing pushed to the car's repository or shared.
+- Earlier: 07:31 (L) "once we get the bones of track builder good, we can do the ai line and blow everyones minds"; 09:27 "it can also be
+  coupled to the program"; 09:28 "We could even use my own telemetry to help train them from replays". Brief: `briefs/t180_export_ai_line.md`.
+
+**Start from what is on disk (do not redo it):**
+- `research/t180_car_how_it_works_2026-11-27.md` (the car's source at 4262ded, 11-26): stock AC wheels plus a Lua physics script at
+  333 Hz; at the repository head, a custom AI (`Source/base/data/script_opponent.lua`) that hovers non-player cars along the AI line's
+  POSITIONS only (no speed hint read), `baseSpeed = 600`, clamped 100-1000, grip scaled by `clamp(Data.gForces.y, 1, 4)`; v0.12.0 (installed)
+  has only the stock `ai.ini`. Lines :42, :135-159, :225, :250.
+- The builder's line: `src/export/ailine.js` (t180 main 2406936, and branch `d685-ai-line-guard-a` da00342).
+- AC's load check of a line, measured today: `handback/p-d685-ai-line-guard-A_2026-12-02.md` §2 (D's AC loads lines L's crashes on);
+  the librarian's AC load test, 4 of 4 loaded (`librarian/2026-12-02.md` 13:2x). Track names stay out of committed files.
+- His telemetry tool: `C:\Users\nname\Desktop\blackbox` (its own repository; `fixtureaudit.js` measures how much of each replay is usable).
+  His replays: `Documents\Assetto Corsa\replay`. A replay reader exists: `handback/p-l279-replay-C_2026-12-02.md` (wheel positions per frame).
+
+## Research, five parts in parallel (one pane each; each writes `handback/p-d690-<part>-<pane>_2026-12-02.md`, cites file:line or URL)
+- **R1, the car's AI.** Pull the car's GitHub head again (read-only clone, local). Read `script_opponent.lua` and everything it calls:
+  how it follows the line, what sets its speed, where it gives up (banks past 90°, inverted road, jumps, the apron), what it would need
+  from the line to go fast. Note the licence (what a local copy may do).
+- **R2, what a line can carry.** AC's `fast_lane.ai` format (every field and the extra channels: speed, gas, brake, lateral g, radius,
+  sides), `ai_hints.ini`, `ai/*.ini`, and Custom Shaders Patch's AI extensions (docs, `extension/ext_config.ini` keys). Which of these the
+  stock AI reads, which the car's script reads, which the builder writes today (`ailine.js`). Official docs and CSP's own documentation
+  first; forum posts only marked as such.
+- **R3, his driving as the yardstick.** From his replays and blackbox: on which T-180 tracks he has clean laps, and for one or two, a
+  speed-and-line profile per metre of the road (his own, not another driver's). Name the lap and its time.
+- **R4, AC on D, measured.** With the installed car (v0.12.0, stock AI) and then with a LOCAL copy of the head's `script_opponent.lua`,
+  run AI cars on two of his tracks (one with banks past 90° if the AI line loads there; Elysium-type). Back up `race.ini` first and restore
+  it after every run. Record: does the AI finish a lap, its lap time, where it crashes or stalls (from AC's log and the replay). Nothing
+  of the car is pushed or shared.
+- **R5, learned drivers.** What exists for training a driver in AC (check what "Assetto Corsa Gym" actually is: paper, code, licence,
+  what it needs), Sony's GT Sophy and imitation from human laps, and what it would cost here (data, GPU: D has an RTX card; time). A
+  plain verdict: worth it now, later, or never, and why.
+
+## Then the plan (the librarian, from the five)
+What the builder writes into the line (path, target speed per point, any channel the AI reads) so the AI is fast and stays on the road;
+what stays the car's (and so a proposal at most); the yardstick (AI lap vs his lap, same track); the order of the build. Written as a
+packet with its own TIER, in time for the laptop.
+
+## Then the build, if the plan is ready and the research says it works
+On a t180 branch from main 2406936 (or from da00342 if it builds on the end fix): pushed so the laptop sees it, nothing merged, released
+or installed. The prove-it parts (export files, the AI line's bytes) carry their checks; closed lines change only where the plan says.
+
+NEXT: chair dispatches R1-R5 to five free panes when this ring lands; each pane rings the librarian with its hand-back.
