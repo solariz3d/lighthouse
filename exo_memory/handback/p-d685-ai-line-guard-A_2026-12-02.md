@@ -43,3 +43,121 @@ not both kept as written, and I say "this is wrong" with the evidence.
 - the guard refusing a line of his without naming the point and the reason.
 
 My bias: I want the guard to keep the packet's shape, since the chair and A on L both wrote it that way.
+
+## §2 The result: this is wrong (15:22Z)
+
+**The guard as the packet specifies it refuses lines AC is known to load.** The unwelcome outcome I registered in §1 came true, and it is not
+marginal. "A side ray that finds nothing crashes AC" does not hold on D: AC on D has loaded lines whose side ray finds no mesh of any kind. So I
+built no refusal into the export and committed nothing to the builder. What is on disk is listed in §4.
+
+### 2.1 D's ELYSIUM fixture is refused under all four readings (checked)
+
+- checked: `node $S/firstcrash.js <base> closed test/fixtures/elysium-2026-10-22.t180track` → `crash at 2943 (s 17656.2), side -1`, the same
+  under road/front, road/back, physics-named/front and physics-named/back.
+  - At the empty ray, the nearest road edge is 0.0004 m away in plan and the road is tilted 75.4° there. (`$S` =
+    `C:\Users\nname\AppData\Local\Temp\claude\4589df4838997b56\6fe15f0a-634b-4a04-b5de-8bd96b6b5a4f\scratchpad\d685`; base =
+    `C:\consonance-scratch\a-d685\base`, 2406936 plus the guard file.)
+- checked: `node $S/detail.js <base> closed <elysium> 0 1 2942,2943,2944` → at 2943 the point's normal.y is 0.288. The uphill side ray's road
+  lies **0.13 m above** the ray's start, so the ray starts under the road. That is A on L's second path (a road tilted past about 73°),
+  on ELYSIUM's banking, not on its loop.
+- This is the line pinned in `test/ailine_vertical.test.js` (ELYSIUM_AI). It is the line the 11-21 bar was set from, "the one line AC is
+  known to load" (`handback/p-t180-ai-line-A_2026-11-21.md:7,22`). Packet item 3 asks that it still be written.
+
+### 2.2 Calibration: his installed exports against his own drives (checked; codes only)
+
+I read his 31 installed `t180b_*` exports that carry a line, in place and read-only. They are named x01-x31 here; the code-to-folder list
+stays in `$S/calib_list.local.txt`, local only.
+- checked: `node $S/calib.js <wt> $S/kn5n.cjs $S/calib_list.local.txt` → **26 of 31 refused** under all four readings, 5 load:
+  - all 13 open lines (test exports) at point 0;
+  - all 10 of the ELYSIUM family at 2942 or 2943;
+  - x21 at 313; x23 and x24 at 915.
+- Does AC run this pass every time a track loads? D's `Documents\Assetto Corsa\logs\log.txt` (12-01, a Hotlap, one car, another track)
+  shows `LOOKING FOR … ai/fast_lane.ai` and then `DEBUG TIMER: AISpline::calculateNormals`. checked: so the pass runs on every load, with no
+  AI cars on track. That is the pass the guard replays (the name of today's crash in the brief, line 94).
+- **Seven refused lines that AC loaded on D.** For each, a replay file of that folder is newer than the folder's current
+  `ai/fast_lane.ai`, and D has no crash report since 10-03 (checked: `ls -l` of `replay/` and `logs/` against the lines' mtimes):
+
+| code | the guard says | line written | his replay of it |
+|---|---|---|---|
+| x03 | crash at point 0 (open) | 10-28 09:59 | 10-29 18:21 |
+| x04 | crash at point 0 (open) | 10-28 09:59 | 10-30 20:24, 20:46 |
+| x17 | crash at point 0 (open) | 11-02 18:59 | 11-03 06:26 |
+| x08 | crash at 2942 (ELYSIUM family) | 11-27 13:43 | 11-27 13:48 |
+| x13 | crash at 2942 (ELYSIUM family) | 10-30 18:51 | 10-30 19:30, 19:42, 20:01 |
+| x14 | crash at 2942 (ELYSIUM family) | 11-02 16:33 | 11-02 16:49 |
+| x24 | crash at 915 (near vertical) | 11-02 11:08 | 11-02 11:22 |
+
+- **These are not edge cases of the 1 cm rule.** checked: `node $S/detailkn5all.js <base> $S/kn5n.cjs <list> x17 2 1 0` (every mesh, any
+  name, back faces counted) → at x17's point 0 the empty side ray has **nothing below it at all**, 0.600 m in plan from the nearest road
+  vertex. The same for x03: nothing below, 0.405 m from the road. The miss is real: off the start of the road, as on L's crash.
+- At x08's 2942, the road at the uphill ray is 0.16 m above the ray's start; at x13 and x14, the same 2942. AC loaded all three.
+
+### 2.3 What this says, and what it does not (inferred unless marked)
+
+- inferred: **on D, a side ray that misses does not always crash AC.** L's two dumps show that a miss can crash, at point 0 today and at
+  point 1015 on 11-18. A rule refusing every miss therefore refuses lines that load.
+  - Two readings fit what is measured: the miss crashes only sometimes (on what the code reads after a miss), or AC on L differs from AC
+    on D.
+  - Neither is checked. Telling them apart needs the code reading A did on L, which stays on L.
+  - For L to compare: D's `acs.exe` is 22,890,776 B, dated 2025-06-06, sha256 begins `0df569c840f8303f` (checked: `sha256sum`), with CSP
+    present.
+- inferred: **so the guard cannot be built from the replay alone without leaving out lines that work**: ELYSIUM's own, and most of his
+  tracks.
+  - A form of the guard that only "passes the fixtures" would need a discriminator nobody has measured. Choosing one to make ELYSIUM pass is exactly
+    what §1 registered as degenerating.
+- Not touched by this: moving an open line's first point into the road (packet item 2) removes a miss that HAS crashed AC on L. It costs
+  nothing to a closed line. But whether it stops his crash is now a question for his load (role 3), not for the replay.
+
+### 2.4 Two smaller things the calibration found (checked, for whoever picks this up)
+
+- **The stadium fixture**, a flat lap: refused at 1301 (s 7800.8) under all four readings. The empty side ray lands 0.0001 m from a road
+  triangle's edge, tilt 0.6°, with one mesh nearby. That is a hairline crack inside one road mesh, or the ray landing exactly on its
+  outer edge. Its load in AC is not on record.
+- **x21** (a flat-pitched oval, banked): refused at 313. Its side ray's road lies 0.02 m under the ray's start on a bank of about 73°. The
+  1 cm cross turns that into a miss, because 1 cm across a 73° slope is 3.3 cm of height. The strict side rule is too strict on steep
+  banks, independently of everything above.
+
+## §3 The registration scored
+
+- **P1, P2 (the ends moved in): not run.** They were to be measured after the generator change. That change is written (§4) and unmeasured,
+  because the export in the same tree now carries the unfinished guard.
+- **P3: refuted in its mechanism, and my "seen before" line was wrong.**
+  - ELYSIUM's 2943 is not a centre ray meeting a surface from behind. It is a side ray starting under a road banked past about 73°, under
+    all four readings.
+  - §1's "loads when a surface met from behind is not counted" came from a probe listing that showed the first 8 entries per reading. They
+    were skips, and the crash at 2943 sat further down. Corrected here.
+- **P4 (F7's landing, the edge rule): not run.** It is superseded by 2.2: the misses that AC tolerated are metres-scale, not centimetres.
+- **P5 (a fixture rolled past 73°): not built.** ELYSIUM itself is that fixture, and AC loads it.
+- **The unwelcome outcome: came true**, on ELYSIUM and on seven of his lines.
+- **Degenerating: none of the four signs.** No reading was dropped, no doubt changed, no red row written, and no closed line moved.
+
+## §4 What is on disk, and what is not (checked: `git status --short` in the worktree)
+
+- Builder worktree `C:\consonance-scratch\a-d685\wt`, branch `d685-ai-line-guard-a` at 2406936. **No commit, nothing pushed.** Uncommitted:
+  - `src/export/acrays.js` (new): the replay, ported from `acrays.draft.js` in plain words, its logic unchanged.
+  - `src/export/ailine.js`: `endsIn` with `END_IN_M = 1.5`, 0.6 m reach + 0.01 m doubt + 0.89 m margin, so the ray still lands on road with
+    the start pitched up to 66°; open lines only. It also pulls the last point in (P2). It has no test yet.
+  - `src/export/fromwords.js` and `app/core/exportwords.js`: the refusal wired in, with plain-words message `no-ai-line-load:`. **This is
+    the part §2 says must not land as it is.**
+- `C:\consonance-scratch\a-d685\base`: a detached worktree at 2406936 plus the guard file, used for the probes. It is kept for whoever
+  continues.
+- His files: his AC folder and his Documents were only read, in place. I made no copies, so there are none to delete. The originals of his
+  saved tracks were not opened.
+- The probe scripts are in `$S` (`calib.js`, `detailkn5.js`, `detailkn5all.js`, `firstcrash.js`, `detail.js`, `probe.js`, `kn5n.cjs`).
+  They print codes, counts, metres and booleans.
+- Nothing from the disassembly is in any file I wrote. The function name above is from AC's own log, as the brief already quotes it.
+
+## §5 What I would do next (my view; the call is the chair's and his)
+
+1. **Land only the generator fix**, with a red-first row (an open fixture whose point 0 sits on the road's first row: red on 2406936,
+   green after) and the closed-line byte-equality.
+   - It removes the one miss that has crashed AC twice.
+   - His load in AC of a 0.4.42 open export against the branch's (role 3) is then the test of whether it was the cause. The replay cannot
+     be that test now.
+2. **No refusal guard until a discriminator is measured.** A on L holds the code reading, and §2.2's table is the labelled set:
+   - seven misses that loaded;
+   - L's point 0 and the 11-18 point 1015, which crashed.
+   - The question for L: what in the pass makes L's miss crash, when x17's identical-looking point-0 miss loaded on D? Or is it the
+     AC on L simply a different build from AC on D?
+3. If the chair wants something in the export meanwhile, a **warning, not a refusal**: name the points where the replay finds a miss and
+   leave the line in. Lines that load today keep loading, and he sees where to look if one crashes.
