@@ -68,3 +68,13 @@ evidence, and both the release and whether it waits for the AI-line fix are his 
 
 - `C:\Consonance\t180-wt-l283`, branch `l283-ai-rays` at 1293bee, with an untracked `src/export/acrays.js`. A started it before
   the 07:34 stop. It is left untouched. An untracked file does not travel to D, so A's filing says what is in it.
+
+## Amended 07:4x, after A's §7 (`handback/p-l283-ai-line-A_2026-12-02.md`, git-blob 6b4e0379; §7 read): the known issue's wording
+
+- A found a second way the AI line can crash the game (inferred from geometry, and replayed by the draft guard). On a road
+  tilted past about 73°, open or closed, one of the game's side rays starts under the road. So "on an OPEN track" is too
+  narrow.
+- **Step 5's known issue reads instead, in plain words:** Assetto Corsa can crash while loading an exported track because of
+  its AI line. This is seen on tracks that are not closed loops, and is expected on very steep banking. If it happens, delete
+  the track's `ai/fast_lane.ai` and load again. AI cars will not drive that track until a fix ships.
+- Nothing else in the packet changes.
