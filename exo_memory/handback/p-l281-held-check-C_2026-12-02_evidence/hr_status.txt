@@ -1,0 +1,5 @@
+heavy-run status (C:\Consonance\data), read only:
+  DISK FLOOR: ok — C:\ 453.4 GB free; scratch root C:\Users\zackn\AppData\Local\Temp at least 2.6 GB (the walk was cut short)
+  EXCLUSIVE HOLD: none
+  slot 1: held by 12fb81f6 pid 16780 (pane B: ci-reds-l278 touched files, each alone, since 2026-12-02T12:26:54.237Z)
+  slot 2: held by 6fe15f0a pid 15596 ("l279, since 2026-12-02T12:15:07.150Z)

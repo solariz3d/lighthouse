@@ -1,0 +1,57 @@
+
+=== 313b95a
+ early drag ended -163.5 {"laid":true,"builtFn":true,"builtOffMaxDeg":4.2995,"docRollMaxDegPerM":0.9448,"endDeg":-163.5}
+ rolling drag ended -142.55 {"laid":true,"builtFn":true,"builtOffMaxDeg":0.44,"docRollMaxDegPerM":0.7769,"endDeg":-142.55} msg: 
+  T -90      kept {"from":500,"deg":-90} laid off 0.5246 roll 0.5798 end -90 reshaped true
+  T -100     kept {"from":500,"deg":-100} laid off 0.5189 roll 0.6173 end -100 reshaped true
+  T -120     kept {"from":500,"deg":-120} laid off 0.4846 roll 0.6923 end -120 reshaped true
+  T -130     kept {"from":500,"deg":-130} laid off 0.4637 roll 0.7298 end -130 reshaped true
+  T -140     kept {"from":500,"deg":-140} laid off 0.4447 roll 0.7673 end -140 reshaped true
+  T -142.55  kept {"from":500,"deg":-142.55} laid off 0.44 roll 0.7769 end -142.55 reshaped true
+  T -145     kept {"from":500,"deg":-142.55} laid off 0.44 roll 0.7769 end -142.55 reshaped true
+  T -150     kept {"from":500,"deg":-142.55} laid off 0.44 roll 0.7769 end -142.55 reshaped true
+  T -170     kept {"from":500,"deg":-142.55} laid off 0.44 roll 0.7769 end -142.55 reshaped true
+  T -200     kept {"from":500,"deg":-142.55} laid off 0.44 roll 0.7769 end -142.55 reshaped true
+  T -250     kept {"from":500,"deg":-142.55} laid off 0.44 roll 0.7769 end -142.55 reshaped true
+  T -300     kept {"from":500,"deg":-142.55} laid off 0.44 roll 0.7769 end -142.55 reshaped true
+  T -340     kept {"from":500,"deg":-142.55} laid off 0.44 roll 0.7769 end -142.55 reshaped true
+  T -359     kept {"from":500,"deg":-142.55} laid off 0.44 roll 0.7769 end -142.55 reshaped true
+  T -360     kept {"from":500,"deg":-142.55} laid off 0.44 roll 0.7769 end -142.55 reshaped true
+
+=== 33c54aa
+ early drag ended -163.5 {"laid":true,"builtFn":true,"builtOffMaxDeg":4.2995,"docRollMaxDegPerM":0.9448,"endDeg":-163.5}
+ rolling drag ended -360 {"laid":true,"builtFn":true,"builtOffMaxDeg":0.2154,"docRollMaxDegPerM":1.5923,"endDeg":-360} msg: 
+  T -90      kept {"from":500,"deg":-90} laid off 0.5246 roll 0.5798 end -90 reshaped true
+  T -100     kept {"from":500,"deg":-100} laid off 0.5189 roll 0.6173 end -100 reshaped true
+  T -120     kept {"from":500,"deg":-120} laid off 0.4846 roll 0.6923 end -120 reshaped true
+  T -130     kept {"from":500,"deg":-130} laid off 0.4637 roll 0.7298 end -130 reshaped true
+  T -140     kept {"from":500,"deg":-140} laid off 0.4447 roll 0.7673 end -140 reshaped true
+  T -142.55  kept {"from":500,"deg":-142.55} laid off 0.44 roll 0.7769 end -142.55 reshaped true
+  T -145     kept {"from":500,"deg":-145} laid off 0.4355 roll 0.7861 end -145 reshaped true
+  T -150     kept {"from":500,"deg":-150} laid off 0.4269 roll 0.8048 end -150 reshaped true
+  T -170     kept {"from":500,"deg":-170} laid off 0.3952 roll 0.8798 end -170 reshaped true
+  T -200     kept {"from":500,"deg":-200} laid off 0.3544 roll 0.9923 end -200 reshaped true
+  T -250     kept {"from":500,"deg":-250} laid off 0.2995 roll 1.1798 end -250 reshaped true
+  T -300     kept {"from":500,"deg":-300} laid off 0.2565 roll 1.3673 end -300 reshaped true
+  T -340     kept {"from":500,"deg":-340} laid off 0.2281 roll 1.5173 end -340 reshaped true
+  T -359     kept {"from":500,"deg":-359} laid off 0.216 roll 1.5886 end -359 reshaped true
+  T -360     kept {"from":500,"deg":-360} laid off 0.2154 roll 1.5923 end -360 reshaped true
+
+=== 2406936
+ early drag ended -163.5 {"laid":true,"builtFn":true,"builtOffMaxDeg":4.2995,"docRollMaxDegPerM":0.9448,"endDeg":-163.5}
+ rolling drag ended -360 {"laid":true,"builtFn":true,"builtOffMaxDeg":0.2154,"docRollMaxDegPerM":1.5923,"endDeg":-360} msg: 
+  T -90      kept {"from":500,"deg":-90} laid off 0.5246 roll 0.5798 end -90 reshaped true
+  T -100     kept {"from":500,"deg":-100} laid off 0.5189 roll 0.6173 end -100 reshaped true
+  T -120     kept {"from":500,"deg":-120} laid off 0.4846 roll 0.6923 end -120 reshaped true
+  T -130     kept {"from":500,"deg":-130} laid off 0.4637 roll 0.7298 end -130 reshaped true
+  T -140     kept {"from":500,"deg":-140} laid off 0.4447 roll 0.7673 end -140 reshaped true
+  T -142.55  kept {"from":500,"deg":-142.55} laid off 0.44 roll 0.7769 end -142.55 reshaped true
+  T -145     kept {"from":500,"deg":-145} laid off 0.4355 roll 0.7861 end -145 reshaped true
+  T -150     kept {"from":500,"deg":-150} laid off 0.4269 roll 0.8048 end -150 reshaped true
+  T -170     kept {"from":500,"deg":-170} laid off 0.3952 roll 0.8798 end -170 reshaped true
+  T -200     kept {"from":500,"deg":-200} laid off 0.3544 roll 0.9923 end -200 reshaped true
+  T -250     kept {"from":500,"deg":-250} laid off 0.2995 roll 1.1798 end -250 reshaped true
+  T -300     kept {"from":500,"deg":-300} laid off 0.2565 roll 1.3673 end -300 reshaped true
+  T -340     kept {"from":500,"deg":-340} laid off 0.2281 roll 1.5173 end -340 reshaped true
+  T -359     kept {"from":500,"deg":-359} laid off 0.216 roll 1.5886 end -359 reshaped true
+  T -360     kept {"from":500,"deg":-360} laid off 0.2154 roll 1.5923 end -360 reshaped true

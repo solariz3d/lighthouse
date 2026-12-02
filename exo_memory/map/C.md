@@ -2117,3 +2117,7 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 ## 2026-12-02 — L279 control: on his banked bowl track v0.4.41 laid both aprons along the road's section lateral, 15.5° under the cupped edge on both sides (mirrors in the road frame); 0.4.42 turns each by its side's signed roll, so the low side lies 0.48° from the road at 15° of bank and above it past that; forcing that roll to 0 in memory gives back v0.4.41's apron exactly (84/84), so A's underskin.js:105/:116 are the cause and apron.js:202 is not
 - Evidence: `exo_memory/handback/p-l279-control-C_2026-12-02_evidence/st_table.txt`, `rc_cmp.txt`, `mir_cmp.txt` (112/112 mirrored).
 - Hand-back: `exo_memory/handback/p-l279-control-C_2026-12-02.md`
+
+## 2026-12-02 — L281 held check: since 33c54aa the core lays an extra bank on his p2 (rolling piece) down to −360° and the built road stays within 0.2154° of it (33c54aa's own bar 0.5°), so the row's drag ends at −360 correctly under that rule; the hold still engages where the core refuses (early piece held at −163.5 on all three trees); the stale line is the row's assertion core-extra-bank-drag-cost.test.js:117, written 4 days before 33c54aa
+- Evidence: `exo_memory/handback/p-l281-held-check-C_2026-12-02_evidence/m_table.txt`, `me_table.txt`, `his281.txt`.
+- Hand-back: `exo_memory/handback/p-l281-held-check-C_2026-12-02.md`

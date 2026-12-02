@@ -1,0 +1,12 @@
+1:x unparsed BAD_DOC BAD_DOC BAD_DOC
+4:24 L 256.94 bank 38.56 -> 0 range 0 61.38 roll max 0.765 deg/m | built off max (deg) 313b95a / 33c54aa / 2406936: 3.7074 / 3.7074 / 3.7074  reshaped true true true
+4:37 L 470 bank 0 -> 0 range 0 64.99 roll max 0.788 deg/m | built off max (deg) 313b95a / 33c54aa / 2406936: 2.5643 / 2.5643 / 2.5643  reshaped true true true
+5:1 L 300 bank 0 -> 26 range -27 26.14 roll max 0.7 deg/m | built off max (deg) 313b95a / 33c54aa / 2406936: 3.8185 / 3.8185 / 3.8185  reshaped true true true
+6:1 L 300 bank 0 -> 26 range -27 26.14 roll max 0.7 deg/m | built off max (deg) 313b95a / 33c54aa / 2406936: 3.8185 / 3.8185 / 3.8185  reshaped true true true
+7:1 L 200 bank 0 -> 26 range -27 26 roll max 0.952 deg/m | built off max (deg) 313b95a / 33c54aa / 2406936: 1.2981 / 1.2981 / 1.2981  reshaped true true true
+8:1 L 1000 bank 0 -> 4.58 range 0 80 roll max 0.283 deg/m | built off max (deg) 313b95a / 33c54aa / 2406936: 2.6775 / 2.6775 / 2.6775  reshaped true true true
+10:1 L 1000 bank 0 -> -50 range -52.28 19.73 roll max 0.236 deg/m | built off max (deg) 313b95a / 33c54aa / 2406936: 0.0743 / 0.0743 / 0.0743  reshaped true true true
+11:1 L 1000 bank 0 -> 0 range -2.21 27.46 roll max 0.137 deg/m | built off max (deg) 313b95a / 33c54aa / 2406936: 0.0735 / 0.0735 / 0.0735  reshaped true true true
+13:1 L 2500 bank 0 -> 28.6 range 0 41.77 roll max 0.369 deg/m | built off max (deg) 313b95a / 33c54aa / 2406936: 12.2656 / 12.2656 / 12.2656  reshaped true true true
+16:1 L 1000 bank 0 -> -80 range -80 50 roll max 0.442 deg/m | built off max (deg) 313b95a / 33c54aa / 2406936: 18.9987 / 18.9987 / 18.9987  reshaped true true true
+17:x unparsed BAD_DOC BAD_DOC BAD_DOC
