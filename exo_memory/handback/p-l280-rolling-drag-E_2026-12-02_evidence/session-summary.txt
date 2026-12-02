@@ -1,0 +1,5 @@
+A 2406936 ratios 1.87 1.8 1.75 1.9 2.03 1.92 2.06 2.17 | median 1.910 max 2.17 | red 3 of 8 | rolling p95 median 8.149999999999999 | early p95 4.5 4.6 4.4 4 4 4.2 3.7 3.8 median 4.1
+B l280 ratios 2.05 1.52 1.72 1.76 1.55 1.67 1.71 1.5 | median 1.690 max 2.05 | red 1 of 8 | rolling p95 median 6.95 | early p95 3.8 4.4 3.9 3.9 4.5 4.2 4.1 4.5 median 4.15
+early p95 B vs A: 1.2%
+rolling p95 B vs A: -14.7%
+pairs where B < A: 7 of 8

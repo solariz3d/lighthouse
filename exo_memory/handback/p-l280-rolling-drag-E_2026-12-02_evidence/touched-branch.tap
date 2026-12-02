@@ -1,0 +1,3080 @@
+TAP version 13
+# Subtest: row 1: the flow box with three marks gives the contract's call exactly; blank ats are spread evenly between the marks either side of them
+ok 1 - row 1: the flow box with three marks gives the contract's call exactly; blank ats are spread evenly between the marks either side of them
+  ---
+  duration_ms: 171.9531
+  type: 'test'
+  ...
+# Subtest: row 2: unticked, every call lays today's document to the byte, over a matrix of length, bank, early, extra rows and a corner (pinned on 57e4b1c)
+ok 2 - row 2: unticked, every call lays today's document to the byte, over a matrix of length, bank, early, extra rows and a corner (pinned on 57e4b1c)
+  ---
+  duration_ms: 409.3847
+  type: 'test'
+  ...
+# Subtest: row 3: the flow box and its marks survive: Undo gives them back, and the piece saved, closed and reopened is the same bytes and passes through each mark
+ok 3 - row 3: the flow box and its marks survive: Undo gives them back, and the piece saved, closed and reopened is the same bytes and passes through each mark
+  ---
+  duration_ms: 121.7183
+  type: 'test'
+  ...
+# Subtest: row 4: mirror negates the marks: the piece the panel laid, saved and inserted mirrored, banks the exact negative and passes through each mark's negative
+ok 4 - row 4: mirror negates the marks: the piece the panel laid, saved and inserted mirrored, banks the exact negative and passes through each mark's negative
+  ---
+  duration_ms: 65.5852
+  type: 'test'
+  ...
+# Subtest: row 5: a refusal of the flowing bank reaches the panel in the core's own words, naming the mark and the room it needs; Extend adds nothing
+ok 5 - row 5: a refusal of the flowing bank reaches the panel in the core's own words, naming the mark and the room it needs; Extend adds nothing
+  ---
+  duration_ms: 839.3423
+  type: 'test'
+  ...
+# Subtest: row 6: during a drag the panel asks only whether the flowing bank lays (roomSearch: false on every question); the release asks whole, and its refusal names the room
+ok 6 - row 6: during a drag the panel asks only whether the flowing bank lays (roomSearch: false on every question); the release asks whole, and its refusal names the room
+  ---
+  duration_ms: 639.8066
+  type: 'test'
+  ...
+# Subtest: row 1: bankLapWith over a lap closed by close() is byte for byte D473's (a4bfe52) on four public laps
+ok 7 - row 1: bankLapWith over a lap closed by close() is byte for byte D473's (a4bfe52) on four public laps
+  ---
+  duration_ms: 2161.1056
+  type: 'test'
+  ...
+# Subtest: row 2: Close's own press (runCloseBest, which banks the lap it closes) is byte for byte D473's (a4bfe52) on the two public laps that close that way
+ok 8 - row 2: Close's own press (runCloseBest, which banks the lap it closes) is byte for byte D473's (a4bfe52) on the two public laps that close that way
+  ---
+  duration_ms: 9482.6644
+  type: 'test'
+  ...
+# Subtest: Bank the lap pressed again on a lap it has just banked changes nothing (no second undo step, every bank channel as the first press left it)
+ok 9 - Bank the lap pressed again on a lap it has just banked changes nothing (no second undo step, every bank channel as the first press left it)
+  ---
+  duration_ms: 640.8714
+  type: 'test'
+  ...
+# Subtest: D642: dragging the extra bank back toward level on his p2 (a moving first ramp), the first time, costs a move within 2 × the same drag with the bank early (p95)
+not ok 10 - D642: dragging the extra bank back toward level on his p2 (a moving first ramp), the first time, costs a move within 2 × the same drag with the bank early (p95)
+  ---
+  duration_ms: 1687.0834
+  type: 'test'
+  location: 'C:\\Consonance\\t180-wt-e-l280\\app\\test\\core-extra-bank-drag-cost.test.js:94:1'
+  failureType: 'testCodeFailure'
+  error: "the rolling drag's p95 is 12.3 ms a move, the early drag's 5.4 ms: 2.27 ×, over 2 ×"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\Consonance\t180-wt-e-l280\app\test\core-extra-bank-drag-cost.test.js:101:10)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# rolling (first drag) p95 12.3 ms a move, early p95 5.4 ms: 2.27 ×; both ended at -12.63°
+# Subtest: D642: dragging the extra bank on past what fits, the first time, costs a move within 2 × the same drag with the bank early (p95)
+not ok 11 - D642: dragging the extra bank on past what fits, the first time, costs a move within 2 × the same drag with the bank early (p95) # TODO the drag past what fits builds one probe road a move, as the row at the top (the core's probe cost): a timing row, read by hand
+  ---
+  duration_ms: 1198.1284
+  type: 'test'
+  location: 'C:\\Consonance\\t180-wt-e-l280\\app\\test\\core-extra-bank-drag-cost.test.js:112:1'
+  failureType: 'testCodeFailure'
+  error: "the rolling drag's p95 is 28.9 ms a move, the early drag's 4.6 ms: 6.23 ×, over 2 ×"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\Consonance\t180-wt-e-l280\app\test\core-extra-bank-drag-cost.test.js:118:10)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# rolling (first drag, past what fits) p95 28.9 ms a move, early p95 4.6 ms: 6.23 ×; rolling ended at -360°, early at -163.5°
+# Subtest: D642: on the early piece, the extra bank dragged on past what fits is held short of where the pointer went, at −163.5°, and the core lays what it keeps
+ok 12 - D642: on the early piece, the extra bank dragged on past what fits is held short of where the pointer went, at −163.5°, and the core lays what it keeps
+  ---
+  duration_ms: 292.7538
+  type: 'test'
+  ...
+# early piece: the drag ended at -163.5°; the core: laid
+# Subtest: D642: on the rolling piece, the extra bank dragged on past −142.55° is laid, and its built bank stays within 0.5° of the document
+ok 13 - D642: on the rolling piece, the extra bank dragged on past −142.55° is laid, and its built bank stays within 0.5° of the document
+  ---
+  duration_ms: 567.7414
+  type: 'test'
+  ...
+# rolling piece: the drag ended at -360° (from 500 m); the built bank is at most 0.2154° off the document
+# Subtest: D642: his p2's extra bank still reaches −88.45° from 500 (the bank-back he asked for), laid by the core
+ok 14 - D642: his p2's extra bank still reaches −88.45° from 500 (the bank-back he asked for), laid by the core
+  ---
+  duration_ms: 78.9293
+  type: 'test'
+  ...
+# Subtest: D642 3j: his p2's extra bank mark, dragged across 420-540 through the panel, lays at every from the panel keeps
+ok 15 - D642 3j: his p2's extra bank mark, dragged across 420-540 through the panel, lays at every from the panel keeps
+  ---
+  duration_ms: 2582.136
+  type: 'test'
+  ...
+# kept 121 distinct froms; refused 0
+# Subtest: D642: after his p2 (his p2: a −90 corner, then the extra +180 from 500; bank 88.45, cup 15.5, width 31) is placed, the next piece's ghost is built, so its handles are there to add to
+ok 16 - D642: after his p2 (his p2: a −90 corner, then the extra +180 from 500; bank 88.45, cup 15.5, width 31) is placed, the next piece's ghost is built, so its handles are there to add to
+  ---
+  duration_ms: 543.2291
+  type: 'test'
+  ...
+# Subtest: D642: after his p2 (the same piece with no extra turn; bank 88.45, cup 15.5, width 31) is placed, the next piece's ghost is built, so its handles are there to add to
+ok 17 - D642: after his p2 (the same piece with no extra turn; bank 88.45, cup 15.5, width 31) is placed, the next piece's ghost is built, so its handles are there to add to
+  ---
+  duration_ms: 282.9373
+  type: 'test'
+  ...
+# Subtest: L264: after a width brush at the head, three Extends with the width left as shown each end at the head's width, level (19.1 brushed +1.37: 20.463 m)
+ok 18 - L264: after a width brush at the head, three Extends with the width left as shown each end at the head's width, level (19.1 brushed +1.37: 20.463 m)
+  ---
+  duration_ms: 107.5727
+  type: 'test'
+  ...
+# Subtest: L264: the held width joins the brushed road with no kink (value and slope continuous), stays within 5 mm of the head's width and is on it from 40 m; 400 m and 10 m pieces too
+ok 19 - L264: the held width joins the brushed road with no kink (value and slope continuous), stays within 5 mm of the head's width and is on it from 40 m; 400 m and 10 m pieces too
+  ---
+  duration_ms: 66.2028
+  type: 'test'
+  ...
+# Subtest: L264: a width TYPED after a brush still goes where it is typed (22, and 20.46 as the field shows it)
+ok 20 - L264: a width TYPED after a brush still goes where it is typed (22, and 20.46 as the field shows it)
+  ---
+  duration_ms: 37.7959
+  type: 'test'
+  ...
+# Subtest: L264: a level head is not touched: Extend with the width left as shown lays every width control point at the head's width, as before
+ok 21 - L264: a level head is not touched: Extend with the width left as shown lays every width control point at the head's width, as before
+  ---
+  duration_ms: 13.6552
+  type: 'test'
+  ...
+# Subtest: L264: only the width is held: the turn and the climb, and the bank, cup, edges and right width, brushed at the head, go on at the head's rate as before
+ok 22 - L264: only the width is held: the turn and the climb, and the bank, cup, edges and right width, brushed at the head, go on at the head's rate as before
+  ---
+  duration_ms: 208.1395
+  type: 'test'
+  ...
+# Subtest: L268: after every head of E's table the held width is within 1 mm of the head's from the end of its ramp (the first knot span, 20 m) on
+ok 23 - L268: after every head of E's table the held width is within 1 mm of the head's from the end of its ramp (the first knot span, 20 m) on
+  ---
+  duration_ms: 241.3118
+  type: 'test'
+  ...
+# Subtest: L268: after every head of E's table the hold keeps a smooth joint, ends exactly at the head's width, level, and still goes past it the way the head was heading
+ok 24 - L268: after every head of E's table the hold keeps a smooth joint, ends exactly at the head's width, level, and still goes past it the way the head was heading
+  ---
+  duration_ms: 210.576
+  type: 'test'
+  ...
+# Subtest: L268: a held width beside a typed bank, cup or edge on a short piece keeps the knots the bank piece has, so the ramp lays within a few tenths of its quintic
+ok 25 - L268: a held width beside a typed bank, cup or edge on a short piece keeps the knots the bank piece has, so the ramp lays within a few tenths of its quintic
+  ---
+  duration_ms: 5.4951
+  type: 'test'
+  ...
+# Subtest: D678: after a width brush, Turn by -90 over 200 lays the same path as from a level head (the hold does not move the turn)
+ok 26 - D678: after a width brush, Turn by -90 over 200 lays the same path as from a level head (the hold does not move the turn)
+  ---
+  duration_ms: 56.0991
+  type: 'test'
+  ...
+# Subtest: D678: after a width brush, a corner of 30 with an extra 20 from 50, or from 10 (inside the hold), lays the same path as from a level head
+ok 27 - D678: after a width brush, a corner of 30 with an extra 20 from 50, or from 10 (inside the hold), lays the same path as from a level head
+  ---
+  duration_ms: 81.6208
+  type: 'test'
+  ...
+# Subtest: D678: after a width brush, Sharp -60 R40 ramp 8 lays the same path as from a level head
+ok 28 - D678: after a width brush, Sharp -60 R40 ramp 8 lays the same path as from a level head
+  ---
+  duration_ms: 307.9183
+  type: 'test'
+  ...
+# Subtest: D678: after a width brush, Turn by and the corner list still hold the width: within 1 mm of the head's from 20 m on, ending there level, the joint smooth
+ok 29 - D678: after a width brush, Turn by and the corner list still hold the width: within 1 mm of the head's from 20 m on, ending there level, the joint smooth
+  ---
+  duration_ms: 75.9681
+  type: 'test'
+  ...
+# Subtest: D678: after a steep grab or a brush, Sharp ramp 1 leaves the head at the head's width slope, within half a stored step of width over a third of its first knot span
+ok 30 - D678: after a steep grab or a brush, Sharp ramp 1 leaves the head at the head's width slope, within half a stored step of width over a third of its first knot span
+  ---
+  duration_ms: 432.2417
+  type: 'test'
+  ...
+# Subtest: row 1: a 1,000 m turn dragged in every look: the work frames' p95 is within one frame at 165 Hz (6.0 ms)
+ok 31 - row 1: a 1,000 m turn dragged in every look: the work frames' p95 is within one frame at 165 Hz (6.0 ms)
+  ---
+  duration_ms: 37376.6
+  type: 'test'
+  ...
+# p95 ms by look: {"aqua":[5.4],"skyline":[5.3],"glass":[4.6],"aurora":[4.6],"sigil":[4.5]}
+# Subtest: row 2: a 2,000 m turn dragged in every look: p95 within one frame at 165 Hz (6.0 ms)
+ok 32 - row 2: a 2,000 m turn dragged in every look: p95 within one frame at 165 Hz (6.0 ms)
+  ---
+  duration_ms: 38006.6852
+  type: 'test'
+  ...
+# p95 ms by look: {"aqua":[5],"skyline":[5.8],"glass":[5.7],"aurora":[5.1],"sigil":[5.6]}
+# Subtest: row 3: a 1,000 m and a 2,000 m piece stretched by its length handle: p95 within one frame at 165 Hz (6.0 ms)
+not ok 33 - row 3: a 1,000 m and a 2,000 m piece stretched by its length handle: p95 within one frame at 165 Hz (6.0 ms)
+  ---
+  duration_ms: 29516.3978
+  type: 'test'
+  location: 'C:\\Consonance\\t180-wt-e-l280\\app\\test\\drag-frame.test.js:133:1'
+  failureType: 'testCodeFailure'
+  error: 'aqua, a 2000 m stretch drag: p95 6.2 / 6.3 ms (median 3.9 / 3.7), over 6 ms'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\Consonance\t180-wt-e-l280\app\test\drag-frame.test.js:135:143)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: row 4: past the ordinary range the drag adapts and does not stall: a 20,000 m turn's p95 stays under 40 ms, at 20 or more rebuilds a second
+ok 34 - row 4: past the ordinary range the drag adapts and does not stall: a 20,000 m turn's p95 stays under 40 ms, at 20 or more rebuilds a second
+  ---
+  duration_ms: 11162.7696
+  type: 'test'
+  ...
+# 20,000 m: p95 12 ms, 63.3 rebuilds a second
+# Subtest: row 5: the release is the exact road: a few hundred stations while the handle is held, a station every 2 m the moment it is let go
+ok 35 - row 5: the release is the exact road: a few hundred stations while the handle is held, a station every 2 m the moment it is let go
+  ---
+  duration_ms: 7569.0655
+  type: 'test'
+  ...
+# ghost stations during the drag 97, after the release 1001
+# Subtest: row 6: a 1,000 m piece with bank, cup and edge typed, stretched by its length handle: p95 within 0.4.19's cost with margin (13.4 ms)
+ok 36 - row 6: a 1,000 m piece with bank, cup and edge typed, stretched by its length handle: p95 within 0.4.19's cost with margin (13.4 ms)
+  ---
+  duration_ms: 7504.7103
+  type: 'test'
+  ...
+# p95 11.9 ms, 108.0 rebuilds a second
+# Subtest: row 7: a 1,000 m piece with a left edge typed, turned after a placed piece: p95 within one frame at 144 Hz (6.9 ms)
+ok 37 - row 7: a 1,000 m piece with a left edge typed, turned after a placed piece: p95 within one frame at 144 Hz (6.9 ms)
+  ---
+  duration_ms: 21151.8421
+  type: 'test'
+  ...
+# p95 7.9 / 6.7 ms (median 3.6 / 3.0), 124.0 / 124.3 work frames a second
+# Subtest: row 8: a 1,000 m piece with a left edge typed, stretched on an empty track: the page works only on a move (at most 120 work frames a second), p95 within one frame at 144 Hz (6.9 ms)
+not ok 38 - row 8: a 1,000 m piece with a left edge typed, stretched on an empty track: the page works only on a move (at most 120 work frames a second), p95 within one frame at 144 Hz (6.9 ms)
+  ---
+  duration_ms: 14804.9446
+  type: 'test'
+  location: 'C:\\Consonance\\t180-wt-e-l280\\app\\test\\drag-frame.test.js:187:1'
+  failureType: 'testCodeFailure'
+  error: 'aqua, a 1000 m stretch with a left edge typed on an empty track drag: p95 10.2 / 10.0 ms (median 3.4 / 3.5), over 6.9 ms, 73.7 / 77.3 work frames a second (at most 120)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    edgeRow (C:\Consonance\t180-wt-e-l280\app\test\drag-frame.test.js:175:10)
+    async TestContext.<anonymous> (C:\Consonance\t180-wt-e-l280\app\test\drag-frame.test.js:188:3)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# p95 10.2 / 10.0 ms (median 3.4 / 3.5), 73.7 / 77.3 work frames a second
+# Subtest: row 9: after 21 km whose last piece still rolls at its end (his 88.45°), the next piece stretched by its length handle: p95 at most 2 x the same drag with that piece flat (a proposed bar)
+ok 39 - row 9: after 21 km whose last piece still rolls at its end (his 88.45°), the next piece stretched by its length handle: p95 at most 2 x the same drag with that piece flat (a proposed bar)
+  ---
+  duration_ms: 37158.4546
+  type: 'test'
+  ...
+# p95 rolling 59.0 ms, flat 42.3 ms (1.39 x)
+# Subtest: row 1: toSegments: segMFor absent or undefined is the same segments; a piece with its own chord length is that many chords of the same length in all
+ok 40 - row 1: toSegments: segMFor absent or undefined is the same segments; a piece with its own chord length is that many chords of the same length in all
+  ---
+  duration_ms: 149.9343
+  type: 'test'
+  ...
+# Subtest: row 2: the coarse ghost: few chords whatever the length, the placed pieces' segments the same objects, the same end of road, and a short piece unchanged
+ok 41 - row 2: the coarse ghost: few chords whatever the length, the placed pieces' segments the same objects, the same end of road, and a short piece unchanged
+  ---
+  duration_ms: 1847.1554
+  type: 'test'
+  ...
+# Subtest: row 3: the release is byte for byte what it was: the placed mesh and two full ghosts hash to what c2d7cb5 (0.4.7) made
+ok 42 - row 3: the release is byte for byte what it was: the placed mesh and two full ghosts hash to what c2d7cb5 (0.4.7) made
+  ---
+  duration_ms: 301.1386
+  type: 'test'
+  ...
+# Subtest: row 4: the cheap ghost: at most 64 stations on its new piece, the same end, the placed path and mesh untouched, a full ghost after it the full ghost, the handles where the full ghost's are
+ok 43 - row 4: the cheap ghost: at most 64 stations on its new piece, the same end, the placed path and mesh untouched, a full ghost after it the full ghost, the handles where the full ghost's are
+  ---
+  duration_ms: 497.8634
+  type: 'test'
+  ...
+# Subtest: row 5: the documents are byte for byte what they were: pieces placed and corners solved, hashed (taken at c2d7cb5; since L264 the corners' width holds the head's), and basisN is basis, channelValue is channelAt(...).v, and extendCorner answers the same fields with the same object
+ok 44 - row 5: the documents are byte for byte what they were: pieces placed and corners solved, hashed (taken at c2d7cb5; since L264 the corners' width holds the head's), and basisN is basis, channelValue is channelAt(...).v, and extendCorner answers the same fields with the same object
+  ---
+  duration_ms: 266.1924
+  type: 'test'
+  ...
+# Subtest: row 6 (E's review §0): a kept answer is never handed back across a non-finite number: kh null kept, then kh NaN, Infinity or -Infinity refused by name, as on a fresh document
+ok 45 - row 6 (E's review §0): a kept answer is never handed back across a non-finite number: kh null kept, then kh NaN, Infinity or -Infinity refused by name, as on a fresh document
+  ---
+  duration_ms: 145.856
+  type: 'test'
+  ...
+# Subtest: row 7 (E's review §1b): a document frozen at the top only, its pieces array open, keeps no answer, so an edit in place is answered afresh
+ok 46 - row 7 (E's review §1b): a document frozen at the top only, its pieces array open, keeps no answer, so an edit in place is answered afresh
+  ---
+  duration_ms: 15.1711
+  type: 'test'
+  ...
+# Subtest: D642 1: after his piece, 88.45° over 1,000 m still rolling at its end, then a 100 m straight, the next piece gets a ghost, and it is what placing builds from the first re-laid segment on
+ok 47 - D642 1: after his piece, 88.45° over 1,000 m still rolling at its end, then a 100 m straight, the next piece gets a ghost, and it is what placing builds from the first re-laid segment on
+  ---
+  duration_ms: 342.1688
+  type: 'test'
+  ...
+# Subtest: D642 2: after a D626 corkscrew, −90° over 250 m, then −90° more over 250 m (a carried joint), the next piece gets a ghost, and it is what placing builds from the first re-laid segment on
+ok 48 - D642 2: after a D626 corkscrew, −90° over 250 m, then −90° more over 250 m (a carried joint), the next piece gets a ghost, and it is what placing builds from the first re-laid segment on
+  ---
+  duration_ms: 180.2213
+  type: 'test'
+  ...
+# Subtest: D642 3: such a ghost leaves the placed track as it was (the same path and mesh, the same stations; the placed document updates as 'same')
+ok 49 - D642 3: such a ghost leaves the placed track as it was (the same path and mesh, the same stations; the placed document updates as 'same')
+  ---
+  duration_ms: 141.6162
+  type: 'test'
+  ...
+# Subtest: D642 4: a candidate that changes a piece before the last placed one is refused by name
+ok 50 - D642 4: a candidate that changes a piece before the last placed one is refused by name
+  ---
+  duration_ms: 199.9933
+  type: 'test'
+  ...
+# Subtest: D642 5: after a piece that ends at rest the ghost is the copy-and-extend one, as before (no re-laid tail)
+ok 51 - D642 5: after a piece that ends at rest the ghost is the copy-and-extend one, as before (no re-laid tail)
+  ---
+  duration_ms: 155.4557
+  type: 'test'
+  ...
+# Subtest: D642 6: a candidate whose last placed piece truly moves (its turn, climb or length on one segment) is refused by name; a roll alone is taken
+ok 52 - D642 6: a candidate whose last placed piece truly moves (its turn, climb or length on one segment) is refused by name; a roll alone is taken
+  ---
+  duration_ms: 289.9891
+  type: 'test'
+  ...
+# Subtest: D642 7: on a 21 km track the re-laid ghost grows its path only from the re-laid segment on (its work under a tenth of a full build)
+ok 53 - D642 7: on a 21 km track the re-laid ghost grows its path only from the re-laid segment on (its work under a tenth of a full build)
+  ---
+  duration_ms: 7941.1277
+  type: 'test'
+  ...
+# Subtest: row 1: mergeChords makes a piece's 2 m chords a few long ones, within the heading cap, never across two pieces or a gap; one chord is the very same object
+ok 54 - row 1: mergeChords makes a piece's 2 m chords a few long ones, within the heading cap, never across two pieces or a gap; one chord is the very same object
+  ---
+  duration_ms: 207.0758
+  type: 'test'
+  ...
+# Subtest: row 2: a drag step builds nothing placed: how "drag", the placed path and mesh the very ones, every other batch the placed one, the window a few dozen chords; the release equals a fresh build
+ok 55 - row 2: a drag step builds nothing placed: how "drag", the placed path and mesh the very ones, every other batch the placed one, the window a few dozen chords; the release equals a fresh build
+  ---
+  duration_ms: 296.0018
+  type: 'test'
+  ...
+# Subtest: row 3: a route step on an OPEN track moves the road after the window as one piece, the placed vertex arrays within 2 cm of an exact build
+ok 56 - row 3: a route step on an OPEN track moves the road after the window as one piece, the placed vertex arrays within 2 cm of an exact build
+  ---
+  duration_ms: 249.492
+  type: 'test'
+  ...
+# Subtest: row 4: a route step on a CLOSED lap leaves it open while the drag lasts: the joint's seam hidden, the gap a line from the moved end to the start
+ok 57 - row 4: a route step on a CLOSED lap leaves it open while the drag lasts: the joint's seam hidden, the gap a line from the moved end to the start
+  ---
+  duration_ms: 366.8339
+  type: 'test'
+  ...
+# Subtest: row 5: a hill (Grab, the lift): the window is the brush's span, and the ghost stands on the hill
+ok 58 - row 5: a hill (Grab, the lift): the window is the brush's span, and the ghost stands on the hill
+  ---
+  duration_ms: 254.1802
+  type: 'test'
+  ...
+# Subtest: row 6: coarsen keeps a frozen segment frozen (A's D421 §1.3), so the track model keys its coarse copy once; an unfrozen segment stays unfrozen
+ok 59 - row 6: coarsen keeps a frozen segment frozen (A's D421 §1.3), so the track model keys its coarse copy once; an unfrozen segment stays unfrozen
+  ---
+  duration_ms: 138.9149
+  type: 'test'
+  ...
+# Subtest: row 7: the renderer draws a moved batch (xform) from its baked chunk under the move: a new move uploads nothing, and the picture is the one the moved matrices give
+ok 60 - row 7: the renderer draws a moved batch (xform) from its baked chunk under the move: a new move uploads nothing, and the picture is the one the moved matrices give
+  ---
+  duration_ms: 287.2388
+  type: 'test'
+  ...
+# Subtest: row 1: the centre, |u| under 0.2: height on a lift, sideways out and in
+ok 61 - row 1: the centre, |u| under 0.2: height on a lift, sideways out and in
+  ---
+  duration_ms: 0.7832
+  type: 'test'
+  ...
+# Subtest: row 2: u 0.2 is the cup zone: a boundary belongs to the outer zone
+ok 62 - row 2: u 0.2 is the cup zone: a boundary belongs to the outer zone
+  ---
+  duration_ms: 0.1788
+  type: 'test'
+  ...
+# Subtest: row 3: the cup zone lifts the cup on a cup piece and banks a flat one; it takes no out-and-in; Alt is bank
+ok 63 - row 3: the cup zone lifts the cup on a cup piece and banks a flat one; it takes no out-and-in; Alt is bank
+  ---
+  duration_ms: 0.69
+  type: 'test'
+  ...
+# Subtest: row 4: an edge piece (s 0.64): the edge zone lifts that side's edge and moves the edge start; just inside s is the cup zone
+ok 64 - row 4: an edge piece (s 0.64): the edge zone lifts that side's edge and moves the edge start; just inside s is the cup zone
+  ---
+  duration_ms: 0.1566
+  type: 'test'
+  ...
+# Subtest: row 5: an edge piece whose edge starts at 0.95 has no edge zone: u 0.92 is the rim
+ok 65 - row 5: an edge piece whose edge starts at 0.95 has no edge zone: u 0.92 is the rim
+  ---
+  duration_ms: 0.1241
+  type: 'test'
+  ...
+# Subtest: row 6: the rim, 0.9 to 1.25: width out and in, and the side's lift by piece kind
+ok 66 - row 6: the rim, 0.9 to 1.25: width out and in, and the side's lift by piece kind
+  ---
+  duration_ms: 0.1356
+  type: 'test'
+  ...
+# Subtest: row 7: off the road there is no zone (the key's tool takes the press)
+ok 67 - row 7: off the road there is no zone (the key's tool takes the press)
+  ---
+  duration_ms: 0.1301
+  type: 'test'
+  ...
+# Subtest: row 8: with Alt the zone is one channel, any direction: sideways at the centre, bank anywhere off it
+ok 68 - row 8: with Alt the zone is one channel, any direction: sideways at the centre, bank anywhere off it
+  ---
+  duration_ms: 0.1823
+  type: 'test'
+  ...
+# Subtest: row 9 (property): never a re-route: no zone at any u, on any piece, with any modifiers, names kh, kv or length
+ok 69 - row 9 (property): never a re-route: no zone at any u, on any piece, with any modifiers, names kh, kv or length
+  ---
+  duration_ms: 4.8027
+  type: 'test'
+  ...
+# Subtest: row 10: axisOf: the axis a drag lies closer to wins; lift wins a tie; a road seen edge-on is out and in; a lift-only zone is always lift
+ok 70 - row 10: axisOf: the axis a drag lies closer to wins; lift wins a tie; a road seen edge-on is out and in; a lift-only zone is always lift
+  ---
+  duration_ms: 0.5172
+  type: 'test'
+  ...
+# Subtest: row 11: dotStations thins the run's stations to 100 m (or the radius) and 24 px, drops those behind the camera, caps at 40, keeps the ends, and is stable
+ok 71 - row 11: dotStations thins the run's stations to 100 m (or the radius) and 24 px, drops those behind the camera, caps at 40, keeps the ends, and is stable
+  ---
+  duration_ms: 0.9424
+  type: 'test'
+  ...
+# Subtest: row 12: glyphOf: the glyph a zone shows, and the mark at the hit's u (a pair stands at its own place)
+ok 72 - row 12: glyphOf: the glyph a zone shows, and the mark at the hit's u (a pair stands at its own place)
+  ---
+  duration_ms: 0.3067
+  type: 'test'
+  ...
+# Subtest: row 13a: pickAcross on a straight flat 32 m road, from above: the left rim reads u +1, the centre 0, the right rim -1; pickAt misses the rims
+ok 73 - row 13a: pickAcross on a straight flat 32 m road, from above: the left rim reads u +1, the centre 0, the right rim -1; pickAt misses the rims
+  ---
+  duration_ms: 21.5605
+  type: 'test'
+  ...
+# Subtest: row 13b: at the centreline pickAcross keeps pickAt's s, pos and px (the labels read the same); far off the road it is null
+ok 74 - row 13b: at the centreline pickAcross keeps pickAt's s, pos and px (the labels read the same); far off the road it is null
+  ---
+  duration_ms: 7.3305
+  type: 'test'
+  ...
+# Subtest: row 13c: a cup section: u is the share along its arc, so a point halfway up the cup's side reads about 0.5
+ok 75 - row 13c: a cup section: u is the share along its arc, so a point halfway up the cup's side reads about 0.5
+  ---
+  duration_ms: 8.6258
+  type: 'test'
+  ...
+# Subtest: row 14a (D520): the pointer's ray passes through the world point drawn under it, and the grab plane meets it there: a pointer that has not moved lands on the hit
+ok 76 - row 14a (D520): the pointer's ray passes through the world point drawn under it, and the grab plane meets it there: a pointer that has not moved lands on the hit
+  ---
+  duration_ms: 0.5262
+  type: 'test'
+  ...
+# Subtest: row 14b (D520, amended D522): a sideways drag in the centre band slides the road under the point, l only; at u 0.5 it hinges about the far rim; the point follows both
+ok 77 - row 14b (D520, amended D522): a sideways drag in the centre band slides the road under the point, l only; at u 0.5 it hinges about the far rim; the point follows both
+  ---
+  duration_ms: 67.4449
+  type: 'test'
+  ...
+# Subtest: row 14c (D520, plan item 2, "centre, up"): an upward drag at the centre lifts the height by the drag, and the point follows
+ok 78 - row 14c (D520, plan item 2, "centre, up"): an upward drag at the centre lifts the height by the drag, and the point follows
+  ---
+  duration_ms: 18.6806
+  type: 'test'
+  ...
+# Subtest: row 14d (D520, amended D522): partway out on a cup piece or a plain road an upward drag hinges about the far rim: no cup change, the far rim stays, the point follows
+ok 79 - row 14d (D520, amended D522): partway out on a cup piece or a plain road an upward drag hinges about the far rim: no cup change, the far rim stays, the point follows
+  ---
+  duration_ms: 63.182
+  type: 'test'
+  ...
+# Subtest: row 14l (D522, the plan's far-rim rows): a press at u 0.25, 0.5 and 0.75, either side, on a flat road and at 60°, dragged up, out and both: the far rim stays within 1 cm
+ok 80 - row 14l (D522, the plan's far-rim rows): a press at u 0.25, 0.5 and 0.75, either side, on a flat road and at 60°, dragged up, out and both: the far rim stays within 1 cm
+  ---
+  duration_ms: 615.6714
+  type: 'test'
+  ...
+# Subtest: row 14m (D522, decision 2): a 30 m grab on 20 m knots is sharp: the road changes by more than 0.1 mm only within the 30 m asked, and outside it by under 0.1 mm (Sharp's declared spill)
+ok 81 - row 14m (D522, decision 2): a 30 m grab on 20 m knots is sharp: the road changes by more than 0.1 mm only within the 30 m asked, and outside it by under 0.1 mm (Sharp's declared spill)
+  ---
+  duration_ms: 36.0339
+  type: 'test'
+  ...
+# Subtest: row 14e (D520, plan item 2, "a rim, sideways"): on a flat road the touched edge moves and the far edge stays: w += side·e, l += e/2, as the plan checks it
+ok 82 - row 14e (D520, plan item 2, "a rim, sideways"): on a flat road the touched edge moves and the far edge stays: w += side·e, l += e/2, as the plan checks it
+  ---
+  duration_ms: 28.1972
+  type: 'test'
+  ...
+# Subtest: row 14f (D520, plan item 2, "a rim, up"): on a flat road the touched side rises, the far rim stays: a bank and half the lift
+ok 83 - row 14f (D520, plan item 2, "a rim, up"): on a flat road the touched side rises, the far rim stays: a bank and half the lift
+  ---
+  duration_ms: 32.4909
+  type: 'test'
+  ...
+# Subtest: row 14g (D520, plan item 2, "the forward component is dropped"): a drag along the road changes nothing anywhere across it
+ok 84 - row 14g (D520, plan item 2, "the forward component is dropped"): a drag along the road changes nothing anywhere across it
+  ---
+  duration_ms: 2.9633
+  type: 'test'
+  ...
+# Subtest: row 14h (D520, O's catch, D519 §6): on a road banked 60° and 85°, either way, a rim dragged any way keeps the FAR rim where it was, and the point follows
+ok 85 - row 14h (D520, O's catch, D519 §6): on a road banked 60° and 85°, either way, a rim dragged any way keeps the FAR rim where it was, and the point follows
+  ---
+  duration_ms: 895.4694
+  type: 'test'
+  ...
+# Subtest: row 14i (D520, the control for 14h): the plan's flat-road rim rule (w += e, l += e/2 along world-horizontal left) moves the far rim of an 85° road by more than a metre
+ok 86 - row 14i (D520, the control for 14h): the plan's flat-road rim rule (w += e, l += e/2 along world-horizontal left) moves the far rim of an 85° road by more than a metre
+  ---
+  duration_ms: 16.5351
+  type: 'test'
+  ...
+# Subtest: row 14j (D520): on a road pitched up to 23°, where a lift along world up also slides the section along the road, the road stays under the pointer to 1 cm
+ok 87 - row 14j (D520): on a road pitched up to 23°, where a lift along world up also slides the section along the road, the road stays under the pointer to 1 cm
+  ---
+  duration_ms: 470.328
+  type: 'test'
+  ...
+# Subtest: row 14k (D520): follow's boundaries: no frame, a delta that is not three numbers, and a road pitched past ~87° give null; a rim pulled past the far rim keeps a tenth of the width and does not fold the road over
+ok 88 - row 14k (D520): follow's boundaries: no frame, a delta that is not three numbers, and a road pitched past ~87° give null; a rim pulled past the far rim keeps a tenth of the width and does not fold the road over
+  ---
+  duration_ms: 1.1325
+  type: 'test'
+  ...
+# Subtest: row 14o (L271): on a road banked 20° and 60°, either way, a straight pull out or in at a rim or partway out keeps the bank, and the far rim stays
+ok 89 - row 14o (L271): on a road banked 20° and 60°, either way, a straight pull out or in at a rim or partway out keeps the bank, and the far rim stays
+  ---
+  duration_ms: 573.8443
+  type: 'test'
+  ...
+# Subtest: row 14p (L271): on a road banked 20° and 60°, either way, a straight lift at a rim or partway out still banks the road, the far rim stays, and the point stays under the pointer
+ok 90 - row 14p (L271): on a road banked 20° and 60°, either way, a straight lift at a rim or partway out still banks the road, the far rim stays, and the point stays under the pointer
+  ---
+  duration_ms: 650.1248
+  type: 'test'
+  ...
+# Subtest: row 14n (0.4.29): a grab at a dot keeps the run selected: the handles read it at every step and after the release, on the document the grab made
+ok 91 - row 14n (0.4.29): a grab at a dot keeps the run selected: the handles read it at every step and after the release, on the document the grab made
+  ---
+  duration_ms: 13.6259
+  type: 'test'
+  ...
+# Subtest: a line through vertical (a station exactly on 90°) is written, and no tangent AC reads is nearer vertical than 1e-4
+ok 92 - a line through vertical (a station exactly on 90°) is written, and no tangent AC reads is nearer vertical than 1e-4
+  ---
+  duration_ms: 7.3066
+  type: 'test'
+  ...
+# Subtest: a point 5e-5 off vertical (between the 1e-6 that crashed and the bar) is moved: the least tangent clears 1e-4
+ok 93 - a point 5e-5 off vertical (between the 1e-6 that crashed and the bar) is moved: the least tangent clears 1e-4
+  ---
+  duration_ms: 2.3678
+  type: 'test'
+  ...
+# Subtest: a road that stays vertical (a straight up) cannot be cleared: refused by name, VERTICAL_TANGENT
+ok 94 - a road that stays vertical (a straight up) cannot be cleared: refused by name, VERTICAL_TANGENT
+  ---
+  duration_ms: 0.7968
+  type: 'test'
+  ...
+# Subtest: a climb to 80° (no station near vertical) is not touched: every point stays on its own station
+ok 95 - a climb to 80° (no station near vertical) is not touched: every point stays on its own station
+  ---
+  duration_ms: 0.926
+  type: 'test'
+  ...
+# Subtest: an ordinary track's AI line is byte-identical to before (the platform test, floor and wall lines)
+ok 96 - an ordinary track's AI line is byte-identical to before (the platform test, floor and wall lines)
+  ---
+  duration_ms: 116.6523
+  type: 'test'
+  ...
+# Subtest: ELYSIUM's AI line (a loop through vertical that AC loads) is byte-identical to before
+ok 97 - ELYSIUM's AI line (a loop through vertical that AC loads) is byte-identical to before
+  ---
+  duration_ms: 1669.0308
+  type: 'test'
+  ...
+# Subtest: the export of a track that stays vertical finishes WITHOUT ai/fast_lane.ai, and the banner says why in plain words
+ok 98 - the export of a track that stays vertical finishes WITHOUT ai/fast_lane.ai, and the banner says why in plain words
+  ---
+  duration_ms: 1081.5915
+  type: 'test'
+  ...
+# Subtest: a layout folder of a track that stays vertical lists no AI line (src/export/layouts.js layoutSet)
+ok 99 - a layout folder of a track that stays vertical lists no AI line (src/export/layouts.js layoutSet)
+  ---
+  duration_ms: 1222.9234
+  type: 'test'
+  ...
+# Subtest: L217: a track whose vertical stretch leans 1.67e-4 (a step 0.001 m off vertical over 6 m, as steep as TEST TRACK 100) is exported WITHOUT an AI line
+ok 100 - L217: a track whose vertical stretch leans 1.67e-4 (a step 0.001 m off vertical over 6 m, as steep as TEST TRACK 100) is exported WITHOUT an AI line
+  ---
+  duration_ms: 1291.9055
+  type: 'test'
+  ...
+# Subtest: L217: the crashing line (1.424e-4 at least) is below the bar, the line AC loads (1.933e-4) is not, and a lean of 1e-3 still gets its line
+ok 101 - L217: the crashing line (1.424e-4 at least) is below the bar, the line AC loads (1.933e-4) is not, and a lean of 1e-3 still gets its line
+  ---
+  duration_ms: 1209.4717
+  type: 'test'
+  ...
+# Subtest: the samples carry exactly the fields src/geom's own buildPath emits, from the document's start pose
+ok 102 - the samples carry exactly the fields src/geom's own buildPath emits, from the document's start pose
+  ---
+  duration_ms: 37.519
+  type: 'test'
+  ...
+# Subtest: at the family's own rate the core's cross-section IS fonts.js's (ref 09 §3), and a lower rate lowers the rim
+ok 103 - at the family's own rate the core's cross-section IS fonts.js's (ref 09 §3), and a lower rate lowers the rim
+  ---
+  duration_ms: 1.0245
+  type: 'test'
+  ...
+# Subtest: the samples' roll is within the smoothstep bound of the φ channel (ref 09 §5), and 2 m chords move the line under 1 cm over 530 m against 0.25 m chords (the stated deviation, measured)
+ok 104 - the samples' roll is within the smoothstep bound of the φ channel (ref 09 §5), and 2 m chords move the line under 1 cm over 530 m against 0.25 m chords (the stated deviation, measured)
+  ---
+  duration_ms: 79.6632
+  type: 'test'
+  ...
+# Subtest: a flight becomes ONE gap segment carrying its landing's pose; the road after it starts exactly there; no ramp is generated
+ok 105 - a flight becomes ONE gap segment carrying its landing's pose; the road after it starts exactly there; no ramp is generated
+  ---
+  duration_ms: 42.0069
+  type: 'test'
+  ...
+# Subtest: the mesh is built from the adapter's output by the unchanged geometry core, with no folds on a gentle track
+ok 106 - the mesh is built from the adapter's output by the unchanged geometry core, with no folds on a gentle track
+  ---
+  duration_ms: 204.8215
+  type: 'test'
+  ...
+# Subtest: an empty track, or a bad step, is refused by name
+ok 107 - an empty track, or a bad step, is refused by name
+  ---
+  duration_ms: 1.0613
+  type: 'test'
+  ...
+# Subtest: D642 1a: his −90° corner with an extra turn of 0 from 500 is byte-equal to the corner with no extra
+ok 108 - D642 1a: his −90° corner with an extra turn of 0 from 500 is byte-equal to the corner with no extra
+  ---
+  duration_ms: 15.6499
+  type: 'test'
+  ...
+# Subtest: D642 1b: a climb corner of +20° with an extra climb of 0 from 600 is byte-equal to the climb corner alone
+ok 109 - D642 1b: a climb corner of +20° with an extra climb of 0 from 600 is byte-equal to the climb corner alone
+  ---
+  duration_ms: 3.0767
+  type: 'test'
+  ...
+# Subtest: D642 1c kh: a whole-piece kh with an extra that ends where it already is (target 0.00333333 from 500) is byte-equal to the piece with no extra
+ok 110 - D642 1c kh: a whole-piece kh with an extra that ends where it already is (target 0.00333333 from 500) is byte-equal to the piece with no extra
+  ---
+  duration_ms: 2.8887
+  type: 'test'
+  ...
+# Subtest: D642 1c kv: a whole-piece kv with an extra that ends where it already is (target 0.000698132 from 500) is byte-equal to the piece with no extra
+ok 111 - D642 1c kv: a whole-piece kv with an extra that ends where it already is (target 0.000698132 from 500) is byte-equal to the piece with no extra
+  ---
+  duration_ms: 3.8967
+  type: 'test'
+  ...
+# Subtest: D642 1c phi: a whole-piece phi with an extra that ends where it already is (target 0.523599 from 500) is byte-equal to the piece with no extra
+ok 112 - D642 1c phi: a whole-piece phi with an extra that ends where it already is (target 0.523599 from 500) is byte-equal to the piece with no extra
+  ---
+  duration_ms: 13.8438
+  type: 'test'
+  ...
+# Subtest: D642 1c w: a whole-piece w with an extra that ends where it already is (target 30 from 500) is byte-equal to the piece with no extra
+ok 113 - D642 1c w: a whole-piece w with an extra that ends where it already is (target 30 from 500) is byte-equal to the piece with no extra
+  ---
+  duration_ms: 2.9152
+  type: 'test'
+  ...
+# Subtest: D642 1c c: a whole-piece c with an extra that ends where it already is (target 40 from 500) is byte-equal to the piece with no extra
+ok 114 - D642 1c c: a whole-piece c with an extra that ends where it already is (target 40 from 500) is byte-equal to the piece with no extra
+  ---
+  duration_ms: 4.9031
+  type: 'test'
+  ...
+# Subtest: D642 1c e: a whole-piece e with an extra that ends where it already is (target 20 from 500) is byte-equal to the piece with no extra
+ok 115 - D642 1c e: a whole-piece e with an extra that ends where it already is (target 20 from 500) is byte-equal to the piece with no extra
+  ---
+  duration_ms: 5.7295
+  type: 'test'
+  ...
+# Subtest: D642 2a: his −90° corner with an extra +180° from 500: the heading up to 500 is the corner's own (0.01°), the piece turns +90° in all and ends straight
+ok 116 - D642 2a: his −90° corner with an extra +180° from 500: the heading up to 500 is the corner's own (0.01°), the piece turns +90° in all and ends straight
+  ---
+  duration_ms: 132.5168
+  type: 'test'
+  ...
+# Subtest: D642 2b: a climb corner of +40° with an extra −80° from 500 keeps the corner's own pitch to 500 (0.01°) and pitches −40° in all
+ok 117 - D642 2b: a climb corner of +40° with an extra −80° from 500 keeps the corner's own pitch to 500 (0.01°) and pitches −40° in all
+  ---
+  duration_ms: 78.7514
+  type: 'test'
+  ...
+# Subtest: D642 2c: his bank, 88.45° over the whole piece with an extra back the other way (to −30° from 500): the bank up to 500 is the whole-piece ramp's (1% of its change), and it ends at −30°
+ok 118 - D642 2c: his bank, 88.45° over the whole piece with an extra back the other way (to −30° from 500): the bank up to 500 is the whole-piece ramp's (1% of its change), and it ends at −30°
+  ---
+  duration_ms: 16.5948
+  type: 'test'
+  ...
+# Subtest: D642 2d: a rate field, the width 30 over the whole piece with an extra to 40 from 600: the width to 600 is the whole-piece ramp's (1% of its change), and it ends at 40
+ok 119 - D642 2d: a rate field, the width 30 over the whole piece with an extra to 40 from 600: the width to 600 is the whole-piece ramp's (1% of its change), and it ends at 40
+  ---
+  duration_ms: 8.8762
+  type: 'test'
+  ...
+# Subtest: D642 3 his −90° with an extra +180° laid at the extra's shortest, the knot floor: refused just under it by name, laid at it, exact in all
+ok 120 - D642 3 his −90° with an extra +180° laid at the extra's shortest, the knot floor: refused just under it by name, laid at it, exact in all
+  ---
+  duration_ms: 8.418
+  type: 'test'
+  ...
+# Subtest: D642 3 a +90° with an extra +90° the same way laid at the extra's shortest, the knot floor: refused just under it by name, laid at it, exact in all
+ok 121 - D642 3 a +90° with an extra +90° the same way laid at the extra's shortest, the knot floor: refused just under it by name, laid at it, exact in all
+  ---
+  duration_ms: 4.8978
+  type: 'test'
+  ...
+# Subtest: D642 3 a climb +40° with an extra −80° laid at the extra's shortest, the knot floor: refused just under it by name, laid at it, exact in all
+ok 122 - D642 3 a climb +40° with an extra −80° laid at the extra's shortest, the knot floor: refused just under it by name, laid at it, exact in all
+  ---
+  duration_ms: 7.0155
+  type: 'test'
+  ...
+# Subtest: D642 3d: his bank 88.45° over 1,000 m with an extra back to −30° at the extra's shortest: the built roll accelerates under the bar (× 1.05)
+ok 123 - D642 3d: his bank 88.45° over 1,000 m with an extra back to −30° at the extra's shortest: the built roll accelerates under the bar (× 1.05)
+  ---
+  duration_ms: 68.3794
+  type: 'test'
+  ...
+# Subtest: D642 2e phi: every control point whose basis starts before the mark (500 m) is the piece's without the change, byte for byte
+ok 124 - D642 2e phi: every control point whose basis starts before the mark (500 m) is the piece's without the change, byte for byte
+  ---
+  duration_ms: 5.4945
+  type: 'test'
+  ...
+# Subtest: D642 2e w: every control point whose basis starts before the mark (600 m) is the piece's without the change, byte for byte
+ok 125 - D642 2e w: every control point whose basis starts before the mark (600 m) is the piece's without the change, byte for byte
+  ---
+  duration_ms: 3.6286
+  type: 'test'
+  ...
+# Subtest: D642 2e kh: every control point whose basis starts before the mark (550 m) is the piece's without the change, byte for byte
+ok 126 - D642 2e kh: every control point whose basis starts before the mark (550 m) is the piece's without the change, byte for byte
+  ---
+  duration_ms: 4.1998
+  type: 'test'
+  ...
+# Subtest: D642 2f: 10 m past the mark the bank change's own curvature is the C2 quintic's within 25%
+ok 127 - D642 2f: 10 m past the mark the bank change's own curvature is the C2 quintic's within 25%
+  ---
+  duration_ms: 4.5588
+  type: 'test'
+  ...
+# Subtest: D642 3e his picture: 66.14° over 750 m, back to 0, the panel's rounded bank, the change at its shortest: the built roll accelerates under the bar (× 1.05)
+ok 128 - D642 3e his picture: 66.14° over 750 m, back to 0, the panel's rounded bank, the change at its shortest: the built roll accelerates under the bar (× 1.05)
+  ---
+  duration_ms: 58.3407
+  type: 'test'
+  ...
+# Subtest: D642 3e 88.45° over 1,000 m, back to −30°, the panel's rounded bank, the change at its shortest: the built roll accelerates under the bar (× 1.05)
+ok 129 - D642 3e 88.45° over 1,000 m, back to −30°, the panel's rounded bank, the change at its shortest: the built roll accelerates under the bar (× 1.05)
+  ---
+  duration_ms: 61.8482
+  type: 'test'
+  ...
+# Subtest: D642 3e 30° over 600 m, on to 60°, the panel's rounded bank, the change at its shortest: the built roll accelerates under the bar (× 1.05)
+ok 130 - D642 3e 30° over 600 m, on to 60°, the panel's rounded bank, the change at its shortest: the built roll accelerates under the bar (× 1.05)
+  ---
+  duration_ms: 18.6246
+  type: 'test'
+  ...
+# Subtest: D642 3f: his p2 (−90, extra +180 from 500, the rounded bank 88.45° back to −88.45° from 500) is laid, and its built roll accelerates under the bar (× 1.05)
+ok 131 - D642 3f: his p2 (−90, extra +180 from 500, the rounded bank 88.45° back to −88.45° from 500) is laid, and its built roll accelerates under the bar (× 1.05)
+  ---
+  duration_ms: 40.9993
+  type: 'test'
+  ...
+# Subtest: D642 3g: the bank's shortest under a moving first ramp is no longer than the capped share asks, and laid at it the built roll stays under the bar (× 1.05), for his p2 and his picture
+ok 132 - D642 3g: the bank's shortest under a moving first ramp is no longer than the capped share asks, and laid at it the built roll stays under the bar (× 1.05), for his p2 and his picture
+  ---
+  duration_ms: 64.8478
+  type: 'test'
+  ...
+# Subtest: D642 3h: a span past the change's own minimum whose roll is over the bar is laid where the road as built holds and reaches it; the ceiling still builds under the bar
+ok 133 - D642 3h: a span past the change's own minimum whose roll is over the bar is laid where the road as built holds and reaches it; the ceiling still builds under the bar
+  ---
+  duration_ms: 26.6702
+  type: 'test'
+  ...
+# Subtest: D642 3i: a drag of the extra bank, 40 moves of 0.5° with 13 asks a move, builds at most 120 probe roads, and a target between grid steps asks what the bigger step asks
+ok 134 - D642 3i: a drag of the extra bank, 40 moves of 0.5° with 13 asks a move, builds at most 120 probe roads, and a target between grid steps asks what the bigger step asks
+  ---
+  duration_ms: 164.8513
+  type: 'test'
+  ...
+# Subtest: D642 3k: his p2's marks 441-525 are all laid, 521 (a single-span spike of the bar) too, each holding and reaching as built
+ok 135 - D642 3k: his p2's marks 441-525 are all laid, 521 (a single-span spike of the bar) too, each holding and reaching as built
+  ---
+  duration_ms: 99.129
+  type: 'test'
+  ...
+# Subtest: D642 3l: every from of his picture's mark from 360 to 470 that the core lays holds and reaches its bank on the road as built (within 0.5°)
+ok 136 - D642 3l: every from of his picture's mark from 360 to 470 that the core lays holds and reaches its bank on the road as built (within 0.5°)
+  ---
+  duration_ms: 582.5622
+  type: 'test'
+  ...
+# Subtest: row 1: on his track and on ELYSIUM, wherever the bank changes, the built roll acceleration stays under the 3 g bar at a wheel 10 m out at 170 m/s, or as gently as its piece allows
+ok 137 - row 1: on his track and on ELYSIUM, wherever the bank changes, the built roll acceleration stays under the 3 g bar at a wheel 10 m out at 170 m/s, or as gently as its piece allows
+  ---
+  duration_ms: 581.6222
+  type: 'test'
+  ...
+# Subtest: row 2: each kind of corner on its own stays under the bar, or as gently as its piece allows: off the straight, turning back, into and out of a hold, through level on to a slow roll
+ok 138 - row 2: each kind of corner on its own stays under the bar, or as gently as its piece allows: off the straight, turning back, into and out of a hold, through level on to a slow roll
+  ---
+  duration_ms: 125.3754
+  type: 'test'
+  ...
+# Subtest: row 3: the bank's targets and holds are kept: where the document's bank is flat or rolls steadily for 200 m either side, the built bank is the document's
+ok 139 - row 3: the bank's targets and holds are kept: where the document's bank is flat or rolls steadily for 200 m either side, the built bank is the document's
+  ---
+  duration_ms: 177.9077
+  type: 'test'
+  ...
+# Subtest: row 4: a bank that never changes faster than the bar is built exactly as the document lays it
+ok 140 - row 4: a bank that never changes faster than the bar is built exactly as the document lays it
+  ---
+  duration_ms: 19.1475
+  type: 'test'
+  ...
+# Subtest: row 6: where the bank rolls steadily, the built roll's rate holds through every 2 m segment, never sagging at a segment's ends
+ok 141 - row 6: where the bank rolls steadily, the built roll's rate holds through every 2 m segment, never sagging at a segment's ends
+  ---
+  duration_ms: 81.4835
+  type: 'test'
+  ...
+# Subtest: row 7: every joint keeps its own bank: the built bank at each joint is the bank the piece ends at, on his track and on ELYSIUM
+ok 142 - row 7: every joint keeps its own bank: the built bank at each joint is the bank the piece ends at, on his track and on ELYSIUM
+  ---
+  duration_ms: 332.5803
+  type: 'test'
+  ...
+# Subtest: row 8: a change inside one piece moves no bank past its two neighbours, on his track and on ELYSIUM
+ok 143 - row 8: a change inside one piece moves no bank past its two neighbours, on his track and on ELYSIUM
+  ---
+  duration_ms: 17845.5328
+  type: 'test'
+  ...
+# Subtest: row 9: the document's turning points are kept: where its bank turns back inside a piece, the built bank reaches the same extreme
+ok 144 - row 9: the document's turning points are kept: where its bank turns back inside a piece, the built bank reaches the same extreme
+  ---
+  duration_ms: 115.5398
+  type: 'test'
+  ...
+# Subtest: row 10: no rounding overshoots: in every piece the built bank stays within the bank the document gives that piece, to 0.1°
+ok 145 - row 10: no rounding overshoots: in every piece the built bank stays within the bank the document gives that piece, to 0.1°
+  ---
+  duration_ms: 1001.1404
+  type: 'test'
+  ...
+# Subtest: row 11: where the road turns, the rounding moves the bank by at most 4°, on ELYSIUM
+ok 146 - row 11: where the road turns, the rounding moves the bank by at most 4°, on ELYSIUM
+  ---
+  duration_ms: 879.4401
+  type: 'test'
+  ...
+# Subtest: row 5: after the next piece is added, or a piece next to it is edited, the pieces whose corner it rounds are rebuilt: the cached build equals a fresh one
+ok 147 - row 5: after the next piece is added, or a piece next to it is edited, the pieces whose corner it rounds are rebuilt: the cached build equals a fresh one
+  ---
+  duration_ms: 1160.1023
+  type: 'test'
+  ...
+# Subtest: flow 1: the bank passes through each mark within 0.05° on the document
+ok 148 - flow 1: the bank passes through each mark within 0.05° on the document
+  ---
+  duration_ms: 72.9069
+  type: 'test'
+  ...
+# Subtest: flow 2: no halt inside any roll on the built road (each run where the marks go one way)
+ok 149 - flow 2: no halt inside any roll on the built road (each run where the marks go one way)
+  ---
+  duration_ms: 72.0629
+  type: 'test'
+  ...
+# Subtest: flow 3: the roll-rate bars on the built road: 30 m mean at most 0.70, 20 m peak at most 0.89, 8 m peak at most 1.08 °/m
+ok 150 - flow 3: the roll-rate bars on the built road: 30 m mean at most 0.70, 20 m peak at most 0.89, 8 m peak at most 1.08 °/m
+  ---
+  duration_ms: 42.7645
+  type: 'test'
+  ...
+# Subtest: flow 4: C2 at both joints of the S piece: value, rate and roll acceleration continue the lead's at its start; rate and acceleration are 0 at its end
+ok 151 - flow 4: C2 at both joints of the S piece: value, rate and roll acceleration continue the lead's at its start; rate and acceleration are 0 at its end
+  ---
+  duration_ms: 27.708
+  type: 'test'
+  ...
+# Subtest: flow 4b: after a road whose bank is still rolling at its end (fixture F5), the flowing piece continues its bank, rate and roll acceleration (C2)
+ok 152 - flow 4b: after a road whose bank is still rolling at its end (fixture F5), the flowing piece continues its bank, rate and roll acceleration (C2)
+  ---
+  duration_ms: 12.5549
+  type: 'test'
+  ...
+# Subtest: flow 4c: straight after a flight (F5, then a jump at 5°), the flowing piece lands at the flight's bank with no roll, whatever the take-off ended rolling with
+ok 153 - flow 4c: straight after a flight (F5, then a jump at 5°), the flowing piece lands at the flight's bank with no roll, whatever the take-off ended rolling with
+  ---
+  duration_ms: 12.3763
+  type: 'test'
+  ...
+# Subtest: flow 12: the least bending: on the banked S the bank's roll acceleration peaks under 0.026 °/m² (1 m second difference)
+ok 154 - flow 12: the least bending: on the banked S the bank's roll acceleration peaks under 0.026 °/m² (1 m second difference)
+  ---
+  duration_ms: 29.1853
+  type: 'test'
+  ...
+# Subtest: flow 5: no overshoot: between marks that go one way the bank stays in their range (+0.25°), and nowhere past the largest |target| by more than 0.5°
+ok 155 - flow 5: no overshoot: between marks that go one way the bank stays in their range (+0.25°), and nowhere past the largest |target| by more than 0.5°
+  ---
+  duration_ms: 24.9854
+  type: 'test'
+  ...
+# Subtest: flow 6: mirror negates every mark: the mirrored bank is the exact negative
+ok 156 - flow 6: mirror negates every mark: the mirrored bank is the exact negative
+  ---
+  duration_ms: 26.4042
+  type: 'test'
+  ...
+# Subtest: flow 7: save and open give the same bytes, and the reopened piece lays the same bank
+ok 157 - flow 7: save and open give the same bytes, and the reopened piece lays the same bank
+  ---
+  duration_ms: 21.5552
+  type: 'test'
+  ...
+# Subtest: flow 8: the refusals, each by its code
+ok 158 - flow 8: the refusals, each by its code
+  ---
+  duration_ms: 4.169
+  type: 'test'
+  ...
+# Subtest: flow 9: on the same marks, today's bank halts at every mark inside a roll and the flowing bank at none (the document, so only the shape differs)
+ok 159 - flow 9: on the same marks, today's bank halts at every mark inside a roll and the flowing bank at none (the document, so only the shape differs)
+  ---
+  duration_ms: 26.5483
+  type: 'test'
+  ...
+# Subtest: flow 11: a mark where the bank turns back is its peak: the roll there is 0, and the bank goes no further than 0.05° past it
+ok 160 - flow 11: a mark where the bank turns back is its peak: the roll there is 0, and the bank goes no further than 0.05° past it
+  ---
+  duration_ms: 20.5643
+  type: 'test'
+  ...
+# Subtest: flow 10: no `through`, no flow: an extend without them is the same bytes as before (the option is opt-in)
+ok 161 - flow 10: no `through`, no flow: an extend without them is the same bytes as before (the option is opt-in)
+  ---
+  duration_ms: 3.8084
+  type: 'test'
+  ...
+# Subtest: built 1: through the crossing (turn A's peak to the end of turn B) the adapter builds the bank as laid, within 0.1°
+ok 162 - built 1: through the crossing (turn A's peak to the end of turn B) the adapter builds the bank as laid, within 0.1°
+  ---
+  duration_ms: 27.0484
+  type: 'test'
+  ...
+# Subtest: built 1, straight road: the built bank on the run-in and the ease-out is within 0.1° of the document
+not ok 163 - built 1, straight road: the built bank on the run-in and the ease-out is within 0.1° of the document # TODO the adapter re-rounds a straight road's bank (3.82° and 9.58°, measured); the fix is owed in the solve, next lap
+  ---
+  duration_ms: 38.3149
+  type: 'test'
+  location: 'C:\\Consonance\\t180-wt-e-l280\\test\\core_bank_flow.test.js:197:1'
+  failureType: 'testCodeFailure'
+  error: 'run-in 3.819° at 360; ease-out 9.583° at 673'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\Consonance\t180-wt-e-l280\test\core_bank_flow.test.js:199:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: built 2: the as-built check refuses nothing on a flowing bank (it judges bank CHANGES, and a flowing bank lays none)
+ok 164 - built 2: the as-built check refuses nothing on a flowing bank (it judges bank CHANGES, and a flowing bank lays none)
+  ---
+  duration_ms: 23.3814
+  type: 'test'
+  ...
+# Subtest: built 3: extendCorner with the as-built check ON lays the whole banked S in one piece: two corners and a flowing bank, no refusal
+ok 165 - built 3: extendCorner with the as-built check ON lays the whole banked S in one piece: two corners and a flowing bank, no refusal
+  ---
+  duration_ms: 24.291
+  type: 'test'
+  ...
+# Subtest: drawn 1: the reader's three lists (finding 1) lay inside their marks' range plus 0.5° on the document and the built road, or are refused by name
+ok 166 - drawn 1: the reader's three lists (finding 1) lay inside their marks' range plus 0.5° on the document and the built road, or are refused by name
+  ---
+  duration_ms: 136.574
+  type: 'test'
+  ...
+# Subtest: drawn 2: the reader's lists the solve could not carry (finding 2) lay inside the bar with knots added, and lists still refused are refused by name (BAD_SECOND, the mark and its room), never an untyped throw
+ok 167 - drawn 2: the reader's lists the solve could not carry (finding 2) lay inside the bar with knots added, and lists still refused are refused by name (BAD_SECOND, the mark and its room), never an untyped throw
+  ---
+  duration_ms: 205.0509
+  type: 'test'
+  ...
+# Subtest: drawn 3: 160 lists drawn with marks at least 5 m apart (flowMarks' own floor) each lay inside the bar on the document and the built road, or are refused by name
+ok 168 - drawn 3: 160 lists drawn with marks at least 5 m apart (flowMarks' own floor) each lay inside the bar on the document and the built road, or are refused by name
+  ---
+  duration_ms: 4055.1476
+  type: 'test'
+  ...
+# Subtest: drawn 4: 80 lists drawn with marks at least 20 m apart each lay inside the bar on the document and the built road, or are refused by name
+ok 169 - drawn 4: 80 lists drawn with marks at least 20 m apart each lay inside the bar on the document and the built road, or are refused by name
+  ---
+  duration_ms: 1741.6858
+  type: 'test'
+  ...
+# Subtest: drawn 5: a fast rise into a slow one (0 → 20° at 50 m → 21° at 150 m) lays inside the bar: more room made its overshoot worse (5.3° at 100 m, 13.9° at 200)
+ok 170 - drawn 5: a fast rise into a slow one (0 → 20° at 50 m → 21° at 150 m) lays inside the bar: more room made its overshoot worse (5.3° at 100 m, 13.9° at 200)
+  ---
+  duration_ms: 28.5411
+  type: 'test'
+  ...
+# Subtest: drawn 6: the room a refusal names is honest: the list with that mark moved to it lays
+ok 171 - drawn 6: the room a refusal names is honest: the list with that mark moved to it lays
+  ---
+  duration_ms: 1504.4353
+  type: 'test'
+  ...
+# Subtest: drawn 7: after fixture F5 (a road that ends rolling), a flowing bank with the transition given as ONE number is not laid with its joint C1: it lays C2 at the joint
+ok 172 - drawn 7: after fixture F5 (a road that ends rolling), a flowing bank with the transition given as ONE number is not laid with its joint C1: it lays C2 at the joint
+  ---
+  duration_ms: 9.3399
+  type: 'test'
+  ...
+# Subtest: drawn 8: the same with the transition given for the bank alone lays, C2 at the joint (the case flow 4b covers, kept beside its refusal)
+ok 173 - drawn 8: the same with the transition given for the bank alone lays, C2 at the joint (the case flow 4b covers, kept beside its refusal)
+  ---
+  duration_ms: 6.7151
+  type: 'test'
+  ...
+# Subtest: drawn 9: 40 lists laid through extendCorner on a turning piece (90° over the piece, the as-built check on) lay inside the bar on the document and the built road, or are refused by name
+ok 174 - drawn 9: 40 lists laid through extendCorner on a turning piece (90° over the piece, the as-built check on) lay inside the bar on the document and the built road, or are refused by name
+  ---
+  duration_ms: 790.6789
+  type: 'test'
+  ...
+# Subtest: drawn 10: two lists whose least bending leaves the marks between samples or crosses zero between two of one sign are laid inside them, not refused
+ok 175 - drawn 10: two lists whose least bending leaves the marks between samples or crosses zero between two of one sign are laid inside them, not refused
+  ---
+  duration_ms: 28.4808
+  type: 'test'
+  ...
+# Subtest: drawn 11: through a 90° corner, a list whose built road would bank the wrong way by a thousandth of a degree between two marks of one sign is refused by name
+ok 176 - drawn 11: through a 90° corner, a list whose built road would bank the wrong way by a thousandth of a degree between two marks of one sign is refused by name
+  ---
+  duration_ms: 47.9958
+  type: 'test'
+  ...
+# Subtest: b1: the reader's list 21.2:4.2 40.8:20.8 56.6:-0.7, refused on 15b1306 ("needs +5 m"), lays as drawn with knots added between its marks, through each mark
+ok 177 - b1: the reader's list 21.2:4.2 40.8:20.8 56.6:-0.7, refused on 15b1306 ("needs +5 m"), lays as drawn with knots added between its marks, through each mark
+  ---
+  duration_ms: 36.5557
+  type: 'test'
+  ...
+# Subtest: b2: of the reader's 72 refusals at the 5 m floor, at least 48 (the reader laid 43 with knotM 5; knots around the mark first refused lay 48, around each try's own 46) now lay as drawn, each through its marks; the rest are still refused by name
+ok 178 - b2: of the reader's 72 refusals at the 5 m floor, at least 48 (the reader laid 43 with knotM 5; knots around the mark first refused lay 48, around each try's own 46) now lay as drawn, each through its marks; the rest are still refused by name
+  ---
+  duration_ms: 5755.8064
+  type: 'test'
+  ...
+# Subtest: b3: unmoved: the banked S, and every drawn list that laid on 15b1306 (88 at the 5 m floor, 142 at 20 m), lay to the same bytes
+ok 179 - b3: unmoved: the banked S, and every drawn list that laid on 15b1306 (88 at the 5 m floor, 142 at 20 m), lay to the same bytes
+  ---
+  duration_ms: 2200.2214
+  type: 'test'
+  ...
+# Subtest: b4: every list that lays only with knots added is C2 at the joint: the bank, its roll rate and its roll acceleration carry on from the road before
+ok 180 - b4: every list that lays only with knots added is C2 at the joint: the bank, its roll rate and its roll acceleration carry on from the road before
+  ---
+  duration_ms: 0.6084
+  type: 'test'
+  ...
+# Subtest: b5: the save size: a list laid with knots added saves at most 600 bytes more than the same piece with the plain bank, and its added knots lie between the marks either side of one mark
+ok 181 - b5: the save size: a list laid with knots added saves at most 600 bytes more than the same piece with the plain bank, and its added knots lie between the marks either side of one mark
+  ---
+  duration_ms: 25.3889
+  type: 'test'
+  ...
+# Subtest: c1: the reader's three over-asked lists lay or are told the least whole metre that lays (told +65 where +27 lays; +58 where +0.5 lays; +10 where +1 lays)
+ok 182 - c1: the reader's three over-asked lists lay or are told the least whole metre that lays (told +65 where +27 lays; +58 where +0.5 lays; +10 where +1 lays)
+  ---
+  duration_ms: 88.7029
+  type: 'test'
+  ...
+# Subtest: c2: every refusal of the reader's lists (160 at the 5 m floor, 160 at 20 m) names a room that lays, the least whole metre where one up to 10 m lays, never "at least"
+ok 183 - c2: every refusal of the reader's lists (160 at the 5 m floor, 160 at 20 m) names a room that lays, the least whole metre where one up to 10 m lays, never "at least"
+  ---
+  duration_ms: 6722.6273
+  type: 'test'
+  ...
+# Subtest: L139 1 kh: a change of kh from 550 m holds the first value to its mark (docLeak ≤ 1% of the change), then ends at -0.0033333333333333335 with slope 0
+ok 184 - L139 1 kh: a change of kh from 550 m holds the first value to its mark (docLeak ≤ 1% of the change), then ends at -0.0033333333333333335 with slope 0
+  ---
+  duration_ms: 22.6111
+  type: 'test'
+  ...
+# Subtest: L139 1 kv: a change of kv from 800 m holds the first value to its mark (docLeak ≤ 1% of the change), then ends at 0 with slope 0
+ok 185 - L139 1 kv: a change of kv from 800 m holds the first value to its mark (docLeak ≤ 1% of the change), then ends at 0 with slope 0
+  ---
+  duration_ms: 10.6904
+  type: 'test'
+  ...
+# Subtest: L139 1 phi: a change of phi from 700 m holds the first value to its mark (docLeak ≤ 1% of the change), then ends at 0 with slope 0 and curvature 0
+ok 186 - L139 1 phi: a change of phi from 700 m holds the first value to its mark (docLeak ≤ 1% of the change), then ends at 0 with slope 0 and curvature 0
+  ---
+  duration_ms: 9.4373
+  type: 'test'
+  ...
+# Subtest: L139 1 w: a change of w from 600 m holds the first value to its mark (docLeak ≤ 1% of the change), then ends at 40 with slope 0
+ok 187 - L139 1 w: a change of w from 600 m holds the first value to its mark (docLeak ≤ 1% of the change), then ends at 40 with slope 0
+  ---
+  duration_ms: 4.8957
+  type: 'test'
+  ...
+# Subtest: L139 1 c: a change of c from 600 m holds the first value to its mark (docLeak ≤ 1% of the change), then ends at 10 with slope 0 and curvature 0
+ok 188 - L139 1 c: a change of c from 600 m holds the first value to its mark (docLeak ≤ 1% of the change), then ends at 10 with slope 0 and curvature 0
+  ---
+  duration_ms: 7.2289
+  type: 'test'
+  ...
+# Subtest: L139 1 e: a change of e from 500 m holds the first value to its mark (docLeak ≤ 1% of the change), then ends at 0 with slope 0 and curvature 0
+ok 189 - L139 1 e: a change of e from 500 m holds the first value to its mark (docLeak ≤ 1% of the change), then ends at 0 with slope 0 and curvature 0
+  ---
+  duration_ms: 7.1918
+  type: 'test'
+  ...
+# Subtest: L139 1 er: a change of er from 500 m holds the first value to its mark (docLeak ≤ 1% of the change), then ends at 25 with slope 0 and curvature 0
+ok 190 - L139 1 er: a change of er from 500 m holds the first value to its mark (docLeak ≤ 1% of the change), then ends at 25 with slope 0 and curvature 0
+  ---
+  duration_ms: 5.9023
+  type: 'test'
+  ...
+# Subtest: L139 2: two changes on the turn (1/300 → −1/300 from 450, → 0 from 750): the first value holds to mark 1, −1/300 is reached at 750 with slope ~0, and the piece ends straight
+ok 191 - L139 2: two changes on the turn (1/300 → −1/300 from 450, → 0 from 750): the first value holds to mark 1, −1/300 is reached at 750 with slope ~0, and the piece ends straight
+  ---
+  duration_ms: 8.4028
+  type: 'test'
+  ...
+# Subtest: L139 3: the L135 form `second: { phi: { from, target } }` is a one-item list: the same document as `changes: { phi: [{ from, target }] }`
+ok 192 - L139 3: the L135 form `second: { phi: { from, target } }` is a one-item list: the same document as `changes: { phi: [{ from, target }] }`
+  ---
+  duration_ms: 5.4824
+  type: 'test'
+  ...
+# Subtest: L139 4 (E §M3): three fields, three marks; each holds to its own mark within 1% of its change, and the six orders of the fields give the same document
+ok 193 - L139 4 (E §M3): three fields, three marks; each holds to its own mark within 1% of its change, and the six orders of the fields give the same document
+  ---
+  duration_ms: 51.6267
+  type: 'test'
+  ...
+# Subtest: L139 4b (the amendment): M3 with two changes on the turn (→ −1/300 from 450, → 0 from 650) holds every field to every mark
+ok 194 - L139 4b (the amendment): M3 with two changes on the turn (→ −1/300 from 450, → 0 from 650) holds every field to every mark
+  ---
+  duration_ms: 9.9796
+  type: 'test'
+  ...
+# Subtest: L139 5a: secondMinM is the core's, one function: bank 31.5·√Δ°, turn and climb max(20, 3·|Δ|/ROUTE_BAR), width 40 m, cup and edges 26 m (or less for a tiny change), never under 20 m
+ok 195 - L139 5a: secondMinM is the core's, one function: bank 31.5·√Δ°, turn and climb max(20, 3·|Δ|/ROUTE_BAR), width 40 m, cup and edges 26 m (or less for a tiny change), never under 20 m
+  ---
+  duration_ms: 0.7452
+  type: 'test'
+  ...
+# Subtest: L139 5b kh: a change shorter than its minimum by 0.1 m is refused by name (BAD_SECOND, the field, the change and the minimum); at the minimum it is laid
+ok 196 - L139 5b kh: a change shorter than its minimum by 0.1 m is refused by name (BAD_SECOND, the field, the change and the minimum); at the minimum it is laid
+  ---
+  duration_ms: 2.4303
+  type: 'test'
+  ...
+# Subtest: L139 5b kv: a change shorter than its minimum by 0.1 m is refused by name (BAD_SECOND, the field, the change and the minimum); at the minimum it is laid
+ok 197 - L139 5b kv: a change shorter than its minimum by 0.1 m is refused by name (BAD_SECOND, the field, the change and the minimum); at the minimum it is laid
+  ---
+  duration_ms: 1.0914
+  type: 'test'
+  ...
+# Subtest: L139 5b phi: a change shorter than its minimum by 0.1 m is refused by name (BAD_SECOND, the field, the change and the minimum); at the minimum it is laid
+ok 198 - L139 5b phi: a change shorter than its minimum by 0.1 m is refused by name (BAD_SECOND, the field, the change and the minimum); at the minimum it is laid
+  ---
+  duration_ms: 9.262
+  type: 'test'
+  ...
+# Subtest: L139 5b w: a change shorter than its minimum by 0.1 m is refused by name (BAD_SECOND, the field, the change and the minimum); at the minimum it is laid
+ok 199 - L139 5b w: a change shorter than its minimum by 0.1 m is refused by name (BAD_SECOND, the field, the change and the minimum); at the minimum it is laid
+  ---
+  duration_ms: 1.0927
+  type: 'test'
+  ...
+# Subtest: L139 5b c: a change shorter than its minimum by 0.1 m is refused by name (BAD_SECOND, the field, the change and the minimum); at the minimum it is laid
+ok 200 - L139 5b c: a change shorter than its minimum by 0.1 m is refused by name (BAD_SECOND, the field, the change and the minimum); at the minimum it is laid
+  ---
+  duration_ms: 1.8372
+  type: 'test'
+  ...
+# Subtest: L139 5c: a segment between two marks is held to the minimum as well (a change 10 m after the one before it is refused, naming change 1, the segment it starts)
+ok 201 - L139 5c: a segment between two marks is held to the minimum as well (a change 10 m after the one before it is refused, naming change 1, the segment it starts)
+  ---
+  duration_ms: 0.6493
+  type: 'test'
+  ...
+# Subtest: L139 6: refusals by name: no first target, marks out of order, a mark before the first ramp ends, a channel with no change, a target out of range
+ok 202 - L139 6: refusals by name: no first target, marks out of order, a mark before the first ramp ends, a channel with no change, a target out of range
+  ---
+  duration_ms: 2.1024
+  type: 'test'
+  ...
+# Subtest: L139 7: no change asked, the same bytes: `changes` undefined, null, {} and empty lists leave a piece as it was; his sketch with its typed from 637.5 is refused by name (E 711d7d10 item 6)
+ok 203 - L139 7: no change asked, the same bytes: `changes` undefined, null, {} and empty lists leave a piece as it was; his sketch with its typed from 637.5 is refused by name (E 711d7d10 item 6)
+  ---
+  duration_ms: 13.9926
+  type: 'test'
+  ...
+# Subtest: L139 8: mirror negates the turn and the bank changes and not the width or the cup; save and open round-trip them
+ok 204 - L139 8: mirror negates the turn and the bank changes and not the width or the cup; save and open round-trip them
+  ---
+  duration_ms: 11.1106
+  type: 'test'
+  ...
+# Subtest: L139 9 (E §M2, the S; AMENDED D642): a corner +90 with an extra −90 from 350 on a 700 m piece ends on the heading it started on (0.01°), its turn 0 and slope 0
+ok 205 - L139 9 (E §M2, the S; AMENDED D642): a corner +90 with an extra −90 from 350 on a 700 m piece ends on the heading it started on (0.01°), its turn 0 and slope 0
+  ---
+  duration_ms: 63.769
+  type: 'test'
+  ...
+# Subtest: L139 10 (the amendment; AMENDED D642): a snake, +60 with extras −60 from 300 and +60 from 600 over 900 m, ends at +60 and straight, each extra turning its own angle over its span
+ok 206 - L139 10 (the amendment; AMENDED D642): a snake, +60 with extras −60 from 300 and +60 from 600 over 900 m, ends at +60 and straight, each extra turning its own angle over its span
+  ---
+  duration_ms: 48.9448
+  type: 'test'
+  ...
+# Subtest: L139 11 (the amendment; AMENDED D642): a climb list over an inversion (+120°, an extra −120° from 500 on 1,000 m) pitches the corner's own to 500 and ends at a steady pitch, 0° in all
+ok 207 - L139 11 (the amendment; AMENDED D642): a climb list over an inversion (+120°, an extra −120° from 500 on 1,000 m) pitches the corner's own to 500 and ends at a steady pitch, 0° in all
+  ---
+  duration_ms: 6.0924
+  type: 'test'
+  ...
+# Subtest: L139 12 (E §M2): a corner after a corner needs the shortest corner from the straight it starts on: 0.1 m under it is refused by name, at it it is laid
+ok 208 - L139 12 (E §M2): a corner after a corner needs the shortest corner from the straight it starts on: 0.1 m under it is refused by name, at it it is laid
+  ---
+  duration_ms: 9.9192
+  type: 'test'
+  ...
+# Subtest: L139 13: corner lists are refused by name when they make no sense: no first corner, a turn rate change on a corner, marks out of order
+ok 209 - L139 13: corner lists are refused by name when they make no sense: no first corner, a turn rate change on a corner, marks out of order
+  ---
+  duration_ms: 1.4147
+  type: 'test'
+  ...
+# Subtest: L139 14: a corner list with no change is the corner as before (the same bytes as turnDeg alone)
+ok 210 - L139 14: a corner list with no change is the corner as before (the same bytes as turnDeg alone)
+  ---
+  duration_ms: 2.4557
+  type: 'test'
+  ...
+# Subtest: L139 15 (E addendum X2): a climb RATE list through an inversion (0 → 0.005 /m over 120 m, → −0.005 from 500, → 0 from 800) holds each value to its mark and ends level-rate
+ok 211 - L139 15 (E addendum X2): a climb RATE list through an inversion (0 → 0.005 /m over 120 m, → −0.005 from 500, → 0 from 800) holds each value to its mark and ends level-rate
+  ---
+  duration_ms: 13.7904
+  type: 'test'
+  ...
+# Subtest: L139 R2: laid BY THE PANEL, his 11-05 picture (750 m assumed): a −90° corner, bank 66.14° then 0, cup 15.5, the panel's default from: the built road's roll accelerates under the bar (× 1.05) from 20 m before the change's mark to 20 m into the next piece
+ok 212 - L139 R2: laid BY THE PANEL, his 11-05 picture (750 m assumed): a −90° corner, bank 66.14° then 0, cup 15.5, the panel's default from: the built road's roll accelerates under the bar (× 1.05) from 20 m before the change's mark to 20 m into the next piece
+  ---
+  duration_ms: 66.0591
+  type: 'test'
+  ...
+# Subtest: L139 R2: laid BY THE PANEL, the same, bank "early": the built road's roll accelerates under the bar (× 1.05) from 20 m before the change's mark to 20 m into the next piece
+ok 213 - L139 R2: laid BY THE PANEL, the same, bank "early": the built road's roll accelerates under the bar (× 1.05) from 20 m before the change's mark to 20 m into the next piece
+  ---
+  duration_ms: 26.0172
+  type: 'test'
+  ...
+# Subtest: L139 R2: laid BY THE PANEL, the same on a straight road (turn as a rate, none typed): the built road's roll accelerates under the bar (× 1.05) from 20 m before the change's mark to 20 m into the next piece
+ok 214 - L139 R2: laid BY THE PANEL, the same on a straight road (turn as a rate, none typed): the built road's roll accelerates under the bar (× 1.05) from 20 m before the change's mark to 20 m into the next piece
+  ---
+  duration_ms: 23.3404
+  type: 'test'
+  ...
+# Subtest: L139 R2: laid BY THE PANEL, his sketch (L136): 270° corner, climb −6, bank −28.47 early then 0, width 30, cup 15 early: the built road's roll accelerates under the bar (× 1.05) from 20 m before the change's mark to 20 m into the next piece
+ok 215 - L139 R2: laid BY THE PANEL, his sketch (L136): 270° corner, climb −6, bank −28.47 early then 0, width 30, cup 15 early: the built road's roll accelerates under the bar (× 1.05) from 20 m before the change's mark to 20 m into the next piece
+  ---
+  duration_ms: 22.9768
+  type: 'test'
+  ...
+# Subtest: L139 R1 turnDeg 90°: a corner change shorter than the knot floor by 0.2 m is refused by name; at it, the corners are laid exact and end at a rate of 0
+ok 216 - L139 R1 turnDeg 90°: a corner change shorter than the knot floor by 0.2 m is refused by name; at it, the corners are laid exact and end at a rate of 0
+  ---
+  duration_ms: 3.3535
+  type: 'test'
+  ...
+# Subtest: L139 R1 turnDeg 30°: a corner change shorter than the knot floor by 0.2 m is refused by name; at it, the corners are laid exact and end at a rate of 0
+ok 217 - L139 R1 turnDeg 30°: a corner change shorter than the knot floor by 0.2 m is refused by name; at it, the corners are laid exact and end at a rate of 0
+  ---
+  duration_ms: 2.2607
+  type: 'test'
+  ...
+# Subtest: L139 R1 climbDeg 40°: a corner change shorter than the knot floor by 0.2 m is refused by name; at it, the corners are laid exact and end at a rate of 0
+ok 218 - L139 R1 climbDeg 40°: a corner change shorter than the knot floor by 0.2 m is refused by name; at it, the corners are laid exact and end at a rate of 0
+  ---
+  duration_ms: 2.1494
+  type: 'test'
+  ...
+# Subtest: 1 · constant width and r (or an r that does not bind the cap): case 0 draws exactly the segments it drew at b7c7676, byte for byte
+ok 219 - 1 · constant width and r (or an r that does not bind the cap): case 0 draws exactly the segments it drew at b7c7676, byte for byte
+  ---
+  duration_ms: 6.9401
+  type: 'test'
+  ...
+# Subtest: 1 · constant width and r (or an r that does not bind the cap): case 1 draws exactly the segments it drew at b7c7676, byte for byte
+ok 220 - 1 · constant width and r (or an r that does not bind the cap): case 1 draws exactly the segments it drew at b7c7676, byte for byte
+  ---
+  duration_ms: 6.0209
+  type: 'test'
+  ...
+# Subtest: 1 · constant width and r (or an r that does not bind the cap): case 2 draws exactly the segments it drew at b7c7676, byte for byte
+ok 221 - 1 · constant width and r (or an r that does not bind the cap): case 2 draws exactly the segments it drew at b7c7676, byte for byte
+  ---
+  duration_ms: 3.5018
+  type: 'test'
+  ...
+# Subtest: 1 · constant width and r (or an r that does not bind the cap): case 3 draws exactly the segments it drew at b7c7676, byte for byte
+ok 222 - 1 · constant width and r (or an r that does not bind the cap): case 3 draws exactly the segments it drew at b7c7676, byte for byte
+  ---
+  duration_ms: 1.9256
+  type: 'test'
+  ...
+# Subtest: 2 · a whole-piece width ramp (31 → 12 over 100 m): the width steps between segments are gone (was 0.57 m) and the mesh rows meet within 1 mm inside the piece and at both joints
+ok 223 - 2 · a whole-piece width ramp (31 → 12 over 100 m): the width steps between segments are gone (was 0.57 m) and the mesh rows meet within 1 mm inside the piece and at both joints
+  ---
+  duration_ms: 166.5731
+  type: 'test'
+  ...
+# Subtest: 2 · a binding r changing (a narrow half-pipe whose rise rate is brushed): rows meet within 1 mm
+ok 224 - 2 · a binding r changing (a narrow half-pipe whose rise rate is brushed): rows meet within 1 mm
+  ---
+  duration_ms: 158.5748
+  type: 'test'
+  ...
+# Subtest: 3 · w 31 → 12 with the ramp 'start' on a 100 m piece after a straight: the joint into it is within 1 mm (was 262 mm for 31 → 12 on 100 m) and the steps between segments are gone (was 4.8 m)
+ok 225 - 3 · w 31 → 12 with the ramp 'start' on a 100 m piece after a straight: the joint into it is within 1 mm (was 262 mm for 31 → 12 on 100 m) and the steps between segments are gone (was 4.8 m)
+  ---
+  duration_ms: 61.5109
+  type: 'test'
+  ...
+# Subtest: 3 · w 12 → 31 with the ramp 'start' on a 100 m piece after a straight: the joint into it is within 1 mm (was 262 mm for 31 → 12 on 100 m) and the steps between segments are gone (was 4.8 m)
+ok 226 - 3 · w 12 → 31 with the ramp 'start' on a 100 m piece after a straight: the joint into it is within 1 mm (was 262 mm for 31 → 12 on 100 m) and the steps between segments are gone (was 4.8 m)
+  ---
+  duration_ms: 49.7172
+  type: 'test'
+  ...
+# Subtest: 3 · w 31 → 12 with the ramp 'start' on a 45 m piece after a straight: the joint into it is within 1 mm (was 262 mm for 31 → 12 on 100 m) and the steps between segments are gone (was 4.8 m)
+ok 227 - 3 · w 31 → 12 with the ramp 'start' on a 45 m piece after a straight: the joint into it is within 1 mm (was 262 mm for 31 → 12 on 100 m) and the steps between segments are gone (was 4.8 m)
+  ---
+  duration_ms: 52.2417
+  type: 'test'
+  ...
+# Subtest: 3 · w 31 → 20 with the ramp 'start' on a 100 m piece after a straight: the joint into it is within 1 mm (was 262 mm for 31 → 12 on 100 m) and the steps between segments are gone (was 4.8 m)
+ok 228 - 3 · w 31 → 20 with the ramp 'start' on a 100 m piece after a straight: the joint into it is within 1 mm (was 262 mm for 31 → 12 on 100 m) and the steps between segments are gone (was 4.8 m)
+  ---
+  duration_ms: 67.8245
+  type: 'test'
+  ...
+# Subtest: 4 · readAt of a chord gives the profile at its START at d = 0 and at its END at d = its length; a segment with no chord is its own profile
+ok 229 - 4 · readAt of a chord gives the profile at its START at d = 0 and at its END at d = its length; a segment with no chord is its own profile
+  ---
+  duration_ms: 2.0815
+  type: 'test'
+  ...
+# Subtest: 4 · the water (profilerOf) reads a chord's blend, and a word document's font-transition blend (no chord, no cup) as its own profile
+ok 230 - 4 · the water (profilerOf) reads a chord's blend, and a word document's font-transition blend (no chord, no cup) as its own profile
+  ---
+  duration_ms: 3.7837
+  type: 'test'
+  ...
+# Subtest: 4 · validation reads the road as drawn: the wall constants at a chord's start are its start profile's (no steep-without-raycast red at 35° walls that are not there)
+ok 231 - 4 · validation reads the road as drawn: the wall constants at a chord's start are its start profile's (no steep-without-raycast red at 35° walls that are not there)
+  ---
+  duration_ms: 25.5031
+  type: 'test'
+  ...
+# Subtest: 5 · a cup after a legacy piece that is still ramping at its end: the legacy chord's last row is the join, the joint is within 1 mm
+ok 232 - 5 · a cup after a legacy piece that is still ramping at its end: the legacy chord's last row is the join, the joint is within 1 mm
+  ---
+  duration_ms: 328.6213
+  type: 'test'
+  ...
+# Subtest: 5 · a lap whose legacy START has a width ramp and whose last piece is a cup: close() converges and the lap seam meets within 1 mm
+ok 233 - 5 · a lap whose legacy START has a width ramp and whose last piece is a cup: close() converges and the lap seam meets within 1 mm
+  ---
+  duration_ms: 795.154
+  type: 'test'
+  ...
+# Subtest: 5 · a cup after a legacy piece that ENDS ON A WIDTH SLOPE (a hand-built linear width: 0.1 m/m at the joint): the join is the chord END row, the joint is within 1 mm
+ok 234 - 5 · a cup after a legacy piece that ENDS ON A WIDTH SLOPE (a hand-built linear width: 0.1 m/m at the joint): the join is the chord END row, the joint is within 1 mm
+  ---
+  duration_ms: 354.2087
+  type: 'test'
+  ...
+# Subtest: 5 · a lap that STARTS in a cup and ENDS on a legacy piece that is still narrowing (31 → 12 over its last 40 m): the lap seam and every joint meet within 1 mm
+ok 235 - 5 · a lap that STARTS in a cup and ENDS on a legacy piece that is still narrowing (31 → 12 over its last 40 m): the lap seam and every joint meet within 1 mm
+  ---
+  duration_ms: 3011.2825
+  type: 'test'
+  ...
+# Subtest: 5 · a cup after a legacy piece whose last segment is still widening (0.25 m/m, r = 2 binds the cap): the cup's first row IS the chord's END row (0 mm, a mutant that takes the start row gives 18 mm)
+ok 236 - 5 · a cup after a legacy piece whose last segment is still widening (0.25 m/m, r = 2 binds the cap): the cup's first row IS the chord's END row (0 mm, a mutant that takes the start row gives 18 mm)
+  ---
+  duration_ms: 1.8642
+  type: 'test'
+  ...
+# Subtest: 5 · a closed lap whose cup START follows a legacy END that is still widening fast in its last segment: the seam rows are the same cross-section (0 mm; a mutant that takes the start row gives 64 mm)
+ok 237 - 5 · a closed lap whose cup START follows a legacy END that is still widening fast in its last segment: the seam rows are the same cross-section (0 mm; a mutant that takes the start row gives 64 mm)
+  ---
+  duration_ms: 1.9605
+  type: 'test'
+  ...
+# Subtest: row 1: Close banks every upright curve of the closed lap into its turn, not only the road Finish adds
+ok 238 - row 1: Close banks every upright curve of the closed lap into its turn, not only the road Finish adds
+  ---
+  duration_ms: 3687.1315
+  type: 'test'
+  ...
+# Subtest: row 2: a curve he banked himself keeps its bank byte for byte, and the joints into it meet his bank
+ok 239 - row 2: a curve he banked himself keeps its bank byte for byte, and the joints into it meet his bank
+  ---
+  duration_ms: 6.3418
+  type: 'test'
+  ...
+# Subtest: row 3: a curve laid as two pieces banks as one: the lean holds across their joint
+ok 240 - row 3: a curve laid as two pieces banks as one: the lean holds across their joint
+  ---
+  duration_ms: 35.9789
+  type: 'test'
+  ...
+# Subtest: row 4: the near path (an end already at the start) closes banked
+ok 241 - row 4: the near path (an end already at the start) closes banked
+  ---
+  duration_ms: 845.4472
+  type: 'test'
+  ...
+# Subtest: row 5: the road a pit lane runs beside is not banked
+ok 242 - row 5: the road a pit lane runs beside is not banked
+  ---
+  duration_ms: 4340.7155
+  type: 'test'
+  ...
+# Subtest: row 7: a loop is not banked, even one that turns; a level curve on the same lap is
+ok 243 - row 7: a loop is not banked, even one that turns; a level curve on the same lap is
+  ---
+  duration_ms: 432.699
+  type: 'test'
+  ...
+# Subtest: row 8: a tube is not banked; a level curve on the same lap is
+ok 244 - row 8: a tube is not banked; a level curve on the same lap is
+  ---
+  duration_ms: 318.5962
+  type: 'test'
+  ...
+# Subtest: row 9: a straight next to a curve keeps the bank it was laid with, but for the tail of the roll-off on its third point from the joint (D468)
+ok 245 - row 9: a straight next to a curve keeps the bank it was laid with, but for the tail of the roll-off on its third point from the joint (D468)
+  ---
+  duration_ms: 4.6479
+  type: 'test'
+  ...
+# Subtest: row 10: a Sharp corner right after a turn that ends still turning: the curves stay banked, none leans out, and the report says where the bank eased
+ok 246 - row 10: a Sharp corner right after a turn that ends still turning: the curves stay banked, none leans out, and the report says where the bank eased
+  ---
+  duration_ms: 8461.395
+  type: 'test'
+  ...
+# Subtest: row 11: a turn that flips over extend's 20 m transition: the same
+ok 247 - row 11: a turn that flips over extend's 20 m transition: the same
+  ---
+  duration_ms: 8100.1127
+  type: 'test'
+  ...
+# Subtest: row 12: a flip swept: Sharp ramp 40 m: the curves stay banked, none leans out, no piece withheld
+ok 248 - row 12: a flip swept: Sharp ramp 40 m: the curves stay banked, none leans out, no piece withheld
+  ---
+  duration_ms: 8646.7554
+  type: 'test'
+  ...
+# Subtest: row 12: a flip swept: Sharp ramp 100 m: the curves stay banked, none leans out, no piece withheld
+ok 249 - row 12: a flip swept: Sharp ramp 100 m: the curves stay banked, none leans out, no piece withheld
+  ---
+  duration_ms: 8119.6329
+  type: 'test'
+  ...
+# Subtest: row 12: a flip swept: a 40 m transition: the curves stay banked, none leans out, no piece withheld
+ok 250 - row 12: a flip swept: a 40 m transition: the curves stay banked, none leans out, no piece withheld
+  ---
+  duration_ms: 6958.9881
+  type: 'test'
+  ...
+# Subtest: row 12: a flip swept: a 50 m transition: the curves stay banked, none leans out, no piece withheld
+ok 251 - row 12: a flip swept: a 50 m transition: the curves stay banked, none leans out, no piece withheld
+  ---
+  duration_ms: 6500.0263
+  type: 'test'
+  ...
+# Subtest: row 12: a flip swept: a 60 m transition: the curves stay banked, none leans out, no piece withheld
+ok 252 - row 12: a flip swept: a 60 m transition: the curves stay banked, none leans out, no piece withheld
+  ---
+  duration_ms: 5606.7024
+  type: 'test'
+  ...
+# Subtest: row 12: a flip swept: a 70 m transition: the curves stay banked, none leans out, no piece withheld
+ok 253 - row 12: a flip swept: a 70 m transition: the curves stay banked, none leans out, no piece withheld
+  ---
+  duration_ms: 6019.8295
+  type: 'test'
+  ...
+# Subtest: row 12: a flip swept: a 80 m transition: the curves stay banked, none leans out, no piece withheld
+ok 254 - row 12: a flip swept: a 80 m transition: the curves stay banked, none leans out, no piece withheld
+  ---
+  duration_ms: 7858.0128
+  type: 'test'
+  ...
+# Subtest: row 12: a flip swept: a 100 m transition: the curves stay banked, none leans out, no piece withheld
+ok 255 - row 12: a flip swept: a 100 m transition: the curves stay banked, none leans out, no piece withheld
+  ---
+  duration_ms: 5538.635
+  type: 'test'
+  ...
+# Subtest: row 12: a flip swept: e60 (Extend's default blend over a 60 m piece): the curves stay banked, none leans out, no piece withheld
+ok 256 - row 12: a flip swept: e60 (Extend's default blend over a 60 m piece): the curves stay banked, none leans out, no piece withheld
+  ---
+  duration_ms: 5600.359
+  type: 'test'
+  ...
+# Subtest: row 12: a flip swept: e80 (over an 80 m piece): the curves stay banked, none leans out, no piece withheld
+ok 257 - row 12: a flip swept: e80 (over an 80 m piece): the curves stay banked, none leans out, no piece withheld
+  ---
+  duration_ms: 5947.2737
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 40 m between opposite corners: none leans out, no corner withheld
+ok 258 - row 13: a straight of 40 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 7879.6165
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 42 m between opposite corners: none leans out, no corner withheld
+ok 259 - row 13: a straight of 42 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 7534.37
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 44 m between opposite corners: none leans out, no corner withheld
+ok 260 - row 13: a straight of 44 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 7520.3339
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 46 m between opposite corners: none leans out, no corner withheld
+ok 261 - row 13: a straight of 46 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 7691.0487
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 48 m between opposite corners: none leans out, no corner withheld
+ok 262 - row 13: a straight of 48 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 7938.9871
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 50 m between opposite corners: none leans out, no corner withheld
+ok 263 - row 13: a straight of 50 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 7943.7938
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 52 m between opposite corners: none leans out, no corner withheld
+ok 264 - row 13: a straight of 52 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 7666.2259
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 54 m between opposite corners: none leans out, no corner withheld
+ok 265 - row 13: a straight of 54 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 8728.6278
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 56 m between opposite corners: none leans out, no corner withheld
+ok 266 - row 13: a straight of 56 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 7687.1103
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 58 m between opposite corners: none leans out, no corner withheld
+ok 267 - row 13: a straight of 58 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 6572.4738
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 60 m between opposite corners: none leans out, no corner withheld
+ok 268 - row 13: a straight of 60 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 6869.4775
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 62 m between opposite corners: none leans out, no corner withheld
+ok 269 - row 13: a straight of 62 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 6176.8278
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 64 m between opposite corners: none leans out, no corner withheld
+ok 270 - row 13: a straight of 64 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 6272.0197
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 66 m between opposite corners: none leans out, no corner withheld
+ok 271 - row 13: a straight of 66 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 6065.7892
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 68 m between opposite corners: none leans out, no corner withheld
+ok 272 - row 13: a straight of 68 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 4425.982
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 70 m between opposite corners: none leans out, no corner withheld
+ok 273 - row 13: a straight of 70 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 4792.2256
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 72 m between opposite corners: none leans out, no corner withheld
+ok 274 - row 13: a straight of 72 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 4590.6506
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 74 m between opposite corners: none leans out, no corner withheld
+ok 275 - row 13: a straight of 74 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 4384.1717
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 76 m between opposite corners: none leans out, no corner withheld
+ok 276 - row 13: a straight of 76 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 4875.411
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 78 m between opposite corners: none leans out, no corner withheld
+ok 277 - row 13: a straight of 78 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 4138.5
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 80 m between opposite corners: none leans out, no corner withheld
+ok 278 - row 13: a straight of 80 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 4657.7451
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 82 m between opposite corners: none leans out, no corner withheld
+ok 279 - row 13: a straight of 82 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 4318.9501
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 84 m between opposite corners: none leans out, no corner withheld
+ok 280 - row 13: a straight of 84 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 3950.4569
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 86 m between opposite corners: none leans out, no corner withheld
+ok 281 - row 13: a straight of 86 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 4726.7042
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 88 m between opposite corners: none leans out, no corner withheld
+ok 282 - row 13: a straight of 88 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 4456.0327
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 90 m between opposite corners: none leans out, no corner withheld
+ok 283 - row 13: a straight of 90 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 5242.8538
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 92 m between opposite corners: none leans out, no corner withheld
+ok 284 - row 13: a straight of 92 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 4082.4373
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 94 m between opposite corners: none leans out, no corner withheld
+ok 285 - row 13: a straight of 94 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 5181.4789
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 96 m between opposite corners: none leans out, no corner withheld
+ok 286 - row 13: a straight of 96 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 5432.1534
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 98 m between opposite corners: none leans out, no corner withheld
+ok 287 - row 13: a straight of 98 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 5243.5742
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 100 m between opposite corners: none leans out, no corner withheld
+ok 288 - row 13: a straight of 100 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 5061.2216
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 102 m between opposite corners: none leans out, no corner withheld
+ok 289 - row 13: a straight of 102 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 5134.0976
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 104 m between opposite corners: none leans out, no corner withheld
+ok 290 - row 13: a straight of 104 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 5726.4564
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 106 m between opposite corners: none leans out, no corner withheld
+ok 291 - row 13: a straight of 106 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 4638.9366
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 108 m between opposite corners: none leans out, no corner withheld
+ok 292 - row 13: a straight of 108 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 4806.8819
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 110 m between opposite corners: none leans out, no corner withheld
+ok 293 - row 13: a straight of 110 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 4973.2198
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 112 m between opposite corners: none leans out, no corner withheld
+ok 294 - row 13: a straight of 112 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 4561.7922
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 114 m between opposite corners: none leans out, no corner withheld
+ok 295 - row 13: a straight of 114 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 4752.97
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 116 m between opposite corners: none leans out, no corner withheld
+ok 296 - row 13: a straight of 116 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 4792.2661
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 118 m between opposite corners: none leans out, no corner withheld
+ok 297 - row 13: a straight of 118 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 5031.3461
+  type: 'test'
+  ...
+# Subtest: row 13: a straight of 120 m between opposite corners: none leans out, no corner withheld
+ok 298 - row 13: a straight of 120 m between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 4868.1325
+  type: 'test'
+  ...
+# Subtest: row 14: a 100 m link at R 1200 between opposite corners: none leans out, no corner withheld
+ok 299 - row 14: a 100 m link at R 1200 between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 5173.2233
+  type: 'test'
+  ...
+# Subtest: row 14: a 100 m link at R 3000 between opposite corners: none leans out, no corner withheld
+ok 300 - row 14: a 100 m link at R 3000 between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 5371.0056
+  type: 'test'
+  ...
+# Subtest: row 14: a 100 m link at R 10000 between opposite corners: none leans out, no corner withheld
+ok 301 - row 14: a 100 m link at R 10000 between opposite corners: none leans out, no corner withheld
+  ---
+  duration_ms: 5619.6264
+  type: 'test'
+  ...
+# Subtest: row 15: a 90° curve laid as four short pieces is banked as one curve, by the run
+ok 302 - row 15: a 90° curve laid as four short pieces is banked as one curve, by the run
+  ---
+  duration_ms: 2662.3213
+  type: 'test'
+  ...
+# Subtest: row 16: a curve unwinding over 250 m into a gentle opposite curve keeps its bank: no flip pin, none leans out
+ok 303 - row 16: a curve unwinding over 250 m into a gentle opposite curve keeps its bank: no flip pin, none leans out
+  ---
+  duration_ms: 4473.0009
+  type: 'test'
+  ...
+# Subtest: row 17: a short curve between two straights is banked, and leaves its turn banked
+ok 304 - row 17: a short curve between two straights is banked, and leaves its turn banked
+  ---
+  duration_ms: 4701.707
+  type: 'test'
+  ...
+# Subtest: row 18: an 80 m straight between opposite corners, closed by close() and banked: nothing withheld, nothing leans out
+ok 305 - row 18: an 80 m straight between opposite corners, closed by close() and banked: nothing withheld, nothing leans out
+  ---
+  duration_ms: 472.5215
+  type: 'test'
+  ...
+# Subtest: row 18: a link at R 10000 between opposite corners, closed by close() and banked: nothing withheld, nothing leans out
+ok 306 - row 18: a link at R 10000 between opposite corners, closed by close() and banked: nothing withheld, nothing leans out
+  ---
+  duration_ms: 489.9098
+  type: 'test'
+  ...
+# Subtest: row 19: a banked lap rolls no faster than the amber over his pieces (Sharp ramp 40, whose first try does)
+ok 307 - row 19: a banked lap rolls no faster than the amber over his pieces (Sharp ramp 40, whose first try does)
+  ---
+  duration_ms: 6085.6561
+  type: 'test'
+  ...
+# Subtest: row 6: the bank lands in Close's one undo step
+ok 308 - row 6: the bank lands in Close's one undo step
+  ---
+  duration_ms: 3545.4843
+  type: 'test'
+  ...
+# Subtest: row 20: where the bank plan reaches its sweep budget the press says so in user words (this lap at R 200), and where every plan converges it says nothing (R 300)
+ok 309 - row 20: where the bank plan reaches its sweep budget the press says so in user words (this lap at R 200), and where every plan converges it says nothing (R 300)
+  ---
+  duration_ms: 7503.3919
+  type: 'test'
+  ...
+# Subtest: the fixture kit is the seal's: fixtures.js and manifest.json carry the sha256 the seal registered (and the D196 amendment record is the one registered)
+ok 310 - the fixture kit is the seal's: fixtures.js and manifest.json carry the sha256 the seal registered (and the D196 amendment record is the one registered)
+  ---
+  duration_ms: 14.9833
+  type: 'test'
+  ...
+# Subtest: row 5a (amended D196, D222, D258): against the SEAL's manifest (c964c2d) F4, F6, F8 differ in segs and mesh only, F1, F2 in kn5 only, F7 in segs, path and mesh, and the three others are identical
+ok 311 - row 5a (amended D196, D222, D258): against the SEAL's manifest (c964c2d) F4, F6, F8 differ in segs and mesh only, F1, F2 in kn5 only, F7 in segs, path and mesh, and the three others are identical
+  ---
+  duration_ms: 5002.2374
+  type: 'test'
+  ...
+# Subtest: row 5a (amended D196): against the D196 baseline every fixture renders identically: "0 of 9 differ"
+ok 312 - row 5a (amended D196): against the D196 baseline every fixture renders identically: "0 of 9 differ"
+  ---
+  duration_ms: 4721.5998
+  type: 'test'
+  ...
+# Subtest: row 5b (D225, /4): each fixture parsed, saved as /4 text and read again renders to the same digests (the round trip), its text is /4 and carries no edge or tube channel (seal E3c)
+ok 313 - row 5b (D225, /4): each fixture parsed, saved as /4 text and read again renders to the same digests (the round trip), its text is /4 and carries no edge or tube channel (seal E3c)
+  ---
+  duration_ms: 4965.1837
+  type: 'test'
+  ...
+# Subtest: row 5 CONTROL: the check has teeth: a manifest with one digest altered reads "1 of 9 differ", and a changed fixture file is reported as changed
+ok 314 - row 5 CONTROL: the check has teeth: a manifest with one digest altered reads "1 of 9 differ", and a changed fixture file is reported as changed
+  ---
+  duration_ms: 9914.3402
+  type: 'test'
+  ...
+# Subtest: sector gates amendment record: only F1 F2 (the closed laps) changed, only their kn5, and the measure says the same triangles and meshes with exactly AC_TIME_1 and AC_TIME_2 added
+ok 315 - sector gates amendment record: only F1 F2 (the closed laps) changed, only their kn5, and the measure says the same triangles and meshes with exactly AC_TIME_1 and AC_TIME_2 added
+  ---
+  duration_ms: 0.6516
+  type: 'test'
+  ...
+# Subtest: mesh cap amendment record: only the F2 kn5 changed, every other digest is the one in the D279 record, and the measure says the same triangles and markers in one more chunk, none over 32,768 vertices
+ok 316 - mesh cap amendment record: only the F2 kn5 changed, every other digest is the one in the D279 record, and the measure says the same triangles and markers in one more chunk, none over 32,768 vertices
+  ---
+  duration_ms: 0.3986
+  type: 'test'
+  ...
+# Subtest: D279 amendment record: F1 F2 keep every digest but the kn5, and the measure says only their pit boxes changed, in material and coordinates
+ok 317 - D279 amendment record: F1 F2 keep every digest but the kn5, and the measure says only their pit boxes changed, in material and coordinates
+  ---
+  duration_ms: 0.286
+  type: 'test'
+  ...
+# Subtest: D260 amendment record: F1 F2 keep their segs, path and mesh digests, only the kn5 moved, and its triangle set and markers are the same in far fewer meshes
+ok 318 - D260 amendment record: F1 F2 keep their segs, path and mesh digests, only the kn5 moved, and its triangle set and markers are the same in far fewer meshes
+  ---
+  duration_ms: 0.2228
+  type: 'test'
+  ...
+# Subtest: D230 amendment record: F1 F2 keep their segs, path and mesh digests and their ROAD nodes byte for byte, only the kn5 moved (the skin nodes are added), and the measure says so
+ok 319 - D230 amendment record: F1 F2 keep their segs, path and mesh digests and their ROAD nodes byte for byte, only the kn5 moved (the skin nodes are added), and the measure says so
+  ---
+  duration_ms: 0.3524
+  type: 'test'
+  ...
+# Subtest: D222 amendment record: F1 F2 keep their segs, path and mesh digests, only the kn5 moved, and the measure shows the AC-ready export (unique names, world space, a diffuse, no sliver seam)
+ok 320 - D222 amendment record: F1 F2 keep their segs, path and mesh digests, only the kn5 moved, and the measure shows the AC-ready export (unique names, world space, a diffuse, no sliver seam)
+  ---
+  duration_ms: 0.2044
+  type: 'test'
+  ...
+# Subtest: D196 amendment record: every changed fixture keeps its path digest, its segs and mesh digests moved, and the measure shows the steps gone
+ok 321 - D196 amendment record: every changed fixture keeps its path digest, its segs and mesh digests moved, and the measure shows the steps gone
+  ---
+  duration_ms: 0.1343
+  type: 'test'
+  ...
+# Subtest: the bank's corners amendment record: only F3 F5 changed, in segs, path and mesh, "before" is the seal's, and the measure says only the roll moved: no centre-line position, no other field of a segment
+ok 322 - the bank's corners amendment record: only F3 F5 changed, in segs, path and mesh, "before" is the seal's, and the measure says only the roll moved: no centre-line position, no other field of a segment
+  ---
+  duration_ms: 0.1557
+  type: 'test'
+  ...
+# Subtest: D460 amendment record: only F1 F4 F6 F8 changed, only their mesh digest (and F1's kn5), "before" is the record each was last amended by, and the measure says only seam index arrays changed
+ok 323 - D460 amendment record: only F1 F4 F6 F8 changed, only their mesh digest (and F1's kn5), "before" is the record each was last amended by, and the measure says only seam index arrays changed
+  ---
+  duration_ms: 0.1663
+  type: 'test'
+  ...
+# Subtest: D572 amendment record: only F1 F2 changed, only their kn5, "before" is the record each was last amended by, and the measure keeps every mesh of before and adds only apron meshes
+ok 324 - D572 amendment record: only F1 F2 changed, only their kn5, "before" is the record each was last amended by, and the measure keeps every mesh of before and adds only apron meshes
+  ---
+  duration_ms: 0.4751
+  type: 'test'
+  ...
+# Subtest: D593 amendment record: only F1 F2 changed, only their kn5; built now, every mesh node is a93ae51's byte for byte and the only material record changed is t180b_apron's (the road's asphalt in its shade)
+ok 325 - D593 amendment record: only F1 F2 changed, only their kn5; built now, every mesh node is a93ae51's byte for byte and the only material record changed is t180b_apron's (the road's asphalt in its shade)
+  ---
+  duration_ms: 4939.1304
+  type: 'test'
+  ...
+# Subtest: D604 amendment record: only F1 F2 changed, only their kn5; built now, the road, paint and physics planks are the base's byte for byte, only the skins moved (drawn), the joins gone into them, and the only material record changed is t180b_underskin's
+ok 326 - D604 amendment record: only F1 F2 changed, only their kn5; built now, the road, paint and physics planks are the base's byte for byte, only the skins moved (drawn), the joins gone into them, and the only material record changed is t180b_underskin's
+  ---
+  duration_ms: 4540.7347
+  type: 'test'
+  ...
+# Subtest: D609 amendment record: only F1 F2 changed, only their kn5; built now, the road and paint are the D604 record's byte for byte, both skins moved, F2's physics planks moved and F1's did not, no node added or removed, no material changed
+ok 327 - D609 amendment record: only F1 F2 changed, only their kn5; built now, the road and paint are the D604 record's byte for byte, both skins moved, F2's physics planks moved and F1's did not, no node added or removed, no material changed
+  ---
+  duration_ms: 4682.7245
+  type: 'test'
+  ...
+# Subtest: the light hull's amendment record: only F1 F2 changed, only their kn5, and it is smaller; built now, every node but the drawn skins is the base's byte for byte in the same order, the skins are the record's, and no material record changed
+ok 328 - the light hull's amendment record: only F1 F2 changed, only their kn5, and it is smaller; built now, every node but the drawn skins is the base's byte for byte in the same order, the skins are the record's, and no material record changed
+  ---
+  duration_ms: 4710.9491
+  type: 'test'
+  ...
+# Subtest: 2a: a 50 m circle turning left, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+ok 329 - 2a: a 50 m circle turning left, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+  ---
+  duration_ms: 31.3361
+  type: 'test'
+  ...
+# Subtest: 2a: a 50 m circle turning right, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+ok 330 - 2a: a 50 m circle turning right, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+  ---
+  duration_ms: 12.535
+  type: 'test'
+  ...
+# Subtest: 2a: a 200 m circle turning left, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+ok 331 - 2a: a 200 m circle turning left, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+  ---
+  duration_ms: 13.6075
+  type: 'test'
+  ...
+# Subtest: 2a: a 200 m circle turning right, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+ok 332 - 2a: a 200 m circle turning right, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+  ---
+  duration_ms: 9.9446
+  type: 'test'
+  ...
+# Subtest: 2a: a 1000 m circle turning left, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+ok 333 - 2a: a 1000 m circle turning left, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+  ---
+  duration_ms: 16.01
+  type: 'test'
+  ...
+# Subtest: 2a: a 1000 m circle turning right, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+ok 334 - 2a: a 1000 m circle turning right, extended 500 m with no handle, stays that circle (both κ within 1%, R̂ within 1%, level, heading continuous)
+  ---
+  duration_ms: 10.5604
+  type: 'test'
+  ...
+# Subtest: 2b: a clothoid (κ = s/A², A² = 80,000 m², to 1/200) turning left, extended 200 m with no handle, keeps growing at 1/A²
+ok 335 - 2b: a clothoid (κ = s/A², A² = 80,000 m², to 1/200) turning left, extended 200 m with no handle, keeps growing at 1/A²
+  ---
+  duration_ms: 6.2673
+  type: 'test'
+  ...
+# Subtest: 2b: a clothoid (κ = s/A², A² = 80,000 m², to 1/200) turning right, extended 200 m with no handle, keeps growing at 1/A²
+ok 336 - 2b: a clothoid (κ = s/A², A² = 80,000 m², to 1/200) turning right, extended 200 m with no handle, keeps growing at 1/A²
+  ---
+  duration_ms: 6.3114
+  type: 'test'
+  ...
+# Subtest: a handle target is reached at the transition with zero channel slope, and the start still holds value and slope (ref 09 §2)
+ok 337 - a handle target is reached at the transition with zero channel slope, and the start still holds value and slope (ref 09 §2)
+  ---
+  duration_ms: 3.4334
+  type: 'test'
+  ...
+# Subtest: extend refuses a closed track, a bad length and an unknown channel, by name
+ok 338 - extend refuses a closed track, a bad length and an unknown channel, by name
+  ---
+  duration_ms: 1.7285
+  type: 'test'
+  ...
+# Subtest: D521 row 1: on his piece the rounded bank starts at the joint: 3.0° by 10 m, 9.0° by 20 m, 27.0° at the middle, -54.05° at the end, and rolls no faster than real tracks
+ok 339 - D521 row 1: on his piece the rounded bank starts at the joint: 3.0° by 10 m, 9.0° by 20 m, 27.0° at the middle, -54.05° at the end, and rolls no faster than real tracks
+  ---
+  duration_ms: 16.2527
+  type: 'test'
+  ...
+# Subtest: D521 row 2: the rounded bank is C2 at both joints: value, slope and second derivative continue across the straight's end and are steady at its own end
+ok 340 - D521 row 2: the rounded bank is C2 at both joints: value, slope and second derivative continue across the straight's end and are steady at its own end
+  ---
+  duration_ms: 2.337
+  type: 'test'
+  ...
+# Subtest: D521 row 3: his corner still turns exactly 11.70°, and the other channels keep their ramps (the turn rate within 1e-4 rad/m of today's)
+ok 341 - D521 row 3: his corner still turns exactly 11.70°, and the other channels keep their ramps (the turn rate within 1e-4 rad/m of today's)
+  ---
+  duration_ms: 16.4395
+  type: 'test'
+  ...
+# Subtest: D521 row 4: without bankShape the bank is laid exactly as before (Close, Finish and every caller but the panel): his piece and a plain bank ramp keep their bytes
+ok 342 - D521 row 4: without bankShape the bank is laid exactly as before (Close, Finish and every caller but the panel): his piece and a plain bank ramp keep their bytes
+  ---
+  duration_ms: 4.6365
+  type: 'test'
+  ...
+# Subtest: D521 row 5: the rounding is a quarter of a short ramp, so a 24 m bank still has its steady middle, and the shape itself is C2 with S(0) = 0, S(1) = 1
+ok 343 - D521 row 5: the rounding is a quarter of a short ramp, so a 24 m bank still has its steady middle, and the shape itself is C2 with S(0) = 0, S(1) = 1
+  ---
+  duration_ms: 0.7127
+  type: 'test'
+  ...
+# Subtest: L135 6: a second bank is refused by name where the contract says: from at or before 0, before the first ramp ends, at or past the end; a second change on any channel but the bank; a second bank with no first
+ok 344 - L135 6: a second bank is refused by name where the contract says: from at or before 0, before the first ramp ends, at or past the end; a second change on any channel but the bank; a second bank with no first
+  ---
+  duration_ms: 21.8199
+  type: 'test'
+  ...
+# Subtest: L135 7: no second bank, the same bytes as before: eight extend calls equal their base documents, and `second: undefined` / `second: null` change nothing
+ok 345 - L135 7: no second bank, the same bytes as before: eight extend calls equal their base documents, and `second: undefined` / `second: null` change nothing
+  ---
+  duration_ms: 42.0647
+  type: 'test'
+  ...
+# Subtest: L135 8: mirror on insert negates both banks: a saved piece that banks +30° and then +10° from 609 m goes in mirrored at −30° and −10°
+ok 346 - L135 8: mirror on insert negates both banks: a saved piece that banks +30° and then +10° from 609 m goes in mirrored at −30° and −10°
+  ---
+  duration_ms: 10.6317
+  type: 'test'
+  ...
+# Subtest: L135 6b: a second ramp of 0.5 m (from 749.5 on a 750 m piece) is refused by name, and the message names the shortest it may be
+ok 347 - L135 6b: a second ramp of 0.5 m (from 749.5 on a 750 m piece) is refused by name, and the message names the shortest it may be
+  ---
+  duration_ms: 1.5146
+  type: 'test'
+  ...
+# Subtest: 6c: a second ramp just under the comfort length (172.4 m for a 30° change) is laid where the built road holds it; under the fit floor it is refused; at the comfort length it is laid
+ok 348 - 6c: a second ramp just under the comfort length (172.4 m for a 30° change) is laid where the built road holds it; under the fit floor it is refused; at the comfort length it is laid
+  ---
+  duration_ms: 9.9159
+  type: 'test'
+  ...
+# Subtest: L135 6d (a guard): a second ramp at the minimum is laid and the BUILT road holds within 0.5° of the hold up to from (30° and 90° changes)
+ok 349 - L135 6d (a guard): a second ramp at the minimum is laid and the BUILT road holds within 0.5° of the hold up to from (30° and 90° changes)
+  ---
+  duration_ms: 104.4541
+  type: 'test'
+  ...
+# Subtest: row 1: his 125 m piece is what his fields lay
+ok 350 - row 1: his 125 m piece is what his fields lay
+  ---
+  duration_ms: 28.1238
+  type: 'test'
+  ...
+# Subtest: row 2: on his piece the extra bank to -20° from 47.5 m is laid, reaches -20° as built, and before the mark the road is his piece's
+ok 351 - row 2: on his piece the extra bank to -20° from 47.5 m is laid, reaches -20° as built, and before the mark the road is his piece's
+  ---
+  duration_ms: 58.7427
+  type: 'test'
+  ...
+# Subtest: row 3: on his piece the extra bank to -45° from 47.5 m is laid, reaches -45° as built, and before the mark the road is his piece's
+ok 352 - row 3: on his piece the extra bank to -45° from 47.5 m is laid, reaches -45° as built, and before the mark the road is his piece's
+  ---
+  duration_ms: 40.7655
+  type: 'test'
+  ...
+# Subtest: row 4: on a straight road's end a bank change the built road rounds back over its hold is refused by name; at the comfort length it is laid
+ok 353 - row 4: on a straight road's end a bank change the built road rounds back over its hold is refused by name; at the comfort length it is laid
+  ---
+  duration_ms: 14.7794
+  type: 'test'
+  ...
+# Subtest: row 5: the width, the cup and the edges are refused only below their measured floors, by name; at the floor they are laid
+ok 354 - row 5: the width, the cup and the edges are refused only below their measured floors, by name; at the floor they are laid
+  ---
+  duration_ms: 10.9446
+  type: 'test'
+  ...
+# Subtest: row 6: at each measured floor the built road reaches the change's value, holds the value before its mark, and never leaves the two
+ok 355 - row 6: at each measured floor the built road reaches the change's value, holds the value before its mark, and never leaves the two
+  ---
+  duration_ms: 99.6452
+  type: 'test'
+  ...
+# Subtest: row 7: the shortest the panel reads is the measured floor for the width, the cup and the edges, whatever the change; the turn and climb rate changes keep theirs
+ok 356 - row 7: the shortest the panel reads is the measured floor for the width, the cup and the edges, whatever the change; the turn and climb rate changes keep theirs
+  ---
+  duration_ms: 0.2932
+  type: 'test'
+  ...
+# Subtest: row 8: under a moving first ramp, a span the comfort probe passes is laid as before; one it does not pass is refused where the road as built does not hold it, naming a span that holds
+ok 357 - row 8: under a moving first ramp, a span the comfort probe passes is laid as before; one it does not pass is refused where the road as built does not hold it, naming a span that holds
+  ---
+  duration_ms: 52.8251
+  type: 'test'
+  ...
+# Subtest: row 9: the built bank of the piece being laid is read with the piece before it alone; on a longer track it is the same as the whole track's
+ok 358 - row 9: the built bank of the piece being laid is read with the piece before it alone; on a longer track it is the same as the whole track's
+  ---
+  duration_ms: 25.0013
+  type: 'test'
+  ...
+# Subtest: row 10: the bank under its fit floor, 26 m, is refused by name, naming it
+ok 359 - row 10: the bank under its fit floor, 26 m, is refused by name, naming it
+  ---
+  duration_ms: 1.0115
+  type: 'test'
+  ...
+# Subtest: row 11: what frees his piece, read apart: the road turns there (the same way as his first bank, +20°, is laid too); on a straight piece his −20° turns the bank back, and +20° is refused
+ok 360 - row 11: what frees his piece, read apart: the road turns there (the same way as his first bank, +20°, is laid too); on a straight piece his −20° turns the bank back, and +20° is refused
+  ---
+  duration_ms: 5.1507
+  type: 'test'
+  ...
+# Subtest: row 1: TEST TRACK 10's closer leans into its curves, carries less side load, closes, and rolls under the amber
+ok 361 - row 1: TEST TRACK 10's closer leans into its curves, carries less side load, closes, and rolls under the amber # SKIP fixtures-d431/testtrack10-open.t180track is not here (TEST TRACK 10: a private track, kept off the repository)
+  ---
+  duration_ms: 0.5382
+  type: 'test'
+  ...
+# Subtest: row 2: TEST 10's closer leans into its curves, carries less side load, closes, and rolls under the amber
+ok 362 - row 2: TEST 10's closer leans into its curves, carries less side load, closes, and rolls under the amber # SKIP fixtures-d431/test10-open.t180track is not here (TEST 10: a private track, kept off the repository)
+  ---
+  duration_ms: 0.0831
+  type: 'test'
+  ...
+# Subtest: row 3: a closer with only gentle curves is banked by its share and no more
+ok 363 - row 3: a closer with only gentle curves is banked by its share and no more
+  ---
+  duration_ms: 3498.5622
+  type: 'test'
+  ...
+# Subtest: row 5: P's turn 210, tail 300, roll 30: the roll straight laid first is not bent into a lean the wrong way
+ok 364 - row 5: P's turn 210, tail 300, roll 30: the roll straight laid first is not bent into a lean the wrong way
+  ---
+  duration_ms: 4979.6006
+  type: 'test'
+  ...
+# Subtest: row 6: P's turn 180, tail 1,200, roll 10: the closer that banks its turns is the one taken
+ok 365 - row 6: P's turn 180, tail 1,200, roll 10: the closer that banks its turns is the one taken
+  ---
+  duration_ms: 4342.0279
+  type: 'test'
+  ...
+# Subtest: row 7: P's turn 180, tail 1,200, roll 30: the closer that banks its turns is the one taken
+ok 366 - row 7: P's turn 180, tail 1,200, roll 30: the closer that banks its turns is the one taken
+  ---
+  duration_ms: 4066.3534
+  type: 'test'
+  ...
+# Subtest: row 9: a lap whose own turn is tight (180° over 400 m): never a closer that leans out
+ok 367 - row 9: a lap whose own turn is tight (180° over 400 m): never a closer that leans out
+  ---
+  duration_ms: 4494.0557
+  type: 'test'
+  ...
+# Subtest: row 10: his two tracks keep the routes D439 gave them
+ok 368 - row 10: his two tracks keep the routes D439 gave them # SKIP fixtures-d431/testtrack10-open.t180track is not here (TEST TRACK 10: a private track, kept off the repository)
+  ---
+  duration_ms: 0.1452
+  type: 'test'
+  ...
+# Subtest: row 11: a crest under a bend is not a lean out: P's pitched lap takes its short closer, leaning into its turn
+ok 369 - row 11: a crest under a bend is not a lean out: P's pitched lap takes its short closer, leaning into its turn
+  ---
+  duration_ms: 3828.2373
+  type: 'test'
+  ...
+# Subtest: row 12: where every road that closes leans out, Finish refuses by name and says the least of them
+ok 370 - row 12: where every road that closes leans out, Finish refuses by name and says the least of them
+  ---
+  duration_ms: 7684.3303
+  type: 'test'
+  ...
+# Subtest: row 8: an end banked the way the closer turns is closed rolled last, on its own bank and with nothing banked on top
+ok 371 - row 8: an end banked the way the closer turns is closed rolled last, on its own bank and with nothing banked on top
+  ---
+  duration_ms: 1541.8366
+  type: 'test'
+  ...
+# Subtest: row 4: a straight gets none of its own: a finish that is only a straight keeps the laid bank, but for the tail of a neighbouring roll-off on its third point from the joint (D468)
+ok 372 - row 4: a straight gets none of its own: a finish that is only a straight keeps the laid bank, but for the tail of a neighbouring roll-off on its third point from the joint (D468)
+  ---
+  duration_ms: 929.0346
+  type: 'test'
+  ...
+# Subtest: row 1: TEST TRACK 10: every closer joint and the seam step no more than his own joints' 90th percentile under the outer wheels
+ok 373 - row 1: TEST TRACK 10: every closer joint and the seam step no more than his own joints' 90th percentile under the outer wheels # SKIP fixtures-d431/testtrack10-open.t180track is not here (TEST TRACK 10: a private track, kept off the repository)
+  ---
+  duration_ms: 0.4943
+  type: 'test'
+  ...
+# Subtest: row 2: TEST 10: every closer joint and the seam step no more than his own joints' 90th percentile under the outer wheels
+ok 374 - row 2: TEST 10: every closer joint and the seam step no more than his own joints' 90th percentile under the outer wheels # SKIP fixtures-d431/test10-open.t180track is not here (TEST 10: a private track, kept off the repository)
+  ---
+  duration_ms: 0.0767
+  type: 'test'
+  ...
+# Subtest: row 3: TEST TRACK 10: the closer brings the cup home over its length, no faster than his own road changes it
+ok 375 - row 3: TEST TRACK 10: the closer brings the cup home over its length, no faster than his own road changes it # SKIP fixtures-d431/testtrack10-open.t180track is not here (TEST TRACK 10: a private track, kept off the repository)
+  ---
+  duration_ms: 0.0454
+  type: 'test'
+  ...
+# Subtest: row 4: TEST 10: the closer brings the cup home over its length, no faster than his own road changes it
+ok 376 - row 4: TEST 10: the closer brings the cup home over its length, no faster than his own road changes it # SKIP fixtures-d431/test10-open.t180track is not here (TEST 10: a private track, kept off the repository)
+  ---
+  duration_ms: 0.0385
+  type: 'test'
+  ...
+# Subtest: row 5: a track built here: its closer rolls upright, steps no more than the bar at every joint and the seam, and brings the cup home slowly
+ok 377 - row 5: a track built here: its closer rolls upright, steps no more than the bar at every joint and the seam, and brings the cup home slowly
+  ---
+  duration_ms: 10589.2512
+  type: 'test'
+  ...
+# Subtest: row 6: a short closer (P's turn 150, tail 300, roll 54) brings the cup home no faster than his own road changes it
+ok 378 - row 6: a short closer (P's turn 150, tail 300, roll 54) brings the cup home no faster than his own road changes it
+  ---
+  duration_ms: 3302.0604
+  type: 'test'
+  ...
+# Subtest: row 7: a closer too short for his rate brings the cup home at the slowest rate it allows, and the report says the rate
+ok 379 - row 7: a closer too short for his rate brings the cup home at the slowest rate it allows, and the report says the rate
+  ---
+  duration_ms: 3898.9002
+  type: 'test'
+  ...
+# Subtest: row 8: a closer long enough for his rate brings the cup home under it and says nothing of a fallback (P's three laps)
+ok 380 - row 8: a closer long enough for his rate brings the cup home under it and says nothing of a fallback (P's three laps)
+  ---
+  duration_ms: 10695.8131
+  type: 'test'
+  ...
+# Subtest: row 1: the banded fit equals 0.4.21's dense fit byte for byte, on every public fixture's road pieces and on pieces laid with bank, cup and edge
+ok 381 - row 1: the banded fit equals 0.4.21's dense fit byte for byte, on every public fixture's road pieces and on pieces laid with bank, cup and edge
+  ---
+  duration_ms: 4222.2282
+  type: 'test'
+  ...
+# 752 fits on 47 pieces
+# Subtest: row 2: where the elimination swaps rows (uneven knots), the banded fit still equals the dense fit byte for byte
+ok 382 - row 2: where the elimination swaps rows (uneven knots), the banded fit still equals the dense fit byte for byte
+  ---
+  duration_ms: 982.0775
+  type: 'test'
+  ...
+# 72 of 400 pieces swap rows in the elimination
+# Subtest: row 3: a singular system (a free point whose support falls between two samples) is "the fit as it was", as in the dense fit
+ok 383 - row 3: a singular system (a free point whose support falls between two samples) is "the fit as it was", as in the dense fit
+  ---
+  duration_ms: 3.8427
+  type: 'test'
+  ...
+# Subtest: row 4: no free point (a transition shorter than every Greville abscissa): only the pins are written, as in the dense fit
+ok 384 - row 4: no free point (a transition shorter than every Greville abscissa): only the pins are written, as in the dense fit
+  ---
+  duration_ms: 0.9179
+  type: 'test'
+  ...
+# Subtest: row 5: linear in the length: extend() at 10 km with bank, cup and edge typed finishes within 250 ms (0.4.21: 141 s)
+ok 385 - row 5: linear in the length: extend() at 10 km with bank, cup and edge typed finishes within 250 ms (0.4.21: 141 s)
+  ---
+  duration_ms: 20.9427
+  type: 'test'
+  ...
+# extend at 10 km, all three typed: 20.5 ms
+# Subtest: row 6: where pivoting decides whether a column is singular, the banded fit pivots and writes the same control points as the dense fit
+ok 386 - row 6: where pivoting decides whether a column is singular, the banded fit pivots and writes the same control points as the dense fit
+  ---
+  duration_ms: 2.8637
+  type: 'test'
+  ...
+# Subtest: row 7: a piece refitted after its knots were replaced reads the new basis (the samples kept per piece are not reused across knots)
+ok 387 - row 7: a piece refitted after its knots were replaced reads the new basis (the samples kept per piece are not reused across knots)
+  ---
+  duration_ms: 3.0925
+  type: 'test'
+  ...
+# Subtest: row 8: the samples carry only to a piece whose knot vector is the same: one of the same length and as many knots, one knot moved, reads its own basis
+ok 388 - row 8: the samples carry only to a piece whose knot vector is the same: one of the same length and as many knots, one knot moved, reads its own basis
+  ---
+  duration_ms: 4.2872
+  type: 'test'
+  ...
+# Subtest: row 9: sampleBasis gives basisN's first index and four values at every sample, byte for byte (fixtures, laid pieces, uneven and repeated knots, samples on the knots)
+ok 389 - row 9: sampleBasis gives basisN's first index and four values at every sample, byte for byte (fixtures, laid pieces, uneven and repeated knots, samples on the knots)
+  ---
+  duration_ms: 95.0017
+  type: 'test'
+  ...
+# 285658 samples on 445 knot vectors
+# Subtest: row 0: the instrument's closed forms agree with pieceEnd and with the four-point reading, channel by channel; c2Breaks finds the same joints
+ok 390 - row 0: the instrument's closed forms agree with pieceEnd and with the four-point reading, channel by channel; c2Breaks finds the same joints
+  ---
+  duration_ms: 16.8089
+  type: 'test'
+  ...
+# Subtest: row 1: a bank reached over 100 m is C2 at the ramp's start and end (the roll's curvature along s does not step)
+ok 391 - row 1: a bank reached over 100 m is C2 at the ramp's start and end (the roll's curvature along s does not step)
+  ---
+  duration_ms: 1.1014
+  type: 'test'
+  ...
+# Subtest: row 2: a 15° cup brought home to 0 over 40 m is C2 at both ends of the fade
+ok 392 - row 2: a 15° cup brought home to 0 over 40 m is C2 at both ends of the fade
+  ---
+  duration_ms: 1.6047
+  type: 'test'
+  ...
+# Subtest: row 3: a 30° edge brought to 0 over 50 m is C2 at both ends
+ok 393 - row 3: a 30° edge brought to 0 over 50 m is C2 at both ends
+  ---
+  duration_ms: 1.5003
+  type: 'test'
+  ...
+# Subtest: row 4: a 35° right edge reached over 50 m is C2 at both ends
+ok 394 - row 4: a 35° right edge reached over 50 m is C2 at both ends
+  ---
+  duration_ms: 0.74
+  type: 'test'
+  ...
+# Subtest: row 5 (control): at every one of those joints the channel's value and slope are continuous (the C1 that holds today stays)
+ok 395 - row 5 (control): at every one of those joints the channel's value and slope are continuous (the C1 that holds today stays)
+  ---
+  duration_ms: 2.8986
+  type: 'test'
+  ...
+# Subtest: row 6: through Close, the closer brings the cup home C2: at its first joint, its own joints and the seam the cup's second derivative does not step
+ok 396 - row 6: through Close, the closer brings the cup home C2: at its first joint, its own joints and the seam the cup's second derivative does not step
+  ---
+  duration_ms: 2988.1933
+  type: 'test'
+  ...
+# Subtest: row 7: through Close, Finish's roll straight is C2 where it meets the user's last piece
+ok 397 - row 7: through Close, Finish's roll straight is C2 where it meets the user's last piece
+  ---
+  duration_ms: 3997.524
+  type: 'test'
+  ...
+# Subtest: row 8: a ramp's shape is the C2 quintic's: a bank over 100 m within 1.5% of its change at every half metre, a right edge over 50 m within 3%
+ok 398 - row 8: a ramp's shape is the C2 quintic's: a bank over 100 m within 1.5% of its change at every half metre, a right edge over 50 m within 3%
+  ---
+  duration_ms: 2.1571
+  type: 'test'
+  ...
+# Subtest: row 9: the closure is C2: a whole-lap close and a local close leave no curvature step at the seam nor at any joint they moved
+ok 399 - row 9: the closure is C2: a whole-lap close and a local close leave no curvature step at the seam nor at any joint they moved
+  ---
+  duration_ms: 1309.5027
+  type: 'test'
+  ...
+# Subtest: row 10: through Finish and through bankLap, the added bank is C2: the bank's second derivative steps at no joint from the closer's first to the seam, and at no joint of a banked lap
+ok 400 - row 10: through Finish and through bankLap, the added bank is C2: the bank's second derivative steps at no joint from the closer's first to the seam, and at no joint of a banked lap
+  ---
+  duration_ms: 9747.0963
+  type: 'test'
+  ...
+# Subtest: L135 4a: after a piece that banks 30° and back to level from 572 m (default ease), the next piece continues with no bank step: value, slope and curvature continuous at both joints
+ok 401 - L135 4a: after a piece that banks 30° and back to level from 572 m (default ease), the next piece continues with no bank step: value, slope and curvature continuous at both joints
+  ---
+  duration_ms: 11.3741
+  type: 'test'
+  ...
+# Subtest: L135 4a: after a piece that banks 30° and back to level from 505 m (the panel's rounded bank), the next piece continues with no bank step: value, slope and curvature continuous at both joints
+ok 402 - L135 4a: after a piece that banks 30° and back to level from 505 m (the panel's rounded bank), the next piece continues with no bank step: value, slope and curvature continuous at both joints
+  ---
+  duration_ms: 6.907
+  type: 'test'
+  ...
+# Subtest: the mirrored bank +34.78 -> -34.78 at 500 m is laid, and as built its bank holds before the mark and reaches -34.78
+ok 403 - the mirrored bank +34.78 -> -34.78 at 500 m is laid, and as built its bank holds before the mark and reaches -34.78
+  ---
+  duration_ms: 45.3159
+  type: 'test'
+  ...
+# Subtest: the limit a refusal states, applied, is accepted, and never allows the mark it refused (both signs, both mirrors, and the same way), on every mark still refused
+ok 404 - the limit a refusal states, applied, is accepted, and never allows the mark it refused (both signs, both mirrors, and the same way), on every mark still refused
+  ---
+  duration_ms: 464.7606
+  type: 'test'
+  ...
+# Subtest: +-30 and +-40 at 500 m are accepted, as they were
+ok 405 - +-30 and +-40 at 500 m are accepted, as they were
+  ---
+  duration_ms: 12.7268
+  type: 'test'
+  ...
+# Subtest: a mark inside the holding window of the mirrored bank is accepted (span 300 to 425 m, from 575 to 700)
+ok 406 - a mark inside the holding window of the mirrored bank is accepted (span 300 to 425 m, from 575 to 700)
+  ---
+  duration_ms: 10.8918
+  type: 'test'
+  ...
+# Subtest: the mirrored bank from 900 m (a 100 m span) is laid, and as built its bank holds before the mark and reaches -34.78
+ok 407 - the mirrored bank from 900 m (a 100 m span) is laid, and as built its bank holds before the mark and reaches -34.78
+  ---
+  duration_ms: 5.9053
+  type: 'test'
+  ...
+# Subtest: a span still too short is named by its limit, "from at most M", and M applied is accepted: under the 26 m fit floor, and the same way on the straight
+ok 408 - a span still too short is named by its limit, "from at most M", and M applied is accepted: under the 26 m fit floor, and the same way on the straight
+  ---
+  duration_ms: 5.6269
+  type: 'test'
+  ...
+# Subtest: a piece whose right side differs is written as core/7 with its wd, reads back the same text, and only that piece carries wd
+ok 409 - a piece whose right side differs is written as core/7 with its wd, reads back the same text, and only that piece carries wd
+  ---
+  duration_ms: 13.2619
+  type: 'test'
+  ...
+# Subtest: a track with no split writes today's schema and no wd, byte for byte as it was laid
+ok 410 - a track with no split writes today's schema and no wd, byte for byte as it was laid
+  ---
+  duration_ms: 2.2592
+  type: 'test'
+  ...
+# Subtest: a piece flagged split whose wd is 0 everywhere writes no wd and today's schema: the field is written only when it is used
+ok 411 - a piece flagged split whose wd is 0 everywhere writes no wd and today's schema: the field is written only when it is used
+  ---
+  duration_ms: 1.5667
+  type: 'test'
+  ...
+# Subtest: at width 19.1 and right width 22.6 the left half is 9.55 m and the right 11.3 m, and the line is the same sample for sample as with the sides equal
+ok 412 - at width 19.1 and right width 22.6 the left half is 9.55 m and the right 11.3 m, and the line is the same sample for sample as with the sides equal
+  ---
+  duration_ms: 61.5773
+  type: 'test'
+  ...
+# Subtest: a 3.5 m one-sided step over 5 m adds no red and no amber: the checker reads the same faults with and without it
+ok 413 - a 3.5 m one-sided step over 5 m adds no red and no amber: the checker reads the same faults with and without it
+  ---
+  duration_ms: 124.2385
+  type: 'test'
+  ...
+# Subtest: Extend: a typed right width splits the sides; the width typed alone moves both sides and keeps the step; on a track with no split, the width alone splits nothing
+ok 414 - Extend: a typed right width splits the sides; the width typed alone moves both sides and keeps the step; on a track with no split, the width alone splits nothing
+  ---
+  duration_ms: 2.7942
+  type: 'test'
+  ...
+# Subtest: Extend: the right side's change at a mark is held to the mark and made after it, and early reaches it within the start, where the width's own early ramp reaches its own
+ok 415 - Extend: the right side's change at a mark is held to the mark and made after it, and early reaches it within the start, where the width's own early ramp reaches its own
+  ---
+  duration_ms: 5.1793
+  type: 'test'
+  ...
+# Subtest: the document refuses a right side of 0 m or less by name (BAD_WIDTH), and a split tube (BAD_TUBE)
+ok 416 - the document refuses a right side of 0 m or less by name (BAD_WIDTH), and a split tube (BAD_TUBE)
+  ---
+  duration_ms: 1.6997
+  type: 'test'
+  ...
+# Subtest: the export: the road mesh's right side reaches 22.6/19.1 of the left's where the step is held, and both sides are equal where it is not
+ok 417 - the export: the road mesh's right side reaches 22.6/19.1 of the left's where the step is held, and both sides are equal where it is not
+  ---
+  duration_ms: 1408.7303
+  type: 'test'
+  ...
+# Subtest: close: a lap with a right width on one turn closes, and the right width is kept as it was laid
+ok 418 - close: a lap with a right width on one turn closes, and the right width is kept as it was laid
+  ---
+  duration_ms: 159.8935
+  type: 'test'
+  ...
+# Subtest: close: a lap that ends with a right width against a start whose sides are one width is refused by name (SPLIT_SEAM)
+ok 419 - close: a lap that ends with a right width against a start whose sides are one width is refused by name (SPLIT_SEAM)
+  ---
+  duration_ms: 3.3303
+  type: 'test'
+  ...
+# Subtest: Sharp: after a right width the corner keeps it, and its tightest right-hand radius is held to the wider inner side (11.2 m, against 9.5 m with the sides equal); a left-hand one is unchanged
+ok 420 - Sharp: after a right width the corner keeps it, and its tightest right-hand radius is held to the wider inner side (11.2 m, against 9.5 m with the sides equal); a left-hand one is unchanged
+  ---
+  duration_ms: 4046.7328
+  type: 'test'
+  ...
+# Subtest: a saved piece: a run with a right width is refused by name (SPLIT_RUN), never saved with both sides at the width; a run with none saves as before
+ok 421 - a saved piece: a run with a right width is refused by name (SPLIT_RUN), never saved with both sides at the width; a run with none saves as before
+  ---
+  duration_ms: 6.0847
+  type: 'test'
+  ...
+# Subtest: a saved piece added at a head whose right side has its own width is refused in his words (SPLIT_HEAD), and is laid once the right width is back at the width
+ok 422 - a saved piece added at a head whose right side has its own width is refused in his words (SPLIT_HEAD), and is laid once the right width is back at the width
+  ---
+  duration_ms: 5.682
+  type: 'test'
+  ...
+# Subtest: the water: a stream poured at u -10.5 on the stepped side runs to the right side's own rim, -11.3 m, where it spills
+ok 423 - the water: a stream poured at u -10.5 on the stepped side runs to the right side's own rim, -11.3 m, where it spills
+  ---
+  duration_ms: 40.6988
+  type: 'test'
+  ...
+# Subtest: Extend: a right width brought back to the width over a numeric transition ends exactly there, and the piece after it has its sides as one width again (no wd, no core/7)
+ok 424 - Extend: a right width brought back to the width over a numeric transition ends exactly there, and the piece after it has its sides as one width again (no wd, no core/7)
+  ---
+  duration_ms: 2.5461
+  type: 'test'
+  ...
+# Subtest: the document: a split piece made with its wd left out carries the right width on from the end before it, value and slope, as an offset does
+ok 425 - the document: a split piece made with its wd left out carries the right width on from the end before it, value and slope, as an offset does
+  ---
+  duration_ms: 2.1531
+  type: 'test'
+  ...
+# Subtest: Extend: a right width's change has the width's floor: its shortest is the width's for the same change, and one asked shorter is refused by name (BAD_SECOND)
+ok 426 - Extend: a right width's change has the width's floor: its shortest is the width's for the same change, and one asked shorter is refused by name (BAD_SECOND)
+  ---
+  duration_ms: 1.5354
+  type: 'test'
+  ...
+# Subtest: Extend: a right width with no start shape of its own follows the width's two-share ramp, and one given the same shares lays the same ramp
+ok 427 - Extend: a right width with no start shape of its own follows the width's two-share ramp, and one given the same shares lays the same ramp
+  ---
+  duration_ms: 4.0661
+  type: 'test'
+  ...
+# Subtest: Extend refuses a right width on a tube in its own words (BAD_TUBE), not the document's
+ok 428 - Extend refuses a right width on a tube in its own words (BAD_TUBE), not the document's
+  ---
+  duration_ms: 0.4512
+  type: 'test'
+  ...
+# Subtest: close: a lap whose first and last pieces both have a right width closes with the right width joined at the seam (the end meets the start)
+ok 429 - close: a lap whose first and last pieces both have a right width closes with the right width joined at the seam (the end meets the start)
+  ---
+  duration_ms: 194.8292
+  type: 'test'
+  ...
+# Subtest: row 1: through each of the ribbon's rolling joints, the built roll rate stays at least half its mid-piece rate
+ok 430 - row 1: through each of the ribbon's rolling joints, the built roll rate stays at least half its mid-piece rate
+  ---
+  duration_ms: 54.9944
+  type: 'test'
+  ...
+# Subtest: row 2: the carry moves nothing it should not: the bank at every joint it carries is the document's
+ok 431 - row 2: the carry moves nothing it should not: the bank at every joint it carries is the document's
+  ---
+  duration_ms: 29.4042
+  type: 'test'
+  ...
+# Subtest: row 3: the built roll stays C2 through the joints: its rate moves by at most 0.01 °/m from one sample to the next
+ok 432 - row 3: the built roll stays C2 through the joints: its rate moves by at most 0.01 °/m from one sample to the next
+  ---
+  duration_ms: 30.5368
+  type: 'test'
+  ...
+# Subtest: row 4: where the roll does not run on the same way across a joint, the carry does not act there
+ok 433 - row 4: where the roll does not run on the same way across a joint, the carry does not act there
+  ---
+  duration_ms: 5.1434
+  type: 'test'
+  ...
+# Subtest: row 5: after the next piece is added, the piece before is built carried: the cached build equals a fresh one
+ok 434 - row 5: after the next piece is added, the piece before is built carried: the cached build equals a fresh one
+  ---
+  duration_ms: 16.7442
+  type: 'test'
+  ...
+# Subtest: test 3: brush kh +0.002 at 25% (s₀ 1025 m), r 20 m: bit for bit outside, no kink
+ok 435 - test 3: brush kh +0.002 at 25% (s₀ 1025 m), r 20 m: bit for bit outside, no kink
+  ---
+  duration_ms: 280.6559
+  type: 'test'
+  ...
+# Subtest: test 3: brush kh +0.002 at 25% (s₀ 1025 m), r 100 m: bit for bit outside, no kink
+ok 436 - test 3: brush kh +0.002 at 25% (s₀ 1025 m), r 100 m: bit for bit outside, no kink
+  ---
+  duration_ms: 196.184
+  type: 'test'
+  ...
+# Subtest: test 3: brush kh +0.002 at 50% (s₀ 2050 m), r 20 m: bit for bit outside, no kink
+ok 437 - test 3: brush kh +0.002 at 50% (s₀ 2050 m), r 20 m: bit for bit outside, no kink
+  ---
+  duration_ms: 176.7124
+  type: 'test'
+  ...
+# Subtest: test 3: brush kh +0.002 at 50% (s₀ 2050 m), r 100 m: bit for bit outside, no kink
+ok 438 - test 3: brush kh +0.002 at 50% (s₀ 2050 m), r 100 m: bit for bit outside, no kink
+  ---
+  duration_ms: 161.821
+  type: 'test'
+  ...
+# Subtest: test 3: brush kh +0.002 at 75% (s₀ 3075 m), r 20 m: bit for bit outside, no kink
+ok 439 - test 3: brush kh +0.002 at 75% (s₀ 3075 m), r 20 m: bit for bit outside, no kink
+  ---
+  duration_ms: 152.5289
+  type: 'test'
+  ...
+# Subtest: test 3: brush kh +0.002 at 75% (s₀ 3075 m), r 100 m: bit for bit outside, no kink
+ok 440 - test 3: brush kh +0.002 at 75% (s₀ 3075 m), r 100 m: bit for bit outside, no kink
+  ---
+  duration_ms: 167.5724
+  type: 'test'
+  ...
+# Subtest: test 3: brush kv +0.001 at 25% (s₀ 1025 m), r 20 m: bit for bit outside, no kink
+ok 441 - test 3: brush kv +0.001 at 25% (s₀ 1025 m), r 20 m: bit for bit outside, no kink
+  ---
+  duration_ms: 218.9961
+  type: 'test'
+  ...
+# Subtest: test 3: brush kv +0.001 at 25% (s₀ 1025 m), r 100 m: bit for bit outside, no kink
+ok 442 - test 3: brush kv +0.001 at 25% (s₀ 1025 m), r 100 m: bit for bit outside, no kink
+  ---
+  duration_ms: 175.7877
+  type: 'test'
+  ...
+# Subtest: test 3: brush kv +0.001 at 50% (s₀ 2050 m), r 20 m: bit for bit outside, no kink
+ok 443 - test 3: brush kv +0.001 at 50% (s₀ 2050 m), r 20 m: bit for bit outside, no kink
+  ---
+  duration_ms: 170.021
+  type: 'test'
+  ...
+# Subtest: test 3: brush kv +0.001 at 50% (s₀ 2050 m), r 100 m: bit for bit outside, no kink
+ok 444 - test 3: brush kv +0.001 at 50% (s₀ 2050 m), r 100 m: bit for bit outside, no kink
+  ---
+  duration_ms: 166.6676
+  type: 'test'
+  ...
+# Subtest: test 3: brush kv +0.001 at 75% (s₀ 3075 m), r 20 m: bit for bit outside, no kink
+ok 445 - test 3: brush kv +0.001 at 75% (s₀ 3075 m), r 20 m: bit for bit outside, no kink
+  ---
+  duration_ms: 191.0537
+  type: 'test'
+  ...
+# Subtest: test 3: brush kv +0.001 at 75% (s₀ 3075 m), r 100 m: bit for bit outside, no kink
+ok 446 - test 3: brush kv +0.001 at 75% (s₀ 3075 m), r 100 m: bit for bit outside, no kink
+  ---
+  duration_ms: 175.334
+  type: 'test'
+  ...
+# Subtest: test 3: brush phi +0.17453292519943295 at 25% (s₀ 1025 m), r 20 m: bit for bit outside, no kink
+ok 447 - test 3: brush phi +0.17453292519943295 at 25% (s₀ 1025 m), r 20 m: bit for bit outside, no kink
+  ---
+  duration_ms: 187.3323
+  type: 'test'
+  ...
+# Subtest: test 3: brush phi +0.17453292519943295 at 25% (s₀ 1025 m), r 100 m: bit for bit outside, no kink
+ok 448 - test 3: brush phi +0.17453292519943295 at 25% (s₀ 1025 m), r 100 m: bit for bit outside, no kink
+  ---
+  duration_ms: 168.0618
+  type: 'test'
+  ...
+# Subtest: test 3: brush phi +0.17453292519943295 at 50% (s₀ 2050 m), r 20 m: bit for bit outside, no kink
+ok 449 - test 3: brush phi +0.17453292519943295 at 50% (s₀ 2050 m), r 20 m: bit for bit outside, no kink
+  ---
+  duration_ms: 149.5413
+  type: 'test'
+  ...
+# Subtest: test 3: brush phi +0.17453292519943295 at 50% (s₀ 2050 m), r 100 m: bit for bit outside, no kink
+ok 450 - test 3: brush phi +0.17453292519943295 at 50% (s₀ 2050 m), r 100 m: bit for bit outside, no kink
+  ---
+  duration_ms: 196.3044
+  type: 'test'
+  ...
+# Subtest: test 3: brush phi +0.17453292519943295 at 75% (s₀ 3075 m), r 20 m: bit for bit outside, no kink
+ok 451 - test 3: brush phi +0.17453292519943295 at 75% (s₀ 3075 m), r 20 m: bit for bit outside, no kink
+  ---
+  duration_ms: 242.9093
+  type: 'test'
+  ...
+# Subtest: test 3: brush phi +0.17453292519943295 at 75% (s₀ 3075 m), r 100 m: bit for bit outside, no kink
+ok 452 - test 3: brush phi +0.17453292519943295 at 75% (s₀ 3075 m), r 100 m: bit for bit outside, no kink
+  ---
+  duration_ms: 253.2398
+  type: 'test'
+  ...
+# Subtest: test 3: brush w +5 at 25% (s₀ 1025 m), r 20 m: bit for bit outside, no kink
+ok 453 - test 3: brush w +5 at 25% (s₀ 1025 m), r 20 m: bit for bit outside, no kink
+  ---
+  duration_ms: 259.1187
+  type: 'test'
+  ...
+# Subtest: test 3: brush w +5 at 25% (s₀ 1025 m), r 100 m: bit for bit outside, no kink
+ok 454 - test 3: brush w +5 at 25% (s₀ 1025 m), r 100 m: bit for bit outside, no kink
+  ---
+  duration_ms: 241.0776
+  type: 'test'
+  ...
+# Subtest: test 3: brush w +5 at 50% (s₀ 2050 m), r 20 m: bit for bit outside, no kink
+ok 455 - test 3: brush w +5 at 50% (s₀ 2050 m), r 20 m: bit for bit outside, no kink
+  ---
+  duration_ms: 268.7057
+  type: 'test'
+  ...
+# Subtest: test 3: brush w +5 at 50% (s₀ 2050 m), r 100 m: bit for bit outside, no kink
+ok 456 - test 3: brush w +5 at 50% (s₀ 2050 m), r 100 m: bit for bit outside, no kink
+  ---
+  duration_ms: 229.8406
+  type: 'test'
+  ...
+# Subtest: test 3: brush w +5 at 75% (s₀ 3075 m), r 20 m: bit for bit outside, no kink
+ok 457 - test 3: brush w +5 at 75% (s₀ 3075 m), r 20 m: bit for bit outside, no kink
+  ---
+  duration_ms: 202.435
+  type: 'test'
+  ...
+# Subtest: test 3: brush w +5 at 75% (s₀ 3075 m), r 100 m: bit for bit outside, no kink
+ok 458 - test 3: brush w +5 at 75% (s₀ 3075 m), r 100 m: bit for bit outside, no kink
+  ---
+  duration_ms: 222.9113
+  type: 'test'
+  ...
+# Subtest: test 3: brush r +0.5 at 25% (s₀ 1025 m), r 20 m: bit for bit outside, no kink
+ok 459 - test 3: brush r +0.5 at 25% (s₀ 1025 m), r 20 m: bit for bit outside, no kink
+  ---
+  duration_ms: 248.8153
+  type: 'test'
+  ...
+# Subtest: test 3: brush r +0.5 at 25% (s₀ 1025 m), r 100 m: bit for bit outside, no kink
+ok 460 - test 3: brush r +0.5 at 25% (s₀ 1025 m), r 100 m: bit for bit outside, no kink
+  ---
+  duration_ms: 250.5079
+  type: 'test'
+  ...
+# Subtest: test 3: brush r +0.5 at 50% (s₀ 2050 m), r 20 m: bit for bit outside, no kink
+ok 461 - test 3: brush r +0.5 at 50% (s₀ 2050 m), r 20 m: bit for bit outside, no kink
+  ---
+  duration_ms: 278.1486
+  type: 'test'
+  ...
+# Subtest: test 3: brush r +0.5 at 50% (s₀ 2050 m), r 100 m: bit for bit outside, no kink
+ok 462 - test 3: brush r +0.5 at 50% (s₀ 2050 m), r 100 m: bit for bit outside, no kink
+  ---
+  duration_ms: 253.5778
+  type: 'test'
+  ...
+# Subtest: test 3: brush r +0.5 at 75% (s₀ 3075 m), r 20 m: bit for bit outside, no kink
+ok 463 - test 3: brush r +0.5 at 75% (s₀ 3075 m), r 20 m: bit for bit outside, no kink
+  ---
+  duration_ms: 241.6528
+  type: 'test'
+  ...
+# Subtest: test 3: brush r +0.5 at 75% (s₀ 3075 m), r 100 m: bit for bit outside, no kink
+ok 464 - test 3: brush r +0.5 at 75% (s₀ 3075 m), r 100 m: bit for bit outside, no kink
+  ---
+  duration_ms: 255.7396
+  type: 'test'
+  ...
+# Subtest: ref 10 §1: the smootherstep is 0, ½, 1 at 0, ½, 1, and its falloff is 1 at the centre and 0 at the edge and beyond
+ok 465 - ref 10 §1: the smootherstep is 0, ½, 1 at 0, ½, 1, and its falloff is 1 at the centre and 0 at the edge and beyond
+  ---
+  duration_ms: 1.1198
+  type: 'test'
+  ...
+# Subtest: a brush never reaches a control point whose support leaves the window (the rule, on a bare knot vector)
+ok 466 - a brush never reaches a control point whose support leaves the window (the rule, on a bare knot vector)
+  ---
+  duration_ms: 0.2616
+  type: 'test'
+  ...
+# Subtest: a brush smaller than 3 knot spans is widened to 3 of the spans UNDER it, and says so
+ok 467 - a brush smaller than 3 knot spans is widened to 3 of the spans UNDER it, and says so
+  ---
+  duration_ms: 1.3224
+  type: 'test'
+  ...
+# Subtest: the joints stay C1: a brush across a joint passes the document's own joint check, and the input is untouched
+ok 468 - the joints stay C1: a brush across a joint passes the document's own joint check, and the input is untouched
+  ---
+  duration_ms: 2.3017
+  type: 'test'
+  ...
+# Subtest: an unknown channel and a bad brush are refused by name
+ok 469 - an unknown channel and a bad brush are refused by name
+  ---
+  duration_ms: 0.5948
+  type: 'test'
+  ...
+# Subtest: the default brush is a HILL, and while the document has no height channel it is refused by name (never faked through the rate)
+ok 470 - the default brush is a HILL, and while the document has no height channel it is refused by name (never faked through the rate) # SKIP the offset channels are in: the hill tests below run instead
+  ---
+  duration_ms: 0.676
+  type: 'test'
+  ...
+# Subtest: a value brush (bank) leaves every sample past its piece bit for bit, moves the roll past W⁺ by under 0.001°, and calls no close
+ok 471 - a value brush (bank) leaves every sample past its piece bit for bit, moves the roll past W⁺ by under 0.001°, and calls no close
+  ---
+  duration_ms: 126.3924
+  type: 'test'
+  ...
+# Subtest: a RATE brush must be asked for: a heading-rate channel under the hill or value mode is refused
+ok 472 - a RATE brush must be asked for: a heading-rate channel under the hill or value mode is refused
+  ---
+  duration_ms: 0.5952
+  type: 'test'
+  ...
+# Subtest: a RATE brush on an OPEN track changes the track downstream and does not close it
+ok 473 - a RATE brush on an OPEN track changes the track downstream and does not close it
+  ---
+  duration_ms: 82.1524
+  type: 'test'
+  ...
+# Subtest: a RATE brush on a CLOSED track re-closes it, with the brushed stretch protected
+ok 474 - a RATE brush on a CLOSED track re-closes it, with the brushed stretch protected
+  ---
+  duration_ms: 306.262
+  type: 'test'
+  ...
+# Subtest: a RATE brush has no kink at its edges: κ_new − κ_old steps no more at the edges than inside
+ok 475 - a RATE brush has no kink at its edges: κ_new − κ_old steps no more at the edges than inside
+  ---
+  duration_ms: 85.6359
+  type: 'test'
+  ...
+# Subtest: a hill of 5 m, r 20 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+ok 476 - a hill of 5 m, r 20 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+  ---
+  duration_ms: 102.3242
+  type: 'test'
+  ...
+# Subtest: a hill of 5 m, r 100 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+ok 477 - a hill of 5 m, r 100 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+  ---
+  duration_ms: 100.8432
+  type: 'test'
+  ...
+# Subtest: a hill of -5 m, r 20 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+ok 478 - a hill of -5 m, r 20 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+  ---
+  duration_ms: 111.5221
+  type: 'test'
+  ...
+# Subtest: a hill of -5 m, r 100 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+ok 479 - a hill of -5 m, r 100 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+  ---
+  duration_ms: 102.2583
+  type: 'test'
+  ...
+# Subtest: a swerve of 3 m, r 20 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+ok 480 - a swerve of 3 m, r 20 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+  ---
+  duration_ms: 104.3999
+  type: 'test'
+  ...
+# Subtest: a swerve of 3 m, r 100 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+ok 481 - a swerve of 3 m, r 100 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+  ---
+  duration_ms: 92.6152
+  type: 'test'
+  ...
+# Subtest: a SHARP brush (refine first) acts at the asked radius, and costs what the hand-back says: it is opt-in
+ok 482 - a SHARP brush (refine first) acts at the asked radius, and costs what the hand-back says: it is opt-in
+  ---
+  duration_ms: 33.745
+  type: 'test'
+  ...
+# Subtest: a SHARP rate brush on kh at 25%, r 20 m (a D185 miss): C2 at s₀ ± 20 on κ_new − κ_old, at the asked radius
+ok 483 - a SHARP rate brush on kh at 25%, r 20 m (a D185 miss): C2 at s₀ ± 20 on κ_new − κ_old, at the asked radius
+  ---
+  duration_ms: 173.6199
+  type: 'test'
+  ...
+# Subtest: a SHARP rate brush on kh at 75%, r 20 m (a D185 miss): C2 at s₀ ± 20 on κ_new − κ_old, at the asked radius
+ok 484 - a SHARP rate brush on kh at 75%, r 20 m (a D185 miss): C2 at s₀ ± 20 on κ_new − κ_old, at the asked radius
+  ---
+  duration_ms: 182.8838
+  type: 'test'
+  ...
+# Subtest: a SHARP rate brush on kv at 25%, r 20 m (a D185 miss): C2 at s₀ ± 20 on κ_new − κ_old, at the asked radius
+ok 485 - a SHARP rate brush on kv at 25%, r 20 m (a D185 miss): C2 at s₀ ± 20 on κ_new − κ_old, at the asked radius
+  ---
+  duration_ms: 170.7235
+  type: 'test'
+  ...
+# Subtest: a refinement ALONE leaves the curve unchanged up to its stored step: every channel within 2 of its quanta, everywhere (1.69 measured)
+ok 486 - a refinement ALONE leaves the curve unchanged up to its stored step: every channel within 2 of its quanta, everywhere (1.69 measured)
+  ---
+  duration_ms: 14.8148
+  type: 'test'
+  ...
+# Subtest: undo removes both the brush and its knots: one commit, one undo, the document as it was
+ok 487 - undo removes both the brush and its knots: one commit, one undo, the document as it was
+  ---
+  duration_ms: 29.9197
+  type: 'test'
+  ...
+# Subtest: a SHARP phi brush, r 20 m: outside W⁺ every channel moves under half a quantum and the track past it under 0.1 mm, as declared
+ok 488 - a SHARP phi brush, r 20 m: outside W⁺ every channel moves under half a quantum and the track past it under 0.1 mm, as declared
+  ---
+  duration_ms: 323.0449
+  type: 'test'
+  ...
+# Subtest: a SHARP w brush, r 20 m: outside W⁺ every channel moves under half a quantum and the track past it under 0.1 mm, as declared
+ok 489 - a SHARP w brush, r 20 m: outside W⁺ every channel moves under half a quantum and the track past it under 0.1 mm, as declared
+  ---
+  duration_ms: 327.0522
+  type: 'test'
+  ...
+# Subtest: a SHARP h brush, r 20 m: outside W⁺ every channel moves under half a quantum and the track past it under 0.1 mm, as declared
+ok 490 - a SHARP h brush, r 20 m: outside W⁺ every channel moves under half a quantum and the track past it under 0.1 mm, as declared
+  ---
+  duration_ms: 432.3848
+  type: 'test'
+  ...
+# Subtest: the brush always reports the radius it used (the default widens, and says how far)
+ok 491 - the brush always reports the radius it used (the default widens, and says how far)
+  ---
+  duration_ms: 3.0017
+  type: 'test'
+  ...
+# Subtest: D421a: a hill and a swerve brush step fits three frames (one alone) on a 2 km and a 10 km track (warm), and the first, cold step stays under 100 ms
+ok 492 - D421a: a hill and a swerve brush step fits three frames (one alone) on a 2 km and a 10 km track (warm), and the first, cold step stays under 100 ms
+  ---
+  duration_ms: 116.2743
+  type: 'test'
+  ...
+# Subtest: D421b: the peak scan finds the same peak as reading the whole track again at every 0.25 m, so the brushed document is bit for bit the same
+ok 493 - D421b: the peak scan finds the same peak as reading the whole track again at every 0.25 m, so the brushed document is bit for bit the same
+  ---
+  duration_ms: 14432.0681
+  type: 'test'
+  ...
+# Subtest: row 1: a shared piece with a change in it reads, on every channel at 1,001 stations, what its unshared copy reads
+ok 494 - row 1: a shared piece with a change in it reads, on every channel at 1,001 stations, what its unshared copy reads
+  ---
+  duration_ms: 36.6457
+  type: 'test'
+  ...
+# Subtest: row 2: a second piece with the same knots and other control points reads its own values, not the first's
+ok 495 - row 2: a second piece with the same knots and other control points reads its own values, not the first's
+  ---
+  duration_ms: 35.1473
+  type: 'test'
+  ...
+# Subtest: row 3: a piece of the same length with other knots, shared after the first, reads its own values
+ok 496 - row 3: a piece of the same length with other knots, shared after the first, reads its own values
+  ---
+  duration_ms: 26.6056
+  type: 'test'
+  ...
+# Subtest: row 4: more shared vectors than are kept, a piece read before it is shared, and a piece not frozen each read their own values
+ok 497 - row 4: more shared vectors than are kept, a piece read before it is shared, and a piece not frozen each read their own values
+  ---
+  duration_ms: 208.6844
+  type: 'test'
+  ...
+# Subtest: row 5: a bank change under a moving first ramp is answered the same with its probe roads' bases kept as with every basis built afresh
+ok 498 - row 5: a bank change under a moving first ramp is answered the same with its probe roads' bases kept as with every basis built afresh
+  ---
+  duration_ms: 380.7529
+  type: 'test'
+  ...
+1..498
+# tests 498
+# suites 0
+# pass 485
+# fail 3
+# cancelled 0
+# skipped 8
+# todo 2
+# duration_ms 419184.0818

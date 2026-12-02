@@ -1,0 +1,40 @@
+CONTROL:
+  ok   on the early piece, the extra bank dragged on past what fits
+  ok   on the rolling piece, the extra bank dragged on past −142.55
+    early piece: the drag ended at -163.5°; the core: laid
+    rolling piece: the drag ended at -360° (from 500 m); the built bank is at most 0.2154° off the document
+M1 the core lays any extra bank the built road carries within 50°:
+  FAIL on the early piece, the extra bank dragged on past what fits
+  ok   on the rolling piece, the extra bank dragged on past −142.55
+    early piece: the drag ended at -360°; the core: laid
+    rolling piece: the drag ended at -360° (from 500 m); the built bank is at most 0.2154° off the document
+    error: |-
+M2 the core lays an extra bank only within 0.1° of the built road:
+  ok   on the early piece, the extra bank dragged on past what fits
+  ok   on the rolling piece, the extra bank dragged on past −142.55
+    early piece: the drag ended at -163.5°; the core: laid
+    rolling piece: the drag ended at -360° (from 500 m); the built bank is at most 0.2154° off the document
+M3 the core lays every extra bank without reading the built road:
+  FAIL on the early piece, the extra bank dragged on past what fits
+  ok   on the rolling piece, the extra bank dragged on past −142.55
+    early piece: the drag ended at -360°; the core: laid
+    rolling piece: the drag ended at -360° (from 500 m); the built bank is at most 0.2154° off the document
+    error: |-
+M4 the core skips the built road and a window may move a turning road's bank by 40°:
+  FAIL on the early piece, the extra bank dragged on past what fits
+  ok   on the rolling piece, the extra bank dragged on past −142.55
+    early piece: the drag ended at -360°; the core: laid
+    rolling piece: the drag ended at -360° (from 500 m); the built bank is at most 0.2154° off the document
+    error: |-
+M5 the core skips the built road and a window may overshoot by 10°:
+  FAIL on the early piece, the extra bank dragged on past what fits
+  ok   on the rolling piece, the extra bank dragged on past −142.55
+    early piece: the drag ended at -360°; the core: laid
+    rolling piece: the drag ended at -360° (from 500 m); the built bank is at most 0.2154° off the document
+    error: |-
+M6 the core skips the built road and the adapter's bank bar is a quarter:
+  FAIL on the early piece, the extra bank dragged on past what fits
+  ok   on the rolling piece, the extra bank dragged on past −142.55
+    early piece: the drag ended at -360°; the core: laid
+    rolling piece: the drag ended at -360° (from 500 m); the built bank is at most 0.1698° off the document
+    error: |-

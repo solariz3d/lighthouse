@@ -1,0 +1,17 @@
+CONTROL:
+  ok   on the early piece, the extra bank dragged on past what fits
+  ok   on the rolling piece, the extra bank dragged on past −142.55
+    early piece: the drag ended at -163.5°; the core: laid
+    rolling piece: the drag ended at -360° (from 500 m); the built bank is at most 0.2154° off the document
+M9 a window is built 2 m along from where it lies:
+  ok   on the early piece, the extra bank dragged on past what fits
+  FAIL on the rolling piece, the extra bank dragged on past −142.55
+    early piece: the drag ended at -163.5°; the core: laid
+    rolling piece: the drag ended at -360° (from 500 m); the built bank is at most 3.1782° off the document
+    error: 'the built bank is 3.1782° off the document, over 0.5°'
+M10 a window is built 5 m along from where it lies:
+  ok   on the early piece, the extra bank dragged on past what fits
+  FAIL on the rolling piece, the extra bank dragged on past −142.55
+    early piece: the drag ended at -163.5°; the core: laid
+    rolling piece: the drag ended at -360° (from 500 m); the built bank is at most 7.9551° off the document
+    error: 'the built bank is 7.9551° off the document, over 0.5°'

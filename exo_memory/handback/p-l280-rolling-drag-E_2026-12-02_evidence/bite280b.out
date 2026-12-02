@@ -1,0 +1,15 @@
+CONTROL:
+  ok   on the early piece, the extra bank dragged on past what fits
+  ok   on the rolling piece, the extra bank dragged on past −142.55
+    early piece: the drag ended at -163.5°; the core: laid
+    rolling piece: the drag ended at -360° (from 500 m); the built bank is at most 0.2154° off the document
+M7 past the mark the core reads the built bank's distance from the document, at 0.1°:
+  ok   on the early piece, the extra bank dragged on past what fits
+  FAIL on the rolling piece, the extra bank dragged on past −142.55
+    early piece: the drag ended at -163.5°; the core: laid
+    error: 'the drag runs on past −142.55° (it ended at -142.55°)'
+M8 a window is built 20 m along from where it lies:
+  ok   on the early piece, the extra bank dragged on past what fits
+  FAIL on the rolling piece, the extra bank dragged on past −142.55
+    early piece: the drag ended at -163.5°; the core: laid
+    error: 'the drag runs on past −142.55° (it ended at 88.45°)'

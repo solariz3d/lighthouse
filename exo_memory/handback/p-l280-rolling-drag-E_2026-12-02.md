@@ -215,6 +215,118 @@ deleted:
 The functional rows (R1, R3, and the two bank rows already there) are read in every run of the file. The ratio row
 (row 1) stays as it is; it is §3's measure.
 
+## 6. RESULTS (after the GO at 12:43Z; the session at 13:14Z)
+
+**The answer: A + B miss the registered target, narrowly.**
+- checked: `session.jsonl` → `session-summary.txt`. On the branch the ratio's median is **1.69** (target ≤ 1.6), and one
+  reading is **2.05**, red (target: none over 1.85).
+- At 2406936 in the same session the median is **1.91**, with 3 of 8 readings red.
+- The early p95 is within the bar: +1.2% (target within 5%).
+- The branch reads lower than base in 7 of 8 pairs. Its rolling p95 median is 6.95 ms against base's 8.15 (−14.7%).
+- So the drag is cheaper and the row is mostly green, but there is not yet the room I registered.
+- Step C ("only if A + B miss, each piece measured first") is next. Its pieces get measured before anything is built;
+  see the end of this section.
+
+**The branch** (checked): `l280-rolling-drag` at **4393a07** on 2406936, in the worktree `C:\Consonance\t180-wt-e-l280`.
+- 9 files by path: `src/core/adapter.js`, `src/core/document.js`, `src/core/extend.js`, `CHANGELOG.md` (Unreleased ▸
+  Changed), `MAP.md` (the `adapter.js` and `document.js` lines), `app/test/core-extra-bank-drag-cost.test.js`, and
+  `test/core_shared_basis.test.js` (new).
+- Also `test/core_shared_basis_mutation.test.js` (new) and `test/core_bank_corners_mutation.test.js`.
+- Not pushed.
+- A grep of the added lines for lap ids and words of his: nothing. The only matches were the word "panel".
+- The code went in by `apply.js` (CRLF kept as found; each anchor exactly once). The rows went in by `rows-new.js`,
+  spliced over the old lines 104 to 119.
+
+**Exactness** (checked: `bpeq-branch.out`, 2406936 against 4393a07's tree):
+- all 14 copied tracks the same: `bankPlan` keys and `toSegments`;
+- the 54 drag probes: answers and keys the same;
+- the 2,088-probe sweep the same: 1,102 hold, 1,244 lays, 1,025 of them with a window.
+
+**The row rewrite (§4), as ruled** (checked: `rows-at-base.tap` and `bite280*.out`):
+- On base code the rewritten file reads 6 tests: 5 pass, 1 todo.
+  - The early piece is held at −163.5° and laid.
+  - The rolling piece runs to −360°, is laid, and is 0.2154° off the document. That is C's figure, reproduced.
+  - The timing todo past what fits read 5.22× under load. It is a todo.
+- **Each new clause bites** (the code mutated, never the test; CONTROL green):
+
+  | clause | mutant | result |
+  |---|---|---|
+  | the early piece held at −163.5° | M1 (`BUILT_TOL` 50°), M3 (the core skips the built road) | red: the drag ran to −360° |
+  | the early piece held at −163.5° | M4–M6 (M3 plus the adapter loosened) | red: the drag ran to −360° |
+  | the rolling piece "past −142.55° and laid" | M7: past the mark the core reads the distance, at 0.1° | red: held at −142.55° |
+  | the rolling piece "past −142.55° and laid" | M8: windows shifted 20 m | red: ended at 88.45° |
+  | "within 0.5° of the built road" | M9 (windows shifted 2 m), M10 (5 m) | red **alone**: laid at −360°, built 3.18° and 7.96° off |
+
+- **Two corrections to my registration:**
+  - **M2** (`BUILT_TOL` 0.5° → 0.1°) was registered to bite the rolling row, and it does not.
+    - Past the mark, the core checks only that the built bank stays in the document's range, not how far it is from
+      the document.
+    - So the rolling −360° (0.2154° off) is still laid, and nothing the rows read changes (`bite280.out`).
+    - M7 is the mutant that bites that clause.
+  - **The early row's "the core lays what the panel keeps"** has no mutant of its own. Every mutant that moves the
+    early piece fails its "held" clause first.
+
+**The new shared-basis rows:**
+- checked: `shared-red.tap`. Before `shareBasis` existed, rows 1 to 4 were red (`D.shareBasis is not a function`).
+- Row 5 is green there. That is right: it compares the probe's answers with kept bases against fresh ones, and on base
+  both are fresh. Its red is mutant S1's (below).
+- On the branch: 5 of 5.
+
+**The touched tests** (checked: `touched-branch.tap`; 34 files reading `bankPlan`, the probe, `spanHolds` or
+`channelValue`; heavy-run normal slot, concurrency 3, beside P's cargo run):
+- 498 tests: 485 pass, 0 functional fail, 2 todo, 8 skipped.
+- 3 timing reds:
+  - D642's row 1;
+  - `drag-frame` row 3: 6.2 / 6.3 ms against 6.0;
+  - `drag-frame` row 8.
+- The two `drag-frame` rows, read alone (checked: `df-ab.out`; base and branch interleaved A B A B in a normal slot,
+  informal), are all green:
+  - row 3: base 3.3/4.0 and 3.3/3.9 ms; branch 3.7/3.5 and 3.2/3.6;
+  - row 8: base 6.9 and 5.9 ms; branch 6.5 and 6.6 against 6.9.
+- So those reds were load, not the branch.
+
+**Mutation harnesses** (checked: `mut-branch.tap`; the 12 that read `adapter.js`, `document.js` or `extend.js`,
+heavy-run normal slot):
+- 397 tests, 397 pass, 0 fail.
+- Mutants: **applied 300 / caught 300 / NOT APPLIED 0**. Every CONTROL and crash stand-in is green.
+- The new and moved ones:
+  - shared basis S1 to S4, each caught. S1, bases kept by the station rounded to the metre, turns row 5 red as well as
+    row 1.
+  - bank corners C12 at its moved anchor: caught.
+  - C15, which keeps the first tame try, not the last: caught by rows 1, 2 and 11.
+  - C16, where a window under the bar ends the search though it overshoots: caught by row 2.
+  - `biteA.out` showed C15 and C16 caught before they were added.
+
+**The session** (checked: `session.out`, `session.jsonl`):
+- Run by `session.cmd` → heavy-run `--run --exclusive --timing --priority belownormal`, then `session.js`.
+- `session.js` read `tasklist` before each pair and after it. None of t180-track-builder.exe, dz-world.exe or acs.exe
+  appeared, so no pair was void.
+- It queued behind O's exclusive hold and ran 13:14:41Z to 13:15:04Z.
+- D642's row 1 alone, A = 2406936 and B = the branch, interleaved A B, 8 pairs:
+
+  | pair | A ratio (rolling / early p95, ms) | B ratio |
+  |---|---|---|
+  | 1 | 1.87 (8.3 / 4.5) | **2.05** (7.8 / 3.8) red |
+  | 2 | 1.80 | 1.52 |
+  | 3 | 1.75 | 1.72 |
+  | 4 | 1.90 | 1.76 |
+  | 5 | **2.03** red | 1.55 |
+  | 6 | 1.92 | 1.67 |
+  | 7 | **2.06** red | 1.71 |
+  | 8 | **2.17** red | 1.50 |
+
+- Red first: **seen**, 3 of 8 at base.
+- Under the L270 rule the branch's one red does not count (it is not red in both readings of a pair). Under my target
+  it is a miss, as registered.
+- Not confirmed: that the hold's label printed whole. heavy-run keeps no ledger of past holds, and mine lived 23 s.
+
+**Next: C, each piece measured before it is built.**
+- The candidates: the probe's fit (`secondRamp`) and the 200 m extend after it, about 0.29 and 0.19 ms a probe on the
+  A + B prototype (`stages.out`, the `proto3` block); and the rolling road's own window search.
+- The median needs about 0.3 ms off the rolling move to reach 1.6.
+- If no exact piece gives that, the answer is the registered unwelcome one: no room without a cost elsewhere.
+- A second session needs the chair's word and a clear tasklist, as before.
+
 ## 5. Corrections so far
 
 - My first profiler script lost a backslash in the shell (`.replace(/\\/g …)` collapsed). I rewrote it with the file

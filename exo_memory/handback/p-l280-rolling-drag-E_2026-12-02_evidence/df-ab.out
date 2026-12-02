@@ -1,0 +1,36 @@
+heavy-run status (C:\Consonance\data), read only:
+  DISK FLOOR: ok — C:\ 459.7 GB free; scratch root <home>\AppData\Local\Temp at least 2.5 GB (the walk was cut short)
+  EXCLUSIVE HOLD: none
+  slot 1: held by 12fb81f6 pid 28388 (pane B: l279-test build from 1293bee, then the apron and underskin files, since 2026-12-02T12:55:11.229Z)
+  slot 2: free
+heavy-run: waiting on 12fb81f6 pid 28388 (pane B: l279-test build from 1293bee, then the apron and underskin files, since 2026-12-02T12:55:11.229Z) — it holds this tree
+heavy-run: waiting on 12fb81f6 pid 28388 (pane B: l279-test build from 1293bee, then the apron and underskin files, since 2026-12-02T12:55:11.229Z) — it holds this tree
+heavy-run: waiting on an exclusive hold by 8bcb0f46 pid 33944 ("pane, since 2026-12-02T12:57:55.293Z)
+== base 1
+# Subtest: row 3: a 1,000 m and a 2,000 m piece stretched by its length handle: p95 within one frame at 165 Hz (6.0 ms)
+ok 1 - row 3: a 1,000 m and a 2,000 m piece stretched by its length handle: p95 within one frame at 165 Hz (6.0 ms)
+# p95 ms by length: {"1000":[3.3],"2000":[4]}
+# Subtest: row 8: a 1,000 m piece with a left edge typed, stretched on an empty track: the page works only on a move (at most 120 work frames a second), p95 within one frame at 144 Hz (6.9 ms)
+ok 2 - row 8: a 1,000 m piece with a left edge typed, stretched on an empty track: the page works only on a move (at most 120 work frames a second), p95 within one frame at 144 Hz (6.9 ms)
+# p95 6.9 ms (median 4.4), 52.3 work frames a second
+== branch 1
+# Subtest: row 3: a 1,000 m and a 2,000 m piece stretched by its length handle: p95 within one frame at 165 Hz (6.0 ms)
+ok 1 - row 3: a 1,000 m and a 2,000 m piece stretched by its length handle: p95 within one frame at 165 Hz (6.0 ms)
+# p95 ms by length: {"1000":[3.7],"2000":[3.5]}
+# Subtest: row 8: a 1,000 m piece with a left edge typed, stretched on an empty track: the page works only on a move (at most 120 work frames a second), p95 within one frame at 144 Hz (6.9 ms)
+ok 2 - row 8: a 1,000 m piece with a left edge typed, stretched on an empty track: the page works only on a move (at most 120 work frames a second), p95 within one frame at 144 Hz (6.9 ms)
+# p95 6.5 ms (median 4.2), 55.7 work frames a second
+== base 2
+# Subtest: row 3: a 1,000 m and a 2,000 m piece stretched by its length handle: p95 within one frame at 165 Hz (6.0 ms)
+ok 1 - row 3: a 1,000 m and a 2,000 m piece stretched by its length handle: p95 within one frame at 165 Hz (6.0 ms)
+# p95 ms by length: {"1000":[3.3],"2000":[3.9]}
+# Subtest: row 8: a 1,000 m piece with a left edge typed, stretched on an empty track: the page works only on a move (at most 120 work frames a second), p95 within one frame at 144 Hz (6.9 ms)
+ok 2 - row 8: a 1,000 m piece with a left edge typed, stretched on an empty track: the page works only on a move (at most 120 work frames a second), p95 within one frame at 144 Hz (6.9 ms)
+# p95 5.9 ms (median 4.2), 54.0 work frames a second
+== branch 2
+# Subtest: row 3: a 1,000 m and a 2,000 m piece stretched by its length handle: p95 within one frame at 165 Hz (6.0 ms)
+ok 1 - row 3: a 1,000 m and a 2,000 m piece stretched by its length handle: p95 within one frame at 165 Hz (6.0 ms)
+# p95 ms by length: {"1000":[3.2],"2000":[3.6]}
+# Subtest: row 8: a 1,000 m piece with a left edge typed, stretched on an empty track: the page works only on a move (at most 120 work frames a second), p95 within one frame at 144 Hz (6.9 ms)
+ok 2 - row 8: a 1,000 m piece with a left edge typed, stretched on an empty track: the page works only on a move (at most 120 work frames a second), p95 within one frame at 144 Hz (6.9 ms)
+# p95 6.6 ms (median 4.3), 55.3 work frames a second

@@ -1,0 +1,8 @@
+not ok 1 - row 1: a shared piece with a change in it reads, on every channel at 1,001 stations, what its unshared copy reads
+not ok 2 - row 2: a second piece with the same knots and other control points reads its own values, not the first's
+not ok 3 - row 3: a piece of the same length with other knots, shared after the first, reads its own values
+not ok 4 - row 4: more shared vectors than are kept, a piece read before it is shared, and a piece not frozen each read their own values
+ok 5 - row 5: a bank change under a moving first ramp is answered the same with its probe roads' bases kept as with every basis built afresh
+# tests 5
+# pass 1
+# fail 4
