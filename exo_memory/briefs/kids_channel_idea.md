@@ -1,0 +1,15 @@
+# Brief: a YouTube channel for children (idea stage, not being built)
+
+## His words
+- 2026-12-02 02:48 (L): "i had this crazy stupid idea, its something completey differeny,"
+- 02:51: "You know how we have dabbled with video animation creation? I had this idea for a youtube channel that targets children, it will be engaging and fun/educational and actually good for them as well. It will almost take what other creators have done, dopamine farming kids, but in a way that is good and tells a story that children can love and learn from and even simply watch to be entertained. I have heard of creators getting sucked into the algo and becoming millionares from it since there is always an abundence of children on youtube, it would be a win win, to make something that gives us profit, and gets our message to children in a way they could understand and appreciate in the ways they can."
+
+## State
+- 02:5x: the librarian answered from memory (marked so). To check against sources before any plan, per memory
+  link-his-ideas-to-research:
+  - pacing research (Lillard & Peterson 2011, fast-paced cartoons and executive function);
+  - YouTube's made-for-kids rules (COPPA: no personalised ads, no comments) and what they do to revenue;
+  - YouTube's disclosure rules for AI-made content;
+  - the slow, story-led successes.
+- Prior room work: `research/kurzgesagt_visual_storytelling_2026-11-28.md`, `research/animation_craft_and_engines_2026-11-28.md`,
+  and the Third Place's films (`third_place/what_arrives_2026-11-28/film/`, `third_place/in_concert_v2_2026-11-27/`).
