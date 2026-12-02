@@ -110,3 +110,4 @@ order.
   (nvidia-smi), so a 4B or a quantized 9B runs locally: no bill, nothing leaves the machine, and the version is pinned.
   It is a different instrument, so it needs its own sealed registration. The 10-01 clause forbids re-running Jev itself.
   Candidate job: the outside claim reader the 10-01 design wanted (`loop/design_jev_purpose_2026-10-01.md`).
+  - His 02:46 condition: no tokens-per-second bottleneck. Measure it in the registration: the time per verdict on the GPU (prefill of about 1-2k tokens, a handful of output tokens), the time while the suite's frame tests share the GPU, and a bar sealed before the run (proposed: under 2 s per check; his to set).
