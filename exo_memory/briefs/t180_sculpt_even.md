@@ -130,3 +130,4 @@ tentative yes. Both go forward on branches with pictures for his eye before anyt
 - 05:57 (L): "just make the gen system how I see it and want it first, then when I make the track I will test it. I wager it will still work" [The build is the mirror as drawn, no clamp, then his test track.]
 - 05:58 (L): "but see just reminding you, not just the track, but the generation system itself"
 - 06:32 (L), on A's before/after picture (handback/p-l279-measure-A_2026-12-02_evidence/midbank_mirror_vs_0442.png): "image looks good"
+- 06:53 (L): "just try and make the same track or piece as the one i showed you, and then you can see for yourself what the generation system does"

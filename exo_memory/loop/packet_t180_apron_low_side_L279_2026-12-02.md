@@ -150,3 +150,17 @@ Treating it as a limit was my error.
     clear);
   - where the two rims differ, the break differs by that difference.
 - **Next: the test install** (`loop/packet_t180_apron_test_install_L279_2026-12-02.md`), B, now.
+
+## Added 06:53, his word: see it in 3D, as he did (O renders; read by the librarian)
+
+His words are in the brief at 06:53. Cross-section plots are not what he looked at. He looked at the builder's own 3D view.
+- **O** takes his track (a COPY: `eq-APRON TEST BANKING.t180track`, 27,746 B, sha256 b3864661…) and renders the builder's
+  OWN preview, headless (the page-test route the suite already uses for preview pages). Never his app, never his window.
+  - Render on 2406936 (0.4.42) and on 1293bee (the fix), from the same three views as his screenshots:
+    1. the start straight looking along the road into the bank (his "APRON starts at 0 on a cupped straight");
+    2. the high (left) side of the right-hand bank, from outside;
+    3. the low (right) side from below and outside, where he circled it.
+  - Add one more on 1293bee at a stretch banked between 60° and 90°, where the low side hangs as a vertical skirt.
+- Pair the pictures 0.4.42 | fix, and label the version on each. Put them in
+  `handback/p-l279-render-O_2026-12-02_evidence/` with a short hand-back.
+- Use heavy-run. B's test build has the slot first, so O renders after it or queues behind it. Nothing pushed.
