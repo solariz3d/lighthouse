@@ -63,3 +63,17 @@ thumbnail wider than tall. So the framing is part of the drawing:
   (Miandros) must not turn into a blob, and a sprawling one (Coast) must not go hairline. State the rule in the hand-back.
 - The check set is at least Coast (long), Miandros (compact), Elysium and Test 1 (tilted), one track taller than wide, at the master size
   and at the widget and thumbnail sizes: pictures to the librarian.
+
+## Ruled 10:1x, C's design call (`handback/p-d687-cm-thumbnail-read-C_2026-12-02.md` §3-§4, room 90797f32): accepted
+- The Light drawing goes in `ui/outline.png` (and each layout's), on transparent, at **730 × 384** (2× CM's 365 × 192, so CM's bilinear
+  shrink is a clean 1:2). `ui/preview.png` stays the flat backdrop, byte-equal to today. Reason (C, from CM's source): CM lays the outline
+  over the preview in every view that shows both, with different margins and crops, so a road drawn in both can never line up (the
+  10-12 ELYSIUM failure); and about 25 views show the outline alone, so it cannot be emptied.
+- **Red-first test, amended:** outline.png carries the Light drawing (more than two colours, partly transparent), preview.png is one
+  colour, and both are identical for the same track exported twice.
+- **For him, with Part 1's pictures (his taste, not ruled here):** the outline is also CM's small icon (24, 18, 14, 12 px) and CSP's
+  256 × 256 crop. Show the Light drawing at 24 px beside today's white silhouette; if he wants the plain silhouette at icon size, that is
+  a choice CM cannot make from one file, and it comes back to him.
+- File size: about 1.12 MB per outline.png, because the page's PNG writer stores uncompressed (`app/export/node-shim.js:93-94`).
+  Accepted for now; a real deflate is a separate small change if he wants it.
+- C's version note stands: the reading is CM 0.8.2870's public source; his CM is 0.8.2895. His first look at a track page in CM settles it.
