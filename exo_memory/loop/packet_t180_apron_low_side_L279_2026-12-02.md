@@ -116,3 +116,16 @@ Name what the function measures and in which frame.
 
 **Red first:** `wheelCaught` is true on the low side at s 600 and s 1000 (false on 0.4.42 there), and on both sides
 wherever it was true on 0.4.42. Report the table in the hand-back. The re-rendered picture marks each side caught or not.
+
+## Amended 05:5x (third): the clamp is withdrawn, at his catch (05:56)
+
+His word: "we only tested those values as ones that worked, doesnt mean others dont". Checked at `src/export/apron.js:97-103`
+(2406936). `wheelCaught` asks whether the apron lies within 0.1 m of where ONE recorded rear wheel fell (0.86 m past the edge,
+0.31 m under the surface). That is "catches the way the default does", not a measured edge past which a wheel goes through.
+Treating it as a limit was my error.
+
+**The build is "Amended 05:5x" (the first): mirror the break as he drew it, with no clamp.**
+- Report `wheelCaught` per side per station as information only. It is not a gate.
+- Also report, per side per station, where the recorded wheel point (0.86 m out, 0.31 m under the edge) sits against the
+  apron: above it (the wheel falls further onto it) or below it.
+- The real test is his drive in the game. The release decision comes after it.
