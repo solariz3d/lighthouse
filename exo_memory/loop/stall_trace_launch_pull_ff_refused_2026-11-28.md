@@ -22,3 +22,16 @@ The chair's "where it stands" note is written at Compact warm seats, which comes
 - (a) is smaller; (b) also covers any other late commit. The librarian's lean: (a) now, (b) as a lap for a builder pane.
 
 **Proving check:** after the fix, a launch on L with origin ahead and a note committed after the close reads "pulled" in the shell's first line.
+
+## Again, 2026-12-02 00:09 on L (checked)
+
+- His words: "i think there is a new build and it didnt auto build like desktop does. There are also handoffs to recieve".
+- Receipt: "origin is 168 commits ahead (fetched, not merged). The launch's pull: ff-refused at 2026-12-02T06:08:58Z".
+- The one local commit: 0ccd3018, "third place (L): state before the conversation is cut; nothing in flight", 11-28 07:44,
+  after the night's last push (2f3e4fab, then the Third Place's 92ed1014). One file, `third_place/2026-11-28.laptop.md`,
+  that origin did not touch. Same shape as 11-28: a seat's note written at the cut, after the closing push.
+- Unwound by the librarian: rebased as df9d2d14, scanned (0 lines with the account or an email), pushed; local = origin.
+- The missed pull changed no app code (`git diff --name-only 0ccd3018 df9d2d14 -- consonance/src-tauri consonance/ui`
+  is empty). Tools only, so they are live now. The seats' shells are from the old tree until the next launch.
+- **The fix (b) is still not built, and now it has two cases, from two different seats (the chair, then the Third Place).**
+  So (a), "each seat pushes its own note", does not cover it; (b) does.
