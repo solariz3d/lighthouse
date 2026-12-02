@@ -1,0 +1,2 @@
+{"rev":"98ff3b0","needleAt":3328,"needleInsideAComment":false,"literalFound":true,"value":";\n\nconst MUTANTS = [\n  { id: 'B1 a typed bank is wrapped within one turn again (the rule b","countInPanelBase":0,"harnessNamesPanel":true,"howPIsDefined":"const P = 'app/core/panel.js';"}
+{"rev":"b354083","needleAt":3328,"needleInsideAComment":false,"literalFound":true,"value":";\n\nconst MUTANTS = [\n  { id: 'B1 a typed bank is wrapped within one turn again (the rule b","countInPanelBase":0,"harnessNamesPanel":true,"howPIsDefined":"const P = 'app/core/panel.js';"}

@@ -1,0 +1,262 @@
+{
+ "rev": "f4df27f",
+ "compare": [
+  "b354083",
+  "98ff3b0"
+ ],
+ "harnesses": 43,
+ "unparsed": [],
+ "harnessesWithNoMutantShape": [
+  "test/core_water_mutation.test.js"
+ ],
+ "staticAnchors": 1143,
+ "dynamicOrUnresolved": 174,
+ "notExactlyOnceAt": {
+  "f4df27f": 50
+ }
+}
+
+## static anchors NOT exactly once at f4df27f
+{"h":"app/test/core-bank-carry-mutation.test.js","line":27,"target":"app/core/panel.js","from":": inHeadTurn(T); };   // a bank row in the head's own turn (D677)","counts":{"f4df27f":0,"b354083":1,"98ff3b0":1}}
+{"h":"app/test/mutation.test.js","line":33,"target":"app/preview/renderer.js","from":"if (e.gen !== gen) {","counts":{"f4df27f":2,"b354083":2,"98ff3b0":2}}
+{"h":"app/test/mutation.test.js","line":107,"target":"src/texmaker/index.js","from":"if (onChange) onChange(now);","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/apron_mutation.test.js","line":73,"target":"test/tube_cases.test.js","from":"closeWall: widthM > 0, scale:","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/apron_mutation.test.js","line":74,"target":"test/tube_cases.test.js","from":"if (len(cross(sub(V[y], V[x]), sub(V[z], V[x]))) > 1e-12) idx.push(x, y, z);","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/core_smooth_ramps_mutation.test.js","line":15,"target":"test/core_smooth_ramps.test.js","from":"X.channelFn({ v: v0, m: 0 }, v1, Lt, ch)","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/core_smooth_ramps_mutation.test.js","line":16,"target":"test/core_smooth_ramps.test.js","from":"  X.c2Ends(fit, ch);","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/core_smooth_ramps_mutation.test.js","line":17,"target":"test/core_smooth_ramps.test.js","from":"if (monotone(fit.channels[ch], ch)) return fit.channels[ch];","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/core_smooth_ramps_mutation.test.js","line":18,"target":"test/core_smooth_ramps.test.js","from":"  X.c2Ends(read, ch);","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/core_smooth_ramps_mutation.test.js","line":19,"target":"test/core_smooth_ramps.test.js","from":"up = c[c.length - 1] >= c[0];","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/core_smooth_ramps_mutation.test.js","line":20,"target":"test/core_smooth_ramps.test.js","from":"X.channelFn({ v: v0, m: 0 }, v1, Lt, ch)","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/core_smooth_ramps_mutation.test.js","line":22,"target":"test/core_smooth_ramps.test.js","from":"return { v0, v1, Lt: Math.min(P.length, U[j + 3]) };","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/core_smooth_ramps_mutation.test.js","line":23,"target":"test/core_smooth_ramps.test.js","from":"return { v0, v1, Lt: Math.min(P.length, U[j + 3]) };","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/core_smooth_ramps_mutation.test.js","line":25,"target":"test/core_smooth_ramps.test.js","from":"if (Math.abs(c[1] - v0) > q / 2 || Math.abs(c[n - 2] - v1) > q / 2)","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/core_smooth_ramps_mutation.test.js","line":26,"target":"test/core_smooth_ramps.test.js","from":"if (Math.abs(c[1] - v0) > q / 2 || Math.abs(c[n - 2] - v1) > q / 2)","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/core_smooth_ramps_mutation.test.js","line":27,"target":"test/core_smooth_ramps.test.js","from":"  if (Math.abs(v1 - v0) < q / 2) return { why: 'it comes back","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/core_smooth_ramps_mutation.test.js","line":28,"target":"test/core_smooth_ramps.test.js","from":"  if (n < MIN_POINTS) return","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/core_smooth_ramps_mutation.test.js","line":29,"target":"test/core_smooth_ramps.test.js","from":"for (const ch of X.C2_CHANNELS) {","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/core_smooth_ramps_mutation.test.js","line":31,"target":"test/core_smooth_ramps.test.js","from":"const f = X.channelFn({ v: v0, m: 0 }, v1, Lt, ch), withCh","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/core_smooth_ramps_mutation.test.js","line":32,"target":"test/core_smooth_ramps.test.js","from":"Math.abs(x - P.channels[ch][i]) > q / 2","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/core_smooth_ramps_mutation.test.js","line":34,"target":"test/core_smooth_ramps.test.js","from":"moved = now.some((x, i) => Math.abs(x - P.channels[ch][i]) > q / 2);","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/core_smooth_ramps_mutation.test.js","line":35,"target":"test/core_smooth_ramps.test.js","from":"if (moved) (channels = channels || { ...P.channels })[ch] = now;","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/core_smooth_ramps_mutation.test.js","line":36,"target":"test/core_smooth_ramps.test.js","from":"  if (!moved) return { doc, ramps, moved, left };","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":17,"target":"test/export_apron.test.js","from":"const UNDERSKIN_OFFSET_M = 1.5;","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":20,"target":"test/underskin.test.js","from":"positions[d * 3 + a] = P[s + a] - rowDep[r][k] * dir[a]; normals[d * 3 + a] = -dir[a];","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":21,"target":"test/underskin.test.js","from":"indices[t] = m.indices[t]; indices[t + 1] = m.indices[t + 2]; indices[t + 2] = m.indices[t + 1];","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":22,"target":"test/underskin.test.js","from":"positions[d * 3 + a] = P[s + a] - rowDep[r][k] * dir[a];","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":24,"target":"test/export_apron.test.js","from":"if (a <= SECTION_UP_DEG) return c;","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":28,"target":"test/export_apron.test.js","from":"    if (dMax > D) {","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":30,"target":"test/underskin.test.js","from":"out[k] += (dE - D) * x * x;","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":31,"target":"test/underskin.test.js","from":"return rings.has(k) ?","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":32,"target":"test/underskin.test.js","from":"if (!skinned.has(k)) return c;","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":33,"target":"test/underskin.test.js","from":"replace(/^1ROAD/, 'UNDERSKIN')","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":37,"target":"test/export_apron.test.js","from":"const UNDERSKIN_OFFSET_M = 1.5;","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":38,"target":"test/underskin.test.js","from":"step = Math.max(1, Math.ceil((K - 1) / (SKIN_COLUMNS - 1)))","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":40,"target":"test/tube_cases.test.js","from":"if (longest > 0 && Math.hypot(...x) / longest >= SLIVER) keepT.push(","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":44,"target":"test/tube_cases.test.js","from":"if (lastOf.has(ia)) mark(lastOf.get(ia), 'last'); if (firstOf.has(c.piece)) mark(firstOf.get(c.piece","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":45,"target":"test/tube_cases.test.js","from":"const zone = twisted.slice();","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":46,"target":"test/tube_cases.test.js","from":"const HULL_TWIST_DEPTH = 1 / 3,","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":48,"target":"test/tube_cases.test.js","from":"return Math.max(t, Math.min(1, (drop + HULL_TWIST_CLEAR_M) / D));","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":50,"target":"test/export_apron.test.js","from":"if (!U || U.length !== K) return Math.floor(K / 2);","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":51,"target":"test/export_apron.test.js","from":"return i + (U[i] === -U[i + 1] ? 0.5 : -U[i] / (U[i + 1] - U[i]));","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":53,"target":"test/export_apron.test.js","from":"Math.abs(mid - (K - 1) / 2) > 0.5 ? edgeDepth(","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":54,"target":"test/tube_cases.test.js","from":"Math.abs(mid - (K - 1) / 2) > 0.5 ? edgeDepth(","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":58,"target":"test/export_apron.test.js","from":"let plank = hullPlank(opts.widthM, opts.slopeDeg, !!opts.level, D);","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":59,"target":"test/export_apron.test.js","from":"} else if (lifts && rim < HULL_WALL_DEG) {","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":60,"target":"test/export_apron.test.js","from":"return 2 * t <= HULL_LIFT_TURN && arcBend(","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":61,"target":"test/export_apron.test.js","from":"Math.min(lead(DEFAULT_PLANK), lead(base))","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":62,"target":"test/export_apron.test.js","from":"const deep = Math.min(edgeMaxM(D) + ex,","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+{"h":"test/underskin_mutation.test.js","line":63,"target":"test/export_apron.test.js","from":"if (!edges || step === 1) return cols;","counts":{"f4df27f":0,"b354083":0,"98ff3b0":0}}
+
+## dynamic or unresolved (not counted)
+{"h":"app/test/core-close-mutation.test.js","line":133,"from":"DYNAMIC: null","file":"app/core/panel.js"}
+{"h":"app/test/core-close-mutation.test.js","line":137,"from":"DYNAMIC: null","file":"app/core/panel.js"}
+{"h":"app/test/core-close-mutation.test.js","line":147,"from":"DYNAMIC: first","file":"UNRESOLVED"}
+{"h":"app/test/core-close-mutation.test.js","line":154,"from":"DYNAMIC: first","file":"UNRESOLVED"}
+{"h":"app/test/core-close-mutation.test.js","line":161,"from":"DYNAMIC: first","file":"UNRESOLVED"}
+{"h":"app/test/core-mutation.test.js","line":155,"from":"DYNAMIC: null","file":"core/panel.js"}
+{"h":"app/test/core-mutation.test.js","line":170,"from":"DYNAMIC: first","file":"UNRESOLVED"}
+{"h":"app/test/core-mutation.test.js","line":177,"from":"DYNAMIC: first","file":"UNRESOLVED"}
+{"h":"app/test/core-mutation.test.js","line":185,"from":"DYNAMIC: first","file":"UNRESOLVED"}
+{"h":"app/test/core-mutation.test.js","line":192,"from":"DYNAMIC: first","file":"UNRESOLVED"}
+{"h":"app/test/core-pitgap-mutation.test.js","line":59,"from":"DYNAMIC: null","file":"core/coreshell.js"}
+{"h":"app/test/core-xsec-mutation.test.js","line":87,"from":"DYNAMIC: null","file":"core/panel.js"}
+{"h":"app/test/core-xsec-mutation.test.js","line":94,"from":"DYNAMIC: first","file":"UNRESOLVED"}
+{"h":"app/test/core-xsec-mutation.test.js","line":101,"from":"DYNAMIC: first","file":"UNRESOLVED"}
+{"h":"app/test/core-xsec-mutation.test.js","line":108,"from":"DYNAMIC: first","file":"UNRESOLVED"}
+{"h":"app/test/export-isolated-mutation.test.js","line":61,"from":"DYNAMIC: null","file":"export/exportrunner.js"}
+{"h":"app/test/mutation.test.js","line":54,"from":"frac >= 0.01","file":"prove_render.js"}
+{"h":"app/test/mutation.test.js","line":56,"from":"c.width === Math.round(c.cssWidth * c.dpr)","file":"prove_render.js"}
+{"h":"app/test/mutation.test.js","line":224,"from":"DYNAMIC: null","file":"preview/look.js"}
+{"h":"app/test/mutation.test.js","line":239,"from":"DYNAMIC: first","file":"UNRESOLVED"}
+{"h":"app/test/mutation.test.js","line":246,"from":"DYNAMIC: first","file":"UNRESOLVED"}
+{"h":"app/test/mutation.test.js","line":254,"from":"DYNAMIC: first","file":"UNRESOLVED"}
+{"h":"app/test/nativefiles-mutation.test.js","line":63,"from":"DYNAMIC: null","file":"lib/nativefiles.js"}
+{"h":"app/test/theme-mutation.test.js","line":98,"from":"DYNAMIC: null","file":"lib/theme.js"}
+{"h":"app/test/theme-mutation.test.js","line":102,"from":"DYNAMIC: null","file":"lib/theme.js"}
+{"h":"app/test/theme-mutation.test.js","line":106,"from":"DYNAMIC: null","file":"lib/theme.js"}
+{"h":"test/acready_mutation.test.js","line":15,"from":"  if (!(lf > 0 && lr > 0)) return false;","file":"UNRESOLVED"}
+{"h":"test/acready_mutation.test.js","line":16,"from":"if (welded || stand) seams.set(n, true);","file":"UNRESOLVED"}
+{"h":"test/acready_mutation.test.js","line":17,"from":">= SLIVER && !stands(P, n.normals, a, b, c)) keep.push","file":"UNRESOLVED"}
+{"h":"test/acready_mutation.test.js","line":18,"from":"/ (lf * lr) < Math.cos(STAND_DEG * Math.PI / 180);","file":"UNRESOLVED"}
+{"h":"test/acready_mutation.test.js","line":20,"from":"if (thick >= SLIVER && stands(P, n.normals, 3 * a, 3 * b, 3 ","file":"UNRESOLVED"}
+{"h":"test/acready_mutation.test.js","line":21,"from":"if (far > OFF_TOL) { offSurface++;","file":"UNRESOLVED"}
+{"h":"test/acready_mutation.test.js","line":22,"from":"const OFF_TOL = 0.01;","file":"UNRESOLVED"}
+{"h":"test/acready_mutation.test.js","line":24,"from":"if (s.d <= SNAP) { moves.set(key(...p), s.q); welded++; }","file":"UNRESOLVED"}
+{"h":"test/acready_mutation.test.js","line":25,"from":"if (longest > 0 && (2 * area) / longest >= SLIVER && !stands","file":"UNRESOLVED"}
+{"h":"test/acready_mutation.test.js","line":26,"from":"const n = moved(n0);","file":"UNRESOLVED"}
+{"h":"test/acready_mutation.test.js","line":28,"from":"if (best && !moves.has(k) && !onRoad.has(k)) moves.set(k, be","file":"UNRESOLVED"}
+{"h":"test/acready_mutation.test.js","line":29,"from":"if (best && !moves.has(k) && !onRoad.has(k)) moves.set(k, be","file":"UNRESOLVED"}
+{"h":"test/acready_mutation.test.js","line":30,"from":"const APRON_SNAP = 0.02, APRON_MIN = 1e-3;","file":"UNRESOLVED"}
+{"h":"test/acready_mutation.test.js","line":31,"from":"if (n.type !== 'mesh' || !n.positions) return n;","file":"UNRESOLVED"}
+{"h":"test/apron_mutation.test.js","line":15,"from":"mul(q.N, -drop))","file":"UNRESOLVED"}
+{"h":"test/apron_mutation.test.js","line":22,"from":"if (ap.top) { if (!runs.has(k)) runs.set(k, []); runs.get(k)","file":"UNRESOLVED"}
+{"h":"test/apron_mutation.test.js","line":24,"from":"idx.push(j === Jn ? r * C + c : base + r * Jn + j)","file":"UNRESOLVED"}
+{"h":"test/apron_mutation.test.js","line":34,"from":"const wall = rows.some((q) => q.rim >= WALL_DEG);","file":"UNRESOLVED"}
+{"h":"test/apron_mutation.test.js","line":38,"from":"if (lane && lane.side === tag && inLaneSpan(mesh.cells[k], l","file":"UNRESOLVED"}
+{"h":"test/apron_mutation.test.js","line":39,"from":"top: `${prefix}${APRON_TAG}_${rest}_${tag}`","file":"UNRESOLVED"}
+{"h":"test/apron_mutation.test.js","line":43,"from":"const { physics, ...node } = mm; void physics; node.material","file":"UNRESOLVED"}
+{"h":"test/apron_mutation.test.js","line":44,"from":"if (lane && lane.mesh && widthM > 0) {","file":"UNRESOLVED"}
+{"h":"test/apron_mutation.test.js","line":48,"from":"if (dot(n, sub(p, G)) < 0) n = mul(n, -1);","file":"UNRESOLVED"}
+{"h":"test/apron_mutation.test.js","line":53,"from":"materials.push(apronMaterial(roadMat === null ? null : mater","file":"UNRESOLVED"}
+{"h":"test/apron_mutation.test.js","line":56,"from":"children: [{ ...out.physics, material: matIndex }] });","file":"UNRESOLVED"}
+{"h":"test/apron_mutation.test.js","line":57,"from":"if (r) return r.up;","file":"UNRESOLVED"}
+{"h":"test/apron_mutation.test.js","line":58,"from":": add(add(q.E, mul(q.X, widthM)), mul(q.N, -drop))));","file":"UNRESOLVED"}
+{"h":"test/apron_mutation.test.js","line":61,"from":"const LIP_SHADE = 0.88;","file":"UNRESOLVED"}
+{"h":"test/apron_mutation.test.js","line":64,"from":"add.push({ type: 'dummy', name: name('APRONSIDE'), matrix: I","file":"UNRESOLVED"}
+{"h":"test/apron_mutation.test.js","line":65,"from":"const SAME_M = 1e-4;","file":"UNRESOLVED"}
+{"h":"test/apron_mutation.test.js","line":70,"from":"if (i !== k) notJoin[i] = notPlank[i] = true;","file":"UNRESOLVED"}
+{"h":"test/apron_mutation.test.js","line":71,"from":"return x * x * (3 - 2 * x);","file":"UNRESOLVED"}
+{"h":"test/apron_mutation.test.js","line":76,"from":"ic = mid === undefined ? Math.floor(K / 2) : mid,","file":"UNRESOLVED"}
+{"h":"test/apron_mutation.test.js","line":77,"from":"closeWall: widthM > 0, scale: scale.some((x) => x !== 1) ? s","file":"UNRESOLVED"}
+{"h":"test/apron_mutation.test.js","line":81,"from":"const tO = toward ? mul(","file":"UNRESOLVED"}
+{"h":"test/core_early_turn_climb_mutation.test.js","line":15,"from":": ch === 'kh' || ch === 'kv' ? routeStartM(fromDeg(ch), targ","file":"app:core/panel.js"}
+{"h":"test/core_early_turn_climb_mutation.test.js","line":16,"from":"routeStartM(fromDeg(ch), targets[ch], out.length)","file":"app:core/panel.js"}
+{"h":"test/core_early_turn_climb_mutation.test.js","line":17,"from":"cap = Math.max(Math.min(AT_START_M, length), length / 2);","file":"app:core/panel.js"}
+{"h":"test/core_early_turn_climb_mutation.test.js","line":18,"from":"ROUTE_SPREAD = 3;","file":"app:core/panel.js"}
+{"h":"test/core_early_turn_climb_mutation.test.js","line":19,"from":"cap = Math.max(Math.min(AT_START_M, length), length / 2);","file":"app:core/panel.js"}
+{"h":"test/core_jump_mutation.test.js","line":87,"from":"DYNAMIC: first","file":"core_jump.test.js"}
+{"h":"test/core_landing_xsec_mutation.test.js","line":96,"from":"DYNAMIC: first","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":18,"from":"Math.abs(dot(nu, q.T)) >= cosAcross","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":19,"from":"DRIVABLE.has(f) && !zip && Math.abs","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":21,"from":"const LANE_END_M = 0.1;","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":22,"from":"if (lane && lane.joins && typeof lane.widthAt === 'function'","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":24,"from":"if (atEnd(t.q) || pts.every((p) => covered(p, i))) return;","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":25,"from":"const DRIVE_CRACK_M = 5e-3;","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":26,"from":"const DRIVE_CRACK_M = 5e-3;","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":27,"from":"refuse.push(...grouped(opens.filter((o) => o.drivable)","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":28,"from":"(open && (q.s < S[0].s + END_M","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":30,"from":"if (o.ang > ra + FOLD_SLACK_DEG) warn.push","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":31,"from":"(t.f !== 'road' && t.f !== 'skin') || t.zip || g.zip ||","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":32,"from":"lips.some((x) => Math.abs(q.s - x) < END_M)","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":34,"from":"if (off > BOTTOM_STEP_M) steps.push","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":35,"from":"if (prev && ds <= 2.01) {","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":36,"from":"const off = a * b > 0 ? Math.min(Math.abs(a), Math.abs(b)) :","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":38,"from":"if (thick < SLIVER) { thin.push(","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":40,"from":"if (out.count[g] < 3) out.count[g]++;","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":41,"from":"if (out.count[g] === 1) out.second[g] = s;","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":42,"from":"K2[3 * g + 2] = K[3 * h + 2]; V2[g] = V[h]; }","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":43,"from":"A2[g] = KA[h]; B2[g] = KB[h]; G2[g] = G[h]; }","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":45,"from":"if (phys) through.push(","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":46,"from":"if (!sv.every((x) => apart(x, g.q.s))) continue;","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":47,"from":"const THROUGH_MIN_M = 0.01;","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":48,"from":"const PASS_M = 25;","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":49,"from":"const THROUGH_MIN_M = 0.01;","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":50,"from":"const out = standOut(v, w, g.n);","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":52,"from":"for (const c of clearance) warnings.push(","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":53,"from":"if (r && f.s - r.last.s <= DS_CLEAR_M","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":55,"from":"if (!test) throw new ExportError('SCENE'","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":56,"from":"for (const w of sceneCheck.warn) warnings.push(","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":57,"from":"lane: pit ? pit.lane : null, open: !p.closed });","file":"UNRESOLVED"}
+{"h":"test/finalscene_mutation.test.js","line":58,"from":"pitLane: pit ? pit.lane : null, sceneCheck,","file":"UNRESOLVED"}
+{"h":"test/geom_mutation.test.js","line":14,"from":"const keep = frozenDeep(v); if (keep && PART_KEY.has(v))","file":"mesh.js"}
+{"h":"test/geom_mutation.test.js","line":17,"from":"if (!('value' in d) || !frozenDeep(d.value)) return false; }","file":"mesh.js"}
+{"h":"test/geom_mutation.test.js","line":19,"from":"if (knotsFrozen(profile)) { SEALED_BY.set(profile, r);","file":"profile.js"}
+{"h":"test/geom_mutation.test.js","line":23,"from":"s = hash128(s);","file":"mesh.js"}
+{"h":"test/geom_mutation.test.js","line":25,"from":"for (let i = 0, k; i < str.length; i++) {","file":"mesh.js"}
+{"h":"test/geom_mutation.test.js","line":27,"from":" if (SEALED_BY.size > SEALED_BY_MAX) SEALED_BY.delete(SEALED","file":"profile.js"}
+{"h":"test/geom_mutation.test.js","line":29,"from":" if (SHAPES.size > SHAPES_PROFILES) SHAPES.delete(SHAPES.key","file":"mesh.js"}
+{"h":"test/geom_mutation.test.js","line":31,"from":"const knotsFrozen = (p) => Object.isFrozen(p) && Object.isFr","file":"profile.js"}
+{"h":"test/geom_mutation.test.js","line":33,"from":"const valuesOnly = (o, keys) => keys.every(","file":"profile.js"}
+{"h":"test/geom_mutation.test.js","line":38,"from":"const R = [Math.cos(theta), 0, -Math.sin(theta)];","file":"path.js"}
+{"h":"test/geom_mutation.test.js","line":40,"from":"const R = [Math.cos(theta), 0, -Math.sin(theta)];","file":"path.js"}
+{"h":"test/geom_mutation.test.js","line":42,"from":"if (margin <= 0) folds.push","file":"mesh.js"}
+{"h":"test/geom_mutation.test.js","line":44,"from":"if (len(sub(w, mul(d, t))) > o.chordErr) return false;","file":"mesh.js"}
+{"h":"test/geom_mutation.test.js","line":46,"from":"function normalAt(P, u) { const p = psiAt(P, u)","file":"profile.js"}
+{"h":"test/geom_mutation.test.js","line":48,"from":"g.length <= 0","file":"path.js"}
+{"h":"test/geom_mutation.test.js","line":50,"from":"const tooMany = cur && (cur.rows.length + 1) * K > MAXV;","file":"mesh.js"}
+{"h":"test/geom_mutation.test.js","line":53,"from":"path.samples.pop();","file":"path.js"}
+{"h":"test/geom_mutation.test.js","line":57,"from":"seamsAround(st, segments.map((_, g) => g).slice(from));","file":"mesh.js"}
+{"h":"test/geom_mutation.test.js","line":60,"from":"meshRange(st, path, segments, from, segments.length);","file":"mesh.js"}
+{"h":"test/geom_mutation.test.js","line":63,"from":"const sameShape = old && j !== g &&","file":"mesh.js"}
+{"h":"test/geom_mutation.test.js","line":65,"from":"Math.abs(old.p0 - pitchOf(f0)) < 1e-12 && ","file":"mesh.js"}
+{"h":"test/geom_mutation.test.js","line":67,"from":"if (st.seams[j]) st.seams[j].F = old.F;","file":"mesh.js"}
+{"h":"test/geom_mutation.test.js","line":69,"from":"old.stale = { first: true, last: true };","file":"mesh.js"}
+{"h":"test/geom_mutation.test.js","line":71,"from":"const oldN = path._nseg, newN = segments.length, work = { n:","file":"path.js"}
+{"h":"test/geom_mutation.test.js","line":74,"from":"if (dist2.every((x) => Math.abs(x) <= EPS_PLANE) && dist1.ev","file":"bvh.js"}
+{"h":"test/geom_mutation.test.js","line":76,"from":"if (o <= t || gapS(B.s0[t], B.s1[t], B.s0[o], B.s1[o], close","file":"bvh.js"}
+{"h":"test/geom_mutation.test.js","line":78,"from":"if (n.left < 0) { for (let k = n.from; k < n.to; k++) visit(","file":"bvh.js"}
+{"h":"test/geom_mutation.test.js","line":80,"from":"const gap = Math.abs(t * 2 - 1) * reach;","file":"bvh.js"}
+{"h":"test/geom_mutation.test.js","line":82,"from":"const A = ramp ? sealedNormal(ramp.from) : null;","file":"mesh.js"}
+{"h":"test/geom_mutation.test.js","line":85,"from":"E = [EA[0] + (EB[0] - EA[0]) * w, EA[1] + (EB[1] - EA[1]) * ","file":"profile.js"}
+{"h":"test/geom_mutation.test.js","line":87,"from":"if (!(rampM > 0) || !prev || prev.kind === 'gap' || sameProf","file":"mesh.js"}
+{"h":"test/geom_mutation.test.js","line":89,"from":"const w = smoothstep((ramp.s0 + sm.s - S[0].s) / ramp.length","file":"mesh.js"}
+{"h":"test/geom_mutation.test.js","line":92,"from":"rec = mesh.cells[k];","file":"bvh.js"}
+{"h":"test/geom_mutation.test.js","line":94,"from":"const kx = S.s[ia] <= S.s[io] ? `${S.triCell[t]}|${S.triCell","file":"bvh.js"}
+{"h":"test/geom_mutation.test.js","line":96,"from":"const w = smoothstep((ramp.s0 + sm.s - S[0].s) / ramp.length","file":"mesh.js"}
+{"h":"test/geom_mutation.test.js","line":98,"from":"if (!seg || seg.kind === 'gap' || seg.profileIn !== undefine","file":"mesh.js"}
+{"h":"test/geom_mutation.test.js","line":101,"from":"const ta = i < Ka - 1 ? ua[i + 1] : Infinity, tb = j < Kb - ","file":"mesh.js"}
+{"h":"test/geom_mutation.test.js","line":103,"from":"const ua = (A.ends && A.ends.last.Us) || A.Us,","file":"mesh.js"}
+{"h":"test/geom_mutation.test.js","line":106,"from":"const same = (t) => t.p0 === inp.p0 && same3(t.R0, inp.R0);","file":"path.js"}
+{"h":"test/geom_mutation.test.js","line":108,"from":"if (!(same3(P.x, Q.x) && P.th === Q.th && P.s0 === Q.s0 && P","file":"path.js"}
+{"h":"test/geom_mutation.test.js","line":110,"from":"const same = (t) => t.p0 === inp.p0 && same3(t.R0, inp.R0);","file":"path.js"}
+{"h":"test/geom_mutation.test.js","line":112,"from":"path.segFirst[j] = at; at += blk.n;","file":"path.js"}
+{"h":"test/geom_mutation.test.js","line":114,"from":"while (k < tailBlocks.length && !same(tailBlocks[k]))","file":"path.js"}
+{"h":"test/geom_mutation.test.js","line":117,"from":"const last = path.blocks[from - 1]; last.n--;","file":"path.js"}
+{"h":"test/geom_mutation.test.js","line":119,"from":"const blockKey = (g) => [g.length, g.k0, g.k1, g.kp0, g.kp1,","file":"path.js"}
+{"h":"test/geom_mutation.test.js","line":121,"from":"const ry = (v, c, sn) => [c * v[0] + sn * v[2], v[1], c * v[","file":"path.js"}
+{"h":"test/geom_mutation.test.js","line":201,"from":"DYNAMIC: first","file":"UNRESOLVED"}
+{"h":"test/lookmatch_mutation.test.js","line":61,"from":"DYNAMIC: null","file":"src/lookmatch/metric.js"}
+{"h":"test/lookmatch_mutation.test.js","line":68,"from":"DYNAMIC: first","file":"UNRESOLVED"}
+{"h":"test/lookmatch_mutation.test.js","line":75,"from":"DYNAMIC: first","file":"UNRESOLVED"}
+{"h":"test/lookmatch_mutation.test.js","line":82,"from":"DYNAMIC: first","file":"UNRESOLVED"}
+{"h":"test/texmaker_mutation.test.js","line":13,"from":"periodicCover(a0, a1, P, l.width * P, l.offset * P)","file":"make.js"}
+{"h":"test/texmaker_mutation.test.js","line":14,"from":"periodicCover(a0, a1, P, l.width * P, l.offset * P)","file":"make.js"}
+{"h":"test/texmaker_mutation.test.js","line":15,"from":"const periodicCover = (a, b, P, on, start) => (on <= 0 ? 0 :","file":"make.js"}
+{"h":"test/texmaker_mutation.test.js","line":17,"from":"const cv = l.dashes === 0 ? 1 :","file":"make.js"}
+{"h":"test/texmaker_mutation.test.js","line":18,"from":"for (const [j, wj] of wv) for (const [i, wi] of wu) s += wi ","file":"make.js"}
+{"h":"test/texmaker_mutation.test.js","line":20,"from":"const col = l.mode === 'bands' ? bandsAverage(l.stops, l.rep","file":"make.js"}
+{"h":"test/texmaker_mutation.test.js","line":22,"from":"periodicCover(u0, u1, Pu, su, -su / 2)","file":"make.js"}
+{"h":"test/texmaker_mutation.test.js","line":23,"from":"l.falloff > 0 && d < core + l.falloff","file":"make.js"}
+{"h":"test/texmaker_mutation.test.js","line":24,"from":"const glowsEmissive = L.some((l) => l.type === 'glow' && l.e","file":"make.js"}
+{"h":"test/texmaker_mutation.test.js","line":25,"from":"for (let q = 0; q < l.turn; q++) { const t2 = ox;","file":"make.js"}
+{"h":"test/texmaker_mutation.test.js","line":26,"from":"copies = l.place === 'once' ? 1 : l.count","file":"make.js"}
+{"h":"test/texmaker_mutation.test.js","line":27,"from":"const at = (p, q) => hash(mod(p, cells), mod(q, cells), o, l","file":"make.js"}
+{"h":"test/texmaker_mutation.test.js","line":28,"from":"    case 'frac': case 'num': return fmt(v);","file":"text.js"}
+{"h":"test/texmaker_mutation.test.js","line":29,"from":"for (const key of Object.keys(l)) if (!keys.has(key)) bad('U","file":"text.js"}
+{"h":"test/texmaker_mutation.test.js","line":30,"from":"if (!(out[k].at > out[k - 1].at)) bad(","file":"text.js"}
+{"h":"test/texmaker_mutation.test.js","line":31,"from":"v < 1 || v > MAX_SIDE","file":"make.js"}
+{"h":"test/texmaker_mutation.test.js","line":32,"from":"return (h >>> 0) / 4294967296;","file":"make.js"}
+{"h":"test/texmaker_mutation.test.js","line":33,"from":"case 'noise': blend(l.blend, c[0], c[1], c[2], l.amount * c[","file":"make.js"}
+{"h":"test/texmaker_mutation.test.js","line":66,"from":"DYNAMIC: null","file":"make.js"}
+{"h":"test/texmaker_mutation.test.js","line":73,"from":"DYNAMIC: first","file":"UNRESOLVED"}
+{"h":"test/texmaker_mutation.test.js","line":80,"from":"DYNAMIC: first","file":"UNRESOLVED"}
+{"h":"test/texmaker_mutation.test.js","line":87,"from":"DYNAMIC: first","file":"UNRESOLVED"}
+{"h":"test/validate_load_mutation.test.js","line":72,"from":"DYNAMIC: first","file":"UNRESOLVED"}
+
+## exactly-once status differs from a compare rev
+{"h":"app/test/core-bank-carry-mutation.test.js","line":27,"target":"app/core/panel.js","from":": inHeadTurn(T); };   // a bank row in the head's own turn (D677)","counts":{"f4df27f":0,"b354083":1,"98ff3b0":1}}
+{"h":"test/core_apron_tunable_mutation.test.js","line":63,"target":"src/export/edgelay.js","from":"withUnderskin(scene, mesh, segs, { depthM: a.depthM, widthM: a.widthM, slopeDeg: a.slopeDeg, level: ","counts":{"f4df27f":1,"b354083":1,"98ff3b0":0}}
+{"h":"test/core_apron_tunable_mutation.test.js","line":64,"target":"src/export/edgelay.js","from":"withUnderskin(scene, mesh, segs, { depthM: a.depthM, widthM: a.widthM, slopeDeg: a.slopeDeg, level: ","counts":{"f4df27f":1,"b354083":1,"98ff3b0":0}}
+{"h":"test/core_apron_tunable_mutation.test.js","line":65,"target":"src/export/edgelay.js","from":"{ widthM: a.widthM, slopeDeg: a.slopeDeg, depthM: a.depthM, level: a.level, lane }","counts":{"f4df27f":1,"b354083":1,"98ff3b0":0}}
+{"h":"test/core_apron_tunable_mutation.test.js","line":66,"target":"src/export/edgelay.js","from":"{ widthM: a.widthM, slopeDeg: a.slopeDeg, depthM: a.depthM, level: a.level, lane }","counts":{"f4df27f":1,"b354083":1,"98ff3b0":0}}
+{"h":"test/core_offset_hold_mutation.test.js","line":16,"target":"src/core/extend.js","from":"const holdO = held ? D.OFFSETS.filter((ch) => !given(targets[ch]) && from[ch].m !== 0) : [];","counts":{"f4df27f":1,"b354083":1,"98ff3b0":0}}
+{"h":"test/core_offset_hold_mutation.test.js","line":17,"target":"src/core/extend.js","from":"!given(targets[ch]) && from[ch].m !== 0","counts":{"f4df27f":1,"b354083":1,"98ff3b0":0}}
+{"h":"test/core_offset_hold_mutation.test.js","line":18,"target":"src/core/extend.js","from":"const holdO = held ? D.OFFSETS.filter(","counts":{"f4df27f":1,"b354083":1,"98ff3b0":0}}
+{"h":"test/core_offset_hold_mutation.test.js","line":19,"target":"src/core/extend.js","from":"const holdO = held ? D.OFFSETS.filter(","counts":{"f4df27f":1,"b354083":1,"98ff3b0":0}}
+{"h":"test/core_offset_hold_mutation.test.js","line":20,"target":"src/core/extend.js","from":"!given(targets[ch]) && from[ch].m !== 0","counts":{"f4df27f":1,"b354083":1,"98ff3b0":0}}
+{"h":"test/core_offset_hold_mutation.test.js","line":21,"target":"src/core/extend.js","from":"{ R: startRampM(length, knotM), sub }","counts":{"f4df27f":1,"b354083":1,"98ff3b0":0}}
+{"h":"test/core_offset_hold_mutation.test.js","line":23,"target":"src/core/extend.js","from":"for (const o of h.offsets || [])","counts":{"f4df27f":1,"b354083":1,"98ff3b0":0}}
+{"h":"test/core_offset_hold_mutation.test.js","line":24,"target":"src/core/extend.js","from":"c[0] = Number(o.from.v.toFixed(dec)) + 0; c[1] = Number((o.from.v + (o.from.m * K0) / 3).toFixed(dec","counts":{"f4df27f":1,"b354083":1,"98ff3b0":0}}
+{"h":"test/core_offset_hold_mutation.test.js","line":25,"target":"src/core/extend.js","from":"rampControl(Q, o.ch, o.from, o.from.v, h.R, true, h.sub);","counts":{"f4df27f":1,"b354083":1,"98ff3b0":0}}
+{"h":"test/core_offset_hold_mutation.test.js","line":26,"target":"src/core/extend.js","from":"rampControl(Q, o.ch, o.from, o.from.v,","counts":{"f4df27f":1,"b354083":1,"98ff3b0":0}}
