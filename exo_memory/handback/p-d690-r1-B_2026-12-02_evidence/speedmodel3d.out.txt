@@ -1,0 +1,17 @@
+A) banked horizontal circle, settled target km/h (fixed point of speedWant(v) = v)
+radius_m    bank0  bank30  bank60  bank80  bank85
+     400      532     541     566     590     595
+     200      466     478     520     571     586
+     150      429     441     483     546     571
+     100      368     377     408     454     473
+      60      285     289     297     301     323
+      40      222     222     219     219     222
+
+B) vertical loop, target at the loop entry for the car arriving at v
+radius_m          at300         at450         at600
+     100     600 (0.00)    600 (0.00)    100 (3.14)
+      70     600 (0.00)    100 (3.14)    100 (3.14)
+      50     100 (3.14)    100 (3.14)    100 (3.14)
+      35     100 (3.14)    100 (3.14)    100 (6.28)
+      25     100 (3.14)    100 (6.28)    100 (6.28)
+      15     100 (6.28)    100 (9.42)   100 (12.57)
