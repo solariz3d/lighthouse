@@ -37,3 +37,4 @@
 - 03:35 (L): "it could be the most important thing we do with lighthouse"
 - 03:36 (L): "The plush Carry does sound like a good idea, i even want one lol" [librarian's idea: a plush with a soft glow, a nightlight Carry]
 - 03:37 (L): "it is beauitful. It gives me goosebumps"
+- 03:39 (L): "that concept may be a little hard for kids to undestand" (of 45/45) [librarian's kid version: everyone copies the first answer, the bridge is crooked, and one small light says "wait, that's wonky", the Emperor's New Clothes shape. Lessons: it is okay to see it differently, and a friend who disagrees kindly is a good friend.]
