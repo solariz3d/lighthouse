@@ -11,3 +11,8 @@ TIER: just do it — seen at once: yes (on his stream); cheap to undo: yes (over
    empty space under it, his red arrows). Fit unchanged (no stretch, no crop, P's rotation and width rules), only the alignment: a wide
    track sits on the bottom edge, a tall one on the left edge, every track fully on screen.
 Build, restart once, one line to the librarian. He looks on stream.
+
+## Amended 11:4x: the page reloads itself on a new version (his 11:41: "i dont know if the new overlay is on, track seems to be same spot")
+Found: the server was on d3bfe16, but his Streamlabs Browser Source kept the page code it had loaded before, because a restart only
+reconnects /live. So every page checks the overlay's version (a field on /status or in the live stream) and reloads itself once when it
+changes. Just do it; restart once.
