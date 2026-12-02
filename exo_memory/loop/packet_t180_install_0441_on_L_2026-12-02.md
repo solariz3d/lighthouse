@@ -38,3 +38,17 @@ track builder. WAIT on the four questions".
 7. **Do not push room main.** The librarian pushes after the scan.
 
 Through heavy-run is not needed (no build, no suite). Leave no scratch download inside a repo.
+
+## Ruled 00:2x, after P's stop (`handback/p-l273-install-0441-P_2026-12-02.md` §4, git-blob 0f9e8fb3; read): route (a)
+
+- **Run the downloaded installer alone** (`/S`, hidden, wait), after the same check that no builder or game runs. The
+  backups P made in step 3 are the rollback.
+- **Read back:** the installed exe's sha256, its size (expect D684's 16,233,984 B) and its ProductVersion and FileVersion
+  (0.4.41).
+- **One varied check, if a tool for it is already on L** (7-Zip or similar; install nothing): unpack the exe from the
+  downloaded installer into scratch and `cmp` it with the installed exe.
+  - If they are equal, say so.
+  - If they differ only in the stamp, name the bytes.
+  - If no tool is on L, say so and skip it. The installer's sha256 matching the release asset is the proof of origin.
+- (b) is not needed: it waits on D for a file the release already proves. (c) is out of scope.
+- Append the read-back to the same hand-back and ring. Do not push.
