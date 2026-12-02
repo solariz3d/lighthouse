@@ -54,3 +54,4 @@
 - 04:2x: name check done, `research/kids_name_check_2026-12-02.md`. No kids' show or channel by the name. The phrase is common and faith-flavoured (a hymn, a ministry channel). There is a close bedtime picture book, "Carry the Light: A Journey of Hope". The trademark databases (USPTO, CIPO) were not checked.
 - 04:24 (L): "i think we could still use Carry the Light until someone says we cant, fuck em" [decided: the title stays. The librarian keeps one check: the USPTO/CIPO search before any merchandise, since a registered mark on toys would matter there and not for the title]
 - 04:26 (L): "\"Carry: the Light\"?" [librarian's lean: no colon in the written title. The colon makes it "Carry is the light" and drops the invitation in the verb (you carry it too). The logo can do the colon's work instead: CARRY large, "the Light" small beneath it.]
+- 04:3x: the research pass is collated, and its decisions are in `research/kids_channel_collation_2026-12-02.md`.
