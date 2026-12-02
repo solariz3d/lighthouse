@@ -36,3 +36,4 @@
 - 03:34 (L): "maybe eventually it will pay for our claude would be good, damn 300 a month is pricey" [a first revenue goal: about $300 a month. The research pass checks the made-for-kids earnings per 1,000 views; the librarian's rough guess of about $1, from memory, is unchecked.]
 - 03:35 (L): "it could be the most important thing we do with lighthouse"
 - 03:36 (L): "The plush Carry does sound like a good idea, i even want one lol" [librarian's idea: a plush with a soft glow, a nightlight Carry]
+- 03:37 (L): "it is beauitful. It gives me goosebumps"
