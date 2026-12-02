@@ -99,3 +99,5 @@ Hand-back `handback/p-d677-t180-internal-P_2026-11-24.md` (git-blob 25c8a5f7, re
 - 07:34 (L): "wait A is getting ahead of itself, it shouldnt start a new build, mark its findings for desktop, O should be the only one opening new work with the infographic"
 
 - 2026-12-02 09:02 (D): "Ahhhhh, yes, lets first get the ai line crash fix done right. and then 3. we save carry the light for another time". Plan: `loop/packet_t180_ai_line_guard_L283_on_D_2026-12-02.md` (guard replaying AC's load check, first point into the road, red first on fixtures, base main 2406936).
+
+- 2026-12-02 09:27 (D), after D685 dropped the refusal guard: "what if the real fix for this, is simply rewriting AI line logic to support t-180s like how we planned? A bigger undertaking, but we were going to do it anyway" / "it can also be coupled to the program". Read as: the AI-line project lives inside the builder (its generator is already `src/export/ailine.js`). Kept as the future project; the small fix (open ends 1.5 m in) lands now; A's D685 §2.2 table (7 loaded, 2 crashed) is its first evidence.
