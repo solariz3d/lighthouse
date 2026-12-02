@@ -1,0 +1,198 @@
+TAP version 13
+# Subtest: a packet without a TIER line is refused, and the reason gives the line it needs
+ok 1 - a packet without a TIER line is refused, and the reason gives the line it needs
+  ---
+  duration_ms: 0.8913
+  type: 'test'
+  ...
+# Subtest: a TIER line in the wrong form is refused, quoting the line
+ok 2 - a TIER line in the wrong form is refused, quoting the line
+  ---
+  duration_ms: 0.242
+  type: 'test'
+  ...
+# Subtest: a TIER line far below the top does not count as near the top
+ok 3 - a TIER line far below the top does not count as near the top
+  ---
+  duration_ms: 0.0975
+  type: 'test'
+  ...
+# Subtest: a just-do-it packet with a check set is refused, with the line that tripped it
+ok 4 - a just-do-it packet with a check set is refused, with the line that tripped it
+  ---
+  duration_ms: 1.2417
+  type: 'test'
+  ...
+# Subtest: a just-do-it packet is refused for each heavy check: a picture round, mutants, a full suite, a wait on a review
+ok 5 - a just-do-it packet is refused for each heavy check: a picture round, mutants, a full suite, a wait on a review
+  ---
+  duration_ms: 0.3721
+  type: 'test'
+  ...
+# Subtest: a just-do-it packet that says it carries no check set, or quotes his words about suites, is allowed
+ok 6 - a just-do-it packet that says it carries no check set, or quotes his words about suites, is allowed
+  ---
+  duration_ms: 0.1785
+  type: 'test'
+  ...
+# Subtest: the landing's own suite is not this lap's check: "the whole suite once at the landing" is allowed in just do it and check it
+ok 7 - the landing's own suite is not this lap's check: "the whole suite once at the landing" is allowed in just do it and check it
+  ---
+  duration_ms: 0.7523
+  type: 'test'
+  ...
+# Subtest: a clause wrapped across a line break is read whole: "the whole suite once at the / landing" is allowed
+ok 8 - a clause wrapped across a line break is read whole: "the whole suite once at the / landing" is allowed
+  ---
+  duration_ms: 0.1518
+  type: 'test'
+  ...
+# Subtest: a check-it packet's rows taken from a reader's hand-back evidence do not count as test files it runs
+ok 9 - a check-it packet's rows taken from a reader's hand-back evidence do not count as test files it runs
+  ---
+  duration_ms: 0.1467
+  type: 'test'
+  ...
+# Subtest: a line that only starts with the word "tier" is not a TIER line
+ok 10 - a line that only starts with the word "tier" is not a TIER line
+  ---
+  duration_ms: 0.1227
+  type: 'test'
+  ...
+# Subtest: a prove-it packet with a harness, mutants and the full suite is allowed
+ok 11 - a prove-it packet with a harness, mutants and the full suite is allowed
+  ---
+  duration_ms: 0.059
+  type: 'test'
+  ...
+# Subtest: a check-it packet may name two touched test files, and is refused at three or with a harness
+ok 12 - a check-it packet may name two touched test files, and is refused at three or with a harness
+  ---
+  duration_ms: 0.1723
+  type: 'test'
+  ...
+# Subtest: a mistake not seen at once, or not cheap to undo, makes it prove it: a lower tier with a "no" is refused
+ok 13 - a mistake not seen at once, or not cheap to undo, makes it prove it: a lower tier with a "no" is refused
+  ---
+  duration_ms: 0.0782
+  type: 'test'
+  ...
+# Subtest: prove it by default is refused: seen at once and cheap to undo raises only after a miss, in an Amended section
+ok 14 - prove it by default is refused: seen at once and cheap to undo raises only after a miss, in an Amended section
+  ---
+  duration_ms: 0.0449
+  type: 'test'
+  ...
+# Subtest: prove it with "yes; yes" is allowed when it names its prove-it category, and refused when the name is not one (ruled 11:0x)
+not ok 15 - prove it with "yes; yes" is allowed when it names its prove-it category, and refused when the name is not one (ruled 11:0x)
+  ---
+  duration_ms: 0.524
+  type: 'test'
+  location: 'C:\\consonance-scratch\\c-d688\\wt\\consonance\\hooks\\tier-gate.test.js:132:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    install
+    
+    'deny' !== 'allow'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'allow'
+  actual: 'deny'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\c-d688\wt\consonance\hooks\tier-gate.test.js:135:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: an Amended section that says what went wrong may raise the tier, and its heavier checks are allowed
+ok 16 - an Amended section that says what went wrong may raise the tier, and its heavier checks are allowed
+  ---
+  duration_ms: 0.1391
+  type: 'test'
+  ...
+# Subtest: an Amended raise that does not say what went wrong is refused
+ok 17 - an Amended raise that does not say what went wrong is refused
+  ---
+  duration_ms: 0.0492
+  type: 'test'
+  ...
+# Subtest: an Amended cut-down to just do it is checked as just do it: a check set left in the body is refused
+ok 18 - an Amended cut-down to just do it is checked as just do it: a check set left in the body is refused
+  ---
+  duration_ms: 0.0736
+  type: 'test'
+  ...
+# Subtest: an Amended section may not lower the tier while it says a mistake is not seen at once
+ok 19 - an Amended section may not lower the tier while it says a mistake is not seen at once
+  ---
+  duration_ms: 0.041
+  type: 'test'
+  ...
+# Subtest: a cut-down to just do it that strikes its old heavy steps through is allowed
+ok 20 - a cut-down to just do it that strikes its old heavy steps through is allowed
+  ---
+  duration_ms: 0.0765
+  type: 'test'
+  ...
+# Subtest: a packet dated before the gate is not held to it
+ok 21 - a packet dated before the gate is not held to it
+  ---
+  duration_ms: 0.0257
+  type: 'test'
+  ...
+# Subtest: the room's own D688 packet passes its gate
+ok 22 - the room's own D688 packet passes its gate
+  ---
+  duration_ms: 0.5803
+  type: 'test'
+  ...
+# Subtest: the hook denies a Write of a packet without TIER, and allows one with it
+ok 23 - the hook denies a Write of a packet without TIER, and allows one with it
+  ---
+  duration_ms: 80.9905
+  type: 'test'
+  ...
+# Subtest: the hook leaves every other file alone
+ok 24 - the hook leaves every other file alone
+  ---
+  duration_ms: 71.2537
+  type: 'test'
+  ...
+# Subtest: the hook judges an Edit by the file it would leave: removing the TIER line is refused
+ok 25 - the hook judges an Edit by the file it would leave: removing the TIER line is refused
+  ---
+  duration_ms: 76.6713
+  type: 'test'
+  ...
+# Subtest: the hook fails open: an unreadable payload, an Edit of a missing file, an Edit whose old text is not there
+ok 26 - the hook fails open: an unreadable payload, an Edit of a missing file, an Edit whose old text is not there
+  ---
+  duration_ms: 151.4154
+  type: 'test'
+  ...
+# Subtest: the hook denies a git commit that carries a packet without TIER, and allows other commits
+ok 27 - the hook denies a git commit that carries a packet without TIER, and allows other commits
+  ---
+  duration_ms: 826.3676
+  type: 'test'
+  ...
+# Subtest: the hook does not judge a packet named on a commit that leaves it unchanged
+ok 28 - the hook does not judge a packet named on a commit that leaves it unchanged
+  ---
+  duration_ms: 281.1256
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 27
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1553.9994

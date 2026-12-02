@@ -13,7 +13,8 @@
 // THE RULE (decide):
 // - Near the top (the first 15 lines): `TIER: just do it | check it | prove it — seen at once: yes/no; cheap to undo: yes/no`.
 // - A "no" in either answer is prove it; a lower tier with a "no" is refused.
-// - prove it with two "yes" answers is refused at the top: escalate on failure, never by default. A section headed "Amended" may carry a new TIER
+// - prove it with two "yes" answers is refused at the top unless it names its prove-it category, `prove it (install)` (ruled 11:0x): escalate on
+//   failure, never by default. A section headed "Amended" may carry a new TIER
 //   line, with a sentence saying what went wrong, and that raise is allowed whatever the answers (his "if its wrong do more tests").
 // - just do it carries no heavy check: a check set, a picture round to the librarian, mutants or a mutation harness, a full suite, a step that waits
 //   on a review. check it may name one or two test files and no harness. prove it carries anything. A heavy check that is negated on its line
@@ -34,7 +35,15 @@ const GATE_SINCE = '2026-12-02';
 const TOP_LINES = 15;
 const FORM = 'TIER: just do it | check it | prove it — seen at once: yes/no; cheap to undo: yes/no';
 const TIERS = ['just do it', 'check it', 'prove it'];
-const TIER_RE = /^\s*(?:[-*>]\s*)?(?:\*\*)?TIER:?(?:\*\*)?:?\s*(just do it|check it|prove it)\s*(?:\*\*)?\s*[—–-]+\s*seen at once:\s*(yes|no)\b(?:\s*\([^)]*\))?\s*[;,]\s*cheap to undo:\s*(yes|no)\b/i;
+const TIER_RE = /^\s*(?:[-*>]\s*)?(?:\*\*)?TIER:?(?:\*\*)?:?\s*(just do it|check it|prove it(?:\s*\(([^)]*)\))?)\s*(?:\*\*)?\s*[—–-]+\s*seen at once:\s*(yes|no)\b(?:\s*\([^)]*\))?\s*[;,]\s*cheap to undo:\s*(yes|no)\b/i;
+// Ruled 11:0x (packet_room_tier_gate_2026-12-02.md): prove it with "yes; yes" stands when the line names its prove-it category, because the
+// CLAUDE.md tiers put installs, pushes and releases in prove it by category even when a backup makes them cheap to undo.
+const CATEGORIES = ['export', 'geometry', 'stored data', 'install', 'push', 'release', 'credentials', 'concurrency', 'gate'];
+const isCategory = (s) => {
+  const w = String(s).trim().toLowerCase().replace(/^(?:an?|the)\s+/, '');
+  return CATEGORIES.includes(w) || CATEGORIES.includes(w.replace(/s$/, '')) || CATEGORIES.includes(w.replace(/es$/, ''));   // "gates", "pushes"
+};
+const namesCategory = (c) => c != null && c.trim() !== '' && c.split(/\s*(?:,|\band\b|\+|\/)\s*/).filter(Boolean).every(isCategory);
 const TIER_START = /^\s*(?:[-*>]\s*)?(?:\*\*)?TIER(?:\*\*)?\s*:/i;
 const AMENDED = /^\s*#{1,6}\s*Amended\b/i;
 const HEADING = /^\s*#{1,6}\s/;
@@ -60,7 +69,12 @@ const NEGATION = /\b(?:no|not|without|never|nor|skip|skips|skipped|drop|dropped|
 const NOT_THIS_LAP = /^[^.;]*?(?:\b(?:at|on|for|in|by)\s+(?:the\s+|a\s+|each\s+)?(?:landing|release)\b|\b(?:has|have|had|did|does|was|is)\s+not\b|\bhasn't\b|\bdidn't\b)/i;
 
 const rank = (t) => TIERS.indexOf(t);
-const parseTier = (line) => { const m = TIER_RE.exec(line); return m ? { tier: m[1].toLowerCase(), seen: m[2].toLowerCase(), cheap: m[3].toLowerCase(), line: line.trim() } : null; };
+const parseTier = (line) => {
+  const m = TIER_RE.exec(line);
+  if (!m) return null;
+  const tier = /^prove it/i.test(m[1]) ? 'prove it' : m[1].toLowerCase();
+  return { tier, category: m[2] == null ? null : m[2].trim(), seen: m[3].toLowerCase(), cheap: m[4].toLowerCase(), line: line.trim() };
+};
 
 /** Text with its quoted and struck spans blanked: his words (and any quotation) are not the packet's own steps, and a step struck through (~~…~~)
  * is kept as a trace, not run, which is how a packet cut down to just do it keeps its old steps legible. */
@@ -113,7 +127,8 @@ function decide(text, { name } = {}) {
   if (!t0) return refuse(`Its TIER line is not in the form the gate reads:\n  ${topLine.trim()}\nWrite it as:\n  ${FORM}`);
   const anyNo = (t) => t.seen === 'no' || t.cheap === 'no';
   if (anyNo(t0) && t0.tier !== 'prove it') return refuse(`It says "${t0.tier}", but a mistake that is not seen at once or not cheap to undo is prove it:\n  ${t0.line}`);
-  if (!anyNo(t0) && t0.tier === 'prove it') return refuse(`It says prove it, yet a mistake would be seen at once and is cheap to undo:\n  ${t0.line}\nEscalate on failure, never by default: start at just do it or check it, and raise it in a section headed "Amended" that says what went wrong.`);
+  if (!anyNo(t0) && t0.tier === 'prove it' && t0.category != null && !namesCategory(t0.category)) return refuse(`It says prove it (${t0.category}), and "${t0.category}" is not a prove-it category. With "seen at once: yes; cheap to undo: yes", prove it stands only by its category, one of: ${CATEGORIES.slice(0, -1).join(', ')}, a gate (~/.claude/CLAUDE.md, the tiers):\n  ${t0.line}`);
+  if (!anyNo(t0) && t0.tier === 'prove it' && !namesCategory(t0.category)) return refuse(`It says prove it, yet a mistake would be seen at once and is cheap to undo:\n  ${t0.line}\nEscalate on failure, never by default: start at just do it or check it, and raise it in a section headed "Amended" that says what went wrong. Prove it by category (export, geometry, stored data, install, push, release, credentials, concurrency, a gate) names it: TIER: prove it (install) — seen at once: yes; cheap to undo: yes`);
 
   // Amended sections: the last TIER line in them is the tier now
   let tierNow = t0, amendedAt = lines.findIndex((l) => AMENDED.test(l));

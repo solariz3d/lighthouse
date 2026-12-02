@@ -129,6 +129,18 @@ test('prove it by default is refused: seen at once and cheap to undo raises only
   assert.match(d.reason, /Amended/);
 });
 
+test('prove it with "yes; yes" is allowed when it names its prove-it category, and refused when the name is not one (ruled 11:0x)', () => {
+  for (const cat of ['install', 'a gate', 'push, release', 'stored data']) {
+    const d = G.decide(packet(`TIER: prove it (${cat}) — seen at once: yes; cheap to undo: yes`, '- the mutation harness'), { name: NAME });
+    assert.strictEqual(d.decision, 'allow', cat);
+    assert.strictEqual(d.tier, 'prove it', cat);
+  }
+  const vague = G.decide(packet('TIER: prove it (to be safe) — seen at once: yes; cheap to undo: yes', '- draw'), { name: NAME });
+  assert.strictEqual(vague.decision, 'deny');
+  assert.match(vague.reason, /to be safe/);
+  assert.match(vague.reason, /export, geometry, stored data, install, push, release, credentials, concurrency, a gate/);
+});
+
 test('an Amended section that says what went wrong may raise the tier, and its heavier checks are allowed', () => {
   const text = packet(JUST, '- draw the road') +
     '\n## Amended (10:50)\n' + tier('prove it', 'yes', 'yes') +

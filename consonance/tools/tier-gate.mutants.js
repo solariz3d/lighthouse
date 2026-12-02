@@ -23,9 +23,11 @@ const MUTANTS = [
   ['no TIER line is allowed', SRC, 'if (!topLine) return refuse(', "if (!topLine) return { decision: 'allow' }; if (0) return refuse("],
   ['a TIER line in the wrong form is allowed', SRC, 'if (!t0) return refuse(`Its TIER line is not', "if (!t0) return { decision: 'allow' }; if (0) return refuse(`Its TIER line is not"],
   ['any line starting "tier" is a TIER line', SRC, String.raw`const TIER_START = /^\s*(?:[-*>]\s*)?(?:\*\*)?TIER(?:\*\*)?\s*:/i;`, String.raw`const TIER_START = /^\s*(?:[-*>]\s*)?(?:\*\*)?TIER\b/i;`],
-  ['"seen at once" is not read', SRC, "seen: m[2].toLowerCase(), cheap", "seen: 'yes', cheap"],
+  ['"seen at once" is not read', SRC, "seen: m[3].toLowerCase(), cheap", "seen: 'yes', cheap"],
+  ['prove it by category: any named category passes', SRC, '.every(isCategory);', '.every(() => true);'],
+  ['prove it by category: the category is not read', SRC, "  if (!anyNo(t0) && t0.tier === 'prove it' && !namesCategory(t0.category)) return refuse(", "  if (!anyNo(t0) && t0.tier === 'prove it') return refuse("],
   ['a lower tier with a "no" is allowed', SRC, "  if (anyNo(t0) && t0.tier !== 'prove it') return refuse(", "  if (false) return refuse("],
-  ['prove it by default is allowed', SRC, "  if (!anyNo(t0) && t0.tier === 'prove it') return refuse(", "  if (false) return refuse("],
+  ['prove it by default is allowed', SRC, "  if (!anyNo(t0) && t0.tier === 'prove it' && !namesCategory(t0.category)) return refuse(", "  if (false) return refuse("],
   // ---- Amended ----
   ['an Amended TIER line is ignored', SRC, '      tierNow = t;\n', ''],
   ['a raise that does not say what went wrong is allowed', SRC, '      if (rank(t.tier) > rank(tierNow.tier) && said.length === 0) return refuse(', '      if (false) return refuse('],

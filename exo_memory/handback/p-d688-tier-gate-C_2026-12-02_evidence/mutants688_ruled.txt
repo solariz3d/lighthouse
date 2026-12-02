@@ -1,0 +1,42 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+control (unmutated copy)                                        pass 28 fail 0
+ 1 every packet is dated before the gate                                         pass 9 fail 19  CAUGHT
+ 2 a TIER line anywhere counts as near the top                                   pass 27 fail 1  CAUGHT
+ 3 no TIER line is allowed                                                       pass 22 fail 6  CAUGHT
+ 4 a TIER line in the wrong form is allowed                                      pass 27 fail 1  CAUGHT
+ 5 any line starting "tier" is a TIER line                                       pass 27 fail 1  CAUGHT
+ 6 "seen at once" is not read                                                    pass 21 fail 7  CAUGHT
+ 7 prove it by category: any named category passes                               pass 27 fail 1  CAUGHT
+ 8 prove it by category: the category is not read                                pass 27 fail 1  CAUGHT
+ 9 a lower tier with a "no" is allowed                                           pass 27 fail 1  CAUGHT
+10 prove it by default is allowed                                                pass 27 fail 1  CAUGHT
+11 an Amended TIER line is ignored                                               pass 25 fail 3  CAUGHT
+12 a raise that does not say what went wrong is allowed                          pass 27 fail 1  CAUGHT
+13 an Amended lowering with a "no" is allowed                                    pass 27 fail 1  CAUGHT
+14 just do it: a check set is allowed                                            pass 25 fail 3  CAUGHT
+15 just do it: a picture round is allowed                                        pass 19 fail 9  CAUGHT
+16 just do it: mutants are allowed                                               pass 27 fail 1  CAUGHT
+17 just do it: a full suite is allowed                                           pass 25 fail 3  CAUGHT
+18 just do it: a wait on a review is allowed                                     pass 19 fail 9  CAUGHT
+19 a negated check counts                                                        pass 27 fail 1  CAUGHT
+20 the landing's own suite counts as this lap's                                  pass 26 fail 2  CAUGHT
+21 quoted words count as steps                                                   pass 26 fail 2  CAUGHT
+22 a struck step counts                                                          pass 27 fail 1  CAUGHT
+23 wrapped lines are read one by one                                             pass 27 fail 1  CAUGHT
+24 check it: a harness is allowed                                                pass 27 fail 1  CAUGHT
+25 check it: three test files are allowed                                        pass 27 fail 1  CAUGHT
+26 check it: a hand-back's evidence test file counts                             pass 27 fail 1  CAUGHT
+27 no file is a packet                                                           pass 25 fail 3  CAUGHT
+28 every file is a packet                                                        pass 26 fail 2  CAUGHT
+29 an Edit is judged by the file before it                                       pass 27 fail 1  CAUGHT
+30 an Edit of a file it cannot read fails closed                                 pass 27 fail 1  CAUGHT
+31 an Edit whose old text is missing fails closed                                pass 27 fail 1  CAUGHT
+32 an unreadable payload fails closed                                            pass 27 fail 1  CAUGHT
+33 a deny is not written                                                         pass 25 fail 3  CAUGHT
+34 the ledger is not written                                                     pass 27 fail 1  CAUGHT
+35 a staged packet is not read                                                   pass 27 fail 1  CAUGHT
+36 a packet named on the command line is not read                                pass 27 fail 1  CAUGHT
+37 git -C is not followed                                                        pass 27 fail 1  CAUGHT
+38 a named path unchanged from HEAD is read too                                  pass 27 fail 1  CAUGHT
+
+applied 38 / caught 38 / NOT APPLIED 0   (0 survived)
