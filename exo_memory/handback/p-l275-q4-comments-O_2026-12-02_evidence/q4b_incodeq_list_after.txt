@@ -1,0 +1,10 @@
+app/test/core-bank-carry-mutation.test.js:38 | { id: "B13 every bank handle loses its range, the ghost's too (which is his to rule on)", pattern: 'row 720g', files: ['core-pieces-ui.test.js'], edits: [[H, 'perPx: 0.45, zero: true, min: -720, max: 720,', 'perPx: 0.45, zero: true, min: -Infinity, max: Infinity,']] },
+app/test/core-close-mutation.test.js:59 | { id: "Q5 the closer's cup fade is linear whatever its length (its curvature steps at the user's last joint and at the seam)", file: 'src/core/finish.js', from: 'const ease = c2 ? smoother : (x) => Math.max(0, Math.min(1, x));', to: 'const ease = (x) => Math.max(0, Math.min(1, x));', tests: [C2], ca
+app/test/core-mutation.test.js:92 | { id: 'C18 the close does not go round the user\'s straights', file: 'core/coreshell.js',
+test/apron_mutation.test.js:58 | { id: 'P11 the physics re-aimed along the edge\'s own segment (the step the user kept out)', from: ': add(add(q.E, mul(q.X, widthM)), mul(q.N, -drop))));', to: ': add(add(q.E, mul(q.D, widthM)), mul(q.Dn, drop))));', caughtBy: 'row 17:' },   // RE-ANCHORED BY NAME (2026-11-02): the full plank's O is
+test/apron_mutation.test.js:70 | { id: 'P21 the plank walking across the lane\'s end again (a cap: the notch the user marked)', from: 'if (i !== k) notJoin[i] = notPlank[i] = true;', to: 'if (i !== k) notJoin[i] = true;', caughtBy: 'row 22:' },
+test/core_level_end.test.js:114 | for (const i of [-1, 3, 1.5, undefined]) assert.throws(() => L.levelEnd(HIS, i), { code: 'BAD_RANGE' }, String(i));
+test/core_level_end.test.js:118 | assert.throws(() => L.levelEnd({ ...HIS, closed: true }, 2), { code: 'CLOSED' });
+test/core_level_end.test.js:167 | for (const bad of [0, -10, NaN, 'x']) assert.throws(() => L.levelEnd(HIS, i, { tailM: bad }), { code: 'BAD_TAIL' }, String(bad));
+test/texture_ring_width.test.js:79 | 'TUBE OVAL (his)': '87b67390eafafedd3d9b910cb4de196a7f673f968bf60df175f733d980c5476e',
+test/texture_ring_width.test.js:80 | 'CRAZY TEST p4 and p5 (his, segments 601..1549)': 'ef5006be0afc11ba9e3a86ea1df82e6b387e1b6227f62923e8b110c535efdd0c',

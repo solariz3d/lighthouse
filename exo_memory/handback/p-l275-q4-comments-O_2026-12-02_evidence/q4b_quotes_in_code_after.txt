@@ -1,0 +1,204 @@
+A app/core/coreshell.js:244 | damaged autosave
+A app/core/evenwords.js:88 | under the bank as Even finds it
+A app/core/griplike.js:21 | grip like…
+A app/core/overlapjob.js:68 | downforce-ray-gap
+A app/core/overlapmerge.js:10 | downforce-ray-gap
+A app/core/panel.js:1290 | right width m
+A app/core/panel.js:1302 | Extend at the head
+A app/core/panel.js:331 | none (straight)
+A app/core/panel.js:379 | left as shown, it keeps it
+A app/core/panel.js:380 | left as shown, it keeps it
+A app/core/panel.js:383 | left as shown, it keeps it
+A app/core/panel.js:395 | left as shown, it keeps it
+A app/core/panel.js:398 | left as shown, it keeps it
+A app/core/panel.js:399 | left as shown, it keeps it
+A app/core/panel.js:400 | left as shown, it keeps it
+A app/core/piecesui.js:209 | grip like…
+A app/core/widthlike.js:28 | width like…
+A app/index.html:405 | Track Builder
+A app/index.html:417 | Export to Assetto Corsa
+A app/index.html:433 | Export to Assetto Corsa
+A app/index.html:526 | Don't save
+A app/index.html:6 | Track Builder
+A app/install/index.js:21 | Export to Assetto Corsa
+A app/install/index.js:22 | Assetto Corsa folder…
+A app/install/index.js:63 | Export to Assetto Corsa
+A app/install/index.js:64 | Export to Assetto Corsa
+A app/onboarding/guide.js:30 | Extend at the head
+A app/onboarding/guide.js:42 | Export to Assetto Corsa
+A app/preview/trackmodel.js:351 | ghost: the candidate must extend the placed track (the same segments, then more)
+A app/test/askdialog.test.js:27 | Don't save
+A app/test/askdialog.test.js:31 | Don't save
+A app/test/blenderexport.test.js:86 | AC_START_0
+A app/test/core-close-mutation.test.js:69 | downforce-ray-gap
+A app/test/core-close-mutation.test.js:70 | downforce-ray-gap
+A app/test/core-close-preview.test.js:63 | downforce-ray-gap
+A app/test/core-close-preview.test.js:64 | downforce-ray-gap
+A app/test/core-close-preview.test.js:75 | downforce-ray-gap
+A app/test/core-eqonly.test.js:101 | damaged autosave
+A app/test/core-eqonly.test.js:174 | Install to AC
+A app/test/core-eqonly.test.js:80 | damaged autosave
+A app/test/core-eqonly.test.js:90 | damaged autosave
+A app/test/core-eqonly.test.js:93 | damaged autosave
+A app/test/core-pieces-ui.test.js:709 | grip like…
+A app/test/core-pieces-ui.test.js:711 | grip like…
+A app/test/core-pieces-ui.test.js:713 | grip like…
+A app/test/core-pieces-ui.test.js:735 | grip like…
+A app/test/core-pieces-ui.test.js:756 | grip like…
+A app/test/core-pieces-ui.test.js:825 | Grip 130% · untested
+A app/test/core-readout-display.test.js:720 | Extend at the head
+A app/test/core-readout-display.test.js:939 | none (straight)
+A app/test/core-right-width-panel.test.js:113 | back to the width
+A app/test/core-right-width-panel.test.js:117 | back to the width
+A app/test/core-right-width-panel.test.js:125 | right width m
+A app/test/core-right-width-panel.test.js:69 | right width m
+A app/test/core-right-width-panel.test.js:77 | right width m
+A app/test/core-right-width-panel.test.js:78 | right width m
+A app/test/core-right-width-panel.test.js:81 | right width m
+A app/test/core-shell.test.js:284 | T-180 TUBE OVAL
+A app/test/core-shell.test.js:292 | T-180 TUBE OVAL
+A app/test/core-spawndrag.test.js:121 | AC_START_0
+A app/test/core-spawndrag.test.js:123 | AC_START_0
+A app/test/core-spawndrag.test.js:125 | AC_START_0
+A app/test/core-spawndrag.test.js:253 | AC_START_0
+A app/test/core-spawndrag.test.js:260 | AC_START_0
+A app/test/core-spawndrag.test.js:263 | AC_START_0
+A app/test/core-spawndrag.test.js:309 | AC_START_0
+A app/test/core-spawns.test.js:58 | AC_START_0
+A app/test/core-widthlike.test.js:102 | width like…
+A app/test/core-widthlike.test.js:53 | width like…
+A app/test/core-widthlike.test.js:68 | width like…
+A app/test/core-widthlike.test.js:74 | width like…
+A app/test/core-widthlike.test.js:83 | width like…
+A app/test/core-widthlike.test.js:98 | width like…
+A app/test/export-isolated-mutation.test.js:30 | Export to Assetto Corsa
+A app/test/export.test.js:190 | T-180 TUBE OVAL
+A app/test/export.test.js:192 | T-180 TUBE OVAL
+A app/test/export.test.js:217 | T-180 TUBE OVAL
+A app/test/export.test.js:218 | T-180 TUBE OVAL
+A app/test/export.test.js:224 | T-180 TUBE OVAL
+A app/test/export.test.js:74 | AC_START_0
+A app/test/markers-panel.test.js:50 | AC_START_0
+A app/test/menubar-page.test.js:101 | Export to Assetto Corsa
+A app/test/menubar-page.test.js:178 | Export to Assetto Corsa
+A app/test/menubar-page.test.js:192 | Export to Assetto Corsa
+A app/test/menubar-page.test.js:96 | Export to Assetto Corsa
+A app/test/nativefiles-mutation.test.js:28 | Export to Assetto Corsa
+A app/test/overwrite.test.js:211 | Export to Assetto Corsa
+A app/test/preview-async.test.js:136 | downforce-ray-gap
+A app/test/preview-async.test.js:166 | downforce-ray-gap
+A app/test/preview-async.test.js:178 | downforce-ray-gap
+A app/test/preview-async.test.js:181 | downforce-ray-gap
+A app/test/preview-async.test.js:183 | downforce-ray-gap
+A app/test/redgroups.test.js:15 | downforce-ray-gap
+A app/test/redgroups.test.js:26 | downforce-ray-gap
+A app/test/redgroups.test.js:29 | downforce-ray-gap
+A app/test/redgroups.test.js:30 | downforce-ray-gap
+A app/test/redgroups.test.js:31 | downforce-ray-gap
+A app/test/redgroups.test.js:58 | downforce-ray-gap
+A app/test/redgroups.test.js:61 | downforce-ray-gap
+A app/test/reference-panel.test.js:257 | AC_START_0
+A app/test/reference-panel.test.js:259 | AC_START_0
+A app/test/reference-panel.test.js:279 | AC_START_0
+A app/test/reference-panel.test.js:332 | AC_START_0
+A app/test/reference-panel.test.js:405 | AC_START_0
+A app/test/sculpt-even-sentence.test.js:175 | under the bank as Even finds it
+A app/test/sculpt-even-sentence.test.js:178 | under the bank as Even finds it
+A app/test/share-install.test.js:117 | Install to AC
+A app/test/share-install.test.js:177 | Export to Assetto Corsa
+A app/test/share-install.test.js:185 | Export to Assetto Corsa
+A app/test/share-install.test.js:201 | Export to Assetto Corsa
+A app/test/share-install.test.js:236 | Export to Assetto Corsa
+A app/test/share-install.test.js:240 | Export to Assetto Corsa
+A app/test/share-install.test.js:241 | Assetto Corsa folder…
+A app/test/share-install.test.js:252 | Export to Assetto Corsa
+A app/test/share-install.test.js:255 | Export to Assetto Corsa
+A app/test/share-install.test.js:269 | Export to Assetto Corsa
+A app/test/share-install.test.js:275 | Export to Assetto Corsa
+A app/test/share-install.test.js:280 | Export to Assetto Corsa
+A app/test/share-install.test.js:291 | Export to Assetto Corsa
+A app/test/share-install.test.js:302 | Export to Assetto Corsa
+A app/test/share-install.test.js:330 | Export to Assetto Corsa
+A app/test/share-install.test.js:332 | Export to Assetto Corsa
+A app/test/share-install.test.js:384 | Export to Assetto Corsa
+A app/test/share-install.test.js:392 | Export to Assetto Corsa
+A app/test/share-install.test.js:89 | Install to AC
+A app/test/shell-autosave.test.js:84 | damaged autosave
+A app/test/texture-page.test.js:249 | Extend at the head
+A app/test/texture-page.test.js:255 | Extend at the head
+A app/test/texture-page.test.js:260 | Extend at the head
+A app/test/texture-page.test.js:295 | Extend at the head
+A app/test/texture-page.test.js:350 | Don't save
+A app/test/texture-page.test.js:535 | Export to Assetto Corsa
+A app/validate-ui/labels.js:18 | downforce-ray-gap
+A app/validate-ui/redgroups.js:45 | downforce-ray-gap
+A app/validate-ui/redgroups.js:59 | downforce-ray-gap
+A scripts/prove_render.js:236 | Track Builder
+A scripts/prove_render.js:320 | Track Builder
+A src-tauri/src/kn5road.rs:618 | AC_START_0
+A src-tauri/src/kn5road.rs:623 | AC_START_0
+A src-tauri/src/kn5road.rs:653 | AC_START_0
+A src-tauri/src/kn5road.rs:750 | AC_START_0
+A src-tauri/src/kn5road.rs:751 | AC_START_0
+A src-tauri/src/kn5road.rs:89 | AC_START_0
+A src-tauri/src/kn5road.rs:95 | AC_START_0
+A src-tauri/src/kn5road.rs:98 | AC_START_0
+A src-tauri/src/lib.rs:1216 | T-180 TUBE OVAL
+A src-tauri/src/lib.rs:981 | Track Builder
+A src/core/close.js:103 | back to the width
+A src/core/piece.js:246 | right width m
+A src/export/pitlane.js:143 | downforce-ray-gap
+A src/validate/index.js:132 | downforce-ray-gap
+A src/validate/index.js:446 | downforce-ray-gap
+A src/validate/index.js:447 | downforce-ray-gap
+A test/core_even.test.js:316 | under the bank as Even finds it
+A test/core_even_mutation.test.js:81 | under the bank as Even finds it
+A test/core_right_width.test.js:188 | right width m
+A test/core_right_width.test.js:208 | back to the width
+A test/core_right_width_mutation.test.js:41 | back to the width
+A test/doc-e2e.test.js:64 | AC_START_0
+A test/export_acready.test.js:33 | AC_START_0
+A test/export_merge.test.js:75 | AC_START_0
+A test/export_merge.test.js:78 | AC_START_0
+A test/export_words.test.js:51 | AC_START_0
+A test/export_words.test.js:92 | AC_START_0
+A test/icons.test.js:101 | Track Builder
+A test/icons.test.js:103 | Track Builder
+A test/icons.test.js:96 | Track Builder
+A test/icons.test.js:98 | Track Builder
+A test/kn5write.test.js:139 | AC_START_0
+A test/kn5write.test.js:141 | AC_START_0
+A test/kn5write.test.js:49 | AC_START_0
+A test/lookmatch.test.js:53 | AC_START_0
+A test/lookmatch.test.js:54 | AC_START_0
+A test/lookmatch.test.js:84 | AC_START_0
+A test/lookmatch.test.js:90 | AC_START_0
+A test/markers.test.js:125 | AC_START_0
+A test/markers.test.js:21 | AC_START_0
+A test/markers.test.js:52 | AC_START_0
+A test/markers.test.js:56 | AC_START_0
+A test/markers_export.test.js:40 | AC_START_0
+A test/markers_track.test.js:62 | AC_START_0
+A test/markers_track.test.js:82 | AC_START_0
+A test/markers_track.test.js:85 | AC_START_0
+A test/platform_test.test.js:127 | AC_START_0
+A test/reference_ribbon.test.js:207 | AC_START_0
+A test/reference_ribbon.test.js:209 | AC_START_0
+A test/reference_ribbon.test.js:216 | AC_START_0
+A test/reference_ribbon.test.js:224 | AC_START_0
+A test/reference_ribbon.test.js:226 | AC_START_0
+A test/reference_ribbon.test.js:262 | AC_START_0
+A test/texture_ring_width.test.js:98 | T-180 TUBE OVAL
+A test/trackfiles.test.js:22 | AC_START_0
+A test/validate_raygap.test.js:124 | downforce-ray-gap
+A test/validate_raygap.test.js:129 | downforce-ray-gap
+A test/validate_raygap.test.js:151 | downforce-ray-gap
+A test/validate_raygap.test.js:184 | downforce-ray-gap
+A test/validate_raygap.test.js:56 | downforce-ray-gap
+A test/validate_raygap.test.js:59 | downforce-ray-gap
+A test/validate_raygap.test.js:62 | downforce-ray-gap
+A test/validate_raygap.test.js:63 | downforce-ray-gap
+A test/validate_raygap.test.js:69 | downforce-ray-gap
+A test/validate_raygap.test.js:70 | downforce-ray-gap
+A test/validate_xsec.test.js:187 | downforce-ray-gap
+A test/validate_xsec.test.js:193 | downforce-ray-gap
