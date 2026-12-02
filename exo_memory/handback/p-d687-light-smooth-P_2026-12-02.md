@@ -278,3 +278,59 @@ road. **Today's car is not today's car code;** it uses the same numbers (§2).
 
 Sheets made with `node sheet.js` (scratch), headless and muted, page title zz-headless-test. TabProxyWindow 0 before
 and after each of the three runs this round; this run's chrome.exe 0 after.
+
+## 11. Amended 16:33Z: the module for O now, with the multi-line layout, the 10:07 framing, and a car fix
+
+Read against the librarian's 10:3x cut (his 10:32: build straight, he looks on his stream). No check-set round is
+owed or sent: one look per rule, below, and the module goes to O as it stands.
+
+**The module:** `p-d687-light-smooth-P_2026-12-02_evidence/module/lightmap.js`, 444 lines, sha256 `ff6344099bb63878…`.
+It replaces the §10 one (`262f0646…`). Exports `layout, paint, paintCar, stretch, LOOK, widthFactor`. The overlay pins
+this copy; the t180 master lands with Part 2. Tests 10/10 in scratch (`node --test --test-reporter=tap
+lightmap.test.js`); the test file stays in scratch because it reads track data that is not published.
+
+**What changed:**
+1. **Many lines, one fit.** `layout` takes `{strokes: [[...], ...]}` (the overlay's traced minimap) as well as
+   `{pts}`. One fit and one depth range across all lines; over-passes found between lines too. A line's open end that
+   touches another road counts as a junction, not a crossing (without that, the compact track drew 61 false
+   over-passes where its strokes meet).
+2. **The width rule** (`lightmap.js`, "THE WIDTH RULE"). D = the road's length in output pixels over the frame's side
+   (the square root of its area); D is the same at every output size. Between D 6 and 10 (where Elysium and Test 1
+   sit) widths are on the frame alone, as before. Below 6, widths grow by sqrt(6/D) so a sprawling track does not go
+   hairline; above 10, they shrink by sqrt(10/D) so a packed one does not close up. Clamped to 0.75–1.6. The margin
+   stays on the frame alone, the same on every track. At 420 × 440: Coast D 4.2 → ×1.20; the compact track D 11.9 →
+   ×0.92; the tall one D 2.1 → ×1.60; Elysium 9.5 and Test 1 6.2 → ×1.00.
+   - checked: `node -e` over `layout(...)` for the five maps at 200², 420 × 440, 730 × 384, 1680 × 1760 → the factors
+     above; master and widget agree (test 6).
+3. **The rotation rule** (`lightmap.js`, "THE ROTATION RULE"). Candidates: the map's own yaw, and the four turns that
+   lay its long axis (principal axis of its points) along the frame's width or height. Each is scored by how large its
+   own projected shape fits, tilt counted. A turn is taken only if it fills 15 % more; and for a tilted view, only if
+   it draws no more over-passes than the map's own view (the tilt's yaw was chosen to be read, so fill does not buy
+   tangle). Result: the tall track lies down in the wide outline (fill ×2.00); every other map keeps its own yaw.
+   Elysium turned would have filled ×1.27 but drew 30 over-passes against 19, and Test 1 ×1.59 but 15 against 11: both
+   refused (tests 8, 10). Coast would have turned 8° for 5 %: under the 15 % threshold, so it stays north-up.
+4. **A car fix.** The trail was built on a black scratch canvas and added with 'lighter', which adds alpha as well, so
+   on a see-through layer the black made the whole layer opaque black. Now the scratch's brightness is turned into
+   alpha first. On an opaque layer the result is unchanged (difference 0 on a black ground); on a see-through layer,
+   opaque pixels fell from 13,974 to 135 on Elysium (the car's white core). This matters if O draws the car on its own
+   canvas stacked over the cached base.
+   - checked: render.html `carcheck` (the car drawn onto an opaque ground, against the car drawn see-through and laid
+     on the same ground). With the old behaviour, opaque pixels 13,974 and 29,718; with the fix, 135 and 340. maxDiff
+     24 on #0d1218 (its blue channel, additive vs over) and 0 on black.
+
+**The look** (`…_evidence/framing/`):
+- `sheet_widget.png`: the five at 420 × 440, master then scaled;
+- `sheet_outline_a.png`, `sheet_outline_b.png`: the five at 730 × 384, plus the tall one at its own yaw (before);
+- `sheet_widths.png`: Coast, the compact track and the tall one before and after the width rule, with a 2× close-up.
+
+Seen: Coast's road reads where it was near hairline; the compact track stays an open web, not a blob; the tall track
+fills the wide outline. Coast still sits low in the square widget: its shape is wide, and the fit keeps it centred on
+its bounds, which include the rest of the traced minimap. inferred: that is the strokes' extent, not checked.
+
+**Correction to §1 and §10.** Every car picture sent so far (§1's six `*_new_car.png`, §10's pairs and widgets,
+today's panel included, since it draws the same car) shows a black ground where the widget's is #0d1218. Cause: item
+4. The comparisons between panels hold, since all carry the same fault; the ground colour in them is wrong. The framing
+pictures above are drawn with the fix.
+- checked: `…_evidence/test1_200_new_car.png` and `master-then-scale/elysium_420x440_pair.png` opened → black ground in both.
+
+**Not done:** the CM 24 px icon (Part 2's); the module's master in t180 (Part 2's).
