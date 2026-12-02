@@ -1,0 +1,79 @@
+{
+ "applied": 12,
+ "asExpected": 12,
+ "notApplied": 0,
+ "rows": [
+  {
+   "f": "src/core/even.js",
+   "find": "\"const \"",
+   "expect": "caught",
+   "got": "caught"
+  },
+  {
+   "f": "app/core/panel.js",
+   "find": "\"'width m'\"",
+   "expect": "caught",
+   "got": "caught"
+  },
+  {
+   "f": "app/core/panel.js",
+   "find": "\"= `within\"",
+   "expect": "caught",
+   "got": "caught"
+  },
+  {
+   "f": "src/core/document.js",
+   "find": "\"/^\"",
+   "expect": "caught",
+   "got": "caught"
+  },
+  {
+   "f": "src-tauri/src/lib.rs",
+   "find": "\"\\\"\"",
+   "expect": "caught",
+   "got": "caught"
+  },
+  {
+   "f": "app/themes/aqua.css",
+   "find": "\"#ffffff\"",
+   "expect": "caught",
+   "got": "caught"
+  },
+  {
+   "f": "app/index.html",
+   "find": "\"root.setAttribute('data-theme'\"",
+   "expect": "caught",
+   "got": "caught"
+  },
+  {
+   "f": "src/core/even.js",
+   "find": "\"\\r\\n\"",
+   "expect": "pass",
+   "got": "pass"
+  },
+  {
+   "f": "app/index.html",
+   "find": "\"D381, \"",
+   "expect": "pass",
+   "got": "pass"
+  },
+  {
+   "f": "app/themes/aqua.css",
+   "find": "\"AQUA: \"",
+   "expect": "pass",
+   "got": "pass"
+  },
+  {
+   "f": "src-tauri/src/lib.rs",
+   "find": "\"// \"",
+   "expect": "pass",
+   "got": "pass"
+  },
+  {
+   "f": "app/core/panel.js",
+   "find": "\"// \"",
+   "expect": "pass",
+   "got": "pass"
+  }
+ ]
+}

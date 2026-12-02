@@ -1,0 +1,10 @@
+{
+ "codeLinesHit": 977,
+ "files": 184,
+ "byCategory": {
+  "user": 50,
+  "lapid": 750,
+  "roomword": 14,
+  "pronoun": 209
+ }
+}

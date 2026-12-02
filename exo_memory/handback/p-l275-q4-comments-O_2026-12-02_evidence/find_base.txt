@@ -1,0 +1,12 @@
+{
+ "commentsHit": 2857,
+ "filesHit": 471,
+ "byCategory": {
+  "user": 988,
+  "lapid": 1679,
+  "pronoun": 315,
+  "said": 56,
+  "roompath": 160,
+  "roomword": 482
+ }
+}

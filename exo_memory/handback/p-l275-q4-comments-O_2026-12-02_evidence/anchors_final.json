@@ -1,0 +1,127 @@
+{
+ "harnessFiles": 43,
+ "literals": 4618,
+ "changedFiles": 453,
+ "literalFilePairsPresent": 16158,
+ "countsMoved": [
+  {
+   "f": "app/test/core-bank-flow-panel.test.js",
+   "literal": "row 6:",
+   "before": 1,
+   "after": 2,
+   "harnessNamesFile": false
+  },
+  {
+   "f": "app/test/core-extra-bank-drag-cost.test.js",
+   "literal": "D642 3",
+   "before": 2,
+   "after": 1,
+   "harnessNamesFile": false
+  },
+  {
+   "f": "app/test/drag-frame.test.js",
+   "literal": "his piece",
+   "before": 1,
+   "after": 0,
+   "harnessNamesFile": false
+  },
+  {
+   "f": "app/test/sound.test.js",
+   "literal": "install",
+   "before": 1,
+   "after": 0,
+   "harnessNamesFile": false
+  },
+  {
+   "f": "app/test/sound.test.js",
+   "literal": "sounds",
+   "before": 3,
+   "after": 1,
+   "harnessNamesFile": false
+  },
+  {
+   "f": "app/test/undo-reopen.test.js",
+   "literal": "control",
+   "before": 1,
+   "after": 0,
+   "harnessNamesFile": false
+  },
+  {
+   "f": "app/test/undo-reopen.test.js",
+   "literal": " (Ctrl+Z",
+   "before": 0,
+   "after": 1,
+   "harnessNamesFile": false
+  },
+  {
+   "f": "app/test/vignette.test.js",
+   "literal": "camera",
+   "before": 1,
+   "after": 2,
+   "harnessNamesFile": false
+  },
+  {
+   "f": "src/core/extend.js",
+   "literal": "D642 3",
+   "before": 1,
+   "after": 0,
+   "harnessNamesFile": false
+  },
+  {
+   "f": "src/core/extend.js",
+   "literal": "row 3d",
+   "before": 0,
+   "after": 1,
+   "harnessNamesFile": false
+  },
+  {
+   "f": "src/core/finish.js",
+   "literal": "his piece",
+   "before": 1,
+   "after": 0,
+   "harnessNamesFile": false
+  },
+  {
+   "f": "test/core_additive.test.js",
+   "literal": "his piece",
+   "before": 1,
+   "after": 0,
+   "harnessNamesFile": true
+  },
+  {
+   "f": "test/core_bank_swell.test.js",
+   "literal": "his piece",
+   "before": 2,
+   "after": 1,
+   "harnessNamesFile": true
+  },
+  {
+   "f": "test/core_close_best.test.js",
+   "literal": "shared",
+   "before": 0,
+   "after": 1,
+   "harnessNamesFile": false
+  },
+  {
+   "f": "test/core_cup_export.test.js",
+   "literal": "row 4:",
+   "before": 1,
+   "after": 0,
+   "harnessNamesFile": false
+  },
+  {
+   "f": "test/core_extend.test.js",
+   "literal": "scripts",
+   "before": 0,
+   "after": 1,
+   "harnessNamesFile": false
+  },
+  {
+   "f": "test/core_sharp.test.js",
+   "literal": "row 4:",
+   "before": 2,
+   "after": 1,
+   "harnessNamesFile": false
+  }
+ ]
+}

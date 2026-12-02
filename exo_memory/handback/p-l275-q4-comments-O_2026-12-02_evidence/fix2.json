@@ -1,0 +1,7 @@
+[
+ ["app/core/coreshell.js", "CLOSE IS ONE PRESS (\"one single press and the algo runs it\"; the choice", "CLOSE IS ONE PRESS (the choice"],
+ ["app/core/overlaprunner.js", "OFF the page's thread (\"the previews must not freeze\"), on", "OFF the page's thread (so the previews never freeze), on"],
+ ["app/preview/preview.js", "INSTANTLY, like Space (reported: \"space works instantly to go up, but control lags before going down\": the earlier", "INSTANTLY, like Space (it once lagged before going down: the earlier"],
+ ["app/test/sound-bands.test.js", "the old tick, which read as \"bubbles underwater\", measured", "the old tick measured"],
+ ["src/core/document.js", "would break (the plan's \"a split tube is a question to refuse\"). */", "would break, so a split tube is refused. */"]
+]

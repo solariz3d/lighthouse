@@ -1,0 +1,326 @@
+[
+ {
+  "f": "app/core/centreline.js",
+  "line": 38,
+  "k": "userHistory",
+  "frag": "/** THE REASON IN THE USER'S WORDS (a refusal once named an internal field, \"heartline1 moved"
+ },
+ {
+  "f": "app/core/coreshell.js",
+  "line": 580,
+  "k": "userHistory",
+  "frag": "b is sharp by itself, so Sharp's own sentence (for the tick the user turns on) is not said at every step; any other note is"
+ },
+ {
+  "f": "app/core/coreshell.js",
+  "line": 1000,
+  "k": "roomId",
+  "frag": "he drag stays at its last good step) Even's pass clearance (D623) is read once, at the release (endBrush), not on each step:"
+ },
+ {
+  "f": "app/core/coreshell.js",
+  "line": 1729,
+  "k": "userHistory",
+  "frag": "then the track is refused or exported, and the EMPTY folder the user made in the picker is removed WHATEVER the outcome (an open loop, a red, a n"
+ },
+ {
+  "f": "app/core/exportwords.js",
+  "line": 1,
+  "k": "userHistory",
+  "frag": "// exportwords.js: the export's warnings in the user's words, for the message the app shows. // exportWarningWords(w)"
+ },
+ {
+  "f": "app/core/overlapmerge.js",
+  "line": 1,
+  "k": "informalQuote",
+  "frag": "), and the downforce-ray gap search on the built road (\"rays\": the rest). Two workers run them at once and this puts their answers together. It is EXACT because src/validate/index.js hands its findings to ranges(), whose order is a total one (reason, s, u): \"so the ranges do not depend on the order findings were produ"
+ },
+ {
+  "f": "app/core/pitui.js",
+  "line": 15,
+  "k": "userHistory",
+  "frag": "// The lane geometry's refusals (src/geom/pitlane.js), in the user's words"
+ },
+ {
+  "f": "app/export/export.js",
+  "line": 1,
+  "k": "userHistory",
+  "frag": " the app's Export button, minus the button. It checks where the user wants the track, runs src/export/fromwords.js exportTrack() UNCHANGED again"
+ },
+ {
+  "f": "app/export/node-shim.js",
+  "line": 1,
+  "k": "userHistory",
+  "frag": " it wrote to the native side, which puts them in the folder the user picked. // const shim = createShim(); loadCjs('src/export/fr"
+ },
+ {
+  "f": "app/install/install.js",
+  "line": 27,
+  "k": "userHistory",
+  "frag": "// the export's warnings in the user's words"
+ },
+ {
+  "f": "app/install/install.js",
+  "line": 75,
+  "k": "userHistory",
+  "frag": "ain path and the first-start card shows once; every line in the user's words"
+ },
+ {
+  "f": "app/onboarding/guide.js",
+  "line": 1,
+  "k": "userHistory",
+  "frag": ".js: the guided first track as a STEP MACHINE, with no DOM (the USER builds the track, and the guide only shows the moves). // STEPS "
+ },
+ {
+  "f": "app/preview/preview.js",
+  "line": 134,
+  "k": "userHistory",
+  "frag": "k's road (src/reference/ribbon.js), drawn see-through under the user's, never picked, never in the document, a save or an export. Its start si"
+ },
+ {
+  "f": "app/shell.js",
+  "line": 1,
+  "k": "userHistory",
+  "frag": "changed in the webview (loaded there by app/lib/cjs.js). // The user builds the track, not the app. So the shell holds what the user is doing: th"
+ },
+ {
+  "f": "app/shell.js",
+  "line": 28,
+  "k": "userHistory",
+  "frag": "// the export's warnings in the user's words"
+ },
+ {
+  "f": "app/shell.js",
+  "line": 242,
+  "k": "userHistory",
+  "frag": "the open track as an AC track folder into `dir`, the folder the user picked (app/export/export.js). The AC guard runs first; then src"
+ },
+ {
+  "f": "app/shell.js",
+  "line": 253,
+  "k": "userHistory",
+  "frag": "// the EMPTY folder the user made in the picker goes WHATEVER the outcome (refused, red, failed or writte"
+ },
+ {
+  "f": "app/test/core-shell.test.js",
+  "line": 295,
+  "k": "userHistory",
+  "frag": "// ── The EMPTY folder the user made in the picker goes whatever the outcome (left behind, it shows as an er"
+ },
+ {
+  "f": "app/test/core-shell.test.js",
+  "line": 369,
+  "k": "userHistory",
+  "frag": "his shell, not app/shell.js) shows the export's warnings in the user's words: the CSP need, and no source file, doc section, ini key or"
+ },
+ {
+  "f": "app/test/edge-preview_mutation.test.js",
+  "line": 75,
+  "k": "roomId",
+  "frag": "anchorS); the row 'renamed to the lane' was written for it. L10 (the window's cells by s left out) and L11 (a 4 m window) w"
+ },
+ {
+  "f": "app/test/export-csp.test.js",
+  "line": 39,
+  "k": "userHistory",
+  "frag": "// AMENDED: the warning is shown in the user's words (app/core/exportwords.js): the CSP need, with no doc, section or ini key; the co"
+ },
+ {
+  "f": "app/test/export-words.test.js",
+  "line": 1,
+  "k": "userHistory",
+  "frag": "test app/test/export-words.test.js THE EXPORT'S WARNINGS IN THE USER'S WORDS (a review of the export's warnings asked for it). The expo"
+ },
+ {
+  "f": "app/test/export.test.js",
+  "line": 1,
+  "k": "userHistory",
+  "frag": "into a temp folder, as the native side does into the folder the user picked. The sample loop is closed once by the connector (about 2"
+ },
+ {
+  "f": "app/test/sculpt-frame.test.js",
+  "line": 41,
+  "k": "roomPath",
+  "frag": "ch held by a live process, one of them this run (its token, CONSONANCE_HEAVY_RUN_TOKEN, which heavy-run.js gives every child of it"
+ },
+ {
+  "f": "app/validate-ui/labels.js",
+  "line": 1,
+  "k": "userHistory",
+  "frag": ", which a track builder has to look up). The words are what the user reads; the rule id and its source go in the TOOLTIP (title), where the docs"
+ },
+ {
+  "f": "scripts/prove_render.js",
+  "line": 68,
+  "k": "userHistory",
+  "frag": "e WebView2 profile does not cover, so a run would overwrite the user's own unsaved session. Before the launch it is copied into the run's out "
+ },
+ {
+  "f": "src-tauri/src/ac.rs",
+  "line": 1,
+  "k": "userHistory",
+  "frag": "t apart from the rest of the native side. // INSTALL TO AC. The user picks the AC folder once (the one holding content/tracks); it is"
+ },
+ {
+  "f": "src-tauri/src/ac.rs",
+  "line": 144,
+  "k": "userHistory",
+  "frag": "/// What the STARTUP CARD needs (at startup, the user can choose where the track folder is): the remembered AC folder, or, only when none is"
+ },
+ {
+  "f": "src-tauri/src/ac.rs",
+  "line": 551,
+  "k": "userHistory",
+  "frag": "// At startup the user can choose where the track folder is: the startup card asks root_status, which says wh"
+ },
+ {
+  "f": "src-tauri/src/blender.rs",
+  "line": 1,
+  "k": "userHistory",
+  "frag": ".glb and README.txt); this side writes them into the folder the user picked, and, when asked and when Blender is found, runs the user's own Blender head"
+ },
+ {
+  "f": "src-tauri/src/blender.rs",
+  "line": 38,
+  "k": "userHistory",
+  "frag": "/// Remember the Blender the user picked in Settings. Refused unless it is a blender.exe."
+ },
+ {
+  "f": "src-tauri/src/lib.rs",
+  "line": 1,
+  "k": "userHistory",
+  "frag": "port(dir, folder, files): an exported track into the folder the user picked (never an AC install's other tracks) get_ac_root · set_ac"
+ },
+ {
+  "f": "src-tauri/src/lib.rs",
+  "line": 114,
+  "k": "userHistory",
+  "frag": "// SAVED PIECES: runs of pieces the user kept from their tracks, one `<name>.t180piece` each in the app's `pieces` folder "
+ },
+ {
+  "f": "src-tauri/src/lib.rs",
+  "line": 368,
+  "k": "userHistory",
+  "frag": "xport/fromwords.js, run in memory), written into the folder the user picked. The same guards as app/export/export.js, again here, bec"
+ },
+ {
+  "f": "src/core/finish.js",
+  "line": 523,
+  "k": "userHistory",
+  "frag": " nothing on the lap is both upright and curved (every curve the user's own bank: TEST TRACK 10, ELYSIUM, the reported save): nothing to bank, and no pa"
+ },
+ {
+  "f": "src/core/piece.js",
+  "line": 250,
+  "k": "userHistory",
+  "frag": "he same arithmetic): the number SPLIT_HEAD gives is the one the user sees, and typed as the right width it is the panel's \"back to the width\". *"
+ },
+ {
+  "f": "src/doc/vocab.js",
+  "line": 1,
+  "k": "informalQuote",
+  "frag": "ed defaults: 12 m across, 0.7 m down. // FONTS (the design: \"the profile is a 2D curve by its own arc length, with a turning angle ψ(u)\"). Every font is one data type: a flat floor of `width` m, t"
+ },
+ {
+  "f": "src/export/fromwords.js",
+  "line": 410,
+  "k": "userHistory",
+  "frag": " the dominant FONT's width: a font is a starting shape, and the user sculpts width and wall per word. Jump flights (no surface) are left out. Null when there is"
+ },
+ {
+  "f": "src/geom/path.js",
+  "line": 1,
+  "k": "userHistory",
+  "frag": "1 \"heartline … + = up\" reads. // GROWING FROM THE OPEN END (the user builds the track, coaster-builder style). Everything a segment needs from th"
+ },
+ {
+  "f": "src/geom/profile.js",
+  "line": 150,
+  "k": "informalQuote",
+  "frag": "// ── FONT RAMPS (\"fonts RAMP; they never jump ... The geometry blends width, wall height and ψ(u) along s, smoothstep in s\") ── Two profiles are matched at FRACTIONS of each side's wi"
+ },
+ {
+  "f": "src/lookmatch/metric.js",
+  "line": 1,
+  "k": "roomId",
+  "frag": " provided. // srgbToLab([r, g, b]) 8-bit sRGB (D65) → CIELAB { L, a, b } deltaE00(lab1, lab2) CIED"
+ },
+ {
+  "f": "src/reference/ribbon.js",
+  "line": 1,
+  "k": "userHistory",
+  "frag": "OAD AS A SHADOW LAYER, read from its Assetto Corsa AI line. The user picks an installed track (and layout) from AC's content/tracks; its ai/fast_lane.ai "
+ },
+ {
+  "f": "src/reference/ribbon.js",
+  "line": 139,
+  "k": "userHistory",
+  "frag": "he reference goes. By default its start goes at the anchor (the user's track start, { pos, T }), facing the same way along the ground, a"
+ },
+ {
+  "f": "src/texmaker/schema.js",
+  "line": 1,
+  "k": "informalQuote",
+  "frag": "lso text: shareable, editable, regenerable at any resolution\"). Each key has a kind, a range and a default; the canonical text writes every key in this order, so the same texture is always the same bytes. // COORDINATES. u runs ACROSS the road (0 = right edge, 1 = left edge, the profile's width) and v runs ALONG it (one tile of the tiling length; \"Mapping is automatic\"). Every size and position is a FRACTIO"
+ },
+ {
+  "f": "src/texture/warnings.js",
+  "line": 1,
+  "k": "userHistory",
+  "frag": "own, not a refusal: whether a red budget stops an export is the user's call."
+ },
+ {
+  "f": "src/validate/index.js",
+  "line": 456,
+  "k": "userHistory",
+  "frag": "as unchecked: the export does not ask, and its warnings are the user's words; it warns on the rule itself) the roll rate: a whole-track check read from the pa"
+ },
+ {
+  "f": "test/core_ramp_mutation.test.js",
+  "line": 103,
+  "k": "roomId",
+  "frag": "core_bank_ramp.test.js and test/core_joint_c2.test.js rows 'L135') AMENDED (by name, the same two mutants): the code they ed"
+ },
+ {
+  "f": "test/core_ramp_mutation.test.js",
+  "line": 108,
+  "k": "roomId",
+  "frag": "whose unpinned end, 6.9e-7 on a 300 m bank change, is under L135 4a's C2 tolerance, where the rounded and swell shapes it wa"
+ },
+ {
+  "f": "test/core_width_hold_mutation.test.js",
+  "line": 31,
+  "k": "roomId",
+  "frag": " whose mutants D3 to D6 are N1, N4 and N5 on the new lines. D11 was first LEFT OUT here as EQUIVALENT, on 110 rows laying t"
+ },
+ {
+  "f": "test/doc-head.test.js",
+  "line": 1,
+  "k": "userHistory",
+  "frag": "oc-head.test.js: node --test test/*.test.js The build head: the user grows an OPEN track from its end. Append, remove and replace at the head are th"
+ },
+ {
+  "f": "test/export_pittexture.test.js",
+  "line": 1,
+  "k": "userHistory",
+  "frag": "ears the road's floor material, and the same diffuse DDS 3 the user's own picture on every word: the same 4 the pit box paint, the lane's surface keys (1R"
+ },
+ {
+  "f": "test/geom_grow.test.js",
+  "line": 1,
+  "k": "userHistory",
+  "frag": "est/geom_grow.test.js. Growing the track from its OPEN END (the user builds the track, coaster-builder style). Stated before these tests were wri"
+ },
+ {
+  "f": "test/validate_chassis.test.js",
+  "line": 1,
+  "k": "roomId",
+  "frag": "imit known to hold, not a fault, and every rule carries its D515 source"
+ },
+ {
+  "f": "test/validate_load_mutation.test.js",
+  "line": 34,
+  "k": "roomId",
+  "frag": " measured in plain words, and row 4 checks that wording, so L13 drops the measured 25 g from it; its old anchor no longer o"
+ }
+]

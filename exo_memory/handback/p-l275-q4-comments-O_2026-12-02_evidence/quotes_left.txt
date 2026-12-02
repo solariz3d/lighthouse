@@ -1,0 +1,162 @@
+{"attributedQuotesAtBase":401,"stillInComments":161,"files":87}
+app/camera/cameras.js:208 | 0.0123× at −89°
+app/core/centreline.js:38 | heartline1 moved from undefined to 0
+app/core/closejob.js:1 | closed: bent the last 2 pieces (508 m) by up to 4.0 m
+app/core/coreshell.js:1 | damaged autosave
+app/core/coreshell.js:238 | damaged autosave
+app/core/coreshell.js:723 | right width m
+app/core/coreshell.js:1074 | closed: bent the last 2 pieces (508 m) by up to 4.0 m
+app/core/coreshell.js:1305 | T-180 TUBE OVAL
+app/core/coreshell.js:1687 | Install to AC
+app/core/coreshell.js:1743 | downforce-ray-gap
+app/core/exportbanner.js:1 | Export to Assetto Corsa
+app/core/griplayer.js:1 | a preview view that colours pieces by grip, with the value in the hover label
+app/core/griplayer.js:1 | to a piece's readout when its grip is not 100 or this view is on). A canvas over the preview (#preview), redrawn every animation frame like 
+app/core/griplike.js:30 | Grip 130% · untested
+app/core/overlapjob.js:57 | downforce-ray-gap
+app/core/overlapmerge.js:1 | downforce-ray-gap
+app/core/overwrite.js:1 | Export to Assetto Corsa
+app/core/panel.js:24 | grip like…
+app/core/panel.js:226 | back to the width
+app/core/panel.js:281 | back to the width
+app/core/panel.js:324 | none (straight)
+app/core/panel.js:368 | grip like…
+app/core/panel.js:368 | width like…
+app/core/panel.js:499 | extra turn °
+app/core/panel.js:499 | extra turn 2 °
+app/core/panel.js:544 | ): the box reads
+app/core/panel.js:544 | , and its tooltip is EARLY_TITLE's words for THAT row; the aria-label keeps
+app/core/panel.js:552 | grip like…
+app/core/panel.js:768 | box, its mode and channel selects and its
+app/core/panel.js:1288 | grip like…
+app/core/panel.js:1288 | width like…
+app/core/panel.js:1296 | Extend at the head
+app/core/piecesui.js:15 | grip like…
+app/core/piecesui.js:66 | grip like…
+app/core/widthlike.js:1 | width like…
+app/export/export.js:1 | T-180 TUBE OVAL
+app/index.html:109 | Export to Assetto Corsa
+app/index.html:177 | Export to Assetto Corsa
+app/index.html:331 | width like…
+app/index.html:338 | grip like…
+app/index.html:338 | width like…
+app/index.html:453 | Install to AC
+app/index.html:515 | is there unsaved work?
+app/index.html:515 | Don't save
+app/index.html:534 | Export to Assetto Corsa
+app/index.html:732 | Install to AC
+app/index.html:752 | Install to AC
+app/install/index.js:1 | Assetto Corsa folder…
+app/install/index.js:1 | Export to Assetto Corsa
+app/install/index.js:1 | Install to AC
+app/lib/nativefiles.js:1 | Export to Assetto Corsa
+app/menubar/blenderexport.js:1 | only the selected pieces
+app/reference/panel.js:1 | AC_START_0
+app/shell.js:1 | damaged autosave
+app/test/camera.test.js:278 | 0.0123× at −89°
+app/test/closer.test.js:116 | Don't save
+app/test/core-eqonly.test.js:1 | Install to AC
+app/test/core-extra-handles.test.js:340 | 90° needs N m from its mark, it has M m (shorter, it rolls faster than it can be ridden smoothly)
+app/test/core-extra-handles.test.js:352 | no preview of this piece: BAD_LENGTH: extend needs a positive length, got 0
+app/test/core-mutation.test.js:78 | Install to AC
+app/test/core-next-ghost-after-bank.test.js:1 | no preview of this piece: ghost: the candidate must extend the placed track (the same segments, then more)
+app/test/core-next-ghost-after-bank.test.js:1 | ghost: the candidate must extend the placed track (the same segments, then more)
+app/test/core-pieces-ui.test.js:711 | grip like…
+app/test/core-pieces-ui.test.js:754 | grip like…
+app/test/core-readout-display.test.js:381 | then bank °
+app/test/core-right-width-panel.test.js:1 | right width m
+app/test/core-second-bank-panel.test.js:1 | then bank °
+app/test/core-widthlike.test.js:1 | width like…
+app/test/core-widthlike.test.js:85 | width like…
+app/test/core-xsec-mutation.test.js:20 | xsec panel: the bank field takes 360 and −540 and reads them back (S1 iv)
+app/test/core-xsec.test.js:274 | xsec panel: the bank field takes 360 and −540 and reads them back (S1 iv)
+app/test/drag-frame.test.js:67 | the handle is on the overlay
+app/test/export-isolated-mutation.test.js:28 | Export to Assetto Corsa
+app/test/export-isolated.test.js:1 | Export to Assetto Corsa
+app/test/export-isolated.test.js:248 | Export to Assetto Corsa
+app/test/ghost-relaid-tail.test.js:1 | ghost: the candidate must extend the placed track (the same segments, then more)
+app/test/install-retire.test.js:1 | Export to Assetto Corsa
+app/test/layout-css.test.js:1 | width like…
+app/test/menubar-page.test.js:1 | Export to Assetto Corsa
+app/test/nativefiles.test.js:1 | Export to Assetto Corsa
+app/test/overwrite.test.js:1 | Export to Assetto Corsa
+app/test/overwrite.test.js:133 | Export to Assetto Corsa
+app/test/preview.test.js:602 | a key held BEFORE Ctrl (Shift for Ctrl+Shift+Z, or W) means Ctrl never flies on that press
+app/test/preview.test.js:633 | Ctrl then Z WITHIN 200 ms leaves the camera untouched from the very start
+app/test/preview.test.js:717 | FREE VIEW · SIGIL LOOK (L)
+app/test/redgroups.test.js:1 | downforce-ray-gap
+app/test/reference-panel.test.js:1 | Line and Road lie on each other under one nudge
+app/test/reference-panel.test.js:217 | Line and Road lie on each other under one nudge
+app/test/reference-panel.test.js:274 | AC_START_0
+app/test/reference-panel.test.js:329 | AC_START_0
+app/test/sculpt-even-sentence.test.js:161 | under the bank as Even finds it
+app/test/share-install.test.js:176 | export into AC
+app/test/share-install.test.js:176 | Export to Assetto Corsa
+app/test/share-install.test.js:176 | Install to AC
+app/test/share-install.test.js:215 | Export to Assetto Corsa
+app/test/share-install.test.js:215 | an open loop is not installed: the refusal is the Export button's own, and nothing is written
+app/test/share-install.test.js:228 | Export to Assetto Corsa
+app/test/share-install.test.js:285 | Export to Assetto Corsa
+app/test/share-install.test.js:312 | export into AC
+app/test/share-install.test.js:312 | Export to Assetto Corsa
+app/test/texture-page.test.js:1 | Extend at the head
+app/test/texture-page.test.js:246 | Extend at the head
+app/test/texture-page.test.js:439 | Export to Assetto Corsa
+app/test/texture-page.test.js:471 | Export to Assetto Corsa
+app/test/texture-page.test.js:508 | Export to Assetto Corsa
+app/test/theme.test.js:350 | Export to Assetto Corsa
+app/test/validate-ui-worker.test.js:1 | ). The worker runs app/validate-ui/checkjob.js; the page talks to it through checkrunner.js; the panel (index.js) shows its answers. Rows: 1
+app/themes/aqua.css:149 | Don't save
+app/themes/aurora.css:55 | Export to Assetto Corsa
+app/themes/skyline-night.css:46 | Export to Assetto Corsa
+app/themes/skyline.css:48 | Export to Assetto Corsa
+app/validate-ui/redgroups.js:1 | downforce-ray-gap
+src-tauri/src/ac.rs:438 | Export to Assetto Corsa
+src-tauri/src/kn5road.rs:1 | AC_START_0
+src-tauri/src/kn5road.rs:91 | AC_START_0
+src-tauri/src/kn5road.rs:616 | AC_START_0
+src-tauri/src/lib.rs:1 | Track Builder
+src-tauri/src/lib.rs:401 | Export to Assetto Corsa
+src-tauri/src/lib.rs:704 | export into AC
+src-tauri/src/lib.rs:851 | Export to Assetto Corsa
+src/core/continuity.js:1 | a C2 check on the document, not on a sampled path
+src/core/even.js:443 | under the bank as Even finds it
+src/core/extend.js:305 | smooth all around
+src/core/extend.js:369 | smooth all around
+src/core/extend.js:1168 | back to the width
+src/core/finish.js:258 | 0 curvature here
+src/core/piece.js:54 | Short way across start
+src/core/piece.js:250 | right width m
+src/core/piece.js:250 | back to the width
+src/core/readout.js:48 | turn 0, at start
+src/core/readout.js:148 | turn 0, at start
+src/core/turnby.js:1 | turn 0, at start
+src/export/markers.js:1 | AC_START_0
+src/export/pitlane.js:42 | z-fighting stripes
+src/export/trackfiles.js:11 | the higher it is, the softer is the collision
+src/lookmatch/metric.js:1 | The CIEDE2000 color-difference formula: implementation notes, supplementary test data, and mathematical observations
+src/markers/layout.js:1 | AC_START_0
+src/reference/road.js:1 | AC_START_0
+src/reference/road.js:122 | AC_START_0
+src/reference/road.js:142 | AC_START_0
+src/validate/bounds.js:1 | Handles: the continuous parameters sculpt mode drags, bounded live by physics
+src/validate/jumps.js:1 | a roughly constant fall … fits better than g + k·v²
+src/validate/limits.js:43 | downforce-ray-gap
+src/validate/raygap.js:1 | downforce-ray-gap
+test/core_changes.test.js:97 | smooth all around
+test/core_even.test.js:258 | under the bank as Even finds it
+test/core_right_width.test.js:26 | back to the width
+test/core_right_width.test.js:179 | right width m
+test/core_right_width_mutation.test.js:55 | back to the width
+test/core_turnby.test.js:1 | turn 0, at start
+test/core_width_at_start_f.test.js:1 | : the road flared out in a short wedge at the joint;
+test/export_apron.test.js:528 | z-fighting stripes
+test/export_apron.test.js:545 | pit-leave-low
+test/export_apron.test.js:661 | pit-leave-low
+test/icons.test.js:95 | Track Builder
+test/markers.test.js:44 | AC_START_0
+test/reference_ribbon.test.js:215 | AC_START_0
+test/reference_ribbon.test.js:217 | AC_START_0
+test/reference_ribbon.test.js:237 | Line and Road lie on each other under one nudge
+test/validate_raygap.test.js:1 | downforce-ray-gap
+test/widths.test.js:1 | width like…

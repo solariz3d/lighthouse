@@ -1,0 +1,9 @@
+{
+ "commentsHit": 284,
+ "filesHit": 127,
+ "byCategory": {
+  "user": 210,
+  "lapid": 9,
+  "roomword": 65
+ }
+}

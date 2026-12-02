@@ -1,0 +1,5 @@
+[
+ ["app/preview/preview.js", "in every view (reported: \"right click\n//   turn only, left click will be used for clicking things\": the left button never turns the camera;", "in every view (the left button never turns the camera;"],
+ ["src/export/underskin.js", "(2026-11-01: the track gets 3D\n// depth instead of a slice of a mesh; a line drawn on the end-on cut: the bottom one smooth curve", "(2026-11-01: the track has depth\n// under it, not a thin slice; on the end-on cut the bottom is one smooth curve"],
+ ["app/test/core-width-hold.test.js", "as the width field says, \"left as shown, it keeps\n// it\").", "as the width field says: a width left as\n// shown is kept)."]
+]

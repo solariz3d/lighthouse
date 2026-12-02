@@ -1,0 +1,2267 @@
+[
+ {
+  "f": "app/camera/cameras.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/camera/index.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/closer.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/buildmenu.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/centreline.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/closejob.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/coreshell.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/evenwords.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/exportwords.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/griplayer.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/griplike.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/handles.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/jumpwords.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/keys.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/labels.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/landing.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/leveltail.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/markwindow.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/overlapjob.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/overlaprunner.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/overwrite.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/panel.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/piecesui.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/pitui.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/secondtick.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/selectionlayer.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/spawndrag.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/spawnslayer.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/spawnsui.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/trackmenu.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/valuesoverlay.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/core/zonegrab.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/export/export.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/export/exportjob.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/export/exportrunner.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/hovertip.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/index.html",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/install/index.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/install/install.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/leftcolumn.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/lib/theme.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/lib/tokens.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/menubar/items.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/onboarding/guide.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/preview/aclook.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/preview/batches.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/preview/coarse.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/preview/edgejob.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/preview/edgelayer.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/preview/edgerunner.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/preview/edgeworker.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/preview/guides.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/preview/index.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/preview/preview.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/preview/renderer.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/preview/sky/prism.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/preview/trackmodel.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/reference/panel.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/settings.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/share/share.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/shell.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/sound.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/aclook.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/aclook_webview.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/camera.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/cheap-ghost.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/close-worker.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/closer.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-bank-carry-mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-bank-carry.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-bank-flow-panel.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-bank-lap.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-buildmenu.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-carry.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-check-lean.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-close-preview.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-cut.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-eqonly.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-extra-bank-drag-cost.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-extra-bank-wind.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-extra-handles-glitches.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-extra-handles.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-landing-xsec-panel.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-leveltail.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-mark-labels.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-next-ghost-after-bank.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-pass-clearance.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-pieces-ui.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-pitgap-mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-pitgap.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-pitlane-even.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-pitlane.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-readout-display.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-readouts-carry.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-right-width-panel.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-sculpt.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-second-bank-panel.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-second-change-panel.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-shell.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-spawndrag.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-spawns-ui.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-spawns.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-startline-creep.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-textures.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-trackmenu.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-undo-persist.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-width-hold.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-widthlike.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-xsec-mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/core-xsec.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/drag-frame.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/drag-ghost.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/edge-preview.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/edge-preview_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/export-apron-setting.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/export-apron-tunable.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/export-isolated-page.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/export-isolated.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/export.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/ghost-offset.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/ghost-relaid-tail.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/guides.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/handle-step.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/handles.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/hovertip.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/jump-ui.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/keys-anywhere.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/layout-css.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/leftcolumn-page.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/level-refusal-page.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/look.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/markwindow-page.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/markwindow.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/menubar-page.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/onboarding.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/overwrite.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/pick-cull.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/piece-ghost.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/preview-async.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/preview-close-reuse.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/preview-late.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/preview-lod-frame.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/preview-lod.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/preview-open.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/preview-speed.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/preview-stuck.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/preview-undo.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/preview.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/reference-panel.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/release-frame.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/release-ghost.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/sculpt-even-banked.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/sculpt-even-sentence.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/sculpt-even.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/sculpt-frame.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/sculpt-tools.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/share-install.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/sky.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/sound-bands.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/sound-samples.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/sound.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/texture-page.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/theme.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/undo-commands.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/undo-ghost-panel.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/undo-ghost.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/undo-guard.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/undo-reopen.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/undo-values.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/validate-ui-incval.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/validate-ui-jumpdefault.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/validate-ui-panel.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/validate-ui-worker.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/vignette-page.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/vignette.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/test/zonegrab.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/themes/aqua.css",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/themes/aurora.css",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/themes/glass.css",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/themes/skyline-night.css",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/themes/skyline.css",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/titlebar.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/validate-ui/checkjob.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/validate-ui/checkrunner.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/validate-ui/checkworker.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/validate-ui/index.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/validate-ui/labels.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/validate-ui/panel.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "app/validate-ui/redgroups.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "scripts/export_words.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "scripts/lookmatch.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "scripts/prove_render.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src-tauri/src/ac.rs",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src-tauri/src/backups.rs",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src-tauri/src/kn5road.rs",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src-tauri/src/lib.rs",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src-tauri/src/reference.rs",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/core/adapter.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/core/close.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/core/continuity.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/core/document.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/core/even.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/core/extend.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/core/finish.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/core/gridturn.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/core/jump.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/core/level.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/core/piece.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/core/pitflat.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/core/sculpt.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/core/shaperead.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/core/sharp.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/core/smoothramps.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/core/turnby.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/doc/equation.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/doc/library.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/doc/pitlane.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/doc/vocab.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/doc/vocabgen.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/export/acready.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/export/ailine.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/export/apron.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/export/edgelay.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/export/fromwords.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/export/gltf.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/export/lighthull.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/export/pitboxes.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/export/pitlane.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/export/trackfiles.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/export/underskin.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/geom/bvh.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/geom/fonts.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/geom/mesh.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/geom/path.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/geom/pitlane.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/geom/profile.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/lookmatch/metric.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/markers/checks.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/markers/index.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/markers/layout.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/reference/ribbon.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/reference/road.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/texture/edge.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/texture/flow.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/validate/bounds.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/validate/index.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/validate/limits.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/validate/passclear.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "src/validate/raygap.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/acready_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/ailine_vertical.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/ailine_vertical_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/apron_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/climb_corner.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/cm_layouts.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_adapter.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_additive.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_apron_tunable.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_apron_tunable_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_at_start_f.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_bank_corners.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_bank_flow.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_bank_flow_drawn.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_bank_flow_lap4.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_bank_flow_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_bank_flow_room_search.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_bank_flow_unmoved.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_bank_ramp.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_bank_swell.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_changes.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_chord.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_chord_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_close.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_close_banks_lap.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_close_best.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_close_joint.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_close_local.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_close_refusal.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_cup.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_cup_export.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_cup_fixtures.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_cup_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_cup_readers.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_cup_seam.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_cut.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_doc.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_early_turn_climb.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_edgeapron.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_edgeneg.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_edgesplit.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_even.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_even_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_extend.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_extend_at_start.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_extra_change.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_extra_corner.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_finish.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_finish_bank.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_finish_joints.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_fit_banded.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_gridturn.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_grip.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_helpers.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_joint_c2.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_joint_feel.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_jump.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_jump_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_knots.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_landing_xsec.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_landing_xsec_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_level.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_level_end.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_mirror_refusal.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_offset.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_offset_lift.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_piece.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_piece_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_pitflat.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_pitlane.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_ramp.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_ramp_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_readout.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_right_width.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_right_width_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_roll_carry.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_sculpt.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_sculpt_modes.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_sculpt_set.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_sculpt_stretch.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_segcache.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_segcache_lift.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_sharp.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_sharp_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_smooth_ramps.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_smooth_ramps_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_spawns.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_stepcache.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_tube_from_cup.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_tube_open.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_turnby.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_turnby_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_valuesat.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_water.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_water_adapter.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_width_at_start_f.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_width_hold_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_xsec.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_xsec_math.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_xsec_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/core_xsec_shared.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/doc-e2e.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/doc-geom.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/doc-head.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/doc-jump.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/doc-library.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/doc-packs.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/doc.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/even_fixtures.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/export-author.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/export-layouts-set.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/export-layouts.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/export-textures.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/export_apron.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/export_catch.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/export_csp.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/export_finalscene.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/export_geometry.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/export_grip.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/export_merge.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/export_pitboxes.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/export_pitinfill.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/export_pittexture.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/export_seam_fins.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/export_test_unfinished.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/export_tube_grid.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/export_width.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/export_words.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/geom-pitlane.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/geom_branch_path.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/geom_bvh.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/geom_fixtures.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/geom_fonts.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/geom_grow.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/geom_loop.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/geom_mesh_handlekey.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/geom_mesh_rows.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/geom_mesh_stalekey.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/geom_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/geom_path.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/geom_pitlane_tilt.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/geom_ramp.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/geom_sculpt.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/geom_sealed.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/grips.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/icons.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/inner_run.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/inner_run.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/install_local.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/join.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/jumpwarn_refusals.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/kn5-move-gate.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/lighthull.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/lookmatch.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/lookmatch_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/markers_export.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/markers_lane.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/markers_pitbalance.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/markers_sectors.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/markers_track.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/passclear.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/perf.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/perf_soak.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/phrasebook.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/piecewise.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/pre_d182_words.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/prove_render.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/readout_corner.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/reference_ribbon.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/roll_profile.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/roll_profile.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/stacked_not_red.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/sweep_c2.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/sweep_joints.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/texmaker_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/texture-made.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/texture_edge.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/texture_flow.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/texture_ring_width.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/trackfiles.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/tube_cases.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/turn_corner.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/underskin.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/underskin_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/validate.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/validate_bank_cup_edge.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/validate_bounds.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/validate_chassis.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/validate_fullspeed.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/validate_head.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/validate_heap.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/validate_incremental.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/validate_jumps.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/validate_lines_between.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/validate_load_mutation.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/validate_raygap.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/validate_raygap_lean.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/validate_speed.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/validate_sustained.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/validate_xsec.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/vocab-corpus.test.js",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "f": "test/widths.test.js",
+  "ok": true,
+  "why": ""
+ }
+]

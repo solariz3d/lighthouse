@@ -1,0 +1,1 @@
+{"lines":12,"files":8,"byFile":{"app/test/core-bank-carry-mutation.test.js":1,"app/test/core-close-mutation.test.js":1,"app/test/core-mutation.test.js":1,"app/test/core-pieces-ui.test.js":1,"app/test/export-isolated-page.test.js":1,"test/apron_mutation.test.js":2,"test/core_level_end.test.js":3,"test/texture_ring_width.test.js":2}}
