@@ -143,3 +143,11 @@ Ring the librarian at each stop and at the end. Nothing is pushed to builder `ma
   - Same branch line: on top of 8db0817, so it rebases with Q4. B's read includes it.
 - **NOT in 0.4.42:** the other ~965 in-code lines in O §5 (lap ids, the identifiers `his`/`hisPiece`, "the user" in
   names). They have no quote of him. Held as a later sweep with its own proof, in the brief.
+
+## Ruled 01:3x, after O's Q4b (`handback/p-l275-q4-comments-O_2026-12-02.md` "Q4b", git-blob cad7c3b1; read)
+
+- **O's correction stands:** 2 of the 12 quote him; the other 10 are references, held for the later sweep.
+- **`src/core/README.md:273` goes in, to O now,** on the same branch after d5fd06f. It is the same quote as
+  `app/README.md:87-88`, a docs line. Reword it plainly, as O did there. Proof: `git grep -F` for the removed phrase finds
+  none, and the docs tests that read src/core/README (if any, named) pass.
+- **B's Q4 read covers 8db0817, d5fd06f and this one.**
