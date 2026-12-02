@@ -94,3 +94,25 @@ too shallow for that.
 - re-render the mid-bank picture.
 
 C's read varies the check as before.
+
+## Amended 05:5x (second), his 05:54 word: the catch decides, and the look follows
+
+His words are in the brief at 05:54: the apron's job is to catch a wheel that drops off the edge. The builder already
+measures this. `apron.js` `wheelCaught` holds only for a slope of about 13.72° to 25.49° below the road, with a width of at
+least 0.86 m (`handback/p-d680-apron-tunable-A_2026-11-29.md:191`). A 43° mirrored break is far outside that window.
+
+**Before landing anything, A runs `wheelCaught` (the builder's own; nothing re-implemented):**
+- on each side;
+- at each of the 8 stations;
+- under three rules: v0.4.41, 0.4.42, and mirror-the-break.
+
+Name what the function measures and in which frame.
+
+**The rule A builds, ruled now:**
+- Each side mirrors the other's break from the road edge, as drawn.
+- The break is clamped so that `wheelCaught` holds on both sides at every station.
+- If his set slope (0°, level) cannot hold the catch on a side, the catch wins there, and the export tells him in one plain
+  line. This applies to the high side too, if the run shows it.
+
+**Red first:** `wheelCaught` is true on the low side at s 600 and s 1000 (false on 0.4.42 there), and on both sides
+wherever it was true on 0.4.42. Report the table in the hand-back. The re-rendered picture marks each side caught or not.
