@@ -1,0 +1,36 @@
+{
+ "sha": "c41ca0f",
+ "files": 667,
+ "unparsed": [],
+ "counts": {
+  "the user": {
+   "comment": 221,
+   "code": 49
+  },
+  "D6 (any)": {
+   "comment": 3,
+   "code": 155
+  },
+  "D6nn id": {
+   "comment": 1,
+   "code": 137
+  },
+  "L2 (any)": {
+   "comment": 6,
+   "code": 155
+  },
+  "his ": {
+   "comment": 0,
+   "code": 174
+  },
+  "L2nn id": {
+   "comment": 0,
+   "code": 50
+  },
+  "loop/": {
+   "comment": 0,
+   "code": 3
+  }
+ },
+ "commentHits": 231
+}

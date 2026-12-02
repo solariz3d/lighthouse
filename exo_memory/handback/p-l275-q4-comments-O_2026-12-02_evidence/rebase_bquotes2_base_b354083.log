@@ -1,0 +1,41 @@
+{"attributedRuns":315,"stillInCommentsNotInCode":40}
+"heartline1 moved from undefined to 0"  <- now in app/core/centreline.js
+"closed: bent the last 2 pieces (508 m) by up to 4.0 m"  <- now in app/core/closejob.js, app/core/coreshell.js
+"20 m at the value, then a 30 m ease"  <- now in app/core/evenwords.js
+"GRIP LIKE…"  <- now in app/core/griplike.js
+"Grip 85%"  <- now in app/core/griplike.js
+"extra turn °"  <- now in app/core/panel.js
+"extra turn 2 °"  <- now in app/core/panel.js
+"START & GRID"  <- now in app/core/spawnsui.js, app/test/core-spawns-ui.test.js
+"test bump"  <- now in app/preview/batches.js
+"0.0123× at −89°"  <- now in app/camera/cameras.js, app/test/camera.test.js
+"a bank typed as −654.70 and committed reads −294.70 in the field, the value the road is laid with"  <- now in app/test/core-extra-bank-wind.test.js
+"made from its handle"  <- now in app/test/core-extra-bank-drag-cost.test.js, app/test/core-extra-handles-glitches.test.js
+"no preview of this piece: BAD_LENGTH: extend needs a positive length, got 0"  <- now in app/test/core-extra-handles.test.js
+"Grip 100%"  <- now in app/core/panel.js, app/test/core-pieces-ui.test.js
+"a typed 300 stays 300 (one full turn either way is allowed), and a typed 400 becomes 40; the field shows them so"  <- now in app/test/core-pieces-ui.test.js
+"then bank °"  <- now in app/test/core-readout-display.test.js, app/test/core-second-bank-panel.test.js
+"from (m)"  <- now in app/core/panel.js, app/test/core-readout-display.test.js, app/test/core-second-bank-panel.test.js
+"AT START"  <- now in app/test/core-readout-display.test.js, app/titlebar.js, src/core/extend.js, test/core_bank_ramp.test.js, test/core_bank_swell.test.js, test/core_extend_at_start.test.js, test/core_width_at_start_f.test.js
+"blend to the new value across the piece"  <- now in app/test/core-readout-display.test.js
+"pit lane: 1611 problems"  <- now in app/test/edge-preview.test.js
+"tauri.localhost to show your cursor press ESC"  <- now in app/test/handles.test.js
+"No overlap and no red on the closed track"  <- now in app/test/overlap-lap.test.js
+"The previews must not FREEZE"  <- now in app/test/preview-async.test.js
+"sigil look"  <- now in app/test/preview.test.js
+"FREE VIEW · SIGIL LOOK (L)"  <- now in app/test/preview.test.js
+"option 2"  <- now in test/geom_mutation.test.js, test/geom_sculpt.test.js
+"the last 1,234 m (p44–p46)"  <- now in src/core/close.js
+"a design question"  <- now in src/core/continuity.js
+"a roll is never laid in a turn"  <- now in src/core/finish.js
+"0 curvature here"  <- now in src/core/finish.js
+"wd starts at 0 ..."  <- now in src/core/piece.js
+"blend into the road"  <- now in src/export/pitboxes.js
+"drivable surfaces stacked within about 2 m"  <- now in src/geom/bvh.js, src/validate/limits.js
+"Every closer joint"  <- now in test/core_finish_joints.test.js
+"from at most N"  <- now in test/core_mirror_refusal.test.js
+"JOINT: piece 3 (p4): wd starts at 0, the previous piece ends at 3.5 ..."  <- now in test/core_right_width.test.js
+"TURN BY"  <- now in app/core/coreshell.js, app/core/panel.js, app/test/core-readout-display.test.js, src/core/turnby.js, test/core_turnby.test.js
+"crooked"  <- now in test/core_turnby.test.js, test/turn_corner.test.js
+"pit-leave-low"  <- now in test/export_apron.test.js
+"(AC_START_0)"  <- now in app/test/reference-panel.test.js, src/export/markers.js, src/markers/layout.js, test/reference_ribbon.test.js

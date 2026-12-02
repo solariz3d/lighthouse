@@ -1,0 +1,27 @@
+{
+ "base": "b354083",
+ "changedFiles": 456,
+ "byteEqualStripped": 452,
+ "failed": [
+  {
+   "f": "app/README.md",
+   "ok": false,
+   "why": "not a file the proof covers (.md)"
+  },
+  {
+   "f": "app/test/core-pieces-ui.test.js",
+   "ok": false,
+   "why": "stripped text differs at stripped line 538: \"test('row 14d (D278, the user: \\\"after placing jump piece, it doesnt go back to regular track manipulation with the base \" vs \"test('row 14d (D278): after a jump piece the base equation\\\\'s handles come back beside the landing\\\\'s: right after Jump \""
+  },
+  {
+   "f": "app/test/export-isolated-page.test.js",
+   "ok": false,
+   "why": "stripped text differs at stripped line 27: \"  // now refuses to lay (the user: \\\"forbid building the track a little closer because of the bulk of the underside\\\"); ma\" vs \"  // now refuses to lay (two passes may come no closer than the underside's bulk allows); made with the core's pieces an\""
+  },
+  {
+   "f": "src/core/README.md",
+   "ok": false,
+   "why": "not a file the proof covers (.md)"
+  }
+ ]
+}
