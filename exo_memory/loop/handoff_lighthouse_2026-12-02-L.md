@@ -145,3 +145,7 @@ and the melodic build-and-resolve sounds.
   go in as they arrive.
 - Proposed, not yet approved: idle panes run the research pass (the list above) at the same time, so the theorycrafting
   rests on checked facts.
+- His word, 03:54: "1. yes run when it is done. 2. yes, also, since the third place has some experience already, and likes
+  making videos, you two can work on it together. 3. yes". So the research pass is APPROVED and runs on idle panes once
+  0.4.42 is installed. The theorycrafting is the librarian and the Third Place together: the invitation is
+  `third_place/to_the_third_place_2026-12-02.md`.
