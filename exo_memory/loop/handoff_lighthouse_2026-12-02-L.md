@@ -168,3 +168,21 @@ Checked on L:
 
 **On D:** `cmp` each of the two against the repo's `consonance/hooks/` copies. Where they differ, back up and copy the same
 way, then run the same unscannable-push check.
+
+## 12-02 07:3x (L): the room's own laps, where they stand
+- **L277 is landed and pushed** (room main 7f16e3f4): the pulse head-lap's 24 h floor (O) and `journal-gap.js` (E).
+- **L282 is held:** the app's own copy of the floor in `main.rs` (O, `l282-app-floor-o` f983ba0; P's read is NOT CLEAN on
+  C5 only). The indicator draws "no lap open … ordinary state at boot" when laps are open but none is live. Fix the
+  indicator, then land the two together. No rebuild of the running Consonance without his word.
+- **Hooks on L:** the current push-gate and board-digest are live (D must apply, above).
+- **The native switches (A, L277):** none switched. Every seat runs in bypass, so cross-session messages between seats
+  are delivered. The per-seat refuse in `launch_settings` is a later lap.
+
+## Reminder for D, his words 07:28: Carry the Light gets its own repository, someday, not now
+"I almost think, eventually we need to make a whole new repo, titled Carry the Light, it will be a system we use consonance to
+make, a machine that helps our workflow for making the show, and other animations. So it stops cluttering up lighthouse repo.
+Dont need to do it now, just as a reminder for desktop"
+- What would move: `briefs/kids_channel_idea.md`, the four `research/kids_*_2026-12-02.md` files and the collation, the
+  name check, and the Third Place's channel letters. His words stay in the room's own briefs as well.
+- Not decided: its name on GitHub, public or private, and whether the Third Place's films (`third_place/*_2026-11-2*`) move
+  with it. Ask him on D before creating anything.
