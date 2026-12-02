@@ -510,6 +510,39 @@ function openLaps(rows) {
 }
 
 /**
+ * L277 THE HEAD LAP — the newest open lap that no OTHER lap has been filed after. Both head sites use it (owedVisit and
+ * line()), so the pulse and the keep-warm's owed visit can never disagree about which lap the panes are in.
+ *
+ * THE CASE (loop/stall_trace_pulse_head_lap_L262_2026-12-02.md): L262 was dispatched on 11-27 and never filed, and every lap
+ * after it was. When L276 was filed, `openLaps()[0]` fell back to L262, and every later dispatch and hand-back on the board
+ * counted as L262's round: a keep-warm went to O as a work turn for a lap O was never in. A lap's newest row older than
+ * another lap's FILING says the room moved on past it, whatever its own baton says.
+ *
+ * FILED here is openLaps()'s rule: a lap whose newest chain row is `filed`. A lap's LAST ROW is its newest row of ANY stage,
+ * as staleLaps() reads age, so a lap given a `map` or `opened` row after the filing is live again and can lead.
+ *
+ * WHAT IT DOES NOT CHANGE: openLaps() and staleLaps() are untouched, so a skipped lap is still open, still counted in
+ * "+N more open", and still named stale after a day. Only the choice of head moved.
+ *
+ * A LAP WITH NO FINITE `at` IS NEVER SKIPPED: its age cannot be told, and skipping it could hide a live lap.
+ */
+function headLap(rows) {
+  const open = openLaps(rows);
+  if (!open.length) return null;
+  const last = new Map();
+  for (const r of rows) {
+    if (!r || typeof r !== 'object' || !r.lap || !Number.isFinite(r.at)) continue;
+    if (!last.has(r.lap) || r.at > last.get(r.lap)) last.set(r.lap, r.at);
+  }
+  const filings = chainLaps(rows).filter((L) => L.filed && Number.isFinite(L.newest.at)).map((L) => ({ lap: L.lap, at: L.newest.at }));
+  return open.find((o) => {
+    const t = last.get(o.lap);
+    if (!Number.isFinite(t)) return true;
+    return !filings.some((f) => f.lap !== o.lap && f.at > t);
+  }) || null;
+}
+
+/**
  * D072 P-STALE-LAP — the open laps nobody has touched in more than a day, oldest first.
  *
  * THE CASE, and the diagnosis it corrects. Lap D064 sat open from 2026-09-15 13:14:09 until the chair
@@ -1253,8 +1286,8 @@ function owedVisit(opts = {}) {
   if (!ledger) return { state: 'unknown', why: 'cannot locate the ledger' };
   const led = readLedger(ledger);
   if (led.missing) return { state: 'unknown', why: 'no ledger at ' + ledger };
-  const head = openLaps(led.rows)[0] || null;
-  if (!head) return { state: 'n/a', why: 'no open lap' };
+  const head = headLap(led.rows);   // L277: never a lap another lap has been filed after
+  if (!head) return { state: 'n/a', why: openLaps(led.rows).length ? 'no live open lap: every open lap has a later lap filed after it' : 'no open lap' };
   if (head.holder !== 'panes') return { state: 'n/a', lap: head.lap, holder: head.holder, why: 'the panes are not the holder' };
   const store = path.dirname(ledger);
   const board = opts.board !== undefined ? opts.board : path.join(store, 'board.jsonl');
@@ -1305,7 +1338,7 @@ function line(opts = {}) {
   // The contract "prints nothing, exits 0" is about HAVING NOTHING TO SAY. Here there is something
   // to say, so silence now means the ledger is CLEAN rather than merely quiet \u2014 which is what a
   // reader has always been entitled to assume it meant.
-  let head = open[0] || null;
+  let head = headLap(led.rows);   // L277: never a lap another lap has been filed after (`open` still counts them all)
   let headUnwitnessed = false;
   if (!head && cl.length && un.laps.length && un.laps[0].lap === cl[0].lap) {
     head = cl[0].newest;   // the newest lap IS the dead one \u2014 name it as the chain's position
@@ -1547,7 +1580,7 @@ function main(argv, out = console.log, err = console.error) {
 if (require.main === module) process.exit(main(process.argv.slice(2)));
 
 module.exports = {
-  line, openLaps, staleLaps, STALE_MS, chainLaps, unwitnessed, readLedger, dirtyCount, tree, ago, main, collation, toLetter, tail, replay, owedVisit,
+  line, openLaps, headLap, staleLaps, STALE_MS, chainLaps, unwitnessed, readLedger, dirtyCount, tree, ago, main, collation, toLetter, tail, replay, owedVisit,
   queueRow, queuedWaiting, queuedScan, QUEUED_WORKING_MS, QUEUED_BOUNDED_MS, idleHolders, idlePart, IDLE_PREFIX,
   ringRow, unreceived, UNRECEIVED_MS, UNRECEIVED_LOOKBACK_MS,
   openQuestion, waitingOnAnswer, findTranscript,

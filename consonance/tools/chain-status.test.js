@@ -1986,3 +1986,55 @@ test('IDLE HOLDER: a failure inside the clause is said, never silence (idle UNKN
     assert.match(r.text || '', /idle UNKNOWN — the liveness probe failed/);
   } finally { fx.cleanup(); }
 });
+
+// ── L277: THE HEAD LAP IS NEVER ONE ANOTHER LAP HAS FILED AFTER (O, 2026-12-02) ─────────────────────
+// The case (loop/stall_trace_pulse_head_lap_L262_2026-12-02.md): L262 was dispatched on 11-27 and never filed. Every lap
+// after it was filed, so when L276 was filed the head fell back to L262, and every later dispatch and hand-back on the board
+// counted as L262's round: a keep-warm went to O as a work turn for a lap O was never in. Tonight's shape, small: an old lap
+// left `dispatched` to the panes, a newer lap dispatched and FILED after it, and board traffic after the filing.
+const HEADLAP = () => ([
+  { lap: 'L262', stage: 'open', at: 1000, initiator: 'chair', inquiry: 'x', guess: ['a/b.js'], blind: true, head: null },
+  { lap: 'L262', stage: 'chain', at: 1100, chain: 'dispatched', holder: 'panes' },
+  { lap: 'L276', stage: 'open', at: 5000, initiator: 'chair', inquiry: 'y', guess: ['c.js'], blind: true, head: null },
+  { lap: 'L276', stage: 'chain', at: 5100, chain: 'dispatched', holder: 'panes' },
+  { lap: 'L276', stage: 'chain', at: 9000, chain: 'filed', holder: 'librarian' },
+]);
+
+test('L277 THE BAR: an old lap left dispatched is NOT the head once a newer lap is filed after it (owedVisit and line agree)', () => {
+  const s = store(HEADLAP(), [DISPATCH(6000, A), HANDBACK(8000, 'A'), DISPATCH(9500, B)]);
+  try {
+    const v = mod().owedVisit({ ledger: s.ledger, now: 9600 });
+    assert.notStrictEqual(v.lap, 'L262', 'the unfiled old lap captured the round: ' + JSON.stringify(v));
+    assert.strictEqual(v.state, 'n/a', JSON.stringify(v));
+    assert.ok(!v.owing && !v.round, 'nobody is owed a hand-back for a lap no one is in: ' + JSON.stringify(v));
+    const t = mod().line({ ledger: s.ledger, now: 9600, dirty: 0, full: true }).text || '';
+    assert.doesNotMatch(t, /chain: L262/, 'the pulse names the old lap as the chain position: ' + t);
+    assert.doesNotMatch(t, /handbacks \d+ of \d+|HANDBACKS IN/, 'the pulse counts a round for it: ' + t);
+  } finally { s.cleanup(); }
+});
+
+test('L277 no false skip: with nothing filed after it, the old lap is still the head and its round is still counted', () => {
+  const rows = HEADLAP().filter((r) => !(r.lap === 'L276' && r.chain === 'filed'));
+  const s1 = store(rows.filter((r) => r.lap === 'L262'), [DISPATCH(1200, A)]);
+  try { assert.strictEqual(mod().owedVisit({ ledger: s1.ledger, now: 9600 }).lap, 'L262', 'a lone open lap must stay the head'); } finally { s1.cleanup(); }
+  const s2 = store(rows, [DISPATCH(6000, A)]);   // L276 open and newer: it leads, as before
+  try { assert.strictEqual(mod().owedVisit({ ledger: s2.ledger, now: 9600 }).lap, 'L276'); } finally { s2.cleanup(); }
+});
+
+test('L277 a lap opened AFTER the filing is the head, and its round starts at that filing', () => {
+  const rows = HEADLAP().concat([
+    { lap: 'L277', stage: 'open', at: 9200, initiator: 'chair', inquiry: 'z', guess: ['d.js'], blind: true, head: null },
+    { lap: 'L277', stage: 'chain', at: 9300, chain: 'dispatched', holder: 'panes' }]);
+  const s = store(rows, [DISPATCH(6000, A), HANDBACK(8000, 'A'), DISPATCH(9500, B)]);
+  try {
+    const v = mod().owedVisit({ ledger: s.ledger, now: 9600 });
+    assert.strictEqual(v.lap, 'L277', JSON.stringify(v));
+    assert.deepStrictEqual(v.owing, ['B'], 'the round is the dispatches after L276\'s filing only: ' + JSON.stringify(v));
+  } finally { s.cleanup(); }
+});
+
+test('L277 the skipped lap is still OPEN and still named stale: only the head choice changed', () => {
+  const rows = HEADLAP(), now = 1100 + 25 * 60 * 60 * 1000;
+  assert.deepStrictEqual(mod().openLaps(rows).map((r) => r.lap), ['L262'], 'openLaps must not hide an unfiled lap');
+  assert.deepStrictEqual(mod().staleLaps(rows, now).map((r) => r.lap), ['L262'], 'an abandoned lap must still be named');
+});
