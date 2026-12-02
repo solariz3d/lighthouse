@@ -1,0 +1,25 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+control (unmutated copy)                                        pass 10 fail 0
+ 1 a resume is not served                                                        pass 9 fail 1  CAUGHT
+ 2 a compaction is not served                                                    pass 4 fail 6  CAUGHT
+ 3 a startup is served too                                                       pass 9 fail 1  CAUGHT
+ 4 any cwd is a seat (its folder name)                                           pass 9 fail 1  CAUGHT
+ 5 the seat is always the librarian                                              pass 9 fail 1  CAUGHT
+ 6 a fresh pane is served                                                        pass 9 fail 1  CAUGHT
+ 7 an overseer run is served                                                     pass 9 fail 1  CAUGHT
+ 8 the cap is larger                                                             pass 9 fail 1  CAUGHT
+ 9 the cut is silent (no line)                                                   pass 9 fail 1  CAUGHT
+10 a cut may split a character                                                   pass 9 fail 1  CAUGHT
+11 an over-cap file is dropped                                                   pass 9 fail 1  CAUGHT
+12 the cut line gives no size                                                    pass 9 fail 1  CAUGHT
+13 an at-cap file is called cut                                                  pass 9 fail 1  CAUGHT
+14 line ends are normalised                                                      pass 8 fail 2  CAUGHT
+15 the file is trimmed                                                           pass 5 fail 5  CAUGHT
+16 the header names no file                                                      pass 8 fail 2  CAUGHT
+17 a folder in the file's place reads as empty                                   pass 9 fail 1  CAUGHT
+18 a missing file is not recorded                                                pass 8 fail 2  CAUGHT
+19 a read error is thrown, not caught                                            pass 8 fail 2  CAUGHT
+20 a bad payload fails the start                                                 pass 9 fail 1  CAUGHT
+21 the dream gate is gone                                                        pass 9 fail 1  CAUGHT
+
+applied 21 / caught 21 / NOT APPLIED 0   (0 survived)

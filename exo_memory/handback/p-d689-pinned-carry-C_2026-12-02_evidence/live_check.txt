@@ -1,0 +1,11 @@
+hook C:\Users\nname\.claude\shell\sessionstart-pinned.js
+room C:\Users\nname\Desktop\lighthouse
+exo_memory/pinned/librarian.md 1185 bytes
+librarian          compact  exit 0   55 ms  stdout 1367 chars  | the file byte for byte in the context: true | first line: [pinned] exo_memory/pinned/librarian.md, this seat's own carry, word for word (1185 bytes):
+librarian          resume   exit 0   51 ms  stdout 1367 chars  | the file byte for byte in the context: true | first line: [pinned] exo_memory/pinned/librarian.md, this seat's own carry, word for word (1185 bytes):
+librarian          startup  exit 0   49 ms  stdout 0 chars
+sibling-0845a868   compact  exit 0   49 ms  stdout 0 chars
+ledger:
+{"ts":"2026-12-02T17:47:50.833Z","event":"emitted","source":"compact","seat":"librarian","bytes":1185,"shown":1185,"cut":false}
+{"ts":"2026-12-02T17:47:50.884Z","event":"emitted","source":"resume","seat":"librarian","bytes":1185,"shown":1185,"cut":false}
+{"ts":"2026-12-02T17:47:50.984Z","event":"none","source":"compact","seat":"sibling-0845a868","code":"ENOENT"}

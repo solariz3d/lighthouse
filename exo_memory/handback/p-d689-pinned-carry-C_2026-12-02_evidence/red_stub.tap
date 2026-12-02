@@ -1,0 +1,133 @@
+✖ after a compact start, the seat file's exact bytes are in the injected context (42.2009ms)
+✖ at a resume the seat file is injected too, and at a startup it is not (the intake carries a start) (37.7477ms)
+✖ a file over 2,000 bytes is injected up to the cap with a line saying it was cut, never dropped (40.0433ms)
+✖ a file of exactly 2,000 bytes is whole and carries no cut line (37.6083ms)
+✖ a missing file injects nothing and the start goes on (36.831ms)
+✖ an unreadable file does not block: nothing injected, exit 0, the error in the ledger (35.5189ms)
+✔ a payload that is not JSON, or a cwd that is not a seat, injects nothing and exits 0 (168.1888ms)
+✖ each seat gets its own file only (36.3994ms)
+✔ a fresh pane, an overseer run and a dreaming instance get nothing (107.527ms)
+✖ the seeded librarian file in the repo is within the cap (0.2562ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 2
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 602.8029
+
+✖ failing tests:
+
+test at consonance\hooks\sessionstart-pinned.test.js:43:1
+✖ after a compact start, the seat file's exact bytes are in the injected context (42.2009ms)
+  AssertionError [ERR_ASSERTION]: something was injected
+      at TestContext.<anonymous> (C:\consonance-scratch\c-d689\wt\consonance\hooks\sessionstart-pinned.test.js:47:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at consonance\hooks\sessionstart-pinned.test.js:54:1
+✖ at a resume the seat file is injected too, and at a startup it is not (the intake carries a start) (37.7477ms)
+  TypeError: Cannot read properties of null (reading 'includes')
+      at TestContext.<anonymous> (C:\consonance-scratch\c-d689\wt\consonance\hooks\sessionstart-pinned.test.js:56:57)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at consonance\hooks\sessionstart-pinned.test.js:62:1
+✖ a file over 2,000 bytes is injected up to the cap with a line saying it was cut, never dropped (40.0433ms)
+  TypeError: Cannot read properties of null (reading 'includes')
+      at TestContext.<anonymous> (C:\consonance-scratch\c-d689\wt\consonance\hooks\sessionstart-pinned.test.js:69:19)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at consonance\hooks\sessionstart-pinned.test.js:79:1
+✖ a file of exactly 2,000 bytes is whole and carries no cut line (37.6083ms)
+  TypeError: Cannot read properties of null (reading 'includes')
+      at TestContext.<anonymous> (C:\consonance-scratch\c-d689\wt\consonance\hooks\sessionstart-pinned.test.js:83:19)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at consonance\hooks\sessionstart-pinned.test.js:87:1
+✖ a missing file injects nothing and the start goes on (36.831ms)
+  AssertionError [ERR_ASSERTION]: a ledger row says there was no file
+      at TestContext.<anonymous> (C:\consonance-scratch\c-d689\wt\consonance\hooks\sessionstart-pinned.test.js:92:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at consonance\hooks\sessionstart-pinned.test.js:95:1
+✖ an unreadable file does not block: nothing injected, exit 0, the error in the ledger (35.5189ms)
+  AssertionError [ERR_ASSERTION]: the error is recorded
+      at TestContext.<anonymous> (C:\consonance-scratch\c-d689\wt\consonance\hooks\sessionstart-pinned.test.js:101:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at consonance\hooks\sessionstart-pinned.test.js:114:1
+✖ each seat gets its own file only (36.3994ms)
+  TypeError: Cannot read properties of null (reading 'includes')
+      at TestContext.<anonymous> (C:\consonance-scratch\c-d689\wt\consonance\hooks\sessionstart-pinned.test.js:118:19)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at consonance\hooks\sessionstart-pinned.test.js:131:1
+✖ the seeded librarian file in the repo is within the cap (0.2562ms)
+  Error: ENOENT: no such file or directory, stat 'C:\consonance-scratch\c-d689\wt\exo_memory\pinned\librarian.md'
+      at Object.statSync (node:fs:1725:25)
+      at TestContext.<anonymous> (C:\consonance-scratch\c-d689\wt\consonance\hooks\sessionstart-pinned.test.js:133:16)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'stat',
+    path: 'C:\\consonance-scratch\\c-d689\\wt\\exo_memory\\pinned\\librarian.md'
+  }

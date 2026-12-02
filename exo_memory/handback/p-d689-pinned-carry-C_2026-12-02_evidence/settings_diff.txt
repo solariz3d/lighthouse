@@ -1,0 +1,2 @@
+1 difference(s)
+{"path":".hooks.SessionStart.0.hooks.4","before":"(absent)","after":{"type":"command","command":"\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\nname\\.claude\\shell\\sessionstart-pinned.js\"","timeout":10}}

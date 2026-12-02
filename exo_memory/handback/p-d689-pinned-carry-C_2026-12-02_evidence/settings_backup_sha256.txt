@@ -1,0 +1,2 @@
+08e26b0d342021ec2cb6578812ba3af1bf6cdf98a929ec7e8b59ba649953da55 *settings.json.before-d689
+08e26b0d342021ec2cb6578812ba3af1bf6cdf98a929ec7e8b59ba649953da55 */c/Users/nname/.claude/settings.json

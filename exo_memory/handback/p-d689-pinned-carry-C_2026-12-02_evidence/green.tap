@@ -1,0 +1,18 @@
+✔ after a compact start, the seat file's exact bytes are in the injected context (55.7236ms)
+✔ at a resume the seat file is injected too, and at a startup it is not (the intake carries a start) (90.651ms)
+✔ a file over 2,000 bytes is injected up to the cap with a line saying it was cut, never dropped (50.6974ms)
+✔ a file of exactly 2,000 bytes is whole and carries no cut line (48.999ms)
+✔ a missing file injects nothing and the start goes on (46.6313ms)
+✔ an unreadable file does not block: nothing injected, exit 0, the error in the ledger (44.428ms)
+✔ a payload that is not JSON, or a cwd that is not a seat, injects nothing and exits 0 (210.0873ms)
+✔ each seat gets its own file only (47.7264ms)
+✔ a fresh pane, an overseer run and a dreaming instance get nothing (132.444ms)
+✔ the seeded librarian file in the repo is within the cap (0.2949ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 795.4918
