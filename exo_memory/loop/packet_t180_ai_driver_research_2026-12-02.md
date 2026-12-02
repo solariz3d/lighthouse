@@ -76,3 +76,16 @@ The plan ranks **(1) the general AI first:** on ANY track it finishes laps at a 
 (R1: the car's AI has no stuck check, reset or recovery at all), with a skill dial the user turns (R2: a track script can set the stock AI's
 level, top speed and grip per car). Most users want background cars to overtake while they do stunts. **(2) The stretch: tuned to his
 pace**, measured against R3's laps. R4's harness measures both: completion rate and lap-time spread for (1), gap to his lap for (2).
+
+## Amended 14:0x, real community tracks and jumps (his words 14:03: "defintelly test real tracks ... the hardest part for [one of them] would be getting the ai to make the jumps correctly omfg didnt even think of that")
+Two community tracks he named are in the test set, labelled **C1** and **C2** here; the key with their folder names is local only
+(`C:\Users\nname\AppData\Local\Temp\claude\0d67fc0e125090b2\0c0c0c0b-0000-4000-8000-00000000115b\scratchpad\d690_tracks_key.local.txt`),
+because other creators' track names stay out of committed files.
+- **C1 has jumps and an AI line in each of its three layouts.** R1: in the air the car's AI has no drive and no grip, so a jump is decided
+  at the lip: the take-off speed has to fall in a window set by the gap (too slow lands short, too fast overshoots). The plan names how
+  that window is found (from the road's geometry, ballistics with the car's drag, and checked against his laps there if R3 has any) and
+  how the AI is held to it.
+- **C2 has NO AI line** (no `ai/` folder). The AI cannot drive it at all until one exists. The plan says where one would come from: his
+  driven laps (R3's profiles) or the track's road surfaces, and that it is for local testing (a line for another creator's track is not
+  ours to publish).
+- The harness records jumps: take-off speed, landing point, and whether the car landed on road.
