@@ -1,0 +1,55 @@
+{
+ "method": "node v24.18.0 bundled acorn 8.16.0: parse + token stream + position-free syntax tree",
+ "base": "98ff3b0",
+ "new": "86764f2",
+ "files": 455,
+ "ok": 451,
+ "byExt": {
+  "md": {
+   "n": 2,
+   "ok": 0
+  },
+  "js": {
+   "n": 442,
+   "ok": 440
+  },
+  "html": {
+   "n": 1,
+   "ok": 1
+  },
+  "css": {
+   "n": 5,
+   "ok": 5
+  },
+  "rs": {
+   "n": 5,
+   "ok": 5
+  }
+ },
+ "failed": [
+  {
+   "f": "app/README.md",
+   "ext": "md",
+   "ok": false,
+   "why": "type md not checked"
+  },
+  {
+   "f": "app/test/core-pieces-ui.test.js",
+   "ext": "js",
+   "ok": false,
+   "why": "token 19702: \"string\\u0001'row 14d (D278, the user: \\\"after placing jump piece, it doesnt go back to regular track manipulation with the base equation, it stays the heading, sideways, and height\\\"): right after Jump the Extend ghost\\\\'s handles are up BESIDE the landing\\\\'s four; an Extend handle types into its field and edits no document; a landing handle still moves the landing in ONE undo step; Extend fixes the landing, and its handles go'\" -> \"string\\u0001'row 14d (D278): after a jump piece the base equation\\\\'s handles come back beside the landing\\\\'s: right after Jump the Extend ghost\\\\'s handles are up BESIDE the landing\\\\'s four; an Extend handle types into its field and edits no document; a landing handle still moves the landing in ONE undo step; Extend fixes the landing, and its handles go'\""
+  },
+  {
+   "f": "app/test/export-isolated-page.test.js",
+   "ext": "js",
+   "ok": false,
+   "why": "token 135: \"template\\u0001<!doctype html><meta charset=\\\"utf-8\\\"><title>zz-headless-test</title><body><canvas id=\\\"c\\\" width=\\\"64\\\" height=\\\"32\\\"></canvas>\\n<script src=\\\"/app/lib/cjs.js\\\"></script><script>\\n'use strict';\\nwindow.born = Math.random();\\ndocument.getElementById('c').getContext('2d').fillStyle = '#ff0000'; document.getElementById('c').getContext('2d').fillRect(0, 0, 64, 32);\\nconst get = (p) => fetch('/' + p).then((r) => { if (!r.ok) throw new Error(r.status + ' ' + p); return r.text(); });\\nconst R = 180, Q = Math.PI * R / 2, AUTHOR = () => 'D437b test';\\nwindow.boot = async () => {\\n  const shim = (await loadCjs('app/export/node-shim.js', get)).createShim(), co = { builtins: shim.builtins, globals: { Buffer: shim.Buffer } };\\n  window.T = { C: await loadCjs('app/core/coreshell.js', get, co), TX: await loadCjs('app/core/textures.js', get, co), D: await loadCjs('src/core/document.js', get, co), TB: await loadCjs('src/core/turnby.js', get, co),\\n    EX: await loadCjs('app/export/export.js', get), RN: await loadCjs('app/export/exportrunner.js', get) };\\n  return 'booted';\\n};\\nwindow.pitLap = async (opts) => {\\n  const s = await T.C.createCoreShell({ brushFn: null, autosaveMs: 0, ...opts });\\n  // AMENDED BY NAME (2026-11-03, the pass clearance): as export-isolated.test.js's pitLap, the fourth turn comes back onto the first straight, which the builder\\n  // now refuses to lay (the user: \\\"forbid building the track a little closer because of the bulk of the underside\\\"); made with the core's pieces and opened (adopt)\\n  let d = T.TB.extendCorner(s.getState().history.present, { length: 600, family: 'bowl' });\\n  for (let i = 0; i < 4; i++) d = T.TB.extendCorner(d, { length: Q, transition: 40, targets: { kh: 1 / R } });\\n  s.adopt(T.TB.extendCorner(d, { length: 60, transition: 40, targets: { kh: 0 } }));\\n  s.close();\\n  s.setPitLane({ ...T.D.PIT_DEFAULT, side: 'R', leave: { word: 'p1', along: 60 }, rejoin: { word: 'p1', along: 540 } });\\n  return s;\\n};\\nwindow.openRun = async (opts) => {\\n  const s = await T.C.createCoreShell({ brushFn: null, autosaveMs: 0, ...opts });\\n  s.extend({ length: 300, family: 'bowl' });\\n  for (let i = 0; i < 2; i++) s.extend({ length: Q, transition: 40, targets: { kh: 1 / R } });\\n  return s;\\n};\\nwindow.asphaltOf = (s) => T.TX.createCoreTextures({ segments: () => s.getState().resolved.segments, closed: () => !!s.getState().resolved.closed, edge: true }).current();\\nwindow.digestOf = async (out) => {\\n  const enc = new TextEncoder(), parts = []; let n = 0, len = 0;\\n  for (const f of out.folders) for (const file of f.files) {\\n    let b = file.bytes;\\n    if (file.path.endsWith('.t180b-builder.json')) b = enc.encode(new TextDecoder().decode(b).replace(/\\\"written\\\": \\\"[^\\\"]*\\\"/, '\\\"written\\\": \\\"-\\\"'));\\n    const head = enc.encode(f.folder + '/' + file.path + '\\\\\\\\0' + b.length + '\\\\\\\\0'); parts.push(head, b); len += head.length + b.length; n++;\\n  }\\n  const all = new Uint8Array(len); let at = 0; for (const p of parts) { all.set(p, at); at += p.length; }\\n  const hex = [...new Uint8Array(await crypto.subtle.digest('SHA-256', all))].map((x) => x.toString(16).padStart(2, '0')).join('');\\n  return 'sha256 ' + hex.slice(0, 16) + ' files ' + n;\\n};\\nwindow.pixel = () => Array.from(document.getElementById('c').getContext('2d').getImageData(4, 4, 1, 1).data).join(',');\\n</script>\" -> \"template\\u0001<!doctype html><meta charset=\\\"utf-8\\\"><title>zz-headless-test</title><body><canvas id=\\\"c\\\" width=\\\"64\\\" height=\\\"32\\\"></canvas>\\n<script src=\\\"/app/lib/cjs.js\\\"></script><script>\\n'use strict';\\nwindow.born = Math.random();\\ndocument.getElementById('c').getContext('2d').fillStyle = '#ff0000'; document.getElementById('c').getContext('2d').fillRect(0, 0, 64, 32);\\nconst get = (p) => fetch('/' + p).then((r) => { if (!r.ok) throw new Error(r.status + ' ' + p); return r.text(); });\\nconst R = 180, Q = Math.PI * R / 2, AUTHOR = () => 'D437b test';\\nwindow.boot = async () => {\\n  const shim = (await loadCjs('app/export/node-shim.js', get)).createShim(), co = { builtins: shim.builtins, globals: { Buffer: shim.Buffer } };\\n  window.T = { C: await loadCjs('app/core/coreshell.js', get, co), TX: await loadCjs('app/core/textures.js', get, co), D: await loadCjs('src/core/document.js', get, co), TB: await loadCjs('src/core/turnby.js', get, co),\\n    EX: await loadCjs('app/export/export.js', get), RN: await loadCjs('app/export/exportrunner.js', get) };\\n  return 'booted';\\n};\\nwindow.pitLap = async (opts) => {\\n  const s = await T.C.createCoreShell({ brushFn: null, autosaveMs: 0, ...opts });\\n  // AMENDED BY NAME (2026-11-03, the pass clearance): as export-isolated.test.js's pitLap, the fourth turn comes back onto the first straight, which the builder\\n  // now refuses to lay (two passes may come no closer than the underside's bulk allows); made with the core's pieces and opened (adopt)\\n  let d = T.TB.extendCorner(s.getState().history.present, { length: 600, family: 'bowl' });\\n  for (let i = 0; i < 4; i++) d = T.TB.extendCorner(d, { length: Q, transition: 40, targets: { kh: 1 / R } });\\n  s.adopt(T.TB.extendCorner(d, { length: 60, transition: 40, targets: { kh: 0 } }));\\n  s.close();\\n  s.setPitLane({ ...T.D.PIT_DEFAULT, side: 'R', leave: { word: 'p1', along: 60 }, rejoin: { word: 'p1', along: 540 } });\\n  return s;\\n};\\nwindow.openRun = async (opts) => {\\n  const s = await T.C.createCoreShell({ brushFn: null, autosaveMs: 0, ...opts });\\n  s.extend({ length: 300, family: 'bowl' });\\n  for (let i = 0; i < 2; i++) s.extend({ length: Q, transition: 40, targets: { kh: 1 / R } });\\n  return s;\\n};\\nwindow.asphaltOf = (s) => T.TX.createCoreTextures({ segments: () => s.getState().resolved.segments, closed: () => !!s.getState().resolved.closed, edge: true }).current();\\nwindow.digestOf = async (out) => {\\n  const enc = new TextEncoder(), parts = []; let n = 0, len = 0;\\n  for (const f of out.folders) for (const file of f.files) {\\n    let b = file.bytes;\\n    if (file.path.endsWith('.t180b-builder.json')) b = enc.encode(new TextDecoder().decode(b).replace(/\\\"written\\\": \\\"[^\\\"]*\\\"/, '\\\"written\\\": \\\"-\\\"'));\\n    const head = enc.encode(f.folder + '/' + file.path + '\\\\\\\\0' + b.length + '\\\\\\\\0'); parts.push(head, b); len += head.length + b.length; n++;\\n  }\\n  const all = new Uint8Array(len); let at = 0; for (const p of parts) { all.set(p, at); at += p.length; }\\n  const hex = [...new Uint8Array(await crypto.subtle.digest('SHA-256', all))].map((x) => x.toString(16).padStart(2, '0')).join('');\\n  return 'sha256 ' + hex.slice(0, 16) + ' files ' + n;\\n};\\nwindow.pixel = () => Array.from(document.getElementById('c').getContext('2d').getImageData(4, 4, 1, 1).data).join(',');\\n</script>\""
+  },
+  {
+   "f": "src/core/README.md",
+   "ext": "md",
+   "ok": false,
+   "why": "type md not checked"
+  }
+ ]
+}
