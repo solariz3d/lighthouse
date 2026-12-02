@@ -173,7 +173,49 @@ The costs, none of them mine to choose:
 
 **Not in this lap:** the into-the-hold row's hidden check (B §4) is L282's read.
 
-## 4. Corrections so far
+## 4. Added in the same lap: rewriting the into-the-hold row (the chair's 12:31Z paste)
+
+Governed by "Ruled 06:3x" (`loop/packet_t180_ci_red_L278_2026-12-02.md:67-79`) and C's read
+(`handback/p-l281-held-check-C_2026-12-02.md`). The code is correct and the row is stale.
+- Under 33c54aa's rule, the rolling piece's extra bank is laid where the built road carries it within 0.5° (`BUILT_TOL`,
+  `extend.js:395`). At −360° it is off by 0.2154°.
+- The early piece is still held, at −163.5°.
+
+One test-file change on the same branch (`app/test/core-extra-bank-drag-cost.test.js`); the row is rewritten, not
+deleted:
+- **R1, correctness, not under a `todo`:** the EARLY piece's extra bank, dragged on past what fits (the row's 60 moves of
+  24 px), is held short of where the pointer went, **at −163.5°**, and the core lays the value the panel keeps.
+- **R2, the timing half alone, still a `todo`:** the rolling drag's p95 against 2 × the early drag's, on the same 24 px
+  drag. The held clause leaves it. Its name drops "into the hold", because that drag is no longer held. The `todo`
+  reason is rewritten to say what it is now.
+- **Removed:** the comment at `:105` ("held at −129.55") and the rolling "held" clause at `:117`. The comment above the
+  rows is rewritten to say what the code does now, with no words of his and no lap id.
+- **R3, the positive row:** the ROLLING piece's extra bank, dragged past −142.55° (the same drag), is laid: the core
+  refuses nothing. On the built road it lies within 0.5° of the document from 250 m before its mark to the piece's end.
+  - That distance is read with `bankPlan`'s fn against `channelValue`, every 0.5 m. It is C's measure, stricter than
+    the core's range test after the mark.
+  - A piece the adapter builds as laid (fn null) reads 0.
+
+**Mutants: each new clause bites (the code is mutated, never the test), registered:**
+- **R1:** `BUILT_TOL` 0.5° → 50° in `extend.js`. The core then lays the early −360°, so the panel keeps it and the
+  drag runs to −360. Expected: R1 red.
+- **R3, "dragged past −142.55° and laid":** `BUILT_TOL` 0.5° → 0.1°. The rolling −360° (0.2154° off) is then refused,
+  so the drag is held. Expected: R3 red.
+- **R3, "within 0.5° of the built road":** I need a mutant that moves the built bank more than 0.5° while the core still
+  lays it (for example, the core's built-road check skipped together with a wider adapter rounding). I will look for one
+  and report it. If no single mutant reaches that clause alone, I say which clause each mutant turned red, and that
+  this clause has no mutant of its own.
+- Each mutant is applied once to a scratch copy (the anchor must occur exactly once), and the file is run against it.
+  Reported as applied / caught / NOT APPLIED, with a CONTROL run.
+
+**The file's counts:**
+- before, at 2406936: 4 tests, 1 a `todo` (the into-the-hold row);
+- planned after: 6 tests, 1 a `todo` (R2), the other 5 run as checks.
+
+The functional rows (R1, R3, and the two bank rows already there) are read in every run of the file. The ratio row
+(row 1) stays as it is; it is §3's measure.
+
+## 5. Corrections so far
 
 - My first profiler script lost a backslash in the shell (`.replace(/\\/g …)` collapsed). I rewrote it with the file
   tool before any run.
