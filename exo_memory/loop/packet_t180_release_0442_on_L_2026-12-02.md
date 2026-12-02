@@ -214,3 +214,14 @@ Every reader is CLEAN: L274 (ruled 00:3x, C's six lines to apply), Q1 5a15701 (B
    - edit the v0.4.40 and v0.4.41 notes;
    - install on L with `.before-l275-0441`. Not launched.
 - B's two nits stay as they are (both are honest to one decimal; the 0° wheel line is A's known §4 item, for later).
+
+## Ruled 02:2x, after P's landing step 1 (`handback/p-l275-landing-P_2026-12-02.md`, git-blob 4cb32876; §0, §2, §3 read)
+
+- **P's CHANGELOG resolution stands:** both bullets kept whole, Q1's first. It removes 0 lines and adds Q3's bullet byte
+  for byte. This is the expected both-add, within the packet. b354083 is not redone.
+- **The grep holds:** 686 added lines plus 3 messages, a planted control, 4 hits and 2 near-quotes read by hand, none
+  new and none his.
+- **Now, in parallel:**
+  - O rebases Q4 onto **b354083**, as "Ruled 02:1x" step 2 says;
+  - C re-reads cc19720, the six-line diff only (C §2.1 and :687 applied as ruled 00:3x).
+- P squashes Q4 when O's proof is in and B's quote net on the merged tree is clean. Then the suite.
