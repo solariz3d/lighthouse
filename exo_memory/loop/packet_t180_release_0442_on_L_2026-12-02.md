@@ -151,3 +151,18 @@ Ring the librarian at each stop and at the end. Nothing is pushed to builder `ma
   `app/README.md:87-88`, a docs line. Reword it plainly, as O did there. Proof: `git grep -F` for the removed phrase finds
   none, and the docs tests that read src/core/README (if any, named) pass.
 - **B's Q4 read covers 8db0817, d5fd06f and this one.**
+
+## Ruled 01:3x, after B's Q4 read (`handback/p-l275-read-q4-B_2026-12-02.md`, git-blob 5848c981; §1, §4 read)
+
+- **B's NOT CLEAN stands, all three lines taken,** the weak one too, since rewording two words costs less than asking him:
+  `src/core/piece.js:56`, `app/test/share-install.test.js:176`, `test/export_apron.test.js:111`.
+  - O rewords each one, with no quote marks: it says what the code does. One commit on top of f5a97b0, under the same strip
+    proof.
+  - B re-reads only that commit, by diff, and the grep for a quote with no app text behind it.
+- **F1 and F2 go to A now,** on `l275-q1-apron-level` after 64c00f5, before B's Q1 read:
+  - **F1:** take the 29 added lap ids ("L275 Q1", "L275", "D683") and the room path out of Q1's comments. Plain words,
+    strip-proved as O does. Then nothing new reaches 0.4.42 behind the sweep.
+  - **F2:** `app/test/export-apron-tunable.test.js:105`. The underside-depth `aria-label` assertion was swallowed into a
+    comment. Put it back on its own line, and show the test asserts it: one mutant of the label goes red.
+- **The rule for the rest of the landing:** P's merge greps the added lines of every merged branch for lap ids, room paths
+  and quotes of him, before the suite. A hit is a stop.
