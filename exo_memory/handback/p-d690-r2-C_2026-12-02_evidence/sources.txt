@@ -1,0 +1,27 @@
+D690 R2 sources, read 2026-12-02 (pane C)
+
+code, read at source through gh (read-only):
+  gro-ove/actools master e5e5c94b8dee  AcTools/AiFile/AiSpline.cs :20-41 · AiPointExtra.cs :8-21 · AiPoint.cs
+  compujuckel/AssettoServer master 2766aaeedd53  AssettoServer/Server/Ai/Splines/FastLaneParser.cs :133-169, :207-212
+  ohyeah2389/Assetto-T-180 main e20c2488a73f (2026-11-28)  Source/base/data/script_opponent.lua (354 lines, sha256 033adffdad680b09...) :128-132, :205-206, :273-296, :318-337
+  ohyeah2389/Assetto-T-180 tag v0.12.0  Source/base/data/ai.ini :1-26
+  t180 main 2406936  src/export/ailine.js :1-48, :131-226 · fromwords.js :56-59, :369-378 · layouts.js :14-21, :71 · trackfiles.js :46-55
+  t180 d685-ai-line-guard-a da00342  src/export/ailine.js (endsIn, END_IN_M = 1.5; open lines only)
+
+his AC install, read in place (G:, nothing written):
+  extension/config/data_manifest.ini :15-16  CSP 0.2.11 build 3465
+  extension/config/new_behaviour.ini :14-42, :107-116
+  extension/internal/lua-sdk/ac_car_cphys/lib.lua :2495-2523, :8910-8937
+  extension/internal/lua-sdk/ac_track_script/lib.lua :6803-6812, :9794, :13858-14001
+  extension/internal/lua-sdk/readme.txt (step 4)
+  content/tracks/*/data/ai_hints.ini (30), content/tracks/*/ai/* (kinds counted), */extension/ext_config.ini (42; one [SCRIPT_] section)
+  Documents/Assetto Corsa/cfg/extension/new_behaviour.ini (43 B, 2026-09-27): [AI_SPLINES] SAFE_NORMALS_RAYCASTING=1
+
+web:
+  https://cup.acstuff.club/docs/csp/other-things/custom-ai  (CSP's own; read at source with curl)
+  https://acstuff.club/patch/?info=0.2.5  (CSP changelog; researcher)
+  https://github.com/ac-custom-shaders-patch/acc-lua-sdk  (researcher: definitions ship with CSP, not on GitHub)
+  FORUM: https://www.assettocorsamods.net/goto/post?id=15718 (ai_hints HINT VALUE)
+  FORUM: https://overtake.gg/downloads/ac-fast-ai-line-guide.59546 (BRAKEHINT, DANGER; search snippet only, 403)
+  FORUM: https://www.gtplanet.net/forum/threads/assetto-corsa-pc-mods-general-discussion.307899/post-14632418 (one hints file per track)
+  FORUM: https://www.gtplanet.net/forum/threads/assetto-corsa-pc-mods-general-discussion.307899/post-13480995 (recording speed does not matter)

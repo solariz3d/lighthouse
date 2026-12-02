@@ -1,0 +1,66 @@
+
+== other: 37 files (1 not read as version 7), versions {"7":36}, 200437 points
+   lapTime != 0 in 0; sampleCount != 0 in 0; a grid follows in 34
+   one constant speed in 2 files; one constant gas in 2; brake all 0 in 3
+   speed      min      0.000  p50     26.272  max   277777.500  distinct(3dp) 25432
+   gas        min      0.000  p50      0.167  max        1.000  distinct(3dp) 970
+   brake      min      0.000  p50      0.000  max        1.000  distinct(3dp) 866
+   latG       min     -1.768  p50      0.000  max        1.747  distinct(3dp) 1343
+   radius     min      0.000  p50    131.338  max 101140688.000  distinct(3dp) 33143
+   sideLeft   min      0.000  p50      3.286  max       99.801  distinct(3dp) 9072
+   sideRight  min      0.000  p50      3.700  max       98.251  distinct(3dp) 9382
+   camber     min     -0.458  p50      0.002  max        0.597  distinct(3dp) 604
+   direction  min     -1.000  p50      1.000  max        1.000  distinct(3dp) 7
+   nx         min     -0.718  p50      0.009  max        0.555  distinct(3dp) 640
+   ny         min      0.000  p50      0.998  max        1.000  distinct(3dp) 188
+   nz         min     -0.729  p50     -0.003  max        0.683  distinct(3dp) 665
+   length     min      0.000  p50      1.543  max       10.041  distinct(3dp) 1325
+   fx         min     -1.000  p50      0.000  max        1.000  distinct(3dp) 2002
+   fy         min     -0.342  p50      0.000  max        0.329  distinct(3dp) 489
+   fz         min     -1.000  p50      0.000  max        1.000  distinct(3dp) 2002
+   tag        min      0.000  p50      0.000  max        0.000  distinct(3dp) 1
+   grade      min     -0.364  p50      0.000  max        0.348  distinct(3dp) 496
+
+== kunos: 38 files (0 not read as version 7), versions {"7":38}, 157705 points
+   lapTime != 0 in 0; sampleCount != 0 in 0; a grid follows in 38
+   one constant speed in 6 files; one constant gas in 6; brake all 0 in 10
+   speed      min      0.000  p50     24.404  max       87.194  distinct(3dp) 22438
+   gas        min      0.000  p50      0.123  max        1.000  distinct(3dp) 794
+   brake      min      0.000  p50      0.000  max        1.000  distinct(3dp) 398
+   latG       min     -1.917  p50      0.000  max        2.135  distinct(3dp) 1861
+   radius     min     13.109  p50    550.738  max 110198864.000  distinct(3dp) 34056
+   sideLeft   min      0.000  p50      4.593  max       96.601  distinct(3dp) 10494
+   sideRight  min      0.000  p50      5.404  max       46.850  distinct(3dp) 11080
+   camber     min     -0.127  p50      0.021  max        0.531  distinct(3dp) 474
+   direction  min     -1.000  p50     -1.000  max        1.000  distinct(3dp) 9
+   nx         min     -0.461  p50      0.000  max        0.443  distinct(3dp) 610
+   ny         min      0.000  p50      0.999  max        1.000  distinct(3dp) 127
+   nz         min     -0.494  p50      0.000  max        0.704  distinct(3dp) 574
+   length     min      0.000  p50      1.538  max        9.002  distinct(3dp) 553
+   fx         min     -1.000  p50      0.011  max        1.000  distinct(3dp) 2002
+   fy         min     -0.258  p50      0.000  max        0.165  distinct(3dp) 345
+   fz         min     -1.000  p50      0.000  max        1.000  distinct(3dp) 2002
+   tag        min      0.000  p50      0.000  max        0.000  distinct(3dp) 1
+   grade      min     -0.267  p50     -0.000  max        0.168  distinct(3dp) 350
+
+== builder: 31 files (0 not read as version 7), versions {"7":31}, 82355 points
+   lapTime != 0 in 0; sampleCount != 0 in 0; a grid follows in 0
+   one constant speed in 31 files; one constant gas in 31; brake all 0 in 31
+   speed      min     55.556  p50     83.333  max       83.333  distinct(3dp) 2
+   gas        min      1.000  p50      1.000  max        1.000  distinct(3dp) 1
+   brake      min      0.000  p50      0.000  max        0.000  distinct(3dp) 1
+   latG       min      0.000  p50      0.000  max        0.000  distinct(3dp) 1
+   radius     min      0.686  p50    542.172  max  1000000.000  distinct(3dp) 3626
+   sideLeft   min     12.498  p50     17.498  max       29.994  distinct(3dp) 99
+   sideRight  min     12.497  p50     17.498  max       29.994  distinct(3dp) 99
+   camber     min     -3.142  p50      0.131  max        3.142  distinct(3dp) 1763
+   direction  min      1.000  p50      1.000  max        1.000  distinct(3dp) 1
+   nx         min     -1.000  p50      0.000  max        0.997  distinct(3dp) 1624
+   ny         min     -1.000  p50      0.783  max        1.000  distinct(3dp) 1006
+   nz         min     -1.000  p50     -0.000  max        1.000  distinct(3dp) 1649
+   length     min      0.000  p50      6.000  max        6.013  distinct(3dp) 35
+   fx         min     -1.000  p50      0.000  max        1.000  distinct(3dp) 1646
+   fy         min     -1.000  p50      0.000  max        1.000  distinct(3dp) 1088
+   fz         min     -1.000  p50      0.014  max        1.000  distinct(3dp) 1609
+   tag        min      0.000  p50      0.000  max        0.000  distinct(3dp) 1
+   grade      min     -1.000  p50      0.000  max        1.000  distinct(3dp) 1088
