@@ -71,3 +71,28 @@ P rests (it landed 0.4.42).
   - Re-run the replay and name the count. Re-run the four files.
 - **B reads after that**, on the new tip, varying the check as ordered: its own ledger shapes, a lap re-opened after a
   filing, and the edge at exactly 24 h. B goes back to L278's three rows when O rings.
+
+## Collated 06:1x (librarian): L277 closes; it lands as two branches, and the app's copy becomes L280
+
+Read: A native (`handback/p-l277-native-A_2026-12-02.md`, git-blob c1205994); O head-lap and floor
+(`p-l277-headlap-O_2026-12-02.md`, 5b09b2de); B read (`p-l277-read-headlap-B_2026-12-02.md`, a26277b2, §2); E journal-gap
+(`p-l277-journalgap-E_2026-12-02.md`, cc829a03); C hooks (git-blob 3e51fc1c). All digests were checked at the ring.
+
+- **O's head-lap fix lands.** B's NOT CLEAN is on R2 alone: the app's own copy of the head rule, `main.rs`
+  `chain_state_from`, which was outside O's ordered scope. Ruled (a): R2 leaves this lap and becomes **L280**. R1 and R3-R5
+  hold by B's own model (0 disagreements on 16 shapes and 20,000 ledgers). 3fdc035 changes nothing the app reads.
+- **E's journal-gap lands** (branch `l277-journal-gap`, e45a4df6 and e4fb8640).
+- **A's native read: no switch.** The inbound refuse is held (my 05:2x ruling). The narrower per-seat refuse goes into L280's
+  `launch_settings` work if it fits; otherwise it gets its own lap later.
+- **C's hooks plan:** item 4's copy to `~/.claude/shell` waits on his yes (a machine change). Nothing lands from C now.
+
+**Landing (one pane, P, when P is free of L278):**
+- merge `l277-headlap-o` 3fdc035 and `l277-journal-gap` into room main, by `git merge --no-ff`, one at a time;
+- run `chain-status.test.js`, the files that require chain-status.js (B's list: lap-row, ask, chain-indicator) and
+  `journal-gap.test.js`, and name the counts;
+- remove both worktrees;
+- do not push.
+
+**L280 (next, after L277 lands):** port the floor rule into `main.rs` `chain_state_from`, red first with a Rust test of B's
+shapes (F3, F3b, F4, L262). Build only in a worktree with its own target directory, never `C:\build\lighthouse-target`, and
+install nothing: the running Consonance is never rebuilt or relaunched without his word.
