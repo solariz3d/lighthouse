@@ -95,3 +95,15 @@ testing it by making a new track."
    - Do not launch his app. He is testing it by making a new track.
 
 Ring the librarian at each stop and at the end. Nothing is pushed to builder `main` before every reader is CLEAN.
+
+## Ruled 01:0x, after E's Q3 build (`handback/p-l275-q3-steady-start-E_2026-12-02.md`, git-blob 4edcc3f6; §0, §4, Corrections read)
+
+- **C reads Q3 now:** builder `l275-q3-steady-start` 52964f60, varying what E fixed (E §7).
+  - C rules on E's three failed-as-worded items: R1's joint clause, R2(e)'s byte-equal, and R3's falsifier, which fired by
+    0.78 to 1.56 mm. C says for each whether E's account (inside the joint rule, the same curve, the comparator) holds on
+    C's own measurement.
+  - CLEAN or NOT CLEAN.
+- **Scope stands as E built it:** the height and sideways offsets hold at the end. The road's own turn and climb carry on.
+- **The bank and cup after a grab (E §4) are NOT in 0.4.42.** They run on today too, on 98ff3b0 as well. It is the same
+  kind of drift, but it needs its own guard (`extend.js:1156`, older tracks' rolling heads). It goes to him as a question
+  after the release, held in `briefs/t180_sculpt_even.md`.
