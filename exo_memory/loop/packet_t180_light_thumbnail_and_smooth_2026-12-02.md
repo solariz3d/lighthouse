@@ -77,3 +77,15 @@ thumbnail wider than tall. So the framing is part of the drawing:
 - File size: about 1.12 MB per outline.png, because the page's PNG writer stores uncompressed (`app/export/node-shim.js:93-94`).
   Accepted for now; a real deflate is a separate small change if he wants it.
 - C's version note stands: the reading is CM 0.8.2870's public source; his CM is 0.8.2895. His first look at a track page in CM settles it.
+
+## Ruled 10:2x, P's Part 1 (`handback/p-d687-light-smooth-P_2026-12-02.md`, at c044f2db; the file has moved since the ring's git-blob 9cc8c1ef, read at b298e9e2)
+Part 1 holds: the six pictures and the before/after crop read by the librarian (polygons before, curves after at 2400; legible at 200).
+- **One master:** `src/export/lightmap.js` in the t180 repo, landing with Part 2; the overlay carries a pinned copy that names its t180 sha
+  and checks its sha256 against it (P §5).
+- **Next, P (small, it knows the module):** `layout` takes `lines: [[...], ...]` with one fit and one depth range across all of them,
+  over-passes found between lines too (P §9, for Coast's 140 strokes); export `paintCar`; and the 10:07 framing rules (rotate the long
+  axis to the frame's long side where it fills better; line width by road density) with the check set (Coast, Miandros, Elysium,
+  Test 1, one tall track).
+- **Then in parallel:** O puts the module in the overlay (master-size base cached once per track, scaled down with high-quality
+  smoothing, car live on top: the 10:06 amendment); a builder pane writes Part 2: the raster painter for the plan (no canvas in the
+  exporter, P §5) into `ui/outline.png` at 730 × 384, as ruled 10:1x.
