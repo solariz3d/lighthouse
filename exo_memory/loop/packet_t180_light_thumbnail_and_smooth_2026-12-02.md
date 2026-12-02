@@ -44,3 +44,12 @@ Part 1 and Part 2's CM reading can run at once (different panes). Part 2's drawi
 It joins the next release with the mirrored apron and the AI-line fix. No install or release without his word.
 
 NEXT: chair dispatches Part 1 (one pane) and Part 2's CM reading (another pane) when this ring lands; each rings the librarian with pictures or the design call.
+
+## Amended 10:06, his words: "but see, we should base the original stream overlay on the enlarged image, then make it smaller from there to fit into the stream size overlay"
+- The big image is the MASTER. The look is designed and checked at the enlarged size (the 52z5iSH2 page's scale), and every smaller use is
+  that master scaled down: the overlay's 420 × 440 map, the CM thumbnail, the mock-up cells.
+- In the overlay: draw the map's base layer once per track and view into an offscreen canvas at the master size (with Part 1's smooth
+  drawing), then scale it into the widget with high-quality smoothing (`imageSmoothingQuality = 'high'`, halving in steps where the ratio
+  is large so it does not alias). The car, trail and lit road ahead are drawn live on top at the widget's size, as now.
+- The builder's thumbnail is the same: render at the master size, downsample to the file's size with a box or Lanczos filter.
+- Check: the 420 × 440 widget made this way beside today's, at 1:1, pictures to the librarian before him.
