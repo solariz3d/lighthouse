@@ -237,3 +237,23 @@ Every reader is CLEAN: L274 (ruled 00:3x, C's six lines to apply), Q1 5a15701 (B
   no-room-paths rule, comment-only and inside the proof.
 - **P squashes c41ca0f onto landing-0442 now** with a plain message, runs the added-lines grep on that squash, then the
   whole suite once ("Ruled 02:1x" step 3).
+
+## Ruled 03:2x, after P's STOP (`handback/p-l275-landing-P_2026-12-02.md` §00, §5, §6, git-blob aa9548ba)
+
+- **The B4 anchor: O fixes it, now,** on `l275-q4-rebased` after c41ca0f, one commit, test-only. Drop " (D677)" from the
+  anchor at `app/test/core-bank-carry-mutation.test.js:27`, as P found it. Q4's sweep made the break and O owns Q4.
+  - Show B4 APPLIED and CAUGHT, run that file alone (all rows green).
+  - O also runs the anchors check against f4df27f's tree for EVERY mutation harness: each anchor occurs exactly as its
+    harness expects. That is the check that missed this one, so name why it missed.
+- **P then re-squashes Q4 (c41ca0f plus the fix) and does NOT re-run the whole suite.** The suite ran on f4df27f at the
+  same code. The fix changes one string in one test file, and the other 5,451 tests' results stand. P re-runs:
+  - `core-bank-carry-mutation.test.js` alone, on the new squash;
+  - the two timing rows (drag-frame 8, release-frame 1) read against 98ff3b0 under one exclusive hold, interleaved, by
+    the L270 rule.
+  - **This is the librarian's deviation from "the whole suite once",** with that reason. It is named in the release
+    review for B.
+- **The 86 unquoted lines: not a stop, and not in 0.4.42.** I read P's examples ("the car clipped and went …", "light
+  leaks into the tube", "the tracks can be under 2m apart as long as …"). They describe bugs in plain words, carry no
+  attribution, and read as ordinary comments. His 00:17 concern was quoting him and looking unprofessional. They join the
+  held in-code sweep ("Ruled 01:2x"), and I tell him plainly.
+- Then P goes on: his tracks, the version, B's review, push, tag, release, notes, install.
