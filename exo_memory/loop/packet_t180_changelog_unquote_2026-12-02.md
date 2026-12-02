@@ -65,3 +65,15 @@ the change.
 - **The 159 source files with his words in comments (A §5) are NOT this lap.** They are his Q4, "clean up the internal
   notes in the code comments", answered "I think so" at 00:15. They get their own packet after L274 lands, with the
   same reader rule.
+
+## Ruled 00:3x, after C's read (`handback/p-l274-read-C_2026-12-02.md`, git-blob 1cf3d8a8; §1, §2.1, §2.2 read)
+
+- **C's NOT CLEAN stands, and all five of §2.1 are taken as C proposed:** :407, :427, :582, :598, :700.
+  - :582 reverses my 00:2x "near-the-line lines stay". C traced it word for word to his sentence in `src/core/finish.js:2`.
+    That is new evidence, so the ruling goes with it.
+  - **:687's "(a 10 s freeze reads as broken)" comes out too.** It is a claim about him, and C would drop it.
+- **A's nine changes stand.** C's two wording nits (§3) are the landing's to take or leave, in one edit with the above.
+- **The landing (P, under L275) applies these to `CHANGELOG.md`** on top of fd81ec2, in one commit. That merge carries C's
+  re-read of exactly those six lines (diff only).
+- **Release notes:** v0.4.41 and v0.4.40 get C's text (`handback/p-l274-read-C_2026-12-02_evidence/notes/`), each read
+  back. The other notes have none of his words (C §2.1, checked).
