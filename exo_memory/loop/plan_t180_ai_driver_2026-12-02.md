@@ -1,0 +1,62 @@
+# Plan: AI that drives a T-180 (D691), from the D690 research. Librarian, D, 2026-12-02 14:2x
+
+TIER: prove it (export) — seen at once: no (a wrong speed profile looks fine in a file and only shows when an AI flies off); cheap to undo: yes (a new sidecar file, on a branch)
+
+His words: `briefs/t180_export_ai_line.md` (07:31 L through 14:13 D). His targets, in order (14:01): **(1) a general AI** that finishes every
+lap on any track at a steady, decent pace, never stays stuck, with a skill dial (background cars to overtake while he does stunts);
+**(2) the stretch: his pace.** His 14:13: research first, then build; no AC runs while he sleeps; the first runs wait for him.
+
+## What the research settled (each line's source is its hand-back)
+- **The car's own AI cannot be made fast from the line.** It steers at line positions only, sets speed from the line's flat-plane turn,
+  capped at 600 km/h (he reaches 970), never recovers, dies in loops, below ~240 km/h inverted, and in the air (R1, B).
+- **What holds a per-metre speed:** only (a) a local copy of the car's script reading a file the builder writes, or (b) CSP's custom AI, an
+  external program driving gas/brake/steer at 333 Hz, which needs a permission line in the track's `surfaces.ini`. The line's speed field,
+  `ai_hints` and track-script top speed can only cap (R2, C; R6). Stuck stock AI is teleported to the pits; nothing puts it back (R6).
+- **The speed profile has a tested shape** (Simplix/TORCS, read and re-derived, GPL so never copied): a per-point ceiling from curvature,
+  grip, downforce, bank, slope and vertical curvature, then a backward braking pass and a forward acceleration pass (R7, P).
+- **A T-180 needs a floor no circuit AI has:** inverted or past vertical, v ≥ sqrt(g·r). Where the floor is above the ceiling the road
+  cannot be driven, and the builder should say so (R7 §3, inferred from mechanics).
+- **Jumps:** the speed at the lip sets the landing; a window from the gap's geometry and the car's drag (R7, inferred; the harness
+  measures it).
+- **The yardstick exists:** his 53 clean laps on 16 tracks; per-metre profiles of 144.828 s (track A) and 85.494 s (track B) (R3, O).
+- **A learned driver: later.** Assetto Corsa Gym is days per track and 2D; Trackmania's learners need a fast simulator (R5, P; R7).
+- **The AI-line crash** is most likely CSP's `SAFE_NORMALS_RAYCASTING` (on on D, default off): the L handoff carries the check (R2 §1.5).
+
+## The build, five parts
+**P1, the builder's speed profile (prove it, export). Do first; needs no AC.**
+- From the exact 3D road the export already holds, compute per metre: the ceiling (curvature in the road's plane, grip plus the car's
+  scripted downforce, linear in speed per `research/t180_car_how_it_works_2026-11-27.md`, bank, slope, vertical curvature), the floor
+  (sqrt(g·r) where the road is inverted or past vertical), the jump windows, then the braking and acceleration passes.
+- Write it as a sidecar beside the line (`ai/t180_profile.*`, a polyline of `{position, speed, floor, ceiling}` per metre, BeamNG's
+  shape) and name the infeasible stretches in the export message. The AI line's own bytes are NOT changed by this part: closed and open
+  lines byte-equal to the base.
+- **Calibrate against his laps, offline:** fit the car constants (grip, downforce rate, thrust) so the ceiling sits at or above his
+  speed on his clean laps of tracks A and B, and report the per-metre gap. No AC needed.
+- Branch from t180 `d685-ai-line-guard-a` da00342 (it carries the end fix); pushed so the laptop sees it; nothing merged.
+
+**P2, the harness (check it, E's plan, `handback/p-d690-r4-E_2026-12-02.md` "THE HARNESS PLAN"). Build now, run later.**
+- A CSP Lua app (`LAZY = NONE`, `ac.tryToStart`, records every 0.1 s, ends itself with `ac.shutdownAssettoCorsa`), acting only when car 1
+  is named `E D690 AI`. Built and checked in scratch without AC.
+- **Ruled on E's two calls:** (1) the app folder on G: is placed for each run and removed after it (G: is his games drive; nothing stays);
+  (2) his screen: decided with him at the first run (default: windowed via a backed-up `video.ini`). **No head-car in-place swap:** a
+  local copy runs as its own car folder, placed and removed per run, never over his installed car.
+- **First runs wait for him** (his 14:13).
+
+**P3, the local AI driver (check it, local only, never shared).** A copy of the car's head `script_opponent.lua` as its own local car,
+reading P1's sidecar: target speed = profile × skill, the floor respected, jump windows held, and a stuck check that puts the car back
+on the line. After P1's format is fixed.
+
+**P4, the yardstick:** the harness's AI lap against his lap, per metre, on A and B: completion rate and lap-time spread for target (1),
+gap to his lap for target (2).
+
+**P5, later and his call:** CSP's custom AI as an external driver (needs a `surfaces.ini` permission on each track); then a learned driver.
+
+## Test set
+His tracks A and B (R3 labels), a steep oval of his, and two community tracks C1 (jumps; three layouts with AI lines) and C2 (no AI line;
+one would come from his laps, local only). Community track names stay in the local key.
+
+## For him to know (honest)
+- E's early runs overwrote his skidmark state for track B (`cfg/extension/state`); it was not backed up and is lost (E's hand-back, the
+  AMENDED section). Every run since restores all files it changes.
+
+NEXT: chair dispatches P1 (a builder pane) and P2 (E, build only, no runs) now; each rings the librarian when built; P3 follows P1.
