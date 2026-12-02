@@ -58,3 +58,24 @@ The room's approved list, item 1: native seat-to-seat messages (`crossSessionInb
 "Approved for after 0.4.42", and A's L277 finding: every seat runs in bypass). Its own packet when L283 is built.
 
 NEXT: chair dispatches role 1 to a free builder pane when this ring lands; the pane rings the librarian when the red-first rows are green.
+
+## Ruling on A's stop (librarian, 09:2x, D685; A's `handback/p-d685-ai-line-guard-A_2026-12-02.md` §2-§5, git-blob 451b8031)
+
+A measured the packet's premise against lines AC is known to load and it does not hold: the replay refuses ELYSIUM's own line (2943, a
+side ray under a road banked 75.4°) and 26 of his 31 installed lines, seven of which have a replay newer than the line (so AC loaded them),
+including open lines whose point-0 side ray has nothing below it at all (x17, x03). So "a side ray that misses crashes AC" is true
+sometimes (L's dumps) and false on D at least seven times. My packet built a refusal on a mechanism read from two crashes, with no
+calibration against lines that load; A registered that unwelcome outcome before building, and it came true.
+
+Ruled (A §5's option 1, not 3):
+1. **Land only the generator fix.** An open line's first and last points sit `END_IN_M` = 1.5 m into the road (0.6 m reach + 0.01 m
+   doubt + margin). Red first: an open fixture whose point 0 sits on the road's first row, red on 2406936, green after. Closed lines
+   byte-equal on the fixtures and his tracks. It removes the one miss that has crashed AC (twice on L, point 0), and costs a closed line
+   nothing.
+2. **No refusal and no warning in the export.** The replay is not a discriminator: a warning would fire on 26 of his 31 lines, including
+   lines that load, and a line that fires on most tracks gets ignored. `src/export/acrays.js` and the refusal wiring (`fromwords.js`,
+   `exportwords.js`) do not land; the replay stays a probe in A's scratch and the room's evidence.
+3. **For L (the discriminator):** compare L's `acs.exe` (sha256, size, date) with D's (22,890,776 B, 2025-06-06, sha256 `0df569c840f8303f…`,
+   CSP present). If they differ, the crash may be L's build. Then, on L, his apron track exported by the branch and loaded in AC is the
+   proof (role 3 moves to L: no track on D is known to crash).
+4. Reader after A's commit: C or B, on the generator diff, the red-first row and byte-equality.
