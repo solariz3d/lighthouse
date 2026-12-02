@@ -98,3 +98,12 @@ shapes (F3, F3b, F4, L262). Build only in a worktree with its own target directo
 install nothing: the running Consonance is never rebuilt or relaunched without his word.
 
 **Lap ids corrected 06:2x (the ledger numbers them; the chair's note, read):** the app's floor copy in main.rs is **L282**, not L280. The cheaper rolling drag is **L280**, not L281. The held-check read is **L281**, not L282. The ledger (`lap.jsonl`, via lap-row.js) is the master; the numbers in this packet's collation above are the wrong ones, kept as trace.
+
+## Ruled 06:5x on L282 (P's read, `handback/p-l282-read-P_2026-12-02.md`, git-blob 6e252616): held, with C5 added
+
+- The heads agree: `chain_state_from` and `headLap` match on 25,836 real-shaped cases, and the 24 h edge holds by the app's
+  clock. O's port is right.
+- **C5 stands:** when every open lap is past the floor, the indicator draws the same idle chip as a ledger that never ran.
+  Two different states read as one (the AMENDMENT 2 class). The fix belongs in the indicator (P §5).
+- **Held, not landed now:** his 06:46 word puts the apron first until he leaves. After that, the same lap adds the indicator's
+  own state for "laps open, none live" (red first in `ui/chain-indicator.test.js`). Then it lands as one with O's f983ba0.
