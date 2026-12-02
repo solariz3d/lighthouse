@@ -101,3 +101,10 @@ TIER: check it — seen at once: yes (research reports); cheap to undo: yes (rea
   jumps, recovery), TORCS / Speed Dreams robots (open-source classical racing lines and speed profiles), GT Sophy, rFactor/iRacing AI
   where documented. For each: how it gets a line and a speed, how it handles air time and recovery, what is open-source and its licence,
   and what we could take.
+
+## Amended 14:1x, order and no AC runs while he sleeps (his words 14:13: "what about when you need to test once the scaffolding is built right? Perhaps should wait for the research to be in before building.")
+- **Research first:** R4's harness PLAN (no runs), R6 and R7 (the librarian's agents), then the librarian's plan. Nothing is built until
+  all of it is in.
+- **No AC launches on D while he sleeps.** A guard on D (scratchpad acload/acguard3.ps1, to 23:00) closes any acs.exe not started through
+  Content Manager, Steam or the AC launcher. The harness may be BUILT, and checked without AC, before he wakes; its first runs wait for him
+  (tonight, on whichever machine he is at), so he can watch the first one start by itself.
