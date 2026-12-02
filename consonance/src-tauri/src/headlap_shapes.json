@@ -1,0 +1,243 @@
+{
+ "about": "L282: the head-lap shapes (pane B, L277 read: F1-F5, L262) shared by main.rs chain_state_tests and chain-status.js headLap; ms epoch; head null = no lap may lead",
+ "shapes": [
+  {
+   "name": "F1 filed over within 24 h: stays head",
+   "now": 1790360000000,
+   "head": "X",
+   "rows": [
+    {
+     "lap": "X",
+     "stage": "chain",
+     "chain": "dispatched",
+     "holder": "panes",
+     "at": 1790352800000
+    },
+    {
+     "lap": "Y",
+     "stage": "chain",
+     "chain": "dispatched",
+     "holder": "panes",
+     "at": 1790354600000
+    },
+    {
+     "lap": "Y",
+     "stage": "chain",
+     "chain": "filed",
+     "holder": "chair",
+     "at": 1790356400000
+    }
+   ]
+  },
+  {
+   "name": "F2 abandoned days ago: skipped",
+   "now": 1790360000000,
+   "head": null,
+   "rows": [
+    {
+     "lap": "X",
+     "stage": "chain",
+     "chain": "dispatched",
+     "holder": "panes",
+     "at": 1789928000000
+    },
+    {
+     "lap": "Y",
+     "stage": "chain",
+     "chain": "dispatched",
+     "holder": "panes",
+     "at": 1790352800000
+    },
+    {
+     "lap": "Y",
+     "stage": "chain",
+     "chain": "filed",
+     "holder": "chair",
+     "at": 1790356400000
+    }
+   ]
+  },
+  {
+   "name": "F3 last row exactly 24 h old: stays head",
+   "now": 1790360000000,
+   "head": "X",
+   "rows": [
+    {
+     "lap": "X",
+     "stage": "chain",
+     "chain": "dispatched",
+     "holder": "panes",
+     "at": 1790273600000
+    },
+    {
+     "lap": "Y",
+     "stage": "chain",
+     "chain": "dispatched",
+     "holder": "panes",
+     "at": 1790352800000
+    },
+    {
+     "lap": "Y",
+     "stage": "chain",
+     "chain": "filed",
+     "holder": "chair",
+     "at": 1790356400000
+    }
+   ]
+  },
+  {
+   "name": "F3b 24 h - 1 ms: stays head",
+   "now": 1790360000000,
+   "head": "X",
+   "rows": [
+    {
+     "lap": "X",
+     "stage": "chain",
+     "chain": "dispatched",
+     "holder": "panes",
+     "at": 1790273600001
+    },
+    {
+     "lap": "Y",
+     "stage": "chain",
+     "chain": "dispatched",
+     "holder": "panes",
+     "at": 1790352800000
+    },
+    {
+     "lap": "Y",
+     "stage": "chain",
+     "chain": "filed",
+     "holder": "chair",
+     "at": 1790356400000
+    }
+   ]
+  },
+  {
+   "name": "F4 24 h + 1 ms: skipped",
+   "now": 1790360000000,
+   "head": null,
+   "rows": [
+    {
+     "lap": "X",
+     "stage": "chain",
+     "chain": "dispatched",
+     "holder": "panes",
+     "at": 1790273599999
+    },
+    {
+     "lap": "Y",
+     "stage": "chain",
+     "chain": "dispatched",
+     "holder": "panes",
+     "at": 1790352800000
+    },
+    {
+     "lap": "Y",
+     "stage": "chain",
+     "chain": "filed",
+     "holder": "chair",
+     "at": 1790356400000
+    }
+   ]
+  },
+  {
+   "name": "F5 last row 50 h old, the filing 10 h after it: skipped against now",
+   "now": 1790360000000,
+   "head": null,
+   "rows": [
+    {
+     "lap": "X",
+     "stage": "chain",
+     "chain": "dispatched",
+     "holder": "panes",
+     "at": 1790180000000
+    },
+    {
+     "lap": "Y",
+     "stage": "chain",
+     "chain": "dispatched",
+     "holder": "panes",
+     "at": 1790198000000
+    },
+    {
+     "lap": "Y",
+     "stage": "chain",
+     "chain": "filed",
+     "holder": "chair",
+     "at": 1790216000000
+    }
+   ]
+  },
+  {
+   "name": "L262 five days on, L276 filed after it: skipped",
+   "now": 1790432000000,
+   "head": null,
+   "rows": [
+    {
+     "lap": "L262",
+     "stage": "chain",
+     "chain": "dispatched",
+     "holder": "panes",
+     "at": 1790000000000
+    },
+    {
+     "lap": "L276",
+     "stage": "chain",
+     "chain": "dispatched",
+     "holder": "panes",
+     "at": 1790360000000
+    },
+    {
+     "lap": "L276",
+     "stage": "chain",
+     "chain": "filed",
+     "holder": "chair",
+     "at": 1790396000000
+    }
+   ]
+  },
+  {
+   "name": "L262 12 h old, L276 filed at 6 h: stays head (the floor's cost)",
+   "now": 1790043200000,
+   "head": "L262",
+   "rows": [
+    {
+     "lap": "L262",
+     "stage": "chain",
+     "chain": "dispatched",
+     "holder": "panes",
+     "at": 1790000000000
+    },
+    {
+     "lap": "L276",
+     "stage": "chain",
+     "chain": "dispatched",
+     "holder": "panes",
+     "at": 1790018000000
+    },
+    {
+     "lap": "L276",
+     "stage": "chain",
+     "chain": "filed",
+     "holder": "chair",
+     "at": 1790021600000
+    }
+   ]
+  },
+  {
+   "name": "an old lap nothing was filed after: stays head",
+   "now": 1790360000000,
+   "head": "X",
+   "rows": [
+    {
+     "lap": "X",
+     "stage": "chain",
+     "chain": "dispatched",
+     "holder": "panes",
+     "at": 1789928000000
+    }
+   ]
+  }
+ ]
+}

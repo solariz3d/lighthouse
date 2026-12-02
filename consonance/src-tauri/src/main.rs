@@ -11354,6 +11354,10 @@ struct ChainState {
 /// of the stream and then taking the newest of what is left resurrects a finished lap from its own
 /// second-to-last row, and does it silently: that row can never stop being the newest non-filed
 /// one, so the lap reads as open forever.
+/// L282: the head-lap floor, `chain-status.js` `STALE_MS`: a lap is passed over as the position only when its last row is more
+/// than this old (and another lap was filed after it). Copied, not shared: the JS side is its master.
+const HEAD_FLOOR_MS: u64 = 24 * 60 * 60 * 1000;
+
 fn chain_state_from(rows: &[serde_json::Value], unreadable: usize, now_ms: u64) -> ChainState {
     let mut newest: Vec<(String, &serde_json::Value)> = Vec::new();
     let mut any_chain_row = false;
@@ -11375,14 +11379,12 @@ fn chain_state_from(rows: &[serde_json::Value], unreadable: usize, now_ms: u64) 
             None => newest.push((lap.to_string(), r)),
         }
     }
-    let mut open: Vec<&serde_json::Value> = newest
-        .into_iter()
-        .map(|(_, r)| r)
-        .filter(|r| r.get("chain").and_then(|v| v.as_str()) != Some("filed"))
-        .collect();
+    let is_filed = |r: &&serde_json::Value| r.get("chain").and_then(|v| v.as_str()) == Some("filed");
+    let newest: Vec<&serde_json::Value> = newest.into_iter().map(|(_, r)| r).collect();
+    let mut open: Vec<&serde_json::Value> = newest.iter().copied().filter(|r| !is_filed(r)).collect();
     open.sort_by_key(|r| std::cmp::Reverse(r.get("at").and_then(|v| v.as_u64()).unwrap_or(0)));
 
-    let Some(row) = open.first() else {
+    if open.is_empty() {
         return ChainState {
             open: false,
             reason: Some(
@@ -11393,7 +11395,53 @@ fn chain_state_from(rows: &[serde_json::Value], unreadable: usize, now_ms: u64) 
             unreadable,
             ..Default::default()
         };
+    }
+
+    // L282, THE HEAD-LAP FLOOR, ported from `chain-status.js` `headLap` (L277, landed bec13fcc) so the app's indicator and the
+    // pulse name the same lap: the position is the newest open lap that no OTHER lap has been filed after its last row, unless
+    // that row is a day old or less at now. A lap's LAST ROW is its newest row of ANY stage that carries an `at`; FILED is a
+    // lap whose newest chain row is `filed`, at that row's `at`. A lap with no `at` is never skipped, and the age must be
+    // strictly over a day, both as in the JS. Without it one unfiled lap (L262, five days) held the position against every lap
+    // filed after it. The shapes both sides are tested on are `headlap_shapes.json`.
+    let mut last: Vec<(&str, u64)> = Vec::new();
+    for r in rows {
+        let (Some(lap), Some(at)) = (r.get("lap").and_then(|v| v.as_str()), r.get("at").and_then(|v| v.as_u64())) else {
+            continue;
+        };
+        match last.iter_mut().find(|(l, _)| *l == lap) {
+            Some(slot) => {
+                if at > slot.1 {
+                    slot.1 = at;
+                }
+            }
+            None => last.push((lap, at)),
+        }
+    }
+    let filings: Vec<(&str, u64)> = newest
+        .iter()
+        .filter(|r| is_filed(r))
+        .filter_map(|r| Some((r.get("lap")?.as_str()?, r.get("at")?.as_u64()?)))
+        .collect();
+    let head = open.iter().copied().find(|o| {
+        let lap = o.get("lap").and_then(|v| v.as_str()).unwrap_or("");
+        let Some(&(_, t)) = last.iter().find(|(l, _)| *l == lap) else { return true };
+        if now_ms.saturating_sub(t) <= HEAD_FLOOR_MS {
+            return true;
+        }
+        !filings.iter().any(|(l, f)| *l != lap && *f > t)
+    });
+    let Some(row) = head else {
+        // Open laps exist and none may lead. Said in the JS side's own words; `also_open` counts them all, none leading.
+        return ChainState {
+            open: false,
+            reason: Some("no live open lap: every open lap has a later lap filed after its last row, which is over a day old".to_string()),
+            also_open: open.len(),
+            self_reported: true,
+            unreadable,
+            ..Default::default()
+        };
     };
+    let row = &row;
     let str_at = |k: &str| row.get(k).and_then(|v| v.as_str()).map(|s| s.to_string());
     let at = row.get("at").and_then(|v| v.as_u64());
     ChainState {
@@ -23229,6 +23277,35 @@ mod chain_state_tests {
         assert!(!none.open);
         assert_eq!(none.reason.as_deref(), Some("no ledger on this machine"));
         fs::remove_dir_all(&root).ok();
+    }
+
+    /// L282, THE HEAD-LAP FLOOR, the same rule as `chain-status.js` `headLap` (L277, landed bec13fcc), on the same shapes:
+    /// `headlap_shapes.json` is read by this test and by the JS side alike (pane B's L277 shapes F1-F5 and L262). A lap is
+    /// skipped as the position only when another lap was filed after its last row AND that row is more than 24 h old at
+    /// now. When no open lap may lead, `open` is false and the reason says why, in the JS side's own words.
+    #[test]
+    fn the_head_lap_floor_agrees_with_chain_status_js_on_the_shared_shapes() {
+        let fixture: serde_json::Value = serde_json::from_str(include_str!("headlap_shapes.json")).unwrap();
+        let shapes = fixture["shapes"].as_array().expect("the fixture carries shapes");
+        assert!(shapes.len() >= 9, "the shared shapes went missing");
+        let mut wrong = Vec::new();
+        for s in shapes {
+            let name = s["name"].as_str().unwrap();
+            let rows: Vec<serde_json::Value> = s["rows"].as_array().unwrap().clone();
+            let now = s["now"].as_u64().unwrap();
+            let want = s["head"].as_str().map(|x| x.to_string());
+            let got = chain_state_from(&rows, 0, now);
+            if got.lap != want || got.open != want.is_some() {
+                wrong.push(format!("{name}: want {want:?}, got open={} lap={:?}", got.open, got.lap));
+            }
+            if want.is_none()
+                && got.reason.as_deref()
+                    != Some("no live open lap: every open lap has a later lap filed after its last row, which is over a day old")
+            {
+                wrong.push(format!("{name}: the reason was {:?}", got.reason));
+            }
+        }
+        assert!(wrong.is_empty(), "the app's head disagrees with chain-status.js:\n{}", wrong.join("\n"));
     }
 
     /// It is a sensor. `chain-status`'s own ledger refutes the axis a verdict would need: L009 sat
