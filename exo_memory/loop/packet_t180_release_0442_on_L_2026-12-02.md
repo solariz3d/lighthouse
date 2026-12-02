@@ -191,3 +191,26 @@ Ring the librarian at each stop and at the end. Nothing is pushed to builder `ma
 - **A's `git commit -a` slip is checked harmless:** `git show --stat 0fe8e3c` lists exactly the 13 files A's proof names
   (librarian, read). Noted, not repeated.
 - **B reads Q1 now, on 5a15701,** as "Ruled 01:1x" and "Ruled 01:4x" say.
+
+## Ruled 02:1x, after B's Q1 read (`handback/p-l275-read-q1-B_2026-12-02.md`, git-blob 797903f2; §1, §4 read): THE LANDING STARTS
+
+Every reader is CLEAN: L274 (ruled 00:3x, C's six lines to apply), Q1 5a15701 (B), Q3 52964f60 (C), Q4 86764f2 (B).
+1. **P:** on `main` 98ff3b0, squash each branch in order with a plain message ("Ruled 01:5x"):
+   - L274 fd81ec2 plus C's six lines (00:3x);
+   - then Q1 5a15701;
+   - then Q3 52964f60.
+2. **O rebases Q4 (8db0817..86764f2) onto that tip.**
+   - B's trial merge names 7 conflicted files (§4). In each, Q1's code and Q4's wording must both survive.
+   - Take neither side wholesale: Q1's side still carries the base's quotes.
+   - Also put back "z-fighting" at `test/export_apron.test.js:528` (B's Q4d nit).
+   - Prove it with the strip proof against the Q1+Q3 tip, plus B's Q4 grep and the quote net on the merged tree. Then P
+     squashes it.
+3. **P runs the rest of the landing as written** (steps 2–7):
+   - before the suite, grep the added lines of all four squashes for lap ids, room paths and quotes of him;
+   - the whole suite once;
+   - his tracks;
+   - 0.4.42 with plain notes, and B reviews the release commit;
+   - push, tag, release;
+   - edit the v0.4.40 and v0.4.41 notes;
+   - install on L with `.before-l275-0441`. Not launched.
+- B's two nits stay as they are (both are honest to one decimal; the 0° wheel line is A's known §4 item, for later).
