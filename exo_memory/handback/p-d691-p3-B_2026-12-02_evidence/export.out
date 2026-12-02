@@ -1,0 +1,7 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+{"label":"F1-lap","mode":"lap","closed":true,"warnings":0,"wrote":["fast_lane.ai:23024","t180_profile.csv:67887"]}
+{"label":"F2-lap","mode":"lap","closed":true,"warnings":0,"wrote":["fast_lane.ai:23024","t180_profile.csv:67887"]}
+{"label":"F7-test","mode":"test","closed":false,"warnings":0,"wrote":["fast_lane.ai:5084","t180_profile.csv:17217"]}
+{"label":"F8-test","mode":"test","closed":false,"warnings":0,"wrote":["fast_lane.ai:4716","t180_profile.csv:13061"]}
+{"label":"fxloop-lap","mode":"lap","closed":true,"warnings":0,"wrote":["fast_lane.ai:423224","t180_profile.csv:1388610"]}
+DONE

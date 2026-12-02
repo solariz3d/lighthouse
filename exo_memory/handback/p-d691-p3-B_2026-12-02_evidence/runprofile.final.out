@@ -1,0 +1,51 @@
+F1-lap: 1491 rows (file 1491), closed, parsed in 76 ms
+  skill 0.95: target 218.0-576.4 km/h; floor rows 0, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  skill 0.5: target 114.8-313.4 km/h; floor rows 0, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  skill 0.1: target 22.9-62.7 km/h; floor rows 0, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  locate: 400 finds and 200 points, 0 wrong; worst distance error 0.0000 m
+  tracking: 1838 steps, back 0, jumps over 2 rows 0, off-line distance wrong 0
+  closed line: pointAt(n + 3) is row 4
+F7-test: 391 rows (file 391), open, parsed in 18 ms
+  skill 0.95: target 158.2-703.7 km/h; floor rows 3, air rows 70; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  skill 0.5: target 158.2-703.7 km/h; floor rows 3, air rows 70; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  skill 0.1: target 32.2-703.7 km/h; floor rows 3, air rows 70; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  locate: 400 finds and 200 points, 0 wrong; worst distance error 0.0000 m
+  tracking: 480 steps, back 0, jumps over 2 rows 0, off-line distance wrong 0
+  open line: pointAt past the end is the last row
+F8-test: 301 rows (file 301), open, parsed in 13 ms
+  skill 0.95: target 0.0-441.2 km/h; floor rows 0, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  skill 0.5: target 0.0-232.2 km/h; floor rows 0, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  skill 0.1: target 0.0-46.4 km/h; floor rows 0, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  locate: 400 finds and 200 points, 0 wrong; worst distance error 0.0000 m
+  tracking: 369 steps, back 0, jumps over 2 rows 0, off-line distance wrong 0
+  open line: pointAt past the end is the last row
+F2-lap: 1491 rows (file 1491), closed, parsed in 69 ms
+  skill 0.95: target 218.0-576.4 km/h; floor rows 0, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  skill 0.5: target 114.8-313.4 km/h; floor rows 0, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  skill 0.1: target 22.9-62.7 km/h; floor rows 0, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  locate: 400 finds and 200 points, 0 wrong; worst distance error 0.0000 m
+  tracking: 1838 steps, back 0, jumps over 2 rows 0, off-line distance wrong 0
+  closed line: pointAt(n + 3) is row 4
+fxloop-lap: 27592 rows (file 27592), closed, parsed in 1350 ms
+  skill 0.95: target 201.9-921.5 km/h; floor rows 3579, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  skill 0.5: target 106.3-485.0 km/h; floor rows 3579, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  skill 0.1: target 21.3-97.4 km/h; floor rows 3579, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  locate: 400 finds and 200 points, 0 wrong; worst distance error 0.0002 m
+  tracking: 34062 steps, back 0, jumps over 2 rows 0, off-line distance wrong 0
+  closed line: pointAt(n + 3) is row 4
+  ok   a speed of 500 over a ceiling of 300: target 300.0 km/h
+  ok   a flight into a landing at 100: air rows off the landing's target by at most 0.000 km/h
+  ok   a flight landing into a floor of 300: air rows off 300 by at most 0.000 km/h
+  ok   a bad header: refused (header is not "s_m,x,y,z,speed_kmh,floor_kmh,ceiling_kmh,air,holds")
+  ok   an empty file: refused (empty file)
+  ok   a short row: refused (line 3: 8 fields, 9 expected)
+  ok   a non-number: refused (line 3: field 9 is not a number)
+  ok   a gap in s: refused (line 3: s_m is not 1 m after the row before)
+  ok   a negative speed: refused (line 3: a negative speed)
+  ok   air = 2: refused (line 3: air and holds must be 0 or 1)
+  ok   one row: refused (fewer than 2 rows)
+  ok   nan in a field: refused (line 3: field 2 is not a number)
+  ok   1e999 in a field: refused (line 3: field 5 is not a number)
+  ok   CRLF line ends: parsed, 5 rows
+  ok   a trailing blank line: parsed, 5 rows
+all checks pass

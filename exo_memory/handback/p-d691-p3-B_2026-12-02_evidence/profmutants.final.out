@@ -1,0 +1,16 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+caught       the ceiling clamp dropped  (FAIL a speed of 500 over a ceiling of 300: target 500.0 km/h)
+caught       the climb pass dropped  (FAIL invariants at skill 0.95)
+caught       the braking pass dropped  (FAIL invariants at skill 0.95)
+caught       the braking pass goes under the floor  (FAIL invariants at skill 0.95)
+caught       the skill not applied  (FAIL invariants at skill 0.95)
+caught       closed and open swapped  (FAIL read as open, the export says closed)
+caught       the segment side flipped  (FAIL tracking)
+caught       an open line wraps at its end  (FAIL an open line does not stop at its last row)
+caught       the header unchecked  (FAIL a bad header: parsed, 5 rows)
+caught       the s gap unchecked  (FAIL a gap in s: parsed, 4 rows)
+caught       the floor read in km/h  (FAIL row 200 read as x 0 speed 321.3, file 0 321.3)
+caught       a flight brakes  (FAIL a flight into a landing at 100: air rows off the landing's target by at most 17.847 km/h)
+caught       the climb counts air metres  (FAIL a flight landing into a floor of 300: air rows off 300 by at most 1.733 km/h)
+caught       nan accepted  (FAIL nan in a field: parsed, 5 rows)
+t180_profile.lua: applied 14 / caught 14 / NOT APPLIED 0
