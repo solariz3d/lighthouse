@@ -78,7 +78,7 @@ function laps(rows, { since = 0, offMin = -new Date().getTimezoneOffset(), readP
 
 // ── Amended 11:4x, item 3: the registered falsifier (packet_room_tier_gate_2026-12-02.md) ─────────────────────────────────────────────────
 // Erosion shows as a number: per tier, how many landed laps came back wrong. A lap LANDED when a hand-back ring names it after a dispatch of it;
-// its tier is the one its last dispatch before that ring states (a TIER line in the dispatch, else its packet's top TIER line, else the words
+// its tier is the one its dispatches up to that ring state, and the latest landing before a fix decides it (a TIER line in the dispatch, else its packet's top TIER line, else the words
 // "just do it", "check it", "prove it", in that order). It CAME BACK WRONG when a dispatch after it landed has a sentence with "fix" in it that
 // names it: a fix lap naming an earlier one, or the lap reopened to fix itself. More than 1 in 5 just-do-it laps wrong over the window (a month by default) means the line between the tiers is in the wrong
 // place: it moves, and he is told with the count.
@@ -97,10 +97,12 @@ function dispatchTier(body, readPacket) {
 
 /** Per tier: { landed, wrong, laps, wrongLaps } over the rows at or after `since`. rows as laps(); readPacket(name) -> text or null. */
 function wrongCounts(rows, { since = 0, readPacket = () => null } = {}) {
-  const lapsSeen = new Map();   // lap -> { tier, landedAt }
+  // lap -> { pending: the tier its dispatches state so far, tier: the tier it last landed at, landedAt: its first landing, wrongTier: the tier it
+  // had landed at when a fix first came back to it }. A lap cut down mid-lap and landed again counts at the cut-down tier (D686: landed 15:59
+  // untiered, cut to JUST DO IT 16:33, landed 16:35, fixed 17:37).
+  const lapsSeen = new Map();
   const out = {};
   for (const t of ['just do it', 'check it', 'prove it', 'unknown']) out[t] = { landed: 0, wrong: 0, laps: [], wrongLaps: [] };
-  const wrong = new Set();
   for (const r of rows) {
     if (!r || r.pane !== 'chair' || typeof r.ts !== 'number' || r.ts < since) continue;
     const text = String(r.text || '');
@@ -112,21 +114,29 @@ function wrongCounts(rows, { since = 0, readPacket = () => null } = {}) {
       for (const s of body.split(/(?<=[.;!?])\s+|\r?\n/)) {
         if (!FIX.test(s)) continue;
         // its own id counts too: a landed lap reopened to fix itself ("D730 same lap: fix …") came back wrong; a fix before landing does not count
-        for (const m of s.matchAll(LAP_ALL)) { const y = lapsSeen.get(m[1]); if (y && y.landedAt != null && y.landedAt < r.ts) wrong.add(m[1]); }
+        for (const m of s.matchAll(LAP_ALL)) {
+          const y = lapsSeen.get(m[1]);
+          if (y && y.landedAt != null && y.landedAt < r.ts && y.wrongTier === undefined) y.wrongTier = y.tier;
+        }
       }
-      const cur = lapsSeen.get(lap) || { tier: null, landedAt: null };
-      if (cur.landedAt == null) cur.tier = dispatchTier(body, readPacket) || cur.tier;   // the last dispatch before it landed
+      const cur = lapsSeen.get(lap) || { pending: null, tier: null, landedAt: null, wrongTier: undefined };
+      cur.pending = dispatchTier(body, readPacket) || cur.pending;
       lapsSeen.set(lap, cur);
       continue;
     }
     const g = RING.exec(text);
-    if (g) for (const [lap, v] of lapsSeen) if (v.landedAt == null && new RegExp(`\\b${lap}\\b`).test(g[2])) v.landedAt = r.ts;
+    if (g) for (const [lap, v] of lapsSeen) {
+      if (!new RegExp(`\\b${lap}\\b`).test(g[2])) continue;
+      v.tier = v.pending || v.tier;             // the tier it landed at, this time
+      if (v.landedAt == null) v.landedAt = r.ts;
+    }
   }
   for (const [lap, v] of lapsSeen) {
     if (v.landedAt == null) continue;
-    const c = out[v.tier || 'unknown'];
+    const wrong = v.wrongTier !== undefined;
+    const c = out[(wrong ? v.wrongTier : v.tier) || 'unknown'];
     c.landed++; c.laps.push(lap);
-    if (wrong.has(lap)) { c.wrong++; c.wrongLaps.push(lap); }
+    if (wrong) { c.wrong++; c.wrongLaps.push(lap); }
   }
   return out;
 }

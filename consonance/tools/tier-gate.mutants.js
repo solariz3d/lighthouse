@@ -86,10 +86,12 @@ const MUTANTS = [
   ['any title mentioning a release is a release packet', SRC, "const RELEASE_TITLE = /\\brelease\\s+v?\\d+\\.\\d+(?:\\.\\d+)?\\b/i;", "const RELEASE_TITLE = /\\brelease/i;"],
   // ---- Amended 11:4x: tier-time.js, the registered falsifier ----
   ['a fix sentence is not needed', 'tier-time.js', "        if (!FIX.test(s)) continue;\n", ""],
-  ['a lap that never landed counts as wrong', 'tier-time.js', "y && y.landedAt != null && y.landedAt < r.ts) wrong.add", "y) wrong.add"],
+  ['a lap that never landed counts as wrong', 'tier-time.js', "if (y && y.landedAt != null && y.landedAt < r.ts && y.wrongTier === undefined)", "if (y && y.wrongTier === undefined)"],
   ['the line moves at 1 in 5 exactly', 'tier-time.js', "j.wrong / j.landed > WRONG_MAX;", "j.wrong / j.landed >= WRONG_MAX;"],
   ['the line moves only past 1 in 2', 'tier-time.js', "const WRONG_MAX = 1 / 5;", "const WRONG_MAX = 1 / 2;"],
-  ['the tier is the first dispatch, not the one that landed', 'tier-time.js', "      if (cur.landedAt == null) cur.tier = dispatchTier(body, readPacket) || cur.tier;", "      if (cur.tier == null) cur.tier = dispatchTier(body, readPacket);"],
+  ['the tier is the first dispatch, not the one that landed', 'tier-time.js', "      cur.pending = dispatchTier(body, readPacket) || cur.pending;", "      cur.pending = cur.pending || dispatchTier(body, readPacket);"],
+  ['the tier is set at the first landing only (D686 hides as unknown)', 'tier-time.js', "      v.tier = v.pending || v.tier;", "      if (v.landedAt == null) v.tier = v.pending || v.tier;"],
+  ['a wrong lap counts at the tier it has at the end, not when the fix came', 'tier-time.js', "    const c = out[(wrong ? v.wrongTier : v.tier) || 'unknown'];", "    const c = out[v.tier || 'unknown'];"],
 ];
 
 function tree() {

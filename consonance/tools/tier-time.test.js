@@ -122,3 +122,23 @@ test('came back wrong means after landing: a lap reopened to fix itself counts, 
   assert.deepStrictEqual(c['just do it'].wrongLaps, ['D730'], 'D730 reopened to fix itself after landing; D731 was fixed before it landed');
   assert.strictEqual(c['prove it'].landed, 0);
 });
+
+test('a lap that lands, is cut down to just do it, lands again and then comes back for a fix came back wrong as just do it (D686, read on the board)', () => {
+  const rows = [
+    chair('15:50:51', 'chair injected (chair: m) -> c88 [delivered and received]: D686: the stream overlay draws Coast wrong.'),
+    chair('15:59:05', 'call_librarian O -> LIB [Received]: "D686 done: exo_memory/handback/p-d686-overlay-minimap-O_2026-12-02.md"'),
+    chair('16:33:13', 'chair injected (chair: m) -> c88 [delivered and received]: D686 same lap, NOW, and JUST DO IT.'),
+    chair('16:35:46', 'call_librarian O -> LIB [Received]: "D686 cut down: overlay 292d615, restarted"'),
+    chair('17:37:34', 'chair injected (chair: m) -> c88 [delivered and received]: D686 same lap: two overlay fixes. He is ON STREAM now.'),
+  ];
+  const c = T.wrongCounts(rows, {});
+  assert.deepStrictEqual(c['just do it'].wrongLaps, ['D686'], 'its tier is the one it last landed at before the fix');
+  assert.strictEqual(c.unknown.landed, 0);
+  assert.strictEqual(T.verdict(c).move, true);
+  // raised after the fix and landed again: it still came back wrong as just do it, the tier it had when the fix came
+  const raised = rows.concat([
+    chair('17:50:00', 'chair injected (chair: m) -> c88 [delivered]: D686 same lap: prove it from here.'),
+    chair('17:55:00', 'call_librarian O -> LIB [Received]: "D686 proved"'),
+  ]);
+  assert.deepStrictEqual(T.wrongCounts(raised, {})['just do it'].wrongLaps, ['D686']);
+});
