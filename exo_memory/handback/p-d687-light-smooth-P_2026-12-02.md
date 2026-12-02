@@ -198,4 +198,23 @@ temp folder listing → 0.
 
 BASE: C:\consonance-scratch\p-d681 26a770e3b
 NEXT: librarian: read this and the six pictures before he sees them; then, by the packet's plan default, O (the overlay)
-and Part 2 (the builder thumbnail) take the drawing, unless this output says otherwise, and it does not.
+and Part 2 (the builder thumbnail) take the drawing, unless this output says otherwise; §9 says otherwise for the overlay's stroke tracks only.
+
+## 9. Amended 16:19Z: O's D686 landed while this was written, and it changes §5 for the overlay
+
+checked: room `8c6b58247` (O, D686 amended) → `exo_memory/handback/p-d686-overlay-minimap-O_2026-12-02.md:169-179`.
+The overlay now also draws **stroke maps**, traced from map.png into one open stroke per branch, with heights. That
+hand-back's line 221 gives 140 strokes and 21.1 km on its real track.
+
+**This module lays out one line only** (`map.pts`). So for a stroke-source track the overlay cannot take it as it
+stands. What it needs:
+- `layout` takes `lines: [[…], …]`, each open, with the depth range and fit shared across all of them;
+- over-passes are found between strokes as well as within one;
+- the casing is one path per stroke.
+
+inferred: the painter needs little change, since it already draws by sample ranges; the work is in `layout`. Not
+sized, not started.
+
+The packet's plan default ("the overlay (O) and the builder thumbnail (Part 2) take the drawing, unless the output says
+otherwise") therefore holds **for racing-line tracks and for the builder**. For the overlay's stroke tracks it waits on
+that multi-line layout, which is a routing call for the chair.
