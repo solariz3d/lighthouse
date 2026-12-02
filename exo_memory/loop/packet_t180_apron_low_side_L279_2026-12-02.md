@@ -42,3 +42,29 @@ at most 30°.
 
 Heavy-run for any build or run (`--status` first). No build while his app is open. Check `tasklist` for
 t180-track-builder.exe; read-only geometry code in node is fine. Nothing pushed.
+
+## Ruled 05:5x, his answer "i think option 1 right?": the build (A builds, C reads)
+
+**The rule, exactly:** for each side, compute both of these and lay the apron at whichever falls FURTHER below the road's
+edge:
+- (a) 0.4.42's: the set slope measured from level, with its existing cap;
+- (b) v0.4.41's: the set slope measured in the road's frame, from the section lateral.
+
+So the high side of a bank keeps 0.4.42's level, and the low side gets back v0.4.41's catch. On an unbanked road (a) and (b)
+are equal, so nothing changes. Saved tracks need no migration: the field means the same.
+
+**A builds,** on a branch in a worktree from builder main 2406936:
+- **Red first, on his track (A's copy):**
+  - at s 600 and s 1000 the low side falls at least v0.4.41's value below the edge surface (C's table);
+  - the high side equals 0.4.42's to 0.001°.
+  - Plus B's Q1 banked fixture, both signs of bank, and an unbanked road (byte-equal to 0.4.42).
+- Re-render A's mid-bank picture on the fix, beside the 0.4.42 one.
+- The menu text and the Changed line say it plainly: "level where that drops away from the road; on the low side of a bank,
+  at least the road's own fall". There is no quote of him and no lap id.
+- Run the apron and underskin test files alone, under heavy-run. Name the counts.
+- Above 30° of bank the high side still rises above level (A's finding). That is the hull's cap and is NOT this fix. It goes
+  under Known issues.
+
+**C reads** A's branch, varying the check: C's own stations, the mirrored track, and an unbanked track byte-equal.
+
+The release is decided after C's CLEAN. The librarian tells him first.
