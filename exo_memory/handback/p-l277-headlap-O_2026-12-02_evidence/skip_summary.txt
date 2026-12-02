@@ -1,0 +1,24 @@
+episodes [33m177[39m next row is filed/void (abandoned, then closed) [33m77[39m LIVE episodes [33m100[39m { n: [33m100[39m, median: [33m6[39m, p90: [33m89[39m, max: [33m1443[39m } of them panes held [33m88[39m { n: [33m88[39m, median: [33m7[39m, p90: [33m86[39m, max: [33m1443[39m } and the old rule had them as head [33m53[39m
+next stage of the live ones {
+  dispatched: [33m5[39m,
+  [32m'return-leg'[39m: [33m6[39m,
+  [32m'handbacks-in'[39m: [33m5[39m,
+  opened: [33m5[39m,
+  working: [33m79[39m
+}
+since 11-01: [33m79[39m
+  L229 by L230 2026-11-25T08:38 -> 2026-11-25T08:38 0min working panes oldHead [33mtrue[39m
+  L233 by L232 2026-11-25T09:03 -> 2026-11-25T09:20 17min working panes oldHead [33mtrue[39m
+  L236 by L235 2026-11-25T10:58 -> 2026-11-25T10:58 0min working panes oldHead [33mtrue[39m
+  L250 by L252 2026-11-26T12:05 -> 2026-11-26T12:05 0min working panes oldHead [33mtrue[39m
+  L251 by L252 2026-11-26T12:05 -> 2026-11-26T12:28 23min working panes oldHead [33mfalse[39m
+  L250 by L249 2026-11-26T12:09 -> 2026-11-26T12:21 12min working panes oldHead [33mtrue[39m
+  L255 by L250 2026-11-26T12:44 -> 2026-11-26T13:31 47min working panes oldHead [33mfalse[39m
+  L256 by L251 2026-11-26T12:56 -> 2026-11-26T13:01 5min working panes oldHead [33mtrue[39m
+  L256 by L254 2026-11-26T13:20 -> 2026-11-26T13:20 0min working chair oldHead [33mtrue[39m
+  L258 by L260 2026-11-27T09:53 -> 2026-11-27T10:01 8min working panes oldHead [33mtrue[39m
+  L264 by L263 2026-11-27T10:25 -> 2026-11-27T10:25 0min working panes oldHead [33mtrue[39m
+  L265 by L264 2026-11-27T11:46 -> 2026-11-27T11:46 0min working panes oldHead [33mtrue[39m
+live episodes [33m100[39m that a 24 h guard would still skip [33m1[39m
+  L182 last 2026-11-12T10:11 next 2026-11-13T10:15 working panes
+abandoned episodes [33m77[39m still caught by the guard (last row >24h before its closing) [33m30[39m

@@ -1,0 +1,48 @@
+TAP version 13
+# Subtest: L277 THE BAR: an old lap left dispatched is NOT the head once a newer lap is filed after it (owedVisit and line agree)
+not ok 1 - L277 THE BAR: an old lap left dispatched is NOT the head once a newer lap is filed after it (owedVisit and line agree)
+  ---
+  duration_ms: 13.2012
+  type: 'test'
+  location: 'C:\\Consonance\\lh-wt-o-l277\\consonance\\tools\\chain-status.test.js:2003:1'
+  failureType: 'testCodeFailure'
+  error: 'the unfiled old lap captured the round: {"lap":"L262","holder":"panes","state":"owing","examined":2,"round":["A","B"],"owing":["B"],"in":1,"unconfirmed":0,"fused":0,"undelivered":[],"refusedUnresolved":0,"pointers":{}}'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'L262'
+  actual: 'L262'
+  operator: 'notStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Consonance\lh-wt-o-l277\consonance\tools\chain-status.test.js:2007:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.start (node:internal/test_runner/test:1191:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17)
+  ...
+# Subtest: L277 no false skip: with nothing filed after it, the old lap is still the head and its round is still counted
+ok 2 - L277 no false skip: with nothing filed after it, the old lap is still the head and its round is still counted
+  ---
+  duration_ms: 12.46
+  type: 'test'
+  ...
+# Subtest: L277 a lap opened AFTER the filing is the head, and its round starts at that filing
+ok 3 - L277 a lap opened AFTER the filing is the head, and its round starts at that filing
+  ---
+  duration_ms: 5.4566
+  type: 'test'
+  ...
+# Subtest: L277 the skipped lap is still OPEN and still named stale: only the head choice changed
+ok 4 - L277 the skipped lap is still OPEN and still named stale: only the head choice changed
+  ---
+  duration_ms: 2.4697
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 104.2868
