@@ -161,3 +161,108 @@ stays in `$S/calib_list.local.txt`, local only.
      AC on L simply a different build from AC on D?
 3. If the chair wants something in the export meanwhile, a **warning, not a refusal**: name the points where the replay finds a miss and
    leave the line in. Lines that load today keep loading, and he sees where to look if one crashes.
+
+## §6 The generator fix, as ruled (written 16:0xZ; the ruling is the packet's "Ruling on A's stop", 1bcd23f2)
+
+Landed on branch only: builder `d685-ai-line-guard-a` at **da00342**, pushed.
+
+    checked: git ls-remote origin refs/heads/d685-ai-line-guard-a → da00342e17686c27d6b9705c3d19c9e3e5b2e46d (= HEAD, 16:03Z)
+    checked: git log --oneline 2406936..HEAD → one commit, da00342
+
+**What it is.** `src/export/ailine.js` `endsIn`, for open lines only (`opts.open`, the test export): the line starts on the first station
+at least `END_IN_M` = 1.5 m into the road (0.6 m reach + 0.01 m doubt + 0.89 m margin; the start pitched up to 66° still leaves 0.61 m in
+plan), and ends on the last station at least 1.5 m before the road's end when its last point would sit closer. An open road too short for
+both is refused by name, `TOO_SHORT`. A closed line is not touched. No refusal and no warning in the export: `acrays.js`, `fromwords.js`
+and `exportwords.js` are not in the commit (`acrays.js` is a probe at `$S/d685/acrays.probe.js` and untracked in the base worktree).
+
+**For the reader, one judgment to make:** the comment and the CHANGELOG describe AC's load look in plain behaviour (2 m above each point,
+0.6 m to each side, square to the step from the point before). No names, addresses or offsets from the disassembly are in the repo. I read
+the ruling's "0.6 m of reach … a plain-words comment" as allowing that; item 5 is strict, so judge whether it does.
+
+### 6.1 Red first (checked)
+
+    checked: base worktree (2406936) + the new test file, node --test test/ailine_vertical.test.js → tests 14, pass 9, fail 5
+    checked: same on da00342's tree → tests 14, pass 14, fail 0
+
+The 5 failing on 2406936: the four L283 rows and the amended climb-80° row. Rows 11 and 12 fail on 2406936 because 7 of 16 directions
+around point 0 (202.5° to 337.5°) find no road within 0.61 m, on F7 (a hill and a jump) and on F5 (flat, banked 30°).
+`$S/d685/lastpt.js` → on 2406936 F5's last point also has 8 bare directions, F7's none; on the branch all four ends have none.
+The base worktree's copy of the test file is reverted (`git status --short` there → only `?? src/export/acrays.js`).
+
+**One existing row amended by name** (`test/ailine_vertical.test.js`, "a climb to 80°…"): its open line now starts on station 2 (2.09 m in),
+not station 0. Its rule, that the vertical bar moves nothing on that climb, is unchanged and still asserted.
+
+### 6.2 Closed lines byte-equal; open lines, exactly which bytes moved (checked)
+
+Instrument: `$S/d685/bytecmp2.js`, output `$S/d685/bytecmp2.out`. It builds each document once per mode with the base tree, captures
+the input to `generateAiLine`, and runs the branch's `generateAiLine` + `encodeAiLine` on that same input. Only `src/export/ailine.js`
+differs under `src/` and `app/` (`git diff --stat 2406936 -- src app`). Every row checks that the capture is faithful: the base tree's
+own call on the captured input reproduces the build's bytes. Faithful on 42 of 42 rows (`grep -c 'faithful false'` → 0).
+
+- **Closed, the fixtures:** F1, F2, ELYSIUM and the stadium are **BYTE-EQUAL**. finish-banked's closed build is refused on 2406936 itself
+  (the base build fails before any line; not this change).
+- **Closed, his 26 readable copies:** **9 BYTE-EQUAL, 0 different**. 1 (t14) has a closed build that is refused on 2406936 itself. 16 are
+  open documents.
+  - t27 does not open on 2406936: schema 3, `BAD_DOC`; it was never compared.
+  - The copies are B's, in `C:/consonance-scratch/b-d680/his`, read only, and I did not delete them (they are B's).
+- **Open (the test export), all 12 open fixtures + 4 closed fixtures' test exports + 26 copies:**
+  - The point count is unchanged on every row (`points changed` → 0). Point 0 moved 2.000 m on every row (1.999 m on the stadium):
+    station 0 → station 1.
+  - The last point moved only where it sat closer than 1.5 m to the end: 1.982 to 2.000 m on t02–t05, t06, t10–t12, t16, t18 and on F3, F4,
+    F5, F8, level-end and the stadium; 0.000 m elsewhere.
+  - Every interior position is byte-identical (`interior false` → 0).
+  - Every length field from point 1 on moved: lengths now count from the new start. Each sits within 0.0065 m of the old value minus the
+    start's shift. The largest are the stadium (100 km, 6.5 mm, under float32's step of 7.8 mm there) and t14 (1.0 mm); every other row is
+    ≤ 0.2 mm.
+  - Extra records changed at the moved points and their neighbours: [0], or [0, n-2, n-1], or [0, 1] (t14, the stadium also
+    [0,1,n-2,n-1]). That is my reading of the field layout I used, `inferred:` a record that reads its neighbour.
+  - The file size is unchanged on every row.
+- **The whole export folder, the app's own pin:** export-isolated's open TEST export moved `8c49973d829104e6` → `6535d6833a570f92`.
+  - `$S/d685/openpin.js`, base vs branch, file by file: of its 11 files only `ai/fast_lane.ai` changed, at the same size (13,364 B).
+    Its first point moved 2.000 m, 145 points before and after, the last point unchanged.
+  - The lap pin `a5eef6d390282bc0` is unchanged (closed, with a pit lane: the whole folder byte-equal).
+  - Both files' open pins are amended by name with that comment (`app/test/export-isolated.test.js`,
+    `app/test/export-isolated-page.test.js`).
+
+### 6.3 Tests and the harness (checked)
+
+    checked: heavy-run + memguard, 28 files (every test/ and app/test/ file that builds an export or reads the AI line, harnesses aside),
+             --test-concurrency=4 → tests 407, pass 403, fail 4
+    checked: the 4 were export-isolated's open pin (rows 1, 2 and the page's row 1 with its parent); amended as 6.2 says, then
+             node --test app/test/export-isolated.test.js app/test/export-isolated-page.test.js → tests 11, pass 11, fail 0, skipped 0
+    checked: heavy-run + memguard, node --test test/ailine_vertical_mutation.test.js WHOLE → tests 19, pass 19 (CONTROL + 18 mutants)
+
+**Mutation, `ailine_vertical_mutation.test.js` (the only harness naming `ailine.js`): applied 18 / caught 18 / NOT APPLIED 0.**
+- The 11 older mutants V1–V10 are each still caught.
+- The 7 new ones (`endsIn`), with the rows that failed of 14:
+  - V11 END_IN_M 0: 5;
+  - V12 END_IN_M 0.6: 3;
+  - V13 ends not moved: 5;
+  - V14 closed line moved too: 3;
+  - V15 one station short: 4;
+  - V16 last point not pulled back: 2;
+  - V17 too-short road not refused: 1.
+- F5 and F7 were added to its copy list. Every require of the test file is under the copied src, tools, app and scripts (checked by grep).
+- No other harness anchors on a line I changed (`grep` for the old pin and `END_IN_M` across test/, app/test/, scripts/, tools/).
+- The rest of the 28-file run was green. I did not run the full suite: that is the landing pane's.
+
+### 6.4 Scans and the push (checked)
+
+- added lines (119) keyscan → hits 0; the commit message keyscan → hits 0; credential regex → 0; email → 0; local paths → 0;
+- privacyScan(origin, HEAD) → ok, found [];
+- push-gate (the hook on git push) let it through; ls-remote as above.
+- One name hit in the added lines: ELYSIUM's fixture name, on the existing harness line I extended. It is his own track's fixture, already
+  in the repo.
+
+### 6.5 Corrections to myself, this section
+
+- My first byte comparison (`bytecmp.js`, 5 full builds per document) took the fixtures' relative paths against the wrong working
+  directory: 16 rows failed before reading a file. I stopped it after 2 copies and reran everything with `bytecmp2.js`, faster and with
+  absolute paths. The 2 copies it did finish agree with `bytecmp2`.
+- I said "27 files" for the touched run; it was 28.
+- A comment I wrote said point 0 moved one station before I had measured it for that export. I measured it (2.000 m), then kept it.
+
+### 6.6 What this does not settle
+
+Whether the point-0 miss was the cause of L's crash is untested: role 3 (his load in AC of an open export from this branch) has moved to L.
+The ELYSIUM-family miss at 2942/2943, x21's at 313 and x23/x24's at 915 are closed lines, untouched here by the ruling's design.
