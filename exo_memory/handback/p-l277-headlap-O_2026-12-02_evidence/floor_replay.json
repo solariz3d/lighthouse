@@ -1,0 +1,18 @@
+{
+ "live": 100,
+ "kept": 99,
+ "notKept": [
+  {
+   "lap": "L182",
+   "by": "L180",
+   "lastRow": "2026-11-12T10:11:46.639Z",
+   "filedAt": "2026-11-12T10:12:10.138Z",
+   "nextRow": "2026-11-13T10:15:27.941Z",
+   "nextStage": "working",
+   "holder": "panes",
+   "silentH": 24.06,
+   "headAfterFiling": "L182",
+   "headBeforeNextRow": null
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+consonance/tools/chain-status.test.js # tests 177 # pass 177 # fail 0 
+consonance/tools/lap-row.test.js # tests 142 # pass 142 # fail 0 
+consonance/tools/ask.test.js # tests 42 # pass 42 # fail 0 
+consonance/ui/chain-indicator.test.js # tests 1 # pass 1 # fail 0 

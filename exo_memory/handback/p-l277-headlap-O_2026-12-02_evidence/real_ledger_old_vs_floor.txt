@@ -1,0 +1,5 @@
+OLD (aa5c2c3e):
+{"lap":"L262","holder":"panes","state":"owing","examined":6,"round":["A","B","C","E","O","P"],"owing":["A","C","E","O"],"in":2,"unconfirmed":0,"fused":0,"undelivered":[],"refusedUnresolved":0,"pointers":{"A":"exo_memory/handback/p-l275-q1-apron-level-A_2026-12-02.md","B":"exo_memory/handback/p-l275-release-review-B_2026-12-02.md","C":"exo_memory/handback/p-l274-read-C_2026-12-02.md","O":"exo_memory/handback/p-l275-q4-comments-O_2026-12-02.md","P":"exo_memory/handback/p-l262-test-install-P_2026-11-27.md"}}
+
+FLOOR (3fdc035):
+{"state":"n/a","why":"no live open lap: every open lap has a later lap filed after its last row, which is over a day old"}
