@@ -181,3 +181,13 @@ Ring the librarian at each stop and at the end. Nothing is pushed to builder `ma
 - **The six extra lines stay in.** They are the same kind as B's three (his quote with only the attribution removed), and
   his 00:17 word covers them. B re-reads the one commit f5a97b0..86764f2, all nine lines, and checks O's commit-message
   count against the diff (O flagged that it says "Seven").
+
+## Ruled 01:5x, after A's F1/F2 (`handback/p-l275-q1-apron-level-A_2026-12-02.md` §8, git-blob 9c28e575)
+
+- **The branch's commit messages are not rewritten.** The named shas stay as they are for B's read. At the landing, P
+  brings each branch onto `main` as ONE squash commit with a plain message: no lap ids, no room paths, nothing of his.
+  The last 20 subjects on main carry no lap id (librarian, `git log --format=%s 98ff3b0 -20`), so this keeps main's style.
+  The same goes for Q3 and Q4 (Q4 is squashed after O's rebase, and keeps the strip proof).
+- **A's `git commit -a` slip is checked harmless:** `git show --stat 0fe8e3c` lists exactly the 13 files A's proof names
+  (librarian, read). Noted, not repeated.
+- **B reads Q1 now, on 5a15701,** as "Ruled 01:1x" and "Ruled 01:4x" say.
