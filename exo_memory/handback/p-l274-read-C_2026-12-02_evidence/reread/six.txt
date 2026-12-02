@@ -1,0 +1,8 @@
+lines old 1362 new 1362
+changed lines [407,427,582,598,687,700]
+407 span found true old minus span (plus proposed) == new: true quote marks in removed span: false
+427 span found true old minus span (plus proposed) == new: true quote marks in removed span: false
+582 span found true old minus span (plus proposed) == new: true quote marks in removed span: false
+598 span found true old minus span (plus proposed) == new: true quote marks in removed span: false
+687 span found true old minus span (plus proposed) == new: true quote marks in removed span: false
+700 span found true old minus span (plus proposed) == new: true quote marks in removed span: false

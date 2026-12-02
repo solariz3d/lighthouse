@@ -1,0 +1,70 @@
+quotes 1684; n 5; changelog lines hit 22
+:54
+   "the right width back to"  <- "the head's right side has its own width, which a saved piece cannot carry yet; bring the right width back to the width, then insert"
+   "right width back to the"  <- "the head's right side has its own width, which a saved piece cannot carry yet; bring the right width back to the width, then insert"
+   "width back to the width"  <- "the head's right side has its own width, which a saved piece cannot carry yet; bring the right width back to the width, then insert"
+:81
+   "the left and right edge"  <- "the left and right edge value, it should be able to go into the negatives, meaning the track curves down tweaking the banking on one side to be closer to flat o"
+:199
+   "warnings read in every look"  <- "warnings read in every look"
+:296
+   "reverted the aurora sky is"  <- "Reverted: the Aurora sky is back to its first look, the one it had up to 0.4.9, at the author's judgment in the app"
+   "the aurora sky is back"  <- "Reverted: the Aurora sky is back to its first look, the one it had up to 0.4.9, at the author's judgment in the app"
+   "aurora sky is back to"  <- "Reverted: the Aurora sky is back to its first look, the one it had up to 0.4.9, at the author's judgment in the app"
+   "back to its first look"  <- "Reverted: the Aurora sky is back to its first look, the one it had up to 0.4.9, at the author's judgment in the app"
+:380
+   "ghost of the next piece"  <- "within the preview, the ghost of the next piece disapears, track TEST 10. ... when i saved it, the ghost came back, weird bug"
+:385
+   "the numbers shown are exactly"  <- "The numbers shown are exactly the same"
+   "numbers shown are exactly the"  <- "The numbers shown are exactly the same"
+   "shown are exactly the same"  <- "The numbers shown are exactly the same"
+:432
+   "export to assetto corsa and"  <- ").** The header's export area is now **Export to Assetto Corsa** and a small **⋯** menu. The menu holds Export… (any folder you pick), the test export of an unf"
+:457
+   "type the same number in"  <- "type the same number in both"
+   "the same number in both"  <- "type the same number in both"
+   "tracks you have already made"  <- "Maybe it has its own window on the top that says track overlay, and you can choose from tracks you have already made and ones from the assetto corsa folder too."
+:503
+   "closed bent the last 2"  <- "closed: bent the last 2 pieces (508 m) by up to 4.0 m"
+   "bent the last 2 pieces"  <- "closed: bent the last 2 pieces (508 m) by up to 4.0 m"
+   "the last 2 pieces 508m"  <- "closed: bent the last 2 pieces (508 m) by up to 4.0 m"
+   "last 2 pieces 508m by"  <- "closed: bent the last 2 pieces (508 m) by up to 4.0 m"
+:517
+   "select pieces on the track"  <- "highlight/select pieces on the track"
+:612
+   "test export of an unfinished"  <- ").** The header's export area is now **Export to Assetto Corsa** and a small **⋯** menu. The menu holds Export… (any folder you pick), the test export of an unf"
+   "export of an unfinished track"  <- ").** The header's export area is now **Export to Assetto Corsa** and a small **⋯** menu. The menu holds Export… (any folder you pick), the test export of an unf"
+:626
+   "the first piece a numbered"  <- "move the start line around the first piece … a numbered grid … a hotlap spawn I plop down"
+   "first piece a numbered grid"  <- "move the start line around the first piece … a numbered grid … a hotlap spawn I plop down"
+:633
+   "how long it takes to"  <- "elysium is longer aint it not, i wonder how long it takes to open that track, i dont remember a big lag"
+:643
+   "to show your cursor press"  <- "when you first click the points on the track, there is this window that says tauri.localhost to show your cursor press ESC. i DONT want that"
+   "show your cursor press esc"  <- "when you first click the points on the track, there is this window that says tauri.localhost to show your cursor press ESC. i DONT want that"
+:651
+   "select pieces on the track"  <- "highlight/select pieces on the track"
+:679
+   "the headers export area is"  <- ").** The header's export area is now **Export to Assetto Corsa** and a small **⋯** menu. The menu holds Export… (any folder you pick), the test export of an unf"
+   "headers export area is now"  <- ").** The header's export area is now **Export to Assetto Corsa** and a small **⋯** menu. The menu holds Export… (any folder you pick), the test export of an unf"
+   "export area is now export"  <- ").** The header's export area is now **Export to Assetto Corsa** and a small **⋯** menu. The menu holds Export… (any folder you pick), the test export of an unf"
+   "area is now export to"  <- ").** The header's export area is now **Export to Assetto Corsa** and a small **⋯** menu. The menu holds Export… (any folder you pick), the test export of an unf"
+:681
+   "when the validation speed box"  <- ", and when the validation speed box says something else:"
+   "a height or sideways offset"  <- "the road at the end still carries a height or sideways offset (from the local brush), and a jump can only take off from road where those have faded"
+:726
+   "heartline1 moved from undefined to"  <- "heartline1 moved from undefined to 0"
+   "moved from undefined to 0"  <- "heartline1 moved from undefined to 0"
+   "300 where a tube starts"  <- "the sweep passes 300°, where a tube starts to turn about its own centre"
+   "where a tube starts to"  <- "the sweep passes 300°, where a tube starts to turn about its own centre"
+:772
+   "without moving the far side"  <- "if a C1 re-join isn't possible without moving the far side, refuse, never reshape."
+:773
+   "the track has no height"  <- "a 3D grid to some how see the track and make it all symmetrical if you need it to be ... It will be a 2D Grid if the track has no height, but as soon as the tra"
+   "soon as the track turns"  <- "a 3D grid to some how see the track and make it all symmetrical if you need it to be ... It will be a 2D Grid if the track has no height, but as soon as the tra"
+   "as the track turns up"  <- "a 3D grid to some how see the track and make it all symmetrical if you need it to be ... It will be a 2D Grid if the track has no height, but as soon as the tra"
+   "the track turns up or"  <- "a 3D grid to some how see the track and make it all symmetrical if you need it to be ... It will be a 2D Grid if the track has no height, but as soon as the tra"
+:884
+   "if the track has no"  <- "a 3D grid to some how see the track and make it all symmetrical if you need it to be ... It will be a 2D Grid if the track has no height, but as soon as the tra"
+:1205
+   "ghost of the next piece"  <- "within the preview, the ghost of the next piece disapears, track TEST 10. ... when i saved it, the ghost came back, weird bug"
