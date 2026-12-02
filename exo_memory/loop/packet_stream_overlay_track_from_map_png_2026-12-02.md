@@ -21,3 +21,12 @@ The overlay is the Third Place's build (`C:\Users\nname\Desktop\stream-overlay`,
 - Commit in the overlay's own git, by named paths. Nothing in the lighthouse repo but this packet and the hand-back.
 
 NEXT: chair dispatches one pane when this ring lands; the pane rings the librarian with the picture when the tests are green.
+
+## Amended 09:5x, his words 09:54: "just get the track drawn right like the artifact u made originally for it, the guage is good"
+- **The look is the bar:** the map must look like the Light mock-up he chose (the overlay's own MapWidget style: a clean vector line,
+  lit road ahead, the car on it), not a pasted image. So TRACE the minimap into road strokes (thin the PNG's road to centrelines,
+  simplify, keep each branch of a network as its own stroke) and draw them with the existing renderer. Do not draw map.png itself.
+- Height: map.png carries none; draw these strokes flat (top-down) at the Light look's normal brightness.
+- **The gauge stays exactly as it is.** No change to the inputs widget.
+- The headless picture goes to the librarian beside a picture of the same widget on a track with a racing line, so the two can be
+  compared by eye before he sees it.
