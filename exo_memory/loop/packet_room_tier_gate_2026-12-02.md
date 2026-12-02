@@ -1,6 +1,6 @@
 # Packet: the tier gate, so test-sizing is chosen once and kept (room lap, D, 2026-12-02 10:4x)
 
-TIER: prove it — seen at once: no (a gate that misfires blocks seats silently); cheap to undo: yes (one hook)
+TIER: prove it (a gate) — seen at once: no (a gate that misfires blocks seats silently); cheap to undo: yes (one hook)
 
 **His words:**
 - 10:32: "what about this takes so long? Do we need to extensively test the shit instead of building it straight up to see if we can? I feel like the tests waste way too much time for what they give, instead of testing a little, build, if its wrong do more tests, not wait hours only for it to come back wrong"
@@ -36,3 +36,12 @@ an amended tier raise allowed; an unreadable packet allowed (fail open). The hoo
 still green.
 
 NEXT: chair dispatches one free pane when this ring lands; the pane rings the librarian when the gate's red-first rows are green.
+
+## Ruled 11:0x on C's two calls (`p-d688-tier-gate-C_2026-12-02.md` §4, on branch d688-tier-gate-c 72737ca18)
+1. **GATE_SINCE stays today.** The live packets get their TIER line at their next edit (the deny gives the line; the librarian adds it to
+   its own packets as it touches them). A gate that starts tomorrow lets today's drift through.
+2. **"prove it" with "yes; yes" is allowed when the TIER line names its prove-it category** from ~/.claude/CLAUDE.md (export, geometry,
+   stored data, install, push, release, credentials, concurrency, a gate), e.g. `TIER: prove it (install) — seen at once: yes; cheap to
+   undo: yes`. Without a named category it stays refused, as C built it. Reason: the CLAUDE.md tiers put installs, pushes and releases in
+   prove it by category even when a backup makes them cheap to undo, so the two answers alone cannot decide those. One row red first.
+Then land on room main and install the one hook (`dev/shell/install.ps1 -Only tier-gate.js`), backup first, read back.
