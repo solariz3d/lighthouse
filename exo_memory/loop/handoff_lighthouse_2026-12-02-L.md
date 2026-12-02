@@ -103,3 +103,4 @@ order.
   load; the L270 rule). Keep the fastest setting at which nothing else turns red.
 - Prior art for the other lever, running only the tests a change needs: `research/running_only_the_tests_a_change_needs_2026-11-25.md`.
   That is where the packet tier rule came from.
+- GPU (his 02:44): the suite is JS logic, not GPU-shaped. The page tests already split: the frame-time tests launch Chrome with the GPU (`--disable-gpu-vsync` only), and three pixel tests force SwiftShader, software GL on the CPU (`sky-crisp`, `sky-dither`, `vignette`), presumably for repeatable pixels (inferred, not read). Moving those to the GPU is a possible CPU saving that would need a pixel-stability check first. Lowest priority.
