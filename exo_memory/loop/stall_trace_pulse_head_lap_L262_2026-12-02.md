@@ -32,3 +32,6 @@ days older than a later filed lap. Otherwise one unfiled lap captures every hand
   whose last row is older than a later filed lap. With that change, an unfiled lap can never again capture every
   hand-back after it.
 - **The proving check** is the same: after the filings, `chain-status.js --owed-json` names no owing round.
+
+## 05:1x, confirmed by the librarian
+- `chain-status.js --owed-json` prints {"state":"n/a","why":"no open lap"}, and the ledger holds 0 L-laps unfiled (re-run by the librarian, varying the chair's check: a count over all laps). The pulse is clear. The instrument fix goes into the next lap.
