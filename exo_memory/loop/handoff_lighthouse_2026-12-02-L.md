@@ -104,3 +104,9 @@ order.
 - Prior art for the other lever, running only the tests a change needs: `research/running_only_the_tests_a_change_needs_2026-11-25.md`.
   That is where the packet tier rule came from.
 - GPU (his 02:44): the suite is JS logic, not GPU-shaped. The page tests already split: the frame-time tests launch Chrome with the GPU (`--disable-gpu-vsync` only), and three pixel tests force SwiftShader, software GL on the CPU (`sky-crisp`, `sky-dither`, `vignette`), presumably for repeatable pixels (inferred, not read). Moving those to the GPU is a possible CPU saving that would need a pixel-stability check first. Lowest priority.
+- **Jev on the GPU** (his 02:45 "what about Jev?"; proposed, not approved). From `research/jev_state_and_updates_2026-11-26.md`:
+  Jev was retired on 10-01 (κ 0.38 and 0.37 against readers who agreed with each other at 0.71) and stopped for the bill
+  and for text leaving the machine. Open-weights decision models now exist at 4B to 27B. L's RTX 5070 Ti has 12,227 MiB
+  (nvidia-smi), so a 4B or a quantized 9B runs locally: no bill, nothing leaves the machine, and the version is pinned.
+  It is a different instrument, so it needs its own sealed registration. The 10-01 clause forbids re-running Jev itself.
+  Candidate job: the outside claim reader the 10-01 design wanted (`loop/design_jev_purpose_2026-10-01.md`).
