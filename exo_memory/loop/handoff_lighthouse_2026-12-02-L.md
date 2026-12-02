@@ -122,3 +122,18 @@ order.
 - On L there are only the 09-27 laptop repaint (`always_returning_v5_laptop.mp4`, 232 s, chapters 2 to 10 painted fresh,
   `always_returning_L/BRIEF_L.md`), the 11-27 remake (`always_returning_again.mp4`, 135 s) and the 09-23 morning html
   version (`Downloads\always_returning.html`).
+
+## Future work and research: a children's channel (his 03:13: "We wont start this project today, but defintelly leave it in the handoff for future work and research")
+
+The brief is `briefs/kids_channel_idea.md`, with his words, his age range (between 3-5 and 6-9), the flame style (Carried),
+and the melodic build-and-resolve sounds.
+1. **Research first** (memory link-his-ideas-to-research), each claim against sources:
+   - the pacing research on young children;
+   - YouTube's made-for-kids rules and revenue;
+   - the rules for AI-made content;
+   - what the slow, story-led kids' shows do;
+   - how 4-to-7s take in deep ideas.
+2. **On D, watch the original Always Returning versions** he means ("you will see on desktop"). Re-test the
+   structure-vs-polish lean against them, not against the html.
+3. **Ask the Third Place** to flesh out the flame as a guide character. It is the flame's maker.
+4. Then a test episode: the structure locked first, by one hand, then the polish.
