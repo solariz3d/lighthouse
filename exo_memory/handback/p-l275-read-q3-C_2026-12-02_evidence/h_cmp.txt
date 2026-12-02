@@ -1,0 +1,9 @@
+{
+ "states": 37,
+ "skip": 15,
+ "level": 37,
+ "levelSame": 37,
+ "slope": 0,
+ "slopeRows": [],
+ "refused": 0
+}

@@ -1,0 +1,13 @@
+v9 turn 45 curves kh 4.316406250031964e-10  kv 0  phi 0  w 1.4210854715202004e-14
+v9 climb 3 curves kh 0  kv 1.0061777777739577e-9  phi 0  w 1.4210854715202004e-14
+v9 bank 10 curves kh 0  kv 0  phi 2.784416586187888e-10  w 1.0658141036401503e-14
+v9 width 16 curves kh 0  kv 0  phi 0  w 0.00002722838541302508
+v9 corner 60 curves kh 6.747029621741348e-10  kv 0  phi 0  w 1.4210854715202004e-14
+R2e E 90/200 after l pieces 1 1 khKnots [13] [16] max|dkh| 4.2590852882256475e-10 dHeading 0.00e+0 dPitch 0.00e+0 lEnd base/tip -8.433 0 hEnd 0 0 joint dm l -0.000015 tol 0.0006253
+R2e 45/100 after l pieces 1 1 khKnots [8] [11] max|dkh| 2.4908333338610755e-10 dHeading 0.00e+0 dPitch 0.00e+0 lEnd base/tip -4.2165 0 hEnd 0 0 joint dm l -0.000015 tol 0.0006253
+R2e 180/400 after l pieces 1 1 khKnots [23] [26] max|dkh| 3.4236111124894e-10 dHeading -1.00e-7 dPitch 0.00e+0 lEnd base/tip -16.866 0 hEnd 0 0 joint dm l -0.000015 tol 0.0006253
+R2e -30/37 after l pieces 1 1 khKnots [5] [8] max|dkh| 6.794447851565799e-10 dHeading 0.00e+0 dPitch 0.00e+0 lEnd base/tip -1.5601 0 hEnd 0 0 joint dm l 0.0000028 tol 0.0006253
+R2e 90/200 after h pieces 1 1 khKnots [13] [16] max|dkh| 4.2590852882256475e-10 dHeading 0.00e+0 dPitch 0.00e+0 lEnd base/tip 0 0 hEnd -0.729 0 joint dm l 0 tol 0.0006
+R2e 90/200 after w+l grab pieces 1 1 khKnots [16] [16] max|dkh| 0 dHeading 0.00e+0 dPitch 0.00e+0 lEnd base/tip 26.1 0 hEnd 3.132 0 joint dm l 0 tol 0.0006783
+R2e 60/120 after w+l grab pieces 1 1 khKnots [12] [12] max|dkh| 0 dHeading 0.00e+0 dPitch 0.00e+0 lEnd base/tip 15.66 0 hEnd 1.8792 0 joint dm l 0 tol 0.0006783
+v11 circle head + nudge curves kh 3.469446951953614e-18

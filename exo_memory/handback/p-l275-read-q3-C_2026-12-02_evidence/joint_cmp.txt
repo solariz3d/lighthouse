@@ -1,0 +1,17 @@
+{
+  channelRows: 82,
+  withHeadSlope: 53,
+  jointValueOff: 0,
+  overDocTol: 0,
+  overGridBound: 0,
+  inRampOverBound: 0,
+  endOffOrSlopeOrAfter: 0,
+  worstJointVsTol: {
+    r: 0.23017902813299232,
+    c: 'v4 sharp -90 R120',
+    ch: 'l',
+    dm: 0.000144,
+    tol: 0.0006256,
+    grid: 0.0002001
+  }
+}

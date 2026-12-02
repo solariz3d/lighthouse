@@ -1,0 +1,3 @@
+{"tree":"base","typed":"climb 3","ch":"kv","headWidthSlope":-0.0010050000000003223,"knotsLevel":9,"knotsHeld":12,"maxCurveDiff":1.0061951795169817e-9}
+{"tree":"base","typed":"corner 60","ch":"kh","headWidthSlope":-0.0010050000000003223,"knotsLevel":9,"knotsHeld":12,"maxCurveDiff":6.74806537850816e-10}
+{"tree":"base","typed":"turn 45","ch":"kh","headWidthSlope":-0.0010050000000003223,"knotsLevel":9,"knotsHeld":12,"maxCurveDiff":4.317709999959534e-10}

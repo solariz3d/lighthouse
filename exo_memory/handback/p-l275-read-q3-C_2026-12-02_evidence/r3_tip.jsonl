@@ -1,0 +1,9 @@
+{"tree":"tip","case":"E cheap: l at head (2 m, 1980 r60)","len":100,"cheap":{"n":97,"exactMax":3.056e-7,"exactAt":2002.08,"linMax":0.0007781,"linAt":2010.42},"full":{"n":51,"exactMax":0,"exactAt":null,"linMax":0,"linAt":null}}
+{"tree":"tip","case":"mine: w+l grab at head","len":100,"cheap":{"n":97,"exactMax":4.635e-7,"exactAt":2002.08,"linMax":0.00118,"linAt":2010.42},"full":{"n":51,"exactMax":0,"exactAt":null,"linMax":0,"linAt":null}}
+{"tree":"tip","case":"mine: bank then l at head","len":100,"cheap":{"n":97,"exactMax":3.486e-7,"exactAt":2002.08,"linMax":0.0008877,"linAt":2010.42},"full":{"n":51,"exactMax":0,"exactAt":null,"linMax":0,"linAt":null}}
+{"tree":"tip","case":"mine: strong l+ h-","len":100,"cheap":{"n":97,"exactMax":7.538e-7,"exactAt":2002.08,"linMax":0.001919,"linAt":2010.42},"full":{"n":51,"exactMax":0,"exactAt":null,"linMax":0,"linAt":null}}
+{"tree":"tip","case":"mine: h only","len":100,"cheap":{"n":97,"exactMax":2.652e-8,"exactAt":2002.08,"linMax":0.00006752,"linAt":2010.42},"full":{"n":51,"exactMax":0,"exactAt":null,"linMax":0,"linAt":null}}
+{"tree":"tip","case":"mine: l at head, 10 m piece","len":10,"cheap":{"n":6,"exactMax":0,"exactAt":null,"linMax":0,"linAt":null},"full":{"n":6,"exactMax":0,"exactAt":null,"linMax":0,"linAt":null}}
+{"tree":"tip","case":"control: no offset, straight","len":100,"cheap":{"n":97,"exactMax":1.819e-12,"exactAt":2100,"linMax":1.819e-12,"linAt":2100},"full":{"n":51,"exactMax":0,"exactAt":null,"linMax":0,"linAt":null}}
+{"tree":"tip","case":"control: no offset, turn 60 typed","len":100,"cheap":{"n":97,"exactMax":0.0002945,"exactAt":2100,"linMax":0.004353,"linAt":2079.08},"full":{"n":51,"exactMax":0,"exactAt":null,"linMax":0,"linAt":null}}
+{"tree":"tip","case":"mine: l at head, turn 60 typed","len":100,"cheap":{"n":97,"exactMax":0.0002945,"exactAt":2100,"linMax":0.004283,"linAt":2079.08},"full":{"n":51,"exactMax":0,"exactAt":null,"linMax":0,"linAt":null}}

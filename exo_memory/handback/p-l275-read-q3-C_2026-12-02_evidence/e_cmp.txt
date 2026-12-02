@@ -1,0 +1,10 @@
+R2e E 90/200 after l     end pos 1.53e-6 m  heading 1.00e-8 pitch 0.00e+0 | curves (0.05 m): kh 4.26e-10 kv 0.00e+0 phi 0.00e+0 w 1.78e-14
+R2e 45/100 after l       end pos 3.07e-7 m  heading -3.75e-9 pitch 0.00e+0 | curves (0.05 m): kh 2.49e-10 kv 0.00e+0 phi 0.00e+0 w 1.78e-14
+R2e 180/400 after l      end pos 1.01e-6 m  heading -6.25e-9 pitch 0.00e+0 | curves (0.05 m): kh 3.42e-10 kv 0.00e+0 phi 0.00e+0 w 1.78e-14
+R2e -30/37 after l       end pos 3.57e-8 m  heading -3.47e-9 pitch 0.00e+0 | curves (0.05 m): kh 6.79e-10 kv 0.00e+0 phi 0.00e+0 w 2.49e-14
+R2e 90/200 after h       end pos 1.53e-6 m  heading 1.00e-8 pitch 0.00e+0 | curves (0.05 m): kh 4.26e-10 kv 0.00e+0 phi 0.00e+0 w 1.78e-14
+v9 turn 45               end pos 1.96e-6 m  heading 1.12e-8 pitch 0.00e+0 | curves (0.05 m): kh 4.32e-10 kv 0.00e+0 phi 0.00e+0 w 1.78e-14
+v9 climb 3               end pos 4.15e-6 m  heading 0.00e+0 pitch -2.38e-8 | curves (0.05 m): kh 0.00e+0 kv 1.01e-9 phi 0.00e+0 w 1.78e-14
+v9 bank 10               end pos 0.00e+0 m  heading 0.00e+0 pitch 0.00e+0 | curves (0.05 m): kh 0.00e+0 kv 0.00e+0 phi 2.78e-10 w 1.42e-14
+v9 width 16              end pos 0.00e+0 m  heading 0.00e+0 pitch 0.00e+0 | curves (0.05 m): kh 0.00e+0 kv 0.00e+0 phi 0.00e+0 w 2.72e-5
+v9 corner 60             end pos 3.12e-6 m  heading -1.88e-8 pitch 0.00e+0 | curves (0.05 m): kh 6.75e-10 kv 0.00e+0 phi 0.00e+0 w 1.78e-14

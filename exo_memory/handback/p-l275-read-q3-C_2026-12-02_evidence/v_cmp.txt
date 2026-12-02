@@ -1,0 +1,207 @@
+## v0 anchor E R1a 100 head {"l":[1.6647,-0.042165],"h":[0,0]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.0643831/0.211825 jdv 0 jdm -0.000015 tol 0.0006253
+  base l: end -4.2165 m' -0.042165 after 4.2165 ramp 0.8327588/0.8443 jdv 0 jdm 0 tol 0.0006253
+  tip  h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  base h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  sameDoc false
+## v1 straddle 1000+30, l s0 1010 r25 100 head {"l":[1.1685,-0.03146],"h":[0,0]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.0479897/0.1583 jdv 0 jdm 0.00002 tol 0.0006189
+  base l: end -3.146 m' -0.031455 after 3.146 ramp 0.6213264/0.6302 jdv 0 jdm 0.000005 tol 0.0006189
+  tip  h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  base h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  sameDoc false
+## v1 straddle 1000+30, l s0 1010 r25 300 head {"l":[1.1685,-0.03146],"h":[0,0]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.0479897/0.1583 jdv 0 jdm 0.00002 tol 0.0006189
+  base l: end -9.438 m' -0.031455 after 9.438 ramp 0.6213264/0.6302 jdv 0 jdm 0.000005 tol 0.0006189
+  tip  h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  base h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  sameDoc false
+## v1 straddle 500+15+12, h and l 100 head {"l":[-1.0787,0.0033],"h":[0.7533,-0.00775]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.0050371/0.0175 jdv 0 jdm 0 tol 0.000602
+  base l: end 0.33 m' 0.0033 after 0.33 ramp 0.065175/0.067 jdv 0 jdm 0 tol 0.000602
+  tip  h: end 0 m' 0 after 0 ramp 0.0118143/0.03975 jdv 0 jdm 0.00001 tol 0.0006047
+  base h: end -0.775 m' -0.007755 after 0.775 ramp 0.1530711/0.156 jdv 0 jdm -0.000005 tol 0.0006047
+  sameDoc false
+## v1 straddle 500+15+12, h and l 300 head {"l":[-1.0787,0.0033],"h":[0.7533,-0.00775]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.0050371/0.0175 jdv 0 jdm 0 tol 0.000602
+  base l: end 0.99 m' 0.0033 after 0.99 ramp 0.065175/0.067 jdv 0 jdm 0 tol 0.000602
+  tip  h: end 0 m' 0 after 0 ramp 0.0118143/0.03975 jdv 0 jdm 0.00001 tol 0.0006047
+  base h: end -2.325 m' -0.007755 after 2.325 ramp 0.1530711/0.156 jdv 0 jdm -0.000005 tol 0.0006047
+  sameDoc false
+## v2 redo returns the nudged doc  head ""  
+  tip  {"same":true,"undoSameAsNone":true}
+  base {"same":true,"undoSameAsNone":true}
+## v2 after undo+redo 100 head {"l":[1.128,-0.01548],"h":[0,0]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.0236285/0.0784 jdv 0 jdm 0 tol 0.0006093
+  base l: end -1.548 m' -0.01548 after 1.548 ramp 0.30573/0.3106 jdv 0 jdm 0 tol 0.0006093
+  tip  h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  base h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  sameDoc false
+## v2 after undo (level head) 100 head {"l":[0,0],"h":[0,0]}  
+  tip  l: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  base l: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  tip  h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  base h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  sameDoc true
+## v2 no nudge control 100 head {"l":[0,0],"h":[0,0]}  
+  tip  l: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  base l: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  tip  h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  base h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  sameDoc true
+## v2 extend, undo, extend 300 300 head {"l":[1.128,-0.01548],"h":[0,0]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.0236285/0.0784 jdv 0 jdm 0 tol 0.0006093
+  base l: end -4.644 m' -0.01548 after 4.644 ramp 0.30573/0.3106 jdv 0 jdm 0 tol 0.0006093
+  tip  h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  base h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  sameDoc false
+## v3 even hold left to the head 100 head {"l":[-0.487,-0.00036],"h":[0,0]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.0005495/0.0028 jdv 0 jdm 0 tol 0.0006002
+  base l: end -0.036 m' -0.00036 after 0.036 ramp 0.00711/0.0082 jdv 0 jdm 0 tol 0.0006002
+  tip  h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  base h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  sameDoc false
+## v3 even hold right to the head 100 head {"l":[0.487,0.00168],"h":[0,0]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.0025643/0.0094 jdv 0 jdm 0 tol 0.000601
+  base l: end 0.168 m' 0.00168 after 0.168 ramp 0.03318/0.0346 jdv 0 jdm 0 tol 0.000601
+  tip  h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  base h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  sameDoc false
+## v3 even hold centre to the head 100 head {"l":[0,0],"h":[0,0]}  
+  tip  l: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  base l: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  tip  h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  base h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  sameDoc true
+## v4 sharp 60 R80  head {"l":[1.6647,-0.042165],"h":[0.6897,-0.003645]}  
+  tip  {"pieces":2,"first":{"l":{"endOff":0,"endSlope":0,"afterMax":0,"inRampMax":0.0079554,"inRampBound":0.0427349,"K0":0.9898,"R":19.795975,"joint":{"dv":0,"dm":0.0000353,"tol":0.0006315,"grid":0.0002021}},"h":{"endOff":0,"endSlope":0,"afterMax":0,"inRampMax":0.0006789,"inRampBound":0.0046078,"K0":0.9898,"R":19.795975,"joint":{"dv":0,"dm":0.0000079,"tol":0.0006084,"grid":0.0002021}}},"lastEnd":{"l":0,"h":0,"lm":0,"hm":0},"docHash":"c6a30357568e11646359"}
+  base {"pieces":2,"first":{"l":{"endOff":-3.3388,"endSlope":-0.0421319,"afterMax":3.3310507,"inRampMax":0.8327637,"inRampBound":0.0844698,"K0":1.9796,"R":19.795975,"joint":{"dv":0,"dm":0.0000353,"tol":0.0006253,"grid":0.000101}},"h":{"endOff":-0.2886,"endSlope":-0.0036373,"afterMax":0.2879311,"inRampMax":0.0719932,"inRampBound":0.0082156,"K0":1.9796,"R":19.795975,"joint":{"dv":0,"dm":0.0000079,"tol":0.0006022,"grid":0.000101}}},"lastEnd":{"l":-4.1814,"h":-0.3613,"lm":-0.04215,"hm":-0.0036},"docHash":"890efe5432aeeb1216b1"}
+## v4 sharp -90 R120  head {"l":[1.6647,-0.042165],"h":[0.6897,-0.003645]}  
+  tip  {"pieces":2,"first":{"l":{"endOff":0,"endSlope":0,"afterMax":0,"inRampMax":0.008024,"inRampBound":0.0431439,"K0":0.9995,"R":18.39033,"joint":{"dv":0,"dm":0.000144,"tol":0.0006256,"grid":0.0002001}},"h":{"endOff":0,"endSlope":0,"afterMax":0,"inRampMax":0.0006805,"inRampBound":0.0046432,"K0":0.9995,"R":18.39033,"joint":{"dv":0,"dm":0.0000432,"tol":0.0006025,"grid":0.0002001}}},"lastEnd":{"l":0,"h":0,"lm":0,"hm":0},"docHash":"ff836d4c4f1b860e2600"}
+  base {"pieces":2,"first":{"l":{"endOff":-7.7543,"endSlope":-0.0421711,"afterMax":7.7478352,"inRampMax":0.7695402,"inRampBound":0.0852836,"K0":1.9989,"R":18.39033,"joint":{"dv":0,"dm":-0.0000082,"tol":0.0006253,"grid":0.0001001}},"h":{"endOff":-0.6703,"endSlope":-0.0036018,"afterMax":0.669747,"inRampMax":0.0665465,"inRampBound":0.008286,"K0":1.9989,"R":18.39033,"joint":{"dv":0,"dm":0.000043,"tol":0.0006022,"grid":0.0001001}}},"lastEnd":{"l":-8.5977,"h":-0.7423,"lm":-0.04215,"hm":-0.0036},"docHash":"22e58b45bbb35f890816"}
+## v5 finish, no nudge (control)  head {"l":[0,0],"h":[0,0]}  
+  tip  {"closed":true,"added":3,"first":{"l":{"endOff":0,"endSlope":0,"afterMax":0,"inRampMax":0,"inRampBound":0.001,"K0":19.8714,"R":19.8714286,"joint":{"dv":0,"dm":0,"tol":0.0006,"grid":0.0000101}},"h":{"endOff":0,"endSlope":0,"afterMax":0,"inRampMax":0,"inRampBound":0.001,"K0":19.8714,"R":19.8714286,"joint":{"dv":0,"dm":0,"tol":0.0006,"grid":0.0000101}}},"maxOffAdded":0,"docHash":"1489d1e70b38e7bfb82e"}
+  base {"closed":true,"added":3,"first":{"l":{"endOff":0,"endSlope":0,"afterMax":0,"inRampMax":0,"inRampBound":0.001,"K0":19.8714,"R":19.8714286,"joint":{"dv":0,"dm":0,"tol":0.0006,"grid":0.0000101}},"h":{"endOff":0,"endSlope":0,"afterMax":0,"inRampMax":0,"inRampBound":0.001,"K0":19.8714,"R":19.8714286,"joint":{"dv":0,"dm":0,"tol":0.0006,"grid":0.0000101}}},"maxOffAdded":0,"docHash":"1489d1e70b38e7bfb82e"}
+## v5 finish after nudge  head "" TIP REFUSED  buildPath: closed loop does not close (position 9.28e-1 m, tangent 5.87e-8) BASE REFUSED  buildPath: closed loop does not close (position 4.30e+1 m, tangent 8.97e-8)
+  tip  {"refused":" buildPath: closed loop does not close (position 9.28e-1 m, tangent 5.87e-8)"}
+  base {"refused":" buildPath: closed loop does not close (position 4.30e+1 m, tangent 8.97e-8)"}
+## v6 jump button (100 m first)  head {"l":[-0.94,0.0129],"h":[1.478,-0.0078]}  
+  tip  {"takeoffEnd":{"l":0,"h":0,"lm":0,"hm":0},"landing":{"forwardM":40,"leftM":0,"upM":0,"headingDeg":0,"pitchDeg":0,"bankDeg":0},"docHash":"c75e05280c8ca3db5d98"}
+  base {"takeoffEnd":{"l":1.29,"h":-0.78,"lm":0.0129,"hm":-0.0078},"landing":{"forwardM":40,"leftM":0,"upM":0,"headingDeg":0,"pitchDeg":0,"bankDeg":0},"docHash":"87eb1754507547d29b26"}
+## v6 jump from the head as it is  head {"l":[-0.94,0.0129],"h":[1.478,-0.0078]}  
+  tip  {"takeoffEnd":{"l":0,"h":0,"lm":0.0129,"hm":-0.0078},"landing":{"forwardM":40,"leftM":0,"upM":0,"headingDeg":0,"pitchDeg":0,"bankDeg":0},"docHash":"107e0ac117dc3399963f"}
+  base {"takeoffEnd":{"l":0,"h":0,"lm":0.0129,"hm":-0.0078},"landing":{"forwardM":40,"leftM":0,"upM":0,"headingDeg":0,"pitchDeg":0,"bankDeg":0},"docHash":"107e0ac117dc3399963f"}
+## v7 short piece 5 head {"l":[1.6647,-0.042165],"h":[0,0]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.0159573/0.0537062 jdv 0 jdm -0.000075 tol 0.0006253
+  base l: end -0.2108 m' -0.04212 after 0.2108 ramp 0.2002693/0.211825 jdv 0 jdm -0.000015 tol 0.0006253
+  tip  h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  base h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  sameDoc false
+## v7 short piece 10 head {"l":[1.6647,-0.042165],"h":[0,0]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.0321458/0.1064125 jdv 0 jdm 0.000045 tol 0.0006253
+  base l: end -0.4217 m' -0.04218 after 0.4217 ramp 0.411155/0.42265 jdv 0 jdm 0.000015 tol 0.0006253
+  tip  h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  base h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  sameDoc false
+## v7 short piece 20 head {"l":[1.6647,-0.042165],"h":[0,0]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.0643831/0.211825 jdv 0 jdm -0.000015 tol 0.0006253
+  base l: end -0.8433 m' -0.042165 after 0.8433 ramp 0.8327588/0.8443 jdv 0 jdm 0 tol 0.0006253
+  tip  h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  base h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  sameDoc false
+## v7 short piece 25 head {"l":[1.6647,-0.042165],"h":[0,0]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.0402054/0.1327656 jdv 0 jdm 0.000021 tol 0.0006253
+  base l: end -1.0541 m' -0.042168 after 1.0541 ramp 0.5165345/0.5280625 jdv 0 jdm -0.000003 tol 0.0006253
+  tip  h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  base h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  sameDoc false
+## v8 strong l+ h- 100 head {"l":[19.7069,-0.103965],"h":[-4.9985,0.003675]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.1587139/0.520825 jdv 0 jdm -0.000015 tol 0.0006624
+  base l: end -10.3965 m' -0.103965 after 10.3965 ramp 2.0533087/2.0803 jdv 0 jdm 0 tol 0.0006624
+  tip  h: end 0 m' 0 after 0 ramp 0.0055866/0.019375 jdv 0 jdm -0.000015 tol 0.0006022
+  base h: end 0.3675 m' 0.003675 after 0.3675 ramp 0.0725812/0.0745 jdv 0 jdm 0 tol 0.0006022
+  sameDoc false
+## v8 strong l+ h- 1000 head {"l":[19.7069,-0.103965],"h":[-4.9985,0.003675]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.1587139/0.520825 jdv 0 jdm -0.000015 tol 0.0006624
+  base l: end -103.965 m' -0.103965 after 103.965 ramp 2.0533087/2.0803 jdv 0 jdm 0 tol 0.0006624
+  tip  h: end 0 m' 0 after 0 ramp 0.0055866/0.019375 jdv 0 jdm -0.000015 tol 0.0006022
+  base h: end 3.675 m' 0.003675 after 3.675 ramp 0.0725812/0.0745 jdv 0 jdm 0 tol 0.0006022
+  sameDoc false
+## v8 weak l- h+ 100 head {"l":[-0.0493,0.000255],"h":[0.0188,-0.000255]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.0003663/0.002275 jdv 0 jdm -0.000015 tol 0.0006002
+  base l: end 0.0255 m' 0.000255 after 0.0255 ramp 0.0050362/0.0061 jdv 0 jdm 0 tol 0.0006002
+  tip  h: end 0 m' 0 after 0 ramp 0.0003663/0.002275 jdv 0 jdm 0.000015 tol 0.0006002
+  base h: end -0.0255 m' -0.000255 after 0.0255 ramp 0.0050362/0.0061 jdv 0 jdm 0 tol 0.0006002
+  sameDoc false
+## v8 weak l- h+ 1000 head {"l":[-0.0493,0.000255],"h":[0.0188,-0.000255]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.0003663/0.002275 jdv 0 jdm -0.000015 tol 0.0006002
+  base l: end 0.255 m' 0.000255 after 0.255 ramp 0.0050362/0.0061 jdv 0 jdm 0 tol 0.0006002
+  tip  h: end 0 m' 0 after 0 ramp 0.0003663/0.002275 jdv 0 jdm 0.000015 tol 0.0006002
+  base h: end -0.255 m' -0.000255 after 0.255 ramp 0.0050362/0.0061 jdv 0 jdm 0 tol 0.0006002
+  sameDoc false
+## v8 l only, wide r200 100 head {"l":[2.6955,-0.01443],"h":[0,0]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.02198/0.07315 jdv 0 jdm 0.00003 tol 0.0006087
+  base l: end -1.443 m' -0.01443 after 1.443 ramp 0.2849925/0.2896 jdv 0 jdm 0 tol 0.0006087
+  tip  h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  base h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  sameDoc false
+## v8 l only, wide r200 1000 head {"l":[2.6955,-0.01443],"h":[0,0]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.02198/0.07315 jdv 0 jdm 0.00003 tol 0.0006087
+  base l: end -14.43 m' -0.01443 after 14.43 ramp 0.2849925/0.2896 jdv 0 jdm 0 tol 0.0006087
+  tip  h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  base h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  sameDoc false
+## v10 first extend 100 head {"l":[1.6647,-0.042165],"h":[0.6897,-0.003645]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.0643831/0.211825 jdv 0 jdm -0.000015 tol 0.0006253
+  base l: end -4.2165 m' -0.042165 after 4.2165 ramp 0.8327588/0.8443 jdv 0 jdm 0 tol 0.0006253
+  tip  h: end 0 m' 0 after 0 ramp 0.0055866/0.019225 jdv 0 jdm -0.000015 tol 0.0006022
+  base h: end -0.3645 m' -0.003645 after 0.3645 ramp 0.0719887/0.0739 jdv 0 jdm 0 tol 0.0006022
+  sameDoc false
+## v10 second extend (head level) 300 head {"l":[1.6647,0],"h":[0.6897,0]}  
+  tip  l: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  base l: end -12.6495 m' -0.042165 after 12.6495 ramp 0.8327588/0.8443 jdv 0 jdm 0 tol 0.0006253
+  tip  h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  base h: end -1.0935 m' -0.003645 after 1.0935 ramp 0.0719887/0.0739 jdv 0 jdm 0 tol 0.0006022
+  sameDoc false
+## v9 turn 45 200 head {"l":[1.6647,-0.042165],"h":[0.6897,-0.003645]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.0643831/0.211825 jdv 0 jdm -0.000015 tol 0.0006253
+  base l: end -8.433 m' -0.042165 after 8.433 ramp 0.8327588/0.8443 jdv 0 jdm 0 tol 0.0006253
+  tip  h: end 0 m' 0 after 0 ramp 0.0055866/0.019225 jdv 0 jdm -0.000015 tol 0.0006022
+  base h: end -0.729 m' -0.003645 after 0.729 ramp 0.0719887/0.0739 jdv 0 jdm 0 tol 0.0006022
+  sameDoc false
+## v9 climb 3 200 head {"l":[1.6647,-0.042165],"h":[0.6897,-0.003645]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.0643831/0.211825 jdv 0 jdm -0.000015 tol 0.0006253
+  base l: end -8.433 m' -0.042165 after 8.433 ramp 0.8327588/0.8443 jdv 0 jdm 0 tol 0.0006253
+  tip  h: end 0 m' 0 after 0 ramp 0.0055866/0.019225 jdv 0 jdm -0.000015 tol 0.0006022
+  base h: end -0.729 m' -0.003645 after 0.729 ramp 0.0719887/0.0739 jdv 0 jdm 0 tol 0.0006022
+  sameDoc false
+## v9 bank 10 200 head {"l":[1.6647,-0.042165],"h":[0.6897,-0.003645]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.0643831/0.211825 jdv 0 jdm -0.000015 tol 0.0006253
+  base l: end -8.433 m' -0.04218 after 8.433 ramp 0.8328155/0.211825 jdv 0 jdm -0.000015 tol 0.0006253
+  tip  h: end 0 m' 0 after 0 ramp 0.0055866/0.019225 jdv 0 jdm -0.000015 tol 0.0006022
+  base h: end -0.729 m' -0.0036 after 0.729 ramp 0.072006/0.019225 jdv 0 jdm -0.000015 tol 0.0006022
+  sameDoc false
+## v9 width 16 200 head {"l":[1.6647,-0.042165],"h":[0.6897,-0.003645]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.0643831/0.211825 jdv 0 jdm -0.000015 tol 0.0006253
+  base l: end -8.433 m' -0.042165 after 8.433 ramp 0.8327588/0.8443 jdv 0 jdm 0 tol 0.0006253
+  tip  h: end 0 m' 0 after 0 ramp 0.0055866/0.019225 jdv 0 jdm -0.000015 tol 0.0006022
+  base h: end -0.729 m' -0.003645 after 0.729 ramp 0.0719887/0.0739 jdv 0 jdm 0 tol 0.0006022
+  sameDoc false
+## v9 corner 60 200 head {"l":[1.6647,-0.042165],"h":[0.6897,-0.003645]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.0643831/0.211825 jdv 0 jdm -0.000015 tol 0.0006253
+  base l: end -8.433 m' -0.042165 after 8.433 ramp 0.8327588/0.8443 jdv 0 jdm 0 tol 0.0006253
+  tip  h: end 0 m' 0 after 0 ramp 0.0055866/0.019225 jdv 0 jdm -0.000015 tol 0.0006022
+  base h: end -0.729 m' -0.003645 after 0.729 ramp 0.0719887/0.0739 jdv 0 jdm 0 tol 0.0006022
+  sameDoc false
+## v0 anchor my L270 grab (E R1c) 100 head {"l":[-1.0526,0.1305],"h":[-0.1265,0.01566]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.1991938/0.6535 jdv 0 jdm 0 tol 0.0006783
+  base l: end 13.05 m' 0.1305 after 13.05 ramp 2.577375/0.6535 jdv 0 jdm 0 tol 0.0006783
+  tip  h: end 0 m' 0 after 0 ramp 0.0239033/0.0793 jdv 0 jdm 0 tol 0.0006094
+  base h: end 1.566 m' 0.01566 after 1.566 ramp 0.309285/0.0793 jdv 0 jdm 0 tol 0.0006094
+  sameDoc false
+## v11 circle head + nudge 300 head {"l":[1.281,-0.00675],"h":[0,0]}  
+  tip  l: end 0 m' 0 after 0 ramp 0.0103489/0.03475 jdv 0 jdm -0.00003 tol 0.0006041
+  base l: end -2.025 m' -0.00675 after 2.025 ramp 0.1333125/0.136 jdv 0 jdm 0 tol 0.0006041
+  tip  h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  base h: end 0 m' 0 after 0 ramp 0/0.001 jdv 0 jdm 0 tol 0.0006
+  sameDoc false
