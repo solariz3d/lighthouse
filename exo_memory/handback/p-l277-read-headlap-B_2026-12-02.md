@@ -95,3 +95,70 @@ tip. This file is therefore not scored on 12c3571. §1 records what carries over
   readers name L277.
 - Out of O's ordered scope (chain-status.js only, and no build in this lap). It is a finding for the librarian. The keep-warm's owed visit reads
   `chain-status.js --owed-json` (main.rs :15309), so it does get the fix.
+
+## 2. Verdict on 3fdc035: NOT CLEAN as registered, on R2 alone. Everything O was ordered to build is CLEAN.
+
+- **R1, R3, R4 and R5 hold.** The fix does what "Ruled 05:2x" says, by checks that are not O's.
+- **R2 fails.** A second head site exists, the app's `chain_state` in `main.rs`, and it still takes the old head. That site is outside the
+  packet's ordered scope (chain-status.js only, and no build in this lap), so it is not a fault in O's work.
+- **What makes it CLEAN** is one of:
+  - (a) the librarian rules R2 out of this lap and opens its own lap for `main.rs`;
+  - (b) the same rule is ported to `chain_state_from`.
+- The branch is safe to land as it stands: it changes nothing the app reads.
+
+**R1, the code is the rule** (checked; `shapes.js`, my own model from O §1 and the ruling's words, not O's code):
+- **3fdc035 against the model, floor 24 h read against now: 0 disagreements** on 16 named shapes and on 20,000 generated ledgers.
+  - Re-opened after a filing: leads (1a by a chain row, 1b by a map row, 1c after its own filing).
+  - Two open at once, both live: the newest leads.
+  - **The edge:**
+    - F3 (last row exactly 24 h old): head;
+    - F3b (24 h − 1 ms): head;
+    - F4 (24 h + 1 ms): skipped;
+    - F1 (filed over within the day): head;
+    - F2 (days old): skipped.
+  - F5 (last row 50 h old, the filing 10 h after it): skipped. The code reads age against now, as O's comment and the ruling say.
+- **The comparison bites:**
+  - the floor's `>` made `>=`: F3 disagrees;
+  - the floor removed: 1,388 of 20,000 and F1, F3;
+  - a model reading age against the filing: 1,038 disagree. So it can tell the two readings apart.
+- On 12c3571 the earlier mutants also bit (`>=` for the filing comparison 276; chain rows only 139).
+
+**Can a live lap still be skipped by mistake?** Yes, only one silent for over a day.
+- My replay (§1, R4), with the floor, finds 1 of the 100 live episodes: L182, silent 24 h 4 min while its panes held it. That is the same as O's.
+- No rule on row ages alone can tell it from an abandoned lap. O says this, and it is true.
+
+**Does L262's shape still read n/a?** Yes (checked: `l262.js`, `owedVisit` on 3fdc035):
+- my own ledger:
+  - L262 dispatched and never filed, L276 filed after it;
+  - at 5 days: `n/a` ("…filed after its last row, which is over a day old");
+  - at 12 h, with L276 filed at 6 h: **L262 is still the head**. That is the floor's stated cost: up to a day of its round counted.
+    (`state: unknown` there is only my temp folder's missing letters file.)
+  - At 24 h + 1 min: n/a again.
+- **The real ledger,** a copy cut just before L262's own filing row (2,815 rows), at its last row's moment: `n/a`.
+
+**R3, the counts** (checked; O's worktree at 3fdc035, each file alone, TAP, through heavy-run):
+- `chain-status.test.js` **177/177**;
+- `lap-row.test.js` **142/142**;
+- `ask.test.js` **42/42**;
+- `ui/chain-indicator.test.js` **1/1**.
+- O's floor row against 12c3571's chain-status.js, in a detached worktree of mine (removed after): **176/177**, the floor row the one failure.
+  Red first holds.
+- O's amendment of "L277 THE BAR" (its `now` moved to three days after) is by name, and it asserts the same things.
+
+**R4: held** (§1: 100 live episodes, and 1 under the floor, L182).
+
+**R5: held** (the edge above).
+
+**R2: failed as registered** (§1): `main.rs` `chain_state_from` takes `open.first()`, and `ui/chain-indicator.js` takes its position from it.
+
+**Predictions:**
+- P1 **held**.
+- P2 **wrong**: shapes 4, 5 and 6 agree; the tie is strict, file order does not matter, and a re-opened filer no longer counts.
+- P3 **right**: the head site is in `main.rs`.
+
+**A remark, not a condition:** `f.lap !== o.lap` in `headLap` is redundant (an open lap is never filed). Harmless.
+
+**Machine:** no worktree of mine is left (the base one was removed by its run). The ledger was read from copies in my scratch. Evidence,
+untracked: `handback/p-l277-read-headlap-B_2026-12-02_evidence/`.
+
+NEXT: librarian call_chair with this hand-back's path when the read is read
