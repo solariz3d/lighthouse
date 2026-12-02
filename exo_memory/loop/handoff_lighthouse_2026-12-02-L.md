@@ -153,3 +153,18 @@ and the melodic build-and-resolve sounds.
   the original films are at hand (`Z:\consonance\films\`), with Always Returning's first versions. D's Third Place and
   D's librarian pick it up from `briefs/kids_channel_idea.md`, the collation `research/kids_channel_collation_2026-12-02.md`,
   and the two letters `third_place/to_the_third_place_2026-12-02.md` and `…-02b.md`. The research is done, so do not redo it.
+
+## D must apply (12-02 06:4x, L): the current push gate and board digest in `~/.claude/shell`
+
+At his yes ("do 1 and 2", 06:44), L's live hooks were replaced with the repo's current ones. Each was backed up first:
+- `~/.claude/shell/hooks/push-gate.js` ← `consonance/hooks/push-gate.js`; backup `push-gate.js.before-20261202-0645`;
+- `~/.claude/shell/board-digest.js` ← `consonance/hooks/board-digest.js`; backup `board-digest.js.before-20261202-0645`;
+- `blind.js`, which board-digest requires, was already byte-equal.
+
+Checked on L:
+- `node --check` on both;
+- an ordinary command passes;
+- an unscannable push (a cwd that is not a repo) is now DENIED. The old copy passed it silently (D677's fail-closed).
+
+**On D:** `cmp` each of the two against the repo's `consonance/hooks/` copies. Where they differ, back up and copy the same
+way, then run the same unscannable-push check.
