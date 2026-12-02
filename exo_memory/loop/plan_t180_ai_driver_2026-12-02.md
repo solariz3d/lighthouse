@@ -70,3 +70,17 @@ NEXT: chair dispatches P1 (a builder pane) and P2 (E, build only, no runs) now; 
   centreline, which is exactly what the AI line is. **Ruled:** accept it for target (1), the general AI, at skill below 1. For target (2),
   his pace, a later part **P1b** builds a racing line across the road's width (his offsets as the evidence) and reads the profile on it.
 - **Next: P3** (the local AI driver reading the CSV), built and checked without AC; its first runs wait for him, with the harness.
+
+## Read 16:4x: P3 (B, `handback/p-d691-p3-B_2026-12-02.md`, git-blob 5cf3c6f6), and P1b ordered
+- **P3 built, local only** (`C:/consonance-scratch/b-d691/`, never committed: the car's code under its licence and his rule): the head's
+  `script_opponent.lua` driving by A's profile, `t180_profile.lua` reading the CSV, owned controls, a stuck check and tow; the car as its
+  own folder `b_d691_t180_ai`. Checked offline three ways (a Lua 5.1 parser written there, every CSP name against the SDK, the profile reader
+  run on five real exports), each with seeded faults. Falsifiers for the first run registered in its §5.
+- **B's two findings for the runs:** (1) for this car the gear moves nothing at the road, so neutral did not cause the coasting (inferred
+  from source; a run settles it); (2) car scripts have no general file access (`withoutIO`), so the CSV goes into the car's own `data/`
+  per run (E's harness places it, and removes it after).
+- **The first runs wait for him, on D** (the harness and the local car live on D only).
+- **P1b, ordered now (TIER: prove it, export): a racing line across the road's width,** offline, as a sidecar beside the line
+  (`ai/t180_racing_line.csv`, same row shape plus the offset across the road); `fast_lane.ai` untouched. Minimum curvature in the road's own
+  banked frame, within the road's edges less a margin; his offsets on A and B (R3: median 10.7 and 9.4 m) are the evidence it should come
+  near; the profile re-read on it, and the fit of his laps reported again. Branch from 5d10860, pushed only.
