@@ -55,3 +55,4 @@
 - 04:24 (L): "i think we could still use Carry the Light until someone says we cant, fuck em" [decided: the title stays. The librarian keeps one check: the USPTO/CIPO search before any merchandise, since a registered mark on toys would matter there and not for the title]
 - 04:26 (L): "\"Carry: the Light\"?" [librarian's lean: no colon in the written title. The colon makes it "Carry is the light" and drops the invitation in the verb (you carry it too). The logo can do the colon's work instead: CARRY large, "the Light" small beneath it.]
 - 04:3x: the research pass is collated, and its decisions are in `research/kids_channel_collation_2026-12-02.md`.
+- 05:20 (L): "perhaps we should wait to flesh out Carry the light on desktop" [decided: yes. The originals he means (Always Returning, the first versions) and the film folders are on D (Z:\consonance\films). The theorycrafting starts on D, the Third Place and the librarian together. Nothing is drawn on L.]

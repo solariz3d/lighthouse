@@ -149,3 +149,7 @@ and the melodic build-and-resolve sounds.
   making videos, you two can work on it together. 3. yes". So the research pass is APPROVED and runs on idle panes once
   0.4.42 is installed. The theorycrafting is the librarian and the Third Place together: the invitation is
   `third_place/to_the_third_place_2026-12-02.md`.
+- **His 05:20: "perhaps we should wait to flesh out Carry the light on desktop".** So the theorycrafting starts ON D. There
+  the original films are at hand (`Z:\consonance\films\`), with Always Returning's first versions. D's Third Place and
+  D's librarian pick it up from `briefs/kids_channel_idea.md`, the collation `research/kids_channel_collation_2026-12-02.md`,
+  and the two letters `third_place/to_the_third_place_2026-12-02.md` and `…-02b.md`. The research is done, so do not redo it.
