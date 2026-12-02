@@ -268,3 +268,17 @@ Every reader is CLEAN: L274 (ruled 00:3x, C's six lines to apply), Q1 5a15701 (B
   - check that the tree equals 8f2accf's;
   - run core-bank-carry-mutation alone, then the two timing rows against 98ff3b0 under one exclusive hold;
   - then his tracks, the version, B's review, the release and the install.
+
+## Ruled 04:0x, after P's release commit (`handback/p-l275-landing-P_2026-12-02.md` §000 and §7, git-blob 4e28185f, read)
+
+- **B reviews now:** release commit 8fd2c20 (on 21dd23d), the notes `p-l275-landing-P_2026-12-02_evidence/notes_v0.4.42.md`,
+  and P §000 and §7. B reads:
+  - every notes line against the code it claims, with the two inferred Known-issues sentences (§7.5) checked against the
+    code or a run;
+  - no quote of him, no lap id, no room path (memory no-quotes-in-changelogs);
+  - the librarian's deviation from the whole suite (§000), held to its reason: is anything since f4df27f outside what was
+    re-run?
+  - CLEAN or NOT CLEAN, in a hand-back. Nothing pushed.
+- **On CLEAN, P goes on without another ruling:** push main, tag v0.4.42, release with these notes, edit the v0.4.40
+  and v0.4.41 notes to C's text, read each back, back up as `.before-l275-0441`, install on L, read back the hash and
+  the version, and ring.
