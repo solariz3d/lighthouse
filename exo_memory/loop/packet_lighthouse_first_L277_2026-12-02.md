@@ -59,3 +59,15 @@ Every pane:
 - A plan only. Change no setting.
 
 P rests (it landed 0.4.42).
+
+## Ruled 05:2x, after O's build (`handback/p-l277-headlap-O_2026-12-02.md`, git-blob c04660fd, read §0-§3)
+
+- **The 24-hour floor goes in.** As built, the rule passed over live laps 100 times on the real ledger (median 7 min, 88 while
+  the panes held the lap), and during each skip the pulse went quiet. A floor of 24 h kept 99 of the 100 and still catches
+  L262 (5 days). Quiet over a live lap is a stall of its own kind, so the floor is the right trade.
+  - O adds it on `l277-headlap-o`: a lap is skipped only when a later lap was filed after its last row AND that last
+    row is more than 24 h old.
+  - Red first: a row with a live lap filed-over within 24 h must stay head. It fails on 12c3571 and passes on the new commit.
+  - Re-run the replay and name the count. Re-run the four files.
+- **B reads after that**, on the new tip, varying the check as ordered: its own ledger shapes, a lap re-opened after a
+  filing, and the edge at exactly 24 h. B goes back to L278's three rows when O rings.
