@@ -1,0 +1,3 @@
+C:/Consonance/t180-wt-e-l280: 5 cold replays; per-probe median 1.88 1.99 2.19 2.01 2.11; total ms 138 131 151 135 137; answers all as recorded: true
+proto: 5 cold replays; per-probe median 1.66 1.73 1.48 1.69 1.83; total ms 114 112 102 112 120; answers all as recorded: true
+proto3: 5 cold replays; per-probe median 1.25 1.25 1.31 1.31 1.29; total ms 89 85 91 85 89; answers all as recorded: true

@@ -1,0 +1,184 @@
+# L280, pane E: a cheaper rolling drag for the extra bank. PLAN, registered before the build
+
+Packet: the chair's L280 paste (12:26Z), the lap the collation calls L281: "Collated 06:2x" in
+`exo_memory/loop/packet_t180_ci_red_L278_2026-12-02.md:40-63`, room ca3d36f1. D642's evidence: B's
+`handback/p-l278-ci-B_2026-12-02.md` §3. Seat: pane E.
+
+- **BASE:** builder `C:\Users\zackn\Downloads\t180-track-builder` 2406936 (v0.4.42); room ca3d36f1.
+- **Worktree:** `C:\Consonance\t180-wt-e-l280`, branch `l280-rolling-drag` at 2406936. Nothing is committed on it yet.
+- **Evidence:** `p-l280-rolling-drag-E_2026-12-02_evidence/`, holding every script and output named below.
+- All runs in this plan are informal: single processes on L, outside heavy-run, with no timing session or other hold
+  running (`heavy-run.js --status` read each time). The registered reading is §3.
+
+## The answer, so far
+
+**Partly, with no cost elsewhere; with room, not yet shown.**
+- The rolling drag builds one probe road on almost every move. The early drag builds none.
+- Two exact changes, prototyped, give the same built road and the same answers, bit for bit, and cut a probe by about a
+  third. In informal pairs the row's ratio reads 1.55 to 1.95 (median 1.80); base in the same runs reads 1.96 to 2.20
+  (median 2.05).
+- **Target: a median of at most 1.6, none over 1.85, in the registered session.**
+- My expectation, as my bias: the exact changes land between 1.6 and 1.8. If they do, the rest cannot be had without a
+  cost elsewhere (§3 names the candidates).
+
+## 1. Why the first rolling drag costs what it does
+
+**The code path (checked: the files at 2406936).** On every pointer move, the panel's `secondExtra`
+(`app/core/panel.js:1535`) does two things:
+1. It checks the change fits: `fitsAt` → `secSegs.holds` (`panel.js:1442-1447`) → `shell.spanHolds` → `spanHolds`
+   (`src/core/extend.js:432`).
+2. It lays the ghost: `candidate` → `extendCorner` → `extend`. The change-list checks (`extend.js:592`) ask the same
+   `spanHolds` with the same key (a kept answer).
+
+For the bank with a moving first ramp under it (`share > 0`), `spanHolds` decides every span past the change's own
+minimum with ONE probe (`extend.js:437`, `probePeak` at :484):
+- a probe road is laid: a 400 m held straight, the piece with the change, and a 200 m straight after it;
+- the adapter builds its bank (`bankPlan`);
+- the roll is read every 0.5 m over 2 m second differences, from 20 m before the change to 20 m into the next piece.
+
+The early drag has no first ramp moving under the change (`base` is null, so `share` is 0), so it takes the closed form
+at `extend.js:438`. It builds no probe.
+
+**A new probe on almost every move (checked).**
+- Probes are kept on a 1° grid of the change (`gridded`, `extend.js:445-446`).
+- The drag moves the bank 1.65° a move: 84.85° at move 1 to −12.63° at move 60 (`prof-base.out`).
+- `args-tail.js` → `calls.json`: **54 distinct probes in 60 moves.** 123 `spanHolds` calls went through the shell, all
+  at span 500 m on one base (step 88.45°, length 1,000 m), and every answer was "holds".
+
+**What a probe costs (checked).**
+- `replay.js` on `calls.json` replays the 54 probes cold, five child processes per tree (`replay.out`): median **1.88 to
+  2.19 ms** a probe at base. An earlier batch read 1.64 to 1.69 ms, so this load is a little slower.
+- The first probe is 12.7 ms, because it also lays the probe base once (`stages.out`, 5.9 ms of it). It is the drag's
+  first move, which is among the top 3 that a p95 of 60 leaves out.
+
+**Where a probe's time goes (checked: `stages.js`, timers in a scratch copy of the core, 53 probes; `stages.out`).**
+Of 2.27 ms a probe:
+
+| part | ms a probe | share |
+|---|---|---|
+| bank plan | 1.14 | 50% |
+| reader | 0.52 | 23% |
+| `secondRamp` | 0.28 | 12% |
+| the extend of the 200 m after | 0.20 | 9% |
+| the rest | ≤ 0.06 each | |
+
+Inside the bank plan (`stages-bp.js`, `stages-bp.out`), per call:
+- the window search is 0.73 ms and the sampling 0.21 ms;
+- there are 11.2 window tries and **1,404 bank reads**;
+- every try is checked for overshoot ("wild", 101 reads), though only the last try that is not wild is ever kept.
+
+**A move, split (checked: `split-tail.js`; `split-base.out`, six runs, median of each run's per-move median):**
+- early: 3.03 ms;
+- rolling, with every probe already kept: 4.25 ms;
+- rolling cold, which is the row: 6.15 ms.
+
+So of the ~3.1 ms extra a move, about **62% is the probes** and 38% is the rolling road itself: the ghost's built bank
+on a road with a moving first ramp and a change, which has more windows to search.
+- The CPU profile agrees (`cpu-rolling.out`, `cpu-early.out`), over 60 moves:
+  - `secondExtra`: 440 ms rolling, 250 ms early;
+  - `spanHolds`: 124 ms rolling (`cpu-rolling-probe.out`: 142 ms when profiling the probe alone);
+  - the ghost's `candidate`: 181 ms rolling, 121 ms early.
+- inferred, from those medians: the ratio is about (3.03 + 1.9 + 1.2) / 3.03 ≈ 2.0. The row sits at its bar because one
+  probe a move costs about 60% of an early move. Its p95 adds noise either way (B on L: 1.88 to 2.22 at 2406936).
+
+**What this rules out (checked).** Speeding work both drags share lowers the early drag as much as the rolling one, so
+the ratio stays where it is.
+- A basis cache for every piece (`proto2.js`) cut the early median from 3.04–3.27 to 2.26–3.03 ms.
+- The ratio stayed at **2.07 to 2.50** (`split-memo.out`, rows "memo").
+- Only work the rolling drag alone does moves the ratio.
+
+## 2. The change: the same built road and the same answers, bit for bit
+
+**A. `src/core/adapter.js` `bankPlan`: the overshoot check is read only where it can change what is kept** (`proto.js`).
+- It is read at a try under the bar, to stop the search.
+- Once the search stops, it is read from the last try back to the first that is not wild.
+- The kept window is the same by construction: as before, it is the last try that is neither wild nor held.
+- The merge's "peak over the bar" becomes "not under the bar and not wild", which is the same test.
+- Checked, prototype:
+  - bank reads 1,404 → **473** a call; window search 0.73 → **0.37 ms** (`stages-bp.out`);
+  - a probe 1.88–2.19 → 1.48–1.83 ms (`replay.out`);
+  - the rolling cold median 6.06–6.67 → 5.50–6.29 ms, with the order swapped (`split-swap.out`);
+  - the early median 3.08–3.26 → 3.08–3.50 ms.
+- **Open, about the denominator:** in all three comparisons (`split-lazy.out`, `split-swap.out`, `split-memo.out`), the
+  early drag's p95 reads 0.18 to 0.88 ms higher with A than at base (median against median in each file: 4.32 / 3.89,
+  4.30 / 4.12, 4.84 / 3.96), though its median does not. If that is real, part of
+  A's ratio gain is a slower early drag. §3 reads it.
+
+**B. `src/core/document.js` and `extend.js`: the probe's own road keeps its B-spline bases** (`proto3.js`).
+- Every probe of one drag has the same knots, because the change's knots sit at F + L2·j/SECOND_SUB: the span decides
+  them, not the change.
+- `shareBasis(P)` gives a probe piece the knot vector of an earlier piece with the same length and knots.
+  `channelValue` keeps the bases it builds on such a vector by s. It is bounded at 16 vectors and 16,384 bases each.
+- Only the probe's pieces are shared (`probePeak` calls `shareBasis`), so the early drag's reads are not touched.
+- Checked, prototype A + B:
+  - a probe **1.25–1.31 ms** (`replay.out`);
+  - the rolling cold median 5.21–5.48 ms against base 6.16–7.08;
+  - early 3.06–3.37 against 2.98–3.63;
+  - **ratio 1.55 / 1.80 / 1.95** (min / median / max) against base 1.96 / 2.05 / 2.20 (`split-pmem.out`, 5 interleaved
+    pairs).
+
+**C. Only if A + B miss the target, each measured before it is built and kept only if exact by the same check:**
+- the probe's fit (`secondRamp`'s `fitWithHold`, 0.28 ms) keeps its factorisation by knots and held set, with the same
+  arithmetic;
+- the window tries' turning reads on the rolling road (`turnsAt`).
+
+**The exactness check (`bpeq.js`, registered).** Base and branch must give the same output, bit for bit, on:
+1. each of the 14 copied core tracks: the same `bankPlan` key (window bounds and coefficients) and the same JSON of
+   `toSegments`. The copies are in my scratch, taken 2026-12-02T06:29:02Z; his files were not opened.
+2. the drag's 54 probes: the same answers and keys.
+3. a sweep of 2,088 probes: bases 20, 45, 88.45 and −60° over 300 and 1,000 m, changes −100 to +100° by 7°, nine
+   spans each.
+
+- **Positive control:** a copy that keeps the FIRST tame try reads DIFFERENT: 5 of 14 tracks the same, the probes
+  different, the sweep 244 hold against 1,102.
+- Checked, `bpeq.out`: A, A + the all-piece cache, and A + B are each the same on all three; the control is not.
+
+**Tests (tier: prove it, core maths and the built road).**
+- Red first on D642's row, at 2406936, in the session in §3.
+- One new row in the document tests: a shared piece reads exactly what an unshared copy reads at 1,000 stations, and a
+  piece with other knots is not given the shared vector. I will see it red first.
+- The rows that touch `adapter.js`, `document.js` and `extend.js`, then the mutation harnesses that name those files,
+  whole, under heavy-run. Reported as applied / caught / NOT APPLIED.
+
+## 3. The target and how it is read (registered)
+
+**The session:**
+- One `--run --exclusive --timing` hold.
+- D642's row file alone, `node --test app/test/core-extra-bank-drag-cost.test.js`.
+- 2406936 and the branch tip interleaved A B A B, **8 readings each**. The ratio and both p95s are taken from the row's
+  diagnostic.
+- Under the L270 rule, a red on the branch counts only if the branch is red in both readings of a pair and base is fine
+  in both. Here every branch reading over 2 is reported regardless.
+
+**Red first:**
+- At least one base reading red. B saw 4 of 6 on L idle.
+- If none of the 8 is red, red first was not seen, and I say so rather than call it red.
+
+**Target:**
+- The branch's median of 8 ratios ≤ **1.6**, and every one ≤ 1.85.
+- The early p95 on the branch within 5% of base's, median against median.
+  - If it is more, the ratio gain is partly a slower denominator, and I report the rolling p95s alone, branch against
+    base.
+
+**The unwelcome outcome, in the words that would make it true:**
+> "The branch's median ratio is above 1.6. Exact changes do not leave room under 2×. The rolling drag cannot be made
+> cheap enough without a cost elsewhere."
+
+The costs, none of them mine to choose:
+1. A coarser probe grid. It refuses spans more conservatively, by up to the grid step. At 1.65° a move, it would take a
+   grid of 4° or more before most moves reuse a probe.
+2. Reading the built roll every 1 m instead of every 0.5 m. That is looser: a peak between reads can be missed.
+3. Not probing the built road while the pointer moves, only at release. The ghost could then show a change that the
+   release refuses.
+
+**Not in this lap:** the into-the-hold row's hidden check (B §4) is L282's read.
+
+## 4. Corrections so far
+
+- My first profiler script lost a backslash in the shell (`.replace(/\\/g …)` collapsed). I rewrote it with the file
+  tool before any run.
+- My first stage timers missed an anchor: the worktree's files have CRLF endings. The copy is normalised to LF before
+  patching, and every anchor must match exactly once or the script stops.
+- I first read "A makes the early drag slower" from the p95s of one batch (9 of 9 higher). Swapping the run order showed
+  the medians are not slower, but the p95 gap stays (§2 A, open). It is not settled; §3 reads it.
+- The control patch was inline: in `tame`, the loop runs from the first try instead of from the last.

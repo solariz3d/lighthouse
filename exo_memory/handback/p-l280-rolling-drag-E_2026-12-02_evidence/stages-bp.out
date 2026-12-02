@@ -1,0 +1,18 @@
+== base
+probes' bankPlan: 53 calls; a call: samples 801.0, build 11.2, val 1404.4
+  carry+runs         0.053 ms
+  sampling           0.211 ms
+  over               0.011 ms
+  zones+turns+pins   0.091 ms
+  windows            0.734 ms
+  merge              0.003 ms
+  out                0.013 ms
+== lazy (proto)
+probes' bankPlan: 53 calls; a call: samples 801.0, build 11.2, val 472.6
+  carry+runs         0.042 ms
+  sampling           0.232 ms
+  over               0.013 ms
+  zones+turns+pins   0.099 ms
+  windows            0.366 ms
+  merge              0.014 ms
+  out                0.022 ms

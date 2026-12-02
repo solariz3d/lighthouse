@@ -1,0 +1,16 @@
+== proto
+tracks: 14 of 14 the same (bankPlan keys and toSegments)
+drag probes: 54 answers same; 54 lays, keys same (5a20cad16ed1e638 / 5a20cad16ed1e638)
+sweep: 1c48ae013492d6c2 (2088, 1102 hold) vs 1c48ae013492d6c2 (2088, 1102 hold): same; 1244 vs 1244 lays (1025 with a window), keys same
+== proto2
+tracks: 14 of 14 the same (bankPlan keys and toSegments)
+drag probes: 54 answers same; 54 lays, keys same (5a20cad16ed1e638 / 5a20cad16ed1e638)
+sweep: 1c48ae013492d6c2 (2088, 1102 hold) vs 1c48ae013492d6c2 (2088, 1102 hold): same; 1244 vs 1244 lays (1025 with a window), keys same
+== proto3
+tracks: 14 of 14 the same (bankPlan keys and toSegments)
+drag probes: 54 answers same; 54 lays, keys same (5a20cad16ed1e638 / 5a20cad16ed1e638)
+sweep: 1c48ae013492d6c2 (2088, 1102 hold) vs 1c48ae013492d6c2 (2088, 1102 hold): same; 1244 vs 1244 lays (1025 with a window), keys same
+== ctrl
+tracks: 5 of 14 the same (bankPlan keys and toSegments)
+drag probes: 54 answers DIFFERENT; 54 lays, keys DIFFERENT (5a20cad16ed1e638 / 314c11149b8da459)
+sweep: 1c48ae013492d6c2 (2088, 1102 hold) vs eec320329ceae397 (2088, 244 hold): DIFFERENT; 1244 vs 1244 lays (1025 with a window), keys DIFFERENT

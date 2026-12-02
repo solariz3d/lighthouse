@@ -1,0 +1,10 @@
+base {"cold95":8.44,"warm95":6.09,"early95":3.84,"ratioCold":2.195,"ratioWarm":1.584,"coldMed":6.21,"warmMed":4.56,"earlyMed":3.09}
+pmem {"cold95":7.29,"warm95":5.72,"early95":4.16,"ratioCold":1.753,"ratioWarm":1.375,"coldMed":5.25,"warmMed":3.86,"earlyMed":3.08}
+base {"cold95":8.62,"warm95":6.32,"early95":4.07,"ratioCold":2.12,"ratioWarm":1.554,"coldMed":6.55,"warmMed":4.6,"earlyMed":3.03}
+pmem {"cold95":7.01,"warm95":5.62,"early95":4.53,"ratioCold":1.547,"ratioWarm":1.241,"coldMed":5.24,"warmMed":4.2,"earlyMed":3.37}
+base {"cold95":9.27,"warm95":5.64,"early95":4.53,"ratioCold":2.048,"ratioWarm":1.245,"coldMed":7.08,"warmMed":4.61,"earlyMed":3.63}
+pmem {"cold95":7.83,"warm95":5.89,"early95":4.01,"ratioCold":1.953,"ratioWarm":1.471,"coldMed":5.48,"warmMed":4.48,"earlyMed":3.31}
+base {"cold95":7.4,"warm95":6.3,"early95":3.78,"ratioCold":1.957,"ratioWarm":1.667,"coldMed":6.16,"warmMed":4.37,"earlyMed":2.98}
+pmem {"cold95":7.46,"warm95":5.38,"early95":4.09,"ratioCold":1.826,"ratioWarm":1.317,"coldMed":5.29,"warmMed":4.02,"earlyMed":3.06}
+base {"cold95":7.88,"warm95":5.74,"early95":4,"ratioCold":1.969,"ratioWarm":1.435,"coldMed":6.28,"warmMed":4.33,"earlyMed":3.11}
+pmem {"cold95":7.19,"warm95":5.07,"early95":4,"ratioCold":1.798,"ratioWarm":1.269,"coldMed":5.21,"warmMed":3.89,"earlyMed":3.12}

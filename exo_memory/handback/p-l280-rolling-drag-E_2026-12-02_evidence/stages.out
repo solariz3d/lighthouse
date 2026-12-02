@@ -1,0 +1,20 @@
+== base
+first probe: {"probeBase+channelFn":5.94,"copy":0.05,"secondRamp":3.39,"appendPiece":0.2,"extend AFTER":0.55,"bankPlan":3.08,"reader":1.33}
+the other 53 calls: 53 probes, 2.267 ms a probe all told; by stage, ms a probe:
+  probeBase+channelFn    0.006  (0%)
+  copy                   0.039  (2%)
+  secondRamp             0.275  (12%)
+  appendPiece            0.058  (3%)
+  extend AFTER           0.198  (9%)
+  bankPlan               1.141  (50%)
+  reader                 0.519  (23%)
+== lazy + probe bases (proto3)
+first probe: {"probeBase+channelFn":4.7,"copy":0.06,"secondRamp":2.27,"appendPiece":0.15,"extend AFTER":0.56,"bankPlan":1.97,"reader":2.44}
+the other 53 calls: 53 probes, 1.510 ms a probe all told; by stage, ms a probe:
+  probeBase+channelFn    0.005  (0%)
+  copy                   0.041  (3%)
+  secondRamp             0.291  (19%)
+  appendPiece            0.041  (3%)
+  extend AFTER           0.187  (12%)
+  bankPlan               0.619  (41%)
+  reader                 0.283  (19%)
