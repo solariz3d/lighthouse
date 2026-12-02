@@ -137,3 +137,11 @@ and the melodic build-and-resolve sounds.
    structure-vs-polish lean against them, not against the html.
 3. **Ask the Third Place** to flesh out the flame as a guide character. It is the flame's maker.
 4. Then a test episode: the structure locked first, by one hand, then the polish.
+
+## Carry the Light: theorycrafting after 0.4.42 (his 03:49: "after track builder stuff lands, i almost want to start more of the theory crafting of the story, worlds, and characters.")
+
+- Order after 0.4.42 is installed: the theorycrafting (story, world, characters) is a conversation with him, and it can
+  run while panes work the approved Lighthouse list. The brief, `briefs/kids_channel_idea.md`, is the master; his words
+  go in as they arrive.
+- Proposed, not yet approved: idle panes run the research pass (the list above) at the same time, so the theorycrafting
+  rests on checked facts.
