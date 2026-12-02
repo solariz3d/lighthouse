@@ -282,3 +282,16 @@ Every reader is CLEAN: L274 (ruled 00:3x, C's six lines to apply), Q1 5a15701 (B
 - **On CLEAN, P goes on without another ruling:** push main, tag v0.4.42, release with these notes, edit the v0.4.40
   and v0.4.41 notes to C's text, read each back, back up as `.before-l275-0441`, install on L, read back the hash and
   the version, and ring.
+
+## Ruled 04:1x, after B's review (`handback/p-l275-release-review-B_2026-12-02.md`, git-blob 91217ce5): CLEAN, read §1 and §4
+
+- **Remark 1 (Changed 1's last sentence, compressed): the notes stay as written.** B finds the sentence true. The exact
+  form goes into the builder brief, for whoever next edits that line.
+- **Remark 2 (the Seat lines): they come out before the push, since nothing is published yet.** The 01:5x ruling asked
+  for plain messages, and a pane letter is an internal name, the kind of thing 21dd23d's own message says it removed.
+  - P rewrites only the messages of the four squashes, and of the release commit if it carries one. The rewrite drops
+    each "Seat: …" line.
+  - P checks, per commit, that each new tree equals the old one (`git rev-parse <old>^{tree} <new>^{tree}`). Because the
+    trees are equal, every run already made stands, and nothing is re-run.
+  - From now on, no Seat line goes into a builder commit message. The 18 already published stay; history is not rewritten.
+- Then P goes on as ruled at 04:0x: push, tag, release, notes, back up, install, read back, ring.
