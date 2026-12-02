@@ -1,0 +1,6 @@
+v0441: 112 values, each side against the mirror's other side; worst |diff| 0.0000 at null
+v0442: 112 values, each side against the mirror's other side; worst |diff| 0.0000 at null
+mirror v0.4.42 s 600 right(col0) (world right): X to level 15.021, apron to level 0, below the edge segment 30.521
+mirror v0.4.42 s 600 left(colK-1) (world left): X to level -15.021, apron to level 0, below the edge segment 0.479
+mirror v0.4.42 s 2000 right(col0) (world right): X to level 57.506, apron to level 27.506, below the edge segment 45.5
+mirror v0.4.42 s 2000 left(colK-1) (world left): X to level -57.506, apron to level -27.506, below the edge segment -14.5

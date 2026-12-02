@@ -1,0 +1,9 @@
+(1) 0.4.42 with roll 0 against v0.4.41: 84 values, worst |diff| 0.0000 
+(2) 0.4.42 with |roll| on both sides: each station, below X and below the edge segment, right / left
+   s 50: right 0 / 15.5   left 0 / 15.5   width 2 / 2
+   s 300: right 5.918 / 21.418   left 5.918 / 21.418   width 2.011 / 2.011
+   s 600: right 15.021 / 30.521   left 15.021 / 30.521   width 2.071 / 2.071
+   s 1000: right 27.16 / 42.66   left 27.16 / 42.66   width 2.248 / 2.248
+   s 2000: right 30.001 / 45.501   left 30 / 45.5   width 2.309 / 2.309
+   s 9600: right 18.139 / 33.639   left 18.137 / 33.637   width 2.105 / 2.105
+   s 9990: right 29.974 / 45.474   left 29.972 / 45.472   width 2.309 / 2.309

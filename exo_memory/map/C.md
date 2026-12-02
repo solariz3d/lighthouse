@@ -2113,3 +2113,7 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 ## 2026-12-02 — L277 hooks read: on L the installer's four (sources-gate, reply-slot, ask-ending, release-chime) are installed and unregistered and jev-flags is Excluded but registered (settings.json:85), as found; also L runs the push gate from before D677 (fails OPEN on its own errors, installed 11-14) and an older board-digest, and five hooks are registered with no $register row (two ruled "not wired"); native Claude Code records no hook contents, so item 4 needs content-hash approval with a run-time guard that runs the last approved bytes
 - Evidence: `exo_memory/handback/p-l277-hooks-C_2026-12-02_evidence/inv.txt`, `diff_push-gate.txt`, `diff_board-digest.txt`.
 - Hand-back: `exo_memory/handback/p-l277-hooks-C_2026-12-02.md`
+
+## 2026-12-02 — L279 control: on his banked bowl track v0.4.41 laid both aprons along the road's section lateral, 15.5° under the cupped edge on both sides (mirrors in the road frame); 0.4.42 turns each by its side's signed roll, so the low side lies 0.48° from the road at 15° of bank and above it past that; forcing that roll to 0 in memory gives back v0.4.41's apron exactly (84/84), so A's underskin.js:105/:116 are the cause and apron.js:202 is not
+- Evidence: `exo_memory/handback/p-l279-control-C_2026-12-02_evidence/st_table.txt`, `rc_cmp.txt`, `mir_cmp.txt` (112/112 mirrored).
+- Hand-back: `exo_memory/handback/p-l279-control-C_2026-12-02.md`
