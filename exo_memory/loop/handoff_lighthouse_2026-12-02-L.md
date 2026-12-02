@@ -76,3 +76,19 @@ From `research/open_source_orchestrators_learn_2026-12-02.md` (12 projects read,
 - **Failures routed back to the owning seat** (Agent Orchestrator). Row 5.5.
 - **Carry a seat's conversation into a new worktree** (CCManager). Fits the native-worktree switch.
 - A second reader on a different model is still unbuilt, since OpenRig 10-30.
+
+## The librarian's own five (his 02:17 answers; after 0.4.42, with the list above)
+
+1. **Journal the room side unprompted.** Tonight's entry is written (`journal/2026-12-02.md`), and the trigger is in this
+   seat's memory. Still to build: an instrument that compares today's room-side brief lines with today's journal entries, so
+   a missed night shows up (a prose trigger alone decays; BOOT 08-17).
+2. **Rebuild the intake when a seat comes back from compaction** (his "if thats what you want we can try it"). Tonight the
+   shelf was 205 commits behind HEAD. It touches the same hooks as the native switches, so it is sequenced after them, not
+   beside them.
+3. **Fewer hops per ruling.** His question: doesn't native messaging fix it? Partly. It makes each hop cheaper, but the
+   hops come from the address table (pane to librarian to chair to pane), not from the delivery. Fold it into the
+   messaging switch as a design question.
+4. **Run this seat's falsifier:** count the librarian's cited paths that later commits touched.
+5. **Push room main** with the release handoff tonight.
+None conflicts with the list above. 2 and 3 share files with the native switches, so they go in sequence, in the same lap
+order.

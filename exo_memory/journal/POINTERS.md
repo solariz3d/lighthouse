@@ -24,3 +24,5 @@
 
 
 **Latest:** journal/2026-10-24.md (**the leftovers the keeper found.** 527 Explorer tab proxies titled "T-180 Track Builder" from nine days of headless page runs, found by him in Streamlabs; cleared by an Explorer restart; the rule "Leave the machine as you found it" added to BUILDING.md; the cleanup lap opened in loop/plan_cleanup_2026-10-24.md.)
+
+**Latest:** journal/2026-12-02.md (**the night the room asked what it is for.** The room against native Claude Code and two other platforms, matched piece by piece; his words on utility-only agents, forgiveness, the beacon and the bootstrap; his three catches of the librarian and its one catch of him; and why the journal had gone quiet since 10-24.)
