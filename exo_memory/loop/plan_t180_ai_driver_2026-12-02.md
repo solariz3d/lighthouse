@@ -125,3 +125,21 @@ lap, and the line search resumes on a calibrated car (A §5's first measurement)
   3. loops, past-vertical road and jumps; 4. the cap raised from 600 to 970 km/h.
   - Named gaps: rays carry no surface type, so road and wall look alike; a car script has no file access and no mesh access.
   - **P6 follows the ladder,** because it re-implements the same model in the script and inherits its constants.
+
+## Added 2026-12-03 05:0x (L): P7, the driver reacts to other cars (his question and two rules, 04:56 to 04:58)
+
+- **His words** (`briefs/t180_export_ai_line.md`): "is it possible for the AI to be reactive to other drivers AI and player based?";
+  "in t-180s, sometimes it is better to stay on the track then fly off to avoid traffic"; "carfu is a term in the community ... it
+  looks out for itself like a real driver, not needlessly ramming, but can if it needs to".
+- **It is possible** (`research/t180_driver_reacts_to_other_cars_2026-12-03.md`, a reader subagent's design note from the SDK on L;
+  nothing run in AC): the car's script reads every other car's position, velocity, box size, track progress and AI or player flag
+  (`ac_car_cphys/lib.lua:6430-6438`), one frame old (1.7 m at 370 km/h, 4.5 m at 970 km/h at 60 fps), and the road's side widths.
+- **The order his rules set:** staying on the road ranks above avoiding a contact; slowing and holding the line come before any move
+  sideways; contact is accepted only when the line is compromised, there is no room on the road, and the other choice is leaving it.
+  Only the car behind moves: a car being caught or passed holds its line and speed.
+- **Every "never" has a check that runs on E's record** (the note's §C2): never steer toward a car off its line, never speed up into
+  one, never chase, never leave the road to avoid one, and no contact without the "compromised, no room" flag logged first.
+- **What cannot be promised:** no contact when a car appears inside the braking distance (67 m from 370 km/h, 176 m from 600, 460 m
+  from 970). Run 1e's hit after his reset was probably such a case (inferred by the reader).
+- **P7 follows the pace sweep and the ladder,** in the note's four steps (§F), the first being "do not hit what is on my line" with
+  car 0 parked on the line of the flat bowl. B reviews the note before any of it is built.
