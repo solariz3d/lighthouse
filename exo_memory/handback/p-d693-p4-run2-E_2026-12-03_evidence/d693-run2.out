@@ -1,0 +1,69 @@
+== 0 acs.exe and Content Manager before (must be none; either one stops the script here) 
+INFO: No tasks are running which match the specified criteria.
+INFO: No tasks are running which match the specified criteria.
+== 1 snapshot 
+snapshot: Documents 1566 files copied and hashed, AC 42740 files listed
+== 2 place (the spawn gate first) 
+placed: apps/lua/e_l286_harness (3 files), content/cars/<car> (143 files), content/tracks/e_l286_<track> (12 files); edited cfg/race.ini, cfg/video.ini, cfg/replay.ini
+== 3 while placed (must NOT be the same) 
+Documents: 1566 files before; equal 1563, differ 3, time only 0, missing 0, added 0; folders added 0, missing 0 -> NOT THE SAME
+  differ cfg/race.ini
+  differ cfg/replay.ini
+  differ cfg/video.ini
+AC: 42740 files before; equal 42740, differ 0, time only 0, missing 0, added 158; folders added 15, missing 0 -> NOT THE SAME
+  added apps/lua/e_l286_harness/e_l286_harness.lua
+  added apps/lua/e_l286_harness/manifest.ini
+  added apps/lua/e_l286_harness/run.ini
+  added content/cars/<car>/README_LOCAL.txt
+  added content/cars/<car>/animations/steer.ksanim
+  added content/cars/<car>/<car>.kn5
+  added content/cars/<car>/body_shadow.png
+  added content/cars/<car>/collider.kn5
+  added content/cars/<car>/data/aero.ini
+  added content/cars/<car>/data/ai.ini
+  added content/cars/<car>/data/ambient_shadows.ini
+  added content/cars/<car>/data/analog_instruments.ini
+  added content/cars/<car>/data/blurred_objects.ini
+  added content/cars/<car>/data/brakes.ini
+  added content/cars/<car>/data/bs_100k.lut
+  added content/cars/<car>/data/bs_175k.lut
+  added content/cars/<car>/data/bs_250k.lut
+  added content/cars/<car>/data/bs_325k.lut
+  added content/cars/<car>/data/bs_400k.lut
+  added content/cars/<car>/data/bumpstops.ini
+  added content/cars/<car>/data/cameras.ini
+  added content/cars/<car>/data/car.ini
+  added content/cars/<car>/data/car_config.lua
+  added content/cars/<car>/data/colliders.ini
+  added content/cars/<car>/data/ctrl_camber_lf.ini
+  added content/cars/<car>/data/ctrl_camber_lr.ini
+  added content/cars/<car>/data/ctrl_camber_rf.ini
+  added content/cars/<car>/data/ctrl_camber_rr.ini
+  added content/cars/<car>/data/ctrl_steer_lf_one.ini
+  added content/cars/<car>/data/ctrl_steer_lf_two.ini
+  added content/cars/<car>/data/ctrl_steer_lr_one.ini
+  added content/cars/<car>/data/ctrl_steer_lr_two.ini
+  added content/cars/<car>/data/ctrl_steer_rf_one.ini
+  added content/cars/<car>/data/ctrl_steer_rf_two.ini
+  added content/cars/<car>/data/ctrl_steer_rr_one.ini
+  added content/cars/<car>/data/ctrl_steer_rr_two.ini
+  added content/cars/<car>/data/ctrl_susp_height_lf.ini
+  added content/cars/<car>/data/ctrl_susp_height_lr.ini
+  added content/cars/<car>/data/ctrl_susp_height_rf.ini
+  added content/cars/<car>/data/ctrl_susp_height_rr.ini
+== 4 launch, ONCE (the guard, the gate, acs.exe, then the spawn check on the record) 
+gate: {"sessions":["SESSION_0:PIT"],"playerBox":0,"track":{"root":"G:\\SteamLibrary\\steamapps\\common\\assettocorsa\\content\\tracks\\e_l286_<track>","layout":""},"pitBoxes":4,"playerBoxOffLineM":28.05,"playerBoxOffPitLaneM":4.28}
+acs.exe started pid 27876 at 2026-12-03T20:28:53.559Z
+acs.exe exited code 0 at 2026-12-03T20:29:42.597Z after 49.0 s
+spawn: {"askedBox":0,"at":[-27.951,0.184,59.037],"inPit":true,"inLane":false,"acPitM":0.06,"box":0,"boxM":1.49}
+SPAWN OK: car 0 started in AC_PIT_0
+launch exit 0 
+== 5 restore, then compare (must be the same) 
+apps/lua/e_l286_harness: moved out to removed/app; 3 placed, 0 added by the run, 0 changed, 0 gone
+content/cars/<car>: moved out to removed/car; 143 placed, 0 added by the run, 0 changed, 0 gone
+content/tracks/e_l286_<track>: moved out to removed/track; 12 placed, 0 added by the run, 0 changed, 0 gone
+AC: 12 added by the run moved to after/ac-added (cache/ai_grids/e_l286_<track>.bin, cache/ai_grids/e_l286_<track>.bin, cache/ai_payloads/e_l286_<track>.bin, cache/ai_payloads/e_l286_<track>.bin, cache/cars_data/<car>.zip, cache/lua/331748b812e6f151, cache/lua/69720f94e1905df2, cache/lua/814e7d69dcc4efb1); 0 of his cache files and 7 of his settings files put back from the snapshot's copy (the run's in after/ac-changed); 0 other of his changed or missing, reported below and not touched
+Documents: 10 changed put back (run's copies in after/changed), 0 missing put back, 13 times reset, 4 added moved to after/added, 4 empty folders the run made removed
+Documents: 1566 files before; equal 1566, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 42740 files before; equal 42740, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+exit 0 

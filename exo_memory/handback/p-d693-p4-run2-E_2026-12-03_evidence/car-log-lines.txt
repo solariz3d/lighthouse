@@ -1,0 +1,5 @@
+   10f5  3144 ✅ [Lua: car_cphys] T-180 local AI: drives by the speed profile from car data t180_profile_e_l286_<track>.csv (1677 rows, closed, skill 0.77)
+   10fe  3144 ✅ [Lua: car_cphys] T-180 local AI: pit line from car data t180_pit_e_l286_<track>.csv (629 rows)
+   3e44  3144 ✅ [Lua: car_cphys] T-180 local AI: released in gear 6 at 0.00 s after the start
+   3e46  3144 ✅ [Lua: car_cphys] T-180 local AI: leaves its box along the pit line, from pit row 310 (4.0 m off it) to the merge at row 419
+   5abb  3144 ✅ [Lua: car_cphys] T-180 local AI: merged from the pit line at pit row 419

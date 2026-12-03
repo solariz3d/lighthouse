@@ -1,0 +1,43 @@
+{
+ "log": {
+  "pitLine": "T-180 local AI: pit line from car data t180_pit_e_l286_<track>.csv (629 rows)",
+  "noPit": null,
+  "leaves": "T-180 local AI: leaves its box along the pit line, from pit row 310 (4.0 m off it) to the merge at row 419",
+  "merged": "T-180 local AI: merged from the pit line at pit row 419",
+  "givesUp": null,
+  "noMerge": null
+ },
+ "P1": "HOLDS",
+ "lines": {
+  "kind": "A (every frame)",
+  "n": 35557,
+  "started": 11.562
+ },
+ "release": {
+  "t": 11.568,
+  "after_started_s": 0.006,
+  "exit_end_t": 18.852,
+  "exit_s": 7.284,
+  "next209": 1
+ },
+ "sixAgain": 0,
+ "P2": "HOLDS",
+ "P3_steer": {
+  "min": -0.869,
+  "max": 0.869,
+  "lines": 1011
+ },
+ "steer_first_1s_after_started": {
+  "min": -0.869,
+  "max": 0.869
+ },
+ "P3": "FAILS: steer -0.869 to 0.869 in the first 1 s",
+ "P4_maxFallRows": 0,
+ "P4": "HOLDS",
+ "P5_maxAbs206": 4,
+ "P5": "HOLDS (above 3.5 m: B's unwelcome outcome)",
+ "pitRows": {
+  "first": 310,
+  "last": 418
+ }
+}

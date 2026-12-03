@@ -1,0 +1,29 @@
+{
+ "R0_started": 11.562,
+ "spawn": {
+  "t": 0,
+  "at": [
+   -27.951,
+   0.184,
+   59.037
+  ],
+  "info": "in_pit=1;in_lane=0;pit_x=-27.998;pit_y=0.175;pit_z=59.000;d_pit_m=0.060"
+ },
+ "collisions": [],
+ "end": "reason=laps",
+ "car1_lines": 35557,
+ "car1_kind": "A (every frame)",
+ "car1_first": {
+  "t": 11.562,
+  "fastM": 28,
+  "pitM": 4
+ },
+ "reach": {
+  "t": 18.392,
+  "after_s": 6.83,
+  "fastM": 3,
+  "kmh": 60.015
+ },
+ "maxPitLaneM_before": 4,
+ "R2": "HOLDS: car 1 reached the AI line 6.83 s after started, within 5 m of the pit lane until then (max 4 m)"
+}
