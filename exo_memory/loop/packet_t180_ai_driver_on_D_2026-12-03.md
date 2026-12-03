@@ -248,3 +248,17 @@ NEXT: chair sends run 3 on final141settle (the two-car run on 2b, registered fir
 - **Then the two-car run on 2b** (B+E): the player in box 0, AI in boxes 1 and 2, on that car. Registered before it: no contact between any two cars; each AI car leaves by the pit lane and merges; no put-back left unsettled; N laps set by E.
 OUTPUT → NEXT: changed — the pit exit holds in AC, and the one failing line narrows to the first 0.3 s at a standstill, so a small fix rides into the two-car car.
 NEXT: chair sends B the standstill steer on carout-settle now (test first on run 2's record); then the two-car run (B+E) when B rings it green and acs.exe and CM are 0.
+
+## Collated 14:4x: B's standstill steer (`handback/p-d693-p4-standstill-B_2026-12-03.md`, git-blob 482ef403 matches)
+- **The chatter is gone.** `carout-stand` (on `carout-settle`; script `7c1b1135d246270d`; clone e869b96, local) steers by the chassis under 15 km/h in the pit exit, and only there.
+  - On run 2's recorded first second: 1 sign change (record 21; today's driver 23).
+  - Under 10 km/h, turning the direction of travel 90° moves the command by 0.000000 (was 1.918).
+  - Seeds: stand 4/4, settle 7/7, pit 12/13. The survivor, "the frame may point backward", is now covered by the new line; above 15 km/h, backward in the exit, it is untested.
+- **The order's ±0.3 line (T13a) FAILS as worded: 0.729.** That is the honest aim from a box 4 m off the pit line. Before its frame flipped, the real car's own driver ramped to -0.736 in run 2's record; the fix reproduces that and holds it.
+- **MY MISS:** I wrote the ±0.3 into "Ruled 14:3x (2)" from B's P3, which was set on run 1's 2 m geometry. I had collated A's 4 m boxes an hour before and did not carry the geometry into the line. E's run 2 note said so; B's correction says the same of its own P3.
+
+## Ruled 14:4x
+- **T13a is struck as a proxy set on the wrong geometry. It stays in the record as FAILED as worded, and in the tool as a named, expected failure on 4 m boxes.** This order is scored by T13b and T13c, which name the failure run 2 showed. No magnitude bound at the box. If one is ever wanted, it goes into its own packet on the exit's steering law.
+- **The two-car run goes on `final141stand`**, as ruled at 14:3x (2) and registered before it by E and B.
+OUTPUT → NEXT: changed — the chatter fix holds on the checks that name it; the one line that failed was mine, set on the wrong geometry, so the two-car run proceeds.
+NEXT: chair sends B+E the two-car run on 2b with final141stand (player box 0, AI boxes 1 and 2, lines registered and pushed before the launch) now, when acs.exe and CM are 0.
