@@ -66,3 +66,8 @@ NEXT: chair dispatches P1 (B), P2 (A), P3 (E), P5 (C) now, in parallel; P4 when 
 - If it cannot be done without Python, stop and ask him. Do not install or run Python.
 OUTPUT → NEXT: changed — P1's car script is equal to L's, so the car is L's car. What is left is the folder, and the room's Python rule decides how it is built.
 NEXT: chair sends B the car-folder build now (packet "Ruled 13:0x"); B rings the librarian when done.
+
+## Collated 13:0x (2): P6 (`handback/p-d693-p6-lib_2026-12-03.md`)
+- The route with the least player setup is the driver inside the car mod, computing its speed profile from the AI spline and raycasts when the track loads. The player then installs the car and the track and nothing else. It needs the car's author to ship it. A CM companion can sit on top (`acmanager://race/quick` or `race/config` starts a preset race with no dialog). An app can cap speed and steer but cannot hold a speed.
+- Four one-run checks are open (the report's last section). They fit P4's runs on D when the harness is up.
+OUTPUT → NEXT: changed — the answer to his question points the build at runtime compute inside the car script, which `research/t180_driver_reads_geometry_at_runtime_2026-12-03.md` already began; it goes to him as a recommendation, not built tonight.
