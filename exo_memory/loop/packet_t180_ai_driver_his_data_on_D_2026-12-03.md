@@ -89,3 +89,16 @@ His words (brief, 12:09). Track label **TH** (name to the pane by message; key l
 - comparison only: 2026-11-27, night layout, a different car (Type A, two files): a second car's aero over the same jump.
 Same as Parts 1 and 1b, with B's scratch scripts (`b-d692/`) as the method: find the jump, then lip speed, pitch, air time and length, landing; pedals in the air; heading, the body's yaw against the path, and the landing road's bank; then a picture first (above, close-up, side), stays in scratch. Steer is still unreadable: note any yaw set at the lip and leave the cause to his word.
 NEXT: chair sends Part 4 to a free pane now (B is on Part 3; B's scripts are reusable); it rings the librarian with its hand-back and picture paths when done.
+
+## Ruled 12:1x, at his 12:10: learn the law of jumps, not one jump
+His words (brief, 12:10): "dont fix the thing itself, fix the thing that makes the thing." So each jump of his is evidence for one general rule, not a template.
+**The rule as the L-S4 read states it (inferred from Parts 1 and 1b and his 12:06):** a jump is the first part of the next corner. In the air the path cannot change, only the body's attitude can. So he plans backwards from where the road goes after the landing: where across the road to land (L-S4: on the left, the outside of the right-hander), which way the nose points at touch-down (yaw, set by a steer flick at the lip and carried by the spin), the pitch to meet the landing slope (gas blips and brake in the air), and the speed at the lip that makes the gap. The AI then needs three things, and none of them is jump-specific:
+1. a forward flight model (ballistic path plus aero and the jet's push, carrying the pitch and yaw rates the lip gives), calibrated on his jumps;
+2. a backward solve from the after-landing corner's line to the lip state (line on the ramp, speed, pitch, yaw rate);
+3. the controls that set that lip state (the flick, the pedals).
+The builder's jump rule, which gives L-S2's jump no window (`handback/p-l286-track6-A_2026-12-03.md`), would come from the same flight model. That is the generator on the builder's side.
+**Registered for Part 4 (TH) before its read, so his second jump tests the rule rather than adding a second template:**
+- (a) If a turn follows within 300 m of the touch-down, he lands on its outside half.
+- (b) His body pitch at touch-down is within 5° of the landing surface's slope ("land as smooth as possible", his 05:59).
+- (c) Any yaw at touch-down points the way the after-landing line needs, not along the ramp.
+If (a) or (c) fails on TH, the rule is wrong as stated, or TH's jump has no next corner to set up (say which).
