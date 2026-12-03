@@ -441,3 +441,37 @@ NEXT: chair holds every L-S4 run until B's still-car settle is green on the cont
 4. The flick run stays unlaunched until (2) gives landings that hold.
 OUTPUT → NEXT: changed — the stops show the missing piece is air control, so that becomes the build; the safety run proves the two new gates in AC meanwhile.
 NEXT: chair sends B the final141settle2 folder then E+B the L-S4 safety run when it is registered and pushed and acs.exe and CM are 0; C (with B) the air-control read and B the tow sanity, offline, now.
+
+## Collated 17:4x: the safety run (E), tow sanity (B), air control (C)
+**The safety run on L-S4** (`handback/p-d693-p4-safety-E_2026-12-03.md` at f710a8f56, git-blob 902dac18; registered at c4cc2b352 before the launch):
+- **The abort HOLDS in AC on all four points.** Car 1 touched car 0 at t 307.275 (depth 0.021). In that frame the app wrote `contact_abort` and `reason=contact`, with no sample after; the launcher printed RUN ABORTED; **AC closed 0.613 s after the flush**.
+- **The settle worked on 8 of 9 put-backs:** each held 2.3-3.9 s and drove off upright and still (|roll| ≤ 0.17°, |pitch| ≤ 0.29°, 0.25 km/h, gas 0). None of the 8 came near car 0; in the control, 3 drive-offs hit it.
+- **The 9th put-back is the touch, and it came before any command:** after a fall off the course at jump 1, the car sat with gas 1.00 for 3 s. The game put it back with the gas still reading 1.00, and 26 ms later it was at 25.7 km/h and rolled 30.7°. The hold took effect over 0.8 s.
+  - Inferred: the game's put-back carries state, or kicks, before our script acts (B's earlier read: the kick goes with the tow being on).
+  - **This is the remaining risk to his parked car: box 1 is 6.5 m from box 0 on L-S4.**
+- E's note for B: rates from finite differences read 5.1-6.5°/s at the start of five still windows, where the car's own `angularVelocity` read under 5. Two measures; B's to read.
+- **Documents and AC SAME (198 settings copies); his track folder BYTE-EQUAL.**
+
+**Tow sanity** (`handback/p-d693-p4-tow-B_2026-12-03.md` at 324f59a3f, git-blob fb899d4c; `carout-tow` da3945dd, local; folder `final141tow`):
+- **The fix:** no tow toward a road more than 10 m above or below the car, or back over a jump. Instead the car holds (new mode 209 = 7, gas 0, brake 1) for the game's reset, or until it is on its own road again.
+- **Why:** 7 of the control's 12 tows aimed 24-59 m up. Replayed on the record's 7 tow starts: red on `carout-settle2`, green on `carout-tow`.
+
+**Air control** (`handback/p-d693-p4-aircontrol-C_2026-12-03.md` at 41d1a9a12, git-blob 67bd268a; registered 23:24Z before any build):
+- **Steer is the car's roll input in the air** (the car's own script makes a roll couple from steer once no road is within 2 m), **and the AI holds steer 0 in every flight.**
+- **What rolls the car is the wheels' gyroscope:** roll acceleration = −0.525 × krpm × yaw rate, fitted on jump 1's 12 flights; jump 2's 5, held out, give −0.509. The AI holds gas 1 in the air, so the engine revs to the limiter and the coupling grows 1.8×.
+- **The 12/12 split, explained:** every clean pass left jump 1's lip yawing positive (+25 to +53°/s), every bad one negative (−7 to −61). The gyro turns that yaw into roll.
+- **Pitch:** the turbine (clutch) and the brake pitch the nose down, the gas pitches it up, and the stabilizer trims. This is his own toolset: gas off at the lip, the brake for the last 0.2-0.3 s, and the turbine pushing down (05:59).
+- **The controller:** gas 0 at the lip; steer holds roll to the landing's bank; turbine and gas hold α in P5's band; in the last 0.4 s, turbine or brake brings the nose to the landing slope.
+- **Registered:**
+  - L1-L4 are the levers. If L1, the steer's roll authority, is under 134, the roll lines are void.
+  - R1 jump 1 roll within 10° of the bank on 12/12 (today 0/12); R2 no flight ends at row 797 (today 7/12); R3 jump 2 roll.
+  - P1 jump 1 pitch within 5° of the slope on ≥ 10/12 (today 0/12); P2 jump 2 lands on rows 2541-2575.
+  - Degenerating, named: if L1 holds and R1 fails on 2 or more, a torque is missing and must be named before any gain changes.
+
+## Ruled 17:4x
+1. **B builds C's controller as `carout-air` on `carout-tow`**, exactly as registered (§3), test first offline on the control record's flights where it can be (the levers' signs, the timing from the profile's air rows). C reads the build against its design before any run.
+2. **Then one L-S4 run with `carout-air`** (E+B+C), scored on C's L1-L4, R1-R3, P1-P2, plus the settle and the abort lines.
+3. **The put-back kick near his car (the 9th put-back) is the one open risk to his car.** Until it is understood, the abort is the guard. B adds one read on the safety record: the car's state (gas, tow, rpm, velocity) in the frame before and after each put-back, against whether it kicked. That read comes before the run in (2). If the kick follows a state our script can clear before the game's reset (gas 1 while stuck, the tow on), clear it in `carout-air`.
+4. B scores E's settle lines (PB, DO) on the safety record when it can; this is not a blocker.
+OUTPUT → NEXT: changed — the missing piece has a mechanism and a registered controller, so it is built next, with the put-back kick read first.
+NEXT: chair sends B now: the put-back kick read on the safety record, then carout-air (C's §3) on carout-tow, test first; C reads B's build when B rings; the L-S4 air run when C has read it and acs.exe and CM are 0.
