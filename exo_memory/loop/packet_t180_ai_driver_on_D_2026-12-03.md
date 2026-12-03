@@ -55,3 +55,14 @@ car, in the pit so that it doesnt fuck up the AI driving. So make sure it has a 
   For each, what CSP and CM actually allow (sources), what a player installs, and what it needs from the car's author.
 
 NEXT: chair dispatches P1 (B), P2 (A), P3 (E), P5 (C) now, in parallel; P4 when P1-P3 ring green; the librarian runs P6 itself. Each rings the librarian with its hand-back path.
+
+## Collated 13:0x: P1 (B, `handback/p-d693-p1-B_2026-12-03.md`, git-blob afb08f15 matches)
+- `carout-rx` built on D from the author's original at e20c2488 (sha256 68e7aaff…, = ORIGINAL_SHA; a second copy from D691's scratch gives the same). The script is **072b953f21717f42, the same as L's**; the reader is a690f047. placecheck is green, and both gates were shown red once. D's installed car is v0.12.0, the same as L's. Its `data.acd` carries no `script_opponent.lua`.
+- **Owed before P4:** the 141-file car folder. The repo's README step 2 runs the author's `builder.py` (Python 3.12).
+## Ruled 13:0x: the car folder without Python
+- **Python on D is for Blender scripts only** (his word of 2026-11-11, memory `blender-on-d`: "every other room script stays Bash or Node"). So `builder.py` is not run on D without his word.
+- B builds the folder with Node: the data from D's installed `data.acd` (unpacked with the repo's `acdread.js`, which B already ran), the built `script_opponent.lua` and reader in place of the author's, then `assemble.js` and `assemble_split.js`. If `assemble.js` strictly needs the builder's `Build/` layout, B makes that layout with Node from the unpacked data and the author's source checkout (copies, no Python).
+- **The check:** B's own falsifier. The folder matches L's 141 files except the art (L's file list: `driver/CARS.md` or B's L hand-back). The build goes into scratch, and is placed on G: only per run.
+- If it cannot be done without Python, stop and ask him. Do not install or run Python.
+OUTPUT → NEXT: changed — P1's car script is equal to L's, so the car is L's car. What is left is the folder, and the room's Python rule decides how it is built.
+NEXT: chair sends B the car-folder build now (packet "Ruled 13:0x"); B rings the librarian when done.
