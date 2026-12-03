@@ -2259,3 +2259,5 @@ yet rung). The rest of that section stands, except that the capped-grip lap move
     **C names its value from its own arithmetic before the first run on track 6.** His own L-S2 value is asked of him and is
     compared last.
 - **E:** unchanged. The first L-S1 run goes when a slot is free.
+- **Added 06:5x:** P's ring for its grip read was delivered at 06:58 with git-blob 2fdd634c, the version collated above (tested
+  in the command that wrote this line). Its NEXT, the scoring of the librarian's line, is done in that section: not decided.
