@@ -1022,3 +1022,37 @@ over from the spawn area to the side" and "to avoid collisions and mishaps".
 - **After run 8:** the bowl's +7 m line, then his own 3,793 m lap, as ruled.
 - **For him, and standing until the reset is settled:** his car parked off the line behind the grid is the right place. The pit
   boxes are on the centre line 8 m behind the last grid slot (A's read).
+
+## Collated 05:5x: the game's reset (B, `handback/p-l286-reset-B_2026-12-03.md`, git-blob b7b0eea7, 137 lines with its ADDED section; read whole; the ring's digest 3fa75cfa is the file before the ADDED section)
+
+- **What sends car 1 to its box: AC's own teleport of a stuck AI, which CSP can stop and by default does not.** checked by B:
+  CSP's `extension/config/new_behaviour.ini:27`, `[AI_TWEAKS] STOP_TELEPORTING_STUCK=0 ; Prevent stuck AIs from teleporting to pits`.
+  His own override file sets only the safe-normals line, so the default stands on L. inferred by B: the teleport is AC's; no run
+  with the option set has been made.
+  - A second route, default on: `:91`, `[AI_RACE_RETIREMENT] TELEPORT_WITH_DAMAGE=1` ("Teleport to pits if taken too much damage").
+- **It cannot be switched off for one car, and not from the car's script.** The option is global, for every AI, in his CSP
+  settings. `physics.blockTeleportingToPits()` is not in the car-physics lib and takes no car index.
+- **What triggers it, measured by B on runs 4 and 5** (the librarian's 14 moves): 13 came after car 1 had had no road under it
+  for 3.2 to 5.3 s, 8 of them at 5.1 to 5.3 s. inferred: about 5 s of no road or no progress. One (run 4, 161.09 s) came 0.2 s
+  after leaving the road and is not explained.
+- **The bounce: B's first reading is withdrawn by B.** At the race start car 1 is placed from the same 1.55 m and rises 0.09 to
+  0.10 m; a move in run 1e landed at 0.04 m and stayed. The rises of 3.8 to 5.0 m follow moves made while a tow was running. No
+  mechanism is read for it.
+- **The tow and AC's clock overlap:** a tow starts at 2 to 3 s and AC moves the car at about 5 s, so both of run 5's tows were
+  ended by the move.
+- **B's design for the driver (§4), not built:** a put-back is a fresh start at the box: see the move, end any tow, find the line
+  again, clear the timers and the steering's memory, hold still with a vertical damper until the wheels are down, wait up to 10 s
+  if a car is within 15 m ahead, then drive off. Four registered lines, verbatim: "a. A one-step move of car 1 (the librarian's
+  rule) has no `put back` line in CSP's log within 0.1 s, by the log's ms stamps. b. After a put-back, car 1's `ground` goes over
+  1.5 m. Runs 4 and 5 reached 3.79 and 3.92. c. After a put-back, car 1 moves more than 2 m before its `settled` line, or touches
+  car 0 within 10 s (a collision event on both). d. A tow starts within 10 s after a put-back with ground under the car."
+
+## Ruled 05:5x: the put-back handling is built; the switch is his
+
+- **B builds §4,** after the published commands, as a car on `carout-steer`, tier check-it, with its four lines. Why whatever he
+  decides on the switch: anyone who races these AIs has the default, and the damage teleport is a second route.
+- **The switch (`STOP_TELEPORTING_STUCK`) is his setting and is put to him.** Nothing sets it until he says. If he says yes for
+  test runs, E's harness sets it in his Documents override for a run and restores it under the same compare as `race.ini`.
+- **Open, the librarian's, for a later read:** which rescue the released AI should use. With the default, AC's move wins at about
+  5 s and the car goes to the start straight. With the option on, the tow alone puts the car back near where it left. Whether
+  an exported track or a car can carry that option for its users is not read.
