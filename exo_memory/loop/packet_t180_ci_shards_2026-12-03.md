@@ -35,3 +35,39 @@ are ruled after this run shows the picture (L278's question stands for each: the
 
 **Builder rules, as always:** no quote of him, no lap id, no room path and no "Seat:" line in any builder file, commit message or
 test title.
+
+## Collated 05:4x: the six jobs ran (P, `handback/p-builder-ci-shards_2026-12-03.md`, git-blob 73dc2254, 141 lines; read whole)
+
+- **Time and coverage hold.** 18 min 8 s against the single job's 64 min; the slowest job 18 min 4 s. Every one of 361 files is
+  in exactly one job; GitHub counted 4,078 tests, which is main's 4,071 and the 7 new rows. Falsifiers 1 and 3 did not fire.
+- **Falsifier 2 FIRED, as registered.** `export-isolated.test.js` row 2 is green in the single run on main and red in its slice in
+  2 of 2 attempts, with `EXPORT_LOST: the export ran out of memory`. It is not on the report's §5 list. Row 4b (the same message)
+  and `preview-speed` row 6 (102.9 ms against 102.8 ms) were each red once in two.
+  - P's reading of the code, not observed: the test's own runner calls the host lost after 400 ms of silence (`lostMs: 400`,
+    against the real host's 8 s), and its pongs come from the test process's own thread. A stall there over 400 ms reads as a
+    dead host. In the split it shares a job with the heaviest Chrome page file (menubar-page) and markwindow-page.
+- **Found beside it:** R8 (`undo-values:125`), one of main's 15 reds, is green with `fetch-depth: 0`. That line is on
+  `ci-reds-l278`, whose merge is still his word. Leftcolumn row 9 fails on `'0s' !== '0.2s'` in both split runs: inferred by P and
+  the report, the runner's Chrome reports reduced motion; no waiting moves it.
+- Branch `ci-shards` 4d9ff48 is on origin. Main is untouched. Nothing merged.
+
+## Ruled 05:4x: the split is not accepted as drawn; one check on the branch decides whether row 2 is the slice's load
+
+TIER: check it — seen at once: no (GitHub's run, about 18 min); cheap to undo: yes (a branch, nothing merged)
+
+- **The registered line fired, so the split as drawn is not accepted.** P's reading (a 400 ms bound met under load) is a
+  mechanism, not a finding. One run tells it apart from a real fault.
+- **P, on `ci-shards`, one change:** `export-isolated.test.js` goes to a slice that holds none of the Chrome page files
+  (menubar-page, markwindow-page, leftcolumn-page), by the same `APART` rule or a second named one. Nothing else moves that the
+  rule does not force. No weights are re-measured in this push. The `--list` check shows where each named file sits, before the
+  push. Then GitHub's run, and a re-run of that one slice for a second reading.
+- **Registered before it, the librarian's:** with no page file in its job, export-isolated rows 2 and 4b are green in 2 of 2
+  attempts. **If row 2 is red in either, the slice's load is not the cause,** the split stays unaccepted, and the next read is the
+  test and its runner (what else the split changes for that file: its neighbours' order, a shared temp folder, memory).
+- **If it holds:** the split is accepted for a merge decision with three rows named as load-bound beside §5's list
+  (export-isolated rows 2 and 4b, preview-speed row 6). The 400 ms bound in that test is then a separate question for a reader:
+  whether the test can keep its meaning with a bound a loaded runner can meet. No test is changed in this lap.
+- **Not in it:** the merge of `ci-shards` or `ci-reds-l278` (his word); the 15 reds; re-weighing the slices (after the red list is
+  stable); leftcolumn row 9.
+- Standing: nothing heavy on the laptop while AC, Content Manager or his app runs; the `tasklist` check gates each builder command
+  in the same command; no lap id, room path or quote of him in the builder.
