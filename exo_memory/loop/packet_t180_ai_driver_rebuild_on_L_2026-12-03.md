@@ -2435,3 +2435,6 @@ yet rung). The rest of that section stands, except that the capped-grip lap move
   body − path and touch-down attitude must be against his L-S2 samples, as R4 does for L-S4. C's stabilizer arithmetic for
   track 6 has its inputs: 452 km/h, 7.5° of ramp, about 1.5 s, 3.51 g.
 - **E:** the extent run and the drift runs use the tracks in `out-pitlane`.
+- **Added 07:0x:** C's ring for the R0 car on `carout-pbrunup` was delivered at 07:04 with git-blob 55da8ddb, the version
+  collated at 07:0x (tested in the command that wrote this line). Its NEXT is answered by "Ruled 07:0x: the extent is tested
+  alone on the ledge": the R runs are on track 6, on the R0 car rebuilt on `carout-fx` if B's lines hold.
