@@ -1669,3 +1669,24 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
 - **Added 06:2x:** C's ring for the design note's ADDED section was delivered at 06:21 with git-blob 35a0533b. The file on disk
   hashes to the same (tested in the command that wrote this line); it is the version collated in "Collated 06:2x: the flight
   control's design".
+
+## Collated 06:2x: L-S1's lip CSV (A, `handback/p-l286-ls1-lip-A_2026-12-03.md`, git-blob 6543f2d1, 75 lines; read whole)
+
+- **The CSV to drive:** `C:\consonance-scratch\a-ls1\ls1_profile_lip.csv`, sha256 `53956143c5d5a2b6`. **The lip carries his
+  555 km/h:** the window at one fall of 4.0 g is 513.7 to 658.9 km/h and holds it (3.9 g: 507.2 to 650.6; 4.1 g: 520.0 to 667.0).
+  The rows before the lip brake to 555 from 970 by the model's own backward pass; the air rows carry 555. B's three conditions
+  hold (steps 0.996 to 1.001 m; the last row 0.991 m from the first). The model's lap is 102.840 s at 1.00.
+- **How the lip speed was set:** a scratch copy of the builder's `speedprofile.js` with one added line; checked by A: with no lip
+  speed set the copy writes the same bytes as the builder's own file.
+- **A's correction of its own base CSVs:** `ls1_profile.csv` (3d326dc0) tagged the lip sample as road, so the air rows lay on the
+  chord with `holds` 0 (133 rows). The lip CSV writes the jump as the export writes the ladder's (the lip sample flown, samples
+  about every 2 m on the curve between the two poses, `air` 1 and `holds` 1). `ls4_profile.csv` has the same fault at all six
+  jumps.
+- **A's question is already ruled:** `ls4_profile.csv` is not re-made; L-S4's profile is made from P's driven line ("Ruled 06:2x"),
+  with this corrected jump writing folded into the script.
+
+## Ruled 06:2x: two of the three conditions for the first L-S1 run are met
+
+- **Met:** A's lip CSV (`53956143c5d5a2b6`); E's app (`420c5ad2b5cbb96a` or later). **Open:** run 9 passing its line (a), which
+  waits on B's run-up car.
+- **E drives `ls1_profile_lip.csv`** on that run. Line (j1) reads against 555 km/h: 527 to 583.
