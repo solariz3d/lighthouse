@@ -282,3 +282,24 @@ NEXT: chair sends B+E the two-car run on 2b with final141stand (player box 0, AI
 - **The settle needs a put-back to be tested.** No run is forced for it tonight; it is scored whenever a run brings one.
 OUTPUT → NEXT: changed — the pit exit and two-car start hold in AC, so P4 goes on to the hold sweep and then the L-S4 flick.
 NEXT: chair sends B+E the sweep run (carout-stand on 2b and the oval, 0.60/0.05/0.70, lines registered first) and B the L-S4 flick prerequisites offline in parallel, now, when acs.exe and CM are 0 for the run.
+
+## Collated 15:0x: the L-S4 flick prerequisites (B, `handback/p-d693-p4-flick-B_2026-12-03.md`, git-blob 1bb99054 matches; registered at bb5d86559 before either run)
+- **Neither L-S4 run can start yet.** On D his installed L-S4 has an empty `ai/`, no profile and no pit line, and E's gate refuses it (checks 3 and 4: no fast_lane, no pit_lane; checks 5 and 6 cannot be computed). It finds 24 pit boxes, box 0 and box 1 among them. L's L-S4 profile stayed on L by the push rule, so it is made again on D from his hotlap replays.
+- **No AI line is needed:** the driver finds its row from its position (L drove L-S1 for 150 s with no `fast_lane.ai`), and nothing goes into his `ai/` folder.
+- **The flick, specified, not built:** `carout-flick` on `carout-stand` adds 0.010 left to the steer for the last 0.20 s before the lip, then holds steer 0 in the air, as now. 0.010 is about 1.6° of nose-left slide by B's measured yaw gain, matching his -1.1 to -1.7° at the lip (inferred at that speed; the run measures it).
+- **Registered:**
+  - F0, his lip state: 473-523 km/h, left half of the ramp, heading within 5° of his; else VOID as a flick test.
+  - C1: the control lands within 5° of the path, predicted to hold.
+  - F1: the flick lands 17-27° nose-left.
+  - F2: the flick sets a rate.
+  - F3: lip speed and offset within 2% and 0.5 m of the control's.
+  - One re-dose allowed. If that also misses, the next step is C's flight model, not a third dose.
+
+## Ruled 15:0x: owners of P1-P5
+- **P1, the L-S4 profile (P):** from his L-S4 hotlap replays on D, by L's 06:2x recipe (the driven line, his lip speeds ±5% as windows). Scratch only; labels only in anything committed.
+- **P2, the L-S4 pit line (B):** from the boxes to his driven line. **The lane's direction must be read from a source (a replay of his that starts in the pit, or the road mesh around the boxes) and cited. If it cannot be, there is no run:** "the AI's first metres could run toward his car" is run 1's failure, and it is not risked on his track.
+- **P3 and P4, E's cycle and gate for an installed track:** place scratch profile and pit CSVs into the car's `data/`, and judge checks 5 and 6 against those scratch lines. Test first (L-S4 as installed stays refused without them). **E does this after the sweep is scored**, not between its launches.
+- **P5, `carout-flick` (B):** red then green offline, on `carout-stand`.
+- Order: P1, P2 and P5 start now in parallel. The control run launches when P1-P4 are green; the flick run follows the control.
+OUTPUT → NEXT: changed — the flick runs need four pieces first; owners are named and three start now.
+NEXT: chair sends P (P1), B (P2 and P5) now; E P3-P4 when the sweep is scored; the L-S4 control run when P1-P4 ring green and acs.exe and CM are 0.
