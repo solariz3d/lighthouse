@@ -589,3 +589,20 @@ His words, 05:19 (`briefs/t180_export_ai_line.md`): "the 627 is probably the per
   the exit). The line stands as registered; the oval's straight decides it. Small samples (20 to 26 at the top), one run.
 - **For A's refit, after run 4:** two terms, not one: the straight-line thrust (from the oval), and what turning costs the
   acceleration (from the bowl, the table above), before any change to the thrust figure alone.
+
+## Collated 05:2x: the tow car (B, `handback/p-l286-tow-B_2026-12-03.md`, git-blob 7e0a12b3; read whole)
+
+- **Built:** B's scratch `carout-tow/b_d691_t180_ai`, 141 files, one of them different from the run-3 car: the driver script
+  (sha256 `7cf187c8c86672ca`, 867 lines). `carout-run3` is untouched for run 4.
+- **The three changes, as ruled:** the tow ends at once if the car moves more than 20 m in one physics step, and the driver
+  re-finds the line; the pull along the road's normal is capped at 2 g apart from the 3 g across it; and it never lets go more
+  than 2 m above the road. At 8 s it no longer drops the car: it holds on, aims at the nearest row and lets go once the car is at
+  2 m or under and slower than 5 m/s. Each release logs its height.
+- **Checks, each gated on no acs.exe:** assembled 867 lines; parse 25 of 25; CSP names 0 problems, with four seeded wrong names
+  caught; the sweep reader's 52 of 52.
+- **Not checked, said by B:** how the tow behaves. B's interpreter has no physics, so the caps, the jump and the release height are
+  read from the code. **The first run with this car is their first test.**
+- **B's three registered lines stand** (its §4: the jump, the vertical cap, the release height), **and one cost B named:** with no
+  time limit past 8 s, a car the tow cannot bring down stays held; a tow still running 20 s after its stuck line reads against the
+  design.
+- This car goes into his own lap (run 2), ruled after run 4's record is read.
