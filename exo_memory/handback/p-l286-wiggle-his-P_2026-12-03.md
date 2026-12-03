@@ -82,3 +82,28 @@ checked: `node wiggle_his.js`, with `WIN` and `STEADY` set for the variants; dia
 - My first run, by E's settings, kept 0 windows and printed empty tables. It is kept as `wiggle_his.json`, and §0000 says why before giving the variants.
 
 SOURCES (local): `C:/consonance-scratch/p-grip/` (`ls1_r1.acreplay` and `ls1_profile.csv` copies; `wiggle_his.js` and its three outputs); E's `C:/consonance-scratch/e-l286/tools/wiggle.js` and `handback/p-l286-harness-E_2026-12-03.md`'s wiggle section, read.
+
+## Where I stopped, 07:4x (close-out for all of P's L286 work and L288)
+
+- **checked:** all seven of P's L286 hand-backs are committed. `git status` on them is clean.
+  - `p-l286-ls4-flight`, `-ls1-flight`, `-ls4-driven`, `-grip-his`, `-ls2-jump`, `-fwd-brake` and this one, 7d86d4a to f5e8c9a.
+  - Each has its line in `exo_memory/map/P.md`.
+- **Read:**
+  - L-S4's ghost: layout, the first jump and five flights;
+  - L-S1's replay: the jump, gas and brake bytes, the body rotation, the wheels;
+  - L-S4's driven line (`C:/consonance-scratch/p-ls4-flight/ls4_driven.json`, sha256 d205ccbf…);
+  - his sideways, forward and braking g on both laps;
+  - L-S2's jump (local note `C:/consonance-scratch/p-ls2-jump/JUMP.md`, sha256 4e231423…);
+  - his nose against travel on L-S1's straights, and his wheels' travel.
+- **NOT done:**
+  - his steer in the replay frame, not found;
+  - whether byte −35's bit is the clutch, inferred only;
+  - L-S4's five flights re-tested by mesh clearance, as L-S2's one was;
+  - his throttle anywhere on L-S4 or L-S2, which no file on L carries.
+- **The exact next step:** none is owed by P on L286. The open reads above wait for a ruling. The first would be the L-S4 mesh-clearance re-test (`clearance.js` in `p-ls2-jump`, pointed at L-S4's road model).
+- **L288, as it stands:**
+  - branch `ci-shards` 4d9ff48 on origin, as pushed (checked: `git rev-parse ci-shards origin/ci-shards`);
+  - its hand-back `handback/p-builder-ci-shards_2026-12-03.md`;
+  - **NOT done:** "Ruled 05:4x"'s one change (export-isolated kept out of any slice holding a Chrome page file), the `--list` check, the push, and the re-run of that slice. All were gated on AC, which is still up at 07:4x (checked: `tasklist`, acs.exe count 1). No worktree for it exists.
+  - Nothing merges; main is untouched.
+- **Nothing is left running:** no background task of mine, no worktree (checked: `git worktree list` has no `p-shards`).
