@@ -1,0 +1,17 @@
+CONTROL: all pass
+P1 restore does not put changed files back: caught by 1: a run that changes, deletes and adds files is put 
+P2 files the run added are left in his folder: caught by 1: a run that changes, deletes and adds files is put 
+P3 files the run deleted are not put back: caught by 1: a run that changes, deletes and adds files is put 
+P4 times are not reset: caught by 1: a run that changes, deletes and adds files is put 
+P5 the guard ignores Content Manager: caught by 1: every step refuses while Content Manager.exe runs
+P6 place overwrites a folder already in AC: caught by 2: place refuses a folder of the same name already in | place refuses a track folder of the same name alre
+P7 place runs with no snapshot: caught by 1: place refuses without a snapshot, and writes nothi
+P8 copies do not keep his times: NOT CAUGHT
+P9 the placed folders are left in AC: caught by 1: a run that changes, deletes and adds files is put 
+P10 the compare reads size, not content: caught by 1: a run that changes, deletes and adds files is put 
+P11 the INI edit drops his line endings: caught by 2: a run that changes, deletes and adds files is put  | the INI edit keeps his other keys, his line ending
+P12 the empty folders a run made are left: caught by 1: a run that changes, deletes and adds files is put 
+P13 a parent folder the placement made is left in AC: NOT CAUGHT
+P15 empty folders the run made in AC are left: caught by 1: a run that changes, deletes and adds files is put 
+P14 files AC added outside the placed folders are left: caught by 1: a run that changes, deletes and adds files is put 
+applied 15 / caught 13 / NOT APPLIED 0

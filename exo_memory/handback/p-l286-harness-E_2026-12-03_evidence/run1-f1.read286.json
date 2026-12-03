@@ -1,0 +1,28 @@
+{
+  "run": "RUN1_F1",
+  "chunks": 5,
+  "end": "NO END LINE",
+  "started": true,
+  "start_tries": 21,
+  "ai_line": "true",
+  "cars": [
+    {
+      "car": 1,
+      "id": "b_d691_t180_ai",
+      "driver": "E L286 AI",
+      "level": 0.397,
+      "aggr": 0,
+      "laps_asked": 3,
+      "laps_done": 0,
+      "completion": 0,
+      "lap_s": [],
+      "spread_after_1": null,
+      "stalls": 0,
+      "offroads": [],
+      "jumps": [],
+      "neutral_throttle": 0,
+      "collisions": 0,
+      "samples": 88
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+599:   170c  5e30 ✅ [Lua: car_cphys] T-180 local AI: drives by the speed profile from car data t180_profile_e_l286_f1.csv (1491 rows, closed, skill 0.40)
+619:   1770     M 💬 Loading app: 'C:\Program Files (x86)\Steam\steamapps\common\assettocorsa\apps\lua\e_l286_harness'
+620:   177a     M 💬 App is prepared for loading: 'C:\Program Files (x86)\Steam\steamapps\common\assettocorsa\apps\lua\e_l286_harness'
+623:   1790     M 💬 Compiling bytecode: C:\Program Files (x86)\Steam\steamapps\common\assettocorsa\apps\lua\e_l286_harness\e_l286_harness.lua
+626:   17a9     M 💬 App is loaded: 'C:\Program Files (x86)\Steam\steamapps\common\assettocorsa\apps\lua\e_l286_harness', impl.: 000001C61C14CD00, windows: 0
+629:   17b8     M 💬   App e_l286_harness is not allowed to load
+635:   18e2     M 💬 Loading finished in 6 seconds
+668:   2e4e     M 💬 Resize buffers: 2560×1566
+673:   3bd5     M 💬 Resize buffers: 1280×720
+678:   6c64     M 💥 Crash! Trying to generate nice dump: 0000005174EFDA30
