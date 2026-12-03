@@ -3094,3 +3094,4 @@ with the same digest. The map gate's "40 source files" is the builder checkout s
   pit line does not change where AC puts a stuck car; that is the pit boxes. Not known either way.
 - **For him, not for tonight:** whether the builder should write a pit line, so AI cars can pit. It belongs with P7 (traffic).
   Nothing was built.
+- **Added 07:43:** P's ring for his own straights was delivered at 07:42 (sent 07:21) with git-blob 9d58c179; the file's first 84 lines still hash to it (now 109 lines), read whole and collated in "Collated 07:2x (3)". Its NEXT is done: his 1.0 / 2.6° and 0.022 m stand beside run 1 in "Collated 07:3x" and beside run 2 in "Collated 07:4x". Nothing changes.
