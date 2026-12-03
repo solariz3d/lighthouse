@@ -138,3 +138,5 @@ Hand-back `handback/p-d677-t180-internal-P_2026-11-24.md` (git-blob 25c8a5f7, re
 - 2026-12-03 05:29 (L), after seeing the AI car on the oval: "how do you make the car go faster did you tweak the gear ratios yourself?"
 - 2026-12-03 05:30 (L), on car setups (answering whether we changed gear ratios, and my asking if his car passes 646 km/h any other way): "Becuase thats one thing i didnt even think to mention, you can tweak the cars setup in different ways in game and can save tunes. Which would be good to do for the car and track used for the AI. that will come after and I will give you my own tune for each track or the AI to use, but those are on the desktop"
 - 2026-12-03 05:30 (L), after being told his car tops out at about 646 km/h on the laptop and the AI car went faster: "the gear ratios can push the mach 6 to the 970kmh, but standard ratio it caps out at 646. so how did you go faster>"
+- 2026-12-03 05:33 (L), watching the AI car after it leaves the road: "i figured it out, it respawns IN THE SPOT MY CAR IS SITTING ON THE TRACK when it flies off"
+- 2026-12-03 05:33 (L), right after: "there is no dedicated pitlane respawn"

@@ -798,3 +798,35 @@ standard ratios, and 970 is reached with other ratios in a tune.
   car with the tune he uses on that track.** On L tonight that is 646 km/h. What his tuned car's thrust is, is measured on D.
 - **What it opens:** if the AI's cornering is also scripted (B's driver hand-back: "while towed, the wheels push nothing (no hover,
   drive or grip)"), then where car 1 runs wide is the script's grip and not the tyres'. B says so in the steering read.
+
+## Read 05:3x by the librarian, at his word: where the AI car is put back (runs 4 and 5's records, `lib-local/line1e/jumps.js`, one run with AC closed; run 5's CSP log)
+
+His words, 05:33 (`briefs/t180_export_ai_line.md`): "i figured it out, it respawns IN THE SPOT MY CAR IS SITTING ON THE TRACK when it
+flies off" and "there is no dedicated pitlane respawn".
+- **Checked, and he is right about where it lands.** A one-step move is a move of car 1 longer than 1.6 times its speed allows
+  plus 15 m. Run 4 has 12 and run 5 has 2. **All 14 land at one fixed point:** 39.1 to 40.2 m from car 1's own start and 31.2 to
+  32.2 m from car 0's start, on both tracks.
+- **It is a fixed point, not his position.** When he was parked there, it landed 8.0 to 8.8 m from him (run 4 at 210.1 and 225.7 s;
+  run 5 at 198.4 s, car 0 at 0 km/h). When he was driving, it landed at the same point with him 205 to 4,060 m away.
+- **inferred: it is car 1's pit box,** which sits on the road because these tracks have no pit lane. B read the same in run 1e
+  (`handback/p-l286-tow-B_2026-12-03.md`, row 238, `AC_PIT_1`). Which program sends it there, AC or CSP, is still not checked.
+- **It is not the tow.** In run 5 the tow car logged it both times: `stuck (off the line) at row 1337; towing to row 1337`, then `tow
+  ended at row 1337, the car was moved 585 m in one step`; the same at row 497 (548 m). B's first tow line (the jump) holds on
+  both.
+- **In run 4 the old tow fought it:** the car was put at the point at 78.6 s, dragged 283 m away and put back at 83.6 s, dragged
+  122 m and put back at 89.3 s. The same three-step pattern repeats from 124.9 s and 155.6 s. That is the flying he saw.
+- **Run 5, from CSP's log alone, ahead of E's report:** laps at 0.50 to 0.70 were driven; the first stuck came on lap 6, at skill
+  0.75. That is inside the librarian's registered band (0.60 to 0.80). E's report scores it.
+- **For B:** what sends a stranded AI car to its pit box, and whether it can be switched off for this car, so the tow is the only
+  thing that puts it back. If it cannot, the driver treats the jump as a fresh start at the pit box.
+- **For the builder, his call, not started:** an exported track with no pit lane has its pit boxes on the road, so a stranded AI
+  car reappears on the driving surface. Whether exports get a spot off the road is a product question for him.
+
+## Filed 05:3x: how car tunes work in AC, a reader subagent's note (`research/ac_setups_for_ai_cars_2026-12-03.md`; the reader's claims are not re-run by the librarian except the one count below)
+
+- checked by the librarian (one `find`, names not read): his car has saved tunes on this laptop too, counted in the command above
+  this section's commit. He said his tunes are on the desktop; which of L's are current is his to say.
+- The reader's headline, unverified: a tune is an INI under `setups/<car>/<track or generic>/`; the AI's copy of the car is a
+  separate car folder, so a tune would have to sit under that name; nothing the reader could open shows a tune reaching an AI car;
+  the car-physics script can read the live gear ratios, final drive, rev limiter and tyre radius. Its web claims are marked
+  unverified in the file (three pages refused the fetch).
