@@ -1445,3 +1445,10 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
   `justJumped`, and says which it used.
 - **Added 06:1x:** C's ring for its ADDED section was delivered at 06:14 with git-blob edf64778, the version collated in
   "Collated 06:1x: C's ADDED section on his L-S4 tune". Checked against the file on disk in the same command.
+- **Correction to the line above, 06:1x:** the file on disk had moved on again (git-blob caebe875, room 508e3a928) when that
+  line was written; the same command printed it. What C added since the ring, read whole: **C corrects its own size figure.**
+  The afterburner's 6,000 N (4,620 N·m nose down) holds only at a 90° slide; in a straight flight it is 3,600 N, about
+  2,772 N·m (`script_turbojet.lua:122-125`, `:136`). Channel 9 reads 0.6 of the applied core force at no slide. The packet's
+  "4,620 N·m" in "Collated 06:1x: the car's flight control" is corrected by this.
+- C's design note is committed (`handback/p-l286-flight-control-design-C_2026-12-03.md`, room 508e3a928) and is read when its
+  ring arrives.
