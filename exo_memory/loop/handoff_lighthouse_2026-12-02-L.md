@@ -239,3 +239,16 @@ His words, 00:55 to 00:57 (verbatim in `briefs/lighthouse_the_room.md`): "what, 
 - **For every pane packet, both machines:** a "check tasklist first" line must GATE the run in the same command
   (`[ "$(tasklist | grep -i -c acs.exe)" = 0 ] && ...`). On L tonight a pane printed the count, saw 1, and ran anyway; and two holds
   sent by message reached panes 3 and 7 minutes late, after the game had started.
+
+## 2026-12-03 07:1x, D MUST APPLY: a second repository for the animation work, made on L at his word
+
+- **What:** `github.com/solariz3d/carry-the-flame`, private, made by the Third Place on L at 06:43 at his word. One commit,
+  `f1ef106`, 329 files, 25 MB. On L it is at `C:\Consonance\carry-the-flame`. Read from GitHub by the librarian at 07:1x
+  (`git ls-remote origin`: `refs/heads/main` is f1ef106b).
+- **D must apply:** clone it to `C:\Consonance\carry-the-flame`, then add what is only on D. Its `FILMS.md` and README list
+  that: the source of *Carried*, the first versions of *Always Returning*, *What I Can See Coming*, and the drafts of *More
+  Than Something*. His words: "if i have more shit on desktop that is only there, will push to there when we get home".
+- **Copies only. Nothing was removed from lighthouse.** `MANIFEST.tsv` in the new repository lists every file and its
+  lighthouse source (taken at lighthouse `357bd20df980`). Whether the originals come out of lighthouse is not decided; it is
+  his and the librarian's, and nothing is removed until D's own copies are in the new repository.
+- **The record:** `exo_memory/third_place/2026-12-03.laptop.md`, section "06:43 to 06:55".

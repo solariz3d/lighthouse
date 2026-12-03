@@ -1275,3 +1275,5 @@ the model catching its own move in context, rather than steering from outside. N
   speed. Say what counts as no data before the run, or do not use the clause.
 - B's and A's working files sat in session temp folders; copies are in `C:\consonance-scratch\b-l286-mirror\` and
   `C:\consonance-scratch\a-l286-exports-mirror\`.
+- 2026-12-03 07:1x: the animation work also lives in `github.com/solariz3d/carry-the-flame` (L: `C:\Consonance\carry-the-flame`;
+  `MANIFEST.tsv` maps each file to its lighthouse source). Lighthouse still holds the originals.
