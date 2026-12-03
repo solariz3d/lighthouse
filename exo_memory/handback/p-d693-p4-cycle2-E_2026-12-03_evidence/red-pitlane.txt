@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: a run whose settings put the player on the grid is refused, and nothing of his is written
+ok 1 - a run whose settings put the player on the grid is refused, and nothing of his is written
+  ---
+  duration_ms: 19.3043
+  type: 'test'
+  ...
+# Subtest: a run that puts the player in a pit box of a track with its own pit lane, off the AI line, is placed
+ok 2 - a run that puts the player in a pit box of a track with its own pit lane, off the AI line, is placed
+  ---
+  duration_ms: 29.8328
+  type: 'test'
+  ...
+# Subtest: every spawn set other than PIT is refused, and so is a session with none
+ok 3 - every spawn set other than PIT is refused, and so is a session with none
+  ---
+  duration_ms: 18.1779
+  type: 'test'
+  ...
+# Subtest: a track with no pit lane, or a pit lane that is a copy of the AI line, is refused
+ok 4 - a track with no pit lane, or a pit lane that is a copy of the AI line, is refused
+  ---
+  duration_ms: 16.1576
+  type: 'test'
+  ...
+# Subtest: the player's box on or near the AI line is refused; at the margin it passes
+ok 5 - the player's box on or near the AI line is refused; at the margin it passes
+  ---
+  duration_ms: 14.2094
+  type: 'test'
+  ...
+# Subtest: a box missing for any car is refused, the player's first
+ok 6 - a box missing for any car is refused, the player's first
+  ---
+  duration_ms: 14.7587
+  type: 'test'
+  ...
+# Subtest: a track whose AI line or models cannot be read is refused, not passed
+ok 7 - a track whose AI line or models cannot be read is refused, not passed
+  ---
+  duration_ms: 27.7275
+  type: 'test'
+  ...
+# Subtest: the installed track named by race.ini is the one checked, with its layout, and a name that leaves the folder is refused
+ok 8 - the installed track named by race.ini is the one checked, with its layout, and a name that leaves the folder is refused
+  ---
+  duration_ms: 10.852
+  type: 'test'
+  ...
+# Subtest: the launcher refuses a grid start before acs.exe is started, and a pit start passes its dry run
+ok 9 - the launcher refuses a grid start before acs.exe is started, and a pit start passes its dry run
+  ---
+  duration_ms: 86.7487
+  type: 'test'
+  ...
+# Subtest: a run with two AI cars writes CARS=3 and one section per AI car, each with its own driver name, and the gate wants three boxes
+ok 10 - a run with two AI cars writes CARS=3 and one section per AI car, each with its own driver name, and the gate wants three boxes
+  ---
+  duration_ms: 30.5332
+  type: 'test'
+  ...
+# Subtest: two AI cars on a track with boxes for only two cars are refused, and nothing of his is written
+ok 11 - two AI cars on a track with boxes for only two cars are refused, and nothing of his is written
+  ---
+  duration_ms: 14.4462
+  type: 'test'
+  ...
+# Subtest: an AI car count that is not a whole number of at least 1 is refused before anything is written
+ok 12 - an AI car count that is not a whole number of at least 1 is refused before anything is written
+  ---
+  duration_ms: 60.9478
+  type: 'test'
+  ...
+# Subtest: the runner puts the player in the box it is asked for, and the gate measures that box against the AI line
+ok 13 - the runner puts the player in the box it is asked for, and the gate measures that box against the AI line
+  ---
+  duration_ms: 66.6329
+  type: 'test'
+  ...
+# Subtest: a player box that is not one of the run's cars, or sessions that disagree on it, are refused
+ok 14 - a player box that is not one of the run's cars, or sessions that disagree on it, are refused
+  ---
+  duration_ms: 59.3635
+  type: 'test'
+  ...
+# Subtest: the player's box on the pit lane's drive line is refused, as run 1's was; beside it, beyond 3 m, it passes
+not ok 15 - the player's box on the pit lane's drive line is refused, as run 1's was; beside it, beyond 3 m, it passes
+  ---
+  duration_ms: 7.5197
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\gate286.test.js:176:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\gate286.test.js:179:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: the pit lane is measured as an open line: a box beside the gap between its exit and its entry is not on it
+not ok 16 - the pit lane is measured as an open line: a box beside the gap between its exit and its entry is not on it
+  ---
+  duration_ms: 7.7798
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\gate286.test.js:190:1'
+  failureType: 'testCodeFailure'
+  error: 'undefined'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\gate286.test.js:196:65)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 14
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 534.1875

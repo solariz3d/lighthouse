@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: a run that changes, deletes and adds files is put back to equal, and nothing of his is deleted
+ok 1 - a run that changes, deletes and adds files is put back to equal, and nothing of his is deleted
+  ---
+  duration_ms: 99.6372
+  type: 'test'
+  ...
+# Subtest: a cache file of his the run changes, deletes or re-times is put back equal, with its time
+ok 2 - a cache file of his the run changes, deletes or re-times is put back equal, with its time
+  ---
+  duration_ms: 82.2236
+  type: 'test'
+  ...
+# Subtest: a changed file of his outside cache/ is reported, not touched
+ok 3 - a changed file of his outside cache/ is reported, not touched
+  ---
+  duration_ms: 70.6597
+  type: 'test'
+  ...
+# Subtest: his settings files that AC rewrites, re-times or deletes at its exit are put back equal, with their times
+not ok 4 - his settings files that AC rewrites, re-times or deletes at its exit are put back equal, with their times
+  ---
+  duration_ms: 76.2887
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\place286.test.js:91:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Documents: 7 files before; equal 7, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+    AC: 8 files before; equal 2, differ 2, time only 3, missing 1, added 0; folders added 0, missing 0 -> NOT THE SAME
+      differ apps/lua/his_drone/settings/settings.json
+      differ apps/python/his_py/notes.txt
+      time apps/python/his_py/settings/settings.ini
+      time extension/config-ext/Planner/Plans/last_used.json
+      time system/cfg/x.ini
+      missing cfg/his.cfg
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\place286.test.js:104:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: a settings-named file of 1 MB or more is not copied, so a change to it is reported, not touched
+not ok 5 - a settings-named file of 1 MB or more is not copied, so a change to it is reported, not touched
+  ---
+  duration_ms: 51.1148
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\place286.test.js:110:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(fs.existsSync(path.join(w.run, 'before/ac-settings-copy/apps/lua/his_app/small.json')))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\place286.test.js:115:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: a file of his outside the settings folders, or of another kind, is not copied by the snapshot
+not ok 6 - a file of his outside the settings folders, or of another kind, is not copied by the snapshot
+  ---
+  duration_ms: 28.5305
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\place286.test.js:122:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    [32m+ actual[39m [31m- expected[39m
+    
+    [32m+[39m []
+    [31m-[39m [
+    [31m-[39m   'system/cfg/x.ini'
+    [31m-[39m ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'system/cfg/x.ini'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\place286.test.js:127:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: place refuses a folder of the same name already in AC, and places nothing
+ok 7 - place refuses a folder of the same name already in AC, and places nothing
+  ---
+  duration_ms: 32.0237
+  type: 'test'
+  ...
+# Subtest: place refuses a track folder of the same name already in AC, and places nothing
+ok 8 - place refuses a track folder of the same name already in AC, and places nothing
+  ---
+  duration_ms: 31.602
+  type: 'test'
+  ...
+# Subtest: place refuses without a snapshot, and writes nothing of his
+ok 9 - place refuses without a snapshot, and writes nothing of his
+  ---
+  duration_ms: 15.7729
+  type: 'test'
+  ...
+# Subtest: every step refuses while acs.exe runs
+ok 10 - every step refuses while acs.exe runs
+  ---
+  duration_ms: 15.1053
+  type: 'test'
+  ...
+# Subtest: every step refuses while AssettoCorsa.exe runs
+ok 11 - every step refuses while AssettoCorsa.exe runs
+  ---
+  duration_ms: 15.6595
+  type: 'test'
+  ...
+# Subtest: every step refuses while Content Manager.exe runs
+ok 12 - every step refuses while Content Manager.exe runs
+  ---
+  duration_ms: 15.8546
+  type: 'test'
+  ...
+# Subtest: every step refuses while dz-world.exe runs
+ok 13 - every step refuses while dz-world.exe runs
+  ---
+  duration_ms: 15.0348
+  type: 'test'
+  ...
+# Subtest: every step refuses while t180-track-builder.exe runs
+ok 14 - every step refuses while t180-track-builder.exe runs
+  ---
+  duration_ms: 14.1953
+  type: 'test'
+  ...
+# Subtest: the INI edit keeps his other keys, his line endings, and adds what is absent
+ok 15 - the INI edit keeps his other keys, his line endings, and adds what is absent
+  ---
+  duration_ms: 0.1655
+  type: 'test'
+  ...
+# Subtest: a restore whose moves cross drives (rename refused with EXDEV) still puts everything back equal, keeping a checked copy of what it moved
+ok 16 - a restore whose moves cross drives (rename refused with EXDEV) still puts everything back equal, keeping a checked copy of what it moved
+  ---
+  duration_ms: 97.3943
+  type: 'test'
+  ...
+# Subtest: a move across drives whose copy differs from its source throws and keeps the source
+ok 17 - a move across drives whose copy differs from its source throws and keeps the source
+  ---
+  duration_ms: 46.6294
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 14
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 758.1171

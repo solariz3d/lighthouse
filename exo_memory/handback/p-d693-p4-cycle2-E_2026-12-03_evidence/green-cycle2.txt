@@ -1,0 +1,262 @@
+TAP version 13
+# Subtest: a run whose settings put the player on the grid is refused, and nothing of his is written
+ok 1 - a run whose settings put the player on the grid is refused, and nothing of his is written
+  ---
+  duration_ms: 42.1994
+  type: 'test'
+  ...
+# Subtest: a run that puts the player in a pit box of a track with its own pit lane, off the AI line, is placed
+ok 2 - a run that puts the player in a pit box of a track with its own pit lane, off the AI line, is placed
+  ---
+  duration_ms: 39.1958
+  type: 'test'
+  ...
+# Subtest: every spawn set other than PIT is refused, and so is a session with none
+ok 3 - every spawn set other than PIT is refused, and so is a session with none
+  ---
+  duration_ms: 16.1905
+  type: 'test'
+  ...
+# Subtest: a track with no pit lane, or a pit lane that is a copy of the AI line, is refused
+ok 4 - a track with no pit lane, or a pit lane that is a copy of the AI line, is refused
+  ---
+  duration_ms: 16.0507
+  type: 'test'
+  ...
+# Subtest: the player's box on or near the AI line is refused; at the margin it passes
+ok 5 - the player's box on or near the AI line is refused; at the margin it passes
+  ---
+  duration_ms: 16.7278
+  type: 'test'
+  ...
+# Subtest: a box missing for any car is refused, the player's first
+ok 6 - a box missing for any car is refused, the player's first
+  ---
+  duration_ms: 15.5603
+  type: 'test'
+  ...
+# Subtest: a track whose AI line or models cannot be read is refused, not passed
+ok 7 - a track whose AI line or models cannot be read is refused, not passed
+  ---
+  duration_ms: 31.366
+  type: 'test'
+  ...
+# Subtest: the installed track named by race.ini is the one checked, with its layout, and a name that leaves the folder is refused
+ok 8 - the installed track named by race.ini is the one checked, with its layout, and a name that leaves the folder is refused
+  ---
+  duration_ms: 10.8834
+  type: 'test'
+  ...
+# Subtest: the launcher refuses a grid start before acs.exe is started, and a pit start passes its dry run
+ok 9 - the launcher refuses a grid start before acs.exe is started, and a pit start passes its dry run
+  ---
+  duration_ms: 93.7225
+  type: 'test'
+  ...
+# Subtest: a run with two AI cars writes CARS=3 and one section per AI car, each with its own driver name, and the gate wants three boxes
+ok 10 - a run with two AI cars writes CARS=3 and one section per AI car, each with its own driver name, and the gate wants three boxes
+  ---
+  duration_ms: 32.4787
+  type: 'test'
+  ...
+# Subtest: two AI cars on a track with boxes for only two cars are refused, and nothing of his is written
+ok 11 - two AI cars on a track with boxes for only two cars are refused, and nothing of his is written
+  ---
+  duration_ms: 15.9426
+  type: 'test'
+  ...
+# Subtest: an AI car count that is not a whole number of at least 1 is refused before anything is written
+ok 12 - an AI car count that is not a whole number of at least 1 is refused before anything is written
+  ---
+  duration_ms: 71.061
+  type: 'test'
+  ...
+# Subtest: the runner puts the player in the box it is asked for, and the gate measures that box against the AI line
+ok 13 - the runner puts the player in the box it is asked for, and the gate measures that box against the AI line
+  ---
+  duration_ms: 75.0961
+  type: 'test'
+  ...
+# Subtest: a player box that is not one of the run's cars, or sessions that disagree on it, are refused
+ok 14 - a player box that is not one of the run's cars, or sessions that disagree on it, are refused
+  ---
+  duration_ms: 69.8647
+  type: 'test'
+  ...
+# Subtest: the player's box on the pit lane's drive line is refused, as run 1's was; beside it, beyond 3 m, it passes
+ok 15 - the player's box on the pit lane's drive line is refused, as run 1's was; beside it, beyond 3 m, it passes
+  ---
+  duration_ms: 79.5809
+  type: 'test'
+  ...
+# Subtest: the pit lane is measured as an open line: a box beside the gap between its exit and its entry is not on it
+ok 16 - the pit lane is measured as an open line: a box beside the gap between its exit and its entry is not on it
+  ---
+  duration_ms: 7.8641
+  type: 'test'
+  ...
+# Subtest: a run that changes, deletes and adds files is put back to equal, and nothing of his is deleted
+ok 17 - a run that changes, deletes and adds files is put back to equal, and nothing of his is deleted
+  ---
+  duration_ms: 128.8422
+  type: 'test'
+  ...
+# Subtest: a cache file of his the run changes, deletes or re-times is put back equal, with its time
+ok 18 - a cache file of his the run changes, deletes or re-times is put back equal, with its time
+  ---
+  duration_ms: 105.2536
+  type: 'test'
+  ...
+# Subtest: a changed file of his outside cache/ is reported, not touched
+ok 19 - a changed file of his outside cache/ is reported, not touched
+  ---
+  duration_ms: 82.1021
+  type: 'test'
+  ...
+# Subtest: his settings files that AC rewrites, re-times or deletes at its exit are put back equal, with their times
+ok 20 - his settings files that AC rewrites, re-times or deletes at its exit are put back equal, with their times
+  ---
+  duration_ms: 110.3448
+  type: 'test'
+  ...
+# Subtest: a settings-named file of 1 MB or more is not copied, so a change to it is reported, not touched
+ok 21 - a settings-named file of 1 MB or more is not copied, so a change to it is reported, not touched
+  ---
+  duration_ms: 107.1642
+  type: 'test'
+  ...
+# Subtest: a file of his outside the settings folders, or of another kind, is not copied by the snapshot
+ok 22 - a file of his outside the settings folders, or of another kind, is not copied by the snapshot
+  ---
+  duration_ms: 78.7165
+  type: 'test'
+  ...
+# Subtest: place refuses a folder of the same name already in AC, and places nothing
+ok 23 - place refuses a folder of the same name already in AC, and places nothing
+  ---
+  duration_ms: 37.7717
+  type: 'test'
+  ...
+# Subtest: place refuses a track folder of the same name already in AC, and places nothing
+ok 24 - place refuses a track folder of the same name already in AC, and places nothing
+  ---
+  duration_ms: 35.0919
+  type: 'test'
+  ...
+# Subtest: place refuses without a snapshot, and writes nothing of his
+ok 25 - place refuses without a snapshot, and writes nothing of his
+  ---
+  duration_ms: 16.929
+  type: 'test'
+  ...
+# Subtest: every step refuses while acs.exe runs
+ok 26 - every step refuses while acs.exe runs
+  ---
+  duration_ms: 15.1688
+  type: 'test'
+  ...
+# Subtest: every step refuses while AssettoCorsa.exe runs
+ok 27 - every step refuses while AssettoCorsa.exe runs
+  ---
+  duration_ms: 15.1527
+  type: 'test'
+  ...
+# Subtest: every step refuses while Content Manager.exe runs
+ok 28 - every step refuses while Content Manager.exe runs
+  ---
+  duration_ms: 15.5731
+  type: 'test'
+  ...
+# Subtest: every step refuses while dz-world.exe runs
+ok 29 - every step refuses while dz-world.exe runs
+  ---
+  duration_ms: 14.6882
+  type: 'test'
+  ...
+# Subtest: every step refuses while t180-track-builder.exe runs
+ok 30 - every step refuses while t180-track-builder.exe runs
+  ---
+  duration_ms: 15.5873
+  type: 'test'
+  ...
+# Subtest: the INI edit keeps his other keys, his line endings, and adds what is absent
+ok 31 - the INI edit keeps his other keys, his line endings, and adds what is absent
+  ---
+  duration_ms: 0.1565
+  type: 'test'
+  ...
+# Subtest: a restore whose moves cross drives (rename refused with EXDEV) still puts everything back equal, keeping a checked copy of what it moved
+ok 32 - a restore whose moves cross drives (rename refused with EXDEV) still puts everything back equal, keeping a checked copy of what it moved
+  ---
+  duration_ms: 99.0571
+  type: 'test'
+  ...
+# Subtest: a move across drives whose copy differs from its source throws and keeps the source
+ok 33 - a move across drives whose copy differs from its source throws and keeps the source
+  ---
+  duration_ms: 48.1426
+  type: 'test'
+  ...
+# Subtest: a player that started in the box the run asked for passes
+ok 34 - a player that started in the box the run asked for passes
+  ---
+  duration_ms: 20.6811
+  type: 'test'
+  ...
+# Subtest: a player in another box than the one the run asked for is VOID
+ok 35 - a player in another box than the one the run asked for is VOID
+  ---
+  duration_ms: 5.175
+  type: 'test'
+  ...
+# Subtest: AC saying the player is not parked in its pit is VOID, even standing in a box
+ok 36 - AC saying the player is not parked in its pit is VOID, even standing in a box
+  ---
+  duration_ms: 4.2704
+  type: 'test'
+  ...
+# Subtest: a player that started away from every pit box is VOID
+ok 37 - a player that started away from every pit box is VOID
+  ---
+  duration_ms: 8.4638
+  type: 'test'
+  ...
+# Subtest: a record with no spawn line for the player, or the app's abort at load, is VOID
+ok 38 - a record with no spawn line for the player, or the app's abort at load, is VOID
+  ---
+  duration_ms: 9.8356
+  type: 'test'
+  ...
+# Subtest: a missing record, a record older than the launch, or pit boxes that cannot be read, are VOID, not passed
+ok 39 - a missing record, a record older than the launch, or pit boxes that cannot be read, are VOID, not passed
+  ---
+  duration_ms: 12.731
+  type: 'test'
+  ...
+# Subtest: a real launch that names no record to check is refused before acs.exe starts
+ok 40 - a real launch that names no record to check is refused before acs.exe starts
+  ---
+  duration_ms: 43.4332
+  type: 'test'
+  ...
+# Subtest: after acs.exe exits the launcher reads the record: the player in the box asked for is OK, in another box VOID (exit 6)
+ok 41 - after acs.exe exits the launcher reads the record: the player in the box asked for is OK, in another box VOID (exit 6)
+  ---
+  duration_ms: 252.1307
+  type: 'test'
+  ...
+# Subtest: the dry run names the record the check would read and reads nothing
+ok 42 - the dry run names the record the check would read and reads nothing
+  ---
+  duration_ms: 45.5939
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 980.7865

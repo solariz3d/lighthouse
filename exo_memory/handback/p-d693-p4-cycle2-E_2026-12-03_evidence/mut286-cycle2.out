@@ -1,0 +1,29 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+CONTROL: all pass
+P1 restore does not put changed files back: caught by 2: a run that changes, deletes and adds files is put  | a restore whose moves cross drives (rename refused
+P2 files the run added are left in his folder: caught by 2: a run that changes, deletes and adds files is put  | a restore whose moves cross drives (rename refused
+P3 files the run deleted are not put back: caught by 1: a run that changes, deletes and adds files is put 
+P4 times are not reset: caught by 1: a run that changes, deletes and adds files is put 
+P5 the guard ignores Content Manager: caught by 1: every step refuses while Content Manager.exe runs
+P6 place overwrites a folder already in AC: caught by 2: place refuses a folder of the same name already in | place refuses a track folder of the same name alre
+P7 place runs with no snapshot: caught by 1: place refuses without a snapshot, and writes nothi
+P8 copies do not keep his times: NOT CAUGHT
+P9 the placed folders are left in AC: caught by 3: a run that changes, deletes and adds files is put  | a restore whose moves cross drives (rename refused | a move across drives whose copy differs from its s
+P10 the compare reads size, not content: caught by 2: a run that changes, deletes and adds files is put  | a settings-named file of 1 MB or more is not copie
+P11 the INI edit drops his line endings: caught by 2: a run that changes, deletes and adds files is put  | the INI edit keeps his other keys, his line ending
+P12 the empty folders a run made are left: caught by 1: a run that changes, deletes and adds files is put 
+P13 a parent folder the placement made is left in AC: NOT CAUGHT
+P15 empty folders the run made in AC are left: caught by 2: a run that changes, deletes and adds files is put  | a restore whose moves cross drives (rename refused
+P16 the snapshot copies none of his cache: caught by 1: a cache file of his the run changes, deletes or re
+P17 restore puts nothing back from the copies: caught by 3: a cache file of his the run changes, deletes or re | his settings files that AC rewrites, re-times or d | a settings-named file of 1 MB or more is not copie
+P19 no fallback when a rename crosses drives: caught by 2: a restore whose moves cross drives (rename refused | a move across drives whose copy differs from its s
+P20 the source is removed without the byte check: caught by 1: a move across drives whose copy differs from its s
+P21 the copy across drives keeps no times: NOT CAUGHT
+P22 the snapshot keeps none of his settings: caught by 3: his settings files that AC rewrites, re-times or d | a settings-named file of 1 MB or more is not copie | a file of his outside the settings folders, or of 
+P23 no size limit on a settings file: caught by 1: a settings-named file of 1 MB or more is not copie
+P24 a settings file of any kind: caught by 2: a changed file of his outside cache/ is reported,  | a file of his outside the settings folders, or of 
+P25 extension/config-ext/ is not a settings folder: caught by 1: his settings files that AC rewrites, re-times or d
+P26 cfg/ is not a settings folder: caught by 1: his settings files that AC rewrites, re-times or d
+P27 the run's version of a kept file is not kept: caught by 2: a cache file of his the run changes, deletes or re | his settings files that AC rewrites, re-times or d
+P14 files AC added outside the placed folders are left: caught by 3: a run that changes, deletes and adds files is put  | a cache file of his the run changes, deletes or re | a restore whose moves cross drives (rename refused
+applied 26 / caught 23 / NOT APPLIED 0

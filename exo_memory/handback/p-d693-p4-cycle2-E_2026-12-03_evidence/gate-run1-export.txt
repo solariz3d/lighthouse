@@ -1,0 +1,17 @@
+== run 1's export as AC loaded it (run1/removed/track, moved out by the restore); run 1's race.ini (run1/after/changed/cfg/race.ini, player box 1)
+== the gate at 224d0de1c (before)
+{"sessions":["SESSION_0:PIT"],"playerBox":1,"track":{"root":"C:/consonance-scratch/e-d693/p4/run1/removed/track","layout":""},"pitBoxes":4,"playerBoxOffLineM":26.05}
+PASS: the player spawns in a pit box of a track with a dedicated pit lane, off the AI line
+exit 0
+== the gate now (working tree)
+{"sessions":["SESSION_0:PIT"],"playerBox":1,"track":{"root":"C:/consonance-scratch/e-d693/p4/run1/removed/track","layout":""},"pitBoxes":4,"playerBoxOffLineM":26.05,"playerBoxOffPitLaneM":1.5}
+REFUSED: the player's box AC_PIT_1 is 1.5 m from the pit lane's drive line (pit_lane.ai; more than 3 m needed): an AI car leaving its box would drive over it
+exit 5
+== the gate now, the same race.ini asking box 0 (run 2's ask: STARTING_POSITION=1)
+{"sessions":["SESSION_0:PIT"],"playerBox":0,"track":{"root":"C:/consonance-scratch/e-d693/p4/run1/removed/track","layout":""},"pitBoxes":4,"playerBoxOffLineM":26.05,"playerBoxOffPitLaneM":1.5}
+REFUSED: the player's box AC_PIT_0 is 1.5 m from the pit lane's drive line (pit_lane.ai; more than 3 m needed): an AI car leaving its box would drive over it
+exit 5
+== the gate now on pane A's re-written 2b (written 19:52Z), box 0
+{"sessions":["SESSION_0:PIT"],"playerBox":0,"track":{"root":"C:/consonance-scratch/a-d693/out/ladder_2b_turns_r206/<track>","layout":""},"pitBoxes":4,"playerBoxOffLineM":28.05,"playerBoxOffPitLaneM":4.28}
+PASS: the player spawns in a pit box of a track with a dedicated pit lane, off the AI line
+exit 0
