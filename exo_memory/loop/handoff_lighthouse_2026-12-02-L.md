@@ -214,3 +214,9 @@ His words, 00:55 to 00:57 (verbatim in `briefs/lighthouse_the_room.md`): "what, 
   (it "applies it to the current session"). Whether an edit to the file reaches a running seat is not settled.
 - **Done on L, 12-03 01:0x:** the user file 900000 → 400000 (backup `settings.json.before-400k-2026-12-03`, one line changed);
   `~/.consonance.json` `cut_at_handback` A, B, C, E → A, B, C, E, O, P (backup `.consonance.json.bak-20261203-cut-list-OP`).
+
+## 2026-12-03 01:4x, D's "L must apply" 1 and 2 are done on L
+- `tier-gate.js` and `sessionstart-pinned.js` installed by `dev/shell/install.ps1 -Only` (backup
+  `settings.json.bak-20261203-before-tier-gate`; both files equal to the repo by `cmp`). D applies nothing for this.
+- For D's packets: a check-it packet that asks for seeded faults is the same over-testing the gate was built against. L's AI rebuild
+  packet did it (the librarian's miss, 12-03). `loop/packet_t180_suite_time_2026-12-03.md` is the plan for the suite's own time.
