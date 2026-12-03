@@ -1,0 +1,149 @@
+{
+ "run": "LS1_FIRST",
+ "rows_by": "position",
+ "has": {
+  "pitch_roll": true,
+  "ch203": true
+ },
+ "settings": {
+  "MIN_KMH": 100,
+  "STEADY": 1,
+  "WIN_S": 4
+ },
+ "dropped": {
+  "short": 3,
+  "curve": 30
+ },
+ "straight": {
+  "windows": 0,
+  "km": 0,
+  "kmh": {
+   "p50": null,
+   "p90": null,
+   "max": null
+  },
+  "nose_p2p": {
+   "p50": null,
+   "p90": null,
+   "max": null
+  },
+  "nose_hz": {
+   "p50": null,
+   "p90": null,
+   "max": null
+  },
+  "travel_p2p": {
+   "p50": null,
+   "p90": null,
+   "max": null
+  },
+  "travel_hz": {
+   "p50": null,
+   "p90": null,
+   "max": null
+  },
+  "steer_p2p": {
+   "p50": null,
+   "p90": null,
+   "max": null
+  },
+  "steer_hz": {
+   "p50": null,
+   "p90": null,
+   "max": null
+  },
+  "steer_rate": {
+   "p50": null,
+   "p90": null,
+   "max": null
+  },
+  "ground_sd": {
+   "p50": null,
+   "p90": null,
+   "max": null
+  },
+  "pitch_sd": {
+   "p50": null,
+   "p90": null,
+   "max": null
+  },
+  "roll_sd": {
+   "p50": null,
+   "p90": null,
+   "max": null
+  },
+  "brief_unloads": 0,
+  "per_km": null,
+  "no_wheel_loaded_samples": 0
+ },
+ "steady_curve": {
+  "windows": 0,
+  "km": 0,
+  "kmh": {
+   "p50": null,
+   "p90": null,
+   "max": null
+  },
+  "nose_p2p": {
+   "p50": null,
+   "p90": null,
+   "max": null
+  },
+  "nose_hz": {
+   "p50": null,
+   "p90": null,
+   "max": null
+  },
+  "travel_p2p": {
+   "p50": null,
+   "p90": null,
+   "max": null
+  },
+  "travel_hz": {
+   "p50": null,
+   "p90": null,
+   "max": null
+  },
+  "steer_p2p": {
+   "p50": null,
+   "p90": null,
+   "max": null
+  },
+  "steer_hz": {
+   "p50": null,
+   "p90": null,
+   "max": null
+  },
+  "steer_rate": {
+   "p50": null,
+   "p90": null,
+   "max": null
+  },
+  "ground_sd": {
+   "p50": null,
+   "p90": null,
+   "max": null
+  },
+  "pitch_sd": {
+   "p50": null,
+   "p90": null,
+   "max": null
+  },
+  "roll_sd": {
+   "p50": null,
+   "p90": null,
+   "max": null
+  },
+  "brief_unloads": 0,
+  "per_km": null,
+  "no_wheel_loaded_samples": 0
+ },
+ "whole_run": {
+  "km": 15.97,
+  "pairs": 24,
+  "under_015s": 13,
+  "under_015s_per_km": 0.81
+ },
+ "top_nose_straight": [],
+ "windows_all": []
+}

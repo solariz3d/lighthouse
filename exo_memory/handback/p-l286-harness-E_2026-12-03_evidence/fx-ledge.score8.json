@@ -1,0 +1,335 @@
+{
+ "rows_by": "progress",
+ "published": {
+  "B1_ch200_not_1": {
+   "samples": 0,
+   "first_t": null,
+   "fires": false
+  },
+  "B2_steer_vs_ch203": {
+   "samples_mode1": 1403,
+   "over_001": 393,
+   "max_diff": 0.621,
+   "fires": true
+  },
+  "B3_ch207_zero_in_tow": {
+   "tow_spans": [],
+   "samples_in_spans": 0,
+   "zero": 0,
+   "fires": false
+  },
+  "modes": {
+   "1": 1403,
+   "2": 112,
+   "4": 9
+  }
+ },
+ "lip_row": 1800,
+ "lip_profile_kmh": 808.3,
+ "csv_air_rows": "1801-1855",
+ "window": [
+  786.9,
+  970
+ ],
+ "csp_offset_s": 4.5190000000000055,
+ "sweep": [
+  "1:0.8",
+  "2:0.9",
+  "3:1",
+  "4:1",
+  "5:1"
+ ],
+ "end": "reason=laps",
+ "crash": 0,
+ "laps_done": [
+  "lap=1;ms=39673",
+  "lap=2;ms=35384",
+  "lap=3;ms=33933",
+  "lap=4;ms=33920"
+ ],
+ "crossings": [
+  {
+   "lap": 1,
+   "skill": 0.8,
+   "crossed": true,
+   "lip_kmh": 801.2,
+   "lip_sample_kmh": 801.3,
+   "target_kmh": 646.6,
+   "in_window": true,
+   "vs_target": 1.239,
+   "ground_lost_row": 1793,
+   "ground_found_row": 1857,
+   "csv_air_rows": "1801-1855",
+   "landing_vs_last_air_m": 2,
+   "air_s": 0.228,
+   "landed_on_road": true,
+   "height_max_m": 1.25,
+   "ground_max_m": -1,
+   "lat_takeoff": 0,
+   "lat_landing": 0.001,
+   "lat_m_takeoff": 0.004,
+   "lat_m_landing": -0.007,
+   "off_m_landing": 0.048,
+   "slide_takeoff_deg": 0.1,
+   "wheels_loaded_1s_after": {
+    "lk_sum_min": 0,
+    "lk_sum_median": 3,
+    "all_four_samples": 4,
+    "samples": 9
+   },
+   "rise_again_3s_m": 0.38,
+   "ground_max_3s_after": 0.32,
+   "lat_abs_max_3s_after": 0.111,
+   "off_m_max_3s_after": 1.112,
+   "later_airs": [
+    "takeoff@row1880",
+    "landing@row1912",
+    "takeoff@row1945",
+    "landing@row1961",
+    "takeoff@row1988",
+    "landing@row1996"
+   ],
+   "height_baseline_m": -0.057,
+   "tows": [],
+   "fall_drop_m": 1.91,
+   "fall_g": 7.16,
+   "pitch_takeoff": -1.745,
+   "pitch_landing": -0.842,
+   "roll_takeoff": 0.047,
+   "roll_landing": 1.238,
+   "pitch_range_flight": [
+    -3.083,
+    -0.842
+   ],
+   "c8_flight": [
+    0.052,
+    0.024,
+    0.028
+   ],
+   "c9_flight": [
+    0,
+    0,
+    0
+   ],
+   "c8_c9_at_lip": [
+    0.052,
+    0
+   ],
+   "landing_past_lip_m": -1.14,
+   "landing_predicted_past_lip_m": -2.51,
+   "landing_vs_predicted_m": 1.37,
+   "landing_within_5m": true,
+   "flight_a_samples": 55
+  },
+  {
+   "lap": 2,
+   "skill": 0.9,
+   "crossed": true,
+   "lip_kmh": 802.8,
+   "lip_sample_kmh": 802.8,
+   "target_kmh": 727.5,
+   "in_window": true,
+   "vs_target": 1.103,
+   "ground_lost_row": 1793,
+   "ground_found_row": 1857,
+   "csv_air_rows": "1801-1855",
+   "landing_vs_last_air_m": 2,
+   "air_s": 0.227,
+   "landed_on_road": true,
+   "height_max_m": 0.58,
+   "ground_max_m": -1,
+   "lat_takeoff": -0.001,
+   "lat_landing": -0.001,
+   "lat_m_takeoff": 0.013,
+   "lat_m_landing": 0.015,
+   "off_m_landing": 0.272,
+   "slide_takeoff_deg": 0.2,
+   "wheels_loaded_1s_after": {
+    "lk_sum_min": 0,
+    "lk_sum_median": 4,
+    "all_four_samples": 5,
+    "samples": 10
+   },
+   "rise_again_3s_m": 0.41,
+   "ground_max_3s_after": 0.34,
+   "lat_abs_max_3s_after": 0.191,
+   "off_m_max_3s_after": 1.917,
+   "later_airs": [
+    "takeoff@row1882",
+    "landing@row1917",
+    "takeoff@row1957",
+    "landing@row1960"
+   ],
+   "height_baseline_m": -0.069,
+   "tows": [],
+   "fall_drop_m": 1.76,
+   "fall_g": 6.73,
+   "pitch_takeoff": -0.639,
+   "pitch_landing": -0.504,
+   "roll_takeoff": -0.006,
+   "roll_landing": 0.847,
+   "pitch_range_flight": [
+    -2.341,
+    -0.504
+   ],
+   "c8_flight": [
+    0.031,
+    0.003,
+    0.002
+   ],
+   "c9_flight": [
+    0,
+    0,
+    0
+   ],
+   "c8_c9_at_lip": [
+    0.031,
+    0
+   ],
+   "landing_past_lip_m": -1.47,
+   "landing_predicted_past_lip_m": -0.74,
+   "landing_vs_predicted_m": -0.73,
+   "landing_within_5m": true,
+   "flight_a_samples": 55
+  },
+  {
+   "lap": 3,
+   "skill": 1,
+   "crossed": true,
+   "lip_kmh": 807,
+   "lip_sample_kmh": 807,
+   "target_kmh": 808.3,
+   "in_window": true,
+   "vs_target": 0.998,
+   "ground_lost_row": 1793,
+   "ground_found_row": 1857,
+   "csv_air_rows": "1801-1855",
+   "landing_vs_last_air_m": 2,
+   "air_s": 0.232,
+   "landed_on_road": true,
+   "height_max_m": 1.27,
+   "ground_max_m": -1,
+   "lat_takeoff": 0.001,
+   "lat_landing": 0.003,
+   "lat_m_takeoff": -0.006,
+   "lat_m_landing": -0.025,
+   "off_m_landing": 0.032,
+   "slide_takeoff_deg": 0.1,
+   "wheels_loaded_1s_after": {
+    "lk_sum_min": 0,
+    "lk_sum_median": 3,
+    "all_four_samples": 3,
+    "samples": 10
+   },
+   "rise_again_3s_m": 0.36,
+   "ground_max_3s_after": 0.29,
+   "lat_abs_max_3s_after": 0.192,
+   "off_m_max_3s_after": 1.921,
+   "later_airs": [
+    "takeoff@row1884",
+    "landing@row1910",
+    "takeoff@row1947",
+    "landing@row1953"
+   ],
+   "height_baseline_m": -0.07,
+   "tows": [],
+   "fall_drop_m": 1.78,
+   "fall_g": 6.48,
+   "pitch_takeoff": -1.388,
+   "pitch_landing": 0.411,
+   "roll_takeoff": 0.047,
+   "roll_landing": 1.283,
+   "pitch_range_flight": [
+    -1.962,
+    -1.388
+   ],
+   "c8_flight": [
+    0,
+    0
+   ],
+   "c9_flight": [
+    0,
+    0
+   ],
+   "c8_c9_at_lip": [
+    0,
+    0
+   ],
+   "landing_past_lip_m": -1.27,
+   "landing_predicted_past_lip_m": 0.63,
+   "landing_vs_predicted_m": -1.91,
+   "landing_within_5m": true,
+   "flight_a_samples": 53
+  },
+  {
+   "lap": 4,
+   "skill": 1,
+   "crossed": true,
+   "lip_kmh": 807.1,
+   "lip_sample_kmh": 807.1,
+   "target_kmh": 808.3,
+   "in_window": true,
+   "vs_target": 0.999,
+   "ground_lost_row": 1793,
+   "ground_found_row": 1857,
+   "csv_air_rows": "1801-1855",
+   "landing_vs_last_air_m": 2,
+   "air_s": 0.231,
+   "landed_on_road": true,
+   "height_max_m": 0.83,
+   "ground_max_m": -1,
+   "lat_takeoff": 0.002,
+   "lat_landing": 0.005,
+   "lat_m_takeoff": -0.018,
+   "lat_m_landing": -0.048,
+   "off_m_landing": 0.335,
+   "slide_takeoff_deg": 0.3,
+   "wheels_loaded_1s_after": {
+    "lk_sum_min": 0,
+    "lk_sum_median": 3,
+    "all_four_samples": 4,
+    "samples": 10
+   },
+   "rise_again_3s_m": 0.3,
+   "ground_max_3s_after": 0.23,
+   "lat_abs_max_3s_after": 0.189,
+   "off_m_max_3s_after": 1.893,
+   "later_airs": [
+    "takeoff@row1883",
+    "landing@row1908",
+    "takeoff@row1946",
+    "landing@row1953"
+   ],
+   "height_baseline_m": -0.069,
+   "tows": [],
+   "fall_drop_m": 1.78,
+   "fall_g": 6.58,
+   "pitch_takeoff": 0.303,
+   "pitch_landing": -0.278,
+   "roll_takeoff": -0.01,
+   "roll_landing": 0.104,
+   "pitch_range_flight": [
+    -2.204,
+    -1.305
+   ],
+   "c8_flight": [
+    0,
+    0
+   ],
+   "c9_flight": [
+    0,
+    0
+   ],
+   "c8_c9_at_lip": [
+    0,
+    0
+   ],
+   "landing_past_lip_m": -1.37,
+   "landing_predicted_past_lip_m": 0.21,
+   "landing_vs_predicted_m": -1.58,
+   "landing_within_5m": true,
+   "flight_a_samples": 56
+  }
+ ],
+ "tow_lines": []
+}

@@ -1,0 +1,451 @@
+{
+ "rows_by": "progress",
+ "lip_row": 1800,
+ "csp_offset_s": 4.5190000000000055,
+ "a_samples_car1": 514,
+ "crossings": [
+  {
+   "crossing": 1,
+   "takeoff_t": 30.213,
+   "landing_t": 30.446,
+   "runup1": {
+    "samples": 13,
+    "p204_min": 771.602,
+    "under_786_9": 6,
+    "flight_samples_mode4": 2,
+    "flight_p204_off": 0,
+    "fires": true
+   },
+   "runup2": {
+    "samples_1700_lip": 4,
+    "p202_max": 0,
+    "over_030": 0,
+    "fires": false
+   },
+   "runup3": {
+    "lip_kmh": 801.196,
+    "fires": false
+   },
+   "runup4": {
+    "samples_to_2200": 30,
+    "no_ground": 0,
+    "tow_or_stuck": [],
+    "fires": false
+   },
+   "air1": {
+    "fit_samples": 8,
+    "of_them_A": 7,
+    "acc_mps2": -52.7,
+    "fires": true
+   },
+   "air2": {
+    "brake_samples_in_flight": 0,
+    "brake_max": 0,
+    "fires": false
+   },
+   "air3": {
+    "air_s": 0.233,
+    "tow_or_putback_after": [],
+    "fires": false
+   }
+  },
+  {
+   "crossing": 2,
+   "takeoff_t": 67.326,
+   "landing_t": 67.557,
+   "runup1": {
+    "samples": 13,
+    "p204_min": 800.178,
+    "under_786_9": 0,
+    "flight_samples_mode4": 3,
+    "flight_p204_off": 0,
+    "fires": false
+   },
+   "runup2": {
+    "samples_1700_lip": 4,
+    "p202_max": 0,
+    "over_030": 0,
+    "fires": false
+   },
+   "runup3": {
+    "lip_kmh": 802.793,
+    "fires": false
+   },
+   "runup4": {
+    "samples_to_2200": 28,
+    "no_ground": 0,
+    "tow_or_stuck": [],
+    "fires": false
+   },
+   "air1": {
+    "fit_samples": 8,
+    "of_them_A": 7,
+    "acc_mps2": -88.73,
+    "fires": true
+   },
+   "air2": {
+    "brake_samples_in_flight": 57,
+    "brake_max": 0.006,
+    "fires": true
+   },
+   "air3": {
+    "air_s": 0.231,
+    "tow_or_putback_after": [],
+    "fires": false
+   }
+  },
+  {
+   "crossing": 3,
+   "takeoff_t": 102.425,
+   "landing_t": 102.662,
+   "runup1": {
+    "samples": 12,
+    "p204_min": 808.3,
+    "under_786_9": 0,
+    "flight_samples_mode4": 2,
+    "flight_p204_off": 0,
+    "fires": false
+   },
+   "runup2": {
+    "samples_1700_lip": 4,
+    "p202_max": 0.077,
+    "over_030": 0,
+    "fires": false
+   },
+   "runup3": {
+    "lip_kmh": 807.036,
+    "fires": false
+   },
+   "runup4": {
+    "samples_to_2200": 26,
+    "no_ground": 0,
+    "tow_or_stuck": [],
+    "fires": false
+   },
+   "air1": {
+    "fit_samples": 5,
+    "of_them_A": 5,
+    "acc_mps2": -336.71,
+    "fires": true
+   },
+   "air2": {
+    "brake_samples_in_flight": 54,
+    "brake_max": 0.038,
+    "fires": true
+   },
+   "air3": {
+    "air_s": 0.237,
+    "tow_or_putback_after": [],
+    "fires": false
+   }
+  },
+  {
+   "crossing": 4,
+   "takeoff_t": 136.344,
+   "landing_t": 136.579,
+   "runup1": {
+    "samples": 13,
+    "p204_min": 808.3,
+    "under_786_9": 0,
+    "flight_samples_mode4": 2,
+    "flight_p204_off": 0,
+    "fires": false
+   },
+   "runup2": {
+    "samples_1700_lip": 5,
+    "p202_max": 0.073,
+    "over_030": 0,
+    "fires": false
+   },
+   "runup3": {
+    "lip_kmh": 807.092,
+    "fires": false
+   },
+   "runup4": {
+    "samples_to_2200": 27,
+    "no_ground": 0,
+    "tow_or_stuck": [],
+    "fires": false
+   },
+   "air1": {
+    "fit_samples": 8,
+    "of_them_A": 8,
+    "acc_mps2": -35.12,
+    "fires": true
+   },
+   "air2": {
+    "brake_samples_in_flight": 57,
+    "brake_max": 0.037,
+    "fires": true
+   },
+   "air3": {
+    "air_s": 0.235,
+    "tow_or_putback_after": [],
+    "fires": false
+   }
+  }
+ ],
+ "published_line2_reworded": {
+  "a": 0.49,
+  "rms": 0.0092,
+  "mode1_samples": 1403,
+  "over_002": 18,
+  "share": 0.0128,
+  "fires": false
+ },
+ "putback": {
+  "put_back_lines": [],
+  "librarian_no_put_back_on_a_crossing": {
+   "on_crossings": 0,
+   "fires": false
+  },
+  "B5_justJumped_on_a_crossing": {
+   "lines": [],
+   "on_crossings": 0,
+   "fires": false
+  },
+  "clock_spread_s": 0.002,
+  "one_step_moves": [],
+  "a_fires": false,
+  "b": [],
+  "c": [],
+  "d": []
+ },
+ "extent": {
+  "flights": [
+   {
+    "row": 4606,
+    "takeoff_t": 0.06,
+    "air_s": 0.052,
+    "mode4_seen": false,
+    "leave4_t": null,
+    "leave4_before_load_s": null,
+    "L1_fires": false,
+    "L2_samples": 0,
+    "L2_fires": false
+   },
+   {
+    "row": 4606,
+    "takeoff_t": 0.12,
+    "air_s": 0.009,
+    "mode4_seen": false,
+    "leave4_t": null,
+    "leave4_before_load_s": null,
+    "L1_fires": false,
+    "L2_samples": 0,
+    "L2_fires": false
+   },
+   {
+    "row": 4606,
+    "takeoff_t": 0.319,
+    "air_s": 0.14,
+    "mode4_seen": false,
+    "leave4_t": null,
+    "leave4_before_load_s": null,
+    "L1_fires": false,
+    "L2_samples": 0,
+    "L2_fires": false
+   },
+   {
+    "row": 4606,
+    "takeoff_t": 0.71,
+    "air_s": 0.115,
+    "mode4_seen": false,
+    "leave4_t": null,
+    "leave4_before_load_s": null,
+    "L1_fires": false,
+    "L2_samples": 0,
+    "L2_fires": false
+   },
+   {
+    "row": 4606,
+    "takeoff_t": 1.102,
+    "air_s": 0.083,
+    "mode4_seen": false,
+    "leave4_t": null,
+    "leave4_before_load_s": null,
+    "L1_fires": false,
+    "L2_samples": 0,
+    "L2_fires": false
+   },
+   {
+    "row": 4606,
+    "takeoff_t": 1.517,
+    "air_s": 0.004,
+    "mode4_seen": false,
+    "leave4_t": null,
+    "leave4_before_load_s": null,
+    "L1_fires": false,
+    "L2_samples": 0,
+    "L2_fires": false
+   },
+   {
+    "row": 1793,
+    "takeoff_t": 30.213,
+    "air_s": 0.233,
+    "mode4_seen": true,
+    "leave4_t": 30.446,
+    "leave4_before_load_s": 0,
+    "L1_fires": false,
+    "L2_samples": 0,
+    "L2_fires": false
+   },
+   {
+    "row": 1880,
+    "takeoff_t": 30.552,
+    "air_s": 0.157,
+    "mode4_seen": false,
+    "leave4_t": null,
+    "leave4_before_load_s": null,
+    "L1_fires": false,
+    "L2_samples": 0,
+    "L2_fires": false
+   },
+   {
+    "row": 1945,
+    "takeoff_t": 30.902,
+    "air_s": 0.109,
+    "mode4_seen": false,
+    "leave4_t": null,
+    "leave4_before_load_s": null,
+    "L1_fires": false,
+    "L2_samples": 0,
+    "L2_fires": false
+   },
+   {
+    "row": 1988,
+    "takeoff_t": 31.225,
+    "air_s": 0.067,
+    "mode4_seen": false,
+    "leave4_t": null,
+    "leave4_before_load_s": null,
+    "L1_fires": false,
+    "L2_samples": 0,
+    "L2_fires": false
+   },
+   {
+    "row": 1793,
+    "takeoff_t": 67.326,
+    "air_s": 0.231,
+    "mode4_seen": true,
+    "leave4_t": 67.641,
+    "leave4_before_load_s": -0.084,
+    "L1_fires": false,
+    "L2_samples": 0,
+    "L2_fires": false
+   },
+   {
+    "row": 1882,
+    "takeoff_t": 67.671,
+    "air_s": 0.181,
+    "mode4_seen": false,
+    "leave4_t": null,
+    "leave4_before_load_s": null,
+    "L1_fires": false,
+    "L2_samples": 0,
+    "L2_fires": false
+   },
+   {
+    "row": 1957,
+    "takeoff_t": 68.091,
+    "air_s": 0.021,
+    "mode4_seen": false,
+    "leave4_t": null,
+    "leave4_before_load_s": null,
+    "L1_fires": false,
+    "L2_samples": 0,
+    "L2_fires": false
+   },
+   {
+    "row": 1793,
+    "takeoff_t": 102.425,
+    "air_s": 0.237,
+    "mode4_seen": true,
+    "leave4_t": 102.666,
+    "leave4_before_load_s": -0.004,
+    "L1_fires": false,
+    "L2_samples": 0,
+    "L2_fires": false
+   },
+   {
+    "row": 1884,
+    "takeoff_t": 102.788,
+    "air_s": 0.13,
+    "mode4_seen": false,
+    "leave4_t": null,
+    "leave4_before_load_s": null,
+    "L1_fires": false,
+    "L2_samples": 0,
+    "L2_fires": false
+   },
+   {
+    "row": 1947,
+    "takeoff_t": 103.141,
+    "air_s": 0.046,
+    "mode4_seen": false,
+    "leave4_t": null,
+    "leave4_before_load_s": null,
+    "L1_fires": false,
+    "L2_samples": 0,
+    "L2_fires": false
+   },
+   {
+    "row": 1793,
+    "takeoff_t": 136.344,
+    "air_s": 0.235,
+    "mode4_seen": true,
+    "leave4_t": 136.626,
+    "leave4_before_load_s": -0.047,
+    "L1_fires": false,
+    "L2_samples": 0,
+    "L2_fires": false
+   },
+   {
+    "row": 1883,
+    "takeoff_t": 136.701,
+    "air_s": 0.126,
+    "mode4_seen": false,
+    "leave4_t": null,
+    "leave4_before_load_s": null,
+    "L1_fires": false,
+    "L2_samples": 0,
+    "L2_fires": false
+   },
+   {
+    "row": 1946,
+    "takeoff_t": 137.054,
+    "air_s": 0.051,
+    "mode4_seen": false,
+    "leave4_t": null,
+    "leave4_before_load_s": null,
+    "L1_fires": false,
+    "L2_samples": 0,
+    "L2_fires": false
+   }
+  ],
+  "flights_with_mode4": 4,
+  "L1_fires": false,
+  "L2_fires": false,
+  "flight_end_lines": [
+   {
+    "t": 30.44,
+    "text": "flight from row 1801 ended at row 1854 after 0.23 s, contact"
+   },
+   {
+    "t": 67.553,
+    "text": "flight from row 1801 ended at row 1854 after 0.23 s, contact"
+   },
+   {
+    "t": 102.656,
+    "text": "flight from row 1801 ended at row 1854 after 0.23 s, contact"
+   },
+   {
+    "t": 136.574,
+    "text": "flight from row 1801 ended at row 1854 after 0.23 s, contact"
+   }
+  ],
+  "L3_cap_lines": 0,
+  "L3_fires": false
+ },
+ "tow_lines": []
+}

@@ -1,0 +1,19 @@
+712:   11cc  1098 ✅ [Lua: car_cphys] T-180 local AI: drives by the speed profile from car data t180_profile_e_l286_jump.csv (5194 rows, closed, skill 0.80)
+713:   11cc  1098 ✅ [Lua: car_cphys] T-180 local AI: pace sweep from car data t180_pace_sweep.txt: base 0.80, step 0.10, max 1.00 (the AI level alone gives 0.61)
+714:   11cc  1098 ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 1, skill 0.80
+715:   139b     M 💬 Loading finished in 5 seconds
+748:   3ecd  1098 ✅ [Lua: car_cphys] T-180 local AI: released in gear 6 at 0.00 s after the start
+751:   888f  1228 ✅ [Lua: car_cphys] T-180 local AI: flight from row 1801 ended at row 1854 after 0.23 s, contact
+752:   d9c5  1098 ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 2, skill 0.90
+753:  11988  1228 ✅ [Lua: car_cphys] T-180 local AI: flight from row 1801 ended at row 1854 after 0.23 s, contact
+754:  163fb  1098 ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 3, skill 1.00
+755:  1a2a7  1228 ✅ [Lua: car_cphys] T-180 local AI: flight from row 1801 ended at row 1854 after 0.23 s, contact
+756:  1e888  1098 ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 4, skill 1.00
+757:  22725  1228 ✅ [Lua: car_cphys] T-180 local AI: flight from row 1801 ended at row 1854 after 0.23 s, contact
+758:  26d06  1098 ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 5, skill 1.00
+== AC log
+134:NO PIT LANE FOUND: content/tracks/e_l286_jump/ai/pit_lane.ai
+312:goToSpawnPosition PIT
+488:goToSpawnPosition PIT
+495:goToSpawnPosition START
+956:CLEAN EXIT
