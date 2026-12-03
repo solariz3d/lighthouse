@@ -365,3 +365,19 @@ BASE: none (read-only; no repository changed but this room's hand-back)
 - `e2e_named.tap`, `e2e_select.tap`, `rwp.tap`.
 
 BASE: C:\Users\zackn\Downloads\t180-track-builder 14eef4a
+
+---
+
+## 7. The merge (the chair's order of 08:22Z, his yes at 02:21): builder main is ea93c66, by one fast-forward push
+
+- checked, before the push:
+  - `git ls-remote origin refs/heads/main` → 14eef4aa44aed3f701a04f42a86f54ae152b6696;
+  - `git rev-parse ea93c66^` → 14eef4aa…, so the push is a fast-forward;
+  - `git worktree list` has no mutation-select worktree (0; it was removed at §6).
+- checked: `git push origin ea93c66:refs/heads/main`, with no force → `14eef4a..ea93c66  ea93c66 -> main`, rc 0.
+- checked: push-gate decision **allow**. It is the row `C:\Consonance\data\push-gate.jsonl` at 2026-12-03T08:22:17.662Z: seat
+  0845a868, scanned dir `C:\Users\zackn\Downloads\t180-track-builder`, remote origin, src ea93c66.
+- checked, read back: `git ls-remote origin refs/heads/main` → **ea93c667bde28bdddbf9b057c5b7e63aee5ee396**.
+- Nothing else was done: no tag, release, build or install. The local branch `mutation-select` is left as it was.
+
+BASE: C:\Users\zackn\Downloads\t180-track-builder 14eef4a
