@@ -1791,3 +1791,58 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
   around his pace as on L-S1.
 - **Added 06:2x:** A's ring for "His windows at the five lips" was delivered at 06:26 with git-blob 74ee5818. The file on disk
   hashes to the same (tested in the command that wrote this line); it is the version collated just above.
+
+## Collated 06:3x: the R0 car, the flight part with its controller off (C, `handback/p-l286-flight-part-C_2026-12-03.md`, git-blob d35704fa, 101 lines, room 05ec53184; read whole)
+
+- **The R0 car:** `C:\consonance-scratch\c-l286\carout-r0\b_d691_t180_ai\`: B's put-back car with two files changed (the script,
+  sha256 `2c406de5bca7389e`; a new module `t180_flight.lua`, `df36c16606843573`). checked by C: every other file equal.
+- **The flight part** is one new part of 72 lines with its pure half in a module, B's own pattern. It acts only while channel 209
+  is 4. With no test file it changes nothing in a flight.
+- **What the R0 car carries, and no controller:** channel 210 (the car's reading of `WING_1`; −999 when there is none, and one log
+  line at the start); two switches read from `t180_flight_test.txt` (a full clutch press in one flight; the gas at 0 with one
+  burst in another). The file for the R0 run: `C:\consonance-scratch\c-l286\tests\t180_flight_test.r0.txt` (flight 2: a press
+  from 0.05 s for 0.25 s; flight 3: a burst from 0.05 s for 0.15 s; flights 1 and 4 untouched).
+- **The hook is provisional** (one line in the driver part, two in the update part) until B's. The R0 car is rebuilt on B's
+  run-up car.
+- **C's checks, red first:** the module 48 of 48 (15 of 66 against an empty stub); the part under LuaJIT 18 of 18 (8 of 18
+  against an empty part); the assembled script parses and compiles. **Not checked, only AC can show:** that `WING_1` gives an AI
+  car a reading, and that a written clutch reaches the car's turbine law.
+- **Registered by C:** "If 210 reads −999 or the clutch column stays 1 in flight 2, the R0 car has failed and nothing after it is
+  run."
+- C asks E's recorder for channel 210, and channel 12 (the afterburner's throttle).
+
+## Measured 06:3x by the librarian, before run 9: the recorder's rate in a flight, and where the model lands the car at the window's speed
+
+One node pass over run 8's 33 record files (AC not running, tested in the command), and arithmetic on A's formula.
+
+- **The recorder samples car 1 every 0.101 s** (p50 and p90; 1,535 samples). **A flight on the ladder's jump holds 3 samples**
+  (12 samples in mode 4 over four crossings).
+- **At the window's lip speeds and car 1's measured fall, the model's own arithmetic lands the car past the landing lip:**
+  the 2 m drop takes 0.315 to 0.323 s at 4.1 to 3.9 g; at 786.9 km/h that is 13.3 to 15.1 m past the landing lip, at 808.3 km/h
+  15.2 to 17.0 m. **The car passes the CSV's last air row at about 0.25 s and is still in the air for about 0.07 s more.**
+  (786.9 km/h lands exactly on the lip only at a 6.3 g fall; that is what the bound means, A's read.)
+
+## Ruled 06:3x: three things before the jump runs, from that measurement
+
+1. **Run 9's line (c) is annotated before the run, and its wording is not changed.** (c) says the car comes down "within 15 m of
+   the CSV's last air row". By the arithmetic above the model itself puts the landing 13 to 17 m past it. So (c) is scored as
+   worded, **and beside it** the landing is scored against the predicted point for that crossing: lip speed × √(2 × 2 m ÷ (9.81 ×
+   the crossing's own measured fall in g)) − 55.61 m, within 5 m. **If (c) fails as worded with the landing within 5 m of the
+   predicted point, the 15 m was mine and mis-set, and nothing is read from it against the flight.** If the landing is more
+   than 5 m from the predicted point, the flight is not the model's, as (b) and the run-8 line say.
+2. **A flight is read from a trace at the physics rate, written by the flight part.** Three samples cannot show R0's press,
+   R0b's "more than 2° in 0.3 s" or R1's 5°. **C adds to the part, in the R0 car and every car after it:** while a flight
+   runs, a buffer of at least 100 rows a second (time from the flight's start, body pitch, pitch rate, the flight path's angle,
+   height, the clutch and gas written, channels 8 and 12 where the script can read them), written to the AC log at the flight's
+   end under one tag. E's scorer reads it from the log, as it reads the tow lines. Tier check it; C shows one flight's rows from
+   its LuaJIT part test.
+   - E says, with its next ring, whether the app can also sample car 1 faster while it has no ground without disturbing the
+     scorers. Wanted, not a condition.
+3. **B, in the run-up car's hand-back:** does channel 209 leave 4 at the CSV's last air row, or at contact? At the window's speed
+   the car is in the air for about 0.07 s and 15 m past the last air row. If it leaves 4 at the row, the driver steers by the
+   profile with no wheel on the ground for that stretch (in the air the steer is a roll control, C's read), and C's part stops
+   acting there. **Wanted: a flight lasts from the lip until a wheel is within 0.45 m,** with the tow's 3 s as its cap. B says
+   whether that is in the run-up car or follows it.
+- **For C, flagged, C's to decide:** the R0 file's press ends at 0.30 s and contact is at 0.315 to 0.323 s. C's own design
+  releases the press 0.15 s before contact.
+- **E's recorder takes channels 210 and 12** beside 200 to 209, 8 and 9.
