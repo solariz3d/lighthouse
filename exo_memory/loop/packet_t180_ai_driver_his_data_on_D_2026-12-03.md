@@ -159,3 +159,21 @@ His words (brief, 12:26): on N2-3 he jacks some jumps and not others; "one long 
 - **His charge, inferred through D's installed jack script and a 1-D model with named assumptions:** holds of ~0.3-0.65 s (charge 0.15-0.32). A tap below ~0.1 s gives the same ~4.2 m/s, so short holds cannot be told apart. The button is not recorded (schema 5).
 - For the flight model: the jack's kick is an input at the lip, not part of the ramp.
 OUTPUT → NEXT: changed — even TH's "simple" jump is jacked, so N2-3's no-jack jumps (Part 5) are the only bare flights to fit the model on; his word on the hold (about half a second? all four?) would turn P's inferred charge into a check.
+
+## Collated 12:3x (2): Part 5 (B, `handback/p-d692-p5-B_2026-12-03.md`, git-blob 17766784 matches; picture shown to him as a private page)
+- N2-3, one clean lap (21 Aug): **8 flights. 4 jacked (#1, #2, #4, #7), 3 no jack (#3, #5, #6), 1 undecided (#8, a crest).** The long smooth one is inferred to be #3: 253 m, 1.64 s, no jack.
+- **The rule, scored as worded:**
+  - (a) 2 of 5 hold. It fails where the corner is close (#5 lands 5.5 m on the inside), so **(a) is wrong as stated.**
+  - (b) 4 of 8 hold. Every miss is nose-down: the long flights and the crest.
+  - **(c) 3 of 3 hold:** every touch-down yaw of 2° or more points into the next turn (#4 left at 95 m, #5 right at 135 m, #8 right at 60 m). TH: no case.
+- **Brake in the air** appears only on #4 and #8, the two jumps whose next turn comes soonest (95 m and 60 m), and on L-S4, whose turn starts at the landing. There is none on TH (210 m) or on #5 (135 m).
+- **The no-jack calibration set:** #3, #5 and #6 (#6 is a drop). Table in B §4.
+
+## Ruled 12:3x: the jump rule, revised from the evidence (not reworded to fit it)
+- **(a) WITHDRAWN:** where he lands across the road is not set from the air.
+- **(c) KEPT and sharpened as (c′):** when a turn comes within ~150 m of touch-down, he lands with the nose yawed toward it. The yaw comes from a flick at the lip (L-S4, his word) or builds in the air (#4, #5).
+- **(b) KEPT as a description, not a rule:** he lands within 5° of the slope on short and medium flights, and nose-down 6-14° on the longest flights and crests. Why is his to say (the aero pulling him down, his 12:23; deliberate or not).
+- **(d) NEW, registered now, before any further read:** brake in the air appears when the next turn comes within ~100 m of touch-down, and not otherwise. Evidence so far: 3 with, 3 without (L-S4; N2-3 #4 and #8; against TH, #5 and #2/#7). It fails if a later jump with a turn within 100 m has no brake in the air, or one with none within 150 m has it.
+- These four go to L as the flight model's targets, beside P's jack read (4b) and the no-jack set.
+OUTPUT → NEXT: changed — the rule loses (a), keeps (c) as the corner set-up, and gains (d). The model's jumps are planned by yaw and brake toward the next corner, not by where across the road to land.
+NEXT: the librarian asks him about #3 and the nose-down landings; L's librarian takes "Ruled 12:3x" into the flight work when L next opens; P runs its 4b kick method on N2-3's lap to cross-check B's jack calls (B §6) when P is free.
