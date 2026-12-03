@@ -2564,3 +2564,130 @@ B rules both wordings wrong, its own; **neither is re-scored on run 9b.** Reword
 - **Added 07:1x:** P's ring for L-S2's jump was delivered at 07:12 with git-blob dbb9bc95, the version collated at 07:0x (tested
   in the command that wrote this line). Its NEXT is done: A built track 6 from the note. **Seen on disk and NOT collated: B's
   `p-l286-wiggle-B_2026-12-03.md`** (127 lines, uncommitted at 07:13). It is collated and ruled when B rings.
+
+## Collated 07:2x: the wiggle and the bounce (B and E), the extent run, three caps, track 6's window, C's value
+
+Each file below was tested unchanged in the command that wrote this section. Where a file grew after it was first read, the
+earlier part was tested equal to the version read (its first lines hash to the earlier git-blob) and the new part was read.
+
+**The wiggle. Both reads agree on what it is, and it is on our own tracks.**
+- **E** (`handback/p-l286-harness-E_2026-12-03.md`, "ADDED 13:2xZ (2)", git-blob c264c92c, lines 1996 to 2076; tool `wiggle.js`
+  `fc1d14a217522d2f`): on straights, in 2 s windows, the nose against the direction of travel swings, peak to peak:
+  - L-S1 (194 to 549 km/h): 6.1 to 31.2° in its four windows, with the steer command moving 0.037 to 0.136;
+  - **2b, run 6 (about 300 km/h): 15.7 / 23.3 / 23.3°, steer 0.07 to 0.12;**
+  - the oval, run 7 (716 to 969 km/h): 0.17° at the median, 1.58° at the 90th percentile, 13.5° at most;
+  - the ledge: 0.17 to 0.21° at the median, 4.5 to 7.9° at the 90th percentile.
+  - The rate, where a 4 s window exists: 0.37 to 0.99 Hz. E's first 2 s rate was an artifact and is withdrawn by E.
+- **B** (`handback/p-l286-wiggle-B_2026-12-03.md`, git-blob 81259077, 182 lines; `steer/wiggle.js`): the slide fitted to the steer
+  command one sample later is −155 to −225° per unit of steer, R² 0.83 to 0.92, on all four records.
+  - **The mechanism** (inferred by B, from the head's wheel model): both axles are aimed relative to the direction of travel, so
+    the only thing that turns the chassis back is the drift controller's kP 0.2 through the rear. A steer `s` then gives a
+    steady slide of 108 ÷ (0.2 × 180) = 3 rad per unit, 172° per unit, at any speed.
+  - **The steer's own 1 Hz** is the pull to the line (inferred by B; not traced).
+  - **`carout-drift` is the change B names:** its gains cut the 172 to about 69 (kP) and 57 (kI) per unit, about 2.5 times less.
+  - B's lines for the drift car, verbatim: "D1. the fitted slide per unit of channel 203 on near-straights (`wiggle.js`, lag 1)
+    has a size over **110°**; D2. its largest 2 s slide swing on a straight (rows of radius over 2,000 m, more than 2 s from an
+    end) is over **3.5°** at 0.80." (registered for the oval).
+  - B's hold test (steer held at 0 for 3 s on a straight; lines W1, W2, B1 reworded, B2, B3) is designed and NOT built.
+
+**The bounce. The record cannot see it yet.**
+- **E:** the body's ray on straights is steady at 10 samples a second on every track (sd 0.001 to 0.008 m). L-S1 has 10 brief
+  all-wheel unloads while driving in 16 km (0.63 per km; the oval 0.07, 2b 0.24), none in a straight window: they sit on banks,
+  crests and at rows 9533 to 9591. L-S1 also has six no-load stretches of 0.5 to 1.8 s at roll ±45°.
+- **B:** the wheel-load flag trips when a hub rises about 5 mm, so it is a sensitive flag and not "off the road"; B's link from
+  the bounce to lost grip is withdrawn by B for small motions.
+  - The hover spring has no damping (kD 0.15 N per m/s on 200,000 N/m) and pushes a 30 kg hub against an 80,000 N/m coil with
+    about 500 N·s/m. inferred by B: a body mode near 2.7 Hz and a wheel hop near 15 Hz, both with damping ratios under 0.1.
+  - **The smallest change B names:** kD 1,500 with a 0.01 s derivative filter on the four lift PIDs, in the profile driver only.
+    NOT built.
+  - **New from B, for landings:** the rims (0.28 m) very likely strike the road at every jump landing (a 6 m/s sink against an
+    11 cm margin). Line B4, verbatim: "on the ladder's jump, the every-frame `ground` at touch-down goes under **0.15 m** below
+    its level-road value within 0.2 s. ... It is wrong if it never does on a car without hover damping".
+- **E's recorder now samples car 1 every frame on the ground too** (app `a18914d3c645b536`; 72 of 72 tests).
+
+**The extent car on the ledge (E, "ADDED 13:2xZ (1)", lines 1950 to 1994; run `FX_LEDGE`, AC 13:07:29 to 13:10:09Z, clean exit):**
+- **B's three extent lines hold** on all four crossings (209 left 4 at 0.000 to 0.084 s after the first load; 0 samples for
+  line 2; four end lines, all `contact`). The librarian's (a) and (c) hold. Restore SAME and SAME.
+- **The second flights after each landing are not shorter** (totals 0.333 / 0.202 / 0.176 / 0.177 s against run 9b's
+  0.212 / 0.110 / 0.141 / 0.177 s). The extent does what it was built for and does not cure the bounce after a landing.
+- **The fall differs by car on one jump:** 5.89 to 6.48 g here, 5.12 to 5.61 g on run 9b, 4.67 g on run 9's first attempt, at
+  the same lip speeds. Crossing 1's 6.48 g is over the builder rule's 6.3. The landings are 1.1 to 1.5 m short of the landing
+  lip against 0.8 to 2.4 m past it on 9b. Not explained.
+- **E's question for A:** AC still logs `NO PIT LANE FOUND: …/ai/pit_lane.ai` on the pit-lane re-export.
+
+**B on run 9b, the record reads** (`handback/p-l286-run9b-B_2026-12-03.md`, git-blob 34137630, "ADDED 13:1xZ"): both rewordings hold
+on the record (204 never under 786.9 from row 1701; channel 202 is 0.000 in every mode-4 sample).
+
+**L-S4 with three caps (A, `handback/p-l286-cap3-A_2026-12-03.md`, git-blob 73da6c93, 77 lines):**
+- **90.661 s with his most by band (the registered measure); 98.112 s with his 95th percentiles; his lap 114.723 s.**
+  Every smoothing is under 103.3 s (90.7 to 94.1; 98.1 to 101.6). With his 532 km/h as the top speed: 92.271 and 99.065 s.
+- **The librarian's 07:0x line, scored: the prediction (103.3 to 126.2 s) FAILED; its first branch fires.** "the car's limits
+  are not what holds him back: he drives inside his own envelope for most of the lap, and the share he uses is the number the
+  AI's skill should stand for." The share: 0.79 (most) and 0.86 (p95).
+- **What weakens it (A's):** 563 rows (5.3% of the metres; p95: 1,232 rows, 11.7%) where the caps leave the model unable to
+  reach a steep or inverted part's floor, which he drives; his g includes drag; L-S4's dt is inferred.
+
+**Track 6's lip carries his window (A, `handback/p-l286-track6-A_2026-12-03.md`, git-blob e4b98bbb, lines 63 to 81):** CSV sha256
+`fae690e17b148ce5`; the lip row reads 452.0, floor 429.4, ceiling 474.6; 0 rows read `holds` 0. The export's own CSV is kept
+beside it as `t180_profile_model.csv`.
+
+**C, two hand-backs** (`p-l286-jack-track6-C_2026-12-03.md`, git-blob 12c134cc, 192 lines: lines 1 to 125 were read at its earlier
+version dc7699f7 and NOT re-read, lines 126 to 192 read; `p-l286-run9b-section2-C_2026-12-03.md`, git-blob 89c8cd8c, 82 lines, read):
+- **The jack:** four rods, 60,000 N each, charged while held and fired on release; it pushes only within about 1.2 m of a
+  surface. **Car 1 cannot fire it today** (in the AI's copy the jack runs in the player's branch only). His installed car fires
+  the full force after any hold; the AI's copy scales it by the charge (2 s for full).
+- **The stabilizer's direction is read from run 9b:** at 6, with the jet idle and no wheel loaded, the nose rises at 299 to
+  348°/s² in every flight. A higher number trims the nose up, a lower one down. Its size is about 0.6 of the design note's.
+- **Car 1's jet already idles in the air** (channel 9 at 0), so the design's nose-up lever is worth nothing; the press is the
+  one active lever and it turns the nose down. At 800 km/h the stabilizer out-turns the press; at 452 km/h it is about a third.
+- **C's value for track 6, named before any run there: −9** (the setup's lowest is −10). Its three lines, verbatim in part:
+  1. "At −9, car 1's mean body − path from 0.3 s to the contact is between −1° and −7°, and lower than at 6 by at least 5°. ...
+     If at −9 it is above 0° (the nose over the path), my model's sign or size is wrong for this jump";
+  2. "No setting lands 3 of 4 crossings inside his whole band with the controller off. ... If R1b finds a setting that lands 3
+     of 4 inside his whole band, the model's landing is wrong, and that setting stands over mine.";
+  3. "At 6, the car's present value, the model's car floats nose-high on little downforce and overflies the landing."
+  - **C expects his own L-S2 value to be higher (less negative) than −9,** because his jet is on in the air and car 1's is not.
+- C's test file for track 6: `C:\consonance-scratch\c-l286\tests\t180_flight_test.t6.txt` (press and burst from 0.05 s for 0.30 s).
+
+## Ruled 07:2x: the wiggle is tested on 2b, the wheels are recorded, the damping is built now
+
+TIER: check it — seen at once: yes (he judges both from behind the car); cheap to undo: yes (scratch cars).
+
+**Held together by the librarian from the two reads:** B's D1 and D2 are registered for the oval, and E's table shows the oval's
+straights nearly clean TODAY at its speeds (0.17° at the median). The track of ours that shows what he saw is **2b** (16 to 23°
+at about 300 km/h). So the wiggle's run is 2b.
+
+- **E, run 1: 2b on `carout-drift`** (0.70 / 0.05 / 0.90, LAPS 6, the every-frame recorder). Scored: B's drift lines 1, 3 and 4;
+  D1 as registered; D2 as B restates it for 2b before the run; the librarian's line below.
+  - **Before it, E adds each wheel's suspension travel for car 1 to the every-frame lines.** checked by the librarian: CSP's
+    wheel state has `suspensionTravel` (`b-l286/tools/lib.lua:3804`; `physics.getExtendedSuspensionTravel` at `:3767`). It is
+    the direct measure of what he described, and no record carries it yet. Run 1 is its baseline.
+- **The librarian's line, registered before the run:** on 2b's straights the drift car's nose still swings more than 5° peak to
+  peak in at least one 2 s window (E's tool; today 15.7 / 23.3 / 23.3°). **If every straight window is under 5°, the gain was
+  most of what he saw,** and the steer's own motion is left alone until he says he still sees it. If the tool keeps fewer than
+  3 straight windows, the line is not decided.
+  - Why 5°: B's own gains put a steer swing of 0.07 to 0.12 at 4 to 8°.
+- **B, now (reads and one build; tests gated on tasklist):**
+  1. restate D2 for 2b's straights before run 1 (a number, from its own arithmetic);
+  2. from the records on disk, fit channel 203 on L-S1's and 2b's straights against the offset from the line and its rate, and
+     say what in the pull to the line makes about 1 Hz, and the change that would stop it. Named and sized, not built;
+  3. **build the hover damping** as its own edit with a gains test like `driftgains.js`, applied on `carout-drift` as
+     `carout-damp`. Register its line before run 2, on the suspension travel and on B3;
+  4. the hold test is NOT built now. It is built only if run 1 fails D1 or run 2 fails B's damping line.
+- **E, run 2: 2b on `carout-damp`,** same sweep. Run 3: the oval on the car that stands (0.80 / 0.10 / 1.00, LAPS 4) for B's
+  drift line 2.
+- **Run 4, L-S1 again, for his eyes:** the car is drift + damping + extent (B merges; the extent's lines held), left open to
+  the jump. **He judges the wiggle and the bounce there.** E scores the lap line, (j1), (j2), (j3) by the restated measure, and
+  B's two lip lines.
+- **P, now (idle):** from his L-S1 replay, his own car's nose against its direction of travel on straights, in 2 s windows by
+  E's method, and whatever the replay carries of his wheels' travel. It is what a straight looks like when he drives it, and
+  the bar car 1 is read against.
+- **C:** rebuild the R0 car on `carout-fx` (the extent held). **R0 and R0b on track 6 run at −9,** in C's own car copy.
+  **R1a's pair is −9 against −4 and its bar 3°,** changed before any run on track 6, at C's reason (both 6 and −3 overfly in
+  its model). One question for C inside that work: why the fall on the ledge reads 4.67, 5.1 to 5.6 and 5.9 to 6.5 g on three
+  cars at one lip speed, since its landing point for track 6 rests on the fall.
+- **A:** does the export write `ai/pit_lane.ai` when a track has a pit lane? AC logs that none is found. inferred by the
+  librarian, not shown: run 9's first attempt crashed in AC's own AI driver after car 1 was placed in a pit box on a track
+  with a fast lane and no pit-lane file, and L-S1, with neither file, did not crash.
+- **Not ordered:** the jack for the AI (it joins his open call on which version of the car the AI's copy follows); a ceiling on
+  the AI car's grip and brake; skill as the share of his limits (0.79 to 0.86 on L-S4), named for P9.
