@@ -198,3 +198,12 @@ NEXT: librarian asks him for the install word now; on a yes, P copies `practice/
 - P2b's exports are kept in `a-d693/out_p2b_kept/` until run 2 is green.
 OUTPUT → NEXT: unchanged — A's part is green, and run 2 still waits on B (pit exit) and E (settings snapshot).
 NEXT: chair sends run 2 when B and E have both rung green; A is free.
+
+## Collated 13:5x (4): E's cycle-2 parts (`handback/p-d693-p4-cycle2-E_2026-12-03.md` at 6edf6547c, git-blob 74b1583f, read from that commit; the ring's digest bdab0460 is the stub that points to it): GREEN
+- **The snapshot keeps his AC settings files** (`.ini/.json/.txt/.cfg` under `apps/`, `extension/config-ext/`, `cfg/`, `system/cfg/`, each under 1 MB). On run 1's snapshot that is 197 files and 2,230,528 B, and all 7 files AC rewrote in run 1 are covered. Restore puts back any that changed, were deleted or were re-timed, and keeps the run's version. Red first: 3 of 17. Green: 42/42.
+- **Gate check 6:** the player's box must be more than 3 m (3D) from `pit_lane.ai`, read as an open line. Run 1's export: PASS at 224d0de1c, REFUSED now (exit 5). Red first: 2 of 16. Seeded faults: gate 52/52; place 23/26 (P8, P13, P21 not caught, as before; P18 retired).
+- **A's nine already pass at 703ddac** (A's P2c, `gate_c_703ddac.out`, 0 of 18 refused). So E's "A re-reads" is done.
+- E's limit, accepted: if he plays between a snapshot and its restore, the restore undoes what his apps saved then. As built, snapshot, run and restore are one script with nothing between, so it does not arise. Run 1's FpvDrone file stays unrecovered (no copy existed).
+- E's correction to run 1: the time-only files are five `sol_*` (four `settings.ini`, one `presets.ini`) plus `last_used.json`. The total of 7 stands.
+OUTPUT → NEXT: unchanged — run 2 now waits on B's pit exit alone.
+NEXT: chair sends run 2 (box=0, A's new 2b, R2 as registered, cycle at 703ddac84) when B rings its pit exit green.
