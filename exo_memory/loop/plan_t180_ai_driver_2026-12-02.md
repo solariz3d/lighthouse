@@ -163,3 +163,6 @@ lap, and the line search resumes on a calibrated car (A §5's first measurement)
   not act on it. **A tune reaches the AI through the profile: its top speed and thrust are the model's inputs.** Step 1 above
   (giving the AI car the setup file) may do little; the reader's note says what a setup file holds and how a top speed is
   computed from its ratios.
+- **Added 05:4x, P8 widened** (packet "Ruled 05:4x"): the AI car has no gearbox limit and no grip ceiling, so it cannot be used to
+  fit the model. **The model's grip, thrust and top speed are fitted from his car's own laps on D, with his rig and tunes,** on
+  the constant-radius tracks (2a, 2b, 2c) and the oval. Until then the builder's figures are unchanged.

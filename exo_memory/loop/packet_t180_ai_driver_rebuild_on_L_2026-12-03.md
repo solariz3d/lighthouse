@@ -888,3 +888,54 @@ flies off" and "there is no dedicated pitlane respawn".
   skill, the chassis heading is not the whole cause"), and `carout-steer` with its sha.
 - **What this does to the librarian's two lines for run 5:** both speak of "the model's grip" as if car 1 could run out of it.
   It cannot. They are scored as worded when E's report is read, and what they measure is the steering law's limit.
+
+## Collated 05:4x: run 5, the 204.6 m turns with the tow car (E, "ADDED 11:4xZ (run 5)", git-blob 0f969afa; read whole)
+
+- **Car 1 held both ends from 0.50 to 0.70 and left the road at 0.75, twice,** with car 0 175 m and 452 m away. No crash; ended from
+  inside AC; restore SAME and SAME.
+- **Per lap, the largest |`lat`| in the ends grew steadily with the skill:** 0.47, 0.56, 0.63, 0.72, 0.81 at 0.50 to 0.70, at 2.28
+  to 4.36 g. At 0.75 the target asks 5.3 g; it went in at 374 km/h against 372 and ran out.
+- **RULED on lap 6 (E's question 1):** his rule (05:09) takes out a lap in which he touched car 1. He touched it 8 times at 181.1
+  to 181.7 s; the first leave was at 170.2 s, 10.9 s earlier. **What happens in a lap before its first touch is read; the lap's
+  time and everything after the touch are not.** This is the librarian's reading of his word, and he is told.
+- **Scored, the librarian's two lines:** line 1 HOLDS as worded (first leave at 0.75, inside 0.60 to 0.80; the 0.85 branch not
+  reached). Line 2 NOT FIRED. **Their premise was wrong:** both speak of the model's grip, and car 1 has no grip limit (B's read).
+  What run 5 measured is where the steering law loses a steady turn.
+- **Scored by the librarian, B's line for run 5** (one gated awk pass on the record): at the first leave the speed was 367 → 327
+  km/h against a target of 372, and `steer` was −0.29 as `lat` passed 0.80, never past 0.38 before the ground was lost. The same
+  at the second leave (−0.29 at 0.89; 0.37 at most). On the five whole laps the largest |`steer`| was 0.27. **B's line HOLDS:** the
+  law was not using its lock. B scores it too in its ADDED section.
+- **Seen in the same pass:** car 1's `gas` rose from 0.05 to 0.99 as its speed fell under the target. That fits the column being
+  the script's command; it does not settle A's doubt.
+- **B's three tow lines: none fired** (E). Both tows ended in under 2 s by the game's one-step move, logged by the tow. Line 3 is
+  only partly tested (no tow ran to its own release). **Not covered by any line:** after each placement the car rose to 3.79 and
+  3.92 m within 0.7 s at 7 to 24 km/h and dropped back.
+
+## Ruled 05:4x: car 1 cannot fit the model; run 6 is the same turns with the steering change; the game's own reset is read
+
+- **The model is not fitted from car 1, on any track.** Car 1 has no gearbox limit and no grip ceiling (B's read), so nothing it
+  does measures what his car can do. **The model's grip, thrust and top speed are fitted from HIS car, on D, with his rig and his
+  tunes** (plan P8). On L the lap is the DRIVER: following the profile it is given, the reset, the line, then traffic.
+  - A's refit and E's "grip at this radius" stay as records. They are not inputs to the builder.
+  - 2a and 2c are driver tests from here on (a slow tight turn and a fast wide one), not grip measurements.
+- **Run 6 (E), as soon as B's hand-back has its ADDED section naming `carout-steer` with its sha and green checks; no further ruling
+  is needed for it:** `ladder_2b_turns_r206` again, the same CSV, the same sweep (`base=0.50`, `step=0.05`, `max=0.90`), LAPS 10,
+  CAP_S 480. One thing changed against run 5, so the per-lap table is set beside run 5's.
+  - **Registered before run 6, the librarian's:** (i) at skill 0.70 the largest |`lat`| in the ends is under 0.40 (run 5: 0.81
+    and 0.80); (ii) car 1 holds both ends at 0.75 and at 0.80 with ground under it in every sample. **If (i) fails, the heading the
+    aim angle is measured from is not the main cause on a steady turn. If (i) holds and (ii) fails, the gain and the pull toward
+    the line are read next.** B's oscillation line applies on 2b's straights as on the oval's.
+- **Run 7:** the oval with `carout-steer`, the sweep from 0.70; B's three registered lines. **Then** F1 on the +7 m line
+  (`offset_7m_1m.csv`), from 0.60, because that file's speeds are far over his own there. **Then** his own 3,793 m lap.
+- **B, in this order:**
+  1. `carout-steer`, its checks, and the run-3 per-lap read (its ADDED section), then ring;
+  2. **the game's reset:** what sends a stranded car 1 to its pit box (AC or CSP), what triggers it, and whether it can be switched
+     off for one car. All 14 one-step moves in runs 4 and 5 land at one point (the section "where the AI car is put back"). And the
+     3.8 to 3.9 m bounce after placement. If the reset cannot be switched off, the driver's handling of it is designed with
+     registered lines;
+  3. the driver publishes its own commands (ruled above), with E.
+- **E:** run 6. If its own checks pass before B's car is ready, the recorder gains each car's chassis heading and velocity
+  direction, so the slide angle B derived is measured; otherwise they go in for run 7. Then the published commands.
+- **A, a read only, in the builder, nothing built:** where the export puts the start positions and the pit boxes, with and without
+  a pit lane or apron; and what it would take for a track with no pit lane to have its pit boxes off the driving surface. His
+  words, 05:33: "there is no dedicated pitlane respawn". The product decision is his.
