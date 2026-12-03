@@ -181,3 +181,12 @@ His words (brief, 13:40): which jumps need the jack and which stabilizer each ne
 - **Run 2 asks `box=0`.** R2 stands as registered (30 s, 3 m, 5 m, no contact). The two-car run and the L-S4 flick follow, as ordered.
 OUTPUT → NEXT: changed — run 1 showed that the pit spawn holds but the AI's way out of its box does not, and that the restore failed across drives. Three parallel fixes now come before any further AC launch.
 NEXT: chair sends B (pit exit), A (pit boxes beside the lane, box 0 at the entry) and E (settings snapshot and pit-line gate) now; run 2 launches when all three ring in green.
+
+## Collated 13:5x (2): P7 (P, `handback/p-d693-p7-P_2026-12-03.md` at origin 3ca12b2d0, git-blob 5453aeba, read from origin; app clone-local 9f2d62f, branch p-d693-practice, not pushed, not installed)
+- **Built and tested offline:** a CSP Lua app, "Jump practice". It records his jack **button presses to the frame** (his hold is measured, no longer inferred), the stabilizer `WING_1`, pedals including the turbine (`car.clutch`, raw), and one line per jump (lip, kick, flight, landing). One file per session under `Documents/Assetto Corsa/jump_practice/`. An off switch.
+- **The jack's own charge cannot be read** (it lives inside the car's script). The kick is measured from the car's motion. The tune's name is known only if he loads or saves a setup while the app runs.
+- The jump finder is `kickdetect.js` ported to Lua. 10/10 tests under LuaJIT: on the seven TH passes it equals kickdetect's own result; seen red with the walk-back disabled. SDK lines cited (`lib.lua` 17295-17366, 15064-15072, 3487, 14129).
+- **Unproven until he runs it:** whether the app's button read sees the same key his car reads; `WING_1`'s units; the frame rate.
+- P's correction: `kickdetect.js`'s header says "non-air frames", while its code searches every row to the lip. The port follows the code; kickdetect is unchanged (e5db1fe5).
+OUTPUT → NEXT: unchanged — P7 is ready as ordered, and the install is his word.
+NEXT: librarian asks him for the install word now; on a yes, P copies `practice/jump_practice/` into his `apps/lua/` with AC closed, and he opens "Jump practice" on his next practice.
