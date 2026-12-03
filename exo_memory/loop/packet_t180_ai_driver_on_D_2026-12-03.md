@@ -380,3 +380,18 @@ NEXT: chair sends B the skill line now (cite whether carout-stand scales a holds
 - Box 0 is 6.63 m from B's rung pit line (7c88f99d) in 3D, by the gate's rule, and 23.32 m from P1's profile (bbe7c148). E reconciled B's 6.23 m as the horizontal distance on the same file; the box sits 2.27 m above the line.
 OUTPUT → NEXT: unchanged — the L-S4 control run now waits on B's skill line alone.
 NEXT: chair sends the L-S4 control run (final141stand, box 0, AI in box 1, P1 profile, B's pit line) when B's skill line is pushed and acs.exe and CM are 0.
+
+## Collated 15:4x (4): the skill line (B, `handback/p-d693-p2p5-B_2026-12-03.md` §4b and `handback/p-d693-p4-flick-B_2026-12-03.md` §5b, at dcc69e425; p2p5 git-blob e4d7b384 read from that commit; written before either L-S4 run)
+- **The lip window overrides the skill at every skill** (`t180_profile.lua` `takeoffFloors` :105-136, `buildTarget` :139-146): jump 1's lip target is 488.9 km/h from skill 0.40 to 1.00. The skill only moves the road before the lip. **The skill cannot tune a lip, in either direction.**
+- **Found:** `holds` is parsed and read nowhere (`grep`: only the parse). L's recipe set it to 1 to mean "held"; it means nothing to the driver.
+- **The runs' skill is 0.55**, held on every lap by a sweep file (base 0.55, step 0.05, max 0.55). Registered:
+  - K1: the log shows skill 0.55 on every lap, else VOID;
+  - K2: jump 1's lip at 473-523, predicted 479-489.
+  - Unwelcome: under 473, in which case the run-up sets the lip and the next step is the climb rate, not the skill.
+- **Every piece is green:** P1 (profile), P2 (pit line, lane cited), P3-P4 (cycle and gate; re-read passes at 6.63 m), P5 (flick car), and the skill line.
+
+## Ruled 15:4x: the L-S4 control run
+- **E launches the control:** `final141stand`, his installed L-S4 with P1's profile and B's pit line as scratch lines, player in box 0, AI car 1 in box 1, skill 0.55, one launch. It is scored on F0, C1, K1, K2 and PX1-PX4, all registered and pushed before this ruling. Then E restores, reads SAME, and **nothing is written to his track folder** (E's byte check).
+- **The flick run follows** on `final141flick`, the same setup, when the control is scored by B, on the chair's message.
+OUTPUT → NEXT: changed — every prerequisite is green, so the first AI drive on his own track goes.
+NEXT: chair sends E the L-S4 control run now, when acs.exe and CM are 0; B scores F0/C1/K1/K2/PX1-PX4 when E's record is written.
