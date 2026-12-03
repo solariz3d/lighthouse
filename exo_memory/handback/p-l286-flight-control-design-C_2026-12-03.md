@@ -309,3 +309,104 @@ about 7°):
     2° within 0.3 s, or it does not.
   - **If it does not, the AI has no nose-up lever but the trim,** and §2's one-sided design stands as written.
   - If it does, the gas becomes the nose-up half of the same loop.
+
+## ADDED 13:1xZ: his L-S2 flight taken in ("Ruled 07:0x: track 6 is built now; … the design takes L-S2's flight", librarian b13a9af; P's read, blob dbb9bc95). The in-flight target is restated against the landing road; R5 registers track 6 against his L-S2 samples
+
+**His L-S2 flight, sample by sample** (P's local note `jump.json` "hisFlight", read in place; only times from the lip and angles are
+copied here, as P's hand-back does; the ghost's dt is 0.129 s):
+
+| t from the lip, s | 0.07 | 0.20 | 0.33 | 0.46 | 0.59 | 0.72 | 0.85 | 0.97 | 1.10 | 1.23 | 1.36 | 1.49 (last in the air) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| body − path, ° | −1.61 | −0.57 | −0.91 | −2.60 | −4.10 | −4.89 | −4.81 | −4.48 | −4.39 | −4.20 | −3.97 | −4.76 |
+
+- **At the last air sample:** body −16.77°, path −12.01°, against a landing road of −10.35° (P's note).
+  - So **body − road −6.4°** (the librarian's 6.4 to 7.0 holds) and **path − road −1.7°**.
+  - The body's rate over the last two intervals is −14.2 and −14.3°/s.
+- **The shape:**
+  - he holds the nose near its lip attitude for about 0.3 s;
+  - he turns it down at about 22 to 26°/s to 0.72 s;
+  - from there he follows the path, 4 to 5° under it, to the landing.
+- **On L-S4** (P §3) he turned the nose down at 40 to 49°/s at once, to −10.3° under the path by 0.49 s, and let the path close to
+  −5.8° at contact.
+
+### 1. The in-flight target, restated against the landing road
+
+**What both of his jumps share is the end, not the middle:**
+
+| | L-S4 first jump | L-S2's jump |
+|---|---|---|
+| body − path in mid-flight | −10.3° at most (0.49 s) | −4.0 to −4.9°, held |
+| body − path at contact | −5.8° | −4.8° |
+| body − road at contact | −7.5° | −6.4° |
+| path − road at contact | within about 2° (P §3) | −1.7° |
+| body rate at contact | about −12°/s (P §3) | about −14°/s |
+
+**So the target is the touch-down state against the landing road, and the middle is free within his limits:**
+1. **The end (what is scored):**
+   - body − road = −7° ± 4°;
+   - |q| under 15°/s;
+   - path − road within 4°.
+2. **The schedule's end value in flight:** at the predicted contact, body − path = (−7°) − (the predicted path − road).
+   - Both of his jumps put that near −5° (−5.8° and −4.8°), because his path meets the road about 2° steep.
+   - The landing road's pitch comes from the profile's heights, so it is known before the jump. The predicted path comes from the
+     lip and the measured fall.
+3. **The middle is not a target.** "About 10° under the path" was L-S4's own, and on L-S2 it is 4 to 5°. **It is withdrawn as a
+   target** (the ADDED 12:2xZ line 1). In its place, his limits:
+   - **body − path never more than 10.5° under**, his most;
+   - **entered at no more than 50°/s of body rate**, his most;
+   - **the last 0.15 s before the predicted contact at no more than 15°/s.**
+   - Between those, the controller takes the shortest path to the end value.
+- **Why the road and not the path:** his body − path in mid-flight differs by a factor of two between the two jumps. His body − road
+  at contact differs by 1.1°.
+  - inferred: the path's curvature depends on the fall and the speed, which vary jump to jump. The landing road is the jump's fixed
+    geometry.
+  - A target against the road is one number for both of his jumps. A target against the path would be a per-jump number, which the
+    abuse condition forbids.
+
+### 2. R5, track 6 against his L-S2 flight (registered before the first run on track 6), as R4 is for L-S4
+
+**On every crossing of track 6's jump with the controller on (R2 on track 6), at a lip speed within 5% of his 452 km/h (429.4 to
+474.6 km/h):**
+1. **At each of his samples from 0.33 to 1.49 s, by time from the lip, car 1's body − path is within ±4° of his.**
+   - Read from car 1's flight trace (`T180FLT`, pitch_deg − path_deg) at the same times.
+   - That is these 10 values: −0.91, −2.60, −4.10, −4.89, −4.81, −4.48, −4.39, −4.20, −3.97, −4.76.
+   - Before 0.33 s is not compared: the lip's own dip, about 2° in 0.08 s, belongs to the hover springs (run 9b).
+   - The trace's t = 0 is the first step with no wheel within 0.45 m. His is the ghost's lip crossing, with his last sample on the
+     ramp at −0.05 s (P). inferred: the two clocks differ by under 0.06 s, under 1.5° of body at his rates, less in body − path.
+2. **At touch-down** (the trace's `contact_t`):
+   - body − road between −11° and −3° (his −6.4°);
+   - |q| under 15°/s (his about 14);
+   - path − road within 4° (his −1.7°).
+3. **No second flight:** R3's rule. No span over 10 m with all four wheels over 0.45 m between the contact and the next air row.
+
+**R5 is void on a crossing if:**
+- car 1's lip speed is outside the window;
+- or track 6 is not A's replica (CSV sha256 `66fd0bf46a7ba7b2`, its lip pitch 7.46° and landing road −10.35°, as P's note gives).
+
+**If R5 fails on more than one crossing in four** with the lip in the window, the controller does not fly L-S2's jump as he does.
+That failure is the controller's.
+
+**Before any controller run, the controller-off runs on track 6 are scored against the same samples only as a reading,** not a
+pass or fail:
+- My track-6 value, −9, carries its own registered predictions (`p-l286-jack-track6-C_2026-12-03.md` §0.5): the mean body − path
+  between −1° and −7°, and no setting inside his whole band with the controller off.
+- The model's flight at −9 beside his samples is in the evidence of this ADDED (`trim/vs_his.out`), as a prediction, not a line.
+- **Corrected 13:2xZ (`p-l286-launch-fall-C_2026-12-03.md` §4):**
+  - −9 is withdrawn; car 1's value is −1. `trim/vs_his.out` used his launch (+9.1° at the lip, with the jack's climb in it). It
+    shows the model can fly his flight, not that car 1 without a jack can.
+  - Without the jack, car 1 comes down short at −9.
+  - R5's lines above do not change: they are scored with the controller on, against his samples, whatever the trim.
+
+### 3. Also taken into §0 and §2 from today's reads (each is its own hand-back; pointers, not copies)
+
+- **The stabilizer's direction:** a higher number trims the nose up. Its size is about 0.6 of §2's "1,405 N·m per click" (or the
+  inertia is about 1.6 times the box rule's). From run 9b's every-frame samples, `p-l286-run9b-section2-C_2026-12-03.md` §0.
+- **§2's "the gas to the floor of the jet" is worth nothing on car 1:** its jet already idles in the air. The press is the
+  controller's only active lever, and all nose-up comes from the trim. Same hand-back.
+- **The trim is chosen per track for its prominent jump,** his word. My value for track 6 is −9 (`p-l286-jack-track6-C_2026-12-03.md`
+  §0.5).
+- **The jump jack** is a take-off lever the AI has no hand on today. Wiring it is a car change, named for the chair (same hand-back,
+  §0.1).
+
+**Corrections in this ADDED:** the ADDED 12:2xZ target ("about 10° under the flight path from 0.3 s after the lip") is withdrawn, as
+above. It was L-S4's middle, read as a rule.

@@ -2221,3 +2221,11 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 ## 2026-12-03 — L286 run 9b against §2: in all four flights car 1's nose dips 1.7-2.2° at the lip, then rises at 300-350°/s² with no wheel loaded and channel 9 at 0, so the stabilizer at 6 trims the nose up (higher number = nose up) at about 0.6 of §2's per-click size; the jet's idle lever is worth nothing on this car, and at 800 km/h the stabilizer out-turns the afterburner
 - Evidence: `exo_memory/handback/p-l286-run9b-section2-C_2026-12-03_evidence/flights.out`, `summary.out`, `trim/ladder_rate.out`.
 - Hand-back: `exo_memory/handback/p-l286-run9b-section2-C_2026-12-03.md`
+
+## 2026-12-03 — L286 design takes his L-S2 flight: what both of his jumps share is the end (body − path −5.8/−4.8 at contact, body − road −7.5/−6.4), so the in-flight target is restated against the landing road and '10° under the path' is withdrawn; R5 registers track 6 (controller on) against his ten L-S2 samples from 0.33 to 1.49 s, ±4°
+- Evidence: `exo_memory/handback/p-l286-flight-control-design-C_2026-12-03.md` (ADDED 13:1xZ), `..._evidence/trim/vs_his.out`.
+- Hand-back: `exo_memory/handback/p-l286-flight-control-design-C_2026-12-03.md`
+
+## 2026-12-03 — L286 launch and fall: his lip climb is 4.9 m/s over the ramp's (fit: 21.3 m/s at the lip), most likely the jack; the car's parts give his fall within ~0.3 g at every sample (3.33-3.55 g whole flight vs 3.51), and 2.97 g on the way up, not 2.25; car 1 as it is today (6, no jack) comes down PAST the landing road (registered); my −9 is WITHDRAWN (it used his jack launch; car 1 comes down short at −9), the value is −1
+- Evidence: `exo_memory/handback/p-l286-launch-fall-C_2026-12-03_evidence/fall.out`, `check.out`, `scan6.out`.
+- Hand-back: `exo_memory/handback/p-l286-launch-fall-C_2026-12-03.md`
