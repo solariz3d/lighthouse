@@ -1,0 +1,6 @@
+drift-2b-rec: 139 straight samples (channels 203 and 206), v median 433 km/h
+  the law:  s = 0.0838 d + 0.0136 d'  (R2 0.91)
+  the path, steer 0 sample(s) earlier: d'' = -373.2 s + 0.929 d'  (R2 0.94)
+  the path, steer 1 sample(s) earlier: d'' = -294.0 s + -2.305 d'  (R2 0.98)
+  the path, steer 2 sample(s) earlier: d'' = -288.6 s + -5.833 d'  (R2 0.96)
+  the loop (path at lag 1): d'' = -24.64 d + -6.294 d'  ->  0.79 Hz, damping ratio 0.63 (the steer's own lag not counted)

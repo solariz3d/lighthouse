@@ -1,0 +1,295 @@
+{
+ "run": "DRIFT_2B",
+ "end": "reason=laps",
+ "laps": [
+  "lap=1;ms=19802",
+  "lap=2;ms=16459",
+  "lap=3;ms=15522",
+  "lap=4;ms=14773",
+  "lap=5;ms=14527",
+  "lap=6;ms=14496"
+ ],
+ "skill_of_lap": {
+  "1": 0.7,
+  "2": 0.75,
+  "3": 0.8,
+  "4": 0.85,
+  "5": 0.9,
+  "6": 0.9,
+  "7": 0.9
+ },
+ "curved_rows": 1349,
+ "L1": {
+  "ch203": {
+   "samples": 411,
+   "median_slide": 11.27,
+   "median_cmd_deg": 10.77,
+   "median_excess": 0.31,
+   "fires": false
+  },
+  "steer_column": {
+   "samples": 411,
+   "median_slide": 11.27,
+   "median_cmd_deg": 10.83,
+   "median_excess": 0.36,
+   "fires": false
+  }
+ },
+ "L2": {
+  "max_turning_slide_at_080": 28.5,
+  "fires": false
+ },
+ "L3": [
+  {
+   "skill": 0.85,
+   "samples": 120,
+   "median_kmh": 402.31,
+   "fires": true
+  },
+  {
+   "skill": 0.9,
+   "samples": 236,
+   "median_kmh": 407.19,
+   "fires": false
+  }
+ ],
+ "L4": {
+  "most_sign_changes_in_1s": 1,
+  "at_t": 13.757,
+  "over90_at_or_under_080": 0,
+  "fires": false
+ },
+ "straights": {
+  "ch203": {
+   "samples": 0,
+   "over": 0,
+   "over_by_cmd": 0,
+   "over_by_lat": 0,
+   "max_cmd": null,
+   "max_lat": null,
+   "fires": false
+  },
+  "steer_column": {
+   "samples": 0,
+   "over": 0,
+   "over_by_cmd": 0,
+   "over_by_lat": 0,
+   "max_cmd": null,
+   "max_lat": null,
+   "fires": false
+  }
+ },
+ "road": {
+  "wheels_out_samples": 0,
+  "tow_or_stuck_lines": [],
+  "fires": false
+ },
+ "per_skill": [
+  {
+   "skill": 0.7,
+   "turning": 150,
+   "max_slide": 24.4,
+   "median_slide": 10.69,
+   "median_end_kmh": 336.1
+  },
+  {
+   "skill": 0.75,
+   "turning": 134,
+   "max_slide": 26.6,
+   "median_slide": 11.27,
+   "median_end_kmh": 358.89
+  },
+  {
+   "skill": 0.8,
+   "turning": 127,
+   "max_slide": 28.5,
+   "median_slide": 11.78,
+   "median_end_kmh": 381.16
+  },
+  {
+   "skill": 0.85,
+   "turning": 120,
+   "max_slide": 30.6,
+   "median_slide": 12.53,
+   "median_end_kmh": 402.31
+  },
+  {
+   "skill": 0.9,
+   "turning": 236,
+   "max_slide": 33.1,
+   "median_slide": 12.63,
+   "median_end_kmh": 407.19
+  }
+ ],
+ "spin_at_100": [],
+ "episodes": [
+  {
+   "t": "13.3-21.1",
+   "lap": 1,
+   "skill": 0.7,
+   "peak_slide": 13.6,
+   "peak_t": 16.487,
+   "peak_turning": true,
+   "ch203_at_peak": -0.188,
+   "ch203_1s_before": -0.145,
+   "steer_at_peak": -0.187,
+   "kmh_in": 135,
+   "kmh_out": 350,
+   "min_kmh": 135
+  },
+  {
+   "t": "22.9-30.0",
+   "lap": 1,
+   "skill": 0.7,
+   "peak_slide": 24.4,
+   "peak_t": 23.477,
+   "peak_turning": true,
+   "ch203_at_peak": -0.242,
+   "ch203_1s_before": -0.005,
+   "steer_at_peak": -0.232,
+   "kmh_in": 358,
+   "kmh_out": 353,
+   "min_kmh": 330
+  },
+  {
+   "t": "31.6-38.3",
+   "lap": 2,
+   "skill": 0.75,
+   "peak_slide": 26.6,
+   "peak_t": 32.202,
+   "peak_turning": true,
+   "ch203_at_peak": -0.261,
+   "ch203_1s_before": -0.006,
+   "steer_at_peak": -0.247,
+   "kmh_in": 389,
+   "kmh_out": 377,
+   "min_kmh": 350
+  },
+  {
+   "t": "39.8-46.5",
+   "lap": 2,
+   "skill": 0.75,
+   "peak_slide": 26.1,
+   "peak_t": 40.422,
+   "peak_turning": true,
+   "ch203_at_peak": -0.26,
+   "ch203_1s_before": -0.008,
+   "steer_at_peak": -0.245,
+   "kmh_in": 388,
+   "kmh_out": 374,
+   "min_kmh": 351
+  },
+  {
+   "t": "48.1-54.3",
+   "lap": 3,
+   "skill": 0.8,
+   "peak_slide": 28.5,
+   "peak_t": 48.695,
+   "peak_turning": true,
+   "ch203_at_peak": -0.274,
+   "ch203_1s_before": -0.007,
+   "steer_at_peak": -0.27,
+   "kmh_in": 406,
+   "kmh_out": 396,
+   "min_kmh": 367
+  },
+  {
+   "t": "55.8-62.1",
+   "lap": 3,
+   "skill": 0.8,
+   "peak_slide": 27.8,
+   "peak_t": 56.468,
+   "peak_turning": true,
+   "ch203_at_peak": -0.272,
+   "ch203_1s_before": -0.008,
+   "steer_at_peak": -0.268,
+   "kmh_in": 415,
+   "kmh_out": 399,
+   "min_kmh": 368
+  },
+  {
+   "t": "63.6-69.5",
+   "lap": 4,
+   "skill": 0.85,
+   "peak_slide": 30.6,
+   "peak_t": 64.164,
+   "peak_turning": true,
+   "ch203_at_peak": -0.298,
+   "ch203_1s_before": -0.008,
+   "steer_at_peak": -0.285,
+   "kmh_in": 437,
+   "kmh_out": 408,
+   "min_kmh": 380
+  },
+  {
+   "t": "70.9-76.9",
+   "lap": 4,
+   "skill": 0.85,
+   "peak_slide": 29.9,
+   "peak_t": 71.529,
+   "peak_turning": true,
+   "ch203_at_peak": -0.298,
+   "ch203_1s_before": -0.007,
+   "steer_at_peak": -0.279,
+   "kmh_in": 437,
+   "kmh_out": 408,
+   "min_kmh": 381
+  },
+  {
+   "t": "78.3-84.2",
+   "lap": 5,
+   "skill": 0.9,
+   "peak_slide": 33.1,
+   "peak_t": 78.996,
+   "peak_turning": true,
+   "ch203_at_peak": -0.332,
+   "ch203_1s_before": -0.009,
+   "steer_at_peak": -0.319,
+   "kmh_in": 461,
+   "kmh_out": 413,
+   "min_kmh": 384
+  },
+  {
+   "t": "85.6-91.5",
+   "lap": 5,
+   "skill": 0.9,
+   "peak_slide": 32.8,
+   "peak_t": 86.203,
+   "peak_turning": true,
+   "ch203_at_peak": -0.326,
+   "ch203_1s_before": -0.008,
+   "steer_at_peak": -0.309,
+   "kmh_in": 455,
+   "kmh_out": 411,
+   "min_kmh": 385
+  },
+  {
+   "t": "92.9-98.7",
+   "lap": 6,
+   "skill": 0.9,
+   "peak_slide": 32.8,
+   "peak_t": 93.488,
+   "peak_turning": true,
+   "ch203_at_peak": -0.328,
+   "ch203_1s_before": -0.009,
+   "steer_at_peak": -0.313,
+   "kmh_in": 454,
+   "kmh_out": 417,
+   "min_kmh": 386
+  },
+  {
+   "t": "100.0-105.9",
+   "lap": 6,
+   "skill": 0.9,
+   "peak_slide": 32.6,
+   "peak_t": 100.751,
+   "peak_turning": true,
+   "ch203_at_peak": -0.327,
+   "ch203_1s_before": -0.01,
+   "steer_at_peak": -0.315,
+   "kmh_in": 461,
+   "kmh_out": 410,
+   "min_kmh": 386
+  }
+ ]
+}
