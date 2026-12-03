@@ -1717,3 +1717,33 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
   is furthest above him named by lap time only. **Why:** it is the first line on which the model and his own driving can be
   compared point for point.
 - L-S4 is driven only after L-S1's first run is read.
+
+## Collated 06:2x: L-S4's profile from his driven line (A, `handback/p-l286-ls4-driven-A_2026-12-03.md`, git-blob 9ddfdc59, 79 lines; read whole; its ring crossed with "Ruled 06:2x: A makes L-S4's profile from the driven line")
+
+- **The CSV:** `C:\consonance-scratch\a-ls4\ls4_driven_profile.csv`, sha256 `4651dc508ecd12db`, from P's `ls4_driven.json`
+  (`d205ccbf`, checked equal by A). Resampled to 4 m, smoothed ±5; the line is 1.2% under the driven one. B's three conditions
+  hold (steps 0.997 to 1.001 m; the last row 0.877 m from the first). **A's walk-based `ls4_profile.csv` is withdrawn by A.**
+- **His five lip speeds are set, and every one is under the model's 4.0 g window** (his / the window's bottom, km/h): 483.5 /
+  521.1; 332.2 / 419.7; 398.6 / 413.3; 322.4 / 395.2; 333.3 / 424.8. So the CSV marks each lip `holds` 0 (30 rows), "the car
+  cannot reach the floor here from the road before". **He made all five.**
+  - **Why, inferred by A with one check:** his ghost samples are 0.129 s apart, 12 to 17 m at these speeds, so the "lip" and the
+    "landing" are his last and first road samples and the gap is the longest his samples allow (checked by A: gap = lip speed ×
+    (air samples + 1) × 0.129 s within 4%). The shortest they allow is 20 to 33% shorter. "The windows on this line are a
+    bound, not a measurement."
+- **The model laps in 72.346 s at 1.00; his ghost lap is 114.723 s.** 72.3 to 77.7 s across smoothings: the model is 33 to 37%
+  quicker than him at every setting.
+- Not done yet (asked in the ruling that crossed): the model's speed beside his at each tenth of the lap.
+
+## Ruled 06:2x: at L-S4's lips the CSV carries his window; and the first L-S1 run brackets his own pace
+
+- **A's question (does the driver read `holds` 0 at L-S4's lips as a stop, or take his speed):** neither is left to the driver.
+  **The CSV carries it.** A re-writes the five lips with `holds` 1 and a window of his lip speed ± 5% in the floor and ceiling
+  columns, as the export writes a window, and lists in its hand-back which windows are his and not the model's. Why: B's own
+  rule for this design ("if each of those fixes needs a new special case that the CSV does not carry, the profile-driven
+  design is the wrong unit"), and C's R4 reads at "a lip speed within 5% of his".
+- **Held together by the librarian, from two files:** on L-S1 his best lap is 157.254 s against the model's 102.840 (the lip CSV);
+  on L-S4 114.723 against 72.346. **His pace is 0.65 and 0.63 of the model's on the two tracks** (0.68 on L-S4 at the lightest
+  smoothing). The two tracks agree.
+- **So the first L-S1 run's sweep is amended: base 0.60, step 0.05, max 0.70, LAPS 3** (0.60, 0.65, 0.70; about 171, 158 and
+  147 s), in place of 0.60 to 0.80. It brackets his own pace. At 0.80 the AI would lap 18% under his best, on a model whose
+  pace no car has shown on a real track. The registered lines are unchanged (they read at 0.60).
