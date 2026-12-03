@@ -449,3 +449,29 @@ His words, 04:54: "could take more of an outside line with speed straightening u
 - **Corrected in place, before any ring:** the ruling for A above said "banked bowl" and "high on the bank". The centre line's height
   is 0 on every row of the CSV, and the road's cross-section was not checked by me; the words are now "this bowl" and "where he runs
   wide and where he cuts in". The same word in my prompt to the traffic reader is marked in its note.
+
+## Collated 05:1x: the run-3 car, and the tow in run 1e (B, `handback/p-l286-run3car-B_2026-12-03.md`, git-blob c8dd587e; read whole)
+
+- **The run-3 car is built:** B's scratch `carout-run3/b_d691_t180_ai`, 141 files. It differs from the split car (run 1e) in two
+  files: the driver script (sha256 `2c41083d707ded8f`) and the sweep reader (`9da80db640a50d71`, unchanged since the sweep hand-back).
+  Its `extension/` and `skins/` equal the installed car's 13 files. Parse 25 of 25; CSP names 0 problems, with three seeded wrong
+  names caught; the reader's 52 of 52. The earlier cars are kept.
+- **The gear hold:** after AC's session start the car waits, for at most 2 s, until it is in gear and the controls are unlocked, then
+  logs the release. A spell out of gear with gas is warned, never cut. Its three registered lines stand, with the sweep's four.
+- **The tow in run 1e, read (no change built):**
+  - **Car 1 was sent to its own pit box twice** (record 33.41 s and 44.0 s; both land at row 238, within 0.2 m of the model's
+    `AC_PIT_1`). Neither was our tow nor E's app (no teleport in either; B's grep). inferred by B: AC or CSP moves a stuck AI car.
+  - The 179 to 314 km/h was the tow pulling the car 264 m in a straight line across the infield to a target fixed before the first
+    pit move. The brake at 1 was a pedal command only; during a tow the wheels and the car's brake are off.
+  - The tow let go at its 8 s limit with the car 10.7 m up and still moving, because its 3 g cap is on the whole pull and the
+    target was far away sideways. The car fell, lay with no wheel loaded for 3.7 s, and AC's second pit move put it back on its wheels.
+  - **Three faults named by B:** the tow keeps its target when the car is moved under it; it caps the vertical with the
+    horizontal; it can let go of a car 10 m up.
+- **Ruled:** run 3 goes with this car as it is. **B writes the tow change now, with no runs while AC is up:** end the tow when the car
+  jumps more than 20 m in one step (something else moved it); cap the vertical part apart from the horizontal; never let go more than
+  2 m above the road (lower it first). Each with its registered line, read on E's record. Its checks run when AC has closed. The
+  fourth idea (leave a car in its pit box to AC) waits for a record that shows which program moves it.
+- **For E's report on run 3, per lap of car 1:** the skill from CSP's "pace sweep" line; the lap time from crossing to crossing in the
+  record; its ratio to the profile's lap at that skill; the largest |lat|; wheels outside; tows; whether car 0 touched it or came
+  within 5 m. The release line and any gear warning. And car 0's laps the same way, with his `lat` range on each clean one.
+- **A's read ("Ruled 05:0x for A") uses run 3's record as well as run 1e's** for his line, and its export runs after AC has closed.
