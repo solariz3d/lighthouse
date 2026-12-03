@@ -1,0 +1,20 @@
+lip row 687: 12 flights; e.g. 344 km/h gear 6 rpm 5177 -> mid-air rpm 9022; 348 km/h gear 6 rpm 5231 -> mid-air rpm 9070; 348 km/h gear 6 rpm 5236 -> mid-air rpm 9069
+   roll accel = -4.58 * yaw rate + 2   (r -0.762, n 605)
+   yaw accel  = 1.74 * roll rate + -22   (r 0.833, n 605)
+   oscillator: period 2.22 s, a/b 2.63
+lip row 2400: 5 flights; e.g. 315 km/h gear 6 rpm 4723 -> mid-air rpm 6604; 313 km/h gear 6 rpm 4679 -> mid-air rpm 6548; 309 km/h gear 6 rpm 4616 -> mid-air rpm 6334
+   roll accel = -4.76 * yaw rate + 70   (r -0.579, n 431)
+   yaw accel  = 3.00 * roll rate + 180   (r 0.263, n 431)
+   oscillator: period 1.66 s, a/b 1.58
+lip row 6674: 1 flights; e.g. 250 km/h gear 6 rpm 3793 -> mid-air rpm 7485
+   roll accel = -3.60 * yaw rate + 17   (r -0.407, n 37)
+   yaw accel  = 1.50 * roll rate + -1   (r 0.510, n 37)
+   oscillator: period 2.70 s, a/b 2.40
+lip row 10165: 1 flights; e.g. 326 km/h gear 6 rpm 4923 -> mid-air rpm 8787
+   roll accel = 1.62 * yaw rate + 12   (r 0.351, n 19)
+   yaw accel  = -2.38 * roll rate + 8   (r -0.511, n 19)
+   oscillator: period 3.20 s, a/b 0.68
+lip row 5808: 1 flights; e.g. 271 km/h gear 6 rpm 4100 -> mid-air rpm 4973
+   roll accel = 2.34 * yaw rate + 55   (r 0.190, n 11)
+   yaw accel  = -1.48 * roll rate + 34   (r -0.152, n 11)
+   oscillator: period 3.37 s, a/b 1.58

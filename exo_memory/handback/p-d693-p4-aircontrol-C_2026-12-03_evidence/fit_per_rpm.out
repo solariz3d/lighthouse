@@ -1,0 +1,8 @@
+lip row 687: rpm in the air 5573-9207; first flight 0:5177 0.1:5933 0.2:6731 0.3:7525 0.5:9022 0.8:9186 1:9169
+   roll accel = -0.525 * rpm/1000 * yaw rate   (r -0.774, n 605)
+   yaw accel  = 0.197 * rpm/1000 * roll rate  (r 0.844)
+   pitch accel = 18.49 * d(rpm/1000)/dt + 2.4   (r 0.594, n 605)
+lip row 2400: rpm in the air 4657-9209; first flight 0:4723 0.1:4801 0.2:4884 0.3:5080 0.5:6604 0.8:8874 1:9173
+   roll accel = -0.509 * rpm/1000 * yaw rate   (r -0.580, n 431)
+   yaw accel  = 0.295 * rpm/1000 * roll rate  (r 0.240)
+   pitch accel = -2.57 * d(rpm/1000)/dt + 57.3   (r -0.012, n 431)

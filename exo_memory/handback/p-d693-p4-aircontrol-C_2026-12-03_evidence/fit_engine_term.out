@@ -1,0 +1,6 @@
+lip 687 whole: ka -0.500, ce 7.86 deg/s2 per krpm/s, c0 -26.3; R2 0.571 n 605
+lip 687 0-0.5 s: ka -0.753, ce 3.79 deg/s2 per krpm/s, c0 19.2; R2 0.746 n 274
+lip 687 0.5 s on: ka -0.328, ce -3.31 deg/s2 per krpm/s, c0 -59.9; R2 0.328 n 341
+lip 2400 whole: ka -0.519, ce -8.92 deg/s2 per krpm/s, c0 77.6; R2 0.336 n 431
+lip 2400 0-0.5 s: ka -0.738, ce 5.78 deg/s2 per krpm/s, c0 -0.2; R2 0.561 n 106
+lip 2400 0.5 s on: ka -0.521, ce -10.37 deg/s2 per krpm/s, c0 93.2; R2 0.336 n 325

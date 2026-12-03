@@ -1,0 +1,30 @@
+t 25.7: lip roll -13.1, roll rate 42, yaw rate 41, slip 3.9; out of the flight at row 800 1.18 s roll -54.9 pitch 14.1
+t 195.3: lip roll -13.8, roll rate 59, yaw rate 31, slip 2.2; out of the flight at row 820 1.36 s roll -54.6 pitch 11.7
+t 252.0: lip roll -15.2, roll rate 51, yaw rate -12, slip 1.1; out of the flight at row 797 1.13 s roll 24.9 pitch -0.6
+t 282.0: lip roll -13.4, roll rate 64, yaw rate 53, slip 2.6; out of the flight at row 830 1.47 s roll -64.1 pitch 2.9
+t 336.9: lip roll -15.5, roll rate 11, yaw rate -39, slip -0.2; out of the flight at row 797 1.13 s roll 68.3 pitch 1.7
+t 358.9: lip roll -13.4, roll rate 1, yaw rate -7, slip 2.9; out of the flight at row 797 1.13 s roll 20.3 pitch 14.8
+t 380.6: lip roll -16.3, roll rate 38, yaw rate -17, slip -0.3; out of the flight at row 797 1.14 s roll 28.6 pitch 5.8
+t 402.5: lip roll -13.8, roll rate 53, yaw rate 32, slip 2.7; out of the flight at row 822 1.40 s roll -53.9 pitch 12.5
+t 453.5: lip roll -15.8, roll rate 12, yaw rate -38, slip -0.5; out of the flight at row 797 1.14 s roll 66.5 pitch 5.7
+t 498.7: lip roll -16.4, roll rate 38, yaw rate -61, slip 0.0; out of the flight at row 797 1.16 s roll 75.3 pitch -16.6
+t 525.5: lip roll -13.9, roll rate 52, yaw rate 25, slip 2.6; out of the flight at row 800 1.17 s roll -31.6 pitch 9.5
+t 583.3: lip roll -15.1, roll rate 49, yaw rate -8, slip 1.4; out of the flight at row 798 1.13 s roll 19.1 pitch 0.9
+road rows 680-684: n 298, roll -16.6 (-18.9..-13.6), pitch 7.6
+road rows 845-849: n 9, roll -6.5 (-13.3..-1.9), pitch -7.6
+road rows 850-854: n 28, roll -8.0 (-15.1..-0.7), pitch -8.2
+road rows 855-859: n 7, roll -8.2 (-10.4..-4.2), pitch -6.6
+
+t 54.6: lip roll -0.2, roll rate 7, yaw rate 19, slip 4.2; out of the flight at row 2568 3.00 s roll -156.3 pitch -19.6
+t 224.3: lip roll 0.0, roll rate 0, yaw rate 19, slip 4.5; out of the flight at row 2604 2.49 s roll -111.7 pitch 6.2
+t 311.8: lip roll 0.1, roll rate -1, yaw rate 23, slip 3.9; out of the flight at row 2603 2.28 s roll -15.8 pitch -11.9
+t 431.6: lip roll -0.9, roll rate 4, yaw rate 11, slip 4.4; out of the flight at row 2546 1.68 s roll -12.5 pitch -4.3
+t 554.3: lip roll -0.3, roll rate -7, yaw rate 18, slip 4.1; out of the flight at row 2608 2.30 s roll -14.6 pitch -12.2
+road rows 2570-2574: n 5, roll -11.6 (-11.7..-7.7), pitch -12.7
+road rows 2575-2579: n 22, roll -11.2 (-11.7..-9.9), pitch -14.8
+road rows 2580-2584: n 46, roll 4.5 (3.4..5.0), pitch -16.2
+road rows 2585-2589: n 13, roll 2.9 (1.9..3.9), pitch -14.0
+road rows 2600-2604: n 6, roll 0.5 (-8.1..0.7), pitch 19.2
+road rows 2605-2609: n 36, roll -11.8 (-17.5..-10.2), pitch 16.2
+road rows 2610-2614: n 34, roll -3.3 (-9.4..2.0), pitch 28.4
+road rows 2615-2619: n 20, roll -37.3 (-38.0..-35.9), pitch 0.5
