@@ -2197,3 +2197,7 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 ## 2026-12-03 — L286 design note ADDED, held against his L-S4 trace: what he holds is the body ~10° under the flight path from 0.3 s (entered at 40-50°/s, then the path closes on it, −5.8° at contact), not a steady 25°/s; the target, the band (|q| < 15°/s, his own contact rate ~12°/s) and R4 (his samples 53-59, ±4°; the ghost-lap profile, not the walk's) change; R0b added for gas as a nose-up lever (from P's L-S1 pedals); "4 to 11° under the path" was a 3D angle, corrected
 - Evidence: P §3 table (blob f99e49d9), worked by one arithmetic line.
 - Hand-back: `exo_memory/handback/p-l286-flight-control-design-C_2026-12-03.md` (ADDED 12:2xZ)
+
+## 2026-12-03 — L286 flight part, the R0 car: B's put-back car with one new part (parts/30_flight.lua + module t180_flight.lua) that acts only in a flight; controller off; channel 210 reads WING_1 by ac.getSetupValue (−999 with none); test switches from t180_flight_test.txt (a clutch press in one flight, a gas burst with gas 0 around it in another), off with no file; the tree differs from carout-putback in exactly 2 files; module 48/48 (stub 15/66), part under LuaJIT 18/18 (stub 8/18), LuaJIT compiles; provisional 3-line hook until B's
+- Evidence: `C:\consonance-scratch\c-l286vidence\` (tree_diff.txt, flighttest_*.txt, parttest_*.txt, luajit_compile.txt, r0_testfile_parse.txt).
+- Hand-back: `exo_memory/handback/p-l286-flight-part-C_2026-12-03.md`
