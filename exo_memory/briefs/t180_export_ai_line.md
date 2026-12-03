@@ -117,3 +117,4 @@ Hand-back `handback/p-d677-t180-internal-P_2026-11-24.md` (git-blob 25c8a5f7, re
   - "you should test it on real track, such as [L-S2] or [L-S3]"
   - "jk [L-S1], that is the best track to test on laptop"
   - "ahhh ur doing the flat bowl first. i guess i ddint realize this, but you could use track builder itself to make any track YOU want or need to test the AI"
+- 2026-12-03 04:17 (L): "you dont mind if i drive along side it when it boots up right haha. i have a controller can plug into my laptop at work". (Checked: L's `controls.ini` is INPUT_METHOD=X360 with two pads known. The harness closes the game when the AI car finishes or at CAP_S, so a run he joins needs more laps and a longer cap.)
