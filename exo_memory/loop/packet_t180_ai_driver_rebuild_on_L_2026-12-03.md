@@ -670,3 +670,23 @@ air when resetting, i think it did crash by itself tho".
 - **THE LIBRARIAN'S MISS:** "Ruled 05:2x" put the oval before his lap because "a fall there meets the old tow", and sent the
   old tow to the oval as if nothing could fall there. The ends are 150 m turns entered from 776 km/h. He watched the old tow's
   faults again for it.
+
+## Ruled 05:3x: after run 4, the steering is read before any more runs; his own lap waits
+
+- **The old tow runs nowhere again.** Every run from here uses `carout-tow` or a car built on it.
+- **B, now (AC is closed; runs gated):** read the driver's steering law against two traces in E's records:
+  run 4, car 1, 72.4 to 73.4 s (`lat` 0.05 → 1.03 with the steering at 0.05 to 0.32 of lock and the speed under target), and
+  run 3's laps 2 to 13 (the most outward `lat` growing from 0.40 to 0.64 with the skill).
+  - Say which it is: a cap or a gain in the driver that falls with speed; the look-ahead; or tyres with no more to give (what
+    the record's slip or load columns show at that moment). Name the evidence for the one chosen and against the others.
+  - If it is the driver: the smallest change, in a car built on `carout-tow`, with its registered line (for example: on the oval's
+    ends at 0.80, the largest |lat| is under 0.30).
+  - The earlier question (does the driver follow the CSV's own points) rides with this answer.
+- **Run 5 (E), ruled in full after B's answer is read:** the same oval, the sweep `base=0.70`, `step=0.10`, `max=1.00`, with B's new
+  car. It reads the ends again and, if a lap at 1.00 is reached, the thrust line that run 4 could not score. One track, so the
+  change is read against run 4 and nothing else moves.
+- **2a, 2b and 2c follow run 5,** as the fired line says, if the car still leaves the road with its steering used.
+- **His own 3,793 m lap waits** until the car holds the oval's ends at 0.90: his lap asks for more than they do.
+- **A's thrust refit from run 4 is narrowed:** no lap at 1.00 exists. A reads what run 4's lap 1 gives (the speed against
+  distance up the straight at 0.80, the gas used, and the coast-down from 776 km/h with the brake at 0.1) and says what it can
+  and cannot fix in the model. The +7 m outward profile for F1 stands as ruled.
