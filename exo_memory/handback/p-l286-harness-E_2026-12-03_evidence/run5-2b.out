@@ -1,0 +1,202 @@
+== 1 snapshot 
+snapshot: Documents 234 files copied and hashed, AC 36958 files listed
+== 2 place 
+placed: apps/lua/e_l286_harness (3 files), content/cars/b_d691_t180_ai (143 files), content/tracks/e_l286_2b (11 files); edited cfg/race.ini, cfg/replay.ini
+== 3 shown while placed 
+csv content/cars/b_d691_t180_ai/data/t180_profile_e_l286_2b.csv: 77064 B, sha256 c5295cd7802a5777
+[RACE]
+TRACK=e_l286_2b
+CONFIG_TRACK=
+AI_LEVEL=80
+CARS=2
+RACE_LAPS=10
+[CAR_1]
+MODEL=b_d691_t180_ai
+SKIN=default
+SETUP=
+DRIVER_NAME=E L286 AI
+NATIONALITY=
+AI_LEVEL=80
+AI_AGGRESSION=0
+BALLAST=0
+RESTRICTOR=0
+[SESSION_0]
+TYPE=3
+SPAWN_SET=START
+LAPS=10
+== 4 launch (the guard first; AC is never closed by this script) 
+acs.exe started pid 38988 at 2026-12-03T11:29:20.066Z
+acs.exe exited code 0 at 2026-12-03T11:32:48.703Z after 208.6 s
+== 5 restore, then compare (must be the same) 
+apps/lua/e_l286_harness: moved out to removed/app; 3 placed, 0 added by the run, 0 changed, 0 gone
+content/cars/b_d691_t180_ai: moved out to removed/car; 143 placed, 0 added by the run, 0 changed, 0 gone
+content/tracks/e_l286_2b: moved out to removed/track; 11 placed, 0 added by the run, 0 changed, 0 gone
+AC: 9 added by the run moved to after/ac-added (cache/ai_grids/e_l286_2b__5c0c0520cbbaf4c.bin, cache/ai_payloads/e_l286_2b__528429c7daa1594a.bin, cache/cars_data/b_d691_t180_ai.zip, cache/lua/406daf32c16df60c, cache/lua/8204d7cddc6a1ac7, cache/lua/d9da0567ec4c666f, cache/meshes_metadata/n22bdbc17.tmp, cache/meshes_metadata/n824e1224.tmp); 0 of his changed or missing, reported below and not touched
+Documents: 11 changed put back (run's copies in after/changed), 0 missing put back, 13 times reset, 2 added moved to after/added, 3 empty folders the run made removed
+Documents: 234 files before; equal 234, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 36958 files before; equal 36958, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+== 6 the record 
+{
+  "run": "RUN5_2B_SWEEP",
+  "chunks": 32,
+  "end": "NO END LINE",
+  "started": true,
+  "start_tries": 2,
+  "ai_line": "true",
+  "cars": [
+    {
+      "car": 1,
+      "id": "b_d691_t180_ai",
+      "driver": "E L286 AI",
+      "level": 0.64,
+      "aggr": 0,
+      "laps_asked": 10,
+      "laps_done": 5,
+      "completion": 0.5,
+      "lap_s": [
+        26.085,
+        22.364,
+        20.608,
+        19.104,
+        17.842
+      ],
+      "spread_after_1": {
+        "range": 4.522,
+        "sd": 1.689
+      },
+      "stalls": 2,
+      "offroads": [],
+      "jumps": [
+        {
+          "takeoff_kmh": 3.251,
+          "air_s": 0.115,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 3.132,
+          "air_s": 0.008,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 2.788,
+          "air_s": 0.155,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 2.01,
+          "air_s": 0.113,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 1.362,
+          "air_s": 0.088,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 0.853,
+          "air_s": 0.055,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 322.06,
+          "air_s": 4.747,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 26.138,
+          "air_s": 1.668,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 20.05,
+          "air_s": 0.004,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 18.234,
+          "air_s": 0.677,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 11.527,
+          "air_s": 0.063,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 8.623,
+          "air_s": 0.004,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 7.869,
+          "air_s": 0.038,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 9.809,
+          "air_s": 0.088,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 24.344,
+          "air_s": 0.021,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 28.328,
+          "air_s": 0.16,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 34.831,
+          "air_s": 0.029,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 41.707,
+          "air_s": 0.05,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 50.791,
+          "air_s": 0.059,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 72.243,
+          "air_s": 0.067,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 77.04,
+          "air_s": 0.008,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 323.208,
+          "air_s": 0.134,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 322.291,
+          "air_s": 0.013,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 322.881,
+          "air_s": 4.651,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 31.218,
+          "air_s": 1.655,
+          "on_road": true
+        }
+      ],
+      "neutral_throttle": 0,
+      "collisions": 17,
+      "samples": 1474
+    }
+  ]
+}
+exit 0 

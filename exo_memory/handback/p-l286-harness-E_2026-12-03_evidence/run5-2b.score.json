@@ -1,0 +1,334 @@
+{
+ "radius_m": 204.6,
+ "profile": {
+  "rows": 1677,
+  "kmh_min": 496.6,
+  "ends": [
+   "194-785",
+   "1033-1623"
+  ]
+ },
+ "csp_offset_s": 4.136000000000003,
+ "sweep": [
+  "1:0.5",
+  "2:0.55",
+  "3:0.6",
+  "4:0.65",
+  "5:0.7",
+  "6:0.75"
+ ],
+ "end": "NO END LINE",
+ "crash": 0,
+ "resize": 0,
+ "gear": [
+  "released in gear 6 at 0.00 s after the start"
+ ],
+ "laps": [
+  {
+   "lap": 1,
+   "complete": true,
+   "ac_s": 26.085,
+   "skill": 0.5,
+   "from": 11.56,
+   "to": 37.65,
+   "touches": 0,
+   "ends": [
+    {
+     "end": 1,
+     "rows": "194-785",
+     "kmh_min": 240.5,
+     "kmh_median": 243.4,
+     "lat_abs_max": 0.469,
+     "wheels_out_max": 0,
+     "no_ground": 0,
+     "g_at_median": 2.28,
+     "samples": 88
+    },
+    {
+     "end": 2,
+     "rows": "1033-1623",
+     "kmh_min": 201.5,
+     "kmh_median": 243.5,
+     "lat_abs_max": 0.458,
+     "wheels_out_max": 0,
+     "no_ground": 0,
+     "g_at_median": 2.28,
+     "samples": 89
+    }
+   ],
+   "left_road_samples": 0,
+   "first_left_road_t": null,
+   "tows": []
+  },
+  {
+   "lap": 2,
+   "complete": true,
+   "ac_s": 22.364,
+   "skill": 0.55,
+   "from": 37.65,
+   "to": 60.02,
+   "touches": 0,
+   "ends": [
+    {
+     "end": 1,
+     "rows": "194-785",
+     "kmh_min": 262.8,
+     "kmh_median": 267,
+     "lat_abs_max": 0.543,
+     "wheels_out_max": 0,
+     "no_ground": 0,
+     "g_at_median": 2.74,
+     "samples": 80
+    },
+    {
+     "end": 2,
+     "rows": "1033-1623",
+     "kmh_min": 262.3,
+     "kmh_median": 267,
+     "lat_abs_max": 0.559,
+     "wheels_out_max": 0,
+     "no_ground": 0,
+     "g_at_median": 2.74,
+     "samples": 80
+    }
+   ],
+   "left_road_samples": 0,
+   "first_left_road_t": null,
+   "tows": []
+  },
+  {
+   "lap": 3,
+   "complete": true,
+   "ac_s": 20.608,
+   "skill": 0.6,
+   "from": 60.02,
+   "to": 80.62,
+   "touches": 0,
+   "ends": [
+    {
+     "end": 1,
+     "rows": "194-785",
+     "kmh_min": 284.4,
+     "kmh_median": 290.4,
+     "lat_abs_max": 0.628,
+     "wheels_out_max": 0,
+     "no_ground": 0,
+     "g_at_median": 3.24,
+     "samples": 74
+    },
+    {
+     "end": 2,
+     "rows": "1033-1623",
+     "kmh_min": 284.3,
+     "kmh_median": 290.3,
+     "lat_abs_max": 0.633,
+     "wheels_out_max": 0,
+     "no_ground": 0,
+     "g_at_median": 3.24,
+     "samples": 74
+    }
+   ],
+   "left_road_samples": 0,
+   "first_left_road_t": null,
+   "tows": []
+  },
+  {
+   "lap": 4,
+   "complete": true,
+   "ac_s": 19.104,
+   "skill": 0.65,
+   "from": 80.62,
+   "to": 99.73,
+   "touches": 0,
+   "ends": [
+    {
+     "end": 1,
+     "rows": "194-785",
+     "kmh_min": 305.4,
+     "kmh_median": 313.6,
+     "lat_abs_max": 0.718,
+     "wheels_out_max": 0,
+     "no_ground": 0,
+     "g_at_median": 3.78,
+     "samples": 69
+    },
+    {
+     "end": 2,
+     "rows": "1033-1623",
+     "kmh_min": 305.7,
+     "kmh_median": 313.6,
+     "lat_abs_max": 0.709,
+     "wheels_out_max": 0,
+     "no_ground": 0,
+     "g_at_median": 3.78,
+     "samples": 69
+    }
+   ],
+   "left_road_samples": 0,
+   "first_left_road_t": null,
+   "tows": []
+  },
+  {
+   "lap": 5,
+   "complete": true,
+   "ac_s": 17.842,
+   "skill": 0.7,
+   "from": 99.73,
+   "to": 168.63,
+   "touches": 0,
+   "ends": [
+    {
+     "end": 1,
+     "rows": "194-785",
+     "kmh_min": 324.4,
+     "kmh_median": 336.4,
+     "lat_abs_max": 0.811,
+     "wheels_out_max": 0,
+     "no_ground": 0,
+     "g_at_median": 4.35,
+     "samples": 65
+    },
+    {
+     "end": 2,
+     "rows": "1033-1623",
+     "kmh_min": 325.5,
+     "kmh_median": 336.6,
+     "lat_abs_max": 0.799,
+     "wheels_out_max": 0,
+     "no_ground": 0,
+     "g_at_median": 4.36,
+     "samples": 65
+    }
+   ],
+   "left_road_samples": 0,
+   "first_left_road_t": null,
+   "tows": []
+  },
+  {
+   "lap": 6,
+   "complete": false,
+   "ac_s": null,
+   "skill": 0.75,
+   "from": 168.63,
+   "to": 200.04,
+   "touches": 8,
+   "ends": [
+    {
+     "end": 1,
+     "rows": "194-785",
+     "kmh_min": 134.1,
+     "kmh_median": 321.3,
+     "lat_abs_max": 22.262,
+     "wheels_out_max": 0,
+     "no_ground": 46,
+     "g_at_median": 3.97,
+     "samples": 61
+    },
+    {
+     "end": 2,
+     "rows": "1033-1623",
+     "kmh_min": 133.5,
+     "kmh_median": 325,
+     "lat_abs_max": 21.693,
+     "wheels_out_max": 0,
+     "no_ground": 47,
+     "g_at_median": 4.06,
+     "samples": 127
+    }
+   ],
+   "left_road_samples": 104,
+   "first_left_road_t": 170.237,
+   "tows": [
+    {
+     "t": 173.5,
+     "text": "stuck (off the line) at row 1337; towing to row 1337"
+    },
+    {
+     "t": 175.46,
+     "text": "tow ended at row 1337, the car was moved 585 m in one step"
+    },
+    {
+     "t": 196.51,
+     "text": "stuck (off the line) at row 497; towing to row 497"
+    },
+    {
+     "t": 198.37,
+     "text": "tow ended at row 497, the car was moved 548 m in one step"
+    }
+   ]
+  }
+ ],
+ "first_untouched_lap_off_road": null,
+ "tow_lines": [
+  {
+   "t": 173.5,
+   "text": "stuck (off the line) at row 1337; towing to row 1337"
+  },
+  {
+   "t": 175.46,
+   "text": "tow ended at row 1337, the car was moved 585 m in one step"
+  },
+  {
+   "t": 196.51,
+   "text": "stuck (off the line) at row 497; towing to row 497"
+  },
+  {
+   "t": 198.37,
+   "text": "tow ended at row 497, the car was moved 548 m in one step"
+  }
+ ],
+ "tows": [
+  {
+   "start": 173.5,
+   "end": 175.46,
+   "start_line": "stuck (off the line) at row 1337; towing to row 1337",
+   "end_line": "tow ended at row 1337, the car was moved 585 m in one step"
+  },
+  {
+   "start": 196.51,
+   "end": 198.37,
+   "start_line": "stuck (off the line) at row 497; towing to row 497",
+   "end_line": "tow ended at row 497, the car was moved 548 m in one step"
+  }
+ ],
+ "B1_jump": [
+  {
+   "t": 175.493,
+   "d": 583.3,
+   "named_in_log": true,
+   "fast_unloaded_samples_3s_after": 0,
+   "fires": false
+  }
+ ],
+ "B2_vertical_cap": [
+  {
+   "tow_from": 173.5,
+   "samples_over_3m": 0,
+   "max_ground": null,
+   "fires": false
+  },
+  {
+   "tow_from": 196.51,
+   "samples_over_3m": 0,
+   "max_ground": null,
+   "fires": false
+  }
+ ],
+ "B3_release_height": [
+  {
+   "tow_from": 173.5,
+   "end_line": "tow ended at row 1337, the car was moved 585 m in one step",
+   "height_m": null,
+   "fall_samples": 0,
+   "fires": false
+  },
+  {
+   "tow_from": 196.51,
+   "end_line": "tow ended at row 497, the car was moved 548 m in one step",
+   "height_m": null,
+   "fall_samples": 0,
+   "fires": false
+  }
+ ],
+ "cost_held_over_20s": []
+}

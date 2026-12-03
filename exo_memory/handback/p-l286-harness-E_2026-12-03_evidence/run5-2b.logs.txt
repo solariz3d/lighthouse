@@ -1,0 +1,18 @@
+== CSP log: load, crash, resize, the app's reload, B's driver
+617:   1029  8a0c ✅ [Lua: car_cphys] T-180 local AI: drives by the speed profile from car data t180_profile_e_l286_2b.csv (1677 rows, closed, skill 0.50)
+618:   1029  8a0c ✅ [Lua: car_cphys] T-180 local AI: pace sweep from car data t180_pace_sweep.txt: base 0.50, step 0.05, max 0.90 (the AI level alone gives 0.61)
+619:   1029  8a0c ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 1, skill 0.50
+627:   1272     M 💬 Loading finished in 4 seconds
+659:   3d55  8a0c ✅ [Lua: car_cphys] T-180 local AI: released in gear 6 at 0.00 s after the start
+662:   a33a  3e50 ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 2, skill 0.55
+663:   fa97  3e50 ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 3, skill 0.60
+664:  14b16  8a0c ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 4, skill 0.65
+665:  195b6  8a0c ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 5, skill 0.70
+667:  2a2e0  3e50 ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 6, skill 0.75
+668:  2b5e5  8a0c ✅ [Lua: car_cphys] T-180 local AI: stuck (off the line) at row 1337; towing to row 1337
+669:  2bd8c  3e50 ✅ [Lua: car_cphys] T-180 local AI: tow ended at row 1337, the car was moved 585 m in one step
+670:  30fc4  8a0c ✅ [Lua: car_cphys] T-180 local AI: stuck (off the line) at row 497; towing to row 497
+671:  3170e  3e50 ✅ [Lua: car_cphys] T-180 local AI: tow ended at row 497, the car was moved 548 m in one step
+674:  32cfc     M 🚀 Reloading Lua script [App: E L286 harness]: 2052.60 μs
+== AC log: last line
+CLEAN EXIT
