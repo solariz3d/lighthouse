@@ -1380,3 +1380,40 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
 - **P, added as its item 5, after its L-S4 read:** his flight over L-S1's jump from the two 2026-03 replays on L, with the study's
   own tool (`jump_flight.cjs`, FINDINGS §8): his speed and pitch through the air, and the pedals if the replay carries them (the
   gas, and the clutch, which is the turbine's pedal).
+
+## Collated 06:1x: an AI car on a track with an empty `ai` folder, and the recorder's new columns (E, "ADDED 12:2xZ" and "ADDED 12:1xZ (second)", git-blob at the ring 1b5e779d, now 0d8b42c9 with the second section; both read whole)
+
+- **E withdrew its run-8 inference** that the script puts the car down; the 3.9 to 4.1 g figures stand (3.96, 3.89, 4.05, 3.98 by
+  its own re-run).
+- **The recorder now ends each sample with `pitch,roll,c8,c9`** (pitch from the look vector, positive nose up; roll 0 level and
+  180 upside down; channels 8 and 9 are the car script's turbine throttle and thrust, for every car, so his own turbine reads
+  beside the AI's). 40 of 40 tests, each addition seen red. Which way positive roll leans is not checked.
+- **L-S1 on L** (checked by E): `ai/` is empty, 0 `.ai` files; 26 pit markers, 26 start markers, three timing gates.
+- **AC loads a track with no AI line** (seen once, on D, `handback/p-d166-launch-E_2026-09-27.md`): the log reads "NO POSITION
+  DATA FOUND" and "TRACK LENGTH: 0.000000". **Not seen: that AC places an AI car on such a track, that it does not crash, where
+  the car spawns, whether `car.lapCount` advances.**
+- **B's driver does not need the line,** as long as its profile loads (E's read of the script): it finds its row from the car's
+  world position, and so does the tow. Only its fallback (the head's formula) uses the spline, and it runs when no profile
+  loads: **a missing CSV would not fail loudly.** The tell is channel 209 reading 0.
+- **E's app does need it, as built:** its progress and stall check are spline-based, so on L-S1 every car would read stalled and
+  the run would end itself about 40 s after the start. `lat`, `spline` and `prog_m` would mean nothing.
+- **A line for one car without writing into his track folder:** `physics.setAISpline(carIndex, filename)`
+  (`ac_apps/lib.lua:14241-14246`, "Experimental"; not tried on L).
+
+## Ruled 06:1x: L-S1 is driven with NO AI line; E's app learns to run without one
+
+- **No AI line is written for L-S1.** Two reasons: B's driver does not use one; and the builder's AI line is what crashed AC at
+  load on roads tilted past about 73° (`handback/p-l283-ai-line-A_2026-12-02.md` §7; the known issue of 0.4.43), and L-S1 runs
+  upside down for a stretch.
+- **E builds the no-line mode, before the first L-S1 run:**
+  - when `ac.hasTrackSpline()` is false, stall is measured by distance travelled in the world. **TIER: prove it — seen at once:
+    no; cheap to undo: no (a gate: it decides when AC is shut).** Shown red, on a record where the cars move while the spline
+    stays 0 (the run must not end) and on one where nothing moves (it must end at STALL_S);
+  - the scorers map each sample to its nearest CSV row by position, and `lat` is taken from the CSV's own line. Tier check-it;
+  - **a new end reason:** if channel 209 reads 0 for car 1 for more than 5 s after the start, the run ends as `no_profile`. Tier
+    check-it.
+- **The first L-S1 run then settles E's four unknowns.** Registered with the lines above: (e1) AC places car 1 on a start slot and
+  channel 209 reads 1 within 5 s; (e2) `car.lapCount` advances at the line. **If AC places no AI car without a line, the next try
+  is `physics.setAISpline` from scratch. A file in his track's `ai` folder is the last resort and is put to him first.**
+- This replaces "E's read says how an AI car gets onto a track with an empty `ai` folder" in the three conditions of "Ruled 06:1x:
+  the first run on L-S1": the condition is now E's no-line mode, checked.
