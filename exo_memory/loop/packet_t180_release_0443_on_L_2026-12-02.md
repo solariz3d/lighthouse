@@ -139,3 +139,16 @@ The handoff this follows is `loop/handoff_t180_2026-12-02-D.md`.
   from "the whole suite on the tip", for that reason, as at 0.4.42's 03:2x.
 - **With those shown, the release is CLEAN by C's own §0, with no further read.** P goes on: push main, tag v0.4.43, release, install on L
   with `.before-0443`, read back, ring.
+
+## 02:0x, RELEASED; the librarian's all-clear (`handback/p-release-0443-P_2026-12-02.md` §0000 and §9, git-blob 1bb7fd65; read)
+
+Checked by the librarian, one run each, with its own commands:
+- `git ls-remote origin`: `refs/heads/main` and `refs/tags/v0.4.43` are both 14eef4aa44aed3f701a04f42a86f54ae152b6696.
+- `gh release view v0.4.43`: "T-180 Track Builder 0.4.43", not a draft or prerelease, published 2026-12-03T07:59:01Z, one asset
+  `T-180.Track.Builder_0.4.43_x64-setup.exe` of 8,364,838 B. `releases/latest` is v0.4.43.
+- The published notes (3,068 B): 0 lap ids, room words or Seat lines by grep; "at least 1.5 m" twice; the CSP setting named once.
+- At the tag: `CHANGELOG.md` holds "at least 1.5 m" twice; `tauri.conf.json` reads 0.4.43.
+- Installed on L: `%LOCALAPPDATA%\T-180 Track Builder\t180-track-builder.exe` sha256 `ac97d389c9b690e…`, 16,153,600 B, ProductVersion
+  and FileVersion 0.4.43; the backup `.before-0443` is `8881b3e906c5f92…`. Nothing of his was running; both heavy-run slots are free.
+- P's timing read: 0 merge reds. Row 8 and release-frame row 1 were red on the base too. This is the second release in a row where the
+  hold read found only that (`loop/packet_t180_suite_time_2026-12-03.md`, item 6).
