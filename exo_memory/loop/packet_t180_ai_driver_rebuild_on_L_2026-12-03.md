@@ -824,8 +824,8 @@ flies off" and "there is no dedicated pitlane respawn".
 
 ## Filed 05:3x: how car tunes work in AC, a reader subagent's note (`research/ac_setups_for_ai_cars_2026-12-03.md`; the reader's claims are not re-run by the librarian except the one count below)
 
-- checked by the librarian (one `find`, names not read): his car has saved tunes on this laptop too, counted in the command above
-  this section's commit. He said his tunes are on the desktop; which of L's are current is his to say.
+- checked by the librarian (one `find`, names not read): his car has saved tunes on this laptop too: 11 `.ini` files in 12 track
+  folders, 5 of them named like "top speed". The reader counted 22 in 13; the two counts are not reconciled. He said his tunes are on the desktop; which of L's are current is his to say.
 - The reader's headline, unverified: a tune is an INI under `setups/<car>/<track or generic>/`; the AI's copy of the car is a
   separate car folder, so a tune would have to sit under that name; nothing the reader could open shows a tune reaching an AI car;
   the car-physics script can read the live gear ratios, final drive, rev limiter and tyre radius. Its web claims are marked
