@@ -562,3 +562,30 @@ His words, 05:14 (`briefs/t180_export_ai_line.md`): "it was amazing, just about 
   while the median speed against target falls (0.953 to about 0.87). From 0.85 up the car is at full gas and still under target.
   Lap 1 is now a standing-start lap (24.511 s), since the car waits for the start.
 - **The ruling stands as rung** ("Ruled 05:2x"): run 4 on the long oval reads the thrust; his own lap follows with the fixed tow.
+
+## Read 05:2x by the librarian, at his word: is the model's 627 km/h out of the car's reach, or only out of this line's? (`lib-local/line1e/acc.js`, one run over run 3's record)
+
+His words, 05:19 (`briefs/t180_export_ai_line.md`): "the 627 is probably the perfect lap".
+- **Forward acceleration with the gas at 1,** the car on laps 11 to 14 (median of sample-to-sample speed changes) against the model's
+  own thrust-limited rows in the CSV, by speed:
+
+| km/h | the model, m/s² | the car, m/s² | samples (model, car) |
+|---|---|---|---|
+| 250–300 | 29.8 | 21.6 | 35, 16 |
+| 300–350 | 28.6 | 11.7 | 44, 97 |
+| 350–400 | 27.0 | 19.8 | 54, 53 |
+| 400–450 | 24.3 | 16.2 | 88, 48 |
+| 450–500 | 22.9 | 21.5 | 157, 26 |
+| 500–540 | 23.2 | 20.2 | 81, 20 |
+
+- **By tenth of the lap, the share of samples at full gas and the median speed over the target:** 72%/0.88, 30%/0.84, 0%/0.87,
+  97%/0.84, 100%/0.76, 100%/0.78, 76%/0.86, 0%/0.92, 0%/0.95, 0%/0.89. The car is furthest under its target in tenths 5 and 6, at
+  full gas, inside the first long turn (rows 310 to 864).
+- **What it supports of his point:** above 450 km/h, where the lap is straightest, the car gains speed at 0.87 to 0.94 of the model's
+  rate. The engine is not far short. Where it is turning hard (300 to 450 km/h) it gains at 0.41 to 0.73 of the model's rate.
+  inferred: the model lets the car take full thrust while cornering at its limit, and the real car loses much of it there; a line
+  that straightens the exit, as he asked at 04:54, would recover part of it. Whether a perfect line reaches 627 is not shown.
+- **This leans against my own first line for run 4** (registered before this read: the car does not pass 950 km/h within 2,000 m of
+  the exit). The line stands as registered; the oval's straight decides it. Small samples (20 to 26 at the top), one run.
+- **For A's refit, after run 4:** two terms, not one: the straight-line thrust (from the oval), and what turning costs the
+  acceleration (from the bowl, the table above), before any change to the thrust figure alone.
