@@ -1,0 +1,323 @@
+{
+ "radius_m": 149.7,
+ "heading_columns": true,
+ "ends": [
+  "4099-4468",
+  "8670-9040"
+ ],
+ "csp_offset_s": 4.801000000000016,
+ "sweep": [
+  "1:0.7",
+  "2:0.8",
+  "3:0.9",
+  "4:1",
+  "5:1",
+  "6:1",
+  "7:1"
+ ],
+ "end": "reason=laps",
+ "crash": 0,
+ "resize": 0,
+ "gear": [
+  "released in gear 6 at 0.00 s after the start"
+ ],
+ "touches": [],
+ "laps": [
+  {
+   "lap": 1,
+   "complete": true,
+   "ac_s": 67.243,
+   "skill": 0.7,
+   "from": 11.56,
+   "to": 78.8,
+   "first_touch": null,
+   "read_until": 78.8,
+   "ends": [
+    {
+     "end": 1,
+     "kmh_min": 254.3,
+     "kmh_median": 259.9,
+     "lat_abs_max": 0.162,
+     "wheels_out_max": 0,
+     "no_ground": 0,
+     "g_at_median": 3.55,
+     "steer_abs_max": 0.259,
+     "slide_median_deg": 37.3,
+     "slide_max_deg": 53.1,
+     "B2_lat_over_040_steer_under_050": 0,
+     "samples": 51
+    },
+    {
+     "end": 2,
+     "kmh_min": 256.2,
+     "kmh_median": 260.2,
+     "lat_abs_max": 0.14,
+     "wheels_out_max": 0,
+     "no_ground": 0,
+     "g_at_median": 3.56,
+     "steer_abs_max": 0.238,
+     "slide_median_deg": 37.4,
+     "slide_max_deg": 45.3,
+     "B2_lat_over_040_steer_under_050": 0,
+     "samples": 51
+    }
+   ],
+   "left_road_samples": 0,
+   "first_left_road_t": null,
+   "B3_straights": {
+    "samples": 523,
+    "steer_abs_max": 0.265,
+    "lat_abs_max": 0.225,
+    "over": 30
+   },
+   "tows": []
+  },
+  {
+   "lap": 2,
+   "complete": true,
+   "ac_s": 58.038,
+   "skill": 0.8,
+   "from": 78.8,
+   "to": 136.84,
+   "first_touch": null,
+   "read_until": 136.84,
+   "ends": [
+    {
+     "end": 1,
+     "kmh_min": 281.1,
+     "kmh_median": 293.3,
+     "lat_abs_max": 0.199,
+     "wheels_out_max": 0,
+     "no_ground": 0,
+     "g_at_median": 4.52,
+     "steer_abs_max": 0.313,
+     "slide_median_deg": 43.2,
+     "slide_max_deg": 65.1,
+     "B2_lat_over_040_steer_under_050": 0,
+     "samples": 46
+    },
+    {
+     "end": 2,
+     "kmh_min": 280.1,
+     "kmh_median": 293.7,
+     "lat_abs_max": 0.199,
+     "wheels_out_max": 0,
+     "no_ground": 0,
+     "g_at_median": 4.54,
+     "steer_abs_max": 0.311,
+     "slide_median_deg": 45.3,
+     "slide_max_deg": 64.6,
+     "B2_lat_over_040_steer_under_050": 0,
+     "samples": 46
+    }
+   ],
+   "left_road_samples": 0,
+   "first_left_road_t": null,
+   "B3_straights": {
+    "samples": 442,
+    "steer_abs_max": 0.299,
+    "lat_abs_max": 0.186,
+    "over": 13
+   },
+   "tows": []
+  },
+  {
+   "lap": 3,
+   "complete": true,
+   "ac_s": 52.604,
+   "skill": 0.9,
+   "from": 136.84,
+   "to": 189.44,
+   "first_touch": null,
+   "read_until": 189.44,
+   "ends": [
+    {
+     "end": 1,
+     "kmh_min": 302,
+     "kmh_median": 321.2,
+     "lat_abs_max": 0.229,
+     "wheels_out_max": 0,
+     "no_ground": 0,
+     "g_at_median": 5.42,
+     "steer_abs_max": 0.357,
+     "slide_median_deg": 46.3,
+     "slide_max_deg": 77.3,
+     "B2_lat_over_040_steer_under_050": 0,
+     "samples": 41
+    },
+    {
+     "end": 2,
+     "kmh_min": 299,
+     "kmh_median": 322.2,
+     "lat_abs_max": 0.234,
+     "wheels_out_max": 0,
+     "no_ground": 0,
+     "g_at_median": 5.46,
+     "steer_abs_max": 0.371,
+     "slide_median_deg": 48,
+     "slide_max_deg": 80.1,
+     "B2_lat_over_040_steer_under_050": 0,
+     "samples": 42
+    }
+   ],
+   "left_road_samples": 0,
+   "first_left_road_t": null,
+   "B3_straights": {
+    "samples": 397,
+    "steer_abs_max": 0.339,
+    "lat_abs_max": 0.217,
+    "over": 13
+   },
+   "tows": []
+  },
+  {
+   "lap": 4,
+   "complete": true,
+   "ac_s": 50.146,
+   "skill": 1,
+   "from": 189.44,
+   "to": 239.59,
+   "first_touch": null,
+   "read_until": 239.59,
+   "ends": [
+    {
+     "end": 1,
+     "kmh_min": 268.9,
+     "kmh_median": 300.5,
+     "lat_abs_max": 0.264,
+     "wheels_out_max": 0,
+     "no_ground": 0,
+     "g_at_median": 4.75,
+     "steer_abs_max": 0.456,
+     "slide_median_deg": 43.9,
+     "slide_max_deg": 106.4,
+     "B2_lat_over_040_steer_under_050": 0,
+     "samples": 44
+    },
+    {
+     "end": 2,
+     "kmh_min": 263.2,
+     "kmh_median": 299.2,
+     "lat_abs_max": 0.276,
+     "wheels_out_max": 0,
+     "no_ground": 0,
+     "g_at_median": 4.71,
+     "steer_abs_max": 0.476,
+     "slide_median_deg": 46.9,
+     "slide_max_deg": 111.3,
+     "B2_lat_over_040_steer_under_050": 0,
+     "samples": 45
+    }
+   ],
+   "left_road_samples": 0,
+   "first_left_road_t": null,
+   "B3_straights": {
+    "samples": 367,
+    "steer_abs_max": 0.375,
+    "lat_abs_max": 0.237,
+    "over": 12
+   },
+   "tows": []
+  },
+  {
+   "lap": 5,
+   "complete": true,
+   "ac_s": 50,
+   "skill": 1,
+   "from": 239.59,
+   "to": 289.58,
+   "first_touch": null,
+   "read_until": 289.58,
+   "ends": [
+    {
+     "end": 1,
+     "kmh_min": 275.8,
+     "kmh_median": 307.2,
+     "lat_abs_max": 0.267,
+     "wheels_out_max": 0,
+     "no_ground": 0,
+     "g_at_median": 4.96,
+     "steer_abs_max": 0.452,
+     "slide_median_deg": 46.6,
+     "slide_max_deg": 104.9,
+     "B2_lat_over_040_steer_under_050": 0,
+     "samples": 43
+    },
+    {
+     "end": 2,
+     "kmh_min": 263.8,
+     "kmh_median": 299.1,
+     "lat_abs_max": 0.275,
+     "wheels_out_max": 0,
+     "no_ground": 0,
+     "g_at_median": 4.7,
+     "steer_abs_max": 0.477,
+     "slide_median_deg": 45.9,
+     "slide_max_deg": 111.7,
+     "B2_lat_over_040_steer_under_050": 0,
+     "samples": 44
+    }
+   ],
+   "left_road_samples": 0,
+   "first_left_road_t": null,
+   "B3_straights": {
+    "samples": 366,
+    "steer_abs_max": 0.366,
+    "lat_abs_max": 0.231,
+    "over": 12
+   },
+   "tows": []
+  },
+  {
+   "lap": 6,
+   "complete": true,
+   "ac_s": 50.124,
+   "skill": 1,
+   "from": 289.58,
+   "to": 339.71,
+   "first_touch": null,
+   "read_until": 339.71,
+   "ends": [
+    {
+     "end": 1,
+     "kmh_min": 268.7,
+     "kmh_median": 300.9,
+     "lat_abs_max": 0.266,
+     "wheels_out_max": 0,
+     "no_ground": 0,
+     "g_at_median": 4.76,
+     "steer_abs_max": 0.453,
+     "slide_median_deg": 46.2,
+     "slide_max_deg": 105.8,
+     "B2_lat_over_040_steer_under_050": 0,
+     "samples": 45
+    },
+    {
+     "end": 2,
+     "kmh_min": 263.4,
+     "kmh_median": 297.9,
+     "lat_abs_max": 0.273,
+     "wheels_out_max": 0,
+     "no_ground": 0,
+     "g_at_median": 4.67,
+     "steer_abs_max": 0.481,
+     "slide_median_deg": 48.6,
+     "slide_max_deg": 113.4,
+     "B2_lat_over_040_steer_under_050": 0,
+     "samples": 45
+    }
+   ],
+   "left_road_samples": 0,
+   "first_left_road_t": null,
+   "B3_straights": {
+    "samples": 366,
+    "steer_abs_max": 0.335,
+    "lat_abs_max": 0.203,
+    "over": 11
+   },
+   "tows": []
+  }
+ ],
+ "first_off_road_before_any_touch": null,
+ "tow_lines": []
+}
