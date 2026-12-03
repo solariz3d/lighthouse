@@ -47,3 +47,60 @@ Selection is the wrong fix if 0.4.43's changes reach more than 80% of the mutati
 the worker count, and step 2 is rewritten.
 
 Hand back to the librarian, claims checked or inferred.
+
+## Amended 01:4x, at his words of 01:40 to 01:42: mutation rows leave the release suite
+
+His words (verbatim in `briefs/lighthouse_the_room.md`): "also, the purpose of planting the bugs was to see if we could find them, we
+do, it is in a way in my view scaffolding eating up our resources."; then "tell me if im wrong"; and to the rule below, "sounds good".
+
+- **Step 2 is rewritten:**
+  - Mutation rows (the planted faults and their unmutated controls) are not part of the release suite.
+  - A set runs inside a change that touches its test file or any file that test runs through (its import closure). The pane making the
+    change runs it, and the result goes in that hand-back.
+  - There is no scheduled full run. The librarian's earlier clause is dropped: with nothing changed, the answer cannot change.
+  - Nothing is deleted.
+- **Why they existed:** in August the tests caught 8 of 75 planted faults (`BOOT.md`, "THE CURATED AUDITOR"). **Why one use remains:** a
+  test can go inert when the code under it changes ("A guard went inert because a constant left the source", the same section).
+- **Step 1 gains two items for C:**
+  5. For each set, its test's import closure, so "runs through" is a list and not a guess.
+  6. The timing rows. Tonight D642, drag-frame rows 3, 7 and 8 and release-frame row 1 failed in the loaded suite. In four earlier whole
+     suites on L (P's l270, l270 second run, l272 and l275 TAPs), row 8 and release-frame row 1 failed in 4 of 4, rows 3 and 7 in 1 of 4,
+     D642 in 2 of 4. Propose: the timing rows run once, under the hold, at a release, and not inside the loaded suite.
+- **Owed by the librarian, not yet checked** (P's exclusive hold stood): what mutant row B4's fail in 0.4.42's suite was
+  (`handback/p-l275-landing-P_2026-12-02.md` §6); and a read source for how large teams schedule mutation testing.
+- **Registered:** the rule is wrong if, within a month, a release ships a defect that a mutation set would have caught, and the change
+  that caused it touched neither that set's test nor its closure. The count at each release: changed source files whose set did not run.
+  It must be 0.
+- The 80% line above no longer decides step 2. C still reports the figure.
+
+## Ruled 01:5x, after C's step 1 (`handback/p-l287-suite-time-C_2026-12-03.md`, git-blob d9f61b29; read whole)
+
+- **C's table replaces the librarian's grouping:** 43 mutation sets (one harness file each), 1,380 rows, 5,460 s, **51.2%** of the summed
+  seconds (the name grouping gave 45.5%).
+- **The registered 80% line fired on the librarian's own wording.** "The code that test runs through" is the closure, and 0.4.43 reaches
+  40 of 43 sets by closure (96.3%; `src/validate/index.js` requires `passclear.js`, which requires `export/underskin.js`). The closure
+  rule saves 201 s of 5,503. It is withdrawn.
+- **RULED: "guards" is DIRECT.** A set is reached by a change to its harness file, to a file its mutants are planted in, or to an inner
+  test file it runs (C §1's "guards" and "inner tests" columns). On 0.4.43 that is 10 of 43 sets, 2,212 s.
+- **What supports it (checked by the librarian, one run each):**
+  - tonight's whole suite on ccd7791 ran all 43 sets and none failed (0 failing mutation rows, 1,353 passing by name). So 0 of the 30
+    sets direct selection skips changed their answer, on a release that touched their closure;
+  - the one mutation fail at 0.4.42 (B4, `handback/p-l275-landing-P_2026-12-02.md` §6) was "NOT APPLIED: the string occurs 0 times in
+    app/core/panel.js". A comment edit removed the mutant's text anchor. It was a direct reach, and it was the harness breaking, not a
+    dead test found.
+- **The rule, as it now stands:**
+  1. The release suite runs no mutation set. inferred: 10,668 s summed falls to 5,208 s, about 45 minutes to about 22 on L at 4 workers.
+  2. A lap that changes a set's direct files runs that set, in the lap, and names the result in its hand-back.
+  3. After a release ships, the whole mutation run goes once, off the path, on an idle machine. It blocks nothing. It returns one count:
+     sets that failed and that rule 2 had not selected. A set counted there gains the file that flipped it in its guard list.
+  4. **Stop rule, registered:** five releases in a row with that count at 0 retire rule 3. 0.4.43 is the first: 0 of 30.
+- **Corrected, the librarian's:** "with nothing changed, the answer cannot change" holds for the closure only. Under the direct rule a
+  skipped set's closure can change, so the risk is small and unmeasured, not zero. Rule 3 measures it.
+- **Step 2, for C, when the release is out and no exclusive hold stands** (a builder branch; nothing merged without his word):
+  - npm test's command leaves out `*mutation.test.js` (43 files); one script runs named sets; one runs them all;
+  - a selector: changed files in, reached sets out, from each harness's own mutant list (C §4: read the lists, not the literals);
+  - proof, red first: a planted file's change selects its set; an inner test's change selects it; a change in the closure alone selects
+    none; a harness the selector cannot read is always selected;
+  - anchors must not sit on comment text (the B4 case): report how many of the mutants' anchors include a comment, and do not fix them here.
+- **Left for a later lap, named:** the timing rows (item 6: release-frame row 1 was red on base and merge alike at L270, P's l275 §6);
+  the ELYSIUM fixture exported whole twice (C §3 rows 1 and 3, 271 s); the 11 headless-Chrome rows among the 20 slowest (770 s).
