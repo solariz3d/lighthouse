@@ -164,3 +164,11 @@ And at 06:38: "back work duties called but i am back"
 **His words, 2026-12-03 06:52** (after watching the jump run again, on the ladder's test jump):
 
 > "it made the jump, but the jump it made was not like how real jumps on real tracks are"
+
+**His words, 2026-12-03 06:53 to 06:55** (three messages, after driving the test jump himself beside the AI; the track's name is replaced by its label):
+
+> "i had to use the jump jack to make it, but i did have stabilizer of -5 which gives me more downforce but can mess up some jumps. The stablizer is crucial to get right for the tracks jump, if a track has a prominent jump, its best to find the aero for THAT instead for simply driving the track with more downforce"
+
+> "you need to just look at the jump on [L-S2] and try to replicate that"
+
+> "make sure to do the no dogbowls when u do"

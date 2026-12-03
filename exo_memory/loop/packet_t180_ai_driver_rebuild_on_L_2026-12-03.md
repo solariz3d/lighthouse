@@ -2214,3 +2214,48 @@ rule was mine and it was badly formed.** It is not counted as a hold. A's split 
   change, B's line, after the flight extent); the profile reading the builder's per-piece grip (a builder change on the AI
   branch).
 - **E's order stands:** the first L-S1 run, the two drift runs, then the R runs once track 6 and C's car are both ready.
+
+## Heard 06:53 to 06:55, and looked up: the test jump is to be L-S2's jump, on the layout he named (his three messages are in the brief)
+
+- **His words carry four things:**
+  1. he drove the ledge himself and **needed the jump jack to make it**, on a stabilizer of −5;
+  2. **a lower stabilizer number gives more downforce, and "can mess up some jumps"** (this answers half of the question asked
+     twice: which way the number goes);
+  3. **the method: on a track with a prominent jump the stabilizer is found for that jump,** not for downforce round the lap;
+  4. **the test jump is to replicate L-S2's jump,** on the second of its two layouts (the one he named; the key is local).
+- **Looked up on L (file names and two small layout files only; nothing of his opened):**
+  - L-S2 has two layouts, each its own road model; 9,271 m, 18 m wide, 48 pit boxes; road FRICTION 0.82; both `ai` folders
+    empty.
+  - **His own lap on that layout is on L:** a ghost (409,622 B), one `.lap` and one telemetry `.tc`. No replay. Two tunes,
+    unopened.
+  - **There is no walk of L-S2** in `Downloads/track_study/`. The walker is there (`read_track.cjs`, `kn5.cjs`,
+    `jump_flight.cjs`).
+
+## Amended 06:5x: track 6 is a replica of L-S2's jump, not a jump designed from L-S1's figures; who does what
+
+This replaces the first two bullets of "Ruled 06:5x: a test jump shaped like a real one" (the librarian's, three minutes old, not
+yet rung). The rest of that section stands, except that the capped-grip lap moves from P to A.
+
+- **P, now (TIER: check it; reads in scratch `C:\consonance-scratch\p-ls2-jump\`; his files read from copies; nothing written
+  into his folders or into `track_study`):**
+  1. walk L-S2's layout he named with the study's walker (its road model as that layout's model list names it);
+  2. read his ghost on that layout: every flight, and which one is the prominent jump (the longest in the air); for it, his
+     lip speed, the climb at the lip, the time in the air, the fall in g, the landing speed, and body − path by time from the
+     lip, as on L-S4's first jump;
+  3. **the jump's side profile, to a LOCAL note only** (`JUMP.md` and a json there, never committed): heights along the centre
+     line from 300 m before the lip to 300 m after the landing, the gap, the pitch of the ramp and of the landing road, the
+     width and the bank.
+  - The hand-back gives figures from the lip (speeds, times, angles), the local note's sha256, and how many flights the lap has.
+- **A:** (1) the pit-lane re-export of tracks 1 to 5, running; (2) **the capped-grip lap of L-S4** as ruled above for P (A's own
+  scripts; the cap, the rule and the librarian's registered line unchanged); (3) **when P's local note is in: track 6, a
+  replica of that jump built from the builder's own pieces** (ramp, gap and landing from the note; a run-up long enough for his
+  lip speed; a pit lane; exported with its CSV and AI line). A says how close the replica's centre-line heights are to the
+  note's, what window the builder's jump rule gives it, and whether his own lip speed is inside that window.
+  - **The replica is a scratch track. Its figures stay in scratch,** as L-S1's and L-S4's lips do.
+- **C (TIER: check it, a read):** the jump jack, in the AI's copy and in his installed car: what it does, what triggers it, and
+  whether the AI's script can trigger it. He needed it on the ledge; the AI has no hand on it today. And into the design, his
+  word: a lower stabilizer number is more downforce, and the stabilizer is chosen for the track's prominent jump.
+  - **R1 on track 6 becomes the search he describes:** the stabilizer value at which car 1 lands the replica inside his band.
+    **C names its value from its own arithmetic before the first run on track 6.** His own L-S2 value is asked of him and is
+    compared last.
+- **E:** unchanged. The first L-S1 run goes when a slot is free.
