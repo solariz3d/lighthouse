@@ -419,3 +419,25 @@ NEXT: chair sends E (1), B (2 then 3) and C (3, jump 2 by the flight model) now,
 - E's own catch: the first fixtures carried track names. The scan found them, they were recut, and the local commit was amended. Nothing pushed carried them.
 OUTPUT → NEXT: unchanged — the abort is green; B's settle and the stop reads (B, C) are still owed.
 NEXT: chair holds every L-S4 run until B's still-car settle is green on the control record and B and C have named the stops.
+
+## Collated 17:1x: B's still-car settle and the stops (`handback/p-d693-p4-settle2-B_2026-12-03.md` at e348e2d83, git-blob c19c44ff, read from origin; B's rings did not reach me), with C's jump 2 (`handback/p-d693-p4-jump2-C_2026-12-03.md`, git-blob 5e4c9d35 matches)
+- **The still-car settle, `carout-settle2`** (clone 19fd1cfc, local; on `carout-flick`, so **the flick fires at every lip in it**). After a put-back the car holds (gas 0, brake 1, steer 0) until it has been still for 0.5 s on end. Still means: every wheel within 0.45 m of the road, upward speed under 1 m/s, roll and pitch within 5° of the road, under 1 km/h, roll and yaw rates under 5°/s. **A cap never ends in a drive-off.** Red 0/27 on `carout-flick` (every put-back drove off at +0.002 s); green 27/27 (all 11 put-backs held for the 3 s); seeds 17/17.
+- **B's correction:** exit 1 did not "ease in". The command reached 1 within 0.1 s on every exit; only the recorded `gas` column lagged. The spin began at the put-back itself, within 10-40 ms, before any command. In 6 of the 7 put-backs that came with the tow on (207 = 1) the car was kicked over 20°; it was 0 of 3 with the tow off. Cause inferred on the game's side; not established.
+- **The stops, named.** Each begins with a hard contact at a landing or in a flight at 320-352 km/h: jump 1 three times, the row-10165 jump once, jump 2 three times. Then it falls off the course or lands on its roof. The tow then aims at a row tens of metres above (3506, 7941), or 250 m back over jump 2 (2645), and the game's reset ends it. Two recovered.
+  - **Jump 1:** all 12 take-offs at 340-352 km/h with roll -13 to -16. **The sign of the roll at the first contact splits the outcomes 12 of 12:** rolled one way (-53 to -75) the landing is clean (5); rolled the other (+20 to +74) the low side hits the landing's edge at row 797 (7).
+  - **Jump 2 (C):** the lip clears the gap at twice the speed needed. The car floats with its nose over its path, rolls (twice to 149-167°), falls at 0.1-1.2 g against the model's 1.9-2.4 g, and lands 52-57 rows past his landing or not at all.
+  - **C, the climb:** 24-25 m/s² on level road, 3-10 on 30-50° banks. The reader's one `CLIMB_MS2 = 8` has no bank to know where it fails. At jump 2 it was not what bound: the car lost 100 km/h in under a second at rows 2226-2245, at gas 1, cause unread.
+  - B's catch: on its roof the driver's "height above the road" is taken along the car's up, so a car under the road "arrived" (inferred, not read in code).
+- **What it adds up to:** the AI has **no control of its attitude in the air.** It flies the jumps as thrown, and roll and pitch decide the landing. That is the next real problem, and it is the law his 12:10 asked for ("fix the thing that makes the thing").
+
+## Ruled 17:1x
+1. **A safety run on L-S4, to prove both gates in AC (E+B):**
+   - **The setup:** `final141settle2` (B builds the folder), E's app at 6366032ec (the abort), the same setup as the control, cap 600 s. It is not a control: the flick fires, the lip is short. Landings are read, not scored against his.
+   - **Registered before launch:** every put-back holds in 209 = 5 until still for 0.5 s, and no drive-off happens with |roll| or |pitch| over 5° or a rate over 5°/s. If any car touches car 0, `reason=contact` comes in that frame, with no sample after and AC closed within 1 s. Otherwise 0 contacts with car 0. SAME, and the track folder byte-equal.
+2. **C, with B on the car's own script, offline: the AI's control of its attitude in the air.**
+   - Which in-air inputs move pitch and roll on this car: gas or the turbine (his 05:59-06:00 words), the stabilizer, steer, brake. Cite each from the car's script (read locally; nothing of it committed) and from his flights (D692: gas off at the lip, blips in the air, the brake for the last 0.2-0.3 s).
+   - Then propose an air controller that holds roll near 0 and pitch to the landing (rule (b)), and register it against the control record's 12 jump-1 passes and C's jump 2, before any build.
+3. **B: tow sanity.** Never tow toward a row more than a set height above or below the car, or back over a jump. Off the course, hold and let the game's reset come. Red on this record's 3506, 7941 and 2645.
+4. The flick run stays unlaunched until (2) gives landings that hold.
+OUTPUT → NEXT: changed — the stops show the missing piece is air control, so that becomes the build; the safety run proves the two new gates in AC meanwhile.
+NEXT: chair sends B the final141settle2 folder then E+B the L-S4 safety run when it is registered and pushed and acs.exe and CM are 0; C (with B) the air-control read and B the tow sanity, offline, now.
