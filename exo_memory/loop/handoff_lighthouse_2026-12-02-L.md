@@ -191,3 +191,26 @@ Dont need to do it now, just as a reminder for desktop"
 - Created `C:\Users\zackn\OneDrive\Documents\Assetto Corsa\cfg\extension\new_behaviour.ini` (41 B): `[AI_SPLINES]` /
   `SAFE_NORMALS_RAYCASTING=1`. There was no file before, so deleting it undoes the change. D already has it (43 B, 2026-09-27), so D
   applies nothing. Key checked against CSP's own `extension/config/new_behaviour.ini:39` on L (default 0).
+
+## 2026-12-03 01:0x, D MUST APPLY: the auto-compact window goes back to 400k (this REPLACES item 1 at the top of this file)
+
+His words, 00:55 to 00:57 (verbatim in `briefs/lighthouse_the_room.md`): "what, but shouldnt the autocompact point be 400k!!!!!! WTF";
+"it should be the same on desktop or laptop the shit we did to optimize token usage".
+
+- **The miss was the L librarian's.** On 12-02 01:3x it set a machine-wide `autoCompactWindow` of 900000 and told D to copy it. The chair,
+  O and P had no window of their own on L, so 900k became theirs. On 12-03 at 00:55 the chair stood at 628k, P at 643k and O at 934k.
+- **On D, in `~/.claude/settings.json`:** back the file up, set `"autoCompactWindow": 400000`, leave `"idleCompaction": false` (the
+  keep-warm visits stay, his word of 12-02 01:25). Read both keys back.
+- **The table both machines hold from now.** Read D's own values and say where they differ; do not change a per-seat value without his word.
+
+  | Seat | Auto-compact window | Cut at hand-back |
+  |---|---|---|
+  | machine-wide (`~/.claude/settings.json`): the chair, the Third Place, any new seat | 400,000 | no |
+  | librarian (`instances/librarian/.claude/settings.local.json`) | 450,000 | no |
+  | builder panes A, B, C, E (each folder's `settings.local.json`) | 600,000 on L (his "we could try it", 11-25); D last recorded 300,000 (11-23) | yes |
+  | builder panes O, P | no file on L, so 400,000 | yes (added on L 12-03; D had them on 11-23) |
+
+- **A window is read when a seat starts.** For a seat already running, the vendor's page gives `/autocompact 400k` typed in that pane
+  (it "applies it to the current session"). Whether an edit to the file reaches a running seat is not settled.
+- **Done on L, 12-03 01:0x:** the user file 900000 → 400000 (backup `settings.json.before-400k-2026-12-03`, one line changed);
+  `~/.consonance.json` `cut_at_handback` A, B, C, E → A, B, C, E, O, P (backup `.consonance.json.bak-20261203-cut-list-OP`).
