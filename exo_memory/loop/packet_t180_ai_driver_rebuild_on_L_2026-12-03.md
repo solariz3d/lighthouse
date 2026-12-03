@@ -1417,3 +1417,25 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
   is `physics.setAISpline` from scratch. A file in his track's `ai` folder is the last resort and is put to him first.**
 - This replaces "E's read says how an AI car gets onto a track with an empty `ai` folder" in the three conditions of "Ruled 06:1x:
   the first run on L-S1": the condition is now E's no-line mode, checked.
+
+## Collated 06:1x: the put-back car (B, `handback/p-l286-putback-B_2026-12-03.md`, git-blob 3effcd5b, 80 lines; read whole)
+
+- **The car:** `carout-putback` in B's scratch, one file off `carout-pub`: `data/script_opponent.lua` sha256 `2f7e54bb3537d055`
+  (993 lines). Checks green (parse 25 of 25, CSP names 0 problems, own calls 35 with 0 undefined, `sweeptest.js` 52 of 52,
+  seeded faults 5 caught of 5). **Not checked: how it behaves;** a put-back needs AC.
+- **What it does:** a move over 20 m in one step, or `car.justJumped`, after the session start is a put-back. It ends any tow,
+  finds its row again, clears timers, pedals and the steering's memory, holds still with a vertical damper (capped at 2 g) until
+  the wheels are down or 2 s pass, waits up to 10 s while a car is within 15 m ahead, then drives off. Channel 209 gains mode 5.
+- Its four registered lines (a to d) are in "Collated 05:5x: the game's reset" above, unchanged.
+- Nothing was written to his settings; the switch stays his.
+
+## Ruled 06:1x: the run-up car is built on the put-back car; a flight must not read as a put-back
+
+- **One line of cars:** B's run-up fix goes on top of `carout-putback`, and run 9 uses that car.
+- **Registered before run 9, the librarian's, for the put-back code on a jump:** no `put back` line is logged on any crossing of
+  the jump. **If one is, `car.justJumped` fires on a flight and not only on a teleport,** and the car would brake to a stop in
+  the air.
+  - B says in the run-up car's hand-back what `car.justJumped` fires on, from the lib's text or CSP's own notes. If that cannot
+    be shown, the car detects a put-back by the 20 m move alone.
+- **Lines a to d are scored on the first run in which the game puts car 1 back.** No run is made for them alone; the librarian's
+  prediction (j2) for L-S1 expects one there.
