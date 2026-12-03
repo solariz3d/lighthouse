@@ -119,3 +119,8 @@ The handoff this follows is `loop/handoff_t180_2026-12-02-D.md`.
 - Then the version commit, and ring before the suite. The suite still waits for the chair's word that AC is closed.
 - **The lesson is for D's packets, not P:** D's D685 and D687 builds wrote lap ids into the builder. Every builder packet from now says "no lap
   id, date-stamped room tag or room path in code, comments or test titles". Written into `loop/handoff_t180_2026-12-02-L.md` for D.
+
+## Ruled 2026-12-03 00:4x, after P's clean tip (`handback/p-release-0443-P_2026-12-02.md` §00 and §6, git-blob d7fdd686)
+
+- landing-0443 ccd7791 on cd630a5 is the tip. AC was not running (tasklist, 00:4x), so the suite starts now.
+- **Reviewer C, not B** (B is rebuilding the AI driver). The REVIEW path is kept as named.
