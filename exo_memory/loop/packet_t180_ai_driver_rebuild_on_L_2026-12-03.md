@@ -475,3 +475,11 @@ His words, 04:54: "could take more of an outside line with speed straightening u
   record; its ratio to the profile's lap at that skill; the largest |lat|; wheels outside; tows; whether car 0 touched it or came
   within 5 m. The release line and any gear warning. And car 0's laps the same way, with his `lat` range on each clean one.
 - **A's read ("Ruled 05:0x for A") uses run 3's record as well as run 1e's** for his line, and its export runs after AC has closed.
+
+## Amended 05:0x at his word: which laps of run 3 are read
+
+His words, 05:09 (`briefs/t180_export_ai_line.md`): "make it so as long as i dont touch him its good".
+- **A lap of car 1 is read unless car 0 touched it in that lap** (a collision event on car 1 with car 0 near, as in run 1e). Coming
+  close without a touch no longer drops a lap. The "within 5 m" rule in "Ruled 04:5x" and in the 05:1x report list is withdrawn.
+- E still gives car 0's closest distance on each lap, as a figure beside the lap, so a lap that reads oddly can be looked at.
+- The librarian's two registered lines already say "on a lap with no contact", and stand as written.
