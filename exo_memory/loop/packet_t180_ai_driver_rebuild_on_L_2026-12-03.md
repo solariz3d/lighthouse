@@ -2819,3 +2819,6 @@ his replay, by E's method ported):
   - B keeps or restates D2 and D2b for 1 s before run 2, as B rules;
   - **if 1 s keeps fewer than 3 straight windows on a run too,** the wiggle on 2b is read from B's loop fit (`fit203.js` uses
     straight rows, not windows) and by his eyes on L-S1, and no window line is scored there.
+- **Added 07:2x:** A's two later rings were delivered at 07:26: the correction of its track 6 ring's commit id (the room commit is
+  cfe827910, checked; the id first given does not exist), and the ring for his window at track 6's lip, with git-blob e4b98bbb,
+  the version collated at 07:2x (tested in the command that wrote this line). Its NEXT (the three-cap lap) is done and scored.
