@@ -104,3 +104,22 @@ do, it is in a way in my view scaffolding eating up our resources."; then "tell 
   - anchors must not sit on comment text (the B4 case): report how many of the mutants' anchors include a comment, and do not fix them here.
 - **Left for a later lap, named:** the timing rows (item 6: release-frame row 1 was red on base and merge alike at L270, P's l275 §6);
   the ELYSIUM fixture exported whole twice (C §3 rows 1 and 3, 271 s); the 11 headless-Chrome rows among the 20 slowest (770 s).
+
+## Ruled 02:2x, after C's step 2 (`handback/p-l287-suite-time-C_2026-12-03.md` §6, git-blob cdb7526e; §6 read whole)
+
+- **Built:** builder branch `mutation-select`, one commit **ea93c66** on 14eef4a (v0.4.43). 7 files, +401 −5. Nothing merged or pushed.
+- **C's correction is taken:** by the harnesses' own lists, 0.4.43 directly reaches **9** sets, 1,999 s, 36.3% (not 10, 2,212 s, 40.2%,
+  the figure "Ruled 01:5x" quotes). Edge-preview was a false hit of the step 1 anchor map.
+- **§6.2's two choices both stay.** A harness's own requires count as the harness, and "named" includes the helpers and fixtures it
+  names. Each only selects more.
+- **Checked by the librarian on ea93c66, one run each, in a scratch worktree (removed after):**
+  - my own count of the test files: 406, of which 43 are left out and 363 kept; every left-out file holds a mutant list; the one kept
+    file that holds one is the selector's own test;
+  - the selector on changes I picked: `src/export/underskin.js` → 1 set; `src/export/lightmap.js` → 0; `app/core/panel.js` → 8;
+    `README.md` → 0; `test/inner_run.js` → **41 of 43**. C's prose says 42. The two not reached are `theme-mutation` and `core_water`,
+    and neither requires that file, so the tool is right and the sentence is off by one;
+  - the 8 proof rows: 8 of 8 pass, 10.1 s.
+- **Not run, on purpose:** the whole shortened suite. Its time on the clock is inferred (about 22 minutes) until the next release runs it.
+- **Rule 3 may need no build.** C §6.1: the builder's GitHub CI already has a weekly mutation job. If that job is healthy it is the
+  off-path full run, and the count is read from it. Its state is not read tonight; the `ci-reds-l278` merge is still his word.
+- **The merge to builder main is his word.** It is a tests-only commit: no release, no installer, the app's code untouched.
