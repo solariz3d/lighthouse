@@ -1,0 +1,31 @@
+== R1a
+ed542dfd3d709d4d353d579f655825c6f793267e
+ed542dfd3d709d4d353d579f655825c6f793267e
+== R1b: d560451..9687119 paths vs 2406936..da00342 paths
+same
+eq MAP.md
+eq app/test/export-isolated-page.test.js
+eq app/test/export-isolated.test.js
+eq src/export/ailine.js
+eq test/ailine_vertical.test.js
+eq test/ailine_vertical_mutation.test.js
+== R1c: 9687119..d6664bf paths vs 2406936..b8bf5a2
+same
+merged CHANGELOG.md (both.txt)
+merged MAP.md (both.txt)
+merged app/test/export-isolated-page.test.js (both.txt)
+merged app/test/export-isolated.test.js (both.txt)
+eq src/export/fromwords.js
+eq src/export/layouts.js
+eq src/export/lightmap.js
+eq src/export/lightthumb.js
+eq src/export/softcanvas.js
+eq src/export/trackfiles.js
+eq test/trackfiles.test.js
+== R1f
+ CHANGELOG.md              | 3 +++
+ README.md                 | 8 ++++----
+ src-tauri/Cargo.lock      | 2 +-
+ src-tauri/Cargo.toml      | 2 +-
+ src-tauri/tauri.conf.json | 2 +-
+ 5 files changed, 10 insertions(+), 7 deletions(-)

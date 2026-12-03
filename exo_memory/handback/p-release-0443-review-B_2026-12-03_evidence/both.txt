@@ -1,0 +1,38 @@
+##### 9687119 CHANGELOG (d560451 vs da00342)
+== CHANGELOG.md: side1 +8/-0, side2 +7/-0, result +15/-0
+   added lines of either side missing in result: 0
+   result lines added by neither side: 0
+   removals: missing 0, extra 0
+##### d6664bf (9687119 vs b8bf5a2)
+== CHANGELOG.md: side1 +15/-0, side2 +13/-0, result +26/-0
+   added lines of either side missing in result: 2
+     MISSING ### Changed
+     MISSING 
+   result lines added by neither side: 0
+   removals: missing 0, extra 0
+== MAP.md: side1 +1/-1, side2 +2/-1, result +3/-2
+   added lines of either side missing in result: 0
+   result lines added by neither side: 0
+   removals: missing 0, extra 0
+== app/test/export-isolated.test.js: side1 +4/-1, side2 +4/-1, result +10/-1
+   added lines of either side missing in result: 2
+     MISSING const PIN = { lap: 'sha256 a5eef6d390282bc0 files 10', open: 'sha256 6535d6833a570f92 files 11' };
+     MISSING const PIN = { lap: 'sha256 851bc1bd9cfe247e files 10', open: 'sha256 6faf0d606aa4a324 files 11' };
+   result lines added by neither side: 4
+     EXTRA   // AMENDED BY NAME (2026-12-03, the AI line and the Light thumbnail together): the lap pin is the Light thumbnail's (the AI line left the lap
+     EXTRA   // unchanged); the open pin carries both changes, the AI line's ai/fast_lane.ai and the Light thumbnail's ui/outline.png, so it is neither side's
+     EXTRA   // value. Re-derived on the combined tree by row 1 (PRINT_D437B=1).
+     EXTRA   const PIN = { lap: 'sha256 851bc1bd9cfe247e files 10', open: 'sha256 91394bf0e95838a2 files 11' };
+   removals: missing 1, extra 0
+     REM-MISSING const PIN = { lap: 'sha256 a5eef6d390282bc0 files 10', open: 'sha256 8c49973d829104e6 files 11' };
+== app/test/export-isolated-page.test.js: side1 +3/-1, side2 +3/-1, result +8/-1
+   added lines of either side missing in result: 2
+     MISSING const PIN = { lap: 'sha256 a5eef6d390282bc0 files 10', open: 'sha256 6535d6833a570f92 files 11' };   // export-isolated.test.js row 1, from 498e735; the lap moved once more, then both for the soft block's SOFT_CFM and the edge apron, then (AMENDED) both for the apron drawn as its physics in the road's asphalt and the pit lane grown out of the road, then (AMENDED) both for the road as a solid slab, then (AMENDED, redone, then the hull) both for its bottom as one surface tip to tip (see there)
+     MISSING const PIN = { lap: 'sha256 851bc1bd9cfe247e files 10', open: 'sha256 6faf0d606aa4a324 files 11' };   // export-isolated.test.js row 1, from 498e735; the lap moved once more, then both for the soft block's SOFT_CFM and the edge apron, then (AMENDED) both for the apron drawn as its physics in the road's asphalt and the pit lane grown out of the road, then (AMENDED) both for the road as a solid slab, then (AMENDED, redone, then the hull) both for its bottom as one surface tip to tip (see there)
+   result lines added by neither side: 4
+     EXTRA   // AMENDED BY NAME (2026-12-03, the AI line and the Light thumbnail together): the lap pin is the Light thumbnail's (the AI line left the lap
+     EXTRA   // unchanged); the open pin carries both changes, the AI line's ai/fast_lane.ai and the Light thumbnail's ui/outline.png, so it is neither side's
+     EXTRA   // value. Re-derived on the combined tree by row 1 (PRINT_D437B=1).
+     EXTRA   const PIN = { lap: 'sha256 851bc1bd9cfe247e files 10', open: 'sha256 91394bf0e95838a2 files 11' };   // export-isolated.test.js row 1, from 498e735; the lap moved once more, then both for the soft block's SOFT_CFM and the edge apron, then (AMENDED) both for the apron drawn as its physics in the road's asphalt and the pit lane grown out of the road, then (AMENDED) both for the road as a solid slab, then (AMENDED, redone, then the hull) both for its bottom as one surface tip to tip (see there)
+   removals: missing 1, extra 0
+     REM-MISSING const PIN = { lap: 'sha256 a5eef6d390282bc0 files 10', open: 'sha256 8c49973d829104e6 files 11' };   // export-isolated.test.js row 1, from 498e735; the lap moved once more, then both for the soft block's SOFT_CFM and the edge apron, then (AMENDED) both for the apron drawn as its physics in the road's asphalt and the pit lane grown out of the road, then (AMENDED) both for the road as a solid slab, then (AMENDED, redone, then the hull) both for its bottom as one surface tip to tip (see there)

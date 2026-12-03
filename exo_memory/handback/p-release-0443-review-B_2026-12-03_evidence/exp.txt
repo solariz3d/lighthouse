@@ -1,0 +1,17 @@
+== tip ccd7791
+F1-bowl-default-lap-closed.core2.json closed: ai 3e5a2909f9debece 23024 B, 250 pts; first 0.000,0.000,0.000 last 0.000,0.000,-2.000; road ? m, first in null, last before end null; path keys lengthM,closed,twist,samples,step,starts
+F2-halfpipe-default-lap-closed.core2.json closed: ai 6cb89185abd26a32 23024 B, 250 pts; first 0.000,0.000,0.000 last 0.000,0.000,-2.000; road ? m, first in null, last before end null; path keys lengthM,closed,twist,samples,step,starts
+F6-bowl-r-brushed.core2.json: ERROR  buildPath: closed loop does not close (position 4.00e+2 m, tangent 0.00e+0)
+F5-flat-20m-bank-30.core2.json OPEN: ai 698e301205fe284b 3796 B, 41 pts; first 0.000,0.000,2.000 last 45.144,0.000,226.153; road ? m, first in null, last before end null; path keys lengthM,closed,twist,samples,step,starts outline.png 730x384 node 17035 B, app 1121817 B
+F7-hill-then-jump.core2.json OPEN: ai b063a04201f0885e 5084 B, 55 pts; first 0.000,0.000,2.000 last 0.000,-9.930,388.466; road ? m, first in null, last before end null; path keys lengthM,closed,twist,samples,step,starts outline.png 730x384 node 3741 B, app 1121817 B
+F8-mixed-families.core2.json OPEN: ai 283124296a3d90d9 4716 B, 51 pts; first 0.000,0.000,2.000 last 0.000,0.000,298.000; road ? m, first in null, last before end null; path keys lengthM,closed,twist,samples,step,starts outline.png 730x384 node 1898 B, app 1121817 B
+F3-bowl-narrow-12m-cap-binds.core2.json OPEN: ai 0067e0c912971d00 6556 B, 71 pts; first 0.000,0.000,2.000 last 204.312,0.000,284.586; road ? m, first in null, last before end null; path keys lengthM,closed,twist,samples,step,starts outline.png 730x384 node 25421 B, app 1121817 B
+== base 2406936
+F1-bowl-default-lap-closed.core2.json closed: ai 3e5a2909f9debece 23024 B, 250 pts; first 0.000,0.000,0.000 last 0.000,0.000,-2.000; road ? m, first in null, last before end null; path keys lengthM,closed,twist,samples,step,starts
+F2-halfpipe-default-lap-closed.core2.json closed: ai 6cb89185abd26a32 23024 B, 250 pts; first 0.000,0.000,0.000 last 0.000,0.000,-2.000; road ? m, first in null, last before end null; path keys lengthM,closed,twist,samples,step,starts
+F6-bowl-r-brushed.core2.json: ERROR  buildPath: closed loop does not close (position 4.00e+2 m, tangent 0.00e+0)
+F5-flat-20m-bank-30.core2.json OPEN: ai 5478aaa841e593f8 3796 B, 41 pts; first 0.000,0.000,0.000 last 46.569,0.000,227.555; road ? m, first in null, last before end null; path keys lengthM,closed,twist,samples,step,starts outline.png 365x192 node 760 B, app 280600 B
+F7-hill-then-jump.core2.json OPEN: ai ba009af76ae44596 5084 B, 55 pts; first 0.000,0.000,0.000 last 0.000,-9.930,388.466; road ? m, first in null, last before end null; path keys lengthM,closed,twist,samples,step,starts outline.png 365x192 node 665 B, app 280600 B
+F8-mixed-families.core2.json OPEN: ai 74fc17d4f8d72024 4716 B, 51 pts; first 0.000,0.000,0.000 last 0.000,0.000,300.000; road ? m, first in null, last before end null; path keys lengthM,closed,twist,samples,step,starts outline.png 365x192 node 727 B, app 280600 B
+F3-bowl-narrow-12m-cap-binds.core2.json OPEN: ai 0501990728776438 6556 B, 71 pts; first 0.000,0.000,0.000 last 205.567,0.000,286.142; road ? m, first in null, last before end null; path keys lengthM,closed,twist,samples,step,starts outline.png 365x192 node 820 B, app 280600 B
+DONE

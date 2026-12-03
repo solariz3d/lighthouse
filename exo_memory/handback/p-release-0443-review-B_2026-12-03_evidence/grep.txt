@@ -1,0 +1,10 @@
+scanned: 1063 added lines, 120 message and notes lines; controls caught 10 of 10
+hits 6
+  account | added README.md | [v0.4.43 release](https://github.com/solariz3d/t180-track-builder/releases/tag/v0.4.43). What changed since 0.2.2 is listed under
+  email | message d560451 | Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  email | message 9687119 | Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  email | message d6664bf | Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  email | message cd630a5 | Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  email | message ccd7791 | Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+5-word net: 326 quoted runs from the t180 briefs, 15265 five-word runs; 13030 runs scanned; shared 0
+net control caught: [33mtrue[39m

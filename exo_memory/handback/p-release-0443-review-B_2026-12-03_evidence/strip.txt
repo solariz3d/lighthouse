@@ -1,0 +1,17 @@
+app/test/export-isolated-page.test.js: stripped 164 lines, byte-equal
+app/test/export-isolated.test.js: stripped 313 lines, byte-equal
+src/export/ailine.js: stripped 248 lines, byte-equal
+src/export/lightmap.js: stripped 445 lines, byte-equal
+src/export/trackfiles.js: stripped 242 lines, byte-equal
+test/ailine_vertical.test.js: stripped 210 lines, 4 differ
+   182: - test('L283: an open line\'s first point has road all round it (F7, a hill and a jump, test export): AC\'s look from it, which can point any way, finds road', () => {
+      + test('an open line\'s first point has road all round it (F7, a hill and a jump, test export): AC\'s look from it, which can point any way, finds road', () => {
+   187: - test('L283: both ends of an open line have road all round them (F5, a flat road banked 30°, test export)', () => {
+      + test('both ends of an open line have road all round them (F5, a flat road banked 30°, test export)', () => {
+   193: - test('L283: an open line starts and ends on stations END_IN_M (1.5 m) into its road, and a closed line keeps its first station', () => {
+      + test('an open line starts and ends on stations END_IN_M (1.5 m) into its road, and a closed line keeps its first station', () => {
+   205: - test('L283: an open road too short to hold a line 1.5 m in from both ends is refused by name, TOO_SHORT', () => {
+      + test('an open road too short to hold a line 1.5 m in from both ends is refused by name, TOO_SHORT', () => {
+test/ailine_vertical_mutation.test.js: stripped 77 lines, byte-equal
+test/trackfiles.test.js: stripped 211 lines, byte-equal
+changed files 8, byte-equal stripped 7
