@@ -2803,3 +2803,19 @@ his replay, by E's method ported):
 - **Added 07:2x:** A's ring for track 6 was delivered at 07:24 with git-blob 57e31bbc, the 62-line version collated at 07:1x. The
   file is now git-blob e4b98bbb, whose first 62 lines are that version (tested in the command that wrote this line) and whose
   added section, his window at the lip, is collated at 07:2x. Its NEXT (the three-cap lap) is done and scored.
+
+## Seen 07:25, before E's scoring: run 1 keeps no 2 s straight window, and what the 2b lines are read on
+
+- **E's raw output** `C:\consonance-scratch\e-l286\runs\drift-2b.wiggle2.json` (written 07:25:00; settings WIN_S 2, STEADY 2; read by
+  the librarian for its shape and counts only): **straight windows 0**; steady curves 23 over 4.86 km; 21 windows dropped as
+  curve; D1's pairs on straights 0. Run 6 on the same track kept 3.
+- **So at 2 s the librarian's 5° line is NOT DECIDED, by its own clause** (fewer than 3 straight windows). B's D2 for 2b, D2b and
+  D1 on straights have no data there either. It is not counted as a hold for anyone.
+- **Ruled now, before this seat has read any 1 s figure from run 1:**
+  - the 2b lines are read on **1 s windows at the same 2° gate**, the measure P used for his lap ("Collated 07:2x (3)"), on run 6
+    (the baseline, re-read), run 1, run 2 and run 3 alike;
+  - **the 5° line is not carried over to 1 s.** It was set against 2 s figures and stays not decided;
+  - the librarian's line for run 2 (the largest nose swing on 2b's straights under half of run 1's) is read on the 1 s windows;
+  - B keeps or restates D2 and D2b for 1 s before run 2, as B rules;
+  - **if 1 s keeps fewer than 3 straight windows on a run too,** the wiggle on 2b is read from B's loop fit (`fit203.js` uses
+    straight rows, not windows) and by his eyes on L-S1, and no window line is scored there.
