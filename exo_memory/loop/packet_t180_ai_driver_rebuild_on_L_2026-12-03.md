@@ -3097,3 +3097,23 @@ with the same digest. The map gate's "40 source files" is the builder checkout s
 - **Added 07:43:** P's ring for his own straights was delivered at 07:42 (sent 07:21) with git-blob 9d58c179; the file's first 84 lines still hash to it (now 109 lines), read whole and collated in "Collated 07:2x (3)". Its NEXT is done: his 1.0 / 2.6° and 0.022 m stand beside run 1 in "Collated 07:3x" and beside run 2 in "Collated 07:4x". Nothing changes.
 - **Added 07:43:** E's ring for the drift car on the oval was delivered at 07:42 (sent 07:23) with git-blob 48aeb687; the file's first 2,146 lines still hash to it, read and collated in "Collated 07:2x (3)". Nothing changes. The oval run on the car that stands (E's "run 3 still owed") was not run tonight and is not in next session's order; it is ruled after the L-S1 run on `carout-rx`.
 - **Added 07:44:** B's ring for the damping car's lines was delivered at 07:43 (sent 07:23) with git-blob 1c082aa2 (120 lines). That version was not hashed when read; set against the file's first 120 lines now, 2 diff lines differ (the mended SOURCES line and what follows from it). The lines it carries (DM1 to DM3 on 2b) were read at git-blob 213a1a08 and are superseded: **withdrawn on 2b by "Ruled 07:3x" and by B's own "ADDED 13:4xZ (2)"**; `carout-damp` and `carout-merge` are set aside. Nothing changes.
+
+## Collated 07:4x (3): C's flight target restated against the landing road, and R5 registered
+
+C, `handback/p-l286-flight-control-design-C_2026-12-03.md`, git-blob 7991cf36, 412 lines; its section "ADDED 13:1xZ" read (lines 313
+to 402; the ten lines of pointers after are not read). Its ring was delivered at 07:43 (sent 07:24) with the same digest. The
+withdrawal of −9 it carries is collated in "Collated 07:3x (2)".
+- **His two jumps share the end, not the middle.** Body − path in mid-flight: 10.3° under at most on L-S4, 4.0 to 4.9° under
+  and held on L-S2. Body − road at contact: −7.5° and −6.4°. Path − road at contact: about 2° and −1.7°. Body rate at
+  contact: about −12 and −14°/s.
+- **So C's target is the touch-down state against the landing road:** body − road −7° ± 4°; |q| under 15°/s; path − road within
+  4°. **"About 10° under the path" is withdrawn as a target** by C; the middle is free inside his limits (never more than 10.5°
+  under the path; entered at no more than 50°/s; the last 0.15 s at no more than 15°/s). C's reason: a target against the road
+  is one number for both jumps; a target against the path would be a number per jump, which C's own abuse condition forbids.
+- **R5, registered before any run on track 6, verbatim:** "At each of his samples from 0.33 to 1.49 s, by time from the lip,
+  car 1's body − path is within ±4° of his." (ten values: −0.91, −2.60, −4.10, −4.89, −4.81, −4.48, −4.39, −4.20, −3.97, −4.76)
+  "At touch-down ... body − road between −11° and −3° (his −6.4°); |q| under 15°/s (his about 14); path − road within 4° (his
+  −1.7°)." "No second flight: R3's rule." "**If R5 fails on more than one crossing in four** with the lip in the window, the
+  controller does not fly L-S2's jump as he does. That failure is the controller's." Void outside 429.4 to 474.6 km/h at the
+  lip, or if track 6 is not A's replica (CSV sha256 `66fd0bf46a7ba7b2`).
+- R5 is scored with the controller on. **The controller is not built** (C's stop note). Nothing changes in the order.
