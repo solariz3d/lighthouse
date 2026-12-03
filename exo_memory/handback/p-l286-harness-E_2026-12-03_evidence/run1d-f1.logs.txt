@@ -1,0 +1,15 @@
+== CSP log: load, crash, resize, the app's reload
+598:   10f8     M 💬 Loading finished in 4 seconds
+633:   f55e     M 🚀 Reloading Lua script [App: E L286 harness]: 1581.60 μs
+== CSP log: last 8 lines
+   f5ba     M ✅ Extended replay: `EXT_PERCAR_v7:1` compressed from 204 KB to 42 KB, total frames: 1941
+   f5ba     M ✅ Add bytes: EXT_EXTRASTREAM_v1, 59 bytes
+   f5bb     M ✅ Add bytes: EXT_EXTRASTREAM_v1, 4754 bytes
+   f5bb     M ✅ Add bytes: EXT_EXTRASTREAM_v1, 59 bytes
+   f5bb     M ✅ Add bytes: EXT_EXTRASTREAM_v1, 29 bytes
+   f5bb     M ✅ Add bytes: EXT_EXTRASTREAM_v1, 29 bytes
+   f5bb     M ✅ Add bytes: EXT_EXTRASTREAM_v1, 2698 bytes
+   f5bb     M ✅ Replay extra recorder: closing
+== AC log: last 2 lines
+km_per_liter: 350.141998 lap_eval: 0.004258  , evaluator: 0.000000 (guess: 30.000000), length:1490.964600
+CLEAN EXIT
