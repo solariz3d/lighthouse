@@ -108,3 +108,16 @@ Track A is not on L, and B was never a builder track. So the first runs are thes
   replay RACE=2; no app state file under `cfg/extension/state/lua/app`.
 - **Run 1 is ready.** It waits for 0.4.43 to be out and installed, then for his word. No ring to the chair for this: nothing is to be
   dispatched until then. It rides the release ring.
+
+## Ruled 01:3x: run 1 may go in the gap after P's suite, not only after the release (he is back at 01:26)
+- **Read at 01:27 (P's `suite2/suite.tap`):** 4,440 results after 46 minutes. Earlier whole suites on L ran 5,129 to 5,452 results in 46
+  to 63 minutes (the `duration_ms` lines of P's l270, l272 and l275 TAPs). inferred: about 10 to 15 minutes are left.
+- **Not ok so far, 8:** three are TODO rows (24, 327, 2450). Five are timing rows: 326 (D642, known at its bar on L), 899, 903, 904 and
+  1644. No functional red. P reads the four unknown timing rows against 2406936 under one exclusive hold, as the release packet says.
+- **So the release is still some way off after the suite** (the timing read, the build, the publish, the install). Run 1 takes about
+  five minutes. It goes first if he says go:
+  - when the suite ends, P does its light steps (the one phrase, the CHANGELOG tests) and then **asks the chair before any exclusive
+    hold or build**;
+  - if he has said go, E runs run 1 then, and P's heavy steps start when AC has closed and E's restore compare is SAME;
+  - if he has not, P goes on at once and run 1 waits for the release as before.
+- The standing rule holds either way: no heavy run while AC runs.
