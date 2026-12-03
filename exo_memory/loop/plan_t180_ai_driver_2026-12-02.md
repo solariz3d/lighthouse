@@ -209,3 +209,15 @@ lap, and the line search resumes on a calibrated car (A §5's first measurement)
 - **The first test:** run 8, the 30 m jump of the ladder (packet, "Ruled 05:5x"), with a registered line on where it lands.
 - Loops and corkscrews keep the car on the road, where the driver steers and the profile's floors apply. They are tested by ladder
   tracks 4 and 4b and by his own lap.
+- **Added 06:0x, how he flies a jump (his words, 05:59, `briefs/t180_export_ai_line.md`):** "the aero is dictated by the flight control
+  setting in tune, as well, the turbine when pressed pushes the car down in the air ... Usually each track with jumps makes you lock
+  in an aero setting, then if it needs, you use the turbine to modulate your pitch to land as smooth as possible".
+  - **What it changes:** a jump is not one equation solved before the run. The flight depends on a setting in the tune and on
+    what the driver does with the turbine in the air. The driver as built holds its take-off pedals and does nothing in a flight
+    (`handback/p-l286-air-B_2026-12-03.md`, items 2 and 5).
+  - **Against B's read of the code:** B has the jet pushing along the nose and nothing holding pitch. His "pushes the car down"
+    is not in that read: where the jet's force is applied, and what the flight control item changes, are not read yet.
+  - **The direction, the librarian's, not built and not weighed against a run:** the AI flies a jump the way he does, by feedback.
+    It reads its own pitch each step, knows the landing's slope from the line's rows ahead, and works the turbine to meet it. The
+    take-off window stays as the entry condition. The tune's flight control setting is an input, with the top speed (P8, P9).
+  - **The reference is his own flight:** his throttle and pitch through a jump, recorded, is what the AI's is held against.

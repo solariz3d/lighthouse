@@ -1148,3 +1148,24 @@ can do anything".
   their width is the walk's, not measured by a car), before the driver is blamed.
 - The model's car is the builder's as it stands (970 km/h, thrust 1.2). His tunes for this track are on L; they are not used
   until P8.
+
+## Ruled 06:0x, at his word on how a jump is flown: the record gains pitch, the car's flight control is read, and his own jump is the reference
+
+His words, 05:59 (`briefs/t180_export_ai_line.md`): "well see, this is a hard equation to get right, the aero is dictated by the flight
+control setting in tune, as well, the turbine when pressed pushes the car down in the air, with the right aero and modulating the
+turbine, that is how you get the right feel for each jump. Usually each track with jumps makes you lock in an aero setting, then if
+it needs, you use the turbine to modulate your pitch to land as smooth as possible".
+- **Run 8 goes as ruled.** It shows what the driver's "hold the pedals" rule does on a real jump, which is the baseline.
+- **E:** the recorder gains each car's pitch and roll (from the car's look and up vectors), with the 200 to 209 columns if run 8
+  has not started, otherwise before the next jump run. With them B's line 1 no longer has to leave the jet's lift and the aero
+  untold apart.
+- **C (idle; a read of the car's files in B's scratch, cites with lines, no car code in the file), tier check-it:**
+  1. where the jet's force is applied on the car and in what direction, and so what pressing the turbine does to the car's
+     pitch and height in the air. He says it pushes the car down; B's read has it along the nose;
+  2. the tune's flight control item: its id, what it changes (the aero, or something in the script), its range and default, and
+     which value the AI's car runs with today;
+  3. what the car's script gives a driver to work with in a flight: its own pitch and rate, and any control besides the gas.
+  Ring the librarian.
+- **Asked of him:** to take the test jump himself in a run, the way he normally would. His throttle and pitch through the air
+  are then in the record, and they are the reference for the AI's.
+- **Not built:** a pitch controller for the flight. It is designed after run 8's record and C's read, with registered lines.
