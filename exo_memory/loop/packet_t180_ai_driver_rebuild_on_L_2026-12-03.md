@@ -2361,3 +2361,6 @@ yet rung). The rest of that section stands, except that the capped-grip lap move
   the ledge.
 - **If a line of B's fires, the R runs stay on today's R0 car** and B reads the extent first.
 - **Then, as ruled:** the two drift runs, and the R runs once track 6 exists.
+- **Added 07:0x:** B's ring for "ADDED 12:5xZ (4)" and "Moved 12:5xZ" was delivered at 07:01 with git-blob 2530481a, the version
+  collated at 06:5x (tested in the command that wrote this line). Its NEXT (which car the first L-S1 run drives) is answered:
+  `carout-pbrunup`, ruled at 06:5x and again at 07:0x.
