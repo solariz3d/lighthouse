@@ -630,6 +630,10 @@ dl.glossary dd { margin: 0 0 0 16px; color: var(--text); font-size: 13.5px; }
 .cs-table { border-collapse: collapse; margin: 12px 0; width: 100%; }
 .cs-table th, .cs-table td { text-align: left; padding: 4px 10px; border-bottom: 1px solid #1c2230; vertical-align: top; }
 .cs-table tr.cs-cut td { color: #5EEAD4; }
+/* Three row states (close-small.js rowState): fine is muted; a seat over the limit but cold, which the button leaves alone, is lit. */
+.cs-table tr.cs-fine td { color: #8b95a7; }
+.cs-table tr.cs-cold td { color: var(--amber); background: rgba(242, 184, 128, 0.08); }
+.cs-table tr:is(.cs-fine, .cs-cold, .cs-cut) td:not(:last-child) { white-space: nowrap; }
 /* L221 · the run, seat by seat: done in the cut colour, failed in the warning colour, waiting muted. */
 .cs-summary { font-size: 15px; margin: 10px 0 4px; }
 .cs-table tr.cs-done td { color: #5EEAD4; }
