@@ -220,3 +220,9 @@ His words, 00:55 to 00:57 (verbatim in `briefs/lighthouse_the_room.md`): "what, 
   `settings.json.bak-20261203-before-tier-gate`; both files equal to the repo by `cmp`). D applies nothing for this.
 - For D's packets: a check-it packet that asks for seeded faults is the same over-testing the gate was built against. L's AI rebuild
   packet did it (the librarian's miss, 12-03). `loop/packet_t180_suite_time_2026-12-03.md` is the plan for the suite's own time.
+
+## 2026-12-03 02:5x, two things for D
+- **Correction to the 01:0x entry above:** `cut_at_handback` in `~/.consonance.json` is read from the file at each use
+  (`consonance/src-tauri/src/main.rs:16128`), not at the next app launch. O and P are on L's list and take effect now.
+- **Open room job, not dispatched:** `loop/packet_room_compact_panel_says_nothing_2026-12-03.md` (his "it doesnt say it needs to, hella
+  bugged"). The panel shows a 935k cold seat as a plain "skip". Presentation only. It rides the next app build on either machine.
