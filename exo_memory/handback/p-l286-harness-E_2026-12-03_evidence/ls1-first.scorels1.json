@@ -1,0 +1,67 @@
+{
+ "rows_by": "position",
+ "unknowns": {
+  "ai_car_placed": {
+   "car1_samples": 1469,
+   "ai_flag": 1,
+   "first_sample_t": 0.097
+  },
+  "crash": {
+   "csp_crash_lines": 0,
+   "ac_crash_lines": [
+    "DEBUG TIMER: AISpline::calculateNormals:0.000600"
+   ],
+   "end": "NO END LINE"
+  },
+  "spawn": {
+   "ac_lines": [
+    "goToSpawnPosition PIT",
+    "goToSpawnPosition PIT"
+   ],
+   "first_row": 12,
+   "first_off_m": 2.863,
+   "first_kmh": 0.519
+  },
+  "lap_count": {
+   "lap_events": []
+  },
+  "header": {
+   "ai_line": "false",
+   "track_m": "0.000"
+  }
+ },
+ "librarian_065": {
+  "car1_first_moves_t": 11.212,
+  "car1_last_sample_t": 149.989,
+  "driven_s": 138.8,
+  "odo_m": 15966,
+  "crashed": false,
+  "verdict": "WRONG (car 1 drove 30 s)"
+ },
+ "crossings": [],
+ "j3": {
+  "rows": "5622-12764",
+  "rows_from": "car 1 roll beyond 90",
+  "samples": 638,
+  "rolled_beyond_90": 75,
+  "no_wheel_loaded": 102,
+  "ground_ray_minus1": 5,
+  "fires": true
+ },
+ "laps": [
+  {
+   "lap": 1,
+   "complete": false,
+   "ac_s": null,
+   "skill": 0.6,
+   "unloaded_run_max_s": 4.78,
+   "at_row": 12922,
+   "tows": [],
+   "left_road": true,
+   "off_m_max": 3.94
+  }
+ ],
+ "a_samples_car1": 5186,
+ "csp_offset_s": null,
+ "tow_lines": []
+}
