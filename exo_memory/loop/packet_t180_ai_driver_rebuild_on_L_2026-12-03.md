@@ -2551,3 +2551,8 @@ B rules both wordings wrong, its own; **neither is re-scored on run 9b.** Reword
 - **Added 07:1x:** B's ring for the extent car was delivered at 07:10 with git-blob baa347ee, the version collated at 07:0x
   (tested in the command that wrote this line). Its NEXT is answered there: B's corrected line 1 stands as registered, and
   the first run of `carout-fx` is the ledge with a pit lane. E's status line says that run is already in AC.
+- **Added 07:1x:** A's ring for the pit-lane ladder was delivered at 07:11 with git-blob 3269317b, the version collated at 07:0x
+  (tested in the command that wrote this line). E has the folder (ruled 07:0x).
+  - **The ring's map-gate note ("40 source file(s) created or deleted") is not A's doing,** checked: the builder checkout it
+    names is on its local `main` at 3b33b38 (dated 11-10), an ancestor of the AI branch's 5d10860 that A named as its base; the
+    gate compared the two. That checkout has 0 uncommitted files.
