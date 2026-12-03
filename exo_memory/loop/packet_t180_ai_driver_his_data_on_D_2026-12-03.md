@@ -102,3 +102,9 @@ The builder's jump rule, which gives L-S2's jump no window (`handback/p-l286-tra
 - (b) His body pitch at touch-down is within 5° of the landing surface's slope ("land as smooth as possible", his 05:59).
 - (c) Any yaw at touch-down points the way the after-landing line needs, not along the ramp.
 If (a) or (c) fails on TH, the rule is wrong as stated, or TH's jump has no next corner to set up (say which).
+
+## Collated 12:1x (2): Part 2b (O, `handback/p-d692-p2b-O_2026-12-03.md`; ring's git-blob 0f308a97 was before O's "Amended 12:1x" section, now b958fd53, read whole)
+- **A law, not a table:** a tune's top speed is its 6th gear × final drive at the 9,200 rpm limiter, with the tyre's radius growing with wheel speed (`tyres.ini` RADIUS_ANGULAR_K 0.057). It is checked against 7 measured cases to within 1 % (L's stock 646 km/h: the law gives 650.6). The gearing lists come from the car's v0.12.0 source (the installed `data.acd` matches L's).
+- His top-speed gearing (both picks) is the longest the car allows, 1.538, i.e. **971.3 km/h**. L-S2's "1" allows 822.8 (his 792.3 is under it). The technical tunes ("new 2") allow 663 to 700. The stock gearing allows 650.6.
+- WING_1 is the Stabilizer Angle, the one item on the flight-control tab (−10 to 30). His values run from −5 to +2 by track.
+OUTPUT → NEXT: changed — the AI's speed cap per track can be computed from whichever tune he names, by one rule, instead of being measured per track (the AI car is not moved through its gearbox, so the cap must come from this). For L: put `cap = limiter speed of his tune for that track` into the profile.
