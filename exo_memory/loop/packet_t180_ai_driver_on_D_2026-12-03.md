@@ -190,3 +190,11 @@ NEXT: chair sends B (pit exit), A (pit boxes beside the lane, box 0 at the entry
 - P's correction: `kickdetect.js`'s header says "non-air frames", while its code searches every row to the lip. The port follows the code; kickdetect is unchanged (e5db1fe5).
 OUTPUT → NEXT: unchanged — P7 is ready as ordered, and the install is his word.
 NEXT: librarian asks him for the install word now; on a yes, P copies `practice/jump_practice/` into his `apps/lua/` with AC closed, and he opens "Jump practice" on his next practice.
+
+## Collated 13:5x (3): P2c (A, `handback/p-d693-p2c-A_2026-12-03.md` at 1ccf83654, git-blob bb3f99d4 matches): GREEN, with one deviation named and accepted
+- **The pit line now passes every box 4.00 m to the road side in plan (4.27 m in 3D), on all 36 boxes of the nine exports.** Run 1's line ran straight over them. Done without a builder change: the lane is exported 12 m wide (a document field, allowed 2-30), and the drive line runs at w/3 toward the road. That leaves 2 m body to body between a parked car and a passing one. CSV and `fast_lane.ai` are byte-equal to P2's on all nine.
+- **E's gate at 703ddac** (the player's box off the pit lane): the new exports pass 18 of 18 (1 and 3 AI cars); P2b's kept exports are refused 18 of 18 ("AC_PIT_0 is 1.5 m from the pit lane's drive line"). That is the red, from the old exports.
+- **Deviation, A's own words:** box 0 is the entry end of the ROW, not of the LANE. The builder centres the row and has no field to move it. **Accepted:** an AI car leaving box 1-3 forward never passes box 0. A car coming down the whole lane (one that pits, or one reversing as in run 1) passes it 4 m to the side, not over it. B's fix removes the reversal.
+- P2b's exports are kept in `a-d693/out_p2b_kept/` until run 2 is green.
+OUTPUT → NEXT: unchanged — A's part is green, and run 2 still waits on B (pit exit) and E (settings snapshot).
+NEXT: chair sends run 2 when B and E have both rung green; A is free.
