@@ -1,0 +1,4 @@
+
+dream-watch: 42 passed, 1 failed
+  FAIL  E2E: a lineage line that is the log's last line is not a skip: the skip before it is read, and nothing prints
+    the lineage line is not the runner's last act

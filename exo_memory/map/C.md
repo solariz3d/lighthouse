@@ -2173,3 +2173,7 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 ## 2026-12-03 — L289: the dream watcher's call to buildLine dropped the log's last event, so the 2026-08-24 deliberate-skip exemption ran only in unit rows; passing lastEvent and lastReason (branch dream-watch-skip-line 4ad5d21b2) makes a last "skip: someone is here" silent end to end (red 41/42, then 42/42), while a last "cycle start" still reports the stall; the installed hook is still the old file until a landing
 - Evidence: `exo_memory/handback/p-dream-watch-skip-line_2026-12-03_evidence/red_41of42.txt`, `green_42of42.txt`.
 - Hand-back: `exo_memory/handback/p-dream-watch-skip-line_2026-12-03.md`
+
+## 2026-12-03 — L289 landed: the dream watcher's last-event pattern read "skipped" in the runner's lineage line as a skip; requiring "skip:" fixes it (red 42/43, then 43/43); both commits fast-forwarded onto room main (9396fe289, d29711b21), the installed ~/.claude/shell/dream-watch.js replaced by dev/shell/install.ps1 -Only and read back equal to the repo (ceb74f46…), settings untouched; room main pushed at 96f3daacf (push-gate allow, ls-remote read back); one breach: the landed-tip test ran while acs.exe was up
+- Evidence: `exo_memory/handback/p-dream-watch-skip-line_2026-12-03_evidence/followup_red_42of43.txt`, `followup_green_43of43.txt`, `landed_tip_43of43.txt`.
+- Hand-back: `exo_memory/handback/p-dream-watch-skip-line_2026-12-03.md` §2
