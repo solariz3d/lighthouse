@@ -1,0 +1,16 @@
+# Brief: a home for T-180s (the launcher), his idea, 2026-12-03 (D)
+
+His words, verbatim, in order:
+- 13:18: "but wait so whats your plan for like, how it is utilized in content manager, is it a csp addon? Or are we going to incorporate our own launcher from track builder itself, it could be cool, it isnt its own, just like a wrapper or front that then accesses content manager"
+- 13:23: the single screen, kept in `briefs/t180_export_ai_line.md` (13:23).
+- 13:26: "But see this changes the scope of the project a bit, it should be T-180 Launcher or a name for it, then inside of it it also has the track builder, but then it becomes a home for t-180s ontop of content manager, I even rememebred, and had the idea for skin making for the cars, since the UV mapping or whatever the fuck they yapp about is very hard to make skins unfolding the texture or whatever idk how it works, but if we can create a way to simplify the process as well for skin and livery making for the t-180s, that can be a thing too, even a dedicated track texture maker. It will be all packaged together, do you like that idea>"
+
+## The shape (state; his to change)
+One app, a home for T-180s, sitting on top of Content Manager (CM does settings, content install, CSP and the online lobby):
+1. the single screen: car, track, time, weather, AI count and tier, Go through CM's link; results, media, content;
+2. the Track Builder, inside it;
+3. the AI driver: "Race the AI", and "Install AI car" built from the player's own installed car;
+4. a livery maker: paint on the 3D car and have it projected onto the texture, so nobody unfolds UVs by hand;
+5. a track texture maker.
+Name: his ("T-180 Launcher or a name for it"). Not started. Proposed order in `loop/packet_t180_ai_driver_on_D_2026-12-03.md`, "Heard 13:23".
+Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template made from the author's textures is to be read before any release.
