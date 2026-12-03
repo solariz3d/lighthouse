@@ -2761,3 +2761,42 @@ TIER: check it — seen at once: yes; cheap to undo: yes.
   (the file's first 1,948 lines still hash to it; tested in the command that wrote this line). Its question, whether a second
   L-S1 run goes before the drift runs, is answered by "Ruled 07:2x" and "Ruled 07:2x (2)": after the three 2b runs, on the
   merged car.
+
+## Collated 07:2x (3): the drift car on the oval (E), and his own straights as the bar (P)
+
+**The drift car on the oval** (E, `handback/p-l286-harness-E_2026-12-03.md`, "ADDED 13:2xZ (3)", lines 2077 to 2146 read at git-blob
+48aeb687: E's working copy, one line ahead of its commit ef07dc67, the scorer's digest filled in; the first 2,076 lines tested
+equal to the version collated above). It ran under the order that stood before "Ruled 07:2x" (started 13:15:32Z; E did not
+close his game). 4 laps, clean exit, restore SAME and SAME. Scorer `scoredrift.js` `19b059902208a67d`, which reproduces B's
+run 6 and run 7 figures first.
+- **B's drift line 2 holds:** the largest turn-in slide at 0.80 is 28.5° (the head's car, run 7: 65.1°).
+- **The spin at 1.00 is gone:** peak slide 40.7 to 40.8° at each turn-in (run 7: 104.9 to 113.4°).
+- **The slide now follows what is asked:** in the ends at 0.80, 12.8° against 12.2° commanded (run 7: 36.3° against 11.1°).
+- B's line 4 (the stop rule) holds; nothing leaves the road; no stuck or tow line.
+- **D1 holds:** −88.1° per unit of channel 203 on straights (the head's car: −188, −180, −154). **D2 holds on the oval at 0.80:**
+  0.56°. Per lap, the straights' largest nose swing: 0.56° (0.80), 4.91° (0.90), 8.13° and 12.2° (1.00); run 7: 6.6 to 13.5°.
+- Median end speed at 1.00: 333.0 km/h (run 7: 309.7).
+- **The recorder:** the every-frame lines work (52,475 lines for car 1 in 222 s, one every 0.004 s). Every sample line now ends
+  with each wheel's suspension travel (app `e9484731f58156bc`; tests 75 of 75, written red first). `wiggle.js` is
+  `bf624428592f5399`. **Run 1 (2b on `carout-drift`) started at 13:22:03Z.**
+
+**His own car on L-S1's straights** (P, `handback/p-l286-wiggle-his-P_2026-12-03.md`, git-blob 9d58c179, 84 lines; read whole; from
+his replay, by E's method ported):
+- **By E's settings exactly (2 s windows, heading steady within 2°) his lap keeps no window,** so the bar is not decided at 2 s.
+  P gives two labelled variants.
+- **1 s windows, 15 straights at 426 to 748 km/h: his nose against travel swings 1.0° at the median, 2.6° at the 90th
+  percentile.** One window reads 6.6°: the jump's landing. His three slowest straights, in car 1's speed range, read 2.5°, 2.1°
+  and 0.6°. 2 s windows at a 6° gate: 1.3° and 1.9°.
+- **His wheels' travel, read from the wheel centres in the replay: 0.022 m peak to peak per wheel at the median on straights,
+  0.093 m at the 90th percentile;** 0.43 to 0.53 m at the jump's landing. Over the lap each wheel stays within −0.22 to +0.29 m.
+- Not known: his steer in those windows, and whether a 1 Hz swing is in him at all.
+- **Beside car 1 on the same track (E, 2 s windows): 6.1 to 31.2°.** The window lengths differ, and P says so.
+
+**Ruled with it (it rides E's next ring, no ring of its own):**
+- **The bar for car 1's straights is his:** the nose within 2.6° and each wheel's travel within 0.093 m, both at the 90th
+  percentile of 1 s straight windows. E reports car 1's 1 s windows beside its 2 s ones from run 1 on, so the two are read on
+  one measure.
+- **The oval is done for the drift car** (B's line 2 scored); no run 3 on the oval is owed unless a later car's line needs it.
+- **A catch on this seat's own check:** the first write of this section was refused by its own test. The digest tested
+  (ef07dc67) was read six seconds before E changed one line; the text read was the newer one. Nothing was written, and the
+  test was re-run on the version actually read.
