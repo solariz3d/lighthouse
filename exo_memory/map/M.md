@@ -1277,3 +1277,4 @@ the model catching its own move in context, rather than steering from outside. N
   `C:\consonance-scratch\a-l286-exports-mirror\`.
 - 2026-12-03 07:1x: the animation work also lives in `github.com/solariz3d/carry-the-flame` (L: `C:\Consonance\carry-the-flame`;
   `MANIFEST.tsv` maps each file to its lighthouse source). Lighthouse still holds the originals.
+- 2026-12-03 07:3x: two instruments this seat should have run first. (1) Before holding a push over a name, grep origin for it: `git grep -l -i '<name>' origin/main -- exo_memory | wc -l` gave 214 for three track names I had treated as not yet public. (2) When panes are appending to a file, test the lines that were read (`head -N <file> | git hash-object --stdin`), not the whole file; a whole-file test refused a correct write three times in six minutes. Detail: `librarian/2026-12-03.laptop.md`, "07:3x (L), the close".

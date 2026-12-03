@@ -2926,3 +2926,100 @@ anything he could see. It is the oval again: the track that is easy to run is no
 - **A check for every pane, from B's catch:** a patch that applies "with no conflict" has proved nothing about where its lines
   landed. Where a car is rebased, the place of each changed function is checked, as `placecheck.js` does.
 - The put-back hand-back as read for the correction above: `handback/p-l286-putback-B_2026-12-03.md`, git-blob e5017aee, 110 lines; only its "CORRECTION 13:4xZ" section was read.
+
+## Collated 07:3x (2): C withdraws −9; the ledge's fall splits by track export; L-S1's three caps; B's cars and 1 s lines
+
+The lines read in each file were tested unchanged in the command that wrote this section (by the hash of the first N lines,
+because the panes were appending their stop notes). Three earlier writes of it were refused by a whole-file test; nothing was
+written then.
+
+**C's ring for the jack and track 6** was delivered at 07:31 with git-blob 12c134cc, the version collated at 07:2x. The file
+has since had five lines added at its head (197 lines, af37cbd5), read, which say **"the value for car 1 is −1, not −9"**.
+
+**His launch and the fall** (C, `handback/p-l286-launch-fall-C_2026-12-03.md`, git-blob c3050cda, 125 lines; read whole):
+- **The climb the ramp did not give is 4.9 m/s, not 3.6:** a parabola over his six climbing samples gives 21.3 m/s at the lip
+  against the ramp's 16.4 m/s, and **it began before the lip.** His suspension cannot give it; four jack rods for about 0.03 s
+  can. inferred by C: most likely the jack. No file shows his input.
+- **The car's own parts give his fall within about 0.3 g at every sample:** measured 2.65 g at 0.20 s rising to 3.98 g at 0.85
+  to 0.97 s; 3.51 g over the flight. The body's attitude sets it (about 0.24 g per degree of body under the path at 452 km/h);
+  the stabilizer acts through the attitude it trims to.
+- **Two of the librarian's figures at 07:1x are corrected by this:** "3.6 m/s" is 4.9 m/s, and "2.25 g on the way up" is 2.97 g
+  by the climbing samples' own parabola. C: "the extra climb is at the lip (item 1), not a lighter fall in the air."
+- **C's registered line for car 1 as it is today** (no jack, stabilizer 6, jet idle), verbatim: "at his lip speed (within 5% of
+  452 km/h), car 1 as it is today comes down PAST the landing road's descending face, on the dip's floor or the climb beyond
+  it." About 3.1 s in the air against his 1.5 s.
+- **−9 is WITHDRAWN by C; the value for car 1 without the jack is −1** (window −2 to 0; on the landing road in 39 of 48 cases).
+  −9 was computed from his launch, which has the jack's climb in it; at −9 car 1 comes down short in every case, and C's first
+  model hid it. C's lines for −1, verbatim: "at −1, car 1 comes down on the descending face on at least 3 of 4 crossings, about
+  1.9 s in the air; it is inside his whole band (attitude, rate and path) on at most one crossing in four." "If it comes down
+  short at −1 ... The search moves up by one click. If it comes down past at −1 ... The search moves down by one click."
+  - C: "the jack is not only a ledge tool. It changes which trim a jump allows."
+
+**C's R0 car and the ledge's three falls** (`handback/p-l286-r0-on-fx-C_2026-12-03.md`; lines 1 to 165 at git-blob 7130cfb4, and
+its "Where I stopped" section read at 07:36):
+- The R0 car is rebuilt on `carout-fx` (script `670803a0c1c04e5a`, car sha `907f5a36ea562f5b`), with a −1 copy
+  (`c-l286\carout-r0-t6m1\`). **C did NOT build a −9 copy:** the 07:2x ruling and its withdrawal crossed.
+- C's line in place of R1a's pair, verbatim: "between two settings one click apart, car 1's mean body − path from 0.3 s to
+  contact differs by 0.4 to 1.2°, **lower at the lower number**, on every crossing pair."
+- **The ledge's fall (4.67, 5.1 to 5.6, 5.9 to 6.5 g) splits by the track export, not by the car.** Runs 9 and 9b ran on A's
+  first export, the extent run on the pit-lane re-export; the CSV and AI line are byte-equal and **the road model differs**
+  (14.5 MB against 17.3 MB). The first halves of the flights agree; the second halves do not. inferred by C, not settled: the
+  suction reaches 2 m under the car, so a surface the pit-lane model adds near the gap pulls it down late.
+- **C ran B's `placecheck.js` on its own car,** and a companion that also reads calls inside `return`: every method and call of
+  C's sits as designed; B's misplaced put-back block is reproduced in it, from `carout-fx`. C, from its own check: "the R runs
+  should go on a car with the corrected detector and the extent." The same gate as the one ruled below.
+- C's stop note: the controller is NOT built; R0, R0b, R1 and R2 are NOT run; the rebuild on B's corrected car is eight named
+  steps, and the test file for track 6 is `c-l286\tests\t180_flight_test.t6.txt`.
+
+**L-S1 with three caps** (A, `handback/p-l286-cap3-ls1-A_2026-12-03.md`, git-blob 38809fc9, 73 lines; lines 1 to 60 read):
+- **146.086 s with his most (0.929 of his 157.230 s); 156.710 s with his 95th percentiles (0.997); 102.840 s uncapped (0.654).**
+- **The librarian's 07:2x (3) line, scored: FAILED.** Both shares are above 0.74 to 0.91. Its branch: "the share is the track's
+  and not his". A's other reading, said by A: with the floor rows left out the shares are at most 0.879 and 0.893, inside.
+- **Seen in the two tables together:** the capped shares differ by track (0.79 and 0.86 on L-S4; 0.93 and 1.00 on L-S1); **the
+  uncapped shares are close, 0.63 and 0.654.** Two tracks; an observation, not a rule.
+
+**B's cars and its 1 s lines** (`handback/p-l286-damp-B_2026-12-03.md`; lines 1 to 307 at git-blob 58ed4218, and its sections
+"ADDED 13:4xZ (2)" and "Where I stopped" read at 07:36):
+- **`carout-rx` is the car for the next L-S1 run:** rate + extent, NO damping; script `072b953f21717f42`, 1,053 lines; the
+  extent applied by anchored edits, not by `patch`. Every car's test is green on it; `placecheck.js` puts `checkPutBack` first
+  in the step; seeds 9 of 9. One seed survived B's first pass (the flight's clear at a put-back) and B added the test that
+  catches it.
+- `carout-damp` and `carout-merge` are set aside by B and offered for no run. The damping, if it is needed, is built on
+  `carout-rx`.
+- **B's 1 s lines for run 1, written without opening run 1** (base: run 6 through E's tool): "D2: ... over **15°**",
+  "D2-median (added): ... over **5°**", "D2b ... over **110° per unit**", D1 kept. **Scored by the librarian against E's run 1
+  figures above: D2 FIRES (16.36°), D2-median FIRES (12.75°), D2b FIRES (128.6), D1 holds (−107.5).** E's scoring is the master
+  when it lands.
+- **For the rate car, verbatim:** "R2: the largest 1 s nose swing on 2b's straight windows is over **6°**." "R2-median (added):
+  the median is over **2.0°**." Under 3 windows it falls back to R1. M1 for L-S1 is now at 1 s, its 10° unchanged.
+- **B rules drift line 3: it FIRES** (0.85 does not rise above 405 km/h). **B withdraws its attitude read's §2:** the plateau
+  near 400 km/h in 2b's ends is not the slide's scrub; halving the slide moved the speed by about the run-to-run scatter. What
+  holds the ends there is not read.
+- B, in its stop note: "The put-back detector has never run each step on any car driven so far. `carout-rate` (E's 2b run
+  tonight) is the first."
+
+## Ruled 07:3x (2), and the close at his word
+
+**His word, 07:32, verbatim:** "we are under the half hour mark before going home, do you think we can finish and commit all to
+relevant repos with hand offs before 8am?"
+
+- **WITHDRAWN, the librarian's 07:2x lines "R0 and R0b on track 6 run at −9" and "R1a's pair is −9 against −4 and its bar 3°".**
+  They rested on a value C withdrew eleven minutes after naming it. Nothing ran on them.
+- **R0 and R0b on track 6 run at −1; R1a folds into the search with C's one-click line.** **No car goes onto track 6 until it is
+  built on `carout-rx`** (the corrected put-back detector and the extent). The reason, held together from B's and C's files:
+  track 6 is where C's model expects bad landings at any setting but −2 to 0, a badly landed car is put back by the game, and
+  run 9's first attempt crashed the game after car 1 was put in a pit box.
+- **A:** name what the pit-lane export adds within 2 m under the car's line at the ledge's gap and landing lip, and on track 6.
+- **The skill share:** nothing is ruled from it. A share of his own limits does not carry from L-S4 to L-S1.
+- **THE CLOSE (rung to the chair at 07:34):** the 2b run on `carout-rate` is the last run tonight. No L-S1 and no track 6 run
+  tonight. Hard stop for every pane at 07:45, each with a "Where I stopped" section committed by named paths.
+- **Next session on L, in this order:** (1) L-S1 on `carout-rx`, sweep 0.60 / 0.05 / 0.70, left open to the jump, for his eyes,
+  with the wheels recorded beside his; (2) the damping on L-S1 only if (1) shows the wheels or the body moving more than his;
+  (3) C rebuilds the R0 car on `carout-rx`, then track 6 at −1.
+- **The push.** At 07:34 the librarian told the chair to hold the push: the room repo is PUBLIC (`gh repo view`, 07:33) and
+  unpushed history adds 4 lines naming another author's track, in 3 commits (one is the librarian's own, cb282d53c).
+  **Checked two minutes later: 214 files already on origin/main name those three tracks** (`git grep -l -i` for the three exact
+  names over `origin/main -- exo_memory`, 07:36). The push exposes no name that is not public already, so the hold is lifted,
+  given the chair's scan for keys and his email. The label rule stands for new files. A first count of 634 used a looser
+  pattern and is not the figure.
+- Digests at this write: B's file 02d1ae0a, 404 lines; C's R0 file d20f610c, 217 lines. The stop-note sections of both were read once at 07:36 and are not digest-tested.
