@@ -118,3 +118,14 @@ OUTPUT → NEXT: unchanged — an answer for him and for the gathering's questio
 Track label **N2-3** (his tune there is "new 2", saved 2026-08-20; O's R3 label T9). The track's meshes are dated 2026-08-16; all 4 of his replays on D are later (2026-08-21, 08-22, 09-05, 10-01), so all are the current geometry. Read every jump on the lap, not one, with B's method (`b-d692/`): per jump, lip state (line, heading, speed, pitch, yaw rate), pedals in the air, the body's yaw against the path, the landing (place across the road, bank, slope). Picture first, stays in scratch.
 **Score the registered rule ("Ruled 12:1x", lines a-c) on every jump here**, as worded, beside Part 4's TH. Where a jump has no turn within 300 m after it, say so instead of scoring (a) and (c).
 NEXT: chair sends Part 5 to B (free since Part 3) now; B rings the librarian with its hand-back and picture paths when done.
+
+## Collated 12:2x: Part 4 (P, `handback/p-d692-p4-P_2026-12-03.md`, read whole at git-blob bf665244; the ring carried no digest). Picture shown to him: https://claude.ai/artifact/5C9vTa4ifWVtgcG9YFFavB
+- TH's jump, 7 passes (night layout 09-13 and six no-dogbowls from August; the same kn5 in both layouts): lip 448-463 km/h at +9.4 to +10.8°, 1.41-1.64 s and 175-202 m in the air, touch-down level with the lip. Gas is off at the lip and back on for the last 0.15-0.6 s; **no brake in the air** (tail max 0.000); **no yaw** (body turn ≤3.5°, both ways; nose within 3.7° of the path at touch-down).
+- After it: ~200 m straight while the bank builds, then a right-hander banked 37-58°. Under braking there the nose points 42-69° right of the path at 250 m on all 7 passes. Wheels and heading field agree; the cause is his to say.
+- **The registered lines (Ruled 12:1x), scored by the librarian, since P's read began before they reached it:**
+  - (a) NOT SCORED: P gives no landing place across the road, and the next turn starts ~200-250 m after touch-down, after a straight.
+  - (b) NOT SCORED: no landing slope is given.
+  - (c) HOLDS, but it cannot discriminate: ramp, path and landing road all lie within 2.5° of each other.
+  - So TH is the null case and does not test the rule: nothing to set up, and nothing set (no flick, no brake). It is consistent with the rule. Part 5 (N2-3) must score a-c properly.
+- P's correlation across the two jumps: brake in the air appears only where the body rotates (L-S4). Two jumps, so no cause.
+OUTPUT → NEXT: unchanged — Part 5 is the real test of the jump rule; TH adds the flight constants for a neutral jump (lip pitch +10°, late gas, no brake).
