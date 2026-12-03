@@ -262,3 +262,23 @@ NEXT: chair sends B the standstill steer on carout-settle now (test first on run
 - **The two-car run goes on `final141stand`**, as ruled at 14:3x (2) and registered before it by E and B.
 OUTPUT → NEXT: changed — the chatter fix holds on the checks that name it; the one line that failed was mine, set on the wrong geometry, so the two-car run proceeds.
 NEXT: chair sends B+E the two-car run on 2b with final141stand (player box 0, AI boxes 1 and 2, lines registered and pushed before the launch) now, when acs.exe and CM are 0.
+
+## Collated 14:5x: P4 run 3, two AI cars (E `handback/p-d693-p4-run3-E_2026-12-03.md`, git-blob 7153c377; B `handback/p-d693-p4-run3-B_2026-12-03.md`, git-blob deaef279 matches; registered at 7b2cdd2a5 and 1872e07f3 before the launch at 20:49:34Z): GREEN on every gate
+- **His parked car moved 0 m. 0 collision events; the closest two cars came was 8.74 m** (cars 1 and 2 in the lane, 2.0 s after release; E's C2 and B's B5 agree).
+- **Both AI cars left by the pit lane** (4 m max off it), reached the AI line in 6.65 / 6.12 s, held 209 = 6 until the merge, ran 2 laps each (16.0 s flying laps), ended `reason=laps`, about 440 km/h, no wheel off the road. P5 (re-registered) holds: |206| ≤ 0.86 m from release + 2 s to the merge.
+- **R3: Documents SAME, AC SAME**; the 7 settings files were put back, as in run 2.
+- **B's lines:** B1-B7 hold. The standstill fix is seen on the real car: 1 sign change of the command per car (run 2: 21); T13b 0.000000.
+  - **B8 FAILS for car 2** (0.874 against a range set from one car). B's correction: the range should have come from the replayed spread.
+  - **B9 and E's U, the settle: NOT EXERCISED.** No put-back happened. The settle is still untested on a real car.
+- **Seen outside the lines (B §2, not registered):** in the first 0.3-0.5 s the nose swings to 30-39° at 12-26 km/h, then back to 3-10° by 0.8 s. That is the steer through the car's large yaw gain at low speed, inferred from B's wiggle finding. It did no harm in this lane. It is the exit's steering-law packet named at 14:4x, if a lane ever has a car beside the box.
+
+## Ruled 14:5x: the rest of P4, in the order already ordered (packet P4, lines 36-41)
+- **Next AC run, B+E: `carout-stand` on 2b and the oval, sweep 0.60 / 0.05 / 0.70**, with L's registered lines ("Ruled 07:3x" in the L packet; the librarian's wheel-travel line) and B's place line (adopted 13:4x: rows 1640-1676 and 0-23 beside 815-875). The seam is already read clean (13:4x), and the car is `carout-rx` plus the three pit fixes, which touch only the pit exit and the put-back. Registered and pushed before the launch.
+- **In parallel, offline, B: the L-S4 flick run's prerequisites.** On D, L-S4 is his installed track (another author's, so labels only and nothing of it in any repo). Say, with the sources cited:
+  - where the AI's profile and pit line come from on a track we did not export;
+  - whether E's gate passes its own pit boxes;
+  - what the flick command is (D692 1b/12:06: a hair of left steer before the lip; landing yaw 17-27° nose-left on his hotlaps).
+  Register the flick run and its zero-steer control before either runs.
+- **The settle needs a put-back to be tested.** No run is forced for it tonight; it is scored whenever a run brings one.
+OUTPUT → NEXT: changed — the pit exit and two-car start hold in AC, so P4 goes on to the hold sweep and then the L-S4 flick.
+NEXT: chair sends B+E the sweep run (carout-stand on 2b and the oval, 0.60/0.05/0.70, lines registered first) and B the L-S4 flick prerequisites offline in parallel, now, when acs.exe and CM are 0 for the run.
