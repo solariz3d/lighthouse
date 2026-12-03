@@ -1095,3 +1095,23 @@ over from the spawn area to the side" and "to avoid collisions and mishaps".
 - **B, after the put-back car, a read:** the slide angle and the plateau in run 6 (and run 7's record): is 25° to 42° of slide
   what the head's drift controller asks for at these commands, and is the plateau near 6.1 g the wheels' scrub against the thrust.
 - **For him:** whether a car going round a turn at 40° of slide looks right is his eye's to judge; he watched run 6.
+
+## Collated 05:5x: what moves car 1 in the air (B, `handback/p-l286-air-B_2026-12-03.md`, git-blob 524e49ef, 48 lines; read whole; a read of code, nothing run)
+
+- **In the air car 1 has: gravity; the jet at reduced throttle; AC's own aero; nothing from the wheels; no torque from the driver.**
+  - **The jet** pushes along the car's nose and its throttle sinks toward half with no load on the wheels (`script.lua:215`, `:242`;
+    lag 0.55). On the profile's air rows the driver holds the last gas it had on the ground, brake 0, steer 0.
+  - **AC's aero stays:** the forceless-tyres switch removes only the tyres' forces; `aero.ini` keeps a body wing and a rear fin.
+    inferred by B: they lift, drag and pitch the car in the air; their size at the jump's speed is not read.
+  - **Nothing holds pitch or roll in the air.** Whatever the lip gives is kept, and the jet's thrust turns with it.
+  - The hover spring (under 0.4 m) is what catches the landing.
+- **What can stop a flight:** past the air rows the "no ground" timer starts and tows at 3 s; AC's put-back comes at about 5 s. A
+  flight under 3 s meets neither.
+- **B's three lines for run 8, verbatim:** "1. **A measurement more than a falsifier:** fit car 1's height (the record's `y`) over
+  each flight, after its first 0.2 s, to a parabola. If its vertical acceleration differs from −9.81 m/s² by more than 3 m/s²,
+  item 3 (the aero) or a force not listed here is large at that speed. 2. The brake column is above 0 between a take-off and its
+  landing on the jump. That is B's line 5, as worded. 3. A flight on the jump shorter than 3 s ends in a tow or a put-back."
+- **Bears on the `gas` column's doubt:** the AI's car keeps AC's aero, so it has drag. The librarian's other reading (the column is
+  the command and the car has almost no drag) is weaker for it. The published columns settle it.
+- **Bears on the librarian's line for run 8:** the model's fall is "heavier than gravity"; B's line 1 measures car 1's own fall, so
+  where it lands and why are read together.
