@@ -2199,5 +2199,5 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 - Hand-back: `exo_memory/handback/p-l286-flight-control-design-C_2026-12-03.md` (ADDED 12:2xZ)
 
 ## 2026-12-03 — L286 flight part, the R0 car: B's put-back car with one new part (parts/30_flight.lua + module t180_flight.lua) that acts only in a flight; controller off; channel 210 reads WING_1 by ac.getSetupValue (−999 with none); test switches from t180_flight_test.txt (a clutch press in one flight, a gas burst with gas 0 around it in another), off with no file; the tree differs from carout-putback in exactly 2 files; module 48/48 (stub 15/66), part under LuaJIT 18/18 (stub 8/18), LuaJIT compiles; provisional 3-line hook until B's
-- Evidence: `C:\consonance-scratch\c-l286vidence\` (tree_diff.txt, flighttest_*.txt, parttest_*.txt, luajit_compile.txt, r0_testfile_parse.txt).
+- Evidence: `C:\consonance-scratch\c-l286\evidence\` (tree_diff.txt, flighttest_*.txt, parttest_*.txt, luajit_compile.txt, r0_testfile_parse.txt).
 - Hand-back: `exo_memory/handback/p-l286-flight-part-C_2026-12-03.md`
