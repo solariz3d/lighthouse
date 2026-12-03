@@ -331,3 +331,52 @@ Track A is not on L, and B was never a builder track. So the first runs are thes
     pointing to a non-existent directory" (`research/csp_crash_public_reports_2026-12-03.md`) is the nearest public fix to that.
 - **Run 1e is as ruled above** ("Ruled 04:4x"), with its four registered lines. His word, 04:46: "also for the next test put the
   asphalt on".
+
+## Collated 04:5x: run 1e (E, "ADDED 10:5xZ (run 1e)", git-blob aa999db1; read whole)
+
+- **No crash. AC was up 290.1 s after CSP's load** and closed cleanly, ended from inside by him after the 180 s mark. His word, 04:54
+  (`briefs/t180_export_ai_line.md`): "it went well. I let it do lots of laps."
+- **The first registered line holds:** the cause was in what changed, the head's draw files (or, less likely, the blank surface with
+  them). **The local car runs with the installed car's draw files from here on.**
+  - The two changes are not split from each other. The split (the same car on the blank F1) is not ordered: no later run uses a
+    blank surface, at his word, so it would spend his screen on a question nothing depends on.
+- **The driver:** 11 laps at skill 0.61. The seven laps with no contact are 22.848 to 22.916 s, a range of 0.068 s, at 1.06 times the
+  profile's own lap (21.52 s). Wheels outside 0, lateral at most 0.384 of the half-width. His words, 04:54: "very slow"; "could take
+  more of an outside line with speed straightening up a little"; "super consistent at current pace".
+- **The contact:** car 0 and car 1 collided at 27.8 s (he had reset onto the line). Car 1 flew 5.5 s, was towed, hung 1.4 m above the
+  ground with the gas at 1, and its progress jumped back 344 m at 44.3 s.
+- **Scored:** the librarian's run-1b line fires as worded (a tow in lap 2) with its condition unmet (the tow followed car 0's hit);
+  on the laps with no contact the car needed no tow. B's 3 and 5 fire as worded inside the contact episode only; 1, 6 and 7 did not
+  fire; 2 and 4 had no occasion.
+
+## Ruled 04:5x: run 3, the pace sweep on F1, and what goes out beside it
+
+- **B builds the car for run 3,** its own folder, the earlier cars kept: the sweep car (`carout-sweep`: the start hold and the sweep
+  reader) with the installed car's `extension/` and `skins/` (as in `carout-split`), plus the gear hold of
+  `handback/p-l286-drawdiff-B_2026-12-03.md` §4. Its checks as before; the differing files by sha. B's registered lines stand: the
+  sweep's four (`p-l286-sweep-B` §6) and the gear hold's three.
+  - **B also reads the tow in run 1e** (E's lap 2 lines): why the car moved at 179 to 314 km/h with the brake at 1 during the tow,
+    why the tow dropped after 8 s with the car still off the ground, and what moved it back 344 m. Read and say; a change is ruled
+    after.
+- **Run 3 (E), when B's car is ready:** F1 with asphalt, that car as car 1, `t180_pace_sweep.txt` with `base=0.60`, `step=0.05`,
+  `max=1.00`; LAPS 14, CAP_S 600, his own video. Nine laps bring it to 1.00.
+  - He drives as he likes. **A lap with a contact from car 0** (a collision event on car 1, or car 0 within 5 m of it) **is not
+    read;** the first failure that counts is one on a lap with no contact.
+- **Registered before run 3, the librarian's:**
+  - the profile's ceiling is its own claim of what holds. **On F1 car 1 finishes a lap at skill 1.00 with all four wheels on the road
+    and no tow.** If it leaves the road or is towed at a skill under 0.90, on a lap with no contact, the model's car is faster than
+    the real one on this bowl, and the grip figure is refitted from the ladder before any racing-line work;
+  - **clean-lap time is within 1.10 times the profile's lap at every skill.** If the ratio passes 1.15 as the skill rises, the car's
+    thrust or the pedals limit it, not the profile (B's line 3).
+- **A, now:** his own 3,793 m lap (t09) exported with the builder's asphalt, its CSV and AI line byte-equal to the plain export's.
+  Then the two ladder additions ruled at 04:3x and never rung: **3b,** the bank track's plan at a bank under 24.4° with the radius
+  chosen so the model's ceiling is near 600 km/h; and **the loop at r 200** with no clearance note and the model's load through it.
+  Both with asphalt, their figures added to the table.
+- **A second pane, the builder's tests on GitHub:** `loop/packet_t180_ci_shards_2026-12-03.md`. GitHub's machines do the testing;
+  nothing heavy runs here.
+- **A third pane, the dream watcher's false stall line:** `loop/packet_room_dream_watch_skip_line_2026-12-03.md`. Its one test run
+  waits while AC is up.
+- **Default after run 3, to be ruled from its record:** his own lap (t09) at a skill the sweep showed safe, then the ladder in the
+  order of "Ruled 04:3x", each with the sweep. B's lift window for the oval is built after run 3, not into this car.
+- **Later, named:** the driver reacting to other cars (his question, 04:56). A reader's design note is being written to
+  `research/t180_driver_reacts_to_other_cars_2026-12-03.md`.
