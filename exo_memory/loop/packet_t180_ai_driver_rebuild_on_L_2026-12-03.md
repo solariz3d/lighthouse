@@ -690,3 +690,17 @@ air when resetting, i think it did crash by itself tho".
 - **A's thrust refit from run 4 is narrowed:** no lap at 1.00 exists. A reads what run 4's lap 1 gives (the speed against
   distance up the straight at 0.80, the gas used, and the coast-down from 776 km/h with the brake at 0.1) and says what it can
   and cannot fix in the model. The +7 m outward profile for F1 stands as ruled.
+
+## Collated 05:3x: what the driver steers by (B, `handback/p-l286-tow-B_2026-12-03.md` §5, git-blob bd865569; §5 read whole)
+
+- **The driver steers by the CSV's own points, never the game's spline** (B's grep of its two driver parts: 0 reads of the spline).
+  Where the car is, the pull toward the line, the two aim points (rows 30 and 45 ahead, scaled by speed), the speed target, the
+  "off the line" check and the tow's target are all CSV rows. **A CSV whose rows are an offset line is driven with no driver change.**
+- **Three conditions on that CSV, for A:**
+  1. rows about 1 m apart along the offset line itself (resampled at 1 m of its own length, `s_m` counting those metres). The driver
+     counts rows as metres, so the centre's rows pushed sideways would stretch the aim and braking distances by (R + 7)/R on a turn;
+  2. speeds computed for the offset line (the centre's speeds would only hold the car back);
+  3. the last row within 5 m of the first, which an offset of a closed line keeps.
+- **What still follows the game's spline:** AC's lap count (so the sweep's steps), and E's `lat` and progress columns.
+- **For the steering read ruled at 05:3x:** the aim points sit 30 and 45 rows ahead "scaled by speed". That scaling is the first
+  thing to hold against run 4's 72.4 to 73.4 s.
