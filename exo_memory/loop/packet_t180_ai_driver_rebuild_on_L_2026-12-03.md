@@ -212,3 +212,29 @@ Track A is not on L, and B was never a builder track. So the first runs are thes
 - **For A, when its current exports are done:** the ladder tracks get a surface with a visible pattern (a grid or lane lines), his
   "blank texture" word. **For B, after the sweep:** the driver waits for AC's session start before it moves, so lap 1 is a lap.
 - A and B hold test runs from the start of run 1c until E's restore compares are SAME.
+
+## Collated 04:3x: the ladder (`handback/p-l286-ladder-A_2026-12-03.md`, git-blob 1b2cc9fd; read whole)
+
+- **Seven closed test tracks are exported with their CSVs** into `C:\consonance-scratch\a-ladder\out\`, none placed: 1 the flat oval
+  (two 4,000 m straights; the model reaches its 970 km/h cap 1,824 m after the turn); 2a, 2b, 2c flat turns at r 57.4, 204.6 and 413.6 m
+  (ceilings 190.9, 496.6 and 899.4 km/h); 3 a 60° bank at r 400; 4 a loop of r 99.6 m (floor at the top 78.0 km/h); 5 a 30 m jump (window
+  786.9 to 970.0 km/h at the lip).
+- **A's four "cannot measure as drawn" are taken as written** (its second section): no drag term in the model; the 60° bank is at the cap
+  on every row; the loop's floor is never approached by a sweep that goes up; the jump tests the model's own window figure.
+
+## Ruled 04:3x on A's two questions, and his word on the surface (not rung yet: E and B still owe; this rides the next ring)
+
+- **His word, 04:29** (`briefs/t180_export_ai_line.md`): "can you add the simple asphalt texture to all tracks you make?" **Every track we
+  export for a run carries the builder's own asphalt surface** (road surface "Asphalt (made here)", kind `asphalt`,
+  `app/core/textures.js`). A re-exports the seven and F1 with it; the CSV and the AI line of each must stay byte-equal, and A says so by
+  sha. **This replaces the librarian's "visible pattern (a grid or lane lines)" line of "Ruled 04:2x: run 1c".**
+- **Track 3 stays at 60°** (one prediction: the car holds the cap on a steep bank). **A adds 3b:** the same plan at a bank under 24.4°,
+  with the radius chosen so the model's ceiling is near 600 km/h. That is a finite figure that includes the bank term.
+- **Track 4 becomes r 200,** with the exit far enough from the entry that the export carries no clearance note. A states the model's
+  load through it. The r 100 export is kept, not run.
+- **The order of the ladder runs, once AC stays up:** 2b, 2a, 2c (grip at three speeds), then 1, 3, 3b, 4, 5. One track per run.
+- **For B, added to the sweep file's options:** a lift window on a named lap (gas 0 and no brake from one distance to another), so the
+  oval's straight reads the car slowing with no thrust. A's point 1: full thrust alone cannot tell thrust from drag.
+- **Later, named, not ordered:** a sweep that goes down below skill 0.40 on the loop, to find the lap where the car leaves the top. It
+  is the one measure of the floor, and it also tests the tow.
+- **None of the ladder runs is dispatched until the crash split is read.** Three runs so far, none past 40 s.
