@@ -141,3 +141,8 @@ The D693 runs and builds go on until 23:00 at the latest, or until done. Content
 - **Not modelled:** a pitch law (the two fits on three flights disagree ~5x, so attitude is an input band [1.8, 5.8]°), the brake in the air, and yaw. The air plan (`airPlan`) writes (c′) and (d) as rules.
 - **L-S2's jump:** the released rule's minimum is 714.7 km/h, so it gives no window. The model gives 622-970 km/h with no jack, and **387.7-970 with his 4.9 m/s kick**, so his 452 sits inside it. No attitude in the band lands it robustly. So: **his jack is what makes that jump at his speed.**
 OUTPUT → NEXT: changed — the builder's jump window can come from a fitted model, and L-S2's jump needs the jack at his speed, which settles that the AI needs the jack (or more speed) there. Both go to him; the branch goes to L.
+
+## Collated 13:3x (2): P2b (A, `handback/p-d693-p2b-A_2026-12-03.md`, git-blob b852f054 matches): GREEN; P4 may start
+- All nine exports carry a test-only `ai/pit_lane.ai` (format 7, built with the builder's own encoder; lead and trail on the AI line, the middle in the lane at 80 km/h). E's gate was refused on 27 of 27 before the write and passes on 18 of 18 after, with 1 and 3 AI cars. **With 4 lane boxes, N ≤ 3 AI cars.**
+- Checked 13:3x: Content Manager is closed on D (`tasklist`: 0). **P4 starts now:** B and E, `final141`, E's cycle with the real AC folder, one run at a time, E's first line first (car 0 `isInPit` at load; car 1 reaches the AI line by the pit lane).
+OUTPUT → NEXT: changed — every gate is green and CM is closed, so the runs begin.
