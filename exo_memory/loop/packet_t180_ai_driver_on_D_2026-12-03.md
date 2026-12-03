@@ -79,3 +79,9 @@ His words (brief, 13:10). The spawn gate stands as P3's hard rule.
   1. the controller must follow any offset line, not only the centreline (the racing-line sidecar already carries an offset);
   2. **an early break test, not a late one:** once `carout-rx` holds 2b alone, one run with **two AI cars** on 2b, registered before it runs (a line: no contact and no put-back in N laps, or it breaks, and where). That shows what traffic breaks while the solo car is still being built, not after it is perfect.
 - Order tonight: P4's solo runs → the two-car run on 2b → L-S4's jump.
+
+## Collated 13:1x: P2 (A, `handback/p-d693-p2-A_2026-12-03.md`, git-blob 2bd43712 matches): GREEN for P4
+- All nine ladder tracks exported on D with a pit lane. 36 of 36 pit boxes stand on the lane mesh, 26 m from the AI's line (16 m outside the road's edge). The CSV and AI-line sha256 are byte-equal to L's on all nine. The exports are in scratch `a-d693/out/`, to be placed per run.
+- **A's correction, accepted:** 2b and the oval ARE in `tracks/` at 5490c02 (ladder 2b and ladder 1; shas match the README). My packet's "not in the repo" came from L's 13:0x note, and both were wrong.
+- **For E and P4:** the player spawns at `AC_PIT_0..3`. On 2a-2c, `_0` sits on the entry taper, so prefer `_1` or `_2`. No export writes `ai/pit_lane.ai`, so whether AC lets the player start in a box without one is untested. P4's first placement checks it, and E's gate must fail closed if the player ends up anywhere but a box.
+OUTPUT → NEXT: unchanged — P4 waits on B's car folder and E's harness.
