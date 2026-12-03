@@ -857,3 +857,34 @@ flies off" and "there is no dedicated pitlane respawn".
   it aims at** (gas, brake, steer, the target speed, the CSV row, its distance from the CSV line, the tow's state), by a route the
   SDK gives and B names with its line; **E's app records them as new columns for car 1.** One small change on each side, in
   scratch, tier check-it. Until it is in, no finding rests on car 1's `gas`, `brake` or `steer` columns.
+
+## Collated 05:3x: the steering read (B, `handback/p-l286-steer-B_2026-12-03.md`, git-blob 43a5dc2d, 137 lines; read whole)
+
+- **The `steer` column is settled: it is the driver's own command, −1 to 1, a fraction of lock** (B §1: the driver overrides the
+  state with its PID's output each step; run 1e shows it pinned at exactly ±1.000 for whole seconds). The librarian's reading
+  stands; E's "degrees" does not. E is right that AC's own steering does not move car 1.
+- **How car 1 is moved, checked by B in the code (§2):** AC's tyres give no force. Each wheel is a script force: a hover spring,
+  a drive of 5000 × gas N, a brake damper, and **a sideways force of 300 N per m/s of the wheel's sideways speed that has no
+  ceiling.** The jet adds thrust by `Data.gas`. Mass 850 kg. The gearbox and rev limit play no part.
+  - So **"tyres with no more to give" is ruled out for car 1:** there is no grip limit in it to reach. What a turn needs is set
+    by the steering.
+  - And so **the profile's ceilings are not car 1's limits.** They are the model's, which is to say his car's. They are what keeps
+    the AI at a human car's pace.
+- **THE CAUSE (§3), derived and not measured:** the aim angle is measured from a heading that is 0.8 the chassis and 0.2 the
+  velocity. In run 4 at 72.4 to 73.4 s the same law measured from the velocity asks for full lock from 72.8 s; the driver gave
+  0.23 to 0.32. inferred by B: the car slid nose-inward (7° at 72.40 s to 53° at 73.12 s, by inverting the law), and the law,
+  reading the nose, saw itself aimed at the target. All four wheels were loaded through 73.1 s. The record has no heading column.
+- **Nothing in the law falls with speed** (B read each gain); the look-ahead rises with speed, which makes the angle larger.
+- **THE CHANGE (§4): one constant.** The profile driver measures the aim angle from the velocity (`PROFILE_DIR_BLEND = 1` in place
+  of 0.2). The car is `carout-steer`, which is `carout-tow` with only the driver script changed; built and checked after AC closes.
+  Its named cost: the yaw no longer damps the steering through the measurement.
+- **B's registered lines (§5), verbatim.** For run 6 on the oval: "1. On the oval's ends at skill 0.80, the largest |`lat`| is 0.30 or
+  more. Run 4 at 0.80 reached 0.85 and 0.68. 2. In an end, `lat` passes 0.40 while |`steer`| stays under 0.50: the law still not
+  using its lock. 3. **Oscillation:** on the oval's straights, |`steer`| goes over 0.05 or |`lat`| over 0.10, outside the 2 s after
+  each end." For run 5, registered before B read its record: "at car 1's first departure (|`lat`| over 1 or no ground, on a lap
+  with no contact), the speed is at or under its target and |`steer`| stays under 0.50 while `lat` passes 0.80. If instead `steer`
+  is at 0.9 or more as it leaves, the law was using its lock, and this read's cause is wrong for 2b."
+- **Owed by B in an ADDED section:** run 3's per-lap read (it can count against the cause: "if the lead does not grow with the
+  skill, the chassis heading is not the whole cause"), and `carout-steer` with its sha.
+- **What this does to the librarian's two lines for run 5:** both speak of "the model's grip" as if car 1 could run out of it.
+  It cannot. They are scored as worded when E's report is read, and what they measure is the steering law's limit.
