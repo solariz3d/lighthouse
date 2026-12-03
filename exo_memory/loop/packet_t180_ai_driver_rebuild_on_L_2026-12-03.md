@@ -179,3 +179,36 @@ Track A is not on L, and B was never a builder track. So the first runs are thes
 ## 04:21, HIS GO for run 1b, given ahead: "ready when u are" (verbatim in `briefs/t180_export_ai_line.md`)
 - Run 1b starts as soon as E rings ready and the pre-flight is clean. No further word from him is needed.
 - Not rung to the chair yet: E, A and B are working, and a ring now would land in the middle of E's fix. It rides E's ready ring.
+
+## Collated 04:2x: run 1b (`handback/p-l286-harness-E_2026-12-03.md`, "ADDED 10:3xZ (later): RUN 1b", git-blob dc2593ec; read whole)
+
+- **Car 1 drove AC's lap 1 and 591 m of lap 2 with no tow and no stuck,** max 369.7 km/h, lateral at most 0.362 of the half-width, wheels
+  outside 0. Then AC crashed, 40.0 s after launch.
+- **Scored:**
+  - the librarian's line (laps 1 to 3 without the tow): not finished, not fired. The crash came before lap 3;
+  - the square law: **HOLDS.** `AI_LEVEL=80` reads `aiLevel` 0.640;
+  - the crash line: **FIRES.** No resize in CSP's log, so the resize was not the cause. The stack is again `Sim::renderScene` under
+    frames in the module AC's log calls DWrite. inferred by the librarian: that module is CSP's own dll, so the crash is inside CSP.
+  - B's 1, 3 and 6 did not fire; 2, 4 and 5 had no occasion.
+- **Two things for B from the record:** car 1 drives from the first frame, 11.5 s before AC's session start, so AC's lap 1 time
+  (12.486 s) is not a lap; and the car sat in neutral with throttle twice in the first 9 s.
+- **Read by the librarian in the two CSP logs:** run 1b has `[KN5MMF_BS] Failed to move updated cache file` 3.8 s before the crash; run 1
+  has no such line. The report zips hold logs and a minidump only.
+- **His words** (`briefs/t180_export_ai_line.md`, 04:23): "it crashed BUT THEY DID A LAP LETS GO"; "the blank texture makes it hard for me
+  to see depth". He drove car 0, never within 5 m of car 1, and left the road at 417 km/h 4 s before the record ends.
+
+## Ruled 04:2x: run 1c, the crash split (E's own proposal, taken)
+
+- **Run 1c:** the same test track `e_l286_f1` and the same app, but **car 1 is his installed mach6, driven by its own stock AI.** No
+  local car is placed and no CSV. `AI_LEVEL=80`, LAPS 5, CAP_S 180, STALL_S 30, his own video settings.
+- **He is asked to keep car 0 on the road, or parked, for this run,** so a fall below the world is not a second unknown.
+- **Registered before run 1c:**
+  - if AC crashes inside the 180 s, the local car is not the cause, and the next split is the track and its fresh caches against a
+    track he already drives;
+  - if AC runs the 180 s with no crash, the local car is what CSP crashes on, and B reads what the copy changed (the renamed model, the
+    unpacked `data/`, the scripts from the public head against his installed ones).
+  - One run of 180 s is 4.5 times the longest crash so far. It is one reading, not a proof.
+- **His go stands** ("ready when u are", 04:21; told at 04:2x that run 1c starts when E's report is in, and to say hold otherwise).
+- **For A, when its current exports are done:** the ladder tracks get a surface with a visible pattern (a grid or lane lines), his
+  "blank texture" word. **For B, after the sweep:** the driver waits for AC's session start before it moves, so lap 1 is a lap.
+- A and B hold test runs from the start of run 1c until E's restore compares are SAME.
