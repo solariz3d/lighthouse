@@ -108,3 +108,8 @@ If (a) or (c) fails on TH, the rule is wrong as stated, or TH's jump has no next
 - His top-speed gearing (both picks) is the longest the car allows, 1.538, i.e. **971.3 km/h**. L-S2's "1" allows 822.8 (his 792.3 is under it). The technical tunes ("new 2") allow 663 to 700. The stock gearing allows 650.6.
 - WING_1 is the Stabilizer Angle, the one item on the flight-control tab (−10 to 30). His values run from −5 to +2 by track.
 OUTPUT → NEXT: changed — the AI's speed cap per track can be computed from whichever tune he names, by one rule, instead of being measured per track (the AI car is not moved through its gearbox, so the cap must come from this). For L: put `cap = limiter speed of his tune for that track` into the profile.
+
+## Collated 12:1x (3): Part 3 (B, `handback/p-d692-p3-B_2026-12-03.md`, git-blob bbee3eac matches), Feynman's question answered
+- **He does not lift on the ceiling, except in one place a lap.** On 3 clean laps he holds gas 1.00 on every inverted frame of 10-13 stretches (531-967 km/h), brake 0; he is flat a LARGER share of the time inverted (96 %) than upright (85-88 %). The one place: the inverted section ~30.3 km into the lap, the slowest one (350-440 km/h), where he lifts fully to 0 for 0.42-0.84 s on all 3 laps and is back to full as the roll comes back. Gas and brake checked against the tail on the 16 Aug lap.
+- **The label, ruled:** B's fail-closed is kept. Files point to `gathering_2026-09-11.md:212` and never carry the word.
+OUTPUT → NEXT: unchanged — an answer for him and for the gathering's question; no build follows from it. Why he lifts at 30.3 km is his to say.
