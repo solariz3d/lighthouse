@@ -224,3 +224,12 @@ NEXT: chair sends run 2 (box=0, A's new 2b, R2 as registered, cycle at 703ddac84
 - **B, in parallel, not in run 2's car:** the dead put-back settle (§7), test first, as a new car folder. It goes into the car after run 2 is scored.
 OUTPUT → NEXT: changed — B's fix needs the harness to place a second file, so run 2 waits on one small E change.
 NEXT: chair sends E the pit-CSV placement and then run 2 now; B the put-back settle fix in parallel; run 2 launches when E's placement test is green, gated on acs.exe and CM = 0.
+
+## Collated 14:3x: B's settle fix (`handback/p-d693-p4-settle-B_2026-12-03.md`, git-blob 32d6cc5a matches): GREEN offline, held out of run 2's car
+- **The defect is checked, not inferred,** on `carout-pit` and `carout-rx` (T12 red). Since `carout-putback`, every car drove off at once after a put-back: the settle and the wait for a car in front of its box never ran. The older cars are inferred by descent.
+- **`carout-settle`** (script `84167d7798c74204`, clone ec96010, local) moves the runner's five lines after the release branch, and nothing else. T12 red 6/39 on `carout-pit`, green 39/39. Seeds: settle 7/7, pit 13/13 on the new car. The car folder is `b-d693/final141settle`; `final141pit` is untouched (`e0051ad80f8dd7c4`).
+- **Limits (B's own words):**
+  - the settle's force is a no-op in the model, so whether 2 s settles the real hover car is a run's question;
+  - "ahead" is read along the profile, not the pit lane. On a track whose pit lane runs against the nearby profile, a car ahead in the lane would not be waited for. Open, not built.
+OUTPUT → NEXT: unchanged — the settle car enters after run 2 is scored, as ruled.
+NEXT: chair sends run 3 on final141settle (the two-car run on 2b, registered first) when run 2 is scored; E's placement and run 2 are in flight.
