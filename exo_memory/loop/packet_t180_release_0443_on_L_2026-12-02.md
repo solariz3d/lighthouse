@@ -124,3 +124,18 @@ The handoff this follows is `loop/handoff_t180_2026-12-02-D.md`.
 
 - landing-0443 ccd7791 on cd630a5 is the tip. AC was not running (tasklist, 00:4x), so the suite starts now.
 - **Reviewer C, not B** (B is rebuilding the AI driver). The REVIEW path is kept as named.
+
+## Ruled 2026-12-03 00:5x, after C's review (`handback/p-release-0443-review-B_2026-12-03.md` §0 and §1, git-blob c740cafd; read)
+
+- **C's NOT CLEAN stands, and its one edit is taken.** The Fixed line says the open line's ends sit "1.5 m" in. The code puts them at
+  least 1.5 m in, and C measured 2.000 m on four fixtures. The line becomes "now starts at least 1.5 m into the road and ends at least
+  1.5 m before its end", in `CHANGELOG.md`'s `[0.4.43]` section and so in the notes.
+- **P makes it only after the suite on ccd7791 has ended.** The suite reads the worktree, so nothing is edited under it.
+- **The edit is folded into the release commit** (nothing is pushed yet, so "Release 0.4.43" stays the tip). P shows:
+  - `git diff ccd7791 <new tip> --stat` names `CHANGELOG.md` alone, and the diff is that one phrase;
+  - the notes file is re-cut and equals the new section (C's R7 comparison).
+- **The suite's result on ccd7791 stands for the new tip.** The trees differ by one phrase in a file no export reads. P re-runs only the
+  tests that read the CHANGELOG (`git grep -l CHANGELOG -- test app/test`, named) on the new tip. This is the librarian's deviation
+  from "the whole suite on the tip", for that reason, as at 0.4.42's 03:2x.
+- **With those shown, the release is CLEAN by C's own §0, with no further read.** P goes on: push main, tag v0.4.43, release, install on L
+  with `.before-0443`, read back, ring.
