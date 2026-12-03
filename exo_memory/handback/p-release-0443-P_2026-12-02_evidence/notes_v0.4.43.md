@@ -17,8 +17,8 @@
 
 - **A test export's AI line no longer starts on the very edge of the road.** As Assetto Corsa loads a track it looks down at the road
   0.6 m to each side of every AI line point, and from the first point of an open line that look can point any way, so half of it fell
-  off the start of the road; on 2026-12-02 that crashed the game. An open line (the test export's) now starts 1.5 m into the road and
-  ends 1.5 m before its end. A closed track's AI line is unchanged, byte for byte.
+  off the start of the road; on 2026-12-02 that crashed the game. An open line (the test export's) now starts at least 1.5 m into the road and
+  ends at least 1.5 m before its end. A closed track's AI line is unchanged, byte for byte.
 
 ### Known issues
 
