@@ -67,3 +67,35 @@ Track A is not on L, and B was never a builder track. So the first runs are thes
 - **Both runs wait for P's suite to finish** (no heavy run while AC runs), then for him: he watches run 1 start.
 - Registered before run 1: on F1 at skill 0.6, the driver finishes 3 of 3 laps without the tow. If it cannot finish one lap of a flat
   bowl, the driver is wrong before any wall is.
+
+## Collated 01:1x: all three roles are in (librarian; both files read whole)
+
+- **A, the tracks:** `handback/p-l286-csv-A_2026-12-03.md` §2 (git-blob 626faa7c). F1 and t09, whole exports in A's scratch.
+- **B, the driver and the car:** `handback/p-l286-driver-B_2026-12-03.md` (git-blob 4465bc3c). The car folder `b_d691_t180_ai` is in B's
+  scratch. Offline checks pass with seeded faults: parse 25 of 25; SDK names 0 problems, 27 of 27 faults caught; the reader on A's four
+  CSVs, 15 of 15 faults caught. **The driver's behaviour is unchecked until a run** (B §3, last line).
+- **E, the harness:** `handback/p-l286-harness-E_2026-12-03.md` (git-blob 1591ca91). Three dry runs on his real folders with AC closed
+  each ended Documents 234 of 234 and AC 36,958 of 36,958 equal. Tests 37 of 37.
+- **Checked by the librarian, one run, varied from the authors' commands:**
+  - AC's `content/tracks`, `content/cars` and `apps/lua` hold no `e_l286`, `b_d691`, `dryrun` or `l286` name (E grepped `e_l286` only): 0;
+  - his `race.ini` names no test track or car (0 hits); `video.ini` reads FULLSCREEN=1; `replay.ini` reads RACE=2. So the dry runs' edits are out;
+  - B's car folder: 146 files, 182,588,151 B, both Lua files in `data/`, no `data.acd`, one skin folder, `default`;
+  - `place286.js` sha256 `737447968b148c14`; A's CSVs `5be9c8b106e55ca3` (F1) and `4680981a0efddfc4` (t09).
+
+### One step before run 1 (E, now, AC closed; the normal heavy-run slot)
+- A dry run with **B's real car**, F1 and the app: snapshot, place, compare, restore, compare. E's dry runs used a two-file stand-in car.
+- Show in the placed tree, before restore: `content/cars/b_d691_t180_ai/data/t180_profile_e_l286_f1.csv` with A's F1 sha; `race.ini`
+  `[CAR_1]` MODEL = `b_d691_t180_ai`, SKIN = `default`, and the AI level below.
+- It ends as the others did: both compares SAME, nothing of ours left in AC.
+
+### Run 1, the plan (it starts only at his word, after 0.4.43 is out and installed)
+- **Track** F1 as `e_l286_f1`. **Car 1** B's car, skin `default`. **AI level 63**, which B's rule turns into skill 0.60 (0.95 × 0.63).
+- **3 laps, windowed 1280 × 720, CAP_S 300.** Car 0 is his own car on the grid: he can sit, drive or switch the camera to car 1.
+- **E starts `acs.exe` directly.** Content Manager stays closed: it writes its own `race.ini` at launch, and E's guard refuses while
+  it runs. Steam is running on L (checked 01:1x).
+- **After AC closes itself:** E restores and shows both compares, then reads the record with `read286.js`.
+- **What run 1 can show first (E's S0 list):** that the windowless app's update runs, that `tryToStart` leaves the start screen, and that
+  the record is written. If the record is empty, run 1 is still his look at the car driving, and the harness is fixed before run 2.
+- **Registered, before the run:** the librarian's (F1 at skill 0.60, 3 of 3 laps without the tow) and B's seven (B §4, D's words).
+  B's 1 (load), 2 (steer sign), 3 (pedals) and 6 (stuck) can fire on F1.
+- **Run 2 (t09) is ruled only after run 1's record is read.**
