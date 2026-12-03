@@ -1,0 +1,156 @@
+== 1 snapshot 
+snapshot: Documents 234 files copied and hashed, AC 36958 files listed
+== 2 place 
+placed: apps/lua/e_l286_harness (3 files), content/cars/b_d691_t180_ai (143 files), content/tracks/e_l286_jump (11 files); edited cfg/race.ini, cfg/replay.ini
+== 3 shown while placed 
+csv content/cars/b_d691_t180_ai/data/t180_profile_e_l286_jump.csv: 243883 B, sha256 594d9b1adc25ec30
+[RACE]
+TRACK=e_l286_jump
+CONFIG_TRACK=
+AI_LEVEL=80
+CARS=2
+RACE_LAPS=4
+[CAR_1]
+MODEL=b_d691_t180_ai
+SKIN=default
+SETUP=
+DRIVER_NAME=E L286 AI
+NATIONALITY=
+AI_LEVEL=80
+AI_AGGRESSION=0
+BALLAST=0
+RESTRICTOR=0
+[SESSION_0]
+TYPE=3
+SPAWN_SET=START
+LAPS=4
+== 4 launch (the guard first; AC is never closed by this script) 
+acs.exe started pid 33356 at 2026-12-03T12:49:16.634Z
+acs.exe exited code 0 at 2026-12-03T12:51:58.650Z after 162.0 s
+== 5 restore, then compare (must be the same) 
+apps/lua/e_l286_harness: moved out to removed/app; 3 placed, 0 added by the run, 0 changed, 0 gone
+content/cars/b_d691_t180_ai: moved out to removed/car; 143 placed, 0 added by the run, 0 changed, 0 gone
+content/tracks/e_l286_jump: moved out to removed/track; 11 placed, 0 added by the run, 0 changed, 0 gone
+AC: 9 added by the run moved to after/ac-added (cache/ai_grids/e_l286_jump__2024195dfa39a45a.bin, cache/ai_payloads/e_l286_jump__950d93df0ca0539e.bin, cache/cars_data/b_d691_t180_ai.zip, cache/lua/406daf32c16df60c, cache/lua/8204d7cddc6a1ac7, cache/lua/d9da0567ec4c666f, cache/meshes_metadata/n5b6ce37c.tmp, cache/meshes_metadata/n824e1224.tmp); 0 of his cache files put back from the snapshot's copy (the run's in after/ac-changed); 0 other of his changed or missing, reported below and not touched
+Documents: 11 changed put back (run's copies in after/changed), 0 missing put back, 12 times reset, 2 added moved to after/added, 3 empty folders the run made removed
+Documents: 234 files before; equal 234, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 36958 files before; equal 36958, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+== 6 the record 
+{
+  "run": "RUN9B_JUMP_PBRUNUP",
+  "chunks": 33,
+  "end": "laps",
+  "started": true,
+  "start_tries": 2,
+  "ai_line": "true",
+  "cars": [
+    {
+      "car": 1,
+      "id": "b_d691_t180_ai",
+      "driver": "E L286 AI",
+      "level": 0.64,
+      "aggr": 0,
+      "laps_asked": 4,
+      "laps_done": 4,
+      "completion": 1,
+      "lap_s": [
+        39.709,
+        35.47,
+        34.115,
+        33.923
+      ],
+      "spread_after_1": {
+        "range": 1.547,
+        "sd": 0.688
+      },
+      "stalls": 1,
+      "offroads": [],
+      "jumps": [
+        {
+          "takeoff_kmh": 2.873,
+          "air_s": 0.038,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 2.14,
+          "air_s": 0.122,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 1.501,
+          "air_s": 0.097,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 0.898,
+          "air_s": 0.065,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 801.01,
+          "air_s": 0.248,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 700.028,
+          "air_s": 0.137,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 498.603,
+          "air_s": 0.068,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 802.586,
+          "air_s": 0.24,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 701.108,
+          "air_s": 0.097,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 479.382,
+          "air_s": 0.004,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 806.945,
+          "air_s": 0.248,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 693.309,
+          "air_s": 0.129,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 502.942,
+          "air_s": 0.004,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 806.934,
+          "air_s": 0.239,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 701.176,
+          "air_s": 0.139,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 501.998,
+          "air_s": 0.029,
+          "on_road": true
+        }
+      ],
+      "neutral_throttle": 0,
+      "collisions": 4,
+      "samples": 1527
+    }
+  ]
+}
+exit 0 

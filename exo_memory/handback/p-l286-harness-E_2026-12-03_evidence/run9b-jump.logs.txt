@@ -1,0 +1,25 @@
+635:   1367   a78 ✅ [Lua: car_cphys] T-180 local AI: drives by the speed profile from car data t180_profile_e_l286_jump.csv (5194 rows, closed, skill 0.80)
+636:   1367   a78 ✅ [Lua: car_cphys] T-180 local AI: pace sweep from car data t180_pace_sweep.txt: base 0.80, step 0.10, max 1.00 (the AI level alone gives 0.61)
+637:   1367   a78 ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 1, skill 0.80
+638:   1521     M 💬 Loading finished in 5 seconds
+671:   405b  470c ✅ [Lua: car_cphys] T-180 local AI: released in gear 6 at 0.00 s after the start
+675:   e18c  470c ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 2, skill 0.90
+676:  16c18   a78 ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 3, skill 1.00
+677:  1f159   a78 ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 4, skill 1.00
+678:  275da   a78 ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 5, skill 1.00
+682:  27610     M 🚀 Reloading Lua script [App: E L286 harness]: 3769.20 μs
+== AC log
+289:goToSpawnPosition PIT
+478:goToSpawnPosition PIT
+489:goToSpawnPosition START
+907:goToSpawnPosition PIT
+908:goToSpawnPosition PIT
+917:goToSpawnPosition PIT
+922:LAP VALID: 1 CUTS:0, COUNT: 1
+925:LAP VALID: 1 CUTS:0, COUNT: 2
+926:goToSpawnPosition PIT
+929:goToSpawnPosition PIT
+930:LAP VALID: 1 CUTS:0, COUNT: 3
+933:goToSpawnPosition PIT
+935:LAP VALID: 1 CUTS:0, COUNT: 4
+961:CLEAN EXIT
