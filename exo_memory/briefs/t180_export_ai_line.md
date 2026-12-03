@@ -154,3 +154,9 @@ Hand-back `handback/p-d677-t180-internal-P_2026-11-24.md` (git-blob 25c8a5f7, re
 > "to the [L-S4], the reason i am slower is because the track has very low grip friction values that slows you down, i think the model cheats that track"
 
 And at 06:38: "back work duties called but i am back"
+
+**His words, 2026-12-03 06:42** (as run 9, the jump re-run, was starting):
+
+> "wait the game crashed, i swear i pressed like left on the d pad or something and it crashed"
+
+> "could be a coincidence"
