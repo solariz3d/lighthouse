@@ -2209,3 +2209,7 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 ## 2026-12-03 — L286 grip, the car's side: the AI car's grip is the same on any track; its script sets ForcelessTyres on all four wheels (head :321) and pushes each wheel sideways at 300 N per m/s of its own slip × vertical g held 1-4 (head :55), applied within 0.45 m of any track surface (:60), with no surface term and no ceiling; his installed car has no such override and is carried by AC's tyres (tyres.ini v10, tire_lat_curve.lut 2.000 at 1 kN to 1.379 at 15 kN), which the surface's FRICTION scales (inferred), plus suction load of 200 N per m/s (script.lua:377-386); CSP exposes ac.StateWheel.surfaceGrip (lib.lua:3824), unread by the AI
 - Evidence: cites by file and line in the hand-back (B's mirror src.pbru, acd/installed_data, tools/lib.lua; AC system/data/surfaces.ini).
 - Hand-back: `exo_memory/handback/p-l286-grip-source-C_2026-12-03.md`
+
+## 2026-12-03 — L286 R0 car rebuilt on carout-pbrunup with B's hook: script ca7cdffb52052276 is byte-equal to B's fit build of my part, the tree differs from carout-pbrunup in exactly the script and t180_flight.lua (car file-list sha 3b580ce0dada28e7); parse 3/3, selfcalls 45/0, profcalls 26/0, modcalls 24/0, LuaJIT 3 COMPILED, flighttest 67/67, parttest 44/44; the put-back R0 car moved to carout-r0-putback-superseded
+- Evidence: `exo_memory/handback/p-l286-r0-on-pbrunup-C_2026-12-03_evidence/r0pr_checks.txt`, `tree_diff_r0pr.txt`.
+- Hand-back: `exo_memory/handback/p-l286-r0-on-pbrunup-C_2026-12-03.md`

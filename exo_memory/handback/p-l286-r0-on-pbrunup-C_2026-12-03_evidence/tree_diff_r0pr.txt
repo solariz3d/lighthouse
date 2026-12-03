@@ -1,0 +1,6 @@
+71c71
+< 427439e7af12b827fcdb06b023da22f943da196a6732d9661fac25cc7e66529f *./b_d691_t180_ai/data/script_opponent.lua
+---
+> ca7cdffb52052276aa970c235b4b4747251471fd2ac4e1ef5f2fe88c5bfee0d8 *./b_d691_t180_ai/data/script_opponent.lua
+95a96
+> 7c113c018408bee40f8e478e64162b97203ec4189aab85f66d6c8ab49d04543d *./b_d691_t180_ai/data/t180_flight.lua
