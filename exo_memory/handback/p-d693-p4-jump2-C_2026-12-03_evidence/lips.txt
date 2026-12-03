@@ -1,0 +1,6 @@
+car 1 at jump 2's lip (the last frame before the flight mode; rates over the 0.1 s before it). Columns: lip t s, speed km/h, target km/h, gas, steer, offset from the line m, body pitch deg, velocity pitch deg, roll deg, heading - velocity deg, velocity yaw rate deg/s, heading rate deg/s, air s, the row the flight ended at
+54.616	315.428	341.6	1	-0.032	-0.127	2.893	3.044	-0.182	4.179	2.36	15.81	3.001	2568
+224.263	312.505	341.6	1	-0.033	-0.13	2.723	3.055	0.044	4.469	2.078	16.225	2.488	2604
+311.782	309.47	341.6	1	-0.034	-0.132	2.647	2.744	0.075	3.907	2.216	19.843	2.275	2603
+431.561	313.517	341.6	1	-0.027	-0.105	3.211	3.148	-0.885	4.398	3.861	13.267	1.679	2546
+554.26	313.419	341.6	1	-0.033	-0.129	2.528	2.812	-0.255	4.119	2.73	19.25	2.301	2608

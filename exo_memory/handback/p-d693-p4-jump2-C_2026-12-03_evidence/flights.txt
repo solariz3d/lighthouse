@@ -1,0 +1,10 @@
+lip t 54.6: lip 312.5 km/h, path 3.04 deg; slowest lip clearing it (model, band) 153 km/h; to come down inside it this lip needs a fall of 5.0 g
+   nose over the path from 0.50 s; attitude min -111.3 deg; largest roll 167.2 deg; fall 0.6 s on 0.13 g (model held 1.8-5.8: 1.97-2.43 g); came down 3.00 s, row 2568
+lip t 224.3: lip 309.9 km/h, path 3.06 deg; slowest lip clearing it (model, band) 156 km/h; to come down inside it this lip needs a fall of 4.8 g
+   nose over the path from 0.51 s; attitude min -43.7 deg; largest roll -149.4 deg; fall 0.6 s on 1.17 g (model held 1.8-5.8: 1.95-2.41 g); came down 2.49 s, row 2604
+lip t 311.8: lip 305.3 km/h, path 2.74 deg; slowest lip clearing it (model, band) 161 km/h; to come down inside it this lip needs a fall of 4.5 g
+   nose over the path from 0.71 s; attitude min -17.0 deg; largest roll -29.0 deg; fall 0.6 s on 1.05 g (model held 1.8-5.8: 1.92-2.37 g); came down 2.28 s, row 2603
+lip t 431.6: lip 312.2 km/h, path 3.15 deg; slowest lip clearing it (model, band) 157 km/h; to come down inside it this lip needs a fall of 4.8 g
+   nose over the path from 0.40 s; attitude min -8.3 deg; largest roll -12.3 deg; fall 0.6 s on 1.02 g (model held 1.8-5.8: 1.96-2.43 g); came down 1.68 s, row 2546
+lip t 554.3: lip 312.5 km/h, path 2.81 deg; slowest lip clearing it (model, band) 158 km/h; to come down inside it this lip needs a fall of 4.8 g
+   nose over the path from 0.71 s; attitude min -14.5 deg; largest roll -21.6 deg; fall 0.6 s on 1.03 g (model held 1.8-5.8: 1.97-2.44 g); came down 2.30 s, row 2608

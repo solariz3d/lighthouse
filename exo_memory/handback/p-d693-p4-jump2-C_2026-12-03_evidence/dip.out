@@ -1,0 +1,5 @@
+lip t 54.6: sharpest 0.1 s loss at row 2228: 192 -> 160 km/h, -90 m/s2, gas 1.00, brake 0.00, steer 0.45; collision depth max 0.000; lowest 113 km/h at row 2243; 192 km/h at row 2300
+lip t 224.3: sharpest 0.1 s loss at row 2226: 215 -> 161 km/h, -150 m/s2, gas 0.92, brake 0.00, steer 0.43; collision depth max 0.000; lowest 96 km/h at row 2244; 187 km/h at row 2300
+lip t 311.8: sharpest 0.1 s loss at row 2230: 195 -> 142 km/h, -145 m/s2, gas 1.00, brake 0.00, steer 0.42; collision depth max 0.000; lowest 117 km/h at row 2244; 182 km/h at row 2300
+lip t 431.6: sharpest 0.1 s loss at row 2238: 143 -> 105 km/h, -104 m/s2, gas 1.00, brake 0.00, steer 0.47; collision depth max 0.000; lowest 102 km/h at row 2243; 190 km/h at row 2300
+lip t 554.3: sharpest 0.1 s loss at row 2230: 195 -> 147 km/h, -129 m/s2, gas 1.00, brake 0.00, steer 0.42; collision depth max 0.000; lowest 125 km/h at row 2245; 188 km/h at row 2300

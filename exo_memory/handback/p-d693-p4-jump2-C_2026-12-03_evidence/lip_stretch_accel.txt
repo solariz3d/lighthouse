@@ -1,0 +1,5 @@
+lip t 54.6: from row 2345 at 255 km/h (0.69 s, 55 m, gear 6->6, rpm 3817->4723) to 315 km/h: 24.6 m/s2 averaged, grade removed; 341.6 at the lip would need 36.6
+lip t 224.3: from row 2345 at 251 km/h (0.71 s, 55 m, gear 6->6, rpm 3760->4679) to 313 km/h: 24.5 m/s2 averaged, grade removed; 341.6 at the lip would need 37.8
+lip t 311.8: from row 2344 at 247 km/h (0.72 s, 55 m, gear 6->6, rpm 3730->4616) to 309 km/h: 24.6 m/s2 averaged, grade removed; 341.6 at the lip would need 39.2
+lip t 431.6: from row 2345 at 253 km/h (0.70 s, 55 m, gear 6->6, rpm 3796->4699) to 314 km/h: 24.5 m/s2 averaged, grade removed; 341.6 at the lip would need 37.5
+lip t 554.3: from row 2345 at 252 km/h (0.70 s, 55 m, gear 6->6, rpm 3803->4679) to 313 km/h: 24.6 m/s2 averaged, grade removed; 341.6 at the lip would need 37.5
