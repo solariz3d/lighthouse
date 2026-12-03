@@ -2213,3 +2213,11 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 ## 2026-12-03 — L286 R0 car rebuilt on carout-pbrunup with B's hook: script ca7cdffb52052276 is byte-equal to B's fit build of my part, the tree differs from carout-pbrunup in exactly the script and t180_flight.lua (car file-list sha 3b580ce0dada28e7); parse 3/3, selfcalls 45/0, profcalls 26/0, modcalls 24/0, LuaJIT 3 COMPILED, flighttest 67/67, parttest 44/44; the put-back R0 car moved to carout-r0-putback-superseded
 - Evidence: `exo_memory/handback/p-l286-r0-on-pbrunup-C_2026-12-03_evidence/r0pr_checks.txt`, `tree_diff_r0pr.txt`.
 - Hand-back: `exo_memory/handback/p-l286-r0-on-pbrunup-C_2026-12-03.md`
+
+## 2026-12-03 — L286 jump jack and track 6: the AI cannot fire the jack (its update is only in the player's branch, script.lua:188-200; the AI script names no jack); his installed car fires full force on any hold (script_jumpjack.lua:110) where B's copy fires force × charge (:280); track 6's press and burst re-sized to 0.05-0.35 s; R1a restated as the mean body−path after 0.3 s; my value for track 6 is −9, registered with the prediction that no setting lands 3 of 4 inside his whole band with the controller off (the path lands ~7° steeper than the road)
+- Evidence: `exo_memory/handback/p-l286-jack-track6-C_2026-12-03_evidence/trim/scan_ls2.out`, `xmean.out`, `t180_flight_test.t6.txt`.
+- Hand-back: `exo_memory/handback/p-l286-jack-track6-C_2026-12-03.md`
+
+## 2026-12-03 — L286 run 9b against §2: in all four flights car 1's nose dips 1.7-2.2° at the lip, then rises at 300-350°/s² with no wheel loaded and channel 9 at 0, so the stabilizer at 6 trims the nose up (higher number = nose up) at about 0.6 of §2's per-click size; the jet's idle lever is worth nothing on this car, and at 800 km/h the stabilizer out-turns the afterburner
+- Evidence: `exo_memory/handback/p-l286-run9b-section2-C_2026-12-03_evidence/flights.out`, `summary.out`, `trim/ladder_rate.out`.
+- Hand-back: `exo_memory/handback/p-l286-run9b-section2-C_2026-12-03.md`

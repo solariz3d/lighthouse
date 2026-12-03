@@ -1,0 +1,9 @@
+# R0 and R0b on track 6 (a replica of L-S2's jump; one jump a lap, 4 laps = 4 flights, each about 1.5 s): flights 1 and 4
+# untouched, flight 2 a clutch press, flight 3 a gas burst (the gas held at 0 through flight 3 outside the burst). Both end at
+# 0.35 s, more than 1 s before the contact. Copy into the car's data/ as t180_flight_test.txt.
+press_flight=2
+press_at_s=0.05
+press_s=0.30
+burst_flight=3
+burst_at_s=0.05
+burst_s=0.30

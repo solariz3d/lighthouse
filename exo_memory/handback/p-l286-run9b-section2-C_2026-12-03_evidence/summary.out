@@ -1,0 +1,4 @@
+flight 1: first mode-4 pitch 0.10, low -1.70 at +0.072 s, last mode-4 pitch 2.78 (rise from low 4.48); c8 in mode 4 0.024..0.095
+flight 2: first mode-4 pitch 0.12, low -2.15 at +0.080 s, last mode-4 pitch 2.00 (rise from low 4.15); c8 in mode 4 0.004..0.051
+flight 3: first mode-4 pitch 0.12, low -1.70 at +0.072 s, last mode-4 pitch 2.99 (rise from low 4.69); c8 in mode 4 0.000..0.000
+flight 4: first mode-4 pitch -0.01, low -1.68 at +0.063 s, last mode-4 pitch 3.12 (rise from low 4.80); c8 in mode 4 0.000..0.000
