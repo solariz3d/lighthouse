@@ -1232,3 +1232,83 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
 - **Not built:** the flight control. It is designed from C's read, P's read and run 8's record, with registered lines.
 - **Added 06:0x, his pointer for P's item 2** (06:03, in the brief): "the jump is like within the first 10-20 second of [L-S4] lap
   btw". P looks in the first 10 to 20 s of the ghost lap first, and says where the lap's clock starts in that file.
+
+## Collated 06:1x: run 8, the 30 m jump on `carout-pub` (E, "ADDED 12:1xZ (run 8)", git-blob fc9e4c5b; read whole)
+
+- **The jump is not yet tested as registered.** On all four crossings car 1 left the lip at 583 to 595 km/h, under the window's
+  786.9. The librarian's line: first clause not met; second not reached; **third MET** ("the run-up is what failed, and the jump
+  itself is not yet tested").
+- **What failed is the driver's own target** (channel 204). It falls 27 to 42 rows before the lip to 545, 571, 598 and 598 km/h at
+  skill 0.80, 0.90, 1.00 and 1.00, and the driver brakes. The profile asks 808.3 at the lip.
+  - The librarian's pass on the record, first crossing at 1.00 (row: target / speed): 1697: 815 / 816; 1742: 794 / 795; 1764:
+    598 / 787; 1785: 598 / 682 with the brake command at 0.97.
+  - The three low targets lie on one line in the skill, 333 + 265 × skill, within 1 km/h (two constants, three points). inferred:
+    a floor mixed with a row's speed by the skill. Which rows is B's to read.
+- **It crossed anyway, four times, and landed straight:** on the road at row 1857 (2 m past the CSV's last air row), |`lat`| at
+  most 0.012, no stuck or tow line, all four laps done, `CLEAN EXIT`, restore SAME and SAME.
+  - **Against the model's window, at face value:** the builder's model puts this jump's least take-off speed at 786.9 km/h. Four
+    crossings at 583 to 595 km/h landed on the road. Not explained.
+- **The fall: 1.94 to 2.04 m in 0.313 to 0.324 s, 3.9 to 4.1 g from rest** (E, from `y` against time).
+  - **E's inference is not taken** ("brought down onto the CSV's landing row by the script, not by gravity"). checked by the
+    librarian: the builder's own model (`src/validate/jumps.js:5-9`, worktree `t180-wt-ai`) is a projectile at a constant fall
+    taken from measured T-180 flights, range 3.2 to 6.3 g. Car 1's 3.9 to 4.1 g is inside that range. Neither B's nor C's read
+    of the car lists a force that places it on a row in a flight.
+  - So the fall does not show that the AI car's flight differs from the model's.
+- **After each landing, a second flight:** `y` rises 0.4 to 0.6 m, all four wheels lift at rows 1870 to 1877 and come down at 1912
+  to 1928 (40 to 55 m). In the second after landing all four wheels were loaded in 0 to 3 of 10 samples.
+- **Ground is lost at row 1793, 7 m before the lip row, every time.** Not separated (the row mapping, or the braking).
+- **B's three lines for the published columns:** 1 NOT FIRED. **2 FIRES as worded** (391 of 1,409 samples, at most 0.129); E shows
+  the record's `steer` equals channel 203 one sample earlier (0.0028 mean against 0.0094): a timing offset; B's to rule.
+  3 NOT TESTABLE (no tow).
+- **Settled by the librarian's pass on this record: the `gas` column is the driver's command.** Where the command (channel 201) is
+  over 0.5 (873 samples) the column's median is 0.993 against 1.000; over 800 km/h both medians are 0.587; the mean difference is
+  0.064 at the same sample and 0.050 with the column one sample late. So in run 4 the AI's car did hold 775.7 km/h on a command
+  of 0.01 to 0.02 (A's doubt, "Collated 05:3x: the refit narrowed"). The `brake` column lags its command on fast changes (0.21
+  against 0.97 at row 1785).
+- **In the flight** (12 samples, channel 209 at 4): the commanded gas is 1.00 and the `clutch` column is 1.
+- Pitch and roll were not in this record (the run had started). E adds them before the next jump run.
+
+## Collated 06:1x: the car's flight control (C, `handback/p-l286-flight-read-C_2026-12-03.md`, git-blob d79ec9c3, 111 lines, room a9d2505f4; read whole; C's ring is not delivered yet, its digest is checked when it is)
+
+- **The jet pushes along the nose from a point 0.77 m above and 2 m behind the car's origin** (`script_turbojet.lua:67`, `:129`,
+  `:146`). inferred by C (statics): pressing the turbine pitches the nose down, by 0.77 m × the thrust. checked by C: the car's
+  author says so at `script.lua:214`, and that is why the throttle is halved off the ground. His "pushes the car down" and B's
+  "along the nose" are both right.
+- **The tune's flight control is `[WING_1]`, "Stabilizer Angle":** −10 to 30 clicks, base angle 6, AC's own rear wing 3.5 m behind
+  the origin (`setup.ini:1099-1108`, `aero.ini:26-46`). No script reads it. inferred by C: the AI's car runs with 6.
+  - checked by the librarian: his March tune for L-S4 on L has `[WING_1] VALUE=-3`.
+- **The turbine's own pedal is the clutch pedal** ("Turbine on Clutch", default on): it raises the turbine's throttle to the pedal's
+  travel, and past 95% adds the afterburner. **The AI's car never presses it** (it writes the clutch as 1 every step). The gas
+  alone gives the turbine at most 0.4 × gas, halved off the ground: at most 0.2 in a straight flight.
+- **The steer is a roll control in the air** (up to about 2,000 N·m); the AI holds it at 0.
+- **There is no pitch control as such:** the jet's nose-down moment, the stabilizer (fixed for the race) and AC's body wing.
+- **The script can read pitch, pitch rate and height** (the look vector, the angular velocity, the ray); the AI's driver reads
+  none of them in a flight.
+- Sizes (C's arithmetic, inferred): at 808.3 km/h one click of the stabilizer is about 1,405 N·m of pitch; the afterburner's
+  6,000 N at 0.77 m is 4,620 N·m nose down.
+- **Not settled (C):** which way a click turns the car; whether the wheels' load reads 0 on the AI's car on the ground (its jet
+  would then run halved everywhere; the car publishes the turbine's throttle and thrust as channels 8 and 9); whether his burner
+  button also reads as pressed in car 1's script.
+
+## Ruled 06:1x: the run-up is fixed first; the flight control is designed from his technique; the model's window is read
+
+- **B, FIRST, ahead of the put-back car, tier check-it:** why the target (channel 204) steps down before the lip, and the smallest
+  change. At a lip the driver holds the profile's take-off speed and never goes under the window's bottom, whatever the skill
+  (at 0.80 its lip target was 646.6 against a bottom of 786.9). A car on `carout-pub`'s line, its checks, registered lines. The
+  evidence is run 8's record: `p204` and `p202` against `p205`. B also rules its line 2 (the one-sample offset). Then the
+  put-back car, then the attitude read, as ordered.
+- **E:** the recorder gains pitch and roll (ordered) and channels 8 and 9 (C's §1). **Run 9 is run 8 again with B's run-up car,**
+  nothing else changed.
+  - **Registered before run 9, the librarian's:** (a) the lip speed is 786.9 km/h or more on every crossing; (b) car 1's fall is
+    between 3.2 and 6.3 g; (c) the run-8 line's landing clause, unchanged: it comes down "within 15 m of the CSV's last air row
+    with |`lat`| under 0.5, and drives on with no stuck line". **If (a) fails the run-up is still wrong and nothing else is read.
+    If (b) fails at a lip speed inside the window, the AI car's flight is not the model's.**
+- **C, a design note with registered lines, no code, tier check-it:** the flight control, built on how he flies. What it reads
+  (pitch, pitch rate, height by the ray, the landing's slope from the rows ahead); what it commands (the turbine's pedal to bring
+  the nose down, the gas, the steer for roll); what it does at the landing so there is no second flight; how a stabilizer angle
+  reaches an AI car (the setup route, with E); and its test (the ladder's jump at two stabilizer settings, then against his
+  flight on L-S4 from P's read). C starts now and takes P's figures when they land. B reads the note before anything is built.
+- **A, before its item 3 on L-S1 (the jumps), short:** which rule in the builder's `jumps.js` gives 786.9 km/h for the ladder's
+  jump, what the model says a car at 590 km/h falling at 4 g does on it, and why four crossings landed. **If the window's bottom
+  is too high, that is a builder finding** (the same rule judges jumps in the builder) and it goes to him.
+- **P:** unchanged (his flight on L-S4's first jump).
