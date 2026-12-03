@@ -1690,3 +1690,30 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
 - **Met:** A's lip CSV (`53956143c5d5a2b6`); E's app (`420c5ad2b5cbb96a` or later). **Open:** run 9 passing its line (a), which
   waits on B's run-up car.
 - **E drives `ls1_profile_lip.csv`** on that run. Line (j1) reads against 555 km/h: 527 to 583.
+
+## Collated 06:2x: L-S4's driven line from his ghost lap (P, `handback/p-l286-ls4-driven-P_2026-12-03.md`, git-blob cf192042, 74 lines; read whole)
+
+- **The file:** `C:\consonance-scratch\p-ls4-flight\ls4_driven.json`, sha256 `d205ccbf7f4993ec`, in the walk's own format, so A's
+  script reads it in place of the walk (checked by P on a copy: 855 stations, 5 jumps).
+- **855 road points, one per ghost sample on the road,** each with the road point under him, the road's normal (the matched walk
+  station's on 826; his body's up axis on 29, good to about 10°), the matched station's width and edges, and **his speed**.
+  228 of the 826 matched points are driven against the walk's direction. 25 points are on inverted road. The closed line is
+  10,666 m.
+- **The five flights, with his speeds at the lip and at landing (km/h):** 483.5 / 495.5; 332.2 / 356.4; 398.6 / 390.8; 322.4 /
+  324.7; 333.3 / 325.8.
+- **For A (P's §3):** the points are 5.5 to 19.2 m apart (median 12.2), against the walk's 4 m. At A's default ±5 smoothing the
+  line shortens to 9,860 m and jump 2 is refused; at ±2 it is 10,483 m. inferred by P: choose the window for 12 m points, or
+  resample to about 4 m first.
+- Not in it: his pedals anywhere on L-S4.
+
+## Ruled 06:2x: A makes L-S4's profile from the driven line
+
+- **A, now, tier check-it, scratch only:** `ls4_profile_driven.csv` from `ls4_driven.json`. The smoothing or resampling is A's
+  choice, shown by the line's length against the driven 10,666 m. His five lip speeds are the take-off speeds, each held
+  against the window at one fall of 4.0 g as on L-S1 (and said where it lies outside). The jumps are written as the export
+  writes them. B's three conditions and the sha256.
+- **Two checks against him, in the hand-back:** the profile's lap at 1.00 beside his 1:54.723 on the same line; and the profile's
+  speed beside his own at each tenth of the lap (the file has his speed at every point), with the three places where the model
+  is furthest above him named by lap time only. **Why:** it is the first line on which the model and his own driving can be
+  compared point for point.
+- L-S4 is driven only after L-S1's first run is read.
