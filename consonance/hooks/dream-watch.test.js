@@ -467,6 +467,14 @@ t('E2E: a log whose last act is the guard\'s "skip: someone is here" prints no s
   });
 });
 
+t('E2E: a lineage line that is the log\'s last line is not a skip: the skip before it is read, and nothing prints', () => {
+  // The runner's lineage line says "skipped" ("(0 empty, 0 malformed, skipped)"); read as the event "skip" with the reason
+  // "ped); ...", it is no deliberate reason, and the watcher printed a false stall. Every skip the runner logs is "skip: <why>".
+  withLog('2026-12-03 04:30:18  lineage: exit 0: lineage-rip: 310 transcripts, 421122 lines (0 empty, 0 malformed, skipped); 2 new', (fx, tf) => {
+    assert.strictEqual(runHook(fx, tf).trim(), '', 'the lineage line is not the runner\'s last act');
+  });
+});
+
 t('E2E: the same bed whose last act is a cycle that started and made nothing still speaks', () => {
   withLog('2026-12-03 04:30:19  cycle start', (fx, tf) => {
     const out = runHook(fx, tf).trim();

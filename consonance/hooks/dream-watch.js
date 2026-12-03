@@ -194,7 +194,8 @@ function scanDreams(instancesDir, now) {
           try {
             const lines = fs.readFileSync(path.join(dir, f), 'utf8').split(/\r?\n/).filter(Boolean);
             for (let i = lines.length - 1; i >= 0; i--) {
-              const m = lines[i].match(/\b(skip|cycle end|cycle start):?\s*(.*)$/);
+              // a skip is "skip: <why>" (dev/dream/dream_cycle.ps1); the colon keeps the lineage line's "skipped" out
+              const m = lines[i].match(/\b(skip(?=:)|cycle end|cycle start):?\s*(.*)$/);
               if (m) { out.lastEvent = m[1]; out.lastReason = (m[2] || '').trim(); break; }
             }
           } catch (_) { /* unreadable log is not evidence of anything */ }
