@@ -1789,3 +1789,5 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
     everywhere. This check cannot tell which."
 - **For the L-S4 run when its turn comes (a default, decided after L-S1's first run is read):** `ls4_driven_lips.csv`, a sweep
   around his pace as on L-S1.
+- **Added 06:2x:** A's ring for "His windows at the five lips" was delivered at 06:26 with git-blob 74ee5818. The file on disk
+  hashes to the same (tested in the command that wrote this line); it is the version collated just above.
