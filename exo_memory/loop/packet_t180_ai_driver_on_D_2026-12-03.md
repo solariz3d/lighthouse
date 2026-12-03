@@ -85,3 +85,13 @@ His words (brief, 13:10). The spawn gate stands as P3's hard rule.
 - **A's correction, accepted:** 2b and the oval ARE in `tracks/` at 5490c02 (ladder 2b and ladder 1; shas match the README). My packet's "not in the repo" came from L's 13:0x note, and both were wrong.
 - **For E and P4:** the player spawns at `AC_PIT_0..3`. On 2a-2c, `_0` sits on the entry taper, so prefer `_1` or `_2`. No export writes `ai/pit_lane.ai`, so whether AC lets the player start in a box without one is untested. P4's first placement checks it, and E's gate must fail closed if the player ends up anywhere but a box.
 OUTPUT → NEXT: unchanged — P4 waits on B's car folder and E's harness.
+
+## Heard 13:13: the traffic design, his target (design only, not built tonight)
+His words (brief, 13:12-13:13). Alone, ahead or far behind, the car drives as it does now. Near others, the lines affect each other in real time.
+Design, inferred from the SDK read (`handback/p-d693-p6-lib_2026-12-03.md`) and the multi-agent failures named to him at 13:12 (phantom jams, mirroring, convoys):
+1. **A bubble:** traffic mode switches on inside a time gap to another car (a number to fit), with hysteresis so it does not flicker.
+2. **AI to AI, intent is shared, not guessed:** car scripts can `ac.connect` to other car scripts (SDK `ac_car_cphys/lib.lua:6044`), so each AI can publish its planned line and speed for the next few seconds. **Humans are predicted** from their motion (position, velocity, yaw rate) over a short horizon.
+3. **Roles break the loop:** the car ahead keeps its line; the car behind chooses (follow and draft, or commit to a side and pass); once a side is picked, it is held for a minimum time. Asymmetry and commitment stop two cars reacting to each other forever.
+4. **Traffic changes only the target** (an offset across the road, a speed held), never the controller. That is "Heard 13:10, and ruled", item 1.
+5. **Damped reactions:** a car responds to the car ahead with lag and damping, so small errors do not grow down a line of cars.
+Tonight's two-car run on 2b is the first look at what breaks. It has no traffic logic yet.
