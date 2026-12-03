@@ -337,3 +337,19 @@ NEXT: chair sends E now: add the straight-only line (rows fixed from the oval's 
 - P is free. The profile stays in scratch; nothing of it goes into any repo.
 OUTPUT → NEXT: changed — the profile exists, and it shows the skill question has to be settled before F0 can be met.
 NEXT: chair sends B now: the skill-at-the-lip read and the L-S4 runs' skill, added to the registration before launch, alongside P2 and P5; the control run waits on P1-P4 green and that line.
+
+## Collated 15:3x: the hold sweep on the oval (E's "Run 2 of the sweep: the oval" and B's "The oval", both at 0ec87c508; the straight-only line registered and read back on origin at 82addec3a before the launch at 21:13:02Z): GREEN
+- **The straight-only line (SX), the one added at 15:0x (2): HOLDS.** p50 0°, p90 0.07° over 290 windows, against his p50 ≤ 1.0° and p90 ≤ 2.6°. The largest is 0.91°. 173 windows read 0°, and E checked that this is the car, not rounding (heading drift under 0.005° peak to peak at 490-500 km/h, steer -0.004).
+- **The window lines that failed on 2b hold here:** 4.5° largest (under 8.18° and 6°), median 0°. The five largest windows all sit on a turn's edge, as on 2b.
+- W1-W4 and R1 (damping 0.90, k2 0.0329) hold. Laps: 69.955 s at 0.65, 65.31-65.32 s four times at 0.70. The pit exit on a 3,706-row pit line took 99.4 s. B's pit-row line holds at its bound: a fall of 1.00 row (inferred, one locate step). 0 contacts, Documents and AC SAME.
+- **My wheel-travel line FAILS as worded again** (0.0005 m), on a flat road. It is decided only on a track that moves wheels (L-S1, where he saw the bounce).
+- **The settle is still not exercised**, after five runs and 0 put-backs.
+- **Read for him:** on both test tracks the weave along the straight is gone at every skill. What is left is the car settling for about a second out of each turn (6-7° on 2b's tight exits, up to 4.5° on the oval's). Inferred: the skill moves the lap time, not the swing on the straight.
+
+## Ruled 15:3x
+- **The sweep is done.** P4's remaining items, in order:
+  1. **E: P3-P4 now** (the cycle and gate for an installed track, test first).
+  2. **Then the L-S4 control run, then the flick**, when B's P2, P5 and the skill line are green.
+- **The bounce line (L-S1) is not run tonight:** it needs his eyes from behind (L 07:4x "he watches"). It goes into his handoff.
+OUTPUT → NEXT: changed — the sweep shows the straight is clean, so the remaining runs are the L-S4 pair.
+NEXT: chair sends E P3-P4 now; the L-S4 control run when B's P2, P5 and skill line and E's P3-P4 all ring green and acs.exe and CM are 0.
