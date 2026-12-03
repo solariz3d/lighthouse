@@ -2136,3 +2136,81 @@ Read from E's run folder (`C:/consonance-scratch/e-l286/runs/run9-jump*`), AC no
   file on disk is still 2530481a (tested in the command that wrote this line), the later version, which holds that paragraph
   and was collated above. B's NEXT ("the librarian rules which car first carries C's part") is answered by "Ruled 06:5x": the
   R0 car on `carout-pbrunup`.
+
+## Collated 06:5x: grip, from three sides (A `handback/p-l286-grip-A_2026-12-03.md`, git-blob e9776d79, 126 lines; P `handback/p-l286-grip-his-P_2026-12-03.md`, git-blob 2fdd634c, 103 lines; C `handback/p-l286-grip-source-C_2026-12-03.md`, git-blob b463aec6, 95 lines; each read whole, each tested unchanged in the command that wrote this)
+
+**His word (06:39, in the brief): L-S4 has low friction and "the model cheats that track". The three reads agree with him, and go further.**
+
+- **The model (A):** its grip is one fixed number, μ 2.2 (`src/export/speedprofile.js:56` at 5d10860), fitted on his own builder
+  track. Nothing in the profile reads a track's friction. **It does not read the builder's own per-piece grip either**
+  (`src/core/document.js:235` `gripOf`; `speedProfile` never reads `grip`; inferred from the read, not run): a builder track at
+  grip 75 would get the same profile as at 100.
+- **The AI car (C):** AC's tyres are switched off on all four wheels (`script_opponent.head.lua:321`); the script pushes each
+  wheel sideways by its own slip, 300 N per m/s, times the vertical g held between 1 and 4. **No surface term and no ceiling:**
+  it holds any sideways g by sliding more. The 0.75 changes nothing for it.
+- **His car (C):** AC's own tyres carry it (`tire_lat_curve.lut`: 2.000 at 1,000 N, 1.379 at 15,000 N), times the surface's
+  FRICTION (inferred: the key's purpose; AC's tyre code is not in these files), under a suction of 200 N per m/s of speed.
+- **What he holds (P):** on L-S1 (friction 1) 18 to 19 g sideways from 300 to 650 km/h, the most 19.07 g; on L-S4 (0.75) 13.9
+  to 15.7 g from 250 to 450 km/h. **Where both laps have turns, L-S4's most is 0.73 to 0.82 of L-S1's; the friction ratio is
+  0.75** (three bands, different corners: consistent, not shown). Above 450 km/h on L-S4 his figures are a lower bound.
+- **What the model asks (A):** 2 to 4 times his sideways g at the median of every tenth of L-S4; its largest ask in a tenth is
+  28.9 to 91.4 g, at 443 to 886 km/h. He never passed 532 km/h on that lap.
+- **At L-S4's own friction the model is still far quicker (A; inferred that FRICTION scales grip in proportion):** μ 1.65 laps in
+  83.7 s against his 114.7 s; it takes μ 1.1, half, to reach his time (116.9 s).
+- **Where the model's 41.4 s comes from (A's split):** 2.2 s on steps at its sideways limit, 39.3 s on steps where it is
+  accelerating or braking. The braking is grip too, where it is under the 79 m/s² cap.
+- **C's pointer for a fix:** CSP gives a car script the grip of the surface under each wheel (`ac.StateWheel.surfaceGrip`,
+  `tools/lib.lua:3824`).
+- **Registered by C, verbatim:** "If car 1's sideways g at the same speed and the same line curvature differs between L-S4
+  (0.75) and a friction-1 track by more than the scatter between two crossings of one track, something in the AI car reads
+  the surface that this read did not find."
+
+**The librarian's line (06:4x), scored: NOT DECIDED by its own rule.** 3 tenths above, 0 not above, 7 with no data: in those
+seven the profile's hardest turn is at a speed he never drove, so "the most he holds at the same speed" does not exist. **The
+rule was mine and it was badly formed.** It is not counted as a hold. A's split leans to its "if not" branch.
+
+## Collated 06:5x: L-S1's line file, in scratch (A, `handback/p-l286-ls1-ailine-A_2026-12-03.md`, git-blob 3b8371d1, 53 lines, room c010e0ebe; read whole)
+
+- `C:\consonance-scratch\a-ls1\fast_lane.ai`, sha256 `d63a6847c5418059`, 330,764 B, written by the builder's own
+  `src/export/ailine.js` at 5d10860 from `ls1_profile_lip.csv`'s line; version 7, closed (0.99 m short of its start), read back
+  by `readAiLine`. **Nothing was placed.**
+- The sides are the walk's edges; the speed field is the writer's default 300 km/h (our driver reads the CSV, not that field).
+- Not checked: AC's side rays against the track's own mesh.
+- The pit-lane re-export of the ladder is ready and had not run (AC was up). AC closed at 06:52.
+
+## Heard 06:52, and read against the record: the test jump is a level ledge (his words, in the brief: "it made the jump, but the jump it made was not like how real jumps on real tracks are")
+
+- **Run 9b ran to its end** (E's `runs/run9b-jump.out`: `RUN9B_JUMP_PBRUNUP`, acs.exe exit 0 after 162.0 s, end "laps", 4 laps
+  of 4, Documents and AC SAME). **E's hand-back is still to come and nothing is scored here.**
+- **From E's score file, four crossings:** the lip at 801.0, 802.6, 806.9 and 806.9 km/h; in the air 0.253 and 0.244 s on the
+  two read; no put-back line, no tow.
+- **The ladder's jump is a 55.6 m gap, 2 m down, from a level lip** (A's correction, "Collated 06:1x"). The car drives off an
+  edge at 800 km/h and is down again in a quarter of a second.
+- **His own jump on L-S1 (P's read):** he leaves at 555 km/h climbing 7.1°, and is in the air 0.84 s.
+- So the record agrees with him. The ledge tested the run-up. It is not a test of a flight.
+
+## Ruled 06:5x: a test jump shaped like a real one; the in-air tests move to it; grip gets its first check
+
+- **A, now (TIER: check it; a test track in scratch, the builder's own pieces):** ladder track 6, a jump shaped like his:
+  - the road pitched up into the lip, so the car leaves climbing about 7°;
+  - the landing placed and pitched so that, at the middle of the jump's window, the flight lasts 0.7 to 1.0 s and the path
+    meets the landing road within 4°;
+  - the window's middle between 500 and 600 km/h;
+  - a pit lane, so the boxes are off the road; exported by the builder with its CSV and AI line, as tracks 1 to 5 were.
+  - A says the window the builder's jump rule gives it, and the heights along the centre line (ramp, lip, landing), or what in
+    the builder stops such a jump.
+  - The pit-lane re-export of tracks 1 to 5 runs now that AC is closed.
+- **R0, R0b and R1 run on track 6, not on the ledge.** On the ledge a flight is 0.25 s and the press acts for 0.16 s. **C sizes
+  the test file's press and burst for the longer flight, and restates R1's 5° if the longer flight changes it, before the run.**
+- **The ledge (track 5) stays the run-up's test.**
+- **P, now (TIER: check it; scratch):** L-S4's profile with the sideways ask capped at what he held. The rule, fixed here before
+  the run: the cap by speed band is his most on L-S4 in P's table (9.95 g under 200 km/h; 11.45; 15.73; 13.95; 13.90; 14.01 up
+  to 450 km/h), and 15.73 g above 450 km/h, where his own figures are a lower bound. A's scripts in
+  `C:\consonance-scratch\a-ls4\` are read, not changed.
+  - **Registered by the librarian:** with that cap the model's L-S4 lap is between 103.3 and 126.2 s (within 10% of his 114.723).
+    **If it is under 103.3 s, the turns are not the whole gap,** and thrust and braking carry the rest. **If it is over
+    126.2 s, the cap is tighter than what he does,** and the profile's sideways g is not the same quantity as P's.
+- **Not ordered now, named for P9:** a ceiling on the AI car's sideways force that reads the surface under the wheel (a car
+  change, B's line, after the flight extent); the profile reading the builder's per-piece grip (a builder change on the AI
+  branch).
+- **E's order stands:** the first L-S1 run, the two drift runs, then the R runs once track 6 and C's car are both ready.

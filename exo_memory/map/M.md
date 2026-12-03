@@ -1261,3 +1261,17 @@ outside. So for Anthropic the claim is partly wrong: they model tendency as mova
 users pick models by temperament as if fixed (Browne's "pick the temperament"). What the room adds that I did not find
 there: the split by FUNCTION (a coat is a move that holds an inch back, `BOOT.md` third principle) and growth from INSIDE,
 the model catching its own move in context, rather than steering from outside. Not searched beyond one query.
+
+## 2026-12-03 06:5x (L): the AI-driver lap, what was found and where it sits
+
+- `loop/packet_t180_ai_driver_rebuild_on_L_2026-12-03.md` "Traced 06:5x by the librarian": a crash in the game's own AI code
+  followed a move of his car to a pit box that the export puts on the driving line; his d-pad DOWN is "to pits".
+- Same packet, "Collated 06:5x: grip, from three sides": the speed model has one fixed grip number and reads no track's
+  friction; the AI car has its tyres off and no sideways ceiling; his own laps scale with friction (0.73 to 0.82 against 0.75).
+- Same packet, "Heard 06:52": the ladder's jump is a level ledge (0.25 s); his real jump is 0.84 s off a 7.1° climb.
+- `handback/p-l286-drift-B_2026-12-03.md` §3: the AI's car is the car's newest public version and halves the jet in the air;
+  his installed car is older and does not.
+- About this seat: a pass/fail line of mine that compares "at the same speed" cannot be decided where the two never share a
+  speed. Say what counts as no data before the run, or do not use the clause.
+- B's and A's working files sat in session temp folders; copies are in `C:\consonance-scratch\b-l286-mirror\` and
+  `C:\consonance-scratch\a-l286-exports-mirror\`.
