@@ -1915,3 +1915,37 @@ Both gated on AC not running, in the command. Rows are given from the lip; the l
   cleanup can clear. **The librarian copied its sources and tools** (`src*`, `tools`, `steer`, `fixtures`, `acd`; 180 files,
   3 MB) to `C:\consonance-scratch\b-l286-mirror\` at 06:40, with a README. The car folders are not copied; each is rebuilt
   from those sources. B moves its working folder to `C:\consonance-scratch\b-l286\` when its current item is filed.
+
+## Looked up 06:4x, at his word on L-S4's grip (his words, 06:39, verbatim in `briefs/t180_export_ai_line.md`: the track "has very low grip friction values that slows you down, i think the model cheats that track")
+
+Read by the librarian from the files on L (the game's folder, read only):
+
+- **He is right about the file.** L-S4's own `data/surfaces.ini` gives its road (keys `ROAD` and `1ROAD?`) **FRICTION 0.75**. The
+  game's default road (`system/data/surfaces.ini`, `ROAD`) is **1**.
+- **L-S1's `surfaces.ini` has no road entry** (only `PIT` 1 and `RUNOFF` 0.92), so its road takes the default, 1. A track the
+  builder exported (`t180b_test_track_100`) has only `PIT` 1 too, so its road is also 1.
+- **Where the record disagrees in part:** his pace is 0.63 of the model's on L-S4 (friction 0.75) and 0.65 on L-S1 (friction 1).
+  The low grip is real, and the same gap is there on a track with full grip. So it is not the whole reason.
+- **inferred, from `src/validate/limits.js:8-45` only (the profile's own file not read by the librarian):** the builder's limits
+  are loads on the car (the chassis at 40 g, a sustained 55 g, the jump's fall) and staying on the road. No line there stands
+  for what the tyres hold sideways, and none reads a track's friction. If that holds in the profile too, **the model does not
+  only cheat L-S4; it has no grip in it anywhere,** and that would be why it is a third quicker than him on both tracks.
+
+## Ruled 06:4x: grip is read from three sides, one pane each (TIER: check it — scratch only; no track geometry in any repo)
+
+- **A, the model's side:** what limits the profile's speed in a turn (each term, with its file and line); whether any term stands
+  for tyre grip; whether anything reads a track's friction. Then, on L-S4's driven line, the sideways g the profile asks at each
+  of his 855 points (speed² × the line's curvature in the road's plane), by tenth of the lap.
+- **P, his side (it has the readers and both of his laps):** his own sideways g at each point of his L-S4 ghost lap (friction
+  0.75) and of his L-S1 replay lap (friction 1): the most he holds at each speed band, with the road's bank named where the
+  station carries it. **That envelope is his car's grip as he drives it, measured, on both frictions.**
+- **C, the car's side, after its flight trace:** where the AI car's grip comes from. Does its script scale the wheel forces by
+  the surface under each wheel (a friction or grip value of the surface), or is its grip the same on any track? And the same
+  question for his installed car: do AC's own tyres carry it? By file and line, no code in the hand-back.
+- **Why all three:** if the AI's car has the same grip on any surface and the profile has no grip in it, then on L-S4 the AI
+  would hold speeds his car cannot, which is what he means by cheating. The fix is then a grip limit in the profile, taken from
+  his own envelope and the track's friction, and the AI's car held to it (the plan's P9).
+- **The librarian's line, registered before the three reads:** the sideways g the profile asks on L-S4 is above the most he
+  holds at the same speed in at least 8 of the 10 tenths. **If it is not, grip is not what separates him from the model,** and
+  the gap is in the straights (thrust and braking) instead.
+- L-S1's first run is not held by this: its sweep already brackets his pace.
