@@ -107,3 +107,15 @@ The handoff this follows is `loop/handoff_t180_2026-12-02-D.md`.
 - **Everything else stands:** the whole suite once on the combined tip, his app and game not running, no push to main until B is CLEAN,
   install on L with `.before-0443` and read back, never launch his app.
 - **Last night's L suite (07:40, on d560451 alone) does not count.** The tip changes, so the suite runs again.
+
+## Ruled 2026-12-03 00:3x, after P's stop at step 3 (`handback/p-release-0443-P_2026-12-02.md` §3, git-blob 00f56d27; read)
+
+- **The 15 lap ids come out before 0.4.43, and P does it now, on L.** The precedent is 0.4.42's "Ruled 01:3x" (F1): nothing new reaches a
+  release behind the sweep.
+- One comment-and-title commit on d6664bf, plain words in place of each id. Proof:
+  - O's strip proof on the 8 `.js` files (each byte-equal with comments stripped, apart from the four renamed titles);
+  - `ailine_vertical.test.js` keeps its test count, and that file passes run alone;
+  - the grep re-run on the new tip finds 0 hits.
+- Then the version commit, and ring before the suite. The suite still waits for the chair's word that AC is closed.
+- **The lesson is for D's packets, not P:** D's D685 and D687 builds wrote lap ids into the builder. Every builder packet from now says "no lap
+  id, date-stamped room tag or room path in code, comments or test titles". Written into `loop/handoff_t180_2026-12-02-L.md` for D.
