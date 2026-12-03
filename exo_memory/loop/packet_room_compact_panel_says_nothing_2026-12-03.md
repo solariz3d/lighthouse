@@ -52,3 +52,14 @@ skip  third-place  last call 1140 min ago, context 281k: cold: last call 1140 mi
 ## Not in it, and his call
 - Whether O is cut now on purpose. It costs nothing while idle. A cut reads its 935k once at full price, now or before its next job.
   inferred from `memory/cold-start-reload-cost` (826k was about 2% of a week on 2026-09-18): about 2% of the week. Not measured since.
+
+## Read 05:2x (C, `handback/p-compact-panel-says-nothing-C_2026-12-03.md`, git-blob 6d3a90ae; read whole; the picture opened by the librarian)
+
+- **Built on a branch, nothing landed:** `compact-panel-states` e858ee203 (the panel, `consonance/ui/close-small.js` +51 −7,
+  `app.css` +4) and 8c585c2d9 (the code map's line), on ed84cdc; worktree `C:\Consonance\lh-wt-c-compactpanel`. Presentation only:
+  `consonance/tools/close-small.js` is untouched and its 16 rows pass.
+- **The picture** (`handback/p-compact-panel-says-nothing-C_2026-12-03_evidence/compact_panel_before_after.png`), as the librarian
+  saw it: on his real list the old panel shows nine rows of "skip" and a lit button "Cut these 0 seats". The changed one opens with
+  "No seat will be cut now. 1 seat is over the limit and cold: O (935k). It is handled before its next job.", shows O in its own
+  amber row with the reason, shows the rest as "fine", and has only a Close button.
+- **Shown to him at 05:2x.** The landing and the app build wait for his yes; C's tasklist checks were gated in the same command.
