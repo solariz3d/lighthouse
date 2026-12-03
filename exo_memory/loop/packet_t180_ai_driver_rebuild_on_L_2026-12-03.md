@@ -127,3 +127,51 @@ Track A is not on L, and B was never a builder track. So the first runs are thes
   next item, so the librarian read that as the go and told him so in the same reply. Relayed to the chair for E at 04:1x.
 - Pre-flight, one run at 04:10: no acs.exe, AssettoCorsa.exe, Content Manager or builder; Steam up; no hold; both slots free; E's tools on disk.
 - The registered lines stand as written above ("Registered before run 1", and B's seven).
+
+## Collated 04:2x: run 1 (`handback/p-l286-harness-E_2026-12-03.md`, "ADDED 10:2xZ", git-blob a37aa370; read whole)
+
+- **The driver did what it was built to do, for the 8.8 s that were recorded.** It loaded the CSV (B's 1 did not fire), held 0.971 to
+  0.998 of profile × skill over all 88 samples (B's 3 did not fire), stayed within 0.165 of the half-width with all four wheels on the
+  road, and was never towed (B's 6 did not fire). B's 2 was not tested.
+- **AC crashed 36.9 s after launch, in its renderer** (`Sim::renderScene` and DWrite frames), about 12 s after the window was resized to
+  2560 × 1566 and back. Not settled. E's inference: a resize crash in CSP's renderer, not this car or track.
+- **The skill was 0.40, not 0.60.** `AI_LEVEL=63` reads as `aiLevel` 0.397. The librarian's inference from that one point: `aiLevel` =
+  (AI_LEVEL / 100)², since 0.63² = 0.3969. B's rule then clamped 0.95 × 0.397 up to its floor, 0.40.
+- **The librarian's registered line (3 of 3 laps at skill 0.60) is not scored.** 0 laps were finished and the skill was not 0.60. It is
+  registered again below, unchanged in what it asks.
+- **A gap in E's app:** it sampled only while `isSessionStarted`, which lagged about 10 s, so the start of the drive is not in the record.
+- **His words** (`briefs/t180_export_ai_line.md`, 04:13 to 04:17): he saw it drive, "looked slow but stayed on the track"; "also just
+  crashed"; the builder can make any track we need to test on; he will drive alongside it with a controller.
+
+## Ruled 04:2x: run 1 again, as run 1b, then the ladder (same lap; three panes, disjoint pieces)
+
+**E, the app's fix and run 1b (AC closed while building; the run starts only at his go, relayed):**
+- Sample whenever `sim.isLive`; stop pressing Start once a try returns `true`. The touched tests only. No seeded-fault pass for this change.
+- **Run 1b:** F1 again as `e_l286_f1`, B's car, `AI_LEVEL=80`. **His own video settings: no windowed override**, so nothing resizes and
+  he can drive alongside in his normal view. `RACE_LAPS` and LAPS 15, CAP_S 900, STALL_S 30.
+- **Laps 1 to 3 are the measured ones.** He has been asked to stay clear of car 1 for those; after them he may drive at it. Score the
+  first three apart from the rest, and say from the record whether car 0 came within 5 m of car 1 during them.
+- After AC closes: restore, both compares, the record read, ring.
+
+**A, the ladder (builder branch `d691-speed-profile-a` only; exports into scratch, never his AC folder; no AC):**
+- His word: use the builder to make the tracks we need. One track per thing measured, each a closed loop, each exported whole with its CSV:
+  1. a flat oval with two straights long enough for the car to reach its top speed (thrust and drag);
+  2. flat constant-radius turns at three radii (grip, and how it grows with speed);
+  3. a constant-radius turn at a steep constant bank;
+  4. a loop of known radius (the floor); 5. a jump of known gap. Use the fixtures that already do 4 and 5 if they do.
+- A picks the sizes from the profile's own model, so the ceilings span about 200 to 900 km/h, and says in one table what each track
+  measures and the model's figure for it. Plain names; no lap ids, room tags or other authors' track names in any file.
+
+**B, the pace sweep (local car only; nothing of the car's code in any repo; no AC):**
+- An option, off by default, read from a small file E places in the car's `data/` for a run: skill starts at a base and rises by a step
+  each lap. One run per ladder track then finds the lap where the car first fails to hold the road.
+- Say what the SDK on L documents about `aiLevel`, to confirm or refute the square law above. Do not change the skill rule yet.
+
+**Registered before run 1b:**
+- the librarian's, again: on F1 at skill 0.60 (here 0.95 × 0.640 = 0.608), car 1 finishes laps 1 to 3 without the tow;
+- the square law: `AI_LEVEL=80` reads as `aiLevel` 0.640, within 0.001. Any other reading refutes it, and the dial is re-read before B touches the rule;
+- the crash: if AC crashes again with no resize in CSP's log, the resize was not the cause, and the next suspect is what our run adds
+  to the screen.
+- B's seven stand as written.
+
+**Run 2 (t09) is ruled after run 1b's record is read.** The ladder runs come after it, one track per run.
