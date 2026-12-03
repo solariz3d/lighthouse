@@ -166,3 +166,28 @@ lap, and the line search resumes on a calibrated car (A §5's first measurement)
 - **Added 05:4x, P8 widened** (packet "Ruled 05:4x"): the AI car has no gearbox limit and no grip ceiling, so it cannot be used to
   fit the model. **The model's grip, thrust and top speed are fitted from his car's own laps on D, with his rig and tunes,** on
   the constant-radius tracks (2a, 2b, 2c) and the oval. Until then the builder's figures are unchanged.
+
+## Added 2026-12-03 05:4x (L): P9, how far the AI's car is held to its tune (his question, 05:40; nothing built)
+
+- **His words** (`briefs/t180_export_ai_line.md`): "is that how we want the t-180s to be? I guess if it looks good and works, dont need
+  to make it carbon copy of the players car, but something in me almost wants the AI driving the cars to still be constricted by
+  the tune they use."
+- **Two cases from tonight's record that back the instinct:**
+  - car 1 drove at 873 km/h on the oval where his car, on the same ratios, stops at 646 (packet, "why the AI car passes 646 km/h"
+    and A's part 2b);
+  - the model's +7 m line on the bowl asks 424.6 km/h in turn 1, where he drives 232 to 308 (`handback/p-l286-line-A_2026-12-03.md`
+    part 3). Car 1's sideways force has no ceiling (`handback/p-l286-steer-B_2026-12-03.md` §2), so nothing in the car would refuse it.
+- **Four levels, from least to most:**
+  1. **By the speed file** (what it is asked to do): the profile is made for the tune. This is P8.
+  2. **By the driver, at run time** (what it lets itself do): the driver reads its own car's gearing and rev limit and never aims
+     above the top speed they give. checked by one grep: the car-physics lib has `ac.getCarMaxSpeedWithGear` (`lib.lua:3255`),
+     `rpmLimiter` (`:3912`), `finalRatio` (`:4150`) and `gearRatios` (`:4162`). NOT tested: that they return the AI car's own tune,
+     and that an AI car is given a tune at all (`research/ac_setups_for_ai_cars_2026-12-03.md` §2 and §3, a reader's note).
+  3. **By the car's forces** (what it can do): ceilings on the scripted pushes from the same figures: the drive force follows the
+     tune's thrust through its gears, and the sideways force stops at the model's grip, so the car slides when asked for too
+     much. A change to the car author's AI wheel code, local only.
+  4. **Real tyres and gearbox** (a copy of the player's car): the driver then has to manage traction, shifting and slides itself.
+     The librarian's lean, not weighed against any file: the hardest by far, and the car's author chose not to do it for AI cars.
+- **The librarian's recommendation:** 1 and 2 first (2 is small if the two untested points hold), then 3 once the model is fitted
+  from his car on D, because 3's ceilings are only as good as those figures. B prices 3 and 4 as a read before anything is built.
+  The choice is his.
