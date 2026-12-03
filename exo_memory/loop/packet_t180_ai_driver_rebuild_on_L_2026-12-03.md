@@ -1439,3 +1439,7 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
     be shown, the car detects a put-back by the 20 m move alone.
 - **Lines a to d are scored on the first run in which the game puts car 1 back.** No run is made for them alone; the librarian's
   prediction (j2) for L-S1 expects one there.
+- **Added 06:1x, checked by the librarian in the installed lib** (`extension/internal/lua-sdk/ac_car_cphys/lib.lua:4009-4010`): the
+  text for `justJumped` is only "Changes to `true` for a single frame when car jumps", which does not say teleport or flight. The
+  next field is `resetCounter`, "Increases by 1 each time a car resets". **B looks at `resetCounter` as the detector** in place of
+  `justJumped`, and says which it used.
