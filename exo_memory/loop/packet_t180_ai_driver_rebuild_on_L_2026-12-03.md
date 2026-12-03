@@ -939,3 +939,20 @@ flies off" and "there is no dedicated pitlane respawn".
 - **A, a read only, in the builder, nothing built:** where the export puts the start positions and the pit boxes, with and without
   a pit lane or apron; and what it would take for a track with no pit lane to have its pit boxes off the driving surface. His
   words, 05:33: "there is no dedicated pitlane respawn". The product decision is his.
+
+## Collated 05:4x: the steering car, and B's own line fired (B, `handback/p-l286-steer-B_2026-12-03.md` "ADDED 11:4xZ", git-blob 62b6ebda, 209 lines; the section read whole)
+
+- **`carout-steer` is built:** `carout-tow` with one file changed, `data/script_opponent.lua` sha256 `d425a3e85aa165ce` (870 lines;
+  the tow car's is `7cf187c8c86672ca`). The change is the one constant. Checks green: parse 25 of 25, CSP names 0 problems, seeded
+  wrong names 2 caught of 2, the sweep test 52 of 52. Run 6 runs on it (AC is up at 11:4xZ).
+- **B's run-5 line HOLDS by B's own pass,** agreeing with the librarian's (367 → 338 km/h against 372; `steer` −0.29 at `lat` 0.81,
+  −0.38 at most).
+- **B'S OWN REGISTERED LINE FIRES on run 3** ("if the lead does not grow with the skill, the chassis heading is not the whole
+  cause"). Per lap from 0.60 to 1.00 the derived nose lead is 13.7° then about 10°, flat; what grows is `lat` (0.40 → 0.65), while
+  the recorded command is a steady 0.22 to 0.25 of what the law asks when measured from the velocity.
+- **B's reading after the line fired, marked post hoc by B and not scored as a prediction:** the head's drift controller turns the
+  body toward a slide angle equal to the steering command (`script_opponent.head.lua:9`, `:100-102`, checked by B). The law reads
+  0.8 of its heading from the body, so its own command comes back to it as a heading error and it cuts its output to a fixed
+  fraction, at every speed. The turn's demand grows with speed, so the car runs wider as the pace rises. The change is the same.
+- **The test that can fail it is the librarian's line (i) for run 6** (at 0.70 the largest |`lat`| in the ends is under 0.40;
+  run 5: 0.81 and 0.80), as B says itself.
