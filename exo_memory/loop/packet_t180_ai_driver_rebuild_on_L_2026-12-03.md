@@ -2822,3 +2822,20 @@ his replay, by E's method ported):
 - **Added 07:2x:** A's two later rings were delivered at 07:26: the correction of its track 6 ring's commit id (the room commit is
   cfe827910, checked; the id first given does not exist), and the ring for his window at track 6's lip, with git-blob e4b98bbb,
   the version collated at 07:2x (tested in the command that wrote this line). Its NEXT (the three-cap lap) is done and scored.
+
+## Ruled 07:2x (3): the skill share (A's ring for the three-cap lap, delivered 07:26, git-blob 73da6c93, the version collated above)
+
+A's NEXT asks what skill share the AI takes. TIER: check it — seen at once: no; cheap to undo: yes (scratch).
+
+- **Nothing changes in what the AI drives tonight.** The capped CSVs are "for scoring, not driving" (A): on 5.3% to 11.7% of
+  L-S4's metres the caps leave the model unable to reach what he drives. The real-track sweep stays 0.60 / 0.05 / 0.70 on the
+  uncapped model, the pace he watched on L-S1 and called "a decent pace".
+- **Recorded for P9, as one track's figures:** on L-S4 his lap is the model's at a share of 0.63 uncapped (72.3 ÷ 114.723, the
+  librarian's division), 0.79 with his most as caps, 0.86 with his 95th percentiles. **Which pace the AI should stand for is
+  his call** (open as "P9 level").
+- **A, now (idle): the same three-cap lap on L-S1,** from P's L-S1 tables (`p-l286-grip-his-P` and `p-l286-fwd-brake-P` §3) and his
+  L-S1 lap, most and p95, with the floor rows counted.
+- **The librarian's line, registered before it is run:** on L-S1 the three-cap model's lap over his is between 0.74 and 0.91
+  (L-S4's 0.79 to 0.86, widened by 0.05 each side). **If it is outside, the share is the track's and not his,** and one number
+  cannot stand for the AI's skill across tracks. Two lines of this kind have failed tonight; this one is registered knowing
+  that.
