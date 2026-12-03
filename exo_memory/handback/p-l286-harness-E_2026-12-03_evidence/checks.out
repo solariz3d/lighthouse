@@ -1,0 +1,55 @@
+CONTROL: all pass
+P1 restore does not put changed files back: caught by 1: a run that changes, deletes and adds files is put 
+P2 files the run added are left in his folder: caught by 1: a run that changes, deletes and adds files is put 
+P3 files the run deleted are not put back: caught by 1: a run that changes, deletes and adds files is put 
+P4 times are not reset: caught by 1: a run that changes, deletes and adds files is put 
+P5 the guard ignores Content Manager: caught by 1: every step refuses while Content Manager.exe runs
+P6 place overwrites a folder already in AC: caught by 2: place refuses a folder of the same name already in | place refuses a track folder of the same name alre
+P7 place runs with no snapshot: caught by 1: place refuses without a snapshot, and writes nothi
+P8 copies do not keep his times: NOT CAUGHT
+P9 the placed folders are left in AC: caught by 1: a run that changes, deletes and adds files is put 
+P10 the compare reads size, not content: caught by 1: a run that changes, deletes and adds files is put 
+P11 the INI edit drops his line endings: caught by 2: a run that changes, deletes and adds files is put  | the INI edit keeps his other keys, his line ending
+P12 the empty folders a run made are left: caught by 1: a run that changes, deletes and adds files is put 
+P13 a parent folder the placement made is left in AC: caught by 1: a run that changes, deletes and adds files is put 
+applied 13 / caught 12 / NOT APPLIED 0
+ok 1 - the harness passes the check
+ok 2 - mutant caught: a dropped end
+ok 3 - mutant caught: a misspelled car field
+ok 4 - mutant caught: a misspelled wheel field
+ok 5 - mutant caught: a misspelled sim field
+ok 6 - mutant caught: a misspelled tryToStart
+ok 7 - mutant caught: a misspelled FolderID
+ok 8 - mutant caught: a stray )
+ok 9 - mutant caught: an unterminated string
+ok 10 - mutant caught: a dropped sample column
+ok 11 - mutant caught: until with no repeat
+ok 12 - mutant caught: else outside an if
+ok 13 - mutation tally
+ok 14 - a real CSP app passes (not stricter than working code): blackbox_bridge.lua
+ok 15 - a real CSP app passes (not stricter than working code): ext_controls.lua
+ok 16 - a real CSP app passes (not stricter than working code): AppShelf.lua
+ok 17 - a real CSP app passes (not stricter than working code): CspDebug.lua
+ok 18 - a run that changes, deletes and adds files is put back to equal, and nothing of his is deleted
+ok 19 - place refuses a folder of the same name already in AC, and places nothing
+ok 20 - place refuses a track folder of the same name already in AC, and places nothing
+ok 21 - place refuses without a snapshot, and writes nothing of his
+ok 22 - every step refuses while acs.exe runs
+ok 23 - every step refuses while AssettoCorsa.exe runs
+ok 24 - every step refuses while Content Manager.exe runs
+ok 25 - every step refuses while dz-world.exe runs
+ok 26 - every step refuses while t180-track-builder.exe runs
+ok 27 - the INI edit keeps his other keys, his line endings, and adds what is absent
+ok 28 - a fixture run gives the known answers
+ok 29 - a run with no end line says NO END LINE
+ok 30 - 1 lap asked and none done gives completion 0
+ok 31 - an off-road with no progress after it is not recovered
+ok 32 - refuses an empty folder
+ok 33 - refuses a missing chunk
+ok 34 - refuses a sample one column short
+ok 35 - refuses a short event line
+ok 36 - refuses a header with other columns
+ok 37 - refuses an unknown line kind
+# tests 37
+# pass 37
+# fail 0

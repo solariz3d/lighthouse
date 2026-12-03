@@ -1,0 +1,43 @@
+1 snapshot: Documents 234 files copied and hashed, AC 36958 files listed
+2 placed: apps/lua/e_l286_harness (3 files), content/cars/e_l286_dryrun_car (3 files), content/tracks/e_l286_f1 (11 files); edited cfg/race.ini, cfg/video.ini, cfg/replay.ini
+3 while placed (must NOT be the same):
+Documents: 234 files before; equal 231, differ 3, time only 0, missing 0, added 0; folders added 0, missing 0 -> NOT THE SAME
+  differ cfg/race.ini
+  differ cfg/replay.ini
+  differ cfg/video.ini
+AC: 36958 files before; equal 36958, differ 0, time only 0, missing 0, added 17; folders added 9, missing 0 -> NOT THE SAME
+  added apps/lua/e_l286_harness/e_l286_harness.lua
+  added apps/lua/e_l286_harness/manifest.ini
+  added apps/lua/e_l286_harness/run.ini
+  added content/cars/e_l286_dryrun_car/data/README.txt
+  added content/cars/e_l286_dryrun_car/data/t180_profile_e_l286_f1.csv
+  added content/cars/e_l286_dryrun_car/skins/default/README.txt
+  added content/tracks/e_l286_f1/.t180b-builder.json
+  added content/tracks/e_l286_f1/ai/fast_lane.ai
+  added content/tracks/e_l286_f1/ai/t180_profile.csv
+  added content/tracks/e_l286_f1/data/map.ini
+  added content/tracks/e_l286_f1/data/surfaces.ini
+  added content/tracks/e_l286_f1/map.png
+  added content/tracks/e_l286_f1/models.ini
+  added content/tracks/e_l286_f1/t180b_f_lap_bowl.kn5
+  added content/tracks/e_l286_f1/ui/outline.png
+  added content/tracks/e_l286_f1/ui/preview.png
+  added content/tracks/e_l286_f1/ui/ui_track.json
+  folder added apps/lua/e_l286_harness
+  folder added content/cars/e_l286_dryrun_car
+  folder added content/cars/e_l286_dryrun_car/data
+  folder added content/cars/e_l286_dryrun_car/skins
+  folder added content/cars/e_l286_dryrun_car/skins/default
+  folder added content/tracks/e_l286_f1
+  folder added content/tracks/e_l286_f1/ai
+  folder added content/tracks/e_l286_f1/data
+  folder added content/tracks/e_l286_f1/ui
+4 restore:
+apps/lua/e_l286_harness: moved out to removed/app; 3 placed, 0 added by the run, 0 changed, 0 gone
+content/cars/e_l286_dryrun_car: moved out to removed/car; 3 placed, 0 added by the run, 0 changed, 0 gone
+content/tracks/e_l286_f1: moved out to removed/track; 11 placed, 0 added by the run, 0 changed, 0 gone
+Documents: 3 changed put back (run's copies in after/changed), 0 missing put back, 0 times reset, 0 added moved to after/added, 0 empty folders the run made removed
+5 after restore (must be the same):
+Documents: 234 files before; equal 234, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 36958 files before; equal 36958, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+exit 0 
