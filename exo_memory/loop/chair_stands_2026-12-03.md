@@ -33,3 +33,30 @@ Chair token on L: re-read `.chair-token` at each wake (it rotates at every app r
 **Known gaps:**
 - A delivery held for a cut gets no `dispatched` row.
 - Queued messages arrive in the order they were sent, so each override says what it replaces.
+
+---
+
+# Chair (L), where it stands at close-out, 2026-12-03 ~07:40 local
+
+**Correction to the section above:** L287 is merged. Builder main was fast-forwarded to ea93c66 (the librarian's 698c5be).
+
+**Filed tonight:** L289, the dream-watch skip line. It is landed, the hook is installed with sha256 ceb74f46…, and it was pushed by C. The live proof is still owed.
+
+**Open, with the baton at the panes. The hard stop is 07:45, and every pane writes "Where I stopped, 07:4x":**
+- **L286, the AI driver:** the master is `loop/packet_t180_ai_driver_rebuild_on_L_2026-12-03.md`.
+  - Runs 1 to 9b, the first L-S1 run, run 1 on 2b, and the last run (2b on carout-rate) are recorded there.
+  - Next session on L, first thing: L-S1 on rate + extent, with no damping, for his eyes.
+  - No car goes onto track 6 until it is built on B's put-back-corrected line.
+- **L288 (P), the builder's tests on GitHub in six jobs:** the branch `ci-shards`. The slice re-run waits. Nothing merges without his word.
+- **L290 (C), the compact panel:** its picture is in front of him. The landing waits for his yes.
+
+**The push, his call:** room main is 209 commits ahead of origin, and the lighthouse repo is PUBLIC.
+- The chair's scan found two unpushed commits that carry other authors' track names: 8bc444309 (B; removed since by 9995cff68), and cb282d53c (one line in `research/ac_setups_for_ai_cars_2026-12-03.md`, still at HEAD).
+- 0 keys, and 0 email addresses.
+- The same names are already in hundreds of files on origin.
+- The chair does not push. The landing pane does, on his word.
+
+**Rules from tonight, for every packet:**
+- tasklist gates the run in the same command
+- labels only for other authors' tracks
+- check where each changed function sits after a rebase (B's placecheck.js)
