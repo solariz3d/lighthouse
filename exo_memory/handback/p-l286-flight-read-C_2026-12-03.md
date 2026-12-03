@@ -153,3 +153,13 @@ librarian 9767384).
   and `:119`; no point in the installed config). So the nose-down moment of a press holds for his car too.
 
 **Correction (to the packet's count, not to a finding):** the packet's "20 `CUSTOM_SCRIPT_ITEM_n` values" is 18 by the file.
+
+---
+
+## Correction, 12:2xZ (mine, found while writing the design note `p-l286-flight-control-design-C_2026-12-03.md` §7)
+
+- §2's "the afterburner's full 6,000 N at 0.77 m is 4,620 N·m nose down" holds only at a 90° slide.
+  - The afterburner is scaled by the slide-angle factor (`script_turbojet.lua:122-125`, used at `:136`), which is 0.6 at no slide.
+  - **In a straight flight it is 3,600 N, ≈ 2,772 N·m.**
+- The same factor is in the published thrust (channel 9, `:130`), but not in the core force applied at `:129`. So channel 9 reads 0.6
+  of the applied core force at no slide.

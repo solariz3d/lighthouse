@@ -1,0 +1,240 @@
+# L286 design note (pane C, L): a flight control for the AI's car, built on how he flies a jump
+
+Seat: pane C (seat 0845a868, L). It answers the chair's order of 2026-12-03T12:10:00Z, "Ruled 06:1x", C's item, in
+`loop/packet_t180_ai_driver_rebuild_on_L_2026-12-03.md` (librarian 49d7230).
+- TIER: check it (a design note).
+- **A note, not code. Nothing is built.** B reads it before anything is built. No car code is in it; the car's lines are cited by
+  file and line in `carout-pub/b_d691_t180_ai/data/` (B's scratch), as in my flight read.
+- The track is "L-S4" here.
+
+**Built on:**
+- my flight read and its ADDED section: `handback/p-l286-flight-read-C_2026-12-03.md`, with the correction in §7 below;
+- P's read of his flight over L-S4's first jump: `handback/p-l286-ls4-flight-P_2026-12-03.md`, room 7d86d4a25;
+- run 8 as collated: packet "Collated 06:1x: run 8";
+- A's jump-window read: `handback/p-l286-jumpwindow-A_2026-12-03.md`, d19df406f;
+- the setups note: `research/ac_setups_for_ai_cars_2026-12-03.md`;
+- his words at 05:59 (packet :1155-1157).
+
+## 0. The design in one screen
+
+**His method, in his words:** "Usually each track with jumps makes you lock in an aero setting, then if it needs, you use the turbine
+to modulate your pitch to land as smooth as possible."
+
+So there are two levers, set at two different times:
+1. **The trim: the stabilizer (`WING_1`), chosen per track before the race.**
+   - It sets the attitude the car drifts to in the air with no press.
+   - It is AC's own wing. A car script cannot move it during a race (§4).
+2. **The active lever: the turbine's pedal (the clutch).**
+   - A press pushes along the nose from 0.77 m above the car's centre, so it can only turn the nose **down**.
+   - Letting the jet down to idle removes that moment. That is the only nose-up move the controller has; the rest of nose-up comes
+     from the trim.
+   - So the trim is set so the unpressed car would end a flight nose-high, and the press brings it down onto the landing. That is
+     his order of operations.
+
+**What his flight looks like** (P §3, his first jump on L-S4, from the ghost; no throttle in any file):
+- the lip at 485 km/h, nose +7.8°;
+- 0.9 s in the air, 120 to 135 m;
+- **the nose falls steadily, about −25°/s**, from +7.8° to −14.5°, slowing near the end;
+- the body is 4 to 11° nose-down of its own flight path throughout;
+- at touch-down **the flight path meets the landing road within about 2°**, and the nose is about 7° steeper than the road;
+- the fall is 4 to 5 g down, not 1 g;
+- the speed rises 486 → 495 km/h in the air, so a forward force beats drag (inferred by P: throttle on).
+
+**The AI's car today** (my read; run 8):
+- it reads no attitude, holds the last ground gas and steer 0, never presses the clutch (`script_opponent.lua:787-789`, `:822`);
+- its throttle is halved off the ground (`script.lua:215`, `:242`), which his installed car does not do;
+- it flew the ladder's jump at 583 to 595 km/h, under the window (B is fixing the run-up), landed straight, and **bounced into a
+  second flight of 40 to 55 m every time**.
+
+## 1. What it reads
+
+All from what the car script can already read, as the AI's script does today (`script_opponent.lua:147`, `:220`, `:238`, `:248`,
+`:726`; the ray at `:45`, `:448`, `:679`). Each is computed every physics step while the controller is armed (§3).
+
+| quantity | from | note |
+|---|---|---|
+| **body pitch θ** | the car's look vector against the world's up | nose-up positive; the sign is checked on the first run (§5, R0) |
+| **pitch rate q** | the angular velocity about the car's side axis | same sign as θ |
+| **flight-path angle θp** | the velocity's vertical part against its horizontal part | so the attitude relative to the path is θ − θp; his is −4 to −11° |
+| **height h** | the ray straight down from the car, as `:679` does, up to its range | with the vertical speed, the time to contact |
+| **the landing road's slope γ, and its height** | the profile's rows ahead: the landing row is the first row past the flight's air rows (`t180_profile.lua:117-123` finds it); γ is the rows' rise over their run for the first ~10 m past it | the CSV carries x, y, z per row (`t180_profile.lua:76`). Where a flight is long, the road under the path is not the landing (P: L-S4's first jump passes 22 to 36 m over another road), so time to contact uses the landing row's height, not the ray, until the ray finds a surface within 2 m of that height |
+| **roll φ** | the car's up vector against the landing road's up | the landing road's up from the rows' run and the stored road up (`script_opponent.lua:779`) where the car drove before; flat where neither gives one |
+| **time in the air predicted, T** | the lip speed, the landing row's distance and height, at the fall measured for that car (run 8: 3.9 to 4.1 g; P: 4 to 5 g) | sets the pitch schedule below. **Not 1 g**: both cars fall at about 4 g. The cause is unread |
+
+## 2. What it commands
+
+**The pitch command is one number, a press p from 0 to 1, from the attitude error:**
+- **The target attitude** is a schedule from the attitude at the lip to the touch-down attitude, over the predicted time T.
+  - The touch-down attitude is taken from his flight: **the nose 7° steeper than the landing road (band ±4°), with the pitch rate
+    under 10°/s at contact.** His rate near the end was about −1° a sample, ≈ −8°/s.
+- **The error** is the body's pitch against the schedule, plus a rate term against the schedule's rate (a PD).
+  - **Nose above the schedule:** press. p rises with the error and saturates at 1 at about 10° of error. The gains come from the
+    measured authority (below), not from guesses.
+  - **Nose at or below the schedule:** no press, and the gas to the floor of the jet. That leaves the jet's least moment.
+- **How p becomes pedals** (the car's own throttle law, `script.lua:221-242`):
+  - The clutch pedal sets the turbine's throttle floor at the pedal's travel to the power 0.2 (`:224`, `:227`). So a wanted
+    throttle T needs a pedal of T⁵.
+  - Past 0.95 of travel the afterburner lights at full (`:240`, "Afterburner Level" 10).
+  - The gas alone gives at most 0.4 × gas (`:225`, `:229`).
+  - In the air both are halved by `:242`, but the afterburner is not (`:241`).
+  - So the press is: **the clutch, as T⁵, for p up to 0.95; the afterburner by holding the pedal past 0.95 at p = 1;** the gas
+    stays at the ground value it had, unless the nose is low.
+  - The clutch is written back to 1 (released) before contact (§3). On this car the wheels' drive is the script's own hub
+    forces (`:66-72`); whether a pressed clutch at contact changes them is not read, so it is not allowed.
+- **Roll: the steer.** `script.lua:485-491` turns the steer into ±100 N at ±10 m, up to ±2,000 N·m of roll, scaled by
+  1 − suctionMult, so full only past about 2 m of ride height.
+  - A PD on φ against the landing road's up, with the steer limited to ±1.
+  - inferred: the roll inertia from `car.ini:14-15` (850 kg, box 1.5 × 0.8 × 3.8 m) by AC's box rule is ≈ 205 kg·m², so full
+    steer is ≈ 9.8 rad/s² of roll.
+  - The sign is checked on the first run (R0). The steer has no yaw effect in the air: the wheels touch nothing.
+- **Not commanded:** the brake (in the air it only zeros the gas, B's read) and any torque by script. The AI's script can add a
+  torque, as the tow does (`script_opponent.lua:726`). Using one to fly would be a hand from outside the car, not a driver, and
+  **is not part of this design**; if it is ever wanted, that is his call.
+
+**The authority, sized (inferred; measured in the first test):**
+- the pitch inertia by AC's box rule: 850/12 × (0.8² + 3.8²) ≈ **1,068 kg·m²**;
+- the afterburner in a straight flight: 6,000 N × 0.6, because `script_turbojet.lua:125` and `:136` scale it by the slide-angle
+  factor, which is 0.6 at no slide. That is 3,600 N, ≈ **2,772 N·m nose-down**, ≈ 2.6 rad/s²;
+- the core thrust's moment: 0.77 m × the core force. The car's published thrust (channel 9, `script.lua:251`) is the core force ×
+  that same 0.6 (`script_turbojet.lua:130`), so **the applied core force is channel 9's thrust ÷ 0.6** in a straight flight;
+- the stabilizer at 808.3 km/h: about **1,405 N·m per click** (my flight read §2), ≈ 1.3 rad/s² per click.
+
+What follows (inferred):
+- **On the ladder's jump (0.32 s in the air in run 8) the press can turn the car only a few degrees** (2.6 rad/s² for 0.3 s from
+  rest, ≈ 7°, before the lag). There, the trim and the lip decide the landing.
+- **On a 0.9 s flight like his L-S4 first jump the press is worth tens of degrees.** That is where his turbine work shows.
+
+## 3. When it acts, and the landing: no second flight
+
+**Armed** when the driver is in a flight (channel 209 at 4): the profile's air row and no wheel within 0.45 m
+(`script_opponent.lua:586-588`). Disarmed at contact. Re-armed only by the profile's next air row, never by a bounce.
+
+**Three phases:**
+1. **The flight** (§2).
+2. **Before contact:** when the time to contact is under about 0.15 s, or the ray finds the landing surface within 1.5 m:
+   - the press is released, and the gas returns to the profile's value for the landing row, so no moment or thrust step arrives
+     with the contact;
+   - the steer stays on roll until a wheel is within 0.45 m.
+3. **Settle, from the first wheel within 0.45 m, for 0.5 s or until all four are loaded for 3 samples in a row:**
+   - no clutch, the profile's gas, no brake;
+   - the steer from the profile driver, rate-limited, so a heading correction does not lift one side;
+   - the stuck check's "no ground" timer runs as it does now.
+
+**What the driver cannot do, said before the test:** the second flight may not be the driver's at all.
+- The hover spring that catches the landing is a per-wheel push of 200,000 N per metre under 0.4 m, with kD 0.15 and no kI, capped
+  at 80 kN and push only (`script_opponent.lua:31-37`, `:45-48`).
+- inferred: with mass 850 kg on four such springs, that is ≈ 4.9 Hz with almost no damping, so a landing's sink speed comes back
+  as a rebound. The ground suction (`script.lua:427-456`) adds down-force within 2 m and turns to lift under its 0.4 m sensor
+  reading (`:434`).
+- The attitude control removes the rocking: one axle first, then a pitch kick. It cannot remove a vertical rebound; nothing the
+  driver commands pushes the car down on a level landing.
+- So R3 below separates the two, and **a rebound that survives a good attitude goes to B as a car change** (damping in the
+  hover spring during a landing window). It is not tuned away in the driver.
+
+## 4. How a stabilizer angle reaches the AI's car: the setup route (for E)
+
+What is known:
+- No script reads or writes `WING_1`. `ac.setScriptSetupValue` writes only script items (research note §3).
+- AC runs an AI-setup step for every AI car: "Looking for AI setups in:", "Could not find any AI setup files", "AI SETUP FOUND",
+  "Checking: WING_8" in the log (research note §2).
+- Whether a user tune reaches an AI car, and whether its aero does, is unsettled; one forum summary says AI ignores aero.
+
+**Three routes, in the order to try:**
+
+| route | how | settles | risk |
+|---|---|---|---|
+| **A. the car copy's own wing** | E's harness places a car copy per run; set `aero.ini` `[WING_1] ANGLE` in that copy (6 today, −3 his) | no AI-setup unknown: the default setup is the copy's own | inferred: a `WING_1` setup item with no DEFAULT takes the aero angle as its default, and AC's AI step may still set wings ("Checking: WING_8"). **The route is good only if the check below reads it.** It also changes the wing on the ground, so the run-up's speeds may move; the run-up is scored with the setting named |
+| B. an AI setup file | `setups\b_d691_t180_ai\<track folder>\ai_default.ini` with `[WING_1] VALUE=` | whether AC's AI step takes a tune's aero | forum claims conflict; the log line "Could not find any AI setup files" should change |
+| C. race.ini | `[CAR_1] SETUP=<name>` | whether a named setup reaches an AI car | unknown; `RACEINI_SETUP_SUPPORT=1` in CSP's manifest is unexplained |
+
+**The check that makes any route count: the car reports what it got.**
+- B adds one published channel, 210, the car script's own reading of `WING_1` (`ac.getSetupValue`, research note §3,
+  `lib.lua:8824-8828`), and E records it.
+- That reading is the setup value, not the wing in force, so the route is **confirmed only when channel 210 reads the set value
+  AND R1's pitch difference appears.**
+- E runs the route probe at the two ends, −10 and 30, on one straight, no jump: the pitch at speed on the ground differs, and 210
+  reads the value.
+- For E to answer, before route A is used:
+  1. whether the harness can place two copies that differ only in `aero.ini`;
+  2. whether 210 goes in the recorder beside 200 to 209, 8 and 9;
+  3. whether B or C is tried first, if A fails.
+
+**Per track, as he does:** one setting per track, carried by that track's car copy or setup file. Never changed in a race.
+
+## 5. The test, and the registered lines
+
+Each line is registered here before any of this is built. "His band" means the touch-down attitude of §2: nose 7° ± 4° steeper
+than the landing road, and |q| under 10°/s at contact.
+
+**R0. The signs and the route (the first run, before anything is judged).**
+- On one ladder-jump run with the controller off:
+  - channel 210 reads the set `WING_1` on every sample;
+  - the recorder's pitch rises when the nose rises;
+  - a press of the clutch in a flight, done once by a test switch, turns the nose down.
+- **If channel 210 does not read the set value, the route has failed and nothing below is scored.** If a press turns the nose up,
+  my statics are wrong and §2 is rebuilt before anything else.
+
+**R1. The stabilizer is a lever (the ladder's jump, controller OFF, at 6 and at −3, after B's run-up fix: lip ≥ 786.9 km/h).**
+- The pitch change from the lip to contact differs between the two settings by **at least 5°**, the same way on every crossing.
+- inferred, the size I expect: at 808 km/h the 9 clicks between them are about 12,600 N·m, ≈ 11.8 rad/s². Over a 0.32 s flight
+  that is tens of degrees if nothing opposes it.
+- **If the difference is under 5° with channel 210 reading both values, the wing does not move this car in the air as my arithmetic
+  says.** The design's trim lever is then gone, and the note is rebuilt on the jet alone.
+- The sign (which setting is nose-up) is read here and fixes §0's trim rule.
+
+**R2. The controller on the ladder's jump, at the setting R1 shows to be nose-up of the band.**
+- On every crossing with a lip speed in the window:
+  - the touch-down attitude is in his band;
+  - the clutch press is above 0 during the flight;
+  - the landing is within run 8's line, unchanged ("within 15 m of the CSV's last air row with |lat| under 0.5, and drives on
+    with no stuck line").
+- **If the attitude is outside the band on more than one crossing in four, the authority is not what §2 sized, or the schedule is
+  wrong.** The record's channels 8, 9 and pitch rate say which.
+
+**R3. No second flight.**
+- After each contact, no span of more than 10 m with all four wheels over 0.45 m before the next air row of the profile.
+  - Run 8 had 40 to 55 m.
+- **If a second flight remains on crossings where R2's attitude is in the band, it is the hover spring's rebound (§3), not the
+  driver's,** and it goes to B as a car change. No driver gain is tuned for it.
+
+**R4. Against him, on L-S4's first jump.**
+- Preconditions:
+  - an AI line for L-S4 (E's read on an empty `ai` folder);
+  - A's L-S4 profile with that jump's landing on the road level with the lip, which P found the walk misread (P §2: the walk's
+    660 m marker points at a road 22 to 36 m below);
+  - the setting he used there, −3, by the route R0 confirmed.
+- **If the profile lands that jump on the road below, R4 is void**, and the void is A's to fix, not the controller's.
+- On every crossing at a lip speed within 5% of his 485 km/h:
+  - the body pitch is within ±5° of his at each tenth of the flight time;
+  - the touch-down attitude is in his band;
+  - the flight path meets the road within 4° (his: within 2°);
+  - no second flight, as R3.
+- His throttle is not in any file (P §0), so the press is not compared, only what it does. When a lap by him with E's recorder
+  exists, the press is compared too.
+
+**The abuse condition (the room's rule for a claim of progress):**
+- The design is **degenerating** if passing R2 or R4 needs gains or targets set per jump after seeing that jump's record.
+- The trim per track is his method and is allowed. Per-jump gains are not.
+- Written now, before the first run.
+
+## 6. What this note does not settle
+
+- **What gives both cars a 4 to 5 g fall in the air.** The suction is off past 2 m, and the stabilizer at his −3 is small at 485
+  km/h (≈ −430 N at the tail, inferred). The body wing (`aero.ini:4-24`, CL 0.68 at 0° on 2 m²) at 485 km/h is ≈ 15 kN, under
+  2 g, if positive CL is down-force. Unread, and the schedule uses the measured fall, so it does not block the design.
+- Whether his speed rise in the air is the jet (P's inference). Only a lap of his with the recorder shows it.
+- Whether to remove the AI copy's off-ground halving (`script.lua:215`, `:242`) so the press matches his car's. It doubles the core
+  thrust's authority in the air. It is a car change, B's, and the first test measures the authority with the halving in place.
+- Whether a press of the clutch disturbs the AI's driven wheels at contact. Not read, so the design releases it first.
+
+## 7. Correction, mine (to my flight read §2, also in the collation's sizes)
+
+- **"The afterburner's full 6,000 N at 0.77 m is 4,620 N·m nose down" was too high for a straight flight.**
+  - The afterburner's force is scaled by the slide-angle factor (`script_turbojet.lua:122-125`, used at `:136`). That factor is a
+    lerp from 1 to 0.6 by |cos slide|, so at no slide it is 0.6.
+  - In a straight flight it is 3,600 N, **≈ 2,772 N·m**.
+- The same factor is in the published thrust (`:130`, channel 9), but not in the core force applied at `:129`. So channel 9 reads 0.6
+  of the applied core force at no slide. E's reading of channel 9 needs the ÷ 0.6.
+- A correction line is appended to the flight read.
+
+BASE: none (a design note; no repository changed but this room's hand-back)

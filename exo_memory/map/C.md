@@ -2189,3 +2189,7 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 ## 2026-12-03 — L286 flight read ADDED: his L-S4 tune (1.ini, 2026-03-21) sets the flight control WING_1 "Stabilizer Angle" to −3 (the AI's car, inferred, flies at 6, 9° apart); none of its 18 (not 20) CUSTOM_SCRIPT_ITEM values is a flight control; his installed car does not halve the jet in the air, and the AI's copy does
 - Evidence: `1.ini:133-134`; installed setup.ini :462-471; aero.ini sha256 head d525fc7aff7a7546 in both cars.
 - Hand-back: `exo_memory/handback/p-l286-flight-read-C_2026-12-03.md` (ADDED 12:1xZ)
+
+## 2026-12-03 — L286 flight-control design note: his method is trim then press (the stabilizer set per track so the unpressed car ends nose-high, the clutch-turbine bringing the nose down, since a press can only turn it down); reads pitch, rate, path angle, ray height, the landing row's slope; lands at his band (nose 7° ± 4° steeper than the road, |q| < 10°/s, from P's read) with a release before contact and a settle phase; the stabilizer reaches the AI by the car copy's aero.ini, confirmed only by a published channel 210 plus R1's pitch difference; R0-R4 registered with an abuse condition; a second flight that survives a good attitude is the hover spring's (200,000 N/m, kD 0.15), not the driver's; my afterburner moment corrected 4,620 → 2,772 N·m (the 0.6 slide factor)
+- Evidence: cites by file and line in carout-pub; P's `p-l286-ls4-flight-P_2026-12-03.md` §3.
+- Hand-back: `exo_memory/handback/p-l286-flight-control-design-C_2026-12-03.md`
