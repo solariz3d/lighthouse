@@ -1,0 +1,19 @@
+# checks on the R0 car rebuilt on carout-fx, 13:25:53Z
+== parse
+ok   carout-r0/b_d691_t180_ai/data/script_opponent.lua
+ok   carout-r0/b_d691_t180_ai/data/t180_flight.lua
+ok   carout-r0/b_d691_t180_ai/data/t180_profile.lua
+parsed 3, failed 0
+== self calls
+self calls: 45, undefined: 0 (methods defined: 29)
+== Profile calls
+Profile uses: 27, undefined: 0 (names the reader defines: 26)
+== Flight calls
+Flight uses: 24, undefined: 0 (names the module defines on F: 18)
+== module tests
+67 of 67 checks passed
+COMPILED C:/consonance-scratch/c-l286/carout-r0/b_d691_t180_ai/data/script_opponent.lua
+COMPILED C:/consonance-scratch/c-l286/carout-r0/b_d691_t180_ai/data/t180_flight.lua
+COMPILED C:/consonance-scratch/c-l286/carout-r0/b_d691_t180_ai/data/t180_profile.lua
+== part tests (src.fx.c's part)
+44 of 44 checks passed

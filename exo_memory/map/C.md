@@ -2229,3 +2229,7 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 ## 2026-12-03 — L286 launch and fall: his lip climb is 4.9 m/s over the ramp's (fit: 21.3 m/s at the lip), most likely the jack; the car's parts give his fall within ~0.3 g at every sample (3.33-3.55 g whole flight vs 3.51), and 2.97 g on the way up, not 2.25; car 1 as it is today (6, no jack) comes down PAST the landing road (registered); my −9 is WITHDRAWN (it used his jack launch; car 1 comes down short at −9), the value is −1
 - Evidence: `exo_memory/handback/p-l286-launch-fall-C_2026-12-03_evidence/fall.out`, `check.out`, `scan6.out`.
 - Hand-back: `exo_memory/handback/p-l286-launch-fall-C_2026-12-03.md`
+
+## 2026-12-03 — L286 R0 car on carout-fx: script 670803a0c1c04e5a, tree differs from carout-fx in exactly the script and t180_flight.lua (file-list sha 907f5a36ea562f5b), all checks pass; the ledge's three falls split by track export (first export 4.66-5.73 g; pit-lane re-export 6.00-6.68 g; CSV and AI line byte-equal, road model differs), the cars command the same in the air; the ruling's −9 and −9/−4 rest on my withdrawn value (short), so no −9 copy was built; a −1 copy is ready (carout-r0-t6m1)
+- Evidence: `exo_memory/handback/p-l286-r0-on-fx-C_2026-12-03_evidence/r0fx_checks.txt`, `tree_diff_r0fx.txt`, `fall3.out`, `pair.out`.
+- Hand-back: `exo_memory/handback/p-l286-r0-on-fx-C_2026-12-03.md`
