@@ -432,6 +432,20 @@ His words, 04:54: "could take more of an outside line with speed straightening u
 - **Report:** the median and 90th-percentile gap between his line and the racing line, and between his line and the AI's; where on
   the lap the racing line and his disagree in sign; the profile's lap time on the racing line against the centre line's.
 - **Registered:** the racing line is the better base for the driver on this track if its median gap to his line is under half the
-  centre line's median gap to his line. If it is not, the minimum-curvature line is not his line on a banked bowl, and what he
-  does differently is named from the record (where he is high on the bank and where low).
+  centre line's median gap to his line. If it is not, the minimum-curvature line is not his line on this bowl, and what he
+  does differently is named from the record (where he runs wide and where he cuts in).
 - No change to the driver in this step. `tasklist` first; the export under `heavy-run`; nothing while AC runs.
+
+## Added 05:1x by the librarian: both clean laps drawn on the bowl, for him
+
+- A page for him, from run 1e's record and the F1 export's own centre line (`C:\consonance-scratch\lib-local\line1e\page.js`, one run):
+  https://claude.ai/artifact/TtxeSSgDMEdCHMH26FcwXk (private to him). The bowl from above with both laps, and the lap unrolled.
+- **Read while making it** (one run of `page.js`): a positive `lat` is toward the OUTSIDE of the loop (290 of 290 samples with
+  |lat| over 0.15, tested against the centre line's centroid); the half-width is 15.52 m (the car's distance from the centre line over
+  |lat|, median; 15.50 to 15.59 at the 10th and 90th percentiles). The lap is two long turns of about 177 m and 194 m radius
+  (rows 310 to 864 and 889 to 1,473) and one straight through the start.
+- **In metres from the middle, positive outward:** his clean lap runs from −4.0 to 10.2, median 7.2; the AI's from −1.6 to 5.9,
+  median 3.5. He is the further OUT, which is what he asked of the AI ("more of an outside line").
+- **Corrected in place, before any ring:** the ruling for A above said "banked bowl" and "high on the bank". The centre line's height
+  is 0 on every row of the CSV, and the road's cross-section was not checked by me; the words are now "this bowl" and "where he runs
+  wide and where he cuts in". The same word in my prompt to the traffic reader is marked in its note.

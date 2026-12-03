@@ -129,7 +129,7 @@ Marks: **read:** = opened at the cited file:line or URL. **inferred:** = reasoni
   - At a closing speed of 100 m/s and 4 m to move at 4 m/s, the move takes 1 s, so it starts at d ≥ 100 m + gap.
 - The TORCS tutorial moves its offset by a fixed 0.1 m per time step and returns it toward zero the same way (read at the URL above). A rate in m/s is used here because this script's step is about 0.003 s (`:9174`).
 - Aim the steering at `trackCoordinateToWorld(vec3(X_t, 0, s_ahead))`, with X_t = y_t / side width.
-- inferred: the profile was computed on the centreline (`loop/plan_t180_ai_driver_2026-12-02.md`, "Read 15:5x"), so off the line its speed is not exact. On a banked bowl, moving down the bank tightens the radius. Use v_target × 0.95 while |y_t| > 1 m until a run measures the real effect.
+- inferred: the profile was computed on the centreline (`loop/plan_t180_ai_driver_2026-12-02.md`, "Read 15:5x"), so off the line its speed is not exact. On a bowl (the coordinator wrote "banked"; the road's cross-section was not checked), moving down the bank tightens the radius. Use v_target × 0.95 while |y_t| > 1 m until a run measures the real effect.
 - **Return:** come back to the line only once the passed car is behind by more than gap + one car length, at the same rate.
 
 **When not to try** (inferred; signals from `research/t180_driver_reads_geometry_at_runtime_2026-12-03.md` §C):
