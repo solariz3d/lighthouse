@@ -1,0 +1,74 @@
+$ node selftest.js
+selftest: 19 of 19 agree with Lua 5.1
+$ node parseall.js ../src <head data>
+parsed 25, failed 0
+$ node sdkcheck.js lib.lua ../src/script_opponent.lua ../src/t180_profile.lua
+lib: 62 classes, 1023 functions/values, 47 enums; files 2; problems 0
+$ node sdkcheck.js lib.lua <head>/script_opponent.lua <head>/script.lua   (control: the head)
+lib: 62 classes, 1023 functions/values, 47 enums; files 2; problems 0
+$ node sdkcheck.js lib.lua <head>/*.lua   (all 22 head scripts)
+script_turbothruster.lua:33: .turboBoost: no such field on ac.StateCphysCar
+lib: 62 classes, 1023 functions/values, 47 enums; files 22; problems 1
+$ node parsemutants.js ../src/script_opponent.lua
+caught       drop the last end  (mutant:730: 'end' expected (to close 'function' at line 725) near '<eof>')
+caught       an extra (  (mutant:13: ')' expected (to close '(' at line 12) near 'local')
+caught       == for = in an assignment  (mutant:12: unexpected symbol near '==')
+caught       then dropped  (mutant:41: 'then' expected near 'height')
+caught       do dropped from a for  (mutant:137: 'do' expected near 'local')
+caught       an unfinished string  (mutant:20: unfinished string near '"pid_v2)')
+caught       a statement after return  (mutant:37: 'end' expected near 'x')
+caught       a bare expression statement  (mutant:37: syntax error (a statement must be a call or an assignment) near '+')
+caught       a keyword as a name  (mutant:12: 'name' expected near 'end')
+caught       a stray elseif  (mutant:37: 'end' expected (to close 'function' at line 36) near 'elseif')
+caught       a missing comma in a table  (mutant:29: '}' expected (to close '{' at line 27) near 'kI')
+caught       an unclosed long comment  (mutant:323: '<eof>' expected near 'end')
+NOT APPLIED  a missing until
+caught       a dangling operator  (mutant:13: unexpected symbol near 'local')
+caught       a call on a new line (ambiguous)  (mutant:44: ambiguous syntax (function call x new statement) near '(')
+../src/script_opponent.lua: applied 14 / caught 14 / NOT APPLIED 1
+$ node parsemutants.js ../src/t180_profile.lua
+caught       drop the last end  (mutant:232: 'end' expected near 'return')
+caught       an extra (  (mutant:8: ')' expected (to close '(' at line 6) near 'P')
+caught       == for = in an assignment  (mutant:6: unexpected symbol near '==')
+caught       then dropped  (mutant:28: 'then' expected near 'out')
+caught       do dropped from a for  (mutant:61: 'do' expected near 'local')
+caught       an unfinished string  (mutant:8: unfinished string near ''s_m,x,y,z,speed_kmh,floor_kmh,ceiling_kmh,air,holds')
+caught       a statement after return  (mutant:24: 'end' expected near 'x')
+caught       a bare expression statement  (mutant:24: syntax error (a statement must be a call or an assignment) near '+')
+caught       a keyword as a name  (mutant:6: 'name' expected near 'end')
+caught       a stray elseif  (mutant:24: 'end' expected (to close 'function' at line 23) near 'elseif')
+NOT APPLIED  a missing comma in a table
+caught       an unclosed long comment  (mutant:24: unfinished long comment near '<eof>')
+NOT APPLIED  a missing until
+caught       a dangling operator  (mutant:18: unexpected symbol near 'local')
+caught       a call on a new line (ambiguous)  (mutant:215: ambiguous syntax (function call x new statement) near '(')
+../src/t180_profile.lua: applied 13 / caught 13 / NOT APPLIED 2
+$ node sdkmutants.js lib.lua ../src/script_opponent.lua
+caught       ac.addForce( -> ac.addForcee(  (mutant.lua:622: ac.addForcee: not in the car-physics lib)
+caught       physics.raycastTrack( -> physics.raycastTrak(  (mutant.lua:40: physics.raycastTrak: not in the car-physics lib)
+caught       car.speedKmh -> car.speedKm  (mutant.lua:107: .speedKm: no such field on ac.StateCar)
+caught       Data.requestedGearIndex -> Data.requestedGear  (mutant.lua:672: .requestedGear: no such field on ac.StateCphysCar)
+caught       ac.FolderID.CurrentTrackLayout -> ac.FolderID.CurrentTrackLayot  (mutant.lua:379: ac.FolderID.CurrentTrackLayot: no such member of the enum ac.FolderID)
+caught       ac.Wheel.FrontLeft -> ac.Wheel.FrontLef  (mutant.lua:80: ac.Wheel.FrontLef: no such member of the enum ac.Wheel)
+caught       :dot( -> :dott(  (mutant.lua:56: :dott(): no such vec3 method)
+caught       car.aiLevel -> car.aiLevl  (mutant.lua:427: .aiLevl: no such field on ac.StateCar)
+caught       wheelData.position -> wheelData.positon  (mutant.lua:40: .positon: no such field on ac.StateCphysWheel)
+caught       Physics.gearRatios -> Physics.gearRatioz  (mutant.lua:709: .gearRatioz: no such field on ac.StateCarPhysics)
+caught       io.load, -> io.loadd,  (mutant.lua:382: io.loadd: not in the car-physics lib)
+caught       math.clamp( -> math.clampp(  (mutant.lua:62: math.clampp: not in the car-physics lib)
+caught       ac.CarPhysicsValueID.ForcelessTyres -> ac.CarPhysicsValueID.ForcelessTyre  (mutant.lua:681: ac.CarPhysicsValueID.ForcelessTyre: no such member of the enum ac.CarPhysicsValueID)
+caught       rgbm( -> rgbn(  (mutant.lua:70: rgbn(): no such global function in the lib, Lua 5.1 or this file)
+caught       car.mass -> car.mas  (mutant.lua:617: .mas: no such field on ac.StateCar)
+caught       car.angularVelocity -> car.angularVelocty  (mutant.lua:624: .angularVelocty: no such field on ac.StateCar)
+caught       Data.clutch -> Data.clutsh  (mutant.lua:670: .clutsh: no such field on ac.StateCphysCar)
+caught       ac.overrideGasInput -> ac.overrideGasInpt  (mutant.lua:673: ac.overrideGasInpt: not in the car-physics lib)
+caught       Data.gForces.y -> Data.gForces.w  (mutant.lua:62: .w: no such field on vec3)
+caught       ac.getFolder, -> ac.getFoldr,  (mutant.lua:379: ac.getFoldr: not in the car-physics lib)
+caught       ac.addTorque( -> ac.addTorqe(  (mutant.lua:624: ac.addTorqe: not in the car-physics lib)
+caught       toTarget:length() -> toTarget:lenght()  (mutant.lua:207: :lenght(): no such vec3 method)
+caught       ac.readDataFile, -> ac.readDataFil,  (mutant.lua:368: ac.readDataFil: not in the car-physics lib)
+caught       sim.isSessionStarted -> sim.isSessionStart  (mutant.lua:531: .isSessionStart: no such field on ac.StateSim)
+caught       car.isInPitlane -> car.isInPitLane  (mutant.lua:534: .isInPitLane: no such field on ac.StateCar)
+caught       ac.getTrackFullID, -> ac.getTrackFullId,  (mutant.lua:357: ac.getTrackFullId: not in the car-physics lib)
+caught       ac.log( -> ac.logg(  (mutant.lua:436: ac.logg: not in the car-physics lib)
+script_opponent.lua: applied 27 / caught 27 / NOT APPLIED 0

@@ -1,0 +1,45 @@
+t09: 3793 rows (file 3793), closed, parsed in 141 ms
+  skill 0.95: target 187.2-777.2 km/h; floor rows 1051, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  skill 0.5: target 98.5-459.5 km/h; floor rows 1051, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  skill 0.1: target 19.7-150.0 km/h; floor rows 1051, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  locate: 400 finds and 200 points, 0 wrong; worst distance error 0.0000 m
+  tracking: 4683 steps, back 0, jumps over 2 rows 0, off-line distance wrong 0
+  closed line: pointAt(n + 3) is row 3: true
+F1: 1491 rows (file 1491), closed, parsed in 52 ms
+  skill 0.95: target 218.0-576.4 km/h; floor rows 0, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  skill 0.5: target 114.8-313.4 km/h; floor rows 0, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  skill 0.1: target 23.0-62.7 km/h; floor rows 0, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  locate: 400 finds and 200 points, 0 wrong; worst distance error 0.0000 m
+  tracking: 1841 steps, back 0, jumps over 2 rows 0, off-line distance wrong 0
+  closed line: pointAt(n + 3) is row 3: true
+t04: 13234 rows (file 13234), closed, parsed in 470 ms
+  skill 0.95: target 101.6-921.5 km/h; floor rows 4518, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  skill 0.5: target 53.5-485.0 km/h; floor rows 4518, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  skill 0.1: target 10.7-97.0 km/h; floor rows 4518, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  locate: 400 finds and 200 points, 0 wrong; worst distance error 0.0000 m
+  tracking: 16338 steps, back 0, jumps over 2 rows 0, off-line distance wrong 0
+  closed line: pointAt(n + 3) is row 3: true
+t02: 10101 rows (file 10101), open, parsed in 280 ms
+  skill 0.95: target 0.0-921.5 km/h; floor rows 7542, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  skill 0.5: target 0.0-485.0 km/h; floor rows 7542, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  skill 0.1: target 0.0-302.4 km/h; floor rows 7542, air rows 0; under floor 0, over ceiling 0, over speed x skill 0, climb too steep 0 (+0 where the ceiling caps it), drop too steep 0, flight not constant 0
+  locate: 400 finds and 200 points, 0 wrong; worst distance error 0.0000 m
+  tracking: 12470 steps, back 0, jumps over 2 rows 0, off-line distance wrong 0
+  open line: pointAt past the end is the last row: true
+  ok   a speed of 500 over a ceiling of 300: target 300.0 km/h
+  ok   a flight into a landing at 100: air rows off the landing's target by at most 0.000 km/h
+  ok   a flight landing into a floor of 300: air rows off 300 by at most 0.000 km/h; take-off row 299.65 (at least 299.65)
+  ok   a bad header: refused (header is not "s_m,x,y,z,speed_kmh,floor_kmh,ceiling_kmh,air,holds")
+  ok   an empty file: refused (empty file)
+  ok   a short row: refused (line 3: 8 fields, 9 expected)
+  ok   a non-number: refused (line 3: field 9 is not a number)
+  ok   a gap in s: refused (line 3: s_m is not 1 m after the row before)
+  ok   a negative speed: refused (line 3: a negative speed)
+  ok   air = 2: refused (line 3: air and holds must be 0 or 1)
+  ok   one row: refused (fewer than 2 rows)
+  ok   nan in a field: refused (line 3: field 2 is not a number)
+  ok   1e999 in a field: refused (line 3: field 5 is not a number)
+  ok   CRLF line ends: parsed, 5 rows
+  ok   a trailing blank line: parsed, 5 rows
+all checks pass
+runprofile exit 0 

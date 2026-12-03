@@ -1,0 +1,17 @@
+caught       the ceiling clamp dropped  (FAIL a speed of 500 over a ceiling of 300: target 475.0 km/h)
+caught       the climb pass dropped  (FAIL invariants at skill 0.95)
+caught       the braking pass dropped  (FAIL invariants at skill 0.95)
+caught       the braking pass goes under the floor  (FAIL invariants at skill 0.95)
+caught       the skill not applied  (FAIL invariants at skill 0.95)
+caught       closed and open swapped  (FAIL read as open, the export says closed)
+caught       the segment fraction flipped  (FAIL tracking)
+caught       an open line wraps at its end  (FAIL an open line does not stop at its last row)
+caught       the header unchecked  (FAIL a bad header: parsed, 5 rows)
+caught       the s gap unchecked  (FAIL a gap in s: parsed, 5 rows)
+caught       the floor read from the speed column  (FAIL row 1544 read as 1543,<x>,<y>,<z>,605,605,970,0,1, file 1543,<x>,<y>,<z>,605,0.1,970,0,1)
+caught       a flight brakes  (FAIL a flight into a landing at 100: air rows off the landing's target by at most 82.560 km/h)
+caught       the climb counts air metres  (FAIL a flight landing into a floor of 300: air rows off 300 by at most 0.000 km/h; take-off row 289.09 (at least 299.65))
+caught       nan accepted  (FAIL nan in a field: parsed, 5 rows)
+caught       infinity accepted  (FAIL 1e999 in a field: parsed, 5 rows)
+t180_profile.lua: applied 15 / caught 15 / NOT APPLIED 0
+profmutants exit 0 

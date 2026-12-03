@@ -1,0 +1,14 @@
+{
+ "dest": "<scratch>\carout\b_d691_t180_ai",
+ "files": 146,
+ "bytes": 182588151,
+ "dataAcd": false,
+ "lodsFile": "FILE=b_d691_t180_ai.kn5",
+ "guidsOldNameLeft": 0,
+ "guidsNewName": 27,
+ "scriptSame": true,
+ "profileSame": true,
+ "kn5Same": true,
+ "bankSame": true,
+ "uiName": "T-180 Mach 6 local AI (B L286)"
+}
