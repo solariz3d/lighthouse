@@ -140,3 +140,4 @@ Hand-back `handback/p-d677-t180-internal-P_2026-11-24.md` (git-blob 25c8a5f7, re
 - 2026-12-03 05:30 (L), after being told his car tops out at about 646 km/h on the laptop and the AI car went faster: "the gear ratios can push the mach 6 to the 970kmh, but standard ratio it caps out at 646. so how did you go faster>"
 - 2026-12-03 05:33 (L), watching the AI car after it leaves the road: "i figured it out, it respawns IN THE SPOT MY CAR IS SITTING ON THE TRACK when it flies off"
 - 2026-12-03 05:33 (L), right after: "there is no dedicated pitlane respawn"
+- 2026-12-03 05:36 (L), after the answer that the AI car is not driven through its gearbox: "but explain to me, how did you break the top speed limiter without making the gear ratios or final drive different>"
