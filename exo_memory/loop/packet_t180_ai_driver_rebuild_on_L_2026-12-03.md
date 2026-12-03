@@ -2839,3 +2839,7 @@ A's NEXT asks what skill share the AI takes. TIER: check it — seen at once: no
   (L-S4's 0.79 to 0.86, widened by 0.05 each side). **If it is outside, the share is the track's and not his,** and one number
   cannot stand for the AI's skill across tracks. Two lines of this kind have failed tonight; this one is registered knowing
   that.
+- **Added 07:2x:** B's ring for the wiggle and the bounce was delivered at 07:27 with git-blob 75403d9e, the 127-line version read
+  at 07:13 (the file's first 127 lines still hash to it; tested in the command that wrote this line). It is collated at 07:2x
+  at its grown version 81259077. Its question is answered by "Ruled 07:2x": the damping car is built; the hold switch only if
+  a run fails its line.
