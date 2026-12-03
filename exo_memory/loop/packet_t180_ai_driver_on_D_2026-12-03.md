@@ -95,3 +95,10 @@ Design, inferred from the SDK read (`handback/p-d693-p6-lib_2026-12-03.md`) and 
 4. **Traffic changes only the target** (an offset across the road, a speed held), never the controller. That is "Heard 13:10, and ruled", item 1.
 5. **Damped reactions:** a car responds to the car ahead with lag and damping, so small errors do not grow down a line of cars.
 Tonight's two-car run on 2b is the first look at what breaks. It has no traffic logic yet.
+
+## Collated 13:1x (2): P1b (B, `handback/p-d693-p1b-B_2026-12-03.md`, git-blob da7a99a3 matches): the car folder, Node only, GREEN
+- B rebuilt the author's builder in Node (`nodebuild.js`, read from `builder.py`, never run). The repo's `assemble.js` and `assemble_split.js` (unedited) then give 143 files: 139 equal to L's, the script `072b953f…` as `expect.sha256` asks, the ui compile stamp (equal to L's once the stamp is swapped), and 2 extra stale files from D's installed `extension/` (`sound.lua`, deleted upstream 2025-12-19, and a sync temp file). Placecheck is green. D's installed car is unchanged (`cmp`).
+- B's falsifier fired as worded on those 3 files. Its intent holds: physics, script, reader and config are L's byte for byte.
+- **Ruled: P4 places `final141`** (B's §5): it matches L's runs, and `sound.lua` reads the player car's physics. Repo follow-up, not tonight: `assemble_split.js` or the README should say that `extension/` follows the installed car whole.
+- Seen in passing: D's installed car carries a `~syncthing~` temp file, so Syncthing has run on this AC folder. inferred: a possible machine-to-machine channel for large files; his call, not used.
+OUTPUT → NEXT: changed — the car is ready, so P4 now waits only on E's harness.
