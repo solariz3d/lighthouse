@@ -1,0 +1,5 @@
+rows read (not registered): car 1's nose, heading against travel, detrended in time, peak to peak per pass over each row range, every-frame lines over 100 km/h; lap:degrees
+1640-23 1:4.2 2:4.1 3:4.2 4:4.2 5:4.2 6:4.3
+24-100 1:0.6 2:0.5 3:0.4 4:0.4 5:0.4 6:0.4
+815-875 1:6.2 1:6.5 2:6.6 3:6.9 4:6.9 5:6.9 6:6.9
+876-960 1:0.8 1:0.9 2:0.7 3:0.7 4:0.7 5:0.7 6:0.7

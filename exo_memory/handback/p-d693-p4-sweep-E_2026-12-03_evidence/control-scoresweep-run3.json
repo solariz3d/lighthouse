@@ -1,0 +1,113 @@
+{
+ "sweep": {
+  "base": 0.6,
+  "step": 0.05,
+  "max": 0.7
+ },
+ "end": "reason=laps",
+ "laps": [
+  {
+   "t": 44.471,
+   "info": "lap=1;ms=32431"
+  },
+  {
+   "t": 60.488,
+   "info": "lap=2;ms=16017"
+  }
+ ],
+ "collisions": 0,
+ "windows": {
+  "straight_windows": 3,
+  "nose_max": 9.5,
+  "nose_median": 2.91,
+  "wheel_p90_m": 0.0033,
+  "wheel_windows": 12,
+  "W": "FAILS: the largest is 9.5 deg (under 8.18 needed)",
+  "R2": "FIRES: the largest is 9.5 deg, over 6",
+  "R2_median": "FIRES: the median is 2.91 deg, over 2",
+  "WT": "FAILS: the 90th percentile is 0.0033 m, not over his 0.093 (\"the wheels are not what he saw\"; the line's branch)",
+  "by_skill": {
+   "0.60": {
+    "windows": 2,
+    "nose_max": 9.5,
+    "nose_median": 9.5,
+    "decided": false
+   },
+   "0.65": {
+    "windows": 1,
+    "nose_max": 2.91,
+    "nose_median": 2.91,
+    "decided": false
+   }
+  },
+  "windows": [
+   {
+    "t": "27.5-28.5",
+    "rows": "858-977",
+    "lap": 1,
+    "skill": 0.6,
+    "kmh": 424,
+    "nose_p2p": 0.55,
+    "steer_p2p": 0.0161
+   },
+   {
+    "t": "35.2-36.2",
+    "rows": "1666-105",
+    "lap": 1,
+    "skill": 0.6,
+    "kmh": 415,
+    "nose_p2p": 9.5,
+    "steer_p2p": 0.0485
+   },
+   {
+    "t": "51.8-52.8",
+    "rows": "53-171",
+    "lap": 2,
+    "skill": 0.65,
+    "kmh": 420,
+    "nose_p2p": 2.91,
+    "steer_p2p": 0.0642
+   }
+  ]
+ },
+ "wiggle_settings": {
+  "MIN_KMH": 100,
+  "STEADY": 2,
+  "WIN_S": 1
+ },
+ "d1_straight": {
+  "pairs": 30,
+  "deg_per_unit": -63.8
+ },
+ "place": {
+  "lines": "A (every frame)",
+  "laps": [
+   {
+    "lap": 1,
+    "skill": 0.6,
+    "turn2_exit": 4.21,
+    "turn1_exit": 7.29,
+    "ratio": 0.58
+   },
+   {
+    "lap": 2,
+    "skill": 0.65,
+    "turn2_exit": 4.48,
+    "turn1_exit": 7.31,
+    "ratio": 0.61
+   }
+  ],
+  "PL": "ALIKE: turn 2's exit is over twice turn 1's on 0 of 2 laps"
+ },
+ "log": {
+  "sweepHeader": null,
+  "sweepLaps": [],
+  "putBack": 0,
+  "tow": 0,
+  "stuck": 0,
+  "flight": 0,
+  "notSettled": 0,
+  "settled": 0
+ },
+ "one_change": "no put-back and no tow line"
+}

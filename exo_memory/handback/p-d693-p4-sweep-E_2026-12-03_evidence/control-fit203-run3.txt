@@ -1,0 +1,7 @@
+node fit203.js run3/rec <run 3 track>/ai/t180_profile.csv (control, run 3, 2b, skill 0.77):
+rec: 58 straight samples (channels 203 and 206), v median 422 km/h
+  the law:  s = 0.0695 d + 0.0301 d'  (R2 0.48)
+  the path, steer 0 sample(s) earlier: d'' = -132.4 s + -1.128 d'  (R2 0.68)
+  the path, steer 1 sample(s) earlier: d'' = -112.6 s + -2.190 d'  (R2 0.75)
+  the path, steer 2 sample(s) earlier: d'' = -20.0 s + -2.281 d'  (R2 0.51)
+  the loop (path at lag 1): d'' = -7.82 d + -5.586 d'  ->  0.45 Hz, damping ratio 1.00 (the steer's own lag not counted)
