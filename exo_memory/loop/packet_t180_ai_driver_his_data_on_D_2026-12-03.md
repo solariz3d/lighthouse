@@ -48,3 +48,12 @@ NEXT: chair dispatches Part 1 and Part 2 to two panes now; each rings the librar
 
 OUTPUT → NEXT: changed — the speed model's grip and high-speed thrust are both above what he does, and his flight has a pedal sequence (gas off, blips, brake before touch-down) the AI's flight module has no reference for until now; both go to L, where the cars are. No more reads on D until he answers which tune went with which lap and what the brake does in the air.
 NEXT: L's librarian, when L next opens: give C (flight module) Part 1's pedal sequence and A (the L-S4 copy) the level-road landing; refit the profile's grip and high-speed thrust from Part 2. Panes B and O are free on D.
+
+## Amended 11:5x, at his 11:51: the jump turns in the air (Part 1b, B)
+His words (brief `t180_export_ai_line.md`, 11:51): "you have to hit it in such a way that your momentum turns for you in the air so when you land you land turned into the next banked turn."
+Part 1 measured the jump in the vertical plane only. **Part 1b (B, same rules, read only):** on the same 8 passes, read
+- heading at the lip, heading at touch-down, and the yaw of the body against the velocity through the air (does the body turn, or only the path?);
+- his steering and his line across the lip (lateral offset on the ramp, steer input before the leave, if a steer byte can be validated against a tail as gas and brake were);
+- the landing: the road's bank and heading where he lands, against the car's heading and roll at touch-down.
+Compare the hotlap passes (the crisp ones) to the online ones (looser). Report what the AI must set at the lip to land turned in.
+NEXT: chair sends Part 1b to B now; B rings the librarian with its hand-back path when done.

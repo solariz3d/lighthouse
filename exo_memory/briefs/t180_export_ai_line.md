@@ -200,3 +200,5 @@ And at 06:38: "back work duties called but i am back"
 commit all to relevant repos with hand offs before 8am?" It followed the librarian's 07:3x summary of run 1 on 2b. Answered:
 yes; one last run (2b on the rate car), every pane stops at 07:45 with a stop note, the handoffs are written, and the AI cars
 stay on the laptop only. State: `loop/handoff_t180_2026-12-02-L.md`, "2026-12-03 07:4x (L), where L stopped".
+- 2026-12-03 11:49 (D), on B's read of his first [L-S4] jump: "you like how crispy i am with it on the miandros jump? When I get it right its like i am a robot" (the track name is his, in chat; [L-S4] in files)
+- 2026-12-03 11:51 (D), the jump's real shape: "see with the [L-S4] jump there, its like you have to hit it in such a way that your momentum turns for you in the air so when you land you land turned into the next banked turn. very hard to perfect"
