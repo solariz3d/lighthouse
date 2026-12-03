@@ -175,3 +175,7 @@ Track A is not on L, and B was never a builder track. So the first runs are thes
 - B's seven stand as written.
 
 **Run 2 (t09) is ruled after run 1b's record is read.** The ladder runs come after it, one track per run.
+
+## 04:21, HIS GO for run 1b, given ahead: "ready when u are" (verbatim in `briefs/t180_export_ai_line.md`)
+- Run 1b starts as soon as E rings ready and the pre-flight is clean. No further word from him is needed.
+- Not rung to the chair yet: E, A and B are working, and a ring now would land in the middle of E's fix. It rides E's ready ring.
