@@ -1,0 +1,1194 @@
+{
+ "changed": [
+  "CHANGELOG.md",
+  "MAP.md",
+  "README.md",
+  "app/menubar/items.js",
+  "app/test/export-isolated-page.test.js",
+  "app/test/export-isolated.test.js",
+  "src-tauri/Cargo.lock",
+  "src-tauri/Cargo.toml",
+  "src-tauri/tauri.conf.json",
+  "src/export/ailine.js",
+  "src/export/fromwords.js",
+  "src/export/layouts.js",
+  "src/export/lightmap.js",
+  "src/export/lightthumb.js",
+  "src/export/softcanvas.js",
+  "src/export/trackfiles.js",
+  "src/export/underskin.js",
+  "src/validate/passclear.js",
+  "test/ailine_vertical.test.js",
+  "test/ailine_vertical_mutation.test.js",
+  "test/export_apron.test.js",
+  "test/export_apron_level.test.js",
+  "test/export_apron_low_side.test.js",
+  "test/trackfiles.test.js"
+ ],
+ "rows": [
+  {
+   "set": "app/test/export-isolated-mutation.test.js",
+   "rows": 13,
+   "s": 552.6544466000001,
+   "source": [
+    "app/core/coreshell.js",
+    "app/export/export.js",
+    "app/export/exportjob.js",
+    "app/export/exportrunner.js",
+    "app/install/install.js",
+    "src/export/fromwords.js"
+   ],
+   "inner": [
+    "app/test/camera.test.js",
+    "app/test/export-isolated.test.js",
+    "app/test/export.test.js",
+    "app/test/preview.test.js",
+    "app/test/validate-ui.test.js"
+   ],
+   "dHit": [
+    "app/test/export-isolated.test.js",
+    "src/export/fromwords.js"
+   ],
+   "cHit": [
+    "app/test/export-isolated-page.test.js",
+    "app/test/export-isolated.test.js",
+    "src/export/ailine.js",
+    "src/export/fromwords.js",
+    "src/export/lightmap.js",
+    "src/export/lightthumb.js",
+    "src/export/softcanvas.js",
+    "src/export/trackfiles.js",
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 141
+  },
+  {
+   "set": "app/test/core-close-mutation.test.js",
+   "rows": 63,
+   "s": 525.0060857,
+   "source": [
+    "app/core/closejob.js",
+    "app/core/coreshell.js",
+    "app/core/labels.js",
+    "app/core/panel.js",
+    "app/index.html",
+    "app/validate-ui/redgroups.js",
+    "src/core/adapter.js",
+    "src/core/close.js",
+    "src/core/finish.js",
+    "src/core/smoothramps.js",
+    "tools/piecewise.cjs"
+   ],
+   "inner": [
+    "app/test/close-worker.test.js",
+    "app/test/core-bank-lap-twice.test.js",
+    "app/test/core-bank-lap.test.js",
+    "app/test/core-close-preview.test.js",
+    "app/test/core-readout-display.test.js",
+    "app/test/redgroups.test.js",
+    "test/core_close_best.test.js",
+    "test/core_close_local.test.js",
+    "test/core_finish.test.js",
+    "test/core_joint_c2.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/ailine.js",
+    "src/export/fromwords.js",
+    "src/export/lightmap.js",
+    "src/export/lightthumb.js",
+    "src/export/softcanvas.js",
+    "src/export/trackfiles.js",
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 161
+  },
+  {
+   "set": "test/finalscene_mutation.test.js",
+   "rows": 34,
+   "s": 512.6951178000002,
+   "source": [
+    "src/export/finalscene.js",
+    "src/export/fromwords.js"
+   ],
+   "inner": [
+    "app/test/export.test.js",
+    "test/export_finalscene.test.js"
+   ],
+   "dHit": [
+    "src/export/fromwords.js"
+   ],
+   "cHit": [
+    "src/export/ailine.js",
+    "src/export/fromwords.js",
+    "src/export/lightmap.js",
+    "src/export/lightthumb.js",
+    "src/export/softcanvas.js",
+    "src/export/trackfiles.js",
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 132
+  },
+  {
+   "set": "test/core_piece_mutation.test.js",
+   "rows": 66,
+   "s": 471.44648079999996,
+   "source": [
+    "src/core/document.js",
+    "src/core/even.js",
+    "src/core/extend.js",
+    "src/core/level.js",
+    "src/core/piece.js"
+   ],
+   "inner": [
+    "test/core_piece.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/ailine.js",
+    "src/export/fromwords.js",
+    "src/export/lightmap.js",
+    "src/export/lightthumb.js",
+    "src/export/softcanvas.js",
+    "src/export/trackfiles.js",
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 114
+  },
+  {
+   "set": "app/test/theme-mutation.test.js",
+   "rows": 51,
+   "s": 356.9541773000001,
+   "source": [
+    "app/index.html",
+    "app/leftcolumn.js",
+    "app/lib/theme.js",
+    "app/lib/tokens.js",
+    "app/preview/preview.js",
+    "app/preview/renderer.js",
+    "app/preview/sky/aurora.js",
+    "app/preview/sky/caustics.js",
+    "app/preview/sky/city.js",
+    "app/preview/sky/index.js",
+    "app/preview/sky/prism.js",
+    "app/preview/sky/river.js",
+    "app/sound.js",
+    "app/themes/aqua.css",
+    "app/themes/aurora.css",
+    "app/themes/glass.css",
+    "app/themes/skyline-night.css",
+    "app/themes/skyline.css"
+   ],
+   "inner": [
+    "app/test/sky-crisp.test.js",
+    "app/test/sky.test.js",
+    "app/test/theme.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/ailine.js",
+    "src/export/fromwords.js",
+    "src/export/lightmap.js",
+    "src/export/lightthumb.js",
+    "src/export/softcanvas.js",
+    "src/export/trackfiles.js",
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 147
+  },
+  {
+   "set": "test/core_xsec_mutation.test.js",
+   "rows": 69,
+   "s": 345.5821798999999,
+   "source": [
+    "app/core/panel.js",
+    "src/core/adapter.js",
+    "src/core/close.js",
+    "src/core/document.js",
+    "src/core/extend.js",
+    "src/core/readout.js",
+    "src/core/sculpt.js",
+    "src/core/water.js",
+    "src/geom/mesh.js",
+    "src/geom/path.js",
+    "src/geom/profile.js",
+    "src/validate/index.js"
+   ],
+   "inner": [
+    "test/core_xsec.test.js",
+    "test/core_xsec_math.test.js",
+    "test/core_xsec_shared.test.js",
+    "test/validate_xsec.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/ailine.js",
+    "src/export/fromwords.js",
+    "src/export/lightmap.js",
+    "src/export/lightthumb.js",
+    "src/export/softcanvas.js",
+    "src/export/trackfiles.js",
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 138
+  },
+  {
+   "set": "test/underskin_mutation.test.js",
+   "rows": 29,
+   "s": 303.08655949999996,
+   "source": [
+    "src/export/apron.js",
+    "src/export/finalscene.js",
+    "src/export/underskin.js"
+   ],
+   "inner": [
+    "app/test/export.test.js",
+    "test/export_apron.test.js",
+    "test/tube_cases.test.js",
+    "test/underskin.test.js"
+   ],
+   "dHit": [
+    "src/export/underskin.js",
+    "test/export_apron.test.js"
+   ],
+   "cHit": [
+    "src/export/ailine.js",
+    "src/export/fromwords.js",
+    "src/export/lightmap.js",
+    "src/export/lightthumb.js",
+    "src/export/softcanvas.js",
+    "src/export/trackfiles.js",
+    "src/export/underskin.js",
+    "src/validate/passclear.js",
+    "test/export_apron.test.js"
+   ],
+   "closureN": 140
+  },
+  {
+   "set": "app/test/mutation.test.js",
+   "rows": 114,
+   "s": 217.01425580000014,
+   "source": [
+    "app/camera/cameras.js",
+    "app/preview/aclook.js",
+    "app/preview/acshaders.js",
+    "app/preview/batches.js",
+    "app/preview/edgelayer.js",
+    "app/preview/index.js",
+    "app/preview/look.js",
+    "app/preview/preview.js",
+    "app/preview/renderer.js",
+    "app/preview/trackmodel.js",
+    "app/shell.js",
+    "app/testhook/ghostword.js",
+    "app/testhook/probe.js",
+    "app/texmaker/index.js",
+    "app/texmaker/model.js",
+    "scripts/prove_render.js",
+    "scripts/soak.js",
+    "src/geom/path.js"
+   ],
+   "inner": [
+    "app/test/aclook.test.js",
+    "app/test/camera.test.js",
+    "app/test/export.test.js",
+    "app/test/ghost-relaid-tail.test.js",
+    "app/test/look.test.js",
+    "app/test/preview.test.js",
+    "app/test/render_proof.test.js",
+    "app/test/texmaker-panel.test.js",
+    "app/test/validate-ui.test.js",
+    "test/perf.test.js",
+    "test/perf_soak.test.js",
+    "test/prove_render.test.js",
+    "test/texmaker.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/ailine.js",
+    "src/export/fromwords.js",
+    "src/export/lightmap.js",
+    "src/export/lightthumb.js",
+    "src/export/softcanvas.js",
+    "src/export/trackfiles.js",
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 180
+  },
+  {
+   "set": "app/test/edge-preview_mutation.test.js",
+   "rows": 44,
+   "s": 212.5427572,
+   "source": [
+    "app/core/overlaprunner.js",
+    "app/export/exportjob.js",
+    "app/onboarding/guide.js",
+    "app/preview/edgejob.js",
+    "app/preview/edgelayer.js",
+    "app/preview/edgerunner.js",
+    "app/preview/preview.js",
+    "app/preview/renderer.js",
+    "src/export/edgelay.js",
+    "src/export/fromwords.js"
+   ],
+   "inner": [
+    "app/test/edge-preview.test.js"
+   ],
+   "dHit": [
+    "src/export/fromwords.js"
+   ],
+   "cHit": [
+    "src/export/ailine.js",
+    "src/export/fromwords.js",
+    "src/export/lightmap.js",
+    "src/export/lightthumb.js",
+    "src/export/softcanvas.js",
+    "src/export/trackfiles.js",
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 162
+  },
+  {
+   "set": "test/core_right_width_mutation.test.js",
+   "rows": 37,
+   "s": 184.30772520000002,
+   "source": [
+    "app/core/coreshell.js",
+    "app/core/panel.js",
+    "src/core/adapter.js",
+    "src/core/close.js",
+    "src/core/document.js",
+    "src/core/extend.js",
+    "src/core/piece.js",
+    "src/core/sharp.js"
+   ],
+   "inner": [
+    "app/test/core-right-width-panel.test.js",
+    "test/core_right_width.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/ailine.js",
+    "src/export/fromwords.js",
+    "src/export/lightmap.js",
+    "src/export/lightthumb.js",
+    "src/export/softcanvas.js",
+    "src/export/trackfiles.js",
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 136
+  },
+  {
+   "set": "test/core_even_mutation.test.js",
+   "rows": 64,
+   "s": 139.1937176,
+   "source": [
+    "app/core/coreshell.js",
+    "app/core/evenwords.js",
+    "app/core/panel.js",
+    "src/core/document.js",
+    "src/core/even.js",
+    "src/validate/index.js",
+    "src/validate/passclear.js"
+   ],
+   "inner": [
+    "app/test/sculpt-even-sentence.test.js",
+    "app/test/sculpt-even.test.js",
+    "test/core_even.test.js",
+    "test/core_knots.test.js",
+    "test/passclear.test.js",
+    "test/validate_lines_between.test.js"
+   ],
+   "dHit": [
+    "src/validate/passclear.js"
+   ],
+   "cHit": [
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 114
+  },
+  {
+   "set": "test/core_ramp_mutation.test.js",
+   "rows": 108,
+   "s": 133.87634339999994,
+   "source": [
+    "app/core/coreshell.js",
+    "app/core/panel.js",
+    "src/core/bankswing.js",
+    "src/core/continuity.js",
+    "src/core/extend.js",
+    "src/core/sharp.js",
+    "src/core/turnby.js",
+    "tools/piecewise.cjs"
+   ],
+   "inner": [
+    "test/core_additive.test.js",
+    "test/core_at_start_f.test.js",
+    "test/core_bank_ramp.test.js",
+    "test/core_bank_swell.test.js",
+    "test/core_bankswing.test.js",
+    "test/core_changes.test.js",
+    "test/core_extend_at_start.test.js",
+    "test/core_extra_change.test.js",
+    "test/core_fit_banded.test.js",
+    "test/core_joint_c2.test.js",
+    "test/core_mirror_refusal.test.js",
+    "test/core_ramp.test.js",
+    "test/core_width_at_start_f.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 122
+  },
+  {
+   "set": "test/core_cup_mutation.test.js",
+   "rows": 50,
+   "s": 123.02752429999997,
+   "source": [
+    "app/core/coreshell.js",
+    "app/preview/preview.js",
+    "src/core/adapter.js",
+    "src/core/close.js",
+    "src/core/document.js",
+    "src/core/extend.js",
+    "src/core/readout.js",
+    "src/core/sculpt.js",
+    "src/export/fromwords.js",
+    "src/geom/pitlane.js",
+    "src/geom/profile.js",
+    "src/markers/layout.js",
+    "src/markers/place.js",
+    "src/validate/index.js"
+   ],
+   "inner": [
+    "app/test/camera.test.js",
+    "test/core_cup.test.js",
+    "test/core_cup_readers.test.js",
+    "test/core_cup_seam.test.js"
+   ],
+   "dHit": [
+    "src/export/fromwords.js"
+   ],
+   "cHit": [
+    "src/export/ailine.js",
+    "src/export/fromwords.js",
+    "src/export/lightmap.js",
+    "src/export/lightthumb.js",
+    "src/export/softcanvas.js",
+    "src/export/trackfiles.js",
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 138
+  },
+  {
+   "set": "test/apron_mutation.test.js",
+   "rows": 24,
+   "s": 105.18120970000001,
+   "source": [
+    "src/export/apron.js",
+    "src/export/finalscene.js",
+    "src/geom/profile.js"
+   ],
+   "inner": [
+    "app/test/export.test.js",
+    "test/export_apron.test.js",
+    "test/tube_cases.test.js"
+   ],
+   "dHit": [
+    "test/export_apron.test.js"
+   ],
+   "cHit": [
+    "src/export/ailine.js",
+    "src/export/fromwords.js",
+    "src/export/lightmap.js",
+    "src/export/lightthumb.js",
+    "src/export/softcanvas.js",
+    "src/export/trackfiles.js",
+    "src/export/underskin.js",
+    "src/validate/passclear.js",
+    "test/export_apron.test.js"
+   ],
+   "closureN": 133
+  },
+  {
+   "set": "app/test/core-mutation.test.js",
+   "rows": 70,
+   "s": 104.82176849999999,
+   "source": [
+    "app/core/coreshell.js",
+    "app/core/labels.js",
+    "app/core/panel.js",
+    "app/core/selectionlayer.js",
+    "app/export/export.js",
+    "app/preview/coarse.js",
+    "app/preview/edgelayer.js",
+    "app/preview/preview.js",
+    "app/preview/segkey.js",
+    "app/preview/trackmodel.js",
+    "src/export/fromwords.js",
+    "src/geom/mesh.js",
+    "src/texture/flow.js"
+   ],
+   "inner": [
+    "app/test/camera.test.js",
+    "app/test/core-readout-display.test.js",
+    "app/test/core-shell.test.js",
+    "app/test/export.test.js",
+    "app/test/ghost-stalekey.test.js",
+    "app/test/preview.test.js",
+    "app/test/validate-ui.test.js"
+   ],
+   "dHit": [
+    "src/export/fromwords.js"
+   ],
+   "cHit": [
+    "app/test/export-isolated.test.js",
+    "src/export/ailine.js",
+    "src/export/fromwords.js",
+    "src/export/lightmap.js",
+    "src/export/lightthumb.js",
+    "src/export/softcanvas.js",
+    "src/export/trackfiles.js",
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 179
+  },
+  {
+   "set": "test/core_landing_xsec_mutation.test.js",
+   "rows": 20,
+   "s": 101.77258760000001,
+   "source": [
+    "app/core/panel.js",
+    "src/core/extend.js",
+    "src/core/sharp.js"
+   ],
+   "inner": [
+    "app/test/core-landing-xsec-panel.test.js",
+    "test/core_landing_xsec.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 102
+  },
+  {
+   "set": "test/core_bank_flow_mutation.test.js",
+   "rows": 46,
+   "s": 98.24669790000004,
+   "source": [
+    "src/core/extend.js"
+   ],
+   "inner": [
+    "test/core_bank_flow.test.js",
+    "test/core_bank_flow_drawn.test.js",
+    "test/core_bank_flow_qp.test.js",
+    "test/roll_profile.test.js"
+   ],
+   "dHit": [],
+   "cHit": [],
+   "closureN": 24
+  },
+  {
+   "set": "app/test/nativefiles-mutation.test.js",
+   "rows": 16,
+   "s": 85.2289491,
+   "source": [
+    "app/index.html",
+    "app/lib/nativefiles.js",
+    "app/validate-ui/checkjob.js"
+   ],
+   "inner": [
+    "app/test/core-check-lean.test.js",
+    "app/test/nativefiles.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 84
+  },
+  {
+   "set": "app/test/core-bank-carry-mutation.test.js",
+   "rows": 15,
+   "s": 75.6452777,
+   "source": [
+    "app/core/coreshell.js",
+    "app/core/handles.js",
+    "app/core/panel.js"
+   ],
+   "inner": [
+    "app/test/core-bank-carry.test.js",
+    "app/test/core-extra-bank-wind.test.js",
+    "app/test/core-pieces-ui.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/ailine.js",
+    "src/export/fromwords.js",
+    "src/export/lightmap.js",
+    "src/export/lightthumb.js",
+    "src/export/softcanvas.js",
+    "src/export/trackfiles.js",
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 182
+  },
+  {
+   "set": "test/ailine_vertical_mutation.test.js",
+   "rows": 12,
+   "s": 74.4060959,
+   "source": [
+    "app/core/exportwords.js",
+    "src/export/ailine.js",
+    "src/export/fromwords.js",
+    "src/export/layouts.js"
+   ],
+   "inner": [
+    "test/ailine_vertical.test.js"
+   ],
+   "dHit": [
+    "src/export/ailine.js",
+    "src/export/fromwords.js",
+    "src/export/layouts.js",
+    "test/ailine_vertical.test.js",
+    "test/ailine_vertical_mutation.test.js"
+   ],
+   "cHit": [
+    "src/export/ailine.js",
+    "src/export/fromwords.js",
+    "src/export/layouts.js",
+    "src/export/lightmap.js",
+    "src/export/lightthumb.js",
+    "src/export/softcanvas.js",
+    "src/export/trackfiles.js",
+    "src/export/underskin.js",
+    "src/validate/passclear.js",
+    "test/ailine_vertical.test.js",
+    "test/ailine_vertical_mutation.test.js"
+   ],
+   "closureN": 115
+  },
+  {
+   "set": "test/core_bank_corners_mutation.test.js",
+   "rows": 16,
+   "s": 73.7050567,
+   "source": [
+    "src/core/adapter.js"
+   ],
+   "inner": [
+    "test/core_bank_corners.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 65
+  },
+  {
+   "set": "test/core_sharp_mutation.test.js",
+   "rows": 15,
+   "s": 64.3208501,
+   "source": [
+    "src/core/sharp.js"
+   ],
+   "inner": [
+    "test/core_sharp.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 61
+  },
+  {
+   "set": "test/geom_mutation.test.js",
+   "rows": 50,
+   "s": 61.703193500000005,
+   "source": [
+    "app/preview/segkey.js",
+    "src/geom/bvh.js",
+    "src/geom/mesh.js",
+    "src/geom/path.js",
+    "src/geom/profile.js"
+   ],
+   "inner": [
+    "test/export_seam_fins.test.js",
+    "test/geom_bvh.test.js",
+    "test/geom_grow.test.js",
+    "test/geom_loop.test.js",
+    "test/geom_mesh.test.js",
+    "test/geom_mesh_handlekey.test.js",
+    "test/geom_mesh_stalekey.test.js",
+    "test/geom_path.test.js",
+    "test/geom_ramp.test.js",
+    "test/geom_sculpt.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/ailine.js",
+    "src/export/fromwords.js",
+    "src/export/lightmap.js",
+    "src/export/lightthumb.js",
+    "src/export/softcanvas.js",
+    "src/export/trackfiles.js",
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 124
+  },
+  {
+   "set": "test/core_water_mutation.test.js",
+   "rows": 20,
+   "s": 56.8352921,
+   "source": [
+    "src/core/water.js"
+   ],
+   "inner": [
+    "test/core_water.test.js"
+   ],
+   "dHit": [],
+   "cHit": [],
+   "closureN": 5
+  },
+  {
+   "set": "app/test/core-xsec-mutation.test.js",
+   "rows": 35,
+   "s": 47.149138300000004,
+   "source": [
+    "app/core/coreshell.js",
+    "app/core/gripvals.js",
+    "app/core/labels.js",
+    "app/core/panel.js",
+    "app/core/xsec.js",
+    "app/preview/look.js",
+    "app/preview/preview.js",
+    "app/validate-ui/labels.js",
+    "src/validate/index.js"
+   ],
+   "inner": [
+    "app/test/core-xsec.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/ailine.js",
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 137
+  },
+  {
+   "set": "test/texmaker_mutation.test.js",
+   "rows": 22,
+   "s": 46.197210100000014,
+   "source": [
+    "src/texmaker/make.js",
+    "src/texmaker/text.js"
+   ],
+   "inner": [
+    "test/texmaker.test.js"
+   ],
+   "dHit": [],
+   "cHit": [],
+   "closureN": 13
+  },
+  {
+   "set": "test/acready_mutation.test.js",
+   "rows": 15,
+   "s": 45.92969469999999,
+   "source": [
+    "src/export/acready.js"
+   ],
+   "inner": [
+    "app/test/export.test.js",
+    "test/export_acready.test.js",
+    "test/export_seam_fins.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/ailine.js",
+    "src/export/fromwords.js",
+    "src/export/lightmap.js",
+    "src/export/lightthumb.js",
+    "src/export/softcanvas.js",
+    "src/export/trackfiles.js",
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 132
+  },
+  {
+   "set": "test/core_jump_mutation.test.js",
+   "rows": 29,
+   "s": 43.7356576,
+   "source": [
+    "src/core/adapter.js",
+    "src/core/close.js",
+    "src/core/document.js",
+    "src/core/jump.js",
+    "src/core/piece.js",
+    "src/geom/path.js",
+    "src/validate/index.js"
+   ],
+   "inner": [
+    "test/core_jump.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/ailine.js",
+    "src/export/fromwords.js",
+    "src/export/lightmap.js",
+    "src/export/lightthumb.js",
+    "src/export/softcanvas.js",
+    "src/export/trackfiles.js",
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 119
+  },
+  {
+   "set": "test/gltf_mutation.test.js",
+   "rows": 10,
+   "s": 43.42789979999999,
+   "source": [
+    "src/export/gltf.js"
+   ],
+   "inner": [
+    "test/export_gltf.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/ailine.js",
+    "src/export/fromwords.js",
+    "src/export/lightmap.js",
+    "src/export/lightthumb.js",
+    "src/export/softcanvas.js",
+    "src/export/trackfiles.js",
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 126
+  },
+  {
+   "set": "test/core_apron_tunable_mutation.test.js",
+   "rows": 31,
+   "s": 41.18278259999999,
+   "source": [
+    "app/core/coreshell.js",
+    "src/core/document.js",
+    "src/export/apron.js",
+    "src/export/edgelay.js"
+   ],
+   "inner": [
+    "app/test/edge-preview.test.js",
+    "app/test/export-apron-tunable.test.js",
+    "test/core_apron_tunable.test.js",
+    "test/export_apron.test.js"
+   ],
+   "dHit": [
+    "test/export_apron.test.js"
+   ],
+   "cHit": [
+    "app/menubar/items.js",
+    "src/export/ailine.js",
+    "src/export/fromwords.js",
+    "src/export/lightmap.js",
+    "src/export/lightthumb.js",
+    "src/export/softcanvas.js",
+    "src/export/trackfiles.js",
+    "src/export/underskin.js",
+    "src/validate/passclear.js",
+    "test/export_apron.test.js"
+   ],
+   "closureN": 162
+  },
+  {
+   "set": "test/core_chord_mutation.test.js",
+   "rows": 17,
+   "s": 32.0603156,
+   "source": [
+    "app/core/coreshell.js",
+    "src/core/adapter.js",
+    "src/geom/profile.js"
+   ],
+   "inner": [
+    "test/core_chord.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 82
+  },
+  {
+   "set": "test/core_width_hold_mutation.test.js",
+   "rows": 15,
+   "s": 31.749387600000002,
+   "source": [
+    "src/core/extend.js",
+    "src/core/turnby.js"
+   ],
+   "inner": [
+    "app/test/core-width-hold.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 103
+  },
+  {
+   "set": "test/core_level_mutation.test.js",
+   "rows": 27,
+   "s": 29.6464368,
+   "source": [
+    "src/core/level.js"
+   ],
+   "inner": [
+    "test/core_close_flip.test.js",
+    "test/core_level.test.js",
+    "test/core_level_end.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 85
+  },
+  {
+   "set": "test/core_turnby_mutation.test.js",
+   "rows": 23,
+   "s": 21.1469719,
+   "source": [
+    "src/core/turnby.js"
+   ],
+   "inner": [
+    "test/climb_corner.test.js",
+    "test/core_additive.test.js",
+    "test/core_changes.test.js",
+    "test/core_extra_corner.test.js",
+    "test/core_turnby.test.js",
+    "test/turn_corner.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 67
+  },
+  {
+   "set": "test/core_offset_hold_mutation.test.js",
+   "rows": 13,
+   "s": 20.5285484,
+   "source": [
+    "src/core/extend.js"
+   ],
+   "inner": [
+    "app/test/core-offset-hold.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 105
+  },
+  {
+   "set": "test/markers_sectors_mutation.test.js",
+   "rows": 7,
+   "s": 19.072392200000003,
+   "source": [
+    "src/markers/checks.js",
+    "src/markers/layout.js"
+   ],
+   "inner": [
+    "test/markers_sectors.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 81
+  },
+  {
+   "set": "app/test/core-pitgap-mutation.test.js",
+   "rows": 13,
+   "s": 14.977906499999998,
+   "source": [
+    "app/core/coreshell.js",
+    "app/core/pitui.js",
+    "app/core/spawnsui.js",
+    "app/validate-ui/panel.js",
+    "src/doc/pitlane.js"
+   ],
+   "inner": [
+    "app/test/camera.test.js",
+    "app/test/core-pitgap.test.js",
+    "app/test/export.test.js",
+    "app/test/preview.test.js",
+    "app/test/validate-ui.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/ailine.js",
+    "src/export/fromwords.js",
+    "src/export/lightmap.js",
+    "src/export/lightthumb.js",
+    "src/export/softcanvas.js",
+    "src/export/trackfiles.js",
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 158
+  },
+  {
+   "set": "test/texture_flow_mutation.test.js",
+   "rows": 7,
+   "s": 12.666243799999998,
+   "source": [
+    "src/texture/flow.js"
+   ],
+   "inner": [
+    "test/texture_ring_width.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 59
+  },
+  {
+   "set": "test/core_roll_carry_mutation.test.js",
+   "rows": 10,
+   "s": 8.2130881,
+   "source": [
+    "src/core/adapter.js"
+   ],
+   "inner": [
+    "test/core_roll_carry.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 60
+  },
+  {
+   "set": "test/lookmatch_mutation.test.js",
+   "rows": 19,
+   "s": 7.052964900000001,
+   "source": [
+    "app/preview/renderer.js",
+    "scripts/lookmatch.js",
+    "src/lookmatch/cameras.js",
+    "src/lookmatch/dds.js",
+    "src/lookmatch/kn5scene.js",
+    "src/lookmatch/metric.js",
+    "src/lookmatch/raster.js",
+    "src/lookmatch/views.json"
+   ],
+   "inner": [
+    "app/test/preview.test.js",
+    "test/lookmatch.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/lightmap.js",
+    "src/export/lightthumb.js",
+    "src/export/softcanvas.js",
+    "src/export/trackfiles.js",
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 77
+  },
+  {
+   "set": "test/core_smooth_ramps_mutation.test.js",
+   "rows": 19,
+   "s": 6.2681367,
+   "source": [
+    "app/core/handles.js",
+    "app/core/secondtick.js",
+    "app/onboarding/guide.js",
+    "src/core/smoothramps.js"
+   ],
+   "inner": [
+    "test/core_smooth_ramps.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 40
+  },
+  {
+   "set": "test/validate_load_mutation.test.js",
+   "rows": 15,
+   "s": 5.713242200000001,
+   "source": [
+    "app/validate-ui/labels.js",
+    "src/validate/index.js",
+    "src/validate/limits.js"
+   ],
+   "inner": [
+    "app/test/validate-ui.test.js",
+    "test/validate_chassis.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 43
+  },
+  {
+   "set": "test/core_early_turn_climb_mutation.test.js",
+   "rows": 7,
+   "s": 4.2260308,
+   "source": [
+    "app/core/panel.js"
+   ],
+   "inner": [
+    "test/core_early_turn_climb.test.js"
+   ],
+   "dHit": [],
+   "cHit": [
+    "src/export/underskin.js",
+    "src/validate/passclear.js"
+   ],
+   "closureN": 61
+  }
+ ],
+ "mut": 5460.198398500001,
+ "dS": 2168.7919797,
+ "cS": 5258.919198400001,
+ "total": 10668.010105100004
+}

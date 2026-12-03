@@ -1,0 +1,21 @@
+ 1  148.8 s ok     test/export_finalscene.test.js | row 13: ELYSIUM: its p38's hull passes through p40's road and apron, and the check says so in piece p38
+ 2  136.1 s ok     app/test/pick-cull.test.js | row 2: the pick with the cull is the pick without it, field for field, at every pointer position of every view of every track
+ 3  122.0 s ok     test/finalscene_heap.test.js | row 1: ELYSIUM exports with the final-scene check under a 3 GB heap
+ 4   85.9 s ok     app/test/sound-bands.test.js | aqua (Big Bells): its walk swells to phrases 6 and 7, and every one of its 64 places sits inside the one-place band
+ 5   83.3 s ok     app/test/sound-bands.test.js | skyline (Runtheharm): its walk swells to phrases 6 and 7, and every one of its 64 places sits inside the one-place band
+ 6   81.2 s ok     app/test/texture-page.test.js | row 17 (L255): every menu on the bar, opened, lies wholly inside the window at every width from 900 px, in every look
+ 7   80.6 s ok     app/test/sound-bands.test.js | aurora (Linear Arithmetic): its walk swells to phrases 6 and 7, and every one of its 64 places sits inside the one-place band
+ 8   80.1 s ok     app/test/sound-bands.test.js | glass (VeloHarm): its walk swells to phrases 6 and 7, and every one of its 64 places sits inside the one-place band
+ 9   78.3 s ok     app/test/texture-page.test.js | row 6 (D409): no label in the 3D view sits under the top readout or the camera and grid bars, in every look, at 1400 x 860 and 2560 x 1440
+10   76.3 s ok     app/test/sound-bands.test.js | sigil (Phantoms): its walk swells to phrases 6 and 7, and every one of its 64 places sits inside the one-place band
+11   73.6 s ok     app/test/preview-lod-frame.test.js | row 1: the whole 100 km track in the opening view holds one frame at 144 Hz (p95 <= 6.9 ms, the GPU's work included)
+12   66.8 s ok     app/test/texture-page.test.js | row 17b (L255): File with a 61-character saved name (64 stored, the native limit) in its Open… list, unfolded, lies wholly inside the window at every 10 px from 900 to 14
+13   56.8 s ok     app/test/texture-page.test.js | row 2: the texture pushes no text under 4.5:1 in any look, in the builder and with the File menu open
+14   56.4 s ok     test/core_piece.test.js | row 2 (REQUIRED, tube): a track built from a saved and re-inserted run at the same start is the SAME DOCUMENT and exports the SAME BYTES: the rest of the lap after its fi
+15   48.7 s ok     test/core_close_best.test.js | row 10: the pick is the exhaustive order's on every track: the same route, the same words, the same closed track
+16   48.6 s ok     app/test/preview-async.test.js | row 3b: the check's TWO PARTS put together are EXACTLY the one-piece check (a coil with overlaps, a jump, a cup, a tube, a 13 km delete, a 14 km Close)
+17   44.5 s ok     test/validate_xsec.test.js | E5 (c) flat + e 147 at s 0.95: the closed lap goes through the app's export route (csp on) with no red, a kn5 read back and no NaN; with csp off it is refused by steep-wi
+18   44.0 s ok     test/tube_cases.test.js | nothing clips: no drawn triangle passes through another (road, skin, apron), outside the triangles that share a vertex
+19   42.4 s ok     app/test/export-isolated-page.test.js | the export runs in its own process in a real page: b6969da's bytes, and a real heap out-of-memory there leaves the page drawn
+20   38.4 s ok     app/test/texture-page.test.js | row 10 (D575): every dialog the page draws reads 4.5:1 or more on its own pixels in every look, its buttons (main, plain and quiet) first among them
+top 20 sum 1493 s of non-mutation 5208

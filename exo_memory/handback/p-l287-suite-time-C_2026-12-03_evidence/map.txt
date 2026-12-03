@@ -1,0 +1,12 @@
+TAP rows 5452, summed 10668 s; files 404, files with rows 403; rows placed by title 5421, by neighbour 31
+rows whose title matches only an EARLIER file (order broken): 0
+files with no row: 1
+  test/core_water.test.js
+files holding neighbour-placed rows:
+  test/core_valuesat.test.js: 16 of 19
+  app/test/preview.test.js: 6 of 86
+  app/test/export.test.js: 5 of 18
+  app/test/core-shell.test.js: 2 of 29
+  test/export_merge.test.js: 1 of 5
+  test/validate_xsec.test.js: 1 of 17
+after the override: core_water rows [33m16[39m

@@ -1,0 +1,30 @@
+app/test/core-bank-carry-mutation.test.js: path-named, not anchored: app/index.html, app/settings.js
+test/core_even_mutation.test.js: path-named, not anchored: app/index.html, app/settings.js
+test/core_smooth_ramps_mutation.test.js: path-named, not anchored: package.json
+
+per changed file, closure reach: sets, seconds
+  src/export/underskin.js [33m40[39m 5259
+  src/validate/passclear.js [33m40[39m 5259
+  src/export/ailine.js [33m22[39m 4462
+  src/export/lightmap.js [33m22[39m 4422
+  src/export/lightthumb.js [33m22[39m 4422
+  src/export/softcanvas.js [33m22[39m 4422
+  src/export/trackfiles.js [33m22[39m 4422
+  src/export/fromwords.js [33m21[39m 4415
+  app/test/export-isolated.test.js [33m2[39m 657
+  app/test/export-isolated-page.test.js [33m1[39m 553
+  test/export_apron.test.js [33m3[39m 449
+  src/export/layouts.js [33m1[39m 74
+  test/ailine_vertical.test.js [33m1[39m 74
+  test/ailine_vertical_mutation.test.js [33m1[39m 74
+  app/menubar/items.js [33m1[39m 41
+per changed file, direct reach: sets, seconds
+  src/export/fromwords.js [33m6[39m 1580
+  app/test/export-isolated.test.js [33m1[39m 553
+  test/export_apron.test.js [33m3[39m 449
+  src/export/underskin.js [33m1[39m 303
+  src/validate/passclear.js [33m1[39m 139
+  src/export/ailine.js [33m1[39m 74
+  src/export/layouts.js [33m1[39m 74
+  test/ailine_vertical.test.js [33m1[39m 74
+  test/ailine_vertical_mutation.test.js [33m1[39m 74
