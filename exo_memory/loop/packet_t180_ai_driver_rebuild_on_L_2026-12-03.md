@@ -121,3 +121,9 @@ Track A is not on L, and B was never a builder track. So the first runs are thes
   - if he has said go, E runs run 1 then, and P's heavy steps start when AC has closed and E's restore compare is SAME;
   - if he has not, P goes on at once and run 1 waits for the release as before.
 - The standing rule holds either way: no heavy run while AC runs.
+
+## 04:1x, HIS WORD, and run 1 is started (librarian)
+- 04:10: "also lets get the work back going, what is next up on the list" (verbatim in `briefs/lighthouse_the_room.md`). Run 1 is the
+  next item, so the librarian read that as the go and told him so in the same reply. Relayed to the chair for E at 04:1x.
+- Pre-flight, one run at 04:10: no acs.exe, AssettoCorsa.exe, Content Manager or builder; Steam up; no hold; both slots free; E's tools on disk.
+- The registered lines stand as written above ("Registered before run 1", and B's seven).
