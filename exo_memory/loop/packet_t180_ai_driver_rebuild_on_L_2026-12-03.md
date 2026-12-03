@@ -2691,3 +2691,6 @@ at about 300 km/h). So the wiggle's run is 2b.
   with a fast lane and no pit-lane file, and L-S1, with neither file, did not crash.
 - **Not ordered:** the jack for the AI (it joins his open call on which version of the car the AI's copy follows); a ceiling on
   the AI car's grip and brake; skill as the share of his limits (0.79 to 0.86 on L-S4), named for P9.
+- **Added 07:2x:** B's ring for run 9b's two lines was delivered at 07:20 with git-blob 7fa5c8a8, the 71-line version collated
+  at 07:1x. The file has since grown to git-blob 34137630, whose first 71 lines are that version (tested in the command that
+  wrote this line) and whose "ADDED 13:1xZ" section, the record reads the ring says were still to run, is collated at 07:2x.
