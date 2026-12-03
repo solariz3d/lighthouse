@@ -606,3 +606,40 @@ His words, 05:19 (`briefs/t180_export_ai_line.md`): "the 627 is probably the per
   time limit past 8 s, a car the tow cannot bring down stays held; a tow still running 20 s after its stuck line reads against the
   design.
 - This car goes into his own lap (run 2), ruled after run 4's record is read.
+
+## Collated 05:2x: his line against the racing line (A, `handback/p-l286-line-A_2026-12-03.md`, git-blob 6b94ae3d; read whole)
+
+- **The registered line FAILS on both of his clean laps.** The least-curvature racing line of 40f4187 is not his line on this bowl:
+  its median gap to him is 9.37 m (run 1e) and 5.85 m (run 3), against the centre line's 6.67 and 7.93 m. It had to be under half
+  of the centre's.
+- **By the line's other branch, what he does differently:** he runs wide through both long turns (about +7 to +9 m outward) where
+  the racing line goes to the inside (−7 to −9 m), and he does not swing to the outer edge on the exits where it does (+13 m).
+  **His line is close to a constant +7 m outward:** a constant +7 m line lies 1.94 m (run 1e) and 1.60 m (run 3) from him at the
+  median, inside his own lap-to-lap spread of 2.53 m.
+- **The racing line is also the slower one by the model's own clock:** 13.516 s against the centre line's 13.126 s.
+- **A found a clean lap of his in run 3** (32.193 to 48.522 s by the CSV's metre 0, 16.329 s, wheels out 0, no collision) that
+  the librarian's read and E's table had not counted; their windows are AC's line.
+- **The road is cupped:** A reads his +17.7 m in run 3 (past the 15.52 m half-width, `lat` 1.149, wheels outside 0) as the cup's
+  edge, and says of the racing line that its cost "counts the turn the tyres hold, not the cup's own wall, which carries a car round
+  the outside". inferred by A. So the librarian's "banked" was not wrong about the edges and was still unchecked when written.
+- **Checked by A:** `lat` times 15.52 agrees with the car's own position to 0.004 to 0.015 m on all four laps; the export's AI line
+  and CSV are byte-equal to the F1 that runs 1e and 3 drove.
+
+## Ruled 05:2x: the outside line, built from his own line and read on the bowl
+
+TIER: check it — seen at once: yes (a lap time and a line in metres, in E's record); cheap to undo: yes (a CSV in scratch and a run)
+
+- **The question his 04:54 words and A's read leave:** does the car lap faster on his line because the cup's wall carries it, and
+  does the model know that? The model's profile is computed on the centre line.
+- **A, after the thrust refit** (writing may start now; exports and runs only with AC closed, gated):
+  - a profile for the asphalt F1 along a line a constant **+7 m outward** of the centre, with the road's own cross-slope at that
+    offset in the ceiling. Same CSV shape, its rows the offset line's own points.
+  - Report: the model's lap on it against the centre's 13.126 s; its least speed in each turn against the centre's 230 km/h; the
+    cross-slope at +7 m; and the same at +5 m and +9 m, so the choice of 7 is seen and not assumed.
+  - **Registered:** the model's lap on the +7 m line is shorter than on the centre line. If it is not, the profile does not see what
+    the cup's wall gives, and the cross-slope is what is missing from it; that is named before any run on the line.
+- **B, now, a read with no runs:** does the driver follow the CSV's own points (so that a CSV whose rows are the offset line is driven
+  with no change to the driver), or the game's spline with the CSV for speed only? If the second, what the smallest change is.
+- **Then run 5 (E), ruled after both are read:** F1 with asphalt, the offset line's CSV, the sweep from 0.90. The reading is car 1's
+  clean lap at 1.00 against 15.64 s (the centre line, run 3) and his 15.18 s.
+- **Not a rule for other tracks yet.** One bowl, two of his laps. His own 3,793 m lap (run 2) still comes first, on its centre line.
