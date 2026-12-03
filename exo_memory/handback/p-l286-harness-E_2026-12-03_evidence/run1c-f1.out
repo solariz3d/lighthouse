@@ -1,0 +1,72 @@
+== 1 snapshot 
+snapshot: Documents 234 files copied and hashed, AC 36958 files listed
+== 2 place 
+placed: apps/lua/e_l286_harness (3 files), content/tracks/e_l286_f1 (11 files); edited cfg/race.ini, cfg/replay.ini
+== 3 shown while placed 
+csv content/cars/ohyeah2389_t180_mach6/data/t180_profile_e_l286_f1.csv: ABSENT
+[RACE]
+TRACK=e_l286_f1
+CONFIG_TRACK=
+AI_LEVEL=80
+CARS=2
+RACE_LAPS=5
+[CAR_1]
+MODEL=ohyeah2389_t180_mach6
+SKIN=default
+SETUP=
+DRIVER_NAME=E L286 AI
+NATIONALITY=
+AI_LEVEL=80
+AI_AGGRESSION=0
+BALLAST=0
+RESTRICTOR=0
+[SESSION_0]
+TYPE=3
+SPAWN_SET=START
+LAPS=5
+== 4 launch (the guard first; AC is never closed by this script) 
+acs.exe started pid 10816 at 2026-12-03T10:28:30.550Z
+acs.exe exited code 0 at 2026-12-03T10:29:05.584Z after 35.0 s
+== 5 restore, then compare (must be the same) 
+apps/lua/e_l286_harness: moved out to removed/app; 3 placed, 0 added by the run, 0 changed, 0 gone
+content/tracks/e_l286_f1: moved out to removed/track; 11 placed, 0 added by the run, 0 changed, 0 gone
+AC: 5 added by the run moved to after/ac-added (cache/ai_grids/e_l286_f1__87fa87d9941be482.bin, cache/ai_payloads/e_l286_f1__4e13b157a5f074cb.bin, cache/lua/8204d7cddc6a1ac7, cache/meshes_metadata/n07a7b137.tmp, cache/track_logos/579162e3ea9185ea.dds); 0 of his changed or missing, reported below and not touched
+Documents: 11 changed put back (run's copies in after/changed), 0 missing put back, 12 times reset, 2 added moved to after/added, 3 empty folders the run made removed
+Documents: 234 files before; equal 234, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 36958 files before; equal 36958, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+== 6 the record 
+{
+  "run": "RUN1C_F1_MACH6",
+  "chunks": 7,
+  "end": "NO END LINE",
+  "started": true,
+  "start_tries": 1,
+  "ai_line": "true",
+  "cars": [
+    {
+      "car": 1,
+      "id": "ohyeah2389_t180_mach6",
+      "driver": "E L286 AI",
+      "level": 0.64,
+      "aggr": 0,
+      "laps_asked": 5,
+      "laps_done": 0,
+      "completion": 0,
+      "lap_s": [],
+      "spread_after_1": null,
+      "stalls": 1,
+      "offroads": [],
+      "jumps": [
+        {
+          "takeoff_kmh": 25.331,
+          "air_s": 0.098,
+          "on_road": true
+        }
+      ],
+      "neutral_throttle": 1,
+      "collisions": 0,
+      "samples": 293
+    }
+  ]
+}
+exit 0 

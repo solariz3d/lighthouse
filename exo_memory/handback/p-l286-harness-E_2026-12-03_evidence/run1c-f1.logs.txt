@@ -1,0 +1,18 @@
+== CSP log: load, crash, resize lines
+596:   1055     M 💬 Loading finished in 4 seconds
+== CSP log: last 12 lines
+   8791     M ✅ Extended replay: `EXT_PERRACEFRAME_v1` compressed from 16 KB to 5 KB, total frames: 1036
+   8793     M ✅ Add bytes: EXT_PERCAR_v7:0, 28317 bytes
+   8793     M ✅ Extended replay: `EXT_PERCAR_v7:0` compressed from 109 KB to 27 KB, total frames: 1036
+   8794     M ✅ Add bytes: EXT_PERCAR_v7:1, 22530 bytes
+   8794     M ✅ Extended replay: `EXT_PERCAR_v7:1` compressed from 109 KB to 22 KB, total frames: 1036
+   8795     M ✅ Add bytes: EXT_EXTRASTREAM_v1, 49 bytes
+   8795     M ✅ Add bytes: EXT_EXTRASTREAM_v1, 3364 bytes
+   8795     M ✅ Add bytes: EXT_EXTRASTREAM_v1, 49 bytes
+   8795     M ✅ Add bytes: EXT_EXTRASTREAM_v1, 29 bytes
+   8795     M ✅ Add bytes: EXT_EXTRASTREAM_v1, 29 bytes
+   8795     M ✅ Add bytes: EXT_EXTRASTREAM_v1, 1544 bytes
+   8795     M ✅ Replay extra recorder: closing
+== AC log: last 2 lines
+km_per_liter: 80.966606 lap_eval: 0.018415  , evaluator: 0.000000 (guess: 30.000000), length:1490.964600
+CLEAN EXIT
