@@ -1,0 +1,31 @@
+== run1b: before/doc-copy vs after/changed (the file AC read)
+A run1b-f1/before/doc-copy/cfg/race.ini: 18 sections, 70 keys
+B run1b-f1/after/changed/cfg/race.ini: 19 sections, 80 keys
+section only in B: [CAR_1] MODEL=b_d691_t180_ai, SKIN=default, SETUP=, DRIVER_NAME=E L286 AI, NATIONALITY=, AI_LEVEL=80, AI_AGGRESSION=0, BALLAST=0, RESTRICTOR=0
+[RACE] TRACK: A '<his last track>' -> B 'e_l286_f1'
+[RACE] AI_LEVEL: A '100' -> B '80'
+[RACE] CARS: A '1' -> B '2'
+[RACE] RACE_LAPS: A '2' -> B '15'
+[SESSION_0] NAME: A 'Hotlap' -> B 'Race'
+[SESSION_0] TYPE: A '4' -> B '3'
+[SESSION_0] SPAWN_SET: A 'HOTLAP_START' -> B 'START'
+[SESSION_0] LAPS only in B (=15)
+== run1b: after/changed vs the crash report's copy
+A run1b-f1/after/changed/cfg/race.ini: 19 sections, 80 keys
+B run1b/race.ini: 19 sections, 80 keys
+[REMOTE] PASSWORD: A <withheld> -> B '?'
+== run1: before/doc-copy vs after/changed
+A run1-f1/before/doc-copy/cfg/race.ini: 18 sections, 70 keys
+B run1-f1/after/changed/cfg/race.ini: 19 sections, 80 keys
+section only in B: [CAR_1] MODEL=b_d691_t180_ai, SKIN=default, SETUP=, DRIVER_NAME=E L286 AI, NATIONALITY=, AI_LEVEL=63, AI_AGGRESSION=0, BALLAST=0, RESTRICTOR=0
+[RACE] TRACK: A '<his last track>' -> B 'e_l286_f1'
+[RACE] AI_LEVEL: A '100' -> B '63'
+[RACE] CARS: A '1' -> B '2'
+[RACE] RACE_LAPS: A '2' -> B '3'
+[SESSION_0] NAME: A 'Hotlap' -> B 'Race'
+[SESSION_0] TYPE: A '4' -> B '3'
+[SESSION_0] SPAWN_SET: A 'HOTLAP_START' -> B 'START'
+[SESSION_0] LAPS only in B (=3)
+== before copies, run1 vs run1b
+A run1-f1/before/doc-copy/cfg/race.ini: 18 sections, 70 keys
+B run1b-f1/before/doc-copy/cfg/race.ini: 18 sections, 70 keys

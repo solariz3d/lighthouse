@@ -1,0 +1,7 @@
+56c1438b0a4f7ab5 *run1-f1/after/added/logs/crash_20261203_101331.report
+7ee79a6852c39f77 *run1b-f1/after/added/logs/crash_20261203_102317.report
+a2bf18fabeccf024 *run1/crash_20261203_101331.dmp
+425a81fc2ffd1b50 *run1b/crash_20261203_102317.dmp
+6546fdf7854213dc */c/Program Files (x86)/Steam/steamapps/common/assettocorsa/dwrite.dll
+1c115a1d4e5af9d2 *run1b-f1/before/doc-copy/cfg/race.ini
+573c0336515e886c *run1b-f1/after/changed/cfg/race.ini
