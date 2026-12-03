@@ -2548,3 +2548,6 @@ B rules both wordings wrong, its own; **neither is re-scored on run 9b.** Reword
 - **Named for P9, not ordered:** the AI car's brake has no ceiling either (29 to 33 g against his 4 to 8).
 - **For him:** the builder's jump rule would call L-S2's jump undrivable. That is a finding about the rule in the released
   builder, beside his open call on it.
+- **Added 07:1x:** B's ring for the extent car was delivered at 07:10 with git-blob baa347ee, the version collated at 07:0x
+  (tested in the command that wrote this line). Its NEXT is answered there: B's corrected line 1 stands as registered, and
+  the first run of `carout-fx` is the ledge with a pit lane. E's status line says that run is already in AC.
