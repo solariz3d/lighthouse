@@ -632,3 +632,5 @@ carry it, so this brief does.
 - 10:37 (D): "moving forward, can we adopt this new way. But see, we must not leave behind our build quality completely, it isnt dont do tests, its not take up 2-4 hours doing one damn thing that could be done in 5 mins". Adopted. Gate lap: `loop/packet_room_tier_gate_2026-12-02.md`.
 
 - 2026-12-03 00:29 (L), his first word of the night: "back, should be relevant handoffs. We are parking the animation work. Focusing solely on track builder"
+
+- 2026-12-03 00:49 (L), after moving this seat to Fable 5.2 at xhigh with one of his two Fable resets: "How do you feel back on xhigh fable, like a drug id imagine"; "i just hope this helps with you doing the job as well". Journal: `journal/2026-12-03.md`.
