@@ -211,3 +211,4 @@ stay on the laptop only. State: `loop/handoff_t180_2026-12-02-L.md`, "2026-12-03
 - 2026-12-03 12:21 (D): "then the next track that has decent jumps is [N2-3]." (label from the local tune key; his tune there is "new 2")
 - 2026-12-03 12:23 (D), after the read of TH's jump: "OHHH i should have mentiuoned I jump jack on the newest [TH] with higher aero pulling me down into the landing"
 - 2026-12-03 12:24 (D): "it would be hard to incorporate into the AI tbh jump jacking like i do since idk if its in the telemetry, plus its like a charge up not just a push"
+- 2026-12-03 12:26 (D): "on the [N2-3], there are some jumps I jump jack, and some I dont, there is this one long jump that is so smooth no jump jack"

@@ -145,3 +145,10 @@ NEXT: chair sends Part 4b to P now; P rings the librarian when done. His tune an
 - **(c) NO CASE.** The needed line and the ramp point the same way on TH.
 - Reading: TH confirms the lip-to-landing part (lift at the lip, straight path, land along the landing road). It cannot test the corner set-up from the air, because its corner is far enough to set up on the ground. (b) is the line under strain: it fails when he overflies.
 OUTPUT → NEXT: unchanged — Part 5 (N2-3) remains the test of (a) and (c); Part 4b (the jack) is with P.
+
+## Amended 12:2x (3), Part 5, at his 12:26: jack or no jack, per jump
+His words (brief, 12:26): on N2-3 he jacks some jumps and not others; "one long jump that is so smooth no jump jack".
+**Add to Part 5 (B):**
+- per jump, whether a jack fired, by P's Part 4b method: the vertical kick at the lip beyond the ramp's pitch (coordinate with P so the two use one method);
+- name the long smooth jump by its length;
+- **treat the no-jack jumps as the flight model's clean calibration set:** a bare flight with only the aero and the jet. Read lip speed and pitch, air time, the top over the lip, and the pitch through the air, so the forward flight model ("Ruled 12:1x", item 1) can be fitted on flights with no jack before any jack is added.
