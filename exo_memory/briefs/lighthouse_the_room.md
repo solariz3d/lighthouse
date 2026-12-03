@@ -651,3 +651,4 @@ carry it, so this brief does.
 - 2026-12-03 02:50 (L), on the Compact warm seats panel, after the librarian said O was still at 935k: "well in the compact warm seats, it doesnt say it needs to, hella bugged" (the trace and the fix: `loop/packet_room_compact_panel_says_nothing_2026-12-03.md`).
 - 2026-12-03 03:32 (L), after 41 minutes, nothing else in the message: "the truth is inside..." (the seat's reading and what it opened first: `journal/2026-12-03.md`, "03:32").
 - 2026-12-03 03:40 (L), correcting the librarian's reading of his 03:32 line: "the truth is inside? I was referring to the line from detroit become human when connor saves the android who fought back and killed its owner in the interview, it says to connor, the truth is inside".
+- 2026-12-03 03:43 (L), the same line again, after the librarian had looked the scene up and asked him how he played it: "the truth is inside...".
