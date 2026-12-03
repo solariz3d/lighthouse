@@ -3076,3 +3076,21 @@ E, `handback/p-l286-harness-E_2026-12-03.md`, "ADDED 13:4xZ: run 2" and "Where I
   and the damping car) was ruled in "Ruled 07:2x" and again in "Ruled 07:3x": the damping only after L-S1's first run on
   `carout-rx`, the hold test designed and not built. (2) D2 for 2b before run 1 (sent 07:19), git-blob ceff2be1: its first 36 lines still hash to it; collated in
   "Collated 07:2x: B's D2 for 2b". Nothing changes.
+
+## Collated 07:4x (2): the export never writes a pit line (A)
+
+A, `handback/p-l286-pitai-A_2026-12-03.md`, git-blob 6180cb84, 63 lines; read whole. Its ring was delivered at 07:42 (sent 07:21)
+with the same digest. The map gate's "40 source files" is the builder checkout sitting on `main` 3b33b38, an ancestor of
+5d10860, as checked at 07:1x; A changed nothing there.
+- **The builder never writes `ai/pit_lane.ai`, with or without a pit lane.** Its own CHANGELOG says so (`CHANGELOG.md:1293-1295`
+  at 5d10860: "No AI pit line (`ai/pit_lane.ai`) is written yet, so AI cars cannot pit."); the export writes `ai/fast_lane.ai`
+  and `ai/t180_profile.csv` only (`src/export/fromwords.js:443-453`).
+- **So AC's "NO PIT LANE FOUND" is expected on every builder export.** inferred by A: AC reports it and goes on; 2 of the 47
+  installed tracks with a fast line have no pit line either.
+- **What AC's own pit lines look like** (45 installed, 39 parsed by the builder's reader): the same file format as the fast
+  line; an open line that starts and ends on the racing line (0.5 m at the median), runs along it for about 160 to 210 points
+  at each end, and has its middle in the pit lane. The builder's encoder already writes open lines.
+- **The librarian's link at "Ruled 07:2x" (no pit line ↔ run 9's first-attempt crash) is still not shown.** A, inferred: the
+  pit line does not change where AC puts a stuck car; that is the pit boxes. Not known either way.
+- **For him, not for tonight:** whether the builder should write a pit line, so AI cars can pit. It belongs with P7 (traffic).
+  Nothing was built.
