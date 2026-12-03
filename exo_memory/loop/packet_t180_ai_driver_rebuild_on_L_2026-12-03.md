@@ -1664,3 +1664,5 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
 - **The first L-S1 run does not wait for any of this.** It is the hold-the-pedals baseline on a real jump, and (j2) stands.
 - **Asked of him, because two readings rest on an inferred bit:** on a jump, does he hold the turbine's pedal through the whole
   flight and work the gas; and which way a lower stabilizer number tips the car.
+- **Added 06:2x:** P's ring for its item 5 was delivered at 06:21 with git-blob d212c8c3. The file on disk hashes to the same
+  (tested in the command that wrote this line), and it is the version collated above.
