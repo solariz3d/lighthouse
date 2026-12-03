@@ -362,3 +362,16 @@ NEXT: chair sends E P3-P4 now; the L-S4 control run when B's P2, P5 and skill li
 - E's named deviation, accepted: "more than 3 m", not "≥ 3 m", as the gate already holds it (mutant G23).
 OUTPUT → NEXT: unchanged — the control run waits on B's P2 (with the cited lane direction), P5 and the skill line.
 NEXT: chair sends the L-S4 control run when B rings P2, P5 and the skill line green, E has re-read the gate on B's rung pit line, and acs.exe and CM are 0.
+
+## Collated 15:4x (2): P2 and P5 (B, `handback/p-d693-p2p5-B_2026-12-03.md` at 009b254e6, git-blob debaa608 matches; clone 2c95af23, local)
+- **P2, the lane's direction is cited.** No replay of his starts in the pit (online: glitched; hotlaps: about 256 m away). So it is read from the road mesh, the second source the ruling allows:
+  - the 24 `AC_PIT_n` boxes all face one way;
+  - a flood fill connects box 1's pit floor to his road;
+  - his own hotlap frames at that join (4 passes, 380-408 km/h) all run one way, to the right.
+  - So the lane leaves the box along its facing, then turns about 70° right onto his line, in his direction. Inferred: the pit floor is the game's pit lane, since no file names it.
+- **The line** (`b-d693/p2/ls4_pit_D.local.csv`, sha256 7c88f99d…): 62 rows, all on a reached surface within 1.0 m of height. The car's own reader takes the exit (0.40 m off at box 1) and merges at row 43. It stays 6.23 m from his box (box 0 is 2.3 m ahead and 6.2 m right of box 1). Tests 51/51 with 4 named expected failures (the reader's overpass case, not hit at L-S4); seeds 8/10, the two survivors explained. B's own bug, caught before green: the first read joined the bridge 20 m overhead.
+- **Risk named by B:** the tightest turn is 24.1 m; the car has shown 28.9 m. Inferred within grip at 60 km/h, not measured. Registered PX1-PX4 (merge at row 40-46; 209 = 6 until the merge, ≤ 60.5 km/h; |206| ≤ 3.0 m; no contact and never within 4.0 m of car 0). My reading of the geometry: understeer in this right turn carries the car left, away from box 0, which is to the right.
+- **P5, `carout-flick`** (script `619f2cbfae72819c`; car `b-d693/final141flick`): -0.010 steer in the last 0.20 s before a lip, 0 in the air. Left is negative, measured from 200k sweep samples. Red 0/3 on `carout-stand`, green 21/21, seeds 13/13. Nothing else moved: pitexit is identical on both cars. It finds his 5 lips on P's profile. **It fires at every lip of a lap**; F0-F3 score only jump 1.
+- **Not yet answered: the skill line** (Ruled 15:1x: whether the skill scales a `holds` 1 lip, and the run's skill). The control run cannot launch without it, because F0 depends on it.
+OUTPUT → NEXT: unchanged — the control run waits on the skill line and E's gate re-read on B's rung line (7c88f99d).
+NEXT: chair sends B the skill line now (cite whether carout-stand scales a holds-1 lip by the skill; set the run's skill so jump 1's lip is 473-523 km/h; push before launch) and E the gate re-read on 7c88f99d now; the control run on final141stand when both are green and acs.exe and CM are 0.
