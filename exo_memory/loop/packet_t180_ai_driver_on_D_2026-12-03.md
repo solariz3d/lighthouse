@@ -146,3 +146,8 @@ OUTPUT → NEXT: changed — the builder's jump window can come from a fitted mo
 - All nine exports carry a test-only `ai/pit_lane.ai` (format 7, built with the builder's own encoder; lead and trail on the AI line, the middle in the lane at 80 km/h). E's gate was refused on 27 of 27 before the write and passes on 18 of 18 after, with 1 and 3 AI cars. **With 4 lane boxes, N ≤ 3 AI cars.**
 - Checked 13:3x: Content Manager is closed on D (`tasklist`: 0). **P4 starts now:** B and E, `final141`, E's cycle with the real AC folder, one run at a time, E's first line first (car 0 `isInPit` at load; car 1 reaches the AI line by the pit lane).
 OUTPUT → NEXT: changed — every gate is green and CM is closed, so the runs begin.
+
+## Heard 13:3x, his answers (brief)
+- **L-S4's first jump: no jack.** So tonight's AI attempt there (the flick, the speed, the pedals) is a fair copy, not a control.
+- **The jack for the AI is planned, not built tonight:** use it when the speed at the lip is short of the jump's window (after a spin, say), or at jumps that need it. **Most jumps are made by the stabilizer setting instead:** negative is more downforce, 0 and positive more lift. A failed L-S2 jump means the stabilizer should be set higher (toward lift). For the flight model: the stabilizer (WING_1) becomes an input beside the kick. C's model is fitted at his tunes' settings, so per-track stabilizer is the next fit, "later" by his 12:01. The AI's jack logic: `airPlan` gains "kick if lip speed < window minimum", designed now, built after the solo runs.
+- **Nose-down landings: he doesn't know.** The AI tries both (match the slope, or his nose-down) on one long flight, and the landing's put-back and speed loss are compared.
