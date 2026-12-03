@@ -186,3 +186,8 @@ Dont need to do it now, just as a reminder for desktop"
   name check, and the Third Place's channel letters. His words stay in the room's own briefs as well.
 - Not decided: its name on GitHub, public or private, and whether the Third Place's films (`third_place/*_2026-11-2*`) move
   with it. Ask him on D before creating anything.
+
+## 2026-12-03 00:3x, machine change on L at his word ("Yes, set it")
+- Created `C:\Users\zackn\OneDrive\Documents\Assetto Corsa\cfg\extension\new_behaviour.ini` (41 B): `[AI_SPLINES]` /
+  `SAFE_NORMALS_RAYCASTING=1`. There was no file before, so deleting it undoes the change. D already has it (43 B, 2026-09-27), so D
+  applies nothing. Key checked against CSP's own `extension/config/new_behaviour.ini:39` on L (default 0).

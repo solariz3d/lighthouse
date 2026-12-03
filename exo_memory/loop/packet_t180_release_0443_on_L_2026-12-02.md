@@ -1,5 +1,10 @@
 # Packet (on L; the landing role P, the reviewer B): release 0.4.43, the mirrored apron
 
+TIER: prove it — seen at once: no (an export change, read in AC); cheap to undo: no (a public release and a push to builder main)
+REVIEW: handback/p-release-0443-review-B_2026-12-03.md — the just-do-it and check-it diffs since v0.4.42 (2406936)
+
+**Amended 2026-12-03 00:3x: read "Ruled 2026-12-03 00:3x" at the end first. It changes what goes in.**
+
 The lap id is lap-row.js's, given when the chair opens the lap. The librarian does not coin it.
 
 **His word, 07:38** (verbatim in `briefs/t180_sculpt_even.md`): "yes release it". It answered: the apron is ready by the drive's
@@ -78,3 +83,27 @@ evidence, and both the release and whether it waits for the AI-line fix are his 
   its AI line. This is seen on tracks that are not closed loops, and is expected on very steep banking. If it happens, delete
   the track's `ai/fast_lane.ai` and load again. AI cars will not drive that track until a fix ships.
 - Nothing else in the packet changes.
+
+## Ruled 2026-12-03 00:3x, at his word: three things in 0.4.43, not one
+
+His answer at 00:3x (to "should 0.4.43 carry D's two fixes with the apron?"): **"All three"**. To "turn on CSP's safer AI spline
+preparation on L?": **"Yes, set it"** (done by the librarian; see `loop/handoff_lighthouse_2026-12-02-L.md`, D must apply: nothing, D has it).
+The handoff this follows is `loop/handoff_t180_2026-12-02-D.md`.
+
+- **In, in this order, on `main` 2406936:**
+  1. the apron: `landing-0443` **d560451** on L, the same tree as 1293bee (ed542dfd, checked by the librarian) with no Seat line. Push it to
+     origin as `l279-apron-low-side` first. It exists only on L until then, and D cannot build 0.4.43 without it.
+  2. the AI line: `d685-ai-line-guard-a` **da00342**, read GREEN by B (`handback/p-d685-read-B_2026-12-02.md`). An open line's first and
+     last points sit 1.5 m into the road; closed lines are byte-equal.
+  3. the Light thumbnail: `d687-light-thumbnail-a` **b8bf5a2**, design read by C and build by A (`handback/p-d687-*`). Every export
+     draws `ui/outline.png` at 730 × 384.
+  - Both D685 and D687 change `app/test/export-isolated*.test.js`'s open pin, so expect a conflict there. Keep both changes.
+  - Each comes in as ONE commit with a plain message: no Seat line, no lap id, no room path. Check the trees as in step 2.
+- **Step 5's known issue is replaced.** With da00342 in, the CHANGELOG says what B's note asked for: the export now keeps an open line's
+  ends inside the road, where the game's loader was crashing. It does not claim the crash is proven gone. If a track still crashes at
+  load, delete `ai/fast_lane.ai`, or turn on Custom Shaders Patch's safer AI spline setting (`[AI_SPLINES] SAFE_NORMALS_RAYCASTING=1`
+  in `cfg/extension/new_behaviour.ini`, CSP's own option). Plain words, nothing about the game's code.
+- **B's review (step 6)** is written to the REVIEW path above and covers all three diffs since 2406936.
+- **Everything else stands:** the whole suite once on the combined tip, his app and game not running, no push to main until B is CLEAN,
+  install on L with `.before-0443` and read back, never launch his app.
+- **Last night's L suite (07:40, on d560451 alone) does not count.** The tip changes, so the suite runs again.
