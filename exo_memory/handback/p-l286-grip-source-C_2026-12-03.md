@@ -33,7 +33,7 @@ sides", C's item (packet `loop/packet_t180_ai_driver_rebuild_on_L_2026-12-03.md:
   g by sliding more.
   - inferred, my arithmetic from `:70` and `car.ini` TOTALMASS 850: at a vertical g of 1, holding 3 g sideways needs about 20.8 m/s
     of slip across the four wheels. At 800 km/h that is about 5.4° of slide.
-  - The driver aims along the velocity, not the chassis (`parts/20_driver.lua:10`, PROFILE_DIR_BLEND 1), so a slide of that size
+  - The driver aims along the velocity, not the chassis (`src.pbru/parts/20_driver.lua:11`, PROFILE_DIR_BLEND 1), so a slide of that size
     is what it already drives with.
 - **Nothing in the AI script reads the surface.**
   - checked: `grep -i "surface|grip|friction"` over `src.pbru/script_opponent.lua` and its parts finds only the grip line above
@@ -88,7 +88,8 @@ sides", C's item (packet `loop/packet_t180_ai_driver_rebuild_on_L_2026-12-03.md:
 
 ## 3. Corrections
 
-- None. One thing I did not settle: the SDK gives `gForces` no description (`tools/lib.lua:9085`, class `ac.StateCphysCar` at
+- My first draft cited PROFILE_DIR_BLEND at `parts/20_driver.lua:10`, its line in my own copy; in the run-up sources it is `:11`. Fixed before the ring.
+- One thing I did not settle: the SDK gives `gForces` no description (`tools/lib.lua:9085`, class `ac.StateCphysCar` at
   `:9078`). "Vertical g" for its y is inferred from the name and from its use at `:70`.
 
 BASE: none in a repository (a read; the room changed only by this hand-back)
