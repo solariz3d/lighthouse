@@ -353,3 +353,12 @@ NEXT: chair sends B now: the skill-at-the-lip read and the L-S4 runs' skill, add
 - **The bounce line (L-S1) is not run tonight:** it needs his eyes from behind (L 07:4x "he watches"). It goes into his handoff.
 OUTPUT → NEXT: changed — the sweep shows the straight is clean, so the remaining runs are the L-S4 pair.
 NEXT: chair sends E P3-P4 now; the L-S4 control run when B's P2, P5 and skill line and E's P3-P4 all ring green and acs.exe and CM are 0.
+
+## Collated 15:4x: P3-P4 (E, `handback/p-d693-p34-E_2026-12-03.md` at 55aba3da3, git-blob d2304f97; clone 8e00feb83, local): GREEN
+- **The cycle** places a scratch profile and pit CSV into the AI car's `data/` for an installed track, records them so restore removes them, and never writes his track folder (a test compares every byte of it before, during and after). It refuses half a pair, or scratch lines beside a track it places.
+- **The gate** reads the scratch pair in place of `ai/`, judges checks 5 and 6 on them, and names which lines it measured. Without scratch lines nothing changes (L-S4 as installed is still refused).
+- Red 9 of 27 on the tip, green 56/56; mutants gate 67/67, place 26/29 (P8, P13, P21, the same as before this change).
+- **On his installed L-S4, read only:** without scratch lines, refused. With P1's profile and B's pit line as it stood on disk at 15:26, box 0 PASSES: 23.32 m off the profile and 6.63 m off the pit line. Box 1 is refused at 2.27 m, the AI car's own box. **Provisional:** B has not rung P2. The read is re-run on B's rung line, and the cited lane direction is B's to answer.
+- E's named deviation, accepted: "more than 3 m", not "≥ 3 m", as the gate already holds it (mutant G23).
+OUTPUT → NEXT: unchanged — the control run waits on B's P2 (with the cited lane direction), P5 and the skill line.
+NEXT: chair sends the L-S4 control run when B rings P2, P5 and the skill line green, E has re-read the gate on B's rung pit line, and acs.exe and CM are 0.
