@@ -152,3 +152,10 @@ His words (brief, 12:26): on N2-3 he jacks some jumps and not others; "one long 
 - per jump, whether a jack fired, by P's Part 4b method: the vertical kick at the lip beyond the ramp's pitch (coordinate with P so the two use one method);
 - name the long smooth jump by its length;
 - **treat the no-jack jumps as the flight model's clean calibration set:** a bare flight with only the aero and the jet. Read lip speed and pitch, air time, the top over the lip, and the pitch through the air, so the forward flight model ("Ruled 12:1x", item 1) can be fitted on flights with no jack before any jack is added.
+
+## Collated 12:3x: Part 4b (P, `handback/p-d692-p4b-P_2026-12-03.md`, git-blob 835cf205, read whole)
+- **The jack fires on all 7 TH passes, August included, all four jacks at once.** In the last 0.045-0.06 s on the ramp his vertical speed jumps 4.8-6.9 m/s beyond the ramp, and the wheels drop 0.08-0.18 m against the body with no pitch or roll change. The ramp gives +7.3-7.5°, the unloading ~0.5°, the jack ~1.5-2.8° of his +9.4-10.8° launch.
+- **The air:** he is pulled down at ~3 g, so ~2 g is not gravity (inferred: the aero). The 09-13 night pass is the highest at 3.41 g against August's 3.02-3.24, which fits his higher stabilizer (inferred; ~a third of it is his higher lip speed).
+- **His charge, inferred through D's installed jack script and a 1-D model with named assumptions:** holds of ~0.3-0.65 s (charge 0.15-0.32). A tap below ~0.1 s gives the same ~4.2 m/s, so short holds cannot be told apart. The button is not recorded (schema 5).
+- For the flight model: the jack's kick is an input at the lip, not part of the ramp.
+OUTPUT → NEXT: changed — even TH's "simple" jump is jacked, so N2-3's no-jack jumps (Part 5) are the only bare flights to fit the model on; his word on the hold (about half a second? all four?) would turn P's inferred charge into a check.
