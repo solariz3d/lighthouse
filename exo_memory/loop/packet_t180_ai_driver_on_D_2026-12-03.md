@@ -1,0 +1,57 @@
+# Packet D693: the AI driver on D, from the private repo, while he sleeps. Librarian, D, 2026-12-03 13:0x
+
+TIER: prove it (install) — seen at once: no (a car or track placed wrong in AC's folders, or a file of his changed, shows only later); cheap to undo: yes (placed per run, removed after, every file of his backed up and restored)
+
+His words (brief `t180_export_ai_line.md`, 12:45 and 12:4x): "keep working and building the AI driver", the channel is the private
+repo, AC runs on D are allowed while he sleeps, and **"on every track you make to test the AI, have the script spawn my car, the player
+car, in the pit so that it doesnt fuck up the AI driving. So make sure it has a dedicated pitlane."** His 13:03: the laptop pushed.
+
+**The repo:** `github.com/solariz3d/t180-ai-driver` main **5490c02** (419 files, 4.0 MB; what each folder holds:
+`loop/handoff_t180_2026-12-02-L.md`, "2026-12-03 13:0x (L)"). Clone to `C:\Consonance\t180-ai-driver`. Where L stood:
+`loop/handoff_t180_2026-12-02-L.md` "07:4x" and the packet `loop/packet_t180_ai_driver_rebuild_on_L_2026-12-03.md` (last "Ruled").
+
+## Standing rules for every part (both machines' rules, plus his new one)
+- **The spawn gate:** a run starts only if the player's car is placed in a pit box of a track with a dedicated pit lane, off the AI's
+  line. If the run's settings do not put it there, the run refuses to start, in the same command.
+- No heavy run while his game or app is up, gated in the same command (`[ "$(tasklist | grep -i -c acs.exe)" = 0 ] && ...`). One AC
+  run at a time, under the heavy-run lock. Never close an acs.exe that Content Manager, Steam or the AC launcher started.
+- G: is his games drive: the AI car folder, the test tracks and the harness app are placed for a run and removed after. Every file of
+  his that a run touches (race.ini, video.ini, cfg/extension state, replays, odometers, telemetry) is backed up first and compared
+  after (E's SAME check). Windowed, from a backed-up `video.ini`.
+- Nothing of the car author's, no other author's track name or geometry, and no tune goes into any repo. Hand-backs use labels.
+- A line is registered before each run and scored as worded.
+
+## The parts
+- **P1 (B): the car.** Clone the repo. Build `carout-rx` from D's installed car with `driver/build/build_script.js`, which checks the
+  original's sha256 and refuses on a mismatch. On a mismatch, stop and report: D's car may be another version from L's. Then run
+  `placecheck.js`. Hand back the built script's hash beside L's `072b953f21717f42`.
+- **P2 (A): the test tracks, each with a dedicated pit lane.** Re-export the nine ladder tracks from `tracks/` with the builder. Re-make
+  2b and the oval: their project files are not in the repo (A's L note `handback/p-l286-repo-tracks-A_2026-12-03.md`). Use the
+  hand-backs' descriptions, or ask him. Every export gets a pit lane and pit boxes away from the racing line. A's two pit-lane refusals
+  in the builder (`handback/p-l286-pitlane-A_2026-12-03.md`) are worked around, not fixed in this lap. Exports go to scratch, and are
+  placed in AC only per run.
+- **P3 (E): the harness on D, with the spawn gate.** Clone `harness/`. Make its tests run on D (a LuaJIT of D's own, or OBS's
+  `lua51.dll` if present; nothing installed without his word). Add the spawn gate above, with one red-first test: a settings file
+  that puts the player on the grid is refused. Then the place, run, remove and restore cycle, dry-run first.
+- **P4 (B and E, after P1 to P3): the runs.** L's "FIRST THING NEXT SESSION", on D's own tracks:
+  - B reads the seam at rows 1660 to 110 on 2b before any hold test;
+  - then `carout-rx` on 2b and the oval, sweep 0.60 / 0.05 / 0.70, with L's registered lines (the packet's "Ruled 07:3x"; the
+    librarian's wheel-travel line);
+  - then L-S4's first jump with the flick (D692 "Heard 12:06"; landing yaw 17-27° nose-left). Its zero-steer run is the control. L-S4
+    is installed on D; the player still spawns in its pit.
+- **P5 (C, offline, no AC): the flight model** from D692 "Ruled 12:3x":
+  - fit the forward flight on the no-jack flights (N2-3 #3, #5, #6, B's Part 5 §4);
+  - the jack as a kick input at the lip (P's `kickdetect.js`);
+  - check against TH's and L-S4's passes;
+  - then the backward plan: yaw toward a turn within ~150 m, brake in the air within ~100 m.
+  
+  Builder branch from `d691-speed-profile-a`, pushed only, sidecar only. Then the builder's jump window from the same model: L-S2's
+  jump, which he makes at 452 km/h and the released rule gives no window.
+- **P6 (the librarian's research subagent, no AC): how players get it,** his 12:45 question. Compare three routes:
+  - a CSP Lua app;
+  - the logic shipped inside the car mod with the per-track data written by the builder;
+  - a companion launcher beside Content Manager.
+
+  For each, what CSP and CM actually allow (sources), what a player installs, and what it needs from the car's author.
+
+NEXT: chair dispatches P1 (B), P2 (A), P3 (E), P5 (C) now, in parallel; P4 when P1-P3 ring green; the librarian runs P6 itself. Each rings the librarian with its hand-back path.
