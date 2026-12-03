@@ -99,3 +99,12 @@ Track A is not on L, and B was never a builder track. So the first runs are thes
 - **Registered, before the run:** the librarian's (F1 at skill 0.60, 3 of 3 laps without the tow) and B's seven (B §4, D's words).
   B's 1 (load), 2 (steer sign), 3 (pedals) and 6 (stuck) can fire on F1.
 - **Run 2 (t09) is ruled only after run 1's record is read.**
+
+## 01:1x, E's real-car dry run is in (`handback/p-l286-harness-E_2026-12-03.md`, "ADDED 07:1xZ", git-blob 3486c558; read)
+- B's real car, F1 and the app were placed, shown and removed: Documents 234 of 234 and AC 36,958 of 36,958 equal after restore.
+- While placed: the F1 CSV sat in the car's `data/` with A's sha `5be9c8b106e55ca3`; `[CAR_1]` MODEL `b_d691_t180_ai`, SKIN `default`,
+  AI_LEVEL 63; `[RACE]` CARS 2, RACE_LAPS 3; run.ini LAPS 3, CAP_S 300, STALL_S 30.
+- Checked by the librarian after it, one run: no test name in AC's tracks, cars or apps (0); `race.ini` clean (0); FULLSCREEN=1;
+  replay RACE=2; no app state file under `cfg/extension/state/lua/app`.
+- **Run 1 is ready.** It waits for 0.4.43 to be out and installed, then for his word. No ring to the chair for this: nothing is to be
+  dispatched until then. It rides the release ring.
