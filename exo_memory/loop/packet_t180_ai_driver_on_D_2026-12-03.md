@@ -233,3 +233,18 @@ NEXT: chair sends E the pit-CSV placement and then run 2 now; B the put-back set
   - "ahead" is read along the profile, not the pit lane. On a track whose pit lane runs against the nearby profile, a car ahead in the lane would not be waited for. Open, not built.
 OUTPUT → NEXT: unchanged — the settle car enters after run 2 is scored, as ruled.
 NEXT: chair sends run 3 on final141settle (the two-car run on 2b, registered first) when run 2 is scored; E's placement and run 2 are in flight.
+
+## Collated 14:3x (2): P4 run 2 (E, `handback/p-d693-p4-run2-E_2026-12-03.md` at 9491aa714, git-blob f7aed8fa, read from that commit; registered at 388fd0f08 before the launch): HIS CAR UNTOUCHED
+- **R0, R1, R2 HOLD.** His car started in AC_PIT_0. The AI car left AC_PIT_1 along the pit lane (max 4 m off it), reached the AI line in 6.83 s at 60 km/h, and there were **0 collision events**. This is run 1's collision fixed, seen in AC.
+- **B's P1, P2, P4 HOLD:** the pit CSV reached the car (629 rows); mode 6 from release to the merge at pit row 419 (7.28 s); the pit row never fell.
+- **P3 FAILS, B's named unwelcome outcome:** in the first second the steer command chattered from -0.869 to +0.869 (21 sign changes). It was over ±0.3 only below 2 km/h, in the first 0.3 s. The wheel stayed within -0.373 and +0.227, and the car never moved back. Inferred (E): the velocity's direction is noise at a standstill, where `noBackFrame` switches on and off.
+- **P5 holds at 5 m; its 3.5 m line is crossed by the start, not the drive:** |206| was 4.00 m at release, because A put the boxes 4.00 m from the line after B set the 3.5 m line. The car was under 0.8 m from t 13 to the merge.
+- **R3 HOLDS: Documents SAME, AC SAME (42,740 files).** The 7 settings files AC rewrote at exit, FpvDrone's with new bytes again, were put back from the snapshot's copy. So the snapshot does its job.
+- E's note: "a track with no pit_lane.ai places no CSV" could not go red, because the gate refuses that track first. Kept as a guard; the red came from the placement test. Seeds 26/29 (P8, P13, P21 as before).
+
+## Ruled 14:3x (2)
+- **B: the standstill steer**, its own named next step, built on `carout-settle` (so the two-car car carries both fixes). Below a set speed in the exit, steer by the chassis, not the velocity. Test first on **run 2's record** (a real standstill, now on disk): the replayed command within ±0.3 in the first second.
+- **P5 re-registered for every later run, written before them:** |206| ≤ the start's offset + 1.5 m (B's own offline rule), and ≤ 1 m from 2 s after release to the merge. Run 2 is not re-scored by it.
+- **Then the two-car run on 2b** (B+E): the player in box 0, AI in boxes 1 and 2, on that car. Registered before it: no contact between any two cars; each AI car leaves by the pit lane and merges; no put-back left unsettled; N laps set by E.
+OUTPUT → NEXT: changed — the pit exit holds in AC, and the one failing line narrows to the first 0.3 s at a standstill, so a small fix rides into the two-car car.
+NEXT: chair sends B the standstill steer on carout-settle now (test first on run 2's record); then the two-car run (B+E) when B rings it green and acs.exe and CM are 0.
