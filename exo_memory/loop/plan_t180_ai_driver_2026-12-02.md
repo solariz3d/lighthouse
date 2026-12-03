@@ -84,3 +84,14 @@ NEXT: chair dispatches P1 (a builder pane) and P2 (E, build only, no runs) now; 
   (`ai/t180_racing_line.csv`, same row shape plus the offset across the road); `fast_lane.ai` untouched. Minimum curvature in the road's own
   banked frame, within the road's edges less a margin; his offsets on A and B (R3: median 10.7 and 9.4 m) are the evidence it should come
   near; the profile re-read on it, and the fit of his laps reported again. Branch from 5d10860, pushed only.
+
+## Read 18:5x: P1b (A, `handback/p-d691-p1b-A_2026-12-02.md`, git-blob 2f5e9736; builder `d691-racing-line-a` 40f4187, pushed)
+- The least-curvature line comes near his on A (|du| p50 4.0 m against 10.8 m from the centre) and NOT on B ("this is wrong" for B: a coin
+  flip on side). A's finding that decides the next step: **least curvature is not least time on banked walls** (F2: 14.00 s on the line
+  against 13.13 s on the centreline; the cost is nearly flat where the lap time is not). Shipped as a sidecar starting point; fast_lane.ai
+  untouched.
+- **P1c, ordered (TIER: prove it, export): a least-TIME line.** Use P1's profile as the evaluator: the line's lap time computed by the
+  profile (ceiling, floor, braking and thrust passes) in the road's own frame at the line, minimised over the offsets across the road
+  (coarse-to-fine, or per-segment search, inside the edges less a margin). Report: lap time against the centreline and P1b on F1, F2, A, B;
+  nearness to his line on A and B (|du| p50, same side). Sidecar only, from 40f4187, pushed only. Stop and report if a run exceeds an hour
+  of compute or the line comes no nearer him than P1b.
