@@ -1230,3 +1230,5 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
   window sits beside what he did.
 - **For D** (`loop/handoff_t180_2026-12-02-L.md`): his replays of these two tracks.
 - **Not built:** the flight control. It is designed from C's read, P's read and run 8's record, with registered lines.
+- **Added 06:0x, his pointer for P's item 2** (06:03, in the brief): "the jump is like within the first 10-20 second of [L-S4] lap
+  btw". P looks in the first 10 to 20 s of the ghost lap first, and says where the lap's clock starts in that file.
