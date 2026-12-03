@@ -956,3 +956,22 @@ flies off" and "there is no dedicated pitlane respawn".
   fraction, at every speed. The turn's demand grows with speed, so the car runs wider as the pace rises. The change is the same.
 - **The test that can fail it is the librarian's line (i) for run 6** (at 0.70 the largest |`lat`| in the ends is under 0.40;
   run 5: 0.81 and 0.80), as B says itself.
+
+## Collated 05:5x: where the export puts the pit boxes (A, `handback/p-l286-pits-A_2026-12-03.md`, git-blob d47c9e57, 97 lines; read whole; anchors at builder 5d10860)
+
+- **With no pit lane, every pit box is on the road's centre line, on the start straight, 8 m behind the last grid slot**
+  (`src/markers/layout.js:256-258`, `u: 0`). checked by A on F1's export: `AC_PIT_0` at metre 245 and `AC_PIT_1` at metre 237, both
+  0.01 m from the centre line; the grid at metres 253 to 277, 2.94 m either side. A start placed by hand keeps the same boxes
+  (`app/core/coreshell.js:1952-1955`).
+- **With a pit lane, the boxes are taken off the road and put along the lane** (`src/markers/index.js:26-42`). The apron never
+  carries a box; the marker placement knows only the road's own cross-section.
+- **This fits the librarian's read of runs 4 and 5** (the one point, 8 m from where he was parked): car 1's box and his.
+- **Three ways to get the boxes off the line, as A costs them; none chosen:**
+  1. **the pit lane the builder already has:** no export change; the cost is a lane on every track he wants AI on;
+  2. **a level apron shelf beside the start straight:** the most code (placement that knows the apron, a wide and level apron
+     there, a cross-tilt check for boxes);
+  3. **boxes at the road's edge:** the smallest change (`layout.pits.u` is already in the layout's shape); off the driving line,
+     not off the driving surface.
+- **Outside the builder, and first:** whether AC or CSP moves a stuck AI car to its box at all can be switched off is B's read,
+  still owed. Each option only changes where the car lands.
+- **Put to him 05:5x; no option is taken until he says.**
