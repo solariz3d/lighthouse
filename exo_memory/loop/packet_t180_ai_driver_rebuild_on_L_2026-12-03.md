@@ -3071,3 +3071,8 @@ E, `handback/p-l286-harness-E_2026-12-03.md`, "ADDED 13:4xZ: run 2" and "Where I
   newest hand-back). Nothing is running.
 - **Added 07:41:** C's ring for run 9b against the design's section 2 was delivered at 07:40 (sent 07:14) with git-blob 89c8cd8c, the version read whole and collated in "Collated 07:2x". Nothing changes. Its NEXT (R0 on track 6) is answered by "Ruled 07:3x (2)": at −1, on a car rebuilt on `carout-rx`, next session.
 - **Added 07:42:** E's ring for the extent run and the first wiggle measure was delivered at 07:41 (sent 07:14) with git-blob c264c92c; the file's first 2076 lines still hash to it, and both sections were read and collated in "Collated 07:2x". Nothing changes. Its NEXT (the drift run on the oval) ran at 07:15 and is collated in "Collated 07:2x (3)".
+- **Added 07:42:** two of B's rings were delivered at 07:41. (1) The inverted-road finding folded into the bounce read (sent
+  07:15), git-blob 81259077: its first 182 lines still hash to it; it was read whole and collated in "Collated 07:2x". Its NEXT (whether B builds the hold switch
+  and the damping car) was ruled in "Ruled 07:2x" and again in "Ruled 07:3x": the damping only after L-S1's first run on
+  `carout-rx`, the hold test designed and not built. (2) D2 for 2b before run 1 (sent 07:19), git-blob ceff2be1: its first 36 lines still hash to it; collated in
+  "Collated 07:2x: B's D2 for 2b". Nothing changes.
