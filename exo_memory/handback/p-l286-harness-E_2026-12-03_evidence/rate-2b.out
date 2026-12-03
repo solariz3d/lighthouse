@@ -1,0 +1,98 @@
+== 1 snapshot 
+snapshot: Documents 234 files copied and hashed, AC 36958 files listed
+== 2 place 
+placed: apps/lua/e_l286_harness (3 files), content/cars/b_d691_t180_ai (143 files), content/tracks/e_l286_2b (11 files); edited cfg/race.ini, cfg/replay.ini
+== 3 shown while placed 
+csv content/cars/b_d691_t180_ai/data/t180_profile_e_l286_2b.csv: 77064 B, sha256 c5295cd7802a5777
+[RACE]
+TRACK=e_l286_2b
+CONFIG_TRACK=
+AI_LEVEL=80
+CARS=2
+RACE_LAPS=6
+[CAR_1]
+MODEL=b_d691_t180_ai
+SKIN=default
+SETUP=
+DRIVER_NAME=E L286 AI
+NATIONALITY=
+AI_LEVEL=80
+AI_AGGRESSION=0
+BALLAST=0
+RESTRICTOR=0
+[SESSION_0]
+TYPE=3
+SPAWN_SET=START
+LAPS=6
+== 4 launch (the guard first; AC is never closed by this script) 
+acs.exe started pid 14404 at 2026-12-03T13:34:59.496Z
+acs.exe exited code 0 at 2026-12-03T13:37:37.324Z after 157.8 s
+== 5 restore, then compare (must be the same) 
+apps/lua/e_l286_harness: moved out to removed/app; 3 placed, 0 added by the run, 0 changed, 0 gone
+content/cars/b_d691_t180_ai: moved out to removed/car; 143 placed, 0 added by the run, 0 changed, 0 gone
+content/tracks/e_l286_2b: moved out to removed/track; 11 placed, 0 added by the run, 0 changed, 0 gone
+AC: 9 added by the run moved to after/ac-added (cache/ai_grids/e_l286_2b__5c0c0520cbbaf4c.bin, cache/ai_payloads/e_l286_2b__528429c7daa1594a.bin, cache/cars_data/b_d691_t180_ai.zip, cache/lua/406daf32c16df60c, cache/lua/8204d7cddc6a1ac7, cache/lua/d9da0567ec4c666f, cache/meshes_metadata/n22bdbc17.tmp, cache/meshes_metadata/n824e1224.tmp); 0 of his cache files put back from the snapshot's copy (the run's in after/ac-changed); 0 other of his changed or missing, reported below and not touched
+Documents: 12 changed put back (run's copies in after/changed), 0 missing put back, 11 times reset, 7 added moved to after/added, 3 empty folders the run made removed
+Documents: 234 files before; equal 234, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 36958 files before; equal 36958, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+== 6 the record 
+{
+  "run": "RATE_2B",
+  "chunks": 24,
+  "end": "laps",
+  "started": true,
+  "start_tries": 2,
+  "ai_line": "true",
+  "cars": [
+    {
+      "car": 1,
+      "id": "b_d691_t180_ai",
+      "driver": "E L286 AI",
+      "level": 0.64,
+      "aggr": 0,
+      "laps_asked": 6,
+      "laps_done": 6,
+      "completion": 1,
+      "lap_s": [
+        19.836,
+        16.461,
+        15.525,
+        14.768,
+        14.533,
+        14.513
+      ],
+      "spread_after_1": {
+        "range": 1.948,
+        "sd": 0.747
+      },
+      "stalls": 1,
+      "offroads": [],
+      "jumps": [
+        {
+          "takeoff_kmh": 3.26,
+          "air_s": 0.086,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 2.35,
+          "air_s": 0.131,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 1.719,
+          "air_s": 0.105,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 0.699,
+          "air_s": 0.059,
+          "on_road": true
+        }
+      ],
+      "neutral_throttle": 0,
+      "collisions": 0,
+      "samples": 1059
+    }
+  ]
+}
+exit 0 

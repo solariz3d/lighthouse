@@ -1,0 +1,323 @@
+{
+ "run": "RATE_2B",
+ "end": "reason=laps",
+ "laps": [
+  "lap=1;ms=19836",
+  "lap=2;ms=16461",
+  "lap=3;ms=15525",
+  "lap=4;ms=14768",
+  "lap=5;ms=14533",
+  "lap=6;ms=14513"
+ ],
+ "skill_of_lap": {
+  "1": 0.7,
+  "2": 0.75,
+  "3": 0.8,
+  "4": 0.85,
+  "5": 0.9,
+  "6": 0.9,
+  "7": 0.9
+ },
+ "curved_rows": 1349,
+ "L1": {
+  "ch203": {
+   "samples": 411,
+   "median_slide": 11.42,
+   "median_cmd_deg": 11,
+   "median_excess": 0.34,
+   "fires": false
+  },
+  "steer_column": {
+   "samples": 411,
+   "median_slide": 11.42,
+   "median_cmd_deg": 11,
+   "median_excess": 0.36,
+   "fires": false
+  }
+ },
+ "L2": {
+  "max_turning_slide_at_080": 27.5,
+  "fires": false
+ },
+ "L3": [
+  {
+   "skill": 0.85,
+   "samples": 120,
+   "median_kmh": 402.81,
+   "fires": true
+  },
+  {
+   "skill": 0.9,
+   "samples": 236,
+   "median_kmh": 406.49,
+   "fires": false
+  }
+ ],
+ "L4": {
+  "most_sign_changes_in_1s": 1,
+  "at_t": 21.257,
+  "over90_at_or_under_080": 0,
+  "fires": false
+ },
+ "straights": {
+  "ch203": {
+   "samples": 0,
+   "over": 0,
+   "over_by_cmd": 0,
+   "over_by_lat": 0,
+   "max_cmd": null,
+   "max_lat": null,
+   "fires": false
+  },
+  "steer_column": {
+   "samples": 0,
+   "over": 0,
+   "over_by_cmd": 0,
+   "over_by_lat": 0,
+   "max_cmd": null,
+   "max_lat": null,
+   "fires": false
+  }
+ },
+ "road": {
+  "wheels_out_samples": 0,
+  "tow_or_stuck_lines": [],
+  "fires": false
+ },
+ "per_skill": [
+  {
+   "skill": 0.7,
+   "turning": 151,
+   "max_slide": 22.7,
+   "median_slide": 10.69,
+   "median_end_kmh": 336.17
+  },
+  {
+   "skill": 0.75,
+   "turning": 134,
+   "max_slide": 24.9,
+   "median_slide": 11.32,
+   "median_end_kmh": 358.77
+  },
+  {
+   "skill": 0.8,
+   "turning": 126,
+   "max_slide": 27.5,
+   "median_slide": 11.99,
+   "median_end_kmh": 381.16
+  },
+  {
+   "skill": 0.85,
+   "turning": 120,
+   "max_slide": 30.6,
+   "median_slide": 12.77,
+   "median_end_kmh": 402.81
+  },
+  {
+   "skill": 0.9,
+   "turning": 236,
+   "max_slide": 35.5,
+   "median_slide": 12.87,
+   "median_end_kmh": 406.49
+  }
+ ],
+ "spin_at_100": [],
+ "episodes": [
+  {
+   "t": "13.3-21.3",
+   "lap": 1,
+   "skill": 0.7,
+   "peak_slide": 13.4,
+   "peak_t": 16.41,
+   "peak_turning": true,
+   "ch203_at_peak": -0.184,
+   "ch203_1s_before": -0.146,
+   "steer_at_peak": -0.182,
+   "kmh_in": 134,
+   "kmh_out": 355,
+   "min_kmh": 134
+  },
+  {
+   "t": "22.9-30.0",
+   "lap": 1,
+   "skill": 0.7,
+   "peak_slide": 22.7,
+   "peak_t": 23.287,
+   "peak_turning": true,
+   "ch203_at_peak": -0.208,
+   "ch203_1s_before": 0.007,
+   "steer_at_peak": -0.194,
+   "kmh_in": 361,
+   "kmh_out": 353,
+   "min_kmh": 334
+  },
+  {
+   "t": "31.6-38.3",
+   "lap": 2,
+   "skill": 0.75,
+   "peak_slide": 24.9,
+   "peak_t": 32.116,
+   "peak_turning": true,
+   "ch203_at_peak": -0.205,
+   "ch203_1s_before": 0.004,
+   "steer_at_peak": -0.213,
+   "kmh_in": 392,
+   "kmh_out": 375,
+   "min_kmh": 354
+  },
+  {
+   "t": "39.9-46.6",
+   "lap": 2,
+   "skill": 0.75,
+   "peak_slide": 24.7,
+   "peak_t": 40.31,
+   "peak_turning": true,
+   "ch203_at_peak": -0.216,
+   "ch203_1s_before": 0.007,
+   "steer_at_peak": -0.21,
+   "kmh_in": 382,
+   "kmh_out": 378,
+   "min_kmh": 354
+  },
+  {
+   "t": "48.1-54.4",
+   "lap": 3,
+   "skill": 0.8,
+   "peak_slide": 27.3,
+   "peak_t": 48.485,
+   "peak_turning": true,
+   "ch203_at_peak": -0.232,
+   "ch203_1s_before": 0.007,
+   "steer_at_peak": -0.226,
+   "kmh_in": 413,
+   "kmh_out": 394,
+   "min_kmh": 372
+  },
+  {
+   "t": "55.9-62.2",
+   "lap": 3,
+   "skill": 0.8,
+   "peak_slide": 27.5,
+   "peak_t": 56.29,
+   "peak_turning": true,
+   "ch203_at_peak": -0.228,
+   "ch203_1s_before": 0.008,
+   "steer_at_peak": -0.229,
+   "kmh_in": 406,
+   "kmh_out": 397,
+   "min_kmh": 374
+  },
+  {
+   "t": "63.6-69.5",
+   "lap": 4,
+   "skill": 0.85,
+   "peak_slide": 30.6,
+   "peak_t": 63.978,
+   "peak_turning": true,
+   "ch203_at_peak": -0.255,
+   "ch203_1s_before": 0.006,
+   "steer_at_peak": -0.244,
+   "kmh_in": 438,
+   "kmh_out": 408,
+   "min_kmh": 390
+  },
+  {
+   "t": "70.9-76.9",
+   "lap": 4,
+   "skill": 0.85,
+   "peak_slide": 29.7,
+   "peak_t": 71.348,
+   "peak_turning": true,
+   "ch203_at_peak": -0.265,
+   "ch203_1s_before": 0.005,
+   "steer_at_peak": -0.24,
+   "kmh_in": 437,
+   "kmh_out": 407,
+   "min_kmh": 390
+  },
+  {
+   "t": "78.3-84.2",
+   "lap": 5,
+   "skill": 0.9,
+   "peak_slide": 34.5,
+   "peak_t": 78.72,
+   "peak_turning": true,
+   "ch203_at_peak": -0.284,
+   "ch203_1s_before": 0.005,
+   "steer_at_peak": -0.265,
+   "kmh_in": 461,
+   "kmh_out": 411,
+   "min_kmh": 398
+  },
+  {
+   "t": "85.6-90.6",
+   "lap": 5,
+   "skill": 0.9,
+   "peak_slide": 35.3,
+   "peak_t": 86.032,
+   "peak_turning": true,
+   "ch203_at_peak": -0.276,
+   "ch203_1s_before": 0.007,
+   "steer_at_peak": -0.271,
+   "kmh_in": 457,
+   "kmh_out": 410,
+   "min_kmh": 399
+  },
+  {
+   "t": "91.2-91.2",
+   "lap": 5,
+   "skill": 0.9,
+   "peak_slide": 12.6,
+   "peak_t": 91.24,
+   "peak_turning": true,
+   "ch203_at_peak": -0.217,
+   "ch203_1s_before": -0.215,
+   "steer_at_peak": -0.217,
+   "kmh_in": 409,
+   "kmh_out": 409,
+   "min_kmh": 409
+  },
+  {
+   "t": "136.3-137.1",
+   "lap": 5,
+   "skill": 0.9,
+   "peak_slide": 12.7,
+   "peak_t": 136.332,
+   "peak_turning": true,
+   "ch203_at_peak": -0.219,
+   "ch203_1s_before": -0.219,
+   "steer_at_peak": -0.201,
+   "kmh_in": 409,
+   "kmh_out": 412,
+   "min_kmh": 404
+  },
+  {
+   "t": "138.6-144.4",
+   "lap": 6,
+   "skill": 0.9,
+   "peak_slide": 35.4,
+   "peak_t": 138.956,
+   "peak_turning": true,
+   "ch203_at_peak": -0.283,
+   "ch203_1s_before": 0.006,
+   "steer_at_peak": -0.271,
+   "kmh_in": 459,
+   "kmh_out": 413,
+   "min_kmh": 399
+  },
+  {
+   "t": "145.8-151.7",
+   "lap": 6,
+   "skill": 0.9,
+   "peak_slide": 35.5,
+   "peak_t": 146.222,
+   "peak_turning": true,
+   "ch203_at_peak": -0.268,
+   "ch203_1s_before": 0.006,
+   "steer_at_peak": -0.272,
+   "kmh_in": 457,
+   "kmh_out": 412,
+   "min_kmh": 399
+  }
+ ]
+}

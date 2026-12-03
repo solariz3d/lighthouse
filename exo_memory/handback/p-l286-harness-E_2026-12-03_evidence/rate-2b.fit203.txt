@@ -1,0 +1,6 @@
+rate-2b-rec: 139 straight samples (channels 203 and 206), v median 431 km/h
+  the law:  s = 0.0531 d + 0.0244 d'  (R2 0.41)
+  the path, steer 0 sample(s) earlier: d'' = -132.4 s + -1.041 d'  (R2 0.49)
+  the path, steer 1 sample(s) earlier: d'' = -142.9 s + -2.346 d'  (R2 0.70)
+  the path, steer 2 sample(s) earlier: d'' = -25.8 s + -2.435 d'  (R2 0.38)
+  the loop (path at lag 1): d'' = -7.59 d + -5.835 d'  ->  0.44 Hz, damping ratio 1.06 (the steer's own lag not counted)
