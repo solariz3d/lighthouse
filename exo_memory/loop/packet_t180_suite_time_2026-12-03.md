@@ -151,3 +151,14 @@ do, it is in a way in my view scaffolding eating up our resources."; then "tell 
 - C pushes ea93c66 to builder main as one fast-forward (no force, no tag, no release, no build), reads it back by ls-remote and rings.
 - Checked by the librarian before the relay: origin main 14eef4a = ea93c66's parent; the commit message, the CHANGELOG `[Unreleased]`
   entry and the doc lines carry 0 lap ids, room words or quotes of him (grep over every added line).
+
+## 02:2x, MERGED (`handback/p-l287-suite-time-C_2026-12-03.md` §7, git-blob 772f61a2; read)
+- Builder origin `main` = **ea93c667bde28bdddbf9b057c5b7e63aee5ee396**, one fast-forward from 14eef4a; push-gate allow at 08:22:17.662Z.
+- Checked by the librarian, its own run: `git ls-remote` gives main ea93c66 and tag v0.4.43 still 14eef4a; `releases/latest` is still
+  v0.4.43; main is 1 commit past the release, 7 files, 0 of them under `src/` or `app/`.
+- **Open after the merge, each a later lap:**
+  - the two control time caps on GitHub's runner (core-close 900 s, finalscene 600 s), so the weekly job's red means something;
+  - whether `test-fast.cjs --mutation` and `test:mutation:all` run the same 43 files;
+  - the 13 mutant anchors that reach into comment text (C §6.5), B4 among them;
+  - the timing rows under the hold only at a release (item 6); the ELYSIUM double export (271 s); the 11 headless-Chrome rows (770 s).
+- **First measured time of the short suite:** the next landing that runs `npm test` whole. Until then "about 22 minutes" is inferred.
