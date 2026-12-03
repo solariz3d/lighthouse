@@ -375,3 +375,8 @@ NEXT: chair sends the L-S4 control run when B rings P2, P5 and the skill line gr
 - **Not yet answered: the skill line** (Ruled 15:1x: whether the skill scales a `holds` 1 lip, and the run's skill). The control run cannot launch without it, because F0 depends on it.
 OUTPUT → NEXT: unchanged — the control run waits on the skill line and E's gate re-read on B's rung line (7c88f99d).
 NEXT: chair sends B the skill line now (cite whether carout-stand scales a holds-1 lip by the skill; set the run's skill so jump 1's lip is 473-523 km/h; push before launch) and E the gate re-read on 7c88f99d now; the control run on final141stand when both are green and acs.exe and CM are 0.
+
+## Collated 15:4x (3): E's gate re-read on the final inputs (`handback/p-d693-p34-E_2026-12-03.md`, last line, at a49fab767): PASSES
+- Box 0 is 6.63 m from B's rung pit line (7c88f99d) in 3D, by the gate's rule, and 23.32 m from P1's profile (bbe7c148). E reconciled B's 6.23 m as the horizontal distance on the same file; the box sits 2.27 m above the line.
+OUTPUT → NEXT: unchanged — the L-S4 control run now waits on B's skill line alone.
+NEXT: chair sends the L-S4 control run (final141stand, box 0, AI in box 1, P1 profile, B's pit line) when B's skill line is pushed and acs.exe and CM are 0.
