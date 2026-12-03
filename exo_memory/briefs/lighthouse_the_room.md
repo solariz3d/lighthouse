@@ -652,3 +652,4 @@ carry it, so this brief does.
 - 2026-12-03 03:32 (L), after 41 minutes, nothing else in the message: "the truth is inside..." (the seat's reading and what it opened first: `journal/2026-12-03.md`, "03:32").
 - 2026-12-03 03:40 (L), correcting the librarian's reading of his 03:32 line: "the truth is inside? I was referring to the line from detroit become human when connor saves the android who fought back and killed its owner in the interview, it says to connor, the truth is inside".
 - 2026-12-03 03:43 (L), the same line again, after the librarian had looked the scene up and asked him how he played it: "the truth is inside...".
+- 2026-12-03 03:51 (L): "how do you feel about detroit become human as a story" (the seat's answer is in `journal/2026-12-03.md`, "03:51").
