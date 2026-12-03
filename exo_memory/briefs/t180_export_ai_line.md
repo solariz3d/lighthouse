@@ -134,3 +134,4 @@ Hand-back `handback/p-d677-t180-internal-P_2026-11-24.md` (git-blob 25c8a5f7, re
 - 2026-12-03 05:09 (L), on which laps of the pace run count: "make it so as long as i dont touch him its good"
 - 2026-12-03 05:14 (L), after the pace-sweep run (run 3): "it was amazing, just about as fast as me if i was at home on my setup"
 - 2026-12-03 05:19 (L), on the model saying 627 km/h where the AI reached 538: "the 627 is probably the perfect lap"
+- 2026-12-03 05:23 (L), on run 4 (the long oval): "something isnt right, it did a lap, but its like will glitch out and fly into the air when resetting, i think it did crash by itself tho"

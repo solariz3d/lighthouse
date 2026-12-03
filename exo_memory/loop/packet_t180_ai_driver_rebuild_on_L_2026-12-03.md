@@ -643,3 +643,30 @@ TIER: check it — seen at once: yes (a lap time and a line in metres, in E's re
 - **Then run 5 (E), ruled after both are read:** F1 with asphalt, the offset line's CSV, the sweep from 0.90. The reading is car 1's
   clean lap at 1.00 against 15.64 s (the centre line, run 3) and his 15.18 s.
 - **Not a rule for other tracks yet.** One bowl, two of his laps. His own 3,793 m lap (run 2) still comes first, on its centre line.
+
+## Read 05:3x by the librarian: run 4 from E's files, before E's ring (`runs/run4-oval.out`, CSP's and AC's logs, the record; `lib-local/line1e/run4.js`, `run4b.js`, one run each)
+
+His words, 05:23 (`briefs/t180_export_ai_line.md`): "something isnt right, it did a lap, but its like will glitch out and fly into the
+air when resetting, i think it did crash by itself tho".
+- **Not a crash by the game's own files:** acs.exe exited code 0 after 236.9 s; AC's `log.txt` ends `CLEAN EXIT`; CSP's log ends with
+  the replay recorder closing and has no `Crash!`. Restore SAME and SAME. The record has no `end` event from E's app (no lap count
+  or cap reached), so something else closed it; what, is not read yet.
+- **Lap 1 at skill 0.80 was whole:** 776 km/h held down both straights (0.80 of the 970 cap) with the gas at 0.4 to 0.6 on the way
+  up; the ends at 280 to 300 km/h; wheels outside 0. **But it was already wide in the ends:** `lat` to 0.68 in the second end and
+  0.85 in the first, with the steering never past 0.30 of lock.
+- **At skill 0.90 it left the road at the entry to the second end, with no one near it** (car 0 was about 4 km away). From 72.4
+  to 73.4 s `lat` went 0.05 → 1.03 at 378 → 315 km/h; its speed was never over 0.96 of its target; **its steering never passed
+  0.32 of lock.** From 73.6 s there is no ground under it.
+- **Then the old tow, five times** (CSP's log: stuck "off the line" at rows 8857, 4285, 8417, 8873, 4279, 8906; four "tow dropped
+  after 8 s"), with flights of 5 to 10 s in the record. That is what he saw. This car has the old tow by the librarian's ruling.
+- **Scored, the librarian's two lines for run 4:**
+  - **the ends: FIRES,** and earlier than written. The car ran off and was towed at the second end at 0.90, on a lap with no
+    contact. By the line, 2a, 2b and 2c come ahead of his lap.
+    **Its stated cause is not shown.** The line blames the grip figure; the record shows a car under its target speed running
+    wide with two thirds of its steering unused. The first suspect is the driver's steering at speed, not the tyres. The same
+    drift is in run 3 (the most outward `lat` grew from 0.40 to 0.64 as the skill rose).
+  - **the thrust: NOT SCORED.** No lap at skill 1.00 was driven. What the record does show: at 0.80 the car followed its target
+    up the straight on part gas.
+- **THE LIBRARIAN'S MISS:** "Ruled 05:2x" put the oval before his lap because "a fall there meets the old tow", and sent the
+  old tow to the oval as if nothing could fall there. The ends are 150 m turns entered from 776 km/h. He watched the old tow's
+  faults again for it.
