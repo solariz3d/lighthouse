@@ -102,3 +102,26 @@ and the profile's car laps A in 101 s against his 145 s. **Ruled: no more offlin
 on the centreline) is the weak link, and only AC can measure the real one. Next is the first AC runs, with him on D: the harness (P2), the
 local driver (P3) and the profile on the centreline at skill below 1, then on P1b's line on A. Those runs give the real grip and the real
 lap, and the line search resumes on a calibrated car (A §5's first measurement).
+
+## Added 2026-12-03 04:5x (L): his direction of 00:45, the first runs, and a part P6
+
+- **His direction, 00:45** (`briefs/t180_export_ai_line.md`): "training each car on each track would take too long, since new tracks
+  will be made every day with the builder. we instead need to target a system that sees the track geometry in real time and knows how
+  to traverse it at decent pace, even if it is only up to 600kmh at first."
+  - For a track the builder exports, this already holds: the export writes the per-metre profile from the road's geometry, with no
+    training. What it does not reach is a track the builder did not make.
+- **The first runs happened on L** (`loop/packet_t180_ai_driver_rebuild_on_L_2026-12-03.md`): P2's harness and P3's local driver ran;
+  the driver did a lap of the flat bowl at skill 0.61 with no tow. AC crashed twice inside CSP with the local car; the split is in
+  that packet ("Ruled 04:4x: run 1e"). `aiLevel` is the square of `AI_LEVEL` / 100 (two readings).
+- **The calibration ladder is exported** (`handback/p-l286-ladder-A_2026-12-03.md`): seven closed builder tracks, each measuring one
+  thing the model assumes (thrust, grip at three speeds, a steep bank, the loop's floor, a jump). This is the "only AC can measure the
+  real car" step of "Read 19:0x" above. Its runs wait for the crash.
+- **P6, later: the driver reads the road itself** (`research/t180_driver_reads_geometry_at_runtime_2026-12-03.md`, a reader
+  subagent's design note from the SDK on L; nothing run in AC, its costs are inferred):
+  1. a track with an AI line: sample the line per metre at load, one ray per sample for the road's up direction (the line carries no
+     camber), and run the builder's two passes in memory. Checked against the exported CSV on his tracks A and B;
+  2. a track with no line: walk the road ahead with rays in a rolling window. The window caps the speed: braking at 79 m/s² needs
+     176 m of sight from 600 km/h and 460 m from 970 km/h;
+  3. loops, past-vertical road and jumps; 4. the cap raised from 600 to 970 km/h.
+  - Named gaps: rays carry no surface type, so road and wall look alike; a car script has no file access and no mesh access.
+  - **P6 follows the ladder,** because it re-implements the same model in the script and inherits its constants.
