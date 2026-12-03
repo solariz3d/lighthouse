@@ -1,0 +1,107 @@
+tasklist AC-family count before the run: 0
+TAP version 13
+# Subtest: a cold seat is skipped, however large: compacting it would read the whole context uncached
+ok 1 - a cold seat is skipped, however large: compacting it would read the whole context uncached
+  ---
+  duration_ms: 0.5763
+  type: 'test'
+  ...
+# Subtest: a small seat is skipped, however warm
+ok 2 - a small seat is skipped, however warm
+  ---
+  duration_ms: 0.1361
+  type: 'test'
+  ...
+# Subtest: a warm large seat is cut
+ok 3 - a warm large seat is cut
+  ---
+  duration_ms: 0.0598
+  type: 'test'
+  ...
+# Subtest: the edges: a last call exactly 50 minutes old is cold, and a context of exactly 300k is small (the rule is "under" and "over")
+ok 4 - the edges: a last call exactly 50 minutes old is cold, and a context of exactly 300k is small (the rule is "under" and "over")
+  ---
+  duration_ms: 0.065
+  type: 'test'
+  ...
+# Subtest: both numbers are dials
+ok 5 - both numbers are dials
+  ---
+  duration_ms: 0.072
+  type: 'test'
+  ...
+# Subtest: a seat with no transcript, or no call in it, is skipped and says why
+ok 6 - a seat with no transcript, or no call in it, is skipped and says why
+  ---
+  duration_ms: 0.0607
+  type: 'test'
+  ...
+# Subtest: the last call starts at the line before its run, and its context is input + cache read + cache creation
+ok 7 - the last call starts at the line before its run, and its context is input + cache read + cache creation
+  ---
+  duration_ms: 0.6111
+  type: 'test'
+  ...
+# Subtest: a subagent's own requests (sidechain) are not the seat's last call
+ok 8 - a subagent's own requests (sidechain) are not the seat's last call
+  ---
+  duration_ms: 0.1081
+  type: 'test'
+  ...
+# Subtest: a compaction recorded after the last call gives the context it left, so a seat just cut is not listed again
+ok 9 - a compaction recorded after the last call gives the context it left, so a seat just cut is not listed again
+  ---
+  duration_ms: 0.1194
+  type: 'test'
+  ...
+# Subtest: a compaction BEFORE the last call changes nothing: the call after it carries the real size
+ok 10 - a compaction BEFORE the last call changes nothing: the call after it carries the real size
+  ---
+  duration_ms: 0.1244
+  type: 'test'
+  ...
+# Subtest: a compaction after the last call that records no size reads as unknown, never as the size from before it
+ok 11 - a compaction after the last call that records no size reads as unknown, never as the size from before it
+  ---
+  duration_ms: 0.0891
+  type: 'test'
+  ...
+# Subtest: a torn last line (a transcript being written) is skipped, never a crash
+ok 12 - a torn last line (a transcript being written) is skipped, never a crash
+  ---
+  duration_ms: 0.104
+  type: 'test'
+  ...
+# Subtest: every seat is listed, the kept panes and the three fixed seats, each with its decision and the reason for a skip
+ok 13 - every seat is listed, the kept panes and the three fixed seats, each with its decision and the reason for a skip
+  ---
+  duration_ms: 11.0797
+  type: 'test'
+  ...
+# Subtest: the command line is a dry run only: it prints the list and touches nothing
+ok 14 - the command line is a dry run only: it prints the list and touches nothing
+  ---
+  duration_ms: 52.4248
+  type: 'test'
+  ...
+# Subtest: L218: a cold large seat listed in cut_at_handback reads "cut before its next dispatch"; an unlisted one "stays large until woken"
+ok 15 - L218: a cold large seat listed in cut_at_handback reads "cut before its next dispatch"; an unlisted one "stays large until woken"
+  ---
+  duration_ms: 0.2132
+  type: 'test'
+  ...
+# Subtest: L218: the dry run prints that line for each cold large seat, from the config's list
+ok 16 - L218: the dry run prints that line for each cold large seat, from the config's list
+  ---
+  duration_ms: 53.1677
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 183.3126

@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>zz-headless-test</title>
+<script>document.title = 'zz-headless-test';</script>
+<link rel="stylesheet" href="app.css">
+<style>body { margin: 0; background: #0B0E14; } #close-small { position: absolute; }</style>
+<script>
+// term.js's escapeHtml, verbatim (consonance/ui/term.js:13)
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+// The real list he saw (the packet's dry run, 08:51Z), as the tool's --json carries it: action, reason and coldNote's note.
+const SEATS = [
+  ['A', 20, 181000, 'small: 181k is not over 300k', null],
+  ['B', 2, 86000, 'small: 86k is not over 300k', null],
+  ['C', 29, 249000, 'small: 249k is not over 300k', null],
+  ['E', 47, 253000, 'small: 253k is not over 300k', null],
+  ['O', 1135, 935000, 'cold: last call 1135 min ago (a cut would read its whole context uncached)', 'not cut now; cut before its next dispatch'],
+  ['P', 1, 82000, 'small: 82k is not over 300k', null],
+  ['main', 11, 21000, 'small: 21k is not over 300k', null],
+  ['librarian', 0, 242000, 'small: 242k is not over 300k', null],
+  ['third-place', 1140, 281000, 'cold: last call 1140 min ago (a cut would read its whole context uncached)', null],
+].map(([name, ageMin, context, reason, note]) => ({ name, ageMin, context, action: 'skip', reason, note }));
+async function inv(cmd) {
+  if (cmd === 'close_small_progress') return null;
+  if (cmd === 'close_small_plan') return { warmMin: 50, big: 300000, token: 't', seats: SEATS };
+  throw new Error('not in this picture: ' + cmd);
+}
+window.__TAURI__ = { event: { listen: () => {} } };
+</script></head>
+<body>
+<button id="closesmall" hidden>Compact warm seats</button>
+<div id="close-small" hidden><div class="stick-body"></div></div>
+<script src="close-small.js"></script>
+<script>document.getElementById('closesmall').click();</script>
+</body></html>

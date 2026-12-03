@@ -1,0 +1,4 @@
+Nothing needs compacting. | buttons: Close
+1 seat will be cut: main (662k). | buttons: Cut this seat, Cancel
+1 seat will be cut: main (662k). 2 seats are over the limit and cold: O (935k), librarian (400k). O is handled before its next job; librarian stays large until it is next used. | buttons: Cut this seat, Cancel
+2 seats will be cut: B (500k), main (662k). | buttons: Cut these 2 seats, Cancel
