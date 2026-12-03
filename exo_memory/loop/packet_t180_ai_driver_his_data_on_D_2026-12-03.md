@@ -35,3 +35,16 @@ his replays and his rig are here. The AI cars and the harness are on L only; non
 - Reuse D's own readers first (the blackbox repo, R3's tools).
 
 NEXT: chair dispatches Part 1 and Part 2 to two panes now; each rings the librarian with its hand-back path when done.
+
+## Collated 11:4x (librarian, D): both parts in
+- **Part 1 (B, `handback/p-d692-p1-B_2026-12-03.md`, git-blob e03a9144 matches).** His flight over L-S4's first jump, 8 passes in 3 replays:
+  - **Lip:** 489 to 507 km/h on the hotlaps (P's ghost 484-486; agreed within 1 % on hotlap B), 389 to 438 online. Velocity pitch +7.1 to +7.4° (P +7°).
+  - **In the air:** 0.9 to 1.3 s, 105 to 158 m, peak 3.6 to 4.2 m over the leave point. Speed rises 5-10 km/h with the gas mostly off, so the jet is still pushing. Body pitch to −9.3..−13.8° (P −14.5, inferred a lap difference).
+  - **His pedals, new:** gas off at the lip, one or two short full blips mid-air, and **full brake for the last 0.2-0.3 s before touch-down** on all 3 hotlap passes and 2 of 5 online. Gas = byte +264, brake = +265, checked against the telemetry tail on 5 of 5 aligned replays.
+  - **The turbine pedal (the clutch on this car in June) is not in the replay.** No field could be shown to be it, and no replay on D carries schema 6.
+  - **The road after the jump:** all 8 passes land 0.9 to 6.4 m below the lip, on the level road the ghost takes, not the road 22-36 m below that the September walk takes. **So L's walk of L-S4 is wrong after the first jump.**
+  - blackbox refused the 71.6 MB online replay only because its probe window lands on a standstill. Given the offsets by hand, `extractCar` reads it.
+- **Part 2 (O, `handback/p-d692-p2-O_2026-12-03.md`):** see librarian/2026-12-03.md 11:38. Grip ~1.4 (model 2.2). Band thrust ~1.13 under 800 km/h (model 1.2), 0.4 of the table above it. Top speed is the tune's and often the track's.
+
+OUTPUT → NEXT: changed — the speed model's grip and high-speed thrust are both above what he does, and his flight has a pedal sequence (gas off, blips, brake before touch-down) the AI's flight module has no reference for until now; both go to L, where the cars are. No more reads on D until he answers which tune went with which lap and what the brake does in the air.
+NEXT: L's librarian, when L next opens: give C (flight module) Part 1's pedal sequence and A (the L-S4 copy) the level-road landing; refit the profile's grip and high-speed thrust from Part 2. Panes B and O are free on D.
