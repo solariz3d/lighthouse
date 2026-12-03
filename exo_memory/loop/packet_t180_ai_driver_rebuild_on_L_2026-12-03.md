@@ -1666,3 +1666,6 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
   flight and work the gas; and which way a lower stabilizer number tips the car.
 - **Added 06:2x:** P's ring for its item 5 was delivered at 06:21 with git-blob d212c8c3. The file on disk hashes to the same
   (tested in the command that wrote this line), and it is the version collated above.
+- **Added 06:2x:** C's ring for the design note's ADDED section was delivered at 06:21 with git-blob 35a0533b. The file on disk
+  hashes to the same (tested in the command that wrote this line); it is the version collated in "Collated 06:2x: the flight
+  control's design".
