@@ -1169,3 +1169,64 @@ it needs, you use the turbine to modulate your pitch to land as smooth as possib
 - **Asked of him:** to take the test jump himself in a run, the way he normally would. His throttle and pitch through the air
   are then in the record, and they are the reference for the AI's.
 - **Not built:** a pitch controller for the flight. It is designed after run 8's record and C's read, with registered lines.
+
+## Collated 06:0x: run 7, the oval with the steering car (E, "ADDED 12:0xZ (run 7)", git-blob 9692e8f3; read whole)
+
+- **All six laps were driven on `ladder_1_oval` with `carout-steer`:** 0.70, 0.80, 0.90, then three at 1.00 (67.243, 58.038, 52.604,
+  50.146, 50.000, 50.124 s). No leave, stuck, tow or touch; `end reason=laps`; restore SAME and SAME. Run 4's car ran off end 2 at
+  0.90, and its lap at 0.80 took 60.322 s.
+- **The librarian's two run-4 lines, on the laps at 1.00:**
+  - **Thrust: the prediction was wrong.** Car 1 passed 950 km/h at 1,846 to 1,873 m in all six straights; the line said it would
+    not within 2,000 m. **The line's own consequence ("the thrust is right") is not drawn:** car 1 is not the model's car ("Ruled
+    05:4x"), and its gas read 1 for only the first 500 m or so, then 0.56 to 0.58. inferred by the librarian, on a column that is
+    in doubt until the published columns are recorded: the AI's car follows the model's speed trace on about 0.57 gas above
+    600 km/h, so it has thrust to spare over the model there.
+  - **The ends: neither branch as worded.** At 1.00 both ends were held (wheels outside 0, no tow), at a least speed of 263 to
+    276 km/h, which is 0.68 to 0.71 of 387 against the line's 0.90.
+- **New, measured with `hdg` and `vdir`: a spin at each turn-in at 1.00.** The chassis yaws up to 113° off its direction of travel
+  and back within about a second, with all four wheels loaded, and the speed falls about 120 km/h (lap 6, end 2: slide 30° → 113°
+  → 17°, 395 → 271 km/h, steer −0.20 → −0.48 → −0.03). The ends at 1.00 are slower than at 0.90 (median 300 against 321 km/h).
+  inferred by E: "a turn-in pirouette, not a lack of grip in the steady turn".
+  - The largest slide by skill: 53° at 0.70, 65° at 0.80, 77 to 80° at 0.90, 105 to 113° at 1.00; the median in the ends is 37° to 49°.
+- **B's three oval lines:** 1 NOT FIRED (0.199 and 0.199 at 0.80; run 4 had 0.85 and 0.68); 2 NOT FIRED (0 samples); **3 fires as E
+  reads it, only within 250 m of an end** (155 samples: 94 after an exit, 61 before an entry). More than 500 m from either end
+  (1,396 samples) |`steer`| is at most 0.005 and |`lat`| at most 0.006. Whether the transitions count as straight is B's to say.
+
+## Ruled 06:0x: after run 7
+
+- **The oval is held to 1.00 without leaving the road,** with one fault named: the turn-in at 1.00.
+- **B, order unchanged, one read widened:** the put-back car first. Then ONE read of the car's attitude in a turn: the steady slide
+  (25° to 49° median), the plateau near 6.1 g on 2b, and the spin at turn-in at 1.00 on the oval, with a proposed change and
+  registered lines. B also says what its line 3 meant by "straights".
+- **Until that read lands, a run on a real track stays at skill 0.80 or under.** The largest slide at 0.80 was 65°.
+
+## Ruled 06:0x, at his word: his own flight over L-S4's first jump is the reference for flying a jump
+
+His words, 06:00 (`briefs/t180_export_ai_line.md`; the track's name is replaced by its label): "the [L-S4] jumps are a pain,
+specifically the first on in the lap, im sure we have some replay to go off of, you can see my technqiue for the jumo" then "jump".
+- **checked on L by the librarian:** no replay of L-S4 is on L (11 replays in his replay folder, none of that track). On L from
+  2026-03: a ghost lap (512,128 B; its header carries the track and the car), a lap-telemetry file (80,040 B), one saved lap
+  file, and ONE saved tune for it (`1.ini`, 2026-03-21). L-S4 is installed (10.3 km listed, 24 pit boxes, `ai` folder empty). The
+  September walk has it: 2,463 stations, 10,098 m, closed (`C:\Users\zackn\Downloads\track_study\`). Paths are in the local key.
+  - **not decoded:** the librarian's one probe of the telemetry file's layout did not read it. What either file carries per
+    sample is not known here.
+  - His tune there holds 20 `CUSTOM_SCRIPT_ITEM_n` values, `WING_1`, `FINAL_RATIO` and six gear items. Which item is the flight
+    control is C's item 2.
+- **P (idle; its L288 check waits on AC), a read, tier check-it, scratch only; the track is "L-S4" in anything committed and nothing
+  of its geometry goes into any repo:**
+  1. what the ghost file and the telemetry file each carry per sample (position, orientation, speed, throttle, brake), read from
+     the files, with the layout shown against each file's size. C's 12-02 evidence folder
+     (`handback/p-l279-replay-C_2026-12-02_evidence/`) and his own parser at `C:\Users\zackn\blackbox\ui\acreplay.js` are where
+     the room last read his driving;
+  2. the first jump of the lap in his ghost lap, found against the walk's stations (where the car is off the surface);
+  3. for that flight: his speed at the lip, the flight's length and time, his height over the surface, his pitch through the air
+     if orientation is there, and his throttle through the air if the telemetry carries it by lap position;
+  4. the lap's other jumps in one short table.
+  Ring the librarian. **If neither file carries throttle or pitch, say so plainly:** the source is then a replay on D, or one lap
+  by him with E's recorder running.
+- **C:** its item 2 has a file to map: his L-S4 tune on L. C may open THAT one file to say which item is the flight control and
+  what he set. His other tunes stay unopened.
+- **A, after L-S1's profile:** the same script on L-S4's walk (the profile CSV and the list of gaps), so the first jump's take-off
+  window sits beside what he did.
+- **For D** (`loop/handoff_t180_2026-12-02-L.md`): his replays of these two tracks.
+- **Not built:** the flight control. It is designed from C's read, P's read and run 8's record, with registered lines.
