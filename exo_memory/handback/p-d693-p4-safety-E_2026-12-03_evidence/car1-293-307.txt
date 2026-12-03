@@ -1,0 +1,65 @@
+# command: node trace307.js safety/rec 293 308  (distances to car 0 only, no coordinates)
+293.08 p209 1 p205 477 kmh 196.3 roll -57.8 pitch -6.6 ground -0.07 to car0 258.16 m, dy 78.20  gas 1.00 brake 0.00
+293.18 p209 1 p205 483 kmh 202.7 roll -58.4 pitch -3.9 ground -0.05 to car0 255.19 m, dy 77.89 MOVED 6 m gas 1.00 brake 0.00
+293.28 p209 1 p205 488 kmh 205.4 roll -58.3 pitch -5.7 ground -0.12 to car0 251.97 m, dy 77.58 MOVED 6 m gas 1.00 brake 0.00
+293.38 p209 1 p205 494 kmh 209.3 roll -54.3 pitch -6.4 ground -0.05 to car0 248.36 m, dy 77.27 MOVED 6 m gas 1.00 brake 0.00
+293.48 p209 1 p205 500 kmh 212.7 roll -56.1 pitch -6.4 ground -0.07 to car0 244.47 m, dy 76.88 MOVED 6 m gas 1.00 brake 0.00
+293.58 p209 1 p205 506 kmh 212.1 roll -53.0 pitch -7.4 ground -0.07 to car0 240.25 m, dy 76.51 MOVED 6 m gas 1.00 brake 0.00
+293.68 p209 1 p205 512 kmh 214.3 roll -50.0 pitch -3.6 ground -0.03 to car0 235.69 m, dy 76.13 MOVED 6 m gas 1.00 brake 0.00
+293.78 p209 1 p205 518 kmh 208.1 roll -51.6 pitch -5.0 ground -0.04 to car0 231.01 m, dy 75.77 MOVED 6 m gas 1.00 brake 0.00
+293.88 p209 1 p205 524 kmh 208.5 roll -45.0 pitch -8.3 ground 0.02 to car0 226.14 m, dy 75.52 MOVED 6 m gas 1.00 brake 0.00
+293.98 p209 1 p205 530 kmh 211.3 roll -45.4 pitch -6.5 ground -0.03 to car0 221.12 m, dy 75.17 MOVED 6 m gas 1.00 brake 0.00
+294.09 p209 1 p205 536 kmh 212.2 roll -45.5 pitch -5.5 ground -0.04 to car0 215.78 m, dy 74.85 MOVED 6 m gas 1.00 brake 0.00
+294.19 p209 1 p205 542 kmh 215.5 roll -38.5 pitch -3.6 ground -0.02 to car0 210.25 m, dy 74.61 MOVED 6 m gas 1.00 brake 0.00
+294.29 p209 1 p205 548 kmh 214.5 roll -41.9 pitch -4.0 ground -0.06 to car0 204.66 m, dy 74.38 MOVED 6 m gas 1.00 brake 0.00
+294.39 p209 1 p205 554 kmh 212.6 roll -40.7 pitch -4.7 ground -0.02 to car0 198.84 m, dy 74.23 MOVED 6 m gas 1.00 brake 0.00
+294.49 p209 1 p205 560 kmh 218.9 roll -35.0 pitch -2.1 ground -0.03 to car0 192.88 m, dy 74.05 MOVED 6 m gas 1.00 brake 0.00
+294.59 p209 1 p205 566 kmh 218.9 roll -41.6 pitch -1.7 ground -0.05 to car0 186.81 m, dy 73.95 MOVED 6 m gas 1.00 brake 0.00
+294.69 p209 1 p205 572 kmh 225.0 roll -36.0 pitch -2.7 ground 0.03 to car0 180.67 m, dy 73.95 MOVED 6 m gas 1.00 brake 0.00
+294.79 p209 1 p205 578 kmh 230.4 roll -38.0 pitch -6.3 ground -0.01 to car0 174.35 m, dy 73.92 MOVED 6 m gas 1.00 brake 0.00
+294.89 p209 1 p205 585 kmh 237.4 roll -41.3 pitch -2.5 ground -0.02 to car0 167.75 m, dy 73.80 MOVED 7 m gas 1.00 brake 0.00
+295.00 p209 1 p205 592 kmh 246.0 roll -35.7 pitch -2.3 ground 0.01 to car0 161.01 m, dy 73.71 MOVED 7 m gas 1.00 brake 0.00
+295.10 p209 1 p205 599 kmh 252.9 roll -40.3 pitch -3.7 ground -0.04 to car0 154.05 m, dy 73.61 MOVED 7 m gas 1.00 brake 0.00
+295.20 p209 1 p205 606 kmh 260.2 roll -38.1 pitch -0.8 ground 0.01 to car0 146.88 m, dy 73.42 MOVED 7 m gas 1.00 brake 0.00
+295.30 p209 1 p205 613 kmh 269.2 roll -34.1 pitch -0.8 ground -0.00 to car0 139.52 m, dy 73.27 MOVED 7 m gas 1.00 brake 0.00
+295.40 p209 1 p205 621 kmh 277.8 roll -37.1 pitch -2.2 ground -0.05 to car0 131.97 m, dy 73.10 MOVED 8 m gas 1.00 brake 0.00
+295.50 p209 1 p205 629 kmh 286.3 roll -31.7 pitch 0.2 ground -0.01 to car0 124.29 m, dy 72.89 MOVED 8 m gas 1.00 brake 0.00
+295.60 p209 1 p205 637 kmh 295.2 roll -30.5 pitch 1.2 ground -0.06 to car0 116.36 m, dy 72.77 MOVED 8 m gas 1.00 brake 0.00
+295.70 p209 1 p205 645 kmh 304.0 roll -30.5 pitch 2.6 ground -0.07 to car0 108.28 m, dy 72.84 MOVED 8 m gas 1.00 brake 0.00
+295.80 p209 1 p205 654 kmh 312.6 roll -24.0 pitch 3.6 ground -0.03 to car0 100.08 m, dy 73.16 MOVED 9 m gas 1.00 brake 0.00
+295.90 p209 1 p205 663 kmh 321.2 roll -23.6 pitch 5.1 ground -0.07 to car0 91.81 m, dy 73.67 MOVED 9 m gas 1.00 brake 0.00
+296.00 p209 1 p205 672 kmh 328.5 roll -21.8 pitch 5.7 ground -0.03 to car0 83.48 m, dy 74.49 MOVED 9 m gas 1.00 brake 0.00
+296.10 p209 1 p205 681 kmh 337.1 roll -15.3 pitch 7.8 ground -0.05 to car0 75.15 m, dy 75.46 MOVED 9 m gas 1.00 brake 0.00
+296.20 p209 4 p205 691 kmh 339.5 roll -15.9 pitch 3.8 ground 20.47 to car0 66.89 m, dy 76.67 MOVED 10 m gas 1.00 brake 0.00
+296.30 p209 4 p205 700 kmh 339.5 roll -14.2 pitch -3.9 ground 25.28 to car0 58.90 m, dy 77.73 MOVED 10 m gas 1.00 brake 0.00
+296.41 p209 4 p205 710 kmh 339.5 roll -8.6 pitch -9.9 ground 28.80 to car0 51.40 m, dy 78.51 MOVED 10 m gas 1.00 brake 0.00
+296.51 p209 4 p205 719 kmh 339.4 roll 0.3 pitch -14.1 ground 31.26 to car0 44.71 m, dy 79.00 MOVED 9 m gas 1.00 brake 0.00
+296.61 p209 4 p205 729 kmh 339.3 roll 12.3 pitch -16.4 ground 82.03 to car0 39.15 m, dy 79.23 MOVED 10 m gas 1.00 brake 0.00
+296.71 p209 4 p205 738 kmh 339.2 roll 25.7 pitch -16.9 ground 81.99 to car0 35.43 m, dy 79.18 MOVED 9 m gas 1.00 brake 0.00
+296.81 p209 4 p205 748 kmh 339.2 roll 38.3 pitch -16.0 ground 81.68 to car0 34.10 m, dy 78.87 MOVED 9 m gas 1.00 brake 0.00
+296.91 p209 4 p205 757 kmh 339.4 roll 49.5 pitch -14.5 ground 36.36 to car0 35.49 m, dy 78.30 MOVED 10 m gas 1.00 brake 0.00
+297.01 p209 4 p205 767 kmh 339.8 roll 58.2 pitch -12.8 ground 36.37 to car0 39.33 m, dy 77.49 MOVED 10 m gas 1.00 brake 0.00
+297.11 p209 4 p205 776 kmh 340.5 roll 64.3 pitch -11.4 ground 35.40 to car0 44.98 m, dy 76.46 MOVED 10 m gas 1.00 brake 0.00
+297.21 p209 4 p205 786 kmh 341.4 roll 68.0 pitch -10.5 ground 33.20 to car0 51.83 m, dy 75.27 MOVED 10 m gas 1.00 brake 0.00
+297.31 p209 4 p205 796 kmh 342.0 roll 69.4 pitch -10.3 ground 28.66 to car0 59.48 m, dy 73.95 MOVED 10 m gas 1.00 brake 0.00
+297.42 p209 1 p205 801 kmh 139.1 roll 156.5 pitch 28.1 ground -0.38 to car0 63.79 m, dy 73.31  gas 1.00 brake 0.00
+297.52 p209 1 p205 804 kmh 118.9 roll -166.8 pitch 21.9 ground 73.06 to car0 66.18 m, dy 73.04  gas 1.00 brake 0.00
+298.02 p209 1 p205 818 kmh 109.0 roll -110.2 pitch 17.3 ground 72.65 to car0 76.04 m, dy 69.85  gas 1.00 brake 0.00
+298.53 p209 1 p205 833 kmh 114.6 roll -90.5 pitch 14.9 ground 66.76 to car0 87.11 m, dy 63.95  gas 1.00 brake 0.00
+299.04 p209 1 p205 847 kmh 122.3 roll -77.7 pitch 12.8 ground 58.43 to car0 98.98 m, dy 55.63  gas 1.00 brake 0.00
+299.54 p209 1 p205 860 kmh 132.1 roll -83.9 pitch 11.5 ground 47.78 to car0 111.21 m, dy 44.97  gas 1.00 brake 0.00
+300.05 p209 1 p205 10370 kmh 143.3 roll -86.2 pitch 11.1 ground 34.69 to car0 123.63 m, dy 31.88  gas 1.00 brake 0.00
+300.55 p209 1 p205 10358 kmh 155.7 roll -80.1 pitch 14.1 ground 19.13 to car0 136.20 m, dy 16.33  gas 1.00 brake 0.00
+300.95 p209 1 p205 10349 kmh 156.6 roll -74.4 pitch -7.2 ground 5.04 to car0 146.66 m, dy 2.23  gas 1.00 brake 0.00
+301.45 p209 1 p205 10343 kmh 44.1 roll -21.2 pitch -16.5 ground 1.81 to car0 152.84 m, dy -1.00  gas 1.00 brake 0.00
+301.96 p209 1 p205 10343 kmh 8.4 roll -15.1 pitch -8.8 ground 2.29 to car0 153.09 m, dy -0.51  gas 1.00 brake 0.00
+302.46 p209 1 p205 10345 kmh 4.9 roll -20.9 pitch 6.8 ground 3.10 to car0 151.50 m, dy 0.29  gas 1.00 brake 0.00
+302.97 p209 1 p205 10345 kmh 0.5 roll 1.5 pitch 7.2 ground 2.99 to car0 151.95 m, dy 0.19  gas 1.00 brake 0.00
+303.47 p209 1 p205 10344 kmh 0.0 roll 5.8 pitch 7.1 ground 2.98 to car0 151.99 m, dy 0.17  gas 1.00 brake 0.00
+303.98 p209 1 p205 10344 kmh 0.0 roll 5.8 pitch 7.0 ground 2.98 to car0 151.99 m, dy 0.17  gas 1.00 brake 0.00
+304.48 p209 1 p205 10344 kmh 0.0 roll 5.9 pitch 7.0 ground 2.98 to car0 151.99 m, dy 0.17  gas 1.00 brake 0.00
+304.99 p209 1 p205 10344 kmh 0.0 roll 5.9 pitch 7.0 ground 2.98 to car0 151.99 m, dy 0.17  gas 1.00 brake 0.00
+305.50 p209 1 p205 10344 kmh 0.0 roll 5.9 pitch 7.0 ground -1.00 to car0 151.99 m, dy 0.18  gas 1.00 brake 0.00
+306.00 p209 1 p205 10344 kmh 0.0 roll 6.0 pitch 7.0 ground -1.00 to car0 151.99 m, dy 0.18  gas 1.00 brake 0.00
+306.51 p209 5 p205 6673 kmh 29.1 roll 31.2 pitch -0.6 ground 0.28 to car0 6.75 m, dy 0.25 MOVED 145 m gas 0.99 brake 0.04
+307.01 p209 5 p205 6673 kmh 11.2 roll -57.9 pitch 12.1 ground 1.74 to car0 4.95 m, dy 1.71  gas 0.10 brake 0.93

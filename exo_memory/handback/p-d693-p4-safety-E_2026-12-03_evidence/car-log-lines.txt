@@ -1,0 +1,121 @@
+# command: grep 'T-180 local AI' safety/after/changed/logs/custom_shaders_patch.log  (the run's own CSP log, copied out at restore)
+    e95  6838 ✅ [Lua: car_cphys] T-180 local AI: drives by the speed profile from car data t180_profile_<L-S4 folder>.csv (10534 rows, closed, skill 0.55)
+    e9d  6838 ✅ [Lua: car_cphys] T-180 local AI: pit line from car data t180_pit_<L-S4 folder>.csv (62 rows)
+    e9d  6838 ✅ [Lua: car_cphys] T-180 local AI: pace sweep from car data t180_pace_sweep.txt: base 0.55, step 0.05, max 0.55 (the AI level alone gives 0.77)
+    e9d  6838 ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 1, skill 0.55
+   389a  6838 ✅ [Lua: car_cphys] T-180 local AI: released in gear 6 at 0.00 s after the start
+   389a  6838 ✅ [Lua: car_cphys] T-180 local AI: leaves its box along the pit line, from pit row 6 (0.0 m off it) to the merge at row 43
+   42f6  6838 ✅ [Lua: car_cphys] T-180 local AI: merged from the pit line at pit row 43
+   72ba  3ccc ✅ [Lua: car_cphys] T-180 local AI: flick -0.010 from 18.2 m before the lip at row 689, 331 km/h
+   77f4  3ccc ✅ [Lua: car_cphys] T-180 local AI: flight from row 688 ended at row 797 after 1.15 s, contact
+   7827  6838 ✅ [Lua: car_cphys] T-180 local AI: flight from row 798 ended at row 800 after 0.05 s, contact
+   8c5b  3ccc ✅ [Lua: car_cphys] T-180 local AI: put back by the game at row 6673 (moved 67 m, reset counter rose)
+   9429  3ccc ✅ [Lua: car_cphys] T-180 local AI: not settled after 2.00 s (roll 0.1, pitch -0.0 deg, 0.3 km/h, roll rate -0, yaw rate 0 deg/s); holding
+   952e  3ccc ✅ [Lua: car_cphys] T-180 local AI: settled after 2.26 s, 0.03 m above the road (still for 0.50 s)
+   9531  3ccc ✅ [Lua: car_cphys] T-180 local AI: drives off from the box at row 6673 (waited 0.0 s)
+   9531  3ccc ✅ [Lua: car_cphys] T-180 local AI: leaves its box along the pit line, from pit row 6 (0.0 m off it) to the merge at row 43
+   9f9f  6838 ✅ [Lua: car_cphys] T-180 local AI: merged from the pit line at pit row 43
+   cf87  3ccc ✅ [Lua: car_cphys] T-180 local AI: flick -0.010 from 18.1 m before the lip at row 689, 331 km/h
+   d4d3  3ccc ✅ [Lua: car_cphys] T-180 local AI: flight from row 688 ended at row 800 after 1.17 s, contact
+  141ba  6838 ✅ [Lua: car_cphys] T-180 local AI: flick -0.010 from 16.1 m before the lip at row 2400, 295 km/h
+  14b86  3ccc ✅ [Lua: car_cphys] T-180 local AI: flight from row 2400 ended at row 2607 after 2.31 s, contact
+  15891  6838 ✅ [Lua: car_cphys] T-180 local AI: stuck (no ground) at row 2652; towing to row 2395
+  16eb4  6838 ✅ [Lua: car_cphys] T-180 local AI: flight from row 2509 ended at row 2400 after 3.00 s, cap
+  170ac  3ccc ✅ [Lua: car_cphys] T-180 local AI: flight from row 2400 ended at row 2399 after 0.50 s, contact
+  170ac  3ccc ✅ [Lua: car_cphys] T-180 local AI: flick -0.010 from 0.5 m before the lip at row 2400, 11 km/h
+  175d4  6838 ✅ [Lua: car_cphys] T-180 local AI: tow arrived at row 2395 after 7.5 s, 0.82 m above the road
+  1768b  6838 ✅ [Lua: car_cphys] T-180 local AI: put back by the game at row 6673 (moved 250 m, reset counter rose)
+  17e59  6838 ✅ [Lua: car_cphys] T-180 local AI: not settled after 2.00 s (roll 0.1, pitch -0.0 deg, 0.3 km/h, roll rate -0, yaw rate 0 deg/s); holding
+  17f5b  6838 ✅ [Lua: car_cphys] T-180 local AI: settled after 2.26 s, 0.03 m above the road (still for 0.50 s)
+  17f5e  6838 ✅ [Lua: car_cphys] T-180 local AI: drives off from the box at row 6673 (waited 0.0 s)
+  17f5e  6838 ✅ [Lua: car_cphys] T-180 local AI: leaves its box along the pit line, from pit row 6 (0.0 m off it) to the merge at row 43
+  189cc  6838 ✅ [Lua: car_cphys] T-180 local AI: merged from the pit line at pit row 43
+  1b948  6838 ✅ [Lua: car_cphys] T-180 local AI: flick -0.010 from 18.2 m before the lip at row 689, 331 km/h
+  1be7f  3ccc ✅ [Lua: car_cphys] T-180 local AI: flight from row 688 ended at row 797 after 1.15 s, contact
+  1beac  6838 ✅ [Lua: car_cphys] T-180 local AI: flight from row 797 ended at row 800 after 0.04 s, contact
+  1ccf5  3ccc ✅ [Lua: car_cphys] T-180 local AI: stuck (no ground) at row 3533; towing to row 3533
+  1cda3  3ccc ✅ [Lua: car_cphys] T-180 local AI: flight from row 6699 ended at row 6698 after 0.14 s, contact
+  1d9fa  6838 ✅ [Lua: car_cphys] T-180 local AI: flight from row 6697 ended at row 6712 after 3.00 s, cap
+  1e5b5  3ccc ✅ [Lua: car_cphys] T-180 local AI: flight from row 6712 ended at row 6712 after 3.00 s, cap
+  1e6b7  6838 ✅ [Lua: car_cphys] T-180 local AI: flight from row 6712 ended at row 6712 after 0.26 s, contact
+  1e6ba  6838 ✅ [Lua: car_cphys] T-180 local AI: tow ended at row 3533, the car was put back by the game
+  1e6ba  6838 ✅ [Lua: car_cphys] T-180 local AI: put back by the game at row 6673 (moved 67 m, reset counter rose)
+  1ee88  6838 ✅ [Lua: car_cphys] T-180 local AI: not settled after 2.00 s (roll 0.2, pitch -0.3 deg, 0.3 km/h, roll rate 17, yaw rate -0 deg/s); holding
+  1f3bc  3ccc ✅ [Lua: car_cphys] T-180 local AI: settled after 3.33 s, 0.03 m above the road (still for 0.50 s)
+  1f3bf  3ccc ✅ [Lua: car_cphys] T-180 local AI: drives off from the box at row 6672 (waited 0.0 s)
+  1f3bf  3ccc ✅ [Lua: car_cphys] T-180 local AI: leaves its box along the pit line, from pit row 6 (0.2 m off it) to the merge at row 43
+  1fe21  6838 ✅ [Lua: car_cphys] T-180 local AI: merged from the pit line at pit row 43
+  22d6d  6838 ✅ [Lua: car_cphys] T-180 local AI: flick -0.010 from 18.4 m before the lip at row 689, 332 km/h
+  2329b  3ccc ✅ [Lua: car_cphys] T-180 local AI: flight from row 688 ended at row 797 after 1.14 s, contact
+  232d7  3ccc ✅ [Lua: car_cphys] T-180 local AI: flight from row 797 ended at row 800 after 0.06 s, contact
+  24546  3ccc ✅ [Lua: car_cphys] T-180 local AI: stuck (off the line) at row 3506; towing to row 3506
+  25380  6838 ✅ [Lua: car_cphys] T-180 local AI: tow ended at row 3506, the car was put back by the game
+  25380  6838 ✅ [Lua: car_cphys] T-180 local AI: put back by the game at row 6673 (moved 90 m, reset counter rose)
+  25b4e  6838 ✅ [Lua: car_cphys] T-180 local AI: not settled after 2.00 s (roll 0.5, pitch -0.3 deg, 0.3 km/h, roll rate -25, yaw rate 0 deg/s); holding
+  2619c  3ccc ✅ [Lua: car_cphys] T-180 local AI: settled after 3.62 s, 0.02 m above the road (still for 0.50 s)
+  2619f  3ccc ✅ [Lua: car_cphys] T-180 local AI: drives off from the box at row 6673 (waited 0.0 s)
+  2619f  3ccc ✅ [Lua: car_cphys] T-180 local AI: leaves its box along the pit line, from pit row 6 (0.4 m off it) to the merge at row 43
+  26bf2  3ccc ✅ [Lua: car_cphys] T-180 local AI: merged from the pit line at pit row 43
+  29b53  3ccc ✅ [Lua: car_cphys] T-180 local AI: flick -0.010 from 18.4 m before the lip at row 689, 332 km/h
+  2a084  3ccc ✅ [Lua: car_cphys] T-180 local AI: flight from row 688 ended at row 797 after 1.14 s, contact
+  2a0a2  6838 ✅ [Lua: car_cphys] T-180 local AI: flight from row 798 ended at row 799 after 0.03 s, contact
+  2aeb2  6838 ✅ [Lua: car_cphys] T-180 local AI: stuck (no ground) at row 3536; towing to row 3536
+  2b017  6838 ✅ [Lua: car_cphys] T-180 local AI: flight from row 6692 ended at row 6689 after 0.29 s, contact
+  2bc98  6838 ✅ [Lua: car_cphys] T-180 local AI: flight from row 6687 ended at row 6710 after 3.00 s, cap
+  2c853  6838 ✅ [Lua: car_cphys] T-180 local AI: flight from row 6710 ended at row 6710 after 3.00 s, cap
+  2cc4f  6838 ✅ [Lua: car_cphys] T-180 local AI: flight from row 6710 ended at row 6710 after 1.02 s, contact
+  2cc52  6838 ✅ [Lua: car_cphys] T-180 local AI: tow ended at row 3536, the car was put back by the game
+  2cc52  6838 ✅ [Lua: car_cphys] T-180 local AI: put back by the game at row 6673 (moved 65 m, reset counter rose)
+  2d420  6838 ✅ [Lua: car_cphys] T-180 local AI: not settled after 2.00 s (roll 0.3, pitch -0.2 deg, 0.3 km/h, roll rate 14, yaw rate -0 deg/s); holding
+  2d8fd  3ccc ✅ [Lua: car_cphys] T-180 local AI: settled after 3.25 s, 0.03 m above the road (still for 0.50 s)
+  2d900  3ccc ✅ [Lua: car_cphys] T-180 local AI: drives off from the box at row 6672 (waited 0.0 s)
+  2d900  3ccc ✅ [Lua: car_cphys] T-180 local AI: leaves its box along the pit line, from pit row 6 (0.3 m off it) to the merge at row 43
+  2e365  3ccc ✅ [Lua: car_cphys] T-180 local AI: merged from the pit line at pit row 43
+  31332  3ccc ✅ [Lua: car_cphys] T-180 local AI: flick -0.010 from 18.6 m before the lip at row 689, 336 km/h
+  31857  3ccc ✅ [Lua: car_cphys] T-180 local AI: flight from row 688 ended at row 797 after 1.13 s, contact
+  31959  3ccc ✅ [Lua: car_cphys] T-180 local AI: flight from row 798 ended at row 801 after 0.25 s, contact
+  325b9  6838 ✅ [Lua: car_cphys] T-180 local AI: stuck (no ground) at row 3505; towing to row 3605
+  32bef  6838 ✅ [Lua: car_cphys] T-180 local AI: tow ended at row 3605, the car was put back by the game
+  32bef  6838 ✅ [Lua: car_cphys] T-180 local AI: put back by the game at row 6673 (moved 64 m, reset counter rose)
+  333bd  3ccc ✅ [Lua: car_cphys] T-180 local AI: not settled after 2.00 s (roll 0.8, pitch -0.2 deg, 0.5 km/h, roll rate -36, yaw rate 1 deg/s); holding
+  33b37  3ccc ✅ [Lua: car_cphys] T-180 local AI: settled after 3.92 s, 0.03 m above the road (still for 0.50 s)
+  33b3a  3ccc ✅ [Lua: car_cphys] T-180 local AI: drives off from the box at row 6673 (waited 0.0 s)
+  33b3a  3ccc ✅ [Lua: car_cphys] T-180 local AI: leaves its box along the pit line, from pit row 6 (0.8 m off it) to the merge at row 43
+  345a5  3ccc ✅ [Lua: car_cphys] T-180 local AI: merged from the pit line at pit row 43
+  37521  6838 ✅ [Lua: car_cphys] T-180 local AI: flick -0.010 from 18.3 m before the lip at row 689, 332 km/h
+  37a58  3ccc ✅ [Lua: car_cphys] T-180 local AI: flight from row 688 ended at row 797 after 1.15 s, contact
+  37a7f  3ccc ✅ [Lua: car_cphys] T-180 local AI: flight from row 798 ended at row 800 after 0.04 s, contact
+  38aa8  6838 ✅ [Lua: car_cphys] T-180 local AI: flight from row 6687 ended at row 6683 after 0.27 s, contact
+  38ac6  6838 ✅ [Lua: car_cphys] T-180 local AI: flight from row 6682 ended at row 6682 after 0.02 s, contact
+  38b44  3ccc ✅ [Lua: car_cphys] T-180 local AI: flight from row 6681 ended at row 6681 after 0.00 s, contact
+  39036  3ccc ✅ [Lua: car_cphys] T-180 local AI: stuck (off the line) at row 6671; towing to row 6520
+  3972c  6838 ✅ [Lua: car_cphys] T-180 local AI: flight from row 6680 ended at row 6623 after 3.00 s, cap
+  3af74  3ccc ✅ [Lua: car_cphys] T-180 local AI: tow past 8 s; held on and lowered to row 6522
+  3c21c  3ccc ✅ [Lua: car_cphys] T-180 local AI: tow ended at row 6522, the car was put back by the game
+  3c21c  3ccc ✅ [Lua: car_cphys] T-180 local AI: put back by the game at row 6673 (moved 109 m, reset counter rose)
+  3c9ea  3ccc ✅ [Lua: car_cphys] T-180 local AI: not settled after 2.00 s (roll 0.2, pitch 0.2 deg, 0.5 km/h, roll rate -35, yaw rate 0 deg/s); holding
+  3d062  6838 ✅ [Lua: car_cphys] T-180 local AI: settled after 3.66 s, 0.03 m above the road (still for 0.50 s)
+  3d065  6838 ✅ [Lua: car_cphys] T-180 local AI: drives off from the box at row 6673 (waited 0.0 s)
+  3d065  6838 ✅ [Lua: car_cphys] T-180 local AI: leaves its box along the pit line, from pit row 6 (0.5 m off it) to the merge at row 43
+  3dab5  3ccc ✅ [Lua: car_cphys] T-180 local AI: merged from the pit line at pit row 43
+  40a01  6838 ✅ [Lua: car_cphys] T-180 local AI: flick -0.010 from 18.6 m before the lip at row 689, 336 km/h
+  40f26  3ccc ✅ [Lua: car_cphys] T-180 local AI: flight from row 688 ended at row 797 after 1.13 s, contact
+  41400  3ccc ✅ [Lua: car_cphys] T-180 local AI: flight from row 798 ended at row 798 after 0.75 s, contact
+  41cb2  3ccc ✅ [Lua: car_cphys] T-180 local AI: stuck (slow) at row 798; towing to row 534
+  41eaa  6838 ✅ [Lua: car_cphys] T-180 local AI: flight from row 798 ended at row 797 after 0.24 s, contact
+  427da  6838 ✅ [Lua: car_cphys] T-180 local AI: flight from row 797 ended at row 695 after 2.34 s, contact
+  43197  3ccc ✅ [Lua: car_cphys] T-180 local AI: flight from row 690 ended at row 589 after 2.32 s, contact
+  43bf0  3ccc ✅ [Lua: car_cphys] T-180 local AI: tow past 8 s; held on and lowered to row 552
+  43d6d  6838 ✅ [Lua: car_cphys] T-180 local AI: tow released at row 552 after 8.4 s, 0.95 m above the road
+  44ff7  3ccc ✅ [Lua: car_cphys] T-180 local AI: put back by the game at row 6673 (moved 216 m, reset counter rose)
+  457c5  3ccc ✅ [Lua: car_cphys] T-180 local AI: not settled after 2.00 s (roll 0.1, pitch -0.0 deg, 0.3 km/h, roll rate -0, yaw rate 0 deg/s); holding
+  458c7  3ccc ✅ [Lua: car_cphys] T-180 local AI: settled after 2.26 s, 0.03 m above the road (still for 0.50 s)
+  458ca  3ccc ✅ [Lua: car_cphys] T-180 local AI: drives off from the box at row 6673 (waited 0.0 s)
+  458ca  3ccc ✅ [Lua: car_cphys] T-180 local AI: leaves its box along the pit line, from pit row 6 (0.0 m off it) to the merge at row 43
+  46338  3ccc ✅ [Lua: car_cphys] T-180 local AI: merged from the pit line at pit row 43
+  492db  3ccc ✅ [Lua: car_cphys] T-180 local AI: flick -0.010 from 18.0 m before the lip at row 689, 328 km/h
+  49821  3ccc ✅ [Lua: car_cphys] T-180 local AI: flight from row 688 ended at row 797 after 1.16 s, contact
+  4984b  3ccc ✅ [Lua: car_cphys] T-180 local AI: flight from row 798 ended at row 799 after 0.04 s, contact
+  4a5fb  6838 ✅ [Lua: car_cphys] T-180 local AI: stuck (no ground) at row 10350; towing to row 10350
+  4bbd0  3ccc ✅ [Lua: car_cphys] T-180 local AI: tow ended at row 10350, the car was put back by the game
+  4bbd0  3ccc ✅ [Lua: car_cphys] T-180 local AI: put back by the game at row 6673 (moved 145 m, reset counter rose)

@@ -1,0 +1,19 @@
+# command: node scoresafety.js safety d693-safety.out  (in C:/consonance-scratch/e-d693/p4)
+end: t 307.275 reason=contact
+contact_abort lines: 1 (t 307.275, car 0, depth=0.021;with=2;latched=2;paused=true)
+last S line t 307.212, last A line t 307.272
+S or A lines at or after the abort's t: 0
+chunks 63; the last, rec_0062.tsv, written 2026-12-03T23:17:45.430Z
+acs.exe started pid 20756 at 2026-12-03T23:12:34.324Z
+acs.exe exited code 0 at 2026-12-03T23:17:46.043Z; from the last chunk's write to the exit: 0.613 s
+launcher: RUN ABORTED (contact with car 0): the app ended the session at t 307.275, in the frame another car touched car 0 (depth=0.021;with=2;latched=2;paused=true); launch exit 7
+collision events: car 0 0 (with an AI car's in the same frame: 0); car 1 6254
+drive-off 1: t 34.440, 209 5 -> 6, held in 5 for 2.26 s; over the 0.5 s before (257 A lines): max |roll| 0.16 deg, max |pitch| 0.01 deg, max roll rate 10.0 deg/s, max pitch rate 0.5 deg/s, speed 0.25 km/h
+drive-off 2: t 94.389, 209 5 -> 6, held in 5 for 2.26 s; over the 0.5 s before (241 A lines): max |roll| 0.16 deg, max |pitch| 0.01 deg, max roll rate 12.0 deg/s, max pitch rate 0.5 deg/s, speed 0.25 km/h
+drive-off 3: t 124.182, 209 5 -> 6, held in 5 for 3.33 s; over the 0.5 s before (254 A lines): max |roll| 0.16 deg, max |pitch| 0.15 deg, max roll rate 12.0 deg/s, max pitch rate 11.0 deg/s, speed 0.25 km/h
+drive-off 4: t 152.310, 209 5 -> 6, held in 5 for 3.62 s; over the 0.5 s before (252 A lines): max |roll| 0.17 deg, max |pitch| 0.07 deg, max roll rate 12.0 deg/s, max pitch rate 4.0 deg/s, speed 0.26 km/h
+drive-off 5: t 182.871, 209 5 -> 6, held in 5 for 3.25 s; over the 0.5 s before (253 A lines): max |roll| 0.17 deg, max |pitch| 0.18 deg, max roll rate 13.0 deg/s, max pitch rate 16.0 deg/s, speed 0.26 km/h
+drive-off 6: t 208.016, 209 5 -> 6, held in 5 for 3.91 s; over the 0.5 s before (256 A lines): max |roll| 0.17 deg, max |pitch| 0.04 deg, max roll rate 14.0 deg/s, max pitch rate 2.0 deg/s, speed 0.27 km/h
+drive-off 7: t 246.204, 209 5 -> 6, held in 5 for 3.66 s; over the 0.5 s before (243 A lines): max |roll| 0.16 deg, max |pitch| 0.29 deg, max roll rate 7.0 deg/s, max pitch rate 10.0 deg/s, speed 0.26 km/h
+drive-off 8: t 281.120, 209 5 -> 6, held in 5 for 2.26 s; over the 0.5 s before (252 A lines): max |roll| 0.16 deg, max |pitch| 0.01 deg, max roll rate 11.0 deg/s, max pitch rate 1.0 deg/s, speed 0.25 km/h
+drive-offs (209 leaving 5 on the A lines): 8; 209 = 5 seen on 12762 A lines

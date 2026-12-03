@@ -1,0 +1,7 @@
+# command: find safety/before/ac-settings-copy -type f | wc -l ; the same for ls4ctl
+198
+198
+# command: ls -la --time-style=full-iso safety/rec/rec_0062.tsv; tail -2
+ 363887 2026-12-03 17:17:45.430438700 -0600 safety/rec/rec_0062.tsv
+E	307.275	0	contact_abort	0.000	0.000	0.665	-0.577	121.512	depth=0.021;with=2;latched=2;paused=true
+E	307.275	-1	end	0	0	0	0	0	reason=contact

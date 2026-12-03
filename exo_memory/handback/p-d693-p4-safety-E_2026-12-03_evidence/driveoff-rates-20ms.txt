@@ -1,0 +1,20 @@
+# command: node rate20.js safety/rec
+drive-off 1 t 34.440: over >= 20 ms spans, max roll rate 5.14 deg/s, max pitch rate 0.05 deg/s (roll max at -0.433 s, pitch max at -0.500 s before the drive-off; speed then 0.25 km/h, gas 0.00)
+drive-off 2 t 94.389: over >= 20 ms spans, max roll rate 4.77 deg/s, max pitch rate 0.05 deg/s (roll max at -0.418 s, pitch max at -0.325 s before the drive-off; speed then 0.25 km/h, gas 0.00)
+drive-off 3 t 124.182: over >= 20 ms spans, max roll rate 4.77 deg/s, max pitch rate 3.81 deg/s (roll max at -0.425 s, pitch max at -0.466 s before the drive-off; speed then 0.25 km/h, gas 0.00)
+drive-off 4 t 152.310: over >= 20 ms spans, max roll rate 5.15 deg/s, max pitch rate 1.70 deg/s (roll max at -0.430 s, pitch max at -0.430 s before the drive-off; speed then 0.26 km/h, gas 0.00)
+drive-off 5 t 182.871: over >= 20 ms spans, max roll rate 5.19 deg/s, max pitch rate 5.10 deg/s (roll max at -0.442 s, pitch max at -0.491 s before the drive-off; speed then 0.26 km/h, gas 0.00)
+drive-off 6 t 208.016: over >= 20 ms spans, max roll rate 4.85 deg/s, max pitch rate 0.82 deg/s (roll max at -0.435 s, pitch max at -0.408 s before the drive-off; speed then 0.27 km/h, gas 0.00)
+drive-off 7 t 246.204: over >= 20 ms spans, max roll rate 4.62 deg/s, max pitch rate 6.52 deg/s (roll max at -0.428 s, pitch max at -0.428 s before the drive-off; speed then 0.26 km/h, gas 0.00)
+drive-off 8 t 281.120: over >= 20 ms spans, max roll rate 4.52 deg/s, max pitch rate 0.05 deg/s (roll max at -0.426 s, pitch max at -0.475 s before the drive-off; speed then 0.25 km/h, gas 0.00)
+car 1 collision onsets 306.4-307.3: 306.403 depth=0.000 | 306.409 depth=0.000 | 306.415 depth=0.000 | 306.421 depth=0.000 | 306.426 depth=0.000 | 306.432 depth=0.000 | 306.438 depth=0.000 | 306.444 depth=0.000 | 306.448 depth=0.000 | 306.454 depth=0.000 | 306.460 depth=0.000 | 306.466 depth=0.000 | 306.480 depth=0.113 | 306.484 depth=0.072 | 306.492 depth=0.010 | 306.496 depth=0.014 | 306.502 depth=0.021 | 307.135 depth=0.010 | 307.144 depth=0.006 | 307.150 depth=0.004 | 307.156 depth=0.001 | 307.164 depth=0.001 | 307.171 depth=0.002 | 307.177 depth=0.004 | 307.183 depth=0.004 | 307.189 depth=0.004
+one-frame moves over 20 m on car 1: 9
+  put-back at 32.176: gas just before 1.00; over the next 40 frames max speed 1.0 km/h, max gas 1.00
+  put-back at 92.127: gas just before 1.00; over the next 40 frames max speed 1.0 km/h, max gas 1.00
+  put-back at 120.846: gas just before 1.00; over the next 40 frames max speed 5.3 km/h, max gas 1.00
+  put-back at 148.691: gas just before 1.00; over the next 40 frames max speed 7.3 km/h, max gas 1.00
+  put-back at 179.623: gas just before 1.00; over the next 40 frames max speed 4.9 km/h, max gas 1.00
+  put-back at 204.099: gas just before 1.00; over the next 40 frames max speed 11.8 km/h, max gas 1.00
+  put-back at 242.544: gas just before 1.00; over the next 40 frames max speed 10.5 km/h, max gas 1.00
+  put-back at 278.859: gas just before 1.00; over the next 40 frames max speed 1.0 km/h, max gas 1.00
+  put-back at 306.468: gas just before 1.00; over the next 40 frames max speed 29.9 km/h, max gas 1.00
