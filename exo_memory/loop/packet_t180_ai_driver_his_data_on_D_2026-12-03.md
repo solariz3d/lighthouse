@@ -58,3 +58,9 @@ Part 1 measured the jump in the vertical plane only. **Part 1b (B, same rules, r
 Compare the hotlap passes (the crisp ones) to the online ones (looser). Report what the AI must set at the lip to land turned in.
 NEXT: chair sends Part 1b to B now; B rings the librarian with its hand-back path when done.
 - **Amended 11:52, his word:** "just watch the line from before the jump through the air and how it connects into the turn". So Part 1b's first output is a **picture**: his line from about 300 m before the lip, through the air, and about 400 m into the banked turn after, seen from above and from the side, with all 8 passes overlaid (hotlaps one colour, online another; lip and touch-down marked). Add the road's edges if the track's mesh can be read locally; the picture stays in scratch (the track's geometry never goes into the repo). Numbers after the picture.
+
+## Amended 12:0x, his tunes named (Part 2b, O)
+His 12:01 (brief `t180_export_ai_line.md`) names a tune per track; the map is local only (`C:/consonance-scratch/lib-local/tune-key-D.md`, labels TS-1, TS-2, N2-1 to N2-4, L-S2). **Those named tunes may now be opened, read only; every other tune stays unopened.**
+**Part 2b (O):** for each named tune, read its gearing (ratios, final drive) and flight control, and compute the top speed its gearing allows at the limiter; set that beside the top speed he reached on that track's replays (Part 2's table) where one exists. L-S2's 792 km/h on "1" is the first check. The "top speed" tune has three candidate files on D (the key lists them): report each one's gearing and flight control, and do not pick one; that is his.
+Flight stabilizers per track and per car are later (his words), not this part.
+NEXT: chair sends Part 2b to O now; O rings the librarian with its hand-back path when done.
