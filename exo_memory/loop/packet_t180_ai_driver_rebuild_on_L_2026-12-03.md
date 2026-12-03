@@ -405,3 +405,33 @@ still see my line". No replay is needed: the recorder samples both cars every 0.
   AI holds 0.14 to 0.30 in the same stretch. This is the first reading of his line on a track the builder made.
 - **His rule for traffic, 04:58:** "in t-180s, sometimes it is better to stay on the track then fly off to avoid traffic". Passed to
   the reader writing `research/t180_driver_reacts_to_other_cars_2026-12-03.md`: staying on the road ranks above avoiding a contact.
+
+## Collated 05:0x: his own lap with asphalt, and 3b and 4b (A, last section, git-blob ffddc432; read whole)
+
+- **His 3,793 m lap with asphalt:** `C:\consonance-scratch\a-ladder\out\own_lap_3793m\`, 11 files; its CSV (sha256 `4680981a0efddfc4…`)
+  and AI line (`9706baf14f0d566d…`) are byte-equal to the plain export's.
+- **3b,** `ladder_3b_bank15_r100`: the bank track's plan at 15.00°, ends r 100.3 m, 1,530.8 m; the model's ceiling 599.1 km/h through
+  the constant bank, least 574.0 km/h in the ramp.
+- **4b,** `ladder_4b_loop_r200`: a loop of r 199.6 m, 5,387.8 m; floor at the top 95.8 km/h; the profile enters at 595.8 km/h and
+  takes the top at 724.4. No clearance note and no load note.
+- **The model's load in the loops:** track 4 (r 100) at most 53.2 g; 4b (r 200) at most 39.9 g, over 20 g on 2,348 of 2,457 loop
+  samples. A corrected its own "roughly halve": the bigger loop is entered faster, and the load goes with the speed squared.
+  - So neither loop is a low-load case at the profile's speeds. On the loop tracks the first laps of a sweep, at low skill, are the
+    low-load reading; the profile's top speed there is not a first run.
+- **The ladder order stands, with 3b after 3 and 4b in place of 4 first:** 2b, 2a, 2c, 1, 3, 3b, 4b, 4, 5.
+
+## Ruled 05:0x for A (to go with the next ring): his line in run 1e against the racing line we already have
+
+TIER: check it — seen at once: yes (two lines on one road, in metres); cheap to undo: yes (a read in scratch, nothing lands)
+
+His words, 04:54: "could take more of an outside line with speed straightening up a little". The record of run 1e holds his clean lap
+(270.278 to 285.459 s, car 0; `C:\consonance-scratch\e-l286\runs\run1e-f1-rec`, columns in each file's `H cols_S` line).
+- Export the asphalt F1 from builder `origin/d691-racing-line-a` (40f4187) so that it writes `ai/t180_racing_line.csv`.
+- **Per metre of the lap, three offsets across the road, in metres from the centre:** his (the record's `lat` times the half-width), the
+  racing line's, and the AI's clean lap (254.599 to 277.447 s, car 1).
+- **Report:** the median and 90th-percentile gap between his line and the racing line, and between his line and the AI's; where on
+  the lap the racing line and his disagree in sign; the profile's lap time on the racing line against the centre line's.
+- **Registered:** the racing line is the better base for the driver on this track if its median gap to his line is under half the
+  centre line's median gap to his line. If it is not, the minimum-curvature line is not his line on a banked bowl, and what he
+  does differently is named from the record (where he is high on the bank and where low).
+- No change to the driver in this step. `tasklist` first; the export under `heavy-run`; nothing while AC runs.
