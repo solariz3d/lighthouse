@@ -102,3 +102,10 @@ Tonight's two-car run on 2b is the first look at what breaks. It has no traffic 
 - **Ruled: P4 places `final141`** (B's §5): it matches L's runs, and `sound.lua` reads the player car's physics. Repo follow-up, not tonight: `assemble_split.js` or the README should say that `extension/` follows the installed car whole.
 - Seen in passing: D's installed car carries a `~syncthing~` temp file, so Syncthing has run on this AC folder. inferred: a possible machine-to-machine channel for large files; his call, not used.
 OUTPUT → NEXT: changed — the car is ready, so P4 now waits only on E's harness.
+
+## Heard 13:18: how players use it, the librarian's proposal to him (not built; his call)
+From P6 (`handback/p-d693-p6-lib_2026-12-03.md`):
+1. **The launch: a "Race the AI" button in the Track Builder,** a front that drives CM and is not a launcher of its own. After an export, it writes a CM Quick Drive preset (N AI T-180s, the difficulty tier, the player in a pit box) and opens `acmanager://race/quick?presetFile=…`, which CM starts with no dialog. Sourced from CM's code; untested.
+2. **The driving: in the car, not a CSP add-on.** An app can only cap speed. The AI car is built on each player's machine from their own installed car plus our parts, the way B built it today (`assemble.js`), so none of the author's files are redistributed. The Builder could offer "Install AI car". Long term, the cleanest form is the author shipping it in the official car.
+3. **The data:** the Builder already writes `ai/t180_profile.csv` for its own tracks. For other tracks, the car computes the profile from the AI line when the track loads (P6 route 2).
+- To settle before any public release: the licence of a shared patch (the car's code is CC BY-NC-SA, art BY-NC-ND), and his word, since his rule so far is local only.
