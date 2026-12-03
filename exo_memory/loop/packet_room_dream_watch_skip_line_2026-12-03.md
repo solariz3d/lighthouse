@@ -31,3 +31,15 @@ at L231, 11-25), and that is his call.
 - **Then C lands it:** onto room `main` (the branch is on fa07b7c and main has moved; these two files are untouched since), the hook's
   own test file once on the landed tip, and the installed copy `C:\Users\zackn\.claude\shell\dream-watch.js` replaced by the room's
   installer, its sha256 read back. C says how the copy is installed, for D's handoff.
+
+## Closed 05:1x (C's §2, git-blob 9881d873; read whole), with the librarian's own checks
+
+- **Landed and installed.** Checked by the librarian, one run each: the installed `C:\Users\zackn\.claude\shell\dream-watch.js` and
+  room main's file are both sha256 `ceb74f46253b6b76…`; main's file passes `lastEvent` at `:317`; `git ls-remote origin
+  refs/heads/main` is 96f3daacf (C's push, the gate's "allow"), and main is 1 ahead of it by C's hand-back commit.
+- The follow-up: a skip must be followed by its colon (red 42 of 43, then 43 of 43). C counted 96 real skip lines on L, all with it.
+- **The live proof is still owed:** the first changed dream state after this. Until one comes, the proof is C's three rows.
+- **C's breach, self-reported:** the landed-tip test (about 2 s of node) ran while acs.exe was up; the command printed the count and
+  did not stop on it. **The lesson is for the packets:** "read tasklist first" becomes a gate in the same command, for example
+  `[ "$(tasklist | grep -i -c acs.exe)" = 0 ] && <the run>`. A count that is printed and not tested protects nothing.
+- **For D:** `dev/shell/install.ps1 -Only dream-watch.js` after the pull (written into `loop/handoff_lighthouse_2026-12-02-L.md`).

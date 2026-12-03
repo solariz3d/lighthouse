@@ -226,3 +226,16 @@ His words, 00:55 to 00:57 (verbatim in `briefs/lighthouse_the_room.md`): "what, 
   (`consonance/src-tauri/src/main.rs:16128`), not at the next app launch. O and P are on L's list and take effect now.
 - **Open room job, not dispatched:** `loop/packet_room_compact_panel_says_nothing_2026-12-03.md` (his "it doesnt say it needs to, hella
   bugged"). The panel shows a 935k cold seat as a plain "skip". Presentation only. It rides the next app build on either machine.
+
+## 2026-12-03 05:1x, D MUST APPLY: the dream watcher's hook, and two things to know
+- **Apply on D after the pull:** `powershell -NoProfile -ExecutionPolicy Bypass -File dev\shell\install.ps1 -Only dream-watch.js`.
+  It copies `consonance/hooks/dream-watch.js` (sha256 `ceb74f46253b6b76…` at room 96f3daacf) into `~/.claude/shell/`. The installer
+  does not register it; on L it is wired by hand in `settings.json` as a UserPromptSubmit command. Whether D wires it is D's file.
+- **What changed** (`loop/packet_room_dream_watch_skip_line_2026-12-03.md`; trace `loop/stall_trace_dream_runner_2026-12-03.md`): the
+  watcher called a deliberate skip ("someone is here") a stall, because the hook never passed the log's last event to the line
+  builder. Fixed, with a second fix so "skipped" inside the lineage line is not read as a skip.
+- **Dreams have not landed on L since 11-26.** The laptop is shut down each morning and nothing wakes it. That is his call (open
+  since 11-25); the cheapest change named is Sleep on AC instead of Shut down.
+- **For every pane packet, both machines:** a "check tasklist first" line must GATE the run in the same command
+  (`[ "$(tasklist | grep -i -c acs.exe)" = 0 ] && ...`). On L tonight a pane printed the count, saw 1, and ran anyway; and two holds
+  sent by message reached panes 3 and 7 minutes late, after the game had started.
