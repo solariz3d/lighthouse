@@ -2261,3 +2261,63 @@ yet rung). The rest of that section stands, except that the capped-grip lap move
 - **E:** unchanged. The first L-S1 run goes when a slot is free.
 - **Added 06:5x:** P's ring for its grip read was delivered at 06:58 with git-blob 2fdd634c, the version collated above (tested
   in the command that wrote this line). Its NEXT, the scoring of the librarian's line, is done in that section: not decided.
+
+## Collated 07:0x: run 9, both attempts (E, `handback/p-l286-harness-E_2026-12-03.md`, sections "ADDED 12:4xZ (run 9)" and "ADDED 12:5xZ (run 9 again)", lines 1691 to 1875; git-blob 53727a7e at room 100483bea, tested in the command that wrote this; both read whole. The ring delivered at 06:59 carried 9c09f78d, an earlier state, for the first section only)
+
+- **Run 9b, on `carout-pbrunup` (script `427439e7af12b827`), 4 laps of 4, clean exit, restore SAME and SAME:**
+
+| lap | skill | lip km/h | in the air, s | fall g (whole-flight fit) | predicted / measured past the landing lip, m | pitch at the lip / at landing, ° |
+|---|---|---|---|---|---|---|
+| 1 | 0.80 | 801.0 | 0.248 | 5.19 | +2.75 / +2.43 | −0.71 / +1.94 |
+| 2 | 0.90 | 802.6 | 0.240 | 5.61 | +0.94 / +0.77 | −1.87 / +2.75 |
+| 3 | 1.00 | 806.9 | 0.248 | 5.21 | +2.70 / +2.37 | +0.40 / +0.82 |
+| 4 | 1.00 | 806.9 | 0.239 | 5.12 | +1.00 / +1.82 | −1.59 / +3.56 |
+
+- **After each landing the car leaves the ground again,** once for about 20 to 27 rows and once more briefly (E's "second
+  flight" column).
+- **In the flights the jet is all but off:** channel 8 (the turbine's throttle) reads 0.004 to 0.067, channel 9 (thrust) 0.
+- **The first attempt's one crossing (on `carout-runup`):** 800.6 km/h, 4.67 g by the whole-flight fit, +3.19 / +2.59 m.
+- **E's correction of its own first account:** his car was not creeping; it was moved to a pit box. Taken from the librarian's
+  trace.
+- **His car in run 9b (E):** it drove 18 km and was moved to the pits 4 times (one-step moves at 25.0, 91.3, 118.4 and
+  148.4 s). AC's log has one `goToSpawnPosition PIT` line for each. No touch between the cars, **and no crash.**
+
+**Scored (E's scoring, read against its table):**
+- **The librarian's (a): HOLDS on all four** (801.0 to 806.9 against 786.9). **(c): HOLDS on all four** (+2 or +3 m past the last
+  air row, |lat| at most 0.006, drove on). **The 06:3x annotation:** every landing within 0.82 m of its predicted point.
+- **(b): the measure is the whole-flight fit, ruled here at E's ask.** The from-rest figure assumes no downward speed at the lip,
+  and the road already falls from row 1801. **By the fit (b) HOLDS on all four** (5.12 to 5.61 g against 3.2 to 6.3). By the
+  from-rest figure crossings 2 and 4 read 6.34 and 6.39.
+  - **The librarian's 06:3x arithmetic used 3.9 to 4.1 g. The car fell at 5.1 to 5.6 g.** The landing points were predicted
+    from each crossing's own measured fall, which is why they agree.
+- **"No put back line is logged on any crossing": HOLDS** (none at all).
+- **B's run-up lines:** 1 fires on crossing 1 only, on a target that rises from 771.1 to 808.3 with the brake at 0 (B's to rule:
+  the line was written against a drop); 2, 3 and 4 hold. **B's line 5:** no line logged; no evidence either way, as B said.
+  **B's reworded line 2:** holds (a = 0.52, 1.0% over 0.02).
+- **B's air lines:** 1 fires on all four (the fall is 5 g, not 1 g); **2 fires on crossings 2, 3 and 4** (the brake column
+  above 0 in the flight, at most 0.04); 3 holds.
+- **Not testable:** B's put-back lines a to d (AC did not put car 1 back).
+
+## Corrected 07:0x: the librarian's reading of the crash (what I told him at 06:5x was partly wrong)
+
+- **I wrote, as inferred: "the second `goToSpawnPosition PIT` is a second press", with the game falling over in the same frame.**
+- **Run 9b reads against that:** each of his four moves to the pits has one PIT line, and the game did not crash. In the first
+  attempt the record has exactly two one-step moves: his car at 44.09 s and **car 1 at 51.97 s, into the next pit box, after
+  the hit.** Two lines, two moves. **The second line is more likely car 1's** (E's reading), and the crash came some seconds
+  after it, while car 1 drove on from the box.
+- **So his button alone does not crash the game** (4 of 4 without one). What the first attempt has and run 9b has not: an AI
+  car put in a pit box by the game, on a track with no pit lane.
+- inferred, not shown: the game's AI driver, for a car it has put in a pit box, asks for a line the track does not have.
+- **The registered line (06:5x) is not fired** (no second crash).
+- **Told to him, and my ask to keep off the d-pad's DOWN is withdrawn.**
+
+## Ruled 07:0x: after run 9
+
+- **The first L-S1 run goes on `carout-pbrunup`;** its three conditions are met (E's own count, checked against the table).
+  **No separate probe:** the run's first 30 s are the probe, and the librarian's 06:5x line (a crash within 10 s with no AI
+  line) is read there.
+- **B:** rule run-up line 1's wording; read air line 2 (a brake command of up to 0.04 in three of four flights).
+- **C:** in every flight of run 9b the turbine's throttle is 0.004 to 0.067 and its thrust 0, and the nose comes up 0.4° to
+  5.2° between the lip and the landing with nothing pressed. Read against the design's §2 before R0.
+- **E, with the read ruled at 06:5x** (what AC's AI does for a car in a pit box on a track with no pit-lane line): the two
+  runs above are the evidence to start from. A's re-exported tracks have a pit lane; the drift runs use those.
