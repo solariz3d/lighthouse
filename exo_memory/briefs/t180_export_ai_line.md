@@ -182,3 +182,16 @@ And at 06:38: "back work duties called but i am back"
 > "there is this weird motion when the car is sometimes on a straight, like it wiggles back and forth when it should just be going straight, also, its like the suspension is going through bumps when it shouldnt. I got a good look watching it from behind"
 
 > "But i had to end the session to say bc its a big problem, but besides that the car takes the track really good at a decent pace."
+
+**His words, 2026-12-03 07:21** (three messages, after the librarian wrote "the AI makes small steering corrections about once a second to stay on its line"):
+
+> "shouldnt it like, run as fast as the 333"
+
+> "shouldnt it run as fast as the 333hz or whatever, like a heat seaking missile onto the line"
+
+> "instead of updating every second, this will be like, smooth adjustments rather than jerking"
+
+- **Read as:** the AI's steering should close on its line smoothly and without swinging past it, working at the physics rate.
+- **What is so** (packet "Heard 07:21"): the driver already runs at the physics step, 333 times a second. "About once a second" was
+  the rhythm of its weave, not how often it updates; the librarian's sentence read as an update rate and was badly put.
+- **State:** B has fitted the steering loop and sized the change (a rate term); ruled 07:2x to be built now.

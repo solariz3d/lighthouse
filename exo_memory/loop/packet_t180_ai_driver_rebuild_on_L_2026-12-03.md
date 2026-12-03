@@ -2706,3 +2706,54 @@ at about 300 km/h). So the wiggle's run is 2b.
 - B's items 2 to 4 (the pull to the line's 1 Hz, the damping car, the merge) follow as ADDED sections there.
 - **Seen, not scored:** E ran the drift car on the oval at 07:19 (`runs/drift-oval`, exit 0), under the order that stood before
   "Ruled 07:2x". It counts as that ruling's run 3; run 1 is still 2b.
+- **Added 07:2x:** P's ring for the forward and braking table was delivered at 07:20 with git-blob 7a531562, the version collated
+  at 07:1x (tested in the command that wrote this line). Its NEXT is done (A's three-cap lap, collated 07:2x).
+
+## Heard 07:21, and read against B's fit: how the steering should close on the line
+
+**His words** (verbatim in `briefs/t180_export_ai_line.md`, three messages): "shouldnt it run as fast as the 333hz or whatever, like a
+heat seaking missile onto the line" and "instead of updating every second, this will be like, smooth adjustments rather than
+jerking".
+
+- **A catch about the librarian's wording, his:** the reply at 07:2x said the AI "makes small steering corrections about once a
+  second". He read that as an update every second. **The driver already runs every physics step, 333 a second** (checked by C:
+  `handback/p-l286-flight-trace-C_2026-12-03.md:20`, "`script.lua:183` gives the step as 333 Hz"; C marks AC stepping the script at
+  that rate as inferred until R0's trace shows it). About once a second is the period of the weave.
+- **What he asks for is what B's fit says is missing** (`handback/p-l286-damp-B_2026-12-03.md`, "ADDED 13:3xZ, item 2", git-blob
+  f7de2874, 85 lines; lines 37 to 85 read, lines 1 to 36 tested equal to the version collated above; tool `steer/fit203.js`
+  `018eb1d8be23ad30`):
+  - **The law as fitted on 2b, run 6:** steer = 0.101 per m × offset + 0.0054 per m/s × offset rate (R² 0.97); the path answers a
+    steer at −350 m/s² per unit at 372 km/h (R² 0.94). **The loop: 0.95 Hz, damping ratio 0.34,** before the delays (0.05 s of
+    output smoothing and the car's 0.14 s on the steer, about 70° of phase at 1 Hz, inferred by B).
+  - L-S1's first run: 0.65 Hz, 0.48, on 74 samples with a weak path fit (R² 0.53). Run 5's older law: 0.41 Hz, 0.20.
+  - **Why:** two thirds of the stiffness is one term, −0.065 × the offset, "and it has no rate term beside it". The damping's
+    time constant is 0.05 s against a loop period of about 1 s.
+  - **The change B sizes:** −0.065 × (offset + T × offset rate) with T = 0.3 s. inferred by B: the damping ratio goes from 0.34
+    to about 0.9, about 0.6 after the delays; how hard it holds the line is unchanged.
+  - **B's line for run 1, verbatim:** "on run 1's straights, the fitted loop's frequency is outside **0.6–1.4 Hz**, or its k1 is
+    outside **0.07–0.13** per m (the law is unchanged in the drift car, so k1 should stay near 0.10)."
+- **Against the room's own research** (`research/path_following_with_inertia_on_a_navmesh_2026-11-15.md:58-59`, both marked there as
+  read from MathWorks' docs): a follower with a small look-ahead "converges fast but overshoots and oscillates; a large one
+  reduces oscillation but cuts corners". That agrees with B's reading and with what he saw. The two cures it names are a longer
+  look-ahead, which costs the line in corners, and a term on the heading. B's rate term is the second kind and keeps the line.
+  - **Where his picture and the method part,** from the librarian's memory and NOT a source read tonight: a missile that steers
+    straight at where its target is weaves or chases; homing that arrives clean steers on how fast the miss is closing. The
+    rate term is that. The 333 a second is already there.
+
+## Ruled 07:2x (2): the rate term is built now, and it gets its own run
+
+TIER: check it — seen at once: yes; cheap to undo: yes.
+
+- **This replaces "named and sized, not built" above.** The reason: B's fit puts the weave in the driver's own law whatever the
+  drift gains do, and he has said how the steering should behave.
+- **B builds the rate term** (T = 0.3 s as sized) as its own edit with a test that is red on the present law, on `carout-drift` as
+  `carout-rate`. **Registered by B before its run:** the fitted loop's damping ratio on 2b's straights and the largest 2 s nose
+  swing there. The damping car is then built on `carout-rate`.
+- **E's runs, restated:** run 1, 2b on `carout-drift` (as ruled; the baseline for both). **Run 2, 2b on `carout-rate`.** Run 3,
+  2b on the damping car. Then L-S1 on rate + damping + extent, where he judges by eye. The oval is run on the last car only if a
+  line needs it.
+- **The librarian's line for run 2, registered now:** with the rate term the largest 2 s nose swing on 2b's straights is under
+  half of run 1's. **If it is not, the weave is not the loop B fitted,** and the hold test is built next. If either run keeps
+  fewer than 3 straight windows, the line is not decided.
+- **For B, a slip to mend:** the SOURCES line of `p-l286-damp-B_2026-12-03.md` §2 names L-S1's file by the track's real name.
+  Replace it with the label and commit. **For the chair's scan before any push of room main:** the name is in unpushed history.
