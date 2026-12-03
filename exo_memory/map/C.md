@@ -2169,3 +2169,7 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 ## 2026-12-03 — L286 crash read: run 1's and run 1b's AC crashes are both access violations (0xC0000005, a read of 0xFFFFFFFFFFFFFFFF) inside CSP 0.2.11.0's dll (AC folder dwrite.dll, original name accRenderingAdv.dll), at +0x11CB614 and +0x11CB617, under identical call paths of 11 CSP frames around AC's render call; the dumps' own stack copies hold no return address and CSP's pdb is not on L, so the dumps settle the module and site, not the cause; the run's race.ini adds [CAR_1] and SESSION_0 LAPS and changes 7 keys, lacking none of his
 - Evidence: `exo_memory/handback/p-l286-crash-read-C_2026-12-03_evidence/dumps.txt`, `raceini.txt`, `hashes.txt`.
 - Hand-back: `exo_memory/handback/p-l286-crash-read-C_2026-12-03.md`
+
+## 2026-12-03 — L289: the dream watcher's call to buildLine dropped the log's last event, so the 2026-08-24 deliberate-skip exemption ran only in unit rows; passing lastEvent and lastReason (branch dream-watch-skip-line 4ad5d21b2) makes a last "skip: someone is here" silent end to end (red 41/42, then 42/42), while a last "cycle start" still reports the stall; the installed hook is still the old file until a landing
+- Evidence: `exo_memory/handback/p-dream-watch-skip-line_2026-12-03_evidence/red_41of42.txt`, `green_42of42.txt`.
+- Hand-back: `exo_memory/handback/p-dream-watch-skip-line_2026-12-03.md`

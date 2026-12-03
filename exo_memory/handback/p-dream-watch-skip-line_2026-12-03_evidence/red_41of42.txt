@@ -1,0 +1,4 @@
+
+dream-watch: 41 passed, 1 failed
+  FAIL  E2E: a log whose last act is the guard's "skip: someone is here" prints no stall line
+    a guard that fired is not a stall
