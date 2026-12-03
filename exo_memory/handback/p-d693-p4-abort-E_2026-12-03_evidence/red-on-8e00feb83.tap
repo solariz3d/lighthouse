@@ -1,0 +1,954 @@
+TAP version 13
+# \# contact mutants: applied 0 / caught 0 / NOT APPLIED 7
+# Subtest: controlEndsInTheContactFrame
+not ok 1 - controlEndsInTheContactFrame
+  ---
+  duration_ms: 334.294
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\contact693.test.js:177:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    shutdown at [], the contact frame is 263.457; calls start@262.200
+    + actual - expected
+    
+    + []
+    - [
+    -   '263.457'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '263.457'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    endsInFrame (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\contact693.test.js:131:10)
+    controlEndsInTheContactFrame (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\contact693.test.js:149:126)
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\contact693.test.js:177:67)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.start (node:internal/test_runner/test:1015:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+# Subtest: run1EndsInTheContactFrame
+not ok 2 - run1EndsInTheContactFrame
+  ---
+  duration_ms: 316.4018
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\contact693.test.js:177:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    shutdown at [], the contact frame is 12.447; calls start@11.400
+    + actual - expected
+    
+    + []
+    - [
+    -   '12.447'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '12.447'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    endsInFrame (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\contact693.test.js:131:10)
+    run1EndsInTheContactFrame (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\contact693.test.js:151:123)
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\contact693.test.js:177:67)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+# Subtest: trackContactGoesOn
+ok 3 - trackContactGoesOn
+  ---
+  duration_ms: 292.9347
+  type: 'test'
+  ...
+# Subtest: unknownWithEnds
+not ok 4 - unknownWithEnds
+  ---
+  duration_ms: 290.3058
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\contact693.test.js:177:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    start@262.200
+    + actual - expected
+    
+    + []
+    - [
+    -   '263.457'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '263.457'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    unknownWithEnds (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\contact693.test.js:156:130)
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\contact693.test.js:177:67)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: staleWithGoesOn
+ok 5 - staleWithGoesOn
+  ---
+  duration_ms: 277.531
+  type: 'test'
+  ...
+# Subtest: callbackBetweenFramesEnds
+not ok 6 - callbackBetweenFramesEnds
+  ---
+  duration_ms: 279.6461
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\contact693.test.js:177:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    start@262.200
+    + actual - expected
+    
+      [
+    +   [],
+    +   []
+    -   [
+    -     '263.457'
+    -   ],
+    -   [
+    -     '263.457'
+    -   ]
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      0: '263.457'
+    1:
+      0: '263.457'
+  actual:
+    0:
+    1:
+  operator: 'deepStrictEqual'
+  stack: |-
+    callbackBetweenFramesEnds (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\contact693.test.js:164:12)
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\contact693.test.js:177:67)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: callbackTrackGoesOnUnknownEnds
+not ok 7 - callbackTrackGoesOnUnknownEnds
+  ---
+  duration_ms: 567.0202
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\contact693.test.js:177:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    start@262.200
+    + actual - expected
+    
+    + []
+    - [
+    -   '263.457'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '263.457'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    callbackTrackGoesOnUnknownEnds (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\contact693.test.js:172:12)
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\contact693.test.js:177:67)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: gateOffDoesNothing
+ok 8 - gateOffDoesNothing
+  ---
+  duration_ms: 273.5907
+  type: 'test'
+  ...
+# Subtest: seeded fault turns controlEndsInTheContactFrame red: AC is closed on the next frame, not this one
+not ok 9 - seeded fault turns controlEndsInTheContactFrame red: AC is closed on the next frame, not this one
+  ---
+  duration_ms: 0.2807
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\contact693.test.js:191:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\contact693.test.js:193:47)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: seeded fault turns controlEndsInTheContactFrame red: the sim is not paused
+not ok 10 - seeded fault turns controlEndsInTheContactFrame red: the sim is not paused
+  ---
+  duration_ms: 0.1134
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\contact693.test.js:191:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\contact693.test.js:193:47)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: seeded fault turns run1EndsInTheContactFrame red: the end line keeps the old reason
+not ok 11 - seeded fault turns run1EndsInTheContactFrame red: the end line keeps the old reason
+  ---
+  duration_ms: 0.0753
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\contact693.test.js:191:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\contact693.test.js:193:47)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: seeded fault turns callbackBetweenFramesEnds red: the latch is never read
+not ok 12 - seeded fault turns callbackBetweenFramesEnds red: the latch is never read
+  ---
+  duration_ms: 0.052
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\contact693.test.js:191:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\contact693.test.js:193:47)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: seeded fault turns callbackBetweenFramesEnds red: no callback on car 0
+not ok 13 - seeded fault turns callbackBetweenFramesEnds red: no callback on car 0
+  ---
+  duration_ms: 0.0586
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\contact693.test.js:191:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\contact693.test.js:193:47)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: seeded fault turns callbackTrackGoesOnUnknownEnds red: an unreadable collidedWith in the callback is the track
+not ok 14 - seeded fault turns callbackTrackGoesOnUnknownEnds red: an unreadable collidedWith in the callback is the track
+  ---
+  duration_ms: 0.0407
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\contact693.test.js:191:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\contact693.test.js:193:47)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: seeded fault turns trackContactGoesOn red: the check reads car 1, not car 0
+not ok 15 - seeded fault turns trackContactGoesOn red: the check reads car 1, not car 0
+  ---
+  duration_ms: 0.0333
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\contact693.test.js:191:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\contact693.test.js:193:47)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: mutation tally
+not ok 16 - mutation tally
+  ---
+  duration_ms: 0.3834
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\contact693.test.js:201:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    7 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 7
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\contact693.test.js:201:158)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# \# rules mutants: applied 11 / caught 11 / NOT APPLIED 8
+# Subtest: withLineMatchesAC
+ok 17 - withLineMatchesAC
+  ---
+  duration_ms: 566.5889
+  type: 'test'
+  ...
+# Subtest: noLineMovingRuns
+ok 18 - noLineMovingRuns
+  ---
+  duration_ms: 296.9132
+  type: 'test'
+  ...
+# Subtest: noLineParkedStalls
+ok 19 - noLineParkedStalls
+  ---
+  duration_ms: 289.3991
+  type: 'test'
+  ...
+# Subtest: noProfileFires
+ok 20 - noProfileFires
+  ---
+  duration_ms: 277.8601
+  type: 'test'
+  ...
+# Subtest: noProfileNeedsMoreThan5s
+ok 21 - noProfileNeedsMoreThan5s
+  ---
+  duration_ms: 277.8015
+  type: 'test'
+  ...
+# Subtest: noProfileResetsOnABreak
+ok 22 - noProfileResetsOnABreak
+  ---
+  duration_ms: 289.2373
+  type: 'test'
+  ...
+# Subtest: noProfileNeedsCh200
+ok 23 - noProfileNeedsCh200
+  ---
+  duration_ms: 279.794
+  type: 'test'
+  ...
+# Subtest: noProfileNeverOnRun8
+ok 24 - noProfileNeverOnRun8
+  ---
+  duration_ms: 277.644
+  type: 'test'
+  ...
+# Subtest: spawnInBoxGoesOn
+ok 25 - spawnInBoxGoesOn
+  ---
+  duration_ms: 270.7642
+  type: 'test'
+  ...
+# Subtest: spawnNotInPitAborts
+ok 26 - spawnNotInPitAborts
+  ---
+  duration_ms: 273.0584
+  type: 'test'
+  ...
+# Subtest: spawnOffItsBoxAborts
+ok 27 - spawnOffItsBoxAborts
+  ---
+  duration_ms: 271.4782
+  type: 'test'
+  ...
+# Subtest: contactCarEnds
+not ok 28 - contactCarEnds
+  ---
+  duration_ms: 272.8868
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\rules286.test.js:124:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    LUA ERROR: run.lua:41: attempt to call global 'contactStep' (a nil value)
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    lua (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:23:21)
+    contact (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:74:30)
+    contactCarEnds (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:106:45)
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:124:67)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: contactTrackGoesOn
+not ok 29 - contactTrackGoesOn
+  ---
+  duration_ms: 276.9413
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\rules286.test.js:124:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    LUA ERROR: run.lua:41: attempt to call global 'contactStep' (a nil value)
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    lua (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:23:21)
+    contact (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:74:30)
+    contactTrackGoesOn (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:107:49)
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:124:67)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: contactUnknownWithEnds
+not ok 30 - contactUnknownWithEnds
+  ---
+  duration_ms: 276.6337
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\rules286.test.js:124:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    LUA ERROR: run.lua:41: attempt to call global 'contactStep' (a nil value)
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    lua (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:23:21)
+    contact (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:74:30)
+    contactUnknownWithEnds (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:109:53)
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:124:67)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: contactUnknownDepthEnds
+not ok 31 - contactUnknownDepthEnds
+  ---
+  duration_ms: 272.9845
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\rules286.test.js:124:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    LUA ERROR: run.lua:41: attempt to call global 'contactStep' (a nil value)
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    lua (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:23:21)
+    contact (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:74:30)
+    contactUnknownDepthEnds (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:110:54)
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:124:67)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: contactStaleWithGoesOn
+not ok 32 - contactStaleWithGoesOn
+  ---
+  duration_ms: 277.1192
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\rules286.test.js:124:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    LUA ERROR: run.lua:41: attempt to call global 'contactStep' (a nil value)
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    lua (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:23:21)
+    contact (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:74:30)
+    contactStaleWithGoesOn (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:112:53)
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:124:67)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: contactLatchCarEnds
+not ok 33 - contactLatchCarEnds
+  ---
+  duration_ms: 273.3332
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\rules286.test.js:124:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    LUA ERROR: run.lua:41: attempt to call global 'contactStep' (a nil value)
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    lua (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:23:21)
+    contact (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:74:30)
+    contactLatchCarEnds (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:114:50)
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:124:67)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: contactLatchTrackGoesOn
+not ok 34 - contactLatchTrackGoesOn
+  ---
+  duration_ms: 277.7194
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\rules286.test.js:124:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    LUA ERROR: run.lua:41: attempt to call global 'contactStep' (a nil value)
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    lua (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:23:21)
+    contact (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:74:30)
+    contactLatchTrackGoesOn (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:115:54)
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:124:67)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: contactReplayRecords
+not ok 35 - contactReplayRecords
+  ---
+  duration_ms: 305.9729
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\rules286.test.js:124:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    LUA ERROR: run.lua:42: attempt to call global 'contactStep' (a nil value)
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    lua (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:23:21)
+    contactReplay (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:72:10)
+    contactReplayRecords (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:119:24)
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:124:67)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: seeded fault turns noLineMovingRuns red: progress only along the line (the rule before this change)
+ok 36 - seeded fault turns noLineMovingRuns red: progress only along the line (the rule before this change)
+  ---
+  duration_ms: 274.2092
+  type: 'test'
+  ...
+# Subtest: seeded fault turns noLineParkedStalls red: no stall check with no line (the interim guard of 12:1x)
+ok 37 - seeded fault turns noLineParkedStalls red: no stall check with no line (the interim guard of 12:1x)
+  ---
+  duration_ms: 273.9584
+  type: 'test'
+  ...
+# Subtest: seeded fault turns noLineMovingRuns red: the odometer never adds
+ok 38 - seeded fault turns noLineMovingRuns red: the odometer never adds
+  ---
+  duration_ms: 269.715
+  type: 'test'
+  ...
+# Subtest: seeded fault turns noProfileNeedsMoreThan5s red: no profile fires at once
+ok 39 - seeded fault turns noProfileNeedsMoreThan5s red: no profile fires at once
+  ---
+  duration_ms: 273.0768
+  type: 'test'
+  ...
+# Subtest: seeded fault turns noProfileResetsOnABreak red: no profile never resets
+ok 40 - seeded fault turns noProfileResetsOnABreak red: no profile never resets
+  ---
+  duration_ms: 275.6284
+  type: 'test'
+  ...
+# Subtest: seeded fault turns noProfileNeedsCh200 red: no profile ignores channel 200
+ok 41 - seeded fault turns noProfileNeedsCh200 red: no profile ignores channel 200
+  ---
+  duration_ms: 271.1843
+  type: 'test'
+  ...
+# Subtest: seeded fault turns withLineMatchesAC red: with the line, progress is the odometer
+ok 42 - seeded fault turns withLineMatchesAC red: with the line, progress is the odometer
+  ---
+  duration_ms: 286.4086
+  type: 'test'
+  ...
+# Subtest: seeded fault turns spawnNotInPitAborts red: a player not in its pit goes on
+ok 43 - seeded fault turns spawnNotInPitAborts red: a player not in its pit goes on
+  ---
+  duration_ms: 277.4698
+  type: 'test'
+  ...
+# Subtest: seeded fault turns spawnOffItsBoxAborts red: the distance to its box is never read
+ok 44 - seeded fault turns spawnOffItsBoxAborts red: the distance to its box is never read
+  ---
+  duration_ms: 271.4901
+  type: 'test'
+  ...
+# Subtest: seeded fault turns spawnOffItsBoxAborts red: an unreadable distance goes on
+ok 45 - seeded fault turns spawnOffItsBoxAborts red: an unreadable distance goes on
+  ---
+  duration_ms: 272.7014
+  type: 'test'
+  ...
+# Subtest: seeded fault turns spawnInBoxGoesOn red: the bar is exclusive
+ok 46 - seeded fault turns spawnInBoxGoesOn red: the bar is exclusive
+  ---
+  duration_ms: 275.4535
+  type: 'test'
+  ...
+# Subtest: seeded fault turns contactTrackGoesOn red: a contact with the track ends the run
+not ok 47 - seeded fault turns contactTrackGoesOn red: a contact with the track ends the run
+  ---
+  duration_ms: 0.2219
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\rules286.test.js:151:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:153:47)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: seeded fault turns contactReplayRecords red: a contact with the track ends the run (on the records)
+not ok 48 - seeded fault turns contactReplayRecords red: a contact with the track ends the run (on the records)
+  ---
+  duration_ms: 0.0698
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\rules286.test.js:151:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:153:47)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: seeded fault turns contactUnknownWithEnds red: an unreadable collidedWith is the track
+not ok 49 - seeded fault turns contactUnknownWithEnds red: an unreadable collidedWith is the track
+  ---
+  duration_ms: 0.0648
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\rules286.test.js:151:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:153:47)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: seeded fault turns contactUnknownDepthEnds red: an unreadable depth is no contact
+not ok 50 - seeded fault turns contactUnknownDepthEnds red: an unreadable depth is no contact
+  ---
+  duration_ms: 0.037
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\rules286.test.js:151:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:153:47)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: seeded fault turns contactStaleWithGoesOn red: a depth of 0 is a contact
+not ok 51 - seeded fault turns contactStaleWithGoesOn red: a depth of 0 is a contact
+  ---
+  duration_ms: 0.0301
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\rules286.test.js:151:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:153:47)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: seeded fault turns contactLatchCarEnds red: the latch is never read
+not ok 52 - seeded fault turns contactLatchCarEnds red: the latch is never read
+  ---
+  duration_ms: 0.0313
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\rules286.test.js:151:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:153:47)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: seeded fault turns contactLatchTrackGoesOn red: a latched track ends the run
+not ok 53 - seeded fault turns contactLatchTrackGoesOn red: a latched track ends the run
+  ---
+  duration_ms: 0.0337
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\rules286.test.js:151:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:153:47)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: seeded fault turns contactCarEnds red: a contact never ends the run
+not ok 54 - seeded fault turns contactCarEnds red: a contact never ends the run
+  ---
+  duration_ms: 0.0303
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\rules286.test.js:151:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:153:47)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: mutation tally
+not ok 55 - mutation tally
+  ---
+  duration_ms: 0.4326
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\rules286.test.js:161:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    8 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 8
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\rules286.test.js:161:156)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: a player that started in the box the run asked for passes
+ok 56 - a player that started in the box the run asked for passes
+  ---
+  duration_ms: 6.8755
+  type: 'test'
+  ...
+# Subtest: a player in another box than the one the run asked for is VOID
+ok 57 - a player in another box than the one the run asked for is VOID
+  ---
+  duration_ms: 5.2547
+  type: 'test'
+  ...
+# Subtest: AC saying the player is not parked in its pit is VOID, even standing in a box
+ok 58 - AC saying the player is not parked in its pit is VOID, even standing in a box
+  ---
+  duration_ms: 3.9123
+  type: 'test'
+  ...
+# Subtest: a player that started away from every pit box is VOID
+ok 59 - a player that started away from every pit box is VOID
+  ---
+  duration_ms: 8.6027
+  type: 'test'
+  ...
+# Subtest: a record with no spawn line for the player, or the app's abort at load, is VOID
+ok 60 - a record with no spawn line for the player, or the app's abort at load, is VOID
+  ---
+  duration_ms: 6.7408
+  type: 'test'
+  ...
+# Subtest: a missing record, a record older than the launch, or pit boxes that cannot be read, are VOID, not passed
+ok 61 - a missing record, a record older than the launch, or pit boxes that cannot be read, are VOID, not passed
+  ---
+  duration_ms: 10.6318
+  type: 'test'
+  ...
+# Subtest: a real launch that names no record to check is refused before acs.exe starts
+ok 62 - a real launch that names no record to check is refused before acs.exe starts
+  ---
+  duration_ms: 40.4185
+  type: 'test'
+  ...
+# Subtest: after acs.exe exits the launcher reads the record: the player in the box asked for is OK, in another box VOID (exit 6)
+ok 63 - after acs.exe exits the launcher reads the record: the player in the box asked for is OK, in another box VOID (exit 6)
+  ---
+  duration_ms: 237.9803
+  type: 'test'
+  ...
+# Subtest: after acs.exe exits, a run the app ended on contact with car 0 is RUN ABORTED (exit 7), with the frame and the abort line
+not ok 64 - after acs.exe exits, a run the app ended on contact with car 0 is RUN ABORTED (exit 7), with the frame and the abort line
+  ---
+  duration_ms: 79.6308
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\spawn286.test.js:99:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    gate: {"sessions":["SESSION_0:PIT"],"playerBox":1,"track":{"root":"C:\\Users\\nname\\AppData\\Local\\Temp\\s286-O2cOQA\\ac\\content\\tracks\\g_track","layout":""},"pitBoxes":2,"lines":"track","playerBoxOffLineM":39.78,"playerBoxOffPitLaneM":9.57}
+    acs.exe started pid 13704 at 2026-12-03T22:11:54.344Z
+    acs.exe exited code 0 at 2026-12-03T22:11:54.373Z after 0.0 s
+    spawn: {"askedBox":1,"at":[160.3,0.4,7.8],"inPit":true,"inLane":true,"acPitM":0.4,"box":1,"boxM":0.54}
+    SPAWN OK: car 0 started in AC_PIT_1
+    
+    
+    0 !== 7
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 7
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\spawn286.test.js:106:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: the dry run names the record the check would read and reads nothing
+ok 65 - the dry run names the record the check would read and reads nothing
+  ---
+  duration_ms: 44.71
+  type: 'test'
+  ...
+1..65
+# tests 65
+# suites 0
+# pass 34
+# fail 31
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8755.9166

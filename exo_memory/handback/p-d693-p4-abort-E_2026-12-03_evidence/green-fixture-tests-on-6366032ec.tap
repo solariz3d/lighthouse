@@ -1,0 +1,342 @@
+TAP version 13
+# \# contact mutants: applied 7 / caught 7 / NOT APPLIED 0
+# Subtest: controlEndsInTheContactFrame
+ok 1 - controlEndsInTheContactFrame
+  ---
+  duration_ms: 322.2856
+  type: 'test'
+  ...
+# Subtest: run1EndsInTheContactFrame
+ok 2 - run1EndsInTheContactFrame
+  ---
+  duration_ms: 301.0094
+  type: 'test'
+  ...
+# Subtest: trackContactGoesOn
+ok 3 - trackContactGoesOn
+  ---
+  duration_ms: 284.3413
+  type: 'test'
+  ...
+# Subtest: unknownWithEnds
+ok 4 - unknownWithEnds
+  ---
+  duration_ms: 281.0638
+  type: 'test'
+  ...
+# Subtest: staleWithGoesOn
+ok 5 - staleWithGoesOn
+  ---
+  duration_ms: 280.933
+  type: 'test'
+  ...
+# Subtest: callbackBetweenFramesEnds
+ok 6 - callbackBetweenFramesEnds
+  ---
+  duration_ms: 291.9346
+  type: 'test'
+  ...
+# Subtest: callbackTrackGoesOnUnknownEnds
+ok 7 - callbackTrackGoesOnUnknownEnds
+  ---
+  duration_ms: 554.5294
+  type: 'test'
+  ...
+# Subtest: gateOffDoesNothing
+ok 8 - gateOffDoesNothing
+  ---
+  duration_ms: 271.9039
+  type: 'test'
+  ...
+# Subtest: seeded fault turns controlEndsInTheContactFrame red: AC is closed on the next frame, not this one
+ok 9 - seeded fault turns controlEndsInTheContactFrame red: AC is closed on the next frame, not this one
+  ---
+  duration_ms: 285.4628
+  type: 'test'
+  ...
+# Subtest: seeded fault turns controlEndsInTheContactFrame red: the sim is not paused
+ok 10 - seeded fault turns controlEndsInTheContactFrame red: the sim is not paused
+  ---
+  duration_ms: 269.9936
+  type: 'test'
+  ...
+# Subtest: seeded fault turns run1EndsInTheContactFrame red: the end line keeps the old reason
+ok 11 - seeded fault turns run1EndsInTheContactFrame red: the end line keeps the old reason
+  ---
+  duration_ms: 284.3687
+  type: 'test'
+  ...
+# Subtest: seeded fault turns callbackBetweenFramesEnds red: the latch is never read
+ok 12 - seeded fault turns callbackBetweenFramesEnds red: the latch is never read
+  ---
+  duration_ms: 270.7604
+  type: 'test'
+  ...
+# Subtest: seeded fault turns callbackBetweenFramesEnds red: no callback on car 0
+ok 13 - seeded fault turns callbackBetweenFramesEnds red: no callback on car 0
+  ---
+  duration_ms: 272.784
+  type: 'test'
+  ...
+# Subtest: seeded fault turns callbackTrackGoesOnUnknownEnds red: an unreadable collidedWith in the callback is the track
+ok 14 - seeded fault turns callbackTrackGoesOnUnknownEnds red: an unreadable collidedWith in the callback is the track
+  ---
+  duration_ms: 561.4689
+  type: 'test'
+  ...
+# Subtest: seeded fault turns trackContactGoesOn red: the check reads car 1, not car 0
+ok 15 - seeded fault turns trackContactGoesOn red: the check reads car 1, not car 0
+  ---
+  duration_ms: 271.8052
+  type: 'test'
+  ...
+# Subtest: mutation tally
+ok 16 - mutation tally
+  ---
+  duration_ms: 0.5115
+  type: 'test'
+  ...
+# \# rules mutants: applied 19 / caught 19 / NOT APPLIED 0
+# Subtest: withLineMatchesAC
+ok 17 - withLineMatchesAC
+  ---
+  duration_ms: 563.5902
+  type: 'test'
+  ...
+# Subtest: noLineMovingRuns
+ok 18 - noLineMovingRuns
+  ---
+  duration_ms: 265.409
+  type: 'test'
+  ...
+# Subtest: noLineParkedStalls
+ok 19 - noLineParkedStalls
+  ---
+  duration_ms: 278.4068
+  type: 'test'
+  ...
+# Subtest: noProfileFires
+ok 20 - noProfileFires
+  ---
+  duration_ms: 280.2984
+  type: 'test'
+  ...
+# Subtest: noProfileNeedsMoreThan5s
+ok 21 - noProfileNeedsMoreThan5s
+  ---
+  duration_ms: 289.3151
+  type: 'test'
+  ...
+# Subtest: noProfileResetsOnABreak
+ok 22 - noProfileResetsOnABreak
+  ---
+  duration_ms: 269.4552
+  type: 'test'
+  ...
+# Subtest: noProfileNeedsCh200
+ok 23 - noProfileNeedsCh200
+  ---
+  duration_ms: 287.4742
+  type: 'test'
+  ...
+# Subtest: noProfileNeverOnRun8
+ok 24 - noProfileNeverOnRun8
+  ---
+  duration_ms: 279.337
+  type: 'test'
+  ...
+# Subtest: spawnInBoxGoesOn
+ok 25 - spawnInBoxGoesOn
+  ---
+  duration_ms: 276.5171
+  type: 'test'
+  ...
+# Subtest: spawnNotInPitAborts
+ok 26 - spawnNotInPitAborts
+  ---
+  duration_ms: 271.4051
+  type: 'test'
+  ...
+# Subtest: spawnOffItsBoxAborts
+ok 27 - spawnOffItsBoxAborts
+  ---
+  duration_ms: 281.0539
+  type: 'test'
+  ...
+# Subtest: contactCarEnds
+ok 28 - contactCarEnds
+  ---
+  duration_ms: 549.334
+  type: 'test'
+  ...
+# Subtest: contactTrackGoesOn
+ok 29 - contactTrackGoesOn
+  ---
+  duration_ms: 279.948
+  type: 'test'
+  ...
+# Subtest: contactUnknownWithEnds
+ok 30 - contactUnknownWithEnds
+  ---
+  duration_ms: 277.5999
+  type: 'test'
+  ...
+# Subtest: contactUnknownDepthEnds
+ok 31 - contactUnknownDepthEnds
+  ---
+  duration_ms: 537.4975
+  type: 'test'
+  ...
+# Subtest: contactStaleWithGoesOn
+ok 32 - contactStaleWithGoesOn
+  ---
+  duration_ms: 270.6427
+  type: 'test'
+  ...
+# Subtest: contactLatchCarEnds
+ok 33 - contactLatchCarEnds
+  ---
+  duration_ms: 564.8646
+  type: 'test'
+  ...
+# Subtest: contactLatchTrackGoesOn
+ok 34 - contactLatchTrackGoesOn
+  ---
+  duration_ms: 284.2428
+  type: 'test'
+  ...
+# Subtest: contactReplayRecords
+ok 35 - contactReplayRecords
+  ---
+  duration_ms: 863.8946
+  type: 'test'
+  ...
+# Subtest: seeded fault turns noLineMovingRuns red: progress only along the line (the rule before this change)
+ok 36 - seeded fault turns noLineMovingRuns red: progress only along the line (the rule before this change)
+  ---
+  duration_ms: 271.0457
+  type: 'test'
+  ...
+# Subtest: seeded fault turns noLineParkedStalls red: no stall check with no line (the interim guard of 12:1x)
+ok 37 - seeded fault turns noLineParkedStalls red: no stall check with no line (the interim guard of 12:1x)
+  ---
+  duration_ms: 256.7254
+  type: 'test'
+  ...
+# Subtest: seeded fault turns noLineMovingRuns red: the odometer never adds
+ok 38 - seeded fault turns noLineMovingRuns red: the odometer never adds
+  ---
+  duration_ms: 274.299
+  type: 'test'
+  ...
+# Subtest: seeded fault turns noProfileNeedsMoreThan5s red: no profile fires at once
+ok 39 - seeded fault turns noProfileNeedsMoreThan5s red: no profile fires at once
+  ---
+  duration_ms: 269.0318
+  type: 'test'
+  ...
+# Subtest: seeded fault turns noProfileResetsOnABreak red: no profile never resets
+ok 40 - seeded fault turns noProfileResetsOnABreak red: no profile never resets
+  ---
+  duration_ms: 274.4833
+  type: 'test'
+  ...
+# Subtest: seeded fault turns noProfileNeedsCh200 red: no profile ignores channel 200
+ok 41 - seeded fault turns noProfileNeedsCh200 red: no profile ignores channel 200
+  ---
+  duration_ms: 255.6238
+  type: 'test'
+  ...
+# Subtest: seeded fault turns withLineMatchesAC red: with the line, progress is the odometer
+ok 42 - seeded fault turns withLineMatchesAC red: with the line, progress is the odometer
+  ---
+  duration_ms: 272.0618
+  type: 'test'
+  ...
+# Subtest: seeded fault turns spawnNotInPitAborts red: a player not in its pit goes on
+ok 43 - seeded fault turns spawnNotInPitAborts red: a player not in its pit goes on
+  ---
+  duration_ms: 283.844
+  type: 'test'
+  ...
+# Subtest: seeded fault turns spawnOffItsBoxAborts red: the distance to its box is never read
+ok 44 - seeded fault turns spawnOffItsBoxAborts red: the distance to its box is never read
+  ---
+  duration_ms: 277.0035
+  type: 'test'
+  ...
+# Subtest: seeded fault turns spawnOffItsBoxAborts red: an unreadable distance goes on
+ok 45 - seeded fault turns spawnOffItsBoxAborts red: an unreadable distance goes on
+  ---
+  duration_ms: 273.1173
+  type: 'test'
+  ...
+# Subtest: seeded fault turns spawnInBoxGoesOn red: the bar is exclusive
+ok 46 - seeded fault turns spawnInBoxGoesOn red: the bar is exclusive
+  ---
+  duration_ms: 271.1238
+  type: 'test'
+  ...
+# Subtest: seeded fault turns contactTrackGoesOn red: a contact with the track ends the run
+ok 47 - seeded fault turns contactTrackGoesOn red: a contact with the track ends the run
+  ---
+  duration_ms: 268.876
+  type: 'test'
+  ...
+# Subtest: seeded fault turns contactReplayRecords red: a contact with the track ends the run (on the records)
+ok 48 - seeded fault turns contactReplayRecords red: a contact with the track ends the run (on the records)
+  ---
+  duration_ms: 850.2596
+  type: 'test'
+  ...
+# Subtest: seeded fault turns contactUnknownWithEnds red: an unreadable collidedWith is the track
+ok 49 - seeded fault turns contactUnknownWithEnds red: an unreadable collidedWith is the track
+  ---
+  duration_ms: 271.7221
+  type: 'test'
+  ...
+# Subtest: seeded fault turns contactUnknownDepthEnds red: an unreadable depth is no contact
+ok 50 - seeded fault turns contactUnknownDepthEnds red: an unreadable depth is no contact
+  ---
+  duration_ms: 551.5981
+  type: 'test'
+  ...
+# Subtest: seeded fault turns contactStaleWithGoesOn red: a depth of 0 is a contact
+ok 51 - seeded fault turns contactStaleWithGoesOn red: a depth of 0 is a contact
+  ---
+  duration_ms: 278.3375
+  type: 'test'
+  ...
+# Subtest: seeded fault turns contactLatchCarEnds red: the latch is never read
+ok 52 - seeded fault turns contactLatchCarEnds red: the latch is never read
+  ---
+  duration_ms: 551.8622
+  type: 'test'
+  ...
+# Subtest: seeded fault turns contactLatchTrackGoesOn red: a latched track ends the run
+ok 53 - seeded fault turns contactLatchTrackGoesOn red: a latched track ends the run
+  ---
+  duration_ms: 279.5836
+  type: 'test'
+  ...
+# Subtest: seeded fault turns contactCarEnds red: a contact never ends the run
+ok 54 - seeded fault turns contactCarEnds red: a contact never ends the run
+  ---
+  duration_ms: 561.993
+  type: 'test'
+  ...
+# Subtest: mutation tally
+ok 55 - mutation tally
+  ---
+  duration_ms: 0.4458
+  type: 'test'
+  ...
+1..55
+# tests 55
+# suites 0
+# pass 55
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13690.3363

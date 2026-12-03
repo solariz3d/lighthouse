@@ -1,0 +1,824 @@
+TAP version 13
+# \# mutants: applied 17 / caught 17 / NOT APPLIED 0
+# Subtest: the harness passes the check
+ok 1 - the harness passes the check
+  ---
+  duration_ms: 5.4702
+  type: 'test'
+  ...
+# Subtest: mutant caught: a dropped end
+ok 2 - mutant caught: a dropped end
+  ---
+  duration_ms: 3.136
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled car field
+ok 3 - mutant caught: a misspelled car field
+  ---
+  duration_ms: 1.8675
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled wheel field
+ok 4 - mutant caught: a misspelled wheel field
+  ---
+  duration_ms: 1.7166
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled sim field
+ok 5 - mutant caught: a misspelled sim field
+  ---
+  duration_ms: 1.5814
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled tryToStart
+ok 6 - mutant caught: a misspelled tryToStart
+  ---
+  duration_ms: 1.1074
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled FolderID
+ok 7 - mutant caught: a misspelled FolderID
+  ---
+  duration_ms: 0.7516
+  type: 'test'
+  ...
+# Subtest: mutant caught: a stray )
+ok 8 - mutant caught: a stray )
+  ---
+  duration_ms: 1.1053
+  type: 'test'
+  ...
+# Subtest: mutant caught: an unterminated string
+ok 9 - mutant caught: an unterminated string
+  ---
+  duration_ms: 0.2689
+  type: 'test'
+  ...
+# Subtest: mutant caught: a dropped sample column
+ok 10 - mutant caught: a dropped sample column
+  ---
+  duration_ms: 2.1583
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled suspensionTravel
+ok 11 - mutant caught: a misspelled suspensionTravel
+  ---
+  duration_ms: 1.1968
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled getCarPhysics for every car
+ok 12 - mutant caught: a misspelled getCarPhysics for every car
+  ---
+  duration_ms: 0.7624
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled up field
+ok 13 - mutant caught: a misspelled up field
+  ---
+  duration_ms: 0.8657
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled getCarPhysics
+ok 14 - mutant caught: a misspelled getCarPhysics
+  ---
+  duration_ms: 0.7649
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled channel field
+ok 15 - mutant caught: a misspelled channel field
+  ---
+  duration_ms: 1.2516
+  type: 'test'
+  ...
+# Subtest: mutant caught: until with no repeat
+ok 16 - mutant caught: until with no repeat
+  ---
+  duration_ms: 0.8132
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled hasTrackSpline
+ok 17 - mutant caught: a misspelled hasTrackSpline
+  ---
+  duration_ms: 0.931
+  type: 'test'
+  ...
+# Subtest: mutant caught: else outside an if
+ok 18 - mutant caught: else outside an if
+  ---
+  duration_ms: 0.7805
+  type: 'test'
+  ...
+# Subtest: mutation tally
+ok 19 - mutation tally
+  ---
+  duration_ms: 0.5317
+  type: 'test'
+  ...
+# Subtest: a real CSP app passes (not stricter than working code): blackbox_bridge.lua
+ok 20 - a real CSP app passes (not stricter than working code): blackbox_bridge.lua # SKIP SKIPPED, not installed on this machine: apps/lua/blackbox_bridge/blackbox_bridge.lua
+  ---
+  duration_ms: 0.1297
+  type: 'test'
+  ...
+# Subtest: a real CSP app passes (not stricter than working code): ext_controls.lua
+ok 21 - a real CSP app passes (not stricter than working code): ext_controls.lua
+  ---
+  duration_ms: 0.4007
+  type: 'test'
+  ...
+# Subtest: a real CSP app passes (not stricter than working code): AppShelf.lua
+ok 22 - a real CSP app passes (not stricter than working code): AppShelf.lua
+  ---
+  duration_ms: 1.0621
+  type: 'test'
+  ...
+# Subtest: a real CSP app passes (not stricter than working code): CspDebug.lua
+ok 23 - a real CSP app passes (not stricter than working code): CspDebug.lua
+  ---
+  duration_ms: 5.696
+  type: 'test'
+  ...
+# \# contact mutants: applied 7 / caught 7 / NOT APPLIED 0
+# Subtest: controlEndsInTheContactFrame
+ok 24 - controlEndsInTheContactFrame
+  ---
+  duration_ms: 363.0228
+  type: 'test'
+  ...
+# Subtest: run1EndsInTheContactFrame
+ok 25 - run1EndsInTheContactFrame
+  ---
+  duration_ms: 364.1022
+  type: 'test'
+  ...
+# Subtest: trackContactGoesOn
+ok 26 - trackContactGoesOn
+  ---
+  duration_ms: 331.9675
+  type: 'test'
+  ...
+# Subtest: unknownWithEnds
+ok 27 - unknownWithEnds
+  ---
+  duration_ms: 301.5052
+  type: 'test'
+  ...
+# Subtest: staleWithGoesOn
+ok 28 - staleWithGoesOn
+  ---
+  duration_ms: 280.3665
+  type: 'test'
+  ...
+# Subtest: callbackBetweenFramesEnds
+ok 29 - callbackBetweenFramesEnds
+  ---
+  duration_ms: 289.7387
+  type: 'test'
+  ...
+# Subtest: callbackTrackGoesOnUnknownEnds
+ok 30 - callbackTrackGoesOnUnknownEnds
+  ---
+  duration_ms: 544.0635
+  type: 'test'
+  ...
+# Subtest: gateOffDoesNothing
+ok 31 - gateOffDoesNothing
+  ---
+  duration_ms: 268.7164
+  type: 'test'
+  ...
+# Subtest: seeded fault turns controlEndsInTheContactFrame red: AC is closed on the next frame, not this one
+ok 32 - seeded fault turns controlEndsInTheContactFrame red: AC is closed on the next frame, not this one
+  ---
+  duration_ms: 292.2442
+  type: 'test'
+  ...
+# Subtest: seeded fault turns controlEndsInTheContactFrame red: the sim is not paused
+ok 33 - seeded fault turns controlEndsInTheContactFrame red: the sim is not paused
+  ---
+  duration_ms: 291.0741
+  type: 'test'
+  ...
+# Subtest: seeded fault turns run1EndsInTheContactFrame red: the end line keeps the old reason
+ok 34 - seeded fault turns run1EndsInTheContactFrame red: the end line keeps the old reason
+  ---
+  duration_ms: 274.9925
+  type: 'test'
+  ...
+# Subtest: seeded fault turns callbackBetweenFramesEnds red: the latch is never read
+ok 35 - seeded fault turns callbackBetweenFramesEnds red: the latch is never read
+  ---
+  duration_ms: 278.1136
+  type: 'test'
+  ...
+# Subtest: seeded fault turns callbackBetweenFramesEnds red: no callback on car 0
+ok 36 - seeded fault turns callbackBetweenFramesEnds red: no callback on car 0
+  ---
+  duration_ms: 289.8487
+  type: 'test'
+  ...
+# Subtest: seeded fault turns callbackTrackGoesOnUnknownEnds red: an unreadable collidedWith in the callback is the track
+ok 37 - seeded fault turns callbackTrackGoesOnUnknownEnds red: an unreadable collidedWith in the callback is the track
+  ---
+  duration_ms: 559.7844
+  type: 'test'
+  ...
+# Subtest: seeded fault turns trackContactGoesOn red: the check reads car 1, not car 0
+ok 38 - seeded fault turns trackContactGoesOn red: the check reads car 1, not car 0
+  ---
+  duration_ms: 275.6392
+  type: 'test'
+  ...
+# Subtest: mutation tally
+ok 39 - mutation tally
+  ---
+  duration_ms: 0.5535
+  type: 'test'
+  ...
+# Subtest: a run whose settings put the player on the grid is refused, and nothing of his is written
+ok 40 - a run whose settings put the player on the grid is refused, and nothing of his is written
+  ---
+  duration_ms: 34.1347
+  type: 'test'
+  ...
+# Subtest: a run that puts the player in a pit box of a track with its own pit lane, off the AI line, is placed
+ok 41 - a run that puts the player in a pit box of a track with its own pit lane, off the AI line, is placed
+  ---
+  duration_ms: 43.7886
+  type: 'test'
+  ...
+# Subtest: every spawn set other than PIT is refused, and so is a session with none
+ok 42 - every spawn set other than PIT is refused, and so is a session with none
+  ---
+  duration_ms: 18.0348
+  type: 'test'
+  ...
+# Subtest: a track with no pit lane, or a pit lane that is a copy of the AI line, is refused
+ok 43 - a track with no pit lane, or a pit lane that is a copy of the AI line, is refused
+  ---
+  duration_ms: 16.7699
+  type: 'test'
+  ...
+# Subtest: the player's box on or near the AI line is refused; at the margin it passes
+ok 44 - the player's box on or near the AI line is refused; at the margin it passes
+  ---
+  duration_ms: 16.1384
+  type: 'test'
+  ...
+# Subtest: a box missing for any car is refused, the player's first
+ok 45 - a box missing for any car is refused, the player's first
+  ---
+  duration_ms: 17.7333
+  type: 'test'
+  ...
+# Subtest: a track whose AI line or models cannot be read is refused, not passed
+ok 46 - a track whose AI line or models cannot be read is refused, not passed
+  ---
+  duration_ms: 32.1668
+  type: 'test'
+  ...
+# Subtest: the installed track named by race.ini is the one checked, with its layout, and a name that leaves the folder is refused
+ok 47 - the installed track named by race.ini is the one checked, with its layout, and a name that leaves the folder is refused
+  ---
+  duration_ms: 12.5914
+  type: 'test'
+  ...
+# Subtest: the launcher refuses a grid start before acs.exe is started, and a pit start passes its dry run
+ok 48 - the launcher refuses a grid start before acs.exe is started, and a pit start passes its dry run
+  ---
+  duration_ms: 101.1849
+  type: 'test'
+  ...
+# Subtest: a run with two AI cars writes CARS=3 and one section per AI car, each with its own driver name, and the gate wants three boxes
+ok 49 - a run with two AI cars writes CARS=3 and one section per AI car, each with its own driver name, and the gate wants three boxes
+  ---
+  duration_ms: 35.5365
+  type: 'test'
+  ...
+# Subtest: two AI cars on a track with boxes for only two cars are refused, and nothing of his is written
+ok 50 - two AI cars on a track with boxes for only two cars are refused, and nothing of his is written
+  ---
+  duration_ms: 17.5006
+  type: 'test'
+  ...
+# Subtest: an AI car count that is not a whole number of at least 1 is refused before anything is written
+ok 51 - an AI car count that is not a whole number of at least 1 is refused before anything is written
+  ---
+  duration_ms: 83.4359
+  type: 'test'
+  ...
+# Subtest: the runner puts the player in the box it is asked for, and the gate measures that box against the AI line
+ok 52 - the runner puts the player in the box it is asked for, and the gate measures that box against the AI line
+  ---
+  duration_ms: 88.9171
+  type: 'test'
+  ...
+# Subtest: a player box that is not one of the run's cars, or sessions that disagree on it, are refused
+ok 53 - a player box that is not one of the run's cars, or sessions that disagree on it, are refused
+  ---
+  duration_ms: 70.3901
+  type: 'test'
+  ...
+# Subtest: the player's box on the pit lane's drive line is refused, as run 1's was; beside it, beyond 3 m, it passes
+ok 54 - the player's box on the pit lane's drive line is refused, as run 1's was; beside it, beyond 3 m, it passes
+  ---
+  duration_ms: 41.4612
+  type: 'test'
+  ...
+# Subtest: the pit lane is measured as an open line: a box beside the gap between its exit and its entry is not on it
+ok 55 - the pit lane is measured as an open line: a box beside the gap between its exit and its entry is not on it
+  ---
+  duration_ms: 7.5074
+  type: 'test'
+  ...
+# Subtest: an installed track with an empty ai/ is refused when no scratch lines are given
+ok 56 - an installed track with an empty ai/ is refused when no scratch lines are given
+  ---
+  duration_ms: 9.6814
+  type: 'test'
+  ...
+# Subtest: with scratch profile and pit lines the installed track passes, measured against them
+ok 57 - with scratch profile and pit lines the installed track passes, measured against them
+  ---
+  duration_ms: 10.8012
+  type: 'test'
+  ...
+# Subtest: the player's box within 3 m of the scratch pit line is refused; beside it, beyond 3 m, it passes
+ok 58 - the player's box within 3 m of the scratch pit line is refused; beside it, beyond 3 m, it passes
+  ---
+  duration_ms: 78.945
+  type: 'test'
+  ...
+# Subtest: the player's box within 10 m of the scratch profile is refused
+ok 59 - the player's box within 10 m of the scratch profile is refused
+  ---
+  duration_ms: 10.3955
+  type: 'test'
+  ...
+# Subtest: the scratch pit line is read open, and the scratch profile closed
+ok 60 - the scratch pit line is read open, and the scratch profile closed
+  ---
+  duration_ms: 23.4698
+  type: 'test'
+  ...
+# Subtest: half a pair, a missing or unreadable scratch line, or a pit line equal to the profile is refused, never passed
+ok 61 - half a pair, a missing or unreadable scratch line, or a pit line equal to the profile is refused, never passed
+  ---
+  duration_ms: 21.9992
+  type: 'test'
+  ...
+# Subtest: place puts the scratch lines into the placed car's data/ for an installed track, and restore takes them out; his track is untouched
+ok 62 - place puts the scratch lines into the placed car's data/ for an installed track, and restore takes them out; his track is untouched
+  ---
+  duration_ms: 72.9195
+  type: 'test'
+  ...
+# Subtest: a track with a layout gets the scratch lines under <track>__<layout>, the driver's track id
+ok 63 - a track with a layout gets the scratch lines under <track>__<layout>, the driver's track id
+  ---
+  duration_ms: 29.5152
+  type: 'test'
+  ...
+# Subtest: place on the installed track with no scratch lines is refused, and nothing of his is written
+ok 64 - place on the installed track with no scratch lines is refused, and nothing of his is written
+  ---
+  duration_ms: 24.6119
+  type: 'test'
+  ...
+# Subtest: scratch lines with no car to carry them, or beside a track the cycle places, are refused before anything is written
+ok 65 - scratch lines with no car to carry them, or beside a track the cycle places, are refused before anything is written
+  ---
+  duration_ms: 20.9481
+  type: 'test'
+  ...
+# Subtest: the launcher judges the installed track against the scratch lines it is given, and refuses it without them
+ok 66 - the launcher judges the installed track against the scratch lines it is given, and refuses it without them
+  ---
+  duration_ms: 135.3136
+  type: 'test'
+  ...
+# Subtest: a run that changes, deletes and adds files is put back to equal, and nothing of his is deleted
+ok 67 - a run that changes, deletes and adds files is put back to equal, and nothing of his is deleted
+  ---
+  duration_ms: 136.0261
+  type: 'test'
+  ...
+# Subtest: a cache file of his the run changes, deletes or re-times is put back equal, with its time
+ok 68 - a cache file of his the run changes, deletes or re-times is put back equal, with its time
+  ---
+  duration_ms: 109.8784
+  type: 'test'
+  ...
+# Subtest: a changed file of his outside cache/ is reported, not touched
+ok 69 - a changed file of his outside cache/ is reported, not touched
+  ---
+  duration_ms: 86.1309
+  type: 'test'
+  ...
+# Subtest: his settings files that AC rewrites, re-times or deletes at its exit are put back equal, with their times
+ok 70 - his settings files that AC rewrites, re-times or deletes at its exit are put back equal, with their times
+  ---
+  duration_ms: 126.2893
+  type: 'test'
+  ...
+# Subtest: a settings-named file of 1 MB or more is not copied, so a change to it is reported, not touched
+ok 71 - a settings-named file of 1 MB or more is not copied, so a change to it is reported, not touched
+  ---
+  duration_ms: 120.4463
+  type: 'test'
+  ...
+# Subtest: a file of his outside the settings folders, or of another kind, is not copied by the snapshot
+ok 72 - a file of his outside the settings folders, or of another kind, is not copied by the snapshot
+  ---
+  duration_ms: 36.3156
+  type: 'test'
+  ...
+# Subtest: place refuses a folder of the same name already in AC, and places nothing
+ok 73 - place refuses a folder of the same name already in AC, and places nothing
+  ---
+  duration_ms: 41.4613
+  type: 'test'
+  ...
+# Subtest: place refuses a track folder of the same name already in AC, and places nothing
+ok 74 - place refuses a track folder of the same name already in AC, and places nothing
+  ---
+  duration_ms: 66.5168
+  type: 'test'
+  ...
+# Subtest: place refuses without a snapshot, and writes nothing of his
+ok 75 - place refuses without a snapshot, and writes nothing of his
+  ---
+  duration_ms: 22.4034
+  type: 'test'
+  ...
+# Subtest: every step refuses while acs.exe runs
+ok 76 - every step refuses while acs.exe runs
+  ---
+  duration_ms: 20.0874
+  type: 'test'
+  ...
+# Subtest: every step refuses while AssettoCorsa.exe runs
+ok 77 - every step refuses while AssettoCorsa.exe runs
+  ---
+  duration_ms: 20.8304
+  type: 'test'
+  ...
+# Subtest: every step refuses while Content Manager.exe runs
+ok 78 - every step refuses while Content Manager.exe runs
+  ---
+  duration_ms: 20.576
+  type: 'test'
+  ...
+# Subtest: every step refuses while dz-world.exe runs
+ok 79 - every step refuses while dz-world.exe runs
+  ---
+  duration_ms: 35.0301
+  type: 'test'
+  ...
+# Subtest: every step refuses while t180-track-builder.exe runs
+ok 80 - every step refuses while t180-track-builder.exe runs
+  ---
+  duration_ms: 18.3789
+  type: 'test'
+  ...
+# Subtest: the INI edit keeps his other keys, his line endings, and adds what is absent
+ok 81 - the INI edit keeps his other keys, his line endings, and adds what is absent
+  ---
+  duration_ms: 0.2236
+  type: 'test'
+  ...
+# Subtest: a restore whose moves cross drives (rename refused with EXDEV) still puts everything back equal, keeping a checked copy of what it moved
+ok 82 - a restore whose moves cross drives (rename refused with EXDEV) still puts everything back equal, keeping a checked copy of what it moved
+  ---
+  duration_ms: 131.6312
+  type: 'test'
+  ...
+# Subtest: a move across drives whose copy differs from its source throws and keeps the source
+ok 83 - a move across drives whose copy differs from its source throws and keeps the source
+  ---
+  duration_ms: 59.6679
+  type: 'test'
+  ...
+# Subtest: place writes the track's pit line into the placed car as pitcsv.js makes it, and restore takes it out with the car
+ok 84 - place writes the track's pit line into the placed car as pitcsv.js makes it, and restore takes it out with the car
+  ---
+  duration_ms: 84.5919
+  type: 'test'
+  ...
+# Subtest: a track with no pit_lane.ai places no pit CSV (the gate refuses it before anything is written)
+ok 85 - a track with no pit_lane.ai places no pit CSV (the gate refuses it before anything is written)
+  ---
+  duration_ms: 30.574
+  type: 'test'
+  ...
+# Subtest: a run with no track to place, or no car, places no pit CSV
+ok 86 - a run with no track to place, or no car, places no pit CSV
+  ---
+  duration_ms: 41.5758
+  type: 'test'
+  ...
+# \# rules mutants: applied 19 / caught 19 / NOT APPLIED 0
+# Subtest: withLineMatchesAC
+ok 87 - withLineMatchesAC
+  ---
+  duration_ms: 646.8691
+  type: 'test'
+  ...
+# Subtest: noLineMovingRuns
+ok 88 - noLineMovingRuns
+  ---
+  duration_ms: 313.7755
+  type: 'test'
+  ...
+# Subtest: noLineParkedStalls
+ok 89 - noLineParkedStalls
+  ---
+  duration_ms: 288.6689
+  type: 'test'
+  ...
+# Subtest: noProfileFires
+ok 90 - noProfileFires
+  ---
+  duration_ms: 280.5668
+  type: 'test'
+  ...
+# Subtest: noProfileNeedsMoreThan5s
+ok 91 - noProfileNeedsMoreThan5s
+  ---
+  duration_ms: 287.9004
+  type: 'test'
+  ...
+# Subtest: noProfileResetsOnABreak
+ok 92 - noProfileResetsOnABreak
+  ---
+  duration_ms: 271.9941
+  type: 'test'
+  ...
+# Subtest: noProfileNeedsCh200
+ok 93 - noProfileNeedsCh200
+  ---
+  duration_ms: 273.9275
+  type: 'test'
+  ...
+# Subtest: noProfileNeverOnRun8
+ok 94 - noProfileNeverOnRun8
+  ---
+  duration_ms: 276.2422
+  type: 'test'
+  ...
+# Subtest: spawnInBoxGoesOn
+ok 95 - spawnInBoxGoesOn
+  ---
+  duration_ms: 282.9957
+  type: 'test'
+  ...
+# Subtest: spawnNotInPitAborts
+ok 96 - spawnNotInPitAborts
+  ---
+  duration_ms: 292.0021
+  type: 'test'
+  ...
+# Subtest: spawnOffItsBoxAborts
+ok 97 - spawnOffItsBoxAborts
+  ---
+  duration_ms: 278.4091
+  type: 'test'
+  ...
+# Subtest: contactCarEnds
+ok 98 - contactCarEnds
+  ---
+  duration_ms: 562.8965
+  type: 'test'
+  ...
+# Subtest: contactTrackGoesOn
+ok 99 - contactTrackGoesOn
+  ---
+  duration_ms: 273.8332
+  type: 'test'
+  ...
+# Subtest: contactUnknownWithEnds
+ok 100 - contactUnknownWithEnds
+  ---
+  duration_ms: 288.6062
+  type: 'test'
+  ...
+# Subtest: contactUnknownDepthEnds
+ok 101 - contactUnknownDepthEnds
+  ---
+  duration_ms: 545.5818
+  type: 'test'
+  ...
+# Subtest: contactStaleWithGoesOn
+ok 102 - contactStaleWithGoesOn
+  ---
+  duration_ms: 272.3291
+  type: 'test'
+  ...
+# Subtest: contactLatchCarEnds
+ok 103 - contactLatchCarEnds
+  ---
+  duration_ms: 541.5971
+  type: 'test'
+  ...
+# Subtest: contactLatchTrackGoesOn
+ok 104 - contactLatchTrackGoesOn
+  ---
+  duration_ms: 275.4546
+  type: 'test'
+  ...
+# Subtest: contactReplayRecords
+ok 105 - contactReplayRecords
+  ---
+  duration_ms: 839.2406
+  type: 'test'
+  ...
+# Subtest: seeded fault turns noLineMovingRuns red: progress only along the line (the rule before this change)
+ok 106 - seeded fault turns noLineMovingRuns red: progress only along the line (the rule before this change)
+  ---
+  duration_ms: 274.3646
+  type: 'test'
+  ...
+# Subtest: seeded fault turns noLineParkedStalls red: no stall check with no line (the interim guard of 12:1x)
+ok 107 - seeded fault turns noLineParkedStalls red: no stall check with no line (the interim guard of 12:1x)
+  ---
+  duration_ms: 269.6231
+  type: 'test'
+  ...
+# Subtest: seeded fault turns noLineMovingRuns red: the odometer never adds
+ok 108 - seeded fault turns noLineMovingRuns red: the odometer never adds
+  ---
+  duration_ms: 277.9594
+  type: 'test'
+  ...
+# Subtest: seeded fault turns noProfileNeedsMoreThan5s red: no profile fires at once
+ok 109 - seeded fault turns noProfileNeedsMoreThan5s red: no profile fires at once
+  ---
+  duration_ms: 269.8497
+  type: 'test'
+  ...
+# Subtest: seeded fault turns noProfileResetsOnABreak red: no profile never resets
+ok 110 - seeded fault turns noProfileResetsOnABreak red: no profile never resets
+  ---
+  duration_ms: 279.3808
+  type: 'test'
+  ...
+# Subtest: seeded fault turns noProfileNeedsCh200 red: no profile ignores channel 200
+ok 111 - seeded fault turns noProfileNeedsCh200 red: no profile ignores channel 200
+  ---
+  duration_ms: 284.581
+  type: 'test'
+  ...
+# Subtest: seeded fault turns withLineMatchesAC red: with the line, progress is the odometer
+ok 112 - seeded fault turns withLineMatchesAC red: with the line, progress is the odometer
+  ---
+  duration_ms: 272.432
+  type: 'test'
+  ...
+# Subtest: seeded fault turns spawnNotInPitAborts red: a player not in its pit goes on
+ok 113 - seeded fault turns spawnNotInPitAborts red: a player not in its pit goes on
+  ---
+  duration_ms: 278.0458
+  type: 'test'
+  ...
+# Subtest: seeded fault turns spawnOffItsBoxAborts red: the distance to its box is never read
+ok 114 - seeded fault turns spawnOffItsBoxAborts red: the distance to its box is never read
+  ---
+  duration_ms: 271.5666
+  type: 'test'
+  ...
+# Subtest: seeded fault turns spawnOffItsBoxAborts red: an unreadable distance goes on
+ok 115 - seeded fault turns spawnOffItsBoxAborts red: an unreadable distance goes on
+  ---
+  duration_ms: 268.4198
+  type: 'test'
+  ...
+# Subtest: seeded fault turns spawnInBoxGoesOn red: the bar is exclusive
+ok 116 - seeded fault turns spawnInBoxGoesOn red: the bar is exclusive
+  ---
+  duration_ms: 264.5972
+  type: 'test'
+  ...
+# Subtest: seeded fault turns contactTrackGoesOn red: a contact with the track ends the run
+ok 117 - seeded fault turns contactTrackGoesOn red: a contact with the track ends the run
+  ---
+  duration_ms: 272.9783
+  type: 'test'
+  ...
+# Subtest: seeded fault turns contactReplayRecords red: a contact with the track ends the run (on the records)
+ok 118 - seeded fault turns contactReplayRecords red: a contact with the track ends the run (on the records)
+  ---
+  duration_ms: 852.6867
+  type: 'test'
+  ...
+# Subtest: seeded fault turns contactUnknownWithEnds red: an unreadable collidedWith is the track
+ok 119 - seeded fault turns contactUnknownWithEnds red: an unreadable collidedWith is the track
+  ---
+  duration_ms: 270.1613
+  type: 'test'
+  ...
+# Subtest: seeded fault turns contactUnknownDepthEnds red: an unreadable depth is no contact
+ok 120 - seeded fault turns contactUnknownDepthEnds red: an unreadable depth is no contact
+  ---
+  duration_ms: 524.7062
+  type: 'test'
+  ...
+# Subtest: seeded fault turns contactStaleWithGoesOn red: a depth of 0 is a contact
+ok 121 - seeded fault turns contactStaleWithGoesOn red: a depth of 0 is a contact
+  ---
+  duration_ms: 268.3775
+  type: 'test'
+  ...
+# Subtest: seeded fault turns contactLatchCarEnds red: the latch is never read
+ok 122 - seeded fault turns contactLatchCarEnds red: the latch is never read
+  ---
+  duration_ms: 536.1958
+  type: 'test'
+  ...
+# Subtest: seeded fault turns contactLatchTrackGoesOn red: a latched track ends the run
+ok 123 - seeded fault turns contactLatchTrackGoesOn red: a latched track ends the run
+  ---
+  duration_ms: 268.6517
+  type: 'test'
+  ...
+# Subtest: seeded fault turns contactCarEnds red: a contact never ends the run
+ok 124 - seeded fault turns contactCarEnds red: a contact never ends the run
+  ---
+  duration_ms: 539.7012
+  type: 'test'
+  ...
+# Subtest: mutation tally
+ok 125 - mutation tally
+  ---
+  duration_ms: 0.4471
+  type: 'test'
+  ...
+# Subtest: a player that started in the box the run asked for passes
+ok 126 - a player that started in the box the run asked for passes
+  ---
+  duration_ms: 9.6274
+  type: 'test'
+  ...
+# Subtest: a player in another box than the one the run asked for is VOID
+ok 127 - a player in another box than the one the run asked for is VOID
+  ---
+  duration_ms: 6.5667
+  type: 'test'
+  ...
+# Subtest: AC saying the player is not parked in its pit is VOID, even standing in a box
+ok 128 - AC saying the player is not parked in its pit is VOID, even standing in a box
+  ---
+  duration_ms: 5.1738
+  type: 'test'
+  ...
+# Subtest: a player that started away from every pit box is VOID
+ok 129 - a player that started away from every pit box is VOID
+  ---
+  duration_ms: 9.8275
+  type: 'test'
+  ...
+# Subtest: a record with no spawn line for the player, or the app's abort at load, is VOID
+ok 130 - a record with no spawn line for the player, or the app's abort at load, is VOID
+  ---
+  duration_ms: 7.2335
+  type: 'test'
+  ...
+# Subtest: a missing record, a record older than the launch, or pit boxes that cannot be read, are VOID, not passed
+ok 131 - a missing record, a record older than the launch, or pit boxes that cannot be read, are VOID, not passed
+  ---
+  duration_ms: 14.8666
+  type: 'test'
+  ...
+# Subtest: a real launch that names no record to check is refused before acs.exe starts
+ok 132 - a real launch that names no record to check is refused before acs.exe starts
+  ---
+  duration_ms: 45.236
+  type: 'test'
+  ...
+# Subtest: after acs.exe exits the launcher reads the record: the player in the box asked for is OK, in another box VOID (exit 6)
+ok 133 - after acs.exe exits the launcher reads the record: the player in the box asked for is OK, in another box VOID (exit 6)
+  ---
+  duration_ms: 260.3743
+  type: 'test'
+  ...
+# Subtest: after acs.exe exits, a run the app ended on contact with car 0 is RUN ABORTED (exit 7), with the frame and the abort line
+ok 134 - after acs.exe exits, a run the app ended on contact with car 0 is RUN ABORTED (exit 7), with the frame and the abort line
+  ---
+  duration_ms: 177.6687
+  type: 'test'
+  ...
+# Subtest: the dry run names the record the check would read and reads nothing
+ok 135 - the dry run names the record the check would read and reads nothing
+  ---
+  duration_ms: 50.8422
+  type: 'test'
+  ...
+1..135
+# tests 135
+# suites 0
+# pass 134
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 13802.522
+exit 0 

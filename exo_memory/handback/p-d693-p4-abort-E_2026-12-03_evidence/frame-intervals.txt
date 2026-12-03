@@ -1,0 +1,3 @@
+$ node -e "<frame intervals of car 1 A lines, and the first car-0 contact>" (run in harness/ at 6366032ec)
+runs/ls4ctl-contact-cut | A lines 953 from 262.200 to 264.199 | frame interval p50 0.0020 s, p99 0.0030 s, max 0.0140 s | first car-0 collision 263.457 with an AI car collision in the same frame: true | on an A-line frame: true
+runs/run1-contact-cut | A lines 1866 from 11.400 to 13.400 | frame interval p50 0.0010 s, p99 0.0020 s, max 0.0030 s | first car-0 collision 12.447 with an AI car collision in the same frame: true | on an A-line frame: true
