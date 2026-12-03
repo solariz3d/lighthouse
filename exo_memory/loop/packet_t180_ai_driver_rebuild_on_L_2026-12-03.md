@@ -1115,3 +1115,36 @@ over from the spawn area to the side" and "to avoid collisions and mishaps".
   the command and the car has almost no drag) is weaker for it. The published columns settle it.
 - **Bears on the librarian's line for run 8:** the model's fall is "heavier than gravity"; B's line 1 measures car 1's own fall, so
   where it lands and why are read together.
+
+## Ruled 06:0x, at his word: a real track with a jump (L-S1), prepared while the ladder's jump runs
+
+His words, 05:57 (`briefs/t180_export_ai_line.md`; the track's name is replaced by its label): "it was fast, i think it works on ovals,
+i think we should try a real track with a jump, and see what it does, [L-S1] is a long track, but good, if it can manage that it
+can do anything".
+- **What L-S1 is** (checked on L by the librarian, names in the local key): another author's track, 21,768 m, 26 pit boxes,
+  installed. **Its `ai` folder is empty**, so it has no AI line. It has no builder document, so the builder cannot export a
+  speed profile for it.
+- **What exists for it on L:** a walk of its road surface from 2026-09-27, `C:\Users\zackn\Downloads\track_study\` (the file for this
+  track: 5,212 stations with a centre point, the road's up vector, width and both edges; 20,965 m walked; closed), with
+  `ARCHITECTURE.md` and `FINDINGS.md` beside it. Also 4 saved tunes of his for this track, a ghost lap, and two replays from
+  2026-03. This is the route the plan's test set names: "lines for both would come from his laps or the road surfaces, local only".
+- **Run 8 (the ladder's 30 m jump) goes first, as ruled.** It is ready, its geometry is known, and it measures the flight.
+- **A, now, tier check-it, everything in scratch and nothing of the track's geometry in any repo:**
+  1. read the study's two notes and say what a station is, how it was made, and how a gap in the road (a jump) shows in it;
+  2. make a profile CSV for L-S1 from the stations with the builder's model: the centre line resampled at 1 m of its own length,
+     speeds from the surface's normal and the line's own curvature (as `offset.js` does), B's three conditions met and shown;
+  3. **the jumps:** list every place the road is missing under the line, with the gap and the drop as far as the stations give
+     them, and say for each whether the model can set a take-off window there. Where it cannot, say so; his own lap is then the
+     source for that lip's speed;
+  4. a check against him: the profile's lap at skill 1.00 beside his best recorded lap on this track, if one of his files gives it;
+  5. say whether the 837 m between the walk's 20,965 m and the track's stated 21,768 m is the walk's or the listing's.
+  Ring the librarian with the CSV's path, sha256 and what is not known.
+- **E, a read first, after run 8:** what AC needs to put an AI car on a track with an empty `ai` folder (does it load, does it
+  crash, does the car spawn in a pit box), from its own D-side reads and the SDK. If an AI line file is needed, A writes one
+  from the same stations with the builder's writer, and E's harness places it for the run and takes it out again under the same
+  compare.
+- **Registered before any run on L-S1, the librarian's:** car 1 completes a lap of L-S1 at skill 0.60 without leaving the road
+  outside the jumps. **If it cannot, the first place it leaves is read against the stations there** (their spacing is about 4 m and
+  their width is the walk's, not measured by a car), before the driver is blamed.
+- The model's car is the builder's as it stands (970 km/h, thrust 1.2). His tunes for this track are on L; they are not used
+  until P8.
