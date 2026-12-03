@@ -126,3 +126,4 @@ Hand-back `handback/p-d677-t180-internal-P_2026-11-24.md` (git-blob 25c8a5f7, re
 - 2026-12-03 04:39 (L), during run 1d (his stock car on the stock AI, the crash split): "the car is bricked but it went over 40 seconds, it isnt even driving, will go straight off. something changed from the run when it drove its lap"
 - 2026-12-03 04:46 (L): "also for the next test put the asphalt on" (already in the run 1e ruling: F1 with the builder's asphalt).
 - 2026-12-03 04:54 (L), after run 1e (the local car with the installed draw files, asphalt): "it went well. I let it do lots of laps. Lol one time i reset and it rammed the fuck outta me was funny"
+- 2026-12-03 04:54 (L), on the driver in run 1e: "it is very slow though and could take more of an outside line with speed straightening up a little, but it is super consistent at current pace"
