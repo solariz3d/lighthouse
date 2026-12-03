@@ -207,3 +207,20 @@ NEXT: chair sends run 2 when B and E have both rung green; A is free.
 - E's correction to run 1: the time-only files are five `sol_*` (four `settings.ini`, one `presets.ini`) plus `last_used.json`. The total of 7 stands.
 OUTPUT → NEXT: unchanged — run 2 now waits on B's pit exit alone.
 NEXT: chair sends run 2 (box=0, A's new 2b, R2 as registered, cycle at 703ddac84) when B rings its pit exit green.
+
+## Collated 14:2x: B's pit exit (`handback/p-d693-p4-pitexit-B_2026-12-03.md`, git-blob bf0c8d37 matches): GREEN offline
+- **The cause of run 1's turn-back is found at the command level.** The car crept backward a few cm in its box. The driver's steering frame is the velocity, so the frame turned round with the creep and the steer flipped from -1 to +1 (T7: forward creep -1.000, backward +0.416).
+- **`carout-pit`** (on `carout-rx`; script `e0051ad80f8dd7c4`; clone d8e6af7, local):
+  - reads a pit line from a CSV in the car's `data/` (car scripts cannot open `ai/`: `rules.json:17` withoutIO; no pit-spline reader for car scripts);
+  - leaves its box along it in the lane's order, steering by the chassis whenever the velocity points backward;
+  - drives at 60 km/h or the pit limit, merges onto the profile, and restarts the exit after a put-back.
+- **Test on run 1's record:** red on `carout-rx` 16/32, green on `carout-pit` 32/32 (at most 2.00-3.13 m off the pit line, merge in 8-9 s); seeds 13/13. Limit named by B: the kinematic model has no slip or creep, so the reversal is covered at the command (T7, T4b), not reproduced.
+- **Registered for run 2 (B's P1-P5, adopted beside R2):** the log's pit-line lines; 209 = 6 until the merge; steer within ±0.3 for the first 1 s; never more than 1 m back along the lane; |206| ≤ 5 m in the exit. Unwelcome: P5 above 3.5 m or P3 fires, after which the next step is the exit's steer gain on the real car. **E's scorer must know that 205/206 are the PIT row and offset while 209 = 6.**
+- B's correction: `final141` carries no CSV in `data/`; the harness places the profile per run (my "Ruled 13:5x" line was wrong).
+- **Found in passing (B §7, read, not run):** the put-back's settle-and-wait sits inside the release branch, so it runs only on the releasing step. Inferred: dead in every car since `carout-putback`. The pit exit does not depend on it (T8 passes).
+
+## Ruled 14:2x
+- **E: `place286.js` places the pit line**, as B proposed: when the track has `ai/pit_lane.ai`, write `pitcsv.js`'s CSV to `data/t180_pit_<track name>.csv`, recorded so restore removes it. Done in the harness rather than the export, so any track with a pit line works and A's exports stay as they are. Test first: a track with no `pit_lane.ai` places none. Then **run 2:** `final141pit`, A's new 2b, box 0, cycle at E's tip; scored on R2 and B's P1-P5.
+- **B, in parallel, not in run 2's car:** the dead put-back settle (§7), test first, as a new car folder. It goes into the car after run 2 is scored.
+OUTPUT → NEXT: changed — B's fix needs the harness to place a second file, so run 2 waits on one small E change.
+NEXT: chair sends E the pit-CSV placement and then run 2 now; B the put-back settle fix in parallel; run 2 launches when E's placement test is green, gated on acs.exe and CM = 0.
