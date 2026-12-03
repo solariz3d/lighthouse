@@ -1512,3 +1512,44 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
 - **For B, with this line:** A's question ("Collated 06:1x: L-S4's profile"): on `air` rows, which lie on the chord and not the
   car's arc, does the driver skip the pull to the line, "off the line" and the tow? And C's finding: the AI's copy halves the jet
   in the air; his installed car does not.
+
+## Collated 06:2x: his flight over L-S4's first jump (P, `handback/p-l286-ls4-flight-P_2026-12-03.md`, git-blob f99e49d9, 157 lines; read whole)
+
+- **What his files on L carry:** the ghost lap is 889 samples of nine 4×4 matrices (the body, four wheels, four hubs): position
+  and full orientation, nothing else (64 + 889 × 576 = 512,128 B, the file's size). The lap is 1:54.723. The telemetry file is
+  3,999 × 20 B of zeros. **His throttle and brake are in neither file.** His pitch is.
+- **The first jump is at 6.7 s into the lap** (he remembered 10 to 20 s). From the ghost (P's §3 table):
+  - he leaves the lip at **484 to 486 km/h, the body +7.8° nose up**;
+  - he is in the air **about 0.9 s** over **120 to 135 m**, and rises **5.1 m** above the lip;
+  - **the nose falls steadily from +7.8° to −14.5°**, about −25° a second, and sits 4 to 11° under the flight path throughout;
+  - the body comes down at **3.9 to 5.1 g**;
+  - at touch-down the flight path is at −8.7° on a road that falls about 7°: the path meets the road within about 2°;
+  - **his speed rises in the air, 486 → 495 km/h.** inferred by P: the throttle is on. Not measured.
+- **The walk misreads this jump.** Its marker gives the landing as a road far below (22 to 36 m under the flight). He lands on a
+  road about level with the lip, which the walk reaches 2,750 m later and drives the other way.
+- **The lap's five flights** (P's §4): lips at 484, 332, 399, 322 and 333 km/h; 0.8 to 1.5 s in the air; the nose goes down in
+  every one (to −9° to −28° at landing); 2.1 to 5.1 g down. On the third the nose comes back up before landing. inferred by P: a
+  control input.
+- P's three corrections of its own method are in its §6.
+
+## Ruled 06:2x: L-S4's walk is wrong after its first jump, so A's L-S4 profile is not driven; the line comes from his ghost lap
+
+- **Surfaced late by the librarian, and it is this seat's miss:** the study said so itself. `C:\Users\zackn\Downloads\track_study\FINDINGS.md:218`:
+  "The [L-S4] jumps (drops up to 41 m) have no replay to confirm them", and `:215-217` records the same error on another track
+  ("landed on a road below that ran the other way"). Its table (`:186-199`) has a replay check for L-S1 ("99%, forward") and
+  none for L-S4. The librarian quoted `:218` at 06:1x and did not hold A's L-S4 profile against it.
+  - **So what he was told at 06:15 is wrong:** "the model says to take off between 199 and 250 km/h. It's a big drop". The window
+    was computed to a landing he does not use. He takes that lip at 485 km/h.
+- **`ls4_profile.csv` is not driven.** Its route follows the walk, and its windows at jumps 1 to 6 are to the walk's landings.
+  **L-S1's route stands** (the study's replay check).
+- **P, after its item 5:** the driven line of L-S4 from his ghost lap, in scratch: each sample's point on the road, the road's
+  normal and width where a walk station matches (826 of 889 do), the five flights marked, and his speed. A's script takes it in
+  place of the walk.
+- **A, when it replies cleanly, in this order:** the ladder's 786.9 (short); L-S1's lip CSV (it gates the L-S1 run); then L-S4's
+  profile from P's driven line, with his five lip speeds as the take-off speeds.
+- **For C's design:** P's §3 table is the reference trace. The target is his: the nose taken down steadily, about 25° a second
+  here, so the flight path meets the landing road within a few degrees.
+- **The librarian's (j2) for L-S1 keeps its wording and loses one of its three reasons.** "Its fall is heavier than his" does not
+  hold: his own falls run from 3.17 g (L-S1, 555 km/h) to 3.9 to 5.1 g (L-S4, 485 km/h), and car 1's was 3.9 to 4.1 g.
+- **His throttle through the air is in no file on L.** The sources are a replay on D (asked in the handoff) or one pass by him
+  with E's recorder, which now records every car's turbine. The first jump is 6.7 s into the lap. Put to him.
