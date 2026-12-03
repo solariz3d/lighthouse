@@ -1056,3 +1056,42 @@ over from the spawn area to the side" and "to avoid collisions and mishaps".
 - **Open, the librarian's, for a later read:** which rescue the released AI should use. With the default, AC's move wins at about
   5 s and the car goes to the start straight. With the option on, the tow alone puts the car back near where it left. Whether
   an exported track or a car can carry that option for its users is not read.
+
+## Collated 05:5x: run 6 (E, "ADDED 11:5xZ (run 6)", git-blob f4e96045; read whole), and the published commands (B, `handback/p-l286-publish-B_2026-12-03.md`, git-blob fc50a8d2, 85 lines; read whole)
+
+- **E's report agrees with the librarian's read and is the master for the figures.** All 10 laps driven, 0.50 to 0.90; no leave,
+  stuck, tow or touch; `end reason=laps`; restore SAME and SAME. **Both of the librarian's lines HOLD:** (i) 0.174 and 0.177 at 0.70
+  against run 5's 0.811 and 0.799; (ii) both ends held at 0.75 and 0.80 with ground in every sample.
+  - **The librarian's table above is one lap out:** it cut laps by distance from the grid, not by AC's laps. E's per-skill figures
+    for the largest |`lat`| are 0.116, 0.132, 0.146, 0.160, 0.177, 0.194, 0.212, 0.229, 0.251 (0.50 to 0.90). What he was told
+    (0.13, 0.19, 0.21, 0.25) is within 0.02 of them.
+- **New, measured for the first time (the recorder's `hdg` and `vdir` columns, 29 of 29 tests, seen red):** **the slide angle
+  between where the car points and where it travels is 25° median at 0.50 and about 42° from 0.80 on, with peaks from 35° to 84°.**
+  inferred by E: the car goes round the turn sideways, more so as the pace rises, and stays on the road.
+- **The speed in the ends stops rising above 0.85:** median 398.9 km/h at 0.85 and 397 to 401 at 0.90 (target 447), about 6.1 g;
+  the lap's ratio to the profile steps from 1.070 to 1.119. Not explained.
+- **B's oscillation line fires as worded on 2b's straights, on `steer`** (0.12 to 0.15), and so did the old law in run 5 (0.094 to
+  0.143); |`lat`| on the straights is now at most 0.049. inferred by E: 2b's 250 m straights are mostly the turn's run-out; the
+  oval's are where that line was written to be read. B's line 2 did not fire (0 samples; run 5 had 9 to 61 a lap).
+- **The published commands (B):** the driver writes ten values each physics step to `Data.controllerInputs[200..209]`
+  (`ac_car_cphys/lib.lua:9127`), and an app reads them at `ac.getCarPhysics(1).scriptControllerInputs` (`ac_apps/lib.lua:3878`):
+  200 layout version, 201 gas, 202 brake, 203 steer, 204 target speed, 205 the CSV row, 206 the offset from the line in metres,
+  207 the tow's state, 208 the skill, 209 the mode (4 is "in a flight"). The car is **`carout-pub`**, one file off `carout-steer`:
+  `data/script_opponent.lua` sha256 `ea4e06d4dc922f26` (900 lines). Checks green; a seeded misnamed method survived B's name check,
+  so B added a check for it (`tools/selfcalls.js`), which catches it. Three registered lines for the first run with the columns
+  (its §5).
+
+## Ruled 05:5x: the jump (run 8) is driven on `carout-pub` with the driver's own columns in the record
+
+- **Run 7 is running on `carout-steer`, as ruled.** Nothing changes for it.
+- **E, between run 7 and run 8:** the app reads channels 200 to 209 and records them as new columns for car 1 (skipped unless
+  channel 200 reads 1), with its own checks, tier check-it. **Run 8 then uses `carout-pub`.** Why here: no jump has ever been
+  driven, and channel 209 says when the driver believes it is in a flight, 204 what speed it wanted at the lip, 201 and 202 what
+  it asked for. Tonight three readings went wrong on columns that were not the driver's own.
+  - If E's checks are not green within about 15 minutes of run 7's compares, run 8 goes on `carout-pub` without the new columns.
+    The writes move nothing, so the car is the same either way.
+  - B's three lines for the published columns are scored on run 8.
+- **B builds the put-back handling on `carout-pub`,** not on `carout-steer`, so there is one line of cars.
+- **B, after the put-back car, a read:** the slide angle and the plateau in run 6 (and run 7's record): is 25° to 42° of slide
+  what the head's drift controller asks for at these commands, and is the plateau near 6.1 g the wheels' scrub against the thrust.
+- **For him:** whether a car going round a turn at 40° of slide looks right is his eye's to judge; he watched run 6.
