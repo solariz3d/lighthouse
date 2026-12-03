@@ -411,3 +411,11 @@ NEXT: chair sends E the L-S4 control run now, when acs.exe and CM are 0; B score
 4. **The flick run is not launched.** It cannot meet F0 from the box: his lip needs a run-up of about 1,330 m at this car's acceleration, so the test is jump 1 on a second lap, which needs (3) first. It is re-registered then.
 OUTPUT → NEXT: changed — the AI touched his car, so the abort and the still-car settle come before any run; the flick waits on a completed L-S4 lap.
 NEXT: chair sends E (1), B (2 then 3) and C (3, jump 2 by the flight model) now, all offline; any further L-S4 run when (1) and (2) are green on this record and (3) has named the stops.
+
+## Collated 16:1x: Ruled 16:0x item 1, the abort on contact (E, `handback/p-d693-p4-abort-E_2026-12-03.md` at 10840a937, git-blob 5fdfa1c4; clone 6366032ec, local): GREEN offline
+- **Every frame, before anything else**, the app reads car 0's `collisionDepth` and `collidedWith`, plus an `onCarCollision` latch. On a contact with a car, in that same frame, it pauses (`tryToPause`), writes `contact_abort` and `reason=contact`, and calls `shutdownAssettoCorsa`. A track contact does not abort; an unknown counts as a car. There is no setting: every run on every track has it. The launcher reports `RUN ABORTED`, exit 7.
+- **Red, then green on real records:** the whole app, run under LuaJIT on slices of the control record and run 1's, shuts down at 263.457 and 12.447, the frames of the first touch (red on the old app: never). Tests 134/135 (1 skip, older); mutants: contact 7/7, rules 19/19, gate 70/70.
+- **Bound:** one app frame (2 ms median, 14 ms max on these records). Not measured, needs AC: whether the pause stops physics before the next step, and how long AC takes to close. Registered for the first run carrying it: abort in the frame of the first car contact, no sample after, and AC closed within a second.
+- E's own catch: the first fixtures carried track names. The scan found them, they were recut, and the local commit was amended. Nothing pushed carried them.
+OUTPUT → NEXT: unchanged — the abort is green; B's settle and the stop reads (B, C) are still owed.
+NEXT: chair holds every L-S4 run until B's still-car settle is green on the control record and B and C have named the stops.
