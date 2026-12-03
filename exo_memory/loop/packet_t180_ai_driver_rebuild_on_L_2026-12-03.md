@@ -1747,3 +1747,27 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
 - **So the first L-S1 run's sweep is amended: base 0.60, step 0.05, max 0.70, LAPS 3** (0.60, 0.65, 0.70; about 171, 158 and
   147 s), in place of 0.60 to 0.80. It brackets his own pace. At 0.80 the AI would lap 18% under his best, on a model whose
   pace no car has shown on a real track. The registered lines are unchanged (they read at 0.60).
+
+## Collated 06:2x: E's app and scorers without an AI line (E, "ADDED 12:4xZ", git-blob 613be810; the section read whole)
+
+- **E built the heavier version before the lighter ruling reached it, and it is green, so by "Amended 06:2x" it is the one used.**
+  The app is `e_l286_harness.lua` sha256 `6da3c7ced7f24d3c`, 312 lines (the librarian's own `sha256sum`: the same).
+- **Stall with no line:** one pure Lua function; with a line, progress is along it as before; with none it is the car's odometer.
+  Shown red by E on both records (the old rule fails on a moving car with the spline at 0; the interim skip fails on a parked
+  car); seeded faults 7 caught of 7. With a line, it reproduces run 7's own stall events within 1.2 s.
+  - **How it runs off AC on L:** L has no Lua, so `tools/luarun.ps1` loads the LuaJIT that OBS ships (`lua51.dll`), read-only.
+    Nothing is installed. **The tests depend on OBS being installed on L** and are machine-local.
+- **Scorers by position** (`tools/locate286.js`): nearest CSV row with a hint from the last row; `lat_m` across the line and
+  `off_m` in 3-D (which holds on inverted road, where `lat_m` reads 0). With a line, score8 and score6 give the same figures as
+  before.
+- **A new end reason, `no_profile`:** channel 209 at 0 with channel 200 at 1 for more than 5 s ends the run.
+- **The librarian's own run, one each, AC not running (tested in the command):** `rules286.test.js` 16 pass, 0 fail;
+  `locate286.test.js` 10 pass, 0 fail. E's 61 of 61 across the four other files was not re-run.
+- **E's correction of its run-8 section, and one open question closed:** by position the ground is lost at row **1802** and found
+  at **1854** (not 1793 and 1857), on all four crossings: 2 m past the lip row, 1 m before the CSV's last air row. "Why ground
+  is lost at row 1793, 7 m before the lip row" was the progress mapping, as E had marked it inferred. The collation's rows
+  ("Collated 06:1x: run 8") are corrected by this line.
+- **E's finding, not changed:** after a frame hitch a stall can be read up to about 10 s late; the `stalled` end comes later by
+  as much, never sooner. Left as it is.
+- **The first L-S1 run's conditions, as they stand:** the lip CSV (met); the app, now `6da3c7ced7f24d3c` (met); run 9's line (a)
+  (open, on B's run-up car). The sweep is 0.60 / 0.05 / 0.70, LAPS 3 ("Ruled 06:2x ... brackets his own pace").
