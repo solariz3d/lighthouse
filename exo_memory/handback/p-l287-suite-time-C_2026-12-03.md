@@ -14,7 +14,7 @@ whole at room a6428bdf0. Read-only:
   - f4df27f is not an ancestor of 2406936, but its test tree differs from 2406936's in one line: the B4 anchor in `app/test/core-bank-carry-mutation.test.js`.
     checked: `git diff --stat f4df27f 2406936` → that file, plus CHANGELOG, README and the three version files.
 - **The real grouping (item 1).** A mutation set is one harness file (`*mutation.test.js`, test/ and app/test/): **43 sets, 1,380 rows, 5,460 s = 51.2%**.
-  - The librarian's grouping by name gave 1,320 rows, 4,854 s (45.5%). The difference is the rows inside harness files whose names are not "mutant…", mostly per-file CONTROL rows and setup rows.
+  - The librarian's grouping by name gave 1,320 rows, 4,854 s (45.5%). The difference: 64 rows (618 s) in the harness files fall outside the name rule. They are 23 `CONTROL: …` rows (the upper-case form the rule's "control: the unmutated" does not take), 38 harness crash-guard rows ("a crashed inner run reads NOT TESTED …"), and 3 others. The rule also took 4 `test/platform_test.test.js` rows titled "mutation: …". 1,380 − 64 + 4 = 1,320. checked: `rows.json`.
   - Rows outside the harnesses that name a mutation or control: 9, summing 0.3 s. They are in-process checks, not sets.
 - **0.4.43's reach (item 2).** 24 files changed in 2406936..ccd7791. Two readings of "guards", and they land on opposite sides of the registered 80%:
 
@@ -35,8 +35,8 @@ whole at room a6428bdf0. Read-only:
   - inferred: that is rare. Nothing here measured it, and only running the skipped sets on a release that touches their closure can.
   - **The packet's sentence "it can only change its answer when the test file or the code it guards changes" holds only if "code it guards" means the closure.** That is the ruling step 2 needs before it is built.
 - **The 20 slowest non-mutation tests (item 3): 1,493 s summed**, 28.7% of the 5,208 non-mutation seconds. §3 gives one line each.
-  - **2 overlap substantially:** the two whole ELYSIUM exports with the final-scene check (rows 1 and 3).
-  - **6 overlap in part:** the bytes half of the page export, two contrast rows, the labels row, the menus row, E5(c).
+  - **8 overlap another test in part.** Two of them, rows 1 and 3, export the same ELYSIUM fixture whole with the same final-scene check: 271 s, of which one export could be saved (inferred).
+  - None is fully proven elsewhere.
   - **12 prove something nothing else does.**
 - **Unmapped (item 4): 0 sets.** Every harness has at least one file its anchors sit in. §4 says where the map is soft.
 
@@ -105,9 +105,11 @@ How each column was got:
 
 ## 2. Against 0.4.43 (item 2)
 
-- checked: `git diff --name-only 2406936 ccd7791` → 24 files. 10 can reach a set:
-  - `fromwords.js`, `layouts.js`, `ailine.js`, `trackfiles.js`, `lightmap.js`, `lightthumb.js`, `softcanvas.js`, `underskin.js`, `passclear.js`, `app/menubar/items.js`;
-  - six test files: `export-isolated.test.js`, `export-isolated-page.test.js`, `export_apron.test.js`, `ailine_vertical.test.js`, `ailine_vertical_mutation.test.js`, and the new `export_apron_low_side.test.js`/`export_apron_level.test.js` (no set runs these two).
+- checked: `git diff --name-only 2406936 ccd7791` → 24 files:
+  - 10 source files: `fromwords.js`, `layouts.js`, `ailine.js`, `trackfiles.js`, `lightmap.js`, `lightthumb.js`, `softcanvas.js`, `underskin.js`, `passclear.js`, `app/menubar/items.js`;
+  - 8 test files: `export-isolated.test.js`, `export-isolated-page.test.js`, `export_apron.test.js`, `ailine_vertical.test.js`, `ailine_vertical_mutation.test.js`, `trackfiles.test.js`, `export_apron_level.test.js` and the new `export_apron_low_side.test.js`.
+    - No set runs the last three.
+  - 6 docs and version files; no set reads them.
 - **Direct, by changed file** (`extra.txt`): `fromwords.js` 6 sets / 1,580 s; `export-isolated.test.js` 1 / 553; `export_apron.test.js` 3 / 449; `underskin.js` 1 / 303;
   `passclear.js` 1 / 139; `ailine.js`, `layouts.js`, `ailine_vertical*.test.js` 1 / 74.
 - **The 10 directly reached sets:**
@@ -149,7 +151,7 @@ checked: `slow20.txt` (titles shortened here). "Already proven" means another te
 | 20 | 38.4 | `texture-page.test.js` row 10 | every dialog reads 4.5:1 on its own pixels in every look, its buttons first | no (dialogs only here). |
 
 - Sum: 1,493 s of the 5,208 non-mutation seconds.
-- 8 of the 20 are headless-Chrome page rows: sound-bands ×5, texture-page ×5, export-isolated-page. Together 731 s.
+- 11 of the 20 drive headless Chrome: sound-bands ×5, texture-page ×5, export-isolated-page. Together 770 s. preview-lod-frame (row 11) is a frame-time row on a GPU (inferred: Chrome too).
 
 ## 4. What I could not map, plainly
 
@@ -171,6 +173,14 @@ checked: `slow20.txt` (titles shortened here). "Already proven" means another te
 - **Not answered:** whether a skipped set's "caught" would actually have changed on 0.4.43. Only running them can say (the packet's run 1, not this step).
 
 ## 5. Corrections
+
+- **The first commit of this hand-back (234e16fb) carried four errors,** corrected in the next commit:
+  - it put the librarian-grouping difference down to "mostly CONTROL rows and setup rows" (it is 64 rows, 38 of them crash guards);
+  - it counted 0.4.43's test files as six (8);
+  - it counted the Chrome rows as 8 and 731 s (11 and 770 s);
+  - it split the 20 as 2 substantial + 6 partial overlaps (it is 8 partial, none full).
+
+  My correction script did not match the file's text, and I committed before checking that it had run.
 
 - The Bash tool collapsed `\\` in `map.js` (the escape class, the template wildcard, the TAP's `\#`). It was fixed with the Edit tool and `String.fromCharCode(92)` before any output was read.
 - `sets.js` first matched `[^/]+mutation` and missed `app/test/mutation.test.js`. Fixed to `[^/]*` in `sets2.js`; 43 harnesses.
