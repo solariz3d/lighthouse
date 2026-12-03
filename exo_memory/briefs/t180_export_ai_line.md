@@ -128,3 +128,5 @@ Hand-back `handback/p-d677-t180-internal-P_2026-11-24.md` (git-blob 25c8a5f7, re
 - 2026-12-03 04:54 (L), after run 1e (the local car with the installed draw files, asphalt): "it went well. I let it do lots of laps. Lol one time i reset and it rammed the fuck outta me was funny"
 - 2026-12-03 04:54 (L), on the driver in run 1e: "it is very slow though and could take more of an outside line with speed straightening up a little, but it is super consistent at current pace"
 - 2026-12-03 04:56 (L): "is it possible for the AI to be reactive to other drivers AI and player based?"
+- 2026-12-03 04:57 (L), after run 1e: "if you look at the two semi fast laps i did you can see closer to my pace, not as locked in on my laptop but u can still see my line"; then "or did i have to save the replay itself for you to see the telemetry? Dangit" (No replay is needed: the recorder samples both cars every 0.1 s.)
+- 2026-12-03 04:58 (L), on the AI reacting to traffic: "but see in t-180s, sometimes it is better to stay on the track then fly off to avoid traffic"

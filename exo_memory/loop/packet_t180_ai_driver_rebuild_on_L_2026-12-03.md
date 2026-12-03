@@ -380,3 +380,28 @@ Track A is not on L, and B was never a builder track. So the first runs are thes
   order of "Ruled 04:3x", each with the sweep. B's lift window for the oval is built after run 3, not into this car.
 - **Later, named:** the driver reacting to other cars (his question, 04:56). A reader's design note is being written to
   `research/t180_driver_reacts_to_other_cars_2026-12-03.md`.
+
+## Read 04:5x by the librarian: his own laps in run 1e's record (one `node -e` over `runs/run1e-f1-rec`, car 0)
+
+His words, 04:57 (`briefs/t180_export_ai_line.md`): "if you look at the two semi fast laps i did you can see closer to my pace ... u can
+still see my line". No replay is needed: the recorder samples both cars every 0.1 s.
+- **His clean flying lap** (270.278 to 285.459 s): **15.181 s,** average 354 km/h, 232 to 507 km/h, no events, wheels outside 0.
+  The two laps before it (25.709 and 27.443 s) each hold a stop and a flight off the road.
+- **The AI's clean lap** (254.599 to 277.447 s): 22.848 s, average 235 km/h, 137 to 370 km/h.
+- **Across the road** (`lat`, a fraction of the half-width; both run to the same side of the centre): his median is 0.46, from −0.26
+  to 0.66; the AI's is 0.23, from −0.10 to 0.38.
+- **By tenth of the lap, median km/h and `lat`:**
+
+| tenth | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| him, km/h | 419 | 476 | 263 | 306 | 369 | 450 | 487 | 375 | 340 | 326 |
+| the AI, km/h | 224 | 277 | 186 | 212 | 280 | 334 | 358 | 284 | 213 | 164 |
+| him, lat | 0.37 | 0.36 | 0.53 | 0.47 | 0.09 | −0.18 | 0.32 | 0.50 | 0.54 | 0.63 |
+| the AI, lat | −0.02 | −0.02 | 0.23 | 0.24 | 0.23 | 0.18 | 0.14 | 0.30 | 0.28 | 0.26 |
+
+- inferred: at 1.06 times the profile's time, the AI would lap in 15.2 s at a skill near 0.92 (21.52 × 0.61 × 1.06 / 15.18). So the
+  sweep of run 3 passes his lap's pace around its seventh or eighth lap, if the car holds.
+- **For the racing line (P1b, later):** his line uses the road from −0.26 to 0.66 of the half-width and crosses the centre once; the
+  AI holds 0.14 to 0.30 in the same stretch. This is the first reading of his line on a track the builder made.
+- **His rule for traffic, 04:58:** "in t-180s, sometimes it is better to stay on the track then fly off to avoid traffic". Passed to
+  the reader writing `research/t180_driver_reacts_to_other_cars_2026-12-03.md`: staying on the road ranks above avoiding a contact.
