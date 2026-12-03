@@ -2321,3 +2321,6 @@ yet rung). The rest of that section stands, except that the capped-grip lap move
   5.2° between the lip and the landing with nothing pressed. Read against the design's §2 before R0.
 - **E, with the read ruled at 06:5x** (what AC's AI does for a car in a pit box on a track with no pit-lane line): the two
   runs above are the evidence to start from. A's re-exported tracks have a pit lane; the drift runs use those.
+- **Added 07:0x:** C's ring for its grip read was delivered at 07:01 with git-blob b463aec6, the version collated in
+  "Collated 06:5x: grip, from three sides" (tested in the command that wrote this line). Its NEXT (a grip limit in the AI
+  car, the profile, or both) is answered there: both are named for P9 and neither is ordered until A's capped-grip lap is in.
