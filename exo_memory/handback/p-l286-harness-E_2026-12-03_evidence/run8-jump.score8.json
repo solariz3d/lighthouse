@@ -1,0 +1,206 @@
+{
+ "published": {
+  "B1_ch200_not_1": {
+   "samples": 0,
+   "first_t": null,
+   "fires": false
+  },
+  "B2_steer_vs_ch203": {
+   "samples_mode1": 1409,
+   "over_001": 391,
+   "max_diff": 0.12900000000000003,
+   "fires": true
+  },
+  "B3_ch207_zero_in_tow": {
+   "tow_spans": [],
+   "samples_in_spans": 0,
+   "zero": 0,
+   "fires": false
+  },
+  "modes": {
+   "1": 1409,
+   "2": 114,
+   "4": 12
+  }
+ },
+ "lip_row": 1800,
+ "lip_profile_kmh": 808.3,
+ "csv_air_rows": "1801-1855",
+ "window": [
+  786.9,
+  970
+ ],
+ "csp_offset_s": 4.4750000000000085,
+ "sweep": [
+  "1:0.8",
+  "2:0.9",
+  "3:1",
+  "4:1",
+  "5:1"
+ ],
+ "end": "reason=laps",
+ "crash": 0,
+ "laps_done": [
+  "lap=1;ms=40170",
+  "lap=2;ms=35410",
+  "lap=3;ms=34070",
+  "lap=4;ms=34095"
+ ],
+ "crossings": [
+  {
+   "lap": 1,
+   "skill": 0.8,
+   "crossed": true,
+   "lip_kmh": 583.4,
+   "lip_sample_kmh": 583.5,
+   "target_kmh": 646.6,
+   "in_window": false,
+   "vs_target": 0.902,
+   "ground_lost_row": 1793,
+   "ground_found_row": 1857,
+   "csv_air_rows": "1801-1855",
+   "landing_vs_last_air_m": 2,
+   "air_s": 0.319,
+   "landed_on_road": true,
+   "height_max_m": 0.7,
+   "ground_max_m": -1,
+   "lat_takeoff": -0.001,
+   "lat_landing": -0.003,
+   "slide_takeoff_deg": 0.1,
+   "wheels_loaded_1s_after": {
+    "lk_sum_min": 0,
+    "lk_sum_median": 2,
+    "all_four_samples": 0,
+    "samples": 10
+   },
+   "rise_again_3s_m": 0.26,
+   "ground_max_3s_after": 0.21,
+   "lat_abs_max_3s_after": 0.203,
+   "later_airs": [
+    "takeoff@row1870",
+    "landing@row1928",
+    "takeoff@row1946",
+    "landing@row1949",
+    "takeoff@row1969",
+    "landing@row1971",
+    "takeoff@row1985",
+    "landing@row1986"
+   ],
+   "height_baseline_m": -0.059,
+   "tows": []
+  },
+  {
+   "lap": 2,
+   "skill": 0.9,
+   "crossed": true,
+   "lip_kmh": 585.4,
+   "lip_sample_kmh": 585.5,
+   "target_kmh": 727.5,
+   "in_window": false,
+   "vs_target": 0.805,
+   "ground_lost_row": 1793,
+   "ground_found_row": 1857,
+   "csv_air_rows": "1801-1855",
+   "landing_vs_last_air_m": 2,
+   "air_s": 0.315,
+   "landed_on_road": true,
+   "height_max_m": 1.34,
+   "ground_max_m": -1,
+   "lat_takeoff": 0.002,
+   "lat_landing": 0.009,
+   "slide_takeoff_deg": 0.1,
+   "wheels_loaded_1s_after": {
+    "lk_sum_min": 0,
+    "lk_sum_median": 2,
+    "all_four_samples": 3,
+    "samples": 10
+   },
+   "rise_again_3s_m": 0.61,
+   "ground_max_3s_after": 0.54,
+   "lat_abs_max_3s_after": 0.203,
+   "later_airs": [
+    "takeoff@row1872",
+    "landing@row1916",
+    "takeoff@row1956",
+    "landing@row1959"
+   ],
+   "height_baseline_m": -0.07,
+   "tows": []
+  },
+  {
+   "lap": 3,
+   "skill": 1,
+   "crossed": true,
+   "lip_kmh": 595.1,
+   "lip_sample_kmh": 595.3,
+   "target_kmh": 808.3,
+   "in_window": false,
+   "vs_target": 0.736,
+   "ground_lost_row": 1793,
+   "ground_found_row": 1857,
+   "csv_air_rows": "1801-1855",
+   "landing_vs_last_air_m": 2,
+   "air_s": 0.309,
+   "landed_on_road": true,
+   "height_max_m": 1.03,
+   "ground_max_m": -1,
+   "lat_takeoff": -0.003,
+   "lat_landing": -0.012,
+   "slide_takeoff_deg": 0.2,
+   "wheels_loaded_1s_after": {
+    "lk_sum_min": 0,
+    "lk_sum_median": 2,
+    "all_four_samples": 1,
+    "samples": 10
+   },
+   "rise_again_3s_m": 0.6,
+   "ground_max_3s_after": 0.53,
+   "lat_abs_max_3s_after": 0.164,
+   "later_airs": [
+    "takeoff@row1874",
+    "landing@row1912"
+   ],
+   "height_baseline_m": -0.07,
+   "tows": []
+  },
+  {
+   "lap": 4,
+   "skill": 1,
+   "crossed": true,
+   "lip_kmh": 593.6,
+   "lip_sample_kmh": 593.7,
+   "target_kmh": 808.3,
+   "in_window": false,
+   "vs_target": 0.734,
+   "ground_lost_row": 1793,
+   "ground_found_row": 1857,
+   "csv_air_rows": "1801-1855",
+   "landing_vs_last_air_m": 2,
+   "air_s": 0.311,
+   "landed_on_road": true,
+   "height_max_m": 0.76,
+   "ground_max_m": -1,
+   "lat_takeoff": -0.002,
+   "lat_landing": -0.006,
+   "slide_takeoff_deg": 0.1,
+   "wheels_loaded_1s_after": {
+    "lk_sum_min": 0,
+    "lk_sum_median": 2,
+    "all_four_samples": 3,
+    "samples": 10
+   },
+   "rise_again_3s_m": 0.65,
+   "ground_max_3s_after": 0.58,
+   "lat_abs_max_3s_after": 0.176,
+   "later_airs": [
+    "takeoff@row1877",
+    "landing@row1925",
+    "takeoff@row1965",
+    "landing@row1969"
+   ],
+   "height_baseline_m": -0.071,
+   "tows": []
+  }
+ ],
+ "tow_lines": []
+}

@@ -1,0 +1,11 @@
+635:   1196  87e4 ✅ [Lua: car_cphys] T-180 local AI: drives by the speed profile from car data t180_profile_e_l286_jump.csv (5194 rows, closed, skill 0.80)
+636:   1196  87e4 ✅ [Lua: car_cphys] T-180 local AI: pace sweep from car data t180_pace_sweep.txt: base 0.80, step 0.10, max 1.00 (the AI level alone gives 0.61)
+637:   1196  87e4 ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 1, skill 0.80
+638:   13c9     M 💬 Loading finished in 5 seconds
+671:   4c58  31f4 ✅ [Lua: car_cphys] T-180 local AI: released in gear 6 at 0.00 s after the start
+674:   e93f  87e4 ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 2, skill 0.90
+675:  17390  87e4 ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 3, skill 1.00
+676:  1f8a4  31f4 ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 4, skill 1.00
+677:  27dd3  31f4 ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 5, skill 1.00
+681:  27de8     M 🚀 Reloading Lua script [App: E L286 harness]: 1617.80 μs
+CLEAN EXIT
