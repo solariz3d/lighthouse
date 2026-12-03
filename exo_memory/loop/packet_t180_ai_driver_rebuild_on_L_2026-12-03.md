@@ -2438,3 +2438,46 @@ yet rung). The rest of that section stands, except that the capped-grip lap move
 - **Added 07:0x:** C's ring for the R0 car on `carout-pbrunup` was delivered at 07:04 with git-blob 55da8ddb, the version
   collated at 07:0x (tested in the command that wrote this line). Its NEXT is answered by "Ruled 07:0x: the extent is tested
   alone on the ledge": the R runs are on track 6, on the R0 car rebuilt on `carout-fx` if B's lines hold.
+
+## Heard 07:04 to 07:05, and a first look at the record: the first L-S1 run (his three messages are in the brief)
+
+- **His report, from watching car 1 from behind on L-S1:** (1) on a straight it sometimes "wiggles back and forth when it should
+  just be going straight"; (2) "its like the suspension is going through bumps when it shouldnt"; (3) he ended the session to
+  say so, "bc its a big problem"; (4) "besides that the car takes the track really good at a decent pace."
+- **The run (E's `runs/ls1-first.out`; E's hand-back is to come and scores it):** `carout-pbrunup` on L-S1 with no AI line, CSV
+  `53956143c5d5a2b6`; acs.exe ran 163.8 s and exited with code 0 (he ended it).
+- **The librarian's own pass on `runs/ls1-first-rec` (31 files; one node pass; not E's scoring):**
+  - car 1 is sampled from 0.10 to 149.99 s, every 0.102 s; channel 209 reads 1 in 1,362 of 1,469 samples; top speed 582 km/h.
+  - **The 06:5x line of mine ("with no AI line, the game crashes in `AISpline` or `AIDriver` within 10 s of car 1 being
+    placed") is WRONG:** car 1 drove 150 s with no line and the game did not crash. **The question to him about placing a line
+    file is withdrawn.** A's `fast_lane.ai` stays in scratch, unused.
+  - **The wiggle is in the record, in the one stretch my filter kept** (2 s from 59.4 s, 341 km/h, the direction of travel
+    steady within 1.5°): the nose swings 6.7° peak to peak against the direction of travel, reversing 4 times in 2 s (about
+    1 Hz), while the steer command (203) moves 0.036 peak to peak. My filter kept only that one stretch, so this is one sample.
+  - **The bumps:** 13 of car 1's 24 take-off and landing pairs lasted under 0.15 s (0.05 to 0.07 s where read): all four wheels
+    unloaded and loaded again. 9 lasted over 0.5 s.
+  - **What the record cannot show:** it samples every 0.1 s on the ground, so nothing faster than 5 Hz. C's read puts the
+    hover spring near 4.9 Hz with almost no damping (inferred, `p-l286-flight-control-design-C` §3).
+- **An unweighed lean, mine, to be checked and not acted on:** a steer command of 0.036 is small for a 6.7° swing, and this car
+  is already known to be loose in yaw (B's attitude read: 31° of slide above the steer in the ends). The wiggle may be the
+  car's own motion more than the driver's steering. The bounce may be the hover spring ringing on the mesh's seams; his own
+  car has AC's tyres and suspension, and the AI's tyres are off.
+
+## Ruled 07:0x: the wiggle and the bounce come first
+
+- **E, first, from records already on disk (TIER: check it; no run needed):**
+  1. score the first L-S1 run as ruled ((e1), (e2), the 0.60 line, (j1) to (j3), B's two), as far as 150 s allows;
+  2. **his two observations, measured on L-S1 and beside it on the oval (run 7) and 2b (run 6):** on stretches where the CSV
+     line's own heading is steady, the nose's swing against the direction of travel (size and rate), the direction of
+     travel's own swing, the steer command's swing and rate, and the `ground`, pitch and roll swings with any slope taken
+     out; and the brief unloads a kilometre. **The point of the two ladder tracks:** are both things there on our own meshes
+     and lines too, or only on L-S1?
+  3. for the next run: every-frame samples for car 1 on the ground as well as in the air, so a rate above 5 Hz can be read.
+- **B, with E's read (TIER: check it; a read, then one test each):** what swings the nose on a straight (the pull to the line,
+  its lag, the drift controller, or the car's wheel forces with nothing damping yaw), and what bounces the body (the hover
+  spring, C's §3). **B names one run that separates the driver from the car for each** (for the wiggle, for example, a test
+  switch that holds the steer at 0 over a straight on the oval: if the nose still swings, it is the car), registers its
+  line before that run, names the smallest change, and says what `carout-drift` already changes about it.
+- **E's runs, in this order after its read:** the extent car on the ledge (short, and independent of this); **the drift car
+  on the oval, read first for the wiggle on its straights**; 2b. The second L-S1 run waits for B's change.
+- **Asked of him:** on the oval run, a look from behind as on L-S1. His eye found this; the recorder at 0.1 s did not flag it.
