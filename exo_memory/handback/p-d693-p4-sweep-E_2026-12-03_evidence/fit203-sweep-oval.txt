@@ -1,0 +1,6 @@
+  the law:  s = 0.0856 d + 0.0329 d'  (R2 0.94)
+  the path, steer 0 sample(s) earlier: d'' = -13.5 s + -1.454 d'  (R2 0.47)
+  the path, steer 1 sample(s) earlier: d'' = -18.5 s + -1.509 d'  (R2 0.50)
+  the path, steer 2 sample(s) earlier: d'' = -20.3 s + -1.711 d'  (R2 0.53)
+  the loop (path at lag 2): d'' = -1.74 d + -2.379 d'  ->  0.21 Hz, damping ratio 0.90 (the steer's own lag not counted)
+  the offset itself: 0.07 Hz by zero crossings over 346 s of unbroken straight

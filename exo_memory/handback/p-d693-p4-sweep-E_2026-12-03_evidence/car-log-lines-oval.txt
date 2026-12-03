@@ -1,0 +1,13 @@
+   100e  537c ✅ [Lua: car_cphys] T-180 local AI: drives by the speed profile from car data t180_profile_e_l286_<track>.csv (9143 rows, closed, skill 0.60)
+   1019  537c ✅ [Lua: car_cphys] T-180 local AI: pit line from car data t180_pit_e_l286_<track>.csv (3706 rows)
+   1019  537c ✅ [Lua: car_cphys] T-180 local AI: pace sweep from car data t180_pace_sweep.txt: base 0.60, step 0.05, max 0.70 (the AI level alone gives 0.77)
+   1019  537c ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 1, skill 0.60
+   3d59  2984 ✅ [Lua: car_cphys] T-180 local AI: released in gear 6 at 0.00 s after the start
+   3d5c  2984 ✅ [Lua: car_cphys] T-180 local AI: leaves its box along the pit line, from pit row 1849 (4.0 m off it) to the merge at row 3497
+  1c1af  537c ✅ [Lua: car_cphys] T-180 local AI: merged from the pit line at pit row 3497
+  38f2b  537c ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 2, skill 0.65
+  4a06d  2984 ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 3, skill 0.70
+  59f94  537c ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 4, skill 0.70
+  69eb8  2984 ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 5, skill 0.70
+  79ddf  2984 ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 6, skill 0.70
+  89d00  537c ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 7, skill 0.70
