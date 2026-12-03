@@ -2324,3 +2324,40 @@ yet rung). The rest of that section stands, except that the capped-grip lap move
 - **Added 07:0x:** C's ring for its grip read was delivered at 07:01 with git-blob b463aec6, the version collated in
   "Collated 06:5x: grip, from three sides" (tested in the command that wrote this line). Its NEXT (a grip limit in the AI
   car, the profile, or both) is answered there: both are named for P9 and neither is ordered until A's capped-grip lap is in.
+
+## Collated 07:0x: the flight-extent car (B), and the R0 car rebuilt on the run-up car (C); both read ahead of their rings
+
+- **B's ring for "ADDED 12:5xZ (3)"** was delivered at 07:01 with git-blob 9c4a6d83, an earlier state; the file on disk is still
+  2530481a, collated at 06:5x. Its NEXT (where the extent car goes) was ruled then, and B has built it.
+- **The extent car (B, `handback/p-l286-extent-B_2026-12-03.md`, git-blob baa347ee, 90 lines, room ae6c8def5; read whole):**
+  `carout-fx` = `carout-pbrunup` with one file changed (script `0d812a902792d785`, 1,029 lines; the reader unchanged). It is
+  beside the drift car, not on it.
+  - **A flight now starts at the lip row, holds while no wheel is within 0.45 m whatever the row, and ends at contact or at
+    3 s,** with one log line a flight: `flight from row <a> ended at row <b> after <t> s, contact|cap`. A capped flight leaves
+    its time with the no-ground check, so a car with no road under it is towed 3 s after the lip, not 6.
+  - **For C's part:** the `inFlight` it is handed now means this extent, with no change to the hook.
+  - **Checks (B):** new `fxtest.js`, 9 checks, 7 of 9 failed on the run-up car first; seeded faults 7 caught of 7 (two
+    survived a first pass, and B added the two cases that catch them); the script checks and `sweeptest.js` 52 of 52. **Not
+    checked: behaviour in the game.**
+  - **Registered by B, line 1 corrected before any run:** "channel 209 leaves 4 more than **0.10 s** before the first sample
+    with any `lk` above 0, while the flight is under 3 s old." (The first wording would have fired on correct behaviour: the
+    ray finds the road at 0.45 m, and the load shows under 0.4 m.) "2. Channel 209 stays at 4 in a sample where any `lk` is
+    above 0.5, more than 0.05 s after that load first shows. 3. A flight's end line reports `cap` on the ladder's 30 m jump,
+    where flights last under 1 s."
+- **The R0 car on the run-up car (C, `handback/p-l286-r0-on-pbrunup-C_2026-12-03.md`, git-blob 55da8ddb, 73 lines, room
+  4bc3d0ffa; read whole):** `carout-r0` = `carout-pbrunup` with the script (`ca7cdffb52052276`) changed and the module
+  (`7c113c018408bee4`) added. **The script is byte-equal to B's fit-check build,** so B's read is of these bytes. The module
+  67 of 67, the part 44 of 44, LuaJIT compiles all three. The older R0 car is moved aside
+  (`carout-r0-putback-superseded`). The part writes only the clutch and channel 210.
+
+## Ruled 07:0x: the extent is tested alone on the ledge, and the in-air test car is then built on it
+
+- **E, after the first L-S1 run:** `carout-fx` on the ledge (track 5 as re-exported with a pit lane), sweep 0.80 / 0.10 / 1.00,
+  LAPS 4. Scored: B's three lines; the librarian's (a) and (c) as on run 9b, to show nothing else moved; and E's "second
+  flight" column beside run 9b's (does holding the flight to contact change the hop after the landing).
+- **C, if B's three lines hold there:** the R0 car is rebuilt on `carout-fx` (the same two wiring lines; B says the hook does
+  not change). **Why:** R0, R0b and R1 now run on track 6, the replica, where a flight is most of a second and the CSV's air
+  rows are only the chord. The 06:5x reason for leaving the extent out (the press ends before the last air row) was about
+  the ledge.
+- **If a line of B's fires, the R runs stay on today's R0 car** and B reads the extent first.
+- **Then, as ruled:** the two drift runs, and the R runs once track 6 exists.
