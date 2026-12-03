@@ -1,0 +1,387 @@
+TAP version 13
+# Subtest: a run whose settings put the player on the grid is refused, and nothing of his is written
+ok 1 - a run whose settings put the player on the grid is refused, and nothing of his is written
+  ---
+  duration_ms: 23.3311
+  type: 'test'
+  ...
+# Subtest: a run that puts the player in a pit box of a track with its own pit lane, off the AI line, is placed
+ok 2 - a run that puts the player in a pit box of a track with its own pit lane, off the AI line, is placed
+  ---
+  duration_ms: 38.0747
+  type: 'test'
+  ...
+# Subtest: every spawn set other than PIT is refused, and so is a session with none
+ok 3 - every spawn set other than PIT is refused, and so is a session with none
+  ---
+  duration_ms: 16.1287
+  type: 'test'
+  ...
+# Subtest: a track with no pit lane, or a pit lane that is a copy of the AI line, is refused
+ok 4 - a track with no pit lane, or a pit lane that is a copy of the AI line, is refused
+  ---
+  duration_ms: 14.5464
+  type: 'test'
+  ...
+# Subtest: the player's box on or near the AI line is refused; at the margin it passes
+ok 5 - the player's box on or near the AI line is refused; at the margin it passes
+  ---
+  duration_ms: 14.316
+  type: 'test'
+  ...
+# Subtest: a box missing for any car is refused, the player's first
+ok 6 - a box missing for any car is refused, the player's first
+  ---
+  duration_ms: 13.6367
+  type: 'test'
+  ...
+# Subtest: a track whose AI line or models cannot be read is refused, not passed
+ok 7 - a track whose AI line or models cannot be read is refused, not passed
+  ---
+  duration_ms: 27.0327
+  type: 'test'
+  ...
+# Subtest: the installed track named by race.ini is the one checked, with its layout, and a name that leaves the folder is refused
+ok 8 - the installed track named by race.ini is the one checked, with its layout, and a name that leaves the folder is refused
+  ---
+  duration_ms: 10.6276
+  type: 'test'
+  ...
+# Subtest: the launcher refuses a grid start before acs.exe is started, and a pit start passes its dry run
+ok 9 - the launcher refuses a grid start before acs.exe is started, and a pit start passes its dry run
+  ---
+  duration_ms: 98.9711
+  type: 'test'
+  ...
+# Subtest: a run with two AI cars writes CARS=3 and one section per AI car, each with its own driver name, and the gate wants three boxes
+ok 10 - a run with two AI cars writes CARS=3 and one section per AI car, each with its own driver name, and the gate wants three boxes
+  ---
+  duration_ms: 30.5578
+  type: 'test'
+  ...
+# Subtest: two AI cars on a track with boxes for only two cars are refused, and nothing of his is written
+ok 11 - two AI cars on a track with boxes for only two cars are refused, and nothing of his is written
+  ---
+  duration_ms: 15.5548
+  type: 'test'
+  ...
+# Subtest: an AI car count that is not a whole number of at least 1 is refused before anything is written
+ok 12 - an AI car count that is not a whole number of at least 1 is refused before anything is written
+  ---
+  duration_ms: 143.2579
+  type: 'test'
+  ...
+# Subtest: the runner puts the player in the box it is asked for, and the gate measures that box against the AI line
+ok 13 - the runner puts the player in the box it is asked for, and the gate measures that box against the AI line
+  ---
+  duration_ms: 79.4384
+  type: 'test'
+  ...
+# Subtest: a player box that is not one of the run's cars, or sessions that disagree on it, are refused
+ok 14 - a player box that is not one of the run's cars, or sessions that disagree on it, are refused
+  ---
+  duration_ms: 68.4334
+  type: 'test'
+  ...
+# Subtest: the player's box on the pit lane's drive line is refused, as run 1's was; beside it, beyond 3 m, it passes
+ok 15 - the player's box on the pit lane's drive line is refused, as run 1's was; beside it, beyond 3 m, it passes
+  ---
+  duration_ms: 41.318
+  type: 'test'
+  ...
+# Subtest: the pit lane is measured as an open line: a box beside the gap between its exit and its entry is not on it
+ok 16 - the pit lane is measured as an open line: a box beside the gap between its exit and its entry is not on it
+  ---
+  duration_ms: 8.5843
+  type: 'test'
+  ...
+# Subtest: an installed track with an empty ai/ is refused when no scratch lines are given
+ok 17 - an installed track with an empty ai/ is refused when no scratch lines are given
+  ---
+  duration_ms: 9.5675
+  type: 'test'
+  ...
+# Subtest: with scratch profile and pit lines the installed track passes, measured against them
+not ok 18 - with scratch profile and pit lines the installed track passes, measured against them
+  ---
+  duration_ms: 10.8252
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\p34-base\\harness\\tools\\gate286.test.js:224:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   false,
+    +   [
+    +     'no fast_lane.ai (the AI line) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-mE2KDW\\ac\\content\\tracks\\his_ls\\ai\\fast_lane.ai)',
+    +     'no pit_lane.ai (a dedicated pit lane) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-mE2KDW\\ac\\content\\tracks\\his_ls\\ai\\pit_lane.ai)'
+    +   ],
+    +   undefined
+    -   true,
+    -   [],
+    -   'scratch'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: true
+    1:
+    2: 'scratch'
+  actual:
+    0: false
+    1:
+      0: 'no fast_lane.ai (the AI line) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-mE2KDW\\ac\\content\\tracks\\his_ls\\ai\\fast_lane.ai)'
+      1: 'no pit_lane.ai (a dedicated pit lane) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-mE2KDW\\ac\\content\\tracks\\his_ls\\ai\\pit_lane.ai)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\p34-base\harness\tools\gate286.test.js:227:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: the player's box within 3 m of the scratch pit line is refused; beside it, beyond 3 m, it passes
+not ok 19 - the player's box within 3 m of the scratch pit line is refused; beside it, beyond 3 m, it passes
+  ---
+  duration_ms: 16.8658
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\p34-base\\harness\\tools\\gate286.test.js:232:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /the player's box AC_PIT_0 is 1\.5 m from the pit lane's drive line \(the scratch pit line; more than 3 m needed\)/. Input:
+    
+    'no fast_lane.ai (the AI line) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-5uA1sQ\\ac\\content\\tracks\\his_ls\\ai\\fast_lane.ai),no pit_lane.ai (a dedicated pit lane) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-5uA1sQ\\ac\\content\\tracks\\his_ls\\ai\\pit_lane.ai)'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'no fast_lane.ai (the AI line) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-5uA1sQ\\ac\\content\\tracks\\his_ls\\ai\\fast_lane.ai),no pit_lane.ai (a dedicated pit lane) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-5uA1sQ\\ac\\content\\tracks\\his_ls\\ai\\pit_lane.ai)'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\p34-base\harness\tools\gate286.test.js:237:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: the player's box within 10 m of the scratch profile is refused
+not ok 20 - the player's box within 10 m of the scratch profile is refused
+  ---
+  duration_ms: 8.6598
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\p34-base\\harness\\tools\\gate286.test.js:243:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /AC_PIT_0 is 5(\.\d+)? m from the AI line \(the scratch profile; at least 10 m needed\)/. Input:
+    
+    'no fast_lane.ai (the AI line) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-J8MdsT\\ac\\content\\tracks\\his_ls\\ai\\fast_lane.ai),no pit_lane.ai (a dedicated pit lane) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-J8MdsT\\ac\\content\\tracks\\his_ls\\ai\\pit_lane.ai)'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'no fast_lane.ai (the AI line) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-J8MdsT\\ac\\content\\tracks\\his_ls\\ai\\fast_lane.ai),no pit_lane.ai (a dedicated pit lane) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-J8MdsT\\ac\\content\\tracks\\his_ls\\ai\\pit_lane.ai)'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\p34-base\harness\tools\gate286.test.js:246:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: the scratch pit line is read open, and the scratch profile closed
+not ok 21 - the scratch pit line is read open, and the scratch profile closed
+  ---
+  duration_ms: 8.7211
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\p34-base\\harness\\tools\\gate286.test.js:249:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   false,
+    +   [
+    +     'no fast_lane.ai (the AI line) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-rE3xUX\\ac\\content\\tracks\\his_ls\\ai\\fast_lane.ai)',
+    +     'no pit_lane.ai (a dedicated pit lane) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-rE3xUX\\ac\\content\\tracks\\his_ls\\ai\\pit_lane.ai)'
+    +   ]
+    -   true,
+    -   []
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: true
+    1:
+  actual:
+    0: false
+    1:
+      0: 'no fast_lane.ai (the AI line) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-rE3xUX\\ac\\content\\tracks\\his_ls\\ai\\fast_lane.ai)'
+      1: 'no pit_lane.ai (a dedicated pit lane) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-rE3xUX\\ac\\content\\tracks\\his_ls\\ai\\pit_lane.ai)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\p34-base\harness\tools\gate286.test.js:253:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: half a pair, a missing or unreadable scratch line, or a pit line equal to the profile is refused, never passed
+not ok 22 - half a pair, a missing or unreadable scratch line, or a pit line equal to the profile is refused, never passed
+  ---
+  duration_ms: 9.2173
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\p34-base\\harness\\tools\\gate286.test.js:259:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /scratch lines come as a pair: a profile and a pit line \(the pit line is missing\)/. Input:
+    
+    'no fast_lane.ai (the AI line) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-Fz7ozI\\ac\\content\\tracks\\his_ls\\ai\\fast_lane.ai),no pit_lane.ai (a dedicated pit lane) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-Fz7ozI\\ac\\content\\tracks\\his_ls\\ai\\pit_lane.ai)'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'no fast_lane.ai (the AI line) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-Fz7ozI\\ac\\content\\tracks\\his_ls\\ai\\fast_lane.ai),no pit_lane.ai (a dedicated pit lane) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-Fz7ozI\\ac\\content\\tracks\\his_ls\\ai\\pit_lane.ai)'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\p34-base\harness\tools\gate286.test.js:261:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: place puts the scratch lines into the placed car's data/ for an installed track, and restore takes them out; his track is untouched
+not ok 23 - place puts the scratch lines into the placed car's data/ for an installed track, and restore takes them out; his track is untouched
+  ---
+  duration_ms: 19.2276
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\p34-base\\harness\\tools\\gate286.test.js:277:1'
+  failureType: 'testCodeFailure'
+  error: 'REFUSED run (the spawn gate): no fast_lane.ai (the AI line) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-uYJ0JK\\ac\\content\\tracks\\his_ls\\ai\\fast_lane.ai); no pit_lane.ai (a dedicated pit lane) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-uYJ0JK\\ac\\content\\tracks\\his_ls\\ai\\pit_lane.ai)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    assertGate (C:\consonance-scratch\e-d693\p34-base\harness\tools\gate286.js:166:20)
+    Object.place (C:\consonance-scratch\e-d693\p34-base\harness\tools\place286.js:162:3)
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\p34-base\harness\tools\gate286.test.js:280:20)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: a track with a layout gets the scratch lines under <track>__<layout>, the driver's track id
+not ok 24 - a track with a layout gets the scratch lines under <track>__<layout>, the driver's track id
+  ---
+  duration_ms: 19.0205
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\p34-base\\harness\\tools\\gate286.test.js:295:1'
+  failureType: 'testCodeFailure'
+  error: 'REFUSED run (the spawn gate): no fast_lane.ai (the AI line) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-kE1gko\\ac\\content\\tracks\\his_ls\\night\\ai\\fast_lane.ai); no pit_lane.ai (a dedicated pit lane) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-kE1gko\\ac\\content\\tracks\\his_ls\\night\\ai\\pit_lane.ai)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    assertGate (C:\consonance-scratch\e-d693\p34-base\harness\tools\gate286.js:166:20)
+    Object.place (C:\consonance-scratch\e-d693\p34-base\harness\tools\place286.js:162:3)
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\p34-base\harness\tools\gate286.test.js:299:20)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: place on the installed track with no scratch lines is refused, and nothing of his is written
+ok 25 - place on the installed track with no scratch lines is refused, and nothing of his is written
+  ---
+  duration_ms: 19.0313
+  type: 'test'
+  ...
+# Subtest: scratch lines with no car to carry them, or beside a track the cycle places, are refused before anything is written
+not ok 26 - scratch lines with no car to carry them, or beside a track the cycle places, are refused before anything is written
+  ---
+  duration_ms: 19.0117
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\p34-base\\harness\\tools\\gate286.test.js:311:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /REFUSED place: scratch lines go into the placed car's data\/, and no car is placed/. Input:
+    
+    'Error: REFUSED run (the spawn gate): no fast_lane.ai (the AI line) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-R39F73\\ac\\content\\tracks\\his_ls\\ai\\fast_lane.ai); no pit_lane.ai (a dedicated pit lane) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-R39F73\\ac\\content\\tracks\\his_ls\\ai\\pit_lane.ai)'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'REFUSED run (the spawn gate): no fast_lane.ai (the AI line) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-R39F73\\ac\\content\\tracks\\his_ls\\ai\\fast_lane.ai); no pit_lane.ai (a dedicated pit lane) (C:\\Users\\nname\\AppData\\Local\\Temp\\g286-R39F73\\ac\\content\\tracks\\his_ls\\ai\\pit_lane.ai)'
+  stack: |-
+    assertGate (C:\consonance-scratch\e-d693\p34-base\harness\tools\gate286.js:166:20)
+    Object.place (C:\consonance-scratch\e-d693\p34-base\harness\tools\place286.js:162:3)
+    C:\consonance-scratch\e-d693\p34-base\harness\tools\gate286.test.js:314:25
+    getActual (node:assert:611:5)
+    ok.throws (node:assert:759:24)
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\p34-base\harness\tools\gate286.test.js:314:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\p34-base\harness\tools\gate286.test.js:314:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: the launcher judges the installed track against the scratch lines it is given, and refuses it without them
+not ok 27 - the launcher judges the installed track against the scratch lines it is given, and refuses it without them
+  ---
+  duration_ms: 89.5986
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d693\\p34-base\\harness\\tools\\gate286.test.js:321:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    gate: {"sessions":["SESSION_0:PIT"],"playerBox":0,"track":{"root":"C:\\Users\\nname\\AppData\\Local\\Temp\\g286-q9tQpp\\ac\\content\\tracks\\his_ls","layout":""},"pitBoxes":2}
+    REFUSED run (the spawn gate): no fast_lane.ai (the AI line) (C:\Users\nname\AppData\Local\Temp\g286-q9tQpp\ac\content\tracks\his_ls\ai\fast_lane.ai); no pit_lane.ai (a dedicated pit lane) (C:\Users\nname\AppData\Local\Temp\g286-q9tQpp\ac\content\tracks\his_ls\ai\pit_lane.ai)
+    
+    
+    5 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 5
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-d693\p34-base\harness\tools\gate286.test.js:328:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 18
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 931.7128

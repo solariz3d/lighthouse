@@ -1,0 +1,346 @@
+TAP version 13
+# Subtest: a run whose settings put the player on the grid is refused, and nothing of his is written
+ok 1 - a run whose settings put the player on the grid is refused, and nothing of his is written
+  ---
+  duration_ms: 24.5833
+  type: 'test'
+  ...
+# Subtest: a run that puts the player in a pit box of a track with its own pit lane, off the AI line, is placed
+ok 2 - a run that puts the player in a pit box of a track with its own pit lane, off the AI line, is placed
+  ---
+  duration_ms: 37.9677
+  type: 'test'
+  ...
+# Subtest: every spawn set other than PIT is refused, and so is a session with none
+ok 3 - every spawn set other than PIT is refused, and so is a session with none
+  ---
+  duration_ms: 14.8512
+  type: 'test'
+  ...
+# Subtest: a track with no pit lane, or a pit lane that is a copy of the AI line, is refused
+ok 4 - a track with no pit lane, or a pit lane that is a copy of the AI line, is refused
+  ---
+  duration_ms: 13.8455
+  type: 'test'
+  ...
+# Subtest: the player's box on or near the AI line is refused; at the margin it passes
+ok 5 - the player's box on or near the AI line is refused; at the margin it passes
+  ---
+  duration_ms: 15.0198
+  type: 'test'
+  ...
+# Subtest: a box missing for any car is refused, the player's first
+ok 6 - a box missing for any car is refused, the player's first
+  ---
+  duration_ms: 13.1195
+  type: 'test'
+  ...
+# Subtest: a track whose AI line or models cannot be read is refused, not passed
+ok 7 - a track whose AI line or models cannot be read is refused, not passed
+  ---
+  duration_ms: 28.1694
+  type: 'test'
+  ...
+# Subtest: the installed track named by race.ini is the one checked, with its layout, and a name that leaves the folder is refused
+ok 8 - the installed track named by race.ini is the one checked, with its layout, and a name that leaves the folder is refused
+  ---
+  duration_ms: 10.9405
+  type: 'test'
+  ...
+# Subtest: the launcher refuses a grid start before acs.exe is started, and a pit start passes its dry run
+ok 9 - the launcher refuses a grid start before acs.exe is started, and a pit start passes its dry run
+  ---
+  duration_ms: 97.9302
+  type: 'test'
+  ...
+# Subtest: a run with two AI cars writes CARS=3 and one section per AI car, each with its own driver name, and the gate wants three boxes
+ok 10 - a run with two AI cars writes CARS=3 and one section per AI car, each with its own driver name, and the gate wants three boxes
+  ---
+  duration_ms: 33.0664
+  type: 'test'
+  ...
+# Subtest: two AI cars on a track with boxes for only two cars are refused, and nothing of his is written
+ok 11 - two AI cars on a track with boxes for only two cars are refused, and nothing of his is written
+  ---
+  duration_ms: 15.3579
+  type: 'test'
+  ...
+# Subtest: an AI car count that is not a whole number of at least 1 is refused before anything is written
+ok 12 - an AI car count that is not a whole number of at least 1 is refused before anything is written
+  ---
+  duration_ms: 74.5177
+  type: 'test'
+  ...
+# Subtest: the runner puts the player in the box it is asked for, and the gate measures that box against the AI line
+ok 13 - the runner puts the player in the box it is asked for, and the gate measures that box against the AI line
+  ---
+  duration_ms: 74.3185
+  type: 'test'
+  ...
+# Subtest: a player box that is not one of the run's cars, or sessions that disagree on it, are refused
+ok 14 - a player box that is not one of the run's cars, or sessions that disagree on it, are refused
+  ---
+  duration_ms: 60.7743
+  type: 'test'
+  ...
+# Subtest: the player's box on the pit lane's drive line is refused, as run 1's was; beside it, beyond 3 m, it passes
+ok 15 - the player's box on the pit lane's drive line is refused, as run 1's was; beside it, beyond 3 m, it passes
+  ---
+  duration_ms: 38.0002
+  type: 'test'
+  ...
+# Subtest: the pit lane is measured as an open line: a box beside the gap between its exit and its entry is not on it
+ok 16 - the pit lane is measured as an open line: a box beside the gap between its exit and its entry is not on it
+  ---
+  duration_ms: 41.4857
+  type: 'test'
+  ...
+# Subtest: an installed track with an empty ai/ is refused when no scratch lines are given
+ok 17 - an installed track with an empty ai/ is refused when no scratch lines are given
+  ---
+  duration_ms: 8.7319
+  type: 'test'
+  ...
+# Subtest: with scratch profile and pit lines the installed track passes, measured against them
+ok 18 - with scratch profile and pit lines the installed track passes, measured against them
+  ---
+  duration_ms: 9.9971
+  type: 'test'
+  ...
+# Subtest: the player's box within 3 m of the scratch pit line is refused; beside it, beyond 3 m, it passes
+ok 19 - the player's box within 3 m of the scratch pit line is refused; beside it, beyond 3 m, it passes
+  ---
+  duration_ms: 44.3785
+  type: 'test'
+  ...
+# Subtest: the player's box within 10 m of the scratch profile is refused
+ok 20 - the player's box within 10 m of the scratch profile is refused
+  ---
+  duration_ms: 10.5425
+  type: 'test'
+  ...
+# Subtest: the scratch pit line is read open, and the scratch profile closed
+ok 21 - the scratch pit line is read open, and the scratch profile closed
+  ---
+  duration_ms: 19.3647
+  type: 'test'
+  ...
+# Subtest: half a pair, a missing or unreadable scratch line, or a pit line equal to the profile is refused, never passed
+ok 22 - half a pair, a missing or unreadable scratch line, or a pit line equal to the profile is refused, never passed
+  ---
+  duration_ms: 18.9356
+  type: 'test'
+  ...
+# Subtest: place puts the scratch lines into the placed car's data/ for an installed track, and restore takes them out; his track is untouched
+ok 23 - place puts the scratch lines into the placed car's data/ for an installed track, and restore takes them out; his track is untouched
+  ---
+  duration_ms: 47.8638
+  type: 'test'
+  ...
+# Subtest: a track with a layout gets the scratch lines under <track>__<layout>, the driver's track id
+ok 24 - a track with a layout gets the scratch lines under <track>__<layout>, the driver's track id
+  ---
+  duration_ms: 27.2015
+  type: 'test'
+  ...
+# Subtest: place on the installed track with no scratch lines is refused, and nothing of his is written
+ok 25 - place on the installed track with no scratch lines is refused, and nothing of his is written
+  ---
+  duration_ms: 18.5349
+  type: 'test'
+  ...
+# Subtest: scratch lines with no car to carry them, or beside a track the cycle places, are refused before anything is written
+ok 26 - scratch lines with no car to carry them, or beside a track the cycle places, are refused before anything is written
+  ---
+  duration_ms: 17.6459
+  type: 'test'
+  ...
+# Subtest: the launcher judges the installed track against the scratch lines it is given, and refuses it without them
+ok 27 - the launcher judges the installed track against the scratch lines it is given, and refuses it without them
+  ---
+  duration_ms: 124.6566
+  type: 'test'
+  ...
+# Subtest: a run that changes, deletes and adds files is put back to equal, and nothing of his is deleted
+ok 28 - a run that changes, deletes and adds files is put back to equal, and nothing of his is deleted
+  ---
+  duration_ms: 114.248
+  type: 'test'
+  ...
+# Subtest: a cache file of his the run changes, deletes or re-times is put back equal, with its time
+ok 29 - a cache file of his the run changes, deletes or re-times is put back equal, with its time
+  ---
+  duration_ms: 102.8519
+  type: 'test'
+  ...
+# Subtest: a changed file of his outside cache/ is reported, not touched
+ok 30 - a changed file of his outside cache/ is reported, not touched
+  ---
+  duration_ms: 80.4308
+  type: 'test'
+  ...
+# Subtest: his settings files that AC rewrites, re-times or deletes at its exit are put back equal, with their times
+ok 31 - his settings files that AC rewrites, re-times or deletes at its exit are put back equal, with their times
+  ---
+  duration_ms: 112.7836
+  type: 'test'
+  ...
+# Subtest: a settings-named file of 1 MB or more is not copied, so a change to it is reported, not touched
+ok 32 - a settings-named file of 1 MB or more is not copied, so a change to it is reported, not touched
+  ---
+  duration_ms: 102.3406
+  type: 'test'
+  ...
+# Subtest: a file of his outside the settings folders, or of another kind, is not copied by the snapshot
+ok 33 - a file of his outside the settings folders, or of another kind, is not copied by the snapshot
+  ---
+  duration_ms: 33.3522
+  type: 'test'
+  ...
+# Subtest: place refuses a folder of the same name already in AC, and places nothing
+ok 34 - place refuses a folder of the same name already in AC, and places nothing
+  ---
+  duration_ms: 71.62
+  type: 'test'
+  ...
+# Subtest: place refuses a track folder of the same name already in AC, and places nothing
+ok 35 - place refuses a track folder of the same name already in AC, and places nothing
+  ---
+  duration_ms: 36.2287
+  type: 'test'
+  ...
+# Subtest: place refuses without a snapshot, and writes nothing of his
+ok 36 - place refuses without a snapshot, and writes nothing of his
+  ---
+  duration_ms: 19.2529
+  type: 'test'
+  ...
+# Subtest: every step refuses while acs.exe runs
+ok 37 - every step refuses while acs.exe runs
+  ---
+  duration_ms: 18.8374
+  type: 'test'
+  ...
+# Subtest: every step refuses while AssettoCorsa.exe runs
+ok 38 - every step refuses while AssettoCorsa.exe runs
+  ---
+  duration_ms: 16.7954
+  type: 'test'
+  ...
+# Subtest: every step refuses while Content Manager.exe runs
+ok 39 - every step refuses while Content Manager.exe runs
+  ---
+  duration_ms: 17.8415
+  type: 'test'
+  ...
+# Subtest: every step refuses while dz-world.exe runs
+ok 40 - every step refuses while dz-world.exe runs
+  ---
+  duration_ms: 16.6622
+  type: 'test'
+  ...
+# Subtest: every step refuses while t180-track-builder.exe runs
+ok 41 - every step refuses while t180-track-builder.exe runs
+  ---
+  duration_ms: 16.7473
+  type: 'test'
+  ...
+# Subtest: the INI edit keeps his other keys, his line endings, and adds what is absent
+ok 42 - the INI edit keeps his other keys, his line endings, and adds what is absent
+  ---
+  duration_ms: 0.1815
+  type: 'test'
+  ...
+# Subtest: a restore whose moves cross drives (rename refused with EXDEV) still puts everything back equal, keeping a checked copy of what it moved
+ok 43 - a restore whose moves cross drives (rename refused with EXDEV) still puts everything back equal, keeping a checked copy of what it moved
+  ---
+  duration_ms: 110.8502
+  type: 'test'
+  ...
+# Subtest: a move across drives whose copy differs from its source throws and keeps the source
+ok 44 - a move across drives whose copy differs from its source throws and keeps the source
+  ---
+  duration_ms: 51.5746
+  type: 'test'
+  ...
+# Subtest: place writes the track's pit line into the placed car as pitcsv.js makes it, and restore takes it out with the car
+ok 45 - place writes the track's pit line into the placed car as pitcsv.js makes it, and restore takes it out with the car
+  ---
+  duration_ms: 70.4601
+  type: 'test'
+  ...
+# Subtest: a track with no pit_lane.ai places no pit CSV (the gate refuses it before anything is written)
+ok 46 - a track with no pit_lane.ai places no pit CSV (the gate refuses it before anything is written)
+  ---
+  duration_ms: 27.0166
+  type: 'test'
+  ...
+# Subtest: a run with no track to place, or no car, places no pit CSV
+ok 47 - a run with no track to place, or no car, places no pit CSV
+  ---
+  duration_ms: 37.6439
+  type: 'test'
+  ...
+# Subtest: a player that started in the box the run asked for passes
+ok 48 - a player that started in the box the run asked for passes
+  ---
+  duration_ms: 7.1989
+  type: 'test'
+  ...
+# Subtest: a player in another box than the one the run asked for is VOID
+ok 49 - a player in another box than the one the run asked for is VOID
+  ---
+  duration_ms: 6.0308
+  type: 'test'
+  ...
+# Subtest: AC saying the player is not parked in its pit is VOID, even standing in a box
+ok 50 - AC saying the player is not parked in its pit is VOID, even standing in a box
+  ---
+  duration_ms: 4.2038
+  type: 'test'
+  ...
+# Subtest: a player that started away from every pit box is VOID
+ok 51 - a player that started away from every pit box is VOID
+  ---
+  duration_ms: 8.5906
+  type: 'test'
+  ...
+# Subtest: a record with no spawn line for the player, or the app's abort at load, is VOID
+ok 52 - a record with no spawn line for the player, or the app's abort at load, is VOID
+  ---
+  duration_ms: 7.6919
+  type: 'test'
+  ...
+# Subtest: a missing record, a record older than the launch, or pit boxes that cannot be read, are VOID, not passed
+ok 53 - a missing record, a record older than the launch, or pit boxes that cannot be read, are VOID, not passed
+  ---
+  duration_ms: 11.8149
+  type: 'test'
+  ...
+# Subtest: a real launch that names no record to check is refused before acs.exe starts
+ok 54 - a real launch that names no record to check is refused before acs.exe starts
+  ---
+  duration_ms: 44.7061
+  type: 'test'
+  ...
+# Subtest: after acs.exe exits the launcher reads the record: the player in the box asked for is OK, in another box VOID (exit 6)
+ok 55 - after acs.exe exits the launcher reads the record: the player in the box asked for is OK, in another box VOID (exit 6)
+  ---
+  duration_ms: 247.366
+  type: 'test'
+  ...
+# Subtest: the dry run names the record the check would read and reads nothing
+ok 56 - the dry run names the record the check would read and reads nothing
+  ---
+  duration_ms: 45.9028
+  type: 'test'
+  ...
+1..56
+# tests 56
+# suites 0
+# pass 56
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1111.18
