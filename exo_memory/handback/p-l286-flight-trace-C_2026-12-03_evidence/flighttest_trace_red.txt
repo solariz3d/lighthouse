@@ -1,0 +1,35 @@
+  FAIL the trace tag is T180FLT
+  FAIL the trace columns, in order
+  FAIL a trace is capped at 3 s (the tow's)
+  FAIL a trace runs 0.25 s past the first wheel within 0.45 m
+  FAIL contact is a wheel within 0.45 m, the driver's own
+  FAIL F.pitchDeg is missing
+  FAIL pitch: level is 0
+  FAIL F.pitchDeg is missing
+  FAIL pitch: nose 30 degrees up is +30
+  FAIL F.pitchDeg is missing
+  FAIL pitch: nose down 30, yawed, is -30
+  FAIL F.pitchDeg is missing
+  FAIL pitch: an unnormalised vector is normalised (45)
+  FAIL F.pitchDeg is missing
+  FAIL pitch: a zero vector is no reading
+  FAIL F.pitchDeg is missing
+  FAIL pitch: nil is no reading
+  FAIL F.pathDeg is missing
+  FAIL path: 10 m/s down at 100 forward is -5.7106
+  FAIL F.pathDeg is missing
+  FAIL path: under 1 m/s is no reading
+  FAIL F.rateDeg is missing
+  FAIL rate: 2 to 1.88 in 0.003 s is -40 per s
+  FAIL F.rateDeg is missing
+  FAIL rate: no reading before is no reading
+  FAIL F.rateDeg is missing
+  FAIL rate: dt 0 is no reading
+  FAIL F.rateDeg is missing
+  FAIL rate: no step before is no reading
+  FAIL F.formatRow is missing
+  FAIL F.formatRow is missing
+  FAIL one row's text, unreadable as na (got undefined)
+  FAIL F.formatRow is missing
+  FAIL a row with nothing readable but the controls
+48 of 82 checks passed

@@ -1,0 +1,25 @@
+press flight 2 at 0.00 s for 0.16 s (ends 0.16 s); burst flight 3 at 0.05 s for 0.15 s (ends 0.20 s)
+flight 1 t=0.000 pedal=0 gas=nil
+flight 1 t=0.050 pedal=0 gas=nil
+flight 1 t=0.159 pedal=0 gas=nil
+flight 1 t=0.160 pedal=0 gas=nil
+flight 1 t=0.200 pedal=0 gas=nil
+flight 1 t=0.300 pedal=0 gas=nil
+flight 2 t=0.000 pedal=1 gas=nil
+flight 2 t=0.050 pedal=1 gas=nil
+flight 2 t=0.159 pedal=1 gas=nil
+flight 2 t=0.160 pedal=0 gas=nil
+flight 2 t=0.200 pedal=0 gas=nil
+flight 2 t=0.300 pedal=0 gas=nil
+flight 3 t=0.000 pedal=0 gas=0
+flight 3 t=0.050 pedal=0 gas=1
+flight 3 t=0.159 pedal=0 gas=1
+flight 3 t=0.160 pedal=0 gas=1
+flight 3 t=0.200 pedal=0 gas=0
+flight 3 t=0.300 pedal=0 gas=0
+flight 4 t=0.000 pedal=0 gas=nil
+flight 4 t=0.050 pedal=0 gas=nil
+flight 4 t=0.159 pedal=0 gas=nil
+flight 4 t=0.160 pedal=0 gas=nil
+flight 4 t=0.200 pedal=0 gas=nil
+flight 4 t=0.300 pedal=0 gas=nil

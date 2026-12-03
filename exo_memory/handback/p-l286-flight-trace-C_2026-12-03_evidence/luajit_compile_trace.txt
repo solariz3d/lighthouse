@@ -1,0 +1,3 @@
+COMPILED C:/consonance-scratch/c-l286/src.c/script_opponent.lua
+COMPILED C:/consonance-scratch/c-l286/src.c/t180_flight.lua
+COMPILED C:/consonance-scratch/c-l286/src.c/t180_profile.lua

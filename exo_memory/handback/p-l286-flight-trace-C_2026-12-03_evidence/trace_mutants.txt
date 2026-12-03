@@ -1,0 +1,9 @@
+caught       channels never filled  (43 of 44 checks passed)
+caught       channels taken a step early (before the turbine ran on the row)  (43 of 44 checks passed)
+caught       no tail after contact  (42 of 44 checks passed)
+caught       rate sign flipped  (43 of 44 checks passed)
+caught       one row in four (83 a second)  (29 of 44 checks passed)
+caught       the trace ends with the flight  (39 of 44 checks passed)
+caught       no cap  (43 of 44 checks passed)
+MISSED       the clutch column is the press, not the clutch written  (44 of 44 checks passed)
+applied 8 / caught 7 / NOT APPLIED 0

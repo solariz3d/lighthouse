@@ -1,0 +1,26 @@
+FAIL flight 1 gives one head line and one end line under "T180FLT 1"
+FAIL the head line names the columns
+FAIL the head line names the switch acting (press) and the WING_1 reading
+FAIL rows from the lip to 0.25 s past the first hub within 0.45 m: 169 (got 0)
+FAIL every row has the 11 columns
+FAIL at least 100 rows a second (0)
+FAIL time from the flight's start: 0 at the lip, one step (0.003 s) a row
+FAIL body pitch: the model's nose angle, to 0.01 deg
+FAIL pitch rate: -40 deg/s in the air, 0 once landed
+FAIL flight path angle: the velocity's angle above the horizontal, to 0.01 deg
+FAIL height of the car's point and of the lowest hub over the road
+FAIL wheel load: 0 in the air, the four wheels' sum after contact
+FAIL clutch written: 0 from the lip to 0.16 s (the press), 1 after
+FAIL gas written: the driver's 0.7 through a press flight
+FAIL channels 8 and 12 on each row are the turbine's answer to that row's own controls
+FAIL the trace runs on past the flight's end (0.20 s) to the contact
+FAIL the end line: 169 rows, ended by contact at 0.2550 s (nil)
+FAIL flight 2: gas 0 before the burst, 1 in it, the driver's 0.7 after the flight ends
+FAIL flight 2's head names the burst
+FAIL a held step ends the trace: 20 rows, reason=held
+FAIL channels nothing wrote are na
+FAIL with no file and no WING_1: test=none, wing=na
+FAIL a trace is capped at 3 s: about 1001 rows, the last at 3.000 s at most, reason=cap (got 0, 99)
+FAIL the next flight ends the open trace: 15 rows, reason=next
+FAIL flight 3's end is logged before anything of flight 4
+19 of 44 checks passed
