@@ -238,3 +238,74 @@ than the landing road, and |q| under 10°/s at contact.
 - A correction line is appended to the flight read.
 
 BASE: none (a design note; no repository changed but this room's hand-back)
+
+---
+
+## ADDED 12:2xZ: the note held against his trace (P §3, blob f99e49d9; "Ruled 06:2x", librarian bef76ad). Three lines change
+
+This answers the chair's order of 12:18:20Z. P's file is the one the note was built on: checked, `git hash-object` →
+f99e49d9, unchanged since 7d86d4a25.
+
+**His trace, worked from P's §3 table** (pitch only; dt 0.129 s; arithmetic on the table's columns; the road at touch-down falls
+about 7°):
+
+| sample | t from the lip, s | body − path, ° | pitch rate, °/s |
+|---|---|---|---|
+| 52 | −0.03 | +0.7 | — |
+| 53 | 0.10 | −4.1 | −40 |
+| 54 | 0.23 | −8.1 | −49 |
+| 55 | 0.36 | −9.9 | −35 |
+| 56 | 0.49 | −10.3 | −25 |
+| 57 | 0.62 | −8.5 | −7 |
+| 58 | 0.75 | −6.7 | −5 |
+| 59 (contact) | 0.87 | −5.8 | −12 |
+
+**What the trace shows that the note's wording did not:**
+- **The 25°/s is an average, not a steady rate.** The nose goes down at 40 to 49°/s in the first quarter-second, and slows to
+  5 to 12°/s in the second half.
+- **What he holds is the body against the flight path,** not a lip-to-landing line. The nose is about 10° under the path from
+  0.3 s to 0.5 s. Then the path curves down under the 4 to 5 g fall and closes on the nose, to −5.8° at contact. The path meets
+  the road within about 2°, and the nose is 7.5° steeper than the road.
+- **A correction to the note's §0, from P's prose:** "the body is 4 to 11° nose-down of its own flight path throughout" used P's
+  column "body forward vs velocity", which is the whole 3D angle, heading included. The pitch-only gap is the column above: +0.7
+  at the lip, −10.3 at most, −5.8 at contact.
+
+**The lines that change:**
+1. **§2's target becomes his:**
+   - the body held at **about 10° under the flight path from 0.3 s after the lip** (band ±3°);
+   - entered at no faster than his 40 to 50°/s;
+   - then let the path close on it, so the press eases as the gap falls.
+   - In place of "a schedule from the attitude at the lip to the touch-down attitude, over the predicted time T". T is kept only to
+     time the release before contact.
+2. **His band** (R2, R4) widens in its rate. **Touch-down: the nose 7° ± 4° steeper than the landing road, and |q| under 15°/s at
+   contact** (was 10°/s). His own contact rate is about 12°/s, so the old line would have failed him.
+3. **R4 is rewritten against the trace and the new route:**
+   - **Precondition, changed** ("Ruled 06:2x"): L-S4 is driven on the line from his ghost lap (P's driven line, then A's profile
+     from it), not on A's walk profile. That profile is ruled not driven. **R4 is void if the driven profile's first jump lands
+     anywhere but the road level with the lip.** Then the void is the profile's, not the controller's.
+   - On every crossing at a lip speed within 5% of his 485 km/h:
+     - **at each of his samples 53 to 59, by time from the lip, the AI's body − path is within ±4° of his** (in place of "the body
+       pitch within ±5° at each tenth": his trace has 7 samples in the air, so tenths cannot be compared);
+     - the touch-down band as in 2;
+     - the path meets the road within 4°;
+     - no second flight.
+
+**Lines held as written:** R0, R1, R3 and the abuse condition. They are on the ladder's jump and do not depend on his trace.
+- The fall the note uses (3.9 to 5.1 g, his; 3.9 to 4.1 g, car 1's) agrees with the trace.
+- So does "his speed rises in the air". The note keeps the ground gas through a flight.
+
+**One thing seen beside the trace, which may change §0 and is not ruled here:**
+- P's L-S1 replay read (`handback/p-l286-ls1-flight-P_2026-12-03.md`, room 96867dedc) is the one flight on L with his pedals.
+  There:
+  - a flag bit P infers is the clutch is held through the whole flight;
+  - he works the gas in the air (off, a burst, off, then full);
+  - with full gas the nose comes **up** 2° over the path.
+- inferred: if that bit is the clutch, his turbine is held through a flight and the gas is his nose-up lever. On his car the gas in
+  the air would spin the driven wheels against the body. The AI's copy drives its wheels by the script's hub forces on forceless
+  tyres (`script_opponent.lua:72`, `:850`), so that lever may not exist on the AI's car at all.
+- So **§0's "trim, then press to bring the nose down" is his words and fits L-S4's trace, but L-S1's pedals may show a second
+  lever (gas, nose up).**
+  - Added to R0 as **R0b**: on the first ladder run, a short full-gas burst in a flight (test switch) moves the nose by more than
+    2° within 0.3 s, or it does not.
+  - **If it does not, the AI has no nose-up lever but the trim,** and §2's one-sided design stands as written.
+  - If it does, the gas becomes the nose-up half of the same loop.
