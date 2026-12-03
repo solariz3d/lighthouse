@@ -2561,3 +2561,6 @@ B rules both wordings wrong, its own; **neither is re-scored on run 9b.** Reword
   568737ef2; the hash first given does not exist) is checked. **Seen on disk and NOT collated: C's
   `p-l286-jack-track6-C_2026-12-03.md` is unfinished** (uncommitted at 07:12; its §0.5, the value named before the run, is
   not filled). It is collated when C rings.
+- **Added 07:1x:** P's ring for L-S2's jump was delivered at 07:12 with git-blob dbb9bc95, the version collated at 07:0x (tested
+  in the command that wrote this line). Its NEXT is done: A built track 6 from the note. **Seen on disk and NOT collated: B's
+  `p-l286-wiggle-B_2026-12-03.md`** (127 lines, uncommitted at 07:13). It is collated and ruled when B rings.
