@@ -1,0 +1,11 @@
+t 0.2 alpha 0.57 measured 2.65 g model 2.71 g diff +0.06 in
+t 0.33 alpha 0.91 measured 2.65 g model 2.80 g diff +0.15 in
+t 0.46 alpha 2.60 measured 3.2 g model 3.21 g diff +0.01 in
+t 0.59 alpha 4.10 measured 3.44 g model 3.58 g diff +0.14 in
+t 0.72 alpha 4.89 measured 3.74 g model 3.77 g diff +0.03 in
+t 0.85 alpha 4.81 measured 3.98 g model 3.76 g diff -0.22 OUT
+t 0.97 alpha 4.48 measured 3.98 g model 3.69 g diff -0.29 OUT
+t 1.1 alpha 4.39 measured 3.56 g model 3.68 g diff +0.12 in
+t 1.23 alpha 4.20 measured 3.68 g model 3.65 g diff -0.03 in
+t 1.36 alpha 3.97 measured 3.5 g model 3.61 g diff +0.11 in
+R-B: 8 of 10 within 0.2 g (registered: at least 9)

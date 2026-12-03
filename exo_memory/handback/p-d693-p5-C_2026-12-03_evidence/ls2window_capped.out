@@ -1,0 +1,12 @@
+released rule at 452 km/h: minSpeed 714.7 km/h; caught 3.2 g false, 6.3 g false
+no jack            reachable 622.1-970.0 km/h | robust none | 452 in reachable: false, in robust: false
+   per attitude: 1.77: 622.1-970.0 km/h | 2.27: 712.4-970.0 km/h | 2.78: 857.8-970.0 km/h | 3.28: none | 3.79: none | 4.29: none | 4.80: none | 5.30: none | 5.81: none
+his kick 4.9 m/s   reachable 387.7-970.0 km/h | robust none | 452 in reachable: true, in robust: false
+   per attitude: 1.77: 387.7-762.0 km/h | 2.27: 417.4-970.0 km/h | 2.78: 456.6-970.0 km/h | 3.28: 512.8-970.0 km/h | 3.79: 606.6-970.0 km/h | 4.29: 860.0-970.0 km/h | 4.80: none | 5.30: none | 5.81: none
+TH low kick 4.84   reachable 389.8-970.0 km/h | robust none | 452 in reachable: true, in robust: false
+   per attitude: 1.77: 389.8-766.0 km/h | 2.27: 419.9-970.0 km/h | 2.78: 459.7-970.0 km/h | 3.28: 517.0-970.0 km/h | 3.79: 613.4-970.0 km/h | 4.29: 882.1-970.0 km/h | 4.80: none | 5.30: none | 5.81: none
+TH high kick 6.93  reachable 325.4-970.0 km/h | robust none | 452 in reachable: true, in robust: false
+   per attitude: 1.77: 325.4-631.6 km/h | 2.27: 344.2-842.2 km/h | 2.78: 367.5-970.0 km/h | 3.28: 397.8-970.0 km/h | 3.79: 440.1-970.0 km/h | 4.29: 507.9-970.0 km/h | 4.80: 675.2-970.0 km/h | 5.30: none | 5.81: none
+R-E (i)  no jack, 452 in no window: PASS
+R-E (ii) his kick, 452 in the reachable window: PASS
+R-E (iii) his kick, 452 NOT in the robust window: PASS

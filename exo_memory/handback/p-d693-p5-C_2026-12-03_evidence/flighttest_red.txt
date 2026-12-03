@@ -1,0 +1,8 @@
+ℹ todo 0
+ℹ duration_ms 45.8191
+
+✖ failing tests:
+
+test at test\flight.test.js:1:1
+✖ test\flight.test.js (40.1717ms)
+  'test failed'

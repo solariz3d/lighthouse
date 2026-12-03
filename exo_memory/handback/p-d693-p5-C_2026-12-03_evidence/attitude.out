@@ -1,0 +1,24 @@
+N2-3 #1                air 1.02 / 1.04 diff +0.016 band +-0.05 PASS  | top 4.88 / 5.17
+N2-3 #2                air 0.81 / 0.83 diff +0.016 band +-0.05 PASS  | top 5.93 / 6.09
+N2-3 #3                air 1.64 / 1.63 diff -0.002 (not registered)  | top 10.08 / 10.13
+N2-3 #4                air 1.51 / 1.37 diff -0.145 (not registered) BRAKE | top 12.80 / 11.23
+N2-3 #5                air 0.65 / 0.65 diff +0.007 (not registered)  | top 2.47 / 2.52
+N2-3 #6                air 1.57 / 1.58 diff +0.004 (not registered)  | top 0.40 / 0.00
+N2-3 #7                air 1.50 / 1.44 diff -0.058 band +-0.05 FAIL  | top 7.53 / 5.98
+N2-3 #8                air 0.66 / 0.67 diff +0.009 (not registered) BRAKE | top 0.03 / 0.00
+TH night 13-09         air 1.41 / 1.42 diff +0.006 band +-0.05 PASS  | top 9.07 / 9.12
+TH nodog 22-08/1       air 1.50 / 1.50 diff -0.004 band +-0.05 PASS  | top 9.22 / 9.14
+TH nodog 22-08/2       air 1.43 / 1.43 diff +0.004 band +-0.05 PASS  | top 9.30 / 9.33
+TH nodog 24-08a        air 1.41 / 1.41 diff -0.005 band +-0.05 PASS  | top 7.08 / 7.08
+TH nodog 24-08b        air 1.54 / 1.56 diff +0.012 band +-0.05 PASS  | top 8.62 / 8.90
+TH nodog 24-08c        air 1.64 / 1.63 diff -0.007 band +-0.05 PASS  | top 9.15 / 9.06
+TH nodog 27-08         air 1.43 / 1.44 diff +0.011 band +-0.05 PASS  | top 7.44 / 7.63
+L-S4 online 146 s      air 1.05 / 1.00 diff -0.048 (not registered) BRAKE | top 4.23 / 4.00
+L-S4 online 168 s      air 0.87 / 0.84 diff -0.033 band +-0.1 PASS  | top 3.06 / 3.00
+L-S4 online 185 s      air 1.26 / 1.16 diff -0.102 band +-0.1 FAIL  | top 3.62 / 3.36
+L-S4 online 204 s      air 1.32 / 1.18 diff -0.136 (not registered) BRAKE | top 4.07 / 3.61
+L-S4 online 260 s      air 0.99 / 0.95 diff -0.044 band +-0.1 PASS  | top 3.39 / 3.27
+L-S4 hotlap A/1        air 0.96 / 0.87 diff -0.092 (not registered) BRAKE | top 3.67 / 3.36
+L-S4 hotlap A/2        air 1.05 / 1.02 diff -0.030 (not registered) BRAKE | top 3.78 / 3.56
+L-S4 hotlap B          air 0.93 / 0.90 diff -0.034 (not registered) BRAKE | top 3.61 / 3.49
+R-A: 11 of 13 inside their bands

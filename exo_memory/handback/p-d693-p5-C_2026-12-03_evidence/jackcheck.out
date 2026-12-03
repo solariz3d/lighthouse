@@ -1,0 +1,8 @@
+night 13-09     ramp 7.5 kick 6.33 -> model 10.30 measured 10.59 diff -0.29 in
+nodog 22-08/1   ramp 7.4 kick 6.41 -> model 10.34 measured 10.82 diff -0.48 in
+nodog 22-08/2   ramp 7.5 kick 6.93 -> model 10.66 measured 10.77 diff -0.12 in
+nodog 24-08a    ramp 7.3 kick 5.51 -> model 9.80 measured 9.36 diff +0.44 OUT
+nodog 24-08b    ramp 7.5 kick 5.92 -> model 10.16 measured 10.61 diff -0.45 in
+nodog 24-08c    ramp 7.5 kick 6.43 -> model 10.44 measured 10.65 diff -0.21 in
+nodog 27-08     ramp 7.5 kick 4.84 -> model 9.68 measured 9.45 diff +0.23 OUT
+R-D: 5 of 7 (registered: all 7, none high)

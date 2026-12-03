@@ -1,0 +1,23 @@
+N2-3 #1                air 1.02 module 1.049 diff +0.029 
+N2-3 #2                air 0.81 module 0.835 diff +0.025 
+N2-3 #3                air 1.64 module 1.634 diff -0.001 
+N2-3 #4                air 1.51 module 1.275 diff -0.240 BRAKE
+N2-3 #5                air 0.65 module 0.655 diff +0.010 
+N2-3 #6                air 1.57 module 1.578 diff +0.003 
+N2-3 #7                air 1.50 module 1.366 diff -0.134 
+N2-3 #8                air 0.66 module 0.672 diff +0.012 BRAKE
+TH night 13-09         air 1.41 module 1.419 diff +0.009 
+TH nodog 22-08/1       air 1.50 module 1.493 diff -0.007 
+TH nodog 22-08/2       air 1.43 module 1.432 diff +0.007 
+TH nodog 24-08a        air 1.41 module 1.404 diff -0.006 
+TH nodog 24-08b        air 1.54 module 1.573 diff +0.028 
+TH nodog 24-08c        air 1.64 module 1.623 diff -0.012 
+TH nodog 27-08         air 1.43 module 1.447 diff +0.022 
+L-S4 online 146 s      air 1.05 module 0.985 diff -0.065 BRAKE
+L-S4 online 168 s      air 0.87 module 0.830 diff -0.040 
+L-S4 online 185 s      air 1.26 module 1.125 diff -0.135 
+L-S4 online 204 s      air 1.32 module 1.135 diff -0.185 BRAKE
+L-S4 online 260 s      air 0.99 module 0.932 diff -0.058 
+L-S4 hotlap A/1        air 0.96 module 0.846 diff -0.114 BRAKE
+L-S4 hotlap A/2        air 1.05 module 1.005 diff -0.045 BRAKE
+L-S4 hotlap B          air 0.93 module 0.884 diff -0.046 BRAKE

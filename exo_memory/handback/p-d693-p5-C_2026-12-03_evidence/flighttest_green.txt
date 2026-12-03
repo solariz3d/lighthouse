@@ -1,0 +1,28 @@
+✔ with the aero switched off the flight is the plain projectile: it touches down where jumps.js's 1 g parabola meets the road (3.3972ms)
+✔ the fall at a level path and a level-to-path body is 1 g plus the normal law: 1 + (v/150)²·(k0 + k1·alpha) (0.1064ms)
+✔ his no-jack flight N2-3 #3, flown from its lip at its own held attitude, comes down at his 1.64 s (fit flight) (1.1976ms)
+✔ a landing above anything the flight reaches is never touched: no touch-down, not clear (0.4014ms)
+✔ a flight that falls under the landing lip before reaching it is not clear, and has no touch-down on the road (0.4282ms)
+✔ fly refuses a lip state or attitude that is not a number, and a car going backwards or nowhere (0.3362ms)
+✔ the jack adds its kick to the ramp's vertical speed at the lip and leaves the horizontal speed alone (0.0855ms)
+✔ lipState refuses a negative kick or a speed that is not positive (0.0756ms)
+✔ the window is a speed interval; the robust one (every attitude in the band lands) sits inside the reachable one (some attitude lands) (106.6801ms)
+✔ the kick opens a window that the bare ramp does not: a lip pointing under the landing (59.6843ms)
+✔ jumpWindow refuses a gap that is not positive (0.1297ms)
+✔ a turn within 150 m of touch-down: land yawed toward it; past 150 m: no yaw (0.2579ms)
+✔ brake in the air when the next turn is within 100 m of touch-down, and not otherwise (0.0589ms)
+✔ airPlan refuses a turn with no side, a side it does not know, or a negative distance (0.076ms)
+✔ the window stops at the car's top speed, and says when it reaches past the speeds his flights checked (209.2525ms)
+✔ full gas adds speed along the body (about thrustG·g·t), and the jets answer the pedal 0.1 s late: a pedal pressed only in the last 0.05 s changes nothing (1.3693ms)
+✔ the aero acts along the body: on a −25° path with the nose 3° under it, gravity plus Fn along the body's down and Ft along its forward (0.1009ms)
+✔ a flight that carries past the end of the road given is clear but has no touch-down (0.086ms)
+✔ where some attitude in the band never lands, there is a reachable window but no robust one (129.2646ms)
+✔ when every attitude lands, the robust window is where all their windows overlap, and is narrower than the reachable one (104.7848ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 673.7303

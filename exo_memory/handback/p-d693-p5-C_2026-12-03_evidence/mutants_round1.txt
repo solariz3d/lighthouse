@@ -1,0 +1,23 @@
+ℹ F1 the normal force ignores the attitude: 1 of 16 tests failed
+ℹ F2 the fall in g ignores the speed: 1 of 16 tests failed
+ℹ F3 the normal force pushes straight down, not along the body: 0 of 16 tests failed
+ℹ F4 no gravity: 4 of 16 tests failed
+ℹ F5 the body sits above the path (attitude sign): 0 of 16 tests failed
+ℹ F6 the thrust is ignored: 1 of 16 tests failed
+ℹ F7 the jets answer the pedal at once: 1 of 16 tests failed
+ℹ F8 the forward residual pulls back: 0 of 16 tests failed
+ℹ F9 the kick is ignored: 2 of 16 tests failed
+ℹ F10 the lip speed is all horizontal: 2 of 16 tests failed
+ℹ F11 a flight under the landing lip counts as clear: 3 of 16 tests failed
+ℹ F12 a flight past the road's end is taken as landing at its end: 0 of 16 tests failed
+ℹ F13 the robust window is the reachable one: 0 of 16 tests failed
+ℹ F14 the window runs past the car's top speed: 1 of 16 tests failed
+ℹ F15 the yaw waits for the brake's distance: 1 of 16 tests failed
+ℹ F16 the brake starts only inside 100 m, not at it: 1 of 16 tests failed
+ℹ F17 a turn with no side is planned anyway: 1 of 16 tests failed
+ℹ F18 the window says nothing when it reaches past the checked speeds: 1 of 16 tests failed
+  AssertionError [ERR_ASSERTION]: NOT CAUGHT: 16 pass, 0 fail
+  AssertionError [ERR_ASSERTION]: NOT CAUGHT: 16 pass, 0 fail
+  AssertionError [ERR_ASSERTION]: NOT CAUGHT: 16 pass, 0 fail
+  AssertionError [ERR_ASSERTION]: NOT CAUGHT: 16 pass, 0 fail
+  AssertionError [ERR_ASSERTION]: NOT CAUGHT: 16 pass, 0 fail
