@@ -313,6 +313,8 @@ function main(input) {
     lastRun: task ? task.lastRun : '',
     newestDream: scan.newestDream,
     newestLog: scan.newestLog,
+    lastEvent: scan.lastEvent,     // the log's last act and its reason: a deliberate skip is not a fault (buildLine)
+    lastReason: scan.lastReason,
     instances: scan.instances,
     dreamAgeMs: scan.newestDream ? now - scan.newestDream : Infinity,
     thresholdMs: staleThresholdMs(cfg),

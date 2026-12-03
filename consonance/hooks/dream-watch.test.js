@@ -445,6 +445,35 @@ t('E2E: malformed stdin makes it fall back and stay quiet rather than crash', ()
   });
 }
 
+// Added 2026-12-03. The four rows above call buildLine directly, so they passed while the hook
+// itself never handed buildLine the log's last event: the exemption existed and never ran live,
+// and the watcher printed "no dream in 6d 23h ... firing and skipping" over a guard doing its job.
+// These run the hook as the host does, on a log shaped like the runner's own (its lineage line
+// says "skipped" too, before the real skip).
+function withLog(lastLine, fn) {
+  withFixture(6 * 24 + 23, 1, TASK_OK, (fx, tf) => {
+    fs.writeFileSync(path.join(fx.instances, 'sibling-fixture', 'dreams', 'dream.log'), [
+      '2026-12-03 00:32:35  skip: someone is here (Consonance open, idle 0.0 min < 20)',
+      '2026-12-03 04:30:18  lineage: exit 0: lineage-rip: 310 transcripts, 421122 lines (0 empty, 0 malformed, skipped); 2 new',
+      lastLine,
+    ].join('\r\n') + '\r\n');
+    fn(fx, tf);
+  });
+}
+
+t('E2E: a log whose last act is the guard\'s "skip: someone is here" prints no stall line', () => {
+  withLog('2026-12-03 04:30:19  skip: someone is here (Consonance open, idle 0.0 min < 20)', (fx, tf) => {
+    assert.strictEqual(runHook(fx, tf).trim(), '', 'a guard that fired is not a stall');
+  });
+});
+
+t('E2E: the same bed whose last act is a cycle that started and made nothing still speaks', () => {
+  withLog('2026-12-03 04:30:19  cycle start', (fx, tf) => {
+    const out = runHook(fx, tf).trim();
+    assert.ok(out && /no dream in 6d 23h/.test(JSON.parse(out).hookSpecificOutput.additionalContext), `a genuine stall must still be reported: ${out}`);
+  });
+});
+
 console.log(`\ndream-watch: ${pass} passed, ${fails.length} failed`);
 if (fails.length) {
   for (const f of fails) console.log('  FAIL  ' + f);
