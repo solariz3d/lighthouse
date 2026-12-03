@@ -2694,3 +2694,15 @@ at about 300 km/h). So the wiggle's run is 2b.
 - **Added 07:2x:** B's ring for run 9b's two lines was delivered at 07:20 with git-blob 7fa5c8a8, the 71-line version collated
   at 07:1x. The file has since grown to git-blob 34137630, whose first 71 lines are that version (tested in the command that
   wrote this line) and whose "ADDED 13:1xZ" section, the record reads the ring says were still to run, is collated at 07:2x.
+
+## Collated 07:2x: B's D2 for 2b, on disk before run 1 (`handback/p-l286-damp-B_2026-12-03.md` §1, git-blob ceff2be1, 36 lines; read whole)
+
+- **D2 for 2b, verbatim:** "on run 1, the largest 2 s nose swing in any of 2b's straight windows, at any skill of the sweep, is over
+  **10°**." And **D2b:** "over the straight windows, the median ratio of the nose's swing to channel 203's swing is over **110° per
+  unit**. Today it is about 190–220".
+- B's arithmetic leaves 5.2 to 9.3° in 2b's windows if the steer's own swing stays as today. **B predicts the librarian's 5° line
+  holds.** So the two lines agree on what is expected, and run 1 decides between "the gain was most of it" (every window under 5°)
+  and "the steer's own motion is the rest".
+- B's items 2 to 4 (the pull to the line's 1 Hz, the damping car, the merge) follow as ADDED sections there.
+- **Seen, not scored:** E ran the drift car on the oval at 07:19 (`runs/drift-oval`, exit 0), under the order that stood before
+  "Ruled 07:2x". It counts as that ruling's run 3; run 1 is still 2b.
