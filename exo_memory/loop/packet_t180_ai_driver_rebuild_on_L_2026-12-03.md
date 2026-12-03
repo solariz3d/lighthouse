@@ -1452,3 +1452,21 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
   "4,620 N·m" in "Collated 06:1x: the car's flight control" is corrected by this.
 - C's design note is committed (`handback/p-l286-flight-control-design-C_2026-12-03.md`, room 508e3a928) and is read when its
   ring arrives.
+
+## Collated 06:1x: L-S4's profile and its jumps (A, `handback/p-l286-ls4-A_2026-12-03.md`, git-blob 18560e00, 61 lines; read whole; filed before A's API error at 06:14)
+
+- **The CSV:** `C:\consonance-scratch\a-ls4\ls4_profile.csv`, sha256 `4bc844dc6d76cdf1`, by the same script as L-S1's (run on L-S1's
+  walk it re-makes L-S1's CSV byte for byte). The model's lap at 1.00 is 77.675 s; speeds 81.3 to 931.5 km/h. B's three conditions
+  are met, with 4 rows named (0.685 to 0.979 m apart, at the ends of the two big drops, where the chord through the air meets
+  the road at an angle).
+- **Six jumps.** The model sets a take-off window at each (the CSV's, km/h): 1: 198.9 to 250.0; 2: 447.4 to 488.8; 3: 78.0 to
+  377.5; 4: 482.5 to 510.8; 5: 451.5 to 508.2; 6: 408.6 to 718.1.
+  - **The first jump** (his named one): the profile takes off at 250.0, the top of its window. inferred by A: a big drop, so a
+    wide window. With one fall of 3.2 to 3.5 g the least speed is 145 to 152 km/h.
+  - **At jumps 2 and 4 the model's car cannot reach its own window:** the profile arrives at 297.4 and 186.6 km/h, 150 and 296
+    under. The export says "the car cannot reach the floor here from the road before". His laps are the source for those two.
+  - The window differs by how the lip's pitch is read (jump 5: 451.5 to 508.2 by the CSV, 558.3 and up when aimed over the last
+    40 m as the study's reader does).
+- **For B (A's question, owed at B's next line):** in the air the CSV's rows lie on the straight chord from lip to landing, marked
+  `air` 1, not on the car's arc. Does the driver skip the pull to the line, "off the line" and the tow on `air` rows?
+- **Not in it:** his time and his flight on L-S4 (P's read). The gap list with its geometry is only in A's local note.
