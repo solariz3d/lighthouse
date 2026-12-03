@@ -303,3 +303,22 @@ NEXT: chair sends B+E the sweep run (carout-stand on 2b and the oval, 0.60/0.05/
 - Order: P1, P2 and P5 start now in parallel. The control run launches when P1-P4 are green; the flick run follows the control.
 OUTPUT → NEXT: changed — the flick runs need four pieces first; owners are named and three start now.
 NEXT: chair sends P (P1), B (P2 and P5) now; E P3-P4 when the sweep is scored; the L-S4 control run when P1-P4 ring green and acs.exe and CM are 0.
+
+## Collated 15:0x (2): the hold sweep on 2b (E `handback/p-d693-p4-sweep-E_2026-12-03.md`, git-blob a64426b4; B `handback/p-d693-p4-sweep-B_2026-12-03.md`, git-blob b5e9b933; lines registered at 5bf1d6cca and de31a92c8 before the launch at 21:02:04Z)
+- **The drive:** the skill sets the pace (laps 38.3 s from the box at 0.60, 18.813 s at 0.65, then 17.533 s four times at 0.70, equal to the millisecond). 0 contacts. The pit exit is the same as run 3. Documents and AC SAME. No put-back, so the settle is still not exercised.
+- **Held:** W1-W4 (B), R1 (damping ratio 0.95, k2 0.0300), R3 (k1 -17.8%).
+- **Failed as worded, all three named in advance:**
+  - my line, the largest 1 s straight window under 8.18°: 11.08° (8.85° at 0.60);
+  - B's R2, over 6°;
+  - B's R2-median, over 2.0°: 5.38°.
+- **My wheel-travel line also FAILS as worded** (0.0026 m against his 0.093 m), on a flat road where nothing moves a wheel, as said before the run.
+- **B's place line: ALIKE.** Turn 2's exit swings 4.1-4.3° and turn 1's 6.5-6.9° on every lap, so "the 14.7° was one lap's pass" (L).
+- **E's read outside the lines, inferred, not re-scored:** the 5-11° windows are the ones that take in a turn's exit (6.2-6.9° and 4.1-4.3°, the same every lap). The windows wholly on the straight after are **0.4-0.9°**. On that reading the 1 s window measures the car settling out of each turn, not a weave on the straight. His own figure on straights (L, 07:4x) is 1.0 / 2.6° (p50 / p90).
+- So the wiggle he saw at 07:04 on L, the weave along a straight, may be gone from the straights on 2b, while the turn exits settle over 1-2 s. Whether his own exits settle like that is not measured.
+
+## Ruled 15:0x (2): one line added for the oval, registered before its launch
+- **The three failed lines stand as FAILED.** They are not re-scored by E's reading.
+- **Added for the oval, and every later straight-hold read:** the nose swing over 1 s windows that lie wholly on a straight and **start at least 1 s after a turn's exit ends** (E fixes the row ranges from the oval's profile before the launch). Lines: **p50 ≤ 1.0° and p90 ≤ 2.6°**, his own (L 07:4x). Unwelcome, in its words: *the straight windows that exclude the exits are still over his p90.* Then the weave is real on the straight, and E's reading is wrong.
+- **His exits, for later:** the exit-settling figure (6-7° over ~1 s) is read against his own exits once a replay of him on a matching turn is found. Not tonight's run.
+OUTPUT → NEXT: changed — the 2b sweep shows straights at 0.4-0.9° once a turn's exit is left out, so the oval adds that line before it launches.
+NEXT: chair sends E now: add the straight-only line (rows fixed from the oval's profile, p50 ≤ 1.0°, p90 ≤ 2.6°) to the oval's registration and push it, then launch the oval when that push is read back and acs.exe and CM are 0.
