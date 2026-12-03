@@ -176,3 +176,9 @@ And at 06:38: "back work duties called but i am back"
 **His words, 2026-12-03 07:04** (as the first run on [L-S1] ended; the message was cut off there, with a pane's ring pasted after it):
 
 > "there is this weird"
+
+**His words, 2026-12-03 07:04 to 07:05** (two more messages, completing the one above; after watching the AI car on [L-S1] from behind):
+
+> "there is this weird motion when the car is sometimes on a straight, like it wiggles back and forth when it should just be going straight, also, its like the suspension is going through bumps when it shouldnt. I got a good look watching it from behind"
+
+> "But i had to end the session to say bc its a big problem, but besides that the car takes the track really good at a decent pace."
