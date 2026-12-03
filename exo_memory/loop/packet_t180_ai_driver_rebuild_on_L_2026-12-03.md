@@ -48,3 +48,22 @@ can be so dumb transfering shit, our onedrive doesnt work right so dont use it. 
 - Each role rings the librarian. When all three are in, the librarian asks him for the first run: track A, skill below 1, windowed,
   recorded, everything restored after.
 - **Heavy work waits:** the 0.4.43 suite and these builds do not run while AC runs.
+
+## Ruled 00:5x, after A's role 3 (`handback/p-l286-csv-A_2026-12-03.md` §1 and §2, git-blob 626faa7c; read)
+
+Track A is not on L, and B was never a builder track. So the first runs are these two, in this order:
+
+1. **Run 1: F1, the builder's flat bowl fixture** (A's `out\f1_closed\`: 1,491 m, a 250-point line, 229.5–626.8 km/h, floor 0 everywhere,
+   "loads" under all four readings). It tests the harness and the driver alone: no wall, no floor, no load-crash doubt. Its top speed sits
+   at his 00:45 "even if it is only up to 600kmh at first".
+2. **Run 2: t09, his 3,793 m closed lap** (A's `out\t09_closed\`: 633 points, 197–919 km/h, floor > 0 on 1,051 rows, vertical from
+   s ≈ 1,403 m and upside down at s 2,080 m). It tests the floor and the walls. It is also the load test of L's new CSP setting: A's
+   replay predicts a crash at point 254, and D loaded 4 of 4 such lines with the setting on.
+   - If AC crashes at load on t09, read the crash report's `Rdi`. `0xfe` (254) confirms the mechanism. That is a finding, not a failed run.
+- **Why F1 first:** one unknown at a time. If the first run were t09 and failed, it could be the load, the climb, the floor or the driver,
+  and nothing would say which.
+- **E's scripts take a track folder as an argument** and place F1 or t09 as its own test folder, removed after. B's driver gets the
+  matching CSV in the car's `data/` per run.
+- **Both runs wait for P's suite to finish** (no heavy run while AC runs), then for him: he watches run 1 start.
+- Registered before run 1: on F1 at skill 0.6, the driver finishes 3 of 3 laps without the tow. If it cannot finish one lap of a flat
+  bowl, the driver is wrong before any wall is.
