@@ -830,3 +830,30 @@ flies off" and "there is no dedicated pitlane respawn".
   separate car folder, so a tune would have to sit under that name; nothing the reader could open shows a tune reaching an AI car;
   the car-physics script can read the live gear ratios, final drive, rev limiter and tyre radius. Its web claims are marked
   unverified in the file (three pages refused the fetch).
+
+## Collated 05:3x: the refit narrowed, and the +7 m file made drivable (A, `handback/p-l286-line-A_2026-12-03.md` parts 2b and 3b, git-blob bfff205a; both read whole; the ring's digest fa244eec is the file before part 3b)
+
+- **A CORRECTION OF THE LIBRARIAN'S READ:** the packet's "why the AI car passes 646 km/h" says car 1's 872.6 km/h "is not a driven
+  speed". It is. A's per-sample read finds two held stretches over 760 km/h after lap 1, at 105.5 to 115.0 s and 183.5 to 193.1 s,
+  topping at 872.6: the 0.90 target's cap (970 × 0.90 = 873) on the straights, between falls. So **car 1 drove at 873 km/h.**
+- **Part 2b, what run 4's lap 1 gives for the AI's car:**
+  - up the straight at 0.80 it gained at 0.56 to 0.71 of the model's table, which is 0.73 to 0.92 of what its own target asked
+    (the target's acceleration is 0.64 of the model's). **Nothing in run 4 shows the model's thrust or its 970 too strong for the
+    AI's car;** the full-thrust curve is not in the record, because every plateau is a target's cap;
+  - **the record's `gas` column for car 1 is in doubt:** it reads 0.01 to 0.02 while the car holds 775.7 km/h for 7.8 s. inferred
+    by A: it is AC's own pedal, not the script's command. **The librarian's other reading, not checked either:** it is the script's
+    command and the AI's car has almost no drag. A's coast-down fits both (28.5 to 29.1 m/s² from 725 down to 425 km/h, flat with
+    speed, which is the driver's own 30 m/s² braking plan and no drag that grows with speed);
+  - **what rests on that column and is now in doubt:** E's "gas at 1" shares for run 3, and the librarian's "model against car at
+    full gas" table (`lib-local/line1e/acc.js`, the 05:2x read at his word). Both stand as figures and not as findings until the
+    column is settled.
+  - A withdraws part 2's "646 only" and "refit (0.858, 646)" rows for the AI's car: 646 km/h and 0.858 are his car through his
+    gears. They stay as the reading of HIS car on L.
+- **Part 3b:** the part-3 CSVs failed B's condition 1 (918 of 1,490 steps off 1 m by more than 2% on +7 m). Resampled:
+  **`C:\consonance-scratch\a-line\offset\offset_7m_1m.csv`** (1,535 rows, steps 0.999 to 1.001 m, closes at 0.849 m, sha256
+  `4c85990b7083f491`, 81,104 B), with `offset_5m_1m.csv` and `offset_9m_1m.csv`. The model's lap on it is unchanged, 10.681 s.
+  Made at the model's car (1.2, 970).
+- **A's ask, ruled yes:** the record gains the script's own commands. **B's driver publishes, each step, what it commands and what
+  it aims at** (gas, brake, steer, the target speed, the CSV row, its distance from the CSV line, the tow's state), by a route the
+  SDK gives and B names with its line; **E's app records them as new columns for car 1.** One small change on each side, in
+  scratch, tier check-it. Until it is in, no finding rests on car 1's `gas`, `brake` or `steer` columns.
