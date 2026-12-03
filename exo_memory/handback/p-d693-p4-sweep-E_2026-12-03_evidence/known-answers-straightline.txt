@@ -1,0 +1,5 @@
+known answers for straightLine (scoresweep693.js at 4b271ad13): a 1000 m line at 100 m/s, straights rows 100-499 and 600-49, turns 50-99 and 500-599; a window counts when wholly on one straight and starting >= 1 s after the car's last line on the turn before it
+expected: 3 counted (200-300, 300-400, 390-490); 150-250 (0.6 s after), 620-720 and 680-780 (under 1 s), 450-550 (ends in a turn) left out; HOLDS
+HOLDS: p50 0.8 deg (<= 1), p90 0.9 deg (<= 2.6) over 3 windows | 200-300:1.1 s 300-400:2.1 s 390-490:3 s
+expected after adding two 4 deg windows past 1 s: FAILS on p90
+FAILS: p50 0.9 deg (<= 1 needed), p90 4 deg (<= 2.6 needed) over 5 windows

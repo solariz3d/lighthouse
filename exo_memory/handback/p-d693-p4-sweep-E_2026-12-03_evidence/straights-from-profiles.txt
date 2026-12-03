@@ -1,0 +1,14 @@
+== the oval's profile
+rows 9143 (curvature over +-10 rows; a turn where the radius is 1500 m or less)
+STRAIGHT 0-4017 4018 rows  profile kmh 467-970
+TURN     4018-4554 537 rows R min 149 m profile kmh 387-518
+STRAIGHT 4555-8588 4034 rows  profile kmh 456-970
+TURN     8589-9124 536 rows R min 149 m profile kmh 387-519
+STRAIGHT 9125-9142 18 rows  profile kmh 455-467
+== 2b's profile
+rows 1677 (curvature over +-10 rows; a turn where the radius is 1500 m or less)
+STRAIGHT 0-158 159 rows  profile kmh 531-596
+TURN     159-831 673 rows R min 203 m profile kmh 497-557
+STRAIGHT 832-996 165 rows  profile kmh 528-596
+TURN     997-1669 673 rows R min 203 m profile kmh 497-557
+STRAIGHT 1670-1676 7 rows  profile kmh 528-531
