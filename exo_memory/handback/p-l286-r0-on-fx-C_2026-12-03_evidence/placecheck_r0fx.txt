@@ -1,0 +1,13 @@
+  FAIL Opponent:checkPutBack (line 797) is defined inside runTow
+  FAIL Opponent:runPutBack (line 830) is defined inside runTow
+methods of Opponent: 29, defined inside another function: 2
+  FAIL self:flightStep() calls: none; wanted one, in runProfileControl
+  FAIL self:flightApply() calls: line 1163 in update (nested block); wanted one, in update
+  FAIL self:traceOpen() calls: line 1028 in flightStep (nested block); wanted one, in flightStep
+  ok   self:traceStep() at line 1054, in flightApply
+  FAIL self:traceClose() calls: line 1103 in traceOpen (nested block); wanted one, in traceStep
+  FAIL self:traceClose() calls: line 1103 in traceOpen (nested block); wanted one, in traceOpen
+  FAIL self:flightInit() calls: line 1021 in flightStep (nested block); line 1048 in flightApply (nested block); wanted one, in flightStep
+  FAIL self:flightInit() calls: line 1021 in flightStep (nested block); line 1048 in flightApply (nested block); wanted one, in flightApply
+  FAIL self:checkPutBack() calls: line 860 in runTow (nested block); wanted one, first in runProfileControl
+10 placement(s) FAILED

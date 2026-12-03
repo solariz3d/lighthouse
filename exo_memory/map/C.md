@@ -2233,3 +2233,7 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 ## 2026-12-03 — L286 R0 car on carout-fx: script 670803a0c1c04e5a, tree differs from carout-fx in exactly the script and t180_flight.lua (file-list sha 907f5a36ea562f5b), all checks pass; the ledge's three falls split by track export (first export 4.66-5.73 g; pit-lane re-export 6.00-6.68 g; CSV and AI line byte-equal, road model differs), the cars command the same in the air; the ruling's −9 and −9/−4 rest on my withdrawn value (short), so no −9 copy was built; a −1 copy is ready (carout-r0-t6m1)
 - Evidence: `exo_memory/handback/p-l286-r0-on-fx-C_2026-12-03_evidence/r0fx_checks.txt`, `tree_diff_r0fx.txt`, `fall3.out`, `pair.out`.
 - Hand-back: `exo_memory/handback/p-l286-r0-on-fx-C_2026-12-03.md`
+
+## 2026-12-03 — L286 placement on the R0 car (carout-fx): B's placecheck finds my six methods at top level and only B's two (checkPutBack, runPutBack) inside runTow; my companion check, which also sees calls in return, puts every call I wired where designed; the detector fault does not act in a flight but can shift or drop R0's flights after a put-back, so the R runs want a car with the fix and the extent
+- Evidence: `exo_memory/handback/p-l286-r0-on-fx-C_2026-12-03_evidence/placecheck_r0fx.txt`, `placecheck_any_r0fx.txt`.
+- Hand-back: `exo_memory/handback/p-l286-r0-on-fx-C_2026-12-03.md` (ADDED 13:3xZ)

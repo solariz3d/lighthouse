@@ -1,0 +1,8 @@
+  ok   self:flightStep(): line 944 in runProfileControl, return at body level
+  ok   self:flightApply(): line 1163 in update, statement inside 1 block(s)
+  ok   self:traceOpen(): line 1028 in flightStep, statement inside 2 block(s)
+  ok   self:traceStep(): line 1054 in flightApply, statement at body level
+  ok   self:traceClose(): line 1103 in traceOpen, statement inside 1 block(s); line 1136 in traceStep, return inside 1 block(s); line 1137 in traceStep, return inside 1 block(s); line 1140 in traceStep, return inside 1 block(s)
+  ok   self:flightInit(): line 1021 in flightStep, statement inside 1 block(s); line 1048 in flightApply, statement inside 1 block(s)
+  FAIL self:checkPutBack(): line 860 in runTow, statement inside 1 block(s); wanted all in runProfileControl
+1 FAILED
