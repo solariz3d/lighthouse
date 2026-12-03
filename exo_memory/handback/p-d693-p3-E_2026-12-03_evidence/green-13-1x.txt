@@ -1,0 +1,92 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+# mutants: applied 17 / caught 17 / NOT APPLIED 0
+[32m✔ the harness passes the check [90m(6.1715ms)[39m[39m
+[32m✔ mutant caught: a dropped end [90m(2.9788ms)[39m[39m
+[32m✔ mutant caught: a misspelled car field [90m(2.5788ms)[39m[39m
+[32m✔ mutant caught: a misspelled wheel field [90m(2.9129ms)[39m[39m
+[32m✔ mutant caught: a misspelled sim field [90m(1.5197ms)[39m[39m
+[32m✔ mutant caught: a misspelled tryToStart [90m(1.5904ms)[39m[39m
+[32m✔ mutant caught: a misspelled FolderID [90m(1.224ms)[39m[39m
+[32m✔ mutant caught: a stray ) [90m(1.2807ms)[39m[39m
+[32m✔ mutant caught: an unterminated string [90m(0.5955ms)[39m[39m
+[32m✔ mutant caught: a dropped sample column [90m(2.6785ms)[39m[39m
+[32m✔ mutant caught: a misspelled suspensionTravel [90m(0.7314ms)[39m[39m
+[32m✔ mutant caught: a misspelled getCarPhysics for every car [90m(0.8058ms)[39m[39m
+[32m✔ mutant caught: a misspelled up field [90m(0.6751ms)[39m[39m
+[32m✔ mutant caught: a misspelled getCarPhysics [90m(0.9673ms)[39m[39m
+[32m✔ mutant caught: a misspelled channel field [90m(1.0153ms)[39m[39m
+[32m✔ mutant caught: until with no repeat [90m(1.5604ms)[39m[39m
+[32m✔ mutant caught: a misspelled hasTrackSpline [90m(0.7174ms)[39m[39m
+[32m✔ mutant caught: else outside an if [90m(1.3132ms)[39m[39m
+[32m✔ mutation tally [90m(0.9048ms)[39m[39m
+[90m﹣ a real CSP app passes (not stricter than working code): blackbox_bridge.lua [90m(0.1518ms)[39m # SKIPPED, not installed on this machine: apps/lua/blackbox_bridge/blackbox_bridge.lua[39m
+[32m✔ a real CSP app passes (not stricter than working code): ext_controls.lua [90m(0.6975ms)[39m[39m
+[32m✔ a real CSP app passes (not stricter than working code): AppShelf.lua [90m(1.9514ms)[39m[39m
+[32m✔ a real CSP app passes (not stricter than working code): CspDebug.lua [90m(3.7413ms)[39m[39m
+[32m✔ a run whose settings put the player on the grid is refused, and nothing of his is written [90m(30.0019ms)[39m[39m
+[32m✔ a run that puts the player in a pit box of a track with its own pit lane, off the AI line, is placed [90m(42.4684ms)[39m[39m
+[32m✔ every spawn set other than PIT is refused, and so is a session with none [90m(17.6238ms)[39m[39m
+[32m✔ a track with no pit lane, or a pit lane that is a copy of the AI line, is refused [90m(15.6958ms)[39m[39m
+[32m✔ the player's box on or near the AI line is refused; at the margin it passes [90m(16.1463ms)[39m[39m
+[32m✔ a box missing for any car is refused, the player's first [90m(16.3601ms)[39m[39m
+[32m✔ a track whose AI line or models cannot be read is refused, not passed [90m(35.4277ms)[39m[39m
+[32m✔ the installed track named by race.ini is the one checked, with its layout, and a name that leaves the folder is refused [90m(12.9096ms)[39m[39m
+[32m✔ the launcher refuses a grid start before acs.exe is started, and a pit start passes its dry run [90m(96.857ms)[39m[39m
+[32m✔ a run with two AI cars writes CARS=3 and one section per AI car, each with its own driver name, and the gate wants three boxes [90m(33.83ms)[39m[39m
+[32m✔ two AI cars on a track with boxes for only two cars are refused, and nothing of his is written [90m(15.4545ms)[39m[39m
+[32m✔ an AI car count that is not a whole number of at least 1 is refused before anything is written [90m(71.5064ms)[39m[39m
+[32m✔ the runner puts the player in the box it is asked for, and the gate measures that box against the AI line [90m(81.2064ms)[39m[39m
+[32m✔ a player box that is not one of the run's cars, or sessions that disagree on it, are refused [90m(68.7876ms)[39m[39m
+[32m✔ a run that changes, deletes and adds files is put back to equal, and nothing of his is deleted [90m(130.2122ms)[39m[39m
+[32m✔ a cache file of his the run changes, deletes or re-times is put back equal, with its time [90m(105.4081ms)[39m[39m
+[32m✔ a changed file of his outside cache/ is reported, not touched [90m(84.2874ms)[39m[39m
+[32m✔ place refuses a folder of the same name already in AC, and places nothing [90m(42.8835ms)[39m[39m
+[32m✔ place refuses a track folder of the same name already in AC, and places nothing [90m(42.7541ms)[39m[39m
+[32m✔ place refuses without a snapshot, and writes nothing of his [90m(23.0493ms)[39m[39m
+[32m✔ every step refuses while acs.exe runs [90m(19.8646ms)[39m[39m
+[32m✔ every step refuses while AssettoCorsa.exe runs [90m(18.9388ms)[39m[39m
+[32m✔ every step refuses while Content Manager.exe runs [90m(24.755ms)[39m[39m
+[32m✔ every step refuses while dz-world.exe runs [90m(20.2353ms)[39m[39m
+[32m✔ every step refuses while t180-track-builder.exe runs [90m(20.6738ms)[39m[39m
+[32m✔ the INI edit keeps his other keys, his line endings, and adds what is absent [90m(0.2578ms)[39m[39m
+# rules mutants: applied 11 / caught 11 / NOT APPLIED 0
+[32m✔ withLineMatchesAC [90m(632.5198ms)[39m[39m
+[32m✔ noLineMovingRuns [90m(281.788ms)[39m[39m
+[32m✔ noLineParkedStalls [90m(274.549ms)[39m[39m
+[32m✔ noProfileFires [90m(272.5684ms)[39m[39m
+[32m✔ noProfileNeedsMoreThan5s [90m(270.38ms)[39m[39m
+[32m✔ noProfileResetsOnABreak [90m(275.336ms)[39m[39m
+[32m✔ noProfileNeedsCh200 [90m(281.6726ms)[39m[39m
+[32m✔ noProfileNeverOnRun8 [90m(287.2635ms)[39m[39m
+[32m✔ spawnInBoxGoesOn [90m(268.8807ms)[39m[39m
+[32m✔ spawnNotInPitAborts [90m(276.1995ms)[39m[39m
+[32m✔ spawnOffItsBoxAborts [90m(276.3124ms)[39m[39m
+[32m✔ seeded fault turns noLineMovingRuns red: progress only along the line (the rule before this change) [90m(271.4681ms)[39m[39m
+[32m✔ seeded fault turns noLineParkedStalls red: no stall check with no line (the interim guard of 12:1x) [90m(290.5604ms)[39m[39m
+[32m✔ seeded fault turns noLineMovingRuns red: the odometer never adds [90m(276.9754ms)[39m[39m
+[32m✔ seeded fault turns noProfileNeedsMoreThan5s red: no profile fires at once [90m(275.0316ms)[39m[39m
+[32m✔ seeded fault turns noProfileResetsOnABreak red: no profile never resets [90m(281.147ms)[39m[39m
+[32m✔ seeded fault turns noProfileNeedsCh200 red: no profile ignores channel 200 [90m(281.8358ms)[39m[39m
+[32m✔ seeded fault turns withLineMatchesAC red: with the line, progress is the odometer [90m(285.2656ms)[39m[39m
+[32m✔ seeded fault turns spawnNotInPitAborts red: a player not in its pit goes on [90m(287.2438ms)[39m[39m
+[32m✔ seeded fault turns spawnOffItsBoxAborts red: the distance to its box is never read [90m(269.9008ms)[39m[39m
+[32m✔ seeded fault turns spawnOffItsBoxAborts red: an unreadable distance goes on [90m(272.7948ms)[39m[39m
+[32m✔ seeded fault turns spawnInBoxGoesOn red: the bar is exclusive [90m(278.8053ms)[39m[39m
+[32m✔ mutation tally [90m(0.4096ms)[39m[39m
+[32m✔ a player that started in the box the run asked for passes [90m(10.3666ms)[39m[39m
+[32m✔ a player in another box than the one the run asked for is VOID [90m(7.8774ms)[39m[39m
+[32m✔ AC saying the player is not parked in its pit is VOID, even standing in a box [90m(5.5615ms)[39m[39m
+[32m✔ a player that started away from every pit box is VOID [90m(11.4609ms)[39m[39m
+[32m✔ a record with no spawn line for the player, or the app's abort at load, is VOID [90m(8.9773ms)[39m[39m
+[32m✔ a missing record, a record older than the launch, or pit boxes that cannot be read, are VOID, not passed [90m(13.1826ms)[39m[39m
+[32m✔ a real launch that names no record to check is refused before acs.exe starts [90m(45.3798ms)[39m[39m
+[32m✔ after acs.exe exits the launcher reads the record: the player in the box asked for is OK, in another box VOID (exit 6) [90m(258.9274ms)[39m[39m
+[32m✔ the dry run names the record the check would read and reads nothing [90m(50.4088ms)[39m[39m
+[34mℹ tests 81[39m
+[34mℹ suites 0[39m
+[34mℹ pass 80[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 1[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 6622.2441[39m

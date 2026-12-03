@@ -1,0 +1,10 @@
+== 1 snapshot 
+snapshot: Documents 1566 files copied and hashed, AC 1 files listed
+== 2 place (the spawn gate first) 
+REFUSED run (the spawn gate): SESSION_0 SPAWN_SET=START: the player's car spawns on the grid, not in a pit box
+== 5 restore, then compare (must be the same) 
+AC: 0 added by the run moved to after/ac-added; 0 of his cache files put back from the snapshot's copy (the run's in after/ac-changed); 0 other of his changed or missing, reported below and not touched
+Documents: 0 changed put back (run's copies in after/changed), 0 missing put back, 0 times reset, 0 added moved to after/added, 0 empty folders the run made removed
+Documents: 1566 files before; equal 1566, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 1 files before; equal 1, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+exit 0 

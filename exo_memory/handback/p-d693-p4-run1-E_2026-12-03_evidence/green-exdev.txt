@@ -1,0 +1,44 @@
+[32m✔ a run whose settings put the player on the grid is refused, and nothing of his is written [90m(25.884ms)[39m[39m
+[32m✔ a run that puts the player in a pit box of a track with its own pit lane, off the AI line, is placed [90m(43.0553ms)[39m[39m
+[32m✔ every spawn set other than PIT is refused, and so is a session with none [90m(18.3035ms)[39m[39m
+[32m✔ a track with no pit lane, or a pit lane that is a copy of the AI line, is refused [90m(16.9781ms)[39m[39m
+[32m✔ the player's box on or near the AI line is refused; at the margin it passes [90m(19.5872ms)[39m[39m
+[32m✔ a box missing for any car is refused, the player's first [90m(23.4712ms)[39m[39m
+[32m✔ a track whose AI line or models cannot be read is refused, not passed [90m(37.5712ms)[39m[39m
+[32m✔ the installed track named by race.ini is the one checked, with its layout, and a name that leaves the folder is refused [90m(13.8536ms)[39m[39m
+[32m✔ the launcher refuses a grid start before acs.exe is started, and a pit start passes its dry run [90m(113.4761ms)[39m[39m
+[32m✔ a run with two AI cars writes CARS=3 and one section per AI car, each with its own driver name, and the gate wants three boxes [90m(36.7388ms)[39m[39m
+[32m✔ two AI cars on a track with boxes for only two cars are refused, and nothing of his is written [90m(17.6841ms)[39m[39m
+[32m✔ an AI car count that is not a whole number of at least 1 is refused before anything is written [90m(151.6759ms)[39m[39m
+[32m✔ the runner puts the player in the box it is asked for, and the gate measures that box against the AI line [90m(80.3156ms)[39m[39m
+[32m✔ a player box that is not one of the run's cars, or sessions that disagree on it, are refused [90m(64.0387ms)[39m[39m
+[32m✔ a run that changes, deletes and adds files is put back to equal, and nothing of his is deleted [90m(137.9282ms)[39m[39m
+[32m✔ a cache file of his the run changes, deletes or re-times is put back equal, with its time [90m(120.6688ms)[39m[39m
+[32m✔ a changed file of his outside cache/ is reported, not touched [90m(95.3609ms)[39m[39m
+[32m✔ place refuses a folder of the same name already in AC, and places nothing [90m(121.3578ms)[39m[39m
+[32m✔ place refuses a track folder of the same name already in AC, and places nothing [90m(44.95ms)[39m[39m
+[32m✔ place refuses without a snapshot, and writes nothing of his [90m(24.4815ms)[39m[39m
+[32m✔ every step refuses while acs.exe runs [90m(19.7154ms)[39m[39m
+[32m✔ every step refuses while AssettoCorsa.exe runs [90m(18.1039ms)[39m[39m
+[32m✔ every step refuses while Content Manager.exe runs [90m(18.303ms)[39m[39m
+[32m✔ every step refuses while dz-world.exe runs [90m(18.5716ms)[39m[39m
+[32m✔ every step refuses while t180-track-builder.exe runs [90m(20.1381ms)[39m[39m
+[32m✔ the INI edit keeps his other keys, his line endings, and adds what is absent [90m(0.1911ms)[39m[39m
+[32m✔ a restore whose moves cross drives (rename refused with EXDEV) still puts everything back equal, keeping a checked copy of what it moved [90m(112.819ms)[39m[39m
+[32m✔ a player that started in the box the run asked for passes [90m(8.7006ms)[39m[39m
+[32m✔ a player in another box than the one the run asked for is VOID [90m(6.2174ms)[39m[39m
+[32m✔ AC saying the player is not parked in its pit is VOID, even standing in a box [90m(4.9164ms)[39m[39m
+[32m✔ a player that started away from every pit box is VOID [90m(10.5534ms)[39m[39m
+[32m✔ a record with no spawn line for the player, or the app's abort at load, is VOID [90m(9.1622ms)[39m[39m
+[32m✔ a missing record, a record older than the launch, or pit boxes that cannot be read, are VOID, not passed [90m(14.3738ms)[39m[39m
+[32m✔ a real launch that names no record to check is refused before acs.exe starts [90m(49.1185ms)[39m[39m
+[32m✔ after acs.exe exits the launcher reads the record: the player in the box asked for is OK, in another box VOID (exit 6) [90m(352.3627ms)[39m[39m
+[32m✔ the dry run names the record the check would read and reads nothing [90m(51.4923ms)[39m[39m
+[34mℹ tests 36[39m
+[34mℹ suites 0[39m
+[34mℹ pass 36[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 827.9379[39m

@@ -1,0 +1,15 @@
+apps/lua/e_l286_harness: moved out to removed/app; 3 placed, 0 added by the run, 0 changed, 0 gone
+content/cars/<car final141>: moved out to removed/car; 142 placed, 0 added by the run, 0 changed, 0 gone
+content/tracks/<placed track 2b>: moved out to removed/track; 12 placed, 0 added by the run, 0 changed, 0 gone
+AC: 11 added by the run moved to after/ac-added (cache/ai_grids/<placed track 2b>__22ecf3fe3cbf8e86.bin, cache/ai_grids/<placed track 2b>__7cb7b457d589b3f6.bin, cache/ai_payloads/<placed track 2b>__40d7661601731e63.bin, cache/ai_payloads/<placed track 2b>__ee9e9aa1d065f56.bin, cache/cars_data/<car final141>.zip, cache/lua/331748b812e6f151, cache/lua/69720f94e1905df2, cache/lua/ee60a647747083b7); 0 of his cache files put back from the snapshot's copy (the run's in after/ac-changed); 7 other of his changed or missing, reported below and not touched
+Documents: 11 changed put back (run's copies in after/changed), 0 missing put back, 12 times reset, 3 added moved to after/added, 3 empty folders the run made removed
+Documents: 1566 files before; equal 1566, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 42738 files before; equal 42731, differ 1, time only 6, missing 0, added 0; folders added 0, missing 0 -> NOT THE SAME
+  differ apps/lua/FpvDrone/settings/settings.json
+  time apps/python/sol_config/settings/settings.ini
+  time apps/python/sol_custom_weather/settings/settings.ini
+  time apps/python/sol_planner/presets/presets.ini
+  time apps/python/sol_planner/settings/settings.ini
+  time apps/python/sol_weather/settings/settings.ini
+  time extension/config-ext/PurePlanner/Plans/last_used.json
+exit 0

@@ -1,0 +1,40 @@
+== 1 snapshot 
+snapshot: Documents 1566 files copied and hashed, AC 1 files listed
+== 2 place (the spawn gate first) 
+placed: apps/lua/e_l286_harness (3 files), content/cars/e_l286_dryrun_car (3 files), content/tracks/e_d693_gate (5 files); edited cfg/race.ini, cfg/video.ini, cfg/replay.ini
+== 3 while placed (must NOT be the same) 
+Documents: 1566 files before; equal 1563, differ 3, time only 0, missing 0, added 0; folders added 0, missing 0 -> NOT THE SAME
+  differ cfg/race.ini
+  differ cfg/replay.ini
+  differ cfg/video.ini
+AC: 1 files before; equal 1, differ 0, time only 0, missing 0, added 11; folders added 7, missing 0 -> NOT THE SAME
+  added apps/lua/e_l286_harness/e_l286_harness.lua
+  added apps/lua/e_l286_harness/manifest.ini
+  added apps/lua/e_l286_harness/run.ini
+  added content/cars/e_l286_dryrun_car/data/README.txt
+  added content/cars/e_l286_dryrun_car/data/t180_profile_e_d693_gate.csv
+  added content/cars/e_l286_dryrun_car/skins/default/README.txt
+  added content/tracks/e_d693_gate/ai/fast_lane.ai
+  added content/tracks/e_d693_gate/ai/pit_lane.ai
+  added content/tracks/e_d693_gate/ai/t180_profile.csv
+  added content/tracks/e_d693_gate/models.ini
+  added content/tracks/e_d693_gate/t.kn5
+  folder added apps/lua/e_l286_harness
+  folder added content/cars/e_l286_dryrun_car
+  folder added content/cars/e_l286_dryrun_car/data
+  folder added content/cars/e_l286_dryrun_car/skins
+  folder added content/cars/e_l286_dryrun_car/skins/default
+  folder added content/tracks/e_d693_gate
+  folder added content/tracks/e_d693_gate/ai
+== 4 launch, DRY (the guard and the gate; AC is not started) 
+gate: {"sessions":["SESSION_0:PIT"],"playerBox":1,"track":{"root":"C:\\consonance-scratch\\e-d693\\dry\\ac\\content\\tracks\\e_d693_gate","layout":""},"pitBoxes":2,"playerBoxOffLineM":39.78}
+DRY: the gate passed; acs.exe NOT started; the spawn check would read C:\consonance-scratch\e-d693\runs\d693-dry1b\rec after AC closes (player's box AC_PIT_1)
+== 5 restore, then compare (must be the same) 
+apps/lua/e_l286_harness: moved out to removed/app; 3 placed, 0 added by the run, 0 changed, 0 gone
+content/cars/e_l286_dryrun_car: moved out to removed/car; 3 placed, 0 added by the run, 0 changed, 0 gone
+content/tracks/e_d693_gate: moved out to removed/track; 5 placed, 0 added by the run, 0 changed, 0 gone
+AC: 0 added by the run moved to after/ac-added; 0 of his cache files put back from the snapshot's copy (the run's in after/ac-changed); 0 other of his changed or missing, reported below and not touched
+Documents: 3 changed put back (run's copies in after/changed), 0 missing put back, 0 times reset, 0 added moved to after/added, 0 empty folders the run made removed
+Documents: 1566 files before; equal 1566, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 1 files before; equal 1, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+exit 0 

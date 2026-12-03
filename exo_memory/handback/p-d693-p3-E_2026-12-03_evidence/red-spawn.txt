@@ -1,0 +1,281 @@
+[32m✔ a run whose settings put the player on the grid is refused, and nothing of his is written [90m(20.7116ms)[39m[39m
+[31m✖ a run that puts the player in a pit box of a track with its own pit lane, off the AI line, is placed [90m(31.4497ms)[39m[39m
+[32m✔ every spawn set other than PIT is refused, and so is a session with none [90m(14.3387ms)[39m[39m
+[32m✔ a track with no pit lane, or a pit lane that is a copy of the AI line, is refused [90m(12.7079ms)[39m[39m
+[32m✔ the player's box on or near the AI line is refused; at the margin it passes [90m(12.9954ms)[39m[39m
+[32m✔ a box missing for any car is refused, the player's first [90m(13.6331ms)[39m[39m
+[32m✔ a track whose AI line or models cannot be read is refused, not passed [90m(26.057ms)[39m[39m
+[32m✔ the installed track named by race.ini is the one checked, with its layout, and a name that leaves the folder is refused [90m(9.3992ms)[39m[39m
+[32m✔ the launcher refuses a grid start before acs.exe is started, and a pit start passes its dry run [90m(92.7923ms)[39m[39m
+[32m✔ a run with two AI cars writes CARS=3 and one section per AI car, each with its own driver name, and the gate wants three boxes [90m(30.1979ms)[39m[39m
+[32m✔ two AI cars on a track with boxes for only two cars are refused, and nothing of his is written [90m(14.0128ms)[39m[39m
+[32m✔ an AI car count that is not a whole number of at least 1 is refused before anything is written [90m(57.4022ms)[39m[39m
+[31m✖ the runner puts the player in the box it is asked for, and the gate measures that box against the AI line [90m(28.0218ms)[39m[39m
+[31m✖ a player box that is not one of the run's cars, or sessions that disagree on it, are refused [90m(26.1323ms)[39m[39m
+# rules mutants: applied 7 / caught 7 / NOT APPLIED 4
+[32m✔ withLineMatchesAC [90m(620.554ms)[39m[39m
+[32m✔ noLineMovingRuns [90m(292.597ms)[39m[39m
+[32m✔ noLineParkedStalls [90m(284.7427ms)[39m[39m
+[32m✔ noProfileFires [90m(286.0762ms)[39m[39m
+[32m✔ noProfileNeedsMoreThan5s [90m(288.3093ms)[39m[39m
+[32m✔ noProfileResetsOnABreak [90m(300.6668ms)[39m[39m
+[32m✔ noProfileNeedsCh200 [90m(288.9511ms)[39m[39m
+[32m✔ noProfileNeverOnRun8 [90m(294.2386ms)[39m[39m
+[31m✖ spawnInBoxGoesOn [90m(312.8895ms)[39m[39m
+[31m✖ spawnNotInPitAborts [90m(303.2936ms)[39m[39m
+[31m✖ spawnOffItsBoxAborts [90m(295.4516ms)[39m[39m
+[32m✔ seeded fault turns noLineMovingRuns red: progress only along the line (the rule before this change) [90m(289.1035ms)[39m[39m
+[32m✔ seeded fault turns noLineParkedStalls red: no stall check with no line (the interim guard of 12:1x) [90m(282.7961ms)[39m[39m
+[32m✔ seeded fault turns noLineMovingRuns red: the odometer never adds [90m(284.6417ms)[39m[39m
+[32m✔ seeded fault turns noProfileNeedsMoreThan5s red: no profile fires at once [90m(274.6269ms)[39m[39m
+[32m✔ seeded fault turns noProfileResetsOnABreak red: no profile never resets [90m(281.114ms)[39m[39m
+[32m✔ seeded fault turns noProfileNeedsCh200 red: no profile ignores channel 200 [90m(276.5018ms)[39m[39m
+[32m✔ seeded fault turns withLineMatchesAC red: with the line, progress is the odometer [90m(283.8331ms)[39m[39m
+[31m✖ seeded fault turns spawnNotInPitAborts red: a player not in its pit goes on [90m(0.1304ms)[39m[39m
+[31m✖ seeded fault turns spawnOffItsBoxAborts red: the distance to its box is never read [90m(0.0851ms)[39m[39m
+[31m✖ seeded fault turns spawnOffItsBoxAborts red: an unreadable distance goes on [90m(0.0686ms)[39m[39m
+[31m✖ seeded fault turns spawnInBoxGoesOn red: the bar is exclusive [90m(0.3178ms)[39m[39m
+[31m✖ mutation tally [90m(0.487ms)[39m[39m
+node:internal/modules/cjs/loader:1459
+  throw err;
+  ^
+
+Error: Cannot find module './spawn286.js'
+Require stack:
+- C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\spawn286.test.js
+[90m    at Module._resolveFilename (node:internal/modules/cjs/loader:1456:15)[39m
+[90m    at defaultResolveImpl (node:internal/modules/cjs/loader:1066:19)[39m
+[90m    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1071:22)[39m
+[90m    at Module._load (node:internal/modules/cjs/loader:1242:25)[39m
+[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)[39m
+[90m    at Module.require (node:internal/modules/cjs/loader:1556:12)[39m
+[90m    at require (node:internal/modules/helpers:152:16)[39m
+    at Object.<anonymous> [90m(C:\consonance-scratch\e-d693\t180-ai-driver\harness\[39mtools\spawn286.test.js:8:11[90m)[39m
+[90m    at Module._compile (node:internal/modules/cjs/loader:1812:14)[39m
+[90m    at Object..js (node:internal/modules/cjs/loader:1943:10)[39m {
+  code: [32m'MODULE_NOT_FOUND'[39m,
+  requireStack: [
+    [32m'C:\\consonance-scratch\\e-d693\\t180-ai-driver\\harness\\tools\\spawn286.test.js'[39m
+  ]
+}
+
+Node.js v24.14.1
+[31m✖ tools\spawn286.test.js [90m(35.582ms)[39m[39m
+[34mℹ tests 38[39m
+[34mℹ suites 0[39m
+[34mℹ pass 26[39m
+[34mℹ fail 12[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 5686.6647[39m
+
+[31m✖ failing tests:[39m
+
+test at tools\gate286.test.js:38:1
+[31m✖ a run that puts the player in a pit box of a track with its own pit lane, off the AI line, is placed [90m(31.4497ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  [32m+ actual[39m [31m- expected[39m
+  
+  [39m  [
+  [39m    true,
+  [39m    [],
+  [39m    2,
+  [32m+[39m   undefined,
+  [32m+[39m   false
+  [31m-[39m   0,
+  [31m-[39m   true
+  [39m  ]
+  
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\e-d693\t180-ai-driver\harness\[39mtools\gate286.test.js:46:10[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m
+  [90m    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)[39m {
+    generatedMessage: [33mtrue[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [ [33mtrue[39m, [], [33m2[39m, [90mundefined[39m, [33mfalse[39m ],
+    expected: [ [33mtrue[39m, [], [33m2[39m, [33m0[39m, [33mtrue[39m ],
+    operator: [32m'deepStrictEqual'[39m,
+    diff: [32m'simple'[39m
+  }
+
+test at tools\gate286.test.js:142:1
+[31m✖ the runner puts the player in the box it is asked for, and the gate measures that box against the AI line [90m(28.0218ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== '2'
+  
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\e-d693\t180-ai-driver\harness\[39mtools\gate286.test.js:147:10[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)[39m {
+    generatedMessage: [33mtrue[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [90mundefined[39m,
+    expected: [32m'2'[39m,
+    operator: [32m'strictEqual'[39m,
+    diff: [32m'simple'[39m
+  }
+
+test at tools\gate286.test.js:160:1
+[31m✖ a player box that is not one of the run's cars, or sessions that disagree on it, are refused [90m(26.1323ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: Missing expected exception: box=2
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\e-d693\t180-ai-driver\harness\[39mtools\gate286.test.js:163:12[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [90mundefined[39m,
+    expected: [31m/REFUSED place: box=.* is not a pit box for one of 2 cars \(0 to 1\)/[39m,
+    operator: [32m'throws'[39m,
+    diff: [32m'simple'[39m
+  }
+
+test at tools\rules286.test.js:93:50
+[31m✖ spawnInBoxGoesOn [90m(312.8895ms)[39m[39m
+  Error: LUA ERROR: run.lua:33: attempt to call global 'spawnCheck' (a nil value)
+  
+      at lua [90m(C:\consonance-scratch\e-d693\t180-ai-driver\harness\[39mtools\rules286.test.js:23:21[90m)[39m
+      at spawnInBoxGoesOn [90m(C:\consonance-scratch\e-d693\t180-ai-driver\harness\[39mtools\rules286.test.js:89:47[90m)[39m
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\e-d693\t180-ai-driver\harness\[39mtools\rules286.test.js:93:67[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)[39m
+
+test at tools\rules286.test.js:93:50
+[31m✖ spawnNotInPitAborts [90m(303.2936ms)[39m[39m
+  Error: LUA ERROR: run.lua:33: attempt to call global 'spawnCheck' (a nil value)
+  
+      at lua [90m(C:\consonance-scratch\e-d693\t180-ai-driver\harness\[39mtools\rules286.test.js:23:21[90m)[39m
+      at spawnNotInPitAborts [90m(C:\consonance-scratch\e-d693\t180-ai-driver\harness\[39mtools\rules286.test.js:90:50[90m)[39m
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\e-d693\t180-ai-driver\harness\[39mtools\rules286.test.js:93:67[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)[39m
+
+test at tools\rules286.test.js:93:50
+[31m✖ spawnOffItsBoxAborts [90m(295.4516ms)[39m[39m
+  Error: LUA ERROR: run.lua:33: attempt to call global 'spawnCheck' (a nil value)
+  
+      at lua [90m(C:\consonance-scratch\e-d693\t180-ai-driver\harness\[39mtools\rules286.test.js:23:21[90m)[39m
+      at spawnOffItsBoxAborts [90m(C:\consonance-scratch\e-d693\t180-ai-driver\harness\[39mtools\rules286.test.js:91:51[90m)[39m
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\e-d693\t180-ai-driver\harness\[39mtools\rules286.test.js:93:67[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)[39m
+
+test at tools\rules286.test.js:111:3
+[31m✖ seeded fault turns spawnNotInPitAborts red: a player not in its pit goes on [90m(0.1304ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: NOT APPLIED (0)
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\e-d693\t180-ai-driver\harness\[39mtools\rules286.test.js:113:47[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [90mundefined[39m,
+    expected: [90mundefined[39m,
+    operator: [32m'fail'[39m,
+    diff: [32m'simple'[39m
+  }
+
+test at tools\rules286.test.js:111:3
+[31m✖ seeded fault turns spawnOffItsBoxAborts red: the distance to its box is never read [90m(0.0851ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: NOT APPLIED (0)
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\e-d693\t180-ai-driver\harness\[39mtools\rules286.test.js:113:47[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [90mundefined[39m,
+    expected: [90mundefined[39m,
+    operator: [32m'fail'[39m,
+    diff: [32m'simple'[39m
+  }
+
+test at tools\rules286.test.js:111:3
+[31m✖ seeded fault turns spawnOffItsBoxAborts red: an unreadable distance goes on [90m(0.0686ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: NOT APPLIED (0)
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\e-d693\t180-ai-driver\harness\[39mtools\rules286.test.js:113:47[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [90mundefined[39m,
+    expected: [90mundefined[39m,
+    operator: [32m'fail'[39m,
+    diff: [32m'simple'[39m
+  }
+
+test at tools\rules286.test.js:111:3
+[31m✖ seeded fault turns spawnInBoxGoesOn red: the bar is exclusive [90m(0.3178ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: NOT APPLIED (0)
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\e-d693\t180-ai-driver\harness\[39mtools\rules286.test.js:113:47[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [90mundefined[39m,
+    expected: [90mundefined[39m,
+    operator: [32m'fail'[39m,
+    diff: [32m'simple'[39m
+  }
+
+test at tools\rules286.test.js:121:1
+[31m✖ mutation tally [90m(0.487ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  4 !== 0
+  
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\e-d693\t180-ai-driver\harness\[39mtools\rules286.test.js:121:156[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)[39m {
+    generatedMessage: [33mtrue[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [33m4[39m,
+    expected: [33m0[39m,
+    operator: [32m'strictEqual'[39m,
+    diff: [32m'simple'[39m
+  }
+
+test at tools\spawn286.test.js:1:1
+[31m✖ tools\spawn286.test.js [90m(35.582ms)[39m[39m
+  [32m'test failed'[39m

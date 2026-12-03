@@ -1,0 +1,330 @@
+{
+ "R0_started": 11.063,
+ "spawn": {
+  "t": 0,
+  "at": [
+   -26.038,
+   0.196,
+   59.021
+  ],
+  "info": "in_pit=1;in_lane=0;pit_x=-25.998;pit_y=0.175;pit_z=59.000;d_pit_m=0.050"
+ },
+ "collisions": [
+  {
+   "t": 12.447,
+   "car": 0,
+   "info": "depth=0.025"
+  },
+  {
+   "t": 12.447,
+   "car": 1,
+   "info": "depth=0.025"
+  },
+  {
+   "t": 12.45,
+   "car": 0,
+   "info": "depth=0.020"
+  },
+  {
+   "t": 12.45,
+   "car": 1,
+   "info": "depth=0.020"
+  },
+  {
+   "t": 12.454,
+   "car": 0,
+   "info": "depth=0.006"
+  },
+  {
+   "t": 12.454,
+   "car": 1,
+   "info": "depth=0.006"
+  },
+  {
+   "t": 12.456,
+   "car": 0,
+   "info": "depth=0.010"
+  },
+  {
+   "t": 12.456,
+   "car": 1,
+   "info": "depth=0.010"
+  },
+  {
+   "t": 12.46,
+   "car": 0,
+   "info": "depth=0.011"
+  },
+  {
+   "t": 12.46,
+   "car": 1,
+   "info": "depth=0.011"
+  },
+  {
+   "t": 12.462,
+   "car": 0,
+   "info": "depth=0.011"
+  },
+  {
+   "t": 12.462,
+   "car": 1,
+   "info": "depth=0.011"
+  },
+  {
+   "t": 12.466,
+   "car": 0,
+   "info": "depth=0.013"
+  },
+  {
+   "t": 12.466,
+   "car": 1,
+   "info": "depth=0.013"
+  },
+  {
+   "t": 12.469,
+   "car": 0,
+   "info": "depth=0.008"
+  },
+  {
+   "t": 12.469,
+   "car": 1,
+   "info": "depth=0.008"
+  },
+  {
+   "t": 12.471,
+   "car": 0,
+   "info": "depth=0.008"
+  },
+  {
+   "t": 12.471,
+   "car": 1,
+   "info": "depth=0.008"
+  },
+  {
+   "t": 12.475,
+   "car": 0,
+   "info": "depth=0.008"
+  },
+  {
+   "t": 12.475,
+   "car": 1,
+   "info": "depth=0.008"
+  },
+  {
+   "t": 12.478,
+   "car": 0,
+   "info": "depth=0.004"
+  },
+  {
+   "t": 12.478,
+   "car": 1,
+   "info": "depth=0.004"
+  },
+  {
+   "t": 12.48,
+   "car": 0,
+   "info": "depth=0.004"
+  },
+  {
+   "t": 12.48,
+   "car": 1,
+   "info": "depth=0.004"
+  },
+  {
+   "t": 12.483,
+   "car": 0,
+   "info": "depth=0.004"
+  },
+  {
+   "t": 12.483,
+   "car": 1,
+   "info": "depth=0.004"
+  },
+  {
+   "t": 12.487,
+   "car": 0,
+   "info": "depth=0.004"
+  },
+  {
+   "t": 12.487,
+   "car": 1,
+   "info": "depth=0.004"
+  },
+  {
+   "t": 12.489,
+   "car": 0,
+   "info": "depth=0.003"
+  },
+  {
+   "t": 12.489,
+   "car": 1,
+   "info": "depth=0.003"
+  },
+  {
+   "t": 12.525,
+   "car": 0,
+   "info": "depth=0.007"
+  },
+  {
+   "t": 12.525,
+   "car": 1,
+   "info": "depth=0.007"
+  },
+  {
+   "t": 12.529,
+   "car": 0,
+   "info": "depth=0.004"
+  },
+  {
+   "t": 12.529,
+   "car": 1,
+   "info": "depth=0.004"
+  },
+  {
+   "t": 12.531,
+   "car": 0,
+   "info": "depth=0.002"
+  },
+  {
+   "t": 12.531,
+   "car": 1,
+   "info": "depth=0.002"
+  },
+  {
+   "t": 12.534,
+   "car": 0,
+   "info": "depth=0.003"
+  },
+  {
+   "t": 12.534,
+   "car": 1,
+   "info": "depth=0.003"
+  },
+  {
+   "t": 12.537,
+   "car": 0,
+   "info": "depth=0.003"
+  },
+  {
+   "t": 12.537,
+   "car": 1,
+   "info": "depth=0.003"
+  },
+  {
+   "t": 12.541,
+   "car": 0,
+   "info": "depth=0.004"
+  },
+  {
+   "t": 12.541,
+   "car": 1,
+   "info": "depth=0.004"
+  },
+  {
+   "t": 13.018,
+   "car": 0,
+   "info": "depth=0.042"
+  },
+  {
+   "t": 13.018,
+   "car": 1,
+   "info": "depth=0.042"
+  },
+  {
+   "t": 13.02,
+   "car": 0,
+   "info": "depth=0.024"
+  },
+  {
+   "t": 13.02,
+   "car": 1,
+   "info": "depth=0.024"
+  },
+  {
+   "t": 13.023,
+   "car": 0,
+   "info": "depth=0.005"
+  },
+  {
+   "t": 13.023,
+   "car": 1,
+   "info": "depth=0.005"
+  },
+  {
+   "t": 13.027,
+   "car": 0,
+   "info": "depth=0.020"
+  },
+  {
+   "t": 13.027,
+   "car": 1,
+   "info": "depth=0.020"
+  },
+  {
+   "t": 13.029,
+   "car": 0,
+   "info": "depth=0.010"
+  },
+  {
+   "t": 13.029,
+   "car": 1,
+   "info": "depth=0.010"
+  },
+  {
+   "t": 13.033,
+   "car": 0,
+   "info": "depth=0.024"
+  },
+  {
+   "t": 13.033,
+   "car": 1,
+   "info": "depth=0.024"
+  },
+  {
+   "t": 13.036,
+   "car": 0,
+   "info": "depth=0.013"
+  },
+  {
+   "t": 13.036,
+   "car": 1,
+   "info": "depth=0.013"
+  },
+  {
+   "t": 13.039,
+   "car": 0,
+   "info": "depth=0.025"
+  },
+  {
+   "t": 13.039,
+   "car": 1,
+   "info": "depth=0.025"
+  },
+  {
+   "t": 13.042,
+   "car": 0,
+   "info": "depth=0.025"
+  },
+  {
+   "t": 13.042,
+   "car": 1,
+   "info": "depth=0.025"
+  }
+ ],
+ "end": "reason=laps",
+ "car1_lines": 29354,
+ "car1_kind": "A (every frame)",
+ "car1_first": {
+  "t": 11.063,
+  "fastM": 26,
+  "pitM": 0.03
+ },
+ "reach": {
+  "t": 15.728,
+  "after_s": 4.66,
+  "fastM": 3,
+  "kmh": 48.284
+ },
+ "maxPitLaneM_before": 22.99,
+ "R2": "FAILS: car 1 reached the line in 4.66 s but was up to 22.99 m off the pit lane before it (at most 5 m)"
+}

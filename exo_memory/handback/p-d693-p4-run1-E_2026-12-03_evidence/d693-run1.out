@@ -1,0 +1,63 @@
+== 0 acs.exe and Content Manager before (must be none) 
+INFO: No tasks are running which match the specified criteria.
+INFO: No tasks are running which match the specified criteria.
+== 1 snapshot 
+snapshot: Documents 1566 files copied and hashed, AC 42738 files listed
+== 2 place (the spawn gate first) 
+placed: apps/lua/e_l286_harness (3 files), content/cars/<car final141> (142 files), content/tracks/<placed track 2b> (12 files); edited cfg/race.ini, cfg/video.ini, cfg/replay.ini
+== 3 while placed (must NOT be the same) 
+Documents: 1566 files before; equal 1563, differ 3, time only 0, missing 0, added 0; folders added 0, missing 0 -> NOT THE SAME
+  differ cfg/race.ini
+  differ cfg/replay.ini
+  differ cfg/video.ini
+AC: 42738 files before; equal 42738, differ 0, time only 0, missing 0, added 157; folders added 15, missing 0 -> NOT THE SAME
+  added apps/lua/e_l286_harness/e_l286_harness.lua
+  added apps/lua/e_l286_harness/manifest.ini
+  added apps/lua/e_l286_harness/run.ini
+  added content/cars/<car final141>/README_LOCAL.txt
+  added content/cars/<car final141>/animations/steer.ksanim
+  added content/cars/<car final141>/<car final141>.kn5
+  added content/cars/<car final141>/body_shadow.png
+  added content/cars/<car final141>/collider.kn5
+  added content/cars/<car final141>/data/aero.ini
+  added content/cars/<car final141>/data/ai.ini
+  added content/cars/<car final141>/data/ambient_shadows.ini
+  added content/cars/<car final141>/data/analog_instruments.ini
+  added content/cars/<car final141>/data/blurred_objects.ini
+  added content/cars/<car final141>/data/brakes.ini
+  added content/cars/<car final141>/data/bs_100k.lut
+  added content/cars/<car final141>/data/bs_175k.lut
+  added content/cars/<car final141>/data/bs_250k.lut
+  added content/cars/<car final141>/data/bs_325k.lut
+  added content/cars/<car final141>/data/bs_400k.lut
+  added content/cars/<car final141>/data/bumpstops.ini
+  added content/cars/<car final141>/data/cameras.ini
+  added content/cars/<car final141>/data/car.ini
+  added content/cars/<car final141>/data/car_config.lua
+  added content/cars/<car final141>/data/colliders.ini
+  added content/cars/<car final141>/data/ctrl_camber_lf.ini
+  added content/cars/<car final141>/data/ctrl_camber_lr.ini
+  added content/cars/<car final141>/data/ctrl_camber_rf.ini
+  added content/cars/<car final141>/data/ctrl_camber_rr.ini
+  added content/cars/<car final141>/data/ctrl_steer_lf_one.ini
+  added content/cars/<car final141>/data/ctrl_steer_lf_two.ini
+  added content/cars/<car final141>/data/ctrl_steer_lr_one.ini
+  added content/cars/<car final141>/data/ctrl_steer_lr_two.ini
+  added content/cars/<car final141>/data/ctrl_steer_rf_one.ini
+  added content/cars/<car final141>/data/ctrl_steer_rf_two.ini
+  added content/cars/<car final141>/data/ctrl_steer_rr_one.ini
+  added content/cars/<car final141>/data/ctrl_steer_rr_two.ini
+  added content/cars/<car final141>/data/ctrl_susp_height_lf.ini
+  added content/cars/<car final141>/data/ctrl_susp_height_lr.ini
+  added content/cars/<car final141>/data/ctrl_susp_height_rf.ini
+  added content/cars/<car final141>/data/ctrl_susp_height_rr.ini
+== 4 launch, ONCE (the guard, the gate, acs.exe, then the spawn check on the record) 
+gate: {"sessions":["SESSION_0:PIT"],"playerBox":1,"track":{"root":"G:\\SteamLibrary\\steamapps\\common\\assettocorsa\\content\\tracks\\<placed track 2b>","layout":""},"pitBoxes":4,"playerBoxOffLineM":26.05}
+acs.exe started pid 23176 at 2026-12-03T19:41:04.957Z
+acs.exe exited code 0 at 2026-12-03T19:41:54.801Z after 49.8 s
+spawn: {"askedBox":1,"at":[-26.038,0.196,59.021],"inPit":true,"inLane":false,"acPitM":0.05,"box":0,"boxM":1.48}
+RUN VOID (the spawn check): car 0 started in AC_PIT_0, not AC_PIT_1, the box the run asked for
+launch exit 6 
+== 5 restore, then compare (must be the same) 
+EXDEV: cross-device link not permitted, rename 'G:\SteamLibrary\steamapps\common\assettocorsa\apps\lua\e_l286_harness' -> 'C:\consonance-scratch\e-d693\p4\run1\removed\app'
+exit 1 

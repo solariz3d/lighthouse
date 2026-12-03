@@ -1,0 +1,39 @@
+[32m✔ a run that changes, deletes and adds files is put back to equal, and nothing of his is deleted [90m(118.8165ms)[39m[39m
+[32m✔ a cache file of his the run changes, deletes or re-times is put back equal, with its time [90m(94.7474ms)[39m[39m
+[32m✔ a changed file of his outside cache/ is reported, not touched [90m(90.8842ms)[39m[39m
+[32m✔ place refuses a folder of the same name already in AC, and places nothing [90m(42.535ms)[39m[39m
+[32m✔ place refuses a track folder of the same name already in AC, and places nothing [90m(40.1637ms)[39m[39m
+[32m✔ place refuses without a snapshot, and writes nothing of his [90m(24.8156ms)[39m[39m
+[32m✔ every step refuses while acs.exe runs [90m(19.6541ms)[39m[39m
+[32m✔ every step refuses while AssettoCorsa.exe runs [90m(17.4768ms)[39m[39m
+[32m✔ every step refuses while Content Manager.exe runs [90m(17.4304ms)[39m[39m
+[32m✔ every step refuses while dz-world.exe runs [90m(25.1174ms)[39m[39m
+[32m✔ every step refuses while t180-track-builder.exe runs [90m(20.975ms)[39m[39m
+[32m✔ the INI edit keeps his other keys, his line endings, and adds what is absent [90m(0.2312ms)[39m[39m
+[31m✖ a restore whose moves cross drives (rename refused with EXDEV) still puts everything back equal, keeping a checked copy of what it moved [90m(56.6514ms)[39m[39m
+[34mℹ tests 13[39m
+[34mℹ suites 0[39m
+[34mℹ pass 12[39m
+[34mℹ fail 1[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 630.0818[39m
+
+[31m✖ failing tests:[39m
+
+test at tools\place286.test.js:122:1
+[31m✖ a restore whose moves cross drives (rename refused with EXDEV) still puts everything back equal, keeping a checked copy of what it moved [90m(56.6514ms)[39m[39m
+  Error: EXDEV: cross-device link not permitted, rename 'C:\Users\nname\AppData\Local\Temp\p286-v4Tjjc\ac\apps\lua\e_test_app' -> 'C:\Users\nname\AppData\Local\Temp\p286-v4Tjjc\run\removed\app'
+      at fs.renameSync [90m(C:\consonance-scratch\e-d693\t180-ai-driver\harness\[39mtools\place286.test.js:131:39[90m)[39m
+      at moveTo [90m(C:\consonance-scratch\e-d693\t180-ai-driver\harness\[39mtools\place286.js:67:157[90m)[39m
+      at Object.restore [90m(C:\consonance-scratch\e-d693\t180-ai-driver\harness\[39mtools\place286.js:197:7[90m)[39m
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\e-d693\t180-ai-driver\harness\[39mtools\place286.test.js:134:11[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)[39m {
+    code: [32m'EXDEV'[39m
+  }
