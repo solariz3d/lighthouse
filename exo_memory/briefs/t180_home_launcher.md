@@ -14,3 +14,5 @@ One app, a home for T-180s, sitting on top of Content Manager (CM does settings,
 5. a track texture maker.
 Name: his ("T-180 Launcher or a name for it"). Not started. Proposed order in `loop/packet_t180_ai_driver_on_D_2026-12-03.md`, "Heard 13:23".
 Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template made from the author's textures is to be read before any release.
+
+- **13:53 (D), his word on the look:** "also for the design philsophy of the launcher wrapper, i guess go for the track builder aesthetic, with the corresponding themes. got it?" So the launcher takes the Track Builder's look and its same set of themes (read from the builder's own theme files when the build starts, not re-invented).
