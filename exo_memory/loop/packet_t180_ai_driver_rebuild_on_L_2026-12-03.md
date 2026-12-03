@@ -2044,3 +2044,48 @@ Read from E's run folder (`C:/consonance-scratch/e-l286/runs/run9-jump*`), AC no
   counted in the log.**
 - **C's open point the trace settles on its first run:** if the wheel loads sum to 0 on the ground too (the AI's tyres are
   forceless), the car's script halves the jet everywhere, not only in the air.
+
+## Collated 06:5x: the drift car, and B's in-flight answers (B, `handback/p-l286-drift-B_2026-12-03.md`, git-blob 87980274, 101 lines, room 318329b32; read whole)
+
+- **The drift car:** `carout-drift` = `carout-pbrunup` with one file changed (script `cdc994c19227ff5d`, 1,007 lines; the reader
+  stays `a690f047319a4cca`). **The one change:** when the profile loads, the profile driver gives itself its own drift
+  controller, kP 0.5, kI 0.5/s, kD 0.05. The head's (0.2 / 0 / 0.02) is untouched for the head's own driver.
+- **Checks (B):** `driftgains.js` failed first on the run-up car and passes on this one; assembly, parse, names, `sweeptest.js`
+  52 of 52; seeded faults 5 caught of 5. Not checked: how it drives.
+- **B's four lines stand as registered** (`p-l286-attitude-B` §4), with the revert now to `carout-pbrunup`. B's own note: lines 1
+  and 2 read the slide against the `steer` column, which is the command 0.14 s late; channel 203 is the better column.
+- **A's question, answered from the driver's lines:** "in a flight" is an air row AND no wheel within 0.45 m
+  (`20_driver.lua:268-270`). In a flight the pull to the line is skipped (steer 0, the gas held, brake 0), and the "no ground"
+  check is skipped on any air row. **The "off the line" check (over 30 m for 2 s) is not skipped, and a tow can start in the
+  air.** B's smallest guard, not built: hold that timer at 0 in a flight.
+  - This also answers half of "Ruled 06:3x" item 3: **channel 209 leaves 4 at the CSV's last air row.**
+- **C's finding confirmed by B:** the AI's copy (the car's GitHub head) halves the jet with no load on the wheels
+  (`script.lua:215`, `:242`); his installed car's script is an older version with no such multiplier (`:187`). **Other
+  differences in the same block:** on his, the clutch's turbine factor is `^0.1` and always on (the head: `^0.2` behind a setup
+  item); his afterburner comes on fully past 0.9 (the head: the setup's level ÷ 10 past 0.95); the drift helper's angle is
+  computed differently. B: "Whether the AI's copy should match his car is a ruling: it is the car's author's code".
+- B's doubt on the gas column is closed (the column is the command).
+
+## Ruled 06:5x: the order of E's runs after run 9, and the drift lines' column
+
+- **After run 9, in this order:** (1) **the first L-S1 run** (his word at 05:57 is the reason this lap exists), on
+  `carout-pbrunup` if run 9's (a) held on it; (2) the two drift runs on `carout-drift` (2b: 0.70 / 0.05 / 0.90, LAPS 6; the
+  oval: 0.80 / 0.10 / 1.00, LAPS 4); (3) R0, R0b and R1 on C's R0 car once it is rebuilt on `carout-pbrunup` with B's hook.
+- **B's drift lines 1 and 2 are scored on channel 203** (the command), with the `steer` column's figure shown beside it. Said
+  before the run, at B's own note.
+- **The "off the line" guard in a flight is not built now.** No flight on L today is 2 s long (his longest is about 0.9 s).
+- **Two versions of the car are in play, and that is put to him:** the AI's copy is the car's newest public version; his
+  installed car is older and differs in the turbine (above). R0 measures the AI's copy as it is.
+
+## Ruled 06:5x: an AI line for L-S1 is prepared now, and placing it is put to him
+
+- **Why now:** the crash at 06:42 was in `AISpline::getPointWithOffset`, called from the game's own AI driver, which runs for
+  car 1 while B's script drives it. L-S1's `ai` folder is empty.
+- **The librarian's line, registered before the first L-S1 run:** with no AI line, the game crashes in `AISpline` (or
+  `AIDriver`) within 10 s of car 1 being placed. **If car 1 drives for 30 s with no line, this is wrong,** and (e1) and (e2)
+  are read as written.
+- **A, in scratch (tier check it):** L-S1's `fast_lane.ai` written by the builder's own AI-line writer from
+  `ls1_profile_lip.csv`'s line, with the writer's version and the file's sha256. Nothing is placed by A.
+- **Placing it in his track's `ai` folder for a run is his call** ("Ruled 06:1x: L-S1 is driven with NO AI line": "A file in his
+  track's `ai` folder is the last resort and is put to him first"). E's harness would place it and remove it, and compare the
+  folder before and after, as on every run tonight.
