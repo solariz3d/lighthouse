@@ -2367,3 +2367,71 @@ yet rung). The rest of that section stands, except that the capped-grip lap move
 - **Added 07:0x:** A's ring for L-S1's line file was delivered at 07:02 with git-blob 3b8371d1, the version collated at 06:5x
   (tested in the command that wrote this line). Its NEXT (put the placing to him) was done at 06:50 and again at 06:5x; he
   has not answered, and the first L-S1 run goes with no line, as ruled.
+
+## Collated 07:0x: L-S2's jump and his flight over it (P, `handback/p-l286-ls2-jump-P_2026-12-03.md`, git-blob dbb9bc95, 76 lines; read whole, ahead of its ring)
+
+- **His lap on the layout he named has ONE flight** (his body's distance to the layout's own road mesh: 11 of 711 ghost samples
+  are more than 0.8 m off it; P's first list by the walk-station test gave 39 and was replaced). His lap: 1:31.714.
+- **The jump, from the lip:**
+
+| | his flight on L-S2 | the ledge, run 9b |
+|---|---|---|
+| speed at the lip | **452 km/h** | 801 to 807 km/h |
+| the climb at the lip | path +9.1°, body +7.0°, ramp +7.5° | level |
+| in the air | **about 1.5 s** | 0.24 to 0.25 s |
+| the fall | 3.51 g | 5.1 to 5.6 g |
+| landing | 458 km/h; path −12.0°, body −16.8°, onto a road at −10.4° to −9.8° | 2 m down, level |
+
+- **Body − path:** about level off the lip; nose down to −4.9° by 0.72 s; held at −4.0° to −4.9° to the landing. The body turns
+  from +7.0° to −14.9° in 1.28 s.
+- **The walk:** 2,229 stations, 9,075 m, closed, one JUMP record; the landing station is right (his first sample back on the
+  road is 12.6 m past it).
+- **The side profile is in the LOCAL note only:** `C:\consonance-scratch\p-ls2-jump\JUMP.md`, sha256 `4e231423a79df7b8`, and
+  `jump.json`, sha256 `58c25c5b03d17644`.
+- **Not known:** his pedals and the jack on L-S2 (his telemetry file there is empty past its header); his stabilizer there.
+
+**Set beside C's design by the librarian (arithmetic on P's figures, checked here):**
+- **C's touch-down band, taken from L-S4's first jump ("the nose 7° ± 4° steeper than the landing road"), holds on L-S2:**
+  −16.8° on a road at −10.4° to −9.8° is 6.4° to 7.0° steeper.
+- **C's in-flight target ("about 10° under the flight path") does not carry over:** on L-S2 he holds 4° to 5° under.
+- So the quantity that is the same on both tracks is the nose against the LANDING ROAD, not the nose against the path. Two
+  jumps; consistent, not shown.
+
+## Collated 07:0x: L-S4's lap with the turns capped at what he held (A, `handback/p-l286-capped-A_2026-12-03.md`, git-blob 1c91ecfc, 69 lines; read whole, ahead of its ring)
+
+- **With the cap the model laps L-S4 in 89.620 s** (89.4 to 93.0 s across the smoothings; 89.369 s with the cap on turns only),
+  against his 114.723 s and the uncapped 72.3 s.
+- **The librarian's registered line (06:5x): the lap is NOT between 103.3 and 126.2 s. The claim failed, on its first branch:
+  "the turns are not the whole gap, and thrust and braking carry the rest."** The cap gives back 17.3 s of the 42.4 s.
+- **The capped model still reaches 732.9 km/h; his top on that lap is 532.** It is above him in every tenth, by 47 to 172 km/h.
+- **What the cap breaks:** 42 stretches (5.3% of the metres) where the car cannot reach the speed the model says it needs to
+  stay pressed on an inverted or steep part. He drives them. The capped CSVs are for scoring, not for driving.
+
+## Collated 07:0x: the ladder re-exported with a pit lane (A, `handback/p-l286-pitlane-A_2026-12-03.md`, git-blob 3269317b, 66 lines; read whole, ahead of its ring)
+
+- **All nine ladder tracks are in `C:\consonance-scratch\a-ladder\out-pitlane\<track>\`,** each with the builder's own pit lane.
+  36 of 36 pit boxes stand on the lane's mesh and 36 of 36 grid slots on the road (a ray from every marker, read back from
+  each kn5). **Each CSV and AI line is byte-identical to the earlier set's.**
+- **Two findings in the builder, for him, not changed (the export's own refusals):**
+  1. a pit lane placed by the panel's own checkbox is refused red when its join falls between two of the road's samples
+     ("downforce-ray-gap"); A moved each join onto a segment boundary;
+  2. on the two loop tracks' longest straight the lane refuses on either side, one of them with "That is a fault in the
+     builder, not in your track". Not traced; the second-longest straight exports clean.
+
+## Ruled 07:0x: track 6 is built now; thrust and braking are read next; the design takes L-S2's flight
+
+- **A, now:** track 6 from P's local note, as ruled at 06:5x.
+- **P, now (TIER: check it; scratch):** his forward and braking g by speed band on both laps, the way his sideways g was read
+  (the most and the 95th percentile in each band, with the road's pitch share shown apart).
+- **A, after track 6:** L-S4's lap with three caps: the turn cap as run, his most braking g and his most forward g by band from
+  P's table.
+  - **Registered by the librarian before either is run:** with the three caps the model's L-S4 lap is between 103.3 and
+    126.2 s. **If it is under 103.3 s, the car's limits are not what holds him back:** he drives inside his own envelope for
+    most of the lap, and the share he uses is the number the AI's skill should stand for. **If it is over 126.2 s,** P's
+    figures are not the profile's quantities.
+  - **My first line of this kind failed an hour ago.** This one is registered knowing that.
+- **C:** P's L-S2 flight goes into the design: the touch-down band holds on a second track (above); the in-flight target is
+  restated against the landing road, or C says why not; for track 6, **C registers before the first run there** what car 1's
+  body − path and touch-down attitude must be against his L-S2 samples, as R4 does for L-S4. C's stabilizer arithmetic for
+  track 6 has its inputs: 452 km/h, 7.5° of ramp, about 1.5 s, 3.51 g.
+- **E:** the extent run and the drift runs use the tracks in `out-pitlane`.
