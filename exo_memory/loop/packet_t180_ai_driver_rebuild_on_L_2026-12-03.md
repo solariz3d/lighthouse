@@ -547,3 +547,18 @@ His words, 05:14 (`briefs/t180_export_ai_line.md`): "it was amazing, just about 
   1,051 rows), with B's tow car once its checks are in and read, the sweep from 0.60. Ruled in full after run 4's record.
 - **A, after its line read:** refit the model's thrust from run 4's speed-against-distance at full gas, and say what the refit
   changes in F1's and his lap's profiles. No profile is re-exported into a test track until that is read.
+
+## Collated 05:2x: run 3 (E, "ADDED 11:2xZ (run 3)", git-blob b3d7a43f; read whole)
+
+- **E's report agrees with the librarian's read above on every scored line:** the first line HOLDS, the second FIRES (1.115 at 0.85,
+  1.180 at 0.95, 1.191 to 1.192 at 1.00); B's sweep lines 1 to 3 and gear-hold lines 1 to 3 did not fire; restore SAME and SAME.
+- **Three corrections of the librarian's read, from E's:**
+  - **Laps at 1.00:** four clean ones, 11 to 14, by AC's own timer 15.640, 15.643, 15.652 and 15.643 s (a range of 0.012 s). Lap 14
+    is a whole lap: the record's clock ran on through a 1.28 s hitch that AC's timer did not count. The librarian's table gave the
+    record's 17.017 s and a "1.38 s gap".
+  - **Two touches, not one:** lap 1 at 28.3 s and lap 9 at 180.5 s (depth 0.279). The librarian told him one.
+  - **Gas at 1:** 38 to 41% of samples on laps 11 to 14 by E's count (the librarian's 44% counted gas at or over 0.99).
+- **What E adds:** the share of the lap at full gas grows with the skill (0% at 0.65, 14% at 0.80, 31% at 0.90, 38 to 41% at 1.00)
+  while the median speed against target falls (0.953 to about 0.87). From 0.85 up the car is at full gas and still under target.
+  Lap 1 is now a standing-start lap (24.511 s), since the car waits for the start.
+- **The ruling stands as rung** ("Ruled 05:2x"): run 4 on the long oval reads the thrust; his own lap follows with the fixed tow.
