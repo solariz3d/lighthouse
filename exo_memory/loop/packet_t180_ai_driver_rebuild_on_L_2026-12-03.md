@@ -1553,3 +1553,25 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
   hold: his own falls run from 3.17 g (L-S1, 555 km/h) to 3.9 to 5.1 g (L-S4, 485 km/h), and car 1's was 3.9 to 4.1 g.
 - **His throttle through the air is in no file on L.** The sources are a replay on D (asked in the handoff) or one pass by him
   with E's recorder, which now records every car's turbine. The first jump is 6.7 s into the lap. Put to him.
+
+## Collated 06:2x: the ladder jump's window, and why run 8 landed under it (A, `handback/p-l286-jumpwindow-A_2026-12-03.md`, git-blob 9c527dac, 64 lines; read whole; filed at 06:12, before A's API error)
+
+- **A's correction of its own ladder table: track 5 is a 55.6 m gap, 2 m down, from a level lip, not 30 m.** The builder opens the
+  old-format flight as one that lands at the end of the ramp the old format generated (`src/core/document.js:607`, `:619-641`).
+  **Every "30 m jump" in this packet and in what he was told means that 55.6 m jump.** The window (786.9 to 970) was right for it.
+- **Where 786.9 km/h comes from** (builder 5d10860): `jumps.js:24-30` gives the least speed for a point thrown from the lip at a
+  constant fall; at 3.2 g it is 560.9 km/h and at 6.3 g it is 786.9. `checkJump:60` takes the larger ("the harder landing binds").
+- **What the model says of run 8:** at 590 km/h and 4.0 g the point is 0.26 m below the landing lip at the gap's far side (0.17 to
+  0.37 m across 583 to 595 km/h and 3.9 to 4.1 g), so "does not clear". At run 8's falls the model's own least speed is 619 to
+  635 km/h.
+- **Why four crossings landed, inferred by A, not measured:** the car is not a point. The shortfall is under one tyre's radius
+  (0.395 m), and the car is 6.67 m long, so its front wheels reach the far side about 0.2 m higher than its middle.
+- **A builder finding, for him (A's words): "the take-off window's bottom is set too high for this car."** Two parts of the rule
+  make it so: the heaviest fall in the measured range (6.3 g) sets the bottom, and the car is judged as a point. The same rule
+  judges placed jumps in the builder and sized the old landing ramps (`landingRamp`, `:77-89`). On L-S1 it finds no window at all.
+- **Held beside P's read by the librarian:** his own five flights on L-S4 fell at 2.1 to 5.1 g, and his two in the study at 3.17
+  and 3.51 g. The fall is not one figure for the car: it moves with the speed and with what the driver does to the pitch. No
+  flight read so far reaches 6.3 g. Where the study's 6.3 came from (its §7d) is not re-read here.
+- **Ruled:** nothing in the builder changes tonight. For the AI, a lip's speed comes from his own lap where one exists, and
+  otherwise from the model at the AI car's measured fall. The builder's rule is put to him as a finding; a change to it is a
+  builder lap of its own, with his word.
