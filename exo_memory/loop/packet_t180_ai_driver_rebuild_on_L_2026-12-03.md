@@ -238,3 +238,40 @@ Track A is not on L, and B was never a builder track. So the first runs are thes
 - **Later, named, not ordered:** a sweep that goes down below skill 0.40 on the loop, to find the lap where the car leaves the top. It
   is the one measure of the floor, and it also tests the tow.
 - **None of the ladder runs is dispatched until the crash split is read.** Three runs so far, none past 40 s.
+
+## Collated 04:3x: run 1c (E, "ADDED 10:3xZ (run 1c)", git-blob 2196b6e2) and the sweep (B, `handback/p-l286-sweep-B_2026-12-03.md`, git-blob 883b11ae); both read whole
+
+- **Run 1c did not answer the split.** AC exited code 0 after 35.0 s with no crash line. His word, 04:30
+  (`briefs/t180_export_ai_line.md`): "i closed it also not a crash". Neither registered line is scored. It ran 30.5 s after CSP's
+  load: past run 1's crash point (21.4 s), short of run 1b's (32.7 s).
+- **The stock AI sat in neutral the whole run** (gear 0 in every sample, 102 m, 34.8 km/h at most). D's S1c, repeated on L. His word
+  for it: "redlining neutral".
+- **B:** the sweep car is `carout-sweep/b_d691_t180_ai` (2 of 146 files differ from the run-1 car); the sweep is off unless
+  `t180_pace_sweep.txt` is in `data/`; the driver now holds on the brake until AC's session start. The SDK documents only the range of
+  `aiLevel`, 0 to 1. B's four lines (§6) are registered. B's §8: one node run of under a second overlapped run 1b's last 17 s; run 1
+  crashed with none beside it.
+  - The ring's digest (ea21c0f6) is the file before §8. Read at 883b11ae, commit 76fd908cd.
+- **A re-exported the seven with a grid surface** (git-blob 88c2d9d1), on the librarian's line that his 04:29 word has since replaced.
+  Every CSV is byte-equal to the plain export's.
+
+## Ruled 04:3x: run 1d, and three reads beside it
+
+- **Run 1d is run 1c again, unchanged** (`runs/run1c.cmd`), left to its 180 s cap. He is told to park car 0 and let it close itself
+  (04:31). **The run 1c registration stands for run 1d, unscored so far.**
+- **A, after run 1d's restore reads SAME:** re-export the seven and F1 with the builder's own asphalt (the panel's default,
+  `{ make: ASPHALT }` in `app/core/textures.js`; his word). The grid set is kept beside it as `out-grid\`, not run. Each CSV and AI line
+  stays byte-equal, shown by sha.
+- **B, reads only** (hashing and reading files is not a test run; nothing that exercises the driver while AC is up): what in
+  `carout/b_d691_t180_ai` differs from his installed mach6 among the files CSP loads to DRAW the car (`extension/`, the car's visual and
+  display scripts, skins, lods, shadows), by file, with sha heads, the head e20c2488 against the installed v0.12.0.
+  - inferred, the librarian's lead: the copy pairs the head's `extension/` and scripts with the installed release's model
+    (`handback/p-l286-driver-B_2026-12-03.md:45-47`). A mismatch there is a candidate for a crash inside the renderer.
+  - Then, design only: the driver holds a gear from the release, so it does not sit in neutral with throttle (two spells in run 1b).
+- **C, reads only:** the minidumps in the two crash reports (run 1, run 1b; `runs/<run>/after/added/logs/`): the exception code, the
+  faulting address as module and offset, the faulting thread's stack as module and offset, and whether both crashed at the same site.
+  The module list also says which file "DWrite" is. And launch286's `race.ini` against the one in his Documents before the run
+  (`runs/run1b-f1/before/doc-copy/cfg/race.ini`): sections and keys ours lacks or adds.
+  - checked: no cdb on L (not on PATH, not under Windows Kits); python and `dumpbin` are there. The minidump layout is Microsoft's
+    documented format; C looks it up.
+  - Module and offset only in the hand-back. No AC or CSP code or listing into any repo.
+- **The ladder and the sweep wait** for the crash to be understood.
