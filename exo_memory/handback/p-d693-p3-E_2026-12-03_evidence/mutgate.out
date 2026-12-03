@@ -1,0 +1,28 @@
+CONTROL: all pass
+G1 no session is checked: caught by 1: every spawn set other than PIT is refused, and so is a sessi
+G2 a race.ini with no session passes: caught by 1: every spawn set other than PIT is refused, and so is a sessi
+G3 a session with no SPAWN_SET passes: caught by 1: every spawn set other than PIT is refused, and so is a sessi
+G4 a grid start passes: caught by 1: every spawn set other than PIT is refused, and so is a sessi
+G5 any other spawn set passes: caught by 1: every spawn set other than PIT is refused, and so is a sessi
+G6 a missing box for another car passes: caught by 1: a box missing for any car is refused, the player's first
+G7 no box for the player passes: caught by 1: a box missing for any car is refused, the player's first
+G8 a pit lane copied from the AI line passes: caught by 1: a track with no pit lane, or a pit lane that is a copy of th
+G9 no pit lane passes: caught by 1: a track with no pit lane, or a pit lane that is a copy of th
+G10 the margin is 1 m: caught by 1: the player's box on or near the AI line is refused; at the m
+G11 the box is never measured against the line: caught by 1: the player's box on or near the AI line is refused; at the m
+G12 a line of another version reads: caught by 1: a track whose AI line or models cannot be read is refused, n
+G13 a model offset is ignored: caught by 1: a track whose AI line or models cannot be read is refused, n
+G14 a track name may leave the tracks folder: caught by 1: the installed track named by race.ini is the one checked, wi
+G15 the layout's models ini is not read: caught by 1: the installed track named by race.ini is the one checked, wi
+G16 ok whatever the reasons: caught by 2: every spawn set other than PIT is refused, and so is a sessi | the player's box on or near the AI line is refused; at the m
+W1 place does not run the gate: caught by 2: a run whose settings put the player on the grid is refused,  | two AI cars on a track with boxes for only two cars are refu
+W2 place gates his race.ini, not the run's: caught by 3: a run whose settings put the player on the grid is refused,  | two AI cars on a track with boxes for only two cars are refu | an AI car count that is not a whole number of at least 1 is 
+W3 the runner writes a grid start: caught by 3: a run that puts the player in a pit box of a track with its  | a run with two AI cars writes CARS=3 and one section per AI  | two AI cars on a track with boxes for only two cars are refu
+W4 place gates the installed track, not the one it places: caught by 3: a run that puts the player in a pit box of a track with its  | a run with two AI cars writes CARS=3 and one section per AI  | two AI cars on a track with boxes for only two cars are refu
+W5 the car count stays 2 whatever the AI count: caught by 2: a run with two AI cars writes CARS=3 and one section per AI  | two AI cars on a track with boxes for only two cars are refu
+W6 only one AI car section is written: caught by 1: a run with two AI cars writes CARS=3 and one section per AI 
+W7 the AI car count is not checked: caught by 1: an AI car count that is not a whole number of at least 1 is 
+W8 every AI car gets car 1's driver name: caught by 1: a run with two AI cars writes CARS=3 and one section per AI 
+L1 the launcher starts AC past a refusal: caught by 1: the launcher refuses a grid start before acs.exe is started,
+L2 the dry run goes on to start AC: caught by 1: the launcher refuses a grid start before acs.exe is started,
+applied 26 / caught 26 / NOT APPLIED 0

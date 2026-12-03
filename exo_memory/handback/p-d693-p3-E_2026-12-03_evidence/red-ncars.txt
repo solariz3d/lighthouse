@@ -1,0 +1,6 @@
+ℹ fail 3
+ℹ pass 9
+ℹ tests 12
+✖ a run with two AI cars writes CARS=3 and one section per AI car, each with its own driver name, and the gate wants three boxes (37.9298ms)
+✖ an AI car count that is not a whole number of at least 1 is refused before anything is written (27.5085ms)
+✖ two AI cars on a track with boxes for only two cars are refused, and nothing of his is written (28.1305ms)

@@ -1,0 +1,4 @@
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (C:\consonance-scratch\e-d693\t180-ai-driver\harness\tools\gate286.test.js:57:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
