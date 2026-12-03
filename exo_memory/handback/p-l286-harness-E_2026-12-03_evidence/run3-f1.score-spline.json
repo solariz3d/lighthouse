@@ -1,0 +1,553 @@
+{
+ "end": "reason=laps",
+ "started_at": 11.567,
+ "aiLevel": 0.64,
+ "csp_offset_s": 4.283999999999992,
+ "sweep_lines": [
+  {
+   "csp": 4.219,
+   "lap": 1,
+   "skill": 0.6
+  },
+  {
+   "csp": 40.357,
+   "lap": 2,
+   "skill": 0.65
+  },
+  {
+   "csp": 61.894,
+   "lap": 3,
+   "skill": 0.7
+  },
+  {
+   "csp": 82.042,
+   "lap": 4,
+   "skill": 0.75
+  },
+  {
+   "csp": 100.984,
+   "lap": 5,
+   "skill": 0.8
+  },
+  {
+   "csp": 118.972,
+   "lap": 6,
+   "skill": 0.85
+  },
+  {
+   "csp": 136.192,
+   "lap": 7,
+   "skill": 0.9
+  },
+  {
+   "csp": 152.893,
+   "lap": 8,
+   "skill": 0.95
+  },
+  {
+   "csp": 169.192,
+   "lap": 9,
+   "skill": 1
+  },
+  {
+   "csp": 185.341,
+   "lap": 10,
+   "skill": 1
+  },
+  {
+   "csp": 203.965,
+   "lap": 11,
+   "skill": 1
+  },
+  {
+   "csp": 219.607,
+   "lap": 12,
+   "skill": 1
+  },
+  {
+   "csp": 235.243,
+   "lap": 13,
+   "skill": 1
+  },
+  {
+   "csp": 250.897,
+   "lap": 14,
+   "skill": 1
+  },
+  {
+   "csp": 267.914,
+   "lap": 15,
+   "skill": 1
+  }
+ ],
+ "sweep_header": [
+  "107b  7cdc ✅ [Lua: car_cphys] T-180 local AI: pace sweep from car data t180_pace_sweep.txt: base 0.60, step 0.05, max 1.00 (the AI level alone gives 0.61)"
+ ],
+ "load_line": [
+  "107b  7cdc ✅ [Lua: car_cphys] T-180 local AI: drives by the speed profile from car data t180_profile_e_l286_f1.csv (1491 rows, closed, skill 0.60)"
+ ],
+ "gear_lines": [
+  {
+   "t": 11.566000000000008,
+   "line": "[Lua: car_cphys] T-180 local AI: released in gear 6 at 0.00 s after the start"
+  }
+ ],
+ "tows": [],
+ "car1": {
+  "crossings": [
+   31.85,
+   53.64,
+   74.06,
+   93.21,
+   111.38,
+   128.8,
+   145.6,
+   161.99,
+   177.94,
+   196.81,
+   212.48,
+   228.15,
+   243.78,
+   260.79
+  ],
+  "laps": [
+   {
+    "lap": 2,
+    "from": 31.85,
+    "s": 21.791,
+    "lat_min": -0.091,
+    "lat_max": 0.397,
+    "lat_abs_max": 0.397,
+    "wheels_out_max": 0,
+    "off_valid": 0,
+    "kmh_max": 394.4,
+    "events": {},
+    "closest_other_m": 7.85,
+    "car1_collisions": 0,
+    "skill": 0.65,
+    "profile_s": 20.195,
+    "ratio": 1.079,
+    "tows": 0,
+    "touches": 0,
+    "world_collisions": 0,
+    "read": true
+   },
+   {
+    "lap": 3,
+    "from": 53.64,
+    "s": 20.412,
+    "lat_min": -0.123,
+    "lat_max": 0.425,
+    "lat_abs_max": 0.425,
+    "wheels_out_max": 0,
+    "off_valid": 0,
+    "kmh_max": 423.8,
+    "events": {},
+    "closest_other_m": 5.42,
+    "car1_collisions": 0,
+    "skill": 0.7,
+    "profile_s": 18.752,
+    "ratio": 1.089,
+    "tows": 0,
+    "touches": 0,
+    "world_collisions": 0,
+    "read": true
+   },
+   {
+    "lap": 4,
+    "from": 74.06,
+    "s": 19.153,
+    "lat_min": -0.125,
+    "lat_max": 0.475,
+    "lat_abs_max": 0.475,
+    "wheels_out_max": 0,
+    "off_valid": 0,
+    "kmh_max": 452,
+    "events": {},
+    "closest_other_m": 68.4,
+    "car1_collisions": 0,
+    "skill": 0.75,
+    "profile_s": 17.502,
+    "ratio": 1.094,
+    "tows": 0,
+    "touches": 0,
+    "world_collisions": 0,
+    "read": true
+   },
+   {
+    "lap": 5,
+    "from": 93.21,
+    "s": 18.167,
+    "lat_min": -0.165,
+    "lat_max": 0.519,
+    "lat_abs_max": 0.519,
+    "wheels_out_max": 0,
+    "off_valid": 0,
+    "kmh_max": 478.5,
+    "events": {},
+    "closest_other_m": 311.04,
+    "car1_collisions": 0,
+    "skill": 0.8,
+    "profile_s": 16.408,
+    "ratio": 1.107,
+    "tows": 0,
+    "touches": 0,
+    "world_collisions": 0,
+    "read": true
+   },
+   {
+    "lap": 6,
+    "from": 111.38,
+    "s": 17.421,
+    "lat_min": -0.187,
+    "lat_max": 0.573,
+    "lat_abs_max": 0.573,
+    "wheels_out_max": 0,
+    "off_valid": 0,
+    "kmh_max": 505,
+    "events": {},
+    "closest_other_m": 8.18,
+    "car1_collisions": 0,
+    "skill": 0.85,
+    "profile_s": 15.443,
+    "ratio": 1.128,
+    "tows": 0,
+    "touches": 0,
+    "world_collisions": 0,
+    "read": true
+   },
+   {
+    "lap": 7,
+    "from": 128.8,
+    "s": 16.807,
+    "lat_min": -0.198,
+    "lat_max": 0.623,
+    "lat_abs_max": 0.623,
+    "wheels_out_max": 0,
+    "off_valid": 0,
+    "kmh_max": 522.6,
+    "events": {},
+    "closest_other_m": 17.83,
+    "car1_collisions": 0,
+    "skill": 0.9,
+    "profile_s": 14.585,
+    "ratio": 1.152,
+    "tows": 0,
+    "touches": 0,
+    "world_collisions": 0,
+    "read": true
+   },
+   {
+    "lap": 8,
+    "from": 145.6,
+    "s": 16.386,
+    "lat_min": -0.209,
+    "lat_max": 0.642,
+    "lat_abs_max": 0.642,
+    "wheels_out_max": 0,
+    "off_valid": 0,
+    "kmh_max": 527.7,
+    "events": {},
+    "closest_other_m": 10.7,
+    "car1_collisions": 0,
+    "skill": 0.95,
+    "profile_s": 13.817,
+    "ratio": 1.186,
+    "tows": 0,
+    "touches": 0,
+    "world_collisions": 0,
+    "read": true
+   },
+   {
+    "lap": 9,
+    "from": 161.99,
+    "s": 15.949,
+    "lat_min": -0.222,
+    "lat_max": 0.649,
+    "lat_abs_max": 0.649,
+    "wheels_out_max": 0,
+    "off_valid": 0,
+    "kmh_max": 532.7,
+    "events": {},
+    "closest_other_m": 87.99,
+    "car1_collisions": 0,
+    "skill": 1,
+    "profile_s": 13.127,
+    "ratio": 1.215,
+    "tows": 0,
+    "touches": 0,
+    "world_collisions": 0,
+    "read": true
+   },
+   {
+    "lap": 10,
+    "from": 177.94,
+    "s": 18.875,
+    "lat_min": -0.249,
+    "lat_max": 0.554,
+    "lat_abs_max": 0.554,
+    "wheels_out_max": 0,
+    "off_valid": 0,
+    "kmh_max": 533.8,
+    "events": {
+     "collision": 1,
+     "takeoff": 3,
+     "landing": 3
+    },
+    "closest_other_m": 6,
+    "car1_collisions": 1,
+    "skill": 1,
+    "profile_s": 13.127,
+    "ratio": 1.438,
+    "tows": 0,
+    "touches": 1,
+    "world_collisions": 0,
+    "read": false
+   },
+   {
+    "lap": 11,
+    "from": 196.81,
+    "s": 15.668,
+    "lat_min": -0.233,
+    "lat_max": 0.623,
+    "lat_abs_max": 0.623,
+    "wheels_out_max": 0,
+    "off_valid": 0,
+    "kmh_max": 536.9,
+    "events": {},
+    "closest_other_m": 5.4,
+    "car1_collisions": 0,
+    "skill": 1,
+    "profile_s": 13.127,
+    "ratio": 1.194,
+    "tows": 0,
+    "touches": 0,
+    "world_collisions": 0,
+    "read": true
+   },
+   {
+    "lap": 12,
+    "from": 212.48,
+    "s": 15.665,
+    "lat_min": -0.21,
+    "lat_max": 0.639,
+    "lat_abs_max": 0.639,
+    "wheels_out_max": 0,
+    "off_valid": 0,
+    "kmh_max": 537.6,
+    "events": {},
+    "closest_other_m": 201.65,
+    "car1_collisions": 0,
+    "skill": 1,
+    "profile_s": 13.127,
+    "ratio": 1.193,
+    "tows": 0,
+    "touches": 0,
+    "world_collisions": 0,
+    "read": true
+   },
+   {
+    "lap": 13,
+    "from": 228.15,
+    "s": 15.631,
+    "lat_min": -0.211,
+    "lat_max": 0.639,
+    "lat_abs_max": 0.639,
+    "wheels_out_max": 0,
+    "off_valid": 0,
+    "kmh_max": 537.5,
+    "events": {},
+    "closest_other_m": 14.18,
+    "car1_collisions": 0,
+    "skill": 1,
+    "profile_s": 13.127,
+    "ratio": 1.191,
+    "tows": 0,
+    "touches": 0,
+    "world_collisions": 0,
+    "read": true
+   },
+   {
+    "lap": 14,
+    "from": 243.78,
+    "s": 17.014,
+    "lat_min": -0.214,
+    "lat_max": 0.636,
+    "lat_abs_max": 0.636,
+    "wheels_out_max": 0,
+    "off_valid": 0,
+    "kmh_max": 537.3,
+    "events": {},
+    "closest_other_m": 115.92,
+    "car1_collisions": 0,
+    "skill": 1,
+    "profile_s": 13.127,
+    "ratio": 1.296,
+    "tows": 0,
+    "touches": 0,
+    "world_collisions": 0,
+    "read": true
+   }
+  ]
+ },
+ "car0": {
+  "crossings": [
+   32.18,
+   48.51,
+   73.37,
+   101.02,
+   129.86,
+   163.17,
+   215.83,
+   246.14
+  ],
+  "laps": [
+   {
+    "lap": 2,
+    "from": 32.18,
+    "s": 16.329,
+    "lat_min": 0.187,
+    "lat_max": 1.149,
+    "lat_abs_max": 1.149,
+    "wheels_out_max": 0,
+    "off_valid": 0,
+    "kmh_max": 512.1,
+    "events": {
+     "collision": 4,
+     "takeoff": 2,
+     "landing": 1
+    },
+    "closest_other_m": 7.85,
+    "car1_collisions": 0,
+    "touches": 0,
+    "clean": false
+   },
+   {
+    "lap": 3,
+    "from": 48.51,
+    "s": 24.852,
+    "lat_min": -0.001,
+    "lat_max": 3.224,
+    "lat_abs_max": 3.224,
+    "wheels_out_max": 0,
+    "off_valid": 0,
+    "kmh_max": 446.6,
+    "events": {
+     "landing": 1
+    },
+    "closest_other_m": 5.42,
+    "car1_collisions": 0,
+    "touches": 0,
+    "clean": false
+   },
+   {
+    "lap": 4,
+    "from": 73.37,
+    "s": 27.653,
+    "lat_min": -0.309,
+    "lat_max": 20.038,
+    "lat_abs_max": 20.038,
+    "wheels_out_max": 0,
+    "off_valid": 0,
+    "kmh_max": 462.9,
+    "events": {
+     "takeoff": 2,
+     "landing": 1,
+     "stall": 2,
+     "stall_end": 2,
+     "collision": 2
+    },
+    "closest_other_m": 37.81,
+    "car1_collisions": 0,
+    "touches": 0,
+    "clean": false
+   },
+   {
+    "lap": 5,
+    "from": 101.02,
+    "s": 28.844,
+    "lat_min": -0.004,
+    "lat_max": 16.231,
+    "lat_abs_max": 16.231,
+    "wheels_out_max": 0,
+    "off_valid": 0,
+    "kmh_max": 378.2,
+    "events": {
+     "landing": 1
+    },
+    "closest_other_m": 8.18,
+    "car1_collisions": 0,
+    "touches": 0,
+    "clean": false
+   },
+   {
+    "lap": 6,
+    "from": 129.86,
+    "s": 33.312,
+    "lat_min": -0.717,
+    "lat_max": 17.936,
+    "lat_abs_max": 17.936,
+    "wheels_out_max": 0,
+    "off_valid": 0,
+    "kmh_max": 507.7,
+    "events": {
+     "collision": 4,
+     "takeoff": 2,
+     "landing": 1,
+     "stall": 1,
+     "stall_end": 1
+    },
+    "closest_other_m": 10.7,
+    "car1_collisions": 0,
+    "touches": 0,
+    "clean": false
+   },
+   {
+    "lap": 7,
+    "from": 163.17,
+    "s": 52.654,
+    "lat_min": -0.32,
+    "lat_max": 12.421,
+    "lat_abs_max": 12.421,
+    "wheels_out_max": 0,
+    "off_valid": 0,
+    "kmh_max": 486.8,
+    "events": {
+     "landing": 6,
+     "collision": 6,
+     "takeoff": 5,
+     "stall": 3,
+     "stall_end": 3
+    },
+    "closest_other_m": 5.4,
+    "car1_collisions": 1,
+    "touches": 1,
+    "clean": false
+   },
+   {
+    "lap": 8,
+    "from": 215.83,
+    "s": 30.312,
+    "lat_min": -0.711,
+    "lat_max": 19.604,
+    "lat_abs_max": 19.604,
+    "wheels_out_max": 0,
+    "off_valid": 0,
+    "kmh_max": 466.3,
+    "events": {
+     "takeoff": 2,
+     "landing": 1,
+     "stall": 2,
+     "stall_end": 2,
+     "collision": 2
+    },
+    "closest_other_m": 14.18,
+    "car1_collisions": 0,
+    "touches": 0,
+    "clean": false
+   }
+  ]
+ },
+ "resize": 0,
+ "crash": []
+}
