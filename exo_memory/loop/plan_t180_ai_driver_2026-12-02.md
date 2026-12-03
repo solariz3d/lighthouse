@@ -191,3 +191,21 @@ lap, and the line search resumes on a calibrated car (A §5's first measurement)
 - **The librarian's recommendation:** 1 and 2 first (2 is small if the two untested points hold), then 3 once the model is fitted
   from his car on D, because 3's ceilings are only as good as those figures. B prices 3 and 4 as a read before anything is built.
   The choice is his.
+
+## Added 2026-12-03 05:5x (L): jumps, his named worry (05:46), and what stands behind them so far
+
+- **His words:** "The one thing that troubles me is jumps, and perhaps even loops or corkscrews, but i think the jumps will be the worst".
+- **What is built:** the profile gives each jump a take-off window (a floor and a ceiling at the lip) and marks the rows in the air;
+  the driver never goes under the floor or over the ceiling at the lip whatever the skill, holds its pedals in the air and does
+  not steer or brake there (`handback/p-l286-driver-B_2026-12-03.md` §4). Checked only on made-up rows: no real CSV with an air row
+  has been driven.
+- **Why a jump is the hardest case, from tonight's record:**
+  1. after the lip nothing is controlled: the script's wheel forces act only within 0.45 m of the road (`p-l286-steer-B` §2);
+  2. the model's fall is the one measured on the player's car ("the heavier measured fall", `p-l286-ladder-A` item 4), and the AI's
+     car is moved by other forces. Whether it flies the same is not measured;
+  3. a jump's floor can be above a tune's top speed: the 30 m test jump needs 786.9 km/h, and his car on standard ratios stops at
+     646. With P9, the builder's check has to know the tune before it calls a jump drivable;
+  4. after each placement by the game the car rose 3.8 to 3.9 m at walking pace (run 5, E). A landing meets the same spring.
+- **The first test:** run 8, the 30 m jump of the ladder (packet, "Ruled 05:5x"), with a registered line on where it lands.
+- Loops and corkscrews keep the car on the road, where the driver steers and the profile's floors apply. They are tested by ladder
+  tracks 4 and 4b and by his own lap.

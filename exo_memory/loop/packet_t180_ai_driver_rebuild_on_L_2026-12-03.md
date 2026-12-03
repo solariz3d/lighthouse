@@ -975,3 +975,50 @@ flies off" and "there is no dedicated pitlane respawn".
 - **Outside the builder, and first:** whether AC or CSP moves a stuck AI car to its box at all can be switched off is B's read,
   still owed. Each option only changes where the car lands.
 - **Put to him 05:5x; no option is taken until he says.**
+
+## Read 05:5x by the librarian: run 6 from E's files, before E's ring (`runs/run6-2b-rec`, CSP's log; `lib-local/line1e/laps2b.js`, one gated run)
+
+His words (`briefs/t180_export_ai_line.md`): 05:46 "it went in. I am so excited for this to actually work, it is going to blow peoples
+minds. Ever since the mod was a thing people have wanted AIs more than anything to race against. The one thing that troubles me is
+jumps, and perhaps even loops or corkscrews, but i think the jumps will be the worst"; 05:47 "but see that run I also moved my car
+over from the spawn area to the side" and "to avoid collisions and mishaps".
+- **The steering change held every lap.** CSP's log has eleven sweep lines (0.50 to 0.90, then 0.90 twice more) and **no stuck and no
+  tow line.** AC's log ends `CLEAN EXIT`. In the record, car 1 has 0 samples off the road on any lap.
+
+  | skill | 0.50 | 0.55 | 0.60 | 0.65 | 0.70 | 0.75 | 0.80 | 0.85 | 0.90 |
+  |---|---|---|---|---|---|---|---|---|---|
+  | largest \|`lat`\| in the ends, run 6 | 0.13 | 0.15 | 0.16 | 0.18 | 0.19 | 0.21 | 0.23 | 0.25 | 0.25 |
+  | the same, run 5 (E's table) | 0.47 | 0.56 | 0.63 | 0.72 | 0.81 | off | | | |
+  | median speed in the ends, run 6 (km/h) | 245 | 269 | 293 | 317 | 341 | 364 | 385 | 398 | 399 |
+  | largest \|`steer`\| in the ends, run 6 | 0.21 | 0.23 | 0.24 | 0.26 | 0.28 | 0.30 | 0.33 | 0.37 | 0.38 |
+
+- **Scored by the librarian, ahead of E:** line (i) HOLDS (0.19 at 0.70, against a bar of 0.40). Line (ii) HOLDS (0.75 and 0.80
+  held with ground under the car in every sample). E's report scores them again, and B's oscillation line: on the straights the
+  largest |`steer`| was 0.15 to 0.23 and |`lat`| 0.09 to 0.15, with the 2 s after each end not yet taken out.
+- **Seen and not explained:** from 0.85 the median speed in the ends stops rising (398, 399, 397 km/h, where the target at 0.90
+  is 447). The car holds the turn and does not reach its speed there.
+- **His car was parked to the side.** It bears on nothing above: no reset happened in this run, so there was nothing to land
+  near him.
+
+## Ruled 05:5x: run 7 is the oval with the steering car; run 8 is the jump, moved up at his word
+
+- **Run 7 (E), once run 6's compares are SAME:** `ladder_1_oval`, `carout-steer`, `t180_pace_sweep.txt` `base=0.70`, `step=0.10`,
+  `max=1.00`, LAPS 6, CAP_S 480. B's three registered lines for the oval are scored. **The librarian's two lines from run 4 stand
+  as worded and are scored on the laps at 1.00** (does car 1 pass 950 km/h within 2,000 m of an end's exit; do the ends hold at
+  no less than 0.90 of 387 km/h).
+- **Run 8 (E): the jump,** `C:\consonance-scratch\a-ladder\out\ladder_5_jump_30m` (5,193.7 m; a 30 m gap with a 2 m drop at 1,800 m
+  along a straight; the take-off window at the lip is 786.9 to 970.0 km/h, the profile takes off at 808.3, 55 rows in the air),
+  `carout-steer`, the sweep `base=0.80`, `step=0.10`, `max=1.00`, LAPS 4. It goes ahead of the bowl's +7 m line and of his own
+  lap. Why: he names jumps as the worst, no real CSV with an air row has ever been driven (`handback/p-l286-driver-B_2026-12-03.md`,
+  "No real CSV on L has an air row"), and a jump is the one place where the driver has no say after the lip.
+  - **E reports, per crossing of the jump:** the speed at the lip against the window and against the target; the rows where the
+    ground is lost and found again, against the CSV's air rows; the greatest height; `lat` at take-off and at landing; the
+    wheels loaded after landing and how high the car rises again; any stuck or tow line.
+  - **Registered before run 8, the librarian's:** car 1 leaves the lip inside the window, comes down on the landing road within
+    15 m of the CSV's last air row with |`lat`| under 0.5, and drives on with no stuck line. **If it lands more than 15 m short or
+    long at a lip speed inside the window, the AI car's flight is not the model's** (the model's fall is the one measured on the
+    player's car, and car 1 is moved by other forces), and that flight is measured before any other jump is driven. **If its lip
+    speed is under 786.9 km/h, the run-up is what failed, and the jump itself is not yet tested.**
+- **After run 8:** the bowl's +7 m line, then his own 3,793 m lap, as ruled.
+- **For him, and standing until the reset is settled:** his car parked off the line behind the grid is the right place. The pit
+  boxes are on the centre line 8 m behind the last grid slot (A's read).
