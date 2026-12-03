@@ -113,3 +113,8 @@ OUTPUT → NEXT: changed — the AI's speed cap per track can be computed from w
 - **He does not lift on the ceiling, except in one place a lap.** On 3 clean laps he holds gas 1.00 on every inverted frame of 10-13 stretches (531-967 km/h), brake 0; he is flat a LARGER share of the time inverted (96 %) than upright (85-88 %). The one place: the inverted section ~30.3 km into the lap, the slowest one (350-440 km/h), where he lifts fully to 0 for 0.42-0.84 s on all 3 laps and is back to full as the roll comes back. Gas and brake checked against the tail on the 16 Aug lap.
 - **The label, ruled:** B's fail-closed is kept. Files point to `gathering_2026-09-11.md:212` and never carry the word.
 OUTPUT → NEXT: unchanged — an answer for him and for the gathering's question; no build follows from it. Why he lifts at 30.3 km is his to say.
+
+## Amended 12:2x, Part 5: N2-3's jumps (his 12:21), the same way, scored against the jump rule
+Track label **N2-3** (his tune there is "new 2", saved 2026-08-20; O's R3 label T9). The track's meshes are dated 2026-08-16; all 4 of his replays on D are later (2026-08-21, 08-22, 09-05, 10-01), so all are the current geometry. Read every jump on the lap, not one, with B's method (`b-d692/`): per jump, lip state (line, heading, speed, pitch, yaw rate), pedals in the air, the body's yaw against the path, the landing (place across the road, bank, slope). Picture first, stays in scratch.
+**Score the registered rule ("Ruled 12:1x", lines a-c) on every jump here**, as worded, beside Part 4's TH. Where a jump has no turn within 300 m after it, say so instead of scoring (a) and (c).
+NEXT: chair sends Part 5 to B (free since Part 3) now; B rings the librarian with its hand-back and picture paths when done.
