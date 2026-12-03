@@ -135,3 +135,5 @@ Hand-back `handback/p-d677-t180-internal-P_2026-11-24.md` (git-blob 25c8a5f7, re
 - 2026-12-03 05:14 (L), after the pace-sweep run (run 3): "it was amazing, just about as fast as me if i was at home on my setup"
 - 2026-12-03 05:19 (L), on the model saying 627 km/h where the AI reached 538: "the 627 is probably the perfect lap"
 - 2026-12-03 05:23 (L), on run 4 (the long oval): "something isnt right, it did a lap, but its like will glitch out and fly into the air when resetting, i think it did crash by itself tho"
+- 2026-12-03 05:29 (L), after seeing the AI car on the oval: "how do you make the car go faster did you tweak the gear ratios yourself?"
+- 2026-12-03 05:30 (L), on car setups (answering whether we changed gear ratios, and my asking if his car passes 646 km/h any other way): "Becuase thats one thing i didnt even think to mention, you can tweak the cars setup in different ways in game and can save tunes. Which would be good to do for the car and track used for the AI. that will come after and I will give you my own tune for each track or the AI to use, but those are on the desktop"

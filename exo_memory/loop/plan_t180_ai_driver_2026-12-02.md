@@ -143,3 +143,18 @@ lap, and the line search resumes on a calibrated car (A §5's first measurement)
   from 970). Run 1e's hit after his reset was probably such a case (inferred by the reader).
 - **P7 follows the pace sweep and the ladder,** in the note's four steps (§F), the first being "do not hit what is on my line" with
   car 0 parked on the line of the flat bowl. B reviews the note before any of it is built.
+
+## Added 2026-12-03 05:3x (L): P8, the car's tune (his word, 05:30), and what it does to the model's car
+
+- **His words** (`briefs/t180_export_ai_line.md`): "you can tweak the cars setup in different ways in game and can save tunes. Which
+  would be good to do for the car and track used for the AI. that will come after and I will give you my own tune for each track or
+  the AI to use, but those are on the desktop".
+- **What it changes now:** the model's car is the car WITH a tune. Tonight's reading of his car on L (about 646 km/h in 6th at the
+  rev limit; thrust 0.858 of the table; `handback/p-l286-line-A_2026-12-03.md` "Part 2") is one tune's reading, the one on the
+  laptop. **No top speed or thrust figure from it goes into the builder as a constant.** The profile takes them as inputs.
+- **P8, after the driver holds a lap on its own (it follows P7 or rides with it), and on D, where his tunes are:**
+  1. the AI car is given his tune for the track (how AC and CSP apply a tune to an AI car is being read:
+     `research/ac_setups_for_ai_cars_2026-12-03.md`, a reader subagent's note);
+  2. the model's top speed and thrust for that tune come from the tune's own figures or from one measured lap of his with it;
+  3. the profile is made per track and tune.
+- **Until then** the refit is used only to read tonight's runs on L, and skill 1.00 is not called his car's limit.
