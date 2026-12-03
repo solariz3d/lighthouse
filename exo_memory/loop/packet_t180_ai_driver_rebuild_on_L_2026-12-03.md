@@ -3023,3 +3023,30 @@ relevant repos with hand offs before 8am?"
   given the chair's scan for keys and his email. The label rule stands for new files. A first count of 634 used a looser
   pattern and is not the figure.
 - Digests at this write: B's file 02d1ae0a, 404 lines; C's R0 file d20f610c, 217 lines. The stop-note sections of both were read once at 07:36 and are not digest-tested.
+
+## Seen 07:39, before E's scoring: the rate car on 2b (the last run tonight)
+
+Read by the librarian from E's tool outputs in scratch (`e-l286\runs\rate-2b.wiggle1.json`, sha256 `14a1b0029e088b3d`;
+`rate-2b.fit203.txt`, sha256 `04d4275edd81280a`). **E's scoring is the master when it lands;** this is so the close does not wait on it.
+The run exited 0 with 0 collisions; AC was closed at 07:38 by tasklist.
+
+| 1 s straight windows on 2b | windows | nose swing ° (p50 / p90 / max) | loop by `fit203.js` |
+|---|---|---|---|
+| run 1, `carout-drift` | 6 | 12.75 / 16.36 / 16.36 | 0.79 Hz, damping ratio 0.63 |
+| run 2, `carout-rate` | 6 | 3.18 / 14.7 / 14.7 | 0.44 Hz, damping ratio 1.06 (law R² 0.41) |
+
+- **The librarian's line (largest window under 8.18°): FAILED.** The largest is 14.7°.
+- **B's lines, scored here against the same outputs:** R2 FIRES (14.7° over 6°); R2-median FIRES (3.18° over 2.0°); R1 holds
+  (damping ratio 1.06, k2 0.0244 per m/s, inside 0.018 to 0.04); R3 FIRES (k1 0.0531 per m against run 1's 0.0838, a fall
+  of 37%; the law's fit is poor at R² 0.41).
+- **What the windows show, one by one** (the tool's five largest of each run): the window at rows 6 to 135 fell from 11.18° to
+  4.1°, and the one at t 38.6 s from 3.56° to 0.83°; the rate car's others are 3.18° and 1.56°. **One window did not fall: rows
+  1660 to 110, 16.36° on run 1 and 14.7° on run 2.** Run 1's other large window (16.18°) is at rows 1656 to 105.
+- **Seen by the librarian, and marked inferred:** rows 1660 to 110 is where the row count wraps, the join of the closed line's
+  end to its start. On both cars the largest swing sits on that join. So what is left on 2b's straight is at the line's seam
+  and not along the straight.
+- **The branch written before the run says "the weave is not the loop B fitted, and the hold test is built next." Restated
+  after seeing the run, and marked as that:** the loop is damped by the fit and five of six windows are at 4.1° or under, so
+  the seam is read first (the CSV's and AI line's last and first rows on 2b, and what the located row and the offset's rate
+  do across the wrap). The hold test stays designed and not built. B's to read next session.
+- Car 1's wheel travel on these windows: 0.46 / 1.12 mm (p50 / max), now at micrometre steps.
