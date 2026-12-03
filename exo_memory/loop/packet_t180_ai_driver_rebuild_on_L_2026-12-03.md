@@ -1313,3 +1313,23 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
   is too high, that is a builder finding** (the same rule judges jumps in the builder) and it goes to him.
 - **P:** unchanged (his flight on L-S4's first jump).
 - **Added 06:1x:** C's ring was delivered at 06:09 with git-blob d79ec9c3, the file collated above. Nothing changes.
+
+## Collated 06:1x: C's ADDED section on his L-S4 tune (same file, now git-blob edf64778, room 5d90aa469; the added part read whole)
+
+- **Correction to the line above:** "Nothing changes" was written before the librarian saw that the file had moved on from the
+  ring's digest. It had: C added a section. What it adds is below.
+- **Correction to the librarian's count:** his L-S4 tune has **18** `CUSTOM_SCRIPT_ITEM_n` values, not 20 (C, `1.ini:19-71`).
+- **The flight control in his tune is `[WING_1]`, set to −3** (C, `1.ini:133-134`). It is the only item on the FLIGHT CONTROL tab
+  of his installed car's `setup.ini` (`:462-471`), and the wing is the same file as the AI copy's. inferred by C: the value is
+  degrees, so he flies 9° under the AI car's 6. Which way is nose-up is still open.
+- **Two differences between his installed car and the AI's copy (which is built from the car's GitHub head), checked by C:**
+  1. **His car does not halve the jet in the air.** The installed `script.lua` has no wheels-on-ground factor; the AI's copy
+     halves the throttle off the ground (`script.lua:215`, `:242`). So the same press gives the AI's car about half his thrust
+     in a flight.
+  2. On his car the clutch is the turbine with no setting (`:172`, `:186`); the AI's copy has the "Turbine on Clutch" item,
+     default on. The effect is the same.
+  - The thrust point is the same on both (0.77 m up, 2 m back).
+- **This answers part of an open question** ("whether the installed release treats AI cars as the head source does"): the two
+  scripts differ in the air by the halving. **For C's design note:** the flight control is held against his flight on his
+  car, so the note says how it accounts for the halved jet (a harder press, or the factor taken out of the AI's copy; B's call
+  on which is the smaller change).
