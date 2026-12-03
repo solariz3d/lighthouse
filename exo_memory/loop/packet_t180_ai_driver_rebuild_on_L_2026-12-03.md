@@ -1470,3 +1470,45 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
 - **For B (A's question, owed at B's next line):** in the air the CSV's rows lie on the straight chord from lip to landing, marked
   `air` 1, not on the car's arc. Does the driver skip the pull to the line, "off the line" and the tow on `air` rows?
 - **Not in it:** his time and his flight on L-S4 (P's read). The gap list with its geometry is only in A's local note.
+
+## Collated 06:1x: the car's attitude in a turn (B, `handback/p-l286-attitude-B_2026-12-03.md`, git-blob 96b21b1d, 122 lines; read whole)
+
+- **B's reading: the slide, the plateau and the spin are one weak loop, the head's drift controller.** It asks for a body slide
+  equal to the steering command in radians, and drives the rear wheels only through a proportional gain of 0.2 with no integral
+  (`script_opponent.head.lua:86-93`, `:100-106`).
+- **Measured by B on runs 6 and 7** (turning samples, four wheels loaded): at |`steer`| 0.1 to 0.2 the controller asks about 9° and
+  the car slides 28° (median, both runs); at 0.2 to 0.3 it asks 13 to 14° and gets 45 to 46°; at 0.3 to 0.4, 18 to 19° against 64
+  to 73°; at 0.4 to 0.5, 26° against 100°. **About three times the target.** inferred by B: a proportional loop's steady error;
+  the rear offset is not recorded, so no run checks the mechanism.
+- **The plateau** (B's algebra on the head's grip law, `:55`, and run 6's samples at 5.5 to 8 g, n 321): median 393 km/h, 6.48 g,
+  at least 29.3 kN of scrub drag, gas 0.95, the car slowing at 3.8 m/s². inferred by B: the plateau is where full thrust meets
+  the scrub, and the scrub is high because the wheels sit at large angles.
+  - B marks the gas column as in doubt; **it is settled since** ("Collated 06:1x: run 8": the column is the driver's command).
+- **The spin** (run 7, episodes over 60°): at each turn-in at 1.00 the command rises to 0.40 to 0.47 in about a second and the
+  slide goes from 1 to 3° to 105 to 113° inside that second (target about 25°); 63 to 65° at 0.80, 77 to 80° at 0.90. inferred
+  by B: the front's force comes with the command, the rear's only as the error builds, so the yaw is balanced late.
+- **B's proposed change, not built:** in the profile driver only, the drift controller gets kP 0.5 (from 0.2), kI 0.5/s (from 0),
+  kD 0.05 (from 0.02). The head's own driver keeps its values. Its named risk: a stiffer rear loop can oscillate.
+- **B's four lines, verbatim:** "1. On 2b at 0.70 to 0.80, the median |slide| in the ends is more than 12° above |steer| in
+  degrees (run 6: about 31° above). 2. On the oval at 0.80, a turn-in slide passes 40° (run 7: 63–65° at 0.80). 3. **The
+  plateau:** on 2b at 0.85 and 0.90, the median speed in the ends does not rise above 405 km/h (run 6: 397–401). If it does not,
+  the plateau is not the slide's scrub, and §2's reading is wrong. 4. **Stop rule:** the slide changes sign more than twice in
+  any 1 s inside an end, or passes 90° at 0.80 or under. The gains are then too stiff; revert to `carout-putback` and halve kP
+  and kI."
+- **B's line 3 of the steering read:** as worded it fired; B says so. Its meaning, stated after the reading and so not the line's
+  score: no sample over the limits lies outside the 68 m before the next end. Reworded for the next oval run: "the rows more
+  than 2 s after an exit and more than 68 m before the next end".
+- B corrected two of its own skill labels before filing (§6).
+
+## Ruled 06:1x: the drift change is built, one car after the run-up car, and read on two short ladder runs
+
+- **B builds it after the run-up car, as the next car on the same line** (one change a car, so a run's result has one cause). Tier
+  check-it, with its four lines. The stop rule's revert is to the run-up car.
+- **E, when that car is checked and AC is free, after run 9:** (i) 2b, sweep base 0.70, step 0.05, max 0.90, LAPS 6: B's lines 1,
+  3 and 4; (ii) the oval, sweep base 0.80, step 0.10, max 1.00, LAPS 4: B's line 2, the spin at 1.00, and the reworded straights
+  line. Both score the librarian's carried lines too: nothing leaves the road.
+- **The first L-S1 run uses the newest car that has passed its lines.** If the drift car's stop rule fires, L-S1 runs on the
+  run-up car. L-S1 does not wait for the drift runs if its three conditions are in first.
+- **For B, with this line:** A's question ("Collated 06:1x: L-S4's profile"): on `air` rows, which lie on the chord and not the
+  car's arc, does the driver skip the pull to the line, "off the line" and the tow? And C's finding: the AI's copy halves the jet
+  in the air; his installed car does not.
