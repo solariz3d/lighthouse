@@ -160,3 +160,7 @@ And at 06:38: "back work duties called but i am back"
 > "wait the game crashed, i swear i pressed like left on the d pad or something and it crashed"
 
 > "could be a coincidence"
+
+**His words, 2026-12-03 06:52** (after watching the jump run again, on the ladder's test jump):
+
+> "it made the jump, but the jump it made was not like how real jumps on real tracks are"
