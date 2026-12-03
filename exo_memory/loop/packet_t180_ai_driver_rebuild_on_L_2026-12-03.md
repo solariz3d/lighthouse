@@ -1846,3 +1846,72 @@ One node pass over run 8's 33 record files (AC not running, tested in the comman
 - **For C, flagged, C's to decide:** the R0 file's press ends at 0.30 s and contact is at 0.315 to 0.323 s. C's own design
   releases the press 0.15 s before contact.
 - **E's recorder takes channels 210 and 12** beside 200 to 209, 8 and 9.
+
+## Collated 06:4x: the run-up (B, `handback/p-l286-runup-B_2026-12-03.md`, git-blob 3f3ff7b7, 180 lines, room 6a396eb43; read whole)
+
+- **Why the target stepped down before the lip (checked by B on run 8's record and the real reader):** the reader gave a flight's
+  rows the target of the row they land on, and the landing's target was pulled down by the braking for the corner 290 m after
+  it. The driver looks 0.2 s ahead (43 to 45 m at these speeds), so it read the flight's low target from about row 1757.
+  B's reader on run 8's CSV gives the air rows 545.5, 571.4 and 598.0 km/h at 0.80, 0.90 and 1.00: channel 204's exact values.
+  - **B's correction of the ruling's figure:** the lip row's own target at 0.80 was 786.9, not 646.6.
+- **The change, three parts in two files:**
+  1. **A take-off is held.** For each flight the take-off is the lip's profile speed (or its floor if higher, capped by its
+     ceiling). The lip and every air row get it as their target **at any skill**; the run-up climbs to it at 8 m/s².
+  2. **The look-ahead stops at a flight** (it never reads past the first air row).
+  3. **The climb chain is capped where it passes a ceiling.** The old reader lifted a slow corner 2.3 km before the lip above
+     speed × skill for nothing (418 rows at 0.80, already in run 8).
+- **So run 9 is not run 8 with only the run-up changed** (B's words): at 0.80 and 0.90 the car takes that corner slower and
+  starts the run-up faster. Where there is no flight nothing changes (A's four exports, the oval and 2b: identical targets).
+- **B's named cost:** the car lands at about 808 km/h on a target of 545 to 598, so it brakes hard as it lands.
+- **The car:** `carout-runup` = `carout-pub` with two files changed (script `f303bd342604fb86`, reader `a690f047319a4cca`; the
+  librarian's own `sha256sum` of both: the same; 141 files). **It is built on `carout-pub`, not on the put-back car:** B's order
+  was the earlier one, and the later ruling was still in B's queue. Run 9 then differs from run 8 by the run-up only.
+- **Checks (B):** the test failed first on the old reader (12 checks) and passes on the new; seeded faults 21 caught of 21; the
+  script parses, names 0 problems, `sweeptest.js` 52 of 52. Not checked: how it drives.
+- **Registered by B before run 9, verbatim:**
+  1. "On any crossing, channel 204 falls under 786.9 between row 1501 and the lip (row 1801). Or, in a flight sample (209 = 4),
+     it is not 808.3 ± 0.5."
+  2. "On any crossing, the brake command (202) passes 0.30 between row 1700 and the lip (run 8: 0.82 to 0.99)."
+  3. "On any crossing, car 1 leaves the lip slower than 793 or faster than 823 km/h (808.3 ± 15). **The unwelcome outcome,
+     named:** if the lip speed is under 786.9 while lines 1 and 2 hold, the target is right and the car could not reach it:
+     thrust or drag, not the driver's target."
+  4. "Between the landing and row 2200 (the slow corner after it), car 1 leaves the road, gets a stuck line or tows. That is the
+     named cost of braking as it lands."
+- **Published line 2, ruled by B:** it fires as worded (389 of 1,404), and its premise was wrong. **The `steer` column is the
+  command smoothed with a time constant of about 0.14 s** (a first-order lag fits to 25 samples over 0.01, rms 0.0028).
+  B corrects three of its earlier files for it. Reworded for run 9: "wrong if, in mode-1 samples, the steer column departs from
+  a first-order lag of channel 203 (a fitted per run between 0.40 and 0.60 per 0.1 s) by more than 0.02 in over 5% of samples."
+
+## Measured 06:4x by the librarian: B's new reader on a file B did not test, and how hard car 1 brakes
+
+Both gated on AC not running, in the command. Rows are given from the lip; the lip's place stays local.
+
+- **B's reader on L-S1's lip CSV** (`runup_targets.js`, new reader beside old, at 0.60, 0.65, 0.70 and 1.00):
+  - **the lip and the air rows read 556.8 km/h at every skill.** The old reader gave 502.1 on the lip at 0.60 to 0.70, under the
+    4.0 g window's bottom (513.7), and 333 to 389 through the flight. So the fix does on a real track's file what it was made
+    for, and (j1) (527 to 583) is met by the target.
+  - **the run-up dips under the take-off before it:** 518.2 at 200 m before the lip at 0.60; 537.9 at 100 m before at all three.
+    The car slows under the take-off and must regain 19 to 39 km/h at the reader's 8 m/s².
+  - **the landing is a step:** the first road row after the flight reads 333.0, 360.8 and 388.5 (0.60, 0.65, 0.70) against 556.8
+    in the flight: 168 to 224 km/h to lose from the moment of touch-down.
+- **Car 1's braking, from run 8's record:** with the wheels down and a brake command of 0.82 to 1.00 it slowed at **29 to 33 g**
+  at 620 to 750 km/h, and at 9 to 12 g at 450 to 520 km/h. After each landing the command was 1.00 for about 0.3 s with no
+  slowing at all while the car was off the ground again. **So a full brake at touch-down is already in run 8's four landings,
+  and car 1 drove on from each.** (His own car lost 147 km/h in 0.9 s after his L-S4 landing: about 4.6 g. The builder's
+  profile brakes at about 8 g.)
+
+## Ruled 06:4x: run 9 goes now on `carout-runup`
+
+- **E, now:** run 9 = run 8's set-up (the ladder's 55.6 m jump, sweep 0.80 / 0.10 / 1.00, LAPS 4) with `carout-runup`.
+  **Scored:** the librarian's (a), (b), (c) with its 06:3x annotation; B's four lines above; B's reworded line 2; B's air lines;
+  pitch, roll, channels 8 and 9.
+- **Not scored on run 9:** "no `put back` line is logged on any crossing". This car has no put-back handling. The line moves to
+  the first run of the car that has both.
+- **B, next, as already ruled:** the car with both the run-up and the put-back handling (B's `carout-pbrunup` is in its folder),
+  then the drift car. In that hand-back: when channel 209 leaves 4; `justJumped` or `resetCounter`; A's question on `air` rows;
+  the hook for C. **And B's own call, from the L-S1 table above:** whether the dip before the lip and the step at the landing
+  stay as they are. Run 9's (a) and B's line 4 read both first, on the ladder.
+- **B's work is in a session temp folder** (2,281 MB under `AppData\Local\Temp\claude\…\scratchpad\l286`), which a reboot or a
+  cleanup can clear. **The librarian copied its sources and tools** (`src*`, `tools`, `steer`, `fixtures`, `acd`; 180 files,
+  3 MB) to `C:\consonance-scratch\b-l286-mirror\` at 06:40, with a README. The car folders are not copied; each is rebuilt
+  from those sources. B moves its working folder to `C:\consonance-scratch\b-l286\` when its current item is filed.
