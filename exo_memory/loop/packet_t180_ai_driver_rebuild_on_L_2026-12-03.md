@@ -1333,3 +1333,50 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
   scripts differ in the air by the halving. **For C's design note:** the flight control is held against his flight on his
   car, so the note says how it accounts for the halved jet (a harder press, or the factor taken out of the AI's copy; B's call
   on which is the smaller change).
+
+## Collated 06:1x: L-S1's profile from its road walk (A, `handback/p-l286-ls1-A_2026-12-03.md`, git-blob 002d43d0, 108 lines; read whole)
+
+- **The CSV:** `C:\consonance-scratch\a-ls1\ls1_profile.csv`, sha256 `3d326dc0b8ba4af5`, made by the builder's own `speedProfile`
+  (5d10860) from the walk's stations. B's three conditions are met (steps 0.996 to 1.001 m; the last row 0.668 m from the first).
+  The track's geometry is only in A's local note.
+- **One jump on the lap, and the builder's model cannot set a take-off window for it.** At its heavy fall (6.3 g) the car must be
+  fast to clear the gap; at its light fall (3.2 g) that speed carries past the 150 m of landing road it searches. The lip row
+  holds nothing and carries 970 km/h into the jump: not a usable take-off speed.
+- **His own flight there is already read** (the September study, `C:\Users\zackn\Downloads\track_study\FINDINGS.md:228-229`, from a
+  2026-03 replay): take-off at 555 km/h, 7° up, 0.87 s in the air, a fall of 3.17 g. 555 lies inside the window at a single fall
+  of 3.2, 3.3 and 3.5 g.
+- **The profile's lap at 1.00 is 100.774 s; his best on L is 157.254 s** (AC's `personalbest.ini`). The model is 36% quicker than
+  him. The lap moves with the stations' smoothing (120.476 s at ±2 stations): one sharp kink whose road leans outward, which
+  4 m stations cannot pin down.
+- **Part of the road runs upside down;** the profile carries a floor there (up to 103.1 km/h).
+- The 837 m is the walk's (it counts 4 m a step; its stations sit 3% further apart).
+- **Surfaced by the librarian, checked in the study's notes:** its §8 (`FINDINGS.md:220-261`) is the room's earlier read of his
+  flights, with its tool `jump_flight.cjs`. Two flights: 3.17 g at 555 km/h on L-S1, 3.51 g at 375 km/h on another track.
+  `:261`: "Horizontal speed rose 555→570 km/h in the air (thrust?)". `:218`: the L-S4 jumps "have no replay to confirm them".
+  - **Bears on his 05:59 word:** a speed that rises in the air fits a turbine pressed in the flight. Not shown: the replay's
+    pedals were not read then.
+  - Car 1's fall on the ladder was 3.9 to 4.1 g at 590 km/h, heavier than both of his.
+
+## Ruled 06:1x: the first run on L-S1
+
+- **It goes when three things are in:** run 9 on the ladder has passed its line (a) (the run-up fix works); E's read says how an
+  AI car gets onto a track with an empty `ai` folder; A's lip CSV is made.
+- **A, after its short item on the ladder's 786.9, tier check-it, scratch only:**
+  1. the window for L-S1's jump at a single fall of 3.9, 4.0 and 4.1 g (car 1's measured fall);
+  2. `ls1_profile_lip.csv`: the lip's take-off speed is his 555 km/h if the 4.0 g window holds it, otherwise the middle of the
+     4.0 g window, and the hand-back says which. The rows before the lip brake to it by the model's own backward pass. The lip's
+     window and the air rows are written as the export writes them for the ladder's jump, so the driver reads them the same way.
+     B's three conditions shown again, and the sha256.
+- **The car:** B's newest checked car (the run-up fix, with the put-back handling if it is checked by then).
+- **Sweep base 0.60, step 0.10, max 0.80; LAPS 3; CAP_S 600** (the profile's lap at 0.60 is about 168 s). The ±5 CSV is the one
+  driven: at 0.60 its speed at the kink is about 218 km/h, near the ±2 profile's full 200.2.
+- **Registered before the run, the librarian's, with the 06:0x line (a lap at 0.60 without leaving the road outside the jump):**
+  - (j1) car 1's lip speed is within 5% of the CSV's take-off speed on every crossing. If not, the run-up is still wrong;
+  - (j2) **a prediction:** with the pedals held, car 1 does NOT land on the landing road and drive on. Its fall is heavier than
+    his, its jet is halved in the air, and it presses nothing. **If it lands and drives on, holding the pedals is enough for this
+    jump, and the flight control is not what L-S1 needs first;**
+  - (j3) on the upside-down stretch car 1 has ground under it in every sample. If not, the hover and its ray on an inverted road
+    are read before anything else there.
+- **P, added as its item 5, after its L-S4 read:** his flight over L-S1's jump from the two 2026-03 replays on L, with the study's
+  own tool (`jump_flight.cjs`, FINDINGS §8): his speed and pitch through the air, and the pedals if the replay carries them (the
+  gas, and the clutch, which is the turbine's pedal).
