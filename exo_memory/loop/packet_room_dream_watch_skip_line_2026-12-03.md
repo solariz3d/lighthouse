@@ -17,3 +17,17 @@ Hand-back: `handback/p-dream-watch-skip-line_2026-12-03.md`.
 
 **Not in this lap:** dreams actually landing on L. That needs the laptop's power habit changed (the trace's last section; first found
 at L231, 11-25), and that is his call.
+
+## Read 05:0x (C, `handback/p-dream-watch-skip-line_2026-12-03.md`, git-blob 13d85e7e; read whole) and ruled
+
+- **The fix is two lines** on branch `dream-watch-skip-line` 4ad5d21b2 (the diff read by the librarian: `lastEvent` and `lastReason`
+  passed to `buildLine`), with two end-to-end rows: red 41 of 42 before, 42 of 42 after, and a control row that still prints the stall.
+- **The librarian's own check did not reach it:** the installed hook and the fixed one, run on L's real state as a prompt hook and as
+  a session start, both printed nothing. The hook only prints on a changed state (`dream-watch.js:23`), so this says nothing either
+  way. C's rows stand as the proof; the live proof is the first changed state after the landing.
+- **Ruled: C takes its own follow-up in the same branch,** red first: the pattern at `dream-watch.js:197` reads "skipped" inside the
+  runner's lineage line as a skip, so a lineage line that is the log's last line would print a false stall. One row with that log,
+  then the tighter pattern.
+- **Then C lands it:** onto room `main` (the branch is on fa07b7c and main has moved; these two files are untouched since), the hook's
+  own test file once on the landed tip, and the installed copy `C:\Users\zackn\.claude\shell\dream-watch.js` replaced by the room's
+  installer, its sha256 read back. C says how the copy is installed, for D's handoff.
