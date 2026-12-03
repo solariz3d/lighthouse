@@ -111,3 +111,9 @@ Hand-back `handback/p-d677-t180-internal-P_2026-11-24.md` (git-blob 25c8a5f7, re
 - 2026-12-03 00:45 (L): "you seeem like you haave a good grasp of what we have to do. However, training each car on each track would take too long, since new tracks will be made every day with the builder. we instead need to target a system that sees the track geometry in real time and knows how to traverse it at decent pace, even if it is only up to 600kmh at first."
 
 - 2026-12-03 04:13 (L), watching run 1 (the local AI driver on the flat bowl F1, AI level 63, skill 0.60): "i seen the ai drive haha looked slow but stayed on the track".
+- 2026-12-03 04:13 (L), a moment later, same run: "also just crashed".
+- 2026-12-03 04:13 to 04:15 (L), during and after run 1. Other authors' track names are replaced by labels; the key is local on L
+  (`C:/consonance-scratch/lib-local/track-key-L.md`, never committed):
+  - "you should test it on real track, such as [L-S2] or [L-S3]"
+  - "jk [L-S1], that is the best track to test on laptop"
+  - "ahhh ur doing the flat bowl first. i guess i ddint realize this, but you could use track builder itself to make any track YOU want or need to test the AI"
