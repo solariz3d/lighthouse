@@ -146,3 +146,8 @@ do, it is in a way in my view scaffolding eating up our resources."; then "tell 
 - **0.4.43's count, restated with C's corrected reach:** tonight's suite ran all 43 sets with 0 fails, so 0 of the 34 sets direct
   reach skips changed their answer (9 are reached, not 10).
 - Not read: whether `scripts/test-fast.cjs --mutation` and ea93c66's `test:mutation:all` run the same 43 files. C's next touch says.
+
+## 02:2x, HIS WORD on the merge: "1. yes. then i will do the compact" (verbatim in `briefs/lighthouse_the_room.md`)
+- C pushes ea93c66 to builder main as one fast-forward (no force, no tag, no release, no build), reads it back by ls-remote and rings.
+- Checked by the librarian before the relay: origin main 14eef4a = ea93c66's parent; the commit message, the CHANGELOG `[Unreleased]`
+  entry and the doc lines carry 0 lap ids, room words or quotes of him (grep over every added line).
