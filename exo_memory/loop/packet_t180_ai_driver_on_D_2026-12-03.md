@@ -71,3 +71,11 @@ NEXT: chair sends B the car-folder build now (packet "Ruled 13:0x"); B rings the
 - The route with the least player setup is the driver inside the car mod, computing its speed profile from the AI spline and raycasts when the track loads. The player then installs the car and the track and nothing else. It needs the car's author to ship it. A CM companion can sit on top (`acmanager://race/quick` or `race/config` starts a preset race with no dialog). An app can cap speed and steer but cannot hold a speed.
 - Four one-run checks are open (the report's last section). They fit P4's runs on D when the harness is up.
 OUTPUT → NEXT: changed — the answer to his question points the build at runtime compute inside the car script, which `research/t180_driver_reads_geometry_at_runtime_2026-12-03.md` already began; it goes to him as a recommendation, not built tonight.
+
+## Heard 13:10, and ruled: difficulty tiers, awareness of other cars, and the order
+His words (brief, 13:10). The spawn gate stands as P3's hard rule.
+- **Difficulty (later, after the solo car is good):** four tiers on one slider. **Easy** is a decent but slower pace. **Amateur** sits between. **Fast** is his pace, calibrated per track to his laps (D692's grip and his tunes' caps). **Speed racer** is ~99.5 % of the best line, beyond him; it needs the least-time line search to resume on a calibrated car (D691 P1c's stop rule). The car already has a skill dial (target = profile × skill, D691 P3), so the tiers become named settings on it once the profile is calibrated.
+- **Awareness of other cars: designed in now, built after solo is stable** (my ruling, his call to change). The driver's controller follows a target line and speed. Traffic changes the *target* (an offset across the road, a speed held behind a car), never the controller. So:
+  1. the controller must follow any offset line, not only the centreline (the racing-line sidecar already carries an offset);
+  2. **an early break test, not a late one:** once `carout-rx` holds 2b alone, one run with **two AI cars** on 2b, registered before it runs (a line: no contact and no put-back in N laps, or it breaks, and where). That shows what traffic breaks while the solo car is still being built, not after it is perfect.
+- Order tonight: P4's solo runs → the two-car run on 2b → L-S4's jump.
