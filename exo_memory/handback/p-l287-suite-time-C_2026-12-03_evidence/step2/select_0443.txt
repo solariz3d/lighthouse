@@ -1,0 +1,10 @@
+mutation-sets: 24 changed files; 9 of 43 harnesses reached
+  test/ailine_vertical_mutation.test.js: src/export/ailine.js (planted), src/export/fromwords.js (planted), src/export/layouts.js (planted), test/ailine_vertical.test.js (named), test/ailine_vertical_mutation.test.js (harness)
+  test/apron_mutation.test.js: test/export_apron.test.js (named)
+  test/core_apron_tunable_mutation.test.js: test/export_apron.test.js (named)
+  test/core_cup_mutation.test.js: src/export/fromwords.js (planted)
+  test/core_even_mutation.test.js: src/validate/passclear.js (planted)
+  test/finalscene_mutation.test.js: src/export/fromwords.js (planted)
+  test/underskin_mutation.test.js: src/export/underskin.js (planted), test/export_apron.test.js (named)
+  app/test/core-mutation.test.js: src/export/fromwords.js (planted)
+  app/test/export-isolated-mutation.test.js: app/test/export-isolated.test.js (named), src/export/fromwords.js (planted)

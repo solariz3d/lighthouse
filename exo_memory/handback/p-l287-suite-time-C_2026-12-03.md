@@ -174,6 +174,9 @@ checked: `slow20.txt` (titles shortened here). "Already proven" means another te
 
 ## 5. Corrections
 
+- **Found in step 2 (§6.3): 0.4.43's direct reach is 9 sets, 1,999 s (1,956 measured), 36.3%, not 10 sets, 2,212 s, 40.2%** as §0
+  and §2 say. My anchor map counted edge-preview (213 s) because two of its patch texts also occur in `src/export/fromwords.js`. Its
+  mutant list plants them in `src/export/edgelay.js` and `app/preview/edgejob.js`. §0 and §2 keep their words as the trace.
 - **The first commit of this hand-back (234e16fb) carried four errors,** corrected in the next commit:
   - it put the librarian-grouping difference down to "mostly CONTROL rows and setup rows" (it is 64 rows, 38 of them crash guards);
   - it counted 0.4.43's test files as six (8);
@@ -197,3 +200,168 @@ Not copied, because they can be regenerated from the TAP and git: `rows.json` (1
 No quote of him and no room path in anything bound for the builder: nothing was written there. Test titles above carry the builder's own existing ids, quoted as they stand.
 
 BASE: none (read-only; no repository changed but this room's hand-back)
+
+---
+
+## 6. Step 2 (the chair's order of 08:01Z): built on builder branch `mutation-select`, ea93c66 on 14eef4a; nothing merged or pushed
+
+**The answer first.** Branch `mutation-select` in `C:\Users\zackn\Downloads\t180-track-builder`, one commit **ea93c66**
+(ea93c667bde28bdddbf9b057c5b7e63aee5ee396) on 14eef4a (origin main, v0.4.43). Its worktree is removed; the branch holds the work.
+- `npm test` leaves out the 43 harnesses. Three scripts run them: by name, all of them, and the ones a change reaches.
+- The selector reads each harness's own mutant list. All 43 read, covering 1,300 mutants and 1,307 patch texts.
+- The red-first proof is 8 rows: red on two stubs, then 8 of 8 green.
+- **Correction to step 1:** by the lists, 0.4.43 directly reaches **9** sets, not 10. Edge-preview (213 s) was a false hit in my
+  anchor map. Direct seconds are 1,999 s, not 2,212 s, which is 36.3% of 5,503 s, not 40.2%. The ruling at :84 quotes my wrong
+  figure.
+- 13 of the 1,307 patch texts include comment text (item 4). None is wholly a comment, and none was fixed.
+
+### 6.1 The npm scripts (step 2 item 1)
+- checked: `package.json` at ea93c66 has these scripts:
+  - `"test": "node --test --test-concurrency=4 \"test/!(*mutation).test.js\" \"app/test/!(*mutation).test.js\""`;
+  - `test:mutation`: `node scripts/mutation-sets.cjs run`, for named sets;
+  - `test:mutation:all`: `run --all`;
+  - `test:mutation:changed`: `select --run`.
+- The `!(…)` pattern is checked at three levels:
+  - checked: `fs.globSync` on the tree gives 198 + 164 = 362 = 405 − 43 files (row 7 asserts the set);
+  - checked: `npm test` through cmd.exe passes both patterns to node unchanged (a throwaway package.json printing its argv);
+  - checked: `node --test` with the two patterns, in a throwaway tree of six files, ran exactly the three non-harness files
+    (`mutation_sets.test.js` among them).
+- checked: `node scripts/test-fast.cjs --list` lists 360 files: 359 plus the new test. CI's two jobs are unchanged
+  (`.github/workflows/ci.yml`: the fast subset on every push, `--mutation` weekly). The weekly job is GitHub's, not L's. Rule 3's
+  "once after a release" is not built here.
+- checked, end to end:
+  - `npm run test:mutation -- --test-reporter=tap core_early_turn_climb validate_load`: 22 of 22 pass in 5.6 s (step 1's rows
+    are 7 + 15);
+  - `select --run src/validate/limits.js`: reaches only `validate_load` (planted), 15 of 15 (`step2/e2e_*.tap`).
+- checked: usage errors exit 2 with one line (a run with no names, an unknown name, an unknown command).
+
+### 6.2 The selector (item 2): `scripts/mutation-sets.cjs`
+- **How it reads a list:**
+  - The harness's source runs in a `vm` sandbox:
+    - `node:test`, `child_process` and every relative require are inert stand-ins;
+    - `fs` only reads, and a write does nothing;
+    - no test body runs and nothing is written.
+  - The list is the top-level `MUTATIONS` or `MUTANTS`. It handles the object form (`from`, `file`, `edits: [[file, from, to]]`) and
+    core_water's `[name, from, to]` form.
+  - **Files a harness names:** every string in its top-level constants and in its list, every `*.test.js` string in its source, and
+    every run of literal arguments to `path.join`. Each is kept when it is a file in the tree. It is tried from the root, `src/`,
+    `app/`, `test/`, `app/test/`, `scripts/`, `tools/`, and any folder a constant holds (e.g. geom's `SRC`).
+  - **Where a mutant is planted:** wherever its patch text is found among the files the mutant or its harness names. **The literal
+    is used only to place a mutant among named files, never searched for across the tree** (my step 1 anchor map did that).
+  - **UNREAD, and so always selected:** the source throws, there is no list, a mutant has no readable patch text, a patch text is in
+    none of the named files, or the harness names no test file.
+  - checked: `guards` at ea93c66 gives 0 unread of 43 (`step2/guards_ea93c66.txt`). Reading all 43 takes about 1.3 s.
+- **A harness is reached** by a change to the harness file, a planted file, or a named file (its inner tests, their helpers and
+  fixtures).
+- **Two choices beyond the ruled three kinds. Each selects more, never less; rule on them if they should go:**
+  1. **A harness's own relative requires count as the harness.** In practice that is `test/inner_run.js`, so a change to it
+     reaches 42 of 43; core_water does not require it.
+  2. **"Named" includes the helpers and fixtures a harness names.** Examples: `test/fixtures/*.t180track`, `test/geom_fixtures.js`,
+     `src/geom/profile.js` (core_water rewrites its require), and `package.json` (core_smooth_ramps copies it). So ea93c66's own
+     change reaches core_smooth_ramps.
+- **Over-inclusion seen:** a patch text that is also quoted in a test file lists that test file as "planted". This happens in 7
+  harnesses. Each such file is a test the harness already runs.
+- **Cross-check of the reading** (`step2/xcheck.js`, `xcheck.txt`):
+  - checked: for each of the 1,307 patch texts, I listed every tracked source file under src/, app/, scripts/ and tools/ that holds
+    it. 16 texts are also in a source file the reader did not record.
+  - checked: each of the 16 names its recorded file itself (in `file:`, or in `edits` through a constant such as X = `core/piece.js`
+    or S = `core/sharp.js`), or its harness patches a single target (apron P22, underskin U7). So all 16 are coincidences, not misses.
+  - Two of them are edge-preview's E2 and E3 (`app/test/edge-preview_mutation.test.js:23-24`: `src/export/edgelay.js` and
+    `app/preview/edgejob.js`). Their texts also appear in `src/export/fromwords.js`, and that is how step 1's anchor map wrongly put
+    edge-preview in 0.4.43's direct reach.
+
+### 6.3 Against 0.4.43, by the lists (corrects §0, §2 and §4's direct figures)
+- checked: `git diff --name-only 2406936 14eef4a` gives 24 files, the same list as step 1's `reach.json` `changed`.
+  `select <those 24>` reaches **9 of 43** (`step2/select_0443.txt`):
+
+  | set | seconds |
+  |---|---|
+  | export-isolated | 552.7 |
+  | finalscene | 512.7 |
+  | underskin | 303.1 |
+  | core_even (through passclear.js, planted by its B1m) | 139.2 |
+  | core_cup | 123.0 |
+  | apron | 105.2 |
+  | core-mutation | 104.8 |
+  | ailine_vertical | 74.4 |
+  | core_apron_tunable | 41.2 |
+  | **total, measured** | **1,956.2** |
+
+- inferred: add the 43 s for ailine's 7 new mutants, as in step 1. That gives **1,999 s of 5,503 s, 36.3%; 3,504 s saved.** The 80%
+  line is not near on either figure.
+
+### 6.4 The red-first proof (item 3): `test/mutation_sets.test.js`, 8 rows
+
+| row | what it proves | tree |
+|---|---|---|
+| 1 | a planted file (`src/export/apron.js`; `app/core/panel.js`) selects its set, and not every set | real |
+| 2 | an inner test (`test/export_apron.test.js`; `app/test/core-xsec.test.js`) selects its set, and the harness file selects itself | real |
+| 3 | `src/export/trackfiles.js` selects none. It is in `export_apron.test.js`'s require closure (walked in the row), and 0.4.43 changed it | real |
+| 4 | all 43 harnesses read, each with a planted file and a test file | real |
+| 5 | a planted file and a named test select; a file in the closure only, and an unrelated file, do not | temp |
+| 6 | three unreadable harnesses (no list, a patch text that moved, a source that throws) are selected by every change, including none, with the reason | temp |
+| 7 | npm test's patterns expand to exactly every test file minus the harnesses | real |
+| 8 | the three scripts, name resolution, `--all`, and an empty run refused | real |
+
+- checked, red: on a stub that selects every harness (today's npm test), 8 of 8 fail (`step2/red_stub_all.tap`). On a stub that
+  selects none, 7 of 8 fail; row 3 passes there, as it should (`red_stub_empty.tap`).
+- checked: on the selector, 8 of 8 pass (`green_final.tap`).
+- **Amended before green, said plainly:**
+  - row 3's file was `src/validate/passclear.js` until the reader showed that core_even plants in it (B1m);
+  - row 4 first required a named test file; core_sharp's test also holds a patch text, so the row now accepts a planted one;
+  - row 5 compares fields, not the whole object, after `byMutant` was added.
+
+### 6.5 Anchors on comment text (item 4): 13 of 1,307 patch texts, in 13 of 1,300 mutants; not fixed
+- checked: `step2/comments.js` places each text in its planted source file and masks comments. In JS it masks `//` and `/* */`,
+  keeping strings, templates and regexes. In CSS it masks `/* */`, and in HTML `<!-- -->`.
+- checked: the 14 texts planted in HTML or CSS contain no `//` or `/*`.
+- **13 texts reach into a comment; none is wholly a comment.** By harness:
+  - ailine_vertical V7;
+  - core_cup M11 and M21;
+  - core_even G1m (60 of 68 characters) and E4m;
+  - core_piece P42 and P43;
+  - core-bank-carry B4 and B6 (104 of 106);
+  - core-close A11 and Q8;
+  - core-mutation R9;
+  - mutation E1.
+
+  The line and text of each are in `step2/comments.txt`. core-bank-carry's B4 still ends in its comment (`// a bank row in the
+  head's own turn`).
+
+### 6.6 What a release must pass (item 5)
+- checked:
+  - ea93c66 deletes no test file (`git show --stat`: 7 files, +401 −5; the 5 removed lines are in package.json, CLAUDE.md, MAP.md
+    and test-fast.cjs's header);
+  - row 7 proves npm test runs every test file but the 43 harnesses;
+  - the frame-timing pages still run in npm test, as before.
+- checked: `app/test/core-right-width-panel.test.js` is the one test that mentions a touched doc (the CHANGELOG, in a title). It
+  passes 8 of 8 on the branch (`step2/rwp.tap`).
+- inferred: no other test reads package.json's test script. Checked by grep: `core_smooth_ramps_mutation` copies the file and
+  `undo-values` archives it at a fixed sha.
+- The docs changed in the same commit: CLAUDE.md "Tests", MAP.md's scripts line, test-fast.cjs's header line (npm test no longer
+  includes the harnesses), and a CHANGELOG `[Unreleased]` Changed entry.
+
+### 6.7 Rules kept
+- checked: tasklist showed no acs.exe, AssettoCorsa.exe or Content Manager before each test run. heavy-run `--status`: no hold,
+  both slots free. Every run was 3 files or fewer, so no lock was taken.
+- checked: a grep of the 401 added lines matches 0 lap ids, room tags, room paths, dates or seat words. The same pattern caught 5 of 5
+  planted controls (`L287`, `exo_memory/x`, `D685`, `2026-12-03`, `Consonance/lighthouse`) and passed a plain line.
+- The builder commit carries no pane line, following the builder's own commits (Co-Authored-By and Claude-Session only).
+  Attribution is here: **pane C (seat 0845a868) wrote ea93c66.**
+- Nothing pushed, nothing merged.
+
+### 6.8 Soft spots
+- The sandbox runs our own harness code at top level. `vm` is not a security boundary; it is enough for our files.
+- Silent miss: a patch text found in a wrong named file while its real target is named nowhere. Today there are 0 of those (6.2's
+  cross-check), but no row guards against it from now on. `xcheck.js` is the instrument if it should become one.
+- The default base is the newest `v*` tag reachable from HEAD (`git describe`), diffed against the working tree, plus untracked files.
+
+### Evidence, step 2
+`p-l287-suite-time-C_2026-12-03_evidence/step2/`:
+- `red_stub_all.tap`, `red_stub_empty.tap`, `green_final.tap`;
+- `guards_ea93c66.txt`;
+- `xcheck.js` and `.txt`, `comments.js` and `.txt`;
+- `changed_0443.txt`, `select_0443.txt`;
+- `e2e_named.tap`, `e2e_select.tap`, `rwp.tap`.
+
+BASE: C:\Users\zackn\Downloads\t180-track-builder 14eef4a

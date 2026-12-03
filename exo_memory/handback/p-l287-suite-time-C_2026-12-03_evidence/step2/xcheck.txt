@@ -1,0 +1,17 @@
+test/apron_mutation.test.js P22 the hull not eased out beside the lane (a step in the bottom at the leave): recorded src/export/apron.js; also in src/geom/profile.js
+test/core_cup_mutation.test.js M33 (R1) atSegment ignores the distance into the segment: recorded src/geom/profile.js; also in src/geom/pitlane.js src/markers/place.js
+test/core_piece_mutation.test.js P54 the integral's weights are wrong: recorded src/core/piece.js; also in src/core/extend.js
+test/core_ramp_mutation.test.js F12 sampleBasis reads the last level's buffer past its end (basisN reads a 0 there): recorded src/core/extend.js; also in tools/piecewise.cjs
+test/core_sharp_mutation.test.js S15 a closed loop is not refused by Sharp (the fold is named first): recorded src/core/sharp.js; also in src/core/finish.js src/core/jump.js src/core/level.js src/core/turnby.js
+test/geom_mutation.test.js M-D483b a getter counts as a value for the handle text: recorded src/geom/mesh.js; also in app/preview/segkey.js
+test/underskin_mutation.test.js U7 the skin named as road (a physics surface under the road): recorded src/export/underskin.js; also in src/export/apron.js
+app/test/core-close-mutation.test.js Q10 the bank plan's curvature rows are not projected: recorded src/core/finish.js; also in tools/piecewise.cjs
+app/test/core-mutation.test.js G-D483c a getter counts as a value: recorded app/preview/segkey.js; also in src/geom/mesh.js
+app/test/core-xsec-mutation.test.js X9 the edge start shown to one decimal: recorded app/core/panel.js app/test/core-xsec.test.js; also in app/core/labels.js
+app/test/core-xsec-mutation.test.js X31 the tube-too-narrow words keep the first, wrong 9.43 m: recorded app/validate-ui/labels.js; also in src/validate/index.js
+app/test/edge-preview_mutation.test.js E2 the preview's composition skips the apron's joint weld: recorded src/export/edgelay.js; also in src/export/fromwords.js
+app/test/edge-preview_mutation.test.js E3 the job ignores the pit lane: recorded app/preview/edgejob.js; also in src/export/fromwords.js
+app/test/edge-preview_mutation.test.js E18 cancel() keeps the busy worker: recorded app/preview/edgerunner.js; also in app/core/overlaprunner.js
+app/test/mutation.test.js B9 the world box takes one corner of each local box: recorded app/preview/look.js; also in app/preview/edgelayer.js
+app/test/mutation.test.js B12 the candidate ignores the font picker: recorded app/testhook/ghostword.js; also in app/shell.js
+patch texts 1307; with a source holder the reader did not record: 16
