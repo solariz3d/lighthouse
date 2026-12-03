@@ -2019,3 +2019,28 @@ Read from E's run folder (`C:/consonance-scratch/e-l286/runs/run9-jump*`), AC no
   three options for the builder itself stays his.
 - The put-back car's wait (up to 10 s while a car is within 15 m ahead) is the driver's own answer to a car in the next box;
   `carout-runup` did not have it.
+
+## Collated 06:5x: the flight trace in the R0 car (C, `handback/p-l286-flight-trace-C_2026-12-03.md`, git-blob 409ecc85, 161 lines, room 37480c34e; read whole)
+
+- **The flight part now traces every flight at the physics rate** (one row a step; `script.lua:183` gives 333 Hz) and writes it to
+  the AC log at the trace's end, every line starting `T180FLT <flight n> `: a `head` line, one line a row, an `end` line with
+  the row count, the reason and `contact_t`.
+- **Columns:** `t_s,pitch_deg,q_dps,path_deg,h_m,hub_m,load_n,clutch,gas,ch8,ch12`. `hub_m` (the lowest wheel hub over a surface)
+  and `load_n` (the four wheel loads summed) are C's additions.
+- **The trace runs from the flight's first step to 0.25 s after the first contact,** so it covers the stretch past the CSV's
+  last air row whether or not channel 209 leaves 4 there.
+- **The R0 car** is now script `89205b192fe2b84d`, module `7c113c018408bee4` (still on the put-back car, with C's provisional hook).
+- **The R0 press now runs from 0.00 s for 0.16 s** (C's decision on the flag): released 0.155 s before the earliest predicted
+  contact, as C's controller would.
+- **Checks (C), red first:** the module 67 of 67 (48 of 82 against the old one); the part under LuaJIT 44 of 44 (19 of 44
+  against the old one); 8 hand mutants, 7 caught, the eighth equivalent. Not checked, only AC can show: the 333 Hz step,
+  that `ac.log` takes about 170 lines in one step, that channels 8 and 12 read back.
+- **Registered by C before the run, verbatim:**
+  - "If flight 2's rows show the clutch at 0 and channel 8 no higher than flight 1's at the same t_s, a written clutch does not
+    reach car 1's turbine, and R0 has failed."
+  - "If channel 8 rises and q_dps in flight 2 is not lower than flights 1 and 4 at the same t_s, from 0.05 s to the contact, the
+    press does not turn the nose down, and §2 of my design is rebuilt before anything else."
+- **For E (C's ask):** the scorer reads the `T180FLT` lines and **refuses a trace whose `rows=` differs from the row lines
+  counted in the log.**
+- **C's open point the trace settles on its first run:** if the wheel loads sum to 0 on the ground too (the AI's tyres are
+  forceless), the car's script halves the jet everywhere, not only in the air.
