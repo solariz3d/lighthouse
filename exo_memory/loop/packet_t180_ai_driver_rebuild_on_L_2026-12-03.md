@@ -483,3 +483,42 @@ His words, 05:09 (`briefs/t180_export_ai_line.md`): "make it so as long as i don
   close without a touch no longer drops a lap. The "within 5 m" rule in "Ruled 04:5x" and in the 05:1x report list is withdrawn.
 - E still gives car 0's closest distance on each lap, as a figure beside the lap, so a lap that reads oddly can be looked at.
 - The librarian's two registered lines already say "on a lap with no contact", and stand as written.
+
+## Read 05:1x by the librarian: run 3 from E's files, before E's ring (`runs/run3-f1.out`, CSP's log, the record; `lib-local/line1e/run3.js`, `run3b.js`, one run each)
+
+His words, 05:14 (`briefs/t180_export_ai_line.md`): "it was amazing, just about as fast as me if i was at home on my setup".
+- **AC ran 268.7 s and exited code 0; the run ended by itself** (`end reason=laps`, car 1's 14 laps). CSP's log has no `Crash!`, no
+  stuck line and no tow line.
+- **The start:** `released in gear 6 at 0.00 s after the start`; car 1 first moved at 11.69 s (the session started at 11.57 s); its
+  longest spell in neutral with gas in the first 20 s is 0.0 s.
+- **The sweep:** one "pace sweep" line a lap, 0.60 to 1.00 in steps of 0.05, then 1.00.
+
+| lap | skill | lap s (crossing to crossing) | km/h, least to most | `lat`, least to most | wheels out | car 0's nearest, m | times the profile's lap |
+|---|---|---|---|---|---|---|---|
+| 2 | 0.65 | 21.536 | 145–394 | −0.12..0.40 | 0 | 55.3 | 1.066 |
+| 3 | 0.70 | 20.149 | 154–424 | −0.13..0.42 | 0 | 5.4 | 1.074 |
+| 4 | 0.75 | 18.941 | 164–452 | −0.17..0.47 | 0 | 159.4 | 1.082 |
+| 5 | 0.80 | 17.989 | 174–478 | −0.19..0.52 | 0 | 214.9 | 1.096 |
+| 6 | 0.85 | 17.219 | 184–505 | −0.20..0.57 | 0 | 8.2 | 1.115 |
+| 7 | 0.90 | 16.699 | 194–523 | −0.21..0.62 | 0 | 17.8 | 1.145 |
+| 8 | 0.95 | 16.302 | 205–528 | −0.22..0.64 | 0 | 10.7 | 1.180 |
+| 9 | 1.00 | 16.148 | 215–533 | −0.23..0.65 | 0 | 6.0 | a collision event on car 1: not read |
+| 10 | 1.00 | 18.623 | 7–534 | | 0 | 7.8 | starts inside that contact's recovery: not read |
+| 11 | 1.00 | 15.641 | 218–537 | −0.21..0.62 | 0 | 5.4 | 1.192 |
+| 12 | 1.00 | 15.638 | 218–538 | −0.21..0.64 | 0 | 104.4 | 1.191 |
+| 13 | 1.00 | 15.654 | 218–537 | −0.21..0.64 | 0 | 14.2 | 1.193 |
+| 14 | 1.00 | 17.017 | 218–537 | −0.21..0.64 | 0 | 3.9 | the record has a 1.38 s gap at 252.08 s; without it 15.64 |
+
+- The profile's lap at skill 1.00 is 13.13 s (summed over the CSV), 230 to 627 km/h.
+- **Scored, the librarian's two lines (registered at "Ruled 04:5x"):**
+  - **MET:** car 1 finished laps at skill 1.00 (11, 12, 13) with wheels outside 0 and no tow. Nothing left the road at any skill.
+  - **FIRED:** "clean-lap time is within 1.10 times the profile's lap at every skill." The ratio rises from 1.066 at 0.65 to 1.115 at
+    0.85, 1.145 at 0.90, 1.180 at 0.95 and 1.19 at 1.00. By the line, the car's thrust or the pedals limit it, not the profile: at
+    skill 1.00 the gas is at 1 on 44% of lap 12's samples and the car tops out at 538 km/h against the profile's 627, while its
+    least speed is 218 against the profile's 230. **The model's car is faster than the real one at the top end on this track.**
+- **Against his lap of run 1e** (15.181 s, 232 to 507 km/h): the AI at 1.00 laps in 15.64 s, 218 to 538 km/h. It is quicker
+  where the lap is fastest and slower where it is slowest. inferred: the 0.46 s between them is the line, as he said at 04:54.
+- **As the skill rises the car runs wider:** the most outward `lat` goes from 0.40 at 0.65 to 0.64 at 1.00 (9.9 m from the middle of
+  a road whose edge is at 15.5 m). It is tracking error, not a chosen line.
+- His own laps in run 3 hold no clean one (stops, flights and contacts on each), so his line is still read from run 1e.
+- B's sweep lines and gear-hold lines: none fired by this read; E scores them in its report.

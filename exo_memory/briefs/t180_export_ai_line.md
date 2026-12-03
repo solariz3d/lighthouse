@@ -132,3 +132,4 @@ Hand-back `handback/p-d677-t180-internal-P_2026-11-24.md` (git-blob 25c8a5f7, re
 - 2026-12-03 04:58 (L), on the AI reacting to traffic: "but see in t-180s, sometimes it is better to stay on the track then fly off to avoid traffic"
 - 2026-12-03 04:58 (L), on how the AI should act in traffic: "carfu is a term in the community, the AI could decide to act in such a way if its line is comprimised. Not like death match AI but just like, it looks out for itself like a real driver, not needlessly ramming, but can if it needs to"
 - 2026-12-03 05:09 (L), on which laps of the pace run count: "make it so as long as i dont touch him its good"
+- 2026-12-03 05:14 (L), after the pace-sweep run (run 3): "it was amazing, just about as fast as me if i was at home on my setup"
