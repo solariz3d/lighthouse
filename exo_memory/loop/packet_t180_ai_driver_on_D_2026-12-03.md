@@ -130,3 +130,14 @@ NEXT: chair sends A the test pit lines now; P4 starts when A rings them in and C
 
 ## His word, 13:28: "try to work until around 11pm, unless you finish first of course then you can stop."
 The D693 runs and builds go on until 23:00 at the latest, or until done. Content Manager must be closed for any AC run. At the end: a handoff for him, the replays and pictures of the key runs, and the push of everything.
+
+## Collated 13:3x: P5 (C, `handback/p-d693-p5-C_2026-12-03.md`, git-blob 2b7cd394 matches; builder `d693-flight-model-c` f0a7276, pushed only)
+- **The flight model's force law,** fitted on the three no-jack flights (N2-3 #3, #5, #6) only. Normal force along the body's down = s²(2.254 + 0.350·alpha) g; thrust 0.342 g at full gas, lag 0.1 s. It predicts air time within 0.03 s on all 7 TH passes and on N2-3's plain jacked flights, without being fitted to them.
+- **Registered lines, scored as worded:** R-A FAIL 11/13, R-B FAIL 8/10, R-C FAIL 10/13, R-D FAIL 5/7, R-E PASS 3/3. Each miss has a named cause:
+  - N2-3 #7's jack push carries on past the lip;
+  - L-S4 reads ~0.3 g heavier than the model (replays from March and June: an older car version is possible, not checked);
+  - the peak fall is under-read;
+  - two TH kicks peaked before the lip.
+- **Not modelled:** a pitch law (the two fits on three flights disagree ~5x, so attitude is an input band [1.8, 5.8]°), the brake in the air, and yaw. The air plan (`airPlan`) writes (c′) and (d) as rules.
+- **L-S2's jump:** the released rule's minimum is 714.7 km/h, so it gives no window. The model gives 622-970 km/h with no jack, and **387.7-970 with his 4.9 m/s kick**, so his 452 sits inside it. No attitude in the band lands it robustly. So: **his jack is what makes that jump at his speed.**
+OUTPUT → NEXT: changed — the builder's jump window can come from a fitted model, and L-S2's jump needs the jack at his speed, which settles that the AI needs the jack (or more speed) there. Both go to him; the branch goes to L.
