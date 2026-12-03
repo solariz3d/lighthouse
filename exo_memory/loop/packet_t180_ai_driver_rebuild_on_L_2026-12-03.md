@@ -742,3 +742,28 @@ air when resetting, i think it did crash by itself tho".
     0.5 can be trusted until A refits it.
 - **The oval again (the run ruled above as "run 5") becomes run 6,** after B's steering read, with a car built on `carout-tow`.
 - 2a and 2c follow 2b with the same sweep, one track per run, unless B's read changes the driver first.
+
+## Collated 05:3x: the thrust refit (A, `handback/p-l286-line-A_2026-12-03.md` "Part 2", read whole; the ring's git-blob d08a1ed5, the file since moved to 1c383167 with a Part 3 that is read below ahead of its ring)
+
+- **His car (car 0) tops out at about 646 km/h on the flat.** 313 of 347 full-gas samples over 600 km/h sit at 645 to 646, all in 6th
+  gear at 8,352 to 9,205 rpm. inferred by A: the rev limit in top gear, not drag. The model caps the car at 970 km/h.
+- **Its full-gas acceleration fits at 0.858 of the thrust table** (median over 374 samples from 50 to 644 km/h; the model uses
+  1.2). So the model gave the car 1.40 times the thrust his car showed, and 324 km/h more top speed.
+- **What the refit (0.858, 646) changes, nothing re-exported:** F1's profile lap 13.126 → 13.566 s (top 626.8 → 594.9 km/h, 819 of
+  1,491 rows move); his own lap 27.120 → 29.786 s (top 919.0 → 646.0, 3,219 of 3,793 rows move, the most by −273 km/h). On his
+  lap the top speed matters most: "the profile asked 919 km/h of a car that stops at 646".
+- **Car 1 is left out of the fit:** its recorded `gas` is not what drives it (11.5 m/s² gained at a recorded 0.46 to 0.49). It
+  reached 776 km/h held, and 872.6 at most, in the same run.
+- **THE QUESTION THIS OPENS, the librarian's, not answered by any file read here:** car 0 stops at 646 and car 1 does not. They are
+  not driven the same way. If B's driver moves car 1 by its own forces (E's inference at run 4, and B's "it moves the car by force
+  only" at the tow read), then **the profile's car should be HIS car's limits, so that skill 1.00 is his car's perfect lap,** and the
+  refit is the right direction whatever car 1 itself could do. B says how car 1 is propelled and turned, in the steering read. No
+  profile is re-exported into a test track until that is read.
+- **For him:** whether his car passes 646 km/h by any means (a boost) is his to say; the model's 970 came from somewhere.
+- **Part 3, read ahead of its ring (the +5, +7 and +9 m outward profiles on F1):** the registered line HOLDS: the model's lap on
+  the +7 m line is 10.681 s against the centre's 13.126 s, and the cup's cross-slope is what gives it (7.46° at +7 m; with the
+  slope taken out the lap is 13.072 s). But the model's least speeds on the +7 m line, 424.6 and 324.2 km/h in the two turns,
+  are far over his own there (231.6 and 308.2 in run 1e; 251.4 and 287.2 in run 3). inferred by A: either he is not at the limit
+  in turn 1, or the model reads more grip from the wall than the car has. The three CSVs are in A's scratch with 1,491 rows each,
+  which is the centre's count: **B's condition 1 (rows 1 m apart along the offset line itself) is not yet met,** and they are in
+  the racing-line file's shape, not the profile's.
