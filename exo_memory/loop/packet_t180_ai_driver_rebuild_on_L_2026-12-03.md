@@ -3070,3 +3070,4 @@ E, `handback/p-l286-harness-E_2026-12-03.md`, "ADDED 13:4xZ: run 2" and "Where I
 - **Every pane has closed out** (A, B, C, E and P by their status lines at 07:39; each stop note is the last section of its
   newest hand-back). Nothing is running.
 - **Added 07:41:** C's ring for run 9b against the design's section 2 was delivered at 07:40 (sent 07:14) with git-blob 89c8cd8c, the version read whole and collated in "Collated 07:2x". Nothing changes. Its NEXT (R0 on track 6) is answered by "Ruled 07:3x (2)": at −1, on a car rebuilt on `carout-rx`, next session.
+- **Added 07:42:** E's ring for the extent run and the first wiggle measure was delivered at 07:41 (sent 07:14) with git-blob c264c92c; the file's first 2076 lines still hash to it, and both sections were read and collated in "Collated 07:2x". Nothing changes. Its NEXT (the drift run on the oval) ran at 07:15 and is collated in "Collated 07:2x (3)".
