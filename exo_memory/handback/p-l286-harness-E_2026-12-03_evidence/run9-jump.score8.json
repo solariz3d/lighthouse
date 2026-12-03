@@ -1,0 +1,121 @@
+{
+ "rows_by": "progress",
+ "published": {
+  "B1_ch200_not_1": {
+   "samples": 0,
+   "first_t": null,
+   "fires": false
+  },
+  "B2_steer_vs_ch203": {
+   "samples_mode1": 472,
+   "over_001": 141,
+   "max_diff": 0.131,
+   "fires": true
+  },
+  "B3_ch207_zero_in_tow": {
+   "tow_spans": [],
+   "samples_in_spans": 0,
+   "zero": 0,
+   "fires": false
+  },
+  "modes": {
+   "1": 472,
+   "2": 113,
+   "4": 3
+  }
+ },
+ "lip_row": 1800,
+ "lip_profile_kmh": 808.3,
+ "csv_air_rows": "1801-1855",
+ "window": [
+  786.9,
+  970
+ ],
+ "csp_offset_s": 4.841000000000001,
+ "sweep": [
+  "1:0.8",
+  "2:0.9"
+ ],
+ "end": "NO END LINE",
+ "crash": 1,
+ "laps_done": [
+  "lap=1;ms=40092"
+ ],
+ "crossings": [
+  {
+   "lap": 1,
+   "skill": 0.8,
+   "crossed": true,
+   "lip_kmh": 800.6,
+   "lip_sample_kmh": 800.6,
+   "target_kmh": 646.6,
+   "in_window": true,
+   "vs_target": 1.238,
+   "ground_lost_row": 1793,
+   "ground_found_row": 1858,
+   "csv_air_rows": "1801-1855",
+   "landing_vs_last_air_m": 3,
+   "air_s": 0.248,
+   "landed_on_road": true,
+   "height_max_m": 0.52,
+   "ground_max_m": -1,
+   "lat_takeoff": 0.001,
+   "lat_landing": 0.004,
+   "lat_m_takeoff": -0.014,
+   "lat_m_landing": -0.039,
+   "off_m_landing": 0.338,
+   "slide_takeoff_deg": 0.2,
+   "wheels_loaded_1s_after": {
+    "lk_sum_min": 0,
+    "lk_sum_median": 2,
+    "all_four_samples": 2,
+    "samples": 10
+   },
+   "rise_again_3s_m": 0.38,
+   "ground_max_3s_after": 0.32,
+   "lat_abs_max_3s_after": 0.183,
+   "off_m_max_3s_after": 1.831,
+   "later_airs": [
+    "takeoff@row1894",
+    "landing@row1916"
+   ],
+   "height_baseline_m": -0.058,
+   "tows": [],
+   "fall_drop_m": 1.82,
+   "fall_g": 5.83,
+   "pitch_takeoff": -0.8,
+   "pitch_landing": 4.454,
+   "roll_takeoff": 0.042,
+   "roll_landing": 1.476,
+   "pitch_range_flight": [
+    -0.8,
+    4.454
+   ],
+   "c8_flight": [
+    0.074,
+    0.031,
+    0.029
+   ],
+   "c9_flight": [
+    0,
+    0,
+    0
+   ],
+   "c8_c9_at_lip": [
+    0.074,
+    0
+   ],
+   "landing_past_lip_m": 2.59,
+   "landing_predicted_past_lip_m": 3.19,
+   "landing_vs_predicted_m": -0.6,
+   "landing_within_5m": true,
+   "flight_a_samples": 60
+  },
+  {
+   "lap": 2,
+   "skill": 0.9,
+   "crossed": false
+  }
+ ],
+ "tow_lines": []
+}

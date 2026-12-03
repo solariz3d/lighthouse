@@ -1,0 +1,62 @@
+{
+ "rows_by": "progress",
+ "lip_row": 1800,
+ "csp_offset_s": 4.841000000000001,
+ "a_samples_car1": 330,
+ "crossings": [
+  {
+   "crossing": 1,
+   "takeoff_t": 30.209,
+   "landing_t": 30.461,
+   "runup1": {
+    "samples": 13,
+    "p204_min": 771.403,
+    "under_786_9": 6,
+    "flight_samples_mode4": 3,
+    "flight_p204_off": 0,
+    "fires": true
+   },
+   "runup2": {
+    "samples_1700_lip": 4,
+    "p202_max": 0,
+    "over_030": 0,
+    "fires": false
+   },
+   "runup3": {
+    "lip_kmh": 800.558,
+    "fires": false
+   },
+   "runup4": {
+    "samples_to_2200": 31,
+    "no_ground": 0,
+    "tow_or_stuck": [],
+    "fires": false
+   },
+   "air1": {
+    "fit_samples": 13,
+    "of_them_A": 12,
+    "acc_mps2": 4.72,
+    "fires": true
+   },
+   "air2": {
+    "brake_samples_in_flight": 0,
+    "brake_max": 0,
+    "fires": false
+   },
+   "air3": {
+    "air_s": 0.252,
+    "tow_or_putback_after": [],
+    "fires": false
+   }
+  }
+ ],
+ "published_line2_reworded": {
+  "a": 0.52,
+  "rms": 0.0043,
+  "mode1_samples": 472,
+  "over_002": 5,
+  "share": 0.0106,
+  "fires": false
+ },
+ "tow_lines": []
+}
