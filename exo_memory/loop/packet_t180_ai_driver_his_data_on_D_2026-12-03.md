@@ -73,3 +73,8 @@ NEXT: chair sends Part 2b to O now; O rings the librarian with its hand-back pat
 - New in the frame: the body heading as an f16 at +32 (fits the wheel yaw to 0.10° median), pitch at +34.
 OUTPUT → NEXT: changed — the AI's jump needs a landing target in yaw, not only in pitch, and only an AC run on L (B's passive test) or his word can say whether the turn is his.
 NEXT: L's librarian puts B's passive-rotation run into L's jump work when L next opens; the librarian asks him now whether he steers in the air there.
+
+## Amended 12:1x, Part 3 (B): Feynman's question, open since 2026-09-11
+At the gathering of 09-11 (`third_place/gathering_2026-09-11.md:186-187, 212-214`), Feynman asked: "Run the logger on the Centrifuge. I want the throttle on the ceiling. If you lift upside down I'll want to know by how much, and if you *don't* I'll want to know what's wrong with you." The logger was never run (`third_place/2026-09-14.md:23`). Part 1 found gas and brake in the replay frame itself (+264, +265, checked against tails), so the question can be answered from his 5 Centrifuge replays on D without a logger.
+- Read only, same rules. For each clean lap: gas and brake while inverted (roll past 90°, by the wheels' plane normal), against the rest of the lap; the most and least gas on the ceiling; whether and where he lifts, by how much. Same label rule (the track is "the Centrifuge" in the record already, by the gathering's words; keep files to that).
+NEXT: chair sends Part 3 to B now; B rings the librarian with its hand-back path when done.
