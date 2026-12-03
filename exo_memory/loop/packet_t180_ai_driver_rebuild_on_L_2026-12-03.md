@@ -1597,3 +1597,70 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
   `no_profile` end reason is wanted and is not a condition: channel 209 in the record shows the same thing.
 - **So the three conditions for the first L-S1 run are now:** run 9 has passed its line (a); A's lip CSV is made; E's app
   `420c5ad2b5cbb96a` or later.
+
+## Collated 06:2x: his flight over L-S1's jump, with his pedals (P, `handback/p-l286-ls1-flight-P_2026-12-03.md`, git-blob d212c8c3, 105 lines, room 96867dedc; read whole; its ring is still queued, the digest is checked when it lands)
+
+- **One of the two 2026-03 replays on L flies the jump** (frames 5050 to 5078); the study's tool on it gives take-off 555 km/h
+  climbing 7.1°, 0.84 s in the air, 3.22 g down, landing side 569 km/h.
+- **The replay carries the gas and the brake** (two bytes of the car frame, found by P against acceleration and braking in both
+  replays; checked by P). **Through the flight (P's §2 table):**
+  - **gas:** full up the ramp, **lifted to 0 at 0.09 s before the lip**, off for 0.12 s into the air, then **a burst** (0.12 to
+    0.24 s), **off again** (0.27 to 0.36 s), and **full from 0.39 s** through the landing;
+  - **brake:** 0 throughout;
+  - **a flag bit is on through the whole flight** (3.48 s, from 1.29 s before the lip to 2.16 s after). inferred by P: the
+    clutch, which is the turbine's pedal. Not shown: P's acceleration check on the bit is mixed (three of four bands);
+  - **pitch:** the body leaves at +6.5°, the nose falls to +1.2° by 0.24 s, **comes back up to +4.2° at 0.54 s with the gas
+    full**, and is at −2.8° at 0.84 s, within 1° of the flight path;
+  - speed rises 554 → 570 km/h.
+- **So on this jump he does more than press one pedal:** he lifts before the lip, and works the gas in the air while (inferred) the
+  turbine's pedal is held.
+
+## Collated 06:2x: the flight control's design (C, `handback/p-l286-flight-control-design-C_2026-12-03.md`, ring's git-blob c9b5ed96, now 35a0533b with its ADDED section, 311 lines; the later version read whole)
+
+- **Two levers, as in his words** ("lock in an aero setting, then ... use the turbine to modulate your pitch"): **the trim**, the
+  stabilizer (`WING_1`), set per track before the race; and **the press**, the turbine's pedal (the clutch), which can only turn
+  the nose down. Letting the jet down to idle is the only nose-up move the driver has besides the trim.
+- **What it reads** (all already readable by the car script): body pitch, pitch rate, the flight path's angle, height by the ray,
+  the landing road's slope and height from the profile's rows past the air rows, roll, and a predicted time in the air at the
+  car's measured fall (about 4 g, not 1 g).
+- **What it commands:** the clutch (a wanted turbine throttle T needs a pedal of T⁵; past 0.95 the afterburner), the gas, the
+  steer for roll. No brake, and **no torque by script**: "a hand from outside the car, not a driver ... if it is ever wanted,
+  that is his call".
+- **The target, as amended against his L-S4 trace** (C's ADDED): the body held about 10° under the flight path from 0.3 s after
+  the lip (±3°), entered no faster than his 40 to 50° a second, then the path closes on it. Touch-down: the nose 7° ± 4° steeper
+  than the landing road, pitch rate under 15° a second.
+- **The landing:** the press is released about 0.15 s before contact; a 0.5 s settle. **C says before any test that the second
+  flight may not be the driver's:** the hover spring is about 4.9 Hz with almost no damping (inferred), so a rebound that
+  survives a good attitude "goes to B as a car change".
+- **How a stabilizer angle reaches an AI car:** three routes to try in order (the car copy's own `aero.ini` angle; an AI setup
+  file; `race.ini`'s SETUP), counted only when a new published channel 210 reads the value AND the pitch differs.
+- **Sizes (inferred):** pitch inertia about 1,068 kg·m²; the afterburner in a straight flight 3,600 N, about 2,772 N·m, 2.6 rad/s²
+  (C's own correction of 4,620); the stabilizer about 1,405 N·m a click at 808 km/h. **On the ladder's 0.32 s flight the press
+  can turn the car only about 7°;** on a 0.9 s flight, tens of degrees.
+- **Registered by C, in its §5 and ADDED (the file is the master):** R0 (signs and the route; "If channel 210 does not read the
+  set value, the route has failed and nothing below is scored"); R0b (a full-gas burst in a flight moves the nose more than 2°
+  in 0.3 s, or the AI has no nose-up lever but the trim); R1 (the ladder's jump, controller off, at 6 and at −3: the pitch change
+  differs by at least 5°, or "the design's trim lever is then gone"); R2 (the controller on the ladder's jump: touch-down in his
+  band, a press above 0, the run-8 landing clause); R3 (no span over 10 m with all four wheels off after contact); R4 (against
+  his L-S4 trace, sample by sample within ±4°, void if the profile lands that jump anywhere but the road level with the lip).
+  **The abuse condition, verbatim:** "The design is **degenerating** if passing R2 or R4 needs gains or targets set per jump
+  after seeing that jump's record. The trim per track is his method and is allowed. Per-jump gains are not."
+- **C's own open point, from P's L-S1 read:** if the flag bit is the clutch, his turbine is held through a flight and **the gas
+  is his nose-up lever**; on the AI's copy the wheels are driven by script forces on forceless tyres, so that lever may not
+  exist there. R0b tests it.
+
+## Ruled 06:2x: the flight control is built as its own part by C, reviewed by B, and proved on the ladder's jump in C's order
+
+- **The design is taken as the one to build,** with C's lines and abuse condition as registered.
+- **Who builds:** C builds the flight part in its own scratch copy of B's sources, as one new part that acts only while the driver
+  is in a flight (channel 209 at 4) and through the settle. **B gives the hook** (what the part is handed, what it returns) in
+  the run-up car's hand-back, **and reads C's part before any car carries it.** B's own queue stays: the run-up car, then the
+  drift car.
+- **C's first build is the R0 car, controller off:** channel 210 (the car's reading of `WING_1`), and two test switches read from
+  a file as the sweep is (a clutch press in one flight; a full-gas burst in another).
+- **E answers C's §4 questions** (two car copies that differ only in `aero.ini`; channel 210 in the recorder) with its next ring.
+- **The jump runs, in order:** run 9 (the run-up car); then R0, R0b and R1 on the ladder's jump at 6 and at −3; then R2 with the
+  controller. R4 waits for L-S4's driven line.
+- **The first L-S1 run does not wait for any of this.** It is the hold-the-pedals baseline on a real jump, and (j2) stands.
+- **Asked of him, because two readings rest on an inferred bit:** on a jump, does he hold the turbine's pedal through the whole
+  flight and work the gas; and which way a lower stabilizer number tips the car.
