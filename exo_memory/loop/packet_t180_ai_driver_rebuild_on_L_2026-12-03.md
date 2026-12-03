@@ -2556,3 +2556,8 @@ B rules both wordings wrong, its own; **neither is re-scored on run 9b.** Reword
   - **The ring's map-gate note ("40 source file(s) created or deleted") is not A's doing,** checked: the builder checkout it
     names is on its local `main` at 3b33b38 (dated 11-10), an ancestor of the AI branch's 5d10860 that A named as its base; the
     gate compared the two. That checkout has 0 uncommitted files.
+- **Added 07:1x:** A's ring for the capped-grip lap was delivered at 07:12 with git-blob 1c91ecfc, the version collated and
+  scored at 07:0x (tested in the command that wrote this line). A's correction of its pit-lane ring (the room commit is
+  568737ef2; the hash first given does not exist) is checked. **Seen on disk and NOT collated: C's
+  `p-l286-jack-track6-C_2026-12-03.md` is unfinished** (uncommitted at 07:12; its §0.5, the value named before the run, is
+  not filled). It is collated when C rings.
