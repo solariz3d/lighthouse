@@ -2843,3 +2843,86 @@ A's NEXT asks what skill share the AI takes. TIER: check it — seen at once: no
   at 07:13 (the file's first 127 lines still hash to it; tested in the command that wrote this line). It is collated at 07:2x
   at its grown version 81259077. Its question is answered by "Ruled 07:2x": the damping car is built; the hold switch only if
   a run fails its line.
+
+## Collated 07:3x: run 1 on 2b (E), the rate car and a fault B found under it, and the first figure on the bounce
+
+A first write of this section was refused by its own test at 07:29 (B's file had grown by 70 lines). Nothing was written then.
+
+**Run 1, 2b on `carout-drift`** (E, `handback/p-l286-harness-E_2026-12-03.md`, git-blob 638a3e75, 2,248 lines; lines 2147 to 2248 read,
+the lines before tested equal to the versions read). Run `DRIFT_2B`, 13:22:03Z, 6 laps, clean exit, restore SAME and SAME.
+- **At 2 s no straight window is kept:** the librarian's 5° line, B's D2 and D2b are NOT DECIDED (E's scoring agrees with "Seen 07:25").
+- **B's loop line holds** (`fit203.js`, 139 straight samples at 433 km/h): k1 0.0838 per m; **the loop is 0.79 Hz at a damping
+  ratio of 0.63, against 0.34 on run 6.**
+- **B's drift lines:** 1 holds (the slide's excess over the command 0.31° at the median; the head's car 24.9°); 4 holds; **3 fires
+  at 0.85** (402.3 km/h, not above 405) **and not at 0.90** (407.2). The ends' speeds are within 6 km/h of the head's car at every
+  skill. B's to rule.
+- The slide in the ends by skill: largest 24.4 / 26.6 / 28.5 / 30.6 / 33.1° (the head's car 54.5 to 83.8°). Nothing leaves the
+  road; no stuck or tow line.
+- **On 1 s windows, the registered measure since "Seen 07:25"** (E had computed them as a marked supplement before that ruling
+  reached it, and re-ran them after; `wiggle.js` `f22325feb3a67046`):
+
+| 1 s straight windows | windows | nose swing ° (p50 / p90 / max) | D1 fit, ° per unit | wheel travel, m (p50 / p90 / max) |
+|---|---|---|---|---|
+| his lap on L-S1 (P) | 15 | 1.0 / 2.6 / 6.6 | – | 0.022 / 0.093 / 0.53 |
+| run 6, 2b, the head's car | 17 | 9.35 / 30.06 / 30.68 | −196.7 | not recorded |
+| run 1, 2b, the drift car | 6 | 12.75 / 16.36 / 16.36 | −107.5 | 0.0029 / 0.0039 / 0.0043 |
+
+  - Run 1's six windows: 3.1°, 3.6°, 12.8°, 11.2°, 16.4°, 16.2°, and channel 203 swings with each (0.019 to 0.130).
+  - **So the drift car halves the gain, and the nose still swings 13 to 16° on 2b's straight.** The 5° line stays NOT DECIDED as
+    ruled; what the 1 s figures show is what it expected, and it is not counted as a hold.
+  - **The librarian's line for the rate car reads on these: under 8.18°** (half of 16.36°).
+- **THE FIRST FIGURE ON THE BOUNCE, and it is not the one expected:** on 2b's straights car 1's suspension travel swings 2.7 to
+  3.9 mm in a 1 s window. **His own wheels move 22 mm at the median on L-S1's straights.** E's two cautions: run 1 wrote the
+  travel in 1 mm steps (fixed since: app `6128a2dead10217d`, micrometres, 75 of 75), and P's measure is the wheel centre along
+  the body's up while E's is AC's spring travel. E, inferred: "Whatever he saw as a bounce is not in the AI car's spring travel
+  at the 1 s scale."
+
+**The rate car** (B, `handback/p-l286-damp-B_2026-12-03.md`, git-blob 4004d9eb, 190 lines; lines 86 to 190 read, lines 1 to 85 changed
+after they were read and are NOT re-read beyond a test that no track name is left in the file):
+- **`carout-rate` is built:** the drift car with one file changed (script `2f1139490de9a46c`, 1,027 lines). The law's offset term
+  is −0.065 × (offset + 0.3 s × the offset's rate), through a helper `lineTerm`; the rate restarts from 0 after any step the law
+  did not run, and a rate over 20 m/s is dropped as a jump of the located row. New `linetest.js` fails on the drift car's script
+  and passes here; seeded faults 6 of 6; `sweeptest.js` 52 of 52.
+- **B's lines for its run, verbatim:** "R1, the loop's damping: `fit203.js` on the run's straights gives a loop damping ratio under
+  **0.6**, or a law rate gain k2 outside **0.018–0.04** per m/s."; "R2, the nose: the largest 2 s nose swing on 2b's straight
+  windows (E's tool) is over **5°**."; "R3, holding the line: the law's offset stiffness k1 changes by more than 25% from run 1's
+  fit."
+- **A SECOND CHANGE RIDES IN THIS CAR, and it is a fault B found in its own earlier work** (`handback/p-l286-putback-B_2026-12-03.md`,
+  "CORRECTION 13:4xZ", that section read): when the put-back edits were rebased onto `carout-pub` as a patch, the whole block
+  landed inside `runTow`'s release branch. **In `carout-putback`, `carout-pbrunup`, `carout-fx`, `carout-drift` and every copy made
+  from them the put-back detector never ran each step.** A new check, `placecheck.js`, reads where each function sits from the
+  real parse; it fails on the drift car's script and passes on the rate car's.
+  - **Lines that held only vacuously, B's list:** run 9b's "no `put back` line on any crossing", B's line 5, lines a to d.
+  - **The first of those is the librarian's own.** Its HOLD on run 9b ("Collated 07:0x: run 9, both attempts") is struck: the
+    detector was not running, so the line was not tested.
+  - B, on its own claim: "'applied as one patch, with no conflict' was a claim no check of mine had tested."
+- B's item 3 (`carout-damp` on the drift car, lines DM1 to DM3 against run 1) and item 4 (the merge) are in the same file; B's
+  rate section says both are being rebuilt on the rate car.
+
+## Ruled 07:3x: 2b cannot test the bounce; it is measured where he saw it
+
+TIER: check it — seen at once: yes; cheap to undo: yes.
+
+**Held together by the librarian:** B's DM1 asks for the fast part of the travel to fall by 40% on 2b, and E's run 1 puts that
+fast part at 0.28 mm on a road with nothing in it to move a wheel. A fall from 0.28 mm could hold or fire without bearing on
+anything he could see. It is the oval again: the track that is easy to run is not the track that shows the fault.
+- **DM1 to DM3 are NOT run on 2b,** and the baseline is not run again there (E's ask 1 falls away with it). B restates the
+  damping car's lines for L-S1's straights, on the measure P used for him, before that car's run there.
+- **The bounce's first real measurement is the next L-S1 run,** with the micrometre recorder: car 1's wheel travel on L-S1's
+  straights in 1 s windows beside his 0.022 / 0.093 m, and its pitch and roll beside his (P's table has both).
+- **The librarian's line for it, registered now:** on L-S1's straights car 1's wheel travel, at the 90th percentile of 1 s
+  windows, is over his 0.093 m. **If it is not, the wheels are not what he saw,** and the next read is the body's pitch and roll
+  against his in the same windows, and what the car's drawn wheels follow. Not decided under 3 windows.
+- **E's runs, restated (this replaces the list in "Ruled 07:2x (2)" and "Ruled 07:3x" is not otherwise amended):**
+  1. **2b on `carout-rate`,** the same sweep, when B's 1 s numbers for R2 are on disk (R2 as worded is at 2 s, where 2b keeps no
+     window). Scored on R1, R3, B's restated R2 and the librarian's 8.18°. **It counts as one change from run 1 only if its log
+     has no put-back and no tow line;** E says which.
+  2. **L-S1 on rate + extent, with NO damping,** the sweep 0.60 / 0.05 / 0.70, left open to the jump. He judges the wiggle and
+     the bounce by eye. E scores the wiggle on 1 s windows beside his, the wheels, the lap line, (j1), (j2), (j3) as restated,
+     B's two lip lines, and B's put-back lines if one is logged (the detector runs for the first time).
+  3. **L-S1 on the same car + damping,** if run 2 shows the wheels or the body moving more than his.
+- **B:** restate R2 for 1 s; build the car for run 2 (rate + extent; every car's test on the merged script) and the damping on
+  top of it for run 3; rule drift line 3.
+- **A check for every pane, from B's catch:** a patch that applies "with no conflict" has proved nothing about where its lines
+  landed. Where a car is rebased, the place of each changed function is checked, as `placecheck.js` does.
+- The put-back hand-back as read for the correction above: `handback/p-l286-putback-B_2026-12-03.md`, git-blob e5017aee, 110 lines; only its "CORRECTION 13:4xZ" section was read.
