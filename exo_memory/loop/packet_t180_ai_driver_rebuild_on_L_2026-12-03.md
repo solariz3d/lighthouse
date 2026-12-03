@@ -1976,3 +1976,46 @@ Read by the librarian from the files on L (the game's folder, read only):
 - **Scored again on run 9:** "no `put back` line is logged on any crossing of the jump" (the librarian's), and B's line 5.
   Everything else in the ruling stands.
 - **With run 9's (a) met on this car, the first L-S1 run's three conditions are all met**, and it is driven on the same car.
+
+## Traced 06:5x by the librarian: the game crashed 69.8 s into run 9's first attempt (his words, 06:42, in the brief: "i swear i pressed like left on the d pad or something and it crashed", "could be a coincidence")
+
+Read from E's run folder (`C:/consonance-scratch/e-l286/runs/run9-jump*`), AC not running. That attempt was on `carout-runup`
+(the placed script hashes to `f303bd342604fb86`); the amendment to `carout-pbrunup` had not reached E.
+
+- **What the crash is in (AC's own `log.txt`, kept by E in `run9-jump/after/changed/logs/`):** "CRASH in:" then
+  `aispline.cpp (1090): AISpline::getPointWithOffset` ← `aispline.cpp (1138): AISpline::getCornerRadiusAt` ←
+  `aidriver.cpp (2812): AIDriver::getDistanceToNextCorner` ← `aidriver.cpp (552): AIDriver::acquireControls` ←
+  `car.cpp (1671): Car::pollControls` ← `car.cpp (414): Car::step`. **It is the game's own AI driver asking the AI line for a
+  point.** acs.exe exited with code 1; CSP wrote `crash_20261203_124205.report` (kept in `run9-jump/after/added/logs/`).
+- **The last lines of AC's log before it:** `goToSpawnPosition PIT`, `LAP VALID: 1 CUTS:0, COUNT: 1`, `goToSpawnPosition PIT`,
+  `LAP VALID: 0 CUTS:0, COUNT: 1`, then the crash. **Two moves of a car to a pit box, the second directly before the crash.**
+- **His pad (the report's `controls.ini`):** `[GLANCELEFT] XBOXBUTTON=DPAD_LEFT` (a look to the left), and
+  **`[__CM_TO_PITS] XBOXBUTTON=DPAD_DOWN`**: the d-pad's DOWN sends his car to its pit box.
+- **The record:**
+  - his car sat behind the grid, crept about from 20 to 33 s, and at **44.09 s jumped in one step to prog 4,578** and stood
+    still: a pit box. A's read (`handback/p-l286-pits-A_2026-12-03.md`): with no pit lane the export puts the boxes on the
+    road's centre line, 8 m apart, behind the grid.
+  - **at 50.95 s car 1, at 435 km/h on its line (`lat` 0.01), hit his car in that box.** It lost 210 km/h within one sample,
+    was thrown 1.4 m up for 0.9 s, and touched his car again at 51.82 s. His car was thrown down the road at 213 km/h.
+  - at 51.97 s car 1 was standing 63 m back, 8 m behind his box (the next box), and drove on by the profile for 8 s.
+  - the record ends at 59.94 s with his car still where it came to rest. No sample shows a second jump of his car.
+- **inferred, not shown:** the second `goToSpawnPosition PIT` is a second press, and the game fell over in the same frame, before
+  the recorder sampled again. Each of the two is followed by a `LAP VALID` line, which reads as the player's lap.
+- **Not known:** why a move to the pits makes the game's AI driver fail on the line. The dump is not read.
+- **What run 9's first attempt did show, one crossing at 0.80** (E's output; E's to score): the lip at **800.6 km/h**. Run 8's
+  were 583 to 595.
+
+## Ruled 06:5x: run 9 again, on `carout-pbrunup`; and what the crash changes
+
+- **E, now:** run 9 again as amended (`carout-pbrunup`, script `427439e7af12b827`). The first attempt's one crossing is scored
+  as a partial and named as on `carout-runup`.
+- **Told to him:** the d-pad's DOWN is "to pits" on his pad, and the pit box is on the driving line. His bindings are his.
+- **Registered by the librarian:** if the game crashes again in `AISpline::getPointWithOffset` with no `goToSpawnPosition PIT`
+  line after the start in AC's log, the move to the pits is not the trigger, and the dump is read next.
+- **E, after run 9, a read (tier check it):** does the jump track's `ai` folder hold a pit-lane line, and what does AC's AI do
+  for a car in a pit box when it has none? **The crash is not reproduced on purpose without his word.**
+- **The test tracks get their pit boxes off the road:** A, after its grip read, re-exports the ladder tracks with a pit lane
+  (A's read: "With a pit lane, the boxes move onto the lane, off the road"), or says what stops that. His choice among A's
+  three options for the builder itself stays his.
+- The put-back car's wait (up to 10 s while a car is within 15 m ahead) is the driver's own answer to a car in the next box;
+  `carout-runup` did not have it.
