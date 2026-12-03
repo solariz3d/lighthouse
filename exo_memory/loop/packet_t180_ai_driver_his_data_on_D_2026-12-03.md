@@ -65,3 +65,11 @@ His 12:01 (brief `t180_export_ai_line.md`) names a tune per track; the map is lo
 Flight stabilizers per track and per car are later (his words), not this part.
 NEXT: chair sends Part 2b to O now; O rings the librarian with its hand-back path when done.
 - **Amended 12:0x (2), his 12:03:** "aurora top speed has jumps that then require a seperate tune just for the stabilizers, nordic has no jumps". So TS-1 takes the TS-1 version of "top speed" and TS-2 the plain one (key updated). Checked by the librarian (diff of the files): the TS-1 version has the same gearing (final ratio, gears 6-7) as the plain one; it differs in flight control (WING_1 −5 → −3), custom script item 17 (0 → 1), fuel (1 → 5) and the front pressures (35 → 37). The plain "top speed" is the gearing for both. The third file ("top speed" + TS-2's name) is an older, shorter-geared one and is not his pick.
+
+## Collated 12:0x: Part 1b (B, `handback/p-d692-p1b-B_2026-12-03.md`, git-blob 1e08a35d matches; picture in scratch `b-d692/jump_line.png`, shown to him as a private page https://claude.ai/artifact/6WkxZatnZDv6UXGmsZZyui)
+- **His jump's turn is a body turn, not a path turn.** On all 8 passes the path turns under 2° in the air, but the body rotates LEFT: 17-27° on the hotlaps (peaks 26-39°/s), 7-18° online. He lands with the path along the landing road and the nose left, then within ~100 m the body swings right into a right-hander that banks to 40-56° and turns ~170° in 400 m.
+- **At the lip (hotlaps):** the left half of a ~16 m ramp (4.6-5.3 m left of centre), heading 2-4° right of the ramp, body along the path, 489-507 km/h.
+- **Not readable:** steer (no tail on D carries it) and the turbine pedal. So whether the left rotation is his input or the car's own is open. B's falsifier, registered: passive if the AI, leaving with items 1-3 and no steer in the air, lands 15-30° nose-left; his doing if it lands within 5°.
+- New in the frame: the body heading as an f16 at +32 (fits the wheel yaw to 0.10° median), pitch at +34.
+OUTPUT → NEXT: changed — the AI's jump needs a landing target in yaw, not only in pitch, and only an AC run on L (B's passive test) or his word can say whether the turn is his.
+NEXT: L's librarian puts B's passive-rotation run into L's jump work when L next opens; the librarian asks him now whether he steers in the air there.
