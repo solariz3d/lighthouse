@@ -2481,3 +2481,5 @@ yet rung). The rest of that section stands, except that the capped-grip lap move
 - **E's runs, in this order after its read:** the extent car on the ledge (short, and independent of this); **the drift car
   on the oval, read first for the wiggle on its straights**; 2b. The second L-S1 run waits for B's change.
 - **Asked of him:** on the oval run, a look from behind as on L-S1. His eye found this; the recorder at 0.1 s did not flag it.
+- **Added 07:0x:** E's ring for run 9 again was delivered at 07:08 with git-blob 53727a7e, the version collated in "Collated
+  07:0x: run 9, both attempts". (b)'s measure was ruled there (the whole-flight fit).
