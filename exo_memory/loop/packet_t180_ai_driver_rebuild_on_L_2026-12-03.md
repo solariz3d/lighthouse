@@ -704,3 +704,41 @@ air when resetting, i think it did crash by itself tho".
 - **What still follows the game's spline:** AC's lap count (so the sweep's steps), and E's `lat` and progress columns.
 - **For the steering read ruled at 05:3x:** the aim points sit 30 and 45 rows ahead "scaled by speed". That scaling is the first
   thing to hold against run 4's 72.4 to 73.4 s.
+
+## Collated 05:3x: run 4 (E, "ADDED 11:3xZ (run 4)", git-blob 592406fc; read whole)
+
+- **E's report agrees with the librarian's read on the run's shape:** no crash (ended from inside AC, as runs 1d and 1e were; `CLEAN
+  EXIT`); lap 1 at 0.80 whole (AC 60.322 s against the profile's 55.7 s); at 0.90 the car ran off end 2 on its first entry,
+  untouched (car 0 was 4,110 m away); restore SAME and SAME.
+- **Corrections of the librarian's read, from E's:**
+  - **Six stucks, five tows dropped and one arrived** (the librarian wrote "five times" and "four dropped").
+  - **The entry:** end 2 at row 8670 at 337 km/h against a target of 352. At 0.80 the car was already under its target in the
+    ends (least 283.5 and 266.3 km/h against 310) and out toward the edge (`lat` 0.85 and 0.68).
+  - **The steering column is contested.** E reads `steer` as degrees ("−0.3° to 0°", "never beyond ±1.0° over the whole run") and
+    infers that B's driver places the car itself, so "the steer value says nothing". The librarian read the same column as a
+    fraction of lock ("never past 0.32") and told him so. B's own read of run 1e called the column's swings "full lock". **Neither
+    reading is checked;** B's steering read, already ordered, settles what the column is before anything rests on it.
+  - The profile reaches its cap 1,886 m after the end's last row by E's measure; the packet's 1,824 m is from a point 62 m later.
+- **What E adds:** at 0.80 the car met the target's speed against distance with the gas at 0.37 to 0.59, so the drive was not the
+  limit there. Car 0 reached 646 km/h on his one lap and passed 600 km/h 565 m after an end; the profile at 1.00 passes it at 358 m.
+- **Both of the librarian's lines for run 4 are not scorable as worded** (no lap at 1.00); the ends' failure branch is met one step
+  lower, at 0.90, and its consequence is 2a, 2b and 2c ahead of his lap.
+
+## Ruled 05:3x, amending the ruling above: run 5 is the mid-speed turn track (2b) with the tow car, now
+
+- **Why now, before B's read is in:** the run is useful under either answer. It measures the speed at which this car, with this
+  driver, stops holding a steady 204.6 m turn; and it is the tow change's first test. He is at the screen.
+- **Run 5 (E):** `C:\consonance-scratch\a-ladder\out\ladder_2b_turns_r206` (1,676.3 m, asphalt; the model's ceiling in the ends is
+  496.6 km/h), **`carout-tow`** with that track's CSV, `t180_pace_sweep.txt` `base=0.50`, `step=0.05`, `max=0.90`; LAPS 10,
+  CAP_S 480, his own video. The profile's lap is 23.6 s at 0.50 and 13.1 s at 0.90.
+  - **Report, per lap of car 1:** the skill; through each end, the least and median speed, the largest |lat|, wheels outside and
+    samples with no ground; the sideways acceleration held (v²/r at the median speed); tows, with B's new lines and their heights;
+    whether car 0 touched it. The first skill at which it leaves the road. B's three tow lines scored (its tow hand-back §4).
+- **Registered before run 5, the librarian's** (from the oval: about 4.0 g held at 0.80 with `lat` to 0.85; lost by about 6 g):
+  - car 1 first leaves the road (|`lat`| over 1, or no ground) at a skill from 0.60 to 0.80, which is 298 to 398 km/h and 3.4 to
+    6.1 g on this radius. **If it still holds the ends at 0.85** (422 km/h, 6.9 g), the oval's failure was the turn-in from the
+    straight and not the steady turn, and the driver's entry is what B changes;
+  - **if it leaves the road under 0.60,** the model's grip is more than twice too high at this speed and no track's profile above
+    0.5 can be trusted until A refits it.
+- **The oval again (the run ruled above as "run 5") becomes run 6,** after B's steering read, with a car built on `carout-tow`.
+- 2a and 2c follow 2b with the same sweep, one track per run, unless B's read changes the driver first.
