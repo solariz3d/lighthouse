@@ -1443,3 +1443,5 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
   text for `justJumped` is only "Changes to `true` for a single frame when car jumps", which does not say teleport or flight. The
   next field is `resetCounter`, "Increases by 1 each time a car resets". **B looks at `resetCounter` as the detector** in place of
   `justJumped`, and says which it used.
+- **Added 06:1x:** C's ring for its ADDED section was delivered at 06:14 with git-blob edf64778, the version collated in
+  "Collated 06:1x: C's ADDED section on his L-S4 tune". Checked against the file on disk in the same command.
