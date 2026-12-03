@@ -1,0 +1,80 @@
+== 1 snapshot 
+snapshot: Documents 234 files copied and hashed, AC 36958 files listed
+== 2 place 
+placed: apps/lua/e_l286_harness (3 files), content/cars/b_d691_t180_ai (147 files), content/tracks/e_l286_f1 (11 files); edited cfg/race.ini, cfg/video.ini, cfg/replay.ini
+== 3 shown while placed 
+csv content/cars/b_d691_t180_ai/data/t180_profile_e_l286_f1.csv: 67887 B, sha256 5be9c8b106e55ca3
+[RACE]
+TRACK=e_l286_f1
+CONFIG_TRACK=
+AI_LEVEL=63
+CARS=2
+RACE_LAPS=3
+[CAR_1]
+MODEL=b_d691_t180_ai
+SKIN=default
+SETUP=
+DRIVER_NAME=E L286 AI
+NATIONALITY=
+AI_LEVEL=63
+AI_AGGRESSION=0
+BALLAST=0
+RESTRICTOR=0
+[SESSION_0]
+TYPE=3
+SPAWN_SET=START
+LAPS=3
+== 4 compare while placed (must NOT be the same) 
+Documents: 234 files before; equal 231, differ 3, time only 0, missing 0, added 0; folders added 0, missing 0 -> NOT THE SAME
+  differ cfg/race.ini
+  differ cfg/replay.ini
+  differ cfg/video.ini
+AC: 36958 files before; equal 36958, differ 0, time only 0, missing 0, added 161; folders added 16, missing 0 -> NOT THE SAME
+  added apps/lua/e_l286_harness/e_l286_harness.lua
+  added apps/lua/e_l286_harness/manifest.ini
+  added apps/lua/e_l286_harness/run.ini
+  added content/cars/b_d691_t180_ai/README_LOCAL.txt
+  added content/cars/b_d691_t180_ai/animations/steer.ksanim
+  added content/cars/b_d691_t180_ai/b_d691_t180_ai.kn5
+  added content/cars/b_d691_t180_ai/body_shadow.png
+  added content/cars/b_d691_t180_ai/collider.kn5
+  added content/cars/b_d691_t180_ai/data/aero.ini
+  added content/cars/b_d691_t180_ai/data/ai.ini
+  added content/cars/b_d691_t180_ai/data/ambient_shadows.ini
+  added content/cars/b_d691_t180_ai/data/analog_instruments.ini
+  added content/cars/b_d691_t180_ai/data/blurred_objects.ini
+  added content/cars/b_d691_t180_ai/data/brakes.ini
+  added content/cars/b_d691_t180_ai/data/bs_100k.lut
+  added content/cars/b_d691_t180_ai/data/bs_175k.lut
+  added content/cars/b_d691_t180_ai/data/bs_250k.lut
+  added content/cars/b_d691_t180_ai/data/bs_325k.lut
+  added content/cars/b_d691_t180_ai/data/bs_400k.lut
+  added content/cars/b_d691_t180_ai/data/bumpstops.ini
+  added content/cars/b_d691_t180_ai/data/cameras.ini
+  added content/cars/b_d691_t180_ai/data/car.ini
+  added content/cars/b_d691_t180_ai/data/car_config.lua
+  added content/cars/b_d691_t180_ai/data/colliders.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_camber_lf.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_camber_lr.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_camber_rf.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_camber_rr.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_lf_one.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_lf_two.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_lr_one.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_lr_two.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_rf_one.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_rf_two.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_rr_one.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_rr_two.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_susp_height_lf.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_susp_height_lr.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_susp_height_rf.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_susp_height_rr.ini
+== 5 restore, then compare (must be the same) 
+apps/lua/e_l286_harness: moved out to removed/app; 3 placed, 0 added by the run, 0 changed, 0 gone
+content/cars/b_d691_t180_ai: moved out to removed/car; 147 placed, 0 added by the run, 0 changed, 0 gone
+content/tracks/e_l286_f1: moved out to removed/track; 11 placed, 0 added by the run, 0 changed, 0 gone
+Documents: 3 changed put back (run's copies in after/changed), 0 missing put back, 0 times reset, 0 added moved to after/added, 0 empty folders the run made removed
+Documents: 234 files before; equal 234, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 36958 files before; equal 36958, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+exit 0 
