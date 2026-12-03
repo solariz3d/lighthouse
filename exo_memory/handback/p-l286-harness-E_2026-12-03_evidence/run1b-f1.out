@@ -1,0 +1,69 @@
+== 1 snapshot 
+snapshot: Documents 234 files copied and hashed, AC 36958 files listed
+== 2 place 
+placed: apps/lua/e_l286_harness (3 files), content/cars/b_d691_t180_ai (147 files), content/tracks/e_l286_f1 (11 files); edited cfg/race.ini, cfg/replay.ini
+== 3 shown while placed 
+csv content/cars/b_d691_t180_ai/data/t180_profile_e_l286_f1.csv: 67887 B, sha256 5be9c8b106e55ca3
+[RACE]
+TRACK=e_l286_f1
+CONFIG_TRACK=
+AI_LEVEL=80
+CARS=2
+RACE_LAPS=15
+[CAR_1]
+MODEL=b_d691_t180_ai
+SKIN=default
+SETUP=
+DRIVER_NAME=E L286 AI
+NATIONALITY=
+AI_LEVEL=80
+AI_AGGRESSION=0
+BALLAST=0
+RESTRICTOR=0
+[SESSION_0]
+TYPE=3
+SPAWN_SET=START
+LAPS=15
+== 4 launch (the guard first; AC is never closed by this script) 
+acs.exe started pid 11176 at 2026-12-03T10:22:40.779Z
+acs.exe exited code 1 at 2026-12-03T10:23:20.751Z after 40.0 s
+== 5 restore, then compare (must be the same) 
+apps/lua/e_l286_harness: moved out to removed/app; 3 placed, 0 added by the run, 0 changed, 0 gone
+content/cars/b_d691_t180_ai: moved out to removed/car; 147 placed, 0 added by the run, 0 changed, 0 gone
+content/tracks/e_l286_f1: moved out to removed/track; 11 placed, 0 added by the run, 0 changed, 0 gone
+AC: 10 added by the run moved to after/ac-added (cache/ai_grids/e_l286_f1__87fa87d9941be482.bin, cache/ai_payloads/e_l286_f1__4e13b157a5f074cb.bin, cache/cars_data/b_d691_t180_ai.zip, cache/lua/406daf32c16df60c, cache/lua/8204d7cddc6a1ac7, cache/lua/d9da0567ec4c666f, cache/lua_shaders/d4fb4aab.zip, cache/meshes_metadata/n07a7b137.bin); 0 of his changed or missing, reported below and not touched
+Documents: 5 changed put back (run's copies in after/changed), 0 missing put back, 4 times reset, 2 added moved to after/added, 2 empty folders the run made removed
+Documents: 234 files before; equal 234, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 36958 files before; equal 36958, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+== 6 the record 
+{
+  "run": "RUN1B_F1",
+  "chunks": 7,
+  "end": "NO END LINE",
+  "started": true,
+  "start_tries": 2,
+  "ai_line": "true",
+  "cars": [
+    {
+      "car": 1,
+      "id": "b_d691_t180_ai",
+      "driver": "E L286 AI",
+      "level": 0.64,
+      "aggr": 0,
+      "laps_asked": 15,
+      "laps_done": 1,
+      "completion": 0.06666666666666667,
+      "lap_s": [
+        12.486
+      ],
+      "spread_after_1": null,
+      "stalls": 0,
+      "offroads": [],
+      "jumps": [],
+      "neutral_throttle": 2,
+      "collisions": 0,
+      "samples": 293
+    }
+  ]
+}
+exit 0 

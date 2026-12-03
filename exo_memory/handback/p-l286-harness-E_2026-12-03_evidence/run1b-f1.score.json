@@ -1,0 +1,83 @@
+{
+ "end": "NO END LINE",
+ "started": true,
+ "start_tries": 2,
+ "chunks": 7,
+ "aiLevel": 0.64,
+ "square_law": {
+  "want": 0.64,
+  "got": 0.64,
+  "within_0_001": true
+ },
+ "skill_from_load_line": 0.61,
+ "profile_lap_s_at_skill": 21.52,
+ "car1_laps": [
+  {
+   "lap": 1,
+   "s": 12.486,
+   "at_t": 24.055
+  }
+ ],
+ "laps_1_to_N": {
+  "n": 1,
+  "min": 12.486,
+  "max": 12.486,
+  "mean": 12.486
+ },
+ "laps_after_N": {
+  "n": 0
+ },
+ "over_3x_profile": [],
+ "closest_car0_to_car1_in_measured": {
+  "d": 24.43,
+  "t": 1.059,
+  "car1_prog": 293.32,
+  "car0_kmh": 0.001,
+  "car1_kmh": 101.241
+ },
+ "car0_within_5m_in_measured": false,
+ "measured_window_t": [
+  1.002,
+  null
+ ],
+ "car1_measured": {
+  "samples": 284,
+  "kmh_max": 369.7,
+  "ratio_min": 0.411,
+  "ratio_max": 0.991,
+  "under_0_9": 9,
+  "gas_max": 1,
+  "gas_at_1_samples": 3,
+  "lat_abs_max": 0.362,
+  "wheels_out_max": 0,
+  "off_valid_samples": 0
+ },
+ "car1_after": {
+  "samples": 0,
+  "kmh_max": null,
+  "ratio_min": null,
+  "ratio_max": null,
+  "under_0_9": 0,
+  "gas_max": null,
+  "gas_at_1_samples": 0,
+  "lat_abs_max": null,
+  "wheels_out_max": null,
+  "off_valid_samples": 0
+ },
+ "car1_events_measured": {
+  "neutral_throttle": 2,
+  "neutral_throttle_end": 2
+ },
+ "car1_events_after": {},
+ "csp_ai_lines": 1,
+ "csp_ai_first": [
+  "e28  5e10 ✅ [Lua: car_cphys] T-180 local AI: drives by the speed profile from car data t180_profile_e_l286_f1.csv (1491 rows, closed, skill 0.61)"
+ ],
+ "csp_stuck": 0,
+ "csp_tow": 0,
+ "csp_tow_lines": [],
+ "csp_resize": [],
+ "csp_crash": [
+  "9053     M 💥 Crash! Trying to generate nice dump: 000000B7669CD8B0"
+ ]
+}

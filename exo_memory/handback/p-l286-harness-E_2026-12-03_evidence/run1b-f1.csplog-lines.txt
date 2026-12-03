@@ -1,0 +1,7 @@
+626:    e28  5e10 ✅ [Lua: car_cphys] T-180 local AI: drives by the speed profile from car data t180_profile_e_l286_f1.csv (1491 rows, closed, skill 0.61)
+630:    e5e     M 🚀 Async loading Lua script [App: E L286 harness, p0]: 81.20 μs
+631:    e62  9884 🚀 Async loading Lua script [App: E L286 harness, p1]: 3629.40 μs
+633:    e6e     M ✅ Lua: <App: E L286 harness> loaded and ready to run
+634:    e6e     M 🚀 Async loading Lua script [App: E L286 harness, p2]: 11789.90 μs
+644:   1064     M 💬 Loading finished in 4 seconds
+679:   9053     M 💥 Crash! Trying to generate nice dump: 000000B7669CD8B0
