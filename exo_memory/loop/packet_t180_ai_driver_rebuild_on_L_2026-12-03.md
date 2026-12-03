@@ -522,3 +522,28 @@ His words, 05:14 (`briefs/t180_export_ai_line.md`): "it was amazing, just about 
   a road whose edge is at 15.5 m). It is tracking error, not a chosen line.
 - His own laps in run 3 hold no clean one (stops, flights and contacts on each), so his line is still read from run 1e.
 - B's sweep lines and gear-hold lines: none fired by this read; E scores them in its report.
+
+## Ruled 05:2x: after run 3, the long oval next (run 4), then his own lap (run 2) with the fixed tow
+
+- **AC closed at 11:14:15Z** (run 3's `.out`; `tasklist` 0 at 11:2xZ; the restore printed SAME twice). The orders that waited on that go now:
+  **A's export and read** ("Ruled 05:0x for A"), and **B's assembly and checks of the tow change** in its own car folder.
+- **Why the oval comes before his lap:** run 3 fired the line on the top end (538 km/h reached against the profile's 627), and track 1
+  is the one track built to read thrust: two 4,000 m straights. His own lap has a climb to vertical and an upside-down stretch; a
+  fall there meets the old tow, whose three faults B has just named. So his lap runs with the fixed tow, one run later.
+- **Run 4 (E), after E's report on run 3 is filed:** `C:\consonance-scratch\a-ladder\out\ladder_1_oval` (9,142.5 m, asphalt), the
+  run-3 car (`carout-run3`) with that track's CSV, `t180_pace_sweep.txt` `base=0.80`, `step=0.10`, `max=1.00`; LAPS 5, CAP_S 480,
+  his own video. The profile's lap is 55.7 s at 0.80, 49.5 at 0.90, 44.5 at 1.00; ends at 387 km/h, 3,812 rows at the 970 cap.
+  - **Report:** on each lap at skill 1.00, car 1's speed every 250 m down each straight from the turn's exit, with the gas; the
+    distance from the exit at which it first passes 600, 700, 800, 900 and 950 km/h; its least speed and largest |lat| through each
+    end; tows; touches (a lap he touched it in is not read). The same for car 0 where he has a clean lap.
+- **Registered before run 4, the librarian's:**
+  - **the model's thrust is too strong.** The model reaches its 970 km/h cap 1,824 m after the end's exit. On a lap at skill 1.00
+    with the gas at 1 down the straight, car 1 does NOT pass 950 km/h within 2,000 m of the exit. If it does, the thrust is right,
+    run 3's shortfall was the driver lifting in the turns, and B reads the gas trace of run 3's lap 12 instead;
+  - **the ends hold:** at skill 1.00 car 1 takes both ends with wheels outside 0 and no tow, at no less than 0.90 of the
+    profile's 387 km/h. If it runs off or is towed there, the grip figure is too high at this radius (149.7 m) and 2a, 2b and 2c
+    come next, ahead of his lap.
+- **Then run 2: his own 3,793 m lap** (`out\own_lap_3793m`, asphalt; the profile's lap 27.1 s at 1.00, 197 to 919 km/h, a floor on
+  1,051 rows), with B's tow car once its checks are in and read, the sweep from 0.60. Ruled in full after run 4's record.
+- **A, after its line read:** refit the model's thrust from run 4's speed-against-distance at full gas, and say what the refit
+  changes in F1's and his lap's profiles. No profile is re-exported into a test track until that is read.
