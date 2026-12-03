@@ -2364,3 +2364,6 @@ yet rung). The rest of that section stands, except that the capped-grip lap move
 - **Added 07:0x:** B's ring for "ADDED 12:5xZ (4)" and "Moved 12:5xZ" was delivered at 07:01 with git-blob 2530481a, the version
   collated at 06:5x (tested in the command that wrote this line). Its NEXT (which car the first L-S1 run drives) is answered:
   `carout-pbrunup`, ruled at 06:5x and again at 07:0x.
+- **Added 07:0x:** A's ring for L-S1's line file was delivered at 07:02 with git-blob 3b8371d1, the version collated at 06:5x
+  (tested in the command that wrote this line). Its NEXT (put the placing to him) was done at 06:50 and again at 06:5x; he
+  has not answered, and the first L-S1 run goes with no line, as ruled.
