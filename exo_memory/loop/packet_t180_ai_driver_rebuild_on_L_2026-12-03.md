@@ -3117,3 +3117,14 @@ withdrawal of −9 it carries is collated in "Collated 07:3x (2)".
   controller does not fly L-S2's jump as he does. That failure is the controller's." Void outside 429.4 to 474.6 km/h at the
   lip, or if track 6 is not A's replica (CSV sha256 `66fd0bf46a7ba7b2`).
 - R5 is scored with the controller on. **The controller is not built** (C's stop note). Nothing changes in the order.
+- **Added 07:44:** C's ring for his launch and the fall was delivered at 07:43 (sent 07:24) with git-blob c3050cda, the
+  version read whole and collated in "Collated 07:3x (2)". Its NEXT is ruled there: R0 and R0b at −1, not 6 and not −9.
+
+## Closed 07:45 (L), at his word ("clock is ticking", 07:44)
+
+- Every pane has stopped with a stop note. The last run is scored and collated. Both handoffs are current.
+- **Held rings still queued for this seat at the close (18 at 07:43, sent from 07:24 on):** each is for a hand-back already
+  read from disk and collated above. Any delivered after this line is matched against its digest next session; none is
+  expected to change a ruling.
+- The librarian pushed this close itself, a fast-forward of room main, after scanning the unpushed range for keys, mail
+  addresses and the three track names; the chair is told.
