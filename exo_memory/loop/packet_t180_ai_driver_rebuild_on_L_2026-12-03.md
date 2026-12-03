@@ -1949,3 +1949,30 @@ Read by the librarian from the files on L (the game's folder, read only):
   holds at the same speed in at least 8 of the 10 tenths. **If it is not, grip is not what separates him from the model,** and
   the gap is in the straights (thrust and braking) instead.
 - L-S1's first run is not held by this: its sweep already brackets his pace.
+
+## Collated 06:4x: the run-up car on the put-back car (B, `handback/p-l286-runup-B_2026-12-03.md`, section "ADDED 12:4xZ", git-blob 69572c74, 234 lines; the section read whole; the ruling it answers reached B at 06:35)
+
+- **The car:** `carout-pbrunup` = `carout-putback` with two files changed: the script `427439e7af12b827` (1,003 lines) and the
+  reader `a690f047319a4cca`, byte for byte the run-up reader (the librarian's own `sha256sum` of both: the same; 141 files).
+  `carout-runup` (on `carout-pub`) is superseded by B.
+- **The put-back detector no longer acts on `car.justJumped`.** A put-back is a rise of `car.resetCounter` from one step to the
+  next, or a move of more than 20 m in one physics step (a flight at 808 km/h moves 0.67 m a step). `justJumped` is only
+  logged: `justJumped with no reset and no move (<m> m) near row <k>; not a put-back`.
+  - inferred by B from the lib (`lib.lua:3421`: a car jump is "when a car teleports somewhere or its state gets reset"): it very
+    likely means a teleport.
+  - **B's named gap:** a teleport of under 20 m that does not raise the reset counter would go unseen. Whether AC's stuck-AI
+    teleport raises `resetCounter` is not known.
+- **Checks (B):** assembly, parse, names, `sweeptest.js` 52 of 52, `runprofile_takeoff.js` on run 8's CSV; seeded faults 4 caught
+  of 4. Not checked: behaviour.
+- **Registered by B, line 5, verbatim:** "On a crossing, a `justJumped with no reset …` line is logged. That would show
+  `justJumped` fires on a flight, and **settles that dropping it was needed**. If none is logged on any of the crossings, it is
+  no evidence either way about teleports: run 9 has no put-back."
+
+## Amended 06:4x: run 9 is driven on `carout-pbrunup`, not `carout-runup`
+
+- "Ruled 06:4x: run 9 goes now on `carout-runup`" was written two minutes before this section was delivered. **Run 9's car is
+  `carout-pbrunup`.** Why: it is the car the ruling asked for and the one L-S1 needs; one run then answers the run-up and
+  whether a flight reads as a put-back; and if the put-back code acts when it should not, its own log line says so.
+- **Scored again on run 9:** "no `put back` line is logged on any crossing of the jump" (the librarian's), and B's line 5.
+  Everything else in the ruling stands.
+- **With run 9's (a) met on this car, the first L-S1 run's three conditions are all met**, and it is driven on the same car.
