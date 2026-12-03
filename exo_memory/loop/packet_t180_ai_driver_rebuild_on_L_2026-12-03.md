@@ -1575,3 +1575,25 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
 - **Ruled:** nothing in the builder changes tonight. For the AI, a lip's speed comes from his own lap where one exists, and
   otherwise from the model at the AI car's measured fall. The builder's rule is put to him as a finding; a change to it is a
   builder lap of its own, with his word.
+
+## Collated 06:2x: E's app without an AI line, the smallest change (E, "ADDED 12:1xZ (third)", git-blob c3250c30; read whole; written before "Ruled 06:1x: L-S1 is driven with NO AI line" reached E)
+
+- **The change:** the stall check also requires `ac.hasTrackSpline()`. With no line there is no stall event and no `stalled` end;
+  the run ends on its laps or its CAP_S. On a track with a line the check is unchanged. App `e_l286_harness.lua`
+  `420c5ad2b5cbb96a`; `check286.js` PASS; 40 of 40 tests.
+- **E says plainly it is not proved:** the branch is first taken on the L-S1 run itself; its check is that record's `ai_line false`
+  header with no `stall` event and an end by laps or cap.
+- E's question (an AI line file from A) is answered by the ruling above: no.
+
+## Amended 06:2x: the librarian's ruling on E's no-line mode is made lighter
+
+- **E's skip is accepted for the first L-S1 run.** With no line the run is ended by its laps or by CAP_S 600, which are paths
+  every run tonight has used, and he is at the screen. The worst case is a run that sits until the cap.
+- **The world-distance stall rule is not required before that run.** "Ruled 06:1x" asked for it at tier prove-it; that was more
+  check than the risk carries (his word of 2026-12-02, pinned: "its not take up 2-4 hours doing one damn thing that could be
+  done in 5 mins"). If E's version with its Lua runner is green before the run is otherwise ready, it is used; the run does not
+  wait for it.
+- **Still wanted for the report, not for the run:** the scorers' nearest-CSV-row mapping and `lat` from the CSV's line. The
+  `no_profile` end reason is wanted and is not a condition: channel 209 in the record shows the same thing.
+- **So the three conditions for the first L-S1 run are now:** run 9 has passed its line (a); A's lip CSV is made; E's app
+  `420c5ad2b5cbb96a` or later.
