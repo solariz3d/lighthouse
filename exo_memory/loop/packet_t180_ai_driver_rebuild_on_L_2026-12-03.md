@@ -2132,3 +2132,7 @@ Read from E's run folder (`C:/consonance-scratch/e-l286/runs/run9-jump*`), AC no
   reverted. When both have passed, B joins them.
 - **C rebuilds the R0 car on `carout-pbrunup` with B's hook now.** R0, R0b and R1 do not need the extent: the press ends at
   0.16 s and the burst at 0.20 s, before the last air row at about 0.25 s. **R2 (the controller) runs on the extent car.**
+- **Added 06:5x:** B's ring for the fit check was delivered at 06:51 with git-blob aa0647fd, an earlier state of the file. The
+  file on disk is still 2530481a (tested in the command that wrote this line), the later version, which holds that paragraph
+  and was collated above. B's NEXT ("the librarian rules which car first carries C's part") is answered by "Ruled 06:5x": the
+  R0 car on `carout-pbrunup`.
