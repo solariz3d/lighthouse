@@ -109,3 +109,5 @@ Hand-back `handback/p-d677-t180-internal-P_2026-11-24.md` (git-blob 25c8a5f7, re
 - 2026-12-03 00:37 (L): "i cant grab the folder from one drive, god damnit both of you guys can be so dumb transfering shit, our onedrive doesnt work right so dont use it. Now we are fucked working on this for the night"
 
 - 2026-12-03 00:45 (L): "you seeem like you haave a good grasp of what we have to do. However, training each car on each track would take too long, since new tracks will be made every day with the builder. we instead need to target a system that sees the track geometry in real time and knows how to traverse it at decent pace, even if it is only up to 600kmh at first."
+
+- 2026-12-03 04:13 (L), watching run 1 (the local AI driver on the flat bowl F1, AI level 63, skill 0.60): "i seen the ai drive haha looked slow but stayed on the track".
