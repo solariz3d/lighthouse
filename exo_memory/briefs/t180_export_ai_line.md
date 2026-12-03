@@ -121,3 +121,4 @@ Hand-back `handback/p-d677-t180-internal-P_2026-11-24.md` (git-blob 25c8a5f7, re
 - 2026-12-03 04:21 (L), to "Plug the controller in and say go whenever you want after that": "ready when u are". Taken as his go for run 1b; it starts when E rings that the app fix is in, with no further word from him.
 - 2026-12-03 04:23 (L), run 1b (F1, AI level 80, his own fullscreen): "it crashed BUT THEY DID A LAP LETS GO".
 - 2026-12-03 04:23 (L), same run, a moment later: "IT even completed it while i fell off XD the blank texture makes it hard for me to see depth".
+- 2026-12-03 04:29 (L), during run 1c (his stock car as the AI on F1): "ai was redlining neutral or someshit, also can you add the simple asphalt texture to all tracks you make?" (The builder's name for it: road surface "Asphalt (made here)", kind `asphalt`, `app/core/textures.js`.)
