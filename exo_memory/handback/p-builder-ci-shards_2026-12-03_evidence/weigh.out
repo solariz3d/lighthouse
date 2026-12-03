@@ -1,0 +1,6 @@
+1/6 files 58 weight 2428 s: pick-cull 1380, sculpt-drag-model 200
+2/6 files 62 weight 2430 s: menubar-page 1230, validate-ui-incval 280
+3/6 files 62 weight 2430 s: preview-async 1230, preview-close-reuse 240
+4/6 files 63 weight 2430 s: leftcolumn-page 950, core_close_best 330, core_piece 220
+5/6 files 58 weight 2432 s: edge-preview 360, sound-bands 850, finalscene_heap 290
+6/6 files 58 weight 2432 s: close-worker 220, core_close_banks_lap 810, export_finalscene 450
