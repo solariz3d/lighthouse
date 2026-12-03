@@ -1,0 +1,840 @@
+{
+ "R0": "HOLDS: started at t 11.063",
+ "end": "reason=laps",
+ "cars": [
+  0,
+  1
+ ],
+ "collisions": [
+  {
+   "t": 12.447,
+   "car": 0,
+   "info": "depth=0.025",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.71,
+     "dt": 0.03
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.447,
+   "car": 1,
+   "info": "depth=0.025",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.93,
+     "dt": 0.03
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.45,
+   "car": 0,
+   "info": "depth=0.020",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.71,
+     "dt": 0.02
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.45,
+   "car": 1,
+   "info": "depth=0.020",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.9,
+     "dt": 0.02
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.454,
+   "car": 0,
+   "info": "depth=0.006",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.71,
+     "dt": 0.02
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.454,
+   "car": 1,
+   "info": "depth=0.006",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.87,
+     "dt": 0.02
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.456,
+   "car": 0,
+   "info": "depth=0.010",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.71,
+     "dt": 0.02
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.456,
+   "car": 1,
+   "info": "depth=0.010",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.86,
+     "dt": 0.02
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.46,
+   "car": 0,
+   "info": "depth=0.011",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.72,
+     "dt": 0.01
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.46,
+   "car": 1,
+   "info": "depth=0.011",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.83,
+     "dt": 0.01
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.462,
+   "car": 0,
+   "info": "depth=0.011",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.72,
+     "dt": 0.01
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.462,
+   "car": 1,
+   "info": "depth=0.011",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.82,
+     "dt": 0.01
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.466,
+   "car": 0,
+   "info": "depth=0.013",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.73,
+     "dt": 0.01
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.466,
+   "car": 1,
+   "info": "depth=0.013",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.79,
+     "dt": 0.01
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.469,
+   "car": 0,
+   "info": "depth=0.008",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.74,
+     "dt": 0
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.469,
+   "car": 1,
+   "info": "depth=0.008",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.77,
+     "dt": 0
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.471,
+   "car": 0,
+   "info": "depth=0.008",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.74,
+     "dt": 0
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.471,
+   "car": 1,
+   "info": "depth=0.008",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.76,
+     "dt": 0
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.475,
+   "car": 0,
+   "info": "depth=0.008",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.75,
+     "dt": 0
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.475,
+   "car": 1,
+   "info": "depth=0.008",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.74,
+     "dt": 0
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.478,
+   "car": 0,
+   "info": "depth=0.004",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.76,
+     "dt": 0
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.478,
+   "car": 1,
+   "info": "depth=0.004",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.71,
+     "dt": 0
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.48,
+   "car": 0,
+   "info": "depth=0.004",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.76,
+     "dt": -0.01
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.48,
+   "car": 1,
+   "info": "depth=0.004",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.7,
+     "dt": -0.01
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.483,
+   "car": 0,
+   "info": "depth=0.004",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.77,
+     "dt": -0.01
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.483,
+   "car": 1,
+   "info": "depth=0.004",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.68,
+     "dt": -0.01
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.487,
+   "car": 0,
+   "info": "depth=0.004",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.77,
+     "dt": -0.01
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.487,
+   "car": 1,
+   "info": "depth=0.004",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.66,
+     "dt": -0.01
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.489,
+   "car": 0,
+   "info": "depth=0.003",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.78,
+     "dt": -0.02
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.489,
+   "car": 1,
+   "info": "depth=0.003",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.65,
+     "dt": -0.02
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.525,
+   "car": 0,
+   "info": "depth=0.007",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.25,
+     "dt": 0.05
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.525,
+   "car": 1,
+   "info": "depth=0.007",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.69,
+     "dt": 0.05
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.529,
+   "car": 0,
+   "info": "depth=0.004",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.26,
+     "dt": 0.04
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.529,
+   "car": 1,
+   "info": "depth=0.004",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.67,
+     "dt": 0.04
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.531,
+   "car": 0,
+   "info": "depth=0.002",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.27,
+     "dt": 0.04
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.531,
+   "car": 1,
+   "info": "depth=0.002",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.66,
+     "dt": 0.04
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.534,
+   "car": 0,
+   "info": "depth=0.003",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.28,
+     "dt": 0.04
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.534,
+   "car": 1,
+   "info": "depth=0.003",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.64,
+     "dt": 0.04
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.537,
+   "car": 0,
+   "info": "depth=0.003",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.29,
+     "dt": 0.04
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.537,
+   "car": 1,
+   "info": "depth=0.003",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.62,
+     "dt": 0.04
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.541,
+   "car": 0,
+   "info": "depth=0.004",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.3,
+     "dt": 0.03
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 12.541,
+   "car": 1,
+   "info": "depth=0.004",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.6,
+     "dt": 0.03
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 13.018,
+   "car": 0,
+   "info": "depth=0.042",
+   "others": [
+    {
+     "car": 1,
+     "m": 3.66,
+     "dt": -0.04
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 13.018,
+   "car": 1,
+   "info": "depth=0.042",
+   "others": [
+    {
+     "car": 0,
+     "m": 3.99,
+     "dt": -0.04
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 13.02,
+   "car": 0,
+   "info": "depth=0.024",
+   "others": [
+    {
+     "car": 1,
+     "m": 3.66,
+     "dt": -0.04
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 13.02,
+   "car": 1,
+   "info": "depth=0.024",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.01,
+     "dt": -0.04
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 13.023,
+   "car": 0,
+   "info": "depth=0.005",
+   "others": [
+    {
+     "car": 1,
+     "m": 3.66,
+     "dt": -0.05
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 13.023,
+   "car": 1,
+   "info": "depth=0.005",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.04,
+     "dt": -0.05
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 13.027,
+   "car": 0,
+   "info": "depth=0.020",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.57,
+     "dt": 0.05
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 13.027,
+   "car": 1,
+   "info": "depth=0.020",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.06,
+     "dt": 0.05
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 13.029,
+   "car": 0,
+   "info": "depth=0.010",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.57,
+     "dt": 0.05
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 13.029,
+   "car": 1,
+   "info": "depth=0.010",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.08,
+     "dt": 0.05
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 13.033,
+   "car": 0,
+   "info": "depth=0.024",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.57,
+     "dt": 0.04
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 13.033,
+   "car": 1,
+   "info": "depth=0.024",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.11,
+     "dt": 0.04
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 13.036,
+   "car": 0,
+   "info": "depth=0.013",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.57,
+     "dt": 0.04
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 13.036,
+   "car": 1,
+   "info": "depth=0.013",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.14,
+     "dt": 0.04
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 13.039,
+   "car": 0,
+   "info": "depth=0.025",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.57,
+     "dt": 0.04
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 13.039,
+   "car": 1,
+   "info": "depth=0.025",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.17,
+     "dt": 0.04
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 13.042,
+   "car": 0,
+   "info": "depth=0.025",
+   "others": [
+    {
+     "car": 1,
+     "m": 4.57,
+     "dt": 0.03
+    }
+   ],
+   "carContact": true
+  },
+  {
+   "t": 13.042,
+   "car": 1,
+   "info": "depth=0.025",
+   "others": [
+    {
+     "car": 0,
+     "m": 4.2,
+     "dt": 0.03
+    }
+   ],
+   "carContact": true
+  }
+ ],
+ "C1": "FAILS: 60 collision event(s) with another car within 6 m (car 0 at t 12.447, car 1 at t 12.447, car 0 at t 12.45, car 1 at t 12.45, car 0 at t 12.454, car 1 at t 12.454, car 0 at t 12.456, car 1 at t 12.456, car 0 at t 12.46, car 1 at t 12.46, car 0 at t 12.462, car 1 at t 12.462, car 0 at t 12.466, car 1 at t 12.466, car 0 at t 12.469, car 1 at t 12.469, car 0 at t 12.471, car 1 at t 12.471, car 0 at t 12.475, car 1 at t 12.475, car 0 at t 12.478, car 1 at t 12.478, car 0 at t 12.48, car 1 at t 12.48, car 0 at t 12.483, car 1 at t 12.483, car 0 at t 12.487, car 1 at t 12.487, car 0 at t 12.489, car 1 at t 12.489, car 0 at t 12.525, car 1 at t 12.525, car 0 at t 12.529, car 1 at t 12.529, car 0 at t 12.531, car 1 at t 12.531, car 0 at t 12.534, car 1 at t 12.534, car 0 at t 12.537, car 1 at t 12.537, car 0 at t 12.541, car 1 at t 12.541, car 0 at t 13.018, car 1 at t 13.018, car 0 at t 13.02, car 1 at t 13.02, car 0 at t 13.023, car 1 at t 13.023, car 0 at t 13.027, car 1 at t 13.027, car 0 at t 13.029, car 1 at t 13.029, car 0 at t 13.033, car 1 at t 13.033, car 0 at t 13.036, car 1 at t 13.036, car 0 at t 13.039, car 1 at t 13.039, car 0 at t 13.042, car 1 at t 13.042)",
+ "closest": {
+  "m": 3.44,
+  "t": 12.875,
+  "cars": [
+   0,
+   1
+  ]
+ },
+ "C2": "HOLDS: closest approach 3.44 m (cars 0 and 1 at t 12.875)",
+ "car0_moveM": 1.99,
+ "car0_maxFromStartM": 1.99,
+ "C3": "FAILS: car 0 moved up to 1.99 m",
+ "C": "FAILS",
+ "ai": {
+  "1": {
+   "lines": 29354,
+   "kind": "A (every frame)",
+   "reach": {
+    "t": 15.728,
+    "after_s": 4.66,
+    "fastM": 3,
+    "kmh": 48.284
+   },
+   "maxPitLaneM_before": 22.99,
+   "X1": "FAILS: car 1 was up to 22.99 m off the pit lane before the line (at most 5 m)",
+   "P5": "FAILS: car 1's 209 is never 6 (no exit)",
+   "X2": "FAILS: car 1's 209 is never 6 (no exit)",
+   "laps": [
+    "lap=1;ms=31285"
+   ]
+  }
+ },
+ "log": {
+  "leaves": 0,
+  "merged": 0,
+  "givesUp": 0,
+  "noMerge": 0,
+  "pitLine": 0,
+  "noPit": 0,
+  "putBack": 0,
+  "settled": 0,
+  "notSettled": 0,
+  "drivesOff": 0,
+  "waiting": 0
+ },
+ "X": "FAILS: 1 AI car(s); log leaves 0, merged 0, gives up 0, no merge 0",
+ "U": "HOLDS, not exercised: 0 put-backs",
+ "L": "HOLDS: 1 laps each, reason=laps",
+ "P5": "FAILS"
+}

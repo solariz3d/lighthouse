@@ -1,0 +1,111 @@
+{
+ "R0": "HOLDS: started at t 12.043",
+ "end": "reason=laps",
+ "cars": [
+  0,
+  1,
+  2
+ ],
+ "collisions": [],
+ "C1": "HOLDS: 0 collision event(s), none with another car within 6 m",
+ "closest": {
+  "m": 8.74,
+  "t": 14.082,
+  "cars": [
+   1,
+   2
+  ]
+ },
+ "C2": "HOLDS: closest approach 8.74 m (cars 1 and 2 at t 14.082)",
+ "car0_moveM": 0,
+ "car0_maxFromStartM": 0,
+ "C3": "HOLDS: car 0 moved at most 0 m",
+ "C": "HOLDS",
+ "ai": {
+  "1": {
+   "lines": 47889,
+   "kind": "A (every frame)",
+   "reach": {
+    "t": 18.695,
+    "after_s": 6.65,
+    "fastM": 3,
+    "kmh": 60.015
+   },
+   "maxPitLaneM_before": 4,
+   "X1": "HOLDS: car 1 reached the AI line 6.65 s after started, within 5 m of the pit lane until then (max 4 m)",
+   "release": {
+    "t": 12.049,
+    "after_started_s": 0.01,
+    "exit_s": 7.11,
+    "next209": 1,
+    "startOffM": 4,
+    "pitRows": [
+     310,
+     418
+    ]
+   },
+   "sixAgain": 0,
+   "X2": "HOLDS: 209 = 6 for 7.11 s, then 1",
+   "P5_maxAbs206": 4,
+   "P5_limit": 5.5,
+   "P5_maxLate": 0.86,
+   "P5_lateLines": 4776,
+   "P5": "HOLDS: |206| max 4 m (limit 5.5); max 0.86 m from release + 2 s",
+   "laps": [
+    "lap=1;ms=32431",
+    "lap=2;ms=16017"
+   ]
+  },
+  "2": {
+   "lines": 47889,
+   "kind": "A (every frame)",
+   "reach": {
+    "t": 18.16,
+    "after_s": 6.12,
+    "fastM": 3,
+    "kmh": 60.009
+   },
+   "maxPitLaneM_before": 4,
+   "X1": "HOLDS: car 2 reached the AI line 6.12 s after started, within 5 m of the pit lane until then (max 4 m)",
+   "release": {
+    "t": 12.049,
+    "after_started_s": 0.01,
+    "exit_s": 6.57,
+    "next209": 1,
+    "startOffM": 4,
+    "pitRows": [
+     320,
+     418
+    ]
+   },
+   "sixAgain": 0,
+   "X2": "HOLDS: 209 = 6 for 6.57 s, then 1",
+   "P5_maxAbs206": 4,
+   "P5_limit": 5.5,
+   "P5_maxLate": 0.76,
+   "P5_lateLines": 4272,
+   "P5": "HOLDS: |206| max 4 m (limit 5.5); max 0.76 m from release + 2 s",
+   "laps": [
+    "lap=1;ms=31905",
+    "lap=2;ms=16024"
+   ]
+  }
+ },
+ "log": {
+  "leaves": 2,
+  "merged": 2,
+  "givesUp": 0,
+  "noMerge": 0,
+  "pitLine": 2,
+  "noPit": 0,
+  "putBack": 0,
+  "settled": 0,
+  "notSettled": 0,
+  "drivesOff": 0,
+  "waiting": 0
+ },
+ "X": "HOLDS",
+ "U": "HOLDS, not exercised: 0 put-backs",
+ "L": "HOLDS: 2 laps each, reason=laps",
+ "P5": "HOLDS"
+}
