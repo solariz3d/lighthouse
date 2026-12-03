@@ -20,10 +20,13 @@ his replays and his rig are here. The AI cars and the harness are on L only; non
   `handback/p-l286-ls4-flight-P_2026-12-03.md`: lip 485 km/h, nose +8° to −15° in 0.9 s). Compare to P's read; say where they differ.
 - Also: does the replay's lap take the same road after the first jump as the September walk (L found the walk took a road below)?
 
-## Part 2 (one pane): fit grip, thrust and top speed from his laps and tunes on D
-- From his replays on the constant-radius tracks and ovals on D (the R3 set, `handback/p-d690-r3-O_2026-12-02.md`) and the tune for each,
-  fit the model's grip, thrust scale and top speed per tune. L's readings (646 km/h, 0.858) are a floor ("not as locked in" on L).
-- Report per track: tune file (name, date), top speed reached, the fit, and the gap to L's floor.
+## Part 2 (one pane): fit grip, thrust and top speed from his laps on D
+- From his replays on D (the R3 set, `handback/p-d690-r3-O_2026-12-02.md`), fit the model's grip, thrust scale and top speed per
+  track. L's readings (646 km/h, 0.858) are a floor ("not as locked in" on L).
+- **His saved tunes stay unopened except the one L-S4 tune** (the standing rule, `loop/handoff_t180_2026-12-02-L.md:274-276`). So the
+  fit is per replay, not per tune; which tune went with which replay is his to say. His fresh laps on the ladder tracks (L's ask)
+  need him at the wheel and are not part of this packet.
+- Report per track: replay (date, size), top speed reached, the fit, and the gap to L's floor.
 
 ## Rules
 - Read only: replays, ghosts and tunes are opened, never written. No AC launch. No heavy run while his game or app is up, and the
