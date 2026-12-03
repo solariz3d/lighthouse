@@ -1,0 +1,596 @@
+{
+ "profile": {
+  "rows": 9143,
+  "track_m": 9142.841,
+  "kmh_min": 387.1,
+  "kmh_max": 970,
+  "ends": [
+   {
+    "end": 1,
+    "first_row": 4099,
+    "exit_row": 4468,
+    "end_len_m": 369,
+    "straight_len_m": 4202,
+    "profile_reaches_cap_m": 1886
+   },
+   {
+    "end": 2,
+    "first_row": 8670,
+    "exit_row": 9040,
+    "end_len_m": 370,
+    "straight_len_m": 4202,
+    "profile_reaches_cap_m": 1886
+   }
+  ]
+ },
+ "sweep": [
+  {
+   "lap": 1,
+   "skill": 0.8
+  },
+  {
+   "lap": 2,
+   "skill": 0.9
+  }
+ ],
+ "tows": [
+  "[Lua: car_cphys] T-180 local AI: stuck (off the line) at row 8857; towing to row 8857",
+  "[Lua: car_cphys] T-180 local AI: tow dropped after 8 s at row 8857",
+  "[Lua: car_cphys] T-180 local AI: stuck (off the line) at row 4285; towing to row 4285",
+  "[Lua: car_cphys] T-180 local AI: tow dropped after 8 s at row 4285",
+  "[Lua: car_cphys] T-180 local AI: stuck (off the line) at row 8417; towing to row 8417",
+  "[Lua: car_cphys] T-180 local AI: tow arrived at row 8417",
+  "[Lua: car_cphys] T-180 local AI: stuck (off the line) at row 8873; towing to row 8873",
+  "[Lua: car_cphys] T-180 local AI: tow dropped after 8 s at row 8873",
+  "[Lua: car_cphys] T-180 local AI: stuck (off the line) at row 4279; towing to row 4279",
+  "[Lua: car_cphys] T-180 local AI: tow dropped after 8 s at row 4279",
+  "[Lua: car_cphys] T-180 local AI: stuck (off the line) at row 8906; towing to row 8906"
+ ],
+ "gear": [
+  "[Lua: car_cphys] T-180 local AI: released in gear 6 at 0.00 s after the start"
+ ],
+ "crash": 0,
+ "resize": 0,
+ "end": "NO END LINE",
+ "car1": [
+  {
+   "lap": 1,
+   "from": 11.56,
+   "ac_s": 60.322,
+   "skill": 0.8,
+   "touches": 0,
+   "events": {
+    "stall_end": 1
+   },
+   "straights": [
+    {
+     "end_exit": 1,
+     "every_250m": [
+      {
+       "m": 0,
+       "kmh": 293.9,
+       "gas": 0.79,
+       "d": 2
+      },
+      {
+       "m": 250,
+       "kmh": 429.6,
+       "gas": 0.59,
+       "d": 251
+      },
+      {
+       "m": 500,
+       "kmh": 515.3,
+       "gas": 0.48,
+       "d": 504
+      },
+      {
+       "m": 750,
+       "kmh": 575.7,
+       "gas": 0.4,
+       "d": 751
+      },
+      {
+       "m": 1000,
+       "kmh": 624.2,
+       "gas": 0.37,
+       "d": 1003
+      },
+      {
+       "m": 1250,
+       "kmh": 668.9,
+       "gas": 0.37,
+       "d": 1259
+      },
+      {
+       "m": 1500,
+       "kmh": 707.3,
+       "gas": 0.37,
+       "d": 1492
+      },
+      {
+       "m": 1750,
+       "kmh": 748.5,
+       "gas": 0.37,
+       "d": 1757
+      },
+      {
+       "m": 2000,
+       "kmh": 775.1,
+       "gas": 0.16,
+       "d": 1996
+      },
+      {
+       "m": 2250,
+       "kmh": 775.7,
+       "gas": 0.01,
+       "d": 2257
+      },
+      {
+       "m": 2500,
+       "kmh": 775.7,
+       "gas": 0.02,
+       "d": 2498
+      },
+      {
+       "m": 2750,
+       "kmh": 775.7,
+       "gas": 0.02,
+       "d": 2760
+      },
+      {
+       "m": 3000,
+       "kmh": 775.6,
+       "gas": 0.02,
+       "d": 3000
+      },
+      {
+       "m": 3250,
+       "kmh": 775.6,
+       "gas": 0.02,
+       "d": 3242
+      },
+      {
+       "m": 3500,
+       "kmh": 775.6,
+       "gas": 0.02,
+       "d": 3502
+      },
+      {
+       "m": 3750,
+       "kmh": 647.2,
+       "gas": 0,
+       "d": 3745
+      },
+      {
+       "m": 4000,
+       "kmh": 478.5,
+       "gas": 0,
+       "d": 3998
+      }
+     ],
+     "first_pass_m": {
+      "600": 883,
+      "700": 1453,
+      "800": null,
+      "900": null,
+      "950": null
+     },
+     "kmh_max": 775.7,
+     "share_gas_at_1": 0.06,
+     "samples": 260
+    },
+    {
+     "end_exit": 2,
+     "every_250m": [
+      {
+       "m": 0,
+       "kmh": 295.8,
+       "gas": 0.78,
+       "d": 3
+      },
+      {
+       "m": 250,
+       "kmh": 431.1,
+       "gas": 0.59,
+       "d": 254
+      },
+      {
+       "m": 500,
+       "kmh": 516.2,
+       "gas": 0.48,
+       "d": 507
+      },
+      {
+       "m": 750,
+       "kmh": 576.6,
+       "gas": 0.4,
+       "d": 754
+      },
+      {
+       "m": 1000,
+       "kmh": 622.2,
+       "gas": 0.37,
+       "d": 991
+      },
+      {
+       "m": 1250,
+       "kmh": 667,
+       "gas": 0.37,
+       "d": 1247
+      },
+      {
+       "m": 1500,
+       "kmh": 708.3,
+       "gas": 0.37,
+       "d": 1498
+      },
+      {
+       "m": 1750,
+       "kmh": 746.7,
+       "gas": 0.37,
+       "d": 1744
+      },
+      {
+       "m": 2000,
+       "kmh": 775.2,
+       "gas": 0.14,
+       "d": 2003
+      },
+      {
+       "m": 2250,
+       "kmh": 775.7,
+       "gas": 0.01,
+       "d": 2241
+      },
+      {
+       "m": 2500,
+       "kmh": 775.7,
+       "gas": 0.02,
+       "d": 2503
+      },
+      {
+       "m": 2750,
+       "kmh": 775.7,
+       "gas": 0.02,
+       "d": 2742
+      },
+      {
+       "m": 3000,
+       "kmh": 775.6,
+       "gas": 0.02,
+       "d": 3002
+      },
+      {
+       "m": 3250,
+       "kmh": 775.6,
+       "gas": 0.02,
+       "d": 3241
+      },
+      {
+       "m": 3500,
+       "kmh": 775.6,
+       "gas": 0.02,
+       "d": 3503
+      },
+      {
+       "m": 3750,
+       "kmh": 648.5,
+       "gas": 0,
+       "d": 3742
+      },
+      {
+       "m": 4000,
+       "kmh": 480.5,
+       "gas": 0,
+       "d": 3995
+      }
+     ],
+     "first_pass_m": {
+      "600": 888,
+      "700": 1458,
+      "800": null,
+      "900": null,
+      "950": null
+     },
+     "kmh_max": 775.7,
+     "share_gas_at_1": 0,
+     "samples": 242
+    }
+   ],
+   "ends": [
+    {
+     "end": 1,
+     "kmh_min": 283.5,
+     "ratio_to_profile_min": 0.732,
+     "lat_abs_max": 0.849,
+     "wheels_out_max": 0,
+     "off_valid": 0,
+     "samples": 46
+    },
+    {
+     "end": 2,
+     "kmh_min": 266.3,
+     "ratio_to_profile_min": 0.688,
+     "lat_abs_max": 0.677,
+     "wheels_out_max": 0,
+     "off_valid": 0,
+     "samples": 47
+    }
+   ]
+  }
+ ],
+ "car0": [
+  {
+   "lap": 1,
+   "from": 11.56,
+   "ac_s": 92.151,
+   "skill": null,
+   "touches": 0,
+   "events": {
+    "neutral_throttle_end": 1,
+    "stall": 1,
+    "stall_end": 1,
+    "takeoff": 5,
+    "landing": 5,
+    "collision": 2
+   },
+   "straights": [
+    {
+     "end_exit": 1,
+     "every_250m": [
+      {
+       "m": 0,
+       "kmh": 274.8,
+       "gas": 1,
+       "d": 1
+      },
+      {
+       "m": 250,
+       "kmh": 459.8,
+       "gas": 1,
+       "d": 250
+      },
+      {
+       "m": 500,
+       "kmh": 572.8,
+       "gas": 1,
+       "d": 499
+      },
+      {
+       "m": 750,
+       "kmh": 646.1,
+       "gas": 1,
+       "d": 741
+      },
+      {
+       "m": 1000,
+       "kmh": 645.8,
+       "gas": 1,
+       "d": 994
+      },
+      {
+       "m": 1250,
+       "kmh": 645.9,
+       "gas": 1,
+       "d": 1248
+      },
+      {
+       "m": 1500,
+       "kmh": 645.9,
+       "gas": 1,
+       "d": 1501
+      },
+      {
+       "m": 1750,
+       "kmh": 646.1,
+       "gas": 1,
+       "d": 1754
+      },
+      {
+       "m": 2000,
+       "kmh": 646.1,
+       "gas": 1,
+       "d": 2008
+      },
+      {
+       "m": 2250,
+       "kmh": 646.2,
+       "gas": 1,
+       "d": 2243
+      },
+      {
+       "m": 2500,
+       "kmh": 645.8,
+       "gas": 1,
+       "d": 2496
+      },
+      {
+       "m": 2750,
+       "kmh": 646,
+       "gas": 1,
+       "d": 2750
+      },
+      {
+       "m": 3000,
+       "kmh": 646,
+       "gas": 1,
+       "d": 3003
+      },
+      {
+       "m": 3250,
+       "kmh": 646.2,
+       "gas": 1,
+       "d": 3256
+      },
+      {
+       "m": 3500,
+       "kmh": 646.2,
+       "gas": 1,
+       "d": 3492
+      },
+      {
+       "m": 3750,
+       "kmh": 533.6,
+       "gas": 0,
+       "d": 3757
+      },
+      {
+       "m": 4000,
+       "kmh": 500,
+       "gas": 0,
+       "d": 4005
+      }
+     ],
+     "first_pass_m": {
+      "600": 565,
+      "700": null,
+      "800": null,
+      "900": null,
+      "950": null
+     },
+     "kmh_max": 646.3,
+     "share_gas_at_1": 0.72,
+     "samples": 376
+    },
+    {
+     "end_exit": 2,
+     "every_250m": [
+      {
+       "m": 0,
+       "kmh": 250.8,
+       "gas": 0.36,
+       "d": 1
+      },
+      {
+       "m": 250,
+       "kmh": 333.9,
+       "gas": 0,
+       "d": 248
+      },
+      {
+       "m": 500,
+       "kmh": 418.3,
+       "gas": 0,
+       "d": 497
+      },
+      {
+       "m": 750,
+       "kmh": 510.6,
+       "gas": 1,
+       "d": 749
+      },
+      {
+       "m": 1000,
+       "kmh": 520.8,
+       "gas": 1,
+       "d": 997
+      },
+      {
+       "m": 1250,
+       "kmh": 406.2,
+       "gas": 0,
+       "d": 1248
+      },
+      {
+       "m": 1500,
+       "kmh": 420.9,
+       "gas": 0,
+       "d": 1505
+      },
+      {
+       "m": 1750,
+       "kmh": 360.6,
+       "gas": 0,
+       "d": 1750
+      },
+      {
+       "m": 2000,
+       "kmh": 479.7,
+       "gas": 1,
+       "d": 1994
+      },
+      {
+       "m": 2250,
+       "kmh": 558.6,
+       "gas": 1,
+       "d": 2244
+      },
+      {
+       "m": 2500,
+       "kmh": 528.1,
+       "gas": 0,
+       "d": 2505
+      },
+      {
+       "m": 2750,
+       "kmh": 420.7,
+       "gas": 1,
+       "d": 2751
+      },
+      {
+       "m": 3000,
+       "kmh": 523.1,
+       "gas": 1,
+       "d": 3007
+      },
+      {
+       "m": 3250,
+       "kmh": 507.5,
+       "gas": 0,
+       "d": 3253
+      },
+      {
+       "m": 3500,
+       "kmh": 468,
+       "gas": 0,
+       "d": 3499
+      },
+      {
+       "m": 3750,
+       "kmh": 525,
+       "gas": 1,
+       "d": 3744
+      },
+      {
+       "m": 4000,
+       "kmh": 434.5,
+       "gas": 0,
+       "d": 4005
+      }
+     ],
+     "first_pass_m": {
+      "600": 2391,
+      "700": null,
+      "800": null,
+      "900": null,
+      "950": null
+     },
+     "kmh_max": 608.4,
+     "share_gas_at_1": 0.49,
+     "samples": 375
+    }
+   ],
+   "ends": [
+    {
+     "end": 1,
+     "kmh_min": 247.8,
+     "ratio_to_profile_min": 0.64,
+     "lat_abs_max": 0.552,
+     "wheels_out_max": 0,
+     "off_valid": 0,
+     "samples": 47
+    },
+    {
+     "end": 2,
+     "kmh_min": 159,
+     "ratio_to_profile_min": 0.411,
+     "lat_abs_max": 1.64,
+     "wheels_out_max": 0,
+     "off_valid": 0,
+     "samples": 112
+    }
+   ]
+  }
+ ]
+}
