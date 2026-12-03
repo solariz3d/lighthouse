@@ -767,3 +767,34 @@ air when resetting, i think it did crash by itself tho".
   in turn 1, or the model reads more grip from the wall than the car has. The three CSVs are in A's scratch with 1,491 rows each,
   which is the centre's count: **B's condition 1 (rows 1 m apart along the offset line itself) is not yet met,** and they are in
   the racing-line file's shape, not the profile's.
+
+## Read 05:3x by the librarian, at his question: why the AI car passes 646 km/h (run 4's record, one awk pass; `handback/p-d691-p3-B_2026-12-02.md:54-62`)
+
+His words, 05:30 (`briefs/t180_export_ai_line.md`): "the gear ratios can push the mach 6 to the 970kmh, but standard ratio it caps out
+at 646. so how did you go faster>". This answers the question left "For him" in the thrust refit's collation: 646 km/h is the
+standard ratios, and 970 is reached with other ratios in a tune.
+- **Nobody changed a ratio. An AI-driven car of this mod is not driven through its gearbox.** B's read of the car's source at the
+  GitHub head, checked there with lines (`p-d691-p3-B_2026-12-02.md:54-62`): for an AI car the car's own script turns the tyres'
+  forces off, and "everything that moves it is scripted": a drive force at each wheel while the road is within 0.45 m, and the jet.
+  "With forceless tyres the engine drives nothing at the road in any gear." B's driver sets the pedals, the steering and gear 6.
+- **The record shows it** (run 4, `S` rows; gear and rpm columns):
+
+  | | car 0 (him) | car 1 (the AI) |
+  |---|---|---|
+  | over 600 km/h at full gas / over 700 km/h | 331 samples, all 6th, 8,574 to 9,204 rpm | 205 samples, all 6th, 9,032 to 10,786 rpm |
+  | at 400 to 500 km/h | 4th (17) and 5th (108) | 6th (53), 5,591 to 7,295 rpm |
+  | km/h per 1,000 rpm in 6th | 70.7 | 70.5 at 400 to 500 km/h; 75.1 over 700 |
+  | fastest held | 646 km/h | 775.7 km/h at 9,965 rpm (the target's cap at 0.80) |
+
+  Car 1 sits in 6th at every speed and its revs pass the 9,204 rpm his car stops at. Its 872.6 km/h maximum came at 187.5 s,
+  after it had left the road, and is not a driven speed.
+- **So the AI car's top speed is the profile's own cap times the skill,** and nothing in the car holds it lower. The model's 970
+  is his car with long ratios; 646 is his car as it is on L.
+- **NOT CHECKED:** B read the head's source. Whether the installed 0.12.0 release treats an AI car the same way is not read.
+- **THE LIBRARIAN'S MISS:** asked the same thing ten minutes earlier, the librarian answered "the likeliest reason is that the newer
+  source behaves differently", an inference, with `p-d691-p3-B_2026-12-02.md:57-61` in its own grep output and not read through.
+- **What it settles for the ruling:** the question "whose limits should the profile carry" (the thrust refit's collation) no
+  longer waits on B. The AI car has no limits of its own from the gearbox, so **the profile's cap and thrust are set to his
+  car with the tune he uses on that track.** On L tonight that is 646 km/h. What his tuned car's thrust is, is measured on D.
+- **What it opens:** if the AI's cornering is also scripted (B's driver hand-back: "while towed, the wheels push nothing (no hover,
+  drive or grip)"), then where car 1 runs wide is the script's grip and not the tyres'. B says so in the steering read.

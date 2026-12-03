@@ -158,3 +158,8 @@ lap, and the line search resumes on a calibrated car (A §5's first measurement)
   2. the model's top speed and thrust for that tune come from the tune's own figures or from one measured lap of his with it;
   3. the profile is made per track and tune.
 - **Until then** the refit is used only to read tonight's runs on L, and skill 1.00 is not called his car's limit.
+- **Added 05:3x, after his 05:30 word** ("the gear ratios can push the mach 6 to the 970kmh, but standard ratio it caps out at 646"):
+  the AI car is not driven through its gearbox (packet, "Read 05:3x ... why the AI car passes 646 km/h"), so a tune's ratios do
+  not act on it. **A tune reaches the AI through the profile: its top speed and thrust are the model's inputs.** Step 1 above
+  (giving the AI car the setup file) may do little; the reader's note says what a setup file holds and how a top speed is
+  computed from its ratios.
