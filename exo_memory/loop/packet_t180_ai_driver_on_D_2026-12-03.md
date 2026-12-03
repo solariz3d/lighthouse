@@ -115,3 +115,15 @@ From P6 (`handback/p-d693-p6-lib_2026-12-03.md`):
 - **Not recommended: replicating all of CM.** CM is years of one developer's work: content install, CSP install and updates, settings, the online lobby. Copying it means chasing a moving target alone.
 - **Online:** a server is AC's own server program, and CM is only a client front. So a player on the front and a player on plain CM join the same server and race together. Whether CM has a join link (`acmanager://` with a server address) is **not checked**: CM's argument handlers are the source (`ArgumentsHandler.*.cs`).
 - Proposed order: (1) the AI good alone and in traffic; (2) one "Race the AI" button (a preset plus the link); (3) the single screen; (4) online joining through CM.
+
+## Collated 13:2x: P3 (E, `handback/p-d693-p3-E_2026-12-03.md`, git-blob 4aa24588, read whole; the clone's commit c83f0fabc is local, not pushed)
+- The harness on D runs under OBS's LuaJIT (nothing installed): 94 of 96 pass, 2 skip with reasons. **The spawn gate was shown red before green.** A run starts only if every session is `SPAWN_SET=PIT`, the track has a box per car, `ai/pit_lane.ai` is a real pit line, and the player's box is ≥10 m from the AI line. 26 of 26 seeded faults were caught. N AI cars are supported. Dry run 1 restored his Documents SAME. Dry runs 2-3 were refused because **Content Manager is open on D**.
+- **E's finding, for him: the harness at 5490c02 wrote `SPAWN_SET=START`, so every L run started both cars on the grid.** That is the cause of the crash he named at 12:4x.
+- Two other findings: D's `core.autocrlf=true` corrupts the recorded fixtures (B's and A's clones: set it false in the clone); `mut286` P18 is pre-existing and not caught.
+- **Conflict found in collation:** E's gate requires `ai/pit_lane.ai`, and no export writes one (A's P2; the builder's CHANGELOG). Every test track would be refused.
+## Ruled 13:2x: a test-only pit line, and the first registered line
+- **A writes `ai/pit_lane.ai` for the nine test exports**, from each export's own pit-lane geometry, in AC's version-7 layout (`handback/p-l286-pitai-A_2026-12-03.md`: the format read from AC's installed lines). It is a scratch tool, not a builder change. **Whether the builder itself writes a pit line stays his open call (P7).** The gate keeps its rule.
+- **P4's first line, E's proposal, adopted:** at load, car 0 `isInPit` is true, and car 1 reaches the AI line by the pit lane within N s (E sets N before the run). If car 0 is not in its box, the run is void as a gate test. If AC ignores PIT in a race session, the fallback is a practice session (TYPE=1, PIT, as Kunos writes it), with the app's lap counting checked.
+- **Runs wait for Content Manager to close** (the guard; asked of him).
+OUTPUT → NEXT: changed — the gate and the exports disagreed on the pit line; a test-only pit line closes it without touching the builder.
+NEXT: chair sends A the test pit lines now; P4 starts when A rings them in and CM is closed.
