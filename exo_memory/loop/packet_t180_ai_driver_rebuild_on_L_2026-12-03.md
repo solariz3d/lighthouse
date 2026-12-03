@@ -2800,3 +2800,6 @@ his replay, by E's method ported):
 - **A catch on this seat's own check:** the first write of this section was refused by its own test. The digest tested
   (ef07dc67) was read six seconds before E changed one line; the text read was the newer one. Nothing was written, and the
   test was re-run on the version actually read.
+- **Added 07:2x:** A's ring for track 6 was delivered at 07:24 with git-blob 57e31bbc, the 62-line version collated at 07:1x. The
+  file is now git-blob e4b98bbb, whose first 62 lines are that version (tested in the command that wrote this line) and whose
+  added section, his window at the lip, is collated at 07:2x. Its NEXT (the three-cap lap) is done and scored.
