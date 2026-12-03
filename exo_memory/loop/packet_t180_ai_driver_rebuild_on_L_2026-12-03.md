@@ -317,3 +317,17 @@ Track A is not on L, and B was never a builder track. So the first runs are thes
   - a crash at a different site is a new fault and is read before anything else runs;
   - if he closes it before 180 s, it scores nothing, as runs 1c and 1d did.
 - **After run 1e, whichever way:** B builds the gear hold (its §4, with its three registered lines) into the sweep car.
+
+## Collated 04:4x: both pieces for run 1e are ready (A's "Asphalt" section, git-blob 467041c0; B's `handback/p-l286-split-B_2026-12-03.md`, git-blob a052842b; both read whole)
+
+- **A:** F1 with the builder's asphalt is `C:\consonance-scratch\a-ladder\out\F1-bowl-default-lap-closed\` (kn5 `t180b_f_lap_bowl.kn5`).
+  Its CSV (sha256 5be9c8b1…) and AI line (3e5a2909…) are byte-equal to the plain F1's. The seven are in `out\` too, 7 of 7 CSVs and AI
+  lines byte-equal to the grid set's; the grid set is in `out-grid\`.
+- **B:** the split car is `<B's scratch>/carout-split/b_d691_t180_ai`, 141 files: the run-1b car with `extension/` and `skins/` taken
+  from the installed car (13 files equal to the install's, 128 equal to the run-1b car's, the driver `f36cb4a2…` among them). Parse and
+  SDK-name checks pass on the three changed Lua files.
+  - B's §4: the head's display script names its two fonts by bare file name, with no directory, and one name differs from the file
+    on disk by case. inferred by the librarian, a lead only: the web reader's changelog line "custom DWrite fonts no longer crash when
+    pointing to a non-existent directory" (`research/csp_crash_public_reports_2026-12-03.md`) is the nearest public fix to that.
+- **Run 1e is as ruled above** ("Ruled 04:4x"), with its four registered lines. His word, 04:46: "also for the next test put the
+  asphalt on".
