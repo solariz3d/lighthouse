@@ -95,3 +95,10 @@ NEXT: chair dispatches P1 (a builder pane) and P2 (E, build only, no runs) now; 
   (coarse-to-fine, or per-segment search, inside the edges less a margin). Report: lap time against the centreline and P1b on F1, F2, A, B;
   nearness to his line on A and B (|du| p50, same side). Sidecar only, from 40f4187, pushed only. Stop and report if a run exceeds an hour
   of compute or the line comes no nearer him than P1b.
+
+## Read 19:0x: P1c stopped by its own rule (A, `handback/p-d691-p1c-A_2026-12-02.md`, git-blob df474c29; builder `d691-time-line-a` 9daf9b8, WIP)
+The least-time search works by the profile's own clock (A: 101.4 s) but lands FARTHER from his line than P1b (|du| p50 15.8 m against 4.0),
+and the profile's car laps A in 101 s against his 145 s. **Ruled: no more offline line search.** The model's car (grip and downforce fitted
+on the centreline) is the weak link, and only AC can measure the real one. Next is the first AC runs, with him on D: the harness (P2), the
+local driver (P3) and the profile on the centreline at skill below 1, then on P1b's line on A. Those runs give the real grip and the real
+lap, and the line search resumes on a calibrated car (A §5's first measurement).
