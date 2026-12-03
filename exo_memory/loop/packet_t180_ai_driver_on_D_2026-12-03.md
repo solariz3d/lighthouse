@@ -322,3 +322,18 @@ NEXT: chair sends P (P1), B (P2 and P5) now; E P3-P4 when the sweep is scored; t
 - **His exits, for later:** the exit-settling figure (6-7° over ~1 s) is read against his own exits once a replay of him on a matching turn is found. Not tonight's run.
 OUTPUT → NEXT: changed — the 2b sweep shows straights at 0.4-0.9° once a turn's exit is left out, so the oval adds that line before it launches.
 NEXT: chair sends E now: add the straight-only line (rows fixed from the oval's profile, p50 ≤ 1.0°, p90 ≤ 2.6°) to the oval's registration and push it, then launch the oval when that push is read back and acs.exe and CM are 0.
+
+## Collated 15:1x: P1, the L-S4 profile (P, `handback/p-d693-p1ls4-P_2026-12-03.md` at 31b1cb530, git-blob 71e13956): GREEN, scratch only
+- **The profile:** `p-d693/ls4/ls4_driven_lips_D.csv` (sha256 bbe7c148…), 10,534 rows. It is built from his full lap in hotlap B (115.83 s), which closes on itself within 0.94 m and has exactly five flights. Each lip carries his own take-off speed ±5% with `holds` 1; 0 rows have `holds` 0. Without his lips the model marks 30 rows unholdable, because the builder's window sits above his lip at every jump, as on L.
+- **The second source:**
+  - jump 1's lip agrees with B's D692 read to 0.1 km/h on all three passes, by a different method;
+  - of his 12 other lip reads, 10 lie inside the windows and 2 lie 1.0-1.7% outside (hotlap A lap 1). His laps differ by up to 6.6% at jumps 2 and 5.
+- **The line:** his ground frames lie within 2.99 m of the profile (p50 0.69 m). It is 1.2% shorter than his driven length, as on L.
+- **The pace, a finding:** the model laps at 63.8 s at skill 1.00 against his 115.83 s, so **his pace is about 0.55**. L's sweep of 0.60-0.70 would run this profile above him. Inferred (P), not run.
+- **Open for the run, flagged by me:** F0 needs the AI at his lip (473-523 km/h at jump 1). Whether the driver holds the lip window whatever the skill, or scales it with the skill, decides what skill the run uses.
+
+## Ruled 15:1x
+- **B, with P2 and P5:** read and cite whether `carout-stand` applies the skill to a `holds` 1 lip window. Then set the L-S4 runs' skill so that jump 1's lip lands in 473-523 km/h, and add it to the registration (§5 of B's flick file) **before** either run. If the skill scales the lip, the run uses the skill that puts the lip there and says what that does to the rest of the lap.
+- P is free. The profile stays in scratch; nothing of it goes into any repo.
+OUTPUT → NEXT: changed — the profile exists, and it shows the skill question has to be settled before F0 can be met.
+NEXT: chair sends B now: the skill-at-the-lip read and the L-S4 runs' skill, added to the registration before launch, alongside P2 and P5; the control run waits on P1-P4 green and that line.
