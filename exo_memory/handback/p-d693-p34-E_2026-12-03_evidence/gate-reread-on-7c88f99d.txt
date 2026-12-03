@@ -1,0 +1,4 @@
+gate (clone 8e00feb83, gate286.js sha256 31819bb88ff6e0fe, unchanged) on his installed L-S4, read only; race.ini text in memory: CARS=2, SESSION_0 SPAWN_SET=PIT, STARTING_POSITION=1 (player box 0; the AI car, car 1, in box 1)
+scratch profile ls4_driven_lips_D.csv sha256 bbe7c148252b4aff; scratch pit line ls4_pit_D.local.csv sha256 7c88f99d7ea52a2a
+{"ok":true,"reasons":[],"facts":{"sessions":["SESSION_0:PIT"],"playerBox":0,"pitBoxes":24,"lines":"scratch","playerBoxOffLineM":23.32,"playerBoxOffPitLaneM":6.63}}
+outside the gate (not its rule): box 0 to the pit line, horizontal (x, z) only: 6.23 m (nearest segment rows 7-8); box 0 height above that segment: 2.27 m; box 1 to box 0, 3D: 6.63 m
