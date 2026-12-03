@@ -1,0 +1,38 @@
+car 1 on the 0.1 s lines around each contact with car 0 (the player, parked in box 0), and its first exit; d0 = horizontal metres from car 0's start
+car 0 collision events in bursts (t0, t1, count): [[263.457,263.698,31],[480.73,481.846,114],[566.902,566.956,8]]
+car 0 largest move from its start: 0.261 m
+-- t 10.5-14
+10.5 kmh 0 209 2 205 6672 206 0 steer 0.00 gas 0.00 roll 0 pitch -0.004 d0 6.49
+11.0 kmh 15 209 6 205 6 206 0.002 steer -0.11 gas 0.05 roll -0.053 pitch 0.009 d0 6.38
+11.5 kmh 53 209 6 205 11 206 0.953 steer 0.01 gas 0.45 roll 0.029 pitch -0.035 d0 6.39
+12.0 kmh 58 209 6 205 20 206 1.53 steer -0.23 gas 0.29 roll -3.081 pitch -3.914 d0 11.78
+12.5 kmh 54 209 6 205 28 206 0.705 steer -0.32 gas 0.18 roll -0.338 pitch -0.154 d0 18.62
+13.0 kmh 56 209 6 205 36 206 0.655 steer -0.07 gas 0.30 roll 1.102 pitch 0.066 d0 24.45
+13.5 kmh 64 209 1 205 10517 206 0.89 steer -0.14 gas 0.10 roll 3.077 pitch 0.954 d0 30.93
+-- t 259-265
+259.5 kmh 129 209 1 205 7941 206 -27.632 steer -0.01 gas 1.00 roll -136.78 pitch 14.449 d0 238.99
+260.0 kmh 30 209 1 205 10259 206 38.065 steer 0.00 gas 1.00 roll -149.396 pitch -18.372 d0 246.05
+260.5 kmh 29 209 1 205 10259 206 44.309 steer 0.00 gas 1.00 roll 170.723 pitch 14.016 d0 245.77
+261.0 kmh 63 209 1 205 7940 206 1.933 steer 0.00 gas 1.00 roll 171.558 pitch 4.891 d0 246.78
+261.5 kmh 34 209 6 205 6 206 -2.401 steer 0.26 gas 0.95 roll 167.582 pitch -11.327 d0 5.50
+262.0 kmh 19 209 6 205 7 206 6.283 steer 0.71 gas 1.00 roll -43.473 pitch 4.861 d0 3.41
+262.5 kmh 14 209 6 205 8 206 -5.807 steer -0.94 gas 1.00 roll 72 pitch 16.847 d0 2.58
+263.0 kmh 24 209 6 205 10 206 0.623 steer 0.86 gas 1.00 roll -149.501 pitch 28.743 d0 2.37
+263.5 kmh 33 209 6 205 12 206 5.241 steer 0.67 gas 1.00 roll -41.603 pitch 49.982 d0 4.59
+264.0 kmh 33 209 6 205 16 206 3.838 steer -0.21 gas 1.00 roll -11.102 pitch 1.305 d0 7.99
+264.5 kmh 32 209 6 205 21 206 2.445 steer 0.24 gas 1.00 roll 53.698 pitch -1.511 d0 12.55
+-- t 479-482
+479.5 kmh 23 209 6 205 6 206 1.475 steer 0.90 gas 0.98 roll -10.98 pitch 27.342 d0 5.53
+480.0 kmh 13 209 6 205 6 206 2.874 steer 0.93 gas 1.00 roll -147.504 pitch 58.746 d0 3.81
+480.5 kmh 13 209 6 205 6 206 -1.115 steer -0.93 gas 1.00 roll -7.243 pitch 54.321 d0 2.78
+481.0 kmh 11 209 6 205 7 206 -3.588 steer 0.50 gas 1.00 roll -92.68 pitch -4.038 d0 1.69
+481.5 kmh 8 209 6 205 6 206 -4.902 steer 0.99 gas 1.00 roll -161.117 pitch -25.544 d0 2.28
+-- t 565-568
+565.0 kmh 99 209 1 205 2703 206 4.233 steer 0.00 gas 1.00 roll -174.256 pitch -3.423 d0 201.05
+565.5 kmh 25 209 6 205 6 206 -0.066 steer 0.08 gas 0.99 roll 12.148 pitch 1.121 d0 6.61
+566.0 kmh 10 209 6 205 6 206 -0.034 steer 0.27 gas 0.99 roll -159.213 pitch 5.513 d0 5.23
+566.5 kmh 15 209 6 205 7 206 0.987 steer -0.63 gas 1.00 roll 27.727 pitch -0.438 d0 4.40
+567.0 kmh 11 209 6 205 7 206 1.805 steer -0.89 gas 1.00 roll 31.614 pitch -2.317 d0 4.40
+567.5 kmh 15 209 6 205 8 206 0.905 steer -0.83 gas 1.00 roll -29.258 pitch -1.083 d0 5.51
+jump 1 (rows 670-700), the last 0.1 s line before 209 reads 4, per pass (t, kmh, row, 206): [[25.645,343.1,684,-0.062],[195.243,346.6,684,-0.033],[251.999,346.6,685,-0.042],[281.893,343.2,680,-0.015],[336.803,343.2,679,-0.055],[358.914,350.6,684,-0.104],[380.526,342.6,684,-0.041],[402.441,340.5,680,-0.058],[453.422,344.5,683,-0.071],[498.666,337.4,681,-0.132],[525.536,345.3,686,-0.063],[583.2,346.4,682,-0.061]]
+end: "reason=cap"; lap events: 0; collision events car 1: 7233
