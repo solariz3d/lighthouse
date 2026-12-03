@@ -129,3 +129,11 @@ NEXT: chair sends Part 5 to B (free since Part 3) now; B rings the librarian wit
   - So TH is the null case and does not test the rule: nothing to set up, and nothing set (no flick, no brake). It is consistent with the rule. Part 5 (N2-3) must score a-c properly.
 - P's correlation across the two jumps: brake in the air appears only where the body rotates (L-S4). Two jumps, so no cause.
 OUTPUT → NEXT: unchanged — Part 5 is the real test of the jump rule; TH adds the flight constants for a neutral jump (lip pitch +10°, late gas, no brake).
+
+## Heard 12:23, and Part 4b (P): the jack on TH
+His words (brief, 12:23): he fires the jump jack on the newest TH, with a higher aero (stabilizer) setting pulling him down into the landing. So Part 4's "neutral flight" includes the jack and the aero; it is not a bare ballistic jump. What L knows about the jack: `handback/p-l286-jack-track6-C_2026-12-03.md` §0.1 (four jacks, 60,000 N each; held to charge over 2 s; front, rear, left and right firings; the AI's copy cannot fire them today). C found on L-S2 that his launch "has the jack's climb in it" (+9.1° at the lip against the ramp's 7.5°).
+**Part 4b (P, read only, same passes):**
+- per pass, the ramp's own pitch at the lip from the mesh against his velocity pitch (+9.4 to +10.8°): the difference is the jack's climb;
+- the wheels' extension against the body in the last 0.3 s on the ramp and the first 0.2 s in the air: a jack firing shows as the body rising off its wheels, or the wheels pushed down;
+- whether the 09-13 night pass (the newest) differs from the August passes in either, since "the newest" is where he says he jacks.
+NEXT: chair sends Part 4b to P now; P rings the librarian when done. His tune and stabilizer value on TH are asked of him.
