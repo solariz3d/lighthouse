@@ -1312,3 +1312,4 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
   jump, what the model says a car at 590 km/h falling at 4 g does on it, and why four crossings landed. **If the window's bottom
   is too high, that is a builder finding** (the same rule judges jumps in the builder) and it goes to him.
 - **P:** unchanged (his flight on L-S4's first jump).
+- **Added 06:1x:** C's ring was delivered at 06:09 with git-blob d79ec9c3, the file collated above. Nothing changes.
