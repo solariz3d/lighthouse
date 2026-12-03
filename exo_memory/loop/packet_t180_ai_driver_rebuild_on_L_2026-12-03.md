@@ -275,3 +275,45 @@ Track A is not on L, and B was never a builder track. So the first runs are thes
     documented format; C looks it up.
   - Module and offset only in the hand-back. No AC or CSP code or listing into any repo.
 - **The ladder and the sweep wait** for the crash to be understood.
+
+## Collated 04:4x: run 1d (E, git-blob c702aca5), the crash dumps (C, `handback/p-l286-crash-read-C_2026-12-03.md`, git-blob f2589f38), the draw files (B, `handback/p-l286-drawdiff-B_2026-12-03.md`, git-blob da00076c); all read whole
+
+- **Run 1d: no crash in 63.3 s, ended from inside AC** (58.6 s after CSP's load). His word, 04:39
+  (`briefs/t180_export_ai_line.md`): "the car is bricked but it went over 40 seconds". **The run 1c registration is NOT MET either
+  way:** no crash, and no 180 s.
+  - What is in hand: two crashes with the local car at 21.4 and 32.7 s after load; two clean runs of his installed car at 30.5 and
+    58.6 s. A lean toward the local car, not the registered test.
+  - The `KN5MMF_BS` warning came at 33.4 s and nothing crashed for 29.5 s after it. So that line alone does not crash the game.
+- **C: both crashes are one fault.** An access violation reading 0xFFFFFFFFFFFFFFFF on the main thread, in CSP's own dll (`dwrite.dll`
+  in the AC folder: "Custom Shaders Patch for Assetto Corsa", 0.2.11.0), at +0x11CB614 and +0x11CB617, with the same 11 CSP return
+  addresses under it in both runs, eight CSP frames inside AC's render call. The dumps cannot say what CSP was drawing. The
+  librarian's inference that "DWrite" is CSP holds. Launch286's `race.ini` lacks nothing of his own file.
+- **B: the local car draws with the head's `extension/`, against the installed model.** That folder adds what his installed car has
+  none of: a cockpit display script that draws DirectWrite text into three off-screen canvases with two fonts loaded from files, a
+  render camera that draws the scene a second time 40 times a second, and two effect scripts; `ACTIVE_FOR_LOD` goes from 256 to 1.
+  Five mesh and node names those scripts look for are not in the installed model. Every other draw file is byte-equal or differs by
+  the rename.
+- **A reader subagent's web search** (`research/csp_crash_public_reports_2026-12-03.md`): nothing public matches the crash. A
+  third-party archive of CSP's changelogs lists, after 0.2.11, "custom DWrite fonts no longer crash when pointing to a non-existent
+  directory" and "rare crash related to caching for car physics scripts". Leads, not findings.
+
+## Ruled 04:4x: run 1e, the local car with the installed car's draw files
+
+- **B builds the split it proposed (its §3):** a second local car, the run-1b car `carout/b_d691_t180_ai` with its `extension/` and
+  `skins/` replaced by the installed car's, and nothing else changed (the head's `data/` scripts and the run-1b driver stay). Its own
+  folder; the run-1b car is kept. B shows the file list that differs, by sha, and runs its SDK-name and parse checks on what changed.
+  - B also reads, in the head's display script, how the two font files are found (a path built from the car's folder, or fixed).
+    One sentence in the hand-back; no car code.
+- **A exports F1 and the seven with the builder's asphalt now** (AC is closed, both slots free at 10:4xZ).
+- **Run 1e (E):** F1 with asphalt, B's new car as car 1, `AI_LEVEL=80`, LAPS 15, CAP_S 900, his own video settings. He drives car 0 as
+  he likes.
+- **Registered before run 1e:**
+  - **if AC is still up 180 s after CSP's load, the cause is in what changed:** the head's draw files, or, less likely, the blank
+    road surface together with them (runs 1c and 1d stayed up 30 and 59 s on the blank surface). The local car then runs with the
+    installed draw files from here on;
+  - **if AC crashes at the same site** (C's reader on the new dump: +0x11CB614 or +0x11CB617, the same path), the head's draw files
+    are cleared. The next split is then the cold caches: the same run twice with AC's new cache files left in place between them
+    (the web reader's lead);
+  - a crash at a different site is a new fault and is read before anything else runs;
+  - if he closes it before 180 s, it scores nothing, as runs 1c and 1d did.
+- **After run 1e, whichever way:** B builds the gear hold (its §4, with its three registered lines) into the sweep car.
