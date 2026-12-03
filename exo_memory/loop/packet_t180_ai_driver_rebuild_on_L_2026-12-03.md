@@ -2089,3 +2089,46 @@ Read from E's run folder (`C:/consonance-scratch/e-l286/runs/run9-jump*`), AC no
 - **Placing it in his track's `ai` folder for a run is his call** ("Ruled 06:1x: L-S1 is driven with NO AI line": "A file in his
   track's `ai` folder is the last resort and is put to him first"). E's harness would place it and remove it, and compare the
   folder before and after, as on every run tonight.
+
+## Collated 06:5x: B's hook for C's part, when a flight ends, and B's call on L-S1's lip (B, `handback/p-l286-runup-B_2026-12-03.md`, sections "ADDED 12:4xZ (2)", "ADDED 12:5xZ (3)", "ADDED 12:5xZ (4)" and "Moved 12:5xZ"; git-blob 2530481a at room 0a65c179a, 444 lines; lines 236 to 444 read whole; the ring's digest 3f2e2d89 was an earlier state of the same file)
+
+- **The hook:** C's provisional hook is adopted by B as the hook. `flightStep(dt, row, inFlight, gas, brake, steer)` returns gas,
+  brake, steer and is the driver's last step; `flightApply(dt)` runs after the controls and may write the clutch and channels
+  210 to 219. **Three rules by B:** the stuck checks and the tow are not the part's; channel 209 stays the driver's (the part's
+  own state goes on 211); "through the settle" is the part's own phase, bounded by its 3 s cap.
+  - **B read C's part whole, and its fit check ran after AC closed:** C's part fits the run-up car's and the drift car's sources
+    with no edit (parse, names, `selfcalls.js`, `profcalls.js`, a new `modcalls.js`: 0 problems on both). Not checked:
+    behaviour.
+- **When channel 209 leaves 4:** at the CSV's last air row, or at contact if that comes first. **Measured by B on run 9's first
+  attempt:** mode 4 ended at the landing row with no wheel loaded, **0.075 s before the first load** (the librarian's arithmetic
+  said about 0.07 s). In that stretch the driver drives as on the ground: the gas falls with the landing's target (0.39 held in
+  the flight, 0.16, then 0 with brake 0.88 at contact), and the pull to the line steers (a roll input in the air).
+- **B's answer on the wanted extent: it follows, as its own car.** Designed, not built: a flight state that starts at the lip,
+  holds while no wheel is within 0.45 m whatever the row, and ends at contact or 3 s, with one log line a flight; B would
+  credit the no-ground timer with the flight's time. **Registered by B for its first run:** "1. Channel 209 leaves 4 while all
+  four wheels' `lk` read 0 and the flight is under 3 s old. 2. Channel 209 stays at 4 in a sample where any `lk` is above 0.5,
+  more than 0.05 s after that load first shows. 3. A flight's end line reports `cap` on the ladder's 30 m jump, where flights
+  last under 1 s."
+- **B's call on the librarian's L-S1 table: leave the dip and the step as they are for the first L-S1 run.**
+  - The dip is the climb pass working. **Run 9's first attempt shows the car follows that climb** with a steady 7 to 8 km/h
+    under the target (735.1 against 742.4; 798.6 against 806.2 at row 1784) on a gas command of 0.38 to 0.39. B expects about
+    549 km/h at L-S1's lip at 0.60.
+  - The step is the named cost; a softer landing belongs to the settle in C's part.
+  - **Registered by B for the first L-S1 run:** "1. car 1 leaves L-S1's lip under 527 km/h at any skill from 0.60 to 0.70, or
+    more than 15 km/h under channel 204 there; 2. from touch-down to 300 m after it, car 1 has any wheel outside for more than
+    0.5 s, a stuck line or a tow. **If 2 fires** and the brake command was at 1 at touch-down, the step is the cause, and the
+    fix is a release ramp after a flight: in C's settle first, or in the reader."
+- **B's working folder is now `C:\consonance-scratch\b-l286\`** (2,774 files, 2,461 MB, the same before and after; the two cars'
+  hash lists unchanged). B names one more temp folder, not its own: the four real exports its "identical where no flight"
+  check reads. **The librarian copied those** (`out/` and the small tools, 28 MB) to
+  `C:\consonance-scratch\a-l286-exports-mirror\` at 06:52.
+
+## Ruled 06:5x: where the flight extent goes, and B's call accepted
+
+- **B's call on L-S1's lip is accepted.** The first L-S1 run is driven with the dip and the step as they are, and B's two lines
+  are scored beside (j1) to (j3).
+- **The flight extent is built on `carout-pbrunup`, beside the drift car, as its own car,** with the no-ground timer credited as
+  B prefers. Why beside: the drift change has a stop rule that reverts it, and the extent must not ride on a car that may be
+  reverted. When both have passed, B joins them.
+- **C rebuilds the R0 car on `carout-pbrunup` with B's hook now.** R0, R0b and R1 do not need the extent: the press ends at
+  0.16 s and the burst at 0.20 s, before the last air row at about 0.25 s. **R2 (the controller) runs on the extent car.**
