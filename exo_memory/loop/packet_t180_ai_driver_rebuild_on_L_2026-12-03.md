@@ -1771,3 +1771,21 @@ specifically the first on in the lap, im sure we have some replay to go off of, 
   as much, never sooner. Left as it is.
 - **The first L-S1 run's conditions, as they stand:** the lip CSV (met); the app, now `6da3c7ced7f24d3c` (met); run 9's line (a)
   (open, on B's run-up car). The sweep is 0.60 / 0.05 / 0.70, LAPS 3 ("Ruled 06:2x ... brackets his own pace").
+
+## Collated 06:2x: L-S4's lips with his windows, and the model's speed beside his (A, `handback/p-l286-ls4-driven-A_2026-12-03.md`, ring's git-blob 1526b997, now 74ee5818 at room 9e9ab9b24, 170 lines; lines 81 to 170 read whole, lines 1 to 80 unchanged since the version collated above, by `git diff`)
+
+- **The file to drive on L-S4:** `C:\consonance-scratch\a-ls4\ls4_driven_lips.csv`, sha256 `3211ffd5395aa787` (the librarian's own
+  `sha256sum`: the same). At each of the five lips the floor and ceiling columns carry his lip speed ± 5% with `holds` 1
+  (459.3 to 507.7; 315.6 to 348.8; 378.7 to 418.5; 306.3 to 338.5; 316.6 to 350.0 km/h). 0 rows with `holds` 0. The speed column
+  is the base's, so the lap is still 72.346 s. B's three conditions hold. `ls4_profile_driven.csv` (a same-bytes copy) is
+  deleted by A; the base `ls4_driven_profile.csv` (`4651dc50`) is kept.
+- **The model's speed beside his, by tenths of his lap** (A's `vshim.js`; each of his 855 points takes the nearest CSV row's
+  speed, p50 0.9 m away): **the model is above him in every tenth, by 132 to 344 km/h.** Furthest above him at single points:
+  52.65 s (888.8 against 396.2), 33.81 s (635.3 against 208.4), 66.98 s (604.9 against 193.4). The model is under him on 4 of
+  855 points (jump 2's landing, where his speed rose in the air).
+  - **Worked by the librarian from A's table:** his speed is 0.53 to 0.68 of the model's in each tenth (mean 0.61; the lap
+    ratio is 0.63). **So the gap is spread over the whole lap; it does not sit in a few places.**
+  - A's own reading, inferred: "Its car takes more speed in every kind of road than he does, or he drives well under the limit
+    everywhere. This check cannot tell which."
+- **For the L-S4 run when its turn comes (a default, decided after L-S1's first run is read):** `ls4_driven_lips.csv`, a sweep
+  around his pace as on L-S1.
