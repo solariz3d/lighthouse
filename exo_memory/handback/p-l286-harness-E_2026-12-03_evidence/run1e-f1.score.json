@@ -1,0 +1,148 @@
+{
+ "end": "NO END LINE",
+ "started": true,
+ "start_tries": 2,
+ "chunks": 59,
+ "aiLevel": 0.64,
+ "square_law": {
+  "want": 0.64,
+  "got": 0.64,
+  "within_0_001": true
+ },
+ "skill_from_load_line": 0.61,
+ "profile_lap_s_at_skill": 21.52,
+ "car1_laps": [
+  {
+   "lap": 1,
+   "s": 12.582,
+   "at_t": 24.146
+  },
+  {
+   "lap": 2,
+   "s": 44.694,
+   "at_t": 68.838
+  },
+  {
+   "lap": 3,
+   "s": 22.878,
+   "at_t": 91.716
+  },
+  {
+   "lap": 4,
+   "s": 22.913,
+   "at_t": 114.626
+  },
+  {
+   "lap": 5,
+   "s": 22.916,
+   "at_t": 137.542
+  },
+  {
+   "lap": 6,
+   "s": 23.052,
+   "at_t": 160.595
+  },
+  {
+   "lap": 7,
+   "s": 25.456,
+   "at_t": 186.05
+  },
+  {
+   "lap": 8,
+   "s": 22.852,
+   "at_t": 208.901
+  },
+  {
+   "lap": 9,
+   "s": 22.852,
+   "at_t": 231.749
+  },
+  {
+   "lap": 10,
+   "s": 22.848,
+   "at_t": 254.599
+  },
+  {
+   "lap": 11,
+   "s": 22.851,
+   "at_t": 277.447
+  }
+ ],
+ "laps_1_to_N": {
+  "n": 3,
+  "min": 12.582,
+  "max": 44.694,
+  "mean": 26.718
+ },
+ "laps_after_N": {
+  "n": 8,
+  "min": 22.848,
+  "max": 25.456,
+  "mean": 23.218
+ },
+ "over_3x_profile": [],
+ "closest_car0_to_car1_in_measured": {
+  "d": 2.14,
+  "t": 27.841,
+  "car1_prog": 1966.982,
+  "car0_kmh": 65.6,
+  "car1_kmh": 144.357
+ },
+ "car0_within_5m_in_measured": true,
+ "measured_window_t": [
+  1,
+  91.716
+ ],
+ "car1_measured": {
+  "samples": 892,
+  "kmh_max": 370.2,
+  "ratio_min": 0.004,
+  "ratio_max": 1.611,
+  "under_0_9": 171,
+  "gas_max": 1,
+  "gas_at_1_samples": 135,
+  "lat_abs_max": 5.934,
+  "wheels_out_max": 0,
+  "off_valid_samples": 0
+ },
+ "car1_after": {
+  "samples": 1954,
+  "kmh_max": 370.4,
+  "ratio_min": 0.007,
+  "ratio_max": 0.992,
+  "under_0_9": 31,
+  "gas_max": 1,
+  "gas_at_1_samples": 4,
+  "lat_abs_max": 0.384,
+  "wheels_out_max": 0,
+  "off_valid_samples": 0
+ },
+ "car1_events_measured": {
+  "takeoff": 4,
+  "landing": 4,
+  "neutral_throttle": 2,
+  "neutral_throttle_end": 2,
+  "collision": 24,
+  "stall": 1,
+  "stall_end": 1
+ },
+ "car1_events_after": {
+  "collision": 2,
+  "takeoff": 2,
+  "landing": 2
+ },
+ "csp_ai_lines": 3,
+ "csp_ai_first": [
+  "f51  28bc ✅ [Lua: car_cphys] T-180 local AI: drives by the speed profile from car data t180_profile_e_l286_f1.csv (1491 rows, closed, skill 0.61)",
+  "89b6  2d18 ✅ [Lua: car_cphys] T-180 local AI: stuck (no ground) at row 583; towing to row 583",
+  "a8f4  28bc ✅ [Lua: car_cphys] T-180 local AI: tow dropped after 8 s at row 583"
+ ],
+ "csp_stuck": 1,
+ "csp_tow": 1,
+ "csp_tow_lines": [
+  "89b6  2d18 ✅ [Lua: car_cphys] T-180 local AI: stuck (no ground) at row 583; towing to row 583",
+  "a8f4  28bc ✅ [Lua: car_cphys] T-180 local AI: tow dropped after 8 s at row 583"
+ ],
+ "csp_resize": [],
+ "csp_crash": []
+}

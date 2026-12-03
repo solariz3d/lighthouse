@@ -1,0 +1,18 @@
+== CSP log: load, crash, resize, the app's reload, B's driver
+623:    f51  28bc ✅ [Lua: car_cphys] T-180 local AI: drives by the speed profile from car data t180_profile_e_l286_f1.csv (1491 rows, closed, skill 0.61)
+636:   117d     M 💬 Loading finished in 4 seconds
+671:   89b6  2d18 ✅ [Lua: car_cphys] T-180 local AI: stuck (no ground) at row 583; towing to row 583
+672:   a8f4  28bc ✅ [Lua: car_cphys] T-180 local AI: tow dropped after 8 s at row 583
+675:  47e5d     M 🚀 Reloading Lua script [App: E L286 harness]: 3214.00 μs
+== CSP log: last 8 lines
+  47ede     M ✅ Extended replay: `EXT_PERCAR_v7:1` compressed from 1019 KB to 341 KB, total frames: 9665
+  47ede     M ✅ Add bytes: EXT_EXTRASTREAM_v1, 106 bytes
+  47edf     M ✅ Add bytes: EXT_EXTRASTREAM_v1, 23592 bytes
+  47ee1     M ✅ Add bytes: EXT_EXTRASTREAM_v1, 29299 bytes
+  47ee1     M ✅ Add bytes: EXT_EXTRASTREAM_v1, 149 bytes
+  47ee1     M ✅ Add bytes: EXT_EXTRASTREAM_v1, 31 bytes
+  47ee1     M ✅ Add bytes: EXT_EXTRASTREAM_v1, 31 bytes
+  47ee1     M ✅ Replay extra recorder: closing
+== AC log: last 2 lines
+km_per_liter: 1461.846924 lap_eval: 0.001020  , evaluator: 0.002110 (guess: 30.000000), length:1490.964600
+CLEAN EXIT
