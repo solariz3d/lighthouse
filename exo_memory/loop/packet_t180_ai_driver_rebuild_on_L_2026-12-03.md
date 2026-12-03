@@ -2757,3 +2757,7 @@ TIER: check it — seen at once: yes; cheap to undo: yes.
   fewer than 3 straight windows, the line is not decided.
 - **For B, a slip to mend:** the SOURCES line of `p-l286-damp-B_2026-12-03.md` §2 names L-S1's file by the track's real name.
   Replace it with the label and commit. **For the chair's scan before any push of room main:** the name is in unpushed history.
+- **Added 07:2x:** E's ring for the first L-S1 run was delivered at 07:23 with git-blob 6e47b01c, the version collated at 07:1x
+  (the file's first 1,948 lines still hash to it; tested in the command that wrote this line). Its question, whether a second
+  L-S1 run goes before the drift runs, is answered by "Ruled 07:2x" and "Ruled 07:2x (2)": after the three 2b runs, on the
+  merged car.
