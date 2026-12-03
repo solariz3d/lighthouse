@@ -148,3 +148,9 @@ Hand-back `handback/p-d677-t180-internal-P_2026-11-24.md` (git-blob 25c8a5f7, re
 - 2026-12-03 05:59 (L), on jumps, after the read of what moves the AI car in the air: "well see, this is a hard equation to get right, the aero is dictated by the flight control setting in tune, as well, the turbine when pressed pushes the car down in the air, with the right aero and modulating the turbine, that is how you get the right feel for each jump. Usually each track with jumps makes you lock in an aero setting, then if it needs, you use the turbine to modulate your pitch to land as smooth as possible"
 - 2026-12-03 06:00 (L), on jumps, two lines: "the [L-S4] jumps are a pain, specifically the first on in the lap, im sure we have some replay to go off of, you can see my technqiue for the jumo" then "jump" ([L-S4] stands in for the track name he typed; another author's track, name in the local key.)
 - 2026-12-03 06:03 (L), where the jump is: "the jump is like within the first 10-20 second of [L-S4] lap btw"
+
+**His words, 2026-12-03 06:39** (in answer to the table of his L-S4 lap against the model's, and "If you remember what's at 52.7 seconds into a [L-S4] lap, that would tell us a lot"; the track's name replaced by its label):
+
+> "to the [L-S4], the reason i am slower is because the track has very low grip friction values that slows you down, i think the model cheats that track"
+
+And at 06:38: "back work duties called but i am back"
