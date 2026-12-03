@@ -2483,3 +2483,68 @@ yet rung). The rest of that section stands, except that the capped-grip lap move
 - **Asked of him:** on the oval run, a look from behind as on L-S1. His eye found this; the recorder at 0.1 s did not flag it.
 - **Added 07:0x:** E's ring for run 9 again was delivered at 07:08 with git-blob 53727a7e, the version collated in "Collated
   07:0x: run 9, both attempts". (b)'s measure was ruled there (the whole-flight fit).
+
+## Collated 07:1x: four hand-backs read whole ahead of their rings (each tested unchanged in the command that wrote this)
+
+**Track 6, the replica of L-S2's jump (A, `handback/p-l286-track6-A_2026-12-03.md`, git-blob 57e31bbc, 62 lines):**
+- Built from the builder's own pieces and exported: `C:\consonance-scratch\a-ladder\out-six\ladder_6_replica\` (CSV sha256
+  `66fd0bf46a7ba7b2`, AI line `64bb7e0c113aed63`, a pit lane with all 4 boxes on it). Its geometry is in A's LOCAL note only.
+- **How close:** the lip's pitch and the landing road's pitch equal P's note (7.46° and −10.35°), the gap and the drop to
+  0.01 m; the landing road within 0.39 m over its first 140 m; the ramp within 0.16 m over its last 40 m (1.87 m off at its
+  start, 100 m and more before the lip).
+- **The builder's jump rule gives this jump NO window** ("no take-off speed lands on the landing road"), and the CSV carries
+  813.4 km/h at the lip. **His own 452 km/h is outside every window a single fall would give** (at his 3.51 g: 533.8 to 650.3).
+- **A's reading, checked against P's table:** he left on a path of 9.09°, steeper than the 7.46° ramp, and rose about 8.9 m; a
+  point falling at 3.51 g off that lip rises 3.86 m (5.71 m off 9.09°); his speed clears the gap only if the fall is at most
+  2.52 g (3.02 g off 9.09°). **"The point model is what's wrong for it."**
+- **Set beside it by the librarian (arithmetic on A's and P's figures, done here):** a path 1.63° steeper than the ramp at
+  452 km/h is about 3.6 m/s of climb the ramp did not give; and a rise of 8.9 m from 19.8 m/s of climb is a fall of about
+  2.25 g on the way up, against 3.51 g over the whole flight. **His word at 06:53: he needed the jump jack on the ledge.**
+  inferred, not shown: the jack is the 3.6 m/s, and the fall is not one number through a flight.
+
+**The first L-S1 run (E, `handback/p-l286-harness-E_2026-12-03.md`, section "ADDED 13:1xZ", lines 1877 to 1948, git-blob 6e47b01c):**
+- **AC placed the AI car with no line and did not crash. Car 1 drove 138.8 s and 16.0 km,** within about 2 m of the CSV's line
+  (the furthest 3.94 m; 10 of 1,469 samples over 3 m; no wheel outside), through all three upside-down stretches, holding its
+  target speed within 10 to 20 km/h. **It did not reach the jump** (row 17940; the record ends at row 15846).
+- AC's log there: "NO PIT LANE FOUND", "TRACK LENGTH: 0.000000"; car 1 started 2.86 m off the line (inferred: in a pit box).
+- **Scored by E:** the librarian's 06:5x line WRONG (as in the librarian's own pass). (j1), (j2), B's two lip lines: NOT TESTED.
+  The 0.60 lap line: not decided (no lap completed). (e2): not settled.
+- **(j3) FIRES as E measured it, by wheel load:** on all three inverted stretches no sample has a loaded wheel, **yet the car
+  held the line within 1.39 m and channel 209 stayed at 1.** The wheels of a hover car read no load upside down.
+
+**His forward and braking g (P, `handback/p-l286-fwd-brake-P_2026-12-03.md`, git-blob 7a531562, 84 lines):**
+- **Forward:** L-S1 3.1 g at 300 to 350 km/h, falling to 1.5 g at 750 to 800; L-S4 4.3 to 4.4 g at 150 to 300, 1.5 g at 500 to
+  550. Each band's 95th percentile is within 0.1 to 0.3 g of its most: he is on full thrust.
+- **Braking:** L-S1 −4.9 to −8.3 g where the brake is pressed; L-S4 −3.8 to −5.7 g in every band but one (−10.7 g, one
+  stretch). The seam of the L-S4 lap and its landing points are left out (P's own correction).
+- **Beside it, from this packet:** the model brakes at up to 79 m/s² (8.05 g); car 1 braked at 29 to 33 g on run 8.
+
+**B's two lines after run 9b (B, `handback/p-l286-run9b-B_2026-12-03.md`, git-blob 7fa5c8a8, 71 lines):** both fired as worded and
+B rules both wordings wrong, its own; **neither is re-scored on run 9b.** Reworded for the next jump run, verbatim:
+- run-up line 1: "a. channel 204 is under 786.9 **within 100 m of the lip** (rows 1701 to 1801). b. 204 **falls by more than
+  25 km/h from one sample to the next** anywhere from row 1501 to the lip. c. in a flight sample (209 = 4), 204 is not
+  808.3 ± 0.5 (unchanged)."
+- air line 2: "it is wrong if channel **202** (the command) is above 0 in any flight sample (209 = 4). The column is not the
+  measure."
+
+## Ruled 07:1x
+
+- **Track 6's lip carries his window, as L-S4's lips do:** A re-writes the CSV with 429.4 to 474.6 km/h (452 ± 5%) at the lip.
+  The model's 813.4 km/h is not driven there.
+- **C, before the first run on track 6 (TIER: check it):**
+  1. is the 3.6 m/s the jack (C has read the jack: its force and how long it acts);
+  2. the fall through a flight from the car's own parts (the wing at a stabilizer setting, the speed, the body's angle), set
+     against his 2.25 g up and 3.51 g overall;
+  3. **registered by C before the run:** where car 1 comes down on track 6 at his lip speed, with the AI's car as it is today
+     (no jack, its own stabilizer, the jet halved in the air): short of the landing road, on it, or past it.
+- **(j3)'s measure, restated by the librarian AFTER seeing the run, and marked as that:** "ground under it" is read from the
+  driver's own rays (channel 209 never 4 outside the jump) and the distance from the line (under 3 m), not from wheel load.
+  **The first run is recorded as: fires as measured by load; holds by 209 and the line.** It is not counted as a clean hold.
+- **A, now (P's table is in):** the three-cap lap of L-S4. **The registered measure is his MOST by band, as registered,** the one
+  −10.7 g stretch included; the 95th percentiles are run beside it and shown, not scored.
+- **The second L-S1 run:** it waits for E's read of the wiggle. **If that read finds the wiggle on L-S1 and not on our own
+  tracks, the next run is L-S1 again on the same car,** with every-frame samples on the ground, left open to the jump.
+- **B's rewordings are accepted for the next jump run.**
+- **Named for P9, not ordered:** the AI car's brake has no ceiling either (29 to 33 g against his 4 to 8).
+- **For him:** the builder's jump rule would call L-S2's jump undrivable. That is a finding about the rule in the released
+  builder, beside his open call on it.
