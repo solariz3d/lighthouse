@@ -162,3 +162,23 @@ do, it is in a way in my view scaffolding eating up our resources."; then "tell 
   - the 13 mutant anchors that reach into comment text (C §6.5), B4 among them;
   - the timing rows under the hold only at a release (item 6); the ELYSIUM double export (271 s); the 11 headless-Chrome rows (770 s).
 - **First measured time of the short suite:** the next landing that runs `npm test` whole. Until then "about 22 minutes" is inferred.
+
+## Ruled 05:2x: rule 4 against the reader's point (`research/mutation_testing_at_scale_2026-12-03.md:10-13`, `:52-53`), read against the wording above
+
+- **The reader's point, as written there:** rule 4's count "cannot see" a change to a shared helper, "because it is defined by the same
+  direct-touch rule". The reader marked it inferred, and unchecked against this file's wording.
+- **Checked against the wording, it is half right.**
+  - **Rule 3's count does see the gap.** It is "sets that failed and that rule 2 had not selected", read from the WHOLE run, which
+    runs all 43 sets. A helper change that kills a skipped set's test shows there as a failed set that rule 2 had not selected.
+    That is the case the count was written for.
+  - **The older count at `:71-73` does not see it** ("changed source files whose set did not run"): a shared helper has no set, so
+    that count reads 0 whatever the helper did. It was registered with the closure wording, which was withdrawn at "Ruled 01:5x".
+    **It is withdrawn with it.** Rule 3's count is the one count.
+  - **Rule 4 has no support and no reason left.** No source the reader opened retires such a run, and five clean releases cannot
+    show that a rare case is absent. Its reason was the cost of a whole run on L or D; since "Added 02:3x" the run is GitHub's weekly
+    job and costs neither machine anything.
+- **RULED: rule 4 is withdrawn. The weekly whole run stays for good,** and rule 3's count is read from it after each release. The
+  rule's falsifier is rule 3's count itself: a set that fails there and that rule 2 had not selected gains the file that flipped it,
+  and three such sets in a quarter mean "direct" is too narrow and the selector goes back to a wider reach.
+- **Still owed before the count can read clean:** the two control time caps on GitHub's runner (3 of the last 5 weekly runs were red
+  on them). Named in "Added 02:3x"; a small lap, not dispatched.
