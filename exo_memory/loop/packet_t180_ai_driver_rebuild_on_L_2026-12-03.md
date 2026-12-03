@@ -3050,3 +3050,22 @@ The run exited 0 with 0 collisions; AC was closed at 07:38 by tasklist.
   the seam is read first (the CSV's and AI line's last and first rows on 2b, and what the located row and the offset's rate
   do across the wrap). The hold test stays designed and not built. B's to read next session.
 - Car 1's wheel travel on these windows: 0.46 / 1.12 mm (p50 / max), now at micrometre steps.
+
+## Collated 07:4x: E's scoring of the rate car on 2b, and one figure of the librarian's corrected by it
+
+E, `handback/p-l286-harness-E_2026-12-03.md`, "ADDED 13:4xZ: run 2" and "Where I stopped" (lines 2249 to 2323 read; the first
+2,344 lines tested at git-blob c2effe02).
+- **E's scoring agrees with "Seen 07:39" on every line:** the librarian's under-8.18° line FAILS (14.7°); R2 and R2-median
+  fire; R1 holds; R3 fires; the fits are weak (law R² 0.41, path 0.70). The six windows: 1.56, 0.83, 4.10, **14.70**, 0.75,
+  3.18°. E: "One window keeps the old swing, at the same place and time as run 1's largest: 84.2–85.2 s, lap 5, rows 1660–110
+  (across the lap line)."
+- **CORRECTED, the librarian's wheel-travel figure in "Seen 07:39"** ("0.46 / 1.12 mm"): that was a different field of the
+  tool's output, read without knowing its unit. **E's figure is the one: 3.0 / 3.7 / 4.1 mm** (p50 / p90 / max, every frame,
+  to the micrometre), against his 22 / 93 mm.
+- **No put-back, tow, stuck or jump line in the CSP log,** on the first car whose detector runs each step. So run 2 counts as
+  one change from run 1.
+- Against his bar: car 1's median 3.18° is about 3× his 1.0°, and was about 13× on run 1. D1 is −81.6.
+- Restore SAME and SAME (234 of 234; 36,958 of 36,958); AC ran 13:34:59 to 13:37:37Z, clean exit; acs.exe 0 after.
+- E struck its own run-9b "no put back line" hold as untested, from B's catch.
+- **Every pane has closed out** (A, B, C, E and P by their status lines at 07:39; each stop note is the last section of its
+  newest hand-back). Nothing is running.
