@@ -127,3 +127,6 @@ From P6 (`handback/p-d693-p6-lib_2026-12-03.md`):
 - **Runs wait for Content Manager to close** (the guard; asked of him).
 OUTPUT → NEXT: changed — the gate and the exports disagreed on the pit line; a test-only pit line closes it without touching the builder.
 NEXT: chair sends A the test pit lines now; P4 starts when A rings them in and CM is closed.
+
+## His word, 13:28: "try to work until around 11pm, unless you finish first of course then you can stop."
+The D693 runs and builds go on until 23:00 at the latest, or until done. Content Manager must be closed for any AC run. At the end: a handoff for him, the replays and pictures of the key runs, and the push of everything.
