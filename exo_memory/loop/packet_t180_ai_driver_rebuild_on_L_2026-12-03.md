@@ -3128,3 +3128,25 @@ withdrawal of −9 it carries is collated in "Collated 07:3x (2)".
   expected to change a ruling.
 - The librarian pushed this close itself, a fast-forward of room main, after scanning the unpushed range for keys, mail
   addresses and the three track names; the chair is told.
+
+## Collated 07:4x (4), after the close: A's answer to C's question, and the stop notes read
+
+Read after "Closed 07:45"; one finding changes what the handoff says is owed, so it is written and pushed.
+- **A, `handback/p-l286-closeout-A_2026-12-03.md`, git-blob f9161e44, 62 lines; read whole** (ring delivered 07:48, same digest).
+  **The pit-lane export adds nothing within 2 m under the car's line at the ledge's gap or its landing lip.** A ran a vertical
+  ray 2 m down from the line's own points against every physics mesh of both exports, at s 1796 to 1802 and s 1850 to 1860:
+  identical at all 11 points, and nothing within 2 m from 1801 to 1855. The lane is on the first straight, 180 m to 1,620 m,
+  more than 180 m before the lip.
+  - **So C's inferred cause for the ledge's three falls is not supported:** no surface was added near the gap for the suction
+    to reach. That the falls split by export stands as C measured it; **why is open again.** What differs between the runs
+    besides the export is the car (`carout-fx` against `carout-pbrunup`), and C read their commands in the air as the same.
+  - A's stop note: nothing owed; not run: an AI-line load replay for L-S1 (it needs a copy of that track's model), a pit-line
+    writer (his call). Two builder findings for him stand (a pit-lane join between two road samples is refused; `speedProfile`
+    ignores the per-piece grip).
+- **P's stop note** (`handback/p-l286-wiggle-his-P_2026-12-03.md`, git-blob 77ba2da8, lines 85 to 109 read; ring delivered 07:46,
+  same digest): nothing owed by P on L286. **L288 is not done:** "Ruled 05:4x"'s one change to `ci-shards`, its push and the
+  slice's re-run were gated on AC being closed; `ci-shards` 4d9ff48 is on origin as pushed; nothing merges.
+- **B's and C's close-out rings** (delivered 07:46, git-blobs 02d1ae0a and d20f610c) carry the versions whose stop notes were
+  read at 07:36 and collated in "Collated 07:3x (2)". B's ring of 07:34 (git-blob 8ec54d07) equals the file's first 365 lines.
+- The other rings delivered after the close (E's two for run 1, B's four, C's two, A's three-cap lap) each carry a version
+  already collated; none changes a ruling.
