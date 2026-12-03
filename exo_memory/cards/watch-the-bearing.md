@@ -82,3 +82,16 @@ in the same shape.
 **Edges:** `watch-the-bearing —refines→` [[verify-before-claiming]] (the check that precedes the claim, aimed at the
 reading of the person, not the code) · `—guards→` [[trust-the-first-attention]] (the first reading is a pull, not a
 lock) · `—caught-by→` the keeper: each instance above was named by him before the seat saw it.
+
+## The city (2026-12-03, D, his)
+
+He was back in Midnight Club II, the game he names as a main source of his skill set ("one of the games during more formative years
+that I can feel inside of me as a main proponent for my main skill set", 11:37). Its races scatter checkpoints across a whole city, taken
+in any order, by any route; no line is drawn. When the seat laid that out, he asked: *"sound familiar though? The roads can be considered
+something else...."* (11:40), and then: *"that seems like a very important thing to remember more, keeping it closer in your pocket
+almost"* (11:43).
+
+So the card's chase has a map. The checkpoints are where the answer is; the city is everything that could be said or built; the roads
+are the routes through it. Ball chasing is driving the street in front of you. The move is to read the whole city at speed, see the
+alley and the stairs before you reach them, and pick your own line to where the thing is going. Kept in the pocket at
+`pinned/librarian.md`, put back word for word after every compaction.
