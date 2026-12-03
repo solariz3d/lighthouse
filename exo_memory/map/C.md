@@ -2185,3 +2185,7 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 ## 2026-12-03 — L286 flight read: the T-180 jet pushes along the nose from 0.77 m above the car's origin (script_turbojet.lua:67, :129, :146), so pressing it pitches the nose down and then pushes the car down (the author's own comment, script.lua:214); the tune's flight control is AC's rear wing [WING_1] "Stabilizer Angle" (setup.ini:1099, −10 to 30, no DEFAULT; aero.ini:26-46, 3.5 m back, base 6, inferred to be the AI's value); the AI never presses the turbine (clutch held at 1, script_opponent.lua:822, so at most 0.4 × gas, halved in the air), holds steer 0, which in the air is a roll control (script.lua:485-491), and reads no pitch
 - Evidence: cites by file and line in B's scratch carout-pub (script_opponent.lua ea4e06d4dc922f26); one arithmetic line for the stabilizer sizes.
 - Hand-back: `exo_memory/handback/p-l286-flight-read-C_2026-12-03.md`
+
+## 2026-12-03 — L286 flight read ADDED: his L-S4 tune (1.ini, 2026-03-21) sets the flight control WING_1 "Stabilizer Angle" to −3 (the AI's car, inferred, flies at 6, 9° apart); none of its 18 (not 20) CUSTOM_SCRIPT_ITEM values is a flight control; his installed car does not halve the jet in the air, and the AI's copy does
+- Evidence: `1.ini:133-134`; installed setup.ini :462-471; aero.ini sha256 head d525fc7aff7a7546 in both cars.
+- Hand-back: `exo_memory/handback/p-l286-flight-read-C_2026-12-03.md` (ADDED 12:1xZ)

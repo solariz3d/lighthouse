@@ -109,3 +109,47 @@ stabilizer steadies the pitch or feeds it, is not read. The check is run 8's pit
   also a nose-down turn.
 
 BASE: none (reads only; no repository changed but this room's hand-back)
+
+---
+
+## ADDED 12:1xZ: his L-S4 tune. The flight control is WING_1, and he set it to −3 (the AI's car flies at 6, inferred)
+
+This answers the chair's order of 12:05:10Z, "Ruled 06:0x, at his word: his own flight over L-S4's first jump" (packet :1203,
+librarian 9767384).
+- I opened ONE of his tunes, his L-S4 tune on L, `1.ini` (1,352 B, 2026-03-21, sha256 head 3cbdd7bcdc932674). Its path is the one
+  the local key names for L-S4. Read only; his other tunes stay unopened.
+- To map it I read his installed car's own data, unpacked by B into `<B's scratch>\l286\acd\installed_data\`.
+
+**The answer:**
+- **The flight control is `[WING_1]`, and he set it to −3.** checked: `1.ini:133-134`.
+  - **It is no CUSTOM_SCRIPT_ITEM.** checked: his installed car's `setup.ini` has exactly one item on the FLIGHT CONTROL tab,
+    `[WING_1]` at `:462-471`. Its name, Stabilizer Angle, range −10 to 30 by 1, and help text are word for word `carout-pub`'s
+    `setup.ini:1099-1108`.
+  - checked: the installed `aero.ini` is the same file as `carout-pub`'s (sha256 head d525fc7aff7a7546 both), and so is
+    `wing_fin_AOA_CL.lut` (66e240126d154426 both). So it is the same rear wing: 3.5 m behind the origin, base ANGLE 6.
+  - inferred: the 3 is degrees, not a click count. A click count cannot be negative, and −3 sits inside −10 to 30.
+  - inferred: the tune was saved against the car installed now. His car's `data.acd` is dated 2026-03-02, before the tune's
+    2026-03-21.
+- **Against the AI's car:** he flies the stabilizer at −3, and the AI's car at 6 (inferred, §0 item 2), so 9° apart.
+  - inferred, as in §2, at 808.3 km/h: his −3 is about −1,204 N at the tail, **≈4,215 N·m the other way from the AI's ≈8,430
+    N·m**, so about 12,644 N·m between the two.
+  - Which way is nose-up is still the open sign in §2. If a positive angle lifts the nose, he runs the tail light, set more
+    nose-down than the AI's car.
+- **The other items, for the count.** checked: the tune has **18** `CUSTOM_SCRIPT_ITEM_n` values, not 20 (n = 0–7, 10–17, 20, 21;
+  `1.ini:19-71`). It also has `FINAL_RATIO` 4 and six `INTERNAL_GEAR_n` items (2 to 7). His installed `setup.ini` has 18
+  `CUSTOM_SCRIPT_ITEM` sections, from `[CUSTOM_SCRIPT_ITEM_0]` at `:237`.
+
+**Two differences between his car and the AI's copy that bear on flying a jump** (checked, his installed `script.lua` and
+`script_turbojet.lua`; no code here):
+1. **His car does not halve the jet in the air.** The installed `script.lua` has no wheels-on-ground factor: a search for "load",
+   "ground" and "flight" finds none, and the throttle is set at `:175` and `:187`. The AI's copy, from the car's GitHub head,
+   halves it (`carout-pub` `script.lua:215`, `:242`). So the same press gives the AI's car about half his thrust in a flight.
+2. **On his car the clutch IS the turbine, with no setting.** `:172`: the clutch's travel (to the power 0.1) is a floor on the
+   turbine's throttle; `:186`: past 0.9 it lights the afterburner. The AI's copy has the "Turbine on Clutch" item (default on), so
+   the effect is the same.
+   - inferred: this is "the turbine when pressed" in his words. The AI's car never presses it (clutch held at 1,
+     `script_opponent.lua:822`).
+- The thrust point is the same on both: 0.77 m up and 2 m back (installed `script_turbojet.lua:53`, the addForce calls at `:102`
+  and `:119`; no point in the installed config). So the nose-down moment of a press holds for his car too.
+
+**Correction (to the packet's count, not to a finding):** the packet's "20 `CUSTOM_SCRIPT_ITEM_n` values" is 18 by the file.
