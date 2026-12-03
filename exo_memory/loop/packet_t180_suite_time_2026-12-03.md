@@ -123,3 +123,26 @@ do, it is in a way in my view scaffolding eating up our resources."; then "tell 
 - **Rule 3 may need no build.** C §6.1: the builder's GitHub CI already has a weekly mutation job. If that job is healthy it is the
   off-path full run, and the count is read from it. Its state is not read tonight; the `ci-reds-l278` merge is still his word.
 - **The merge to builder main is his word.** It is a tests-only commit: no release, no installer, the app's code untouched.
+
+## Added 02:3x: rule 3 already exists on GitHub, and its record (the librarian's read, `gh run list --event schedule`, `gh run view --log-failed`)
+
+- The builder's CI has a `mutation` job: Mondays 06:00 UTC and on demand, `node scripts/test-fast.cjs --mutation`, on GitHub's runner
+  (`.github/workflows/ci.yml:11-12`, `:33-45` at 14eef4a). It costs L and D nothing.
+- **Its last five scheduled runs: 2 green, 3 red.**
+
+  | run | result | minutes | what failed |
+  |---|---|---|---|
+  | 11-02 | green | 40 | |
+  | 11-09 | red, 996 of 997 | 88 | the control of `app/test/core-close-mutation.test.js:132`, ETIMEDOUT at 902 s |
+  | 11-16 | red, 1,058 of 1,060 | 94 | the same control at 902 s, and `test/finalscene_mutation.test.js:102`'s control at 600 s |
+  | 11-23 | green | 48 | |
+  | 11-30 | red, 1,059 of 1,060 | 94 | the same core-close control, ETIMEDOUT at 902 s |
+
+- **All three reds are a control (the unchanged code) running past its time cap on GitHub's runner. None is a mutant that escaped.**
+  So in five weeks the whole run has found 0 dead tests, and has gone red three times on its own clock.
+- **RULED: rule 3 is that weekly job. No background run is built on L or D.** Rule 3's count is read from it after each release.
+- **It cannot give a clean count until the two caps are fixed** (core-close's 900 s, finalscene's 600 s, on the hosted runner). That is
+  a small later lap. It is not in ea93c66.
+- **0.4.43's count, restated with C's corrected reach:** tonight's suite ran all 43 sets with 0 fails, so 0 of the 34 sets direct
+  reach skips changed their answer (9 are reached, not 10).
+- Not read: whether `scripts/test-fast.cjs --mutation` and ea93c66's `test:mutation:all` run the same 43 files. C's next touch says.
