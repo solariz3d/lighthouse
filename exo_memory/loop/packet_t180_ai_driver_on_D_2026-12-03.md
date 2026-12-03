@@ -159,3 +159,25 @@ OUTPUT → NEXT: changed — every gate is green and CM is closed, so the runs b
 ## Heard 13:40, and P7 ordered: a practice recorder for his jumps (built tonight, used when he practises)
 His words (brief, 13:40): which jumps need the jack and which stabilizer each needs is "a tricky equation", and he wants "a new tool that can measure my jump jack presses when i practice on each track to gain the measurements we need".
 **P7 (P, no AC run tonight; he runs it):** a CSP Lua app for HIS car while he drives, built from E's recorder (`harness/`). Per frame: gas, brake, steer, clutch (the turbine pedal), **the jack buttons** (front, rear, left, right, all four; the car's `__EXT_LIGHT_JUMPJACK_*` / `__EXT_LIGHT_A` inputs, per `p-l286-jack-track6-C` §0.1). Per session: the active setup's **stabilizer (WING_1)** and the tune name. Per jump (found by wheel clearance, P's method): lip state, kick, flight, landing. Find out from the SDK what an app may read of a car's extra buttons and setup, cite it, and build only what it allows. Writes one file per session into a folder of his; nothing of his is changed; an off switch. Tested offline on recorded data. Installed only at his word.
+
+## Collated 13:5x: P4 run 1 (E, `handback/p-d693-p4-run1-E_2026-12-03.md`, git-blob e65e2e22 matches the ring; registered at 355618eb1, evidence at 740ee36e4)
+- **R0 holds:** AC accepts a race session spawned at PIT. **His half of the gate held:** his car started parked in a pit box (`in_pit=1`, 0.05 m from it). The practice-session fallback is not needed.
+- **R1 is VOID as registered:** AC ignores `STARTING_POSITION` for a PIT spawn. The player is always in AC_PIT_0, and AI car k in AC_PIT_k.
+- **R2 FAILS, in its registered words: "off the pit lane" and "hits car 0".** The AI car left AC_PIT_1, turned round, drove back down the lane into his parked car (60 contacts at 30-54 km/h; his car pushed 2 m), then crossed 23 m of grass to its line. Then it drove a clean lap (31.3 s).
+  - Inferred (E): the driver does not read `pit_lane.ai`; it heads for the nearest point of its own line.
+  - Inferred (mine, from E's "0.03 m from the pit line" at the box): the test pit lines run through the boxes, so an AI following the lane would also pass over box 0.
+- **R3: Documents SAME; AC NOT SAME.**
+  - The restore first failed: EXDEV, a rename between G: and C:. The dry runs had AC on C: (E's own correction).
+  - Fixed test first: red, then green 36/36; mutants 21 applied / 17 caught; P21 (times of our own moved-out copies) not caught. Clone 224d0de1c; re-run restore exit 0.
+  - **7 of his AC settings files were rewritten by AC at its exit.** One has new bytes (`apps/lua/FpvDrone/settings/settings.json`, same size); six have a new time only. They cannot be put back: the snapshot kept no copy. Inferred: his apps saving their own state at shutdown, as every session of his does. **Told to him.**
+- **This is his 12:4x fear, the other way round:** the AI ran into his parked car. It is the reason for the gate, and the gate as built checks only the fast lane.
+
+## Ruled 13:5x: three parts in parallel, and run 2 waits on all three
+- **B, the driver leaves its box by the pit lane** (the fix to the thing that makes the thing: on any T-180 track a player may sit in box 0). From its box, follow the pit lane in the lane's direction until the merge; never turn back down the lane. B first finds and cites what a car script can read of the pit lane (car scripts are `withoutIO`; `final141` already carries its CSV in `data/`). Test offline on run 1's record: the replayed exit must not reverse and must stay within 5 m of the pit line. B's own runs follow this, on 224d0de1c's restore.
+- **A, test pit lines that keep box 0 clear:** boxes beside the lane's drive line, not on it, by at least a car's width plus a margin; AC_PIT_0 at the lane's entry end, so no AI car leaving its box passes it. All nine exports re-written; E's gate re-read on each.
+- **E, two additions to the cycle, test first:**
+  - (1) The snapshot keeps AC's settings files (E's item 2: 197 files, 2.23 MB, measured), so R3 can read SAME.
+  - (2) The gate also refuses a player box within 3 m of `pit_lane.ai`'s drive line, beyond the entry end. Run 1's export must be refused by it, red first.
+- **Run 2 asks `box=0`.** R2 stands as registered (30 s, 3 m, 5 m, no contact). The two-car run and the L-S4 flick follow, as ordered.
+OUTPUT → NEXT: changed — run 1 showed that the pit spawn holds but the AI's way out of its box does not, and that the restore failed across drives. Three parallel fixes now come before any further AC launch.
+NEXT: chair sends B (pit exit), A (pit boxes beside the lane, box 0 at the entry) and E (settings snapshot and pit-line gate) now; run 2 launches when all three ring in green.
