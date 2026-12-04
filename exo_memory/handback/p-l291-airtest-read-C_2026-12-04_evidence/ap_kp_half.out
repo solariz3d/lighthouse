@@ -1,0 +1,4 @@
+﻿airpitch_test: 31 checks, 3 failed
+FAIL ref 3.5, kp 0.75, kd 0.2, edge 1.5
+FAIL 1 deg under the aim: 0.75
+FAIL rule (b) neutral: the hold, 0.375

@@ -1,0 +1,134 @@
+﻿airtest: C:\consonance-scratch\c-l291\run2\read\at\asis; 5 lips on the profile; the record's flights 33; 87 cases
+  ok   K the tow step's forces act through the car's centre after a 100 m move (1 addForce call(s)): local point (0.0, 0.0, 0.0), lever 0.00 m, force world (29430, 5810, 0)
+  ok   K the settle step's forces act through the car's centre after a 100 m move (1 addForce call(s)): local point (0.0, 0.0, 0.0), lever 0.00 m, force world (0, -8000, 0)
+  ok   T flat: the first flight step at row 105 logs landing row 151, 0.575 s to it (46 rows at 80 m/s), slope 0, bank 0 from the rays: T-180 local AI: air control from row 105: landing row 151, 0.575 s to it, slope 0.00 deg, bank 0.00 deg (rays); steering range 2; stabilizer (WING_1) nil; alpha 0.00 deg, pitch hold aim 3.5 in -1.6..5.6
+  ok   T ramp: landing row 151, 46 rows at 60 m/s horizontal (0.767 s), slope -5.71 deg: T-180 local AI: air control from row 105: landing row 151, 0.767 s to it, slope -5.71 deg, bank 0.00 deg (rays); steering range 2; stabilizer (WING_1) nil; alpha -7.59 deg, pitch hold aim 3.5 in -1.6..5.6
+  ok   T L-S4 lip at row 688: landing row 799, slope -7.65 deg, T-hat (L - row) / 80: T-180 local AI: air control from row 688: landing row 799, 1.388 s to it, slope -7.65 deg, bank 0.00 deg (none); steering range 2; stabilizer (WING_1) nil; alpha 0.00 deg, pitch hold aim 3.5 in -1.6..5.6
+  ok   T L-S4 lip at row 2399: landing row 2552, slope -17.60 deg, T-hat (L - row) / 80: T-180 local AI: air control from row 2399: landing row 2552, 1.912 s to it, slope -17.60 deg, bank 0.00 deg (none); steering range 2; stabilizer (WING_1) nil; alpha 0.00 deg, pitch hold aim 3.5 in -1.6..5.6
+  ok   T L-S4 lip at row 5808: landing row 5906, slope -5.42 deg, T-hat (L - row) / 80: T-180 local AI: air control from row 5808: landing row 5906, 1.225 s to it, slope -5.42 deg, bank 0.00 deg (none); steering range 2; stabilizer (WING_1) nil; alpha 0.00 deg, pitch hold aim 3.5 in -1.6..5.6
+  ok   T L-S4 lip at row 6674: landing row 6755, slope -7.13 deg, T-hat (L - row) / 80: T-180 local AI: air control from row 6674: landing row 6755, 1.013 s to it, slope -7.13 deg, bank 0.00 deg (none); steering range 2; stabilizer (WING_1) nil; alpha 0.00 deg, pitch hold aim 3.5 in -1.6..5.6
+  ok   T L-S4 lip at row 10164: landing row 10238, slope -5.60 deg, T-hat (L - row) / 80: T-180 local AI: air control from row 10164: landing row 10238, 0.925 s to it, slope -5.60 deg, bank 0.00 deg (none); steering range 2; stabilizer (WING_1) nil; alpha 0.00 deg, pitch hold aim 3.5 in -1.6..5.6
+  ok   W closed lap, a jump across the seam: landing row 32, T-hat (32 - row) wrapped across the seam / 80: T-180 local AI: air control from row 395: landing row 32, 0.463 s to it, slope 0.00 deg, bank 0.00 deg (none); steering range 2; stabilizer (WING_1) nil; alpha 0.00 deg, pitch hold aim 3.5 in -1.6..5.6
+  ok   G the first flight step (row 100, the lip) commands gas 0, brake 0, clutch 0 (the ground law held gas 1; C's hold: alpha 0, u 2.625 -> 1): gas 0, brake 0, steer 0.0000, clutch 0, 209 4
+  ok   U roll 3 deg at 0 deg/s, bank 0, R 2: Data.steer 0.4020, the car's couple fraction 0.4020: gas 0, brake 0, steer 0.4020, clutch 0, 209 4, Data.steer 0.4020
+  ok   U roll 10 deg at 0 deg/s, bank 0, R 2: Data.steer 1.0000, the car's couple fraction 1.0000: gas 0, brake 0, steer 1.0000, clutch 0, 209 4, Data.steer 1.0000
+  ok   U roll 3 deg at -20 deg/s, bank 0, R 2: Data.steer -0.3180, the car's couple fraction -0.3180: gas 0, brake 0, steer -0.3180, clutch 0, 209 4, Data.steer -0.3180
+  ok   U roll -2 deg at 10 deg/s, bank 0, R 2: Data.steer 0.0920, the car's couple fraction 0.0920: gas 0, brake 0, steer 0.0920, clutch 0, 209 4, Data.steer 0.0920
+  ok   U roll -30 deg at 0 deg/s, bank 0, R 2: Data.steer -1.0000, the car's couple fraction -1.0000: gas 0, brake 0, steer -1.0000, clutch 0, 209 4, Data.steer -1.0000
+  ok   U roll 3 deg at 0 deg/s, bank 0, R 180: Data.steer 36.1800, the car's couple fraction 0.4020: gas 0, brake 0, steer 36.1800, clutch 0, 209 4, Data.steer 36.1800
+  ok   U roll 3 deg at 0 deg/s, bank 0, R 0.5: Data.steer 0.1005, the car's couple fraction 0.4020: gas 0, brake 0, steer 0.1005, clutch 0, 209 4, Data.steer 0.1005
+  ok   U roll 3 deg at 0 deg/s, bank 0, R 1.5: Data.steer 0.3015, the car's couple fraction 0.4020: gas 0, brake 0, steer 0.3015, clutch 0, 209 4, Data.steer 0.3015
+  ok   U roll -4 deg at 0 deg/s, bank 0, R 1: Data.steer -0.2680, the car's couple fraction -0.5360: gas 0, brake 0, steer -0.2680, clutch 0, 209 4, Data.steer -0.2680
+  ok   U no STEERING_RANGE setup item: R is the script's fallback 180 (script.lua:44): Data.steer 36.1800: gas 0, brake 0, steer 36.1800, clutch 0, 209 4, Data.steer 36.1800
+  ok   S the first frame, on the ground, logs R 2 (nil: false) once: 1 line(s): T-180 local AI: steering range R 2 from STEERING_RANGE (nil: false); the air steer writes s x 90 x R / 180; modes 1,1
+  ok   S the first frame, on the ground, logs R 1.5 (nil: false) once: 1 line(s): T-180 local AI: steering range R 1.5 from STEERING_RANGE (nil: false); the air steer writes s x 90 x R / 180; modes 1,1
+  ok   S the first frame, on the ground, logs R 180 (nil: true) once: 1 line(s): T-180 local AI: steering range R 180 from STEERING_RANGE (nil: true); the air steer writes s x 90 x R / 180; modes 1,1
+  ok   U T-hat under 0.1 s (row 147, 4 rows at 80 m/s = 0.05 s), roll 10 deg: steer 0: gas 0, brake 0, steer 0.0000, clutch 0, 209 4
+  ok   U the ride-height ray finds road (1.5 m down; no wheel within 0.45 m), roll 10 deg: steer 0: gas 0, brake 0, steer 0.0000, clutch 0, 209 4
+  ok   B (i) a road banked 8 deg across, 20 m down: bank 8.00 from the rays; roll 6: steer -0.2680: T-180 local AI: air control from row 105: landing row 151, 0.575 s to it, slope 0.00 deg, bank 8.00 deg (rays); steering range 2; stabilizer (WING_1) nil; alpha 0.00 deg, pitch hold aim 3.5 in -1.6..5.6; gas 0, brake 0, steer -0.2680, clutch 0, 209 4
+  ok   B (i) refused when the two rays differ by 2 m or more (a 50 deg bank): bank 0 (none), nothing stored: T-180 local AI: air control from row 105: landing row 151, 0.575 s to it, slope 0.00 deg, bank 0.00 deg (none); steering range 2; stabilizer (WING_1) nil; alpha 0.00 deg, pitch hold aim 3.5 in -1.6..5.6
+  ok   B (ii) no ray in reach, the up stored at row 151's bin rolled -7 deg: bank -7.00 (stored); roll 0: steer 0.9380: T-180 local AI: air control from row 105: landing row 151, 0.575 s to it, slope 0.00 deg, bank -7.00 deg (stored); steering range 2; stabilizer (WING_1) nil; alpha 0.00 deg, pitch hold aim 3.5 in -1.6..5.6; gas 0, brake 0, steer 0.9380, clutch 0, 209 4
+  ok   B (iii) no ray, nothing stored: bank 0 (none); roll 5: steer 0.6700: T-180 local AI: air control from row 105: landing row 151, 0.575 s to it, slope 0.00 deg, bank 0.00 deg (none); steering range 2; stabilizer (WING_1) nil; alpha 0.00 deg, pitch hold aim 3.5 in -1.6..5.6; gas 0, brake 0, steer 0.6700, clutch 0, 209 4
+  ok   P T-hat 0.3750 s, pitch 5 at 0 deg/s (predicted 5.00 against slope 0): turbine: gas 0, brake 0, steer 0.0000, clutch 0, 209 4
+  ok   P T-hat 0.3750 s, pitch -5 at 0 deg/s (predicted -5.00 against slope 0): gas: gas 1, brake 0, steer 0.0000, clutch 1, 209 4
+  ok   P T-hat 0.3750 s, pitch 1 at 0 deg/s (predicted 1.00 against slope 0): the hold, jet full (alpha -1, u 3.375 -> 1): gas 0, brake 0, steer 0.0000, clutch 0, 209 4
+  ok   P T-hat 0.3750 s, pitch 0 at 10 deg/s (predicted 3.75 against slope 0): turbine: gas 0, brake 0, steer 0.0000, clutch 0, 209 4
+  ok   P T-hat 0.3750 s, pitch 0 at -10 deg/s (predicted -3.75 against slope 0): gas: gas 1, brake 0, steer 0.0000, clutch 1, 209 4
+  ok   P T-hat 0.4125 s, pitch 5 at 0 deg/s (predicted 5.00 against slope 0): the hold, jet full (alpha -5, u 6.375 -> 1): gas 0, brake 0, steer 0.0000, clutch 0, 209 4
+  ok   P T-hat 0.4125 s, pitch -5 at 0 deg/s (predicted -5.00 against slope 0): neutral: gas 0, brake 0, steer 0.0000, clutch 1, 209 4
+  ok   A T-hat 0.575 s, body pitch 3, path climb 0 m/s, rpm 6000: the hold, jet full (alpha -3, u 4.875 -> 1): gas 0, brake 0, clutch 0: gas 0, brake 0, steer 0.0000, clutch 0, 209 4
+  ok   A T-hat 0.575 s, body pitch -6, path climb 0 m/s, rpm 6000: neutral (gas 0, brake 0, clutch 1): gas 0, brake 0, steer 0.0000, clutch 1, 209 4
+  ok   A T-hat 0.575 s, body pitch -6, path climb 0 m/s, rpm 9100: neutral (gas 0, brake 0, clutch 1): gas 0, brake 0, steer 0.0000, clutch 1, 209 4
+  ok   A T-hat 0.575 s, body pitch 12, path climb 0 m/s, rpm 6000: the hold, jet full (alpha -12, u 11.625 -> 1): gas 0, brake 0, clutch 0: gas 0, brake 0, steer 0.0000, clutch 0, 209 4
+  ok   A T-hat 0.575 s, body pitch -12, path climb 0 m/s, rpm 6000: neutral (gas 0, brake 0, clutch 1): gas 0, brake 0, steer 0.0000, clutch 1, 209 4
+  ok   A T-hat 0.575 s, body pitch 0, path climb 15 m/s, rpm 6000: neutral (gas 0, brake 0, clutch 1): gas 0, brake 0, steer 0.0000, clutch 1, 209 4
+  ok   A T-hat 0.575 s, body pitch 0, path climb -15 m/s, rpm 6000: the hold, jet full (alpha -10.62, u 10.59 -> 1): gas 0, brake 0, clutch 0: gas 0, brake 0, steer 0.0000, clutch 0, 209 4
+  ok   C rule (b) nose-down: the turbine, Data.clutch 0 through ownControls, brake 0: gas 0, brake 0, steer 0.0000, clutch 0, 209 4
+  ok   H contact on the next step: 209 1, clutch 1: gas 0.051691, brake 0, steer 0.0000, clutch 1, 209 1
+  ok   L the script's sign, A = -268 deg/s2 per unit couple fraction, R 2, 30 deg off a 0 bank: within 2 deg by 1.5 s: roll at 0.5 / 1.0 / 1.5 s: -0.347 -0.038 -0.037
+  ok   L the script's sign, A = -268 deg/s2 per unit couple fraction, R 180, 30 deg off a 0 bank: within 2 deg by 1.5 s: roll at 0.5 / 1.0 / 1.5 s: -0.347 -0.038 -0.037
+  info L the same law with A = +268 (§3's sign; not scored): roll at 0.5 / 1.0 / 1.5 s: 164.402 278.919 279.412
+  ok   R flight at 25.68-26.85 s (307 controlled steps): reads are the harness's; landing row 799; T-hat at the lip 1.168 s
+  ok   R flight at 54.62-57.62 s (822 controlled steps): reads are the harness's; landing row 2552; T-hat at the lip 1.753 s
+  ok   R flight at 110.62-111.19 s (161 controlled steps): reads are the harness's; landing row 5906; T-hat at the lip 1.316 s
+  ok   R flight at 111.21-111.34 s (167 controlled steps): reads are the harness's; landing row 5906; T-hat at the lip 1.219 s
+  ok   R flight at 111.69-111.81 s (36 controlled steps): reads are the harness's; landing row 5906; T-hat at the lip 0.728 s
+  ok   R flight at 125.66-126.51 s (225 controlled steps): reads are the harness's; landing row 6755; T-hat at the lip 1.181 s
+  ok   R flight at 126.61-126.62 s (112 controlled steps): reads are the harness's; landing row 6755; T-hat at the lip 0.704 s
+  ok   R flight at 170.56-171.52 s (266 controlled steps): reads are the harness's; landing row 10238; T-hat at the lip 0.821 s
+  ok   R flight at 195.28-196.64 s (359 controlled steps): reads are the harness's; landing row 799; T-hat at the lip 1.155 s
+  ok   R flight at 224.26-226.75 s (683 controlled steps): reads are the harness's; landing row 2552; T-hat at the lip 1.769 s
+  ok   R flight at 252.03-253.16 s (298 controlled steps): reads are the harness's; landing row 799; T-hat at the lip 1.159 s
+  ok   R flight at 281.98-283.44 s (388 controlled steps): reads are the harness's; landing row 799; T-hat at the lip 1.156 s
+  ok   R flight at 311.78-314.06 s (621 controlled steps): reads are the harness's; landing row 2552; T-hat at the lip 1.786 s
+  ok   R flight at 336.89-338.02 s (297 controlled steps): reads are the harness's; landing row 799; T-hat at the lip 1.159 s
+  ok   R flight at 338.02-338.06 s (135 controlled steps): reads are the harness's; landing row 799; T-hat at the lip 0.518 s
+  ok   R flight at 358.95-360.07 s (296 controlled steps): reads are the harness's; landing row 799; T-hat at the lip 1.145 s
+  ok   R flight at 361.37-364.37 s (495 controlled steps): reads are the harness's; landing row 799; T-hat at the lip 0.297 s
+  ok   R flight at 364.37-365.38 s (392 controlled steps): reads are the harness's; landing row 6755; T-hat at the lip 5.438 s
+  ok   R flight at 380.57-381.71 s (300 controlled steps): reads are the harness's; landing row 799; T-hat at the lip 1.171 s
+  ok   R flight at 381.71-381.75 s (137 controlled steps): reads are the harness's; landing row 799; T-hat at the lip 0.512 s
+  ok   R flight at 402.52-403.91 s (368 controlled steps): reads are the harness's; landing row 799; T-hat at the lip 1.169 s
+  ok   R flight at 431.56-433.24 s (463 controlled steps): reads are the harness's; landing row 2552; T-hat at the lip 1.764 s
+  ok   R flight at 433.35-433.43 s (117 controlled steps): reads are the harness's; landing row 2552; T-hat at the lip 0.441 s
+  ok   R flight at 433.46-433.46 s (94 controlled steps): reads are the harness's; landing row 2552; T-hat at the lip 0.338 s
+  ok   R flight at 433.52-436.52 s (903 controlled steps): reads are the harness's; landing row 2552; T-hat at the lip 0.271 s
+  ok   R flight at 436.53-438.34 s (618 controlled steps): reads are the harness's; landing row 2552; T-hat at the lip 1.770 s
+  ok   R flight at 453.47-454.61 s (298 controlled steps): reads are the harness's; landing row 799; T-hat at the lip 1.166 s
+  ok   R flight at 454.61-454.65 s (137 controlled steps): reads are the harness's; landing row 799; T-hat at the lip 0.509 s
+  ok   R flight at 498.74-499.89 s (304 controlled steps): reads are the harness's; landing row 799; T-hat at the lip 1.188 s
+  ok   R flight at 499.90-499.93 s (134 controlled steps): reads are the harness's; landing row 799; T-hat at the lip 0.520 s
+  ok   R flight at 525.55-526.71 s (309 controlled steps): reads are the harness's; landing row 799; T-hat at the lip 1.164 s
+  ok   R flight at 554.26-556.56 s (633 controlled steps): reads are the harness's; landing row 2552; T-hat at the lip 1.764 s
+  ok   R flight at 583.26-584.38 s (297 controlled steps): reads are the harness's; landing row 799; T-hat at the lip 1.153 s
+  ok   D roll 10, no drift angle: Data.steer and 203 carry the couple 1.0000 on all 6 flight steps: 209 4, Data.steer 1, 203 1, overrideCarState 0, front 0/0, rear 18/18, integral 0.2 | 209 4, Data.steer 1, 203 1, overrideCarState 0, front 0/0, rear 18/18, integral 0.2
+  ok   D roll 10, no drift angle: overrideCarState('steer') is 0 on every flight step: 0, 0, 0, 0, 0, 0
+  ok   D roll 10, no drift angle: the drift integral stays 0.2 and the front angle 0 while the couple runs: 0.2/0, 0.2/0, 0.2/0, 0.2/0, 0.2/0, 0.2/0
+  ok   D roll 10, no drift angle: the rear angle stays where the integral holds it: 18, 18, 18, 18, 18, 18
+  ok   D roll -10, no drift angle: Data.steer and 203 carry the couple -1.0000 on all 6 flight steps: 209 4, Data.steer -1, 203 -1, overrideCarState 0, front 0/0, rear 18/18, integral 0.2 | 209 4, Data.steer -1, 203 -1, overrideCarState 0, front 0/0, rear 18/18, integral 0.2
+  ok   D roll -10, no drift angle: overrideCarState('steer') is 0 on every flight step: 0, 0, 0, 0, 0, 0
+  ok   D roll -10, no drift angle: the drift integral stays 0.2 and the front angle 0 while the couple runs: 0.2/0, 0.2/0, 0.2/0, 0.2/0, 0.2/0, 0.2/0
+  ok   D roll -10, no drift angle: the rear angle stays where the integral holds it: 18, 18, 18, 18, 18, 18
+  ok   D roll 3, no drift angle: Data.steer and 203 carry the couple 0.4020 on all 6 flight steps: 209 4, Data.steer 0.402, 203 0.402, overrideCarState 0, front 0/0, rear 18/18, integral 0.2 | 209 4, Data.steer 0.402, 203 0.402, overrideCarState 0, front 0/0, rear 18/18, integral 0.2
+  ok   D roll 3, no drift angle: overrideCarState('steer') is 0 on every flight step: 0, 0, 0, 0, 0, 0
+  ok   D roll 3, no drift angle: the drift integral stays 0.2 and the front angle 0 while the couple runs: 0.2/0, 0.2/0, 0.2/0, 0.2/0, 0.2/0, 0.2/0
+  ok   D roll 3, no drift angle: the rear angle stays where the integral holds it: 18, 18, 18, 18, 18, 18
+  info D roll 0, drift angle 2.15 deg: the integral moves on the drift alone, 0.2 to 0.199324640781 in 6 steps (the head's own loop; not scored)
+  ok   D roll 10 with a drift angle: integral, front and rear the same step by step as at roll 0 (the couple does not reach the loop): 0.19988744013/0.19988744013, front 2.147585/2.147585 | 0.19977488026/0.19977488026, front 2.147585/2.147585 | 0.19966232039/0.19966232039, front 2.147585/2.147585
+  ok   G ground, 3 m off the line: the steer reaches overrideCarState, 203 and the front angle (clamp(-steer) x 0.6 x 180) as Data.steer: 209 1, Data.steer -0.026726, 203 -0.026726, overrideCarState -0.026726, front 2.886415/2.886415, rear -2.412569/-2.412569, integral -0.000080258464 | 209 1, Data.steer -0.053893, 203 -0.053893, overrideCarState -0.053893, front 5.820428/5.820428, rear -86.290997/-86.290997, integral -0.000242098862 | 209 1, Data.steer -0.075404, 203 -0.075404, overrideCarState -0.075404, front 8.143639/8.143639, rear -71.297643/-71.297643, integral -0.000468537501
+  ok   G landing: from the first ground step, Data.steer and 203 are the ground steer given to overrideCarState, not the couple: 209 4, Data.steer 0.402, 203 0.402, overrideCarState 0, front 0/0, rear 0/0, integral 0 | 209 4, Data.steer 0.402, 203 0.402, overrideCarState 0, front 0/0, rear 0/0, integral 0 | 209 4, Data.steer 0.402, 203 0.402, overrideCarState 0, front 0/0, rear 0/0, integral 0 | 209 1, Data.steer -0.011888, 203 -0.011888, overrideCarState -0.011888, front 1.283906/1.283906, rear -36.70153/-36.70153, integral -0.000035699759 | 209 1, Data.steer -0.024405, 203 -0.024405, overrideCarState -0.024405, front 2.635781/2.635781, rear -39.720815/-39.720815, integral -0.000108989182 | 209 1, Data.steer -0.033481, 203 -0.033481, overrideCarState -0.033481, front 3.615903/3.615903, rear -30.230497/-30.230497, integral -0.000209531469
+  info T-hat at the lip against the record's own flight (printed, not scored):
+    25.68: row 688 -> L 799, T-hat at the lip 1.168 s, the record's flight 1.174 s (contact), at its end row 800
+    54.62: row 2399 -> L 2552, T-hat at the lip 1.753 s, the record's flight 3.001 s (cap), at its end row 2568
+    110.62: row 5808 -> L 5906, T-hat at the lip 1.316 s, the record's flight 0.573 s (contact), at its end row 5851
+    111.21: row 5815 -> L 5906, T-hat at the lip 1.219 s, the record's flight 0.126 s (contact), at its end row 5861
+    111.69: row 5851 -> L 5906, T-hat at the lip 0.728 s, the record's flight 0.123 s (contact), at its end row 5861
+    125.66: row 6674 -> L 6755, T-hat at the lip 1.181 s, the record's flight 0.849 s (contact), at its end row 6733
+    126.61: row 6706 -> L 6755, T-hat at the lip 0.704 s, the record's flight 0.015 s (contact), at its end row 6735
+    170.56: row 10164 -> L 10238, T-hat at the lip 0.821 s, the record's flight 0.965 s (contact), at its end row 10252
+    195.28: row 688 -> L 799, T-hat at the lip 1.155 s, the record's flight 1.357 s (contact), at its end row 819
+    224.26: row 2399 -> L 2552, T-hat at the lip 1.769 s, the record's flight 2.488 s (contact), at its end row 2604
+    252.03: row 688 -> L 799, T-hat at the lip 1.159 s, the record's flight 1.127 s (contact), at its end row 797
+    281.98: row 688 -> L 799, T-hat at the lip 1.156 s, the record's flight 1.465 s (contact), at its end row 830
+    311.78: row 2399 -> L 2552, T-hat at the lip 1.786 s, the record's flight 2.275 s (contact), at its end row 2603
+    336.89: row 688 -> L 799, T-hat at the lip 1.159 s, the record's flight 1.131 s (contact), at its end row 797
+    338.02: row 749 -> L 799, T-hat at the lip 0.518 s, the record's flight 0.038 s (contact), at its end row 799
+    358.95: row 688 -> L 799, T-hat at the lip 1.145 s, the record's flight 1.123 s (contact), at its end row 797
+    361.37: row 798 -> L 799, T-hat at the lip 0.297 s, the record's flight 3.000 s (cap), at its end row 6688
+    364.37: row 6692 -> L 6755, T-hat at the lip 5.438 s, the record's flight 1.011 s (contact), at its end row 6684
+    380.57: row 688 -> L 799, T-hat at the lip 1.171 s, the record's flight 1.142 s (contact), at its end row 797
+    381.71: row 750 -> L 799, T-hat at the lip 0.512 s, the record's flight 0.037 s (contact), at its end row 799
+    402.52: row 688 -> L 799, T-hat at the lip 1.169 s, the record's flight 1.397 s (contact), at its end row 822
+    431.56: row 2399 -> L 2552, T-hat at the lip 1.764 s, the record's flight 1.679 s (contact), at its end row 2546
+    433.35: row 2513 -> L 2552, T-hat at the lip 0.441 s, the record's flight 0.083 s (contact), at its end row 2548
+    433.46: row 2522 -> L 2552, T-hat at the lip 0.338 s, the record's flight 0.004 s (contact), at its end row 2548
+    433.52: row 2528 -> L 2552, T-hat at the lip 0.271 s, the record's flight 2.999 s (cap), at its end row 2541
+    436.53: row 2541 -> L 2552, T-hat at the lip 1.770 s, the record's flight 1.811 s (contact), at its end row 2540
+    453.47: row 688 -> L 799, T-hat at the lip 1.166 s, the record's flight 1.138 s (contact), at its end row 797
+    454.61: row 750 -> L 799, T-hat at the lip 0.509 s, the record's flight 0.040 s (contact), at its end row 800
+    498.74: row 688 -> L 799, T-hat at the lip 1.188 s, the record's flight 1.158 s (contact), at its end row 797
+    499.90: row 750 -> L 799, T-hat at the lip 0.520 s, the record's flight 0.030 s (contact), at its end row 799
+    525.55: row 688 -> L 799, T-hat at the lip 1.164 s, the record's flight 1.164 s (contact), at its end row 800
+    554.26: row 2399 -> L 2552, T-hat at the lip 1.764 s, the record's flight 2.301 s (contact), at its end row 2608
+    583.26: row 688 -> L 799, T-hat at the lip 1.153 s, the record's flight 1.124 s (contact), at its end row 797
+airtest: 96 passed, 0 failed
