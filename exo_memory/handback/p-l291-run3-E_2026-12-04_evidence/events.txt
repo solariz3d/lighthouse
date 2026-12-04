@@ -1,0 +1,66 @@
+# n23-run3 record (local, C:/consonance-scratch/e-n23/runs/n23-run3/rec, 34 MB): E lines by car and kind
+      2 -1 start_try
+      1 -1 started
+      4 0 landing
+      4 0 takeoff
+      2 0 stall
+      1 0 spawn
+      1 0 stall_end
+    129 1 landing
+    129 1 takeoff
+     16 1 collision
+      7 1 stall
+      7 1 stall_end
+      1 1 teleport
+# no 'end' line: the last E line and the S range
+last E: 453.230 0 stall
+0.097 455.140 
+# the start, stall, teleport lines (t car kind info)
+0.498 -1 start_try result=false
+0.999 -1 start_try result=true
+11.022 0 stall moved_m=0.004
+11.022 1 stall moved_m=0.568
+11.566 -1 started 
+14.029 1 stall_end stalled_s=13.031
+78.235 1 stall moved_m=0.594
+82.246 1 stall_end stalled_s=14.047
+146.446 1 stall moved_m=0.595
+151.464 1 stall_end stalled_s=15.050
+215.667 1 stall moved_m=0.593
+219.680 1 stall_end stalled_s=14.046
+280.874 1 stall moved_m=18.294
+282.576 1 teleport held_s=0.004;signal=p209=8;n=1;ok=true
+282.879 1 stall_end stalled_s=12.035
+292.915 1 stall moved_m=0.593
+294.920 1 stall_end stalled_s=12.042
+360.164 1 stall moved_m=0.591
+365.170 1 stall_end stalled_s=15.034
+425.336 0 stall_end stalled_s=424.337
+453.230 0 stall moved_m=0.007
+# car 0: every E line
+0.000 spawn in_pit=1;in_lane=0;pit_xyz=<masked>;d_pit_m=0.037
+11.022 stall moved_m=0.004
+425.336 stall_end stalled_s=424.337
+425.575 takeoff kmh=103.749
+425.622 landing air_s=0.042;takeoff_kmh=103.749;takeoff_spline=0.000;on_road=1
+432.096 takeoff kmh=402.506
+433.204 landing air_s=1.104;takeoff_kmh=402.506;takeoff_spline=0.000;on_road=1
+436.872 takeoff kmh=356.613
+438.119 landing air_s=1.243;takeoff_kmh=356.613;takeoff_spline=0.000;on_road=1
+439.525 takeoff kmh=0.000
+439.529 landing air_s=0.000;takeoff_kmh=0.000;takeoff_spline=0.000;on_road=1
+453.230 stall moved_m=0.007
+# car 0 motion
+4484 S samples; largest move from its first sample 1116.15 m at t 439.462 ; first move over 0.5 m at t 422.967
+# car 0 inputs, 420-445 s, every 25th S line (t kmh gas brake steer ai)
+420.029 0.000 0.000 0.000 0.000 0
+422.564 0.736 1.000 0.000 0.000 0
+425.104 102.931 0.000 0.000 53.913 0
+427.638 228.438 1.000 0.000 -15.837 0
+430.169 430.312 1.000 0.000 -0.448 0
+432.700 400.444 1.000 0.000 -73.513 0
+435.223 404.830 1.000 0.000 34.971 0
+437.745 285.959 1.000 0.000 85.022 0
+440.269 0.025 0.000 0.000 0.000 0
+444.641 0.001 0.000 1.000 0.000 0
+# collision events on car 0: 0

@@ -1,0 +1,85 @@
+== 0 the settings, and acs.exe and Content Manager before (either one running stops the script here) 
+form:   
+== 0b his track folder, hashed before 
+trackhash: 11 files, 8 folders, digest e44fc469983d565b366e0d8e5678f5981a7b9fb144b0672a01ad47f5ffc67fca
+== 0c the scratch lines' hashes 
+SHA256 hash of C:\consonance-scratch\p-l291\cap\n23_capped_his_L.csv:
+f39a4369dfabb8ea83b0c040f336a12f555af26ce52b210a768c47f63baa102a
+CertUtil: -hashfile command completed successfully.
+SHA256 hash of C:\consonance-scratch\a-n23\out\t180_pit_N23.local.csv:
+e90df22ee16ca2c5062a9e157ca6635abc04f216840993af72222fc290408517
+CertUtil: -hashfile command completed successfully.
+== 0d the app's run settings, written for this run folder (CAP_S 900: a choice for one 32 km lap, not a measurement) 
+[RUN]
+ID=E_N23_n23-run3
+DRIVER=E N23 AI
+OUT_DIR=C:/consonance-scratch/e-n23/runs/n23-run3/rec
+LAPS=1
+CAP_S=900
+STALL_S=30
+== 1 snapshot 
+snapshot: Documents 234 files copied and hashed, AC 36969 files listed
+== 2 place (the spawn gate first, on the scratch lines; no track is placed) 
+== 3 while placed (must NOT be the same) 
+Documents: 234 files before; equal 232, differ 2, time only 0, missing 0, added 0; folders added 0, missing 0 -> NOT THE SAME
+  differ cfg/race.ini
+  differ cfg/replay.ini
+AC: 36969 files before; equal 36969, differ 0, time only 0, missing 0, added 148; folders added 11, missing 0 -> NOT THE SAME
+  added apps/lua/e_l286_harness/e_l286_harness.lua
+  added apps/lua/e_l286_harness/manifest.ini
+  added apps/lua/e_l286_harness/run.ini
+  added content/cars/b_d691_t180_ai/README_LOCAL.txt
+  added content/cars/b_d691_t180_ai/animations/steer.ksanim
+  added content/cars/b_d691_t180_ai/b_d691_t180_ai.kn5
+  added content/cars/b_d691_t180_ai/body_shadow.png
+  added content/cars/b_d691_t180_ai/collider.kn5
+  added content/cars/b_d691_t180_ai/data/aero.ini
+  added content/cars/b_d691_t180_ai/data/ai.ini
+  added content/cars/b_d691_t180_ai/data/ambient_shadows.ini
+  added content/cars/b_d691_t180_ai/data/analog_instruments.ini
+  added content/cars/b_d691_t180_ai/data/blurred_objects.ini
+  added content/cars/b_d691_t180_ai/data/brakes.ini
+  added content/cars/b_d691_t180_ai/data/bs_100k.lut
+  added content/cars/b_d691_t180_ai/data/bs_175k.lut
+  added content/cars/b_d691_t180_ai/data/bs_250k.lut
+  added content/cars/b_d691_t180_ai/data/bs_325k.lut
+  added content/cars/b_d691_t180_ai/data/bs_400k.lut
+  added content/cars/b_d691_t180_ai/data/bumpstops.ini
+  added content/cars/b_d691_t180_ai/data/cameras.ini
+  added content/cars/b_d691_t180_ai/data/car.ini
+  added content/cars/b_d691_t180_ai/data/car_config.lua
+  added content/cars/b_d691_t180_ai/data/colliders.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_camber_lf.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_camber_lr.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_camber_rf.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_camber_rr.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_lf_one.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_lf_two.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_lr_one.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_lr_two.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_rf_one.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_rf_two.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_rr_one.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_rr_two.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_susp_height_lf.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_susp_height_lr.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_susp_height_rf.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_susp_height_rr.ini
+== 4 launch, ONCE (the guard, the gate on the scratch lines, acs.exe, then the spawn check and the contact verdict on the record) 
+gate: {"sessions":["SESSION_0:PIT"],"playerBox":0,"track":{"root":"C:\\Program Files (x86)\\Steam\\steamapps\\common\\assettocorsa\\content\\tracks\\<N2-3>","layout":""},"pitBoxes":12,"lines":"scratch","playerBoxOffLineM":34.37,"playerBoxOffPitLaneM":6.39}
+acs.exe started pid 23736 at 2026-12-04T08:56:00.079Z
+acs.exe exited code 0 at 2026-12-04T09:03:43.108Z after 463.0 s
+spawn: {"askedBox":0,"at":"<masked>","inPit":true,"inLane":false,"acPitM":0.037,"box":0,"boxM":1.88}
+SPAWN OK: car 0 started in AC_PIT_0
+launch exit 0 
+== 5 restore, then compare (must be the same) 
+apps/lua/e_l286_harness: moved out to removed/app; 3 placed, 0 added by the run, 0 changed, 0 gone
+content/cars/b_d691_t180_ai: moved out to removed/car; 145 placed, 0 added by the run, 1 changed, 0 gone
+AC: 7 added by the run moved to after/ac-added (cache/cars_data/b_d691_t180_ai.zip, cache/lua/406daf32c16df60c, cache/lua/8204d7cddc6a1ac7, cache/lua/d9da0567ec4c666f, cache/meshes_metadata/n5f4699d7.tmp, cache/meshes_metadata/n824e1224.tmp, cache/track_logos/a82b83e2a8d0bbac.dds); 0 of his cache files and 0 of his settings files put back from the snapshot's copy (the run's in after/ac-changed); 0 other of his changed or missing, reported below and not touched
+Documents: 11 changed put back (run's copies in after/changed), 0 missing put back, 12 times reset, 2 added moved to after/added, 3 empty folders the run made removed
+Documents: 234 files before; equal 234, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 36969 files before; equal 36969, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+== 6 his track folder, hashed after (must be byte-equal to before) 
+trackhash: 11 files, 8 folders, digest e44fc469983d565b366e0d8e5678f5981a7b9fb144b0672a01ad47f5ffc67fca
+trackhash compare: 11 files before, 11 after; digest EQUAL; BYTE-EQUAL (every file, size, sha256 and time; no file or folder added or missing)
+exit 0 

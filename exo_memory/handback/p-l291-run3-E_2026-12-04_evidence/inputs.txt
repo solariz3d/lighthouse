@@ -1,0 +1,14 @@
+# inputs, read before the launch (the check launch's)
+f660b6d7c98265d0 car copy data/script_opponent.lua
+e3d2e86b60ecbdb4 car copy data/setup.ini
+4f9482d30a92b2c7 car copy data/aero.ini
+81e1d3ae4d4607a1 car copy data/t180_airpitch.lua
+9f62ade547afb38d car copy data/t180_profile.lua
+f53dfff890e95bf6 car copy data/t180_pace_sweep.txt
+copy vs the pin car:
+Only in e-n23/car3/b_d691_t180_ai/data: t180_pace_sweep.txt
+f39a4369dfabb8ea P's capped twin
+e90df22ee16ca2c5 A's pit pair
+app 2f68e7a8c5382ab5 in placed.done.json: 1
+41a2b6c2a48033fa n23-run.cmd (CAP_S 900)
+CAP_S=900

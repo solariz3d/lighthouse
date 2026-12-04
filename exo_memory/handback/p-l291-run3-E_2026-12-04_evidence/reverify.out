@@ -1,0 +1,29 @@
+09:06:26Z
+Documents: 234 files before; equal 234, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 36969 files before; equal 36969, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+trackhash: no folder C:/Program Files (x86)/Steam/steamapps/common/assettocorsa/content/tracks/<N2-3>
+<N2-3>
+<N2-3>
+node:fs:441
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open 'C:\consonance-scratch\e-n23\runs\n23-run3-track-now.json'
+[90m    at Object.readFileSync (node:fs:441:20)[39m
+    at Object.<anonymous> (C:\consonance-scratch\e-n23\repo\harness\tools\d693\trackhash.js:26:71)
+[90m    at Module._compile (node:internal/modules/cjs/loader:1871:14)[39m
+[90m    at Object..js (node:internal/modules/cjs/loader:2002:10)[39m
+[90m    at Module.load (node:internal/modules/cjs/loader:1594:32)[39m
+[90m    at Module._load (node:internal/modules/cjs/loader:1396:12)[39m
+[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)[39m
+[90m    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)[39m
+[90m    at node:internal/main/run_main_module:33:47[39m {
+  errno: [33m-4058[39m,
+  code: [32m'ENOENT'[39m,
+  syscall: [32m'open'[39m,
+  path: [32m'C:\\consonance-scratch\\e-n23\\runs\\n23-run3-track-now.json'[39m
+}
+
+Node.js v24.18.0
+trackhash: 11 files, 8 folders, digest e44fc469983d565b366e0d8e5678f5981a7b9fb144b0672a01ad47f5ffc67fca
+trackhash compare: 11 files before, 11 after; digest EQUAL; BYTE-EQUAL (every file, size, sha256 and time; no file or folder added or missing)
