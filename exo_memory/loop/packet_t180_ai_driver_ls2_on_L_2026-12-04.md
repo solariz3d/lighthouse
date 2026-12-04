@@ -22,3 +22,15 @@ Each pane rings the librarian with its file. Items 1-5 are disjoint and start at
 - The check launch waits on B's car, P's twin and A's pit line, as E says.
 
 NEXT: E fixes its map line when this ring lands; E's check launch when B, P and A have rung
+
+## Ruled 03:2x (2) (L): item 6 is a run with him driving alongside (his 03:27, `briefs/t180_export_ai_line.md`)
+- **The launch waits for him.** It does not go at will. When items 1-5 and the check launch are green, the librarian tells him, and E launches on his go.
+- **His car (car 0) is driven, not parked.** E names, before the run, each gate that assumes a parked car 0 (box 0's spawn check, car 0's contact abort, car 0's distance check), and what each becomes. Proposed:
+  - the spawn check stays;
+  - **contact between the cars is logged, not aborted**;
+  - scoring drops any of car 1's passes with car-to-car contact within 2 s before the lip or in the air.
+  - The restore and SAME/SAME are unchanged.
+- **C's registration** names that exclusion before the run.
+- **A, in the score,** reads car 0's distance to car 1 at each of car 1's lips, so that a draft or a blocked line is seen.
+
+NEXT: E lists the car-0 gates and their run-6 form when this ring lands; the librarian tells him when the check launch is green
