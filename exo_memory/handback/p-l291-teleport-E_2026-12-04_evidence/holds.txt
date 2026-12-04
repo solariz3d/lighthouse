@@ -1,0 +1,2 @@
+# read286 over the N2-3 run record: car 1 channel 209 = 7 episodes, by its A lines [from, to, s]
+[[70.266,74.005,3.739],[250.966,252.68,1.714],[627.936,714.299,"to the end"]]

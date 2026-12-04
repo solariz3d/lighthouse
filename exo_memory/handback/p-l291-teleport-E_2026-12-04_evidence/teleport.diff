@@ -1,0 +1,159 @@
+diff --git a/harness/harness/e_l286_harness/e_l286_harness.lua b/harness/harness/e_l286_harness/e_l286_harness.lua
+index 8f85175..d8b40a5 100644
+--- a/harness/harness/e_l286_harness/e_l286_harness.lua
++++ b/harness/harness/e_l286_harness/e_l286_harness.lua
+@@ -1,8 +1,9 @@
+ -- e_l286_harness: the run gauge (pane E, L286; rebuilt on L from handback/p-d691-p2-E and p-d690-r4-E "THE HARNESS PLAN").
+--- It only reads the sim, with three exceptions: it presses Start (ac.tryToStart); it closes AC when the run is over, or at load when the
+--- player's car is not in its pit box (D693, spawnAtLoad); and when another car touches the player's car 0 it pauses the sim and closes AC
+--- in that same frame (D693 "Ruled 16:0x" item 1, contactStep). That abort is part of every run, with no setting to turn it off.
+--- It sets nothing on any car. It acts only when run.ini sits beside it AND car 1's driver is the name run.ini gives,
++-- It only reads the sim, with four exceptions: it presses Start (ac.tryToStart); it closes AC when the run is over, or at load when the
++-- player's car is not in its pit box (D693, spawnAtLoad); when another car touches the player's car 0 it pauses the sim and closes AC
++-- in that same frame (D693 "Ruled 16:0x" item 1, contactStep), an abort that is part of every run, with no setting to turn it off; and
++-- when an AI car's hold goes past its bound it asks the game to put that car back in its pit box (teleportStep), never car 0.
++-- It sets nothing else on any car. It acts only when run.ini sits beside it AND car 1's driver is the name run.ini gives,
+ -- so a copy left in apps/lua by mistake presses nothing and writes nothing in his own sessions.
+ 
+ local HERE = ac.getFolder(ac.FolderID.ScriptOrigin)
+@@ -31,6 +32,11 @@ local NEUTRAL_S = 2
+ local AIR_LOAD = 0.001
+ local NO_PROFILE_S = 5    -- s; car 1's driver in mode 0 (no profile) this long after the start ends the run
+ local SPAWN_MAX_M = 3     -- m; the player's car at load must stand this near its own pit position (D693, spawnCheck)
++-- The teleport for a hold past its bound (teleportStep). STUB SIGNAL until the car's own is written: car-physics channel HOLD_CH reading
++-- HOLD_VALUE (209 = 7, the driver's hold: it waits for the game's reset), unbroken for more than HOLD_WAIT_S (B's option 1, "held for N s,
++-- for example 6 s"). When the car writes its own signal, these three take its channel, value and wait (0 if the car sets it at the bound).
++local HOLD_CH, HOLD_VALUE, HOLD_WAIT_S = 209, 7, 6
++local MAX_TELEPORTS = 3   -- per AI car per run, a choice; past it nothing more is asked, and the stall rule ends the run as before
+ 
+ -- PURE RULES BEGIN: plain Lua with no SDK and no globals but math, so tools/rules286.test.js runs this exact block under LuaJIT
+ -- off AC.
+@@ -81,6 +87,18 @@ local function contactStep(depth, with, latched)
+   if touching and with ~= 0 then return 'contact' end
+   return nil
+ end
++-- teleportStep: one frame of an AI car's hold signal (on), at time t. Returns 'teleport' once per hold, at the first frame where the signal
++-- has been on without a break for more than waitS, while fewer than maxN teleports have been made; 'spent' once per hold, at that frame,
++-- when maxN have been made; else nil. A frame with the signal off ends the hold and re-arms. st holds since, done and n.
++local function teleportStep(st, t, on, waitS, maxN)
++  if not on then st.since = nil; st.done = false; return nil end
++  if st.since == nil then st.since = t end
++  if st.done or not (t - st.since > waitS) then return nil end
++  st.done = true
++  if (st.n or 0) >= maxN then return 'spent' end
++  st.n = (st.n or 0) + 1
++  return 'teleport'
++end
+ -- PURE RULES END
+ 
+ 
+@@ -179,7 +197,7 @@ local function begin()
+     local car = ac.getCar(i)
+     cars[i] = { lastSpline = car and car.splinePosition or 0, turns = 0, prog = 0, laps = car and car.lapCount or 0,
+       hist = {}, histT = 0, stalled = false, stallSince = nil, odo = 0, noProf = {}, offT = 0, off = false,
+-      air = false, airT = 0, airKmh = 0, airSpline = 0, neuT = 0, neu = false, coll = false }
++      air = false, airT = 0, airKmh = 0, airSpline = 0, neuT = 0, neu = false, coll = false, tp = {} }
+   end
+   -- D693 "Ruled 16:0x": car 0's collision callback (once per contact onset), so a contact between two frames is not missed (contactStep).
+   -- It only notes what car 0 collided with; the frame's update reads it. An unreadable collidedWith is noted as -1, a car
+@@ -266,6 +284,26 @@ local function watchCar(i, car, dt)
+       noProfile = true; event(i, 'no_profile', 'mode0_s=' .. f3(t - c.noProf.since))
+     end
+   end
++  -- a hold past its bound (teleportStep): the game is asked to put this AI car back in its pit box, as its own put-back does; the car's
++  -- driver sees a put-back and settles. Only when physics is allowed to this app (else only raycastTrack works), and the call is
++  -- protected, so a refusal is logged and the run goes on. Car 0 is never asked for: i starts at 1
++  if i >= 1 and started then
++    local ph = ac.getCarPhysics(i)
++    local ch = ph and ph.scriptControllerInputs
++    local on = ch ~= nil and ch[200] == 1 and ch[HOLD_CH] == HOLD_VALUE
++    local act = teleportStep(c.tp, t, on, HOLD_WAIT_S, MAX_TELEPORTS)
++    local what = 'held_s=' .. f3(c.tp.since and t - c.tp.since or 0) .. ';signal=p' .. HOLD_CH .. '=' .. HOLD_VALUE
++    if act == 'teleport' then
++      if not physics.allowed() then
++        event(i, 'teleport_refused', what .. ';n=' .. c.tp.n .. ';reason=physics_not_allowed')
++      else
++        local ok, err = pcall(physics.teleportCarTo, i, ac.SpawnSet.Pits)
++        event(i, 'teleport', what .. ';n=' .. c.tp.n .. ';ok=' .. tostring(ok) .. (ok and '' or ';err=' .. tostring(err)))
++      end
++    elseif act == 'spent' then
++      event(i, 'teleport_spent', what .. ';max=' .. MAX_TELEPORTS)
++    end
++  end
+   -- off road: every wheel off valid track, or all four outside, for OFFROAD_S
+   local w = car.wheels
+   local anyValid = w[0].surfaceValidTrack or w[1].surfaceValidTrack or w[2].surfaceValidTrack or w[3].surfaceValidTrack
+diff --git a/harness/tools/check286.js b/harness/tools/check286.js
+index 5f87bb5..dd85871 100644
+--- a/harness/tools/check286.js
++++ b/harness/tools/check286.js
+@@ -82,17 +82,20 @@ function checkBlocks(toks) {
+ 
+ function readLib(libPath) {
+   const L = fs.readFileSync(libPath, 'utf8').split(/\r?\n/);
+-  const fns = new Set(), classes = {}, folderIds = new Set();
+-  let cls = null, inFolder = false;
++  // enums: every top-level `ac.<Name> = {` table and its members (ac.FolderID, ac.SpawnSet, ...); folderIds is enums.FolderID
++  const fns = new Set(), classes = {}, enums = {}, acNames = new Set();
++  let cls = null, inEnum = null;
+   for (const l of L) {
+     let m = /^function ([A-Za-z_][\w.:]*)\s*\(/.exec(l); if (m) fns.add(m[1]);
+     m = /^---@class ([\w.]+)/.exec(l); if (m) { cls = m[1]; classes[cls] = classes[cls] || new Set(); continue; }
+     if (cls && !l.startsWith('---')) cls = null;
+     m = /^---@field ([\w]+)/.exec(l); if (m && cls) classes[cls].add(m[1]);
+-    if (/^ac\.FolderID = \{/.test(l)) { inFolder = true; continue; }
+-    if (inFolder) { if (/^\}/.test(l)) inFolder = false; else { m = /^\s+(\w+)\s*=/.exec(l); if (m) folderIds.add(m[1]); } }
++    m = /^ac\.(\w+)\s*=/.exec(l); if (m) acNames.add(m[1]);
++    m = /^function ac\.(\w+)/.exec(l); if (m) acNames.add(m[1]);
++    m = /^ac\.(\w+) = \{\s*$/.exec(l); if (m) { inEnum = enums[m[1]] = enums[m[1]] || new Set(); continue; }
++    if (inEnum) { if (/^\}/.test(l)) inEnum = null; else { m = /^\s+(\w+)\s*=/.exec(l); if (m) inEnum.add(m[1]); } }
+   }
+-  return { fns, classes, folderIds };
++  return { fns, classes, enums, acNames, folderIds: enums.FolderID || new Set() };
+ }
+ 
+ function checkSdk(toks, lib) {
+@@ -107,7 +110,19 @@ function checkSdk(toks, lib) {
+       while (isOp(j, '.') && toks[j + 1] && toks[j + 1].t === 'name') { chain.push(toks[j + 1].v); j += 2; }
+       const full = chain.join('.');
+       if (chain[1] === 'FolderID' && chain.length === 3) { used.add(full); if (!lib.folderIds.has(chain[2])) errs.push(`line ${tk.line}: ${full} is not an ac.FolderID member`); continue; }
+-      if (isOp(j, '(')) { used.add(full); if (!lib.fns.has(full)) errs.push(`line ${tk.line}: ${full}() is not in the SDK`); }
++      if (isOp(j, '(')) { used.add(full); if (!lib.fns.has(full)) errs.push(`line ${tk.line}: ${full}() is not in the SDK`); continue; }
++      // passed as a value (followed by ',' or ')', as an argument to pcall is), two shapes are looked up and nothing else, so a table read
++      // elsewhere is left as before: physics.<f> or io.<f> must be an SDK function (pcall(physics.teleportCarTo, ...)); and in ac.<X>.<Y>,
++      // X must be a name the SDK defines under ac., and when X is one of its { ... } enums with members, Y must be one (ac.SpawnSet.Pits)
++      if (isOp(j, ',') || isOp(j, ')')) {
++        if (chain.length === 2 && chain[0] !== 'ac') { used.add(full); if (!lib.fns.has(full)) errs.push(`line ${tk.line}: ${full} is not an SDK function`); }
++        if (chain.length === 3 && chain[0] === 'ac' && lib.acNames) {
++          used.add(full);
++          const en = lib.enums[chain[1]];
++          if (!lib.acNames.has(chain[1])) errs.push(`line ${tk.line}: ac.${chain[1]} is not in the SDK`);
++          else if (en && en.size && !en.has(chain[2])) errs.push(`line ${tk.line}: ${full} is not an ac.${chain[1]} member`);
++        }
++      }
+       continue;
+     }
+     if (tk.v === 'vec3' && isOp(k + 1, '(')) { used.add('vec3'); if (!lib.fns.has('vec3')) errs.push(`line ${tk.line}: vec3() is not in the SDK`); continue; }
+diff --git a/harness/tools/check286.test.js b/harness/tools/check286.test.js
+index 2377e08..44e7b82 100644
+--- a/harness/tools/check286.test.js
++++ b/harness/tools/check286.test.js
+@@ -23,11 +23,16 @@ const MUTANTS = [
+   ['a misspelled suspensionTravel', 'f6(w[3].suspensionTravel)', 'f6(w[3].suspensionTravell)'],
+   ['a misspelled getCarPhysics for every car', 'local phAll = ac.getCarPhysics(i)', 'local phAll = ac.getCarPhysic(i)'],
+   ['a misspelled up field', 'local top = car.up\n', 'local top = car.upp\n'],
+-  ['a misspelled getCarPhysics', 'ac.getCarPhysics(i)', 'ac.getCarPhysic(i)'],
+-  ['a misspelled channel field', 'ph and ph.scriptControllerInputs', 'ph and ph.scriptControllerInput'],
++  // re-anchored when the teleport added a second ac.getCarPhysics(i) and a second 'ph and ph.scriptControllerInputs': the first now
++  // reads the teleport's own call (the sample's is the mutant above), the second the sample's channel line, as it did before
++  ['a misspelled getCarPhysics', '    local ph = ac.getCarPhysics(i)\n', '    local ph = ac.getCarPhysic(i)\n'],
++  ['a misspelled channel field', 'local chan = ph and ph.scriptControllerInputs', 'local chan = ph and ph.scriptControllerInput'],
+   // re-anchored when the stall check moved into the pure rules block (its window is now a parameter)
+   ['until with no repeat', "  while #c.hist > 0 and c.hist[1].t < t - window - 0.5 do table.remove(c.hist, 1) end", "  until #c.hist > 0"],
+   ['a misspelled hasTrackSpline', 'ac.hasTrackSpline(), STALL_WINDOW', 'ac.hasTrackSplin(), STALL_WINDOW'],
++  // the teleport passes the SDK function to pcall by name, and the pit spawn set as an ac.SpawnSet member: both looked up as values
++  ['a misspelled teleportCarTo passed to pcall', 'pcall(physics.teleportCarTo, i,', 'pcall(physics.teleportCarT0, i,'],
++  ['a misspelled SpawnSet member', 'i, ac.SpawnSet.Pits)', 'i, ac.SpawnSet.Pitz)'],
+   ['else outside an if', "local function f3(v) return string.format('%.3f', v or 0) end", "local function f3(v) else return string.format('%.3f', v or 0) end"],
+ ];
+ 

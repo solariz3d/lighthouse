@@ -1,0 +1,23 @@
+# \# teleport mutants: applied 9 / caught 9 / NOT APPLIED 0
+ok 1 - pureBoundIsStrictAndOncePerHold
+ok 2 - pureOffRearms
+ok 3 - pureSpentPastMax
+ok 4 - neverEndingHoldTeleportsOnce
+ok 5 - shortHoldsDoNotTeleport
+ok 6 - notPublishingDoesNotTeleport
+ok 7 - notAllowedIsRefusedAndLogged
+ok 8 - callErrorIsLoggedAndTheRunGoesOn
+ok 9 - gateOffDoesNothing
+ok 10 - seeded fault turns pureBoundIsStrictAndOncePerHold red: the bound is not strict
+ok 11 - seeded fault turns pureOffRearms red: an off frame does not re-arm
+ok 12 - seeded fault turns pureSpentPastMax red: no cap
+ok 13 - seeded fault turns shortHoldsDoNotTeleport red: the wait is not passed
+ok 14 - seeded fault turns neverEndingHoldTeleportsOnce red: the start set, not the pits
+ok 15 - seeded fault turns neverEndingHoldTeleportsOnce red: his car is teleported
+ok 16 - seeded fault turns notPublishingDoesNotTeleport red: channel 200 is not required
+ok 17 - seeded fault turns notAllowedIsRefusedAndLogged red: physics.allowed is not asked
+ok 18 - seeded fault turns callErrorIsLoggedAndTheRunGoesOn red: the call is not protected
+ok 19 - mutation tally
+# tests 19
+# pass 19
+# fail 0
