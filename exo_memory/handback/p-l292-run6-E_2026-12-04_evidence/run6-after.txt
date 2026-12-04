@@ -1,0 +1,25 @@
+# ls2-run6: what the restore moved out of his folders into the run folder before it put his copies back (his setups folder: its count only, never opened or named)
+## after/changed: 14
+aim/telemetry_dump.act
+cfg/acos.ini
+cfg/extension/state/imgui.bin
+cfg/extension/state/imgui_settings.ini
+cfg/extension/state/odometers.ini
+cfg/race.ini
+cfg/replay.ini
+cfg/video.ini
+logs/custom_shaders_patch.log
+logs/errors.txt
+logs/log.txt
+out/race_out.json
+out/warnings.json
+setups/<one file of his, not opened>
+## after/added: 1
+replay/temp/AC_041226-040517_R_<his car><L-S2>_<layout>.acreplay
+## after/ac-changed: 0
+## after/ac-added: 5
+cache/cars_data/b_d691_t180_ai.zip
+cache/lua/406daf32c16df60c
+cache/lua/8204d7cddc6a1ac7
+cache/lua/d9da0567ec4c666f
+cache/meshes_metadata/n824e1224.tmp

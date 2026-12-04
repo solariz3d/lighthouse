@@ -1,0 +1,37 @@
+# ls2-run6 record, read by read286.js: header, event counts, and the events other than start tries, takeoffs, landings and car 1 collisions (positions omitted; not a score)
+H car0 driven; settings LAPS=1;CAP_S=900;STALL_S=30; S 3824; A 40035; end line: NONE
+counts {"0:spawn":1,"1:takeoff":58,"1:landing":58,"-1:start_try":2,"0:stall":4,"1:stall":1,"-1:started":1,"1:stall_end":1,"0:stall_end":3,"1:collision":104,"0:takeoff":13,"0:landing":13,"0:collision":4,"1:teleport":1}
+0.000	0	spawn	in_pit=1;in_lane=0;pit_x=<m>;pit_y=<m>;pit_z=<m>;d_pit_m=0.045
+11.045	0	stall	moved_m=0.000
+11.045	1	stall	moved_m=0.690
+11.083	-1	started	
+13.318	1	stall_end	stalled_s=12.324
+22.342	0	stall_end	stalled_s=21.348
+38.183	0	stall	moved_m=0.012
+65.255	0	stall_end	stalled_s=37.094
+87.330	0	stall	moved_m=19.790
+106.399	0	stall_end	stalled_s=29.098
+165.388	0	collision	depth=0.005
+165.629	0	collision	depth=0.002
+165.643	0	collision	depth=0.001
+178.732	0	collision	depth=0.016
+194.675	1	teleport	held_s=0.008;signal=p209=8;n=1;ok=true
+198.421	0	stall	moved_m=0.001
+# car 1 airborne spells of 1 s or more (takeoff t, km/h, air s)
+24.315	238.655	16.687
+43.692	253.661	2.327
+58.657	366.938	2.310
+71.240	228.468	1.676
+77.678	301.519	2.580
+86.926	250.606	2.261
+91.602	416.566	1.904
+93.740	190.645	5.184
+111.545	241.872	16.353
+130.606	248.295	2.350
+145.579	350.011	2.541
+158.546	219.595	1.768
+165.055	318.262	2.631
+174.658	263.015	2.172
+179.349	404.836	1.995
+car 0: S 1912, last t 200.307, last km/h 0.002, max km/h 526.6, max c18 0.000, max c19 0.000, max c21 630.8, max c22 502.5
+car 1: S 1912, last t 200.307, last km/h 0.253, max km/h 429.2, max c18 0.000, max c19 0.000, max c21 284.4, max c22 276.3
