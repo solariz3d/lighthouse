@@ -112,3 +112,9 @@ NEXT: C commits the window; P and B build on it; E checks and launches run 6
 - **Ruled meanwhile:** B builds the ground turbine by his law now. It does not depend on the stabilizer. P's run-up and B's pin wait on his choice.
 
 NEXT: librarian asks him −3 at 820 or +2 at 600; B builds the turbine law now
+
+## Ruled 03:3x (4) (L): build both while he chooses (C §A6, git-blob dd455a26, read)
+- The AI's ground turbine already idles at gas×0.4. Up to 550 km/h the engine outruns the profile's 0.8 g climb, so a press adds lip speed only above about 650 km/h: it counts for −3/820, not for +2/600. Pressing through the lip steepens the nose-down rate, so the law releases before the lip.
+- **Both options are built:** P, two run-ups (600 and 820 at the lip); B, two pinned copies (+2 and −3) with the turbine law; C, part B for both. E runs the one he picks.
+
+NEXT: E runs his pick when its car, file and lines are in
