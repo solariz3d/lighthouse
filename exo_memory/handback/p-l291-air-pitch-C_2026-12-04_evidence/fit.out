@@ -1,0 +1,9 @@
+# node fit.js n23=<the N2-3 run's rec> air=<D's p4/air rec> ls4ctl=<D's p4/ls4ctl rec>
+n23: frames 4503 (jet on 1530), flights 12; m0 226.1  m1 31.55 deg/s2 per s2 per deg  kd -0.71 /s  kr -0.21 deg/s2 per krpm/s  kT -450.0 deg/s2 per unit c8  R2 0.949  rms 39.7
+   trim alpha (m0 + m1 a = 0): -7.17 deg; at s = 1 (150 m/s, 540 km/h) the aero moment at alpha -1.6 / +5.6: 176 / 403 deg/s2; the jet at c8 0.47: -211 deg/s2, which moves the trim by 6.70 deg at s = 1 and 5.41 at 601 km/h
+air: frames 2262 (jet on 308), flights 3; m0 96.2  m1 26.91 deg/s2 per s2 per deg  kd -1.20 /s  kr 4.31 deg/s2 per krpm/s  kT -366.3 deg/s2 per unit c8  R2 0.643  rms 74.9
+   trim alpha (m0 + m1 a = 0): -3.57 deg; at s = 1 (150 m/s, 540 km/h) the aero moment at alpha -1.6 / +5.6: 53 / 247 deg/s2; the jet at c8 0.47: -172 deg/s2, which moves the trim by 6.40 deg at s = 1 and 5.16 at 601 km/h
+ls4ctl: frames 10532 (jet on 669), flights 22; m0 106.4  m1 15.47 deg/s2 per s2 per deg  kd 2.01 /s  kr 1.02 deg/s2 per krpm/s  kT 395.7 deg/s2 per unit c8  R2 0.026  rms 402.1
+   trim alpha (m0 + m1 a = 0): -6.88 deg; at s = 1 (150 m/s, 540 km/h) the aero moment at alpha -1.6 / +5.6: 82 / 193 deg/s2; the jet at c8 0.47: 186 deg/s2, which moves the trim by -12.02 deg at s = 1 and -9.70 at 601 km/h
+ALL: frames 17297 (jet on 2507), flights 37; m0 168.0  m1 25.31 deg/s2 per s2 per deg  kd 1.07 /s  kr 3.26 deg/s2 per krpm/s  kT -66.6 deg/s2 per unit c8  R2 0.063  rms 324.8
+   trim alpha (m0 + m1 a = 0): -6.64 deg; at s = 1 (150 m/s, 540 km/h) the aero moment at alpha -1.6 / +5.6: 127 / 310 deg/s2; the jet at c8 0.47: -31 deg/s2, which moves the trim by 1.24 deg at s = 1 and 1.00 at 601 km/h

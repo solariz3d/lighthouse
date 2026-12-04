@@ -1,0 +1,7 @@
+# node lutcheck.js
+fin gain 1: trim alpha at N 6 -6.09 deg (fit -7.17), stiffness 41.4 deg/s2 per deg at 150 m/s (fit 31.55); per step -0.813 deg
+   trim alpha by N: 6: -6.09  2: -2.84  0: -1.22  -1: -0.40  -2: 0.41  -3: 1.23  -4: 2.04  -5: 2.86  -6: 3.67
+fin gain 0.72: trim alpha at N 6 -6.11 deg (fit -7.17), stiffness 32.0 deg/s2 per deg at 150 m/s (fit 31.55); per step -0.757 deg
+   trim alpha by N: 6: -6.11  2: -3.09  0: -1.57  -1: -0.82  -2: -0.06  -3: 0.71  -4: 1.46  -5: 2.22  -6: 2.98
+fin gain 0.6: trim alpha at N 6 -6.13 deg (fit -7.17), stiffness 27.9 deg/s2 per deg at 150 m/s (fit 31.55); per step -0.722 deg
+   trim alpha by N: 6: -6.13  2: -3.24  0: -1.80  -1: -1.08  -2: -0.35  -3: 0.37  -4: 1.10  -5: 1.82  -6: 2.54

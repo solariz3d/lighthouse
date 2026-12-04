@@ -1,0 +1,21 @@
+# node select.js   (the design table; the sim's clutch deadzone was added after this run, see the hand-back)
+N -3 ref 3.5 kp 0.75 kd 0.1 edge 1.5: window 93.1% full 91.1% of 1134; his lips T 1.73/0.77/1.69 (his 1.64/0.65/1.57), sum |dT| 0.32
+N -3 ref 3.5 kp 0.75 kd 0.2 edge 1.5: window 93.9% full 91.7% of 1134; his lips T 1.74/0.77/1.68 (his 1.64/0.65/1.57), sum |dT| 0.33
+N -3 ref 4 kp 0.5 kd 0.2 edge 1.5: window 94.2% full 92.5% of 1134; his lips T 1.76/0.77/1.68 (his 1.64/0.65/1.57), sum |dT| 0.35
+N -3 ref 4 kp 0.5 kd 0.1 edge 1.5: window 93.4% full 91.2% of 1134; his lips T 1.77/0.77/1.69 (his 1.64/0.65/1.57), sum |dT| 0.37
+N -3 ref 3 kp 1 kd 0.1 edge 1.5: window 92.9% full 90.8% of 1134; his lips T 1.78/0.77/1.71 (his 1.64/0.65/1.57), sum |dT| 0.39
+N -3 ref 3 kp 1 kd 0.2 edge 1.5: window 93.7% full 92.0% of 1134; his lips T 1.79/0.77/1.70 (his 1.64/0.65/1.57), sum |dT| 0.40
+N -2 ref 3.5 kp 0.75 kd 0.1 edge 1.5: window 96.9% full 91.8% of 1134; his lips T 1.78/0.78/1.71 (his 1.64/0.65/1.57), sum |dT| 0.42
+N -2 ref 4 kp 0.5 kd 0.05 edge 1.5: window 96.5% full 91.7% of 1134; his lips T 1.79/0.78/1.71 (his 1.64/0.65/1.57), sum |dT| 0.43
+N -2 ref 3.5 kp 0.75 kd 0.2 edge 1.5: window 97.6% full 92.1% of 1134; his lips T 1.80/0.79/1.71 (his 1.64/0.65/1.57), sum |dT| 0.44
+N -2 ref 4 kp 0.5 kd 0.1 edge 1.5: window 97.3% full 92.2% of 1134; his lips T 1.82/0.79/1.72 (his 1.64/0.65/1.57), sum |dT| 0.46
+N -2 ref 4 kp 0.5 kd 0.2 edge 1.5: window 97.7% full 92.7% of 1134; his lips T 1.83/0.79/1.71 (his 1.64/0.65/1.57), sum |dT| 0.47
+N -3 ref 3 kp 0.75 kd 0.05 edge 1.5: window 91.8% full 91.4% of 1134; his lips T 1.84/0.77/1.72 (his 1.64/0.65/1.57), sum |dT| 0.47
+N -3 ref 3.5 kp 0.5 kd 0.2 edge 1.5: window 94.2% full 94.2% of 1134; his lips T 1.85/0.77/1.71 (his 1.64/0.65/1.57), sum |dT| 0.47
+N -3 ref 3 kp 0.75 kd 0.2 edge 1.5: window 94.1% full 94.1% of 1134; his lips T 1.85/0.77/1.72 (his 1.64/0.65/1.57), sum |dT| 0.48
+N -2 ref 3 kp 1 kd 0.1 edge 1.5: window 96.6% full 91.7% of 1134; his lips T 1.83/0.79/1.72 (his 1.64/0.65/1.57), sum |dT| 0.48
+N -2 ref 3 kp 1 kd 0.2 edge 1.5: window 97.3% full 92.2% of 1134; his lips T 1.84/0.79/1.72 (his 1.64/0.65/1.57), sum |dT| 0.49
+N -3 ref 3 kp 0.75 kd 0.1 edge 1.5: window 93.4% full 93.2% of 1134; his lips T 1.86/0.77/1.73 (his 1.64/0.65/1.57), sum |dT| 0.51
+N -3 ref 3.5 kp 0.5 kd 0.05 edge 1.5: window 93.2% full 93.2% of 1134; his lips T 1.88/0.77/1.74 (his 1.64/0.65/1.57), sum |dT| 0.53
+N -3 ref 3.5 kp 0.5 kd 0.1 edge 1.5: window 93.8% full 93.8% of 1134; his lips T 1.89/0.77/1.73 (his 1.64/0.65/1.57), sum |dT| 0.53
+N -2 ref 3 kp 0.75 kd 0.2 edge 1.5: window 97.6% full 94.7% of 1134; his lips T 1.91/0.79/1.74 (his 1.64/0.65/1.57), sum |dT| 0.58
