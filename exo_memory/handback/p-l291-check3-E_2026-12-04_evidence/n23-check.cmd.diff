@@ -1,0 +1,8 @@
+42c42
+< echo == 0d the app's run settings, written for this run folder (CAP_S 900: a choice for one 32 km lap, not a measurement) >> %O%
+---
+> echo == 0d the app's run settings, written for this run folder (CAP_S 30: a CHECK launch, AC quits 30 s after load; only the car start line is read) >> %O%
+49c49
+< >> %R%.run.ini echo CAP_S=900
+---
+> >> %R%.run.ini echo CAP_S=30

@@ -1,0 +1,17 @@
+# the pin car, read before the place
+f660b6d7c98265d0b9fb38c8353606f523888670e86a0ae1ca10e44821cd5909 pin car data/script_opponent.lua
+e3d2e86b60ecbdb45828a4450763f52ce4e35a9a10c21f44c72f5679775e17bc pin car data/setup.ini
+4f9482d30a92b2c7484428210206562c84357fc9cbea279fbe7870760ab47e4e pin car data/aero.ini
+81e1d3ae4d4607a15260505700af1eea571d3bfc2a58e9cbfbb32a8f37df253f pin car data/t180_airpitch.lua
+9f62ade547afb38d9df5bd1c2b2d9e1bce4b9d52378fcc1376502e1189a1d1ce pin car data/t180_profile.lua
+pin vs run 2's pitch car (diff -rq):
+Files b-l291/pitch/b_d691_t180_ai/data/script_opponent.lua and b-l291/pin/b_d691_t180_ai/data/script_opponent.lua differ
+Files b-l291/pitch/b_d691_t180_ai/data/setup.ini and b-l291/pin/b_d691_t180_ai/data/setup.ini differ
+setup.ini [WING_1]: MIN=-2 MAX=-2 DEFAULT=-2 
+the copy vs the pin car (diff -rq):
+Only in e-n23/car3/b_d691_t180_ai/data: t180_pace_sweep.txt
+f53dfff890e95bf6 sweep: base=0.65 step=0.05 max=0.65 
+f39a4369dfabb8ea P's capped twin
+e90df22ee16ca2c5 A's pit pair
+app in placed.done.json 2f68e7a8c5382ab5: 1
+e77e207007b38ace n23-check.cmd; 41a2b6c2a48033fa n23-run.cmd (unchanged)
