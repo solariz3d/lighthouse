@@ -1,0 +1,90 @@
+CONTROL: all pass
+G1 no session is checked: caught by 1: every spawn set other than PIT is refused, and so is a sessi
+G2 a race.ini with no session passes: caught by 1: every spawn set other than PIT is refused, and so is a sessi
+G3 a session with no SPAWN_SET passes: caught by 1: every spawn set other than PIT is refused, and so is a sessi
+G4 a grid start passes: caught by 1: every spawn set other than PIT is refused, and so is a sessi
+G5 any other spawn set passes: caught by 1: every spawn set other than PIT is refused, and so is a sessi
+G6 a missing box for another car passes: caught by 1: a box missing for any car is refused, the player's first
+G7 no box for the player passes: caught by 1: a box missing for any car is refused, the player's first
+G8 a pit lane copied from the AI line passes: caught by 1: a track with no pit lane, or a pit lane that is a copy of th
+G9 no pit lane passes: caught by 2: a track with no pit lane, or a pit lane that is a copy of th | an installed track with an empty ai/ is refused when no scra
+G10 the margin is 1 m: caught by 3: the player's box on or near the AI line is refused; at the m | the runner puts the player in the box it is asked for, and t | the player's box within 10 m of the scratch profile is refus
+G11 the box is never measured against the line: caught by 4: the player's box on or near the AI line is refused; at the m | the runner puts the player in the box it is asked for, and t | the player's box within 10 m of the scratch profile is refus | the scratch pit line is read open, and the scratch profile c
+G12 a line of another version reads: caught by 1: a track whose AI line or models cannot be read is refused, n
+G13 a model offset is ignored: caught by 1: a track whose AI line or models cannot be read is refused, n
+G14 a track name may leave the tracks folder: caught by 1: the installed track named by race.ini is the one checked, wi
+G15 the layout's models ini is not read: caught by 1: the installed track named by race.ini is the one checked, wi
+G16 ok whatever the reasons: caught by 7: every spawn set other than PIT is refused, and so is a sessi | the player's box on or near the AI line is refused; at the m | the runner puts the player in the box it is asked for, and t | the player's box on the pit lane's drive line is refused, as | an installed track with an empty ai/ is refused when no scra | the player's box within 3 m of the scratch pit line is refus | the player's box within 10 m of the scratch profile is refus
+G17 the player's box is always 0: caught by 3: the runner puts the player in the box it is asked for, and t | a player box that is not one of the run's cars, or sessions  | the player's box on the pit lane's drive line is refused, as
+G18 a position outside the cars passes: caught by 1: a player box that is not one of the run's cars, or sessions 
+G19 sessions that disagree on the box pass: caught by 1: a player box that is not one of the run's cars, or sessions 
+G20 box 0 is measured whatever the player's box: caught by 1: the runner puts the player in the box it is asked for, and t
+G21 the box is never measured against the pit lane: caught by 2: the player's box on the pit lane's drive line is refused, as | the player's box within 3 m of the scratch pit line is refus
+G22 the pit lane is read as a closed line: caught by 2: the pit lane is measured as an open line: a box beside the g | the scratch pit line is read open, and the scratch profile c
+G23 a box at exactly 3 m passes: caught by 2: the player's box on the pit lane's drive line is refused, as | the player's box within 3 m of the scratch pit line is refus
+G24 box 0 is measured on the pit lane whatever the player's box: caught by 1: the player's box on the pit lane's drive line is refused, as
+G25 the pit lane margin is 0: caught by 2: the player's box on the pit lane's drive line is refused, as | the player's box within 3 m of the scratch pit line is refus
+G26 the open line still joins its exit to its entry: caught by 2: the pit lane is measured as an open line: a box beside the g | the scratch pit line is read open, and the scratch profile c
+G27 the scratch lines are ignored: caught by 5: with scratch profile and pit lines the installed track passe | the player's box within 3 m of the scratch pit line is refus | the player's box within 10 m of the scratch profile is refus | the scratch pit line is read open, and the scratch profile c | half a pair, a missing or unreadable scratch line, or a pit 
+G28 half a pair is not named: caught by 1: half a pair, a missing or unreadable scratch line, or a pit 
+G29 a scratch value that is not a number passes: caught by 1: half a pair, a missing or unreadable scratch line, or a pit 
+G30 a scratch line under 3 rows passes: caught by 1: half a pair, a missing or unreadable scratch line, or a pit 
+G31 a scratch pit line equal to the profile passes: caught by 1: half a pair, a missing or unreadable scratch line, or a pit 
+G32 a scratch line with no x, y and z columns passes: caught by 1: half a pair, a missing or unreadable scratch line, or a pit 
+G33 the scratch pit line's refusal is dropped: caught by 1: half a pair, a missing or unreadable scratch line, or a pit 
+G34 a missing scratch file passes: caught by 1: half a pair, a missing or unreadable scratch line, or a pit 
+W1 place does not run the gate: caught by 4: a run whose settings put the player on the grid is refused,  | two AI cars on a track with boxes for only two cars are refu | place on the installed track with no scratch lines is refuse | scratch lines with no car to carry them, or beside a track t
+W2 place gates his race.ini, not the run's: caught by 11: a run whose settings put the player on the grid is refused,  | two AI cars on a track with boxes for only two cars are refu | an AI car count that is not a whole number of at least 1 is  | a player box that is not one of the run's cars, or sessions  | place puts the scratch lines into the placed car's data/ for | a track with a layout gets the scratch lines under <track>__ | place on the installed track with no scratch lines is refuse | scratch lines with no car to carry them, or beside a track t | a run with no session asked for is a race, written as every  | a race asked for by name is the same; a practice only when a | any other session is refused before anything of his is writt
+W3 the runner writes a grid start: caught by 9: a run that puts the player in a pit box of a track with its  | a run with two AI cars writes CARS=3 and one section per AI  | two AI cars on a track with boxes for only two cars are refu | the runner puts the player in the box it is asked for, and t | place puts the scratch lines into the placed car's data/ for | a track with a layout gets the scratch lines under <track>__ | scratch lines with no car to carry them, or beside a track t | a run with no session asked for is a race, written as every  | a race asked for by name is the same; a practice only when a
+W4 place gates the installed track, not the one it places: caught by 6: a run that puts the player in a pit box of a track with its  | a run with two AI cars writes CARS=3 and one section per AI  | two AI cars on a track with boxes for only two cars are refu | the runner puts the player in the box it is asked for, and t | a run with no session asked for is a race, written as every  | a race asked for by name is the same; a practice only when a
+W5 the car count stays 2 whatever the AI count: caught by 2: a run with two AI cars writes CARS=3 and one section per AI  | two AI cars on a track with boxes for only two cars are refu
+W6 only one AI car section is written: caught by 1: a run with two AI cars writes CARS=3 and one section per AI 
+W7 the AI car count is not checked: caught by 1: an AI car count that is not a whole number of at least 1 is 
+W8 every AI car gets car 1's driver name: caught by 1: a run with two AI cars writes CARS=3 and one section per AI 
+W9 the runner ignores the box asked for: caught by 1: the runner puts the player in the box it is asked for, and t
+W10 the box asked for is not checked: caught by 1: a player box that is not one of the run's cars, or sessions 
+W11 place does not give the gate the scratch lines: caught by 3: place puts the scratch lines into the placed car's data/ for | a track with a layout gets the scratch lines under <track>__ | scratch lines with no car to carry them, or beside a track t
+W12 the scratch lines are not copied into the car: caught by 2: place puts the scratch lines into the placed car's data/ for | a track with a layout gets the scratch lines under <track>__
+W13 the layout is left out of the track id: caught by 1: a track with a layout gets the scratch lines under <track>__
+W14 scratch lines with no car pass: caught by 1: scratch lines with no car to carry them, or beside a track t
+W15 scratch lines beside a placed track pass: caught by 1: scratch lines with no car to carry them, or beside a track t
+W16 the scratch lines are not recorded for restore: caught by 1: place puts the scratch lines into the placed car's data/ for
+PR1 a run with no session asked for is a practice: caught by 1: a run with no session asked for is a race, written as every 
+PR2 a practice keeps the LAPS left in his race.ini: caught by 1: a race asked for by name is the same; a practice only when a
+PR3 a practice written with the race type: caught by 1: a race asked for by name is the same; a practice only when a
+PR4 any session asked for is taken: caught by 1: any other session is refused before anything of his is writt
+PR5 setIni takes nothing out: caught by 2: a race asked for by name is the same; a practice only when a | setIni: a key given as null is taken out of its section only
+PR6 a race asked for by name is refused: caught by 11: a run whose settings put the player on the grid is refused,  | a run that puts the player in a pit box of a track with its  | a run with two AI cars writes CARS=3 and one section per AI  | two AI cars on a track with boxes for only two cars are refu | the runner puts the player in the box it is asked for, and t | place puts the scratch lines into the placed car's data/ for | a track with a layout gets the scratch lines under <track>__ | place on the installed track with no scratch lines is refuse | scratch lines with no car to carry them, or beside a track t | a run with no session asked for is a race, written as every  | a race asked for by name is the same; a practice only when a
+L1 the launcher starts AC past a refusal: caught by 2: the launcher refuses a grid start before acs.exe is started, | the launcher judges the installed track against the scratch 
+L2 the dry run goes on to start AC: caught by 3: the launcher refuses a grid start before acs.exe is started, | the launcher judges the installed track against the scratch  | the dry run names the record the check would read and reads 
+L3 a real launch needs no record to check: caught by 1: a real launch that names no record to check is refused befor
+L4 the spawn check's verdict is ignored: caught by 3: the launcher checks the AI car race.ini asks for: its box in | after acs.exe exits the launcher reads the record: the playe | after acs.exe exits, a run with car 0 driven reports its log
+L5 the launch's start time is not passed: caught by 1: after acs.exe exits the launcher reads the record: the playe
+L6 the box asked for is not passed: caught by 4: the launcher checks the AI car race.ini asks for: its box in | after acs.exe exits the launcher reads the record: the playe | after acs.exe exits, a run the app ended on contact with car | after acs.exe exits, a run with car 0 driven reports its log
+L7 the launcher ignores the scratch lines: caught by 1: the launcher judges the installed track against the scratch 
+L8 a contact end is not reported: caught by 1: after acs.exe exits, a run the app ended on contact with car
+L9 a contact end exits 0: caught by 1: after acs.exe exits, a run the app ended on contact with car
+L10 any end reason is a contact: caught by 1: contactVerdict: the mode from the record header, an abort on
+L11 a contact line in a parked run is not reported: caught by 1: after acs.exe exits, a contact line in a run with car 0 park
+L12 a contact line in a parked run exits 0: caught by 1: after acs.exe exits, a contact line in a run with car 0 park
+L13 the driven report is not printed: caught by 1: after acs.exe exits, a run with car 0 driven reports its log
+S11 a record with no car0 line reads as driven: caught by 1: contactVerdict: the mode from the record header, an abort on
+S12 a contact line in a parked run is no fault: caught by 1: contactVerdict: the mode from the record header, an abort on
+S1 AC's isInPit is ignored: caught by 1: AC saying the player is not parked in its pit is VOID, even 
+S2 the distance to the nearest box is ignored: caught by 1: a player that started away from every pit box is VOID
+S3 the box asked for is ignored: caught by 1: a player in another box than the one the run asked for is VO
+S4 the app's abort at load is ignored: caught by 1: a record with no spawn line for the player, or the app's abo
+S5 a record with no spawn line passes: caught by 1: a record with no spawn line for the player, or the app's abo
+S6 a record older than the launch passes: caught by 1: a missing record, a record older than the launch, or pit box
+S7 an unreadable record passes: caught by 1: a missing record, a record older than the launch, or pit box
+S8 the bar is 50 m: caught by 2: a player that started away from every pit box is VOID | an AI car AC says is not in its pit, one away from every box
+S9 ok whatever the reasons: caught by 4: a player in another box than the one the run asked for is VO | AC saying the player is not parked in its pit is VOID, even  | a player that started away from every pit box is VOID | with two cars asked for, no spawn line for the AI car is VOI
+S10 unreadable pit boxes pass: caught by 1: a missing record, a record older than the launch, or pit box
+S13 no AI car is checked: caught by 3: with two cars asked for, an AI car in its own box passes, an | with two cars asked for, no spawn line for the AI car is VOI | an AI car AC says is not in its pit, one away from every box
+S14 an AI car with no spawn line passes: caught by 1: with two cars asked for, no spawn line for the AI car is VOI
+S15 an AI car not in its pit passes: caught by 1: an AI car AC says is not in its pit, one away from every box
+S16 an AI car away from every box passes: caught by 1: an AI car AC says is not in its pit, one away from every box
+S17 an AI car in a taken box passes: caught by 1: an AI car AC says is not in its pit, one away from every box
+L14 the launcher passes no car count: caught by 1: the launcher checks the AI car race.ini asks for: its box in
+G35 the gate reports one car: caught by 1: a run with two AI cars writes CARS=3 and one section per AI 
+applied 88 / caught 88 / NOT APPLIED 0

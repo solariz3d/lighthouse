@@ -1,0 +1,14 @@
+# ls2-check7 (practice, CAP_S 30, car 0 driven) record, read by read286.js; positions omitted; not a score
+H session 1 (CSP ac.SessionType: 1 practice); car0 driven; settings LAPS=1;CAP_S=30;STALL_S=30; S 586; A 6581
+0.000	0	spawn	in_pit=1;in_lane=0;pit_x=<m>;pit_y=<m>;pit_z=<m>;d_pit_m=0.048
+0.000	-1	started	
+19.271	0	collision	depth=0.061
+19.676	0	collision	depth=0.015
+20.378	0	collision	depth=0.010
+20.642	0	collision	depth=0.003
+28.398	0	collision	depth=0.019
+29.138	0	collision	depth=0.005
+29.276	0	collision	depth=0.004
+30.003	-1	end	reason=cap
+car 1: first S line over 5 km/h at t 0.3; last t 29.944 at 315.339 km/h; max 340.6 km/h; 414.6 m (x-z) from its first S line
+car 0: max 336.9 km/h; 457.0 m (x-z) from its first S line

@@ -1,0 +1,8 @@
+﻿== ls2-run6 (--cars 2, box 0)
+{"askedBox":0,"at":<masked>,"inPit":true,"inLane":false,"acPitM":0.045,"box":0,"boxM":1.78,"ai":[],"aiDrove":[]}
+RUN VOID (the spawn check): no spawn line for AI car 1, one of 2 cars race.ini asked for
+exit 6
+== ls2-check8 (--cars 2, box 0)
+{"askedBox":0,"at":<masked>,"inPit":true,"inLane":false,"acPitM":0.04,"box":0,"boxM":1.8,"ai":[{"car":1,"inPit":true,"box":1,"boxM":1.81}],"aiDrove":[{"car":1,"samples":145,"maxKmh":327.3,"drivenM":683}]}
+SPAWN OK: car 0 started in AC_PIT_0
+exit 0

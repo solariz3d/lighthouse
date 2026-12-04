@@ -1,0 +1,103 @@
+== 0 the settings, and acs.exe and Content Manager before (either one running stops the script here) 
+car 0: driven; window: --windowed 1280x720 
+form: --dry --ac C:\consonance-scratch\e-ls2\dry\ac --doc C:\consonance-scratch\e-ls2\dry\doc 
+== 0b his track folder, hashed before 
+trackhash: 47 files, 17 folders, digest cbafe9f71debab250a632b6de1d189f4d75967ec9819ea452a60b131a68ec520
+== 0c the scratch lines' hashes 
+SHA256 hash of C:\consonance-scratch\p-l292\cap\ls2_landing1_capped_his_L.csv:
+38b6d6f87e981a5d208626cec56d76cd0335dafe6c932c45fdd4d746b17033de
+CertUtil: -hashfile command completed successfully.
+SHA256 hash of C:\consonance-scratch\a-ls2\out\final\t180_pit_LS2.local.csv:
+c4f1b8abcb4b2eedf537b4b5723f5d84594e05adbce2d291b0276c3f91b975ec
+CertUtil: -hashfile command completed successfully.
+== 0d the app's run settings, written for this run folder (CAP_S 900: 900 for a run, a choice, not a measurement; 30 for the check launch) 
+[RUN]
+ID=E_LS2_ls2-dry9
+DRIVER=E LS2 AI
+OUT_DIR=C:/consonance-scratch/e-ls2/runs/ls2-dry9/rec
+LAPS=1
+CAP_S=900
+STALL_S=30
+CAR0=driven
+== 1 snapshot 
+snapshot: Documents 234 files copied and hashed, AC 289 files listed
+== 2 place (the spawn gate first, on the scratch lines; no track is placed) 
+placed: apps/lua/e_l286_harness (3 files), content/cars/b_d691_t180_ai (145 files); edited cfg/race.ini, cfg/video.ini, cfg/replay.ini
+== 2b the session race.ini now holds (a practice, his word 04:02) 
+race.ini: CARS=2
+race.ini: [SESSION_0] NAME=Practice TYPE=1 DURATION_MINUTES=0 SPAWN_SET=PIT STARTING_POSITION=1
+== 3 while placed (must NOT be the same) 
+Documents: 234 files before; equal 231, differ 3, time only 0, missing 0, added 0; folders added 0, missing 0 -> NOT THE SAME
+  differ cfg/race.ini
+  differ cfg/replay.ini
+  differ cfg/video.ini
+AC: 289 files before; equal 289, differ 0, time only 0, missing 0, added 148; folders added 12, missing 0 -> NOT THE SAME
+  added apps/lua/e_l286_harness/e_l286_harness.lua
+  added apps/lua/e_l286_harness/manifest.ini
+  added apps/lua/e_l286_harness/run.ini
+  added content/cars/b_d691_t180_ai/README_LOCAL.txt
+  added content/cars/b_d691_t180_ai/animations/steer.ksanim
+  added content/cars/b_d691_t180_ai/b_d691_t180_ai.kn5
+  added content/cars/b_d691_t180_ai/body_shadow.png
+  added content/cars/b_d691_t180_ai/collider.kn5
+  added content/cars/b_d691_t180_ai/data/aero.ini
+  added content/cars/b_d691_t180_ai/data/ai.ini
+  added content/cars/b_d691_t180_ai/data/ambient_shadows.ini
+  added content/cars/b_d691_t180_ai/data/analog_instruments.ini
+  added content/cars/b_d691_t180_ai/data/blurred_objects.ini
+  added content/cars/b_d691_t180_ai/data/brakes.ini
+  added content/cars/b_d691_t180_ai/data/bs_100k.lut
+  added content/cars/b_d691_t180_ai/data/bs_175k.lut
+  added content/cars/b_d691_t180_ai/data/bs_250k.lut
+  added content/cars/b_d691_t180_ai/data/bs_325k.lut
+  added content/cars/b_d691_t180_ai/data/bs_400k.lut
+  added content/cars/b_d691_t180_ai/data/bumpstops.ini
+  added content/cars/b_d691_t180_ai/data/cameras.ini
+  added content/cars/b_d691_t180_ai/data/car.ini
+  added content/cars/b_d691_t180_ai/data/car_config.lua
+  added content/cars/b_d691_t180_ai/data/colliders.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_camber_lf.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_camber_lr.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_camber_rf.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_camber_rr.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_lf_one.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_lf_two.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_lr_one.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_lr_two.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_rf_one.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_rf_two.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_rr_one.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_steer_rr_two.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_susp_height_lf.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_susp_height_lr.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_susp_height_rf.ini
+  added content/cars/b_d691_t180_ai/data/ctrl_susp_height_rr.ini
+== 4 launch, ONCE (the guard, the gate on the scratch lines, acs.exe, then the spawn check and the contact verdict on the record) 
+gate: {"sessions":["SESSION_0:PIT"],"cars":2,"playerBox":0,"track":{"root":"C:\\consonance-scratch\\e-ls2\\dry\\ac\\content\\tracks\\<L-S2>","layout":"<layout>"},"pitBoxes":48,"lines":"scratch","playerBoxOffLineM":52.49,"playerBoxOffPitLaneM":14.53}
+DRY: the gate passed; acs.exe NOT started; the spawn check would read C:\consonance-scratch\e-ls2\runs\ls2-dry9\rec after AC closes (player's box AC_PIT_0)
+launch exit 0 
+== 4b DRY only: the simulated run on the copies (what AC does to his files) 
+rewrote cfg/assists.ini
+deleted apps/lua/Advanced Gamepad Assist Config/.vscode/settings.json
+re-timed system/cfg/assetto_corsa.ini
+added cfg/e_n23_sim_added.ini
+added cache/e_n23_sim_added.bin
+appended Documents logs/log.txt
+added Documents replay/temp/e_n23_sim.acreplay
+driven: rewrote Documents personalbest.ini
+driven: rewrote one Documents GhostCar file
+driven: added Documents ctelemetry/e_sim_drive.tc
+driven: rewrote Documents out/laps.ini
+driven: rewrote Documents out/race_out.json
+== 5 restore, then compare (must be the same) 
+apps/lua/e_l286_harness: moved out to removed/app; 3 placed, 0 added by the run, 0 changed, 0 gone
+content/cars/b_d691_t180_ai: moved out to removed/car; 145 placed, 0 added by the run, 0 changed, 0 gone
+content/cars: empty folder the placement made, removed
+AC: 2 added by the run moved to after/ac-added (cache/e_n23_sim_added.bin, cfg/e_n23_sim_added.ini); 0 of his cache files and 3 of his settings files put back from the snapshot's copy (the run's in after/ac-changed); 0 other of his changed or missing, reported below and not touched
+Documents: 8 changed put back (run's copies in after/changed), 0 missing put back, 0 times reset, 2 added moved to after/added, 0 empty folders the run made removed
+Documents: 234 files before; equal 234, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 289 files before; equal 289, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+== 6 his track folder, hashed after (must be byte-equal to before) 
+trackhash: 47 files, 17 folders, digest cbafe9f71debab250a632b6de1d189f4d75967ec9819ea452a60b131a68ec520
+trackhash compare: 47 files before, 47 after; digest EQUAL; BYTE-EQUAL (every file, size, sha256 and time; no file or folder added or missing)
+exit 0 

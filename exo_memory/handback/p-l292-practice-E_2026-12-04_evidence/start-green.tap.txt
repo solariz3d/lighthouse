@@ -1,0 +1,703 @@
+TAP version 13
+# \# mutants: applied 19 / caught 19 / NOT APPLIED 0
+# Subtest: the harness passes the check
+ok 1 - the harness passes the check
+  ---
+  duration_ms: 9.577
+  type: 'test'
+  ...
+# Subtest: mutant caught: a dropped end
+ok 2 - mutant caught: a dropped end
+  ---
+  duration_ms: 7.0659
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled car field
+ok 3 - mutant caught: a misspelled car field
+  ---
+  duration_ms: 4.9438
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled wheel field
+ok 4 - mutant caught: a misspelled wheel field
+  ---
+  duration_ms: 3.3444
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled sim field
+ok 5 - mutant caught: a misspelled sim field
+  ---
+  duration_ms: 2.3462
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled tryToStart
+ok 6 - mutant caught: a misspelled tryToStart
+  ---
+  duration_ms: 1.9213
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled FolderID
+ok 7 - mutant caught: a misspelled FolderID
+  ---
+  duration_ms: 3.6629
+  type: 'test'
+  ...
+# Subtest: mutant caught: a stray )
+ok 8 - mutant caught: a stray )
+  ---
+  duration_ms: 2.4441
+  type: 'test'
+  ...
+# Subtest: mutant caught: an unterminated string
+ok 9 - mutant caught: an unterminated string
+  ---
+  duration_ms: 0.8858
+  type: 'test'
+  ...
+# Subtest: mutant caught: a dropped sample column
+ok 10 - mutant caught: a dropped sample column
+  ---
+  duration_ms: 3.1759
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled suspensionTravel
+ok 11 - mutant caught: a misspelled suspensionTravel
+  ---
+  duration_ms: 1.9251
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled getCarPhysics for every car
+ok 12 - mutant caught: a misspelled getCarPhysics for every car
+  ---
+  duration_ms: 1.4257
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled up field
+ok 13 - mutant caught: a misspelled up field
+  ---
+  duration_ms: 2.269
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled getCarPhysics
+ok 14 - mutant caught: a misspelled getCarPhysics
+  ---
+  duration_ms: 1.1732
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled channel field
+ok 15 - mutant caught: a misspelled channel field
+  ---
+  duration_ms: 2.4859
+  type: 'test'
+  ...
+# Subtest: mutant caught: until with no repeat
+ok 16 - mutant caught: until with no repeat
+  ---
+  duration_ms: 3.2366
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled hasTrackSpline
+ok 17 - mutant caught: a misspelled hasTrackSpline
+  ---
+  duration_ms: 2.2258
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled teleportCarTo passed to pcall
+ok 18 - mutant caught: a misspelled teleportCarTo passed to pcall
+  ---
+  duration_ms: 2.9413
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled SpawnSet member
+ok 19 - mutant caught: a misspelled SpawnSet member
+  ---
+  duration_ms: 1.5841
+  type: 'test'
+  ...
+# Subtest: mutant caught: else outside an if
+ok 20 - mutant caught: else outside an if
+  ---
+  duration_ms: 2.8914
+  type: 'test'
+  ...
+# Subtest: mutation tally
+ok 21 - mutation tally
+  ---
+  duration_ms: 0.6136
+  type: 'test'
+  ...
+# Subtest: a real CSP app passes (not stricter than working code): blackbox_bridge.lua
+ok 22 - a real CSP app passes (not stricter than working code): blackbox_bridge.lua
+  ---
+  duration_ms: 1.2271
+  type: 'test'
+  ...
+# Subtest: a real CSP app passes (not stricter than working code): ext_controls.lua
+ok 23 - a real CSP app passes (not stricter than working code): ext_controls.lua
+  ---
+  duration_ms: 0.6031
+  type: 'test'
+  ...
+# Subtest: a real CSP app passes (not stricter than working code): AppShelf.lua
+ok 24 - a real CSP app passes (not stricter than working code): AppShelf.lua
+  ---
+  duration_ms: 2.7041
+  type: 'test'
+  ...
+# Subtest: a real CSP app passes (not stricter than working code): CspDebug.lua
+ok 25 - a real CSP app passes (not stricter than working code): CspDebug.lua
+  ---
+  duration_ms: 6.4553
+  type: 'test'
+  ...
+# \# contact mutants: applied 14 / caught 14 / NOT APPLIED 0
+# Subtest: controlEndsInTheContactFrame
+ok 26 - controlEndsInTheContactFrame
+  ---
+  duration_ms: 606.5165
+  type: 'test'
+  ...
+# Subtest: run1EndsInTheContactFrame
+ok 27 - run1EndsInTheContactFrame
+  ---
+  duration_ms: 612.7453
+  type: 'test'
+  ...
+# Subtest: trackContactGoesOn
+ok 28 - trackContactGoesOn
+  ---
+  duration_ms: 575.8648
+  type: 'test'
+  ...
+# Subtest: unknownWithEnds
+ok 29 - unknownWithEnds
+  ---
+  duration_ms: 616.9141
+  type: 'test'
+  ...
+# Subtest: staleWithGoesOn
+ok 30 - staleWithGoesOn
+  ---
+  duration_ms: 554.4106
+  type: 'test'
+  ...
+# Subtest: callbackBetweenFramesEnds
+ok 31 - callbackBetweenFramesEnds
+  ---
+  duration_ms: 584.0622
+  type: 'test'
+  ...
+# Subtest: callbackTrackGoesOnUnknownEnds
+ok 32 - callbackTrackGoesOnUnknownEnds
+  ---
+  duration_ms: 1067.909
+  type: 'test'
+  ...
+# Subtest: gateOffDoesNothing
+ok 33 - gateOffDoesNothing
+  ---
+  duration_ms: 494.6385
+  type: 'test'
+  ...
+# Subtest: drivenControlLogsAndGoesOn
+ok 34 - drivenControlLogsAndGoesOn
+  ---
+  duration_ms: 543.5435
+  type: 'test'
+  ...
+# Subtest: drivenRun1LogsAndGoesOn
+ok 35 - drivenRun1LogsAndGoesOn
+  ---
+  duration_ms: 543.6235
+  type: 'test'
+  ...
+# Subtest: drivenCallbackLogs
+ok 36 - drivenCallbackLogs
+  ---
+  duration_ms: 508.4662
+  type: 'test'
+  ...
+# Subtest: drivenHeldContactLoggedOnce
+ok 37 - drivenHeldContactLoggedOnce
+  ---
+  duration_ms: 556.0865
+  type: 'test'
+  ...
+# Subtest: drivenTrackNotLogged
+ok 38 - drivenTrackNotLogged
+  ---
+  duration_ms: 546.0149
+  type: 'test'
+  ...
+# Subtest: parkedUnlessExactlyDriven
+ok 39 - parkedUnlessExactlyDriven
+  ---
+  duration_ms: 3653.1294
+  type: 'test'
+  ...
+# Subtest: drivenSpawnCheckStays
+ok 40 - drivenSpawnCheckStays
+  ---
+  duration_ms: 494.0678
+  type: 'test'
+  ...
+# Subtest: seeded fault turns controlEndsInTheContactFrame red: AC is closed on the next frame, not this one
+ok 41 - seeded fault turns controlEndsInTheContactFrame red: AC is closed on the next frame, not this one
+  ---
+  duration_ms: 491.51
+  type: 'test'
+  ...
+# Subtest: seeded fault turns controlEndsInTheContactFrame red: the sim is not paused
+ok 42 - seeded fault turns controlEndsInTheContactFrame red: the sim is not paused
+  ---
+  duration_ms: 533.6257
+  type: 'test'
+  ...
+# Subtest: seeded fault turns run1EndsInTheContactFrame red: the end line keeps the old reason
+ok 43 - seeded fault turns run1EndsInTheContactFrame red: the end line keeps the old reason
+  ---
+  duration_ms: 515.7752
+  type: 'test'
+  ...
+# Subtest: seeded fault turns callbackBetweenFramesEnds red: the latch is never read
+ok 44 - seeded fault turns callbackBetweenFramesEnds red: the latch is never read
+  ---
+  duration_ms: 513.7479
+  type: 'test'
+  ...
+# Subtest: seeded fault turns callbackBetweenFramesEnds red: no callback on car 0
+ok 45 - seeded fault turns callbackBetweenFramesEnds red: no callback on car 0
+  ---
+  duration_ms: 496.1108
+  type: 'test'
+  ...
+# Subtest: seeded fault turns callbackTrackGoesOnUnknownEnds red: an unreadable collidedWith in the callback is the track
+ok 46 - seeded fault turns callbackTrackGoesOnUnknownEnds red: an unreadable collidedWith in the callback is the track
+  ---
+  duration_ms: 1013.3336
+  type: 'test'
+  ...
+# Subtest: seeded fault turns trackContactGoesOn red: the check reads car 1, not car 0
+ok 47 - seeded fault turns trackContactGoesOn red: the check reads car 1, not car 0
+  ---
+  duration_ms: 527.7074
+  type: 'test'
+  ...
+# Subtest: seeded fault turns drivenControlLogsAndGoesOn red: car 0 driven still aborts
+ok 48 - seeded fault turns drivenControlLogsAndGoesOn red: car 0 driven still aborts
+  ---
+  duration_ms: 560.5684
+  type: 'test'
+  ...
+# Subtest: seeded fault turns parkedUnlessExactlyDriven red: any word but parked reads as driven
+ok 49 - seeded fault turns parkedUnlessExactlyDriven red: any word but parked reads as driven
+  ---
+  duration_ms: 1535.1328
+  type: 'test'
+  ...
+# Subtest: seeded fault turns drivenHeldContactLoggedOnce red: a contact logged every frame, not at its onset
+ok 50 - seeded fault turns drivenHeldContactLoggedOnce red: a contact logged every frame, not at its onset
+  ---
+  duration_ms: 532.0645
+  type: 'test'
+  ...
+# Subtest: seeded fault turns drivenRun1LogsAndGoesOn red: no end of a contact
+ok 51 - seeded fault turns drivenRun1LogsAndGoesOn red: no end of a contact
+  ---
+  duration_ms: 520.5431
+  type: 'test'
+  ...
+# Subtest: seeded fault turns drivenCallbackLogs red: the callback not read with car 0 driven
+ok 52 - seeded fault turns drivenCallbackLogs red: the callback not read with car 0 driven
+  ---
+  duration_ms: 541.94
+  type: 'test'
+  ...
+# Subtest: seeded fault turns drivenSpawnCheckStays red: the spawn check skipped with car 0 driven
+ok 53 - seeded fault turns drivenSpawnCheckStays red: the spawn check skipped with car 0 driven
+  ---
+  duration_ms: 554.2989
+  type: 'test'
+  ...
+# Subtest: seeded fault turns drivenControlLogsAndGoesOn red: the header always says parked
+ok 54 - seeded fault turns drivenControlLogsAndGoesOn red: the header always says parked
+  ---
+  duration_ms: 532.5621
+  type: 'test'
+  ...
+# Subtest: mutation tally
+ok 55 - mutation tally
+  ---
+  duration_ms: 0.604
+  type: 'test'
+  ...
+# \# heat mutants: applied 7 / caught 7 / NOT APPLIED 0
+# Subtest: heatIsRecordedForEachCar
+ok 56 - heatIsRecordedForEachCar
+  ---
+  duration_ms: 589.9918
+  type: 'test'
+  ...
+# Subtest: noPhysicsStateReadsNull
+ok 57 - noPhysicsStateReadsNull
+  ---
+  duration_ms: 630.9692
+  type: 'test'
+  ...
+# Subtest: theFourAreTheLastColumns
+ok 58 - theFourAreTheLastColumns
+  ---
+  duration_ms: 570.7915
+  type: 'test'
+  ...
+# Subtest: driftLoopIsRecorded
+ok 59 - driftLoopIsRecorded
+  ---
+  duration_ms: 589.6961
+  type: 'test'
+  ...
+# Subtest: seeded fault turns heatIsRecordedForEachCar red: the core heat not recorded
+ok 60 - seeded fault turns heatIsRecordedForEachCar red: the core heat not recorded
+  ---
+  duration_ms: 518.4938
+  type: 'test'
+  ...
+# Subtest: seeded fault turns heatIsRecordedForEachCar red: core and frame swapped
+ok 61 - seeded fault turns heatIsRecordedForEachCar red: core and frame swapped
+  ---
+  duration_ms: 620.8357
+  type: 'test'
+  ...
+# Subtest: seeded fault turns heatIsRecordedForEachCar red: damage 18 read from the publishing gate only
+ok 62 - seeded fault turns heatIsRecordedForEachCar red: damage 18 read from the publishing gate only
+  ---
+  duration_ms: 560.7978
+  type: 'test'
+  ...
+# Subtest: seeded fault turns noPhysicsStateReadsNull red: no physics state written as 0
+ok 63 - seeded fault turns noPhysicsStateReadsNull red: no physics state written as 0
+  ---
+  duration_ms: 507.0267
+  type: 'test'
+  ...
+# Subtest: seeded fault turns heatIsRecordedForEachCar red: a heat column dropped from the header
+ok 64 - seeded fault turns heatIsRecordedForEachCar red: a heat column dropped from the header
+  ---
+  duration_ms: 501.88
+  type: 'test'
+  ...
+# Subtest: seeded fault turns driftLoopIsRecorded red: the drift loop not recorded
+ok 65 - seeded fault turns driftLoopIsRecorded red: the drift loop not recorded
+  ---
+  duration_ms: 533.2411
+  type: 'test'
+  ...
+# Subtest: seeded fault turns driftLoopIsRecorded red: the drift loop and its zone swapped
+ok 66 - seeded fault turns driftLoopIsRecorded red: the drift loop and its zone swapped
+  ---
+  duration_ms: 524.7008
+  type: 'test'
+  ...
+# Subtest: mutation tally
+ok 67 - mutation tally
+  ---
+  duration_ms: 0.5821
+  type: 'test'
+  ...
+# Subtest: a run with no session asked for is a race, written as every run before, the player in his box
+ok 68 - a run with no session asked for is a race, written as every run before, the player in his box
+  ---
+  duration_ms: 73.124
+  type: 'test'
+  ...
+# Subtest: a race asked for by name is the same; a practice only when asked for by name, written as Kunos writes one (no LAPS, no time limit)
+ok 69 - a race asked for by name is the same; a practice only when asked for by name, written as Kunos writes one (no LAPS, no time limit)
+  ---
+  duration_ms: 102.7812
+  type: 'test'
+  ...
+# Subtest: any other session is refused before anything of his is written
+ok 70 - any other session is refused before anything of his is written
+  ---
+  duration_ms: 101.5333
+  type: 'test'
+  ...
+# Subtest: setIni: a key given as null is taken out of its section only, and a missing one is no change
+ok 71 - setIni: a key given as null is taken out of its section only, and a missing one is no change
+  ---
+  duration_ms: 0.2757
+  type: 'test'
+  ...
+# Subtest: the app writes the session type AC reports in its header
+ok 72 - the app writes the session type AC reports in its header
+  ---
+  duration_ms: 1718.6397
+  type: 'test'
+  ...
+# Subtest: the app writes a spawn line for every AI car at load, and a spawn_missing line for one with no car state
+ok 73 - the app writes a spawn line for every AI car at load, and a spawn_missing line for one with no car state
+  ---
+  duration_ms: 1120.4249
+  type: 'test'
+  ...
+# Subtest: the start: noDriverPresses
+ok 74 - the start: noDriverPresses
+  ---
+  duration_ms: 577.6457
+  type: 'test'
+  ...
+# Subtest: the start: drivenWaitsForHisPress
+ok 75 - the start: drivenWaitsForHisPress
+  ---
+  duration_ms: 534.159
+  type: 'test'
+  ...
+# Subtest: the start: drivenTimesOutLogged
+ok 76 - the start: drivenTimesOutLogged
+  ---
+  duration_ms: 507.8748
+  type: 'test'
+  ...
+# Subtest: seeded fault turns the start red: car 0 driven still auto-presses
+ok 77 - seeded fault turns the start red: car 0 driven still auto-presses
+  ---
+  duration_ms: 510.8768
+  type: 'test'
+  ...
+# Subtest: seeded fault turns the start red: no driver never presses
+ok 78 - seeded fault turns the start red: no driver never presses
+  ---
+  duration_ms: 548.053
+  type: 'test'
+  ...
+# Subtest: seeded fault turns the start red: the wait is not logged
+ok 79 - seeded fault turns the start red: the wait is not logged
+  ---
+  duration_ms: 504.6959
+  type: 'test'
+  ...
+# Subtest: seeded fault turns the start red: the wait never times out
+ok 80 - seeded fault turns the start red: the wait never times out
+  ---
+  duration_ms: 532.5948
+  type: 'test'
+  ...
+# Subtest: seeded fault turns the start red: the timeout presses Start instead
+ok 81 - seeded fault turns the start red: the timeout presses Start instead
+  ---
+  duration_ms: 531.95
+  type: 'test'
+  ...
+# Subtest: seeded fault turns the app's spawn lines red: no AI car gets a spawn line
+ok 82 - seeded fault turns the app's spawn lines red: no AI car gets a spawn line
+  ---
+  duration_ms: 502.0738
+  type: 'test'
+  ...
+# Subtest: seeded fault turns the app's spawn lines red: a missing AI car written under another kind
+ok 83 - seeded fault turns the app's spawn lines red: a missing AI car written under another kind
+  ---
+  duration_ms: 1082.2101
+  type: 'test'
+  ...
+# Subtest: seeded fault turns the app's session line red: the session line under another key
+ok 84 - seeded fault turns the app's session line red: the session line under another key
+  ---
+  duration_ms: 543.2331
+  type: 'test'
+  ...
+# Subtest: seeded fault turns the app's session line red: the session line a constant
+ok 85 - seeded fault turns the app's session line red: the session line a constant
+  ---
+  duration_ms: 1014.856
+  type: 'test'
+  ...
+# Subtest: a fixture run gives the known answers
+ok 86 - a fixture run gives the known answers
+  ---
+  duration_ms: 10.2077
+  type: 'test'
+  ...
+# Subtest: a run with no end line says NO END LINE
+ok 87 - a run with no end line says NO END LINE
+  ---
+  duration_ms: 5.107
+  type: 'test'
+  ...
+# Subtest: 1 lap asked and none done gives completion 0
+ok 88 - 1 lap asked and none done gives completion 0
+  ---
+  duration_ms: 2.3773
+  type: 'test'
+  ...
+# Subtest: an off-road with no progress after it is not recovered
+ok 89 - an off-road with no progress after it is not recovered
+  ---
+  duration_ms: 2.8669
+  type: 'test'
+  ...
+# Subtest: refuses an empty folder
+ok 90 - refuses an empty folder
+  ---
+  duration_ms: 1.0743
+  type: 'test'
+  ...
+# Subtest: refuses a missing chunk
+ok 91 - refuses a missing chunk
+  ---
+  duration_ms: 3.0155
+  type: 'test'
+  ...
+# Subtest: refuses a sample one column short
+ok 92 - refuses a sample one column short
+  ---
+  duration_ms: 2.2801
+  type: 'test'
+  ...
+# Subtest: a record written before the heading columns (27 a sample) still reads
+ok 93 - a record written before the heading columns (27 a sample) still reads
+  ---
+  duration_ms: 4.3574
+  type: 'test'
+  ...
+# Subtest: the heading columns are read
+ok 94 - the heading columns are read
+  ---
+  duration_ms: 5.3175
+  type: 'test'
+  ...
+# Subtest: the published channels are read
+ok 95 - the published channels are read
+  ---
+  duration_ms: 3.6119
+  type: 'test'
+  ...
+# Subtest: a channel written na reads null, not 0
+ok 96 - a channel written na reads null, not 0
+  ---
+  duration_ms: 2.0632
+  type: 'test'
+  ...
+# Subtest: a record written before the published channels (29 a sample) still reads
+ok 97 - a record written before the published channels (29 a sample) still reads
+  ---
+  duration_ms: 2.34
+  type: 'test'
+  ...
+# Subtest: pitch and roll are read
+ok 98 - pitch and roll are read
+  ---
+  duration_ms: 4.3779
+  type: 'test'
+  ...
+# Subtest: a record written before pitch and roll (39 a sample) still reads
+ok 99 - a record written before pitch and roll (39 a sample) still reads
+  ---
+  duration_ms: 2.0792
+  type: 'test'
+  ...
+# Subtest: channels 8 and 9 are read
+ok 100 - channels 8 and 9 are read
+  ---
+  duration_ms: 3.8105
+  type: 'test'
+  ...
+# Subtest: a record written before channels 8 and 9 (41 a sample) still reads
+ok 101 - a record written before channels 8 and 9 (41 a sample) still reads
+  ---
+  duration_ms: 1.7657
+  type: 'test'
+  ...
+# Subtest: channel 210 is read
+ok 102 - channel 210 is read
+  ---
+  duration_ms: 3.9845
+  type: 'test'
+  ...
+# Subtest: a record written before channel 210 (43 a sample) still reads
+ok 103 - a record written before channel 210 (43 a sample) still reads
+  ---
+  duration_ms: 1.73
+  type: 'test'
+  ...
+# Subtest: channel 12 is read
+ok 104 - channel 12 is read
+  ---
+  duration_ms: 3.4395
+  type: 'test'
+  ...
+# Subtest: a record written before channel 12 (44 a sample) still reads
+ok 105 - a record written before channel 12 (44 a sample) still reads
+  ---
+  duration_ms: 1.7703
+  type: 'test'
+  ...
+# Subtest: each wheel's suspension travel is read
+ok 106 - each wheel's suspension travel is read
+  ---
+  duration_ms: 4.173
+  type: 'test'
+  ...
+# Subtest: a record written before suspension travel (45 a sample) still reads
+ok 107 - a record written before suspension travel (45 a sample) still reads
+  ---
+  duration_ms: 1.8378
+  type: 'test'
+  ...
+# Subtest: the damage and heat channels 18, 19, 21 and 22 are read
+ok 108 - the damage and heat channels 18, 19, 21 and 22 are read
+  ---
+  duration_ms: 3.7982
+  type: 'test'
+  ...
+# Subtest: a record written before the heat channels (49 a sample) still reads
+ok 109 - a record written before the heat channels (49 a sample) still reads
+  ---
+  duration_ms: 1.8407
+  type: 'test'
+  ...
+# Subtest: channels 211 and 212 (the drift loop and its zone) are read
+ok 110 - channels 211 and 212 (the drift loop and its zone) are read
+  ---
+  duration_ms: 3.6656
+  type: 'test'
+  ...
+# Subtest: a record written before channels 211 and 212 (53 a sample) still reads
+ok 111 - a record written before channels 211 and 212 (53 a sample) still reads
+  ---
+  duration_ms: 2.1107
+  type: 'test'
+  ...
+# Subtest: an in-flight A line is read apart, and the S samples are unchanged
+ok 112 - an in-flight A line is read apart, and the S samples are unchanged
+  ---
+  duration_ms: 1.8465
+  type: 'test'
+  ...
+# Subtest: refuses a short event line
+ok 113 - refuses a short event line
+  ---
+  duration_ms: 2.0663
+  type: 'test'
+  ...
+# Subtest: refuses a header with other columns
+ok 114 - refuses a header with other columns
+  ---
+  duration_ms: 1.8741
+  type: 'test'
+  ...
+# Subtest: refuses an unknown line kind
+ok 115 - refuses an unknown line kind
+  ---
+  duration_ms: 1.7338
+  type: 'test'
+  ...
+1..115
+# tests 115
+# suites 0
+# pass 115
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 20928.2078

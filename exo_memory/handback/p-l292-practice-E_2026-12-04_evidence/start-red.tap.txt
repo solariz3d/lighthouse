@@ -1,0 +1,688 @@
+TAP version 13
+# \# mutants: applied 18 / caught 18 / NOT APPLIED 1
+# Subtest: the harness passes the check
+ok 1 - the harness passes the check
+  ---
+  duration_ms: 6.6454
+  type: 'test'
+  ...
+# Subtest: mutant caught: a dropped end
+ok 2 - mutant caught: a dropped end
+  ---
+  duration_ms: 4.6094
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled car field
+ok 3 - mutant caught: a misspelled car field
+  ---
+  duration_ms: 2.4796
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled wheel field
+ok 4 - mutant caught: a misspelled wheel field
+  ---
+  duration_ms: 2.7806
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled sim field
+ok 5 - mutant caught: a misspelled sim field
+  ---
+  duration_ms: 1.6017
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled tryToStart
+ok 6 - mutant caught: a misspelled tryToStart
+  ---
+  duration_ms: 1.8782
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled FolderID
+ok 7 - mutant caught: a misspelled FolderID
+  ---
+  duration_ms: 2.659
+  type: 'test'
+  ...
+# Subtest: mutant caught: a stray )
+ok 8 - mutant caught: a stray )
+  ---
+  duration_ms: 2.2116
+  type: 'test'
+  ...
+# Subtest: mutant caught: an unterminated string
+ok 9 - mutant caught: an unterminated string
+  ---
+  duration_ms: 0.5869
+  type: 'test'
+  ...
+# Subtest: mutant caught: a dropped sample column
+not ok 10 - mutant caught: a dropped sample column
+  ---
+  duration_ms: 1.35
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\check286.test.js:43:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\check286.test.js:46:89)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: mutant caught: a misspelled suspensionTravel
+ok 11 - mutant caught: a misspelled suspensionTravel
+  ---
+  duration_ms: 2.7861
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled getCarPhysics for every car
+ok 12 - mutant caught: a misspelled getCarPhysics for every car
+  ---
+  duration_ms: 1.7588
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled up field
+ok 13 - mutant caught: a misspelled up field
+  ---
+  duration_ms: 2.0806
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled getCarPhysics
+ok 14 - mutant caught: a misspelled getCarPhysics
+  ---
+  duration_ms: 1.4298
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled channel field
+ok 15 - mutant caught: a misspelled channel field
+  ---
+  duration_ms: 1.8428
+  type: 'test'
+  ...
+# Subtest: mutant caught: until with no repeat
+ok 16 - mutant caught: until with no repeat
+  ---
+  duration_ms: 2.1961
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled hasTrackSpline
+ok 17 - mutant caught: a misspelled hasTrackSpline
+  ---
+  duration_ms: 1.5531
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled teleportCarTo passed to pcall
+ok 18 - mutant caught: a misspelled teleportCarTo passed to pcall
+  ---
+  duration_ms: 2.3442
+  type: 'test'
+  ...
+# Subtest: mutant caught: a misspelled SpawnSet member
+ok 19 - mutant caught: a misspelled SpawnSet member
+  ---
+  duration_ms: 1.6164
+  type: 'test'
+  ...
+# Subtest: mutant caught: else outside an if
+ok 20 - mutant caught: else outside an if
+  ---
+  duration_ms: 1.5727
+  type: 'test'
+  ...
+# Subtest: mutation tally
+not ok 21 - mutation tally
+  ---
+  duration_ms: 1.3884
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\check286.test.js:53:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\check286.test.js:53:150)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: a real CSP app passes (not stricter than working code): blackbox_bridge.lua
+ok 22 - a real CSP app passes (not stricter than working code): blackbox_bridge.lua
+  ---
+  duration_ms: 1.0727
+  type: 'test'
+  ...
+# Subtest: a real CSP app passes (not stricter than working code): ext_controls.lua
+ok 23 - a real CSP app passes (not stricter than working code): ext_controls.lua
+  ---
+  duration_ms: 0.5908
+  type: 'test'
+  ...
+# Subtest: a real CSP app passes (not stricter than working code): AppShelf.lua
+ok 24 - a real CSP app passes (not stricter than working code): AppShelf.lua
+  ---
+  duration_ms: 2.6985
+  type: 'test'
+  ...
+# Subtest: a real CSP app passes (not stricter than working code): CspDebug.lua
+ok 25 - a real CSP app passes (not stricter than working code): CspDebug.lua
+  ---
+  duration_ms: 6.3828
+  type: 'test'
+  ...
+# \# heat mutants: applied 4 / caught 4 / NOT APPLIED 3
+# Subtest: heatIsRecordedForEachCar
+ok 26 - heatIsRecordedForEachCar
+  ---
+  duration_ms: 593.7178
+  type: 'test'
+  ...
+# Subtest: noPhysicsStateReadsNull
+ok 27 - noPhysicsStateReadsNull
+  ---
+  duration_ms: 589.9455
+  type: 'test'
+  ...
+# Subtest: theFourAreTheLastColumns
+not ok 28 - theFourAreTheLastColumns
+  ---
+  duration_ms: 580.0227
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\heat.test.js:116:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    [32m+ actual[39m [31m- expected[39m
+    ... Skipped lines
+    
+    [39m  [
+    [32m+[39m   'p210',
+    [32m+[39m   'c12',
+    [39m    'st0',
+    [39m    'st1',
+    [39m    'st2',
+    [39m    'st3',
+    [39m    'c18',
+    [34m...[39m
+    [39m    'c22',
+    [31m-[39m   'c211',
+    [31m-[39m   'c212'
+    [39m  ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'st0'
+    1: 'st1'
+    2: 'st2'
+    3: 'st3'
+    4: 'c18'
+    5: 'c19'
+    6: 'c21'
+    7: 'c22'
+    8: 'c211'
+    9: 'c212'
+  actual:
+    0: 'p210'
+    1: 'c12'
+    2: 'st0'
+    3: 'st1'
+    4: 'st2'
+    5: 'st3'
+    6: 'c18'
+    7: 'c19'
+    8: 'c21'
+    9: 'c22'
+  operator: 'deepStrictEqual'
+  stack: |-
+    theFourAreTheLastColumns (C:\consonance-scratch\e-ls2\repo\harness\tools\heat.test.js:104:12)
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\heat.test.js:116:67)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: driftLoopIsRecorded
+not ok 29 - driftLoopIsRecorded
+  ---
+  duration_ms: 539.9052
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\heat.test.js:116:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    car 0 at 0.1
+    [32m+ actual[39m [31m- expected[39m
+    
+    [39m  [
+    [32m+[39m   undefined,
+    [32m+[39m   undefined
+    [31m-[39m   0,
+    [31m-[39m   0
+    [39m  ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 0
+    1: 0
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    driftLoopIsRecorded (C:\consonance-scratch\e-ls2\repo\harness\tools\heat.test.js:112:34)
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\heat.test.js:116:67)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: seeded fault turns heatIsRecordedForEachCar red: the core heat not recorded
+ok 30 - seeded fault turns heatIsRecordedForEachCar red: the core heat not recorded
+  ---
+  duration_ms: 519.4574
+  type: 'test'
+  ...
+# Subtest: seeded fault turns heatIsRecordedForEachCar red: core and frame swapped
+ok 31 - seeded fault turns heatIsRecordedForEachCar red: core and frame swapped
+  ---
+  duration_ms: 550.1438
+  type: 'test'
+  ...
+# Subtest: seeded fault turns heatIsRecordedForEachCar red: damage 18 read from the publishing gate only
+ok 32 - seeded fault turns heatIsRecordedForEachCar red: damage 18 read from the publishing gate only
+  ---
+  duration_ms: 546.6368
+  type: 'test'
+  ...
+# Subtest: seeded fault turns noPhysicsStateReadsNull red: no physics state written as 0
+ok 33 - seeded fault turns noPhysicsStateReadsNull red: no physics state written as 0
+  ---
+  duration_ms: 526.2465
+  type: 'test'
+  ...
+# Subtest: seeded fault turns heatIsRecordedForEachCar red: a heat column dropped from the header
+not ok 34 - seeded fault turns heatIsRecordedForEachCar red: a heat column dropped from the header
+  ---
+  duration_ms: 0.3286
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\heat.test.js:130:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\heat.test.js:132:47)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: seeded fault turns driftLoopIsRecorded red: the drift loop not recorded
+not ok 35 - seeded fault turns driftLoopIsRecorded red: the drift loop not recorded
+  ---
+  duration_ms: 0.2277
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\heat.test.js:130:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\heat.test.js:132:47)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: seeded fault turns driftLoopIsRecorded red: the drift loop and its zone swapped
+not ok 36 - seeded fault turns driftLoopIsRecorded red: the drift loop and its zone swapped
+  ---
+  duration_ms: 0.4475
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\heat.test.js:130:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\heat.test.js:132:47)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: mutation tally
+not ok 37 - mutation tally
+  ---
+  duration_ms: 0.981
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\heat.test.js:140:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    3 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\heat.test.js:140:155)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: a run with no session asked for is a race, written as every run before, the player in his box
+ok 38 - a run with no session asked for is a race, written as every run before, the player in his box
+  ---
+  duration_ms: 69.0312
+  type: 'test'
+  ...
+# Subtest: a race asked for by name is the same; a practice only when asked for by name, written as Kunos writes one (no LAPS, no time limit)
+ok 39 - a race asked for by name is the same; a practice only when asked for by name, written as Kunos writes one (no LAPS, no time limit)
+  ---
+  duration_ms: 109.4728
+  type: 'test'
+  ...
+# Subtest: any other session is refused before anything of his is written
+ok 40 - any other session is refused before anything of his is written
+  ---
+  duration_ms: 103.5359
+  type: 'test'
+  ...
+# Subtest: setIni: a key given as null is taken out of its section only, and a missing one is no change
+ok 41 - setIni: a key given as null is taken out of its section only, and a missing one is no change
+  ---
+  duration_ms: 0.2984
+  type: 'test'
+  ...
+# Subtest: the app writes the session type AC reports in its header
+ok 42 - the app writes the session type AC reports in its header
+  ---
+  duration_ms: 1716.4738
+  type: 'test'
+  ...
+# Subtest: the app writes a spawn line for every AI car at load, and a spawn_missing line for one with no car state
+ok 43 - the app writes a spawn line for every AI car at load, and a spawn_missing line for one with no car state
+  ---
+  duration_ms: 1033.9795
+  type: 'test'
+  ...
+# Subtest: the start: noDriverPresses
+not ok 44 - the start: noDriverPresses
+  ---
+  duration_ms: 541.6003
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\practice.test.js:139:49'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /^by=app;waited_s=\d+\.\d{3}$/. Input:
+    
+    ''
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: ''
+  operator: 'match'
+  stack: |-
+    noDriverPresses (C:\consonance-scratch\e-ls2\repo\harness\tools\practice.test.js:123:12)
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\practice.test.js:139:82)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: the start: drivenWaitsForHisPress
+not ok 45 - the start: drivenWaitsForHisPress
+  ---
+  duration_ms: 519.9939
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\practice.test.js:139:49'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    [32m+ actual[39m [31m- expected[39m
+    
+    [32m+[39m []
+    [31m-[39m [
+    [31m-[39m   [
+    [31m-[39m     0,
+    [31m-[39m     'by=driver;timeout_s=600.000'
+    [31m-[39m   ]
+    [31m-[39m ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      0: 0
+      1: 'by=driver;timeout_s=600.000'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    drivenWaitsForHisPress (C:\consonance-scratch\e-ls2\repo\harness\tools\practice.test.js:128:12)
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\practice.test.js:139:82)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: the start: drivenTimesOutLogged
+not ok 46 - the start: drivenTimesOutLogged
+  ---
+  duration_ms: 504.2686
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\practice.test.js:139:49'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'info')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    drivenTimesOutLogged (C:\consonance-scratch\e-ls2\repo\harness\tools\practice.test.js:136:28)
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\practice.test.js:139:82)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: seeded fault turns the start red: car 0 driven still auto-presses
+not ok 47 - seeded fault turns the start red: car 0 driven still auto-presses
+  ---
+  duration_ms: 0.5774
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\practice.test.js:146:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    NOT APPLIED
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\practice.test.js:147:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: seeded fault turns the start red: no driver never presses
+not ok 48 - seeded fault turns the start red: no driver never presses
+  ---
+  duration_ms: 0.1677
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\practice.test.js:146:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    NOT APPLIED
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\practice.test.js:147:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: seeded fault turns the start red: the wait is not logged
+not ok 49 - seeded fault turns the start red: the wait is not logged
+  ---
+  duration_ms: 0.105
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\practice.test.js:146:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    NOT APPLIED
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\practice.test.js:147:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: seeded fault turns the start red: the wait never times out
+not ok 50 - seeded fault turns the start red: the wait never times out
+  ---
+  duration_ms: 0.0893
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\practice.test.js:146:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    NOT APPLIED
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\practice.test.js:147:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: seeded fault turns the start red: the timeout presses Start instead
+not ok 51 - seeded fault turns the start red: the timeout presses Start instead
+  ---
+  duration_ms: 0.0684
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\practice.test.js:146:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    NOT APPLIED
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\practice.test.js:147:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: seeded fault turns the app's spawn lines red: no AI car gets a spawn line
+ok 52 - seeded fault turns the app's spawn lines red: no AI car gets a spawn line
+  ---
+  duration_ms: 1063.5096
+  type: 'test'
+  ...
+# Subtest: seeded fault turns the app's spawn lines red: a missing AI car written under another kind
+ok 53 - seeded fault turns the app's spawn lines red: a missing AI car written under another kind
+  ---
+  duration_ms: 1174.5094
+  type: 'test'
+  ...
+# Subtest: seeded fault turns the app's session line red: the session line under another key
+ok 54 - seeded fault turns the app's session line red: the session line under another key
+  ---
+  duration_ms: 542.3784
+  type: 'test'
+  ...
+# Subtest: seeded fault turns the app's session line red: the session line a constant
+ok 55 - seeded fault turns the app's session line red: the session line a constant
+  ---
+  duration_ms: 995.8199
+  type: 'test'
+  ...
+1..55
+# tests 55
+# suites 0
+# pass 39
+# fail 16
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8492.3016

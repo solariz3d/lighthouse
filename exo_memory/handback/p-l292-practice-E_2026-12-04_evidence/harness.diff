@@ -1,0 +1,864 @@
+commit ebece18bf77440ab75c2d21a662a72d2cd5eb991
+Author: pane E <pane-e@localhost>
+Date:   Fri Dec 4 05:12:21 2026 -0600
+
+    harness: every AI car's spawn checked, no Start press when he drives, channels 211 and 212, race by default
+    
+    Practice showed a car-1 line could pass while he saw no AI. Now the app writes a spawn line for every
+    AI car at load, and the launcher's spawn check judges each AI car as it judges car 0: its own pit box.
+    That reads the simulation's state, not the screen.
+    
+    With car 0 driven the app never presses Start. He presses DRIVE/GO in AC's own menu, which releases
+    both cars together. The wait is logged, and with no start by START_WAIT_S (600 s by default) the run
+    ends with reason start_timeout. Runs with no driver keep the auto-press.
+    
+    Every sample now carries channels 211 and 212 (the drift loop's output and its zone, from B's run-7
+    car). The run's session is a race unless one names practice. A practice is written as Kunos's
+    launcher writes one, and is not proven for this AI. Each record says the session type AC reported.
+    
+    Seat: pane E.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01BrUMzLkygy9dKY2kzBfeC6
+
+diff --git a/harness/harness/e_l286_harness/e_l286_harness.lua b/harness/harness/e_l286_harness/e_l286_harness.lua
+index a9f6380..a414fc7 100644
+--- a/harness/harness/e_l286_harness/e_l286_harness.lua
++++ b/harness/harness/e_l286_harness/e_l286_harness.lua
+@@ -1,5 +1,6 @@
+ -- e_l286_harness: the run gauge (pane E, L286; rebuilt on L from handback/p-d691-p2-E and p-d690-r4-E "THE HARNESS PLAN").
+--- It only reads the sim, with four exceptions: it presses Start (ac.tryToStart); it closes AC when the run is over, or at load when the
++-- It only reads the sim, with four exceptions: it presses Start (ac.tryToStart), except with car 0 driven, when he presses DRIVE/GO himself
++-- (L292, startStep); it closes AC when the run is over, or at load when the
+ -- player's car is not in its pit box (D693, spawnAtLoad); when another car touches the player's car 0 it pauses the sim and closes AC
+ -- in that same frame (D693 "Ruled 16:0x" item 1, contactStep), an abort that is part of every run with his car parked: only run.ini's
+ -- CAR0=driven (L292 "Ruled 03:2x (2)", a run he drives alongside the AI) turns it into a contact line on car 0, and the run goes on; and
+@@ -18,10 +19,11 @@ local LAPS = runIni:get('RUN', 'LAPS', 1)
+ local CAP_S = runIni:get('RUN', 'CAP_S', 120)
+ local STALL_S = runIni:get('RUN', 'STALL_S', 30)
+ local CAR0 = runIni:get('RUN', 'CAR0', 'parked')   -- 'driven' when he drives car 0 during the run (car0Mode, below)
++local START_WAIT_S = runIni:get('RUN', 'START_WAIT_S', 600)   -- s from load; with car 0 driven, the wait for his DRIVE/GO (startStep)
+ if RUN_ID == '' or DRIVER == '' then return nil end
+ 
+ -- the record's columns; tools/read286.js holds the same two literals and tools/check286.js checks they are equal
+-local SAMPLE_COLS = 't,car,spline,prog_m,x,y,z,kmh,gear,rpm,gas,brake,clutch,steer,ai,wout,coll,lk0,lk1,lk2,lk3,vt0,vt1,vt2,vt3,ground,lat,hdg,vdir,p200,p201,p202,p203,p204,p205,p206,p207,p208,p209,pitch,roll,c8,c9,p210,c12,st0,st1,st2,st3,c18,c19,c21,c22'
++local SAMPLE_COLS = 't,car,spline,prog_m,x,y,z,kmh,gear,rpm,gas,brake,clutch,steer,ai,wout,coll,lk0,lk1,lk2,lk3,vt0,vt1,vt2,vt3,ground,lat,hdg,vdir,p200,p201,p202,p203,p204,p205,p206,p207,p208,p209,pitch,roll,c8,c9,p210,c12,st0,st1,st2,st3,c18,c19,c21,c22,c211,c212'
+ local EVENT_COLS = 't,car,kind,spline,prog_m,x,y,z,info'
+ 
+ local SAMPLE_EVERY = 0.1   -- s
+@@ -116,6 +118,16 @@ local function contactLogStep(st, t, hit)
+   if not hit and st.on then st.on = false; return 'contact_end', t - st.since end
+   return nil
+ end
++-- startStep (L292, his 04:49: "it doesnt go through the DRIVE or go menu for me, when on desktop it did"): what the app does about the
++-- session start in a frame. started: the session has started (or a press took). With car 0 driven it never presses: 'wait' until he
++-- presses DRIVE/GO in AC's own menu, which releases both cars together, then nil; 'timeout' once t reaches waitS with no start. With no
++-- driver it presses as before: 'press'. A silent auto-press with car 0 driven is what this rule exists to rule out.
++local function startStep(driven, started, t, waitS)
++  if started then return nil end
++  if not driven then return 'press' end
++  if not (t < waitS) then return 'timeout' end
++  return 'wait'
++end
+ -- PURE RULES END
+ 
+ 
+@@ -133,6 +145,8 @@ local contactLatch = nil  -- what car 0's collision callback saw since the last
+ local CAR0_MODE = car0Mode(CAR0)
+ local car0Driven = CAR0_MODE == 'driven'
+ local contactLog = {}     -- contactLogStep's state, with car 0 driven
++local startWait = false   -- the start_wait line is written (car 0 driven)
++local startTimeout = false  -- startStep said timeout: the run ends with reason start_timeout
+ local function going() return pressed or sim.isSessionStarted end
+ 
+ local function f3(v) return string.format('%.3f', v or 0) end
+@@ -178,6 +192,8 @@ local function header(where)
+   push('H\tphysics_allowed\t' .. tostring(physics.allowed()))
+   push('H\tsettings\tLAPS=' .. LAPS .. ';CAP_S=' .. CAP_S .. ';STALL_S=' .. STALL_S)
+   push('H\tcar0\t' .. CAR0_MODE)
++  -- the session type AC reports (CSP's ac.SessionType: 1 practice, 3 race), so each record says what it was (his word 04:02: practice)
++  push('H\tsession\t' .. tostring(sim.raceSessionType))
+   for i = 0, sim.carsCount - 1 do
+     local car = ac.getCar(i)
+     if car then
+@@ -190,14 +206,27 @@ end
+ -- D693, his rule: the player's car starts in its pit box. At load, before any Start press: the spawn line (AC's isInPit and isInPitlane,
+ -- the pit position, the car's distance to it), and, when spawnCheck says no, the abort line and the end line; true when aborted.
+ -- tools/spawn286.js reads the spawn line after AC closes and checks the box against the track's own.
+-local function spawnAtLoad()
+-  local car = ac.getCar(0)
++-- L292 (the missing AI in practice): every AI car gets the same spawn line at load, so the launcher's spawn check reads each AI car's
++-- box as it reads car 0's; an AI car AC does not give is a 'spawn_missing' line. Only car 0 is aborted on here; the AI cars are judged
++-- after the run, from these lines.
++local function spawnLine(i)
++  local car = ac.getCar(i)
++  if not car then
++    push(table.concat({ 'E', f3(now()), tostring(i), 'spawn_missing', '0', '0', '0', '0', '0', 'reason=no_car_state' }, '\t'))
++    return nil, nil
++  end
+   local pit = car.pitTransform.position
+   local pos = car.position
+   local d = math.sqrt((pos.x - pit.x) ^ 2 + (pos.y - pit.y) ^ 2 + (pos.z - pit.z) ^ 2)
+-  event(0, 'spawn', 'in_pit=' .. (car.isInPit and '1' or '0') .. ';in_lane=' .. (car.isInPitlane and '1' or '0') ..
++  event(i, 'spawn', 'in_pit=' .. (car.isInPit and '1' or '0') .. ';in_lane=' .. (car.isInPitlane and '1' or '0') ..
+     ';pit_x=' .. f3(pit.x) .. ';pit_y=' .. f3(pit.y) .. ';pit_z=' .. f3(pit.z) .. ';d_pit_m=' .. f3(d))
+-  local why = spawnCheck(car.isInPit, d, SPAWN_MAX_M)
++  return car, d
++end
++local function spawnAtLoad()
++  local car, d = spawnLine(0)
++  for i = 1, sim.carsCount - 1 do spawnLine(i) end
++  local why = 'no_car_state'
++  if car then why = spawnCheck(car.isInPit, d, SPAWN_MAX_M) end
+   if why == nil then return false end
+   event(0, 'spawn_abort', 'reason=' .. why)
+   push(table.concat({ 'E', f3(now()), '-1', 'end', '0', '0', '0', '0', '0', 'reason=player_not_in_pit' }, '\t'))
+@@ -275,7 +304,9 @@ local function sampleCar(i, car, kind)
+     -- channels 18 and 19 (the car script's damage) and 21 and 22 (its jet's heat: the core, the frame), as 8, 9 and 12: for every car,
+     -- 'na' where there is no physics state. Last in the line, so every older column keeps its place
+     chanAll and f3(chanAll[18]) or 'na', chanAll and f3(chanAll[19]) or 'na',
+-    chanAll and f3(chanAll[21]) or 'na', chanAll and f3(chanAll[22]) or 'na' }, '\t'))
++    chanAll and f3(chanAll[21]) or 'na', chanAll and f3(chanAll[22]) or 'na',
++    -- channels 211 and 212 (B's run-7 car: the drift loop's output, -1..1, and its zone, 0 straight, 1 entry, 2 lip, 3 air), last again
++    chanAll and f3(chanAll[211]) or 'na', chanAll and f3(chanAll[212]) or 'na' }, '\t'))
+ end
+ 
+ local function watchCar(i, car, dt)
+@@ -365,6 +396,7 @@ end
+ local function shouldEnd()
+   if now() >= CAP_S then return 'cap' end
+   if noProfile then return 'no_profile' end
++  if startTimeout then return 'start_timeout' end
+   if not going() then return nil end
+   local allLaps, allStalled = true, true
+   for i = 1, sim.carsCount - 1 do
+@@ -420,8 +452,15 @@ function script.update(dt)
+     ac.shutdownAssettoCorsa()
+     return
+   end
+-  -- start: press Start until a try returns true (or the session has started), then never again
+-  if not going() then
++  -- start: with car 0 driven, no press: the wait is logged at load (start_wait) and the run ends at START_WAIT_S with no start
++  -- (startStep); with no driver, press Start until a try returns true (or the session has started), then never again
++  local st = startStep(car0Driven, going(), now(), START_WAIT_S)
++  if st == 'wait' and not startWait then
++    startWait = true
++    push(table.concat({ 'E', f3(now()), '-1', 'start_wait', '0', '0', '0', '0', '0', 'by=driver;timeout_s=' .. f3(START_WAIT_S) }, '\t'))
++  elseif st == 'timeout' then
++    startTimeout = true
++  elseif st == 'press' then
+     sinceTry = sinceTry + dt
+     if sinceTry >= TRY_EVERY then
+       sinceTry = 0
+@@ -432,7 +471,8 @@ function script.update(dt)
+   end
+   if sim.isSessionStarted and not started then
+     started = true
+-    push(table.concat({ 'E', f3(now()), '-1', 'started', '0', '0', '0', '0', '0', '' }, '\t'))
++    push(table.concat({ 'E', f3(now()), '-1', 'started', '0', '0', '0', '0', '0',
++      'by=' .. (car0Driven and 'driver' or (pressed and 'app' or 'game')) .. ';waited_s=' .. f3(now()) }, '\t'))
+   end
+   if sim.isLive then
+     for i = 0, sim.carsCount - 1 do
+diff --git a/harness/tools/check286.test.js b/harness/tools/check286.test.js
+index b610a26..c4675b1 100644
+--- a/harness/tools/check286.test.js
++++ b/harness/tools/check286.test.js
+@@ -17,8 +17,8 @@ const MUTANTS = [
+   ['a misspelled FolderID', 'ac.FolderID.ScriptOrigin', 'ac.FolderID.ScriptOrign'],
+   ['a stray )', "local function now() return (sim.time - tLoad) / 1000 end", "local function now() return (sim.time - tLoad)) / 1000 end"],
+   ['an unterminated string', "push('H\\trun\\t' .. RUN_ID)", "push('H\\trun\\t .. RUN_ID)"],
+-  // the literal now ends at c22 (the jet's frame heat, after st0..st3 and channels 18, 19 and 21), so the same fault drops it
+-  ['a dropped sample column', ',c21,c22\'\nlocal EVENT_COLS', ',c21\'\nlocal EVENT_COLS'],
++  // the literal now ends at c212 (channel 212, the drift loop's zone, after c211), so the same fault drops it
++  ['a dropped sample column', ',c211,c212\'\nlocal EVENT_COLS', ',c211\'\nlocal EVENT_COLS'],
+   // written with f6 (to the micrometre) since %.3f rounded the travel to whole millimetres
+   ['a misspelled suspensionTravel', 'f6(w[3].suspensionTravel)', 'f6(w[3].suspensionTravell)'],
+   ['a misspelled getCarPhysics for every car', 'local phAll = ac.getCarPhysics(i)', 'local phAll = ac.getCarPhysic(i)'],
+diff --git a/harness/tools/contact693.test.js b/harness/tools/contact693.test.js
+index 157ae98..0165137 100644
+--- a/harness/tools/contact693.test.js
++++ b/harness/tools/contact693.test.js
+@@ -112,8 +112,9 @@ function drive(src, F, o = {}) {
+   // NIL is the sentinel for a value that cannot be read (nil in a Lua table literal would leave a hole); the driver turns it into nil
+   const rows = F.map((f) => `{${[f.t, f.x0, f.y0, f.z0, f.d0, f.w0, f.x1, f.y1, f.z1, f.d1, f.w1, f.cb ? 1 : 0, f.cbw].map(num).join(',')}}`);
+   const code = `FAKE_DRIVER = ${JSON.stringify(o.driver || DRIVER)}\n${PRELUDE}\n` +
+-    // run.ini's CAR0 when the test gives one (absent otherwise, as in every run before L292), and any stand-in change before the first frame
+-    `${o.car0 === undefined ? '' : `INI.CAR0 = ${JSON.stringify(o.car0)}\n`}${o.pre || ''}\nlocal NIL = {}\nFRAMES = {${rows.join(',\n')}}\n` +
++    // run.ini's CAR0 when the test gives one (absent otherwise, as in every run before L292), and any stand-in change before the first frame.
++    // With car 0 driven the app never presses Start (his DRIVE/GO does, L292 04:49), so the stand-in's session is already started: his press
++    `${o.car0 === undefined ? '' : `INI.CAR0 = ${JSON.stringify(o.car0)}\n`}${o.car0 === 'driven' ? 'SIM.isSessionStarted = true\n' : ''}${o.pre || ''}\nlocal NIL = {}\nFRAMES = {${rows.join(',\n')}}\n` +
+     // the app, whole, then the driver (which sees the NIL above)
+     `${src}\n${DRIVE}`;
+   const outp = lua(code);
+diff --git a/harness/tools/gate286.js b/harness/tools/gate286.js
+index 4251c7b..e81b92d 100644
+--- a/harness/tools/gate286.js
++++ b/harness/tools/gate286.js
+@@ -142,6 +142,7 @@ function spawnGate({ raceText, acRoot, trackRoot, scratch }) {
+   facts.sessions = sessions.map((s) => `${s}:${ini[s].SPAWN_SET}`);
+   const cars = Number(race.CARS);
+   if (!Number.isInteger(cars) || cars < 1) reasons.push(`[RACE] CARS=${race.CARS}: not a car count`);
++  facts.cars = cars;   // L292: the launcher's spawn check after the run checks every one of them
+   // the player's box: STARTING_POSITION - 1 in every session, 0 when absent
+   const boxes = sessions.map((s) => {
+     const v = ini[s].STARTING_POSITION; if (v === undefined) return 0;
+diff --git a/harness/tools/gate286.test.js b/harness/tools/gate286.test.js
+index 620cadb..65c6a52 100644
+--- a/harness/tools/gate286.test.js
++++ b/harness/tools/gate286.test.js
+@@ -118,6 +118,8 @@ test('a run with two AI cars writes CARS=3 and one section per AI car, each with
+   const race = G.iniSections(fs.readFileSync(path.join(w.doc, 'cfg/race.ini'), 'utf8'));
+   assert.deepStrictEqual([race.RACE.CARS, race.CAR_0.MODEL, race.CAR_1.MODEL, race.CAR_2.MODEL, race.CAR_1.DRIVER_NAME, race.CAR_2.DRIVER_NAME, race.SESSION_0.SPAWN_SET],
+     ['3', '-', 'e_test_car', 'e_test_car', 'E', 'E #2', 'PIT']);
++  // L292: the gate reports the car count, and the launcher's spawn check after the run checks every AI car by it
++  assert.strictEqual(G.spawnGate({ raceText: fs.readFileSync(path.join(w.doc, 'cfg/race.ini'), 'utf8'), acRoot: w.ac }).facts.cars, 3);
+ });
+ 
+ test('two AI cars on a track with boxes for only two cars are refused, and nothing of his is written', () => {
+diff --git a/harness/tools/heat.test.js b/harness/tools/heat.test.js
+index 13f05df..2b0ad41 100644
+--- a/harness/tools/heat.test.js
++++ b/harness/tools/heat.test.js
+@@ -77,7 +77,8 @@ function drive(src, ch, nophys = {}) {
+   return R.readRecord(d);
+ }
+ // the car's own values: car 1 publishes (channel 200 = 1) and its jet is hot; car 0, his, has a cooler jet and less damage
+-const HOT = { 0: { 18: 0.05, 19: 0.06, 21: 101.5, 22: 55.25 }, 1: { 200: 1, 209: 1, 18: 0.31, 19: 0.32, 21: 612.5, 22: 340.25 } };
++// L292 run 7: car 1 also publishes channels 211 (the drift loop's output) and 212 (its zone); car 0 publishes neither, so reads 0
++const HOT = { 0: { 18: 0.05, 19: 0.06, 21: 101.5, 22: 55.25 }, 1: { 200: 1, 209: 1, 18: 0.31, 19: 0.32, 21: 612.5, 22: 340.25, 211: -0.42, 212: 2 } };
+ const heat = (s) => [s.c18, s.c19, s.c21, s.c22];
+ 
+ const CHECKS = {
+@@ -100,7 +101,16 @@ const CHECKS = {
+   // the header names the four last, after the suspension travel, so every older column keeps its place
+   theFourAreTheLastColumns: (src) => {
+     const r = drive(src, HOT);
+-    assert.deepStrictEqual(r.H.cols_S.split(',').slice(-8), ['st0', 'st1', 'st2', 'st3', 'c18', 'c19', 'c21', 'c22']);
++    assert.deepStrictEqual(r.H.cols_S.split(',').slice(-10), ['st0', 'st1', 'st2', 'st3', 'c18', 'c19', 'c21', 'c22', 'c211', 'c212']);
++  },
++  // channels 211 and 212 after them: car 1's drift loop and zone in every sample, car 0's (unpublished) as 0
++  driftLoopIsRecorded: (src) => {
++    const r = drive(src, HOT);
++    for (const [car, want] of [[0, [0, 0]], [1, [-0.42, 2]]]) {
++      const sm = r.S.filter((s) => s.car === car);
++      assert.ok(sm.length >= 2, `car ${car}: ${sm.length} samples`);
++      for (const s of sm) assert.deepStrictEqual([s.c211, s.c212], want, `car ${car} at ${s.t}`);
++    }
+   },
+ };
+ for (const [name, fn] of Object.entries(CHECKS)) test(name, () => fn(SRC));
+@@ -111,7 +121,9 @@ const MUTANTS = [
+   ['core and frame swapped', "chanAll and f3(chanAll[21]) or 'na', chanAll and f3(chanAll[22]) or 'na'", "chanAll and f3(chanAll[22]) or 'na', chanAll and f3(chanAll[21]) or 'na'", 'heatIsRecordedForEachCar'],
+   ['damage 18 read from the publishing gate only', "chanAll and f3(chanAll[18]) or 'na'", "pubOk and f3(chan[18]) or 'na'", 'heatIsRecordedForEachCar'],
+   ['no physics state written as 0', "chanAll and f3(chanAll[19]) or 'na'", "f3(chanAll and chanAll[19])", 'noPhysicsStateReadsNull'],
+-  ['a heat column dropped from the header', ",c18,c19,c21,c22'", ",c18,c19,c21'", 'heatIsRecordedForEachCar'],
++  ['a heat column dropped from the header', ",c18,c19,c21,c22,", ",c18,c19,c21,", 'heatIsRecordedForEachCar'],
++  ['the drift loop not recorded', "chanAll and f3(chanAll[211]) or 'na',", "'na',", 'driftLoopIsRecorded'],
++  ['the drift loop and its zone swapped', "chanAll and f3(chanAll[211]) or 'na', chanAll and f3(chanAll[212]) or 'na'", "chanAll and f3(chanAll[212]) or 'na', chanAll and f3(chanAll[211]) or 'na'", 'driftLoopIsRecorded'],
+ ];
+ const tally = { applied: 0, caught: 0, notApplied: 0 };
+ for (const [name, a, b, check] of MUTANTS) {
+diff --git a/harness/tools/launch286.js b/harness/tools/launch286.js
+index 537abb8..d4c599f 100644
+--- a/harness/tools/launch286.js
++++ b/harness/tools/launch286.js
+@@ -38,9 +38,12 @@ p.on('error', (e) => { console.log(`launch failed: ${e.message}`); process.exit(
+ p.on('spawn', () => console.log(`acs.exe started pid ${p.pid} at ${t0.toISOString()}`));
+ p.on('exit', (code, sig) => {
+   const t1 = new Date(); console.log(`acs.exe exited code ${code}${sig ? ' signal ' + sig : ''} at ${t1.toISOString()} after ${((t1 - t0) / 1000).toFixed(1)} s`);
+-  const v = spawnCheck({ recDir, trackRoot: g.facts.track.root, layout: g.facts.track.layout, box: g.facts.playerBox, since: t0 });
++  // L292: every AI car race.ini asked for is checked as car 0 is (g.facts.cars), and what each one's S lines say it drove is printed
++  const v = spawnCheck({ recDir, trackRoot: g.facts.track.root, layout: g.facts.track.layout, box: g.facts.playerBox, since: t0, cars: g.facts.cars });
+   console.log(`spawn: ${JSON.stringify(v.facts)}`);
+-  console.log(v.ok ? `SPAWN OK: car 0 started in AC_PIT_${v.facts.box}` : `RUN VOID (the spawn check): ${v.reasons.join('; ')}`);
++  const aiBoxes = (v.facts.ai || []).map((f) => `; AI car ${f.car} in AC_PIT_${f.box}`).join('');
++  console.log(v.ok ? `SPAWN OK: car 0 started in AC_PIT_${v.facts.box}${aiBoxes}` : `RUN VOID (the spawn check): ${v.reasons.join('; ')}`);
++  for (const d of v.facts.aiDrove || []) console.log(`AI car ${d.car} drove ${d.drivenM} m on its S lines, max ${d.maxKmh} km/h (${d.samples} samples)`);
+   // D693 "Ruled 16:0x" item 1: the app ends the session in the frame another car touches car 0; a run that ended so is never reported as
+   // a plain pass (exit 7, over the spawn check's 6). A record the spawn check could not read is already VOID above
+   // L292 "Ruled 03:2x (2)": with car 0 driven (the record's own header) the app logs each contact instead, and the run goes on; the launcher
+diff --git a/harness/tools/mutgate286.js b/harness/tools/mutgate286.js
+index e8bbf32..f476a75 100644
+--- a/harness/tools/mutgate286.js
++++ b/harness/tools/mutgate286.js
+@@ -5,7 +5,7 @@
+ 'use strict';
+ const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
+ const FILES = { gate: ['gate286.js', 'E286_GATE'], place: ['place286.js', 'E286_PLACE'], launch: ['launch286.js', 'E286_LAUNCH'], spawn: ['spawn286.js', 'E286_SPAWN'] };
+-const TESTS = ['gate286.test.js', 'spawn286.test.js'];
++const TESTS = ['gate286.test.js', 'spawn286.test.js', 'practice.test.js'];
+ const M = [
+   ['CONTROL', 'gate', null, null],
+   ['G1 no session is checked', 'gate', 'for (const s of sessions) {\n    const v', 'for (const s of []) {\n    const v'],
+@@ -46,13 +46,14 @@ const M = [
+   ['G34 a missing scratch file passes', 'gate', 'if (!file || !fs.existsSync(file)) throw new GateError(', 'if (false) throw new GateError('],
+   ['W1 place does not run the gate', 'place', 'assertGate({ raceText, acRoot: roots.ac, trackRoot:', 'void ({ raceText, acRoot: roots.ac, trackRoot:'],
+   ['W2 place gates his race.ini, not the run\'s', 'place', 'const raceText = raceOpt ? raceEdits(raceOpt).reduce((t, [sec, kv]) => setIni(t, sec, kv), raceNow) : raceNow;', 'const raceText = raceNow;'],
+-  ['W3 the runner writes a grid start', 'place', "SPAWN_SET: o.spawn || 'PIT'", "SPAWN_SET: o.spawn || 'START'"],
++  // W3 and W9 anchor on the race line, the default session (the line is now one of two, race and practice)
++  ['W3 the runner writes a grid start', 'place', "LAPS: o.laps || 1, DURATION_MINUTES: 0, SPAWN_SET: o.spawn || 'PIT'", "LAPS: o.laps || 1, DURATION_MINUTES: 0, SPAWN_SET: o.spawn || 'START'"],
+   ['W4 place gates the installed track, not the one it places', 'place', 'raceOpt.track === trackName ? opt.track : undefined', 'raceOpt.track === trackName ? undefined : undefined'],
+   ['W5 the car count stays 2 whatever the AI count', 'place', 'CARS: 1 + n,', 'CARS: 2,'],
+   ['W6 only one AI car section is written', 'place', '...Array.from({ length: n }, (_, k) => aiCar(k + 1)),', 'aiCar(1),'],
+   ['W7 the AI car count is not checked', 'place', "if (!/^[1-9]\\d*$/.test(v)) throw", 'if (false) throw'],
+   ['W8 every AI car gets car 1\'s driver name', 'place', 'DRIVER_NAME: k === 1 ? o.driver : `${o.driver} #${k}`,', 'DRIVER_NAME: o.driver,'],
+-  ['W9 the runner ignores the box asked for', 'place', 'STARTING_POSITION: box + 1 }', 'STARTING_POSITION: 1 }'],
++  ['W9 the runner ignores the box asked for', 'place', "SPAWN_SET: o.spawn || 'PIT', STARTING_POSITION: box + 1 };\n  throw new Error", "SPAWN_SET: o.spawn || 'PIT', STARTING_POSITION: 1 };\n  throw new Error"],
+   ['W10 the box asked for is not checked', 'place', 'if (!/^\\d+$/.test(v) || Number(v) > n) throw', 'if (false) throw'],
+   ['W11 place does not give the gate the scratch lines', 'place', 'raceOpt.track === trackName ? opt.track : undefined, scratch });', 'raceOpt.track === trackName ? opt.track : undefined, scratch: undefined });'],
+   ['W12 the scratch lines are not copied into the car', 'place', 'copyKeep(src, path.join(roots.ac, carRec.dest, rel)); carRec.files[rel]', 'carRec.files[rel]'],
+@@ -60,12 +61,20 @@ const M = [
+   ['W14 scratch lines with no car pass', 'place', 'if (scratch && !opt.car) throw', 'if (false) throw'],
+   ['W15 scratch lines beside a placed track pass', 'place', 'if (scratch && opt.track) throw', 'if (false) throw'],
+   ['W16 the scratch lines are not recorded for restore', 'place', 'carRec.files[rel] = sha(path.join(roots.ac, carRec.dest, rel)); placed[kind] = rel;', 'placed[kind] = rel;'],
++  // the run's session (practice.test.js): a race unless named; a practice, when named, as Kunos writes one
++  ['PR1 a run with no session asked for is a practice', 'place', "o.session === undefined ? 'race'", "o.session === undefined ? 'practice'"],
++  ['PR2 a practice keeps the LAPS left in his race.ini', 'place', 'TYPE: 1, LAPS: null,', 'TYPE: 1, LAPS: undefined,'],
++  ['PR3 a practice written with the race type', 'place', "NAME: 'Practice', TYPE: 1,", "NAME: 'Practice', TYPE: 3,"],
++  ['PR4 any session asked for is taken', 'place', 'throw new Error(`REFUSED place: session=', 'return {}; void (`REFUSED place: session='],
++  ['PR5 setIni takes nothing out', 'place', 'if (v === null) { if (at >= 0) { L.splice(at, 1); e--; } continue; }', 'if (v === null) continue;'],
++  ['PR6 a race asked for by name is refused', 'place', "if (v === 'race') return {", "if (v === 'racex') return {"],
+   ['L1 the launcher starts AC past a refusal', 'launch', 'if (!g.ok) {', 'if (false) {'],
+   ['L2 the dry run goes on to start AC', 'launch', "if (dry) { console.log(`DRY", "if (false) { console.log(`DRY"],
+   ['L3 a real launch needs no record to check', 'launch', 'if (!dry && !recDir) {', 'if (false) {'],
+   ['L4 the spawn check\'s verdict is ignored', 'launch', 'process.exit(v.ok ? 0 : 6);', 'process.exit(0);'],
+-  ['L5 the launch\'s start time is not passed', 'launch', 'box: g.facts.playerBox, since: t0 });', 'box: g.facts.playerBox });'],
+-  ['L6 the box asked for is not passed', 'launch', 'box: g.facts.playerBox, since: t0 });', 'box: 0, since: t0 });'],
++  // L5 and L6 re-anchored when the launcher gave the spawn check the car count (L292, cars: g.facts.cars)
++  ['L5 the launch\'s start time is not passed', 'launch', 'box: g.facts.playerBox, since: t0, cars:', 'box: g.facts.playerBox, cars:'],
++  ['L6 the box asked for is not passed', 'launch', 'box: g.facts.playerBox, since: t0, cars:', 'box: 0, since: t0, cars:'],
+   ['L7 the launcher ignores the scratch lines', 'launch', 'scratch: sp || sq ? { profile: sp, pit: sq } : undefined });', 'scratch: undefined });'],
+   // D693 "Ruled 16:0x" item 1: the run the app ended on contact with car 0
+   // re-anchored at L292, when the record's contact verdict moved into spawn286.js (contactVerdict) and the launcher gained a second exit 7
+@@ -88,6 +97,14 @@ const M = [
+   ['S8 the bar is 50 m', 'spawn', 'const MAX_M = 3;', 'const MAX_M = 50;'],
+   ['S9 ok whatever the reasons', 'spawn', 'const done = () => ({ ok: reasons.length === 0,', 'const done = () => ({ ok: true,'],
+   ['S10 unreadable pit boxes pass', 'spawn', "reasons.push(`the pit boxes could not be read: ${e.message}`); return done(); }", "return done(); }"],
++  // L292, the missing AI in practice: every AI car's spawn is checked as car 0's
++  ['S13 no AI car is checked', 'spawn', 'for (let k = 1; k < cars; k++) {', 'for (let k = 1; k < 1; k++) {'],
++  ['S14 an AI car with no spawn line passes', 'spawn', "if (miss || !s) { reasons.push(`no spawn line for AI car", "if (miss || !s) { continue; void (`no spawn line for AI car"],
++  ['S15 an AI car not in its pit passes', 'spawn', "if (!f.inPit) reasons.push(", "if (false) reasons.push("],
++  ['S16 an AI car away from every box passes', 'spawn', "if (!(b.d <= MAX_M)) reasons.push(`AI car", "if (false) reasons.push(`AI car"],
++  ['S17 an AI car in a taken box passes', 'spawn', "else if (taken.has(b.k)) reasons.push(", "else if (false) reasons.push("],
++  ['L14 the launcher passes no car count', 'launch', ', cars: g.facts.cars });', ' });'],
++  ['G35 the gate reports one car', 'gate', 'facts.cars = cars;', 'facts.cars = 1;'],
+ ];
+ const t = { applied: 0, caught: 0, na: 0 };
+ for (const [id, which, a, b] of M) {
+diff --git a/harness/tools/place286.js b/harness/tools/place286.js
+index 5131241..87c8f48 100644
+--- a/harness/tools/place286.js
++++ b/harness/tools/place286.js
+@@ -103,6 +103,7 @@ function snapshot(runDir, roots) {
+ }
+ 
+ // INI edit: set keys in a section (the first one of that name), adding the section or key if absent; keeps the file's line endings.
++// A key given as null is taken out of that section (a practice has no LAPS); one that is not there is no change.
+ function setIni(text, section, kv) {
+   const eol = text.includes('\r\n') ? '\r\n' : '\n', L = text.split(/\r?\n/);
+   let s = L.findIndex((l) => l.trim() === `[${section}]`);
+@@ -111,6 +112,7 @@ function setIni(text, section, kv) {
+   for (const [k, v] of Object.entries(kv)) {
+     if (v === undefined) continue;
+     const at = L.findIndex((l, j) => j > s && j < e && new RegExp(`^\\s*${k}\\s*=`).test(l));
++    if (v === null) { if (at >= 0) { L.splice(at, 1); e--; } continue; }
+     if (at >= 0) L[at] = `${k}=${v}`;
+     else { let ins = e; while (ins - 1 > s && L[ins - 1].trim() === '') ins--; L.splice(ins, 0, `${k}=${v}`); e++; }
+   }
+@@ -132,15 +134,27 @@ function playerBox(o, n) {
+   if (!/^\d+$/.test(v) || Number(v) > n) throw new Error(`REFUSED place: box=${o.box} is not a pit box for one of ${n + 1} cars (0 to ${n})`);
+   return Number(v);
+ }
++// o.session is 'race' (the default, the proven path) or 'practice'; anything else is refused. A race is written as every run before.
++// A practice (his word, 2026-12-04 04:02: "also for future, i think its better to do practice sessions instead of actual races") is
++// written as Kunos's launcher writes its own (launcher/themes/default/js/ui.js, `practice`: _defineSession(0, "Practice",
++// TYPE_PRACTICE, -1, 0, SPAWN_PIT), so NAME=Practice, TYPE=1, no LAPS, DURATION_MINUTES=0), the player's box kept as STARTING_POSITION.
++// NOT PROVEN for our AI and not used: back to race by the chair's 04:38 ("the script made broke, since it was made for race mode", his
++// word), reworked after the 16:00 reset. Only a run that names it gets it
++function sessionEdits(o, box) {
++  const v = o.session === undefined ? 'race' : String(o.session);
++  if (v === 'practice') return { NAME: 'Practice', TYPE: 1, LAPS: null, DURATION_MINUTES: 0, SPAWN_SET: o.spawn || 'PIT', STARTING_POSITION: box + 1 };
++  if (v === 'race') return { NAME: 'Race', TYPE: 3, LAPS: o.laps || 1, DURATION_MINUTES: 0, SPAWN_SET: o.spawn || 'PIT', STARTING_POSITION: box + 1 };
++  throw new Error(`REFUSED place: session=${o.session} is not practice or race`);
++}
+ function raceEdits(o) {
+-  const n = aiCount(o), box = playerBox(o, n);
++  const n = aiCount(o), box = playerBox(o, n), session = sessionEdits(o, box);
+   const aiCar = (k) => [`CAR_${k}`, { MODEL: o.car1, SKIN: o.skin1 || 'default', SETUP: '', DRIVER_NAME: k === 1 ? o.driver : `${o.driver} #${k}`, NATIONALITY: '', AI_LEVEL: o.level || 90, AI_AGGRESSION: 0, BALLAST: 0, RESTRICTOR: 0 }];
+   return [
+     ['RACE', { MODEL: o.car0, TRACK: o.track, CONFIG_TRACK: o.track === undefined ? undefined : (o.layout || ''), CARS: 1 + n, AI_LEVEL: o.level || 90, RACE_LAPS: o.laps || 1 }],
+     ['CAR_0', { MODEL: '-' }],
+     ...Array.from({ length: n }, (_, k) => aiCar(k + 1)),
+     // D693: the player spawns in his pit box (SPAWN_SET=PIT, his rule); the gate refuses anything else, so o.spawn exists for its test
+-    ['SESSION_0', { NAME: 'Race', TYPE: 3, LAPS: o.laps || 1, DURATION_MINUTES: 0, SPAWN_SET: o.spawn || 'PIT', STARTING_POSITION: box + 1 }],
++    ['SESSION_0', session],
+     ['BENCHMARK', { ACTIVE: 0 }], ['REPLAY', { ACTIVE: 0 }], ['REMOTE', { ACTIVE: 0 }],
+   ];
+ }
+diff --git a/harness/tools/practice.test.js b/harness/tools/practice.test.js
+new file mode 100644
+index 0000000..353e360
+--- /dev/null
++++ b/harness/tools/practice.test.js
+@@ -0,0 +1,167 @@
++// practice.test.js: THE RUN'S SESSION, AND EVERY CAR'S SPAWN LINE (pane E). A run is a RACE unless it names another session (back from
++// practice by the chair 04:38). A practice, when named (his word, 2026-12-04 04:02: "also for future, i think its better to do practice
++// sessions instead of actual races"; NOT PROVEN for our AI, reworked after the 16:00 reset), is written as Kunos's own launcher writes one
++// (launcher/themes/default/js/ui.js: `practice` calls _defineSession(0, "Practice", TYPE_PRACTICE, -1, 0, SPAWN_PIT): NAME=Practice,
++// TYPE=1, no LAPS (laps -1 is not written), DURATION_MINUTES=0, SPAWN_SET=PIT), with the player's box as before (STARTING_POSITION).
++// Any other session is refused before anything is written. The app writes the session type AC reports (sim.raceSessionType) in its
++// header, and a spawn line for every car at load (the car-1 spawn gate reads them).
++'use strict';
++const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), os = require('os'), path = require('path');
++const { execFileSync } = require('child_process');
++// the process list place's guard reads, as gate286.test.js and place286.test.js set it: these tests write only temp folders, so his AC
++// open or closed must not decide them
++process.env.E286_TASKLIST_FAKE = 'explorer.exe,node.exe';
++const P = require(process.env.E286_PLACE || './place286.js');
++const G = require('./gate286.js');
++const R = require('./read286.js');
++const { track } = require('./gatefix286.js');
++const put = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
++
++// his race.ini as a run finds it: a session of his own with a LAPS left in it (a race he ran), so the practice must take it out
++function world() {
++  const T = fs.mkdtempSync(path.join(os.tmpdir(), 'pr286-')), ac = path.join(T, 'ac'), doc = path.join(T, 'doc'), src = path.join(T, 'src');
++  put(path.join(ac, 'system/cfg/x.ini'), 'x');
++  const race = '[RACE]\r\nMODEL=his_car\r\nTRACK=his_track\r\nCARS=1\r\nRACE_LAPS=5\r\n\r\n[CAR_0]\r\nMODEL=-\r\nDRIVER_NAME=him\r\n\r\n[SESSION_0]\r\nNAME=Quick Race\r\nTYPE=3\r\nLAPS=5\r\nDURATION_MINUTES=0\r\nSPAWN_SET=START\r\nSTARTING_POSITION=4\r\n\r\n[TEMPERATURE]\r\nAMBIENT=26\r\n';
++  put(path.join(doc, 'cfg/race.ini'), race); put(path.join(doc, 'cfg/video.ini'), '[VIDEO]\nFULLSCREEN=1\n'); put(path.join(doc, 'cfg/replay.ini'), '[AUTOSAVE]\nRACE=2\n');
++  put(path.join(src, 'e_test_app/e_test_app.lua'), 'app'); put(path.join(src, 'e_test_car/data/ai.ini'), 'ai');
++  return { T, ac, doc, roots: { ac, doc }, run: path.join(T, 'run'), race, trk: track(path.join(src, 'g_track')),
++    opt(race = {}) { return { app: path.join(src, 'e_test_app'), car: path.join(src, 'e_test_car'), track: this.trk, race: { car0: 'his_car', car1: 'e_test_car', driver: 'E', laps: 2, level: 90, ...race } }; } };
++}
++const placed = (o) => { const w = world(); P.snapshot(w.run, w.roots); P.place(w.run, w.roots, w.opt(o)); return { w, text: fs.readFileSync(path.join(w.doc, 'cfg/race.ini'), 'utf8') }; };
++const sessionLines = (text) => { const L = text.split(/\r?\n/), s = L.indexOf('[SESSION_0]'); let e = L.findIndex((l, k) => k > s && /^\s*\[/.test(l)); if (e < 0) e = L.length; return L.slice(s + 1, e).filter((l) => l.trim() !== ''); };
++
++// back to race (the chair 04:38, his diagnosis "the script made broke, since it was made for race mode"): a race is the default again
++test('a run with no session asked for is a race, written as every run before, the player in his box', () => {
++  const { text } = placed({});
++  assert.deepStrictEqual(sessionLines(text), ['NAME=Race', 'TYPE=3', 'LAPS=2', 'DURATION_MINUTES=0', 'SPAWN_SET=PIT', 'STARTING_POSITION=1']);
++  const r = G.iniSections(text);
++  assert.deepStrictEqual([r.RACE.CARS, r.CAR_1.MODEL, r.TEMPERATURE.AMBIENT], ['2', 'e_test_car', '26']);   // the rest as before, his own kept
++});
++
++test('a race asked for by name is the same; a practice only when asked for by name, written as Kunos writes one (no LAPS, no time limit)', () => {
++  assert.deepStrictEqual(sessionLines(placed({ session: 'race' }).text), ['NAME=Race', 'TYPE=3', 'LAPS=2', 'DURATION_MINUTES=0', 'SPAWN_SET=PIT', 'STARTING_POSITION=1']);
++  assert.deepStrictEqual(sessionLines(placed({ session: 'practice' }).text), ['NAME=Practice', 'TYPE=1', 'DURATION_MINUTES=0', 'SPAWN_SET=PIT', 'STARTING_POSITION=1']);
++});
++
++test('any other session is refused before anything of his is written', () => {
++  for (const session of ['qualify', 'Practice', 'hotlap', '', 'practice ']) {
++    const w = world(); P.snapshot(w.run, w.roots);
++    assert.throws(() => P.place(w.run, w.roots, w.opt({ session })), /REFUSED place: session=.* is not practice or race/, `session=${JSON.stringify(session)}`);
++    assert.strictEqual(fs.readFileSync(path.join(w.doc, 'cfg/race.ini'), 'utf8'), w.race);
++    assert.ok(!fs.existsSync(path.join(w.run, 'placed.json')));
++  }
++});
++
++test('setIni: a key given as null is taken out of its section only, and a missing one is no change', () => {
++  const t = '[A]\nLAPS=5\nX=1\n\n[B]\nLAPS=9\n';
++  assert.strictEqual(P.setIni(t, 'A', { LAPS: null }), '[A]\nX=1\n\n[B]\nLAPS=9\n');
++  assert.strictEqual(P.setIni(t, 'B', { NOPE: null }), t);
++});
++
++// the app's header line: the session type AC reports, on the stand-in SDK of contact693.test.js's kind (a short load, no drive)
++const APP = fs.readFileSync(path.join(__dirname, '../harness/e_l286_harness/e_l286_harness.lua'), 'utf8').replace(/\r\n/g, '\n');
++// the app, whole, on a stand-in SDK with two cars, 1.5 s from load (CAP_S 1, so it ends and saves): its record. type is
++// sim.raceSessionType; pre is Lua run before the app (a change to the stand-in)
++function appRecord(app, type, pre = '') {
++    const code = `
++local function V(x, y, z) return { x = x, y = y, z = z } end
++vec3 = V; script = {}; SAVED = {}
++local function wheel() return { loadK = 1, surfaceValidTrack = true, suspensionTravel = 0 } end
++local function mkcar(ai) return { splinePosition = 0, position = V(0, 0, 0), lapCount = 0, previousLapTimeMs = 0, wheels = { [0] = wheel(), wheel(), wheel(), wheel() },
++  wheelsOutside = 0, gear = 1, gas = 0, brake = 0, clutch = 0, steer = 0, rpm = 0, speedKmh = 0, collisionDepth = 0, collidedWith = 0, look = V(0, 0, 1),
++  velocity = V(0, 0, 0), up = V(0, 1, 0), isAIControlled = ai, aiLevel = 0.9, aiAggression = 0, pitTransform = { position = V(0, 0, 0) }, isInPit = true, isInPitlane = true } end
++CARS = { [0] = mkcar(false), mkcar(true) }
++SIM = { time = 0, isOnlineRace = false, carsCount = 2, isSessionStarted = false, isLive = true, trackLengthM = 0, raceSessionType = ${type} }
++INI = { ID = 'PR', DRIVER = 'E PR AI', OUT_DIR = 'C:/fake/rec', LAPS = 1, CAP_S = 1, STALL_S = 30 }
++ac = { FolderID = { ScriptOrigin = 1 }, getFolder = function () return 'C:/fake/app' end,
++  INIConfig = { load = function () return { get = function (self, s, k, d) local v = INI[k]; if v == nil then return d end; return v end } end },
++  getSim = function () return SIM end, getCar = function (i) return CARS[i] end,
++  getDriverName = function (i) if i == 1 then return 'E PR AI' end; return 'him' end, getCarID = function (i) return 'car' .. i end,
++  getPatchVersion = function () return 'stand-in' end, getPatchVersionCode = function () return 0 end, getTrackID = function () return 'stand-in' end,
++  getTrackLayout = function () return '' end, hasTrackSpline = function () return false end, worldCoordinateToTrack = function () return V(0, 0, 0) end,
++  getCarPhysics = function () return { scriptControllerInputs = {} } end, tryToStart = function () SIM.isSessionStarted = true; return true end,
++  tryToPause = function () return true end, shutdownAssettoCorsa = function () end, onCarCollision = function () return {} end }
++physics = { raycastTrack = function () return 1 end, allowed = function () return false end }
++io = { fileExists = function () return true end, createDir = function () end, dirExists = function () return true end,
++  save = function (name, data) if tostring(name):match('rec_%d+%.tsv$') then SAVED[#SAVED + 1] = data end; return true end }
++${pre}
++${app}
++for k = 0, 90 do SIM.time = k * 1000 / 60; if PRESS_AT == k then SIM.isSessionStarted = true end; if script.update then script.update(1 / 60) end end
++return table.concat(SAVED)`;
++    const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'pr286-lua-')), 'run.lua'); fs.writeFileSync(f, code);
++    const out = execFileSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(__dirname, 'luarun.ps1'), f], { encoding: 'utf8' });
++    const d = fs.mkdtempSync(path.join(os.tmpdir(), 'pr286-rec-')); fs.writeFileSync(path.join(d, 'rec_0000.tsv'), out.replace(/\r\n/g, '\n').replace(/\n*$/, '\n'));
++    return R.readRecord(d);
++}
++function appWritesSession(app) {
++  assert.strictEqual(appRecord(app, '1').H.session, '1');
++  assert.strictEqual(appRecord(app, '3').H.session, '3');
++  assert.strictEqual(appRecord(app, 'nil').H.session, 'nil');
++}
++test('the app writes the session type AC reports in its header', () => appWritesSession(APP));
++
++// L292, the missing AI in practice: the app writes the same spawn line at load for every AI car as for car 0, so the launcher can check
++// each; an AI car with no car state is a spawn_missing line, never silence
++function appSpawnsEveryCar(app) {
++  const r = appRecord(app, '1');
++  const sp = r.E.filter((e) => e.kind === 'spawn');
++  assert.deepStrictEqual(sp.map((e) => e.car), [0, 1]);
++  for (const e of sp) assert.match(e.info, /^in_pit=1;in_lane=1;pit_x=<m>\.000;pit_y=<m>\.000;pit_z=<m>\.000;d_pit_m=0\.000$/);
++  const m = appRecord(app, '1', 'CARS[1] = nil');
++  assert.deepStrictEqual([m.E.filter((e) => e.kind === 'spawn').map((e) => e.car), m.E.filter((e) => e.kind === 'spawn_missing').map((e) => [e.car, e.info])], [[0], [[1, 'reason=no_car_state']]]);
++}
++test('the app writes a spawn line for every AI car at load, and a spawn_missing line for one with no car state', () => appSpawnsEveryCar(APP));
++
++// L292, his 04:49: "it doesnt go through the DRIVE or go menu for me, when on desktop it did". With car 0 driven the app never presses
++// Start: he presses DRIVE/GO in AC's own menu (here, the stand-in's session starting at frame PRESS_AT), which releases both cars
++// together. The wait is logged at load, and with no start by START_WAIT_S the run ends, logged. With no driver the app presses as before
++const START = {
++  noDriverPresses: (app) => {
++    const r = appRecord(app, '3');
++    assert.ok(r.E.some((e) => e.kind === 'start_try'), 'no Start press with no driver');
++    assert.strictEqual(r.E.filter((e) => e.kind === 'start_wait').length, 0);
++    assert.match(r.E.find((e) => e.kind === 'started').info, /^by=app;waited_s=\d+\.\d{3}$/);
++  },
++  drivenWaitsForHisPress: (app) => {
++    const r = appRecord(app, '3', "INI.CAR0 = 'driven'\nPRESS_AT = 30");
++    assert.deepStrictEqual(r.E.filter((e) => e.kind === 'start_try'), [], 'a Start press with car 0 driven');
++    assert.deepStrictEqual(r.E.filter((e) => e.kind === 'start_wait').map((e) => [e.t, e.info]), [[0, 'by=driver;timeout_s=600.000']]);
++    assert.deepStrictEqual(r.E.filter((e) => e.kind === 'started').map((e) => [e.t, e.info]), [[0.5, 'by=driver;waited_s=0.500']]);
++    assert.strictEqual(r.E.find((e) => e.kind === 'end').info, 'reason=cap');
++  },
++  drivenTimesOutLogged: (app) => {
++    const r = appRecord(app, '3', "INI.CAR0 = 'driven'\nINI.CAP_S = 5\nINI.START_WAIT_S = 1");
++    assert.deepStrictEqual([r.E.filter((e) => e.kind === 'start_try').length, r.E.filter((e) => e.kind === 'started').length], [0, 0]);
++    const end = r.E.find((e) => e.kind === 'end');
++    assert.strictEqual(end.info, 'reason=start_timeout'); assert.ok(end.t >= 1 && end.t < 1.1, `end at ${end.t}`);
++  },
++};
++for (const [name, fn] of Object.entries(START)) test(`the start: ${name}`, () => fn(APP));
++for (const [name, a, b, check] of [
++  ['car 0 driven still auto-presses', "if not driven then return 'press' end", "if true then return 'press' end", 'drivenWaitsForHisPress'],
++  ['no driver never presses', "if not driven then return 'press' end", "if false then return 'press' end", 'noDriverPresses'],
++  ['the wait is not logged', "'-1', 'start_wait',", "'-1', 'start_waits',", 'drivenWaitsForHisPress'],
++  ['the wait never times out', "if startTimeout then return 'start_timeout' end", "if false then return 'start_timeout' end", 'drivenTimesOutLogged'],
++  ['the timeout presses Start instead', "  if not (t < waitS) then return 'timeout' end", "  if not (t < waitS) then return 'press' end", 'drivenTimesOutLogged'],
++]) test(`seeded fault turns the start red: ${name}`, () => {
++  assert.strictEqual(APP.split(a).length - 1, 1, 'NOT APPLIED');
++  let red = false; try { START[check](APP.replace(a, () => b)); } catch (e) { red = true; }
++  assert.ok(red, `not caught: ${name}`);
++});
++for (const [name, a, b] of [
++  ['no AI car gets a spawn line', 'for i = 1, sim.carsCount - 1 do spawnLine(i) end', 'for i = 1, 0 do spawnLine(i) end'],
++  ['a missing AI car written under another kind', "tostring(i), 'spawn_missing',", "tostring(i), 'spawn_gone',"],
++]) test(`seeded fault turns the app's spawn lines red: ${name}`, () => {
++  assert.strictEqual(APP.split(a).length - 1, 1, 'NOT APPLIED');
++  let red = false; try { appSpawnsEveryCar(APP.replace(a, () => b)); } catch (e) { red = true; }
++  assert.ok(red, `not caught: ${name}`);
++});
++
++// seeded faults on the app's line: exact strings that must occur once (else NOT APPLIED), each must turn the check red
++for (const [name, a, b] of [
++  ['the session line under another key', "push('H\\tsession\\t' .. tostring(sim.raceSessionType))", "push('H\\tsessions\\t' .. tostring(sim.raceSessionType))"],
++  ['the session line a constant', "push('H\\tsession\\t' .. tostring(sim.raceSessionType))", "push('H\\tsession\\t' .. tostring(1))"],
++]) test(`seeded fault turns the app's session line red: ${name}`, () => {
++  assert.strictEqual(APP.split(a).length - 1, 1, 'NOT APPLIED');
++  assert.throws(() => appWritesSession(APP.replace(a, () => b)));
++});
+diff --git a/harness/tools/read286.js b/harness/tools/read286.js
+index 8afe7d0..9bfabee 100644
+--- a/harness/tools/read286.js
++++ b/harness/tools/read286.js
+@@ -9,7 +9,7 @@
+ // - the end line's reason, or NO END LINE.
+ 'use strict';
+ const fs = require('fs'), path = require('path');
+-const SAMPLE_COLS = 't,car,spline,prog_m,x,y,z,kmh,gear,rpm,gas,brake,clutch,steer,ai,wout,coll,lk0,lk1,lk2,lk3,vt0,vt1,vt2,vt3,ground,lat,hdg,vdir,p200,p201,p202,p203,p204,p205,p206,p207,p208,p209,pitch,roll,c8,c9,p210,c12,st0,st1,st2,st3,c18,c19,c21,c22'.split(',');
++const SAMPLE_COLS = 't,car,spline,prog_m,x,y,z,kmh,gear,rpm,gas,brake,clutch,steer,ai,wout,coll,lk0,lk1,lk2,lk3,vt0,vt1,vt2,vt3,ground,lat,hdg,vdir,p200,p201,p202,p203,p204,p205,p206,p207,p208,p209,pitch,roll,c8,c9,p210,c12,st0,st1,st2,st3,c18,c19,c21,c22,c211,c212'.split(',');
+ // records written before the heading columns (27 columns) still read, by their own header
+ const SAMPLE_COLS_V1 = SAMPLE_COLS.slice(0, 27);
+ // and records written before the published channels (29 columns); a channel written 'na' (not published) reads null
+@@ -26,7 +26,9 @@ const SAMPLE_COLS_V6 = SAMPLE_COLS.slice(0, 44);
+ const SAMPLE_COLS_V7 = SAMPLE_COLS.slice(0, 45);
+ // records written before channels 18, 19, 21 and 22 (the car's damage and its jet's heat): 49 a sample, ending at st3
+ const SAMPLE_COLS_V8 = SAMPLE_COLS.slice(0, 49);
+-const KNOWN_S = [SAMPLE_COLS, SAMPLE_COLS_V8, SAMPLE_COLS_V7, SAMPLE_COLS_V6, SAMPLE_COLS_V5, SAMPLE_COLS_V4, SAMPLE_COLS_V3, SAMPLE_COLS_V2, SAMPLE_COLS_V1];
++// v9: before channels 211 and 212 (B's run-7 car: the drift loop's output, -1..1, and its zone, 0 straight, 1 entry, 2 lip, 3 air)
++const SAMPLE_COLS_V9 = SAMPLE_COLS.slice(0, 53);
++const KNOWN_S = [SAMPLE_COLS, SAMPLE_COLS_V9, SAMPLE_COLS_V8, SAMPLE_COLS_V7, SAMPLE_COLS_V6, SAMPLE_COLS_V5, SAMPLE_COLS_V4, SAMPLE_COLS_V3, SAMPLE_COLS_V2, SAMPLE_COLS_V1];
+ const EVENT_COLS = 't,car,kind,spline,prog_m,x,y,z,info'.split(',');
+ const RECOVER_S = 20, RECOVER_M = 20;
+ 
+@@ -97,7 +99,7 @@ function measure(rec) {
+   return out;
+ }
+ 
+-module.exports = { SAMPLE_COLS, SAMPLE_COLS_V1, SAMPLE_COLS_V2, SAMPLE_COLS_V3, SAMPLE_COLS_V4, SAMPLE_COLS_V5, SAMPLE_COLS_V6, SAMPLE_COLS_V7, SAMPLE_COLS_V8, EVENT_COLS, readRecord, measure };
++module.exports = { SAMPLE_COLS, SAMPLE_COLS_V1, SAMPLE_COLS_V2, SAMPLE_COLS_V3, SAMPLE_COLS_V4, SAMPLE_COLS_V5, SAMPLE_COLS_V6, SAMPLE_COLS_V7, SAMPLE_COLS_V8, SAMPLE_COLS_V9, EVENT_COLS, readRecord, measure };
+ 
+ if (require.main === module) {
+   const dir = process.argv[2];
+diff --git a/harness/tools/read286.test.js b/harness/tools/read286.test.js
+index 4b037bb..e85bc4d 100644
+--- a/harness/tools/read286.test.js
++++ b/harness/tools/read286.test.js
+@@ -10,7 +10,7 @@ const H = (laps = 3) => [`H\trun\tFX`, `H\tcols_S\t${R.SAMPLE_COLS.join(',')}`,
+ // channels 18, 19, 21 and 22 (the car's damage and its jet's heat). Each test below that cuts an older format from the end of S cuts 4
+ // more since st0..st3 were added, and 4 more again since the heat channels were (the rule: a format is the prefix)
+ const PUB = [1, 0.8, 0, -0.1, 400, 12, 0.5, 0, 0.9, 1];
+-const S = (t, car, prog) => ['S', t, car, 0.5, prog, 1, 2, 3, 100, 3, 9000, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0.2, 0, 90, 88, ...PUB, 4.5, -2, 0.7, 5200, 6, 0.25, 0.11, 0.12, 0.13, 0.14, 0.31, 0.32, 612.5, 340.25].join('\t');
++const S = (t, car, prog) => ['S', t, car, 0.5, prog, 1, 2, 3, 100, 3, 9000, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0.2, 0, 90, 88, ...PUB, 4.5, -2, 0.7, 5200, 6, 0.25, 0.11, 0.12, 0.13, 0.14, 0.31, 0.32, 612.5, 340.25, 0.42, 2].join('\t');
+ const E = (t, car, kind, prog, inf) => ['E', t, car, kind, 0.5, prog, 1, 2, 3, inf].join('\t');
+ function fixture(chunks) { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'r286-')); chunks.forEach((c, k) => fs.writeFileSync(path.join(d, `rec_${String(k).padStart(4, '0')}.tsv`), c.join('\n') + '\n')); return d; }
+ 
+@@ -35,41 +35,45 @@ test('1 lap asked and none done gives completion 0', () => { const m = R.measure
+ test('an off-road with no progress after it is not recovered', () => { const m = R.measure(R.readRecord(fixture([[...H(1), E(10, 1, 'offroad', 500, 'after_s=1'), E(12, 1, 'offroad_end', 505, 'off_s=3'), S(13, 1, 506), S(30, 1, 510)]]))); assert.strictEqual(m.cars[0].offroads[0].recovered, false); });
+ test('refuses an empty folder', () => assert.throws(() => R.readRecord(fixture([])), /empty record/));
+ test('refuses a missing chunk', () => { const d = fixture(GOOD()); fs.unlinkSync(path.join(d, 'rec_0001.tsv')); assert.throws(() => R.readRecord(d), /missing chunk/); });
+-test('refuses a sample one column short', () => assert.throws(() => R.readRecord(fixture([[...H(), S(1, 1, 0).split('\t').slice(0, -1).join('\t')]])), /sample has 52 columns/));
++test('refuses a sample one column short', () => assert.throws(() => R.readRecord(fixture([[...H(), S(1, 1, 0).split('\t').slice(0, -1).join('\t')]])), /sample has 54 columns/));
+ test('a record written before the heading columns (27 a sample) still reads', () => {
+   const h = H(1); h[1] = `H\tcols_S\t${R.SAMPLE_COLS_V1.join(',')}`;
+-  const old = S(1, 1, 0).split('\t').slice(0, -26).join('\t');
++  const old = S(1, 1, 0).split('\t').slice(0, -28).join('\t');
+   const rec = R.readRecord(fixture([[...h, old, E(60, 1, 'lap', 1491, 'lap=1;ms=59000'), E(61, -1, 'end', 0, 'reason=laps')]]));
+   assert.strictEqual(rec.S.length, 1); assert.strictEqual(rec.S[0].lat, 0); assert.strictEqual(rec.S[0].hdg, undefined);
+-  assert.throws(() => R.readRecord(fixture([[...h, S(1, 1, 0)]])), /sample has 53 columns, want 27/);
++  assert.throws(() => R.readRecord(fixture([[...h, S(1, 1, 0)]])), /sample has 55 columns, want 27/);
+ });
+ test('the heading columns are read', () => { const rec = R.readRecord(fixture(GOOD())); assert.strictEqual(rec.S[0].hdg, 90); assert.strictEqual(rec.S[0].vdir, 88); });
+ test('the published channels are read', () => { const rec = R.readRecord(fixture(GOOD())); assert.strictEqual(rec.S[0].p200, 1); assert.strictEqual(rec.S[0].p204, 400); assert.strictEqual(rec.S[0].p209, 1); });
+ // the channels now sit before pitch, roll, c8, c9, p210, c12, st0..st3 and c18..c22, so the na values go into the ten columns ending
+ // fourteen from the end
+-test('a channel written na reads null, not 0', () => { const s = S(1, 1, 0).split('\t'); for (let k = s.length - 24; k < s.length - 14; k++) s[k] = 'na';
++test('a channel written na reads null, not 0', () => { const s = S(1, 1, 0).split('\t'); for (let k = s.length - 26; k < s.length - 16; k++) s[k] = 'na';
+   const rec = R.readRecord(fixture([[...H(1), s.join('\t')]])); assert.strictEqual(rec.S[0].p200, null); assert.strictEqual(rec.S[0].p207, null); });
+ test('a record written before the published channels (29 a sample) still reads', () => { const h = H(1); h[1] = `H\tcols_S\t${R.SAMPLE_COLS_V2.join(',')}`;
+-  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -24).join('\t')]])); assert.strictEqual(rec.S[0].vdir, 88); assert.strictEqual(rec.S[0].p200, undefined); });
++  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -26).join('\t')]])); assert.strictEqual(rec.S[0].vdir, 88); assert.strictEqual(rec.S[0].p200, undefined); });
+ test('pitch and roll are read', () => { const rec = R.readRecord(fixture(GOOD())); assert.strictEqual(rec.S[0].pitch, 4.5); assert.strictEqual(rec.S[0].roll, -2); });
+ test('a record written before pitch and roll (39 a sample) still reads', () => { const h = H(1); h[1] = `H\tcols_S\t${R.SAMPLE_COLS_V3.join(',')}`;
+-  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -14).join('\t')]])); assert.strictEqual(rec.S[0].p209, 1); assert.strictEqual(rec.S[0].pitch, undefined); });
++  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -16).join('\t')]])); assert.strictEqual(rec.S[0].p209, 1); assert.strictEqual(rec.S[0].pitch, undefined); });
+ test('channels 8 and 9 are read', () => { const rec = R.readRecord(fixture(GOOD())); assert.strictEqual(rec.S[0].c8, 0.7); assert.strictEqual(rec.S[0].c9, 5200); });
+ test('a record written before channels 8 and 9 (41 a sample) still reads', () => { const h = H(1); h[1] = `H\tcols_S\t${R.SAMPLE_COLS_V4.join(',')}`;
+-  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -12).join('\t')]])); assert.strictEqual(rec.S[0].roll, -2); assert.strictEqual(rec.S[0].c8, undefined); });
++  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -14).join('\t')]])); assert.strictEqual(rec.S[0].roll, -2); assert.strictEqual(rec.S[0].c8, undefined); });
+ test('channel 210 is read', () => { const rec = R.readRecord(fixture(GOOD())); assert.strictEqual(rec.S[0].p210, 6); });
+ test('a record written before channel 210 (43 a sample) still reads', () => { const h = H(1); h[1] = `H\tcols_S\t${R.SAMPLE_COLS_V5.join(',')}`;
+-  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -10).join('\t')]])); assert.strictEqual(rec.S[0].c9, 5200); assert.strictEqual(rec.S[0].p210, undefined); });
++  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -12).join('\t')]])); assert.strictEqual(rec.S[0].c9, 5200); assert.strictEqual(rec.S[0].p210, undefined); });
+ test('channel 12 is read', () => { const rec = R.readRecord(fixture(GOOD())); assert.strictEqual(rec.S[0].c12, 0.25); });
+ test('a record written before channel 12 (44 a sample) still reads', () => { const h = H(1); h[1] = `H\tcols_S\t${R.SAMPLE_COLS_V6.join(',')}`;
+-  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -9).join('\t')]])); assert.strictEqual(rec.S[0].p210, 6); assert.strictEqual(rec.S[0].c12, undefined); });
++  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -11).join('\t')]])); assert.strictEqual(rec.S[0].p210, 6); assert.strictEqual(rec.S[0].c12, undefined); });
+ test('each wheel\'s suspension travel is read', () => { const rec = R.readRecord(fixture(GOOD())); assert.deepStrictEqual([rec.S[0].st0, rec.S[0].st1, rec.S[0].st2, rec.S[0].st3], [0.11, 0.12, 0.13, 0.14]); });
+ test('a record written before suspension travel (45 a sample) still reads', () => { const h = H(1); h[1] = `H\tcols_S\t${R.SAMPLE_COLS_V7.join(',')}`;
+-  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -8).join('\t')]])); assert.strictEqual(rec.S[0].c12, 0.25); assert.strictEqual(rec.S[0].st0, undefined); });
++  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -10).join('\t')]])); assert.strictEqual(rec.S[0].c12, 0.25); assert.strictEqual(rec.S[0].st0, undefined); });
+ test('the damage and heat channels 18, 19, 21 and 22 are read', () => { const rec = R.readRecord(fixture(GOOD()));
+   assert.deepStrictEqual([rec.S[0].c18, rec.S[0].c19, rec.S[0].c21, rec.S[0].c22], [0.31, 0.32, 612.5, 340.25]); });
+ test('a record written before the heat channels (49 a sample) still reads', () => { const h = H(1); h[1] = `H\tcols_S\t${R.SAMPLE_COLS_V8.join(',')}`;
+-  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -4).join('\t')]])); assert.strictEqual(rec.S[0].st3, 0.14); assert.strictEqual(rec.S[0].c21, undefined); });
++  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -6).join('\t')]])); assert.strictEqual(rec.S[0].st3, 0.14); assert.strictEqual(rec.S[0].c21, undefined); });
++test('channels 211 and 212 (the drift loop and its zone) are read', () => { const rec = R.readRecord(fixture(GOOD()));
++  assert.deepStrictEqual([rec.S[0].c211, rec.S[0].c212], [0.42, 2]); });
++test('a record written before channels 211 and 212 (53 a sample) still reads', () => { const h = H(1); h[1] = `H\tcols_S\t${R.SAMPLE_COLS_V9.join(',')}`;
++  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -2).join('\t')]])); assert.strictEqual(rec.S[0].c22, 340.25); assert.strictEqual(rec.S[0].c211, undefined); });
+ test('an in-flight A line is read apart, and the S samples are unchanged', () => {
+   const a = 'A' + S(1.05, 1, 0).slice(1);
+   const rec = R.readRecord(fixture([[...H(1), S(1, 1, 0), a, S(1.1, 1, 0)]]));
+diff --git a/harness/tools/spawn286.js b/harness/tools/spawn286.js
+index aa57f7e..5390747 100644
+--- a/harness/tools/spawn286.js
++++ b/harness/tools/spawn286.js
+@@ -14,7 +14,7 @@
+ //     run asked for.
+ // MAX_M is a choice, not a measurement: the boxes on the test tracks are 10 m apart (pane A's exports), and a car's reference point sits
+ // within about a metre of where it is placed (inferred). What would change it: P4's first spawn line.
+-//   node spawn286.js <record folder> --track <track folder> [--layout <name>] [--box <n>]   exit 0 OK, 6 VOID
++//   node spawn286.js <record folder> --track <track folder> [--layout <name>] [--box <n>] [--cars <n>]   exit 0 OK, 6 VOID
+ 'use strict';
+ const fs = require('fs'), path = require('path');
+ const { readRecord } = require('./read286.js');
+@@ -23,8 +23,14 @@ const { pitBoxes, unreadable } = require('./gate286.js');
+ const MAX_M = 3;
+ const info = (s) => Object.fromEntries((s || '').split(';').filter(Boolean).map((kv) => kv.split('=')));
+ 
+-/** recDir: the run's record. trackRoot, layout: the track AC loaded. box: the player's box the run asked for. since: the launch's start. */
+-function spawnCheck({ recDir, trackRoot, layout = '', box = 0, since }) {
++// L292 (the missing AI in practice: car 1 was asked for, and only car 0's spawn was checked): with cars, the run's car count from
++// race.ini, every AI car 1 .. cars-1 is checked the same way and the run is VOID unless, for each: the app's spawn line for it (none, or
++// its spawn_missing line, is VOID); AC said it was in its pit (in_pit=1); it stood within MAX_M of a pit box; that box is not the
++// player's and not another AI car's. facts.ai holds each one's box, and facts.aiDrove what its S lines say it did (max km/h, metres
++// driven): reported, not judged.
++/** recDir: the run's record. trackRoot, layout: the track AC loaded. box: the player's box the run asked for. since: the launch's start.
++ *  cars: the run's car count (race.ini [RACE] CARS); 1, or none, checks car 0 alone. */
++function spawnCheck({ recDir, trackRoot, layout = '', box = 0, since, cars = 1 }) {
+   const reasons = [], facts = { askedBox: box };
+   const done = () => ({ ok: reasons.length === 0, reasons, facts });
+   let rec;
+@@ -51,6 +57,23 @@ function spawnCheck({ recDir, trackRoot, layout = '', box = 0, since }) {
+   facts.box = best.k; facts.boxM = Math.round(best.d * 100) / 100;
+   if (!(best.d <= MAX_M)) reasons.push(`car 0 started ${facts.boxM} m from the nearest pit box AC_PIT_${best.k} (at most ${MAX_M} m)`);
+   else if (best.k !== box) reasons.push(`car 0 started in AC_PIT_${best.k}, not AC_PIT_${box}, the box the run asked for`);
++  facts.ai = []; facts.aiDrove = [];
++  const taken = new Map([[box, 'the player']]);
++  for (let k = 1; k < cars; k++) {
++    const miss = rec.E.find((e) => e.kind === 'spawn_missing' && e.car === k), s = rec.E.find((e) => e.kind === 'spawn' && e.car === k);
++    if (miss || !s) { reasons.push(`no spawn line for AI car ${k}, one of ${cars} cars race.ini asked for${miss ? ` (the app: ${info(miss.info).reason})` : ''}`); continue; }
++    const j = info(s.info), f = { car: k, inPit: j.in_pit === '1' };
++    if (!f.inPit) reasons.push(`AC says AI car ${k} is not in its pit box (isInPit false)`);
++    let b = null;
++    for (const [q, p] of Object.entries(pits)) { const d = Math.hypot(s.x - p[0], s.y - p[1], s.z - p[2]); if (!b || d < b.d) b = { k: +q, d }; }
++    f.box = b.k; f.boxM = Math.round(b.d * 100) / 100; facts.ai.push(f);
++    if (!(b.d <= MAX_M)) reasons.push(`AI car ${k} started ${f.boxM} m from the nearest pit box AC_PIT_${b.k} (at most ${MAX_M} m)`);
++    else if (taken.has(b.k)) reasons.push(`AI car ${k} started in AC_PIT_${b.k}, the box of ${taken.get(b.k)}`);
++    else taken.set(b.k, `AI car ${k}`);
++    const S = rec.S.filter((x) => x.car === k);
++    let m = 0; for (let n = 1; n < S.length; n++) m += Math.hypot(S[n].x - S[n - 1].x, S[n].y - S[n - 1].y, S[n].z - S[n - 1].z);
++    facts.aiDrove.push({ car: k, samples: S.length, maxKmh: S.length ? Math.round(Math.max(...S.map((x) => x.kmh)) * 10) / 10 : null, drivenM: Math.round(m) });
++  }
+   return done();
+ }
+ 
+@@ -70,8 +93,8 @@ module.exports = { spawnCheck, contactVerdict, MAX_M };
+ 
+ if (require.main === module) {
+   const a = process.argv.slice(2), arg = (k) => (a.includes(k) ? a[a.indexOf(k) + 1] : undefined);
+-  if (!a[0] || !arg('--track')) { console.error('usage: node spawn286.js <record folder> --track <track folder> [--layout <name>] [--box <n>]'); process.exit(2); }
+-  const v = spawnCheck({ recDir: a[0], trackRoot: arg('--track'), layout: arg('--layout') || '', box: Number(arg('--box') || 0) });
++  if (!a[0] || !arg('--track')) { console.error('usage: node spawn286.js <record folder> --track <track folder> [--layout <name>] [--box <n>] [--cars <n>]'); process.exit(2); }
++  const v = spawnCheck({ recDir: a[0], trackRoot: arg('--track'), layout: arg('--layout') || '', box: Number(arg('--box') || 0), cars: Number(arg('--cars') || 1) });
+   console.log(JSON.stringify(v.facts));
+   console.log(v.ok ? `SPAWN OK: car 0 started in AC_PIT_${v.facts.box}` : `RUN VOID (the spawn check): ${v.reasons.join('; ')}`);
+   process.exit(v.ok ? 0 : 6);
+diff --git a/harness/tools/spawn286.test.js b/harness/tools/spawn286.test.js
+index 7382787..e5e650a 100644
+--- a/harness/tools/spawn286.test.js
++++ b/harness/tools/spawn286.test.js
+@@ -24,6 +24,8 @@ function record(dir, events, head = []) {
+ // the app's spawn line: AC's own verdict (isInPit) and the car's distance to its own pit position (pitTransform)
+ const spawn = (p, inPit = 1, d = 0.4) => ['spawn', 0, p, `in_pit=${inPit};in_lane=1;pit_x=${p[0]};pit_y=${p[1]};pit_z=${p[2]};d_pit_m=${d}`];
+ const near = (p) => [p[0] + 0.3, p[1] + 0.4, p[2] - 0.2];
++// an AI car's spawn line, the same fields (L292: the app writes one for every AI car at load)
++const ai = (p, car = 1, inPit = 1, d = 0.4) => ['spawn', car, p, `in_pit=${inPit};in_lane=1;pit_x=${p[0]};pit_y=${p[1]};pit_z=${p[2]};d_pit_m=${d}`];
+ const check = (events, o = {}) => { const T = tmp(); return S.spawnCheck({ recDir: record(path.join(T, 'rec'), events), trackRoot: track(path.join(T, 'trk')), layout: '', ...o }); };
+ 
+ test('a player that started in the box the run asked for passes', () => {
+@@ -63,6 +65,43 @@ test('a missing record, a record older than the launch, or pit boxes that cannot
+   assert.match(S.spawnCheck({ recDir: record(path.join(T2, 'rec'), [spawn(near(BOX0))]), trackRoot: trk, layout: '', box: 0 }).reasons.join(), /the pit boxes could not be read/);
+ });
+ 
++// L292, the missing AI in practice: car 1 was asked for (CARS=2) and only car 0's spawn was checked. Every AI car is now checked as car 0 is
++test('with two cars asked for, an AI car in its own box passes, and the facts name its box', () => {
++  const v = check([spawn(near(BOX1)), ai(near(BOX0))], { box: 1, cars: 2 });
++  assert.deepStrictEqual([v.ok, v.reasons], [true, []]);
++  assert.deepStrictEqual(v.facts.ai.map((f) => [f.car, f.inPit, f.box]), [[1, true, 0]]);
++  assert.ok(v.facts.ai[0].boxM < 1, JSON.stringify(v.facts.ai));
++  assert.deepStrictEqual(v.facts.aiDrove, [{ car: 1, samples: 0, maxKmh: null, drivenM: 0 }]);
++});
++
++test('with two cars asked for, no spawn line for the AI car is VOID, and so is the app saying it had no car state', () => {
++  assert.match(check([spawn(near(BOX1))], { box: 1, cars: 2 }).reasons.join(), /no spawn line for AI car 1, one of 2 cars race\.ini asked for/);
++  const m = check([spawn(near(BOX1)), ['spawn_missing', 1, [0, 0, 0], 'reason=no_car_state']], { box: 1, cars: 2 });
++  assert.strictEqual(m.ok, false); assert.match(m.reasons.join(), /no spawn line for AI car 1, one of 2 cars race\.ini asked for \(the app: no_car_state\)/);
++});
++
++test('an AI car AC says is not in its pit, one away from every box, or one in the player\'s box or another AI car\'s, is VOID', () => {
++  assert.match(check([spawn(near(BOX1)), ai(near(BOX0), 1, 0)], { box: 1, cars: 2 }).reasons.join(), /AC says AI car 1 is not in its pit box \(isInPit false\)/);
++  assert.match(check([spawn(near(BOX1)), ai([100, 0, 0])], { box: 1, cars: 2 }).reasons.join(), /AI car 1 started 60(\.\d+)? m from the nearest pit box AC_PIT_0 \(at most 3 m\)/);
++  assert.match(check([spawn(near(BOX1)), ai(near(BOX1))], { box: 1, cars: 2 }).reasons.join(), /AI car 1 started in AC_PIT_1, the box of the player/);
++  assert.match(check([spawn(near(BOX1)), ai(near(BOX0)), ai(near(BOX0), 2)], { box: 1, cars: 3 }).reasons.join(), /AI car 2 started in AC_PIT_0, the box of AI car 1/);
++});
++
++test('with one car, or no count given, only car 0 is checked, as before', () => {
++  for (const o of [{ box: 1 }, { box: 1, cars: 1 }]) assert.deepStrictEqual(check([spawn(near(BOX1))], o).ok, true);
++});
++
++test('the launcher checks the AI car race.ini asks for: its box in the SPAWN OK line, what it drove, and none at all is VOID (exit 6)', () => {
++  const w = world(1); record(w.rec, [spawn(near(BOX1)), ai(near(BOX0))]); later(w.rec);
++  const r = launch(w, ['--spawn-check', w.rec]);
++  assert.strictEqual(r.status, 0, r.stdout + r.stderr);
++  assert.match(r.stdout, /SPAWN OK: car 0 started in AC_PIT_1; AI car 1 in AC_PIT_0\n/);
++  assert.match(r.stdout, /AI car 1 drove 0 m on its S lines, max null km\/h \(0 samples\)/);
++  const n = world(1); record(n.rec, [spawn(near(BOX1))]); later(n.rec);
++  const q = launch(n, ['--spawn-check', n.rec]);
++  assert.strictEqual(q.status, 6, q.stdout + q.stderr); assert.match(q.stdout, /RUN VOID \(the spawn check\): no spawn line for AI car 1, one of 2 cars race\.ini asked for/);
++});
++
+ // the launcher: the check is part of the cycle. A real launch must name the record it will read; after acs.exe exits it reads it, and a
+ // player outside the box the run asked for ends the launch VOID (exit 6). acs.exe here is a stand-in that exits at once (a copy of
+ // Windows's whoami.exe), in a fake AC folder; the record is made to look written after the launch began.
+@@ -84,14 +123,14 @@ test('a real launch that names no record to check is refused before acs.exe star
+ });
+ 
+ test('after acs.exe exits the launcher reads the record: the player in the box asked for is OK, in another box VOID (exit 6)', () => {
+-  const ok = world(1); record(ok.rec, [spawn(near(BOX1))]); later(ok.rec);
++  const ok = world(1); record(ok.rec, [spawn(near(BOX1)), ai(near(BOX0))]); later(ok.rec);
+   const a = launch(ok, ['--spawn-check', ok.rec]);
+   assert.strictEqual(a.status, 0, a.stdout + a.stderr); assert.match(a.stdout, /acs\.exe exited/); assert.match(a.stdout, /SPAWN OK: car 0 started in AC_PIT_1/);
+-  const bad = world(1); record(bad.rec, [spawn(near(BOX0))]); later(bad.rec);
++  const bad = world(1); record(bad.rec, [spawn(near(BOX0)), ai(near(BOX1))]); later(bad.rec);
+   const b = launch(bad, ['--spawn-check', bad.rec]);
+   assert.strictEqual(b.status, 6, b.stdout + b.stderr); assert.match(b.stdout, /RUN VOID \(the spawn check\): car 0 started in AC_PIT_0, not AC_PIT_1/);
+   // a record left from an earlier run (written before this launch) is VOID too
+-  const old = world(0); record(old.rec, [spawn(near(BOX0))]); const t = new Date(Date.now() - 600000); fs.utimesSync(path.join(old.rec, 'rec_0000.tsv'), t, t);
++  const old = world(0); record(old.rec, [spawn(near(BOX0)), ai(near(BOX1))]); const t = new Date(Date.now() - 600000); fs.utimesSync(path.join(old.rec, 'rec_0000.tsv'), t, t);
+   const c = launch(old, ['--spawn-check', old.rec]);
+   assert.strictEqual(c.status, 6, c.stdout + c.stderr); assert.match(c.stdout, /the record predates this launch/);
+ });
+@@ -99,7 +138,7 @@ test('after acs.exe exits the launcher reads the record: the player in the box a
+ // D693 "Ruled 16:0x" item 1: a run the app ended on contact with car 0 is reported as such after AC exits, never as a plain SPAWN OK
+ test('after acs.exe exits, a run the app ended on contact with car 0 is RUN ABORTED (exit 7), with the frame and the abort line', () => {
+   const w = world(1);
+-  record(w.rec, [spawn(near(BOX1)), ['contact_abort', 0, near(BOX1), 'depth=0.025;with=2;latched=nil;paused=true'], ['end', -1, [0, 0, 0], 'reason=contact']]);
++  record(w.rec, [spawn(near(BOX1)), ai(near(BOX0)), ['contact_abort', 0, near(BOX1), 'depth=0.025;with=2;latched=nil;paused=true'], ['end', -1, [0, 0, 0], 'reason=contact']]);
+   // the app writes the abort and the end line in the same frame, at its time; record() writes every event at 0.000, so both are set here
+   const f = path.join(w.rec, 'rec_0000.tsv');
+   fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/^E\t0\.000\t(0\tcontact_abort|-1\tend)/gm, 'E\t263.457\t$1'));
+@@ -109,7 +148,7 @@ test('after acs.exe exits, a run the app ended on contact with car 0 is RUN ABOR
+   assert.match(r.stdout, /SPAWN OK: car 0 started in AC_PIT_1/);
+   assert.match(r.stdout, /RUN ABORTED \(contact with car 0\): the app ended the session at t 263\.457, in the frame another car touched car 0 \(depth=0\.025;with=2;latched=nil;paused=true\)/);
+   // a run that ended any other way is not reported as a contact
+-  const ok = world(1); record(ok.rec, [spawn(near(BOX1)), ['end', -1, [0, 0, 0], 'reason=laps']]); later(ok.rec);
++  const ok = world(1); record(ok.rec, [spawn(near(BOX1)), ai(near(BOX0)), ['end', -1, [0, 0, 0], 'reason=laps']]); later(ok.rec);
+   const a = launch(ok, ['--spawn-check', ok.rec]);
+   assert.strictEqual(a.status, 0, a.stdout + a.stderr); assert.doesNotMatch(a.stdout, /RUN ABORTED/);
+ });
+@@ -119,7 +158,7 @@ test('after acs.exe exits, a run the app ended on contact with car 0 is RUN ABOR
+ test('after acs.exe exits, a run with car 0 driven reports its logged contacts and exits on the spawn check alone', () => {
+   const c = (t) => ['contact', 0, near(BOX1), 'depth=0.025;with=2;latched=nil', t];
+   const w = world(1);
+-  record(w.rec, [spawn(near(BOX1)), c(263.457), ['contact_end', 0, near(BOX1), 'contact_s=0.004', 263.461], c(270.1), ['end', -1, [0, 0, 0], 'reason=cap', 900]], [['car0', 'driven']]);
++  record(w.rec, [spawn(near(BOX1)), ai(near(BOX0)), c(263.457), ['contact_end', 0, near(BOX1), 'contact_s=0.004', 263.461], c(270.1), ['end', -1, [0, 0, 0], 'reason=cap', 900]], [['car0', 'driven']]);
+   later(w.rec);
+   const r = launch(w, ['--spawn-check', w.rec]);
+   assert.strictEqual(r.status, 0, r.stdout + r.stderr);
+@@ -128,11 +167,11 @@ test('after acs.exe exits, a run with car 0 driven reports its logged contacts a
+   assert.match(r.stdout, /CAR 0 DRIVEN: 2 contact\(s\) between car 0 and another car, logged, not aborted \(t 263\.457, 270\.100\)/);
+   assert.doesNotMatch(r.stdout, /RUN ABORTED/);
+   // no contact at all says so
+-  const z = world(1); record(z.rec, [spawn(near(BOX1)), ['end', -1, [0, 0, 0], 'reason=laps', 400]], [['car0', 'driven']]); later(z.rec);
++  const z = world(1); record(z.rec, [spawn(near(BOX1)), ai(near(BOX0)), ['end', -1, [0, 0, 0], 'reason=laps', 400]], [['car0', 'driven']]); later(z.rec);
+   const q = launch(z, ['--spawn-check', z.rec]);
+   assert.strictEqual(q.status, 0, q.stdout + q.stderr); assert.match(q.stdout, /CAR 0 DRIVEN: 0 contact\(s\) between car 0 and another car, logged, not aborted\n/);
+   // driven, the spawn check still holds: a player outside the box asked for is VOID
+-  const b = world(1); record(b.rec, [spawn(near(BOX0)), c(5)], [['car0', 'driven']]); later(b.rec);
++  const b = world(1); record(b.rec, [spawn(near(BOX0)), ai(near(BOX1)), c(5)], [['car0', 'driven']]); later(b.rec);
+   const v = launch(b, ['--spawn-check', b.rec]);
+   assert.strictEqual(v.status, 6, v.stdout + v.stderr); assert.match(v.stdout, /RUN VOID \(the spawn check\)/);
+ });
+@@ -154,7 +193,7 @@ test('contactVerdict: the mode from the record header, an abort only on end reas
+ test('after acs.exe exits, a contact line in a run with car 0 parked (no car0 line, or car0=parked) is RUN ABORTED (exit 7), never a pass', () => {
+   for (const head of [[], [['car0', 'parked']]]) {
+     const w = world(1);
+-    record(w.rec, [spawn(near(BOX1)), ['contact', 0, near(BOX1), 'depth=0.025;with=2;latched=nil', 12.5], ['end', -1, [0, 0, 0], 'reason=laps', 400]], head);
++    record(w.rec, [spawn(near(BOX1)), ai(near(BOX0)), ['contact', 0, near(BOX1), 'depth=0.025;with=2;latched=nil', 12.5], ['end', -1, [0, 0, 0], 'reason=laps', 400]], head);
+     later(w.rec);
+     const r = launch(w, ['--spawn-check', w.rec]);
+     assert.strictEqual(r.status, 7, r.stdout + r.stderr);

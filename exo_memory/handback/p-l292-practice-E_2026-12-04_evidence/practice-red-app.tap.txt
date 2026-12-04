@@ -1,0 +1,198 @@
+TAP version 13
+# Subtest: a run with no session asked for is a practice, written as Kunos writes one: no LAPS, no time limit, the player in his box
+ok 1 - a run with no session asked for is a practice, written as Kunos writes one: no LAPS, no time limit, the player in his box
+  ---
+  duration_ms: 1123.5985
+  type: 'test'
+  ...
+# Subtest: practice asked for by name is the same; a race only when asked for by name, written as before
+ok 2 - practice asked for by name is the same; a race only when asked for by name, written as before
+  ---
+  duration_ms: 2267.2484
+  type: 'test'
+  ...
+# Subtest: any other session is refused before anything of his is written
+ok 3 - any other session is refused before anything of his is written
+  ---
+  duration_ms: 6223.1789
+  type: 'test'
+  ...
+# Subtest: setIni: a key given as null is taken out of its section only, and a missing one is no change
+ok 4 - setIni: a key given as null is taken out of its section only, and a missing one is no change
+  ---
+  duration_ms: 0.335
+  type: 'test'
+  ...
+# Subtest: the app writes the session type AC reports in its header
+not ok 5 - the app writes the session type AC reports in its header
+  ---
+  duration_ms: 515.6614
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\practice.test.js:96:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    undefined !== '1'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '1'
+  operator: 'strictEqual'
+  stack: |-
+    appWritesSession (C:\consonance-scratch\e-ls2\repo\harness\tools\practice.test.js:92:10)
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\practice.test.js:96:72)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: the app writes a spawn line for every AI car at load, and a spawn_missing line for one with no car state
+not ok 6 - the app writes a spawn line for every AI car at load, and a spawn_missing line for one with no car state
+  ---
+  duration_ms: 548.5767
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\practice.test.js:108:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    [32m+ actual[39m [31m- expected[39m
+    
+    [39m  [
+    [39m    0,
+    [31m-[39m   1
+    [39m  ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 0
+    1: 1
+  actual:
+    0: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    appSpawnsEveryCar (C:\consonance-scratch\e-ls2\repo\harness\tools\practice.test.js:103:10)
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\practice.test.js:108:120)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: seeded fault turns the app's spawn lines red: no AI car gets a spawn line
+not ok 7 - seeded fault turns the app's spawn lines red: no AI car gets a spawn line
+  ---
+  duration_ms: 0.2422
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\practice.test.js:112:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    NOT APPLIED
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\practice.test.js:113:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: seeded fault turns the app's spawn lines red: a missing AI car written under another kind
+not ok 8 - seeded fault turns the app's spawn lines red: a missing AI car written under another kind
+  ---
+  duration_ms: 0.1242
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\practice.test.js:112:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    NOT APPLIED
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\practice.test.js:113:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: seeded fault turns the app's session line red: the session line under another key
+not ok 9 - seeded fault turns the app's session line red: the session line under another key
+  ---
+  duration_ms: 0.204
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\practice.test.js:122:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    NOT APPLIED
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\practice.test.js:123:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: seeded fault turns the app's session line red: the session line a constant
+not ok 10 - seeded fault turns the app's session line red: the session line a constant
+  ---
+  duration_ms: 0.2384
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\practice.test.js:122:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    NOT APPLIED
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\practice.test.js:123:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 4
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10762.7942
