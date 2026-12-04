@@ -1,0 +1,30 @@
+FAIL score2 exports score, parseLog and bar
+FAIL 1: threw S.score is not a function
+FAIL 2: threw S.score is not a function
+FAIL 3: threw S.score is not a function
+FAIL 4: threw S.score is not a function
+FAIL 5: threw S.score is not a function
+FAIL 6: threw S.score is not a function
+FAIL 6b: threw S.score is not a function
+FAIL 7: threw S.score is not a function
+FAIL 8: threw S.score is not a function
+FAIL 8b: threw S.score is not a function
+FAIL 8c: threw S.score is not a function
+FAIL 8d: threw S.score is not a function
+FAIL 9: threw S.score is not a function
+FAIL 10: threw S.bar is not a function
+FAIL 11: threw S.score is not a function
+FAIL 11b: threw S.score is not a function
+FAIL 5b: threw S.score is not a function
+FAIL 12: threw S.parseLog is not a function
+FAIL 13: threw S.score is not a function
+FAIL 13b: threw S.score is not a function
+FAIL 14: threw S.score is not a function
+FAIL 15: threw S.score is not a function
+FAIL 16: threw S.score is not a function
+FAIL 16b: threw S.score is not a function
+FAIL 16c: threw S.score is not a function
+FAIL 17: threw S.score is not a function
+FAIL 18: threw S.score is not a function
+FAIL 19: threw S.score is not a function
+score2.test: 29 checks, 29 failed

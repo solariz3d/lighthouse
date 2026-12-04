@@ -1,0 +1,20 @@
+# node score2.js <run 1 rec> <run 1 car log> p-l291/cap/his_by_row.json 6   (a dry run: run 1's car has no hold, so L0 must fail)
+flights at #3/#5/#6: 4; car log: 18 flight-end lines, 17 air-control lines
+#3 lip t 247.964 from row 12861: lip 427.7 km/h, air 3.00 s (his 1.64), end "cap", |roll| max 31.02, stabilizer null
+   VOID: lip 427.7 km/h outside 533.7-589.9; |roll| 31.0 over 30; ended by "cap", not contact; L0 FAIL; alpha -14.80..6.87; to 0.4 s before contact in band false (first out at 0.34 s, -1.6); whole flight false; air - his 1.36
+#5 lip t 299.330 from row 17002: lip 469.3 km/h, air 1.31 s (his 0.65), end "contact", |roll| max 1.56, stabilizer null
+   VOID: lip 469.3 km/h outside 570.9-631; L0 FAIL; alpha -9.36..3.42; to 0.4 s before contact in band false (first out at 0.31 s, -1.7); whole flight false; air - his 0.66
+#6 lip t 368.588 from row 23407: lip 537.5 km/h, air 2.99 s (his 1.57), end "contact", |roll| max 3.18, stabilizer null
+   VALID; L0 FAIL; alpha -12.67..2.09; to 0.4 s before contact in band false (first out at 0.25 s, -1.7); whole flight false; air - his 1.42
+#3 lip t 624.933 from row 12861: lip 444.8 km/h, air 3.00 s (his 1.64), end "cap", |roll| max 30.42, stabilizer null
+   VOID: lip 444.8 km/h outside 533.7-589.9; |roll| 30.4 over 30; ended by "cap", not contact; L0 FAIL; alpha -14.10..6.25; to 0.4 s before contact in band false (first out at 0.31 s, -1.7); whole flight false; air - his 1.36
+L0 FAILS (H1-H3 VOID for the trim): 0 of 4 flights report stabilizer 6 and the aim
+H1 FAILS: 0 of 1 valid passes in band to 0.4 s before contact
+H1s (apart): 0 of 1 slow-lip passes; H2 FAILS: 0 of 1; H3 FAILS: 0 of 1
+share in band to 0.4 s before contact, every #3/#5/#6 flight ended by contact: 0 of 2
+C1 #3 lip t 247.964: rows 12060-12861 (2190 frames): SLIDES, CAP NOT IN FORCE OR OVER HIS SPEED (VOID for C1)
+   slide 239.88-240.22 s from row 12209: 402 km/h against his 438.80, slip to -9.5, -8.3 g; target over his on 181 frames
+C1 #5 lip t 299.330: rows 16201-17001 (1726 frames): SLIDES AT HIS SPEED
+   slide 293.52-293.69 s from row 16389: 398 km/h against his 572.40, slip to 12.6, -5.8 g; target over his on 0 frames
+C1 #3 lip t 624.933: rows 12060-12861 (2198 frames): SLIDES, CAP NOT IN FORCE OR OVER HIS SPEED (VOID for C1)
+   slide 616.93-617.15 s from row 12220: 379 km/h against his 440.70, slip to -9.0, -7.1 g; target over his on 178 frames
