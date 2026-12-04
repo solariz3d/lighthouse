@@ -592,3 +592,9 @@ NEXT: chair sends B and E the push to the private repo when either is free befor
 - **B's driver push:** `github.com/solariz3d/t180-ai-driver` main = 68ed01a2 (ls-remote). 49 files under `driver/` and the CHANGELOG. No .csv, .ini or .kn5. 0 hits for the track names in the local key (checked by me). E's harness push is pending.
 OUTPUT → NEXT: unchanged — the bank source exists for next session; E's push is the last item tonight.
 NEXT: chair has E push harness/ on top of 68ed01a2 with scans and a read-back when it can finish before 23:00; next session's first lap reads Ruled 21:5x items 2-4 with P's bank column.
+
+## Collated 22:0x (2): E's harness push (`handback/p-d693-p4-airrun-E_2026-12-03.md` "THE HARNESS PUSH", at 2cfe378fd): DONE, checked by me
+- Private repo main = **5ddb0f20** on B's 68ed01a2 (ls-remote). Every changed path is under `harness/` or `CHANGELOG.md`; no .kn5, .dds, .acd, .csv or replay; 0 hits for the local key's track names; the CHANGELOG diff deletes 0 lines (appended after B's bytes). **E's CHANGELOG call is accepted:** appending keeps one record, and B's lines are unchanged. E's key scan 0/54, tests 55/55, `gh` reads the repo PRIVATE.
+- **The night's code is now off D:** B's driver (carout-pit through carout-air) and E's harness (spawn gate, pit placement, abort on contact, installed-track scratch lines). Scratch data (L-S4 profile, pit line, bank column, records, replays) stays on D by rule.
+OUTPUT → NEXT: unchanged — the lap is closed for the night.
+NEXT: chair closes D693 for the night now; the next session opens on "Ruled 21:5x" items 2-4 with P's bank column, reading this packet's last sections first.
