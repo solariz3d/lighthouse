@@ -1,0 +1,10 @@
+T-180 local AI: 45 corner(s), entries on 9295 of 21693 rows (radius under 150 m, 0.6 s lead)
+T-180 local AI: no flick (no t180_flick.txt)
+T-180 local AI: drives by the speed profile from car data t180_profile_<L-S1>.csv (21693 rows, closed, skill 0.60)
+T-180 local AI: no pit line (car data t180_pit_<L-S1>.csv: not found); leaves a pit box by the profile
+T-180 local AI: pace sweep from car data t180_pace_sweep.txt: base 0.60, step 0.05, max 0.70 (the AI level alone gives 0.77)
+T-180 local AI: pace sweep, lap 1, skill 0.60
+T-180 local AI: steering range R 3 from STEERING_RANGE (nil: false); the air steer writes s x 90 x R / 180
+T-180 local AI: stabilizer (WING_1) 5 at the start, from ac.getSetupValue (nil: false)
+T-180 local AI: released in gear 6 at 0.00 s after the start
+T-180 local AI: released in gear 6 at 0.00 s after the start

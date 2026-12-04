@@ -1,0 +1,204 @@
+diff --git a/harness/harness/e_l286_harness/e_l286_harness.lua b/harness/harness/e_l286_harness/e_l286_harness.lua
+index a414fc7..528e294 100644
+--- a/harness/harness/e_l286_harness/e_l286_harness.lua
++++ b/harness/harness/e_l286_harness/e_l286_harness.lua
+@@ -35,6 +35,8 @@ local OFFROAD_S = 1
+ local NEUTRAL_S = 2
+ local AIR_LOAD = 0.001
+ local NO_PROFILE_S = 5    -- s; car 1's driver in mode 0 (no profile) this long after the start ends the run
++-- SPAWN_CHECK=off (run.ini): a watch-run exception for ONE launch from the grid (his word, L292); the spawn lines are still written
++local SPAWN_CHECK = runIni:get('RUN', 'SPAWN_CHECK', 'on')
+ local SPAWN_MAX_M = 3     -- m; the player's car at load must stand this near its own pit position (D693, spawnCheck)
+ -- The teleport for a hold past its bound (teleportStep). The car's own signal: car-physics channel HOLD_CH reading HOLD_VALUE (209 = 8:
+ -- the driver's hold, 209 = 7, has lasted past the car's own bound, 10 s, with no release; it stays 8 until the game moves the car). The
+@@ -225,6 +227,7 @@ end
+ local function spawnAtLoad()
+   local car, d = spawnLine(0)
+   for i = 1, sim.carsCount - 1 do spawnLine(i) end
++  if SPAWN_CHECK == 'off' then event(0, 'spawn_check_off', 'reason=watch_run_exception'); return false end
+   local why = 'no_car_state'
+   if car then why = spawnCheck(car.isInPit, d, SPAWN_MAX_M) end
+   if why == nil then return false end
+diff --git a/harness/tools/gate286.js b/harness/tools/gate286.js
+index e81b92d..a65b96d 100644
+--- a/harness/tools/gate286.js
++++ b/harness/tools/gate286.js
+@@ -127,11 +127,21 @@ const unreadable = (e) => e instanceof GateError || /kn5|node class|bytes left|s
+  * for an installed track; given, checks 3 to 6 read them in place of <layout>/ai/fast_lane.ai and pit_lane.ai, and they come as a pair.
+  * Returns { ok, reasons, facts }; never throws on a bad track, it refuses.
+  */
+-function spawnGate({ raceText, acRoot, trackRoot, scratch }) {
++// A WATCH-RUN EXCEPTION (his word, L292): named checks waived for ONE launch, given on that launch's command line. The rules are
++// unchanged; every check not named still runs, and an unknown name is refused.
++const WAIVERS = {
++  'spawn-pit': "gate check 1 (every session's SPAWN_SET must say PIT)",
++  lines: "line checks 3 to 6 (the AI line and a dedicated pit lane, and the player's box off both)",
++};
++function spawnGate({ raceText, acRoot, trackRoot, scratch, waive = [] }) {
+   const reasons = [], facts = {};
++  const waived = new Set(waive);
++  for (const n of waived) if (!Object.hasOwn(WAIVERS, n)) reasons.push(`unknown waiver "${n}" (only ${Object.keys(WAIVERS).join(', ')})`);
++  if (waived.size) facts.waived = [...waived];
+   const ini = iniSections(raceText), race = ini.RACE || {};
+   // 1. spawn
+   const sessions = Object.keys(ini).filter((s) => /^SESSION_\d+$/.test(s)).sort();
++  if (!waived.has('spawn-pit')) {
+   if (!sessions.length) reasons.push('race.ini has no [SESSION_n], so no spawn set says PIT');
+   for (const s of sessions) {
+     const v = ini[s].SPAWN_SET;
+@@ -139,6 +149,7 @@ function spawnGate({ raceText, acRoot, trackRoot, scratch }) {
+     else if (v === 'START') reasons.push(`${s} SPAWN_SET=START: the player's car spawns on the grid, not in a pit box`);
+     else if (v !== 'PIT') reasons.push(`${s} SPAWN_SET=${v}: not a pit box (it must say PIT)`);
+   }
++  }
+   facts.sessions = sessions.map((s) => `${s}:${ini[s].SPAWN_SET}`);
+   const cars = Number(race.CARS);
+   if (!Number.isInteger(cars) || cars < 1) reasons.push(`[RACE] CARS=${race.CARS}: not a car count`);
+@@ -172,7 +183,10 @@ function spawnGate({ raceText, acRoot, trackRoot, scratch }) {
+   } catch (e) { if (!unreadable(e)) throw e; reasons.push(`the pit boxes could not be read: ${e.message}`); pits = {}; }
+   // 3, 4. the pit lane and the AI's line
+   let fast = null, pit = null;
++  // waived, checks 3 to 6 read no line (5 and 6 need both, so they skip with them)
+   const scr = scratch && (scratch.profile || scratch.pit) ? scratch : null;
++  if (waived.has('lines')) facts.lines = 'waived';
++  else {
+   facts.lines = scr ? 'scratch' : 'track';
+   if (scr) {
+     if (!scr.profile || !scr.pit) reasons.push(`scratch lines come as a pair: a profile and a pit line (the ${scr.profile ? 'pit line' : 'profile'} is missing)`);
+@@ -186,6 +200,7 @@ function spawnGate({ raceText, acRoot, trackRoot, scratch }) {
+   try { pit = linePoints(path.join(aiDir, 'pit_lane.ai'), 'pit_lane.ai (a dedicated pit lane)'); } catch (e) { if (!(e instanceof GateError)) throw e; reasons.push(e.message); }
+   if (fast && pit && fast.bytes.equals(pit.bytes)) reasons.push('pit_lane.ai is a byte copy of fast_lane.ai: not a dedicated pit lane');
+   }
++  }
+   // 5. off the AI's line
+   if (fast && pb !== null && pits[pb]) {
+     facts.playerBoxOffLineM = Math.round(lineDist(pits[pb], fast.pts) * 100) / 100;
+@@ -205,7 +220,7 @@ function assertGate(args) {
+   return g;
+ }
+ 
+-module.exports = { spawnGate, assertGate, iniSections, linePoints, csvPoints, lineDist, pitBoxes, unreadable, OFF_LINE_M, PIT_LANE_M };
++module.exports = { WAIVERS, spawnGate, assertGate, iniSections, linePoints, csvPoints, lineDist, pitBoxes, unreadable, OFF_LINE_M, PIT_LANE_M };
+ 
+ // node gate286.js <race.ini> <AC folder> [--track <track folder>]: prints the verdict; exit 0 pass, 5 refused
+ if (require.main === module) {
+diff --git a/harness/tools/gate286.test.js b/harness/tools/gate286.test.js
+index 65c6a52..789c774 100644
+--- a/harness/tools/gate286.test.js
++++ b/harness/tools/gate286.test.js
+@@ -331,3 +331,48 @@ test('the launcher judges the installed track against the scratch lines it is gi
+   const half = launch(['--scratch-profile', w.scratch.profile]);
+   assert.strictEqual(half.status, 5, half.stdout + half.stderr); assert.match(half.stdout, /scratch lines come as a pair/);
+ });
++
++// A WATCH-RUN EXCEPTION: named waivers for one launch, given on the command line, the rules themselves unchanged. 'spawn-pit' drops
++// check 1 (SPAWN_SET must say PIT); 'lines' drops checks 3 to 6 (the AI line and the pit lane, and the player's box off them). Every
++// other check stays, an unknown name is refused, and the launcher prints each waiver with the reason it is given, or refuses without one
++test('a watch-run waiver of check 1 and the line checks passes a grid start on a track with no lines', () => {
++  const w = installed();
++  const g = G.spawnGate({ raceText: raceFor(w, { track: 'his_ls', spawn: 'START' }), acRoot: w.ac, waive: ['spawn-pit', 'lines'] });
++  assert.deepStrictEqual([g.ok, g.reasons, g.facts.waived, g.facts.lines], [true, [], ['spawn-pit', 'lines'], 'waived']);
++});
++test('waiving check 1 alone still refuses a track with no lines, and waiving the lines alone still refuses the grid', () => {
++  const w = installed();
++  const pitOnly = G.spawnGate({ raceText: raceFor(w, { track: 'his_ls', spawn: 'START' }), acRoot: w.ac, waive: ['spawn-pit'] });
++  assert.strictEqual(pitOnly.ok, false); assert.match(pitOnly.reasons.join(), /no fast_lane\.ai/); assert.doesNotMatch(pitOnly.reasons.join(), /SPAWN_SET/);
++  const linesOnly = G.spawnGate({ raceText: raceFor(w, { track: 'his_ls', spawn: 'START' }), acRoot: w.ac, waive: ['lines'] });
++  assert.deepStrictEqual([linesOnly.ok, linesOnly.reasons.length], [false, 1]); assert.match(linesOnly.reasons[0], /SPAWN_SET=START/);
++});
++test('an unknown waiver is refused, and the checks not waived still refuse', () => {
++  const w = installed();
++  const odd = G.spawnGate({ raceText: raceFor(w, { track: 'his_ls', spawn: 'START' }), acRoot: w.ac, waive: ['spawn-pit', 'lines', 'boxes'] });
++  assert.strictEqual(odd.ok, false); assert.match(odd.reasons.join(), /unknown waiver "boxes"/);
++  const pos = G.spawnGate({ raceText: raceFor(w, { track: 'his_ls', spawn: 'START', pos: 9 }), acRoot: w.ac, waive: ['spawn-pit', 'lines'] });
++  assert.strictEqual(pos.ok, false); assert.match(pos.reasons.join(), /STARTING_POSITION=9/);
++});
++test('place takes the same waiver: a grid start on a track with no lines is placed only with it', () => {
++  const w = installed();
++  P.snapshot(w.run, w.roots);
++  const opt = { app: w.opt().app, car: w.opt().car, race: { car0: 'his_car', car1: 'e_test_car', driver: 'E', laps: 2, level: 90, track: 'his_ls', spawn: 'START' } };
++  assert.throws(() => P.place(w.run, w.roots, opt), /REFUSED.*SPAWN_SET=START/s);
++  P.place(w.run, w.roots, { ...opt, waive: ['spawn-pit', 'lines'] });
++  assert.match(fs.readFileSync(path.join(w.doc, 'cfg/race.ini'), 'utf8'), /\nSPAWN_SET=START\r\n/);
++});
++test('the launcher prints each waiver with its reason, and refuses a waiver given with no reason', () => {
++  const w = installed(), { spawnSync } = require('child_process');
++  fs.writeFileSync(path.join(w.doc, 'cfg/race.ini'), raceFor(w, { track: 'his_ls', spawn: 'START' }));
++  const launch = (extra) => spawnSync(process.execPath, [process.env.E286_LAUNCH || path.join(__dirname, 'launch286.js'), '--dry', '--ac', w.ac, '--doc', w.doc, ...extra], { encoding: 'utf8', env: { ...process.env, E286_TASKLIST_FAKE: 'explorer.exe' } });
++  const bare = launch(['--watch-waive', 'spawn-pit,lines']);
++  assert.strictEqual(bare.status, 2, bare.stdout + bare.stderr); assert.match(bare.stdout, /REFUSED launch: a watch-run waiver needs its reason/);
++  const ok = launch(['--watch-waive', 'spawn-pit,lines', '--watch-why', 'his words']);
++  assert.strictEqual(ok.status, 0, ok.stdout + ok.stderr);
++  assert.match(ok.stdout, /WATCH-RUN EXCEPTION, this launch only: gate check 1 \(every session's SPAWN_SET must say PIT\) waived; why: his words/);
++  assert.match(ok.stdout, /WATCH-RUN EXCEPTION, this launch only: line checks 3 to 6 .* waived; why: his words/);
++  assert.match(ok.stdout, /DRY: the gate passed/);
++  const none = launch([]);
++  assert.strictEqual(none.status, 5, none.stdout + none.stderr); assert.doesNotMatch(none.stdout, /WATCH-RUN/);
++});
+diff --git a/harness/tools/launch286.js b/harness/tools/launch286.js
+index d4c599f..e392941 100644
+--- a/harness/tools/launch286.js
++++ b/harness/tools/launch286.js
+@@ -16,7 +16,7 @@
+ const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
+ const { running } = require('./place286.js');
+ const { roots } = require('./roots286.js');
+-const { spawnGate } = require('./gate286.js');
++const { spawnGate, WAIVERS } = require('./gate286.js');
+ const { spawnCheck, contactVerdict } = require('./spawn286.js');
+ const { readRecord } = require('./read286.js');
+ 
+@@ -28,7 +28,11 @@ if (!R.ac || !R.doc) { console.log('REFUSED launch: give both --ac and --doc, or
+ const r = running();
+ if (r.length) { console.log(`REFUSED launch: running now: ${r.join(', ')}`); process.exit(3); }
+ const sp = arg('--scratch-profile'), sq = arg('--scratch-pit');
+-const g = spawnGate({ raceText: fs.readFileSync(path.join(R.doc, 'cfg/race.ini'), 'utf8'), acRoot: R.ac, scratch: sp || sq ? { profile: sp, pit: sq } : undefined });
++// a WATCH-RUN EXCEPTION (gate286.js WAIVERS): named checks waived for this launch only, each printed with its reason; none without one
++const waive = a.includes('--watch-waive') ? String(arg('--watch-waive')).split(',').filter(Boolean) : [], why = arg('--watch-why');
++if (waive.length && !(why && why.trim())) { console.log('REFUSED launch: a watch-run waiver needs its reason (--watch-why)'); process.exit(2); }
++for (const n of waive) console.log(`WATCH-RUN EXCEPTION, this launch only: ${WAIVERS[n] || `"${n}" (not a known check)`} waived; why: ${why}`);
++const g = spawnGate({ raceText: fs.readFileSync(path.join(R.doc, 'cfg/race.ini'), 'utf8'), acRoot: R.ac, scratch: sp || sq ? { profile: sp, pit: sq } : undefined, waive });
+ console.log(`gate: ${JSON.stringify(g.facts)}`);
+ if (!g.ok) { console.log(`REFUSED run (the spawn gate): ${g.reasons.join('; ')}`); process.exit(5); }
+ if (dry) { console.log(`DRY: the gate passed; acs.exe NOT started${recDir ? `; the spawn check would read ${recDir} after AC closes (player's box AC_PIT_${g.facts.playerBox})` : ''}`); process.exit(0); }
+diff --git a/harness/tools/mutgate286.js b/harness/tools/mutgate286.js
+index f476a75..05237a7 100644
+--- a/harness/tools/mutgate286.js
++++ b/harness/tools/mutgate286.js
+@@ -105,6 +105,15 @@ const M = [
+   ['S17 an AI car in a taken box passes', 'spawn', "else if (taken.has(b.k)) reasons.push(", "else if (false) reasons.push("],
+   ['L14 the launcher passes no car count', 'launch', ', cars: g.facts.cars });', ' });'],
+   ['G35 the gate reports one car', 'gate', 'facts.cars = cars;', 'facts.cars = 1;'],
++  // the watch-run waiver (one launch; the rules unchanged)
++  ['WV1 an unknown waiver passes', 'gate', "if (!Object.hasOwn(WAIVERS, n)) reasons.push(", "if (false) reasons.push("],
++  ['WV2 the spawn-pit waiver waives nothing', 'gate', "if (!waived.has('spawn-pit')) {", "if (true) {"],
++  ['WV3 the lines waiver waives nothing', 'gate', "if (waived.has('lines')) facts.lines = 'waived';", "if (false) facts.lines = 'waived';"],
++  ['WV4 any waiver waives check 1', 'gate', "if (!waived.has('spawn-pit')) {", "if (!waived.size) {"],
++  ['WV5 the launcher takes a waiver with no reason', 'launch', "if (waive.length && !(why && why.trim())) {", "if (false) {"],
++  ['WV6 the launcher does not print the waiver', 'launch', "for (const n of waive) console.log(", "for (const n of waive) void ("],
++  ['WV7 the launcher does not pass the waiver', 'launch', ": undefined, waive });", ": undefined });"],
++  ['WV8 place does not pass the waiver', 'place', ", waive: opt.waive || [] });", " });"],
+ ];
+ const t = { applied: 0, caught: 0, na: 0 };
+ for (const [id, which, a, b] of M) {
+diff --git a/harness/tools/place286.js b/harness/tools/place286.js
+index 87c8f48..91c332b 100644
+--- a/harness/tools/place286.js
++++ b/harness/tools/place286.js
+@@ -178,7 +178,7 @@ function place(runDir, roots, opt) {
+   const raceOpt = opt.race && { ...opt.race, ...(trackName && opt.race.track === undefined ? { track: trackName, layout: '' } : {}) };
+   const raceNow = fs.readFileSync(path.join(roots.doc, 'cfg/race.ini'), 'utf8');
+   const raceText = raceOpt ? raceEdits(raceOpt).reduce((t, [sec, kv]) => setIni(t, sec, kv), raceNow) : raceNow;
+-  assertGate({ raceText, acRoot: roots.ac, trackRoot: raceOpt && trackName && raceOpt.track === trackName ? opt.track : undefined, scratch });
++  assertGate({ raceText, acRoot: roots.ac, trackRoot: raceOpt && trackName && raceOpt.track === trackName ? opt.track : undefined, scratch, waive: opt.waive || [] });
+   for (const t of targets) if (fs.existsSync(path.join(roots.ac, t.dest))) throw new Error(`REFUSED place: ${t.dest} already exists in AC (not ours to overwrite)`);
+   const placed = { targets: [], docEdits: [] };
+   const save = () => writeJson(path.join(runDir, 'placed.json'), placed);
+@@ -303,6 +303,7 @@ function parse(argv) {
+     else if (a === '--track') { o.track = v; k++; } else if (a === '--track-as') { o.trackAs = v; k++; }
+     else if (a === '--scratch-profile') { o.scratchProfile = v; k++; } else if (a === '--scratch-pit') { o.scratchPit = v; k++; }
+     else if (a === '--windowed') { o.windowed = v; k++; } else if (a === '--ac') { o.roots.ac = v; k++; } else if (a === '--doc') { o.roots.doc = v; k++; }
++    else if (a === '--watch-waive') { o.waive = String(v).split(',').filter(Boolean); k++; }
+     else if (a === '--race') { o.race = Object.fromEntries(v.split(',').map((kv) => kv.split('='))); k++; }
+     else throw new Error(`unknown argument ${a}`);
+   }
