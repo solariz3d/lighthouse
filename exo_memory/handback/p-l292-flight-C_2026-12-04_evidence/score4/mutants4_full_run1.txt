@@ -1,0 +1,7 @@
+exit 0
+SURVIVED     sim band to contact
+SURVIVED     sim band ignores dx
+SURVIVED     jack lines not read
+applied 74 / caught 71 / NOT APPLIED 0
+
+[exited with code 0]

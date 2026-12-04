@@ -1,0 +1,2 @@
+FAIL 18 the lip-rate risk (R6-7) :: threw M.judgeRisk is not a function
+120 checks, 1 failed

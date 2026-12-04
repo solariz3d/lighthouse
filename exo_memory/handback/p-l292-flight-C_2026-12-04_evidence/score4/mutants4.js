@@ -43,6 +43,8 @@ const M = [
   ['sim band to contact', 'r.contact - R6.pre', 'r.contact'], ['sim band ignores dx', 'xLand: geo.xLand - dx, gap: geo.gap - dx', 'xLand: geo.xLand, gap: geo.gap'],
   ['band-sim agrees only on in', 'p.bandOk === p.simBandOk', 'p.bandOk && p.simBandOk'],
   ['jack lines not read', 'all = passes(A, C, log.acs, N, geo, K, log.jacks)', 'all = passes(A, C, log.acs, N, geo, K)'],
+  ['risk at -50', 'riskRate: -55,', 'riskRate: -50,'], ['risk at -60', 'riskRate: -55,', 'riskRate: -60,'], ['risk top 6', 'hits = v.filter((p) => p.bandHi > R6.band[1]).length', 'hits = v.filter((p) => p.bandHi > 6).length'],
+  ['risk top at or over', 'p.bandHi > R6.band[1]).length', 'p.bandHi >= R6.band[1]).length'], ['risk counts VOID bands', "p.bandOk !== null && p.bandOk !== undefined && typeof p.bandHi === 'number'), hits", "true), hits"],
   ['no contacts passed in', 'all = passes(A, C, log.acs, N, geo, K, log.jacks)', 'all = passes(A, C, log.acs, N, geo, [], log.jacks)'],
 ];
 // Set aside as equivalent (not run): 'under five not all' ((n < 5 ? hits === n : ...) -> hits * 5 >= 4 * n): with n <= 4, hits * 5 >= 4 * n forces

@@ -19,6 +19,8 @@
 //   R6-5s the band against the sim: each pass's band verdict equals the sim's from its own lip state (to 0.4 s before the sim's own
 //         contact), four of five (all, under five); the lip-rate risk, stated as a prediction either way
 //   R6-6  the roll: |roll| <= 10 deg from the lip to that same end, on every pass
+//   R6-7  the lip-rate risk: among passes with a lip rate of -55 deg/s or steeper, the band's top goes over 5.6, four of five (all,
+//         under five); no such pass: NO PASS
 // A pass with car-to-car contact (car 0's contact rows, onset to its contact_end, open if it never ends) within 2 s before its lip or
 // in its air, to the first ground frame after it, is VOID for every line: listed, counted, and judged by none ("Ruled 03:2x (2)").
 'use strict';
@@ -31,7 +33,7 @@ const PINS = {
   'dep/ls2geo.json': '57aee3c1359f53930e3a1c8854d63cfbad508c091a46c1a51c62ab9dd537fe30',
 };
 const R6 = { near: 20, t0: 0.02, t1: 0.04, slack: 1e-6, win: 0.6, collGap: 0.03, minWin: 0.4, pre: 0.4, minBand: 0.1, band: [-1.6, 5.6],
-  rate: [-65, -40], contactPre: 2, kickMin: 3.0, jackBefore: [0.03, 0.08], kickRef: [0.13, 0.09], swing: [-0.5, 0.5], plusOne: [0.5, 1.5], roll: 10, nose: 3, under: 0.3, marginTol: 1.0 };
+  rate: [-65, -40], contactPre: 2, kickMin: 3.0, jackBefore: [0.03, 0.08], kickRef: [0.13, 0.09], riskRate: -55, swing: [-0.5, 0.5], plusOne: [0.5, 1.5], roll: 10, nose: 3, under: 0.3, marginTol: 1.0 };
 
 function checkPins(pins = PINS) {
   const bad = [];
@@ -180,6 +182,10 @@ function judgeClear(ps) { const v = ps.filter((p) => p.clear !== null && p.clear
 // J0: every pass has its lip's jack line, released 0.03-0.08 s before the lip, and a kick of 3 m/s or more in the record
 function judgeJack(ps) { const ok = (p) => p.jack && p.jack.kind === 'released' && p.jack.before >= R6.jackBefore[0] - 1e-9 && p.jack.before <= R6.jackBefore[1] + 1e-9 && typeof p.kick === 'number' && p.kick >= R6.kickMin;
   const bad = ps.filter((p) => !ok(p)).length; return { n: ps.length, bad, verdict: ps.length === 0 ? 'NO PASS' : bad === 0 ? 'HOLDS' : `FAILS: ${bad} of ${ps.length} without a timed release and a kick of 3 m/s` }; }
+// R6-7: the lip-rate risk. Among passes with a lip rate of -55 deg/s or steeper and a band read, the band's top is over 5.6, four of five
+// (all, under five)
+function judgeRisk(ps) { const v = ps.filter((p) => typeof p.lipRate === 'number' && p.lipRate <= R6.riskRate + 1e-9 && p.bandOk !== null && p.bandOk !== undefined && typeof p.bandHi === 'number'), hits = v.filter((p) => p.bandHi > R6.band[1]).length;
+  return { n: v.length, hits, verdict: v.length === 0 ? 'NO PASS' : meets(hits, v.length) ? 'HOLDS' : 'FAILS' }; }
 // R6-5s: the record's band verdict equals the sim's from the same lip state, four of five (all, under five)
 function judgeBandSim(ps) { const v = ps.filter((p) => p.bandOk !== null && p.bandOk !== undefined && p.simBandOk !== null && p.simBandOk !== undefined), hits = v.filter((p) => p.bandOk === p.simBandOk).length;
   return { n: v.length, hits, verdict: v.length === 0 ? 'NO PASS' : meets(hits, v.length) ? 'HOLDS' : 'FAILS' }; }
@@ -202,7 +208,7 @@ function score4(A, C, logText, N, geo, K = []) {
   const lines = [`L0 ${l0.verdict}: ${log.start.length} start line(s) [${log.start.join(', ')}], ${log.acs.length} air-control line(s), against N ${N}`,
     `L-S2 passes: ${all.length}; car-to-car contact: ${all.length - ps.length} of ${all.length} passes VOID (within 2 s before the lip or in the air)`];
   for (const p of all) lines.push(p.contact ? `  lip t ${f(p.lipT, 3)}: VOID (car-to-car contact), judged by no line` : `  lip t ${f(p.lipT, 3)}: ${p.clear === null ? 'VOID' : p.clear ? 'CLEAR' : 'NOT CLEAR'} (landing row ${p.land === null ? '-' : p.land}, reached ${f(p.tReach, 3)}, first collision ${f(p.tColl, 3)}, air ${f(p.air, 2)}); lip rate ${f(p.lipRate, 1)} (${p.nStarts} starts); peak ${f(p.recPeak)} sim ${f(p.simPeak)} offset ${f(p.offset)}; band ${p.bandOk === null ? 'VOID' : p.bandOk ? 'in' : 'OUT'} ${f(p.bandLo)}..${f(p.bandHi)} to ${f(p.wEnd)} s; roll max ${f(p.rollMax, 1)}; nose margin record ${f(p.recMargin)} sim ${f(p.simMargin)}; jack ${p.jack ? `${p.jack.kind} ${f(p.jack.before, 3)} s before` : 'no line'}, kick ${f(p.kick)} m/s; sim band ${p.simBandOk === null ? '-' : p.simBandOk ? 'in' : 'OUT'} ${f(p.simLo)}..${f(p.simHi)}`);
-  const j = judgeJack(ps), s5 = judgeBandSim(ps), a = judgeClear(ps), b = judgeMargin(ps), c = judgeRate(ps), d = judgeSwing(ps), e = judgeBand(ps), g = judgeRoll(ps);
+  const j = judgeJack(ps), s5 = judgeBandSim(ps), r7 = judgeRisk(ps), a = judgeClear(ps), b = judgeMargin(ps), c = judgeRate(ps), d = judgeSwing(ps), e = judgeBand(ps), g = judgeRoll(ps);
   lines.push(`J0 (the jack: a release 0.03-0.08 s before the lip and a kick of 3 m/s, every pass): ${j.verdict}`);
   lines.push(`R6-1 (the passes clear the landing, four of five): ${a.verdict} - ${a.clears} clear (${a.n} counted)`);
   lines.push(`R6-2 (nose margin, record within 1.0 m of the sim, four of five): ${b.verdict}: ${b.hits} of ${b.n}${v}`);
@@ -211,10 +217,11 @@ function score4(A, C, logText, N, geo, K = []) {
   lines.push(`R6-5 (alpha in -1.6..+5.6 to the window's end, every pass): ${e.verdict}${v}`);
   lines.push(`R6-5s (the band's verdict as the sim's from the same lip, four of five): ${s5.verdict}: ${s5.hits} of ${s5.n}${v}`);
   lines.push(`R6-6 (|roll| <= 10 to the window's end, every pass): ${g.verdict}`);
+  lines.push(`R6-7 (the lip-rate risk: at -55 deg/s or steeper the band's top goes over 5.6, four of five): ${r7.verdict}: ${r7.hits} of ${r7.n}${v}`);
   return { lines, ps };
 }
 
-module.exports = { PINS, R6, checkPins, loadGeo, loadRec, parseLog, judgeL0, simPeak, simMargin, passes, judgeClear, judgeRate, judgeSwing, judgeBand, judgeRoll, judgeMargin, judgeJack, judgeBandSim, simBand, score4 };
+module.exports = { PINS, R6, checkPins, loadGeo, loadRec, parseLog, judgeL0, simPeak, simMargin, passes, judgeClear, judgeRate, judgeSwing, judgeBand, judgeRoll, judgeMargin, judgeJack, judgeBandSim, judgeRisk, simBand, score4 };
 
 if (require.main === module) {
   const [dir, logF, n] = process.argv.slice(2);

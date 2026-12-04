@@ -14,5 +14,6 @@ FAIL 13 the command line refuses a geometry with no lip row :: threw M.loadGeo i
 FAIL 14 car-to-car contact :: threw M.loadRec is not a function
 FAIL 15 edges :: threw M.parseLog is not a function
 FAIL 16 the jack (J0) :: threw M.parseLog is not a function
+FAIL 18 the lip-rate risk (R6-7) :: threw M.judgeRisk is not a function
 FAIL 17 the band against the sim (R6-5s) :: threw M.parseLog is not a function
-17 checks, 17 failed
+18 checks, 18 failed

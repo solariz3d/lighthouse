@@ -14,3 +14,4 @@ R6-4 (alpha's peak = the sim's at N, within 0.5, four of five): HOLDS: 6 of 6 (i
 R6-5 (alpha in -1.6..+5.6 to the window's end, every pass): FAILS: 2 of 6 out
 R6-5s (the band's verdict as the sim's from the same lip, four of five): HOLDS: 5 of 6
 R6-6 (|roll| <= 10 to the window's end, every pass): HOLDS
+R6-7 (the lip-rate risk: at -55 deg/s or steeper the band's top goes over 5.6, four of five): FAILS: 2 of 4

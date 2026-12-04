@@ -234,6 +234,8 @@ tryOk('16 the jack (J0)', () => {
   ok('16n a kick of 2.5 m/s: J0 FAILS', M.judgeJack([pj({ vy0: 2.5 }, [jackLine(3646, 0.05)])]).verdict.startsWith('FAILS'));
   ok('16o released 0.025 s before: J0 FAILS', M.judgeJack([pj({ vy0: 5 }, [jackLine(3646, 0.025)])]).verdict.startsWith('FAILS'));
   ok('16p released 0.09 s before: J0 FAILS', M.judgeJack([pj({ vy0: 5 }, [jackLine(3646, 0.09)])]).verdict.startsWith('FAILS'));
+  const sj = M.score4(mk({ vy0: 5 }), [], [startLine(2), acLine(3646, 3806), jackLine(3646, 0.05)].join(NL), 2, GEO, []).lines.join(NL);
+  ok('16q score4 reads the jack lines from the log: J0 HOLDS', /^J0 .*: HOLDS$/m.test(sj), sj.split(NL).filter((l) => l.startsWith('J0')));
   ok('16i released 0.03 s before (the edge): J0 HOLDS', M.judgeJack([pj({ vy0: 5 }, [jackLine(3646, 0.03)])]).verdict === 'HOLDS');
   ok('16j a line for another row is not this lip', M.judgeJack([pj({ vy0: 5 }, [jackLine(5000, 0.05)])]).verdict.startsWith('FAILS'));
   const lg = M.parseLog([acLine(3646, 3806), acLine(3646, 3806), jackLine(3646, 0.05), jackLine(3646, 0.05, 'none')].join(NL));
@@ -248,6 +250,20 @@ tryOk('16 the jack (J0)', () => {
   ok('16m a rise in the last 0.06 s on the ground does not move the reference', pl.kick >= 4.9 && pl.kick <= 5.1, pl.kick);
 });
 
+// the lip-rate risk (R6-7, "Ruled 03:4x (3)"): among passes with a lip rate of -55 deg/s or steeper, the band's top goes over 5.6, four
+// of five (all, under five); no such pass: NO PASS
+tryOk('18 the lip-rate risk (R6-7)', () => {
+  const P = (lipRate, bandHi, bandOk = true) => ({ lipRate, bandHi, bandOk });
+  ok('18a two steep passes, both over the top: HOLDS', M.judgeRisk([P(-56, 5.8), P(-60, 6.0), P(-45, 4.0)]).verdict === 'HOLDS', M.judgeRisk([P(-56, 5.8), P(-60, 6.0), P(-45, 4.0)]));
+  ok('18b a steep pass that keeps the top: FAILS', M.judgeRisk([P(-56, 5.8), P(-57, 5.4)]).verdict === 'FAILS', M.judgeRisk([P(-56, 5.8), P(-57, 5.4)]));
+  ok('18c -55 exactly counts as steep', M.judgeRisk([P(-55, 5.7)]).n === 1);
+  ok('18d -54.9 does not', M.judgeRisk([P(-54.9, 5.7)]).n === 0);
+  ok('18e no steep pass: NO PASS', M.judgeRisk([P(-45, 4.0)]).verdict === 'NO PASS');
+  ok('18f a steep pass with its band VOID is not counted', M.judgeRisk([P(-60, null, null), P(-58, 5.9)]).n === 1);
+  ok('18g exactly 5.6 is not over', M.judgeRisk([P(-58, 5.6)]).verdict === 'FAILS');
+  ok('18h four of five over: HOLDS', M.judgeRisk([5.8, 5.9, 6.0, 5.7, 5.5].map((h) => P(-58, h))).verdict === 'HOLDS');
+});
+
 // the band against the sim (R6-5s): the record's band verdict on each pass equals the sim's from that pass's own lip state, four of five
 tryOk('17 the band against the sim (R6-5s)', () => {
   const p = one();
@@ -256,6 +272,20 @@ tryOk('17 the band against the sim (R6-5s)', () => {
   ok('17c disagree on one of two: FAILS', M.judgeBandSim([{ bandOk: true, simBandOk: true }, { bandOk: true, simBandOk: false }]).verdict === 'FAILS');
   ok('17d a VOID band is not counted', M.judgeBandSim([{ bandOk: null, simBandOk: false }, { bandOk: true, simBandOk: true }]).n === 1);
   ok('17e no pass', M.judgeBandSim([]).verdict === 'NO PASS');
+  // the sim band re-derived here from the pinned sim itself: the road moved by the start's (dx, dy), the range from the start to 0.4 s
+  // before the sim's own contact (closes two survivors of the mutant run: the window's end and the road's shift)
+  const { flight } = require(path.join(__dirname, 'dep/sim.js'));
+  const byHand = (lip, dx, dy, N, geo) => {
+    const after = geo.after.map((a) => ({ x: a.x - dx, y: a.y - dy })), xL = geo.xLand - dx;
+    const road = { xLand: xL, slopeDeg: geo.landingPitchDeg, yAt: (x) => { if (x < xL) return null; for (let k = 1; k < after.length; k++) if (after[k].x >= x) { const a = after[k - 1], b = after[k]; return a.y + (b.y - a.y) * (x - a.x) / (b.x - a.x); } return -1e9; } };
+    const r = flight({ lip, road, hold: (st) => 0.75 * (3.5 - st.alpha) - 0.2 * st.ad, N, slopeDeg: road.slopeDeg, merge: 2 }), w = r.tr.filter((q) => q.t <= r.contact - 0.4 + 1e-9);
+    return { lo: Math.min(...w.map((q) => q.alpha)), hi: Math.max(...w.map((q) => q.alpha)), contact: r.contact };
+  };
+  const G2 = { ...GEO, xLand: 160 }, lip = { vh: 150, vy: 8, alpha: 0.5, thd: -50 };
+  const h0 = byHand(lip, 0, 0, 2, G2), s0 = M.simBand(lip, 0, 0, 2, G2);
+  ok('17f the sim band ends 0.4 s before the sim contact (by hand)', h0.contact !== null && near(s0.lo, h0.lo, 1e-9) && near(s0.hi, h0.hi, 1e-9), [s0, h0]);
+  const h1 = byHand(lip, 40, 6, 2, G2), s1 = M.simBand(lip, 40, 6, 2, G2);
+  ok('17g the sim band moves the road by the start offset (by hand)', near(s1.lo, h1.lo, 1e-9) && near(s1.hi, h1.hi, 1e-9) && !(near(h1.hi, h0.hi, 1e-6) && near(h1.lo, h0.lo, 1e-6)), [s1, h1, h0]);
 });
 
 console.log(`${n} checks, ${bad} failed${bad ? '' : ', PASS'}`);
