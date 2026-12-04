@@ -216,3 +216,24 @@ NEXT: E check launch then run 6 now; the librarian asks him which car version th
   3. find the yaw source: the wheel-steer controller, active suspension or suspension files on the AI car, against the F1 run 3 reference (carout-sweep), and the jack's yaw at release;
   4. a yaw damp before the lip only if (3) shows the driver can reach it.
   - C refits its lines on the new car. The version question (v0.12.0) stays open with him.
+
+## Collated 04:2x (L): B's jack and ride read (`p-l292-run6-jackride-B`, git-blob 75bb40b6, read §0, §3, §4)
+- **The kick:** 12.0-12.6 m/s on charges of 0.82-0.85. kick/charge² is 17.9 and 17.4: the impulse goes as charge². His 5.2 m/s is **charge 0.54, a 1.09 s hold.** Run 6's hold fell short of plan (1.64-1.70 s against 2.0) because the reach used the speed of the moment.
+- **The twerk is in the driver, by B's lean** (inferred, not proven):
+  - the steer command moves in lockstep with the 4-4.5 Hz yaw swing (r −0.84 to −0.94);
+  - the gas is flat through it;
+  - **the suspension files are byte-identical between F1 run 3 (his "near perfect") and run 6.** The AI copy's dampers at their default clicks equal his v0.12.0 numbers;
+  - the heave is mostly the road: AI 0.026 m, his 0.020 m, same run.
+- **What changed since F1 run 3, in the driver:** the rear drift PID went from 0.2/0/0.02 to **0.5/0.5/0.05** (L286, for the oval turn-in pirouette at 1.00). Also new: the velocity-blend aim, the line pull with a rate term, and the flick.
+  - On this car yaw has no passive restoring force; the wheels follow the travel (head `updateSteer`, :100-106). So stiffening a lagged loop and giving it an integral fits a ring.
+- **The librarian's two corrections of its own 04:1x read:**
+  - the "car-side" inference (steer still) is withdrawn. A's ±0.025 steer is in the command, and B's correlation puts it in the loop;
+  - the suspension files are not the cause.
+- **Ruled, run 7's car (B), at prove it, in one car:**
+  1. the gear law (his 04:19 rule, P's table and ceiling);
+  2. (b): JACK_CHARGE_S 1.09, the hold started by distance (v·T + ½·a·T²);
+  3. (a1) in the last 0.4 s before a lip: steer to zero with a yaw damp, the drift loop frozen, its integral reset. The flick becomes a per-profile setting, off on L-S2;
+  4. **the straights:** the drift PID back to F1 run 3's 0.2/0/0.02 wherever the profile row is not a corner entry (B defines that from the profile's curvature). L286's gains stay at turn-in, where they were earned.
+  - Registered (B's (i)-(iii) for the lip). For the straights: the nose swing p2p on 1 s straight windows at most 2.0°, against run 6's 3.5-6.7° and his 1.0°. Turn-in: no slide over 60° at 0.70.
+  - **Named confound:** the gear law changes the rpm on the straights too. If the twerk goes, item 4 and the gear law share the credit. E records the drift PID's output so B can split them.
+  - Run 7 is a practice session if E's switch is green, a race if not. Car 0 is driven or in the pit, as he likes.
