@@ -143,3 +143,15 @@ NEXT: chair stops the 600/820 builds and dispatches B (finish the jack), C (stab
 - **Ruled:** P re-runs the reader on the capped twin at skills 0.70, 0.85 and 1.00 (targetcheck, the same rows). **The run takes the lowest skill whose capped target lap is within 2% of 88.57 s,** with the lip and air rows unchanged. E carries that number.
 
 NEXT: P runs the three reader checks when this ring lands; E carries the ruled skill
+
+## Ruled 03:4x (3) (L): the jack run's stabilizer is +5 (C §A9.2, git-blob a02a5199, read)
+- **With no jack,** the face is missed by 3.2-7.8 m at every stabilizer from −4 to +6 at the AI's lip rates.
+- **With his kick (4.1-6.3 m/s), +5 clears in band at −45 and −50°/s at every kick.** Its neighbours lose: +4 is short at 4.1, and +6 breaks the floor at 6.3.
+- **Named risk:** at a lip rate of −55°/s or steeper the band's top goes, at every stabilizer. The jack's own push on pitch, and its timing, are not in C's sim; the run reads them.
+- **Ruled:**
+  - B pins the jack car at **+5**.
+  - E's check line must read `stabilizer (WING_1) 5`.
+  - C registers run 6's lines at +5, with the lip-rate risk as a named line.
+  - The skill is P's reader check (Ruled 03:4x (2)).
+
+NEXT: B pins at +5 on the jack car; C registers; E checks and launches when the jack car, the skill and the lines are in
