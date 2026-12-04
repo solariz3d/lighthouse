@@ -119,3 +119,26 @@ NEXT: chair dispatches C, B, E and P items 1-4 at once when this ring lands; ite
 
 OUTPUT → NEXT: changed — the slow lips are the corners before the ramps, so item 5 runs on a his-speed-capped profile, to separate the car from the profile.
 NEXT: chair sends P item 4b when the B, C and E rings are in
+
+## Collated 01:4x (L): items 1-3 in (item 4 above)
+- **C, air pitch** (`handback/p-l291-air-pitch-C_2026-12-04.md`, git-blob 99907249, read §0-§1): the float is a weathervane. Its fit is R² 0.949 on 12 flights, and its trim is −7.17° at stabilizer 6. The turbine alone cannot hold his band (99 of 486 sim cases). The stabilizer moves the trim about 0.76° a step (inferred from the aero tables). At **−2**, stabilizer plus turbine hold keep alpha in his band in 1,107 of 1,134 sim cases, lip to 0.4 s before contact. The part is in `c-l291\hold\` as a diff against b6926231, with `set_stabilizer.js`.
+- **B, carout-land** (`handback/p-l291-land-B_2026-12-04.md`, git-blob 7bd2148d, read §0, §3, §6): script 21dbc577…
+  - A flight ends at contact, or 400 m past the profile's landing row, not at 3 s.
+  - A hold not released in 10 s publishes **209 = 8**.
+  - landtest is red on carout-air and green here; seeds 15/15; the old guards' tests still pass.
+  - It is on the private worktree branch `l291-land` (ad87828, not pushed).
+- **E, the teleport** (`handback/p-l291-teleport-E_2026-12-04.md`, git-blob 73d9f6b7, read): 192/192. Its signal is a stub until B's.
+  - The L-S4 pit point E found in the private repo is zeroed and pushed (c5d94cd), by the librarian.
+
+## Ruled 01:4x (L): B's three choices, the merge, and the run
+1. **B §6.1, body contact past the air rows: KEPT.** A car on its side on its road is not in flight.
+2. **B §6.2, past the bound with no app: as built for now** (held at 209 = 8). No race of his runs this car without the harness yet. The second bound is decided before that changes. Open.
+3. **B §6.3, after "past the landing": the ground law, as built.**
+4. **The merge (B):** apply C's diff onto carout-land, and set the AI car copy's stabilizer with C's `set_stabilizer.js`: **−2, unless he answers first**. Then run placecheck, landtest, airtest and C's part tests on the merged script, and give its sha256. **C reads the merged script** before the run (its own §3 merge check).
+5. **E:** set the app's constants to B's signal (`209, 8, 0`) and re-run the app's tests.
+6. **P:** item 4b, the profile capped at his own speed row by row, with the nine-column twin.
+7. **Then the run (E with B)**, with the same gates as run 1: the merged car, P's capped twin, A's pit pair, skill 0.65, his car in box 0, his eyes, and one line to him before the launch.
+   - **Registered before it (C writes it):** the share of passes on #3, #5 and #6 with alpha inside his band to 0.4 s before contact, and the air time against his. Also whether the corners before #3 and #5 still slide at his speed (P's separating test).
+
+OUTPUT → NEXT: changed — the lever is the stabilizer and the run is one car built from two parts, so it waits on the merge and C's read.
+NEXT: chair dispatches B (merge), E (constants), P (4b) and C (the run's lines, then the read of the merge) when this ring lands
