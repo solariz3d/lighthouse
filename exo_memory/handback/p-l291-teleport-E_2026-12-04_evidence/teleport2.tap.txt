@@ -1,0 +1,137 @@
+TAP version 13
+# \# teleport mutants: applied 10 / caught 10 / NOT APPLIED 0
+# Subtest: pureBoundIsStrictAndOncePerHold
+ok 1 - pureBoundIsStrictAndOncePerHold
+  ---
+  duration_ms: 463.8741
+  type: 'test'
+  ...
+# Subtest: pureOffRearms
+ok 2 - pureOffRearms
+  ---
+  duration_ms: 433.2847
+  type: 'test'
+  ...
+# Subtest: pureSpentPastMax
+ok 3 - pureSpentPastMax
+  ---
+  duration_ms: 453.6322
+  type: 'test'
+  ...
+# Subtest: neverEndingHoldTeleportsOnce
+ok 4 - neverEndingHoldTeleportsOnce
+  ---
+  duration_ms: 604.104
+  type: 'test'
+  ...
+# Subtest: shortHoldsDoNotTeleport
+ok 5 - shortHoldsDoNotTeleport
+  ---
+  duration_ms: 992.4877
+  type: 'test'
+  ...
+# Subtest: notPublishingDoesNotTeleport
+ok 6 - notPublishingDoesNotTeleport
+  ---
+  duration_ms: 486.6992
+  type: 'test'
+  ...
+# Subtest: notAllowedIsRefusedAndLogged
+ok 7 - notAllowedIsRefusedAndLogged
+  ---
+  duration_ms: 525.924
+  type: 'test'
+  ...
+# Subtest: callErrorIsLoggedAndTheRunGoesOn
+ok 8 - callErrorIsLoggedAndTheRunGoesOn
+  ---
+  duration_ms: 492.5143
+  type: 'test'
+  ...
+# Subtest: theHoldAloneDoesNotTeleport
+ok 9 - theHoldAloneDoesNotTeleport
+  ---
+  duration_ms: 517.3705
+  type: 'test'
+  ...
+# Subtest: gateOffDoesNothing
+ok 10 - gateOffDoesNothing
+  ---
+  duration_ms: 445.0113
+  type: 'test'
+  ...
+# Subtest: seeded fault turns pureBoundIsStrictAndOncePerHold red: the bound is not strict
+ok 11 - seeded fault turns pureBoundIsStrictAndOncePerHold red: the bound is not strict
+  ---
+  duration_ms: 455.8659
+  type: 'test'
+  ...
+# Subtest: seeded fault turns pureOffRearms red: an off frame does not re-arm
+ok 12 - seeded fault turns pureOffRearms red: an off frame does not re-arm
+  ---
+  duration_ms: 427.378
+  type: 'test'
+  ...
+# Subtest: seeded fault turns pureSpentPastMax red: no cap
+ok 13 - seeded fault turns pureSpentPastMax red: no cap
+  ---
+  duration_ms: 419.7
+  type: 'test'
+  ...
+# Subtest: seeded fault turns neverEndingHoldTeleportsOnce red: the wait is not passed
+ok 14 - seeded fault turns neverEndingHoldTeleportsOnce red: the wait is not passed
+  ---
+  duration_ms: 510.6782
+  type: 'test'
+  ...
+# Subtest: seeded fault turns theHoldAloneDoesNotTeleport red: the hold alone taken for the signal
+ok 15 - seeded fault turns theHoldAloneDoesNotTeleport red: the hold alone taken for the signal
+  ---
+  duration_ms: 508.8126
+  type: 'test'
+  ...
+# Subtest: seeded fault turns neverEndingHoldTeleportsOnce red: the start set, not the pits
+ok 16 - seeded fault turns neverEndingHoldTeleportsOnce red: the start set, not the pits
+  ---
+  duration_ms: 507.5122
+  type: 'test'
+  ...
+# Subtest: seeded fault turns neverEndingHoldTeleportsOnce red: his car is teleported
+ok 17 - seeded fault turns neverEndingHoldTeleportsOnce red: his car is teleported
+  ---
+  duration_ms: 502.9952
+  type: 'test'
+  ...
+# Subtest: seeded fault turns notPublishingDoesNotTeleport red: channel 200 is not required
+ok 18 - seeded fault turns notPublishingDoesNotTeleport red: channel 200 is not required
+  ---
+  duration_ms: 511.2907
+  type: 'test'
+  ...
+# Subtest: seeded fault turns notAllowedIsRefusedAndLogged red: physics.allowed is not asked
+ok 19 - seeded fault turns notAllowedIsRefusedAndLogged red: physics.allowed is not asked
+  ---
+  duration_ms: 501.9298
+  type: 'test'
+  ...
+# Subtest: seeded fault turns callErrorIsLoggedAndTheRunGoesOn red: the call is not protected
+ok 20 - seeded fault turns callErrorIsLoggedAndTheRunGoesOn red: the call is not protected
+  ---
+  duration_ms: 523.4567
+  type: 'test'
+  ...
+# Subtest: mutation tally
+ok 21 - mutation tally
+  ---
+  duration_ms: 0.5403
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10361.7228

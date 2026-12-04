@@ -1,0 +1,4 @@
+n23-hold3-cut (re-cut to 650 s, sha256 2083605a5c5aee9aeafb5f4512ede07de8c94f0dc27c1985e4b0d7a05116bb73)
+car 1 hold (209=7) from 627.936 to the slice end 650 unbroken
+the car rule (7 held > 10 s reads 8): first 8 at 637.937 (held 10.001 s); second 8, where the app asks (wait 0, strict): 637.941
+the old 642 s cut ended at 641.999, inside the app 5 s record chunk after 637.941

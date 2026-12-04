@@ -1,0 +1,158 @@
+commit 2a97bdf0138c0f56672c9014e8df2e25dc76df2d
+Author: pane E <pane-e@localhost>
+Date:   Fri Dec 4 01:51:54 2026 -0600
+
+    harness: the teleport reads the car's own hold-bound signal, 209 = 8 with no wait
+    
+    Seat: pane E (laptop L). The car now publishes 209 = 8 from the first step past
+    its own 10 s hold bound until the game moves it, so the app's three constants go
+    from the stub (209, 7, 6) to the car's signal (209, 8, 0); the app asks on the
+    second frame of 8 in a row.
+    
+    teleport.test.js: the N2-3 record is the car before the bound and never reads 8,
+    so the slices pass through the car's rule (carSignal: a 7 held past 10 s reads 8)
+    before the app sees them, a model of the channel on the recorded motion. The
+    never-ending hold's slice is re-cut to 650 s (the same tools and blanking; the
+    old cut reproduced byte for byte first), since the 642 s cut ended inside the
+    app's 5 s record chunk. New check: the hold alone (7, never 8) gives no
+    teleport. The wait seed now passes 6, since passing 0 is the same program at
+    wait 0; a new seed brings the stub back. 21/21, 10 of 10 seeds caught; on the
+    stub app 4 fail. Suite 194/194 on L.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01BrUMzLkygy9dKY2kzBfeC6
+
+diff --git a/harness/harness/e_l286_harness/e_l286_harness.lua b/harness/harness/e_l286_harness/e_l286_harness.lua
+index d8b40a5..b81011c 100644
+--- a/harness/harness/e_l286_harness/e_l286_harness.lua
++++ b/harness/harness/e_l286_harness/e_l286_harness.lua
+@@ -32,10 +32,10 @@ local NEUTRAL_S = 2
+ local AIR_LOAD = 0.001
+ local NO_PROFILE_S = 5    -- s; car 1's driver in mode 0 (no profile) this long after the start ends the run
+ local SPAWN_MAX_M = 3     -- m; the player's car at load must stand this near its own pit position (D693, spawnCheck)
+--- The teleport for a hold past its bound (teleportStep). STUB SIGNAL until the car's own is written: car-physics channel HOLD_CH reading
+--- HOLD_VALUE (209 = 7, the driver's hold: it waits for the game's reset), unbroken for more than HOLD_WAIT_S (B's option 1, "held for N s,
+--- for example 6 s"). When the car writes its own signal, these three take its channel, value and wait (0 if the car sets it at the bound).
+-local HOLD_CH, HOLD_VALUE, HOLD_WAIT_S = 209, 7, 6
++-- The teleport for a hold past its bound (teleportStep). The car's own signal: car-physics channel HOLD_CH reading HOLD_VALUE (209 = 8:
++-- the driver's hold, 209 = 7, has lasted past the car's own bound, 10 s, with no release; it stays 8 until the game moves the car). The
++-- car waits out the bound itself, so HOLD_WAIT_S is 0: with the strict bound the app asks on the second frame of 8 in a row.
++local HOLD_CH, HOLD_VALUE, HOLD_WAIT_S = 209, 8, 0
+ local MAX_TELEPORTS = 3   -- per AI car per run, a choice; past it nothing more is asked, and the stall rule ends the run as before
+ 
+ -- PURE RULES BEGIN: plain Lua with no SDK and no globals but math, so tools/rules286.test.js runs this exact block under LuaJIT
+diff --git a/harness/tools/teleport.test.js b/harness/tools/teleport.test.js
+index 03129b6..c90a663 100644
+--- a/harness/tools/teleport.test.js
++++ b/harness/tools/teleport.test.js
+@@ -3,9 +3,14 @@
+ // physics.teleportCarTo(car, ac.SpawnSet.Pits), as the game's own put-back would. On N2-3 a hold began at t 627.936 and never ended:
+ // no put-back came, and the run ended on its stall rule 86 s later.
+ //
+-// THE SIGNAL IS A STUB until B's car writes its own: car-physics channel 209 (the driver's mode) reading 7 (the hold), unbroken for more
+-// than 6 s (B's option 1: "209 = 7 ... held for N s, for example 6 s"). The app keeps it in three constants (HOLD_CH, HOLD_VALUE,
+-// HOLD_WAIT_S); the tests read those constants from the app's source, so a change to B's signal moves the expectations with it.
++// THE SIGNAL IS THE CAR'S OWN: car-physics channel 209 (the driver's mode) reads 7 during a hold and 8 from the first step past the car's
++// bound (10 s with no release) until the game moves the car. The app keeps it in three constants (HOLD_CH, HOLD_VALUE, HOLD_WAIT_S =
++// 209, 8, 0: the car waits out the bound, so the app does not); the tests read those constants from the app's source, so a change to the
++// signal moves the expectations with it.
++//
++// The N2-3 record is the car before the bound: it never published 8. So the slices' channel 209 is passed through the car's rule
++// (carSignal, below: a 7 held more than CAR_BOUND_S reads 8 from that frame to the hold's end) before the app sees it. That is a model of
++// the car's channel on the recorded motion, not a record of the new car.
+ //
+ // The pure rule (teleportStep, in the app's PURE RULES block) is run under LuaJIT off AC. The whole app, unchanged, is then driven frame
+ // by frame on a stand-in for CSP's SDK, as tools/contact693.test.js does, from three slices of the N2-3 run's record (car 1's every-frame A
+@@ -112,6 +117,18 @@ function sliceFrames(k) {
+   const A = r.A.filter((a) => a.car === 1);
+   return (cache[k] = [[0, 1, 1], ...A.map((a) => [a.t, a.p200, a.p209])]);
+ }
++// the car's rule on a slice's channel 209: a hold (7) that has lasted more than CAR_BOUND_S with no release reads 8 from that frame until
++// the hold ends (any frame not 7 in the record: the game's put-back, or the car's release)
++const CAR_BOUND_S = 10;
++function carSignal(F) {
++  let since = null;
++  return F.map(([t, p200, v], i) => {
++    if (i === 0 || v !== 7) { since = null; return [t, p200, v]; }
++    if (since === null) since = t;
++    return [t, p200, t - since > CAR_BOUND_S ? 8 : 7];
++  });
++}
++const carFrames = (k) => carSignal(sliceFrames(k));
+ // the oracle, from the record and the app's constants: the first A line where channel HOLD_CH has read HOLD_VALUE without a break for more
+ // than HOLD_WAIT_S
+ function firstPastBound(F, value, wait) { let since = null; for (const [t, , v] of F.slice(1)) { if (v === value) { if (since === null) since = t; if (t - since > wait) return t; } else since = null; } return null; }
+@@ -129,27 +146,31 @@ const CHECKS = {
+     const seq = []; for (let h = 0; h < 5; h++) { const b = h * 10; seq.push([b, true], [b + 7, true], [b + 8, true], [b + 9, false]); }
+     assert.deepStrictEqual(stepRun(src, seq, 6, 3), ['teleport@7.000', 'teleport@17.000', 'teleport@27.000', 'spent@37.000', 'spent@47.000']);
+   },
+-  // the hold that never ended: one teleport of car 1 to the pits, at the first frame past the bound, logged with how long it held
++  // the hold that never ended (7 from 627.936): the car's 8 from past its bound, then one teleport of car 1 to the pits, at the first frame
++  // past the app's wait, logged with how long the signal had held
+   neverEndingHoldTeleportsOnce: (src) => {
+-    const F = sliceFrames(3), want = firstPastBound(F, constant(src, 'HOLD_VALUE'), constant(src, 'HOLD_WAIT_S'));
+-    assert.ok(want !== null && want > 627.936 && want < 627.936 + constant(src, 'HOLD_WAIT_S') + 0.1, `oracle ${want}`);
++    const F = carFrames(3), wait = constant(src, 'HOLD_WAIT_S'), want = firstPastBound(F, constant(src, 'HOLD_VALUE'), wait);
++    assert.ok(want !== null && want > 627.936 + CAR_BOUND_S && want < 627.936 + CAR_BOUND_S + wait + 0.1, `oracle ${want}`);
+     const r = drive(src, F);
+     assert.deepStrictEqual(r.at('teleport'), [`teleport(1,PIT)@${want.toFixed(3)}`], r.calls.join(';'));
+     const ev = r.E.filter((e) => e.kind.startsWith('teleport'));
+     assert.strictEqual(ev.length, 1, JSON.stringify(ev));
+     assert.deepStrictEqual([ev[0].kind, ev[0].car, ev[0].t], ['teleport', '1', want.toFixed(3)]);
+-    assert.match(ev[0].info, new RegExp(`^held_s=6\\.\\d{3};signal=p${constant(src, 'HOLD_CH')}=${constant(src, 'HOLD_VALUE')};n=1;ok=true$`));
++    const m = new RegExp(`^held_s=(\\d+\\.\\d{3});signal=p${constant(src, 'HOLD_CH')}=${constant(src, 'HOLD_VALUE')};n=1;ok=true$`).exec(ev[0].info);
++    assert.ok(m, ev[0].info);
++    const since = F.find(([t, , v]) => t > 627.936 && v === constant(src, 'HOLD_VALUE'))[0];
++    assert.ok(+m[1] > wait && Math.abs(+m[1] - (want - since)) < 0.0015, `held_s ${m[1]}, the signal held ${(want - since).toFixed(4)} s`);
+     assert.deepStrictEqual([r.at('shutdown'), r.at('pause')], [[], []]);
+   },
+   // the hold the game ended itself after 3.74 s, and the hold the car released after 1.71 s: no teleport
+   shortHoldsDoNotTeleport: (src) => {
+-    for (const k of [1, 2]) { const r = drive(src, sliceFrames(k)); assert.deepStrictEqual(r.at('teleport'), [], `slice ${k}: ${r.calls.join(';')}`); assert.strictEqual(r.E.filter((e) => e.kind.startsWith('teleport')).length, 0); }
++    for (const k of [1, 2]) { const r = drive(src, carFrames(k)); assert.deepStrictEqual(r.at('teleport'), [], `slice ${k}: ${r.calls.join(';')}`); assert.strictEqual(r.E.filter((e) => e.kind.startsWith('teleport')).length, 0); }
+   },
+   // the signal needs channel 200 at 1 (the driver publishing); a car not publishing is never teleported
+-  notPublishingDoesNotTeleport: (src) => { const r = drive(src, sliceFrames(3).map(([t, , v]) => [t, 0, v])); assert.deepStrictEqual(r.at('teleport'), [], r.calls.join(';')); },
++  notPublishingDoesNotTeleport: (src) => { const r = drive(src, carFrames(3).map(([t, , v]) => [t, 0, v])); assert.deepStrictEqual(r.at('teleport'), [], r.calls.join(';')); },
+   // physics not allowed to this app: no call; one refusal line for the hold
+   notAllowedIsRefusedAndLogged: (src) => {
+-    const r = drive(src, sliceFrames(3), { allowed: false });
++    const r = drive(src, carFrames(3), { allowed: false });
+     assert.deepStrictEqual(r.at('teleport'), [], r.calls.join(';'));
+     const ev = r.E.filter((e) => e.kind.startsWith('teleport'));
+     assert.deepStrictEqual(ev.map((e) => [e.kind, e.car]), [['teleport_refused', '1']]);
+@@ -158,13 +179,20 @@ const CHECKS = {
+   // the call raising an error: the app goes on and logs it, ok=false with the error. An error that escaped script.update would stop the
+   // stand-in's frame loop, and luarun would print LUA ERROR, which drive() throws on
+   callErrorIsLoggedAndTheRunGoesOn: (src) => {
+-    const r = drive(src, sliceFrames(3), { err: 'stand-in refusal' });
++    const r = drive(src, carFrames(3), { err: 'stand-in refusal' });
+     const ev = r.E.filter((e) => e.kind === 'teleport');
+     assert.strictEqual(ev.length, 1, JSON.stringify(r.E.slice(-3)));
+     assert.match(ev[0].info, /;n=1;ok=false;err=.*stand-in refusal/);
+   },
++  // the hold alone is not the signal: the slice as recorded (7 from 627.936 to its end, past the car's bound, never 8) gives no teleport,
++  // so the app waits for the car's own 8 and keeps no clock of its own on the hold
++  theHoldAloneDoesNotTeleport: (src) => {
++    const F = sliceFrames(3), last = F[F.length - 1];
++    assert.ok(last[2] === 7 && last[0] - 627.936 > CAR_BOUND_S && !F.some(([, , v]) => v === 8), 'the raw slice holds at 7 past the bound to its end and never reads 8');
++    const r = drive(src, F); assert.deepStrictEqual(r.at('teleport'), [], r.calls.join(';')); assert.strictEqual(r.E.filter((e) => e.kind.startsWith('teleport')).length, 0);
++  },
+   // the app's gate: another driver name leaves the app off, so nothing is teleported
+-  gateOffDoesNothing: (src) => { const r = drive(src, sliceFrames(3), { driver: 'someone else' }); assert.deepStrictEqual(r.calls, []); },
++  gateOffDoesNothing: (src) => { const r = drive(src, carFrames(3), { driver: 'someone else' }); assert.deepStrictEqual(r.calls, []); },
+ };
+ for (const [name, fn] of Object.entries(CHECKS)) test(name, () => fn(SRC));
+ 
+@@ -173,7 +201,10 @@ const MUTANTS = [
+   ['the bound is not strict', 'not (t - st.since > waitS)', 'not (t - st.since >= waitS)', 'pureBoundIsStrictAndOncePerHold'],
+   ['an off frame does not re-arm', 'if not on then st.since = nil; st.done = false; return nil end', 'if not on then st.since = nil; return nil end', 'pureOffRearms'],
+   ['no cap', "if (st.n or 0) >= maxN then return 'spent' end", '', 'pureSpentPastMax'],
+-  ['the wait is not passed', 'HOLD_WAIT_S, MAX_TELEPORTS)', '0, MAX_TELEPORTS)', 'shortHoldsDoNotTeleport'],
++  // the wait is 0 now, so passing 0 in its place (this seed's form while the stub's wait was 6) is the same program; the seed passes a
++  // wait that is not the app's instead
++  ['the wait is not passed', 'HOLD_WAIT_S, MAX_TELEPORTS)', '6, MAX_TELEPORTS)', 'neverEndingHoldTeleportsOnce'],
++  ['the hold alone taken for the signal', 'HOLD_CH, HOLD_VALUE, HOLD_WAIT_S = 209, 8, 0', 'HOLD_CH, HOLD_VALUE, HOLD_WAIT_S = 209, 7, 6', 'theHoldAloneDoesNotTeleport'],
+   ['the start set, not the pits', 'physics.teleportCarTo, i, ac.SpawnSet.Pits)', 'physics.teleportCarTo, i, ac.SpawnSet.Start)', 'neverEndingHoldTeleportsOnce'],
+   ['his car is teleported', 'physics.teleportCarTo, i, ac.SpawnSet.Pits)', 'physics.teleportCarTo, 0, ac.SpawnSet.Pits)', 'neverEndingHoldTeleportsOnce'],
+   ['channel 200 is not required', 'ch[200] == 1 and ch[HOLD_CH] == HOLD_VALUE', 'ch[HOLD_CH] == HOLD_VALUE', 'notPublishingDoesNotTeleport'],

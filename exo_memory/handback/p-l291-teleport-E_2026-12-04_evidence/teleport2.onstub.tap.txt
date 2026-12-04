@@ -1,0 +1,214 @@
+TAP version 13
+# \# teleport mutants: applied 9 / caught 9 / NOT APPLIED 1
+# Subtest: pureBoundIsStrictAndOncePerHold
+ok 1 - pureBoundIsStrictAndOncePerHold
+  ---
+  duration_ms: 472.2584
+  type: 'test'
+  ...
+# Subtest: pureOffRearms
+ok 2 - pureOffRearms
+  ---
+  duration_ms: 467.1547
+  type: 'test'
+  ...
+# Subtest: pureSpentPastMax
+ok 3 - pureSpentPastMax
+  ---
+  duration_ms: 489.5822
+  type: 'test'
+  ...
+# Subtest: neverEndingHoldTeleportsOnce
+not ok 4 - neverEndingHoldTeleportsOnce
+  ---
+  duration_ms: 64.3383
+  type: 'test'
+  location: '<home>\\AppData\\Local\\Temp\\claude\\8e9709f509cfea85\\a2122153-a37e-41a6-a86f-534267ec0565\\scratchpad\\stubwt\\harness\\tools\\teleport.test.js:197:50'
+  failureType: 'testCodeFailure'
+  error: 'oracle 633.94'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    neverEndingHoldTeleportsOnce (<home>\AppData\Local\Temp\claude\8e9709f509cfea85\a2122153-a37e-41a6-a86f-534267ec0565\scratchpad\stubwt\harness\tools\teleport.test.js:153:12)
+    TestContext.<anonymous> (<home>\AppData\Local\Temp\claude\8e9709f509cfea85\a2122153-a37e-41a6-a86f-534267ec0565\scratchpad\stubwt\harness\tools\teleport.test.js:197:67)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: shortHoldsDoNotTeleport
+ok 5 - shortHoldsDoNotTeleport
+  ---
+  duration_ms: 1045.5835
+  type: 'test'
+  ...
+# Subtest: notPublishingDoesNotTeleport
+ok 6 - notPublishingDoesNotTeleport
+  ---
+  duration_ms: 542.8269
+  type: 'test'
+  ...
+# Subtest: notAllowedIsRefusedAndLogged
+ok 7 - notAllowedIsRefusedAndLogged
+  ---
+  duration_ms: 512.2062
+  type: 'test'
+  ...
+# Subtest: callErrorIsLoggedAndTheRunGoesOn
+ok 8 - callErrorIsLoggedAndTheRunGoesOn
+  ---
+  duration_ms: 527.0016
+  type: 'test'
+  ...
+# Subtest: theHoldAloneDoesNotTeleport
+not ok 9 - theHoldAloneDoesNotTeleport
+  ---
+  duration_ms: 506.0443
+  type: 'test'
+  location: '<home>\\AppData\\Local\\Temp\\claude\\8e9709f509cfea85\\a2122153-a37e-41a6-a86f-534267ec0565\\scratchpad\\stubwt\\harness\\tools\\teleport.test.js:197:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    onCarCollision(0)@0.000;start@622.002;teleport(1,PIT)@633.940
+    [32m+ actual[39m [31m- expected[39m
+    
+    [32m+[39m [
+    [32m+[39m   'teleport(1,PIT)@633.940'
+    [32m+[39m ]
+    [31m-[39m []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'teleport(1,PIT)@633.940'
+  operator: 'deepStrictEqual'
+  stack: |-
+    theHoldAloneDoesNotTeleport (<home>\AppData\Local\Temp\claude\8e9709f509cfea85\a2122153-a37e-41a6-a86f-534267ec0565\scratchpad\stubwt\harness\tools\teleport.test.js:192:37)
+    TestContext.<anonymous> (<home>\AppData\Local\Temp\claude\8e9709f509cfea85\a2122153-a37e-41a6-a86f-534267ec0565\scratchpad\stubwt\harness\tools\teleport.test.js:197:67)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: gateOffDoesNothing
+ok 10 - gateOffDoesNothing
+  ---
+  duration_ms: 515.1733
+  type: 'test'
+  ...
+# Subtest: seeded fault turns pureBoundIsStrictAndOncePerHold red: the bound is not strict
+ok 11 - seeded fault turns pureBoundIsStrictAndOncePerHold red: the bound is not strict
+  ---
+  duration_ms: 460.657
+  type: 'test'
+  ...
+# Subtest: seeded fault turns pureOffRearms red: an off frame does not re-arm
+ok 12 - seeded fault turns pureOffRearms red: an off frame does not re-arm
+  ---
+  duration_ms: 499.5734
+  type: 'test'
+  ...
+# Subtest: seeded fault turns pureSpentPastMax red: no cap
+ok 13 - seeded fault turns pureSpentPastMax red: no cap
+  ---
+  duration_ms: 465.4385
+  type: 'test'
+  ...
+# Subtest: seeded fault turns neverEndingHoldTeleportsOnce red: the wait is not passed
+ok 14 - seeded fault turns neverEndingHoldTeleportsOnce red: the wait is not passed
+  ---
+  duration_ms: 0.9393
+  type: 'test'
+  ...
+# Subtest: seeded fault turns theHoldAloneDoesNotTeleport red: the hold alone taken for the signal
+not ok 15 - seeded fault turns theHoldAloneDoesNotTeleport red: the hold alone taken for the signal
+  ---
+  duration_ms: 0.2311
+  type: 'test'
+  location: '<home>\\AppData\\Local\\Temp\\claude\\8e9709f509cfea85\\a2122153-a37e-41a6-a86f-534267ec0565\\scratchpad\\stubwt\\harness\\tools\\teleport.test.js:216:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (<home>\AppData\Local\Temp\claude\8e9709f509cfea85\a2122153-a37e-41a6-a86f-534267ec0565\scratchpad\stubwt\harness\tools\teleport.test.js:218:47)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: seeded fault turns neverEndingHoldTeleportsOnce red: the start set, not the pits
+ok 16 - seeded fault turns neverEndingHoldTeleportsOnce red: the start set, not the pits
+  ---
+  duration_ms: 1.823
+  type: 'test'
+  ...
+# Subtest: seeded fault turns neverEndingHoldTeleportsOnce red: his car is teleported
+ok 17 - seeded fault turns neverEndingHoldTeleportsOnce red: his car is teleported
+  ---
+  duration_ms: 0.3625
+  type: 'test'
+  ...
+# Subtest: seeded fault turns notPublishingDoesNotTeleport red: channel 200 is not required
+ok 18 - seeded fault turns notPublishingDoesNotTeleport red: channel 200 is not required
+  ---
+  duration_ms: 528.11
+  type: 'test'
+  ...
+# Subtest: seeded fault turns notAllowedIsRefusedAndLogged red: physics.allowed is not asked
+ok 19 - seeded fault turns notAllowedIsRefusedAndLogged red: physics.allowed is not asked
+  ---
+  duration_ms: 527.5962
+  type: 'test'
+  ...
+# Subtest: seeded fault turns callErrorIsLoggedAndTheRunGoesOn red: the call is not protected
+ok 20 - seeded fault turns callErrorIsLoggedAndTheRunGoesOn red: the call is not protected
+  ---
+  duration_ms: 491.9255
+  type: 'test'
+  ...
+# Subtest: mutation tally
+not ok 21 - mutation tally
+  ---
+  duration_ms: 0.8457
+  type: 'test'
+  location: '<home>\\AppData\\Local\\Temp\\claude\\8e9709f509cfea85\\a2122153-a37e-41a6-a86f-534267ec0565\\scratchpad\\stubwt\\harness\\tools\\teleport.test.js:226:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (<home>\AppData\Local\Temp\claude\8e9709f509cfea85\a2122153-a37e-41a6-a86f-534267ec0565\scratchpad\stubwt\harness\tools\teleport.test.js:226:159)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 17
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8194.4407
