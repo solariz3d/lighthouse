@@ -233,3 +233,5 @@ stay on the laptop only. State: `loop/handoff_t180_2026-12-02-L.md`, "2026-12-03
   - Read as the design: press the turbine where the wheels are straight, even briefly between turns, and above all on corner exits as the wheels straighten. Never in corners. Heat is the budget. Whether thrust itself scales with the steer angle in the car's code is checked (B), not assumed.
 
 - 2026-12-04 03:27 (L), his word for the L-S2 run: "i will drive along side it when its ready to get eyes on it". The run waits for him; his car is driven, not parked.
+
+- 2026-12-04 03:28 (L), his word: "nah im here now just go when u can dont wait i will be here". The L-S2 run launches as soon as it is green; no wait for his go.

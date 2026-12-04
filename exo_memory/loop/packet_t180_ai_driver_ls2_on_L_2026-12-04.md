@@ -45,3 +45,6 @@ NEXT: E lists the car-0 gates and their run-6 form when this ring lands; the lib
 - **The jack is the known difference:** the AI leaves the lip without his 4-6 m/s of vertical kick. C's registration names what that costs in height at the landing.
 
 NEXT: P builds the capped landing-1 pair when this ring lands; C uses the capped file and skill 0.50 in its registration
+
+## 03:2x (3): his 03:28 replaces the wait
+- "just go when u can dont wait i will be here": run 6 launches the moment items 1-5 and the check launch are green, with one line to him at the launch. The car-0 gates stay as restated in "Ruled 03:2x (2)".
