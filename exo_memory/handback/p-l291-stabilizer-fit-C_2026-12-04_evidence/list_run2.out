@@ -1,0 +1,12 @@
+flights 15
+lipT 60.61 row 3646 570.5 km/h air 1.32 end 1 frames 295 kept 180 c8<0.05 71 |thdd|>1000 23 max 8000 maxroll 33
+lipT 64.27 row 4035 271.2 km/h air 1.60 end 1 frames 358 kept 40 c8<0.05 40 |thdd|>1000 0 max 290 maxroll 171
+lipT 137.00 row 3646 568.6 km/h air 1.35 end 1 frames 303 kept 238 c8<0.05 76 |thdd|>1000 9 max 1485 maxroll 51
+lipT 139.78 row 4035 429.9 km/h air 1.69 end 1 frames 384 kept 64 c8<0.05 59 |thdd|>1000 0 max 778 maxroll 126
+lipT 210.63 row 3646 562.8 km/h air 1.24 end 1 frames 283 kept 193 c8<0.05 76 |thdd|>1000 29 max 6640 maxroll 180
+lipT 215.07 row 4035 221.3 km/h air 1.40 end 1 frames 310 kept 0 c8<0.05 0 |thdd|>1000 0 max 0 maxroll 180
+lipT 287.42 row 3646 567.3 km/h air 1.38 end 1 frames 310 kept 187 c8<0.05 77 |thdd|>1000 25 max 8534 maxroll 149
+lipT 363.68 row 3646 553.4 km/h air 1.62 end 1 frames 366 kept 344 c8<0.05 79 |thdd|>1000 31 max 3255 maxroll 19
+lipT 366.67 row 4035 383.8 km/h air 2.07 end 1 frames 467 kept 0 c8<0.05 0 |thdd|>1000 0 max 0 maxroll 180
+lipT 432.43 row 3646 606.4 km/h air 1.28 end 1 frames 290 kept 186 c8<0.05 73 |thdd|>1000 25 max 6395 maxroll 108
+lipT 439.75 row 4038 61.2 km/h air 0.41 end 7 frames 94 kept 0 c8<0.05 0 |thdd|>1000 0 max 0 maxroll 56

@@ -1,0 +1,6 @@
+run1: frames 4503 (jet on 1530), flights 12; m0 226.1  m1 31.55 deg/s2 per s2 per deg  kd -0.71 /s  kr -0.21 deg/s2 per krpm/s  kT -450.0 deg/s2 per unit c8  R2 0.949  rms 39.7
+   trim alpha (m0 + m1 a = 0): -7.17 deg; at s = 1 (150 m/s, 540 km/h) the aero moment at alpha -1.6 / +5.6: 176 / 403 deg/s2; the jet at c8 0.47: -211 deg/s2, which moves the trim by 6.70 deg at s = 1 and 5.41 at 601 km/h
+run2: frames 1432 (jet on 429), flights 8; m0 21.3  m1 31.74 deg/s2 per s2 per deg  kd 3.11 /s  kr 49.49 deg/s2 per krpm/s  kT 588.2 deg/s2 per unit c8  R2 0.085  rms 1213.2
+   trim alpha (m0 + m1 a = 0): -0.67 deg; at s = 1 (150 m/s, 540 km/h) the aero moment at alpha -1.6 / +5.6: -29 / 199 deg/s2; the jet at c8 0.47: 276 deg/s2, which moves the trim by -8.71 deg at s = 1 and -7.03 at 601 km/h
+ALL: frames 5935 (jet on 1959), flights 20; m0 187.0  m1 27.56 deg/s2 per s2 per deg  kd 2.85 /s  kr 22.76 deg/s2 per krpm/s  kT -137.4 deg/s2 per unit c8  R2 0.137  rms 607.7
+   trim alpha (m0 + m1 a = 0): -6.79 deg; at s = 1 (150 m/s, 540 km/h) the aero moment at alpha -1.6 / +5.6: 143 / 341 deg/s2; the jet at c8 0.47: -65 deg/s2, which moves the trim by 2.34 deg at s = 1 and 1.89 at 601 km/h

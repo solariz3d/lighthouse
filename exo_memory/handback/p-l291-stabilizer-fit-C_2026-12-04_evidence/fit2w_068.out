@@ -1,0 +1,18 @@
+
+== n23-run1: 184 car-1 collisions; 4 flights with kept frames; frames 590 (c8 < 0.05: 546)
+ (a) free: m0 253.1 m1 34.80 kd -1.48 kr -6.38 kT -426.1  R2 0.979 rms 29.6  trim -7.27 deg
+ (b) m0 alone (m1 34.80 kd -1.48 kr -6.38 kT -426.1 from the reference): m0 253.1 trim -7.27 deg rms 29.6
+ (c) per flight:
+ (d) bootstrap over flights: trim 2.5% -7.35  50% -7.27  97.5% -7.20
+
+== n23-run2: 315 car-1 collisions; 6 flights with kept frames; frames 858 (c8 < 0.05: 452)
+ (a) free: m0 -43.3 m1 24.44 kd -1.04 kr -0.80 kT -428.7  R2 0.945 rms 26.0  trim 1.77 deg
+ (b) m0 alone (m1 34.80 kd -1.48 kr -6.38 kT -426.1 from the reference): m0 -108.9 trim 3.13 deg rms 37.0
+ (c) per flight:
+ (d) bootstrap over flights: trim 2.5% 3.04  50% 3.13  97.5% 3.22
+
+N = 6 - (trim 3.13 - trim -7.27) / 0.72 = -8.45; bootstrap (both records) 2.5% -8.61 97.5% -8.29; share nearer -5 than -2: 1.000
+
+N = 6 - (trim 3.13 - trim -7.27) / 0.757 = -7.74; bootstrap (both records) 2.5% -7.90 97.5% -7.59; share nearer -5 than -2: 1.000
+
+N = 6 - (trim 3.13 - trim -7.27) / 0.81 = -6.84; bootstrap (both records) 2.5% -6.99 97.5% -6.70; share nearer -5 than -2: 1.000

@@ -1,0 +1,38 @@
+
+== n23-run1: 184 car-1 collisions; 12 flights with kept frames; frames 4492 (c8 < 0.05: 2596)
+ (a) free: m0 226.5 m1 31.53 kd -0.70 kr -0.15 kT -450.7  R2 0.950 rms 39.7  trim -7.18 deg
+ (b) m0 alone (m1 31.53 kd -0.70 kr -0.15 kT -450.7 from the reference): m0 226.5 trim -7.18 deg rms 39.7
+ (c) per flight:
+   lipT 60.94 row 3645 565.4 km/h air 1.82 cut - frames 394 c8<0.05 171  trim -7.22 rms 34.6
+   lipT 135.36 row 3646 548.7 km/h air 1.83 cut - frames 398 c8<0.05 191  trim -7.29 rms 34.3
+   lipT 138.21 row 4038 349.3 km/h air 2.51 cut 2.40 frames 91 c8<0.05 42  trim 2.57 rms 61.2
+   lipT 247.96 row 12861 427.7 km/h air 3.00 cut - frames 596 c8<0.05 389  trim -7.65 rms 32.4
+   lipT 281.54 row 15154 434.0 km/h air 1.73 cut - frames 381 c8<0.05 339  trim -7.12 rms 22.3
+   lipT 299.33 row 17001 469.3 km/h air 1.31 cut - frames 255 c8<0.05 97  trim -7.46 rms 35.8
+   lipT 368.59 row 23406 537.5 km/h air 2.99 cut 2.90 frames 670 c8<0.05 388  trim -6.58 rms 28.3
+   lipT 439.75 row 3646 543.1 km/h air 1.81 cut - frames 392 c8<0.05 190  trim -7.35 rms 37.0
+   lipT 442.63 row 4038 349.9 km/h air 1.98 cut - frames 30 c8<0.05 28  trim -7.53 rms 9.6
+   lipT 520.98 row 3646 552.6 km/h air 1.83 cut - frames 401 c8<0.05 187  trim -7.27 rms 34.4
+   lipT 523.85 row 4037 335.7 km/h air 1.30 cut - frames 284 c8<0.05 212  trim -9.77 rms 35.5
+   lipT 624.93 row 12861 444.8 km/h air 3.00 cut - frames 600 c8<0.05 362  trim -7.78 rms 30.4
+ (d) bootstrap over flights: trim 2.5% -7.48  50% -7.20  97.5% -6.88
+
+== n23-run2: 315 car-1 collisions; 8 flights with kept frames; frames 977 (c8 < 0.05: 551)
+ (a) free: m0 -118.4 m1 37.93 kd -0.99 kr 1.78 kT -383.1  R2 0.831 rms 63.1  trim 3.12 deg
+ (b) m0 alone (m1 31.53 kd -0.70 kr -0.15 kT -450.7 from the reference): m0 -66.7 trim 2.12 deg rms 66.1
+ (c) per flight:
+   lipT 60.61 row 3646 570.5 km/h air 1.32 cut 0.68 frames 144 c8<0.05 71  trim 2.20 rms 34.7
+   lipT 64.27 row 4035 271.2 km/h air 1.60 cut - frames 40 c8<0.05 40  trim 16.56 rms 67.1
+   lipT 137.00 row 3646 568.6 km/h air 1.35 cut 0.70 frames 146 c8<0.05 76  trim 2.21 rms 29.1
+   lipT 139.78 row 4035 429.9 km/h air 1.69 cut 1.59 frames 64 c8<0.05 59  trim -6.88 rms 100.8
+   lipT 210.63 row 3646 562.8 km/h air 1.24 cut 0.69 frames 147 c8<0.05 76  trim 2.42 rms 26.4
+   lipT 287.42 row 3646 567.3 km/h air 1.38 cut 0.68 frames 143 c8<0.05 77  trim 2.31 rms 28.9
+   lipT 363.68 row 3646 553.4 km/h air 1.62 cut 0.71 frames 152 c8<0.05 79  trim 2.39 rms 27.2
+   lipT 432.43 row 3646 606.4 km/h air 1.28 cut 0.67 frames 141 c8<0.05 73  trim 2.20 rms 28.9
+ (d) bootstrap over flights: trim 2.5% 1.32  50% 2.12  97.5% 2.43
+
+N = 6 - (trim 2.12 - trim -7.18) / 0.72 = -6.92; bootstrap (both records) 2.5% -7.57 97.5% -5.75; share nearer -5 than -2: 0.999
+
+N = 6 - (trim 2.12 - trim -7.18) / 0.757 = -6.29; bootstrap (both records) 2.5% -6.90 97.5% -5.17; share nearer -5 than -2: 0.999
+
+N = 6 - (trim 2.12 - trim -7.18) / 0.81 = -5.48; bootstrap (both records) 2.5% -6.06 97.5% -4.44; share nearer -5 than -2: 0.995

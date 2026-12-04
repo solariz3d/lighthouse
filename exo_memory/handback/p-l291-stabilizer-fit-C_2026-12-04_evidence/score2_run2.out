@@ -1,0 +1,12 @@
+=== N -5
+flights at #3/#5/#6: 0; car log: 20 flight-end lines, 15 air-control lines
+L0 FAILS (H1-H3 VOID for the trim): 0 of 0 flights report stabilizer -5 and the aim
+H1 NO VALID PASS: 0 of 0 valid passes in band to 0.4 s before contact
+H1s (apart): 0 of 0 slow-lip passes; H2 NO VALID PASS: 0 of 0; H3 NO VALID PASS: 0 of 0
+share in band to 0.4 s before contact, every #3/#5/#6 flight ended by contact: 0 of 0
+=== N -2
+flights at #3/#5/#6: 0; car log: 20 flight-end lines, 15 air-control lines
+L0 FAILS (H1-H3 VOID for the trim): 0 of 0 flights report stabilizer -2 and the aim
+H1 NO VALID PASS: 0 of 0 valid passes in band to 0.4 s before contact
+H1s (apart): 0 of 0 slow-lip passes; H2 NO VALID PASS: 0 of 0; H3 NO VALID PASS: 0 of 0
+share in band to 0.4 s before contact, every #3/#5/#6 flight ended by contact: 0 of 0
