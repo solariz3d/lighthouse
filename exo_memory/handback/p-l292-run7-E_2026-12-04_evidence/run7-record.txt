@@ -1,0 +1,13 @@
+# ls2-run7 record, read by read286.js: header, event counts, the events other than takeoffs, landings, collisions and stalls (positions omitted); not a score
+H session 3 (CSP ac.SessionType: 3 race); car0 driven; settings LAPS=1;CAP_S=900;STALL_S=30; S 12474; A 147598; last S t 637.501
+counts {"0:spawn":1,"1:spawn":1,"-1:start_wait":1,"1:takeoff":193,"1:landing":193,"0:takeoff":23,"0:landing":23,"-1:started":1,"0:collision":21,"1:collision":39,"0:stall":6,"1:stall":3,"1:stall_end":3,"0:stall_end":5,"0:contact":1,"0:contact_end":1,"1:lap":1,"-1:end":1}
+0.000	0	spawn	in_pit=1;in_lane=0;pit_x=<m>;pit_y=<m>;pit_z=<m>;d_pit_m=0.055
+0.000	1	spawn	in_pit=1;in_lane=0;pit_x=<m>;pit_y=<m>;pit_z=<m>;d_pit_m=0.060
+0.000	-1	start_wait	by=driver;timeout_s=600.000
+87.488	-1	started	by=driver;waited_s=87.488
+294.147	0	contact	depth=0.016;with=2;latched=2
+294.168	0	contact_end	contact_s=0.022
+637.501	1	lap	lap=1;ms=547444
+637.501	-1	end	reason=laps
+car 0: S 6237; max 546.7 km/h; c211 0..0; c212 by value {"0":6237}; max c21 991.9, max c22 696.8
+car 1: S 6237; max 587.6 km/h; c211 -1..1; c212 by value {"0":4141,"1":1985,"2":19,"3":92}; max c21 354.9, max c22 275.2
