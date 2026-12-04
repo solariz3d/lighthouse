@@ -1,0 +1,10 @@
+T-180 local AI: pace sweep file t180_pace_sweep.txt refused (step must be over 0 and at most 0.5); skill from the AI level
+T-180 local AI: drives by the speed profile from car data t180_profile_e_l286_f1.csv (1491 rows, closed, skill 0.95)
+T-180 local AI: released in gear 6 at 0.00 s after the start
+T-180 local AI: released in gear 6 at 0.00 s after the start
+T-180 local AI: released in gear 6 at 0.00 s after the start
+T-180 local AI: released in gear 6 at 0.00 s after the start
+T-180 local AI: released in gear 6 at 0.00 s after the start
+T-180 local AI: released in gear 6 at 0.00 s after the start
+T-180 local AI: released in gear 6 at 0.00 s after the start
+T-180 local AI: released in gear 6 at 0.00 s after the start

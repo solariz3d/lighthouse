@@ -1,0 +1,38 @@
+== 0 the settings 
+WATCH-RUN EXCEPTION, this launch only: gate check 1 and line checks 3 to 6 waived, the app's spawn abort off; why: the chair 13:35:00Z, his reference run at full pace, his words (07:40) 'turn the speed up to 100', after (07:34) 'can you open the one track that it almost beat my time on the oval'; run 3 started on the grid 
+[RUN]
+ID=E_F1REF
+DRIVER=E L286 AI
+OUT_DIR=C:/consonance-scratch/e-ls1w/runs/f1ref100/rec
+LAPS=14
+CAP_S=600
+STALL_S=30
+CAR0=driven
+SPAWN_CHECK=off
+== 1 snapshot 
+snapshot: Documents 234 files copied and hashed, AC 36969 files listed
+== 2 place 
+placed: apps/lua/e_l286_harness (3 files), content/cars/b_d691_t180_ai (143 files), content/tracks/e_l286_f1 (11 files); edited cfg/race.ini, cfg/replay.ini
+race.ini: CARS=2
+race.ini: [SESSION_0] NAME=Race TYPE=3 DURATION_MINUTES=0 SPAWN_SET=START LAPS=14 STARTING_POSITION=1
+== 4 launch 
+WATCH-RUN EXCEPTION, this launch only: gate check 1 (every session's SPAWN_SET must say PIT) waived; why: the chair 13:35:00Z, his reference run at full pace, his words (07:40) 'turn the speed up to 100', after (07:34) 'can you open the one track that it almost beat my time on the oval'; run 3 started on the grid
+WATCH-RUN EXCEPTION, this launch only: line checks 3 to 6 (the AI line and a dedicated pit lane, and the player's box off both) waived; why: the chair 13:35:00Z, his reference run at full pace, his words (07:40) 'turn the speed up to 100', after (07:34) 'can you open the one track that it almost beat my time on the oval'; run 3 started on the grid
+gate: {"waived":["spawn-pit","lines"],"sessions":["SESSION_0:START"],"cars":2,"playerBox":0,"track":{"root":"C:\\Program Files (x86)\\Steam\\steamapps\\common\\assettocorsa\\content\\tracks\\e_l286_f1","layout":""},"pitBoxes":2,"lines":"waived"}
+acs.exe started pid 17768 at 2026-12-04T13:41:07.979Z
+acs.exe exited code 0 at 2026-12-04T13:47:58.112Z after 410.1 s
+spawn: {"askedBox":0,"at":[2.959,0.052,277.035],"inPit":false,"inLane":false,"acPitM":32.18,"box":0,"boxM":32.21,"ai":[{"car":1,"inPit":false,"box":0,"boxM":24.23}],"aiDrove":[{"car":1,"samples":2881,"maxKmh":528.5,"drivenM":18286}]}
+RUN VOID (the spawn check): AC says car 0 is not parked in its pit box (isInPit false); car 0 started 32.21 m from the nearest pit box AC_PIT_0 (at most 3 m); AC says AI car 1 is not in its pit box (isInPit false); AI car 1 started 24.23 m from the nearest pit box AC_PIT_0 (at most 3 m)
+AI car 1 drove 18286 m on its S lines, max 528.5 km/h (2881 samples)
+car 0: driven (the record's own header)
+CAR 0 DRIVEN: 22 contact(s) between car 0 and another car, logged, not aborted (t 15.984, 42.880, 43.916, 139.146, 154.626, 155.034, 185.229, 266.865, 267.140, 267.266, 267.350, 267.463, 332.034, 332.303, 332.425, 332.524, 332.634, 377.934, 378.203, 378.325, 378.412, 378.535)
+launch exit 6 
+== 5 restore, then compare (must be the same) 
+apps/lua/e_l286_harness: moved out to removed/app; 3 placed, 0 added by the run, 0 changed, 0 gone
+content/cars/b_d691_t180_ai: moved out to removed/car; 143 placed, 0 added by the run, 0 changed, 0 gone
+content/tracks/e_l286_f1: moved out to removed/track; 11 placed, 0 added by the run, 0 changed, 0 gone
+AC: 9 added by the run moved to after/ac-added (cache/ai_grids/e_l286_f1__87fa87d9941be482.bin, cache/ai_payloads/e_l286_f1__4e13b157a5f074cb.bin, cache/cars_data/b_d691_t180_ai.zip, cache/lua/406daf32c16df60c, cache/lua/8204d7cddc6a1ac7, cache/lua/d9da0567ec4c666f, cache/meshes_metadata/n07a7b137.tmp, cache/meshes_metadata/n824e1224.bin); 0 of his cache files and 0 of his settings files put back from the snapshot's copy (the run's in after/ac-changed); 0 other of his changed or missing, reported below and not touched
+Documents: 12 changed put back (run's copies in after/changed), 0 missing put back, 11 times reset, 14 added moved to after/added, 3 empty folders the run made removed
+Documents: 234 files before; equal 234, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 36969 files before; equal 36969, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+exit 0 
