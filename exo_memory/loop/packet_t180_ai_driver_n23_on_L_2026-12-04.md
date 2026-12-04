@@ -5,7 +5,7 @@ TIER: prove it (an AC run on an installed track with his car in the pit) — see
 The lap id is lap-row.js's, given when the chair opens the lap. The librarian does not coin it.
 
 **His words, 00:3x (L):** "yep, ready when ever you are to keep testing". Before that, at 00:28, he downloaded N2-3 and said "u can install it".
-**Why N2-3 first:** his catch on D, 23:25 ("why didnt you test it on thunderhead or hazen loop?"). The plan is `loop/handoff_t180_2026-12-02-D.md`, "2026-12-03 23:2x (D), FOR L", its "Added 23:2x". C's flight model was fitted on N2-3's no-jack flights #3, #5 and #6 (`handback/p-d692-p5-B_2026-12-03.md`, B's Part 5 §4), so an AI with no jack should match them.
+**Why N2-3 first:** his catch on D, 23:25 ("why didnt you test it on [TH] or [N2-3]?"). The plan is `loop/handoff_t180_2026-12-02-D.md`, "2026-12-03 23:2x (D), FOR L", its "Added 23:2x". C's flight model was fitted on N2-3's no-jack flights #3, #5 and #6 (`handback/p-d692-p5-B_2026-12-03.md`, B's Part 5 §4), so an AI with no jack should match them.
 
 ## What L has (checked by the librarian, 00:2x-00:3x)
 - **N2-3:** installed in AC's tracks folder; byte-equal to his archive; 11 files; 12 pit boxes; **its ai folder is empty**. The folder name is in `C:\consonance-scratch\lib-local\track-key-L.md` only.
