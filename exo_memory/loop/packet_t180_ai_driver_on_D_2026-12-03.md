@@ -496,3 +496,18 @@ NEXT: chair sends B now: the put-back kick read on the safety record, then carou
 - **Then B amends `carout-air`, C reads it, and the L-S4 air run goes** (E+B+C), with the kick cure in it. The run's put-back lines read whether the kick is gone.
 OUTPUT → NEXT: changed — the kick that touched his car has a found cause and an offline cure; the air controller waits on C's three rulings.
 NEXT: chair sends C now: rule on the steer's sign, the brake and α* (and the steering range), from the car's script, per "Ruled 19:1x"; B amends when C rings; the L-S4 air run when C has read the amended build and acs.exe and CM are 0.
+
+## Collated 19:5x: C's four rulings (`handback/p-d693-p4-aircontrol-C_2026-12-03.md` §7, at a500dee82, git-blob 3847e694, read from that commit)
+- **The steer's sign is fixed by the car's script, and it is the opposite of §3:** `script.lua:485-491`, a couple at local x ±10. Positive Data.steer gives a torque about +look, which lowers the record's roll. So A ≈ −268°/s² per unit of couple, and **§3's law as written was positive feedback** (B's catch).
+  - **The new rule 2:** s = clamp(+0.134 × (φ − φL) + 0.036 × φ̇, −1, 1), and Data.steer = s × (90 × R / 180), using the script's own R reference.
+  - **L1 is re-registered sign-free:** it must read negative, at a magnitude of 200-600. If it reads positive, or under 134, R1-R3 are VOID. B's four positive held-steer spells are unexplained, and the first flight decides them.
+- **The brake: dropped.** The script zeroes the AI's brake torque and its tyre brake needs a wheel within 0.45 m. **L4 is struck as inapplicable, not failed.** Rule (b) now uses the turbine (nose down) and gas (nose up). P1 rests on L3, the turbine, and is scored beside L3's value.
+- **α\*: none named.** His band comes from his launches, which carry the jack the AI cannot fire, so rule 3 stays neutral (gas 0, clutch 1). P1 and P2's pitch half are scored on rule (b) alone. P2's landing rows read where a free attitude with gas off carries the AI; any later α\* comes from that.
+- **The steering range R cannot be read from the files.** The run logs `ac.getScriptSetupValue('STEERING_RANGE')` on the first frame. Because rule 2 writes through that same R, the couple is right for any R.
+- **Named, not ruled (B §6):** past the landing row T̂ = 0, so on a long flight the steer is cut for its last 0.5-0.7 s. It stands as built and registered; changing it would be a new registration.
+
+## Ruled 19:5x
+- **B amends `carout-air` to §7:** rule 2 with the script's sign through R; no brake; rule 3 neutral; R logged on the first frame. Red, then green, on the test copy. Keep the kick cure.
+- **C reads the amended build against §7.** Then the **L-S4 air run (E+B+C):** one launch, the same setup, E's app with the abort. It is scored on L1-L3 (L4 struck), R1-R3 and P1-P2 as amended, plus the settle, the abort and the kick lines (0 kicks on any put-back during a tow).
+OUTPUT → NEXT: changed — the sign error is caught before any run, and the controller can now be built right.
+NEXT: chair sends B the carout-air amendment to §7 now; C reads it when B rings; the L-S4 air run when C has read it and acs.exe and CM are 0.
