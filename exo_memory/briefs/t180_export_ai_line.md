@@ -264,3 +264,5 @@ stay on the laptop only. State: `loop/handoff_t180_2026-12-02-L.md`, "2026-12-03
     - (4) **Learning, later:** each AI keeps the variations in its corridor that were faster, offline between sessions.
     - (5) **The cost of 12 scripted cars is unmeasured.** A frame-time step at 1, 4 and 12 cars comes before the full field.
   - Order: the single car's pace first, since every car inherits it. Then research §F steps 1-4, with (1)-(3) folded into step 3.
+- 2026-12-04 04:28 (L): "this is just for later, we need to get the single one perfect first, then hopefully adding more doesnt break the system we already have. I have no clue how to go about this in the best way"
+  - Ruled (captain): the solo car is built field-ready now at no extra cost. No code may assume one AI or car index 1; every per-car choice is a parameter whose default is his value, so the solo car is the field's character zero. The solo test lap stays the gate every field change must pass unchanged.
