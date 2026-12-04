@@ -1,0 +1,50 @@
+caught       #1 lip row: FAIL 2c lip row 3655 is not
+FAIL 2d lip row 3614 (20 under) is #1
+60 checks, 2 failed
+
+caught       #1 near 19: FAIL 2b lip row 3654 (20 over 3634) is #1
+FAIL 2d lip row 3614 (20 under) is #1
+60 checks, 2 failed
+
+caught       window 1.0 s: FAIL 4a the peak is the largest alpha from 0.02 to 0.6 s 
+caught       no collision gap: FAIL 4c a collision at 0.5 s ends the window 0.03 s before it 
+caught       min window 0.2: FAIL 4d a window under 0.4 s
+caught       peak from 0: FAIL 4e frames before 0.02 s are not in the peak 
+caught       starts to 0.02: FAIL 10d the sim at 6 is not asked here; the sim at -2 from run 1 (exp11.out
+caught       +1 floor 0.4: FAIL 7f 0.49 is out
+60 checks, 1 failed
+
+caught       +1 top 1.6: FAIL 7g 1.51 is out
+60 checks, 1 failed
+
+SURVIVED     zero top closed
+SURVIVED     under five not all
+caught       three of five: FAIL 7d five, two out
+caught       collision on the reach frame clears: FAIL 3d a collision on the frame that reaches it
+caught       collisions before the lip count: FAIL 3f a collision before the lip is not counted
+60 checks, 1 failed
+
+caught       reach strictly past: FAIL 3b tReach is the first frame at or past the landing row 
+caught       short flight clears: FAIL 3g a flight that ends before the landing row
+caught       no log line clears: FAIL 3h no air-control line
+caught       J1a any clear holds: FAIL 6b one not clear
+caught       J1a voids counted: FAIL 6d a VOID pass is not counted 
+caught       J1b voids counted: FAIL 7l a VOID pass is not counted 
+caught       offset sign: FAIL 4f the offset is the record less the sim 
+caught       sim ignores N: FAIL 8a the sim uses N (-5 swings higher than -2) 
+caught       sim window ignored: FAIL 8b the window
+caught       log not in order: FAIL 5a two flights, each its own line 
+caught       log rows exact: FAIL 3a no collision
+NOT APPLIED  landing row one digit (needle found 0 times)
+caught       no landing row reads 0: FAIL 1c no landing row reads null 
+caught       pins always pass: FAIL 9b a wrong pin is reported
+60 checks, 1 failed
+
+caught       score2 not printed: FAIL 12a it prints score2's lines first, unchanged 
+caught       peak is the first frame: FAIL 4a the peak is the largest alpha from 0.02 to 0.6 s 
+caught       one start only: FAIL 10d the sim at 6 is not asked here; the sim at -2 from run 1 (exp11.out
+caught       no zero verdict: FAIL 7h all in -0.5..0.5
+SURVIVED     sim road at 3634
+caught       hold aim 3.0: FAIL 10d the sim at 6 is not asked here; the sim at -2 from run 1 (exp11.out
+SURVIVED     merge 1
+applied 34 / caught 30 / NOT APPLIED 1

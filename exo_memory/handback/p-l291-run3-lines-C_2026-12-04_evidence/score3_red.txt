@@ -1,0 +1,12 @@
+FAIL 1 parseAC :: threw M.parseAC is not a function
+FAIL 2 which flights are #1 :: threw M.parseAC is not a function
+FAIL 3 clear :: threw M.parseAC is not a function
+FAIL 4 the peak :: threw M.parseAC is not a function
+FAIL 5 the log in order :: threw M.parseAC is not a function
+FAIL 6 J1a verdict :: threw M.judgeJ1a is not a function
+FAIL 7 J1b verdict :: threw M.judgeJ1b is not a function
+FAIL 8 the sim :: threw M.simPeak is not a function
+FAIL 9 pins :: threw M.checkPins is not a function
+FAIL 10 run 1 :: threw M.loadRec is not a function
+FAIL 11 run 2 :: threw M.loadRec is not a function
+13 checks, 11 failed

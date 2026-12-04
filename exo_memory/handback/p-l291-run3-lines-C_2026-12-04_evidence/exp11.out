@@ -1,0 +1,12 @@
+== run1 N -2
+60.942 frames 5 sim 2.573 rec 1.211
+135.356 frames 5 sim 2.883 rec 1.410
+439.748 frames 5 sim 3.784 rec 2.028
+520.979 frames 5 sim 2.825 rec 1.351
+== run2 N -2
+60.606 frames 5 sim 6.102 rec 8.050
+136.996 frames 5 sim 6.126 rec 8.066
+210.630 frames 5 sim 4.879 rec 7.209
+287.424 frames 5 sim 4.992 rec 7.229
+363.680 frames 5 sim 5.422 rec 7.466
+432.425 frames 5 sim 4.752 rec 6.968

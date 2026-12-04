@@ -1,0 +1,2 @@
+run1 60.94: lip alpha 0.26 thd -37.1 sim-2 2.57 | 135.36: lip alpha 0.50 thd -38.9 sim-2 2.88 | 439.75: lip alpha 0.58 thd -45.3 sim-2 3.78 | 520.98: lip alpha 0.37 thd -39.1 sim-2 2.82
+run2 60.61: lip alpha 1.04 thd -61.5 sim-2 6.10 | 137.00: lip alpha 1.33 thd -61.9 sim-2 6.13 | 210.63: lip alpha 0.87 thd -53.4 sim-2 4.88 | 287.42: lip alpha 0.79 thd -55.9 sim-2 4.99 | 363.68: lip alpha 1.08 thd -55.3 sim-2 5.42 | 432.43: lip alpha 0.92 thd -52.7 sim-2 4.75

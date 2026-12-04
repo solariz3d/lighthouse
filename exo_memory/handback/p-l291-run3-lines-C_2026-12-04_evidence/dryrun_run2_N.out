@@ -1,0 +1,27 @@
+=== run2 N -5
+  #1 lip t 60.606: landing row 3806, reached at 1.028 s, first collision 0.785 s: NOT CLEAR; alpha peak 8.05 to 0.60 s, sim at N -5 7.38, offset 0.67 (over +5.6)
+  #1 lip t 136.996: landing row 3806, reached at 1.007 s, first collision 0.797 s: NOT CLEAR; alpha peak 8.07 to 0.60 s, sim at N -5 7.36, offset 0.71 (over +5.6)
+  #1 lip t 210.630: landing row 3806, reached at 1.079 s, first collision 0.792 s: NOT CLEAR; alpha peak 7.21 to 0.60 s, sim at N -5 6.15, offset 1.06 (over +5.6)
+  #1 lip t 287.424: landing row 3806, reached at 1.239 s, first collision 0.776 s: NOT CLEAR; alpha peak 7.23 to 0.60 s, sim at N -5 6.28, offset 0.95 (over +5.6)
+  #1 lip t 363.680: landing row 3806, reached at 1.034 s, first collision 0.812 s: NOT CLEAR; alpha peak 7.47 to 0.60 s, sim at N -5 6.66, offset 0.81 (over +5.6)
+  #1 lip t 432.425: landing row 3806, reached at 1.247 s, first collision 0.774 s: NOT CLEAR; alpha peak 6.97 to 0.60 s, sim at N -5 6.01, offset 0.96 (over +5.6)
+J1a (clears #1's far edge, every pass): FAILS: 0 of 6 clear
+J1b (alpha's peak = the sim's at N + 1, within 0.5, four of five; all under five): +1 HOLDS: 6 of 6 in +0.5..+1.5, 0 in -0.5..+0.5
+=== run2 N -6
+  #1 lip t 60.606: landing row 3806, reached at 1.028 s, first collision 0.785 s: NOT CLEAR; alpha peak 8.05 to 0.60 s, sim at N -6 7.90, offset 0.15 (over +5.6)
+  #1 lip t 136.996: landing row 3806, reached at 1.007 s, first collision 0.797 s: NOT CLEAR; alpha peak 8.07 to 0.60 s, sim at N -6 7.87, offset 0.20 (over +5.6)
+  #1 lip t 210.630: landing row 3806, reached at 1.079 s, first collision 0.792 s: NOT CLEAR; alpha peak 7.21 to 0.60 s, sim at N -6 6.69, offset 0.52 (over +5.6)
+  #1 lip t 287.424: landing row 3806, reached at 1.239 s, first collision 0.776 s: NOT CLEAR; alpha peak 7.23 to 0.60 s, sim at N -6 6.83, offset 0.40 (over +5.6)
+  #1 lip t 363.680: landing row 3806, reached at 1.034 s, first collision 0.812 s: NOT CLEAR; alpha peak 7.47 to 0.60 s, sim at N -6 7.18, offset 0.29 (over +5.6)
+  #1 lip t 432.425: landing row 3806, reached at 1.247 s, first collision 0.774 s: NOT CLEAR; alpha peak 6.97 to 0.60 s, sim at N -6 6.56, offset 0.41 (over +5.6)
+J1a (clears #1's far edge, every pass): FAILS: 0 of 6 clear
+J1b (alpha's peak = the sim's at N + 1, within 0.5, four of five; all under five): FAILS: the sim's own swing (0): 1 of 6 in +0.5..+1.5, 5 in -0.5..+0.5
+=== run2 N -7
+  #1 lip t 60.606: landing row 3806, reached at 1.028 s, first collision 0.785 s: NOT CLEAR; alpha peak 8.05 to 0.60 s, sim at N -7 8.48, offset -0.43 (over +5.6)
+  #1 lip t 136.996: landing row 3806, reached at 1.007 s, first collision 0.797 s: NOT CLEAR; alpha peak 8.07 to 0.60 s, sim at N -7 8.43, offset -0.37 (over +5.6)
+  #1 lip t 210.630: landing row 3806, reached at 1.079 s, first collision 0.792 s: NOT CLEAR; alpha peak 7.21 to 0.60 s, sim at N -7 7.30, offset -0.10 (over +5.6)
+  #1 lip t 287.424: landing row 3806, reached at 1.239 s, first collision 0.776 s: NOT CLEAR; alpha peak 7.23 to 0.60 s, sim at N -7 7.44, offset -0.21 (over +5.6)
+  #1 lip t 363.680: landing row 3806, reached at 1.034 s, first collision 0.812 s: NOT CLEAR; alpha peak 7.47 to 0.60 s, sim at N -7 7.76, offset -0.30 (over +5.6)
+  #1 lip t 432.425: landing row 3806, reached at 1.247 s, first collision 0.774 s: NOT CLEAR; alpha peak 6.97 to 0.60 s, sim at N -7 7.17, offset -0.20 (over +5.6)
+J1a (clears #1's far edge, every pass): FAILS: 0 of 6 clear
+J1b (alpha's peak = the sim's at N + 1, within 0.5, four of five; all under five): FAILS: the sim's own swing (0): 0 of 6 in +0.5..+1.5, 6 in -0.5..+0.5
