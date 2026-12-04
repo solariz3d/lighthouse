@@ -3,6 +3,7 @@
 **Seat:** pane C (sibling-0845a868), machine D. **Order:** chair 23:09:27Z, packet "Collated 17:1x" and "Ruled 17:1x" item 2
 (room 967c2edb0). **Tier:** prove it (core maths), registered before any build. No build, no suite, no AC launch.
 **Registered:** 2026-12-03 23:24Z (`date -u`), in this commit, before any build of the controller.
+**Amended 2026-12-04 01:2xZ (§7, the chair's Ruled 19:1x):** the steer's sign in §3 rule 2 is REVERSED by the car's own script; the brake is dropped and L4 struck; rule 3 is neutral; the steering range is logged by the run. §0-§6 keep their words as the registration this amends.
 **Base:** E's L-S4 control record (`C:\consonance-scratch\e-d693\p4\ls4ctl\rec`, the run of
 `handback/p-d693-p4-ls4ctl-E_2026-12-03.md`); the AI car's scripts read locally from that run's car copy
 (`…\ls4ctl\removed\car\data\`, nothing of them committed; file digests in §6). Labels only: L-S4, jump 1 (lip row 687),
@@ -242,3 +243,97 @@ The CSP SDK is `G:\…\extension\internal\lua-sdk\ac_car_cphys\lib.lua`:
 - `ac.setWingGain`, `:8505`.
 
 His flights: `handback/p-d692-p1-B_2026-12-03.md` and `handback/p-d692-p1b-B_2026-12-03.md` at room 967c2edb0.
+
+## 7. Amendment, 2026-12-04 01:2xZ: the four rulings on carout-air (the chair's Ruled 19:1x, room 8f01f371a)
+
+From the car's own script, read locally from the same copy (digests in §6, unchanged); nothing of it committed. B's three points
+are in `handback/p-d693-p4-air-B_2026-12-03.md` (§4 there; the timing in §6). No build by me, no suite, no AC launch.
+
+### 7.1 The steer's sign: the script fixes it, and it is the opposite of §3
+
+- **The couple** (`script.lua:485-491`):
+  - rollForce = clamp(Data.steer / (90 × R / 180), −1, 1) × 100 × (1 − suctionMult), where R is `steeringRangeSetup.value`.
+  - `ac.addForce(vec3(-10, 0, 0), true, vec3(0, -rollForce, 0), true)` is at local x = −10 (the author's "left side").
+  - `ac.addForce(vec3(10, 0, 0), true, vec3(0, rollForce, 0), true)` is at local x = +10.
+  - Both the point and the force are in car coordinates (SDK `ac_car_cphys/lib.lua:8460-8465`: posLocal and forceLocal `true`).
+- **So Data.steer > 0 lifts the +x side and pushes the −x side down.** The torque is Σ r × F = (−10 x̂) × (−f ŷ) + (10 x̂) × (f ŷ) =
+  +20 f ẑ: about the car's +look, with f = 100 N at full.
+- **The harness's roll** (`e_l286_harness.p210.lua:165-170`): roll = atan2((look × up).y, up.y).
+  - The body's transform is a proper rotation, so look × up = −side, where side is the image of local +x.
+  - So roll is positive when the +x side is low.
+  - A rotation about +look raises the +x side, so it lowers this roll.
+- **Result:** roll acceleration per unit of couple fraction, in the record's roll, is **A = −2,000 N·m / I_roll ≈ −268°/s²**. §3 assumed
+  A > 0. **§3's law, written as the AI's steer, is positive feedback**; B's test copy diverged to 164-279° on it.
+- **Two checks agree with the script's sign; neither decides it.**
+  - B's `wsign.out`: the record's roll rate equals −deg(ω · look), 5 of 5. That is the same triad link, measured.
+  - B's pooled fits lean negative.
+- **The rule 2 that replaces §3's** (both cut-offs unchanged):
+  - s = clamp(+0.134 × (φ − φL) + 0.036 × φ̇, −1, 1);
+  - Data.steer = s × (90 × R / 180), with R read from the same setup reference the script reads (§7.4).
+  - So the couple fraction is s, whatever R is.
+- **L1 is re-registered with the sign free**, read as the roll acceleration per unit of couple fraction, in the record's roll:
+  - its magnitude is registered at 200-600°/s²;
+  - its sign must read **negative**;
+  - if it reads positive, R1-R3 are VOID (the built sign disagrees);
+  - if its magnitude is below 134°/s², R1-R3 are VOID, as §4 says.
+
+  B's four held-steer spells reading +799 to +1,117 (`p-d693-p4-air-B` §4, point 1) are not explained here. If the first flight agrees with
+  them, that is L1 reading positive and the lines are void.
+- **§4's sim results stand.** The sim's u is the couple in the record's roll sense: u = −s, with A > 0 in that sense. Only the mapping to
+  Data.steer was wrong, and this section corrects it.
+
+### 7.2 The brake: dropped, and L4 struck as inapplicable
+
+- The AI's script overrides its brake torque to zero on every update: `ac.overrideBrakesTorque(ac.Wheel.All, 0, 0, 0)`
+  (`script_opponent.lua:1111` in this copy, :1205 in the author's original per B).
+- Its own tyre force takes the brake as `-localVel.z * 400 * inputBrake` (`:80`), applied only when the wheel's ray finds the road within
+  0.45 m (`:84`). That is zero in the air.
+- So the AI's brake has no path to the wheels' spin in a flight. B's one airborne brake spell agrees: rpm −4 % in 0.35 s.
+- **§3 rule 4 is now:**
+  - θ̂ − θL > +2°: turbine (clutch 0), gas 0;
+  - θ̂ − θL < −2°: gas 1, clutch 1;
+  - otherwise neutral.
+- **L4 is struck as inapplicable, recorded so.** It is not failed: the lever does not exist for the AI. §1's brake row stays true of his car
+  only.
+- **What this costs P1.** His late brake is a nose-down lever the AI does not have. The turbine is the AI's only nose-down lever, and it
+  is inferred (L3). So P1 now rests on L3:
+  - if L3 reads under 100°/s² nose-down, P1 is scored and reported beside L3's value, not voided;
+  - the degenerating line in §4 ("L3 and L4 hold and P1 fails") becomes "L3 holds and P1 fails: the timing is wrong".
+
+### 7.3 α*: rule 3 stays neutral, and P1 is scored on rule (b) alone
+
+- I name no value. The only sourced number is P5's band, 1.8-5.8°: the equivalent held attitude of HIS flights. His L-S4 flights read
+  3.64, 5.51 and 5.81 (`p-d693-p5-C` R-C).
+- His car leaves the lip differently from the AI's: his lip climb is 4.9 m/s over the ramp's, most likely the jack, which the AI cannot
+  fire (my L286 launch-and-fall and jack hand-backs). An attitude that lands his launch does not land the AI's. Choosing one for the AI
+  would be a guess with a citation attached.
+- Rule 3's two levers are not both established:
+  - nose-up by gas shows on jump 1 (r 0.59) and not on jump 2 (r −0.01);
+  - nose-down by the turbine is inferred (L3).
+- **So:** while T̂ > 0.4 s, gas 0 and clutch 1, apart from rule 2's steer. P1 and P2's pitch half are scored on rule (b) alone.
+- P2's landing-row half (rows 2541-2575 on ≥ 4 of 5) stays registered as worded. With no attitude hold it reads where the free attitude,
+  gas off, carries the AI. That reading is what any later α* for the AI must come from.
+
+### 7.4 The steering range: not readable from the files; the run logs it
+
+- **What the files fix:**
+  - the item exists: `setup.ini:770-778`, ID STEERING_RANGE, LUT `steering_mult_options.lut` (45|0.5, 90|1, 120|1.5, 180|2),
+    DEFAULT=3;
+  - `script.lua:44`'s fallback `refnumber(180)` applies only when `ac.getScriptSetupValue` returns nil, that is "no item with such ID"
+    (SDK `:8801-8805`), so it cannot fire on this car.
+- **What they do not fix:**
+  - whether `.value` is the LUT's right column (2) or its label (180);
+  - whether DEFAULT=3 counts from 0 (180|2) or from 1 (120|1.5);
+  - whether an AI car runs the setup's default at all.
+
+  The SDK says none of these. **I cannot read R from the car's setup path.**
+- **So the run logs it.** On the first frame, log the value of `ac.getScriptSetupValue('STEERING_RANGE')` as the car's own script sees it,
+  and whether it was nil (B's G1 line).
+- Because rule 2 writes s × (90 × R / 180) from that same reference, the couple is right for any R.
+- If R is not in {0.5, 1, 1.5, 2}, Data.steer may exceed 1. What the front wheels do then is unread. It is named in the run's report,
+  and the steer is 0 at contact by rule 2's cut-offs.
+
+### 7.5 Not ruled here
+
+- B's §6 consequence: past row L, T̂ = 0, so the steer is cut for the last 0.5-0.7 s of a long flight. It stands as B built it. The chair
+  did not ask for a ruling on it, and changing it would be a new registration.
