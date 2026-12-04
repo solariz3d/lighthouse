@@ -152,3 +152,16 @@ NEXT: chair dispatches B (merge), E (constants), P (4b) and C (the run's lines, 
 
 OUTPUT → NEXT: changed — the cap can only separate the car from the profile at #3; #5 is already shown to be the car.
 NEXT: chair passes this to C before C seals run 2's lines, when the merge is in
+
+## Ruled 01:5x (2) (L): B's merge stop (`handback/p-l291-merge-B_2026-12-04.md`, git-blob db02cc20, read §0-§3)
+- **The state:** the merged script (sha256 bae796e6…) passes placecheck, landtest, both of C's part tests and the compile. airtest is red: it cannot load C's module, and with the module handed in, 6 cases fail. All 6 were written for the rule C's part replaces ("no alpha hold"). B hand-checked each against C's law.
+- **§3.1 YES:** airtest hands the module in when the parts carry it, guarded so that cars without it are unchanged. That is a harness line, not a rule.
+- **§3.2 (a), B's lean:** A ×3, P ×2 and G are amended by name to assert C's law, with hand-written values. That keeps airtest the test of the whole driver.
+  - It is not a weakening: the rule changed at Ruled 01:1x item 1, and each case now asserts the new rule's output.
+  - Each amended case is named in the commit with its old and new expectation.
+  - **C reads the amended cases** along with the merged script.
+- **§3.3:** then airtest, seeds_air and seeds_land on carout-pitch, then the commit (CARS.md row, README, CHANGELOG).
+- Run 2 waits on this, C's read, C's lines and E's constants.
+
+OUTPUT → NEXT: changed — the merged car is green but for tests written for the rule it replaces; they are amended to the new rule by name, and C checks them.
+NEXT: chair sends B §3.1-§3.3 and adds the amended cases to C's read, when C's and E's rings are in
