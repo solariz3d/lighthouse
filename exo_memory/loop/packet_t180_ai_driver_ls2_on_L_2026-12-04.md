@@ -258,3 +258,15 @@ NEXT: E check launch then run 6 now; the librarian asks him which car version th
   - **"Too slow" is open again, and it is the first question of the next session.** What sets the AI's drive: the fixed force, the skill (0.70 here; F1 ran 1.00 and beat his top speed), or both? A ruling on pace waits on that read.
 - **E:** race by default; with car 0 driven, the app waits for his DRIVE/GO (start_timeout 600 s). The car-1 gate is kept (only partly a gate: it reads sim state, not the screen). Suite 250/250, mutgate 88/88, mut286 26/29 (3 survivors owed). Race DRY with car7: SAME/SAME.
 - **Run 7 goes now:** it tests the jack, the lip yaw, the ride and the banks. Pace is expected to be as in run 6.
+
+## Collated 05:3x (L): run 7 scored (A `p-l292-run7-score-A`, git-blob abf40b89, read "The answer" and §1)
+- **Yaw at the lip: fixed in the main.** Heading in the air is 9-17° (run 6: 62-71°); (ii) 5 of 5 and (iii) 5 of 5; (i) is 2 of 5 (11-18°/s against ≤ 15).
+- **Height: NOT fixed.** The kick is 12.5-13.5 m/s by A's and C's measure (run 6: 13.6-14.2), so the 1.09 s hold barely moved it. **B's kick ∝ charge² law is falsified as built,** or the hold/charge did not do what was planned. 4 of 5 passes hit the underside of the road deck that crosses over the landing, 1.73 s after the lip, about 16.8 m up; his height (about 7.8 m) passes under it. One pass landed (his "it landed").
+- **The fall after landing (his "next turn"):** pass 5 touched down 6 m off the line with 11° of slip, at 492 km/h against a target of 375. The line pull went to full lock (203 at −1.00) within 0.3 s; it spun, and roll passed 90°. A landing-recovery law is missing: rejoin gently, with no full-lock line pull just after touchdown.
+- **The ride got worse away from the lips:** nose p2p median 5.1° against run 6's 3.0° by the same code; pitch at 2-10 Hz 0.078° against 0.026°. Only the run-ups calmed. Item 4 (F1's drift gains on straights) did not fix the twerk. Channel 213 is not in the record (E).
+- **Pace:** 1.24-1.26 times the target over rows 1,500-5,500 (run 6: 1.36-1.39). Faster, cause not read. Lap 547.4 s with 6 put-backs.
+- **Order for the next session (L, after 16:00), lean, one pane each:**
+  1. B: **the jack.** Read script_jumpjack against the record: the charge actually reached, the force law, whether the hold ended on plan. Then size the kick to his height, below the deck. P measures run 7's kick by P's own measure, so the units match his 4.1-6.3.
+  2. B: **landing recovery:** after touchdown, cap the steer and the line-pull rate for about 0.5 s, and take the speed down toward the target before the turn.
+  3. B and E: **the ride:** E records 213; B splits 211-213 and finds what made the straights worse.
+  4. **Pace:** what sets the AI's drive (the fixed force against skill), from "Collated 05:1x".
