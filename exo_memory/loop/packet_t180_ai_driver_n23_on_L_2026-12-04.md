@@ -106,3 +106,16 @@ NEXT: chair sends item 6 to E (with B) now; E rings one line before the launch
 
 OUTPUT → NEXT: changed — the run shows the AI floats nose-up on every flight and reaches two lips slow; it is not a landing-timing problem first.
 NEXT: chair dispatches C, B, E and P items 1-4 at once when this ring lands; item 5 waits on all four
+
+## Collated 01:2x (L): the slow lips (P, `handback/p-l291-slow-lips-P_2026-12-04.md`, git-blob e8eafb8c, read)
+- **The car loses it in the banked corner before each ramp, not on the climb.** On #3 (twice) and #5, it drops 160-240 km/h there, sliding 6-21° at 5-9 g with the gas at 0.6-1.0. On the ramp it then gains faster than he did (2.28 against 1.63 g at #3).
+- **The profile adds to it at #3:** the corner target, model × 0.65, is 26% over his speed there (522 against 414).
+- **At #5 the target was under his speed** (506 against 554) and the car slid anyway, with the steer command sawing every 0.15-0.3 s.
+
+## Ruled 01:2x (L): item 4b, for the same run as item 5
+- **P builds a profile whose target is capped at his own 21 Aug speed, row by row** (the target is the lower of the two). The flight rows and lip floors are unchanged, and labels only. It is offline, with the reader check and the twin.
+- **Why:** P's own separating test. If car 1 still slides at his speed in the corners before #3 and #5, the cause is the car (grip or the line law), not the profile.
+- **Not in this run:** the steer sawing at #5 is B's to read after the run, with the tyre slip if the harness can record it (P §0 item 2).
+
+OUTPUT → NEXT: changed — the slow lips are the corners before the ramps, so item 5 runs on a his-speed-capped profile, to separate the car from the profile.
+NEXT: chair sends P item 4b when the B, C and E rings are in
