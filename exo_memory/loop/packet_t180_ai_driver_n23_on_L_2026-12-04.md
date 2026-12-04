@@ -209,3 +209,13 @@ NEXT: chair sends B §3.1-§3.3 and C the read of B §1 when this ring lands; E 
 
 OUTPUT → NEXT: changed — the wing flew the wrong value, so run 3 pins it and proves the pin before it counts.
 NEXT: chair dispatches B (pin + start line) and C (run 3's lines) when this ring lands; E's check launch when B rings
+
+## Collated 02:5x (L): B's pin (`handback/p-l291-pin-B_2026-12-04.md`, git-blob df7cb78a, read §0)
+- Car `C:\consonance-scratch\b-l291\pin\b_d691_t180_ai\`. Exactly two files differ from run 2's car (whole-tree sha256 compare):
+  - `setup.ini` [WING_1] MIN = MAX = DEFAULT = −2 (e3d2e86b…);
+  - the script, with 14 added lines for the start line (f660b6d7…).
+- Tests are green on the pinned car. Driver commit ab17b4a6 is local.
+- **Whether the pin holds the wing is inferred.** E's check launch decides it: go only on the start line reading "-2 … (nil: false)".
+- C's run-3 lines are not in yet. Ruled: **E's check launch goes now**, since it is a check, not a scored run. Run 3 waits on C's commit of its lines.
+
+NEXT: E check launch with pin\ now; run 3 when C's lines are committed and the start line reads −2
