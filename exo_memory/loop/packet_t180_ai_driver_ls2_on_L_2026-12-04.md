@@ -83,3 +83,15 @@ NEXT: E runs the check and run 6 when A, P and C part B are in; B builds item 7 
 
 OUTPUT → NEXT: changed — his plan replaces the no-jack test: speed by turbine at −3/−4 is the lever C's sim already shows clears.
 NEXT: chair sends C the −3/−4 window first, then P and B on C's number; E runs the check and run 6 when B's car and P's file are in
+
+## Collated 03:3x (L): items 1, 2, 4 and 5 in; C (the −3/−4/−5 window) is owed
+- **A** (`handback/p-l292-ls2-track-A_2026-12-04.md`, git-blob 9590bc01, read):
+  - The landing face's top along his line is 1.36 m below the lip, 174.4 m on, for C's clearance.
+  - D's lane does not fit L-S2, so the pit line exits **box 1**, its direction cited from his ghost, the grid and P. The gate passes with the pair and is red without it.
+  - His car keeps box 0.
+- **P:** the profile (f285f3fd4) and the turbine read: not recorded in his replays.
+- **E:** heat channels logged; suite 205/205.
+- **B:** the car at +2 (to be re-pinned at C's value) and the steer read: no code link between thrust and steer.
+- **Owed:** C's −3/−4/−5 window, then P's raised run-up and B's ground turbine on it. C has 8 queued messages, and its part-B scorer for the old run 6 is now superseded.
+
+NEXT: C commits the window; P and B build on it; E checks and launches run 6
