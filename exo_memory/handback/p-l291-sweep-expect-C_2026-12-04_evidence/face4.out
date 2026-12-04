@@ -1,0 +1,60 @@
+d 3, b 0.3, ease 0; record margin at -2 (proxy - b - edge): -1.59 -1.87 -2.31 -1.74 -2.21 -2.52
+sim miss at -2, pass by pass: 0.27 0.41 0.27 0.26 0.35 0.31
+N -2: margin -1.59 -1.87 -2.31 -1.74 -2.21 -2.52 | min -2.52 mean -2.04 max -1.59 | clear 0 of 6
+N -1: margin -1.17 -1.44 -1.86 -1.29 -1.80 -2.07 | min -2.07 mean -1.61 max -1.17 | clear 0 of 6
+N  0: margin -0.74 -0.99 -1.38 -0.82 -1.35 -1.63 | min -1.63 mean -1.15 max -0.74 | clear 0 of 6
+N  1: margin -0.28 -0.51 -0.86 -0.33 -0.85 -1.17 | min -1.17 mean -0.67 max -0.28 | clear 0 of 6
+N  2: margin 0.19 -0.03 -0.40 0.15 -0.38 -0.67 | min -0.67 mean -0.19 max 0.19 | clear 2 of 6
+N  3: margin 0.70 0.49 0.14 0.68 0.15 -0.18 | min -0.18 mean 0.33 max 0.70 | clear 5 of 6
+N  4: margin 1.27 1.06 0.70 1.24 0.70 0.37 | min 0.37 mean 0.89 max 1.27 | clear 6 of 6
+
+d 3, b 0, ease 0; record margin at -2 (proxy - b - edge): -1.29 -1.57 -2.01 -1.44 -1.91 -2.22
+sim miss at -2, pass by pass: 0.27 0.41 0.27 0.26 0.35 0.31
+N -2: margin -1.29 -1.57 -2.01 -1.44 -1.91 -2.22 | min -2.22 mean -1.74 max -1.29 | clear 0 of 6
+N -1: margin -0.87 -1.14 -1.56 -0.99 -1.50 -1.77 | min -1.77 mean -1.31 max -0.87 | clear 0 of 6
+N  0: margin -0.44 -0.69 -1.08 -0.52 -1.05 -1.33 | min -1.33 mean -0.85 max -0.44 | clear 0 of 6
+N  1: margin 0.02 -0.21 -0.56 -0.03 -0.55 -0.87 | min -0.87 mean -0.37 max 0.02 | clear 1 of 6
+N  2: margin 0.49 0.27 -0.10 0.45 -0.08 -0.37 | min -0.37 mean 0.11 max 0.49 | clear 3 of 6
+N  3: margin 1.00 0.79 0.44 0.98 0.45 0.12 | min 0.12 mean 0.63 max 1.00 | clear 6 of 6
+N  4: margin 1.57 1.36 1.00 1.54 1.00 0.67 | min 0.67 mean 1.19 max 1.57 | clear 6 of 6
+
+d 3, b 0.6, ease 0; record margin at -2 (proxy - b - edge): -1.89 -2.17 -2.61 -2.04 -2.51 -2.82
+sim miss at -2, pass by pass: 0.27 0.41 0.27 0.26 0.35 0.31
+N -2: margin -1.89 -2.17 -2.61 -2.04 -2.51 -2.82 | min -2.82 mean -2.34 max -1.89 | clear 0 of 6
+N -1: margin -1.47 -1.74 -2.16 -1.59 -2.10 -2.37 | min -2.37 mean -1.91 max -1.47 | clear 0 of 6
+N  0: margin -1.04 -1.29 -1.68 -1.12 -1.65 -1.93 | min -1.93 mean -1.45 max -1.04 | clear 0 of 6
+N  1: margin -0.58 -0.81 -1.16 -0.63 -1.15 -1.47 | min -1.47 mean -0.97 max -0.58 | clear 0 of 6
+N  2: margin -0.11 -0.33 -0.70 -0.15 -0.68 -0.97 | min -0.97 mean -0.49 max -0.11 | clear 0 of 6
+N  3: margin 0.40 0.19 -0.16 0.38 -0.15 -0.48 | min -0.48 mean 0.03 max 0.40 | clear 3 of 6
+N  4: margin 0.97 0.76 0.40 0.94 0.40 0.07 | min 0.07 mean 0.59 max 0.97 | clear 6 of 6
+
+d 2.5, b 0.3, ease 0; record margin at -2 (proxy - b - edge): -1.56 -1.86 -2.22 -1.73 -2.13 -2.50
+sim miss at -2, pass by pass: 0.26 0.43 0.19 0.28 0.26 0.32
+N -2: margin -1.56 -1.86 -2.22 -1.73 -2.13 -2.50 | min -2.50 mean -2.00 max -1.56 | clear 0 of 6
+N -1: margin -1.16 -1.44 -1.77 -1.31 -1.69 -2.07 | min -2.07 mean -1.57 max -1.16 | clear 0 of 6
+N  0: margin -0.74 -1.01 -1.29 -0.84 -1.26 -1.64 | min -1.64 mean -1.13 max -0.74 | clear 0 of 6
+N  1: margin -0.26 -0.51 -0.79 -0.35 -0.77 -1.18 | min -1.18 mean -0.64 max -0.26 | clear 0 of 6
+N  2: margin 0.19 -0.05 -0.33 0.11 -0.29 -0.68 | min -0.68 mean -0.17 max 0.19 | clear 2 of 6
+N  3: margin 0.72 0.48 0.21 0.66 0.22 -0.20 | min -0.20 mean 0.35 max 0.72 | clear 5 of 6
+N  4: margin 1.26 1.02 0.76 1.20 0.76 0.35 | min 0.35 mean 0.89 max 1.26 | clear 6 of 6
+
+d 3.5, b 0.3, ease 0; record margin at -2 (proxy - b - edge): -1.58 -1.95 -2.30 -1.73 -2.25 -2.51
+sim miss at -2, pass by pass: 0.25 0.50 0.25 0.25 0.36 0.30
+N -2: margin -1.58 -1.95 -2.30 -1.73 -2.25 -2.51 | min -2.51 mean -2.05 max -1.58 | clear 0 of 6
+N -1: margin -1.15 -1.52 -1.84 -1.30 -1.81 -2.08 | min -2.08 mean -1.62 max -1.15 | clear 0 of 6
+N  0: margin -0.75 -1.10 -1.36 -0.83 -1.36 -1.63 | min -1.63 mean -1.17 max -0.75 | clear 0 of 6
+N  1: margin -0.26 -0.58 -0.85 -0.32 -0.87 -1.17 | min -1.17 mean -0.67 max -0.26 | clear 0 of 6
+N  2: margin 0.21 -0.12 -0.38 0.14 -0.39 -0.66 | min -0.66 mean -0.20 max 0.21 | clear 2 of 6
+N  3: margin 0.74 0.42 0.17 0.70 0.13 -0.18 | min -0.18 mean 0.33 max 0.74 | clear 5 of 6
+N  4: margin 1.29 0.98 0.73 1.26 0.70 0.39 | min 0.39 mean 0.89 max 1.29 | clear 6 of 6
+
+d 3, b 0.3, ease 1.8; record margin at -2 (proxy - b - edge): -1.59 -1.87 -2.31 -1.74 -2.21 -2.52
+sim miss at -2, pass by pass: 0.27 0.41 0.27 0.26 0.35 0.31
+N -2: margin -1.59 -1.87 -2.31 -1.74 -2.21 -2.52 | min -2.52 mean -2.04 max -1.59 | clear 0 of 6
+N -1: margin -1.07 -1.32 -1.73 -1.17 -1.67 -1.96 | min -1.96 mean -1.49 max -1.07 | clear 0 of 6
+N  0: margin -0.56 -0.79 -1.17 -0.62 -1.13 -1.41 | min -1.41 mean -0.95 max -0.56 | clear 0 of 6
+N  1: margin -0.03 -0.23 -0.57 -0.06 -0.58 -0.87 | min -0.87 mean -0.39 max -0.03 | clear 0 of 6
+N  2: margin 0.51 0.33 -0.01 0.50 0.01 -0.30 | min -0.30 mean 0.17 max 0.51 | clear 4 of 6
+N  3: margin 1.08 0.90 0.59 1.10 0.56 0.26 | min 0.26 mean 0.75 max 1.10 | clear 6 of 6
+N  4: margin 1.70 1.54 1.24 1.73 1.19 0.87 | min 0.87 mean 1.38 max 1.73 | clear 6 of 6
+
