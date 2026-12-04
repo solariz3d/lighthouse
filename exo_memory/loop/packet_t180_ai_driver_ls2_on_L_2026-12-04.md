@@ -270,3 +270,4 @@ NEXT: E check launch then run 6 now; the librarian asks him which car version th
   2. B: **landing recovery:** after touchdown, cap the steer and the line-pull rate for about 0.5 s, and take the speed down toward the target before the turn.
   3. B and E: **the ride:** E records 213; B splits 211-213 and finds what made the straights worse.
   4. **Pace:** what sets the AI's drive (the fixed force against skill), from "Collated 05:1x".
+- **05:40, his last word tonight:** it makes everything up to the jump. It needs to be faster: "almost too heavy and scared on the brake". Item 4 (pace) gains a braking read: where it brakes against his brake-on rows (P's 13 corners), the 30 m/s² DROP_MS2 against his real deceleration, and how hard. Pace moves up beside the jack.
