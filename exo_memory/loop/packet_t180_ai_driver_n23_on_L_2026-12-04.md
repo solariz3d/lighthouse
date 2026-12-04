@@ -44,3 +44,15 @@ The lap id is lap-row.js's, given when the chair opens the lap. The librarian do
 - Every hand-back says what was checked and what was inferred, and ends with `NEXT:`.
 
 NEXT: chair dispatches items 1-5 to P, A, B, E and C at once; the librarian collates each ring; item 6 waits on all five
+
+## Ruled 00:4x (L): the run uses P's runup-1 profile (`handback/p-l291-n23-profile-P_2026-12-04.md`, git-blob 352eab68, read)
+- **The file:** `C:\consonance-scratch\p-l291\n23\n23_driven_lips_bank_runup1_L.csv` (sha256 5848418e…), with the AI line `n23_ai_line_L.csv` (sha256 edc64aca…).
+- **Why:**
+  - On the recipe's file (fc705ee2…), the AI reaches #3 at 525.8 km/h and #5 at 444.4. C's windows are 534-590 and 571-631 (`handback/p-l291-n23-registration-C_2026-12-04.md` §1). By C's §3 VOID rule, both passes would be void and the run would score #6 alone.
+  - With runup 1, the rows before the lips read 561.9 and 601.0, and the other six lips are unchanged.
+  - P measured #5's ramp mesh straight; the brake was the profile reading his car running off the ramp's end as a crest.
+- **Kept knowingly:** #8 still brakes on a real crest (about 327 km/h at its lip against his 406). #8 is not one of the scored flights.
+- **C's registration stands** as written (§3, N1-N4, VOID rules). Its risk note for E and B is carried to item 6: a PAST pass on #3 or #6 may crash and tow.
+
+OUTPUT → NEXT: changed — the recipe's own file would void two of the three scored flights, so the run takes the runup-1 file.
+NEXT: chair passes this ruling to A and E when their rings land, and item 6 waits on A, B and E
