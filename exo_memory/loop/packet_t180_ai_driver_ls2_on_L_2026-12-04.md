@@ -118,3 +118,21 @@ NEXT: librarian asks him −3 at 820 or +2 at 600; B builds the turbine law now
 - **Both options are built:** P, two run-ups (600 and 820 at the lip); B, two pinned copies (+2 and −3) with the turbine law; C, part B for both. E runs the one he picks.
 
 NEXT: E runs his pick when its car, file and lines are in
+
+## Ruled 03:4x (L): neither speed option is reachable; run 6 is the jack run (C §A7, git-blob 222c59a2, read)
+- The run-up from the hairpin's exit to the lip is **199 m, from 315 km/h**.
+  - With no press the AI reaches the lip at 468 km/h (his 450). With his press, core and afterburner (+1.2 g), it reaches 521.
+  - 600 at the lip needs 5.2 g over that straight; 820 needs 11.3 g. **Neither −3/820 nor +2/600 is reachable on L-S2.** The hairpin's grip sets the exit speed, not the power.
+- At 468-521 km/h with no jack: −3, +2 and +4 all fall short. **+5 at about 515 with the afterburner** is inside his band only on a knife edge (margin 0.01-1.05 m, alpha to −1.5 against −1.6). C registers it as a coin toss.
+- **His own method at 452 is the jack**, on all six passes. So the jack is the lever, as C's part A said.
+- **Ruled:**
+  - The 600/820 builds stop: P's two raised run-ups and B's two pins.
+  - **Run 6 is the jack run:**
+    - B finishes item 7 (carout-jack, under way);
+    - C gives the stabilizer that keeps his band with his kick (4.1-6.3 m/s) at his lip speed, and registers run 6's lines;
+    - P's capped landing-1 pair at his speed, with the skill from the reader check;
+    - the ground turbine law follows after, for lap pace, not for this jump.
+  - The +5 coin toss is not run: a jack run tests his own method, and a coin toss tests the sim's edge.
+
+OUTPUT → NEXT: changed — the straight is too short for any speed answer, so run 6 becomes the jack run.
+NEXT: chair stops the 600/820 builds and dispatches B (finish the jack), C (stabilizer and lines with the jack) and P (the capped pair) when this ring lands
