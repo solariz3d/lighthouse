@@ -229,3 +229,27 @@ NEXT: E check launch with pin\ now; run 3 when C's lines are committed and the s
 - **Then the librarian brings him where it broke and a call**: stay on N2-3, or go to TH per D's order (N2-3 → TH → L-S4 flick).
 
 NEXT: chair sends E the restore check and hand-back now; A scores when E rings
+
+## Collated 03:1x (L): run 3 (E `p-l291-run3-E` 63458934; A `p-l291-run3-score-A` 9e0fdd4d; both read)
+- **The pin held:** WING_1 read −2 at the start and on every air line. Restored SAME/SAME by the harness after his manual close.
+- **Car 1 never got past #1** (furthest row 3,774; no registered jump reached).
+  - On all 6 passes it met #1's far face (a near-vertical road face) at 0.77-0.81 s, the face's top 0.3 m under the car's centre, nose about 10° down, losing 106-245 km/h.
+  - At row 3,770 the car is 3.3-4.2 m under its lip: about 1 m higher than run 2 (−4.5 to −5.2 m), against run 1's +2.6 to +3.6 m at stabilizer 6.
+  - A infers it needs somewhat under a metre more.
+- **Alpha's peak after the lip** is 4.88-5.99°: inside his band on 4 of 6, briefly over on 2. Run 2's was 6.96-8.07°. So the hold at −2 does what C built it for, and the car still does not clear. **Staying in his alpha band is not enough at #1.**
+- **The lip pitch rate** is −50.3 to −57.7°/s in C's window, against run 1's −35.9 to −43.2. C's registered reading for that: the lip state and the ground run-up.
+- J1a FAILS 0 of 6. J1b fits the sim's swing with no +1° (6 of 6).
+- **A §5, checked here and not as A read it:** E's replaced commit 5795a88b7 is NOT in main's history (`git merge-base --is-ancestor 5795a88b7 HEAD` → no). E's amend replaced it, so a push does not carry it. The one track name in unpushed history is the librarian's (3c561e04b), fixed forward in 3fdb33747; no rewrite, by his word (fc93f3b94).
+
+## Ruled 03:1x (L): one cheap sweep at #1, then N2-3 or TH
+- The figures: −5 to −2 (3 steps) raised the car about 1.1 m at row 3,770, and 6 sat about 7 m above −2. So under a metre more is about 1-3 steps up.
+- **The sweep:** stabilizer **−1, 0 and +1**, each on its own pinned copy (B, `pinwing.js`). Each is one short launch, capped just past the first #1 pass (first lip at ~61 s; CAP_S ~100). E runs them, with the check line read on each.
+- **Before it, C states from its sim** the expected band share at #3, #5 and #6 for −1, 0 and +1 (its §4 table extended), and what clears #1 by its sim, so a value that clears #1 but breaks the band is seen in advance.
+- **A scores each** with its own `height.js`: clearance of #1's face, and alpha's peak.
+- **Then:**
+  - If a value clears #1 with alpha in his band, run 4 goes at full length at that value.
+  - If none clears, N2-3 is parked: the lip state is the work, and that is a bigger lap. The next lap moves to TH, per D's order.
+  - He hears the result either way.
+
+OUTPUT → NEXT: changed — the hold works, but the band is not enough at #1; three cheap launches decide whether N2-3 stays.
+NEXT: chair dispatches C (sim expectations) and B (three pinned copies) when this ring lands; E runs the sweep when both ring
