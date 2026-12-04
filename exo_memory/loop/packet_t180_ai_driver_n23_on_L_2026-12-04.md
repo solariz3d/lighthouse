@@ -179,3 +179,16 @@ NEXT: chair sends B §3.1-§3.3 and adds the amended cases to C's read, when C's
 
 OUTPUT → NEXT: changed — the scoring gains a reader with no stake in the hold, at C's own flag.
 NEXT: chair sends B its §3 now; C reads the amended cases when B rings; E launches run 2 when C's read is in
+
+## Ruled 02:0x (L): B's second merge stop (`handback/p-l291-merge2-B_2026-12-04.md`, git-blob e4e55db4, read §0 and §3)
+- **Done and green:**
+  - airtest is 96/0 on carout-pitch, carout-land and carout-air. On land plus the module with no hold, exactly the six amended cases go red.
+  - seeds_land 15/15; C's mutants on the merged car 21/21. The merged script is unchanged (bae796e6…).
+- **§3.1 YES:** settletest and towtest take airtest's guarded module line. B's diagnostic copies with that one line read 29/0 and 24/0, so no case changes.
+- **§3.2 YES:** seeds_air reports the 9 old-block seeds as RETIRED on a car carrying the module (counted and printed, as fxtest does). Their code now lives in C's module, which C's mutants cover. The five that still have a driver line get the new-form seeds B lists.
+  - B's "airtest catches all five" is inferred by hand. **The run of seeds_air decides it.** Any survivor is a stop, not an amendment.
+- **§3.3:** then seeds_air on carout-pitch (B expects 39/39 caught, 9 retired), then the commit.
+- **C reads the six amended cases** (B §1) and the five new seeds, at the same time as B's run.
+
+OUTPUT → NEXT: changed — two more tests needed only the module line, and the old seeds retire with the rule they tested; the run still waits on seeds_air and C's read.
+NEXT: chair sends B §3.1-§3.3 and C the read of B §1 when this ring lands; E launches run 2 when both are green
