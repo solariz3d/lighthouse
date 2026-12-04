@@ -193,3 +193,13 @@ NEXT: E check launch then run 6 now; the librarian asks him which car version th
   - (a) steer held at zero, with a yaw-rate damp, over the last stretch before the lip;
   - (b) the jack's charge sized to his kick.
   P reads the speed loss row by row. C then.
+
+## Collated 04:1x (L): too slow is the gear (P `p-l292-run6-speed-P`, git-blob f7a7bf19, read §0)
+- **97.4% of the lost time is the car not reaching its target,** at full gas and no brake, on 5,029 of 5,137 rows. The target and the 30 m/s² braking take under 3%.
+- **The AI is in gear 6 on every frame, 0-429 km/h** (the driver owns the gear: `OWNED_GEAR`). He shifts 1 to 5 and never uses 6.
+  - At 200-249 km/h the AI turns 3,416 rpm against his 7,309, and pulls 2.9 m/s² against his 17.1. His drive is 2-6 times the AI's.
+- **Ruled:**
+  - B: a gear law from his own shifts (car 0's S lines: 2-3 at 200-299 km/h, 3-4 at 300-399, 4-5 at 400-499, 5 above 500), within the head's rpm formula (P's question).
+  - Tests: a seeded shift test.
+  - It goes in the next car with the yaw and jack fixes.
+  - The fixed gear-6 hold came with the gear hold of 12-03 (F1, an oval at 200-540 km/h, where gear 6 fit). On L-S2's slow corners it chokes the car.
