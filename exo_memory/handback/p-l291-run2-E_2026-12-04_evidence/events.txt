@@ -1,0 +1,41 @@
+# n23-run2 record (local, C:/consonance-scratch/e-n23/runs/n23-run2/rec, 34 MB, 9 chunks): E lines by car and kind
+      1 -1 end
+      1 -1 start_try
+      1 -1 started
+      1 0 spawn
+      1 0 stall
+    315 1 collision
+    180 1 landing
+    180 1 takeoff
+      7 1 stall
+      6 1 stall_end
+      3 1 teleport
+      1 1 teleport_spent
+# the start, stall, teleport and end lines (t car kind info)
+0.496 -1 start_try result=true
+11.013 0 stall moved_m=0.000
+11.013 1 stall moved_m=0.575
+11.063 -1 started 
+13.016 1 stall_end stalled_s=12.019
+76.608 1 teleport held_s=0.005;signal=p209=8;n=1;ok=true
+87.212 1 stall moved_m=0.595
+89.214 1 stall_end stalled_s=12.028
+160.370 1 stall moved_m=0.592
+162.371 1 stall_end stalled_s=12.020
+227.110 1 teleport held_s=0.004;signal=p209=8;n=2;ok=true
+237.544 1 stall moved_m=0.595
+239.549 1 stall_end stalled_s=12.028
+302.738 1 teleport held_s=0.004;signal=p209=8;n=3;ok=true
+313.718 1 stall moved_m=1.508
+315.720 1 stall_end stalled_s=12.034
+380.869 1 stall moved_m=0.644
+384.873 1 stall_end stalled_s=14.032
+450.169 1 teleport_spent held_s=0.005;signal=p209=8;max=3
+452.020 1 stall moved_m=18.791
+472.001 -1 end reason=stalled
+# car 0
+4606 S samples, largest move from its first sample 0.00141421 m
+0 collision events on car 0
+# S t range and A lines
+0.136 471.979 
+106730

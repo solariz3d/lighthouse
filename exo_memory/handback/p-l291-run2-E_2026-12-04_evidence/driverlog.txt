@@ -1,0 +1,98 @@
+T-180 local AI: drives by the speed profile from car data t180_profile_<N2-3>.csv (32217 rows, closed, skill 0.65)
+T-180 local AI: pit line from car data t180_pit_<N2-3>.csv (598 rows)
+T-180 local AI: pace sweep from car data t180_pace_sweep.txt: base 0.65, step 0.05, max 0.65 (the AI level alone gives 0.77)
+T-180 local AI: pace sweep, lap 1, skill 0.65
+T-180 local AI: steering range R 3 from STEERING_RANGE (nil: false); the air steer writes s x 90 x R / 180
+T-180 local AI: released in gear 6 at 0.00 s after the start
+T-180 local AI: leaves its box along the pit line, from pit row 316 (4.2 m off it) to the merge at row 391
+T-180 local AI: merged from the pit line at pit row 391
+T-180 local AI: flick -0.010 from 30.5 m before the lip at row 3636, 553 km/h
+T-180 local AI: air control from row 3647: landing row 3806, 1.001 s to it, slope -7.25 deg, bank 0.00 deg (none); steering range 3; stabilizer (WING_1) -5; alpha 0.36 deg, pitch hold aim 3.5 in -1.6..5.6
+T-180 local AI: flight from row 3647 ended at row 3844 after 1.32 s, contact (body)
+T-180 local AI: flick -0.010 from 14.6 m before the lip at row 4037, 271 km/h
+T-180 local AI: air control from row 4036: landing row 4162, 1.675 s to it, slope -5.46 deg, bank 4.71 deg (rays); steering range 3; stabilizer (WING_1) -5; alpha -31.96 deg, pitch hold aim 3.5 in -1.6..5.6
+T-180 local AI: flight from row 4036 ended at row 4165 after 1.60 s, contact
+T-180 local AI: stuck (off the line) at row 4208; no tow to row 4208 (its road is 38 m above the car); held for the game's reset
+T-180 local AI: hold from row 4208 past 10 s with no release; 209 = 8, a teleport to the pits is asked for
+T-180 local AI: put back by the game at row 32090 (moved 2458 m, reset counter rose)
+T-180 local AI: justJumped with no reset and no move (0.00 m) near row 32090; not a put-back
+T-180 local AI: settled after 0.63 s, 0.02 m above the road (still for 0.50 s)
+T-180 local AI: a car is within 15 m ahead of the box; waiting
+T-180 local AI: drives off from the box at row 32091 (waited 10.0 s)
+T-180 local AI: leaves its box along the pit line, from pit row 316 (4.2 m off it) to the merge at row 391
+T-180 local AI: merged from the pit line at pit row 391
+T-180 local AI: flick -0.010 from 30.3 m before the lip at row 3636, 548 km/h
+T-180 local AI: air control from row 3647: landing row 3806, 1.011 s to it, slope -7.25 deg, bank 0.00 deg (none); steering range 3; stabilizer (WING_1) -5; alpha 0.32 deg, pitch hold aim 3.5 in -1.6..5.6
+T-180 local AI: flight from row 3647 ended at row 3860 after 1.35 s, contact
+T-180 local AI: flick -0.010 from 23.4 m before the lip at row 4037, 428 km/h
+T-180 local AI: air control from row 4036: landing row 4162, 1.065 s to it, slope -5.46 deg, bank -28.34 deg (rays); steering range 3; stabilizer (WING_1) -5; alpha -17.32 deg, pitch hold aim 3.5 in -1.6..5.6
+T-180 local AI: flight from row 4036 ended at row 4239 after 1.69 s, contact (body)
+T-180 local AI: stuck (no ground) at row 4274; no tow to row 4274 (its road is 22 m above the car); held for the game's reset
+T-180 local AI: put back by the game at row 32090 (moved 2418 m, reset counter rose)
+T-180 local AI: settled after 1.08 s, 0.03 m above the road (still for 0.50 s)
+T-180 local AI: a car is within 15 m ahead of the box; waiting
+T-180 local AI: drives off from the box at row 32091 (waited 10.0 s)
+T-180 local AI: leaves its box along the pit line, from pit row 316 (4.2 m off it) to the merge at row 391
+T-180 local AI: merged from the pit line at pit row 391
+T-180 local AI: flick -0.010 from 29.9 m before the lip at row 3636, 546 km/h
+T-180 local AI: air control from row 3646: landing row 3806, 1.020 s to it, slope -7.25 deg, bank 0.00 deg (none); steering range 3; stabilizer (WING_1) -5; alpha 0.21 deg, pitch hold aim 3.5 in -1.6..5.6
+T-180 local AI: flight from row 3646 ended at row 3822 after 1.24 s, contact (body)
+T-180 local AI: flick -0.010 from 12.2 m before the lip at row 4037, 222 km/h
+T-180 local AI: air control from row 4036: landing row 4162, 2.079 s to it, slope -5.46 deg, bank 6.08 deg (rays); steering range 3; stabilizer (WING_1) -5; alpha -13.94 deg, pitch hold aim 3.5 in -1.6..5.6
+T-180 local AI: flight from row 4036 ended at row 4120 after 1.39 s, contact
+T-180 local AI: air control from row 4122: landing row 4162, 0.764 s to it, slope -5.46 deg, bank 0.65 deg (rays); steering range 3; stabilizer (WING_1) -5; alpha -11.11 deg, pitch hold aim 3.5 in -1.6..5.6
+T-180 local AI: flight from row 4122 ended at row 4122 after 0.01 s, contact
+T-180 local AI: air control from row 4125: landing row 4162, 0.711 s to it, slope -5.46 deg, bank 0.38 deg (rays); steering range 3; stabilizer (WING_1) -5; alpha -9.88 deg, pitch hold aim 3.5 in -1.6..5.6
+T-180 local AI: flight from row 4125 ended at row 4127 after 0.04 s, contact
+T-180 local AI: air control from row 4133: landing row 4162, 0.608 s to it, slope -5.46 deg, bank -0.83 deg (rays); steering range 3; stabilizer (WING_1) -5; alpha -0.50 deg, pitch hold aim 3.5 in -1.6..5.6
+T-180 local AI: flight from row 4133 ended at row 4133 after 0.01 s, contact
+T-180 local AI: air control from row 4140: landing row 4162, 0.503 s to it, slope -5.46 deg, bank -0.96 deg (rays); steering range 3; stabilizer (WING_1) -5; alpha 9.14 deg, pitch hold aim 3.5 in -1.6..5.6
+T-180 local AI: stuck (off the line) at row 4153; no tow to row 3882 (its road is 35 m above the car); held for the game's reset
+T-180 local AI: flight from row 4140 ended at row 4176 after 0.87 s, contact
+T-180 local AI: hold from row 4153 past 10 s with no release; 209 = 8, a teleport to the pits is asked for
+T-180 local AI: put back by the game at row 32090 (moved 2437 m, reset counter rose)
+T-180 local AI: settled after 0.64 s, 0.02 m above the road (still for 0.50 s)
+T-180 local AI: a car is within 15 m ahead of the box; waiting
+T-180 local AI: drives off from the box at row 32091 (waited 10.0 s)
+T-180 local AI: leaves its box along the pit line, from pit row 316 (4.2 m off it) to the merge at row 391
+T-180 local AI: merged from the pit line at pit row 391
+T-180 local AI: flick -0.010 from 30.3 m before the lip at row 3636, 551 km/h
+T-180 local AI: air control from row 3646: landing row 3806, 1.011 s to it, slope -7.25 deg, bank 0.00 deg (none); steering range 3; stabilizer (WING_1) -5; alpha 0.11 deg, pitch hold aim 3.5 in -1.6..5.6
+T-180 local AI: flight from row 3646 ended at row 3815 after 1.37 s, contact (body)
+T-180 local AI: stuck (no ground) at row 3977; no tow to row 3977 (its road is 14 m above the car); held for the game's reset
+T-180 local AI: hold from row 3977 past 10 s with no release; 209 = 8, a teleport to the pits is asked for
+T-180 local AI: put back by the game at row 32090 (moved 2357 m, reset counter rose)
+T-180 local AI: justJumped with no reset and no move (0.00 m) near row 32090; not a put-back
+T-180 local AI: settled after 0.64 s, 0.02 m above the road (still for 0.50 s)
+T-180 local AI: a car is within 15 m ahead of the box; waiting
+T-180 local AI: drives off from the box at row 32091 (waited 10.0 s)
+T-180 local AI: leaves its box along the pit line, from pit row 316 (4.2 m off it) to the merge at row 391
+T-180 local AI: merged from the pit line at pit row 391
+T-180 local AI: flick -0.010 from 29.5 m before the lip at row 3636, 535 km/h
+T-180 local AI: air control from row 3646: landing row 3806, 1.039 s to it, slope -7.25 deg, bank 0.00 deg (none); steering range 3; stabilizer (WING_1) -5; alpha 0.33 deg, pitch hold aim 3.5 in -1.6..5.6
+T-180 local AI: flight from row 3646 ended at row 3892 after 1.61 s, contact (body)
+T-180 local AI: flick -0.010 from 20.9 m before the lip at row 4037, 382 km/h
+T-180 local AI: air control from row 4036: landing row 4162, 1.206 s to it, slope -5.46 deg, bank -3.71 deg (rays); steering range 3; stabilizer (WING_1) -5; alpha 16.68 deg, pitch hold aim 3.5 in -1.6..5.6
+T-180 local AI: stuck (off the line) at row 4210; towing to row 4210
+T-180 local AI: flight from row 4036 ended at row 4241 after 2.06 s, contact (body)
+T-180 local AI: tow ended at row 4210, the car was put back by the game
+T-180 local AI: put back by the game at row 32090 (moved 2385 m, reset counter rose)
+T-180 local AI: not settled after 2.00 s (roll -4.9, pitch 2.8 deg, 0.3 km/h, roll rate 1, yaw rate 0, pitch rate -0 deg/s); holding
+T-180 local AI: settled after 2.20 s, 0.03 m above the road (still for 0.50 s)
+T-180 local AI: a car is within 15 m ahead of the box; waiting
+T-180 local AI: drives off from the box at row 32091 (waited 10.0 s)
+T-180 local AI: leaves its box along the pit line, from pit row 316 (4.3 m off it) to the merge at row 391
+T-180 local AI: merged from the pit line at pit row 391
+T-180 local AI: flick -0.010 from 30.2 m before the lip at row 3636, 551 km/h
+T-180 local AI: air control from row 3647: landing row 3806, 1.006 s to it, slope -7.25 deg, bank 0.00 deg (none); steering range 3; stabilizer (WING_1) -5; alpha 0.23 deg, pitch hold aim 3.5 in -1.6..5.6
+T-180 local AI: flight from row 3647 ended at row 3808 after 1.28 s, contact (body)
+T-180 local AI: flick -0.010 from 5.4 m before the lip at row 4037, 99 km/h
+T-180 local AI: air control from row 4038: landing row 4162, 7.715 s to it, slope -5.46 deg, bank 4.11 deg (rays); steering range 3; stabilizer (WING_1) -5; alpha 11.35 deg, pitch hold aim 3.5 in -1.6..5.6
+T-180 local AI: stuck (off the line) at row 4045; no tow to row 3882 (its road is 33 m above the car); held for the game's reset
+T-180 local AI: flight from row 4038 ended at row 4047 after 0.49 s, contact
+T-180 local AI: flight from row 4049 ended at row 4057 after 1.16 s, contact
+T-180 local AI: flight from row 4058 ended at row 4058 after 0.50 s, contact
+T-180 local AI: flight from row 4058 ended at row 4058 after 0.13 s, contact
+T-180 local AI: flight from row 4058 ended at row 4056 after 0.57 s, contact
+T-180 local AI: flight from row 4052 ended at row 4050 after 0.30 s, contact
+T-180 local AI: hold from row 4045 past 10 s with no release; 209 = 8, a teleport to the pits is asked for

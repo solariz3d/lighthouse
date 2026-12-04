@@ -1,0 +1,15 @@
+# inputs, read before the place
+bae796e69bb80f1160b2fc0862c695ece83664f63b1da153b2000c00aa2beb38 car copy data/script_opponent.lua
+81e1d3ae4d4607a15260505700af1eea571d3bfc2a58e9cbfbb32a8f37df253f car copy data/t180_airpitch.lua
+4f9482d30a92b2c7484428210206562c84357fc9cbea279fbe7870760ab47e4e car copy data/aero.ini
+9f62ade547afb38d9df5bd1c2b2d9e1bce4b9d52378fcc1376502e1189a1d1ce car copy data/t180_profile.lua
+f53dfff890e95bf6f5a006af4901eab3d2ccf808cc21ecf1ac19fb26935526a6 car copy data/t180_pace_sweep.txt
+car copy vs B's pitch car (diff -rq):
+Only in e-n23/car2/b_d691_t180_ai/data: t180_pace_sweep.txt
+files: B 142, copy 143; samecopy: 142 files, 0 differ
+sweep: base=0.65 step=0.05 max=0.65 
+f39a4369dfabb8ea83b0c040f336a12f555af26ce52b210a768c47f63baa102a P's capped twin; columns: 9 ; lines 32218; CR bytes 0
+the car's reader on the twin: n23_capped_his_L.csv: READ n=32217 closed=true
+e90df22ee16ca2c5062a9e157ca6635abc04f216840993af72222fc290408517 A's pit pair
+2f68e7a8c5382ab5dff8ab2c5a633a1fec179ec1e8beaa0c5420b562410c7940 the app, scratch clone 2a97bdf; in placed.done.json: 1 match
+41a2b6c2a48033fa n23-run.cmd
