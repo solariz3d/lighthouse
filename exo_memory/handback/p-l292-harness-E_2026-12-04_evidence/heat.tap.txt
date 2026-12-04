@@ -1,0 +1,65 @@
+TAP version 13
+# \# heat mutants: applied 5 / caught 5 / NOT APPLIED 0
+# Subtest: heatIsRecordedForEachCar
+ok 1 - heatIsRecordedForEachCar
+  ---
+  duration_ms: 559.3544
+  type: 'test'
+  ...
+# Subtest: noPhysicsStateReadsNull
+ok 2 - noPhysicsStateReadsNull
+  ---
+  duration_ms: 610.1946
+  type: 'test'
+  ...
+# Subtest: theFourAreTheLastColumns
+ok 3 - theFourAreTheLastColumns
+  ---
+  duration_ms: 626.4364
+  type: 'test'
+  ...
+# Subtest: seeded fault turns heatIsRecordedForEachCar red: the core heat not recorded
+ok 4 - seeded fault turns heatIsRecordedForEachCar red: the core heat not recorded
+  ---
+  duration_ms: 618.2308
+  type: 'test'
+  ...
+# Subtest: seeded fault turns heatIsRecordedForEachCar red: core and frame swapped
+ok 5 - seeded fault turns heatIsRecordedForEachCar red: core and frame swapped
+  ---
+  duration_ms: 593.3928
+  type: 'test'
+  ...
+# Subtest: seeded fault turns heatIsRecordedForEachCar red: damage 18 read from the publishing gate only
+ok 6 - seeded fault turns heatIsRecordedForEachCar red: damage 18 read from the publishing gate only
+  ---
+  duration_ms: 576.9489
+  type: 'test'
+  ...
+# Subtest: seeded fault turns noPhysicsStateReadsNull red: no physics state written as 0
+ok 7 - seeded fault turns noPhysicsStateReadsNull red: no physics state written as 0
+  ---
+  duration_ms: 544.8236
+  type: 'test'
+  ...
+# Subtest: seeded fault turns heatIsRecordedForEachCar red: a heat column dropped from the header
+ok 8 - seeded fault turns heatIsRecordedForEachCar red: a heat column dropped from the header
+  ---
+  duration_ms: 500.2751
+  type: 'test'
+  ...
+# Subtest: mutation tally
+ok 9 - mutation tally
+  ---
+  duration_ms: 0.6361
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4711.3942

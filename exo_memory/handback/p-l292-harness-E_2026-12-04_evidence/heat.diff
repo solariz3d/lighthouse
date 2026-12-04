@@ -1,0 +1,299 @@
+commit 5a135d31227817f1a4ea44e68e77dd89e7bc4faf
+Author: pane E <pane-e@localhost>
+Date:   Fri Dec 4 03:30:56 2026 -0600
+
+    harness: the car's damage (channels 18, 19) and jet heat (21 core, 22 frame) in every sample line
+    
+    Seat: pane E (laptop L). A ground turbine for the AI would need a heat governor, so the
+    heat must be in the record. The app writes the four last in every S and A line, for
+    every car, as it writes channels 8, 9 and 12 ('na' where there is no physics state),
+    so every older column keeps its place; read286 reads them and still reads every older
+    format (V8: 49 a sample, ending at st3). heat.test.js drives the whole app on a
+    stand-in SDK with known values for both cars and reads its record back: 3 checks, 5
+    seeded faults caught; red before the change. read286.test.js: the full line gains the
+    four and each older format is cut 4 more (its own rule); check286's dropped-column
+    seed re-anchored on the new last column. Suite 205/205 on L.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01BrUMzLkygy9dKY2kzBfeC6
+
+diff --git a/harness/harness/e_l286_harness/e_l286_harness.lua b/harness/harness/e_l286_harness/e_l286_harness.lua
+index b81011c..228ac76 100644
+--- a/harness/harness/e_l286_harness/e_l286_harness.lua
++++ b/harness/harness/e_l286_harness/e_l286_harness.lua
+@@ -19,7 +19,7 @@ local STALL_S = runIni:get('RUN', 'STALL_S', 30)
+ if RUN_ID == '' or DRIVER == '' then return nil end
+ 
+ -- the record's columns; tools/read286.js holds the same two literals and tools/check286.js checks they are equal
+-local SAMPLE_COLS = 't,car,spline,prog_m,x,y,z,kmh,gear,rpm,gas,brake,clutch,steer,ai,wout,coll,lk0,lk1,lk2,lk3,vt0,vt1,vt2,vt3,ground,lat,hdg,vdir,p200,p201,p202,p203,p204,p205,p206,p207,p208,p209,pitch,roll,c8,c9,p210,c12,st0,st1,st2,st3'
++local SAMPLE_COLS = 't,car,spline,prog_m,x,y,z,kmh,gear,rpm,gas,brake,clutch,steer,ai,wout,coll,lk0,lk1,lk2,lk3,vt0,vt1,vt2,vt3,ground,lat,hdg,vdir,p200,p201,p202,p203,p204,p205,p206,p207,p208,p209,pitch,roll,c8,c9,p210,c12,st0,st1,st2,st3,c18,c19,c21,c22'
+ local EVENT_COLS = 't,car,kind,spline,prog_m,x,y,z,info'
+ 
+ local SAMPLE_EVERY = 0.1   -- s
+@@ -250,7 +250,11 @@ local function sampleCar(i, car, kind)
+     -- channel 12, as 8 and 9: written by the car's own script, for every car, 'na' where there is no physics state
+     chanAll and f3(chanAll[12]) or 'na',
+     -- each wheel's suspension travel (CSP's wheel state), in every line, so the every-frame A lines carry it
+-    f6(w[0].suspensionTravel), f6(w[1].suspensionTravel), f6(w[2].suspensionTravel), f6(w[3].suspensionTravel) }, '\t'))
++    f6(w[0].suspensionTravel), f6(w[1].suspensionTravel), f6(w[2].suspensionTravel), f6(w[3].suspensionTravel),
++    -- channels 18 and 19 (the car script's damage) and 21 and 22 (its jet's heat: the core, the frame), as 8, 9 and 12: for every car,
++    -- 'na' where there is no physics state. Last in the line, so every older column keeps its place
++    chanAll and f3(chanAll[18]) or 'na', chanAll and f3(chanAll[19]) or 'na',
++    chanAll and f3(chanAll[21]) or 'na', chanAll and f3(chanAll[22]) or 'na' }, '\t'))
+ end
+ 
+ local function watchCar(i, car, dt)
+diff --git a/harness/tools/check286.test.js b/harness/tools/check286.test.js
+index 44e7b82..b610a26 100644
+--- a/harness/tools/check286.test.js
++++ b/harness/tools/check286.test.js
+@@ -17,8 +17,8 @@ const MUTANTS = [
+   ['a misspelled FolderID', 'ac.FolderID.ScriptOrigin', 'ac.FolderID.ScriptOrign'],
+   ['a stray )', "local function now() return (sim.time - tLoad) / 1000 end", "local function now() return (sim.time - tLoad)) / 1000 end"],
+   ['an unterminated string', "push('H\\trun\\t' .. RUN_ID)", "push('H\\trun\\t .. RUN_ID)"],
+-  // the literal now ends at st3 (each wheel's suspension travel), so the same fault drops it
+-  ['a dropped sample column', ',st2,st3\'\nlocal EVENT_COLS', ',st2\'\nlocal EVENT_COLS'],
++  // the literal now ends at c22 (the jet's frame heat, after st0..st3 and channels 18, 19 and 21), so the same fault drops it
++  ['a dropped sample column', ',c21,c22\'\nlocal EVENT_COLS', ',c21\'\nlocal EVENT_COLS'],
+   // written with f6 (to the micrometre) since %.3f rounded the travel to whole millimetres
+   ['a misspelled suspensionTravel', 'f6(w[3].suspensionTravel)', 'f6(w[3].suspensionTravell)'],
+   ['a misspelled getCarPhysics for every car', 'local phAll = ac.getCarPhysics(i)', 'local phAll = ac.getCarPhysic(i)'],
+diff --git a/harness/tools/heat.test.js b/harness/tools/heat.test.js
+new file mode 100644
+index 0000000..13f05df
+--- /dev/null
++++ b/harness/tools/heat.test.js
+@@ -0,0 +1,128 @@
++// heat.test.js: THE CAR'S DAMAGE AND JET HEAT IN THE RECORD (pane E). The car's own script publishes its damage on car-physics channels 18
++// and 19 and its jet's heat on 21 (core) and 22 (frame); the app writes all four in every sample line (S and A), for every car, as it
++// writes channels 8, 9 and 12: 'na' where a car has no physics state. A ground turbine for the AI would need a heat governor, so the heat
++// must be in the record before one is built.
++//
++// The whole app, unchanged, is driven frame by frame on a stand-in for CSP's SDK (as teleport.test.js does), with known values on the four
++// channels for both cars; its saved record is then read back through read286.js, so the app's header, its sample line and the reader are
++// checked together. Seeded faults are exact strings in the app that must occur once (else NOT APPLIED).
++'use strict';
++const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), os = require('os'), path = require('path');
++const { execFileSync } = require('child_process');
++const R = require('./read286.js');
++const APP = path.join(__dirname, '../harness/e_l286_harness/e_l286_harness.lua');
++const RUNNER = path.join(__dirname, 'luarun.ps1');
++const SRC = fs.readFileSync(APP, 'utf8').replace(/\r\n/g, '\n');
++const DRIVER = 'E HEAT AI';
++
++function lua(code) {
++  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'heat-')), 'run.lua');
++  fs.writeFileSync(f, code);
++  const out = execFileSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', RUNNER, f], { encoding: 'utf8' });
++  if (/LUA ERROR/.test(out)) throw new Error(out);
++  return out;
++}
++
++// the stand-in SDK: two cars parked, the session started at the first frame; each car's channels come from CH[i], or no physics state at
++// all where NOPHYS[i] is set
++const PRELUDE = `
++FAKE = { saved = {} }
++local function V(x, y, z) return { x = x, y = y, z = z } end
++vec3 = V
++script = {}
++local function wheel() return { loadK = 1, surfaceValidTrack = true, suspensionTravel = 0 } end
++local function mkcar(ai) return { splinePosition = 0, position = V(0, 0, 0), lapCount = 0, previousLapTimeMs = 0,
++  wheels = { [0] = wheel(), wheel(), wheel(), wheel() }, wheelsOutside = 0, gear = 1, gas = 0, brake = 0, clutch = 0, steer = 0, rpm = 0,
++  speedKmh = 0, collisionDepth = 0, collidedWith = 0, look = V(0, 0, 1), velocity = V(0, 0, 0), up = V(0, 1, 0),
++  isAIControlled = ai, aiLevel = 0.9, aiAggression = 0, pitTransform = { position = V(0, 0, 0) }, isInPit = true, isInPitlane = true } end
++FAKE.cars = { [0] = mkcar(false), mkcar(true) }
++SIM = { time = 0, isOnlineRace = false, carsCount = 2, isSessionStarted = false, isLive = true, trackLengthM = 0 }
++INI = { ID = 'HEAT', DRIVER = '${DRIVER}', OUT_DIR = 'C:/fake/rec', LAPS = 1, CAP_S = 900, STALL_S = 30 }
++ac = {
++  FolderID = { ScriptOrigin = 1 }, SpawnSet = { Start = 'START', Pits = 'PIT', HotlapStart = 'HOTLAP_START', TimeAttack = 'TIME_ATTACK' },
++  getFolder = function () return 'C:/fake/app' end,
++  INIConfig = { load = function () return { get = function (self, s, k, d) local v = INI[k]; if v == nil then return d end; return v end } end },
++  getSim = function () return SIM end,
++  getCar = function (i) return FAKE.cars[i] end,
++  getDriverName = function (i) if i == 1 then return '${DRIVER}' end; return 'him' end,
++  getCarID = function (i) return 'car' .. i end,
++  getPatchVersion = function () return 'stand-in' end, getPatchVersionCode = function () return 0 end,
++  getTrackID = function () return 'stand-in' end, getTrackLayout = function () return '' end,
++  hasTrackSpline = function () return false end,
++  worldCoordinateToTrack = function () return V(0, 0, 0) end,
++  getCarPhysics = function (i) if NOPHYS[i] then return nil end; return { scriptControllerInputs = CH[i] } end,
++  tryToStart = function () SIM.isSessionStarted = true; return true end,
++  tryToPause = function () return true end,
++  shutdownAssettoCorsa = function () end,
++  onCarCollision = function () return {} end,
++}
++physics = { raycastTrack = function () return 1 end, allowed = function () return true end, teleportCarTo = function () end }
++io = { fileExists = function () return true end, createDir = function () end, dirExists = function () return true end,
++  -- the record's chunks only: the app also saves a write probe (probe.tmp) before its first chunk
++  save = function (name, data) if tostring(name):match('rec_%d+%.tsv$') then FAKE.saved[#FAKE.saved + 1] = data end; return true end }
++`;
++// 7 s at 60 frames a second, from load: past the app's 5 s record chunk, so its samples are saved
++const DRIVE = `
++for k = 0, 420 do
++  SIM.time = k * 1000 / 60
++  if script.update then script.update(1 / 60) end
++end
++return table.concat(FAKE.saved)
++`;
++const lt = (o) => '{' + Object.entries(o).map(([k, v]) => `[${k}] = ${v}`).join(', ') + '}';
++function drive(src, ch, nophys = {}) {
++  const code = `CH = { [0] = ${lt(ch[0])}, ${lt(ch[1])} }\nNOPHYS = ${lt(nophys)}\n${PRELUDE}\n${src}\n${DRIVE}`;
++  const out = lua(code), d = fs.mkdtempSync(path.join(os.tmpdir(), 'heat-rec-'));
++  fs.writeFileSync(path.join(d, 'rec_0000.tsv'), out.replace(/\r\n/g, '\n').replace(/\n*$/, '\n'));
++  return R.readRecord(d);
++}
++// the car's own values: car 1 publishes (channel 200 = 1) and its jet is hot; car 0, his, has a cooler jet and less damage
++const HOT = { 0: { 18: 0.05, 19: 0.06, 21: 101.5, 22: 55.25 }, 1: { 200: 1, 209: 1, 18: 0.31, 19: 0.32, 21: 612.5, 22: 340.25 } };
++const heat = (s) => [s.c18, s.c19, s.c21, s.c22];
++
++const CHECKS = {
++  // every sample of each car carries its own four values, core (21) and frame (22) in their own columns
++  heatIsRecordedForEachCar: (src) => {
++    const r = drive(src, HOT);
++    for (const car of [0, 1]) {
++      const sm = r.S.filter((s) => s.car === car);
++      assert.ok(sm.length >= 2, `car ${car}: ${sm.length} samples`);
++      for (const s of sm) assert.deepStrictEqual(heat(s), [HOT[car][18], HOT[car][19], HOT[car][21], HOT[car][22]], `car ${car} at ${s.t}`);
++    }
++  },
++  // a car with no physics state reads null in all four (written 'na'), and the other car's values are unchanged
++  noPhysicsStateReadsNull: (src) => {
++    const r = drive(src, HOT, { 0: 'true' });
++    for (const car of [0, 1]) assert.ok(r.S.filter((x) => x.car === car).length >= 2, `car ${car}: too few samples`);
++    for (const s of r.S.filter((x) => x.car === 0)) assert.deepStrictEqual(heat(s), [null, null, null, null], `car 0 at ${s.t}`);
++    for (const s of r.S.filter((x) => x.car === 1)) assert.deepStrictEqual(heat(s), [0.31, 0.32, 612.5, 340.25], `car 1 at ${s.t}`);
++  },
++  // the header names the four last, after the suspension travel, so every older column keeps its place
++  theFourAreTheLastColumns: (src) => {
++    const r = drive(src, HOT);
++    assert.deepStrictEqual(r.H.cols_S.split(',').slice(-8), ['st0', 'st1', 'st2', 'st3', 'c18', 'c19', 'c21', 'c22']);
++  },
++};
++for (const [name, fn] of Object.entries(CHECKS)) test(name, () => fn(SRC));
++
++// seeded faults on the app: [name, exact string, replacement, the check that must turn red]
++const MUTANTS = [
++  ['the core heat not recorded', "chanAll and f3(chanAll[21]) or 'na',", "'na',", 'heatIsRecordedForEachCar'],
++  ['core and frame swapped', "chanAll and f3(chanAll[21]) or 'na', chanAll and f3(chanAll[22]) or 'na'", "chanAll and f3(chanAll[22]) or 'na', chanAll and f3(chanAll[21]) or 'na'", 'heatIsRecordedForEachCar'],
++  ['damage 18 read from the publishing gate only', "chanAll and f3(chanAll[18]) or 'na'", "pubOk and f3(chan[18]) or 'na'", 'heatIsRecordedForEachCar'],
++  ['no physics state written as 0', "chanAll and f3(chanAll[19]) or 'na'", "f3(chanAll and chanAll[19])", 'noPhysicsStateReadsNull'],
++  ['a heat column dropped from the header', ",c18,c19,c21,c22'", ",c18,c19,c21'", 'heatIsRecordedForEachCar'],
++];
++const tally = { applied: 0, caught: 0, notApplied: 0 };
++for (const [name, a, b, check] of MUTANTS) {
++  test(`seeded fault turns ${check} red: ${name}`, () => {
++    const n = SRC.split(a).length - 1;
++    if (n !== 1) { tally.notApplied++; assert.fail(`NOT APPLIED (${n})`); }
++    tally.applied++;
++    let red = false;
++    try { CHECKS[check](SRC.replace(a, () => b)); } catch (e) { red = true; }
++    if (red) tally.caught++;
++    assert.ok(red, `not caught: ${name}`);
++  });
++}
++test('mutation tally', () => { console.log(`# heat mutants: applied ${tally.applied} / caught ${tally.caught} / NOT APPLIED ${tally.notApplied}`); assert.strictEqual(tally.notApplied, 0); assert.strictEqual(tally.caught, MUTANTS.length); });
+diff --git a/harness/tools/read286.js b/harness/tools/read286.js
+index 7083bb7..8afe7d0 100644
+--- a/harness/tools/read286.js
++++ b/harness/tools/read286.js
+@@ -9,7 +9,7 @@
+ // - the end line's reason, or NO END LINE.
+ 'use strict';
+ const fs = require('fs'), path = require('path');
+-const SAMPLE_COLS = 't,car,spline,prog_m,x,y,z,kmh,gear,rpm,gas,brake,clutch,steer,ai,wout,coll,lk0,lk1,lk2,lk3,vt0,vt1,vt2,vt3,ground,lat,hdg,vdir,p200,p201,p202,p203,p204,p205,p206,p207,p208,p209,pitch,roll,c8,c9,p210,c12,st0,st1,st2,st3'.split(',');
++const SAMPLE_COLS = 't,car,spline,prog_m,x,y,z,kmh,gear,rpm,gas,brake,clutch,steer,ai,wout,coll,lk0,lk1,lk2,lk3,vt0,vt1,vt2,vt3,ground,lat,hdg,vdir,p200,p201,p202,p203,p204,p205,p206,p207,p208,p209,pitch,roll,c8,c9,p210,c12,st0,st1,st2,st3,c18,c19,c21,c22'.split(',');
+ // records written before the heading columns (27 columns) still read, by their own header
+ const SAMPLE_COLS_V1 = SAMPLE_COLS.slice(0, 27);
+ // and records written before the published channels (29 columns); a channel written 'na' (not published) reads null
+@@ -24,7 +24,9 @@ const SAMPLE_COLS_V5 = SAMPLE_COLS.slice(0, 43);
+ const SAMPLE_COLS_V6 = SAMPLE_COLS.slice(0, 44);
+ // and records written before each wheel's suspension travel st0..st3 (45 columns)
+ const SAMPLE_COLS_V7 = SAMPLE_COLS.slice(0, 45);
+-const KNOWN_S = [SAMPLE_COLS, SAMPLE_COLS_V7, SAMPLE_COLS_V6, SAMPLE_COLS_V5, SAMPLE_COLS_V4, SAMPLE_COLS_V3, SAMPLE_COLS_V2, SAMPLE_COLS_V1];
++// records written before channels 18, 19, 21 and 22 (the car's damage and its jet's heat): 49 a sample, ending at st3
++const SAMPLE_COLS_V8 = SAMPLE_COLS.slice(0, 49);
++const KNOWN_S = [SAMPLE_COLS, SAMPLE_COLS_V8, SAMPLE_COLS_V7, SAMPLE_COLS_V6, SAMPLE_COLS_V5, SAMPLE_COLS_V4, SAMPLE_COLS_V3, SAMPLE_COLS_V2, SAMPLE_COLS_V1];
+ const EVENT_COLS = 't,car,kind,spline,prog_m,x,y,z,info'.split(',');
+ const RECOVER_S = 20, RECOVER_M = 20;
+ 
+@@ -95,7 +97,7 @@ function measure(rec) {
+   return out;
+ }
+ 
+-module.exports = { SAMPLE_COLS, SAMPLE_COLS_V1, SAMPLE_COLS_V2, SAMPLE_COLS_V3, SAMPLE_COLS_V4, SAMPLE_COLS_V5, SAMPLE_COLS_V6, SAMPLE_COLS_V7, EVENT_COLS, readRecord, measure };
++module.exports = { SAMPLE_COLS, SAMPLE_COLS_V1, SAMPLE_COLS_V2, SAMPLE_COLS_V3, SAMPLE_COLS_V4, SAMPLE_COLS_V5, SAMPLE_COLS_V6, SAMPLE_COLS_V7, SAMPLE_COLS_V8, EVENT_COLS, readRecord, measure };
+ 
+ if (require.main === module) {
+   const dir = process.argv[2];
+diff --git a/harness/tools/read286.test.js b/harness/tools/read286.test.js
+index f3463fe..4b037bb 100644
+--- a/harness/tools/read286.test.js
++++ b/harness/tools/read286.test.js
+@@ -6,10 +6,11 @@ const R = require('./read286.js');
+ const H = (laps = 3) => [`H\trun\tFX`, `H\tcols_S\t${R.SAMPLE_COLS.join(',')}`, `H\tcols_E\t${R.EVENT_COLS.join(',')}`, `H\tai_line\ttrue`,
+   `H\tsettings\tLAPS=${laps};CAP_S=600;STALL_S=30`, `C\t0\tcar0\tP\tfalse\t-1\t-1`, `C\t1\tcar1\tE L286 AI\ttrue\t0.9\t0`];
+ // the sample gained hdg and vdir (the chassis heading and the velocity's direction), then the ten published channels p200..p209,
+-// then pitch and roll, then channels 8 and 9, then channel 210, then channel 12, then each wheel's suspension travel st0..st3. Each
+-// test below that cuts an older format from the end of S cuts 4 more since st0..st3 were added (the rule: a format is the prefix)
++// then pitch and roll, then channels 8 and 9, then channel 210, then channel 12, then each wheel's suspension travel st0..st3, then
++// channels 18, 19, 21 and 22 (the car's damage and its jet's heat). Each test below that cuts an older format from the end of S cuts 4
++// more since st0..st3 were added, and 4 more again since the heat channels were (the rule: a format is the prefix)
+ const PUB = [1, 0.8, 0, -0.1, 400, 12, 0.5, 0, 0.9, 1];
+-const S = (t, car, prog) => ['S', t, car, 0.5, prog, 1, 2, 3, 100, 3, 9000, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0.2, 0, 90, 88, ...PUB, 4.5, -2, 0.7, 5200, 6, 0.25, 0.11, 0.12, 0.13, 0.14].join('\t');
++const S = (t, car, prog) => ['S', t, car, 0.5, prog, 1, 2, 3, 100, 3, 9000, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0.2, 0, 90, 88, ...PUB, 4.5, -2, 0.7, 5200, 6, 0.25, 0.11, 0.12, 0.13, 0.14, 0.31, 0.32, 612.5, 340.25].join('\t');
+ const E = (t, car, kind, prog, inf) => ['E', t, car, kind, 0.5, prog, 1, 2, 3, inf].join('\t');
+ function fixture(chunks) { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'r286-')); chunks.forEach((c, k) => fs.writeFileSync(path.join(d, `rec_${String(k).padStart(4, '0')}.tsv`), c.join('\n') + '\n')); return d; }
+ 
+@@ -34,36 +35,41 @@ test('1 lap asked and none done gives completion 0', () => { const m = R.measure
+ test('an off-road with no progress after it is not recovered', () => { const m = R.measure(R.readRecord(fixture([[...H(1), E(10, 1, 'offroad', 500, 'after_s=1'), E(12, 1, 'offroad_end', 505, 'off_s=3'), S(13, 1, 506), S(30, 1, 510)]]))); assert.strictEqual(m.cars[0].offroads[0].recovered, false); });
+ test('refuses an empty folder', () => assert.throws(() => R.readRecord(fixture([])), /empty record/));
+ test('refuses a missing chunk', () => { const d = fixture(GOOD()); fs.unlinkSync(path.join(d, 'rec_0001.tsv')); assert.throws(() => R.readRecord(d), /missing chunk/); });
+-test('refuses a sample one column short', () => assert.throws(() => R.readRecord(fixture([[...H(), S(1, 1, 0).split('\t').slice(0, -1).join('\t')]])), /sample has 48 columns/));
++test('refuses a sample one column short', () => assert.throws(() => R.readRecord(fixture([[...H(), S(1, 1, 0).split('\t').slice(0, -1).join('\t')]])), /sample has 52 columns/));
+ test('a record written before the heading columns (27 a sample) still reads', () => {
+   const h = H(1); h[1] = `H\tcols_S\t${R.SAMPLE_COLS_V1.join(',')}`;
+-  const old = S(1, 1, 0).split('\t').slice(0, -22).join('\t');
++  const old = S(1, 1, 0).split('\t').slice(0, -26).join('\t');
+   const rec = R.readRecord(fixture([[...h, old, E(60, 1, 'lap', 1491, 'lap=1;ms=59000'), E(61, -1, 'end', 0, 'reason=laps')]]));
+   assert.strictEqual(rec.S.length, 1); assert.strictEqual(rec.S[0].lat, 0); assert.strictEqual(rec.S[0].hdg, undefined);
+-  assert.throws(() => R.readRecord(fixture([[...h, S(1, 1, 0)]])), /sample has 49 columns, want 27/);
++  assert.throws(() => R.readRecord(fixture([[...h, S(1, 1, 0)]])), /sample has 53 columns, want 27/);
+ });
+ test('the heading columns are read', () => { const rec = R.readRecord(fixture(GOOD())); assert.strictEqual(rec.S[0].hdg, 90); assert.strictEqual(rec.S[0].vdir, 88); });
+ test('the published channels are read', () => { const rec = R.readRecord(fixture(GOOD())); assert.strictEqual(rec.S[0].p200, 1); assert.strictEqual(rec.S[0].p204, 400); assert.strictEqual(rec.S[0].p209, 1); });
+-// the channels now sit before pitch, roll, c8, c9, p210, c12 and st0..st3, so the na values go into the ten columns ending ten from the end
+-test('a channel written na reads null, not 0', () => { const s = S(1, 1, 0).split('\t'); for (let k = s.length - 20; k < s.length - 10; k++) s[k] = 'na';
++// the channels now sit before pitch, roll, c8, c9, p210, c12, st0..st3 and c18..c22, so the na values go into the ten columns ending
++// fourteen from the end
++test('a channel written na reads null, not 0', () => { const s = S(1, 1, 0).split('\t'); for (let k = s.length - 24; k < s.length - 14; k++) s[k] = 'na';
+   const rec = R.readRecord(fixture([[...H(1), s.join('\t')]])); assert.strictEqual(rec.S[0].p200, null); assert.strictEqual(rec.S[0].p207, null); });
+ test('a record written before the published channels (29 a sample) still reads', () => { const h = H(1); h[1] = `H\tcols_S\t${R.SAMPLE_COLS_V2.join(',')}`;
+-  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -20).join('\t')]])); assert.strictEqual(rec.S[0].vdir, 88); assert.strictEqual(rec.S[0].p200, undefined); });
++  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -24).join('\t')]])); assert.strictEqual(rec.S[0].vdir, 88); assert.strictEqual(rec.S[0].p200, undefined); });
+ test('pitch and roll are read', () => { const rec = R.readRecord(fixture(GOOD())); assert.strictEqual(rec.S[0].pitch, 4.5); assert.strictEqual(rec.S[0].roll, -2); });
+ test('a record written before pitch and roll (39 a sample) still reads', () => { const h = H(1); h[1] = `H\tcols_S\t${R.SAMPLE_COLS_V3.join(',')}`;
+-  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -10).join('\t')]])); assert.strictEqual(rec.S[0].p209, 1); assert.strictEqual(rec.S[0].pitch, undefined); });
++  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -14).join('\t')]])); assert.strictEqual(rec.S[0].p209, 1); assert.strictEqual(rec.S[0].pitch, undefined); });
+ test('channels 8 and 9 are read', () => { const rec = R.readRecord(fixture(GOOD())); assert.strictEqual(rec.S[0].c8, 0.7); assert.strictEqual(rec.S[0].c9, 5200); });
+ test('a record written before channels 8 and 9 (41 a sample) still reads', () => { const h = H(1); h[1] = `H\tcols_S\t${R.SAMPLE_COLS_V4.join(',')}`;
+-  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -8).join('\t')]])); assert.strictEqual(rec.S[0].roll, -2); assert.strictEqual(rec.S[0].c8, undefined); });
++  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -12).join('\t')]])); assert.strictEqual(rec.S[0].roll, -2); assert.strictEqual(rec.S[0].c8, undefined); });
+ test('channel 210 is read', () => { const rec = R.readRecord(fixture(GOOD())); assert.strictEqual(rec.S[0].p210, 6); });
+ test('a record written before channel 210 (43 a sample) still reads', () => { const h = H(1); h[1] = `H\tcols_S\t${R.SAMPLE_COLS_V5.join(',')}`;
+-  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -6).join('\t')]])); assert.strictEqual(rec.S[0].c9, 5200); assert.strictEqual(rec.S[0].p210, undefined); });
++  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -10).join('\t')]])); assert.strictEqual(rec.S[0].c9, 5200); assert.strictEqual(rec.S[0].p210, undefined); });
+ test('channel 12 is read', () => { const rec = R.readRecord(fixture(GOOD())); assert.strictEqual(rec.S[0].c12, 0.25); });
+ test('a record written before channel 12 (44 a sample) still reads', () => { const h = H(1); h[1] = `H\tcols_S\t${R.SAMPLE_COLS_V6.join(',')}`;
+-  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -5).join('\t')]])); assert.strictEqual(rec.S[0].p210, 6); assert.strictEqual(rec.S[0].c12, undefined); });
++  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -9).join('\t')]])); assert.strictEqual(rec.S[0].p210, 6); assert.strictEqual(rec.S[0].c12, undefined); });
+ test('each wheel\'s suspension travel is read', () => { const rec = R.readRecord(fixture(GOOD())); assert.deepStrictEqual([rec.S[0].st0, rec.S[0].st1, rec.S[0].st2, rec.S[0].st3], [0.11, 0.12, 0.13, 0.14]); });
+ test('a record written before suspension travel (45 a sample) still reads', () => { const h = H(1); h[1] = `H\tcols_S\t${R.SAMPLE_COLS_V7.join(',')}`;
+-  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -4).join('\t')]])); assert.strictEqual(rec.S[0].c12, 0.25); assert.strictEqual(rec.S[0].st0, undefined); });
++  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -8).join('\t')]])); assert.strictEqual(rec.S[0].c12, 0.25); assert.strictEqual(rec.S[0].st0, undefined); });
++test('the damage and heat channels 18, 19, 21 and 22 are read', () => { const rec = R.readRecord(fixture(GOOD()));
++  assert.deepStrictEqual([rec.S[0].c18, rec.S[0].c19, rec.S[0].c21, rec.S[0].c22], [0.31, 0.32, 612.5, 340.25]); });
++test('a record written before the heat channels (49 a sample) still reads', () => { const h = H(1); h[1] = `H\tcols_S\t${R.SAMPLE_COLS_V8.join(',')}`;
++  const rec = R.readRecord(fixture([[...h, S(1, 1, 0).split('\t').slice(0, -4).join('\t')]])); assert.strictEqual(rec.S[0].st3, 0.14); assert.strictEqual(rec.S[0].c21, undefined); });
+ test('an in-flight A line is read apart, and the S samples are unchanged', () => {
+   const a = 'A' + S(1.05, 1, 0).slice(1);
+   const rec = R.readRecord(fixture([[...H(1), S(1, 1, 0), a, S(1.1, 1, 0)]]));
