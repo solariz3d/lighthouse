@@ -203,3 +203,16 @@ NEXT: E check launch then run 6 now; the librarian asks him which car version th
   - Tests: a seeded shift test.
   - It goes in the next car with the yaw and jack fixes.
   - The fixed gear-6 hold came with the gear hold of 12-03 (F1, an oval at 200-540 km/h, where gear 6 fit). On L-S2's slow corners it chokes the car.
+
+## Collated 04:1x (2) (L): run 6 scored (A `p-l292-run6-score-A`, git-blob c046f261, read §0-§1); his three findings hold in the record
+- **Too high:** the AI's kick is **13.6-14.2 m/s**, against his 3.95-6.25 (2.2-3.6 times). Its peak is 16.1-16.2 m over its lip (his is about 7.8 m), and its air time 1.90-2.00 s (his 1.41-1.64). It clears, but does not land (A §2).
+- **Yaw:** over the last 1 s before the lip, the yaw rate swings −62 to +52°/s, **changing sign 9-10 times**, with the steer within ±0.025 and the heading within ±5°. At the lip it jumps to −50 and −58°/s with the steer at 0. By contact the heading has turned 62-71°. His ghost: ±3.5°/s, and 0.9° over the flight.
+  - The librarian's inference: **that pre-lip yaw oscillation at about 5 Hz with the wheel still is a plausible body of his "twerking"**, from the car side, not the driver. Candidates: the head's wheel-steer controller (`STEER_CONTROLLER_MODEL`, `script_wheelsteerctrlr*.lua`) or active suspension acting on the AI car, and the head's suspension files (B §3). B checks this; it is not claimed.
+- **Too slow:** gear 6 on 100% of samples over 100 km/h, at a median 3,878 rpm against his 7,065; top speed 429 against his 527. The pace would be about 122-125 s a lap.
+- **New and good:** the lip pitch rate is now **+1.4 and −6.1°/s** (R6-3 "fails" as registered, −65..−40). The jack removed the steep nose-down at the lip that stopped N2-3.
+- **Ruled, the next car (B), offline:**
+  1. the gear law from his shifts;
+  2. the jack's charge sized to his kick, 4-6 m/s (on the head, force is proportional to charge, so a shorter hold);
+  3. find the yaw source: the wheel-steer controller, active suspension or suspension files on the AI car, against the F1 run 3 reference (carout-sweep), and the jack's yaw at release;
+  4. a yaw damp before the lip only if (3) shows the driver can reach it.
+  - C refits its lines on the new car. The version question (v0.12.0) stays open with him.
