@@ -584,3 +584,11 @@ NEXT: chair sends P item 1 now (offline, scratch, by 23:00 or left half-done wit
 - His handoff: https://claude.ai/artifact/Rv8Q8P5bCyvRRZ4etMQTSs, and `loop/handoff_t180_2026-12-02-D.md` "Added 22:0x".
 OUTPUT → NEXT: unchanged — the lap stops; one push is owed.
 NEXT: chair sends B and E the push to the private repo when either is free before 23:00, else at the next session's start; P rings the bank column or a stop note by 23:00.
+
+## Collated 22:0x: the L-S4 bank column (P, `handback/p-d693-p1ls4-P_2026-12-03.md` §7, at 8c4806bc6, git-blob 04f90eda); and B's driver push (private repo 68ed01a2, read back)
+- **`ls4_driven_lips_bank_D.csv`** (sha256 a49dcb4f…, scratch only): a tenth column, `bank_deg`, in the air script's own roll convention. The first nine columns are byte-equal to bbe7c148. Air rows carry their landing row's bank.
+- **Checked against the road mesh:** median 1.13°, p99 5.99° over 9,392 rows; within 3.0° at all five landings. Jump 1 lands on −14.1° (mesh −11.1), the size and sign of C's "about −8 to −13".
+- **P's correction to the order:** the ordered source, his wheels' up, was wrong at the very rows the air script reads (off 7.9-10.5° at four landings). The reason: at touch-down his fronts land first and the rears sit 0.6-1.4 m up for 60-180 ms, so that frame's up is the car's attitude, not the road. The column uses the road instead. A reader for it is in scratch (7 tests, mutants 11/11). The air script does not read it yet; that is next session's.
+- **B's driver push:** `github.com/solariz3d/t180-ai-driver` main = 68ed01a2 (ls-remote). 49 files under `driver/` and the CHANGELOG. No .csv, .ini or .kn5. 0 hits for the track names in the local key (checked by me). E's harness push is pending.
+OUTPUT → NEXT: unchanged — the bank source exists for next session; E's push is the last item tonight.
+NEXT: chair has E push harness/ on top of 68ed01a2 with scans and a read-back when it can finish before 23:00; next session's first lap reads Ruled 21:5x items 2-4 with P's bank column.
