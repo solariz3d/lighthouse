@@ -182,3 +182,14 @@ NEXT: E check launch then run 6 now; the librarian asks him which car version th
 ## 04:0x (L): his word, practice sessions from now on (`briefs/t180_export_ai_line.md`, 04:02)
 - "also for future, i think its better to do practice sessions instead of actual races".
 - **Ruled, after run 6 (nothing changes mid-run):** E reads how AC and CSP hold AI cars in a practice session: do they spawn and drive, the pit exit and box, a lap or session end in place of the race end, and what closes AC. Then E switches the harness to practice, with the gates re-proved by a DRY run and a check launch. Sources are cited (CSP and AC docs or the game files), not assumed.
+
+## 04:0x (2) (L): his eyes on run 6 (`briefs/t180_export_ai_line.md`, 04:06)
+- "it doesnt land it because it jumps too high as well it puts too much yaw spin onto the jump, when it needs to hit it exactly as straight as it can, the AI drives consistent, but is way too slow, even slower than the slowest option should be by a bit"
+- **Three findings to check against the record. His eyes are the first source; the record gives the numbers:**
+  1. **Too high:** the AI's kick against his 4.1-6.3 m/s, the peak height, and the margin over the face against C's R6 lines. The head's jack force grows with charge (B §3), so the hold time sets the kick.
+  2. **Yaw spin at the jump:** steer and yaw rate over the last 1 s before the lip and in the air. His rule is to hit it as straight as possible.
+  3. **Too slow:** the AI's driven lap and speed by row against its target (capped, skill 0.70, target 90.05 s) and against his 88.57 s by row. Where does it lose time: the target, the 30 m/s² braking, or the car not reaching the target?
+- **Ruled, when E's hand-back is in:** A scores, with these three questions added to C's lines. B reads the jack's hold and kick, and proposes:
+  - (a) steer held at zero, with a yaw-rate damp, over the last stretch before the lip;
+  - (b) the jack's charge sized to his kick.
+  P reads the speed loss row by row. C then.

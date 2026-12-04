@@ -240,3 +240,5 @@ stay on the laptop only. State: `loop/handoff_t180_2026-12-02-L.md`, "2026-12-03
 - 2026-12-04 03:30 (L), his next line: "-5 is when you need to jump jack". Read as: at stabilizer −5 a jump needs the jack, and at −3/−4 speed alone should do. This fits N2-3 run 2 (it flew at about −5 with no jack, and hit #1's far edge).
 
 - 2026-12-04 04:02 (L), his word on the harness: "also for future, i think its better to do practice sessions instead of actual races". Queued for after run 6: E checks how a practice session holds AI cars (spawn, pit exit, lap end, AC closing), then switches the harness to practice.
+
+- 2026-12-04 04:06 (L), his eyes on run 6: "i watched the jump, it doesnt land it because it jumps too high as well it puts too much yaw spin onto the jump, when it needs to hit it exactly as straight as it can, the AI drives consistent, but is way too slow, even slower than the slowest option should be by a bit"
