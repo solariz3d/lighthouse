@@ -95,3 +95,20 @@ NEXT: chair sends C the −3/−4 window first, then P and B on C's number; E ru
 - **Owed:** C's −3/−4/−5 window, then P's raised run-up and B's ground turbine on it. C has 8 queued messages, and its part-B scorer for the old run 6 is now superseded.
 
 NEXT: C commits the window; P and B build on it; E checks and launches run 6
+
+## Collated 03:3x (2) (L): C's window (`handback/p-l292-flight-C_2026-12-04.md` §A5, git-blob 91a211b2, read) disagrees with his −3/−4
+- **C's sim: a lower stabilizer needs more speed, not less.** It trims the nose further under the path, and the body wing carries more downforce. Low ends of the window: −4 730-865, −3 695-790, −2 665-735, 0 615-650, +2 565-585 km/h.
+- **−3 at 820 km/h** clears at every lip rate (margin 0.57-1.98 m), but:
+  - it is outside the fit (15-60% over the checked speeds);
+  - it lands 21-30 m/s into the road, at 7.3-8.4 g in the air;
+  - its run-up is about 1.9 km at 1 g.
+- **+2 at 600 km/h** clears too (margin 0.70-1.74 m, 3.6-4.4 g, about 0.6 km of run-up), at the edge of the fit. Its window is narrow (585-605 at −60°/s).
+- **The records agree with C's direction:**
+  - N2-3 run 1 at 6 floated long, about 8 m over #1's edge;
+  - run 2 at about −5 dropped short;
+  - run 3 at −2 fell between them;
+  - his own line, "−5 is when you need to jump jack", fits too.
+- **The disagreement stands and is his to settle.** He may know what C's sim does not: the car's top speed at −3, and what landing it survives.
+- **Ruled meanwhile:** B builds the ground turbine by his law now. It does not depend on the stabilizer. P's run-up and B's pin wait on his choice.
+
+NEXT: librarian asks him −3 at 820 or +2 at 600; B builds the turbine law now
