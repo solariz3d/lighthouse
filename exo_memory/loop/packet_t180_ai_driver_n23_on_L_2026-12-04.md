@@ -56,3 +56,24 @@ NEXT: chair dispatches items 1-5 to P, A, B, E and C at once; the librarian coll
 
 OUTPUT → NEXT: changed — the recipe's own file would void two of the three scored flights, so the run takes the runup-1 file.
 NEXT: chair passes this ruling to A and E when their rings land, and item 6 waits on A, B and E
+
+## Collated 00:4x (L): all five in
+- **P, the profile** (`handback/p-l291-n23-profile-P_2026-12-04.md`, git-blob 352eab68): ruled above. The runup-1 file is the run's file.
+- **A, the pit line** (`handback/p-l291-n23-pitline-A_2026-12-04.md`, git-blob 622439e1, read): `C:\consonance-scratch\a-n23\out\pit_lane.ai` and the driver's 1 m CSV `t180_pit_N23.local.csv`. His ai/ folder is untouched (0 files). E's gate PASSES with the pair and is red without it. With one AI car only box 1 is used; more cars were not tested.
+- **B, the car** (`handback/p-l291-car-B_2026-12-04.md`, git-blob 900ed192, read): `final141air` staged in `b-l291\staged\`. Script b6926231, rebuilt byte-equal on L; 140 of 141 files rebuild byte-equal, the one other differing only in its compile-time text; placecheck and the three guards green. The stall test (H-A against H-B) and the app teleport are registered, not built; E's 30 s stall end covers this run.
+- **E, the harness** (`handback/p-l291-harness-E_2026-12-04.md`, git-blob bb85c80c, read): 171/171; all four guards shown firing on copies; his live files 0 of 487 changed; `n23-run.cmd` runs DRY end to end.
+- **C, the registration** (`handback/p-l291-n23-registration-C_2026-12-04.md`, git-blob a5bcb841, read): N1-N4 with VOID rules and the degenerating conditions; C's lean is that N1 fails model-early and N3 holds (car 1 does not fly them as he does).
+
+## Ruled 00:4x (2): item 6, the run
+1. **The profile file is the runup-1 file without its bank column.**
+   - A found (§4) that carout-air's reader refuses the ten-column header. The car's air script does not read the bank yet (P's D693 §7.5, "Not done"), so the column carries nothing for this run.
+   - E writes the nine-column twin of `n23_driven_lips_bank_runup1_L.csv` (sha256 5848418e…) by dropping column 10. E checks the first nine columns equal the source's on every row, and gives the twin's sha256.
+   - The reader that takes the bank column is next lap's, with the timing and the yaw.
+2. **The skill is 0.65.** That is C's §4 rule (his 266.502 s over the model's 177.238 s at skill 1.00 = 0.665, rounded down), from P's §2 figure.
+3. **The car** is B's `b-l291\staged\` copy, placed by E's script. **The pit pair** is A's. **The gate** runs on the twin, A's pair and the car before the launch, and its red stops the run.
+4. **One car, his car in box 0, AC closed before.** The tasklist check gates the launch in the same command. Restore and the SAME/SAME read come after.
+5. **His eyes:** he is at the screen and said "ready when ever you are". E rings the chair one line before the launch so he can watch.
+6. **Scored by:** C on N1-N4; B on the guards and stops; E on the files and the restore. C's risk note stands: a PAST pass on #3 or #6 may crash and tow.
+
+OUTPUT → NEXT: changed — the run's profile drops the bank column the car cannot read yet, and the skill is 0.65 by C's rule.
+NEXT: chair sends item 6 to E (with B) now; E rings one line before the launch
