@@ -555,3 +555,25 @@ NEXT: chair sends C now: re-read `git -C C:\Consonance\t180-ai-driver diff 7ecf7
 - **Registered by C before the launch, Y1:** holding roll keeps the lip's yaw rate through the flight (the gyro cross-coupling). On jump 1, the passes with |lip yaw rate| > 25°/s land with |slip| over 37° (today's largest) on at least half of them. If it fails, something damps yaw that C's model lacks. Named as a design trade-off for the run to measure, not a defect.
 OUTPUT → NEXT: changed — every read is clean, so the air run launches.
 NEXT: chair sends E the L-S4 air run now (script b6926231, as registered at e371a9b66 and amended at 284b70f8f, plus C's Y1), when acs.exe and CM are 0; B and C score their lines when E's record is written.
+
+## Collated 21:5x: the L-S4 air run (E `handback/p-d693-p4-airrun-E_2026-12-03.md` at 1d48a20ec; B `handback/p-d693-p4-airrun-B_2026-12-03.md`, git-blob 26f2b623; C `handback/p-d693-p4-airrun-C_2026-12-03.md` at 256f9b0d9, git-blob 4a98994b; registered at e371a9b66, 284b70f8f and C's Y1 before the launch)
+- **The run:** 121 s, ended `reason=stalled`. After jump 2 the car was off the course with its road 48 m above; tow sanity held it for a game reset that did not come within the 30 s stall. **0 contacts with car 0**; Documents and AC SAME; his track folder BYTE-EQUAL. A small sample: 2 jump-1 passes, 1 jump-2 pass.
+- **The kick cure HOLDS in AC (B's K1, 1 of 1):** a put-back during a tow (93 m) read 1.1 km/h and 2.2°, the tow-off numbers to the decimal. The settle held 2.27 s.
+- **The roll lever works (C's L1 HOLDS):** −297.6°/s² per unit couple, r −0.95, with the script's sign. **The car held its roll where the controller aimed** (−1.4° and −3.0° at contact, against the control's ±20-75°), within ~0.3° of what gyro plus couple predict. No missing torque.
+- **R1-R3 fail, and C names why:** the target was not the landing road's bank. The two down-rays find nothing in flight, the fallback `roadUp` only exists after a lap, and jump 2 had none. So the target was about 0° or −5°, against a bank of about −8 to −13. A source problem, not a gain problem; no gain change is proposed.
+- **R2's premise is refuted:** a level car still touches at row 797. Inferred: that is where a level car lands at ~345 km/h, not a roll artefact.
+- **Pitch (rule (b)): P1 1 of 2, P2 0 of 1.** The registered degenerating line fires: "the timing is wrong".
+  - On pass 1 the turbine press came too late for its authority against a rising nose.
+  - On jump 2 the landing row was predicted once at the lip (2552, 1.74 s), and the car flew 2.33 s to 2610.
+- **L2 and L3:** the rpm part holds on jump 1 and fails on jump 2; the coupling reads −0.63, just outside its band. The turbine's channels hold 3 of 3, and the nose-down kick reads −136 to −272°/s² depending on the window, which was not fixed at registration.
+- **Y1 HOLDS 2 of 2, and it is the unwelcome finding:** holding roll keeps the lip's yaw, so the car landed level but 41-58° sideways. Pass 1 lost half its speed in one frame and crashed. **Yaw is now the open failure, and nothing acts on it in the air.** Its source is the yaw rate at the lip (−28°/s on both passes) set by the run-up, which is exactly what his flick sets (his 11:51: "your momentum turns for you in the air so when you land you land turned into the next banked turn").
+- C corrected three of its own registered baselines (in C's file).
+
+## Ruled 21:5x: no more AC runs tonight; the next lap is planned, not run
+1. **The landing bank needs a source that exists in flight.** P: add a bank column to the L-S4 profile from his own driven frames (the wheels' up vector at each row; P1 already has it). Scratch only, labels only, the reader's header extended. Offline, tonight if it fits by 23:00.
+2. **Timing:** re-predict the landing row through the flight from C's flight model, not once at the lip. C writes the design and registers it. Next session.
+3. **Yaw:** set the lip's yaw rate to land at the slip the next turn wants. That is his flick, and the flick part exists (`carout-flick`). Registered against his own lip yaw and landing slip (D692 1b: body −1.1 to −1.7° at the lip, 17-27° nose-left at touch-down). Next session, with the bank and the timing.
+4. **The stall:** a car held for a game reset that never comes must end the session sooner, or ask the game for the reset. B reads it next session.
+5. **His handoff is written now** (librarian), with P's replays and pictures.
+OUTPUT → NEXT: changed — roll is controlled, and the open failures are the bank's source, the timing, and the yaw his flick sets; they are tomorrow's lap.
+NEXT: chair sends P item 1 now (offline, scratch, by 23:00 or left half-done with a note); C, B and E stop new work at 23:00; the librarian writes his handoff now.
