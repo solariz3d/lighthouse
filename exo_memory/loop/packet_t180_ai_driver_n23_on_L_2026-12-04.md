@@ -267,3 +267,7 @@ NEXT: chair dispatches C (sim expectations) and B (three pinned copies) when thi
 
 OUTPUT → NEXT: changed — C's sim and the corrected edge show no wing value clears #1 within his band, so the sweep cannot pay; the lap moves on.
 NEXT: chair closes L291 and dispatches L292 from loop/packet_t180_ai_driver_ls2_on_L_2026-12-04.md when this ring lands
+
+## 03:3x (L): note for the parked N2-3 (P, `handback/p-l292-ls2-profile-P_2026-12-04.md` "Added", git-blob 6ddb5eb3)
+- His 21 Aug run-up to #1: full gas from 221 to **592 km/h** over 6.1 s, lifting in the last 0.03 s. The AI reached #1 at about 549-566 km/h in runs 2-3. So he was about 30 km/h faster at the lip, which fits his 03:30 "it needs more speed, it needs to turbine". His replays do not record the clutch (turbine), so where he pressed it cannot be read.
+- When N2-3 reopens: the run-up to #1 with the ground turbine (L292 item 3) to his 592, before the jack.
