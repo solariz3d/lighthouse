@@ -1,0 +1,12 @@
+FAIL 14a car 0 contact rows read as intervals, an unended one open to the end
+FAIL 14c no contacts: not void
+FAIL 14d a contact 1.9 s before the lip: VOID
+FAIL 14e a contact ended 2.1 s before the lip: counts
+FAIL 14f a contact begun 3 s before and lasting to 1.5 s before: VOID
+FAIL 14g a contact in the air: VOID
+FAIL 14h a contact after the touchdown: counts
+FAIL 14i the void pass is listed as VOID for contact :: ["L0 HOLDS: 1 start line(s) [2], 2 air-control line(s), against N 2","L-S2 passes: 2","  lip t 10.000: CLEAR (landing row 3806, reached 1.070, first collision -, air 1.31); lip rate -3.7 (3 starts); peak 7.02 sim 7.00 offset 0.02; band OUT 6.98..7.02 to 0.91 s; roll max 0.0; nose margin record 13.72 sim 0.36","  lip t 20.000: CLEAR (landing row 3806, reached 1.070, first collision -, air 1.31); lip rate -3.7 (3 starts); peak 0.02 sim 1.32 offset -1.30; band in -0.02..0.02 to 0.91 s; roll max 0.0; nose margin record 14.09 sim 1.51"]
+FAIL 14j the count line :: "L0 HOLDS: 1 start line(s) [2], 2 air-control line(s), against N 2\nL-S2 passes: 2\n  lip t 10.000: CLEAR (landing row 3806, reached 1.070, first collision -, air 1.31); lip rate -3.7 (3 starts); peak 7.02 sim 7.00 offset 0.02; band OUT 6.98..7.02 to 0.91 s; roll max 0.0; nose margin record 13.72 sim 0.36\n  lip t 20.000: CLEAR (landing row 3806, reached 1.070, first collision -, air 1.31); lip rate -3.7 (3 starts); peak 0.02 sim 1.32 offset -1.30; band in -0.02..0.02 to 0.91 s; roll max 0.0; nose margin record 14.09 sim 1.51\nR6-1 (no pass clears the landing): FAILS: 2 of 2 clear\nR6-2 (nose margin, record within 1.0 m of the sim, four of five): FAILS: 0 of 2\nR6-3 (mean lip pitch rate in -65..-40): FAILS: -3.7 over 2\nR6-4 (alpha's peak = the sim's at N, within 0.5, four of five): FAILS: 1 of 2 (in +0.5..+1.5: 0)\nR6-5 (alpha in -1.6..+5.6 to the window's end, every pass): FAILS: 1 of 2 out\nR6-6 (|roll| <= 10 to the window's end, every pass): HOLDS"
+FAIL 14k R6-5 judges only the clean pass: HOLDS :: ["R6-5 (alpha in -1.6..+5.6 to the window's end, every pass): FAILS: 1 of 2 out"]
+FAIL 14l R6-1 counts one pass :: ["R6-1 (no pass clears the landing): FAILS: 2 of 2 clear"]
+93 checks, 11 failed

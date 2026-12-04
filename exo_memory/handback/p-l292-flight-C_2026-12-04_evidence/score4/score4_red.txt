@@ -1,0 +1,16 @@
+FAIL 1 the log :: threw M.parseLog is not a function
+FAIL 2 L0 :: threw M.parseLog is not a function
+FAIL 3 which flights :: threw M.parseLog is not a function
+FAIL 4 the landing (R6-1) :: threw M.parseLog is not a function
+FAIL 5 the lip rate (R6-3) :: threw M.parseLog is not a function
+FAIL 6 the swing (R6-4) :: threw M.parseLog is not a function
+FAIL 7 the band (R6-5) :: threw M.parseLog is not a function
+FAIL 8 the roll (R6-6) :: threw M.parseLog is not a function
+FAIL 9 the margin (R6-2) :: threw M.parseLog is not a function
+FAIL 10 the sim :: threw M.loadGeo is not a function
+FAIL 11 pins :: threw M.checkPins is not a function
+FAIL 12 run 3 at N2-3 #1 :: threw M.loadRec is not a function
+FAIL 13 the command line refuses a geometry with no lip row :: threw M.loadGeo is not a function
+FAIL 14 car-to-car contact :: threw M.loadRec is not a function
+FAIL 15 edges :: threw M.parseLog is not a function
+15 checks, 15 failed
