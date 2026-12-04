@@ -253,3 +253,17 @@ NEXT: chair sends E the restore check and hand-back now; A scores when E rings
 
 OUTPUT → NEXT: changed — the hold works, but the band is not enough at #1; three cheap launches decide whether N2-3 stays.
 NEXT: chair dispatches C (sim expectations) and B (three pinned copies) when this ring lands; E runs the sweep when both ring
+
+## Ruled 03:2x (L): the sweep is cancelled; N2-3 is parked; the next lap is L-S2 (L292)
+- **C's correction holds, and the collation took it wrong** (`handback/p-l291-sweep-expect-C_2026-12-04.md` §0.3, git-blob 6d9079a4, read):
+  - "the face's top 0.3 m under the car's centre" was the nearest point of a face tilted 6.3° off vertical, not its top. The top is **1.3-2.2 m above run 3's noses**, checked on A's track copy.
+  - "Somewhat under a metre more" was A's inference, carried into "Collated 03:1x" unchecked, and the sweep was sized on it. Corrected here.
+- **By C's sim** (it matched run 3's heights within 0.08-0.52 m), none of −1, 0 or +1 clears #1. +3 clears 5 of 6 and +4 all 6, but in-band falls to 73.1% and 62.5%, under H1's 80% bar, and at +3 the band breaks at #1 itself.
+  - **So no stabilizer clears #1 inside his band.** The wing is the wrong lever there. The lever is the lip state: the car leaves #1 pitching nose-down at −50 to −58°/s, against run 1's −36 to −43, which is the ground run-up.
+- **Ruled:**
+  - The sweep is cancelled. The three copies stay in B's scratch.
+  - **N2-3 is parked**, with that finding as its open question. His 03:04 doubt stands, now with a reason.
+  - The next lap is **L292, on L-S2** (D's order: N2-3 → L-S2 → L-S4 flick). It is in its own packet.
+
+OUTPUT → NEXT: changed — C's sim and the corrected edge show no wing value clears #1 within his band, so the sweep cannot pay; the lap moves on.
+NEXT: chair closes L291 and dispatches L292 from loop/packet_t180_ai_driver_ls2_on_L_2026-12-04.md when this ring lands
