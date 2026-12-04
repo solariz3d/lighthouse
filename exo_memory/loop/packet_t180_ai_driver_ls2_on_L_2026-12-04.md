@@ -271,3 +271,12 @@ NEXT: E check launch then run 6 now; the librarian asks him which car version th
   3. B and E: **the ride:** E records 213; B splits 211-213 and finds what made the straights worse.
   4. **Pace:** what sets the AI's drive (the fixed force against skill), from "Collated 05:1x".
 - **05:40, his last word tonight:** it makes everything up to the jump. It needs to be faster: "almost too heavy and scared on the brake". Item 4 (pace) gains a braking read: where it brakes against his brake-on rows (P's 13 corners), the 30 m/s² DROP_MS2 against his real deceleration, and how hard. Pace moves up beside the jack.
+
+## Close, 07:49 (L): his word "its all good wrap it up and push new things you found, no need for handoff since we will be back on laptop"
+- The watch runs this morning, all restored SAME/SAME (E `p-l292-ls1watch-E`):
+  - L-S1 from the grid: AI 8,183 m, 11 contacts;
+  - F1 with run 3's car at 1.00: 18,286 m, max 528.5 km/h, 22 contacts;
+  - the split test, car7's driver on F1 at 1.00, running at the close.
+- **The split test's answer is open:** is the twerk the track geometry (his 07:40 hypothesis) or the driver? He watched it, and his "its all good" may be the answer: no twerk means the track. First read after the reset: B, nose p2p and heave on F1 for car7 against run 3's car, from E's records.
+- Uncommitted, kept: E's watch-run waiver and SPAWN_CHECK key in the L-S2 clone. They become the named watch-run path (`librarian/2026-12-04.laptop.md`, 07:26).
+- Next session's order: "Collated 05:3x" plus the 05:40 braking note, plus the split read above, plus the L-S1 pit line (A).
