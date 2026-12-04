@@ -2257,3 +2257,7 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 ## 2026-12-04 — D693 carout-air (script f9db3315) read against my §7: all five items match (rule 2 with the script's sign through R, no brake, rule 3 neutral, R logged on the first frame, the kick cure kept); NOT clean: the air steer also feeds the AI's own steering, whose rear drift PID (kP 0.5, kI 0.5, no integral limit, :554) integrates it with the loop open in the air, so the rear wheels land turned (sim: up to 58° on jump 1, 78° with disturbance); recommended cure: 0 to updateSteer and overrideCarState in a flight, Data.steer kept for the couple
 - Evidence: `exo_memory/handback/p-d693-p4-airread-C_2026-12-03_evidence/drift_integral.out`
 - Hand-back: `exo_memory/handback/p-d693-p4-airread-C_2026-12-03.md`
+
+## 2026-12-04 — D693 carout-air cure (1eaca1cb) re-read: matches (the AI's own steering gets 0 in a flight, the couple only to Data.steer and 203); the drift PID's residual on the slip alone is bounded (anti-windup at |out| 1, 3 s cap) and is the control record's own state (record: out −0.13 to −0.39 at contact); rung CLEAN with Y1 registered: holding roll keeps the lip's yaw (gyro), so the jump-1 passes with |lip yaw rate| > 25°/s land with |slip| over today's 37° on at least half (sim 31-85°, a direction only: its yaw hindcast misses by −37 to +27°)
+- Evidence: `exo_memory/handback/p-d693-p4-airread-C_2026-12-03_evidence/slip_residual.out`
+- Hand-back: `exo_memory/handback/p-d693-p4-airread-C_2026-12-03.md` (§4-§5)

@@ -1,0 +1,36 @@
+# node slipint.js <rec> 687 -7 268
+hindcast (steer 0, rpm as recorded): slip at contact 26.3 deg against the record's 15.5
+t 25.7 T 1.18 lip slip 3.9 yaw rate 41 | (a) record: slip 15.5 deg, integral 0.417 rad s, PID out -0.343 (x180 -61.8 deg; of it the integral -37.5) | (b) controlled: slip 55.9 deg, integral 0.617 rad s, PID out -0.796 (x180 -143.3 deg; of it the integral -55.6)
+hindcast (steer 0, rpm as recorded): slip at contact 24.1 deg against the record's 13.6
+t 195.3 T 1.36 lip slip 2.2 yaw rate 32 | (a) record: slip 13.6 deg, integral 0.476 rad s, PID out -0.357 (x180 -64.2 deg; of it the integral -42.9) | (b) controlled: slip 52.3 deg, integral 0.652 rad s, PID out -0.783 (x180 -140.9 deg; of it the integral -58.7)
+hindcast (steer 0, rpm as recorded): slip at contact 20.8 deg against the record's 30.6
+t 252.0 T 1.13 lip slip 1.1 yaw rate -11 | (a) record: slip 30.6 deg, integral 0.132 rad s, PID out -0.333 (x180 -59.9 deg; of it the integral -11.8) | (b) controlled: slip -2.4 deg, integral -0.021 rad s, PID out 0.032 (x180 5.7 deg; of it the integral 1.9)
+hindcast (steer 0, rpm as recorded): slip at contact 17.6 deg against the record's -8.2
+t 282.0 T 1.47 lip slip 2.6 yaw rate 53 | (a) record: slip -8.2 deg, integral 0.532 rad s, PID out -0.194 (x180 -34.9 deg; of it the integral -47.9) | (b) controlled: slip 84.8 deg, integral 1.131 rad s, PID out -1.000 (x180 -180.0 deg; of it the integral -101.8)
+hindcast (steer 0, rpm as recorded): slip at contact -3.2 deg against the record's 21.9
+t 336.9 T 1.13 lip slip -0.2 yaw rate -37 | (a) record: slip 21.9 deg, integral -0.125 rad s, PID out -0.129 (x180 -23.2 deg; of it the integral 11.2) | (b) controlled: slip -32.8 deg, integral -0.347 rad s, PID out 0.460 (x180 82.7 deg; of it the integral 31.2)
+hindcast (steer 0, rpm as recorded): slip at contact 0.7 deg against the record's 24.7
+t 358.9 T 1.13 lip slip 2.9 yaw rate -6 | (a) record: slip 24.7 deg, integral 0.014 rad s, PID out -0.223 (x180 -40.1 deg; of it the integral -1.3) | (b) controlled: slip 2.3 deg, integral 0.039 rad s, PID out -0.039 (x180 -7.0 deg; of it the integral -3.5)
+hindcast (steer 0, rpm as recorded): slip at contact 12.8 deg against the record's 37.0
+t 380.6 T 1.14 lip slip -0.3 yaw rate -16 | (a) record: slip 37.0 deg, integral 0.046 rad s, PID out -0.346 (x180 -62.3 deg; of it the integral -4.2) | (b) controlled: slip -8.8 deg, integral -0.105 rad s, PID out 0.129 (x180 23.3 deg; of it the integral 9.5)
+hindcast (steer 0, rpm as recorded): slip at contact 20.2 deg against the record's 10.8
+t 402.5 T 1.40 lip slip 2.7 yaw rate 32 | (a) record: slip 10.8 deg, integral 0.463 rad s, PID out -0.326 (x180 -58.7 deg; of it the integral -41.7) | (b) controlled: slip 53.7 deg, integral 0.692 rad s, PID out -0.814 (x180 -146.5 deg; of it the integral -62.3)
+hindcast (steer 0, rpm as recorded): slip at contact -2.3 deg against the record's 34.8
+t 453.5 T 1.14 lip slip -0.5 yaw rate -36 | (a) record: slip 34.8 deg, integral -0.117 rad s, PID out -0.245 (x180 -44.1 deg; of it the integral 10.5) | (b) controlled: slip -31.1 deg, integral -0.334 rad s, PID out 0.438 (x180 78.9 deg; of it the integral 30.1)
+hindcast (steer 0, rpm as recorded): slip at contact 6.3 deg against the record's 35.1
+t 498.7 T 1.16 lip slip 0.0 yaw rate -60 | (a) record: slip 35.1 deg, integral -0.119 rad s, PID out -0.247 (x180 -44.4 deg; of it the integral 10.7) | (b) controlled: slip -57.3 deg, integral -0.602 rad s, PID out 0.801 (x180 144.3 deg; of it the integral 54.2)
+hindcast (steer 0, rpm as recorded): slip at contact 27.5 deg against the record's 24.1
+t 525.5 T 1.17 lip slip 2.6 yaw rate 25 | (a) record: slip 24.1 deg, integral 0.353 rad s, PID out -0.387 (x180 -69.6 deg; of it the integral -31.8) | (b) controlled: slip 37.9 deg, integral 0.412 rad s, PID out -0.537 (x180 -96.6 deg; of it the integral -37.1)
+hindcast (steer 0, rpm as recorded): slip at contact 20.9 deg against the record's 22.8
+t 583.3 T 1.13 lip slip 1.4 yaw rate -8 | (a) record: slip 22.8 deg, integral 0.142 rad s, PID out -0.270 (x180 -48.6 deg; of it the integral -12.8) | (b) controlled: slip 1.5 deg, integral 0.019 rad s, PID out -0.022 (x180 -4.0 deg; of it the integral -1.7)
+# node slipint.js <rec> 2400 -15 268
+hindcast (steer 0, rpm as recorded): slip at contact 17.4 deg against the record's -9.7
+t 54.6 T 3.00 lip slip 4.2 yaw rate 19 | (a) record: slip -9.7 deg, integral 0.018 rad s, PID out 0.076 (x180 13.6 deg; of it the integral -1.6) | (b) controlled: slip 22.2 deg, integral 0.790 rad s, PID out -0.589 (x180 -106.0 deg; of it the integral -71.1)
+hindcast (steer 0, rpm as recorded): slip at contact 10.6 deg against the record's -2.2
+t 224.3 T 2.49 lip slip 4.5 yaw rate 19 | (a) record: slip -2.2 deg, integral 0.350 rad s, PID out -0.156 (x180 -28.0 deg; of it the integral -31.5) | (b) controlled: slip 20.6 deg, integral 0.620 rad s, PID out -0.490 (x180 -88.3 deg; of it the integral -55.8)
+hindcast (steer 0, rpm as recorded): slip at contact 6.3 deg against the record's 13.9
+t 311.8 T 2.28 lip slip 3.9 yaw rate 23 | (a) record: slip 13.9 deg, integral 0.442 rad s, PID out -0.342 (x180 -61.6 deg; of it the integral -39.8) | (b) controlled: slip 28.5 deg, integral 0.713 rad s, PID out -0.605 (x180 -109.0 deg; of it the integral -64.1)
+hindcast (steer 0, rpm as recorded): slip at contact 5.7 deg against the record's 12.0
+t 431.6 T 1.68 lip slip 4.4 yaw rate 10 | (a) record: slip 12.0 deg, integral 0.310 rad s, PID out -0.259 (x180 -46.7 deg; of it the integral -27.9) | (b) controlled: slip 3.9 deg, integral 0.166 rad s, PID out -0.117 (x180 -21.0 deg; of it the integral -14.9)
+hindcast (steer 0, rpm as recorded): slip at contact 6.0 deg against the record's 14.1
+t 554.3 T 2.30 lip slip 4.1 yaw rate 19 | (a) record: slip 14.1 deg, integral 0.382 rad s, PID out -0.314 (x180 -56.4 deg; of it the integral -34.3) | (b) controlled: slip 18.7 deg, integral 0.521 rad s, PID out -0.424 (x180 -76.3 deg; of it the integral -46.9)
