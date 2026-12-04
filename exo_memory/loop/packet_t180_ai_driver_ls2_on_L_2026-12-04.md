@@ -136,3 +136,10 @@ NEXT: E runs his pick when its car, file and lines are in
 
 OUTPUT → NEXT: changed — the straight is too short for any speed answer, so run 6 becomes the jack run.
 NEXT: chair stops the 600/820 builds and dispatches B (finish the jack), C (stabilizer and lines with the jack) and P (the capped pair) when this ring lands
+
+## Ruled 03:4x (2) (L): the skill on the capped file (P `p-l292-capped-landing1-P`, git-blob e1c3e14d, read §0-§2)
+- Capped pair `ls2_landing1_capped_his_L.csv` (38b6d6f8…): 0 rows over him, and lip/air rows unchanged.
+- **At skill 0.50 the capped target lap is 98.14 s, against his 88.57 by row**, about 9 s slow. The cap and the skill compound, as feared (uncapped 0.50 gives 90.50).
+- **Ruled:** P re-runs the reader on the capped twin at skills 0.70, 0.85 and 1.00 (targetcheck, the same rows). **The run takes the lowest skill whose capped target lap is within 2% of 88.57 s,** with the lip and air rows unchanged. E carries that number.
+
+NEXT: P runs the three reader checks when this ring lands; E carries the ruled skill
