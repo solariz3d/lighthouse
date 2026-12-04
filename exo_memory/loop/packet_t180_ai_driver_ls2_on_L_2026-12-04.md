@@ -162,3 +162,19 @@ NEXT: B pins at +5 on the jack car; C registers; E checks and launches when the 
 - **Ruled: 0.70**, by the test as written (within 2% of his by-row 88.57; like-for-like). E carries 0.70; C registers at 0.70.
 
 NEXT: E carries 0.70 into the check and run 6
+
+## Collated 03:5x (L): run 6's car and lines are in (B `p-l292-jack-B`, git-blob 48482867; C §A10, 7e0c97201; both read)
+- **The car:** `b-l292\jack5`. +5 is pinned; the author's `script.lua` gets 3 added lines in this local AI copy only, so the jack runs for the AI. Driver carout-jack c20fc004.
+  - airtest 108/0 (102/6 red without it); scriptjack 5/0 (original 3/2); seeds_air 51/51 caught.
+  - Driver commit d43e3f3c is local.
+- **C's lines** are registered at +5, skill 0.70, before any record (scorer c07db05a). Its mutants are partial (8/8); 29 are owed after AC closes.
+- **B §3, a finding that bears on every comparison with him (checked):**
+  - his installed car is **v0.12.0** (data.acd), while the AI copy is the author's **GitHub head**;
+  - **21 data files differ**, among them aero.ini, car.ini, suspensions, power.lut, script_jumpjack.lua and script_turbojet.lua;
+  - the jacks differ: v0.12.0 gives full force for any charge, the head gives force proportional to charge;
+  - so the AI's kick is not his kick, and C's sim takes his kick.
+- **Ruled:**
+  - **Run 6 goes as built.** It measures the AI's own kick.
+  - **Which version the AI copy should run** (his v0.12.0, or the head) is put to him. Rebuilding on v0.12.0 changes the driver's whole base, and every plant fit so far was measured on the head.
+
+NEXT: E check launch then run 6 now; the librarian asks him which car version the AI should run
