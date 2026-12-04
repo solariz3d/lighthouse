@@ -13,7 +13,7 @@ const M = [
   ['nose 2.5', 'nose: 3,', 'nose: 2.5,'], ['underside 0', 'under: 0.3,', 'under: 0,'], ['margin tol 1.1', 'marginTol: 1.0', 'marginTol: 1.1'],
   ['three of five', 'hits * 5 >= 4 * n)', 'hits * 5 >= 3 * n)'], ['collision on the reach frame clears', 'c <= reach + 1e-6', 'c < reach - 1e-6'],
   ['short flight clears', 'reach !== null && !C.some', '!C.some'], ['no log line clears', 'land === null ? null :', 'land === null ? true :'],
-  ['any clear passes R6-1', "k === 0 ? 'AS REGISTERED", "k <= 1 ? 'AS REGISTERED"], ['rate: first pass only', 'const m = v.reduce((s, p) => s + p.lipRate, 0) / v.length;', 'const m = v[0].lipRate;'],
+  ['R6-1 every pass must clear', "meets(k, v.length) ? 'HOLDS' : `FAILS: ${k}", "k === v.length ? 'HOLDS' : `FAILS: ${k}"], ['R6-1 one clear is enough', "meets(k, v.length) ? 'HOLDS' : `FAILS: ${k}", "k >= 1 ? 'HOLDS' : `FAILS: ${k}"], ['rate: first pass only', 'const m = v.reduce((s, p) => s + p.lipRate, 0) / v.length;', 'const m = v[0].lipRate;'],
   ['band VOIDs counted', 'ps.filter((p) => p.bandOk !== null && p.bandOk !== undefined)', 'ps.filter((p) => true)'],
   ['roll: any one', "over === 0 ? 'HOLDS'", "over <= 1 ? 'HOLDS'"], ['L0 start not required', 'okStart = log.start.length > 0 && log.start.every', 'okStart = true || log.start.every'],
   ['L0 aim not checked', "&& a.aim === '3.5 in -1.6..5.6'", ''], ['L0 empty air passes', 'okAir = log.acs.length > 0 && log.acs.every', 'okAir = log.acs.every'],
@@ -35,7 +35,15 @@ const M = [
   ['contact read from car 1', "c[2] === '0' && c[3] === 'contact') K.push", "c[2] === '1' && c[3] === 'collision') K.push"],
   ['void passes judged', 'ps = all.filter((p) => !p.contact)', 'ps = all'],
   ['void passes not listed', 'for (const p of all) lines.push(p.contact ?', 'for (const p of ps) lines.push(p.contact ?'],
-  ['no contacts passed in', 'all = passes(A, C, log.acs, N, geo, K)', 'all = passes(A, C, log.acs, N, geo)'],
+  // the jack (J0) and the band against the sim (R6-5s)
+  ['kick 2.0', 'kickMin: 3.0,', 'kickMin: 2.0,'], ['release from 0.02', 'jackBefore: [0.03, 0.08]', 'jackBefore: [0.02, 0.08]'], ['release to 0.10', 'jackBefore: [0.03, 0.08]', 'jackBefore: [0.03, 0.10]'],
+  ['any jack line', "p.jack && p.jack.kind === 'released' &&", 'p.jack &&'], ['no gravity back', ' + 9.81 * p.t - vyB', ' - vyB'],
+  ['no ground reference', ' - vyB * p.v * Math.cos(p.gam * D) / vhB', ''], ['reference at the lip', 'kickRef: [0.13, 0.09]', 'kickRef: [0.06, 0.02]'],
+  ['jack lines not in order', 'jack = jacks[q]; j0 = q + 1;', 'jack = jacks[q];'], ['any jack row', 'Math.abs(jacks[q].row - geo.lipRow) <= R6.near', 'true'],
+  ['sim band to contact', 'r.contact - R6.pre', 'r.contact'], ['sim band ignores dx', 'xLand: geo.xLand - dx, gap: geo.gap - dx', 'xLand: geo.xLand, gap: geo.gap'],
+  ['band-sim agrees only on in', 'p.bandOk === p.simBandOk', 'p.bandOk && p.simBandOk'],
+  ['jack lines not read', 'all = passes(A, C, log.acs, N, geo, K, log.jacks)', 'all = passes(A, C, log.acs, N, geo, K)'],
+  ['no contacts passed in', 'all = passes(A, C, log.acs, N, geo, K, log.jacks)', 'all = passes(A, C, log.acs, N, geo, [], log.jacks)'],
 ];
 // Set aside as equivalent (not run): 'under five not all' ((n < 5 ? hits === n : ...) -> hits * 5 >= 4 * n): with n <= 4, hits * 5 >= 4 * n forces
 // hits = n, as in score2.js and score3.js.

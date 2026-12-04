@@ -1,0 +1,7 @@
+FAIL 4g verdict: all clear: HOLDS :: {"n":2,"clears":2,"verdict":"FAILS: 2 of 2 clear"}
+FAIL 4j verdict: four of five clear: HOLDS
+FAIL 12k no jack on run 3: every kick within 1.5 m/s of 0 :: [null,null,null,null,null,null]
+FAIL 16 the jack (J0) :: threw Cannot read properties of undefined (reading 'length')
+FAIL 17a the sim gives a band verdict and its range :: [null,null,null]
+FAIL 17 the band against the sim (R6-5s) :: threw M.judgeBandSim is not a function
+100 checks, 6 failed

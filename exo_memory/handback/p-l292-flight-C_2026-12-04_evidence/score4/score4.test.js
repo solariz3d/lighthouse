@@ -22,7 +22,7 @@ function mk({ row = 3646, air = 1.3, t0 = 10, vy0 = 0, alphaAt = () => 0, rollAt
   }
   return A;
 }
-const GEO = { lipRow: 3646, gap: 160, yTop: -20, landingPitchDeg: -5, after: [{ x: 160, y: -20 }, { x: 500, y: -50 }] };
+const GEO = { lipRow: 3646, rampDeg: 0, gap: 160, yTop: -20, landingPitchDeg: -5, after: [{ x: 160, y: -20 }, { x: 500, y: -50 }] };
 const acLine = (from, land, stab = 2) => `  1  2 [Lua: car_cphys] T-180 local AI: air control from row ${from}: landing row ${land}, 1.000 s to it, slope -5.00 deg; stabilizer (WING_1) ${stab}; alpha 0.1 deg, pitch hold aim 3.5 in -1.6..5.6`;
 const startLine = (v) => `  1  2 [Lua: car_cphys] T-180 local AI: stabilizer (WING_1) ${v} at the start, from ac.getSetupValue (nil: false)`;
 const one = (opts = {}, C = [], log = acLine(3646, 3806), N = 2, geo = GEO) => M.passes(mk(opts), C.map((c) => 10 + c), M.parseLog(log).acs, N, geo)[0];
@@ -62,9 +62,11 @@ tryOk('4 the landing (R6-1)', () => {
   ok('4d a collision after it: CLEAR', one({}, [1.08]).clear === true);
   ok('4e a flight that ends first: NOT CLEAR', one({ air: 0.9 }).clear === false);
   ok('4f no air line: VOID', one({}, [], '').clear === null);
-  ok('4g verdict: none clears', M.judgeClear([{ clear: false }, { clear: false }, { clear: null }]).verdict === 'AS REGISTERED: no pass clears');
-  ok('4h verdict: one clears', M.judgeClear([{ clear: false }, { clear: true }]).verdict === 'FAILS: 1 of 2 clear');
+  // amended (Ruled 03:4x: run 6 is the jack run, so R6-1 expects the passes to clear, four of five, all under five; it was "none clears")
+  ok('4g verdict: all clear: HOLDS', M.judgeClear([{ clear: true }, { clear: true }, { clear: null }]).verdict === 'HOLDS', M.judgeClear([{ clear: true }, { clear: true }, { clear: null }]));
+  ok('4h verdict: one of two short: FAILS', M.judgeClear([{ clear: false }, { clear: true }]).verdict === 'FAILS: 1 of 2 clear', M.judgeClear([{ clear: false }, { clear: true }]));
   ok('4i verdict: no pass', M.judgeClear([{ clear: null }]).verdict === 'NO PASS');
+  ok('4j verdict: four of five clear: HOLDS', M.judgeClear([true, true, true, true, false].map((c) => ({ clear: c }))).verdict === 'HOLDS');
 });
 
 tryOk('5 the lip rate (R6-3)', () => {
@@ -165,6 +167,9 @@ tryOk('12 run 3 at N2-3 #1', () => {
   // the lip rate by an independent path: hold/flights.js's frames, the mean of its thd over 0.02-0.04 s
   const F = require('C:/consonance-scratch/c-l291/hold/flights.js')(R + '/rec').filter((f) => Math.abs(f.row - 3634) <= 20);
   const want = F.map((f) => { const s = f.frames.filter((q) => q.t >= 0.02 - 1e-6 && q.t <= 0.04 + 1e-6 && isFinite(q.thd)); return s.reduce((a, q) => a + q.thd, 0) / s.length; });
+  // a pin, not an independent answer: the sim's band verdicts as score4 gave them on its first run here (dryrun_run3_n23.out)
+  ok('12l the sim band on run 3: in in OUT in in in', ps.map((p) => p.simBandOk).join() === 'true,true,false,true,true,true', ps.map((p) => [p.simLo, p.simHi]));
+  ok('12k no jack on run 3: every kick within 1.5 m/s of 0', ps.every((p) => typeof p.kick === 'number' && Math.abs(p.kick) <= 1.5), ps.map((p) => p.kick));
   ok('12j the lip rate, the mean over the starts, as flights.js gives it', want.every((v, i) => near(ps[i].lipRate, v, 0.05)), [want, ps.map((p) => p.lipRate)]);
 });
 
@@ -205,6 +210,52 @@ tryOk('14 car-to-car contact', () => {
 tryOk('15 edges', () => {
   ok('15a alpha at -1.8 throughout: band OUT (the floor is -1.6, not -2)', one({ alphaAt: () => -1.8 }).bandOk === false, one({ alphaAt: () => -1.8 }).bandLo);
   ok('15b a collision 0.5 s before the lip does not stop the pass clearing', one({}, [-0.5]).clear === true, one({}, [-0.5]).clear);
+});
+
+// the jack (J0): B's log line for the lip, released 0.03-0.08 s before it, and a kick of 3 m/s or more in the record (the path's vertical
+// speed at the lip less the ramp's, at the same speed)
+const jackLine = (row, before, kind = 'released') => kind === 'released' ? `  1  2 [Lua: car_cphys] T-180 local AI: jack released ${before.toFixed(3)} s (6.5 m) before the lip at row ${row} after 0.40 s held, 452 km/h`
+  : kind === 'early' ? `T-180 local AI: jack for the lip at row ${row} let go early, ${before.toFixed(3)} s before it; not held again` : `T-180 local AI: no jack for the lip at row ${row} (first in reach ${before.toFixed(3)} s before it)`;
+tryOk('16 the jack (J0)', () => {
+  const NL = String.fromCharCode(10), L = M.parseLog([jackLine(3646, 0.052), jackLine(3646, 0.02, 'early'), jackLine(3646, 0.05, 'none')].join(NL));
+  ok('16a a release line', L.jacks.length === 3 && L.jacks[0].kind === 'released' && L.jacks[0].row === 3646 && near(L.jacks[0].before, 0.052, 1e-9), L.jacks);
+  ok('16b let go early', L.jacks[1].kind === 'early', L.jacks[1]);
+  ok('16c none', L.jacks[2].kind === 'none', L.jacks[2]);
+  const pj = (opts, jl) => { const lg = M.parseLog([acLine(3646, 3806), ...jl].join(NL)); return M.passes(mk(opts), [], lg.acs, 2, GEO, [], lg.jacks)[0]; };
+  const kicked = pj({ vy0: 5 }, [jackLine(3646, 0.05)]);
+  // amended: the kick is now read against the car's own ground path before the lip, with gravity since the lip added back (it was
+  // against the ramp's grade, which read -1.6..-1.9 on run 3's no-jack passes, test 12k); a flat run-up and vy0 5 then read 5.0
+  ok('16d the kick read from the record: vy0 5 m/s off a flat run-up reads 4.9-5.1', kicked.kick >= 4.9 && kicked.kick <= 5.1, kicked.kick);
+  ok('16e released in time with a kick: J0 HOLDS', M.judgeJack([kicked]).verdict === 'HOLDS', M.judgeJack([kicked]));
+  const flat = pj({}, [jackLine(3646, 0.05)]);
+  ok('16f released but no kick: J0 FAILS', M.judgeJack([flat]).verdict.startsWith('FAILS'), M.judgeJack([flat]));
+  ok('16g a kick but no jack line: J0 FAILS', M.judgeJack([pj({ vy0: 5 }, [jackLine(3646, 0.05, 'none')])]).verdict.startsWith('FAILS'));
+  ok('16h released 0.12 s before: J0 FAILS', M.judgeJack([pj({ vy0: 5 }, [jackLine(3646, 0.12)])]).verdict.startsWith('FAILS'));
+  ok('16n a kick of 2.5 m/s: J0 FAILS', M.judgeJack([pj({ vy0: 2.5 }, [jackLine(3646, 0.05)])]).verdict.startsWith('FAILS'));
+  ok('16o released 0.025 s before: J0 FAILS', M.judgeJack([pj({ vy0: 5 }, [jackLine(3646, 0.025)])]).verdict.startsWith('FAILS'));
+  ok('16p released 0.09 s before: J0 FAILS', M.judgeJack([pj({ vy0: 5 }, [jackLine(3646, 0.09)])]).verdict.startsWith('FAILS'));
+  ok('16i released 0.03 s before (the edge): J0 HOLDS', M.judgeJack([pj({ vy0: 5 }, [jackLine(3646, 0.03)])]).verdict === 'HOLDS');
+  ok('16j a line for another row is not this lip', M.judgeJack([pj({ vy0: 5 }, [jackLine(5000, 0.05)])]).verdict.startsWith('FAILS'));
+  const lg = M.parseLog([acLine(3646, 3806), acLine(3646, 3806), jackLine(3646, 0.05), jackLine(3646, 0.05, 'none')].join(NL));
+  const two = M.passes([...mk({ t0: 10, vy0: 5 }), ...mk({ t0: 20, vy0: 5 })], [], lg.acs, 2, GEO, [], lg.jacks);
+  ok('16k jack lines go to the passes in order', two[0].jack.kind === 'released' && two[1].jack.kind === 'none', two.map((p) => p.jack));
+  // amended: the kick no longer reads the geometry's ramp, so the case is a record with no ground 0.13 s before the lip
+  const short = mk({ vy0: 5 }).filter((q) => q.t > 9.9), ps0 = M.passes(short, [], M.parseLog(acLine(3646, 3806)).acs, 2, GEO, [], M.parseLog(jackLine(3646, 0.05)).jacks);
+  ok('16l no ground 0.13 s before the lip: no kick, J0 FAILS', ps0.length === 1 && ps0[0].kick === null && M.judgeJack(ps0).verdict.startsWith('FAILS'), ps0.map((p) => p.kick));
+  // the reference window ends 0.09 s before the lip, before the earliest timed release (0.08 s): a kick from 0.06 s does not move it
+  const late = mk({ vy0: 5 }).map((q) => (q.t > 9.94 && q.t <= 10 ? { ...q, y: (q.t - 9.94) * 5 - 0.3 } : q));
+  const pl = M.passes(late, [], M.parseLog(acLine(3646, 3806)).acs, 2, GEO, [], [])[0];
+  ok('16m a rise in the last 0.06 s on the ground does not move the reference', pl.kick >= 4.9 && pl.kick <= 5.1, pl.kick);
+});
+
+// the band against the sim (R6-5s): the record's band verdict on each pass equals the sim's from that pass's own lip state, four of five
+tryOk('17 the band against the sim (R6-5s)', () => {
+  const p = one();
+  ok('17a the sim gives a band verdict and its range', typeof p.simBandOk === 'boolean' && typeof p.simLo === 'number' && typeof p.simHi === 'number', [p.simBandOk, p.simLo, p.simHi]);
+  ok('17b agree on both: HOLDS', M.judgeBandSim([{ bandOk: true, simBandOk: true }, { bandOk: false, simBandOk: false }]).verdict === 'HOLDS');
+  ok('17c disagree on one of two: FAILS', M.judgeBandSim([{ bandOk: true, simBandOk: true }, { bandOk: true, simBandOk: false }]).verdict === 'FAILS');
+  ok('17d a VOID band is not counted', M.judgeBandSim([{ bandOk: null, simBandOk: false }, { bandOk: true, simBandOk: true }]).n === 1);
+  ok('17e no pass', M.judgeBandSim([]).verdict === 'NO PASS');
 });
 
 console.log(`${n} checks, ${bad} failed${bad ? '' : ', PASS'}`);

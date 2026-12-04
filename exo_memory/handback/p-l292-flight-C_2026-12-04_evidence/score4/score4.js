@@ -2,16 +2,22 @@
 // along the line and its top, from the lip), the car's own landing distance and the road after it are in dep/ls2geo.json (scratch,
 // pinned below by sha256). It refuses to score if a pinned file differs, or if the geometry has no lip row.
 //   node score4.js <rec dir> <car log> <N>
-// The lines (registered in p-l292-flight-C part B):
+// The lines of run 6, the jack run at stabilizer +5 (registered in p-l292-flight-C §A10; "Ruled 03:4x (3)"):
 //   L0    the start line and every air-control line read stabilizer (WING_1) N, with the aim "3.5 in -1.6..5.6"
-//   R6-1  the landing: no pass clears (a collision before its row reaches the landing row its air-control line names, or the flight ends)
+//   J0    the jack: each pass has its lip's jack line, released 0.03-0.08 s before the lip, and a kick of 3 m/s or more in the record
+//         (the path's vertical speed over the starts, gravity since the lip added back, less the car's own ground path 0.13-0.09 s
+//         before the lip at the same horizontal speed)
+//   R6-1  the landing: the passes clear (each reaches the landing row its air-control line names with no collision first), four of
+//         five (all, under five)
 //   R6-2  the margin: the nose (3 m along the body, 0.3 m under) over the face's top as it reaches the face, record against the sim
-//         from that pass's own lip state, within 1.0 m on four of five passes (all, under five)
+//         from that pass's own lip state (the kick in it), within 1.0 m on four of five passes (all, under five)
 //   R6-3  the lip pitch rate: the mean over the passes of each pass's mean body pitch rate over 0.02-0.04 s is in -65..-40 deg/s
 //   R6-4  the swing: alpha's peak (0.02 s to min(0.6, first collision - 0.03)) less the sim's peak at N from the same lip is in -0.5..+0.5
 //         on four of five passes (all, under five); under 0.4 s of window: VOID
 //   R6-5  the band: alpha in -1.6..+5.6 at every frame from 0.02 s to the window's end, on every pass: 0.03 s before the first
 //         collision if it comes before the flight ends, else 0.4 s before contact
+//   R6-5s the band against the sim: each pass's band verdict equals the sim's from its own lip state (to 0.4 s before the sim's own
+//         contact), four of five (all, under five); the lip-rate risk, stated as a prediction either way
 //   R6-6  the roll: |roll| <= 10 deg from the lip to that same end, on every pass
 // A pass with car-to-car contact (car 0's contact rows, onset to its contact_end, open if it never ends) within 2 s before its lip or
 // in its air, to the first ground frame after it, is VOID for every line: listed, counted, and judged by none ("Ruled 03:2x (2)").
@@ -22,10 +28,10 @@ const PINS = {
   'dep/sim.js': '4dc6b9c673c4c506c598f55b5c80f966da4f803f53105aefedc36d5fee23cb4b',
   'dep/flight.js': '0d34d07a7da5f64219002407db31f137cbfe3988338f645fae68a0b44d465eb4',
   'dep/limits.js': '905b4c34b1f41f6bb261316485516e44758a8ee051664779b5d1b6f71d8243fe',
-  'dep/ls2geo.json': '9ad5c824bdd43608368e4df44792ad857030842a9949cf47664044d3d45e9f33',
+  'dep/ls2geo.json': '57aee3c1359f53930e3a1c8854d63cfbad508c091a46c1a51c62ab9dd537fe30',
 };
 const R6 = { near: 20, t0: 0.02, t1: 0.04, slack: 1e-6, win: 0.6, collGap: 0.03, minWin: 0.4, pre: 0.4, minBand: 0.1, band: [-1.6, 5.6],
-  rate: [-65, -40], contactPre: 2, swing: [-0.5, 0.5], plusOne: [0.5, 1.5], roll: 10, nose: 3, under: 0.3, marginTol: 1.0 };
+  rate: [-65, -40], contactPre: 2, kickMin: 3.0, jackBefore: [0.03, 0.08], kickRef: [0.13, 0.09], swing: [-0.5, 0.5], plusOne: [0.5, 1.5], roll: 10, nose: 3, under: 0.3, marginTol: 1.0 };
 
 function checkPins(pins = PINS) {
   const bad = [];
@@ -49,16 +55,23 @@ function loadRec(dir) {
   return { A: A.sort((a, b) => a.t - b.t), C: C.sort((a, b) => a - b), K };
 }
 
-// the start lines' values, and the air-control lines in order: {from, land, stab, aim}
+// the start lines' values, the air-control lines in order: {from, land, stab, aim}, and the jack lines in order: {kind, before, row}
+// (B's carout-jack 20_driver.lua jackStep: released / let go early / none, one per lip)
 function parseLog(text) {
-  const start = [], acs = [];
+  const start = [], acs = [], jacks = [];
   for (const l of text.split(/\r?\n/)) {
     let m = /T-180 local AI: stabilizer \(WING_1\) (\S+) at the start/.exec(l); if (m) { start.push(m[1]); continue; }
+    let j = /T-180 local AI: jack released (\d+\.\d+) s .*before the lip at row (-?\d+)/.exec(l);
+    if (j) { jacks.push({ kind: 'released', before: +j[1], row: +j[2] }); continue; }
+    j = /T-180 local AI: jack for the lip at row (-?\d+) let go early, (\d+\.\d+) s before it/.exec(l);
+    if (j) { jacks.push({ kind: 'early', before: +j[2], row: +j[1] }); continue; }
+    j = /T-180 local AI: no jack for the lip at row (-?\d+) \(first in reach (\d+\.\d+) s before it\)/.exec(l);
+    if (j) { jacks.push({ kind: 'none', before: +j[2], row: +j[1] }); continue; }
     m = /T-180 local AI: air control from row (-?\d+):(.*)$/.exec(l); if (!m) continue;
     const L = /landing row (-?\d+)/.exec(m[2]), s = /stabilizer \(WING_1\) (\S+?);/.exec(m[2]), a = /pitch hold aim (\S+ in \S+)/.exec(m[2]);
     acs.push({ from: +m[1], land: L ? +L[1] : null, stab: s ? s[1] : null, aim: a ? a[1] : null });
   }
-  return { start, acs };
+  return { start, acs, jacks };
 }
 function judgeL0(log, N) {
   const want = String(N), okStart = log.start.length > 0 && log.start.every((v) => Number(v) === Number(want));
@@ -84,11 +97,20 @@ function simMargin(lip, dx, dy, N, geo) {
   return dy + w.y + R6.nose * Math.sin(w.th * D) - R6.under - geo.yTop;
 }
 
+// the sim's alpha range from a start frame at (dx, dy) from the lip frame, from its start to 0.4 s before its own contact with the
+// landing road (moved by dx, dy so the start sits at the sim's origin); the whole flight if it has no contact
+function simBand(lip, dx, dy, N, geo) {
+  const g = { ...geo, xLand: geo.xLand - dx, gap: geo.gap - dx, after: geo.after.map((a) => ({ x: a.x - dx, y: a.y - dy })) };
+  const r = fly(lip, N, g), end = r.contact === null || r.contact === undefined ? Infinity : r.contact - R6.pre;
+  const w = r.tr.filter((q) => q.t <= end + 1e-9); if (!w.length) return null;
+  return { lo: Math.min(...w.map((q) => q.alpha)), hi: Math.max(...w.map((q) => q.alpha)) };
+}
+
 function nearIdx(F, q, dt) { let j = q; while (j > 0 && F[q].t - F[j].t < dt) j--; let m = q; while (m < F.length - 1 && F[m].t - F[q].t < dt) m++; return [j, m]; }
 
-function passes(A, C, acs, N, geo, K = []) {
+function passes(A, C, acs, N, geo, K = [], jacks = []) {
   if (geo.lipRow === null || geo.lipRow === undefined) throw new Error('the geometry has no lip row');
-  const out = []; let a0 = 0;
+  const out = []; let a0 = 0, j0 = 0;
   for (let i = 1; i < A.length; i++) {
     if (!(A[i].p209 === 4 && A[i - 1].p209 !== 4)) continue;
     let k = i; while (k < A.length && A[k].p209 === 4) k++;
@@ -131,7 +153,22 @@ function passes(A, C, acs, N, geo, K = []) {
     let recMargin = null;
     for (const q of fr) if (q.dx + R6.nose * Math.cos(q.th * D) >= geo.gap) { recMargin = q.dy + R6.nose * Math.sin(q.th * D) - R6.under - geo.yTop; break; }
     const sM = starts.length ? starts.reduce((s, p) => s + simMargin(lipOf(p), p.dx, p.dy, N, geo), 0) / starts.length : null;
-    out.push({ lipT: L.t, contact, from, land, tReach: reach === null ? null : reach - L.t, tColl, air, clear, tEnd, recPeak, simPeak: sPk, offset,
+    // the sim's band from each start (the mean of its range over the starts), to 0.4 s before its own contact
+    let simLo = null, simHi = null, simBandOk = null;
+    const sb = starts.map((p) => simBand(lipOf(p), p.dx, p.dy, N, geo)).filter((b) => b !== null);
+    if (sb.length) { simLo = sb.reduce((s, b) => s + b.lo, 0) / sb.length; simHi = sb.reduce((s, b) => s + b.hi, 0) / sb.length; simBandOk = simLo >= R6.band[0] && simHi <= R6.band[1]; }
+    // the jack: the next jack line for this lip row, in order. The kick: the path's vertical speed over the starts, gravity since the
+    // lip added back, less what the car's own path on the ground 0.13-0.09 s before the lip (before the earliest release) gives at the
+    // same horizontal speed. Against the ramp's mesh grade instead it read -1.3..-1.6 m/s on run 3's no-jack passes, where N2-3 #1's ramp
+    // steepens at its end; against the car's own path, -0.13..+0.25 (kicknull.out)
+    let jack = null;
+    for (let q = j0; q < jacks.length; q++) if (Math.abs(jacks[q].row - geo.lipRow) <= R6.near) { jack = jacks[q]; j0 = q + 1; break; }
+    let kick = null;
+    { let b1 = i - 1; while (b1 > 0 && A[b1].t > L.t - R6.kickRef[1] + 1e-9) b1--; let b0 = b1; while (b0 > 0 && A[b0].t > L.t - R6.kickRef[0] + 1e-9) b0--;
+      const dt = A[b1].t - A[b0].t, ground = A[b0].p209 !== 4 && A[b1].p209 !== 4 && L.t - A[b0].t >= R6.kickRef[0] - 0.02;
+      if (starts.length && dt > 0 && ground) { const vyB = (A[b1].y - A[b0].y) / dt, vhB = Math.hypot(A[b1].x - A[b0].x, A[b1].z - A[b0].z) / dt;
+        if (vhB > 0) kick = starts.reduce((s, p) => s + p.v * Math.sin(p.gam * D) + 9.81 * p.t - vyB * p.v * Math.cos(p.gam * D) / vhB, 0) / starts.length; } }
+    out.push({ lipT: L.t, contact, jack, kick, simLo, simHi, simBandOk, from, land, tReach: reach === null ? null : reach - L.t, tColl, air, clear, tEnd, recPeak, simPeak: sPk, offset,
       lipRate, nStarts: starts.length, wEnd, bandOk, bandLo, bandHi, rollOk, rollMax, recMargin, simMargin: sM });
   }
   return out;
@@ -139,7 +176,13 @@ function passes(A, C, acs, N, geo, K = []) {
 
 const meets = (hits, n) => (n < 5 ? hits === n : hits * 5 >= 4 * n);
 function judgeClear(ps) { const v = ps.filter((p) => p.clear !== null && p.clear !== undefined), k = v.filter((p) => p.clear).length;
-  return { n: v.length, clears: k, verdict: v.length === 0 ? 'NO PASS' : k === 0 ? 'AS REGISTERED: no pass clears' : `FAILS: ${k} of ${v.length} clear` }; }
+  return { n: v.length, clears: k, verdict: v.length === 0 ? 'NO PASS' : meets(k, v.length) ? 'HOLDS' : `FAILS: ${k} of ${v.length} clear` }; }
+// J0: every pass has its lip's jack line, released 0.03-0.08 s before the lip, and a kick of 3 m/s or more in the record
+function judgeJack(ps) { const ok = (p) => p.jack && p.jack.kind === 'released' && p.jack.before >= R6.jackBefore[0] - 1e-9 && p.jack.before <= R6.jackBefore[1] + 1e-9 && typeof p.kick === 'number' && p.kick >= R6.kickMin;
+  const bad = ps.filter((p) => !ok(p)).length; return { n: ps.length, bad, verdict: ps.length === 0 ? 'NO PASS' : bad === 0 ? 'HOLDS' : `FAILS: ${bad} of ${ps.length} without a timed release and a kick of 3 m/s` }; }
+// R6-5s: the record's band verdict equals the sim's from the same lip state, four of five (all, under five)
+function judgeBandSim(ps) { const v = ps.filter((p) => p.bandOk !== null && p.bandOk !== undefined && p.simBandOk !== null && p.simBandOk !== undefined), hits = v.filter((p) => p.bandOk === p.simBandOk).length;
+  return { n: v.length, hits, verdict: v.length === 0 ? 'NO PASS' : meets(hits, v.length) ? 'HOLDS' : 'FAILS' }; }
 function judgeRate(ps) { const v = ps.filter((p) => p.lipRate !== null && p.lipRate !== undefined); if (!v.length) return { n: 0, verdict: 'NO PASS' };
   const m = v.reduce((s, p) => s + p.lipRate, 0) / v.length; return { n: v.length, mean: m, verdict: m >= R6.rate[0] && m <= R6.rate[1] ? 'HOLDS' : 'FAILS' }; }
 function judgeSwing(ps) { const v = ps.filter((p) => p.offset !== null && p.offset !== undefined);
@@ -154,22 +197,24 @@ function judgeMargin(ps) { const v = ps.filter((p) => typeof p.recMargin === 'nu
   return { n: v.length, hits, verdict: v.length === 0 ? 'NO PASS' : meets(hits, v.length) ? 'HOLDS' : 'FAILS' }; }
 
 function score4(A, C, logText, N, geo, K = []) {
-  const log = parseLog(logText), all = passes(A, C, log.acs, N, geo, K), ps = all.filter((p) => !p.contact), l0 = judgeL0(log, N), f = (x, d = 2) => (x === null || x === undefined ? '-' : x.toFixed(d));
+  const log = parseLog(logText), all = passes(A, C, log.acs, N, geo, K, log.jacks), ps = all.filter((p) => !p.contact), l0 = judgeL0(log, N), f = (x, d = 2) => (x === null || x === undefined ? '-' : x.toFixed(d));
   const v = l0.verdict === 'HOLDS' ? '' : ' (VOID for the trim: L0 fails)';
   const lines = [`L0 ${l0.verdict}: ${log.start.length} start line(s) [${log.start.join(', ')}], ${log.acs.length} air-control line(s), against N ${N}`,
     `L-S2 passes: ${all.length}; car-to-car contact: ${all.length - ps.length} of ${all.length} passes VOID (within 2 s before the lip or in the air)`];
-  for (const p of all) lines.push(p.contact ? `  lip t ${f(p.lipT, 3)}: VOID (car-to-car contact), judged by no line` : `  lip t ${f(p.lipT, 3)}: ${p.clear === null ? 'VOID' : p.clear ? 'CLEAR' : 'NOT CLEAR'} (landing row ${p.land === null ? '-' : p.land}, reached ${f(p.tReach, 3)}, first collision ${f(p.tColl, 3)}, air ${f(p.air, 2)}); lip rate ${f(p.lipRate, 1)} (${p.nStarts} starts); peak ${f(p.recPeak)} sim ${f(p.simPeak)} offset ${f(p.offset)}; band ${p.bandOk === null ? 'VOID' : p.bandOk ? 'in' : 'OUT'} ${f(p.bandLo)}..${f(p.bandHi)} to ${f(p.wEnd)} s; roll max ${f(p.rollMax, 1)}; nose margin record ${f(p.recMargin)} sim ${f(p.simMargin)}`);
-  const a = judgeClear(ps), b = judgeMargin(ps), c = judgeRate(ps), d = judgeSwing(ps), e = judgeBand(ps), g = judgeRoll(ps);
-  lines.push(`R6-1 (no pass clears the landing): ${a.verdict} (${a.n} counted)`);
+  for (const p of all) lines.push(p.contact ? `  lip t ${f(p.lipT, 3)}: VOID (car-to-car contact), judged by no line` : `  lip t ${f(p.lipT, 3)}: ${p.clear === null ? 'VOID' : p.clear ? 'CLEAR' : 'NOT CLEAR'} (landing row ${p.land === null ? '-' : p.land}, reached ${f(p.tReach, 3)}, first collision ${f(p.tColl, 3)}, air ${f(p.air, 2)}); lip rate ${f(p.lipRate, 1)} (${p.nStarts} starts); peak ${f(p.recPeak)} sim ${f(p.simPeak)} offset ${f(p.offset)}; band ${p.bandOk === null ? 'VOID' : p.bandOk ? 'in' : 'OUT'} ${f(p.bandLo)}..${f(p.bandHi)} to ${f(p.wEnd)} s; roll max ${f(p.rollMax, 1)}; nose margin record ${f(p.recMargin)} sim ${f(p.simMargin)}; jack ${p.jack ? `${p.jack.kind} ${f(p.jack.before, 3)} s before` : 'no line'}, kick ${f(p.kick)} m/s; sim band ${p.simBandOk === null ? '-' : p.simBandOk ? 'in' : 'OUT'} ${f(p.simLo)}..${f(p.simHi)}`);
+  const j = judgeJack(ps), s5 = judgeBandSim(ps), a = judgeClear(ps), b = judgeMargin(ps), c = judgeRate(ps), d = judgeSwing(ps), e = judgeBand(ps), g = judgeRoll(ps);
+  lines.push(`J0 (the jack: a release 0.03-0.08 s before the lip and a kick of 3 m/s, every pass): ${j.verdict}`);
+  lines.push(`R6-1 (the passes clear the landing, four of five): ${a.verdict} - ${a.clears} clear (${a.n} counted)`);
   lines.push(`R6-2 (nose margin, record within 1.0 m of the sim, four of five): ${b.verdict}: ${b.hits} of ${b.n}${v}`);
   lines.push(`R6-3 (mean lip pitch rate in -65..-40): ${c.verdict}${c.mean !== undefined ? `: ${c.mean.toFixed(1)} over ${c.n}` : ''}`);
   lines.push(`R6-4 (alpha's peak = the sim's at N, within 0.5, four of five): ${d.verdict}: ${d.hits} of ${d.n} (in +0.5..+1.5: ${d.plusOne})${v}`);
   lines.push(`R6-5 (alpha in -1.6..+5.6 to the window's end, every pass): ${e.verdict}${v}`);
+  lines.push(`R6-5s (the band's verdict as the sim's from the same lip, four of five): ${s5.verdict}: ${s5.hits} of ${s5.n}${v}`);
   lines.push(`R6-6 (|roll| <= 10 to the window's end, every pass): ${g.verdict}`);
   return { lines, ps };
 }
 
-module.exports = { PINS, R6, checkPins, loadGeo, loadRec, parseLog, judgeL0, simPeak, simMargin, passes, judgeClear, judgeRate, judgeSwing, judgeBand, judgeRoll, judgeMargin, score4 };
+module.exports = { PINS, R6, checkPins, loadGeo, loadRec, parseLog, judgeL0, simPeak, simMargin, passes, judgeClear, judgeRate, judgeSwing, judgeBand, judgeRoll, judgeMargin, judgeJack, judgeBandSim, simBand, score4 };
 
 if (require.main === module) {
   const [dir, logF, n] = process.argv.slice(2);

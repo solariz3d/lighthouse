@@ -13,4 +13,6 @@ FAIL 12 run 3 at N2-3 #1 :: threw M.loadRec is not a function
 FAIL 13 the command line refuses a geometry with no lip row :: threw M.loadGeo is not a function
 FAIL 14 car-to-car contact :: threw M.loadRec is not a function
 FAIL 15 edges :: threw M.parseLog is not a function
-15 checks, 15 failed
+FAIL 16 the jack (J0) :: threw M.parseLog is not a function
+FAIL 17 the band against the sim (R6-5s) :: threw M.parseLog is not a function
+17 checks, 17 failed

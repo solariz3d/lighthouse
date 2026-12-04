@@ -1,0 +1,13 @@
+caught       near 19: FAIL 3b 20 over
+FAIL 3d 20 under
+119 checks, 2 failed
+
+caught       starts from 0: FAIL 5b three starts (0.02, 0.03, 0.04) 
+caught       starts to 0.02: FAIL 5b three starts (0.02, 0.03, 0.04) 
+caught       peak window 1.0: FAIL 6a the peak from 0.02 to 0.6 s 
+caught       no collision gap: FAIL 6b a collision at 0.5 s ends it 0.03 s before 
+caught       min swing window 0.2: FAIL 6c under 0.4 s of window
+caught       contact gap 0.2: FAIL 7e out in the last 0.4 s before contact (no collision)
+caught       min band window 0.05: FAIL 7h a window under 0.1 s
+STOPPED before "band floor -2": acs.exe is running
+applied 8 / caught 8 / NOT APPLIED 0
