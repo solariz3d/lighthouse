@@ -1,0 +1,8 @@
+press +0.0 g: lip 468 km/h after 1.82 s
+press +0.3 g: lip 482 km/h after 1.79 s
+press +0.6 g: lip 496 km/h after 1.75 s
+press +1.2 g: lip 521 km/h after 1.70 s
+to 600 km/h over 199 m: a constant 5.2 g
+to 820 km/h over 199 m: a constant 11.3 g
+to 600 km/h at a constant 2.5 g from 315: 410 m
+to 820 km/h at a constant 2.5 g from 315: 902 m
