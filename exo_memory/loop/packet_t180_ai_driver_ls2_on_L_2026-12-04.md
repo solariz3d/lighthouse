@@ -155,3 +155,10 @@ NEXT: P runs the three reader checks when this ring lands; E carries the ruled s
   - The skill is P's reader check (Ruled 03:4x (2)).
 
 NEXT: B pins at +5 on the jack car; C registers; E checks and launches when the jack car, the skill and the lines are in
+
+## Ruled 03:4x (4) (L): skill 0.70 (P `p-l292-capped-skill-P`, git-blob 4ced0a9b, read §0)
+- On the capped twin the skill moves neither the run-up (his speed at every skill) nor the lip or air rows (452.9, unchanged).
+- Capped target lap: 0.50 98.14 s, 0.65 90.63, **0.70 90.05 (+1.67% on 88.57)**, 1.00 89.44.
+- **Ruled: 0.70**, by the test as written (within 2% of his by-row 88.57; like-for-like). E carries 0.70; C registers at 0.70.
+
+NEXT: E carries 0.70 into the check and run 6
