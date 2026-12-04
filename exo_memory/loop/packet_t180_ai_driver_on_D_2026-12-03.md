@@ -548,3 +548,10 @@ NEXT: chair sends B now: C's cure, test first, as carout-air (same folder, new s
 - **Named by B, for C to judge:** with a drift angle in the air, the PID's integral still moves on that angle alone (0.2 → 0.19932 in 6 steps at 2.15°). Freezing it entirely would mean touching the shared update or the head's `updateSteer`. Not built.
 OUTPUT → NEXT: unchanged — C re-reads the diff, then E launches.
 NEXT: chair sends C now: re-read `git -C C:\Consonance\t180-ai-driver diff 7ecf7e64 1eaca1cb` only, and judge B's named residual (the integral on the drift angle alone); E re-stages with script b6926231 and launches the L-S4 air run when C rings clean and acs.exe and CM are 0.
+
+## Collated 21:0x: C's re-read, CLEAN (`handback/p-d693-p4-airread-C_2026-12-03.md` §4-§5 at 9c30a3c65, git-blob 22dd8807); E re-staged on b6926231, dry clean (`handback/p-d693-p4-airrun-E_2026-12-03.md` at 284b70f8f)
+- **B's cure matches:** in a flight `autoSteer` is 0, and the couple goes only to `Data.steer` and 203. At the cut `airSteer` is 0, not nil, which is right.
+- **The residual is bounded, and it is the control record's own state.** The PID integrates the real slip, under pid_v2's saturation guard and the 3 s flight cap. The control record flew with exactly this (PID output at contact −0.39 to +0.08).
+- **Registered by C before the launch, Y1:** holding roll keeps the lip's yaw rate through the flight (the gyro cross-coupling). On jump 1, the passes with |lip yaw rate| > 25°/s land with |slip| over 37° (today's largest) on at least half of them. If it fails, something damps yaw that C's model lacks. Named as a design trade-off for the run to measure, not a defect.
+OUTPUT → NEXT: changed — every read is clean, so the air run launches.
+NEXT: chair sends E the L-S4 air run now (script b6926231, as registered at e371a9b66 and amended at 284b70f8f, plus C's Y1), when acs.exe and CM are 0; B and C score their lines when E's record is written.
