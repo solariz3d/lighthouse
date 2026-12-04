@@ -271,3 +271,7 @@ NEXT: chair closes L291 and dispatches L292 from loop/packet_t180_ai_driver_ls2_
 ## 03:3x (L): note for the parked N2-3 (P, `handback/p-l292-ls2-profile-P_2026-12-04.md` "Added", git-blob 6ddb5eb3)
 - His 21 Aug run-up to #1: full gas from 221 to **592 km/h** over 6.1 s, lifting in the last 0.03 s. The AI reached #1 at about 549-566 km/h in runs 2-3. So he was about 30 km/h faster at the lip, which fits his 03:30 "it needs more speed, it needs to turbine". His replays do not record the clutch (turbine), so where he pressed it cannot be read.
 - When N2-3 reopens: the run-up to #1 with the ground turbine (L292 item 3) to his 592, before the jack.
+
+## 03:4x (L): he jacks at N2-3 #1 (P `handback/p-l292-n23-jack1-P_2026-12-04.md`, git-blob 1dff4e1e, §0)
+- He jacks at #1, with about 5.79 m/s of kick, read the same way as on L-S2; he jacks at #2 too. With his higher lip there (592 against the AI's 549-566), that names both missing pieces at #1: the jack and about 30 km/h.
+- **Ruled:** N2-3 reopens after L-S2's jack run, with the AI jack (L292 item 7) at #1 and #2. It is not run before the jack is proven on L-S2.
