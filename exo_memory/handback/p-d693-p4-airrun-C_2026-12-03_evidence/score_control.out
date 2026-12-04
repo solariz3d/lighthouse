@@ -1,0 +1,31 @@
+# node score.js <E control rec dir (ls4ctl)> <the profile csv of the car> 2   (the same scorer on the control record: the registered "today" counts re-read)
+record: 319514 A frames of car 1, t 0.0-600.0; contact_abort none; R 2
+
+== jump 1 passes (12)
+lip t 25.7 row 687 | air 1.18 s, out at row 800 (mode 1) | roll -54.9 bank -6.5 (bin 845, 9 bins off) diff -48.4 | pitch 14.1 slope -7.5 diff 21.7 | largest |roll| -55.0 | lip yaw rate 41 (0-0.05 s 41) slip at contact 15.5
+lip t 195.3 row 687 | air 1.36 s, out at row 820 (mode 1) | roll -54.6 bank -6.5 (bin 845, 5 bins off) diff -48.1 | pitch 11.7 slope -7.1 diff 18.7 | largest |roll| -54.6 | lip yaw rate 31 (0-0.05 s 32) slip at contact 13.6
+lip t 252.0 row 687 | air 1.13 s, out at row 797 (mode 1) | roll 24.9 bank -6.5 (bin 845, 10 bins off) diff 31.4 | pitch -0.6 slope -7.4 diff 6.7 | largest |roll| 32.1 | lip yaw rate -12 (0-0.05 s -11) slip at contact 30.6
+lip t 282.0 row 687 | air 1.47 s, out at row 830 (mode 1) | roll -64.1 bank -6.5 (bin 845, 3 bins off) diff -57.7 | pitch 2.9 slope -6.3 diff 9.2 | largest |roll| -74.8 | lip yaw rate 53 (0-0.05 s 53) slip at contact -8.2
+lip t 336.9 row 687 | air 1.13 s, out at row 797 (mode 1) | roll 68.3 bank -6.5 (bin 845, 10 bins off) diff 74.8 | pitch 1.7 slope -7.4 diff 9.0 | largest |roll| 66.3 | lip yaw rate -39 (0-0.05 s -37) slip at contact 21.9
+lip t 358.9 row 687 | air 1.13 s, out at row 797 (mode 1) | roll 20.3 bank -6.5 (bin 845, 10 bins off) diff 26.8 | pitch 14.8 slope -7.4 diff 22.2 | largest |roll| 23.2 | lip yaw rate -7 (0-0.05 s -6) slip at contact 24.7
+lip t 380.6 row 687 | air 1.14 s, out at row 797 (mode 1) | roll 28.6 bank -6.5 (bin 845, 10 bins off) diff 35.1 | pitch 5.8 slope -7.4 diff 13.2 | largest |roll| 35.3 | lip yaw rate -17 (0-0.05 s -16) slip at contact 37.0
+lip t 402.5 row 687 | air 1.40 s, out at row 822 (mode 1) | roll -53.9 bank -6.5 (bin 845, 5 bins off) diff -47.4 | pitch 12.5 slope -6.9 diff 19.5 | largest |roll| -53.9 | lip yaw rate 32 (0-0.05 s 32) slip at contact 10.8
+lip t 453.5 row 687 | air 1.14 s, out at row 797 (mode 1) | roll 66.5 bank -6.5 (bin 845, 10 bins off) diff 72.9 | pitch 5.7 slope -7.4 diff 13.1 | largest |roll| 64.8 | lip yaw rate -38 (0-0.05 s -36) slip at contact 34.8
+lip t 498.7 row 687 | air 1.16 s, out at row 797 (mode 1) | roll 75.3 bank -6.5 (bin 845, 10 bins off) diff 81.8 | pitch -16.6 slope -7.4 diff -9.3 | largest |roll| 75.6 | lip yaw rate -61 (0-0.05 s -60) slip at contact 35.1
+lip t 525.5 row 687 | air 1.17 s, out at row 800 (mode 1) | roll -31.6 bank -6.5 (bin 845, 9 bins off) diff -25.1 | pitch 9.5 slope -7.5 diff 17.1 | largest |roll| -31.3 | lip yaw rate 25 (0-0.05 s 25) slip at contact 24.1
+lip t 583.3 row 687 | air 1.13 s, out at row 798 (mode 1) | roll 19.1 bank -6.5 (bin 845, 10 bins off) diff 25.6 | pitch 0.9 slope -7.5 diff 8.4 | largest |roll| 27.4 | lip yaw rate -8 (0-0.05 s -8) slip at contact 22.8
+
+== jump 2 passes (5)
+lip t 54.6 row 2400 | air 3.00 s, out at row 2568 (mode 1) | roll -156.3 bank -11.6 (bin 2570, 1 bins off) diff -144.7 | pitch -19.6 slope -9.4 diff -10.3 | largest |roll| -179.9 | lip yaw rate 19 (0-0.05 s 19) slip at contact -9.7
+lip t 224.3 row 2400 | air 2.49 s, out at row 2604 (mode 1) | roll -111.7 bank 0.5 (bin 2600) diff -112.1 | pitch 6.2 slope 9.3 diff -3.0 | largest |roll| -149.6 | lip yaw rate 19 (0-0.05 s 19) slip at contact -2.2
+lip t 311.8 row 2400 | air 2.28 s, out at row 2603 (mode 1) | roll -15.8 bank 0.5 (bin 2600) diff -16.3 | pitch -11.9 slope 9.3 diff -21.3 | largest |roll| -29.1 | lip yaw rate 23 (0-0.05 s 23) slip at contact 13.9
+lip t 431.6 row 2400 | air 1.68 s, out at row 2546 (mode 1) | roll -12.5 bank -11.6 (bin 2570, 5 bins off) diff -0.9 | pitch -4.3 slope -23.8 diff 19.6 | largest |roll| -12.5 | lip yaw rate 11 (0-0.05 s 10) slip at contact 12.0
+lip t 554.3 row 2400 | air 2.30 s, out at row 2608 (mode 1) | roll -14.6 bank -11.8 (bin 2605) diff -2.8 | pitch -12.2 slope 11.4 diff -23.6 | largest |roll| -21.6 | lip yaw rate 18 (0-0.05 s 19) slip at contact 14.1
+
+== lines
+R1 jump 1 |roll - bank| <= 10 at contact: 0 of 12
+R2 jump 1 flights ending at row 797: 6 of 12
+R3 jump 2 |roll - bank| <= 10 at contact: 2 of 5; |roll| <= 30 through the flight: 3 of 5
+P1 jump 1 |pitch - slope| <= 5 at contact: 0 of 12
+P2 jump 2 down on rows 2541-2575: 2 of 5; |pitch - slope| <= 5: 1 of 5
+Y1 jump 1 passes with |lip yaw rate (0-0.1 s)| > 25: 8; |slip| at contact > 37: 0 of 8

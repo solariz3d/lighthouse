@@ -1,0 +1,44 @@
+# EXTRA=1 LAND="25.38:799,52.34:799,82.2:2552" node score.js <E air rec dir> <the profile csv of the car> 3   (score.js local, pane C; landing rows from the AI log lines)
+record: 64397 A frames of car 1, t 0.0-121.1; contact_abort none; R 3
+
+== jump 1 passes (2)
+lip t 25.4 row 687 | air 1.15 s, out at row 797 (mode 1) | roll -1.4 bank -13.5 (bin 855, 12 bins off) diff 12.1 | pitch 0.6 slope -7.4 diff 8.0 | largest |roll| -15.0 | lip yaw rate -28 (0-0.05 s -27) slip at contact -58.3
+lip t 52.4 row 687 | air 1.14 s, out at row 797 (mode 1) | roll -3.0 bank -13.5 (bin 855, 12 bins off) diff 10.5 | pitch -7.1 slope -7.4 diff 0.2 | largest |roll| -16.1 | lip yaw rate -28 (0-0.05 s -27) slip at contact -40.8
+
+== jump 2 passes (1)
+lip t 82.2 row 2400 | air 2.33 s, out at row 2610 (mode 1) | roll -0.8 bank -12.2 (bin 2610) diff 11.4 | pitch -18.8 slope 12.8 diff -31.6 | largest |roll| -2.8 | lip yaw rate 3 (0-0.05 s 3) slip at contact 11.4
+
+== L1: y = roll accel + 0.52 krpm yaw rate against the couple fraction: through 0 -297.6 deg/s2 per unit (r -0.946, n 211); with intercept -302.7 + 4.8 (r -0.939); rms couple fraction 0.387
+   joint fit: roll accel = -0.627 x krpm x yaw rate + -316.6 x couple fraction
+
+== L2: engine rpm, lip -> 1.1 s into the flight (or contact if sooner)
+   lip t 25.4: 5197 -> 4648 at 1.10 s (-10.6 %)
+   lip t 52.4: 5244 -> 4692 at 1.10 s (-10.5 %)
+   lip t 82.2: 4698 -> 2590 at 1.10 s (-44.9 %)
+
+== L3: turbine spells in the air (clutch to 0)
+
+== lines
+R1 jump 1 |roll - bank| <= 10 at contact: 0 of 2
+R2 jump 1 flights ending at row 797: 2 of 2
+R3 jump 2 |roll - bank| <= 10 at contact: 0 of 1; |roll| <= 30 through the flight: 1 of 1
+P1 jump 1 |pitch - slope| <= 5 at contact: 1 of 2
+P2 jump 2 down on rows 2541-2575: 0 of 1; |pitch - slope| <= 5: 0 of 1
+Y1 jump 1 passes with |lip yaw rate (0-0.1 s)| > 25: 2; |slip| at contact > 37: 2 of 2
+
+== L3 by rule (b)'s gate and channel 8's rise
+   lip t 25.38: gate t 25.832, c8 first rise t 26.160; c8 >= 0.45 after 0.104 s, c12 = 1 after 0.023 s; pitch accel 0.15 s before 85, 0.15 s after -188 deg/s2
+   lip t 52.34: gate t 52.850, c8 first rise t 53.115; c8 >= 0.45 after 0.104 s, c12 = 1 after 0.022 s; pitch accel 0.15 s before 38, 0.15 s after -187 deg/s2
+   lip t 82.2: gate t 83.233, c8 first rise t 83.598; c8 >= 0.45 after 0.105 s, c12 = 1 after 0.026 s; pitch accel 0.15 s before -46, 0.15 s after -182 deg/s2
+
+== bank bins near the landings (this run): 855:-13.5(7) 2610:-12.2(35)
+
+== extra: joint fit per jump; slip and pitch one frame before contact; L3 pitch change with 0.10 s windows
+   jump 1: roll accel = -0.649 x krpm x yaw rate + -328.1 x couple fraction (n 103)
+   jump 2: roll accel = -1.304 x krpm x yaw rate + -292.9 x couple fraction (n 108)
+   lip t 25.4: last air frame t 26.541 row 797: slip -56.7, pitch -0.9, roll -0.1; contact frame t 26.543: pitch 0.6
+   lip t 52.4: last air frame t 53.491 row 797: slip -40.7, pitch -7.1, roll -3.1; contact frame t 53.493: pitch -7.1
+   lip t 82.2: last air frame t 84.580 row 2609: slip 10.8, pitch -20.0, roll -0.2; contact frame t 84.582: pitch -18.8
+   lip t 25.38: 0.10 s windows: before 64, after -159, change -223; 0.15 s change -272
+   lip t 52.34: 0.10 s windows: before 31, after -176, change -207; 0.15 s change -224
+   lip t 82.2: 0.10 s windows: before -42, after -211, change -169; 0.15 s change -136
