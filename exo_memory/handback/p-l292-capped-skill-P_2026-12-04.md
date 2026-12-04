@@ -32,7 +32,13 @@ questions are answered on the run's file, the capped landing-1 twin `ls2_landing
 | 0.85 | 89.56 | +1.12% | +0.36% | 0 |
 | 1.00 | 89.44 | +0.98% | +0.23% | 0 |
 
-**By the ruled test (within 2% of 88.57 s), the lowest skill is 0.70.**
+**THE SKILL LINE ("Ruled 03:4x (2)"; the chair's 03:42, step 4):**
+- **The window is 88.57 × 0.98 = 86.80 s to 88.57 × 1.02 = 90.34 s.**
+- 0.70 gives 90.05 s, inside the window: 90.05 ≤ 90.34. 0.85 gives 89.56 s and 1.00 gives 89.44 s, both inside too.
+- **The lowest skill inside is 0.70.**
+- At all three skills the lip and air rows are unchanged: 0 of the 180 rows (5322-5501) differ from the uncapped file's, and all are 452.9.
+
+By the ruled test (within 2% of 88.57 s), the lowest skill is 0.70.
 - Of the three the ruling names, 0.70 is the lowest that passes.
 - I also ran 0.60 and 0.65: neither passes, so 0.70 is the lowest in steps of 0.05.
 - Against his replay lap (89.235 s), 0.65 would pass too. **The chair rules which reference counts.**
