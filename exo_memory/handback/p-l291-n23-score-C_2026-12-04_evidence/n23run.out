@@ -1,0 +1,75 @@
+# node n23run.js /c/consonance-scratch/e-n23/runs/n23-run1/rec
+frames of car 1: 168562, t 0-714.299
+
+== events other than takeoff/landing/collision
+0.000 car 0 spawn in_pit=1;in_lane=0;pit_x=-1183.970;pit_y=-88.200;pit_z=127.857;d_pit_m=0.044
+0.496 car -1 start_try result=true
+11.015 car 0 stall moved_m=0.000
+11.015 car 1 stall moved_m=0.576  | car 1: t 11.015 row 32091 mode(209) 2 0.2 km/h gas 0.00 brake 1.00 tow(207) 0 offset(206) 0.0 m pitch -0.0 roll 0.0
+11.061 car -1 started 
+13.017 car 1 stall_end stalled_s=12.020  | car 1: t 13.017 row 339 mode(209) 6 59.6 km/h gas 0.04 brake 0.00 tow(207) 0 offset(206) 0.2 m pitch -0.0 roll 0.0
+84.154 car 1 stall moved_m=0.590  | car 1: t 84.154 row 32091 mode(209) 5 0.2 km/h gas 0.00 brake 1.00 tow(207) 0 offset(206) 1.8 m pitch -0.0 roll 0.0
+87.159 car 1 stall_end stalled_s=13.027  | car 1: t 87.159 row 348 mode(209) 6 60.0 km/h gas 0.00 brake 0.00 tow(207) 0 offset(206) 0.1 m pitch -0.0 roll -0.0
+387.743 car 1 stall moved_m=0.594  | car 1: t 387.743 row 32091 mode(209) 5 0.2 km/h gas 0.00 brake 1.00 tow(207) 0 offset(206) -2.6 m pitch -0.0 roll 0.0
+391.751 car 1 stall_end stalled_s=14.030  | car 1: t 391.751 row 341 mode(209) 6 59.9 km/h gas 0.03 brake 0.00 tow(207) 0 offset(206) 0.2 m pitch -0.0 roll 0.0
+467.884 car 1 stall moved_m=0.620  | car 1: t 467.884 row 32091 mode(209) 5 0.2 km/h gas 0.00 brake 1.00 tow(207) 0 offset(206) 3.6 m pitch -0.0 roll 0.0
+472.896 car 1 stall_end stalled_s=15.024  | car 1: t 472.896 row 345 mode(209) 6 60.0 km/h gas 0.01 brake 0.00 tow(207) 0 offset(206) 0.2 m pitch -0.0 roll 0.0
+664.253 car 1 stall moved_m=19.288  | car 1: t 664.253 row 14779 mode(209) 7 5.3 km/h gas 0.00 brake 1.00 tow(207) 0 offset(206) -0.0 m pitch -12.8 roll 7.4
+681.293 car 1 stall_end stalled_s=27.053  | car 1: t 681.293 row 14768 mode(209) 7 9.8 km/h gas 0.00 brake 1.00 tow(207) 0 offset(206) -0.0 m pitch -16.1 roll 22.9
+694.314 car 1 stall moved_m=19.388  | car 1: t 694.314 row 14769 mode(209) 7 6.7 km/h gas 0.00 brake 1.00 tow(207) 0 offset(206) -0.0 m pitch -6.2 roll 14.9
+714.299 car -1 end reason=stalled
+
+== jumps in position over 20 m between frames
+moved 2402 m between t 73.997 and 74.001; before: t 73.997 row 4158 mode(209) 7 1.3 km/h gas 0.00 brake 1.00 tow(207) 0 offset(206) 1.8 m pitch -0.4 roll 160.6
+    after: t 74.001 row 4158 mode(209) 7 0.0 km/h gas 0.00 brake 1.00 tow(207) 0 offset(206) 1.8 m pitch 0.0 roll 0.0
+moved 2089 m between t 377.028 and 377.033; before: t 377.028 row 23893 mode(209) 1 2.4 km/h gas 1.00 brake 0.00 tow(207) 0 offset(206) -2.6 m pitch 9.2 roll -111.1
+    after: t 377.033 row 23893 mode(209) 5 0.2 km/h gas 1.00 brake 0.00 tow(207) 0 offset(206) -2.6 m pitch 0.0 roll -0.2
+moved 2501 m between t 457.771 and 457.775; before: t 457.771 row 4420 mode(209) 1 0.0 km/h gas 1.00 brake 0.00 tow(207) 1 offset(206) 3.6 m pitch -5.3 roll -13.4
+    after: t 457.775 row 4420 mode(209) 1 0.0 km/h gas 1.00 brake 0.00 tow(207) 1 offset(206) 3.6 m pitch 0.0 roll 0.0
+
+== flights (209 = 4 runs over 0.25 s)
+lip t 60.94 row 3645 569 km/h; air 1.82 s; down at row 3936, mode after 1
+lip t 63.93 row 4035 290 km/h; air 1.53 s; down at row 4157, mode after 1
+lip t 65.84 row 4158 12 km/h; air 3.01 s; down at row 4153, mode after 1
+lip t 69.00 row 4153 43 km/h; air 1.26 s; down at row 4152, mode after 7
+lip t 135.36 row 3646 553 km/h; air 1.83 s; down at row 3930, mode after 1
+lip t 138.21 row 4038 352 km/h; air 2.51 s; down at row 4279, mode after 1
+lip t 247.96 row 12861 432 km/h; air 3.00 s; down at row 13216, mode after 7
+lip t 281.54 row 15154 438 km/h; air 1.73 s; down at row 15365, mode after 1
+lip t 299.33 row 17001 473 km/h; air 1.31 s; down at row 17175, mode after 1
+lip t 368.59 row 23406 540 km/h; air 2.99 s; down at row 23870, mode after 1
+lip t 439.75 row 3646 547 km/h; air 1.81 s; down at row 3923, mode after 1
+lip t 442.63 row 4038 342 km/h; air 1.98 s; down at row 4221, mode after 1
+lip t 520.98 row 3646 556 km/h; air 1.83 s; down at row 3932, mode after 1
+lip t 523.85 row 4037 337 km/h; air 1.30 s; down at row 4159, mode after 1
+lip t 624.93 row 12861 445 km/h; air 3.00 s; down at row 13227, mode after 7
+
+== the row reached: max row by 30 s window, and the rows of #3 (12860), #5 (17001), #6 (23405)
+  t 0-30: rows 1-32217
+  t 30-60: rows 1046-3507
+  t 60-90: rows 316-32164
+  t 90-120: rows 1-32217
+  t 120-150: rows 2360-4525
+  t 150-180: rows 4518-6808
+  t 180-210: rows 6809-9340
+  t 210-240: rows 9340-12221
+  t 240-270: rows 12222-14049
+  t 270-300: rows 14050-17089
+  t 300-330: rows 17089-19685
+  t 330-360: rows 19686-22485
+  t 360-390: rows 316-32091
+  t 390-420: rows 1-32217
+  t 420-450: rows 2013-4413
+  t 450-480: rows 1-32217
+  t 480-510: rows 230-2756
+  t 510-540: rows 2756-5357
+  t 540-570: rows 5357-7740
+  t 570-600: rows 7740-10569
+  t 600-630: rows 10570-13483
+  t 630-660: rows 13483-14826
+  t 660-690: rows 14767-14782
+  t 690-end: rows 14766-14770
+#3 lip row 12860: frames within 20 rows 162, first t 247.788 row 12840 mode(209) 1 418.3 km/h gas 1.00 brake 0.00 tow(207) 0 offset(206) -0.1 m pitch 11.9 roll 1.1
+#5 lip row 17001: frames within 20 rows 74, first t 299.175 row 16981 mode(209) 1 460.5 km/h gas 1.00 brake 0.00 tow(207) 0 offset(206) -0.2 m pitch 5.6 roll 0.2
+#6 lip row 23405: frames within 20 rows 65, first t 368.445 row 23385 mode(209) 1 535.6 km/h gas 0.82 brake 0.00 tow(207) 0 offset(206) 0.0 m pitch -4.5 roll -1.4
+furthest row reached (rows under 32000, the start box sits at 32090): 23893
