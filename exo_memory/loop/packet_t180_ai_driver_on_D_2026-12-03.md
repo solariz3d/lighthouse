@@ -475,3 +475,24 @@ NEXT: chair sends B the final141settle2 folder then E+B the L-S4 safety run when
 4. B scores E's settle lines (PB, DO) on the safety record when it can; this is not a blocker.
 OUTPUT → NEXT: changed — the missing piece has a mechanism and a registered controller, so it is built next, with the put-back kick read first.
 NEXT: chair sends B now: the put-back kick read on the safety record, then carout-air (C's §3) on carout-tow, test first; C reads B's build when B rings; the L-S4 air run when C has read it and acs.exe and CM are 0.
+
+## Collated 19:1x: B's put-back kick read and `carout-air` (`handback/p-d693-p4-air-B_2026-12-03.md` at 9d8c198f5, git-blob 2158b7b8; clone c39b21c, local; folder `final141air`): the kick is FOUND and cured offline; the air build is HELD for C
+- **The kick that touched his car, found.** Every put-back that came during a tow kicked (6 of 6: 5.9-29.9 km/h, 11-31° roll in 0.3 s), and none of the other 3 (1.1 km/h, ≤ 2.2°). Gas is not the cause: the command clears in 1-2 frames, and the car's `gas` column lags in the quiet put-backs too.
+  - **Mechanism:** `runTow` queued `ac.addForce` at the car's world position. The game moved the car 64-145 m before the physics applied it, so the force acted on a 64-145 m lever. The sign agrees on 6 of 6.
+  - **Cure in `carout-air`:** the tow force and the settle damper are applied at the car's local origin (`posLocal` true), so no teleport gives them a lever. Inferred that the origin is near the centre of mass; not checked in AC. The still test also gains |pitch rate| ≤ 5°/s (E's rate question).
+- **The air controller is built to C's §3, but B found three points where it cannot be built as written, and holds the car for C's ruling:**
+  1. **The steer's sign.** C's law needs the roll per unit steer to be positive. The car's own frame and both records lean negative, weakly (pooled R² 0.05-0.17; one clean fit −80.8 at R² 0.79; 14 of 19 spells negative; four held-steer spells read positive). With the sign wrong, the law is positive feedback (roll 164-279° in B's test).
+  2. **The brake does nothing in the air for the AI:** the author's script zeroes the AI's brake torque (`script_opponent.lua:1205`); the one airborne brake spell took rpm down 4%, not under 500. So L4 and the brake half of rule (b) cannot act.
+  3. **α\* has no source:** P5's `airPlan` gives yaw and brake, not attitude. It is set to nil, so rule 3 is neutral.
+  - Also unknown: the steering range the AI reads (2, or 180 by the script's fallback). That decides the steer's scale.
+- **C has not answered.** The questions were posted on the board 23:2xZ-00:2xZ, and C's file is unchanged since 41d1a9a12.
+
+## Ruled 19:1x
+- **C rules on the three points, from the car's own script first** (the frame convention for the steer couple; `script.lua:485` and its sign), records not alone:
+  1. **The sign:** if the script fixes it, use the script's sign. If not, the run's first flight measures it: L1 is read with the sign free, and the roll lines are VOID unless the sign agrees with what was built. No guessing in the build.
+  2. **The brake:** dropped from the controller. Rule (b) uses the turbine (nose down) and gas (nose up) only, and L4 is struck as inapplicable (the script zeroes it), recorded so.
+  3. **α\*:** C names a value with its source (P5's band and his flights' attitude), or rule 3 stays neutral and P1 is scored on rule (b) alone. Say which, before the run.
+  - **The steering range:** C reads it from the car's setup path, or the run logs what the AI's car reads on its first frame.
+- **Then B amends `carout-air`, C reads it, and the L-S4 air run goes** (E+B+C), with the kick cure in it. The run's put-back lines read whether the kick is gone.
+OUTPUT → NEXT: changed — the kick that touched his car has a found cause and an offline cure; the air controller waits on C's three rulings.
+NEXT: chair sends C now: rule on the steer's sign, the brake and α* (and the steering range), from the car's script, per "Ruled 19:1x"; B amends when C rings; the L-S4 air run when C has read the amended build and acs.exe and CM are 0.
