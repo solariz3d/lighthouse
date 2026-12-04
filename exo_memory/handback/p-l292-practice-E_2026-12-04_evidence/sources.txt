@@ -1,0 +1,112 @@
+# the sources read for the practice session (his AC folder on L, read only); <AC> is the Steam AC folder
+
+## <AC>/launcher/themes/default/js/ui.js (sha256 7d215bac4b9e71ac)
+--- lines 78,84
+        78	    var TYPE_PRACTICE = 1,
+        79	        TYPE_QUALIFY = 2,
+        80	        TYPE_RACE = 3,
+        81	        TYPE_HOTLAP = 4,
+        82	        TYPE_TIMEATTACK = 5,
+        83	        TYPE_DRIFT = 6,
+        84	        TYPE_DRAG = 7;
+--- lines 96,96
+        96	    var SPAWN_PIT = "PIT", SPAWN_START = "START", SPAWN_HOTLAP = "HOTLAP_START";
+--- lines 1159,1170
+      1159	                    if (combo().raceType == "raceweekend") {
+      1160	                        $.ACClearSections("SESSION_");
+      1161	                        var qualtime = combo().qtime;
+      1162	                        var practime = combo().ptime;
+      1163	                        var laps = combo().laps;
+      1164	                        var i = 0;
+      1165	
+      1166	                        if (practime > 0) {
+      1167	                            _defineSession(i, "Practice", TYPE_PRACTICE, -1, (practime) ? practime : 60, SPAWN_PIT);
+      1168	                            i++;
+      1169	                        }
+      1170	
+--- lines 4364,4380
+      4364	        _defineSession = function (index, name, type, laps, duration, spawn, position) {
+      4365	            var prefix = "race?SESSION_" + index + "/";
+      4366	
+      4367	            if (!name) name = "Unnamed Session";
+      4368	            if (!type) type = TYPE_PRACTICE;
+      4369	            if (typeof (laps) === "undefined") laps = 0;
+      4370	            if (typeof (duration) === "undefined") duration = 0;
+      4371	            if (!spawn) spawn = SPAWN_START;
+      4372	
+      4373	            $.ACSet(prefix + "NAME", name);
+      4374	            $.ACSet(prefix + "TYPE", type);
+      4375	            if (laps != -1) $.ACSet(prefix + "LAPS", laps);
+      4376	            if (duration != -1) $.ACSet(prefix + "DURATION_MINUTES", duration);
+      4377	            if (typeof position != "undefined") $.ACSet(prefix + "STARTING_POSITION", position);
+      4378	            $.ACSet(prefix + "SPAWN_SET", spawn + "\n");
+      4379	        },
+      4380	        _getLaps = function () {
+--- lines 4606,4616
+      4606	
+      4607	            practice: function () {
+      4608	                this.saveoption("practice");
+      4609	                this.processmask(FLAG_SUBMENU);
+      4610	                this.switchtab("summary", false);
+      4611	                //$.ACSet("race?LAP_INVALIDATOR/ALLOWED_TYRES_OUT", "-1");
+      4612	                $.ACSet("race?GROOVE/MAX_LAPS", "30");
+      4613	                $.ACSet("race?GROOVE/STARTING_LAPS", "0");
+      4614	                $.ACClearSections("SESSION_");
+      4615	                _defineSession(0, "Practice", TYPE_PRACTICE, -1, 0, SPAWN_PIT);
+      4616	            },
+
+## <AC>/extension/internal/lua-sdk/ac_apps/lib.lua (sha256 d9c6d1545ec0ceda)
+--- lines 896,905
+       896	ac.SessionType = {
+       897	  Undefined = 0, ---@type ac.SessionType #Value: 0.
+       898	  Practice = 1, ---@type ac.SessionType #Value: 1.
+       899	  Qualify = 2, ---@type ac.SessionType #Value: 2.
+       900	  Race = 3, ---@type ac.SessionType #Value: 3.
+       901	  Hotlap = 4, ---@type ac.SessionType #Value: 4.
+       902	  TimeAttack = 5, ---@type ac.SessionType #Value: 5.
+       903	  Drift = 6, ---@type ac.SessionType #Value: 6.
+       904	  Drag = 7, ---@type ac.SessionType #Value: 7.
+       905	}
+--- lines 4426,4433
+      4426	---@field isSessionStarted boolean
+      4427	---@field isSessionFinished boolean
+      4428	---@field raceSessionType ac.SessionType @Type of current session.
+      4429	---@field timeToSessionStart number @Time to session start in milliseconds, or -1 if not available.
+      4430	---@field sessionTimeLeft number @Remaining session time in milliseconds.
+      4431	---@field currentSessionIndex integer @0-based index of current session (`.sessions` store more details about each session)
+      4432	---@field sessionsCount integer
+      4433	---@field leaderLapCount integer @Not available in replays yet (returns 0).
+--- lines 14348,14352
+     14348	function ac.restartAssettoCorsa(raceIni) end
+     14349	
+     14350	---Shutdown Assetto Corsa.
+     14351	---Not available to scripts without I/O access.
+     14352	function ac.shutdownAssettoCorsa() end
+--- lines 14446,14449
+     14446	---Tries to start the race (pretty much, just to press Start button in pits menu).
+     14447	---@param instant boolean? @Skip fade-in transition. Default value: `false`.
+     14448	---@return boolean @Returns `true` if started successfully.
+     14449	function ac.tryToStart(instant) end
+--- lines 14456,14458
+     14456	---Attempts to restart current session (for offline racing only).
+     14457	---@return boolean @Returns `true` if restarted successfully.
+     14458	function ac.tryToRestartSession() end
+
+## <AC>/extension/config/new_behaviour.ini (sha256 6e6f88b44ff3a9f5): CSP's defaults; his own override, if any, is under Documents cfg/extension (not read)
+--- lines 4,6
+         4	FULLNAME=New AI behavior
+         5	PREVIEW=https://acstuff.club/images/modules/new_behaviour.jpg
+         6	DESCRIPTION=Adds new AI behavior in track mode, creating seemingly endless traffic, and allows to drive wrong way in practice or track day. Doesn’t affect online races.
+--- lines 27,27
+        27	STOP_TELEPORTING_STUCK=0 ; Prevent stuck AIs from teleporting to pits; 1 or 0
+--- lines 44,47
+        44	[WRONG_WAY]
+        45	; Allow to drive wrong way (offline only)
+        46	ALLOW_IN_PRACTICE=1 ; In Practice mode (not in weekends); 1 or 0
+        47	ALLOW_IN_TRACKDAY=1 ; In Track Day mode; 1 or 0
+--- lines 55,59
+        55	[AI_FLOOD]
+        56	; AI flood (works in Track Day mode)
+        57	ENABLED=1 ; Active; 1 or 0
+        58	DEBUG_MODE=0 ;; hidden
+        59	MIN_TRACK_LENGTH=7000 ; Minimum track length (there is no need to turn it on on short tracks, just looks silly); from 1000 m to 13000, round to 500

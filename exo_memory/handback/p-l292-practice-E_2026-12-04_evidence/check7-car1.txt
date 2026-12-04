@@ -1,0 +1,28 @@
+# check7 (practice, 30 s): was car 1 there? AC's own log (after/changed/logs/log.txt), the car's own log (custom_shaders_patch.log), and the record; names masked
+## AC's log, the lines for the cars (line numbers)
+72:[SESSION_0] TYPE: 1
+171:[RACE] CARS: 2
+191:Creating car: <his car> []
+335:goToSpawnPosition PIT
+360:Creating car: b_d691_t180_ai []
+482:goToSpawnPosition PIT
+650:AI car: 1  setting compound: -1  for tyre:0
+652:AI car: 1  setting compound: -1  for tyre:2
+## the distance between the cars, from the record's S lines (both cars at the same t)
+t	distance_m	car1_kmh	car0_kmh
+0.1	14.4	2	0
+1.0	18.8	59	0
+2.0	30.4	57	0
+3.0	40.5	58	0
+5.0	60.3	60	0
+8.0	167.5	286	2
+10.0	314.1	237	48
+12.0	446.3	209	41
+15.0	450.5	240	28
+18.0	328.4	243	30
+20.0	424.1	264	80
+22.0	457.5	258	110
+25.0	177.2	289	277
+28.0	154.5	286	308
+29.9	256.6	315	280
+closest: 14.4 m; closest after car 0 first passed 5 km/h: 74.0 m

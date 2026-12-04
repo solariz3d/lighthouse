@@ -1,0 +1,6 @@
+# per launch, from the record (read286.js): the session AC reported, the app's Start presses, when the session started, when each car first passed 5 km/h, and the distance between the cars then (S lines at the same t); t is seconds from the app's first frame
+run	session	start presses	started t	AI first >5 km/h t	distance then m	his car first >5 km/h t	distance then m	last S t
+ls2-check6	(no line: app before the session line)	0.5 result=true	10.852	10.975	14.4	22.774	398.4	30.082
+ls2-run6	(no line: app before the session line)	0.5 result=false, 1.0 result=true	11.083	11.185	14.5	20.388	259.7	200.307
+ls2-check7	1	none	0	0.3	14.4	8.098	175.6	29.944
+ls2-check8	1	none	0	0.202	14.4	4.503	54.9	14.975
