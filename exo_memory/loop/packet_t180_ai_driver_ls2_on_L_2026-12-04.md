@@ -250,3 +250,4 @@ NEXT: E check launch then run 6 now; the librarian asks him which car version th
 - **E:** the practice session's DRY cycle passes (pane line, 04:30). Run 7 is a practice session.
 - **Lean mode until the reset:** one build (B), one run (E), one score (A). Deferred to after 16:00: C's 16 mutants, P's geodesic/corridor read (unless already done), the field plan (brief 04:27-04:28), the version question (v0.12.0, still his).
 - **Next after the reset:** read B's car hand-back, then E's run 7 hand-back, then A's score; collate here.
+- **04:57, his word on machines:** "I wont use desktop at all tomorrow, so that when the usage is back, we will be right back on laptop tomorrow night so there needs to be no handoff, then that night we write the handoffs for the desktop". So no D handoff tonight: work goes on until usage stops, the next session is on L, and the D handoffs are written at the end of that session.
