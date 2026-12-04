@@ -142,3 +142,13 @@ NEXT: chair sends P item 4b when the B, C and E rings are in
 
 OUTPUT → NEXT: changed — the lever is the stabilizer and the run is one car built from two parts, so it waits on the merge and C's read.
 NEXT: chair dispatches B (merge), E (constants), P (4b) and C (the run's lines, then the read of the merge) when this ring lands
+
+## Ruled 01:5x (L): #5 in run 2 (P's flag, `handback/p-l291-capped-profile-P_2026-12-04.md`, git-blob 2222773a, read)
+- P's capped twin is `C:\consonance-scratch\p-l291\cap\n23_capped_his_L.csv`. Checked: 0 ground rows over his speed, and 0 lip or air rows changed.
+- **#5's run-up is unchanged by the cap**: its target was already under his speed (506 against 554), and run 1 slid there anyway.
+- **So #5 is not a test of the profile.** P's separating question for #5 is answered by run 1: the target was under his speed and the car slid, so that is the car (grip or the line law), not the profile. In run 2 the cap tests the corner before #3 only.
+- **For C's run-2 lines:** register #5's lip as expected under its window again. Its flight is then VOID for the band lines by run 1's rule. Report its alpha anyway, unscored, as run 1 did for the void passes.
+- **The steer sawing at #5** goes to B after run 2, with the tyre slip if the harness can record it.
+
+OUTPUT → NEXT: changed — the cap can only separate the car from the profile at #3; #5 is already shown to be the car.
+NEXT: chair passes this to C before C seals run 2's lines, when the merge is in
