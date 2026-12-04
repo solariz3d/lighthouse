@@ -238,3 +238,5 @@ stay on the laptop only. State: `loop/handoff_t180_2026-12-02-L.md`, "2026-12-03
 
 - 2026-12-04 03:30 (L), his word on L-S2's jump: "it needs to go faster then, with a -3 or -4 it should be able to make the jump it needs more speed, it needs to turbine to go faster". It agrees with C's sim (L292 part A: a lip at 580-705 km/h clears at −2).
 - 2026-12-04 03:30 (L), his next line: "-5 is when you need to jump jack". Read as: at stabilizer −5 a jump needs the jack, and at −3/−4 speed alone should do. This fits N2-3 run 2 (it flew at about −5 with no jack, and hit #1's far edge).
+
+- 2026-12-04 04:02 (L), his word on the harness: "also for future, i think its better to do practice sessions instead of actual races". Queued for after run 6: E checks how a practice session holds AI cars (spawn, pit exit, lap end, AC closing), then switches the harness to practice.

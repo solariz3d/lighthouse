@@ -178,3 +178,7 @@ NEXT: E carries 0.70 into the check and run 6
   - **Which version the AI copy should run** (his v0.12.0, or the head) is put to him. Rebuilding on v0.12.0 changes the driver's whole base, and every plant fit so far was measured on the head.
 
 NEXT: E check launch then run 6 now; the librarian asks him which car version the AI should run
+
+## 04:0x (L): his word, practice sessions from now on (`briefs/t180_export_ai_line.md`, 04:02)
+- "also for future, i think its better to do practice sessions instead of actual races".
+- **Ruled, after run 6 (nothing changes mid-run):** E reads how AC and CSP hold AI cars in a practice session: do they spawn and drive, the pit exit and box, a lap or session end in place of the race end, and what closes AC. Then E switches the harness to practice, with the gates re-proved by a DRY run and a check launch. Sources are cited (CSP and AC docs or the game files), not assumed.
