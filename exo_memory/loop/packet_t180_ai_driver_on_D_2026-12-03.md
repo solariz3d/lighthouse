@@ -540,3 +540,11 @@ NEXT: chair sends C now: read carout-air (clone 7ecf7e64, script f9db3315 in fin
 - **Then E re-stages with the new script sha, amends the car line, and launches** the L-S4 air run as registered at e371a9b66.
 OUTPUT → NEXT: changed — a contact-time yaw kick is caught before the run, and its cure is one line.
 NEXT: chair sends B now: C's cure, test first, as carout-air (same folder, new sha); C re-reads the diff when B rings; E re-stages and launches the L-S4 air run when C's re-read is clean and acs.exe and CM are 0.
+
+## Collated 20:3x: C's cure built (B, `handback/p-d693-p4-air-B_2026-12-03.md` §12 at efe76d9d1, git-blob 1b495210; clone 1eaca1cb, local; script b6926231…, `final141air` updated in place)
+- **Built in carout-air's own driver, not in the shared update** (which every car uses). In a flight, `runProfileControl` returns steer 0, and the couple travels in `airSteer` to `Data.steer` and 203 only. So `updateSteer` and `overrideCarState('steer')` get 0 in the air; on the ground all four get the profile's steer, as before.
+- **Red then green on the car's own update**, cut from the author's original with the shared diff applied. New cases: D (flight: override 0 on every step, integral and wheel angles unchanged) and G (ground and the landing step).
+  - A side effect is cured too: on the §7 build, the first ground step after a flight put the rear at −180°; now it is −36.7°.
+- **Named by B, for C to judge:** with a drift angle in the air, the PID's integral still moves on that angle alone (0.2 → 0.19932 in 6 steps at 2.15°). Freezing it entirely would mean touching the shared update or the head's `updateSteer`. Not built.
+OUTPUT → NEXT: unchanged — C re-reads the diff, then E launches.
+NEXT: chair sends C now: re-read `git -C C:\Consonance\t180-ai-driver diff 7ecf7e64 1eaca1cb` only, and judge B's named residual (the integral on the drift angle alone); E re-stages with script b6926231 and launches the L-S4 air run when C rings clean and acs.exe and CM are 0.
