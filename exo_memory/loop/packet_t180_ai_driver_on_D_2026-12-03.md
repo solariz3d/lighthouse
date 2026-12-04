@@ -577,3 +577,10 @@ NEXT: chair sends E the L-S4 air run now (script b6926231, as registered at e371
 5. **His handoff is written now** (librarian), with P's replays and pictures.
 OUTPUT → NEXT: changed — roll is controlled, and the open failures are the bank's source, the timing, and the yaw his flick sets; they are tomorrow's lap.
 NEXT: chair sends P item 1 now (offline, scratch, by 23:00 or left half-done with a note); C, B and E stop new work at 23:00; the librarian writes his handoff now.
+
+## Stopped 21:5x (D): stop notes in from C (`p-d693-p4-airrun-C` last section, at 8854ec5bb), B (`p-d693-p4-airrun-B` "STOP NOTE", at c32c36c18) and E (`p-d693-p4-airrun-E` "STOP NOTE", at e987a0e4f)
+- **No AC running, nothing in flight.** E checked G: for anything left newer than the runs. C's branch `d693-flight-model-c` f0a7276 is pushed. P's bank column (Ruled 21:5x item 1) is the only open order.
+- **NOT DONE: the private repo is still at 5490c02** (read 21:5x with `git ls-remote`). B's driver (clone 1eaca1cb: carout-pit through carout-air, tools, tests) and E's harness (6366032ec) exist only on D. The push is the first thing next session, or tonight if a pane can do it before 23:00, by the rules of `loop/handoff_ai_driver_push_L_to_repo_2026-12-03.md`.
+- His handoff: https://claude.ai/artifact/Rv8Q8P5bCyvRRZ4etMQTSs, and `loop/handoff_t180_2026-12-02-D.md` "Added 22:0x".
+OUTPUT → NEXT: unchanged — the lap stops; one push is owed.
+NEXT: chair sends B and E the push to the private repo when either is free before 23:00, else at the next session's start; P rings the bank column or a stop note by 23:00.
