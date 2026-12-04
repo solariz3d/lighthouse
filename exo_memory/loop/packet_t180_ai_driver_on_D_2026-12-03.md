@@ -511,3 +511,15 @@ NEXT: chair sends C now: rule on the steer's sign, the brake and α* (and the st
 - **C reads the amended build against §7.** Then the **L-S4 air run (E+B+C):** one launch, the same setup, E's app with the abort. It is scored on L1-L3 (L4 struck), R1-R3 and P1-P2 as amended, plus the settle, the abort and the kick lines (0 kicks on any put-back during a tow).
 OUTPUT → NEXT: changed — the sign error is caught before any run, and the controller can now be built right.
 NEXT: chair sends B the carout-air amendment to §7 now; C reads it when B rings; the L-S4 air run when C has read it and acs.exe and CM are 0.
+
+## Collated 20:0x: `carout-air` amended to C's §7 (B, `handback/p-d693-p4-air-B_2026-12-03.md` §11, at 6b7af944b, git-blob 20bbc9e9; clone 7ecf7e64, local; script f9db3315…, folder `final141air` updated in place, never launched; the §3 build kept byte-for-byte in scratch)
+- **Built as §7, nothing left unbuildable:**
+  - rule 2 with the script's sign, written through 90 × R / 180, so the couple fraction is s at any R;
+  - no brake in any flight step;
+  - rule 3 neutral (α\* removed);
+  - R logged once on the first ground frame;
+  - the kick cure and the settle's pitch rate kept.
+- **Red then green:** on the §3 parts 54 of 80 fail; on the amended parts 80/80. With the script's A = −268 the loop settles (−0.35° at 0.5 s); with the old sign it diverges to 279°. Seeds 35/35 (one equivalent survivor replaced). Settle, tow, flick, fx and line tests pass; pitexit unchanged (T13a, struck at 14:4x).
+- Named for the run's report: at an R outside {0.5, 1, 1.5, 2} the steer can exceed 1, and what AC does with that is unread.
+OUTPUT → NEXT: unchanged — C reads the build, then the air run.
+NEXT: chair sends C now: read carout-air (clone 7ecf7e64, script f9db3315 in final141air) against §7; then the L-S4 air run (E+B+C) when C rings the read and acs.exe and CM are 0.
