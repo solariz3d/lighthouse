@@ -1,0 +1,14 @@
+1,2c1,2
+< // mkstandin.js <track folder> <out dir>: STAND-IN scratch lines for the dry cycle only (not N2-3's lines; P and A make those). From the
+< // 12 AC_PIT boxes the gate reads: a "profile" parallel to the row of boxes at an offset, and a "pit line" parallel at another, each
+---
+> // mkstandin.js <track folder> <out dir> [<layout>]: STAND-IN scratch lines for the dry cycle only (not L-S2's lines; P and A make those). From the
+> // AC_PIT boxes the gate reads for the layout: a "profile" parallel to the row of boxes at an offset, and a "pit line" parallel at another, each
+6,8c6,8
+< const { pitBoxes } = require('C:/consonance-scratch/e-n23/repo/harness/tools/gate286.js');
+< const [track, out] = process.argv.slice(2);
+< const P = pitBoxes(track, ''), n = Object.keys(P).length, b0 = P[0], bN = P[n - 1];
+---
+> const { pitBoxes } = require('C:/consonance-scratch/e-ls2/repo/harness/tools/gate286.js');
+> const [track, out, layout = ''] = process.argv.slice(2);
+> const P = pitBoxes(track, layout), n = Object.keys(P).length, b0 = P[0], bN = P[n - 1];

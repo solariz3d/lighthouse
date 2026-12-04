@@ -1,0 +1,98 @@
+2,6c2,6
+< rem n23-run.cmd (pane E, the N2-3 run, packet item 6; LOCAL: it reads the track id from the environment, never names it).
+< rem One AI car, the player parked in box 0, 1 lap, on HIS INSTALLED N2-3, which is never placed or edited: P's profile and A's pit line
+< rem go into the placed car's data/ as scratch lines, and the spawn gate judges them. His track folder is hashed before and after.
+< rem D693's cycle (d693-air.tmpl.cmd) with L's paths: the harness from the clone at d1f972f in C:\consonance-scratch\e-n23\repo, AC and
+< rem his Documents from roots286.js (machine L).
+---
+> rem ls2-run.cmd (pane E, L-S2, packet L292 items 5-6; LOCAL: it reads the track id and layout from the environment, never names them).
+> rem n23-run.cmd with L-S2's folder (C:\consonance-scratch\e-ls2), its layout, the cap from the environment, and the simulated run in
+> rem the DRY form. One AI car, the player parked in box 0, 1 lap, on HIS INSTALLED L-S2, which is never placed or edited: P's profile and
+> rem A's pit line go into the placed car's data/ as scratch lines (t180_<kind>_<track>__<layout>.csv), and the spawn gate judges them.
+> rem His track folder is hashed before and after.
+8,18c8,22
+< rem   E286_N23_ID       the track's folder name (from the local key)
+< rem   E286_N23_PROFILE  P's profile CSV (x, y, z columns)
+< rem   E286_N23_PIT      A's pit line CSV (x, y, z columns)
+< rem   E286_N23_CAR      B's staged car folder (its folder name is the model, b_d691_t180_ai)
+< rem   E286_N23_RUN      a new run folder name under C:\consonance-scratch\e-n23\runs (the snapshot refuses a used one)
+< rem   E286_N23_DRY=1    the DRY form: the copies of his AC settings and Documents under e-n23\dry, launch286 --dry, AC not started.
+< rem                     Without it this is the real run: his own AC and Documents, ONE launch. Only on the chair's relay.
+< set T=C:\consonance-scratch\e-n23\repo\harness
+< set S=C:\consonance-scratch\e-n23
+< set R=%S%\runs\%E286_N23_RUN%
+< set O=%S%\runs\%E286_N23_RUN%.out
+---
+> rem   E286_LS2_ID       the track's folder name (from the local key)
+> rem   E286_LS2_LAYOUT   the layout (from the local key)
+> rem   E286_LS2_PROFILE  P's profile CSV (x, y, z columns)
+> rem   E286_LS2_PIT      A's pit line CSV (x, y, z columns)
+> rem   E286_LS2_CAR      B's staged car folder (its folder name is the model, b_d691_t180_ai)
+> rem   E286_LS2_RUN      a new run folder name under C:\consonance-scratch\e-ls2\runs (the snapshot refuses a used one)
+> rem Optional:
+> rem   E286_LS2_CAP      CAP_S, seconds from load until the app ends the session (default 900; the check launch sets 30)
+> rem   E286_LS2_DRY=1    the DRY form: the copies of his AC settings and Documents under e-ls2\dry, launch286 --dry, AC not started,
+> rem                     then simrun.js stands in for what AC does to the copies. Without it this is a real launch: his own AC and
+> rem                     Documents, ONCE. Only on the chair's relay.
+> set T=C:\consonance-scratch\e-ls2\repo\harness
+> set S=C:\consonance-scratch\e-ls2
+> set R=%S%\runs\%E286_LS2_RUN%
+> set O=%S%\runs\%E286_LS2_RUN%.out
+22c26
+< for %%V in (E286_N23_ID E286_N23_PROFILE E286_N23_PIT E286_N23_CAR E286_N23_RUN) do if not defined %%V (echo REFUSED: %%V is not set >> %O% & goto refused)
+---
+> for %%V in (E286_LS2_ID E286_LS2_LAYOUT E286_LS2_PROFILE E286_LS2_PIT E286_LS2_CAR E286_LS2_RUN) do if not defined %%V (echo REFUSED: %%V is not set >> %O% & goto refused)
+25c29,31
+< if "%E286_N23_DRY%"=="1" goto dryroots
+---
+> set CAP=900
+> if defined E286_LS2_CAP set CAP=%E286_LS2_CAP%
+> if "%E286_LS2_DRY%"=="1" goto dryroots
+28c34
+< set TF=C:\Program Files (x86)\Steam\steamapps\common\assettocorsa\content\tracks\%E286_N23_ID%
+---
+> set TF=C:\Program Files (x86)\Steam\steamapps\common\assettocorsa\content\tracks\%E286_LS2_ID%
+33c39
+< set TF=%S%\dry\ac\content\tracks\%E286_N23_ID%
+---
+> set TF=%S%\dry\ac\content\tracks\%E286_LS2_ID%
+37c43
+< node %T%\tools\d693\trackhash.js hash "%TF%" %S%\runs\%E286_N23_RUN%-track-before.json >> %O% 2>&1
+---
+> node %T%\tools\d693\trackhash.js hash "%TF%" %S%\runs\%E286_LS2_RUN%-track-before.json >> %O% 2>&1
+40,42c46,48
+< certutil -hashfile "%E286_N23_PROFILE%" SHA256 >> %O% 2>&1
+< certutil -hashfile "%E286_N23_PIT%" SHA256 >> %O% 2>&1
+< echo == 0d the app's run settings, written for this run folder (CAP_S 900: a choice for one 32 km lap, not a measurement) >> %O%
+---
+> certutil -hashfile "%E286_LS2_PROFILE%" SHA256 >> %O% 2>&1
+> certutil -hashfile "%E286_LS2_PIT%" SHA256 >> %O% 2>&1
+> echo == 0d the app's run settings, written for this run folder (CAP_S %CAP%: 900 for a run, a choice, not a measurement; 30 for the check launch) >> %O%
+45,46c51,52
+< >> %R%.run.ini echo ID=E_N23_%E286_N23_RUN%
+< >> %R%.run.ini echo DRIVER=E N23 AI
+---
+> >> %R%.run.ini echo ID=E_LS2_%E286_LS2_RUN%
+> >> %R%.run.ini echo DRIVER=E LS2 AI
+49c55
+< >> %R%.run.ini echo CAP_S=900
+---
+> >> %R%.run.ini echo CAP_S=%CAP%
+56c62
+< node %T%\tools\place286.js place %R% %ROOTS% --app %T%\harness\e_l286_harness --car "%E286_N23_CAR%" --scratch-profile "%E286_N23_PROFILE%" --scratch-pit "%E286_N23_PIT%" --run-ini %R%.run.ini --race "car1=b_d691_t180_ai,skin1=default,driver=E N23 AI,laps=1,level=90,box=0,ai=1,track=%E286_N23_ID%,layout=" --windowed 1280x720 >> %O% 2>&1
+---
+> node %T%\tools\place286.js place %R% %ROOTS% --app %T%\harness\e_l286_harness --car "%E286_LS2_CAR%" --scratch-profile "%E286_LS2_PROFILE%" --scratch-pit "%E286_LS2_PIT%" --run-ini %R%.run.ini --race "car1=b_d691_t180_ai,skin1=default,driver=E LS2 AI,laps=1,level=90,box=0,ai=1,track=%E286_LS2_ID%,layout=%E286_LS2_LAYOUT%" --windowed 1280x720 >> %O% 2>&1
+61c67
+< node %T%\tools\launch286.js %DRY% %ROOTS% --scratch-profile "%E286_N23_PROFILE%" --scratch-pit "%E286_N23_PIT%" --spawn-check %R%\rec >> %O% 2>&1
+---
+> node %T%\tools\launch286.js %DRY% %ROOTS% --scratch-profile "%E286_LS2_PROFILE%" --scratch-pit "%E286_LS2_PIT%" --spawn-check %R%\rec >> %O% 2>&1
+62a69,71
+> if not "%E286_LS2_DRY%"=="1" goto restore
+> echo == 4b DRY only: the simulated run on the copies (what AC does to his files) >> %O%
+> node %S%\work\simrun.js %S%\dry\ac %S%\dry\doc >> %O% 2>&1
+67,68c76,77
+< node %T%\tools\d693\trackhash.js hash "%TF%" %S%\runs\%E286_N23_RUN%-track-after.json >> %O% 2>&1
+< node %T%\tools\d693\trackhash.js compare %S%\runs\%E286_N23_RUN%-track-before.json %S%\runs\%E286_N23_RUN%-track-after.json >> %O% 2>&1
+---
+> node %T%\tools\d693\trackhash.js hash "%TF%" %S%\runs\%E286_LS2_RUN%-track-after.json >> %O% 2>&1
+> node %T%\tools\d693\trackhash.js compare %S%\runs\%E286_LS2_RUN%-track-before.json %S%\runs\%E286_LS2_RUN%-track-after.json >> %O% 2>&1

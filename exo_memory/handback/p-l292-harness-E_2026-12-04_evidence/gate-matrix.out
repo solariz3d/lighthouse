@@ -1,0 +1,45 @@
+# the spawn gate on the dry copies (L-S2 <layout>, stand-in lines from the layout's 48 boxes, row length 159.2 m); ls2gate.js, read only
+-- box 0, far lines (30 m / 8 m)
+exit 0
+facts: box 0, boxes 48, off the profile 30 m, off the pit line 8 m
+PASS
+-- box 1, far lines
+exit 0
+facts: box 1, boxes 48, off the profile 32.53 m, off the pit line 5.46 m
+PASS
+-- profile 5 m
+exit 5
+facts: box 0, boxes 48, off the profile 5 m, off the pit line 8 m
+REFUSED: the player's box AC_PIT_0 is 5 m from the AI line (the scratch profile; at least 10 m needed)
+-- pit 1.5 m
+exit 5
+facts: box 0, boxes 48, off the profile 30 m, off the pit line 1.5 m
+REFUSED: the player's box AC_PIT_0 is 1.5 m from the pit lane's drive line (the scratch pit line; more than 3 m needed): an AI car leaving its box would drive over it
+-- pit = profile
+exit 5
+facts: box 0, boxes 48, off the profile 30 m, off the pit line 30 m
+REFUSED: the scratch pit line has the same points as the scratch profile: not a dedicated pit lane
+-- pit 2 rows
+exit 5
+{"sessions":["SESSION_0:PIT"],"playerBox":0,"track":{"root":"C:\\consonance-scratch\\e-ls2\\dry\\ac\\content\\tracks\\<L-S2>","layout":"<layout>"},"pitBoxes":48,"lines":"scratch","playerBoxOffLineM":30}
+REFUSED: the scratch pit line has 2 rows (at least 3 needed)
+-- pit no z
+exit 5
+{"sessions":["SESSION_0:PIT"],"playerBox":0,"track":{"root":"C:\\consonance-scratch\\e-ls2\\dry\\ac\\content\\tracks\\<L-S2>","layout":"<layout>"},"pitBoxes":48,"lines":"scratch","playerBoxOffLineM":30}
+REFUSED: the scratch pit line has no x, y and z columns (header: s_m,x,y)
+-- profile only
+exit 5
+REFUSED: scratch lines come as a pair: a profile and a pit line (the pit line is missing)
+-- spawn START
+exit 5
+facts: box 0, boxes 48, off the profile 30 m, off the pit line 8 m
+REFUSED: SESSION_0 SPAWN_SET=START: the player's car spawns on the grid, not in a pit box
+-- no scratch lines (the installed layout's ai folder is empty)
+exit 5
+REFUSED: no fast_lane.ai (the AI line) (C:\consonance-scratch\e-ls2\dry\ac\content\tracks\<L-S2>\<layout>\ai\fast_lane.ai); no pit_lane.ai (a dedicated pit lane) (C:\consonance-scratch\e-ls2\dry\ac\content\tracks\<L-S2>\<layout>\ai\pit_lane.ai)
+-- box 5 (place: 2 cars)
+exit 1
+Error: REFUSED place: box=5 is not a pit box for one of 2 cars (0 to 1)
+-- box 47 (place: 2 cars)
+exit 1
+Error: REFUSED place: box=47 is not a pit box for one of 2 cars (0 to 1)
