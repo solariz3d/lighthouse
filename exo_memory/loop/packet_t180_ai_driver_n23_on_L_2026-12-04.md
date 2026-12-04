@@ -219,3 +219,13 @@ NEXT: chair dispatches B (pin + start line) and C (run 3's lines) when this ring
 - C's run-3 lines are not in yet. Ruled: **E's check launch goes now**, since it is a check, not a scored run. Run 3 waits on C's commit of its lines.
 
 NEXT: E check launch with pin\ now; run 3 when C's lines are committed and the start line reads −2
+
+## 03:0x (L): he ended run 3 by hand
+- His words (`briefs/t180_export_ai_line.md`, 03:04): he closed AC about 8 min in; he doubts the AI can complete N2-3; he did not watch where it failed.
+- **Ruled:**
+  1. E confirms the restore after a manual close: his settings SAME/SAME, N2-3 byte-equal. If the harness did not restore, E restores from the snapshot first. Then E writes the hand-back on the record as it stands.
+  2. A scores the partial record with score3.js e785328b, and reads where car 1 got to: the furthest row, each stall and teleport, and #1 cleared or not.
+  3. C, then B, as before.
+- **Then the librarian brings him where it broke and a call**: stay on N2-3, or go to TH per D's order (N2-3 → TH → L-S4 flick).
+
+NEXT: chair sends E the restore check and hand-back now; A scores when E rings
