@@ -165,3 +165,17 @@ NEXT: chair passes this to C before C seals run 2's lines, when the merge is in
 
 OUTPUT → NEXT: changed — the merged car is green but for tests written for the rule it replaces; they are amended to the new rule by name, and C checks them.
 NEXT: chair sends B §3.1-§3.3 and adds the amended cases to C's read, when C's and E's rings are in
+
+## Collated 01:5x (L): C's run-2 lines and read (`handback/p-l291-run2-lines-C_2026-12-04.md`; part A f51ac209f, the lines, committed before part B 889d354cb, the read); E's constants (`p-l291-teleport-E`, "Ruled 01:4x item 5", git-blob 197d749b)
+- **C's lines are registered before the run, with the scorer fixed by its sha.** The read of B's merged script is CLEAN for C's part. C has not yet read the amended airtest cases (B writes them next).
+- **E:** the app now fires on 209 = 8. Teleport 21/21 with 10/10 seeds; suite 194/194.
+- **C's own flag (A §140):** C built the hold, chose −2, and wrote the scorer. **Ruled:** A, which has no stake in the hold, runs C's `score2.js` at its fixed sha on run 2's record. A also reads the air times and alpha at 0.4 s before contact directly from the record with its own few lines. Where A's figures and C's differ, A's file says so.
+
+## Ruled 01:5x (3) (L): the order to run 2
+1. B: Ruled 01:5x (2) §3.1-§3.3 (airtest takes the module; A/P/G amended by name; airtest, seeds_air and seeds_land; commit carout-pitch).
+2. C: reads the amended cases.
+3. E with B: run 2, with the same gates as run 1, the merged car at stabilizer −2 (unless he answers), P's capped twin, A's pit pair, skill 0.65, his car in box 0, and one line to him before the launch.
+4. A, then C: score it as above. B reads the guards, and the steer at #5 with the tyre slip if the harness can record it.
+
+OUTPUT → NEXT: changed — the scoring gains a reader with no stake in the hold, at C's own flag.
+NEXT: chair sends B its §3 now; C reads the amended cases when B rings; E launches run 2 when C's read is in
