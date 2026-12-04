@@ -1,0 +1,57 @@
+# node simint.js <rec> 687 -7 268 0.525 0.197 0
+t 25.7 T 1.18 | integral of the couple fraction to contact -0.325 s; drift PID I-term 0.5x -0.162, rear angle x180 -29.2 deg
+t 195.3 T 1.36 | integral of the couple fraction to contact -0.250 s; drift PID I-term 0.5x -0.125, rear angle x180 -22.5 deg
+t 252.0 T 1.13 | integral of the couple fraction to contact 0.216 s; drift PID I-term 0.5x 0.108, rear angle x180 19.4 deg
+t 282.0 T 1.47 | integral of the couple fraction to contact -0.543 s; drift PID I-term 0.5x -0.272, rear angle x180 -48.9 deg
+t 336.9 T 1.13 | integral of the couple fraction to contact 0.327 s; drift PID I-term 0.5x 0.163, rear angle x180 29.4 deg
+t 358.9 T 1.13 | integral of the couple fraction to contact -0.003 s; drift PID I-term 0.5x -0.002, rear angle x180 -0.3 deg
+t 380.6 T 1.14 | integral of the couple fraction to contact 0.211 s; drift PID I-term 0.5x 0.105, rear angle x180 19.0 deg
+t 402.5 T 1.40 | integral of the couple fraction to contact -0.282 s; drift PID I-term 0.5x -0.141, rear angle x180 -25.4 deg
+t 453.5 T 1.14 | integral of the couple fraction to contact 0.314 s; drift PID I-term 0.5x 0.157, rear angle x180 28.3 deg
+t 498.7 T 1.16 | integral of the couple fraction to contact 0.647 s; drift PID I-term 0.5x 0.324, rear angle x180 58.3 deg
+t 525.5 T 1.17 | integral of the couple fraction to contact -0.140 s; drift PID I-term 0.5x -0.070, rear angle x180 -12.6 deg
+t 583.3 T 1.13 | integral of the couple fraction to contact 0.177 s; drift PID I-term 0.5x 0.089, rear angle x180 15.9 deg
+# node simint.js <rec> 687 -7 268 0.525 0.197 60
+t 25.7 T 1.18 | integral of the couple fraction to contact -0.097 s; drift PID I-term 0.5x -0.048, rear angle x180 -8.7 deg
+t 195.3 T 1.36 | integral of the couple fraction to contact 0.015 s; drift PID I-term 0.5x 0.008, rear angle x180 1.4 deg
+t 252.0 T 1.13 | integral of the couple fraction to contact 0.434 s; drift PID I-term 0.5x 0.217, rear angle x180 39.1 deg
+t 282.0 T 1.47 | integral of the couple fraction to contact -0.256 s; drift PID I-term 0.5x -0.128, rear angle x180 -23.0 deg
+t 336.9 T 1.13 | integral of the couple fraction to contact 0.546 s; drift PID I-term 0.5x 0.273, rear angle x180 49.2 deg
+t 358.9 T 1.13 | integral of the couple fraction to contact 0.214 s; drift PID I-term 0.5x 0.107, rear angle x180 19.2 deg
+t 380.6 T 1.14 | integral of the couple fraction to contact 0.433 s; drift PID I-term 0.5x 0.216, rear angle x180 38.9 deg
+t 402.5 T 1.40 | integral of the couple fraction to contact -0.007 s; drift PID I-term 0.5x -0.004, rear angle x180 -0.6 deg
+t 453.5 T 1.14 | integral of the couple fraction to contact 0.535 s; drift PID I-term 0.5x 0.267, rear angle x180 48.1 deg
+t 498.7 T 1.16 | integral of the couple fraction to contact 0.872 s; drift PID I-term 0.5x 0.436, rear angle x180 78.5 deg
+t 525.5 T 1.17 | integral of the couple fraction to contact 0.086 s; drift PID I-term 0.5x 0.043, rear angle x180 7.7 deg
+t 583.3 T 1.13 | integral of the couple fraction to contact 0.394 s; drift PID I-term 0.5x 0.197, rear angle x180 35.5 deg
+# node simint.js <rec> 687 -7 268 0.525 0.197 -60
+t 25.7 T 1.18 | integral of the couple fraction to contact -0.553 s; drift PID I-term 0.5x -0.277, rear angle x180 -49.8 deg
+t 195.3 T 1.36 | integral of the couple fraction to contact -0.516 s; drift PID I-term 0.5x -0.258, rear angle x180 -46.4 deg
+t 252.0 T 1.13 | integral of the couple fraction to contact -0.002 s; drift PID I-term 0.5x -0.001, rear angle x180 -0.2 deg
+t 282.0 T 1.47 | integral of the couple fraction to contact -0.831 s; drift PID I-term 0.5x -0.416, rear angle x180 -74.8 deg
+t 336.9 T 1.13 | integral of the couple fraction to contact 0.108 s; drift PID I-term 0.5x 0.054, rear angle x180 9.7 deg
+t 358.9 T 1.13 | integral of the couple fraction to contact -0.220 s; drift PID I-term 0.5x -0.110, rear angle x180 -19.8 deg
+t 380.6 T 1.14 | integral of the couple fraction to contact -0.011 s; drift PID I-term 0.5x -0.006, rear angle x180 -1.0 deg
+t 402.5 T 1.40 | integral of the couple fraction to contact -0.556 s; drift PID I-term 0.5x -0.278, rear angle x180 -50.1 deg
+t 453.5 T 1.14 | integral of the couple fraction to contact 0.094 s; drift PID I-term 0.5x 0.047, rear angle x180 8.4 deg
+t 498.7 T 1.16 | integral of the couple fraction to contact 0.422 s; drift PID I-term 0.5x 0.211, rear angle x180 38.0 deg
+t 525.5 T 1.17 | integral of the couple fraction to contact -0.367 s; drift PID I-term 0.5x -0.183, rear angle x180 -33.0 deg
+t 583.3 T 1.13 | integral of the couple fraction to contact -0.040 s; drift PID I-term 0.5x -0.020, rear angle x180 -3.6 deg
+# node simint.js <rec> 2400 -15 268 0.525 0.197 0
+t 54.6 T 3.00 | integral of the couple fraction to contact -0.131 s; drift PID I-term 0.5x -0.065, rear angle x180 -11.8 deg
+t 224.3 T 2.49 | integral of the couple fraction to contact -0.139 s; drift PID I-term 0.5x -0.070, rear angle x180 -12.5 deg
+t 311.8 T 2.28 | integral of the couple fraction to contact -0.213 s; drift PID I-term 0.5x -0.107, rear angle x180 -19.2 deg
+t 431.6 T 1.68 | integral of the couple fraction to contact 0.023 s; drift PID I-term 0.5x 0.011, rear angle x180 2.1 deg
+t 554.3 T 2.30 | integral of the couple fraction to contact -0.152 s; drift PID I-term 0.5x -0.076, rear angle x180 -13.7 deg
+# node simint.js <rec> 2400 -15 268 0.525 0.197 60
+t 54.6 T 3.00 | integral of the couple fraction to contact 0.483 s; drift PID I-term 0.5x 0.241, rear angle x180 43.4 deg
+t 224.3 T 2.49 | integral of the couple fraction to contact 0.367 s; drift PID I-term 0.5x 0.184, rear angle x180 33.0 deg
+t 311.8 T 2.28 | integral of the couple fraction to contact 0.249 s; drift PID I-term 0.5x 0.124, rear angle x180 22.4 deg
+t 431.6 T 1.68 | integral of the couple fraction to contact 0.359 s; drift PID I-term 0.5x 0.179, rear angle x180 32.3 deg
+t 554.3 T 2.30 | integral of the couple fraction to contact 0.315 s; drift PID I-term 0.5x 0.158, rear angle x180 28.4 deg
+# node simint.js <rec> 2400 -15 268 0.525 0.197 -60
+t 54.6 T 3.00 | integral of the couple fraction to contact -0.744 s; drift PID I-term 0.5x -0.372, rear angle x180 -67.0 deg
+t 224.3 T 2.49 | integral of the couple fraction to contact -0.646 s; drift PID I-term 0.5x -0.323, rear angle x180 -58.1 deg
+t 311.8 T 2.28 | integral of the couple fraction to contact -0.676 s; drift PID I-term 0.5x -0.338, rear angle x180 -60.8 deg
+t 431.6 T 1.68 | integral of the couple fraction to contact -0.313 s; drift PID I-term 0.5x -0.157, rear angle x180 -28.2 deg
+t 554.3 T 2.30 | integral of the couple fraction to contact -0.620 s; drift PID I-term 0.5x -0.310, rear angle x180 -55.8 deg
