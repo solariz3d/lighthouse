@@ -237,3 +237,16 @@ NEXT: E check launch then run 6 now; the librarian asks him which car version th
   - Registered (B's (i)-(iii) for the lip). For the straights: the nose swing p2p on 1 s straight windows at most 2.0°, against run 6's 3.5-6.7° and his 1.0°. Turn-in: no slide over 60° at 0.70.
   - **Named confound:** the gear law changes the rpm on the straights too. If the twerk goes, item 4 and the gear law share the credit. E records the drift PID's output so B can split them.
   - Run 7 is a practice session if E's switch is green, a race if not. Car 0 is driven or in the pit, as he likes.
+
+## Where it stands, 04:3x (L): weekly usage at 3%, resets 16:00 local. The resume point if the night ends mid-lap
+- **Run 7's car (B, building):**
+  1. the gear law (P's power band: apex ≥ 0.71 of the shift point, hold when clear, downshift only braking ≤ 0.96, up at the shift point);
+  2. the jack hold 1.09 s started by distance;
+  3. a1 for the last 0.4 s;
+  4. F1 run 3's drift gains on straights;
+  5. the geodesic steer read, a read only;
+  6. the field-ready constraint.
+  - Registered lines: "Collated 04:2x". The constraint: brief, 04:28.
+- **E:** the practice session's DRY cycle passes (pane line, 04:30). Run 7 is a practice session.
+- **Lean mode until the reset:** one build (B), one run (E), one score (A). Deferred to after 16:00: C's 16 mutants, P's geodesic/corridor read (unless already done), the field plan (brief 04:27-04:28), the version question (v0.12.0, still his).
+- **Next after the reset:** read B's car hand-back, then E's run 7 hand-back, then A's score; collate here.
