@@ -1,0 +1,5 @@
+300-350 km/h: n 1700, net accel median 2.57 g (p25 2.02, p75 2.59)
+350-400 km/h: n 806, net accel median 2.52 g (p25 2.45, p75 2.58)
+400-450 km/h: n 175, net accel median 2.58 g (p25 2.57, p75 2.59)
+450-500 km/h: n 272, net accel median 2.10 g (p25 1.84, p75 2.59)
+500-550 km/h: n 85, net accel median 1.74 g (p25 1.70, p75 1.83)
