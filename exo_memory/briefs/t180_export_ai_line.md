@@ -235,3 +235,5 @@ stay on the laptop only. State: `loop/handoff_t180_2026-12-02-L.md`, "2026-12-03
 - 2026-12-04 03:27 (L), his word for the L-S2 run: "i will drive along side it when its ready to get eyes on it". The run waits for him; his car is driven, not parked.
 
 - 2026-12-04 03:28 (L), his word: "nah im here now just go when u can dont wait i will be here". The L-S2 run launches as soon as it is green; no wait for his go.
+
+- 2026-12-04 03:30 (L), his word on L-S2's jump: "it needs to go faster then, with a -3 or -4 it should be able to make the jump it needs more speed, it needs to turbine to go faster". It agrees with C's sim (L292 part A: a lip at 580-705 km/h clears at −2).

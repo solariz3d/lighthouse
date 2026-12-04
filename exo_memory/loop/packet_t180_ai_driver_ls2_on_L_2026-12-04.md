@@ -64,3 +64,22 @@ NEXT: P builds the capped landing-1 pair when this ring lands; C uses the capped
 
 OUTPUT → NEXT: changed — C's sim names the jack as the missing lever on L-S2, and maybe on N2-3's #1; run 6 tests that line while item 7 builds it.
 NEXT: E runs the check and run 6 when A, P and C part B are in; B builds item 7 now
+
+## Ruled 03:3x (3) (L): run 6 is his plan, more speed by turbine at −3 or −4 (his 03:30)
+- His word: "it needs to go faster then, with a -3 or -4 it should be able to make the jump it needs more speed, it needs to turbine to go faster".
+- **It meets C's sim:** "a lip speed of 580-705 km/h at −2" clears (part A, A0.2). His own lip is 452 with the jack. C's band holds from −4 to +6 at L-S2.
+- **So run 6 changes. The no-jack-at-his-speed run is dropped:** C's sim already says it falls short, and that sim matched run 3 within 0.5 m.
+  1. **C, first:** for stabilizer −3 and −4, the lip-speed window that clears the landing with alpha in his band and no jack; the landing speed and g; and which of the two has more room. Committed before the build.
+  2. **P:** the landing-1 profile with its jump run-up raised to C's lip speed. The run-up's target is set to reach C's window at the lip, the cap at his speed is kept everywhere else, and the row range raised is named.
+  3. **B: the ground turbine, his law** (`briefs/t180_export_ai_line.md`, 03:25):
+     - press only while the steer is near zero, harder as the wheels straighten, above all on exits; never mid-corner;
+     - heat-governed: release before channels 21/22 near 700, with B's margin;
+     - for this run, at minimum on the jump's run-up.
+     - Plus the stabilizer at C's value (pinwing.js).
+     - Tests: placecheck, a seeded straight-vs-corner press test, and a heat-limit test against B's heat model.
+  4. **E:** the check launch reads the stabilizer line, then run 6. He is at the screen; contact is logged, not aborted.
+- **Item 7, the AI jack, continues** as the second lever, for after run 6.
+- B found (its latest): nothing in the car's code ties thrust to the steer angle. His straight-wheel rule is the driving technique, and that is what the law encodes.
+
+OUTPUT → NEXT: changed — his plan replaces the no-jack test: speed by turbine at −3/−4 is the lever C's sim already shows clears.
+NEXT: chair sends C the −3/−4 window first, then P and B on C's number; E runs the check and run 6 when B's car and P's file are in
