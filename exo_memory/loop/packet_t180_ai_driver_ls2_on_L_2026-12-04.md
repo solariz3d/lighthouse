@@ -48,3 +48,19 @@ NEXT: P builds the capped landing-1 pair when this ring lands; C uses the capped
 
 ## 03:2x (3): his 03:28 replaces the wait
 - "just go when u can dont wait i will be here": run 6 launches the moment items 1-5 and the check launch are green, with one line to him at the launch. The car-0 gates stay as restated in "Ruled 03:2x (2)".
+
+## Ruled 03:3x (2) (L): run 6 goes as built, as a test of C's no-jack line; the AI jack is item 7
+- **C part A** (`handback/p-l292-flight-C_2026-12-04.md`, c0206f5c2, read A0): his jump sits inside the model's fit. At +2 the hold keeps his band. **But with no jack the sim lands car 1 short of the landing at every stabilizer inside his band**: the nose reaches the landing's start 3.3-6.8 m under its top at +2. What clears is his jack plus a gentle lip. The AI's lip pitch rate is more than ten times his.
+- **B's car** (`handback/p-l292-car-B_2026-12-04.md`, git-blob 737fa154, read §0-§1): `b-l292\ls2`, pin\ at +2, with one file changed (setup.ini). The check line should read `2`. **The jack is updated only for car 0** (`script.lua`:188-200, the author's, read only), so the AI cannot jack as built.
+- **Ruled:**
+  1. **Run 6 goes as built when green.** He is at the screen (03:28). It is a test of C's registered no-jack line, which says short at the landing, and gives him eyes on the lap. One line to him at the launch says that the jump is expected to fall short.
+  2. **Item 7, the AI jack (B, offline, at once):**
+     - In the AI car's local copy only (never committed), let `jumpJackSystem` run for the AI car.
+     - Our driver fires it on the rows P reads for his jack, 0.045-0.06 s before the lip.
+     - Tests: placecheck, and a seeded test that the jack fires once per lip on the right row.
+     - B names what the change touches in the author's script.
+  3. **C registers run 7's lines** with the jack, from its sim at his kick (4.1-6.3 m/s): clearance at the landing, and alpha in his band.
+  4. **P:** does he jack at N2-3's #1? N2-3's #3, #5 and #6 were his no-jack flights, and #1 is the one that stopped the AI there.
+
+OUTPUT → NEXT: changed — C's sim names the jack as the missing lever on L-S2, and maybe on N2-3's #1; run 6 tests that line while item 7 builds it.
+NEXT: E runs the check and run 6 when A, P and C part B are in; B builds item 7 now
