@@ -77,3 +77,32 @@ NEXT: chair passes this ruling to A and E when their rings land, and item 6 wait
 
 OUTPUT → NEXT: changed — the run's profile drops the bank column the car cannot read yet, and the skill is 0.65 by C's rule.
 NEXT: chair sends item 6 to E (with B) now; E rings one line before the launch
+
+## Collated 01:1x (L): the N2-3 run, scored (C `handback/p-l291-n23-score-C_2026-12-04.md`, git-blob 9e7808cc; B `handback/p-l291-n23-guards-B_2026-12-04.md`, git-blob 726c04c7; E "Item 6", git-blob 8d84cebe; all read)
+- **His car: untouched.** 0 collisions, moved 0.00 m. Restore SAME/SAME; N2-3's folder byte-equal.
+- **Car 1 reached #3 (twice), #5 and #6. It completed no lap; the furthest it got was row 23893, after #6.**
+- **The flights: the AI flies long, nose up.**
+  - From about 0.3 s after the lip, alpha goes to −9 to −15° (the nose over the path). He never has it 2° over on these three.
+  - Air times: #6 2.99 s against his 1.57; #5 1.31 against 0.65; both #3 passes reached the 3 s cap, against his 1.64.
+- **Scored: one pass of four valid (#6).**
+  - N2, N3 and N4 HOLD (1 of 1).
+  - N1 FAILS model-LATE, +0.184 s, against C's lean of early. N1′ fails.
+  - The degenerating line "N1 misses both ways with no pattern" is open, not cleared.
+- **The lips were slow on #3 and #5** (428, 445 and 469 km/h against windows from 534 and 571), even on the runup-1 file. C's §4 named the reason in advance as the risk: the climb from speed × skill at 8 m/s², and the car's drive above 350 km/h, unread. #6 was in its window, at 537.5.
+- **The guards (B):** the settle held 3 of 3, the kick cure held, and the tow sanity check refused rightly. Two things are new:
+  - **(i) The 3 s flight cap makes a false "stuck"** on a flight still 27-30 m up.
+  - **(ii) A hold whose release cannot be met never ends:** the car came down 75-100 m under its road, and the game never reset it (stalls 5-6, about 75 s, at rows 14769-14779).
+- **H-A/H-B:** NOT RUN as registered. Put-back 1 refutes H-A in its general form, and H-B fits every case.
+
+## Ruled 01:1x (L): the next car, in parallel (offline first; one run after)
+1. **C: air pitch.** Design the pitch hold for the flight: keep alpha within his band (−1.6 to +5.6° on #3, #5 and #6), by the stabilizer, the gas, or both. Register it before the build, with his band as the bar. **His stabilizer on N2-3 is asked of him** (his tune for it is unopened). C designs so that his answer changes the trim, not the design.
+2. **B: the 3 s cap and the endless hold.**
+   - A flight ends at contact or at the profile's landing row plus a margin, not at a fixed 3 s.
+   - A hold whose release cannot be met ends within a bound.
+   - The pedal test stays registered and unchanged.
+3. **E: the app teleport** (B's option 1, `physics.teleportCarTo` to the pits), for a hold past its bound. Built in the app, offline-tested on copies.
+4. **P: the slow lips.** From the record, read why car 1 reached #3 and #5 120-150 km/h under the profile's lip row: the run-up climb against the car's drive. Say whether the profile or the car holds it back.
+5. **Then one run** on N2-3, the same gates, his eyes.
+
+OUTPUT → NEXT: changed — the run shows the AI floats nose-up on every flight and reaches two lips slow; it is not a landing-timing problem first.
+NEXT: chair dispatches C, B, E and P items 1-4 at once when this ring lands; item 5 waits on all four
