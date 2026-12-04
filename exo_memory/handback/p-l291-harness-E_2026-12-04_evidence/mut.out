@@ -1,0 +1,10 @@
+S8 the bar is 50 m: caught by 1: a player that started away from every pit box is VOID
+S9 ok whatever the reasons: caught by 3: a player in another box than the one the run asked for is VO | AC saying the player is not parked in its pit is VOID, even  | a player that started away from every pit box is VOID
+S10 unreadable pit boxes pass: caught by 1: a missing record, a record older than the launch, or pit box
+applied 70 / caught 70 / NOT APPLIED 0
+P28 the pit line is not placed: caught by 1: place writes the track's pit line into the placed 
+P29 the pit CSV is not recorded: caught by 1: place writes the track's pit line into the placed 
+P30 the pit CSV is named without the track: caught by 1: place writes the track's pit line into the placed 
+P27 the run's version of a kept file is not kept: caught by 2: a cache file of his the run changes, deletes or re | his settings files that AC rewrites, re-times or d
+P14 files AC added outside the placed folders are left: caught by 3: a run that changes, deletes and adds files is put  | a cache file of his the run changes, deletes or re | a restore whose moves cross drives (rename refused
+applied 29 / caught 26 / NOT APPLIED 0

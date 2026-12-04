@@ -1,0 +1,63 @@
+== 0 lines/profile_far.csv lines/pit_far.csv
+PASS
+exit 0
+{"sessions":["SESSION_0:PIT"],"playerBox":0,"track":{"root":"dry\\ac\\content\\tracks\\<N2-3>","layout":""},"pitBoxes":12,"lines":"scratch","playerBoxOffLineM":30,"playerBoxOffPitLaneM":8}
+== 5 lines/profile_far.csv lines/pit_far.csv
+C:\consonance-scratch\e-n23\repo\harness\tools\place286.js:132
+  if (!/^\d+$/.test(v) || Number(v) > n) throw new Error(`REFUSED place: box=${o.box} is not a pit box for one of ${n + 1} cars (0 to ${n})`);
+                                         ^
+
+Error: REFUSED place: box=5 is not a pit box for one of 2 cars (0 to 1)
+    at playerBox [90m(C:\consonance-scratch\e-n23\[39mrepo\harness\tools\place286.js:132:48[90m)[39m
+    at raceEdits [90m(C:\consonance-scratch\e-n23\[39mrepo\harness\tools\place286.js:136:31[90m)[39m
+    at Object.<anonymous> [90m(C:\consonance-scratch\e-n23\[39mwork\n23gate.js:11:18[90m)[39m
+[90m    at Module._compile (node:internal/modules/cjs/loader:1871:14)[39m
+[90m    at Object..js (node:internal/modules/cjs/loader:2002:10)[39m
+[90m    at Module.load (node:internal/modules/cjs/loader:1594:32)[39m
+[90m    at Module._load (node:internal/modules/cjs/loader:1396:12)[39m
+[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)[39m
+[90m    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)[39m
+[90m    at node:internal/main/run_main_module:33:47[39m
+
+Node.js v24.18.0
+exit 1
+== 0 lines/profile_near.csv lines/pit_far.csv
+REFUSED: the player's box AC_PIT_0 is 5 m from the AI line (the scratch profile; at least 10 m needed)
+exit 5
+== 0 lines/profile_far.csv lines/pit_over.csv
+REFUSED: the player's box AC_PIT_0 is 1.5 m from the pit lane's drive line (the scratch pit line; more than 3 m needed): an AI car leaving its box would drive over it
+exit 5
+== 0 lines/profile_far.csv lines/pit_same.csv
+REFUSED: the scratch pit line has the same points as the scratch profile: not a dedicated pit lane
+exit 5
+== 0 lines/profile_far.csv lines/pit_2rows.csv
+REFUSED: the scratch pit line has 2 rows (at least 3 needed)
+exit 5
+== 0 lines/profile_far.csv lines/pit_noz.csv
+REFUSED: the scratch pit line has no x, y and z columns (header: s_m,x,y)
+exit 5
+== 0 lines/profile_far.csv
+REFUSED: scratch lines come as a pair: a profile and a pit line (the pit line is missing)
+exit 5
+== 0 lines/profile_far.csv lines/pit_far.csv --spawn START
+REFUSED: SESSION_0 SPAWN_SET=START: the player's car spawns on the grid, not in a pit box
+exit 5
+== 12 lines/profile_far.csv lines/pit_far.csv
+C:\consonance-scratch\e-n23\repo\harness\tools\place286.js:132
+  if (!/^\d+$/.test(v) || Number(v) > n) throw new Error(`REFUSED place: box=${o.box} is not a pit box for one of ${n + 1} cars (0 to ${n})`);
+                                         ^
+
+Error: REFUSED place: box=12 is not a pit box for one of 2 cars (0 to 1)
+    at playerBox [90m(C:\consonance-scratch\e-n23\[39mrepo\harness\tools\place286.js:132:48[90m)[39m
+    at raceEdits [90m(C:\consonance-scratch\e-n23\[39mrepo\harness\tools\place286.js:136:31[90m)[39m
+    at Object.<anonymous> [90m(C:\consonance-scratch\e-n23\[39mwork\n23gate.js:11:18[90m)[39m
+[90m    at Module._compile (node:internal/modules/cjs/loader:1871:14)[39m
+[90m    at Object..js (node:internal/modules/cjs/loader:2002:10)[39m
+[90m    at Module.load (node:internal/modules/cjs/loader:1594:32)[39m
+[90m    at Module._load (node:internal/modules/cjs/loader:1396:12)[39m
+[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)[39m
+[90m    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)[39m
+[90m    at node:internal/main/run_main_module:33:47[39m
+
+Node.js v24.18.0
+exit 1

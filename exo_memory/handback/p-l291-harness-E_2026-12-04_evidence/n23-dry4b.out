@@ -1,0 +1,33 @@
+== 0 the settings, and acs.exe and Content Manager before (either one running stops the script here) 
+form: --dry --ac C:\consonance-scratch\e-n23\dry\ac --doc C:\consonance-scratch\e-n23\dry\doc 
+== 0b his track folder, hashed before 
+trackhash: 11 files, 8 folders, digest e44fc469983d565b366e0d8e5678f5981a7b9fb144b0672a01ad47f5ffc67fca
+== 0c the scratch lines' hashes 
+SHA256 hash of C:\consonance-scratch\e-n23\lines\profile_near.csv:
+3a69171cc601df66fa607938b1b6fa759023d70d8cdc6bf26deb472488266b7b
+CertUtil: -hashfile command completed successfully.
+SHA256 hash of C:\consonance-scratch\e-n23\lines\pit_far.csv:
+c4e846f6fdfff9875cac4206fc4b25aed56611c3a525890ca41e1f30d57d472b
+CertUtil: -hashfile command completed successfully.
+== 0d the app's run settings, written for this run folder (CAP_S 900: a choice for one 32 km lap, not a measurement) 
+[RUN]
+ID=E_N23_n23-dry4b
+DRIVER=E N23 AI
+OUT_DIR=C:/consonance-scratch/e-n23/runs/n23-dry4b/rec
+LAPS=1
+CAP_S=900
+STALL_S=30
+== 1 snapshot 
+snapshot: Documents 234 files copied and hashed, AC 253 files listed
+== 2 place (the spawn gate first, on the scratch lines; no track is placed) 
+REFUSED run (the spawn gate): the player's box AC_PIT_0 is 5 m from the AI line (the scratch profile; at least 10 m needed)
+== 5 restore, then compare (must be the same) 
+AC: 0 added by the run moved to after/ac-added; 0 of his cache files and 0 of his settings files put back from the snapshot's copy (the run's in after/ac-changed); 0 other of his changed or missing, reported below and not touched
+Documents: 0 changed put back (run's copies in after/changed), 0 missing put back, 0 times reset, 0 added moved to after/added, 0 empty folders the run made removed
+Documents: 234 files before; equal 234, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 253 files before; equal 253, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+== 6 his track folder, hashed after (must be byte-equal to before) 
+trackhash: 11 files, 8 folders, digest e44fc469983d565b366e0d8e5678f5981a7b9fb144b0672a01ad47f5ffc67fca
+trackhash compare: 11 files before, 11 after; digest EQUAL; BYTE-EQUAL (every file, size, sha256 and time; no file or folder added or missing)
+place REFUSED: nothing was launched 
+exit 5 

@@ -1,0 +1,51 @@
+== 1 snapshot (the copies) 
+snapshot: Documents 234 files copied and hashed, AC 253 files listed
+== 2 place (the spawn gate first), scratch lines into the car's data/ 
+placed: apps/lua/e_l286_harness (3 files), content/cars/e_l286_dryrun_car (4 files); edited cfg/race.ini, cfg/video.ini, cfg/replay.ini
+== 3 while placed (must NOT be the same) 
+Documents: 234 files before; equal 231, differ 3, time only 0, missing 0, added 0; folders added 0, missing 0 -> NOT THE SAME
+  differ cfg/race.ini
+  differ cfg/replay.ini
+  differ cfg/video.ini
+AC: 253 files before; equal 253, differ 0, time only 0, missing 0, added 7; folders added 6, missing 0 -> NOT THE SAME
+  added apps/lua/e_l286_harness/e_l286_harness.lua
+  added apps/lua/e_l286_harness/manifest.ini
+  added apps/lua/e_l286_harness/run.ini
+  added content/cars/e_l286_dryrun_car/data/README.txt
+  added content/cars/e_l286_dryrun_car/data/t180_pit_<N2-3>.csv
+  added content/cars/e_l286_dryrun_car/data/t180_profile_<N2-3>.csv
+  added content/cars/e_l286_dryrun_car/skins/default/README.txt
+  folder added apps/lua/e_l286_harness
+  folder added content/cars
+  folder added content/cars/e_l286_dryrun_car
+  folder added content/cars/e_l286_dryrun_car/data
+  folder added content/cars/e_l286_dryrun_car/skins
+  folder added content/cars/e_l286_dryrun_car/skins/default
+== 4 launch, DRY (the guard and the gate on the copy's race.ini; AC is not started) 
+gate: {"sessions":["SESSION_0:PIT"],"playerBox":0,"track":{"root":"C:\\consonance-scratch\\e-n23\\dry\\ac\\content\\tracks\\<N2-3>","layout":""},"pitBoxes":12,"lines":"scratch","playerBoxOffLineM":30,"playerBoxOffPitLaneM":8}
+DRY: the gate passed; acs.exe NOT started; the spawn check would read C:\consonance-scratch\e-n23\runs\n23-dry1\rec after AC closes (player's box AC_PIT_0)
+== 5 the simulated run (on the copies) 
+C:\consonance-scratch\e-n23\work\simrun.js:6
+for (const r of [ac, doc]) if (!r.replace(/\/g, '/').toLowerCase().startsWith('c:/consonance-scratch/e-n23/dry/')) { console.error('REFUSED: not a copy under e-n23/dry: ' + r); process.exit(2); }
+                                          ^^^^^^^^
+
+SyntaxError: missing ) after argument list
+[90m    at wrapSafe (node:internal/modules/cjs/loader:1804:18)[39m
+[90m    at Module._compile (node:internal/modules/cjs/loader:1845:20)[39m
+[90m    at Object..js (node:internal/modules/cjs/loader:2002:10)[39m
+[90m    at Module.load (node:internal/modules/cjs/loader:1594:32)[39m
+[90m    at Module._load (node:internal/modules/cjs/loader:1396:12)[39m
+[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)[39m
+[90m    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)[39m
+[90m    at node:internal/main/run_main_module:33:47[39m
+
+Node.js v24.18.0
+== 6 restore, then compare (must be the same) 
+apps/lua/e_l286_harness: moved out to removed/app; 3 placed, 0 added by the run, 0 changed, 0 gone
+content/cars/e_l286_dryrun_car: moved out to removed/car; 4 placed, 0 added by the run, 0 changed, 0 gone
+content/cars: empty folder the placement made, removed
+AC: 0 added by the run moved to after/ac-added; 0 of his cache files and 0 of his settings files put back from the snapshot's copy (the run's in after/ac-changed); 0 other of his changed or missing, reported below and not touched
+Documents: 3 changed put back (run's copies in after/changed), 0 missing put back, 0 times reset, 0 added moved to after/added, 0 empty folders the run made removed
+Documents: 234 files before; equal 234, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 253 files before; equal 253, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+exit 0 

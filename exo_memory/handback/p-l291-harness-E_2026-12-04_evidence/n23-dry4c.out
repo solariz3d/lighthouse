@@ -1,0 +1,58 @@
+== 0 the settings, and acs.exe and Content Manager before (either one running stops the script here) 
+form: --dry --ac C:\consonance-scratch\e-n23\dry\ac --doc C:\consonance-scratch\e-n23\dry\doc 
+== 0b his track folder, hashed before 
+trackhash: 11 files, 8 folders, digest e44fc469983d565b366e0d8e5678f5981a7b9fb144b0672a01ad47f5ffc67fca
+== 0c the scratch lines' hashes 
+SHA256 hash of C:\consonance-scratch\e-n23\lines\profile_far.csv:
+c97b88a2445d169b5f0a9f214f197f5614ec0f773b53b9a7f4401f57cf8d51ad
+CertUtil: -hashfile command completed successfully.
+SHA256 hash of C:\consonance-scratch\e-n23\lines\pit_far.csv:
+c4e846f6fdfff9875cac4206fc4b25aed56611c3a525890ca41e1f30d57d472b
+CertUtil: -hashfile command completed successfully.
+== 0d the app's run settings, written for this run folder (CAP_S 900: a choice for one 32 km lap, not a measurement) 
+[RUN]
+ID=E_N23_n23-dry4c
+DRIVER=E N23 AI
+OUT_DIR=C:/consonance-scratch/e-n23/runs/n23-dry4c/rec
+LAPS=1
+CAP_S=900
+STALL_S=30
+== 1 snapshot 
+snapshot: Documents 234 files copied and hashed, AC 253 files listed
+== 2 place (the spawn gate first, on the scratch lines; no track is placed) 
+placed: apps/lua/e_l286_harness (3 files), content/cars/b_d691_t180_ai (4 files); edited cfg/race.ini, cfg/video.ini, cfg/replay.ini
+== 3 while placed (must NOT be the same) 
+Documents: 234 files before; equal 231, differ 3, time only 0, missing 0, added 0; folders added 0, missing 0 -> NOT THE SAME
+  differ cfg/race.ini
+  differ cfg/replay.ini
+  differ cfg/video.ini
+AC: 253 files before; equal 253, differ 0, time only 0, missing 0, added 7; folders added 6, missing 0 -> NOT THE SAME
+  added apps/lua/e_l286_harness/e_l286_harness.lua
+  added apps/lua/e_l286_harness/manifest.ini
+  added apps/lua/e_l286_harness/run.ini
+  added content/cars/b_d691_t180_ai/data/README.txt
+  added content/cars/b_d691_t180_ai/data/t180_pit_<N2-3>.csv
+  added content/cars/b_d691_t180_ai/data/t180_profile_<N2-3>.csv
+  added content/cars/b_d691_t180_ai/skins/default/README.txt
+  folder added apps/lua/e_l286_harness
+  folder added content/cars
+  folder added content/cars/b_d691_t180_ai
+  folder added content/cars/b_d691_t180_ai/data
+  folder added content/cars/b_d691_t180_ai/skins
+  folder added content/cars/b_d691_t180_ai/skins/default
+== 4 launch, ONCE (the guard, the gate on the scratch lines, acs.exe, then the spawn check and the contact verdict on the record) 
+gate: {"sessions":["SESSION_0:PIT"],"playerBox":0,"track":{"root":"C:\\consonance-scratch\\e-n23\\dry\\ac\\content\\tracks\\<N2-3>","layout":""},"pitBoxes":12,"lines":"scratch","playerBoxOffLineM":30,"playerBoxOffPitLaneM":8}
+DRY: the gate passed; acs.exe NOT started; the spawn check would read C:\consonance-scratch\e-n23\runs\n23-dry4c\rec after AC closes (player's box AC_PIT_0)
+launch exit 0 
+== 5 restore, then compare (must be the same) 
+apps/lua/e_l286_harness: moved out to removed/app; 3 placed, 0 added by the run, 0 changed, 0 gone
+content/cars/b_d691_t180_ai: moved out to removed/car; 4 placed, 0 added by the run, 0 changed, 0 gone
+content/cars: empty folder the placement made, removed
+AC: 0 added by the run moved to after/ac-added; 0 of his cache files and 0 of his settings files put back from the snapshot's copy (the run's in after/ac-changed); 0 other of his changed or missing, reported below and not touched
+Documents: 3 changed put back (run's copies in after/changed), 0 missing put back, 0 times reset, 0 added moved to after/added, 0 empty folders the run made removed
+Documents: 234 files before; equal 234, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 253 files before; equal 253, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+== 6 his track folder, hashed after (must be byte-equal to before) 
+trackhash: 11 files, 8 folders, digest e44fc469983d565b366e0d8e5678f5981a7b9fb144b0672a01ad47f5ffc67fca
+trackhash compare: 11 files before, 11 after; digest EQUAL; BYTE-EQUAL (every file, size, sha256 and time; no file or folder added or missing)
+exit 0 
