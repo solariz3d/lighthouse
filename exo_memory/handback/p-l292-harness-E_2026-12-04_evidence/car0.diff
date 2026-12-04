@@ -1,0 +1,390 @@
+commit 13603d3c22d6b658c3257f929f844e78c721fd82
+Author: pane E <pane-e@localhost>
+Date:   Fri Dec 4 03:54:20 2026 -0600
+
+    harness: car 0 driven, a contact logged instead of the abort, by run.ini's CAR0=driven only
+    
+    He drives car 0 alongside the AI in L-S2 run 6, so contact between the cars is a result of the run, not a
+    reason to end it. With run.ini CAR0=driven the app writes a contact line on car 0 at each contact's onset
+    and a contact_end with its length, and goes on; the header says car0 driven or parked. Any other value,
+    or none, is parked and keeps the abort exactly as before. The spawn check at load is unchanged in both.
+    The launcher reads the mode from the record's own header, counts the logged contacts, and exits on the
+    spawn check alone; a contact line in a parked run is reported RUN ABORTED (a fault), exit 7.
+    
+    Seat: pane E.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01BrUMzLkygy9dKY2kzBfeC6
+
+diff --git a/harness/harness/e_l286_harness/e_l286_harness.lua b/harness/harness/e_l286_harness/e_l286_harness.lua
+index 228ac76..a9f6380 100644
+--- a/harness/harness/e_l286_harness/e_l286_harness.lua
++++ b/harness/harness/e_l286_harness/e_l286_harness.lua
+@@ -1,7 +1,8 @@
+ -- e_l286_harness: the run gauge (pane E, L286; rebuilt on L from handback/p-d691-p2-E and p-d690-r4-E "THE HARNESS PLAN").
+ -- It only reads the sim, with four exceptions: it presses Start (ac.tryToStart); it closes AC when the run is over, or at load when the
+ -- player's car is not in its pit box (D693, spawnAtLoad); when another car touches the player's car 0 it pauses the sim and closes AC
+--- in that same frame (D693 "Ruled 16:0x" item 1, contactStep), an abort that is part of every run, with no setting to turn it off; and
++-- in that same frame (D693 "Ruled 16:0x" item 1, contactStep), an abort that is part of every run with his car parked: only run.ini's
++-- CAR0=driven (L292 "Ruled 03:2x (2)", a run he drives alongside the AI) turns it into a contact line on car 0, and the run goes on; and
+ -- when an AI car's hold goes past its bound it asks the game to put that car back in its pit box (teleportStep), never car 0.
+ -- It sets nothing else on any car. It acts only when run.ini sits beside it AND car 1's driver is the name run.ini gives,
+ -- so a copy left in apps/lua by mistake presses nothing and writes nothing in his own sessions.
+@@ -16,6 +17,7 @@ local OUT_DIR = runIni:get('RUN', 'OUT_DIR', '')
+ local LAPS = runIni:get('RUN', 'LAPS', 1)
+ local CAP_S = runIni:get('RUN', 'CAP_S', 120)
+ local STALL_S = runIni:get('RUN', 'STALL_S', 30)
++local CAR0 = runIni:get('RUN', 'CAR0', 'parked')   -- 'driven' when he drives car 0 during the run (car0Mode, below)
+ if RUN_ID == '' or DRIVER == '' then return nil end
+ 
+ -- the record's columns; tools/read286.js holds the same two literals and tools/check286.js checks they are equal
+@@ -99,6 +101,21 @@ local function teleportStep(st, t, on, waitS, maxN)
+   st.n = (st.n or 0) + 1
+   return 'teleport'
+ end
++-- car0Mode (L292 "Ruled 03:2x (2)"): run.ini's CAR0 says whether the player drives car 0 during the run. Only the exact word 'driven'
++-- reads as driven; anything else (another word, a capital, a space, an empty value, no key) is 'parked', so the abort on contact stays
++-- unless a run asks for it off in so many words.
++local function car0Mode(v)
++  if v == 'driven' then return 'driven' end
++  return 'parked'
++end
++-- contactLogStep (L292): with car 0 driven, a contact between car 0 and another car is logged, not aborted. hit is this frame's
++-- contactStep; returns 'contact' at the first frame of a run of contact frames, 'contact_end' and the run's seconds at the first frame
++-- without one, else nil. st holds on and since.
++local function contactLogStep(st, t, hit)
++  if hit and not st.on then st.on = true; st.since = t; return 'contact' end
++  if not hit and st.on then st.on = false; return 'contact_end', t - st.since end
++  return nil
++end
+ -- PURE RULES END
+ 
+ 
+@@ -113,6 +130,9 @@ local cars = {}
+ local started = false
+ local pressed = false     -- a Start try returned true: never press again
+ local contactLatch = nil  -- what car 0's collision callback saw since the last frame (contactStep); reset every frame
++local CAR0_MODE = car0Mode(CAR0)
++local car0Driven = CAR0_MODE == 'driven'
++local contactLog = {}     -- contactLogStep's state, with car 0 driven
+ local function going() return pressed or sim.isSessionStarted end
+ 
+ local function f3(v) return string.format('%.3f', v or 0) end
+@@ -157,6 +177,7 @@ local function header(where)
+   push('H\ta_lines\tevery frame')
+   push('H\tphysics_allowed\t' .. tostring(physics.allowed()))
+   push('H\tsettings\tLAPS=' .. LAPS .. ';CAP_S=' .. CAP_S .. ';STALL_S=' .. STALL_S)
++  push('H\tcar0\t' .. CAR0_MODE)
+   for i = 0, sim.carsCount - 1 do
+     local car = ac.getCar(i)
+     if car then
+@@ -379,7 +400,17 @@ function script.update(dt)
+   local car0 = ac.getCar(0)
+   local latched = contactLatch
+   contactLatch = nil
+-  if contactStep(car0.collisionDepth, car0.collidedWith, latched) then
++  local hit = contactStep(car0.collisionDepth, car0.collidedWith, latched)
++  -- L292 "Ruled 03:2x (2)": with car 0 driven, a contact is a line on car 0 at its onset and at its end, and the run goes on
++  if car0Driven then
++    local kind, v = contactLogStep(contactLog, now(), hit ~= nil)
++    if kind == 'contact' then
++      event(0, 'contact', 'depth=' .. f3(car0.collisionDepth) .. ';with=' .. tostring(car0.collidedWith) .. ';latched=' .. tostring(latched))
++    elseif kind == 'contact_end' then
++      event(0, 'contact_end', 'contact_s=' .. f3(v))
++    end
++  end
++  if hit and not car0Driven then
+     local paused = ac.tryToPause(true)
+     event(0, 'contact_abort', 'depth=' .. f3(car0.collisionDepth) .. ';with=' .. tostring(car0.collidedWith) .. ';latched=' ..
+       tostring(latched) .. ';paused=' .. tostring(paused))
+diff --git a/harness/tools/contact693.test.js b/harness/tools/contact693.test.js
+index 1d2794b..157ae98 100644
+--- a/harness/tools/contact693.test.js
++++ b/harness/tools/contact693.test.js
+@@ -9,6 +9,8 @@
+ // car 0 stands where its 0.1 s S lines put it. Car 0's collision depth in a frame is the depth of its own collision event in that frame (the
+ // app logs one on each onset), and its collidedWith, which the records do not carry, is taken from the record's own evidence: a car (2)
+ // when car 1 logged a collision in the same frame, the track (0) when it did not.
++// With car 0 driven (L292 "Ruled 03:2x (2)": he drives alongside the AI, run.ini CAR0=driven), the same frames must log each contact on
++// car 0, at its onset and its end, and end nothing; only the exact word 'driven' turns the abort off, and the spawn check at load stays.
+ // Seeded faults on the app are exact strings that must occur once (else NOT APPLIED), each with the check it must turn red.
+ 'use strict';
+ const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), os = require('os'), path = require('path');
+@@ -109,14 +111,17 @@ function frames(dir, t0, t1) {
+ function drive(src, F, o = {}) {
+   // NIL is the sentinel for a value that cannot be read (nil in a Lua table literal would leave a hole); the driver turns it into nil
+   const rows = F.map((f) => `{${[f.t, f.x0, f.y0, f.z0, f.d0, f.w0, f.x1, f.y1, f.z1, f.d1, f.w1, f.cb ? 1 : 0, f.cbw].map(num).join(',')}}`);
+-  const code = `FAKE_DRIVER = ${JSON.stringify(o.driver || DRIVER)}\n${PRELUDE}\nlocal NIL = {}\nFRAMES = {${rows.join(',\n')}}\n` +
++  const code = `FAKE_DRIVER = ${JSON.stringify(o.driver || DRIVER)}\n${PRELUDE}\n` +
++    // run.ini's CAR0 when the test gives one (absent otherwise, as in every run before L292), and any stand-in change before the first frame
++    `${o.car0 === undefined ? '' : `INI.CAR0 = ${JSON.stringify(o.car0)}\n`}${o.pre || ''}\nlocal NIL = {}\nFRAMES = {${rows.join(',\n')}}\n` +
+     // the app, whole, then the driver (which sees the NIL above)
+     `${src}\n${DRIVE}`;
+   const outp = lua(code);
+   const nl = outp.indexOf('\n');
+   const calls = outp.slice(0, nl).split(';').filter(Boolean), rec = outp.slice(nl + 1);
+   const E = rec.split('\n').filter((l) => l.startsWith('E\t')).map((l) => { const c = l.split('\t'); return { t: c[1], car: c[2], kind: c[3], info: c[9] || '' }; });
+-  return { calls, E, at: (name) => calls.filter((c) => c.startsWith(name)).map((c) => c.split('@')[1]) };
++  const H = Object.fromEntries(rec.split('\n').filter((l) => l.startsWith('H\t')).map((l) => { const c = l.split('\t'); return [c[1], c.slice(2).join('\t')]; }));
++  return { calls, E, H, at: (name) => calls.filter((c) => c.startsWith(name)).map((c) => c.split('@')[1]) };
+ }
+ 
+ let CTLF, RUN1F;
+@@ -144,6 +149,26 @@ function goesOn(src, F) {
+   assert.deepStrictEqual([r.at('shutdown'), r.at('pause'), r.E.filter((e) => e.kind === 'contact_abort' || e.kind === 'end').length], [[], [], 0], r.calls.join(';'));
+   return r;
+ }
++// car 0 driven: what the app should log from the frames themselves. A frame is a contact as contactStep reads it (the callback with
++// anything but the track, or a depth that is not 0 or less with a collidedWith that is not the track); a contact line at the first frame
++// of each run of such frames, a contact_end at the first frame after it
++const hitF = (f) => (f.cb === true && f.cbw !== 0) || ((typeof f.d0 !== 'number' || !(f.d0 <= 0)) && f.w0 !== 0);
++function wantLog(F) { const on = [], off = []; let prev = false; for (const f of F) { const h = hitF(f); if (h && !prev) on.push(f.t.toFixed(3)); if (!h && prev) off.push(f.t.toFixed(3)); prev = h; } return { on, off }; }
++// the app saves its record every 5 s, and these slices are 2 s: a driven run must go on, so 6 s of frames with no contact (car 0 and car 1
++// where the slice left them, 0.1 s apart) follow the slice, and the record is saved before the frames end
++const tail = (F) => { const l = F[F.length - 1]; return [...F, ...Array.from({ length: 60 }, (_, k) => ({ ...l, t: +(l.t + 0.1 * (k + 1)).toFixed(3), d0: 0, w0: 0, d1: 0, w1: 0, cb: false }))]; };
++function logsAndGoesOn(src, F0, first) {
++  const F = tail(F0), r = drive(src, F, { car0: 'driven' });
++  assert.ok(r.E.some((e) => e.kind === 'started'), 'the record was not saved');
++  assert.deepStrictEqual([r.at('shutdown'), r.at('pause'), r.E.filter((e) => e.kind === 'contact_abort' || e.kind === 'end').length], [[], [], 0], r.calls.join(';'));
++  const w = wantLog(F), on = r.E.filter((e) => e.kind === 'contact'), off = r.E.filter((e) => e.kind === 'contact_end');
++  assert.ok(w.on.length >= 1 && w.on[0] === first && w.off.length >= 1, JSON.stringify(w));
++  assert.deepStrictEqual(on.map((e) => e.t), w.on); assert.deepStrictEqual(off.map((e) => e.t), w.off);
++  for (const e of on) { assert.strictEqual(e.car, '0'); assert.match(e.info, /^depth=0\.\d{3};with=2;latched=nil$/); }
++  off.forEach((e, k) => { const v = +(/^contact_s=([\d.]+)$/.exec(e.info) || [])[1]; assert.ok(Math.abs(v - (+e.t - +on[k].t)) < 0.0015, `${e.t} ${e.info}`); });
++  assert.strictEqual(r.H.car0, 'driven');
++  return r;
++}
+ const CHECKS = {
+   // the control run: car 1's first touch on his car at t 263.457 ends the session in that frame (it went on to the 600 s cap)
+   controlEndsInTheContactFrame: (src) => { const { out, firstContact } = ctl(); assert.strictEqual(firstContact, '263.457'); endsInFrame(src, out, '263.457'); },
+@@ -173,6 +198,42 @@ const CHECKS = {
+   },
+   // the app's gate still holds: a car 1 driver other than run.ini's leaves the app off, so it registers no callback and ends nothing
+   gateOffDoesNothing: (src) => { const r = drive(src, ctl().out, { driver: 'someone else' }); assert.deepStrictEqual(r.calls, [], r.calls.join(';')); },
++  // car 0 driven: the control run's contacts are logged, at each onset and end, and the run goes on (no pause, no close, no end line)
++  drivenControlLogsAndGoesOn: (src) => { logsAndGoesOn(src, ctl().out, '263.457'); },
++  drivenRun1LogsAndGoesOn: (src) => { logsAndGoesOn(src, run1().out, '12.447'); },
++  // car 0 driven, a contact seen only by the callback between two frames: logged with the latched car, and nothing ends
++  drivenCallbackLogs: (src) => {
++    const r = drive(src, tail(strip(ctl().out, (f) => ({ d0: 0, w0: 0, cb: f.t.toFixed(3) === '263.457', cbw: 2 }))), { car0: 'driven' });
++    assert.deepStrictEqual([r.at('shutdown'), r.at('pause')], [[], []], r.calls.join(';'));
++    assert.deepStrictEqual(r.E.filter((e) => e.kind === 'contact').map((e) => [e.t, e.info]), [['263.457', 'depth=0.000;with=0;latched=2']]);
++    assert.strictEqual(r.E.filter((e) => e.kind === 'contact_end').length, 1);
++  },
++  // car 0 driven, a contact held over many frames (in both records every contact of car 0 lasts one frame, since the record carries its
++  // depth only at each onset): one contact line at its first frame and one contact_end at the first frame after, with its length
++  drivenHeldContactLoggedOnce: (src) => {
++    const held = (f) => f.t >= 263.457 && f.t <= 263.6;
++    const F = tail(strip(ctl().out, (f) => (held(f) ? { d0: 0.05, w0: 2 } : { d0: 0, w0: 0 }))), r = drive(src, F, { car0: 'driven' });
++    const n = F.filter(held).length, after = F.find((f) => f.t > 263.6).t.toFixed(3);
++    assert.ok(n >= 10, `${n} held frames`);
++    assert.deepStrictEqual(r.E.filter((e) => /^contact/.test(e.kind)).map((e) => [e.kind, e.t]), [['contact', '263.457'], ['contact_end', after]]);
++    assert.ok(Math.abs(+/contact_s=([\d.]+)/.exec(r.E.find((e) => e.kind === 'contact_end').info)[1] - (+after - 263.457)) < 0.0015);
++  },
++  // car 0 driven into the track (collidedWith 0) is not a contact with a car: nothing logged as one
++  // (the record is saved: car 0's own collision lines with the track are in it)
++  drivenTrackNotLogged: (src) => { const r = drive(src, tail(strip(ctl().out, (f) => ({ w0: 0 }))), { car0: 'driven' }); assert.ok(r.E.some((e) => e.car === '0' && e.kind === 'collision'), 'no collision line on car 0: the record was not saved'); assert.deepStrictEqual([r.at('shutdown'), r.E.filter((e) => /^contact/.test(e.kind)).length], [[], 0]); },
++  // only the exact word turns the abort off: no key, 'parked', a capital, a trailing space, another word or an empty value all abort as before
++  parkedUnlessExactlyDriven: (src) => {
++    for (const v of [undefined, 'parked', 'Driven', 'driven ', 'yes', '1', '']) {
++      const r = drive(src, ctl().out, v === undefined ? {} : { car0: v });
++      assert.deepStrictEqual([r.at('shutdown'), r.H.car0, r.E.filter((e) => e.kind === 'contact').length], [['263.457'], 'parked', 0], `CAR0=${JSON.stringify(v)}: ${r.calls.join(';')}`);
++    }
++  },
++  // car 0 driven, the spawn check at load stays: his car not parked in its pit at load ends the run before any Start press
++  drivenSpawnCheckStays: (src) => {
++    const r = drive(src, ctl().out, { car0: 'driven', pre: 'FAKE.cars[0].isInPit = false\n' });
++    assert.deepStrictEqual([r.at('start'), r.at('shutdown').length, r.E.filter((e) => e.kind === 'spawn_abort').length, r.E.filter((e) => e.kind === 'end').map((e) => e.info)],
++      [[], 1, 1, ['reason=player_not_in_pit']], r.calls.join(';'));
++  },
+ };
+ for (const [name, fn] of Object.entries(CHECKS)) test(name, () => fn(SRC));
+ 
+@@ -185,6 +246,13 @@ const MUTANTS = [
+   ['no callback on car 0', '  ac.onCarCollision(0, function ()', '  ac.onCarCollision(99, function ()', 'callbackBetweenFramesEnds'],
+   ['an unreadable collidedWith in the callback is the track', "type(w) == 'number' and w or -1", "type(w) == 'number' and w or 0", 'callbackTrackGoesOnUnknownEnds'],
+   ['the check reads car 1, not car 0', '  local car0 = ac.getCar(0)\n', '  local car0 = ac.getCar(1)\n', 'trackContactGoesOn'],
++  ['car 0 driven still aborts', 'if hit and not car0Driven then', 'if hit then', 'drivenControlLogsAndGoesOn'],
++  ['any word but parked reads as driven', "if v == 'driven' then return 'driven' end", "if v ~= 'parked' then return 'driven' end", 'parkedUnlessExactlyDriven'],
++  ['a contact logged every frame, not at its onset', 'if hit and not st.on then', 'if hit then', 'drivenHeldContactLoggedOnce'],
++  ['no end of a contact', "event(0, 'contact_end',", "event(0, 'contact_over',", 'drivenRun1LogsAndGoesOn'],
++  ['the callback not read with car 0 driven', 'contactLogStep(contactLog, now(), hit ~= nil)', 'contactLogStep(contactLog, now(), contactStep(car0.collisionDepth, car0.collidedWith, nil) ~= nil)', 'drivenCallbackLogs'],
++  ['the spawn check skipped with car 0 driven', 'if spawnAtLoad() then', 'if not car0Driven and spawnAtLoad() then', 'drivenSpawnCheckStays'],
++  ['the header always says parked', "push('H\\tcar0\\t' .. CAR0_MODE)", "push('H\\tcar0\\tparked')", 'drivenControlLogsAndGoesOn'],
+ ];
+ const tally = { applied: 0, caught: 0, notApplied: 0 };
+ for (const [name, a, b, check] of MUTANTS) {
+diff --git a/harness/tools/launch286.js b/harness/tools/launch286.js
+index 3377b71..537abb8 100644
+--- a/harness/tools/launch286.js
++++ b/harness/tools/launch286.js
+@@ -5,7 +5,8 @@
+ // a track with a dedicated pit lane, off the AI line, is refused here, before acs.exe starts (exit 5).
+ // D693 "Collated 13:1x": then, after acs.exe exits, THE SPAWN CHECK (spawn286.js) on the run's own record: the player must have started
+ // in the pit box the run asked for, or the run is VOID (exit 6). A real launch that names no record to check is refused (exit 2).
+-// D693 "Ruled 16:0x" item 1: and a run the app ended on contact with car 0 (end reason contact) is RUN ABORTED (exit 7).
++// D693 "Ruled 16:0x" item 1: and a run the app ended on contact with car 0 (end reason contact) is RUN ABORTED (exit 7). L292: with car 0
++// driven (the record's header car0=driven) each contact is logged instead and counted here, and the exit is the spawn check's.
+ //   node launch286.js [--dry] [--ac <dir> --doc <dir>] --spawn-check <record folder>
+ //   --dry: the guard and the gate only; acs.exe is NOT started and the record is not read
+ //   --scratch-profile <csv> --scratch-pit <csv> (D693 P3-P4): the scratch lines place286.js put into the AI car's data/ for an
+@@ -16,7 +17,7 @@ const fs = require('fs'), path = require('path'), { spawn } = require('child_pro
+ const { running } = require('./place286.js');
+ const { roots } = require('./roots286.js');
+ const { spawnGate } = require('./gate286.js');
+-const { spawnCheck } = require('./spawn286.js');
++const { spawnCheck, contactVerdict } = require('./spawn286.js');
+ const { readRecord } = require('./read286.js');
+ 
+ const a = process.argv.slice(2), arg = (k) => (a.includes(k) ? a[a.indexOf(k) + 1] : undefined);
+@@ -42,11 +43,20 @@ p.on('exit', (code, sig) => {
+   console.log(v.ok ? `SPAWN OK: car 0 started in AC_PIT_${v.facts.box}` : `RUN VOID (the spawn check): ${v.reasons.join('; ')}`);
+   // D693 "Ruled 16:0x" item 1: the app ends the session in the frame another car touches car 0; a run that ended so is never reported as
+   // a plain pass (exit 7, over the spawn check's 6). A record the spawn check could not read is already VOID above
+-  let ab = null, end = null;
+-  try { const rec = readRecord(recDir); end = rec.E.find((e) => e.kind === 'end'); ab = rec.E.find((e) => e.kind === 'contact_abort'); } catch (e) { if (v.ok) throw e; }
+-  if (end && /(^|;)reason=contact(;|$)/.test(end.info)) {
+-    console.log(`RUN ABORTED (contact with car 0): the app ended the session at t ${end.t.toFixed(3)}, in the frame another car touched car 0 (${ab ? ab.info : 'no abort line'})`);
++  // L292 "Ruled 03:2x (2)": with car 0 driven (the record's own header) the app logs each contact instead, and the run goes on; the launcher
++  // names the mode, and counts them; a contact line in a parked run is a fault, reported with the abort
++  let cv = null;
++  try { cv = contactVerdict(readRecord(recDir)); } catch (e) { if (v.ok) throw e; }
++  if (cv) console.log(`car 0: ${cv.mode} (the record's own header)`);
++  if (cv && cv.aborted) {
++    console.log(`RUN ABORTED (contact with car 0): the app ended the session at t ${cv.end.t.toFixed(3)}, in the frame another car touched car 0 (${cv.ab ? cv.ab.info : 'no abort line'})`);
+     process.exit(7);
+   }
++  const ts = cv ? cv.contacts.map((e) => e.t.toFixed(3)).join(', ') : '';
++  if (cv && cv.fault) {
++    console.log(`RUN ABORTED (a fault): ${cv.contacts.length} contact line(s) on car 0 in a run with car 0 parked, where the app ends the run on contact (t ${ts})`);
++    process.exit(7);
++  }
++  if (cv && cv.mode === 'driven') console.log(`CAR 0 DRIVEN: ${cv.contacts.length} contact(s) between car 0 and another car, logged, not aborted${ts ? ` (t ${ts})` : ''}`);
+   process.exit(v.ok ? 0 : 6);
+ });
+diff --git a/harness/tools/mutgate286.js b/harness/tools/mutgate286.js
+index 01730c8..e8bbf32 100644
+--- a/harness/tools/mutgate286.js
++++ b/harness/tools/mutgate286.js
+@@ -68,9 +68,16 @@ const M = [
+   ['L6 the box asked for is not passed', 'launch', 'box: g.facts.playerBox, since: t0 });', 'box: 0, since: t0 });'],
+   ['L7 the launcher ignores the scratch lines', 'launch', 'scratch: sp || sq ? { profile: sp, pit: sq } : undefined });', 'scratch: undefined });'],
+   // D693 "Ruled 16:0x" item 1: the run the app ended on contact with car 0
+-  ['L8 a contact end is not reported', 'launch', '  if (end && /(^|;)reason=contact(;|$)/.test(end.info)) {', '  if (false) {'],
+-  ['L9 a contact end exits 0', 'launch', '    process.exit(7);', '    process.exit(0);'],
+-  ['L10 any end reason is a contact', 'launch', '/(^|;)reason=contact(;|$)/.test(end.info)', '/reason=/.test(end.info)'],
++  // re-anchored at L292, when the record's contact verdict moved into spawn286.js (contactVerdict) and the launcher gained a second exit 7
++  ['L8 a contact end is not reported', 'launch', '  if (cv && cv.aborted) {', '  if (false) {'],
++  ['L9 a contact end exits 0', 'launch', "'no abort line'})`);\n    process.exit(7);", "'no abort line'})`);\n    process.exit(0);"],
++  ['L10 any end reason is a contact', 'spawn', '/(^|;)reason=contact(;|$)/.test(end.info)', '/reason=/.test(end.info)'],
++  // L292 "Ruled 03:2x (2)": car 0 driven, read from the record's own header; a contact line in a parked run is a fault, never a pass
++  ['L11 a contact line in a parked run is not reported', 'launch', '  if (cv && cv.fault) {', '  if (false) {'],
++  ['L12 a contact line in a parked run exits 0', 'launch', 'contact (t ${ts})`);\n    process.exit(7);', 'contact (t ${ts})`);\n    process.exit(0);'],
++  ['L13 the driven report is not printed', 'launch', "if (cv && cv.mode === 'driven') console.log(", "if (false) console.log("],
++  ['S11 a record with no car0 line reads as driven', 'spawn', "rec.H && rec.H.car0 === 'driven' ? 'driven' : 'parked'", "rec.H && rec.H.car0 !== 'parked' ? 'driven' : 'parked'"],
++  ['S12 a contact line in a parked run is no fault', 'spawn', "fault: mode === 'parked' && contacts.length > 0", 'fault: false'],
+   ['S1 AC\'s isInPit is ignored', 'spawn', 'if (!facts.inPit) reasons.push(', 'if (false) reasons.push('],
+   ['S2 the distance to the nearest box is ignored', 'spawn', 'if (!(best.d <= MAX_M)) reasons.push(', 'if (false) reasons.push('],
+   ['S3 the box asked for is ignored', 'spawn', 'else if (best.k !== box) reasons.push(', 'else if (false) reasons.push('],
+diff --git a/harness/tools/spawn286.js b/harness/tools/spawn286.js
+index afe94c9..aa57f7e 100644
+--- a/harness/tools/spawn286.js
++++ b/harness/tools/spawn286.js
+@@ -54,7 +54,19 @@ function spawnCheck({ recDir, trackRoot, layout = '', box = 0, since }) {
+   return done();
+ }
+ 
+-module.exports = { spawnCheck, MAX_M };
++// contactVerdict (L292 "Ruled 03:2x (2)"): what the record says about contact with car 0, for the launcher's report after AC exits.
++// mode is the record's own header line car0 (the app writes 'driven' only for run.ini's CAR0=driven; no line, from an app before L292,
++// is parked). aborted: the app ended the run on contact (end reason contact). contacts: the contact lines on car 0, which the app writes
++// only with car 0 driven; one in a parked run cannot come from the app as written, so it is a fault and is reported with the abort.
++function contactVerdict(rec) {
++  const mode = rec.H && rec.H.car0 === 'driven' ? 'driven' : 'parked';
++  const end = rec.E.find((e) => e.kind === 'end'), ab = rec.E.find((e) => e.kind === 'contact_abort');
++  const contacts = rec.E.filter((e) => e.car === 0 && e.kind === 'contact');
++  const aborted = !!(end && /(^|;)reason=contact(;|$)/.test(end.info));
++  return { mode, end, ab, contacts, aborted, fault: mode === 'parked' && contacts.length > 0 };
++}
++
++module.exports = { spawnCheck, contactVerdict, MAX_M };
+ 
+ if (require.main === module) {
+   const a = process.argv.slice(2), arg = (k) => (a.includes(k) ? a[a.indexOf(k) + 1] : undefined);
+diff --git a/harness/tools/spawn286.test.js b/harness/tools/spawn286.test.js
+index 3f3f6c3..7382787 100644
+--- a/harness/tools/spawn286.test.js
++++ b/harness/tools/spawn286.test.js
+@@ -12,11 +12,12 @@ const put = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.w
+ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 's286-'));
+ const BOX0 = [160, 0, 0], BOX1 = [160, 0, 8];
+ 
+-// a record as the app writes it: the header, the cars, and the given events ([kind, car, [x, y, z], info])
+-function record(dir, events) {
+-  const L = ['H\trun\ts286', `H\tcols_S\t${R.SAMPLE_COLS.join(',')}`, `H\tcols_E\t${R.EVENT_COLS.join(',')}`,
++// a record as the app writes it: the header (with any extra header lines, as [key, value]), the cars, and the given events
++// ([kind, car, [x, y, z], info, t], t 0 when not given)
++function record(dir, events, head = []) {
++  const L = ['H\trun\ts286', `H\tcols_S\t${R.SAMPLE_COLS.join(',')}`, `H\tcols_E\t${R.EVENT_COLS.join(',')}`, ...head.map(([k, v]) => `H\t${k}\t${v}`),
+     'C\t0\this_car\thim\tfalse\t0.000\t0.000', 'C\t1\te_test_car\tE\ttrue\t90.000\t0.000',
+-    ...events.map(([kind, car, p, info]) => ['E', '0.000', car, kind, '0.000', '0.000', ...p.map((v) => v.toFixed(3)), info].join('\t'))];
++    ...events.map(([kind, car, p, info, t = 0]) => ['E', t.toFixed(3), car, kind, '0.000', '0.000', ...p.map((v) => v.toFixed(3)), info].join('\t'))];
+   put(path.join(dir, 'rec_0000.tsv'), L.join('\n') + '\n');
+   return dir;
+ }
+@@ -113,6 +114,55 @@ test('after acs.exe exits, a run the app ended on contact with car 0 is RUN ABOR
+   assert.strictEqual(a.status, 0, a.stdout + a.stderr); assert.doesNotMatch(a.stdout, /RUN ABORTED/);
+ });
+ 
++// L292 "Ruled 03:2x (2)": with car 0 driven (the record's own header line car0=driven) a contact is a result, not an abort: the launcher
++// names the mode, counts the contact lines with their times, and the exit is the spawn check's alone
++test('after acs.exe exits, a run with car 0 driven reports its logged contacts and exits on the spawn check alone', () => {
++  const c = (t) => ['contact', 0, near(BOX1), 'depth=0.025;with=2;latched=nil', t];
++  const w = world(1);
++  record(w.rec, [spawn(near(BOX1)), c(263.457), ['contact_end', 0, near(BOX1), 'contact_s=0.004', 263.461], c(270.1), ['end', -1, [0, 0, 0], 'reason=cap', 900]], [['car0', 'driven']]);
++  later(w.rec);
++  const r = launch(w, ['--spawn-check', w.rec]);
++  assert.strictEqual(r.status, 0, r.stdout + r.stderr);
++  assert.match(r.stdout, /SPAWN OK: car 0 started in AC_PIT_1/);
++  assert.match(r.stdout, /car 0: driven \(the record's own header\)/);
++  assert.match(r.stdout, /CAR 0 DRIVEN: 2 contact\(s\) between car 0 and another car, logged, not aborted \(t 263\.457, 270\.100\)/);
++  assert.doesNotMatch(r.stdout, /RUN ABORTED/);
++  // no contact at all says so
++  const z = world(1); record(z.rec, [spawn(near(BOX1)), ['end', -1, [0, 0, 0], 'reason=laps', 400]], [['car0', 'driven']]); later(z.rec);
++  const q = launch(z, ['--spawn-check', z.rec]);
++  assert.strictEqual(q.status, 0, q.stdout + q.stderr); assert.match(q.stdout, /CAR 0 DRIVEN: 0 contact\(s\) between car 0 and another car, logged, not aborted\n/);
++  // driven, the spawn check still holds: a player outside the box asked for is VOID
++  const b = world(1); record(b.rec, [spawn(near(BOX0)), c(5)], [['car0', 'driven']]); later(b.rec);
++  const v = launch(b, ['--spawn-check', b.rec]);
++  assert.strictEqual(v.status, 6, v.stdout + v.stderr); assert.match(v.stdout, /RUN VOID \(the spawn check\)/);
++});
++
++// the verdict itself (the launcher reads spawn286.js by its own path, so a fault seeded in contactVerdict is caught here, not there)
++test('contactVerdict: the mode from the record header, an abort only on end reason contact, a contact line a fault only when parked', () => {
++  const T = tmp(), v = (name, ev, head) => S.contactVerdict(R.readRecord(record(path.join(T, name), ev, head)));
++  const c = (t) => ['contact', 0, near(BOX1), 'depth=0.025;with=2;latched=nil', t];
++  const d = v('d', [spawn(near(BOX1)), c(263.457), c(270.1), ['end', -1, [0, 0, 0], 'reason=cap', 900]], [['car0', 'driven']]);
++  assert.deepStrictEqual([d.mode, d.aborted, d.fault, d.contacts.map((e) => e.t)], ['driven', false, false, [263.457, 270.1]]);
++  const p = v('p', [spawn(near(BOX1)), c(12.5), ['end', -1, [0, 0, 0], 'reason=laps', 400]], []);
++  assert.deepStrictEqual([p.mode, p.aborted, p.fault, p.contacts.length], ['parked', false, true, 1]);
++  const q = v('q', [spawn(near(BOX1)), ['end', -1, [0, 0, 0], 'reason=laps', 400]], [['car0', 'parked']]);
++  assert.deepStrictEqual([q.mode, q.aborted, q.fault], ['parked', false, false]);
++  const a = v('a', [spawn(near(BOX1)), ['contact_abort', 0, near(BOX1), 'depth=0.025;with=2;latched=nil;paused=true', 263.457], ['end', -1, [0, 0, 0], 'reason=contact', 263.457]], []);
++  assert.deepStrictEqual([a.mode, a.aborted, a.fault, a.ab.info], ['parked', true, false, 'depth=0.025;with=2;latched=nil;paused=true']);
++});
++
++test('after acs.exe exits, a contact line in a run with car 0 parked (no car0 line, or car0=parked) is RUN ABORTED (exit 7), never a pass', () => {
++  for (const head of [[], [['car0', 'parked']]]) {
++    const w = world(1);
++    record(w.rec, [spawn(near(BOX1)), ['contact', 0, near(BOX1), 'depth=0.025;with=2;latched=nil', 12.5], ['end', -1, [0, 0, 0], 'reason=laps', 400]], head);
++    later(w.rec);
++    const r = launch(w, ['--spawn-check', w.rec]);
++    assert.strictEqual(r.status, 7, r.stdout + r.stderr);
++    assert.match(r.stdout, /car 0: parked \(the record's own header\)/);
++    assert.match(r.stdout, /RUN ABORTED \(a fault\): 1 contact line\(s\) on car 0 in a run with car 0 parked, where the app ends the run on contact \(t 12\.500\)/);
++  }
++});
++
+ test('the dry run names the record the check would read and reads nothing', () => {
+   const w = world(1);
+   const r = launch(w, ['--dry', '--spawn-check', w.rec]);

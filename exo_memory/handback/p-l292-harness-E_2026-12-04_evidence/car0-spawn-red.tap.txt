@@ -1,0 +1,137 @@
+TAP version 13
+# Subtest: a player that started in the box the run asked for passes
+ok 1 - a player that started in the box the run asked for passes
+  ---
+  duration_ms: 9.8275
+  type: 'test'
+  ...
+# Subtest: a player in another box than the one the run asked for is VOID
+ok 2 - a player in another box than the one the run asked for is VOID
+  ---
+  duration_ms: 5.7681
+  type: 'test'
+  ...
+# Subtest: AC saying the player is not parked in its pit is VOID, even standing in a box
+ok 3 - AC saying the player is not parked in its pit is VOID, even standing in a box
+  ---
+  duration_ms: 5.8174
+  type: 'test'
+  ...
+# Subtest: a player that started away from every pit box is VOID
+ok 4 - a player that started away from every pit box is VOID
+  ---
+  duration_ms: 8.7489
+  type: 'test'
+  ...
+# Subtest: a record with no spawn line for the player, or the app's abort at load, is VOID
+ok 5 - a record with no spawn line for the player, or the app's abort at load, is VOID
+  ---
+  duration_ms: 11.0124
+  type: 'test'
+  ...
+# Subtest: a missing record, a record older than the launch, or pit boxes that cannot be read, are VOID, not passed
+ok 6 - a missing record, a record older than the launch, or pit boxes that cannot be read, are VOID, not passed
+  ---
+  duration_ms: 14.3299
+  type: 'test'
+  ...
+# Subtest: a real launch that names no record to check is refused before acs.exe starts
+ok 7 - a real launch that names no record to check is refused before acs.exe starts
+  ---
+  duration_ms: 64.381
+  type: 'test'
+  ...
+# Subtest: after acs.exe exits the launcher reads the record: the player in the box asked for is OK, in another box VOID (exit 6)
+ok 8 - after acs.exe exits the launcher reads the record: the player in the box asked for is OK, in another box VOID (exit 6)
+  ---
+  duration_ms: 330.8919
+  type: 'test'
+  ...
+# Subtest: after acs.exe exits, a run the app ended on contact with car 0 is RUN ABORTED (exit 7), with the frame and the abort line
+ok 9 - after acs.exe exits, a run the app ended on contact with car 0 is RUN ABORTED (exit 7), with the frame and the abort line
+  ---
+  duration_ms: 214.555
+  type: 'test'
+  ...
+# Subtest: after acs.exe exits, a run with car 0 driven reports its logged contacts and exits on the spawn check alone
+not ok 10 - after acs.exe exits, a run with car 0 driven reports its logged contacts and exits on the spawn check alone
+  ---
+  duration_ms: 110.3323
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\spawn286.test.js:119:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /car 0: driven \(the record's own header\)/. Input:
+    
+    'gate: {"sessions":["SESSION_0:PIT"],"playerBox":1,"track":{"root":"<home>\\\\AppData\\\\Local\\\\Temp\\\\s286-H93XLG\\\\ac\\\\content\\\\tracks\\\\g_track","layout":""},"pitBoxes":2,"lines":"track","playerBoxOffLineM":39.78,"playerBoxOffPitLaneM":9.57}\n' +
+      'acs.exe started pid 10476 at 2026-12-04T09:44:26.421Z\n' +
+      'acs.exe exited code 0 at 2026-12-04T09:44:26.460Z after 0.0 s\n' +
+      'spawn: {"askedBox":1,"at":<masked>,"inPit":true,"inLane":true,"acPitM":0.4,"box":1,"boxM":0.54}\n' +
+      'SPAWN OK: car 0 started in AC_PIT_1\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    gate: {"sessions":["SESSION_0:PIT"],"playerBox":1,"track":{"root":"<home>\\AppData\\Local\\Temp\\s286-H93XLG\\ac\\content\\tracks\\g_track","layout":""},"pitBoxes":2,"lines":"track","playerBoxOffLineM":39.78,"playerBoxOffPitLaneM":9.57}
+    acs.exe started pid 10476 at 2026-12-04T09:44:26.421Z
+    acs.exe exited code 0 at 2026-12-04T09:44:26.460Z after 0.0 s
+    spawn: {"askedBox":1,"at":<masked>,"inPit":true,"inLane":true,"acPitM":0.4,"box":1,"boxM":0.54}
+    SPAWN OK: car 0 started in AC_PIT_1
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\spawn286.test.js:127:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: after acs.exe exits, a contact line in a run with car 0 parked (no car0 line, or car0=parked) is RUN ABORTED (exit 7), never a pass
+not ok 11 - after acs.exe exits, a contact line in a run with car 0 parked (no car0 line, or car0=parked) is RUN ABORTED (exit 7), never a pass
+  ---
+  duration_ms: 109.0547
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\spawn286.test.js:140:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    gate: {"sessions":["SESSION_0:PIT"],"playerBox":1,"track":{"root":"<home>\\AppData\\Local\\Temp\\s286-buSdmC\\ac\\content\\tracks\\g_track","layout":""},"pitBoxes":2,"lines":"track","playerBoxOffLineM":39.78,"playerBoxOffPitLaneM":9.57}
+    acs.exe started pid 22132 at 2026-12-04T09:44:26.531Z
+    acs.exe exited code 0 at 2026-12-04T09:44:26.570Z after 0.0 s
+    spawn: {"askedBox":1,"at":<masked>,"inPit":true,"inLane":true,"acPitM":0.4,"box":1,"boxM":0.54}
+    SPAWN OK: car 0 started in AC_PIT_1
+    
+    
+    0 !== 7
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 7
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\spawn286.test.js:146:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: the dry run names the record the check would read and reads nothing
+ok 12 - the dry run names the record the check would read and reads nothing
+  ---
+  duration_ms: 62.2643
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 10
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1016.7531

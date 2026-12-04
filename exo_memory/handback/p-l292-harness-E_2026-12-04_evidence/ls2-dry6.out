@@ -1,0 +1,3 @@
+== 0 the settings, and acs.exe and Content Manager before (either one running stops the script here) 
+REFUSED: E286_LS2_WINDOWED is "800x600": only none, or unset for 1280x720  
+exit 2 

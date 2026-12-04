@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: a player that started in the box the run asked for passes
+ok 1 - a player that started in the box the run asked for passes
+  ---
+  duration_ms: 10.3059
+  type: 'test'
+  ...
+# Subtest: a player in another box than the one the run asked for is VOID
+ok 2 - a player in another box than the one the run asked for is VOID
+  ---
+  duration_ms: 8.259
+  type: 'test'
+  ...
+# Subtest: AC saying the player is not parked in its pit is VOID, even standing in a box
+ok 3 - AC saying the player is not parked in its pit is VOID, even standing in a box
+  ---
+  duration_ms: 9.1938
+  type: 'test'
+  ...
+# Subtest: a player that started away from every pit box is VOID
+ok 4 - a player that started away from every pit box is VOID
+  ---
+  duration_ms: 12.4003
+  type: 'test'
+  ...
+# Subtest: a record with no spawn line for the player, or the app's abort at load, is VOID
+ok 5 - a record with no spawn line for the player, or the app's abort at load, is VOID
+  ---
+  duration_ms: 9.9317
+  type: 'test'
+  ...
+# Subtest: a missing record, a record older than the launch, or pit boxes that cannot be read, are VOID, not passed
+ok 6 - a missing record, a record older than the launch, or pit boxes that cannot be read, are VOID, not passed
+  ---
+  duration_ms: 17.2796
+  type: 'test'
+  ...
+# Subtest: a real launch that names no record to check is refused before acs.exe starts
+ok 7 - a real launch that names no record to check is refused before acs.exe starts
+  ---
+  duration_ms: 64.123
+  type: 'test'
+  ...
+# Subtest: after acs.exe exits the launcher reads the record: the player in the box asked for is OK, in another box VOID (exit 6)
+ok 8 - after acs.exe exits the launcher reads the record: the player in the box asked for is OK, in another box VOID (exit 6)
+  ---
+  duration_ms: 385.3725
+  type: 'test'
+  ...
+# Subtest: after acs.exe exits, a run the app ended on contact with car 0 is RUN ABORTED (exit 7), with the frame and the abort line
+ok 9 - after acs.exe exits, a run the app ended on contact with car 0 is RUN ABORTED (exit 7), with the frame and the abort line
+  ---
+  duration_ms: 359.8602
+  type: 'test'
+  ...
+# Subtest: after acs.exe exits, a run with car 0 driven reports its logged contacts and exits on the spawn check alone
+ok 10 - after acs.exe exits, a run with car 0 driven reports its logged contacts and exits on the spawn check alone
+  ---
+  duration_ms: 339.5877
+  type: 'test'
+  ...
+# Subtest: after acs.exe exits, a contact line in a run with car 0 parked (no car0 line, or car0=parked) is RUN ABORTED (exit 7), never a pass
+ok 11 - after acs.exe exits, a contact line in a run with car 0 parked (no car0 line, or car0=parked) is RUN ABORTED (exit 7), never a pass
+  ---
+  duration_ms: 214.6823
+  type: 'test'
+  ...
+# Subtest: the dry run names the record the check would read and reads nothing
+ok 12 - the dry run names the record the check would read and reads nothing
+  ---
+  duration_ms: 75.9858
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1578.2739

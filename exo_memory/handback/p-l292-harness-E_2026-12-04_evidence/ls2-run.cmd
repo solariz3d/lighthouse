@@ -16,6 +16,11 @@ rem   E286_LS2_CAP      CAP_S, seconds from load until the app ends the session 
 rem   E286_LS2_DRY=1    the DRY form: the copies of his AC settings and Documents under e-ls2\dry, launch286 --dry, AC not started,
 rem                     then simrun.js stands in for what AC does to the copies. Without it this is a real launch: his own AC and
 rem                     Documents, ONCE. Only on the chair's relay.
+rem   E286_LS2_CAR0=driven  he drives car 0 during the run (L292 "Ruled 03:2x (2)"): run.ini gets CAR0=driven, so the app logs a contact
+rem                     between car 0 and another car instead of ending the run on it. Unset is parked (the abort, as in every run
+rem                     before); any other value stops the script at step 0. In the DRY form simrun.js also writes what a lap of his writes.
+rem   E286_LS2_WINDOWED=none  his video.ini is left as it is (no --windowed); unset is the 1280x720 window of every run before; any
+rem                     other value stops the script at step 0.
 set T=C:\consonance-scratch\e-ls2\repo\harness
 set S=C:\consonance-scratch\e-ls2
 set R=%S%\runs\%E286_LS2_RUN%
@@ -28,6 +33,13 @@ if exist %R% (echo REFUSED: the run folder exists >> %O% & goto refused)
 tasklist /fo csv /nh | findstr /i /c:"\"acs.exe\"" /c:"\"Content Manager.exe\"" >nul && (echo REFUSED: acs.exe or Content Manager runs >> %O% & goto refused)
 set CAP=900
 if defined E286_LS2_CAP set CAP=%E286_LS2_CAP%
+set CAR0=parked
+if defined E286_LS2_CAR0 if not "%E286_LS2_CAR0%"=="driven" (echo REFUSED: E286_LS2_CAR0 is "%E286_LS2_CAR0%": only driven, or unset for parked >> %O% & goto refused)
+if "%E286_LS2_CAR0%"=="driven" set CAR0=driven
+set WIN=--windowed 1280x720
+if defined E286_LS2_WINDOWED if not "%E286_LS2_WINDOWED%"=="none" (echo REFUSED: E286_LS2_WINDOWED is "%E286_LS2_WINDOWED%": only none, or unset for 1280x720 >> %O% & goto refused)
+if "%E286_LS2_WINDOWED%"=="none" set WIN=
+echo car 0: %CAR0%; window: %WIN% >> %O%
 if "%E286_LS2_DRY%"=="1" goto dryroots
 set ROOTS=
 set DRY=
@@ -54,12 +66,13 @@ set RF=%R:\=/%
 >> %R%.run.ini echo LAPS=1
 >> %R%.run.ini echo CAP_S=%CAP%
 >> %R%.run.ini echo STALL_S=30
+if "%CAR0%"=="driven" >> %R%.run.ini echo CAR0=driven
 type %R%.run.ini >> %O%
 echo == 1 snapshot >> %O%
 node %T%\tools\place286.js snapshot %R% %ROOTS% >> %O% 2>&1
 if errorlevel 1 goto end
 echo == 2 place (the spawn gate first, on the scratch lines; no track is placed) >> %O%
-node %T%\tools\place286.js place %R% %ROOTS% --app %T%\harness\e_l286_harness --car "%E286_LS2_CAR%" --scratch-profile "%E286_LS2_PROFILE%" --scratch-pit "%E286_LS2_PIT%" --run-ini %R%.run.ini --race "car1=b_d691_t180_ai,skin1=default,driver=E LS2 AI,laps=1,level=90,box=0,ai=1,track=%E286_LS2_ID%,layout=%E286_LS2_LAYOUT%" --windowed 1280x720 >> %O% 2>&1
+node %T%\tools\place286.js place %R% %ROOTS% --app %T%\harness\e_l286_harness --car "%E286_LS2_CAR%" --scratch-profile "%E286_LS2_PROFILE%" --scratch-pit "%E286_LS2_PIT%" --run-ini %R%.run.ini --race "car1=b_d691_t180_ai,skin1=default,driver=E LS2 AI,laps=1,level=90,box=0,ai=1,track=%E286_LS2_ID%,layout=%E286_LS2_LAYOUT%" %WIN% >> %O% 2>&1
 if errorlevel 1 (set PLACE_REFUSED=1& goto restore)
 echo == 3 while placed (must NOT be the same) >> %O%
 node %T%\tools\place286.js verify %R% %ROOTS% >> %O% 2>&1
@@ -68,7 +81,7 @@ node %T%\tools\launch286.js %DRY% %ROOTS% --scratch-profile "%E286_LS2_PROFILE%"
 echo launch exit %ERRORLEVEL% >> %O%
 if not "%E286_LS2_DRY%"=="1" goto restore
 echo == 4b DRY only: the simulated run on the copies (what AC does to his files) >> %O%
-node %S%\work\simrun.js %S%\dry\ac %S%\dry\doc >> %O% 2>&1
+node %S%\work\simrun.js %S%\dry\ac %S%\dry\doc %CAR0% >> %O% 2>&1
 :restore
 echo == 5 restore, then compare (must be the same) >> %O%
 node %T%\tools\place286.js restore %R% %ROOTS% >> %O% 2>&1

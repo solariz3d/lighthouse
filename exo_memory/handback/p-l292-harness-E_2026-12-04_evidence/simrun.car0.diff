@@ -1,0 +1,19 @@
+diff --git a/C:/consonance-scratch/e-ls2/work/car0-ev/simrun.js.before b/C:/consonance-scratch/e-ls2/work/simrun.js
+index ddd8d03..2848721 100644
+--- a/C:/consonance-scratch/e-ls2/work/car0-ev/simrun.js.before
++++ b/C:/consonance-scratch/e-ls2/work/simrun.js
+@@ -14,3 +14,14 @@ fs.writeFileSync(path.join(ac, 'cfg/e_n23_sim_added.ini'), '[SIM]\nA=1\n', { fla
+ fs.writeFileSync(path.join(ac, 'cache/e_n23_sim_added.bin'), 'x', { flag: 'wx' }); console.log('added cache/e_n23_sim_added.bin');
+ const log = path.join(doc, 'logs/log.txt'); if (fs.existsSync(log)) { fs.appendFileSync(log, 'simulated run\n'); console.log('appended Documents logs/log.txt'); }
+ fs.mkdirSync(path.join(doc, 'replay/temp'), { recursive: true }); fs.writeFileSync(path.join(doc, 'replay/temp/e_n23_sim.acreplay'), 'R', { flag: 'wx' }); console.log('added Documents replay/temp/e_n23_sim.acreplay');
++// L292 "Ruled 03:2x (2)", a third argument 'driven': he drives car 0, so AC also writes what a lap of his writes (inferred from what his
++// Documents hold, not seen in a run): his personal best, a ghost file of his, a telemetry file, and the laps and results in out/. The
++// names of his ghost files hold a track and his car, so only the folder kind is printed
++if (process.argv[4] === 'driven') {
++  const files = (d) => (fs.existsSync(d) ? fs.readdirSync(d, { recursive: true }).map((r) => path.join(d, r)).filter((f) => fs.statSync(f).isFile()).sort() : []);
++  fs.appendFileSync(path.join(doc, 'personalbest.ini'), '\n; a best lap of his in the simulated run\n'); console.log('driven: rewrote Documents personalbest.ini');
++  const ghost = files(path.join(doc, 'GhostCar'))[0];
++  if (ghost) { fs.appendFileSync(ghost, 'G'); console.log('driven: rewrote one Documents GhostCar file'); }
++  fs.mkdirSync(path.join(doc, 'ctelemetry'), { recursive: true }); fs.writeFileSync(path.join(doc, 'ctelemetry/e_sim_drive.tc'), 'T', { flag: 'wx' }); console.log('driven: added Documents ctelemetry/e_sim_drive.tc');
++  for (const f of ['out/laps.ini', 'out/race_out.json']) if (fs.existsSync(path.join(doc, f))) { fs.appendFileSync(path.join(doc, f), '\n'); console.log('driven: rewrote Documents ' + f); }
++}

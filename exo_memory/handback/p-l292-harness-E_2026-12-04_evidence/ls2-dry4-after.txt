@@ -1,0 +1,14 @@
+# ls2-dry4 (car 0 driven, DRY): what the restore moved out of the copies into the run folder's after/ before it put his copy back
+ac-added/cache/e_n23_sim_added.bin
+ac-added/cfg/e_n23_sim_added.ini
+ac-changed/cfg/assists.ini
+ac-changed/system/cfg/assetto_corsa.ini
+added/ctelemetry/e_sim_drive.tc
+added/replay/temp/e_n23_sim.acreplay
+changed/GhostCar/<track>/<his ghost file>
+changed/cfg/race.ini
+changed/cfg/replay.ini
+changed/logs/log.txt
+changed/out/laps.ini
+changed/out/race_out.json
+changed/personalbest.ini

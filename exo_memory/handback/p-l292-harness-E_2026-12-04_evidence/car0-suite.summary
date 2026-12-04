@@ -1,0 +1,9 @@
+# \# mutants: applied 19 / caught 19 / NOT APPLIED 0
+# \# contact mutants: applied 14 / caught 14 / NOT APPLIED 0
+# \# heat mutants: applied 5 / caught 5 / NOT APPLIED 0
+# \# rules mutants: applied 19 / caught 19 / NOT APPLIED 0
+# \# teleport mutants: applied 10 / caught 10 / NOT APPLIED 0
+# tests 222
+# pass 222
+# fail 0
+# skipped 0

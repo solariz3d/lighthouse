@@ -1,0 +1,509 @@
+TAP version 13
+# \# contact mutants: applied 8 / caught 7 / NOT APPLIED 6
+# Subtest: controlEndsInTheContactFrame
+ok 1 - controlEndsInTheContactFrame
+  ---
+  duration_ms: 563.7436
+  type: 'test'
+  ...
+# Subtest: run1EndsInTheContactFrame
+ok 2 - run1EndsInTheContactFrame
+  ---
+  duration_ms: 580.8111
+  type: 'test'
+  ...
+# Subtest: trackContactGoesOn
+ok 3 - trackContactGoesOn
+  ---
+  duration_ms: 580.5446
+  type: 'test'
+  ...
+# Subtest: unknownWithEnds
+ok 4 - unknownWithEnds
+  ---
+  duration_ms: 579.7471
+  type: 'test'
+  ...
+# Subtest: staleWithGoesOn
+ok 5 - staleWithGoesOn
+  ---
+  duration_ms: 552.4555
+  type: 'test'
+  ...
+# Subtest: callbackBetweenFramesEnds
+ok 6 - callbackBetweenFramesEnds
+  ---
+  duration_ms: 612.5647
+  type: 'test'
+  ...
+# Subtest: callbackTrackGoesOnUnknownEnds
+ok 7 - callbackTrackGoesOnUnknownEnds
+  ---
+  duration_ms: 1150.2483
+  type: 'test'
+  ...
+# Subtest: gateOffDoesNothing
+ok 8 - gateOffDoesNothing
+  ---
+  duration_ms: 571.8725
+  type: 'test'
+  ...
+# Subtest: drivenControlLogsAndGoesOn
+not ok 9 - drivenControlLogsAndGoesOn
+  ---
+  duration_ms: 616.9056
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\contact693.test.js:238:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    onCarCollision(0)@0.000;start@262.200;pause(true)@263.457;shutdown@263.457
+    [32m+ actual[39m [31m- expected[39m
+    
+    [39m  [
+    [32m+[39m   [
+    [32m+[39m     '263.457'
+    [32m+[39m   ],
+    [32m+[39m   [
+    [32m+[39m     '263.457'
+    [32m+[39m   ],
+    [32m+[39m   2
+    [31m-[39m   [],
+    [31m-[39m   [],
+    [31m-[39m   0
+    [39m  ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+    1:
+    2: 0
+  actual:
+    0:
+      0: '263.457'
+    1:
+      0: '263.457'
+    2: 2
+  operator: 'deepStrictEqual'
+  stack: |-
+    logsAndGoesOn (C:\consonance-scratch\e-ls2\repo\harness\tools\contact693.test.js:163:10)
+    drivenControlLogsAndGoesOn (C:\consonance-scratch\e-ls2\repo\harness\tools\contact693.test.js:202:42)
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\contact693.test.js:238:67)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: drivenRun1LogsAndGoesOn
+not ok 10 - drivenRun1LogsAndGoesOn
+  ---
+  duration_ms: 613.0928
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\contact693.test.js:238:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    onCarCollision(0)@0.000;start@11.400;pause(true)@12.447;shutdown@12.447
+    [32m+ actual[39m [31m- expected[39m
+    
+    [39m  [
+    [32m+[39m   [
+    [32m+[39m     '12.447'
+    [32m+[39m   ],
+    [32m+[39m   [
+    [32m+[39m     '12.447'
+    [32m+[39m   ],
+    [32m+[39m   2
+    [31m-[39m   [],
+    [31m-[39m   [],
+    [31m-[39m   0
+    [39m  ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+    1:
+    2: 0
+  actual:
+    0:
+      0: '12.447'
+    1:
+      0: '12.447'
+    2: 2
+  operator: 'deepStrictEqual'
+  stack: |-
+    logsAndGoesOn (C:\consonance-scratch\e-ls2\repo\harness\tools\contact693.test.js:163:10)
+    drivenRun1LogsAndGoesOn (C:\consonance-scratch\e-ls2\repo\harness\tools\contact693.test.js:203:39)
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\contact693.test.js:238:67)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: drivenCallbackLogs
+not ok 11 - drivenCallbackLogs
+  ---
+  duration_ms: 610.3114
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\contact693.test.js:238:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    onCarCollision(0)@0.000;start@262.200;pause(true)@263.457;shutdown@263.457
+    [32m+ actual[39m [31m- expected[39m
+    
+    [39m  [
+    [32m+[39m   [
+    [32m+[39m     '263.457'
+    [32m+[39m   ],
+    [32m+[39m   [
+    [32m+[39m     '263.457'
+    [32m+[39m   ]
+    [31m-[39m   [],
+    [31m-[39m   []
+    [39m  ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+    1:
+  actual:
+    0:
+      0: '263.457'
+    1:
+      0: '263.457'
+  operator: 'deepStrictEqual'
+  stack: |-
+    drivenCallbackLogs (C:\consonance-scratch\e-ls2\repo\harness\tools\contact693.test.js:207:12)
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\contact693.test.js:238:67)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: drivenHeldContactLoggedOnce
+not ok 12 - drivenHeldContactLoggedOnce
+  ---
+  duration_ms: 548.9768
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\contact693.test.js:238:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    [32m+ actual[39m [31m- expected[39m
+    
+    [39m  [
+    [39m    [
+    [32m+[39m     'contact_abort',
+    [31m-[39m     'contact',
+    [39m      '263.457'
+    [39m    ],
+    [31m-[39m   [
+    [31m-[39m     'contact_end',
+    [31m-[39m     '263.602'
+    [31m-[39m   ]
+    [39m  ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      0: 'contact'
+      1: '263.457'
+    1:
+      0: 'contact_end'
+      1: '263.602'
+  actual:
+    0:
+      0: 'contact_abort'
+      1: '263.457'
+  operator: 'deepStrictEqual'
+  stack: |-
+    drivenHeldContactLoggedOnce (C:\consonance-scratch\e-ls2\repo\harness\tools\contact693.test.js:218:12)
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\contact693.test.js:238:67)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: drivenTrackNotLogged
+ok 13 - drivenTrackNotLogged
+  ---
+  duration_ms: 573.3358
+  type: 'test'
+  ...
+# Subtest: parkedUnlessExactlyDriven
+not ok 14 - parkedUnlessExactlyDriven
+  ---
+  duration_ms: 551.2028
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\contact693.test.js:238:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    CAR0=undefined: onCarCollision(0)@0.000;start@262.200;pause(true)@263.457;shutdown@263.457
+    [32m+ actual[39m [31m- expected[39m
+    
+    [39m  [
+    [39m    [
+    [39m      '263.457'
+    [39m    ],
+    [32m+[39m   undefined,
+    [31m-[39m   'parked',
+    [39m    0
+    [39m  ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      0: '263.457'
+    1: 'parked'
+    2: 0
+  actual:
+    0:
+      0: '263.457'
+    2: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    parkedUnlessExactlyDriven (C:\consonance-scratch\e-ls2\repo\harness\tools\contact693.test.js:228:14)
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\contact693.test.js:238:67)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: drivenSpawnCheckStays
+ok 15 - drivenSpawnCheckStays
+  ---
+  duration_ms: 546.8802
+  type: 'test'
+  ...
+# Subtest: seeded fault turns controlEndsInTheContactFrame red: AC is closed on the next frame, not this one
+ok 16 - seeded fault turns controlEndsInTheContactFrame red: AC is closed on the next frame, not this one
+  ---
+  duration_ms: 500.0556
+  type: 'test'
+  ...
+# Subtest: seeded fault turns controlEndsInTheContactFrame red: the sim is not paused
+ok 17 - seeded fault turns controlEndsInTheContactFrame red: the sim is not paused
+  ---
+  duration_ms: 569.5642
+  type: 'test'
+  ...
+# Subtest: seeded fault turns run1EndsInTheContactFrame red: the end line keeps the old reason
+ok 18 - seeded fault turns run1EndsInTheContactFrame red: the end line keeps the old reason
+  ---
+  duration_ms: 510.3166
+  type: 'test'
+  ...
+# Subtest: seeded fault turns callbackBetweenFramesEnds red: the latch is never read
+ok 19 - seeded fault turns callbackBetweenFramesEnds red: the latch is never read
+  ---
+  duration_ms: 514.552
+  type: 'test'
+  ...
+# Subtest: seeded fault turns callbackBetweenFramesEnds red: no callback on car 0
+ok 20 - seeded fault turns callbackBetweenFramesEnds red: no callback on car 0
+  ---
+  duration_ms: 522.9983
+  type: 'test'
+  ...
+# Subtest: seeded fault turns callbackTrackGoesOnUnknownEnds red: an unreadable collidedWith in the callback is the track
+ok 21 - seeded fault turns callbackTrackGoesOnUnknownEnds red: an unreadable collidedWith in the callback is the track
+  ---
+  duration_ms: 998.5998
+  type: 'test'
+  ...
+# Subtest: seeded fault turns trackContactGoesOn red: the check reads car 1, not car 0
+ok 22 - seeded fault turns trackContactGoesOn red: the check reads car 1, not car 0
+  ---
+  duration_ms: 521.6662
+  type: 'test'
+  ...
+# Subtest: seeded fault turns drivenControlLogsAndGoesOn red: car 0 driven still aborts
+not ok 23 - seeded fault turns drivenControlLogsAndGoesOn red: car 0 driven still aborts
+  ---
+  duration_ms: 0.2513
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\contact693.test.js:259:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\contact693.test.js:261:47)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: seeded fault turns parkedUnlessExactlyDriven red: any word but parked reads as driven
+not ok 24 - seeded fault turns parkedUnlessExactlyDriven red: any word but parked reads as driven
+  ---
+  duration_ms: 0.07
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\contact693.test.js:259:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\contact693.test.js:261:47)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: seeded fault turns drivenHeldContactLoggedOnce red: a contact logged every frame, not at its onset
+not ok 25 - seeded fault turns drivenHeldContactLoggedOnce red: a contact logged every frame, not at its onset
+  ---
+  duration_ms: 0.0445
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\contact693.test.js:259:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\contact693.test.js:261:47)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: seeded fault turns drivenRun1LogsAndGoesOn red: no end of a contact
+not ok 26 - seeded fault turns drivenRun1LogsAndGoesOn red: no end of a contact
+  ---
+  duration_ms: 0.047
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\contact693.test.js:259:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\contact693.test.js:261:47)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: seeded fault turns drivenCallbackLogs red: the callback not read with car 0 driven
+not ok 27 - seeded fault turns drivenCallbackLogs red: the callback not read with car 0 driven
+  ---
+  duration_ms: 0.0437
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\contact693.test.js:259:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\contact693.test.js:261:47)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: seeded fault turns drivenSpawnCheckStays red: the spawn check skipped with car 0 driven
+not ok 28 - seeded fault turns drivenSpawnCheckStays red: the spawn check skipped with car 0 driven
+  ---
+  duration_ms: 509.2604
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\contact693.test.js:259:3'
+  failureType: 'testCodeFailure'
+  error: 'not caught: the spawn check skipped with car 0 driven'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\contact693.test.js:266:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: seeded fault turns drivenControlLogsAndGoesOn red: the header always says parked
+not ok 29 - seeded fault turns drivenControlLogsAndGoesOn red: the header always says parked
+  ---
+  duration_ms: 0.0926
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\contact693.test.js:259:3'
+  failureType: 'testCodeFailure'
+  error: 'NOT APPLIED (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\contact693.test.js:261:47)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: mutation tally
+not ok 30 - mutation tally
+  ---
+  duration_ms: 0.7008
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-ls2\\repo\\harness\\tools\\contact693.test.js:269:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    6 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 6
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-ls2\repo\harness\tools\contact693.test.js:269:158)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 17
+# fail 13
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13988.5829
