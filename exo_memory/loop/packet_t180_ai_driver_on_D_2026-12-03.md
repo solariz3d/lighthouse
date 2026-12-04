@@ -523,3 +523,20 @@ NEXT: chair sends B the carout-air amendment to §7 now; C reads it when B rings
 - Named for the run's report: at an R outside {0.5, 1, 1.5, 2} the steer can exceed 1, and what AC does with that is unread.
 OUTPUT → NEXT: unchanged — C reads the build, then the air run.
 NEXT: chair sends C now: read carout-air (clone 7ecf7e64, script f9db3315 in final141air) against §7; then the L-S4 air run (E+B+C) when C rings the read and acs.exe and CM are 0.
+
+## Collated 20:2x: C's read of `carout-air` (`handback/p-d693-p4-airread-C_2026-12-03.md` at 54b9d7c83, git-blob 44de7ebd) and E's staging (`handback/p-d693-p4-airrun-E_2026-12-03.md` at e371a9b66: registered and staged, the dry cycle clean, not launched)
+- **All five §7 items match the build**, read line by line in the built script f9db3315: rule 2's sign through R, no brake, rule 3 neutral, R logged, the kick cure kept. The roll, roll-rate, bank and pitch-rate signs agree.
+- **C's stop: the air steer also feeds the AI's own steering.** `Opponent:update` passes the same steer to `updateSteer` (front wheels up to 108°; the rear through a drift PID with no integral limit and no loop closed in the air) and to `ac.overrideCarState('steer', …)` (unclamped, up to ±90 at R 180).
+  - So the PID's integral winds up in the flight, and the rear wheels land turned. C's sim: up to 58° on jump 1 with no disturbance, up to 78° with it, and up to 67° on jump 2.
+  - No registered line reads it, but it acts exactly at contact.
+- **Named, not stops (C §2.2):**
+  - the front wheels' own gyro on `Data.steer`, which L1 absorbs;
+  - R outside the LUT;
+  - the head's suspension lift;
+  - B's §6 timing.
+
+## Ruled 20:2x
+- **C's cure, adopted:** while the driver is in a flight (209 = 4), `updateSteer` and `overrideCarState('steer', …)` get 0. `Data.steer` keeps s × 90 × R / 180 for the couple. B builds it test first: in the air the rear PID's integral and the front angle stay at the control record's values while the couple steer runs; seeds for each of the two paths. C re-reads that diff only.
+- **Then E re-stages with the new script sha, amends the car line, and launches** the L-S4 air run as registered at e371a9b66.
+OUTPUT → NEXT: changed — a contact-time yaw kick is caught before the run, and its cure is one line.
+NEXT: chair sends B now: C's cure, test first, as carout-air (same folder, new sha); C re-reads the diff when B rings; E re-stages and launches the L-S4 air run when C's re-read is clean and acs.exe and CM are 0.
