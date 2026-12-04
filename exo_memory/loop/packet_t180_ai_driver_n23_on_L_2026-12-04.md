@@ -192,3 +192,20 @@ NEXT: chair sends B its §3 now; C reads the amended cases when B rings; E launc
 
 OUTPUT → NEXT: changed — two more tests needed only the module line, and the old seeds retire with the rule they tested; the run still waits on seeds_air and C's read.
 NEXT: chair sends B §3.1-§3.3 and C the read of B §1 when this ring lands; E launches run 2 when both are green
+
+## Collated 02:3x (L): run 2 (E `p-l291-run2-E` 6ddfcf7f; B `p-l291-stab-holds-B` 91068bcf; C `p-l291-stabilizer-fit-C` 0872ae26; A `p-l291-run2-score-A` abe3fe49; all read)
+- **The wing did not fly at −2.** Two fits agree: C's, and A's own code, which reproduces C's run-1 trim to 0.15°. The trim moved +7.9 to +10.4° from run 1, which puts N at about −4.4 to −6.4 (A) or −5.2 to −8.5 (C). The car logged −5 (`ac.getSetupValue('WING_1')`), while aero.ini says −2. Where −5 comes from is not found without his tunes (B stopped there).
+- **Run 2 never reached #3** (furthest row 4,299). On all six #1 flights the nose swung past +5.6 (+7.0 to +8.1° at ~0.3 s, the jet at 0). The car flew 4.5-5.2 m under its lip, nose-down 12-14°, and met #1's far edge about 1 m under its top at +0.8 s. Five of six flights ended in body contact. Run 1, at 6, floated long over the same gap.
+  - So the stabilizer moves the flight a lot, both ways, and −2 sits between the two runs. The plan is not refuted; it is untested.
+- **The teleport works as built:** 3 of 3 within 0.005 s, put back within 0.007 s, then spent. B's falsifier did not fire.
+- **Registered lines:** H1-H3 have no valid pass. C's degenerating item 4 fires as worded ("no valid pass at all"). L0 FAILS: the wing was not at the registered value. The run did not test the hold at −2.
+
+## Ruled 02:3x (L): run 3, with the wing pinned and checked before the run
+1. **B pins the wing in the AI car's own copy** so no setup can move it: `setup.ini` [WING_1] MIN = MAX = DEFAULT = −2 (inferred to clamp; the check below decides). B also adds one log line at the car's start giving `ac.getSetupValue('WING_1')`. His car and his tunes are untouched and unopened.
+2. **E, a check launch first:** open AC with run 3's exact inputs, read the start line, and quit. Go only if it reads −2. If not, stop and ring: the source of −5 is then the question, and it goes to him.
+3. **Then run 3** with run 2's inputs and the pinned car. Same gates; AC at will (his 01:59); one line at the launch.
+4. **C re-registers for run 3 before it:** run 2's lines, plus #1, which is not a registered jump but is where run 2 broke. The line for #1: the car clears #1's far edge, and alpha's peak after the lip is written down in advance from C's sim at −2, with the record's +1° larger swing (A §2, C §0.6) named.
+5. **Scoring as before:** A first, at no stake; then C; B the guards.
+
+OUTPUT → NEXT: changed — the wing flew the wrong value, so run 3 pins it and proves the pin before it counts.
+NEXT: chair dispatches B (pin + start line) and C (run 3's lines) when this ring lands; E's check launch when B rings
