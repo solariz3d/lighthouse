@@ -223,3 +223,5 @@ stay on the laptop only. State: `loop/handoff_t180_2026-12-02-L.md`, "2026-12-03
 - 2026-12-03 13:40 (D): "but see then this makes me think, we have to make you understand what jumps require a jump jack and which ones dont. and that also depends on what flight stablizer you should run as well. And it is a tricky equation because some tracks dont require you to jump jack, or you can use more downforce then have to use it, but then some tracks let you get away with the more downforce. IDK it is tricky and we will most likely need to do more testing on desktop soon with a new tool that can measure my jump jack presses when i practice on each" / "each track to gain the measurements we need"
 
 - **13:52 (D), his word on P7, the practice recorder:** "yes but no testing for me as i should be sleeeping". Install yes; no test session asked of him tonight. It is proven when he next practises.
+
+- 2026-12-04 01:59 (L), his word on AC runs: "you can open assetto when ever if you need to test it". Read as: the AI-driver runs may launch AC on L without waiting for him at the screen; the run gates (tasklist, his car in a pit box, abort on contact, settings restore) stay.
