@@ -34,3 +34,14 @@ NEXT: E fixes its map line when this ring lands; E's check launch when B, P and 
 - **A, in the score,** reads car 0's distance to car 1 at each of car 1's lips, so that a draft or a blocked line is seen.
 
 NEXT: E lists the car-0 gates and their run-6 form when this ring lands; the librarian tells him when the check launch is green
+
+## Ruled 03:3x (L): P's profile (`handback/p-l292-ls2-profile-P_2026-12-04.md`, git-blob ae06a843, read §0, §2, §3)
+- **His lap:** 27 Aug, 89.235 s, closes 0.79 m, clean.
+  - **His jump:** lip 452.9 km/h, path pitch 9.40°, alpha 0.52-2.89° to 0.4 s before contact, air 1.43 s.
+  - He jacks on all six passes, all four jacks, 0.045-0.06 s before the lip, adding 4.09-6.25 m/s of kick.
+- **The file: `--landing 1`** (`ls2_landing1_L.csv`, d5077266…). It mirrors N2-3's runup rule: the recipe's landing station reads his flight's arc as a crest and brakes the run-up to 419, under his lip floor. The rule is named, off by default, and gives 0 rows with holds 0.
+- **The cap, as on N2-3 (4b):** P builds the landing-1 file capped at his own speed row by row, with its twin, before the run. With him driving alongside, the AI then runs at his pace, not over it.
+- **Skill:** the rule gives 46.291 / 89.235 = 0.519, **rounded down to 0.05 → 0.50** (not P's 0.52, not N2-3's 0.65). E carries 0.50 in the sweep file.
+- **The jack is the known difference:** the AI leaves the lip without his 4-6 m/s of vertical kick. C's registration names what that costs in height at the landing.
+
+NEXT: P builds the capped landing-1 pair when this ring lands; C uses the capped file and skill 0.50 in its registration
