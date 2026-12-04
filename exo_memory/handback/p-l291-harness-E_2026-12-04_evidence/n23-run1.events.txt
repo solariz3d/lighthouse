@@ -1,0 +1,16 @@
+# node -e over read286.readRecord(runs/n23-run1/rec): event counts, the stall/end lines, car 0 movement
+{"spawn car0":1,"takeoff car1":220,"landing car1":220,"start_try car-1":1,"stall car0":1,"stall car1":6,"started car-1":1,"stall_end car1":5,"collision car1":184,"end car-1":1}
+11.015 [33m0[39m stall moved_m=0.000
+11.015 [33m1[39m stall moved_m=0.576
+13.017 [33m1[39m stall_end stalled_s=12.020
+84.154 [33m1[39m stall moved_m=0.590
+87.159 [33m1[39m stall_end stalled_s=13.027
+387.743 [33m1[39m stall moved_m=0.594
+391.751 [33m1[39m stall_end stalled_s=14.030
+467.884 [33m1[39m stall moved_m=0.620
+472.896 [33m1[39m stall_end stalled_s=15.024
+664.253 [33m1[39m stall moved_m=19.288
+681.293 [33m1[39m stall_end stalled_s=27.053
+694.314 [33m1[39m stall moved_m=19.388
+714.299 [33m-1[39m end reason=stalled
+car0 samples [33m7052[39m moved m 0.00

@@ -1,0 +1,5 @@
+header source: s_m,x,y,z,speed_kmh,floor_kmh,ceiling_kmh,air,holds,bank_deg
+header twin:   s_m,x,y,z,speed_kmh,floor_kmh,ceiling_kmh,air,holds
+lines compared 32218 (header + 32217 rows), differing 0
+source sha256 5848418e241aab4ffe5baac7f5f1e1f997d9af48821220cd90dc0393237cd40c
+twin   sha256 32c0073373cce41a84a251faeb2bd7e3ba81ed958c8259819c7b61d83af1d8fe

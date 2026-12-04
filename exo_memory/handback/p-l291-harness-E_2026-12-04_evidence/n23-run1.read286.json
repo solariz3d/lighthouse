@@ -1,0 +1,1129 @@
+{
+  "run": "E_N23_n23-run1",
+  "chunks": 144,
+  "end": "stalled",
+  "started": true,
+  "start_tries": 1,
+  "ai_line": "false",
+  "cars": [
+    {
+      "car": 1,
+      "id": "b_d691_t180_ai",
+      "driver": "E N23 AI",
+      "level": 0.81,
+      "aggr": 0,
+      "laps_asked": 1,
+      "laps_done": 0,
+      "completion": 0,
+      "lap_s": [],
+      "spread_after_1": null,
+      "stalls": 6,
+      "offroads": [],
+      "jumps": [
+        {
+          "takeoff_kmh": 1.47,
+          "air_s": 0,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 1.27,
+          "air_s": 0.089,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 0.261,
+          "air_s": 0.041,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 297.088,
+          "air_s": 0.857,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 288.226,
+          "air_s": 1.508,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 219.203,
+          "air_s": 2.102,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 352.88,
+          "air_s": 0.017,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 353.698,
+          "air_s": 0.004,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 235.724,
+          "air_s": 0.076,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 245.633,
+          "air_s": 1.28,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 302.176,
+          "air_s": 0.046,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 391.129,
+          "air_s": 0.038,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 369.624,
+          "air_s": 1.974,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 195.128,
+          "air_s": 0.05,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 198.858,
+          "air_s": 1.62,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 569.13,
+          "air_s": 1.817,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 303.206,
+          "air_s": 2.575,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 46.447,
+          "air_s": 3.364,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 42.887,
+          "air_s": 5.041,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 59.891,
+          "air_s": 0,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 296.973,
+          "air_s": 0.847,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 272.372,
+          "air_s": 1.643,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 196.004,
+          "air_s": 2.155,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 354.171,
+          "air_s": 0.021,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 239.538,
+          "air_s": 0.067,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 241.221,
+          "air_s": 1.38,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 310.184,
+          "air_s": 0.025,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 370.44,
+          "air_s": 1.97,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 246.027,
+          "air_s": 0.042,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 208.772,
+          "air_s": 1.715,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 553.26,
+          "air_s": 1.827,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 385.186,
+          "air_s": 0.557,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 350.788,
+          "air_s": 0.076,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 345.587,
+          "air_s": 0.004,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 346.358,
+          "air_s": 0.008,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 352.535,
+          "air_s": 0,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 352.545,
+          "air_s": 2.527,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 335.268,
+          "air_s": 0.063,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 249.305,
+          "air_s": 5.678,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 38.27,
+          "air_s": 2.646,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 18.909,
+          "air_s": 0.039,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 32.219,
+          "air_s": 0.101,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 46.101,
+          "air_s": 0.218,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 52.266,
+          "air_s": 0.017,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 65.009,
+          "air_s": 0.117,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 68.77,
+          "air_s": 0.017,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 246.504,
+          "air_s": 0.88,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 314.958,
+          "air_s": 0.004,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 315.956,
+          "air_s": 0.046,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 299.536,
+          "air_s": 2.437,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 398.651,
+          "air_s": 0.721,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 227.22,
+          "air_s": 0.021,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 226.948,
+          "air_s": 0.013,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 315.832,
+          "air_s": 3.757,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 299.541,
+          "air_s": 0.046,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 286.736,
+          "air_s": 0.089,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 285.931,
+          "air_s": 0.126,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 282.873,
+          "air_s": 1.048,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 307.783,
+          "air_s": 0.05,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 292.544,
+          "air_s": 0.101,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 281.738,
+          "air_s": 0.114,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 266.207,
+          "air_s": 0.097,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 257.154,
+          "air_s": 0.063,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 413.883,
+          "air_s": 1.256,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 301.386,
+          "air_s": 0.088,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 300.471,
+          "air_s": 0.021,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 309.434,
+          "air_s": 0.025,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 288.406,
+          "air_s": 0.092,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 276.666,
+          "air_s": 2.027,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 267.952,
+          "air_s": 0.109,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 269.028,
+          "air_s": 0.067,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 242.62,
+          "air_s": 0.004,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 241.763,
+          "air_s": 0.004,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 431.945,
+          "air_s": 4.619,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 436.182,
+          "air_s": 0.025,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 73.769,
+          "air_s": 0.008,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 69.727,
+          "air_s": 0.008,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 67.347,
+          "air_s": 0.133,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 68.197,
+          "air_s": 0.118,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 67.659,
+          "air_s": 0.017,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 59.47,
+          "air_s": 0.156,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 56.573,
+          "air_s": 0.004,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 33.455,
+          "air_s": 0.185,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 39.614,
+          "air_s": 0.197,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 14.821,
+          "air_s": 0.172,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 11.708,
+          "air_s": 0.042,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 6.81,
+          "air_s": 0.239,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 5.809,
+          "air_s": 0.017,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 4.984,
+          "air_s": 0.088,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 7.441,
+          "air_s": 0,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 7.568,
+          "air_s": 0,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 8.811,
+          "air_s": 0.004,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 102.797,
+          "air_s": 0.061,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 109.446,
+          "air_s": 2.913,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 237.028,
+          "air_s": 3.893,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 465.183,
+          "air_s": 0.067,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 415.355,
+          "air_s": 0.101,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 364.889,
+          "air_s": 0.109,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 318.192,
+          "air_s": 0.084,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 296.156,
+          "air_s": 0.034,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 437.996,
+          "air_s": 1.734,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 407.547,
+          "air_s": 0.151,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 290.293,
+          "air_s": 0.05,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 293.031,
+          "air_s": 0.021,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 293.725,
+          "air_s": 0,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 261.13,
+          "air_s": 0.004,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 211.962,
+          "air_s": 0.101,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 220.658,
+          "air_s": 0.118,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 227.337,
+          "air_s": 0.113,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 239.874,
+          "air_s": 0.021,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 327.807,
+          "air_s": 0.059,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 331.972,
+          "air_s": 0.063,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 328.3,
+          "air_s": 0.039,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 472.973,
+          "air_s": 1.313,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 351.6,
+          "air_s": 0.004,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 311.194,
+          "air_s": 0.004,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 309.636,
+          "air_s": 0.004,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 308.17,
+          "air_s": 0,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 290.802,
+          "air_s": 2.384,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 302.001,
+          "air_s": 3.852,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 335.486,
+          "air_s": 1.232,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 351.299,
+          "air_s": 2.523,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 287.45,
+          "air_s": 0.084,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 279.919,
+          "air_s": 1.06,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 343.976,
+          "air_s": 1.942,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 341.446,
+          "air_s": 0.076,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 351.71,
+          "air_s": 0.446,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 355.291,
+          "air_s": 0.059,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 363.075,
+          "air_s": 0.05,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 264.304,
+          "air_s": 0.884,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 230.183,
+          "air_s": 0.029,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 223.526,
+          "air_s": 0.08,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 225.252,
+          "air_s": 0.101,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 219.184,
+          "air_s": 0.088,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 202.974,
+          "air_s": 0.063,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 198.811,
+          "air_s": 0.004,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 428.088,
+          "air_s": 0.69,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 539.922,
+          "air_s": 2.978,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 504.801,
+          "air_s": 0.004,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 356.911,
+          "air_s": 0.008,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 147.918,
+          "air_s": 0.034,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 106.618,
+          "air_s": 3.937,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 5.48,
+          "air_s": 0.08,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 6.053,
+          "air_s": 0.025,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 12.659,
+          "air_s": 0.059,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 9.824,
+          "air_s": 0.639,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 59.874,
+          "air_s": 0,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 296.871,
+          "air_s": 0.845,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 290.103,
+          "air_s": 1.558,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 229.745,
+          "air_s": 2.006,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 249.329,
+          "air_s": 1.411,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 313.429,
+          "air_s": 0.017,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 370.611,
+          "air_s": 1.99,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 244.496,
+          "air_s": 0.013,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 217.528,
+          "air_s": 1.703,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 547.678,
+          "air_s": 1.8,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 396.448,
+          "air_s": 0.296,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 341.98,
+          "air_s": 2.141,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 239.384,
+          "air_s": 2.216,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 146.1,
+          "air_s": 3.946,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 89.23,
+          "air_s": 6.342,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 296.66,
+          "air_s": 0.847,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 264.327,
+          "air_s": 1.697,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 192.79,
+          "air_s": 2.174,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 253.29,
+          "air_s": 0.118,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 260.248,
+          "air_s": 1.27,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 309.593,
+          "air_s": 0.042,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 378.327,
+          "air_s": 0.039,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 353.826,
+          "air_s": 1.89,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 211.383,
+          "air_s": 1.725,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 556.709,
+          "air_s": 1.821,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 369.288,
+          "air_s": 0.244,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 373.084,
+          "air_s": 0.017,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 337.863,
+          "air_s": 0.105,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 336.397,
+          "air_s": 1.411,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 256.013,
+          "air_s": 0.021,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 256.11,
+          "air_s": 0.719,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 310.11,
+          "air_s": 0.008,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 311.286,
+          "air_s": 0.076,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 304.741,
+          "air_s": 2.363,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 411.553,
+          "air_s": 0.677,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 233.182,
+          "air_s": 0.008,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 237.906,
+          "air_s": 0.008,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 299.208,
+          "air_s": 0,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 300.404,
+          "air_s": 0.004,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 332.918,
+          "air_s": 3.561,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 314.725,
+          "air_s": 0.08,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 284.401,
+          "air_s": 0.034,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 270.274,
+          "air_s": 0.071,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 268.328,
+          "air_s": 0.114,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 259.382,
+          "air_s": 1.165,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 303.952,
+          "air_s": 0.11,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 301.462,
+          "air_s": 0.131,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 289.364,
+          "air_s": 0.106,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 275.739,
+          "air_s": 0.071,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 403.448,
+          "air_s": 0.029,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 383.976,
+          "air_s": 1.396,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 310.189,
+          "air_s": 0.021,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 343.069,
+          "air_s": 0.084,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 321.268,
+          "air_s": 1.984,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 274.373,
+          "air_s": 0.097,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 271.898,
+          "air_s": 0.063,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 444.852,
+          "air_s": 6.376,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 501.706,
+          "air_s": 0,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 327.718,
+          "air_s": 0,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 325.39,
+          "air_s": 0.092,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 322.311,
+          "air_s": 0.042,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 268.916,
+          "air_s": 5.781,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 27.755,
+          "air_s": 0.329,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 15.366,
+          "air_s": 0.763,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 11.526,
+          "air_s": 2.322,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 22.869,
+          "air_s": 0.033,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 18.974,
+          "air_s": 0.063,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 17.955,
+          "air_s": 0.013,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 19.346,
+          "air_s": 0.021,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 18.02,
+          "air_s": 0.239,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 21.578,
+          "air_s": 3.288,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 12.378,
+          "air_s": 0.029,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 12.146,
+          "air_s": 0,
+          "on_road": true
+        },
+        {
+          "takeoff_kmh": 11.57,
+          "air_s": 0,
+          "on_road": true
+        }
+      ],
+      "neutral_throttle": 0,
+      "collisions": 184,
+      "samples": 7052
+    }
+  ]
+}
