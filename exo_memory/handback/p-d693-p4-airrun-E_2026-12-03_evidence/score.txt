@@ -1,0 +1,11 @@
+# command: node scoresafety.js air d693-air.out  (in C:/consonance-scratch/e-d693/p4)
+end: t 121.085 reason=stalled
+contact_abort lines: 0
+last S line t 121.054, last A line t 121.085
+chunks 26; the last, rec_0025.tsv, written 2026-12-04T03:09:48.060Z
+acs.exe started pid 14700 at 2026-12-04T03:07:40.067Z
+acs.exe exited code 0 at 2026-12-04T03:09:48.473Z; from the last chunk's write to the exit: 0.413 s
+launcher: no RUN ABORTED line; launch exit 0
+collision events: car 0 0 (with an AI car's in the same frame: 0); car 1 1791
+drive-off 1: t 37.413, 209 5 -> 6, held in 5 for 2.27 s; over the 0.5 s before (254 A lines): max |roll| 0.16 deg, max |pitch| 0.01 deg, max roll rate 13.0 deg/s, max pitch rate 0.5 deg/s, speed 0.25 km/h
+drive-offs (209 leaving 5 on the A lines): 1; 209 = 5 seen on 1157 A lines

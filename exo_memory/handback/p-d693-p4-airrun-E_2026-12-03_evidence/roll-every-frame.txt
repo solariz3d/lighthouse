@@ -1,0 +1,4 @@
+# command (in C:/consonance-scratch/e-d693/p4): node -e over air/rec, car 1's A lines with 209 = 4 in each flight's window: frames, max |roll|, roll range
+window 25.3 - 26.6 frames 626 max|roll| 17.05 roll range -17.05 2.19
+window 52.3 - 53.5 frames 607 max|roll| 16.09 roll range -16.09 -3.10
+window 82.2 - 84.6 frames 1274 max|roll| 2.82 roll range -2.82 0.19

@@ -1,0 +1,6 @@
+# command: sha256sum cars/air/<car>/data/script_opponent.lua and air/removed/car/data/script_opponent.lua; settings copies; the last chunk's write time and its last line (the A line before it, which holds coordinates, left out)
+b6926231178fb81f3dafa14f8d993ca9aeb6621c2ca6b49c9dc5c81986f79a10 *C:/consonance-scratch/e-d693/cars/air/<car>/data/script_opponent.lua
+b6926231178fb81f3dafa14f8d993ca9aeb6621c2ca6b49c9dc5c81986f79a10 *air/removed/car/data/script_opponent.lua
+198
+ 178090 2026-12-03 21:09:48.060082800 -0600 air/rec/rec_0025.tsv
+E	121.085	-1	end	0	0	0	0	0	reason=stalled

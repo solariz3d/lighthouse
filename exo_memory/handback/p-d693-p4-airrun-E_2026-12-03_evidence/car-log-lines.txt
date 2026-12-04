@@ -1,0 +1,29 @@
+# command: grep 'T-180 local AI' air/after/changed/logs/custom_shaders_patch.log  (the run's own CSP log, copied out at restore)
+   1686  6270 ✅ [Lua: car_cphys] T-180 local AI: drives by the speed profile from car data t180_profile_<L-S4 folder>.csv (10534 rows, closed, skill 0.55)
+   168b  6270 ✅ [Lua: car_cphys] T-180 local AI: pit line from car data t180_pit_<L-S4 folder>.csv (62 rows)
+   168b  6270 ✅ [Lua: car_cphys] T-180 local AI: pace sweep from car data t180_pace_sweep.txt: base 0.55, step 0.05, max 0.55 (the AI level alone gives 0.77)
+   168b  6270 ✅ [Lua: car_cphys] T-180 local AI: pace sweep, lap 1, skill 0.55
+   168b  6270 ✅ [Lua: car_cphys] T-180 local AI: steering range R 3 from STEERING_RANGE (nil: false); the air steer writes s x 90 x R / 180
+   412a  465c ✅ [Lua: car_cphys] T-180 local AI: released in gear 6 at 0.00 s after the start
+   412a  465c ✅ [Lua: car_cphys] T-180 local AI: leaves its box along the pit line, from pit row 6 (0.0 m off it) to the merge at row 43
+   4b80  465c ✅ [Lua: car_cphys] T-180 local AI: merged from the pit line at pit row 43
+   7ae1  6270 ✅ [Lua: car_cphys] T-180 local AI: flick -0.010 from 18.4 m before the lip at row 689, 333 km/h
+   7b9b  6270 ✅ [Lua: car_cphys] T-180 local AI: air control from row 688: landing row 799, 1.169 s to it, slope -7.65 deg, bank -39.63 deg (rays); steering range 3
+   8015  6270 ✅ [Lua: car_cphys] T-180 local AI: flight from row 688 ended at row 797 after 1.15 s, contact
+   8027  6270 ✅ [Lua: car_cphys] T-180 local AI: air control from row 798: landing row 799, 0.026 s to it, slope -7.65 deg, bank -5.12 deg (stored); steering range 3
+   80ed  465c ✅ [Lua: car_cphys] T-180 local AI: flight from row 798 ended at row 801 after 0.20 s, contact
+   8d17  465c ✅ [Lua: car_cphys] T-180 local AI: stuck (slow) at row 802; towing to row 802
+   a1b1  465c ✅ [Lua: car_cphys] T-180 local AI: tow ended at row 802, the car was put back by the game
+   a1b1  465c ✅ [Lua: car_cphys] T-180 local AI: put back by the game at row 6673 (moved 93 m, reset counter rose)
+   a97f  465c ✅ [Lua: car_cphys] T-180 local AI: not settled after 2.00 s (roll 0.1, pitch -0.0 deg, 0.3 km/h, roll rate -1, yaw rate 0, pitch rate 0 deg/s); holding
+   aa87  6270 ✅ [Lua: car_cphys] T-180 local AI: settled after 2.27 s, 0.03 m above the road (still for 0.50 s)
+   aa8a  6270 ✅ [Lua: car_cphys] T-180 local AI: drives off from the box at row 6673 (waited 0.0 s)
+   aa8a  6270 ✅ [Lua: car_cphys] T-180 local AI: leaves its box along the pit line, from pit row 6 (0.0 m off it) to the merge at row 43
+   b4f8  465c ✅ [Lua: car_cphys] T-180 local AI: merged from the pit line at pit row 43
+   e432  465c ✅ [Lua: car_cphys] T-180 local AI: flick -0.010 from 18.5 m before the lip at row 689, 334 km/h
+   e4ec  6270 ✅ [Lua: car_cphys] T-180 local AI: air control from row 688: landing row 799, 1.161 s to it, slope -7.65 deg, bank -39.57 deg (rays); steering range 3
+   e95a  6270 ✅ [Lua: car_cphys] T-180 local AI: flight from row 688 ended at row 797 after 1.13 s, contact
+  158e4  465c ✅ [Lua: car_cphys] T-180 local AI: flick -0.010 from 16.5 m before the lip at row 2400, 298 km/h
+  159b0  6270 ✅ [Lua: car_cphys] T-180 local AI: air control from row 2400: landing row 2552, 1.744 s to it, slope -17.60 deg, bank 0.00 deg (none); steering range 3
+  162cb  465c ✅ [Lua: car_cphys] T-180 local AI: flight from row 2400 ended at row 2610 after 2.33 s, contact
+  17c2a  465c ✅ [Lua: car_cphys] T-180 local AI: stuck (off the line) at row 2694; no tow to row 2694 (its road is 48 m above the car); held for the game's reset
