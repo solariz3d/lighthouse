@@ -52,3 +52,8 @@ tests run, plus one live wake check. No whole suite until the landing.)
 
 ## D must apply
 The same build on D at its next session, with `cut_at_handback` and the dial. It goes into tonight's lighthouse handoff.
+
+## Added 01:4x (librarian): his 01:48 catch, "bruh didnt i say no track builder work until the restart or when the usage work is done"
+What ran after his 00:53 pause: C (the pause sat queued behind it from 00:54; it built to 01:07, then an owed item, then a correction the chair had told it to FINISH); B (builds done before the pause arrived; its 01:43 re-ring was a room "work turn" fired by the hand-back counter); and the librarian, reading and briefing track hand-backs. Items for after the restart:
+1. **A pause cancels.** It drops queued orders and is not a "finish" order. A pause in a ring reaches a busy pane as soon as it can, and no new work goes out under it.
+2. **The "work turn" automation** woke an idle pane (B) on a counter error. Trace it (trace-every-stall): what fires it, and whether it should fire at all while the room is paused.
