@@ -636,3 +636,131 @@ The split is in `p-l296-sections-P_2026-12-05.md` §6, run 11's laps 3-6 beside 
 - Against his best over the 15 compared sections, the gap is 6.413 s, down from 12.768.
 
 NEXT: librarian reads §11, the run-11 score, and sections §6, when this ring lands
+
+## 12. car15 scored, the no-override case: B §16.4's rows as built (the chair's 11:35Z order; TIER check it; read only)
+
+car15 is car14 plus LAND_REC_S 2.0 and LINE_RATE_T_S 0 (B §16, b7399a3ce). It flew with **no turbine override**: E §6 (643212ff8),
+`ls data | grep -c fit_air` → 0. checked: car15's CSP log has no "fit file" line; car14's fit run logged one. **Every landing row below is
+"no override".** The touchdown point is not car15's to fix: car16 carries the aim.
+
+**The answer:**
+- **The run-out is RED on B's rows 1 and 2, the trade window and |p206|, on both recorded passes.** Rows 3, 4 and 5 are green.
+- B's prediction ("every pass green on rows 1, 2 and 4 and on the trade window") is not met.
+- **The lap rows L1-L4 cannot be scored:** no lap was completed (E §6: 0 lap events; two put-backs to the pit box). B's own rule applies:
+  "A jump pass rolls or stalls. Then the lap measures the crash. L1-L3 are void for that lap."
+- **Reported, not scored:** over the 11 flying sections before the jump, on three box-to-jump runs, car15 is 3.903-4.392 s faster than
+  car14's fit-run lap 2. Both cars are on v0.12.0. On the head's physics, run 11 is 5.203 s faster than run 10 over the same 11.
+
+### 12.1 The run-out, per pass (no override), beside 10b
+
+The touchdowns are 74.890 and 154.874 s, at rows 5567 and 5554 (E §6). The third, at row 5558 by the CSP log, is not in the record, which
+ends at 235.131.
+- B's readers were copied byte-equal into `C:\consonance-scratch\p-l296c15\` and run there. B's files were not written. The sha256 values
+  are: runout.js 20a8f56b94b7484d, rollbank.js ddf60ffa086ca548 (its road table from runs 10, 10b and 11, as B §16.3), touches.js
+  e395e4265067c575, trade.js eb5e4639963e1117, bins.sh as B's.
+- The heading comes from my `p-l296\spin.js` (7b8f556fc13c4ee6). "Leaves the ground" comes from `leave.js` (27f4375f68549461, new: the first
+  0.1 s run with all four loadK ≤ 0.001 after +0.2 s).
+
+| row (B §16.4, registered) | car15 pass 1, no override | car15 pass 2, no override | run 10b (B's outputs, E §2) | verdict |
+|---|---|---|---|---|
+| 1. frames, all four unloaded, +0.2..+2.0 s: ≤ 90 | **266 of 366** | **294 of 415** | 174, 55, 175 | **RED** |
+| max \|roll\| (shown) | 175.0° (+1.83 s) | 176.8° (+1.59 s) | 28.8, 24.7, 70.9 | |
+| 2. max \|roll − road\|: ≤ 35° | **199.9°** (+1.93 s) | **197.0°** (+1.65 s) | 43.9, 11.6, 84.7 | **RED** |
+| 3. km/h at +1.5 s: 270-360 | 293 | 329 | 238, 246, 249 | green |
+| 4. collider touches over 0.05 s, or with all four unloaded: none | 0 touches | 0 touches | 1 each (pass 3: 0.128 s, all four unloaded) | green |
+| 5. CSP "landing recovery … ended … after 2.00-2.35 s", every jump | 2.20 s | 2.24 s | 0.54 s | green, 3 of 3 (third: 2.02 s) |
+| trade window +2.0..+3.5 s: no touch; max \|roll\| ≤ 70° | 0 touches; **164.3°**, 311 of 311 frames unloaded | 0; **179.9°**, 347 of 347 | 81.7, 51.8, 10.2 | **RED** |
+| kept: \|p206\| ≤ 6 m through +2.0 s | **56.41 m** (8.04 m when it leaves the ground) | **45.50 m** (8.03 m) | 5.60, 3.43, 7.91 | **RED** |
+| slip (hdg − vdir) at +0.75 s / +1.5 s | +4.3° / −106.3° | −7.6° / −99.4° | +90.6 / −71.5, +89.4 / +4.8, +91.3 / −38.4 | (shown) |
+| leaves the ground (leave.js) | **+0.69 s**, row 5624, steer 0.09, rear loop 0.02, roll −7.8° | **+0.71 s**, row 5619, steer 0.15, rear loop −0.01 | +1.12 s; never; +0.57 s | (shown) |
+
+- **E's run-out table (E §6) reads the same:** 266 of 366, 175.0°, 293; 294 of 415, 176.8°, 329; 0 touches.
+  - E's slip at +0.75 s is +3.4° on pass 1, where I read +4.3°. E's 10b slips are +91.2, +89.4 and +91.3, where I read +90.6, +89.4 and
+    +91.3. inferred: the two readers take a different frame nearest +0.75 s. The +1.5 s values agree.
+  - E also gives the heading change from touchdown: +34.7° / −79.0° and +13.7° / −82.3°.
+- **The 2 s cap held** (bins.sh → `bins15.out`): the front steer peaked at 0.25 at +0.25 s on both passes, and first went past 0.25 at
+  +2.00 s, where the window ends.
+  - The car was loaded until about +0.6 s. Then every frame from the +0.75 s bin to +2.0 s had all four wheels unloaded (55/55, 52/52, … on
+    pass 1).
+  - The rear loop reached 1.00 at +1.5 s, in the air.
+- **What launched it** (E §6, checked there): the collider was deepest at +0.016 s and +0.022 s (0.358 and 0.339), and the heave
+  rebounded to +13.04 and +10.87 m/s at +0.67-0.68 s. car14 with the fit file: 0.08-0.09, and −0.6 to −2.2.
+  - inferred: car15 bounces off its own touchdown. It leaves at +0.69 s with the steer under the cap and the rear loop near 0. The tumble
+    comes after, in the air.
+
+**B's unwelcome outcomes (§16.4), each against its words:**
+- **"A pass leaves the ground after +1.0 s with the front steer at 0.25 or under and the rear loop at 0.7-1.0":** NOT as worded. It left at
+  +0.69 and +0.71 s, before +1.0, with the rear loop at 0.02 and −0.01. The rear loop reached 1.00 only at +1.5 s, in the air.
+- **"The hops and the roll move to +2.0 to +3.5 s":** not a move. The tumble starts near +1.0 s and runs through both windows (roll
+  136.8° at +1.5 s, bins15; 164-180° in the trade window).
+- **"|offset| goes over 6 m … before +2.0 s, or the Landing Strip section is over 0.3 s slower than run 11's. Then 2.0 s is too long":**
+  FIRES by its words.
+  - |p206| was 8.0 m on both passes when the car left the ground.
+  - The Landing Strip on pass 1 is 2.284 s, against run 11's 1.913-1.950 (+0.334). Pass 2 is 2.068 (+0.118).
+  - inferred: this measures the bounce, which the landing's touchdown made, not the 2 s cap. The car was already in the air when
+    the offset grew past 8 m, and B's reason ("2.0 s is too long") needs the cap to be what held it there. That is not shown, and this
+    run cannot show it.
+- **"km/h at +1.5 s is under 270 on a pass with the steer held at 0.25 or under":** no (293, 329).
+- **inferred, as B §16.4 said before the run:** a green or red run-out here does not read LAND_REC_S alone. car15's flight lands 30-40 rows
+  later than car14's fit run (E §6). The bounce is the flight's.
+
+### 12.2 The lap and the rate part (no lap; reported, not scored)
+
+- No lap was completed (E §6: 0 lap events; put-backs at 80.610 and 160.590 s). B's L1-L4 are void by B's own L4 and "a jump pass rolls"
+  rules. There is no lap 2 to set beside run 11's or car14's fit run.
+- What the record does hold is three runs from the box to the jump: the start, and the two restarts after the put-backs.
+  `node split.js rec ../e-ls2/runs/ls2-run15/rec <t0> <t1>`, for 11-76, 93-156 and 173-235.131, gives `ai15_11.out`, `ai15_93.out` and
+  `ai15_173.out`. `node split15.js` (9b80900a378db543) → `split15.out`.
+- The Spiral (rows 200-1650) holds the launch from the box, 59 km/h at row 60. The two jump sections are the flight's. The comparison is
+  over the 11 sections from Follow Through to Springboard.
+
+| section | run 10 lap 2 | run 11 lap 3 (laps 3-6) | car14 fit lap 2 | car15 run 1 | run 2 | run 3 |
+|---|---|---|---|---|---|---|
+| The Spiral (reported: box launch) | 13.301 | 12.404 | 13.165 | 12.544 | 12.530 | 12.652 |
+| Follow Through | 4.107 | 3.417 (3.417-3.465) | 3.925 | 3.436 | 3.428 | 3.464 |
+| The Bus Stop | 3.125 | 2.735 (2.713-2.762) | 2.935 | 2.642 | 2.654 | 2.653 |
+| Underpass | 6.385 | 5.640 (5.640-5.754) | 6.198 | 5.706 | 5.680 | 5.674 |
+| Parabola | 4.718 | 4.331 (4.318-4.399) | 4.551 | 4.343 | 4.377 | 4.350 |
+| Skyline Straight | 3.307 | 3.197 (3.190-3.215) | 3.300 | 3.225 | 3.240 | 3.235 |
+| Chicane | 4.494 | 4.011 (3.952-4.015) | 4.447 | 4.174 | 3.980 | 4.019 |
+| Switchback | 4.566 | 4.139 (4.120-4.185) | 4.473 | 4.280 | 4.196 | 4.274 |
+| Corkscrew | 4.291 | 3.563 (3.539-3.594) | 4.263 | 3.704 | 3.694 | 3.700 |
+| Eagle | 3.582 | 2.668 (2.555-2.695) | 3.726 | 2.801 | 2.613 | 2.607 |
+| Ascent | 2.608 | 2.379 (2.377-2.381) | 2.614 | 2.381 | 2.372 | 2.371 |
+| Springboard | 3.132 | 3.032 (3.031-3.058) | 3.177 | 3.014 | 2.983 | 2.994 |
+| *Dreadnought Jump (no override)* | 2.535 | 2.541 | 2.578 | 2.574 | 2.576 | 2.575 |
+| *Landing Strip (no override)* | 2.195 | 1.950 (1.913-1.950) | 3.071 | 2.284 | 2.068 | na |
+| **11 sections** | 44.315 | 39.112 | 43.609 | **39.706** | **39.217** | **39.341** |
+
+- **The rate part on v0.12.0** (car15 against car14's fit run: same physics, the line's rate part off): −3.903, −4.392 and −4.268 s over
+  the 11 sections. car15 is faster in 11 of 11 on all three runs.
+- **The rate part on the head's physics** (run 11 against run 10): −5.203 s over the same 11.
+- **car15 against run 11's lap 3:** +0.594, +0.105 and +0.229 s. It is faster in 2, 5 and 4 of the 11.
+- inferred: most of car11's corner gain carries over to v0.12.0 on this stretch. The rest of the lap, Bridge Turns to Taper Turns, has no
+  car15 time.
+- Eagle on run 1 (2.801) is 0.19 s over runs 2 and 3. E §6: on runs 2 and 3 the car left the ground at row 4528 for 0.56 s, and on run 1
+  it crossed with wheels loaded. inferred: the box start changes the speed into Eagle. Not read further.
+- **n:** 2 recorded jump passes for the run-out, and 3 partial runs for the sections. Each run starts from the pit box.
+
+### 12.3 Checked, and inferred
+
+- checked: every read ran with acs.exe at 0 and RUN-IN-PROGRESS.txt absent (each command behind the gate). E's section 643212ff8 had landed
+  before this file was written.
+- inferred: the bounce at +0.67 s is the touchdown's, which the flight sets. That is the aim car16 carries, and it is what his 05:34 words
+  name: "either didnt do the turbine override or didnt do it enough to land perfect".
+- inferred: the section times are flying from Follow Through on. The box launch ends inside The Spiral: about 311 km/h by row 240 on run 1,
+  and The Spiral runs to row 1650.
+
+**Commands,** in `C:\consonance-scratch\`, each behind `[ "$(tasklist | grep -i -c acs.exe)" = 0 ] && [ ! -e e-ls2/RUN-IN-PROGRESS.txt ]`:
+- In `p-l296c15\`:
+  - `node runout.js <rec> 74.890 154.874` → `runout15.out`;
+  - `node rollbank.js <run10 rec> <run10b rec> <run11 rec> -- <rec> 74.890 154.874` → `rollbank15.out`;
+  - `node touches.js` → `touches15.out`, `node trade.js` → `trade15.out` and `sh bins.sh` → `bins15.out`, with the same arguments;
+  - `node ../p-l296/spin.js <rec>` → `spin15.out`;
+  - `node leave.js <rec> 74.890 154.874` → `leave15.out`, and on 10b with 80.721 168.604 278.101 → `leave10b.out`.
+- In `p-l296s\`:
+  - `node split.js rec <rec> 11 76 | 93 156 | 173 235.131` → `ai15_*.out`;
+  - `node split15.js` → `split15.out`.
+
+NEXT: librarian reads §12 when this ring lands; car16 (the aim) is the next landing run, and car15's run-out is not read as LAND_REC_S
+alone
