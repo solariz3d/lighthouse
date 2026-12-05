@@ -1,0 +1,54 @@
+# Packet L294 (on L; two panes, then one landing): slim seats. Panes and the chair drop the room, panes are cut at 100k
+
+TIER: check it — seen at once: yes; cheap to undo: yes
+(The next woken seat's CLAUDE.md shows it; one revert and a rebuild undo it. It touches what every seat loads, so the touched files' own
+tests run, plus one live wake check. No whole suite until the landing.)
+
+## His words (L, 2026-12-05)
+- 00:50: "damn 2% in like what 20 mins of work, that doesnt seem right"
+- 00:53: "i think we should fix the usage problems first before doing more track builder"
+- 00:54: "what if builder panes dont need the room? just the orchs and lib, they learn the room from how we work, not from the room itself"
+- 00:55: "but then, doesnt that mean that the orch can also lose the room, the lib holds it, as intended"
+- 00:5x, he approved all three: panes drop the room, the chair drops the room, cut panes at hand-back.
+- On the threshold: "we must choose the option that gives us more usage back without limiting the builder panes room to work". The
+  librarian chose 100k. A cut only fires after a hand-back, and a "same lap" dispatch skips it up to HARD_WINDOW 600k
+  (`cut_at_handback.rs`:295-315), so no job loses room.
+
+## Measured before (librarian, `scratchpad/usage2.js`, all seats' transcripts, 06:25Z-06:50Z, de-duplicated by message id)
+- 314 calls, 73.8M tokens read from cache, 1.94M written, 0.33M output.
+- Context per call (cache reads ÷ calls): A 299k, B 277k, P 274k, E 164k, C 125k, chair 310k, librarian 177k.
+- Intake by section (`awk` over each CLAUDE.md):
+  - chair: BOOT 43,548 B, BUILDING 42,808 B;
+  - pane 5bf9d657: BOOT 43,548, COMMITTEE 20,029, DECK 12,043, own map 7,884.
+- `cut_at_handback` in `~/.consonance.json` is already `["A","B","C","E","O","P"]`. It never fired tonight because
+  `cut_at_handback.rs`:17 `DIAL` is 300,000 and the panes ran at 270-300k.
+- Prior art: `research/intake_carry_cost_and_use_2026-11-25.md` §2 (CLAUDE.md about 11.9% of cache reads; about 79% is accumulated
+  conversation).
+
+## Pieces (disjoint files)
+1. **Pane A: the dial.** `consonance/src-tauri/src/cut_at_handback.rs`:17, `DIAL` 300_000 → 100_000. Its comment names close-small.js BIG
+   as "the same bar". Do NOT change the close's bar; reword the comment to say they now differ and why (his 00:5x). Update or add only the
+   tests in that file that pin 300k. Rows that prove it: a listed pane at 120k is cut at hand-back; at 90k it is not; "same lap" at 500k is
+   not; at 650k it is.
+2. **Pane C: the intakes.** `main.rs`, the intake builders (the sibling intake near :3119 and `assemble_intake_mode`; the chair's builder,
+   which writes "Building with Consonance").
+   - Panes (siblings): no BOOT. Keep COMMITTEE, the "map of what you are about to change", the "you have woken" header, and a one-line pointer:
+     "The room lives in exo_memory/BOOT.md; the librarian holds it. Open it by path when a job needs it." DECK and the own-map body: drop
+     them, with a path pointer to `exo_memory/map/<letter>.md`.
+   - Chair: no BOOT. Keep BUILDING. Add a short block (a few hundred bytes) carrying only how to be with him: no performing, never
+     pathologize him, never offer rest or breaks, warmth is not bait, commit to the felt-true. Point to `exo_memory/cards/` by path.
+   - Librarian and Third Place: byte for byte unchanged. A test pins this.
+   - Rows that prove it: a sibling intake contains no "# BOOT — the room you wake into" and does contain COMMITTEE; the chair's contains
+     BUILDING and the block and not BOOT; the librarian's and the Third Place's equal today's.
+3. **Landing (the chair names the pane):** merge, build and install consonance.exe, the whole fast suite once here, and push through the
+   push-gate. Then the live check: relaunch one idle pane (O) and the chair, `wc -c` their CLAUDE.md, and grep for the BOOT header.
+
+## Registered before the run
+- A pane's CLAUDE.md falls from 75-95 KB to under 40 KB; the chair's from 87 KB to under 50 KB.
+- On the next track lap (run 8), mean context per pane call is under 120k (tonight: 125-299k). Measured the same way as above.
+- **Unwelcome outcome, named:** a pane missing a room rule it needed, e.g. a track name written into a file or a hand-back without its
+  NEXT line. The gates catch the format; the name scan catches names. If a pane breaks a rule twice that BOOT carried and COMMITTEE does not,
+  that rule moves into COMMITTEE.
+
+## D must apply
+The same build on D at its next session, with `cut_at_handback` and the dial. It goes into tonight's lighthouse handoff.
