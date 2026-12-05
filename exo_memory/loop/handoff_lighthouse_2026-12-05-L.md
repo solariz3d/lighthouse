@@ -46,3 +46,12 @@ In this order:
 6. **The track builder stays paused** until he lifts it. Its state and run order are in `loop/handoff_t180_ai_driver_2026-12-05-L.md`.
 
 L's landing state at close: see the line below, written when P's landing ring was checked.
+
+## Closed early at his word, 07:45 L ("why dont we just close up now, make sure we can start right up from where we stop on desktop")
+
+**Corrections to the sections above**, which assumed P's joint landing would finish on L:
+- **The joint landing is NOT done.** Merge e34b6c8f0 (b-l299-native ffb2e6bda + o-l299-dialog 55d7d26c9, MAP.md both rows kept) is pushed as branch **`l299-joint`**, not to main. Its touched-function tests passed. The whole fast suite was stopped partway at his close, and nothing was built or installed from it.
+- **L's installed exe** carries L295 (03:29) and everything before it. It does NOT carry the dialog guard or the native branch. Item 2's "built and installed" applies only once D lands `l299-joint`.
+- **On main and live on L:** the two gates (fetch-foreground, send-gate), the digest line, and the installer rows (P's first landing, 9e7fcfb1f).
+
+**D, step 1, replaces "pick up here" item 1:** pull; check out `l299-joint`; run the whole fast suite once (older reds judged against the base, as at L294 and L295); merge to main; build and install; push through the gate. The landing hand-back to finish is `handback/p-l299-land2-P_2026-12-05.md`, if P started it. Then items 2-6 above as written.
