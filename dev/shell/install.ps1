@@ -232,6 +232,12 @@ $files = @(
   @{ From = 'consonance\hooks\push-gate.js';               To = 'hooks\push-gate.js' }
   @{ From = 'consonance\hooks\delete-gate.js';             To = 'hooks\delete-gate.js' }
   @{ From = 'consonance\hooks\ask-ending.js';              To = 'hooks\ask-ending.js' }
+  # Added 2026-12-05 (L299; his word "Yes, block them") with their registrations below, same commit. Two GLOBAL PreToolUse gates. FETCH-FOREGROUND denies an Agent
+  # call of subagent_type web-fetch with run_in_background true (web-fetch runs in the foreground on this build and holds the turn; fails open). SEND-GATE denies
+  # ListAgents, and SendMessage unless `to` is an agentId this session's own Agent call returned (fails CLOSED; register it closed with -FailClosed send-gate.js).
+  # Install with -Only fetch-foreground.js,send-gate.js. Hand-backs: p-l299-fetchhook-O, p-l299-sendgate-E; landed by p-l299-land-P (all 2026-12-05).
+  @{ From = 'consonance\hooks\fetch-foreground.js';        To = 'hooks\fetch-foreground.js' }
+  @{ From = 'consonance\hooks\send-gate.js';               To = 'hooks\send-gate.js' }
   # Added 2026-10-09 (D281; the keeper: "you ding when the laps are complete, not like one if a new one opens, but when the final product is pushed, you ding through desktop audio even if
   # minimized something pleasant") with its registration below, same commit. RELEASE-CHIME: a PostToolUse hook on the two shell tools that plays a built-in Windows sound when a
   # `gh release create` or a `git push` that updated main on t180, consonance or lighthouse SUCCEEDED; one chime per 2 minutes; "chime": false in ~/.consonance.json silences it. It prints
@@ -373,6 +379,12 @@ $register = @(
      Matcher = 'Bash|PowerShell' }
   @{ Event = 'PreToolUse';       Rel = 'hooks\delete-gate.js';        Runner = 'node';
      Matcher = 'Bash|PowerShell' }
+  # L299: FETCH-FOREGROUND on Agent (exact name). It exits at once unless the call is web-fetch asked for the background.
+  @{ Event = 'PreToolUse';       Rel = 'hooks\fetch-foreground.js';   Runner = 'node';
+     Matcher = 'Agent' }
+  # L299: SEND-GATE on SendMessage and ListAgents, anchored (the hook's own MATCHER). It fails closed; -FailClosed send-gate.js adds onFailure: block.
+  @{ Event = 'PreToolUse';       Rel = 'hooks\send-gate.js';          Runner = 'node';
+     Matcher = '^(SendMessage|ListAgents)$' }
   # G3 (D248), SHADOW ONLY: a Stop hook, no matcher. Silent on every path (no output, exit 0); it only writes ask-ending.jsonl.
   @{ Event = 'Stop';             Rel = 'hooks\ask-ending.js';         Runner = 'node' }
   # RELEASE-CHIME (D281): after a Bash or PowerShell call. Reads the command and what came back, and exits at once unless a release or a push to main really shipped.
