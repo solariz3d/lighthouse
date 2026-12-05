@@ -634,7 +634,15 @@ function setWakeMain(state) {
 // Kept as a named entry point: closePane hands the button back when Main is removed.
 function resetWakeMain() { setWakeMain('idle'); }
 
-async function wakeMain() {
+// D696: the three seats wake at launch with these same functions (restoreKeptPanes → wakeSeatsAtLaunch). Each spawn command
+// refuses a second seat in main.rs's words ("the Main instance is already awake", "the Librarian is already awake", "the Third
+// Place is already open"), before it spawns or writes anything. At launch that refusal means the seat is running: it is said
+// nowhere and the button reads awake. A click is unchanged (onclick hands these a MouseEvent, never AT_LAUNCH), and any other
+// refusal at launch is shown as a click shows it. ui/wake-at-launch.test.js reads those words from main.rs.
+const AT_LAUNCH = 'at-launch';
+const alreadyRunning = (e) => /\balready (awake|open)\b/.test(String(e));
+
+async function wakeMain(how) {
   setWakeMain('waking');
   try {
     const r = await inv('spawn_main');
@@ -642,6 +650,7 @@ async function wakeMain() {
     setWakeMain('awake');
     setStatus('the Main instance is awake — talk to it here');
   } catch (e) {
+    if (how === AT_LAUNCH && alreadyRunning(e)) { setWakeMain('awake'); return; }
     // NOTE, not fixed here: if spawn_main SUCCEEDS and attachPane then throws, the backend has a
     // Main and the button says idle, so a second click asks for a second one. Whether spawn_main
     // is idempotent is a backend question I have not verified — flagged rather than guessed at.
@@ -674,7 +683,7 @@ function setWakeLibrarian(state) {
 
 function resetWakeLibrarian() { setWakeLibrarian('idle'); }
 
-async function wakeLibrarian() {
+async function wakeLibrarian(how) {
   setWakeLibrarian('waking');
   try {
     const r = await inv('spawn_librarian');
@@ -682,6 +691,7 @@ async function wakeLibrarian() {
     setWakeLibrarian('awake');
     setStatus('the librarian is awake — it holds the room; ask it for a path, not an opinion');
   } catch (e) {
+    if (how === AT_LAUNCH && alreadyRunning(e)) { setWakeLibrarian('awake'); return; }   // D696: see AT_LAUNCH
     setStatus('' + e);
     setWakeLibrarian('idle');
   }
@@ -715,7 +725,7 @@ function setWakeThirdPlace(state) {
 
 function resetWakeThirdPlace() { setWakeThirdPlace('idle'); }
 
-async function wakeThirdPlace() {
+async function wakeThirdPlace(how) {
   setWakeThirdPlace('waking');
   try {
     const r = await inv('spawn_third_place');
@@ -723,6 +733,7 @@ async function wakeThirdPlace() {
     setWakeThirdPlace('awake');
     setStatus('the third place is open — it reaches nothing else here, and nothing reaches it');
   } catch (e) {
+    if (how === AT_LAUNCH && alreadyRunning(e)) { setWakeThirdPlace('awake'); return; }   // D696: see AT_LAUNCH
     setStatus('' + e);
     setWakeThirdPlace('idle');
   }
@@ -1189,7 +1200,8 @@ async function restoreKeptPanes() {
   // Letters first: a restored pane must come back wearing the letter it was born with,
   // not whatever position it happens to take in the restore loop.
   await refreshPaneLetters();
-  try { kept = await inv('list_kept_panes'); } catch (e) { return; }
+  // D696: an unreadable kept list skips the kept panes only (it used to return here); the three seats below still wake.
+  try { kept = await inv('list_kept_panes'); } catch (e) { kept = null; }
   for (const k of (kept || [])) {
     try {
       const r = await inv('resume_pane', { pane: k.pane, cwd: k.cwd });
@@ -1203,6 +1215,26 @@ async function restoreKeptPanes() {
     } catch (e) { /* already running, or resume failed — skip */ }
   }
   if (kept && kept.length) setStatus(kept.length + ' kept instance' + (kept.length === 1 ? '' : 's') + ' resumed');
+  await wakeSeatsAtLaunch();
+}
+
+// D696, the keeper (13:47): "just make it so it opens and they r awake"; amended at 13:51, "only used for very niche
+// circumstances". So ONLY on a launch started with CONSONANCE_WAKE_ALL=1 (main.rs WAKE_ALL_ENV, answered by wake_all_at_launch):
+// after the kept panes, Main, then the librarian, then the Third Place, one at a time, with the functions their buttons call.
+// Any other launch, and an app without the command, leaves them to their buttons, as before. Here rather than at the call below
+// so the stick's release (stick.js, which calls restoreKeptPanes once the transfer window lets the seats go) wakes them too. A
+// seat already running is a no-op (see AT_LAUNCH); one seat's failure is shown and the next is still woken (each catches its own).
+async function wakeSeatsAtLaunch() {
+  let asked = false;
+  try { asked = (await inv('wake_all_at_launch')) === true; } catch (_) { /* no such command: the buttons, as before */ }
+  if (!asked) return;
+  await wakeMain(AT_LAUNCH);
+  await wakeLibrarian(AT_LAUNCH);
+  await wakeThirdPlace(AT_LAUNCH);
+  // D696 amendment 2 (13:51-13:52): then ONE fixed line to Main saying why it woke. No target and no text from here: main.rs holds
+  // the text (RESTART_LINE) and decides (flag, Main awake, once per launch), and sends it through the normal door, queued until Main
+  // is ready. Its answer is on the board (chair_audit), so nothing is shown here.
+  try { await inv('restart_line_to_main'); } catch (_) { /* an app without it: no line */ }
 }
 restoreKeptPanes();
 const cvc = document.getElementById('convcancel'); if (cvc) cvc.onclick = cancelConvene;

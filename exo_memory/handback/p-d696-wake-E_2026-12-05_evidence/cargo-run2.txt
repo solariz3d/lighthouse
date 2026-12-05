@@ -1,0 +1,13 @@
+# run 2: amendment 2, the line WITH the chair's C: (superseded by run 3)
+# CARGO_TARGET_DIR=C:\consonance-scratch\e-d696\target node heavy-run.js --run --cmd "cargo test d696 (pane E)" -- cargo test --bin consonance   (in consonance/src-tauri; full output kept local: C:\consonance-scratch\e-d696\cargo-test-2.txt)
+test result: FAILED. 1410 passed; 1 failed; 8 ignored; 0 measured; 0 filtered out; finished in 390.46s
+exit 101
+# the new rows:
+test shelf_stamp_tests::the_restart_line_goes_once_and_only_with_the_flag_and_main_awake ... ok
+test shelf_stamp_tests::the_restart_line_is_fixed_text_to_main_only_through_the_door ... ok
+test shelf_stamp_tests::the_wake_all_flag_is_on_only_for_1 ... ok
+test shelf_stamp_tests::the_wake_all_flag_is_removed_from_the_environment_once_read ... ok
+# the failure, its own message:
+LIBRARIAN WORST CASE (light) 148858 B: head 60697 B (stamp allowed at 400), shelf 87882 B, live index +279 B; window 24000 B, tail 3860 B, letter 5822 B. With the letter grown to its cap: 151036 B.
+thread 'intake_light_tests::light_the_librarian_worst_case_intake_is_under_145_000' (18812) panicked at src\main.rs:11091:9:
+the worst-case light librarian intake is 148858 B, not under 145,000

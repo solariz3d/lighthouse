@@ -1,0 +1,6 @@
+# node C:\consonance-scratch\e-d696\line-check.js consonance/src-tauri/src/main.rs <the chair's amendment-2 text, saved verbatim in C:\consonance-scratch\e-d696\chair-line.txt>
+main.rs RESTART_LINE: 230 characters; the chair's text (amendment 2, 19:52:43Z): 232 characters
+identical to the chair's text: false
+identical to the chair's text with only its drive letter "C:" removed: true
+occurrences of the constant in main.rs: 1
+rc=0
