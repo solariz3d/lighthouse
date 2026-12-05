@@ -2337,3 +2337,7 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 ## 2026-12-05 — L297 car11: car11 is B's car10 with the pull to the line's rate part off (`LINE_RATE_T_S` 0.3 → 0 at :476, not :474) and differs from car10 in that one file by 2 bytes, so on F1 car11 against car10 isolates the rate part; wrong if car11.sha shows a second changed file
 - evidence: `shadiff.js` car10.sha → car11.sha: changes 1; `cmp -l`: 2 bytes; parseall: failed 0; car11.sha sha256 894ec7750f0764f9…. A first `sed -i` stripped the CRLFs and was redone byte-exact
 - hand-back: `exo_memory/handback/p-l297-car11-C_2026-12-05.md`
+
+## 2026-12-05 — L296 piece 6, car13: his jump timing replayed (jacks 0.551/0.069 s, his gas windows over the time to the top, hold off, clutch 1) flies in C's sim but lands 55-60 m past the top against his 3.5 m, because this AI copy's gas in the air drives the turbine at half his (0.4 x 0.5); wrong if E's run lands at or before row 5515
+- evidence: airtest case F (driver branch c-car13-airtest, fa586d9) green on car13, 55.37 m at 1.886 s as registered, red on car12's driver; car13 script.lua :235/:262 against his copy's :173-187; B's jacksim at rod 0.51: kick 3.84 m/s against car12's 4.90; car13.sha sha256 cfe93d5e435098d8…
+- hand-back: `exo_memory/handback/p-l296-car13-C_2026-12-05.md`
