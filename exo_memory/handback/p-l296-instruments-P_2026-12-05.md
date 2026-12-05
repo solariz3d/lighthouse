@@ -23,8 +23,8 @@ it. Offline.
 **1. The jack charge, per jump and per corner, prints from his session files** (`jp_read.js`, the section "CHARGE AT RELEASE"; the
 per-frame charge per corner goes to `jack_charge_frames.csv` with `--csv`).
 
-His 29 files hold 65 jump lines. Six jack presses were recorded, all on the "all" button, so every corner had the same charge. Three of
-them fired before a jump:
+His 29 files hold 65 jump lines. Five jack presses were recorded (corrected from "six", §3), all on the "all" button, so every corner had
+the same charge. Three of them fired before a jump the app closed (the per-pass read is §6):
 
 | session | lip (s) | km/h at the lip | each corner's charge at release | release before the lip | held | drive (charge / 10) | kick measured (m/s) | B's model of his jack at that hold (m/s) |
 |---|---|---|---|---|---|---|---|---|
@@ -32,10 +32,9 @@ them fired before a jump:
 | 040110 | 70.15 | 444 | **0.234** | 0.068 s | 0.468 s | 23 ms | **7.12** | 8.95 |
 | 040223 | 66.08 | 454 | **0.251** | 0.067 s | 0.502 s | 25 ms | **8.96** | 9.46 |
 
-- **The other three presses fired no measured jump.**
+- **The other two presses fired on big-jump passes the app never closed** (corrected, §3 and §6).
   - 035620 and 040351 (held 0.255 and 0.252 s, charge 0.128 and 0.126) end their files about 3.4 s after the release, with no landing written.
-    inferred: he restarted before he landed, and a flight with no landing writes no J or F lines.
-  - 035024's press is the one in the table; its file holds only that one.
+    The S rows show each car past the lip and falling. inferred: he restarted before he landed, and a flight with no landing writes no J or F lines.
 - **The three flights:** each has 1.47-1.57 s of air and a top of 8.7-9.8 m over the lip.
   - They land at 461, 388 and 191 km/h, with the nose at −16°, −7° and −42°.
 - **His car's charge does not set the push's force** (see 2). In his car, 0.23-0.25 of charge drives the jacks for 23-25 ms at full force.
@@ -69,7 +68,7 @@ spring). Run unchanged at each jump's hold, with the ground ending at the lip, i
 
 **4. The turbine and the stabilizer print as time series.**
 - **The turbine:** 1 − `car.clutch`, his "Turbine on Clutch".
-  - Per frame on the F lines (about 248 per s: 118 frames in 035024's 0.475 s press), and every 0.1 s on the S lines elsewhere.
+  - Per frame on the F lines (about 240 per s: 114 frames from 035024's down edge to its up edge, 0.475 s; corrected from 118, §3), and every 0.1 s on the S lines elsewhere.
   - It is in on 72-1,933 samples a file, and every file reaches 1.00.
   - **On the three jack jumps it came in only on the run-up, 1.45 s to 0.89 s before the lip, and it was out in the air (0.00).**
   - On the 16 m flights at about 440-460 km/h (the ones with no press), it was at 1.00 in the air.
@@ -95,7 +94,7 @@ spring). Run unchanged at each jump's hold, with the ground ending at the lip, i
   lines (0.1 s) cover the whole session.
 - **The app writes on a flush** every 10 s, at each landing, and at each new session.
   - So the last stretch of the last session before AC closes, up to 10 s, is not written.
-  - A flight that never lands writes no J or F lines. That is the case for the two presses with no jump.
+  - A flight that never lands writes no J or F lines. That is the case for the two unclosed passes in §6.
   - This is for a later app change, only with AC closed and his word. The installed app is untouched.
 
 ## 2. The reader and its test
@@ -138,6 +137,11 @@ spring). Run unchanged at each jump's hold, with the ground ending at the lip, i
   stated sensitivity, 0.5, with the reason in the test.
 - **My interim note leaned on B's band.** It read "its kick agrees with B's rods" as if the band applied to his car. It was registered for
   the AI's 0.51 m rod (§0.3).
+- **Added at the chair's 10:13 order (§6), three corrections to §0 as I first committed it (5b5787d6e):**
+  - "Six jack presses" was wrong: the files hold five B down edges, one each in 035024, 035620, 040110, 040223 and 040351.
+  - "118 frames in 035024's 0.475 s press" was wrong: 114 F frames fall from its down edge to its up edge, 113 of them with btn 16.
+  - "fired no measured jump … restarts" undersold it: both 035620 and 040351 went past the lip at 438-444 km/h on the big jump, and
+    the app closed neither (no landing written). Their charge was already right; their lip times are now in §6.
 
 ## 4. Checked, and inferred
 
@@ -150,7 +154,7 @@ spring). Run unchanged at each jump's hold, with the ground ending at the lip, i
   - the replays' channels;
   - the tests, red then green.
 - **Inferred:**
-  - that the two presses with no jump were restarts before landing;
+  - that the two unclosed passes were restarts before landing (§6 now checks that each went past the lip);
   - that `car.clutch` is his pedal, so the turbine pedal is 1 − clutch;
   - that B's band is not his car's.
 - **Not measured:**
@@ -169,8 +173,73 @@ In `C:\consonance-scratch\p-l296i\`, with AC closed:
 | one file, with the CSVs | `node jp_read.js his/<040223 file> --csv out040223` | `out040223\` |
 | the replays | `node reptest.js rep/ls1_a.acreplay rep/ls1_b.acreplay` | |
 | B's model, unchanged | `hissim.js`, `require`d by `jp_charge.js` | |
+| his passes (§6) | `node passes.js his` | `passes.out` |
+| the two unclosed passes' lips (§6) | `node lipfind.js his 035620 040351` | `lipfind.out` |
 
-- Scripts (sha256, first 16): `census.js` 10cd3ffe0c533a9d, `reptest.js` 7e8b294f9644c139, `dump.js` 57595ff8017decd5.
+- Scripts (sha256, first 16): `census.js` 10cd3ffe0c533a9d, `reptest.js` 7e8b294f9644c139, `dump.js` 57595ff8017decd5,
+  `passes.js` 80e8874310448eee, `lipfind.js` aeae0e727e1d948a.
 - B's model is `C:\consonance-scratch\b-l293\hissim.js`.
+- The 29 copies still equal his files: checked at 10:2x, `sha256sum` over his `jump_practice` folder diffed against `his.sha256` → no difference.
+
+## 6. His passes (the chair's 10:13 order: every big-jump pass, then the mean and spread)
+
+The window is the chair's: lip 439-460 km/h, flight 185-191 m. AC closed; read from the copies only.
+
+checked: `node passes.js his` → `passes.out`. The librarian's counts re-derive over all 29 copies:
+- 59,457 F frames, with btn = 16 on 339 of them (113, 107 and 119 in 035024, 040110 and 040223, none elsewhere);
+- clutch below 1 on 8,937 F frames;
+- 9,124 S rows, with wing1 −5 on 6,754.
+
+**Three closed passes fall in the window, and all three are jack passes.** The other ten J lines at 400 km/h or more are shorter jumps,
+with flights of 28-68 m.
+
+| session | lip (s) | km/h | flight (m) | jack bit, corners | hold start before the lip | release before the lip | held | charge at release (held ÷ 2 s) | kick measured (m/s) |
+|---|---|---|---|---|---|---|---|---|---|
+| 035024 | 65.949 | 454.2 | 185.5 | 16 ("all"): FL FR RL RR | 0.547 s | 0.072 s | 0.475 s | 0.237 | 6.907 |
+| 040110 | 70.151 | 443.6 | 190.6 | 16 ("all"): FL FR RL RR | 0.536 s | 0.068 s | 0.468 s | 0.234 | 7.122 |
+| 040223 | 66.081 | 454.4 | 190.6 | 16 ("all"): FL FR RL RR | 0.569 s | 0.067 s | 0.502 s | 0.251 | 8.961 |
+
+- **The bit is 16 alone.** No other jack button was down on these passes. Each J line's `lip_btn` is 0, so the button was already up at
+  the lip.
+- **Each pass's four corners share one hold and one charge.** No press began at a file's first line, so each charge starts from 0.
+- **The app's own J fields agree with the edges.** `all_down..all_up` read −0.547..−0.071, −0.535..−0.067 and −0.569..−0.067 s from the
+  lip. That is within 1 ms of the B edges; the J line uses frame times.
+
+**Mean and spread over the three** (sd is the sample sd, n − 1):
+
+| | mean | sd | range |
+|---|---|---|---|
+| hold start before the lip | 0.551 s | 0.017 | 0.536-0.569 |
+| release before the lip | 0.069 s | 0.003 | 0.067-0.072 |
+| held | 0.482 s | 0.018 | 0.468-0.502 |
+| charge at release | 0.241 | 0.009 | 0.234-0.251 |
+| kick measured | 7.663 m/s | 1.129 | 6.907-8.961 |
+| flight | 188.9 m | 2.9 | 185.5-190.6 |
+
+His timing is tight: the release varies by 5 ms and the charge by 0.017 across the three. The kick varies by 2.05 m/s.
+inferred: so the kick's spread comes from something other than his jack input; the reader cannot say what.
+
+**Two more big-jump passes the app never closed** (this corrects §0.1 as first committed; see §3). In 035620 and 040351 he pressed
+"all", and the S rows then show the car past the lip with its height falling until the file ends. No landing was written, so neither has
+a J line, F lines or a measured kick.
+- **The lip time is estimated from the S rows** (`lipfind.js` → `lipfind.out`). It is the moment the 10 Hz S path passes the mean of the
+  three closed passes' lip points.
+  - Those three points lie 5.6, 2.7 and 3.0 m from their mean.
+  - On the closed passes the estimate misses the true lip by −0.045, +0.022 and +0.023 s.
+- **035620:** lip at about 66.529 s, 444.1 km/h. The hold starts 0.212 s before it and ends **0.043 s after** it, which is within the
+  method's error, so at the lip. Held 0.255 s; charge **0.128**.
+- **040351:** lip at about 65.972 s, 438.0 km/h (1 km/h under the window). The hold starts 0.277 s before it and ends 0.025 s before it.
+  Held 0.252 s; charge **0.126**.
+- **In 040351 the S speed drops from 441.7 to 366.5 km/h** between 67.526 and 67.627 s, while the height is still falling.
+  inferred: a contact in flight; left to B's landing read.
+- **035620's last S row (69.992 s) follows a 1.18 s gap** but moves only 12.83 m across the ground, against 12.79 m for the 0.1 s row before it (from the S rows' x and z).
+  - So its last real sample is about 68.9 s, 2.4 s after the lip, and the car is still falling. The closed passes fly 1.47-1.57 s.
+  - inferred: he restarted in the air in both.
+- **With these two, the five big-jump presses form two groups.**
+  - About 0.48 s held and released 67-72 ms before the lip, with kicks of 6.9-9.0 m/s.
+  - About 0.25 s held and released at the lip, with no kick measured.
+  - The charge over all five is mean 0.195, sd 0.063, range 0.126-0.251 (`node -e` over the five charges above).
+  - inferred: in his car a release at the lip fires the jack (full force for 13 ms at 0.13 of charge) as the wheels leave, so little of
+    it can reach the ground. Not measured.
 
 NEXT: librarian reads this when the ring lands; the chair rules whether the reader moves into the driver repo's `practice/tools` beside the app, and whether the app's flush-on-close change goes to him
