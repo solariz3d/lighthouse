@@ -248,3 +248,28 @@ The answer is §6. §5, the probe as registered, was committed at 34b3b36db (05:
 - the probe files in `C:\consonance-scratch\a-l299\`.
 
 **Outside:** the two doc pages and the changelog fragments in §3, read by a fetch agent with verbatim quotes.
+
+## 10. Stage 2: an interactive scratch receiver (the chair's order of 12:08:43Z; registered before it runs)
+
+**The harness** (scratch only, `C:\consonance-scratch\a-l299\`):
+- `tui\src\main.rs` (`tui_probe`, built offline to `C:\build\a-l299-tui-target`) runs a real Claude Code TUI in a PTY (portable-pty), reads its screen through vt100, and answers the terminal's queries as L295's `interrupt_probe` does.
+- The receiver: `claude-haiku-5-5`, its own folder `tui-<case>\`, `--setting-sources project,local --settings <its own file>`. That file holds a SessionStart hook writing the inbox socket and token to `inbox.json` (`hook.js`), an `Interrupt` hook logging its input (`loghook.js`), and `skipDangerousModePermissionPrompt`. If the bypass warning is drawn anyway the probe stops rather than accept it.
+- The sender is the probe, as the receiver's parent: `post.js` writes the auth line and one user line with the token, as P1/P2 did. The token is never printed.
+- The draft is typed into the receiver's composer by keystroke (35 ms a character, no Enter): "his draft lima, half a thought".
+- The composer is read as drawn (the rows between the last two rules) every second; what was submitted is read from the receiver's transcript.
+- Every case ends with `taskkill /T /F` on the receiver; the pid is checked gone afterwards, and windows with a title are counted before and after.
+
+**Q1. A native `now` message over a hand-typed draft** (case `draft-now`; `draft-next` is the same with no priority).
+- The receiver is bypass and runs the four `sleep 10` steps of P1. The draft is typed after step 1's result; the message is posted about 2 s later, inside step 2.
+- **Predicted (`draft-now`):** as P2, step 2 is not cut; the turn ends at step 2's result and a new turn starts with the message. The composer holds exactly the draft, once, at every reading, and the draft is in no user row of the transcript.
+- **Predicted (`draft-next`):** as P1, the message is read at the next tool boundary inside the same turn; the draft the same as above.
+- **Unwelcome (both), the stage-2 line of §7 verbatim:** "the draft is cleared, split or submitted". Also unwelcome: the message's text is drawn into the composer beside the draft.
+
+**Q2. A message arriving while a permission prompt is open** (case `dialog`).
+- The receiver is in default mode (not bypass), asked to run one Bash call (`sleep 2 && echo alpha`); its prompt opens. A plain message is posted, 15 s later a `now` message, 15 s later Enter approves the prompt.
+- **Predicted:** neither message is read while the prompt is open (there is no tool boundary inside an unanswered prompt), and the prompt stays open after both, unanswered. After the approval the tool runs and both messages are read at the next boundary: "mike" and "november" are answered.
+- **Unwelcome:** "a message answers, denies or dismisses the prompt", or "a message is lost". If the `now` message cancels the prompt, a native STOP to a seat waiting on a prompt would refuse its tool by itself.
+
+**Q3. Does the receiver see a "stopped at" point it can report?** (read from `draft-now`)
+- **Predicted:** the receiver's reply names step 2 as the step it stopped after, and says no tool call was cut. That matches the transcript's last `tool_result` before the message. The transcript carries no interruption marker; the point is known from the receiver's own tool results, as in P2 ("I stopped after step 2. Steps 3 and 4 did not run.", `r-P2` at 29.24 s). The `Interrupt` hook fires once with `source` other than `"user"`, or not at all; it carries no step (its schema in 2.1.337 has `source`, `reason` and `via` only).
+- **Unwelcome:** "the receiver names a step other than the transcript's last result", or it reports a tool cut short when none was.
