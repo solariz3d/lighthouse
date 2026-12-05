@@ -206,8 +206,12 @@ t('main.rs still emits the three audit formats this chip parses', () => {
   const rs = fs.readFileSync(MAIN_RS, 'utf8');
   assert.ok(rs.includes('"chair injected (chair: {chair_model}) -> {id} [{state}]: {preview}"'),
     'the dispatch audit format changed in main.rs — this chip would go silently blank');
-  assert.ok(rs.includes('"call_librarian {letter} -> LIB [{receipt:?}]'),
+  // AMENDED (L295): the hand-back row's shape moved into main.rs `counted_ring_row`, which the direct path (its Debug receipt,
+  // unchanged bytes) and the drain (`DeliveredFromQueue`, read here as delivered but not confirmed) both call.
+  assert.ok(rs.includes('"call_librarian {letter} -> LIB [{receipt}]'),
     'the hand-back audit format changed in main.rs');
+  assert.ok(rs.includes('counted_ring_row(letter, &format!("{receipt:?}"), &preview)'),
+    'the direct path no longer writes the Debug-formatted receipt through the one shape');
   assert.ok(rs.includes('"call_chair -> Main [{receipt:?}]'),
     'the ring audit format changed in main.rs');
 });
