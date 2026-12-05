@@ -252,4 +252,58 @@ Shorthand for the paths:
 - `leastlinetest.js` a9c177df1f0a0e5a, `seeds.js` 248c293671df8a53, `e2e.js` 1ce8dd32b2cafa3f.
 - Kept as the trace of builds 1-3: `leastline.js`, `leastline2.js`, `leastline3.js`.
 
+## 9. Correction after registration, before run 8: his corner slip is 13-31°, not 0.7°
+
+The chair's L293 order gave "his 0.7°" as the slip target. That figure is the AI's own straight-line slip, not his (the librarian's
+correction in `briefs/t180_export_ai_line.md`, 00:5x; P's read, `handback/p-l293-f1exit-slipsteer-P_2026-12-05.md` §0 and §2). This
+section corrects my file by appending. §0 item 4 and LS-4 keep their words as the trace.
+
+**What was wrong in this file:**
+- §0 item 4, "It is never his 0.7°" and "The lever for his slip is the slip asked per unit of steer": both treat his slip as smaller
+  than the AI's. It is larger.
+- LS-4, "Against his: … If it is under 2°": the condition it waited on is now read, and it is not under 2°. The clause scores nothing.
+
+**His slip and steer against run 7's car 1, on the same rows** (`hisbank.out`; his columns are P's per-row file, the AI's are run 7):
+
+| rows | his slip into the turn, median (°) | his steer, median (÷180) | run 7 car 1 \|slip\| median (°) | run 7 \|203\| median |
+|---|---|---|---|---|
+| 405-1561 | 22.1 | 0.748 | 6.9 | 0.064 |
+| 1789-1970 | 18.4 | 0.411 | 2.9 | 0.062 |
+| 2269-2323 | 31.2 | 0.045 | 15.0 | 0.124 |
+| 2859-3041 | 27.7 | 0.866 | 7.2 | 0.090 |
+| 3471-3535 | 66.2 | 0.300 | 8.9 | 0.154 |
+| 3762-3876 | 32.1 | 0.880 | 9.8 | 0.093 |
+| 4537-4682 | 25.6 | 0.852 | 5.7 | 0.055 |
+| 4973-5089 | 44.4 | 0.198 | 10.0 | 0.127 |
+| moved 6841-7058 | 31.3 | 0.645 | 9.3 | 0.069 |
+| moved 8771-9213 | 17.6 | 0.357 | 6.0 | 0.061 |
+
+- checked: on every heavy bank the AI's median |slip| is under his, by 15.2-57.3° (each bank's gap computed from `hisbank.out`; I first wrote the least as 15.5, by hand).
+- inferred: the AI's slip is into the turn, as his is. The AI's slip, signed by P's turn sign, has one sign on all 8 banks (−5.6 to −15.2
+  as vdir − hdg). I have not checked that the record's angle convention matches P's cross product, so the direction is not confirmed.
+- inferred, not comparable as read: his steer (wheel degrees ÷ 180) and the AI's 203 (the command into car7's law, front wheels steer ×
+  108° off the velocity) are on different scales. The table puts them side by side; it does not rank them.
+
+**What this changes in the answer:**
+- **Where the line moves, it takes the AI's slip further from his.** LS-3 predicts less steer there, and by the slip law (66° per unit)
+  less slip: about 9.3° → 8° on 6841-7058, against his 31.3°. On slip the least-steer line goes the wrong way. It is not built to close
+  this gap, and nothing in this hand-back is.
+- The lever for the gap stays where §0 put it: the slip asked per unit of steer (`DRIFT_GAIN`, car7 `:435`), which is B's file. Raising
+  it toward his slip is a change to B's law, and it is not proposed here.
+- Whether the AI's lost corner speed comes from the slide is now more doubtful: he slides more and keeps more speed. The librarian
+  calls it open; I agree.
+
+**LS-4c, added before run 8 (LS-4's other lines stand unchanged):**
+- The prediction: on each heavy bank car 1 drives, its median |slip| stays **10° or more under his median slip into the turn** in the
+  table above. Run 7's smallest gap is 15.2° (405-1561).
+- Fails if: on any heavy bank the AI's median |slip| comes within 10° of his.
+- The unwelcome outcome, in the words that would make it true: "The least-steer line does nothing for the AI's slide against his, and
+  where it moves it widens the gap."
+- Weak: LS-4c is nearly forced, since nothing in run 8's bundle from me raises slip. It is registered so that the gap is scored, not so
+  that it can be credited to this line.
+
+**P's read has landed,** so NEXT's last clause ("P reads his corner slip for LS-4") is met.
+
+Command: `node hisbank.js <P's ls2_his_slip_steer_by_row.csv> R7` (scratch `C:\consonance-scratch\c-l293\lsl\`, sha256 7bce9d8781d8cecc).
+
 NEXT: librarian collates this when the ring lands; E runs run 8 with this car's line merged into B's run-8 car when B and C are both green, and P reads his corner slip for LS-4
