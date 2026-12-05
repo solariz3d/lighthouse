@@ -13,6 +13,8 @@
   - L-S2's road mesh cache `road_ca0c4c676eee.bin` (its 1ROAD_ surfaces);
   - run 7's record.
 
+**[Marked 2026-12-05, the chair's L296 order of 10:55:19Z, from his 04:54 words in the brief at 2b9554a92: this line is one end of a per-section choice, not a rule for every corner. His car's drift helper (`script.lua`:172) rewards angle in some sections, and he chooses angle by section. On the three stretches where this line moved (rows 5717-6040, 6841-7058, 8771-9213), his own median drift is 19.6°, 30.1° and 21.0°, with 49%, 63% and 53% of ground frames at ≥ 20° (`p-l296-drift-C_2026-12-05.md` §0.4, §4; `c-l296\drift\drift_lsl.out`). Nothing below is deleted; read it as the least-angle end.]**
+
 ## 0. The answer
 
 **1. As stated, it cannot be built.**
