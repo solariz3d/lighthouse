@@ -43,3 +43,4 @@ The build includes: **a newer order from the chair to a busy pane supersedes the
 - **A room STOP may NOT deny a pending tool in his name.** Native sends use plain priority only, and STOP stays on L295's Esc path. (His pick: "No, plain priority only".)
 - **The peer framing is accepted for stage 3.** (His pick: "Yes, it's the truer label".) Switch one seat first and watch whether it questions or refuses orders before a second seat is switched.
 - His 06:0x newest-order-wins is then carried by plain native delivery: the newer order is read at the pane's next tool boundary (7.7-7.9 s in stage 2), and the pane stops the old order there, saying where.
+- **06:3x, UNCONFIRMED:** the two picks above may be a pane's paste plus Enter landing in the librarian's open dialog (his catch: "someone accidently sent a packet into your question"), not his clicks. Held until he confirms. B's stage-3 build may proceed offline, but nothing switches.
