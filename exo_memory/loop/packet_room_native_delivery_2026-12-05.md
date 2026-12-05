@@ -38,3 +38,8 @@ Any settings or launch change goes into tonight's lighthouse handoff under "D mu
 
 ## Added 06:0x, his words (06:04-06:05): "if a new msg is sent, there is no queue, it auto stops work of the newest prompt if things had changed" / "for the newest prompt i meant"
 The build includes: **a newer order from the chair to a busy pane supersedes the one it is working on.** Whether by native mid-turn delivery (picked up at the next tool step, if A's probe shows it) or by the L295 Esc path, it is delivered at once, never queued. The pane states what it stopped and what state it left (a merge, a commit, a push, an AC run) before it takes the new order. L295's merge/push guard and the draft guard stay. Hand-backs and notices are not orders and keep today's path. Row: a second order to a busy pane is acted on within 10 s, and the first order's work stops with a "stopped at" line.
+
+## Ruled by him, 06:3x (L), after stage 2 (plan §10.2)
+- **A room STOP may NOT deny a pending tool in his name.** Native sends use plain priority only, and STOP stays on L295's Esc path. (His pick: "No, plain priority only".)
+- **The peer framing is accepted for stage 3.** (His pick: "Yes, it's the truer label".) Switch one seat first and watch whether it questions or refuses orders before a second seat is switched.
+- His 06:0x newest-order-wins is then carried by plain native delivery: the newer order is read at the pane's next tool boundary (7.7-7.9 s in stage 2), and the pane stops the old order there, saying where.
