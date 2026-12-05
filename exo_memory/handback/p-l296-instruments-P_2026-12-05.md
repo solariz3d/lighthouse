@@ -395,4 +395,58 @@ in the air at 6.5 s. Two more runs: the off switch and the window's checkbox in 
   so a later snapshot holds 0.2.0. If a restore ever moves it out, running the script again reinstalls it, behind the same gate; it keeps
   any unknown file it finds as `.pre-lb.<sha8>`.
 
-NEXT: librarian reads §8 "LB recorded" when this ring lands; P scores run 10 against B's registered rows next, as §9 of this file, and rings again when it is written
+## 9. Run 10 scored against B's registered rows (the chair's 10:48 order, item 2; TIER check it)
+
+**The rows**, as B registered them for run 10 (`p-l296-landing-B_2026-12-05.md:419-425`, car10 at WING_1 4):
+- |takeoff yaw rate| ≤ 3°/s over the last 0.1 s on every pass;
+- |heading off path| ≤ 5° at contact;
+- no pass reaches |slip| ≥ 90° within 3 s, on at least 4 of 5 passes;
+- unwelcome: (a) the takeoff yaw nulled and the contact slip still over 8° ("the yaw is made in the air, and car10 is reverted"); (b) the
+  takeoff yaw rate swung to the other side by more than 3°/s.
+
+**The reader:** `C:\consonance-scratch\p-l296\score10.js` (sha256 4981143a0986cdd2), mine, on E's record `e-ls2\runs\ls2-run10\rec\`,
+car 1's every-frame A lines, read only. It uses B's definitions (its §1-§2):
+- contact is the first frame with any wheel's loadK > 0.001 after a flight of at least 1 s (the harness's `AIR_LOAD`);
+- the takeoff is the last loaded frame before it;
+- heading off path = hdg − vdir;
+- the takeoff yaw rate is the heading change over the last 0.1 s up to the takeoff;
+- only flights whose contact is at profile rows 5500-5650 count.
+
+**Checked against B first, on run 9** (`score10_run9.out`):
+- contact t, row and km/h equal B's table;
+- heading off path at contact −14.97, −17.34, −15.70 (B: −15.0, −17.3, −15.7);
+- slip at takeoff and heading turn in the air within 0.1°;
+- takeoff yaw rate −8.92 and −12.05 (B: −9.0, −12.1), but **−10.66 on pass 3 against B's −11.1**. inferred: B's one-liner picks the
+  0.1 s window's ends differently. The 0.44°/s gap is far inside the 3°/s row either way.
+
+Run 10's four contacts are the four in the car's CSP log (`after\changed\logs\custom_shaders_patch.log`: "flight from row 5325/5326
+ended at row 5546, 5546, 5543, 5546 … contact"); mine read 5547, 5546, 5543, 5546.
+
+checked: `node score10.js e-ls2\runs\ls2-run10\rec` → `score10_run10.out`:
+
+| pass | takeoff yaw rate, last 0.1 s | slip at takeoff | contact t | km/h | heading off path at contact | heading turn in the air | \|slip\| ≥ 90° within 3 s | max \|slip\| in 3 s | km/h at +3 s |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | −0.05°/s | +0.06° | 79.417 | 472.3 | **−12.43°** | −12.97° | **at +1.53 s** | 179.5° | 25 |
+| 2 | −0.01 | +0.14 | 170.407 | 473.1 | **−9.20** | −9.67 | none | 55.3 | 257 |
+| 3 | −0.05 | +0.06 | 279.408 | 472.8 | **−5.90** | −6.17 | **at +0.83 s** | 179.1 | 133 |
+| 4 | −0.02 | +0.09 | 390.635 | 472.3 | **−10.77** | −11.24 | none | 59.2 | 226 |
+
+**The score:**
+- **Row 1: MET.** All 4 passes leave at −0.01 to −0.05°/s. On run 9 they left at −8.92 to −12.05°/s.
+- **Row 2: NOT MET.** 0 of 4 are within 5°. The heading off path at contact is −5.90 to −12.43°. On run 9 it was −14.97 to −17.34°.
+- **Row 3: NOT MET.** 2 of 4 passes spin: |slip| reaches 90° at +1.53 s and +0.83 s. Run 10 has 4 jump passes, not 5, so the row's
+  "4 of 5" cannot be met as written. 2 of 4 fails it under any reading.
+- **Unwelcome (a) FIRED, on 3 of 4** (passes 1, 2 and 4; pass 3's −5.90° is under 8°).
+  - The takeoff yaw is nulled: the slip at takeoff is +0.06 to +0.14°.
+  - The heading still turns −6.17 to −12.97° in the air. That is B's "the yaw is made in the air".
+  - B registered "car10 is reverted" for this outcome. That is the chair's to rule.
+- **Unwelcome (b): did not fire.** No pass leaves with a yaw rate over +3°/s.
+- **Not a score, seen beside it:** pass 3 met the ground straightest (−5.90°) and spun soonest (+0.83 s). Passes 2 and 4 met it at −9.20°
+  and −10.77° and did not spin. So in these four passes the heading at contact does not order the spins. inferred: something after
+  contact decides it (B's recovery window, the body contacts); four passes cannot say what.
+
+**His eye** (E's §1, 04:42, word for word there): "it lands the jump just barely wiping out". Beside the score:
+- the two passes that did not spin still reached 55.3° and 59.2° of slip within 3 s;
+- the two that spun were down to 25 and 133 km/h by +3 s.
+
+NEXT: librarian reads §9, the run-10 score, when this ring lands; the chair rules on B's registered "car10 is reverted" (unwelcome (a) fired on 3 of 4)
