@@ -460,3 +460,60 @@ test('the clock 30 s after local midnight: one clean line from the pane clears i
   assert.doesNotMatch(top, /CHARLIE/, 'C replied cleanly after the error, so it is not named: ' + top);
   assert.match(top, /^\[panes\] API ERROR.*ALPHA/, 'A still is: ' + top);
 });
+
+// THE READY STAMP. "idle" here is the time since a pane's newest board text row, and a turn that sits inside one long tool call
+// writes no text, so a pane at work read "idle". The pane's own hooks keep a stamp, <data>/ready/<pane>.json: a prompt writes
+// ready:false and only a Stop writes ready:true. When that stamp says the turn is still open, the row says "working, no text"
+// in place of "idle". A stamp that is missing or unreadable keeps the row as it was (the app's own reading of such a stamp is
+// "absent", never "working"). The clock is fixed at local noon so the rows never cross midnight.
+function staleBed(at, stamp) {
+  const b = bed();
+  fs.writeFileSync(path.join(b.data, 'board.jsonl'), [
+    { pane: SIBLING, role: 'user', text: 'a prompt from another pane', ts: at - 11 * 60_000 },
+    { pane: SIBLING, role: 'assistant', text: 'a reply long enough to read as a report rather than tool narration, from a pane that is not the reader', ts: at - 10 * 60_000 },
+  ].map((o) => JSON.stringify(o)).join('\n') + '\n');
+  if (stamp !== undefined) {
+    fs.mkdirSync(path.join(b.data, 'ready'), { recursive: true });
+    fs.writeFileSync(path.join(b.data, 'ready', `${SIBLING}.json`), typeof stamp === 'string' ? stamp : JSON.stringify(stamp));
+  }
+  return b;
+}
+const localNoon = () => { const d = new Date(); d.setHours(12, 0, 0, 0); return d.getTime(); };
+const stampAt = (at, ready) => ({ ready, at: new Date(at - 11 * 60_000).toISOString(), event: ready ? 'stop' : 'prompt', pane: SIBLING });
+
+test('ready stamp: a pane whose turn is open and whose last text is 10 minutes old reads "working, no text 10m", not "idle"', () => {
+  const at = localNoon();
+  const out = runAt(staleBed(at, stampAt(at, false)), at);
+  assert.match(out, /exch today · working, no text 10m/, out);
+  assert.doesNotMatch(out, /idle 10m/, out);
+});
+
+test('ready stamp: a pane whose turn has ended still reads "idle 10m"', () => {
+  const at = localNoon();
+  const out = runAt(staleBed(at, stampAt(at, true)), at);
+  assert.match(out, /exch today · idle 10m/, out);
+  assert.doesNotMatch(out, /working, no text/, out);
+});
+
+test('ready stamp: with no stamp the row is as before, "idle 10m"', () => {
+  const at = localNoon();
+  const out = runAt(staleBed(at), at);
+  assert.match(out, /exch today · idle 10m/, out);
+  assert.doesNotMatch(out, /working, no text/, out);
+});
+
+test('ready stamp: an unreadable stamp is read as no stamp, "idle 10m"', () => {
+  const at = localNoon();
+  const out = runAt(staleBed(at, '{"ready":fal'), at);
+  assert.match(out, /exch today · idle 10m/, out);
+  assert.doesNotMatch(out, /working, no text/, out);
+});
+
+test('ready stamp: a recent pane keeps "last", whatever its stamp says', () => {
+  const at = localNoon();
+  const b = staleBed(at, stampAt(at, false));
+  fs.writeFileSync(path.join(b.data, 'board.jsonl'), JSON.stringify({ pane: SIBLING, role: 'assistant', text: 'a reply long enough to read as a report rather than tool narration, from a pane that is not the reader', ts: at - 60_000 }) + '\n');
+  const out = runAt(b, at);
+  assert.match(out, /exch today · last 1m/, out);
+  assert.doesNotMatch(out, /working, no text/, out);
+});

@@ -27,7 +27,7 @@ description cannot drift from the code without someone editing the code:
 | `ask-surface.js` | *"UserPromptSubmit hook — surface the questions the automations put to the keeper."* |
 | `baton-wake-stop.js` | *"Stop hook: the outgoing seat is caught at the one moment it can still speak."* |
 | `blind.js` | *"the blind window, as a FILE, global, fail-closed."* — a **library**, not a hook |
-| `board-digest.js` | *"UserPromptSubmit hook — the ambient board."* |
+| `board-digest.js` | *"UserPromptSubmit hook — the ambient board."* A pane whose last board text is over 5 minutes old reads "working, no text Nm" when its ready stamp (`<data>/ready/<pane>.json`) says the turn is open (`ready:false`), else "idle Nm"; a missing or unreadable stamp keeps "idle" |
 | `carrier-drift-watch.js` | *"fire `consonance/tools/carrier-drift.js` unbidden, and say nothing unless something is actually wrong."* |
 | `dispatch-gate.js` | *"ASK before a dispatch that carries no citation."* |
 | `dream-watch.js` | *"UserPromptSubmit hook. One line when the dream cycle has stopped dreaming; silent when it hasn't."* |
@@ -40,6 +40,7 @@ description cannot drift from the code without someone editing the code:
 | `transcript-watch.js` | *"UserPromptSubmit hook, Main session only."* |
 | `push-gate.js` | *"G1, CREDENTIALS BEFORE A PUSH"* — a **gate** (D248): it DENIES a `git push` whose diff adds a credential-shaped line. Global, fails open |
 | `delete-gate.js` | *"G2, JUNCTIONS BEFORE A DELETE"* — a **gate** (D248): it DENIES a recursive delete or `git worktree remove` of a tree holding a junction or symlink. Global, fails open |
+| `fetch-foreground.js` | *"A BACKGROUND FETCH MUST NOT TAKE WEB-FETCH."* — a **gate**, PreToolUse on `Agent`: it DENIES `subagent_type` "web-fetch" with `run_in_background` true or "true" (web-fetch runs in the foreground on this build, holding the turn), and passes every other call. Fails open |
 | `ask-ending.js` | *"G3, THE "WANT ME TO…?" ENDING, in SHADOW"* — a Stop-hook sensor (D248): it only logs, never blocks |
 | `release-chime.js` | *"a pleasant chime when a FINAL PRODUCT ships"* — a **PostToolUse** hook (D281) on Bash and PowerShell: plays a built-in Windows sound when a successful `gh release create` or a successful `git push` that updated `main` on t180, consonance or lighthouse; one per 2 minutes; `"chime": false` in `~/.consonance.json` silences it. Prints nothing, never blocks, fails silent |
 
