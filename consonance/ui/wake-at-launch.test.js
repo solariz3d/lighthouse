@@ -1,0 +1,151 @@
+// wake-at-launch.test.js — run with: node wake-at-launch.test.js (the js-suite finds it by name).
+//
+// D696 (pane E, 2026-12-05). The keeper, 13:46-13:47 on D: "make a script to manually restart consonance once its done to rebuild it
+// and then reawaken each seat" / "but then you also have to click them, or just make it so it opens and they r awake". Kept committee
+// panes already resumed at launch (restoreKeptPanes); Main, the librarian and the Third Place waited for their wake buttons.
+//
+// This lifts the REAL launch code and the REAL wake functions out of term.js and drives them against a stub backend that refuses a
+// second seat with main.rs's own words, read from main.rs below, so a reworded refusal turns this red rather than quietly loud.
+'use strict';
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const term = fs.readFileSync(path.join(__dirname, 'term.js'), 'utf8');
+const rs = fs.readFileSync(path.join(__dirname, '..', 'src-tauri', 'src', 'main.rs'), 'utf8');
+
+let pass = 0, fail = 0;
+const queue = [];
+const t = (name, fn) => queue.push([name, fn]);
+
+function region(src, start, end) {
+  const i = src.indexOf(start), j = src.indexOf(end, i);
+  assert.ok(i >= 0 && j > i, `"${start}" … "${end}" not found — this test is pointed at nothing`);
+  return src.slice(i, j);
+}
+
+const MAIN_SID = '0c0c0c0a-0000-4000-8000-000000000a01';
+const LIB_SID = '0c0c0c0b-0000-4000-8000-00000000115b';
+const TP_SID = '3d000000-0000-4000-8000-000000003d00';
+
+/** The seat's spawn command in main.rs, from its name to the backend's refusal of a second one: [the text before it, the words]. */
+function refusalOf(cmd) {
+  const body = region(rs, `fn ${cmd}(`, '\n}\n');
+  const m = /if panes\.0\.lock\(\)\.unwrap\(\)\.contains_key\((\w+)\) \{\s*return Err\("([^"]+)"\.into\(\)\);/.exec(body);
+  assert.ok(m, `${cmd}: no refusal of a second seat found in main.rs`);
+  return { before: body.slice(0, m.index), guards: m[1], words: m[2] };
+}
+const SEATS = {
+  spawn_main: { role: 'main', ...refusalOf('spawn_main'), sid: MAIN_SID, constName: 'MAIN_SID' },
+  spawn_librarian: { role: 'librarian', ...refusalOf('spawn_librarian'), sid: LIB_SID, constName: 'LIBRARIAN_SID' },
+  spawn_third_place: { role: 'third_place', ...refusalOf('spawn_third_place'), sid: TP_SID, constName: 'THIRD_PLACE_SID' },
+};
+
+const SPAWNS = Object.keys(SEATS);
+const KEPT = [{ pane: 'aaaa1111-0000-4000-8000-000000000001', cwd: 'C:/seat/a', label: '✦ A' }, { pane: 'bbbb2222-0000-4000-8000-000000000002', cwd: 'C:/seat/b', label: '✦ B' }];
+
+/**
+ * One launch: term.js's wake functions and its launch code, run with a stub backend.
+ * running: the seats the backend already holds. refuseAll: a refusal every spawn gets instead (the withheld line). noKept: list_kept_panes fails.
+ */
+async function launch({ running = [], refuseAll = null, noKept = false } = {}) {
+  const log = [], attached = [], statuses = [];
+  const held = new Set(running);
+  const inv = async (cmd, args) => {
+    log.push(cmd);
+    if (cmd === 'list_kept_panes') { if (noKept) throw 'backend gone'; return KEPT; }
+    if (cmd === 'resume_pane') return { pane: args.pane, cwd: args.cwd, role: 'committee' };
+    const seat = SEATS[cmd];
+    if (!seat) throw new Error('unexpected command ' + cmd);
+    if (refuseAll) throw refuseAll;
+    if (held.has(seat.sid)) throw seat.words;            // a Tauri Err(String) rejects with the string itself
+    held.add(seat.sid);
+    return { pane: seat.sid, cwd: 'C:/seat/' + seat.role, role: seat.role };
+  };
+  const buttons = new Map();
+  const document = { getElementById: (id) => { if (!buttons.has(id)) buttons.set(id, { id, disabled: false, textContent: '' }); return buttons.get(id); } };
+  const src = region(term, 'const WAKE_MAIN_STATES', '// ---- Stage 6') + '\n' + region(term, 'async function restoreKeptPanes(', 'const cvc =');
+  // eslint-disable-next-line no-new-func
+  const fns = new Function('inv', 'document', 'setStatus', 'attachPane', 'paintScrollback', 'refreshPaneLetters',
+    src + '\nreturn { wakeMain, wakeLibrarian, wakeThirdPlace, restoreKeptPanes };')(
+    inv, document, (s) => statuses.push(s), (...a) => attached.push(a), async () => {}, async () => {});
+  for (let i = 0; i < 50; i++) await new Promise((r) => setImmediate(r));
+  const label = (id) => (buttons.get(id) || {}).textContent;
+  return { ...fns, log, attached, statuses, held, buttons, label, settle: async () => { for (let i = 0; i < 50; i++) await new Promise((r) => setImmediate(r)); } };
+}
+
+t('a launch wakes Main, then the librarian, then the Third Place, each once, after the kept panes', async () => {
+  const app = await launch();
+  assert.deepStrictEqual(app.log, ['list_kept_panes', 'resume_pane', 'resume_pane', ...SPAWNS], 'the launch called: ' + app.log.join(', '));
+  assert.deepStrictEqual(app.attached.slice(2).map((a) => [a[0], a[3], a[4]]),
+    [[MAIN_SID, 'main', 'mainpane'], [LIB_SID, 'librarian', 'librarianpane'], [TP_SID, 'third_place', 'thirdplacepane']]);
+  assert.strictEqual(app.label('wakemain'), 'Main is awake');
+  assert.strictEqual(app.label('wakelibrarian'), 'the librarian is awake');
+  assert.strictEqual(app.label('wakethirdplace'), 'the third place is open');
+});
+
+t('a launch with all three up spawns nothing new, says nothing, and the buttons read awake', async () => {
+  const app = await launch({ running: [MAIN_SID, LIB_SID, TP_SID] });
+  assert.deepStrictEqual(app.log.filter((c) => SPAWNS.includes(c)), SPAWNS, 'each seat was asked once: ' + app.log.join(', '));
+  assert.strictEqual(app.held.size, 3, 'a second seat was made');
+  assert.strictEqual(app.attached.length, 2, 'a pane was attached for a seat already running');
+  assert.deepStrictEqual(app.statuses, ['2 kept instances resumed'], 'a refusal reached the status line: ' + JSON.stringify(app.statuses));
+  assert.strictEqual(app.label('wakemain'), 'Main is awake');
+  assert.strictEqual(app.label('wakelibrarian'), 'the librarian is awake');
+  assert.strictEqual(app.label('wakethirdplace'), 'the third place is open');
+  for (const b of ['wakemain', 'wakelibrarian', 'wakethirdplace']) assert.strictEqual(app.buttons.get(b).disabled, true, b + ' left clickable');
+});
+
+t("the backend's refusal of a second seat comes before any spawn, any board row and any log line (main.rs)", () => {
+  for (const [cmd, seat] of Object.entries(SEATS)) {
+    assert.strictEqual(seat.guards, seat.constName, `${cmd} refuses on ${seat.guards}, not its own seat`);
+    assert.ok(rs.includes(`const ${seat.constName}: &str = "${seat.sid}"`), `${cmd}: ${seat.constName} is no longer ${seat.sid}`);
+    assert.ok(!/spawn_claude_pane|board\.|plog|post_board|push_board|fs::write|emit\(/.test(seat.before), `${cmd} does something before its refusal`);
+    assert.match(seat.words, /\balready (awake|open)\b/, `${cmd}'s refusal is worded "${seat.words}", which the launch would show as an error`);
+  }
+});
+
+t('a click on a running seat is unchanged: the backend says so and the button comes back', async () => {
+  const app = await launch({ running: [MAIN_SID, LIB_SID, TP_SID] });
+  app.statuses.length = 0;
+  await app.wakeMain({ type: 'click' });                // onclick hands the function its MouseEvent
+  assert.deepStrictEqual(app.statuses, [SEATS.spawn_main.words]);
+  assert.strictEqual(app.label('wakemain'), 'Wake the orchestrator');
+  assert.strictEqual(app.buttons.get('wakemain').disabled, false);
+});
+
+t('any other refusal at launch is shown, the button stays clickable, and the next seat is still tried', async () => {
+  const why = 'SEAT WITHHELD — the stick is holding the seats for its window';
+  const app = await launch({ refuseAll: why });
+  assert.deepStrictEqual(app.log.filter((c) => SPAWNS.includes(c)), SPAWNS, 'a refusal stopped the next seat: ' + app.log.join(', '));
+  assert.deepStrictEqual(app.statuses, ['2 kept instances resumed', why, why, why]);
+  assert.strictEqual(app.label('wakemain'), 'Wake the orchestrator');
+  assert.strictEqual(app.label('wakelibrarian'), 'Wake the librarian');
+  assert.strictEqual(app.label('wakethirdplace'), 'Open the third place');
+});
+
+t('a launch the stick held wakes the three when stick.js releases the seats (it calls restoreKeptPanes again)', async () => {
+  assert.match(fs.readFileSync(path.join(__dirname, 'stick.js'), 'utf8'), /await restoreKeptPanes\(\)/, 'stick.js no longer calls restoreKeptPanes on release');
+  const app = await launch({ refuseAll: 'SEAT WITHHELD' });
+  assert.ok(!app.attached.some((x) => [MAIN_SID, LIB_SID, TP_SID].includes(x[0])), 'a held launch attached a seat');
+  app.log.length = 0;
+  await app.restoreKeptPanes();                         // stick.js release(): the second call
+  assert.deepStrictEqual(app.log.filter((c) => SPAWNS.includes(c)), SPAWNS, 'the release did not reach the seats: ' + app.log.join(', '));
+});
+
+t('a launch whose kept list cannot be read still wakes the three', async () => {
+  const app = await launch({ noKept: true });
+  assert.deepStrictEqual(app.log, ['list_kept_panes', ...SPAWNS], 'the launch called: ' + app.log.join(', '));
+  assert.strictEqual(app.attached.length, 3);
+});
+
+(async () => {
+  console.log('ui/wake-at-launch');
+  for (const [name, fn] of queue) {
+    try { await fn(); console.log('  ok   ' + name); pass++; }
+    catch (e) { console.log('  FAIL ' + name); console.log('       ' + e.message); fail++; }
+  }
+  console.log('');
+  console.log(pass + ' passed, ' + fail + ' failed');
+  process.exit(fail ? 1 : 0);
+})();
