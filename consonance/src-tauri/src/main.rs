@@ -8447,8 +8447,10 @@ mod l294_slim_seats_tests {
 
     #[test]
     fn a_pane_s_own_map_is_a_path_line_not_a_body() {
-        let s = map_pointer_section(Path::new("C:/r/exo_memory/map/A.md"), 681_913);
-        assert!(s.contains("`C:/r/exo_memory/map/A.md` (681913 characters)"), "{s}");
+        // a derived path (the temp folder stands in for any checkout), never one machine's drive: portable-paths
+        let p = std::env::temp_dir().join("exo_memory").join("map").join("A.md");
+        let s = map_pointer_section(&p, 681_913);
+        assert!(s.contains(&format!("`{}` (681913 characters)", p.display().to_string().replace('\\', "/"))), "{s}");
         assert!(!s.contains("YOUR OWN MAP"), "a pointer must not count as a carried map");
         let src = include_str!("main.rs");
         let body = src.split(concat!("fn intake_with_", "map(")).nth(1).expect("intake_with_map").split("\n}\n").next().unwrap();
@@ -8472,7 +8474,7 @@ mod l294_slim_seats_tests {
 
     #[test]
     fn the_chair_s_block_is_a_few_hundred_bytes() {
-        let b = chair_with_him_block(Path::new("C:/r/exo_memory/BOOT.md"));
+        let b = chair_with_him_block(&std::env::temp_dir().join("exo_memory").join("BOOT.md"));
         assert!(b.len() < 1_000, "the block is {} B", b.len());
     }
 
