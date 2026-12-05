@@ -382,6 +382,9 @@ function buildContext(meta) {
 
 function main() {
   const meta = safeParseJSON(safeReadStdin());
+  // D694: a native door's pipe and token, for the app (lib/inbox-token.js). Off for every seat the app gave no path to; never throws.
+  // The require is guarded too: a copy of this hook installed without the lib must still wake.
+  try { require('../lib/inbox-token.js').write(meta); } catch (e) { /* the app pastes, as before */ }
   // Fresh panes (Consonance's unbriefed spawn type) wake as a stock claude —
   // no digest, no ambient, no L3. See lib/fresh-guard.js for why.
   if (require('../lib/fresh-guard.js').isFreshCwd(meta.cwd)) return;

@@ -35,6 +35,7 @@ mod pane_exit;  // a pane's claude process ending by itself: shown, recorded, a 
 mod close_small;  // "Compact warm seats" (was "Close for the night"): the click's check, the ask, the compaction read from the transcript (B, L212)
 mod cut_at_handback;  // a listed builder pane cut at its hand-back, or before its dispatch when cold and large; the key is empty by default (B, L218)
 mod priority;  // High class and no EcoQoS for this process and its WebView2 children, set at startup and kept (A, D338)
+mod native_door;  // ONE seat's rings posted into its own inbox pipe instead of pasted, the paste kept as the fallback (B, D694)
 #[cfg(test)]
 mod test_scratch;  // test folders that remove themselves on drop (A, D299)
 
@@ -1447,6 +1448,13 @@ fn spawn_claude_pane(app: AppHandle, pane_id: String, cwd: String, resume: bool,
      * claude session must not be writing readiness stamps about a pane that does not exist. */
     cmd.env("CONSONANCE_PANE", &pane_id);
     cmd.env("CONSONANCE_READY_DIR", ready_dir());
+    // D694: a native door's token file. The old one (a dead child's pipe) is removed before the new child starts, and the path is
+    // named to it; its SessionStart hook writes its own pipe and token there (`dev/shell/lib/inbox-token.js`). No other seat is
+    // given a path, so no other seat writes one. The letter is read, never allocated.
+    if let Some(token) = native_door::door_token_path(read_letters().get(&pane_id).map(String::as_str), &data_dir(), &pane_id) {
+        let _ = fs::remove_file(&token);
+        cmd.env(native_door::TOKEN_ENV, &token);
+    }
     // ambient location (Settings): passed as env so session hooks see the chair's chosen sky
     // immediately on new spawns. Local env on a local child — never leaves this machine.
     {
@@ -12311,6 +12319,14 @@ fn on_pane_exit(app: &AppHandle, pane: &str, pid: Option<u32>, code: Option<u32>
     let still_ours = pid.is_some()
         && LEAVE_PHASE.load(Ordering::SeqCst) == LEAVE_IDLE
         && app.try_state::<Panes>().is_some_and(|p| harvest_guard::recover(p.0.lock()).get(pane).is_some_and(|s| s.pid == pid));
+    // D694: the native door's token goes with the child that wrote it, before anything below can return; kept only when the map
+    // already holds a newer child (a respawn's late exit), whose own file it is.
+    let held = app.try_state::<Panes>().map(|p| harvest_guard::recover(p.0.lock()).get(pane).map(|s| s.pid)).unwrap_or(None);
+    if native_door::forget_on_exit(held, pid) {
+        if let Some(token) = native_door::token_path(&data_dir(), pane) {
+            let _ = fs::remove_file(&token);
+        }
+    }
     let role = pane_role(app, pane);
     let (seat, cwd) = reopen_seat(fixed_seat_cwd(pane), &role, &read_kept(), pane);
     let action = pane_exit::decide(
@@ -14292,7 +14308,29 @@ fn drain_inboxes(app: &AppHandle) {
 
 /// The one write into a pane: `deliver` over the pane's PTY writer and its live screen. Every caller
 /// gets the submit check, because there is one function (D415; the reason is `deliver_pull`'s).
+///
+/// D694 (pane B): for a native door (`native_door::NATIVE_DOORS`, one seat) the message is first posted into the seat's own
+/// inbox pipe, plain priority, and the paste is skipped. With no token file, a malformed one, or a pipe that will not open,
+/// nothing has been written and the paste runs as before. A write that breaks after the pipe opened is an error, never a paste.
+/// Every gate is the caller's, unchanged: this decides how the message is written, never whether.
 fn inject_to_pane(panes: &State<Panes>, pane_id: &str, text: &str, emus: &PaneEmus) -> Result<Submit, String> {
+    if panes.0.lock().unwrap().get(pane_id).is_none() {
+        return Err("pane not found".to_string());
+    }
+    // READ, never allocated: `pane_letter` would hand a letter to Main, the librarian and every pane a message reaches.
+    let letter = read_letters().get(pane_id).cloned();
+    let token = || native_door::token_path(&data_dir(), pane_id).and_then(|p| fs::read_to_string(p).ok());
+    match native_door::native_first(letter.as_deref(), token, native_door::open_pipe, text) {
+        native_door::Outcome::Posted => return Ok(Submit::Posted),
+        native_door::Outcome::Broken(e) => {
+            return Err(format!("{e}; NOT pasted, because part of it may already be in the seat and a paste could deliver it twice"))
+        }
+        native_door::Outcome::Paste(why) => {
+            if native_door::is_native_door(letter.as_deref()) {
+                plog(&format!("native door {}: pasted instead ({why})", short_id(pane_id)));
+            }
+        }
+    }
     deliver(
         &mut |f| {
             let mut map = panes.0.lock().unwrap();
@@ -14348,6 +14386,9 @@ enum Submit {
     NotOurs,
     /// No reading could decide: no screen, no composer row, or two grids that disagree.
     Unknown,
+    /// D694: posted into the seat's own inbox pipe (`native_door`), plain priority. The composer was never touched and has
+    /// nothing to read; the seat reads the message at its next tool boundary, framed as a peer's.
+    Posted,
 }
 
 /// One reading's decision. Pure, the way `submit_delay_ms` and `ring_reply` are, so every row is a
@@ -14517,6 +14558,8 @@ fn delivery_receipt(render: Receipt, submit: Submit) -> Receipt {
         (Receipt::NotAttempted, _) => Receipt::NotAttempted,
         (_, Submit::NotSubmitted { .. }) => Receipt::NotSubmitted,
         (Receipt::Received, Submit::Submitted { .. }) => Receipt::Received,
+        // D694: a native post has no composer to read; the render check alone says it reached the seat.
+        (Receipt::Received, Submit::Posted) => Receipt::Received,
         _ => Receipt::Unconfirmed,
     }
 }
@@ -14545,6 +14588,11 @@ fn submit_note(wrote: &Result<Submit, String>) -> &'static str {
         }
         Ok(Submit::NotOurs) => {
             " [SUBMIT UNCONFIRMED — after the Enter the input box held text not read as this message, so no Enter was retried; look there: if it is this message, press Enter, do NOT re-send]"
+        }
+        // D694: said on every row that carries a native post, because the seat was given a PEER's message, not his
+        // words (plan §10.2, the cost to watch before a second door is switched).
+        Ok(Submit::Posted) => {
+            " [NATIVE — posted into the seat's own inbox pipe, plain priority; it reads it at its next tool boundary, framed as a peer's message, not as the user's]"
         }
         _ => "",
     }
@@ -27779,6 +27827,105 @@ mod submit_check_tests {
         for key in ["b\"\\x7f\"", "b\"\\x08\"", "b\"\\x15\"", "b\"\\x03\""] {
             assert!(!live.contains(key), "a pane write of {key} edits or interrupts the composer");
         }
+    }
+}
+
+/// D694 (pane B) — the native door's wiring. Its rules are native_door.rs's, tested there; these pin where main.rs calls them:
+/// inside the one write (`inject_to_pane`, so the one door before every call of it still decides), before the paste, which stays.
+#[cfg(test)]
+mod native_door_wiring_tests {
+    use super::*;
+
+    fn src() -> String {
+        fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n")
+    }
+    fn body_of(src: &str, sig: &str) -> String {
+        let after = src.split(sig).nth(1).unwrap_or_else(|| panic!("no {sig} — re-point this test"));
+        after[..after.find("\n}\n").expect("no end of function")].to_string()
+    }
+    /// The live code: every line outside a `#[cfg(test)] mod` (the walk `the_source_writes_one_paste_and_no_clear_or_delete_key` uses).
+    fn live(src: &str) -> String {
+        let (mut out, mut in_test, mut pending) = (String::new(), false, false);
+        for line in src.lines() {
+            if in_test {
+                in_test = !line.starts_with('}');
+                continue;
+            }
+            if line.starts_with("#[cfg(test)]") {
+                pending = true;
+                continue;
+            }
+            if pending && line.starts_with("mod ") {
+                (pending, in_test) = (false, true);
+                continue;
+            }
+            pending = false;
+            out.push_str(line);
+            out.push('\n');
+        }
+        out
+    }
+
+    /// The one write tries the native door first and keeps the paste: Posted returns at once, a broken write is an error and
+    /// never a paste, and every other outcome falls through to `deliver`. The letter is READ, never allocated: `pane_letter`
+    /// would hand a letter to Main, the librarian and every pane a message reaches.
+    #[test]
+    fn inject_to_pane_tries_the_native_door_first_and_keeps_the_paste() {
+        let b = body_of(&src(), "fn inject_to_pane(");
+        let native = b.find("native_door::native_first(").expect("inject_to_pane does not try the native door");
+        let paste = b.find("deliver(").expect("the paste is gone: it is the fallback");
+        assert!(native < paste, "the paste runs before the native attempt");
+        assert!(b.contains("native_door::Outcome::Posted => return Ok(Submit::Posted),"), "a native post is not returned as Posted");
+        let (broken, paste_arm) = (b.find("native_door::Outcome::Broken(").expect("no Broken arm"), b.find("native_door::Outcome::Paste(").expect("no Paste arm"));
+        assert!(broken < paste_arm && b[broken..paste_arm].contains("return Err("), "a broken native write is not an error");
+        assert!(paste_arm < paste && !b[paste_arm..paste].contains("return"), "the Paste arm does not fall through to the paste");
+        assert!(b.contains("read_letters().get(pane_id)") && !b.contains("pane_letter("), "the letter is allocated, not read");
+        let found = b.find(".get(pane_id).is_none()").expect("the pane-not-found check is gone");
+        assert!(found < native, "a pane that is not open is posted to");
+    }
+
+    /// The native write is reached only through `inject_to_pane`, so the one door (`gate_or_queue`, asked before every call of
+    /// it: `every_write_into_a_pane_asks_the_inbox_first`) still decides every native ring.
+    #[test]
+    fn the_native_write_is_reached_only_through_inject_to_pane() {
+        let s = src();
+        let l = live(&s);
+        assert_eq!(l.matches("native_door::native_first(").count(), 1, "one native write in the live code");
+        assert_eq!(l.matches("native_door::open_pipe").count(), 1, "one live opener");
+        let b = body_of(&s, "fn inject_to_pane(");
+        assert!(b.contains("native_door::native_first(") && b.contains("native_door::open_pipe"), "the native write is outside inject_to_pane");
+    }
+
+    /// A native post is Received only with the render check, like a submitted paste, and its note says what the seat was given:
+    /// a peer's message, plain priority (§10.2's cost, said on every row that carries it).
+    #[test]
+    fn a_native_post_is_received_only_with_the_render_check_and_says_it_is_a_peers() {
+        assert_eq!(delivery_receipt(Receipt::Received, Submit::Posted), Receipt::Received);
+        assert_eq!(delivery_receipt(Receipt::Unconfirmed, Submit::Posted), Receipt::Unconfirmed);
+        assert_eq!(delivery_receipt(Receipt::NotAttempted, Submit::Posted), Receipt::NotAttempted);
+        let note = submit_note(&Ok(Submit::Posted));
+        assert!(note.contains("NATIVE") && note.contains("peer") && note.contains("plain priority"), "{note:?}");
+    }
+
+    /// The spawn: a native door's old token file is removed before the child starts, and the new path is named to it; the path
+    /// comes from `door_token_path`, so no other seat is given one. The letter is read, never allocated.
+    #[test]
+    fn a_native_doors_spawn_clears_the_old_token_and_names_the_new_one() {
+        let spawn = body_of(&src(), "fn spawn_claude_pane(");
+        let at = |n: &str| spawn.find(n).unwrap_or_else(|| panic!("spawn_claude_pane has no {n}"));
+        let path = at("native_door::door_token_path(read_letters().get(&pane_id).map(String::as_str), &data_dir(), &pane_id)");
+        let (rm, env, go) = (at("fs::remove_file(&token)"), at("cmd.env(native_door::TOKEN_ENV, &token)"), at("pair.slave.spawn_command(cmd)"));
+        assert!(path < rm && rm < env && env < go, "path -> remove the old file -> name it -> spawn is out of order");
+    }
+
+    /// The exit: the token goes with its child, decided by `forget_on_exit` on the pid the map holds, BEFORE any early return.
+    #[test]
+    fn a_childs_exit_removes_its_token_file() {
+        let exit = body_of(&src(), "fn on_pane_exit(");
+        let at = |n: &str| exit.find(n).unwrap_or_else(|| panic!("on_pane_exit has no {n}"));
+        let forget = at("native_door::forget_on_exit(");
+        assert!(forget < at("let Some(row) = pane_exit::exited_row("), "an exit with no row keeps its token");
+        assert!(exit[forget..].contains("fs::remove_file(&token)"), "the token file is not removed");
     }
 }
 

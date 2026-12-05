@@ -268,6 +268,9 @@ function catchUp({ dir = DIGESTS_DIR, log = EVENT_LOG, now = new Date(), days = 
 function main() {
   const meta = safeParseJSON(safeReadStdin());
 
+  // D694: the native door's token goes with its session (lib/inbox-token.js; its own session's file only, never a child's).
+  try { require('../lib/inbox-token.js').remove(meta); } catch (e) { /* the app removes it at the child's exit */ }
+
   appendPulseNote(meta);
 
   const ymd = todayYMD();
