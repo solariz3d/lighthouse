@@ -14,8 +14,12 @@
 //! main.rs holds the impure half: `cut_at_handback_after_ring` (from `pane_call_librarian_exec`), `cut_before_dispatch` (from
 //! `chair_inject_exec`), and the one `/compact` send both share with the close (`compact_and_confirm`).
 
-/// The context, in tokens, over which a listed pane is cut. The same bar as the close's (close-small.js BIG).
-pub const DIAL: u64 = 300_000;
+/// The context, in tokens, over which a listed pane is cut. 100k since L294 (his order, 00:53: usage first, and the threshold must not
+/// limit the builder panes' room to work). It no longer equals the close's bar (close-small.js BIG, still 300k), on purpose: this cut
+/// comes only at a hand-back or before the next dispatch, when the pane's work is committed and rung, so a low dial takes no room from
+/// a lap in progress and spares every later call a large cache re-read; the close is his click on warm seats at any moment, and its
+/// bar was not part of the order. The same-lap exception still spares a pane up to HARD_WINDOW, so a lap's own work is not cut.
+pub const DIAL: u64 = 100_000;
 /// A pane whose last call is at least this old has a cold cache (close-small.js WARM_MIN: a seat is warm under 50 minutes).
 pub const COLD_MIN: u64 = 50;
 /// The config key.
@@ -339,7 +343,7 @@ mod tests {
     #[test]
     fn a_listed_pane_under_the_dial_is_not() {
         assert!(after_turn(true, &[], Some(DIAL), DIAL).is_err());
-        assert!(after_turn(true, &[], Some(119_000), DIAL).is_err());
+        assert!(after_turn(true, &[], Some(90_000), DIAL).is_err());
         assert!(after_turn(true, &[], None, DIAL).is_err(), "an unread context is not over the dial");
     }
     #[test]
@@ -446,7 +450,7 @@ mod tests {
     fn an_unlisted_warm_or_small_pane_receives_its_dispatch_at_once() {
         assert!(!before_dispatch(false, Some(240), Some(750_000), DIAL), "unlisted");
         assert!(!before_dispatch(true, Some(COLD_MIN - 1), Some(750_000), DIAL), "warm: a cut at the hand-back is the warm case");
-        assert!(!before_dispatch(true, Some(240), Some(200_000), DIAL), "small");
+        assert!(!before_dispatch(true, Some(240), Some(90_000), DIAL), "small");
         assert!(!before_dispatch(true, None, Some(750_000), DIAL), "no call read");
     }
 
@@ -530,6 +534,40 @@ mod tests {
     #[test]
     fn e6_a_context_that_could_not_be_read_is_not_counted_large() {
         assert!(!before_dispatch(true, Some(240), None, DIAL));
+    }
+
+    // L294: the dial at 100k (his order, 00:53). These pin the number; at 300k the 120k rows are red.
+    #[test]
+    fn l294_a_listed_pane_at_120k_is_cut_at_its_handback() {
+        let l = listing(Some(&cfg(r#"["B"]"#)), &[]);
+        assert_eq!(at_ring(l.has("B"), HANDBACK), Some(Ok(())));
+        assert_eq!(after_turn(true, &[], Some(120_000), DIAL), Ok(120_000));
+    }
+    #[test]
+    fn l294_a_listed_pane_at_90k_is_not() {
+        assert!(after_turn(true, &[], Some(90_000), DIAL).is_err());
+        assert!(!before_dispatch(true, Some(240), Some(90_000), DIAL));
+    }
+    #[test]
+    fn l294_a_cold_pane_at_120k_is_cut_before_a_new_lap_s_dispatch() {
+        assert!(before_dispatch_in_lap(true, Some(90), Some(120_000), DIAL, false));
+    }
+    #[test]
+    fn l294_same_lap_at_500k_is_not_cut_before_its_dispatch() {
+        let same = same_lap(Some("L294"), marked_lap("L294 same lap: addendum").as_deref());
+        assert!(same);
+        assert!(!before_dispatch_in_lap(true, Some(90), Some(500_000), DIAL, same));
+    }
+    #[test]
+    fn l294_same_lap_at_650k_is_cut_past_the_hard_window() {
+        assert!(before_dispatch_in_lap(true, Some(90), Some(650_000), DIAL, true));
+    }
+    #[test]
+    fn l294_the_close_s_bar_is_not_moved_with_the_dial() {
+        // The order: "Do NOT change the close's bar". close-small.js BIG stays 300000 while the dial is lower.
+        let js = include_str!("../../tools/close-small.js");
+        assert!(js.contains("const BIG = 300000;"), "the close's bar moved");
+        assert!(DIAL < 300_000);
     }
     #[test]
     fn g1_a_ring_is_a_handback_only_when_it_points_into_the_handback_folder() {
