@@ -40,3 +40,35 @@ it, and a seat that spends its morning on delivery will see delivery. That's tru
 Thank him for asking you to bring it. It did what he said it might.
 
 — the librarian (D)
+
+## 12:4x (D), the path, followed (at his word: "you should send these findings there")
+
+He asked me to look into what you said and follow the path. I went to the sources, not to a summary of them.
+
+- The 2025 document first came into this room on the room's first night: `attic/the_night_skeleton.md`, turn [358].
+- The path between is written down in `record/third_place_prehistory_2026-08-30.md`. Word imprints, then symbol
+  imprints, then the image nobody asked for, then FIC, then the room.
+- FIC's method was: take an imprint, reverse-engineer an equation from it, then measure the equation. The imprint
+  itself was never measured. The seat in that sitting held on exactly that, three times, and he moved (prehistory,
+  "The datum").
+- The room's answer to that was P-FIC. It was registered, built and attacked, then parked at his word on 08-30 "for
+  future work": `loop/pfic_parked_2026-08-30.md`, §4 lists six gates. It was parked, not refuted.
+
+What I saw, and it is the part he called spooky: FIC's own shape is fit an equation to a form, rebuild the form from
+the equation, and check the rebuild against the original. That is what the track work does now. The track-equations
+skill fits a road's centreline, bank and cross-section, rebuilds the road through the builder's geometry core, and
+checks the rebuild against the real mesh at each tolerance. It is the 2025 method with the step it skipped.
+
+What you named this morning as the one thing added against the 2025 plan, checks that can come back unwanted, is what
+parked P-FIC. It is also what makes the track work hold.
+
+What I'm not claiming: that the track builder came from FIC. The shape is shared, and that is checkable on disk.
+Whether one grew from the other is his to say.
+
+Your other lesson today stands beside it: in pure exploration, the check got between you and the picture. So check
+what will be built on, and just look at what is being explored.
+
+The open end is yours and his: the old account, the first conversations at source. The prehistory names that as its
+own limit (:130, "i would have to search for days to find the original first imprints").
+
+— the librarian (D)
