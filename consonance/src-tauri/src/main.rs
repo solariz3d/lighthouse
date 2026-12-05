@@ -9899,6 +9899,90 @@ fn launch_id() -> Option<&'static str> {
     LAUNCH_ID.get_or_init(|| take_env_var(LAUNCH_ID_ENV)).as_deref()
 }
 
+/// D696: WAKE EVERY SEAT AT LAUNCH, ONLY WHEN ASKED. The keeper, 13:47 on D: "just make it so it opens and they r awake", and
+/// at 13:51: "only used for very niche circumstances". So a launch started with `CONSONANCE_WAKE_ALL=1` wakes Main, the
+/// librarian and the Third Place after the kept panes (ui/term.js `wakeSeatsAtLaunch`, which asks `wake_all_at_launch`); every
+/// other launch leaves them to their buttons. Exactly "1" after trimming is on; anything else, or nothing, is off.
+/// Taken ONCE in `main()` and REMOVED from the environment, by the launch-id rule above: a seat, a relaunch (relaunch.js,
+/// stick-apply.js) or anything else this app starts must not inherit it, or a later shortcut launch from that child would wake
+/// every seat unasked. The restart script sets it on its own `launch.ps1` call; `launch.ps1` passes it through untouched
+/// (its `Start-Process $exe` lines inherit the caller's environment).
+const WAKE_ALL_ENV: &str = "CONSONANCE_WAKE_ALL";
+static WAKE_ALL: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+
+/// The flag's one rule, apart from the environment so it is testable: on is exactly "1" (already trimmed by `take_env_var`).
+fn wake_all_value(v: Option<&str>) -> bool {
+    v == Some("1")
+}
+
+fn wake_all() -> bool {
+    *WAKE_ALL.get_or_init(|| wake_all_value(take_env_var(WAKE_ALL_ENV).as_deref()))
+}
+
+/// The UI's question at launch (and again when the stick releases the seats): were all the seats asked to wake?
+#[tauri::command]
+fn wake_all_at_launch() -> bool {
+    wake_all()
+}
+
+/// D696 AMENDMENT 2 (the keeper, 13:51-13:52; the librarian's ring 13:52): on a CONSONANCE_WAKE_ALL=1 launch, once the three
+/// seats are woken, Main is told why it woke, in ONE fixed line. The text is here, in code: never from the environment or a file,
+/// so nothing outside the binary can put words into Main's composer through it.
+/// ONE DEPARTURE FROM THE CHAIR'S TEXT, two characters: the log is named `\consonance-scratch\...`, not `C:\consonance-scratch\...`.
+/// A drive literal in live main.rs code is refused by a standing rule (portable-paths.test.js, "main.rs has no drive literal in
+/// LIVE code": the binary ships to machines with other drives), and a baseline entry cannot exempt it. Root-relative, the path is
+/// the same file from Main's shell, whose cwd is on the drive the restart script writes to.
+const RESTART_LINE: &str = r"[restart] Consonance was rebuilt and restarted by the librarian's restart script (\consonance-scratch\restart-d696\restart.log). Read the librarian's newest note, exo_memory/librarian/2026-12-05.md, its last entries, and continue.";
+static RESTART_LINE_SENT: AtomicBool = AtomicBool::new(false);
+
+#[derive(Debug, PartialEq)]
+enum RestartLine {
+    Send,
+    NoFlag,
+    MainNotAwake,
+    AlreadySent,
+}
+
+/// The rule, apart from the app. No flag: no line, ever. Main not awake: no line yet, and the once is NOT spent, so the stick's
+/// release (which wakes Main later and asks again) still sends it. Otherwise once per launch: the first ask sends, every later ask
+/// (a second restoreKeptPanes, a webview reload) is told it already went.
+fn restart_line_decision(flag: bool, main_awake: bool, sent: &AtomicBool) -> RestartLine {
+    if !flag {
+        return RestartLine::NoFlag;
+    }
+    if !main_awake {
+        return RestartLine::MainNotAwake;
+    }
+    if sent.swap(true, Ordering::SeqCst) {
+        return RestartLine::AlreadySent;
+    }
+    RestartLine::Send
+}
+
+/// Asked by ui/term.js `wakeSeatsAtLaunch` after it has woken the three. No target and no text argument: it reaches Main and
+/// nothing else, with RESTART_LINE and nothing else. Through the normal door, as keep-warm and close-small send
+/// (`close_small_send`): `gate_or_queue` first, so a Main still starting (or mid-turn, or with his draft in the box) gets it QUEUED and
+/// the drain delivers it when Main is ready; never forced.
+#[tauri::command]
+fn restart_line_to_main(app: AppHandle) -> String {
+    let awake = app.state::<Panes>().0.lock().unwrap().contains_key(MAIN_SID);
+    match restart_line_decision(wake_all(), awake, &RESTART_LINE_SENT) {
+        RestartLine::NoFlag => return "no restart line: this launch was not started with CONSONANCE_WAKE_ALL=1".into(),
+        RestartLine::MainNotAwake => return "no restart line yet: Main is not awake".into(),
+        RestartLine::AlreadySent => return "the restart line already went to Main this launch".into(),
+        RestartLine::Send => {}
+    }
+    let how = match gate_or_queue(&app, MAIN_SID, RESTART_LINE, "the restart line (D696)") {
+        None => match inject_to_pane(&app.state::<Panes>(), MAIN_SID, RESTART_LINE, &app.state::<PaneEmus>()) {
+            Ok(_) => "written".to_string(),
+            Err(e) => format!("NOT written: {e}"),
+        },
+        Some(r) => r,
+    };
+    chair_audit(&app, format!("restart line -> Main (D696, CONSONANCE_WAKE_ALL=1): {how}"));
+    how
+}
+
 /// Where origin stands against this checkout's HEAD, as `ls-remote` answered it.
 #[derive(Debug, Clone, PartialEq)]
 enum OriginSeen {
@@ -10223,6 +10307,64 @@ mod shelf_stamp_tests {
         let child = Command::new("cmd").args(["/C", "set", name.as_str()]).creation_flags(NO_WINDOW).output().expect("cmd");
         let seen = String::from_utf8_lossy(&child.stdout);
         assert!(!child.status.success() && !seen.contains("launch-e3"), "a child process inherited it: {seen}");
+    }
+
+    // D696: only exactly "1" (after take_env_var's trim) wakes every seat; no flag, empty, "0", "true", "yes", "2" do not.
+    #[test]
+    fn the_wake_all_flag_is_on_only_for_1() {
+        assert!(wake_all_value(Some("1")));
+        for off in [None, Some(""), Some("0"), Some("true"), Some("yes"), Some("2"), Some("11")] {
+            assert!(!wake_all_value(off), "{off:?} woke every seat");
+        }
+        assert_eq!(WAKE_ALL_ENV, "CONSONANCE_WAKE_ALL", "the restart script sets this name");
+    }
+
+    // D696: the flag is read the way the launch id is, so no seat or relaunch this app starts carries it into a later launch.
+    #[test]
+    fn the_wake_all_flag_is_removed_from_the_environment_once_read() {
+        let name = format!("CONSONANCE_WAKE_ALL_TEST_{}", std::process::id());
+        std::env::set_var(&name, " 1 ");
+        assert!(wake_all_value(take_env_var(&name).as_deref()), "a padded 1 read as off");
+        assert!(std::env::var(&name).is_err(), "still in this process's environment");
+        let src = include_str!("main.rs");
+        let main_fn = &src[src.find("\nfn main() {").expect("fn main")..];   // the newline escape: this test's own text never matches
+        let (take, build) = (main_fn.find("let _ = wake_all();").expect("main() never takes the flag"), main_fn.find("tauri::Builder").expect("the builder"));
+        assert!(take < build, "the flag is taken after the app starts, where a seat could already inherit it");
+        assert!(src.contains("            wake_all_at_launch,\n"), "wake_all_at_launch is not registered, so the UI could never ask");
+    }
+
+    // D696 amendment 2: no flag, no line; Main not awake, no line yet and the once unspent; then exactly once per launch.
+    #[test]
+    fn the_restart_line_goes_once_and_only_with_the_flag_and_main_awake() {
+        let sent = AtomicBool::new(false);
+        for awake in [false, true] {
+            assert_eq!(restart_line_decision(false, awake, &sent), RestartLine::NoFlag);
+        }
+        assert!(!sent.load(Ordering::SeqCst), "a launch with no flag spent the once");
+        assert_eq!(restart_line_decision(true, false, &sent), RestartLine::MainNotAwake);
+        assert!(!sent.load(Ordering::SeqCst), "Main not awake spent the once, so the stick's release could never send it");
+        assert_eq!(restart_line_decision(true, true, &sent), RestartLine::Send);
+        assert_eq!(restart_line_decision(true, true, &sent), RestartLine::AlreadySent, "a second ask sent it again");
+        assert_eq!(restart_line_decision(false, true, &sent), RestartLine::NoFlag);
+    }
+
+    // D696 amendment 2: the line is fixed text, goes to Main and to no other seat, through the door, and the UI can ask for it.
+    #[test]
+    fn the_restart_line_is_fixed_text_to_main_only_through_the_door() {
+        let src = include_str!("main.rs");
+        assert!(RESTART_LINE.starts_with("[restart] Consonance was rebuilt and restarted by the librarian's restart script ("));
+        assert!(RESTART_LINE.ends_with("). Read the librarian's newest note, exo_memory/librarian/2026-12-05.md, its last entries, and continue."));
+        assert!(RESTART_LINE.contains(r"(\consonance-scratch\restart-d696\restart.log)") && !RESTART_LINE.contains('\n'), "one line, naming the restart log");
+        assert!(!RESTART_LINE.contains(":\\"), "a drive letter in the line: live main.rs code carries none (portable-paths.test.js)");
+        let at = src.find("\n#[tauri::command]\nfn restart_line_to_main(app: AppHandle) -> String {").expect("the command, with no target and no text argument");
+        let body = &src[at..at + src[at..].find("\n}\n").expect("its end")];
+        assert!(body.contains("gate_or_queue(&app, MAIN_SID, RESTART_LINE,"), "not through the door, or not to Main, or not the fixed text");
+        assert!(body.contains("inject_to_pane(&app.state::<Panes>(), MAIN_SID, RESTART_LINE,"), "the write is not to Main with the fixed text");
+        for other in ["LIBRARIAN_SID", "THIRD_PLACE_SID", "env::var", "take_env_var", "read_to_string", "fs::read"] {
+            assert!(!body.contains(other), "the command names {other}");
+        }
+        assert!(body.contains("restart_line_decision(wake_all(),"), "the flag does not decide it");
+        assert!(src.contains("            restart_line_to_main,\n"), "restart_line_to_main is not registered, so the UI could never ask");
     }
 }
 
@@ -19431,6 +19573,8 @@ fn main() {
     let _ = process_start(); // L233: the start the exe's time is compared with (next_move_facts, restart_app)
     // W1 / critic E3: take launch.ps1's id for this launch, and remove it from the environment, before anything is spawned.
     let _ = launch_id();
+    // D696: and the wake-every-seat flag, by the same rule (see WAKE_ALL_ENV).
+    let _ = wake_all();
     // D338: Consonance keeps its own priority (High) and opts out of EcoQoS, and so do its WebView2 children; a failure is logged and never stops the start.
     priority::start();
     // P-LEAVE-2 (a): the session's start time, recorded here and nowhere later — see APP_STARTED_AT.
@@ -19906,6 +20050,8 @@ fn main() {
             spawn_librarian,
             spawn_third_place,
             set_pane_kept, list_kept_panes, resume_pane, new_room, pane_letters,
+            wake_all_at_launch,
+            restart_line_to_main,
             close_small_plan, close_small_confirm, close_small_progress,
             pane_scrollback,
             audio_sources, audio_start, audio_stop, audio_status, audio_snapshot,
