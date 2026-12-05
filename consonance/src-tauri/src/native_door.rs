@@ -5,8 +5,9 @@
 //! Stage 3 of `exo_memory/loop/plan_room_native_delivery_2026-12-05.md` (§7 item 3): "the switch of the final write only:
 //! `deliver` posts to the pipe, with the paste kept as the fallback when a seat has no token file. One seat first." Everything
 //! that decides (the address table, the ring gates, the owed hand-back, the inbox and its hold, STOP/HOLD) stays where it is: this
-//! module is reached only from `inject_to_pane`, behind the one door (`gate_or_queue`), so it changes HOW a message is written,
-//! never WHETHER.
+//! module's write is reached only from `inject_to_pane`, behind the one door (`gate_or_queue`), so it changes HOW a message is
+//! written, never WHETHER. Item 1 (the chair's 11:33 order) adds WHEN for an open door: the door and the drain ask `door_open`
+//! and `skips_turn_wait` (through `main.rs` `native_skips_wait`) and stop waiting for the seat's turn to end.
 //!
 //! ## The rules, each a row below
 //!
@@ -19,6 +20,12 @@
 //!   or HOLD (`interrupt_marker`) that L295's Esc has JUST preceded (`note_esc`, then `take_esc`) goes at `now`
 //!   (`priority_for`), and nothing else does. A STOP that sent no Esc (the pane was idle, or it saw his draft, D074, where the
 //!   running turn may be his own) stays plain, so `now` never ends a turn the Esc was held back from.
+//! - **No wait for the turn to end through an open door** (D694 item 1, the chair's 11:33 order). A ring to a native door whose
+//!   token file parses (`door_open`) is written at once, mid-turn, instead of queueing for the seat's Stop: the native write
+//!   never touches the composer, and the seat reads it at its next tool boundary. Only while the composer reads empty
+//!   (`skips_turn_wait`): his draft, or a composer that cannot be read, holds it exactly as before (D074; unknown waits). The
+//!   one residue: a token file that parses but whose pipe will not open (a seat gone with no exit seen) falls back to the paste
+//!   into a busy pane, where Claude Code queues it, as L295's unsettled Esc already does.
 //! - **The paste is the fallback** when the seat has no token file, the file is unreadable or malformed, or the pipe will not
 //!   open. Nothing has been written in any of those cases, so a paste cannot double the message.
 //! - **A write that breaks after the pipe opened is an ERROR, never a paste.** Some bytes may have reached the seat; a paste on
@@ -111,6 +118,19 @@ pub const TOKEN_DIR: &str = "inbox-token";
 /// Is this letter a native door? A pane with no letter is not.
 pub fn is_native_door(letter: Option<&str>) -> bool {
     letter.is_some_and(|l| NATIVE_DOORS.contains(&l))
+}
+
+/// D694 item 1 (the chair, 11:33): is this seat's native door OPEN, i.e. a native letter whose token file reads and parses? The
+/// same two checks `native_first` makes before it opens the pipe; `read_token` is called only for a native door. PURE.
+pub fn door_open(letter: Option<&str>, read_token: impl FnOnce() -> Option<String>) -> bool {
+    is_native_door(letter) && read_token().is_some_and(|file| parse_token_file(&file).is_ok())
+}
+
+/// D694 item 1: does a ring skip the wait for the seat's turn to end? Only through an open native door, which never touches the
+/// composer and is read at the seat's next tool boundary, and only while the composer reads EMPTY: his draft, or a composer
+/// that cannot be read, holds a ring exactly as before (D074, and unknown waits). PURE.
+pub fn skips_turn_wait(door_open: bool, composer_empty: bool) -> bool {
+    door_open && composer_empty
 }
 
 /// The token file for a pane: `<data>/inbox-token/<pane>.json`. None for a pane id that is not a plain id, so a name can never
@@ -464,6 +484,29 @@ mod tests {
 
     /// THE ESC MARK: taken once, only for its own pane, and only while fresh, so one Esc lends `now` to one write and no
     /// later, unrelated STOP inherits it.
+    #[test]
+    fn a_door_is_open_only_for_a_native_letter_whose_token_file_parses() {
+        assert!(door_open(Some("B"), || Some(file(PIPE, TOKEN))), "B with a good token file is not open");
+        assert!(!door_open(Some("B"), || None), "B with no token file is open");
+        assert!(!door_open(Some("B"), || Some(String::new())), "B with an empty token file is open");
+        assert!(!door_open(Some("B"), || Some(file(r"\\server\pipe\x", TOKEN))), "a remote pipe opens the door");
+        assert!(!door_open(Some("B"), || Some(file(PIPE, "short"))), "a token that is not one opens the door");
+        let mut read = false;
+        assert!(!door_open(Some("A"), || { read = true; Some(file(PIPE, TOKEN)) }), "A is open");
+        assert!(!read, "a seat that is not a native door had its token file read");
+        assert!(!door_open(None, || Some(file(PIPE, TOKEN))), "a pane with no letter is open");
+    }
+
+    /// D694 ITEM 1: the turn-end wait is skipped only through an open door with an empty composer; his draft or an unreadable
+    /// composer (`composer_empty` false) holds the ring as before, open door or not.
+    #[test]
+    fn the_turn_wait_is_skipped_only_for_an_open_door_and_an_empty_composer() {
+        assert!(skips_turn_wait(true, true), "an open door with an empty composer still waits for the turn to end");
+        assert!(!skips_turn_wait(true, false), "a ring skipped the wait over his draft or an unreadable composer");
+        assert!(!skips_turn_wait(false, true), "a closed door (a paste) skipped the wait");
+        assert!(!skips_turn_wait(false, false));
+    }
+
     #[test]
     fn an_esc_mark_is_taken_once_for_its_own_pane_while_fresh() {
         let marks = EscMarks::new();

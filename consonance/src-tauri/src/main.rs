@@ -13664,6 +13664,18 @@ fn with_delivery_stamp(text: &str, now: chrono::DateTime<chrono::Utc>) -> String
     format!("{head}\n[sent {inner} · HELD {held} s · delivered {}]", send_stamp_text(now))
 }
 
+/// D694 item 1 (the chair, 11:33): may a ring to this pane skip the wait for its turn to end? Yes only through an open native
+/// door (`native_door::door_open`, the letter and token file `inject_to_pane` reads) with a composer that reads empty
+/// (`native_door::skips_turn_wait`). Asked by the door and by the drain, after the STOP rule.
+fn native_skips_wait(pane_id: &str, box_empty: bool) -> bool {
+    let letter = read_letters().get(pane_id).cloned();
+    let token = || native_door::token_path(&data_dir(), pane_id).and_then(|p| fs::read_to_string(p).ok());
+    native_door::skips_turn_wait(native_door::door_open(letter.as_deref(), token), box_empty)
+}
+
+/// D694 item 1: what a drain row adds when a ring went through an open native door without waiting for the turn to end.
+const NATIVE_NO_WAIT: &str = " [native door: the end of its turn was not waited for]";
+
 /// The one call every delivery site makes before it writes. `Some(reply)` means the message was
 /// QUEUED and the caller must return that reply instead of writing; `None` means go ahead.
 fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Option<String> {
@@ -13719,6 +13731,10 @@ fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Op
     }
     let enabled = deliver_only_when_idle();
     let (gate, box_empty, screen_idle, _) = pane_state(&app.state::<PaneEmus>(), pane_id);
+    // D694 item 1: an open native door with an empty composer does not wait for the seat's turn to end; the write goes now.
+    if native_skips_wait(pane_id, box_empty) {
+        return None;
+    }
     // waited = 0 at the door, so this can only ever say Deliver or Hold here
     if drain_decision(gate, box_empty, screen_idle, Duration::ZERO, enabled) == Drain::Deliver {
         return None;
@@ -14233,9 +14249,11 @@ fn drain_inboxes(app: &AppHandle) {
             ));
             return;
         }
+        // D694 item 1: through an open native door with an empty composer, a queued ring does not wait for the turn to end either.
+        let native = native_skips_wait(&pane, box_empty);
         if let Some((text, label, forced, reads, ring_from)) = app.state::<Inbox>().take_ready_read(
             &pane,
-            gate,
+            if native { PaneGate::Ready } else { gate },
             box_empty,
             screen_idle,
             Instant::now(),
@@ -14249,7 +14267,7 @@ fn drain_inboxes(app: &AppHandle) {
             chair_audit(app, format!(
                 "DELIVERED -> {} {}{}{}: {}",
                 short_id(&pane),
-                delivery_note_with(gate, forced, Some(&reads)),
+                format!("{}{}", delivery_note_with(gate, forced, Some(&reads)), if native { NATIVE_NO_WAIT } else { "" }),
                 if ok { "" } else { " [WRITE FAILED]" },
                 submit_note(&wrote),
                 label,
@@ -27968,6 +27986,45 @@ mod native_door_wiring_tests {
 
     /// Each row that carries a native post says its priority: a plain one says plain; a `now` one says it may deny a pending
     /// tool in his name (ruling 1), so the board shows every time it did. Both say the seat was given a peer's message.
+    #[test]
+    fn a_native_ring_skips_the_turn_wait_at_the_door_after_the_exit_gate_and_the_stop_rule() {
+        let s = src();
+        let door = body_of(&s, "fn gate_or_queue(");
+        let at = |n: &str| door.find(n).unwrap_or_else(|| panic!("gate_or_queue has no {n}"));
+        let (exit, stop, skip, ready) = (at("exit_gate_for(app, pane_id)"), at("if let Some(kind) = interrupt_marker(msg)"), at("if native_skips_wait(pane_id, box_empty) {\n        return None;\n    }"), at("if drain_decision("));
+        assert!(exit < stop && stop < skip && skip < ready, "exit gate -> STOP rule -> native skip -> turn wait is out of order");
+        assert_eq!(door.matches("native_skips_wait(").count(), 1, "the door asks twice");
+    }
+
+    /// D694 ITEM 1, IN THE DRAIN: a ring that queued (his draft, an unreadable composer, or a door not yet open) is taken for an
+    /// open native door without waiting for the turn to end, after any waiting STOP and by the same rule; the row says so, and
+    /// keeps the gate's own label.
+    #[test]
+    fn the_drain_skips_the_turn_wait_for_an_open_native_door_too() {
+        let s = src();
+        let drain = body_of(&s, "fn drain_inboxes(");
+        let at = |n: &str| drain.find(n).unwrap_or_else(|| panic!("drain_inboxes has no {n}"));
+        let (stop, ask, take) = (at(".take_interrupt(&pane, decision,"), at("let native = native_skips_wait(&pane, box_empty);"), at(".take_ready_read("));
+        assert!(stop < ask && ask < take, "the waiting STOP -> native ask -> FIFO take is out of order");
+        assert!(drain[take..].starts_with(".take_ready_read(\n            &pane,\n            if native { PaneGate::Ready } else { gate },"), "the take is not given the open door");
+        assert!(drain.contains("delivery_note_with(gate, forced, Some(&reads))"), "the row lost the gate's own label");
+        assert!(drain.contains("if native { NATIVE_NO_WAIT } else { \"\" }"), "the drain row does not say the turn's end was not waited for");
+    }
+
+    /// D694 ITEM 1: the door asks with the SAME letter and token file the write reads, so the wait is skipped only where the
+    /// native write will find a token.
+    #[test]
+    fn native_skips_wait_reads_what_the_native_write_reads() {
+        let s = src();
+        let ask = body_of(&s, "fn native_skips_wait(");
+        let write = body_of(&s, "fn inject_to_pane(");
+        for both in ["read_letters().get(pane_id)", "native_door::token_path(&data_dir(), pane_id).and_then(|p| fs::read_to_string(p).ok())"] {
+            assert!(ask.contains(both) && write.contains(both), "the ask and the write do not both read {both}");
+        }
+        assert!(ask.contains("native_door::skips_turn_wait(native_door::door_open("), "the ask is not the pure rule");
+        assert_eq!(live(&s).matches("native_skips_wait(").count(), 3, "the skip is asked outside the door and the drain");
+    }
+
     #[test]
     fn a_native_posts_note_says_its_priority() {
         let plain = submit_note(&Ok(Submit::Posted(native_door::Priority::Plain)));
