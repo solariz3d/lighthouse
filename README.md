@@ -155,8 +155,8 @@ before anything counts.**
 2. **The librarian looks up what is already known.** It answers with what earlier work bears on the question, which
    earlier attempt it resembles, and what is missing, each pointed to by file and line. "Nothing relevant" is an
    acceptable answer.
-3. **The main session makes a plan and splits it.** Each worker gets a short written brief and its own files to
-   change, so two workers never edit the same thing.
+3. **The main session splits the plan.** It chooses which worker takes which part. Each worker gets a short written
+   brief and its own files to change, so two workers never edit the same thing.
 4. **Each worker does its part** — builds something, measures something, or reads something critically — and writes a
    report to a file.
 5. **The worker sends the librarian a pointer to that report,** not a retelling. Reports go straight to the librarian,
@@ -281,11 +281,12 @@ anything between them.**
     findings. One was a claim that 39 tools "never caught anything", which had been made without running any of them
     ([`room_value_result_2026-11-03.md`](exo_memory/loop/room_value_result_2026-11-03.md), "Corrections to my 11-02
     result").
-  - 2026-11-27: a worker's first build missed 16 rows, the check it had set for itself fired, and it said so and
-    rebuilt ([`p-d678-even-build-A`](exo_memory/handback/p-d678-even-build-A_2026-11-27.md) §6.2, §7).
+  - 2026-11-27: a worker ruled its own build not done. Its tests passed, but a check it had written down before
+    building fired, and its report says so in its first line of results
+    ([`p-d678-even-build-A`](exo_memory/handback/p-d678-even-build-A_2026-11-27.md) §2).
   - 2026-12-02: a worker stopped instead of building what it was asked to. Replaying the check it had been told to
-    enforce, it found the check refused 26 of the author's 31 installed racing lines, 7 of which the game loads without
-    trouble ([`p-d685-ai-line-guard-A`](exo_memory/handback/p-d685-ai-line-guard-A_2026-12-02.md) §2 to §5).
+    enforce, it found the check refused 26 of the author's 31 installed racing lines, 7 of which the game had
+    loaded ([`p-d685-ai-line-guard-A`](exo_memory/handback/p-d685-ai-line-guard-A_2026-12-02.md) §2 to §5).
   - 2026-12-02: the main session caught a guard the librarian had just started that would have closed the author's
     own running game. It had run for one minute and closed nothing
     ([`exo_memory/librarian/2026-12-02.md`](exo_memory/librarian/2026-12-02.md), 14:06).
@@ -316,10 +317,9 @@ This section is the point of the page. A README that shows only what worked is a
   shared board, with instant replays removed, at the tool's two checkpoints on the laptop's board on 2026-09-22:
   **87.2% → 68.2%** (over 23,857 → 34,079 rows; `node consonance/tools/board-audit.js`). The same tool on the laptop's
   board on 2026-12-05, at its three checkpoints: **87.2% → 58.7% → 40.5%** (over 23,857 → 41,080 → 64,333 rows). That
-  measures traffic, not
-  vantage: the main session hands out the work and collects the results, so it writes the most rows. Whether the other
-  sessions see differently is a separate question. The evidence that they do is the bullet above (findings that do not
-  overlap and that overturn each other) and the record of the round that prepared this release: a worker found that the
+  measures traffic, not vantage: the main session hands out the work and collects the results, so it writes the most
+  rows. Whether the other sessions see differently is a separate question. The evidence that they do is the bullet
+  above (findings that do not overlap and that overturn each other) and the record of the round that prepared this release: a worker found that the
   release generator had silently switched off one of the checks
   ([`p-consumer-workshop-A_2026-10-08.md`](exo_memory/handback/p-consumer-workshop-A_2026-10-08.md), the
   `corrections-gate` row); a worker found that a track bug's cause was none of the three suspected
