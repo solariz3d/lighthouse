@@ -545,4 +545,94 @@ checked: `node spin.js <rec>` (sha256 7b8f556fc13c4ee6, scratch, same passes as 
 **n:** 10b has 3 jump passes (the record stops at 280.102, quit from his side, per E §2); run 10 has 4. Each figure above carries its own
 n.
 
-NEXT: librarian reads §10.2, the 10b score, when this ring lands; P scores run 11 (§11) next
+## 11. Run 11 scored: car11's registered rows, the lap, and the split by section (the chair's 11:05 order, item 2; TIER check it)
+
+**What run 11 is:** car11, C's build with the line's rate part off (`LINE_RATE_T_S` 0), at WING_1 4. checked: E §4 quotes the CSP log,
+where all 8 air-control lines end "couple off false". So run 11 keeps the couple, as run 10 did.
+
+### 11.1 The rows I registered before car11 ran
+
+They are in `p-l297-weave-P_2026-12-05.md:117-124`, word for word there. Each is scored with the same scripts. checked: their sha256s
+are unchanged (rec.js 0d92928e255aac70, weave.js 7aed6e7daf074d42, track8.js 2aef655747322bf4, B's band.js df8f90710ef8e7a3). Run 8's
+outputs reproduce: `band_run8_again.out` gives the same 5.26°, `run8.track_again.out` equals `run8.track.out`, and the w500 weave run
+on run 8 is byte-equal (`diff`).
+
+| registered row | run 11 | run 8 (the base) | verdict |
+|---|---|---|---|
+| median 1 s nose p2p in 2.5-7 Hz under 2.5° | **3.24°** (p90 5.45), 148 blocks | 5.26° (p90 10.03), 72 blocks | **NOT MET** |
+| yaw-rate power at 3.5 Hz under ¼ of run 8's 2.2e7 | **1.8e6**, which is 0.082 of run 8's (ALL, 112 windows) | 2.2e7, peak 2.4e7 at 3.75 Hz | **MET** |
+| line → course gain ≤ 1.2 from 1.5 to 4 Hz wherever coh ≥ 0.5 | no bin from 1.5 to 4 Hz reaches coh 0.5; the highest is 0.44 at 1.5 Hz, gain 1.02 (116 windows) | one bin qualifies: 1.5 Hz, 1.17 at coh 0.79 (63 windows) | **met as written, but by no bin** |
+
+checked:
+- `node band.js ../e-ls2/runs/ls2-run11/rec 1`, run in `b-l293` → `p-l297\band_run11.out`;
+- `WIN=500 NL=2 LO=0.75 node weave.js ../e-ls2/runs/ls2-run11/rec` → `p-l297\run11.w500.all.out`, the ALL block's r PSD at 3.50 Hz;
+- `node track8.js <run 11 rec> <its profile> <its line>` → `p-l297\run11.track.out`.
+- The profile and line files are byte-equal to run 8's: sha256 38b6d6f87e981a5d and 7cee1dc3f0399600.
+
+**The unwelcome outcome I registered** was "the median band swing stays **over 3°** with the rate part gone. Then the rate part is not
+the carrier on L-S2". **It fired by its words:** the median is 3.24°.
+- **What it does not cover:** the 3.5 Hz resonance is gone, at 0.082 of run 8's power.
+  - The yaw-rate peak moves from 3.75 Hz to 0.75 Hz ("yaw-rate peak 0.75 Hz", ALL).
+  - So the rate part carried the resonance, and something else carries the 3.24° that is left.
+- **What the band split shows** (`band_run11.out` against run 8):
+  - zone 0 (straight gains): 1.75° against 2.91°;
+  - zone 1 (entry gains): 4.21° against 8.10°;
+  - the nose band falls from 3.5 to 2.0 Hz by zero crossings;
+  - the steer p2p in the band falls from 0.142 to 0.029.
+  - inferred: what is left sits mostly on the entries (zone 1). My registered next suspect was the straight-zone drift loop. These
+    figures point away from it, but they do not test it.
+- **Where I differed from C:** I expected car11 "to lose the 1.5-4 Hz resonance and the large blocks" and to drop less in the median.
+  The median fell 38% (5.26 → 3.24°) and the p90 46% (10.03 → 5.45).
+- **The footing is not equal:** run 11 drove 274-498 km/h (p10-p90) over 148 blocks, and run 8 216-426 km/h over 72. The band rows are
+  per second, not per metre.
+
+**Correction to my own registration (row 3):** as written, the row could not separate run 11 from run 8.
+- Run 8 also meets it: its one qualifying bin is 1.17 at 1.5 Hz.
+- Run 11 meets it with no qualifying bin at all.
+- The row should have named a floor of bins, or the gain at 3.5 Hz itself.
+- Beside it, the low-coherence gains:
+  - 3.5 Hz: 8.18 (coh 0.18) against run 8's 18.52 (coh 0.17);
+  - 4 Hz: 5.18 (coh 0.06) against 23.33 (coh 0.33).
+  - At these coherences the gains are weak evidence.
+
+### 11.2 The laps, beside 10b's
+
+The lap marks are E §4's, from the record:
+
+| run | lap 1 | lap 2 | flying laps |
+|---|---|---|---|
+| run 10 (car10) | 206.812 s (stall) | **111.785 s** | lap 2 only; the record stops in lap 3 |
+| 10b (car10b) | 204.332 s (stall) | **none:** the record stops at 280.102, in lap 2 (E §2) | none |
+| run 11 (car11) | 106.375 s, from the start at 10.216 | **180.968 s, not a flying lap** (below) | **laps 3-6: 99.642, 99.787, 99.514, 99.590 s** |
+
+**What lap 2 of run 11 holds:** checked: `score10_run11.out`, and an inline `node -e` over the A lines printed in this turn.
+- Jump pass 2 lands at 172.316, row 5543, and spins at +0.89 s.
+- The car rolls over: roll is 123° at 177.00 and 126° at 178.79, row 5751.
+- At 178.79 the speed is under 1 km/h. The next frame reads row 9606: the car was put back in its box.
+- It moves again from row 6 at about 191 s and drives on to the lap mark at 297.556.
+- `split.js` finds two passes over The Back Straight → Landing Strip inside lap 2 (`ai11_lap2.out`, count 2 on each). So the 180.968 s
+  is a wipe-out on the jump plus a restart, not a lap.
+  - inferred: this is the stall E §4 names at 189.5. E inferred that "the long lap is the lap with that stop".
+
+**His eye:** "11 seconds off my record so it did improve". checked:
+- Lap 3 is 99.642 s. That is 11.142 s over his 88.5 s, which is his word; no file holds that lap (sections §3).
+- Laps 3-6 run 99.514-99.787 s, against run 10's 111.785.
+
+**The jump on run 11, beside (not asked; B's rows by `score10.js`, n 8):**
+- row 1: 8 of 8;
+- row 2: 4 of 8 within 5°;
+- row 3: 6 of 8 without a spin (pass 2, which rolled over, and pass 4 at +0.93 s);
+- the in-air heading turn is −3.68 to −7.62°, mean |turn| 5.54° (n 8), against run 10's 10.01° (n 4) and 10b's 0.79° (n 3).
+- inferred: car11 keeps the couple, so on §10's finding it should still turn in the air, and it does. Why the turn is smaller than run
+  10's is not read here.
+
+### 11.3 The lap split by section
+
+The split is in `p-l296-sections-P_2026-12-05.md` §6, run 11's laps 3-6 beside run 10's lap 2. The short form:
+- 21 of 22 sections are faster.
+- Dreadnought Jump is the same (+0.006 s).
+- The most time came back in Bridge Turns (−2.647 s), Cup Corner (−1.084), Eagle (−0.914), The Spiral (−0.897), Underpass (−0.745)
+  and Corkscrew (−0.728).
+- Against his best over the 15 compared sections, the gap is 6.413 s, down from 12.768.
+
+NEXT: librarian reads §11, the run-11 score, and sections §6, when this ring lands
