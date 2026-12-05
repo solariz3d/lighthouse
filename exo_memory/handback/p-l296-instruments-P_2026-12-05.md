@@ -175,9 +175,10 @@ In `C:\consonance-scratch\p-l296i\`, with AC closed:
 | B's model, unchanged | `hissim.js`, `require`d by `jp_charge.js` | |
 | his passes (§6) | `node passes.js his` | `passes.out` |
 | the two unclosed passes' lips (§6) | `node lipfind.js his 035620 040351` | `lipfind.out` |
+| his flights, frame by frame (§7) | `node flights.js his` | `flights.out` |
 
 - Scripts (sha256, first 16): `census.js` 10cd3ffe0c533a9d, `reptest.js` 7e8b294f9644c139, `dump.js` 57595ff8017decd5,
-  `passes.js` 80e8874310448eee, `lipfind.js` aeae0e727e1d948a.
+  `passes.js` 80e8874310448eee, `lipfind.js` aeae0e727e1d948a, `flights.js` 80056753c6f1c785.
 - B's model is `C:\consonance-scratch\b-l293\hissim.js`.
 - The 29 copies still equal his files: checked at 10:2x, `sha256sum` over his `jump_practice` folder diffed against `his.sha256` → no difference.
 
@@ -241,5 +242,65 @@ a J line, F lines or a measured kick.
   - The charge over all five is mean 0.195, sd 0.063, range 0.126-0.251 (`node -e` over the five charges above).
   - inferred: in his car a release at the lip fires the jack (full force for 13 ms at 0.13 of charge) as the wheels leave, so little of
     it can reach the ground. Not measured.
+
+## 7. His flights, frame by frame (the chair's 10:18 order: gas, override and turbine from lip to touchdown)
+
+His word (04:17) settles the input: the clutch axis is his turbine override, so the override is 1 − clutch, as in §0.4. No app change.
+
+**His car's turbine law.** checked: copies in `p-l296i\car\` of his extract's `script.lua` (sha256 9dd5504be0da2e6f), `car_config.lua`
+(36c4604530855aba), `script_turbojet.lua` (35d93a5abbf097df) and `script_helpers.lua` (0dc1fddf8f1f061b). His setups were not opened.
+- `script.lua:172-175`, with `mapRange` clamped (`script_helpers.lua:10-20`):
+  - base = mapRange(gas × mapRange(|drift|, 20°, 60°, 0, 1), 0, 1, **minThrottle 0.1**, 1);
+  - the override factor = (1 − clutch)^0.1, or 0 in the pits;
+  - the gas factor = 0.4 × gas;
+  - the target = min(max(base, override factor, gas factor), 1), times the fuel pump (taken as on).
+- `car_config.lua:17-18,21`: helperStartAngle **20**, helperEndAngle **60**, minThrottle **0.1**.
+- `:184`: the afterburner's target is 1 whenever the override factor is over 0.9, which is an override over 0.349 (0.9^10).
+- **Gas alone runs the turbine**, as the chair says. With the drift under 20°, full gas gives 0.4. With the drift at 60° or more, full gas
+  gives 1.
+- **This is the target, not the spool.** `script_turbojet.lua:83` follows it through `math.applyLag` at throttleLag 0.55.
+  - inferred: a time constant of about 28-37 ms, by the two common forms of `applyLag`. CSP documents only its signature.
+  - A heat derate also scales it, and the files cannot see that.
+- **The F lines carry no heading, so the drift angle is unknown.** Each frame therefore prints two targets:
+  - turbLo, with the helper at 0 (drift under 20°);
+  - turbHi, with the helper at 1 (drift 60° or more).
+  - inferred: in a straight flight turbLo applies.
+
+checked: `node flights.js his` → `flights.out` (1,150 lines). Each frame prints t from the lip, gas, brake, override, turbLo, turbHi,
+the afterburner target and pitch. Touchdown is the app's own `land.t`, lip_t + flight_s (`jump_practice.lua:124`).
+
+**Per flight:**
+
+| session | rows lip → touchdown | gas over 0 on | gas mean | override in the air | turbLo | gas pulses (s from the lip, all to full gas) | pitch lip → touchdown |
+|---|---|---|---|---|---|---|---|
+| 035024 | 349 F, 1.479 s | 193 | 0.540 | **0 frames** | 0.100-0.400 | 0.357-0.483; 0.802 to touchdown | 7.2° → −16.4° |
+| 040110 | 370 F, 1.569 s | 25 | 0.054 | **0 frames** | 0.100-0.400 | 0.164-0.265 | 7.2° → −6.9° |
+| 040223 | 363 F, 1.548 s | 85 | 0.196 | **0 frames** | 0.100-0.400 | 0.303-0.400; 0.757-0.917; 1.456 to touchdown | 7.1° → −41.6° |
+| 035620 (unclosed) | 25 S rows, no touchdown | 10 | 0.376 | 0 rows in flight | 0.100-0.400 | at the lip to 0.060; 0.565-1.271 | na (S rows carry no pitch) |
+| 040351 (unclosed) | 21 S rows, no touchdown | 1 | 0.002 | 0 rows in flight | 0.100 | one row at 0.339, gas 0.039 | na |
+
+- **The override never comes in during any flight.** In both unclosed files the only override rows are the last ones: 0.900 at +3.463 s
+  in 035620 and 1.000 at +3.193 s in 040351. Each follows a gap of more than a second in the S rows.
+  - inferred: those rows come from after his restart, not from the flight (§6 on 035620's last row).
+- **In the air he pulses the gas; he does not hold it.** Every pulse goes to full gas, and between pulses the gas is 0. There are one to
+  three pulses a flight.
+  - With the drift under 20°, each pulse takes the turbine target from 0.1 to 0.4 and back.
+  - This corrects the order's "his gas was held in the air". The gas maxima were 1.0, which is what the app's J line `air_gas_max`
+    shows, but the frames show pulses.
+- **The two longest gas-on spells end in the steepest touchdowns.** 035024 holds the gas from 0.802 s to touchdown and lands at −16.4°.
+  040223 holds it from 1.456 s to touchdown and lands at −41.6°. 040110's only pulse ends at 0.265 s, and it lands at −6.9°.
+  inferred: nothing here separates the turbine's push from the landing's slope or the stabilizer. B reads the landing.
+
+**The contradiction, named, not resolved.**
+- At 03:40 he said he uses the turbine in the air to bring the nose down.
+- The override (his turbine control) was in only on the run-up, 1.45-0.89 s before the lip (§0.4), and is out on every frame of every
+  flight.
+- The gas was pulsed in the air, and gas alone drives the turbine target to 0.4 (or to 1, if the drift passes 60°).
+- So the frames carry two readings, and they do not choose between them:
+  - (a) what he calls "the turbine" in the air is the gas, whose turbine part is 0.4;
+  - (b) "use the turbine in the air" is how he means the run-up override.
+
+**His 95% landing is not marked yet.** B has not named its pass. checked: `p-l296-landing-B_2026-12-05.md` at HEAD ff9a2b51e names no
+session. The row gets marked when B names it.
 
 NEXT: librarian reads this when the ring lands; the chair rules whether the reader moves into the driver repo's `practice/tools` beside the app, and whether the app's flush-on-close change goes to him
