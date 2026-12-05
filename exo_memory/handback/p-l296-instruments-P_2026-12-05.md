@@ -449,4 +449,38 @@ checked: `node score10.js e-ls2\runs\ls2-run10\rec` → `score10_run10.out`:
 - the two passes that did not spin still reached 55.3° and 59.2° of slip within 3 s;
 - the two that spun were down to 25 and 133 km/h by +3 s.
 
-NEXT: librarian reads §9, the run-10 score, when this ring lands; the chair rules on B's registered "car10 is reverted" (unwelcome (a) fired on 3 of 4)
+## 10. Run 10b: does the in-air heading turn fall by half? (the chair's 11:05 order, item 1; TIER check it)
+
+### 10.1 The test, registered before 10b's record was opened
+
+Written and committed before any read of `e-ls2\runs\ls2-run10b\` or E's §2 (dd7dd2629). inferred, from the order's wording alone: 10b
+takes out the head's steer-to-roll couple, and E's §2 says what it changed.
+
+**The test:** "10b's in-air heading turn (lip to first contact) falls by half or more against run 10's."
+
+**The measure and the window:**
+- I use `score10.js` unchanged (sha256 4981143a0986cdd2) on car 1's A lines, with the same definitions as §9.
+- **The lip** is the last frame with any wheel's loadK > 0.001 before a flight of at least 1 s.
+- **First contact** is the first loaded frame after it.
+- **The heading turn in the air** is hdg at first contact minus hdg at the lip, wrapped to ±180°.
+- Only flights whose first contact is at profile rows 5500-5650 count, which is the jump. Every such pass in 10b's record counts.
+
+**The base, run 10:** checked: `node score10.js ..\e-ls2\runs\ls2-run10\rec` → `score10_run10_again.out` gives:
+- turns of −12.97, −9.67, −6.17 and −11.24° (n 4);
+- a mean |turn| of 10.01°, so half is 5.01° and three-quarters is 7.51°;
+- 6.17° as the smallest |turn|.
+
+**The verdicts, fixed now:**
+- **Half or more:** it holds only if both of these hold.
+  - 10b's mean |turn| is ≤ 5.01° (n 3 expected).
+  - No 10b pass turns more than 6.17°, run 10's straightest pass.
+  - Then, by the order: the source is the head's steer-to-roll couple, car14 drops it, and the lip damp stays.
+- **Same:** 10b's mean |turn| is ≥ 7.51°, a fall of a quarter or less.
+- **Unclear:** anything else. That includes a mean under 5.01° with one pass over 6.17°, and fewer than 2 passes on the jump.
+  - By the order, a verdict of same or unclear means car10's lip change is reverted, as registered.
+- **A turn to the other side** counts by its size. If any 10b pass turns more than +3°, I name it apart from the verdict: the couple
+  would then be over-cancelled, not just removed.
+- **Unwelcome, in the words that would make it true:** "10b's heading still turns −6 to −13° in the air, as in run 10's. The head's
+  steer-to-roll couple is not the source, and car10's lip change is reverted."
+
+NEXT: P scores 10b against §10.1 now this is committed; the librarian reads §10 when its ring lands
