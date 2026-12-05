@@ -1,0 +1,14 @@
+# node C:\consonance-scratch\e-d696\redcheck3\ui\wake-at-launch.test.js — the amendment-2 rows beside term.js with the flag gate but WITHOUT the restart-line ask (the branch's term.js less its 4 amendment-2 lines), and the branch's main.rs
+  ok   with no flag (a shortcut launch) nothing is woken: the kept panes come back and the three wait for their buttons
+  FAIL with the flag, a launch wakes Main, then the librarian, then the Third Place, each once, after the kept panes
+       the launch called: list_kept_panes, resume_pane, resume_pane, wake_all_at_launch, spawn_main, spawn_librarian, spawn_third_place
+  FAIL with the flag, the restart line is asked for once, after all three are woken, with no target and no text
+       asked 0 times: list_kept_panes, resume_pane, resume_pane, wake_all_at_launch, spawn_main, spawn_librarian, spawn_third_place
+  ok   with the flag, a launch with all three up spawns nothing new, says nothing, and the buttons read awake
+  ok   the backend's refusal of a second seat comes before any spawn, any board row and any log line (main.rs)
+  ok   a click on a running seat is unchanged: the backend says so and the button comes back
+  ok   with the flag, any other refusal at launch is shown, the button stays clickable, and the next seat is still tried
+  ok   with the flag, a launch the stick held wakes the three when stick.js releases the seats (it calls restoreKeptPanes again)
+  FAIL with the flag, a launch whose kept list cannot be read still wakes the three
+       the launch called: list_kept_panes, wake_all_at_launch, spawn_main, spawn_librarian, spawn_third_place
+6 passed, 3 failed

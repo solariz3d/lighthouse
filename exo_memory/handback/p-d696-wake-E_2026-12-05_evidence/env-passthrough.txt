@@ -1,0 +1,20 @@
+# D696: does CONSONANCE_WAKE_ALL=1 reach the exe launch.ps1 starts? A two-hop probe, run on D 2026-12-05 ~20:1xZ. No app was launched.
+# The probe scripts stay local: C:\consonance-scratch\e-d696\probe\outer.ps1 and inner.ps1.
+#
+# hop 1 (outer.ps1) = what C:\consonance-scratch\restart-d696\restart.ps1 does at its lines 70-73:
+#     $env:CONSONANCE_WAKE_ALL = '1'; Start-Process powershell.exe -ArgumentList '-NoProfile -ExecutionPolicy Bypass -File "<script>"'
+# hop 2 (inner.ps1) = what consonance/launch.ps1 does at :773 (up to date) and :879 (after a build): Start-Process <exe>,
+#     with cmd.exe /c set CONSONANCE_WAKE_ALL standing in for consonance.exe
+#
+# powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\consonance-scratch\e-d696\probe\outer.ps1
+CONSONANCE_WAKE_ALL=1
+#
+# control: the same hop 2 started by a process that never set the flag
+Environment variable CONSONANCE_WAKE_ALL  not defined
+#
+# CORRECTION: the first run of the probe printed "not defined" for the flag case too. That was the probe, not inheritance:
+# inner.ps1 then ran `set CONSONANCE_WAKE_ALL > "file"`, and cmd's set reads the name with its trailing space ("NAME "). The same
+# minute, a PowerShell child started the same way printed [1]. inner.ps1 now writes `set CONSONANCE_WAKE_ALL>"file"`.
+#
+# launch.ps1 clears nothing on the way: grep -n "CONSONANCE_WAKE\|Remove-Item env:\|SetEnvironmentVariable\|runas\|-Verb" consonance/launch.ps1 → nothing.
+# So launch.ps1 needs no change. The lines that carry the flag are its two app starts, :773 `Start-Process $exe` and :879 `$app = Start-Process $exe -PassThru`.

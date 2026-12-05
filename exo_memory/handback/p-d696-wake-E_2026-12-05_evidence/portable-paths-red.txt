@@ -1,11 +1,8 @@
-# node consonance/tools/portable-paths.js in the worktree at 535b612739e40e21b9afd47fc7a63f7607df88d7; its verdict line and the file:line of each site, deduplicated
-portable-paths: RED — 13 machine-specific path(s) not in the baseline
-consonance/hooks/send-gate.test.js:142
-consonance/hooks/send-gate.test.js:143
-consonance/hooks/send-gate.test.js:144
-consonance/hooks/send-gate.test.js:193
+# node consonance/tools/portable-paths.js in the worktree on the branch (D695 fixtures without drive letters, the RESTART_LINE baselined); its verdict line and the file:line of each site, deduplicated
+portable-paths: RED — 9 machine-specific path(s) not in the baseline
 consonance/hooks/tier-gate.test.js:213
 consonance/src-tauri/src/native_door.rs:368
 consonance/src-tauri/src/native_door.rs:409
 consonance/src-tauri/src/native_door.rs:419
 src/export/trackfiles.js:179
+# at 652c68ab4 the same command read 13, adding consonance/hooks/send-gate.test.js:142,143,144,193 (pane E's D695 fixtures; their drive letters dropped on this branch)
