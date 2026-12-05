@@ -500,7 +500,13 @@ function main(input) {
   const body = rows.map(([pane, p]) => {
     const name = names[pane] || '?';
     const idle = now - p.last;
-    const age = idle > 5 * 60 * 1000 ? `idle ${span(idle)}` : `last ${span(idle)}`;
+    // THE READY STAMP. `idle` is the time since the pane's newest board TEXT row, and a turn that sits inside one long tool call
+    // writes no text. The pane's own hooks keep <data>/ready/<pane>.json: a prompt writes ready:false, only a Stop writes
+    // ready:true. A stamp that says the turn is still open turns "idle" into "working, no text". A missing or unreadable stamp
+    // keeps "idle", as the app reads such a stamp as absent, never as working.
+    const stamp = idle > 5 * 60 * 1000 ? readJson(path.join(dataDir, 'ready', `${pane}.json`), null) : null;
+    const turnOpen = !!(stamp && typeof stamp === 'object' && stamp.ready === false);
+    const age = idle > 5 * 60 * 1000 ? `${turnOpen ? 'working, no text' : 'idle'} ${span(idle)}` : `last ${span(idle)}`;
     const fresh = p.fresh > 0 ? ` · +${p.fresh} since your last turn` : '';
     const lines = [`${name.padEnd(width)}  ${floor}${p.exch} exch today · ${age}${fresh}`];
     // Labelled by speaker, because the two halves answer different questions:
