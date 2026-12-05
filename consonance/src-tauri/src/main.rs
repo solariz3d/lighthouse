@@ -13328,6 +13328,10 @@ struct Queued {
     /// it never arrived. A cancellation that silently vaporises a queued packet is worse than the
     /// defect it fixes (L065 D1, constraint 1).
     withdrawn: bool,
+    /// L295 (B's trace, stall_trace_work_turn_2026-12-05.md): the mount letter of a pane's call_librarian ring that was QUEUED, set by
+    /// `pane_call_librarian_exec` (`Inbox::mark_ring`), so the drain can write the counted row when it delivers it. None for
+    /// everything else. Never read from the text.
+    ring_from: Option<String>,
 }
 
 /// THE DIRECTIVE, and it is deliberately hard to trip by accident.
@@ -13382,7 +13386,7 @@ impl Inbox {
     fn push(&self, pane: &str, text: String, label: String, now: Instant) -> usize {
         let mut m = self.0.lock().unwrap();
         let q = m.entry(pane.to_string()).or_default();
-        q.push_back(Queued { text, label, queued_at: now, wait_from: now, reads: Reads::default(), withdrawn: false });
+        q.push_back(Queued { text, label, queued_at: now, wait_from: now, reads: Reads::default(), withdrawn: false, ring_from: None });
         q.len()
     }
     fn depth(&self, pane: &str) -> usize {
@@ -13390,6 +13394,34 @@ impl Inbox {
     }
     fn panes(&self) -> Vec<String> {
         self.0.lock().map(|m| m.keys().cloned().collect()).unwrap_or_default()
+    }
+    /// L295: marks the queued message whose text is exactly `msg` as a pane's call_librarian ring from `letter`. The newest match
+    /// wins (the text carries its send stamp to the second, so two equal texts are one sender's same second). Returns whether one was found.
+    fn mark_ring(&self, pane: &str, msg: &str, letter: &str) -> bool {
+        let Ok(mut m) = self.0.lock() else { return false };
+        let Some(q) = m.get_mut(pane) else { return false };
+        match q.iter_mut().rev().find(|it| it.text == msg) {
+            Some(it) => {
+                it.ring_from = Some(letter.to_string());
+                true
+            }
+            None => false,
+        }
+    }
+    /// L295: the first queued STOP or HOLD for this pane that `interrupt_take` says to take now, removed from the queue wherever it
+    /// sits (a STOP does not wait behind the FIFO head). Returns (text, label, send Esc first, how long it waited). Withdrawn
+    /// messages are never taken.
+    fn take_interrupt(&self, pane: &str, decision: Interrupt, now: Instant) -> Option<(String, String, bool, Duration)> {
+        let mut m = self.0.lock().ok()?;
+        let q = m.get_mut(pane)?;
+        let (i, esc) = q.iter().enumerate().find_map(|(i, it)| {
+            if it.withdrawn || interrupt_marker(&it.text).is_none() {
+                return None;
+            }
+            interrupt_take(decision, it.reads.text > 0).map(|esc| (i, esc))
+        })?;
+        let it = q.remove(i)?;
+        Some((it.text, it.label, esc, now.saturating_duration_since(it.queued_at)))
     }
     /// Record one composer reading against every message waiting for this pane.
     fn note_reading(&self, pane: &str, c: Composer) {
@@ -13491,7 +13523,7 @@ impl Inbox {
         enabled: bool,
     ) -> Option<(String, String, Option<Forced>)> {
         self.take_ready_read(pane, gate, box_empty, screen_idle, now, enabled)
-            .map(|(text, label, why, _)| (text, label, why))
+            .map(|(text, label, why, _, _)| (text, label, why))
     }
     /// `take_ready`, and the composer readings the message collected while it waited.
     fn take_ready_read(
@@ -13502,7 +13534,7 @@ impl Inbox {
         screen_idle: bool,
         now: Instant,
         enabled: bool,
-    ) -> Option<(String, String, Option<Forced>, Reads)> {
+    ) -> Option<(String, String, Option<Forced>, Reads, Option<String>)> {
         let mut m = self.0.lock().ok()?;
         let q = m.get_mut(pane)?;
         let head = q.front()?;
@@ -13522,7 +13554,7 @@ impl Inbox {
                     Drain::Forced(why) => Some(why),
                     _ => None,
                 };
-                Some((it.text, it.label, why, it.reads))
+                Some((it.text, it.label, why, it.reads, it.ring_from))
             }
         }
     }
@@ -13634,6 +13666,41 @@ fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Op
         }
         pane_exit::ExitGate::Open => {}
     }
+    // L295: a STOP or HOLD from the chair or the librarian (`interrupt_marker`) is decided by `interrupt_decision`, never queued
+    // behind a running turn. Every other message goes on below exactly as before.
+    if let Some(kind) = interrupt_marker(msg) {
+        let (gate, _, screen_idle, composer) = pane_state(&app.state::<PaneEmus>(), pane_id);
+        let short = short_id(pane_id);
+        match interrupt_decision(gate, composer, screen_idle, deliver_only_when_idle()) {
+            Interrupt::DeliverPlain => return None,
+            Interrupt::EscThenDeliver => match send_esc_and_settle(app, pane_id) {
+                Ok((took, settled)) => {
+                    chair_audit(app, format!(
+                        "INTERRUPT -> {short} ({kind}): the pane was mid-turn with an empty composer; Esc sent, {} in {} ms; the message \
+                         follows now: {preview}",
+                        if settled { "its prompt came back" } else { "its prompt had NOT come back (delivered anyway; Claude Code queues it)" },
+                        took.as_millis()
+                    ));
+                    return None;
+                }
+                Err(e) => chair_audit(app, format!("INTERRUPT FAILED -> {short} ({kind}): Esc could not be written ({e}); queued as an ordinary message: {preview}")),
+            },
+            Interrupt::WaitForDraft | Interrupt::WaitUnreadable => {
+                let inbox = app.state::<Inbox>();
+                let depth = inbox.push(pane_id, msg.to_string(), preview.to_string(), Instant::now());
+                // the reading that made it wait is recorded on it now, so a draft submitted before the next drain tick still counts
+                inbox.note_reading(pane_id, composer);
+                let why = if composer == Composer::HasText {
+                    "his draft is in the composer; no Esc was sent and his text is not touched. It goes when the composer reads empty, \
+                     and having seen his draft it will never send Esc"
+                } else {
+                    "the composer could not be read, and unknown waits; no Esc was sent. It goes when the composer reads empty"
+                };
+                chair_audit(app, format!("{kind} WAITING -> {short} ({depth} waiting): {why}: {preview}"));
+                return Some(format!("{kind} waiting for {short} — {why}"));
+            }
+        }
+    }
     let enabled = deliver_only_when_idle();
     let (gate, box_empty, screen_idle, _) = pane_state(&app.state::<PaneEmus>(), pane_id);
     // waited = 0 at the door, so this can only ever say Deliver or Hold here
@@ -13649,6 +13716,255 @@ fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Op
         preview
     ));
     Some(format!("queued for {} — {}; it delivers when it is ready", short_id(pane_id), gate.label()))
+}
+
+/* L295 piece 1 (his words, 2026-12-05 01:50: "if a new input is sent, the pane or seat should stop current work and intake the input";
+ * ruled "build it" at 02:0x after the librarian's push hold to A was held 262 s behind A's turn and landed after the push it was meant
+ * to stop; packet_room_interrupt_busy_pane_2026-12-05.md). A STOP or HOLD from the chair or the librarian no longer waits for a busy
+ * pane's turn to end: the app sends Esc, then the message. Every other message is unchanged and still queues.
+ *
+ * WHAT IS A STOP. The message's head is the tag the SYSTEM writes, `[chair:MAIN] ` (chair_inject_exec) or `[librarian:LIB] `
+ * (librarian_call_exec); a pane's ring is headed `[pane:X]` by the system and can never carry either. After the tag, an optional lap
+ * id (`L295`) and an optional `same lap` marker with its punctuation, the FIRST WORD must be `STOP` or `HOLD`, in capitals and whole
+ * ("[chair:MAIN] L294 same lap: HOLD THE PUSH ..." is one; "[chair:MAIN] L295: hold on to the trace" is not). Capitals and the first
+ * word, because a false positive costs a working pane its turn.
+ *
+ * D074 STAYS. With his draft in the composer, no Esc is sent and the draft is never touched: the STOP waits, says so on the board,
+ * and goes the moment the composer reads empty (the drain re-asks this same rule every tick). A composer the gate cannot read is
+ * unknown, and unknown waits too. */
+const INTERRUPT_TAGS: [&str; 2] = ["[chair:MAIN] ", "[librarian:LIB] "];
+
+/// How long `send_esc_and_settle` waits for the prompt to come back after Esc. The probe (`bin/interrupt_probe`, run 1, 2026-12-05):
+/// Esc, a 600 ms pause and the paste put the STOP's user row in the transcript 1,737 ms after the Esc. 3 s keeps the whole STOP under
+/// the packet's 5 s with the paste and its Enter after it.
+const INTERRUPT_SETTLE_MS: u64 = 3_000;
+
+/// Writes ONE Esc into the pane (two in a row open Claude Code's rewind), then polls the screen until the pane reads idle or
+/// INTERRUPT_SETTLE_MS passes. Returns how long it took and whether the prompt came back. The caller delivers either way: an
+/// unsettled pane queues the paste itself (the probe's condition i).
+fn send_esc_and_settle(app: &AppHandle, pane_id: &str) -> Result<(Duration, bool), String> {
+    let t0 = Instant::now();
+    {
+        let panes = app.state::<Panes>();
+        let mut map = panes.0.lock().map_err(|_| "the pane table is poisoned".to_string())?;
+        let sess = map.get_mut(pane_id).ok_or_else(|| "pane not found".to_string())?;
+        sess.writer.write_all(b"\x1b").map_err(|e| e.to_string())?;
+        sess.writer.flush().map_err(|e| e.to_string())?;
+    }
+    while t0.elapsed() < Duration::from_millis(INTERRUPT_SETTLE_MS) {
+        std::thread::sleep(Duration::from_millis(150));
+        let (_, _, screen_idle, composer) = pane_state(&app.state::<PaneEmus>(), pane_id);
+        if screen_idle && composer.is_empty() {
+            return Ok((t0.elapsed(), true));
+        }
+    }
+    Ok((t0.elapsed(), false))
+}
+
+/// `Some("STOP")` or `Some("HOLD")` when `msg` is an interrupt by the rule above; `None` for every other message. PURE.
+fn interrupt_marker(msg: &str) -> Option<&'static str> {
+    let rest = INTERRUPT_TAGS.iter().find_map(|t| msg.strip_prefix(t))?;
+    let mut rest = rest.trim_start();
+    // an optional lap id: `L` and 3 or 4 digits, whole
+    if let Some(after_l) = rest.strip_prefix('L') {
+        let n = after_l.chars().take_while(|c| c.is_ascii_digit()).count();
+        if (3..=4).contains(&n) && !after_l[n..].starts_with(|c: char| c.is_alphanumeric()) {
+            rest = &after_l[n..];
+        }
+    }
+    fn skip(s: &str) -> &str {
+        s.trim_start_matches(|c: char| c.is_whitespace() || c == ',' || c == ':' || c == '-' || c == '—')
+    }
+    rest = skip(rest);
+    if rest.get(..8).is_some_and(|h| h.eq_ignore_ascii_case("same lap")) {
+        rest = skip(&rest[8..]);
+    }
+    let word: String = rest.chars().take_while(|c| c.is_alphanumeric()).collect();
+    match word.as_str() {
+        "STOP" => Some("STOP"),
+        "HOLD" => Some("HOLD"),
+        _ => None,
+    }
+}
+
+/// What the gate does with one STOP or HOLD, from the same readings `gate_or_queue` takes.
+#[derive(Debug, PartialEq, Eq, Clone, Copy)]
+enum Interrupt {
+    /// The pane would take any message now (idle, or the gate is off): delivered as a normal message, no Esc.
+    DeliverPlain,
+    /// Busy, and the composer reads empty: Esc, then the message.
+    EscThenDeliver,
+    /// His draft is in the composer (D074): no Esc, the draft is not touched; the STOP waits and says so.
+    WaitForDraft,
+    /// The composer could not be read: unknown waits, as everywhere in this gate.
+    WaitUnreadable,
+}
+
+/// The rule for a STOP or HOLD. PURE. `drain_decision` at zero wait says whether the pane would take a message now; only when it
+/// would not does the composer decide between Esc and waiting.
+fn interrupt_decision(gate: PaneGate, composer: Composer, screen_idle: bool, enabled: bool) -> Interrupt {
+    if drain_decision(gate, composer.is_empty(), screen_idle, Duration::ZERO, enabled) == Drain::Deliver {
+        return Interrupt::DeliverPlain;
+    }
+    match composer {
+        Composer::Empty => Interrupt::EscThenDeliver,
+        Composer::HasText => Interrupt::WaitForDraft,
+        Composer::Unreadable(_) => Interrupt::WaitUnreadable,
+    }
+}
+
+/// For a STOP that is already QUEUED (it waited for his draft, or for a composer the gate could not read): `Some(true)` take it and
+/// send Esc first, `Some(false)` take it and send no Esc, `None` leave it. A STOP that ever SAW HIS DRAFT (`saw_draft`: a HasText
+/// reading while it waited) never sends Esc: once he submits that draft the running turn is likely his own, and the STOP must not
+/// cut it. It then goes when the pane would take any message. PURE.
+fn interrupt_take(decision: Interrupt, saw_draft: bool) -> Option<bool> {
+    match decision {
+        Interrupt::DeliverPlain => Some(false),
+        Interrupt::EscThenDeliver if !saw_draft => Some(true),
+        _ => None,
+    }
+}
+
+/// The line a STOP or HOLD carries, above its send stamp, so the pane says what was cut before it acts (the packet's registered
+/// line: "after the interrupt, the pane states what it was doing and where it stopped"). Every other message is returned as it came.
+fn with_interrupt_note(msg: String) -> String {
+    match interrupt_marker(&msg) {
+        Some(kind) => format!(
+            "{msg}\n(The app sends Esc before a {kind} when your turn is running, and Esc cuts a running tool. Before you act on this, \
+             say in one line what you were doing and where it stopped: a merge, a commit, a push, an AC run, or nothing.)"
+        ),
+        None => msg,
+    }
+}
+
+/// The one shape of the row chain-status.js reads as a pane's hand-back (`CALL_LIB_RE`, `^call_librarian ([A-Z][A-Z0-9]*) -> LIB \[`),
+/// written by both paths: `pane_call_librarian_exec` on a direct delivery (its receipt) and `drain_inboxes` on a queued one
+/// (`DeliveredFromQueue`). Change the shape and change the reader in the same commit.
+fn counted_ring_row(letter: &str, receipt: &str, preview: &str) -> String {
+    format!("call_librarian {letter} -> LIB [{receipt}]: \"{preview}\"")
+}
+
+#[cfg(test)]
+mod l295_interrupt_rule_tests {
+    use super::*;
+
+    #[test]
+    fn a_stop_or_hold_is_the_first_word_after_the_system_tag() {
+        assert_eq!(interrupt_marker("[chair:MAIN] STOP: do not push\n[sent x]"), Some("STOP"));
+        assert_eq!(interrupt_marker("[chair:MAIN] L294 same lap: HOLD THE PUSH until the librarian rings his word."), Some("HOLD"));
+        assert_eq!(interrupt_marker("[librarian:LIB] L295, STOP the run"), Some("STOP"));
+        assert_eq!(interrupt_marker("[chair:MAIN] L295 — HOLD"), Some("HOLD"));
+        assert_eq!(interrupt_marker("[chair:MAIN] —é STOP"), None, "a multibyte head neither panics nor matches past a non-word");
+    }
+
+    #[test]
+    fn nothing_else_is_a_stop() {
+        for m in [
+            "[pane:A] STOP: a pane cannot interrupt",
+            "STOP with no tag",
+            "[chair:MAIN] L295: hold on to the trace",
+            "[chair:MAIN] Stop the run",
+            "[chair:MAIN] STOPPED earlier",
+            "[chair:MAIN] L295 piece 1 (A): a STOP or HOLD reaches a busy pane.",
+            "[chair:MAIN] HOLDING pattern",
+            "[keep-warm visit] STOP",
+        ] {
+            assert_eq!(interrupt_marker(m), None, "{m}");
+        }
+    }
+
+    // The packet's four rows, as the rule decides them (the live half is the probe; the wiring rows are below).
+    #[test]
+    fn row1_a_stop_to_a_busy_pane_with_an_empty_composer_is_esc_then_the_message() {
+        assert_eq!(interrupt_decision(PaneGate::Working, Composer::Empty, false, true), Interrupt::EscThenDeliver);
+        assert_eq!(interrupt_decision(PaneGate::Stale, Composer::Empty, false, true), Interrupt::EscThenDeliver);
+    }
+    #[test]
+    fn row2_an_ordinary_ring_to_a_busy_pane_still_queues() {
+        assert_eq!(interrupt_marker("[pane:B] exo_memory/handback/p-x.md\nNEXT: librarian reads it"), None);
+        assert_eq!(drain_decision(PaneGate::Working, true, false, Duration::ZERO, true), Drain::Hold);
+    }
+    #[test]
+    fn row3_a_stop_with_his_draft_in_the_composer_sends_no_esc_and_waits() {
+        assert_eq!(interrupt_decision(PaneGate::Working, Composer::HasText, false, true), Interrupt::WaitForDraft);
+        assert_eq!(interrupt_decision(PaneGate::Ready, Composer::HasText, true, true), Interrupt::WaitForDraft, "idle with his draft: D074 holds it");
+        assert_eq!(interrupt_decision(PaneGate::Working, Composer::Unreadable(Unreadable::NoRow), false, true), Interrupt::WaitUnreadable);
+    }
+    #[test]
+    fn row4_a_stop_to_an_idle_pane_is_a_normal_message() {
+        assert_eq!(interrupt_decision(PaneGate::Ready, Composer::Empty, true, true), Interrupt::DeliverPlain);
+        assert_eq!(interrupt_decision(PaneGate::Working, Composer::Empty, false, false), Interrupt::DeliverPlain, "the gate off delivers everything");
+    }
+
+    #[test]
+    fn a_queued_stop_that_saw_his_draft_never_sends_esc() {
+        assert_eq!(interrupt_take(Interrupt::EscThenDeliver, false), Some(true), "never saw a draft: Esc, then the message");
+        assert_eq!(interrupt_take(Interrupt::EscThenDeliver, true), None, "saw his draft: no Esc, ever");
+        assert_eq!(interrupt_take(Interrupt::DeliverPlain, true), Some(false), "the pane takes any message now: plain");
+        assert_eq!(interrupt_take(Interrupt::WaitForDraft, false), None);
+        assert_eq!(interrupt_take(Interrupt::WaitUnreadable, false), None);
+    }
+
+    #[test]
+    fn only_a_stop_or_hold_carries_the_note_and_it_sits_above_the_send_stamp() {
+        let m = with_send_stamp(&with_interrupt_note("[chair:MAIN] L295 STOP: do not push".to_string()), chrono::Utc::now());
+        assert!(m.contains("say in one line what you were doing and where it stopped"), "{m}");
+        assert!(m.lines().last().unwrap().starts_with("[sent "), "the send stamp stays the last line");
+        assert_eq!(with_interrupt_note("[chair:MAIN] L295 piece 1".to_string()), "[chair:MAIN] L295 piece 1");
+    }
+
+    // The wiring: both senders mark the message, the door asks the rule before an ordinary queue, and the drain asks it before the
+    // ordinary FIFO take. Read from the source, as the other gate wiring rows here are.
+    #[test]
+    fn the_door_and_the_drain_ask_the_interrupt_rule() {
+        let s = include_str!("main.rs");
+        let body = |name: &str| { let at = s.find(name).expect(name); &s[at..at + s[at..].find("\n}\n").unwrap()] };
+        let door = body(concat!("fn gate_or_", "queue("));
+        let (rule, queue) = (door.find("interrupt_decision(").expect("the door asks the rule"), door.rfind(".push(pane_id").expect("the queue"));
+        assert!(rule < queue, "the rule is asked before the ordinary queue");
+        assert!(door.contains("send_esc_and_settle("), "the door sends Esc");
+        let drain = body(concat!("fn drain_", "inboxes("));
+        let (take, fifo) = (drain.find(".take_interrupt(").expect("the drain asks for a STOP"), drain.find(".take_ready_read(").expect("the FIFO take"));
+        assert!(take < fifo, "a waiting STOP is taken before the FIFO head");
+        for sender in [concat!("fn chair_inject", "_exec("), concat!("fn librarian_call", "_exec(")] {
+            assert!(body(sender).contains("with_interrupt_note("), "{sender} does not mark a STOP");
+        }
+    }
+
+    // L295, the fifth row (the librarian's ruling at 309dc5670, B's trace): a ring held while the librarian is busy is counted once,
+    // on delivery. The pulse's half is chain-status.test.js "L295 — a ring held ..."; these are the app's half.
+    #[test]
+    fn row5_a_queued_ring_carries_its_letter_to_the_take() {
+        let inbox = Inbox::new();
+        let now = Instant::now();
+        let msg = "[pane:A] exo_memory/handback/p-x.md\nNEXT: librarian reads it\n[sent t]";
+        inbox.push("lib", "[pane:B] an older ring".to_string(), "older".to_string(), now);
+        inbox.push("lib", msg.to_string(), "p-x".to_string(), now);
+        assert!(inbox.mark_ring("lib", msg, "A"), "the queued ring is found by its exact text");
+        assert!(!inbox.mark_ring("lib", "[pane:A] another text", "A"), "a text that is not queued marks nothing");
+        let first = inbox.take_ready_read("lib", PaneGate::Ready, true, true, now, true).unwrap();
+        assert_eq!(first.4, None, "an unmarked message is not counted");
+        let second = inbox.take_ready_read("lib", PaneGate::Ready, true, true, now, true).unwrap();
+        assert_eq!((second.0.as_str(), second.4.as_deref()), (msg, Some("A")));
+    }
+    #[test]
+    fn row5_the_counted_row_is_the_shape_chain_status_reads() {
+        let r = counted_ring_row("A", "DeliveredFromQueue", "exo_memory/handback/p-x.md");
+        assert!(r.starts_with("call_librarian A -> LIB ["), "{r}");
+        assert_eq!(counted_ring_row("B", &format!("{:?}", Receipt::Received), "p"), "call_librarian B -> LIB [Received]: \"p\"", "the direct path's bytes are unchanged");
+    }
+    #[test]
+    fn row5_counted_once_on_delivery_never_at_queue_time() {
+        let s = include_str!("main.rs");
+        let body = |name: &str| { let at = s.find(name).expect(name); &s[at..at + s[at..].find("\n}\n").unwrap()] };
+        assert!(!body(concat!("fn gate_or_", "queue(")).contains("counted_ring_row("), "the door must not count");
+        let ring = body(concat!("fn pane_call_librarian", "_exec("));
+        let (queued, mark) = (ring.find("gate_or_queue(").unwrap(), ring.find(".mark_ring(dest, &msg, letter)").expect("the queued ring is marked"));
+        assert!(queued < mark && mark < ring.find("return queued;").unwrap(), "marked on the queued branch, before it returns");
+        let drain = body(concat!("fn drain_", "inboxes("));
+        let (delivered, counted) = (drain.find("inject_to_pane(&app.state::<Panes>(), &pane, &text").unwrap(), drain.find("counted_ring_row(letter, \"DeliveredFromQueue\"").expect("the drain counts"));
+        assert!(delivered < counted, "counted after the write, never before");
+    }
 }
 
 /// The WHOLE verdict for one delivered row — the gate's own label and, if it forced, why — built
@@ -13877,7 +14193,29 @@ fn drain_inboxes(app: &AppHandle) {
         }
         let (gate, box_empty, screen_idle, composer) = pane_state(&app.state::<PaneEmus>(), &pane);
         app.state::<Inbox>().note_reading(&pane, composer);
-        if let Some((text, label, forced, reads)) = app.state::<Inbox>().take_ready_read(
+        // L295: a STOP or HOLD that waited (for his draft, or an unreadable composer) is taken before the FIFO head, by the same rule
+        // as at the door; one that ever saw his draft is never sent with Esc (`interrupt_take`).
+        let decision = interrupt_decision(gate, composer, screen_idle, enabled);
+        if let Some((text, label, esc, waited)) = app.state::<Inbox>().take_interrupt(&pane, decision, Instant::now()) {
+            let settled = if esc { Some(send_esc_and_settle(app, &pane)) } else { None };
+            let text = with_delivery_stamp(&text, chrono::Utc::now());
+            let wrote = inject_to_pane(&app.state::<Panes>(), &pane, &text, &app.state::<PaneEmus>());
+            let how = match settled {
+                None => "no Esc".to_string(),
+                Some(Ok((took, back))) => format!("Esc sent, {} in {} ms", if back { "prompt back" } else { "prompt NOT back" }, took.as_millis()),
+                Some(Err(e)) => format!("Esc could NOT be written ({e})"),
+            };
+            chair_audit(app, format!(
+                "DELIVERED -> {} (a waiting STOP/HOLD, after {} s; {how}){}{}: {}",
+                short_id(&pane),
+                waited.as_secs(),
+                if wrote.is_ok() { "" } else { " [WRITE FAILED]" },
+                submit_note(&wrote),
+                label,
+            ));
+            return;
+        }
+        if let Some((text, label, forced, reads, ring_from)) = app.state::<Inbox>().take_ready_read(
             &pane,
             gate,
             box_empty,
@@ -13898,6 +14236,11 @@ fn drain_inboxes(app: &AppHandle) {
                 submit_note(&wrote),
                 label,
             ));
+            // L295 (B's trace): a pane's call_librarian ring that waited in the queue is COUNTED here, on delivery, in the row
+            // chain-status.js reads as that pane's hand-back. Nothing is counted at queue time, so a ring is counted once on either path.
+            if let (Some(letter), true) = (ring_from.as_deref(), ok) {
+                chair_audit(app, counted_ring_row(letter, "DeliveredFromQueue", &label));
+            }
             /* THE FALLBACK MUST SAY IT FIRED. A forced delivery on an UNSTAMPED pane is the
              * install-drift case (the hook pair is not registered on this machine), and a forced
              * delivery on a STALE stamp is the killed-mid-turn case. Both used to be one line
@@ -16669,6 +17012,7 @@ fn chair_inject_exec(app: &AppHandle, target: &str, text: &str) -> String {
     // provenance is marked by the SYSTEM, not the sender — a pane must never be unsure
     // whether the chair or the human is speaking to it
     let msg = format!("[chair:MAIN] {text}");
+    let msg = with_interrupt_note(msg); // L295: a STOP or HOLD asks the pane to say what was cut
     let msg = with_send_stamp(&msg, chrono::Utc::now());
     // Receipt: the capture's length BEFORE the write, so only bytes that arrive after it can count
     // as this write's render. Taken before inject_to_pane, never after — the gap is the whole point.
@@ -16773,6 +17117,7 @@ fn librarian_call_exec(app: &AppHandle, text: &str) -> String {
         return out;
     }
     let msg = format!("[librarian:LIB] {text}");
+    let msg = with_interrupt_note(msg); // L295: a STOP or HOLD asks the chair to say what was cut
     let msg = with_send_stamp(&msg, chrono::Utc::now());
     // Receipt taken BEFORE the write, so only bytes arriving after it can count as this
     // write's render — the same discipline as chair_inject_exec, and for the same reason:
@@ -16865,6 +17210,8 @@ fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str) -> 
     }
     // L034: THE GATE. Nothing renders into a pane whose prompt is not idle.
     if let Some(queued) = gate_or_queue(app, dest, &msg, &preview) {
+        // L295: the queued ring carries its letter, so the drain counts it when it delivers it (and not now)
+        app.state::<Inbox>().mark_ring(dest, &msg, letter);
         return queued;
     }
     let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
@@ -16877,7 +17224,7 @@ fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str) -> 
         Ok(_) => {
             // `chain-status.js` reads this exact shape (`call_librarian <letter> -> LIB [Received]`)
             // as the letter's hand-back. Change the shape and change the reader in the same commit.
-            chair_audit(app, format!("call_librarian {letter} -> LIB [{receipt:?}]: \"{preview}\""));
+            chair_audit(app, counted_ring_row(letter, &format!("{receipt:?}"), &preview));
             // L218: a listed builder pane over the dial is cut once this hand-back's turn ends (nothing at all with the key empty).
             cut_at_handback_after_ring(app, letter, text);
             ring_reply("the librarian", receipt)
@@ -22998,8 +23345,13 @@ mod pane_call_tests {
     /// hand-back. If this string changes, the counter goes blind to the new route in silence.
     #[test]
     fn the_success_audit_line_is_the_shape_the_counter_reads() {
+        // AMENDED (L295): the shape moved into `counted_ring_row`, which the direct path and the drain both call, so a queued ring
+        // is counted in the same bytes; this row now pins the call and the shape where it lives.
         let b = body();
-        assert!(b.contains("\"call_librarian {letter} -> LIB [{receipt:?}]"), "chain-status.js CALL_LIB_RE reads exactly this shape");
+        assert!(b.contains("counted_ring_row(letter, &format!(\"{receipt:?}\"), &preview)"), "the direct path writes the counted row through the one shape");
+        let src = include_str!("main.rs");
+        let f = &src[src.find(concat!("fn counted_ring", "_row(")).expect("the shape")..];
+        assert!(f[..f.find("\n}\n").unwrap()].contains("\"call_librarian {letter} -> LIB [{receipt}]"), "chain-status.js CALL_LIB_RE reads exactly this shape");
     }
 }
 
@@ -24930,7 +25282,7 @@ mod composer_tristate_tests {
             inbox.note_reading("p", c);
         }
         let later = t0 + Duration::from_millis(MAX_HOLD_MS);
-        let (_, _, why, r) = inbox
+        let (_, _, why, r, _) = inbox
             .take_ready_read("p", PaneGate::Ready, false, false, later, true)
             .expect("the bound releases it");
         assert_eq!(why, Some(Forced::SignalOutranked));
@@ -25099,7 +25451,7 @@ mod composer_tristate_tests {
         let starting = reopened + Duration::from_millis(1_000);
         assert!(i.take_ready_read("p", PaneGate::Unstamped, false, false, starting, true).is_none(),
             "the held message was forced into the reopened child before it was ready");
-        let (_, _, why, _) = i.take_ready_read("p", PaneGate::Unstamped, true, true, starting, true).expect("the new child is ready");
+        let (_, _, why, _, _) = i.take_ready_read("p", PaneGate::Unstamped, true, true, starting, true).expect("the new child is ready");
         assert_eq!(why, None, "a ready new child should take it unforced");
     }
 
@@ -25180,7 +25532,7 @@ mod composer_tristate_tests {
                             let x = a.take_ready("p", gate, box_empty, idle, t0 + waited, enabled);
                             let y = b
                                 .take_ready_read("p", gate, box_empty, idle, t0 + waited, enabled)
-                                .map(|(t, l, w, _)| (t, l, w));
+                                .map(|(t, l, w, _, _)| (t, l, w));
                             assert_eq!(x, y, "{gate:?} box={box_empty} idle={idle} {waited:?} on={enabled}");
                             n += 1;
                         }
@@ -27418,7 +27770,13 @@ mod submit_check_tests {
         assert!(skipped >= 2, "premise: the test modules were recognised ({skipped})");
         assert!(live.contains("fn deliver("), "premise: the live code holds the delivery");
         assert_eq!(live.matches("\\x1b[200~").count(), 1, "one bracketed paste in the live code");
-        for key in ["b\"\\x7f\"", "b\"\\x08\"", "b\"\\x15\"", "b\"\\x1b\"", "b\"\\x03\""] {
+        // AMENDED (L295, his words 2026-12-05 01:50, ruled "build it" 02:0x): ONE Esc is now written, by `send_esc_and_settle`, for a
+        // STOP or HOLD to a busy pane whose composer reads empty (never over his draft; the probe showed one Esc keeps a typed draft).
+        // It stays the only one: exactly one live `b"\x1b"`, inside that function. Every other edit or interrupt key is still forbidden.
+        assert_eq!(live.matches("b\"\\x1b\"").count(), 1, "exactly one Esc write in the live code");
+        let esc_fn = &live[live.find("fn send_esc_and_settle(").expect("the one Esc writer")..];
+        assert!(esc_fn[..esc_fn.find("\n}\n").unwrap()].contains("b\"\\x1b\""), "the one Esc is written by send_esc_and_settle and nowhere else");
+        for key in ["b\"\\x7f\"", "b\"\\x08\"", "b\"\\x15\"", "b\"\\x03\""] {
             assert!(!live.contains(key), "a pane write of {key} edits or interrupts the composer");
         }
     }
