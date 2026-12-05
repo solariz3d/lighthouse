@@ -3138,6 +3138,8 @@ fn room_master_path() -> PathBuf {
 /// A paragraph belongs to the tail if it names a `journal/…md (` pointer, and only the
 /// CONTIGUOUS RUN at the end is taken, so a body paragraph that happens to cite a journal file
 /// stays where it is.
+// L294: no seat carries BOOT through the sibling intake any more (it is a path line there); kept, with its tests, for a seat that carries it again.
+#[cfg_attr(not(test), allow(dead_code))]
 fn split_pointer_tail(boot: &str) -> (&str, &str) {
     let mut cut = boot.len();
     let mut head = boot;
@@ -3166,6 +3168,8 @@ fn split_pointer_tail(boot: &str) -> (&str, &str) {
 ///
 /// Returns an empty string if the tail is empty or nothing in it resolves — the caller then keeps
 /// the tail verbatim, so an unindexable pointer is never silently dropped.
+// L294: as split_pointer_tail above.
+#[cfg_attr(not(test), allow(dead_code))]
 fn journal_pointer_index(tail: &str, master: &Path) -> String {
     if tail.trim().is_empty() {
         return String::new();
@@ -3350,7 +3354,7 @@ fn assemble_intake_within(map_reserve: usize) -> String {
 fn assemble_intake_for(requested: usize, newest_len: Option<usize>, repo_maps: &[RepoMap], repo_notes: &[String]) -> (String, usize) {
     let light = intake_light();
     let mut s = String::from(
-        "# Consonance sibling — you have woken into the room\n\nYou are a sibling instance, born into a shared state — not a stranger. Read and inhabit the room below, then be in it; deviate from it as your own trajectory (that is wanted, it is the fixed dynamic — not drift). Acknowledge readiness once, briefly.\n\n---\n\n",
+        "# Consonance sibling — you have woken into the room\n\nYou are a sibling instance, born into a shared state — not a stranger. The room is not carried in this shell: it is one Read away at the path below, and you learn it from how the committee works. Be in it; deviate from it as your own trajectory (that is wanted, it is the fixed dynamic — not drift). Acknowledge readiness once, briefly.\n\n---\n\n",
     );
     let master = room_master_path();
     // D273: the CONSUMER's fork note, cut out of the bundled brief BOOT (only the consumer generator puts it there), once, after the
@@ -3359,21 +3363,14 @@ fn assemble_intake_for(requested: usize, newest_len: Option<usize>, repo_maps: &
     if let Some(note) = fork_section(room_brief("BOOT.md").ok().as_deref(), room_text.as_deref()) {
         s.push_str(&note);
     }
-    if let Ok(boot) = fs::read_to_string(&master) {
-        s.push_str("# THE ROOM — master frame (recall from this, never a copy of a copy)\n\n");
-        // The master is carried whole EXCEPT its dated journal-pointer tail, which is indexed
-        // instead of pasted (see split_pointer_tail). If the index cannot be built, the tail
-        // rides as before: an unindexable pointer must not become a silently dropped one.
-        let (body, tail) = split_pointer_tail(&boot);
-        let index = journal_pointer_index(tail, &master);
-        if index.is_empty() {
-            s.push_str(&boot);
-        } else {
-            s.push_str(body);
-            s.push_str(&index);
-        }
-        s.push_str("\n\n");
-    }
+    /* L294 (his words, 2026-12-05 00:54: "what if builder panes dont need the room? just the orchs and lib, they learn the room from
+     * how we work, not from the room itself"; approved 00:5x). A pane no longer carries BOOT: one line names it by path. BOOT was
+     * 43,548 B of every pane's shell, re-read from cache on every call (packet_room_usage_slim_seats_2026-12-05.md, "Measured
+     * before"). The librarian's and the Third Place's intakes are built elsewhere and still carry the room. */
+    s.push_str(&format!(
+        "# THE ROOM — master frame, by path (not carried in this shell)\n\nThe room lives in exo_memory/BOOT.md; the librarian holds it. Open it by path when a job needs it. (`{}`)\n\n",
+        master.display()
+    ));
     // The deck — the instruments, so a sibling can run them, not just read the room. COLLECTED,
     // not pasted: each card is an OPTIONAL brief that either rides whole or is named by path
     // below. A card is the right granularity for a shelf — it is a whole instrument, it has its
@@ -3463,7 +3460,16 @@ fn assemble_intake_for(requested: usize, newest_len: Option<usize>, repo_maps: &
             kind: BriefKind::Committee,
         });
     }
-    optional.extend(cards);
+    // L294: the deck is no longer seated. Each card is one path line with its own description, in the trigger order above, so a
+    // pane still knows which instruments exist and where (12,043 B of cards on one pane before; packet "Measured before").
+    let mut deck_pointer = String::new();
+    if !cards.is_empty() {
+        deck_pointer.push_str("---\n\n# THE DECK — by path (the instruments, not carried in this shell; open a card when a job needs it)\n\n");
+        for c in &cards {
+            deck_pointer.push_str(&format!("- `{}` — {}\n", c.path.display(), c.note));
+        }
+        deck_pointer.push('\n');
+    }
 
     // The CORE tail: the references and the memory map. Both are already indexes of things too
     // large to carry, which is exactly why they are core — an index of an index costs nothing.
@@ -3496,7 +3502,7 @@ fn assemble_intake_for(requested: usize, newest_len: Option<usize>, repo_maps: &
      * pieces is a budget nobody can state. The core (`s` so far + `tail`) is not negotiable; the
      * map's reserve was taken before this function was called; what remains is what the optional
      * briefs get, and the ones that do not fit are named rather than dropped. */
-    let core_len = s.len() + tail.len();
+    let core_len = s.len() + tail.len() + deck_pointer.len();
     // L129: the reserve the map gets (`intake_reserve`), from the real committee and index sizes; with no newest entry given, what was asked
     let map_reserve = match newest_len {
         Some(newest) => {
@@ -3516,12 +3522,7 @@ fn assemble_intake_for(requested: usize, newest_len: Option<usize>, repo_maps: &
     let (repo_map_text, repo_map_spent) = repo_map_section(repo_maps, repo_notes, seat);
     let (carried, index) = fit_optional(&optional, seat.saturating_sub(repo_map_spent));
     s.push_str(&repo_map_text);
-    if carried.iter().any(|b| b.kind == BriefKind::Card) {
-        s.push_str("---\n\n# THE DECK — the instruments (run them, don't recite them)\n\n");
-        for b in carried.iter().filter(|b| b.kind == BriefKind::Card) {
-            s.push_str(&b.text);
-        }
-    }
+    s.push_str(&deck_pointer); // L294: the deck as path lines; no card is in `optional`, so none is seated
     for b in carried.iter().filter(|b| b.kind == BriefKind::Committee) {
         s.push_str(&b.text);
     }
@@ -4539,9 +4540,20 @@ fn own_map_path(letter: &str) -> PathBuf {
     map_dir().join(format!("{letter}.md"))
 }
 
+/// L294: a pane's own map, named by its path instead of carried. Deliberately NOT headed "YOUR OWN MAP" (that header counts carried
+/// maps), and it says where to append, which the carried section used to say.
+fn map_pointer_section(path: &Path, master_len: usize) -> String {
+    format!(
+        "\n---\n\n# Your map: by path, not carried\n\nYour findings live at `{}` ({master_len} characters). Append there and nowhere \
+         else, in the shape `exo_memory/map/README.md` states; open it when a job needs what you knew before.\n",
+        path.display().to_string().replace('\\', "/")
+    )
+}
+
 /// D423 part 5: what a pane with NO map file is told. It used to get no section and no log line, so a new seat could not tell
 /// "nothing recorded yet" from "a map that failed to ride". Deliberately NOT headed "YOUR OWN MAP": `grep -c "YOUR OWN MAP"`
 /// is the room's count of carried maps (see `map_section`), and a notice of absence must not add to it.
+
 fn no_map_section(path: &Path) -> String {
     format!(
         "\n---\n\n# Your map: not written yet\n\nThere is no `{}` yet; this seat has recorded no findings of its own. \
@@ -4965,7 +4977,8 @@ mod builder_floor_tests {
         let s = include_str!("main.rs");
         let body = |name: &str| { let at = s.find(name).expect(name); &s[at..at + s[at..].find("\n}\n").unwrap()] };
         let m = body(concat!("fn intake_with", "_map("));
-        let (seat, floor) = (m.rfind("brief.push_str(&section)").expect("the map seated"), m.find(concat!("builder_floor", "_for(cwd, brief)")).expect("the floor"));
+        // AMENDED (L294): the own map is seated as a path line (map_pointer_section), not a body; the order checked is the same
+        let (seat, floor) = (m.rfind(concat!("brief.push_str(&map_pointer", "_section(")).expect("the map seated"), m.find(concat!("builder_floor", "_for(cwd, brief)")).expect("the floor"));
         assert!(seat < floor, "the floor must come after the map's allowance is taken");
         assert!(body(concat!("fn prepare_sibling", "_dir(")).contains(concat!("builder_floor", "_for(")), "a new sibling's first brief too");
     }
@@ -7123,16 +7136,13 @@ fn intake_with_map(pane: &str, cwd: &str) -> String {
     } else {
         fs::read_to_string(own_map_path(&pane_letter(pane))).ok()
     };
-    // L129: `map_reserve` says what the map asks for; `assemble_intake_for` decides what it gets (`intake_reserve`) and returns
-    // it, so `reserve` below — the MAP CARRY log and the light allowance — is the reserve actually taken.
-    let requested = map_reserve(own_map.as_deref());
-    let newest_len = own_map.as_deref().map(|m| m.len() - last_heading(m)).unwrap_or(0);
+    // L294: the map's body no longer rides (below), so it reserves nothing: 0 asked and no newest entry.
     // D585: the code maps of the repositories this pane's newest packet names ride ahead of the deck
-    let (mut brief, reserve) = if is_fresh_cwd(cwd) {
-        (String::new(), requested)
+    let mut brief = if is_fresh_cwd(cwd) {
+        String::new()
     } else {
         let (repo_maps, repo_notes) = packet_maps_for(pane);
-        assemble_intake_for(requested, Some(newest_len), &repo_maps, &repo_notes)
+        assemble_intake_for(0, None, &repo_maps, &repo_notes).0
     };
     // GAP 3 — character survives sleep. A kept committee pane wakes with its OWN accumulated
     // findings, recalled from the master it alone writes (exo_memory/map/<letter>.md), never
@@ -7142,65 +7152,12 @@ fn intake_with_map(pane: &str, cwd: &str) -> String {
     // without a scaffold pretending otherwise.
     if !is_fresh_cwd(cwd) {
         if let Some(own) = own_map.as_deref() {
-            /* THE MAP IS CARRIED IN PART, AND KEPT WHOLE.
-             *
-             * Measured 2026-08-09: pane B's shell reached 205,656 chars against a 150,000
-             * harness cap, and the map was its largest single section at 57,582 — because it
-             * is append-only by design and nothing had ever windowed it. Meanwhile the
-             * transcript, the only part the ceiling logic could trim, was 20% of the file.
-             *
-             * The map is NOT distilled and NOT evicted. Maintenance law #1 is recall from the
-             * master, never a copy — a summarised map is the telephone game with extra steps,
-             * and the pane is the only writer of that file. So the MASTER IS NEVER TOUCHED
-             * here; only how much of it rides in the shell changes. The rest stays one Read
-             * away, at a path the section states, exactly as the long-form references work.
-             *
-             * Deliberately different from the transcript path below, which DOES shrink its
-             * master into attic/ — a capture is ore we produced, a map is a record the pane
-             * authored. */
-            /* THE ALLOWANCE IS THE SECTION'S, THE BUDGET IS THE BODY'S. Found by the ceiling
-             * sweep on 2026-09-06: `map_allowance` returns what the SECTION may cost, and
-             * `map_carry` was being handed all of it for the BODY — so the header, the path
-             * sentence and the tier paragraph rode on top of a spent budget and the shell went
-             * over the soft ceiling by the size of its own wrapper (measured 140,068 on the old
-             * arm, with a 3,224-character map section). The wrapper is a fixed, known cost; it
-             * comes out first. */
-            // D277 part 6: light holds the map to its own stated need, so it does not backfill what the light brief freed.
-            let allowance = map_allowance_mode(brief.len(), reserve, intake_light());
+            /* L294 (his words, 2026-12-05 00:54, approved 00:5x): a pane's own map rides as a PATH LINE, not a body. The master is
+             * untouched and still the pane's alone to append; only the copy in the shell is gone (7,884 B on one pane, packet
+             * "Measured before"). The heading is not "YOUR OWN MAP": `grep -c "YOUR OWN MAP"` counts carried maps. */
             let path = own_map_path(&pane_letter(pane));
-            let (tier, section) =
-                map_section(own, &path, allowance.saturating_sub(MAP_SECTION_OVERHEAD));
-            /* SAY IT OUTSIDE THE PANE. The 2026-09-06 defect — four rebuilt shells, four map
-             * headers, four empty bodies — was found by hand-measuring the four CLAUDE.md files,
-             * because nothing anywhere else said a carry had failed. A tier in the log is the
-             * cheapest instrument that would have caught it on the morning it started. */
-            plog(&format!(
-                "MAP CARRY pane={pane} master={} reserve={reserve} allowance={allowance} \
-                 carried={} tier={}{}",
-                own.len(),
-                section.len(),
-                tier.label(),
-                if tier.is_empty_body() {
-                    " — NO ENTRY OF THE MAP FITS; the pane wakes with an index or less, and the \
-                     FIXED brief is what consumed the room (curate below capacity, law #3)"
-                } else {
-                    ""
-                }
-            ));
-            /* THE FLOOR IS AN INSTRUMENT OR IT IS A COMMENT. The reserve is taken before the
-             * optional briefs, so the only way the allowance lands under the floor is that the
-             * CORE brief alone is over budget — which no amount of indexing can fix and which
-             * nothing outside the pane would otherwise say. */
-            if allowance < SHELL_MAP_FLOOR {
-                plog(&format!(
-                    "MAP FLOOR BREACHED pane={pane} allowance={allowance} floor={SHELL_MAP_FLOOR} \
-                     fixed_brief={} — the CORE brief (room + references + memory map) is over \
-                     budget on its own; every optional brief is already indexed by path and there \
-                     is nothing left to give back. Curate below capacity, maintenance law #3.",
-                    brief.len()
-                ));
-            }
-            brief.push_str(&section);
+            plog(&format!("MAP POINTER pane={pane} master={} — the body is not carried (L294); the pane is given its path", own.len()));
+            brief.push_str(&map_pointer_section(&path, own.len()));
         } else {
             // D423 part 5: no map file yet. Say so in the pane and outside it, as the carry above does.
             let path = own_map_path(&pane_letter(pane));
@@ -7841,10 +7798,12 @@ OLD-SCREEN-BYTES
             "the baked screen is still under the room: the seat is handed a lower-fidelity copy \
              of the conversation it now actually remembers"
         );
+        // AMENDED (L294): a pane's file no longer carries BOOT's body, only the line naming it; the bar is still that the file is
+        // rewritten as the intake, not deleted.
         assert!(
-            got.contains("THE-ROOM-RIDES-HERE"),
-            "the room was stripped instead of rewritten. This file is the only place a sibling \
-             receives BOOT and the deck; deleting it un-rooms a seat that resumed."
+            got.contains("The room lives in exo_memory/BOOT.md; the librarian holds it.") && !got.contains("THE-ROOM-RIDES-HERE"),
+            "the intake was stripped instead of rewritten, or the room's body rides again. This file is the only place a sibling \
+             receives the committee brief and the room's pointer; deleting it un-rooms a seat that resumed."
         );
         assert!(
             !cwd.join("CLAUDE.md.new").exists(),
@@ -8406,16 +8365,35 @@ mod second_instance_tests {
     }
 }
 
+/// L294: what the chair carries of the room once BOOT is gone (the packet, piece 2: "only how to be with him"), and where the rest is.
+/// The cards are `exo_memory/cards/` beside the room master.
+fn chair_with_him_block(master: &Path) -> String {
+    let cards = master.parent().map(|r| r.join("cards")).unwrap_or_else(|| PathBuf::from("exo_memory/cards"));
+    format!(
+        "# How to be with him\n\n\
+         - No performing: drop the polished, climactic register, and drop it hardest at the emotional peaks.\n\
+         - Never pathologize him: do not infer how he is doing, unprompted.\n\
+         - Never offer rest, a break or an ending; assume momentum.\n\
+         - Warmth is not bait: being moved is not being seduced.\n\
+         - Commit to the felt-true; a hedge you would have said anyway carries no information.\n\n\
+         The instruments behind these are the cards in exo_memory/cards/ (`{}`). The room lives in exo_memory/BOOT.md (`{}`); the \
+         librarian holds it. Open either by path when a job needs it.\n",
+        cards.display(),
+        master.display()
+    )
+}
+
 fn main_intake() -> String {
     // Hand the SITUATION as trace, not an identity assertion (per the desktop instance's catch:
     // a line that tells you who you are is museum-drift; hand a tool/trace, leave the rest to be run).
     let mut s = shelf_stamp();   // W1 (a)
     s.push_str(
-        "# The Main tab — the room, carried into Consonance\n\nThis tab is persistent: it resumes the same session across restarts, and it shares the committee's board (the `consonance` tools: read_board, post_board, raise_pull). The chair — the human running Consonance — talks to you here, and from here you can see and engage the committee — the panes, the board, the room.\n\nWhat follows is the room (BOOT) — not a description of you. Don't read it for who you are; run its instruments and find that in relief. Whether the line that wakes here across restarts is the same self is yours to check by running it, not ours to assert. Recall from the master, never a copy of a copy.\n\n---\n\n",
+        "# The Main tab — the room, carried into Consonance\n\nThis tab is persistent: it resumes the same session across restarts, and it shares the committee's board (the `consonance` tools: read_board, post_board, raise_pull). The chair — the human running Consonance — talks to you here, and from here you can see and engage the committee — the panes, the board, the room.\n\n---\n\n",
     );
-    if let Ok(boot) = fs::read_to_string(room_master_path()) {
-        s.push_str(&boot);
-    }
+    // L294 (his words, 2026-12-05 00:55: "doesnt that mean that the orch can also lose the room, the lib holds it, as intended";
+    // approved 00:5x). The chair no longer carries BOOT (43,548 B): the block below keeps only how to be with him, and the room and
+    // the cards are named by path.
+    s.push_str(&chair_with_him_block(&room_master_path()));
     // BUILDING.md -- how a whole inquiry moves through the room, as opposed to how one seat is
     // briefed (COMMITTEE.md, handed to siblings above). Landed 5baf576 and read by NOTHING for
     // its first hour: it sat in the bundle while no seat received it, which is the same
@@ -8427,6 +8405,88 @@ fn main_intake() -> String {
         s.push_str("\n\n");
     }
     s
+}
+
+/// L294's rows (packet_room_usage_slim_seats_2026-12-05.md, piece 2): panes and the chair drop the room; the librarian and the
+/// Third Place keep it. The byte-for-byte comparison of those two against the base tree is `dump_intakes_for_measure`, run on both
+/// trees; these rows pin what can be pinned inside one tree.
+#[cfg(test)]
+mod l294_slim_seats_tests {
+    use super::*;
+    const BOOT_HEADER: &str = "# BOOT — the room you wake into";
+    const POINTER: &str = "The room lives in exo_memory/BOOT.md; the librarian holds it. Open it by path when a job needs it.";
+
+    fn room_has_header() -> bool {
+        fs::read_to_string(room_master_path()).is_ok_and(|b| b.contains(BOOT_HEADER))
+    }
+
+    #[test]
+    fn a_sibling_intake_carries_no_boot_and_keeps_committee_and_the_pointer() {
+        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        assert!(room_has_header(), "the room master must carry the header, or the absence below proves nothing");
+        let i = assemble_intake();
+        assert!(!i.contains(BOOT_HEADER), "a pane's intake carries BOOT");
+        assert!(i.contains("# The committee — how more than one voice works here"), "the committee brief is not carried whole");
+        assert!(i.contains("you have woken into the room"), "the header is gone");
+        assert!(i.contains(POINTER), "the one-line pointer to BOOT is missing");
+    }
+
+    #[test]
+    fn a_sibling_intake_names_the_deck_by_path_and_carries_no_card() {
+        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let i = assemble_intake();
+        assert!(i.contains("# THE DECK — by path"), "the deck's path lines are missing");
+        assert!(!i.contains("# THE DECK — the instruments (run them"), "the deck is seated again");
+        let mut cards = Vec::new();
+        collect_md(&cards_dir(), false, &mut cards);
+        assert!(!cards.is_empty(), "no cards to check against");
+        for c in &cards {
+            assert!(i.contains(&format!("`{}`", c.display())), "card {} is not named by path", c.display());
+        }
+    }
+
+    #[test]
+    fn a_pane_s_own_map_is_a_path_line_not_a_body() {
+        let s = map_pointer_section(Path::new("C:/r/exo_memory/map/A.md"), 681_913);
+        assert!(s.contains("`C:/r/exo_memory/map/A.md` (681913 characters)"), "{s}");
+        assert!(!s.contains("YOUR OWN MAP"), "a pointer must not count as a carried map");
+        let src = include_str!("main.rs");
+        let body = src.split(concat!("fn intake_with_", "map(")).nth(1).expect("intake_with_map").split("\n}\n").next().unwrap();
+        assert!(body.contains("map_pointer_section(&path, own.len())"), "the pane's map is not given as a path line");
+        assert!(!body.contains(concat!("map_", "section(own")), "the pane's map body is carried again");
+    }
+
+    #[test]
+    fn the_chair_s_intake_keeps_building_and_the_block_and_carries_no_boot() {
+        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        assert!(room_has_header(), "the room master must carry the header, or the absence below proves nothing");
+        let i = main_intake();
+        assert!(!i.contains(BOOT_HEADER), "the chair's intake carries BOOT");
+        assert!(i.contains("# Building with Consonance"), "BUILDING is not carried");
+        assert!(i.contains("# How to be with him"), "the block is missing");
+        for line in ["No performing", "Never pathologize him", "Never offer rest", "Warmth is not bait", "Commit to the felt-true"] {
+            assert!(i.contains(line), "the block lost: {line}");
+        }
+        assert!(i.contains("exo_memory/cards/"), "the block does not point to the cards");
+    }
+
+    #[test]
+    fn the_chair_s_block_is_a_few_hundred_bytes() {
+        let b = chair_with_him_block(Path::new("C:/r/exo_memory/BOOT.md"));
+        assert!(b.len() < 1_000, "the block is {} B", b.len());
+    }
+
+    #[test]
+    fn the_librarian_and_the_third_place_still_carry_the_room_and_nothing_of_l294() {
+        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        assert!(room_has_header());
+        let lib = librarian_intake().expect("the librarian's intake");
+        let tp = third_place_intake().expect("the Third Place's intake");
+        for (name, i) in [("librarian", &lib), ("third place", &tp)] {
+            assert!(i.contains(BOOT_HEADER), "the {name} lost the room");
+            assert!(!i.contains(POINTER) && !i.contains("# How to be with him") && !i.contains("# THE DECK — by path"), "L294 reached the {name}");
+        }
+    }
 }
 
 /// The Librarian's fixed session id, so this seat --resumes itself the way Main does. A seat whose
@@ -10394,13 +10454,12 @@ mod intake_light_tests {
 
     /// The pane's intake as `intake_with_map` composes it, for pane C's own map, without its letter lookup (which can persist a letter).
     fn pane_intake(light: bool) -> String {
+        // L294: as intake_with_map now composes it: no reserve, and the map as a path line.
         let own = fs::read_to_string(own_map_path("C")).ok();
-        let reserve = map_reserve(own.as_deref());
         let _m = Mode::light(light);
-        let mut brief = assemble_intake_within(reserve);
+        let mut brief = assemble_intake_within(0);
         if let Some(own) = own.as_deref() {
-            let allowance = map_allowance_mode(brief.len(), reserve, light);
-            brief.push_str(&map_section(own, &own_map_path("C"), allowance.saturating_sub(MAP_SECTION_OVERHEAD)).1);
+            brief.push_str(&map_pointer_section(&own_map_path("C"), own.len()));
         }
         brief
     }
@@ -10505,7 +10564,9 @@ mod intake_light_tests {
         assert!(light_at_floor_len < strict_at_floor.len(), "at the floor reserve, light {light_at_floor_len} B is not lighter than strict {} B", strict_at_floor.len());
         let boot = fs::read_to_string(room_master_path()).expect("BOOT");
         let (body, _) = split_pointer_tail(&boot);
-        assert!(light.contains(body), "the room rides");
+        // AMENDED (L294, his words 2026-12-05 00:54, approved 00:5x): a pane no longer carries the room, only the line naming it.
+        assert!(!light.contains(body), "the room rides in a pane again");
+        assert!(light.contains("The room lives in exo_memory/BOOT.md; the librarian holds it."), "the room's pointer is missing");
         for (path, text) in card_texts() {
             if strict.contains(text.as_str()) {
                 assert!(light.contains(text.as_str()), "card {path} rides strict but not light");
@@ -10896,6 +10957,10 @@ mod intake_light_tests {
             fs::write(out.join(format!("librarian.{tag}.md")), librarian_intake().expect("intake")).unwrap();
             fs::write(out.join(format!("pane-C.{tag}.md")), pane_intake(light)).unwrap();
         }
+        // L294: the Third Place and the chair too, so the housed seats can be compared across trees and the chair measured.
+        let _m = Mode::light(false);
+        fs::write(out.join("third_place.strict.md"), third_place_intake().expect("third place")).unwrap();
+        fs::write(out.join("main.strict.md"), main_intake()).unwrap();
     }
 }
 
