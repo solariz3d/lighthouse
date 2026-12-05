@@ -180,3 +180,12 @@ The controller is `C:\consonance-scratch\b-d697\follow\t180_inp_controller.lua`,
 - checked: `mutfollow.js` → `mutfollow.out` (sha256 `140f12293bfaf27d`): applied 5 / caught 5 / NOT APPLIED 0. The seeded faults:
   steer sign, pit exit, the no-ground rule, the line term, the gear hold.
 - What this cannot show: the sign and the gain on his car. Those are F2 and F3 in AC.
+
+## 7. Before the lap: the probe's steer joints did not move (B, 18:2x local; changes no row)
+
+From `handback/p-d697-steer-B_2026-12-05.md` §4, read from E's runs' own replays:
+- In arm 3, the probe car's wheels stayed within 1.3° of the body for the whole run, though its servos were commanded to 36-60°.
+- In arm 4 they stayed within 0.4°. His own replays show his wheels at 4-20° when he steers.
+
+So a red F2 or F3 on this lap reads first as "the joints did not move", not as the law. The rows stay as registered. The score
+will name which reading the record supports: I will check the lap's own replay for wheel angles before scoring F2 and F3.
