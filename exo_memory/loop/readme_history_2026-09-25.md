@@ -167,3 +167,52 @@ when followed literally, but no real Claude Code session has yet shown a mark on
 re-score). The first test that could show Jev is wrong was written before any output was seen, attacked, amended, and
 then read **NOT TESTED**: too few usable cases to rule
 ([`exo_memory/loop/tj1_registration_2026-09-22.md`](exo_memory/loop/tj1_registration_2026-09-22.md), `bec101d`).
+
+## `README.md` at `20108aa53`: the wording replaced on 2026-12-05
+
+Replaced by the Third Place on the laptop, at the author's word ("do you want to take a crack at updating the read me
+proper?", 2026-12-05 01:05). Each block below is the page as it read before, word for word, with its line numbers at
+that commit. Why each was replaced is one line above it.
+
+**Lines 58,60.** The main session stopped saving results in October 2026 ("Landings go to a pane", `consonance/src-tauri/brief/BUILDING.md`). This sentence is inside the About block, so the app's copy in `consonance/ui/index.html` changed with it.
+
+    You say what you want. The librarian first looks up what is already known. The main session splits the job and gives
+    each worker its own piece and its own files. Each worker reports back to the librarian, who checks the report against
+    the files themselves before the main session saves the result. Then the next round starts on its own.
+
+**Lines 108,109.** The keep-warm moved from 50 to 45 minutes on 2026-11-13 (`KEEP_WARM_AFTER` in `consonance/src-tauri/src/main.rs`).
+
+    - Sessions you have used are sent a short "keep warm" message after 50 idle minutes. That stops their conversation
+      falling out of the prompt cache, and it does use your Claude usage.
+
+**Lines 117,118.** The orchestrator names the worker that saves a result; the librarian plans.
+
+    | **Orchestrator** | The main session. It keeps a fixed identity, so it wakes into the same conversation every time. It splits the work and routes it to the workers. |
+    | **Librarian** | The one you talk to first. Keeps the record so the others don't have to. Asked a question, it returns what the record already says about it, cited by file and line. It checks the workers' reports before anything lands. |
+
+**Lines 120.** False since 2026-10-26, when the return to the librarian landed (`consonance/src-tauri/brief/THIRD_PLACE.md`).
+
+    | **Third Place** | A session with no work to do and no channel into the work: the conversation is the point. |
+
+**Lines 144.** As lines 58 to 60.
+
+    7. **The main session saves the checked result** as a commit. It does not rewrite what the librarian checked.
+
+**Lines 215.** Given a date, since "still open" had none.
+
+      run's pre-registered checks are the author's to score, and are still open.
+
+**Lines 237,240.** The run was declared void on 2026-08-16 (`exo_memory/journal/2026-08-16.md`, "The run is VOID"), before this wording entered the page (it is there at `5ced140ba`, 2026-09-25, and may be older). The Third Place noted the conflict on 2026-11-28 and did not fix it then.
+
+    - **Guidance material of any kind scored the same as none.** 72 trials, four arms, fresh outside subjects, scored by a
+      scorer written before the data existed: structured guidance 73%, the ten cards 80%, **nothing at all 73%**, a bare
+      command list 80%. The test was underpowered, and that was stated in advance
+      ([`exo_memory/loop/branch_layer.md`](exo_memory/loop/branch_layer.md)).
+
+**Lines 263,266.** Figures re-run on the laptop on 2026-12-05; the older figures are kept in the new wording.
+
+    - **Findings nobody reads.** As of 2026-09-22, **990** commits had never been passed to any worker to read
+      (`node consonance/tools/ferry.js --due`; 623 on 2026-09-14). The number went up, and it is printed for that reason.
+    - **The round ledger** held **105** rounds on 2026-09-22, **10 of them void**, each with its reason
+      (`node consonance/tools/lap-row.js --report`).
+

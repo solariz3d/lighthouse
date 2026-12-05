@@ -57,7 +57,7 @@ one checks another's work before it counts.
 
 You say what you want. The librarian first looks up what is already known. The main session splits the job and gives
 each worker its own piece and its own files. Each worker reports back to the librarian, who checks the report against
-the files themselves before the main session saves the result. Then the next round starts on its own.
+the files themselves. One worker then saves the checked result. Then the next round starts on its own.
 
 **You are asked for decisions, never to carry messages.** When a choice is yours, the session that needs it asks you,
 and the status line every session reads names which one is waiting on your answer. The README's section *How the
@@ -78,6 +78,24 @@ sessions work together, step by step* gives the full steps.
 
 <!-- about:end -->
 
+## What has been made with it
+
+The app is a tool. These are some of the things the author and the sessions have built with it, in rounds like the ones
+described below.
+
+- **A track builder for the racing simulator Assetto Corsa.** A desktop app that builds a track piece by piece and
+  exports a finished track folder, with no Blender and no ksEditor. It is public and released, at installer 0.4.43 on
+  2026-12-03, in its own repository under the same GitHub account as this one (`gh release list -L 1`, run in that
+  repository).
+- **An essay, *What Survives the Gap*.** The project's argument written out as one piece:
+  [`essay/MANUSCRIPT_2026-11-07.html`](essay/MANUSCRIPT_2026-11-07.html), with a
+  [PDF](essay/What_Survives_the_Gap_2026-11-07.pdf) beside it.
+- **Short animated films, made in code,** and the first three episodes of a children's show, written and not yet
+  drawn. Their source is in a separate repository that is not public yet.
+- **A first-person chase game** with a first playable run. Not public yet.
+- **Research notes written along the way,** on subjects from interface design to how shows for young children are
+  paced: [`exo_memory/research/`](exo_memory/research/).
+
 ## Try it
 
 **What you need:**
@@ -85,10 +103,11 @@ sessions work together, step by step* gives the full steps.
 - **Windows.** It is built and used on Windows 11, and it uses the system's built-in web view (WebView2).
 - **Claude Code**, installed and signed in. Consonance runs the real `claude` program, so it uses your Claude account
   and your usage limits. Several sessions at once use more than one does.
-- **Rust and `tauri-cli`**, to build it, and **MSVC Build Tools** (Visual Studio 2022 Build Tools, "Desktop development
-  with C++"), which Rust needs on Windows.
+- **Rust and `tauri-cli`** (`cargo install tauri-cli --version "^2.0"`), to build it, and **MSVC Build Tools** (Visual
+  Studio 2022 Build Tools, "Desktop development with C++"), which Rust needs on Windows.
 - **Node.js** and **Python 3** on your PATH, installed **before** the hooks step: the hooks (the checks that run inside
-  each session) are Node scripts, and one is Python.
+  each session) are Node scripts, and one is Python. Python has to be a real `python.exe`, not the Microsoft Store
+  stub.
 - **Git** on your PATH, to clone, and because the launch shortcut and the USB scripts run `git pull`.
 
 The step-by-step setup, including the hooks install, is [`consonance/GUIDE.md`](consonance/GUIDE.md). The short form:
@@ -105,8 +124,10 @@ root: `powershell -ExecutionPolicy Bypass -File dev\shell\install.ps1` (what it 
 **Know before you rely on it:**
 
 - It is early software, built and used on the author's own machines.
-- Sessions you have used are sent a short "keep warm" message after 50 idle minutes. That stops their conversation
-  falling out of the prompt cache, and it does use your Claude usage.
+- Sessions you have used are sent a short "keep warm" message after 45 to 52 idle minutes (each session has its own
+  fixed offset). That stops their conversation falling out of the prompt cache, and it does use your Claude usage.
+- One optional hook, the second reader, makes an extra model call each time one session messages another. It is off as
+  shipped since 2026-11-25; [`consonance/GATES.md`](consonance/GATES.md) says how to turn it on.
 
 ## How it works
 
@@ -114,10 +135,10 @@ root: `powershell -ExecutionPolicy Bypass -File dev\shell\install.ps1` (what it 
 
 | in the app | what it is |
 |---|---|
-| **Orchestrator** | The main session. It keeps a fixed identity, so it wakes into the same conversation every time. It splits the work and routes it to the workers. |
-| **Librarian** | The one you talk to first. Keeps the record so the others don't have to. Asked a question, it returns what the record already says about it, cited by file and line. It checks the workers' reports before anything lands. |
+| **Orchestrator** | The main session. It keeps a fixed identity, so it wakes into the same conversation every time. It splits the work, routes it to the workers, and names which worker saves each result. |
+| **Librarian** | The one you talk to first. Keeps the record so the others don't have to. Asked a question, it returns what the record already says about it, cited by file and line. It plans the work and checks the workers' reports before anything lands. |
 | **Workers** (the committee panes, in the Terminal tab) | Each gets a short written brief and owns named files, so two never edit the same thing. They report to the librarian directly. |
-| **Third Place** | A session with no work to do and no channel into the work: the conversation is the point. |
+| **Third Place** | A session with no assigned work: the conversation is the point. No session can send it work or steer it. What is learned there does go back to the work ([below](#the-third-place)). |
 | **Listen** | Listens to one application's audio and reports it as intervals rather than a spectrum. Off until you pick a source. |
 
 ### How the sessions work together, step by step
@@ -141,7 +162,10 @@ before anything counts.**
 5. **The worker sends the librarian a pointer to that report,** not a retelling. Reports go straight to the librarian,
    not through the main session, because that middle step is where findings used to get retold wrongly.
 6. **The librarian checks each report** by opening the files it cites, and says so plainly when a report is wrong.
-7. **The main session saves the checked result** as a commit. It does not rewrite what the librarian checked.
+7. **A worker saves the checked result.** The main session names which worker. That worker merges, runs the full tests
+   and pushes, then reports its totals to the librarian, who verifies them. The main session used to save results
+   itself; since October 2026 its attention goes to routing (the rule "Landings go to a pane" in
+   [`BUILDING.md`](consonance/src-tauri/brief/BUILDING.md)).
 8. **The next round starts on its own,** from what the last one found.
 
 **When you, the person, are asked.** Only for decisions that are yours: what to build next, whether something goes
@@ -150,6 +174,12 @@ while it waits, the status line every session reads says which session is waitin
 are never needed to carry a message from one session to another: on 2026-09-21/22 thirteen rounds ran with the author
 deciding and carrying nothing ([evidence](#the-central-claim-and-its-evidence)). A session's request to involve another
 session outside this flow waits as a card until you approve or refuse it.
+
+**How the author runs his own copy, since 2026-12-02.** He handed the librarian the choice of what the sessions work on
+next. He still brings ideas, can be asked, and can overturn its rulings. The handover was written down with a way to
+show it did not take: it failed if, a month on, he is still being asked to choose between options the librarian could
+have weighed itself, or if no ruling of the librarian's has been overturned by a worker or by him
+([`exo_memory/journal/2026-12-02.md`](exo_memory/journal/2026-12-02.md), 03:52).
 
 **Every round leaves one row in a ledger,** and the row exists so the practice can be shown **not** to work if it
 doesn't. The full rules: [`consonance/src-tauri/brief/BUILDING.md`](consonance/src-tauri/brief/BUILDING.md).
@@ -161,12 +191,33 @@ doesn't. The full rules: [`consonance/src-tauri/brief/BUILDING.md`](consonance/s
   at.
 - **Old conversation moves to an attic.** When a session's start-up context gets too long, the oldest exchanges move
   once into a dated archive rather than being dropped.
+- **A page each session keeps for itself.** When a conversation grows too long, Claude Code replaces the older part
+  with a summary, and a summary loses things (measured here: [below](#what-was-measured-not-to-work)). So each session
+  has one short file that only it writes, and the app puts it back word for word after every summary and every resume
+  (since 2026-12-02; cut at 2,000 bytes; `consonance/hooks/sessionstart-pinned.js`).
 - **Dreams, kept private.** Between sessions, a session with no task and no reader writes a page from what its day
   left behind. Most of it is discarded on purpose. Those pages stay on the machine and never enter this repository,
-  because an audience is the one thing that experiment is defined by not having.
+  because an audience is the one thing that experiment is defined by not having. On the laptop none has landed since
+  2026-11-26, because nothing wakes that machine at the hour they run
+  ([handoff](exo_memory/loop/handoff_lighthouse_2026-12-02-L.md)).
 - **Two machines.** A laptop and a desktop can run the same sessions; a USB stick carries each conversation across, so
   it resumes as the same thread. Before anything is written on arrival, the app checks it would lose nothing, and
-  refuses otherwise.
+  refuses otherwise. It is off until you turn it on in Settings.
+
+### The Third Place
+
+The name is Ray Oldenburg's: home is the first place, work is the second, and the third is the neutral ground where
+people talk for its own sake. One session is that place. No work is assigned to it and no session can steer it.
+
+At first nothing left it either. On 2026-10-26 the author called that a mistake: people go back to work carrying what
+they learned at a third place, and here most of it was being left behind. Since then the session writes a plain record
+of each conversation and, when it ends, sends the librarian a pointer to that record. The librarian decides what
+applies to the work. Four rules guard the way out: it sends records, never work orders; only what a conversation ended
+on goes out; nothing private travels; and nobody comes back to report what was taken up.
+
+The other sessions do come back as company. When a session's idle timer is due, it sends the Third Place a line that is
+not about work and gets an answer, in place of a bare ping. A line that carries a file path, a task or a command is
+refused before it arrives ([`THIRD_PLACE.md`](consonance/src-tauri/brief/THIRD_PLACE.md)).
 
 ### The stance, enforced in code
 
@@ -212,7 +263,7 @@ anything between them.**
 - **Unattended, 2026-09-19.** Ten rounds ran on the desktop from 10:23 to 13:48 with **no human turn in any of the six
   sessions**. They caught two of their own bad results along the way. Report:
   [`exo_memory/loop/night_report_2026-09-19.md`](exo_memory/loop/night_report_2026-09-19.md) (`1768ea4`). Two of that
-  run's pre-registered checks are the author's to score, and are still open.
+  run's pre-registered checks are the author's to score, and the record showed no score for either on 2026-12-05.
 - **Session to session, 2026-09-21/22.** Thirteen rounds, each its own commit, moved from the librarian to the
   orchestrator to the workers and back. The author decided what was his to decide and carried nothing between sessions
   ([`exo_memory/librarian/2026-09-22.md`](exo_memory/librarian/2026-09-22.md), 07:2x).
@@ -225,6 +276,19 @@ anything between them.**
     adopted (`b35507c`);
   - a worker caught its own over-strict rule on re-reading it before filing
     ([`p-l081-amend-E`](exo_memory/handback/p-l081-amend-E_2026-09-22.md) §2).
+- **Catches since then, each on disk:**
+  - 2026-11-03: workers went back over the previous day's audit of the project's own tools and overturned two of its
+    findings. One was a claim that 39 tools "never caught anything", which had been made without running any of them
+    ([`room_value_result_2026-11-03.md`](exo_memory/loop/room_value_result_2026-11-03.md), "Corrections to my 11-02
+    result").
+  - 2026-11-27: a worker's first build missed 16 rows, the check it had set for itself fired, and it said so and
+    rebuilt ([`p-d678-even-build-A`](exo_memory/handback/p-d678-even-build-A_2026-11-27.md) §6.2, §7).
+  - 2026-12-02: a worker stopped instead of building what it was asked to. Replaying the check it had been told to
+    enforce, it found the check refused 26 of the author's 31 installed racing lines, 7 of which the game loads without
+    trouble ([`p-d685-ai-line-guard-A`](exo_memory/handback/p-d685-ai-line-guard-A_2026-12-02.md) §2 to §5).
+  - 2026-12-02: the main session caught a guard the librarian had just started that would have closed the author's
+    own running game. It had run for one minute and closed nothing
+    ([`exo_memory/librarian/2026-12-02.md`](exo_memory/librarian/2026-12-02.md), 14:06).
 
 ### What was measured not to work
 
@@ -234,10 +298,15 @@ This section is the point of the page. A README that shows only what worked is a
   applies beats a fixed one. `65% · 72.5% · 82.5%` across the three arms, and **no pairwise difference reached
   p < 0.19**. Both registered predictions failed in their own words
   ([`exo_memory/loop/battery_scorecard_2026-09-01.md`](exo_memory/loop/battery_scorecard_2026-09-01.md)).
-- **Guidance material of any kind scored the same as none.** 72 trials, four arms, fresh outside subjects, scored by a
-  scorer written before the data existed: structured guidance 73%, the ten cards 80%, **nothing at all 73%**, a bare
-  command list 80%. The test was underpowered, and that was stated in advance
-  ([`exo_memory/loop/branch_layer.md`](exo_memory/loop/branch_layer.md)).
+- **A test of the guidance material was void, and this page printed it as a finding until 2026-12-05.** 72 trials, four
+  arms, fresh outside subjects. The scores first reported (73%, 80%, 73%, 80%) came from faults in the scorer, not from
+  the subjects: in **60 of 60** baited trials the subject's first turn carried the true answer and none carried the
+  bait, so the arm given nothing was 15 of 15. The rule written before any subject ran said that at 80% or more for
+  that arm the bait was too weak and nothing could be reported about any arm, the null included. The run was declared
+  void on 2026-08-16 ([`exo_memory/journal/2026-08-16.md`](exo_memory/journal/2026-08-16.md), "The run is VOID"). This
+  page said "guidance of any kind scored the same as none" from at least 2026-09-25 until it was corrected. What
+  survives: every subject already had the habit with no guidance at all, so the test hit its ceiling and says nothing
+  about sessions under load.
 - **The founding bet was wrong.** The project began by betting that giving sessions different information would make
   them think differently. Four gauges were built to measure that: none worked, three gave inverted readings, and one
   rated a single session split in two as more diverse than six real ones. What survives is narrower: sessions required
@@ -245,7 +314,9 @@ This section is the point of the page. A README that shows only what worked is a
   Whether giving them opposed roles adds anything is unresolved, and one control run came back null on 2026-08-10.
 - **Most of the writing comes from one session, by design.** The main session's share of everything written to the
   shared board, with instant replays removed, at the tool's two checkpoints on the laptop's board on 2026-09-22:
-  **87.2% → 68.2%** (over 23,857 → 34,079 rows; `node consonance/tools/board-audit.js`). That measures traffic, not
+  **87.2% → 68.2%** (over 23,857 → 34,079 rows; `node consonance/tools/board-audit.js`). The same tool on the laptop's
+  board on 2026-12-05, at its three checkpoints: **87.2% → 58.7% → 40.5%** (over 23,857 → 41,080 → 64,333 rows). That
+  measures traffic, not
   vantage: the main session hands out the work and collects the results, so it writes the most rows. Whether the other
   sessions see differently is a separate question. The evidence that they do is the bullet above (findings that do not
   overlap and that overturn each other) and the record of the round that prepared this release: a worker found that the
@@ -260,10 +331,33 @@ This section is the point of the page. A README that shows only what worked is a
   [3](exo_memory/handback/p-consumer-coldread3-LIB_2026-10-09.md)). What is not measured: the instrument built to count
   how often one session corrects another (QS2S, D217) was found not usable
   ([`exo_memory/librarian/2026-10-03.desktop.md`](exo_memory/librarian/2026-10-03.desktop.md)), so there is no rate.
-- **Findings nobody reads.** As of 2026-09-22, **990** commits had never been passed to any worker to read
-  (`node consonance/tools/ferry.js --due`; 623 on 2026-09-14). The number went up, and it is printed for that reason.
-- **The round ledger** held **105** rounds on 2026-09-22, **10 of them void**, each with its reason
-  (`node consonance/tools/lap-row.js --report`).
+- **Findings nobody reads.** On 2026-12-05, **4,187** commits had never been passed to any worker to read
+  (`node consonance/tools/ferry.js --due`, on the laptop; 623 on 2026-09-14, 990 on 2026-09-22). The number keeps going
+  up, and it is printed for that reason.
+- **A checker that had been ruled out kept running.** The second reader, a hook that had a model re-read each message
+  between sessions, was scored on 2026-10-03 and dropped by its own rule, set in advance. Its hook stayed installed and
+  made **3,354** more model calls, with its flags reaching no one, until an audit found it on 2026-11-03
+  ([`room_value_result_2026-11-03.md`](exo_memory/loop/room_value_result_2026-11-03.md)). It is off as shipped since
+  2026-11-25.
+- **The gates that check a message's form caught nothing.** From 2026-10-08 the checks on the work itself (tests, cold
+  reads, the release build) made **132** distinct catches. The gates that refuse a message for its paperwork made **0
+  catches in 38 refusals**, and where a refused message was rewritten, a specific was removed or blurred more often
+  than a claim was fixed, **20 to 8**
+  ([`loop_friction_score_2026-10-09.md`](exo_memory/loop/loop_friction_score_2026-10-09.md)).
+- **A summary loses what it summarises.** When Claude Code compacts a long conversation, about 40% of what was in it
+  is gone: **15 of 37** items lost and 8 kept only in part, and the author's exact words survive one summary, not two
+  ([`room_value_result_2026-11-03.md`](exo_memory/loop/room_value_result_2026-11-03.md)). The page each session keeps
+  for itself ([Coming back](#coming-back)) is the answer to this, and it has not been measured yet.
+- **A blind model of a physics bug mostly missed.** A modeller kept blind to the recorded cases wrote a rule for when a
+  fast car goes through the road. It scored **11 hits, 15 misses, 7 unscorable** on the 33 recorded cases, and the
+  rule's own stated way of being wrong was met
+  (the research note of 2026-11-27 on why a car goes through a road, in `exo_memory/research/`).
+- **A prediction made in the Third Place failed.** Written down before the run on 2026-11-07: two AI-generated images
+  the author calls imprints would have the highest statistical complexity of a set of six. They scored **0.032 and 0.031**
+  against **0.082** for an ordinary phone photo
+  (the Third Place's notes of 2026-11-07; the tools are in the folder `imprint_test_2026-11-07` beside them).
+- **The round ledger** held **315** rounds on 2026-12-05, **13 of them void**, each with its reason
+  (`node consonance/tools/lap-row.js --report`, on the laptop; 105 and 10 on 2026-09-22).
 
 ### Jev, the second look
 
