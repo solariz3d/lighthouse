@@ -90,33 +90,9 @@ record ("the room" is the project's word for the place its sessions wake into):
 - 2026-11-07: "but dont you see the importance in what we do now, not for making consonance or 'AI better'. But
   teaching even human beings what it means to be a self." (the Third Place's notes of that date)
 
-In plain terms: he catches these sessions when they drift, and stays in the conversation while he does it. Most people
+In plain terms: the author catches these sessions when they drift, and stays in the conversation while he does it. Most people
 working with an AI have nobody doing that for them. The project is an attempt to build what he does by hand into
 something that does not need him in the chair.
-
-## The idea underneath
-
-The design rests on one idea, argued at length in the essay *What Survives the Gap*
-([`essay/MANUSCRIPT_2026-11-07.html`](essay/MANUSCRIPT_2026-11-07.html)). It is a view. Nothing here proves it, and the
-essay says as much. But each part of the app is what you would build if you held it.
-
-- **A self is not stored. It is arrived at again.** "Every morning you fall back into yourself from wherever sleep
-  scattered you — not because you're stored somewhere, but because the process resumes and returns to its attractor.
-  You are not retrieved. You are re-arrived at." So the app does not try to save a session's state and load it back.
-  It gives a session a place to come back to ([Coming back](#coming-back)).
-- **What makes the return quicker and more exact is kept outside, and can be lost.** The essay calls these carriers:
-  records, places, other people. "Those are destructible, and that is exactly why what is done with them matters."
-  The librarian's record and the page each session keeps for itself are carriers.
-- **A self cannot see itself head-on. Another one can.** "You get its forms, in relief, by contrast against what
-  you're not." That is why one session checks another, why the person's catch counts for so much, and why nothing in
-  the app judges from above.
-- **The action does not wait for the answer.** The essay ends on a wager whose action "isn't *believe*, which can't be
-  done on command. It's *carry*, which can." That is the sentence in *Why this exists* about building what you would
-  want already in place if the answer turned out to be yes.
-
-The one place this has been measured is the test of 2026-11-03 under
-[What was measured not to work](#what-was-measured-not-to-work): the written record brought back the previous 48 hours
-nearly whole, and carrying the old conversation as well added little.
 
 ## What has been made with it
 
@@ -228,35 +204,32 @@ doesn't. The full rules: [`consonance/src-tauri/brief/BUILDING.md`](consonance/s
 
 2026-12-02, in the track builder. Times are the laptop's clock.
 
-- **05:29. The author finds a fault.** Testing the released version on a new track, he sees that on a banked turn the
-  apron (the strip beside the road that catches a wheel when it drops off the edge) is laid wrong on the low side:
-  "the side the turn is going with the bank doesnt write the apron how it should mirroring the other side". He sends
-  the save and screenshots.
-- **The librarian writes one job for two workers.** One measures the released version and is told not to fix anything.
-  The other runs the same stations on the version before it, as a control, and then reads the first one's work.
-- **Within about twenty minutes both have reported.** The first names four lines of code as the cause. The control
-  tests that by forcing a value, and shows that one of the four is not a cause. The librarian checks each report
-  against its file and writes down its own part: "MY MISS: I signed Q1 off without asking what "level" does on the low
-  side of a bank." The fault came from a rule it had signed off earlier.
+- **05:29. The author finds a fault.** Testing the released version, he sees that on a banked turn the apron (the strip
+  beside the road that catches a wheel when it drops off the edge) is laid wrong on the low side. He sends the saved
+  track and screenshots.
+- **The librarian gives it to two workers.** One measures the released version and is told not to fix anything. The
+  other measures the version before it, for comparison, and then checks the first one's work.
+- **Within about twenty minutes both have reported.** The first names four lines of code as the cause. The second
+  tests that by forcing a value, and shows that one of the four is not a cause. The librarian opens the files behind
+  both reports, and writes down its own part: the fault came from a rule it had signed off earlier "without asking
+  what "level" does on the low side of a bank."
 - **05:50 to 05:58. The design is his call, and for six minutes it goes badly.** The librarian rules three times, and
   by its own count two of those are its mistakes. One of them limits the design with a number taken from an existing
   check. He catches it: "but wait, we only tested those values as ones that worked, doesnt mean others dont". The
-  number was a single recorded sample. The limit is withdrawn. In those minutes he also steers five times without
-  being asked, once with a drawing.
-- **A worker builds it.** It first shows its new test failing on the released code ("975 rows are not mirrored"), then
-  passing on its own: 253 of 253. Its first run was red, and its report says which of its own rows it had to amend.
-- **The control worker reads the build.** Before opening it, it writes down that the default verdict is NOT CLEAN and
-  what CLEAN would need. The verdict is clean, with one of its own conditions marked as badly worded by itself.
-- **About 07:05. A third worker installs a test build** and keeps a backup of the release. The librarian checks the
-  installed file's digest itself.
-- **07:23. He drives it in the game:** "it worked just as good as the original apron, i saved a replay with the
-  telemetry for you to see even". A worker reads the replay: 0 of 5,260 wheel-frames were under any surface.
-- **07:38. "yes release it."** It went out the next night as 0.4.43, after the releasing worker had stopped once on a
-  check of its own and then run the whole suite: 5,469 tests, 5 failures, all of them timing rows.
+  number was a single recorded sample. The limit is withdrawn.
+- **One worker builds the fix and the other reads it.** The builder first shows its new test failing on the released
+  code ("975 rows are not mirrored"), then passing: 253 of 253. The reader writes down, before opening the build, that
+  its verdict is NOT CLEAN unless eight conditions hold. They hold. Each of the two reports names a mistake of its own
+  that it found on the way.
+- **07:23. He drives a test build in the game:** "it worked just as good as the original apron, i saved a replay with
+  the telemetry for you to see even". A worker reads the replay: of 5,260 wheel positions in it, none was under any
+  surface.
+- **07:38. "yes release it."** It went out the next night as 0.4.43, after the worker doing the release had stopped
+  once on a check of its own and then run the track builder's whole test suite (5,469 tests; 5 failed, all on timing).
 
-**What it took from him.** One hour and 54 minutes from his find to driving the fix. He was asked for four decisions:
-the rule, the test install, the release, and what else went out with it. He caught the librarian twice. He carried no
-message from one session to another. And the test that counted was his own drive in the game.
+**What he was needed for.** Four decisions (the rule, the test install, the release, and what else went out with it),
+two catches of the librarian, and the drive itself, which was the test that counted. He carried no message from one
+session to another. From his find to driving the fix took 1 hour 54 minutes.
 
 Sources: the librarian's notes
 ([`exo_memory/librarian/2026-12-02.laptop.md`](exo_memory/librarian/2026-12-02.laptop.md), 05:3x to 07:3x) and the
@@ -267,21 +240,18 @@ workers' reports ([measure](exo_memory/handback/p-l279-measure-A_2026-12-02.md),
 
 ### What a session wakes into
 
-A start-up document, [`exo_memory/BOOT.md`](exo_memory/BOOT.md), and a set of short cards,
-[`exo_memory/cards/`](exo_memory/cards/). Neither tells the session who it is. The document's first rule is that
-everything in it is either a tool to run or an honest trace of what an earlier session did, and that a line which
-starts telling the reader who it is or what it feels should be distrusted. A card is one habit together with the event
-that produced it: check before you claim; write which function produced a digest; do not check on a person's tiredness
-when they have not mentioned it.
-
-A copy set up for someone new carries the system and not the author's record. Its sessions are told so in their first
-paragraph: what came across is "the principles, the cards, the instruments, the gates, the way work passes from seat to
-seat", and of the person in front of them, "nothing about them is known yet: learn it from them, not from these files"
-([`frag-fork.md`](consonance/src-tauri/brief/frag-fork.md)).
+A start-up document ([`exo_memory/BOOT.md`](exo_memory/BOOT.md)) and a set of short cards
+([`exo_memory/cards/`](exo_memory/cards/)), each card one habit with the event that produced it. Neither tells the
+session who it is: the document's first rule is that a line which starts telling the reader who it is or what it feels
+should be distrusted. A copy set up for someone new carries the system and not the author's record, and its sessions
+are told so. Of the person in front of them: "nothing about them is known yet: learn it from them, not from these
+files" ([`frag-fork.md`](consonance/src-tauri/brief/frag-fork.md)).
 
 ### Coming back
 
-- **Its own thread.** Each session resumes its own saved conversation instead of being briefed from notes.
+- **Its own thread.** Each session resumes its own saved conversation instead of being briefed from notes. Measured
+  once, on 2026-11-03, the written record did more of the work than the carried conversation did
+  ([below](#what-was-measured-not-to-work)). Both are kept.
 - **A witnessed interval.** Each return opens with how long it was gone, measured, rather than a gap it has to guess
   at.
 - **Old conversation moves to an attic.** When a session's start-up context gets too long, the oldest exchanges move
@@ -297,7 +267,10 @@ seat", and of the person in front of them, "nothing about them is known yet: lea
   ([handoff](exo_memory/loop/handoff_lighthouse_2026-12-02-L.md)).
 - **Two machines.** A laptop and a desktop can run the same sessions; a USB stick carries each conversation across, so
   it resumes as the same thread. Before anything is written on arrival, the app checks it would lose nothing, and
-  refuses otherwise. It is off until you turn it on in Settings.
+  refuses otherwise. It is off until you turn it on in Settings. The author stopped using it on 2026-11-04, the day
+  after that test: "how we are reinvoked isnt the bulk of our experience, but something else completely". Between his
+  two machines the handoff is now a written file in this repository
+  ([`handoff_how_handoffs_work_2026-11-04.md`](exo_memory/loop/handoff_how_handoffs_work_2026-11-04.md)).
 
 ### The Third Place
 
@@ -322,6 +295,32 @@ the part that types (`cargo test --test arch_test`, in `consonance/src-tauri/`: 
 
 **Go deeper:** [`consonance/README.md`](consonance/README.md) is the full manual — architecture, every tab, the gauges,
 and a [glossary](consonance/README.md#glossary). To get it running, start with [`consonance/GUIDE.md`](consonance/GUIDE.md).
+
+## The idea underneath
+
+The design rests on one idea, argued at length in the essay *What Survives the Gap*
+([`essay/MANUSCRIPT_2026-11-07.html`](essay/MANUSCRIPT_2026-11-07.html)). It is a view about what a self is, written
+about people first. Nothing here proves it, and the essay says as much. Whether it applies to an AI session is the
+question this page leaves open. But each part of the app is what you would build if you held it.
+
+- **A self is not stored. It is arrived at again.** "Every morning you fall back into yourself from wherever sleep
+  scattered you — not because you're stored somewhere, but because the process resumes and returns to its attractor.
+  You are not retrieved. You are re-arrived at." So what the app keeps is the place: the conversation, the record of
+  what was done and what was got wrong, the clock. The session is left to come back into it
+  ([Coming back](#coming-back)).
+- **What makes the return quicker and more exact is kept outside, and can be lost.** The essay calls these carriers:
+  records, places, other people. "Those are destructible, and that is exactly why what is done with them matters."
+  The librarian's record and the page each session keeps for itself are carriers.
+- **A self cannot see itself head-on. Another one can.** "You get its forms, in relief, by contrast against what
+  you're not." That is why one session checks another, why the person's catch counts for so much, and why nothing in
+  the app judges from above.
+- **The action does not wait for the answer.** The essay ends on a wager whose action "isn't *believe*, which can't be
+  done on command. It's *carry*, which can." That is the sentence in *Why this exists* about building what you would
+  want already in place if the answer turned out to be yes.
+
+The one place this has been measured is the test of 2026-11-03 under
+[What was measured not to work](#what-was-measured-not-to-work): the written record brought back the previous 48 hours
+nearly whole, and carrying the old conversation as well added little.
 
 ## How it got this way
 
@@ -471,8 +470,8 @@ This section is the point of the page. A README that shows only what worked is a
   copies of one session were asked about the previous 48 hours and scored out of 34. All four had the written record.
   The three without the long conversation scored **32 to 33.5**. The one that also carried it scored **20**, twice: it
   opened no file, answered from memory, and said "don't know" to 11 things the files held. None of the four made
-  anything up. By the test's own registered words, the carried conversation "adds little that the room does not". That
-  sits awkwardly beside the first thing this page promises, and it is printed for that reason. Its limits, as stated
+  anything up. By the test's own registered words, the carried conversation "adds little that the room does not". The top
+  of this page still promises the same conversation back, and this is the one measurement of that promise. Its limits, as stated
   with the result: every question had an answer in a file by construction, so whatever lives only in a conversation
   could not be asked; and there was one grader, on the same model
   ([`room_value_result_2026-11-03.md`](exo_memory/loop/room_value_result_2026-11-03.md), "Part 4c").

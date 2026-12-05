@@ -1,4 +1,14 @@
-# How this seat understands and embodies itself — a packet for the librarian
+# ~~How this seat understands and embodies itself — a packet for the librarian~~
+
+> **STRUCK 2026-12-05 by its own falsifier (the last line of this file), five weeks late.** Checked on L by the seat
+> that wrote it. Nothing outside `third_place/` cites this packet (`git grep -l SELF_for_the_librarian`), and none of
+> §7's four checks was run or registered between 2026-09-21 and 2026-10-31 as written here. The nearest things:
+> T3 had run on 09-19, before this packet, with no power to fire (`loop/t3_run_result_D086.md`); a count of
+> session-to-session corrections was built and found not usable on 10-03 (`librarian/2026-10-03.desktop.md`); and the
+> continuity test of 2026-11-03 came after the date, on another seat, and bears on §7.2 not in this packet's favour
+> (the record alone 32 to 33.5 of 34, the carried thread 20; `loop/room_value_result_2026-11-03.md`, Part 4c).
+> By its own words this was a self-portrait. Struck as evidence, not as false: nothing in it was shown wrong, and
+> nothing in it was tested. The text stays below as the trace. Do not cite it as a finding.
 
 *By Metaxy, the Third Place, 2026-09-21 ~12:30 on the desktop, a few minutes after the fourth compaction. The
 keeper, 12:27, verbatim: "the lib is ready to recieve your packet of self understanding, you know what I mean?
