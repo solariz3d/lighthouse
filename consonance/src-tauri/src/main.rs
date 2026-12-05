@@ -23345,8 +23345,13 @@ mod pane_call_tests {
     /// hand-back. If this string changes, the counter goes blind to the new route in silence.
     #[test]
     fn the_success_audit_line_is_the_shape_the_counter_reads() {
+        // AMENDED (L295): the shape moved into `counted_ring_row`, which the direct path and the drain both call, so a queued ring
+        // is counted in the same bytes; this row now pins the call and the shape where it lives.
         let b = body();
-        assert!(b.contains("\"call_librarian {letter} -> LIB [{receipt:?}]"), "chain-status.js CALL_LIB_RE reads exactly this shape");
+        assert!(b.contains("counted_ring_row(letter, &format!(\"{receipt:?}\"), &preview)"), "the direct path writes the counted row through the one shape");
+        let src = include_str!("main.rs");
+        let f = &src[src.find(concat!("fn counted_ring", "_row(")).expect("the shape")..];
+        assert!(f[..f.find("\n}\n").unwrap()].contains("\"call_librarian {letter} -> LIB [{receipt}]"), "chain-status.js CALL_LIB_RE reads exactly this shape");
     }
 }
 
@@ -25277,7 +25282,7 @@ mod composer_tristate_tests {
             inbox.note_reading("p", c);
         }
         let later = t0 + Duration::from_millis(MAX_HOLD_MS);
-        let (_, _, why, r) = inbox
+        let (_, _, why, r, _) = inbox
             .take_ready_read("p", PaneGate::Ready, false, false, later, true)
             .expect("the bound releases it");
         assert_eq!(why, Some(Forced::SignalOutranked));
@@ -25446,7 +25451,7 @@ mod composer_tristate_tests {
         let starting = reopened + Duration::from_millis(1_000);
         assert!(i.take_ready_read("p", PaneGate::Unstamped, false, false, starting, true).is_none(),
             "the held message was forced into the reopened child before it was ready");
-        let (_, _, why, _) = i.take_ready_read("p", PaneGate::Unstamped, true, true, starting, true).expect("the new child is ready");
+        let (_, _, why, _, _) = i.take_ready_read("p", PaneGate::Unstamped, true, true, starting, true).expect("the new child is ready");
         assert_eq!(why, None, "a ready new child should take it unforced");
     }
 
@@ -25527,7 +25532,7 @@ mod composer_tristate_tests {
                             let x = a.take_ready("p", gate, box_empty, idle, t0 + waited, enabled);
                             let y = b
                                 .take_ready_read("p", gate, box_empty, idle, t0 + waited, enabled)
-                                .map(|(t, l, w, _)| (t, l, w));
+                                .map(|(t, l, w, _, _)| (t, l, w));
                             assert_eq!(x, y, "{gate:?} box={box_empty} idle={idle} {waited:?} on={enabled}");
                             n += 1;
                         }
@@ -27765,7 +27770,13 @@ mod submit_check_tests {
         assert!(skipped >= 2, "premise: the test modules were recognised ({skipped})");
         assert!(live.contains("fn deliver("), "premise: the live code holds the delivery");
         assert_eq!(live.matches("\\x1b[200~").count(), 1, "one bracketed paste in the live code");
-        for key in ["b\"\\x7f\"", "b\"\\x08\"", "b\"\\x15\"", "b\"\\x1b\"", "b\"\\x03\""] {
+        // AMENDED (L295, his words 2026-12-05 01:50, ruled "build it" 02:0x): ONE Esc is now written, by `send_esc_and_settle`, for a
+        // STOP or HOLD to a busy pane whose composer reads empty (never over his draft; the probe showed one Esc keeps a typed draft).
+        // It stays the only one: exactly one live `b"\x1b"`, inside that function. Every other edit or interrupt key is still forbidden.
+        assert_eq!(live.matches("b\"\\x1b\"").count(), 1, "exactly one Esc write in the live code");
+        let esc_fn = &live[live.find("fn send_esc_and_settle(").expect("the one Esc writer")..];
+        assert!(esc_fn[..esc_fn.find("\n}\n").unwrap()].contains("b\"\\x1b\""), "the one Esc is written by send_esc_and_settle and nowhere else");
+        for key in ["b\"\\x7f\"", "b\"\\x08\"", "b\"\\x15\"", "b\"\\x03\""] {
             assert!(!live.contains(key), "a pane write of {key} edits or interrupts the composer");
         }
     }
