@@ -2333,3 +2333,7 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 ## 2026-12-05 — L297 piece 1: on flat ground car9's steer differs from run 3's in only three terms; the rate part of the pull to the line is the one that adds both gain (×2.40 / 2.00 / 1.52) and lag (23-29°) at 2.5 / 4 / 7 Hz, and the velocity aim frame removes run 3's nose damper; proposal: rate part off (LINE_RATE_T_S 0 at car9 :474), falsified if F1 straight-gain blocks still swing ≥ 4.5°
 - evidence: `node c-l297/tools/gains.js` (constants only); line-range diffs of run 3 against car9; B's zone split (`p-l293-jack-B` :137-139); E's drift-2b and rate-2b differ only by the rate part (`diff -rq`), not yet band-read (AC up)
 - hand-back: `exo_memory/handback/p-l297-steer-diff-C_2026-12-05.md`
+
+## 2026-12-05 — L297 car11: car11 is B's car10 with the pull to the line's rate part off (`LINE_RATE_T_S` 0.3 → 0 at :476, not :474) and differs from car10 in that one file by 2 bytes, so on F1 car11 against car10 isolates the rate part; wrong if car11.sha shows a second changed file
+- evidence: `shadiff.js` car10.sha → car11.sha: changes 1; `cmp -l`: 2 bytes; parseall: failed 0; car11.sha sha256 894ec7750f0764f9…. A first `sed -i` stripped the CRLFs and was redone byte-exact
+- hand-back: `exo_memory/handback/p-l297-car11-C_2026-12-05.md`
