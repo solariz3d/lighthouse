@@ -1,0 +1,15 @@
+# each test file that reads term.js, run one at a time at 3100d479e: node <file>; exit code and the summary line
+rc=0 ui/wake-at-launch.test.js :: 7 passed, 0 failed (at 3100d479e; at 535b612739e40e21b9afd47fc7a63f7607df88d7 see green.txt)
+rc=0 tools/attached.test.js :: ℹ pass 7 ℹ fail 0 
+rc=1 tools/portable-paths.test.js :: ℹ pass 41 ℹ fail 2 
+rc=0 ui/chain-indicator.test.js :: 95 passed, 0 failed 
+rc=0 ui/gate-card-routing.test.js ::   12 passed, 0 failed 
+rc=0 ui/inject-submit.test.js :: 12 passed, 0 failed 
+rc=0 ui/leave.test.js :: 47 passed, 0 failed 
+rc=0 ui/librarian-wiring.test.js :: 11 passed, 0 failed 
+rc=0 ui/pane-letter.test.js :: 5 passed, 0 failed 
+rc=0 ui/pane-reopen.test.js :: 6 passed, 0 failed 
+rc=0 ui/scripts-load.test.js :: 4 passed, 0 failed 
+rc=0 ui/stick.test.js :: 19 passed, 0 failed 
+rc=0 ui/third-place-wiring.test.js :: 10 passed, 0 failed 
+# portable-paths' 2 fails are the same at 652c68ab4 with term.js stashed: 13 sites, none in a D696 file (the hand-back's §5)

@@ -1,0 +1,11 @@
+# node consonance/ui/wake-at-launch.test.js at 535b612739e40e21b9afd47fc7a63f7607df88d7 (worktree C:\consonance-scratch\e-d696\wt)
+ui/wake-at-launch
+  ok   a launch wakes Main, then the librarian, then the Third Place, each once, after the kept panes
+  ok   a launch with all three up spawns nothing new, says nothing, and the buttons read awake
+  ok   the backend's refusal of a second seat comes before any spawn, any board row and any log line (main.rs)
+  ok   a click on a running seat is unchanged: the backend says so and the button comes back
+  ok   any other refusal at launch is shown, the button stays clickable, and the next seat is still tried
+  ok   a launch the stick held wakes the three when stick.js releases the seats (it calls restoreKeptPanes again)
+  ok   a launch whose kept list cannot be read still wakes the three
+
+7 passed, 0 failed

@@ -1,0 +1,9 @@
+# node C:\consonance-scratch\e-d696\redcheck\ui\wake-at-launch.test.js — the test at 535b612739e40e21b9afd47fc7a63f7607df88d7 beside term.js from 652c68ab4 (before D696), stick.js and main.rs from the branch
+  FAIL a launch wakes Main, then the librarian, then the Third Place, each once, after the kept panes
+  FAIL a launch with all three up spawns nothing new, says nothing, and the buttons read awake
+  ok   the backend's refusal of a second seat comes before any spawn, any board row and any log line (main.rs)
+  ok   a click on a running seat is unchanged: the backend says so and the button comes back
+  FAIL any other refusal at launch is shown, the button stays clickable, and the next seat is still tried
+  FAIL a launch the stick held wakes the three when stick.js releases the seats (it calls restoreKeptPanes again)
+  FAIL a launch whose kept list cannot be read still wakes the three
+2 passed, 5 failed

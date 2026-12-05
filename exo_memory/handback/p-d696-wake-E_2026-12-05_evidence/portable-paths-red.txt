@@ -1,0 +1,11 @@
+# node consonance/tools/portable-paths.js in the worktree at 535b612739e40e21b9afd47fc7a63f7607df88d7; its verdict line and the file:line of each site, deduplicated
+portable-paths: RED — 13 machine-specific path(s) not in the baseline
+consonance/hooks/send-gate.test.js:142
+consonance/hooks/send-gate.test.js:143
+consonance/hooks/send-gate.test.js:144
+consonance/hooks/send-gate.test.js:193
+consonance/hooks/tier-gate.test.js:213
+consonance/src-tauri/src/native_door.rs:368
+consonance/src-tauri/src/native_door.rs:409
+consonance/src-tauri/src/native_door.rs:419
+src/export/trackfiles.js:179
