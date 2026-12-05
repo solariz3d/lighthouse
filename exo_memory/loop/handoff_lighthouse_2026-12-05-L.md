@@ -33,3 +33,15 @@
 6. **Open for him (Q2):** may native messages arrive labelled "another Claude session ... a teammate's request"? His Q1 answer stands: plain priority only, and no denial in his name. The Q2 answer in the dialog was likely a forced Enter (`handback/p-l299-dialog-O_2026-12-05.md` §1). Ask again, in text.
 7. **Usage, measured tonight (`handback/p-l299-usage-C_2026-12-05.md`):** native delivery saves at most about 1.5%, and fewer hops under 1.5%. The lever is context size (chair 229k per request, panes 134.6k × 23 requests). That is the next usage lap, measured first.
 8. **Still unbuilt from the 12-02 approved list:** items 3-8 (fixed-form hand-backs, hook approval, refusal brake, pausing budget, gate-rule examples, "interrupted" status). See `loop/handoff_lighthouse_2026-12-02-L.md`, "Approved for after 0.4.42".
+
+## D: pick up here (his 07:33: "once P is done, leave point for desktop to pick up work, and update handoff")
+
+In this order:
+1. **Pull, then build and install what L built tonight**, in the order of items 1-4 above: the two gates, the digest line, L294, L295, the dialog guard and the native branch (off). Then `install.ps1 -Check` (both hooks ok).
+2. **Ask him Q2 in text** (item 6). If yes: native on one seat (P), on L and D together, per `handback/p-l299-native-B_2026-12-05.md` §4. Then the live row: a newer order to busy P is read within 10 s, with a "stopped at" line (packet "Added 06:0x").
+3. **Run L295's owed live probe** after the first restart that carries the exe.
+4. **The reply gate for the librarian** (his catch 07:26, "why do you always tell me to close when its not ready"; proposed 07:2x and not yet approved by him). A Stop-time check: if the librarian's reply says restart, close or leave while `[panes]` shows any pane working, it is returned with that pane's name. Ask him first; it is a check on a seat.
+5. **Then the next usage lap:** context size (item 7).
+6. **The track builder stays paused** until he lifts it. Its state and run order are in `loop/handoff_t180_ai_driver_2026-12-05-L.md`.
+
+L's landing state at close: see the line below, written when P's landing ring was checked.
