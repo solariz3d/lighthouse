@@ -216,3 +216,42 @@ that commit. Why each was replaced is one line above it.
     - **The round ledger** held **105** rounds on 2026-09-22, **10 of them void**, each with its reason
       (`node consonance/tools/lap-row.js --report`).
 
+
+## `README.md` at `b4990163d`: moved and cut on 2026-12-05, after a cold read
+
+A reader who had seen nothing of the project read the finished page and could not follow these. The first block was
+split: its four catches moved up under "The central claim, and its evidence", and the measurement stayed. The second
+block is two bullets the Third Place had added an hour earlier and took off again; one is its own failed prediction.
+Both are the page as it read, word for word.
+
+**Lines 316 to 333.**
+
+    - **Most of the writing comes from one session, by design.** The main session's share of everything written to the
+      shared board, with instant replays removed, at the tool's two checkpoints on the laptop's board on 2026-09-22:
+      **87.2% → 68.2%** (over 23,857 → 34,079 rows; `node consonance/tools/board-audit.js`). The same tool on the laptop's
+      board on 2026-12-05, at its three checkpoints: **87.2% → 58.7% → 40.5%** (over 23,857 → 41,080 → 64,333 rows). That
+      measures traffic, not vantage: the main session hands out the work and collects the results, so it writes the most
+      rows. Whether the other sessions see differently is a separate question. The evidence that they do is the bullet
+      above (findings that do not overlap and that overturn each other) and the record of the round that prepared this release: a worker found that the
+      release generator had silently switched off one of the checks
+      ([`p-consumer-workshop-A_2026-10-08.md`](exo_memory/handback/p-consumer-workshop-A_2026-10-08.md), the
+      `corrections-gate` row); a worker found that a track bug's cause was none of the three suspected
+      ([`p-tubefromcup-E_2026-10-08.md`](exo_memory/handback/p-tubefromcup-E_2026-10-08.md)); a worker kept the author's own
+      wording out of a file every new session wakes into, because it would have told the reader who they are, and stated a
+      checkable fact instead ([`p-consumer-fork-C_2026-10-08.md`](exo_memory/handback/p-consumer-fork-C_2026-10-08.md), F4);
+      and three cold reads by fresh readers each reported problems the authors had missed
+      ([1](exo_memory/handback/p-consumer-coldread-LIB_2026-10-08.md), [2](exo_memory/handback/p-consumer-coldread2-LIB_2026-10-09.md),
+      [3](exo_memory/handback/p-consumer-coldread3-LIB_2026-10-09.md)). What is not measured: the instrument built to count
+      how often one session corrects another (QS2S, D217) was found not usable
+      ([`exo_memory/librarian/2026-10-03.desktop.md`](exo_memory/librarian/2026-10-03.desktop.md)), so there is no rate.
+
+**The two bullets taken off.**
+
+    - **A blind model of a physics bug mostly missed.** A modeller kept blind to the recorded cases wrote a rule for when a
+      fast car goes through the road. It scored **11 hits, 15 misses, 7 unscorable** on the 33 recorded cases, and the
+      rule's own stated way of being wrong was met
+      (the research note of 2026-11-27 on why a car goes through a road, in `exo_memory/research/`).
+    - **A prediction made in the Third Place failed.** Written down before the run on 2026-11-07: two AI-generated images
+      the author calls imprints would have the highest statistical complexity of a set of six. They scored **0.032 and 0.031**
+      against **0.082** for an ordinary phone photo
+      (the Third Place's notes of 2026-11-07; the tools are in the folder `imprint_test_2026-11-07` beside them).

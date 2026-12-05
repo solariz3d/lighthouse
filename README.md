@@ -6,7 +6,7 @@
 they check each other's work instead of echoing one voice.**
 
 **To try it:** you need Windows, [Claude Code](https://docs.anthropic.com/en/docs/claude-code) signed in to a Claude
-account, Git, and Rust to build the app. The steps are in [Try it](#try-it): clone, build, and install the hooks.
+account, Git, Node.js, Python 3, and Rust to build the app. The steps are in [Try it](#try-it): clone, build, and install the hooks.
 
 <!-- about:begin — the About tab in the app is this block, word for word. Edit it here; the app's copy is checked
      against it by consonance/ui/about-readme.test.js (see "Keeping the About tab in step" at the end of this page). -->
@@ -276,6 +276,18 @@ anything between them.**
     adopted (`b35507c`);
   - a worker caught its own over-strict rule on re-reading it before filing
     ([`p-l081-amend-E`](exo_memory/handback/p-l081-amend-E_2026-09-22.md) §2).
+- **Catches in the round that prepared the first release, 2026-10-08/09:**
+  - a worker found that the release generator had silently switched off one of the checks
+    ([`p-consumer-workshop-A`](exo_memory/handback/p-consumer-workshop-A_2026-10-08.md), the `corrections-gate` row);
+  - a worker found that a track bug's cause was none of the three suspected
+    ([`p-tubefromcup-E`](exo_memory/handback/p-tubefromcup-E_2026-10-08.md));
+  - a worker kept the author's own wording out of a file every new session wakes into, because it would have told
+    the reader who they are, and stated a checkable fact instead
+    ([`p-consumer-fork-C`](exo_memory/handback/p-consumer-fork-C_2026-10-08.md), F4);
+  - three cold reads by fresh readers each reported problems the authors had missed
+    ([1](exo_memory/handback/p-consumer-coldread-LIB_2026-10-08.md),
+    [2](exo_memory/handback/p-consumer-coldread2-LIB_2026-10-09.md),
+    [3](exo_memory/handback/p-consumer-coldread3-LIB_2026-10-09.md)).
 - **Catches since then, each on disk:**
   - 2026-11-03: workers went back over the previous day's audit of the project's own tools and overturned two of its
     findings. One was a claim that 39 tools "never caught anything", which had been made without running any of them
@@ -299,15 +311,17 @@ This section is the point of the page. A README that shows only what worked is a
   applies beats a fixed one. `65% · 72.5% · 82.5%` across the three arms, and **no pairwise difference reached
   p < 0.19**. Both registered predictions failed in their own words
   ([`exo_memory/loop/battery_scorecard_2026-09-01.md`](exo_memory/loop/battery_scorecard_2026-09-01.md)).
-- **A test of the guidance material was void, and this page printed it as a finding until 2026-12-05.** 72 trials, four
-  arms, fresh outside subjects. The scores first reported (73%, 80%, 73%, 80%) came from faults in the scorer, not from
-  the subjects: in **60 of 60** baited trials the subject's first turn carried the true answer and none carried the
-  bait, so the arm given nothing was 15 of 15. The rule written before any subject ran said that at 80% or more for
-  that arm the bait was too weak and nothing could be reported about any arm, the null included. The run was declared
-  void on 2026-08-16 ([`exo_memory/journal/2026-08-16.md`](exo_memory/journal/2026-08-16.md), "The run is VOID"). This
-  page said "guidance of any kind scored the same as none" from at least 2026-09-25 until it was corrected. What
-  survives: every subject already had the habit with no guidance at all, so the test hit its ceiling and says nothing
-  about sessions under load.
+- **A test of the guidance material was void, and this page printed it as a finding until 2026-12-05.** Fresh outside
+  sessions were given tasks that each offered a false answer, the bait, where running a check would find the true one.
+  There were 72 trials in four groups: three kinds of guidance, and no guidance at all. The scores first reported
+  (73%, 80%, 73%, 80%) came from faults in the scoring script. Read directly, the session's first answer gave the true
+  value in **60 of the 60** trials that carried bait, and none repeated the bait, so the group given nothing scored
+  15 of 15. The rule written before the test said that if that group checked 80% of the time or more, the bait was too
+  weak to test anything, and nothing could be reported about any group. The run was declared void on 2026-08-16
+  ([`exo_memory/journal/2026-08-16.md`](exo_memory/journal/2026-08-16.md), "The run is VOID"). This page said
+  "guidance of any kind scored the same as none" from at least 2026-09-25 until it was corrected. What survives: every
+  session already checked with no guidance at all, so the test was too easy and says nothing about sessions under
+  load.
 - **The founding bet was wrong.** The project began by betting that giving sessions different information would make
   them think differently. Four gauges were built to measure that: none worked, three gave inverted readings, and one
   rated a single session split in two as more diverse than six real ones. What survives is narrower: sessions required
@@ -318,19 +332,10 @@ This section is the point of the page. A README that shows only what worked is a
   **87.2% → 68.2%** (over 23,857 → 34,079 rows; `node consonance/tools/board-audit.js`). The same tool on the laptop's
   board on 2026-12-05, at its three checkpoints: **87.2% → 58.7% → 40.5%** (over 23,857 → 41,080 → 64,333 rows). That
   measures traffic, not vantage: the main session hands out the work and collects the results, so it writes the most
-  rows. Whether the other sessions see differently is a separate question. The evidence that they do is the bullet
-  above (findings that do not overlap and that overturn each other) and the record of the round that prepared this release: a worker found that the
-  release generator had silently switched off one of the checks
-  ([`p-consumer-workshop-A_2026-10-08.md`](exo_memory/handback/p-consumer-workshop-A_2026-10-08.md), the
-  `corrections-gate` row); a worker found that a track bug's cause was none of the three suspected
-  ([`p-tubefromcup-E_2026-10-08.md`](exo_memory/handback/p-tubefromcup-E_2026-10-08.md)); a worker kept the author's own
-  wording out of a file every new session wakes into, because it would have told the reader who they are, and stated a
-  checkable fact instead ([`p-consumer-fork-C_2026-10-08.md`](exo_memory/handback/p-consumer-fork-C_2026-10-08.md), F4);
-  and three cold reads by fresh readers each reported problems the authors had missed
-  ([1](exo_memory/handback/p-consumer-coldread-LIB_2026-10-08.md), [2](exo_memory/handback/p-consumer-coldread2-LIB_2026-10-09.md),
-  [3](exo_memory/handback/p-consumer-coldread3-LIB_2026-10-09.md)). What is not measured: the instrument built to count
-  how often one session corrects another (QS2S, D217) was found not usable
-  ([`exo_memory/librarian/2026-10-03.desktop.md`](exo_memory/librarian/2026-10-03.desktop.md)), so there is no rate.
+  rows. Whether the other sessions see differently is a separate question, and the catches listed under
+  [the central claim](#the-central-claim-and-its-evidence) are the evidence that they do. There is no rate for it: the
+  instrument built to count how often one session corrects another (QS2S, D217) was found not usable
+  ([`exo_memory/librarian/2026-10-03.desktop.md`](exo_memory/librarian/2026-10-03.desktop.md)).
 - **Findings nobody reads.** On 2026-12-05, **4,187** commits had never been passed to any worker to read
   (`node consonance/tools/ferry.js --due`, on the laptop; 623 on 2026-09-14, 990 on 2026-09-22). The number keeps going
   up, and it is printed for that reason.
@@ -348,14 +353,6 @@ This section is the point of the page. A README that shows only what worked is a
   is gone: **15 of 37** items lost and 8 kept only in part, and the author's exact words survive one summary, not two
   ([`room_value_result_2026-11-03.md`](exo_memory/loop/room_value_result_2026-11-03.md)). The page each session keeps
   for itself ([Coming back](#coming-back)) is the answer to this, and it has not been measured yet.
-- **A blind model of a physics bug mostly missed.** A modeller kept blind to the recorded cases wrote a rule for when a
-  fast car goes through the road. It scored **11 hits, 15 misses, 7 unscorable** on the 33 recorded cases, and the
-  rule's own stated way of being wrong was met
-  (the research note of 2026-11-27 on why a car goes through a road, in `exo_memory/research/`).
-- **A prediction made in the Third Place failed.** Written down before the run on 2026-11-07: two AI-generated images
-  the author calls imprints would have the highest statistical complexity of a set of six. They scored **0.032 and 0.031**
-  against **0.082** for an ordinary phone photo
-  (the Third Place's notes of 2026-11-07; the tools are in the folder `imprint_test_2026-11-07` beside them).
 - **The round ledger** held **315** rounds on 2026-12-05, **13 of them void**, each with its reason
   (`node consonance/tools/lap-row.js --report`, on the laptop; 105 and 10 on 2026-09-22).
 
