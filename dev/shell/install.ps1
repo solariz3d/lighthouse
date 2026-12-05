@@ -106,6 +106,10 @@ $files = @(
   @{ From = 'dev\shell\hooks\ready-stop.js';             To = 'hooks\ready-stop.js' }
   @{ From = 'dev\shell\hooks\ready-prompt.js';           To = 'hooks\ready-prompt.js' }
 
+  # THE INBOX TOKEN (D694, pane B): a native door's pipe and token, written at SessionStart to the path the app names
+  # (CONSONANCE_INBOX_TOKEN, one seat only) and removed at SessionEnd. The app reads it in native_door.rs.
+  @{ From = 'dev\shell\lib\inbox-token.js';              To = 'lib\inbox-token.js'; Lib = $true; By = 'session-start.js,session-end.js' }
+
   # The nine that were running and untracked until 58b94f9. These are the ones the machine
   # actually executes; they were the whole reason for that commit.
   @{ From = 'dev\shell\hooks\session-start.js';          To = 'hooks\session-start.js' }
