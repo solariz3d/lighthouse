@@ -14301,7 +14301,7 @@ fn drain_inboxes(app: &AppHandle) {
 /// gets the submit check, because there is one function (D415; the reason is `deliver_pull`'s).
 ///
 /// THE NATIVE BRANCH (native_send.rs). The one seat `native_delivery` names in ~/.consonance.json gets the message through its own
-/// inbox socket, with its token, at plain priority. Every other seat, a slash command, and any native failure take the paste; a
+/// inbox socket, with its token, at the priority set here at the call site. Every other seat, a slash command, and any native failure take the paste; a
 /// failure writes one board row. The branch is here and not beside this function, so every gate in front of it (the address
 /// table, `chair_target_guard`, the cut holds, `gate_or_queue`) stands in front of both (`every_write_into_a_pane_asks_the_inbox_first`).
 fn inject_to_pane(panes: &State<Panes>, pane_id: &str, text: &str, emus: &PaneEmus) -> Result<Submit, String> {
@@ -14314,7 +14314,8 @@ fn inject_to_pane(panes: &State<Panes>, pane_id: &str, text: &str, emus: &PaneEm
     let wrote = native_send::deliver(
         route,
         short_id(pane_id),
-        &mut |ib| native_send::post(ib, text),
+        // THE PRIORITY IS SET HERE, at the one call site, not in native_send.rs. Plain (no priority field) until a ruling names another.
+        &mut |ib| native_send::post(ib, text, native_send::Priority::Plain),
         &mut || {
             deliver(
                 &mut |f| {
@@ -14366,6 +14367,19 @@ mod native_branch_tests {
         assert_eq!(submit_note(&Ok(Submit::Submitted { retries: 0 })), "");
     }
 
+    /// The priority the one call site sets today. A ruling that names another priority changes this row by name, with its reason:
+    /// a `now` message also denies an open permission prompt in the user's name, so it must never arrive here by accident.
+    #[test]
+    fn the_call_site_sends_plain_until_a_ruling_names_another() {
+        let s = fs::read_to_string("src/main.rs").expect("read own source").replace("
+", "
+");
+        let b = body_of(&s, "
+fn inject_to_pane(");
+        assert!(b.contains("native_send::post(ib, text, native_send::Priority::Plain)"), "the call site no longer sends plain");
+        assert_eq!(b.matches("native_send::Priority::").count(), 1, "one priority, set once");
+    }
+
     /// The wiring, read at the source as the codebase does for wiring: the seat comes from the config key and the letter table,
     /// the inbox from the seat's own file, the post is the real socket write, the paste is `deliver`, and a failure posts its row.
     #[test]
@@ -14376,7 +14390,7 @@ mod native_branch_tests {
             "native_send::seat_letter(fs::read_to_string(config_path())",
             "read_letters().get(pane_id)",
             "native_inbox_path(pane_id)",
-            "&mut |ib| native_send::post(ib, text)",
+            "&mut |ib| native_send::post(ib, text, native_send::Priority::",
             "deliver(",
             "chair_audit(app, row)",
         ] {

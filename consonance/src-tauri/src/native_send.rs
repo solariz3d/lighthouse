@@ -9,8 +9,10 @@
 //! Claude session's request, not the user's, and that seat is watched for how it takes orders before a second is switched. The key is
 //! read at each delivery, so a change takes effect without a restart.
 //!
-//! PLAIN PRIORITY ONLY. The line carries no `priority`. A `now` message denies an open permission prompt and the seat records the
-//! denial as the user's; a room message may not do that. A STOP keeps the Esc path in front of the write (`gate_or_queue`).
+//! THE PRIORITY IS THE CALLER'S. `post` takes a `Priority` and writes it on the line (`Plain` writes no field). Which one a room
+//! message may use is a ruling, not a constant here: a plain message is read at the next tool boundary; a `now` message also denies an
+//! open permission prompt, and the seat records that denial as the user's. A STOP keeps the Esc path in front of the write
+//! (`gate_or_queue`), whatever the priority.
 //!
 //! THE FALLBACK. Anything that stops the native post (no inbox file, an unreadable one, the socket refusing or gone) pastes instead,
 //! and the caller writes one row saying so. A slash command is always pasted: posted natively it would arrive as text, not a command.
@@ -85,20 +87,44 @@ pub fn route(
     }
 }
 
-/// The two lines posted: the auth line, then one user message with no priority (plain).
-pub fn frame(token: &str, text: &str) -> String {
+/// The queue priority a posted message carries. `Plain` writes no field.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Priority {
+    Plain,
+    Next,
+    Now,
+    Later,
+}
+
+impl Priority {
+    /// The line's `priority` value, or None for a plain message.
+    pub fn field(self) -> Option<&'static str> {
+        match self {
+            Priority::Plain => None,
+            Priority::Next => Some("next"),
+            Priority::Now => Some("now"),
+            Priority::Later => Some("later"),
+        }
+    }
+}
+
+/// The two lines posted: the auth line, then one user message with the caller's priority.
+pub fn frame(token: &str, text: &str, priority: Priority) -> String {
     let auth = serde_json::json!({ "type": "auth", "token": token });
-    let user = serde_json::json!({ "type": "user", "message": { "role": "user", "content": text } });
+    let mut user = serde_json::json!({ "type": "user", "message": { "role": "user", "content": text } });
+    if let Some(p) = priority.field() {
+        user["priority"] = serde_json::Value::from(p);
+    }
     format!("{auth}\n{user}\n")
 }
 
 /// Posts one message into the seat's inbox socket (a named pipe on Windows). The error names the OS's reason, never the token.
-pub fn post(inbox: &Inbox, text: &str) -> Result<(), String> {
+pub fn post(inbox: &Inbox, text: &str, priority: Priority) -> Result<(), String> {
     let mut pipe = std::fs::OpenOptions::new()
         .write(true)
         .open(&inbox.socket)
         .map_err(|e| format!("its inbox socket could not be opened ({e})"))?;
-    pipe.write_all(frame(&inbox.token, text).as_bytes()).map_err(|e| format!("the post could not be written ({e})"))?;
+    pipe.write_all(frame(&inbox.token, text, priority).as_bytes()).map_err(|e| format!("the post could not be written ({e})"))?;
     pipe.flush().map_err(|e| format!("the post could not be flushed ({e})"))
 }
 
@@ -180,21 +206,31 @@ mod tests {
 
     #[test]
     fn the_post_is_an_auth_line_then_one_plain_user_line() {
-        let f = frame("tok", "line one\nline \"two\"");
+        let f = frame("tok", "line one\nline \"two\"", Priority::Plain);
         let lines: Vec<serde_json::Value> = f.lines().map(|l| serde_json::from_str(l).unwrap()).collect();
         assert_eq!(lines.len(), 2);
         assert_eq!(lines[0], serde_json::json!({ "type": "auth", "token": "tok" }));
         assert_eq!(lines[1]["type"], "user");
         assert_eq!(lines[1]["message"]["content"], "line one\nline \"two\"");
-        assert!(lines[1].get("priority").is_none(), "plain priority only: no priority field");
+        assert!(lines[1].get("priority").is_none(), "a plain message carries no priority field");
         assert!(f.ends_with('\n'));
+    }
+
+    #[test]
+    fn the_priority_is_the_callers_value_on_the_line() {
+        for (p, want) in [(Priority::Next, "next"), (Priority::Now, "now"), (Priority::Later, "later")] {
+            let f = frame("tok", "x", p);
+            let user: serde_json::Value = serde_json::from_str(f.lines().nth(1).unwrap()).unwrap();
+            assert_eq!(user["priority"], want, "{p:?}");
+            assert_eq!(user["message"]["content"], "x");
+        }
     }
 
     #[test]
     fn a_socket_failure_falls_back_to_paste_with_the_row() {
         let ib = Inbox { socket: r"\\.\pipe\consonance-native-test-nobody-listens-7f3a".to_string(), token: "secret-token-value".to_string() };
         let (mut pasted, mut rows) = (0, Vec::new());
-        let out = deliver(Route::Native(ib), "abcd1234", &mut |ib| post(ib, "hello"), &mut || { pasted += 1; "pasted" }, &mut |r| rows.push(r));
+        let out = deliver(Route::Native(ib), "abcd1234", &mut |ib| post(ib, "hello", Priority::Plain), &mut || { pasted += 1; "pasted" }, &mut |r| rows.push(r));
         assert!(matches!(out, Wrote::Pasted("pasted")));
         assert_eq!(pasted, 1, "pasted exactly once");
         assert_eq!(rows.len(), 1, "one row");
@@ -236,7 +272,7 @@ mod tests {
         let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
         let server = rt.block_on(async { tokio::net::windows::named_pipe::ServerOptions::new().first_pipe_instance(true).create(&name) }).unwrap();
         let ib = Inbox { socket: name.clone(), token: "tok-xyz".to_string() };
-        let client = std::thread::spawn(move || post(&ib, "an order"));
+        let client = std::thread::spawn(move || post(&ib, "an order", Priority::Next));
         let got = rt.block_on(async move {
             let mut server = server;
             server.connect().await.unwrap();
@@ -245,7 +281,7 @@ mod tests {
             buf
         });
         client.join().unwrap().unwrap();
-        assert_eq!(String::from_utf8(got).unwrap(), frame("tok-xyz", "an order"));
+        assert_eq!(String::from_utf8(got).unwrap(), frame("tok-xyz", "an order", Priority::Next));
     }
 
     #[test]
