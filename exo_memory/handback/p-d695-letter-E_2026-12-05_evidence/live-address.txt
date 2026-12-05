@@ -1,0 +1,9 @@
+# pane E, D695, on D at 19:05Z: the hook's --third-place against the live registry, then decide() with that registry and a blank transcript. Nothing was sent. Pipe names cut to 6 hex.
+the Third Place now (Claude Code's session registry, session 3d000000-0000-4000-8000-000000003d00):
+  name  third-place-ee
+  uds   uds:\\.\pipe\LOCAL\cc-msg-198fb6…
+lib->TP name     {"decision":"allow","why":"the librarian's letter pointer to the Third Place (D695)"}
+lib->TP uds      {"decision":"allow","why":"the librarian's letter pointer to the Third Place (D695)"}
+pane->TP         {"decision":"deny","why":"not an agent this session spawned"}
+lib->TP private  {"decision":"deny","why":"the librarian's letter to the Third Place refused: it names private"}
+lib->main        {"decision":"deny","why":"not an agent this session spawned"}

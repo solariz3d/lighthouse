@@ -1,0 +1,28 @@
+ok 1 - SendMessage to an agent this session spawned (the id its Agent call returned) is allowed
+ok 2 - the id is also read from the result text alone, where a result line carries no structured toolUseResult
+ok 3 - SendMessage to a session name is refused, and the reason points to call_chair, call_librarian and the board
+ok 4 - an id that appears only in some other tool's output (a file read that quotes one) does not count as spawned
+ok 5 - ListAgents is refused, whatever its input, and the reason points to the room's ways
+ok 6 - malformed input is refused (closed): not JSON, no tool_name, no `to`
+ok 7 - an unreadable session record is refused (closed), and the reason says the record could not be read
+ok 8 - a long record is read in pieces: an id whose line straddles a piece boundary, last in the file, is still found
+ok 9 - app delivery is untouched: the hook passes every other tool through silently, the room's MCP verbs included
+ok 10 - app delivery is untouched: the registration's matcher names only the two tools, and the app's pane write is a PTY write, not a tool call
+ok 11 - the dream run gets no hooks, as every hook in the room: silent under CONSONANCE_DREAM
+not ok 12 - D695: the librarian's pointer to the Third Place, by its registry name or its uds address, is allowed, with one allow row
+not ok 13 - D695: a pane sending the same pointer to the Third Place is refused (control: the librarian, same fixture, allowed)
+not ok 14 - D695: the sender needs BOTH the librarian's session id and its seat env; either one alone is refused
+not ok 15 - D695: the librarian's text naming private is refused, whatever the spelling, and the reason says private
+not ok 16 - D695: the librarian sending to any other session is refused: a pane, main, itself, a stale or made-up Third Place name, another pipe
+not ok 17 - D695: the text must be a pointer and only that: one line, at most 280 characters, a path under exo_memory/third_place/, nothing else in the input
+not ok 18 - D695: the name is refused when another session in the registry holds it too; the uds address still reaches the one Third Place
+not ok 19 - D695: no registry, an unparsable one, or no Third Place in it: the librarian's letter is refused (closed)
+ok 20 - D695: ListAgents stays refused for the librarian
+not ok 21 - D695: the librarian learns the address from the gate: --third-place prints the name and uds address from the registry, and no key file
+not ok 22 - D695: the two ids and the spawn that carries them are the app's own (main.rs)
+ok 23 - D695: the old rule is unchanged for the librarian: its own subagent stays allowed, with no registry at all
+not ok 24 - D695: a Third Place entry whose pipe is not a local \\.pipe path gives no uds address (its name still does)
+not ok 25 - D695: the .key files beside the registry are never read, even one that parses as an entry for the Third Place
+# tests 25
+# pass 13
+# fail 12
