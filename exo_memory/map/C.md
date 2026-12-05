@@ -2357,3 +2357,7 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 ## 2026-12-05 — L296 fit file: on L-S2 the driver's only flight is the big jump (1.67-1.77 s, runs 10-11), so car14's fit runs one fixed schedule a lap. Off, clutch 0.85, off, clutch 1, off, and override alone in 0-1.20 s, with the hold left to land. car14's own reader takes the file (7 lines) and refuses a bad line; wrong if the fit run's windows 2 and 4 read the same body acceleration within their lap-to-lap spread
 - evidence: `c-l296\t180_fit_air.txt` (1bce6c03cfffc289); `c-l296\fit\` flights.js on runs 10-11, parsetest.js under LuaJIT → parsetest.out, parsetest_bad.out
 - hand-back: `exo_memory/handback/p-l296-fit-C_2026-12-05.md`
+
+## 2026-12-05 — L296 drift, the eight losing sections: where the AI loses most on L-S2, he enters faster, keeps 20-64 km/h more at the slowest point than run 11 (68-179 more than run 10), and carries 1.4-3.7× the AI's plan-view drift in seven of eight (Corkscrew: both grip, the loss is speed). Six of the seven sit at about 20-24° road-plane, under the helper's 36°, so it is not the jet; wrong if a v0.12.0 lap of his reads plan drift within 1.2× run 11's in five or more of those seven
+- evidence: `c-l296\drift\secpass.js` on his August laps (frames.json) and E's ls2-run10/ls2-run11 records → secpass_*.out; P's landed row map (f0e846d5c, byte-equal to the draft)
+- hand-back: `exo_memory/handback/p-l296-drift-C_2026-12-05.md` §7
