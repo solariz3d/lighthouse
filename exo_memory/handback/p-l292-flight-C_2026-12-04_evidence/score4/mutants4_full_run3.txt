@@ -1,0 +1,101 @@
+caught       near 19: FAIL 3b 20 over
+FAIL 3d 20 under
+130 checks, 2 failed
+
+caught       starts from 0: FAIL 5b three starts (0.02, 0.03, 0.04) 
+caught       starts to 0.02: FAIL 5b three starts (0.02, 0.03, 0.04) 
+caught       peak window 1.0: FAIL 6a the peak from 0.02 to 0.6 s 
+caught       no collision gap: FAIL 6b a collision at 0.5 s ends it 0.03 s before 
+caught       min swing window 0.2: FAIL 6c under 0.4 s of window
+caught       contact gap 0.2: FAIL 7e out in the last 0.4 s before contact (no collision)
+caught       min band window 0.05: FAIL 7h a window under 0.1 s
+caught       band floor -2: FAIL 15a alpha at -1.8 throughout
+caught       band top 6: FAIL 7b over +5.6 at 0.3 s
+caught       rate top -39: FAIL 5e gentler than -40
+caught       rate floor -66: FAIL 5f steeper than -65
+caught       swing top 0.6: FAIL 6f 0.5 is in, 0.51 is not
+130 checks, 1 failed
+
+caught       swing floor -0.6: FAIL 6g -0.5 is in, -0.51 is not
+130 checks, 1 failed
+
+caught       roll 12: FAIL 8b -11 deg at 0.5 s
+caught       nose 2.5: FAIL 9a the record margin by hand 
+caught       underside 0: FAIL 9a the record margin by hand 
+caught       margin tol 1.1: FAIL 9d one of four out
+caught       three of five: FAIL 6i five, two out
+caught       collision on the reach frame clears: FAIL 4c a collision on the reach frame
+caught       short flight clears: FAIL 4e a flight that ends first
+caught       no log line clears: FAIL 4f no air line
+caught       R6-1 every pass must clear: FAIL 4j verdict
+caught       R6-1 one clear is enough: FAIL 4h verdict
+caught       rate: first pass only: FAIL 5d the mean over passes, not each
+130 checks, 1 failed
+
+caught       band VOIDs counted: FAIL 7g verdict
+caught       roll: any one: FAIL 8d verdict
+130 checks, 1 failed
+
+caught       L0 start not required: FAIL 2c no start line
+caught       L0 aim not checked: FAIL 2e another aim
+caught       L0 empty air passes: FAIL 2f no air line at all
+caught       start line not read: FAIL 1a the start line 
+caught       no landing row reads 0: FAIL 1c no landing row reads null 
+caught       log not in order: FAIL 3f two flights, each its own line in order (a line for another row skipped) 
+caught       offset sign: FAIL 6d the offset is the record less the sim
+130 checks, 1 failed
+
+caught       sim ignores N: FAIL 10a the sim uses N (+2 peaks lower than -6)
+FAIL 17f the sim band ends 0.4 s before the sim contact (by hand) 
+caught       sim span ignored: FAIL 10b the swing is not reached by 0.05 s
+130 checks, 1 failed
+
+caught       sim margin drops dy: FAIL 12f the sim margin at -2 is under the record by 0.2-0.5 there (face4
+caught       record margin no underside: FAIL 9a the record margin by hand 
+caught       window rule reverted: FAIL 7i a collision before the flight ends
+caught       pins always pass: FAIL 11b a wrong pin is reported
+130 checks, 1 failed
+
+caught       no lip row allowed: FAIL 3e no lip row in the geo
+caught       sim peak: first start only: FAIL 12i the sim peaks at -2 as score3 (its dry run on run 3
+caught       lip rate: first start only: FAIL 12c lip rates as A (-50.3 -53.3 -57.7 -53.5 -55.2 -54.2), within 2.0 (two methods) 
+caught       hold aim 3.0: FAIL 12f the sim margin at -2 is under the record by 0.2-0.5 there (face4
+caught       peak is the first frame: FAIL 6a the peak from 0.02 to 0.6 s 
+caught       reach strictly past: FAIL 4d a collision after it
+caught       collisions before the lip count: FAIL 15b a collision 0.5 s before the lip does not stop the pass clearing 
+caught       contact 1.5 s before: FAIL 14d a contact 1.9 s before the lip
+caught       contact 2.5 s before: FAIL 14e a contact ended 2.1 s before the lip
+caught       contact only before the lip: FAIL 14g a contact in the air
+caught       contact to the end of the run: FAIL 14e a contact ended 2.1 s before the lip
+caught       contact end not read: FAIL 14a car 0 contact rows read as intervals, an unended one open to the end 
+caught       contact read from car 1: FAIL 14a car 0 contact rows read as intervals, an unended one open to the end 
+caught       void passes judged: FAIL 14j the count line 
+caught       void passes not listed: FAIL 14i the void pass is listed as VOID for contact 
+caught       kick 2.0: FAIL 16n a kick of 2.5 m/s
+caught       release from 0.02: FAIL 16o released 0.025 s before
+caught       release to 0.10: FAIL 16p released 0.09 s before
+caught       any jack line: FAIL 16g a kick but no jack line
+caught       no gravity back: FAIL 16d the kick read from the record
+caught       no ground reference: FAIL 12k no jack on run 3
+caught       reference at the lip: FAIL 16l no ground 0.13 s before the lip
+caught       jack lines not in order: FAIL 16k jack lines go to the passes in order 
+caught       any jack row: FAIL 16j a line for another row is not this lip
+130 checks, 1 failed
+
+caught       sim band to contact: FAIL 17f the sim band ends 0.4 s before the sim contact (by hand) 
+caught       sim band ignores dx: FAIL 17g the sim band moves the road by the start offset (by hand) 
+caught       band-sim agrees only on in: FAIL 17b agree on both
+caught       jack lines not read: FAIL 16q score4 reads the jack lines from the log
+caught       risk at -50: FAIL 18d -54.9 does not
+130 checks, 1 failed
+
+caught       risk at -60: FAIL 18b a steep pass that keeps the top
+caught       risk top 6: FAIL 18a two steep passes, both over the top
+caught       risk top at or over: FAIL 18g exactly 5.6 is not over
+130 checks, 1 failed
+
+caught       risk counts VOID bands: FAIL 18f a steep pass with its band VOID is not counted
+130 checks, 1 failed
+
+caught       no contacts passed in: FAIL 14i the void pass is listed as VOID for contact 
+applied 74 / caught 74 / NOT APPLIED 0
