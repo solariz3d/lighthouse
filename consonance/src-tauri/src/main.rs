@@ -33,6 +33,7 @@ mod harvest_guard;  // the capture watcher's recovery + liveness policy; one mut
 mod sync_launch;  // pull-verify-then-start, and the retire rule for a second machine (C, L052)
 mod pane_exit;  // a pane's claude process ending by itself: shown, recorded, a fixed seat reopened ONCE (A, D143)
 mod close_small;  // "Compact warm seats" (was "Close for the night"): the click's check, the ask, the compaction read from the transcript (B, L212)
+mod native_send;  // the native branch of the one write: one configured seat gets its message through its own inbox socket; paste stays the fallback (B)
 mod cut_at_handback;  // a listed builder pane cut at its hand-back, or before its dispatch when cold and large; the key is empty by default (B, L218)
 mod priority;  // High class and no EcoQoS for this process and its WebView2 children, set at startup and kept (A, D338)
 #[cfg(test)]
@@ -12773,6 +12774,35 @@ fn ready_path(pane: &str) -> PathBuf {
     ready_dir().join(format!("{pane}.json"))
 }
 
+/// A seat's inbox socket and token, written by its own SessionStart hook (`consonance/hooks/native-inbox.js`) under the same
+/// `CONSONANCE_READY_DIR` and `CONSONANCE_PANE` the ready stamp uses. Read only for the seat `native_delivery` names (native_send.rs).
+fn native_inbox_path(pane: &str) -> PathBuf {
+    ready_dir().join(format!("{pane}.inbox.json"))
+}
+
+/// Where one message to this pane goes: the seat `native_delivery` names (the config, read now), its letter, its inbox file. The
+/// door (`gate_or_queue`) and the write (`inject_to_pane`) both ask this, so they cannot disagree on which seat is native.
+fn native_route(pane_id: &str, text: &str) -> native_send::Route {
+    native_send::route(
+        native_send::seat_letter(fs::read_to_string(config_path()).ok().as_deref()).as_deref(),
+        read_letters().get(pane_id).map(String::as_str),
+        text,
+        || fs::read_to_string(native_inbox_path(pane_id)).map_err(|_| "no inbox file from its SessionStart hook".to_string()),
+    )
+}
+
+/// THE NATIVE SEAT SKIPS THE IDLE HOLD (ruled on B's hand-back section 3). A message to the seat whose route is native is handed over
+/// at once, busy or not: the seat reads it at its next tool boundary, and nothing is written into its composer. Its costs were accepted:
+/// a message handed over cannot be withdrawn, and its HELD figure measures the hand-over, not the read. What still holds it:
+///   - a cut pending for the pane (the cut hold stays);
+///   - a route that is not native now (another seat, a slash command, no usable inbox file), since that message would be pasted;
+///   - a composer that does not read empty, because a native post that fails falls back to the paste, and the paste must never land
+///     on his draft or in an open dialog (D074, and the open-dialog guard).
+/// The exit gate and the STOP rule run before this in `gate_or_queue` and are not changed by it.
+fn native_skips_idle_hold(route: &native_send::Route, cut_pending: bool, box_empty: bool) -> bool {
+    matches!(route, native_send::Route::Native(_)) && !cut_pending && box_empty
+}
+
 /// What a pane's own harness last said about itself.
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
 enum Stamp {
@@ -13834,6 +13864,18 @@ fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Op
         ));
     }
     // waited = 0 at the door, so this can only ever say Deliver or Hold here
+    // …except for the native seat, which skips the idle Hold (`native_skips_idle_hold`; the cut hold and a non-empty composer still hold).
+    if native_skips_idle_hold(&native_route(pane_id, msg), cut_pending(pane_id), box_empty) {
+        if gate != PaneGate::Ready {
+            chair_audit(app, format!(
+                "NATIVE HAND-OVER -> {} ({}): the native seat skips the idle hold; it reads this at its next tool boundary: {}",
+                short_id(pane_id),
+                gate.label(),
+                preview
+            ));
+        }
+        return None;
+    }
     if drain_decision(gate, box_empty, screen_idle, Duration::ZERO, enabled) == Drain::Deliver {
         return None;
     }
@@ -14433,17 +14475,147 @@ fn drain_inboxes(app: &AppHandle) {
 
 /// The one write into a pane: `deliver` over the pane's PTY writer and its live screen. Every caller
 /// gets the submit check, because there is one function (D415; the reason is `deliver_pull`'s).
+///
+/// THE NATIVE BRANCH (native_send.rs). The one seat `native_delivery` names in ~/.consonance.json gets the message through its own
+/// inbox socket, with its token, at the priority set here at the call site. Every other seat, a slash command, and any native failure take the paste; a
+/// failure writes one board row. The branch is here and not beside this function, so every gate in front of it (the address
+/// table, `chair_target_guard`, the cut holds, `gate_or_queue`) stands in front of both (`every_write_into_a_pane_asks_the_inbox_first`).
 fn inject_to_pane(panes: &State<Panes>, pane_id: &str, text: &str, emus: &PaneEmus) -> Result<Submit, String> {
-    deliver(
-        &mut |f| {
-            let mut map = panes.0.lock().unwrap();
-            let sess = map.get_mut(pane_id).ok_or_else(|| "pane not found".to_string())?;
-            f(&mut *sess.writer)
+    let route = native_route(pane_id, text);
+    let wrote = native_send::deliver(
+        route,
+        short_id(pane_id),
+        // THE PRIORITY IS SET HERE, at the one call site, not in native_send.rs. Plain (no priority field) until a ruling names another.
+        &mut |ib| native_send::post(ib, text, native_send::Priority::Plain),
+        &mut || {
+            deliver(
+                &mut |f| {
+                    let mut map = panes.0.lock().unwrap();
+                    let sess = map.get_mut(pane_id).ok_or_else(|| "pane not found".to_string())?;
+                    f(&mut *sess.writer)
+                },
+                &mut || live_screen(emus, pane_id).map(|(rendered, typed, _)| (rendered, typed)),
+                &mut |d| std::thread::sleep(d),
+                text,
+            )
         },
-        &mut || live_screen(emus, pane_id).map(|(rendered, typed, _)| (rendered, typed)),
-        &mut |d| std::thread::sleep(d),
-        text,
-    )
+        // the fallback's row: the app's handle is the one set at setup (SHUTDOWN_APP), so this signature and its 11 callers stay
+        &mut |row| {
+            plog(&row);
+            if let Some(app) = SHUTDOWN_APP.get() {
+                chair_audit(app, row);
+            }
+        },
+    );
+    match wrote {
+        native_send::Wrote::Native => Ok(Submit::Native),
+        native_send::Wrote::Pasted(r) => r,
+    }
+}
+
+#[cfg(test)]
+mod native_branch_tests {
+    use super::*;
+
+    fn body_of<'a>(s: &'a str, f: &str) -> &'a str {
+        let from = s.find(f).unwrap_or_else(|| panic!("{f} moved"));
+        let rest = &s[from..];
+        &rest[..rest.find("\n}\n").expect("the fn ends at column 0")]
+    }
+
+    /// The receipt rule (D137) holds for the native branch: a hand-over reads delivered only when the render saw it.
+    #[test]
+    fn a_native_hand_over_reads_received_only_with_a_render() {
+        assert_eq!(delivery_receipt(Receipt::Received, Submit::Native), Receipt::Received);
+        assert_eq!(delivery_receipt(Receipt::Unconfirmed, Submit::Native), Receipt::Unconfirmed);
+        assert_eq!(delivery_receipt(Receipt::NotAttempted, Submit::Native), Receipt::NotAttempted);
+    }
+
+    /// The drain's, a pull's and a dyad's DELIVERED rows say the message went natively.
+    #[test]
+    fn a_native_write_is_named_on_the_delivered_row() {
+        assert!(submit_note(&Ok(Submit::Native)).contains("NATIVE"));
+        assert_eq!(submit_note(&Ok(Submit::Submitted { retries: 0 })), "");
+    }
+
+    fn native() -> native_send::Route {
+        native_send::Route::Native(native_send::Inbox { socket: "s".to_string(), token: "t".to_string() })
+    }
+
+    /// Row 1: the named seat, busy, is handed over with no idle Hold (busy is not an input: the skip never reads the gate).
+    #[test]
+    fn the_named_seat_busy_is_handed_over_with_no_idle_hold() {
+        assert!(native_skips_idle_hold(&native(), false, true));
+    }
+
+    /// Row 2: any other seat, busy, is still held: its route is paste.
+    #[test]
+    fn any_other_seat_busy_is_still_held() {
+        assert!(!native_skips_idle_hold(&native_send::Route::Paste, false, true));
+    }
+
+    /// Row 3: the named seat with a cut pending is still held.
+    #[test]
+    fn the_named_seat_with_a_cut_pending_is_still_held() {
+        assert!(!native_skips_idle_hold(&native(), true, true));
+    }
+
+    /// The two holds the fallback needs: no usable inbox (it would be pasted), and a composer that does not read empty (a failed post
+    /// would paste onto his draft or into an open dialog).
+    #[test]
+    fn the_named_seat_is_still_held_when_its_post_could_fall_back_onto_text_or_has_no_inbox() {
+        assert!(!native_skips_idle_hold(&native(), false, false), "a composer that is not empty holds");
+        assert!(!native_skips_idle_hold(&native_send::Route::Fallback("no inbox file".to_string()), false, true), "no inbox holds");
+    }
+
+    /// The door's wiring: the skip is asked after the exit gate and the STOP rule, before the idle gate, with the route the write will
+    /// take, the cut hold, and the composer reading.
+    #[test]
+    fn the_door_asks_the_skip_after_the_exit_gate_and_the_stop_rule_and_before_the_idle_gate() {
+        let s = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let g = body_of(&s, "\nfn gate_or_queue(");
+        let skip = g.find("    if native_skips_idle_hold(&native_route(pane_id, msg), cut_pending(pane_id), box_empty) {\n").expect("the door asks the skip");
+        assert!(g.find("exit_gate_for(").unwrap() < skip, "after the exit gate");
+        assert!(g.find("interrupt_marker(msg)").unwrap() < skip, "after the STOP rule");
+        assert!(skip < g.find("if drain_decision(").unwrap(), "before the idle gate");
+    }
+
+    /// The priority the one call site sets today. A ruling that names another priority changes this row by name, with its reason:
+    /// a `now` message also denies an open permission prompt in the user's name, so it must never arrive here by accident.
+    #[test]
+    fn the_call_site_sends_plain_until_a_ruling_names_another() {
+        let s = fs::read_to_string("src/main.rs").expect("read own source").replace("
+", "
+");
+        let b = body_of(&s, "
+fn inject_to_pane(");
+        assert!(b.contains("native_send::post(ib, text, native_send::Priority::Plain)"), "the call site no longer sends plain");
+        assert_eq!(b.matches("native_send::Priority::").count(), 1, "one priority, set once");
+    }
+
+    /// The wiring, read at the source as the codebase does for wiring: the seat comes from the config key and the letter table,
+    /// the inbox from the seat's own file, the post is the real socket write, the paste is `deliver`, and a failure posts its row.
+    #[test]
+    fn the_one_write_routes_by_the_config_seat_and_falls_back_to_the_paste_with_a_row() {
+        let s = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        // AMENDED (B, the door skip): the route is read once, in `native_route`, which the door and the write both call; its three
+        // inputs are checked there, and the write is checked to call it.
+        let r = body_of(&s, "\nfn native_route(");
+        for needle in ["native_send::seat_letter(fs::read_to_string(config_path())", "read_letters().get(pane_id)", "native_inbox_path(pane_id)"] {
+            assert!(r.contains(needle), "native_route lost {needle}");
+        }
+        let b = body_of(&s, "\nfn inject_to_pane(");
+        for needle in [
+            "native_route(pane_id, text)",
+            "&mut |ib| native_send::post(ib, text, native_send::Priority::",
+            "deliver(",
+            "chair_audit(app, row)",
+        ] {
+            assert!(b.contains(needle), "inject_to_pane lost {needle}");
+        }
+        let (route, post, paste) = (b.find("native_route(").unwrap(), b.find("native_send::post(").unwrap(), b.find("            deliver(").unwrap());
+        assert!(route < post && post < paste, "route, then the native post, then the paste as the fallback");
+    }
 }
 
 // ---------------------------------------------------------------- THE SUBMIT CHECK (D415, 2026-10-19)
@@ -14489,6 +14661,9 @@ enum Submit {
     NotOurs,
     /// No reading could decide: no screen, no composer row, or two grids that disagree.
     Unknown,
+    /// Posted into the seat's own inbox socket (native_send.rs); no composer was touched and none was read. The seat reads it at
+    /// its next tool boundary, or starts a turn with it when idle. Not a receipt: that is still the render or the board row.
+    Native,
 }
 
 /// One reading's decision. Pure, the way `submit_delay_ms` and `ring_reply` are, so every row is a
@@ -14658,6 +14833,8 @@ fn delivery_receipt(render: Receipt, submit: Submit) -> Receipt {
         (Receipt::NotAttempted, _) => Receipt::NotAttempted,
         (_, Submit::NotSubmitted { .. }) => Receipt::NotSubmitted,
         (Receipt::Received, Submit::Submitted { .. }) => Receipt::Received,
+        // a native post drawn in the seat's pane: taken into its queue, as a submitted paste is
+        (Receipt::Received, Submit::Native) => Receipt::Received,
         _ => Receipt::Unconfirmed,
     }
 }
@@ -14683,6 +14860,9 @@ fn submit_note(wrote: &Result<Submit, String>) -> &'static str {
         }
         Ok(Submit::Unknown) => {
             " [SUBMIT UNCONFIRMED — the input box could not be read after the Enter, or never showed this message, so no Enter was retried; look there: if the text is still in it, press Enter, do NOT re-send]"
+        }
+        Ok(Submit::Native) => {
+            " [NATIVE — posted to the seat's inbox socket, no composer touched; it is read at the seat's next tool boundary, or starts a turn when the seat is idle]"
         }
         Ok(Submit::NotOurs) => {
             " [SUBMIT UNCONFIRMED — after the Enter the input box held text not read as this message, so no Enter was retried; look there: if it is this message, press Enter, do NOT re-send]"
@@ -23969,6 +24149,7 @@ mod librarian_channel_tests {
         let mut skipped_test_mods = 0usize;
         let mut current = String::new();
         let mut sites: Vec<(String, usize)> = Vec::new();
+        let mut native_sites: Vec<(String, usize)> = Vec::new();
 
         for (i, line) in lines.iter().enumerate() {
             if in_test_mod {
@@ -24000,8 +24181,13 @@ mod librarian_channel_tests {
             if let Some(name) = top_level_fn_name(line) {
                 current = name;
             }
-            if line.contains("inject_to_pane(") && !line.trim_start().starts_with("//") {
+            // AMENDED (B, the native branch): a post into a seat's inbox socket is a write into that pane as much as a paste is,
+            // so it is counted as a site too, and every such post must sit inside `inject_to_pane` itself (checked below).
+            if (line.contains("inject_to_pane(") || line.contains("native_send::post(")) && !line.trim_start().starts_with("//") {
                 sites.push((current.clone(), i + 1));
+            }
+            if line.contains("native_send::post(") && !line.trim_start().starts_with("//") {
+                native_sites.push((current.clone(), i + 1));
             }
         }
 
@@ -24020,6 +24206,13 @@ mod librarian_channel_tests {
         }
         assert!(sites.len() >= 7,
             "only {} call sites derived — the walk is broken, not the code", sites.len());
+
+        // THE NATIVE POST LIVES INSIDE THE ONE WRITE, and nowhere else: a native send in a sibling function would be a second
+        // door, and the gates in front of `inject_to_pane` would not stand in front of it. The floor makes the absence checkable.
+        assert!(!native_sites.is_empty(), "no native post found in the source: the walk is broken or the native branch is gone");
+        for (f, line) in &native_sites {
+            assert_eq!(f, "inject_to_pane", "a native post at line {line} sits in fn {f}, outside the one write into a pane");
+        }
 
         // THE PROPERTY.
         for (f, line) in &sites {

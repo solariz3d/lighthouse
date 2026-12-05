@@ -40,6 +40,7 @@ description cannot drift from the code without someone editing the code:
 | `transcript-watch.js` | *"UserPromptSubmit hook, Main session only."* |
 | `push-gate.js` | *"G1, CREDENTIALS BEFORE A PUSH"* — a **gate** (D248): it DENIES a `git push` whose diff adds a credential-shaped line. Global, fails open |
 | `delete-gate.js` | *"G2, JUNCTIONS BEFORE A DELETE"* — a **gate** (D248): it DENIES a recursive delete or `git worktree remove` of a tree holding a junction or symlink. Global, fails open |
+| `native-inbox.js` | *"a seat's inbox socket and token, written where the app can read them for the native branch of its one write."* — a **writer**, SessionStart: for a seat the app spawned (`CONSONANCE_PANE`), it writes `CLAUDE_CODE_MESSAGING_SOCKET` and `CLAUDE_CODE_MESSAGING_TOKEN` to `<CONSONANCE_READY_DIR>/<pane>.inbox.json`, prints nothing, and removes the file when the session has no token. Read by `main.rs` `native_inbox_path` only for the seat `native_delivery` names. Fails open. Not registered by `install.ps1` |
 | `fetch-foreground.js` | *"A BACKGROUND FETCH MUST NOT TAKE WEB-FETCH."* — a **gate**, PreToolUse on `Agent`: it DENIES `subagent_type` "web-fetch" with `run_in_background` true or "true" (web-fetch runs in the foreground on this build, holding the turn), and passes every other call. Fails open |
 | `send-gate.js` | *"THE SEND GATE: Claude Code's own cross-session messaging is closed, except to a seat's own subagents."* — a **gate**, PreToolUse on `SendMessage` and `ListAgents` (matcher `^(SendMessage|ListAgents)$`): it DENIES ListAgents, and SendMessage unless `to` is an agentId one of this session's Agent calls returned (read from the session's transcript); the refusal points to call_chair, call_librarian and the board. **Fails closed.** Not registered by `install.ps1` |
 | `ask-ending.js` | *"G3, THE "WANT ME TO…?" ENDING, in SHADOW"* — a Stop-hook sensor (D248): it only logs, never blocks |
@@ -118,7 +119,7 @@ Three states a file in this directory can be in, and all three are normal:
 | copied, **not** registered | the installer places it; something else fires it, or nobody has wired it yet |
 | **not in the installer's list** | present here, installed by nothing — a hook you must wire yourself, or one that is not finished |
 
-As the script stands, its `$unmanaged` list has five files in the third state: `ask-surface.js`, `baton-wake-stop.js`, `live-mirror-stop.js`, `claim-check.js` (built and off: it acts only when `~/.consonance.json` sets `claim_check`), and `jev-flags.js`, retired (its registration and copy were dropped on 2026-10-08). And
+As the script stands, its `$unmanaged` list has six files in the third state: `ask-surface.js`, `baton-wake-stop.js`, `live-mirror-stop.js`, `claim-check.js` (built and off: it acts only when `~/.consonance.json` sets `claim_check`), `native-inbox.js` (built and not wired: it is registered with the switch of the one native seat), and `jev-flags.js`, retired (its registration and copy were dropped on 2026-10-08). And
 `blind.js` is a library — copied because another hook requires it, never registered. Do not trust
 that sentence either: the `$files` and `$reg` lists the command above prints are what decide it, and
 `install.ps1 -Check` reports the state of every managed file on the machine you run it on.
