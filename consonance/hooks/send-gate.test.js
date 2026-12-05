@@ -139,9 +139,9 @@ const LIB = '0c0c0c0b-0000-4000-8000-00000000115b';
 const TP = '3d000000-0000-4000-8000-000000003d00';
 const PANE = 'a2122153-a37e-41a6-a86f-534267ec0565';
 const pipeOf = (c) => `\\\\.\\pipe\\LOCAL\\cc-msg-${c.repeat(32)}`;
-const TP_ENTRY = { pid: 3780, sessionId: TP, cwd: 'C:\\Consonance\\instances\\third-place', name: 'third-place-ee', nameSource: 'derived', kind: 'interactive', status: 'idle', messagingSocketPath: pipeOf('1') };
-const LIB_ENTRY = { pid: 19900, sessionId: LIB, cwd: 'C:\\Consonance\\instances\\librarian', name: 'librarian-8d', nameSource: 'derived', kind: 'interactive', status: 'idle', messagingSocketPath: pipeOf('2') };
-const PANE_ENTRY = { pid: 24412, sessionId: PANE, cwd: 'C:\\Consonance\\instances\\sibling-07b8a48f', name: 'sibling-07b8a48f-94', nameSource: 'derived', kind: 'interactive', status: 'busy', messagingSocketPath: pipeOf('3') };
+const TP_ENTRY = { pid: 3780, sessionId: TP, cwd: 'Consonance\\instances\\third-place', name: 'third-place-ee', nameSource: 'derived', kind: 'interactive', status: 'idle', messagingSocketPath: pipeOf('1') };
+const LIB_ENTRY = { pid: 19900, sessionId: LIB, cwd: 'Consonance\\instances\\librarian', name: 'librarian-8d', nameSource: 'derived', kind: 'interactive', status: 'idle', messagingSocketPath: pipeOf('2') };
+const PANE_ENTRY = { pid: 24412, sessionId: PANE, cwd: 'Consonance\\instances\\sibling-07b8a48f', name: 'sibling-07b8a48f-94', nameSource: 'derived', kind: 'interactive', status: 'busy', messagingSocketPath: pipeOf('3') };
 const KEY_MARK = 'KEYFILE-CONTENT-MUST-NEVER-BE-PRINTED';
 function registry(entries = [TP_ENTRY, LIB_ENTRY, PANE_ENTRY]) {
   const d = tmp('sg-c-'), s = path.join(d, 'sessions');
@@ -190,7 +190,7 @@ test('D695: the librarian\'s text naming private is refused, whatever the spelli
   assert.ok(allowed(runHook(letter(TP_ENTRY.name), asLib(cfg))), 'control');
   for (const message of [
     'Read exo_memory/third_place/2026-12-05.md and private/third_place/2026-12-05.md',
-    'Read exo_memory/third_place/2026-12-05.md (the rest is in C:\\Consonance\\Private\\third_place\\lineage)',
+    'Read exo_memory/third_place/2026-12-05.md (the rest is in \\Consonance\\Private\\third_place\\lineage)',
     'exo_memory/third_place/PRIVATE-notes.md',
   ]) {
     const r = runHook(letter(TP_ENTRY.name, { message }), asLib(cfg));
