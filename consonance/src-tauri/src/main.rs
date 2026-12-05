@@ -12780,6 +12780,29 @@ fn native_inbox_path(pane: &str) -> PathBuf {
     ready_dir().join(format!("{pane}.inbox.json"))
 }
 
+/// Where one message to this pane goes: the seat `native_delivery` names (the config, read now), its letter, its inbox file. The
+/// door (`gate_or_queue`) and the write (`inject_to_pane`) both ask this, so they cannot disagree on which seat is native.
+fn native_route(pane_id: &str, text: &str) -> native_send::Route {
+    native_send::route(
+        native_send::seat_letter(fs::read_to_string(config_path()).ok().as_deref()).as_deref(),
+        read_letters().get(pane_id).map(String::as_str),
+        text,
+        || fs::read_to_string(native_inbox_path(pane_id)).map_err(|_| "no inbox file from its SessionStart hook".to_string()),
+    )
+}
+
+/// THE NATIVE SEAT SKIPS THE IDLE HOLD (ruled on B's hand-back section 3). A message to the seat whose route is native is handed over
+/// at once, busy or not: the seat reads it at its next tool boundary, and nothing is written into its composer. Its costs were accepted:
+/// a message handed over cannot be withdrawn, and its HELD figure measures the hand-over, not the read. What still holds it:
+///   - a cut pending for the pane (the cut hold stays);
+///   - a route that is not native now (another seat, a slash command, no usable inbox file), since that message would be pasted;
+///   - a composer that does not read empty, because a native post that fails falls back to the paste, and the paste must never land
+///     on his draft or in an open dialog (D074, and the open-dialog guard).
+/// The exit gate and the STOP rule run before this in `gate_or_queue` and are not changed by it.
+fn native_skips_idle_hold(route: &native_send::Route, cut_pending: bool, box_empty: bool) -> bool {
+    matches!(route, native_send::Route::Native(_)) && !cut_pending && box_empty
+}
+
 /// What a pane's own harness last said about itself.
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
 enum Stamp {
@@ -13711,6 +13734,18 @@ fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Op
     let enabled = deliver_only_when_idle();
     let (gate, box_empty, screen_idle, _) = pane_state(&app.state::<PaneEmus>(), pane_id);
     // waited = 0 at the door, so this can only ever say Deliver or Hold here
+    // …except for the native seat, which skips the idle Hold (`native_skips_idle_hold`; the cut hold and a non-empty composer still hold).
+    if native_skips_idle_hold(&native_route(pane_id, msg), cut_pending(pane_id), box_empty) {
+        if gate != PaneGate::Ready {
+            chair_audit(app, format!(
+                "NATIVE HAND-OVER -> {} ({}): the native seat skips the idle hold; it reads this at its next tool boundary: {}",
+                short_id(pane_id),
+                gate.label(),
+                preview
+            ));
+        }
+        return None;
+    }
     if drain_decision(gate, box_empty, screen_idle, Duration::ZERO, enabled) == Drain::Deliver {
         return None;
     }
@@ -14305,12 +14340,7 @@ fn drain_inboxes(app: &AppHandle) {
 /// failure writes one board row. The branch is here and not beside this function, so every gate in front of it (the address
 /// table, `chair_target_guard`, the cut holds, `gate_or_queue`) stands in front of both (`every_write_into_a_pane_asks_the_inbox_first`).
 fn inject_to_pane(panes: &State<Panes>, pane_id: &str, text: &str, emus: &PaneEmus) -> Result<Submit, String> {
-    let route = native_send::route(
-        native_send::seat_letter(fs::read_to_string(config_path()).ok().as_deref()).as_deref(),
-        read_letters().get(pane_id).map(String::as_str),
-        text,
-        || fs::read_to_string(native_inbox_path(pane_id)).map_err(|_| "no inbox file from its SessionStart hook".to_string()),
-    );
+    let route = native_route(pane_id, text);
     let wrote = native_send::deliver(
         route,
         short_id(pane_id),
@@ -14367,6 +14397,48 @@ mod native_branch_tests {
         assert_eq!(submit_note(&Ok(Submit::Submitted { retries: 0 })), "");
     }
 
+    fn native() -> native_send::Route {
+        native_send::Route::Native(native_send::Inbox { socket: "s".to_string(), token: "t".to_string() })
+    }
+
+    /// Row 1: the named seat, busy, is handed over with no idle Hold (busy is not an input: the skip never reads the gate).
+    #[test]
+    fn the_named_seat_busy_is_handed_over_with_no_idle_hold() {
+        assert!(native_skips_idle_hold(&native(), false, true));
+    }
+
+    /// Row 2: any other seat, busy, is still held: its route is paste.
+    #[test]
+    fn any_other_seat_busy_is_still_held() {
+        assert!(!native_skips_idle_hold(&native_send::Route::Paste, false, true));
+    }
+
+    /// Row 3: the named seat with a cut pending is still held.
+    #[test]
+    fn the_named_seat_with_a_cut_pending_is_still_held() {
+        assert!(!native_skips_idle_hold(&native(), true, true));
+    }
+
+    /// The two holds the fallback needs: no usable inbox (it would be pasted), and a composer that does not read empty (a failed post
+    /// would paste onto his draft or into an open dialog).
+    #[test]
+    fn the_named_seat_is_still_held_when_its_post_could_fall_back_onto_text_or_has_no_inbox() {
+        assert!(!native_skips_idle_hold(&native(), false, false), "a composer that is not empty holds");
+        assert!(!native_skips_idle_hold(&native_send::Route::Fallback("no inbox file".to_string()), false, true), "no inbox holds");
+    }
+
+    /// The door's wiring: the skip is asked after the exit gate and the STOP rule, before the idle gate, with the route the write will
+    /// take, the cut hold, and the composer reading.
+    #[test]
+    fn the_door_asks_the_skip_after_the_exit_gate_and_the_stop_rule_and_before_the_idle_gate() {
+        let s = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let g = body_of(&s, "\nfn gate_or_queue(");
+        let skip = g.find("    if native_skips_idle_hold(&native_route(pane_id, msg), cut_pending(pane_id), box_empty) {\n").expect("the door asks the skip");
+        assert!(g.find("exit_gate_for(").unwrap() < skip, "after the exit gate");
+        assert!(g.find("interrupt_marker(msg)").unwrap() < skip, "after the STOP rule");
+        assert!(skip < g.find("if drain_decision(").unwrap(), "before the idle gate");
+    }
+
     /// The priority the one call site sets today. A ruling that names another priority changes this row by name, with its reason:
     /// a `now` message also denies an open permission prompt in the user's name, so it must never arrive here by accident.
     #[test]
@@ -14385,18 +14457,22 @@ fn inject_to_pane(");
     #[test]
     fn the_one_write_routes_by_the_config_seat_and_falls_back_to_the_paste_with_a_row() {
         let s = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        // AMENDED (B, the door skip): the route is read once, in `native_route`, which the door and the write both call; its three
+        // inputs are checked there, and the write is checked to call it.
+        let r = body_of(&s, "\nfn native_route(");
+        for needle in ["native_send::seat_letter(fs::read_to_string(config_path())", "read_letters().get(pane_id)", "native_inbox_path(pane_id)"] {
+            assert!(r.contains(needle), "native_route lost {needle}");
+        }
         let b = body_of(&s, "\nfn inject_to_pane(");
         for needle in [
-            "native_send::seat_letter(fs::read_to_string(config_path())",
-            "read_letters().get(pane_id)",
-            "native_inbox_path(pane_id)",
+            "native_route(pane_id, text)",
             "&mut |ib| native_send::post(ib, text, native_send::Priority::",
             "deliver(",
             "chair_audit(app, row)",
         ] {
             assert!(b.contains(needle), "inject_to_pane lost {needle}");
         }
-        let (route, post, paste) = (b.find("native_send::route(").unwrap(), b.find("native_send::post(").unwrap(), b.find("            deliver(").unwrap());
+        let (route, post, paste) = (b.find("native_route(").unwrap(), b.find("native_send::post(").unwrap(), b.find("            deliver(").unwrap());
         assert!(route < post && post < paste, "route, then the native post, then the paste as the fallback");
     }
 }
