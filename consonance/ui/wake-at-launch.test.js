@@ -42,7 +42,7 @@ const SEATS = {
 };
 
 const SPAWNS = Object.keys(SEATS);
-const KEPT = [{ pane: 'aaaa1111-0000-4000-8000-000000000001', cwd: 'C:/seat/a', label: '✦ A' }, { pane: 'bbbb2222-0000-4000-8000-000000000002', cwd: 'C:/seat/b', label: '✦ B' }];
+const KEPT = [{ pane: 'aaaa1111-0000-4000-8000-000000000001', cwd: 'seat/a', label: '✦ A' }, { pane: 'bbbb2222-0000-4000-8000-000000000002', cwd: 'seat/b', label: '✦ B' }];
 
 /**
  * One launch: term.js's wake functions and its launch code, run with a stub backend.
@@ -60,7 +60,7 @@ async function launch({ running = [], refuseAll = null, noKept = false } = {}) {
     if (refuseAll) throw refuseAll;
     if (held.has(seat.sid)) throw seat.words;            // a Tauri Err(String) rejects with the string itself
     held.add(seat.sid);
-    return { pane: seat.sid, cwd: 'C:/seat/' + seat.role, role: seat.role };
+    return { pane: seat.sid, cwd: 'seat/' + seat.role, role: seat.role };
   };
   const buttons = new Map();
   const document = { getElementById: (id) => { if (!buttons.has(id)) buttons.set(id, { id, disabled: false, textContent: '' }); return buttons.get(id); } };
