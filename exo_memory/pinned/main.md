@@ -17,3 +17,6 @@
 ## Carry for the D696 restart (2026-12-05 13:55, D)
 - When the "[restart]" line wakes me: start L296 (the AI driver) from librarian/2026-12-05.md 13:52. That means where each pane stopped, B's 19-item head-vs-v0.12.0 finding, the L-S2-on-D check, and the D693 AC gates. Every L296 order carries his stop: work until ~22:45 local, then every seat writes its handoff for L and everything is pushed. Large files go by private release, never OneDrive. LIB checks that L sees it all (his 13:55, 199ff5840).
 - Before that restart: nothing but the D695 and D696 landings (A).
+- L296 runs as parallel pieces (his 13:57 "bang through more", librarian/2026-12-05.md:40): B+E car16/15/17 then the v0.12.0 probe via inputs (O's inp1); C the drift targets and per-lap variance; P the difficulty slider and its scoring; A L-S2 onto D, then the N2-3 and TH lines.
+- AC on D whenever the work wants it (his 13:58/14:00, librarian/2026-12-05.md 14:00, 43324541f). The gates stay. Lap data stays on C:, each run records only the channels its scoring needs, and it goes to L by private release at 22:45.
+- LAST, only if the L296 queue empties: refine the launcher plan, then plan and research the track builder, a T-180 skin maker, a track texture maker and apron-underside details in it. Plan and research only, no build. See briefs/t180_home_launcher.md; the look is the builder's own themes.
