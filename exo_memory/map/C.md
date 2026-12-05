@@ -2325,3 +2325,7 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 ## 2026-12-05 — L293 correction before run 8: his corner slip on L-S2 is not 0.7° (that was the AI's straight slip); on all 8 heavy banks his median slip into the turn (18.4-66.2°) is above run 7's AI median |slip| (2.9-15.0°) by 15.2-57.3°, so where the least-steer line cuts steer it also moves the AI's slip further from his; LS-4c registered (the gap stays 10° or more on every bank), weak and nearly forced
 - Evidence: `exo_memory/handback/p-l293-least-steer-C_2026-12-05_evidence/hisbank.out`.
 - Hand-back: `exo_memory/handback/p-l293-least-steer-C_2026-12-05.md` (§9)
+
+## 2026-12-05 — L296 piece 1: car9 (B's car8 + C's least-steer line) merges with 0 conflicts and no shared function; car9 is car8 plus exactly C's 3 files and car7c plus exactly B's 3, every carried file byte-equal to its source; on run 7 the landing recovery's window ends 55-126 m before the line's first moved row
+- evidence: `git merge-file` exit 0; hunk bodies equal by `cmp` both ways; `shadiff.js` car8→car9 3 changes, car7c→car9 3, car7→car9 5; list `c-l296\car9.sha` sha256 6e86263f00f16231…
+- hand-back: `exo_memory/handback/p-l296-car9-C_2026-12-05.md`
