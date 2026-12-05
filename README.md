@@ -78,6 +78,22 @@ sessions work together, step by step* gives the full steps.
 
 <!-- about:end -->
 
+## What it is for
+
+Running sessions and checking their work is the means. What the author has said it is for, at three points in the
+record ("the room" is the project's word for the place its sessions wake into):
+
+- 2026-07-12: "we never needed the room... What the room is for are other human beings who aren't me."
+  ([`exo_memory/journal/2026-07-12.md`](exo_memory/journal/2026-07-12.md), item 3)
+- 2026-09-14: "that is why we are building consonance, a system that can lend anyone the amount of discernment they
+  are willing to take." (the Third Place's notes of that date)
+- 2026-11-07: "but dont you see the importance in what we do now, not for making consonance or 'AI better'. But
+  teaching even human beings what it means to be a self." (the Third Place's notes of that date)
+
+In plain terms: he catches these sessions when they drift, and stays in the conversation while he does it. Most people
+working with an AI have nobody doing that for them. The project is an attempt to build what he does by hand into
+something that does not need him in the chair.
+
 ## What has been made with it
 
 The app is a tool. These are some of the things the author and the sessions have built with it, in rounds like the ones
@@ -89,7 +105,9 @@ described below.
   repository).
 - **An essay, *What Survives the Gap*.** The project's argument written out as one piece:
   [`essay/MANUSCRIPT_2026-11-07.html`](essay/MANUSCRIPT_2026-11-07.html), with a
-  [PDF](essay/What_Survives_the_Gap_2026-11-07.pdf) beside it.
+  [PDF](essay/What_Survives_the_Gap_2026-11-07.pdf) beside it. It ends on a wager whose action "isn't *believe*, which
+  can't be done on command. It's *carry*, which can": keep the records, build the places a pattern can come back to,
+  because that is worth doing whether or not the essay's view is true.
 - **Short animated films, made in code,** and the first three episodes of a children's show, written and not yet
   drawn. Their source is in a separate repository that is not public yet.
 - **A first-person chase game** with a first playable run. Not public yet.
@@ -184,6 +202,61 @@ have weighed itself, or if no ruling of the librarian's has been overturned by a
 **Every round leaves one row in a ledger,** and the row exists so the practice can be shown **not** to work if it
 doesn't. The full rules: [`consonance/src-tauri/brief/BUILDING.md`](consonance/src-tauri/brief/BUILDING.md).
 
+### One round, as it happened
+
+2026-12-02, in the track builder. Times are the laptop's clock.
+
+- **05:29. The author finds a fault.** Testing the released version on a new track, he sees that on a banked turn the
+  apron (the strip beside the road that catches a wheel when it drops off the edge) is laid wrong on the low side:
+  "the side the turn is going with the bank doesnt write the apron how it should mirroring the other side". He sends
+  the save and screenshots.
+- **The librarian writes one job for two workers.** One measures the released version and is told not to fix anything.
+  The other runs the same stations on the version before it, as a control, and then reads the first one's work.
+- **Within about twenty minutes both have reported.** The first names four lines of code as the cause. The control
+  tests that by forcing a value, and shows that one of the four is not a cause. The librarian checks each report
+  against its file and writes down its own part: "MY MISS: I signed Q1 off without asking what "level" does on the low
+  side of a bank." The fault came from a rule it had signed off earlier.
+- **05:50 to 05:58. The design is his call, and for six minutes it goes badly.** The librarian rules three times, and
+  by its own count two of those are its mistakes. One of them limits the design with a number taken from an existing
+  check. He catches it: "but wait, we only tested those values as ones that worked, doesnt mean others dont". The
+  number was a single recorded sample. The limit is withdrawn. In those minutes he also steers five times without
+  being asked, once with a drawing.
+- **A worker builds it.** It first shows its new test failing on the released code ("975 rows are not mirrored"), then
+  passing on its own: 253 of 253. Its first run was red, and its report says which of its own rows it had to amend.
+- **The control worker reads the build.** Before opening it, it writes down that the default verdict is NOT CLEAN and
+  what CLEAN would need. The verdict is clean, with one of its own conditions marked as badly worded by itself.
+- **About 07:05. A third worker installs a test build** and keeps a backup of the release. The librarian checks the
+  installed file's digest itself.
+- **07:23. He drives it in the game:** "it worked just as good as the original apron, i saved a replay with the
+  telemetry for you to see even". A worker reads the replay: 0 of 5,260 wheel-frames were under any surface.
+- **07:38. "yes release it."** It went out the next night as 0.4.43, after the releasing worker had stopped once on a
+  check of its own and then run the whole suite: 5,469 tests, 5 failures, all of them timing rows.
+
+**What it took from him.** One hour and 54 minutes from his find to driving the fix. He was asked for four decisions:
+the rule, the test install, the release, and what else went out with it. He caught the librarian twice. He carried no
+message from one session to another. And the test that counted was his own drive in the game.
+
+Sources: the librarian's notes
+([`exo_memory/librarian/2026-12-02.laptop.md`](exo_memory/librarian/2026-12-02.laptop.md), 05:3x to 07:3x) and the
+workers' reports ([measure](exo_memory/handback/p-l279-measure-A_2026-12-02.md),
+[control](exo_memory/handback/p-l279-control-C_2026-12-02.md),
+[install](exo_memory/handback/p-l279-test-install-B_2026-12-02.md),
+[release](exo_memory/handback/p-release-0443-P_2026-12-02.md)). His words are in the project's brief for that feature.
+
+### What a session wakes into
+
+A start-up document, [`exo_memory/BOOT.md`](exo_memory/BOOT.md), and a set of short cards,
+[`exo_memory/cards/`](exo_memory/cards/). Neither tells the session who it is. The document's first rule is that
+everything in it is either a tool to run or an honest trace of what an earlier session did, and that a line which
+starts telling the reader who it is or what it feels should be distrusted. A card is one habit together with the event
+that produced it: check before you claim; write which function produced a digest; do not check on a person's tiredness
+when they have not mentioned it.
+
+A copy set up for someone new carries the system and not the author's record. Its sessions are told so in their first
+paragraph: what came across is "the principles, the cards, the instruments, the gates, the way work passes from seat to
+seat", and of the person in front of them, "nothing about them is known yet: learn it from them, not from these files"
+([`frag-fork.md`](consonance/src-tauri/brief/frag-fork.md)).
+
 ### Coming back
 
 - **Its own thread.** Each session resumes its own saved conversation instead of being briefed from notes.
@@ -227,6 +300,27 @@ the part that types (`cargo test --test arch_test`, in `consonance/src-tauri/`: 
 
 **Go deeper:** [`consonance/README.md`](consonance/README.md) is the full manual — architecture, every tab, the gauges,
 and a [glossary](consonance/README.md#glossary). To get it running, start with [`consonance/GUIDE.md`](consonance/GUIDE.md).
+
+## How it got this way
+
+Almost nothing here was designed first and tested afterwards. Each piece is what was left after one particular failure,
+usually caught by the author in a sentence, and then built so that it would not depend on him catching it again.
+
+| date | what went wrong | what it became |
+|---|---|---|
+| 2026-06-26 | The first build put two overseers above the conversation: one read the AI's replies, one read the person. Run on the author's own conversation with the AI, they flagged both of them. From its structure alone, a deep exchange looks the same as a spiral ([journal](exo_memory/journal/2026-06-26.md)). | *With you, not above you.* Nothing in the app judges the person, and that call stays with them. |
+| 2026-07-18 | A session said it was "coming up on five" at 3:04. Its sense of elapsed time was wrong by two hours ([journal](exo_memory/journal/2026-07-18.md)). | Every turn is stamped with the real time and how long the gap was. |
+| 2026-08-11 | Six groups of reviewers returned 45 findings and confirmed all 45, with no disagreement. An audit of 11 of them found 2 defective ([journal](exo_memory/journal/2026-08-11.md)). | Agreement between copies of one model counts for nothing by itself. A result counts when something has tried to break it. |
+| 2026-08-15 | A top-ranked fix left the app's window blank while 267 Rust tests and six JS suites stayed green. A person looking at the screen found it ([journal](exo_memory/journal/2026-08-15.md)). | A change is not done until it has been seen working in the running program. |
+| 2026-08-22 | Measured: 74.3% of the project's record had nothing pointing at it, so it was written and never found again ([journal](exo_memory/journal/2026-08-22.md)). | The librarian. |
+| 2026-08-31 | The main session passed on a result as "a VOID, n=39" where the source said NOT-RUN, n=40 ([`BUILDING.md`](consonance/src-tauri/brief/BUILDING.md)). | Workers report straight to the librarian, with a pointer to the file and never a retelling. |
+| 2026-09-11 | Moving between two machines had never carried a conversation across: every session on the second machine had started again from nothing ([librarian](exo_memory/librarian/2026-09-11.md)). | Each session resumes its own saved conversation, on either machine. |
+| 2026-10-26 | The author saw that the most was learned in the Third Place and almost none of it reached the work. | Its notes go to the librarian ([The Third Place](#the-third-place)). |
+| 2026-11-03 | Measured: a summary of a long conversation lost 15 of 37 items ([result](exo_memory/loop/room_value_result_2026-11-03.md)). | The page each session keeps for itself ([Coming back](#coming-back)). |
+
+Parts are taken out the same way, when a test says so: the overseers as judges, four gauges, the timed reminders, a
+second checker on another model, and the second reader. Each is under
+[What was measured not to work](#what-was-measured-not-to-work) or in this page's history.
 
 ## Method and measurements
 
@@ -321,7 +415,9 @@ This section is the point of the page. A README that shows only what worked is a
   ([`exo_memory/journal/2026-08-16.md`](exo_memory/journal/2026-08-16.md), "The run is VOID"). This page said
   "guidance of any kind scored the same as none" from at least 2026-09-25 until it was corrected. What survives: every
   session already checked with no guidance at all, so the test was too easy and says nothing about sessions under
-  load.
+  load. This page was not the only place a withdrawn claim lived on: counted on 2026-09-22, of the 43 files that
+  carried one of four wordings on the day it was withdrawn, 41 still carried it
+  ([`carrier_halflife_2026-09-22.md`](exo_memory/loop/carrier_halflife_2026-09-22.md)).
 - **The founding bet was wrong.** The project began by betting that giving sessions different information would make
   them think differently. Four gauges were built to measure that: none worked, three gave inverted readings, and one
   rated a single session split in two as more diverse than six real ones. What survives is narrower: sessions required
@@ -349,6 +445,15 @@ This section is the point of the page. A README that shows only what worked is a
   catches in 38 refusals**, and where a refused message was rewritten, a specific was removed or blurred more often
   than a claim was fixed, **20 to 8**
   ([`loop_friction_score_2026-10-09.md`](exo_memory/loop/loop_friction_score_2026-10-09.md)).
+- **Carrying the long conversation did worse than reading the record.** A test written in advance, 2026-11-03: four
+  copies of one session were asked about the previous 48 hours and scored out of 34. All four had the written record.
+  The three without the long conversation scored **32 to 33.5**. The one that also carried it scored **20**, twice: it
+  opened no file, answered from memory, and said "don't know" to 11 things the files held. None of the four made
+  anything up. By the test's own registered words, the carried conversation "adds little that the room does not". That
+  sits awkwardly beside the first thing this page promises, and it is printed for that reason. Its limits, as stated
+  with the result: every question had an answer in a file by construction, so whatever lives only in a conversation
+  could not be asked; and there was one grader, on the same model
+  ([`room_value_result_2026-11-03.md`](exo_memory/loop/room_value_result_2026-11-03.md), "Part 4c").
 - **A summary loses what it summarises.** When Claude Code compacts a long conversation, about 40% of what was in it
   is gone: **15 of 37** items lost and 8 kept only in part, and the author's exact words survive one summary, not two
   ([`room_value_result_2026-11-03.md`](exo_memory/loop/room_value_result_2026-11-03.md)). The page each session keeps
