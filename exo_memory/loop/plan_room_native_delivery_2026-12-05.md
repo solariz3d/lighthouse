@@ -45,3 +45,8 @@ The answer is §6. This section, §5 (the probe as registered), was written and 
 - An interactive seat shows an approval dialog where `-p` writes stderr.
 - A `-p` turn ends when the task ends.
 - The docs say `-p` binds its socket "like an interactive one". The dialog case is not probed.
+
+**Amended before P7 runs (after P1-P6, 12:03Z).** The docs' "Turn off cross-session messaging" section names the sending-side control: "add permission deny rules naming `SendMessage` and `ListAgents`". I had probed only receiver settings.
+- **P7:** R unset. S is bypass with `--settings {"permissions":{"deny":["SendMessage","ListAgents"]}}`, told to send to R.
+- **Predicted:** S's `SendMessage` is denied even under bypass, and R runs all four steps with no message.
+- **Unwelcome:** "bypass ignores the deny rule and the message reaches R". Then no setting stops a bypass seat from sending, and the rule above gives keep paste.
