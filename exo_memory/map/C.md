@@ -2329,3 +2329,7 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 ## 2026-12-05 — L296 piece 1: car9 (B's car8 + C's least-steer line) merges with 0 conflicts and no shared function; car9 is car8 plus exactly C's 3 files and car7c plus exactly B's 3, every carried file byte-equal to its source; on run 7 the landing recovery's window ends 55-126 m before the line's first moved row
 - evidence: `git merge-file` exit 0; hunk bodies equal by `cmp` both ways; `shadiff.js` car8→car9 3 changes, car7c→car9 3, car7→car9 5; list `c-l296\car9.sha` sha256 6e86263f00f16231…
 - hand-back: `exo_memory/handback/p-l296-car9-C_2026-12-05.md`
+
+## 2026-12-05 — L297 piece 1: on flat ground car9's steer differs from run 3's in only three terms; the rate part of the pull to the line is the one that adds both gain (×2.40 / 2.00 / 1.52) and lag (23-29°) at 2.5 / 4 / 7 Hz, and the velocity aim frame removes run 3's nose damper; proposal: rate part off (LINE_RATE_T_S 0 at car9 :474), falsified if F1 straight-gain blocks still swing ≥ 4.5°
+- evidence: `node c-l297/tools/gains.js` (constants only); line-range diffs of run 3 against car9; B's zone split (`p-l293-jack-B` :137-139); E's drift-2b and rate-2b differ only by the rate part (`diff -rq`), not yet band-read (AC up)
+- hand-back: `exo_memory/handback/p-l297-steer-diff-C_2026-12-05.md`
