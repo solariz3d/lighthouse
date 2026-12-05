@@ -40,6 +40,7 @@ description cannot drift from the code without someone editing the code:
 | `transcript-watch.js` | *"UserPromptSubmit hook, Main session only."* |
 | `push-gate.js` | *"G1, CREDENTIALS BEFORE A PUSH"* — a **gate** (D248): it DENIES a `git push` whose diff adds a credential-shaped line. Global, fails open |
 | `delete-gate.js` | *"G2, JUNCTIONS BEFORE A DELETE"* — a **gate** (D248): it DENIES a recursive delete or `git worktree remove` of a tree holding a junction or symlink. Global, fails open |
+| `send-gate.js` | *"THE SEND GATE: Claude Code's own cross-session messaging is closed, except to a seat's own subagents."* — a **gate**, PreToolUse on `SendMessage` and `ListAgents` (matcher `^(SendMessage|ListAgents)$`): it DENIES ListAgents, and SendMessage unless `to` is an agentId one of this session's Agent calls returned (read from the session's transcript); the refusal points to call_chair, call_librarian and the board. **Fails closed.** Not registered by `install.ps1` |
 | `ask-ending.js` | *"G3, THE "WANT ME TO…?" ENDING, in SHADOW"* — a Stop-hook sensor (D248): it only logs, never blocks |
 | `release-chime.js` | *"a pleasant chime when a FINAL PRODUCT ships"* — a **PostToolUse** hook (D281) on Bash and PowerShell: plays a built-in Windows sound when a successful `gh release create` or a successful `git push` that updated `main` on t180, consonance or lighthouse; one per 2 minutes; `"chime": false` in `~/.consonance.json` silences it. Prints nothing, never blocks, fails silent |
 
