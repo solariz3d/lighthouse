@@ -151,6 +151,15 @@ checked: `git status` was clean of the mutants afterwards.
   - checked: with my changes stashed it fails the same way (pass 0, fail 1), so it predates this lap.
   - inferred: a research file added on 12-03 has no exclusion row in the consumer manifest. Not touched here.
 - No full suite was run, as ordered.
+- **Checked on the bare base, at the chair's 12:11:25Z order.** I ran it in a detached worktree at 60420d0c5 with none of
+  this branch, and removed the worktree afterwards.
+  - checked: `node --test --test-concurrency=1 consonance/tools/gen-consumer.test.js` → tests 119, pass 118, **fail 1**, with the same
+    assertion (`t180_driver_reacts_to_other_cars_2026-12-03.md must be EXCLUDED, live, with its reason`).
+  - checked: the same file at the branch head f464ba306 → the same one assertion fails.
+  - So it is red on the base, one of the base's own known reds. Not fixed here, as ordered.
+- checked, re-run at f464ba306: `fetch-foreground.test.js` + `board-digest.test.js` → tests 52, pass 52, fail 0.
+- **Branch state.** checked: `git status --short` in the worktree is empty, and `git diff --stat 60420d0c5..HEAD` shows 5 files,
+  +187 −2. Head f464ba306 is the one commit for P to land.
 
 ## 6. For D: the settings entry ("D must apply")
 
