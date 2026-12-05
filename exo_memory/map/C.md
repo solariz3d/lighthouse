@@ -2353,3 +2353,7 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 ## 2026-12-05 — L296 drift by section: on L-S2 he chooses angle by section, under 5° on the straights and Corkscrew, a steady 22-30° in the Spiral, Eagle and Cup Corner, and 39-51° median in the Chicane and the Bus Stop, with held spells past 60°. His installed drift helper adds jet only above about 36° (41.7° at the repo head's 30° start), so only the deep sections get it. The least-steer line's three moved stretches are 20-30° stretches for him; wrong if a full v0.12.0 lap of his reads the Bus Stop and the Chicane under 30° median
 - evidence: `c-l296\drift\drift.js` on his four August laps (P's replay copies and lap files) → drift.out, drift_lsl.out; spells.js → spells.out; `script.lua`:171-175 installed; P's draft row map (sections.json, 05:01)
 - hand-back: `exo_memory/handback/p-l296-drift-C_2026-12-05.md`
+
+## 2026-12-05 — L296 fit file: on L-S2 the driver's only flight is the big jump (1.67-1.77 s, runs 10-11), so car14's fit runs one fixed schedule a lap. Off, clutch 0.85, off, clutch 1, off, and override alone in 0-1.20 s, with the hold left to land. car14's own reader takes the file (7 lines) and refuses a bad line; wrong if the fit run's windows 2 and 4 read the same body acceleration within their lap-to-lap spread
+- evidence: `c-l296\t180_fit_air.txt` (1bce6c03cfffc289); `c-l296\fit\` flights.js on runs 10-11, parsetest.js under LuaJIT → parsetest.out, parsetest_bad.out
+- hand-back: `exo_memory/handback/p-l296-fit-C_2026-12-05.md`
