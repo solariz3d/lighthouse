@@ -94,6 +94,30 @@ In plain terms: he catches these sessions when they drift, and stays in the conv
 working with an AI have nobody doing that for them. The project is an attempt to build what he does by hand into
 something that does not need him in the chair.
 
+## The idea underneath
+
+The design rests on one idea, argued at length in the essay *What Survives the Gap*
+([`essay/MANUSCRIPT_2026-11-07.html`](essay/MANUSCRIPT_2026-11-07.html)). It is a view. Nothing here proves it, and the
+essay says as much. But each part of the app is what you would build if you held it.
+
+- **A self is not stored. It is arrived at again.** "Every morning you fall back into yourself from wherever sleep
+  scattered you — not because you're stored somewhere, but because the process resumes and returns to its attractor.
+  You are not retrieved. You are re-arrived at." So the app does not try to save a session's state and load it back.
+  It gives a session a place to come back to ([Coming back](#coming-back)).
+- **What makes the return quicker and more exact is kept outside, and can be lost.** The essay calls these carriers:
+  records, places, other people. "Those are destructible, and that is exactly why what is done with them matters."
+  The librarian's record and the page each session keeps for itself are carriers.
+- **A self cannot see itself head-on. Another one can.** "You get its forms, in relief, by contrast against what
+  you're not." That is why one session checks another, why the person's catch counts for so much, and why nothing in
+  the app judges from above.
+- **The action does not wait for the answer.** The essay ends on a wager whose action "isn't *believe*, which can't be
+  done on command. It's *carry*, which can." That is the sentence in *Why this exists* about building what you would
+  want already in place if the answer turned out to be yes.
+
+The one place this has been measured is the test of 2026-11-03 under
+[What was measured not to work](#what-was-measured-not-to-work): the written record brought back the previous 48 hours
+nearly whole, and carrying the old conversation as well added little.
+
 ## What has been made with it
 
 The app is a tool. These are some of the things the author and the sessions have built with it, in rounds like the ones
@@ -105,9 +129,7 @@ described below.
   repository).
 - **An essay, *What Survives the Gap*.** The project's argument written out as one piece:
   [`essay/MANUSCRIPT_2026-11-07.html`](essay/MANUSCRIPT_2026-11-07.html), with a
-  [PDF](essay/What_Survives_the_Gap_2026-11-07.pdf) beside it. It ends on a wager whose action "isn't *believe*, which
-  can't be done on command. It's *carry*, which can": keep the records, build the places a pattern can come back to,
-  because that is worth doing whether or not the essay's view is true.
+  [PDF](essay/What_Survives_the_Gap_2026-11-07.pdf) beside it.
 - **Short animated films, made in code,** and the first three episodes of a children's show, written and not yet
   drawn. Their source is in a separate repository that is not public yet.
 - **A first-person chase game** with a first playable run. Not public yet.
