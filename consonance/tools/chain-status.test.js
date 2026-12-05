@@ -698,6 +698,26 @@ test('THE NEW ROUTE — a pane\'s `call_librarian` audit row IS its hand-back', 
   s.cleanup();
 });
 
+// L295 (B's trace, exo_memory/loop/stall_trace_work_turn_2026-12-05.md): a ring QUEUED behind a busy librarian left only the
+// QUEUED and DELIVERED rows, which do not name the sender, so the pulse listed the pane as owing and D628 sent it a work turn.
+// main.rs's drain now writes the counted row on delivery (`counted_ring_row(letter, "DeliveredFromQueue", label)`).
+const QUEUED_AT_LIB = (ts) => ({ pane: 'chair', role: 'committee', ts, text: 'QUEUED -> 0c0c0c0b (1 waiting, stamp=working): exo_memory/handback/x.md' });
+const DRAINED_AT_LIB = (ts) => ({ pane: 'chair', role: 'committee', ts, text: 'DELIVERED -> 0c0c0c0b [stamp=ready] [submitted]: exo_memory/handback/x.md' });
+
+test('L295 — a ring held while the librarian is busy left the pane OWING (the defect, as the board read before the fix)', () => {
+  const s = store(WORKING(1000), [DISPATCH(1100, A), QUEUED_AT_LIB(1300), DRAINED_AT_LIB(1400)], { lettersMap: LET_WITH_LIB });
+  const r = mod().line({ ledger: s.ledger, now: 1400 + 5 * 60000, dirty: 0 });
+  assert.match(r.text, /handbacks 0 of 1 \(owing A\)/, r.text);
+  s.cleanup();
+});
+
+test('L295 — a ring held while the librarian is busy is counted once, on delivery, and the pane is no longer owing', () => {
+  const s = store(WORKING(1000), [DISPATCH(1100, A), QUEUED_AT_LIB(1300), DRAINED_AT_LIB(1400), CALL_LIB(1400, 'A', 'DeliveredFromQueue')], { lettersMap: LET_WITH_LIB });
+  const r = mod().line({ ledger: s.ledger, now: 1400 + 5 * 60000, dirty: 0 });
+  assert.match(r.text, /HANDBACKS IN, NOT COLLATED — 1 of 1 \(A\)/, 'the drained ring was not read as A\'s hand-back: ' + r.text);
+  s.cleanup();
+});
+
 test('THE NEW ROUTE — a call that PREDATES the dispatch answered an older brief and does not count', () => {
   const s = store(WORKING(1000), [CALL_LIB(1050, 'A'), DISPATCH(1100, A)], { lettersMap: LET_WITH_LIB });
   const r = mod().line({ ledger: s.ledger, now: 1100 + 5 * 60000, dirty: 0 });
