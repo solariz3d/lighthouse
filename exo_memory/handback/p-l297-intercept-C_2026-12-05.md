@@ -202,6 +202,116 @@ t̂ and n̂ are the travel direction and its left normal in the car's plane.
 - My own model's first pass counted `lineTerm` as a fraction of the pursuit's offset weight. It is 2.2 × it (0.065 against 1/34 rad
   per m), and §2 says so.
 
-BASE: C:\Consonance\lighthouse a8dc40cad
-SOURCES: the chair's 10:42:58Z order; `cards/watch-the-bearing.md` :26-36; the brief at a8dc40cad; car11 `script_opponent.lua` :84-196, :402-404, :436-514, :784-1006, :1610-1660, :1706-1756, `pid_v2.lua`, `car.ini`, `script_turbojet.lua` :129; my `p-l297-steer-diff-C`; `c-l297\intercept\offband.js` and `offband.out`; B's `b-l293\band.js` and `band_zone.out` (run on ls2-run9, ls2-run10); P's `p-l296\score8.js` (run on ls2-run10) and `p-l296-score-P` LS-5; E's records f1split95p, ls2-run9, ls2-run10
-NEXT: librarian reads p-l297-intercept-C via call_librarian when the law and its registered rows are written (they are); build only when car11 is scored (G0) and P's K_S fit (G1) is in.
+## 8. car17: C-I1 built on car14 (the chair's L297 order of 11:29:15Z)
+
+**Tier:** check it, offline. One airtest case, no suite. No AC was launched. The acs.exe count was 0 before each run, with no lock and no run marker.
+
+### 8.1 What was built (checked)
+
+- **The car:** `C:\consonance-scratch\c-l297\car17\`, copied whole from car14 (`b-l296\car14`).
+  - Before any edit, its list equalled car14.sha.
+  - Then `c-l297\edit_c17.js` (sha256 7d988cc50c52e5f9) changed `data\script_opponent.lua` only. Each anchor matches once, or nothing is written.
+- **car17.sha:** `C:\consonance-scratch\c-l297\car17.sha`, 121 files, by `c-l296\tools\treesha.js`; sha256 of the list ff113d060a4954356dba5d45a74189d8e3fa850bfac6db2fb08c0b10de433262.
+  - Keyed by path against car14.sha, the only file that differs is `data/script_opponent.lua`: e2a7aaa9e6c273e8, where car14 has 11ccbb7fe269dd4f.
+- **Against car15** (car14 plus LAND_REC_S 2.0 and LINE_RATE_T_S 0): car17 equals car15 except C-I1's own lines (`diff`: 81 lines, of which 3 are car15's, replaced, all in `updateSteer`'s drift-loop block). It compiles under LuaJIT, as car14 does.
+- **What the edit does:**
+  1. **LAND_REC_S 2.0**, carried from car15 as ordered.
+  2. **LINE_RATE_T_S is moot under C-I1, and set to 0 anyway.**
+     - On the profile at or over 100 km/h, `lineTerm` is not called at all.
+     - The old law still runs under 100 km/h and on the pit line. There it takes car15's 0, so car17 equals car15 (car11's law) on those steps.
+  3. **The constants:** ICPT_MIN_KMH 100, ICPT_T_L_S 0.6, ICPT_D_MIN_M 20, ICPT_M0_M 0.3, **ICPT_K_G 2.6**, ICPT_NOSE_RATE 1.0, and ICPT_KAPPA_POINTS 3 (κ_L is the chord to the mean of the points at D/3, 2D/3 and D).
+  4. **`Opponent:interceptSteer`, as §3:**
+     - D = max(20, V × 0.6);
+     - κ_L by the bank chord's own formula, on every row;
+     - P = p + D t̂ + ½ κ_L D² n̂, with t̂ the travel in the car's plane;
+     - m against the line's point and normal at D, then the deadband;
+     - κ* = κ_L − 2m̃/D²;
+     - **steer = −K_S κ\***, with **K_S = V / (2.6 × clamp(gForces.y, 1, 4))**.
+     - **The sign** is the bank feed-forward's (`ff = −K κ`, curvature toward cross(up, t̂)).
+     - **2.6 is P's F1 fit** (`p-l297-weave-P` §5.2: 2.53-2.65 rad/s per unit of 203 on flat rows), not my 1.33. G1 was ruled a pass as a shape check (the librarian, 11:25Z).
+     - The drift loop's target is −K_S κ_L, rate-limited at 1 per s. It is published on 213, where the bank feed-forward was.
+  5. **`profileSteer`:** on the profile (not the pit line) at or over 100 km/h it returns `interceptSteer`'s steer, with the displacement still published on 206. The aim points, `lineTerm`, the PID and the bank feed-forward run only below 100 km/h and on the pit line.
+  6. **`updateSteer`:** when C-I1 steered this step, the drift loop aims at that rate-limited line turn. Zone 1 runs as zone 0 for the gains and the reset, so the gains stay straight with no reset at an entry. 212 still publishes the zone. The lip window (zone 2, frozen) and the flight are unchanged.
+  7. **`runProfileControl`:** a per-step flag, so the nose target restarts from the line's turn after a step C-I1 did not steer (a flight, the lip, under 100 km/h).
+- **Kept:**
+  - the lip window's steer (`lipStep` replaces the steer after `profileSteer`, as before);
+  - the landing recovery's cap and rate, now applied to C-I1's steer, over car15's 2.0 s;
+  - the flight's air control;
+  - the pit exit.
+
+### 8.2 The case (checked; driver repo `C:\Consonance\t180-ai-driver`, branch `c-l297-car17`, commit 3ce15a02d234a857d171301acc353fdbbaab7795 on ba77cae)
+
+- **Case I** (`tools/airtest.js`, sha256 c13e6bed80ed1721).
+  - Its expected values are C-I1's equations, worked in the test from the state and the driver's own ICPT_* constants.
+  - It adds one stub line, `Data.gForces = vec3(0, 1, 0)`, because C-I1 reads it (as the car's `Wheel:update` does) and the harness's Data had none.
+  - The worktree was added at `c-l297\wt` and removed after the commit. The branch stays, unpushed.
+- **The command:** `node <wt>/driver/tools/airtest.js <parts> b-l291\in\pid_v2.lua <B's L-S4 lips profile in b-l291\in\> b-l291\in\ls4ctl-rec --orig c-l297\orig\script_opponent.lua --only I`.
+  - The original is the author's `Source/base/data/script_opponent.lua` at e20c2488, CRLF: sha256 68e7aaff…, equal to build_script.js's ORIGINAL_SHA. `script_helpers.lua` comes from the same commit.
+  - The parts are cut by B's `split_parts.js`. car17's reassemble to e2a7aaa9e6c273e8, and car15's to 992a17829cb1bca1 (B's own).
+
+| row | what it checks | car15 (red first) | car17 |
+|---|---|---|---|
+| I1 | on the line at 40 m/s: steer 0, 213 0 | ok (steer 0) | **ok** |
+| I2 | 2.0 m off: steer = −K_S κ* to 1e-4, toward the line | FAIL (steer −0.0137) | **ok: −0.090812, the law's −0.090812** |
+| I3 | the same, nose 8° off the travel, yawing 20°/s: the same steer to 1e-6 | ok | **ok** |
+| I4 | 0.25 m off (inside 0.3): steer 0 | FAIL (−0.0017) | **ok: 0** |
+| I5 | 2.0 m off at 72 km/h: the old law, not C-I1 | FAIL (no ICPT constants) | **ok: −0.0137, against C-I1's −0.0654** |
+| I6 | on CLO's corner line at 40 m/s: steer = 213 = −K_S κ_L (feed-forward alone), κ_L within 15% of the true mean curvature over D | FAIL (steer −0.0071, 213 0) | **ok: −0.191319 = 213; κ_L 0.012436 against 0.013998 (−11%)** |
+
+- **The totals:** car15 2 passed, 4 failed (`airtestI_car15.out`, 21405bc3ef906499). car17 6 passed, 0 failed (`airtestI_car17.out`, f903fd5b3a1af79f).
+- **I3 does not separate the two laws.** car15's old law also ignores the nose here, because its frame is the travel (`PROFILE_DIR_BLEND`). It stays as a property of C-I1, not a red row.
+- **κ_L reads 11% low on the rising curvature.** The chord to the mean point weights the far end by d², and on a corner still tightening, the miss term picks up the rest. Here that miss stayed inside 0.3 m.
+- **Not exercised by the case** (inferred from the code and the diff only): `updateSteer`'s new drift-loop target in a closed loop. The harness replays states and does not simulate the car.
+- **Case X on car17, not run** (one case was ordered). inferred: its control row ("the line law steers past the cap from the start", over 0.3 in the first 20 steps, 4 m off at 40 m/s) will read red on car17. C-I1 asks 0.1976 there (15.38 × 2 × 3.7 / 576). That row's premise is the old law's size, so it is X's rule to amend by name when the suite runs on car17. It is not a fault of C-I1.
+- **Found in the harness, not fixed** (B's file): CLO's stored `hdg` (90 − θ) mirrors the line's turn. CLO steps z −= sin θ, while `frame(90 − θ)` looks toward +z. Case V builds its states from it. inferred: harmless there, since V reads only zones. My I6 takes its heading from CLO's own segment instead (§8.6).
+
+### 8.3 Registered before car17's run (re-stated on car14's base; default to refuted)
+
+**The bases:**
+- **car15's run** (car17 without C-I1: same physics, same landing recovery, car11's line law) is the comparison base for R3, R4, R5 and the lap, once scored.
+- **car11's 3.24°** (run 11, P §11) is the drop rule's figure, as the chair set it.
+- checked: the baselines on record (`c-l297\intercept\base17.out`, sha256 aa972ceae79ffea7: `node offband.js <rec> any`).
+
+  | run | offset p2p p50 | frequency p50 | blocks |
+  |---|---|---|---|
+  | run 11 (car11) | 1.07 m | 0.75 Hz | 12 |
+  | car14's fit run | 0.70 m | 0.88 Hz | 4 |
+  | run 10 | 0.49 m | 1.13 Hz | 5 |
+
+**The drop rule (the chair's):** car17 is dropped if its nose swing, 2.5-7 Hz median on L-S2 (P's measure for run 11), is worse than car11's **3.24°**.
+
+| # | row, on L-S2 | instrument | pass |
+|---|---|---|---|
+| R2 | nose swing, 2.5-7 Hz | P's run-11 measure (band.js, all blocks) | **p50 ≤ 3.24°** (the drop line; my §5 R2 was ≤ 3.5°, and the chair's rule is tighter), **p90 ≤ 7.0°** |
+| R3 | the course's slow mode | `c-l297\intercept\offband.js <rec> any` | **offset p2p p50 ≤ 0.6 m and frequency p50 ≤ 0.45 Hz** (C-I1's mode 0.375 Hz; run 11 reads 1.07 m at 0.75 Hz) |
+| R4 | apex speeds | P's `score8.js`, LS-5 | at every apex but 5784, **the lowest pass ≥ car15's lowest − 10 km/h** |
+| R5 | holding the line | p206 | **\|p206\| ≤ 3 m on every mode-1 ground frame outside the landing recovery (214 = 0)**; no stuck or put-back that car15's run did not have |
+| L2 | lap 2 at pace 0.70 | the record's lap events | **lap 2 ≤ car15's lap 2 + 1.0 s** (for scale: car14's fit run read 109.188 s, with the fit file) |
+| R1, R3-F1 | the same on F1 | as §5 | only if an F1 run is ordered; as §5, with car11's F1 figure when it exists |
+
+- **R5's change from §5, named:** §5 said "every ground frame in mode 1". car17 carries car15's 2.0 s landing recovery, which caps the steer at 0.25 by design. Its frames are the recovery's to score (B §16), not C-I1's.
+
+**Unwelcome outcomes, in their own words:**
+- **"the chasing is the nose, not the course."** True if R3 passes and the nose swing stays over 3.24° (car17 then dropped). The slow mode would be gone and the twerk left. The next thing is the nose loop itself.
+- **"too slow for the corners."** True if R4, R5 or L2 fails. R2 and R3 are then void on that run: a car off its line weaves for other reasons.
+- **"K_S is wrong on L-S2's banks."** True if R5's misses, or R4's slow apexes, fall on banked rows (|roll| over 10°) while the flat rows hold. P's fit is from F1's flat rows. On banks the plant is clamp(g_y, 1, 4) × 2.6, and that has not been fitted.
+
+### 8.4 For E's run
+
+- **Stage car17 as built.** `stageq.sh` with `c-l297\car17` and `c-l297\car17.sha`, after car16, at WING_1 −5 as car14, with the 0.70 pace sweep file. No fit file.
+- **The CSP log shows no new line for C-I1.** The run reads it from 206 (the offset), 213 (now the drift loop's target, −K_S κ_L, not the bank feed-forward) and 203.
+
+### 8.5 Not done
+
+- Case X and the rest of the suite on car17 (one case was ordered; X's expected red is above).
+- A closed-loop sim of C-I1 on the AI's ground model. The airtest replays states.
+- F1: no run is ordered.
+
+### 8.6 Corrections (mine, in this build)
+
+- **I6's first state was wrong, not the law.** I built the car's heading from CLO's stored `hdg`, which mirrors the turn (§8.2). The car then travelled 0.29 rad off the line, and the 7 m miss gave steer −0.557 against 213 −0.191 (red). `fixI6.js` (e6b90f61ea597bf3) takes the heading from the segment; I6 then read the feed-forward alone. The fault was in the test's geometry, which I can show from CLO's own step.
+- **Two run failures before any figure:** the harness needs the author's `script_helpers.lua` beside the original, and Bash's `[ ]` gate ran once before that file existed. Nothing was scored from them.
+
+BASE: C:\Consonance\lighthouse c9c0b4843
+SOURCES: the chair's 10:42:58Z order; `cards/watch-the-bearing.md` :26-36; the brief at a8dc40cad; car11 `script_opponent.lua` :84-196, :402-404, :436-514, :784-1006, :1610-1660, :1706-1756, `pid_v2.lua`, `car.ini`, `script_turbojet.lua` :129; my `p-l297-steer-diff-C`; `c-l297\intercept\offband.js` and `offband.out`; B's `b-l293\band.js` and `band_zone.out` (run on ls2-run9, ls2-run10); P's `p-l296\score8.js` (run on ls2-run10) and `p-l296-score-P` LS-5; E's records f1split95p, ls2-run9, ls2-run10; for §8: the chair's 11:29:15Z order, P's `p-l297-weave-P` §5 (dd1c7f2), car14, car14.sha, car15 and its `script_opponent.lua`, the author's `script_opponent.lua` and `script_helpers.lua` at e20c2488, B's `split_parts.js`, the driver repo's `tools/airtest.js` at ba77cae and my 3ce15a02d, `b-l291\in\`, `c-l297\` (edit_c17.js, addI.js, fixI6.js, airtestI_*.out, car17.sha), `c-l297\intercept\offband.js` on ls2-run10, ls2-run11 and ls2-run14fit
+NEXT: librarian reads §8 (car17, car17.sha, case I and its registration) now; E stages car17 when car16's run is done; P scores it against §8.3 when its record is in.
