@@ -67,6 +67,10 @@ spring). Run unchanged at each jump's hold, with the ground ending at the lip, i
   7.8-10.6 against 4.1-6.3, but it still reads high on two of three.
 
 **4. The turbine and the stabilizer print as time series.**
+- **WITHDRAWN (§8; 8b9680741, ed6cfe555): this "turbine" line is the CLUTCH CHANNEL, not his override.** His override is the burner,
+  `__EXT_LIGHT_B` on his LB, which 0.1.0 did not record. The clutch channel is his car's corner control (`1 - Data.clutch`,
+  `script_wheelsteerctrlr.lua:187`), which also feeds the turbine through `CORNER_TURBINE_ON_CLUTCH` (`script.lua:46`, `:240`).
+  The figures below are kept, as a print of the clutch channel.
 - **The turbine:** 1 − `car.clutch`, his "Turbine on Clutch".
   - Per frame on the F lines (about 240 per s: 114 frames from 035024's down edge to its up edge, 0.475 s; corrected from 118, §3), and every 0.1 s on the S lines elsewhere.
   - It is in on 72-1,933 samples a file, and every file reaches 1.00.
@@ -78,7 +82,8 @@ spring). Run unchanged at each jump's hold, with the ground ending at the lip, i
   - each file's `setup_ini` reads `na`, because he loaded no tune while the app ran.
 
 **5. The replay fallback carries none of the three.** checked: `acreplay.js` (sha256 79883aab0fb4c0e7) `parseReplay` then `extractCar(rp,
-0)` on copies of both of his L-S1 replays (version 16, 30 ms frames; 7,318 and 2,565 frames of `ohyeah2389_t180_mach6`).
+0)` on copies of both of his L-S1 replays (version 16, 30 ms frames; 7,318 and 2,565 frames of his car; its ID named here before was
+  taken out in §8's commit).
 - extractCar returns position, the wheel quad, tilt, heading, speed, odometer and lap time. It has no input channel.
 - Neither file has the blackbox telemetry tail. Its last 8 bytes are not `BBX1`, and `telemetry` is null.
 - The tail's schema 6 would carry turbine rpm, thrust, afterburner and a switch bitmask, but it is absent from both replays.
@@ -155,7 +160,7 @@ spring). Run unchanged at each jump's hold, with the ground ending at the lip, i
   - the tests, red then green.
 - **Inferred:**
   - that the two unclosed passes were restarts before landing (§6 now checks that each went past the lip);
-  - that `car.clutch` is his pedal, so the turbine pedal is 1 − clutch;
+  - that `car.clutch` is his pedal, so the turbine pedal is 1 − clutch; **WITHDRAWN** (§8): the clutch is unbound, the override is LB;
   - that B's band is not his car's.
 - **Not measured:**
   - what the car's own charge was. The app cannot see it; it is computed from the buttons by the law above.
@@ -247,6 +252,20 @@ a J line, F lines or a measured kick.
 
 His word (04:17) settles the input: the clutch axis is his turbine override, so the override is 1 − clutch, as in §0.4. No app change.
 
+**WITHDRAWN (§8): "the override is 1 − clutch". Below, "override" means the CLUTCH CHANNEL, not his override.** The 04:17 reading was
+corrected by the librarian (8b9680741) and settled by the chair (ed6cfe555). His 04:37: "I use LB for the TURBINE OVERRIDE, the turbine
+override is different than the corner control".
+- checked, his car's repo `b-l286car` at origin/main 931d883: `script.lua:232-237`: while the burner (`__EXT_LIGHT_B`) is down
+  with the fuel pump on, the turbine target is 1, and the afterburner's is 1 once the turbine passes 0.9.
+  `script_wheelsteerctrlr.lua:187`: `cornerControl = (1 - Data.clutch)`. `script.lua:46` reads `CORNER_TURBINE_ON_CLUTCH`, and `:240`
+  gives the clutch channel its own afterburner when it is set and the clutch factor passes 0.95.
+- The app did not record LB, so his override timing is not in these files. Every "override" column and claim below is the clutch
+  channel, and every turbine target is what the clutch channel and the gas would give, not what his LB did. The law below is from
+  his installed v0.12.0 extract; origin/main's lines differ in number and add `wheelsteer`'s ground multiplier.
+- The gas prints stand as prints of the gas. The text below is left as it was written.
+- **Named, not resolved:** the clutch channel dips below 1 on the run-ups (8,937 F frames, §6), against his word that he "didnt press
+  RB". The files cannot say what moved it.
+
 **His car's turbine law.** checked: copies in `p-l296i\car\` of his extract's `script.lua` (sha256 9dd5504be0da2e6f), `car_config.lua`
 (36c4604530855aba), `script_turbojet.lua` (35d93a5abbf097df) and `script_helpers.lua` (0dc1fddf8f1f061b). His setups were not opened.
 - `script.lua:172-175`, with `mapRange` clamped (`script_helpers.lua:10-20`):
@@ -291,7 +310,8 @@ the afterburner target and pitch. Touchdown is the app's own `land.t`, lip_t + f
   040223 holds it from 1.456 s to touchdown and lands at −41.6°. 040110's only pulse ends at 0.265 s, and it lands at −6.9°.
   inferred: nothing here separates the turbine's push from the landing's slope or the stabilizer. B reads the landing.
 
-**The contradiction, named, not resolved.**
+**The contradiction, named, not resolved.** WITHDRAWN with the override reading above: the frames hold no override, so they cannot
+speak against his 03:40 words. 0.2.0 records LB (§8).
 - At 03:40 he said he uses the turbine in the air to bring the nose down.
 - The override (his turbine control) was in only on the run-up, 1.45-0.89 s before the lip (§0.4), and is out on every frame of every
   flight.
@@ -303,4 +323,76 @@ the afterburner target and pitch. Touchdown is the app's own `land.t`, lip_t + f
 **His 95% landing is not marked yet.** B has not named its pass. checked: `p-l296-landing-B_2026-12-05.md` at HEAD ff9a2b51e names no
 session. The row gets marked when B names it.
 
-NEXT: librarian reads this when the ring lands; the chair rules whether the reader moves into the driver repo's `practice/tools` beside the app, and whether the app's flush-on-close change goes to him
+
+## 8. LB recorded (the chair's 10:35 order: the recorder gains his override button; TIER prove it, install)
+
+His words (04:34): "you have to see the turbine override i did, and try find similar timings for it to pitch the nose down".
+The librarian's correction (8b9680741): his override is `__EXT_LIGHT_B` on pad LB, the burner; the clutch is unbound. §0.4, §4 and §7
+now mark the clutch reading WITHDRAWN, and keep its text.
+
+**The change: jump practice 0.2.0.** In the AI-driver repo, my worktree `C:consonance-scratchp-l296iwt` (branch `p-l296-lb`),
+commit **a8e4b98** on base c5d94cd, not pushed. Five files: `practice/jump_practice/jump_practice.lua`, `manifest.ini`,
+`practice/README.md`, `practice/tools/jumpapp.test.js` (new) and `CHANGELOG.md`.
+- checked: his car's `script_controls.lua:17-18` (B's extract, `b-l286acdinstalled_data`) reads `burner =
+  ac.ControlButton("__EXT_LIGHT_B")` and `fuelPump = ac.ControlButton("__EXT_LIGHT_TURBINE_FUELPUMP")`; `script.lua:178-183` sets the
+  turbine target to 1 while the burner is down (with the fuel pump on), and the afterburner once the turbine passes 0.9.
+- **Burner = bit 32, fuel pump = bit 64**, read like the jacks: `B` edges named `burner` and `fuelpump`, the `btn` mask on every `S`
+  and `F` line, and four new `J` columns at the END (`burner_down,burner_up,fuelpump_down,fuelpump_up`), so columns 1-41 keep
+  their places (flight_s stays $22 in awk). The `buttons` header names both bindings.
+- **The flush-on-close fix.** A flight still in the air when the session ends is written: its kept run-up frames and air frames as `F`
+  lines, then `H unclosed_flight lip_t … last_t … frames … why …` (`restart`, `session N`, `off` or `close`). No `J`: it never
+  landed. On unload (`ac.onRelease`) the file is saved at once with `io.save`; on the other paths with `io.saveAsync` as before.
+  - checked: the SDK (`lua-sdk/ac_apps/lib.lua:4705`) says of onRelease: "if Assetto Corsa would crash or just close rapidly, it would
+    not be called". inferred: a hard close of AC can still lose the last 10 s. The restart in the air, which cost 035620 and 040351
+    their frames (§6), goes through onSessionStart, which the test drives.
+
+**Proved on a synthetic session.** `jumpapp.test.js` runs the WHOLE app under LuaJIT (OBS's `lua51.dll` via `harness/tools/luarun.ps1`)
+with the CSP SDK stubbed, on flat ground with no track. Its stub's `io.saveAsync` lands only at the next update, so a write on
+unload by saveAsync never lands. The session: fuel pump 0.2-0.45 s; LB 0.5-1.4 s on the run-up and 1.9-2.1 s in the first flight;
+all four 1.0-1.6 s; LB 3.7-3.9 s and 4.2-4.4 s around a second take-off, restarted in the air at 4.6 s; a third take-off, unloaded
+in the air at 6.5 s. Two more runs: the off switch and the window's checkbox in the air.
+- checked, red first: `node --test practice/tools/jumpapp.test.js` with 0.1.0 put back in the worktree (`git show c5d94cd:…`) →
+  **12 tests, 2 pass, 10 fail** (`p-l296ilb-red.out`). The 2 that pass are guards (two files on a restart; no `unclosed_flight` on a
+  landed flight).
+- checked: on 0.2.0, `node --test practice/tools/jumpapp.test.js practice/tools/jumps693.test.js` → **22 tests, 19 pass, 0 fail,
+  3 skipped** (`lb-green.out`). The 3 skipped are jumps693's recorded-data tests: their fixtures are on D, not L, as before.
+- checked: `node lbmut.js <worktree>` (`p-l296ilbmut.js`, under the heavy-run lock, a baseline green run first) → 15 mutants of the
+  change, **applied 15 / caught 15 / NOT APPLIED 0**, the app restored byte-equal (sha256 02bf812daf287569…) (`lbmut.out`).
+- **Ran while AC was up.** The test runs and mutants are LuaJIT and node only, a few seconds each, run while acs.exe = 1 (E's queue).
+  Nothing touched AC's folders then.
+
+**Corrections, mine, this section:**
+- My first mutant run read applied 15 / caught 13: two survivors, the run-up frames of an unclosed flight and the window's off path.
+  Two tests were added for them (the run-up frames continuous to the restart, with LB on the run-up; the checkbox in the air).
+- My second mutant run read caught 15 of 15, but the test file did not load (a quote I broke), so every mutant "failed" for that.
+  Discarded; the harness now refuses to run mutants unless the unmutated app is green first.
+- §0.5's replay line named his car by its ID, which carries his handle. It came in with my 5b5787d6e, which origin/main already holds;
+  it is taken out of this file here. The history keeps it, and other committed room files carry the same ID. That is the chair's to
+  rule, not mine.
+
+**Installed** at 10:50:05Z (04:50 local) by `p-l296iinstall-lb.sh`, into `assettocorsa/apps/lua/jump_practice/` in the Steam folder on C:.
+- The gate, the chair's 10:48 order: `tasklist | grep -i -c acs.exe` = 0 AND `C:consonance-scratche-ls2RUN-IN-PROGRESS.txt` absent,
+  held over three looks 2 s apart, and looked at again right before each copy. checked: `install-lb.out` → "gap at 2026-12-05T10:50:03Z:
+  acs.exe 0, RUN-IN-PROGRESS absent".
+- My first watcher (started on the 10:35 order) gated on acs.exe alone. I stopped it at the 10:48 order before it installed anything:
+  at that moment acs.exe read 0 while E's RUN-IN-PROGRESS.txt ("ls2-run10b … do not install into AC") was present, so it would have
+  installed inside E's run. checked: the installed file was still d259575a… after the stop.
+- Each file was copied to `<name>.tmp-lb` and renamed over the old one; the old files are kept beside them as `.pre-lb`.
+- checked: `sha256sum` in the installed folder after the install:
+
+| file | sha256 |
+|---|---|
+| `jump_practice.lua` (0.2.0) | **02bf812daf287569ab7bd63c3e0bf45df158ab8e31993a0a7b823610b9671600**, equal to the worktree file and to a8e4b98's blob |
+| `manifest.ini` | 9efe4a67d69a01dcdb86a1b8a60804289c68afba86fccb74ba2c74815da3e426, equal to the worktree's |
+| `jump_practice.lua.pre-lb` (0.1.0) | d259575a46d72d243f7efca79913047528255ceea109290b3bb533b5f470b1a5 |
+| `manifest.ini.pre-lb` | bb990807badcefd3e3915533bf1bc83dd69a2a171884d6226816757428d2919c |
+
+- **To undo:** rename the two `.pre-lb` files back over the new ones, with AC closed.
+- **Not run in AC.** inferred: until he drives with it, it is unseen in AC whether `ac.ControlButton('__EXT_LIGHT_B')` reads his LB as
+  his car's script does (the jack buttons read that way on 0.1.0, §1), and whether `ac.onRelease` runs when he quits. His next
+  recording answers both: its `buttons` header, `burner` B lines, and an `unclosed_flight` line if he restarts in the air.
+- E's restore: E snapshots AC at a run's start and restores it after. Installed after run 10b's restore (its file was gone at 10:50:03Z),
+  so a later snapshot holds 0.2.0. If a restore ever moves it out, running the script again reinstalls it, behind the same gate; it keeps
+  any unknown file it finds as `.pre-lb.<sha8>`.
+
+NEXT: librarian reads §8 "LB recorded" when this ring lands; P scores run 10 against B's registered rows next, as §9 of this file, and rings again when it is written
