@@ -342,3 +342,6 @@ stay on the laptop only. State: `loop/handoff_t180_2026-12-02-L.md`, "2026-12-03
     - Kalaria et al., arXiv 2412.08855 (near-potential functions, real-time, beat IBR in most cases);
     - Prignoli et al., arXiv 2508.20203 (IBR in real time on 1:10 cars head to head). The caveat noted there: IBR's convergence is not guaranteed in general.
   - **A disagreement, named:** `research/t180_driver_reacts_to_other_cars_2026-12-03.md` §D rule 1 is "only the car behind moves", with no mutual change. His idea is that both cars change. Settled when the field is planned; the solo car comes first (his 04:28).
+- **2026-12-05 04:49 (L), his words, watching run 10b:** "most recent run, the last landing looked good, but some how clipped the ground or something, idk but its not jump jacking i nootice, still has the higher aero"
+  - Checked in the CSP logs: the jack **does fire** on every pass, 4 of 4 in run 10 and 3 of 3 in 10b. It is held 1.09 s and released 0.045-0.049 s before the lip. But on the AI copy's 0.51 m rod its kick is about 3.9 m/s against his 6.9-9.0 (B §11.7), so to his eye it reads as no jack. car14 (v0.12.0's 1.2 m rod) addresses it.
+  - "Higher aero": runs 10/10b fly at WING_1 4; he runs −5. car14's fit run is at his −5.
