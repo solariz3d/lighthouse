@@ -2,7 +2,7 @@
   "_": "Exemption list for portable-paths.js. Every entry is a site that EXISTS today. A site not listed here fails the guard. Removing a site from the code and re-running --update is always welcome; adding one requires a deliberate --update and shows up in the diff.",
   "generated_by": "node consonance/tools/portable-paths.js --update",
   "counts": {
-    "BENIGN-TEST": 437,
+    "BENIGN-TEST": 441,
     "BENIGN-FIXTURE": 15,
     "REVIEW": 8,
     "DISGUISED": 15,
@@ -10,8 +10,8 @@
     "FATAL-USER": 7,
     "FATAL-DEFAULT": 8,
     "FATAL-TEST-READ": 2,
-    "BENIGN-RECORD": 2,
-    "FATAL-SHIPPED-INSTRUCTION": 1
+    "FATAL-SHIPPED-INSTRUCTION": 6,
+    "BENIGN-RECORD": 2
   },
   "sites": [
     {
@@ -1436,6 +1436,13 @@
       "key": "consonance/hooks/sources-gate.test.js\u0000test('D214 SPELLING: the guidance says ONE thing (repo-relative or C:\\\\ for items, a repo-relative pointer), and a /c/ item still matches a call spelled either way', () => {\u0000#1"
     },
     {
+      "file": "consonance/hooks/tier-gate.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "for (const body of ['- CM reads the sizes the app writes (src/export/trackfiles.js:179-194)', 'BASE: C:/t180 2406936 (src/export/layouts.js:76-77)',",
+      "key": "consonance/hooks/tier-gate.test.js\u0000for (const body of ['- CM reads the sizes the app writes (src/export/trackfiles.js:179-194)', 'BASE: C:/t180 2406936 (src/export/layouts.js:76-77)',\u0000#1"
+    },
+    {
       "file": "consonance/import-instance.ps1",
       "detector": "DRIVE",
       "verdict": "REVIEW",
@@ -1959,6 +1966,27 @@
       "verdict": "BENIGN-TEST",
       "text": "let ring = \"hand-back at exo_memory/handback/p.md\\nBASE: C:/w/t180 a6af8cf\\nBASE: C:/w/lh e80b2af7\\nNEXT: librarian x\";",
       "key": "consonance/src-tauri/src/mcp.rs\u0000let ring = \"hand-back at exo_memory/handback/p.md\\nBASE: C:/w/t180 a6af8cf\\nBASE: C:/w/lh e80b2af7\\nNEXT: librarian x\";\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/native_door.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "file(r\"C:\\Users\\x\\inbox\", TOKEN),",
+      "key": "consonance/src-tauri/src/native_door.rs\u0000file(r\"C:\\Users\\x\\inbox\", TOKEN),\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/native_door.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let data = Path::new(r\"C:\\Consonance\\data\");",
+      "key": "consonance/src-tauri/src/native_door.rs\u0000let data = Path::new(r\"C:\\Consonance\\data\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/native_door.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let data = Path::new(r\"C:\\Consonance\\data\");",
+      "key": "consonance/src-tauri/src/native_door.rs\u0000let data = Path::new(r\"C:\\Consonance\\data\");\u0000#2"
     },
     {
       "file": "consonance/src-tauri/src/sync_launch.rs",
@@ -3420,6 +3448,27 @@
       "why": "L062 R-C3 (C, 2026-09-21), carrying A's argument (exo_memory/handback/p-l060-ch4-A_2026-09-21.md §2): the path resolves on both machines (letters.json exists under the same data dir on L and D), so the finding is about the line's FORM, not a wrong instruction. The file is a dated record master (librarian, 397e29c) and is CH-4 frozen (B, 043d78b), so it is not rewritten. Verdict left FATAL deliberately: exempted, NOT fixed. NOTE: --update rewrites every row from live sites as {file,detector,verdict,text,key} and will DROP this field."
     },
     {
+      "file": "exo_memory/research/ac_setups_for_ai_cars_2026-12-03.md",
+      "detector": "DRIVE",
+      "verdict": "FATAL-SHIPPED-INSTRUCTION",
+      "text": "- read: the shape on this laptop, `C:\\Users\\zackn\\OneDrive\\Documents\\Assetto Corsa\\setups\\`: 12 car folders, 45 files, 56 track folders at depth 2. Every file is `setups/<car folder>/<track folder>/<name>.ini`, usually with a same-named `.sp` beside it (19+2+3 `.ini`, 16+2+3 `.sp` in the counted names). Track folder `generic` is the any-track slot (e.g. `abarth500/generic/last.ini`); `last.ini` is the auto-saved last setup.",
+      "key": "exo_memory/research/ac_setups_for_ai_cars_2026-12-03.md\u0000- read: the shape on this laptop, `C:\\Users\\zackn\\OneDrive\\Documents\\Assetto Corsa\\setups\\`: 12 car folders, 45 files, 56 track folders at depth 2. Every file is `setups/<car folder>/<track folder>/<name>.ini`, usually with a same-named `.sp` beside it (19+2+3 `.ini`, 16+2+3 `.sp` in the counted names). Track folder `generic` is the any-track slot (e.g. `abarth500/generic/last.ini`); `last.ini` is the auto-saved last setup.\u0000#1"
+    },
+    {
+      "file": "exo_memory/research/builder_ci_cloud_shards_2026-12-03.md",
+      "detector": "DRIVE",
+      "verdict": "FATAL-SHIPPED-INSTRUCTION",
+      "text": "`C:\\Users\\zackn\\AppData\\Local\\Temp\\claude\\0d67fc0e125090b2\\0c0c0c0b-0000-4000-8000-00000000115b\\scratchpad\\ci\\` and `...\\scratchpad\\tools\\`.",
+      "key": "exo_memory/research/builder_ci_cloud_shards_2026-12-03.md\u0000`C:\\Users\\zackn\\AppData\\Local\\Temp\\claude\\0d67fc0e125090b2\\0c0c0c0b-0000-4000-8000-00000000115b\\scratchpad\\ci\\` and `...\\scratchpad\\tools\\`.\u0000#1"
+    },
+    {
+      "file": "exo_memory/research/room_built_inventory_2026-12-02.md",
+      "detector": "DRIVE",
+      "verdict": "FATAL-SHIPPED-INSTRUCTION",
+      "text": "- `cat C:\\Users\\zackn\\.claude\\settings.json` (what is registered **on this machine**). Also",
+      "key": "exo_memory/research/room_built_inventory_2026-12-02.md\u0000- `cat C:\\Users\\zackn\\.claude\\settings.json` (what is registered **on this machine**). Also\u0000#1"
+    },
+    {
       "file": "exo_memory/research/stomp_recordings_and_sonniss_licence_read_2026-11-13.md",
       "detector": "DRIVE",
       "verdict": "BENIGN-RECORD",
@@ -3434,6 +3483,20 @@
       "text": "I found no ready-made heavy-foot take set under a licence you allow; the closest are a CC0 wet-towel floor-hit pack and some rock and body impacts in the Sonniss GDC bundles. Everything is downloaded into `C:\\Users\\zackn\\Downloads\\dz3-sound-data\\stomp2_candidates\\` (27 MB, 98 files). I could not listen to anything, so \"fits a monster foot\" is not judged.",
       "key": "exo_memory/research/stomp_recordings_and_sonniss_licence_read_2026-11-13.md\u0000I found no ready-made heavy-foot take set under a licence you allow; the closest are a CC0 wet-towel floor-hit pack and some rock and body impacts in the Sonniss GDC bundles. Everything is downloaded into `C:\\Users\\zackn\\Downloads\\dz3-sound-data\\stomp2_candidates\\` (27 MB, 98 files). I could not listen to anything, so \"fits a monster foot\" is not judged.\u0000#1",
       "why": "Ruled by the librarian, 2026-11-13 (the chair at 20:39Z; pane P baselined it): a record of where downloaded sound files sit on L, outside the repo; a location record, not an instruction. The note is pane E's (48567b23) and is not edited."
+    },
+    {
+      "file": "exo_memory/research/t180_driver_reacts_to_other_cars_2026-12-03.md",
+      "detector": "DRIVE",
+      "verdict": "FATAL-SHIPPED-INSTRUCTION",
+      "text": "Marks: **read:** = opened at the cited file:line or URL. **inferred:** = reasoning or arithmetic, not checked in AC. No car code was opened or is quoted here; the driver is described only from the task's own words. `SDK/` = `C:\\Program Files (x86)\\Steam\\steamapps\\common\\assettocorsa\\extension\\internal\\lua-sdk\\`; unless another file is named, line numbers are in `SDK/ac_car_cphys/lib.lua` (9,263 lines). Hand-backs and research are under `exo_memory/`. Nothing was run in AC.",
+      "key": "exo_memory/research/t180_driver_reacts_to_other_cars_2026-12-03.md\u0000Marks: **read:** = opened at the cited file:line or URL. **inferred:** = reasoning or arithmetic, not checked in AC. No car code was opened or is quoted here; the driver is described only from the task's own words. `SDK/` = `C:\\Program Files (x86)\\Steam\\steamapps\\common\\assettocorsa\\extension\\internal\\lua-sdk\\`; unless another file is named, line numbers are in `SDK/ac_car_cphys/lib.lua` (9,263 lines). Hand-backs and research are under `exo_memory/`. Nothing was run in AC.\u0000#1"
+    },
+    {
+      "file": "exo_memory/research/t180_driver_reads_geometry_at_runtime_2026-12-03.md",
+      "detector": "DRIVE",
+      "verdict": "FATAL-SHIPPED-INSTRUCTION",
+      "text": "Marks: **read:** = opened at the cited file:line. **inferred:** = reasoning or arithmetic, not checked in AC. No car code was opened or is quoted here. The SDK is `C:\\Program Files (x86)\\Steam\\steamapps\\common\\assettocorsa\\extension\\internal\\lua-sdk\\` (below `SDK/`). The builder is `C:\\Users\\zackn\\Downloads\\t180-track-builder` at `origin/d691-speed-profile-a` (below `speedprofile.js`; the task named `src/export/limits.js`, but on that branch the file is `src/validate/limits.js`). Hand-backs are under `exo_memory/handback/`.",
+      "key": "exo_memory/research/t180_driver_reads_geometry_at_runtime_2026-12-03.md\u0000Marks: **read:** = opened at the cited file:line. **inferred:** = reasoning or arithmetic, not checked in AC. No car code was opened or is quoted here. The SDK is `C:\\Program Files (x86)\\Steam\\steamapps\\common\\assettocorsa\\extension\\internal\\lua-sdk\\` (below `SDK/`). The builder is `C:\\Users\\zackn\\Downloads\\t180-track-builder` at `origin/d691-speed-profile-a` (below `speedprofile.js`; the task named `src/export/limits.js`, but on that branch the file is `src/validate/limits.js`). Hand-backs are under `exo_memory/handback/`.\u0000#1"
     },
     {
       "file": "jev/test/config.test.js",
