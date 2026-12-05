@@ -35,3 +35,6 @@ Build: the app keeps the address table and every gate, and native carries only t
 
 ## D must apply
 Any settings or launch change goes into tonight's lighthouse handoff under "D must apply", in the same turn.
+
+## Added 06:0x, his words (06:04-06:05): "if a new msg is sent, there is no queue, it auto stops work of the newest prompt if things had changed" / "for the newest prompt i meant"
+The build includes: **a newer order from the chair to a busy pane supersedes the one it is working on.** Whether by native mid-turn delivery (picked up at the next tool step, if A's probe shows it) or by the L295 Esc path, it is delivered at once, never queued. The pane states what it stopped and what state it left (a merge, a commit, a push, an AC run) before it takes the new order. L295's merge/push guard and the draft guard stay. Hand-backs and notices are not orders and keep today's path. Row: a second order to a busy pane is acted on within 10 s, and the first order's work stops with a "stopped at" line.
