@@ -1,5 +1,10 @@
 # What Survives the Gap
 
+> **Newest text (added 2026-12-05):** the essay was revised on 2026-11-07. Read
+> `What_Survives_the_Gap_2026-11-07.pdf` (26 pages, about 13,700 words); its source is
+> `MANUSCRIPT_2026-11-07.html`. The files named below are the September version and are kept as they were.
+> `sections/` is also the September text.
+
 Draft essay for the AI Philosophy Competition (deadline 31 October 2026), written in the Third
 Place with the keeper, 2026-09-07.
 
