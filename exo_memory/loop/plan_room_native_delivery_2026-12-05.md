@@ -348,3 +348,28 @@ The answer is §6. §5, the probe as registered, was committed at 34b3b36db (05:
   - Stage 3's first seat should be watched for exactly that before a second is switched.
   - I found no setting that changes the framing. None was searched beyond the docs read in §3.
 - **Not probed:** an AskUserQuestion or plan-approval dialog in a bypass seat (the dialogs a room seat can actually show), and the bypass seat's approval prompt for a held peer message. Only a default-mode permission prompt was opened.
+
+### 10.3 The chair's HOLD (sent 12:18:05Z, delivered 12:27:25Z, held 560 s): what ran before it and after it
+
+**The HOLD reached this pane after every run had ended** and after the results were committed (6cd464718) and rung. Nothing was running when it arrived, so it stopped nothing. In order, against the hold's send time (start → kill, UTC, from each run's `probe-log.jsonl`):
+
+| run | start → kill | against the HOLD |
+|---|---|---|
+| tui-draft-now | 12:15:40 → 12:16:26 | before |
+| tui-draft-now-2 | 12:17:04 → 12:17:48 | before |
+| tui-draft-next-2 | 12:17:48 → 12:18:34 | **the case in progress at 12:18:05**: the one the HOLD lets finish |
+| tui-draft-now-3 | 12:18:54 → 12:19:38 | after: started after the HOLD was sent |
+| tui-draft-next-3 | 12:20:05 → 12:20:51 | after |
+| tui-dialog-3 (void, no prompt) | 12:20:51 → 12:21:47 | after |
+| tui-dialog-4 | 12:22:19 → 12:23:12 | after |
+| tui-dialog-plain-5 | 12:23:35 → 12:24:31 | after |
+| tui-dialog-5 | 12:24:32 → 12:25:24 | after |
+
+- **So six runs started after the HOLD was sent, because it had not yet reached me.** Had it arrived on time, the record would stop at Q1 with three `now` and one plain draft run. Q2 and Q3 would be unrun, and §10.1's Q2 result (`now` denies an open prompt) would not exist.
+- Those six runs are filed as they ran. Whether to count them is the chair's ruling.
+- **Not run after the HOLD's delivery:** nothing. No case was started, and none is open.
+- **Processes, checked at 12:27Z:**
+  - `Get-CimInstance Win32_Process` whose command line names `a-l299` or `tui_probe` → 0.
+  - `Get-Process tui_probe` → 0.
+  - The nine receivers' pids → 0 each (§10.1).
+  - The 9 `claude.exe` still running are live seats; none was started by this probe.
