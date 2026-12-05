@@ -1,0 +1,3 @@
+frames 32159
+203 on k_g:               slope -8.62 m, r -0.838
+203 on (k_g v^2 - g_s)/v: slope -0.1329 s, r -0.830

@@ -1,0 +1,10 @@
+caught       apply before the checks end: FAIL row 2 moves by (0.5, -0.25, 1)
+caught       air rows allowed: FAIL an air row is refused
+caught       no twice check: FAIL a row given twice is refused
+caught       MAX at or over: FAIL an offset of exactly MAX_M is applied
+caught       row 0 allowed: FAIL row 0 is refused, and row 2 before it is not applied
+caught       dy into y not applied: FAIL row 2 moves by (0.5, -0.25, 1)
+caught       fractional rows: FAIL a row that is not a whole number is refused
+caught       hook after the target: FAIL the hook runs after the profile is set and before the target and the corner entries
+caught       refusal not warned: FAIL a refused file is warned, and logged when absent
+applied 9 / caught 9 / NOT APPLIED 0

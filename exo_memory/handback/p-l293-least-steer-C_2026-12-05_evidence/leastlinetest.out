@@ -1,0 +1,25 @@
+  ok   a good file applies its two rows: 2 (undefined)
+  ok   row 2 moves by (0.5, -0.25, 1): [2.5,9.75,-1]
+  ok   row 5 moves by (-1, 0, 2): [4,10,-3]
+  ok   rows 1, 3, 4 and 6 stay
+  ok   CRLF and a trailing blank line: 1 undefined
+  ok   a wrong header is refused: null / header is not "row,dx,dy,dz"
+  ok   a line of 3 fields is refused: null / line 2: 3 fields, 4 expected
+  ok   a line of 5 fields is refused: null / line 2: 5 fields, 4 expected
+  ok   a field that is not a number is refused: null / line 2: field 3 is not a number
+  ok   a row that is not a whole number is refused: null / line 2: the row is not a whole number
+  ok   an empty file is refused: null / empty file
+  ok   a header and no rows is refused: null / no rows
+  ok   row 0 is refused, and row 2 before it is not applied: undefined / row 0 is outside the profile (1 to 6)
+  ok   row 7 of 6 is refused: undefined / row 7 is outside the profile (1 to 6)
+  ok   a row given twice is refused: undefined / row 2 is given twice
+  ok   an air row is refused: undefined / row 4 is an air row
+  ok   MAX_M is 8 m: 8
+  ok   an offset over MAX_M is refused: undefined / row 2 moves 8.00 m, over 8
+  ok   an offset of exactly MAX_M is applied: 1 undefined
+  ok   the module is required once: 20738
+  ok   the hook runs once: 39716
+  ok   the hook runs after the profile is set and before the target and the corner entries: 39695 < 39716 < 40393, 40530
+  ok   the hook reads t180_line_<track id>.csv from the car data: found
+  ok   a refused file is warned, and logged when absent
+all checks pass
