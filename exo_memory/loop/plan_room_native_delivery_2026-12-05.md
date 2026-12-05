@@ -4,9 +4,134 @@ The chair's L299 order, 11:43:51Z. TIER: check it. BASE: room main 098a847f9. Pa
 
 **His words:** `exo_memory/briefs/lighthouse_the_room.md`:662 (05:39). He believed the 12-02 switch to native messaging was built. It was approved, then ruled against and not built (:662, citing `handback/p-l277-native-A_2026-12-02.md`).
 
-The answer is §6. This section, §5 (the probe as registered), was written and committed before the probe ran.
+The answer is §6. §5, the probe as registered, was committed at 34b3b36db (05:58:08 local), before the probe ran. P7 was added at 42727296d (06:04:55), also before it ran. §0-§4 and §6-§9 were written after.
 
-## 5. The probe, registered before it runs
+## 0. The answer, short
+
+**Partly switch, later and in stages. Not now.** The registered rule is met (§6), but three conditions come first (§7).
+
+**What native would carry:** only the final write, the message into a seat. It goes into the seat's own inbox pipe, posted by the app with that seat's token. It would replace the paste, Enter and screen-read in `deliver`.
+
+**What stays in the app:** everything that decides, i.e. the address table, the ring gates, the owed hand-back, the inbox and its withdraw, and the STOP/HOLD rule.
+
+**What closes the side door:** a deny rule for `SendMessage` and `ListAgents` in every seat's settings. That is a sending-side control. `crossSessionInbound` cannot do it, because P3 and P4 show `refuse` and `hold` stop the app too.
+
+**Native does NOT fix tonight's failure by itself:**
+- Tonight's 262 s was the app's own gate holding the message until the pane read Ready. It was not the paste.
+- A native message, like a paste written mid-turn, is read at the seat's next tool boundary. It never cuts a running tool (P1, P2).
+- For STOP and HOLD, L295's Esc stays. It is the only path here that cuts a running tool: 1,737 ms in L295 probe (ii).
+
+**What native adds:**
+- It never touches the composer, so his draft is safe by construction (D074).
+- It needs no screen read to deliver.
+- A hold or a drop is its own event in the seat's stream. It does not have to be inferred from the screen (P4).
+
+## 1. Tonight's failure, from the record
+
+**Sources:**
+- `loop/packet_room_interrupt_busy_pane_2026-12-05.md`:12-13 and :29;
+- `handback/p-l294-landing-A_2026-12-05.md`;
+- my own L294 run.
+
+**The push HOLD:**
+- The librarian's push hold to A was "sent 08:02:57Z, held 262 s by the queue, and delivered 08:07:19Z. A had pushed origin main 8ef57dc57 at 08:05:54Z" (packet :13).
+- The holding was done by the app's gate: `gate_or_queue` queues while the pane is not Ready, and `drain_inboxes` delivers when it is (`MAP.md`, the delivery rows).
+
+**C's pause:**
+- "The pause reached C queued behind its turn; C built to 01:07" (packet :12), about 13 min late (packet :29).
+
+**The cause both share:**
+- inferred: the room delivers only between turns, by its own rule. Its reason was paste safety: a paste into a busy pane could land in his draft, and the screen read is unreliable mid-turn.
+- Neither message failed to deliver. Both were held on purpose.
+
+## 2. Where L295's Esc interrupt landed
+
+**What was built:** STOP/HOLD from the chair or the librarian, sent to a busy pane, gets one Esc, a settle of up to 3 s, then the normal paste. It waits if his draft is in the composer.
+- Source: `handback/p-l295-interrupt-A_2026-12-05.md`.
+- It was merged at 252d8f68e and pushed at 857e9cc02 (`handback/p-l295-land-A_2026-12-05.md`:7, :77).
+- The exe was built 03:29:14 local (`p-l295-land-A`:9).
+
+**It is not running.**
+- checked: `Get-Process consonance` → StartTime 2026-12-05 2:50:36 AM, path `C:\build\lighthouse-target\release\consonance.exe`. That is 39 min before that file was rebuilt at 03:29:14.
+- So the running app is the L294 build (02:00:14, sha256 b930854e2304690e). On disk it now sits beside the new exe as `consonance.exe.running-before-l295` (`p-l295-land-A`:12).
+- checked: `grep -c "INTERRUPT -> \|STOP WAITING\|DeliveredFromQueue" C:\Consonance\data\board.jsonl` → 3. All three are transcript rows quoting my own hand-backs, not app rows.
+- **The L295 live probe owed at his restart has not run.** Tonight's "within 5 s" is still unmeasured on the live room.
+
+## 3. The docs of the installed version, verbatim
+
+**The version:** checked, `claude --version` → **2.1.337 (Claude Code)**. The librarian named 2.1.334, which was 12-02's version (`p-l277-native-A` §1).
+
+**How the docs were read:** by a fetch agent this turn, with verbatim quotes. I have no page fetch.
+- Pages: https://code.claude.com/docs/en/cross-session-messaging.md (read whole, no truncation) and https://code.claude.com/docs/en/settings-reference.md (the `crossSessionInbound` and `dialogExpiry` sections).
+- The changelog could be quoted only in fragments of 125 characters (the agent's tool limit).
+
+**Delivery, busy or idle** (cross-session-messaging, "Message delivery"):
+> "The receiving Claude reads the message between tool calls during an active turn."
+> "When the receiving session is idle, Claude Code starts a new turn with the message."
+> "A held message reaches Claude only when you approve it or a later mode or settings change allows it."
+
+**Inbound control** (settings-reference, `crossSessionInbound`):
+> "Choose what this session does with messages arriving from your other Claude Code sessions. When no value applies, Claude Code decides per message from the two sessions' permission-mode classes."
+> "`"accept"`: Claude Code delivers the message to Claude; `"hold"`: Claude Code shows a notice for the message without delivering it; `"refuse"`: Claude Code drops the message"
+> "Claude Code reads managed settings first, then the `--settings` flag, then user settings, and applies the first value found. `refuse` is stricter than `hold`, and `hold` is stricter than `accept`."
+
+**The unset rule** (cross-session-messaging, "Control inbound messages"):
+> "The receiving session bypasses permission prompts: Claude Code holds each message for your approval. It delivers one only when the sending session identifies itself as also bypassing."
+
+**Sending is a separate control** (cross-session-messaging, "Turn off cross-session messaging"):
+> "Receiving and sending are separate controls, so turn off whichever direction you need, or both. Use `crossSessionInbound` for messages that arrive, and permission rules for what Claude here can send or list"
+> "**Stop sending and listing**: add permission deny rules naming `SendMessage` and `ListAgents`. Both take the bare tool name with no specifier."
+> "Denying `SendMessage` also removes messaging to subagents and agent-team teammates, since the same tool serves both."
+
+**A process posting into a session** (cross-session-messaging, "The session's inbox socket"):
+> "Claude Code exports it to hooks and Bash commands as the `CLAUDE_CODE_MESSAGING_SOCKET` environment variable."
+> "Alongside the socket's path, Claude Code exports a per-session token as `CLAUDE_CODE_MESSAGING_TOKEN`."
+> "**Native Windows**: the line is required. Claude Code closes any connection whose first line isn't a valid auth line and delivers nothing from that connection."
+> "**Own-child messages**: when no `crossSessionInbound` value applies, Claude Code delivers a message it verifies came from the session's own child processes, such as a hook or Bash command posting back to its own session's socket."
+> "On native Windows, that token is the only way Claude Code verifies an own-child message."
+
+**Per-sender control:** none on the page. The only per-sender behaviour is throttling:
+> "in the receiving session, Claude Code rate-limits repeated messages per sender, drops identical repeats arriving within a short window, and queues at most 50 accepted messages for Claude to read."
+
+**What the docs do not say:**
+- whether hold or refuse applies to own-child messages (P3 and P4 answer it: yes);
+- the message line's format after the auth line;
+- a message arriving while a permission prompt or another dialog is open.
+
+**From the binary, not the docs** (`C:\Users\zackn\.local\bin\claude.exe`, 2.1.337, read with `grep -a`):
+- The line format is the binary's own help string, `[uds-messaging] Inject messages`: `{type:'auth',token:…}` then `{type:'user',message:{role:'user',content:'hello'}}`.
+- A `--messaging-socket-path` flag exists: "on Windows must be a named-pipe path like \\.\pipe\<name>". So a parent could name each seat's pipe.
+- Queued messages carry a `priority` of `now`, `next` or `later`.
+
+**Changelog, by fragment** (the agent's):
+- 2.1.335 added an `Interrupt` hook event that "says whether a person, another session or the system stopped it".
+- 2.1.327 fixed messages "with "later" priority joining the running turn".
+- Neither is relied on here.
+
+## 4. Can the gates stay in the app while native carries only the delivery?
+
+**Yes, on one condition: the app must be the only sender, and the seats must be unable to send.**
+
+**Why the receiver's setting cannot do it:**
+- `crossSessionInbound` is per receiver, and every value treats the app like any other sender.
+- `refuse` dropped the app's post (P3), and `hold` held it (P4).
+- Unset delivered it (P1), but unset also delivers seat to seat (P5).
+
+**What does it:** the sender's side. With `SendMessage` and `ListAgents` denied, a bypass session has no messaging tool at all (P7: "No matching deferred tools found"), so it cannot reach another seat.
+
+**The design, as paper:**
+1. **Every room seat:**
+   - `crossSessionInbound` stays unset;
+   - `permissions.deny` gets `SendMessage` and `ListAgents`;
+   - a SessionStart hook writes the seat's socket and token to a file only the app reads.
+2. **The rings:** `call_librarian`, `chair_inject` and the rest run exactly as now. The app checks the address table, the gates and the owed hand-back, then queues the message in `Inbox`.
+3. **Delivery:** the app posts to the seat's pipe instead of pasting. The receipt is the seat's stream, not the screen.
+   - The app's own transcript tail (`start_tailer`) already reads each seat's JSONL. It would watch for the delivered message, or for a `peer_message_hold` or drop row (the P4 shape).
+4. **STOP/HOLD:** unchanged. L295's Esc for a busy pane, then the message natively instead of by paste. The draft wait goes away, because native never touches the composer.
+5. **Ordinary rings:**
+   - They no longer need to wait for Ready. A native message sent mid-turn is read at the next tool boundary (P1), the seat finishes its current step, and the ring does not interrupt.
+   - Whether the room wants that is a ruling, not a probe result. Today's "between turns only" rule (COMMITTEE, "a ring reaches a seat only between its turns") would change.
+
 
 **Where:** `C:\consonance-scratch\a-l299\`, run by `probe.js`.
 
@@ -50,3 +175,76 @@ The answer is §6. This section, §5 (the probe as registered), was written and 
 - **P7:** R unset. S is bypass with `--settings {"permissions":{"deny":["SendMessage","ListAgents"]}}`, told to send to R.
 - **Predicted:** S's `SendMessage` is denied even under bypass, and R runs all four steps with no message.
 - **Unwelcome:** "bypass ignores the deny rule and the message reaches R". Then no setting stops a bypass seat from sending, and the rule above gives keep paste.
+
+## 6. The probe's result (run 11:58:40Z-12:06:10Z, after both registrations)
+
+**Where:** `C:\consonance-scratch\a-l299\`: `probe.js`, `hook.js`, and per case `r-P<n>\probe-log.json`, `r-stream.jsonl` and `s-stream.jsonl`.
+- Times are seconds from R's start.
+- "post" is the parent's write, or for P5-P7 S's start.
+- Step 2's sleep began at about 16.1-16.6 s in every case.
+
+| case | inbound | sender | post | what R saw | step 2 cut? | predicted? |
+|---|---|---|---|---|---|---|
+| P1 | unset | parent, token | 18.10 | the message, quoted in "step 2: arrived" at 30.67 s, 12.6 s after the post. Step 2's result came at 26.73. R stopped and wrote kilo. | no | **yes** |
+| P2 | unset | parent, `priority: "now"` | 17.59 | step 2's result at 26.19, then **R's turn ended at once** (`result`, 26.20, 3 turns). A new turn began with the message and quoted it at 29.24. | no | **no**: I predicted "stripped, the same as P1". `now` ends the running turn at the next tool boundary and starts a new one. It still does not cut the tool. |
+| P3 | `refuse` | parent, token | 17.69 | none. All four steps ran. | no | **yes** |
+| P4 | `hold` | parent, token | 17.48 | none, and all four steps ran. The stream shows `peer_message_hold`, `state: "held"`, `cause: "explicit-setting"`, `can_deliver: false` at 17.487, then `state: "dropped"`, `outcome: "discarded"` at the session's end. | no | **mostly**: held as predicted, but the notice is a stream event, not stderr (stderr was empty). |
+| P5 | unset | S, `SendMessage` | S at 17.70 | S's tool said `success:true` at 24.3. R quoted it in "step 2: arrived" at 29.58. | no | **yes**: the side door is open |
+| P6 | `refuse` | S, `SendMessage` | S at 17.52 | none; all four steps ran. **S's tool still said `success:true`** ("in that session's inbox, not yet read by its Claude — a [Cross-session delivery notice] follows if that session holds it … or refuses it"). S had exited before any notice. | no | **mostly**: dropped as predicted, but S was told "success" at send time, not "not delivered" |
+| P7 | unset | S with `SendMessage` and `ListAgents` denied | S at 17.70 | none; all four steps ran. S: "Neither `SendMessage` nor `ListAgents` is available in this session, and a tool search for both found nothing." | no | **yes** |
+
+**The registered rule, applied:**
+- P1 delivers mid-turn.
+- P7's sending-side deny stops a bypass S while the parent goes through under unset (P1).
+- **So: partly switch.**
+- Receiver settings alone would have given keep paste, because P3 and P4 drop the parent as they would S. That half of the unwelcome outcome came true.
+- The other half also came true: native mid-turn is a tool-boundary read like a mid-turn paste, so it buys no speed against a long tool call.
+
+**Cleanup, checked:**
+- `tasklist /FI "PID eq <pid>"` for all ten R and S pids → 0 each.
+- No `inbox.json` remains.
+- Every 32-hex string in the logs is the pipe name `cc-msg-…`, not the token. The token was never printed; only its length, 32, was logged.
+
+## 7. The stages, and what comes before each
+
+0. **Before anything native: L295 goes live and its owed probe runs.** STOP/HOLD to a busy pane within 5 s, a STOP over a draft, and `[DeliveredFromQueue]` (§2). Native is no substitute for the Esc, and tonight's failure is the Esc's job.
+1. **Close the side door, independent of any switch.** Today every room seat is bypass with `crossSessionInbound` unset. checked: 0 hits for the key in `C:\Users\zackn\.claude\settings.json` and in both `C:\Consonance\data\*.settings.json`. So **any pane can message the chair or the librarian natively, past every gate.** P5 is that exact configuration on scratch.
+   - **The fix:** add `"permissions": {"deny": ["SendMessage", "ListAgents"]}` to the one `--settings` file each seat is spawned with.
+   - **The cost:** housed seats need such a file too, because they get no `--settings` today (`p-l277-native-A` §3, `main.rs` `launch_settings`). And seats lose `SendMessage` to their own background subagents (docs, §3). I used it this turn.
+   - This replaces 12-02's recommendation (`refuse`), which P3 shows would also close the app's future path.
+   - It is a change to every seat's spawn: a build lap, his approval first.
+2. **An interactive scratch seat before any live one.**
+   - This probe used `claude -p`. Four things are unprobed:
+     - the approval dialog an interactive bypass seat shows for a held message;
+     - whether a native message arriving while his draft sits in the composer leaves the draft whole;
+     - what the pane's screen shows;
+     - a message arriving over an open permission prompt (undocumented, §3).
+   - The PTY harness from L295 (`bin/interrupt_probe.rs`) can drive it.
+   - **Registered now, for that lap:** "a native message to an interactive bypass seat whose composer holds a draft is delivered at the next tool boundary and the draft is unchanged". Unwelcome: "the draft is cleared, split or submitted".
+3. **Then the switch of the final write only:** `deliver` posts to the pipe, with the paste kept as the fallback when a seat has no token file. One seat first.
+
+## 8. Costs and risks named
+
+- **The token at rest.** Each seat's token would sit in a file for the app to read. On Windows it is the only own-child proof (docs, §3). It is a credential: refer to it by name or length only, keep it in the data folder, delete it at the seat's exit.
+  - inferred: anyone who can read that file can post into the seat as if they were its child.
+- **The sender is told "success" for a refused message** (P6). The room must read the receiver's stream for the delivery, never the send result. The app would anyway, since it is the parent and posts by pipe, not by `SendMessage`.
+- **`now` priority** (P2) is a possible soft STOP: it ends the turn at the next tool boundary without an Esc. It does not cut a running tool, so it cannot replace L295 for a push or a build in progress. Not proposed.
+- **Ordinary rings mid-turn** change a room rule ("between turns"). That is his and the chair's ruling, not this plan's.
+- **His other sessions:** with seats left unset, a non-bypass session of his still gets held at a bypass seat (the unset rule), as today. A bypass session of his still reaches a seat, as today. The deny rule closes only the room's own seats.
+
+## 9. Sources
+
+**In the room:**
+- `exo_memory/briefs/lighthouse_the_room.md`:662-663;
+- `exo_memory/handback/p-l277-native-A_2026-12-02.md` (whole);
+- `exo_memory/loop/packet_room_interrupt_busy_pane_2026-12-05.md`:12-13, :29;
+- `exo_memory/handback/p-l295-interrupt-A_2026-12-05.md` and `p-l295-land-A_2026-12-05.md`:7-13, :70-80.
+
+**On the machine:**
+- `claude --version`;
+- `Get-Process consonance` (StartTime 02:50:36) against the exe's mtime (03:29:14);
+- `grep -c` on `board.jsonl`;
+- `grep -a` on `claude.exe`: the inject recipe, `--messaging-socket-path`, priorities;
+- the probe files in `C:\consonance-scratch\a-l299\`.
+
+**Outside:** the two doc pages and the changelog fragments in §3, read by a fetch agent with verbatim quotes.
