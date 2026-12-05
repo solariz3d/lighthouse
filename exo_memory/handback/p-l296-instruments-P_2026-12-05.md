@@ -483,4 +483,66 @@ takes out the head's steer-to-roll couple, and E's §2 says what it changed.
 - **Unwelcome, in the words that would make it true:** "10b's heading still turns −6 to −13° in the air, as in run 10's. The head's
   steer-to-roll couple is not the source, and car10's lip change is reverted."
 
-NEXT: P scores 10b against §10.1 now this is committed; the librarian reads §10 when its ring lands
+### 10.2 10b scored (read after ffd7b460e, which registered §10.1)
+
+**What 10b is:** I read E's §2 after the registration. car10b at WING_1 4. checked: E §2 quotes its CSP log, where each of the 3 air-control
+lines ends "couple off true"; run 10's ended "couple off false".
+
+checked: `node score10.js ..\e-ls2\runs\ls2-run10b\rec` → `score10_run10b.out` (score10.js sha256 4981143a0986cdd2, unchanged):
+
+| pass | takeoff yaw rate, last 0.1 s | slip at takeoff | contact t, row | km/h | heading off path at contact | **heading turn in the air** | \|slip\| ≥ 90° within 3 s | max \|slip\| in 3 s | km/h at +3 s |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | −0.06°/s | +0.06° | 80.721, 5541 | 473.4 | +4.48° | **+1.07°** | at +0.74 s | 179.0° | 226 |
+| 2 | −0.02 | +0.09 | 168.604, 5538 | 472.9 | +3.54 | **+0.52** | at +0.76 s | 97.3 | 232 |
+| 3 | −0.01 | +0.05 | 278.101, 5543 | 473.3 | +2.68 | **+0.79** | at +0.75 s | 179.6 | 113 |
+
+Contact rows 5541, 5538 and 5543 equal E's §2 landing recoveries (5541, 5538, 5543).
+
+**The test (§10.1): HOLDS, half or more.**
+- checked, from the two tables: the mean |turn| in the air is **0.79° (n 3)** on 10b, against **10.01° (n 4)** on run 10. That is a
+  fall of 92.1%, past the 5.01° line.
+- Every 10b pass turns less than run 10's straightest: the most is 1.07° (n 3), against 6.17°.
+- No pass turns the other way by more than +3°; the largest is +1.07°.
+- So, by the order: the in-air yaw source is the head's steer-to-roll couple, car14 drops it, and the lip damp stays.
+
+**B's rows on 10b, beside run 10:**
+
+| row | 10b (n 3) | run 10 (n 4) |
+|---|---|---|
+| 1. \|takeoff yaw rate\| ≤ 3°/s | **met**, 3 of 3 (−0.01 to −0.06°/s) | met, 4 of 4 |
+| 2. \|heading off path\| ≤ 5° at contact | **met**, 3 of 3 (+2.68 to +4.48°) | not met, 0 of 4 (−5.90 to −12.43°) |
+| 3. no \|slip\| ≥ 90° within 3 s | **not met**, 0 of 3 (spin at +0.74, +0.76, +0.75 s) | not met, 2 of 4 |
+| unwelcome (a) yaw nulled, contact slip > 8° | did not fire, 0 of 3 | fired, 3 of 4 |
+| unwelcome (b) yaw rate to the other side > 3°/s | did not fire, 0 of 3 | did not fire, 0 of 4 |
+
+**Not the test, but beside it:** the heading comes down straight now, and the spins come sooner.
+
+checked: `node spin.js <rec>` (sha256 7b8f556fc13c4ee6, scratch, same passes as score10.js) → `spin_ls2-run10.out`, `spin_ls2-run10b.out`:
+
+| | roll at the lip | roll at contact | signed slip at contact, +0.25, +0.5, +0.75 s | side of the first \|slip\| ≥ 90° | the course's own turn in the air |
+|---|---|---|---|---|---|
+| 10b pass 1 | −1.5° | **+12.0°** | +4.5, +10.2, +22.3, +90.6 | + | −3.35° |
+| 10b pass 2 | −1.5 | **+11.5** | +3.5, +12.6, +23.3, +89.4 | + | −2.92 |
+| 10b pass 3 | −1.4 | **+5.9** | +2.7, +6.8, +11.0, +91.3 | + | −1.84 |
+| run 10 passes 1-4 | −1.4 to −1.5 | +1.0 to +2.4 | at +0.75 s: +85.1, +54.8, +63.6, +57.5 | −, none, +, none | −0.21 to −0.48 |
+
+- **The roll:** with the couple off, all 3 passes (n 3) land rolled +5.9 to +12.0°, against +1.0 to +2.4° on run 10 (n 4).
+  - E's §2 reads the same roll at contact from the same record: 12.04°, 11.51° and 5.91°.
+- **The swing after contact:** on all 3 passes the slip grows the same way, to +89 to +91° by +0.75 s.
+  - On run 10 the slip reached +55 to +85° at +0.75 s on every pass, the two that did not spin included.
+  - So the swing after contact is present on both cars. On 10b it is larger.
+  - inferred: row 3 was decided after contact on both cars. Straightening the heading in the air did not decide it.
+- **The course turns in the air:** −1.84 to −3.35° on 10b, against −0.21 to −0.48° on run 10. That is why the heading off path at
+  contact (+2.7 to +4.5°) is larger than the heading's own turn (+0.5 to +1.1°).
+  - inferred: on 10b the roll tilts the car's side force, and that bends its course. This is unmeasured.
+- inferred, unmeasured: removing the couple took the in-air turn out of the heading. On 10b the car arrives rolled instead.
+  - The record cannot say whether the roll is the couple's turn showing up on another axis, or a roll the couple used to hold off.
+  - The next read is roll and roll rate from lip to contact on both cars. It is not done here.
+- **His eye on 10b** (E's §2, 04:49): "the last landing looked good, but some how clipped the ground or something … its not jump
+  jacking". Beside it: the last pass, pass 3, landed with the least roll (+5.9°) and the straightest heading (+2.68°). It still spun at +0.75 s.
+  - E's clip read places its strike 1.48 s after touchdown, at row 5680.
+
+**n:** 10b has 3 jump passes (the record stops at 280.102, quit from his side, per E §2); run 10 has 4. Each figure above carries its own
+n.
+
+NEXT: librarian reads §10.2, the 10b score, when this ring lands; P scores run 11 (§11) next
