@@ -12,9 +12,13 @@
 //!
 //! - **One door.** `NATIVE_DOORS` holds the one letter switched (B, the seat that built it). Every other seat is pasted into
 //!   exactly as before, and its token file is never even read.
-//! - **Plain priority, never `now`.** §10.2: over an open permission prompt a `now` message denied the pending tool, recorded as
-//!   the USER's refusal ("The user doesn't want to take this action right now"), 3 ms after the post, twice. The payload carries
-//!   no `priority` key at all; a plain message waited for the prompt and was read at the next tool boundary.
+//! - **Plain priority, except a STOP or HOLD right after its Esc.** §10.2: over an open permission prompt a `now` message denied
+//!   the pending tool, recorded as the USER's refusal ("The user doesn't want to take this action right now"), 3 ms after the
+//!   post, twice. A plain payload carries no `priority` key at all; it waited for the prompt and was read at the next tool
+//!   boundary. His ruling 1 (L299, 2026-12-05 11:08 on D, "1 yes"): a room STOP may deny a pending tool in his name. So a STOP
+//!   or HOLD (`interrupt_marker`) that L295's Esc has JUST preceded (`note_esc`, then `take_esc`) goes at `now`
+//!   (`priority_for`), and nothing else does. A STOP that sent no Esc (the pane was idle, or it saw his draft, D074, where the
+//!   running turn may be his own) stays plain, so `now` never ends a turn the Esc was held back from.
 //! - **The paste is the fallback** when the seat has no token file, the file is unreadable or malformed, or the pipe will not
 //!   open. Nothing has been written in any of those cases, so a paste cannot double the message.
 //! - **A write that breaks after the pipe opened is an ERROR, never a paste.** Some bytes may have reached the seat; a paste on
@@ -30,9 +34,70 @@
 //!
 //! A native message reaches the seat as "Another Claude session sent a message … Treat it as a teammate's request", with a
 //! no-escalation clause: a PEER's words, where the paste is the user's. The chair's and the librarian's orders may be weighed
-//! and questioned as a peer's. That is his ruling 2, and why this is one door and not landed until it is in.
+//! and questioned as a peer's. His ruling 2 is in (11:08, the librarian's at his word): peer framing yes, watched on this seat
+//! first. Its falsifier: a seat treats a native ring as his voice, or dismisses one as not his. Hence one door.
 use std::io::Write;
 use std::path::{Path, PathBuf};
+use std::sync::Mutex;
+use std::time::{Duration, Instant};
+
+/// The priority a native message is posted at.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Priority {
+    /// No `priority` key: the seat queues it (its default, `next`) and reads it at its next tool boundary; a pending tool waits.
+    Plain,
+    /// `"priority": "now"`: ends the seat's running turn at the next tool boundary and denies a pending permission prompt in his
+    /// name (§10.2). Only for a STOP or HOLD the Esc has just preceded (his ruling 1).
+    Now,
+}
+
+/// The rule: `now` only for a STOP or HOLD (`interrupt`) that an Esc has just preceded (`esc_just_sent`). PURE.
+pub fn priority_for(interrupt: bool, esc_just_sent: bool) -> Priority {
+    if interrupt && esc_just_sent {
+        Priority::Now
+    } else {
+        Priority::Plain
+    }
+}
+
+/// How long after its Esc a STOP's write still counts as following it. THE NUMBER: `send_esc_and_settle` waits at most 3 s and
+/// the write comes straight after it, at the door and in the drain; 10 s is that with room, and short enough that a later,
+/// unrelated STOP to the same pane does not inherit an old Esc.
+pub const ESC_FRESH: Duration = Duration::from_secs(10);
+
+/// The Escs written, by pane: noted when the Esc is written, taken (once) by the write that follows it.
+pub struct EscMarks(Mutex<Vec<(String, Instant)>>);
+
+impl EscMarks {
+    pub const fn new() -> Self {
+        EscMarks(Mutex::new(Vec::new()))
+    }
+    /// An Esc was written into `pane` at `at`.
+    pub fn note(&self, pane: &str, at: Instant) {
+        let mut v = self.0.lock().unwrap_or_else(|e| e.into_inner());
+        v.retain(|(p, _)| p != pane);
+        v.push((pane.to_string(), at));
+    }
+    /// Was an Esc written into `pane` within `ESC_FRESH` of `now`? The mark is taken: a second write after one Esc is plain.
+    pub fn take(&self, pane: &str, now: Instant) -> bool {
+        let mut v = self.0.lock().unwrap_or_else(|e| e.into_inner());
+        let Some(i) = v.iter().position(|(p, _)| p == pane) else { return false };
+        let (_, at) = v.swap_remove(i);
+        now.saturating_duration_since(at) <= ESC_FRESH
+    }
+}
+
+static ESC_MARKS: EscMarks = EscMarks::new();
+
+/// Called by `send_esc_and_settle` once its Esc is written.
+pub fn note_esc(pane: &str) {
+    ESC_MARKS.note(pane, Instant::now());
+}
+
+/// Called by `inject_to_pane` for a STOP or HOLD: did its Esc just go?
+pub fn take_esc(pane: &str) -> bool {
+    ESC_MARKS.take(pane, Instant::now())
+}
 
 /// The letters whose rings go natively. ONE, on purpose (the chair's order of 2026-12-05 17:05Z: "YOUR OWN door only").
 pub const NATIVE_DOORS: [&str; 1] = ["B"];
@@ -106,10 +171,15 @@ pub fn parse_token_file(text: &str) -> Result<Door, String> {
 }
 
 /// The two lines the seat's pipe is given: the auth line, then one user message, each JSON on its own line. The binary's own
-/// recipe (`claude.exe` 2.1.337, `[uds-messaging] Inject messages`, plan §3). NO `priority` key: plain, never `now` (§10.2).
-pub fn payload(door: &Door, text: &str) -> String {
+/// recipe (`claude.exe` 2.1.337, `[uds-messaging] Inject messages`, plan §3). Plain carries NO `priority` key; `Now` puts
+/// `"priority": "now"` on the user line, where the binary reads it (`e.priority`, default `next`; `claude.exe` 2.1.337, read with
+/// `grep -a` around "Routed user message to queue (priority="). The auth line never carries one.
+pub fn payload(door: &Door, text: &str, priority: Priority) -> String {
     let auth = serde_json::json!({ "type": "auth", "token": door.token });
-    let user = serde_json::json!({ "type": "user", "message": { "role": "user", "content": text } });
+    let mut user = serde_json::json!({ "type": "user", "message": { "role": "user", "content": text } });
+    if priority == Priority::Now {
+        user["priority"] = serde_json::json!("now");
+    }
     format!("{auth}\n{user}\n")
 }
 
@@ -131,6 +201,7 @@ pub fn native_first<W: Write>(
     read_token: impl FnOnce() -> Option<String>,
     open: impl FnOnce(&str) -> std::io::Result<W>,
     text: &str,
+    priority: Priority,
 ) -> Outcome {
     if !is_native_door(letter) {
         return Outcome::Paste("not a native door".into());
@@ -148,7 +219,7 @@ pub fn native_first<W: Write>(
     };
     // One write of both lines, then the flush; the pipe closes when `w` drops. An io error names its kind and text, and the
     // payload (the only place the token is) is never in one.
-    match w.write_all(payload(&door, text).as_bytes()).and_then(|()| w.flush()) {
+    match w.write_all(payload(&door, text, priority).as_bytes()).and_then(|()| w.flush()) {
         Ok(()) => Outcome::Posted,
         Err(e) => Outcome::Broken(format!("the write into the seat's pipe broke after it opened ({e})")),
     }
@@ -218,7 +289,7 @@ mod tests {
         let out = native_first(Some("B"), || Some(file(PIPE, TOKEN)), |p| {
             opened = Some(p.to_string());
             Ok(Sink { got: &mut got, fail_after: None })
-        }, "[chair:MAIN] the order");
+        }, "[chair:MAIN] the order", Priority::Plain);
         assert_eq!(out, Outcome::Posted);
         assert_eq!(opened.as_deref(), Some(PIPE), "the seat's own pipe, from its token file");
         let l = lines(&got);
@@ -229,13 +300,15 @@ mod tests {
         assert_eq!(l[1]["message"]["content"], "[chair:MAIN] the order");
     }
 
-    /// PLAIN, NEVER `now` (§10.2): no `priority` key on either line, whatever the text says, and the text arrives whole
-    /// (newlines, quotes, backslashes, non-ASCII), escaped into one JSON line, never split into a second message.
+    /// PLAIN (§10.2): no `priority` key on either line, whatever the text says, and the text arrives whole (newlines, quotes,
+    /// backslashes, non-ASCII), escaped into one JSON line, never split into a second message. (D694 amended, 11:08: this row's
+    /// name said "never carries a priority" when Plain was the only kind; it now pins the Plain payload, and `Now` has its own
+    /// row below. Its checks are unchanged.)
     #[test]
-    fn the_payload_never_carries_a_priority_and_keeps_the_text_whole() {
+    fn the_plain_payload_never_carries_a_priority_and_keeps_the_text_whole() {
         let door = parse_token_file(&file(PIPE, TOKEN)).expect("a good file");
         for text in ["now", "STOP now\n\"priority\": \"now\"", "line one\nline two\r\n\\path\\x \u{2014} \u{1f3c1}", "{\"type\":\"user\"}"] {
-            let p = payload(&door, text);
+            let p = payload(&door, text, Priority::Plain);
             let l = lines(p.as_bytes());
             assert_eq!(l.len(), 2, "two lines exactly, for {text:?}");
             for v in &l {
@@ -249,7 +322,7 @@ mod tests {
     /// THE FALLBACK: a native door with no token file is pasted into, and nothing is opened.
     #[test]
     fn a_door_with_no_token_file_is_pasted() {
-        let out = native_first::<Vec<u8>>(Some("B"), || None, |_| panic!("a pipe was opened with no token file"), "x");
+        let out = native_first::<Vec<u8>>(Some("B"), || None, |_| panic!("a pipe was opened with no token file"), "x", Priority::Plain);
         assert!(matches!(out, Outcome::Paste(ref r) if r.contains("no token file")), "{out:?}");
     }
 
@@ -257,7 +330,7 @@ mod tests {
     #[test]
     fn a_seat_that_is_not_a_door_is_pasted_and_its_token_file_is_never_read() {
         for letter in [Some("A"), Some("C"), Some("E"), None] {
-            let out = native_first::<Vec<u8>>(letter, || panic!("{letter:?}'s token file was read"), |_| panic!("opened"), "x");
+            let out = native_first::<Vec<u8>>(letter, || panic!("{letter:?}'s token file was read"), |_| panic!("opened"), "x", Priority::Plain);
             assert!(matches!(out, Outcome::Paste(_)), "{letter:?}: {out:?}");
         }
     }
@@ -283,7 +356,7 @@ mod tests {
             serde_json::json!({ "socket": PIPE, "token": 32 }).to_string(),
         ];
         for f in &bad {
-            let out = native_first::<Vec<u8>>(Some("B"), || Some(f.clone()), |_| panic!("opened on a bad file: {f}"), "x");
+            let out = native_first::<Vec<u8>>(Some("B"), || Some(f.clone()), |_| panic!("opened on a bad file: {f}"), "x", Priority::Plain);
             let Outcome::Paste(reason) = out else { panic!("{f}: not pasted") };
             assert!(!reason.contains(TOKEN) && !reason.contains(&long) && !reason.contains("0123456789abcdef"), "the reason carries the token: {reason}");
             assert!(parse_token_file(f).is_err(), "parsed: {f}");
@@ -294,7 +367,7 @@ mod tests {
     /// A PIPE THAT WILL NOT OPEN IS PASTED: nothing was written, so the paste cannot double it.
     #[test]
     fn a_pipe_that_will_not_open_is_pasted() {
-        let out = native_first::<Vec<u8>>(Some("B"), || Some(file(PIPE, TOKEN)), |_| Err(io::Error::new(io::ErrorKind::NotFound, "no pipe")), "x");
+        let out = native_first::<Vec<u8>>(Some("B"), || Some(file(PIPE, TOKEN)), |_| Err(io::Error::new(io::ErrorKind::NotFound, "no pipe")), "x", Priority::Plain);
         let Outcome::Paste(reason) = out else { panic!("not pasted") };
         assert!(reason.contains("did not open") && !reason.contains(TOKEN), "{reason}");
     }
@@ -304,7 +377,7 @@ mod tests {
     fn a_write_that_breaks_after_the_open_is_an_error_never_a_paste() {
         for cut in [0usize, 10, 60] {
             let mut got = Vec::new();
-            let out = native_first(Some("B"), || Some(file(PIPE, TOKEN)), |_| Ok(Sink { got: &mut got, fail_after: Some(cut) }), "the order");
+            let out = native_first(Some("B"), || Some(file(PIPE, TOKEN)), |_| Ok(Sink { got: &mut got, fail_after: Some(cut) }), "the order", Priority::Plain);
             let Outcome::Broken(e) = out else { panic!("cut at {cut}: {out:?}") };
             assert!(!e.contains(TOKEN), "the error carries the token: {e}");
         }
@@ -352,6 +425,62 @@ mod tests {
         assert!(!shown.contains(TOKEN) && shown.contains("32 chars") && shown.contains("cc-msg-0000aaaa"), "{shown}");
     }
 
+    /// HIS RULING 1 (11:08): `now` only for a STOP or HOLD right after its Esc. A STOP with no Esc (idle, or his draft seen) and
+    /// every ordinary ring, Esc or not, are plain.
+    #[test]
+    fn now_is_only_for_a_stop_or_hold_right_after_its_esc() {
+        assert_eq!(priority_for(true, true), Priority::Now, "a STOP after its Esc");
+        assert_eq!(priority_for(true, false), Priority::Plain, "a STOP that sent no Esc (idle, or his draft seen: D074)");
+        assert_eq!(priority_for(false, true), Priority::Plain, "an ordinary ring is never `now`, even after an Esc");
+        assert_eq!(priority_for(false, false), Priority::Plain, "an ordinary ring");
+    }
+
+    /// A `now` payload puts `"priority": "now"` on the USER line, where the binary reads it, and on nothing else; the text is
+    /// whole and the auth line is unchanged.
+    #[test]
+    fn a_now_payload_carries_now_on_the_user_line_only() {
+        let door = parse_token_file(&file(PIPE, TOKEN)).expect("a good file");
+        let text = "[chair:MAIN] STOP: do not push\n[sent x]";
+        let l = lines(payload(&door, text, Priority::Now).as_bytes());
+        assert_eq!(l.len(), 2, "two lines exactly");
+        assert_eq!(l[0], serde_json::json!({ "type": "auth", "token": TOKEN }), "the auth line changed");
+        assert_eq!(l[1]["priority"], "now", "no `now` on the user line: {}", l[1]);
+        assert!(l[1]["message"].get("priority").is_none(), "the priority is inside the message: {}", l[1]);
+        assert_eq!(l[1]["message"]["content"], text, "the text was changed");
+    }
+
+    /// `native_first` posts at the priority it is given; a non-door is pasted whatever the priority.
+    #[test]
+    fn native_first_posts_at_the_priority_it_is_given() {
+        for (priority, want) in [(Priority::Now, Some("now")), (Priority::Plain, None)] {
+            let mut got = Vec::new();
+            let out = native_first(Some("B"), || Some(file(PIPE, TOKEN)), |_| Ok(Sink { got: &mut got, fail_after: None }), "[chair:MAIN] STOP", priority);
+            assert_eq!(out, Outcome::Posted);
+            assert_eq!(lines(&got)[1].get("priority").and_then(|p| p.as_str()), want, "{priority:?}");
+        }
+        let out = native_first::<Vec<u8>>(Some("A"), || panic!("A's token file was read"), |_| panic!("opened"), "[chair:MAIN] STOP", Priority::Now);
+        assert!(matches!(out, Outcome::Paste(_)), "a `now` STOP to a seat that is not a door went native: {out:?}");
+    }
+
+    /// THE ESC MARK: taken once, only for its own pane, and only while fresh, so one Esc lends `now` to one write and no
+    /// later, unrelated STOP inherits it.
+    #[test]
+    fn an_esc_mark_is_taken_once_for_its_own_pane_while_fresh() {
+        let marks = EscMarks::new();
+        let t0 = Instant::now();
+        assert!(!marks.take("p-1", t0), "a mark with no Esc");
+        marks.note("p-1", t0);
+        assert!(!marks.take("p-2", t0), "another pane took p-1's Esc");
+        assert!(marks.take("p-1", t0 + Duration::from_secs(3)), "the write straight after the Esc did not see it");
+        assert!(!marks.take("p-1", t0 + Duration::from_secs(3)), "one Esc lent `now` to a second write");
+        marks.note("p-1", t0);
+        assert!(!marks.take("p-1", t0 + ESC_FRESH + Duration::from_millis(1)), "a stale Esc lent `now`");
+        assert!(!marks.take("p-1", t0 + Duration::from_secs(1)), "a stale mark was kept after it was looked at");
+        marks.note("p-1", t0);
+        marks.note("p-1", t0 + Duration::from_secs(5));
+        assert!(marks.take("p-1", t0 + Duration::from_secs(12)), "a second Esc did not refresh the mark");
+    }
+
     /// THE LIVE OPENER, AGAINST A REAL NAMED PIPE: a node pipe server stands in for the seat's inbox and hands back the bytes it
     /// read. This is the Windows path the pure rows cannot reach (CreateFile on `\\.\pipe\…`, write, close).
     #[cfg(windows)]
@@ -382,14 +511,14 @@ mod tests {
         });
         assert_eq!(rx.recv_timeout(Duration::from_secs(20)).expect("the pipe server started"), "listening");
         let text = "[librarian] a ring\nwith a second line";
-        let out = native_first(Some("B"), || Some(file(&name, TOKEN)), open_pipe, text);
+        let out = native_first(Some("B"), || Some(file(&name, TOKEN)), open_pipe, text, Priority::Plain);
         assert_eq!(out, Outcome::Posted);
         let hex = rx.recv_timeout(Duration::from_secs(20)).expect("the server's read");
         drop(child);
         let bytes: Vec<u8> = (0..hex.len()).step_by(2).map(|i| u8::from_str_radix(&hex[i..i + 2], 16).unwrap()).collect();
         let door = parse_token_file(&file(&name, TOKEN)).unwrap();
-        assert_eq!(bytes, payload(&door, text).into_bytes(), "the pipe got exactly the two lines");
-        let none = native_first(Some("B"), || Some(file(&name, TOKEN)), open_pipe, text);
+        assert_eq!(bytes, payload(&door, text, Priority::Plain).into_bytes(), "the pipe got exactly the two lines");
+        let none = native_first(Some("B"), || Some(file(&name, TOKEN)), open_pipe, text, Priority::Plain);
         assert!(matches!(none, Outcome::Paste(ref r) if r.contains("did not open")), "a closed pipe is pasted, not an error: {none:?}");
     }
 }

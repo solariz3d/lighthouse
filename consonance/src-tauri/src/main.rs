@@ -13766,6 +13766,8 @@ fn send_esc_and_settle(app: &AppHandle, pane_id: &str) -> Result<(Duration, bool
         let sess = map.get_mut(pane_id).ok_or_else(|| "pane not found".to_string())?;
         sess.writer.write_all(b"\x1b").map_err(|e| e.to_string())?;
         sess.writer.flush().map_err(|e| e.to_string())?;
+        // D694 (his ruling 1): the STOP's write that follows this Esc may go natively at `now` (`native_door::priority_for`).
+        native_door::note_esc(pane_id);
     }
     while t0.elapsed() < Duration::from_millis(INTERRUPT_SETTLE_MS) {
         std::thread::sleep(Duration::from_millis(150));
@@ -14320,8 +14322,11 @@ fn inject_to_pane(panes: &State<Panes>, pane_id: &str, text: &str, emus: &PaneEm
     // READ, never allocated: `pane_letter` would hand a letter to Main, the librarian and every pane a message reaches.
     let letter = read_letters().get(pane_id).cloned();
     let token = || native_door::token_path(&data_dir(), pane_id).and_then(|p| fs::read_to_string(p).ok());
-    match native_door::native_first(letter.as_deref(), token, native_door::open_pipe, text) {
-        native_door::Outcome::Posted => return Ok(Submit::Posted),
+    // His ruling 1 (L299, 11:08): a STOP or HOLD that L295's Esc has just preceded goes at `now`; every other ring is plain.
+    let stop = interrupt_marker(text).is_some();
+    let priority = native_door::priority_for(stop, stop && native_door::take_esc(pane_id));
+    match native_door::native_first(letter.as_deref(), token, native_door::open_pipe, text, priority) {
+        native_door::Outcome::Posted => return Ok(Submit::Posted(priority)),
         native_door::Outcome::Broken(e) => {
             return Err(format!("{e}; NOT pasted, because part of it may already be in the seat and a paste could deliver it twice"))
         }
@@ -14386,9 +14391,10 @@ enum Submit {
     NotOurs,
     /// No reading could decide: no screen, no composer row, or two grids that disagree.
     Unknown,
-    /// D694: posted into the seat's own inbox pipe (`native_door`), plain priority. The composer was never touched and has
-    /// nothing to read; the seat reads the message at its next tool boundary, framed as a peer's.
-    Posted,
+    /// D694: posted into the seat's own inbox pipe (`native_door`), at the priority given (plain, or `now` for a STOP or HOLD
+    /// right after its Esc). The composer was never touched and has nothing to read; the seat reads the message at its next tool
+    /// boundary, framed as a peer's.
+    Posted(native_door::Priority),
 }
 
 /// One reading's decision. Pure, the way `submit_delay_ms` and `ring_reply` are, so every row is a
@@ -14559,7 +14565,7 @@ fn delivery_receipt(render: Receipt, submit: Submit) -> Receipt {
         (_, Submit::NotSubmitted { .. }) => Receipt::NotSubmitted,
         (Receipt::Received, Submit::Submitted { .. }) => Receipt::Received,
         // D694: a native post has no composer to read; the render check alone says it reached the seat.
-        (Receipt::Received, Submit::Posted) => Receipt::Received,
+        (Receipt::Received, Submit::Posted(_)) => Receipt::Received,
         _ => Receipt::Unconfirmed,
     }
 }
@@ -14591,8 +14597,12 @@ fn submit_note(wrote: &Result<Submit, String>) -> &'static str {
         }
         // D694: said on every row that carries a native post, because the seat was given a PEER's message, not his
         // words (plan §10.2, the cost to watch before a second door is switched).
-        Ok(Submit::Posted) => {
+        Ok(Submit::Posted(native_door::Priority::Plain)) => {
             " [NATIVE — posted into the seat's own inbox pipe, plain priority; it reads it at its next tool boundary, framed as a peer's message, not as the user's]"
+        }
+        // His ruling 1: a STOP right after its Esc; said every time, because it may deny a pending tool in his name.
+        Ok(Submit::Posted(native_door::Priority::Now)) => {
+            " [NATIVE — posted into the seat's own inbox pipe at `now` priority, after its Esc: it ends the seat's turn at the next tool boundary and may deny a pending tool in his name (his ruling 1); framed as a peer's message, not as the user's]"
         }
         _ => "",
     }
@@ -27875,7 +27885,7 @@ mod native_door_wiring_tests {
         let native = b.find("native_door::native_first(").expect("inject_to_pane does not try the native door");
         let paste = b.find("deliver(").expect("the paste is gone: it is the fallback");
         assert!(native < paste, "the paste runs before the native attempt");
-        assert!(b.contains("native_door::Outcome::Posted => return Ok(Submit::Posted),"), "a native post is not returned as Posted");
+        assert!(b.contains("native_door::Outcome::Posted => return Ok(Submit::Posted(priority)),"), "a native post is not returned as Posted, with its priority");
         let (broken, paste_arm) = (b.find("native_door::Outcome::Broken(").expect("no Broken arm"), b.find("native_door::Outcome::Paste(").expect("no Paste arm"));
         assert!(broken < paste_arm && b[broken..paste_arm].contains("return Err("), "a broken native write is not an error");
         assert!(paste_arm < paste && !b[paste_arm..paste].contains("return"), "the Paste arm does not fall through to the paste");
@@ -27900,10 +27910,11 @@ mod native_door_wiring_tests {
     /// a peer's message, plain priority (§10.2's cost, said on every row that carries it).
     #[test]
     fn a_native_post_is_received_only_with_the_render_check_and_says_it_is_a_peers() {
-        assert_eq!(delivery_receipt(Receipt::Received, Submit::Posted), Receipt::Received);
-        assert_eq!(delivery_receipt(Receipt::Unconfirmed, Submit::Posted), Receipt::Unconfirmed);
-        assert_eq!(delivery_receipt(Receipt::NotAttempted, Submit::Posted), Receipt::NotAttempted);
-        let note = submit_note(&Ok(Submit::Posted));
+        let posted = Submit::Posted(native_door::Priority::Plain);
+        assert_eq!(delivery_receipt(Receipt::Received, posted), Receipt::Received);
+        assert_eq!(delivery_receipt(Receipt::Unconfirmed, posted), Receipt::Unconfirmed);
+        assert_eq!(delivery_receipt(Receipt::NotAttempted, posted), Receipt::NotAttempted);
+        let note = submit_note(&Ok(posted));
         assert!(note.contains("NATIVE") && note.contains("peer") && note.contains("plain priority"), "{note:?}");
     }
 
@@ -27926,6 +27937,43 @@ mod native_door_wiring_tests {
         let forget = at("native_door::forget_on_exit(");
         assert!(forget < at("let Some(row) = pane_exit::exited_row("), "an exit with no row keeps its token");
         assert!(exit[forget..].contains("fs::remove_file(&token)"), "the token file is not removed");
+    }
+
+    /// HIS RULING 1 (11:08), AT THE WRITE: the priority comes from `native_door::priority_for`, asked with "is this a STOP or
+    /// HOLD" (`interrupt_marker`, the rule the door itself uses) and "did its Esc just go" (`take_esc`, asked only for a STOP),
+    /// before the native write, and the write and the Posted both carry it.
+    #[test]
+    fn a_stop_right_after_its_esc_is_posted_at_now_and_every_other_ring_plain() {
+        let b = body_of(&src(), "fn inject_to_pane(");
+        let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("inject_to_pane has no {n}"));
+        let rule = at("let priority = native_door::priority_for(stop, stop && native_door::take_esc(pane_id));");
+        assert!(at("let stop = interrupt_marker(text).is_some();") < rule, "the STOP test is not the door's own rule");
+        assert!(rule < at("native_door::native_first("), "the priority is decided after the write");
+        assert!(b.contains("native_door::open_pipe, text, priority)"), "the native write is not given the priority");
+        assert!(!b.contains("Priority::Now"), "inject_to_pane names `now` itself, outside the rule");
+    }
+
+    /// The Esc is marked only once it is WRITTEN (after its flush, inside the write's block), in the one function that writes
+    /// it, so an Esc that failed never lends `now`.
+    #[test]
+    fn an_esc_is_marked_only_once_it_is_written() {
+        let s = src();
+        let b = body_of(&s, "fn send_esc_and_settle(");
+        let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("send_esc_and_settle has no {n}"));
+        let (esc, flush, mark) = (at("sess.writer.write_all(b\"\\x1b\")"), at("sess.writer.flush()"), at("native_door::note_esc(pane_id);"));
+        assert!(esc < flush && flush < mark, "the Esc is marked before it is written");
+        assert!(mark < at("while t0.elapsed()"), "the mark waits for the settle");
+        assert_eq!(live(&s).matches("native_door::note_esc(").count(), 1, "an Esc is marked outside send_esc_and_settle");
+    }
+
+    /// Each row that carries a native post says its priority: a plain one says plain; a `now` one says it may deny a pending
+    /// tool in his name (ruling 1), so the board shows every time it did. Both say the seat was given a peer's message.
+    #[test]
+    fn a_native_posts_note_says_its_priority() {
+        let plain = submit_note(&Ok(Submit::Posted(native_door::Priority::Plain)));
+        assert!(plain.contains("plain priority") && plain.contains("peer") && !plain.contains("`now`"), "{plain:?}");
+        let now = submit_note(&Ok(Submit::Posted(native_door::Priority::Now)));
+        assert!(now.contains("`now` priority") && now.contains("pending tool") && now.contains("peer") && !now.contains("plain"), "{now:?}");
     }
 }
 
