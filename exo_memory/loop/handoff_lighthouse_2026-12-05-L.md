@@ -55,3 +55,5 @@ L's landing state at close: see the line below, written when P's landing ring wa
 - **On main and live on L:** the two gates (fetch-foreground, send-gate), the digest line, and the installer rows (P's first landing, 9e7fcfb1f).
 
 **D, step 1, replaces "pick up here" item 1:** pull; check out `l299-joint`; run the whole fast suite once (older reds judged against the base, as at L294 and L295); merge to main; build and install; push through the gate. The landing hand-back to finish is `handback/p-l299-land2-P_2026-12-05.md`, if P started it. Then items 2-6 above as written.
+
+**His word for D, 07:47 L: "the first thing we need to do on desktop is continuing to fix consonance".** So D opens on the room (`l299-joint` first), not on the track builder.
