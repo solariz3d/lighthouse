@@ -200,6 +200,10 @@ seat's in-flight file. Checkable from git history.*
   Why: the human is not the trigger, and a pane that finishes silently looks exactly like a pane that stalled.
 - A genuine interrupt goes at once — *stop, you are about to clobber something*.
   Why: it claims nothing and delivers nothing, so there is nothing to finish first (`BUILDING.md`, the order of a dispatch).
+- A native message headed [chair:MAIN] that arrives mid-turn is the room's order: act on it at that boundary, as you would a
+  pasted order; write its 'stopped at:' line if it supersedes your work.
+  Why: mid-turn, Claude Code wraps a native message as one to "decide whether/how to respond" after the current task, and B
+  read the busy-half test that way and did not write the asked line (`exo_memory/handback/p-l307-live-O_2026-12-06.md`).
 
 ## Briefing a seat — this is where the quality comes from
 

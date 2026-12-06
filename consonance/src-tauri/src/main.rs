@@ -14107,7 +14107,9 @@ fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Op
     // with every guard a STOP has and one more: a git step running on screen is never cut (`supersede_decision`). A cut pending waits.
     if supersedes(msg) && !cut_pending(pane_id) {
         let short = short_id(pane_id);
-        match supersede_decision(gate, composer, screen_idle, enabled, pane_git_step(&app.state::<PaneEmus>(), pane_id)) {
+        // L307: no Esc to a native seat for an ordinary order (`esc_allowed`); a STOP above keeps its Esc
+        let letter = read_letters().get(pane_id).cloned();
+        match seat_order(supersede_decision(gate, composer, screen_idle, enabled, pane_git_step(&app.state::<PaneEmus>(), pane_id)), esc_allowed(letter.as_deref())) {
             Interrupt::DeliverPlain => return None,
             Interrupt::EscThenDeliver => match send_esc_and_settle(app, pane_id) {
                 Ok((took, settled)) => {
@@ -14357,6 +14359,22 @@ fn supersede_decision(gate: PaneGate, composer: Composer, screen_idle: bool, ena
     }
 }
 
+/// L307 (his 06:31: "having it not interrupt a tool mid run saves us a lot of tokens over the long run"): may an ORDINARY chair order
+/// send Esc to this seat? Not to a native seat, keyed on the seat and not on whether its door reads open: a broken door gets a plain
+/// paste and its alarm, never a quiet return to cutting tools. A STOP or HOLD keeps its Esc on every seat (`interrupt_decision` is
+/// not asked this). PURE.
+fn esc_allowed(letter: Option<&str>) -> bool {
+    !native_door::is_native_door(letter)
+}
+
+/// The order rule for this seat: an Esc the seat may not be sent becomes a plain delivery; every wait stays a wait. PURE.
+fn seat_order(decision: Interrupt, esc_allowed: bool) -> Interrupt {
+    match decision {
+        Interrupt::EscThenDeliver if !esc_allowed => Interrupt::DeliverPlain,
+        d => d,
+    }
+}
+
 /// Why a chair order waits, for its board row and the chair's reply. PURE.
 fn order_wait_why(wait: Interrupt, git: Option<&str>) -> String {
     match wait {
@@ -14528,6 +14546,30 @@ mod newest_order_tests {
         let chair = body(concat!("fn chair_inject", "_exec("));
         let (note, stamp) = (chair.find("with_order_note(msg)").expect("the chair does not mark an order"), chair.find("with_send_stamp(&msg").unwrap());
         assert!(note < stamp, "the order note sits above the send stamp");
+    }
+
+    /// L307: an ordinary order sends no Esc to a native seat, at the door and in the drain; a STOP keeps its Esc on every seat.
+    #[test]
+    fn an_ordinary_order_sends_no_esc_to_a_native_seat_and_a_stop_keeps_its_esc() {
+        assert!(!esc_allowed(Some("B")), "the native seat");
+        for l in [Some("A"), Some("C"), Some("O"), None] {
+            assert!(esc_allowed(l), "{l:?} is not a native seat");
+        }
+        assert_eq!(seat_order(Interrupt::EscThenDeliver, false), Interrupt::DeliverPlain, "no Esc: delivered plain");
+        assert_eq!(seat_order(Interrupt::EscThenDeliver, true), Interrupt::EscThenDeliver);
+        for w in [Interrupt::DeliverPlain, Interrupt::WaitForDraft, Interrupt::WaitUnreadable, Interrupt::WaitForDialog, Interrupt::WaitForGit] {
+            assert_eq!(seat_order(w, false), w, "a wait stays a wait: {w:?}");
+        }
+        let s = include_str!("main.rs");
+        let body = |name: &str| { let at = s.find(name).expect(name); &s[at..at + s[at..].find("\n}\n").unwrap()] };
+        let door = body(concat!("fn gate_or_", "queue("));
+        let (stop, order) = (door.find("interrupt_decision(gate, composer").expect("the STOP rule"), door.find(concat!("if supersedes(msg) && !cut_", "pending(pane_id) {")).expect("the order"));
+        assert!(door[order..].contains(concat!("seat_order(supersede_", "decision(")), "the door's order rule is not asked per seat");
+        assert!(!door[stop..order].contains(concat!("seat_", "order(")) && !door[stop..order].contains(concat!("esc_", "allowed(")), "a STOP at the door lost its Esc");
+        let drain = body(concat!("fn drain_", "inboxes("));
+        let (stop, order) = (drain.find(".take_interrupt(").unwrap(), drain.find(concat!(".take_", "order(&pane, supersede_decision(")).unwrap());
+        assert!(drain[order..].contains(concat!("if esc && esc_", "allowed(")), "the drain's order Esc is not asked per seat");
+        assert!(!drain[stop..order].contains(concat!("esc_", "allowed(")), "a waiting STOP in the drain lost its Esc");
     }
 }
 
@@ -14921,7 +14963,8 @@ fn drain_inboxes(app: &AppHandle) {
         // before the FIFO head by the door's rule, on a seat whose open native door does not take it as it comes.
         if !native_skips_wait(&pane, box_empty) {
             if let Some((text, label, esc, waited)) = app.state::<Inbox>().take_order(&pane, supersede_decision(gate, composer, screen_idle, enabled, pane_git_step(&app.state::<PaneEmus>(), &pane)), Instant::now()) {
-                let settled = if esc { Some(send_esc_and_settle(app, &pane)) } else { None };
+                // L307: no Esc to a native seat for an ordinary order; the order is delivered plain
+                let settled = if esc && esc_allowed(read_letters().get(&pane).map(|s| s.as_str())) { Some(send_esc_and_settle(app, &pane)) } else { None };
                 let text = with_delivery_stamp(&text, chrono::Utc::now());
                 let wrote = inject_to_pane(&app.state::<Panes>(), &pane, &text, &app.state::<PaneEmus>());
                 let how = match settled {
