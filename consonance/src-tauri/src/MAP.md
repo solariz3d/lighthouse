@@ -136,13 +136,23 @@ the answer to a specific failure, and the comment above the function usually nam
   fuller entry is in `consonance/tools/README.md`.
 
 - `consonance/tools/handoff-check.js` and `handoff-check.test.js` (L305): what this machine owes the other, read from origin and the disk,
-  never from memory. Six checks, each line OK, OWED or STALE: local main against origin/main plus every handoff file in the working tree
+  never from memory. Seven checks, each line OK, OWED or STALE: local main against origin/main plus every handoff file in the working tree
   that origin/main lacks or differs from, and the newest handoff written for this machine; unlanded origin branches; the running exe
   against origin/main's newest first-parent commit touching `consonance/src-tauri`; `dev/shell/install.ps1 -Check`; the rows of
-  `exo_memory/loop/OWED.md` (a done row's sha must be on origin/main); the releases the newest handoffs name, by `gh release view`.
-  `--fast` skips the network and install.ps1 and reuses the last full run's lines (`<data>/handoff-check.json`). The librarian's
+  `exo_memory/loop/OWED.md` (a done row's sha must be on origin/main); the open lap on this machine, by `lap-open.js` (OWED while one
+  is open and per `parallel` lap, STALE when more than one is open or a row's status is not a word the ledger defines; L306); the releases the newest handoffs name, by `gh release view`. `--fast` skips the network and install.ps1 and reuses the last full run's lines (`<data>/handoff-check.json`). The librarian's
   SessionStart line (`hooks/sessionstart-body.js`) runs `--fast --not-ok`; `launch.ps1` starts a full run detached after the pull.
   Read only, exit 0. A Node tool, not part of the app.
+
+- `consonance/tools/lap-open.js` and `lap-open.test.js` (L306): which lap is open, from `exo_memory/loop/LAP.md` (`| id | machine |
+  chunk | opened | status | sha |`, columns found by the header) in the given checkout's working tree and origin/main, per machine.
+  `openLap(repoDir, machine)` gives the last open row on that machine or null; `openSet(repoDir, machine)` gives that row plus every
+  `parallel` row; with no machine, each machine's newest open row plus every `parallel` row. A row is open when `open`, or when `landed` with a sha not an ancestor of origin/main;
+  `dropped` is closed; a status the ledger does not define opens nothing and is a ledger fault, returned by `ledgerFaults(repoDir, machine)`
+  as `{ id, machine, word, row }` for the gates to deny on (handoff-check prints it STALE). A row with no machine binds every machine.
+  `lapLine(text)` reads the `LAP: <id> — <chunk>` line in the first 15 lines, never a `>`-quoted or fenced one. The packet gate
+  (`hooks/tier-gate.js`), the dispatch gate (`hooks/dispatch-gate.js`) and `handoff-check.js` read it. Read only. A Node module, not
+  part of the app.
 
 - `consonance/tools/landing-train.js` (L194): the landing train for dreamzone-3. Panes mark branches READY; it merges them in
   its own worktree, checks the batch under the exclusive hold and the memory gate, scans (credentials and privacy, failing
