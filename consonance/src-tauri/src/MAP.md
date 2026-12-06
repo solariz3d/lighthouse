@@ -136,13 +136,23 @@ the answer to a specific failure, and the comment above the function usually nam
   fuller entry is in `consonance/tools/README.md`.
 
 - `consonance/tools/handoff-check.js` and `handoff-check.test.js` (L305): what this machine owes the other, read from origin and the disk,
-  never from memory. Six checks, each line OK, OWED or STALE: local main against origin/main plus every handoff file in the working tree
+  never from memory. Seven checks, each line OK, OWED or STALE: local main against origin/main plus every handoff file in the working tree
   that origin/main lacks or differs from, and the newest handoff written for this machine; unlanded origin branches; the running exe
   against origin/main's newest first-parent commit touching `consonance/src-tauri`; `dev/shell/install.ps1 -Check`; the rows of
-  `exo_memory/loop/OWED.md` (a done row's sha must be on origin/main); the releases the newest handoffs name, by `gh release view`.
-  `--fast` skips the network and install.ps1 and reuses the last full run's lines (`<data>/handoff-check.json`). The librarian's
+  `exo_memory/loop/OWED.md` (a done row's sha must be on origin/main); the open lap on this machine, by `lap-open.js` (OWED while one
+  is open and per `parallel` lap, STALE when more than one is open or a row's status is not a word the ledger defines; L306); the releases the newest handoffs name, by `gh release view`. `--fast` skips the network and install.ps1 and reuses the last full run's lines (`<data>/handoff-check.json`). The librarian's
   SessionStart line (`hooks/sessionstart-body.js`) runs `--fast --not-ok`; `launch.ps1` starts a full run detached after the pull.
   Read only, exit 0. A Node tool, not part of the app.
+
+- `consonance/tools/lap-open.js` and `lap-open.test.js` (L306): which lap is open, from `exo_memory/loop/LAP.md` (`| id | machine |
+  chunk | opened | status | sha |`, columns found by the header) in the given checkout's working tree and origin/main, per machine.
+  `openLap(repoDir, machine)` gives the last open row on that machine or null; `openSet(repoDir, machine)` gives that row plus every
+  `parallel` row; with no machine, each machine's newest open row plus every `parallel` row. A row is open when `open`, or when `landed` with a sha not an ancestor of origin/main;
+  `dropped` is closed; a status the ledger does not define opens nothing and is a ledger fault, returned by `ledgerFaults(repoDir, machine)`
+  as `{ id, machine, word, row }` for the gates to deny on (handoff-check prints it STALE). A row with no machine binds every machine.
+  `lapLine(text)` reads the `LAP: <id> — <chunk>` line in the first 15 lines, never a `>`-quoted or fenced one. The packet gate
+  (`hooks/tier-gate.js`), the dispatch gate (`hooks/dispatch-gate.js`) and `handoff-check.js` read it. Read only. A Node module, not
+  part of the app.
 
 - `consonance/tools/landing-train.js` (L194): the landing train for dreamzone-3. Panes mark branches READY; it merges them in
   its own worktree, checks the batch under the exclusive hold and the memory gate, scans (credentials and privacy, failing
@@ -185,8 +195,28 @@ the answer to a specific failure, and the comment above the function usually nam
   yes/no; cheap to undo: yes/no` line in its first 15 lines, or carries checks its tier does not allow (`decide`, the pure rule; the deny names the line
   that tripped it). An "Amended" section may raise the tier after a miss. Since Amended 11:4x (D688 reopened) it also refuses UNDER-tiering: a just-do-it
   or check-it packet whose paths or subject touch a prove-it area (`AREAS`, `areasTouched`; overridden only by an Amended `TOUCHES:` line saying why
-  it is seen at once and cheap to undo), and a release packet with no `REVIEW:` line naming its review of the diffs since the last one. It fails open
-  on any error and writes `<data>/tier-gate.jsonl`. Its mutants are `consonance/tools/tier-gate.mutants.js` (both suites); registration is
+  it is seen at once and cheap to undo), and a release packet with no `REVIEW:` line naming its review of the diffs since the last one. Since L306 (A) it
+  also keeps the LAP rule (`decideLap`): a new packet, or an existing one dated 2026-12-06 or later, needs a `LAP: <id> — <chunk>` line in its first 15 lines, and one whose lap
+  is not in this machine's open set is refused, also when none is open ("open its row in LAP.md first"); a `parallel` row's packet carries
+  `PARALLEL: "<his words>" (date, path)` (any quote pair; not `>`-quoted; outside fenced blocks, paired by kind). The open set comes from
+  `consonance/tools/lap-open.js` (`openSet(repoDir, machine)`, `lapLine`; the machine is `CONSONANCE_MACHINE`, else `machine_tag`, else
+  none, which reads each machine's newest open row plus every parallel row, never the host name; while `ledgerFaults` reports a status
+  LAP.md does not define, every lap is refused, naming the row and the word), loaded by path from the room's checkout (`repoRoot()`, as dispatch-gate.js: `FERRY_REPO`, else `room_path`), never the
+  pane's cwd; when it cannot load, one visible line says `LAP gate off: cannot load lap-open.js (<path>)`. It fails open
+  on any error and writes `<data>/tier-gate.jsonl` (the lap rule's rows carry `rule: "lap"`). Its mutants are `consonance/tools/tier-gate.mutants.js` (both suites); registration is
   `dev/shell/install.ps1` (`-Only tier-gate.js`). `consonance/tools/tier-time.js` (and its test) reads the board and prints, per just-do-it lap, the
   minutes from his words to the hand-back ring that says the thing is in front of him, and the registered falsifier: per tier, the landed laps a later
   fix came back to (`wrongCounts`, `verdict`; more than 1 in 5 just-do-it laps moves the line, over 30 days by default).
+
+- `consonance/hooks/dispatch-gate.js` and `dispatch-gate.test.js`: the `PreToolUse` hook on `chair_inject` and `call_chair` that questions a
+  dispatch citing no commit or path (print mode by default), and since L306 the lap rule for `chair_inject` orders (`lapDecision`, the pure rule;
+  `lapCheck`, `isStopOrder`, `headLap`, `machineTag`). An order's lap is its `LAP:` line, else any L or D id starting its head (after blank
+  and `[[…]]` directive lines), else `chair_inject`'s own `lap` field; a field that disagrees with the text is DENIED, naming both. An order
+  naming a lap outside this machine's open set (`openSet(repo, machine)`) is DENIED with the reason, also when no lap is open, and every lap
+  id is DENIED while the reader reports a ledger fault (`LEDGER_FAULT_EXPORT`, a status the ledger does not define). With no machine set, the
+  set is read room-wide and every lap message says so. An order naming no lap, or a STOP, HOLD (any case, first word after the head) or
+  `[interrupt]` the rule would refuse, is a warning on `systemMessage`. The reader,
+  `consonance/tools/lap-open.js`, is loaded from the room the gate resolves (`repoRoot`), never beside the installed copy or from the cwd; when
+  it cannot load or has no `openSet`, every order carries "LAP gate off: cannot load lap-open.js (<path>)", and with no repo the INERT line
+  says "LAP gate off" too. The ledger row is `<data>/dispatch-gate.jsonl` (`lap`, `lap_rule`; outcome `denied`). Registration is
+  `dev/shell/install.ps1` (`-Only dispatch-gate.js`).

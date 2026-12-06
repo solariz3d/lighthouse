@@ -317,14 +317,18 @@ test('CONTRACT 1 — the question text is byte-identical across modes, and equal
     'the channel that no longer costs a click must not be the channel where the cue softens');
   assert.strictEqual(a.out.hookSpecificOutput.permissionDecisionReason, expected,
     "ask's question must be buildQuestion() and nothing else");
-  assert.strictEqual(p.out.systemMessage, 'UNCITED DISPATCH — ' + expected);
+  // AMENDED (the lap rule): a chair order's systemMessage now carries one lap line AFTER the question,
+  // separated by a blank line; here the sandbox has no lap reader, so it is the "LAP gate off" line.
+  // The question itself is held exactly as before; only that one trailing line is allowed.
+  const LAP_TAIL = '\n\nLAP gate off: cannot load lap-open.js (' + path.join(SANDBOX_REPO, 'consonance', 'tools', 'lap-open.js') + ')';
+  assert.strictEqual(p.out.systemMessage, 'UNCITED DISPATCH — ' + expected + LAP_TAIL);
   // FINDING, pinned rather than patched: the librarian's literal third equality — systemMessage ==
   // ask's question — does NOT hold and never did. The systemMessage carries the prefix
   // 'UNCITED DISPATCH — ' and permissionDecisionReason does not, in 7d40480 and in f8b64e8 before it
   // (dispatch-gate.js:254 vs :261; git show f8b64e8:consonance/hooks/dispatch-gate.js lines 212/216).
   // The relation that DOES hold is exactly a prefix, asserted here so any second divergence is red.
-  assert.strictEqual(a.out.systemMessage, 'UNCITED DISPATCH — ' + a.out.hookSpecificOutput.permissionDecisionReason,
-    'the two channels may differ by the UNCITED DISPATCH prefix and by nothing else');
+  assert.strictEqual(a.out.systemMessage, 'UNCITED DISPATCH — ' + a.out.hookSpecificOutput.permissionDecisionReason + LAP_TAIL,
+    'the two channels may differ by the UNCITED DISPATCH prefix and the lap line, and by nothing else');
 });
 
 test('CONTRACT 2 — print: systemMessage present and permissionDecision ABSENT; ask: both present', () => {
@@ -416,7 +420,12 @@ test('CONTRACT 6 — [interrupt] is exempt in BOTH modes, unchanged', () => {
     const r = fire(ARMS[mode], { tool_name: 'mcp__consonance__chair_inject',
       tool_input: { target: 'B', text: '[interrupt] stop, you are about to clobber the branch' } });
     assert.strictEqual(r.status, 0);
-    assert.strictEqual(r.stdout, '', mode + ': an interrupt must pass with no output at all');
+    // AMENDED (the lap rule): an interrupt is still never questioned and never stopped, but it now carries
+    // the lap line like every chair order (a warning by the order's words; here "LAP gate off", since the
+    // sandbox has no lap reader). So: exactly that line, and no question and no decision.
+    assert.strictEqual(r.stdout, JSON.stringify({ systemMessage: 'LAP gate off: cannot load lap-open.js (' +
+      path.join(SANDBOX_REPO, 'consonance', 'tools', 'lap-open.js') + ')' }),
+      mode + ': an interrupt must pass with the lap line and nothing else');
     assert.strictEqual(r.row.outcome, 'allowed');
     assert.strictEqual(r.row.cited, 'interrupt');
   }
@@ -694,7 +703,9 @@ test('MUTATION — the six contract clauses are load-bearing', () => {
       on: 'gate',
       find: "  const out = { systemMessage: 'UNCITED DISPATCH — ' + question };",
       replace: '  const out = {};',
-      probe: hookProbe((r) => !(r.print.out && typeof r.print.out.systemMessage === 'string' && r.print.out.systemMessage.length > 0)),
+      // AMENDED (the lap rule): a chair order's systemMessage now also carries the lap line, so with the question
+      // dropped it is still a non-empty string; the probe reads the question itself.
+      probe: hookProbe((r) => !(r.print.out && typeof r.print.out.systemMessage === 'string' && /^UNCITED DISPATCH — /.test(r.print.out.systemMessage))),
     },
     { // item 3: the asked row stamps a literal mode the hook did not emit — the ledger lies about itself
       id: 'contract-3/row-mode-lies',
@@ -732,7 +743,9 @@ test('MUTATION — the six contract clauses are load-bearing', () => {
       on: 'gate',
       find: "  if (INTERRUPT.test(text)) return { kind: 'interrupt', token: null };",
       replace: "  if (GATE_MODE !== 'print' && INTERRUPT.test(text)) return { kind: 'interrupt', token: null };",
-      probe: hookProbe((r) => r.iPrint.stdout !== '' || r.iPrint.row.cited !== 'interrupt'),
+      // AMENDED (the lap rule): an interrupt now carries the lap line, so "any output" no longer means "questioned";
+      // the probe reads the question itself.
+      probe: hookProbe((r) => /UNCITED DISPATCH/.test(r.iPrint.stdout) || r.iPrint.row.cited !== 'interrupt'),
     },
   ];
 
@@ -756,6 +769,593 @@ test('MUTATION — the six contract clauses are load-bearing', () => {
   assert.strictEqual(survivors.length, 0, 'survivors: ' + survivors.join(', '));
   assert.strictEqual(notApplied, 0, 'not applied: ' + skipped.join(', '));
   try { fs.rmSync(dir, { recursive: true, force: true }); } catch (_) {}
+});
+
+// ── THE LAP RULE: an order to a pane names the one open lap ─────────────────────────────────────
+//
+// The reader (`openSet`, `lapLine`) is another seat's module and is loaded from the REPO the gate
+// resolves, because the hook runs as an installed copy with no tools beside it. Here it is a stub
+// in a fixture repo, reading a fixture open set per machine; the room's own ledger is never read.
+
+const { isStopOrder, lapDecision } = require('./dispatch-gate.js');
+const OPEN = { id: 'L900', chunk: 'the fixture chunk', opened: 'a fixture morning' };
+
+test('lap row: an order naming another lap while one is open is DENIED, and the reason names both', () => {
+  const d = lapDecision('LAP: L901 — another chunk\ndo the other thing', { id: 'L901', chunk: 'another chunk' }, OPEN);
+  assert.strictEqual(d.rule, 'deny');
+  assert.strictEqual(d.lap, 'L901');
+  assert.ok(/L901/.test(d.reason) && /L900/.test(d.reason), 'the reason names the order\'s lap and the open one: ' + d.reason);
+  assert.ok(d.reason.includes('the fixture chunk'), 'and the open lap\'s chunk, so the chair can see what is open');
+});
+
+test('lap row: an order naming the open lap passes with nothing said', () => {
+  const d = lapDecision('LAP: L900 — the fixture chunk\na piece of it', { id: 'L900', chunk: 'the fixture chunk' }, OPEN);
+  assert.strictEqual(d.rule, 'ok');
+  assert.strictEqual(d.reason, undefined);
+});
+
+test('lap row: the ids are compared as ids, not as raw strings', () => {
+  assert.strictEqual(lapDecision('x', { id: ' l900 ', chunk: '' }, OPEN).rule, 'ok');
+  assert.strictEqual(lapDecision('x', { id: 'L9000', chunk: '' }, OPEN).rule, 'deny', 'a longer id is another lap');
+});
+
+test('lap row: an order with no LAP line WARNS and is never denied', () => {
+  const d = lapDecision('do the thing', null, OPEN);
+  assert.strictEqual(d.rule, 'warn');
+  assert.ok(/LAP:/.test(d.reason) && /L900/.test(d.reason), 'the warning says what to add: ' + d.reason);
+});
+
+test('lap row: a STOP or an [interrupt] with no LAP line warns and passes', () => {
+  for (const t of ['STOP, you are about to clobber the branch', '[interrupt] hold the push']) {
+    assert.strictEqual(lapDecision(t, null, OPEN).rule, 'warn', t);
+  }
+});
+
+test('lap row: a STOP or an [interrupt] that names another lap is never denied', () => {
+  const named = { id: 'L901', chunk: '' };
+  for (const t of ['LAP: L901\nL901 STOP the push', 'LAP: L901\n[interrupt] stop']) {
+    const d = lapDecision(t, named, OPEN);
+    assert.strictEqual(d.rule, 'warn', t);
+    assert.ok(/L900/.test(d.reason), 'it still says which lap is open');
+  }
+});
+
+// AMENDED, by name: was 'lap row: with no lap open nothing is denied, and the warning says none is open'.
+// The rule changed (the librarian's ruling F3 on the second read): a lap id not in the open set is refused,
+// also when none is open, because the window after a landing is where two laps could start unrefused.
+// An order with no lap id still only warns.
+test('lap row: with no lap open, an order naming a lap is DENIED until its row is opened; one naming none warns', () => {
+  const d = lapDecision('LAP: L901 — another chunk', { id: 'L901', chunk: 'another chunk' }, null);
+  assert.strictEqual(d.rule, 'deny');
+  assert.ok(/no lap is open/i.test(d.reason) && /open its row in LAP\.md first/.test(d.reason), d.reason);
+  const e = lapDecision('do the thing', null, []);
+  assert.strictEqual(e.rule, 'warn');
+  assert.ok(/no lap is open/i.test(e.reason), e.reason);
+});
+
+test('lap row: with no LAP line, the lap id at the head of the order is its lap', () => {
+  for (const t of ['L901 (B): build it', 'L901 (P), the landing pane: land it', 'L901 same lap: go', 'L901 Same Lap: go', 'L901: the one landing',
+                   '[chair:MAIN] L901 (B): build it', 'D901 (B): build it', '\n\nL901 (B): build it']) {
+    const d = lapDecision(t, null, OPEN);
+    assert.strictEqual(d.rule, 'deny', t);
+    assert.strictEqual(d.lap, t.includes('D901') ? 'D901' : 'L901', t);
+  }
+  for (const t of ['L900 (B): a piece', 'L900 same lap: go on', 'L900: land it']) assert.strictEqual(lapDecision(t, null, OPEN).rule, 'ok', t);
+  // AMENDED, by name (the rule changed: the librarian's R4 on A's read, any L/D id at the start of the head is the id, with
+  // no separator needed): 'L901 is done' left this list; it is an id at the head now, and the R4 row below asserts it.
+  for (const t of ['see L901 for it', 'X901 (B): build it', 'L90 (B): build it', 'L90100 (B): build it', 'build it\nL901 (B): x']) {
+    assert.strictEqual(lapDecision(t, null, OPEN).rule, 'warn', 'no id at the head: ' + t);
+  }
+  assert.strictEqual(lapDecision('L901 (B): x\nLAP: L900', { id: 'L900', chunk: '' }, OPEN).rule, 'ok', 'a LAP line wins over the head');
+});
+
+test('lap row: any lap in the open set passes, and one outside it is denied, naming the set', () => {
+  const set = [OPEN, { id: 'L902', chunk: 'a parallel chunk', opened: 'his words' }];
+  assert.strictEqual(lapDecision('L902 (B): x', null, set).rule, 'ok');
+  assert.strictEqual(lapDecision('L900 (B): x', null, set).rule, 'ok');
+  const d = lapDecision('L901 (B): x', null, set);
+  assert.strictEqual(d.rule, 'deny');
+  assert.ok(/L900/.test(d.reason) && /L902/.test(d.reason) && /open its row in LAP\.md first/.test(d.reason), d.reason);
+});
+
+// AMENDED, by name: was 'a stop order: the head form with its seat, and a D id, are stops; a lower-case Stop is not'.
+// The rule changed (the librarian's R5 on A's read, revising F5): a STOP or HOLD in any case, as the first word after the
+// head, is a stop, because refusing a stop costs more than a false stop. 'Stop the build now.' and 'L901 (O): Stop the
+// build' moved from the not-stops to the stops.
+test('a stop order: the head form with its seat, and a D id, are stops, in any case; STOP not first after the head is not', () => {
+  for (const t of ['L901 (O): STOP the build, now.', 'D901 STOP the push', 'D901 same lap: HOLD', 'L901 same lap: STOP L902, now',
+                   'Stop the build now.', 'L901 (O): Stop the build']) {
+    assert.strictEqual(isStopOrder(t), true, t);
+    assert.strictEqual(lapDecision(t, null, OPEN).rule, 'warn', 'never denied: ' + t);
+  }
+  for (const t of ['L901 (O): the STOP button']) {
+    assert.strictEqual(isStopOrder(t), false, t);
+  }
+});
+
+test('a stop order is read at the head, as the app reads its STOP and HOLD', () => {
+  for (const t of ['STOP', 'HOLD the merge', 'L900 STOP', 'L900, same lap — HOLD', 'same lap: STOP now', '[interrupt] x', 'x [INTERRUPT]',
+                   'LAP: L900 — the fixture chunk\nSTOP the push']) {   // a LAP line above the STOP does not hide it
+    assert.strictEqual(isStopOrder(t), true, t);
+  }
+  // AMENDED, by name (the rule changed: R5, a stop in any case is a stop): 'stop by and read' left the not-stops. It is a
+  // lower-case stop as the first word, so it is a stop now; the R5 row below asserts it.
+  for (const t of ['STOPPED at the merge', 'please STOP', 'LAP: L900\nthe plan\nSTOP', '', null]) {
+    assert.strictEqual(isStopOrder(t), false, String(t));
+  }
+});
+
+// The hook as the harness runs it, against a fixture repo whose reader is a stub.
+const LAP_READER_STUB = [
+  "'use strict';",
+  "const fs = require('fs'), path = require('path');",
+  "exports.openSet = (dir, machine) => { const f = path.join(dir, 'fixture-open-set.json');",
+  "  if (fs.existsSync(path.join(dir, 'fixture-reader-throws'))) throw new Error('fixture: the reader broke');",
+  "  if (!fs.existsSync(f)) return []; const all = JSON.parse(fs.readFileSync(f, 'utf8'));",
+  "  return machine ? (all[machine] || []) : Object.values(all).flat(); };   // no machine: every machine's set, room-wide (the reader's R3 contract, one open row each)",
+  "exports.lapLine = (text) => { const head = String(text || '').split(/\\r?\\n/).slice(0, 15);",
+  "  for (const l of head) { const m = /^LAP:\\s*(\\S+)(?:\\s+—\\s+(.*))?$/.exec(l.trim()); if (m) return { id: m[1], chunk: m[2] || '' }; }",
+  "  return null; };",
+].join('\n');
+
+function lapFixture(opts) {
+  const dir = require('../tools/scratch.js').mkdtemp('dg-lap-repo-');
+  fs.mkdirSync(path.join(dir, 'consonance', 'tools'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'consonance', 'tools', 'lap-open.js'), LAP_READER_STUB);
+  // the open set per machine: opts.set whole, or opts.open as this machine's ('L', which fireLap names) only lap
+  const set = opts.set || (opts.open ? { L: [opts.open] } : null);
+  if (set) fs.writeFileSync(path.join(dir, 'fixture-open-set.json'), JSON.stringify(set));
+  if (opts.throws) fs.writeFileSync(path.join(dir, 'fixture-reader-throws'), '');
+  return dir;
+}
+
+function fireLap(repo, payload, extra) {
+  const data = require('../tools/scratch.js').mkdtemp('dg-lap-ledger-');
+  const x = spawnSync(process.execPath, [(extra && extra.file) || HOOK], {
+    input: JSON.stringify(payload), encoding: 'utf8', cwd: (extra && extra.cwd) || undefined,
+    env: Object.assign({}, process.env, { FERRY_REPO: repo, CONSONANCE_DATA: data, CONSONANCE_MACHINE: 'L' }, (extra && extra.env) || {}),
+  });
+  const stdout = (x.stdout || '').trim();
+  let out = null;
+  if (stdout) { try { out = JSON.parse(stdout); } catch (_) { out = { UNPARSEABLE: stdout }; } }
+  const f = path.join(data, 'dispatch-gate.jsonl');
+  const rows = fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map((s) => JSON.parse(s)) : [];
+  return { status: x.status, stdout, out, row: rows[rows.length - 1] || null, rows };
+}
+
+const order = (text, target) => ({ tool_name: 'mcp__consonance__chair_inject', tool_input: { target: target || 'B', text } });
+const CITE = ' (read consonance/tools/lap-open.js)';
+
+test('lap hook: an order naming another lap is DENIED on the deny channel in both modes, and the row says so', () => {
+  const repo = lapFixture({ open: OPEN });
+  for (const mode of ['print', 'ask']) {
+    const r = fireLap(repo, order('LAP: L901 — another chunk\ndo it' + CITE), { env: { CONSONANCE_GATE_MODE: mode } });
+    assert.strictEqual(r.status, 0);
+    assert.ok(r.out && r.out.hookSpecificOutput, mode + ': nothing was emitted: ' + r.stdout);
+    assert.strictEqual(r.out.hookSpecificOutput.permissionDecision, 'deny', mode);
+    assert.ok(/L901/.test(r.out.hookSpecificOutput.permissionDecisionReason) &&
+              /L900/.test(r.out.hookSpecificOutput.permissionDecisionReason), mode + ': the reason names both laps');
+    assert.strictEqual(r.row.outcome, 'denied');
+    assert.strictEqual(r.row.lap, 'L901');
+    assert.strictEqual(r.row.lap_rule, 'deny');
+  }
+});
+
+test('lap hook: a cited order naming the open lap passes with no output at all', () => {
+  const r = fireLap(lapFixture({ open: OPEN }), order('LAP: L900 — the fixture chunk\na piece' + CITE));
+  assert.strictEqual(r.status, 0);
+  assert.strictEqual(r.stdout, '');
+  assert.strictEqual(r.row.outcome, 'allowed');
+  assert.strictEqual(r.row.lap, 'L900');
+  assert.strictEqual(r.row.lap_rule, 'ok');
+});
+
+test('lap hook: a cited order with no LAP line warns on the channel that survives bypass, and is not stopped', () => {
+  const r = fireLap(lapFixture({ open: OPEN }), order('a piece' + CITE));
+  assert.strictEqual(r.status, 0);
+  assert.ok(r.out && /LAP:/.test(r.out.systemMessage) && /L900/.test(r.out.systemMessage), r.stdout);
+  assert.strictEqual(r.out.hookSpecificOutput, undefined, 'a warning carries no permissionDecision');
+  assert.strictEqual(r.row.outcome, 'allowed');
+  assert.strictEqual(r.row.lap_rule, 'warn');
+});
+
+test('lap hook: an uncited order with no LAP line keeps its question whole and adds the warning after it', () => {
+  const repo = lapFixture({ open: OPEN });
+  const p = fireLap(repo, order('a confident paragraph citing nothing at all'), { env: { CONSONANCE_GATE_MODE: 'print' } });
+  const a = fireLap(repo, order('a confident paragraph citing nothing at all'), { env: { CONSONANCE_GATE_MODE: 'ask' } });
+  const q = 'UNCITED DISPATCH — ' + buildQuestion('mcp__consonance__chair_inject', false);
+  assert.ok(p.out.systemMessage.startsWith(q + '\n\n'), 'the question is first and unchanged');
+  assert.ok(/L900/.test(p.out.systemMessage.slice(q.length)), 'the lap warning follows it');
+  assert.strictEqual(a.out.hookSpecificOutput.permissionDecision, 'ask', 'a missing LAP line never turns an ask into a deny');
+});
+
+test('lap hook: a STOP naming another lap goes through', () => {
+  const r = fireLap(lapFixture({ open: OPEN }), order('LAP: L901\nL901 STOP the push now'));
+  assert.notStrictEqual(r.out && r.out.hookSpecificOutput && r.out.hookSpecificOutput.permissionDecision, 'deny');
+  assert.strictEqual(r.row.lap_rule, 'warn');
+});
+
+test('lap hook: the librarian\'s call to the chair is not an order to a pane, and the lap rule does not read it', () => {
+  const r = fireLap(lapFixture({ open: OPEN }),
+    { tool_name: 'mcp__consonance__call_chair', tool_input: { text: 'LAP: L901 — another chunk' + CITE } });
+  assert.strictEqual(r.stdout, '');
+  assert.strictEqual(r.row.lap_rule, undefined);
+});
+
+test('lap hook: a reader that throws fails OPEN and says the lap was not checked', () => {
+  const r = fireLap(lapFixture({ open: OPEN, throws: true }), order('LAP: L901 — another chunk' + CITE));
+  assert.strictEqual(r.status, 0);
+  assert.strictEqual(r.out.hookSpecificOutput, undefined, 'never a deny on a broken reader');
+  assert.ok(/not checked/i.test(r.out.systemMessage), r.stdout);
+  assert.strictEqual(r.row.lap_rule, 'unread');
+});
+
+test('lap hook: a reader that cannot be loaded turns the rule off, and every order says so in one line', () => {
+  const file = path.join(SANDBOX_REPO, 'consonance', 'tools', 'lap-open.js');
+  const line = 'LAP gate off: cannot load lap-open.js (' + file + ')';
+  const uncited = fireLap(SANDBOX_REPO, order('LAP: L901 — another chunk, citing nothing'));   // no reader file at all
+  const broken = lapFixture({ open: OPEN });
+  fs.writeFileSync(path.join(broken, 'consonance', 'tools', 'lap-open.js'), "throw new Error('fixture: a reader that will not load');");
+  const throwsAtLoad = fireLap(broken, order('LAP: L901 — another chunk' + CITE));
+  const brokenLine = 'LAP gate off: cannot load lap-open.js (' + path.join(broken, 'consonance', 'tools', 'lap-open.js') + ')';
+  for (const [r, want] of [[uncited, line], [throwsAtLoad, brokenLine]]) {
+    assert.strictEqual(r.status, 0);
+    assert.strictEqual(!!(r.out.hookSpecificOutput && r.out.hookSpecificOutput.permissionDecision === 'deny'), false, 'fail open');
+    assert.ok(r.out.systemMessage.split('\n').includes(want), 'the line, whole: ' + r.stdout);
+    assert.strictEqual(r.row.lap_rule, 'off');
+  }
+  assert.strictEqual(throwsAtLoad.stdout, JSON.stringify({ systemMessage: brokenLine }), 'a cited order carries that line and nothing else');
+});
+
+test('lap hook: the rule reads the room the gate resolves, not the cwd it runs in', () => {
+  const room = lapFixture({ open: OPEN });
+  const pane = lapFixture({ open: { id: 'L901', chunk: 'an old branch\'s lap', opened: 'earlier' } });
+  const ours = fireLap(room, order('LAP: L900 — the fixture chunk' + CITE), { cwd: pane });
+  const theirs = fireLap(room, order('LAP: L901 — an old branch\'s lap' + CITE), { cwd: pane });
+  assert.strictEqual(ours.stdout, '', 'the room\'s open lap passes from a worktree cwd: ' + ours.stdout);
+  assert.strictEqual(theirs.out && theirs.out.hookSpecificOutput && theirs.out.hookSpecificOutput.permissionDecision, 'deny',
+    'the cwd\'s ledger is not read: ' + theirs.stdout);
+});
+
+test('lap hook: an order in the head form, with no LAP line, naming another lap is DENIED', () => {
+  const r = fireLap(lapFixture({ open: OPEN }), order('L901 (B): build the other thing' + CITE));
+  assert.strictEqual(r.out && r.out.hookSpecificOutput && r.out.hookSpecificOutput.permissionDecision, 'deny', r.stdout);
+  assert.strictEqual(r.row.lap, 'L901');
+  assert.strictEqual(fireLap(lapFixture({ open: OPEN }), order('L900 same lap: a piece' + CITE)).stdout, '', 'the open lap in the head passes');
+});
+
+test('lap hook: with no lap open, an order naming a lap is DENIED, and a stop naming one is sent', () => {
+  const repo = lapFixture({ set: { L: [] } });
+  const r = fireLap(repo, order('L901 (B): start the next lap' + CITE));
+  assert.strictEqual(r.out && r.out.hookSpecificOutput && r.out.hookSpecificOutput.permissionDecision, 'deny', r.stdout);
+  assert.ok(/open its row in LAP\.md first/.test(r.out.hookSpecificOutput.permissionDecisionReason));
+  const s = fireLap(repo, order('L901 (O): STOP the build, now.'));
+  assert.notStrictEqual(s.out && s.out.hookSpecificOutput && s.out.hookSpecificOutput.permissionDecision, 'deny', s.stdout);
+});
+
+test('lap hook: the open set asked for is this machine\'s, named as the hand-off check names it', () => {
+  const repo = lapFixture({ set: { L: [OPEN], D: [{ id: 'L901', chunk: 'the other machine\'s chunk', opened: 'there' }] } });
+  const deny = (r) => !!(r.out && r.out.hookSpecificOutput && r.out.hookSpecificOutput.permissionDecision === 'deny');
+  assert.strictEqual(deny(fireLap(repo, order('L901 (B): x' + CITE))), true, 'on L, the other machine\'s lap is refused');
+  assert.strictEqual(deny(fireLap(repo, order('L901 (B): x' + CITE), { env: { CONSONANCE_MACHINE: 'D' } })), false, 'on D it is the open one');
+  assert.strictEqual(deny(fireLap(repo, order('L900 (B): x' + CITE), { env: { CONSONANCE_MACHINE: 'D' } })), true);
+  const home = require('../tools/scratch.js').mkdtemp('dg-lap-home-');
+  fs.writeFileSync(path.join(home, '.consonance.json'), JSON.stringify({ machine_tag: 'D' }));
+  const fromConfig = fireLap(repo, order('L901 (B): x' + CITE), { env: { CONSONANCE_MACHINE: '', USERPROFILE: home, HOME: home } });
+  assert.strictEqual(deny(fromConfig), false, 'with no env, machine_tag in the config names the machine: ' + fromConfig.stdout);
+  const otherFromConfig = fireLap(repo, order('L900 (B): x' + CITE), { env: { CONSONANCE_MACHINE: '', USERPROFILE: home, HOME: home } });
+  assert.strictEqual(deny(otherFromConfig), true, 'and only that machine: room-wide would let L\'s lap through: ' + otherFromConfig.stdout);
+});
+
+test('lap hook: with no machine tag set, the open set is read room-wide, never by the host name', () => {
+  const repo = lapFixture({ set: { L: [OPEN], D: [{ id: 'L901', chunk: 'the other machine\'s chunk', opened: 'there' }] } });
+  const home = require('../tools/scratch.js').mkdtemp('dg-lap-home-');
+  fs.writeFileSync(path.join(home, '.consonance.json'), JSON.stringify({}));   // a config with no machine_tag
+  const env = { CONSONANCE_MACHINE: '', USERPROFILE: home, HOME: home };
+  const deny = (r) => !!(r.out && r.out.hookSpecificOutput && r.out.hookSpecificOutput.permissionDecision === 'deny');
+  for (const id of ['L900', 'L901']) {
+    const r = fireLap(repo, order(id + ' (B): x' + CITE), { env });
+    assert.strictEqual(deny(r), false, id + ' is open somewhere in the room, so it passes: ' + r.stdout);
+  }
+  assert.strictEqual(deny(fireLap(repo, order('L902 (B): x' + CITE), { env })), true, 'a lap open nowhere is still refused');
+});
+
+test('lap hook: an open set that is not a list fails OPEN and says the lap was not checked', () => {
+  const repo = lapFixture({ open: OPEN });
+  fs.writeFileSync(path.join(repo, 'consonance', 'tools', 'lap-open.js'),
+    LAP_READER_STUB + '\nexports.openSet = () => null;');
+  const r = fireLap(repo, order('L901 (B): x' + CITE));
+  assert.strictEqual(r.out && r.out.hookSpecificOutput, undefined, 'never a deny on an answer it cannot read: ' + r.stdout);
+  assert.ok(/not checked/i.test(r.out.systemMessage), r.stdout);
+  assert.strictEqual(r.row.lap_rule, 'unread');
+});
+
+test('lap hook: a reader with no openSet turns the rule off, and says so in one line', () => {
+  const repo = lapFixture({ open: OPEN });
+  const file = path.join(repo, 'consonance', 'tools', 'lap-open.js');
+  fs.writeFileSync(file, LAP_READER_STUB.replace('exports.openSet =', 'exports.openLap ='));
+  const r = fireLap(repo, order('L901 (B): x' + CITE));
+  assert.strictEqual(r.out && r.out.hookSpecificOutput, undefined, 'fail open: ' + r.stdout);
+  assert.ok(r.out && r.out.systemMessage.startsWith('LAP gate off: cannot load lap-open.js (' + file + ')'), r.stdout);
+  assert.strictEqual(r.row.lap_rule, 'off');
+});
+
+// The heads of a real burst of four laps at once (sixteen orders to the panes inside a quarter hour), with fixture ids and
+// fixture bodies: L900 is the open lap, L901-L903 are the three that started beside it. Each order cites, so only the lap
+// rule speaks. Without the head read, every one of these was only warned.
+const BURST = [
+  'L900 (P): close out the fixes.', 'L900 (A): ship the files.', 'L901 (B): build the newest-order rule.',
+  'L901 (O): two residuals, on a branch.', 'L902 (A): a scope read, no code.', 'L902 (C): a scope read, no code.',
+  'L902 (E): a scope read, no code.', 'L901 same lap: the test bar is lighter.', 'L902 same lap: the build as ruled.',
+  'L902 same lap: build the two items.', 'L901 same lap: revert one, keep one. Then take L903, below.', 'L902 same lap: build the two items.',
+  'L901 same lap: the test bar, and the split.', 'L902 same lap: build one item only.', 'L901 same lap: STOP L903, now. Another pane keeps it.',
+  'L900 same lap: closed.',
+];
+test('lap hook: a four-lap burst in the head form is refused, but for the open lap\'s orders and the stop', () => {
+  const repo = lapFixture({ open: OPEN });
+  const tally = { ok: 0, deny: 0, warn: 0 };
+  const denied = [];
+  for (const t of BURST) {
+    const r = fireLap(repo, order(t + CITE));
+    tally[r.row.lap_rule] = (tally[r.row.lap_rule] || 0) + 1;
+    if (r.out && r.out.hookSpecificOutput && r.out.hookSpecificOutput.permissionDecision === 'deny') denied.push(t);
+  }
+  assert.deepStrictEqual(tally, { ok: 3, deny: 12, warn: 1 });
+  assert.strictEqual(denied.length, 12);
+  assert.ok(denied.every((t) => !t.startsWith('L900')) && !denied.some((t) => /STOP/.test(t)), denied.join(' | '));
+});
+
+// The seam, with the room's own reader when it sits in this tree (it lands beside this file), on fixture ledgers written at
+// the reader's own LAP_PATH. Skipped, and said, where the reader is not in this tree or has no openSet yet.
+// AMENDED, by name (the rule's inputs changed): the fixture ledger carries the machine column the room's ledger gained, the
+// gate asks openSet for this machine's set, and the reader must have openSet, so the row is skipped on a reader without it.
+const ROOM_READER = path.join(__dirname, '..', 'tools', 'lap-open.js');
+const roomReaderHasSet = () => { try { return typeof require(ROOM_READER).openSet === 'function'; } catch (_) { return false; } };
+test('lap hook: with the room\'s own reader, on fixture ledgers, the three rows hold', { skip: !(fs.existsSync(ROOM_READER) && roomReaderHasSet()) && 'the reader, with openSet, is not in this tree' }, () => {
+  const reader = require(ROOM_READER);
+  const ledger = (rows) => {
+    const dir = require('../tools/scratch.js').mkdtemp('dg-lap-seam-');
+    fs.mkdirSync(path.join(dir, 'consonance', 'tools'), { recursive: true });
+    fs.copyFileSync(ROOM_READER, path.join(dir, 'consonance', 'tools', 'lap-open.js'));
+    fs.mkdirSync(path.dirname(path.join(dir, reader.LAP_PATH)), { recursive: true });
+    fs.writeFileSync(path.join(dir, reader.LAP_PATH), '| id | machine | chunk | opened | status | sha |\n|---|---|---|---|---|---|\n' +
+      rows.map((r) => '| ' + [r[0], 'L', ...r.slice(1)].join(' | ') + ' |').join('\n') + '\n');
+    return dir;
+  };
+  const room = ledger([['L899', 'an earlier chunk', 'before', 'dropped', '-'], ['L900', 'the fixture chunk', 'a fixture morning', 'open', '-']]);
+  const other = fireLap(room, order('LAP: L901 — another chunk' + CITE));
+  assert.strictEqual(other.out.hookSpecificOutput.permissionDecision, 'deny', other.stdout);
+  assert.ok(/L900 \(the fixture chunk/.test(other.out.hookSpecificOutput.permissionDecisionReason));
+  assert.strictEqual(fireLap(room, order('LAP: L900' + CITE)).stdout, '', 'an id-only LAP line names the open lap');
+  assert.strictEqual(fireLap(room, order('L901 (B): x' + CITE)).out.hookSpecificOutput.permissionDecision, 'deny', 'the head form too');
+  const none = fireLap(room, order('a piece' + CITE));
+  assert.ok(/no "LAP: <id>" line/.test(none.out.systemMessage) && !none.out.hookSpecificOutput);
+  const pane = ledger([['L901', 'an old branch\'s lap', 'earlier', 'open', '-']]);
+  assert.strictEqual(fireLap(room, order('LAP: L901' + CITE), { cwd: pane }).out.hookSpecificOutput.permissionDecision, 'deny',
+    'a cwd whose ledger differs still reads the room\'s');
+});
+
+test('lap hook: the installed copy, alone in a folder, reads the reader from the repo it resolves', () => {
+  const lone = require('../tools/scratch.js').mkdtemp('dg-lap-installed-');
+  const file = path.join(lone, 'dispatch-gate.js');
+  fs.copyFileSync(HOOK, file);
+  const r = fireLap(lapFixture({ open: OPEN }), order('LAP: L901 — another chunk' + CITE), { file });
+  assert.ok(r.out && r.out.hookSpecificOutput, 'nothing was emitted: ' + r.stdout);
+  assert.strictEqual(r.out.hookSpecificOutput.permissionDecision, 'deny');
+});
+
+// ── The fix round on A's non-author read, as the librarian ruled it: B3, R1, R2, R4, R5, R6 here; R3 at the seam ──
+
+const NO_MACHINE_NOTE = '(no machine set: CONSONANCE_MACHINE or machine_tag; read room-wide)';
+const isDeny = (r) => !!(r.out && r.out.hookSpecificOutput && r.out.hookSpecificOutput.permissionDecision === 'deny');
+const noMachineEnv = () => {
+  const home = require('../tools/scratch.js').mkdtemp('dg-lap-home-');
+  fs.writeFileSync(path.join(home, '.consonance.json'), JSON.stringify({}));   // a config with no machine_tag
+  return { CONSONANCE_MACHINE: '', USERPROFILE: home, HOME: home };
+};
+
+test('lap row: with no machine set, the deny says the open set was read room-wide; with one set, it does not', () => {
+  const none = lapDecision('L901 (B): x', null, OPEN, undefined);
+  assert.strictEqual(none.rule, 'deny');
+  assert.ok(none.reason.includes(NO_MACHINE_NOTE), none.reason);
+  assert.ok(lapDecision('L901 (B): x', null, [], undefined).reason.includes(NO_MACHINE_NOTE), 'also when none is open');
+  assert.ok(!lapDecision('L901 (B): x', null, OPEN, 'L').reason.includes('no machine set'), 'a machine named: no note');
+});
+
+test('lap hook: with no machine set, the refusal the chair reads carries the room-wide note', () => {
+  const repo = lapFixture({ set: { L: [OPEN], D: [{ id: 'L901', chunk: 'the other machine\'s chunk', opened: 'there' }] } });
+  const r = fireLap(repo, order('L902 (B): x' + CITE), { env: noMachineEnv() });
+  assert.strictEqual(isDeny(r), true, r.stdout);
+  assert.ok(r.out.hookSpecificOutput.permissionDecisionReason.includes(NO_MACHINE_NOTE), r.stdout);
+  const tagged = fireLap(repo, order('L902 (B): x' + CITE));
+  assert.ok(!tagged.out.hookSpecificOutput.permissionDecisionReason.includes('no machine set'), tagged.stdout);
+});
+
+test('lap row: a [[withdraw-queued N]] line and blank lines above the head do not hide its lap id', () => {
+  for (const t of ['[[withdraw-queued 1]]\nL901 (O): build the defects', '[[withdraw-queued 12]]\n\nL901 same lap: go',
+                   '\n[[withdraw-queued 2]]\n\n[[withdraw-queued 3]]\nL901: land it']) {
+    const d = lapDecision(t, null, OPEN);
+    assert.strictEqual(d.rule, 'deny', JSON.stringify(t));
+    assert.strictEqual(d.lap, 'L901', JSON.stringify(t));
+  }
+  assert.strictEqual(lapDecision('[[withdraw-queued 1]]\nL900 same lap: a piece', null, OPEN).rule, 'ok', 'the open lap behind it passes');
+  assert.strictEqual(lapDecision('[[withdraw-queued 1]]\ndo the thing', null, OPEN).rule, 'warn', 'no id behind it still only warns');
+});
+
+test('lap hook: an order behind a [[withdraw-queued N]] line, naming another lap, is DENIED', () => {
+  const r = fireLap(lapFixture({ open: OPEN }), order('[[withdraw-queued 1]]\nL901 (O): build the defects' + CITE));
+  assert.strictEqual(isDeny(r), true, r.stdout);
+  assert.strictEqual(r.row.lap, 'L901');
+});
+
+test('a stop order: a STOP behind a [[withdraw-queued N]] line is a stop, also under a LAP line for another lap', () => {
+  for (const t of ['[[withdraw-queued 1]]\nLAP: L901 — the defects\nSTOP the build', '[[withdraw-queued 1]]\nL901 (O): STOP the build',
+                   '\n[[withdraw-queued 1]]\n\nLAP: L901\n\nHOLD the merge']) {
+    assert.strictEqual(isStopOrder(t), true, JSON.stringify(t));
+    assert.strictEqual(lapDecision(t, { id: 'L901', chunk: '' }, OPEN).rule, 'warn', 'never denied: ' + JSON.stringify(t));
+  }
+  const r = fireLap(lapFixture({ open: OPEN }), order('[[withdraw-queued 1]]\nLAP: L901 — the defects\nSTOP the build'));
+  assert.strictEqual(isDeny(r), false, r.stdout);
+  assert.strictEqual(r.row.lap_rule, 'warn');
+});
+
+test('lap row: any L or D id at the start of the head is its lap id, whatever follows it', () => {
+  for (const t of ['L901 build it', 'L901 — build it', 'L901—build it', 'L901(O): build it', 'L901  (O): build it', '**L901 (O):** build it',
+                   '**L901** (O): build it', 'L901 same-lap: go', 'L901, build it', 'L901 is done', '[chair:MAIN] **L901** build it']) {
+    const d = lapDecision(t, null, OPEN);
+    assert.strictEqual(d.rule, 'deny', t);
+    assert.strictEqual(d.lap, 'L901', t);
+  }
+  assert.strictEqual(lapDecision('D901b (O): build it', null, OPEN).lap, 'D901b', 'a lettered id is read whole, as the LAP line reads it');
+  for (const t of ['L901build it', 'L901x7 (B): x', 'L90100 build it']) assert.strictEqual(lapDecision(t, null, OPEN).rule, 'warn', 'not an id: ' + t);
+  assert.strictEqual(lapDecision('L900 — a piece', null, OPEN).rule, 'ok');
+});
+
+test('a stop order: a [tag], two seat groups, bold, and stop or hold in any case are stops; not first after the head is not', () => {
+  for (const t of ['[chair:MAIN] L901 (O): STOP the build', 'L901 (A)(O): STOP', 'L901 (A) (O): HOLD the merge', 'L901 (O): Stop the build now.',
+                   'stop by and read', 'Hold the merge', '**L901 (O): STOP**', 'L901 — stop', 'L901(O):stop', '[chair:MAIN] stop now']) {
+    assert.strictEqual(isStopOrder(t), true, t);
+    assert.strictEqual(lapDecision(t, null, OPEN).rule, 'warn', 'never denied: ' + t);
+  }
+  for (const t of ['please STOP', 'STOPPED at the merge', 'stopping the build', 'L901 (O): holding the merge', 'L901 (O): the STOP button']) {
+    assert.strictEqual(isStopOrder(t), false, t);
+  }
+});
+
+test('lap row: the lap is the LAP line, then the head id, then the verb\'s own lap field; a field that disagrees is DENIED, naming both', () => {
+  assert.strictEqual(lapDecision('a piece', null, OPEN, 'L', 'L901').rule, 'deny', 'no id in the text: the field names the lap');
+  assert.strictEqual(lapDecision('a piece', null, OPEN, 'L', 'L901').lap, 'L901');
+  assert.strictEqual(lapDecision('a piece', null, OPEN, 'L', 'L900').rule, 'ok');
+  assert.strictEqual(lapDecision('a piece', null, OPEN, 'L', ' l900 ').rule, 'ok', 'the field is compared as an id');
+  assert.strictEqual(lapDecision('L900 same lap: x', null, OPEN, 'L', 'L900').rule, 'ok');
+  assert.strictEqual(lapDecision('L900 same lap: x', null, OPEN, 'L', ' l900 ').rule, 'ok', 'field and text are compared as ids');
+  for (const [t, named, field] of [['L900 same lap: x', null, 'L901'], ['LAP: L900\nx', { id: 'L900', chunk: '' }, 'L901'], ['L901 (B): x', null, 'L900']]) {
+    const d = lapDecision(t, named, OPEN, 'L', field);
+    assert.strictEqual(d.rule, 'deny', t + ' with the field ' + field);
+    assert.ok(/L900/.test(d.reason) && /L901/.test(d.reason) && /lap field/.test(d.reason), d.reason);
+  }
+  assert.strictEqual(lapDecision('LAP: L900\nL901 (B): x', { id: 'L900', chunk: '' }, OPEN, 'L', 'L900').rule, 'ok', 'the LAP line wins over the head');
+  const stop = lapDecision('L900 (O): STOP the push', null, OPEN, 'L', 'L901');
+  assert.strictEqual(stop.rule, 'warn', 'a stop is never held back, even when the field disagrees');
+  assert.ok(/L900/.test(stop.reason) && /L901/.test(stop.reason), stop.reason);
+});
+
+test('lap hook: the order\'s lap field is read, and a field that disagrees with the text is refused', () => {
+  const repo = lapFixture({ open: OPEN });
+  const inject = (text, lap) => ({ tool_name: 'mcp__consonance__chair_inject', tool_input: { target: 'B', lap, text } });
+  const mismatch = fireLap(repo, inject('L900 same lap: a piece' + CITE, 'L901'));
+  assert.strictEqual(isDeny(mismatch), true, mismatch.stdout);
+  assert.strictEqual(mismatch.row.lap, 'L900', 'the text is read before the field, so the row names the text\'s lap');
+  assert.ok(/L900/.test(mismatch.out.hookSpecificOutput.permissionDecisionReason) && /L901/.test(mismatch.out.hookSpecificOutput.permissionDecisionReason));
+  assert.strictEqual(fireLap(repo, inject('L900 same lap: a piece' + CITE, 'L900')).stdout, '', 'field and text agree on the open lap');
+  assert.strictEqual(isDeny(fireLap(repo, inject('a piece' + CITE, 'L901'))), true, 'no id in the text: the field is the lap');
+  assert.strictEqual(fireLap(repo, inject('a piece' + CITE, 'L900')).stdout, '', 'the field names the open lap: nothing said');
+});
+
+// F10 (O's read §7.4, ruled): while the reader reports a ledger fault (a row whose status the ledger does not define), every
+// lap id is refused, naming the row and the bad word; stops still pass. The reader's export is stubbed by the name the gate
+// asks for (LEDGER_FAULT_EXPORT) until C rings its own.
+const { LEDGER_FAULT_EXPORT } = require('./dispatch-gate.js');
+const TYPO = [{ id: 'L901', machine: 'L', status: 'paralel' }];
+
+test('lap row: while the ledger has a fault, every lap id is DENIED, naming the row and the bad word; a stop still passes', () => {
+  for (const [t, named, field] of [['L900 same lap: x', null, undefined], ['LAP: L900\nx', { id: 'L900', chunk: '' }, undefined],
+                                   ['L901 (B): x', null, undefined], ['a piece', null, 'L900']]) {
+    const d = lapDecision(t, named, OPEN, 'L', field, TYPO);
+    assert.strictEqual(d.rule, 'deny', t);
+    assert.ok(/L901/.test(d.reason) && /"paralel"/.test(d.reason), d.reason);
+  }
+  const stop = lapDecision('L900 (O): STOP the push', null, OPEN, 'L', undefined, TYPO);
+  assert.strictEqual(stop.rule, 'warn', 'a stop is never held back');
+  assert.ok(/paralel/.test(stop.reason), stop.reason);
+  assert.strictEqual(lapDecision('do the thing', null, OPEN, 'L', undefined, TYPO).rule, 'warn', 'no lap id: still only a warning');
+  assert.strictEqual(lapDecision('L900 same lap: x', null, OPEN, 'L', undefined, []).rule, 'ok', 'no fault: as before');
+  // the reader's own row shape (C's ledgerFaults: { id, machine, word, row }) names the bad word too
+  const cShape = lapDecision('L900 same lap: x', null, OPEN, 'L', undefined, [{ id: 'L901', machine: 'L', word: 'paralel', row: 3 }]);
+  assert.strictEqual(cShape.rule, 'deny');
+  assert.ok(/"paralel"/.test(cShape.reason), cShape.reason);
+});
+
+// B8 (C's read of E's mutants §4, ruled): a reader with openSet but no lapLine is a reader the gate cannot use, so the rule is OFF
+// and says so in its one line, not "could not be read" from inside the try.
+test('lap hook: a reader with openSet but no lapLine turns the rule off, and says so in one line', () => {
+  const repo = lapFixture({ open: OPEN });
+  const file = path.join(repo, 'consonance', 'tools', 'lap-open.js');
+  fs.writeFileSync(file, LAP_READER_STUB.replace('exports.lapLine =', 'exports.notLapLine ='));
+  const r = fireLap(repo, order('L901 (B): x' + CITE));
+  assert.strictEqual(r.out && r.out.hookSpecificOutput, undefined, 'fail open: ' + r.stdout);
+  assert.ok(r.out && r.out.systemMessage.startsWith('LAP gate off: cannot load lap-open.js (' + file + ')'), r.stdout);
+  assert.strictEqual(r.row.lap_rule, 'off');
+});
+
+test('lap hook: a reader that reports a ledger fault makes the gate refuse the open lap too; a reader without the export is read as before', () => {
+  const repo = lapFixture({ open: OPEN });
+  const file = path.join(repo, 'consonance', 'tools', 'lap-open.js');
+  fs.writeFileSync(file, LAP_READER_STUB + '\nexports.' + LEDGER_FAULT_EXPORT + ' = () => ' + JSON.stringify(TYPO) + ';');
+  const r = fireLap(repo, order('L900 same lap: a piece' + CITE));
+  assert.strictEqual(isDeny(r), true, r.stdout);
+  assert.ok(/L901/.test(r.out.hookSpecificOutput.permissionDecisionReason) && /"paralel"/.test(r.out.hookSpecificOutput.permissionDecisionReason), r.stdout);
+  assert.strictEqual(isDeny(fireLap(repo, order('L900 (O): STOP the push'))), false, 'a stop passes');
+  fs.writeFileSync(file, LAP_READER_STUB + '\nexports.' + LEDGER_FAULT_EXPORT + ' = () => [];');
+  assert.strictEqual(fireLap(repo, order('L900 same lap: a piece' + CITE)).stdout, '', 'no fault: nothing said');
+  fs.writeFileSync(file, LAP_READER_STUB);
+  assert.strictEqual(fireLap(repo, order('L900 same lap: a piece' + CITE)).stdout, '', 'a reader without the export: as before');
+  fs.writeFileSync(file, LAP_READER_STUB + '\nexports.' + LEDGER_FAULT_EXPORT + " = () => { throw new Error('fixture: the fault read broke'); };");
+  const broke = fireLap(repo, order('L901 (B): x' + CITE));
+  assert.strictEqual(isDeny(broke), false, 'a fault read that throws fails open, and says so: ' + broke.stdout);
+  assert.ok(/not checked/i.test(broke.out.systemMessage), broke.stdout);
+});
+
+// F14 (O's read §7.4, ruled): with no repo resolved, the INERT line also says the lap rule is off.
+test('lap hook: when the gate cannot find the repo, its INERT line also says "LAP gate off"', () => {
+  const home = require('../tools/scratch.js').mkdtemp('dg-lap-home-');
+  fs.writeFileSync(path.join(home, '.consonance.json'), JSON.stringify({}));   // no room_path
+  const r = fireLap('', order('L901 (B): x' + CITE), { env: { USERPROFILE: home, HOME: home } });
+  assert.ok(r.out && /INERT/.test(r.out.systemMessage) && /LAP gate off/.test(r.out.systemMessage), r.stdout);
+  assert.strictEqual(r.row.lap_rule, 'off');
+});
+
+// R3: with no machine set, the room's own reader decides what "room-wide" is. The librarian's ruling: each machine's newest
+// open row, plus every parallel row. Skipped, and said, where the reader is not in this tree.
+test('lap hook: with the room\'s own reader and no machine set, each machine\'s newest open row passes and nothing else', { skip: !(fs.existsSync(ROOM_READER) && roomReaderHasSet()) && 'the reader, with openSet, is not in this tree' }, () => {
+  const reader = require(ROOM_READER);
+  const dir = require('../tools/scratch.js').mkdtemp('dg-lap-seam-');
+  fs.mkdirSync(path.join(dir, 'consonance', 'tools'), { recursive: true });
+  fs.copyFileSync(ROOM_READER, path.join(dir, 'consonance', 'tools', 'lap-open.js'));
+  fs.mkdirSync(path.dirname(path.join(dir, reader.LAP_PATH)), { recursive: true });
+  fs.writeFileSync(path.join(dir, reader.LAP_PATH), '| id | machine | chunk | opened | status | sha |\n|---|---|---|---|---|---|\n' + [
+    ['L898', 'L', 'an older open chunk', 'before', 'open', '-'], ['L899', 'L', 'an earlier chunk', 'before', 'dropped', '-'],
+    ['L900', 'L', 'the fixture chunk', 'a fixture morning', 'open', '-'], ['L901', 'D', 'the other machine\'s chunk', 'there', 'open', '-'],
+    ['L902', 'L', 'a parallel chunk', 'his words', 'parallel', '-'],
+  ].map((r) => '| ' + r.join(' | ') + ' |').join('\n') + '\n');
+  const env = noMachineEnv();
+  for (const id of ['L900', 'L901', 'L902']) {
+    const r = fireLap(dir, order(id + ' (B): x' + CITE), { env });
+    assert.strictEqual(isDeny(r), false, id + ' is in the room-wide set: ' + r.stdout);
+  }
+  for (const id of ['L898', 'L903']) {
+    const r = fireLap(dir, order(id + ' (B): x' + CITE), { env });
+    assert.strictEqual(isDeny(r), true, id + ' is not: ' + r.stdout);
+    assert.ok(r.out.hookSpecificOutput.permissionDecisionReason.includes(NO_MACHINE_NOTE), r.stdout);
+  }
+});
+
+// F10 at the seam: the room's own reader's ledgerFaults, on a fixture ledger with a status the ledger does not define.
+const roomReaderHasFaults = () => { try { return typeof require(ROOM_READER)[LEDGER_FAULT_EXPORT] === 'function'; } catch (_) { return false; } };
+test('lap hook: with the room\'s own reader, a status the ledger does not define refuses every lap id, the open one too; a stop passes', { skip: !(fs.existsSync(ROOM_READER) && roomReaderHasFaults()) && 'the reader, with its fault export, is not in this tree' }, () => {
+  const reader = require(ROOM_READER);
+  const dir = require('../tools/scratch.js').mkdtemp('dg-lap-seam-');
+  fs.mkdirSync(path.join(dir, 'consonance', 'tools'), { recursive: true });
+  fs.copyFileSync(ROOM_READER, path.join(dir, 'consonance', 'tools', 'lap-open.js'));
+  fs.mkdirSync(path.dirname(path.join(dir, reader.LAP_PATH)), { recursive: true });
+  fs.writeFileSync(path.join(dir, reader.LAP_PATH), '| id | machine | chunk | opened | status | sha |\n|---|---|---|---|---|---|\n' +
+    '| L900 | L | the fixture chunk | a fixture morning | open | - |\n| L901 | L | a misspelt chunk | later | paralel | - |\n');
+  for (const id of ['L900', 'L901', 'L902']) {
+    const r = fireLap(dir, order(id + ' (B): x' + CITE));
+    assert.strictEqual(isDeny(r), true, id + ': ' + r.stdout);
+    assert.ok(/L901/.test(r.out.hookSpecificOutput.permissionDecisionReason) && /"paralel"/.test(r.out.hookSpecificOutput.permissionDecisionReason), r.stdout);
+  }
+  assert.strictEqual(isDeny(fireLap(dir, order('L900 (O): STOP the push'))), false, 'a stop passes');
 });
 
 test('RESTORED — the gate source is byte-identical to what was loaded; no mutant touched it', () => {
