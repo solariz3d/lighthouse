@@ -205,6 +205,25 @@ test('W3 a build seat gets no room clause', () => {
   assert.ok(!out.includes('[room]'));
 });
 
+// L305: the librarian's wake carries the handoff check's not-OK lines (consonance/tools/handoff-check.js --fast --not-ok), so what one machine
+// owes the other is in front of the seat at every wake. A stand-in check in the temp repo prints a known line; the real one is its own suite's.
+function withCheck(repo, text) {
+  const f = path.join(repo.dir, 'consonance', 'tools', 'handoff-check.js'); fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, `process.stdout.write(${JSON.stringify(text)} + '\\n' + JSON.stringify(process.argv.slice(2)) + '\\n');\n`);
+  return repo;
+}
+test('L305 the librarian\'s wake carries the handoff check\'s lines, run --fast --not-ok', () => {
+  const repo = withCheck(repoAt({ commitAt: '2026-11-11T18:00:00-06:00', syncedAt: '2026-11-11T23:32:51-06:00' }), '[handoff-check] machine D · OWED  main     a stand-in line');
+  const out = JSON.parse(wake({ repo, cwd: seat('librarian') }).out).hookSpecificOutput.additionalContext;
+  assert.ok(out.includes('OWED  main     a stand-in line'), out);
+  assert.ok(out.includes('["--fast","--not-ok"]'), out);
+});
+test('L305 a build seat\'s wake does not run the handoff check', () => {
+  const repo = withCheck(repoAt({ commitAt: '2026-11-11T18:00:00-06:00', syncedAt: '2026-11-11T23:32:51-06:00' }), '[handoff-check] a stand-in line');
+  const out = JSON.parse(wake({ repo }).out).hookSpecificOutput.additionalContext;
+  assert.ok(!out.includes('[handoff-check]'), out);
+});
+
 test('W3 pinned copies: machineTag is state-sync.js\'s, and the D273 dirs block is sessionstart-state.js\'s, text for text', () => {
   const text = (f) => fs.readFileSync(path.join(REPO, f), 'utf8').replace(/\r\n/g, '\n');
   const fn = (t) => { const a = t.indexOf('function machineTag() {'); return a < 0 ? null : t.slice(a, t.indexOf('\n}\n', a) + 2); };

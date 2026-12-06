@@ -1,0 +1,287 @@
+#!/usr/bin/env node
+'use strict';
+// handoff-check.js — L305 (exo_memory/loop/packet_room_handoff_check_2026-12-06.md): what this machine owes the other one, read from origin and
+// the disk, never from a seat's memory. It reads and prints; it writes nothing in the repo and never blocks.
+//
+// WHY. On one night the librarian named the same handoff miss three times and wrote a rule each time, and each time it came back within the
+// hour (librarian/2026-12-06.laptop.md: a handoff that rode only on a branch, a ring that never reached the waiting pane, a restart given before
+// the close-out, approved items found unbuilt only when he asked). A rule held in memory did not hold. This prints the state instead.
+//
+//   node consonance/tools/handoff-check.js            all six checks; writes its lines to <data>/handoff-check.json for --fast to reuse
+//   node consonance/tools/handoff-check.js --fast     no network and no install.ps1: checks 4 and 6 come from the last full run, with its time
+//   --json   the lines as JSON        --repo <path>   another checkout (default: this file's repo)        --exe <path>   judge that exe
+//
+// Each line is OK, OWED or STALE, with its check and the sha or file. OWED: something is due and not yet done or not yet on origin. STALE: a
+// record says done and the record is wrong (its sha is not on origin/main), or a local copy is behind origin. Exit 0 always: it warns.
+//
+// THE SIX CHECKS.
+// 1 main       local main against origin/main; every handoff file in the working tree (a name with "handoff" under exo_memory/loop or
+//              exo_memory/handback) that is absent on origin/main or differs from it; and the newest lighthouse handoff written FOR this
+//              machine (handoff_lighthouse_<date>-<other machine>.md), read from origin/main.
+// 2 branches   every origin branch with commits not in origin/main, newest first. archive/ and held/ are parked by name; a branch OWED.md rules
+//              (an id `branch <name>` with status declined, done or held) reads OK with that ruling.
+// 3 app        the running consonance.exe's build time (its mtime) against origin/main's newest FIRST-PARENT commit touching consonance/src-tauri
+//              (a merge's time is its landing time). Code landed after the exe is OWED. The HEAD it was built from is inferred by time.
+// 4 hooks      dev/shell/install.ps1 -Check, read only: DRIFT, ABSENT, DECLARED NOT REGISTERED and EXCLUDED BUT LIVE.
+// 5 owed       exo_memory/loop/OWED.md on origin/main, a table `| id | his word (date, path) | machine | status | sha |`. Every row not done is
+//              listed; a done row whose sha is not an ancestor of origin/main is STALE.
+// 6 releases   each private release the two newest handoffs name (`<tag>` on <repo>), its named assets and its "(N assets" count, by gh release view.
+//
+// LIMITS. It does not fetch: origin/main is as of the last fetch, and the header says how old that is. A branch landed by fast-forward keeps
+// its commits' own times, so check 3 can miss code written before a build and fast-forwarded after it; the room lands by merge.
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { spawnSync } = require('child_process');
+
+const REPO_DEFAULT = path.resolve(__dirname, '..', '..');
+const ORIGIN = 'refs/remotes/origin/main';
+const OWED_PATH = 'exo_memory/loop/OWED.md';
+const PARKED = /^origin\/(?:archive|held)\//;
+const RULED = new Set(['declined', 'done', 'held']);
+
+function git(repo, args, input) {
+  const r = spawnSync('git', ['-C', repo, ...args], { encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 28, input });
+  return r.status === 0 ? r.stdout : null;
+}
+const L = (state, check, text) => ({ state, check, text });
+const iso = (ms) => new Date(ms).toISOString().slice(0, 16) + 'Z';
+const short = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
+
+function configValue(key) {
+  try { const v = JSON.parse(fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^﻿/, ''))[key]; return typeof v === 'string' ? v.trim() : ''; } catch (_) { return ''; }
+}
+function machineTag() { return (process.env.CONSONANCE_MACHINE || '').trim() || configValue('machine_tag') || os.hostname(); }
+function dataDir() { return process.env.CONSONANCE_DATA || configValue('data_dir') || path.join(process.env.USERPROFILE || os.homedir(), '.consonance'); }
+
+/** When origin/main was last written here (its reflog), or null. */
+function originSynced(repo) {
+  const out = git(repo, ['log', '-g', '-1', '--format=%ct', ORIGIN]);
+  return out && out.trim() ? Number(out.trim()) * 1000 : null;
+}
+
+/** The handoffs on origin/main, newest first by the date in the name: { path, date, machine }. */
+function handoffsOnOrigin(repo) {
+  const out = git(repo, ['ls-tree', '--name-only', `${ORIGIN}:exo_memory/loop`]) || '';
+  return out.split('\n').map((n) => /^handoff_lighthouse_(\d{4}-\d{2}-\d{2})-([A-Za-z0-9]+)\.md$/.exec(n.trim()))
+    .filter(Boolean).map((m) => ({ path: `exo_memory/loop/${m[0]}`, date: m[1], machine: m[2] }))
+    .sort((a, b) => (a.date === b.date ? (a.path < b.path ? 1 : -1) : a.date < b.date ? 1 : -1));
+}
+const lastTouch = (repo, p) => (git(repo, ['log', '-1', '--format=%h', ORIGIN, '--', p]) || '').trim() || '?';
+
+// ---- 1. main ----------------------------------------------------------------------------------------------------------------------
+function checkMain(repo, machine) {
+  const out = [];
+  const counts = git(repo, ['rev-list', '--left-right', '--count', `refs/heads/main...${ORIGIN}`]);
+  if (!counts) out.push(L('OWED', 'main', 'local main or origin/main not readable here'));
+  else {
+    const [ahead, behind] = counts.trim().split(/\s+/).map(Number);
+    if (ahead > 0) out.push(L('OWED', 'main', `local main has ${ahead} commit(s) not on origin/main: push owed`));
+    if (behind > 0) out.push(L('STALE', 'main', `local main is ${behind} commit(s) behind origin/main: pull`));
+    if (!ahead && !behind) out.push(L('OK', 'main', `local main = origin/main ${(git(repo, ['rev-parse', '--short=9', ORIGIN]) || '').trim()}`));
+  }
+  // every handoff file in the working tree, against origin/main's blob
+  const tree = (git(repo, ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', 'exo_memory/loop', 'exo_memory/handback']) || '')
+    .split('\0').filter((p) => p && /handoff/i.test(path.posix.basename(p)) && /\.md$/i.test(p) && fs.existsSync(path.join(repo, p)));
+  const onOrigin = new Map((git(repo, ['ls-tree', '-r', ORIGIN, '--', 'exo_memory/loop', 'exo_memory/handback']) || '').split('\n')
+    .map((l) => /^\d+ blob ([0-9a-f]+)\t(.+)$/.exec(l)).filter(Boolean).map((m) => [m[2], m[1]]));
+  const blobs = tree.length ? (git(repo, ['hash-object', '--stdin-paths'], tree.join('\n') + '\n') || '').trim().split('\n') : [];
+  let same = 0;
+  tree.forEach((p, i) => {
+    if (!onOrigin.has(p)) out.push(L('OWED', 'main', `${p} is in the working tree and not on origin/main`));
+    else if (blobs[i] && blobs[i] !== onOrigin.get(p)) out.push(L('OWED', 'main', `${p} differs from origin/main (local changes not pushed)`));
+    else same++;
+  });
+  if (same) out.push(L('OK', 'main', `${same} handoff file(s) in the working tree equal to origin/main`));
+  // the newest handoff written for this machine, from origin/main
+  const forMe = handoffsOnOrigin(repo).find((h) => h.machine.toLowerCase() !== String(machine).toLowerCase());
+  if (forMe) out.push(L('OK', 'main', `newest handoff for ${machine} on origin/main: ${forMe.path} (${lastTouch(repo, forMe.path)}); read it with git show origin/main:${forMe.path}`));
+  else out.push(L('OWED', 'main', `no handoff_lighthouse_<date>-<other machine>.md for ${machine} on origin/main`));
+  return out;
+}
+
+// ---- 2. branches ------------------------------------------------------------------------------------------------------------------
+function checkBranches(repo, owedRows) {
+  const ruled = new Map();
+  for (const r of owedRows || []) { const m = /^branch[:\s]+(\S+)$/i.exec(r.id); if (m && RULED.has(r.status)) ruled.set(m[1].replace(/^origin\//, ''), r); }
+  // one call where git has %(ahead-behind:) (2.41+); a rev-list per branch otherwise
+  const fast = git(repo, ['for-each-ref', '--sort=-committerdate', `--format=%(refname:short)%09%(committerdate:unix)%09%(ahead-behind:${ORIGIN})%09%(subject)`, 'refs/remotes/origin']);
+  const raw = fast !== null ? fast : git(repo, ['for-each-ref', '--sort=-committerdate', '--format=%(refname:short)%09%(committerdate:unix)%09-%09%(subject)', 'refs/remotes/origin']);
+  const refs = (raw || '').split('\n').filter(Boolean)
+    .map((l) => { const [name, t, ab, ...s] = l.split('\t'); return { name, t: Number(t) * 1000, ahead: /^\d+ \d+$/.test(ab) ? Number(ab.split(' ')[0]) : null, subject: s.join('\t') }; })
+    .filter((r) => r.name && r.name !== 'origin/main' && r.name !== 'origin/HEAD' && r.name !== 'origin');
+  const out = [];
+  let parked = 0;
+  for (const r of refs) {
+    const n = r.ahead !== null ? r.ahead : Number((git(repo, ['rev-list', '--count', `${ORIGIN}..refs/remotes/${r.name}`]) || '0').trim());
+    if (!(n > 0)) continue;
+    const bare = r.name.replace(/^origin\//, '');
+    if (PARKED.test(r.name)) { parked++; continue; }
+    const rule = ruled.get(bare);
+    const what = `${r.name} ${n} commit(s) not in main · last ${iso(r.t)} · ${short(r.subject, 70)}`;
+    out.push(rule ? L('OK', 'branches', `${what} · ruled ${rule.status} in OWED.md`) : L('OWED', 'branches', what));
+  }
+  if (parked) out.push(L('OK', 'branches', `${parked} parked branch(es) under archive/ or held/`));
+  if (!out.length) out.push(L('OK', 'branches', 'every origin branch is in origin/main'));
+  return out;
+}
+
+// ---- 3. app -----------------------------------------------------------------------------------------------------------------------
+/** The running consonance.exe, as whats-live.js reads it; null when none is running or it cannot be read. */
+function runningExe() {
+  if (process.platform !== 'win32') return null;
+  const r = spawnSync('powershell', ['-NoProfile', '-Command', '$p = Get-Process -Name consonance -ErrorAction SilentlyContinue | Select-Object -First 1; if ($p) { $p.Path }'],
+    { encoding: 'utf8', windowsHide: true, timeout: 15000 });
+  const p = (r.stdout || '').trim();
+  return p ? { path: p } : null;
+}
+function checkApp(repo, exe) {
+  if (!exe || !exe.path) return [L('OK', 'app', 'no consonance process running here: nothing to compare')];
+  let built; try { built = fs.statSync(exe.path).mtimeMs; } catch (_) { return [L('OWED', 'app', `the exe ${exe.path} is not readable`)]; }
+  const landed = (git(repo, ['log', '--first-parent', '-n', '400', '--format=%h%x09%ct%x09%s', ORIGIN, '--', 'consonance/src-tauri']) || '').split('\n').filter(Boolean)
+    .map((l) => { const [sha, ct, ...s] = l.split('\t'); return { sha, t: Number(ct) * 1000, subject: s.join('\t') }; });
+  if (!landed.length) return [L('OK', 'app', 'origin/main has no commit touching consonance/src-tauri')];
+  const newest = landed[0], from = landed.find((c) => c.t <= built);
+  const fromText = from ? `built about ${from.sha} (inferred by time)` : 'built before every landed app commit';
+  if (newest.t > built) {
+    const after = landed.filter((c) => c.t > built).length;
+    return [L('OWED', 'app', `${after} app commit(s) landed after the running exe (built ${iso(built)}, ${fromText}); newest ${newest.sha} ${iso(newest.t)} ${short(newest.subject, 70)}: rebuild and restart`)];
+  }
+  return [L('OK', 'app', `the running exe (built ${iso(built)}) is newer than the newest landed app commit ${newest.sha} ${short(newest.subject, 60)}`)];
+}
+
+// ---- 4. hooks ---------------------------------------------------------------------------------------------------------------------
+function parseInstallCheck(text) {
+  const n = (re) => { const m = re.exec(text); return m ? Number(m[1]) : 0; };
+  return {
+    drift: (text.match(/^DRIFT\s/gm) || []).length,
+    absent: (text.match(/^ABSENT\b/gm) || []).length,
+    declaredNotRegistered: n(/^\s+(\d+) DECLARED, NOT REGISTERED\b/m),
+    excludedButLive: n(/^\s+(\d+) EXCLUDED BUT LIVE\b/m),
+  };
+}
+function checkHooks(repo) {
+  const script = path.join(repo, 'dev', 'shell', 'install.ps1');
+  if (process.platform !== 'win32' || !fs.existsSync(script)) return [L('OWED', 'hooks', 'not read: install.ps1 -Check runs on Windows only, or the script is missing')];
+  const r = spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', script, '-Check'], { encoding: 'utf8', windowsHide: true, timeout: 120000, maxBuffer: 1 << 26 });
+  const text = (r.stdout || '') + (r.stderr || '');
+  if (r.error || !/FILES|universe/.test(text)) return [L('OWED', 'hooks', `not read: install.ps1 -Check ${r.error ? r.error.code || r.error.message : 'printed no summary'}`)];
+  const c = parseInstallCheck(text), bad = c.drift + c.absent + c.declaredNotRegistered + c.excludedButLive;
+  const summary = `DRIFT ${c.drift} · ABSENT ${c.absent} · DECLARED NOT REGISTERED ${c.declaredNotRegistered} · EXCLUDED BUT LIVE ${c.excludedButLive} (dev/shell/install.ps1 -Check)`;
+  return [L(bad ? 'OWED' : 'OK', 'hooks', summary)];
+}
+
+// ---- 5. owed ----------------------------------------------------------------------------------------------------------------------
+function parseOwed(text) {
+  return String(text || '').split(/\r?\n/).filter((l) => /^\s*\|/.test(l)).map((l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim()))
+    .filter((c) => c.length >= 5 && !/^-+$/.test(c[0].replace(/:/g, '')) && c[0].toLowerCase() !== 'id')
+    .map((c) => ({ id: c[0], word: c[1], machine: c[2], status: (c[3].toLowerCase().match(/^[a-z]+/) || [''])[0], statusText: c[3], sha: c[4] }));
+}
+function checkOwed(repo) {
+  const out = [];
+  let text = git(repo, ['show', `${ORIGIN}:${OWED_PATH}`]);
+  const local = (() => { try { return fs.readFileSync(path.join(repo, OWED_PATH), 'utf8'); } catch (_) { return null; } })();
+  if (text === null) {
+    out.push(L('OWED', 'owed', `${OWED_PATH} is not on origin/main${local !== null ? ' (read from the working tree instead)' : ''}`));
+    text = local;
+  } else if (local !== null && local.replace(/\r\n/g, '\n') !== text.replace(/\r\n/g, '\n')) out.push(L('OWED', 'owed', `${OWED_PATH} has local changes not on origin/main`));
+  if (text === null) return out;
+  const rows = parseOwed(text);
+  let done = 0;
+  for (const r of rows) {
+    if (r.status === 'done') {
+      const sha = (/^[0-9a-f]{7,40}$/i.exec(r.sha) || [])[0];
+      const ok = sha && spawnSync('git', ['-C', repo, 'merge-base', '--is-ancestor', sha, ORIGIN], { windowsHide: true }).status === 0;
+      if (ok) done++; else out.push(L('STALE', 'owed', `${r.id} (${r.machine}) is marked done at ${r.sha || 'no sha'}, which is not on origin/main`));
+    } else if (r.status === 'declined') out.push(L('OK', 'owed', `${r.id} (${r.machine}) declined: ${short(r.statusText, 90)}; his to overrule`));
+    else out.push(L('OWED', 'owed', `${r.id} (${r.machine}) ${short(r.statusText, 60)} · ${short(r.word, 90)}`));
+  }
+  out.push(L('OK', 'owed', `${done} done row(s), each sha on origin/main; ${rows.length} row(s) in ${OWED_PATH}`));
+  return out;
+}
+
+// ---- 6. releases ------------------------------------------------------------------------------------------------------------------
+/** The releases a handoff's text names: [{ tag, repo, assets[], count }]. */
+function releasesNamed(text, defaultOwner) {
+  const out = [];
+  const re = /`([A-Za-z0-9][\w.-]*-\d{4}-\d{2}-\d{2})`\s+on\s+(?:([\w.-]+)\/)?([\w.-]+)/g;
+  let m;
+  while ((m = re.exec(text))) {
+    if (out.some((r) => r.tag === m[1])) continue;
+    const near = text.slice(m.index, m.index + 600);
+    const count = (/\((\d+) assets?\b/.exec(near) || [])[1];
+    const assets = [...new Set([...text.matchAll(/`([\w.-]+\.(?:tar\.xz|tar\.gz|tgz|zip|7z))`/g)].map((a) => a[1])
+      .filter((a) => m[1].startsWith(a.replace(/\.(?:tar\.xz|tar\.gz|tgz|zip|7z)$/, '')) || near.includes(a)))];
+    out.push({ tag: m[1], repo: `${m[2] || defaultOwner}/${m[3]}`, assets, count: count ? Number(count) : null });
+  }
+  return out;
+}
+function checkReleases(repo, machine) {
+  const all = handoffsOnOrigin(repo);
+  const mine = String(machine).toLowerCase();
+  const picks = [all.find((h) => h.machine.toLowerCase() !== mine), all.find((h) => h.machine.toLowerCase() === mine)].filter(Boolean);
+  const owner = (/github\.com[/:]([^/]+)\//.exec(git(repo, ['remote', 'get-url', 'origin']) || '') || [])[1] || 'solariz3d';
+  const out = [];
+  for (const h of picks) {
+    for (const rel of releasesNamed(git(repo, ['show', `${ORIGIN}:${h.path}`]) || '', owner)) {
+      const r = spawnSync('gh', ['release', 'view', rel.tag, '-R', rel.repo, '--json', 'assets', '-q', '.assets[].name'], { encoding: 'utf8', windowsHide: true, timeout: 30000 });
+      if (r.error) { out.push(L('OWED', 'releases', `${rel.tag}: not read (gh ${r.error.code || r.error.message})`)); continue; }
+      if (r.status !== 0) { out.push(L('OWED', 'releases', `${rel.tag} on ${rel.repo}, named in ${h.path}: not found (${short((r.stderr || '').trim(), 60)})`)); continue; }
+      const have = new Set((r.stdout || '').split('\n').map((s) => s.trim()).filter(Boolean));
+      const missing = rel.assets.filter((a) => !have.has(a));
+      if (missing.length) out.push(L('OWED', 'releases', `${rel.tag}: ${missing.join(', ')} named in ${h.path} and not on the release`));
+      else if (rel.count !== null && have.size < rel.count) out.push(L('OWED', 'releases', `${rel.tag}: ${have.size} asset(s), ${h.path} says ${rel.count}`));
+      else out.push(L('OK', 'releases', `${rel.tag}: ${have.size} asset(s) present${rel.assets.length ? `, including ${rel.assets.join(', ')}` : ''} (named in ${h.path})`));
+    }
+  }
+  if (!out.length) out.push(L('OK', 'releases', 'the newest handoffs name no release'));
+  return out;
+}
+
+// ---- the run ----------------------------------------------------------------------------------------------------------------------
+function cachePath() { return path.join(dataDir(), 'handoff-check.json'); }
+function run({ repo = REPO_DEFAULT, fast = false, exe } = {}) {
+  const machine = machineTag();
+  const owedRows = parseOwed(git(repo, ['show', `${ORIGIN}:${OWED_PATH}`]) || (() => { try { return fs.readFileSync(path.join(repo, OWED_PATH), 'utf8'); } catch (_) { return ''; } })());
+  const guard = (check, f) => { try { return f(); } catch (e) { return [L('OWED', check, `not read: ${short(String(e && e.message || e), 80)}`)]; } };
+  let lines = [
+    ...guard('main', () => checkMain(repo, machine)),
+    ...guard('branches', () => checkBranches(repo, owedRows)),
+    ...guard('app', () => checkApp(repo, exe === undefined ? runningExe() : exe)),
+  ];
+  if (fast) {
+    let cached = null; try { cached = JSON.parse(fs.readFileSync(cachePath(), 'utf8')); } catch (_) { /* no full run yet */ }
+    for (const check of ['hooks', 'releases']) {
+      const got = cached && Array.isArray(cached.lines) ? cached.lines.filter((l) => l.check === check) : [];
+      if (got.length) lines.push(...got.map((l) => L(l.state, check, `${l.text} (as of the full run at ${cached.at})`)));
+      else lines.push(L('OWED', check, 'not read in --fast and no full run cached: run node consonance/tools/handoff-check.js'));
+    }
+  } else {
+    lines.push(...guard('hooks', () => checkHooks(repo)), ...guard('releases', () => checkReleases(repo, machine)));
+  }
+  lines.push(...guard('owed', () => checkOwed(repo)));
+  const order = ['main', 'branches', 'app', 'hooks', 'owed', 'releases'];
+  lines = lines.sort((a, b) => order.indexOf(a.check) - order.indexOf(b.check));
+  const synced = originSynced(repo);
+  const head = `[handoff-check] machine ${machine} · ${iso(Date.now())} · origin/main ${(git(repo, ['rev-parse', '--short=9', ORIGIN]) || '?').trim()}, last fetched ${synced ? iso(synced) : 'not readable'}${fast ? ' · --fast' : ''}`;
+  const count = (s) => lines.filter((l) => l.state === s).length;
+  const result = { at: iso(Date.now()), machine, fast, head, lines, owed: count('OWED'), stale: count('STALE'), ok: count('OK') };
+  if (!fast) { try { fs.mkdirSync(dataDir(), { recursive: true }); fs.writeFileSync(cachePath(), JSON.stringify(result, null, 1)); } catch (_) { /* a cache is a convenience */ } }
+  return result;
+}
+function render(result, { onlyNotOk = false } = {}) {
+  const shown = onlyNotOk ? result.lines.filter((l) => l.state !== 'OK') : result.lines;
+  return [result.head, ...shown.map((l) => `${l.state.padEnd(5)} ${l.check.padEnd(8)} ${l.text}`),
+    `handoff-check: ${result.owed} OWED · ${result.stale} STALE · ${result.ok} OK${onlyNotOk && result.ok ? ' (OK lines not shown)' : ''}`].join('\n');
+}
+
+function main(argv) {
+  const at = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; };
+  const exeArg = at('--exe');
+  const result = run({ repo: at('--repo') ? path.resolve(at('--repo')) : REPO_DEFAULT, fast: argv.includes('--fast'), exe: exeArg ? { path: exeArg } : undefined });
+  process.stdout.write((argv.includes('--json') ? JSON.stringify(result, null, 1) : render(result, { onlyNotOk: argv.includes('--not-ok') })) + '\n');
+}
+
+module.exports = { checkMain, checkBranches, checkApp, checkHooks, checkOwed, checkReleases, parseInstallCheck, parseOwed, releasesNamed, run, render, machineTag };
+
+if (require.main === module) main(process.argv.slice(2));
