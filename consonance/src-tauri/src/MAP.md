@@ -129,12 +129,6 @@ the answer to a specific failure, and the comment above the function usually nam
 
 ## Beside this folder, not part of the app
 
-- `consonance/tools/journal-gap.js` and `journal-gap.test.js` (L277): his lines in the briefs against the journal, by date. For a date
-  it prints one line: his lines that day in `exo_memory/briefs/*.md` (stamped `- <date or HH:MM> (L|D)`), in how many briefs, whether
-  `exo_memory/journal/<date>.md` exists, and the stamped lines it could not read as his. `--to <date>` gives a line per day and the
-  count of days with his lines and no journal. It does not judge which lines are room side. A Node tool, not part of the app; its
-  fuller entry is in `consonance/tools/README.md`.
-
 - `consonance/tools/handoff-check.js` and `handoff-check.test.js` (L305): what this machine owes the other, read from origin and the disk,
   never from memory. Seven checks, each line OK, OWED or STALE: local main against origin/main plus every handoff file in the working tree
   that origin/main lacks or differs from, and the newest handoff written for this machine; unlanded origin branches; the running exe

@@ -22,11 +22,6 @@ No dependencies; standard library only.
   machine's paths and lives in the data folder (`landing-train.config.<repo>.json`); dreamzone-3's check and game guard are
   `landing-train-dz3-check.cmd` and `landing-train-dz3-guard.cmd`. Rows: `landing-train.test.js`; each row seen red by
   `landing-train.mutants.js`. See the header.
-- **`journal-gap.js`** — his lines in the briefs against the journal, by date (L277). For a date it prints one line: his
-  lines that day in `exo_memory/briefs/*.md` (stamped `- <date or HH:MM> (L|D)`), in how many briefs, whether
-  `exo_memory/journal/<date>.md` exists (yes / NO / no), and the stamped lines it could not read as his (malformed).
-  `--to <date>` gives a line per day and the count of days with his lines and no journal; `--lines` names each line,
-  `--undated` the stamped lines with no date. It does not judge which lines are room side. Rows: `journal-gap.test.js`.
 
 ---
 
