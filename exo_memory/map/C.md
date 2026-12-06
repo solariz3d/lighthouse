@@ -2389,3 +2389,7 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 ## 2026-12-06 — L300: C's D697 asset unpacked on L at C:/consonance-scratch/c-d697 (50 files, drift/ only, no wt/) equals A's release record and my D table (13 of 14 files EQUAL, the 14th on the branch only), but it has no MANIFEST and it carries the 5 stand-in position files my D handoff §3 says were left out. Wrong if a later download of d697-c-d697.tar.xz reads other than sha256 d2e8ac029eb9da6c, or `sha256sum -c` of my list fails on an untouched c-d697
 - evidence: `C:/consonance-scratch/c-l300/c-d697.sha256` (50 of 50 OK); `tar -tJvf … | grep -i standin` → 5; p-d697-release-A :17, :69-70, :84; p-d697-drift-C :195-211
 - hand-back: `exo_memory/handback/p-l300-unpack-C_2026-12-06.md`
+
+## 2026-12-06 — L304: of his 12-02 items 5 and 6, the refusal brake is not worth building (0 runs of 3 refusals in a row, longest 2, 25 refusals in 8,414 tool results on L since 12-04), and the goal budget is not worth building as listed: the existing breaker already pauses rather than kills, but it counts output tokens only (about a tenth of weighted spend) and pauses only pull auto-approval; the measured fix is its unit (a rebuild, about 20 rows). Wrong if a seat shows 3+ refusals in a row in the next three nights, or a seat is stopped by hand for spend
+- evidence: `C:/consonance-scratch/c-l304/runs.js` → runs.out, errs.js → errs.out; `main.rs` CostTotals :1704-1715, trip :3056-3057, pull-gate snap :20083-20100
+- hand-back: `exo_memory/handback/p-l304-scope-C_2026-12-06.md`
