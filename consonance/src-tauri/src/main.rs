@@ -14326,7 +14326,7 @@ fn running_git_step(rendered: &[String]) -> Option<&'static str> {
 /// verb, which must be one of `GIT_STEPS`. PURE.
 fn git_step_in(cmd: &str) -> Option<&'static str> {
     let words: Vec<&str> =
-        cmd.split(|c: char| c.is_whitespace() || matches!(c, '(' | ')' | ';' | '&' | '|' | '"' | '\'')).filter(|w| !w.is_empty()).collect();
+        cmd.split(|c: char| c.is_whitespace() || matches!(c, '(' | ')' | ';' | '&' | '|' | '\u{22}' | '\'')).filter(|w| !w.is_empty()).collect();
     for (i, w) in words.iter().enumerate() {
         if *w != "git" {
             continue;
