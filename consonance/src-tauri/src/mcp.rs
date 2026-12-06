@@ -724,24 +724,33 @@ impl ConsonanceMcp {
         // THE NEXT-TRAILER GATE (D069): refused, because the librarian reads this reply in the same turn and the
         // refusal carries its message back whole — a re-send, never a loss. See `trailer::policy`.
         // A pane's ring is a hand-back: it takes call_librarian's trailer rule (warned, never refused, so the pointer is never lost).
-        let (verb, label) = if pane {
-            (crate::trailer::Verb::CallLibrarian, format!("call_chair from {}", self.identity.clone().unwrap_or_else(|| "a pane".to_string())))
-        } else {
-            (crate::trailer::Verb::CallChair, "call_chair".to_string())
-        };
-        let (text, note) = match trailer_gate(verb, &label, &text) {
-            TrailerDecision::Deliver { text, audit, note } => {
-                if let Some(line) = audit {
-                    self.trailer_audit(line);
+        // The librarian's keeps its own gate, refused and returned whole, exactly as before.
+        let (text, note) = if pane {
+            let label = format!("call_chair from {}", self.identity.clone().unwrap_or_else(|| "a pane".to_string()));
+            match trailer_gate(crate::trailer::Verb::CallLibrarian, &label, &text) {
+                TrailerDecision::Deliver { text, audit, note } => {
+                    if let Some(line) = audit {
+                        self.trailer_audit(line);
+                    }
+                    (text, note)
                 }
-                (text, note)
+                TrailerDecision::Refuse { audit, .. } => {
+                    self.trailer_audit(audit);
+                    (text, None)
+                }
             }
-            TrailerDecision::Refuse { reply, audit } => {
-                self.trailer_audit(audit);
-                if !pane {
+        } else {
+            match trailer_gate(crate::trailer::Verb::CallChair, "call_chair", &text) {
+                TrailerDecision::Deliver { text, audit, note } => {
+                    if let Some(line) = audit {
+                        self.trailer_audit(line);
+                    }
+                    (text, note)
+                }
+                TrailerDecision::Refuse { reply, audit } => {
+                    self.trailer_audit(audit);
                     return Ok(CallToolResult::success(vec![Content::text(reply)]));
                 }
-                (text, None)
             }
         };
         let (tx, rx) = tokio::sync::oneshot::channel();
