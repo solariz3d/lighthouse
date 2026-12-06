@@ -125,12 +125,14 @@ test('with the reader unloadable, a packet refused by the tier rule is denied AN
   assert.strictEqual(out.systemMessage, `LAP gate off: cannot load lap-open.js (${path.join(r.root, 'consonance', 'tools', 'lap-open.js')})`);
 });
 
-// survivor 33, "an openLap with no id is trusted" (since the fix round, openSet): a reader whose rows carry no id turns the rule off, visibly,
-// rather than refusing every packet "while undefined is open"
-test('a reader whose openSet returns a row with no id turns the lap rule off with the could-not-read line, and does not refuse', () => {
-  const stub = `'use strict';\nconst real = require(${JSON.stringify(LAP_OPEN)});\nmodule.exports = { openSet: () => [{ chunk: 'the LAP gate' }], lapLine: real.lapLine };\n`;
+// survivor 33, "an openLap with no id is trusted" (since the fix round, openSet). AMENDED by name in the last round: the rule changed at A 9c1fcf909
+// (C's read of E, §4; F10): a row with no id is no longer a reason to turn the rule off, it is a ledger fault, and every lap is refused, naming it.
+// The stub now exports ledgerFaults (A1 requires it). The refusal must NAME the fault: with the fault list dropped, the packet is still refused,
+// but as "undefined is open here", which is the mutant this row exists to see
+test('a reader whose openSet returns a row with no id refuses every lap, naming "a row with no id" as a ledger fault', () => {
+  const stub = `'use strict';\nconst real = require(${JSON.stringify(LAP_OPEN)});\nmodule.exports = { openSet: () => [{ chunk: 'the LAP gate' }], lapLine: real.lapLine, ledgerFaults: () => [] };\n`;
   const r = lapRoom(OPEN_306, { reader: stub });
-  const out = runHook({ tool_name: 'Write', tool_input: { file_path: path.join(r.loop, LAP_NAME), content: lapPacket('LAP: L307 — x') } }, r);
-  assert.ok(out && !denied(out), JSON.stringify(out));
-  assert.match(out.systemMessage, /^LAP gate off: lap-open\.js could not read the open lap \(/);
+  const out = runHook({ tool_name: 'Write', tool_input: { file_path: path.join(r.loop, LAP_NAME), content: lapPacket('LAP: L306 — x') } }, r);
+  assert.ok(denied(out), JSON.stringify(out));
+  assert.match(out.hookSpecificOutput.permissionDecisionReason, /a row with no id/);
 });
