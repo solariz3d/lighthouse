@@ -110,3 +110,46 @@ only when the force passes 2 g (H4 red)."**
 
 Not in this scope: the rears, a pit exit from box 0 (arm 7's F1), and the player-slot route (§13's gain change). Those are
 separate rows the chair may route.
+
+## 6. Amendment: the module built and H0/H0b checked (the chair's 01:28:04Z order: the hub steer is the main build)
+
+**The module:** `C:\consonance-scratch\b-d697\follow\t180_hubsteer.lua`, sha256 e25c920f226925c4. It is §2 as scoped:
+- form B;
+- the front axle only;
+- δ = −steer × 9°. The minus is the solo car's sign (`script_opponent.lua`:139, `clamp(-steerInput)`).
+- K 300 N per m/s and g = clamp(gForces.y, 1, 4), both as the solo car;
+- a force only on a wheel within 0.45 m of the track;
+- the frame and wheels read from car physics, as the solo car reads `Data.*`.
+- It reads the steer the writer wrote, `cphys.steer`. So the follower's law output after its ×0.4 and a timeline's ±0.3 (H1) both
+  steer it the same way.
+- Interface for O's writer: `hub.update(dt, car, cphys)` each step after the writer, for an AI-slot car only. `hub.maxForce` is
+  for H4's log.
+
+**The shared ×0.4 (the chair: "shared between the module and arm 7b"):** the law is v3, `t180_inp_controller.lua`, sha256
+3d6dfc2f0fc367ab.
+- Its PID runs kP 1.25 and kD 0.25 with output ±1, and the written steer is 0.4 times that.
+- So its effective kP 0.5 and kD 0.1 are v2's, the derived values of `p-d697-steer-B` §14. The cap is 0.4 (72° of column, inside
+  his 52-90° band); v2 had 0.5.
+- For the module, a written steer of 0.4 is a front δ of 3.6°. His own fronts sit at 3.7-3.9° at |steer| 0.17-0.39 (steer-B §2,
+  30-70° rows).
+
+**H0 and H0b** (`hubtest.lua` under `luarun.ps1`, df0b4c7c382edaee → `hubtest.out`, 693533909b636036): **8 passed, 0 failed.**
+- **H0:**
+  - At steer 0, with 2.5 m/s of lateral velocity, the module applies no force. Form A would apply 750 N there.
+  - A steer of 0.01 gives 14 N per wheel at 30 m/s: no kick.
+- **H0b:**
+  - At steer −0.3 the front hub forces give a yaw moment of +1,439.9 N·m about +y, turning the nose toward +side, as the
+    follower's law expects of a negative steer.
+  - +0.3 mirrors it exactly.
+  - The size is 424.0 N per wheel at 30 m/s, the 300 × 30 × sin 2.7° expected.
+  - With no wheel near the ground there is no force.
+- **H4's log:** `maxForce` holds the largest force so far.
+- **Seeded faults** (`muthub.js` → `muthub.out`, 8f906641b3c50bd9): applied 4 / caught 4 / NOT APPLIED 0. Each fault turns its own
+  row red: the sign flipped (H0b), form A (H0), no ground check (H0b ground row), K doubled (H0b size). The fourth's label in the
+  tool says "zero-steer skip removed and K doubled"; it doubles K only.
+- **What H0b cannot show:** that AC's car-physics `side` points the way the law's cross(up, look) does. If it points the other way,
+  the module steers backwards. **H1 reads that, on the oval's level straight, before any lap.**
+
+**The follower test on v3** (`followtest.lua` cb9d09ec114a74aa → `followtest7b3.out`, 2faa9ae97764e178): 12 passed, 1 failed, every
+row the same as on v2. The cap was never reached in these runs. T8 still fails my own 1 m bar (2.13 m) and stays failing
+(`p-d697-steer-B` §14).
