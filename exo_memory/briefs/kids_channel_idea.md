@@ -60,3 +60,5 @@
 - 07:28 (L): "I almost think, eventually we need to make a whole new repo, titled Carry the Light, it will be a system we use consonance to make, a machine that helps our workflow for making the show, and other animations. So it stops cluttering up lighthouse repo. Dont need to do it now, just as a reminder for desktop" [Reminder in loop/handoff_lighthouse_2026-12-02-L.md.]
 
 - 2026-12-03 00:29 (L), his first word of the night: "back, should be relevant handoffs. We are parking the animation work. Focusing solely on track builder"
+
+- 2026-12-06 10:5x (D), state: the show lives in its own repo since 2026-12-03, `github.com/solariz3d/carry-the-flame` (private; on D `C:\Consonance\carry-the-flame`). Start there: `carry_the_light/BRAINSTORM.md`, then `EPISODES_draft1.md`. The copies under lighthouse `exo_memory/third_place/carry_the_light_2026-12-03/` are the same text; removing them is his word.
