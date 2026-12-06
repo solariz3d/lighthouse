@@ -62,12 +62,11 @@ pub enum Priority {
 }
 
 /// The rule: `now` only for a STOP or HOLD (`interrupt`) that an Esc has just preceded (`esc_just_sent`). PURE.
+/// L307: always Plain, by his answer ("plain priority only, and no denial in his name"); the arguments and the Esc marks stay
+/// until L309 removes the machinery whole.
 pub fn priority_for(interrupt: bool, esc_just_sent: bool) -> Priority {
-    if interrupt && esc_just_sent {
-        Priority::Now
-    } else {
-        Priority::Plain
-    }
+    let _ = (interrupt, esc_just_sent);
+    Priority::Plain
 }
 
 /// How long after its Esc a STOP's write still counts as following it. THE NUMBER: `send_esc_and_settle` waits at most 3 s and
@@ -194,15 +193,20 @@ pub fn parse_token_file(text: &str) -> Result<Door, String> {
     // PowerShell prepends a BOM when it writes; JSON.parse and serde both refuse one.
     let v: serde_json::Value = serde_json::from_str(text.trim_start_matches('\u{feff}')).map_err(|e| format!("not JSON ({e})"))?;
     let socket = v.get("socket").and_then(|s| s.as_str()).ok_or("no \"socket\" string")?;
+    // L307: the documented, safety-only rule. Claude Code writes `\\.\pipe\LOCAL\cc-msg-<hex>` (2.1.337); the docs fix no name
+    // format, so only what keeps the write local and the name sane is checked: the exact local prefix (a `\\server\` pipe would
+    // send the token off the machine), no `/`, no control character, no empty, `.` or `..` segment, at most 256 characters
+    // (CreateNamedPipe's limit for the whole name).
     let name = socket.strip_prefix(r"\\.\pipe\").ok_or("the socket is not a local named pipe (\\\\.\\pipe\\<name>)")?;
-    if name.is_empty() || name.len() > 200 || !name.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_' || b == b'.') || name.contains("..") {
-        return Err(format!("the pipe name is not a plain name ({} chars)", name.chars().count()));
+    let bad_segment = name.split('\\').any(|seg| seg.is_empty() || seg == "." || seg == "..");
+    if socket.chars().count() > 256 || bad_segment || name.contains('/') || name.chars().any(|c| c.is_control()) {
+        return Err(format!("the pipe name is not a safe local name ({} chars)", name.chars().count()));
     }
     let token = v.get("token").and_then(|t| t.as_str()).ok_or("no \"token\" string")?;
-    // The live token is 32 characters (plan §6: "only its length, 32, was logged"); anything outside 16..=256 printable ASCII
-    // characters is not one. The error names the length, never the value.
-    if !(16..=256).contains(&token.len()) || !token.bytes().all(|b| b.is_ascii_graphic()) {
-        return Err(format!("the token is not one ({} chars, or not printable ASCII)", token.chars().count()));
+    // The token is Claude Code's: non-empty and at most 4,096 characters, and nothing more is asked of it. The error names the
+    // length, never the value.
+    if token.is_empty() || token.chars().count() > 4096 {
+        return Err(format!("the token is not one ({} chars)", token.chars().count()));
     }
     Ok(Door { pipe: socket.to_string(), token: token.to_string() })
 }
@@ -377,9 +381,12 @@ mod tests {
 
     /// A MALFORMED FILE IS PASTED, AND NO ERROR CARRIES THE TOKEN. A remote pipe (`\\server\pipe\x`) is malformed: the token
     /// would leave the machine.
+    // AMENDED, by name (the rule changed: L307, the documented safety-only rule): `file(PIPE, "short")` and the token holding a
+    // newline left this list, and the 300-character token became 4,097. The token's 16..=256 printable window was our guess, not
+    // Claude Code's; the rule now asks only that a token be non-empty and at most 4,096 characters.
     #[test]
     fn a_malformed_token_file_is_pasted_and_no_reason_carries_the_token() {
-        let long = "t".repeat(300);
+        let long = "t".repeat(4097);
         let bad = [
             "not json".to_string(),
             "[]".to_string(),
@@ -390,8 +397,6 @@ mod tests {
             file(r"\\.\pipe\", TOKEN),
             file(r"\\.\pipe\a\..\b", TOKEN),
             file(PIPE, ""),
-            file(PIPE, "short"),
-            file(PIPE, "0123456789abcdef\n0123456789abcdef"),
             file(PIPE, &long),
             serde_json::json!({ "socket": PIPE, "token": 32 }).to_string(),
         ];
@@ -402,6 +407,34 @@ mod tests {
             assert!(parse_token_file(f).is_err(), "parsed: {f}");
         }
         assert!(parse_token_file(&format!("\u{feff}{}", file(PIPE, TOKEN))).is_ok(), "a BOM (PowerShell's) is not a malformed file");
+    }
+
+    /// THE DOCUMENTED, SAFETY-ONLY RULE (L307; research/native_door_review_2026-12-06.md §2): Claude Code 2.1.337 writes the
+    /// socket as `\\.\pipe\LOCAL\cc-msg-<hex>`, which the old character set refused, so the door never posted on L. What is kept
+    /// is what keeps the write local and the name sane: the exact `\\.\pipe\` prefix, no `/`, no control character, no empty,
+    /// `.` or `..` segment, at most 256 characters (CreateNamedPipe's limit); a token non-empty and at most 4,096 characters.
+    #[test]
+    fn the_pipe_and_token_rule_is_the_documented_safety_rule_only() {
+        for (socket, token) in [
+            (r"\\.\pipe\LOCAL\cc-msg-1a2b3c4d", TOKEN),
+            (PIPE, "short"),
+            (r"\\.\pipe\x", "t"),
+            (r"\\.\pipe\name with space\and+more", TOKEN),
+        ] {
+            assert!(parse_token_file(&file(socket, token)).is_ok(), "refused a documented form: {socket}");
+        }
+        let at_cap = format!(r"\\.\pipe\{}", "n".repeat(256 - r"\\.\pipe\".len()));
+        assert!(parse_token_file(&file(&at_cap, TOKEN)).is_ok(), "256 characters is within the limit");
+        assert!(parse_token_file(&file(PIPE, &"t".repeat(4096))).is_ok(), "a 4,096-character token is within the limit");
+        let over_cap = format!("{at_cap}n");
+        for socket in [
+            r"\\.\pipe\LOCAL\\x", r"\\.\pipe\LOCAL\", r"\\.\pipe\.\x", r"\\.\pipe\..", r"\\.\pipe\a/b", "\\\\.\\pipe\\a\u{7}b",
+            "\\\\.\\pipe\\a\nb", r"\\server\pipe\x", r"\\.\PIPE\x", over_cap.as_str(),
+        ] {
+            assert!(parse_token_file(&file(socket, TOKEN)).is_err(), "accepted: {socket:?}");
+        }
+        assert!(parse_token_file(&file(PIPE, "")).is_err(), "an empty token");
+        assert!(parse_token_file(&file(PIPE, &"t".repeat(4097))).is_err(), "a token over 4,096 characters");
     }
 
     /// A PIPE THAT WILL NOT OPEN IS PASTED: nothing was written, so the paste cannot double it.
@@ -465,11 +498,13 @@ mod tests {
         assert!(!shown.contains(TOKEN) && shown.contains("32 chars") && shown.contains("cc-msg-0000aaaa"), "{shown}");
     }
 
-    /// HIS RULING 1 (11:08): `now` only for a STOP or HOLD right after its Esc. A STOP with no Esc (idle, or his draft seen) and
-    /// every ordinary ring, Esc or not, are plain.
+    /// AMENDED, by name: was `now_is_only_for_a_stop_or_hold_right_after_its_esc` (his ruling 1, 11:08). The rule changed: his answer
+    /// is "plain priority only, and no denial in his name" (loop/handoff_lighthouse_2026-12-05-L.md:34), ruled for L307. `now` denied a
+    /// pending prompt in his name in stage 2, so `priority_for` is Plain for every write, a STOP after its Esc included. The Esc
+    /// stays the stop.
     #[test]
-    fn now_is_only_for_a_stop_or_hold_right_after_its_esc() {
-        assert_eq!(priority_for(true, true), Priority::Now, "a STOP after its Esc");
+    fn priority_is_always_plain_by_his_answer() {
+        assert_eq!(priority_for(true, true), Priority::Plain, "a STOP after its Esc is plain too");
         assert_eq!(priority_for(true, false), Priority::Plain, "a STOP that sent no Esc (idle, or his draft seen: D074)");
         assert_eq!(priority_for(false, true), Priority::Plain, "an ordinary ring is never `now`, even after an Esc");
         assert_eq!(priority_for(false, false), Priority::Plain, "an ordinary ring");
@@ -510,7 +545,9 @@ mod tests {
         assert!(!door_open(Some("B"), || None), "B with no token file is open");
         assert!(!door_open(Some("B"), || Some(String::new())), "B with an empty token file is open");
         assert!(!door_open(Some("B"), || Some(file(r"\\server\pipe\x", TOKEN))), "a remote pipe opens the door");
-        assert!(!door_open(Some("B"), || Some(file(PIPE, "short"))), "a token that is not one opens the door");
+        // AMENDED, by name (L307, the documented rule; the packet named this row): a 5-character token was "not one" by our guessed
+        // 16..=256 window, and is a token now. An empty token is the token that is not one.
+        assert!(!door_open(Some("B"), || Some(file(PIPE, ""))), "a token that is not one opens the door");
         let mut read = false;
         assert!(!door_open(Some("A"), || { read = true; Some(file(PIPE, TOKEN)) }), "A is open");
         assert!(!read, "a seat that is not a native door had its token file read");
