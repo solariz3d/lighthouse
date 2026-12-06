@@ -27364,13 +27364,212 @@ mod leave_wiring_tests {
     fn no_string_the_app_can_show_claims_it_stops_a_restart() {
         let mut bad = Vec::new();
         for (name, text) in claim_sources() {
-            for (n, s) in shown_strings(&text, name.ends_with(".html")).into_iter().enumerate() {
-                if claim_in(&s) {
-                    bad.push(format!("{name} string #{}: {}", n + 1, s.trim()));
-                }
-            }
+            eprintln!("sweep: {name}: {} strings read", read_strings(&name, &text).len());   // seen with --nocapture
+            bad.extend(sweep_flags(&name, &text));
         }
         assert!(bad.is_empty(), "a string claims the app can stop a restart:\n{}", bad.join("\n"));
+    }
+
+    /// The strings the sweep reads in one source file (L307, pane A: one door, so the rows below read what the sweep reads). Rust is read
+    /// as Rust (rust_shown_strings); the UI's JS and HTML keep shown_strings. A string that is one identifier ("block_shutdown") is code,
+    /// not shown text, so it is not read.
+    fn read_strings(name: &str, text: &str) -> Vec<String> {
+        let all = if name.ends_with(".rs") { rust_shown_strings(text) } else { shown_strings(text, name.ends_with(".html")) };
+        // a code identifier: identifier-shaped and snake_case or camelCase ("block_shutdown", "stopRestart"); a plain word such as a
+        // button's "Restart" is shown text and stays read
+        let identifier = |s: &str| {
+            let mut cs = s.chars();
+            let shaped = matches!(cs.next(), Some(c) if c.is_ascii_alphabetic() || c == '_') && cs.all(|c| c.is_ascii_alphanumeric() || c == '_');
+            let b = s.as_bytes();
+            shaped && (s.contains('_') || b.windows(2).any(|w| w[0].is_ascii_lowercase() && w[1].is_ascii_uppercase()))
+        };
+        all.into_iter().filter(|s| !identifier(s)).collect()
+    }
+    /// Rust as Rust (L307, pane A): the string literals of a Rust source, read whole, escapes and raw strings included, skipping comments,
+    /// char literals ('"' among them) and any `#[cfg(test)]` item, which is code the app never shows. Every '"' in the file is then a
+    /// string's delimiter, inside a string (escaped or raw), inside a comment, a char literal, or inside test code; none flips the reading.
+    fn rust_shown_strings(text: &str) -> Vec<String> {
+        const TEST_ATTR: &str = "#[cfg(test)]";
+        let b = text.as_bytes();
+        let n = b.len();
+        let ident = |c: u8| c.is_ascii_alphanumeric() || c == b'_';
+        let mut out = Vec::new();
+        let (mut i, mut depth) = (0usize, 0i64);
+        let mut pending_test = false;
+        let mut test_until: Option<i64> = None; // inside test code until the brace depth falls back to this
+        while i < n {
+            let c = b[i];
+            let next = if i + 1 < n { b[i + 1] } else { 0 };
+            if c == b'/' && next == b'/' {
+                while i < n && b[i] != b'\n' {
+                    i += 1;
+                }
+                continue;
+            }
+            if c == b'/' && next == b'*' {
+                let mut d = 1;
+                i += 2;
+                while i < n && d > 0 {
+                    if b[i] == b'/' && i + 1 < n && b[i + 1] == b'*' {
+                        d += 1;
+                        i += 2;
+                    } else if b[i] == b'*' && i + 1 < n && b[i + 1] == b'/' {
+                        d -= 1;
+                        i += 2;
+                    } else {
+                        i += 1;
+                    }
+                }
+                continue;
+            }
+            let prev_ident = i > 0 && ident(b[i - 1]);
+            if !prev_ident && (c == b'r' || (c == b'b' && next == b'r')) {
+                let mut j = i + if c == b'b' { 2 } else { 1 };
+                let mut hashes = 0;
+                while j < n && b[j] == b'#' {
+                    hashes += 1;
+                    j += 1;
+                }
+                if j < n && b[j] == b'"' {
+                    let start = j + 1;
+                    let close = format!("\u{22}{}", "#".repeat(hashes));
+                    let end = text[start..].find(&close).map(|k| start + k).unwrap_or(n);
+                    if test_until.is_none() {
+                        out.push(text[start..end].to_string());
+                    }
+                    i = (end + close.len()).min(n);
+                    continue;
+                }
+            }
+            if c == b'"' || (c == b'b' && next == b'"' && !prev_ident) {
+                let start = i + if c == b'b' { 2 } else { 1 };
+                let mut j = start;
+                while j < n && b[j] != b'"' {
+                    j += if b[j] == b'\\' { 2 } else { 1 };
+                }
+                let end = j.min(n);
+                if test_until.is_none() {
+                    out.push(text[start..end].to_string());
+                }
+                i = end + 1;
+                continue;
+            }
+            if c == b'\'' {
+                // a char literal ('x', '\n', '\u{22}', '"', '☐') is skipped whole; a lifetime ('a) is not a literal
+                let rest = &text[i + 1..];
+                let mut it = rest.char_indices();
+                match it.next() {
+                    Some((_, '\\')) => {
+                        if let Some(k) = rest[1..].find('\'') {
+                            if k <= 10 {
+                                i += k + 3;
+                                continue;
+                            }
+                        }
+                    }
+                    Some(_) => {
+                        if let Some((k, '\'')) = it.next() {
+                            i += k + 2;
+                            continue;
+                        }
+                    }
+                    None => {}
+                }
+                i += 1;
+                continue;
+            }
+            if c == b'#' && text[i..].starts_with(TEST_ATTR) {
+                pending_test = true;
+                i += TEST_ATTR.len();
+                continue;
+            }
+            if c == b';' && pending_test && test_until.is_none() {
+                pending_test = false;
+            }
+            if c == b'{' {
+                if pending_test && test_until.is_none() {
+                    test_until = Some(depth);
+                    pending_test = false;
+                }
+                depth += 1;
+            }
+            if c == b'}' {
+                depth -= 1;
+                if test_until == Some(depth) {
+                    test_until = None;
+                }
+            }
+            i += 1;
+        }
+        out
+    }
+
+
+    /// The sweep over one source file: each string it reads that claim_in flags, numbered as it was read.
+    fn sweep_flags(name: &str, text: &str) -> Vec<String> {
+        read_strings(name, text).into_iter().enumerate()
+            .filter(|(_, s)| claim_in(s))
+            .map(|(n, s)| format!("{name} string #{}: {}", n + 1, s.trim()))
+            .collect()
+    }
+
+    // ── L307 (pane A): the sweep reads Rust as Rust. Step 0 (exo_memory/handback/p-l307-live-A_2026-12-06.md §1) found the split on '"'
+    // flipped by a '"' char literal, escapes, comment quotes and raw strings, so it read about 44% of main.rs's strings and was green only
+    // because it could not see three strings its own claim_in flags. One row per change; the fixtures are Rust source as text.
+
+    #[test]
+    fn sweep_reads_past_a_char_literal_quote() {
+        let fx = r##"fn f() { let c = '"'; let s = "one"; let t = "two"; }"##;
+        assert_eq!(read_strings("fx.rs", fx), vec!["one", "two"]);
+    }
+
+    #[test]
+    fn sweep_reads_past_an_escaped_quote() {
+        let fx = r##"let s = "a \" b"; let t = "two";"##;
+        assert_eq!(read_strings("fx.rs", fx), vec![r#"a \" b"#, "two"]);
+    }
+
+    #[test]
+    fn sweep_skips_quotes_inside_comments() {
+        let fx = "// he said \"hi\nlet s = \"x\"; /* a \" stray */ let t = \"y\";";
+        assert_eq!(read_strings("fx.rs", fx), vec!["x", "y"]);
+    }
+
+    #[test]
+    fn sweep_reads_a_raw_string_whole() {
+        let fx = r###"let r = r#"has " one"#; let s = "y";"###;
+        assert_eq!(read_strings("fx.rs", fx), vec![r#"has " one"#, "y"]);
+    }
+
+    #[test]
+    fn sweep_still_flags_a_true_claim_after_a_char_literal() {
+        let fx = r##"fn f() { let c = '"'; let s = "this app stops the restart"; }"##;
+        assert_eq!(sweep_flags("fx.rs", fx).len(), 1, "the claim the sweep exists for is missed");
+    }
+
+    #[test]
+    fn sweep_does_not_read_strings_inside_test_code() {
+        let fx = "#[cfg(test)]\nmod t { fn f() { let s = \"this app stops the restart\"; } }\nfn g() { let s = \"shown\"; }";
+        assert_eq!(read_strings("fx.rs", fx), vec!["shown"]);
+    }
+
+    #[test]
+    fn sweep_does_not_read_an_identifier_as_shown_text() {
+        assert!(sweep_flags("fx.rs", r#"let s = "block_shutdown";"#).is_empty(), "an identifier is not shown text");
+        assert_eq!(sweep_flags("fx.rs", r#"let s = "block shutdown";"#).len(), 1, "words still flag");
+    }
+
+    #[test]
+    fn until_you_restart_is_not_a_claim_the_app_stops_one() {
+        assert!(!claim_in("Keep the current app running; STOPs keep queuing behind busy panes until you restart."));
+        assert!(!claim_in("stops until restart"));
+        assert!(claim_in("this app stops the restart"), "the claim itself still flags");
+    }
+
+    #[test]
+    fn claim_in_reads_multi_byte_text_without_panicking() {
+        let s = format!("stop {}", "☐".repeat(40));
+        assert!(!claim_in(&s));
     }
 
     /// Does this string claim the app stops a restart? A denial anywhere in it ("cannot", "never") makes it a true
@@ -27386,8 +27585,15 @@ mod leave_wiring_tests {
         for h in heads {
             let Some(i) = low.find(h) else { continue };
             let rest = &low[i + h.len()..];
-            let window = &rest[..rest.len().min(60)];
-            if tails.iter().any(|t| window.contains(t)) {
+            // a char boundary at or below 60 bytes (L307: reading every string meant multi-byte text reached here and panicked)
+            let mut cut = rest.len().min(60);
+            while !rest.is_char_boundary(cut) {
+                cut -= 1;
+            }
+            let window = &rest[..cut];
+            // "… until you restart" says when something happens, not that the app stops it (L307)
+            let claimed = |t: &str| window.match_indices(t).any(|(j, _)| !(window[..j].ends_with("until ") || window[..j].ends_with("until you ")));
+            if tails.iter().any(|t| claimed(*t)) {
                 return true;
             }
         }
