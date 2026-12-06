@@ -163,6 +163,10 @@ seat's in-flight file. Checkable from git history.*
   say which packet it answers, never the finding in prose.
   Why: the file is the master and the call the pointer; the chair-relay hop re-characterised a finding on 2026-09-01
   (`6677540`), and a summary in the call is the same copy.
+- Carry one `STATUS: done|partial|blocked|not-run` line above the `SOURCES:` line, saying where the work stands.
+  Why: the other ring lines were gated and status was not; `consonance/hooks/ring-status.js` (L304; `consonance/GATES.md`
+  section 9) refuses a ring with no such line, or one naming an `exo_memory/handback/` file that does not exist, under strict,
+  and warns under light.
 - When the lap changed a repository, carry one line per repository above the `SOURCES:` line,
   `BASE: <checkout path> <base sha>`: the checkout you worked in and the commit your packet names as the base (a sha, never a
   branch name). A lap that changed no repository carries none.

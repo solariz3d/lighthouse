@@ -220,6 +220,11 @@ $files = @(
   # on the same two hand-back verbs that DENIES a ring with no SOURCES: line or an item no call of this turn backs, fails open, logs every decision. Plan:
   # exo_memory/loop/plan_sources_gate_d212_2026-10-02.md. Install it with -Only sources-gate.js.
   @{ From = 'consonance\hooks\sources-gate.js';            To = 'hooks\sources-gate.js' }
+  # Added 2026-12-06 (L304, item 3 of his 12-02 approval, the small form; exo_memory/handback/p-l304-scope-A_2026-12-06.md) with its registration below,
+  # same commit. THE STATUS GATE: a PreToolUse hook on call_librarian that DENIES a ring with no `STATUS: done|partial|blocked|not-run` line, or naming a
+  # hand-back file that does not exist; it fails open and follows gates_mode. It requires ./sources-gate.js, so it installs into the SAME directory.
+  # Install with -Only sources-gate.js,ring-status.js.
+  @{ From = 'consonance\hooks\ring-status.js';             To = 'hooks\ring-status.js' }
   # Lap W, W4 (2026-11-13): the wake gate. The librarian's first call_chair after a wake is refused, on D, until today's note and the other machine's
   # newest handoffs were opened whole (ruling 2, exo_memory/loop/plan_room_stretch_2026-11-13.md:96). Self-contained; its registration ships below.
   # Install with -Only wake-gate.js.
@@ -375,6 +380,9 @@ $register = @(
   # verbs plus chair_inject) and so its own group, and the second reader's matcher is UNCHANGED. Hooks run in parallel; this is the only one that can deny.
   @{ Event = 'PreToolUse';       Rel = 'hooks\sources-gate.js';       Runner = 'node';
      Matcher = 'mcp__consonance__call_librarian|mcp__consonance__call_chair|mcp__consonance__chair_inject' }
+  # The STATUS gate (L304): call_librarian only, the verb a pane hands back with. Its own group, beside the SOURCES gate; either can deny.
+  @{ Event = 'PreToolUse';       Rel = 'hooks\ring-status.js';       Runner = 'node';
+     Matcher = 'mcp__consonance__call_librarian' }
   # Lap W, W4: the wake gate, on the one verb it gates (exact name). It exits at once for every seat but the librarian.
   @{ Event = 'PreToolUse';       Rel = 'hooks\wake-gate.js';          Runner = 'node';
      Matcher = 'mcp__consonance__call_chair' }
