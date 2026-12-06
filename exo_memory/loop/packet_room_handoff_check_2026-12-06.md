@@ -1,6 +1,7 @@
 # Packet L305 (on L, after the L303/L304 landing): the handoff check, an instrument instead of the librarian's attention
 
 TIER: check it — seen at once: yes; cheap to undo: yes. (A script and a SessionStart line. No app code, no rebuild.)
+LAP: L305 — the handoff check (written in 2026-12-06 04:4x, before the LAP gate was installed, so a later edit keeps its id; landed 672bc7eca)
 
 ## Amended
 TOUCHES: install — seen at once: the script only runs install.ps1 -Check, which reads and prints and installs nothing; cheap to undo: it writes no setting and no hook, so deleting the script undoes it.

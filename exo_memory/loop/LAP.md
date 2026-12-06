@@ -5,9 +5,10 @@ MINI LAPS are its pieces across the panes; no pane gets its own lap. Read by `co
 dispatch gates.
 
 - status is the first word: `open`, `landed` or `dropped`. A `landed` row's sha must be an ancestor of origin/main, or the lap is still open.
-- A new row may be `open` only when no other lap is open. A second lap at once is his to ask for, and the packet carries his words on a
+- One lap open at a time PER MACHINE (machine column, L or D; ruled 05:0x on O's §4, his to overrule). `parallel` is a status that joins the open set, written only with his words on the packet's PARALLEL: line.
+- A new row may be `open` only when no other lap is open on its machine. A second lap at once is his to ask for, and the packet carries his words on a
   `PARALLEL:` line.
 
-| id | chunk | opened | status | sha |
-|---|---|---|---|---|
-| L306 | the LAP gate (packet loop/packet_room_lap_gate_2026-12-06.md) | 2026-12-06 04:2x L | open | - |
+| id | machine | chunk | opened | status | sha |
+|---|---|---|---|---|---|
+| L306 | L | the LAP gate (packet loop/packet_room_lap_gate_2026-12-06.md) | 2026-12-06 04:2x L | open | - |
