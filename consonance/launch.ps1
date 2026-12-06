@@ -738,6 +738,17 @@ $env:CONSONANCE_LAUNCH_ID = [guid]::NewGuid().ToString()
 Update-FromOrigin $root
 # --- PULL BEFORE THE REBUILD CHECK -- END -----------------------------------------------------
 
+# --- THE HANDOFF CHECK (L305, pane C): warn only, never waited on --------------------------------
+# tools\handoff-check.js reads what this machine owes the other (main against origin, unlanded branches, the exe against landed app
+# code, install.ps1 -Check, exo_memory\loop\OWED.md, the releases the handoffs name) and writes its lines to <data>\handoff-check.json,
+# which the librarian's SessionStart line shows. Started detached just after the pull, so origin is fresh and the app never waits for
+# its full run (about 4 s on L). A missing node, a missing script or a failed start changes nothing here.
+try {
+  $hcNode = (Get-Command node -ErrorAction SilentlyContinue).Source
+  $hcTool = Join-Path $root 'tools\handoff-check.js'
+  if ($hcNode -and (Test-Path $hcTool)) { Start-Process -FilePath $hcNode -ArgumentList @("`"$hcTool`"") -WindowStyle Hidden | Out-Null }
+} catch { }
+
 # --- Is the built exe already newer than every source file? -----------------------------------
 $sources = @(
   (Join-Path $root 'src-tauri\src'),
