@@ -1,7 +1,7 @@
 // tier-gate.lap.test.js - node --test consonance/hooks/tier-gate.lap.test.js   (L306, pane E: the packet gate's lap rule, rows the mutants asked for)
 //
 // WHY THIS FILE. lap-gate.mutants.js broke A's lap rule (tier-gate.js decideLap and its hook wiring) one line at a time; 8 mutants left every row in
-// tier-gate.test.js green (exo_memory/handback/p-l306-mutants-E_2026-12-06.md §3). Each test below is the row that mutant asked for, one per
+// tier-gate.test.js green (exo_memory/handback/p-l306-mutants-E_2026-12-06.md §3), and the revised run left a ninth, #18 (§8). Each test below is the row that mutant asked for, one per
 // survivor, named by it. Tests only: no gate code is changed here. tier-gate.test.js is A's file and is not touched; these rows sit beside it.
 // The rule is tested as a pure function where the survivor was in the rule, and through the hook as installed (a child process reading the payload
 // on stdin, over a fixture room with its own LAP.md and origin/main) where it was in the wiring. C's real lap-open.js is the reader throughout.
@@ -84,6 +84,15 @@ test('a packet naming the open lap in lower case ("LAP: l306") passes', () => {
 test('a parallel row\'s PARALLEL line whose second slot is not a path ("(2026-12-06, his words)") is refused', () => {
   const d = lapDecide(lapPacket('LAP: L308 — the 13 old branches', 'PARALLEL: "run the old branches beside it" (2026-12-06, his words)'), [L306, L308_PARALLEL]);
   assert.strictEqual(d.decision, 'deny');
+});
+
+// survivor 18, "PARALLEL with empty quotes passes": quotes holding no letter carry no words of his. `""` is refused by the length check before the
+// letter check is reached, so this row's quotes are three dots: long enough, a quote pair, a date and a path, and only the letter check refuses it
+test('a parallel row\'s PARALLEL line whose quotes hold no letter ("...") is refused, with that line quoted', () => {
+  const bad = 'PARALLEL: "..." (2026-12-06, exo_memory/librarian/2026-12-06.laptop.md)';
+  const d = lapDecide(lapPacket('LAP: L308 — the 13 old branches', bad), [L306, L308_PARALLEL]);
+  assert.strictEqual(d.decision, 'deny');
+  assert.ok(d.reason.includes(bad), d.reason);
 });
 
 // survivor 23, "a malformed PARALLEL line gets no form": the refusal quotes the line it could not read, not only the form
