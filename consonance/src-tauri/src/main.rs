@@ -13214,10 +13214,9 @@ fn open_dialog(rendered: &[String]) -> Option<Dialog> {
     DIALOG_MARKERS.iter().find(|(m, _)| frame().any(|l| l.contains(m))).map(|(_, d)| *d)
 }
 
-/// True when a reading saw an open dialog and the gate is switched on (`enabled`): hold, without the bound, whatever the
-/// stamp says. With the switch off, every message is delivered as it comes, and a dialog is no exception. PURE.
-fn dialog_holds(reading: Option<Composer>, enabled: bool) -> bool {
-    enabled && reading.and_then(Composer::dialog).is_some()
+/// True when a reading saw an open dialog: hold, without the bound, whatever the gate or its switch says. PURE.
+fn dialog_holds(reading: Option<Composer>) -> bool {
+    reading.and_then(Composer::dialog).is_some()
 }
 
 /// The board row for one dialog hold. Posted once, when the hold begins (`Inbox::note_reading`).
@@ -13820,9 +13819,9 @@ impl Inbox {
         if head.withdrawn {
             return None;
         }
-        // AN OPEN DIALOG HOLDS, without the bound and whatever the stamp says, while the gate is switched on: the pane is waiting
-        // on his answer, and a write would give one. The reading is the one `drain_inboxes` noted on this message this tick.
-        if dialog_holds(head.reads.last, enabled) {
+        // AN OPEN DIALOG HOLDS, without the bound and whatever the gate or its switch says: the pane is waiting on his answer, and
+        // a write would give one. The reading is the one `drain_inboxes` noted on this message this tick.
+        if dialog_holds(head.reads.last) {
             return None;
         }
         let waited = now.saturating_duration_since(head.wait_from);
@@ -14009,9 +14008,9 @@ fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Op
     }
     let enabled = deliver_only_when_idle();
     let (gate, box_empty, screen_idle, composer) = pane_state(&app.state::<PaneEmus>(), pane_id);
-    // An open dialog, with the gate switched on: queued whatever the stamp says, and the QUEUED row names what it waits on. Noting
-    // the reading marks the hold begun, so the drain does not post a second row for it.
-    if let (true, Some(d)) = (dialog_holds(Some(composer), enabled), composer.dialog()) {
+    // An open dialog: queued whatever the gate or its switch says, and the QUEUED row names what it waits on. Noting the reading
+    // marks the hold begun, so the drain does not post a second row for it.
+    if let (true, Some(d)) = (dialog_holds(Some(composer)), composer.dialog()) {
         let inbox = app.state::<Inbox>();
         let depth = inbox.push(pane_id, msg.to_string(), preview.to_string(), Instant::now());
         inbox.note_reading(pane_id, composer);
@@ -14135,8 +14134,8 @@ enum Interrupt {
 /// The rule for a STOP or HOLD. PURE. `drain_decision` at zero wait says whether the pane would take a message now; only when it
 /// would not does the composer decide between Esc and waiting.
 fn interrupt_decision(gate: PaneGate, composer: Composer, screen_idle: bool, enabled: bool) -> Interrupt {
-    // FIRST, with the gate switched on: a dialog takes neither the Esc nor the paste. Switched off, a STOP goes plain like any message.
-    if dialog_holds(Some(composer), enabled) {
+    // FIRST, before the gate's switch: a dialog takes neither the Esc nor the paste.
+    if dialog_holds(Some(composer)) {
         return Interrupt::WaitForDialog;
     }
     if drain_decision(gate, composer.is_empty(), screen_idle, Duration::ZERO, enabled) == Drain::Deliver {
@@ -14529,10 +14528,8 @@ fn drain_inboxes(app: &AppHandle) {
             return;
         }
         let (gate, box_empty, screen_idle, composer) = pane_state(&app.state::<PaneEmus>(), &pane);
-        // One row when a dialog hold begins, none on the ticks after it (`Inbox::note_reading`). With the gate switched off there is
-        // no hold, so no row.
-        let begun = app.state::<Inbox>().note_reading(&pane, composer);
-        if let (true, Some(d)) = (enabled, begun) {
+        // One row when a dialog hold begins, none on the ticks after it (`Inbox::note_reading`).
+        if let Some(d) = app.state::<Inbox>().note_reading(&pane, composer) {
             chair_audit(app, dialog_hold_row(short_id(&pane), d, app.state::<Inbox>().depth(&pane)));
         }
         // L295: a STOP or HOLD that waited (for his draft, or an unreadable composer) is taken before the FIFO head, by the same rule
@@ -26398,23 +26395,19 @@ mod inbox_tests {
         }
     }
 
-    /// AMENDED, its rule changed: this row was `a_dialog_holds_even_with_the_idle_gate_switched_off`. The ruling since: the switch is
-    /// honoured, so with the gate switched off a dialog holds nothing, as his draft holds nothing; every message is delivered as it
-    /// comes, a STOP plain, and no hold row is posted.
+    /// With the gate switched off a dialog STILL holds, unlike his draft: a dialog's answer is a decision, a draft is only text. A
+    /// paste at the switch's 0 would land in the dialog, and its Enter would pick the selected choice in his name. A STOP sends no
+    /// Esc into one either.
     #[test]
-    fn with_the_idle_gate_switched_off_a_dialog_holds_nothing_either() {
+    fn a_dialog_holds_even_with_the_idle_gate_switched_off() {
         for (what, r, t) in dialogs() {
             let c = composer_state(&r, &t);
             let idle = pane_idle_for_delivery(&r, &t, QUIET);
             for gate in GATES {
-                assert!(drain_writes(&r, &t, gate, Duration::ZERO, false), "{what}: {gate:?}, gate off: held");
-                assert_eq!(interrupt_decision(gate, c, idle, false), Interrupt::DeliverPlain, "{what}: {gate:?}, gate off: a STOP");
+                assert!(!drain_writes(&r, &t, gate, PAST_THE_BOUND, false), "{what}: {gate:?}, gate off: written into it");
+                assert_eq!(interrupt_decision(gate, c, idle, false), Interrupt::WaitForDialog, "{what}: {gate:?}, gate off: a STOP");
             }
         }
-        let src = include_str!("main.rs");
-        let drain = &src[src.find(concat!("fn drain_in", "boxes(")).expect("the drain")..];
-        let drain = &drain[..drain.find("\n}\n").expect("its end")];
-        assert!(drain.contains(concat!("if let (true, Some(d)) = (enabled, be", "gun)")), "the drain posts a hold row with the gate off");
     }
 
     /// With the gate switched on, nothing changed: every dialog kind holds, at the door, in the drain and for a STOP.
@@ -26423,7 +26416,7 @@ mod inbox_tests {
         for (what, r, t) in dialogs() {
             let c = composer_state(&r, &t);
             let idle = pane_idle_for_delivery(&r, &t, QUIET);
-            assert!(dialog_holds(Some(c), true), "{what}: no hold with the gate on");
+            assert!(dialog_holds(Some(c)), "{what}: no hold with the gate on");
             for gate in GATES {
                 assert!(!drain_writes(&r, &t, gate, PAST_THE_BOUND, true), "{what}: {gate:?}, gate on: written");
                 assert_eq!(interrupt_decision(gate, c, idle, true), Interrupt::WaitForDialog, "{what}: {gate:?}, gate on: a STOP");
@@ -26463,9 +26456,7 @@ mod inbox_tests {
             let c = composer_state(&r, &t);
             let idle = pane_idle_for_delivery(&r, &t, QUIET);
             for gate in GATES {
-                // AMENDED, its rule changed: gate on only. With the gate off a STOP goes plain, by the ruling that honours the
-                // switch (`with_the_idle_gate_switched_off_a_dialog_holds_nothing_either`).
-                for enabled in [true] {
+                for enabled in [true, false] {
                     let d = interrupt_decision(gate, c, idle, enabled);
                     assert!(
                         !matches!(d, Interrupt::EscThenDeliver | Interrupt::DeliverPlain),
@@ -26570,7 +26561,7 @@ mod inbox_tests {
             rest[..rest.find("\n}\n").expect("no end of function")].to_string()
         };
         let door = body(concat!("fn gate_or", "_queue("));
-        let ask = door.find(concat!("dialog_holds(Some(com", "poser), enabled)")).expect("the door never asks for a dialog");
+        let ask = door.find(concat!("dialog_holds(Some(com", "poser))")).expect("the door never asks for a dialog");
         let write = door
             .find(concat!("drain_decision(gate, box_empty, screen_idle, ", "Duration::ZERO, enabled)"))
             .expect("the door's own decision");
@@ -26593,7 +26584,7 @@ mod inbox_tests {
         let src = include_str!("main.rs");
         let door = &src[src.find(concat!("fn gate_or", "_queue(")).expect("the door")..];
         let door = &door[..door.find("\n}\n").expect("its end")];
-        let ask = door.find(concat!("dialog_holds(Some(com", "poser), enabled)")).expect("the door never asks for a dialog");
+        let ask = door.find(concat!("dialog_holds(Some(com", "poser))")).expect("the door never asks for a dialog");
         let native = door.find(concat!("if native_skips", "_wait(pane_id, box_empty)")).expect("the door's native skip");
         assert!(ask < native, "the door lets the native skip go before it asks for a dialog");
     }
