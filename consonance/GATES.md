@@ -1,6 +1,6 @@
 # The gates — what refuses you, why, and how to answer
 
-Consonance runs **nine gates**: six on what its seats send each other, one on what the chair dispatches, and two on your machine's
+Consonance runs **eight gates**: five on what its seats send each other, one on what the chair dispatches, and two on your machine's
 history and files. They are on in every room. They **refuse; they don't remind**, because a rule written in a brief is followed
 about half the time and a rule that refuses at the moment of sending is followed almost always. That was measured, not assumed. In
 a census of the rules this program was built with (the D210 rule census, [`exo_memory/loop/rule_census_score_2026-10-02.md`](https://github.com/solariz3d/lighthouse/blob/main/exo_memory/loop/rule_census_score_2026-10-02.md)
@@ -11,8 +11,8 @@ in the public lighthouse repository):
 - the **5 ungated rules that had to fire mid-sentence** — like "give the source of every number" — had a median of **0.276**, and
   the two about numbers sat at **0.010** and **0.041**.
 
-**Where they apply.** The seven hook gates are Claude Code hooks registered in `%USERPROFILE%\.claude\settings.json`, which every Claude Code
-session on your machine reads, inside Consonance or not. The SOURCES gate, the STATUS gate, the reply slot, the dispatch gate and the wake gate only ever act on Consonance's own
+**Where they apply.** The six hook gates are Claude Code hooks registered in `%USERPROFILE%\.claude\settings.json`, which every Claude Code
+session on your machine reads, inside Consonance or not. The SOURCES gate, the reply slot, the dispatch gate and the wake gate only ever act on Consonance's own
 verbs and seats, so outside Consonance they do nothing. **The push gate and the delete gate are machine-wide:** they check every `git push` and every
 recursive delete that any Claude Code session runs, in any project.
 
@@ -237,32 +237,6 @@ recorded is not given. `node wake-gate.js --replay <transcript.jsonl>` counts ho
 
 **To turn it off:** remove the `wake-gate.js` entry from `%USERPROFILE%\.claude\settings.json` (under `hooks` → `PreToolUse`).
 
-## 9. The STATUS gate — where a hand-back's work stands
-
-**What.** Every `call_librarian` ring carries one line, above its `SOURCES:` line:
-
-    STATUS: done | partial | blocked | not-run
-
-and every hand-back file the ring names (a path with `exo_memory/handback/` in it, ending `.md`) must exist. A relative path is
-looked for under each checkout on the ring's `BASE:` lines, under the room's repository (the folder above `exo_memory` in
-`room_path`, `%USERPROFILE%\.consonance.json`) and under the seat's working folder. A ring that names no hand-back file is not refused
-for that, because blocked or not-run work may have none. Only `call_librarian` is gated (`hooks\ring-status.js`); `call_chair` and
-dispatches are not.
-
-**Why.** The other gates already check the ring's other lines: NEXT (section 3), SOURCES (section 1) and BASE (section 7). Nothing
-checked whether the work was finished, or whether the file the ring points to was ever written. This is the small form of a fixed
-hand-back header; the full header would have re-checked what those gates check (`exo_memory/handback/p-l304-scope-A_2026-12-06.md`).
-
-**Warn or refuse.** It follows `gates_mode`, as the SOURCES gate does: **strict** (the default) refuses; **light** writes a warn row
-and delivers.
-
-**A refusal looks like:** `STATUS gate: the ring has no STATUS: line …`, or `STATUS gate: 1 of 1 hand-back file(s) the ring names do
-not exist …`. Nothing is sent, and the pointer is logged in `ring-status.jsonl` in the data folder before the refusal is given.
-
-**How to answer it:** add the line, or write the file, or fix its path; then send the ring again in the same turn.
-
-**To turn it off:** remove the `ring-status.js` entry from `%USERPROFILE%\.claude\settings.json` (under `hooks` → `PreToolUse`).
-
 ## Shipped, and off since 2026-11-25: the second reader
 
 This one is not a gate: it never refuses, delays or changes anything. But it runs on **your Claude account**, so you should know it is there.
@@ -327,12 +301,6 @@ without `--apply`), or, for a wait, let the holder finish or ask that seat.
 
 **To change it:** `CONSONANCE_HEAVY_WAIT_MS` sets the wait. The disk floor is `DISK_REFUSE_BYTES` in `consonance/tools/heavy-run.js`;
 there is no switch for it.
-
-**The disk-floor warning (D681).** One row, a warning only: it refuses nothing and changes no exit code. It is RED when the drive
-holding the OS temp folder (C: on D) has under 50 GB free, or the scratch root (`scratch_dir`) holds over 100 GB. It shows second on
-`--status` (`DISK FLOOR: ok — …` or `DISK FLOOR: RED — …`). A run started from a seat posts a red floor to the board, at most once in six
-hours, and measures at most once in ten minutes (`<data>/disk-floor.json` keeps the times). The scratch walk follows no link and stops
-after 3 s or past 100 GB; a cut walk is said as "at least". The figures are `FLOOR_FREE_BYTES` and `FLOOR_SCRATCH_BYTES` in the same file.
 
 ### The exclusive hold (D663)
 

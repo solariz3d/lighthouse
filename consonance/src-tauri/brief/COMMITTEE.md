@@ -88,8 +88,8 @@ librarian (two doors, 2026-09-02, `0714963`, `c177984`), and once a lap is open 
     or behaviour nobody can see by looking. A mutation harness that names the file is NOT run; if you moved an anchored
     line, check its anchor still appears exactly once.
   - **prove it** (invisible or costly: geometry and core maths, export, data formats and stored data, anything that
-    deletes, pushes, installs or overwrites, credentials, the room's delivery and gates, concurrency): test first, the
-    mutation harnesses that name the file whole, as before.
+    deletes, pushes, installs or overwrites, credentials, the room's delivery and gates, concurrency): test first; a
+    mutation run only for a gate, by the rule below.
   - A run of 3 test files or fewer needs no heavy-run lock; your worktree is your own. EXCEPT while a lock's `cmd` names
     a timing session: then run nothing at all (no test, no build, no browser) until it is gone, because any process
     spoils its quiet windows (A's D407b session, 2026-10-19, rejected window after window on small lockless runs). Larger runs, `js-suite.js` and
@@ -101,6 +101,13 @@ librarian (two doors, 2026-09-02, `0714963`, `c177984`), and once a lap is open 
   ("you can do things good right away without having to test it every single time, however there are things that still
   need to be tested"); the plan is `exo_memory/loop/plan_d418_fast_lane_2026-10-19.md`. Before each release a reviewer
   reads every "just do it" and "check it" change since the last review, instead of each one being re-tested.
+- Tests test the code. A mutation run is only for a GATE, where a silent off is the worst failure. It runs once, at the gate's landing, by
+  the pane that wrote the gate's tests. Never a standing suite, never mutants run over another pane's mutants, never a test of a mutation
+  harness.
+  Why: his 07:18, 2026-12-06: *"well lets get rid of the useless reviews and testing layer right? Like why do we needs tests to test tests
+  and reviews to review reviews"* (`exo_memory/loop/packet_room_prune_2026-12-06.md`, "Ruled 07:2x"). The mutation habit began with a real
+  finding, tests that tested nothing (`exo_memory/BOOT.md`:64, "130 of 1,892 assertion sites"). One gate mutation run at landing keeps
+  that finding; what the room added on top of it did not.
 - Run anything expected to take more than about two minutes in the background, and hand back what you verified rather
   than holding your turn open on a suite.
   Why: a ring reaches a seat only between its turns, so a long turn is a closed door (`main.rs` `drain_decision`;
@@ -168,10 +175,6 @@ seat's in-flight file. Checkable from git history.*
   06:5x"). The file is the master and the call the pointer: the chair reads the hand-back file before it re-orders, never
   the ring's prose, because on 2026-09-01 a relay hop re-characterised a finding (`6677540`), and a summary in the call is
   the same copy.
-- Carry one `STATUS: done|partial|blocked|not-run` line above the `SOURCES:` line, saying where the work stands.
-  Why: the other ring lines were gated and status was not; `consonance/hooks/ring-status.js` (L304; `consonance/GATES.md`
-  section 9) refuses a ring with no such line, or one naming an `exo_memory/handback/` file that does not exist, under strict,
-  and warns under light.
 - When the lap changed a repository, carry one line per repository above the `SOURCES:` line,
   `BASE: <checkout path> <base sha>`: the checkout you worked in and the commit your packet names as the base (a sha, never a
   branch name). A lap that changed no repository carries none.
@@ -229,6 +232,12 @@ A pane returns what the brief made possible. Six things, each of which has faile
 
 The corollary bites hardest on the seat that hands out the work: a chair that scores its own
 transcript is running the experiment and reading the dial.
+
+- Give each build ONE non-author read, against the packet's rows and one live run. A second read only re-reads a BLOCKING fix, and
+  nothing else. There are no crosswise reads of fixes, no reads of reads, and no probes of another pane's test harness. The chair routes
+  by the packet's written loop; the librarian sees only off-script cases and landings, not every finding.
+  Why: his 07:18, 2026-12-06, *"reviews to review reviews"* (`exo_memory/loop/packet_room_prune_2026-12-06.md`, "Ruled 07:2x"). The
+  layers that stay are the ones that touch something real; a layer that only checks a checker goes.
 
 ## The failure this practice keeps hitting
 

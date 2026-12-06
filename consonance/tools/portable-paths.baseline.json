@@ -3,7 +3,7 @@
   "generated_by": "node consonance/tools/portable-paths.js --update",
   "counts": {
     "BENIGN-TEST": 441,
-    "BENIGN-FIXTURE": 15,
+    "BENIGN-FIXTURE": 12,
     "REVIEW": 8,
     "DISGUISED": 15,
     "BENIGN-MESSAGE": 4,
@@ -2379,27 +2379,6 @@
       "verdict": "DISGUISED",
       "text": "os.homedir(), '.claude', 'projects', 'C--Consonance-instances-main', `${MAIN_SID}.jsonl`);",
       "key": "consonance/tools/head-watch.js\u0000os.homedir(), '.claude', 'projects', 'C--Consonance-instances-main', `${MAIN_SID}.jsonl`);\u0000#1"
-    },
-    {
-      "file": "consonance/tools/heavy-run.mutants.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-FIXTURE",
-      "text": "['run: `cmd C:/` runs (an idle shell holds the slot)', SRC, ' const drives = mangledCmd(prog);', ' const drives = null;'],",
-      "key": "consonance/tools/heavy-run.mutants.js\u0000['run: `cmd C:/` runs (an idle shell holds the slot)', SRC, ' const drives = mangledCmd(prog);', ' const drives = null;'],\u0000#1"
-    },
-    {
-      "file": "consonance/tools/heavy-run.mutants.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-FIXTURE",
-      "text": "['run: a drive AFTER /c is refused too (cmd /c dir C:/)', SRC, '(sw < 0 ? rest : rest.slice(0, sw))', 'rest'],",
-      "key": "consonance/tools/heavy-run.mutants.js\u0000['run: a drive AFTER /c is refused too (cmd /c dir C:/)', SRC, '(sw < 0 ? rest : rest.slice(0, sw))', 'rest'],\u0000#1"
-    },
-    {
-      "file": "consonance/tools/heavy-run.mutants.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-FIXTURE",
-      "text": "['run: only cmd.exe written with .exe is known (a bare `cmd C:/` runs)', SRC, 'CMD_EXE_RE = /^cmd(\\\\.exe)?$/i', 'CMD_EXE_RE = /^cmd\\\\.exe$/i'],",
-      "key": "consonance/tools/heavy-run.mutants.js\u0000['run: only cmd.exe written with .exe is known (a bare `cmd C:/` runs)', SRC, 'CMD_EXE_RE = /^cmd(\\\\.exe)?$/i', 'CMD_EXE_RE = /^cmd\\\\.exe$/i'],\u0000#1"
     },
     {
       "file": "consonance/tools/heavy-run.test.js",

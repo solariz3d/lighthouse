@@ -182,9 +182,7 @@ const ENTRY = {
   'second-reader-note.js': 'main().then(',
   // Added 2026-10-02 (D212) with sources-gate.js, in the same change as its install.ps1 entry. Call site, not definition, per this table's header.
   'sources-gate.js': 'try { main(); }',
-  // Added 2026-12-06 (L304, pane A) with ring-status.js, in the same change as its install.ps1 entry: the CONSONANCE_DREAM guard is above the requires
-  // and the call site, which is the entry marker (`try { main(); }` on one line under require.main). Call site, not definition.
-  'ring-status.js': 'try { main(); }',
+  // ring-status.js (L304) had a row here; it was removed at D698 (L309, 2026-12-06), and its row with it.
   // Added 2026-10-08 (D273) for push-gate.js, delete-gate.js and ask-ending.js: all three were registered in install.ps1 with no row here, and this suite
   // refused them by name ("add one rather than skipping"): the roster is discovered and this table is hand-kept, the seam its header describes. Each hook
   // already has the CONSONANCE_DREAM guard at the top of the file (push-gate.js:25, delete-gate.js:24, ask-ending.js:18), above `function main()` and above
@@ -210,7 +208,7 @@ const ENTRY = {
   // Added 2026-12-05 (L299, pane P, landing O's and E's gates) with fetch-foreground.js and send-gate.js, in the same change as their install.ps1 entries;
   // this suite refused both by name on the first run. The CONSONANCE_DREAM guard is the first statement in each (fetch-foreground.js:19, send-gate.js:35),
   // above `function main()` and above the call site, which is the entry marker (`try { main(); }` under require.main). Call site, not definition.
-  'fetch-foreground.js': 'try { main(); }',
+  // fetch-foreground.js was removed at D698 (L309, 2026-12-06), and its row with it.
   'send-gate.js': 'try { main(); }',
   // Added 2026-10-03 (D218) with reply-slot.js, in the same change as its install.ps1 entry. Call site, not definition, per this table's header.
   'reply-slot.js': 'try { main(); }',
