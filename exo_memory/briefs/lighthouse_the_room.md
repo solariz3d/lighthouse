@@ -698,3 +698,5 @@ carry it, so this brief does.
 
 - 2026-12-06 06:47 L, his: "no dont worry about saving usage, fix the problem"
 - STATE (librarian, 06:4x): ruled: owed items proven real are fixed in the lap, not parked to save usage. A builds the blind sweep fix now (tokenizer + narrowed claim_in, no allowlist).
+
+- 2026-12-06 06:49 L, his: "I had an interesting idea just now, what if the workchain was like, starts at lib, then goes to orch, then to panes, THEN BACK TO ORCH IF more work within that lap (chunk of chunk) needs to go around again, meaning only the real finished landings come back the lib, while the orch handles the loops that need to keep going around and dont land quite yet"

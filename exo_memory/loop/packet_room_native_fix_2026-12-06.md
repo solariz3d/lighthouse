@@ -89,3 +89,17 @@ adding. The two-round review cap (research/review_convergence_2026-12-06.md) hol
 ## Registered (06:4x)
 - If L307 lands any item that never worked once against the real thing, step 0 did nothing as a habit, and it becomes a packet line
   the tier gate refuses without (READS-LIVE: and its output path).
+
+## Added 06:5x: his workchain (his 06:49, brief lighthouse_the_room.md)
+"starts at lib, then goes to orch, then to panes, THEN BACK TO ORCH IF more work within that lap ... only the real finished landings
+come back the lib, while the orch handles the loops that need to keep going around".
+- Step 0, read by the librarian 06:5x: every pane ring goes to the librarian today (main.rs ADDRESS_TABLE :15472, one row
+  `committee → call_librarian → LIBRARIAN_SID`); panes have no verb that reaches the chair except raise_pull, which waits for his click.
+  Measured cost today: 16 pane rings HELD, 1,049 s in all, max 211 s (`grep -a '2026-12-06T' board.jsonl | grep 'pane:' | grep -o 'HELD [0-9]* s'`),
+  mostly while the librarian was in a turn with him; and the librarian's window spent on collation, not on the whole picture (06:33).
+- Build (Rust, rides L307's one rebuild): an ADDRESS_TABLE row `committee → call_chair → MAIN_SID`, and the pane mount allowed that verb
+  (call_chair is librarian-only by mount today). Panes ring the chair with every inner hand-back. The LANDING ring (P's, or whoever
+  lands) goes to the librarian with call_librarian. COMMITTEE.md "The hand-back" and the chair's order template say so.
+- Guard from the record: on 2026-09-01 a hop between seats invented a premise ("K1 carries a VOID, n=39"; the file said NOT-RUN, n=40,
+  journal/2026-09-01.md:169). So the chair reads the hand-back FILE before it re-orders, never the ring's prose; the librarian still
+  reads the board, and still rules on anything a pane says is the keeper's to decide.
