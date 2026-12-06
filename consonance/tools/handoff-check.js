@@ -7,14 +7,14 @@
 // hour (librarian/2026-12-06.laptop.md: a handoff that rode only on a branch, a ring that never reached the waiting pane, a restart given before
 // the close-out, approved items found unbuilt only when he asked). A rule held in memory did not hold. This prints the state instead.
 //
-//   node consonance/tools/handoff-check.js            all six checks; writes its lines to <data>/handoff-check.json for --fast to reuse
+//   node consonance/tools/handoff-check.js            all seven checks; writes its lines to <data>/handoff-check.json for --fast to reuse
 //   node consonance/tools/handoff-check.js --fast     no network and no install.ps1: checks 4 and 6 come from the last full run, with its time
 //   --json   the lines as JSON        --repo <path>   another checkout (default: this file's repo)        --exe <path>   judge that exe
 //
 // Each line is OK, OWED or STALE, with its check and the sha or file. OWED: something is due and not yet done or not yet on origin. STALE: a
 // record says done and the record is wrong (its sha is not on origin/main), or a local copy is behind origin. Exit 0 always: it warns.
 //
-// THE SIX CHECKS.
+// THE SEVEN CHECKS.
 // 1 main       local main against origin/main; every handoff file in the working tree (a name with "handoff" under exo_memory/loop or
 //              exo_memory/handback) that is absent on origin/main or differs from it; and the newest lighthouse handoff written FOR this
 //              machine (handoff_lighthouse_<date>-<other machine>.md), read from origin/main.
@@ -25,6 +25,8 @@
 // 4 hooks      dev/shell/install.ps1 -Check, read only: DRIFT, ABSENT, DECLARED NOT REGISTERED and EXCLUDED BUT LIVE.
 // 5 owed       exo_memory/loop/OWED.md on origin/main, a table `| id | his word (date, path) | machine | status | sha |`. Every row not done is
 //              listed; a done row whose sha is not an ancestor of origin/main is STALE.
+// 7 lap        the open lap, by lap-open.js from exo_memory/loop/LAP.md (L306): OWED while one is open, with its id, chunk and date; OK
+//              when none is; STALE when more than one is, since only one may be (his rule, 12-06 02:52).
 // 6 releases   each private release the two newest handoffs name (`<tag>` on <repo>), its named assets and its "(N assets" count, by gh release view.
 //
 // LIMITS. It does not fetch: origin/main is as of the last fetch, and the header says how old that is. A branch landed by fast-forward keeps
@@ -200,6 +202,17 @@ function checkOwed(repo) {
   return out;
 }
 
+// ---- 7. lap ----------------------------------------------------------------------------------------------------------------------
+function checkLap(repo) {
+  const laps = require('./lap-open.js').openLaps(repo);
+  if (!laps.length) return [L('OK', 'lap', 'no lap open (exo_memory/loop/LAP.md)')];
+  const out = [];
+  const newest = laps[laps.length - 1];
+  out.push(L('OWED', 'lap', `${newest.id} ${newest.chunk} open since ${newest.opened}`));
+  if (laps.length > 1) out.push(L('STALE', 'lap', `${laps.length} laps open at once (${laps.map((l) => l.id).join(', ')}); the gates read the newer, ${newest.id}; land or drop the rest in exo_memory/loop/LAP.md`));
+  return out;
+}
+
 // ---- 6. releases ------------------------------------------------------------------------------------------------------------------
 /** The releases a handoff's text names: [{ tag, repo, assets[], count }]. */
 function releasesNamed(text, defaultOwner) {
@@ -259,8 +272,8 @@ function run({ repo = REPO_DEFAULT, fast = false, exe } = {}) {
   } else {
     lines.push(...guard('hooks', () => checkHooks(repo)), ...guard('releases', () => checkReleases(repo, machine)));
   }
-  lines.push(...guard('owed', () => checkOwed(repo)));
-  const order = ['main', 'branches', 'app', 'hooks', 'owed', 'releases'];
+  lines.push(...guard('owed', () => checkOwed(repo)), ...guard('lap', () => checkLap(repo)));
+  const order = ['main', 'branches', 'app', 'hooks', 'owed', 'lap', 'releases'];
   lines = lines.sort((a, b) => order.indexOf(a.check) - order.indexOf(b.check));
   const synced = originSynced(repo);
   const head = `[handoff-check] machine ${machine} · ${iso(Date.now())} · origin/main ${(git(repo, ['rev-parse', '--short=9', ORIGIN]) || '?').trim()}, last fetched ${synced ? iso(synced) : 'not readable'}${fast ? ' · --fast' : ''}`;
@@ -282,6 +295,6 @@ function main(argv) {
   process.stdout.write((argv.includes('--json') ? JSON.stringify(result, null, 1) : render(result, { onlyNotOk: argv.includes('--not-ok') })) + '\n');
 }
 
-module.exports = { checkMain, checkBranches, checkApp, checkHooks, checkOwed, checkReleases, parseInstallCheck, parseOwed, releasesNamed, run, render, machineTag };
+module.exports = { checkMain, checkBranches, checkApp, checkHooks, checkOwed, checkLap, checkReleases, parseInstallCheck, parseOwed, releasesNamed, run, render, machineTag };
 
 if (require.main === module) main(process.argv.slice(2));
