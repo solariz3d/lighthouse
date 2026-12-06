@@ -92,7 +92,7 @@ function record(row) {
     const dir = dataDir();
     if (!dir) return;
     fs.appendFileSync(path.join(dir, 'dispatch-gate.jsonl'),
-      JSON.stringify({ ts: new Date().toISOString(), ...row }) + '\n');
+      JSON.stringify({ ts: new Date().toISOString(), ...row, ...LAP_FIELDS }) + '\n');
   } catch (_) { /* the gate's job is the question, not the bookkeeping */ }
 }
 
@@ -203,6 +203,93 @@ function isDirty() {
   }
 }
 
+// ── THE LAP RULE: one lap open at a time, and every order to a pane is a piece of it ─────────────
+//
+// His rule: a lap is one substantial chunk of a project, only one is open at a time, and the panes
+// work it as mini laps. Held in memory, the rule did not hold, so it is held here, at the one moment
+// an order can still be changed: before it leaves.
+//
+// - Only `chair_inject` is read: it is the verb that puts an order into a pane. `call_chair` speaks
+//   to the chair and is not an order.
+// - An order names its lap on a `LAP: <id>` line, read by the room's one reader (`lapLine`).
+// - An order naming a lap other than the open one is DENIED, with the reason. Deny, not ask: bypass
+//   mode drops "ask" (KNOWN LIMIT above), and a lap rule that only asks is one more reminder.
+// - No LAP line is a WARNING, never a deny: STOP, HOLD and [interrupt] orders go with none.
+// - A STOP, a HOLD or an [interrupt] is never denied, whatever lap it names. A gate that holds back
+//   a stop costs more than the second lap it would prevent.
+// - No lap open: nothing is denied, and the warning says none is open. A lap is opened in its ledger,
+//   where the packet gate reads it; this gate only checks orders against it.
+// - The reader is loaded from the repo this gate resolves, because the hook runs as an installed
+//   copy with nothing beside it, and it reads that repo's ledger, never the cwd's. A reader that
+//   cannot be loaded: the order is sent with one line, "LAP gate off: cannot load lap-open.js
+//   (<path>)". A reader that fails while reading: the order is sent, and the warning says its lap
+//   was not checked.
+
+/// The head of a STOP or HOLD, as the app reads it at the head of a chair message: an optional lap
+/// id, an optional "same lap", then the word, whole and in capitals.
+const STOP_HEAD = /^(?:L\d{3,4}(?![A-Za-z0-9]))?[\s,:\-—]*(?:[Ss][Aa][Mm][Ee] [Ll][Aa][Pp])?[\s,:\-—]*(?:STOP|HOLD)(?![A-Za-z0-9])/;
+
+/// Is this order a stop? [interrupt] anywhere, or STOP/HOLD at the head of the first line after any
+/// LAP lines and blank lines (a LAP line put above a STOP must not hide it).
+function isStopOrder(text) {
+  if (typeof text !== 'string' || !text) return false;
+  if (INTERRUPT.test(text)) return true;
+  const lines = text.split(/\r?\n/);
+  let i = 0;
+  while (i < lines.length && (/^\s*LAP:/.test(lines[i]) || !lines[i].trim())) i++;
+  return STOP_HEAD.test((lines[i] || '').trim());
+}
+
+const lapId = (s) => String(s == null ? '' : s).trim().toUpperCase();
+
+/// The rule, pure. named: lapLine's answer for the order, or null. open: openLap's answer, or null.
+/// Returns { rule: 'ok' | 'warn' | 'deny', lap, reason? }.
+function lapDecision(text, named, open) {
+  const lap = named ? named.id : null;
+  if (!open) {
+    return { rule: 'warn', lap, reason: 'lap gate: no lap is open, so this order is not checked against one' +
+      (named ? ' (it names ' + named.id + ')' : '') + '. One lap is open at a time; open it in the lap ledger before its orders go out.' };
+  }
+  const openWords = open.id + ' (' + open.chunk + ', open since ' + open.opened + ')';
+  if (!named) {
+    return { rule: 'warn', lap, reason: 'lap gate: this order carries no "LAP: <id>" line. The open lap is ' + openWords +
+      '. An order to a pane is a piece of it, so its first line is "LAP: ' + open.id + '". It is sent this time.' };
+  }
+  if (lapId(named.id) === lapId(open.id)) return { rule: 'ok', lap };
+  if (isStopOrder(text)) {
+    return { rule: 'warn', lap, reason: 'lap gate: this stop names ' + named.id + ', but the open lap is ' + openWords +
+      '. A stop is never held back, so it is sent.' };
+  }
+  return { rule: 'deny', lap, reason: 'lap gate: this order names ' + named.id + ', but the open lap is ' + openWords +
+    '. One lap is open at a time, and its pieces go to the panes as mini laps of it. Send this as a piece of ' + open.id +
+    ', or land or drop ' + open.id + ' in the lap ledger first. A second lap at once is his to ask for, in his words.' };
+}
+
+/// The rule against a repo: loads the repo's reader and asks it. null for a verb that is not an order.
+/// `repo` is the room this gate resolved (REPO), never the cwd: a pane's worktree holds a ledger only
+/// as new as its branch. A reader that cannot be loaded turns the rule OFF, and says so in one line
+/// on every order, so the gate is never silently absent.
+function lapCheck(repo, verb, text) {
+  if (verb !== 'mcp__consonance__chair_inject') return null;
+  const file = path.join(repo, 'consonance', 'tools', 'lap-open.js');
+  let reader = null;
+  try { reader = require(file); } catch (_) { reader = null; }
+  if (!reader || typeof reader.openLap !== 'function' || typeof reader.lapLine !== 'function') {
+    return { rule: 'off', lap: null, reason: 'LAP gate off: cannot load lap-open.js (' + file + ')' };
+  }
+  try {
+    const body = typeof text === 'string' ? text : '';
+    return lapDecision(body, reader.lapLine(body), reader.openLap(repo));
+  } catch (e) {
+    return { rule: 'unread', lap: null, reason: 'lap gate: the open lap could not be read (' +
+      ((e && e.message) || 'no reason given') + '), so this order\'s lap was not checked. It is sent.' };
+  }
+}
+
+/// The lap fields of this firing's ledger row. Set once in main and added by `record`, so the
+/// existing record lines (which the contract mutants anchor on) stay exactly as they were.
+let LAP_FIELDS = {};
+
 function main() {
   let input = '';
   try { input = fs.readFileSync(0, 'utf8'); } catch (_) { process.exit(0); }
@@ -242,11 +329,24 @@ function main() {
     : (payload.tool_input && typeof payload.tool_input.target === 'string'
         ? payload.tool_input.target : null);
 
+  // The lap rule first: a denied order is not sent, so its citation does not matter.
+  const lap = lapCheck(REPO, verb, text);
+  if (lap) LAP_FIELDS = { lap: lap.lap, lap_rule: lap.rule };
+  if (lap && lap.rule === 'deny') {
+    record({ verb, outcome: 'denied', cited: null, citation: null, target,
+             chars: (text || '').length, mode: GATE_MODE });
+    process.stdout.write(JSON.stringify({ hookSpecificOutput: {
+      hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: lap.reason } }));
+    process.exit(0);
+  }
+  const lapNote = lap && lap.reason;
+
   const detail = findCitationDetail(text, exists, shaOk);
   const cited = detail.kind;
   if (cited) {
     record({ verb, outcome: 'allowed', cited, citation: detail.token, target,
              chars: (text || '').length, mode: GATE_MODE });
+    if (lapNote) process.stdout.write(JSON.stringify({ systemMessage: lapNote }));
     process.exit(0);
   }
 
@@ -257,6 +357,7 @@ function main() {
   // Survives bypass mode, where permissionDecision does not. Deliberately the same words: two
   // channels, one question, so nothing is softened on the path that still reaches a reader.
   const out = { systemMessage: 'UNCITED DISPATCH — ' + question };
+  if (lapNote) out.systemMessage += '\n\n' + lapNote;   // the lap warning follows the question, never inside it
   // In 'print' mode the question still reaches the chair on the channel that survives bypass; what
   // is dropped is the CLICK, which was landing on the keeper rather than on the seat being cued.
   if (GATE_MODE === 'ask') {
@@ -512,6 +613,6 @@ if (require.main === module) {
 }
 
 module.exports = {
-  findCitation, findCitationDetail, buildQuestion, DISPATCH_VERBS,
+  findCitation, findCitationDetail, buildQuestion, DISPATCH_VERBS, isStopOrder, lapDecision, lapCheck,
   TEST_SIGNATURE, TEST_BURST_MS, matchesSignature, classifyLedger, transcriptDirFor, openedIn,
 };
