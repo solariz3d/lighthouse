@@ -116,6 +116,16 @@ test('the hook allows an Edit of an L306 packet that keeps its lap id, after L30
   assert.strictEqual(out, null, JSON.stringify(out));
 });
 
+// survivor 3 of the last run (§11), "an undated packet is not held": since A 9c1fcf909 an undated name exempts only a packet that already
+// exists, so the row above for a new undated packet never reaches it; this one edits an existing undated packet to name a second lap
+test('the hook refuses an Edit that moves an existing undated packet to a second lap while L306 is open', () => {
+  const r = lapRoom(OPEN_306);
+  const file = path.join(r.loop, 'packet_room_next.md');
+  fs.writeFileSync(file, lapPacket('LAP: L306 — the LAP gate'));
+  const out = runHook({ tool_name: 'Edit', tool_input: { file_path: file, old_string: 'LAP: L306 — the LAP gate', new_string: 'LAP: L307 — a second lap' } }, r);
+  assert.ok(denied(out), JSON.stringify(out));
+});
+
 // survivor 31, "the off line is dropped from a deny": A's §4, a tier refusal and the off line ride in the one output
 test('with the reader unloadable, a packet refused by the tier rule is denied AND carries the visible off line', () => {
   const r = lapRoom(OPEN_306, { reader: false });
