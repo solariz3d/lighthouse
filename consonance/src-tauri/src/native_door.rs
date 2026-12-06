@@ -28,6 +28,9 @@
 //!   into a busy pane, where Claude Code queues it, as L295's unsettled Esc already does.
 //! - **The paste is the fallback** when the seat has no token file, the file is unreadable or malformed, or the pipe will not
 //!   open. Nothing has been written in any of those cases, so a paste cannot double the message.
+//! - **A slash command is pasted, never posted** (`is_command`): typed, `/compact` runs; through the pipe it would arrive as a
+//!   peer's message and never run. Being a paste, it waits for the turn (`main.rs` `native_holds_anyway`, which holds for a cut
+//!   pending too). Every paste to a native door says so on the board (`pasted_row`), so a paste is never read there as a post.
 //! - **A write that breaks after the pipe opened is an ERROR, never a paste.** Some bytes may have reached the seat; a paste on
 //!   top could deliver the message twice. It is reported, and left to a person.
 //! - **The token is a credential** (§8; on native Windows it is the only own-child proof). It is never put in an error, a log
@@ -104,6 +107,20 @@ pub fn note_esc(pane: &str) {
 /// Called by `inject_to_pane` for a STOP or HOLD: did its Esc just go?
 pub fn take_esc(pane: &str) -> bool {
     ESC_MARKS.take(pane, Instant::now())
+}
+
+/// Is this text a slash command? Typed into the composer, Claude Code runs `/name` as a command. Posted into the pipe it would
+/// arrive as a peer's message and never run, so a command to a native door is pasted (`native_first`), and, being pasted, it
+/// waits for the turn like every paste (`main.rs` `native_holds_anyway`). Only a leading slash: a ring that quotes a command on a
+/// later line is a message. PURE.
+pub fn is_command(text: &str) -> bool {
+    text.trim_start().starts_with('/')
+}
+
+/// The board row when a native door's ring is pasted instead of posted, so the board tells a paste from a post. `why` is
+/// `native_first`'s reason, which never carries the token. PURE.
+pub fn pasted_row(short: &str, why: &str) -> String {
+    format!("NATIVE NOT SENT -> {short}: {why}; pasted instead")
 }
 
 /// The letters whose rings go natively. ONE, on purpose (the chair's order of 2026-12-05 17:05Z: "YOUR OWN door only").
@@ -225,6 +242,9 @@ pub fn native_first<W: Write>(
 ) -> Outcome {
     if !is_native_door(letter) {
         return Outcome::Paste("not a native door".into());
+    }
+    if is_command(text) {
+        return Outcome::Paste("a slash command is typed into the composer, never posted: the pipe would hand it over as a message".into());
     }
     let Some(file) = read_token() else {
         return Outcome::Paste("no token file".into());
@@ -522,6 +542,40 @@ mod tests {
         marks.note("p-1", t0);
         marks.note("p-1", t0 + Duration::from_secs(5));
         assert!(marks.take("p-1", t0 + Duration::from_secs(12)), "a second Esc did not refresh the mark");
+    }
+
+    /// A SLASH COMMAND IS TYPED, NEVER POSTED: to a native door it is pasted, and its token file is never read. A ring that
+    /// only quotes a command on a later line is a message and is posted.
+    #[test]
+    fn a_slash_command_to_a_door_is_pasted_and_its_token_file_is_never_read() {
+        for cmd in ["/compact", " /compact", "/clear"] {
+            let out = native_first::<Vec<u8>>(Some("B"), || panic!("the token file was read for {cmd:?}"), |_| panic!("opened"), cmd, Priority::Plain);
+            assert!(matches!(out, Outcome::Paste(ref r) if r.contains("slash command")), "{cmd:?}: {out:?}");
+        }
+        let mut got = Vec::new();
+        let quoted = "[chair:MAIN] the cut is next\n/compact runs after it";
+        let out = native_first(Some("B"), || Some(file(PIPE, TOKEN)), |_| Ok(Sink { got: &mut got, fail_after: None }), quoted, Priority::Plain);
+        assert_eq!(out, Outcome::Posted, "a ring quoting a command on a later line was not posted");
+    }
+
+    /// A command is a leading slash, after leading whitespace, and nothing else.
+    #[test]
+    fn a_command_is_a_leading_slash_only() {
+        for yes in ["/compact", "/clear", "  /compact", "\n/compact"] {
+            assert!(is_command(yes), "{yes:?} was not a command");
+        }
+        for no in ["", "compact", "[chair:MAIN] /compact", "a/b", "x\n/compact"] {
+            assert!(!is_command(no), "{no:?} was a command");
+        }
+    }
+
+    /// THE FALLBACK'S BOARD ROW names the seat, the reason, and that it was pasted.
+    #[test]
+    fn the_fallback_row_names_the_seat_the_reason_and_the_paste() {
+        let row = pasted_row("abcd1234", "no token file");
+        assert!(row.starts_with("NATIVE NOT SENT -> abcd1234: "), "{row:?}");
+        assert!(row.contains("no token file"), "the reason is missing: {row:?}");
+        assert!(row.ends_with("; pasted instead"), "{row:?}");
     }
 
     /// THE LIVE OPENER, AGAINST A REAL NAMED PIPE: a node pipe server stands in for the seat's inbox and hands back the bytes it
