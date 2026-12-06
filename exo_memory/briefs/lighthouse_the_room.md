@@ -719,3 +719,7 @@ carry it, so this brief does.
 - 2026-12-06 07:12 L, his: "track builder starts when we are back on desktop, 8am is home time for laptop. But also, i was thinking one of the main real problems I rememebred was the extensive test suite taking too long on every step, then we tuned it down to where it might not have been testing enough, how the fk do we build a system that understands with nuance and awareness when to run the full lengthy test suite"
 
 - 2026-12-06 07:18 L, his: "well lets get rid of the useless reviews and testing layer right? Like why do we needs tests to test tests and reviews to review reviews fuck we are dumb"
+
+- **2026-12-06 10:07-10:09 (D), his words on the lap rule, the why:** "the whole point was, the panes would take the whole lap decent, but you couldnt land all of them at once without losing some things"; "even though it may seem running multiple whole laps at once in parralel seems faster, it fucks with us and ends up taking more time untangling everything than doing quick problems that add up fast". Applied: D698 lands one piece at a time, each checked on origin before the next (librarian/2026-12-06.md 10:07).
+
+- **2026-12-06 10:21 (D), his words on hierarchy, after Anthropic's multiagent page (librarian/2026-12-06.md 10:19):** "but this would mean our system would be comprimised in a way, models will unconsciously see the librarian or orchestrator as higher authority. We need to make it so everyone is at the same level and knows it. Perhaps we already do with our underlying philosophies"
