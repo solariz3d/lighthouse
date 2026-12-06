@@ -6,7 +6,7 @@ dispatch gates.
 
 - status is the first word: `open`, `landed` or `dropped`. A `landed` row's sha must be an ancestor of origin/main, or the lap is still open.
 - One lap open at a time PER MACHINE (machine column, L or D; ruled 05:0x on O's §4, his to overrule). `parallel` is a status that joins the open set, written only with his words on the packet's PARALLEL: line.
-- A new row may be `open` only when no other lap is open on its machine. A second lap at once is his to ask for, and the packet carries his words on a
+- The librarian opens and closes rows here itself, with no order (O's F13, 05:5x). A new row may be `open` only when no other lap is open on its machine. A second lap at once is his to ask for, and the packet carries his words on a
   `PARALLEL:` line.
 
 | id | machine | chunk | opened | status | sha |
