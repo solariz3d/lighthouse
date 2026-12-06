@@ -681,3 +681,5 @@ carry it, so this brief does.
 - 2026-12-06 05:39 L, his: "not the shortest path, do all the lighthouse work, no shortcuts"
 
 - 2026-12-06 06:10 L, his: "bbruh has the room been unwinding? do you think our fixes are ruining the integrity"
+
+- 2026-12-06 06:13 L, his: "well what the fuck, lets use research agents to help us gain more control back"
