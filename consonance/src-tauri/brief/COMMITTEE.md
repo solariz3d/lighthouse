@@ -172,7 +172,8 @@ seat's in-flight file. Checkable from git history.*
   branch name). A lap that changed no repository carries none.
   Why: the map gate (`mcp.rs` `map_gate`, D586; `consonance/GATES.md` section 7) diffs base..HEAD there and warns or refuses
   when source files were created or deleted with no MAP.md change; a ring without the line is delivered marked "NO map check"
-  and counted, so without it the gate only counts skips. Above SOURCES, because the SOURCES slot runs to the next blank line.
+  and counted, so without it the gate only counts skips. Above SOURCES, so the SOURCES line stays the one just above NEXT; since L307
+  the slot is that one line, and anything written under it is not read.
 - List what you read or ran for this message on a `SOURCES:` line above the last line, or
   `SOURCES: none (no state claims)`.
   Why: it lets the reader open what you opened. `consonance/hooks/sources-gate.js` reads it, by `gates_mode`: under strict

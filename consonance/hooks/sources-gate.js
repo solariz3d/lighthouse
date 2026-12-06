@@ -120,8 +120,10 @@ function record(dir, row) {
 // ------------------------------------------------------------------ the SOURCES line
 
 /**
- * The slot. Returns { present, none, items }. The line is the LAST line that starts with `SOURCES:` (markdown emphasis around it is tolerated); lines
- * that follow it up to a blank line or the NEXT: trailer continue it. Items are separated by ` · ` outside backticks; a backticked span is one item.
+ * The slot. Returns { present, none, items }. The line is the LAST line that starts with `SOURCES:` (markdown emphasis around it is tolerated), and
+ * the slot is that one line, as FORMAT says. Items are separated by ` · ` outside backticks; a backticked span is one item.
+ * L307 (exo_memory/handback/p-l307-live-C_2026-12-06.md 1(a)): the lines below it no longer continue it. They did, up to a blank line or NEXT:, and so
+ * a prose line or an `OUTPUT → NEXT:` trailer written under SOURCES became an item and refused three rings on 2026-12-06.
  */
 function parseSources(text) {
   const lines = String(text == null ? '' : text).split(/\r?\n/);
@@ -131,10 +133,6 @@ function parseSources(text) {
     if (m) { idx = i; rest = m[1]; break; }
   }
   if (idx < 0) return { present: false, none: false, items: [] };
-  for (let j = idx + 1; j < lines.length; j++) {
-    if (!lines[j].trim() || /^\s*NEXT\s*:/.test(lines[j])) break;
-    rest += ' · ' + lines[j].replace(/^\s*[-*•]\s*/, '');
-  }
   rest = rest.trim();
   if (/^`?\**none\b/i.test(rest)) return { present: true, none: true, items: [] };
   const raw = [];
@@ -291,6 +289,14 @@ function itemMatches(item, calls, cwd, mode = 'strict') {
   const strict = itemMatchesStrict(item, calls, cwd);
   return strict || (mode === 'light' ? lightMatch(item, calls) : null);
 }
+/** A piped command item's opening command (L307 1(b)): cut by opensInSegment's split, its first segment. A piped item could never match before,
+ *  because the run command is cut at `|` and the whole item could not fit in one segment. An item with no `|` is itself, so strict still never
+ *  accepts a quoted cd-chain (D288); a piped one that opens with a cd has no opening command here, for the same reason. */
+function openingOf(itemN) {
+  if (!itemN.includes('|')) return itemN;
+  const first = itemN.split(/&&|\|\||;|\||\r?\n/).map((s) => s.trim()).filter(Boolean)[0] || '';
+  return /^(?:cd|set-location|pushd|sl)$/.test(leadingWord(first)) ? '' : first;
+}
 function itemMatchesStrict(item, calls, cwd) {
   const itemN = norm(item);
   if (!itemN) return null;
@@ -310,7 +316,7 @@ function itemMatchesStrict(item, calls, cwd) {
       const u = norm(inp.url);
       if (u === itemN || u.replace(/^https?:\/\//, '') === itemN.replace(/^https?:\/\//, '')) return 'webfetch';
     } else if ((c.name === 'Bash' || c.name === 'PowerShell') && inp.command) {
-      if (opensInSegment(inp.command, itemN)) return c.name.toLowerCase();
+      if (opensInSegment(inp.command, openingOf(itemN))) return c.name.toLowerCase();
     }
   }
   return null;
