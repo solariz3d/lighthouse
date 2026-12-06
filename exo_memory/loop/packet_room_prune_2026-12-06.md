@@ -44,3 +44,16 @@ later real failure shows was needed is restored from its commit, and the record 
   launch-hookcheck (hooks drifting between machines is the trigger class of tonight); sessionstart-pinned (this seat reads its pinned
   carry at every wake; his approved item 2); the cut dial R7 (L294, his usage ask; not the 400k window, which is autoCompactWindow).
 - Count after: 311 → 308 hook/tool files, plus their tests and mutants. D's ledgers were not read; D's inventory pass may add rows.
+
+## Ruled 07:2x, at his 07:18: "well lets get rid of the useless reviews and testing layer right? Like why do we needs tests to test tests and reviews to review reviews"
+The layers that stay are the ones that touch something real; every layer that only checks a checker goes.
+- **Reviews:** one non-author read per build, against the packet's rows and one live run. A second read only re-reads a BLOCKING fix,
+  and nothing else. No crosswise reads of fixes, no reads of reads, no probes of another pane's test harness. The chair routes by the
+  packet's written loop (06:50); the librarian sees only off-script cases and landings, not every finding.
+- **Tests:** tests test the code. Mutation runs only for a GATE (where a silent off is the worst failure), once at its landing, by the
+  pane that wrote the gate's tests; never a standing suite, never a run of mutants over another pane's mutants, never a test of a
+  mutation harness. REMOVE `consonance/tools/heavy-run.mutants.test.js` (the one test of a harness) with the four above.
+- **Where these came from, kept so the cut is not over-done:** the mutation habit began with a real finding, tests that tested
+  nothing (BOOT.md:64, "130 of 1,892 assertion sites"); one gate mutation run at landing keeps that. What the room added on top of it
+  did not.
+- These two rules go into COMMITTEE.md by a non-author pane on D, after L307 lands (O's branch is editing COMMITTEE.md now).
