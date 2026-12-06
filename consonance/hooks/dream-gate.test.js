@@ -210,7 +210,7 @@ const ENTRY = {
   // Added 2026-12-05 (L299, pane P, landing O's and E's gates) with fetch-foreground.js and send-gate.js, in the same change as their install.ps1 entries;
   // this suite refused both by name on the first run. The CONSONANCE_DREAM guard is the first statement in each (fetch-foreground.js:19, send-gate.js:35),
   // above `function main()` and above the call site, which is the entry marker (`try { main(); }` under require.main). Call site, not definition.
-  'fetch-foreground.js': 'try { main(); }',
+  // fetch-foreground.js was removed at D698 (L309, 2026-12-06), and its row with it.
   'send-gate.js': 'try { main(); }',
   // Added 2026-10-03 (D218) with reply-slot.js, in the same change as its install.ps1 entry. Call site, not definition, per this table's header.
   'reply-slot.js': 'try { main(); }',

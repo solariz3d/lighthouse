@@ -245,7 +245,9 @@ $files = @(
   # call of subagent_type web-fetch with run_in_background true (web-fetch runs in the foreground on this build and holds the turn; fails open). SEND-GATE denies
   # ListAgents, and SendMessage unless `to` is an agentId this session's own Agent call returned (fails CLOSED; register it closed with -FailClosed send-gate.js).
   # Install with -Only fetch-foreground.js,send-gate.js. Hand-backs: p-l299-fetchhook-O, p-l299-sendgate-E; landed by p-l299-land-P (all 2026-12-05).
-  @{ From = 'consonance\hooks\fetch-foreground.js';        To = 'hooks\fetch-foreground.js' }
+  # RETIRED 2026-12-06 (D698, L309 ruled 07:1x: 0 refusals in 8 days): fetch-foreground.js is removed from the repo, no longer copied; its
+  # registration is Excluded below. The entry was:
+  #   @{ From = 'consonance\hooks\fetch-foreground.js';        To = 'hooks\fetch-foreground.js' }
   @{ From = 'consonance\hooks\send-gate.js';               To = 'hooks\send-gate.js' }
   # Added 2026-10-09 (D281; the keeper: "you ding when the laps are complete, not like one if a new one opens, but when the final product is pushed, you ding through desktop audio even if
   # minimized something pleasant") with its registration below, same commit. RELEASE-CHIME: a PostToolUse hook on the two shell tools that plays a built-in Windows sound when a
@@ -392,8 +394,13 @@ $register = @(
   @{ Event = 'PreToolUse';       Rel = 'hooks\delete-gate.js';        Runner = 'node';
      Matcher = 'Bash|PowerShell' }
   # L299: FETCH-FOREGROUND on Agent (exact name). It exits at once unless the call is web-fetch asked for the background.
+  # RETIRED 2026-12-06 (D698, L309 ruled 07:1x: 0 refusals in 8 days). Excluded, not deleted, by the D105 precedent: no write path registers
+  # it, and -Check reports EXCLUDED BUT LIVE where an older run left it registered (this script never unregisters; remove it from
+  # settings.json by hand). The entry as it stood, verbatim:
+  #   @{ Event = 'PreToolUse';       Rel = 'hooks\fetch-foreground.js';   Runner = 'node';
+  #      Matcher = 'Agent' }
   @{ Event = 'PreToolUse';       Rel = 'hooks\fetch-foreground.js';   Runner = 'node';
-     Matcher = 'Agent' }
+     Matcher = 'Agent'; Excluded = 'L309 ruled 07:1x, removed at D698 2026-12-06: 0 refusals in 8 days' }
   # L299: SEND-GATE on SendMessage and ListAgents, anchored (the hook's own MATCHER). It fails closed; -FailClosed send-gate.js adds onFailure: block.
   @{ Event = 'PreToolUse';       Rel = 'hooks\send-gate.js';          Runner = 'node';
      Matcher = '^(SendMessage|ListAgents)$' }
