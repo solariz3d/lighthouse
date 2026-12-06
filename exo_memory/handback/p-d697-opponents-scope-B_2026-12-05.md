@@ -153,3 +153,52 @@ separate rows the chair may route.
 **The follower test on v3** (`followtest.lua` cb9d09ec114a74aa → `followtest7b3.out`, 2faa9ae97764e178): 12 passed, 1 failed, every
 row the same as on v2. The cap was never reached in these runs. T8 still fails my own 1 m bar (2.13 m) and stays failing
 (`p-d697-steer-B` §14).
+
+## 7. Amendment: H1 and H2 scored; the cars cross-read; H3 registered on v4
+
+**The cars, cross-read offline.** The first was read after its run, a gap of mine, named on the board.
+- **inp1k-ls4 (H1/H2), sha list 635264dfab37fece, 118 of 118 files match.** Against inp1e-ls4 it adds `t180_hubsteer.lua`
+  (e25c920f, mine) and a new writer (b8c333ee). The timeline is inp1e's (coast, −0.3, 0, +0.3, 0).
+  - checked, the writer diff against inp1f's:
+    - it loads the module only when `car.index ~= 0` and the file is present;
+    - a module that fails to load or errors parks the car;
+    - `hub.update` runs after every write, before the green (steer 0, so 0 N) and on every step;
+    - it logs maxForce every 10 s and on a jump, and resets the module on a jump.
+- **inp1l-ls4 (H3), sha list eb7a04b2ad5883c3, 121 of 121 match.** It is inp1f-ls4 (arm 5's AI-slot follower car) plus the module
+  (e25c920f), law v4 (ed222696) and inp1k's writer, byte for byte. Its `script.lua` keeps the writer to non-player cars, so
+  the follower runs as car 1. My GO for H3 was on the board.
+
+**H1 and H2** (E's run h12: inp1k-ls4, AI-slot car 1 on the oval's level straight, arm 4's place and timeline; writer t0 = record t
+11.563; the CSP log has "hubsteer loaded" and "hubsteer max |F| 338 N"):
+- checked: `node scorep3.js …\p1\h12\rec 11.563` → `score_h12.out` (21fb4262398fd8b0), my fixed P3 scorer:
+  - "SETTLED at 7.0 s: roll 0.71, yaw (6.5-7.0) 0.04 deg/s, drift 0.20 -> YES"; all four servos mirror;
+  - heading change −0.3 pulse **+1.18°** (peak 1.2°/s), +0.3 pulse **−0.76°** (peak −0.9°/s); "yaw verdict: MIRROR"; "P3: GREEN".
+- **H1 (registered: yaw of opposite signs, each at least 5°/s): RED.**
+  - The signs are opposite and mirrored, and the module steers: arm 4 without it gave +0.13° and −0.00°.
+  - But the peaks are 1.2 and 0.9°/s.
+  - The P3 scorer's mirror rule (heading change ≥ 1° on one side, ratio 0.5-2) passes; H1's 5°/s bar does not. I score H1 by its
+    own registered bar.
+- **The registered unwelcome outcome fired**, in its words: "the hub force fights his real tyres: at ±0.3 the car still yaws under
+  1°/s". The peaks are 1.2 and 0.9°/s, at that threshold.
+- **H2 (the straight stays his, within 2 km/h of arm 4): GREEN.**
+  - checked, from `score_h12.out` and `score_arm4.out`: 94.6 against 94.6 km/h at the end of step 2 (5.0 s); 86.1 against 85.8 at
+    7.0 s; 72.9 against 72.7 at step 4's start.
+  - checked, `trace1c.js` on both records: 0.1 against 0.1 km/h at 13.0 s.
+  - Form B leaves his straight-line physics as they were.
+- **H4's log:** the largest force was 338 N per wheel over the run.
+
+**Why so weak, inferred, not read:**
+- The module's force is K × (lateral velocity difference) with the solo car's K = 300 N per m/s. At 22 m/s that is a cornering
+  stiffness of about 6.6 kN per radian, giving 300 × 22 × sin 2.7° ≈ 311 N per wheel (338 N logged).
+- The solo car hovers, so its real tyres carry little and 300 is enough. His real tyres here carry the car. A loaded front tyre at
+  about 3° of slip carries several kN, an order of magnitude more, so they hold the line against the push.
+- His tyres' cornering stiffness is not read: `tyres.ini` is the next read.
+- **The lever, not taken:** K scaled to his tyre's cornering stiffness, so that the module adds what a real front wheel turned by δ
+  would add. F ≈ C_α × (Δslip) with C_α from his tyre data, not 300 × v. Registered and checked offline before any run, as H0
+  and H0b were.
+
+**H3, registered on v4 before it runs.** H3 is the lap: F1-F4 of the follower scope on the AI-slot car with the module and law v4.
+- inferred prediction **on this module: RED, the same outcome as H1.** With v4's cap, δ is at most 0.9° under 90 km/h and 3.6° at
+  speed. H1 shows 2.7° gives about 1°/s.
+- **My recommendation, the chair's call:** hold H3 until K is re-derived from his tyres. Run as built, it would reproduce H1's
+  failure on a lap.
