@@ -19,8 +19,16 @@ with its sha.
 2. **L's own state since 12-05:** L main was reset to origin/main and L's 22 notes commits were picked back (P,
    `handback/p-l300-sync-P_2026-12-06.md`). L299's code commits stay on branch `l299-close` (baeb2b074) and are NOT to
    be merged: D694 covers them and is better on 6 points (`handback/p-l300-native-diff-B_2026-12-06.md`).
-3. **Not done yet (L owes D):** the L-S2 / N2-3 line files for car15-17, by private release, checked by D against the
+3. **Shipped from L, for D to check (L302, A):** the L-S2 / N2-3 line files for car15-17, by private release, checked by D against the
    sha256s in `handback/p-d697-handoff-L-A_2026-12-05.md` §2 item 4.
+   - Release `l302-lines-2026-12-06` on solariz3d/t180-ai-driver (private), one asset `l302-lines.tar.xz`, 442,948 bytes,
+     sha256 `a14a0cd4c127ba00fb0e5e2f90ea1e5e25152c062da5b977bbacc02e454abbb4`. Unpack in `C:\consonance-scratch\`; then
+     `cd lines-l302 && sha256sum -c MANIFEST.txt` (12 files). `handback/p-l302-lines-A_2026-12-06.md`.
+   - L-S2 profile `L-S2/ls2_landing1_capped_his_L.csv` sha256 `38b6d6f87e981a5d208626cec56d76cd0335dafe6c932c45fdd4d746b17033de`
+   - L-S2 pit line `L-S2/t180_pit_LS2.local.csv` sha256 `c4f1b8abcb4b2eedf537b4b5723f5d84594e05adbce2d291b0276c3f91b975ec`
+   - N2-3 profile `N2-3/n23_driven_lips_bank_runup1_L.csv` sha256 `5848418e241aab4ffe5baac7f5f1e1f997d9af48821220cd90dc0393237cd40c`
+   - N2-3 pit line `N2-3/t180_pit_N23.local.csv` sha256 `e90df22ee16ca2c5062a9e157ca6635abc04f216840993af72222fc290408517`
+   - The tools' sha256s are in the release's MANIFEST.txt and the hand-back.
 
 ## Rules added on L tonight (his catches)
 - Handoffs and notes go to origin MAIN even when code is held on a branch. The close check reads this file from
