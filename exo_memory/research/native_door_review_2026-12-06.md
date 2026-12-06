@@ -36,7 +36,25 @@ primer (BOOT principles, the curated auditor, review_convergence_2026-12-06.md, 
 
 ## The librarian's ruling (his to overrule), for L307's B piece
 - Fix the parse to the documented, safety-only rule (2); add the once-per-break alarm and the posted-but-never-seen check.
-- Remove `now`: plain priority only, as his answer says. The Esc remains the stop.
+- Remove `now`: plain priority only, as his answer says. ~~The Esc remains the stop.~~ Amended 06:31 at his word ("having it not
+  interrupt a tool mid run saves us a lot of tokens over the long run, we need to find a way to make it work"): no Esc before a native
+  post; the newer order is read at the next tool boundary. Docs agent, second pass: the docs say when it is read, not whether Claude
+  switches; identical repeats in a short window are dropped (stamp a retry); "Waiting to be delivered" in Ctrl+O is the documented
+  place a not-yet-read message shows (v2.1.309+).
 - Native stays on for B only, as a measured trial: B's next 10 orders after the restart. All 10 posted natively and no harm → keep on B.
   Any refused or unseen → native off for every seat, paste only, and the code stays parked on main.
 - crossSessionInbound stays unset on seats. send-gate.js stays (the native deny would also cut subagents; his call to swap).
+
+## Second pass, code agent (06:3x, design only)
+- Esc reaches a native seat at four sites: STOP/HOLD at the door (main.rs:14043-14058, Esc :14048), a waiting STOP in the drain
+  (`take_interrupt` :14899), and chair orders when the door reads closed (`supersede_decision` :14112; drain :14924). Tonight B got Escs
+  because its door read closed. Proposed: `esc_allowed(letter) = !is_native_door(letter)`, keyed on the seat, so a broken door gets the
+  alarm and a plain paste, never a quiet return to cutting tools.
+- Removing `now` deletes `priority_for` (native_door.rs:65), EscMarks/note_esc/take_esc (:79-110), Priority::Now, main.rs:14182,
+  :15034-15035, :15318; the test at main.rs:29033-29038 and `a_now_payload_carries_now_on_the_user_line_only` are amended/retired by name.
+- Newest-order-wins holds with no Esc: `with_order_note` (:14380, applied :17788) asks the seat to stop at its next safe step and write
+  "stopped at:"; it never assumed the turn ended.
+- The never-seen check: today's 1,800 ms confirm (:15655-15660) would read every post to a busy seat as unconfirmed. Use `board_receipt`
+  (:15670-15681), N = the seat's next turn end, capped at 600 s. Inferred: the peer wrapper still contains the opening it looks for; the
+  first post after the restart proves it before the check may block.
+- The cost it names: with no Esc at all, a STOP cannot interrupt a running tool (a push, a build). His yes is needed for that trade.
