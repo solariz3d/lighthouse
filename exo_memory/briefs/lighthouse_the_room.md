@@ -702,3 +702,5 @@ carry it, so this brief does.
 - 2026-12-06 06:49 L, his: "I had an interesting idea just now, what if the workchain was like, starts at lib, then goes to orch, then to panes, THEN BACK TO ORCH IF more work within that lap (chunk of chunk) needs to go around again, meaning only the real finished landings come back the lib, while the orch handles the loops that need to keep going around and dont land quite yet"
 
 - 2026-12-06 06:50 L, his: "or would it not be good since the orchs main job on paper is to simply route the work, not think and reason about how its mid landing"
+
+- 2026-12-06 06:54 L, his: "well what if our original hypothesis is flatout wrong, what if all panes and seats can freely talk to each other with no echo on the new native plumbing?"
