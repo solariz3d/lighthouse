@@ -22,6 +22,8 @@
 //              (an id `branch <name>` with status declined, done or held) reads OK with that ruling.
 // 3 app        the running consonance.exe's build time (its mtime) against origin/main's newest FIRST-PARENT commit touching consonance/src-tauri
 //              (a merge's time is its landing time). Code landed after the exe is OWED. The HEAD it was built from is inferred by time.
+// 3b board     <data>/board.jsonl's `NATIVE NOT SENT` rows newer than that exe, except the slash-command kind (the door working): OWED with the
+//              count by kind and the newest time. Tail-read, so it runs under --fast too (L307).
 // 4 hooks      dev/shell/install.ps1 -Check, read only: DRIFT, ABSENT, DECLARED NOT REGISTERED and EXCLUDED BUT LIVE.
 // 5 owed       exo_memory/loop/OWED.md on origin/main, a table `| id | his word (date, path) | machine | status | sha |`. Every row not done is
 //              listed; a done row whose sha is not an ancestor of origin/main is STALE.
@@ -238,16 +240,65 @@ function checkReleases(repo, machine) {
   return out;
 }
 
+// ---- 3b. board (L307) -------------------------------------------------------------------------------------------------------------
+// The app's `NATIVE NOT SENT` rows on <data>/board.jsonl newer than the running exe's build time (its mtime, as check 3): the native door failing
+// since this exe started. The slash-command kind is the door working (a /command is pasted, never posted) and is not counted. Read from the
+// file's tail a chunk at a time, split only at newlines, until a chunk holds a row older than the build by BOARD_SLACK, so --fast stays fast on
+// a board of tens of MB. Why: 13 such rows went unseen on 2026-12-06, two before a restart (exo_memory/handback/p-l307-live-C_2026-12-06.md §2).
+const NATIVE = 'NATIVE NOT SENT -> ';
+const BY_DESIGN = /^a slash command\b/;
+const BOARD_SLACK = 30 * 60e3;   // rows are appended near time order, not exactly in it
+function boardSince(file, since, chunk = 1 << 20) {
+  const fd = fs.openSync(file, 'r');
+  try {
+    let end = fs.fstatSync(fd).size, tail = Buffer.alloc(0);
+    const out = [];
+    while (end > 0) {
+      const start = Math.max(0, end - chunk), piece = Buffer.alloc(end - start);
+      fs.readSync(fd, piece, 0, piece.length, start);
+      end = start;
+      const buf = Buffer.concat([piece, tail]);
+      const cut = start > 0 ? buf.indexOf(10) : -1;   // before the first newline is a line that starts in an earlier chunk
+      if (start > 0 && cut < 0) { tail = buf; continue; }
+      tail = cut >= 0 ? buf.subarray(0, cut) : Buffer.alloc(0);
+      let oldest = Infinity;
+      for (const l of (cut >= 0 ? buf.subarray(cut + 1) : buf).toString('utf8').split('\n')) {
+        if (!l.trim()) continue;
+        let r; try { r = JSON.parse(l); } catch (_) { continue; }
+        const ts = typeof r.ts === 'number' ? r.ts : Date.parse(r.ts);
+        if (!Number.isFinite(ts)) continue;
+        oldest = Math.min(oldest, ts);
+        if (ts > since) out.push({ ts, text: String(r.text || '') });
+      }
+      if (oldest < since - BOARD_SLACK) break;
+    }
+    return out;
+  } finally { fs.closeSync(fd); }
+}
+function checkBoard(exe, file, chunk) {
+  if (!exe || !exe.path) return [L('OK', 'board', 'no consonance process running here: no native door to read')];
+  let built; try { built = fs.statSync(exe.path).mtimeMs; } catch (_) { return [L('OWED', 'board', `the exe ${exe.path} is not readable`)]; }
+  if (!fs.existsSync(file)) return [L('OK', 'board', `no board at ${file}`)];
+  const fails = boardSince(file, built, chunk).filter((r) => r.text.startsWith(NATIVE))
+    .map((r) => ({ ts: r.ts, kind: r.text.slice(NATIVE.length).replace(/^[^:]*:\s*/, '').split(/[:;]/)[0].trim() }))
+    .filter((r) => !BY_DESIGN.test(r.kind));
+  if (!fails.length) return [L('OK', 'board', `no NATIVE NOT SENT failure since the exe was built (${iso(built)})`)];
+  const kinds = new Map(); for (const f of fails) kinds.set(f.kind, (kinds.get(f.kind) || 0) + 1);
+  return [L('OWED', 'board', `${fails.length} NATIVE NOT SENT row(s) since the exe was built (${iso(built)}): ${[...kinds].map(([k, n]) => `${k} ×${n}`).join('; ')}, newest ${iso(Math.max(...fails.map((f) => f.ts)))}`)];
+}
+
 // ---- the run ----------------------------------------------------------------------------------------------------------------------
 function cachePath() { return path.join(dataDir(), 'handoff-check.json'); }
 function run({ repo = REPO_DEFAULT, fast = false, exe } = {}) {
   const machine = machineTag();
   const owedRows = parseOwed(git(repo, ['show', `${ORIGIN}:${OWED_PATH}`]) || (() => { try { return fs.readFileSync(path.join(repo, OWED_PATH), 'utf8'); } catch (_) { return ''; } })());
   const guard = (check, f) => { try { return f(); } catch (e) { return [L('OWED', check, `not read: ${short(String(e && e.message || e), 80)}`)]; } };
+  const running = exe === undefined ? runningExe() : exe;
   let lines = [
     ...guard('main', () => checkMain(repo, machine)),
     ...guard('branches', () => checkBranches(repo, owedRows)),
-    ...guard('app', () => checkApp(repo, exe === undefined ? runningExe() : exe)),
+    ...guard('app', () => checkApp(repo, running)),
+    ...guard('board', () => checkBoard(running, path.join(dataDir(), 'board.jsonl'))),
   ];
   if (fast) {
     let cached = null; try { cached = JSON.parse(fs.readFileSync(cachePath(), 'utf8')); } catch (_) { /* no full run yet */ }
@@ -260,7 +311,7 @@ function run({ repo = REPO_DEFAULT, fast = false, exe } = {}) {
     lines.push(...guard('hooks', () => checkHooks(repo)), ...guard('releases', () => checkReleases(repo, machine)));
   }
   lines.push(...guard('owed', () => checkOwed(repo)));
-  const order = ['main', 'branches', 'app', 'hooks', 'owed', 'releases'];
+  const order = ['main', 'branches', 'app', 'board', 'hooks', 'owed', 'releases'];
   lines = lines.sort((a, b) => order.indexOf(a.check) - order.indexOf(b.check));
   const synced = originSynced(repo);
   const head = `[handoff-check] machine ${machine} · ${iso(Date.now())} · origin/main ${(git(repo, ['rev-parse', '--short=9', ORIGIN]) || '?').trim()}, last fetched ${synced ? iso(synced) : 'not readable'}${fast ? ' · --fast' : ''}`;
@@ -282,6 +333,6 @@ function main(argv) {
   process.stdout.write((argv.includes('--json') ? JSON.stringify(result, null, 1) : render(result, { onlyNotOk: argv.includes('--not-ok') })) + '\n');
 }
 
-module.exports = { checkMain, checkBranches, checkApp, checkHooks, checkOwed, checkReleases, parseInstallCheck, parseOwed, releasesNamed, run, render, machineTag };
+module.exports = { checkMain, checkBranches, checkApp, checkBoard, checkHooks, checkOwed, checkReleases, parseInstallCheck, parseOwed, releasesNamed, run, render, machineTag };
 
 if (require.main === module) main(process.argv.slice(2));

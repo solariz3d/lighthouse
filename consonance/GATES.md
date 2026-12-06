@@ -55,7 +55,8 @@ and the pointer is logged, so nothing is lost.
 
 **How to answer it:** open the item (Read, Grep, or run the command) **in a message before the ring**, then send the ring again.
 A file you only wrote needs a read-back. `ls`, `stat` and `echo` do not count as opening. Or drop the claim, or write `none` when
-the message states nothing about state.
+the message states nothing about state. The slot is that one line: a line written under it is not an item (L307). A piped command
+counts when its first command ran.
 
 **To turn it off:** remove the `sources-gate.js` entry from `%USERPROFILE%\.claude\settings.json` (under `hooks` → `PreToolUse`).
 

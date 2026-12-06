@@ -138,7 +138,9 @@ the answer to a specific failure, and the comment above the function usually nam
 - `consonance/tools/handoff-check.js` and `handoff-check.test.js` (L305): what this machine owes the other, read from origin and the disk,
   never from memory. Six checks, each line OK, OWED or STALE: local main against origin/main plus every handoff file in the working tree
   that origin/main lacks or differs from, and the newest handoff written for this machine; unlanded origin branches; the running exe
-  against origin/main's newest first-parent commit touching `consonance/src-tauri`; `dev/shell/install.ps1 -Check`; the rows of
+  against origin/main's newest first-parent commit touching `consonance/src-tauri`; the board's `NATIVE NOT SENT` rows newer than that
+  exe, except the slash-command kind, by kind and newest time (`checkBoard`, a tail read of `<data>/board.jsonl`, so also under `--fast`;
+  L307); `dev/shell/install.ps1 -Check`; the rows of
   `exo_memory/loop/OWED.md` (a done row's sha must be on origin/main); the releases the newest handoffs name, by `gh release view`.
   `--fast` skips the network and install.ps1 and reuses the last full run's lines (`<data>/handoff-check.json`). The librarian's
   SessionStart line (`hooks/sessionstart-body.js`) runs `--fast --not-ok`; `launch.ps1` starts a full run detached after the pull.
