@@ -221,3 +221,151 @@ withdrawn.
 - Scan: 0 name hits, 0 key shapes on the three files.
 - For P: merge C (101911832 or later) before this branch. With C's file present, tier-gate.test.js runs against it. E's mutants re-run on this
   branch; `decideLap` keeps its name, and its option is now `set`.
+
+## 13. B's edges (chair 11:55:05Z; B's read of the fix round, `exo_memory/handback/p-l306-readA-B_2026-12-06.md` §3)
+
+B found none of my ruled claims had fallen; these are the five edges ordered, each red first. B2 (O's F9, PowerShell `Set-Location` not
+followed by `packetsInCommit`) is pre-existing and goes to L307, so it is untouched here. `decideLap` keeps its name; it gains an option,
+`machine`.
+
+**What changed (tier-gate.js):**
+- **B1.** The date exempts a packet only when the file already exists: prior on disk for a Write or Edit, prior at HEAD for a commit. A new
+  packet is lap-judged whatever date its name carries. This also covers B's n16, where the first date in the name was taken. The check sits in
+  `decideLap` (`!lapDue(name) && prior != null`) and in the hook, which skips the lap rule on the same condition.
+- **B3.** When no machine is set, every lap refusal's "what is open here" ends with "(no machine set: CONSONANCE_MACHINE or machine_tag; read
+  room-wide)". The hook passes `machine: null` then; a pure call that omits `machine` says nothing.
+- **B4.** `PARALLEL_START` no longer takes a `>` before the word, so a `>`-quoted PARALLEL line is not read. That is F4's rule for LAP lines.
+  A `-` or `*` bullet still counts.
+- **B5.** `**PARALLEL:**`, with the colon inside the bold, is read, as are `**PARALLEL**:` and `PARALLEL:`. `**PARALLEL**` with no colon is
+  not.
+- **B6.** Fences pair by kind and length: a line closes the open fence only when it is the same mark (``` or ~~~) and at least as long.
+  - The order said "by kind". I added "at least as long" because, without it, B's f9 (a ```` fence holding a ``` pair, which B found gave
+    CommonMark's answer by accident) would have turned wrong.
+
+**Rows, red first, one per change** (`tier-gate.test.js`, 58 tests):
+- New rows:
+  - 54 B1, pure and through the hook: a new 12-05 packet for L999 is refused; an existing old packet with no LAP line can be edited; one at
+    HEAD can be committed.
+  - 55 B3, pure and through the hook.
+  - 56 B4.
+  - 57 B5.
+  - 58 B6: ``` then ~~~; ~~~ then ```; ```` holding ```; and a fence closed by its own kind is read.
+- Red: checked: `C:\consonance-scratch\a-l306-b-red.tap` → tests 58, pass 53, **fail 5**: rows 54-58, against 2f6309322's rule.
+- Amended by name, each with an AMENDED comment, because B1 changed the rule for their inputs:
+  - **row 40**, now "an existing packet dated before 2026-12-06 by its file name is not held to it" (it passes a prior);
+  - **the tier rows' hook helper** `runHook`, and two tier rows (29 "the hook denies a Write of a packet without TIER…", 33 "the hook denies a
+    git commit that carries a packet without TIER…").
+  - Why rows 29 and 33: their fixture packets are new files named 2026-12-02. Under B1 they meet the lap rule, so after B1 the hook read the
+    real room's LAP.md for them, and the two went red (seen in the first green attempt). A test must never read the real room.
+  - So `runHook` now runs the hook in a fixture room with one open lap (L900, machine L). The two rows' good packets carry its LAP line
+    (`lapped`), and row 29 counts only the tier rule's ledger rows. The tier rule those rows test is unchanged.
+- Green:
+  - checked: `C:\consonance-scratch\a-l306-b-green-stub.tap` → 58/58 (the stub).
+  - checked: `C:\consonance-scratch\a-l306-b-green-real.tap` → 58/58 with C's reader at c-l306-reader 101911832 (sha256 9524a77e1cb56c54…,
+    copied in and removed).
+- Neighbours: checked: `C:\consonance-scratch\a-l306-b-neighbours.tap` → 6/6. Mutant 33's anchor still counts 1.
+- Mutants: §14.
+
+**Correction (B's, accepted): my §11a wording about "room-wide".**
+- I wrote that with no machine set "openSet gets no machine and reads every row: room-wide", and that a packet for L306 passes, read
+  room-wide.
+- C's `openSet` with no machine returns the newest open row in the whole table plus every parallel row, not every open row. So on a seat with
+  no machine, which lap passes depends on which row is lower in LAP.md.
+- My row 53 holds only because its table has one open row. B3's line now says the read was room-wide, so a pane is not sent to the wrong
+  lap without being told why.
+- The same contract difference is R3 of my read of B (`p-l306-readB-A_2026-12-06.md`): B's stub returns every row there.
+
+## 13a. The addition (chair 11:59:37Z; O's fix-round read §7.4, F10 and F12, ruled)
+
+stopped at: the tier-gate harness was running for B1-B6 when this arrived. I stopped it (TaskStop) because it copies tier-gate.js per mutant;
+the lock then held was E's, live, and I left it. B1-B6 were green and uncommitted. This adds to that work, so both ship in one commit.
+
+**F10.**
+- While C's reader reports a ledger fault (a row whose status LAP.md does not define, such as `paralel`), every lap id is refused. The reason
+  names each fault row and its word: `LAP.md has a fault: row L307 has the status "paralel", a word the ledger does not define (open, parallel,
+  landed, dropped). Every lap is refused until the row is fixed …`.
+- The check sits in `decideLap` (option `faults`), after the LAP-line check and before the kept-id exemption, so it refuses every lap id.
+- C has not rung the export's name yet, so it is **stubbed as `ledgerFaults(repoDir) -> [{ id, status }]`**. When C rings, the name is the
+  one line to change.
+- The hook requires the export as it requires openSet. A reader without it turns the gate off with the visible "LAP gate off: cannot load
+  lap-open.js (…)" line, so a name mismatch is seen, not silent.
+- Row 59: pure (L306 and L307 both refused, the reason naming L307 and "paralel"), through the hook (the real open lap L306 refused while
+  L307 is `paralel`), clean ledger as before, and a reader without the export showing the off line.
+- Red: checked: `C:\consonance-scratch\a-l306-f10-red.tap` → tests 59, pass 58, **fail 1** (row 59).
+- Green: checked: `C:\consonance-scratch\a-l306-f10-green-stub.tap` → 59/59.
+- **Not yet run against C's reader:** neither 101911832 nor C's working copy exports a fault function, so the rows use the stub.
+  - inferred: if C's name is not `ledgerFaults`, the landed gate shows "LAP gate off" on every new packet until it is renamed.
+
+**F12.** The comments at tier-gate.js's LAP RULE header and at `machineTag` now say what the code does.
+- With no machine, openSet reads each machine's newest open row plus every parallel row. That is not "fail closed" both ways, because an
+  untagged seat admits the other machine's open lap.
+- The `decideLap` doc says the same. The MAP line says it too, and names the fault rule.
+- checked: `grep -n -i "fail.\{0,8\}closed" consonance/hooks/tier-gate.js` → two lines, both now saying "not 'fail closed' both ways".
+
+**Follow-on, same round: the stub and row 55 (B3).**
+- C's working copy changed openSet with no machine to **each machine's newest open row** (its header :9-10 and :23, "B3, ordered 11:55Z").
+  The stub now keeps that contract, and gains `ledgerFaults`.
+- Under it, row 55's hook half (L306 on L and D697 on D, no machine) would admit L306. So that half now writes a packet for L999 (no row) and
+  checks the refusal carries the note.
+- Row 55 was new this round and never committed, so this is not an amendment of a landed row.
+
+## 13b. C's probe of E's mutants (chair 12:10:05Z), then the convergence rule (chair 12:11:19Z)
+
+stopped at: when the 12:10Z addition arrived, the harness for B1-B6, F10 and F12 was running. I stopped it. Rows for A1, A5, A6, A7 and "a row
+with no id" were written: A7 and no-id red, the others green. The code edit for A7 and no-id was **rejected before it applied** (the tool
+call was interrupted), so neither was built. Then the convergence rule narrowed the round to what can let a second lap through, refuse a real
+STOP, or leave a gate silently off: **A1, B1, F10, B4**. "Anything you've already written stays. Don't start any new one."
+
+- **Built and kept:**
+  - **A1.** The load check already required `lapLine` (since 11:59Z, with `ledgerFaults`). C's probe A1 survived because no row covered a
+    reader with openSet but no lapLine.
+    - The new row: such a reader gives the visible "LAP gate off" line and no deny.
+    - Red: checked: `C:\consonance-scratch\a-l306-a1-red.tap` (`a-l306-a1red.js`: the branch with ` || typeof mod.lapLine !== 'function'`
+      removed, in a temp copy) → **fail 1**.
+  - **B1, F10, B4** as in §13 and §13a, each red first there.
+- **Written before the rule, so they stay** ("anything you've already written stays"):
+  - B3's wording, B5, B6 and F12's comments (code and rows, §13 and §13a);
+  - the A5 and A6 rows. Both pass against this code, and were never seen red against it; they cover C's probes A5 and A6.
+- **Not built, recorded for OWED by the librarian:**
+  - **A7**, the second-lap hint naming the `open` row, not `open[0]`;
+  - **the row-with-no-id fault**, deny as B does. Today a reader row with no id makes A's rule unread and turns the gate off with the line,
+    while B fails closed.
+  - Their two rows were removed (written this round, never committed, red against code that was not built).
+- **Harness counts (C §7):**
+  - checked: the two runs I reported, `a-l306-mutants.txt` and `a-l306-fix-mutants.txt`, each list rows 1 to 63 with "applied 63 / caught 63
+    / NOT APPLIED 0", and neither carries a takeover message.
+  - The run C saw taken over (pid 23600, 11:59:28Z) was the B1-B6 run I stopped at 11:59:37Z. Its output, `a-l306-b-mutants.txt`, has 0 rows
+    and was never reported. `a-l306-f10-mutants.txt` (34 rows, stopped at 12:10Z) is likewise partial and not reported.
+  - The final run is whole or it is re-run (§14).
+
+**Correction to §13b, found at 12:2xZ.**
+- §13b said the A7 and no-id code edit was "rejected before it applied … neither was built". **That was wrong.** checked: the file's mtime
+  is 06:11:13 local, the same second as the edit script. 9c1fcf909's tier-gate.js carries `openRow` (A7, :321) and the `noId` fault
+  (:431-433).
+- The tool call ran its edit; only the test run that followed was cut off. I read the interruption as "nothing applied" and did not check
+  the file.
+- The convergence rule was sent at 12:11:19Z (06:11:19 local), six seconds later, so by its own words ("Anything you've already written
+  stays") the code stays.
+- What that wrong belief cost: 9c1fcf909 carried the code without its two rows (I had removed them), and its commit message said "Not
+  built". 7c3274b06 restores both rows and corrects the message. Both rows had gone red against the code before it existed
+  (`a-l306-c-red.tap`, rows 63 and 64).
+- So A7 and the no-id fault are **built**, labelled **NIT** per the convergence rule. They were written before it, not started after it.
+
+## 14. This round: branch and results
+
+- **F10 on C's final export** (chair 12:20Z): `ledgerFaults(repoDir, machine) -> [{ id, machine, word, row }]` at c-l306-reader 1966d0372.
+  - The name already matched my stub. The hook now passes the machine and names each fault's id and `word`; the stub keeps C's contract.
+  - checked: `C:\consonance-scratch\a-l306-c2-green-real.tap` → tests 64, pass 64, fail 0 with **C's lap-open.js at 1966d0372** (sha256
+    e36a593848b12ca4…, exports openLap, openLaps, openSet, ledgerFaults, lapLine, parseLaps, LAP_PATH). Row 59 (F10) is green, its hook half
+    reading a real `paralel` row through C's reader.
+  - checked: `C:\consonance-scratch\a-l306-c2-green-stub.tap` → 64/64 with the stub.
+- Neighbours: checked: `C:\consonance-scratch\a-l306-c2-neighbours.tap` → 6/6. Mutant 33's anchor counts 1.
+- **Branch `a-l306-packetgate`, head 7c3274b06** (`7c3274b064178be870ef34a3a74ceeb9fcba7f2d`), over 9c1fcf909 over 2f6309322; not pushed.
+  Files: tier-gate.js, tier-gate.test.js, and in 9c1fcf909 the MAP.md tier-gate line. No file created.
+- **The convergence rule's sort:**
+  - **built and in scope:** A1, B1, F10, B4;
+  - **built before the rule, kept, NIT:** B3's wording, B5, B6, F12's comments, A5, A6, A7, the no-id fault.
+  - **FYI, not mine and not built:** B2 = O's F9, going to L307.
+- Mutants (tier-gate.mutants.js, whole, on 7c3274b06's files): checked: `C:\consonance-scratch\a-l306-final-mutants.txt` → rows 1 to 63 all
+  present, **applied 63 / caught 63 / NOT APPLIED 0 (0 survived)**, exit 0, no takeover line. No lock of mine was left after it. Each earlier
+  run stopped part-way (b-, f10-, and the first final-) is partial and not reported.
