@@ -22,7 +22,7 @@ Order: chair 13:40:47Z. Branch `o-l307-workchain` 21a59a1d3 (checked: `git rev-p
   gate, and `ChairCmd::CallChair`, so `librarian_call_exec` and its `call_chair -> Main [...]` audit row are unchanged.
 - **A pane's call_librarian is unchanged.** checked: `git diff main...o-l307-workchain -- mcp.rs main.rs` touches no call_librarian
   code.
-- **The run:** checked: in a worktree at 21a59a1d3, `cargo test --bin consonance -- workchain_row_tests address_table_tests call_chair mcp::tests` under heavy-run → `C:consonance-scratcha-l307wc.out`: **`test result: ok. 49 passed; 0 failed`**, rc 0. O's four `workchain_row_tests` rows, the address-table rows, the mount gate and the trailer-gate rows are all green.
+- **The run:** checked: in a worktree at 21a59a1d3, `cargo test --bin consonance -- workchain_row_tests address_table_tests call_chair mcp::tests` under heavy-run → `C:/consonance-scratch/a-l307wc.out`: **`test result: ok. 49 passed; 0 failed`**, rc 0. O's four `workchain_row_tests` rows, the address-table rows, the mount gate and the trailer-gate rows are all green.
   - These rows read the source and the table. No live ring was sent from a pane to MAIN in this read, so the delivery itself is O's §3 and the landing's to see.
 
 ## FYI (not blocking; no second round)
