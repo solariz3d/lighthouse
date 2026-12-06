@@ -103,3 +103,11 @@ come back the lib, while the orch handles the loops that need to keep going arou
 - Guard from the record: on 2026-09-01 a hop between seats invented a premise ("K1 carries a VOID, n=39"; the file said NOT-RUN, n=40,
   journal/2026-09-01.md:169). So the chair reads the hand-back FILE before it re-orders, never the ring's prose; the librarian still
   reads the board, and still rules on anything a pane says is the keeper's to decide.
+- Amended 06:5x at his 06:50 ("the orchs main job on paper is to simply route the work, not think and reason about how its mid
+  landing"): the chair does not judge mid-lap results. The PACKET carries the loop, written in advance (who builds, who reads, the
+  two-round cap, what counts as green). The chair only routes by it: green → the next named step; a BLOCKING finding with a run case,
+  inside the cap → back to its builder, then its reader. Anything off the script comes to the librarian: a third round, a finding not
+  plainly BLOCKING or NIT, two panes disagreeing, a change to the plan, his decisions, a STOP. The landing comes to the librarian.
+- B's step 0 (p-l307-live-B §2-3, 42eb58bee): the seat rule line is struck (a native [chair:MAIN] order is acted on; the harness says
+  so). Native orders cannot approve a pending prompt, by the harness. An order whose work edits permission settings, a CLAUDE.md or a
+  config goes by paste, since a seat is told to refuse that from a peer.
