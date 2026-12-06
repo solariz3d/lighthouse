@@ -2415,3 +2415,8 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 - finding: in lap-open.js a status the ledger does not define now opens nothing and is exported as a fault, ledgerFaults(repoDir, machine) -> [{ id, machine, word, row }], and lapLine skips fenced lines. Wrong if, once landed and installed, a LAP.md row with a misspelt status admits its lap or shuts the open one, or a fenced example LAP line is read as a packet's or order's lap
 - evidence: c-l306-reader 1966d0372; lap-open.test.js 15/15 with F10, F11 and the amended GUARD red first (`C:/consonance-scratch/c-l306/f10-red.full`); mutants applied 46 / caught 45 / NOT APPLIED 1 (`c-l306/mut4.out`), the two re-run on the final code applied 2 / caught 2 / NOT APPLIED 0 (`c-l306/mut4b.out`)
 - hand-back: `exo_memory/handback/p-l306-reader-C_2026-12-06.md` §7
+
+## 2026-12-06 L307 (L): step 0, the SOURCES and reply-slot gate defects and the board line, on tonight's real texts
+- finding: the SOURCES gate's slot takes the line under it as an item (3 rings tonight: c77f89228392, 9a3c5cd29c41, 331aa5729e09; 7afa2dbeddbc was a correct refusal, not this), and under strict a piped command item never matches, even run verbatim, in both gates (5 refusals). The board line catches a real failure only at the restart word (2 malformed rows before the 09:19Z restart, none seen). Wrong if, at the same sources-gate.js, a piped item run verbatim matches under strict, or parseSources stops the slot at its own line
+- evidence: `C:/consonance-scratch/c-l307/rings.out`, `match.out` (strict null on the verbatim run), `match2.out`, `native-times.out`, `hc-window.out`
+- hand-back: `exo_memory/handback/p-l307-live-C_2026-12-06.md`
