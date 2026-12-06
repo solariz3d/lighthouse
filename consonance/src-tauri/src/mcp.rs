@@ -308,6 +308,9 @@ pub enum ChairCmd {
     /// table in main.rs. `from` is the mount letter, carried so the system can write the
     /// provenance label; the destination is looked up from the table, never carried here.
     CallLibrarian { from: Option<String>, text: String, reply: tokio::sync::oneshot::Sender<String> },
+    /// L307 (O), his workchain (2026-12-06 06:49): a COMMITTEE PANE speaking into the Main orchestrator, through `call_chair`. Row 4
+    /// of the address table. `from` is the mount letter, for the provenance label; the destination is the table's, never carried.
+    PaneCallChair { from: Option<String>, text: String, reply: tokio::sync::oneshot::Sender<String> },
 }
 
 #[derive(Clone)]
@@ -396,7 +399,7 @@ pub struct ChairInjectArgs {
 
 #[derive(serde::Deserialize, schemars::JsonSchema)]
 pub struct CallChairArgs {
-    /// the message to deliver (the system prefixes provenance: "[librarian:LIB] …")
+    /// the message to deliver (the system prefixes provenance: "[librarian:LIB] …" or "[pane:<letter>] …")
     text: String,
 }
 
@@ -693,12 +696,21 @@ impl ConsonanceMcp {
         });
     }
 
-    #[tool(description = "LIBRARIAN VERB (mount-gated, the librarian seat only): deliver a message into the MAIN ORCHESTRATOR's pane — the one seat this verb can reach. There is no target argument: it addresses Main or nothing. Use it to hand back a finished map or plan instead of raising a hand and waiting for a human to click. Every use and every refusal is audited to the board, and the system marks the message \"[librarian:LIB]\" so the orchestrator is never unsure whether the librarian or the human is speaking. Panes: this is not your tool — use raise_pull.")]
+    #[tool(description = "RING THE CHAIR (mount-gated: the librarian seat, and committee panes by the address table): deliver a message into the MAIN ORCHESTRATOR's pane — the one seat this verb can reach. There is no target argument: it addresses Main or nothing. The librarian uses it to hand back a finished map or plan. A committee pane uses it for each inner hand-back within a lap (his workchain, 2026-12-06: loops ring the chair; a LANDING rings the librarian with call_librarian): send a POINTER to the file you wrote, never the finding in prose. Every use and every refusal is audited to the board, and the system marks the message \"[librarian:LIB]\" or \"[pane:<letter>]\" from your mount, so the orchestrator is never unsure who is speaking.")]
     async fn call_chair(
         &self,
         Parameters(CallChairArgs { text }): Parameters<CallChairArgs>,
     ) -> Result<CallToolResult, McpError> {
-        if !self.auth_librarian("call_chair") {
+        // L307 (O), his workchain (2026-12-06 06:49): two holders. The librarian by its mount gate, as before; any other seat only by
+        // its address row (row 4, committee -> call_chair), so the Third Place, the chair and a human-driven pane are refused there.
+        let pane = self.seat() != "librarian";
+        if pane {
+            if !self.auth_address("call_chair") {
+                return Ok(CallToolResult::success(vec![Content::text(
+                    "refused: no address row from this mount's seat to the chair (the attempt was posted to the board)",
+                )]));
+            }
+        } else if !self.auth_librarian("call_chair") {
             return Ok(CallToolResult::success(vec![Content::text(
                 "refused: this verb belongs to the librarian seat (the attempt was posted to the board)",
             )]));
@@ -711,20 +723,42 @@ impl ConsonanceMcp {
         // careful one.
         // THE NEXT-TRAILER GATE (D069): refused, because the librarian reads this reply in the same turn and the
         // refusal carries its message back whole — a re-send, never a loss. See `trailer::policy`.
-        let (text, note) = match trailer_gate(crate::trailer::Verb::CallChair, "call_chair", &text) {
-            TrailerDecision::Deliver { text, audit, note } => {
-                if let Some(line) = audit {
-                    self.trailer_audit(line);
+        // A pane's ring is a hand-back: it takes call_librarian's trailer rule (warned, never refused, so the pointer is never lost).
+        // The librarian's keeps its own gate, refused and returned whole, exactly as before.
+        let (text, note) = if pane {
+            let label = format!("call_chair from {}", self.identity.clone().unwrap_or_else(|| "a pane".to_string()));
+            match trailer_gate(crate::trailer::Verb::CallLibrarian, &label, &text) {
+                TrailerDecision::Deliver { text, audit, note } => {
+                    if let Some(line) = audit {
+                        self.trailer_audit(line);
+                    }
+                    (text, note)
                 }
-                (text, note)
+                TrailerDecision::Refuse { audit, .. } => {
+                    self.trailer_audit(audit);
+                    (text, None)
+                }
             }
-            TrailerDecision::Refuse { reply, audit } => {
-                self.trailer_audit(audit);
-                return Ok(CallToolResult::success(vec![Content::text(reply)]));
+        } else {
+            match trailer_gate(crate::trailer::Verb::CallChair, "call_chair", &text) {
+                TrailerDecision::Deliver { text, audit, note } => {
+                    if let Some(line) = audit {
+                        self.trailer_audit(line);
+                    }
+                    (text, note)
+                }
+                TrailerDecision::Refuse { reply, audit } => {
+                    self.trailer_audit(audit);
+                    return Ok(CallToolResult::success(vec![Content::text(reply)]));
+                }
             }
         };
         let (tx, rx) = tokio::sync::oneshot::channel();
-        let out = self.send_chair(ChairCmd::CallChair { text, reply: tx }, rx).await;
+        let out = if pane {
+            self.send_chair(ChairCmd::PaneCallChair { from: self.identity.clone(), text, reply: tx }, rx).await
+        } else {
+            self.send_chair(ChairCmd::CallChair { text, reply: tx }, rx).await
+        };
         Ok(CallToolResult::success(vec![Content::text(with_sender_note(out, note))]))
     }
 
@@ -1358,12 +1392,14 @@ impl ServerHandler for ConsonanceMcp {
              always shown, never hidden. In OPEN the full board is readable and panes can catch each other. \
              The chair_* verbs are token-gated to the Main orchestrator and audited to the board — committee \
              members use raise_pull, never chair verbs. One exception, and it is gated by MOUNT rather than \
-             by token: the LIBRARIAN seat has call_chair, which speaks into the Main orchestrator and nowhere \
-             else. It carries no target argument, so it cannot be pointed anywhere; from any other mount it \
-             is refused and the refusal is posted. Its mirror for COMMITTEE PANES is call_librarian: your \
-             hand-back goes straight to the librarian's pane, labelled [pane:<letter>] from your mount, \
-             gated by an ADDRESS TABLE of who-may-speak-to-whom — a mount with no row is refused and the \
-             refusal is posted. Send a pointer to the file you wrote, not the finding in prose."
+             by token: call_chair, which speaks into the Main orchestrator and nowhere else. The LIBRARIAN \
+             seat has it by its mount, and COMMITTEE PANES by the ADDRESS TABLE, for each inner hand-back \
+             within a lap. It carries no target argument, so it cannot be pointed anywhere; from any other \
+             mount it is refused and the refusal is posted. A pane's LANDING goes to the librarian with \
+             call_librarian: your hand-back goes straight to the librarian's pane. Either ring is labelled \
+             [pane:<letter>] from your mount and gated by the ADDRESS TABLE of who-may-speak-to-whom — a \
+             mount with no row is refused and the refusal is posted. Send a pointer to the file you wrote, \
+             not the finding in prose."
                 .to_string(),
         );
         info
@@ -1450,9 +1486,11 @@ mod tests {
         assert!(!b.contains("== \"librarian\"") && !b.contains("== \"committee\""),
             "no seat literal here — the table is the only place a row may exist");
         assert!(b.contains("board_push("), "a refused acting verb must land on the board");
+        // AMENDED L307 (O), by name: the rule changed. His 2026-12-06 06:49 workchain gives panes call_chair by a table row (row 4),
+        // so call_chair now asks the table for every seat but the librarian, whose own mount gate is kept (workchain_row_tests).
         let cc = body_of("async fn call_chair(");
-        assert!(cc.contains("auth_librarian(") && !cc.contains("auth_address("),
-            "call_chair stays on its own gate until the new rows have carried a cycle (08-25 leg-2 order)");
+        assert!(cc.contains("self.auth_librarian(\"call_chair\")") && cc.contains("self.auth_address(\"call_chair\")"),
+            "call_chair: the librarian by its mount gate, every other seat by the address table");
     }
 
     /// The gate itself: exactly the librarian seat, and a refusal that reaches the board. The

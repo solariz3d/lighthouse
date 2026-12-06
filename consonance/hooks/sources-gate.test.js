@@ -349,9 +349,12 @@ test('ITEM FORMS: path:line, a trailing (annotation), markdown emphasis and a ba
   assert.strictEqual(r.out, null, JSON.stringify(r.out));
 });
 
-test('PARSE: continuation lines belong to the slot until a blank line or NEXT:, and a `·` inside backticks does not split', () => {
+// AMENDED (L307, ruled 06:4x on exo_memory/handback/p-l307-live-C_2026-12-06.md 1(a)): this row read "continuation lines belong to the slot
+// until a blank line or NEXT:". That took a prose line or an `OUTPUT → NEXT:` trailer written under SOURCES as an item, and refused three
+// rings on 2026-12-06. The slot is now its one line, as FORMAT says; the L307 rows below are those rings.
+test('PARSE: the slot is its one line, and a `·` inside backticks does not split', () => {
   const s = G.parseSources('SOURCES: a.md · `echo a · b`\n- b.md\n- c.md\n\nNEXT: x');
-  assert.deepStrictEqual(s.items, ['a.md', 'echo a · b', 'b.md', 'c.md']);
+  assert.deepStrictEqual(s.items, ['a.md', 'echo a · b']);
   assert.deepStrictEqual(G.parseSources('SOURCES: a.md\nNEXT: x').items, ['a.md']);
   assert.deepStrictEqual(G.parseSources('SOURCES: none').none, true);
   assert.deepStrictEqual(G.parseSources('SOURCES:\n\nNEXT: x').items, []);
@@ -681,4 +684,50 @@ test('APP RULE (D454): with CONSONANCE_DATA unset and data_dir empty or absent, 
     assert.match(r.stdout, /"permissionDecision":"deny"/, JSON.stringify(cfg) + ': ' + r.stdout);
     assert.ok(fs.existsSync(path.join(data, 'sources-gate.jsonl')), 'the refusal is recorded under the default data dir');
   }
+});
+
+// ---- L307 (exo_memory/handback/p-l307-live-C_2026-12-06.md, ruled 06:4x): the slot is one line; a piped item is matched by its opening command
+
+// 1(a): the three rings of 2026-12-06 that the line under SOURCES refused, their slots as sent (find-rings.js, by the ledger's ringSha)
+const RING_C77F = 'SOURCES: exo_memory/librarian/2026-12-06.laptop.md\nOUTPUT → NEXT: changed — no new dispatch at all until the in-flight three land\nNEXT: chair holds every pane, gives no new orders, when you read this';
+const OWED_P = 'C:\\Consonance\\lighthouse\\exo_memory\\loop\\OWED.md', LAPTOP_P = 'C:\\Consonance\\lighthouse\\exo_memory\\librarian\\2026-12-06.laptop.md';
+const RING_331A = 'SOURCES: ' + OWED_P + ' · ' + LAPTOP_P + '\nThe restart is verified by handoff-check: the exe was built 09:31Z, newer than 03939d65a, and hooks show DRIFT 0.\nNEXT: MAIN push main when this lands, then ring done';
+const RING_9A3C = RING_331A.replace(' · ', ', ');
+test('L307 1(a): the trailer and the prose line under SOURCES are not items (rings c77f89228392, 331aa5729e09, 9a3c5cd29c41)', () => {
+  assert.deepStrictEqual(G.parseSources(RING_C77F).items, ['exo_memory/librarian/2026-12-06.laptop.md']);
+  assert.deepStrictEqual(G.parseSources(RING_331A).items, [OWED_P, LAPTOP_P]);
+  // 9a3c's comma is the author's separator and stays one item; the prose line is gone
+  assert.deepStrictEqual(G.parseSources(RING_9A3C).items.length, 1);
+});
+test('L307 1(a): the 331aa5729e09 ring, both paths read, is delivered; a one-line list is still checked item by item', () => {
+  const dir = tmpDir();
+  const t = [USER('go'), ...readCall('t1', OWED_P), ...readCall('t2', LAPTOP_P)];
+  assert.strictEqual(runGate(dir, payloadOf(dir, t, { tool: CHAIR, text: 'Pointer.\n\n' + RING_331A })).out, null);
+  const r = runGate(dir, payloadOf(dir, t.slice(0, 3), { tool: CHAIR, text: 'Pointer.\n\n' + RING_331A }));
+  assert.ok(isDeny(r) && /2026-12-06\.laptop\.md/.test(reasonOf(r)), 'the unread path on the one line is still refused');
+});
+
+// 1(b): the chair's two dispatches of 12:19:49Z and 12:19:52Z (fc40a2a55841, 7c58cfdb9c32), its item and the command it really ran
+const PIPED = 'git show c-l306-reader:consonance/tools/lap-open.js | grep -n ledgerFaults';
+const CHAIR_RAN = "cd /c/Consonance/lighthouse && git rev-parse --short=9 c-l306-reader; git show c-l306-reader:consonance/tools/lap-open.js | grep -n 'ledgerFaults' | head -4; node consonance/tools/lap-row.js --stage L306 working --holder chair";
+test('L307 1(b): under strict a piped item matches when its opening command ran (fc40a2a55841, 7c58cfdb9c32), and verbatim', () => {
+  assert.strictEqual(G.itemMatches(PIPED, [{ name: 'Bash', input: { command: CHAIR_RAN }, result: '' }], '', 'strict'), 'bash');
+  assert.strictEqual(G.itemMatches(PIPED, [{ name: 'Bash', input: { command: PIPED }, result: '' }], '', 'strict'), 'bash');
+  // a quoted pipe is cut the same way on both sides (reply-slot 08:44:31Z)
+  const q = 'grep -nE "reply-slot|sources-gate" ~/.claude/settings.json';
+  assert.strictEqual(G.itemMatches(q, [{ name: 'Bash', input: { command: q + ' | cut -c1-160' }, result: '' }], '', 'strict'), 'bash');
+  const dir = tmpDir();
+  assert.strictEqual(runGate(dir, payloadOf(dir, [USER('go'), ...bashCall('t1', CHAIR_RAN)], { text: withSources('SOURCES: `' + PIPED + '`') })).out, null);
+});
+test('L307 1(b): a piped item is still refused when its opening command did not run, or opens nothing', () => {
+  const m = (item, command) => G.itemMatches(item, [{ name: 'Bash', input: { command }, result: '' }], '', 'strict');
+  assert.strictEqual(m(PIPED, 'git show other-branch:consonance/tools/lap-open.js | grep -n ledgerFaults'), null, 'another ref');
+  assert.strictEqual(m(PIPED, 'grep -n ledgerFaults consonance/tools/lap-open.js'), null, 'only a later segment ran');
+  assert.strictEqual(m('ls exo_memory/loop | wc -l', 'ls exo_memory/loop | wc -l'), null, 'an opening ls opens nothing');
+  // D288: strict never accepts a quoted cd-chain; a piped one is no exception, even when its cd and command ran exactly
+  assert.strictEqual(m('cd /c/x && cat a.md | head', 'cd /c/x && cat a.md | head'), null, 'a piped cd-chain stays refused under strict');
+  assert.strictEqual(m('git log -1 && cat a.md', 'git log -1 && cat a.md'), null, 'only a piped item is cut: an unpiped chain stays whole, as D288');
+  assert.strictEqual(m('cat a.md | head -3', 'cat b.md | head -3'), null, 'the opening command names another file');
+  const dir = tmpDir();
+  assert.ok(isDeny(runGate(dir, payloadOf(dir, [USER('go'), ...bashCall('t1', 'git log -1')], { text: withSources('SOURCES: `' + PIPED + '`') }))));
 });

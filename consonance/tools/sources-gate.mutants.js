@@ -76,8 +76,16 @@ const MUTANTS = [
   ['match: a Grep over a directory counts whether or not its result names the item', HOOK, "&& itemN.startsWith(base + '/') && mentions(c)) return c.name", "&& itemN.startsWith(base + '/')) return c.name"],
   ['match: a WebFetch of any URL counts', HOOK, "if (u === itemN || u.replace(/^https?:\\/\\//, '') === itemN.replace(/^https?:\\/\\//, '')) return 'webfetch';", "return 'webfetch';"],
   // ---- the slot's syntax ----
-  ['parse: continuation lines are not read', HOOK, "rest += ' · ' + lines[j].replace(/^\\s*[-*•]\\s*/, '');", ''],
-  ['parse: the NEXT trailer does not end the slot', HOOK, "if (!lines[j].trim() || /^\\s*NEXT\\s*:/.test(lines[j])) break;", 'if (!lines[j].trim()) break;'],
+  // L307 (exo_memory/handback/p-l307-live-C_2026-12-06.md, ruled 06:4x): the slot is one line, so the two continuation mutants that stood here
+  // ("continuation lines are not read", "the NEXT trailer does not end the slot") have no line left to break; their rule was removed, and this one
+  // puts it back.
+  ['parse: the lines under SOURCES continue the slot again (L307 1(a) undone)', HOOK, "  if (idx < 0) return { present: false, none: false, items: [] };\n  rest = rest.trim();",
+    "  if (idx < 0) return { present: false, none: false, items: [] };\n  for (let j = idx + 1; j < lines.length; j++) { if (!lines[j].trim() || /^\\s*NEXT\\s*:/.test(lines[j])) break; rest += ' · ' + lines[j]; }\n  rest = rest.trim();"],
+  // L307 1(b): a piped item is matched by its opening command
+  ['match: a piped item is compared whole (L307 1(b) undone)', HOOK, 'opensInSegment(inp.command, openingOf(itemN))', 'opensInSegment(inp.command, itemN)'],
+  ["match: a piped item's last segment is taken as its opening command", HOOK, ".filter(Boolean)[0] || '';", ".filter(Boolean).pop() || '';"],
+  ['match: a piped item that opens with a cd is matched by that cd', HOOK, "test(leadingWord(first)) ? '' : first;", 'test(leadingWord(first)) ? first : first;'],
+  ['match: an unpiped chain is cut too', HOOK, "  if (!itemN.includes('|')) return itemN;\n", ''],
   ['parse: a dot inside backticks splits an item', HOOK, "if (ch === '·' && !inTick) { push(); continue; }", "if (ch === '·') { push(); continue; }"],
   ['parse: a trailing (annotation) is kept', HOOK, "s = s.replace(/\\s*\\([^)]*\\)\\s*$/, '').trim();", ''],
   ['parse: a #L10 suffix is kept', HOOK, ".replace(/#L\\d+(?:-L?\\d+)?$/, '')", ''],

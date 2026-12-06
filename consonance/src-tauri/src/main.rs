@@ -15476,6 +15476,11 @@ pub const ADDRESS_TABLE: &[AddressRow] = &[
     // return leg. A way OUT, to the librarian only. There is no row INTO the Third Place from any seat — the rows that are not here
     // are the topology too (third_place_return_tests).
     AddressRow { from_seat: "third_place", verb: "call_librarian", to: LIBRARIAN_SID },
+    // L307 (O), his workchain (2026-12-06 06:49: "starts at lib, then goes to orch, then to panes, THEN BACK TO ORCH IF more work
+    // within that lap ... only the real finished landings come back the lib"): a pane rings the chair with each inner hand-back.
+    // Unlike row 1 this row ROUTES: `call_chair`'s gate admits a committee seat by it, and `pane_call_chair_exec` takes its one
+    // destination from it (workchain_row_tests).
+    AddressRow { from_seat: "committee", verb: "call_chair", to: MAIN_SID },
 ];
 
 /// The one destination a seat may reach with a verb, or None — and None is REFUSED, never
@@ -17922,6 +17927,62 @@ fn librarian_call_exec(app: &AppHandle, text: &str) -> String {
     }
 }
 
+/// L307 (O): A COMMITTEE PANE SPEAKING INTO MAIN, his workchain (2026-12-06 06:49). Row 4 of `ADDRESS_TABLE`, built as
+/// `pane_call_librarian_exec` is: no target, the destination drawn from the table by (seat, verb), and the provenance written by
+/// the system from the MOUNT LETTER (`[pane:O]`). A caller with no letter is refused, for the reason that function gives.
+///
+/// The audit row names the letter (`call_chair <letter> -> Main [..]`), so `ui/chain-indicator.js`, whose `^call_chair -> Main \[`
+/// reads the unlettered row as the librarian's, never takes a pane's ring for the librarian's.
+///
+/// The chair reads the hand-back FILE before it re-orders, never this ring's prose (the 2026-09-01 hop that invented "VOID", the
+/// packet's guard); the pointer is all this carries.
+fn pane_call_chair_exec(app: &AppHandle, from: Option<&str>, text: &str) -> String {
+    let Some(letter) = from.filter(|l| !l.is_empty()) else {
+        let out = "your mount carries no letter — connect through your lettered mcp config; an unnamed voice is not delivered".to_string();
+        chair_audit(app, format!("call_chair (pane) REFUSED — {out}"));
+        return out;
+    };
+    let Some(dest) = address_row("committee", "call_chair") else {
+        let out = "no address row for committee -> call_chair — nothing was delivered".to_string();
+        chair_audit(app, format!("call_chair {letter} REFUSED — {out}"));
+        return out;
+    };
+    let panes = app.state::<Panes>();
+    if !panes.0.lock().unwrap().contains_key(dest) {
+        let out = "the Main orchestrator is not awake — nothing was delivered".to_string();
+        chair_audit(app, format!("call_chair {letter} REFUSED — {out}"));
+        return out;
+    }
+    let msg = format!("[pane:{letter}] {text}");
+    let msg = with_send_stamp(&msg, chrono::Utc::now());
+    // Receipt taken BEFORE the write, as in the other two ring executors.
+    let cap = capture_path(dest);
+    let mut preview: String = text.chars().take(110).collect();
+    if text.chars().count() > 110 {
+        preview.push('…');
+    }
+    // L034: THE GATE. Nothing renders into a pane whose prompt is not idle.
+    if let Some(queued) = gate_or_queue(app, dest, &msg, &preview) {
+        return queued;
+    }
+    let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
+    let delivered = inject_to_pane(&panes, dest, &msg, &app.state::<PaneEmus>());
+    let receipt = match delivered {
+        Ok(submit) => delivery_receipt(await_render(&cap, before, &receipt_needle(text), &receipt_needle_tail(text)), submit),
+        Err(_) => Receipt::NotAttempted,
+    };
+    match delivered {
+        Ok(_) => {
+            chair_audit(app, format!("call_chair {letter} -> Main [{receipt:?}]: \"{preview}\""));
+            ring_reply("Main", receipt)
+        }
+        Err(e) => {
+            chair_audit(app, format!("call_chair {letter} -> Main FAILED: {e}"));
+            format!("delivery failed: {e}")
+        }
+    }
+}
+
 /// D137: what a ring's SENDER is told, for both rings (`call_chair`, `call_librarian`). "delivered" comes from
 /// `Receipt::Received` and nothing else — the text was found rendered in the receiver's capture after the write — so a
 /// write that merely succeeded can never be reported to the sender as a delivery. One function so the rule is pinned
@@ -20340,6 +20401,14 @@ fn main() {
                                 continue;
                             }
                             let _ = reply.send(librarian_call_exec(&chair_handle, &text));
+                        }
+                        mcp::ChairCmd::PaneCallChair { from, text, reply } => {
+                            // L307: a pane's inner hand-back to the chair. Same expiry rule: never fire late, drop LOUD.
+                            if reply.is_closed() {
+                                chair_audit(&chair_handle, "call_chair (pane): EXPIRED unexecuted (caller timed out before the actuator ran)".to_string());
+                                continue;
+                            }
+                            let _ = reply.send(pane_call_chair_exec(&chair_handle, from.as_deref(), &text));
                         }
                         mcp::ChairCmd::CallLibrarian { from, text, reply } => {
                             // Acting verb, same expiry rule as call_chair: never fire late, drop LOUD.
@@ -24038,7 +24107,11 @@ mod address_table_tests {
         assert_eq!(address_row("main", "call_librarian"), None, "the chair must not reach the librarian by the panes' edge");
         assert_eq!(address_row("human", "call_librarian"), None);
         assert_eq!(address_row("librarian", "call_librarian"), None, "the librarian does not ring itself");
-        assert_eq!(address_row("committee", "call_chair"), None, "panes do not speak into the orchestrator — that edge is the one the keeper cut");
+        // AMENDED L307 (O), by name: the rule changed. "panes do not speak into the orchestrator" was the keeper's cut; his
+        // 2026-12-06 06:49 workchain reopens it ("THEN BACK TO ORCH IF more work within that lap ... only the real finished landings
+        // come back the lib"), so committee -> call_chair is now a row (pinned in `workchain_row_tests`). The edges still refused:
+        assert_eq!(address_row("human", "call_chair"), None, "a human-driven pane does not ring the chair");
+        assert_eq!(address_row("third_place", "call_chair"), None, "the Third Place's one way out is to the librarian");
         assert_eq!(address_row("committee", "chair_inject"), None, "chair verbs are token-gated and outside this table");
     }
 
@@ -24050,10 +24123,14 @@ mod address_table_tests {
         assert_eq!(address_row("committee", "call_librarian"), Some(LIBRARIAN_SID));
         assert_eq!(address_row("librarian", "call_chair"), Some(MAIN_SID));
         assert_eq!(address_row("third_place", "call_librarian"), Some(LIBRARIAN_SID));
-        assert_eq!(ADDRESS_TABLE.len(), 3, "a fourth row lands with its own tests");
-        // ui/chain-indicator.js reads `call_chair -> Main` as the librarian's ring because the audit names no actor: correct only while
-        // call_chair has ONE holder (the chip pins this line; D476)
-        assert_eq!(ADDRESS_TABLE.iter().filter(|r| r.verb == "call_chair").count(), 1, "a second call_chair holder would be read as LIB by the chain chip");
+        // AMENDED L307 (O), by name: the fourth row is the panes' call_chair (his 06:49 workchain), with its own tests
+        // (`workchain_row_tests`).
+        assert_eq!(address_row("committee", "call_chair"), Some(MAIN_SID));
+        assert_eq!(ADDRESS_TABLE.len(), 4, "a fifth row lands with its own tests");
+        // ui/chain-indicator.js reads `call_chair -> Main` (no actor) as the librarian's ring (D476). AMENDED L307 (O), by name: there
+        // are now two call_chair holders, so the check moves from "one holder" to "one UNLETTERED audit row": the pane's row names its
+        // letter (`call_chair <letter> -> Main`), which the chip's `^call_chair -> Main \[` does not match (`workchain_row_tests`).
+        assert_eq!(ADDRESS_TABLE.iter().filter(|r| r.verb == "call_chair" && r.from_seat == "librarian").count(), 1, "one librarian row");
         assert!(ADDRESS_TABLE.iter().all(|r| r.to == LIBRARIAN_SID || r.to == MAIN_SID));
     }
 
@@ -24082,6 +24159,76 @@ mod address_table_tests {
         let mcp = fs::read_to_string("src/mcp.rs").expect("read mcp.rs").replace("\r\n", "\n");
         let gate = mcp.split("fn auth_librarian(").nth(1).expect("auth_librarian moved");
         assert!(gate.split("\n    }\n").next().unwrap_or(gate).contains("== \"librarian\""), "call_chair's gate admits the librarian seat, as row 1 says");
+    }
+}
+
+/// L307 (O): HIS WORKCHAIN (2026-12-06 06:49, packet_room_native_fix "## Added 06:5x"): "starts at lib, then goes to orch, then to
+/// panes, THEN BACK TO ORCH IF more work within that lap ... only the real finished landings come back the lib". Panes ring the chair
+/// with `call_chair`; the landing rings the librarian with `call_librarian`. Four rows, from the chair's order.
+#[cfg(test)]
+mod workchain_row_tests {
+    use super::*;
+
+    fn body(file: &str, head: &str, end: &str) -> String {
+        let src = fs::read_to_string(file).expect("read own source").replace("\r\n", "\n");
+        let f = src.split(head).nth(1).unwrap_or_else(|| panic!("{head} moved — re-point this test")).to_string();
+        f.split(end).next().unwrap_or(&f).to_string()
+    }
+
+    /// Row 1: a pane's call_chair reaches MAIN. The gate admits the committee seat by the table, and the executor's one destination
+    /// is the table's committee -> call_chair row, which is MAIN_SID.
+    #[test]
+    fn a_panes_call_chair_reaches_main() {
+        assert_eq!(address_row("committee", "call_chair"), Some(MAIN_SID));
+        let gate = body("src/mcp.rs", "async fn call_chair(", "\n    }\n");
+        assert!(gate.contains("self.auth_address(\"call_chair\")"), "a pane is admitted by its address row");
+        assert!(gate.contains("ChairCmd::PaneCallChair { from: self.identity.clone()"), "a pane's ring goes to the pane executor, with its mount letter");
+        let exec = body("src/main.rs", "fn pane_call_chair_exec(", "\n}\n");
+        assert!(exec.contains("address_row(\"committee\", \"call_chair\")"), "the destination is the table's");
+        assert!(exec.contains("format!(\"[pane:{letter}] {text}\")"), "the system names the pane, as call_librarian does");
+        let src = fs::read_to_string("src/main.rs").unwrap().replace("\r\n", "\n");
+        assert!(src.contains("mcp::ChairCmd::PaneCallChair { from, text, reply } => {"), "the actuator dispatches it");
+    }
+
+    /// Row 2: a pane's call_chair cannot be pointed anywhere else. The verb has no target argument; the executor has no literal
+    /// destination and resolves no pane, so removing the row refuses; the table holds one committee -> call_chair row, to MAIN_SID.
+    #[test]
+    fn a_panes_call_chair_cannot_be_pointed_anywhere_else() {
+        let args = body("src/mcp.rs", "pub struct CallChairArgs {", "\n}\n");
+        assert_eq!(args.matches(": String").count(), 1, "CallChairArgs carries the text and nothing else: no target");
+        assert!(!args.contains("target"), "no target field");
+        let exec = body("src/main.rs", "fn pane_call_chair_exec(", "\n}\n");
+        assert!(!exec.contains("MAIN_SID"), "a literal destination would survive the row's removal");
+        assert!(!exec.contains("resolve_pane") && !exec.contains("match_prefix"), "no target resolution");
+        let rows: Vec<_> = ADDRESS_TABLE.iter().filter(|r| r.from_seat == "committee" && r.verb == "call_chair").collect();
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0].to, MAIN_SID);
+        // The chain chip (ui/chain-indicator.js RE_RING `^call_chair -> Main \[`) reads the unlettered row as the librarian's; the
+        // pane's audit row names its letter, so it is never read as LIB.
+        assert!(exec.contains("format!(\"call_chair {letter} -> Main [{receipt:?}]"), "the pane's audit row names its letter");
+    }
+
+    /// Row 3: the librarian's call_chair still works: same gate, same executor, same "[librarian:LIB]" provenance, same audit row.
+    #[test]
+    fn the_librarians_call_chair_still_works() {
+        assert_eq!(address_row("librarian", "call_chair"), Some(MAIN_SID));
+        let gate = body("src/mcp.rs", "async fn call_chair(", "\n    }\n");
+        assert!(gate.contains("self.auth_librarian(\"call_chair\")"), "the librarian is still admitted by its mount gate");
+        assert!(gate.contains("ChairCmd::CallChair { text, reply: tx }"), "and still sent as the librarian's ring");
+        let exec = body("src/main.rs", "fn librarian_call_exec(", "\n}\n");
+        assert!(exec.contains("format!(\"[librarian:LIB] {text}\")"));
+        assert!(exec.contains("format!(\"call_chair -> Main [{receipt:?}]"), "the chip's row is unchanged");
+    }
+
+    /// Row 4: call_librarian from a pane is unchanged: its row, its gate and its executor.
+    #[test]
+    fn call_librarian_from_a_pane_is_unchanged() {
+        assert_eq!(address_row("committee", "call_librarian"), Some(LIBRARIAN_SID));
+        let gate = body("src/mcp.rs", "async fn call_librarian(", "\n    }\n");
+        assert!(gate.contains("if !self.auth_address(\"call_librarian\") {"));
+        assert!(gate.contains("ChairCmd::CallLibrarian { from: self.identity.clone(), text, reply: tx }"));
+        let exec = body("src/main.rs", "fn pane_call_librarian_exec(", "\n}\n");
+        assert!(exec.contains("address_row(\"committee\", \"call_librarian\")"));
     }
 }
 
@@ -27364,13 +27511,212 @@ mod leave_wiring_tests {
     fn no_string_the_app_can_show_claims_it_stops_a_restart() {
         let mut bad = Vec::new();
         for (name, text) in claim_sources() {
-            for (n, s) in shown_strings(&text, name.ends_with(".html")).into_iter().enumerate() {
-                if claim_in(&s) {
-                    bad.push(format!("{name} string #{}: {}", n + 1, s.trim()));
-                }
-            }
+            eprintln!("sweep: {name}: {} strings read", read_strings(&name, &text).len());   // seen with --nocapture
+            bad.extend(sweep_flags(&name, &text));
         }
         assert!(bad.is_empty(), "a string claims the app can stop a restart:\n{}", bad.join("\n"));
+    }
+
+    /// The strings the sweep reads in one source file (L307, pane A: one door, so the rows below read what the sweep reads). Rust is read
+    /// as Rust (rust_shown_strings); the UI's JS and HTML keep shown_strings. A string that is one identifier ("block_shutdown") is code,
+    /// not shown text, so it is not read.
+    fn read_strings(name: &str, text: &str) -> Vec<String> {
+        let all = if name.ends_with(".rs") { rust_shown_strings(text) } else { shown_strings(text, name.ends_with(".html")) };
+        // a code identifier: identifier-shaped and snake_case or camelCase ("block_shutdown", "stopRestart"); a plain word such as a
+        // button's "Restart" is shown text and stays read
+        let identifier = |s: &str| {
+            let mut cs = s.chars();
+            let shaped = matches!(cs.next(), Some(c) if c.is_ascii_alphabetic() || c == '_') && cs.all(|c| c.is_ascii_alphanumeric() || c == '_');
+            let b = s.as_bytes();
+            shaped && (s.contains('_') || b.windows(2).any(|w| w[0].is_ascii_lowercase() && w[1].is_ascii_uppercase()))
+        };
+        all.into_iter().filter(|s| !identifier(s)).collect()
+    }
+    /// Rust as Rust (L307, pane A): the string literals of a Rust source, read whole, escapes and raw strings included, skipping comments,
+    /// char literals ('"' among them) and any `#[cfg(test)]` item, which is code the app never shows. Every '"' in the file is then a
+    /// string's delimiter, inside a string (escaped or raw), inside a comment, a char literal, or inside test code; none flips the reading.
+    fn rust_shown_strings(text: &str) -> Vec<String> {
+        const TEST_ATTR: &str = "#[cfg(test)]";
+        let b = text.as_bytes();
+        let n = b.len();
+        let ident = |c: u8| c.is_ascii_alphanumeric() || c == b'_';
+        let mut out = Vec::new();
+        let (mut i, mut depth) = (0usize, 0i64);
+        let mut pending_test = false;
+        let mut test_until: Option<i64> = None; // inside test code until the brace depth falls back to this
+        while i < n {
+            let c = b[i];
+            let next = if i + 1 < n { b[i + 1] } else { 0 };
+            if c == b'/' && next == b'/' {
+                while i < n && b[i] != b'\n' {
+                    i += 1;
+                }
+                continue;
+            }
+            if c == b'/' && next == b'*' {
+                let mut d = 1;
+                i += 2;
+                while i < n && d > 0 {
+                    if b[i] == b'/' && i + 1 < n && b[i + 1] == b'*' {
+                        d += 1;
+                        i += 2;
+                    } else if b[i] == b'*' && i + 1 < n && b[i + 1] == b'/' {
+                        d -= 1;
+                        i += 2;
+                    } else {
+                        i += 1;
+                    }
+                }
+                continue;
+            }
+            let prev_ident = i > 0 && ident(b[i - 1]);
+            if !prev_ident && (c == b'r' || (c == b'b' && next == b'r')) {
+                let mut j = i + if c == b'b' { 2 } else { 1 };
+                let mut hashes = 0;
+                while j < n && b[j] == b'#' {
+                    hashes += 1;
+                    j += 1;
+                }
+                if j < n && b[j] == b'"' {
+                    let start = j + 1;
+                    let close = format!("\u{22}{}", "#".repeat(hashes));
+                    let end = text[start..].find(&close).map(|k| start + k).unwrap_or(n);
+                    if test_until.is_none() {
+                        out.push(text[start..end].to_string());
+                    }
+                    i = (end + close.len()).min(n);
+                    continue;
+                }
+            }
+            if c == b'"' || (c == b'b' && next == b'"' && !prev_ident) {
+                let start = i + if c == b'b' { 2 } else { 1 };
+                let mut j = start;
+                while j < n && b[j] != b'"' {
+                    j += if b[j] == b'\\' { 2 } else { 1 };
+                }
+                let end = j.min(n);
+                if test_until.is_none() {
+                    out.push(text[start..end].to_string());
+                }
+                i = end + 1;
+                continue;
+            }
+            if c == b'\'' {
+                // a char literal ('x', '\n', '\u{22}', '"', '☐') is skipped whole; a lifetime ('a) is not a literal
+                let rest = &text[i + 1..];
+                let mut it = rest.char_indices();
+                match it.next() {
+                    Some((_, '\\')) => {
+                        if let Some(k) = rest[1..].find('\'') {
+                            if k <= 10 {
+                                i += k + 3;
+                                continue;
+                            }
+                        }
+                    }
+                    Some(_) => {
+                        if let Some((k, '\'')) = it.next() {
+                            i += k + 2;
+                            continue;
+                        }
+                    }
+                    None => {}
+                }
+                i += 1;
+                continue;
+            }
+            if c == b'#' && text[i..].starts_with(TEST_ATTR) {
+                pending_test = true;
+                i += TEST_ATTR.len();
+                continue;
+            }
+            if c == b';' && pending_test && test_until.is_none() {
+                pending_test = false;
+            }
+            if c == b'{' {
+                if pending_test && test_until.is_none() {
+                    test_until = Some(depth);
+                    pending_test = false;
+                }
+                depth += 1;
+            }
+            if c == b'}' {
+                depth -= 1;
+                if test_until == Some(depth) {
+                    test_until = None;
+                }
+            }
+            i += 1;
+        }
+        out
+    }
+
+
+    /// The sweep over one source file: each string it reads that claim_in flags, numbered as it was read.
+    fn sweep_flags(name: &str, text: &str) -> Vec<String> {
+        read_strings(name, text).into_iter().enumerate()
+            .filter(|(_, s)| claim_in(s))
+            .map(|(n, s)| format!("{name} string #{}: {}", n + 1, s.trim()))
+            .collect()
+    }
+
+    // ── L307 (pane A): the sweep reads Rust as Rust. Step 0 (exo_memory/handback/p-l307-live-A_2026-12-06.md §1) found the split on '"'
+    // flipped by a '"' char literal, escapes, comment quotes and raw strings, so it read about 44% of main.rs's strings and was green only
+    // because it could not see three strings its own claim_in flags. One row per change; the fixtures are Rust source as text.
+
+    #[test]
+    fn sweep_reads_past_a_char_literal_quote() {
+        let fx = r##"fn f() { let c = '"'; let s = "one"; let t = "two"; }"##;
+        assert_eq!(read_strings("fx.rs", fx), vec!["one", "two"]);
+    }
+
+    #[test]
+    fn sweep_reads_past_an_escaped_quote() {
+        let fx = r##"let s = "a \" b"; let t = "two";"##;
+        assert_eq!(read_strings("fx.rs", fx), vec![r#"a \" b"#, "two"]);
+    }
+
+    #[test]
+    fn sweep_skips_quotes_inside_comments() {
+        let fx = "// he said \"hi\nlet s = \"x\"; /* a \" stray */ let t = \"y\";";
+        assert_eq!(read_strings("fx.rs", fx), vec!["x", "y"]);
+    }
+
+    #[test]
+    fn sweep_reads_a_raw_string_whole() {
+        let fx = r###"let r = r#"has " one"#; let s = "y";"###;
+        assert_eq!(read_strings("fx.rs", fx), vec![r#"has " one"#, "y"]);
+    }
+
+    #[test]
+    fn sweep_still_flags_a_true_claim_after_a_char_literal() {
+        let fx = r##"fn f() { let c = '"'; let s = "this app stops the restart"; }"##;
+        assert_eq!(sweep_flags("fx.rs", fx).len(), 1, "the claim the sweep exists for is missed");
+    }
+
+    #[test]
+    fn sweep_does_not_read_strings_inside_test_code() {
+        let fx = "#[cfg(test)]\nmod t { fn f() { let s = \"this app stops the restart\"; } }\nfn g() { let s = \"shown\"; }";
+        assert_eq!(read_strings("fx.rs", fx), vec!["shown"]);
+    }
+
+    #[test]
+    fn sweep_does_not_read_an_identifier_as_shown_text() {
+        assert!(sweep_flags("fx.rs", r#"let s = "block_shutdown";"#).is_empty(), "an identifier is not shown text");
+        assert_eq!(sweep_flags("fx.rs", r#"let s = "block shutdown";"#).len(), 1, "words still flag");
+    }
+
+    #[test]
+    fn until_you_restart_is_not_a_claim_the_app_stops_one() {
+        assert!(!claim_in("Keep the current app running; STOPs keep queuing behind busy panes until you restart."));
+        assert!(!claim_in("stops until restart"));
+        assert!(claim_in("this app stops the restart"), "the claim itself still flags");
+    }
+
+    #[test]
+    fn claim_in_reads_multi_byte_text_without_panicking() {
+        let s = format!("stop {}", "☐".repeat(40));
+        assert!(!claim_in(&s));
     }
 
     /// Does this string claim the app stops a restart? A denial anywhere in it ("cannot", "never") makes it a true
@@ -27386,8 +27732,15 @@ mod leave_wiring_tests {
         for h in heads {
             let Some(i) = low.find(h) else { continue };
             let rest = &low[i + h.len()..];
-            let window = &rest[..rest.len().min(60)];
-            if tails.iter().any(|t| window.contains(t)) {
+            // a char boundary at or below 60 bytes (L307: reading every string meant multi-byte text reached here and panicked)
+            let mut cut = rest.len().min(60);
+            while !rest.is_char_boundary(cut) {
+                cut -= 1;
+            }
+            let window = &rest[..cut];
+            // "… until you restart" says when something happens, not that the app stops it (L307)
+            let claimed = |t: &str| window.match_indices(t).any(|(j, _)| !(window[..j].ends_with("until ") || window[..j].ends_with("until you ")));
+            if tails.iter().any(|t| claimed(*t)) {
                 return true;
             }
         }

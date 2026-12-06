@@ -105,3 +105,59 @@ test('an OWED.md line marked done with a sha not on origin/main reads STALE, and
   assert.ok(find(lines, 'owed', 'STALE', 'item-a'), JSON.stringify(lines));
   assert.ok(!lines.some((l) => l.state !== 'OK' && l.text.includes('item-b')), JSON.stringify(lines));
 });
+
+// ---- the board line (L307, exo_memory/handback/p-l307-live-C_2026-12-06.md §2, ruled 06:4x) ----------------------------------------------
+// The two kinds as the app writes them on the board (C:\Consonance\data\board.jsonl, 2026-12-06): the 13-row failure, and the slash command
+// the door pastes on purpose.
+const MALFORMED = 'NATIVE NOT SENT -> 12fb81f6: the token file is malformed: the pipe name is not a plain name (45 chars); pasted instead';
+const SLASH = 'NATIVE NOT SENT -> 12fb81f6: a slash command is typed into the composer, never posted: the pipe would hand it over as a message; pasted instead';
+const BUILT = Date.parse('2026-12-06T09:31:00Z');
+/** A data dir with board.jsonl holding `rows` ([text, ts, role?]) and an exe file whose mtime is BUILT. */
+function boardFixture(rows) {
+  const dir = mkdtemp('handoff-board-');
+  fs.writeFileSync(path.join(dir, 'board.jsonl'), rows.map(([text, ts, role = 'system']) => JSON.stringify({ pane: '8bcb0f46', role, text, ts, ts_source: 'test' })).join('\n') + '\n');
+  const exe = path.join(dir, 'consonance.exe');
+  fs.writeFileSync(exe, 'exe');
+  fs.utimesSync(exe, BUILT / 1000, BUILT / 1000);
+  return { dir, board: path.join(dir, 'board.jsonl'), exe: { path: exe } };
+}
+const MIN = 60e3;
+const TONIGHT = [[MALFORMED, BUILT - 64 * MIN], [MALFORMED, BUILT - 54 * MIN], ['a line about the lap', BUILT + 2 * MIN, 'assistant'],
+  [MALFORMED, BUILT + 55 * MIN], [SLASH, BUILT + 54 * MIN], ['the board logged "NATIVE NOT SENT … malformed" for B', BUILT + 60 * MIN, 'assistant'],
+  [MALFORMED, BUILT + 62 * MIN], [SLASH, BUILT + 69 * MIN]];
+
+test('board: failure rows newer than the running exe read OWED with the count, the kind and the newest time; older rows are not counted', () => {
+  const f = boardFixture(TONIGHT);
+  const lines = hc.checkBoard(f.exe, f.board);
+  assert.strictEqual(lines.length, 1, JSON.stringify(lines));
+  const [l] = lines;
+  assert.strictEqual(l.check, 'board'); assert.strictEqual(l.state, 'OWED');
+  assert.match(l.text, /^2 NATIVE NOT SENT row\(s\) since the exe was built \(2026-12-06T09:31Z\): the token file is malformed ×2, newest 2026-12-06T10:33Z/);
+  assert.ok(!/slash/.test(l.text), 'the slash-command kind is the door working: ' + l.text);
+  // read from the tail in small pieces, the answer is the same
+  assert.deepStrictEqual(hc.checkBoard(f.exe, f.board, 97), lines);
+  // it is a TAIL read: it stops at rows older than the build by the slack, so a row written before them in the file is not read (the limit,
+  // pinned so a whole-file read is seen)
+  const early = boardFixture([[MALFORMED, BUILT + 100 * MIN], ...TONIGHT]);
+  assert.match(hc.checkBoard(early.exe, early.board, 97)[0].text, /^2 NATIVE NOT SENT/);
+});
+
+test('GUARD board: the slash-command kind alone, rows older than the exe, no exe and no board each read OK', () => {
+  assert.strictEqual(hc.checkBoard(boardFixture([[SLASH, BUILT + 5 * MIN]]).exe, boardFixture([[SLASH, BUILT + 5 * MIN]]).board)[0].state, 'OK');
+  const old = boardFixture([[MALFORMED, BUILT - 5 * MIN]]);
+  assert.strictEqual(hc.checkBoard(old.exe, old.board)[0].state, 'OK');
+  const same = boardFixture([[MALFORMED, BUILT]]);
+  assert.strictEqual(hc.checkBoard(same.exe, same.board)[0].state, 'OK', 'a row stamped at the build time is not after it');
+  assert.strictEqual(hc.checkBoard(null, old.board)[0].state, 'OK');
+  assert.strictEqual(hc.checkBoard(old.exe, path.join(old.dir, 'no-board.jsonl'))[0].state, 'OK');
+});
+
+test('board: run() reads <data>/board.jsonl under --fast and prints the line after app', () => {
+  const work = room(), f = boardFixture(TONIGHT), was = process.env.CONSONANCE_DATA;
+  process.env.CONSONANCE_DATA = f.dir;
+  try {
+    const r = hc.run({ repo: work, fast: true, exe: f.exe });
+    const at = r.lines.findIndex((l) => l.check === 'board');
+    assert.ok(at > 0 && r.lines[at].state === 'OWED' && r.lines[at - 1].check === 'app', JSON.stringify(r.lines.map((l) => l.check)));
+  } finally { if (was === undefined) delete process.env.CONSONANCE_DATA; else process.env.CONSONANCE_DATA = was; }
+});

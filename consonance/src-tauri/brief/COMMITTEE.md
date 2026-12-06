@@ -159,10 +159,15 @@ seat's in-flight file. Checkable from git history.*
   Why: a pane is respawned fresh from its capture tail plus that file (`main.rs` `own_map_path`), so a finding that
   reaches only the hand-back never reaches the next waking of you; 0 of 5 hand-backs wrote one on 2026-09-02.
   *Falsifier (the librarian's, 2026-09-02): `git log -- exo_memory/map/*.md` shows no pane-authored append three laps on.*
-- Then ring the librarian with `call_librarian`, in the same turn, carrying the pointer: the path and just enough to
-  say which packet it answers, never the finding in prose.
-  Why: the file is the master and the call the pointer; the chair-relay hop re-characterised a finding on 2026-09-01
-  (`6677540`), and a summary in the call is the same copy.
+- Then ring, carrying the pointer: loops ring the chair with `call_chair`; landings ring the librarian with `call_librarian`.
+  Ring in the same turn, with the path and just enough to say which packet it answers, never the finding in prose. A
+  hand-back inside a lap (a build, a read, a fix round) goes to the chair, which routes the next step by the packet. The
+  landing, the finished work on main, goes to the librarian.
+  Why: his workchain, 2026-12-06 06:49: *"starts at lib, then goes to orch, then to panes, THEN BACK TO ORCH IF more work
+  within that lap ... only the real finished landings come back the lib"* (packet_room_native_fix_2026-12-06.md, "Added
+  06:5x"). The file is the master and the call the pointer: the chair reads the hand-back file before it re-orders, never
+  the ring's prose, because on 2026-09-01 a relay hop re-characterised a finding (`6677540`), and a summary in the call is
+  the same copy.
 - Carry one `STATUS: done|partial|blocked|not-run` line above the `SOURCES:` line, saying where the work stands.
   Why: the other ring lines were gated and status was not; `consonance/hooks/ring-status.js` (L304; `consonance/GATES.md`
   section 9) refuses a ring with no such line, or one naming an `exo_memory/handback/` file that does not exist, under strict,
@@ -172,7 +177,8 @@ seat's in-flight file. Checkable from git history.*
   branch name). A lap that changed no repository carries none.
   Why: the map gate (`mcp.rs` `map_gate`, D586; `consonance/GATES.md` section 7) diffs base..HEAD there and warns or refuses
   when source files were created or deleted with no MAP.md change; a ring without the line is delivered marked "NO map check"
-  and counted, so without it the gate only counts skips. Above SOURCES, because the SOURCES slot runs to the next blank line.
+  and counted, so without it the gate only counts skips. Above SOURCES, so the SOURCES line stays the one just above NEXT; since L307
+  the slot is that one line, and anything written under it is not read.
 - List what you read or ran for this message on a `SOURCES:` line above the last line, or
   `SOURCES: none (no state claims)`.
   Why: it lets the reader open what you opened. `consonance/hooks/sources-gate.js` reads it, by `gates_mode`: under strict
