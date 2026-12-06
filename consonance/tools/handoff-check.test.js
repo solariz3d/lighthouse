@@ -136,12 +136,18 @@ test('board: failure rows newer than the running exe read OWED with the count, t
   assert.ok(!/slash/.test(l.text), 'the slash-command kind is the door working: ' + l.text);
   // read from the tail in small pieces, the answer is the same
   assert.deepStrictEqual(hc.checkBoard(f.exe, f.board, 97), lines);
+  // it is a TAIL read: it stops at rows older than the build by the slack, so a row written before them in the file is not read (the limit,
+  // pinned so a whole-file read is seen)
+  const early = boardFixture([[MALFORMED, BUILT + 100 * MIN], ...TONIGHT]);
+  assert.match(hc.checkBoard(early.exe, early.board, 97)[0].text, /^2 NATIVE NOT SENT/);
 });
 
 test('GUARD board: the slash-command kind alone, rows older than the exe, no exe and no board each read OK', () => {
   assert.strictEqual(hc.checkBoard(boardFixture([[SLASH, BUILT + 5 * MIN]]).exe, boardFixture([[SLASH, BUILT + 5 * MIN]]).board)[0].state, 'OK');
   const old = boardFixture([[MALFORMED, BUILT - 5 * MIN]]);
   assert.strictEqual(hc.checkBoard(old.exe, old.board)[0].state, 'OK');
+  const same = boardFixture([[MALFORMED, BUILT]]);
+  assert.strictEqual(hc.checkBoard(same.exe, same.board)[0].state, 'OK', 'a row stamped at the build time is not after it');
   assert.strictEqual(hc.checkBoard(null, old.board)[0].state, 'OK');
   assert.strictEqual(hc.checkBoard(old.exe, path.join(old.dir, 'no-board.jsonl'))[0].state, 'OK');
 });
