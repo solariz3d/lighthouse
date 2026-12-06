@@ -693,3 +693,5 @@ carry it, so this brief does.
 
 - 2026-12-06 06:37 L, his: "but ideally, i wish we didnt need a subagent to tell us if something is wrong, the room itself should come together to catch each other, in other words, even if it would work we shouldnt rely on subagents to guide us"
 - STATE (librarian, 06:3x): ruled: every lap opens with a mini lap where an idle pane reads the packet against the live thing (a real run, the real file, the docs), with leave to say do not build, on the board. L307 starts that way.
+
+- 2026-12-06 06:44 L, his: "just remembering, i think all of this started from you not properly handing off the right material, causing desktop and laptop to not be in sync with builds"
