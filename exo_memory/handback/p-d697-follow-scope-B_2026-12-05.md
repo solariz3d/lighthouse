@@ -189,3 +189,46 @@ From `handback/p-d697-steer-B_2026-12-05.md` §4, read from E's runs' own replay
 
 So a red F2 or F3 on this lap reads first as "the joints did not move", not as the law. The rows stay as registered. The score
 will name which reading the record supports: I will check the lap's own replay for wheel angles before scoring F2 and F3.
+
+## 8. The lap scored: arm 5 (E's §11 in `handback/p-d697-runs-E_2026-12-05.md`; run 23:49-23:55Z, before the chair's hold reached E)
+
+The car was O's inp1f-ls4 (sha list dac8f584…), on my GO. The record is `C:\consonance-scratch\e-d697\p1\arm5\rec`, with the CSP log
+beside it, and its own replay is in the run's `after\added\replay\temp`.
+
+checked: `node scorefollow.js …\arm5\rec` → `score_arm5.out` (sha256 a7df30213eb332f6; scorer 36f7bd3806d6ed0d). The controller's
+log lines are read from `arm5-csp.log`.
+- **Modes:** held before the green, then two tries.
+  - Try 1: pit exit 10.76 s, profile 13.85 s, parked 20.85 s.
+  - The game put it back in its box (E §11).
+  - Try 2: pit exit 22.51 s, profile 25.78 s, parked 32.78 s.
+
+| row | read | verdict |
+|---|---|---|
+| **F1 pit exit** | Both tries logged "15.0 m off the pit line at pit row 32; the exit gives up, the profile drives". Neither logged "merged". | **RED** (correction below) |
+| **F2 the steer's sign** | 2,662 frames; weight agreeing 1,709.8, opposing 949.6 | GREEN by the registered rule; see below |
+| **F3 holding the line** | 2,663 mode-1 ground frames; \|offset\| median 18.48 m, p95 38.34 m; steer at its limit on 2,637 of them | **RED** |
+| **F4 pace** | no frame with neither pedal at a limit | NOT READ |
+| **F5 distance** | parked twice: "stuck (going backwards) at row 8224, 14.6 m off the line, 34 km/h" and "stuck (off the line) at row 6557, 43.9 m off the line, 43 km/h" | read, not scored. inferred: rows located on a car 15-44 m off the line are not a distance along it; not compared with the solo car |
+
+**The registered unwelcome outcome fired**, in its own words: the steer sat at its limit (from the pit exit on, 99% of mode-1
+frames) while the offset grew past 10 m, and the car was parked off the line, twice.
+
+**Why, from the lap's own replay** (`probecar.js` on the arm 5 replay, sha256 999f5a8b3e3d37a3):
+- From 13.3 to 15.4 s the steer field reads −179.9° (full lock) at 59-128 km/h, and all four wheels read 0.0° against the body.
+- The wheels move only in the jump and tumble after 17.9 s, where the yaw runs to −159, 282 and 398°/s. The run's maxima
+  (21.9 / 21.5 / 35.4 / 35.6°) come from then.
+- **So even at full lock the probe's steer joints did not move.** This extends `p-d697-steer-B` §4 from ±0.3 to ±1.
+- F2's agreement, therefore, is not a steer response. inferred: the heading turns with the road and the slope while the steer sits
+  at a limit. The rule was registered as a sign map and it reads green. I leave the verdict as the rule gives it and do not
+  count it as evidence that the steer works.
+
+**What the lap answers.** The solo car's law drives his real car through its inputs as far as the gas, brake and gear go. It
+cannot steer it, because the steer joints do not move on this car. The law is not tested yet: every red here sits behind
+the joints.
+
+### Corrections (§8)
+
+- **My scorer's F1 read GREEN, and that was wrong.** It took the first profile-mode frame as a merge, and read "max |offset| in 6:
+  14.59 m" from frames sampled before the 15.0 m give-up. The controller's log says the exit gave up both times, so F1 is RED. The
+  scorer is not changed after the run; the log is the source for F1.
+- §7 said I would read the lap's replay before scoring F2 and F3. I did, and that changes F2's meaning, not its verdict.
