@@ -280,3 +280,46 @@ max |F| 4999 N" from 10 s on. Writer t0 = record t 11.564. `node scorep3.js …\
   the law's negative steer turns the record heading up.
   - Arm 7 (car 0, joints): +steer turned the heading down while the offset closed. The two routes agree on the sign.
 - **So the hub steer works on his real physics:** about 17°/s at ±0.3 and 80 km/h, mirrored, the straight untouched. H1′ clears H3.
+
+## 10. H3 scored: law v5 with hub steer v2 on the AI-slot car, L-S4 from the pit box
+
+The car: O's inp1o-ls4, sha list 2e71cc52adf9b33c.
+- checked: byte-identical to E's inp1n-ls4-v5, which I cross-read (121 of 121, my GO); 121 of 121 on disk.
+- The run's removed copy carries law v5 (9498b1bf529d1c5f) and hub v2 (b22d5d54e0cc337e).
+- No μ·Fz clamp. The v4 data lap never ran.
+- AC closed with the track byte-equal and acs.exe 0 (`d697-h3.out`).
+- checked: `node scorefollow.js …\p1\h3\rec --car 1 --log …\h3-csp.log` → `score_h3.out` (c894af3197b5cc0b). Rows from `dump0.js … 1 2`;
+  events from the record.
+
+| row | read | verdict |
+|---|---|---|
+| **F1** | "leaves its box along the pit line, from pit row 6 (0.0 m off it)" → "merged from the pit line at pit row 43" (15.06 s) | **GREEN**, the first merge of the lap |
+| **F2** | 1,506 frames; weight agreeing 101.2, opposing 34.4 | **GREEN** |
+| **F3** | 1,545 mode-1 ground frames (15.06-18.89 s); \|offset\| median 10.10 m, p95 13.47 m | **RED** |
+| **F4** | no frame with neither pedal at a limit | NOT READ |
+| park | "stuck (spin or steer runaway) at row 11, 3.2 m off the line, 22 km/h" (18.89 s) | the v5 guard |
+| H4 | "hubsteer max \|F\| 5316 N" | over 3 kN again (no clamp) |
+
+**What the lap did:**
+- **In the lane** the steer sat at the speed cap's −0.100 (δ 0.9° at the hub) from 14.07 s.
+- The pit-line offset grew −3.1 → −4.1 → −6.0 m, and on the line −7.9 → −9.9 → −11.6 m, at 58-89 km/h, with yaw 3-6°/s.
+- The exit still merged by row (the merge is a pit row passed, not an offset).
+- **Then airborne and a hit:** takeoff at record 14.716 s, landing 14.814, takeoff 14.901, and landing at 15.379 with five collision
+  events (15.374-15.400). The speed went 88.6 → 7.8 km/h within one 0.2 s row.
+- **Then a spin:** from 17.3 s, at 30-47 km/h, gas 0.66-0.97, steer at the ±0.100 cap, the yaw ran 150-199°/s, and the heading went
+  through 360°.
+- **The guard parked it** after 1.5 s over 2.4 rad/s. The car's wheels read 0.00° throughout (its joints inert), so the hub was its
+  only steer.
+
+**Against the registered outcomes (steer-B §18):**
+- **"The steer sits at the cap while the yaw stays short (the lane …)": fired.** At 0.1, v4's cap by speed gives the hub only 0.9°
+  of δ, and the car drifted 13 m off its line in the lane and the merge.
+- **"Or the guard parks a run that was not a spin": not fired.** It parked a real spin (150-199°/s through 360°) after a hit.
+- **F1 green is new.** For the first time the follower left its box along the pit line and merged.
+
+**What it says, inferred:**
+- **The cap by speed was set for car 0's joints (his 0.1 at 70-90 km/h), and the hub route has a different scale.**
+  - At 0.1 the hub's δ is 0.9°. In his replay his own front wheels sit at 3.7-3.9° at that column (steer-B §2).
+  - A cap for the hub route set from his wheel angles, not his column, would let the lane steer about 4× harder.
+- That is a parameter of the shared law by route, not a new law. It is registered before any change.
+- **The hub gives 17°/s per 0.3 at 80 km/h (H1′).** The lap's failure was the cap in the lane, not the module.
