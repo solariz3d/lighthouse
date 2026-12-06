@@ -302,12 +302,6 @@ without `--apply`), or, for a wait, let the holder finish or ask that seat.
 **To change it:** `CONSONANCE_HEAVY_WAIT_MS` sets the wait. The disk floor is `DISK_REFUSE_BYTES` in `consonance/tools/heavy-run.js`;
 there is no switch for it.
 
-**The disk-floor warning (D681).** One row, a warning only: it refuses nothing and changes no exit code. It is RED when the drive
-holding the OS temp folder (C: on D) has under 50 GB free, or the scratch root (`scratch_dir`) holds over 100 GB. It shows second on
-`--status` (`DISK FLOOR: ok — …` or `DISK FLOOR: RED — …`). A run started from a seat posts a red floor to the board, at most once in six
-hours, and measures at most once in ten minutes (`<data>/disk-floor.json` keeps the times). The scratch walk follows no link and stops
-after 3 s or past 100 GB; a cut walk is said as "at least". The figures are `FLOOR_FREE_BYTES` and `FLOOR_SCRATCH_BYTES` in the same file.
-
 ### The exclusive hold (D663)
 
 **What.** A run that needs the machine quiet takes the **exclusive hold**: `hold({ cmd, exclusive: true })`, or from a shell:
