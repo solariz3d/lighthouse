@@ -695,3 +695,6 @@ carry it, so this brief does.
 - STATE (librarian, 06:3x): ruled: every lap opens with a mini lap where an idle pane reads the packet against the live thing (a real run, the real file, the docs), with leave to say do not build, on the board. L307 starts that way.
 
 - 2026-12-06 06:44 L, his: "just remembering, i think all of this started from you not properly handing off the right material, causing desktop and laptop to not be in sync with builds"
+
+- 2026-12-06 06:47 L, his: "no dont worry about saving usage, fix the problem"
+- STATE (librarian, 06:4x): ruled: owed items proven real are fixed in the lap, not parked to save usage. A builds the blind sweep fix now (tokenizer + narrowed claim_in, no allowlist).
