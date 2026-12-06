@@ -26,6 +26,8 @@
 // - THE REVIEW NET: a release packet (a "release 0.4.43" title, or a prove-it category naming release) carries a `REVIEW: <a .md> — … since <sha,
 //   date or version>` line, its review of the just-do-it and check-it diffs since the last review (COMMITTEE.md:103).
 //
+// THE LAP RULE (L306, 2026-12-06): the same packets also name their lap, and one whose lap is not in the open set is refused; see decideLap.
+//
 // DENY, NOT ASK: bypass-permissions mode overrides "ask" (dispatch-gate.js, KNOWN LIMIT), and the deny carries the reason and the line.
 // FAILS OPEN, as dispatch-gate does: an unreadable payload, a file it cannot read, an Edit it cannot apply, a git error, a throw: allow. The gate
 // may only refuse a packet it has read whole.
@@ -243,6 +245,88 @@ function decide(text, { name } = {}) {
   return { decision: 'allow', tier: tierNow.tier };
 }
 
+// ── THE LAP RULE (L306, 2026-12-06) ────────────────────────────────────────────────────────────────────────────────────
+// WHY. His rule (12-06 02:52; exo_memory/loop/LAP.md): a lap is one substantial chunk of a project, only one is open at a time, and the panes
+// work it as mini laps. That night L302 to L305 ran at once, one per pane, and the rule held in memory did not hold, so it goes where the tier
+// rule went. Packet: exo_memory/loop/packet_room_lap_gate_2026-12-06.md ("A — the packet gate"); the fix round is the librarian's 05:0x rulings on
+// O's second read (exo_memory/librarian/2026-12-06.laptop.md; exo_memory/handback/p-l306-read-O_2026-12-06.md §3).
+// THE RULE (decideLap). A packet dated LAP_SINCE or later by its file name carries `LAP: <id> — <chunk>` in its first 15 lines (C's lapLine,
+// consonance/tools/lap-open.js). Its lap id must be in the OPEN SET: C's openSet(repoDir, machine) over the room's checkout, the rows of this
+// machine that are `open`, `parallel` (F2), or landed and not yet on origin/main. A lap id not in the set is refused, also when the set is empty
+// ("open its row in LAP.md first"; F3), so the window after a landing does not let two laps start. A lap whose row is `parallel` passes only
+// with his words on the packet's line `PARALLEL: "<his words>" (<date>, <path>)` (LAP.md: parallel is "written only with his words on the
+// packet's PARALLEL: line"); any quote pair closing right before " (" carries them (F6), and a line inside a fenced block does not count (F7).
+// An edit or commit that keeps the lap id the packet already had (on disk, or at HEAD) is not judged again: it was admitted when written, and a
+// landed lap's packet can still be amended.
+// FAILS OPEN, with an allow-error row AND one visible line ("LAP gate off: cannot load lap-open.js (<path>)"), when the room's lap-open.js cannot
+// be loaded, has no openSet or lapLine, or throws: the gate is never silently absent. The room is repoRoot() (FERRY_REPO, else room_path), never
+// the pane's cwd; the machine is CONSONANCE_MACHINE, else machine_tag, else none, never the host name. With none, C's openSet reads each
+// machine's newest open row plus every parallel row (F12): not "fail closed" both ways, since an untagged seat admits the other machine's open
+// lap too; the refusal says the read was room-wide (B3). F10: while C's ledgerFaults(repoDir, machine) reports a row whose status the ledger does not define,
+// every lap is refused, naming the row and the word, so a typo cannot open a lap.
+const LAP_SINCE = '2026-12-06';
+const PARALLEL_FORM = 'PARALLEL: "<his words>" (<YYYY-MM-DD>, <the path that records them>)';
+// B4: a ">"-quoted line is not read (F4's rule for LAP lines); B5: the colon inside or outside the bold, as TIER_RE reads TIER
+const PARALLEL_START = /^\s*(?:[-*]\s*)?(?:\*\*)?PARALLEL(?::(?:\*\*)?|(?:\*\*)?\s*:)\s*/i;
+// F6: the date and path in parentheses after the words; greedy, so the LAST " (date, …)" on the line closes the words
+const PARALLEL_TAIL = /^(.*)\s\(\s*(\d{4}-\d{2}-\d{2})\b[^,()]*,\s*([^()]+?)\s*\)/;
+const QUOTE_PAIRS = [['"', '"'], ['“', '”'], ["'", "'"], ['‘', '’'], ['«', '»']];
+const FENCE = /^\s*(`{3,}|~{3,})/;   // B6: a fence closes only on its own kind, at least as long as its opener
+const sameLap = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
+/** Whether a packet's name dates it on or after LAP_SINCE, or not at all (as the tier rule holds undated packets). B1: the date exempts only a
+ * packet that already exists (prior on disk, or at HEAD for a commit); decideLap and the hook check that. */
+const lapDue = (name) => { const d = dateOf(name); return !(d && d < LAP_SINCE); };
+
+/** The packet's PARALLEL line outside fenced blocks: { ok, line } (ok when his words sit in a quote pair that closes right before " (", and the
+ * date and path are given), or null when it has none. */
+function parallelLine(lines) {
+  const at = [];
+  let fence = null;   // the open fence's run of marks, or null
+  for (const l of lines) {
+    const f = FENCE.exec(l);
+    if (f && !fence) { fence = f[1]; continue; }
+    if (f && f[1][0] === fence[0] && f[1].length >= fence.length) { fence = null; continue; }
+    if (!fence && PARALLEL_START.test(l)) at.push(l);
+  }
+  for (const l of at) {
+    const m = PARALLEL_TAIL.exec(l.replace(PARALLEL_START, ''));
+    if (!m || !/[\\/]|\.md\b/i.test(m[3])) continue;
+    const words = m[1];
+    if (QUOTE_PAIRS.some(([o, c]) => words.length > 2 && words.startsWith(o) && words.endsWith(c) && /[A-Za-z]/.test(words.slice(1, -1)))) return { ok: true, line: l.trim() };
+  }
+  return at.length ? { ok: false, line: at[0].trim() } : null;
+}
+
+/**
+ * The lap rule. text: the packet as it would be; name: its file name; set: openSet's answer (the open rows here, [{ id, status, chunk }]);
+ * lapLine: C's reader; prior: the packet's text before this write (null for a new packet); machine: the machine the set was read for, null when
+ * none is set (the set is then each machine's newest open row plus every parallel row, and the refusal says so; B3, F12), omitted when not
+ * said; faults: ledgerFaults's answer ([{ id, machine, word, row }], F10), each refusing every lap. Returns { decision: 'allow' | 'deny', reason?, lap?,
+ * why? }. Pure.
+ */
+function decideLap(text, { name, set, lapLine, prior, machine, faults } = {}) {
+  if (!lapDue(name) && prior != null) return { decision: 'allow', why: 'dated before the lap gate' };
+  const lap = lapLine(String(text));
+  const refuse = (msg) => ({ decision: 'deny', lap: lap ? lap.id : null, reason: `lap gate (L306): ${name || 'this packet'} is refused. ${msg}\nWhy: exo_memory/loop/LAP.md; one lap is open at a time on a machine, and the panes work it as mini laps (his rule, 2026-12-06 02:52).` });
+  const open = Array.isArray(set) ? set : [];
+  const named = open.map((r) => `${r.id}${r.status === 'parallel' ? ' (parallel)' : ''}${r.chunk ? ` — ${r.chunk}` : ''}`);
+  const openSays = (!open.length ? 'no lap is open here' : open.length === 1 ? `${open[0].id} is open here (${named[0]})` : `${open.map((r) => r.id).join(' and ')} are open here (${named.join('; ')})`)
+    + (machine === null ? ' (no machine set: CONSONANCE_MACHINE or machine_tag; read room-wide)' : '');
+  if (!lap) return refuse(`It has no LAP line in its first ${TOP_LINES} lines. Add one near the top, naming the lap it is a piece of:\n  LAP: <id> — <the chunk>\nNow ${openSays}.`);
+  const bad = Array.isArray(faults) ? faults : [];
+  if (bad.length) return refuse(`LAP.md has a fault: ${bad.map((f) => (f.id ? `row ${f.id} has the status "${f.word}", a word the ledger does not define (open, parallel, landed, dropped)` : `a row with no id${f.word ? ` (status "${f.word}")` : ''}`)).join('; ')}. Every lap is refused until the row is fixed, so a broken row opens nothing (F10).`);
+  const was = prior == null ? null : lapLine(String(prior));
+  if (was && sameLap(was.id, lap.id)) return { decision: 'allow', lap: lap.id, why: 'lap id unchanged' };
+  const row = open.find((r) => sameLap(r.id, lap.id));
+  const openRow = open.find((r) => String(r.status).toLowerCase() !== 'parallel');   // A7: the open lap, not whichever row the set lists first
+  if (!row) return refuse(`It is for ${lap.id}; ${openSays}, and ${lap.id} is not: open its row in LAP.md first. A packet while a lap is open is a mini lap of that lap${openRow ? ` (write LAP: ${openRow.id})` : ''}. A second lap at once is his to ask for: a \`parallel\` row in LAP.md, with his words on this packet's line\n  ${PARALLEL_FORM}`);
+  if (String(row.status).toLowerCase() !== 'parallel') return { decision: 'allow', lap: lap.id };
+  const par = parallelLine(String(text).split(/\r?\n/));
+  if (par && par.ok) return { decision: 'allow', lap: lap.id, why: 'parallel' };
+  if (par) return refuse(`Its row is parallel, and its PARALLEL line is not in the form the gate reads (his words in a quote pair that closes right before " (", the date, the path):\n  ${par.line}\nWrite it as:\n  ${PARALLEL_FORM}`);
+  return refuse(`Its row is parallel, and a parallel lap carries his words (LAP.md). Add, outside any fenced block:\n  ${PARALLEL_FORM}`);
+}
+
 // ── the hook ───────────────────────────────────────────────────────────────────────────────────────────────────────
 
 const isPacket = (p) => { const n = String(p || '').replace(/\\/g, '/'); return /(?:^|\/)exo_memory\/loop\/packet_[^/]*\.md$/i.test(n); };
@@ -289,15 +373,76 @@ function packetsInCommit(command, cwd) {
     const named = (m[2].match(/(?:"[^"]+"|'[^']+'|\S+)/g) || []).map((w) => w.replace(/^["']|["']$/g, '')).filter(isPacket)
       .map((p) => path.relative(top, path.resolve(dir, p)).replace(/\\/g, '/'))
       .filter((p) => gitOut(top, ['status', '--porcelain', '--', p]).trim() !== '');
-    for (const p of named) out.push({ name: path.basename(p), text: fs.readFileSync(path.join(top, p), 'utf8') });
-    for (const p of staged) if (!named.includes(p)) out.push({ name: path.basename(p), text: gitOut(top, ['show', `:${p}`]) });
+    const atHead = (p) => { try { return gitOut(top, ['show', `HEAD:${p}`]); } catch (_) { return null; } };   // the lap rule's prior (L306)
+    for (const p of named) out.push({ name: path.basename(p), text: fs.readFileSync(path.join(top, p), 'utf8'), prior: atHead(p) });
+    for (const p of staged) if (!named.includes(p)) out.push({ name: path.basename(p), text: gitOut(top, ['show', `:${p}`]), prior: atHead(p) });
   }
   return out;
 }
 
-function emitDeny(reason) {
-  process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: reason } }), () => process.exit(0));
+/** The room's repository, dispatch-gate.js's repoRoot(): env FERRY_REPO, else ~/.consonance.json room_path (<repo>/exo_memory/BOOT.md) two
+ * directories up; null rather than a guess. Never the pane's cwd: a worktree's LAP.md is only as new as its branch (L306, the librarian's ruling
+ * on C's §4 item 2). */
+function repoRoot() {
+  const env = (process.env.FERRY_REPO || '').trim();
+  if (env) return env;
+  try {
+    const raw = fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^﻿/, '');
+    const room = String((JSON.parse(raw) || {}).room_path || '').trim();
+    if (room) return path.dirname(path.dirname(room));
+  } catch (_) { /* an unreadable config is not a repo path */ }
+  return null;
 }
+/** The open lap, read once per run: C's lap-open.js loaded from the room's checkout by its resolved path (the installed hook runs from
+ * ~/.claude/shell, which has no tools folder; C's §4 item 1) and asked there. { open, lapLine } or { error, off } (the caller fails open and
+ * prints `off`, so the gate is never silently absent). Asked through openSet(room, machine) since the 05:0x rulings (F2). */
+/** The machine to pass openSet: CONSONANCE_MACHINE, else ~/.consonance.json machine_tag, else undefined: openSet then reads each machine's newest
+ * open row plus every parallel row (room-wide; F12: that admits the other machine's open lap, so it is not "fail closed" both ways). Never the
+ * host name: it matches no row, so every lap would read closed and the gate would fail open (C's §5 hole 1, ruled
+ * 11:08Z; handoff-check keeps its host-name fallback for its display line only). */
+function machineTag() {
+  const env = (process.env.CONSONANCE_MACHINE || '').trim();
+  if (env) return env;
+  try {
+    const v = (JSON.parse(fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^﻿/, '')) || {}).machine_tag;
+    if (typeof v === 'string' && v.trim()) return v.trim();
+  } catch (_) { /* no config: no machine */ }
+  return undefined;
+}
+let LAP_STATE = null;
+function lapState() {
+  if (LAP_STATE) return LAP_STATE;
+  const room = repoRoot();
+  const file = room ? path.join(room, 'consonance', 'tools', 'lap-open.js') : 'no room: set FERRY_REPO, or room_path in ~/.consonance.json';
+  let mod;
+  try {
+    if (!room) throw new Error(file);
+    mod = require(file);
+    if (typeof mod.openSet !== 'function' || typeof mod.lapLine !== 'function' || typeof mod.ledgerFaults !== 'function') throw new Error('it has no openSet, lapLine or ledgerFaults');
+  } catch (e) {
+    return (LAP_STATE = { error: String(e && e.message || e).slice(0, 160), off: `LAP gate off: cannot load lap-open.js (${file})` });
+  }
+  try {
+    const machine = machineTag();
+    const set = mod.openSet(room, machine);
+    if (!Array.isArray(set)) throw new Error('openSet returned no list');
+    const faults = mod.ledgerFaults(room, machine);
+    if (!Array.isArray(faults)) throw new Error('ledgerFaults returned no list');
+    // a row with no id is a ledger fault, as the dispatch gate reads it (C's read of E, §4): it refuses every lap rather than turning the rule off
+    const noId = set.filter((r) => !r || typeof r.id !== 'string' || !r.id.trim());
+    LAP_STATE = { set: set.filter((r) => !noId.includes(r)), machine, faults: faults.concat(noId.map((r) => ({ id: null, machine: r && r.machine, word: r && r.status != null ? String(r.status) : '', row: r }))), lapLine: mod.lapLine };
+  } catch (e) {
+    LAP_STATE = { error: String(e && e.message || e).slice(0, 160), off: `LAP gate off: lap-open.js could not read the open lap (${file})` };
+  }
+  return LAP_STATE;
+}
+
+let OFF_NOTE = null;   // the lap rule's visible line when it is off (L306); rides on whatever the hook prints
+function emitDeny(reason) {
+  process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: reason }, ...(OFF_NOTE ? { systemMessage: OFF_NOTE } : {}) }), () => process.exit(0));
+}
+/** A visible line with no decision: the lap rule is off (L306). */
+function emitNote(note) { process.stdout.write(JSON.stringify({ systemMessage: note }), () => process.exit(0)); }
 
 function main() {
   let payload; try { payload = JSON.parse(fs.readFileSync(0, 'utf8')); } catch (_) { return process.exit(0); }
@@ -308,7 +453,8 @@ function main() {
     const text = tool === 'Write' ? (typeof input.content === 'string' ? input.content : null)
       : applyEdits(input.file_path, tool === 'Edit' ? [input] : (Array.isArray(input.edits) ? input.edits : []));
     if (text === null) { record({ tool, file: path.basename(input.file_path), decision: 'allow-unread' }); return process.exit(0); }
-    cases = [{ name: path.basename(input.file_path), text }];
+    let prior = null; try { prior = fs.readFileSync(input.file_path, 'utf8'); } catch (_) { /* a new packet */ }
+    cases = [{ name: path.basename(input.file_path), text, prior }];
   } else if (tool === 'Bash' || tool === 'PowerShell') {
     const command = input.command;
     if (typeof command !== 'string' || !/\bgit\b/.test(command) || !/\bcommit\b/.test(command)) return process.exit(0);
@@ -321,11 +467,18 @@ function main() {
     const d = decide(c.text, { name: c.name });
     record({ tool, file: c.name, decision: d.decision, tier: d.tier || null, ...(d.why ? { why: d.why } : {}) });
     if (d.decision === 'deny') denials.push(d.reason);
+    if (!lapDue(c.name) && c.prior != null) continue;   // B1: an earlier date exempts only an existing packet
+    const L = lapState();
+    if (L.error) { record({ tool, file: c.name, rule: 'lap', decision: 'allow-error', error: L.error }); OFF_NOTE = L.off; continue; }
+    const l = decideLap(c.text, { name: c.name, set: L.set, lapLine: L.lapLine, prior: c.prior, machine: L.machine == null ? null : L.machine, faults: L.faults });
+    record({ tool, file: c.name, rule: 'lap', decision: l.decision, lap: l.lap || null, open: L.set.map((r) => r.id).join(',') || null, machine: L.machine || null, ...(l.why ? { why: l.why } : {}) });
+    if (l.decision === 'deny') denials.push(l.reason);
   }
   if (denials.length) return emitDeny(denials.join('\n\n'));
+  if (OFF_NOTE) return emitNote(OFF_NOTE);
   return process.exit(0);
 }
 
 if (require.main === module) { try { main(); } catch (e) { record({ decision: 'allow-error', error: String(e && e.message || e).slice(0, 160) }); process.exit(0); } }
 
-module.exports = { decide, isPacket, applyEdits, packetsInCommit, parseTier, firstHit, FORM, GATE_SINCE, TOP_LINES };
+module.exports = { decide, decideLap, lapDue, parallelLine, isPacket, applyEdits, packetsInCommit, parseTier, firstHit, FORM, GATE_SINCE, TOP_LINES, LAP_SINCE, PARALLEL_FORM };
