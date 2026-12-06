@@ -15476,6 +15476,11 @@ pub const ADDRESS_TABLE: &[AddressRow] = &[
     // return leg. A way OUT, to the librarian only. There is no row INTO the Third Place from any seat — the rows that are not here
     // are the topology too (third_place_return_tests).
     AddressRow { from_seat: "third_place", verb: "call_librarian", to: LIBRARIAN_SID },
+    // L307 (O), his workchain (2026-12-06 06:49: "starts at lib, then goes to orch, then to panes, THEN BACK TO ORCH IF more work
+    // within that lap ... only the real finished landings come back the lib"): a pane rings the chair with each inner hand-back.
+    // Unlike row 1 this row ROUTES: `call_chair`'s gate admits a committee seat by it, and `pane_call_chair_exec` takes its one
+    // destination from it (workchain_row_tests).
+    AddressRow { from_seat: "committee", verb: "call_chair", to: MAIN_SID },
 ];
 
 /// The one destination a seat may reach with a verb, or None — and None is REFUSED, never
@@ -17922,6 +17927,62 @@ fn librarian_call_exec(app: &AppHandle, text: &str) -> String {
     }
 }
 
+/// L307 (O): A COMMITTEE PANE SPEAKING INTO MAIN, his workchain (2026-12-06 06:49). Row 4 of `ADDRESS_TABLE`, built as
+/// `pane_call_librarian_exec` is: no target, the destination drawn from the table by (seat, verb), and the provenance written by
+/// the system from the MOUNT LETTER (`[pane:O]`). A caller with no letter is refused, for the reason that function gives.
+///
+/// The audit row names the letter (`call_chair <letter> -> Main [..]`), so `ui/chain-indicator.js`, whose `^call_chair -> Main \[`
+/// reads the unlettered row as the librarian's, never takes a pane's ring for the librarian's.
+///
+/// The chair reads the hand-back FILE before it re-orders, never this ring's prose (the 2026-09-01 hop that invented "VOID", the
+/// packet's guard); the pointer is all this carries.
+fn pane_call_chair_exec(app: &AppHandle, from: Option<&str>, text: &str) -> String {
+    let Some(letter) = from.filter(|l| !l.is_empty()) else {
+        let out = "your mount carries no letter — connect through your lettered mcp config; an unnamed voice is not delivered".to_string();
+        chair_audit(app, format!("call_chair (pane) REFUSED — {out}"));
+        return out;
+    };
+    let Some(dest) = address_row("committee", "call_chair") else {
+        let out = "no address row for committee -> call_chair — nothing was delivered".to_string();
+        chair_audit(app, format!("call_chair {letter} REFUSED — {out}"));
+        return out;
+    };
+    let panes = app.state::<Panes>();
+    if !panes.0.lock().unwrap().contains_key(dest) {
+        let out = "the Main orchestrator is not awake — nothing was delivered".to_string();
+        chair_audit(app, format!("call_chair {letter} REFUSED — {out}"));
+        return out;
+    }
+    let msg = format!("[pane:{letter}] {text}");
+    let msg = with_send_stamp(&msg, chrono::Utc::now());
+    // Receipt taken BEFORE the write, as in the other two ring executors.
+    let cap = capture_path(dest);
+    let mut preview: String = text.chars().take(110).collect();
+    if text.chars().count() > 110 {
+        preview.push('…');
+    }
+    // L034: THE GATE. Nothing renders into a pane whose prompt is not idle.
+    if let Some(queued) = gate_or_queue(app, dest, &msg, &preview) {
+        return queued;
+    }
+    let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
+    let delivered = inject_to_pane(&panes, dest, &msg, &app.state::<PaneEmus>());
+    let receipt = match delivered {
+        Ok(submit) => delivery_receipt(await_render(&cap, before, &receipt_needle(text), &receipt_needle_tail(text)), submit),
+        Err(_) => Receipt::NotAttempted,
+    };
+    match delivered {
+        Ok(_) => {
+            chair_audit(app, format!("call_chair {letter} -> Main [{receipt:?}]: \"{preview}\""));
+            ring_reply("Main", receipt)
+        }
+        Err(e) => {
+            chair_audit(app, format!("call_chair {letter} -> Main FAILED: {e}"));
+            format!("delivery failed: {e}")
+        }
+    }
+}
+
 /// D137: what a ring's SENDER is told, for both rings (`call_chair`, `call_librarian`). "delivered" comes from
 /// `Receipt::Received` and nothing else — the text was found rendered in the receiver's capture after the write — so a
 /// write that merely succeeded can never be reported to the sender as a delivery. One function so the rule is pinned
@@ -20340,6 +20401,14 @@ fn main() {
                                 continue;
                             }
                             let _ = reply.send(librarian_call_exec(&chair_handle, &text));
+                        }
+                        mcp::ChairCmd::PaneCallChair { from, text, reply } => {
+                            // L307: a pane's inner hand-back to the chair. Same expiry rule: never fire late, drop LOUD.
+                            if reply.is_closed() {
+                                chair_audit(&chair_handle, "call_chair (pane): EXPIRED unexecuted (caller timed out before the actuator ran)".to_string());
+                                continue;
+                            }
+                            let _ = reply.send(pane_call_chair_exec(&chair_handle, from.as_deref(), &text));
                         }
                         mcp::ChairCmd::CallLibrarian { from, text, reply } => {
                             // Acting verb, same expiry rule as call_chair: never fire late, drop LOUD.
@@ -24038,7 +24107,11 @@ mod address_table_tests {
         assert_eq!(address_row("main", "call_librarian"), None, "the chair must not reach the librarian by the panes' edge");
         assert_eq!(address_row("human", "call_librarian"), None);
         assert_eq!(address_row("librarian", "call_librarian"), None, "the librarian does not ring itself");
-        assert_eq!(address_row("committee", "call_chair"), None, "panes do not speak into the orchestrator — that edge is the one the keeper cut");
+        // AMENDED L307 (O), by name: the rule changed. "panes do not speak into the orchestrator" was the keeper's cut; his
+        // 2026-12-06 06:49 workchain reopens it ("THEN BACK TO ORCH IF more work within that lap ... only the real finished landings
+        // come back the lib"), so committee -> call_chair is now a row (pinned in `workchain_row_tests`). The edges still refused:
+        assert_eq!(address_row("human", "call_chair"), None, "a human-driven pane does not ring the chair");
+        assert_eq!(address_row("third_place", "call_chair"), None, "the Third Place's one way out is to the librarian");
         assert_eq!(address_row("committee", "chair_inject"), None, "chair verbs are token-gated and outside this table");
     }
 
@@ -24050,10 +24123,14 @@ mod address_table_tests {
         assert_eq!(address_row("committee", "call_librarian"), Some(LIBRARIAN_SID));
         assert_eq!(address_row("librarian", "call_chair"), Some(MAIN_SID));
         assert_eq!(address_row("third_place", "call_librarian"), Some(LIBRARIAN_SID));
-        assert_eq!(ADDRESS_TABLE.len(), 3, "a fourth row lands with its own tests");
-        // ui/chain-indicator.js reads `call_chair -> Main` as the librarian's ring because the audit names no actor: correct only while
-        // call_chair has ONE holder (the chip pins this line; D476)
-        assert_eq!(ADDRESS_TABLE.iter().filter(|r| r.verb == "call_chair").count(), 1, "a second call_chair holder would be read as LIB by the chain chip");
+        // AMENDED L307 (O), by name: the fourth row is the panes' call_chair (his 06:49 workchain), with its own tests
+        // (`workchain_row_tests`).
+        assert_eq!(address_row("committee", "call_chair"), Some(MAIN_SID));
+        assert_eq!(ADDRESS_TABLE.len(), 4, "a fifth row lands with its own tests");
+        // ui/chain-indicator.js reads `call_chair -> Main` (no actor) as the librarian's ring (D476). AMENDED L307 (O), by name: there
+        // are now two call_chair holders, so the check moves from "one holder" to "one UNLETTERED audit row": the pane's row names its
+        // letter (`call_chair <letter> -> Main`), which the chip's `^call_chair -> Main \[` does not match (`workchain_row_tests`).
+        assert_eq!(ADDRESS_TABLE.iter().filter(|r| r.verb == "call_chair" && r.from_seat == "librarian").count(), 1, "one librarian row");
         assert!(ADDRESS_TABLE.iter().all(|r| r.to == LIBRARIAN_SID || r.to == MAIN_SID));
     }
 
@@ -24082,6 +24159,76 @@ mod address_table_tests {
         let mcp = fs::read_to_string("src/mcp.rs").expect("read mcp.rs").replace("\r\n", "\n");
         let gate = mcp.split("fn auth_librarian(").nth(1).expect("auth_librarian moved");
         assert!(gate.split("\n    }\n").next().unwrap_or(gate).contains("== \"librarian\""), "call_chair's gate admits the librarian seat, as row 1 says");
+    }
+}
+
+/// L307 (O): HIS WORKCHAIN (2026-12-06 06:49, packet_room_native_fix "## Added 06:5x"): "starts at lib, then goes to orch, then to
+/// panes, THEN BACK TO ORCH IF more work within that lap ... only the real finished landings come back the lib". Panes ring the chair
+/// with `call_chair`; the landing rings the librarian with `call_librarian`. Four rows, from the chair's order.
+#[cfg(test)]
+mod workchain_row_tests {
+    use super::*;
+
+    fn body(file: &str, head: &str, end: &str) -> String {
+        let src = fs::read_to_string(file).expect("read own source").replace("\r\n", "\n");
+        let f = src.split(head).nth(1).unwrap_or_else(|| panic!("{head} moved — re-point this test")).to_string();
+        f.split(end).next().unwrap_or(&f).to_string()
+    }
+
+    /// Row 1: a pane's call_chair reaches MAIN. The gate admits the committee seat by the table, and the executor's one destination
+    /// is the table's committee -> call_chair row, which is MAIN_SID.
+    #[test]
+    fn a_panes_call_chair_reaches_main() {
+        assert_eq!(address_row("committee", "call_chair"), Some(MAIN_SID));
+        let gate = body("src/mcp.rs", "async fn call_chair(", "\n    }\n");
+        assert!(gate.contains("self.auth_address(\"call_chair\")"), "a pane is admitted by its address row");
+        assert!(gate.contains("ChairCmd::PaneCallChair { from: self.identity.clone()"), "a pane's ring goes to the pane executor, with its mount letter");
+        let exec = body("src/main.rs", "fn pane_call_chair_exec(", "\n}\n");
+        assert!(exec.contains("address_row(\"committee\", \"call_chair\")"), "the destination is the table's");
+        assert!(exec.contains("format!(\"[pane:{letter}] {text}\")"), "the system names the pane, as call_librarian does");
+        let src = fs::read_to_string("src/main.rs").unwrap().replace("\r\n", "\n");
+        assert!(src.contains("mcp::ChairCmd::PaneCallChair { from, text, reply } => {"), "the actuator dispatches it");
+    }
+
+    /// Row 2: a pane's call_chair cannot be pointed anywhere else. The verb has no target argument; the executor has no literal
+    /// destination and resolves no pane, so removing the row refuses; the table holds one committee -> call_chair row, to MAIN_SID.
+    #[test]
+    fn a_panes_call_chair_cannot_be_pointed_anywhere_else() {
+        let args = body("src/mcp.rs", "pub struct CallChairArgs {", "\n}\n");
+        assert_eq!(args.matches(": String").count(), 1, "CallChairArgs carries the text and nothing else: no target");
+        assert!(!args.contains("target"), "no target field");
+        let exec = body("src/main.rs", "fn pane_call_chair_exec(", "\n}\n");
+        assert!(!exec.contains("MAIN_SID"), "a literal destination would survive the row's removal");
+        assert!(!exec.contains("resolve_pane") && !exec.contains("match_prefix"), "no target resolution");
+        let rows: Vec<_> = ADDRESS_TABLE.iter().filter(|r| r.from_seat == "committee" && r.verb == "call_chair").collect();
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0].to, MAIN_SID);
+        // The chain chip (ui/chain-indicator.js RE_RING `^call_chair -> Main \[`) reads the unlettered row as the librarian's; the
+        // pane's audit row names its letter, so it is never read as LIB.
+        assert!(exec.contains("format!(\"call_chair {letter} -> Main [{receipt:?}]"), "the pane's audit row names its letter");
+    }
+
+    /// Row 3: the librarian's call_chair still works: same gate, same executor, same "[librarian:LIB]" provenance, same audit row.
+    #[test]
+    fn the_librarians_call_chair_still_works() {
+        assert_eq!(address_row("librarian", "call_chair"), Some(MAIN_SID));
+        let gate = body("src/mcp.rs", "async fn call_chair(", "\n    }\n");
+        assert!(gate.contains("self.auth_librarian(\"call_chair\")"), "the librarian is still admitted by its mount gate");
+        assert!(gate.contains("ChairCmd::CallChair { text, reply: tx }"), "and still sent as the librarian's ring");
+        let exec = body("src/main.rs", "fn librarian_call_exec(", "\n}\n");
+        assert!(exec.contains("format!(\"[librarian:LIB] {text}\")"));
+        assert!(exec.contains("format!(\"call_chair -> Main [{receipt:?}]"), "the chip's row is unchanged");
+    }
+
+    /// Row 4: call_librarian from a pane is unchanged: its row, its gate and its executor.
+    #[test]
+    fn call_librarian_from_a_pane_is_unchanged() {
+        assert_eq!(address_row("committee", "call_librarian"), Some(LIBRARIAN_SID));
+        let gate = body("src/mcp.rs", "async fn call_librarian(", "\n    }\n");
+        assert!(gate.contains("if !self.auth_address(\"call_librarian\") {"));
+        assert!(gate.contains("ChairCmd::CallLibrarian { from: self.identity.clone(), text, reply: tx }"));
+        let exec = body("src/main.rs", "fn pane_call_librarian_exec(", "\n}\n");
+        assert!(exec.contains("address_row(\"committee\", \"call_librarian\")"));
     }
 }
 
