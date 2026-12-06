@@ -92,7 +92,7 @@ function record(row) {
     const dir = dataDir();
     if (!dir) return;
     fs.appendFileSync(path.join(dir, 'dispatch-gate.jsonl'),
-      JSON.stringify({ ts: new Date().toISOString(), ...row }) + '\n');
+      JSON.stringify({ ts: new Date().toISOString(), ...row, ...LAP_FIELDS }) + '\n');
   } catch (_) { /* the gate's job is the question, not the bookkeeping */ }
 }
 
@@ -203,6 +203,182 @@ function isDirty() {
   }
 }
 
+// ── THE LAP RULE: one lap open at a time, and every order to a pane is a piece of it ─────────────
+//
+// His rule: a lap is one substantial chunk of a project, only one is open at a time, and the panes
+// work it as mini laps. Held in memory, the rule did not hold, so it is held here, at the one moment
+// an order can still be changed: before it leaves.
+//
+// - Only `chair_inject` is read: it is the verb that puts an order into a pane. `call_chair` speaks
+//   to the chair and is not an order.
+// - An order names its lap in this order: a `LAP: <id>` line, read by the room's one reader
+//   (`lapLine`); else the lap id at the head of the order (any L or D id starting its first line:
+//   "Lnnn (X): …", "Lnnn same lap: …", "Lnnn — …", "**Lnnn**", "Lnnn build …"), because that is the
+//   form orders are written in, and a deny that needs the very line it refuses refuses nothing; else
+//   chair_inject's own `lap` field. Blank lines and `[[…]]` directive lines (the chair's
+//   `[[withdraw-queued N]]`, consumed at delivery, after this hook has read the text) are skipped
+//   before the head. When the field and the text both name a lap and they differ, the order is
+//   DENIED, naming both. An order naming no lap at all is a WARNING, never a deny.
+// - The laps that may take orders are this machine's open set (`openSet(repo, machine)`): the open
+//   row, and a parallel row written with his words. An order naming a lap outside it is DENIED, with
+//   the reason, also when no lap is open: a lap starts with its row in the lap ledger, not with an
+//   order. Deny, not ask: bypass mode drops "ask" (KNOWN LIMIT above), and a lap rule that only asks
+//   is one more reminder.
+// - While the reader reports a ledger fault (a row whose status the ledger does not define, such as
+//   `paralel`), every lap id is DENIED, naming the row and the word: a misspelt status can open the
+//   lap it misspells and shut the real one, so no lap is trusted until the row is fixed.
+// - A STOP, a HOLD or an [interrupt] is never denied, whatever lap it names, whatever the field says
+//   and whatever the ledger's fault. STOP or HOLD in any case, as the first word after the head (a
+//   [tag], the id, its seat groups, "same lap"), is a stop. A gate that holds back a stop costs more
+//   than the second lap it would prevent, and more than a false stop.
+// - The machine is CONSONANCE_MACHINE, then `machine_tag` in ~/.consonance.json. With neither, no
+//   machine is passed, and openSet answers room-wide, as the reader defines it (each machine's newest
+//   open row, plus every parallel row, at the reader's R3 change). That is not failing closed: it
+//   can admit another machine's lap. So every lap message on an untagged seat says
+//   "(no machine set: CONSONANCE_MACHINE or machine_tag; read room-wide)". Never the host name,
+//   which matches no row, so every lap would read closed and the gate would fail open.
+// - The reader is loaded from the repo this gate resolves, because the hook runs as an installed
+//   copy with nothing beside it, and it reads that repo's ledger, never the cwd's. A reader that
+//   cannot be loaded, or has no openSet or lapLine: the order is sent with one line, "LAP gate off:
+//   cannot load lap-open.js (<path>)". A reader that fails while reading: the order is sent, and the
+//   warning says its lap was not checked.
+
+/// A chair directive line, `[[…]]` alone on its line (`[[withdraw-queued N]]`): consumed at delivery,
+/// after this hook has read the text, so it is skipped before the head is read.
+const DIRECTIVE = /^\s*\[\[[^\]\n]*\]\]\s*$/;
+
+/// The head of a STOP or HOLD: an optional [tag], optional bold, an optional lap id (L or D, the two
+/// machines' laps) and any number of seat groups in brackets, an optional "same lap", then the word,
+/// whole, in any case ("Stop" is a stop: a false stop costs less than a refused one).
+const STOP_HEAD = /^(?:\[[^\]\n]*\]\s*)?(?:\*\*)?(?:[LD]\d{3,4}[a-z]?(?![A-Za-z0-9])(?:\s*\([^)\n]*\))*)?[\s,:\-—–*]*(?:same lap)?[\s,:\-—–*]*(?:stop|hold)(?![A-Za-z0-9])/i;
+
+/// Is this order a stop? [interrupt] anywhere, or STOP/HOLD at the head of the first line after any
+/// LAP lines, directive lines and blank lines (none of them may hide a STOP put under it).
+function isStopOrder(text) {
+  if (typeof text !== 'string' || !text) return false;
+  if (INTERRUPT.test(text)) return true;
+  const lines = text.split(/\r?\n/);
+  let i = 0;
+  while (i < lines.length && (/^\s*LAP:/.test(lines[i]) || !lines[i].trim() || DIRECTIVE.test(lines[i]))) i++;
+  return STOP_HEAD.test((lines[i] || '').trim());
+}
+
+/// The lap id starting an order's first line (after blank and directive lines): any L or D id, with a
+/// lower-case letter after it if the id has one (as the LAP line reads "D900b"), whatever follows it
+/// but a letter or digit. An optional [tag] and bold before it. { id, chunk: '' } or null.
+const HEAD_ID = /^\s*(?:\[[^\]\n]*\]\s*)?(?:\*\*)?([LD]\d{3,4}[a-z]?)(?![A-Za-z0-9])/;
+function headLap(text) {
+  if (typeof text !== 'string') return null;
+  const first = text.split(/\r?\n/).find((l) => l.trim() && !DIRECTIVE.test(l)) || '';
+  const m = HEAD_ID.exec(first);
+  return m ? { id: m[1], chunk: '' } : null;
+}
+
+const lapId = (s) => String(s == null ? '' : s).trim().toUpperCase();
+
+/// The words every lap message carries on a seat with no machine set (B3).
+const NO_MACHINE_NOTE = '(no machine set: CONSONANCE_MACHINE or machine_tag; read room-wide)';
+
+/// The name of the reader's ledger-fault export (F10). Provisional, a stub's name, until C rings its own.
+const LEDGER_FAULT_EXPORT = 'ledgerFaults';
+
+/// The rule, pure. named: lapLine's answer for the order, or null (then the head is read, then the
+/// field). set: the open set, a list of { id, chunk, opened } (one row, or null, is read as a list).
+/// machine: for the words only; none means the set was read room-wide. field: chair_inject's own
+/// `lap`, or undefined. faults: the reader's ledger faults, rows { id, status }, or none.
+/// Returns { rule: 'ok' | 'warn' | 'deny', lap, reason? }.
+function lapDecision(text, named, set, machine, field, faults) {
+  const said = named || headLap(text);
+  const fieldId = typeof field === 'string' && field.trim() ? field.trim() : null;
+  named = said || (fieldId ? { id: fieldId, chunk: '' } : null);
+  const lap = named ? named.id : null;
+  const open = (set == null ? [] : Array.isArray(set) ? set : [set])
+    .map((r) => (typeof r === 'string' ? { id: r } : r)).filter((r) => r && r.id);
+  const ids = open.map((r) => r.id).join(' and ');
+  const openWords = (!open.length ? 'no lap is open' + (machine ? ' on machine ' + machine : '')
+    : (open.length === 1 ? 'the open lap is ' : 'the open laps are ') +
+      open.map((r) => r.id + ' (' + (r.chunk || 'no chunk named') + ', open since ' + (r.opened || 'an unnamed time') + ')').join(' and ')) +
+    (machine ? '' : ' ' + NO_MACHINE_NOTE);
+  const bad = (faults == null ? [] : Array.isArray(faults) ? faults : [faults]).filter((r) => r && typeof r === 'object');
+  const faultWords = 'the lap ledger has a fault: ' + bad.map((r) => 'row ' + (r.id || '(no id)') + ' has the status "' +
+    (r.status != null ? r.status : r.word) + '"').join(' and ') + ', which the ledger does not define';
+  const stop = isStopOrder(text);
+  if (!named) {
+    return { rule: 'warn', lap, reason: 'lap gate: this order carries no "LAP: <id>" line and no lap id at its head. ' +
+      openWords.charAt(0).toUpperCase() + openWords.slice(1) + '. ' +
+      (bad.length ? faultWords.charAt(0).toUpperCase() + faultWords.slice(1) + '. ' : '') +
+      (open.length ? 'An order to a pane is a piece of it, so its first line is "LAP: ' + open[open.length - 1].id + '". ' : '') +
+      'It is sent this time.' };
+  }
+  if (said && fieldId && lapId(said.id) !== lapId(fieldId)) {
+    const why = 'lap gate: this order\'s text names ' + said.id + ', but its lap field names ' + fieldId + '.';
+    if (stop) return { rule: 'warn', lap, reason: why + ' A stop is never held back, so it is sent.' };
+    return { rule: 'deny', lap, reason: why + ' The LAP line (or the id at the head) and chair_inject\'s lap are one lap: ' +
+      'make them agree, then send it.' };
+  }
+  if (bad.length) {
+    if (stop) return { rule: 'warn', lap, reason: 'lap gate: this stop names ' + named.id + ', but ' + faultWords + '. A stop is never held back, so it is sent.' };
+    return { rule: 'deny', lap, reason: 'lap gate: this order names ' + named.id + ', but ' + faultWords + '. While it stands every lap id ' +
+      'is refused, the open one too: a misspelt status can open the lap it misspells and shut the real one. Fix that row\'s ' +
+      'status in LAP.md first.' };
+  }
+  if (open.some((r) => lapId(r.id) === lapId(named.id))) return { rule: 'ok', lap };
+  if (stop) {
+    return { rule: 'warn', lap, reason: 'lap gate: this stop names ' + named.id + ', but ' + openWords +
+      '. A stop is never held back, so it is sent.' };
+  }
+  return { rule: 'deny', lap, reason: 'lap gate: this order names ' + named.id + ', but ' + openWords + '. One lap is open at a time' +
+    ', and its pieces go to the panes as mini laps of it. ' +
+    (open.length ? 'Send this as a piece of ' + ids + '; or land or drop ' + ids + ', and ' : 'A lap starts with its row: ') +
+    'open its row in LAP.md first. A second lap at once is his to ask for, in his words, as a parallel row.' };
+}
+
+/// The machine: CONSONANCE_MACHINE, then `machine_tag` in ~/.consonance.json, else none (undefined),
+/// which openSet answers room-wide, as the reader defines it. That can admit another machine's lap,
+/// so it is not failing closed; the lap messages say so (NO_MACHINE_NOTE). Never the host name: it
+/// matches no row's machine, so every lap would read closed and the rule would fail open.
+function machineTag() {
+  const env = (process.env.CONSONANCE_MACHINE || '').trim();
+  if (env) return env;
+  try {
+    const raw = fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^﻿/, '');
+    const v = (JSON.parse(raw) || {}).machine_tag;
+    if (typeof v === 'string' && v.trim()) return v.trim();
+  } catch (_) { /* no config: no machine */ }
+  return undefined;
+}
+
+/// The rule against a repo: loads the repo's reader and asks it. null for a verb that is not an order.
+/// `repo` is the room this gate resolved (REPO), never the cwd: a pane's worktree holds a ledger only
+/// as new as its branch. A reader that cannot be loaded turns the rule OFF, and says so in one line
+/// on every order, so the gate is never silently absent.
+function lapCheck(repo, verb, text, field) {
+  if (verb !== 'mcp__consonance__chair_inject') return null;
+  const file = path.join(repo, 'consonance', 'tools', 'lap-open.js');
+  let reader = null;
+  try { reader = require(file); } catch (_) { reader = null; }
+  if (!reader || typeof reader.openSet !== 'function' || typeof reader.lapLine !== 'function') {
+    return { rule: 'off', lap: null, reason: 'LAP gate off: cannot load lap-open.js (' + file + ')' +
+      (reader ? ': it has no openSet or no lapLine' : '') };
+  }
+  try {
+    const body = typeof text === 'string' ? text : '';
+    const machine = machineTag();
+    const set = reader.openSet(repo, machine);
+    if (!Array.isArray(set)) throw new Error('openSet gave no list');
+    // A reader without the fault export is read as before; one whose fault read throws is "not checked".
+    const faults = typeof reader[LEDGER_FAULT_EXPORT] === 'function' ? reader[LEDGER_FAULT_EXPORT](repo, machine) : null;
+    return lapDecision(body, reader.lapLine(body), set, machine, field, faults);
+  } catch (e) {
+    return { rule: 'unread', lap: null, reason: 'lap gate: the open lap could not be read (' +
+      ((e && e.message) || 'no reason given') + '), so this order\'s lap was not checked. It is sent.' };
+  }
+}
+
+/// The lap fields of this firing's ledger row. Set once in main and added by `record`, so the
+/// existing record lines (which the contract mutants anchor on) stay exactly as they were.
+let LAP_FIELDS = {};
+
 function main() {
   let input = '';
   try { input = fs.readFileSync(0, 'utf8'); } catch (_) { process.exit(0); }
@@ -216,9 +392,13 @@ function main() {
   // No repo, no citation check. Allow - but SAY so, because a gate that quietly stops working
   // reads exactly like a gate that is being satisfied every time.
   if (!REPO) {
+    // An order to a pane would have had its lap read too: the lap rule is off with the citations, and says so.
+    const lapOff = verb === 'mcp__consonance__chair_inject';
+    if (lapOff) LAP_FIELDS = { lap: null, lap_rule: 'off' };
     record({ verb, outcome: 'inert', why: 'no repo resolved' });
     process.stdout.write(JSON.stringify({
-      systemMessage: 'dispatch-gate is INERT: could not resolve the repo (set FERRY_REPO, or room_path in ~/.consonance.json). Dispatches are NOT being checked for citations.',
+      systemMessage: 'dispatch-gate is INERT: could not resolve the repo (set FERRY_REPO, or room_path in ~/.consonance.json). Dispatches are NOT being checked for citations.' +
+        (lapOff ? '\nLAP gate off: no repo resolved, so this order\'s lap is not checked.' : ''),
     }));
     process.exit(0);
   }
@@ -242,11 +422,24 @@ function main() {
     : (payload.tool_input && typeof payload.tool_input.target === 'string'
         ? payload.tool_input.target : null);
 
+  // The lap rule first: a denied order is not sent, so its citation does not matter.
+  const lap = lapCheck(REPO, verb, text, payload.tool_input && payload.tool_input.lap);
+  if (lap) LAP_FIELDS = { lap: lap.lap, lap_rule: lap.rule };
+  if (lap && lap.rule === 'deny') {
+    record({ verb, outcome: 'denied', cited: null, citation: null, target,
+             chars: (text || '').length, mode: GATE_MODE });
+    process.stdout.write(JSON.stringify({ hookSpecificOutput: {
+      hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: lap.reason } }));
+    process.exit(0);
+  }
+  const lapNote = lap && lap.reason;
+
   const detail = findCitationDetail(text, exists, shaOk);
   const cited = detail.kind;
   if (cited) {
     record({ verb, outcome: 'allowed', cited, citation: detail.token, target,
              chars: (text || '').length, mode: GATE_MODE });
+    if (lapNote) process.stdout.write(JSON.stringify({ systemMessage: lapNote }));
     process.exit(0);
   }
 
@@ -257,6 +450,7 @@ function main() {
   // Survives bypass mode, where permissionDecision does not. Deliberately the same words: two
   // channels, one question, so nothing is softened on the path that still reaches a reader.
   const out = { systemMessage: 'UNCITED DISPATCH — ' + question };
+  if (lapNote) out.systemMessage += '\n\n' + lapNote;   // the lap warning follows the question, never inside it
   // In 'print' mode the question still reaches the chair on the channel that survives bypass; what
   // is dropped is the CLICK, which was landing on the keeper rather than on the seat being cued.
   if (GATE_MODE === 'ask') {
@@ -512,6 +706,6 @@ if (require.main === module) {
 }
 
 module.exports = {
-  findCitation, findCitationDetail, buildQuestion, DISPATCH_VERBS,
+  findCitation, findCitationDetail, buildQuestion, DISPATCH_VERBS, isStopOrder, lapDecision, lapCheck, LEDGER_FAULT_EXPORT,
   TEST_SIGNATURE, TEST_BURST_MS, matchesSignature, classifyLedger, transcriptDirFor, openedIn,
 };

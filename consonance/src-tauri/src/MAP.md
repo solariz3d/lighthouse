@@ -207,3 +207,16 @@ the answer to a specific failure, and the comment above the function usually nam
   `dev/shell/install.ps1` (`-Only tier-gate.js`). `consonance/tools/tier-time.js` (and its test) reads the board and prints, per just-do-it lap, the
   minutes from his words to the hand-back ring that says the thing is in front of him, and the registered falsifier: per tier, the landed laps a later
   fix came back to (`wrongCounts`, `verdict`; more than 1 in 5 just-do-it laps moves the line, over 30 days by default).
+
+- `consonance/hooks/dispatch-gate.js` and `dispatch-gate.test.js`: the `PreToolUse` hook on `chair_inject` and `call_chair` that questions a
+  dispatch citing no commit or path (print mode by default), and since L306 the lap rule for `chair_inject` orders (`lapDecision`, the pure rule;
+  `lapCheck`, `isStopOrder`, `headLap`, `machineTag`). An order's lap is its `LAP:` line, else any L or D id starting its head (after blank
+  and `[[…]]` directive lines), else `chair_inject`'s own `lap` field; a field that disagrees with the text is DENIED, naming both. An order
+  naming a lap outside this machine's open set (`openSet(repo, machine)`) is DENIED with the reason, also when no lap is open, and every lap
+  id is DENIED while the reader reports a ledger fault (`LEDGER_FAULT_EXPORT`, a status the ledger does not define). With no machine set, the
+  set is read room-wide and every lap message says so. An order naming no lap, or a STOP, HOLD (any case, first word after the head) or
+  `[interrupt]` the rule would refuse, is a warning on `systemMessage`. The reader,
+  `consonance/tools/lap-open.js`, is loaded from the room the gate resolves (`repoRoot`), never beside the installed copy or from the cwd; when
+  it cannot load or has no `openSet`, every order carries "LAP gate off: cannot load lap-open.js (<path>)", and with no repo the INERT line
+  says "LAP gate off" too. The ledger row is `<data>/dispatch-gate.jsonl` (`lap`, `lap_rule`; outcome `denied`). Registration is
+  `dev/shell/install.ps1` (`-Only dispatch-gate.js`).
