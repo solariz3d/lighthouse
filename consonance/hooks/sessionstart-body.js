@@ -13,6 +13,8 @@
  * For the LIBRARIAN's cwd only, a second line: its newest dated note, the Third Place's newest file and the other machine's newest handoffs, each
  * picked by the DATE IN ITS NAME (a pull stamps every file with one mtime), read at HEAD <sha>. required() is the list W4's wake gate holds the seat to;
  * wake-gate.js carries the same function and a test feeds both one repo.
+ * L305: then the not-OK lines of `consonance/tools/handoff-check.js --fast --not-ok` (git only, no network; its hooks and releases lines are
+ * the last full run's, dated), so what this machine owes the other is in front of the librarian at every wake. Bounded at 3.5 s.
  *
  * SOURCES, in order. machine: CONSONANCE_MACHINE, ~/.consonance.json machine_tag, the hostname (state-sync.js's machineTag, pinned by a test). model:
  * the input's `model`, else the last non-synthetic assistant row of the transcript. effort: CLAUDE_CODE_EFFORT_LEVEL, CLAUDE_EFFORT, the last reply's
@@ -47,6 +49,7 @@ function consonanceDir(key, under) {
 const DATA = process.env.CONSONANCE_DATA || consonanceDir('data_dir', '.consonance');
 const LEDGER = path.join(DATA, 'sessionstart-body.jsonl');
 const WATCHDOG_MS = 6000;
+const HANDOFF_CHECK_MS = 3500;   // L305: the librarian's handoff check (--fast reads git only; 1.3 s on L) must finish inside the watchdog
 
 function machineTag() {
   const env = (process.env.CONSONANCE_MACHINE || '').trim();
@@ -201,6 +204,16 @@ function build(payload, t) {
       return `[room] at HEAD ${head || 'not readable'}: ${parts.join(' · ')}`;
     }) : null;
     text += '\n' + (room || '[room] not readable');
+    // L305: what this machine owes the other, from the repo's handoff check in its no-network mode (its hooks and releases lines come
+    // from its last full run, dated). Bounded under the watchdog; a check that cannot run says so and the start goes on.
+    const check = repo ? field(() => {
+      const tool = path.join(repo, 'consonance', 'tools', 'handoff-check.js');
+      if (!fs.existsSync(tool)) return '[handoff-check] not read: consonance/tools/handoff-check.js is not in this checkout';
+      const r = spawnSync(process.execPath, [tool, '--fast', '--not-ok'], { encoding: 'utf8', timeout: HANDOFF_CHECK_MS, windowsHide: true });
+      const out = (r.stdout || '').trim();
+      return out || `[handoff-check] not read: ${r.error ? r.error.code || r.error.message : `exit ${r.status}`}`;
+    }) : null;
+    text += '\n' + (check || '[handoff-check] not read');
   }
   return { text, src, noteAt };
 }
