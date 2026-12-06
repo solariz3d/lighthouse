@@ -11,5 +11,5 @@ dispatch gates.
 
 | id | machine | chunk | opened | status | sha |
 |---|---|---|---|---|---|
-| L306 | L | the LAP gate (packet loop/packet_room_lap_gate_2026-12-06.md) | 2026-12-06 04:2x L | landed d66fb3819 (the 4th of 4 merges: C, A, B, E; handback/p-l306-landing-P_2026-12-06.md) | d66fb3819 |
+| L306 | L | the LAP gate (packet loop/packet_room_lap_gate_2026-12-06.md) | 2026-12-06 04:2x L | landed d38316eda (the last of 5 merges: C, A, B, E, then E's survivor-3 row f214fcd03; handback/p-l306-landing-P_2026-12-06.md) | d38316eda |
 | L307 | L | native door fix, owed gate and tool defects; step 0 live read only beside L306 (packet loop/packet_room_native_fix_2026-12-06.md, PARALLEL: his "do it." 06:39) | 2026-12-06 06:4x L | parallel | - |
