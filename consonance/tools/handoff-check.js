@@ -25,8 +25,9 @@
 // 4 hooks      dev/shell/install.ps1 -Check, read only: DRIFT, ABSENT, DECLARED NOT REGISTERED and EXCLUDED BUT LIVE.
 // 5 owed       exo_memory/loop/OWED.md on origin/main, a table `| id | his word (date, path) | machine | status | sha |`. Every row not done is
 //              listed; a done row whose sha is not an ancestor of origin/main is STALE.
-// 7 lap        the open lap, by lap-open.js from exo_memory/loop/LAP.md (L306): OWED while one is open, with its id, chunk and date; OK
-//              when none is; STALE when more than one is, since only one may be (his rule, 12-06 02:52).
+// 7 lap        the open lap on this machine, by lap-open.js from exo_memory/loop/LAP.md (L306): OWED while one is open, with its id, chunk
+//              and date, and one OWED per `parallel` lap; OK when none is; STALE when more than one is open on this machine, since only one
+//              may be (his rule, 12-06 02:52; per machine, ruled 05:0x). The machine is machineTag(), the one the head line names.
 // 6 releases   each private release the two newest handoffs name (`<tag>` on <repo>), its named assets and its "(N assets" count, by gh release view.
 //
 // LIMITS. It does not fetch: origin/main is as of the last fetch, and the header says how old that is. A branch landed by fast-forward keeps
@@ -203,13 +204,18 @@ function checkOwed(repo) {
 }
 
 // ---- 7. lap ----------------------------------------------------------------------------------------------------------------------
-function checkLap(repo) {
-  const laps = require('./lap-open.js').openLaps(repo);
-  if (!laps.length) return [L('OK', 'lap', 'no lap open (exo_memory/loop/LAP.md)')];
+// The laps on the machine this check names (one lap open at a time per machine, ruled 05:0x on 12-06): the open lap, each `parallel` lap
+// beside it, and STALE when two rows read open at once on this machine.
+function checkLap(repo, machine) {
+  const reader = require('./lap-open.js');
+  const laps = reader.openLaps(repo, machine);
+  const parallel = reader.openSet(repo, machine).filter((l) => l.status === 'parallel');
+  if (!laps.length && !parallel.length) return [L('OK', 'lap', `no lap open on ${machine || 'any machine'} (exo_memory/loop/LAP.md)`)];
   const out = [];
   const newest = laps[laps.length - 1];
-  out.push(L('OWED', 'lap', `${newest.id} ${newest.chunk} open since ${newest.opened}`));
-  if (laps.length > 1) out.push(L('STALE', 'lap', `${laps.length} laps open at once (${laps.map((l) => l.id).join(', ')}); the gates read the newer, ${newest.id}; land or drop the rest in exo_memory/loop/LAP.md`));
+  if (newest) out.push(L('OWED', 'lap', `${newest.id} ${newest.chunk} open since ${newest.opened}`));
+  for (const p of parallel) out.push(L('OWED', 'lap', `${p.id} ${p.chunk} parallel since ${p.opened}`));
+  if (laps.length > 1) out.push(L('STALE', 'lap', `${laps.length} laps open at once on ${machine || 'any machine'} (${laps.map((l) => l.id).join(', ')}); the gates read the newer, ${newest.id}; land or drop the rest in exo_memory/loop/LAP.md`));
   return out;
 }
 
@@ -272,7 +278,7 @@ function run({ repo = REPO_DEFAULT, fast = false, exe } = {}) {
   } else {
     lines.push(...guard('hooks', () => checkHooks(repo)), ...guard('releases', () => checkReleases(repo, machine)));
   }
-  lines.push(...guard('owed', () => checkOwed(repo)), ...guard('lap', () => checkLap(repo)));
+  lines.push(...guard('owed', () => checkOwed(repo)), ...guard('lap', () => checkLap(repo, machine)));
   const order = ['main', 'branches', 'app', 'hooks', 'owed', 'lap', 'releases'];
   lines = lines.sort((a, b) => order.indexOf(a.check) - order.indexOf(b.check));
   const synced = originSynced(repo);

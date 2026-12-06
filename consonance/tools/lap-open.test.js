@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const { mkdtemp } = require('./scratch.js');
-const { openLap, lapLine } = require('./lap-open.js');
+const { openLap, openSet, lapLine, parseLaps } = require('./lap-open.js');
 const hc = require('./handoff-check.js');
 
 function sh(cwd, args) {
@@ -35,12 +35,13 @@ function room() {
   const localOnly = sh(work, ['rev-parse', 'HEAD']);
   return { work, onMain, localOnly };
 }
-/** Write a fixture LAP.md in the shape of the room's: a preamble, then `| id | chunk | opened | status | sha |`. */
+/** Write a fixture LAP.md in the shape of the room's since bd9a797da: a preamble, then `| id | machine | chunk | opened | status | sha |`.
+ *  A row given with five cells (id, chunk, opened, status, sha) is on machine L. */
 function ledger(work, rows) {
   const p = path.join(work, 'exo_memory', 'loop', 'LAP.md');
   fs.mkdirSync(path.dirname(p), { recursive: true });
-  fs.writeFileSync(p, ['# LAP — fixture', '', '- status is the first word.', '', '| id | chunk | opened | status | sha |', '|---|---|---|---|---|',
-    ...rows.map((r) => `| ${r.join(' | ')} |`)].join('\n') + '\n');
+  fs.writeFileSync(p, ['# LAP — fixture', '', '- status is the first word.', '', '| id | machine | chunk | opened | status | sha |', '|---|---|---|---|---|---|',
+    ...rows.map((r) => (r.length === 5 ? [r[0], 'L', ...r.slice(1)] : r)).map((r) => `| ${r.join(' | ')} |`)].join('\n') + '\n');
 }
 
 test('no LAP.md reads null', () => {
@@ -103,4 +104,61 @@ test('lapLine reads "LAP: <id> — <chunk>" in the first 15 lines only, and noth
   assert.strictEqual(lapLine('OVERLAP: L306 — no\nthe LAP: L306 — inside a sentence'), null);
   assert.strictEqual(lapLine(''), null);
   assert.strictEqual(lapLine(undefined), null);
+});
+
+// ---- the L306 fix round (the librarian's 05:0x rulings on O's read, exo_memory/librarian/2026-12-06.laptop.md) -------------------
+
+test('F4: lapLine skips a >-quoted LAP line and reads the order\'s own', () => {
+  assert.deepStrictEqual(lapLine('> LAP: L305 — the handoff check\nLAP: L306 — the LAP gate'), { id: 'L306', chunk: 'the LAP gate' });
+  assert.strictEqual(lapLine('  > LAP: L305 — the handoff check\n>LAP: L305'), null);
+});
+
+test('the six columns: id, machine, chunk, opened, status, sha are read from the ledger', () => {
+  const { work } = room();
+  ledger(work, [['L306', 'L', 'the LAP gate', '2026-12-06 04:2x L', 'open', '-']]);
+  assert.deepStrictEqual(openLap(work, 'L'), { id: 'L306', chunk: 'the LAP gate', opened: '2026-12-06 04:2x L' });
+  assert.deepStrictEqual(parseLaps(fs.readFileSync(path.join(work, 'exo_memory', 'loop', 'LAP.md'), 'utf8')),
+    [{ id: 'L306', machine: 'L', chunk: 'the LAP gate', opened: '2026-12-06 04:2x L', status: 'open', sha: '' }]);
+  // the columns are found by the header's names: the ledger's earlier five-column shape still reads, on no machine; no table reads none
+  assert.deepStrictEqual(parseLaps('| id | chunk | opened | status | sha |\n|---|---|---|---|---|\n| L305 | the handoff check | 02:31 L | open | - |'),
+    [{ id: 'L305', machine: '', chunk: 'the handoff check', opened: '02:31 L', status: 'open', sha: '' }]);
+  assert.deepStrictEqual(parseLaps('# LAP\n\nno table yet\n'), []);
+});
+
+test('openSet(repoDir, machine) is the newest open row plus every parallel row on that machine; openLap is filtered by machine', () => {
+  const { work } = room();
+  ledger(work, [['L305', 'L', 'the handoff check', '2026-12-06 02:31 L', 'open', '-'], ['L306', 'L', 'the LAP gate', '2026-12-06 04:2x L', 'open', '-'],
+    ['D697', 'D', 'the asset', '2026-12-06 04:40 D', 'open', '-'], ['L307', 'l', 'the four defects', '2026-12-06 05:10 L', 'parallel', '-'],
+    ['L308', '-', 'no machine named', '2026-12-06 05:20 L', 'parallel', '-']]);
+  assert.deepStrictEqual(openSet(work, 'L').map((l) => l.id), ['L306', 'L307', 'L308']);
+  assert.deepStrictEqual(openSet(work, 'D').map((l) => l.id), ['D697', 'L308']);
+  assert.strictEqual(openLap(work, 'L').id, 'L306');
+  assert.strictEqual(openLap(work, 'D').id, 'D697');
+  ledger(work, [['L306', 'L', 'the LAP gate', '2026-12-06 04:2x L', 'open', '-']]);
+  assert.deepStrictEqual(openSet(work, 'D'), []);
+  assert.strictEqual(openLap(work, 'D'), null);
+});
+
+test('handoff-check passes the machine it names: a lap open on the other machine is OK here, two open here are STALE', () => {
+  const { work } = room();
+  ledger(work, [['D697', 'D', 'the asset', '2026-12-06 04:40 D', 'open', '-']]);
+  const shut = hc.checkLap(work, 'L');
+  assert.ok(shut.length === 1 && shut[0].state === 'OK', JSON.stringify(shut));
+  ledger(work, [['L306', 'L', 'the LAP gate', '2026-12-06 04:2x L', 'open', '-'], ['L307', 'L', 'the four defects', '2026-12-06 05:10 L', 'open', '-'],
+    ['D697', 'D', 'the asset', '2026-12-06 05:30 D', 'open', '-'], ['L309', 'L', 'his second lap', '2026-12-06 05:40 L', 'parallel', '-']]);
+  const lines = hc.checkLap(work, 'L');
+  const stale = lines.filter((l) => l.state === 'STALE');
+  assert.ok(stale.length === 1 && /L306, L307\)/.test(stale[0].text) && !stale[0].text.includes('D697'), JSON.stringify(lines));
+  assert.ok(lines.some((l) => l.state === 'OWED' && l.text.startsWith('L307 ')), JSON.stringify(lines));
+  assert.ok(lines.some((l) => l.state === 'OWED' && /^L309 his second lap parallel since 2026-12-06 05:40 L/.test(l.text)), JSON.stringify(lines));
+  assert.strictEqual(lines.filter((l) => l.state === 'OWED').length, 2, JSON.stringify(lines));
+  const env = { m: process.env.CONSONANCE_MACHINE, d: process.env.CONSONANCE_DATA };
+  try {
+    process.env.CONSONANCE_DATA = mkdtemp('lap-open-data-');
+    process.env.CONSONANCE_MACHINE = 'D';
+    const lap = hc.run({ repo: work, fast: true, exe: '' }).lines.filter((l) => l.check === 'lap');
+    assert.ok(lap.length === 1 && lap[0].state === 'OWED' && lap[0].text.startsWith('D697 '), JSON.stringify(lap));
+  } finally {
+    for (const [k, v] of [['CONSONANCE_MACHINE', env.m], ['CONSONANCE_DATA', env.d]]) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
+  }
 });
