@@ -58,3 +58,13 @@ primer (BOOT principles, the curated auditor, review_convergence_2026-12-06.md, 
   (:15670-15681), N = the seat's next turn end, capped at 600 s. Inferred: the peer wrapper still contains the opening it looks for; the
   first post after the restart proves it before the check may block.
 - The cost it names: with no Esc at all, a STOP cannot interrupt a running tool (a push, a build). His yes is needed for that trade.
+
+## Second pass, adversary (06:3x; `node C:/consonance-scratch/agent-native-adversary/esc.js`)
+- 7 Esc events since the 08:21Z restart (A 3, B 3, C 1). 2 cut a running tool (A 10:33:19 a node --test run; A 12:11:21 a sed edit);
+  5 cut only text. Each cut tool is recorded as "The user doesn't want to proceed with this tool use": a refusal in his name.
+- Inferred cost per cut: one or two redone calls, 0.15-0.75M cache-read tokens. Small at 2 per 4 h; the stronger case for no-Esc is
+  the refusal in his name, and not cutting tools at all.
+- BLOCKING for the build: a long tool never reaches a boundary (post natively; not seen in 30 s with a tool running → ask the chair
+  whether to Esc; a STOP keeps the Esc). An idle interactive seat starting a turn on a native message was never checked: one live row.
+- FYI: a seat rule line that a native message headed [chair:MAIN] is the room's order; count any order questioned as a peer's.
+- NIT: stamp each order with an id; a seat skips an id it already acted on (also defeats the duplicate-drop window).
