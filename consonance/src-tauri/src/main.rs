@@ -13760,11 +13760,19 @@ impl Inbox {
     /// dialog hold: it saw one, and the head of the queue had not. That is the one board row a hold gets; every later tick of the
     /// same hold returns None, and a reading without a dialog ends the hold.
     fn note_reading(&self, pane: &str, c: Composer) -> Option<Dialog> {
+        self.note_reading_at(pane, c, Instant::now())
+    }
+    /// `note_reading`, at `now`. When a reading without a dialog ends a hold, each message the dialog held starts its bounded
+    /// wait again from `now`, so a message held behind a long dialog gets its whole bound after the dialog closes.
+    fn note_reading_at(&self, pane: &str, c: Composer, now: Instant) -> Option<Dialog> {
         let mut m = self.0.lock().ok()?;
         let q = m.get_mut(pane)?;
         let begins = c.dialog().filter(|_| q.front().is_some_and(|h| !h.in_dialog));
         for it in q.iter_mut() {
             it.reads.note(c);
+            if it.in_dialog && c.dialog().is_none() {
+                it.wait_from = now;
+            }
             it.in_dialog = c.dialog().is_some();
         }
         begins
@@ -26776,13 +26784,59 @@ mod inbox_tests {
         }
     }
 
+    /// With the gate switched off a dialog STILL holds, unlike his draft: a dialog's answer is a decision, a draft is only text. A
+    /// paste at the switch's 0 would land in the dialog, and its Enter would pick the selected choice in his name. A STOP sends no
+    /// Esc into one either.
     #[test]
     fn a_dialog_holds_even_with_the_idle_gate_switched_off() {
         for (what, r, t) in dialogs() {
+            let c = composer_state(&r, &t);
+            let idle = pane_idle_for_delivery(&r, &t, QUIET);
             for gate in GATES {
-                assert!(!drain_writes(&r, &t, gate, Duration::ZERO, false), "{what}: {gate:?}, gate off");
+                assert!(!drain_writes(&r, &t, gate, PAST_THE_BOUND, false), "{what}: {gate:?}, gate off: written into it");
+                assert_eq!(interrupt_decision(gate, c, idle, false), Interrupt::WaitForDialog, "{what}: {gate:?}, gate off: a STOP");
             }
         }
+    }
+
+    /// With the gate switched on, nothing changed: every dialog kind holds, at the door, in the drain and for a STOP.
+    #[test]
+    fn with_the_idle_gate_switched_on_a_dialog_still_holds() {
+        for (what, r, t) in dialogs() {
+            let c = composer_state(&r, &t);
+            let idle = pane_idle_for_delivery(&r, &t, QUIET);
+            assert!(dialog_holds(Some(c)), "{what}: no hold with the gate on");
+            for gate in GATES {
+                assert!(!drain_writes(&r, &t, gate, PAST_THE_BOUND, true), "{what}: {gate:?}, gate on: written");
+                assert_eq!(interrupt_decision(gate, c, idle, true), Interrupt::WaitForDialog, "{what}: {gate:?}, gate on: a STOP");
+            }
+        }
+    }
+
+    /// A message held behind a dialog gets its whole bound after the dialog closes, not what the dialog left of it. Only a message
+    /// the dialog held is given a fresh bound.
+    #[test]
+    fn a_message_held_behind_a_dialog_gets_a_fresh_bound_when_it_closes() {
+        let open = composer_state(&permission_prompt(), &permission_prompt());
+        let busy = busy_no_dialog_wide();
+        let closed = composer_state(&busy, &busy);
+        assert_eq!(closed.dialog(), None, "the control screen shows no dialog");
+        let (t0, closes) = (Instant::now(), Duration::from_secs(230));
+        let inbox = Inbox::new();
+        inbox.push("p", "a ring".into(), "a ring".into(), t0);
+        inbox.note_reading_at("p", open, t0);
+        inbox.note_reading_at("p", open, t0 + closes / 2);
+        assert!(inbox.take_ready("p", PaneGate::Stale, false, false, t0 + closes, true).is_none(), "written while the dialog is open");
+        inbox.note_reading_at("p", closed, t0 + closes);
+        let after = |s: u64| inbox.take_ready("p", PaneGate::Stale, false, false, t0 + closes + Duration::from_secs(s), true);
+        assert!(after(20).is_none(), "forced 20 s after the dialog closed, on the bound the dialog spent");
+        let forced = after(MAX_HOLD_MS / 1000).and_then(|(_, _, f)| f);
+        assert_eq!(forced, Some(Forced::NoUsableSignal), "the fresh bound still ends");
+        let never_held = Inbox::new();
+        never_held.push("p", "a ring".into(), "a ring".into(), t0);
+        never_held.note_reading_at("p", closed, t0 + closes);
+        let f = never_held.take_ready("p", PaneGate::Stale, false, false, t0 + closes + Duration::from_secs(20), true).and_then(|(_, _, f)| f);
+        assert_eq!(f, Some(Forced::NoUsableSignal), "a message no dialog held keeps the bound it had");
     }
 
     #[test]
