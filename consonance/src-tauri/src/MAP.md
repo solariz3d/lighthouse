@@ -193,8 +193,9 @@ the answer to a specific failure, and the comment above the function usually nam
 
 - `consonance/hooks/dispatch-gate.js` and `dispatch-gate.test.js`: the `PreToolUse` hook on `chair_inject` and `call_chair` that questions a
   dispatch citing no commit or path (print mode by default), and since L306 the lap rule for `chair_inject` orders (`lapDecision`, the pure rule;
-  `lapCheck`, `isStopOrder`). An order naming a lap other than the open one is DENIED with the reason. No `LAP:` line, no lap open, or a
-  STOP, HOLD or `[interrupt]` naming another lap is a warning on `systemMessage`. The reader, `consonance/tools/lap-open.js`, is loaded from the
-  room the gate resolves (`repoRoot`), never beside the installed copy or from the cwd; when it cannot load, every order carries "LAP gate off:
-  cannot load lap-open.js (<path>)". The ledger row is `<data>/dispatch-gate.jsonl` (`lap`, `lap_rule`; outcome `denied`). Registration is
+  `lapCheck`, `isStopOrder`, `headLap`, `machineTag`). An order's lap is its `LAP:` line, else the id at its head (`Lnnn (X):`, `Lnnn same
+  lap:`, `Lnnn:`; L or D). An order naming a lap outside this machine's open set (`openSet(repo, machine)`) is DENIED with the reason, also
+  when no lap is open. An order naming no lap, or a STOP, HOLD or `[interrupt]` naming another lap, is a warning on `systemMessage`. The reader,
+  `consonance/tools/lap-open.js`, is loaded from the room the gate resolves (`repoRoot`), never beside the installed copy or from the cwd; when
+  it cannot load or has no `openSet`, every order carries "LAP gate off: cannot load lap-open.js (<path>)". The ledger row is `<data>/dispatch-gate.jsonl` (`lap`, `lap_rule`; outcome `denied`). Registration is
   `dev/shell/install.ps1` (`-Only dispatch-gate.js`).
