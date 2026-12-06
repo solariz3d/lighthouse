@@ -20,3 +20,9 @@
 - L296 runs as parallel pieces (his 13:57 "bang through more", librarian/2026-12-05.md:40): B+E car16/15/17 then the v0.12.0 probe via inputs (O's inp1); C the drift targets and per-lap variance; P the difficulty slider and its scoring; A L-S2 onto D, then the N2-3 and TH lines.
 - AC on D whenever the work wants it (his 13:58/14:00, librarian/2026-12-05.md 14:00, 43324541f). The gates stay. Lap data stays on C:, each run records only the channels its scoring needs, and it goes to L by private release at 22:45.
 - LAST, only if the L296 queue empties: refine the launcher plan, then plan and research the track builder, a T-180 skin maker, a track texture maker and apron-underside details in it. Plan and research only, no build. See briefs/t180_home_launcher.md; the look is the builder's own themes.
+
+## Carry for the 12-06 restart (his "also go", 10:56, D)
+- D698 is landed (origin 0888bc1a3) and filed. After the wake: re-read .chair-token. D699 (the track builder; his "i just need to hurry on the t-180") opens when the librarian's MAP arrives. His 10:45 shape (librarian/2026-12-06.md 10:48): the librarian maps before, the CHAIR reasons and divides, the librarian reads landings and gives the all-clear; no read of the split.
+- D699's ruling stands (librarian 10:41): route c then a. Item 2 is the L-S4 crest, offline on v5e. car14-17 and case Z are on L only, and L pushes them by private release (OWED).
+- The room lap from 10:48 (the split into BUILDING.md, peer level, one loop drawing, the lap rule line) comes after D699, unless he says otherwise.
+- My miss of 09:49: I dispatched new work over the handoff's "D must apply, in order (before any new work)". Read a handoff's pick-up section before opening any lap.
