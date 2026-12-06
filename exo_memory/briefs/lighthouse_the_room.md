@@ -675,3 +675,5 @@ carry it, so this brief does.
 - **2026-12-06 02:52 (L), his terms:** "a lap to me is a substanstial chunk of a project, not just output going around in a circle ... we beed to take one "lap", one substanstial chunk of the project, and create little mini laps out of it breaking down the one chunk for the panes to work through." LAP = one chunk, one open at a time; MINI LAPS = its pieces across the panes.
 
 - 2026-12-06 05:04 L, his: "so all lighthouse work must be done before the next restart, no more restarting again"
+
+- 2026-12-06 05:17 L, his: "gah, 5 hours of buullshit when we should have been doing track builder, please man lets get this right"
