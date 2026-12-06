@@ -2410,3 +2410,8 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 - finding: E's 95 mutants each change behaviour, and E's 8 kill rows test the gates' behaviour, not anchor text. But E's list leaves gate lines unmutated, and A and B rows pin neither the reader's openSet nor its isOpen: a reader mutant that keeps lap-open.test.js green reaches no harness. Wrong if an added A, B or reader mutant on the lines named in the hand-back §4-5 is caught by the existing rows at E's final head
 - evidence: `C:/consonance-scratch/c-l306/readE/probe1.out` applied 28 / caught 14 / NOT APPLIED 1 (gate probes A1, A5-A7, B8-B11 and reader probes C2, C3, C5-C8 survive); E's survivor 18 checked real (`readE/s18.js`: `"..."` passes under the mutant)
 - hand-back: `exo_memory/handback/p-l306-readE-C_2026-12-06.md`
+
+## 2026-12-06 L306 (L): the reader's last round, F10 and F11 (and B3, kept as a NIT)
+- finding: in lap-open.js a status the ledger does not define now opens nothing and is exported as a fault, ledgerFaults(repoDir, machine) -> [{ id, machine, word, row }], and lapLine skips fenced lines. Wrong if, once landed and installed, a LAP.md row with a misspelt status admits its lap or shuts the open one, or a fenced example LAP line is read as a packet's or order's lap
+- evidence: c-l306-reader 1966d0372; lap-open.test.js 15/15 with F10, F11 and the amended GUARD red first (`C:/consonance-scratch/c-l306/f10-red.full`); mutants applied 46 / caught 45 / NOT APPLIED 1 (`c-l306/mut4.out`), the two re-run on the final code applied 2 / caught 2 / NOT APPLIED 0 (`c-l306/mut4b.out`)
+- hand-back: `exo_memory/handback/p-l306-reader-C_2026-12-06.md` §7
