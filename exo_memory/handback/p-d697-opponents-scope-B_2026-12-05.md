@@ -323,3 +323,45 @@ The car: O's inp1o-ls4, sha list 2e71cc52adf9b33c.
   - A cap for the hub route set from his wheel angles, not his column, would let the lane steer about 4× harder.
 - That is a parameter of the shared law by route, not a new law. It is registered before any change.
 - **The hub gives 17°/s per 0.3 at 80 km/h (H1′).** The lap's failure was the cap in the lane, not the module.
+
+## 11. H3b registered before it runs: the hub route's cap from his wheel angles, and the μ·Fz clamp (the chair's 02:04:01Z order)
+
+**Two parameters of the shared law, for the hub route only:**
+- **(a) The cap from his wheel angles.** Law v5b: `C:\consonance-scratch\b-d697\follow\t180_inp_controller.lua`, sha256
+  996e7c82ad5c85de (v5 kept as `.v5.lua`, 9498b1bf).
+  - On the hub route the cap is min(1, 4 × the column cap(v)): 0.4 at or below 90 km/h (δ 3.6°, his fronts' 3.7-3.9° at a
+    30-70° column, steer-B §2), 0.70 at 105, 0.85 at 112.5, and 1.0 (δ 9°, his 8.1-8.7° at full column) from 120 km/h.
+  - The route is the hub when the car is not car 0 and its data holds `t180_hubsteer.lua`, the writer's own rule for loading it.
+    Car 0 keeps the column cap.
+  - Nothing else in v5 changes.
+- **(b) The clamp.** Hub module v3: `C:\consonance-scratch\b-d697\follow\t180_hubsteer.lua`, sha256 bd6d347599dda609 (v2 kept as
+  `.v2.lua`, b22d5d54).
+  - Each wheel's force is clamped to μ(Fz)·Fz.
+  - Turned-minus-straight reaches up to 2μFz when the two slips sit on opposite sides (H1′ 4,999 N, H3 5,316 N).
+
+**Offline:**
+- `followtest.lua` (f7a81cbb8eb07d83) → `followtest_v5b.out` (7ebeeac2c581d77f): **24 passed, 0 failed.**
+  - **T15:** the hub route's cap at eight speeds is exact.
+  - **T15b:** car 0 keeps the column cap with the module in its data.
+  - **T16:** the hub route from 18 m off, median 0.08 m, p95 0.25 m, never over its cap.
+  - **T16p:** the pit exit from box 0 merges, never further off the pit line than its 6.27 m start. All earlier rows hold.
+  - **Correction, before commit:** my first T15 expected 0.8 at 105 km/h and 1.0 at 112.5. Those were my arithmetic, not the code's
+    (4 × 0.175 = 0.70, 4 × 0.2125 = 0.85; 1.0 from 120). The controller's comment said "about 112" and now says 120. My first T16p
+    label said "under 4 m" over a check of < 7; label and check now both say ≤ 6.3 m.
+- `hubtest2.lua` (9f7925553dd12b04) → `hubtest3.out` (136094d785c04224): **11 passed, 1 failed.**
+  - **H4c:** with slips on opposite sides, v3 holds |F| to μFz = 3,951 N where v2 gives 6,642 N.
+  - The 60 m/s no-aero plant row stays red, as named in §8.
+- **Seeded faults** (`mut5b.js` 0ce2f859de7ce06e → `mut5b.out` 9980f6f8eeace77d): **applied 2 / caught 2 / NOT APPLIED 0.**
+  - The multiplier set to 1 fails T15 **and T16p**: with the column cap the hub drifts past its start in the lane, H3 reproduced
+    offline.
+  - The clamp removed fails H4c.
+
+**Registered for H3b** (O's build: inp1o-ls4 with law v5b and hub v3; the AI slot on L-S4 from its pit box):
+- **F1:** GREEN, as H3.
+- **F2:** GREEN.
+- **F3:** under its bars (median < 3 m, p95 < 10 m). The lane's δ is now 3.6°, not 0.9°.
+- **F4:** read; the bar is 80%.
+- **H4:** the logged maxForce at most μ·Fz of the most loaded front wheel, about 4-6 kN with load transfer and downforce.
+- **The unwelcome outcome, named:** "the larger cap overdrives at speed: from 120 km/h a δ up to 9° spins the car, and the guard
+  parks it (yaw over 2.4 rad/s for 1.5 s); or the lane still drifts because the hub cannot pull 3.6° worth of force at pit speed."
+- **The first thing I'll read:** every park and its reason, the yaw against the asked yaw, and the steer against its cap in the lane.
