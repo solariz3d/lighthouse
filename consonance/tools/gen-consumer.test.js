@@ -1961,7 +1961,7 @@ test('D454: the workshop tools added since 0.1.1 are withheld with a reason, jan
     'shelf-reach-score.test.js', 'worktree-sweep.js', 'worktree-sweep.test.js'].map((n) => T + n);
   const PRODUCT = ['consonance/hooks/claim-check.js', 'consonance/hooks/claim-check.test.js', 'consonance/hooks/gate-mode.test.js',
     'consonance/hooks/release-chime.js', 'consonance/hooks/release-chime.test.js', 'consonance/src-tauri/src/priority.rs',
-    'consonance/src-tauri/src/test_scratch.rs', T + 'heavy-run.mutants.js', T + 'janitor.js', T + 'janitor.mutants.js', T + 'janitor.test.js',
+    'consonance/src-tauri/src/test_scratch.rs', T + 'janitor.js', T + 'janitor.mutants.js', T + 'janitor.test.js',
     T + 'leftovers.js', T + 'leftovers.test.js', T + 'scratch.js', T + 'scratch.test.js', 'consonance/ui/inject-submit.test.js',
     'consonance/ui/pane-letter.test.js', 'dev/shell/hooks/digest-repair.test.js', 'dev/shell/hooks/session-start-light.test.js'];
   const ships = new Set(G.collect().filter((f) => !G.EXCLUDE[f.from]).map((f) => f.from));
