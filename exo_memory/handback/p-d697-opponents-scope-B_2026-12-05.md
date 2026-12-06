@@ -619,8 +619,10 @@ The move matched H3c's start (dist 0.539 m, heading error 1.490°; H3c 0.546, 1.
      the lane starvation of 7c and 7d.
    - The exit logged "merged" at pit row 43 about 14 m off. Then the follower's row jumped (10514 → 6 → 6523) and ran **down** through
      rows 6523 → 6410, with the steer at +1.0 and the offset swinging −34 to +33 m. It parked at 33.83 s, "going backwards".
-   - inferred: after the merge the law locates with no hint (`st.hint = nil`) and found a part of the line far along the lap, so it
-     drove that part backwards. A locate fault for L, not a gain fault.
+   - **[CORRECTED in §17: the merge's hint was not the cause. The locate after the merge found the right part, row 10514. The jump
+     came 1.8 s later, from the full search taken 40.0 m off row 15.]** inferred: after the merge the law locates with no hint
+     (`st.hint = nil`) and found a part of the line far along the lap, so it drove that part backwards. A locate fault for L, not a
+     gain fault.
 
 **Against §15's registered outcomes:**
 - **The falsifier**, "H3d's offset peaks still grow past 150 km/h as in H3c, reaching 9 m or more by 250 km/h": **not fired, and not
@@ -647,5 +649,74 @@ did not grow.
 - The lever in AC is not the gains. It is:
   1. the weave from rest, ±5 m below 150 km/h: the outer law's ω 0.8 at low speed, or the line's curvature term around s 1260-1330;
   2. the crest at rows 1365-1370, which launches his car into the drop at the speed a standing start can reach there;
-  3. the locate after a merge (point 3).
+  3. the locate after a merge (point 3). [CORRECTED in §17: the locate's full search, taken far off the line; fixed offline in v5e.]
 - A start that tests speed must begin past the crest, or with the profile's speed.
+
+## 17. The locate fix (v5e), offline only; and a correction to §16 point 3 (the chair's 02:42:05Z order)
+
+The order: "Fix the locate hint after the merge, TEST-FIRST. Commit it. No run tonight." TIER: check it. No AC was run.
+
+**The cause was not the merge's hint.** I checked it on his car's own profile and pit line before writing the test.
+- `dumppos.js` (1f8d202823be447c) wrote H3d's second start, car 1 from 26.0 to 29.6 s, to `pos_h3d2.tsv` (4639fa6a48dad2a6; it
+  holds coordinates, so it stays on D). `locprobe.lua` (1859d293de4d71cf) ran under LuaJIT on O's inp1r-ls4 `data/` with the car's
+  `t180_profile.lua` (9f62ade547afb38d) → `locprobe.out` (de0afd6c30edf038). It prints rows and distances only.
+- checked (locprobe.out): the profile has 10,534 rows and is closed; the pit line has 62. Pit row 43, the merge, lies on profile row
+  10515 at 0.7 m. After the merge, the locate with no hint gave 10514 (logged at 26.9 s): **the right part of the lap.**
+- checked (locprobe.out): the locate reproduces every logged row from the record. Then, at 28.72 s, the car was **40.0 m off its window
+  around row 15** (it had drifted from 14 m off at the merge). That is over `Profile.FULL_SEARCH_M` (40), so `Profile.locate`
+  searched the whole lap and took **row 6527 at 34.4 m**, a far part of the lap that passes nearer than the car's own. The law then
+  followed that part backwards (6523 → 6410) and parked "going backwards".
+- So §16's point 3 ("after the merge the law locates with no hint and found a part of the line far along the lap") is wrong. The
+  chair's order repeated it. **The fault is the full-search fallback, taken by a car far off its own part, 1.8 s after the merge.**
+  I fixed that fault, not the merge's hint, which was harmless here.
+
+**The fix, v5e** (`follow/t180_inp_controller.lua`, sha256 **51e718f63f76254b**, copy `.v5e.lua`; v5d is 6a8b592b28fe08e1).
+- In `place()` only; the shared `t180_profile.lua` is not touched. When the locate has a hint and its answer lies more than the window
+  (BACK_ROWS + AHEAD_ROWS = 35 rows) from it, the answer came from the full search.
+- The law takes that far answer only when the car is on it: within the new `RELOCATE_M` (10 m) and not moving against its direction.
+  Otherwise it keeps the window's answer: it re-runs `Profile.locate` with `FULL_SEARCH_M` raised for that one call and restored after.
+  It logs "kept its place at row … ; a far part of the lap at row … was not taken" once for each spell.
+- A car that stays far off its own part is then parked by the stuck guard's "off the line" (over 30 m for 2 s), not driven along
+  another part. inferred, not run: on H3d's second start v5e would have kept row 15 at 28.72 s (34.4 m is over 10 m, and the car was
+  moving against row 6527) and parked "off the line" about 2 s later.
+- The merge itself is unchanged (`st.hint = nil`). Its full search is the first locate after the pit exit and lands where the car is;
+  the guard above applies only to a locate that has a hint.
+
+**Test first** (`follow/followtest.lua`, e1ea53c99fedd1d5). It uses a hairpin fixture built in the test: straight A along +x at z 0, and
+straight B back along −x at z 70. The car drives 1 s on A at x 200, the hint settles on row 200, and then the car is put at:
+
+| row | the car put at | wants | v5d (`followtest_t20red.out`, cdf6ba1340c80614) | v5e (`followtest_v5e.out`, 529f6e1f2694149f) |
+|---|---|---|---|---|
+| T20 | 41 m off A (29 m from B), against B, 129 km/h: H3d's shape | stays on A | **FAIL**, row 1109 (on B) | PASS, row 200 |
+| T20b | on B, moving along it | moves to B | PASS, 1109 | PASS, 1109 |
+| T20c | on B, at rest | moves to B | PASS, 1109 | PASS, 1109 |
+| T20d | 3 m from B, against it | stays on A | **FAIL**, 1109 | PASS, 200 |
+| T20e | 25 m from B, along it | stays on A | **FAIL**, 1109 | PASS, 200 |
+
+- checked: v5d 35 passed, 3 failed; v5e **38 passed, 0 failed**. Rows T1-T19 in `followtest_v5e.out` are byte-equal to
+  `followtest_v5d.out` except T6, whose error text quotes a line number one higher (the new constant).
+- My first T20 put the car 40 m off A. It passed on v5d: at exactly 40 m the full search does not run (it needs over 40 m; H3d's
+  window answer was 40.0 m, just over). I moved it to 41 m before any fix; the red run above is that one.
+- Tier "check it": `mut5d.js` was not run. Its four anchors each still appear exactly once in v5e (checked with a count in node).
+  T20d covers the direction condition alone, and T20e the distance condition alone.
+
+**What L carries from this** (folded into the L handoff):
+- v5e is in b-d697's release (the manifest below). **O's built car inp1r-ls4 still carries v5d**, and no car with v5e has been built
+  or run.
+- The drift that put the car 40 m off is unchanged. The pit exit ran at the hub's 0.4 cap and drifted to −10.3 m at 60 km/h, then
+  14 → 40 m off after the merge. That is the lane starvation of 7c and 7d (§16 point 3).
+
+**The crest, read for L's first item** (`crestprobe.lua` 79b16481fa8a6c1c → `crestprobe.out` edf5ceb59b934de6, on the same profile):
+- checked: rows 1355-1380 are **not air rows** (air 0 on every one; the lap has 512 air rows of 10,534). The profile asks 715.8-722.3
+  km/h there with floor 0. `Profile.lipAhead` from row 1260 finds no lip within 200 m.
+- checked: the line's rise per row falls from +0.21 m (row 1355) to −0.15 m (row 1380).
+- inferred: that is a crest of about 70 m vertical radius (0.36 of grade change over 25 m). The follower's flight code
+  (`inFlight`, from `profile.air`) and D693's lip work (`lipAhead`) both read air rows, so neither knows this crest. The car met it
+  as ground and left it as a jump.
+
+The release, re-staged: `C:\consonance-scratch\b-d697-release\`, 249 files listed, 2.5 MB. MANIFEST.txt sha256 **e8e52b1cfde9174e**
+(it was 298f8df8de159238).
+- The 8 files added: `follow/crestprobe.lua`, `crestprobe.out`, `dumppos.js`, `followtest_t20red.out`, `followtest_v5e.out`,
+  `locprobe.lua`, `locprobe.out`, `t180_inp_controller.v5e.lua`.
+- The 3 changed: `README.md`, `follow/followtest.lua`, `follow/t180_inp_controller.lua`.
+- checked: `sha256sum -c MANIFEST.txt` → all OK; keycheck on the added and changed files → HITS outside the key: 0.
