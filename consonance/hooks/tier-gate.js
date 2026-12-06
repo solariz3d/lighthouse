@@ -262,7 +262,7 @@ function decide(text, { name } = {}) {
 // be loaded, has no openSet or lapLine, or throws: the gate is never silently absent. The room is repoRoot() (FERRY_REPO, else room_path), never
 // the pane's cwd; the machine is CONSONANCE_MACHINE, else machine_tag, else none, never the host name. With none, C's openSet reads each
 // machine's newest open row plus every parallel row (F12): not "fail closed" both ways, since an untagged seat admits the other machine's open
-// lap too; the refusal says the read was room-wide (B3). F10: while C's ledgerFaults reports a row whose status the ledger does not define,
+// lap too; the refusal says the read was room-wide (B3). F10: while C's ledgerFaults(repoDir, machine) reports a row whose status the ledger does not define,
 // every lap is refused, naming the row and the word, so a typo cannot open a lap.
 const LAP_SINCE = '2026-12-06';
 const PARALLEL_FORM = 'PARALLEL: "<his words>" (<YYYY-MM-DD>, <the path that records them>)';
@@ -301,7 +301,7 @@ function parallelLine(lines) {
  * The lap rule. text: the packet as it would be; name: its file name; set: openSet's answer (the open rows here, [{ id, status, chunk }]);
  * lapLine: C's reader; prior: the packet's text before this write (null for a new packet); machine: the machine the set was read for, null when
  * none is set (the set is then each machine's newest open row plus every parallel row, and the refusal says so; B3, F12), omitted when not
- * said; faults: the ledger's fault rows ([{ id, status }], F10), each refusing every lap. Returns { decision: 'allow' | 'deny', reason?, lap?,
+ * said; faults: ledgerFaults's answer ([{ id, machine, word, row }], F10), each refusing every lap. Returns { decision: 'allow' | 'deny', reason?, lap?,
  * why? }. Pure.
  */
 function decideLap(text, { name, set, lapLine, prior, machine, faults } = {}) {
@@ -314,7 +314,7 @@ function decideLap(text, { name, set, lapLine, prior, machine, faults } = {}) {
     + (machine === null ? ' (no machine set: CONSONANCE_MACHINE or machine_tag; read room-wide)' : '');
   if (!lap) return refuse(`It has no LAP line in its first ${TOP_LINES} lines. Add one near the top, naming the lap it is a piece of:\n  LAP: <id> — <the chunk>\nNow ${openSays}.`);
   const bad = Array.isArray(faults) ? faults : [];
-  if (bad.length) return refuse(`LAP.md has a fault: ${bad.map((f) => (f.id ? `row ${f.id} has the status "${f.status}", a word the ledger does not define (open, parallel, landed, dropped)` : `a row with no id${f.status ? ` (status "${f.status}")` : ''}`)).join('; ')}. Every lap is refused until the row is fixed, so a broken row opens nothing (F10).`);
+  if (bad.length) return refuse(`LAP.md has a fault: ${bad.map((f) => (f.id ? `row ${f.id} has the status "${f.word}", a word the ledger does not define (open, parallel, landed, dropped)` : `a row with no id${f.word ? ` (status "${f.word}")` : ''}`)).join('; ')}. Every lap is refused until the row is fixed, so a broken row opens nothing (F10).`);
   const was = prior == null ? null : lapLine(String(prior));
   if (was && sameLap(was.id, lap.id)) return { decision: 'allow', lap: lap.id, why: 'lap id unchanged' };
   const row = open.find((r) => sameLap(r.id, lap.id));
@@ -426,11 +426,11 @@ function lapState() {
     const machine = machineTag();
     const set = mod.openSet(room, machine);
     if (!Array.isArray(set)) throw new Error('openSet returned no list');
-    const faults = mod.ledgerFaults(room);
+    const faults = mod.ledgerFaults(room, machine);
     if (!Array.isArray(faults)) throw new Error('ledgerFaults returned no list');
     // a row with no id is a ledger fault, as the dispatch gate reads it (C's read of E, §4): it refuses every lap rather than turning the rule off
     const noId = set.filter((r) => !r || typeof r.id !== 'string' || !r.id.trim());
-    LAP_STATE = { set: set.filter((r) => !noId.includes(r)), machine, faults: faults.concat(noId.map((r) => ({ id: null, status: r && r.status != null ? String(r.status) : '' }))), lapLine: mod.lapLine };
+    LAP_STATE = { set: set.filter((r) => !noId.includes(r)), machine, faults: faults.concat(noId.map((r) => ({ id: null, machine: r && r.machine, word: r && r.status != null ? String(r.status) : '', row: r }))), lapLine: mod.lapLine };
   } catch (e) {
     LAP_STATE = { error: String(e && e.message || e).slice(0, 160), off: `LAP gate off: lap-open.js could not read the open lap (${file})` };
   }

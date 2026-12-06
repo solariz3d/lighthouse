@@ -373,8 +373,10 @@ function stubLapOpen() {
     const newest = new Set(machines.map((m) => open.filter((r) => r.machine.toLowerCase() === m).pop()).filter(Boolean));
     return mine.filter((r) => newest.has(r) || r.status === 'parallel');
   };
-  // F10 (O's read §7.4, ordered 11:59Z): the rows whose status the ledger does not define. STUBBED under the name ledgerFaults until C rings its own.
-  const ledgerFaults = (dir) => rows(dir).filter((r) => !['open', 'parallel', 'landed', 'dropped'].includes(r.status)).map((r) => ({ id: r.id, status: r.status }));
+  // F10 (O's read §7.4): C's ledgerFaults(repoDir, machine), final at c-l306-reader 1966d0372: this machine's rows whose status the ledger does
+  // not define, as [{ id, machine, word, row }]
+  const ledgerFaults = (dir, machine) => rows(dir).filter((r) => (!machine || r.machine.toLowerCase() === String(machine).toLowerCase()) && !['open', 'parallel', 'landed', 'dropped'].includes(r.status))
+    .map((r) => ({ id: r.id, machine: r.machine, word: r.status, row: r }));
   const lapLine = (text) => {
     for (const l of String(text).split(/\r?\n/).slice(0, 15)) {
       const m = /^\s*(?:[-*]\s+)?(?:\*\*)?LAP:(?:\*\*)?\s+([A-Za-z]+\d+[A-Za-z0-9]*)(?:\s*(?:—|–|--|:|-)\s*(.*?))?\s*$/.exec(l);
@@ -678,7 +680,7 @@ test('B6: fences pair by kind: a ``` fence is not closed by ~~~ (nor ~~~ by ```)
 
 // ── F10 (O's fix-round read §7.4, ordered 11:59Z): a ledger fault refuses every lap, naming the row and the bad word ──────────────────
 test('F10: while the reader reports a ledger fault (a status the ledger does not define), every lap id is refused, naming the row and the word', () => {
-  const faults = [{ id: 'L307', status: 'paralel' }];
+  const faults = [{ id: 'L307', machine: 'L', word: 'paralel', row: {} }];
   for (const id of ['L306', 'L307']) {
     const d = G.decideLap(lapPacket(`LAP: ${id} — x`), { name: LAP_NAME, set: [L306, { ...L306, id: 'L307', status: 'paralel' }], lapLine: LO.lapLine, prior: null, faults });
     assert.strictEqual(d.decision, 'deny', id);
@@ -716,4 +718,21 @@ test('A6: his words may hold " (date, path)"; the last one on the line closes th
   const set = [L306, L308_PARALLEL];
   const line = 'PARALLEL: "as I said before (2026-12-05, exo_memory/librarian/2026-12-05.md), run them beside it" (2026-12-06, exo_memory/librarian/2026-12-06.laptop.md)';
   assert.strictEqual(lapDecide(lapPacket('LAP: L308 — the 13 old branches', line), set).decision, 'allow');
+});
+
+// Restored: written with their code before the convergence rule (12:11:19Z; the code applied at 06:11:13 local), so they stay with it.
+test('A7: the second-lap hint names the row whose status is open, not the first row of the set', () => {
+  for (const set of [[L308_PARALLEL, L306], [L306, L308_PARALLEL]]) {
+    const d = lapDecide(lapPacket('LAP: L309 — another chunk'), set);
+    assert.strictEqual(d.decision, 'deny');
+    assert.match(d.reason, /\(write LAP: L306\)/, set.map((r) => r.id).join(','));
+  }
+});
+
+test('a row with no id is a ledger fault: every lap is refused, as the dispatch gate refuses (C §4)', () => {
+  const r = lapRoom(OPEN_306);
+  fs.writeFileSync(path.join(r.root, 'consonance', 'tools', 'lap-open.js'), `'use strict';\nconst s = (${stubLapOpen.toString()})();\nmodule.exports = { lapLine: s.lapLine, ledgerFaults: () => [], openSet: () => [{ id: 'L306', status: 'open' }, { status: 'open', chunk: 'no id' }] };\n`);
+  const out = runHookAt({ tool_name: 'Write', tool_input: { file_path: path.join(r.loop, LAP_NAME), content: lapPacket('LAP: L306 — x') } }, r);
+  assert.ok(denied(out), 'fails closed');
+  assert.match(out.hookSpecificOutput.permissionDecisionReason, /a row with no id/);
 });
