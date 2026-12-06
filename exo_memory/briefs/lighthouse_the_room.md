@@ -677,3 +677,5 @@ carry it, so this brief does.
 - 2026-12-06 05:04 L, his: "so all lighthouse work must be done before the next restart, no more restarting again"
 
 - 2026-12-06 05:17 L, his: "gah, 5 hours of buullshit when we should have been doing track builder, please man lets get this right"
+
+- 2026-12-06 05:39 L, his: "not the shortest path, do all the lighthouse work, no shortcuts"
