@@ -460,3 +460,47 @@ the landing after the bump or from downforce at 200 km/h; not separated here. Th
 - **The unwelcome outcome, named:** "without the bump the law still swings: at 150-600 km/h on his banked bends the offset grows past
   10 m with the steer at the 1.0 cap, or the guard parks a spin; or v5c's limited ask leaves the car wide in the bends (a standing
   offset over 3 m)."
+
+## 14. H3c scored: law v5c with hub v3 on the AI slot, started on the line at s 1260 past the pit-exit bump
+
+checked: the run's removed copy carries law v5c (ad2df2ecf711ff20) and hub v3 (bd6d347599dda609). The car is O's inp1q-ls4 (b47d9118…,
+my GO). AC closed with the track byte-equal and acs.exe 0 (`d697-h3c.out`). The record's "moved" at 11.132 s and "move_check" at
+11.633 s; the law restarted on the move, with the car released on the line.
+`scorefollow.js …\p1\h3c\rec --car 1 --log …\h3c-csp.log` → `score_h3c.out` (89164d39b153c347); rows from `dump0.js … 1 2`.
+
+| row | read | verdict |
+|---|---|---|
+| F1 | not registered for H3c (the scorer's "RED" reads the box start before the move) | — |
+| **F2** | 2,157 frames; weight agreeing 89.4, opposing 278.1 | **RED** |
+| **F3** | 2,514 mode-1 ground frames; \|offset\| median **3.14 m**, p95 **5.24 m** | **RED**, by 0.14 m on the median; p95 inside |
+| **F4** | 83 frames, 0% within 10 km/h | **RED** by the rule; inferred an artefact: the car started at rest on a 689 km/h target and was accelerating throughout |
+| H4 | "hubsteer max \|F\| 19156 N" | a magnitude (§13) |
+| park | "stuck (spin or steer runaway) at row 7305, 18.2 m off the line, 187 km/h" (17.46 s) | after leaving the road |
+
+**What the lap did:**
+- **From rest on the line it followed** for 4.5 s: 0 → 238 km/h (11.21-15.66 s).
+  - The offset was −0.0 → −5.3 m (13.23 s) → +5.0 m (15.05 s) → −2.4 m (15.66 s), with the steer smooth at −0.34 to +0.43, never at
+    its cap.
+  - The yaw was under 15°/s to 14 s, then −36 to +98°/s as the speed passed 120-215 km/h.
+  - **This is the first stretch on his real physics, on the AI slot, where the law held the car within about 5 m of its line from a
+    standing start.**
+- **The swing grew with speed:** 5.3, then 5.0, then 9.1 m, with about 2.5 s between peaks, as the speed doubled.
+- **Then off an edge:** at 15.86 s, 245 km/h and 9.1 m off, the record's `ground` reads 59.9 m. The car had left an elevated part of the
+  track with a drop of about 60 m beside it. It tumbled (yaw 550-811°/s, ground 2-67 m) until the guard parked it.
+- **The guard parked a fall, not a road spin.**
+
+**Against §13's registered unwelcome outcome:**
+- "The offset grows past 10 m": the offset reached 9.1 m on the road, then left it. Fired in substance.
+- "With the steer at the 1.0 cap": **not fired.** The steer never passed 0.56 before the edge.
+- "Or the guard parks a spin": fired, on a fall.
+- "Or a standing offset over 3 m": **the median 3.14 m fired it narrowly.**
+
+**What it says, inferred:**
+1. **v5c on the hub route follows his line at low and middle speed.** The swing grows past about 150 km/h.
+   - The hub's yaw per unit steer rises with speed (up to 98°/s at 215 km/h on a steer of −0.31), and the outer law's ω 0.8 with ζ 0.9
+     was set on plants without that growth.
+   - The candidates: ω (or the outer gains) falling with speed, or the inner loop's KP and KI scaled by 1/v. Not taken.
+2. **F3's bars are too loose for his track.** 9 m off was off the road at that place (a 60 m drop). A bar tied to the road's width
+   (the profile's own edges) would read that row correctly. The registered bars stand for this score.
+3. **F4 needs a moving start, or the frames after the car first reaches its target.** A standing start on a 689 km/h target reads 0%
+   whatever the law does.
