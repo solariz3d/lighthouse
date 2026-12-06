@@ -45,3 +45,20 @@ with its sha.
   row, and does B's context fall?
 - The Third Place's fused-sense record (`third_place/2026-12-06.laptop.md`, "02:14" and "02:16"). It is to be planned
   at his word, and is not started.
+
+## Landed on main at 03:14 L (P's L303 landing, `handback/p-l303-landing-P_2026-12-06.md`, pushed 03939d65a / 3e95d70a9)
+D gets all of this at its pull, rebuild and restart (step 1 above; it now carries these as well):
+- **B, newest order wins** (b863b8694): a second chair order to a busy pane cuts in, never during a merge, commit or push; the pane writes a "stopped at:" line.
+- **E, the "interrupted" status** (6d70a34bd): an Esc-ed pane reads "interrupted", not "stale"; the Close X doesn't count it as working.
+- **O, the dialog guard** (fc32b21d9): an open question box holds a delivery even with DELIVER_ONLY_WHEN_IDLE=0; the bound restarts when it closes.
+- **A, items 3 and 4** (186c94731): `ring-status.js` (a pane ring needs STATUS: and an existing hand-back); `launch-hookcheck.js` warns after launch.
+  On L, A registered reply-slot, sources-gate, ask-ending and release-chime to match D, and removed jev-flags. **D: run `dev/shell/install.ps1 -Only ring-status.js,sessionstart-body.js`** after the pull, then `-Check`.
+- **C, the handoff check** (672bc7eca): `node consonance/tools/handoff-check.js` (read only) and `exo_memory/loop/OWED.md`. **D: run it at wake, before any other work**, and read every OWED line.
+- The full Rust set on the landed tip: 1444 passed, the intake row the only red after the §4 fix (P §4).
+
+## Rule from tonight (his terms, 02:52)
+A LAP is one substantial chunk of a project, and only one is open at a time. MINI LAPS are its pieces across the panes. No pane gets its own lap.
+The first lap after the restart is the check that enforces this (a LAP: line, and no second lap while one is unlanded), built as mini laps.
+
+## Old branches the check lists as OWED (13, all before 12-06)
+They are unreviewed and not part of tonight. Each is ruled in OWED.md before any is merged or deleted. None is for D to merge.
