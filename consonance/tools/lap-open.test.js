@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const { mkdtemp } = require('./scratch.js');
-const { openLap, openSet, lapLine, parseLaps } = require('./lap-open.js');
+const { openLap, openSet, lapLine, parseLaps, ledgerFaults } = require('./lap-open.js');
 const hc = require('./handoff-check.js');
 
 function sh(cwd, args) {
@@ -77,12 +77,14 @@ test('two open rows read as the newer one, and handoff-check prints a STALE lap 
   assert.ok(lines.some((l) => l.check === 'lap' && l.state === 'OWED' && l.text.startsWith('L307 ')), JSON.stringify(lines));
 });
 
-test('GUARD: a dropped row is not open, and a status the ledger does not define reads as open', () => {
+// AMENDED (F10, the librarian's 05:5x ruling on O's read §7.4): this row read "a status the ledger does not define reads as open". That let
+// `paralel` open a second lap and shut the real one, so the rule changed: an undefined status opens nothing and is a ledger fault (F10 row below).
+test('GUARD: a dropped row is not open, and a status the ledger does not define is not open either', () => {
   const { work } = room();
   ledger(work, [['L306', 'the LAP gate', '2026-12-06 04:2x L', 'dropped', '-']]);
   assert.strictEqual(openLap(work), null);
   ledger(work, [['L306', 'the LAP gate', '2026-12-06 04:2x L', 'opne', '-']]);
-  assert.strictEqual(openLap(work).id, 'L306');
+  assert.strictEqual(openLap(work), null);
 });
 
 test('handoff-check reads an open lap as OWED with its id, chunk and date, and no open lap as OK', () => {
@@ -137,6 +139,54 @@ test('openSet(repoDir, machine) is the newest open row plus every parallel row o
   ledger(work, [['L306', 'L', 'the LAP gate', '2026-12-06 04:2x L', 'open', '-']]);
   assert.deepStrictEqual(openSet(work, 'D'), []);
   assert.strictEqual(openLap(work, 'D'), null);
+});
+
+// B's read of A, B3 (exo_memory/handback/p-l306-readA-B_2026-12-06.md §3): a seat with no machine refused L's lap because D's row sat lower
+test('openSet with no machine is each machine\'s newest open row plus every parallel row, not the one newest row in the table', () => {
+  const { work } = room();
+  ledger(work, [['L306', 'L', 'the LAP gate', '2026-12-06 04:2x L', 'open', '-'], ['D697', 'D', 'the asset', '2026-12-06 04:40 D', 'open', '-'],
+    ['L307', 'l', 'the four defects', '2026-12-06 05:10 L', 'parallel', '-']]);
+  assert.deepStrictEqual(openSet(work).map((l) => l.id), ['L306', 'D697', 'L307']);
+  // two open on one machine (letters without case) still read as the newer one
+  ledger(work, [['L305', 'L', 'the handoff check', '2026-12-06 02:31 L', 'open', '-'], ['L306', 'l', 'the LAP gate', '2026-12-06 04:2x L', 'open', '-'],
+    ['D697', 'D', 'the asset', '2026-12-06 04:40 D', 'open', '-']]);
+  assert.deepStrictEqual(openSet(work).map((l) => l.id), ['L306', 'D697']);
+  // a row naming no machine binds every machine: the set is the union of what each machine's own openSet reads
+  ledger(work, [['L306', 'L', 'the LAP gate', '2026-12-06 04:2x L', 'open', '-'], ['X900', '-', 'on no machine', '2026-12-06 04:30 L', 'open', '-'],
+    ['D697', 'D', 'the asset', '2026-12-06 04:40 D', 'open', '-']]);
+  assert.deepStrictEqual(openSet(work).map((l) => l.id), ['X900', 'D697']);
+  assert.deepStrictEqual([...openSet(work, 'L'), ...openSet(work, 'D')].map((l) => l.id), ['X900', 'D697']);
+  // GUARD: rows that name no machine at all read as one machine, the newest open row
+  ledger(work, [['L305', '-', 'the handoff check', '2026-12-06 02:31 L', 'open', '-'], ['L306', '', 'the LAP gate', '2026-12-06 04:2x L', 'open', '-']]);
+  assert.deepStrictEqual(openSet(work).map((l) => l.id), ['L306']);
+});
+
+// O's fix-round read §7.4 (exo_memory/handback/p-l306-read-O_2026-12-06.md), ruled 05:5x: F10 and F11
+test('F10: a status the ledger does not define opens nothing, joins no set, and is reported by ledgerFaults with its row and word', () => {
+  const { work } = room();
+  ledger(work, [['L306', 'L', 'the LAP gate', '2026-12-06 04:2x L', 'open', '-'], ['L307', 'L', 'his second lap', '2026-12-06 05:40 L', 'paralel', '-'],
+    ['D697', 'D', 'the asset', '2026-12-06 04:40 D', 'opne', '-']]);
+  assert.deepStrictEqual(openSet(work, 'L').map((l) => l.id), ['L306']);
+  assert.strictEqual(openLap(work, 'L').id, 'L306');
+  assert.deepStrictEqual(ledgerFaults(work, 'L'), [{ id: 'L307', machine: 'L', word: 'paralel',
+    row: { id: 'L307', machine: 'L', chunk: 'his second lap', opened: '2026-12-06 05:40 L', status: 'paralel', sha: '' } }]);
+  assert.deepStrictEqual(ledgerFaults(work, 'D').map((f) => [f.id, f.word]), [['D697', 'opne']]);
+  assert.deepStrictEqual(ledgerFaults(work).map((f) => f.id), ['L307', 'D697']);
+  assert.deepStrictEqual(openSet(work, 'D'), []);
+  // handoff-check shows the fault beside the open lap, so the typo is seen
+  const lines = hc.checkLap(work, 'L');
+  assert.ok(lines.some((l) => l.check === 'lap' && l.state === 'STALE' && l.text.includes('L307') && l.text.includes('"paralel"')), JSON.stringify(lines));
+  assert.ok(lines.some((l) => l.check === 'lap' && l.state === 'OWED' && l.text.startsWith('L306 ')), JSON.stringify(lines));
+  // GUARD: the four words the ledger defines are no fault, in any case; an empty status is one
+  ledger(work, [['L305', 'L', 'a', '1', 'Landed', '-'], ['L306', 'L', 'b', '2', 'dropped', '-'], ['L307', 'L', 'c', '3', 'PARALLEL', '-'], ['L308', 'L', 'd', '4', 'open', '-'],
+    ['L309', 'L', 'e', '5', '', '-']]);
+  assert.deepStrictEqual(ledgerFaults(work, 'L').map((f) => [f.id, f.word]), [['L309', '']]);
+});
+
+test('F11: lapLine skips a fenced block, as F4 skips a >-quoted line', () => {
+  assert.deepStrictEqual(lapLine('# Packet\n```\nLAP: L306 — an example\n```\nLAP: L307 — the real one'), { id: 'L307', chunk: 'the real one' });
+  assert.deepStrictEqual(lapLine('~~~text\nLAP: L999\n~~~\nLAP: L306 — the LAP gate'), { id: 'L306', chunk: 'the LAP gate' });
+  assert.strictEqual(lapLine('  ```\nLAP: L306 — never closed'), null);
 });
 
 test('handoff-check passes the machine it names: a lap open on the other machine is OK here, two open here are STALE', () => {

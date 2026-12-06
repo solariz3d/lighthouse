@@ -210,8 +210,11 @@ function checkLap(repo, machine) {
   const reader = require('./lap-open.js');
   const laps = reader.openLaps(repo, machine);
   const parallel = reader.openSet(repo, machine).filter((l) => l.status === 'parallel');
-  if (!laps.length && !parallel.length) return [L('OK', 'lap', `no lap open on ${machine || 'any machine'} (exo_memory/loop/LAP.md)`)];
+  const faults = reader.ledgerFaults(repo, machine);
+  if (!laps.length && !parallel.length && !faults.length) return [L('OK', 'lap', `no lap open on ${machine || 'any machine'} (exo_memory/loop/LAP.md)`)];
   const out = [];
+  // F10: a status the ledger does not define opens nothing, so without this line a typo would make its lap vanish from here unseen
+  for (const f of faults) out.push(L('STALE', 'lap', `${f.id}'s status "${f.word}" is not open, parallel, landed or dropped; it opens nothing and the gates refuse while it stands: fix its row in exo_memory/loop/LAP.md`));
   const newest = laps[laps.length - 1];
   if (newest) out.push(L('OWED', 'lap', `${newest.id} ${newest.chunk} open since ${newest.opened}`));
   for (const p of parallel) out.push(L('OWED', 'lap', `${p.id} ${p.chunk} parallel since ${p.opened}`));
