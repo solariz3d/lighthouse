@@ -13646,6 +13646,12 @@ impl Inbox {
         q.push_back(Queued { text, label, queued_at: now, wait_from: now, reads: Reads::default(), in_dialog: false, withdrawn: false, ring_from: None });
         q.len()
     }
+    /// Is the message at the head of this pane's queue a slash command (`native_door::is_command`)? An empty queue is not; a
+    /// lock that cannot be taken answers yes, so the drain holds rather than skips.
+    fn head_is_command(&self, pane: &str) -> bool {
+        let Ok(m) = self.0.lock() else { return true };
+        m.get(pane).and_then(|q| q.front()).is_some_and(|h| native_door::is_command(&h.text))
+    }
     fn depth(&self, pane: &str) -> usize {
         self.0.lock().map(|m| m.get(pane).map_or(0, |q| q.len())).unwrap_or(0)
     }
@@ -13922,6 +13928,13 @@ fn native_skips_wait(pane_id: &str, box_empty: bool) -> bool {
     native_door::skips_turn_wait(native_door::door_open(letter.as_deref(), token), box_empty)
 }
 
+/// What still holds a ring at an open native door with an empty composer: a cut pending on the seat (its inbox waits for the cut,
+/// and a native write would reach the seat mid-compaction), or a slash command (`native_door::is_command`: it is pasted, and a
+/// paste waits for the turn). Asked beside `native_skips_wait` by the door and by the drain. PURE.
+fn native_holds_anyway(cut_pending: bool, command: bool) -> bool {
+    cut_pending || command
+}
+
 /// D694 item 1: what a drain row adds when a ring went through an open native door without waiting for the turn to end.
 const NATIVE_NO_WAIT: &str = " [native door: the end of its turn was not waited for]";
 
@@ -14004,7 +14017,8 @@ fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Op
         ));
     }
     // D694 item 1: an open native door with an empty composer does not wait for the seat's turn to end; the write goes now.
-    if native_skips_wait(pane_id, box_empty) {
+    // A cut pending on the seat, or a slash command (which is pasted), still waits (`native_holds_anyway`).
+    if native_skips_wait(pane_id, box_empty) && !native_holds_anyway(cut_pending(pane_id), native_door::is_command(msg)) {
         return None;
     }
     // waited = 0 at the door, so this can only ever say Deliver or Hold here
@@ -14533,7 +14547,8 @@ fn drain_inboxes(app: &AppHandle) {
             return;
         }
         // D694 item 1: through an open native door with an empty composer, a queued ring does not wait for the turn to end either.
-        let native = native_skips_wait(&pane, box_empty);
+        // A slash command at the head is pasted, so it waits for the turn; the cut is asked again with the same rule as the door.
+        let native = native_skips_wait(&pane, box_empty) && !native_holds_anyway(cut_pending(&pane), app.state::<Inbox>().head_is_command(&pane));
         if let Some((text, label, forced, reads, ring_from)) = app.state::<Inbox>().take_ready_read(
             &pane,
             if native { PaneGate::Ready } else { gate },
@@ -14615,6 +14630,7 @@ fn drain_inboxes(app: &AppHandle) {
 /// D694 (pane B): for a native door (`native_door::NATIVE_DOORS`, one seat) the message is first posted into the seat's own
 /// inbox pipe, plain priority, and the paste is skipped. With no token file, a malformed one, or a pipe that will not open,
 /// nothing has been written and the paste runs as before. A write that breaks after the pipe opened is an error, never a paste.
+/// A slash command to a native door is pasted too (`native_door::is_command`), and every paste to a native door posts its row.
 /// Every gate is the caller's, unchanged: this decides how the message is written, never whether.
 fn inject_to_pane(panes: &State<Panes>, pane_id: &str, text: &str, emus: &PaneEmus) -> Result<Submit, String> {
     if panes.0.lock().unwrap().get(pane_id).is_none() {
@@ -14633,7 +14649,13 @@ fn inject_to_pane(panes: &State<Panes>, pane_id: &str, text: &str, emus: &PaneEm
         }
         native_door::Outcome::Paste(why) => {
             if native_door::is_native_door(letter.as_deref()) {
-                plog(&format!("native door {}: pasted instead ({why})", short_id(pane_id)));
+                let row = native_door::pasted_row(short_id(pane_id), &why);
+                plog(&row);
+                // On the board too, so a paste is never read there as a post. The app's handle is the one set at setup
+                // (SHUTDOWN_APP), so this signature and its callers stay as they are.
+                if let Some(app) = SHUTDOWN_APP.get() {
+                    chair_audit(app, row);
+                }
             }
         }
     }
@@ -28580,7 +28602,9 @@ mod native_door_wiring_tests {
         let s = src();
         let door = body_of(&s, "fn gate_or_queue(");
         let at = |n: &str| door.find(n).unwrap_or_else(|| panic!("gate_or_queue has no {n}"));
-        let (exit, stop, skip, ready) = (at("exit_gate_for(app, pane_id)"), at("if let Some(kind) = interrupt_marker(msg)"), at("if native_skips_wait(pane_id, box_empty) {\n        return None;\n    }"), at("if drain_decision("));
+        // AMENDED BY NAME: the skip's rule changed. A cut pending or a slash command now holds an open door too
+        // (`native_holds_anyway`), so the needle is the skip with that condition; the order it checks is unchanged.
+        let (exit, stop, skip, ready) = (at("exit_gate_for(app, pane_id)"), at("if let Some(kind) = interrupt_marker(msg)"), at("if native_skips_wait(pane_id, box_empty) && !native_holds_anyway(cut_pending(pane_id), native_door::is_command(msg)) {\n        return None;\n    }"), at("if drain_decision("));
         assert!(exit < stop && stop < skip && skip < ready, "exit gate -> STOP rule -> native skip -> turn wait is out of order");
         assert_eq!(door.matches("native_skips_wait(").count(), 1, "the door asks twice");
     }
@@ -28593,7 +28617,9 @@ mod native_door_wiring_tests {
         let s = src();
         let drain = body_of(&s, "fn drain_inboxes(");
         let at = |n: &str| drain.find(n).unwrap_or_else(|| panic!("drain_inboxes has no {n}"));
-        let (stop, ask, take) = (at(".take_interrupt(&pane, decision,"), at("let native = native_skips_wait(&pane, box_empty);"), at(".take_ready_read("));
+        // AMENDED BY NAME: the skip's rule changed. A cut pending or a slash command at the head of the queue now holds an open
+        // door too (`native_holds_anyway`), so the needle is the ask with that condition; the order it checks is unchanged.
+        let (stop, ask, take) = (at(".take_interrupt(&pane, decision,"), at("let native = native_skips_wait(&pane, box_empty) && !native_holds_anyway(cut_pending(&pane), app.state::<Inbox>().head_is_command(&pane));"), at(".take_ready_read("));
         assert!(stop < ask && ask < take, "the waiting STOP -> native ask -> FIFO take is out of order");
         assert!(drain[take..].starts_with(".take_ready_read(\n            &pane,\n            if native { PaneGate::Ready } else { gate },"), "the take is not given the open door");
         assert!(drain.contains("delivery_note_with(gate, forced, Some(&reads))"), "the row lost the gate's own label");
@@ -28620,6 +28646,55 @@ mod native_door_wiring_tests {
         assert!(plain.contains("plain priority") && plain.contains("peer") && !plain.contains("`now`"), "{plain:?}");
         let now = submit_note(&Ok(Submit::Posted(native_door::Priority::Now)));
         assert!(now.contains("`now` priority") && now.contains("pending tool") && now.contains("peer") && !now.contains("plain"), "{now:?}");
+    }
+    /// WHAT STILL HOLDS AN OPEN DOOR: a cut pending, or a slash command. Either alone holds; neither lets the skip go.
+    #[test]
+    fn a_cut_pending_or_a_slash_command_holds_an_open_native_door() {
+        assert!(native_holds_anyway(true, false), "a cut pending let the native skip go");
+        assert!(native_holds_anyway(false, true), "a slash command let the native skip go");
+        assert!(native_holds_anyway(true, true));
+        assert!(!native_holds_anyway(false, false), "an ordinary ring with no cut pending was held");
+    }
+
+    /// AT THE DOOR: the skip is taken only when nothing holds it anyway, asked with the cut registry and the message itself.
+    #[test]
+    fn the_door_holds_an_open_native_door_for_a_cut_or_a_slash_command() {
+        let door = body_of(&src(), "fn gate_or_queue(");
+        assert!(door.contains("if native_skips_wait(pane_id, box_empty) && !native_holds_anyway(cut_pending(pane_id), native_door::is_command(msg)) {\n        return None;\n    }"), "the door skips without asking the cut and the command");
+    }
+
+    /// IN THE DRAIN: the same rule, asked with the cut registry and the message at the head of the queue, the one the take takes.
+    #[test]
+    fn the_drain_holds_an_open_native_door_for_a_cut_or_a_slash_command_at_its_head() {
+        let drain = body_of(&src(), "fn drain_inboxes(");
+        assert!(drain.contains("let native = native_skips_wait(&pane, box_empty) && !native_holds_anyway(cut_pending(&pane), app.state::<Inbox>().head_is_command(&pane));"), "the drain skips without asking the cut and the head");
+    }
+
+    /// The head, and only the head: a command behind an ordinary ring is not at the head; an empty queue holds no command.
+    #[test]
+    fn the_inbox_head_is_a_command_only_when_the_first_message_is_one() {
+        let ib = Inbox::new();
+        let t = Instant::now();
+        ib.push("p-cmd", "/compact".into(), "cut".into(), t);
+        ib.push("p-cmd", "[chair:MAIN] after".into(), "ring".into(), t);
+        assert!(ib.head_is_command("p-cmd"), "a command at the head was not seen");
+        ib.push("p-ring", "[chair:MAIN] first".into(), "ring".into(), t);
+        ib.push("p-ring", "/compact".into(), "cut".into(), t);
+        assert!(!ib.head_is_command("p-ring"), "a command behind the head was read as the head");
+        assert!(!ib.head_is_command("p-none"), "an empty queue held a command");
+    }
+
+    /// THE FALLBACK SAYS SO ON THE BOARD: a native door's paste posts `native_door::pasted_row` to the board, not only to the log.
+    #[test]
+    fn a_paste_to_a_native_door_posts_a_board_row() {
+        let b = body_of(&src(), "fn inject_to_pane(");
+        let arm = b.find("native_door::Outcome::Paste(why) => {").expect("no Paste arm");
+        let door = arm + b[arm..].find("if native_door::is_native_door(letter.as_deref()) {").expect("the arm does not ask for the door");
+        let row = door + b[door..].find("let row = native_door::pasted_row(short_id(pane_id), &why);").expect("no fallback row");
+        let post = row + b[row..].find("chair_audit(app, row);").expect("the fallback row is not posted to the board");
+        let paste = b.find("    deliver(").expect("the paste");
+        assert!(post < paste, "the row is posted after the paste, or outside the arm");
+        assert!(b[row..post].contains("if let Some(app) = SHUTDOWN_APP.get() {"), "the board row does not use the app handle set at setup");
     }
 }
 
