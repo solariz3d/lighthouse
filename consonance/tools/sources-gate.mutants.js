@@ -68,7 +68,8 @@ const MUTANTS = [
   ["reason: the metadata-only exclusion is not named", HOOK, "a metadata-only command such as ls or stat, ", ""],
   ["reason: the spelling guidance is dropped", HOOK, " (a /c/ spelling still matches here, but the running digest gate has refused it)", ""],
   ['match: a comment line counts as opened', HOOK, "if (lead === '#' || NON_OPENING.has(lead)) continue;", 'if (NON_OPENING.has(lead)) continue;'],
-  ['match: a command is not split into segments (an echo hides a real read)', HOOK, 'split(/&&|\\|\\||;|\\||\\r?\\n/)', 'split(/\\r?\\n/)'],
+  // L307: openingOf cuts a piped item with the same split, so the anchor carries opensInSegment's own line to stay unique
+  ['match: a command is not split into segments (an echo hides a real read)', HOOK, "for (const seg of String(command || '').split(/&&|\\|\\||;|\\||\\r?\\n/))", "for (const seg of String(command || '').split(/\\r?\\n/))"],
   ['match: a Bash command matches only the whole item, never a shorter tail', HOOK, 'for (const t of tails(itemN)) if (t && sn.includes(t)) return true;', 'if (sn.includes(itemN)) return true;'],
   ['match: a relative item no longer matches an absolute Read path by its tail', HOOK, " || (!itemAbs && p.endsWith('/' + itemN.replace(/^\\.\\//, '')))) return 'read';", ") return 'read';"],
   ['match: a Read of the exact path no longer counts', HOOK, "if (p === itemN || (!itemAbs", "if (false || (!itemAbs"],
