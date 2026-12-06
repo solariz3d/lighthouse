@@ -202,3 +202,54 @@ row the same as on v2. The cap was never reached in these runs. T8 still fails m
   speed. H1 shows 2.7° gives about 1°/s.
 - **My recommendation, the chair's call:** hold H3 until K is re-derived from his tyres. Run as built, it would reproduce H1's
   failure on a lap.
+
+## 8. Amendment: K from his tyres (module v2) and H1′ registered before it runs (the chair's 01:42:22Z order)
+
+**The module v2:** `C:\consonance-scratch\b-d697\follow\t180_hubsteer.lua`, sha256 b22d5d54e0cc337e. v1 is kept as `.v1.lua`
+(e25c920f). Form B, the front axle, δ = −steer × 9° and the interface are unchanged. What changes is the force law.
+- **His tyre:** `tyres.ini` (sha256 103ed20551317d97, VERSION 10) front: FRICTION_LIMIT_ANGLE 9.5°, FZ0 3000, and the lateral grip
+  by load from `tire_lat_curve.lut`, read by the module at load (`ac.readDataFile`): 1.901 at 2,000 N, 1.866 at 2,500 N.
+- **The static front load:** TOTALMASS 850 × 9.81 × CG_LOCATION 0.5 / 2 = 2,085 N per wheel, so μ 1.895 and a peak of 3,951 N.
+- **A brush tyre peaking at α_p:** θ = tan α / tan α_p, and Fb = μFz(3θ − 3θ|θ| + θ³) for |θ| < 1, μFz beyond.
+  - Its cornering stiffness is 3μFz / tan α_p, about 71 kN/rad at that load.
+  - v1's K = 300 N per m/s was about 6.6 kN/rad at 22 m/s, 11 times less.
+  - inferred: the brush shape is a model of AC's tyre, not a reading of it. A linear-to-peak tyre would be a third as stiff,
+    24 kN/rad. That is the range the plant reads.
+- **The force:** F = −Fb(α_δ)·side_δ + Fb(α_0)·side_0. It is the turned wheel's force minus the straight wheel's, each from the
+  wheel's own slip and **its live load** (`cphys.wheels[w].load`, so downforce counts). It is exactly 0 at δ = 0, and nothing is
+  applied below 2 m/s along the wheel.
+
+**Offline** (`hubtest2.lua` 2b9835cc01e7ef82 → `hubtest2.out` 794f05aae6afc40b): **10 passed, 1 failed.**
+- **H0:** no force at steer 0 (with 2.5 m/s of lateral velocity); the zero vector at δ = 0; 22 N at steer 0.002.
+- **H0d:** steer 0.002 with 2.5 m/s lateral gives 5.7 N, only the difference. Form A would apply the straight wheel's whole force.
+  H0d was added after my first seeded-fault run missed form A (below).
+- **H0b:** steer −0.3 gives a yaw moment of +8,446.7 N·m (nose to +side); +0.3 mirrors it exactly.
+- **H0c, the size:** 2,487 N on a straight wheel at 2.7°, 30 m/s, 2,085 N load: his brush force exactly (v1 gave 424 N).
+- **No force off the ground.**
+- **The plant:** a 2D car, 850 kg, a = b = 1.715 m, Iz = m a b, on brush tyres with his numbers and a static load. It runs H1's
+  pulses.
+  - **v1 at 22 m/s: peaks 1.6 / −1.6°/s.** H1 (1.2 / 0.9) reproduced offline.
+  - **v2 at 22 m/s: 17.3 / −17.3°/s**, about the kinematic v·δ/L = 17°/s.
+  - **FAIL, left failing:** at 60 m/s the −0.3 pulse spins the plant car (peaks 32.6 / 0.0).
+    - inferred: the plant has no downforce and a static load. A 2.7° front steer at 60 m/s asks about 5 g, past any tyre without
+      aero.
+    - In AC the module reads the wheel's live load, and v4 caps the law's steer by speed, though not a timeline's.
+    - **This is named as H3's high-speed risk below.**
+- **Seeded faults** (`muthub2.js` → `muthub2.out` 31f71d98cd7d7695): **applied 5 / caught 5 / NOT APPLIED 0.** A catch is a row green
+  at baseline turning red.
+  - The faults: the sign flipped (H0b and the plant), form A (H0d), no ground check, the peak angle doubled (H0c), and the load
+    ignored (H0c).
+  - **Correction:** the first run caught 4 of 5 and missed form A. The H0 rows test δ = 0 exactly, where `force()` returns zero
+    before either form applies. H0d was added for that, and the second run catches all 5.
+
+**H1′ and H2′, registered before E runs them** (inp1k-ls4 with the module swapped for v2, the oval's level straight, arm 4's place
+and timeline, AI-slot car 1, the D693 gates):
+- **H1′:** yaw of opposite signs, each at least 5°/s, at ±0.3 at about 80 km/h. My prediction, from the plant, is about 10-20°/s.
+  A linear-to-peak tyre would give about a third of the brush figure, still over 5.
+- **H2′:** steps 2 and 4 within 2 km/h of arm 4. Expected green as H2, since the module adds 0 N at steer 0.
+- **H4:** the module's logged maxForce under about 3 kN per wheel (the plant's 2.5 kN at 2.7°).
+- **The unwelcome outcome, named:** "the module overdrives his car: at ±0.3 and 80 km/h it yaws past 60°/s or spins, or the yaw
+  is one-sided because the force and his real tyre add unevenly." The other end is "still under 5°/s", which would put the
+  weakness in AC's tyre, not K.
+- **H3 stays HELD** until H1′ is scored. Its high-speed risk, from the plant: δ 3.6° (v4's cap of 0.4) at 200+ km/h may spin the car
+  unless his downforce carries it.
