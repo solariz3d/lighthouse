@@ -35,3 +35,10 @@ on origin/main, or the row reads STALE. `declined` rows are listed as declined a
 | his: the launcher plan's six questions | (loop/handoff_lighthouse_2026-12-05-D.md "Open, his"; loop/plan_t180_launcher_2026-12-05.md §5) | his | owed: his decision | - |
 | R3, STOP over his draft (D694 stage 0) | (loop/handoff_lighthouse_2026-12-05-D.md "Open, his") | either | owed: needs a hand named | - |
 | branch l299-close | (loop/handoff_lighthouse_2026-12-06-L.md item 2: "NOT to be merged: D694 covers them") | - | declined: not to be merged (handback/p-l300-native-diff-B_2026-12-06.md) | - |
+| L: LAP gate (one LAP open at a time, a LAP: line, no second lap while one is unlanded), built as mini laps | "i think thats the fix, thank god" (12-06 02:52, librarian/2026-12-06.laptop.md 02:5x; handoff_lighthouse_2026-12-06-L.md "Rule from tonight") | both | owed: the first lap, at his word | - |
+| gate: SOURCES gate takes the prose line under SOURCES: as a source unless a blank line follows it; conflicts with the OUTPUT → NEXT trailer | seen 12-06 02:4x and 04:1x (librarian/2026-12-06.laptop.md) | both | owed | - |
+| gate: reply-slot matches a Sources command string literally | seen 12-06 (librarian/2026-12-06.laptop.md) | both | owed | - |
+| gate: the shown-strings sweep does not read char literals ('"' at main.rs:14262) | handback/p-l303-landing-P_2026-12-06.md §4 | both | owed | - |
+| tool: leftovers.js's 120-min line missed 99-min orphans that held the second-vantage cell | librarian/2026-12-06.laptop.md 02:4x (P's L302 close read) | both | owed | - |
+| his: the Third Place's fused-sense record | third_place/2026-12-06.laptop.md "02:14" and "02:16" | his | owed: to be planned at his word, not started | - |
+| L: the 13 old origin branches (before 12-06), each ruled here before any merge or delete | handoff_lighthouse_2026-12-06-L.md "Old branches" | L | owed: unreviewed | - |
