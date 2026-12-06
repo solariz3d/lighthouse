@@ -1,0 +1,13 @@
+# LAP — the one lap open at a time
+
+His rule (12-06 02:52, `librarian/2026-12-06.laptop.md`): a LAP is one substantial chunk of a project, and only one is open at a time.
+MINI LAPS are its pieces across the panes; no pane gets its own lap. Read by `consonance/tools/lap-open.js` (L306) and the packet and
+dispatch gates.
+
+- status is the first word: `open`, `landed` or `dropped`. A `landed` row's sha must be an ancestor of origin/main, or the lap is still open.
+- A new row may be `open` only when no other lap is open. A second lap at once is his to ask for, and the packet carries his words on a
+  `PARALLEL:` line.
+
+| id | chunk | opened | status | sha |
+|---|---|---|---|---|
+| L306 | the LAP gate (packet loop/packet_room_lap_gate_2026-12-06.md) | 2026-12-06 04:2x L | open | - |
