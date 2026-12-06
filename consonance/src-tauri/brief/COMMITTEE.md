@@ -159,10 +159,15 @@ seat's in-flight file. Checkable from git history.*
   Why: a pane is respawned fresh from its capture tail plus that file (`main.rs` `own_map_path`), so a finding that
   reaches only the hand-back never reaches the next waking of you; 0 of 5 hand-backs wrote one on 2026-09-02.
   *Falsifier (the librarian's, 2026-09-02): `git log -- exo_memory/map/*.md` shows no pane-authored append three laps on.*
-- Then ring the librarian with `call_librarian`, in the same turn, carrying the pointer: the path and just enough to
-  say which packet it answers, never the finding in prose.
-  Why: the file is the master and the call the pointer; the chair-relay hop re-characterised a finding on 2026-09-01
-  (`6677540`), and a summary in the call is the same copy.
+- Then ring, carrying the pointer: loops ring the chair with `call_chair`; landings ring the librarian with `call_librarian`.
+  Ring in the same turn, with the path and just enough to say which packet it answers, never the finding in prose. A
+  hand-back inside a lap (a build, a read, a fix round) goes to the chair, which routes the next step by the packet. The
+  landing, the finished work on main, goes to the librarian.
+  Why: his workchain, 2026-12-06 06:49: *"starts at lib, then goes to orch, then to panes, THEN BACK TO ORCH IF more work
+  within that lap ... only the real finished landings come back the lib"* (packet_room_native_fix_2026-12-06.md, "Added
+  06:5x"). The file is the master and the call the pointer: the chair reads the hand-back file before it re-orders, never
+  the ring's prose, because on 2026-09-01 a relay hop re-characterised a finding (`6677540`), and a summary in the call is
+  the same copy.
 - Carry one `STATUS: done|partial|blocked|not-run` line above the `SOURCES:` line, saying where the work stands.
   Why: the other ring lines were gated and status was not; `consonance/hooks/ring-status.js` (L304; `consonance/GATES.md`
   section 9) refuses a ring with no such line, or one naming an `exo_memory/handback/` file that does not exist, under strict,

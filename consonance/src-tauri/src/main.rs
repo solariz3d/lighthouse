@@ -15476,6 +15476,11 @@ pub const ADDRESS_TABLE: &[AddressRow] = &[
     // return leg. A way OUT, to the librarian only. There is no row INTO the Third Place from any seat — the rows that are not here
     // are the topology too (third_place_return_tests).
     AddressRow { from_seat: "third_place", verb: "call_librarian", to: LIBRARIAN_SID },
+    // L307 (O), his workchain (2026-12-06 06:49: "starts at lib, then goes to orch, then to panes, THEN BACK TO ORCH IF more work
+    // within that lap ... only the real finished landings come back the lib"): a pane rings the chair with each inner hand-back.
+    // Unlike row 1 this row ROUTES: `call_chair`'s gate admits a committee seat by it, and `pane_call_chair_exec` takes its one
+    // destination from it (workchain_row_tests).
+    AddressRow { from_seat: "committee", verb: "call_chair", to: MAIN_SID },
 ];
 
 /// The one destination a seat may reach with a verb, or None — and None is REFUSED, never
@@ -17922,6 +17927,62 @@ fn librarian_call_exec(app: &AppHandle, text: &str) -> String {
     }
 }
 
+/// L307 (O): A COMMITTEE PANE SPEAKING INTO MAIN, his workchain (2026-12-06 06:49). Row 4 of `ADDRESS_TABLE`, built as
+/// `pane_call_librarian_exec` is: no target, the destination drawn from the table by (seat, verb), and the provenance written by
+/// the system from the MOUNT LETTER (`[pane:O]`). A caller with no letter is refused, for the reason that function gives.
+///
+/// The audit row names the letter (`call_chair <letter> -> Main [..]`), so `ui/chain-indicator.js`, whose `^call_chair -> Main \[`
+/// reads the unlettered row as the librarian's, never takes a pane's ring for the librarian's.
+///
+/// The chair reads the hand-back FILE before it re-orders, never this ring's prose (the 2026-09-01 hop that invented "VOID", the
+/// packet's guard); the pointer is all this carries.
+fn pane_call_chair_exec(app: &AppHandle, from: Option<&str>, text: &str) -> String {
+    let Some(letter) = from.filter(|l| !l.is_empty()) else {
+        let out = "your mount carries no letter — connect through your lettered mcp config; an unnamed voice is not delivered".to_string();
+        chair_audit(app, format!("call_chair (pane) REFUSED — {out}"));
+        return out;
+    };
+    let Some(dest) = address_row("committee", "call_chair") else {
+        let out = "no address row for committee -> call_chair — nothing was delivered".to_string();
+        chair_audit(app, format!("call_chair {letter} REFUSED — {out}"));
+        return out;
+    };
+    let panes = app.state::<Panes>();
+    if !panes.0.lock().unwrap().contains_key(dest) {
+        let out = "the Main orchestrator is not awake — nothing was delivered".to_string();
+        chair_audit(app, format!("call_chair {letter} REFUSED — {out}"));
+        return out;
+    }
+    let msg = format!("[pane:{letter}] {text}");
+    let msg = with_send_stamp(&msg, chrono::Utc::now());
+    // Receipt taken BEFORE the write, as in the other two ring executors.
+    let cap = capture_path(dest);
+    let mut preview: String = text.chars().take(110).collect();
+    if text.chars().count() > 110 {
+        preview.push('…');
+    }
+    // L034: THE GATE. Nothing renders into a pane whose prompt is not idle.
+    if let Some(queued) = gate_or_queue(app, dest, &msg, &preview) {
+        return queued;
+    }
+    let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
+    let delivered = inject_to_pane(&panes, dest, &msg, &app.state::<PaneEmus>());
+    let receipt = match delivered {
+        Ok(submit) => delivery_receipt(await_render(&cap, before, &receipt_needle(text), &receipt_needle_tail(text)), submit),
+        Err(_) => Receipt::NotAttempted,
+    };
+    match delivered {
+        Ok(_) => {
+            chair_audit(app, format!("call_chair {letter} -> Main [{receipt:?}]: \"{preview}\""));
+            ring_reply("Main", receipt)
+        }
+        Err(e) => {
+            chair_audit(app, format!("call_chair {letter} -> Main FAILED: {e}"));
+            format!("delivery failed: {e}")
+        }
+    }
+}
+
 /// D137: what a ring's SENDER is told, for both rings (`call_chair`, `call_librarian`). "delivered" comes from
 /// `Receipt::Received` and nothing else — the text was found rendered in the receiver's capture after the write — so a
 /// write that merely succeeded can never be reported to the sender as a delivery. One function so the rule is pinned
@@ -20340,6 +20401,14 @@ fn main() {
                                 continue;
                             }
                             let _ = reply.send(librarian_call_exec(&chair_handle, &text));
+                        }
+                        mcp::ChairCmd::PaneCallChair { from, text, reply } => {
+                            // L307: a pane's inner hand-back to the chair. Same expiry rule: never fire late, drop LOUD.
+                            if reply.is_closed() {
+                                chair_audit(&chair_handle, "call_chair (pane): EXPIRED unexecuted (caller timed out before the actuator ran)".to_string());
+                                continue;
+                            }
+                            let _ = reply.send(pane_call_chair_exec(&chair_handle, from.as_deref(), &text));
                         }
                         mcp::ChairCmd::CallLibrarian { from, text, reply } => {
                             // Acting verb, same expiry rule as call_chair: never fire late, drop LOUD.
