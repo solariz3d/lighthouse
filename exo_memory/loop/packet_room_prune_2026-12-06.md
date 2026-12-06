@@ -1,0 +1,35 @@
+# Packet L309 (on L): prune the room back to what proved itself
+
+TIER: check it — seen at once: yes; cheap to undo: yes (step 0 here is read only; each removal is its own commit, reverted in one line)
+LAP: L309 — prune the room
+PARALLEL: "do it please, PLEASE i hate it when this happens I feel like I am trapped in an endless loop that cant be fixed" (2026-12-06
+07:09 L, his reply to the librarian's "a pruning lap ... your call"; brief lighthouse_the_room.md). Step 0 only runs beside L306/L307's
+landing; it reads and runs, it removes nothing before 8am.
+
+## His words (L, 2026-12-06)
+- 07:07 "so do you think we could almost revert to what lighthouse was minus the two real broken features"
+- 07:09 above.
+
+## Why
+Since 11-29 the room's code grew 57 files, +7,379/-184 (`git diff --shortstat 6c35d212e main -- consonance dev`). Tonight's step 0
+dropped two fixes as not real and found one test green by blindness. The week's chaos began at one missed handoff (00:23), not at the
+room's design (librarian notes 07:0x); the research agrees the hub stays (research/path_forward_2026-12-06.md).
+
+## Step 0 (A, now, read only): the inventory against real use
+For every hook, gate and tool in consonance/hooks, consonance/tools and the Rust gates that was ADDED or changed in behaviour since
+6c35d212e: one row each, with
+- what it exists to stop (from its header or packet);
+- its real record: its ledger or board rows (C:\Consonance\data\*.jsonl, board.jsonl): how many times it fired on real traffic,
+  and how many of those were real catches (a refusal or warning a later commit or hand-back shows was right) versus false or self-fired;
+- verdict: KEEP (caught something real, or guards his named ask: the tier rule, the 400k window, newest-order-wins, wake at launch,
+  the dialog guard, the handoff check, the one-lap rule), REMOVE (never caught anything real on real traffic), or ASK (his call).
+- Write exo_memory/handback/p-l309-inventory-A_2026-12-06.md, then ring. Change no file.
+
+## After 8am (not tonight)
+Each REMOVE is one commit by a non-author pane, with the tests that load it; one landing; the restart is his word. A REMOVE that a
+later real failure shows was needed is restored from its commit, and the record says so.
+
+## Registered
+- The lap is done when the inventory's REMOVE rows are gone and nothing real broke within a night of use. If the room is no lighter
+  after it (fewer hooks and gates than today, counted by `git ls-files consonance/hooks/*.js consonance/tools/*.js | wc -l`, 311 now),
+  the pruning did nothing.

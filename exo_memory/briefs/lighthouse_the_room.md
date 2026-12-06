@@ -711,3 +711,7 @@ carry it, so this brief does.
 
 - 2026-12-06 07:04 L, his: "just have it fixed before 8am and pushed, handoff for lighthouse"
 - STATE (librarian, 07:0x): timeline ordered: L306 landed and pushed by 07:20; L307 builds rung by 07:30 (A sweep, C gates + board line, B native scoped, O workchain row); P lands L307 by 07:45 with one rebuild; librarian writes and pushes the Lighthouse handoff by 07:55. Anything that misses its time goes to OWED with its reason.
+
+- 2026-12-06 07:07 L, his: "so do you think we could almost revert to what lighthouse was minus the two real broken features"
+- 2026-12-06 07:09 L, his: "do it please, PLEASE i hate it when this happens I feel like I am trapped in an endless loop that cant be fixed"
+- STATE (librarian, 07:1x): L309 opened, prune the room. A inventories every hook/gate/tool since 6c35d212e against real use, read only, before 8; removals after 8, each its own commit.
