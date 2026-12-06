@@ -13185,6 +13185,48 @@ fn composer_row(rendered: &[String]) -> Option<usize> {
     (i > 0 && is_separator_rule(&rendered[i - 1])).then_some(i)
 }
 
+/// A row whose `❯` selects a numbered choice: `❯ 1. Yes`, ` ❯ 4. Chat about this`. PURE.
+fn is_choice_row(s: &str) -> bool {
+    let Some(rest) = s.trim_start().strip_prefix('\u{276f}') else { return false };
+    let rest = rest.trim_start();
+    let n = rest.chars().take_while(|c| c.is_ascii_digit()).count();
+    n > 0 && rest[n..].starts_with(". ")
+}
+
+/// The dialog open on this screen, if any. PURE.
+///
+/// ANCHORED AS THE COMPOSER IS (`composer_row`), on the bottom-most `❯` row: with a dialog open, that row is its selected choice.
+/// Two things must agree, both read off the screen: that row is a numbered choice, and the dialog's FRAME carries one of the
+/// markers in `DIALOG_MARKERS`. The frame runs from the last full-width rule above the row to the bottom of the screen, and
+/// leaves the row itself out, so a draft of his that starts `1. ` never names itself a dialog. Text above that rule is not read:
+/// the grid keeps old rows at scrollback 0, and a dialog answered an hour ago is still drawn up there.
+///
+/// WHICH WAY IT FAILS. A dialog it misses falls back to what the composer reading said before this existed (usually NoRow, held
+/// for the bound). A dialog it invents holds a message until the screen changes. The second is a late ring; the first is his
+/// question answered in his name.
+fn open_dialog(rendered: &[String]) -> Option<Dialog> {
+    let i = rendered.iter().rposition(|l| capture::is_empty_box(l) || capture::is_prompt(l))?;
+    if !is_choice_row(&rendered[i]) {
+        return None;
+    }
+    let top = rendered[..i].iter().rposition(|l| is_separator_rule(l)).unwrap_or(0);
+    let frame = || rendered[top..].iter().enumerate().filter(|(k, _)| top + k != i).map(|(_, l)| l);
+    DIALOG_MARKERS.iter().find(|(m, _)| frame().any(|l| l.contains(m))).map(|(_, d)| *d)
+}
+
+/// True when a reading saw an open dialog: hold, without the bound, whatever the gate or its switch says. PURE.
+fn dialog_holds(reading: Option<Composer>) -> bool {
+    reading.and_then(Composer::dialog).is_some()
+}
+
+/// The board row for one dialog hold. Posted once, when the hold begins (`Inbox::note_reading`).
+fn dialog_hold_row(short: &str, d: Dialog, waiting: usize) -> String {
+    format!(
+        "WAITING ON AN OPEN DIALOG -> {short} ({waiting} waiting): {} is open on the pane, waiting for his answer. Nothing is \n         written into a dialog: a paste lands in it, and its Enter picks the selected choice in his name. It delivers when the \n         dialog closes and the pane is ready. One row a hold, not one a tick",
+        d.label()
+    )
+}
+
 /// The keeper's hand is NOT in the composer. Two grids, and each is asked the question it can
 /// actually answer.
 ///
@@ -13238,18 +13280,71 @@ enum Unreadable {
     GridMismatch,
     /// There was no screen to read: `live_screen` returned None (`pane_state`'s other arm).
     NoScreen,
+    /// D074's NoRow, named: an open DIALOG covers the composer (a permission prompt, a question, a plan approval). Unlike the
+    /// other three this is not "unknown": the pane is known to be waiting on HIS answer, so it holds without the bound and is
+    /// never forced (`dialog_holds`).
+    Dialog(Dialog),
 }
+
+/// An open dialog in a pane: the screen is waiting for HIS answer. Nothing is ever written into one. A paste lands in its text
+/// field or is lost, and the Enter after it picks the selected choice in his name.
+#[derive(Debug, PartialEq, Eq, Clone, Copy)]
+enum Dialog {
+    /// A tool asking his permission.
+    Permission,
+    /// AskUserQuestion.
+    Question,
+    /// Plan approval.
+    PlanApproval,
+    /// A numbered choice under the cursor with "Esc to cancel" in its frame, of a kind not named above.
+    Other,
+}
+
+impl Dialog {
+    fn label(self) -> &'static str {
+        match self {
+            Dialog::Permission => "a permission prompt",
+            Dialog::Question => "a question (AskUserQuestion)",
+            Dialog::PlanApproval => "a plan approval",
+            Dialog::Other => "a dialog",
+        }
+    }
+}
+
+/// Each kind's marker, READ FROM REAL RENDERED SCREENS of that kind, never written from memory: the permission prompt and the
+/// question from a pane's own capture and a scratch TUI, the plan approval from a scratch TUI (`dialog_screens` in the tests
+/// carries each frame). The first marker found in the dialog's frame names it, in this order. "Esc to cancel" closes the
+/// permission prompt's and the question's frames, so a dialog of a kind not seen yet still holds as `Other`.
+const DIALOG_MARKERS: [(&str, Dialog); 4] = [
+    ("Would you like to proceed?", Dialog::PlanApproval),
+    ("Do you want to proceed?", Dialog::Permission),
+    ("Enter to select", Dialog::Question),
+    ("Esc to cancel", Dialog::Other),
+];
 
 impl Composer {
     /// The ONE place the three answers collapse back to the bit the gate decides on.
     fn is_empty(self) -> bool {
         self == Composer::Empty
     }
+    /// The dialog this reading saw, if it saw one.
+    fn dialog(self) -> Option<Dialog> {
+        match self {
+            Composer::Unreadable(Unreadable::Dialog(d)) => Some(d),
+            _ => None,
+        }
+    }
 }
 
 /// The composer, read: empty, holding text, or UNREADABLE and why. `input_box_empty` is this
 /// collapsed to one bit, and every delivery decision is still made on that bit.
 fn composer_state(rendered: &[String], typed: &[String]) -> Composer {
+    // AN OPEN DIALOG FIRST. With one open the bottom-most `❯` row is its selected choice, and when that choice sits directly under
+    // the rule (a question's fourth choice does) `composer_row` takes it for the composer; the dialog is drawn off the default
+    // colour, so `typed` is blank there and the reading was EMPTY: a dialog delivered into at once.
+    if let Some(d) = open_dialog(rendered) {
+        return Composer::Unreadable(Unreadable::Dialog(d));
+    }
     let Some(i) = composer_row(rendered) else {
         return Composer::Unreadable(Unreadable::NoRow);
     };
@@ -13284,6 +13379,7 @@ struct Reads {
     no_row: u32,
     grid_mismatch: u32,
     no_screen: u32,
+    dialog: u32,
     last: Option<Composer>,
 }
 
@@ -13295,12 +13391,13 @@ impl Reads {
             Composer::Unreadable(Unreadable::NoRow) => &mut self.no_row,
             Composer::Unreadable(Unreadable::GridMismatch) => &mut self.grid_mismatch,
             Composer::Unreadable(Unreadable::NoScreen) => &mut self.no_screen,
+            Composer::Unreadable(Unreadable::Dialog(_)) => &mut self.dialog,
         };
         *n = n.saturating_add(1);
         self.last = Some(c);
     }
     fn unreadable(&self) -> u32 {
-        self.no_row.saturating_add(self.grid_mismatch).saturating_add(self.no_screen)
+        self.no_row.saturating_add(self.grid_mismatch).saturating_add(self.no_screen).saturating_add(self.dialog)
     }
     fn total(&self) -> u32 {
         self.empty.saturating_add(self.text).saturating_add(self.unreadable())
@@ -13481,6 +13578,8 @@ struct Queued {
     wait_from: Instant,
     /// Every composer reading taken while THIS message waited — what its forced row is built from.
     reads: Reads,
+    /// The last reading of its pane saw an open dialog. One hold is one board row (`Inbox::note_reading`), not one a tick.
+    in_dialog: bool,
     /// WITHDRAWN: the chair cancelled this before the pane was ready for it. It is NOT removed
     /// here -- it stays in the queue until the drain steps over it and writes the row that says
     /// it never arrived. A cancellation that silently vaporises a queued packet is worse than the
@@ -13544,7 +13643,7 @@ impl Inbox {
     fn push(&self, pane: &str, text: String, label: String, now: Instant) -> usize {
         let mut m = self.0.lock().unwrap();
         let q = m.entry(pane.to_string()).or_default();
-        q.push_back(Queued { text, label, queued_at: now, wait_from: now, reads: Reads::default(), withdrawn: false, ring_from: None });
+        q.push_back(Queued { text, label, queued_at: now, wait_from: now, reads: Reads::default(), in_dialog: false, withdrawn: false, ring_from: None });
         q.len()
     }
     fn depth(&self, pane: &str) -> usize {
@@ -13581,15 +13680,18 @@ impl Inbox {
         let it = q.remove(i)?;
         Some((it.text, it.label, esc, now.saturating_duration_since(it.queued_at)))
     }
-    /// Record one composer reading against every message waiting for this pane.
-    fn note_reading(&self, pane: &str, c: Composer) {
-        if let Ok(mut m) = self.0.lock() {
-            if let Some(q) = m.get_mut(pane) {
-                for it in q.iter_mut() {
-                    it.reads.note(c);
-                }
-            }
+    /// Record one composer reading against every message waiting for this pane. Returns the dialog when this reading BEGINS a
+    /// dialog hold: it saw one, and the head of the queue had not. That is the one board row a hold gets; every later tick of the
+    /// same hold returns None, and a reading without a dialog ends the hold.
+    fn note_reading(&self, pane: &str, c: Composer) -> Option<Dialog> {
+        let mut m = self.0.lock().ok()?;
+        let q = m.get_mut(pane)?;
+        let begins = c.dialog().filter(|_| q.front().is_some_and(|h| !h.in_dialog));
+        for it in q.iter_mut() {
+            it.reads.note(c);
+            it.in_dialog = c.dialog().is_some();
         }
+        begins
     }
     /// Mark EVERY message currently queued for this pane as withdrawn, and report what was marked
     /// so the caller can write a row per message. Nothing is removed: see `Queued::withdrawn`.
@@ -13701,6 +13803,11 @@ impl Inbox {
         // message cannot be delivered" a property of the INBOX rather than of one caller
         // remembering to ask first. The drain is not the only thing that has ever called this.
         if head.withdrawn {
+            return None;
+        }
+        // AN OPEN DIALOG HOLDS, without the bound and whatever the gate or its switch says: the pane is waiting on his answer, and
+        // a write would give one. The reading is the one `drain_inboxes` noted on this message this tick.
+        if dialog_holds(head.reads.last) {
             return None;
         }
         let waited = now.saturating_duration_since(head.wait_from);
@@ -13855,12 +13962,19 @@ fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Op
                 }
                 Err(e) => chair_audit(app, format!("INTERRUPT FAILED -> {short} ({kind}): Esc could not be written ({e}); queued as an ordinary message: {preview}")),
             },
-            Interrupt::WaitForDraft | Interrupt::WaitUnreadable => {
+            Interrupt::WaitForDraft | Interrupt::WaitUnreadable | Interrupt::WaitForDialog => {
                 let inbox = app.state::<Inbox>();
                 let depth = inbox.push(pane_id, msg.to_string(), preview.to_string(), Instant::now());
                 // the reading that made it wait is recorded on it now, so a draft submitted before the next drain tick still counts
                 inbox.note_reading(pane_id, composer);
-                let why = if composer == Composer::HasText {
+                let dialog_why = composer.dialog().map(|d| format!(
+                    "{} is open on the pane; no Esc was sent, because Esc would cancel it in his name, and nothing is pasted into it. It \
+                     is decided again when the dialog closes",
+                    d.label()
+                ));
+                let why = if let Some(w) = dialog_why.as_deref() {
+                    w
+                } else if composer == Composer::HasText {
                     "his draft is in the composer; no Esc was sent and his text is not touched. It goes when the composer reads empty, \
                      and having seen his draft it will never send Esc"
                 } else {
@@ -13872,7 +13986,23 @@ fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Op
         }
     }
     let enabled = deliver_only_when_idle();
-    let (gate, box_empty, screen_idle, _) = pane_state(&app.state::<PaneEmus>(), pane_id);
+    let (gate, box_empty, screen_idle, composer) = pane_state(&app.state::<PaneEmus>(), pane_id);
+    // An open dialog: queued whatever the gate or its switch says, and the QUEUED row names what it waits on. Noting the reading
+    // marks the hold begun, so the drain does not post a second row for it.
+    if let (true, Some(d)) = (dialog_holds(Some(composer)), composer.dialog()) {
+        let inbox = app.state::<Inbox>();
+        let depth = inbox.push(pane_id, msg.to_string(), preview.to_string(), Instant::now());
+        inbox.note_reading(pane_id, composer);
+        chair_audit(app, format!(
+            "QUEUED -> {} ({} waiting, waiting on an open dialog: {}; {}): {}",
+            short_id(pane_id), depth, d.label(), gate.label(), preview
+        ));
+        return Some(format!(
+            "queued for {} — waiting on an open dialog ({}); nothing is written into a dialog, and it delivers when the dialog \
+             closes and the pane is ready",
+            short_id(pane_id), d.label()
+        ));
+    }
     // D694 item 1: an open native door with an empty composer does not wait for the seat's turn to end; the write goes now.
     if native_skips_wait(pane_id, box_empty) {
         return None;
@@ -13974,11 +14104,18 @@ enum Interrupt {
     WaitForDraft,
     /// The composer could not be read: unknown waits, as everywhere in this gate.
     WaitUnreadable,
+    /// An open dialog is on the pane: no Esc, because Esc would cancel his dialog in his name, and nothing is pasted into it. The
+    /// STOP waits, says so once, and is decided again by this same rule when the dialog closes.
+    WaitForDialog,
 }
 
 /// The rule for a STOP or HOLD. PURE. `drain_decision` at zero wait says whether the pane would take a message now; only when it
 /// would not does the composer decide between Esc and waiting.
 fn interrupt_decision(gate: PaneGate, composer: Composer, screen_idle: bool, enabled: bool) -> Interrupt {
+    // FIRST, before the gate's switch: a dialog takes neither the Esc nor the paste.
+    if dialog_holds(Some(composer)) {
+        return Interrupt::WaitForDialog;
+    }
     if drain_decision(gate, composer.is_empty(), screen_idle, Duration::ZERO, enabled) == Drain::Deliver {
         return Interrupt::DeliverPlain;
     }
@@ -14219,6 +14356,7 @@ fn composer_at_bound(r: &Reads) -> String {
         Some(Composer::Unreadable(Unreadable::NoRow)) => "could not be read (no composer row)",
         Some(Composer::Unreadable(Unreadable::GridMismatch)) => "could not be read (grid mismatch)",
         Some(Composer::Unreadable(Unreadable::NoScreen)) => "could not be read (no screen)",
+        Some(Composer::Unreadable(Unreadable::Dialog(_))) => "could not be read (an open dialog)",
         None => "no reading",
     };
     format!("at the bound: {at}")
@@ -14241,7 +14379,7 @@ fn reads_counts(r: &Reads) -> String {
 }
 
 fn unreadable_counts(r: &Reads) -> String {
-    [(r.no_row, "no composer row"), (r.grid_mismatch, "grid mismatch"), (r.no_screen, "no screen")]
+    [(r.no_row, "no composer row"), (r.grid_mismatch, "grid mismatch"), (r.no_screen, "no screen"), (r.dialog, "an open dialog")]
         .iter()
         .filter(|(n, _)| *n > 0)
         .map(|(n, what)| format!("{what} on {n}"))
@@ -14368,7 +14506,10 @@ fn drain_inboxes(app: &AppHandle) {
             return;
         }
         let (gate, box_empty, screen_idle, composer) = pane_state(&app.state::<PaneEmus>(), &pane);
-        app.state::<Inbox>().note_reading(&pane, composer);
+        // One row when a dialog hold begins, none on the ticks after it (`Inbox::note_reading`).
+        if let Some(d) = app.state::<Inbox>().note_reading(&pane, composer) {
+            chair_audit(app, dialog_hold_row(short_id(&pane), d, app.state::<Inbox>().depth(&pane)));
+        }
         // L295: a STOP or HOLD that waited (for his draft, or an unreadable composer) is taken before the FIFO head, by the same rule
         // as at the door; one that ever saw his draft is never sent with Esc (`interrupt_take`).
         let decision = interrupt_decision(gate, composer, screen_idle, enabled);
@@ -26068,6 +26209,308 @@ mod inbox_tests {
         assert!(inbox.take_ready("never-seen", PaneGate::Unstamped, false, true, Instant::now(), true).is_none());
         assert_eq!(inbox.depth("never-seen"), 0);
         assert!(inbox.panes().is_empty());
+    }
+
+    // ---- AN OPEN DIALOG IS NOT IDLE. Every screen below is a real frame rendered by vt100 0.15, as production renders it: a
+    // permission prompt, a plan approval, and two questions (one with its first choice selected, one with its fourth choice
+    // selected directly under the rule). Rows that carried a path or a session name are left out above and below the dialog; no
+    // row is written by hand. The fourth-choice frame also carries its real TYPED grid: the dialog is drawn off the default
+    // colour, so that grid's `❯` row is blank.
+    fn permission_prompt() -> Vec<String> {
+        vec![
+            "❯ Use the Bash tool exactly once to run sleep 2 && echo alpha. Then write exactly one line: \"arrived: <none, or the".to_string(),
+            "  text of every message from another session or the user that arrived while you worked, quoted>\".".to_string(),
+            "".to_string(),
+            "● Bash(sleep 2 && echo alpha)".to_string(),
+            "  ⎿  Waiting…".to_string(),
+            "".to_string(),
+            "─".repeat(120),
+            " Bash command".to_string(),
+            " Sleep two seconds then echo alpha".to_string(),
+            "".to_string(),
+            "╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌".to_string(),
+            " sleep 2 && echo alpha".to_string(),
+            "╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌".to_string(),
+            "".to_string(),
+            " Rule Bash from command line arguments says to ask.".to_string(),
+            " /permissions to update rules".to_string(),
+            "".to_string(),
+            " Do you want to proceed?".to_string(),
+            " ❯ 1. Yes".to_string(),
+            "   2. No".to_string(),
+            "".to_string(),
+            " Esc to cancel · Tab to amend · ctrl+x r to report unwanted prompt".to_string(),
+        ]
+    }
+    fn plan_approval() -> Vec<String> {
+        vec![
+            "─".repeat(120),
+            " Would you like to proceed?".to_string(),
+            "".to_string(),
+            " ❯ 1. Yes, and use auto mode".to_string(),
+            "   2. Yes, manually approve edits".to_string(),
+            "   3. Tell Claude what to change".to_string(),
+            "      shift+tab to approve with this feedback".to_string(),
+            "".to_string(),
+            " ctrl+g to edit in Notepad · ~\\.claude\\pla…\\plan-how-to-create-twinkly-tulip-of-3ed7fc04-d2db-4440-9310-726ad47bb87c.md".to_string(),
+        ]
+    }
+    fn question_choice_four() -> Vec<String> {
+        vec![
+            "❯ Use the AskUserQuestion tool exactly once to ask me whether I prefer red or blue, with those two options. Do nothing".to_string(),
+            "  else.".to_string(),
+            "─".repeat(120),
+            " ☐ Color".to_string(),
+            "".to_string(),
+            "Do you prefer red or blue?".to_string(),
+            "".to_string(),
+            "  1. Red".to_string(),
+            "     Select red as your preference".to_string(),
+            "  2. Blue".to_string(),
+            "     Select blue as your preference".to_string(),
+            "  3. Type something.".to_string(),
+            "─".repeat(120),
+            "❯ 4. Chat about this".to_string(),
+            "".to_string(),
+            "Enter to select · ↑/↓ to navigate · ctrl+g to edit in Notepad · Esc to cancel".to_string(),
+        ]
+    }
+    fn question_wide() -> Vec<String> {
+        vec![
+            "─".repeat(201),
+            "←  ☐ Restart  ☐ Close door  ✔ Submit  →".to_string(),
+            "".to_string(),
+            "│ Restart Consonance now? It turns on the STOP interrupt built earlier tonight (installed 03:29, but the app has been running since 02:50). Every pane restarts and resumes its session; the track".to_string(),
+            "│ builder is already paused.".to_string(),
+            "".to_string(),
+            "❯ 1. Restart now (Recommended)".to_string(),
+            "     Most panes are idle. A is only probing scratch sessions. The STOP interrupt goes live and its owed live check runs.".to_string(),
+            "  2. Later".to_string(),
+            "     Keep the current app running; STOPs keep queuing behind busy panes until you restart.".to_string(),
+            "  3. Type something.".to_string(),
+            "─".repeat(201),
+            "  4. Chat about this".to_string(),
+            "".to_string(),
+            "Enter to select · Tab/Arrow keys to navigate · Esc to cancel".to_string(),
+        ]
+    }
+    fn busy_no_dialog_wide() -> Vec<String> {
+        vec![
+            "✽ Newspapering… (5s · ↓ 375 tokens · thinking with high effort)".to_string(),
+            "".to_string(),
+            "─".repeat(201),
+            "❯ Press up to edit queued messages".to_string(),
+            "".to_string(),
+            "      5".to_string(),
+            "  ⏵⏵ bypass permissions on (shift+tab to cycle) · ⧉ t180_progress_map · esc to interrupt".to_string(),
+        ]
+    }
+    fn question_choice_four_typed() -> Vec<String> {
+        vec![
+            "".to_string(),
+            "".to_string(),
+            "─".repeat(120),
+            "".to_string(),
+            "".to_string(),
+            "Do you prefer red or blue?".to_string(),
+            "".to_string(),
+            "     Red".to_string(),
+            "".to_string(),
+            "     Blue".to_string(),
+            "".to_string(),
+            "".to_string(),
+            "".to_string(),
+            "".to_string(),
+            "".to_string(),
+            "".to_string(),
+        ]
+    }
+
+    fn dialogs() -> Vec<(&'static str, Vec<String>, Vec<String>)> {
+        vec![
+            ("a permission prompt", permission_prompt(), permission_prompt()),
+            ("a plan approval", plan_approval(), plan_approval()),
+            ("a question, its first choice selected", question_wide(), question_wide()),
+            ("a question, its fourth choice selected under the rule", question_choice_four(), question_choice_four_typed()),
+        ]
+    }
+
+    const PAST_THE_BOUND: Duration = Duration::from_millis(MAX_HOLD_MS + 1_000);
+    const GATES: [PaneGate; 5] =
+        [PaneGate::Ready, PaneGate::Working, PaneGate::Stale, PaneGate::Unstamped, PaneGate::Contradicted];
+
+    /// One queued ring and one drain tick on this screen, `waited` after it was queued: true when the drain would WRITE it.
+    fn drain_writes(rendered: &[String], typed: &[String], gate: PaneGate, waited: Duration, enabled: bool) -> bool {
+        let inbox = Inbox::new();
+        let t0 = Instant::now();
+        inbox.push("p", "[pane:B] a ring".into(), "a ring".into(), t0);
+        let c = composer_state(rendered, typed);
+        inbox.note_reading("p", c);
+        let idle = pane_idle_for_delivery(rendered, typed, QUIET);
+        inbox.take_ready_read("p", gate, c.is_empty(), idle, t0 + waited, enabled).is_some()
+    }
+
+    #[test]
+    fn a_ring_to_a_pane_showing_a_dialog_stays_queued_whatever_the_stamp_and_past_the_bound() {
+        for (what, r, t) in dialogs() {
+            for gate in GATES {
+                for waited in [Duration::ZERO, PAST_THE_BOUND] {
+                    assert!(
+                        !drain_writes(&r, &t, gate, waited, true),
+                        "{what}: {gate:?} after {} s wrote into the dialog",
+                        waited.as_secs()
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn a_dialog_holds_even_with_the_idle_gate_switched_off() {
+        for (what, r, t) in dialogs() {
+            for gate in GATES {
+                assert!(!drain_writes(&r, &t, gate, Duration::ZERO, false), "{what}: {gate:?}, gate off");
+            }
+        }
+    }
+
+    #[test]
+    fn a_stop_never_sends_esc_into_a_dialog_and_never_pastes_into_one() {
+        for (what, r, t) in dialogs() {
+            let c = composer_state(&r, &t);
+            let idle = pane_idle_for_delivery(&r, &t, QUIET);
+            for gate in GATES {
+                for enabled in [true, false] {
+                    let d = interrupt_decision(gate, c, idle, enabled);
+                    assert!(
+                        !matches!(d, Interrupt::EscThenDeliver | Interrupt::DeliverPlain),
+                        "{what}: {gate:?}, gate on={enabled} -> {d:?}"
+                    );
+                    let inbox = Inbox::new();
+                    inbox.push("p", "[chair:MAIN] STOP: the run".into(), "STOP".into(), Instant::now());
+                    inbox.note_reading("p", c);
+                    assert!(inbox.take_interrupt("p", d, Instant::now()).is_none(), "{what}: {gate:?}: a queued STOP was taken");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn the_no_dialog_control_still_delivers() {
+        let s = post_done_screen();
+        for gate in [PaneGate::Ready, PaneGate::Stale, PaneGate::Unstamped] {
+            assert!(drain_writes(&s, &s, gate, Duration::ZERO, true), "{gate:?}: a finished pane with an empty composer");
+        }
+        assert!(!drain_writes(&s, &s, PaneGate::Working, Duration::ZERO, true), "a working pane holds, as before");
+    }
+
+    #[test]
+    fn his_draft_still_holds_as_it_always_has() {
+        let s = screen("❯ we need to get that solid before 8am", false);
+        assert!(!drain_writes(&s, &s, PaneGate::Ready, Duration::ZERO, true), "his draft holds the ring");
+        let inbox = Inbox::new();
+        let t0 = Instant::now();
+        inbox.push("p", "a ring".into(), "a ring".into(), t0);
+        inbox.note_reading("p", composer_state(&s, &s));
+        let forced = inbox.take_ready("p", PaneGate::Ready, false, false, t0 + PAST_THE_BOUND, true).and_then(|(_, _, f)| f);
+        assert_eq!(forced, Some(Forced::SignalOutranked), "the draft's hold keeps the bound it has always had");
+    }
+
+    // ---- The guard's own rows: the detector on each kind and on the controls, one board row a hold, and the wiring.
+
+    #[test]
+    fn each_dialog_kind_is_named_from_its_own_real_screen() {
+        assert_eq!(open_dialog(&permission_prompt()), Some(Dialog::Permission));
+        assert_eq!(open_dialog(&plan_approval()), Some(Dialog::PlanApproval));
+        assert_eq!(open_dialog(&question_wide()), Some(Dialog::Question));
+        assert_eq!(open_dialog(&question_choice_four()), Some(Dialog::Question));
+    }
+
+    #[test]
+    fn a_question_with_its_fourth_choice_selected_is_not_an_empty_composer() {
+        // Before the guard this frame read EMPTY: the choice sits directly under the rule, so `composer_row` took it for the
+        // composer, and the dialog is drawn off the default colour, so the typed grid is blank there.
+        let (r, t) = (question_choice_four(), question_choice_four_typed());
+        assert_eq!(composer_state(&r, &t), Composer::Unreadable(Unreadable::Dialog(Dialog::Question)));
+        assert!(!pane_idle_for_delivery(&r, &t, QUIET), "the pane read idle with a question open");
+    }
+
+    #[test]
+    fn no_dialog_is_read_where_there_is_none() {
+        for (what, s) in [
+            ("a finished pane", post_done_screen()),
+            ("a busy pane at full width", busy_no_dialog_wide()),
+            ("his draft that starts with a numbered item", screen("❯ 1. the merge first. Do you want to proceed?", false)),
+            ("his draft that wraps onto a second row", {
+                let mut s = screen("❯ when the prompt opens", false);
+                s.insert(4, "  press Esc to cancel it and tell me".to_string());
+                s
+            }),
+            ("an empty composer", screen("❯", false)),
+            ("a turn in flight", screen("❯", true)),
+        ] {
+            assert_eq!(open_dialog(&s), None, "{what}");
+        }
+        // a question answered earlier and still drawn above a live composer: the grid keeps old rows at scrollback 0
+        let mut s = question_wide();
+        s.extend(post_done_screen());
+        assert_eq!(open_dialog(&s), None, "an answered question above the composer");
+        // and an answered permission prompt above a live question: only the frame under the last rule names the kind
+        let mut s = permission_prompt();
+        s.extend(question_choice_four());
+        assert_eq!(open_dialog(&s), Some(Dialog::Question), "a permission prompt answered earlier, a question open now");
+    }
+
+    #[test]
+    fn one_board_row_per_dialog_hold_not_one_per_tick() {
+        let inbox = Inbox::new();
+        let t0 = Instant::now();
+        inbox.push("p", "a ring".into(), "a ring".into(), t0);
+        inbox.push("p", "another ring".into(), "another ring".into(), t0);
+        let d = composer_state(&permission_prompt(), &permission_prompt());
+        let rows = |ticks: usize| (0..ticks).filter(|_| inbox.note_reading("p", d).is_some()).count();
+        assert_eq!(rows(20), 1, "twenty ticks of one open dialog");
+        assert!(inbox.note_reading("p", Composer::Empty).is_none(), "the dialog closed: no row");
+        assert_eq!(rows(20), 1, "a dialog opened again is a second hold");
+        assert!(Inbox::new().note_reading("p", d).is_none(), "nothing queued: no hold and no row");
+        let row = dialog_hold_row("abcd1234", Dialog::Question, 2);
+        assert!(row.starts_with("WAITING ON AN OPEN DIALOG -> abcd1234 (2 waiting): a question"), "{row}");
+    }
+
+    #[test]
+    fn the_door_and_the_drain_both_ask_for_a_dialog_before_they_write() {
+        let src = include_str!("main.rs");
+        let body = |sig: &str| {
+            let rest = &src[src.find(sig).unwrap_or_else(|| panic!("no {sig}"))..];
+            rest[..rest.find("\n}\n").expect("no end of function")].to_string()
+        };
+        let door = body(concat!("fn gate_or", "_queue("));
+        let ask = door.find(concat!("dialog_holds(Some(com", "poser))")).expect("the door never asks for a dialog");
+        let write = door
+            .find(concat!("drain_decision(gate, box_empty, screen_idle, ", "Duration::ZERO, enabled)"))
+            .expect("the door's own decision");
+        assert!(ask < write, "the door decides to write before it asks for a dialog");
+        let drain = body(concat!("fn drain_in", "boxes("));
+        assert!(drain.contains(concat!("chair_audit(app, dialog_hold", "_row(")), "the drain posts no row when a dialog hold begins");
+    }
+
+    /// The native door (`native_skips_wait`) lets a ring through without waiting for the turn to end when the composer reads empty.
+    /// A dialog never reads empty, the drain's native arm (which reads the gate as Ready) still holds on one, and at the door the
+    /// dialog is asked before the native skip. A STOP held by a dialog sent no Esc, so what follows the dialog is plain, never `now`.
+    #[test]
+    fn an_open_native_door_does_not_skip_the_wait_into_a_dialog() {
+        for (what, r, t) in dialogs() {
+            let c = composer_state(&r, &t);
+            assert!(!crate::native_door::skips_turn_wait(true, c.is_empty()), "{what}: an open native door skipped the wait");
+            assert!(!drain_writes(&r, &t, PaneGate::Ready, PAST_THE_BOUND, true), "{what}: the drain's native arm wrote into it");
+        }
+        assert_eq!(crate::native_door::priority_for(true, false), crate::native_door::Priority::Plain, "no Esc, no `now`");
+        let src = include_str!("main.rs");
+        let door = &src[src.find(concat!("fn gate_or", "_queue(")).expect("the door")..];
+        let door = &door[..door.find("\n}\n").expect("its end")];
+        let ask = door.find(concat!("dialog_holds(Some(com", "poser))")).expect("the door never asks for a dialog");
+        let native = door.find(concat!("if native_skips", "_wait(pane_id, box_empty)")).expect("the door's native skip");
+        assert!(ask < native, "the door lets the native skip go before it asks for a dialog");
     }
 }
 
