@@ -2432,3 +2432,8 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 - also: the LuaJIT runner is the driver repo's own harness/tools/luarun.ps1, not the lighthouse's (my L handoff named the wrong one; with the wrong path the Lua row SKIPS and M4, M5 read NOT CAUGHT)
 - evidence: t180-ai-driver c-d697-drift 9b0dff441 (lines/out/rd1_P.out, lag_P.out, table_P.out, twin_P.out, twin_angle0_P.out); tests 9/9, mutants applied 7 / caught 7 / NOT APPLIED 0
 - hand-back: `exo_memory/handback/p-d699-drift-C_2026-12-06.md`
+
+## 2026-12-06 D701 (D): the engine takes the written gas p201; AC's gas column is a lagged reading
+- finding: CSP's lib.lua (0.2.11) says ac.overrideGasInput is the gas "passed to engine" and "doesn't show up in instruments"; the record's gas column is ac.getCar(1).gas (harness :293). In the D700 slip record the engine's rpm rate fits p201 at lag 0 (R2 0.492) and not the column (0.105, against 0.102 with no gas term); split frames p201 0.01 / column 0.75 give -4460 rpm/s, p201 0.88 / column 0.14 give +7539 rpm/s. Do not build a 0.7 s gas lead; read gas from p201. Open, inferred: whether the column's lag is an AC pedal filter the override bypasses, or only the reading (the override is on in every run); so keep INP_GAS_OVERRIDE = true. General form: a value a Lua app reads off the car state is a report, not the input; check which one the physics obeys before designing against its lag. Wrong if, at whichgas.js a2ab9036 on a record with the override off, the column fits the rpm rate better than p201
+- evidence: C:\consonance-scratch\c-d701\whichgas_slip.out 9437dc0f, whichgas_lag.out 5300d3a0, jetc8_slip.out e48d2876 (all sha256)
+- hand-back: `exo_memory/handback/p-d701-gas-C_2026-12-06.md`
