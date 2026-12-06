@@ -365,3 +365,51 @@ The car: O's inp1o-ls4, sha list 2e71cc52adf9b33c.
 - **The unwelcome outcome, named:** "the larger cap overdrives at speed: from 120 km/h a δ up to 9° spins the car, and the guard
   parks it (yaw over 2.4 rad/s for 1.5 s); or the lane still drifts because the hub cannot pull 3.6° worth of force at pit speed."
 - **The first thing I'll read:** every park and its reason, the yaw against the asked yaw, and the steer against its cap in the lane.
+
+## 12. H3b scored: law v5b with hub v3 on the AI slot, L-S4
+
+checked: the run's removed car copy carries law v5b (996e7c82ad5c85de) and hub v3 (bd6d347599dda609). The car is O's inp1p-ls4 (sha
+list 932c830283f76ca7, my cross-read and GO). AC closed with the track byte-equal and acs.exe 0 (`d697-h3b.out`).
+`node scorefollow.js …\p1\h3b\rec --car 1 --log …\h3b-csp.log` → `score_h3b.out` (dfa1481462fcfb27); rows from `dump0.js … 1 3`.
+
+| row | read | verdict |
+|---|---|---|
+| **F1** | "leaves its box … from pit row 6 (0.0 m off it)" → "merged from the pit line at pit row 43"; max pit offset 4.31 m (H3: 6.89 m) | **GREEN** |
+| **F2** | 3,574 frames; weight agreeing 407.8, opposing 1,499.2 | **RED** |
+| **F3** | 3,589 mode-1 ground frames; \|offset\| median 18.56 m, p95 57.28 m; steer at its cap on 764 | **RED** |
+| **F4** | no frame with neither pedal at a limit | NOT READ |
+| **H4** | "hubsteer max \|F\| 22796 N" by writer 10 s, "25840 N" by 20 s | **RED** by the registered 4-6 kN |
+| park | "stuck (off the line) at row 8142, 64.6 m off the line, 223 km/h" (24.17 s) | |
+
+**What the lap did:**
+- **The lane held.** In the pit exit the steer sat at the hub route's cap of −0.400 (δ 3.6°) from 14.69 s, and the pit offset stayed
+  at −3.3 to −4.2 m. The cap from his wheel angles did what H3's column cap could not.
+- **The same bump as H3.** At record 15.3-16.5 s the car left the ground (ground 2.72 m) and the speed fell 63.7 → 8.2 km/h. H3 took
+  off there and came down into five collisions (§10). It is a place on the pit exit's merge, met twice now.
+- **A slow recovery.** From 16.5 s, at 6-50 km/h, with the steer held at −0.400, the yaw ran +11 to +24°/s in the asked direction
+  once the car straightened. But the heading had been knocked to −46°, and the offset grew −6 → −33 m by 20.4 s.
+- **Then an overshoot at speed.** Past 120 km/h the cap rose to 1.0.
+  - The steer went to +1.000 (δ 9°) at 132-200 km/h, the yaw ran −35 to −75°/s, and the offset swung through the line to +68 m.
+  - The car was parked off the line at 223 km/h.
+  - The v5 guard did not fire: no yaw over 2.4 rad/s held for 1.5 s. Not a spin.
+- **F2 red is the overshoot,** by the rule's reading: the steer leads the heading through a swing.
+
+**Against the registered outcomes (§11):**
+- "The larger cap overdrives at speed … spins the car and the guard parks it": **not fired** as worded, since no spin and no guard
+  park. But the 9° cap did drive the overshoot at speed.
+- "Or the lane still drifts": **not fired.** The lane held at 4.3 m.
+- **A third failure, named here after the run:** recovering from the pit-exit bump, the outer law's offset loop overshot about
+  100 m peak to peak. The inner yaw loop had sat at its cap through the slow part, so the asked and delivered yaw parted, and the
+  integral was clamped at the cap when the car crossed.
+
+**H4 red, inferred:** the clamp holds each wheel to μ(Fz)·Fz with the wheel's **live** load. 25.8 kN means a load of about 14 kN, from
+the landing after the bump or from downforce at 200 km/h; not separated here. The registered 4-6 kN assumed static loads.
+
+**What it says, inferred:**
+1. The hub route's lane cap works: F1 holds and the pit offset stays at 4.3 m.
+2. The pit exit's bump on L-S4 is a confound for every lap that merges there. A start on the line past it, or a hold through it,
+   would read the law without it.
+3. **The outer law needs its asked yaw limited by what the inner loop can deliver at that speed, or a slower ω after a disturbance.**
+   - With ω 0.8 the law asked a yaw the capped steer could not give at 6-50 km/h. It then carried a heading error of 50° or more into
+     speed.
+   - A cap on ψ_e's term, or ω scaled with how far the car is off its line, are the candidates. Neither is taken.
