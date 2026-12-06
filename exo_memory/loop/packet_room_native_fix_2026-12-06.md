@@ -48,3 +48,44 @@ Added mini laps, beside B's and C's below:
 ## Registered
 - After the restart, the next chair order to B carries no "NATIVE NOT SENT" row on the board. If it does, the fix did nothing, and
   the record says so.
+
+## Amended 06:4x: the room reads reality before it builds (his "do it.", 06:39, to the librarian's proposal)
+PARALLEL: "do it." (2026-12-06 06:39 L, his reply to "Say go and I'll send step 0 to O and P while L306 lands"; brief
+lighthouse_the_room.md). Step 0 only runs beside L306's landing; it reads and runs, it builds nothing and commits no code.
+His words behind it: 06:37 "the room itself should come together to catch each other ... we shouldnt rely on subagents to guide us";
+06:31 "having it not interrupt a tool mid run saves us a lot of tokens over the long run, we need to find a way to make it work".
+Review behind the native items: research/native_door_review_2026-12-06.md (all three passes).
+
+### Step 0, the live read (beside L306's landing; P is landing L306, so C takes P's share)
+- **O, the native door on the real thing.** With a scratch node script (never printing the token), post ONE message by hand through
+  B's real token file `C:\Consonance\data\inbox-token\12fb81f6.json`: auth line, then the user line as native_door.rs builds it, PLAIN
+  priority. Text: `[chair:MAIN] native door live test (L307 step 0): reply with one line "native received", do nothing else.` Post a
+  board line before sending. B is idle, so this checks both the 2.1.337 line format and that an idle interactive seat starts a turn.
+  Then the same to one busy scratch interactive session mid-tool, to see the read at the next tool boundary and whether it switches.
+  Record: did each render, how framed ("another Claude session"?), how long, and what the seat did. If B never shows it, STOP: the
+  format itself is off, and it comes to him before any line is written.
+- **C, the two gate defects (A's items).** Reproduce each on tonight's real refused texts (sources-gate.jsonl rings 9a3c5cd29c41,
+  331aa5729e09, 7afa2dbeddbc; the reply-slot refusals in this seat's turns). Also judge C's own board-line item against the 13
+  NATIVE NOT SENT rows nobody saw.
+- **A, the three tool items (E's and O's).** Reproduce the shown-strings sweep missing `'"'` (main.rs:14262), leftovers.js missing a
+  99-min orphan that held a cell, and F9 (`Set-Location` in packetsInCommit) on real input.
+- Each reader: reproduced (with the command and output) → it stays; not reproduced → it is DROPPED, and says so. Leave to say "do not
+  build this" on any item.
+
+### The freeze
+No new gate, hook or check in L307 or L308 unless its step-0 read shows a real failure on tonight's board or files. Prefer removing to
+adding. The two-round review cap (research/review_convergence_2026-12-06.md) holds.
+
+### B's native piece, rewritten (built only if O's read is green), superseding "Mini laps → B" above
+- parse_token_file: the documented, safety-only rule: exact `\.\pipe\` prefix; no `/`, no control character, no empty, `.` or `..`
+  segment; at most 256 characters; token non-empty, at most 4096. The 5-character-token row is amended by name (the rule it held was
+  our guess, not Claude Code's).
+- No Esc to a native seat for an ordinary order (`esc_allowed(letter) = !is_native_door(letter)`, the four sites in the review's code
+  pass). A STOP keeps its Esc. Remove `now` and its machinery (his answer: plain priority only, no denial in his name).
+- Not read in 30 s while a tool runs → the chair is asked whether to Esc. Never seen by the seat's turn end (cap 600 s) → ONE
+  "NATIVE DOOR BROKEN -> <pane>" raised, once per token file. A resend carries a stamp (identical repeats are dropped).
+- Seat rule line: a native message headed `[chair:MAIN]` is the room's order.
+
+## Registered (06:4x)
+- If L307 lands any item that never worked once against the real thing, step 0 did nothing as a habit, and it becomes a packet line
+  the tier gate refuses without (READS-LIVE: and its output path).

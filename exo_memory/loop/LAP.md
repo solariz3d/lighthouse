@@ -12,3 +12,4 @@ dispatch gates.
 | id | machine | chunk | opened | status | sha |
 |---|---|---|---|---|---|
 | L306 | L | the LAP gate (packet loop/packet_room_lap_gate_2026-12-06.md) | 2026-12-06 04:2x L | open | - |
+| L307 | L | native door fix, owed gate and tool defects; step 0 live read only beside L306 (packet loop/packet_room_native_fix_2026-12-06.md, PARALLEL: his "do it." 06:39) | 2026-12-06 06:4x L | parallel | - |
