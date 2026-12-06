@@ -2997,6 +2997,7 @@ fn start_tailer(
                         continue;
                     }
                     if let Ok(v) = serde_json::from_slice::<serde_json::Value>(line) {
+                        note_interrupt(&pane_id, &v); // L304 (E): the transcript's own interrupt line, for `pane_state`
                         if let Some((role, text)) = extract_turn_tracked(&v, &mut visit_state) {
                             // Cycle 3: the turn's own time, out of the record the tailer is
                             // already holding. Push time only if the record can't supply one.
@@ -13015,6 +13016,11 @@ enum PaneGate {
     /// `last_byte` only moves once the pane ECHOES. So for one round-trip after we write, a
     /// positive stamp describes the turn BEFORE the one we just started.
     Contradicted,
+    /// L304 (E): `Stale`'s reading (the stamp says working, the screen is idle) WHERE THE PANE'S OWN TRANSCRIPT RECORDS AN INTERRUPT
+    /// written at or after the stamp: Claude Code's `[Request interrupted by user]` line, from his Esc or the room's. The turn ended
+    /// by an interrupt, not a kill, and the two no longer read alike. Delivery treats it exactly as `Stale` (the screen decides,
+    /// bounded); the word differs, and the window's X does not count it as working. Read by `interrupted_reading`.
+    Interrupted,
 }
 
 impl PaneGate {
@@ -13023,6 +13029,7 @@ impl PaneGate {
             PaneGate::Ready => "stamp=ready",
             PaneGate::Working => "stamp=working",
             PaneGate::Stale => "stamp=STALE (says working, screen says otherwise)",
+            PaneGate::Interrupted => "stamp=working, INTERRUPTED (the transcript records an interrupt after it; the screen decides)",
             PaneGate::Unstamped => "NO STAMP — fell back to the bounded screen gate",
             PaneGate::Contradicted => "stamp=ready CONTRADICTED (says done, a live turn is on screen)",
         }
@@ -13031,6 +13038,54 @@ impl PaneGate {
     fn is_stamped(&self) -> bool {
         matches!(self, PaneGate::Ready | PaneGate::Working)
     }
+}
+
+/// L304 (E): CLAUDE CODE'S OWN RECORD OF AN INTERRUPTED TURN. No hook fires on an interrupt (Stop does not, and StopFailure is for an
+/// API error), but the transcript gets one user line whose whole text is one of these, at the moment of the Esc. 137 of them in
+/// L's transcripts on 2026-12-06 (exo_memory/handback/p-l304-scope-E_2026-12-06.md §2).
+const INTERRUPT_MARKERS: [&str; 2] = ["[Request interrupted by user]", "[Request interrupted by user for tool use]"];
+
+/// When `v` is the marker line (a main-chain user line whose whole text is a marker), its time in unix ms; otherwise None. A line that
+/// quotes the marker among other words, or a subagent's (`isSidechain`), is not one. PURE.
+fn interrupt_record_at(v: &serde_json::Value) -> Option<u64> {
+    if v.get("type")?.as_str()? != "user" || v.get("isSidechain").and_then(|b| b.as_bool()) == Some(true) {
+        return None;
+    }
+    let text = match v.get("message")?.get("content")? {
+        serde_json::Value::String(s) => s.as_str(),
+        serde_json::Value::Array(a) if a.len() == 1 && a[0].get("type").and_then(|t| t.as_str()) == Some("text") => a[0].get("text")?.as_str()?,
+        _ => return None,
+    };
+    if !INTERRUPT_MARKERS.contains(&text) {
+        return None;
+    }
+    iso_utc_ms(v.get("timestamp")?.as_str()?)
+}
+
+/// `Stale` becomes `Interrupted` when the pane's last recorded interrupt is at or after its stamp; every other reading is
+/// returned as it came. PURE.
+fn interrupted_reading(gate: PaneGate, stamp_at: Option<u64>, interrupt_at: Option<u64>) -> PaneGate {
+    match (gate, stamp_at, interrupt_at) {
+        (PaneGate::Stale, Some(stamp), Some(cut)) if cut >= stamp => PaneGate::Interrupted,
+        _ => gate,
+    }
+}
+
+/// The last interrupt each pane's transcript recorded, in unix ms: written by its tailer (`note_interrupt`), read by `pane_state`.
+static INTERRUPTED_AT: std::sync::OnceLock<Mutex<HashMap<String, u64>>> = std::sync::OnceLock::new();
+fn interrupted_at() -> &'static Mutex<HashMap<String, u64>> {
+    INTERRUPTED_AT.get_or_init(|| Mutex::new(HashMap::new()))
+}
+fn note_interrupt(pane_id: &str, v: &serde_json::Value) {
+    if let Some(at) = interrupt_record_at(v) {
+        if let Ok(mut m) = interrupted_at().lock() {
+            m.insert(pane_id.to_string(), at);
+        }
+    }
+}
+/// When the pane's stamp was written, or None.
+fn stamp_written_at(pane: &str) -> Option<u64> {
+    stamp_at_ms(&fs::read_to_string(ready_path(pane)).ok()?)
 }
 
 /// Combine the stamp with the live screen. `screen` is `None` when the emulator cannot be read —
@@ -13559,7 +13614,7 @@ fn drain_decision(
         // mid-turn by its own account, corroborated on screen: hold, and do not count
         PaneGate::Working => Drain::Hold,
         // the gate is guessing again; this is the pre-stamp behaviour, kept whole
-        PaneGate::Stale | PaneGate::Unstamped => bounded(screen_idle, Forced::NoUsableSignal),
+        PaneGate::Stale | PaneGate::Interrupted | PaneGate::Unstamped => bounded(screen_idle, Forced::NoUsableSignal),
         // THE MIRROR FALLS BACK, IT DOES NOT DELIVER AND IT DOES NOT HOLD FOREVER. Same shape as
         // `Stale`, for the same reason: the stamp is not evidence, so the screen decides, bounded.
         PaneGate::Contradicted => bounded(screen_idle, Forced::SignalContradicted),
@@ -13882,7 +13937,11 @@ fn pane_state(emus: &PaneEmus, pane_id: &str) -> (PaneGate, bool, bool, Composer
         Some((lines, typed, quiet)) => {
             let composer = composer_state(&lines, &typed);
             (
-                pane_gate(read_stamp(pane_id), Some((&lines, quiet))),
+                interrupted_reading(
+                    pane_gate(read_stamp(pane_id), Some((&lines, quiet))),
+                    stamp_written_at(pane_id),
+                    interrupted_at().lock().ok().and_then(|m| m.get(pane_id).copied()),
+                ),
                 composer.is_empty(),
                 pane_idle_for_delivery(&lines, &typed, quiet),
                 composer,
@@ -19340,9 +19399,10 @@ fn leave_close_requested(app: &AppHandle) {
 // went straight into `leave_close_requested`, which ends every seat.
 
 /// The seats whose gate is not Ready, in the order given, or None when the X may close as today (every seat Ready, or no seats).
-/// Unknown counts as working (fail-safe): Stale, Unstamped and Contradicted ask exactly as Working does.
+/// Unknown counts as working (fail-safe): Stale, Unstamped and Contradicted ask exactly as Working does. L304 (E): Interrupted does
+/// not ask: its turn ended by an interrupt the transcript recorded, so it is at its prompt, as Ready is.
 fn close_needs_confirm(seats: &[(String, PaneGate)]) -> Option<Vec<(String, PaneGate)>> {
-    let working: Vec<(String, PaneGate)> = seats.iter().filter(|(_, g)| *g != PaneGate::Ready).cloned().collect();
+    let working: Vec<(String, PaneGate)> = seats.iter().filter(|(_, g)| !matches!(g, PaneGate::Ready | PaneGate::Interrupted)).cloned().collect();
     if working.is_empty() { None } else { Some(working) }
 }
 
@@ -19449,6 +19509,7 @@ fn gate_word(g: PaneGate) -> &'static str {
         PaneGate::Ready => "ready",
         PaneGate::Working => "working",
         PaneGate::Stale => "stale",
+        PaneGate::Interrupted => "interrupted",
         PaneGate::Unstamped => "unstamped",
         PaneGate::Contradicted => "contradicted",
     }
@@ -24818,14 +24879,17 @@ mod ready_signal_tests {
             PaneGate::Stale => 2,
             PaneGate::Unstamped => 3,
             PaneGate::Contradicted => 4,
+            // L304 (E): the new variant, mapped here because this match is exhaustive by design (the rule changed: a sixth gate)
+            PaneGate::Interrupted => 5,
         }
     }
-    const ALL_GATES: [PaneGate; 5] = [
+    const ALL_GATES: [PaneGate; 6] = [
         PaneGate::Ready,
         PaneGate::Working,
         PaneGate::Stale,
         PaneGate::Unstamped,
         PaneGate::Contradicted,
+        PaneGate::Interrupted,
     ];
 
     #[test]
@@ -29985,6 +30049,84 @@ mod owed_visit_tests {
         for t in [owed_work_text("O", "committee", &owed(OWING), NOW).unwrap(), owed_work_text("M", "librarian", &owed(ALL_IN), NOW).unwrap()] {
             assert!(!t.trim_start().starts_with('/') && !t.contains("/compact") && !t.contains("/clear"), "a work turn is never a command: {t}");
         }
+    }
+}
+
+// L304 (E): an "interrupted" reading distinct from "stale" (item 8 of his 12-02 approval, handoff_lighthouse_2026-12-02-L.md:59).
+#[cfg(test)]
+mod interrupted_status_tests {
+    use super::*;
+
+    fn marker_line(text: &str, ts: &str, sidechain: bool) -> serde_json::Value {
+        serde_json::json!({ "type": "user", "isSidechain": sidechain, "timestamp": ts,
+            "message": { "role": "user", "content": [ { "type": "text", "text": text } ] } })
+    }
+
+    #[test]
+    fn the_transcripts_own_interrupt_line_is_read_with_its_time_in_both_forms() {
+        let ts = "2026-12-06T08:40:00.000Z";
+        let at = iso_utc_ms(ts).expect("premise: the time parses");
+        assert_eq!(interrupt_record_at(&marker_line("[Request interrupted by user]", ts, false)), Some(at));
+        assert_eq!(interrupt_record_at(&marker_line("[Request interrupted by user for tool use]", ts, false)), Some(at));
+        let as_string = serde_json::json!({ "type": "user", "timestamp": ts, "message": { "role": "user", "content": "[Request interrupted by user]" } });
+        assert_eq!(interrupt_record_at(&as_string), Some(at));
+    }
+
+    #[test]
+    fn a_quoted_marker_a_subagents_marker_or_an_untimed_one_is_not_an_interrupt() {
+        let ts = "2026-12-06T08:40:00.000Z";
+        assert_eq!(interrupt_record_at(&marker_line("he wrote [Request interrupted by user] here", ts, false)), None, "quoted among other words");
+        assert_eq!(interrupt_record_at(&marker_line("[Request interrupted by user]", ts, true)), None, "a subagent's own interrupt");
+        let assistant = serde_json::json!({ "type": "assistant", "timestamp": ts, "message": { "content": [ { "type": "text", "text": "[Request interrupted by user]" } ] } });
+        assert_eq!(interrupt_record_at(&assistant), None, "not a user line");
+        let two = serde_json::json!({ "type": "user", "timestamp": ts, "message": { "content": [
+            { "type": "tool_result", "tool_use_id": "t", "content": "x" }, { "type": "text", "text": "[Request interrupted by user]" } ] } });
+        assert_eq!(interrupt_record_at(&two), None, "a line carrying more than the marker");
+        let untimed = serde_json::json!({ "type": "user", "message": { "content": [ { "type": "text", "text": "[Request interrupted by user]" } ] } });
+        assert_eq!(interrupt_record_at(&untimed), None, "no time, nothing to compare with the stamp");
+    }
+
+    #[test]
+    fn stale_reads_interrupted_only_when_the_interrupt_is_at_or_after_the_stamp() {
+        assert_eq!(interrupted_reading(PaneGate::Stale, Some(1_000), Some(2_000)), PaneGate::Interrupted);
+        assert_eq!(interrupted_reading(PaneGate::Stale, Some(2_000), Some(2_000)), PaneGate::Interrupted, "the same millisecond counts");
+        assert_eq!(interrupted_reading(PaneGate::Stale, Some(2_000), Some(1_000)), PaneGate::Stale, "an interrupt before this turn began");
+        assert_eq!(interrupted_reading(PaneGate::Stale, Some(2_000), None), PaneGate::Stale, "no interrupt recorded: a kill");
+        assert_eq!(interrupted_reading(PaneGate::Stale, None, Some(2_000)), PaneGate::Stale, "a stamp with no time cannot be ordered");
+        for g in [PaneGate::Ready, PaneGate::Working, PaneGate::Unstamped, PaneGate::Contradicted] {
+            assert_eq!(interrupted_reading(g, Some(1_000), Some(2_000)), g, "{g:?} is not a stale stamp, so an interrupt does not relabel it");
+        }
+    }
+
+    #[test]
+    fn delivery_treats_interrupted_exactly_as_stale() {
+        for box_empty in [false, true] {
+            for idle in [false, true] {
+                for waited in [0, MAX_HOLD_MS - 1, MAX_HOLD_MS] {
+                    for enabled in [false, true] {
+                        let w = Duration::from_millis(waited);
+                        assert_eq!(drain_decision(PaneGate::Interrupted, box_empty, idle, w, enabled), drain_decision(PaneGate::Stale, box_empty, idle, w, enabled));
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn the_x_does_not_ask_about_an_interrupted_pane_and_still_asks_about_a_stale_one() {
+        assert_eq!(close_needs_confirm(&[("A".to_string(), PaneGate::Interrupted), ("B".to_string(), PaneGate::Ready)]), None);
+        let asked = close_needs_confirm(&[("A".to_string(), PaneGate::Interrupted), ("B".to_string(), PaneGate::Stale)]).expect("a stale seat still asks");
+        assert_eq!(asked, vec![("B".to_string(), PaneGate::Stale)]);
+        assert_eq!(gate_word(PaneGate::Interrupted), "interrupted");
+    }
+
+    #[test]
+    fn the_live_paths_read_it_the_tailer_notes_the_line_and_pane_state_relabels() {
+        let src = include_str!("main.rs");
+        let body = |name: &str| { let at = src.find(name).expect(name); &src[at..at + src[at..].find("\n}\n").expect("end")] };
+        assert!(body("fn start_tailer(").contains("note_interrupt(&pane_id, &v)"), "the tailer notes the transcript's interrupt line");
+        let ps = body("fn pane_state(");
+        assert!(ps.contains("interrupted_reading(") && ps.contains("stamp_written_at(pane_id)") && ps.contains("interrupted_at()"), "pane_state relabels a stale stamp");
     }
 }
 
