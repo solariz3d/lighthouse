@@ -186,9 +186,11 @@ the answer to a specific failure, and the comment above the function usually nam
   that tripped it). An "Amended" section may raise the tier after a miss. Since Amended 11:4x (D688 reopened) it also refuses UNDER-tiering: a just-do-it
   or check-it packet whose paths or subject touch a prove-it area (`AREAS`, `areasTouched`; overridden only by an Amended `TOUCHES:` line saying why
   it is seen at once and cheap to undo), and a release packet with no `REVIEW:` line naming its review of the diffs since the last one. Since L306 (A) it
-  also keeps the LAP rule (`decideLap`): a packet dated 2026-12-06 or later needs a `LAP: <id> — <chunk>` line in its first 15 lines, and one for a
-  lap other than the open lap is refused unless it carries `PARALLEL: "<his words>" (date, path)`; the open lap comes from
-  `consonance/tools/lap-open.js` (`openLap`, `lapLine`), loaded by path from the room's checkout (`repoRoot()`, as dispatch-gate.js: `FERRY_REPO`, else `room_path`), never the
+  also keeps the LAP rule (`decideLap`): a packet dated 2026-12-06 or later needs a `LAP: <id> — <chunk>` line in its first 15 lines, and one whose lap
+  is not in this machine's open set is refused, also when none is open ("open its row in LAP.md first"); a `parallel` row's packet carries
+  `PARALLEL: "<his words>" (date, path)` (any quote pair, outside fenced blocks). The open set comes from
+  `consonance/tools/lap-open.js` (`openSet(repoDir, machine)`, `lapLine`; the machine is `CONSONANCE_MACHINE`, else `machine_tag`, else
+  none, which reads room-wide, never the host name), loaded by path from the room's checkout (`repoRoot()`, as dispatch-gate.js: `FERRY_REPO`, else `room_path`), never the
   pane's cwd; when it cannot load, one visible line says `LAP gate off: cannot load lap-open.js (<path>)`. It fails open
   on any error and writes `<data>/tier-gate.jsonl` (the lap rule's rows carry `rule: "lap"`). Its mutants are `consonance/tools/tier-gate.mutants.js` (both suites); registration is
   `dev/shell/install.ps1` (`-Only tier-gate.js`). `consonance/tools/tier-time.js` (and its test) reads the board and prints, per just-do-it lap, the
