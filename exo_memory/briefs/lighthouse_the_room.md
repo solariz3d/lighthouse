@@ -685,3 +685,6 @@ carry it, so this brief does.
 - 2026-12-06 06:13 L, his: "well what the fuck, lets use research agents to help us gain more control back"
 
 - 2026-12-06 06:25 L, his: "so I had a plan. Spawn in some agents, teach them the room first, and the philosophies, then aim them at potential fixes stemming from your second last input."
+
+- 2026-12-06 06:31 L, his (on the native door review, point 3): "but having it not interrupt a tool mid run saves us a lot of tokens over the long run, we need to find a way to make it work. Your recommendations could also be looked at by more agents one last time being briefed, the same agents"
+- STATE (librarian, 06:3x): ruling amended: native stays and is made to work; no Esc before a native post, the newer order arrives at the next tool boundary; the same three agents re-briefed for one last review (docs, code, adversary measuring the Esc cost).
