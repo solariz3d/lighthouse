@@ -24038,7 +24038,11 @@ mod address_table_tests {
         assert_eq!(address_row("main", "call_librarian"), None, "the chair must not reach the librarian by the panes' edge");
         assert_eq!(address_row("human", "call_librarian"), None);
         assert_eq!(address_row("librarian", "call_librarian"), None, "the librarian does not ring itself");
-        assert_eq!(address_row("committee", "call_chair"), None, "panes do not speak into the orchestrator — that edge is the one the keeper cut");
+        // AMENDED L307 (O), by name: the rule changed. "panes do not speak into the orchestrator" was the keeper's cut; his
+        // 2026-12-06 06:49 workchain reopens it ("THEN BACK TO ORCH IF more work within that lap ... only the real finished landings
+        // come back the lib"), so committee -> call_chair is now a row (pinned in `workchain_row_tests`). The edges still refused:
+        assert_eq!(address_row("human", "call_chair"), None, "a human-driven pane does not ring the chair");
+        assert_eq!(address_row("third_place", "call_chair"), None, "the Third Place's one way out is to the librarian");
         assert_eq!(address_row("committee", "chair_inject"), None, "chair verbs are token-gated and outside this table");
     }
 
@@ -24050,10 +24054,14 @@ mod address_table_tests {
         assert_eq!(address_row("committee", "call_librarian"), Some(LIBRARIAN_SID));
         assert_eq!(address_row("librarian", "call_chair"), Some(MAIN_SID));
         assert_eq!(address_row("third_place", "call_librarian"), Some(LIBRARIAN_SID));
-        assert_eq!(ADDRESS_TABLE.len(), 3, "a fourth row lands with its own tests");
-        // ui/chain-indicator.js reads `call_chair -> Main` as the librarian's ring because the audit names no actor: correct only while
-        // call_chair has ONE holder (the chip pins this line; D476)
-        assert_eq!(ADDRESS_TABLE.iter().filter(|r| r.verb == "call_chair").count(), 1, "a second call_chair holder would be read as LIB by the chain chip");
+        // AMENDED L307 (O), by name: the fourth row is the panes' call_chair (his 06:49 workchain), with its own tests
+        // (`workchain_row_tests`).
+        assert_eq!(address_row("committee", "call_chair"), Some(MAIN_SID));
+        assert_eq!(ADDRESS_TABLE.len(), 4, "a fifth row lands with its own tests");
+        // ui/chain-indicator.js reads `call_chair -> Main` (no actor) as the librarian's ring (D476). AMENDED L307 (O), by name: there
+        // are now two call_chair holders, so the check moves from "one holder" to "one UNLETTERED audit row": the pane's row names its
+        // letter (`call_chair <letter> -> Main`), which the chip's `^call_chair -> Main \[` does not match (`workchain_row_tests`).
+        assert_eq!(ADDRESS_TABLE.iter().filter(|r| r.verb == "call_chair" && r.from_seat == "librarian").count(), 1, "one librarian row");
         assert!(ADDRESS_TABLE.iter().all(|r| r.to == LIBRARIAN_SID || r.to == MAIN_SID));
     }
 
@@ -24082,6 +24090,76 @@ mod address_table_tests {
         let mcp = fs::read_to_string("src/mcp.rs").expect("read mcp.rs").replace("\r\n", "\n");
         let gate = mcp.split("fn auth_librarian(").nth(1).expect("auth_librarian moved");
         assert!(gate.split("\n    }\n").next().unwrap_or(gate).contains("== \"librarian\""), "call_chair's gate admits the librarian seat, as row 1 says");
+    }
+}
+
+/// L307 (O): HIS WORKCHAIN (2026-12-06 06:49, packet_room_native_fix "## Added 06:5x"): "starts at lib, then goes to orch, then to
+/// panes, THEN BACK TO ORCH IF more work within that lap ... only the real finished landings come back the lib". Panes ring the chair
+/// with `call_chair`; the landing rings the librarian with `call_librarian`. Four rows, from the chair's order.
+#[cfg(test)]
+mod workchain_row_tests {
+    use super::*;
+
+    fn body(file: &str, head: &str, end: &str) -> String {
+        let src = fs::read_to_string(file).expect("read own source").replace("\r\n", "\n");
+        let f = src.split(head).nth(1).unwrap_or_else(|| panic!("{head} moved — re-point this test")).to_string();
+        f.split(end).next().unwrap_or(&f).to_string()
+    }
+
+    /// Row 1: a pane's call_chair reaches MAIN. The gate admits the committee seat by the table, and the executor's one destination
+    /// is the table's committee -> call_chair row, which is MAIN_SID.
+    #[test]
+    fn a_panes_call_chair_reaches_main() {
+        assert_eq!(address_row("committee", "call_chair"), Some(MAIN_SID));
+        let gate = body("src/mcp.rs", "async fn call_chair(", "\n    }\n");
+        assert!(gate.contains("self.auth_address(\"call_chair\")"), "a pane is admitted by its address row");
+        assert!(gate.contains("ChairCmd::PaneCallChair { from: self.identity.clone()"), "a pane's ring goes to the pane executor, with its mount letter");
+        let exec = body("src/main.rs", "fn pane_call_chair_exec(", "\n}\n");
+        assert!(exec.contains("address_row(\"committee\", \"call_chair\")"), "the destination is the table's");
+        assert!(exec.contains("format!(\"[pane:{letter}] {text}\")"), "the system names the pane, as call_librarian does");
+        let src = fs::read_to_string("src/main.rs").unwrap().replace("\r\n", "\n");
+        assert!(src.contains("mcp::ChairCmd::PaneCallChair { from, text, reply } => {"), "the actuator dispatches it");
+    }
+
+    /// Row 2: a pane's call_chair cannot be pointed anywhere else. The verb has no target argument; the executor has no literal
+    /// destination and resolves no pane, so removing the row refuses; the table holds one committee -> call_chair row, to MAIN_SID.
+    #[test]
+    fn a_panes_call_chair_cannot_be_pointed_anywhere_else() {
+        let args = body("src/mcp.rs", "pub struct CallChairArgs {", "\n}\n");
+        assert_eq!(args.matches(": String").count(), 1, "CallChairArgs carries the text and nothing else: no target");
+        assert!(!args.contains("target"), "no target field");
+        let exec = body("src/main.rs", "fn pane_call_chair_exec(", "\n}\n");
+        assert!(!exec.contains("MAIN_SID"), "a literal destination would survive the row's removal");
+        assert!(!exec.contains("resolve_pane") && !exec.contains("match_prefix"), "no target resolution");
+        let rows: Vec<_> = ADDRESS_TABLE.iter().filter(|r| r.from_seat == "committee" && r.verb == "call_chair").collect();
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0].to, MAIN_SID);
+        // The chain chip (ui/chain-indicator.js RE_RING `^call_chair -> Main \[`) reads the unlettered row as the librarian's; the
+        // pane's audit row names its letter, so it is never read as LIB.
+        assert!(exec.contains("format!(\"call_chair {letter} -> Main [{receipt:?}]"), "the pane's audit row names its letter");
+    }
+
+    /// Row 3: the librarian's call_chair still works: same gate, same executor, same "[librarian:LIB]" provenance, same audit row.
+    #[test]
+    fn the_librarians_call_chair_still_works() {
+        assert_eq!(address_row("librarian", "call_chair"), Some(MAIN_SID));
+        let gate = body("src/mcp.rs", "async fn call_chair(", "\n    }\n");
+        assert!(gate.contains("self.auth_librarian(\"call_chair\")"), "the librarian is still admitted by its mount gate");
+        assert!(gate.contains("ChairCmd::CallChair { text, reply: tx }"), "and still sent as the librarian's ring");
+        let exec = body("src/main.rs", "fn librarian_call_exec(", "\n}\n");
+        assert!(exec.contains("format!(\"[librarian:LIB] {text}\")"));
+        assert!(exec.contains("format!(\"call_chair -> Main [{receipt:?}]"), "the chip's row is unchanged");
+    }
+
+    /// Row 4: call_librarian from a pane is unchanged: its row, its gate and its executor.
+    #[test]
+    fn call_librarian_from_a_pane_is_unchanged() {
+        assert_eq!(address_row("committee", "call_librarian"), Some(LIBRARIAN_SID));
+        let gate = body("src/mcp.rs", "async fn call_librarian(", "\n    }\n");
+        assert!(gate.contains("if !self.auth_address(\"call_librarian\") {"));
+        assert!(gate.contains("ChairCmd::CallLibrarian { from: self.identity.clone(), text, reply: tx }"));
+        let exec = body("src/main.rs", "fn pane_call_librarian_exec(", "\n}\n");
+        assert!(exec.contains("address_row(\"committee\", \"call_librarian\")"));
     }
 }
 
