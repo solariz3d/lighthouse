@@ -30,4 +30,21 @@ read only; the judgment stays with the room (his 06:37).
 - Recommendation: no live row, no room lap; the live row is written and run by a non-builder; a line of process work ends when real
   traffic shows zero failures of its class over one night, then product work by default.
 
-## 3. Claude Code native multi-session (agent 3): pending.
+## 3. Claude Code native multi-session (agent 3; scratch C:nsonance-scratchgent-path-native-teams)
+- Peer talk with logging is possible: send-gate.js already reads `to`/`message` and identifies the sender (send-gate.js:14-16);
+  turning refuse into log-and-allow is one decision. Bypass seats get no approval dialog (cross-session-messaging.md:210-211).
+- Native lacks: per-pair rules (one inbound switch per receiver), the board's QUIET phase, one record, a cost ceiling (slow pairs
+  "can exchange thousands of messages"), and the gated verbs' mount gate, NEXT check and system label.
+- No native team shape matches his workchain: agent teams are experimental, one fixed lead, no nesting, no resume of in-process
+  teammates (agent-teams.md:533-545). Nearest: persistent named sessions plus hooks.
+- Not redundant: address table, board and phases, ring gates, hand-back files, carrying between machines, the landing train, the
+  heavy-run lock. Changelog 2.1.335-337 adds no messaging or teams feature.
+- Recommendation: log-and-allow between room seats only for open questions, only in OPEN, refused in QUIET; orders and hand-backs stay
+  on the gated verbs. Falsifier: peer threads over five laps that add no new path, figure or refuted claim, or converge unchecked.
+
+## Where the three agree (librarian, 07:0x)
+- Builds and reviews: keep the hub and isolated readers (agent 1, against free talk in review; agent 3, nothing native replaces the
+  gates). What fixes the week is grounding (agent 2): a live row, executed, written by a non-builder, with leave to refuse.
+- Open questions are the one place for connection: blind writing first, then one OPEN round where seats read or message each other
+  (agents 1 and 3), scored on whether it adds and corrects.
+- Not yet his call made: whether to run that open-question shape, and on what question.
