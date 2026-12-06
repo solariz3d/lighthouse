@@ -504,3 +504,76 @@ my GO). AC closed with the track byte-equal and acs.exe 0 (`d697-h3c.out`). The 
    (the profile's own edges) would read that row correctly. The registered bars stand for this score.
 3. **F4 needs a moving start, or the frames after the car first reaches its target.** A standing start on a 689 km/h target reads 0%
    whatever the law does.
+
+## 15. v5d and H3d registered before they run; F3 tied to the road's width, for L (the chair's 02:23:26Z order)
+
+**Law v5d:** `C:\consonance-scratch\b-d697\follow\t180_inp_controller.lua`, sha256 **6a8b592b28fe08e1** (kept as `.v5d.lua`; v5c as
+`.v5c.lua`, ad2df2ecf711ff20). Hub steer unchanged: v3, bd6d347599dda609. One change to v5c, on the hub route only:
+- **The gains fall with speed above 150 km/h:** factor g = min(1, (150 km/h) / v).
+  - The inner loop: KP = 0.04·g, KI = 2.0·g. The hub's yaw per unit steer grows about as v (v·tan(9°·s)/L), so the loop's gain stays
+    at what held in H3c under 150 km/h.
+  - The outer law: ω = max(0.8·g, 0.4). At 300 km/h it is 0.4, which is also its floor.
+  - The integral holds steer, not error, so a KI that changes with speed changes its rate, never its value.
+- **Car 0 keeps v5c's gains.** Its yaw per unit column is flat with speed (1.8-2.7 rad/s at 90-200 km/h, steer-B §3). With 1/v on car 0
+  too, followtest T8 went red: the median rose from 0.30 to 2.24 m, a correction made before commit.
+
+**Offline** (`followtest.lua` e298ca5d3fb395b1 → `followtest_v5d.out` 822d6fd5e0ea1d49): **33 passed, 0 failed.**
+- **New plant, the bike plant:** a 2D car on his brush tyres (hubtest2's: 850 kg, a = b = 1.715 m, μ 1.895 at 2,085 N, peak 9.5°, no
+  aero), with the front wheel at −9°·steer through a lag τ. Its yaw mode loses damping as v grows, which the kinematic plants lack.
+  Each run starts from rest on the line of a large circle and accelerates at about 1 g to a 300 or 450 km/h target.
+
+| row | law, plant | worst \|offset\| <150 / 150-250 / >250 km/h | verdict |
+|---|---|---|---|
+| T18 | v5d, τ 0.3 s, to 300 | 0.11 / 0.39 / 0.68 m, no park | PASS |
+| T18c | v5d, τ 0.3 s, to 450 | 0.04 / 0.15 / 0.91 m, no park | PASS |
+| T18e | v5d, τ 0.1 s, to 450 | 0.04 / 0.13 / 0.92 m, no park | PASS |
+| **T18b** | **v5c, τ 0.3 s, to 300** | **0.11 / 0.36 / 378 m, parked 24.2 s** | PASS (the check is that v5c fails: **H3c's shape offline**, holding below 250 and running away above) |
+| T18f | v5c, τ 0.1 s, to 450 | 0.04 / 0.09 / 0.27 m | record: the low-lag plant does not separate the laws |
+| T18g | τ 0.5 s, to 300: v5d, then v5c | v5d 252 m, parked 31.1 s; v5c 229 m, parked 15.1 s | record: **the margin. A lag near 0.5 s defeats v5d too** |
+| T19 | the gains at 100, 150, 300, 600 km/h | as specified | PASS |
+
+- **inferred:** the bike plant reproduces H3c only when the steer reaches the wheel through about 0.3 s. The steer-to-wheel lag on the
+  AI slot in AC is not measured. H3c's swing had about 1.8 s between opposite peaks, between the outer loop's period (about 8 s) and
+  the inner loop's; and its 98°/s at 215 km/h on a steer of −0.31 is about 2× the kinematic 49°/s. Both point to a lagged, lightly
+  damped plant rather than the kinematic one.
+- **What v5d costs, offline:**
+  - T17 (after H3b's bump, hub route): the overshoot past the line was 0.9 m on v5c and is 5.9 m on v5d, still under its 10 m bar.
+  - T16 (18 m off, hub route): median and p95 went from 0.08 / 0.25 m on v5c to 0.14 / 0.76 m.
+  - The slower recovery at speed is the price of lower gains there.
+- **Seeded faults** (`mut5d.js` f4b4929e176248bb → `mut5d.out` c0fda1b840d4e466): **applied 4 / caught 4 / NOT APPLIED 0.**
+  - No speed factor: caught by T19, T18 and T18c.
+  - ω not scaled: caught by T19, T18 and T18c.
+  - KP and KI not scaled: caught by T19 and T18c.
+  - Scaled on car 0 too: caught by T8.
+  - Unlike v5c's two changes (0 of 2), v5d's change is covered by behaviour, not only by its table.
+
+**H3d, registered before it runs.** The car is H3c's (inp1q-ls4) with law v5d swapped in (hub v3 stays); O builds it.
+- **E starts car 1 at the same place as H3c: on the line at L-S4 profile s 1260,** at rest, heading along the line (rows 1260 → 1261).
+- **Rows:**
+  - F2 GREEN.
+  - F3 under its bars (median < 3 m, p95 < 10 m) over the first lap or until parked.
+  - **S1, the row v5d answers:** the worst |offset| at 150-250 km/h is at most 5 m (H3c: 9.1 m at 245 km/h), with no park before
+    250 km/h.
+  - F4 read; it is **not a verdict for a standing start** (§14.3), registered here before the run.
+  - H4 read as a magnitude.
+- **Falsifier of "the swing came from gains that did not fall with speed":** H3d's offset peaks still grow past 150 km/h as in H3c,
+  reaching 9 m or more by 250 km/h. Then the cause is the lag or the road (T18g), not (only) the gains.
+- **The unwelcome outcome, named:** "v5d's lower gains above 150 km/h leave his car wide: a standing offset over 3 m in the bends past
+  150 km/h, with the steer growing toward its cap; or the swing still grows with speed as in H3c, because the lag in AC is near
+  0.5 s, where v5d fails offline too."
+
+**For L: F3 tied to the road's width (F3w), registered on paper.** E's or L's scorer builds it; nothing is built here.
+- **Why:** H3c's 9.1 m was off the road at that place (a drop of about 60 m beside it), yet it sat inside F3's flat 10 m p95 bar.
+- **The read:** for each mode-1 ground frame, the car's signed lateral distance d from the track's own AI spline (nearest point),
+  against that point's left and right widths, wL and wR.
+  - inferred: these are the per-point side distances in the extra section of the track's `ai/fast_lane.ai`. Check the format on L
+    before scoring; if the file or the section is absent, F3w is NOT READ, not passed.
+  - The margin is the car's half width, 1.0 m.
+- **Bars:**
+  - (a) no frame with d outside [−(wL − 1.0), wR − 1.0] m;
+  - (b) the median of |offset from the profile line| / (the half width at that point) under 0.25;
+  - (c) F3's own median < 3 m and p95 < 10 m stand beside it, as a second row.
+- **The unwelcome outcome, named:** "F3w reads the profile's own line as off the road in places (the line laid outside the AI spline's
+  sides), so bar (a) fires on a car exactly on its line". Then read d from the profile line's own distance to the edges, and record
+  the place.
+- **Falsifier:** a lap that F3 passes while the car visibly leaves the road (as H3c at 15.86 s) and F3w also passes.
