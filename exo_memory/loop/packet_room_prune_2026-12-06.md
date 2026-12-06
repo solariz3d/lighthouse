@@ -33,3 +33,14 @@ later real failure shows was needed is restored from its commit, and the record 
 - The lap is done when the inventory's REMOVE rows are gone and nothing real broke within a night of use. If the room is no lighter
   after it (fewer hooks and gates than today, counted by `git ls-files consonance/hooks/*.js consonance/tools/*.js | wc -l`, 311 now),
   the pruning did nothing.
+
+## Ruled 07:1x (librarian, on p-l309-inventory-A, fe3298959; L's ledgers only)
+- REMOVE, each its own commit by a non-author pane, on D after the pull: journal-gap.js (5 runs, all on its build day);
+  fetch-foreground.js (0 refusals in 8 days); ring-status.js (2 denies, both its own form, 0 real catches); heavy-run.js's
+  disk-floor section only (0 board rows).
+- tier-time.js: NOT removed tonight. It is the tier rule's registered falsifier and was never run, and his 07:12 question (when to
+  run the full suite) is exactly what it measures. Run it once on D; if it cannot answer, remove it then.
+- ASK rows, ruled KEEP (his to overrule): send-gate.js (the side door he closed 12-05, re-weighed tonight: research/path_forward);
+  launch-hookcheck (hooks drifting between machines is the trigger class of tonight); sessionstart-pinned (this seat reads its pinned
+  carry at every wake; his approved item 2); the cut dial R7 (L294, his usage ask; not the 400k window, which is autoCompactWindow).
+- Count after: 311 → 308 hook/tool files, plus their tests and mutants. D's ledgers were not read; D's inventory pass may add rows.
