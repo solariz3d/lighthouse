@@ -715,3 +715,5 @@ carry it, so this brief does.
 - 2026-12-06 07:07 L, his: "so do you think we could almost revert to what lighthouse was minus the two real broken features"
 - 2026-12-06 07:09 L, his: "do it please, PLEASE i hate it when this happens I feel like I am trapped in an endless loop that cant be fixed"
 - STATE (librarian, 07:1x): L309 opened, prune the room. A inventories every hook/gate/tool since 6c35d212e against real use, read only, before 8; removals after 8, each its own commit.
+
+- 2026-12-06 07:12 L, his: "track builder starts when we are back on desktop, 8am is home time for laptop. But also, i was thinking one of the main real problems I rememebred was the extensive test suite taking too long on every step, then we tuned it down to where it might not have been testing enough, how the fk do we build a system that understands with nuance and awareness when to run the full lengthy test suite"
