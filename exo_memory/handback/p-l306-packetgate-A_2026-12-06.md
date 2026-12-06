@@ -140,3 +140,84 @@ checked: `C:\consonance-scratch\a-l306-realpackets.txt` (`a-l306-real.js`, C's r
 Merge C (c-l306-reader) before this branch. This branch does not need C's file to merge, but tier-gate.test.js uses it when it is present. Then
 `install.ps1 -Only tier-gate.js` on L. inferred: no conflict with B's dispatch-gate.js; this branch does not touch it. A conflict in MAP.md is
 possible if B or C also edited its hooks lines; not checked.
+
+## 11. The fix round (chair 10:58:24Z; the librarian's 05:0x rulings on O's read §3: F3, F6, F7, openSet)
+
+BASE: `C:\Consonance\lighthouse` bd9a797da, merged into the branch (merge c5ec1cf47; `git diff --stat 62072c003 bd9a797da -- consonance/ dev/`
+→ empty, so no code moved under me). `decideLap` keeps its name; its option `open` (one lap) is now `set` (openSet's rows).
+
+**What changed (tier-gate.js):**
+- **F3.** A lap id not in the open set is refused, also when the set is empty. The reason says "open its row in LAP.md first", names
+  what is open here, and gives the PARALLEL form. A PARALLEL line no longer admits a lap on its own.
+- **openSet (F2).** The hook asks C's `openSet(repoDir, machine)`. The machine is `CONSONANCE_MACHINE`, else `machine_tag`, else
+  none (room-wide). It was handoff-check.js's rule with the host name last until the 11:08Z addition; see §11a. A lap-open.js with no `openSet` turns the gate off with the visible line, like one that cannot load.
+  The ledger's `open` is the set's ids joined, and rows gain `machine`.
+- **F6.** PARALLEL's words may sit in any quote pair (`"…"`, `“…”`, `'…'`, `‘…’`, `«…»`) whose closing mark comes right before
+  ` (<date>, <path>)`. Greedy, so his 02:52 words holding `"lap"` pass in straight outer quotes. A mismatched pair (`"…”`) is refused, as is a
+  quote that closes earlier ("…" and more (…)).
+- **F7.** A PARALLEL line inside a ``` or ~~~ fenced block is not read.
+- **My reading, for the librarian to rule:** after F3, the PARALLEL line's job is the one LAP.md gives it: a `parallel` row is "written only
+  with his words on the packet's PARALLEL: line". So a packet whose row is `parallel` passes only with a well-formed PARALLEL line, and a packet
+  for an `open` row needs none. Without this, F6 and F7 would fix a line the gate no longer read.
+
+**Rows, red first, one per change** (`tier-gate.test.js`, 52 tests):
+- New:
+  - 42 F3;
+  - 43 F2/openSet, pure;
+  - 44 F6;
+  - 45 F7;
+  - 52 openSet through the hook: L306 on L and D697 on D, `machine_tag` L or D, plus a reader without openSet showing the off line.
+- Amended by name, with a comment in the file, because the rule changed:
+  - 37: PARALLEL now gates a `parallel` row; it no longer lets a second lap through alone;
+  - 38 and 47: landed with no next row is now refused, and passes once the next row is open;
+  - the fixtures gain the machine column, and the stub exports openSet.
+- Red: checked: `C:\consonance-scratch\a-l306-fix-red.tap` (the new rows against 716b9e4ec's rule) → tests 52, pass 39, **fail 13**.
+  That includes 42 F3, 44 F6, 45 F7 and 52 openSet.
+- Honestly, the F2 row 43 passed there, and only by accident: the old rule ignored the `set` option and allowed everything with no lap open.
+  Its real red is O's N5, run directly. checked: `C:\consonance-scratch\a-l306-f2red.txt` (`a-l306-f2red.js`) →
+  - "716b9e4ec, two rows open, openLap gives the newer (L308): L306 mini lap -> deny";
+  - "716b9e4ec, no row open: L309 -> allow (F3 hole)";
+  - the branch: allow and deny for the same two cases.
+- Green:
+  - checked: `C:\consonance-scratch\a-l306-fix-green-stub.tap` → 52/52 (the stub).
+  - checked: `C:\consonance-scratch\a-l306-fix-green-real.tap` → 52/52 with **C's uncommitted lap-open.js** from `wt-c-l306` (sha256
+    5ab6eb739939d7e6…, copied in for the run and removed). Its `openSet` returns `[{ id, machine, chunk, opened, status }]`, the newest
+    open row plus every parallel row, which is the contract the stub keeps.
+- Neighbours: checked: `C:\consonance-scratch\a-l306-fix-neighbours.tap` → 6/6.
+- Mutants (tier-gate.mutants.js, whole): see §12.
+
+**Correction, same round:** I had noted that C's working copy of `lapLine` read 16 lines (`slice(0, 16)`). C's committed version reads 15.
+checked: `git show 101911832:consonance/tools/lap-open.js` line 106 → `slice(0, 15)`. I had read a file still being edited, so the note is
+withdrawn.
+
+## 11a. The addition (chair 11:08:28Z; C's §5 hole 1, ruled): the machine, never the host name
+
+- `machineTag()` in tier-gate.js returns `CONSONANCE_MACHINE`, else `~/.consonance.json` `machine_tag`, else **undefined**. openSet then gets
+  no machine and reads every row: room-wide, failing closed. The host-name fallback is gone. A host name matches no L or D row, so every lap
+  would have read closed and the gate failed open.
+- Ledger rows carry `machine: null` when none is set.
+- Row 53: with neither set, a packet for L306 (on L) passes, read room-wide, and one for L307 (no row) is still refused. With
+  `CONSONANCE_MACHINE=D` over `machine_tag` L, D697 passes and L306 is refused.
+- The stub's openSet now keeps C's committed contract: this machine's rows (no machine means every row), the newest open row plus every
+  parallel row.
+- Red: checked: `C:\consonance-scratch\a-l306-fix2-red-hostname.tap` (`a-l306-hostname.js`: the branch with `return os.hostname()` put back,
+  in a temp copy) → row 53 **fail 1**.
+- Green:
+  - checked: `C:\consonance-scratch\a-l306-fix2-green-stub.tap` → 53/53.
+  - checked: `C:\consonance-scratch\a-l306-fix2-green-real.tap` → 53/53 with **C's committed lap-open.js at c-l306-reader 101911832**
+    (sha256 9524a77e1cb56c54…, copied in for the run and removed).
+- Neighbours: checked: `C:\consonance-scratch\a-l306-fix2-neighbours.tap` → 6/6.
+- inferred: on D, `machine_tag` is `"D"` (C §5 says the same, also inferred). If D has none set, the gate reads room-wide there, so an L lap
+  open on L would admit L packets written on D. That fails closed for D's own laps, and the ruling accepts it.
+
+## 12. Fix round: branch and results
+
+- Branch `a-l306-packetgate`, head **2f6309322** (`2f6309322ca73b4adaf0540aecddfec9628148c7`) over the merge c5ec1cf47 (bd9a797da) over
+  716b9e4ec; not pushed. Files: tier-gate.js, tier-gate.test.js, MAP.md (the tier-gate line). No file created. The worktree is removed.
+- Rows: 53/53 with the stub, and 53/53 with C's 101911832 (§11a).
+- Mutants: checked: `C:\consonance-scratch\a-l306-fix-mutants.txt` → **applied 63 / caught 63 / NOT APPLIED 0 (0 survived)**, exit 0.
+  Mutant 33's anchor still counts 1. The run in flight when the 11:08Z addition arrived was stopped (TaskStop) and its dead lock removed (my
+  seat and cmd, pid not alive). The lock present after the final run is B's, live, and I left it.
+- Scan: 0 name hits, 0 key shapes on the three files.
+- For P: merge C (101911832 or later) before this branch. With C's file present, tier-gate.test.js runs against it. E's mutants re-run on this
+  branch; `decideLap` keeps its name, and its option is now `set`.
