@@ -224,7 +224,9 @@ $files = @(
   # same commit. THE STATUS GATE: a PreToolUse hook on call_librarian that DENIES a ring with no `STATUS: done|partial|blocked|not-run` line, or naming a
   # hand-back file that does not exist; it fails open and follows gates_mode. It requires ./sources-gate.js, so it installs into the SAME directory.
   # Install with -Only sources-gate.js,ring-status.js.
-  @{ From = 'consonance\hooks\ring-status.js';             To = 'hooks\ring-status.js' }
+  # RETIRED 2026-12-06 (D698, L309 ruled 07:1x: 2 denies, both of its own form, 0 real catches): ring-status.js is removed from the repo,
+  # no longer copied; its registration is Excluded below. The entry was:
+  #   @{ From = 'consonance\hooks\ring-status.js';             To = 'hooks\ring-status.js' }
   # Lap W, W4 (2026-11-13): the wake gate. The librarian's first call_chair after a wake is refused, on D, until today's note and the other machine's
   # newest handoffs were opened whole (ruling 2, exo_memory/loop/plan_room_stretch_2026-11-13.md:96). Self-contained; its registration ships below.
   # Install with -Only wake-gate.js.
@@ -383,8 +385,13 @@ $register = @(
   @{ Event = 'PreToolUse';       Rel = 'hooks\sources-gate.js';       Runner = 'node';
      Matcher = 'mcp__consonance__call_librarian|mcp__consonance__call_chair|mcp__consonance__chair_inject' }
   # The STATUS gate (L304): call_librarian only, the verb a pane hands back with. Its own group, beside the SOURCES gate; either can deny.
+  # RETIRED 2026-12-06 (D698, L309 ruled 07:1x). Excluded, not deleted, by the D105 precedent: no write path registers it, and -Check reports
+  # EXCLUDED BUT LIVE where an older run left it registered (this script never unregisters; remove it from settings.json by hand).
+  # The entry as it stood, verbatim:
+  #   @{ Event = 'PreToolUse';       Rel = 'hooks\ring-status.js';       Runner = 'node';
+  #      Matcher = 'mcp__consonance__call_librarian' }
   @{ Event = 'PreToolUse';       Rel = 'hooks\ring-status.js';       Runner = 'node';
-     Matcher = 'mcp__consonance__call_librarian' }
+     Matcher = 'mcp__consonance__call_librarian'; Excluded = 'L309 ruled 07:1x, removed at D698 2026-12-06: 2 denies, both its own form, 0 real catches' }
   # Lap W, W4: the wake gate, on the one verb it gates (exact name). It exits at once for every seat but the librarian.
   @{ Event = 'PreToolUse';       Rel = 'hooks\wake-gate.js';          Runner = 'node';
      Matcher = 'mcp__consonance__call_chair' }
