@@ -413,3 +413,50 @@ the landing after the bump or from downforce at 200 km/h; not separated here. Th
    - With ω 0.8 the law asked a yaw the capped steer could not give at 6-50 km/h. It then carried a heading error of 50° or more into
      speed.
    - A cap on ψ_e's term, or ω scaled with how far the car is off its line, are the candidates. Neither is taken.
+
+## 13. v5c and H3c registered before they run; H4 re-registered (the chair's 02:12:25Z order)
+
+**Law v5c:** `C:\consonance-scratch\b-d697\follow\t180_inp_controller.lua`, sha256 **ad2df2ecf711ff20** (v5b kept as `.v5b.lua`,
+996e7c82). Two changes to v5b; nothing else changes.
+- **The ask limited to what the capped steer can deliver:**
+  - r_d is clamped to min(1.2, max(r_deliver, 0.05)) rad/s, with r_deliver = v·tan(9° × cap(v)) / 3.43.
+  - That is a front wheel at about 9° per unit steer on both routes (the hub's δ = −9°·s; his fronts at full column, steer-B §2)
+    on his 3.43 m wheelbase.
+  - In H3b the law asked more than the capped steer gave at 6-50 km/h and carried a 50° heading error into speed.
+- **Conditional anti-windup:** the inner integral does not grow while the steer is at its cap in the direction it would push. It
+  still unwinds the other way.
+
+**Offline** (`followtest.lua` f4ee1ba7cab721c1 → `followtest_v5c.out` 3363d7501d0102e8): **26 passed, 0 failed.** New:
+- **T17, H3b's state after the bump** (10 km/h, 15 m off, pointing 50° away, hub route and plant): v5c runs out to 42.3 m, overshoots
+  the line by 0.9 m, and settles to a median of 0.07 m and p95 0.24 m after 20 s, with no park.
+- **T17b, v5b on the same start, for the record:** out to 36.4 m, overshoot 1.1 m.
+- **What offline cannot show, said plainly:**
+  - The plant does not reproduce H3b's 100 m overshoot; v5b overshoots only 1.1 m there.
+  - So v5c's benefit is **not shown offline**, only that it holds F3 and does not park. Its cost is a wider first excursion (42.3 against
+    36.4 m), from asking less at low speed.
+  - **Seeded faults** (`mut5c.js` 8de03eae44ce9c60 → `mut5c.out` 1eb1a8551671a4a0): **applied 2 / caught 0 / NOT APPLIED 0.** The
+    deliver limit off and the anti-windup off both turn no row red.
+  - **Both changes are uncovered offline,** and they are read only in AC.
+- **Correction, before commit:** my first T17 read the overshoot as `maxOff`. The start offset is +15 m (side = cross(up, +x) = −z),
+  so the overshoot past the line is −minOff. The first run's "FAIL … to 42.3 m" was my test's sign, not the law's.
+
+**H4, re-registered on the live load:**
+- The module clamps each wheel to μ(Fz)·Fz at every step, by construction (checked offline: H4c).
+- The writer logs only maxForce, not the wheel load, and E's record carries load as ratios, not newtons (E's correction at 9d664697d).
+- So in AC, **H4 is read as a magnitude with no fixed bar.** The bar "at most μ·Fz" is met by construction and is not readable from the
+  record. The 4-6 kN bar of §11 assumed a static load; that was a registration miss, named.
+
+**H3c, registered before it runs.** The car is H3b's (inp1p-ls4) with law v5c swapped in (hub v3 stays); O builds it.
+- **E starts car 1 on the line, past the pit-exit bump: profile s 1260 on L-S4,** at rest, heading along the line (rows 1260 → 1261).
+  - checked: `startrow.js` on the car's profile, rows 100-1500. s 1260 is the gentlest stretch: tightest radius within ±50 m is 182 m,
+    grade 2.26 m per 100 m, no air row from 100 m behind to 400 m ahead, target 689 km/h.
+  - His track has no straight there. Rows 1040-1090 are the next best (radius 95-135 m).
+  - The car is more than 10 m from the pit line, so the law does not start a pit exit. F1 is not read in H3c.
+- **Rows:**
+  - F2 GREEN.
+  - F3 under its bars (median < 3 m, p95 < 10 m) over the first lap or until parked.
+  - F4 read.
+  - H4 read as a magnitude.
+- **The unwelcome outcome, named:** "without the bump the law still swings: at 150-600 km/h on his banked bends the offset grows past
+  10 m with the steer at the 1.0 cap, or the guard parks a spin; or v5c's limited ask leaves the car wide in the bends (a standing
+  offset over 3 m)."
