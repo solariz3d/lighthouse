@@ -241,3 +241,150 @@ The new rows (each red there):
 
 - **602f1bbe9's commit body says "9 of 9 new or amended rows red".** That is true of the rows that existed at the red run. The non-list row and the head row's two added cases came after it (see above).
 - **My first draft of the machine rule fell back to the host name,** as handoff-check does. The addition ruled that out, and 47df93797 removes it.
+
+## 8. The last round (A's read R1-R6, B3; O's F10, F12, F14; C's B8-B11; then narrowed by the convergence rule)
+
+Five orders landed in this round, 11:55:53Z to 12:20:02Z. Each was answered with a "stopped at:" line in my pane:
+- 11:55:53Z, the round: B3 and R1-R6. stopped at: nothing; the read of A was committed (e1105103a) and rung.
+- 11:59:40Z, the addition of F10, F12 and F14. stopped at: the red rows were written, uncommitted, and the gate was not yet changed.
+- 12:10:08Z, the addition of B8-B11. stopped at: the mutant run was queued in the background.
+- 12:11:23Z, the convergence rule narrowed the round. stopped at: the same queued run. I stopped it (TaskStop). It never got past the
+  heavy-run lock, so nothing was mutated. checked: the gate's four changed lines were present by grep before I went on.
+- 12:16:24Z, this is the last round, and 12:20:02Z, the F10 export name. stopped at: the mutants and the replay were running. Both added
+  to the same work.
+
+No merge, commit, push or AC run was in progress at any of them.
+
+- **BASE** 47df93797 (the branch head before this round). **Branch head now: 4bb361335**, one commit holding the same three files
+  (`dispatch-gate.js`, `dispatch-gate.test.js`, `MAP.md`): +321 / -41. No file was created or deleted.
+- **C's reader:** final at c-l306-reader **1966d0372** (sha256 e36a593848b12ca4…). It exports `ledgerFaults(repoDir, machine) ->
+  [{ id, machine, word, row }]`, the name my stub already used, so no switch was needed.
+
+### What the gate does now (`dispatch-gate.js` at 4bb361335), the round's items
+
+| item | the bar it meets | what changed | where |
+|---|---|---|---|
+| R1, R2 | (a) another lap's order was only warned; (b) a STOP was refused | Blank lines and whole-line `[[…]]` directive lines are skipped before the head id and the STOP are read. | `DIRECTIVE` :248, `isStopOrder` :257, `headLap` :270 |
+| R4 | (a) | Any `[LD]\d{3,4}` starting the head is the id, with an optional lower-case suffix letter (as the LAP line reads "D900b"). An optional `[tag]` and bold come before it. Anything but a letter or digit may follow it. | `HEAD_ID` :269 |
+| R5 | (b) | STOP or HOLD in any case, as the first word after an optional `[tag]`, bold, the id, any number of seat groups and "same lap", is a stop. F5 is revised: a lower-case "stop" is a stop. | `STOP_HEAD` :253 |
+| F10 | (a) | While the reader's `ledgerFaults` returns anything, every lap id is DENIED, the open one too, naming each row and its word. Stops pass with a warning. A reader without the export is read as before. A fault read that throws is "not checked", failing open and saying so, as an `openSet` that throws already was. | `lapDecision` :319, `lapCheck` :370, `LEDGER_FAULT_EXPORT` :283 |
+| F14 | (c) | With no repo resolved, a `chair_inject`'s INERT line adds "LAP gate off: no repo resolved, so this order's lap is not checked.", and its row carries `lap_rule: off`. `call_chair`'s INERT line is unchanged, because the lap rule never reads it. | `main` :401 |
+| B8 | (c) | No code change: the load check already required `lapLine` (:360). A row now pins it: a reader with `openSet` and no `lapLine` gets the "LAP gate off" line, not "could not be read". | test :1281 |
+
+**Kept, as ordered** ("Anything you've already written stays"). These were written before 12:11:23Z and are not this round's bar:
+- B3: every lap message on a seat with no machine set carries "(no machine set: CONSONANCE_MACHINE or machine_tag; read room-wide)"
+  (`NO_MACHINE_NOTE` :280).
+- R6: the lap is the LAP line, then the head id, then `chair_inject`'s own `lap` field. A field and a text that both name a lap and
+  differ are DENIED, naming both.
+- F12: the comments at the rule's head and at `machineTag` now say that room-wide can admit another machine's lap, and is not failing
+  closed.
+- The R3 and F10 seam rows (:1320, :1345).
+
+### Rows, red first
+
+**checked: red** on the unchanged gate (`<scratch>/b-l306/red5.out`): tests 74, pass 58, fail 14, skipped 2.
+- The 13 new or amended rows (B3 ×2, R1 ×2, R2, R4, R5, R6 ×2, F10 ×2, F14, and the amended F5 row) were red.
+- So was `MUTATION — deleting the CONSONANCE_DATA line…`, whose control arm runs a light copy of this suite and fails while any row is red
+  (:515-570).
+
+**Added after that red run, so never seen red against old code:**
+- The B8 row (:1281). The code it pins was already there; its red is mutant B8.
+- F10's assert in C's `{ id, word }` shape. Its red is mutant F10g.
+- R6's two asserts, a field compared as an id and the row naming the text's lap. Their reds are R6d and R6b.
+- The F10 seam row (:1345). It runs only with C's reader in the tree, so the mutant runs (made with no reader in the tree) skip it. Its
+  logic is the stub row's (:1291), whose red is F10a and F10e.
+
+**R3 at the seam.**
+- checked: red against C's 101911832 (`seam4-101911832.out`): tests 74, pass 73, fail 1. The one fail is the R3 row: with no machine,
+  that reader admitted only the newest open row in the whole table.
+- checked: green against 1966d0372 (below).
+
+**Amended by name, each with an AMENDED comment:**
+- `a stop order: the head form with its seat, and a D id, are stops; a lower-case Stop is not` is now `…are stops, in any case; STOP not
+  first after the head is not`. R5 moved "Stop the build now." and "L901 (O): Stop the build" to the stops.
+- `a stop order is read at the head, as the app reads its STOP and HOLD`: "stop by and read" left the not-stops (R5).
+- `lap row: with no LAP line, the lap id at the head of the order is its lap`: "L901 is done" left the no-id list (R4).
+- The stub's comment now says "every machine's set, room-wide (the reader's R3 contract…)". This is a helper, not a row.
+
+**checked: green:**
+- With C's reader at 1966d0372 copied into the tree, run, then removed (`<scratch>/b-l306/final-1966d0372.out`): **tests 76, pass 76, fail
+  0, skipped 0**. That includes the F10 seam row, the R3 seam row and the first round's seam row.
+- Without it (`final-stub.out`): tests 76, pass 73, fail 0, skipped 3. The three skips are the seam rows.
+- The file's own mutation rows: classifier applied 4 / caught 4 / NOT APPLIED 0, and contract applied 7 / caught 7 / NOT APPLIED 0.
+- The other files that load the gate, `ledger-union.test.js` and `dream-gate.test.js` (`touched4.out`): tests 46, pass 46, fail 0.
+- `git status --short` in the worktree after each copy-in run → only my three files, until the commit.
+
+### Mutants
+
+**checked: `<scratch>/b-l306/mutants5.js` → applied 64 / caught 64 / NOT APPLIED 0 / did not run 0.** The control was 41 pass / 0 fail, and
+`dispatch-gate.js` was restored byte-equal (`mutants5.out`).
+- The M- and N-names are the earlier rounds', re-anchored. M10 is inverted ("stop read only in capitals"), because R5 made any case the rule.
+- This round's are:
+
+| item | mutants |
+|---|---|
+| B3 | B3a (the note dropped), B3b (the note said with a machine set) |
+| R1, R2 | R1a, R2a (the directive line not skipped) |
+| R4 | R4a (no bold), R4b (a lettered id cut to its digits), plus N3 (the old separator rule) |
+| R5 | R5a (no `[tag]`), R5b (one seat group), R5c (no bold) |
+| R6 | R6a-R6f (field not read; field first; mismatch not checked; compared raw; a mismatched stop denied; the hook not passing the field) |
+| F10 | F10a-F10g (fault ignored; refuses only outside the set; a stop refused; the word not named; the export not asked; a throwing read swallowed; the `word` field not read) |
+| F14 | F14a (the line), F14b (the row) |
+| B8 | B8 (the load check without `lapLine`) |
+
+- **E:** the anchors your `lap-gate.mutants.js` copied from mutants2.js moved again in this round: the stop head, `isStopOrder`'s loop,
+  `HEAD_ID`, `headLap`'s first line, `named = …`, and `if (isStopOrder(text)) {`, which is now `if (stop) {`. `<scratch>/b-l306/mutants5.js`
+  holds them re-anchored.
+
+### Real traffic (the convergence rule 8: a false-deny budget of zero)
+
+`<scratch>/b-l306/replay-real.js` → `replay-real.out`:
+- It runs the chair's 66 real `chair_inject` inputs since 2026-12-06 (A's extraction, `<scratch>/a-readB/orders-today.json`, scratch only)
+  through this branch's hook as installed.
+- The setup: C's reader 1966d0372, machine L, a fixture ledger with L306 open on L, and each order's own `lap` field passed.
+- It prints only time, target, field, rule and whether a directive comes first, never the text.
+
+checked:
+- **After 10:24Z (L306 open): 22 of 22 ok, 0 false denies.**
+- **The 9 orders whose first line is `[[withdraw-queued N]]`:** deny 7, warn 2. A's read had all 9 warned.
+  - The 2 warns are real STOPs, both in capitals: 08:34:17Z `L305 (C): STOP items 5 and 6…` and 08:38:08Z `L303 same lap: STOP L305…`.
+  - Each is sent. They were warned before only because the directive hid the head.
+- **Before 10:24Z, all 44 under an L306-open ledger** (anachronistic on purpose, as A did it): deny 42, warn 2. The warns are the same two
+  STOPs.
+- **The 08:23-08:39Z burst** (24 orders, L302 open on L): ok 4, deny 18, warn 2. A's tally was ok 4 / deny 14 / warn 6. The 4 that moved to
+  deny are directive orders for other laps, and the 2 warns left are the STOPs.
+- **The `lap` field:** with and without it the tallies are identical, and field and text disagree in 0 of 66. So R6 changed no real order.
+- **Stops:** the gate reads 3 real orders as stops (08:34:17Z, 08:38:08Z, and the 10:25:00Z stop to B). All 3 are written in capitals, so
+  R5's any-case rule made no false stop in tonight's traffic.
+
+### OWED, not built (labelled per the convergence rules)
+
+- **NIT, B9:** the no-LAP warning's hint names `open[open.length - 1]`, which is the parallel row when one sits last in the set (C's §4
+  check). It only affects the warning's words.
+- **NIT, B10:** no row pins the " on machine <tag>" words. Wording only.
+- **NIT, B11:** no row pins the filter on set rows with no id. Near-equivalent: every order is still denied, and only the words change.
+- **FYI, R6 and stops:** a STOP whose `lap` field disagrees with its text is sent with a warning naming both, not denied. I kept "a stop is
+  never held back" over R6's "deny and name both". The librarian may rule the other way, but the convergence bar (b) argues for this.
+- **FYI, F10's reach:** the gate denies on whatever `ledgerFaults(repo, machine)` returns, so a fault on the other machine's row counts
+  only if C's reader returns it for this machine. C's contract says "the rows on that machine". inferred from C's header line; this is
+  not a case I ran against D's rows.
+- **FYI, F14:** `call_chair`'s INERT line does not say "LAP gate off", because the lap rule never reads `call_chair`.
+- **FYI, growth (convergence rule 6):** this round is +321 / -41 over three files, 235 of the added lines in the test file. Of the
+  production change, about half is the kept non-bar items (R6, B3, F12).
+
+### Corrections
+
+These are to §7 of this file, found through F12 and R3:
+- §7's addition row (":157") said that with no machine C's `openSet` "reads every row: room-wide, failing closed". It does not fail closed:
+  room-wide can admit the other machine's lap. 101911832 read the newest open row in the whole table, and 1966d0372 reads each machine's
+  newest open row plus every parallel row.
+- §7's ":181", "It expects both machines' open laps to pass", described my stub. C's reader at 101911832 refused one of them (A's R3).
+  The row now has a seam twin (:1320), which is green only against 1966d0372.
+- §7's ":235", "That is failing closed, as ruled", is wrong for the same reason.
+
+These are to this round:
+- My first privacy grep of this round's added lines hit 2 lines: a "D697b" example in a code comment, and a hand-back name carrying the
+  lap number in a test comment. Both were reworded before the commit. checked: re-grep of the 300 added lines → 0 hits
+  (`<scratch>/b-l306/added4.txt`).
+- The first mutant run was stopped before it started (see the stopped-at lines). The run reported here is the second. It came after the
+  B8 row and F10g were added.
