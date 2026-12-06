@@ -1,0 +1,42 @@
+# The native door, reviewed by three primed agents (librarian, L, 2026-12-06 06:2x)
+
+At his 06:25: "Spawn in some agents, teach them the room first, and the philosophies, then aim them at potential fixes". Each agent read a
+primer (BOOT principles, the curated auditor, review_convergence_2026-12-06.md, his words), read only, and labelled findings.
+
+## 1. Is there a documented way in? (docs agent)
+- Mostly yes. https://code.claude.com/docs/en/cross-session-messaging, "The session's inbox socket": a script or hook may post into a
+  session; the socket is `CLAUDE_CODE_MESSAGING_SOCKET`, the token `CLAUDE_CODE_MESSAGING_TOKEN` (https://code.claude.com/docs/en/env-vars),
+  and the first line is `{"type":"auth","token":…}`. Mid-turn messages are read between tool calls.
+- Not documented: the user line's shape and the `"priority":"now"` key (read from claude.exe, native_door.rs:209-213).
+- The docs fix no pipe-name format. The `LOCAL\` break is our check rejecting a documented value. Claude Code did not change.
+- `crossSessionInbound: refuse` would drop the app's posts too; keep it unset on seats.
+- Native alternative to send-gate.js: `permissions.deny: ["SendMessage","ListAgents"]`; it also removes messaging to a seat's own
+  subagents (his call).
+
+## 2. The minimal fix (design agent)
+- The door has never posted on L. B's 12-05 board row already showed `LOCAL\`; the tests used an invented fixture
+  (`\\.\pipe\cc-msg-0000aaaa`, native_door.rs:279).
+- Keep: the exact `\\.\pipe\` prefix (local only), no `/`, no control characters, no empty, `.` or `..` segment, at most 256 characters
+  (Microsoft CreateNamedPipe). Drop: the character set, the 200 cap, the no-backslash rule, the token's 16..256 window.
+- A break shows once, loudly: "NATIVE DOOR BROKEN -> <pane>: <reason>" as a raise_pull, once per token file. Add "posted but never seen
+  in N s" to turn three silent failures (auth line, user line, priority) into one alarm.
+- His call: the existing row that holds a 5-character token malformed would change.
+
+## 3. Keep or drop, measured (adversary)
+- `node C:/consonance-scratch/agent-native-adversary/nat.js` on board.jsonl: 17 NATIVE NOT SENT rows on L (13 the LOCAL\ refusal, 4 slash
+  commands by design), 0 "[NATIVE — posted". After the 08:21Z restart, 75 chair deliveries, 13 to B, all by paste.
+- Paste already delivers newest-order-wins live: 7 NEWER ORDER rows (Esc, prompt back in 2115-2269 ms), 9 DELIVERED rows.
+- Native's real edge: it does not cut a running tool, and it gives a receipt (17 of 75 pastes read SUBMIT UNCONFIRMED).
+- Cost: 7 commits, +1,273/-32 lines on its files; 146 lines of main.rs mention native.
+- Contradiction on disk: native_door.rs:65 `priority_for` sends `now` after an Esc ("his ruling 1 … 11:08 on D"), while his answer
+  carried in loop/handoff_lighthouse_2026-12-05-L.md:34 is "plain priority only, and no denial in his name". In stage 2, `now` denied a
+  pending permission prompt in his name within 3 ms, twice.
+- Adversary's call: off by default. Its falsifier: after the fix and the restart, B's next 10 orders all post natively, and a paste seat
+  shows harm native would have prevented.
+
+## The librarian's ruling (his to overrule), for L307's B piece
+- Fix the parse to the documented, safety-only rule (2); add the once-per-break alarm and the posted-but-never-seen check.
+- Remove `now`: plain priority only, as his answer says. The Esc remains the stop.
+- Native stays on for B only, as a measured trial: B's next 10 orders after the restart. All 10 posted natively and no harm → keep on B.
+  Any refused or unseen → native off for every seat, paste only, and the code stays parked on main.
+- crossSessionInbound stays unset on seats. send-gate.js stays (the native deny would also cut subagents; his call to swap).
