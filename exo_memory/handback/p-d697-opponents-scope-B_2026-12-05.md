@@ -484,6 +484,9 @@ my GO). AC closed with the track byte-equal and acs.exe 0 (`d697-h3c.out`). The 
   - The yaw was under 15°/s to 14 s, then −36 to +98°/s as the speed passed 120-215 km/h.
   - **This is the first stretch on his real physics, on the AI slot, where the law held the car within about 5 m of its line from a
     standing start.**
+- **[CORRECTED in §16: wrong. The car left the ground at 15.45 s, row 1366, 214.9 km/h, 1.83 m off, ON the line at a crest; the 9.1 m
+  and 245 km/h below were read in the air. On the ground the peaks were −5.2 and +5.0 m and did not grow. This bullet, the next one,
+  "reached 9.1 m on the road" below, and inferred point 1 are withdrawn.]**
 - **The swing grew with speed:** 5.3, then 5.0, then 9.1 m, with about 2.5 s between peaks, as the speed doubled.
 - **Then off an edge:** at 15.86 s, 245 km/h and 9.1 m off, the record's `ground` reads 59.9 m. The car had left an elevated part of the
   track with a drop of about 60 m beside it. It tumbled (yaw 550-811°/s, ground 2-67 m) until the guard parked it.
@@ -577,3 +580,72 @@ my GO). AC closed with the track byte-equal and acs.exe 0 (`d697-h3c.out`). The 
   sides), so bar (a) fires on a car exactly on its line". Then read d from the profile line's own distance to the edges, and record
   the place.
 - **Falsifier:** a lap that F3 passes while the car visibly leaves the road (as H3c at 15.86 s) and F3w also passes.
+
+## 16. H3d scored: law v5d with hub v3 on the AI slot, from s 1260 as H3c; and a correction to §14
+
+checked: E's line (board, H3d): one run, gates SAME. The car is inp1r-ls4 (44d330dde1df7cdf, 121/121 equal; my cross-read and GO).
+The move matched H3c's start (dist 0.539 m, heading error 1.490°; H3c 0.546, 1.496).
+- `scorefollow.js …\p1\h3d\rec --car 1 --log …\h3d-csp.log` → `score_h3d.out` (64a84f3df3431a4d). The CSP log's sha256 is
+  1e20bdfa0eefd52b.
+- The first stretch alone (registered: "over the first lap or until parked"): `seg.js` (1987aee76abe070a) → `seg_h3d.out`
+  (00c40aad2ef66e3d). The same script on H3c's record → `seg_h3c.out` (352b438798b79645).
+- **"Takeoff" is E's rule:** the first frame above 50 km/h with all four lk columns 0. The lk columns read 0 at rest too, so my first
+  run of the script took 11.50 s for the takeoff; it was fixed before any figure here.
+
+| row | H3d, the ground before takeoff | H3c, the same read | verdict (H3d) |
+|---|---|---|---|
+| takeoff | 15.79 s, row 1365, 214.2 km/h, **1.80 m off**, steer −0.30 | 15.45 s, row 1366, 214.9 km/h, **1.83 m off** | — |
+| F2 | 2,026 frames; agreeing 90.1, opposing 249.9 | 83.8 / 228.4 | RED, as H3c |
+| F3 | 2,341 frames; median **3.30 m**, p95 5.25 m, max 5.30 m | 3.26 / 5.24 / 5.30 m | **RED** by 0.30 m on the median; p95 inside |
+| **S1** | worst \|offset\| at 150-250 km/h **5.26 m** (378 frames); no park on the ground; top ground speed 213.9 km/h | 5.06 m | **RED** by 0.26 m. It **cannot tell v5d from v5c** (below). |
+| F4 | not a verdict from a standing start (§15) | — | — |
+| H4 | "hubsteer max \|F\|" 25,840 N (H3c 19,156) | — | a magnitude |
+| whole record | F1 RED by the log (the box exit gives up at E's move, as in H3c); F3 over every mode-1 frame, both starts: median 4.79 m, p95 31.73 m | — | read only |
+
+**What the lap says:**
+1. **On the ground, H3d and H3c are the same lap.** The offset peaks match within 0.2 m at the same speeds: −5.2 m at 88 km/h, then
+   +5.2 m at 163 km/h (H3c +5.0 at 164). F3 differs by 0.04 m on the median.
+   - v5d changes nothing below 150 km/h, and the car was above 150 km/h for only about 0.8 s (144 km/h at 14.99 s; takeoff at
+     15.79 s).
+   - So H3d does not read v5d. S1's 5.26 m is the tail of the weave that began below 150 km/h.
+2. **Both laps leave the ground at the same crest, ON the line:** rows 1365-1366, at 214-215 km/h, 1.8 m off. This is E's reading
+   (board, H3d), and the record agrees.
+   - In the air they drift to 10-25 m, over a drop of about 60 m (ground 61-68 m), and the guard parks them after landing.
+   - inferred (E): at row 1370 the profile asks about 720 km/h (floor 0, ceiling 970). The crest is a jump laid for far more speed than
+     a car accelerating from rest 105 m before it (row 1260) can carry. At 215 km/h his car falls short.
+3. **The second start (not registered, read only; `second_h3d.out` fc688dce0ddaa9b0).**
+   - At 22.97 s car 1 was back in its pit box, and the law started a pit exit. E has not read what put it there.
+   - On the pit line it drifted to −10.3 m at 60 km/h with the steer at −0.27 to −0.40. That is the hub cap's 0.4 under 90 km/h,
+     the lane starvation of 7c and 7d.
+   - The exit logged "merged" at pit row 43 about 14 m off. Then the follower's row jumped (10514 → 6 → 6523) and ran **down** through
+     rows 6523 → 6410, with the steer at +1.0 and the offset swinging −34 to +33 m. It parked at 33.83 s, "going backwards".
+   - inferred: after the merge the law locates with no hint (`st.hint = nil`) and found a part of the line far along the lap, so it
+     drove that part backwards. A locate fault for L, not a gain fault.
+
+**Against §15's registered outcomes:**
+- **The falsifier**, "H3d's offset peaks still grow past 150 km/h as in H3c, reaching 9 m or more by 250 km/h": **not fired, and not
+  readable.** On the ground the peaks did not grow in either lap (point 1), and the car reached 214 km/h, not 250.
+- **The unwelcome outcome**, "a standing offset over 3 m in the bends past 150 km/h, with the steer growing toward its cap": the median
+  3.30 m fired it narrowly, but from the weave below 150 km/h, as in H3c. The steer reached 0.50 of its 1.0 cap. "Or the swing still
+  grows with speed as in H3c": that swing was my misread (the correction below).
+
+**Correction to §14 (my H3c score), stated plainly.** §14 said:
+- "The swing grew with speed: 5.3, then 5.0, then 9.1 m";
+- "at 15.86 s, 245 km/h and 9.1 m off, … the car had left an elevated part of the track";
+- and inferred point 1, "the swing grows past about 150 km/h".
+
+All three are wrong. In H3c the car left the ground at 15.45 s, row 1366, 214.9 km/h and 1.83 m off: on the line, at a crest. The
+9.1 m and the 245 km/h were read after the takeoff, with the car in the air. On the ground the weave's peaks were −5.2 and +5.0 m and
+did not grow.
+- The scorer's F3 counts frames with the ground column under 0.5 m; it does not read takeoff. I read the swing from the offset alone.
+- **v5d was built on this misread.** The chair's order ("past about 150 km/h the swing grew") came from my §14.
+- v5d's offline case (§15: on a plant with a 0.3 s lag, v5c runs away above 250 km/h) still stands as an offline result. It has **no
+  support from AC.** The two laps on his car never stayed on the ground above 215 km/h for long.
+- Since v5d equals v5c below 150 km/h, it costs nothing at the speeds read so far; T17 shows its slower recovery offline above them.
+
+**What it says, inferred:**
+- The lever in AC is not the gains. It is:
+  1. the weave from rest, ±5 m below 150 km/h: the outer law's ω 0.8 at low speed, or the line's curvature term around s 1260-1330;
+  2. the crest at rows 1365-1370, which launches his car into the drop at the speed a standing start can reach there;
+  3. the locate after a merge (point 3).
+- A start that tests speed must begin past the crest, or with the profile's speed.
