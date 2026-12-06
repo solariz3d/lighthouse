@@ -253,3 +253,30 @@ and timeline, AI-slot car 1, the D693 gates):
   weakness in AC's tyre, not K.
 - **H3 stays HELD** until H1′ is scored. Its high-speed risk, from the plant: δ 3.6° (v4's cap of 0.4) at 200+ km/h may spin the car
   unless his downforce carries it.
+
+## 9. H1′, H2′ and H4 scored (module v2, K from his tyres; E's run h1p on O's inp1m-ls4)
+
+checked: the module in the run's removed car copy is sha256 b22d5d54e0cc337e (v2). The CSP log has "hubsteer loaded" and "hubsteer
+max |F| 4999 N" from 10 s on. Writer t0 = record t 11.564. `node scorep3.js …\p1\h1p\rec 11.564` → `score_h1p.out`
+(b5701c6d1969eb7a).
+- "SETTLED at 7.0 s: roll 0.78, yaw (6.5-7.0) 0.06 deg/s, drift 0.23 -> YES"; all four servos mirror.
+- The −0.3 pulse: heading **+16.71°**, peak **17.4°/s**, at 86.1 → 79.0 km/h. The +0.3 pulse: **−13.14°**, peak **−13.6°/s**, at
+  79.0 → 72.4 km/h.
+- The yaw steps in within the first 0.2 s row of each pulse (16.9 and −13.2°/s) and returns to 0.0-0.1 within 0.2 s of each pulse's end.
+
+| row | registered | read | verdict |
+|---|---|---|---|
+| **H1′** | yaw of opposite signs, each ≥ 5°/s, at ±0.3 at about 80 km/h; predicted 10-20°/s | 17.4 and −13.6°/s | **GREEN**, inside the prediction |
+| **H2′** | steps 2 and 4 within 2 km/h of arm 4 | 94.7 / 94.6 at 5.0 s; 86.1 / 85.8 at 7.0 s; 72.4 / 72.7 at 11.0 s | **GREEN** |
+| **H4** | the module's largest force under about 3 kN per wheel (§8); under the wheel's load × 2 (§4) | 4,999 N | **RED** by both bars |
+| unwelcome | over 60°/s or a spin at ±0.3; or one-sided | peaks 17.4 / 13.6; ratio 1.28 | **not fired** |
+
+- inferred, on the 1.28 ratio: the + pulse ran 4-7 km/h slower (yaw scales with speed, 86 / 76 ≈ 1.13), on a car rolling −0.9 to
+  −1.8° by then. Not one-sided.
+- inferred, on H4: turned-minus-straight can reach up to 2μFz when the two slips sit on opposite sides, as in transients. The wheel's
+  live load also rises with load transfer. The car stayed composed (drift ≤ 0.8°), but the bar was registered, so H4 is red, named.
+  - A fix, not taken: clamp |F| to μ·Fz per wheel.
+- **The sign, read in AC:** steer −0.3 turned the record's heading up (+16.7°), +0.3 turned it down. With module δ = −steer × 9°,
+  the law's negative steer turns the record heading up.
+  - Arm 7 (car 0, joints): +steer turned the heading down while the offset closed. The two routes agree on the sign.
+- **So the hub steer works on his real physics:** about 17°/s at ±0.3 and 80 km/h, mirrored, the straight untouched. H1′ clears H3.
