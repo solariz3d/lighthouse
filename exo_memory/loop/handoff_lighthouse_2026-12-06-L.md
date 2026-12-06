@@ -4,6 +4,60 @@ Started by the librarian at 02:2x L, before the night's close, so D never again 
 origin/main (`git show origin/main:exo_memory/loop/handoff_lighthouse_2026-12-06-L.md`). Each item says done or not done,
 with its sha.
 
+
+## Close at 07:5x L, READ THIS FIRST (his 07:04: "just have it fixed before 8am and pushed, handoff for lighthouse")
+origin/main is **518bb41b2** at the close. Everything below is on origin; nothing lives on L only. Each item: landed or parked, with its sha.
+
+### D must apply, in order (before any new work)
+1. Pull main (518bb41b2). L307 changed Rust: run the full Rust set once (`cargo test --bin consonance`; the one known red is
+   `light_the_librarian_worst_case_intake_is_under_145_000`, red before L307), then ONE rebuild and restart. Not done on L by 07:50.
+2. Install the hooks: `dev/shell/install.ps1 -Only tier-gate.js,sources-gate.js` then `-Check`. **dispatch-gate.js is HELD by an
+   installer defect** (install.ps1 :202-203 / :555-592: the boolean `elseif ($f.Hold)` reads the K3 hold string as true on every
+   machine; its row also says `HoldOn = @('D')`). So the lap rule on chair ORDERS is not live on either machine; the lap rule on
+   PACKETS (tier-gate) is. Fix or rule it on D: `handback/p-l306-landing-P_2026-12-06.md` §5 item 4.
+3. `node consonance/tools/handoff-check.js` at wake; read every OWED line.
+4. The lap gate reads the machine: set CONSONANCE_MACHINE=D (or `machine_tag` in ~/.consonance.json) on D.
+
+### L306, the LAP gate: LANDED, merge 8bc462aff (LAP.md `landed d38316eda`)
+- One lap open at a time per machine (loop/LAP.md); packets dated 2026-12-06 on carry a `LAP:` line; a STOP is never refused;
+  override `PARALLEL: "<his words>"`. E's mutation run 132/133, the one survivor a missing row, written (f214fcd03), the gate correct.
+
+### L307: LANDED c-l307-gates fc4ca504b (merge b7e37f3f7, union with L306 in handoff-check.js), a-l307-sweep cb865aac6 (9435179ba), o-l307-workchain 21a59a1d3 (d7bbb269b); main 28a0d8252
+- C: SOURCES slot is one line; a piped command matches by its opening command; handoff-check's board line (NATIVE NOT SENT etc.).
+- A: the shown-strings sweep reads every string (1,877 in main.rs), 0 flags. Read by B, clean.
+- O: the workchain. Panes ring the chair for loops inside a lap (call_chair from panes); landings ring the librarian. Read by A, clean.
+- **PARKED on origin, read and land on D:**
+  - `b-l307-native` **c36c38295** (B): native door parse to the documented pipe rule, no Esc for an ordinary order (a STOP keeps it),
+    priority always Plain, the seat rule line in COMMITTEE.md. 25/25 rows; full set 1447/1 (the known intake red). Unread. On D: C
+    reads it once (BLOCKING only), it lands, one restart; then B's next 10 orders post natively (the trial, research/native_door_review).
+    Its item 5 (the never-seen watcher, reading the transcript queue, not the board: O's busy half) is in OWED.
+  - `c-l307-gates` **8af170809** (C): a one-line harness anchor fix after fc4ca504b. Merge with the L309 removals.
+- Native today on L: door closed, every order by paste. O's live test: an idle seat reads a native post in 63 ms; a busy seat queues it
+  in 3 ms and reads it at the next tool boundary with the tool NOT cut (`handback/p-l307-live-O_2026-12-06.md`).
+
+### L309, prune the room (his 07:09 "do it please"; his 07:18 "get rid of the useless reviews and testing layer"): OPEN, for D
+- Packet `loop/packet_room_prune_2026-12-06.md`, ruled. Remove, each its own commit by a non-author pane: journal-gap.js,
+  fetch-foreground.js, ring-status.js, heavy-run.js's disk-floor section, heavy-run.mutants.test.js. tier-time.js: run once, then decide.
+- Review: ONE non-author read per build; a second read only re-reads a BLOCKING fix. Tests: mutation runs only for a gate, once at
+  landing. These two rules go into COMMITTEE.md on D.
+- D's own ledgers were not inventoried (A read L's only).
+
+### His next (his words, brief lighthouse_the_room.md 07:12)
+- "track builder starts when we are back on desktop". And the test question, "how the fk do we build a system that understands with
+  nuance and awareness when to run the full lengthy test suite": answered at 07:1x, the room item beside the track builder: block only
+  on the tests the changed files reach; the full suite runs in CI on every push; every CI miss teaches the selection; and first, main's
+  CI reds to zero so a new red can be seen (research/running_only_the_tests_a_change_needs_2026-11-25.md, builder_ci_cloud_shards_2026-12-03.md).
+
+### Rules from tonight (his words in the brief, 06:3x-07:1x)
+- Step 0: each lap opens with a non-builder pane running the plan against the live thing; it may say do not build.
+- The freeze: no new gate, hook or check unless step 0 shows a real failure; prefer removing.
+- The room catches itself; subagents fetch and read, never judge.
+- No scratch sessions or visible windows on his desktop from any pane.
+- The close never half-lands: whatever is unread at the cut is parked on origin under its own name and listed here.
+
+### Open (OWED.md)
+- L308: the 13 old branches, origin/l299-joint (16 commits not in main), the 88 L-only evidence folders (24.7 MB).
+- The open-question lap shape (research/path_forward_2026-12-06.md): his call. His slider, launcher and R3 calls.
 ## D must apply, in order
 1. **Pull main, then rebuild and restart the app** (`launch.ps1`). D's running exe is the 12-05 10:59 build, so none of the
    three below is live on D until then.
