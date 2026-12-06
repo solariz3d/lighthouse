@@ -263,10 +263,18 @@ test('the room\'s D689 packet passes its gate', () => {
 
 // ── the hook, as installed ─────────────────────────────────────────────────────────────────────────────────────────
 
+// AMENDED (B1, ordered 11:55Z): a NEW packet is lap-judged whatever date its name carries, so the tier rows' new 2026-12-02 packets now meet the
+// lap rule too. The tier rows' hook runs in a fixture room with one open lap, L900, never the real room, and a new packet carries its LAP line
+// (`lapped`). The tier rule these rows test is unchanged.
+let TIER_ROOM = null;
+const tierRoom = () => (TIER_ROOM = TIER_ROOM || lapRoom(() => ['| L900 | L | the tier rows\' lap | 2026-12-06 | open | - |']));
+const lapped = (text) => text.replace(/^(# [^\n]*\n)/, '$1LAP: L900 — the tier rows\' lap\n');
 function runHook(payload, data) {
+  const env = { ...process.env, CONSONANCE_DATA: data, HOME: tierRoom().home, USERPROFILE: tierRoom().home };
+  delete env.FERRY_REPO; delete env.CONSONANCE_MACHINE;
   const r = spawnSync(process.execPath, [HOOK], {
     input: typeof payload === 'string' ? payload : JSON.stringify(payload),
-    encoding: 'utf8', windowsHide: true, env: { ...process.env, CONSONANCE_DATA: data },
+    encoding: 'utf8', windowsHide: true, env,
   });
   assert.strictEqual(r.status, 0, r.stderr);
   return r.stdout ? JSON.parse(r.stdout) : null;
@@ -280,8 +288,8 @@ test('the hook denies a Write of a packet without TIER, and allows one with it',
   const no = runHook({ tool_name: 'Write', tool_input: { file_path: file, content: packet('', '- draw') } }, root);
   assert.ok(denied(no));
   assert.match(no.hookSpecificOutput.permissionDecisionReason, /TIER/);
-  assert.strictEqual(runHook({ tool_name: 'Write', tool_input: { file_path: file, content: packet(JUST, '- draw') } }, root), null);
-  const rows = fs.readFileSync(path.join(root, 'tier-gate.jsonl'), 'utf8').trim().split('\n').map(JSON.parse);
+  assert.strictEqual(runHook({ tool_name: 'Write', tool_input: { file_path: file, content: lapped(packet(JUST, '- draw')) } }, root), null);   // AMENDED (B1): lapped
+  const rows = fs.readFileSync(path.join(root, 'tier-gate.jsonl'), 'utf8').trim().split('\n').map(JSON.parse).filter((r) => r.rule !== 'lap');   // AMENDED (B1): the tier rows
   assert.deepStrictEqual(rows.map((r) => r.decision), ['deny', 'allow']);
 });
 
@@ -326,7 +334,7 @@ test('the hook denies a git commit that carries a packet without TIER, and allow
   fs.writeFileSync(path.join(root, 'b.txt'), 'b');
   assert.strictEqual(runHook({ tool_name: 'Bash', cwd: root, tool_input: { command: 'git commit -q -m b -- b.txt' } }, root), null, 'not a packet');
   assert.strictEqual(runHook({ tool_name: 'Bash', cwd: root, tool_input: { command: 'git status' } }, root), null, 'not a commit');
-  fs.writeFileSync(path.join(loop, NAME), packet(PROVE, '- the full suite'));
+  fs.writeFileSync(path.join(loop, NAME), lapped(packet(PROVE, '- the full suite')));   // AMENDED (B1): lapped
   assert.strictEqual(runHook({ tool_name: 'Bash', cwd: root, tool_input: { command: `git commit -q -m p -- ${rel}` } }, root), null, 'a good packet');
 });
 
@@ -356,13 +364,17 @@ function stubLapOpen() {
   };
   const onOrigin = (dir, sha) => /^[0-9a-f]{7,40}$/i.test(sha)
     && spawnSync('git', ['-C', dir, 'merge-base', '--is-ancestor', sha, 'refs/remotes/origin/main'], { windowsHide: true }).status === 0;
-  // C's contract (c-l306-reader 101911832): this machine's rows (no machine: every row), the newest open one plus every `parallel` one
+  // C's contract (c-l306-reader, the fix round's working copy, B3/F12): this machine's rows; per machine the newest open one, plus every
+  // `parallel` one. No machine: EACH machine's newest open row, plus every parallel row.
   const openSet = (dir, machine) => {
     const mine = rows(dir).filter((r) => !machine || r.machine.toLowerCase() === String(machine).toLowerCase());
     const open = mine.filter((r) => r.status !== 'dropped' && r.status !== 'parallel' && !(r.status === 'landed' && onOrigin(dir, r.sha)));
-    const newest = open[open.length - 1];
-    return mine.filter((r) => r === newest || r.status === 'parallel');
+    const machines = [...new Set(mine.map((r) => r.machine.toLowerCase()))];
+    const newest = new Set(machines.map((m) => open.filter((r) => r.machine.toLowerCase() === m).pop()).filter(Boolean));
+    return mine.filter((r) => newest.has(r) || r.status === 'parallel');
   };
+  // F10 (O's read §7.4, ordered 11:59Z): the rows whose status the ledger does not define. STUBBED under the name ledgerFaults until C rings its own.
+  const ledgerFaults = (dir) => rows(dir).filter((r) => !['open', 'parallel', 'landed', 'dropped'].includes(r.status)).map((r) => ({ id: r.id, status: r.status }));
   const lapLine = (text) => {
     for (const l of String(text).split(/\r?\n/).slice(0, 15)) {
       const m = /^\s*(?:[-*]\s+)?(?:\*\*)?LAP:(?:\*\*)?\s+([A-Za-z]+\d+[A-Za-z0-9]*)(?:\s*(?:—|–|--|:|-)\s*(.*?))?\s*$/.exec(l);
@@ -370,11 +382,11 @@ function stubLapOpen() {
     }
     return null;
   };
-  return { openSet, lapLine };
+  return { openSet, lapLine, ledgerFaults };
 }
 const REAL_LAP_OPEN = path.join(__dirname, '..', 'tools', 'lap-open.js');
 const { LO, LO_IS_REAL } = (() => {
-  try { const m = require(REAL_LAP_OPEN); if (typeof m.openSet === 'function') return { LO: m, LO_IS_REAL: true }; } catch (_) { /* not in this tree */ }
+  try { const m = require(REAL_LAP_OPEN); if (typeof m.openSet === 'function' && typeof m.ledgerFaults === 'function') return { LO: m, LO_IS_REAL: true }; } catch (_) { /* not in this tree */ }
   return { LO: stubLapOpen(), LO_IS_REAL: false };
 })();
 
@@ -430,8 +442,10 @@ test('the lap rule: a packet dated 2026-12-06 or later needs a LAP line in its f
   assert.strictEqual(G.decideLap(lapPacket(''), { name: 'packet_room_x_2026-12-07.md', set: OPEN, lapLine: LO.lapLine }).decision, 'deny', 'a later date');
 });
 
-test('the lap rule: a packet dated before 2026-12-06 by its file name is not held to it', () => {
-  assert.strictEqual(G.decideLap(lapPacket(''), { name: 'packet_room_thing_2026-12-05.md', set: OPEN, lapLine: LO.lapLine }).decision, 'allow');
+// AMENDED by name (B1, B's read §3, ordered 11:55Z): the date exempts only a packet that already exists; a new file is judged whatever its name.
+test('the lap rule: an existing packet dated before 2026-12-06 by its file name is not held to it', () => {
+  const old = lapPacket('');
+  assert.strictEqual(G.decideLap(old + '\n- an edit\n', { name: 'packet_room_thing_2026-12-05.md', set: OPEN, lapLine: LO.lapLine, prior: old }).decision, 'allow');
 });
 
 test('the lap rule: an edit that keeps the lap id the packet already had passes after its lap closed; a changed id is judged anew', () => {
@@ -607,4 +621,99 @@ test('the machine: with no CONSONANCE_MACHINE and no machine_tag, openSet gets n
   const both = lapRoom(() => ['| L306 | L | the LAP gate | 2026-12-06 04:2x L | open | - |', '| D697 | D | the D chunk | 2026-12-06 | open | - |'], { machine: 'L' });
   assert.strictEqual(write(both, 'LAP: D697 — the D chunk', { machine: 'D' }), null, 'CONSONANCE_MACHINE=D over machine_tag L');
   assert.ok(denied(write(both, 'LAP: L306 — a mini lap', { machine: 'D' })), 'L306 is not open on D');
+});
+
+// ── the edges from B's read of the fix round (exo_memory/handback/p-l306-readA-B_2026-12-06.md §3; ordered 11:55Z): one row per change ──
+test('B1: a NEW packet whose name carries an earlier date is judged; the date exempts only a file that already exists (on disk or at HEAD)', () => {
+  const name = 'packet_room_old_2026-12-05.md';
+  const fresh = G.decideLap(lapPacket('LAP: L999 — a lap with no row'), { name, set: [], lapLine: LO.lapLine, prior: null });
+  assert.strictEqual(fresh.decision, 'deny', 'new, pure');
+  assert.match(fresh.reason, /open its row in LAP\.md first/);
+  assert.strictEqual(G.decideLap(lapPacket(''), { name: 'packet_2026-12-01_redo_2026-12-06.md', set: OPEN, lapLine: LO.lapLine, prior: null }).decision, 'deny', 'the first date in the name, new file');
+  const r = lapRoom(OPEN_306);
+  const out = runHookAt({ tool_name: 'Write', tool_input: { file_path: path.join(r.loop, name), content: lapPacket('LAP: L999 — a lap with no row') } }, r);
+  assert.ok(denied(out), 'new, through the hook');
+  fs.writeFileSync(path.join(r.loop, name), lapPacket(''));   // an old packet with no LAP line, already on disk
+  assert.strictEqual(runHookAt({ tool_name: 'Edit', tool_input: { file_path: path.join(r.loop, name), old_string: '- the next chunk', new_string: '- the next chunk, amended' } }, r), null, 'existing, through the hook');
+  git(r.root, 'add', '-A'); git(r.root, 'commit', '-q', '-m', 'old packet');
+  fs.appendFileSync(path.join(r.loop, name), '\n- amended\n');
+  assert.strictEqual(runHookAt({ tool_name: 'Bash', cwd: r.root, tool_input: { command: `git commit -q -m x -- exo_memory/loop/${name}` } }, r), null, 'at HEAD, through a commit');
+});
+
+test('B3: with no machine set, the refusal says the read was room-wide and how to set one; with a machine set it does not', () => {
+  const D697 = { id: 'D697', machine: 'D', chunk: 'the D chunk', opened: '2026-12-06', status: 'open' };
+  const note = '(no machine set: CONSONANCE_MACHINE or machine_tag; read room-wide)';
+  const none = G.decideLap(lapPacket('LAP: L306 — a mini lap'), { name: LAP_NAME, set: [D697], lapLine: LO.lapLine, prior: null, machine: null });
+  assert.strictEqual(none.decision, 'deny');
+  assert.ok(none.reason.includes(note), none.reason);
+  const set = G.decideLap(lapPacket('LAP: L306 — a mini lap'), { name: LAP_NAME, set: [D697], lapLine: LO.lapLine, prior: null, machine: 'L' });
+  assert.ok(!set.reason.includes('no machine set'), set.reason);
+  const r = lapRoom(() => ['| L306 | L | the LAP gate | 2026-12-06 04:2x L | open | - |', '| D697 | D | the D chunk | 2026-12-06 | open | - |'], { machine: null });
+  const out = runHookAt({ tool_name: 'Write', tool_input: { file_path: path.join(r.loop, LAP_NAME), content: lapPacket('LAP: L999 — a lap with no row') } }, r);
+  assert.ok(denied(out), 'L999 has no row, read room-wide');
+  assert.ok(out.hookSpecificOutput.permissionDecisionReason.includes(note), 'through the hook');
+});
+
+test('B4: a ">"-quoted PARALLEL line does not count, as F4 skips ">"-quoted LAP lines', () => {
+  const set = [L306, L308_PARALLEL], second = 'LAP: L308 — the 13 old branches';
+  assert.strictEqual(lapDecide(lapPacket(second, '> ' + HIS), set).decision, 'deny', '"> PARALLEL:"');
+  assert.strictEqual(lapDecide(lapPacket(second, '>PARALLEL: "run it beside" (2026-12-06, exo_memory/librarian/2026-12-06.laptop.md)'), set).decision, 'deny', '">PARALLEL:"');
+  assert.strictEqual(lapDecide(lapPacket(second, '- ' + HIS), set).decision, 'allow', 'a list bullet still counts');
+});
+
+test('B5: "**PARALLEL:**" with the colon inside the bold is read, as TIER_RE reads TIER', () => {
+  const set = [L306, L308_PARALLEL], second = 'LAP: L308 — the 13 old branches';
+  assert.strictEqual(lapDecide(lapPacket(second, HIS.replace('PARALLEL:', '**PARALLEL:**')), set).decision, 'allow', 'colon inside');
+  assert.strictEqual(lapDecide(lapPacket(second, HIS.replace('PARALLEL:', '**PARALLEL**:')), set).decision, 'allow', 'colon outside');
+  assert.strictEqual(lapDecide(lapPacket(second, HIS.replace('PARALLEL:', '**PARALLEL**')), set).decision, 'deny', 'no colon at all');
+});
+
+test('B6: fences pair by kind: a ``` fence is not closed by ~~~ (nor ~~~ by ```), and a closing fence is at least as long as its opener', () => {
+  const set = [L306, L308_PARALLEL], second = 'LAP: L308 — the 13 old branches';
+  assert.strictEqual(lapDecide(lapPacket(second, '```\nexample\n~~~\n' + HIS + '\n```'), set).decision, 'deny', '``` then ~~~: still fenced');
+  assert.strictEqual(lapDecide(lapPacket(second, '~~~\nexample\n```\n' + HIS + '\n~~~'), set).decision, 'deny', '~~~ then ```: still fenced');
+  assert.strictEqual(lapDecide(lapPacket(second, '````\n```\n```\n' + HIS + '\n````'), set).decision, 'deny', 'a ``` pair inside ````: still fenced');
+  assert.strictEqual(lapDecide(lapPacket(second, '```\nexample\n```\n' + HIS), set).decision, 'allow', 'closed by its own kind: read');
+});
+
+// ── F10 (O's fix-round read §7.4, ordered 11:59Z): a ledger fault refuses every lap, naming the row and the bad word ──────────────────
+test('F10: while the reader reports a ledger fault (a status the ledger does not define), every lap id is refused, naming the row and the word', () => {
+  const faults = [{ id: 'L307', status: 'paralel' }];
+  for (const id of ['L306', 'L307']) {
+    const d = G.decideLap(lapPacket(`LAP: ${id} — x`), { name: LAP_NAME, set: [L306, { ...L306, id: 'L307', status: 'paralel' }], lapLine: LO.lapLine, prior: null, faults });
+    assert.strictEqual(d.decision, 'deny', id);
+    assert.match(d.reason, /L307/);
+    assert.match(d.reason, /"paralel"/);
+  }
+  const r = lapRoom(() => ['| L306 | L | the LAP gate | 2026-12-06 04:2x L | open | - |', '| L307 | L | the defects | 2026-12-06 | paralel | - |']);
+  const out = runHookAt({ tool_name: 'Write', tool_input: { file_path: path.join(r.loop, LAP_NAME), content: lapPacket('LAP: L306 — a mini lap') } }, r);
+  assert.ok(denied(out), 'the real open lap is refused while the ledger has a fault');
+  assert.match(out.hookSpecificOutput.permissionDecisionReason, /L307.*"paralel"/);
+  const clean = lapRoom(OPEN_306);
+  assert.strictEqual(runHookAt({ tool_name: 'Write', tool_input: { file_path: path.join(clean.loop, LAP_NAME), content: lapPacket('LAP: L306 — a mini lap') } }, clean), null, 'no fault: as before');
+  const old = lapRoom(OPEN_306, { lapOpen: 'no-openSet' });
+  fs.writeFileSync(path.join(old.root, 'consonance', 'tools', 'lap-open.js'), `'use strict';\nconst s = (${stubLapOpen.toString()})();\nmodule.exports = { openSet: s.openSet, lapLine: s.lapLine };\n`);
+  const off = runHookAt({ tool_name: 'Write', tool_input: { file_path: path.join(old.loop, LAP_NAME), content: lapPacket('LAP: L306 — x') } }, old);
+  assert.ok(off && !denied(off), 'a reader with no fault export: fails open');
+  assert.match(off.systemMessage, /^LAP gate off: cannot load lap-open\.js \(/, 'and says so');
+});
+
+// ── C's probe of what E's mutants leave alone (exo_memory/handback/p-l306-readE-C_2026-12-06.md §4; ordered 12:10Z): one row each ─────────
+test('A1: a reader with openSet and ledgerFaults but no lapLine turns the gate off with the visible line, never silently', () => {
+  const r = lapRoom(OPEN_306);
+  fs.writeFileSync(path.join(r.root, 'consonance', 'tools', 'lap-open.js'), `'use strict';\nconst s = (${stubLapOpen.toString()})();\nmodule.exports = { openSet: s.openSet, ledgerFaults: s.ledgerFaults };\n`);
+  const out = runHookAt({ tool_name: 'Write', tool_input: { file_path: path.join(r.loop, LAP_NAME), content: lapPacket('LAP: L306 — x') } }, r);
+  assert.ok(out && !denied(out), 'fails open');
+  assert.match(out.systemMessage || '', /^LAP gate off: cannot load lap-open\.js \(/);
+});
+
+test('A5: a lower-case "parallel:" line is read', () => {
+  const set = [L306, L308_PARALLEL];
+  assert.strictEqual(lapDecide(lapPacket('LAP: L308 — the 13 old branches', HIS.replace('PARALLEL:', 'parallel:')), set).decision, 'allow');
+});
+
+test('A6: his words may hold " (date, path)"; the last one on the line closes them', () => {
+  const set = [L306, L308_PARALLEL];
+  const line = 'PARALLEL: "as I said before (2026-12-05, exo_memory/librarian/2026-12-05.md), run them beside it" (2026-12-06, exo_memory/librarian/2026-12-06.laptop.md)';
+  assert.strictEqual(lapDecide(lapPacket('LAP: L308 — the 13 old branches', line), set).decision, 'allow');
 });
