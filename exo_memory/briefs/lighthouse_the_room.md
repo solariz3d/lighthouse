@@ -690,3 +690,6 @@ carry it, so this brief does.
 - STATE (librarian, 06:3x): ruling amended: native stays and is made to work; no Esc before a native post, the newer order arrives at the next tool boundary; the same three agents re-briefed for one last review (docs, code, adversary measuring the Esc cost).
 
 - 2026-12-06 06:33 L, his: "but see I wonder, with how smart and aware you can be, how come you cant find the path for the solutions for lighthouse? Too complex?"
+
+- 2026-12-06 06:37 L, his: "but ideally, i wish we didnt need a subagent to tell us if something is wrong, the room itself should come together to catch each other, in other words, even if it would work we shouldnt rely on subagents to guide us"
+- STATE (librarian, 06:3x): ruled: every lap opens with a mini lap where an idle pane reads the packet against the live thing (a real run, the real file, the docs), with leave to say do not build, on the board. L307 starts that way.
