@@ -882,7 +882,8 @@ const LAP_READER_STUB = [
   "const fs = require('fs'), path = require('path');",
   "exports.openSet = (dir, machine) => { const f = path.join(dir, 'fixture-open-set.json');",
   "  if (fs.existsSync(path.join(dir, 'fixture-reader-throws'))) throw new Error('fixture: the reader broke');",
-  "  return fs.existsSync(f) ? (JSON.parse(fs.readFileSync(f, 'utf8'))[machine] || []) : []; };",
+  "  if (!fs.existsSync(f)) return []; const all = JSON.parse(fs.readFileSync(f, 'utf8'));",
+  "  return machine ? (all[machine] || []) : Object.values(all).flat(); };   // no machine: every row, as the reader does",
   "exports.lapLine = (text) => { const head = String(text || '').split(/\\r?\\n/).slice(0, 15);",
   "  for (const l of head) { const m = /^LAP:\\s*(\\S+)(?:\\s+—\\s+(.*))?$/.exec(l.trim()); if (m) return { id: m[1], chunk: m[2] || '' }; }",
   "  return null; };",
@@ -1033,6 +1034,21 @@ test('lap hook: the open set asked for is this machine\'s, named as the hand-off
   fs.writeFileSync(path.join(home, '.consonance.json'), JSON.stringify({ machine_tag: 'D' }));
   const fromConfig = fireLap(repo, order('L901 (B): x' + CITE), { env: { CONSONANCE_MACHINE: '', USERPROFILE: home, HOME: home } });
   assert.strictEqual(deny(fromConfig), false, 'with no env, machine_tag in the config names the machine: ' + fromConfig.stdout);
+  const otherFromConfig = fireLap(repo, order('L900 (B): x' + CITE), { env: { CONSONANCE_MACHINE: '', USERPROFILE: home, HOME: home } });
+  assert.strictEqual(deny(otherFromConfig), true, 'and only that machine: room-wide would let L\'s lap through: ' + otherFromConfig.stdout);
+});
+
+test('lap hook: with no machine tag set, the open set is read room-wide, never by the host name', () => {
+  const repo = lapFixture({ set: { L: [OPEN], D: [{ id: 'L901', chunk: 'the other machine\'s chunk', opened: 'there' }] } });
+  const home = require('../tools/scratch.js').mkdtemp('dg-lap-home-');
+  fs.writeFileSync(path.join(home, '.consonance.json'), JSON.stringify({}));   // a config with no machine_tag
+  const env = { CONSONANCE_MACHINE: '', USERPROFILE: home, HOME: home };
+  const deny = (r) => !!(r.out && r.out.hookSpecificOutput && r.out.hookSpecificOutput.permissionDecision === 'deny');
+  for (const id of ['L900', 'L901']) {
+    const r = fireLap(repo, order(id + ' (B): x' + CITE), { env });
+    assert.strictEqual(deny(r), false, id + ' is open somewhere in the room, so it passes: ' + r.stdout);
+  }
+  assert.strictEqual(deny(fireLap(repo, order('L902 (B): x' + CITE), { env })), true, 'a lap open nowhere is still refused');
 });
 
 test('lap hook: an open set that is not a list fails OPEN and says the lap was not checked', () => {

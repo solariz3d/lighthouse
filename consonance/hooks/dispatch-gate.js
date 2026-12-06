@@ -222,8 +222,9 @@ function isDirty() {
 //   is one more reminder.
 // - A STOP, a HOLD or an [interrupt] is never denied, whatever lap it names. A gate that holds back
 //   a stop costs more than the second lap it would prevent.
-// - The machine is named as the hand-off check names it: CONSONANCE_MACHINE, then `machine_tag` in
-//   ~/.consonance.json, then the host name.
+// - The machine is CONSONANCE_MACHINE, then `machine_tag` in ~/.consonance.json. With neither, no
+//   machine is passed, and openSet reads every row: room-wide, failing closed. Never the host name,
+//   which matches no row, so every lap would read closed and the gate would fail open.
 // - The reader is loaded from the repo this gate resolves, because the hook runs as an installed
 //   copy with nothing beside it, and it reads that repo's ledger, never the cwd's. A reader that
 //   cannot be loaded, or has no openSet or lapLine: the order is sent with one line, "LAP gate off:
@@ -286,7 +287,9 @@ function lapDecision(text, named, set, machine) {
     'open its row in LAP.md first. A second lap at once is his to ask for, in his words, as a parallel row.' };
 }
 
-/// The machine, named as the hand-off check names it.
+/// The machine: CONSONANCE_MACHINE, then `machine_tag` in ~/.consonance.json, else none (undefined),
+/// which openSet reads as every row, room-wide. Never the host name: it matches no row's machine, so
+/// every lap would read closed and the rule would fail open.
 function machineTag() {
   const env = (process.env.CONSONANCE_MACHINE || '').trim();
   if (env) return env;
@@ -294,8 +297,8 @@ function machineTag() {
     const raw = fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^﻿/, '');
     const v = (JSON.parse(raw) || {}).machine_tag;
     if (typeof v === 'string' && v.trim()) return v.trim();
-  } catch (_) { /* no config: the host name */ }
-  return os.hostname();
+  } catch (_) { /* no config: no machine */ }
+  return undefined;
 }
 
 /// The rule against a repo: loads the repo's reader and asks it. null for a verb that is not an order.
