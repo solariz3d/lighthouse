@@ -181,6 +181,10 @@ test('F10: a status the ledger does not define opens nothing, joins no set, and 
   ledger(work, [['L305', 'L', 'a', '1', 'Landed', '-'], ['L306', 'L', 'b', '2', 'dropped', '-'], ['L307', 'L', 'c', '3', 'PARALLEL', '-'], ['L308', 'L', 'd', '4', 'open', '-'],
     ['L309', 'L', 'e', '5', '', '-']]);
   assert.deepStrictEqual(ledgerFaults(work, 'L').map((f) => [f.id, f.word]), [['L309', '']]);
+  // a ledger whose only row is a fault is not "no lap open": the typo is shown, not read as an empty ledger
+  ledger(work, [['L307', 'L', 'his second lap', '2026-12-06 05:40 L', 'paralel', '-']]);
+  const alone = hc.checkLap(work, 'L');
+  assert.ok(alone.length === 1 && alone[0].state === 'STALE' && alone[0].text.includes('"paralel"'), JSON.stringify(alone));
 });
 
 test('F11: lapLine skips a fenced block, as F4 skips a >-quoted line', () => {

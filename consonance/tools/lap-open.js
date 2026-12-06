@@ -120,7 +120,7 @@ function ledgerFaults(repoDir, machine) {
 // A `>`-quoted line is never read (F4, ruled 05:0x): an order that quotes a packet's head is not naming that packet's lap. Nor is a line in a
 // fenced block, or the fence itself (F11, ruled 05:5x): an example is shown, not said. The 15 lines count every line, fenced or not.
 const FENCE = /^\s*(?:```|~~~)/;
-const LINE =/^\s*(?:\[[^\]\n]*\]\s*)?(?:[-*]\s+)?(?:\*\*)?LAP:(?:\*\*)?\s+([A-Za-z]+\d+[A-Za-z0-9]*)(?:\*\*)?(?:(?:\s*(?:—|–|--|:)\s*|\s+(?:-\s+)?)(.*?))?\s*$/;
+const LINE = /^\s*(?:\[[^\]\n]*\]\s*)?(?:[-*]\s+)?(?:\*\*)?LAP:(?:\*\*)?\s+([A-Za-z]+\d+[A-Za-z0-9]*)(?:\*\*)?(?:(?:\s*(?:—|–|--|:)\s*|\s+(?:-\s+)?)(.*?))?\s*$/;
 function lapLine(text) {
   if (typeof text !== 'string') return null;
   let fenced = false;
