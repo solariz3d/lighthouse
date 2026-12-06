@@ -13686,6 +13686,21 @@ impl Inbox {
         let it = q.remove(i)?;
         Some((it.text, it.label, esc, now.saturating_duration_since(it.queued_at)))
     }
+    /// Newest order wins: the first queued chair order (`supersedes`) for this pane that `interrupt_take` says to take now, by the
+    /// rule `supersede_decision` gave, removed from the queue wherever it sits. The same shape as `take_interrupt`. A ring, a visit
+    /// or a notice is never taken here. Returns (text, label, send Esc first, how long it waited).
+    fn take_order(&self, pane: &str, decision: Interrupt, now: Instant) -> Option<(String, String, bool, Duration)> {
+        let mut m = self.0.lock().ok()?;
+        let q = m.get_mut(pane)?;
+        let (i, esc) = q.iter().enumerate().find_map(|(i, it)| {
+            if it.withdrawn || !supersedes(&it.text) {
+                return None;
+            }
+            interrupt_take(decision, it.reads.text > 0).map(|esc| (i, esc))
+        })?;
+        let it = q.remove(i)?;
+        Some((it.text, it.label, esc, now.saturating_duration_since(it.queued_at)))
+    }
     /// Record one composer reading against every message waiting for this pane. Returns the dialog when this reading BEGINS a
     /// dialog hold: it saw one, and the head of the queue had not. That is the one board row a hold gets; every later tick of the
     /// same hold returns None, and a reading without a dialog ends the hold.
@@ -13975,7 +13990,7 @@ fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Op
                 }
                 Err(e) => chair_audit(app, format!("INTERRUPT FAILED -> {short} ({kind}): Esc could not be written ({e}); queued as an ordinary message: {preview}")),
             },
-            Interrupt::WaitForDraft | Interrupt::WaitUnreadable | Interrupt::WaitForDialog => {
+            Interrupt::WaitForDraft | Interrupt::WaitUnreadable | Interrupt::WaitForDialog | Interrupt::WaitForGit => {
                 let inbox = app.state::<Inbox>();
                 let depth = inbox.push(pane_id, msg.to_string(), preview.to_string(), Instant::now());
                 // the reading that made it wait is recorded on it now, so a draft submitted before the next drain tick still counts
@@ -14020,6 +14035,34 @@ fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Op
     // A cut pending on the seat, or a slash command (which is pasted), still waits (`native_holds_anyway`).
     if native_skips_wait(pane_id, box_empty) && !native_holds_anyway(cut_pending(pane_id), native_door::is_command(msg)) {
         return None;
+    }
+    // Newest order wins: a chair order that the open native door above did not take is not queued behind a busy turn. The Esc path,
+    // with every guard a STOP has and one more: a git step running on screen is never cut (`supersede_decision`). A cut pending waits.
+    if supersedes(msg) && !cut_pending(pane_id) {
+        let short = short_id(pane_id);
+        match supersede_decision(gate, composer, screen_idle, enabled, pane_git_step(&app.state::<PaneEmus>(), pane_id)) {
+            Interrupt::DeliverPlain => return None,
+            Interrupt::EscThenDeliver => match send_esc_and_settle(app, pane_id) {
+                Ok((took, settled)) => {
+                    chair_audit(app, format!(
+                        "NEWER ORDER -> {short}: the pane was mid-turn with an empty composer and no git step running; Esc sent, {} \
+                         in {} ms; the order follows now and asks for a \"stopped at:\" line: {preview}",
+                        if settled { "its prompt came back" } else { "its prompt had NOT come back (delivered anyway; Claude Code queues it)" },
+                        took.as_millis()
+                    ));
+                    return None;
+                }
+                Err(e) => chair_audit(app, format!("NEWER ORDER ESC FAILED -> {short}: Esc could not be written ({e}); queued as an ordinary message: {preview}")),
+            },
+            wait => {
+                let why = order_wait_why(wait, pane_git_step(&app.state::<PaneEmus>(), pane_id));
+                let inbox = app.state::<Inbox>();
+                let depth = inbox.push(pane_id, msg.to_string(), preview.to_string(), Instant::now());
+                inbox.note_reading(pane_id, composer);
+                chair_audit(app, format!("ORDER WAITING -> {short} ({depth} waiting): {why}: {preview}"));
+                return Some(format!("order waiting for {short} — {why}"));
+            }
+        }
     }
     // waited = 0 at the door, so this can only ever say Deliver or Hold here
     if drain_decision(gate, box_empty, screen_idle, Duration::ZERO, enabled) == Drain::Deliver {
@@ -14121,6 +14164,9 @@ enum Interrupt {
     /// An open dialog is on the pane: no Esc, because Esc would cancel his dialog in his name, and nothing is pasted into it. The
     /// STOP waits, says so once, and is decided again by this same rule when the dialog closes.
     WaitForDialog,
+    /// A chair order only (`supersede_decision`), never a STOP: a git step is running on the pane. No Esc until it ends, so a merge,
+    /// a commit or a push is not cut half-done; the order waits and is decided again when the step ends.
+    WaitForGit,
 }
 
 /// The rule for a STOP or HOLD. PURE. `drain_decision` at zero wait says whether the pane would take a message now; only when it
@@ -14163,6 +14209,261 @@ fn with_interrupt_note(msg: String) -> String {
         None => msg,
     }
 }
+
+/* NEWEST ORDER WINS. His words: "if a new msg is sent, there is no queue, it auto stops work of the newest prompt if things had
+ * changed" / "for the newest prompt i meant". A chair order to a busy pane supersedes the one it is working on: it is delivered at
+ * once, never queued behind the turn, and the pane writes a "stopped at:" line before it takes it (`with_order_note`).
+ *
+ * WHAT IS AN ORDER (`supersedes`). The head of the message is the tag the SYSTEM writes, and only `chair_inject_exec` writes
+ * `[chair:MAIN] `. A pane's ring is headed `[pane:X]`, the librarian's `[librarian:LIB] `, a keep-warm visit `[keep-warm visit]`,
+ * and the app's own notices carry none of the three, so none of them is an order and each keeps the ordinary path. A chair STOP or
+ * HOLD keeps its own rule (`interrupt_marker`) and is not an order here.
+ *
+ * WHICH PATH. A seat whose native door is open, with an empty composer, takes the order through the door's own skip, which the door
+ * asks first: posted at plain priority and read at the seat's next tool step, so a running tool is never cut. Every other seat takes
+ * the Esc path (`send_esc_and_settle`): Esc, then the paste (`supersede_decision`).
+ *
+ * THE GUARDS STAY. His draft: no Esc, his text untouched, and an order that ever saw it never sends Esc (`interrupt_take`). An open
+ * dialog: neither the Esc nor the paste. A composer that cannot be read: it waits. A cut pending: it waits for the cut. And a git step
+ * running on screen (`running_git_step`): no Esc until the step ends, so a merge, a commit or a push is never cut half-done. */
+const ORDER_TAG: &str = "[chair:MAIN] ";
+
+/// True for a chair order by the rule above; false for a STOP or HOLD, a ring, a visit, a notice. PURE.
+fn supersedes(msg: &str) -> bool {
+    msg.starts_with(ORDER_TAG) && interrupt_marker(msg).is_none()
+}
+
+/// The git steps an Esc must not cut: each can leave a half-done state behind (a merge head, an index lock, a push the remote saw
+/// begin).
+const GIT_STEPS: [&str; 8] = ["merge", "commit", "push", "rebase", "pull", "cherry-pick", "revert", "am"];
+
+/// The git step a running Bash tool on this screen is taking, if any. PURE. A running tool is drawn as its header (`● Bash(`, the
+/// command wrapped over as many rows as it needs) with `⎿  Running…` directly under it; every running tool on the screen is read.
+/// A finished tool has its output where `Running…` was, so it is not read. A git step inside a script (a tool that pushes for you)
+/// is not seen: only `git` written in the command itself.
+fn running_git_step(rendered: &[String]) -> Option<&'static str> {
+    for (i, row) in rendered.iter().enumerate() {
+        if !row.trim_start().starts_with("⎿  Running…") {
+            continue;
+        }
+        let Some(h) = rendered[..i].iter().rposition(|l| l.trim_start().starts_with("● ")) else { continue };
+        let header = rendered[h..i].iter().map(|l| l.trim()).collect::<Vec<_>>().join(" ");
+        if let Some(step) = header.strip_prefix("● Bash(").and_then(git_step_in) {
+            return Some(step);
+        }
+    }
+    None
+}
+
+/// The first git step a shell command takes: `git`, its global options (`-C <dir>` and `-c <key=value>` take a value), then the
+/// verb, which must be one of `GIT_STEPS`. PURE.
+fn git_step_in(cmd: &str) -> Option<&'static str> {
+    let words: Vec<&str> =
+        cmd.split(|c: char| c.is_whitespace() || matches!(c, '(' | ')' | ';' | '&' | '|' | '"' | '\'')).filter(|w| !w.is_empty()).collect();
+    for (i, w) in words.iter().enumerate() {
+        if *w != "git" {
+            continue;
+        }
+        let mut j = i + 1;
+        while let Some(o) = words.get(j).filter(|o| o.starts_with('-')) {
+            j += if *o == "-C" || *o == "-c" { 2 } else { 1 };
+        }
+        if let Some(step) = words.get(j).and_then(|v| GIT_STEPS.iter().find(|s| **s == *v).copied()) {
+            return Some(step);
+        }
+    }
+    None
+}
+
+/// What the app reads from a live pane for `running_git_step`; an unreadable screen reads no step (its composer reads unreadable,
+/// and that already waits).
+fn pane_git_step(emus: &PaneEmus, pane_id: &str) -> Option<&'static str> {
+    live_screen(emus, pane_id).and_then(|(lines, _, _)| running_git_step(&lines))
+}
+
+/// The rule for a chair order the native door did not take. PURE. The STOP rule (`interrupt_decision`), and one more hold: a git
+/// step running on screen is never cut by Esc.
+fn supersede_decision(gate: PaneGate, composer: Composer, screen_idle: bool, enabled: bool, git: Option<&str>) -> Interrupt {
+    match interrupt_decision(gate, composer, screen_idle, enabled) {
+        Interrupt::EscThenDeliver if git.is_some() => Interrupt::WaitForGit,
+        d => d,
+    }
+}
+
+/// Why a chair order waits, for its board row and the chair's reply. PURE.
+fn order_wait_why(wait: Interrupt, git: Option<&str>) -> String {
+    match wait {
+        Interrupt::WaitForGit => format!(
+            "a git {} is running on the pane; no Esc is sent until it ends, so it is not cut half-done. It is decided again every tick",
+            git.unwrap_or("step")
+        ),
+        Interrupt::WaitForDraft => "his draft is in the composer; no Esc was sent and his text is not touched. It goes when the composer \
+                                    reads empty, and having seen his draft it will never send Esc"
+            .to_string(),
+        Interrupt::WaitForDialog => {
+            "an open dialog is on the pane; no Esc was sent and nothing is pasted into it. It is decided again when the dialog closes"
+                .to_string()
+        }
+        _ => "the composer could not be read, and unknown waits; no Esc was sent. It goes when the composer reads empty".to_string(),
+    }
+}
+
+/// The line a chair order carries, above its send stamp, so a pane that was working on an earlier order says where it stopped. Every
+/// other message is returned as it came.
+fn with_order_note(msg: String) -> String {
+    if !supersedes(&msg) {
+        return msg;
+    }
+    format!(
+        "{msg}\n(Newest order wins. If this reached you while you were working on an earlier order, stop that work at its next safe \
+         step, never inside a merge, a commit or a push, and first write one line that begins \"stopped at:\" with what you were doing \
+         and the state you left: a merge, a commit, a push, an AC run, or nothing. If this order adds to that work rather than \
+         replacing it, say so on that line and go on with both.)"
+    )
+}
+
+#[cfg(test)]
+mod newest_order_tests {
+    use super::*;
+
+    fn running(header: &[&str], status: &str) -> Vec<String> {
+        let mut v = vec!["❯ the earlier order".to_string(), String::new(), "● I will land it now.".to_string(), String::new()];
+        v.extend(header.iter().map(|h| h.to_string()));
+        v.push(format!("  ⎿  {status}"));
+        v.push(String::new());
+        v.push("✻ Churning… (12s · esc to interrupt)".to_string());
+        v
+    }
+
+    #[test]
+    fn an_order_is_a_chair_message_that_is_not_a_stop() {
+        assert!(supersedes("[chair:MAIN] build the newest order\n[sent t]"));
+        assert!(supersedes("[chair:MAIN] same lap: also read the drain"));
+        for m in [
+            "[chair:MAIN] STOP: do not push",
+            "[chair:MAIN] HOLD the merge",
+            "[pane:A] p-x.md\nNEXT: librarian reads it",
+            "[librarian:LIB] the read is green",
+            "[keep-warm visit] (a letter)",
+            "QUEUED -> A (1 waiting, working): x",
+            " [chair:MAIN] indented",
+            "chair:MAIN] no bracket",
+        ] {
+            assert!(!supersedes(m), "{m}");
+        }
+    }
+
+    #[test]
+    fn row1_a_second_order_to_a_busy_paste_seat_is_esc_then_the_order() {
+        assert_eq!(supersede_decision(PaneGate::Working, Composer::Empty, false, true, None), Interrupt::EscThenDeliver);
+        assert_eq!(supersede_decision(PaneGate::Stale, Composer::Empty, false, true, None), Interrupt::EscThenDeliver);
+        assert_eq!(supersede_decision(PaneGate::Ready, Composer::Empty, true, true, None), Interrupt::DeliverPlain, "an idle pane takes it plain");
+        assert_eq!(interrupt_take(supersede_decision(PaneGate::Working, Composer::Empty, false, true, None), false), Some(true));
+        let second = "[chair:MAIN] the second order";
+        assert!(supersedes(second), "a second chair order is not an order");
+        let inbox = Inbox::new();
+        let now = Instant::now();
+        inbox.push("p", "[chair:MAIN] the first order".to_string(), "first".to_string(), now);
+        inbox.push("p", second.to_string(), "second".to_string(), now);
+        assert_eq!(inbox.take_order("p", Interrupt::EscThenDeliver, now).map(|t| t.2), Some(true), "a waiting order to a busy pane is taken with Esc");
+    }
+
+    /// The native half is the door's own skip, asked before the order rule: an open door with an empty composer skips the wait and
+    /// posts at plain priority (no Esc). The order block and the drain's order take are reached only where that skip did not take it.
+    #[test]
+    fn row2_a_second_order_to_a_busy_native_seat_goes_through_its_open_door_without_esc() {
+        assert!(native_door::skips_turn_wait(true, true), "an open door with an empty composer skips the wait");
+        assert_eq!(native_door::priority_for(false, false), native_door::Priority::Plain, "an order is plain, never `now`");
+        let s = include_str!("main.rs");
+        let body = |name: &str| { let at = s.find(name).expect(name); &s[at..at + s[at..].find("\n}\n").unwrap()] };
+        let door = body(concat!("fn gate_or_", "queue("));
+        let at = |n: &str| door.find(n).unwrap_or_else(|| panic!("the door has no {n}"));
+        let (skip, order) = (at("if native_skips_wait(pane_id, box_empty)"), at(concat!("if supersedes(msg) && !cut_", "pending(pane_id) {")));
+        assert!(skip < order, "the open native door is asked before the order rule");
+        let drain = body(concat!("fn drain_", "inboxes("));
+        let guard = drain.find(concat!("if !native_skips_wait(&pane, ", "box_empty) {\n")).expect("the drain's order take is not guarded by the open door");
+        let take = drain.find(concat!(".take_", "order(")).expect("the drain takes no order");
+        assert!(guard < take, "the order take is asked only where the native door does not take it");
+    }
+
+    #[test]
+    fn row3_a_ring_to_a_busy_pane_never_supersedes() {
+        let inbox = Inbox::new();
+        let now = Instant::now();
+        for m in ["[pane:A] p-x.md\nNEXT: librarian", "[librarian:LIB] read", "[keep-warm visit] (a letter)", "[chair:MAIN] STOP: x"] {
+            inbox.push("p", m.to_string(), m.to_string(), now);
+        }
+        assert!(inbox.take_order("p", Interrupt::EscThenDeliver, now).is_none(), "a ring, a visit or a STOP was taken as an order");
+        assert_eq!(drain_decision(PaneGate::Working, true, false, Duration::ZERO, true), Drain::Hold, "a ring still waits for the turn");
+        inbox.push("p", "[chair:MAIN] the newer order".to_string(), "order".to_string(), now);
+        let got = inbox.take_order("p", Interrupt::EscThenDeliver, now).expect("the order behind the rings is taken");
+        assert_eq!((got.0.as_str(), got.2), ("[chair:MAIN] the newer order", true));
+        assert_eq!(inbox.depth("p"), 4, "the rings stay queued");
+    }
+
+    #[test]
+    fn row4_his_draft_holds_a_second_order_and_once_seen_it_never_sends_esc() {
+        for git in [None, Some("push")] {
+            assert_eq!(supersede_decision(PaneGate::Working, Composer::HasText, false, true, git), Interrupt::WaitForDraft);
+        }
+        assert!(!native_door::skips_turn_wait(true, false), "his draft closes the native skip too");
+        let inbox = Inbox::new();
+        let now = Instant::now();
+        inbox.push("p", "[chair:MAIN] the newer order".to_string(), "order".to_string(), now);
+        inbox.note_reading("p", Composer::HasText);
+        assert!(inbox.take_order("p", Interrupt::WaitForDraft, now).is_none(), "taken over his draft");
+        assert!(inbox.take_order("p", Interrupt::EscThenDeliver, now).is_none(), "saw his draft, then sent Esc");
+        assert_eq!(inbox.take_order("p", Interrupt::DeliverPlain, now).map(|t| t.2), Some(false), "goes plain when the pane takes any message");
+        assert!(order_wait_why(Interrupt::WaitForDraft, None).starts_with("his draft is in the composer"), "the row does not say why it waits");
+    }
+
+    #[test]
+    fn row5_a_git_step_on_screen_holds_a_second_order_until_it_ends() {
+        assert_eq!(running_git_step(&running(&["● Bash(git push origin main)"], "Running…")), Some("push"));
+        assert_eq!(running_git_step(&running(&["● Bash(cd C:/x && git -C C:/x", "      merge --no-ff b-branch -m \"land the branch\")"], "Running… (4s)")), Some("merge"), "the verb on the header's wrapped row");
+        assert_eq!(running_git_step(&running(&["● Bash(git commit -m \"x\" -- a.rs)"], "Running…")), Some("commit"));
+        assert_eq!(running_git_step(&running(&["● Bash(git push origin main)"], "To the remote")), None, "a finished push is not running");
+        assert_eq!(running_git_step(&running(&["● Bash(cargo test --bin consonance)"], "Running…")), None, "not a git step");
+        assert_eq!(running_git_step(&running(&["● Bash(git log --grep push)"], "Running…")), None, "a read is not a git step");
+        assert_eq!(running_git_step(&running(&["● Read(git push notes.md)"], "Running…")), None, "only a Bash tool runs git");
+        let busy_push = supersede_decision(PaneGate::Working, Composer::Empty, false, true, Some("push"));
+        assert_eq!(busy_push, Interrupt::WaitForGit);
+        assert_eq!(interrupt_take(busy_push, false), None, "no Esc while the push runs");
+        assert_eq!(supersede_decision(PaneGate::Ready, Composer::Empty, true, true, Some("push")), Interrupt::DeliverPlain, "idle: nothing is cut");
+        assert_eq!(interrupt_decision(PaneGate::Working, Composer::Empty, false, true), Interrupt::EscThenDeliver, "a STOP still cuts a push");
+        let why = order_wait_why(Interrupt::WaitForGit, Some("push"));
+        assert!(why.contains("git push") && why.contains("not cut"), "{why}");
+    }
+
+    #[test]
+    fn an_order_carries_the_stopped_at_line_above_its_send_stamp() {
+        let m = with_send_stamp(&with_order_note("[chair:MAIN] the newer order".to_string()), chrono::Utc::now());
+        assert!(m.contains("\"stopped at:\""), "{m}");
+        assert!(m.lines().last().unwrap().starts_with("[sent "), "the send stamp stays the last line");
+        for other in ["[chair:MAIN] STOP: x", "[pane:A] p-x.md", "[librarian:LIB] read"] {
+            assert_eq!(with_order_note(other.to_string()), other, "{other}");
+        }
+    }
+
+    #[test]
+    fn the_door_the_drain_and_the_chair_ask_the_order_rule() {
+        let s = include_str!("main.rs");
+        let body = |name: &str| { let at = s.find(name).expect(name); &s[at..at + s[at..].find("\n}\n").unwrap()] };
+        let door = body(concat!("fn gate_or_", "queue("));
+        let at = |n: &str| door.find(n).unwrap_or_else(|| panic!("the door has no {n}"));
+        let (order, rule, ready) = (at(concat!("if supersedes(msg) && !cut_", "pending(pane_id) {")), at("supersede_decision(gate, composer, screen_idle, enabled, pane_git_step("), at("if drain_decision("));
+        assert!(order < rule && rule < ready, "the order rule is asked before the turn wait");
+        assert!(door[rule..ready].contains("Interrupt::DeliverPlain => return None,\n            Interrupt::EscThenDeliver => match send_esc_and_settle(app, pane_id) {"), "the door sends no Esc for an order to a busy pane");
+        let drain = body(concat!("fn drain_", "inboxes("));
+        let at = |n: &str| drain.find(n).unwrap_or_else(|| panic!("the drain has no {n}"));
+        let (stop, order, fifo) = (at(".take_interrupt("), at(concat!(".take_", "order(&pane, supersede_decision(")), at(".take_ready_read("));
+        assert!(stop < order && order < fifo, "a waiting STOP -> a waiting order -> the FIFO head is out of order");
+        let chair = body(concat!("fn chair_inject", "_exec("));
+        let (note, stamp) = (chair.find("with_order_note(msg)").expect("the chair does not mark an order"), chair.find("with_send_stamp(&msg").unwrap());
+        assert!(note < stamp, "the order note sits above the send stamp");
+    }
+}
+
 
 /// The one shape of the row chain-status.js reads as a pane's hand-back (`CALL_LIB_RE`, `^call_librarian ([A-Z][A-Z0-9]*) -> LIB \[`),
 /// written by both paths: `pane_call_librarian_exec` on a direct delivery (its receipt) and `drain_inboxes` on a queued one
@@ -14549,6 +14850,29 @@ fn drain_inboxes(app: &AppHandle) {
         // D694 item 1: through an open native door with an empty composer, a queued ring does not wait for the turn to end either.
         // A slash command at the head is pasted, so it waits for the turn; the cut is asked again with the same rule as the door.
         let native = native_skips_wait(&pane, box_empty) && !native_holds_anyway(cut_pending(&pane), app.state::<Inbox>().head_is_command(&pane));
+        // Newest order wins, in the drain: a chair order that waited (his draft, a git step, a composer it could not read) is taken
+        // before the FIFO head by the door's rule, on a seat whose open native door does not take it as it comes.
+        if !native_skips_wait(&pane, box_empty) {
+            if let Some((text, label, esc, waited)) = app.state::<Inbox>().take_order(&pane, supersede_decision(gate, composer, screen_idle, enabled, pane_git_step(&app.state::<PaneEmus>(), &pane)), Instant::now()) {
+                let settled = if esc { Some(send_esc_and_settle(app, &pane)) } else { None };
+                let text = with_delivery_stamp(&text, chrono::Utc::now());
+                let wrote = inject_to_pane(&app.state::<Panes>(), &pane, &text, &app.state::<PaneEmus>());
+                let how = match settled {
+                    None => "no Esc".to_string(),
+                    Some(Ok((took, back))) => format!("Esc sent, {} in {} ms", if back { "prompt back" } else { "prompt NOT back" }, took.as_millis()),
+                    Some(Err(e)) => format!("Esc could NOT be written ({e})"),
+                };
+                chair_audit(app, format!(
+                    "DELIVERED -> {} (a waiting order, after {} s; {how}; the newest order wins){}{}: {}",
+                    short_id(&pane),
+                    waited.as_secs(),
+                    if wrote.is_ok() { "" } else { " [WRITE FAILED]" },
+                    submit_note(&wrote),
+                    label,
+                ));
+                return;
+            }
+        }
         if let Some((text, label, forced, reads, ring_from)) = app.state::<Inbox>().take_ready_read(
             &pane,
             if native { PaneGate::Ready } else { gate },
@@ -17394,6 +17718,7 @@ fn chair_inject_exec(app: &AppHandle, target: &str, text: &str) -> String {
     // whether the chair or the human is speaking to it
     let msg = format!("[chair:MAIN] {text}");
     let msg = with_interrupt_note(msg); // L295: a STOP or HOLD asks the pane to say what was cut
+    let msg = with_order_note(msg); // newest order wins: an order asks the pane to say where it stopped
     let msg = with_send_stamp(&msg, chrono::Utc::now());
     // Receipt: the capture's length BEFORE the write, so only bytes that arrive after it can count
     // as this write's render. Taken before inject_to_pane, never after — the gap is the whole point.
@@ -28637,7 +28962,10 @@ mod native_door_wiring_tests {
             assert!(ask.contains(both) && write.contains(both), "the ask and the write do not both read {both}");
         }
         assert!(ask.contains("native_door::skips_turn_wait(native_door::door_open("), "the ask is not the pure rule");
-        assert_eq!(live(&s).matches("native_skips_wait(").count(), 3, "the skip is asked outside the door and the drain");
+        // AMENDED BY NAME: the rule changed. The drain now asks the open door twice: for the FIFO take, as before, and to keep a waiting
+        // chair order off the Esc path on a seat whose open door takes it plainly. It is still asked only by the door and the drain.
+        assert_eq!(live(&s).matches("native_skips_wait(").count(), 4, "the skip is asked outside the door and the drain");
+        assert_eq!(body_of(&s, "fn drain_inboxes(").matches("native_skips_wait(").count(), 2, "the drain asks the open door other than twice");
     }
 
     #[test]
