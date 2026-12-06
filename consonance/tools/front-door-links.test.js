@@ -62,10 +62,11 @@ test('the README links the GUIDE, and the glossary it promises exists', () => {
 // links name files of the keeper's record, which the generated consumer does not carry, so that row alone is declared workshop-bound there.
 // AMENDED (D588, the landing of D586): the map gate on call_librarian is the seventh gate, section 7, so the count is seven.
 // AMENDED (Lap W, W4, pane P, 2026-11-13): the wake gate on the librarian's first call_chair is the eighth, section 8, so the count is eight.
-test('GATES.md documents eight gates, each with how to turn it off', () => {
+// AMENDED (L304, pane A, 2026-12-06): the STATUS gate on call_librarian (hooks/ring-status.js) is the ninth, section 9, so the count is nine.
+test('GATES.md documents nine gates, each with how to turn it off', () => {
   const gates = fs.readFileSync(path.join(ROOT, 'consonance/GATES.md'), 'utf8');
   const sections = gates.split(/\r?\n## /).filter((s) => /^\d\. /.test(s));
-  assert.strictEqual(sections.length, 8, sections.map((s) => s.split('\n')[0]).join(' | '));
+  assert.strictEqual(sections.length, 9, sections.map((s) => s.split('\n')[0]).join(' | '));
   for (const s of sections) assert.match(s, /\*\*To turn it off:\*\*/, s.split('\n')[0]);
 });
 

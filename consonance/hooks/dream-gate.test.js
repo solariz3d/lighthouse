@@ -182,6 +182,9 @@ const ENTRY = {
   'second-reader-note.js': 'main().then(',
   // Added 2026-10-02 (D212) with sources-gate.js, in the same change as its install.ps1 entry. Call site, not definition, per this table's header.
   'sources-gate.js': 'try { main(); }',
+  // Added 2026-12-06 (L304, pane A) with ring-status.js, in the same change as its install.ps1 entry: the CONSONANCE_DREAM guard is above the requires
+  // and the call site, which is the entry marker (`try { main(); }` on one line under require.main). Call site, not definition.
+  'ring-status.js': 'try { main(); }',
   // Added 2026-10-08 (D273) for push-gate.js, delete-gate.js and ask-ending.js: all three were registered in install.ps1 with no row here, and this suite
   // refused them by name ("add one rather than skipping"): the roster is discovered and this table is hand-kept, the seam its header describes. Each hook
   // already has the CONSONANCE_DREAM guard at the top of the file (push-gate.js:25, delete-gate.js:24, ask-ending.js:18), above `function main()` and above

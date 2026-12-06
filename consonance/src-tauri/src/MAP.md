@@ -144,6 +144,11 @@ the answer to a specific failure, and the comment above the function usually nam
   `landing-train-dz3-check.cmd` and `landing-train-dz3-guard.cmd`, and the config lives in the data folder
   (`landing-train.config.dreamzone-3.json`). A Node tool, not part of the app.
 
+- `consonance/tools/launch-hookcheck.js` and `launch-hookcheck.test.js` (L304, 4b): the launch's hook check. `consonance/launch.ps1`
+  `Invoke-HookCheck` runs it once the app has started; it runs `dev/shell/install.ps1 -Check` and `landed-live.js --all` and prints only
+  what is not clean (DRIFT, ABSENT, HOLD EXPIRED, DECLARED NOT REGISTERED, EXCLUDED BUT LIVE; OWED, NEW, LOCAL EDIT), which the launch shows
+  in a dialog that closes itself. It writes nothing and never blocks. A Node tool, not part of the app.
+
 - `consonance/tools/relaunch.js` and `relaunch.test.js` (L233): ⟳ Restart's helper. `restart_app` starts it detached with the app's pid
   and exe; it waits until that pid is gone (the single-instance mutex is free only then), opens the exe at the same path without
   `CONSONANCE_LAUNCH_ID` or `CONSONANCE_DATA`, and writes one row to `<data>/relaunch.jsonl`. A Node tool, not part of the app.

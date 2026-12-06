@@ -183,6 +183,23 @@ function Invoke-ClaudeUpdateFuse {
 $script:fuseRan = $false
 function Invoke-FuseOnce { if (-not $script:fuseRan) { $script:fuseRan = $true; try { Invoke-ClaudeUpdateFuse | Out-Null } catch { } } }
 
+# --- THE HOOK CHECK (L304, item 4b of his 12-02 approval; pane A, 2026-12-06) ---------------------------------------
+# Once the app has started, consonance/tools/launch-hookcheck.js runs install.ps1 -Check and landed-live.js --all and prints only
+# what is not clean: DRIFT, ABSENT, DECLARED NOT REGISTERED, EXCLUDED BUT LIVE, and landed-live's failing states. A clean machine
+# shows nothing. It WARNS AND NEVER BLOCKS: it runs after Start-Process, it is bounded, its dialog closes itself, and any failure
+# is swallowed. Why: 7 of 9 recorded returns of drift were a hook change that landed with no install step (landed-live.js:6-7),
+# and nothing ran either check at launch. The approval wrapper is NOT built (exo_memory/handback/p-l304-scope-A_2026-12-06.md, 4b).
+function Invoke-HookCheck {
+  try {
+    $node = (Get-Command node -ErrorAction SilentlyContinue | Select-Object -First 1).Source
+    $tool = Join-Path $root 'tools\launch-hookcheck.js'
+    if (-not $node -or -not (Test-Path $tool)) { return }
+    $r = Invoke-Bounded $node @($tool) 120
+    if ($r.timedOut -or -not "$($r.out)".Trim()) { return }
+    Notify "$($r.out)" 'hooks not as the repo declares' 20 'Yellow'
+  } catch { }   # a warning must never be able to break a launch
+}
+
 # --- ONE LAUNCHER AT A TIME -------------------------------------------------------------------
 # The second half of the same incident: nothing stopped several copies of this script running
 # concurrently, each racing to build and start the app. A named mutex makes a second click a
@@ -771,6 +788,7 @@ if ($exeExists -and $exeTime -ge $newestSrc) {
   # Up to date - open immediately, no compile, no build screen.
   Invoke-FuseOnce   # L101: before any seat starts; bounded, never blocks the launch past its timeout
   Start-Process $exe
+  Invoke-HookCheck   # L304: after the app has started, so it never delays it
   exit 0
 }
 
@@ -889,6 +907,7 @@ try {
   $launchMutex.ReleaseMutex()
   $launchMutex.Dispose()
 }
+if ($app) { Invoke-HookCheck }   # L304: after the app has started and the mutex is free, so it never delays a launch or a click
 
 # --- DREAM AT CLOSE ---------------------------------------------------------------------------
 # Why this exists, measured 2026-08-10: the dream had not run in 27 days on this machine, and the
