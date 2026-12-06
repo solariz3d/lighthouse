@@ -29,6 +29,11 @@ with its sha.
    - N2-3 profile `N2-3/n23_driven_lips_bank_runup1_L.csv` sha256 `5848418e241aab4ffe5baac7f5f1e1f997d9af48821220cd90dc0393237cd40c`
    - N2-3 pit line `N2-3/t180_pit_N23.local.csv` sha256 `e90df22ee16ca2c5062a9e157ca6635abc04f216840993af72222fc290408517`
    - The tools' sha256s are in the release's MANIFEST.txt and the hand-back.
+4. **L306: the LAP gate** (C's reader, A's packet gate, B's dispatch gate, E's mutants; landed at d66fb3819,
+   `handback/p-l306-landing-P_2026-12-06.md`). After the pull in 1, install the two changed hooks:
+   `powershell -NoProfile -ExecutionPolicy Bypass -File dev/shell/install.ps1 -Only tier-gate.js,dispatch-gate.js`, then
+   `install.ps1 -Check`. No Rust, so no rebuild. The hooks load `consonance/tools/lap-open.js` from the room's checkout and read
+   `exo_memory/loop/LAP.md` there (rows per machine), so D's checkout must be at or past d66fb3819 before the install.
 
 ## Rules added on L tonight (his catches)
 - Handoffs and notes go to origin MAIN even when code is held on a branch. The close check reads this file from
