@@ -249,4 +249,45 @@ over 0 from +0.08 s on every flight, so the "never shows" outcome is not met by 
 ran two clean passes and a 100.8 s lap 2 inside every §19.7 bar. Pass 1 alone carries the red rows (4 and 5) and the third
 unwelcome outcome.
 
-NEXT: librarian reads the T/TH score in §8 of handback/p-d706-scorecard-P_2026-12-07.md when it is rung; P scores T/L-S4 when E names its record
+## 9. T/L-S4 scored (the chair's 08:49:33Z order)
+
+The record is `e-d706\p1\tls4\rec` (22 files, digest list sha256 e9235900f4a76e0e), named in E's `p-d706-runs-E` §13. It is read
+with `card706.js` on L-S4's profile (bbe7c148252b4aff), as §1 registers for both drivers on that track. Outputs are in the evidence
+folder: `card_tls4.out` (a737b8fe20fcce7c) and `c12_tls4.out` (7ab0322453368328; put-back times and channel 12). §19.7's rows are
+registered for TH only, so this cell gets the shared columns.
+
+### 9.1 The three cells
+
+| column | T/L-S4 (car16-ls4-p70) | M/L-S4 (v5u, §3) | T/TH (§8) |
+|---|---|---|---|
+| C1 end | `end reason=stalled` at t 102.09 | stalled at t 64.03 | no end event; record stops in flight at t 345.08 |
+| C2 laps; best; lap 2 | **0**; none; none | 0 | 2; 100.81; 100.81 |
+| C3 distance before first off | **1081 m** (row 10371 → 918; all four unloaded 1.80 s at 355.1 km/h, after the first jump) | 781 m (before the first jump) | 5661 m |
+| C4 reached, first pass | 1081 m (row 918) | 781 m (row 615) | 5661 m |
+| C5 put-backs | 1 (t 54.780, row 6672). The start's placement at t 11.647 is excluded as §1 says. | 0 | 1 |
+| C6 stalls after the start; collision events | 2 (t 22.026, ended at 34.048 with `stalled_s=22.031`, after the game's put-back at the green, E §13; t 82.098, with no end before the run's end); 3616 | 1; 131 | 0; 795 |
+| C7 worst slide | 28.0° at row 10387 | 6.1° at row 63 | 44.5° at row 5627 |
+| C8 front lock frames | 0 of 4,913 | 7 of 7,037 | 0 of 23,450 |
+| C9 jump passes | **2, both over the first jump (688-797), both TUMBLE** | 0 | 4 over TH's one jump |
+| C10 | none passed unread; four not reached (2399-2550, 5808-5904, 6674-6753, 10164-10236) | all five not reached | none |
+| C11 offH peak m / median km/h against the profile | s0 4.9 / −336.2; s10 2.7 / −319.2 | s0 5.6 / −441.8; s10 0.3 / −346.9 | §8.2 |
+
+- C9 per pass (card706):
+  - pass 1: take-off 477.1 km/h at row 689; flight 1.19 s; first wheel loaded at row 848.6, **50.6 m past the top** (row 798); 148.2
+    km/h lost in 1.0 s; max |roll| **180.0**; collider frames in 0.2 s: 26.
+  - pass 2: 477.1 km/h at row 690; 1.08 s; row 834.5, **36.5 m past**; 178.2 km/h lost; max |roll| **111.0**; 20 collider frames.
+- Channel 12 is over 0 from +0.076 and +0.074 s on both flights, so the override shows on L-S4 as it does on TH.
+- **On L-S4, both drivers end without a lap.** M left the road before the first jump. T reached it twice, landed 36-51 m long both
+  times, and tumbled both times.
+
+### 9.2 What the missing race_out.json leaves empty
+
+- **No column of this scorecard is left empty by it.** Every column is read from the harness's record (§1; `card706.js` opens no
+  other file). The record is whole: it carries its `end` line (`reason=stalled`, t 102.092).
+- What `race_out.json` would have added is AC's own count of laps and lap times, which C2 could be checked against. On this run that
+  check has nothing to check: the record has no `lap` event. **C2 is empty because no lap was completed, not because the file is
+  missing.**
+- acs.exe's exit code 0xC0000374 at close comes after the record's `end` line (E §13: the app closed AC at the run's end). Nothing
+  in the record reads it.
+
+NEXT: librarian reads §9 (T/L-S4) of handback/p-d706-scorecard-P_2026-12-07.md when it is rung; P scores the next cell when the chair names its record
