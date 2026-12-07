@@ -1534,4 +1534,107 @@ Evidence: `window19f.js` (sha256 in the commit) → `window_c19f.out`, `window_c
 
 The track's files are read in place, read-only.
 
-NEXT: librarian reads §17-§19 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; B ports car19f's window to his real car from §19 when the librarian routes it
+## 20. car0a scored (the chair's 12:49:10Z order): it never left the pit area, so R1, R2, R5 and R8 have nothing to read
+
+**In one line:**
+- car0a, his whole car in the car-0 slot on his tyres, never reached TH's line in a way the rows can read.
+- From box 0, 52 m off the line, the pure pursuit drove it into a wall 25 m off the line. It slid along the wall at 57 km/h, then fell
+  off an edge at rows 140-150 and was put back in the box. That happened 17 times in 360 s.
+- **Rows:**
+  - **R7 is RED.**
+  - **R3, R4 and R6 are green.** R6 is green only vacuously: every frame over 100 km/h was a fall.
+  - **R1, R2, R5 and R8 are not read:** no landing, no ground frame at 150-300 km/h, no lap.
+- **Neither falsifier can be tested.** The run did not test the law on the line.
+
+The record is `e-d706\p1\car0a\rec`: t 0-360.000, E's cap. acs.exe ran 13:02:40Z-13:08:47Z (366.3 s, exit 0, launch exit 0).
+- E's "SPAWN OK: car 0 started in AC_PIT_0".
+- E also left a folder `car0a-try1` (one record file). It is E's to report, and I did not score it.
+
+**The frames (the chair's point 2): the A lines of car 0 are present.**
+- 150,194 A lines, median dt 2.00 ms (500 Hz), beside 3,555 S lines.
+- 203, 204, 206, 207 and 209 are finite on every frame.
+- Every row below reads the A lines (`score0a.js`, `plant0a.js` and the one-off reads named in 20.3).
+- car19f's car 0 had S lines only (`score0a.js` with CAR=0 on it says so on its first line). E's record now carries what B §8 asked
+  for.
+
+### 20.1 The rows as registered (B §7; `score0a.js` → `score0a_c0a.out`)
+
+| row | registered | car0a | verdict |
+|---|---|---|---|
+| R1 | per landing: +0.4 s ≤ 0.55 m more off and \|slip\| ≤ 8.8°; +1.2 s ≤ 0.37 m and ≤ 2.8° | **0 landings** (no pass over row 5502) | **not read** |
+| R2 | on the road through row 5900 | no pass | **not read** |
+| R3 | F1-F5 green on the built car; the run's car is `car0a.sha` (121 OK) | B's `car0test_car.out` (7613ec79bb3810da): 49 passed, 0 failed, F1-F5 ok. E 0c: "list sha256 4753e702…; 121 files, 121 listed; EQUAL". My own `sha256sum -c` in B's car folder: 121 OK | **green** |
+| R4 | his car 0 untouched outside the run: snapshot and restore SAME, race.ini included | E 5: Documents 1645 equal → SAME (race.ini is among the 4 the run changed, and was put back); AC 42741 equal → SAME. E 6 and 6b: his track and his installed car BYTE-EQUAL after. E 7: no acs.exe | **green** |
+| R5 | course rate against the column on ground frames at 150-300 km/h, column steady 0.3 s: K in −1.0 … −4.0 | **no frame qualifies**: with all four tyres loaded car 0 never passed 85.6 km/h (t 339.76); all 18,806 frames over 100 km/h have no tyre loaded, the falls of 20.2 | **not read** |
+| R6 | above 100 km/h, 0 sign flips with \|column\| > 0.5 | 0 frames over 0.5 above 100 km/h (max \|203\| 0.43), 0 flips | **green, vacuously** (every frame there is a fall) |
+| R7 | within 6 m of the line within 20 s of the green, no wall contact | the green at t 10.381 (209 leaves 2), 206 52.4 m. First within 6 m at **t 337.65 (+327.27 s)**. Collision events from +2.69 s: 1,138 in the first 20 s, **10,726 in the run** | **RED** |
+| R8 | one flying lap timed | **no lap event** for car 0 | **not read** |
+
+**The falsifiers:**
+- **R5 outside −1.0 … −4.0:** not testable; R5 has no frame.
+- **R1 met with the ask at its bound on more than half of touchdown … +1.2 s:** not testable; there is no landing.
+
+**The unwelcome outcome (B §7):** "his car on his tyres cannot hold TH's line at his own speeds with this law". This run does not
+reach it either way. The car failed before the line, at the pit exit. B §4 lists the pit exit as not ported: car 0 drives from its
+box by the plain pure pursuit, under 60 km/h until it is within 6 m of the line.
+
+**R8's reference, named as ordered:**
+- B :202 reads "slower than his 100.8 s (A's step 0)". **100.8 s is not his.** It is car16's TH lap 2 at p70: 100.814 s, §8 of
+  this scorecard, E's lap event "lap=2;ms=100814".
+- **His lap is 88.5 s** (the brief :333), and that is the goal.
+- R8 reads against car16's 100.814 s. car0a gave no lap to read against either.
+
+### 20.2 What car 0 did (`plant0a.js` → `plant0a_c0a.out`, `plant0a_end.out`; `steps_c0a.out`; `cycle_c0a.out`; `fall_c0a.out`)
+
+**One cycle, t 99.5-117.5 (`cycle_c0a.out`, 0.5 s steps).** The 17 cycles repeat it to within a few rows.
+1. **From the box** (206 ≈ 52 m), the law turned toward the line: 203 −0.03 → −0.61, the target 60 km/h. 206 went 52 → 27 m in
+   2.5 s.
+2. **At 206 ≈ 24-25 m it met a wall.** Collision events started (5 per 0.5 s), and the column swung to +1.0, then +0.76.
+3. **Along the wall, rows 3-134, t 103-111.5:**
+   - 57 km/h and 206 25.3 m, steady;
+   - 203 a steady 0.76 (the game's steer ~137°); the law's ask 207 −0.38 rad/s;
+   - |slip| 25°;
+   - 6-43 collision events per 0.5 s, mostly 20-30.
+   - The course rate is ~0 (t 14-21: +0.002 rad/s; t 195-225: −0.000). The wall holds the car's course while the column asks a
+     turn into it.
+4. **At the wall's end, rows 134-147:** slip −100 → ±178° (it turned round). It left the ground at row ~144 (2 then 0 tyres loaded),
+   23 m off the line.
+5. **It fell** (`fall_c0a.out`): −0.9 m at +0.5 s, −16.6 m at +2.0 s, −91.7 m at +4.5 s, at 152 km/h, with 0 tyres loaded. The
+   "speeds" of 118-175 km/h in this run are these falls.
+6. **The put-back** (`steps_c0a.out`): a step of 211-221 m, 114-121 m up, to the box. The driver then read row 9621 and 206 ≈ 52.4 m.
+   This happened 17 times: t 27.64, 45.96, 63.60, … 327.53, every 17.6-18.3 s. One more was a 25 m step at t 131.05, at standstill.
+   The CSP log has 18 "car 0: jumped; clock restarts at 0, gear 1st".
+
+**The end, t 337-360.** After the last put-back, it got to the line: 206 15.2 → −0.6 m at rows 9596-27, t 337-341. Then:
+- the column went to +1.00 and stayed there to the end (t 343-360), at 20-30 km/h in gear 6;
+- 206 went from 6.2 to 18.9 and back to 2.7 m;
+- the heading turned at 15-20 rad/s while the course turned −0.05 to −0.07 rad/s (`plant0a_end.out`). inferred: it spun on the
+  spot, sliding.
+
+**The plant at low speed, for B (not R5):**
+- On the wall, the steady-column fit at 30-80 km/h reads K −0.03 rad/s per unit. That is the wall, not the plant.
+- At full column off the wall (t 343-357), the course rate is −0.06 per unit with the car spinning. That is not a plant either.
+- One unsteady stretch, t 337-341 (wall to line), reads +0.376 rad/s at a mean column of +0.111, a ratio of +3.4. Its sign is
+  against B's K_HAT −2.0. inferred: this is one swing, not a fit. It is named only so the next run checks the sign first.
+- **This record does not identify the plant on car 0.** R5 needs ground frames at 150-300 km/h.
+
+inferred, for B and the chair:
+- car16's pit exit, which car20r and car19f carry ("leaves its box along the pit line … to the merge at row 92", in car20r's CSP log, §17.2), avoids this wall.
+- The plain law from box 0 cannot, because the line it pursues is on the far side of a wall from the box.
+- Either a pit-line exit, as car16's, or a start placed on the line, would let R1-R8 read the law. This run tested only the pit
+  exit.
+
+### 20.3 Evidence (in `p-d706-scorecard-P_2026-12-07_evidence/`)
+
+- `score0a.js` (sha256 95d8c6aca4c70065) → `score0a_c0a.out`. It reads B §7's rows from the A lines and recomputes the driver's
+  μ(Fz)·g/v bound from the car's `tire_lat_curve.lut` for the premise falsifier.
+  - Checked on car19f's car 1 (CAR=1): R1 3 of 3, R2 3 of 3, its laps 100.082 and 99.817 s. That run is not this row's; the check
+    only shows the reader reads.
+- `plant0a.js` (e53f53793755c34f) → `plant0a_c0a.out` (stretches and fits), `plant0a_end.out` (`ST=337:341,343:357,…`).
+- `steps_c0a.out`, `cycle_c0a.out`, `fall_c0a.out`: one-off node reads of the A lines and E lines (car 0), kept as outputs. Their
+  commands print t, rows, 206, km/h, the pedals, 203, slip, the collision count per 0.5 s, and the height change. No position is
+  printed.
+
+The track's files are read in place, read-only.
+
+NEXT: librarian reads §20 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair routes car0a's pit exit to B when the librarian has read §20

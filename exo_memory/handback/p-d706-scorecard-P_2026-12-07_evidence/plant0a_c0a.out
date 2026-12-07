@@ -1,0 +1,8 @@
+t 14-21: 3222 frames; 203 0.764, game steer 137.6, 207 ask -0.390 rad/s, 57 km/h; course rate 0.002 rad/s, heading rate -0.094; radius 9253 m; rate / 203 = 0.00; rows 12 -> 124, 206 24.9 -> 25.4
+t 60-100: 18184 frames; 203 0.439, game steer 79.1, 207 ask -0.131 rad/s, 67 km/h; course rate -0.034 rad/s, heading rate -0.285; radius 547 m; rate / 203 = -0.08; rows 153 -> 9621, 206 22.0 -> 51.6
+t 195-225: 12158 frames; 203 0.428, game steer 77.1, 207 ask -0.132 rad/s, 67 km/h; course rate -0.000 rad/s, heading rate -0.000; radius 75240 m; rate / 203 = -0.00; rows 101 -> 17, 206 24.8 -> 25.1
+t 285-320: 13991 frames; 203 0.468, game steer 84.3, 207 ask -0.153 rad/s, 64 km/h; course rate -0.002 rad/s, heading rate -0.165; radius 9885 m; rate / 203 = -0.00; rows 122 -> 109, 206 25.4 -> 24.7
+fit 30-80 km/h: 10037 frames, 203 p10/p50/p90 0.76/0.77/0.78; K through 0 = -0.03 rad/s per unit
+fit 80-150 km/h: no frames
+fit 150-300 km/h: no frames
+collision events of car 0 by 30 s: 0: 1138, 30: 2302, 60: 1381, 90: 668, 120: 692, 150: 831, 180: 660, 210: 757, 240: 867, 270: 626, 300: 698, 330: 106
