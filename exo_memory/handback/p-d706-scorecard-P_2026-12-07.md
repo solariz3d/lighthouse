@@ -2242,4 +2242,111 @@ Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
 They print rows, speeds, rates, commands, x and counts, and no position and no value of his. why22.js's x for car22c-r2 ignores the
 servo, so it is read as the ask.
 
-NEXT: librarian reads §26 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair rules whether the hold arm with the cap (26.6) runs when the librarian has read §26
+## 27. car22d scored (the chair's 17:57:59Z; B §14.3; E's car22d run): D2, it still spins at the Bus Stop at the law's angle
+
+**Which registered outcome happened: D2** (B §14.3).
+- All 7 passes that reach row 2000 spin past 90° at rows 2000-2200, first at **row 2088-2089, 259 km/h** on every one.
+- car22c-r2, the control, spun first at row 2050-2051, 248 km/h.
+- So by B's registration the AI's steering control itself fails at the Bus Stop, even at the law's angle. The forced 50.6° was not the
+  trigger: taking it away moves the spin 38 rows later, and does not remove it.
+- **S1 holds** as §12.2 states: x past his peak F 0 R 0 on all 8 counts lines.
+
+**The mechanism, in one line, as a candidate:**
+- At the law's angle car22d's slip grows past what the law asks and keeps growing: 25° at row 2046, 58° at 2073, 87° at 2087, then past
+  90°. The ask is 15-19° there (B §15's bench, at 248 km/h).
+- Meanwhile the rear command goes to its stop (211 −0.33 → −0.85 → −1.00) and the yaw stays at −2.0 to −3.7 rad/s through rows 2056-2094.
+- car21 holds 40-74° on the same rows (rows 2031-2160) with 203 at 0.07-0.19 and 211 within −0.30…−0.02.
+- inferred: the angle the control is asked to hold is not the limit. car22's control loses even a 15-19° ask with its rear command at
+  the stop, which is §26's lost authority again.
+- measured: the rows, speeds, commands, yaw and counts below. inferred: the cause.
+
+**The run:** E's `p1/car22d/rec`, car 1 (car 0, his car, parked).
+- **Which car (B §14.2):**
+  - E's tree list reads "126 files, 126 listed; EQUAL" (58f2e981…).
+  - `diff -rq` of E's `car22d-p70` against B's `run22d\cars\car22d`: only the added `t180_pace_sweep.txt`. No `t180_drift_*` file is in
+    its data.
+  - The log has car21's "no t180_drift_<track id>.txt; the law on every row" (1 line) and no "rows 2000-2200 driven at" line (0).
+  - So it is car22d.
+- **The log:** car22c's cap line ("9295 row(s) lowered, by 39.1 km/h on average; 165 held at a take-off floor"), no "drives as car21"
+  warning.
+- **The checks:** acs.exe exited with code 0 after 486.5 s, SPAWN OK, the restore SAME / SAME, his track BYTE-EQUAL, exit 0.
+
+### 27.1 D1/D2, pass by pass (`score_c22d.out`, with `D=1 S1=zero`)
+
+| pass (start, s) | frames past 90° at rows 2000-2200 | first spin | where it leaves |
+|---|---|---|---|
+| 17.2 | 663 | row 2088, 259 km/h | recovers past the jump, over 8 m off at row 6985 |
+| 164.3 | 665 | row 2088 | rows 2403-2407 |
+| 212.1 | 659 | row 2089 | recovers past the jump, over 8 m off at row 6970 |
+| 311.9 | 656 | row 2088 | rows 2397-2413 |
+| 360.0 | 657 | row 2088 | rows 2395-2402 |
+| 408.6 | 655 | row 2088 | rows 2266-2270 |
+| 455.2 | 657 | row 2088 | still on the line at row 2288 when the 480 s cap ends the run |
+
+- Every pass is still on the road at row 2200: it spins and slides on through the Bus Stop. B §14.3 counts that as D2: "a frame past
+  90° at rows 2000-2200 on any pass".
+- Two passes recover after the Bus Stop and are over 8 m off at rows 6970-6985, near car22c-r2's pass 5 (rows 6919-6955, §26.4). That is outside
+  the change, so it is recorded and decides nothing (B §14.3).
+- The rows that read as "passes" from rows 3671 and 5095 are the car off the road after a departure, not a pass.
+- No pass at rows 290-320 or 222-405 spins (0 frames). No lap finished, and the game put the car back 7 times.
+
+### 27.2 The Bus Stop, row for row (`why_c22d_busstop_pub.out` against car21 lap 2; car22c-r2 from `why_c22c_busstop_pub.out`)
+
+Pass 1 of each. Yaw is in rad/s.
+
+| row | car22d km/h (204) | 203 / 211 | slip | yaw | car22c-r2 (control) 203 / 211 | slip | yaw | car21 L2 km/h | 203 / 211 | slip | yaw |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2013 | 274 (273) | 0.20 / 0.05 | 6 | −2.7 | 0.17 / 0.25 | 13 | −2.6 | 284 | 0.08 / 0.71 | 1 | −4.0 |
+| 2028-2031 | 258 (257) | 0.29 / −0.02 | 15 | −2.1 | 0.45 / −0.06 | 37 | −3.7 | 271 | 0.19 / −0.20 | 48 | −4.5 |
+| 2045 | 250 (255) | 0.35 / −0.49 | 25 | −1.0 | 0.75 / −0.40 | 68 | −4.1 | 256 | 0.18 / −0.30 | 74 | −1.5 |
+| 2055 | 249 (253) | 0.49 / −0.33 | 36 | −2.1 | **1.06 / −0.70** | **past 90** | −6.0 | 253 | 0.16 / −0.16 | 69 | +1.3 |
+| 2063-2066 | 247 (257) | 0.54 / −0.42 | 43 | −2.0 | 1.10 / −0.99 | past 90 | −4.0 | 259 | 0.07 / −0.03 | 48 | +0.8 |
+| 2073-2076 | 250 (267) | 0.52 / −0.61 | 58 | −3.2 | 0.93 / −1.00 | past 90 | −2.9 | 269 | 0.09 / −0.02 | 41 | −0.2 |
+| 2083 | 255 (274) | 0.32 / −0.80 | 79 | −3.7 | 0.65 / −1.00 | past 90 | −2.4 | 273 | 0.08 / −0.03 | 40 | −0.7 |
+| 2087-2089 | 258 (277) | 0.25 / −0.85 | **87, past 90 by row 2088** | −3.3 | 0.45 / 1.00 | past 90 | −0.6 | 276 | 0.09 / −0.06 | 40 | −0.6 |
+| 2105 | 269 (277) | 0.04 / **−1.00** | past 90 | −1.2 | 0.26 / −0.96 | past 90 | +1.6 | 281 | 0.15 / −0.08 | 43 | −1.0 |
+| 2140 | 271 (276) | −0.04 / −1.00 | past 90 | −1.1 | −0.01 / −1.00 | past 90 | −1.0 | 275 | 0.15 / −0.10 | 50 | −0.5 |
+
+- **Speed:** the same cap as car22c-r2. car22d is at its target within 0-5 km/h to row 2056, and 4-19 km/h under car21's driven speed.
+  Not the cause, as §26.3 found.
+- **The angle:** car22d is asked 15-19° (B §15's bench: 15.2° at row 2030, 17.4° at 2050, 19.0° at 2100, the law's largest 22.3°).
+  It is at 25° by row 2045 and past 90° by row 2088.
+  - Under the forced 50.6°, car22c-r2's slip reached 68° by row 2045 with its yaw at −4.1.
+  - car21 is forced to 50.6° too (its own section file, B §14.1) and holds 40-74° on rows 2031-2160.
+- **The commands:**
+  - car22d's front command peaks at 0.54 (row 2063), then falls to 0.04 by row 2105 as the slip passes 90°.
+  - Its rear command is at −0.97…−1.00 from row 2094 to 2140, and −0.78 at row 2159.
+  - car21 holds the same rows with 203 under 0.2 and 211 within −0.31…−0.02.
+- **The yaw:** car22d's yaw never goes past −3.7. It is smaller than car22c-r2's −6.0, and it does not turn round: −0.9 to −3.7 from row
+  2045 to 2160.
+  - car21's turns round from −4.5 at row 2031 to +1.3 at row 2055.
+- The setpoint by row (215) is not in the record. The asks above are the bench's, at 248 km/h.
+
+### 27.3 What it says, and what would test it
+
+- B's D2 reading stands: the steering control fails at the Bus Stop even at the law's angle.
+- **The S2 spin stays gone** (0 frames at rows 222-405 on 7 passes), as under car22c-r2's cap.
+- inferred, the same candidate as §26: past his peak the servo fixes each wheel's force, so the rear command at its stop buys nothing.
+  The slip then drifts out past the ask while the yaw holds at −2.0 to −3.7 rad/s.
+  - Not checked: which rows the servo acts on. The 60 s lines give the rear 7.3-26% of steps but not where. A per-row count would tie
+    the slip's growth to the servo's rows. Without it, a control that is wrong for another reason reads the same.
+- B §14.5 names what replaces the servo under car21's loops if D2: C's step 2 (his yaw-rate loop, per-wheel slip targets, the clutch).
+  That is the chair's to route.
+
+### 27.4 The registered rows
+
+| row | registered | read | verdict |
+|---|---|---|---|
+| **D2** (§14.3) | a frame past 90° at rows 2000-2200 on any pass | 7 of 7 passes, first at row 2088-2089 | **happened** |
+| D1 | every pass that reaches row 2000 clears it and is on the road at row 2200 | 0 of 7 clear it (all 7 are on the road at row 2200, spinning) | did not happen |
+| Void | no pass reaches row 2000, or the which-car check fails | 7 reach it; the law line present, the forced line absent | not void |
+| **S1** (§12.2) | x past his peak F 0 R 0 on every counts line | F 0 R 0 on all 8; the servo acting F 0.8-2.3%, R 7.3-26.0% | **holds** |
+| the cap held (§10.4) | as §26.5 | 1,789 of 169,725 frames over it, on 166 rows (5299-5300, 5322-5485, the take-off), by up to 13.0 km/h | held: the take-off floor's rows, as in §26 (one row more, 5300) |
+
+Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
+- `score22c.js` (now with `D=1`: D1/D2 per pass and the which-car lines) → `score_c22d.out`;
+- `why_c22d_busstop_pub.out` (`why22.js`, `PUBLIC=1`).
+
+They print rows, speeds, rates, commands and counts, and no position and no value of his.
+
+NEXT: librarian reads §27 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair routes what replaces the control (B §14.5, C's step 2) when the librarian has read §27

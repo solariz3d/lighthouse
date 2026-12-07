@@ -63,3 +63,21 @@ const rows = [...over.keys()].sort((a, b) => a - b); const runs = []; for (const
 console.log(`cap: ${cap.size} rows read; frames with p204 > 0: ${nTg}; over the cap of their row and the next by > 0.1 km/h: ${nOver} frames on ${rows.length} rows (worst +${worst.toFixed(1)} km/h)${runs.length ? '; rows ' + runs.slice(0, 30).map(([a, b]) => (a === b ? a : a + '-' + b)).join(', ') + (runs.length > 30 ? ', ...' : '') : ''}`);
 const o1 = LAPS.length >= 3 && pb === 0 && tot['222-405'] === 0 && tot['2000-2200'] === 0;
 console.log(`O2 (a frame past 90 at rows 290-320 on any pass): ${o2 ? 'YES, on ' + o2 + ' pass(es)' : 'no'}; O1 (3 laps, no put-back, no frame past 90 at 222-405 or 2000-2200): ${o1 ? 'YES' : 'no'}; so ${o2 ? 'O2' : o1 ? 'O1' : 'O3'}`);
+// D=1 (car22d, B section 14.3): per pass that reaches row 2000, the spin frames at rows 2000-2200 and the first, and whether the car is
+// still on the road at row 2200 (a frame at row 2200 or later before any 0.2 s with all four tyres unloaded or any frame over 8 m off
+// the line from row 2000); then D1 (every such pass clears) or D2 (a spin at 2000-2200 on any pass), and the which-car lines.
+if (process.env.D === '1') {
+  let reach = 0, spinP = 0, clearP = 0;
+  for (const [s, e] of P) {
+    const W = F.slice(s, e + 1).filter((q) => q.m === 1); const i0 = W.findIndex((q) => q.r >= 2000 && q.r < 2300); if (i0 < 0) continue; reach++;
+    const B = W.slice(i0); let leftAt = null;
+    for (let j = 0; j < B.length && !leftAt; j++) { if (B[j].r >= 2200 || B[j].r < 1990) break; if (Math.abs(B[j].o) > 8) leftAt = B[j];
+      else if (B[j].ld === 0) { let k = j; while (k < B.length && B[k].ld === 0) k++; if (k >= B.length || B[k - 1].t - B[j].t >= 0.2) leftAt = B[j]; else j = k; } }
+    const inS = B.filter((q) => q.r >= 2000 && q.r <= 2200); const sp = inS.filter((q) => q.spin); const at2200 = !leftAt && B.some((q) => q.r >= 2200 && q.r < 2400);
+    if (sp.length) spinP++; if (!sp.length && at2200) clearP++;
+    console.log(`  D, pass t ${F[s].t.toFixed(1)}: rows 2000-2200 ${sp.length} frames past 90${sp.length ? ', first row ' + sp[0].r.toFixed(0) + ' ' + sp[0].kmh.toFixed(0) + ' km/h' : ''}; ${leftAt ? 'left before row 2200, at row ' + leftAt.r.toFixed(0) : at2200 ? 'on the road at row 2200' : 'did not reach row 2200'}`);
+  }
+  const law = log.filter((l) => /the law on every row/.test(l)).length, forced = log.filter((l) => /rows 2000-2200 driven at/.test(l)).length;
+  console.log(`which car (B 14.2): "the law on every row" lines ${law}; "rows 2000-2200 driven at" lines ${forced}`);
+  console.log(`D: ${reach} passes reach row 2000; ${spinP} spin at 2000-2200; ${clearP} clear it; so ${!reach || !law || forced ? 'VOID (B 14.3)' : spinP ? 'D2' : clearP === reach ? 'D1' : 'neither (a pass left at 2000-2200 without a spin)'}`);
+}
