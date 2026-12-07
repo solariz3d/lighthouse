@@ -3157,4 +3157,143 @@ Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
 They print rows, offsets, speeds, rates, angles, columns and counts. They print no position, no length, no item of his, and no
 value of his.
 
-NEXT: librarian reads §33 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; B builds car23f from §33.3's readings when the librarian has read §33
+## 34. car23f scored: neither arm reaches row 373; both leave outside, earlier than the control (the chair's 22:06:48Z, 22:09:35Z and 22:29:14Z; B §15.2; O §52-54; E §65, §67; TIER check it; no AC run)
+
+**Neither arm passes rows 373-410, because neither reaches row 373.**
+- **Arm a (the drift ask removed)** leaves the road to the outside at **row 283 on all 18 passes**.
+- **Arm b (the drift ask as the rate of a rate-limited β*)** leaves to the outside at **rows 199-214 on all 19 passes** (median 214).
+  Its tyres lose the road surface from rows 193-199 (the front wheels' contact first), at about −3.4 m and 311 km/h.
+- Neither arm holds, and both rank below the control, car23e-070, which leaves at row 388.
+
+**What it says about the drift ask:**
+- **Removing it (arm a)** under-turns the corner. The course turns outward from row 210 (−1.4°) to −11.0° at row 280, while the line
+  part is at its bound on 18 of 18 passes at rows 250-280. inferred: the old drift term was carrying turn the corner needs at × 0.70
+  (§33.1: +0.42 rad/s at row 305). So × 0.70 is not a size that works without it.
+- **The rate form (arm b)** fails on the straight, before any corner:
+  - From row 60 its body angle sits at +1.2° to +1.8°, where arm a's and the control's sit at −0.7° to +0.2°.
+  - Its course points 1.0-1.5° outward to the line.
+  - From row 100 the line part asks +0.095 to +0.126 rad/s back toward the line and reaches its bound on 12-19 of 19 passes at rows
+    160-200. The car does not come back.
+  - The two arms' trees differ in one line, and every pass of every arm starts the same way. So this comes from the rate form itself,
+    not from losing the β term, since arm a has no β term either and holds the straight.
+  - Its body angle stays within 0.9-2.7° of β* on the straight (rows 60-190), so the angle is held there, and the course is what goes.
+  - Why the rate form turns the course outward is **not read** here.
+- **So §33's question (does β̇ put the car across the line at the exit?) is still unread.** Neither arm reaches the exit.
+  This is B §15.6's first unwelcome outcome: "Both arms leave outside before row 350."
+
+### 34.1 The table (B §15.2's bars; medians over all passes; + is the inside of the turn at rows 160-350)
+
+| | car23e-070 (control) | car23f-a | car23f-b |
+|---|---|---|---|
+| passes | 17 | 18 | 19 |
+| largest median 206 on the road, to row 410 | +7.92 at row 388 | −7.89 at row 283 | −5.88 at row 215 |
+| first row past 3 m (its side) | 299 (−3.01; outside to row 316, then inside from row 369) | 258 (−3.04, outside) | 175 (−3.02, outside) |
+| m250 / m350 / m410 | −0.04 / −0.54 / not defined | −1.71 / not defined / not defined | not defined (0 of 19 on the road at row 250) |
+| spin on the road, rows 160-410 | no | no | **yes, 1 of 19**, row 213 (see 34.3) |
+| how far it got (departure, side) | row 388 on 17 of 17, inside | row 283 on 18 of 18, outside | rows 199-214 on 19 of 19 (median 214), outside |
+| holds (within 3 m at rows 160-410, no spin) | no | no | no |
+| rank by §15.2 | 1 | 2 (105 rows before the control) | 3 (174 rows before the control) |
+| arm b's body angle against β* | (no p215 in its record) | **N/A**: arm a has no β* (not a pass) | **unread on rows 300-410** (no pass on the road there); readings in 34.3 |
+
+### 34.2 Arm a
+
+- The straight is the control's. The rows read every 10 from 100 to 200 have 206 within 0.52 m of the control's and β −0.7° to +0.2°.
+  211 reads 0 on every frame of 209 = 1, as B §15.1 says it must.
+- Arm a goes wide from the turn's entry:
+  - row 200, +2.23 m and course +0.4°;
+  - row 230, +0.95 m and −5.3°;
+  - row 250, −1.71 m and −9.1°;
+  - row 258, −3.04 m;
+  - row 280, −7.26 m and −11.0°;
+  - it leaves at row 283 at 287 km/h, with a body slip of 3.3°.
+- At rows 250-280 its line part is at its bound on 18 of 18 passes.
+- **P §33.3's falsifier is unread, not passed.** Arm a never reaches row 350 on the road.
+- E §65's 18 "stuck (no ground)" lines at row 5908 come after each departure, not inside rows 160-410.
+
+### 34.3 Arm b, and its body angle against β*
+
+**The record:** the header `cols_S` has 82 names, the last p215 (O §54's first read). β* is p215 × 180/π, and frames with 212 = 2
+are dropped (O §54). β is vdir − hdg.
+- The sign: the record's yaw has the law's ask's sign (corr +0.82, §33), and a negative yaw rate raises the script's β (O §42). So
+  p215 compares with vdir − hdg with no flip. O §54 derives the same from the frames.
+
+**β − β*, medians over the passes in the rows read:**
+
+| rows | 206 (m) | β | β* | β − β* | the asked rate β̇*_rl (rad/s) | tyres |
+|---|---|---|---|---|---|---|
+| 60 | −0.76 | +1.2 | −0.2 | +1.4 | not read | loaded |
+| 100-170 | −1.26 → −2.90 | +1.3 to +1.8 | 0.0 to +0.6 | +0.9 to +1.7 | −0.08 to +0.04 | loaded |
+| 180-190 | −3.13 → −3.35 | 0.0 → −1.5 | −1.3 → −4.1 | +1.3 to +2.7 | −0.21 to −0.50 | front wheels' contact lost on some passes from row 193 |
+| 195-204 | −3.44 → −3.66 | −2.5 to −2.2 | −6.4 to −10.2 | +4.0 to +8.0 | −0.44 to −0.91 | ground −1 from row 196; all four unloaded from about row 199 |
+| 205-209 | −3.70 → −4.07 | −3.0 to −6.8 | −8.9 to −10.9 | +2.5 to +7.5 | −0.63 to +0.16 | unloaded, with contact blips (collision values 0.02-0.12 at rows 203-213) |
+| 210-216 | −4.23 → −6.61 | −9.4 → −72.9 | −9.3 to −5.3 | −0.3 → −67.2 | −0.07 to +0.88 | as above; 241 → 154 km/h (302 at row 205) |
+
+- **On the road, rows 60-190:** β − β* is +0.9° to +2.7°, inside the 5° bar's sense.
+- **From row 195:** past 5°, but the tyres are leaving the road surface (no ground from row 196, all four unloaded from about row 199, touching at rows 203-213). At rows 211-216 the body
+  angle swings to −73°.
+- This is a reading, not the bar. §15.2 scores the angle only at rows 300-410 and only if the arm holds. It does not hold, and no pass
+  is on the road there.
+- β* swings from 0.0° at row 170 to −10.9° at row 207, at rates up to 0.91 rad/s (R is 1.0). That swing comes as the car leaves the road.
+  So whether the rate form holds the angle through a turn is not read.
+
+**How it leaves:**
+- 6 passes leave at rows 199-210 at 270-309 km/h with a body slip of 1.5-9.6°.
+- 13 leave at rows 212-214 at 126-194 km/h with a body slip of 24-138°.
+- **The one spin:** pass 1 passes 90° at row 213 while §15.2 still counts it on the road, because contact blips break the 0.2 s
+  unloaded run.
+- By §15.2's words that is a spin. Read with the wheel columns, it happens to a car whose four tyres have been unloaded since about
+  row 199.
+- E §67's 6738 collision events (arm a: 0) and 19 "stuck (off the line)" lines at rows 568-1407 come after these departures.
+- The control on the same rows: all four tyres loaded, 206 +1.66 to +1.77, and β −0.7° to −3.2°.
+
+**Where arm b leaves the control's straight:**
+- Every pass of all three starts the same way: after a put-back, mode 6 to mode 1 at row 31 at 60 km/h. The row-100 reading is
+  identical on 18 of 18, 19 of 19, and 12 + 5 of 17 passes (`start_*.out`).
+- At row 31 arm b's β is −0.3° (arm a −0.2°, the control −0.2°).
+- By row 60 it is +1.2° against −0.7°, and 206 is −0.76 against −0.34 (a) and −0.43 (control).
+
+### 34.4 B §15.5's predictions, read
+
+- arm a holds (15%): no.
+- arm b holds (20%): no.
+- arm b holds and its angle is within 5° (10%): no.
+- arm a misses outside before row 350 (55%): **yes** (past −3 m from row 258).
+- arm b misses outside before row 350 (45%): **yes** (from row 175).
+- P's falsifier fires on arm a (15%): no. **Unread because arm a leaves first (40%): yes.**
+- either arm beats the control (35%): no.
+- either arm spins on the road (10%): **yes, by the bar's words**: arm b, 1 of 19, as 34.3 qualifies.
+- B §15.6's unwelcome outcomes:
+  - "Both arms leave outside before row 350": **yes**.
+  - "Arm a reaches row 350 and still builds ψ": no (unread).
+  - "Arm b holds the line but not its angle": no (it holds neither past row 195).
+  - "Arm b spins in the exit's swing": no. It leaves at the entry, at row 213.
+
+### 34.5 Corrections
+
+- **To §33:**
+  - §33 said the line part reaches its bound "at row 347" on × 0.70 and that it was the bound "from row 347 to 386".
+  - It is also at its bound at rows 250-290: 17 of 17 at rows 250 and 280, 10-13 of 17 between. That is in the control's outside
+    miss at rows 299-316.
+  - §33 read rows 290 onward only. Its "from row 347" holds for the inside miss, not for the lap.
+  - inferred: the bound binds at both of × 0.70's misses.
+- **Withdrawn before use (the chair's 22:09:35Z, O §52-53):** my first draft of this reader rebuilt β* from 211, as why23.js does
+  (β* = β + 12τ × 211).
+  - On arm a that makes β* = β, a hollow pass.
+  - On arm b it reads a rate as an angle.
+  - It is gone from `sweep23f.js`: β* is read from p215 alone, arm a's bar is N/A, and with no p215 the bar is unread.
+  - why23.js's β* in §33 is car23e's own drift term inverted, which O §52 says holds only for that form while u is inside its clamp. It
+    is not used on car23f.
+- **Caught before filing:** the reader first printed arm b's angle bar as "within" when no row of 300-410 had a pass on the road (an
+  empty set read as a pass). It now prints "UNREAD (no pass on the road at any of rows 300-410)".
+
+Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
+- `sweep23f.js` (§15.2's bars, β* from p215 only; header states every rule) → `sweep23f_a.out`, `sweep23f_b.out`, `sweep23f_c070.out`.
+- `early23f.js` (the approach by row: 206, mode, β, β*, β − β*, the asked rate, ψ, the feed-forward, the line part and its bound) →
+  `early_{a,b,c070}.out` (rows 100-215, every 10) and `early_{a,b,c070}_fine.out` (rows 195-216, every row).
+- `grd23f.js` (ground, contact and collision columns by row) → `grd_b.out`, `grd_b_150.out`, `grd_c070.out`.
+- `start23f.js` (where each pass's stretch of 209 = 1 starts) → `start_a.out`, `start_b.out`, `start_c070.out`.
+
+They print rows, offsets, speeds, rates, angles, counts and the record's own column values. They print no position, no length, no item
+of his, and no value of his. m and |G| are used in memory only.
+
+NEXT: librarian reads §34 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair decides car23f's next step from §34 when the librarian has read it
