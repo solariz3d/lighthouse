@@ -1,0 +1,4 @@
+base car22c-r2 (tree sha256 6e6a0b8f1d01ac6c..., list rebuilt byte-equal); 1 removal
+  data/t180_drift_<track id>.txt removed: its one line "2000 2200 50.6 30" (rows 2000-2200 at 50.6 deg, blended over 30 rows)
+  against car22c-r2: 0 files changed, 0 added, 1 removed (the section file); script_opponent.lua byte-equal
+car22d: 125 files; tree sha256 596a0f24f7ca81019262886aae76db9d5e7337c6637d97e0ebf42a90471cf129

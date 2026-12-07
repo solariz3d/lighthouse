@@ -1,0 +1,5 @@
+ok   R0 the load's log lines are car22c-r2's line for line but one, its section line read as "the law on every row"; the cap line 9295; no car warning: lines 13 / 13, differing 1 (line 3), that the section line true; the cap line with 9295 true; a warning false; a section line false
+ok   R1 the script is car22c-r2's byte for byte, every row's target and the skill are car22c-r2's, and the car's data has no section file: script equal true; 9629 of 9629 rows' targets car22c-r2's; skill 0.70 / 0.70; section files 0; a section loaded false
+ok   R2 the drift setpoint at 248 km/h: car22d's is the turn-rate law on every row; car22c-r2's equals car22d's outside 2001-2199 and differs inside: car22d off the law on 0 of 9629 rows; rows outside 2001-2199 differing 0; rows inside differing 199 of 199
+info the setpoint, deg, signed as driftSetpoint returns it: row 2030: car22d 15.2, car22c-r2 50.6, the law 15.2; row 2050: car22d 17.4, car22c-r2 50.6, the law 17.4; row 2100: car22d 19.0, car22c-r2 50.6, the law 19.0; the law's largest |angle| over rows 2000-2200 at 248 km/h 22.3 deg
+bench22d: 3 passed, 0 failed
