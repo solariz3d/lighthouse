@@ -1,0 +1,6 @@
+base car22c-r2 (tree sha256 6e6a0b8f1d01ac6c..., list rebuilt byte-equal); 12 edits to script_opponent.lua
+  his setup: the other 8 steer items (7, 10, 11, 13, 14, 15, 16, 20) already equal the car's DEFAULT; 2 pinned (12, 17): setup.ini 4 line(s) changed inside them, 0 outside
+  t180_steer.lua: c36c888516463c17; script_opponent.lua: 7300e12c97480e11 -> 8075fe1feb651e67
+  setup.ini: a411d19aa0215e68 -> 729d6e1b1c6f83a0; script_wheelsteerctrlr.lua (his, unchanged): 11faaee4b20333e8
+  against car22c-r2: 2 files changed (script_opponent.lua, setup.ini), 1 added (t180_steer.lua), 0 removed
+car23: 127 files; tree sha256 f3028778375b421374c556d7f9eab015f9bb945dca138ccf61abd81c1f8c0c0a
