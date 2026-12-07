@@ -1895,4 +1895,105 @@ not happen.**
 Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`): `side21.js`, `side_car21.out`, `side_car19f.out`, `side_car11.out`,
 `score19f_c21.out`, `lap_c21_D.out`, `cmp_c21.out`. They print rows, angles and times, and no position.
 
-NEXT: librarian reads §23 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair shows him car21's sideways rows and its 101.0 s, and routes car22, when the librarian has read §23
+## 24. car22 scored why first (the chair's 16:31:11Z; E §51): past his peak the law loses the force that held car21's drifts, and the car spins off at the Bus Stop entry on every pass
+
+**The mechanism, in one line:**
+- car21 drove its drifts with its tyres 2-8 times past his peak angle. There its ceiling held each wheel's force at his peak.
+- car22's law gives only his fall-off level at those angles. So the yaw the drift starts is not stopped.
+- At the Bus Stop entry car22's yaw builds to −7.4 rad/s with both commands at their stops, where car21's decays to −0.5. The car
+  spins past 90°, and its tyres leave the road at row 2078-2080 (258-260 km/h), the same on all 11 passes.
+- measured: the rows, speeds, rates, commands and x below. inferred: that the missing force is the cause. The force itself is not in
+  the record; it follows from the law's code (`t180_tyre.lua`, `script_opponent.lua` `Wheel:update`) and x.
+
+The run is E §51: `e-d706\p1\car22\rec`, car 1 (car 0, his car, parked). Car list "126 files, 126 listed; EQUAL" (e8d4fb1a…), the
+restore SAME / SAME, his track BYTE-EQUAL, no acs.exe left, exit 0. It finished no lap (0 lap events in 480 s), so B §3's lap and
+plant rows are not read.
+
+### 24.1 Where it leaves the road: the Bus Stop entry, not row 6933
+
+| every one of the 11 passes | car22 |
+|---|---|
+| S2 (rows 200-1650) | slides past 90° (381-412 frames past 90 a pass) |
+| all four tyres unloaded for 0.2 s | first at **row 2078-2080**, 258-260 km/h |
+| more than 8 m off the line | first at row 2098-2100 |
+
+- Row 6933 is where the line's nearest row lands once the car is below the road. The script's log says "no tow to row 6933 (its road
+  is 11 m above the car); held for the game's reset". The game put the car back each time.
+- car21 at the same rows: S2 at most 54-55° on every lap, never past 90°, never more than 1.87 m off the line.
+
+### 24.2 The seconds before (rows 1990-2085; `why_c22_busstop_pub.out`)
+
+car22 is pass 1; car21 is its lap 2, at the same rows (laps 1 and 3 agree within a few hundredths). x is the slip at each axle in the
+law's own wheel frame over his peak angle (24.5). Yaw is in rad/s.
+
+| row | car22 km/h (target 204) | car22 slip | car22 yaw | car22 203 / 211 | car22 x F / R | car21 km/h (204) | car21 slip | car21 yaw | car21 203 / 211 | car21 x F / R |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2014 | 290 (291) | 5 | −3.9 | 0.21 / 0.15 | 0.3 / 1.5 | 288 (291) | 8 | −2.6 | 0.07 / 0.77 | 0.4 / 4.0 |
+| 2022 | 286 (287) | 19 | −4.5 | 0.36 / 0.10 | 0.8 / 1.2 | 280 (288) | 16 | −5.4 | 0.13 / 0.39 | 0.7 / 8.1 |
+| 2030 | 281 (282) | 38 | −4.1 | 0.47 / −0.07 | 1.3 / 0.0 | 274 (283) | 41 | −4.9 | 0.16 / 0.16 | 1.3 / 3.5 |
+| 2041 | 276 (284) | 67 | −5.2 | 0.70 / −0.42 | 2.3 / 2.3 | 261 (283) | 67 | −2.8 | 0.19 / −0.32 | 1.9 / 6.0 |
+| 2045 | 275 (282) | 82 | **−6.4** | 0.84 / −0.56 | 2.9 / 3.3 | 257 (283) | 73 | **−1.8** | 0.18 / −0.31 | 2.0 / 5.8 |
+| 2049 | 275 (282) | **past 90** | **−7.4** | **1.00 / −0.71** | 3.9 / 4.5 | 254 (282) | 75 | **−0.5** | 0.18 / −0.27 | 2.0 / 5.1 |
+| 2053 | 274 (282) | past 90 | −7.3 | 1.10 / −0.84 | 4.6 / 5.5 | 253 (282) | 73 | +0.6 | 0.17 / −0.21 | 1.9 / 4.0 |
+| 2060 | 269 (285) | past 90 | −4.6 | 1.10 / −1.00 | 4.5 / 6.5 | 254 (284) | 61 | +1.5 | 0.14 / −0.08 | 1.7 / 1.7 |
+| 2080 | 258 (289) | past 90, **tyres 0** | −1.9 | 1.11 / +1.00 | | 271 (289) | 40 | −0.6 | 0.10 / −0.03 | 1.0 / 0.5 |
+
+- **Speed against the grip ceiling:** car22 is at or under its target (204) through the entry: within 1 km/h to row 2030, then up to 16
+  under. So the speed is not the cause. car21 runs 3-29 km/h under it.
+- **The drift ask:** from row 2000 the law asks 50.6° (W-d; log line "rows 2000-2200 driven at 50.6 deg … blended from the law over
+  30 rows"). The setpoint channel (215) is not in the record, so the ask by row is not read.
+- **The friction circle:** gas is 0.03-0.43 through the entry. At the static load the circle does not act here, so it is not the cause
+  at the Bus Stop.
+- **Slip per axle against his peak:** both cars enter with both axles past his peak by slip 30-40°. car21's rear was already at 4-8×
+  his peak from row 2013. The difference is the force each law gives there:
+  - car21 holds its ceiling, his peak at the row's load (`Grip:wheelCap`);
+  - car22 gives his fall-off level (`Tyre.shape` past x = 1).
+  - car22's commands go to their stops (203 to full lock, 211 to −1.0) and the yaw keeps building. car21's small commands are enough,
+    and its yaw turns round at row 2052.
+
+### 24.3 Before that, the first spin of each pass: S2 at rows 222-405 (`why_c22_pub.out`, `why_c22_signs_pub.out`)
+
+- On every pass the slip passes 15° at row 222 (316 km/h) and 90° at row 309, 1.01 s later.
+  - It then swings back through 0° at row 352 and out the other way to 144° by row 405, on four tyres and at 314-334 km/h.
+  - The car stays on the road here. It slides on through S2 and leaves at the Bus Stop.
+- **car21's own out-lap** is the fair control: every car22 pass starts from the pit, as car21's lap 1 did.
+  - At these rows it is at the same speed (315-322 km/h) and gas (0.9-1.0), and the yaw starts the same way.
+  - It slides to 53° at row 308, is back to 0° by row 348, then holds 26-28°.
+- car22's rear crosses his peak at rows 233-242 (slip 25-32°). Both axles are past it from row 242. This holds under all four
+  pairings of the command signs.
+- **The circle in S2** (inferred, at the static load): under full gas the law's drive command takes part of his circle from row 77 to
+  row 250 (and again from row 302), so the lateral force is scaled down on both axles. car21's law has no circle. This is a second contributor in S2, not at the
+  Bus Stop.
+
+### 24.4 The stall after each put-back: the box wait, not the tyre law
+
+- After each put-back the script logs:
+  - "settled after 0.61-0.83 s";
+  - "a car is within 15 m ahead of the box; waiting";
+  - "drives off from the box … (waited 10.0 s)".
+- The car ahead is his parked car in pit box 0. car11's run logs the same wait twice ("waited 10.0 s").
+- The low-speed drive works:
+  - from the same start, car22 reaches row 155 0.65 s after car21;
+  - after each wait it leaves the pit line and is over 300 km/h by row 240-460 (`tl_c22.out`).
+
+### 24.5 How x was read, and what is not printed
+
+- **x:** the axle's slip angle in the law's own wheel frame, over his FRICTION_LIMIT_ANGLE.
+  - The law turns each wheel's frame by the car's drift angle plus a command: front 203 × 0.6 × 180 × ρF degrees, rear
+    211 × 180 × ρR degrees (`script_opponent.lua`).
+  - So x is the yaw term at the axle less the command times ρ. The yaw term comes from the record's body slip, yaw rate and speed,
+    and the axle distances.
+  - ρ is taken at the script's static load (`C22_FZ0`) and vertical g 1. The per-wheel load is not in the record.
+- **The command signs** against the record's angles were fitted on car21's grip frames. The fit is weak (median x 0.42 against 0.57
+  for the other pairing), so the rear's crossing is stated only where all four pairings agree.
+- **car21** is read against his peak with ρ = 1. Its law is linear, with the ceiling at his peak.
+- **Not printed** (his car data, the strike's rule): ρ, his peak force and angle, his fall-off level, the share of his peak, the mass,
+  and the circle's numbers. `why22.js` reads them in place and prints none with `PUBLIC=1`. The full output stays in scratch.
+
+**Falsifier:** the mechanism is wrong if a car22 whose past-peak force is held at his peak (car21's ceiling in place of the fall-off)
+still spins at rows 2041-2053. That is B's car22b to run.
+
+Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`): `why22.js`, `why_c22_pub.out`, `why_c22_busstop_pub.out`,
+`why_c22_signs_pub.out`, `tl_c22.out` (every 4 s). They print rows, speeds, rates, commands and x, and no position and no value of his.
+
+NEXT: librarian reads §24 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; B proposes car22b when the librarian has read §24
