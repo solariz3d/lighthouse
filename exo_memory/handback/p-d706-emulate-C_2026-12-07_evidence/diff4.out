@@ -1,0 +1,5 @@
+car.ini: keys whose value differs: _EXTENSION.SCRIPT_INPUTS_REPLAY | only in G#200: none | only in copy: none
+setup.ini: keys whose value differs: WING_1.MIN, WING_1.MAX | only in G#200: none | only in copy: WING_1.DEFAULT
+script.lua: G#200 394 lines, copy 421; lines only in copy 33, only in G#200 11
+  the copy-only lines mention script_opponent/aiDriver/car.index: false,true,false,false,true,false,false,true,false,true,true,true,false,true,false,false,false,false,false,false,true,false,true,true,true,false,false,false,false,false,false,false,true
+G#200 data.acd: modified 2025-12-25, created 2026-06-24; his 4 TH laps 2026-08-22..27
