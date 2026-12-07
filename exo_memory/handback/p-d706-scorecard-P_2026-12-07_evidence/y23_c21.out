@@ -1,0 +1,6 @@
+car 1: 165365 A frames, t 0.000-320.954; lap events 3 (lap 1 107.955 s, lap 2 101.015 s, lap 3 100.991 s); timed laps read: 2
+  20-80 km/h: 0 frames, not reached (fewer than 100)
+  80-150 km/h: 0 frames, not reached (fewer than 100)
+  150-250 km/h: 455 frames | Y yaw -10.45 per unit at 0.28 s (corr -0.93); his -3.28 band -4.26 ... -2.3: outside; 3.2x his | C course -4.61 per unit, best lag 0.04 s (corr -0.98): under 0.26 | L yaw lag 0.28 s
+Y: inside in 0 of 1 bands read; WRONG as worded (inside in fewer than 2 of the bands read); only 1 band reached, so the pass (2 of 3) cannot be met
+C: lag inside 0.26-0.60 s in 0 of 1; under 0.26 in 1; neither pass nor wrong

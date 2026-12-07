@@ -2349,4 +2349,145 @@ Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
 
 They print rows, speeds, rates, commands and counts, and no position and no value of his.
 
-NEXT: librarian reads §27 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair routes what replaces the control (B §14.5, C's step 2) when the librarian has read §27
+## 28. car23 scored (the chair's 18:30:12Z; `handback/p-d706-car23-B_2026-12-07.md` §2.2-§2.5; E's car23 run): it never reaches the Bus Stop, because it spins at row 256-258 on every pass
+
+**The Bus Stop (B): not reached.**
+- No pass reaches row 2000. All 18 passes spin past 90° at **row 256-258, 285-287 km/h**, and are more than 8 m off the line by row
+  276-277. Every one ends with the game putting the car back (18 put-backs).
+- So B's row neither holds nor fails: §2.4 is read "on every pass that reaches row 2000", and none does. Neither of B §4's two
+  unwelcome outcomes happened: it did not spin at the Bus Stop, and it did not grip and run wide there.
+
+**Y against my §21 yaw bands: not reached as registered, and outside all three as a reading.**
+- B §2 scores Y on the timed laps. There is no timed lap, so 0 frames are read in each band.
+- Over the whole run (`ALL=1`, a reading, not the row): car23 yaws **1.5-2.1× his** per unit 203, against car21's 3.1-5.6×. That is
+  nearer him than any car on the car21 line, and still outside his ±30% in all three bands (26.1 below).
+
+**The lap time:** none.
+- 0 laps in 480 s, against car21's 101.003 s (§23.3) and his 88.5 s. Not scored, as B §2.6 says.
+
+**The mechanism, in one line, as a candidate:**
+- car21's line law is unchanged, and through his controller it now steers a car whose course follows the column 0.24-0.28 s late,
+  against car21's 0.04-0.14 s.
+- From the pit merge on, car23 wanders 0.5-1.3 m either side of the line, where car21 stays within ±0.3 m. At 300+ km/h one swing
+  grows: the offset goes from −0.5 m at row 197 to −4.1 m at row 231.
+- The line law winds the column's line part to full (−0.96 by row 231) and holds it there. The body yaws at +2.0 to +4.4 rad/s, against
+  car21's +0.3 to +1.8, while the course turns no faster than car21's (0.1-0.9 rad/s). The slip goes from 9° at row 206 to 85° at row 254, then
+  past 90°.
+- The drift correction (211, the column's β part) pushes against it, from +0.02 to +0.26, a quarter of the line part or less.
+- measured: the rows, offsets, columns, rates and slip below. inferred: the cause.
+  - It is §21's mechanism again, the line law built for one plant driving another. car0c2's course lagged 0.26-0.60 s behind its
+    column, and its slip passed 15° at row 142-172 at 248-279 km/h. car23's passes 15° at row 210, 307 km/h.
+  - B §5.1 named the drift correction's slowness, about 1.7-4 s against τ's 0.5 s, as an inferred risk. That is what the 211 column
+    shows here.
+
+**The run:** E's `p1/car23/rec`, car 1 (car 0, his car, parked).
+- **Which car (B car23 §1):**
+  - E's tree list reads "128 files, 128 listed; EQUAL" (caf7d297…).
+  - `diff -rq` of E's `car23-p70` against B's `run23\cars\car23`: only the added `t180_pace_sweep.txt`.
+  - The log has car23's controller line: "his steering controller on four wheels … the drift target through the column, tau 0.50 s;
+    his steer items read, none nil", each item from the script.
+  - It has the section line "rows 2000-2200 driven at 50.6 deg" and the "clip retired" line. There is no "(car23)" warning and no
+    "drives as car22c-r2".
+  - So it is car23. The log's line of his item values is not copied anywhere.
+- **The checks:** acs.exe exited with code 0 after 486.6 s, SPAWN OK, the restore SAME / SAME, his track BYTE-EQUAL, exit 0.
+  - E's `try0-collision` file is a first launch that hit a locked file ("being used by another process"). It is not a run, and there
+    is nothing in it to score.
+- **The cap:** 0 frames over it, on 133,278 frames with a target. The take-off rows were never reached.
+
+### 28.1 The plant rows, as a reading (`y23.js`; `y23_c23.out` registered, `y23all_c23.out` whole run; car21 the same)
+
+Grip frames: all four tyres loaded, |slip| < 15°, 209 = 1 or 6, |203| ≥ 0.02. The rate is ±0.05 s, at the best lag.
+
+| km/h | his (§21.1): yaw per unit (lag); course lag | **car23**, whole run: frames; yaw per unit (lag), × his; course lag | car21, whole run: yaw (lag); course lag |
+|---|---|---|---|
+| 20-80 | −1.36 (0.42 s); 0.26 s | 52,678; **−2.42** (0.14 s), 1.8×; **0.28 s** | −6.08 (0.22 s); 0.06 s |
+| 80-150 | −1.87 (0.18 s); 0.60 s | 6,647; **−3.93** (0.08 s), 2.1×; **0.24 s** | −10.46 (0.08 s); 0.14 s |
+| 150-250 | −3.28 (0.02 s); 0.42 s | 8,977; **−5.03** (0.06 s), 1.5×; **0.24 s** | −10.23 (0.26 s); 0.04 s |
+
+- **Y, as registered** (the timed laps): not reached, with 0 frames in each band. As a reading it is outside his band in all three, on
+  the high side, and B's "wrong if" would read wrong.
+- **C, as registered:** not reached. As a reading the lag is inside 0.26-0.60 s in 1 band (20-80 km/h, 0.28 s) and at 0.24 s in two,
+  so B's "wrong if under 0.26 s in 2 or more" would read wrong, by 0.02 s.
+- **L, a reading:** the yaw lags 0.14 / 0.08 / 0.06 s against his 0.42 / 0.18 / 0.02 s.
+- The whole-run frames are mostly the out-of-pit drives and the 3 s before each departure, not laps. Read them as the plant's
+  direction, not its value on a lap.
+- **A hole in Y's wording, for B:** on car21's own timed laps only one band has 100 grip frames (150-250 km/h, 455 frames;
+  `y23_c21.out`). So a car that laps as car21 does cannot pass Y (2 of 3). As worded ("inside in fewer than 2 of the bands read"),
+  that same car reads wrong on one band. C has the same hole. Whether the out-lap's frames count, or the bands change, is B's to
+  register before the next car.
+
+### 28.2 Where it leaves: rows 180-300, car23 pass 1 against car21's out-lap (`line_c23.out`, `line_c21L1.out`; `why_c23_s2_pub.out`)
+
+The line part is 203 − 211: car23's 211 carries u − u_line (B car23 §5.1). car21's 211 is its rear drift command, so for car21 the
+column is 203. Rates are in rad/s.
+
+| row | car23 km/h | 206, m | 203 / line part / 211 | yaw | course | slip | car21 L1 km/h | 206, m | 203 | yaw | course | slip |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 180 | 307 | +1.09 | −0.05 / −0.02 / −0.03 | −0.2 | −0.4 | 8 | 308 | +0.13 | −0.02 | 0.4 | 0.0 | 2 |
+| 197 | 316 | −0.52 | −0.31 / −0.29 / −0.02 | 1.5 | 0.2 | 1 | 322 | +0.03 | −0.07 | 1.4 | 0.2 | 7 |
+| 206 | 311 | −1.57 | −0.36 / −0.36 / −0.01 | 2.2 | 0.5 | 9 | 321 | −0.09 | −0.11 | 1.5 | 0.4 | 15 |
+| 222 | 295 | −3.32 | −0.65 / −0.70 / +0.05 | 2.3 | 0.7 | 30 | 311 | −0.30 | −0.08 | 1.2 | 0.8 | 21 |
+| 231 | 291 | −4.09 | −0.89 / **−0.96** / +0.08 | 2.0 | 0.6 | 37 | 308 | −0.26 | −0.11 | 0.8 | 0.3 | 24 |
+| 239 | 292 | −4.84 | −0.89 / −1.01 / +0.12 | 2.9 | 0.1 | 52 | 307 | −0.32 | −0.13 | 0.3 | 0.3 | 25 |
+| 247 | 292 | −5.70 | −0.82 / −0.98 / +0.16 | 3.6 | 0.7 | 68 | 306 | −0.54 | −0.16 | 0.3 | 0.5 | 24 |
+| 254 | 286 | −6.43 | −0.75 / −0.96 / +0.21 | **4.3** | 0.8 | **85** | 306 | −0.74 | −0.19 | 0.8 | 0.5 | 24 |
+| 262 | 285 | −6.95 | −0.69 / −0.94 / +0.26 | 4.4 | 0.1 | past 90 | 305 | −0.96 | −0.23 | 1.2 | 0.7 | 27 |
+| 277 | 263 | −8.07 | −0.53 / −0.90 / +0.36 | 3.8 | 0.9 | past 90 | 301 | −1.19 | −0.24 | 1.8 | 1.0 | 30 |
+
+- **Before row 200:** car23's offset changes sign several times from the pit merge, swinging −0.8 … +1.3 m. car21's stays within
+  −0.3 … +0.4 m. Through rows 40-199 car23's |203| stays at or under 0.34.
+- **From row 197:** one swing to the right of the line keeps growing. The line part goes −0.29 → −0.96 in 34 rows and stays at
+  −0.87 … −1.01 to row 284. Then 203 reaches its clamp, −1.50, at row 290, at 227 km/h, already sliding.
+- **The body against the course:** car23 yaws +2.0 to +4.4 rad/s from row 206 on. car21 yaws +0.3 to +1.8. The course rates are alike
+  (car23 0.1-0.9, car21 0.3-1.0). So the column turns the body, not the path, and the slip is their difference.
+- **The speed** is not the cause here. car23 is within 2 km/h of its capped target (204) to row 206, then under it. It runs 10-20 km/h
+  under car21's out-lap at the same rows to row 262, and brakes a little (0.01-0.05) where car21 does not.
+- **The tyres:** three, then two, are loaded at rows 214-239 (car21: four). The car is back on four by row 247 and slides on them.
+- **The same on every pass:** slip past 15° at row 210 (307-308 km/h), past 90° at row 256-258, 0.57-0.60 s later, on all 18
+  (`why_c23_s2_pub.out`). The loop (`why0c2.js` (2)): 203's half-swing grows from 0.09 to 0.53-0.55 over rows 42-232, on all 18.
+
+### 28.3 The registered rows
+
+| row (B car23) | registered | read | verdict |
+|---|---|---|---|
+| W, S (§2.1) | the bench, before any AC run | B §5.2: 12 passed, red first | B's; not re-run here |
+| **B** (§2.4) | no spin, no departure at rows 2000-2200, on every pass that reaches row 2000 | 0 of 18 passes reach row 2000 | **not reached** |
+| **Y** (§2.2) | inside his band in 2 of 3, on the timed laps | 0 timed laps, 0 frames. A reading: outside in 3 of 3, 1.5-2.1× his | **not reached** |
+| C (§2.2) | lag 0.26-0.60 s in 2 of 3, on the timed laps | 0 timed laps. A reading: 0.28 / 0.24 / 0.24 s | not reached |
+| L (§2.2) | no bar | a reading: 0.14 / 0.08 / 0.06 s | – |
+| H1 (§2.3) | the three ±10° rows on each timed lap | no timed lap; no frame at those rows | not reached. `side_c23.out`'s "OUTSIDE (over)" is a reader artefact of 0 frames (NaN) |
+| **H2** (§2.5) | inside his band in all 22 sections, no spin frame | 902-1,041 frames past 90° at rows 222-405 on every pass. With no timed lap, `side_c23.out` reads no ground frame in any section; the car reaches only rows 31-467 | **fails** |
+| H3 (§2.5) | 0 lock-to-lock swings a lap | no lap. A reading over the whole run: 0 swings (`d1_c23.out`) | not reached; 0 as a reading |
+| H4 (§2.5) | car19f's L1-L4 on every pass over the jump | 0 passes over row 5502 | not reached |
+| **H5** (§2.5) | 3 laps under 480 s, no put-back | 0 laps, 18 put-backs | **fails** |
+| S1 (§2.6) | a reading, not a bar | x past his peak on 11.4-18.1% of ground steps, per 60 s line and axle (9 lines) | – (his controller passes his peak, as C §3.1 says his car does) |
+
+- B's prediction (§3) was B held, at about 55%, and H1 short in at least one row. Neither row was reached. H2-H5 were predicted held
+  except H4; H2 and H5 fail.
+- **The registered "wrong if" rows that are met:** H2 and H5.
+
+### 28.4 What it says, and what would test it
+
+- His controller on four wheels yaws the car nearer his rate per unit column than car21's line does (1.5-2.1× his against 3.1-5.6×),
+  and its course lags as his does (0.24-0.28 s; his 0.26-0.60). That part of the port is going his way.
+- What fails is the loop above it. car21's line law was tuned on car21's fast-course plant, and it winds the column up on this slower
+  one: the §21 mechanism, which the room has seen once already on his own car.
+- inferred, not checked: the line law's gains, not the port, are the cause.
+- **Falsifier:** car23 with the line law's column gain scaled to the plant (car21's yaw per unit ÷ car23's, 2.0-2.7× less) still
+  wanders more than 0.5 m before row 200 and spins at rows 250-260. Then the gain is not the cause, and the lag is: a lead or a
+  slower ask would be next.
+- Not read, and it would separate the two: the line law's course ask (207) is not recorded on these cars (`why0c2.js` (2) prints "corr
+  na"). A record with 207 would show whether the ask leads or lags the course.
+- What to change is B's to propose and the chair's to route.
+
+Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
+- `run23.sh` (every scorer in one run; set `B706` to B's `rec706.js`);
+- `y23.js` → `y23_c23.out`, `y23all_c23.out`, `y23_c21.out`, `y23all_c21.out`;
+- `line23.js` → `line_c23.out`, `line_c21L1.out`;
+- `score22c.js` (now with `D=23`, read per traversal, and the counts lines of car22b or car23) → `score_c23.out`;
+- `side_c23.out`, `score19f_c23.out`, `lap_c23.out`, `d1_c23.out`;
+- `why_c23_s2_pub.out` (`why22.js`, `PUBLIC=1`; its x column is car22's law and does not apply to car23, so it is not read).
+
+They print rows, offsets, speeds, rates, columns and counts, and no position and no value of his.
+
+NEXT: librarian reads §28 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; B proposes the line law's fit to car23's plant (28.4) and Y's timed-lap wording (28.1) when the librarian has read §28
