@@ -1,0 +1,12 @@
+base car23c (tree sha256 aba595f01b8c994e..., list rebuilt byte-equal); arm car23d-000: YAW_T_LEAD_S = 0
+  script_opponent.lua: 383a4af2c7c7e788 -> 9ef4565bce10c865; 1 line changed (line 626)
+  against car23c: 1 file changed (script_opponent.lua), 0 added, 0 removed
+car23d-000: 127 files; tree sha256 0b43c5d97b273a4b13b0f2be2ad18468ade468ef668562073023155b200f3cfc
+base car23c (tree sha256 aba595f01b8c994e..., list rebuilt byte-equal); arm car23d-010: YAW_T_LEAD_S = 0.10
+  script_opponent.lua: 383a4af2c7c7e788 -> a9296351c1fbad05; 1 line changed (line 626)
+  against car23c: 1 file changed (script_opponent.lua), 0 added, 0 removed
+car23d-010: 127 files; tree sha256 eff7c616325250fa0f8aed9a2a77872ed4dcb39137df3b211d4d1bd4ec90b202
+base car23c (tree sha256 aba595f01b8c994e..., list rebuilt byte-equal); arm car23d-020: YAW_T_LEAD_S = 0.20
+  script_opponent.lua: 383a4af2c7c7e788 -> 65ed782312463c5d; 1 line changed (line 626)
+  against car23c: 1 file changed (script_opponent.lua), 0 added, 0 removed
+car23d-020: 127 files; tree sha256 a1d8481808011032cd750f22f1956f0a900ec85c75b0651fb8fc4344d67f49be

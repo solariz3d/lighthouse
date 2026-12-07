@@ -1,0 +1,12 @@
+FAIL L23c the car loads as the arm (no script setup values (the setup.ini path)): the (car23) line, none nil; the (car23b) line; the (car23c) line printing the lead 0.10 s; no car23 warning: car23 line true, none nil true, car23b line true, car23c line false, car23 warning false
+FAIL L23c the car loads as the arm (his values from ac.getScriptSetupValue): the (car23) line, none nil; the (car23b) line; the (car23c) line printing the lead 0.10 s; no car23 warning: car23 line true, none nil true, car23b line true, car23c line false, car23 warning false
+FAIL L23c steps (the car has no car23c feed-forward): not run
+FAIL Y1c (the car has no car23c feed-forward): not run
+FAIL Y1c-red (the car has no car23c feed-forward): not run
+FAIL Y1c(c) (the car has no car23c feed-forward): not run
+FAIL Y1c(c)-red (the car has no car23c feed-forward): not run
+FAIL Y2 bound (the car has no car23c feed-forward): not run
+FAIL Y2 hold (the car has no car23c feed-forward): not run
+FAIL Y2-red (the car has no car23c feed-forward): not run
+the arm: lead 0.10 s
+bench23d: 0 passed, 10 failed

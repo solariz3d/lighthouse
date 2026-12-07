@@ -1,0 +1,24 @@
+== diff -r car23d-000 car23d-010
+diff -r car23d-000/<car folder>/data/script_opponent.lua car23d-010/<car folder>/data/script_opponent.lua
+626c626
+< local YAW_T_LEAD_S = 0              -- the lead, s: arm 0 s of the three-arm lead sweep (lighthouse handback p-d706-car23-B section 11)
+---
+> local YAW_T_LEAD_S = 0.10           -- the lead, s: arm 0.10 s of the three-arm lead sweep (lighthouse handback p-d706-car23-B section 11)
+== diff -r car23d-010 car23d-020
+diff -r car23d-010/<car folder>/data/script_opponent.lua car23d-020/<car folder>/data/script_opponent.lua
+626c626
+< local YAW_T_LEAD_S = 0.10           -- the lead, s: arm 0.10 s of the three-arm lead sweep (lighthouse handback p-d706-car23-B section 11)
+---
+> local YAW_T_LEAD_S = 0.20           -- the lead, s: arm 0.20 s of the three-arm lead sweep (lighthouse handback p-d706-car23-B section 11)
+== diff -r car23d-000 car23d-020
+diff -r car23d-000/<car folder>/data/script_opponent.lua car23d-020/<car folder>/data/script_opponent.lua
+626c626
+< local YAW_T_LEAD_S = 0              -- the lead, s: arm 0 s of the three-arm lead sweep (lighthouse handback p-d706-car23-B section 11)
+---
+> local YAW_T_LEAD_S = 0.20           -- the lead, s: arm 0.20 s of the three-arm lead sweep (lighthouse handback p-d706-car23-B section 11)
+== diff -r ../../run23c/cars/car23c car23d-010
+diff -r ../../run23c/cars/car23c/<car folder>/data/script_opponent.lua car23d-010/<car folder>/data/script_opponent.lua
+626c626
+< local YAW_T_LEAD_S = 0.48           -- the lead, s: the lag sum on E's car23b record (section 9.2 P1: dead time 0.03 + yaw 0.16 + course 0.29 s)
+---
+> local YAW_T_LEAD_S = 0.10           -- the lead, s: arm 0.10 s of the three-arm lead sweep (lighthouse handback p-d706-car23-B section 11)
