@@ -1,0 +1,4 @@
+P1: 17 passes, rows 150-345, 4046 samples at 0.01 s
+P1 yaw:    k 1.02 (free 1.020), dead time d 0.03 s, lag T_y 0.16 s; RMS 0.134 rad/s (yaw about 0: 0.677; the passes' spread about their median by row: 0.013)
+P1 course: tau_c 0.29 s; RMS 0.133 rad/s (course = yaw: 0.287; spread 0.012)
+P1 lag sum d + T_y + tau_c = 0.48 s (the model's: 0 + 0.08 + 0.26 = 0.34 s)
