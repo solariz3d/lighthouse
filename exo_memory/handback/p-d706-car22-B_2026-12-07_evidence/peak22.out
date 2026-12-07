@@ -1,0 +1,10 @@
+FRONT and REAR equal: FRICTION_LIMIT_ANGLE yes, FALLOFF_LEVEL yes, FALLOFF_SPEED yes, DY_CURVE yes, DX_CURVE yes, COMBINED_FACTOR yes
+FRONT DY_CURVE is tire_lat_curve.lut: yes; FRONT DX_CURVE is tire_long_curve.lut: yes
+car21 ground frames (car 1, 209 = 1, all four loaded): 150395
+km/h | rho at mid-band (car22 command factor) | frames | past his front peak: car21 mapping | car22 mapping (x rho)
+20-80 | 0.06 | 141 | 19.1% | 0.0%
+80-150 | 0.14 | 417 | 0.0% | 0.0%
+150-250 | 0.25 | 13817 | 66.9% | 2.9%
+250-320 | 0.38 | 52535 | 51.4% | 3.2%
+320-400 | 0.49 | 49982 | 23.2% | 1.0%
+400-500 | 0.63 | 30286 | 5.5% | 0.5%
