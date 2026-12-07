@@ -1765,4 +1765,55 @@ car are BYTE-EQUAL, and no acs.exe was left running.
 
 They print numbers, rows and collision depths, and no position. The track's files are read in place, read-only.
 
-NEXT: librarian reads §21 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair routes the mechanism to the AI car's law when the librarian has read §21
+## 22. car11 on D, timed (the chair's 14:47:09Z and 14:55:10Z): A §5's control reads "the physics version"
+
+The record is `e-d706\p1\car11\rec`, car 1, the AI car (car 0 is his, parked). E's checks:
+- the car is exactly its sha list: "146 files, 146 listed; EQUAL" (3c7bd610…);
+- the restore reads SAME / SAME;
+- his track is BYTE-EQUAL;
+- no acs.exe was left running;
+- exit 0.
+
+**Laps** (`lap11.js` → `lap_c11_D.out`, `cmp11.js` → `cmp_c11.out`; the timed laps are lap 2 on, with no pit frames):
+
+| run | timed laps, s | mean | spread |
+|---|---|---|---|
+| **car11 on D** (this run) | **99.475, 99.280, 99.392** | **99.382** | 0.195 |
+| car11 on L (run 11, from lib-l310) | 99.642, 99.787, 99.514, 99.590 | 99.633 (A: 99.616) | 0.273 |
+| car19f on D (E §32) | 100.082, 99.817 | 99.950 | 0.265 |
+
+- Laps 1 and 2 (189.954 s and 194.993 s) carry pit frames and put-back steps. They are not timed and I did not read them.
+- Against the times the chair named:
+  - car11 on L, 99.5 s: −0.1 s;
+  - car16, 100.8 s: −1.4 s;
+  - **his 88.5 s: +10.9 s (+12.3 %).**
+
+**A's §5 reading: ~99.6 means the physics version; ~99.95 means the machine or the track copy.**
+- **Ruled: the physics version.** car11 laps 99.28-99.48 on D. That is no slower than on L (0.25 s faster), and 0.34-0.80 s under
+  car19f's 99.817-100.082, outside A's 0.2 s window.
+- So D's machine and track copy do not cost car11 the 0.578 s.
+- A's falsifier ("laps within 0.2 s of car19f's 99.817-100.082") is not met.
+- By section, car11's D run matches its L run within ±0.07 s everywhere. Its whole difference from car19f is car19f's own:
+
+| | car11 on L | car11 on D | car19f on D | car19f − car11 on L |
+|---|---|---|---|---|
+| on the ground (20 sections) | 95.157 | 94.925 | 95.739 | **+0.582** (A: +0.578) |
+| the jump and the run-out (sections 14-15) | 4.471 | 4.450 | 4.203 | **−0.268** (A: −0.252) |
+
+- car19f's largest ground losses are S2 (rows 200-1650) +0.201, section 17 (rows 6250-6800) +0.149, section 10 (rows 4050-4450)
+  +0.105 and section 8 (rows 3450-3700) +0.101. My section edges are C's, not A's pieces, hence the 0.004 s and 0.016 s differences.
+- inferred: the 0.578 s lives in car19f's physics, the v0.12.0 car files, against car11's head. The driver is not the cause (A §1)
+  and the machine is not the cause (this run).
+
+**Against his 88.5 s, by section: not read.** His whole TH lap is not on D:
+- his speed by row (`his_by_row.json`) and his lap file are on L only (L292);
+- his recorder files here are short practice runs;
+- his one replay is not a whole lap.
+
+On D, car11 is 10.9 s slower than him over the lap. Where that time goes needs his lap on D, or L runs `lap11.js` against
+`his_by_row.json`.
+
+Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`): `lap11.js`, `cmp11.js`, `lap_c11_D.out`, `lap_c19f_D.out`, `lap_run11_L.out`,
+`cmp_c11.out`. They print lap and section times and rows, and no position.
+
+NEXT: librarian reads §22 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair rules A §5's reading (the physics version) into car21 when the librarian has read §22
