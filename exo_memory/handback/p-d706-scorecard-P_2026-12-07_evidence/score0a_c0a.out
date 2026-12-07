@@ -1,0 +1,16 @@
+car 0: the A lines (150194 A, 3555 S); 150194 frames, t 0.000-360.000, median dt 2.00 ms
+channels not finite: 203 0, 204 0, 206 0, 207 0, 209 0, vdir 0 of 150194
+209 frames: 1: 144052, 2: 6142
+
+landings (passes over row 5502): 0
+R1 met on 0 of 0 landings; R2 on the road through 5900 on 0 of 0; premise falsifier (R1 at the bound) on 0
+
+R5: no frame qualifies (ground, 150-300 km/h, 203 steady 0.3 s, |203| >= 0.01)
+
+R6: above 100 km/h, max |203| 0.430; 0 frames over 0.5; sign flips between them 0 -> green; on 209 = 1 frames only: 0 over 0.5, 0 flips
+
+R7: the green at t 10.381, row 9620.1, 206 52.422; within 6 m: t 337.652 (+327.27 s), row 9599.6, 58 km/h; collision events in green + 20 s: 1138 (+2.69 s depth=0.032; +2.70 s depth=0.029; +2.71 s depth=0.006; +2.74 s depth=0.006; +2.75 s depth=0.006; +2.80 s depth=0.004) -> RED or read
+
+R8: lap events of car 0: none
+  flying laps (lap 2 on): none
+events of car 0: spawn 1, no_input 1, pad_input 133, focus 1, stall 1, stall_end 1, collision 10726, takeoff 55, pad_input_end 133, landing 54

@@ -1,0 +1,93 @@
+col0 = G#200 (his TH folder, data.acd unpacked): 76 files; ui_car.json version 0.12.0
+col1 = car11 (lib-l310 car11.tgz): 107 files; ui_car.json version 0.13.0
+col2 = G#201 (emulate best match): 83 files; ui_car.json version 0.12.0
+col3 = AI copy car19f (E): 83 files; ui_car.json version 0.13.0
+col4 = B's car21 source: 82 files; ui_car.json version 0.13.0
+
+files that are NOT equal in all five (a letter per column: same letter = same bytes, - = absent):
+  aero.ini                       A B A A A   d525fc7aff7a7546 4f9482d30a92b2c7 d525fc7aff7a7546 d525fc7aff7a7546 d525fc7aff7a7546
+  bs_100k.lut                    - A - - -   - 2fb9ffe8ebe3da3b - - -
+  bs_175k.lut                    - A - - -   - 6d49ee9f3739d4c5 - - -
+  bs_250k.lut                    - A - - -   - 3f23eecad5891e68 - - -
+  bs_325k.lut                    - A - - -   - 1f4196b988858ef0 - - -
+  bs_400k.lut                    - A - - -   - 329272d76c9f9916 - - -
+  bumpstops.ini                  - A - - -   - 769f96658e9cf24c - - -
+  car.ini                        A B C B B   74038874b713fe1d 63d53008ae87e220 891b363103da4cab 63d53008ae87e220 63d53008ae87e220
+  car_config.lua                 A B C A A   36c4604530855aba 404cd8a68b80b6fa 5e89eca3d3083fec 36c4604530855aba 36c4604530855aba
+  ctrl_camber_lf.ini             - A - - -   - e915eb8753466faa - - -
+  ctrl_camber_lr.ini             - A - - -   - bf99522f4b6068c3 - - -
+  ctrl_camber_rf.ini             - A - - -   - d6842f5d451e15ee - - -
+  ctrl_camber_rr.ini             - A - - -   - f445a4459f69cc0b - - -
+  ctrl_susp_height_lf.ini        - A - - -   - 566c17575e2e6f5d - - -
+  ctrl_susp_height_lr.ini        - A - - -   - 8f7b5642b8e8edd6 - - -
+  ctrl_susp_height_rf.ini        - A - - -   - 37c244f366713a9c - - -
+  ctrl_susp_height_rr.ini        - A - - -   - 63ecd921bcf01455 - - -
+  ctrl_susp_lf.ini               A - A A A   a6abee98e3c3b5c4 - a6abee98e3c3b5c4 a6abee98e3c3b5c4 a6abee98e3c3b5c4
+  ctrl_susp_lr.ini               A - A A A   a6abee98e3c3b5c4 - a6abee98e3c3b5c4 a6abee98e3c3b5c4 a6abee98e3c3b5c4
+  ctrl_susp_rf.ini               A - A A A   a6abee98e3c3b5c4 - a6abee98e3c3b5c4 a6abee98e3c3b5c4 a6abee98e3c3b5c4
+  ctrl_susp_rr.ini               A - A A A   a6abee98e3c3b5c4 - a6abee98e3c3b5c4 a6abee98e3c3b5c4 a6abee98e3c3b5c4
+  damp_fast_0.lut                - A - - -   - 3d6bb8a649836358 - - -
+  damp_fast_30.lut               - A - - -   - cd9d4ae86feef8e1 - - -
+  damp_slow_0.lut                - A - - -   - 0e5f533fac59f9f1 - - -
+  damp_slow_30.lut               - A - - -   - 9721a51296404bec - - -
+  dampers.ini                    - A - - -   - 287552209f84553c - - -
+  file#43                        A - A - -   374708fff7719dd5 - 374708fff7719dd5 - -
+  drivetrain.ini                 A B A A A   83f5adf470d698da 0503c4af31ff9959 83f5adf470d698da 83f5adf470d698da 83f5adf470d698da
+  fin_AOA_CD.lut                 A B A A A   6becd439308412c9 2f492d003eb4a8e9 6becd439308412c9 6becd439308412c9 6becd439308412c9
+  fin_AOA_CL.lut                 A B A A A   e855e43fcc9fef5e 17b414f2f05bf4c2 e855e43fcc9fef5e e855e43fcc9fef5e e855e43fcc9fef5e
+  lods.ini                       A B A B B   3d197875769ebc7a 49b98336f211e120 3d197875769ebc7a 49b98336f211e120 49b98336f211e120
+  pid_v1.lua                     - A - A A   - abf87287314de699 - abf87287314de699 abf87287314de699
+  pid_v2.lua                     - A - A A   - dd1481573495879b - dd1481573495879b dd1481573495879b
+  power.lut                      A B C A A   fd50f32bd90e896c cb7b976ce8e285cd 48bc4ae3611e238b fd50f32bd90e896c fd50f32bd90e896c
+  power_alt.lut                  - - A - -   - - fd50f32bd90e896c - -
+  script.lua                     A B C D D   9dd5504be0da2e6f 510efe83435a55cb 1df19146ef414cea ad4be5e5e5ed6807 ad4be5e5e5ed6807
+  script_acConnection.lua        A - A A A   8e2807f53a09c735 - 8e2807f53a09c735 8e2807f53a09c735 8e2807f53a09c735
+  file#66                        - A - - -   - 3e3a070bcfa96c9d - - -
+  script_controls.lua            A B C A A   ec580f4c59684e5f 1ecf85b515d72fde f814f30c73a67c70 ec580f4c59684e5f ec580f4c59684e5f
+  script_customDrivetrain.lua    A B A A A   b9480183e4a76ba4 519d0b552b5d8222 b9480183e4a76ba4 b9480183e4a76ba4 b9480183e4a76ba4
+  script_fadec.lua               A B A A A   f8929ad9c82a54e7 c81025a9fb64facd f8929ad9c82a54e7 f8929ad9c82a54e7 f8929ad9c82a54e7
+  script_helpers.lua             A B A A A   0dc1fddf8f1f061b bcc19240f91d11d0 0dc1fddf8f1f061b 0dc1fddf8f1f061b 0dc1fddf8f1f061b
+  script_jumpjack.lua            A B A A A   92bda09c3f56340d 2adad5b472be236d 92bda09c3f56340d 92bda09c3f56340d 92bda09c3f56340d
+  script_opponent.lua            - A - B B   - 34d5db31018676c9 - e366bccfefd4a724 e366bccfefd4a724
+  script_perfTracker.lua         A B A A A   fb2466d646dad1ae 458aeeb7e6ad96c3 fb2466d646dad1ae fb2466d646dad1ae fb2466d646dad1ae
+  script_physics.lua             A B A A A   6abd88a651fa24a3 0258cb94a7c39098 6abd88a651fa24a3 6abd88a651fa24a3 6abd88a651fa24a3
+  script_pid.lua                 A - A A A   00de4e1539e797d2 - 00de4e1539e797d2 00de4e1539e797d2 00de4e1539e797d2
+  script_sharedData.lua          A - A A A   9062b7934c78911a - 9062b7934c78911a 9062b7934c78911a 9062b7934c78911a
+  script_state.lua               A B C A A   d7ec40d0f39991f1 a61642e30609f837 fac4d28054697808 d7ec40d0f39991f1 d7ec40d0f39991f1
+  script_telemetry.lua           - A - - -   - 41438fa01a7262d5 - - -
+  script_threesixtyctrlr.lua     A B A A A   329259b26aa7d068 8dd930bb822be185 329259b26aa7d068 329259b26aa7d068 329259b26aa7d068
+  script_turbojet.lua            A B C A A   35d93a5abbf097df b49e03d68b332cb5 d2b4af38e8355f53 35d93a5abbf097df 35d93a5abbf097df
+  script_turboshaft.lua          A B A A A   95d5e32df2b02113 452d8557205854a4 95d5e32df2b02113 95d5e32df2b02113 95d5e32df2b02113
+  script_turbothruster.lua       - A - - -   - dab01c4b6db0df84 - - -
+  script_wheelsteerctrlr.lua     A B C A A   11faaee4b20333e8 d742368902685799 8f98b9ab1e186ced 11faaee4b20333e8 11faaee4b20333e8
+  file#84                        - A - - -   - 137475e339b0e123 - - -
+  script_wheelsteerctrlr_v2.lua  - A - - -   - b6d424197b7ea0bc - - -
+  setup.ini                      A B C D D   194e6b4f2e93fba8 af353fb4c58b8550 faa1df008361e248 a411d19aa0215e68 a411d19aa0215e68
+  setup_clutch_mode.lut          - A B - -   - f7ac581eca6c21ba efe3e1d7de69705e - -
+  setup_control_type.lut         - A B - -   - 10e942b8e2dbb879 6fab6992f55f758f - -
+  setup_ffb_mode.lut             - A B - -   - 650a99ed6a28371f d05b94207423c90c - -
+  setup_power_curve.lut          - - A - -   - - dc821e08d01217b6 - -
+  setup_right_stick_axis.lut     - A B - -   - b1f3f08bd7745220 84a366c12ca1304b - -
+  setup_steer_input_mode.lut     - A B - -   - 13fdd3397b37fa85 9c5e58d162d210a6 - -
+  steer_ctrlr_models.lut         - A - - -   - 5b04ca02cb312035 - - -
+  suspensions.ini                A B C A A   db38f7d1627ee668 9ccc21fa342a468b 1bbd6e1ce14f81ba db38f7d1627ee668 db38f7d1627ee668
+  file#100                       - A - B B   - 81e1d3ae4d4607a1 - e1735108444f7d28 e1735108444f7d28
+  file#101                       - A - - -   - bd3dacb39a13c1fb - - -
+  file#102                       - A - A A   - 56560281d85a8d52 - 56560281d85a8d52 56560281d85a8d52
+  file#103                       - A - A A   - 7cee1dc3f0399600 - 7cee1dc3f0399600 7cee1dc3f0399600
+  file#104                       - A - A -   - 058904c9e367d770 - 058904c9e367d770 -
+  file#105                       - A - A A   - 9f62ade547afb38d - 9f62ade547afb38d 9f62ade547afb38d
+  tire_temp_curve.lut            A B A A A   a24e6b110b357042 e38dbba23fe4e383 a24e6b110b357042 a24e6b110b357042 a24e6b110b357042
+  tire_wear_curve.lut            A B A A A   e60bb7534392148a 38c2a1c5ad5b1e42 e60bb7534392148a e60bb7534392148a e60bb7534392148a
+
+equal in all five: 43 of 117
+col0 vs col1: 43 of 68 shared files equal; differ: aero.ini, car.ini, car_config.lua, drivetrain.ini, fin_AOA_CD.lut, fin_AOA_CL.lut, lods.ini, power.lut, script.lua, script_controls.lua, script_customDrivetrain.lua, script_fadec.lua, script_helpers.lua, script_jumpjack.lua, script_perfTracker.lua, script_physics.lua, script_state.lua, script_threesixtyctrlr.lua, script_turbojet.lua, script_turboshaft.lua, script_wheelsteerctrlr.lua, setup.ini, suspensions.ini, tire_temp_curve.lut, tire_wear_curve.lut
+col0 vs col2: 66 of 76 shared files equal; differ: car.ini, car_config.lua, power.lut, script.lua, script_controls.lua, script_state.lua, script_turbojet.lua, script_wheelsteerctrlr.lua, setup.ini, suspensions.ini
+col0 vs col3: 71 of 75 shared files equal; differ: car.ini, lods.ini, script.lua, setup.ini
+col0 vs col4: 71 of 75 shared files equal; differ: car.ini, lods.ini, script.lua, setup.ini
+col1 vs col2: 43 of 73 shared files equal; differ: aero.ini, car.ini, car_config.lua, drivetrain.ini, fin_AOA_CD.lut, fin_AOA_CL.lut, lods.ini, power.lut, script.lua, script_controls.lua, script_customDrivetrain.lua, script_fadec.lua, script_helpers.lua, script_jumpjack.lua, script_perfTracker.lua, script_physics.lua, script_state.lua, script_threesixtyctrlr.lua, script_turbojet.lua, script_turboshaft.lua, script_wheelsteerctrlr.lua, setup.ini, setup_clutch_mode.lut, setup_control_type.lut, setup_ffb_mode.lut, setup_right_stick_axis.lut, setup_steer_input_mode.lut, suspensions.ini, tire_temp_curve.lut, tire_wear_curve.lut
+col1 vs col3: 51 of 76 shared files equal; differ: aero.ini, car_config.lua, drivetrain.ini, fin_AOA_CD.lut, fin_AOA_CL.lut, power.lut, script.lua, script_controls.lua, script_customDrivetrain.lua, script_fadec.lua, script_helpers.lua, script_jumpjack.lua, script_opponent.lua, script_perfTracker.lua, script_physics.lua, script_state.lua, script_threesixtyctrlr.lua, script_turbojet.lua, script_turboshaft.lua, script_wheelsteerctrlr.lua, setup.ini, suspensions.ini, file#100, tire_temp_curve.lut, tire_wear_curve.lut
+col1 vs col4: 50 of 75 shared files equal; differ: aero.ini, car_config.lua, drivetrain.ini, fin_AOA_CD.lut, fin_AOA_CL.lut, power.lut, script.lua, script_controls.lua, script_customDrivetrain.lua, script_fadec.lua, script_helpers.lua, script_jumpjack.lua, script_opponent.lua, script_perfTracker.lua, script_physics.lua, script_state.lua, script_threesixtyctrlr.lua, script_turbojet.lua, script_turboshaft.lua, script_wheelsteerctrlr.lua, setup.ini, suspensions.ini, file#100, tire_temp_curve.lut, tire_wear_curve.lut
+col2 vs col3: 64 of 75 shared files equal; differ: car.ini, car_config.lua, lods.ini, power.lut, script.lua, script_controls.lua, script_state.lua, script_turbojet.lua, script_wheelsteerctrlr.lua, setup.ini, suspensions.ini
+col2 vs col4: 64 of 75 shared files equal; differ: car.ini, car_config.lua, lods.ini, power.lut, script.lua, script_controls.lua, script_state.lua, script_turbojet.lua, script_wheelsteerctrlr.lua, setup.ini, suspensions.ini
+col3 vs col4: 82 of 82 shared files equal; differ: none

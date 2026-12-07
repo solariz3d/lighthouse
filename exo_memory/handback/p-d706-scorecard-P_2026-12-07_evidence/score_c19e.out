@@ -1,0 +1,24 @@
+record: 74278 frames of car 1, t 0.000-319.274; passes over row 5502: 3
+
+pass 1: touchdown t 73.377, row 5506.9, 456 km/h; the window from t 73.372 to 75.372
+  bar: ON THE ROAD through row 5900 (t 78.054, +4.68 s, 299 km/h, -0.04 m off the line)
+  R10 to 5655: max |slip| 4.0; to 5700: 4.0; none over 15 to row 5700
+  at the window's end: row 5739.0, |slip| 22.4, 209 = 1, 214 = 1, 203 0.153
+  slide row (no |slip| over 15 within 0.7 s of the window's end, B's scope): the window's: already 22.4 at the end, not scored as the rejoin's
+  214 ends: t 75.541, +0.169 s from the window's end, row 5753.3, 209 = 1; 209 = 1 through the end + 0.5 s: yes -> green
+
+pass 2: touchdown t 174.089, row 5508.8, 453 km/h; the window from t 174.083 to 176.083
+  bar: ON THE ROAD through row 5900 (t 178.792, +4.70 s, 298 km/h, -0.05 m off the line)
+  R10 to 5655: max |slip| 7.3; to 5700: 7.3; none over 15 to row 5700
+  at the window's end: row 5738.1, |slip| 22.1, 209 = 1, 214 = 1, 203 0.150
+  slide row (no |slip| over 15 within 0.7 s of the window's end, B's scope): the window's: already 22.1 at the end, not scored as the rejoin's
+  214 ends: t 176.231, +0.148 s from the window's end, row 5750.5, 209 = 1; 209 = 1 through the end + 0.5 s: yes -> green
+
+pass 3: touchdown t 274.691, row 5505.7, 453 km/h; the window from t 274.688 to 276.688
+  bar: ON THE ROAD through row 5900 (t 279.391, +4.70 s, 302 km/h, -0.04 m off the line)
+  R10 to 5655: max |slip| 8.5; to 5700: 8.5; none over 15 to row 5700
+  at the window's end: row 5735.5, |slip| 18.7, 209 = 1, 214 = 1, 203 0.111
+  slide row (no |slip| over 15 within 0.7 s of the window's end, B's scope): the window's: already 18.7 at the end, not scored as the rejoin's
+  214 ends: t 276.825, +0.137 s from the window's end, row 5747.3, 209 = 1; 209 = 1 through the end + 0.5 s: yes -> green
+
+bar: on the road through row 5900 on 3 of 3 passes read

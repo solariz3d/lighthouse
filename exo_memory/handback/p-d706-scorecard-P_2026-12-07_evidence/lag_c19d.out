@@ -1,0 +1,16 @@
+car19d:
+LAG 72.85-74.8: 302 frames, 214 on 100%, mode 1; |law16 - 203| p50 0.085 max 0.522, mean 0.119; 203 fits the law best 0.48 s late (mean |diff| 0.106); 203 fastest change 0.054 per 0.1 s
+LAG 74.81-75.48: 97 frames, 214 on 100%, mode 1; |law16 - 203| p50 0.546 max 1.146, mean 0.591; 203 fits the law best 1.17 s late (mean |diff| 0.061); 203 fastest change 0.054 per 0.1 s
+LAG 46-52: 1507 frames, 214 on 0%, mode 1; |law16 - 203| p50 0.019 max 0.160, mean 0.035; 203 fits the law best 0.01 s late (mean |diff| 0.034); 203 fastest change 0.132 per 0.1 s
+LAG 98-99: 180 frames, 214 on 0%, mode 1; |law16 - 203| p50 0.001 max 0.059, mean 0.002; 203 fits the law best 0.00 s late (mean |diff| 0.002); 203 fastest change 0.074 per 0.1 s
+LAG 16-30: 3252 frames, 214 on 0%, mode 1; |law16 - 203| p50 0.014 max 0.438, mean 0.032; 203 fits the law best 0.01 s late (mean |diff| 0.032); 203 fastest change 0.156 per 0.1 s
+car19:
+LAG 74.8-76.05: 575 frames, 214 on 100%, mode 1; |law16 - 203| p50 0.998 max 1.001, mean 0.820; 203 fits the law best 1.50 s late (mean |diff| 0.042); 203 fastest change 0.000 per 0.1 s
+LAG 76.06-76.75: 387 frames, 214 on 100%, mode 1; |law16 - 203| p50 0.864 max 1.305, mean 0.843; 203 fits the law best 1.50 s late (mean |diff| 0.221); 203 fastest change 0.052 per 0.1 s
+LAG 76.76-76.84: 50 frames, 214 on 100%, mode 1; |law16 - 203| p50 1.153 max 1.261, mean 1.193; 203 fits the law best 0.19 s late (mean |diff| 0.315); 203 fastest change 0.000 per 0.1 s
+LAG 46-52: 2370 frames, 214 on 0%, mode 1; |law16 - 203| p50 0.012 max 0.084, mean 0.016; 203 fits the law best 0.00 s late (mean |diff| 0.016); 203 fastest change 0.125 per 0.1 s
+LAG 16-30: 6448 frames, 214 on 0%, mode 6/1; |law16 - 203| p50 0.013 max 1.101, mean 0.069; 203 fits the law best 0.00 s late (mean |diff| 0.069); 203 fastest change 0.166 per 0.1 s
+car19d lap 2 start:
+LAG 97-97.99: 343 frames, 214 on 100%, mode 6/1; |law16 - 203| p50 0.219 max 0.548, mean 0.266; 203 fits the law best 0.31 s late (mean |diff| 0.203); 203 fastest change 0.360 per 0.1 s
+car19 lap 2 start:
+LAG 101.5-102.83: 550 frames, 214 on 100%, mode 1; |law16 - 203| p50 0.294 max 0.667, mean 0.311; 203 fits the law best 0.00 s late (mean |diff| 0.311); 203 fastest change 0.053 per 0.1 s

@@ -1,0 +1,11 @@
+LAG 73.37-75.37: 513 frames, 214 on 100%, mode 1; |law16 - 203| p50 0.202 max 0.858, mean 0.246; 203 fits the law best 1.50 s late (mean |diff| 0.186); 203 fastest change 0.053 per 0.1 s
+LAG 75.37-75.54: 44 frames, 214 on 100%, mode 1; |law16 - 203| p50 0.433 max 0.800, mean 0.410; 203 fits the law best 0.44 s late (mean |diff| 0.140); 203 fastest change 0.420 per 0.1 s
+LAG 75.55-77: 369 frames, 214 on 0%, mode 1; |law16 - 203| p50 0.220 max 0.560, mean 0.243; 203 fits the law best 0.05 s late (mean |diff| 0.218); 203 fastest change 0.655 per 0.1 s
+LAG 174.08-176.08: 661 frames, 214 on 100%, mode 1; |law16 - 203| p50 0.056 max 0.683, mean 0.129; 203 fits the law best 0.43 s late (mean |diff| 0.078); 203 fastest change 0.052 per 0.1 s
+LAG 176.08-176.23: 48 frames, 214 on 100%, mode 1; |law16 - 203| p50 0.269 max 0.649, mean 0.296; 203 fits the law best 0.44 s late (mean |diff| 0.127); 203 fastest change 0.408 per 0.1 s
+LAG 176.24-177.7: 460 frames, 214 on 0%, mode 1; |law16 - 203| p50 0.231 max 0.480, mean 0.247; 203 fits the law best 0.06 s late (mean |diff| 0.223); 203 fastest change 0.537 per 0.1 s
+LAG 274.69-276.69: 527 frames, 214 on 100%, mode 1; |law16 - 203| p50 0.097 max 0.540, mean 0.131; 203 fits the law best 0.48 s late (mean |diff| 0.112); 203 fastest change 0.053 per 0.1 s
+LAG 276.69-276.82: 34 frames, 214 on 100%, mode 1; |law16 - 203| p50 0.213 max 0.505, mean 0.232; 203 fits the law best 0.20 s late (mean |diff| 0.108); 203 fastest change 0.420 per 0.1 s
+LAG 276.83-278.3: 378 frames, 214 on 0%, mode 1; |law16 - 203| p50 0.216 max 0.407, mean 0.219; 203 fits the law best 0.07 s late (mean |diff| 0.190); 203 fastest change 0.419 per 0.1 s
+LAG 16-30: 3344 frames, 214 on 0%, mode 6/1; |law16 - 203| p50 0.012 max 0.442, mean 0.022; 203 fits the law best 0.01 s late (mean |diff| 0.022); 203 fastest change 0.157 per 0.1 s
+LAG 46-52: 1201 frames, 214 on 0%, mode 1; |law16 - 203| p50 0.018 max 0.165, mean 0.029; 203 fits the law best 0.06 s late (mean |diff| 0.029); 203 fastest change 0.141 per 0.1 s

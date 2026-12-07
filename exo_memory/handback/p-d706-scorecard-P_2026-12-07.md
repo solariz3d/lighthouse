@@ -1,0 +1,1898 @@
+# D706 scorecard, written before any crossed run: pane P, machine D, the non-author scorer (2026-12-07)
+
+The chair's orders of 2026-12-07T07:32:33Z (the scorecard) and 07:38:07Z (B rewrites §19.7's readers on D, P reads them against
+§19.7's text; D readers over E's 81 columns for the shared columns). Packet `loop/packet_d706_th_jump_2026-12-07.md` (room
+2fb805b96), the librarian's "01:3x" (his word 01:31, the 2 x 2). TIER: check it. When the first order came I was idle; when the second
+came I was writing the shared reader, nothing in any repo ("stopped at:" on the board). No AC ran; nothing of his was read or written
+beyond the profiles and records named here.
+
+Cells: **T** = L's car16 (the script_opponent route); **M** = D's main (the inp route, law v5u). T/TH, M/TH, T/L-S4 are new runs;
+M/L-S4 is on record (E's v5u run, `e-d700\p1\v5u\rec`, digest list sha256 3b1c79eb9cba591d, E's p-d704-runs-E §5).
+
+## 1. How every cell is read: one reader, one rule for both drivers
+
+- **The shared columns** come from one reader, `card706.js` in this hand-back's evidence folder (sha256 **7dc6f4bfd1440781**), run as
+  `node card706.js <the run's rec folder> <the track's profile csv>`. It reads car 1's every-frame (A) lines and prints no positions:
+  only profile rows, distances and heights against the line, speeds, angles and times.
+- **The line and its rows are the track's profile, the same for both drivers on a track**: TH l302's, sha256 38b6d6f87e981a5d
+  (9,629 rows); L-S4's, sha256 bbe7c148252b4aff (10,534 rows). Each frame gets the nearest profile row and the horizontal distance to
+  the line by the reader's own projection. The drivers' own published rows (p205) are not used, so neither driver is read by its own
+  ruler.
+- **A jump is the profile's own air rows** (5 rows or more): the lip is the row before them, the landing's top the row after. TH has
+  one (air rows 5323-5501: lip 5322, top 5502, §19.7's top). L-S4 has five (688-797, the gap jump A read in p-d705-688-A, then
+  2399-2550, 5808-5904, 6674-6753, 10164-10236). Both drivers find their lips from that column (E's step 0 §2 and §4).
+- **A wheel is off the ground only when its loadK is 0.001 or less AND its suspension is at full droop (st ≤ 0.012 m).**
+  - checked: loadK alone reads 0.000 on the road on M's car. In the v5u record at t 16.78-17.96 all four lk read 0.000 while st reads
+    0.10-0.19 m, the slip ratios are live and the ground reads −0.2. That is the harness's takeoff misfire D702 §6 named.
+  - E's hopmap uses the same droop line (DROOP 0.012). Both columns are in both routes' records.
+- **The run** starts at the harness's `started` event. **A put-back** is the car moving more than 20 m between two frames under
+  0.25 s apart, more than 1.0 s after the start (the harness's own MOVE_CAR1 placement happens at the start). **The first off** is the car more than 15 m from the line, or all four wheels off for more than 0.5 s outside a flight
+  over a profile jump; its row is the first frame of that stretch.
+- **Sections** are whole 1,000-row blocks of the profile (s0 = rows 0-999, ...), the same on every cell of a track.
+
+## 2. The columns, the same for every cell
+
+| # | column | read from |
+|---|---|---|
+| C1 | end of the run | the harness's `end` event (reason, t) |
+| C2 | laps completed; each lap s; best lap s; lap 2 s | the harness's `lap` events (`ms=`), car 1 |
+| C3 | distance before first off, m (row to row, why, km/h) | §1's first-off rule |
+| C4 | distance reached on the first pass, m | rows driven from the pass's start to the furthest row before the first off |
+| C5 | put-backs (rows) | §1 |
+| C6 | stalls after the start; collision events | the harness's `stall` and `collision` events |
+| C7 | worst slide \|beta\| (deg, row), first pass | \|vdir − hdg\| on frames with 2+ wheels on the ground, over 50 km/h |
+| C8 | front lock frames, first pass | a front on the ground with its slip ratio ≤ −0.30 (E's D704 threshold), over 50 km/h |
+| C9 | per jump pass: take-off km/h and row; flight s; first wheel on the ground, row and m past the landing's top; on the landing or short of the top (the face or the edge); km/h lost in the 1.0 s after; max \|roll\| in the 2.0 s after (TUMBLE over 90°); collider frames in the 0.2 s after | the flight = the all-four-off stretch whose first frame lies from 40 rows before a profile lip to its last air row |
+| C10 | profile jumps passed with no flight read; profile jumps not reached on the first pass | the profile's jumps against C4 |
+| C11 | per section: peak distance to the line (m); median km/h against the profile's speed_kmh on ground frames | first pass, before the first off |
+
+**What a route can't produce, and why:**
+- **None of C1-C11 is route-bound.** All four cells run under D's harness and its 81 columns (E's step 0 §2): both drivers write
+  lk, st, roll, hdg, vdir, kmh, coll and the events, and D's harness records the slip ratios (C8) for every car, not only M.
+- **C8 cannot be read from L's older records** (57 columns, no slip ratio). That matters only for comparisons with L's runs, not for
+  these four cells.
+- **C11's km/h is against the profile's speed_kmh, the plan each profile asks, not his own driving.** No lap of his own driving, row
+  by row, is on D for either track. His landing recording covers TH's jump only, and that is A's read (packet step 4). TH's profile is
+  l302's capped one; L-S4's is his driven-lips profile. The column compares drivers on one track; across tracks it compares plans.
+- **Not in the card, by route:** car16's override (c12) and its CSP "override aim" lines exist only on T (§19.7 row 9). The law's
+  p211/p212 exist only on M. Each driver's mode (p209) means different things in the two drivers, so it is not compared. car16's
+  turbine damage and heat (c18-c22) and heave are not in D's record (E §2) and no column needs them.
+
+## 3. The first row: M/L-S4, from the record on disk
+
+`node card706.js C:\consonance-scratch\e-d700\p1\v5u\rec <L-S4 profile>` → `card_v5u.out` (sha256 ee8545e2308b8a00):
+
+| column | M/L-S4 (v5u) |
+|---|---|
+| C1 end | stalled at t 64.03 |
+| C2 laps | 0; no lap time |
+| C3 distance before first off | **781 m** (row 10368 → row 615; all four off 3.47 s, at 302.9 km/h) |
+| C4 distance reached, first pass | 781 m (row 615) |
+| C5 put-backs | 0 (the start's MOVE_CAR1 placement, at the `started` moment, is not one) |
+| C6 stalls; collision events | 1; 131 (most after the off) |
+| C7 worst slide | 6.1° at row 63 |
+| C8 front lock frames | 7 of 7,037 ground frames |
+| C9 jump passes | 0: it left the road before the first lip (686) |
+| C10 | jumps not reached: all five |
+| C11 s10 (rows 10000-10533) | peak 0.3 m off the line; median 346.9 km/h under the profile's ask (2,103 frames) |
+| C11 s0 (rows 0-999) | peak 5.6 m; median 441.8 km/h under (5,201 frames) |
+
+- checked against E's hopmap of the same record (p-d704-runs-E §5, `hopmap_v5u.txt`): E has one or more wheels off from row 592,
+  all four off from row 603, and the pass ending 15 m from the line at row 667. My first off is row 615, inside that stretch.
+
+## 4. A check of the shared reader against a registered answer
+
+- `node card706.js` on L's run 15 (car15 on TH, `ls2-run15-rec.tgz` from L's release l310, unpacked in
+  `C:\consonance-scratch\p-d706\x`) → `card_run15.out` (sha256 c33d41de0655e0de). Its jump passes read the first wheel on the ground at
+  **51.7 and 64.7 m past the top**: §19.7 row 1's registered car15 figures, "51.7, 64.7", to the tenth.
+- It also reads both of those passes as TUMBLE (max |roll| 175.0° and 176.8°), as §19.7 row 5's "roll 175-177 (tumble)".
+
+## 5. §19.7, kept whole for T/TH, scored as registered
+
+The registration is `handback/p-l296-landing-B_2026-12-05.md` §19.7 (:2015-2052), unchanged: 9 rows per jump pass, L1-L3 for the
+lap, five unwelcome outcomes in its own words. Every bar below is its bar; the top row is 5502, the profile l302's (38b6d6f87e981a5d).
+
+### 5.1 The readers, and my read of each against §19.7's text (non-author)
+
+B's four, rewritten on D from §19.7's text (`handback/p-d706-readers-B_2026-12-07.md`, commit 5c1d3e2da, accepted by the librarian
+in 733bdc0fc), and my two for the rows B left to E and P. B's readers were not yet on origin/main when this was committed (5c1d3e2da is in the
+shared checkout); `row46.js` loads B's `rec706.js` from B's evidence folder beside this one, so it runs once both are in one tree:
+
+| row | reader | sha256 | my read against §19.7's text |
+|---|---|---|---|
+| 1, 2, 3 | B `flt.js` | 3f0edf815dbb60cd | as written: touchdown = the first frame with a wheel loaded after the flight; m past the top by s_m; the height over the line as the car crosses the top; path − deck from the last frame in the air. Row 1's "none before 5500" is read from its printed row. |
+| 5 | B `rollbank.js score` with `road_10_10b_11.json` (9be707d209961b88) | fa77ddd4a68c5cac | as written: +0.2 to +2.0 s, max \|roll − road\| and max \|roll\|; the road table from runs 10, 10b and 11, as §16.4 names. |
+| 7 | B `touches.js` | 2ef0e6d488063c7a | as written: +0.2 to +2.0 s; none over 0.05 s, none with all four unloaded. |
+| 8 | B `hdg075.js` | 2e25c14acddee508 | as written: the heading against the line at the car's row at +0.75 s, wrapped. |
+| all | B `rec706.js` (the shared half) | 0a421e46fce02682 | a pass is a forward crossing of the top; its flight is found walking back, so a landing short of the top reads a touchdown before 5502 (red on row 1, the first unwelcome outcome), as the text wants. |
+| 4, 6 | P `row46.js` (evidence folder) | e055cafd5ead1988 | row 4: frames with all four lk at 0 over +0.2 to +2.0 s; row 6: km/h at +1.5 s. B's passes and touchdowns. |
+
+- **checked, rows 4 and 6 against the registration's own figures:** run 15 reads row 4 **266 and 294** (registered "266-294") and
+  row 6 **292.7 and 328.5** ("293, 328"). Run 14fit reads **0 and 13** ("0, 13") and **220.1 and 151.5** ("220, 151"). So row 4 is
+  scored lk-only, as registered.
+- **One thing found reading them, which changes no score:** loadK reads 0 on the road for this car.
+  - checked (`lkmiss.js`, eabb4482b721f839): all four lk at 0 with every suspension compressed over 0.05 m, over 100 km/h:
+    - run 15: 13,673 of 49,728 frames;
+    - run 11: 42,606 of 159,321 frames;
+    - M's v5u: 3,261 of 33,706.
+  - **It does not move a touchdown.** On all 15 known passes (runs 10b, 11, 14fit, 15), touchdown by lk alone and by lk with droop
+    (st ≤ 0.012 m) read the same row to the tenth. So rows 1, 3, 5, 7 and 8 stand.
+  - **It can count on row 4.** A car on the road with lk misreading would add frames to row 4's count. `row46.js` prints the
+    lk-with-droop count beside the scored one, so a row 4 red that is only the misfire can be seen. It is shown, not scored.
+
+### 5.2 The rows not on any reader
+
+- **Row 9** (the aim's CSP lines; held 0.2-0.9 s; factor 0.80-1.00): read from the run's CSP log copy. The "override aim" lines are
+  counted per flight, with their factor as the line states it. The hold is the record's c12: from the first to the last frame over 0
+  inside the flight. Its unwelcome outcome is read the same way: c12 at 0 through the first 1.0 s of the flight, or no "override aim"
+  line.
+- **L1** (lap 2 completes; no put-back; no stall over 2 s outside the start): the harness's `lap` events; §1's put-back rule; the
+  `stall_end` events' `stalled_s`.
+- **L2** (lap 2 in 92.0-101.5 s): the second `lap` event's `ms`.
+- **L3 cannot be scored on D as registered.** L's P read its 11 sections with `split.js` and its section rows (`p-l296-instruments-P`
+  §12.2). `split.js` is on L only: not in L's release l310, and the `split.js` on D is an older, unrelated tool. L can score L3 from
+  T/TH's record, or the chair routes a rewrite. Until then L3 reads "not scored", never a substitute.
+
+### 5.3 The T/TH score block (filled in §8.3)
+
+| row | bar (§19.7) | pass 1 | pass 2 | pass 3 |
+|---|---|---|---|---|
+| 1 | 0-12 m past the top; none before 5500 | | | |
+| 2 | 0.25-0.75 m | | | |
+| 3 | within ±2° | | | |
+| 4 | ≤ 50 (lk with droop shown) | | | |
+| 5 | ≤ 25° / ≤ 45° | | | |
+| 6 | 330-450 km/h | | | |
+| 7 | none over 0.05 s, none all four unloaded | | | |
+| 8 | ≤ 45° | | | |
+| 9 | both lines every flight; held 0.2-0.9 s; factor 0.80-1.00 | | | |
+| L1 / L2 / L3 | lap 2 clean / 92.0-101.5 s / not scored on D | | | |
+
+## 6. Unwelcome outcome, named (the librarian's "01:32")
+
+"One driver wins one track and loses the other": then neither is "the driver", and the split goes to him with the cells.
+
+## 7. Order and state
+
+- The scorecard is posted on the board naming E with every reader's sha. E launches T/TH on that post.
+- I score each new cell with the readers above, on the record E names, and fill §5.3 and a row of §3's table per cell.
+- For the chair, not mine to change: E's staging line says the T/TH and M/TH launchers have "the idle step gone". The packet
+  says each run goes on his idle gate ("his 5 min idle", standing).
+
+Written by pane P (sibling-372c8abc), machine D.
+
+## 8. T/TH scored (the chair's 08:22:35Z order: score T/TH from the record, §19.7's rows as registered; "not reached", not red)
+
+His words 02:22: he watched it drive off, then freeze in the pits, and closed AC. M on TH is dropped (librarian/2026-12-06.md
+"02:2x"). This is the one score; it is not redone after E's freeze read. E has not yet named the record on the board. I scored the one
+record E's launcher wrote, `e-d706\p1\tth\rec` (9 files, digest list sha256 5f532084e8b10866), with E's CSP log copy `tth-csp.log`
+beside it. If E names a different record, this score is void, not redone.
+
+Outputs, in the evidence folder: `card_tth.out` (card706.js, 7f439651e396165d); `b_tth.out` (B's flt, hdg075, rollbank score,
+touches, then row46.js; c73253be3f061ce5, with one account path replaced by the table's file name); `c12_tth.out` (`c12.js`
+4130e7a9e90d4d53: channel 12 around each takeoff over 400 km/h, and the put-backs).
+
+### 8.1 What the record holds (checked)
+
+- **Car 1 drove two whole laps.** The `lap` events: lap 1 ends at t 188.333 (178.081 s, from the box, with the put-back); lap 2 ends at
+  t 289.141 (**100.814 s**).
+- **The record ends in the air.** The last frame is at t 345.083, at 448.9 km/h, 1.10 s into the fourth flight over the jump (the
+  takeoff at 343.983). There is no `end` event and no frame after that. Car 1's record shows no freeze in the pits. Why the record
+  stops there is E's read.
+- **Passes:** four takeoffs over the jump. Pass 1 (t 71.90) and pass 2 (142.54) are in lap 1, pass 3 (243.25) is in lap 2, and pass 4
+  (343.98) is in lap 3, which the record cuts off.
+- **One put-back**, at t 80.016 (to row 9606), 6.6 s after pass 1's touchdown. No other.
+
+### 8.2 The shared columns, T/TH beside M/L-S4
+
+| column | T/TH (car16-p70) | M/L-S4 (v5u, §3) |
+|---|---|---|
+| C1 end | no end event; the record stops at t 345.08, in flight | stalled at t 64.03 |
+| C2 laps; best; lap 2 | **2**: 178.08 (with the put-back), **100.81**; best 100.81; lap 2 100.81 | 0 |
+| C3 distance before first off | **5661 m** (row 6 → 5667; all four unloaded 4.95 s at 352.8 km/h: pass 1's tumble) | 781 m |
+| C4 reached, first pass | 5661 m (row 5667) | 781 m |
+| C5 put-backs | 1 (t 80.016, row 9606) | 0 |
+| C6 stalls after the start; collision events | 0; 795 | 1; 131 |
+| C7 worst slide | 44.5° at row 5627 (pass 1's landing run-out) | 6.1° at row 63 |
+| C8 front lock frames | 0 of 23,450 | 7 of 7,037 |
+| C9 jump passes | 4 (§8.3); touchdowns 4.2, 7.3, 5.8 m past the top, the 4th not in the record | 0 |
+| C10 | none passed unread; none unreached | all five unreached |
+| C11 offH peak m / median km/h against the profile | s0 5.0 / −313.0; s1 1.2 / −445.4; s2 1.0 / −383.7; s3 1.0 / −562.8; s4 2.4 / −580.6; s5 5.0 / −294.0 | s0 5.6 / −441.8; s10 0.3 / −346.9 |
+
+- C9 per pass (card706): take-off 439.5, 439.5, 439.4 and 439.6 km/h at row 5323-5324; flights 1.47, 1.50 and 1.49 s, the 4th cut
+  at 1.09 s. Km/h lost in 1.0 s: 133.0, 127.2, 131.4. Max |roll| in 2.0 s: **137.9 (TUMBLE)**, 26.0, 24.9. Collider frames in 0.2 s:
+  12, 10, 10.
+- C11 compares drivers on one track. The tracks are different here, so the row says how each driver sits against its own track's
+  plan (§2).
+
+### 8.3 §19.7, scored as registered
+
+| row | bar (§19.7) | pass 1 (t 73.383) | pass 2 (144.047) | pass 3 (244.743) | pass 4 (in flight at the record's end) |
+|---|---|---|---|---|---|
+| 1 | 0-12 m past the top; none before 5500 | 4.2 m (row 5506.2) green | 7.3 m (5509.3) green | 5.8 m (5507.8) green | not reached |
+| 2 | CG 0.25-0.75 m over the line at the top | 0.39 green | 0.38 green | 0.33 green | not reached (the record ends before the top) |
+| 3 | path − deck within ±2° | −1.09 green | −1.74 green | −1.67 green | not reached |
+| 4 | ≤ 50 frames all four unloaded, +0.2..+2.0 s | **116 RED** (109 with droop) | 0 green | 0 green | not reached |
+| 5 | ≤ 25° / ≤ 45° | **153.8 / 137.9 RED** | 10.4 / 26.0 green | 10.4 / 24.9 green | not reached |
+| 6 | 330-450 km/h at +1.5 s | 347.7 green | 374.6 green | 374.0 green | not reached |
+| 7 | none over 0.05 s, none all four unloaded | green (3 touches, +0.10..+0.14 s, none in the window) | green (5, +0.10..+0.13 s) | green (4, +0.09..+0.12 s) | not reached |
+| 8 | ≤ 45° heading off the line at +0.75 s | 24.2 green | 2.3 green | 1.3 green | not reached |
+| 9 | both CSP lines every flight; held 0.2-0.9 s; factor 0.80-1.00 | both; 0.61 s; 0.934 green | both; 0.49 s; 0.939 green | both; 0.72 s; 0.918 green | both; 0.46 s; 0.961 green |
+
+The row 9 lines are the CSP log's four "override aim from" and four "override aim ended" lines, one pair a flight, in order.
+
+**Correction, row 9's hold.** §5.2 (written before the run) said the hold is read from channel 12's first to last frame over 0. That
+is not §19.7's text. Its text is "the aim's CSP lines: … held 0.2-0.9 s", which is the "held" figure the "ended" line prints. Channel
+12 also does not mark the hold. It ramps up on each press and then decays smoothly (pass 1: from 1.000 at t 72.039 to 0.020 by
+72.272). So its first-to-last span includes the decay tail: 1.16, 1.04, 1.24 and 1.02 s (`c12_tth.out`). On those spans row 9 would read red on every pass.
+Row 9 is scored above as §19.7 registers it. This correction came after I saw the run, and the librarian rules on it. Channel 12 is
+over 0 from +0.08 s on every flight, so the "never shows" outcome is not met by either reading.
+
+**The laps:**
+- **L1**, lap 2 completes with no put-back and no stall over 2 s outside the start: **green**. Lap 2 runs t 188.333-289.141; the one
+  put-back (t 80.016) is in lap 1; the one stall (11.0 s) is the start's.
+- **L2**, lap 2 in 92.0-101.5 s: **100.814 s, green**.
+- **L3:** not scored on D (§5.2).
+
+### 8.4 The unwelcome outcomes, §19.7's words
+
+- "meets the face or lands long" (first wheel before row 5500 or past 5525): **not met**. The touchdowns are 5506.2, 5509.3 and 5507.8.
+- "The override never shows": **not met**. Both lines are on every flight, and channel 12 is over 0 from +0.08 s.
+- **"It lands at the top, parallel (rows 1-3 green), and still tumbles or is put back": MET on pass 1.** Rows 1-3 are green
+  (4.2 m, 0.39 m, −1.09°). Then max |roll| reaches 137.9° (at +2.00 s, the end of the window), 116 frames have all four unloaded,
+  and it is put back at t 80.016. Passes 2 and 3 land the same way (rows 1-3 green) and stay green on every row.
+- "The learned factor reads at a clamp (0.70 or 1.10)": **not met** (0.918-0.961).
+- "Lap 2 slower than car14's fit-run 109.188 s with no put-back": **not met** (100.814 s).
+- The librarian's 01:32 (one driver wins one track and loses the other): **not reached**. M on TH is dropped, and T/L-S4 has not run.
+
+**In one line:** car16 on TH landed in the window on all three recorded passes. It tumbled and was put back after the first, then
+ran two clean passes and a 100.8 s lap 2 inside every §19.7 bar. Pass 1 alone carries the red rows (4 and 5) and the third
+unwelcome outcome.
+
+## 9. T/L-S4 scored (the chair's 08:49:33Z order)
+
+The record is `e-d706\p1\tls4\rec` (22 files, digest list sha256 e9235900f4a76e0e), named in E's `p-d706-runs-E` §13. It is read
+with `card706.js` on L-S4's profile (bbe7c148252b4aff), as §1 registers for both drivers on that track. Outputs are in the evidence
+folder: `card_tls4.out` (a737b8fe20fcce7c) and `c12_tls4.out` (7ab0322453368328; put-back times and channel 12). §19.7's rows are
+registered for TH only, so this cell gets the shared columns.
+
+### 9.1 The three cells
+
+| column | T/L-S4 (car16-ls4-p70) | M/L-S4 (v5u, §3) | T/TH (§8) |
+|---|---|---|---|
+| C1 end | `end reason=stalled` at t 102.09 | stalled at t 64.03 | no end event; record stops in flight at t 345.08 |
+| C2 laps; best; lap 2 | **0**; none; none | 0 | 2; 100.81; 100.81 |
+| C3 distance before first off | **1081 m** (row 10371 → 918; all four unloaded 1.80 s at 355.1 km/h, after the first jump) | 781 m (before the first jump) | 5661 m |
+| C4 reached, first pass | 1081 m (row 918) | 781 m (row 615) | 5661 m |
+| C5 put-backs | 1 (t 54.780, row 6672). The start's placement at t 11.647 is excluded as §1 says. | 0 | 1 |
+| C6 stalls after the start; collision events | 2 (t 22.026, ended at 34.048 with `stalled_s=22.031`, after the game's put-back at the green, E §13; t 82.098, with no end before the run's end); 3616 | 1; 131 | 0; 795 |
+| C7 worst slide | 28.0° at row 10387 | 6.1° at row 63 | 44.5° at row 5627 |
+| C8 front lock frames | 0 of 4,913 | 7 of 7,037 | 0 of 23,450 |
+| C9 jump passes | **2, both over the first jump (688-797), both TUMBLE** | 0 | 4 over TH's one jump |
+| C10 | none passed unread; four not reached (2399-2550, 5808-5904, 6674-6753, 10164-10236) | all five not reached | none |
+| C11 offH peak m / median km/h against the profile | s0 4.9 / −336.2; s10 2.7 / −319.2 | s0 5.6 / −441.8; s10 0.3 / −346.9 | §8.2 |
+
+- C9 per pass (card706):
+  - pass 1: take-off 477.1 km/h at row 689; flight 1.19 s; first wheel loaded at row 848.6, **50.6 m past the top** (row 798); 148.2
+    km/h lost in 1.0 s; max |roll| **180.0**; collider frames in 0.2 s: 26.
+  - pass 2: 477.1 km/h at row 690; 1.08 s; row 834.5, **36.5 m past**; 178.2 km/h lost; max |roll| **111.0**; 20 collider frames.
+- Channel 12 is over 0 from +0.076 and +0.074 s on both flights, so the override shows on L-S4 as it does on TH.
+- **On L-S4, both drivers end without a lap.** M left the road before the first jump. T reached it twice, landed 36-51 m long both
+  times, and tumbled both times.
+
+### 9.2 What the missing race_out.json leaves empty
+
+- **No column of this scorecard is left empty by it.** Every column is read from the harness's record (§1; `card706.js` opens no
+  other file). The record is whole: it carries its `end` line (`reason=stalled`, t 102.092).
+- What `race_out.json` would have added is AC's own count of laps and lap times, which C2 could be checked against. On this run that
+  check has nothing to check: the record has no `lap` event. **C2 is empty because no lap was completed, not because the file is
+  missing.**
+- acs.exe's exit code 0xC0000374 at close comes after the record's `end` line (E §13: the app closed AC at the run's end). Nothing
+  in the record reads it.
+
+## 10. car18 scored against B's registration (the chair's 09:22:47Z order)
+
+The registration is `handback/p-d706-landing-B_2026-12-07.md` §8.3-8.5, written before the run. The record is
+`e-d706\p1\car18\rec` (34 files, digest list sha256 66c7a818584a7b4e), with E's CSP log copy `car18-csp.log`. The readers:
+- rows 1-9: as for car16 (§5.1, §8);
+- R10, the M rows and the touchdown state: B's `runout18.js` (38bf8dfda4bf319b), `gap18.js` (ee30a8e55ddee01e), `land42.js` and
+  `trace42.js`, run as B's usage gives them;
+- car 0: my `h1.js` (e2cdc6049eae75fb).
+
+Outputs are in the evidence folder:
+
+| file | sha256 |
+|---|---|
+| `card_c18.out` | 84a4489edccc6bee |
+| `b_c18.out` | f1df1757e3ecf7d4 |
+| `ro_c18.out` (runout18, then gap18) | 0dfa864cfa436b40 |
+| `land42_c18.out` (car18 beside car16) | c4e18745e2740d29 |
+| `trace42_c18.out` (to +1.0 s, every 0.05 s) | 5766d5eaa3f1082b |
+| `h1_c18.out` | 3141c92c04fb2238 |
+| `c12_c18.out` | 6fae32b7721df3f5 |
+
+### 10.1 The build check: the registered car ran (green)
+
+- **M-st:** max |203| over [t1, t1 + 0.49 s] is 0.000 on both passes (≤ 0.001).
+- **M-br:** 0.99 and 1.00 (≥ 0.9).
+- **M-214:** 100% on both passes. The driver's touchdown t1 is 0.005 and 0.006 s before the record's.
+- **CSP:** both touchdowns log "landing recovery from row 5507: … held at 0 for the first 0.50 s".
+- M-gas and M-rmp are car18b's rows, not car18's.
+
+### 10.2 B's rows, per pass
+
+| row | bar | pass 1 (t 74.167) | pass 2 (156.429) |
+|---|---|---|---|
+| 1 | 0-12 m; none before 5500 | 5.8 m (5507.8) green | 5.3 m (5507.3) green |
+| 2 | 0.25-0.75 m | 0.34 green | 0.41 green |
+| 3 | ±2° | −1.47 green | −0.99 green |
+| 4 | ≤ 50 | **324 RED** (320 with droop) | **255 RED** (247) |
+| 5 | ≤ 25° / ≤ 45° | **195.6 / 179.8 RED** | **170.8 / 156.8 RED** |
+| 6 | 330-450 km/h at +1.5 s | 338.8 green | **312.6 RED** |
+| 7 | none over 0.05 s, none all four unloaded | green (2 touches at +0.10-0.12 s; the run of 27 from +3.17 s is outside the window, §10.3) | green (1 touch, 0.034 s) |
+| 8 | ≤ 45° | 25.3 green | 24.3 green |
+| 9 | both lines; 0.2-0.9 s; 0.80-1.00 | both; 0.59 s; 0.947 green | both; 0.53 s; 0.947 green |
+| **R10** | \|slip\| ≤ 15° to row 5655 | **RED: 110.3°; first over 15° at +0.713 s, row 5578** | **RED: 56.0°; +0.717 s, row 5578** |
+| H1 | car 0 within 1.0 m of its start | **RED by design**: a driven run (`no_input skipped=car0 driven`), car 0 up to 504.75 m from its start | (same) |
+| L1 / L2 | lap 2 | not reached: no lap completed | not reached |
+
+- B expected car18 green on rows 4, 5 and R10 on every pass. **It is red on all three, on both passes.**
+- **Row 6 on pass 2** is 312.6 km/h, against B's "as car16, 345-380".
+
+**Touchdown state, read beside R10 (land42, not scored):**
+- Pass 1 landed small and level: 206 −0.49 m, roll 11.7°. car16's clean passes 2-3 landed the same way (−0.42 m / 12.1°; −0.59 m /
+  11.1°) and stayed at 8.2° and 8.9°.
+- Pass 2 landed like car16's pass 1: −1.66 m, 18.0°.
+- **So car18 slid on the kind of touchdown that car16 rode clean.**
+
+**What came first (trace42, both passes, checked):**
+- The slip is −1.1° and −0.3° at +0.50 s, with the written steer held at 0 to there.
+- The recovery's written steer leaves 0 at +0.50 s and moves at its 1.0 per s: −0.06 at +0.55 s, −0.21 at +0.70 s.
+- The yaw rate climbs with it, 23 → 175 deg/s on pass 1 and 22 → 164 on pass 2.
+- The slip crosses 15° at +0.71 s, with 4 wheels loaded and no brake (the brake is off from +0.25-0.30 s on both).
+- inferred: the slide starts when the post-hold steer starts. I read the order of events only; which way the steer's sign turns the
+  car is B's sign42.js question, which I did not run.
+
+### 10.3 What the registered rows make of the stuck
+
+The librarian's 03:22 reads car 1 stuck 4.6 s after pass 1's touchdown. In the record, car 1 is first under 1 km/h at +3.25 s
+(`h1_c18.out`). The CSP log reads "landing recovery from row 5507 ended at row 5754 after 2.82 s". It then reads "stuck (off the
+line) at row 5766; no tow to row 5766 (its road is 32 m above the car); held for the game's reset". The put-back comes at t 82.826
+(+8.66 s, to row 9606).
+- **No registered row reads the stuck itself.** Every window ends before it: rows 4-8 at +2.0 s, R10 at the bank entry (row 5655).
+- **Every row that reads the run-out was red before it, in order:**
+  - R10 at +0.713 s (row 5578);
+  - row 5's roll at its maximum, 179.8° at +1.80 s (upside down);
+  - row 4's 324 frames all four unloaded.
+- The 27 collider touches at +3.17-3.51 s are at row 5769, every frame with all four unloaded. That is the car off the road, below
+  it, where it stuck. They are listed by touches.js and lie outside row 7's window, so row 7 stays green.
+- **The stuck is downstream of the slide and the roll, not a separate failure.** §19.7's third unwelcome outcome reads it: "lands at
+  the top, parallel (rows 1-3 green), and still tumbles or is put back". **MET on both passes.** Pass 1 tumbled and was put back;
+  pass 2 tumbled (156.8°) and the record ends at +2.81 s, at his close (librarian 03:22), at 308.2 km/h.
+
+### 10.4 Car 0 near any pass: none
+
+- Car 0 is read from its S samples (1,558; the harness writes no every-frame lines for car 0).
+- Over −2 to +5 s of each touchdown, car 0's nearest approach to car 1 is **507.2 m** (pass 1) and **506.9 m** (pass 2). **No pass had
+  car 0 nearby.**
+- Car 0's six collision events (t 28.270-28.409) are at least 154.1 m from car 1. Their partner is not in the event. E's "0 car-0
+  contacts" stands.
+
+### 10.5 B's unwelcome outcomes (§8.4)
+
+- **Falsifier for the steer** ("a pass with M-st ≤ 0.001 whose slip passes 15° before t1 + 0.5 s"): **not met**. The first frame
+  over 15° is at +0.718 and +0.723 s from t1.
+- **"car18 slides past 15° before the bank, starting after +0.5 s": MET on both passes.** In B's words: "the hold delays the slide
+  but does not remove it. The suspect is the recovery's pull after the hold (or the bank), not the touchdown." Both slides start at
+  row 5578, before the bank entry (5655).
+- "Rows 1-3 red on either car": not met.
+- The car18b outcomes wait for car18b's run.
+
+**In one line:** car18 ran as registered and landed in the window both times. It held the steer at 0 for 0.5 s, then slid as the
+steer came back, and tumbled both times. R10 and rows 4-5 are red on both passes, against B's expectation of green. Pass 1's stuck
+follows that tumble.
+
+## 11. car18b scored, beside car18; why pass 1 was put back; what stuck both; the steer and the ride beside his TH driving
+
+The orders: 10:06:06Z (the steer's smoothness, beside his TH recorder files), 10:07:06Z (the ride columns), 10:08:56Z (score car18b:
+B §8.3, R10, the M rows; name where the post-touchdown over-correction shows), 10:10:46Z (heave and height-over-road power in 1-5 Hz,
+and a one-line camera-or-car answer), and 10:11:51Z (why pass 1 was put back before the jump; what stuck pass 2, beside car18's;
+car18 and car18b in one table).
+
+The record is `e-d706\p1\car18b\rec` (47 files, rec_0045 last; digest list sha256 a0f4e9e3229c2cd2), with E's CSP log copy
+`car18b-csp.log`. E's §20 reads it as parked (`H car0 parked`), AC exiting 0 at his close. The readers are the same as for §10. Three
+are new and mine, in the evidence folder: `why706.js` (car 1 step by step against the line, and its events), `smooth706.js` (§11.5),
+and B's `sign42.js` run as its usage gives it.
+
+**Pass numbering.** E counts three passes at the jump (64.5 s, 144 s, 224 s). The first never reached the jump (§11.3). So my
+passes 1 and 2 below are E's passes 2 and 3, at touchdowns t 144.443 and 224.403.
+
+Outputs (sha256 in §11.7): `card_c18b.out`, `b_c18b.out`, `ro_c18b.out`, `land42_c18b.out`, `trace42_c18b.out`, `c12_c18b.out`,
+`sign42_c18b.out`, `h1_c18b.out`, `why_c18b_p1.out`, `why_stuck.out`, the `sm_*.out` files and `rows_shared.txt`.
+
+### 11.1 car18 and car18b, one table (B §8.3, §19.7's rows, R10, the M rows)
+
+| row | bar | car18 p1 (t 74.167) | car18 p2 (156.429) | car18b p1 (144.443) | car18b p2 (224.403) |
+|---|---|---|---|---|---|
+| M-st | max \|203\| ≤ 0.001 over [t1, t1 + 0.49 s] | 0.000 | 0.000 | 0.000 | 0.000 |
+| M-br (car18) | max 202 ≥ 0.9 | 0.99 | 1.00 | (car18b: 0.00, as built) | (0.00) |
+| M-gas (car18b) | min 201 / max 202 = 1.000 / 0.000 | n/a | n/a | **1.000 / 0.000** | **1.000 / 0.000** |
+| M-rmp (car18b) | 202 over its ramp ≤ 0.01 | n/a | n/a | 0.003 | 0.002 |
+| M-214 | 100% | 100% | 100% | 100% | 100% |
+| CSP | the recovery line names the build | "held at 0 for the first 0.50 s" | (same) | "… held at 0 for the first 0.50 s; full gas, no brake for 0.50 s, then the brake at most 0.50 per s" | (same) |
+| 1 | 0-12 m past the top; none before 5500 | 5.8 m | 5.3 m | 8.4 m (5510.4) | 5.7 m (5507.7) |
+| 2 | CG 0.25-0.75 m | 0.34 | 0.41 | 0.42 | 0.33 |
+| 3 | path − deck ±2° | −1.47 | −0.99 | −1.87 | −1.40 |
+| 4 | ≤ 50 frames all four unloaded | **324 RED** | **255 RED** | **563 RED** (546 with droop) | **322 RED** (304) |
+| 5 | ≤ 25° roll − road / ≤ 45° roll | **195.6 / 179.8 RED** | **170.8 / 156.8 RED** | **198.8 / 165.9 RED** | **111.9 / 97.8 RED** |
+| 6 | 330-450 km/h at +1.5 s | 338.8 | **312.6 RED** | 364.5 | 365.3 |
+| 7 | none over 0.05 s; none all four unloaded | green | green | green (6 touches, +0.09-0.12 s) | green (5) |
+| 8 | ≤ 45° off the line at +0.75 s | 25.3 | 24.3 | 36.4 | 36.8 |
+| 9 | both lines; held 0.2-0.9 s; factor 0.80-1.00 | both; 0.59; 0.947 | both; 0.53; 0.947 | both; 0.46; 0.940 | both; 0.59; 0.948 |
+| **R10** | \|slip\| ≤ 15° from touchdown to row 5655 | **110.3° RED**, first > 15° at +0.713 s | **56.0° RED**, +0.717 s | **49.2° RED**, +0.665 s (row 5596) | **45.1° RED**, +0.667 s (row 5594) |
+| touchdown (land42) | not scored | 206 −0.49 m, roll 11.7° | −1.66 m, 18.0° | −0.40 m, 12.2° | −0.42 m, 11.6° |
+| km/h at +0.5 s | not scored | 335 | | 477 | 480 |
+| H1 | car 0 within 1.0 m of its start | RED by design (driven, 504.75 m) | | **green: 0.01 m** (parked) | |
+| car 0 nearest, −2..+5 s | not scored | 507.2 m | 506.9 m | 507.2 m | 507.2 m |
+
+- **The build check is green on car18b.** It ran as registered. It held the steer at 0 and gave full gas and no brake for 0.5 s from
+  t1 (t1 is 0.008 and 0.006 s before the record's touchdown). Then the brake ramped at 0.5 per s, and 214 was on for the whole window.
+  `gap18.js` reads pass 1: the last flight frame is 0.011 s before touchdown, and 214 is on from −0.008 to +2.192 s. **gap18 crashes
+  on pass 2** (TypeError at gap18.js:14) because the record ends 1.58 s after that touchdown. The crash is shown in `ro_c18b.out`, not
+  fixed (it is B's file).
+- **Pass 2's windows are cut at +1.58 s, where the record ends** (his close). Rows 4, 5 and 7 are read to there, and row 6 (+1.5 s) is
+  inside it. Row 5 is red before the cut.
+- **B expected car18b green on rows 4, 5 and R10, and row 6 at 355-400.** Rows 4, 5 and R10 are red on both passes. Row 6 is 364.5 and
+  365.3, inside B's inference.
+- **Row 9 is read from the CSP lines.** 2 "override aim from" and 2 "ended" lines, one pair a flight. Channel 12 is over 0 from
+  +0.078 and +0.082 s (`c12_c18b.out`). The two takeoffs over 400 km/h at t 134.5 and 214.5 are an earlier jump, with no aim, and
+  are not passes here.
+- **The card columns.** The C3 distance before the first off is 4554 m (row 4560: the excursion of §11.3). Put-backs: 2 by the game
+  (t 70.700 and 150.545, both to row 9606). Stalls: 2. Collision events: 711, all car 1's. Worst slide on the first lap: 30.4° at row
+  2750. Front lock: 0 of 22,938 frames. Laps: 0.
+
+**B's unwelcome outcomes (§8.4):**
+- "a pass with M-st ≤ 0.001 whose slip passes 15° before t1 + 0.5 s": **not met** on either car.
+- "car18 slides past 15° before the bank, starting after +0.5 s": **MET** (§10).
+- "car18b slides where car18 did not": **not met**. Both slide, on every pass.
+- "car18b slides past 15° within +0.5 s with M-gas and M-st green": **not met**. The first frame over 15° is at +0.673 s from t1 on
+  both passes.
+- "Rows 1-3 red on either car": **not met**.
+- §19.7's third ("lands at the top, parallel, and still tumbles or is put back"): **MET on every pass of both cars.**
+
+### 11.2 Where the post-touchdown over-correction shows (his 04:07 eyes: "lands well … then over-corrects into oversteer")
+
+From `trace42_c18b.out` (every 0.05 s to +1.0 s), `sign42_c18b.out` and `why_stuck.out` (every 0.25 s to the stuck). Checked; the
+two passes are alike to within a few degrees, so pass 1's figures stand for both:
+
+- **The landing is clean, as he saw.** From +0.10 s all four wheels are loaded. Slip stays within −1.5° to +4.0° and yaw within −60
+  to +9 deg/s while the steer is held at 0 (to +0.50 s). The car gains speed under the gas: 453 → 477 km/h.
+- **The written steer (203) starts it.** At +0.50 s the hold ends. 203 leaves 0 and moves at its 1.0 per s: −0.063 (+0.55),
+  −0.111 (+0.60), −0.162 (+0.65), −0.210 (+0.70), and the 0.25 cap at +0.75 s, held to +0.80 s.
+- **The yaw follows the steer at once and leads the slip:** 8 deg/s (+0.50) → 38 → 123 → 191 → 241 → 249 (+0.75). The slip goes
+  −0.2° → 1.5 → 5.9 → 12.9 → 21.1 → 31.9, and passes 15° at +0.665 s with 203 at −0.177 and the brake at 0.09. Its peak is 48.5°
+  at +0.85 s.
+- **The slide goes the way the steer turns** (B's `sign42.js`: "side=steer yes" on all four passes of car18 and car18b). The mean
+  203 over the 0.1 s before the slide is −0.128 on car18b and −0.17 on car18. So car18b slid on less steer than car18, at 477 km/h
+  against 335.
+- **Then the second correction overshoots the other way.** 203 unwinds (−0.055 by +1.00 s) and the yaw reverses (−97 and −124
+  deg/s at +1.00 s). The steer crosses to +0.19 and +0.25 at +1.25-1.50 s, and the slip swings through 0 to −39° (+1.50) and −131°
+  (+2.25). **The car leaves the road at +1.25 s** (E's pass 2: all four off, the ground ray lost, 10.8 m off the line by row 5657),
+  at the bank entry, at 366 km/h.
+- **The rows that show it:** R10 (first over 15° at +0.665 s, rows 5596 and 5594); row 4 (563 and 322 frames all four unloaded, from
+  +1.25 s on); row 5 (198.8° and 111.9° roll against the road). Row 8 reads 36.4° and 36.8° off the line at +0.75 s. That is the slide
+  itself, inside row 8's 45° bar.
+- Read only: these are the numbers, not the fix.
+
+### 11.3 Why E's pass 1 was put back at 64.5 s, before the jump
+
+`why_c18b_p1.out` (car 1 every 0.5 s, t 52-71, against the line) and the CSP log. Checked, except where marked:
+
+- **The record has a hole: 1.23 s with no lines at all, t 63.166 to 64.395.** There are no S lines for either car and no A lines for
+  car 1 (the last at 63.254). It is the only such hole in car18b's record. The car was in a flight that began at 61.950 at 375 km/h,
+  and the first frame after the hole is its landing (64.395, 464 km/h, 6.5 m off the line).
+- **The driver read the hole as a put-back.** CSP: "put back by the game at row 4505 (moved 124 m, reset counter unchanged)". The
+  driver's own rule (script_opponent.lua :10) is "a put-back by the game (a teleport to the pit box: a one-step move over 20 m or a rise
+  of car.resetCounter) is a fresh start there". 124 m in one step is 1.1 s at 375-464 km/h. **The reset counter did not rise:** the
+  game did not move the car. inferred: the driver's step did not run during the hole, so its next step saw the flight's 124 m as a
+  teleport.
+- **So it stopped driving on the track at speed.** Mode 209 goes to 5 at 64.52 s ("5 held at the box after a put-back", :444). The
+  speed falls 464 → 374 → 151 km/h by 65.0 s. It leaves the road at 65.255 at 110.8 km/h, and is in the air or off the road for
+  5.44 s, drifting to 27 m off the line. The game's own reset (CSP "put back … at row 9606 (moved 392 m, reset counter rose)") comes
+  at t 70.700. That is E's "put back to its box".
+- **car18's record has one hole too** (t 33.29 to 34.04, 0.75 s). Its CSP log has no "reset counter unchanged" line, so the hole
+  did not trip the rule there. T/TH and T/L-S4 have none.
+- inferred: what made the hole (the game, the recorder, or the machine) is not in the record. The record and the CSP log show only
+  that both the record's writer and the driver's step missed the same 1.1-1.2 s.
+
+### 11.4 What stuck car18b's pass 2 (E's numbering), beside car18's pass 1
+
+`why_stuck.out` (car 1 every 0.25 s from touchdown) and the CSP lines. Checked:
+
+| | car18 pass 1 (td 74.167) | car18b E-pass 2 (td 144.443) |
+|---|---|---|
+| the slide | over 15° at +0.713 s; steer then crosses to +0.25 by +1.25 s | over 15° at +0.665 s; steer crosses to +0.25 by +1.50 s |
+| off the road | +1.25-1.50 s, row 5627-5650, 6-9 m off the line, 340 km/h | +1.25 s, row 5657, 10.8 m off the line, 366 km/h |
+| then | spins (slip to −158°, +135°) and falls: 30 m below the road and 61 m off the line by +3.25 s, where it stops (2 km/h, two wheels on terrain) | spins (slip to −131°) and is still falling at 359-366 km/h: 64 m below the road and 231 m off the line at +4.5 s |
+| stuck (209 = 7) | +4.75 s; CSP "stuck (off the line) at row 5766; … its road is 32 m above the car; held for the game's reset" | +4.0 s; CSP "stuck (off the line) at row 5775; … its road is 44 m above the car" |
+| put back | t 82.826 (+8.66 s), to row 9606 | t 150.545 (+6.10 s), to row 9606 |
+
+- **The same thing stuck both: the over-correction of §11.2 put the car off the road at the bank entry.** It fell below the road, and
+  the driver's tow check found its road 32-47 m above it ("no tow", so held for the game's reset).
+- The difference: car18 had braked to 335 km/h, landed on the terrain below and stopped there. car18b, under full gas, left at 366
+  km/h and was still in the air when the stuck was declared. The stuck is declared from the place, not the speed.
+- car18b's last pass (my pass 2, E's 3) has the same CSP line ("stuck … at row 5774 … 47 m above") after the record's last frame. The
+  record ends 1.58 s after that touchdown, so the record cannot show it.
+
+### 11.5 The steer and the ride, beside his TH driving (the 10:06-10:10Z orders)
+
+**Camera or car: the physics record is no bumpier than his own driving over the same TH stretches at the same speed. His heave in
+1-5 Hz is 433 m²/s⁴ against car18b's 172, and his pitch sd 3.79° against 2.30°; only roll is higher on car18b, 2.30° against 1.90°.
+So the extra bumpiness he saw from the cockpit view is the camera, not the car's body. Two things are in the physics: the road's own
+bumps (height over road sd 0.037 m on TH, near run 11's 0.047 on the same stretches), and the nose's 2.5-7 Hz swing (§11.6).**
+
+**The reader.** `smooth706.js` (evidence folder) runs one pipeline on an AI record (car 1's every-frame A lines) and on his recorder
+files (lib-l310's `his-landing-2026-12-05.tgz`, jump_practice 0.1.0, 32 files, their F lines at about 100 Hz). The steps:
+- **Frames:** on the road (AI: every wheel's suspension over 0.012 m; his: the recorder's air flag 0), over 100 km/h, no gap over 0.05 s.
+- **Blocks:** each stretch is resampled to 100 Hz and cut into 1 s blocks.
+- **The band:** band.js's 2.5-7 Hz band (a 0.4 s centred mean removed, then a 0.07 s mean).
+- **Steer** in wheel degrees: the AI's normalised steer × 180 (STEER_LOCK 180 in car16's car.ini), and his recorded degrees.
+  - inferred: his car's lock is the same 180. His files do not say.
+  - Reversals count direction changes after a move of 1° or more.
+- **Heave:** y differentiated twice (±0.03 s), the same way on both sides.
+- **Height over road:** the AI's `ground` ray, in blocks over 150 km/h. His recorder has no ray, so his column **cannot be produced**.
+- **Pitch and roll:** sd after a linear detrend.
+- **Same stretches:** the AI's blocks and his are placed on the TH profile (B's rec706 placement). Only the 100-row bins that both
+  sides cover are kept: 19 bins (`rows_shared.txt`), 59 blocks each.
+- **Same speed:** the third and fourth columns keep only blocks with a median of 250-420 km/h (`KMH=250-420`).
+
+**Commands** (in `C:\consonance-scratch\p-d706`, `PR` the TH profile l302, `ROWS` the second line of `rows_shared.txt`):
+```
+ROWS=$ROWS node smooth706.js his his/jump_practice $PR             > sm_his.out
+ROWS=$ROWS node smooth706.js ai  <e-d706>/p1/car18b/rec $PR st      > sm_c18b.out
+ROWS=$ROWS KMH=250-420 node smooth706.js his his/jump_practice $PR  > sm_his_k.out
+ROWS=$ROWS KMH=250-420 node smooth706.js ai <e-d706>/p1/car18b/rec $PR st > sm_c18b_k.out
+ROWS=$ROWS node smooth706.js ai <e-d706>/p1/car18/rec $PR st        > sm_c18.out
+ROWS=$ROWS node smooth706.js ai <e-d706>/p1/tth/rec $PR st          > sm_tth.out      (car16, T/TH)
+ROWS=$ROWS node smooth706.js ai <b-d706>/l310/ls2-run11/.../rec $PR st > sm_run11.out  (run 11, car11)
+node smooth706.js ai <run 11 rec> $PR st > sm_run11_all.out;  node smooth706.js ai <car18b rec> $PR st > sm_c18b_all.out
+```
+
+**The table** (p50 / p90 over 1 s blocks; checked, from the outputs named):
+
+| measure | **his TH** (sm_his) | **car18b** (sm_c18b) | his, 250-420 km/h (sm_his_k) | car18b, 250-420 (sm_c18b_k) | car18 | car16 T/TH | run 11 |
+|---|---|---|---|---|---|---|---|
+| blocks | 59 | 59 | 39 | 41 | 43 | 86 | 131 |
+| km/h, block median | 356 / 468 | 308 / 455 | 315 / 390 | 308 / 392 | 308 / 434 | 315 / 444 | 336 / 447 |
+| steer reversals per s (the wheel: his pad's steer; the AI's AC steer) | 0.0 / 3.0 | 0.0 / 0.0 | 1.0 / 3.0 | 0.0 / 1.0 | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 1.0 |
+| steer 2.5-7 Hz power (deg²) | **101.4** / 214.0 | **0.9** / 8.9 | 113.0 / 240.1 | 1.0 / 10.4 | 1.3 / 9.4 | 1.2 / 7.9 | 1.1 / 5.3 |
+| steer 2.5-7 Hz p2p (wheel deg) | 39.0 / 61.8 | 3.9 / 12.1 | 43.9 / 64.3 | 4.5 / 12.4 | 4.8 / 12.2 | 4.4 / 12.2 | 4.5 / 9.8 |
+| written 203: reversals per s | cannot (no 203) | **18.0** / 41.0 | cannot | 18.0 / 40.0 | 18.0 / 38.0 | 18.0 / 41.0 | 18.0 / 37.0 |
+| written 203: 2.5-7 Hz power (deg²) | cannot | 3.8 / 23.3 | cannot | 4.1 / 25.5 | 4.8 / 22.3 | 3.8 / 22.3 | 5.8 / 22.6 |
+| **nose p2p, 2.5-7 Hz (deg)** | cannot (no heading) | **3.65** / 8.62 | cannot | 4.17 / 9.35 | 4.18 / 8.54 | 4.24 / 8.55 | 4.46 / 6.55 |
+| heave: vertical accel sd (m/s²) | 29.67 / 46.50 | 19.73 / 33.56 | 30.23 / 48.61 | 22.49 / 33.56 | 19.62 / 33.83 | 19.77 / 37.15 | 23.14 / 42.21 |
+| **heave power, 1-5 Hz (m²/s⁴)** | **433** / 1424 | **132** / 1082 | **433** / 1868 | **172** / 1093 | 115 / 1052 | 175 / 1013 | 256 / 810 |
+| heave dominant frequency | 1 Hz | 1 Hz | 1 Hz | 1 Hz | 1 Hz | 1 Hz | 1 Hz |
+| height over road sd (m), > 150 km/h | cannot (no ray) | **0.036** / 0.079 | cannot | 0.037 / 0.089 | 0.035 / 0.078 | 0.036 / 0.078 | 0.047 / 0.088 |
+| **height over road power, 1-5 Hz (m² × 10⁻⁶)** | cannot | **1283** / 5962 | cannot | 1375 / 7792 | 1186 / 5832 | 1296 / 5991 | 2103 / 6985 |
+| pitch sd on the ground (deg) | 3.15 / 9.91 | 1.94 / 3.50 | 3.79 / 10.22 | 2.30 / 3.51 | 2.08 / 3.49 | 2.08 / 3.46 | 1.83 / 5.10 |
+| roll sd on the ground (deg) | 2.20 / 4.46 | 2.23 / 4.07 | 1.90 / 4.13 | 2.30 / 4.05 | 2.27 / 4.30 | 1.89 / 4.06 | 1.75 / 4.05 |
+
+What the table says, checked unless marked:
+- **The wheel he watches (AC's steer) is not where the AI's jank is.** In 2.5-7 Hz its p2p is 3.9° against his pad's 39°, and it
+  makes no 1° reversals in a typical second. The written 203 is jittery: it moves by 1-3 wheel degrees step to step (t 110.00-110.12
+  in the raw lines: −0.133, −0.126, −0.119, … −0.069, −0.083), 18 reversals of 1° or more a second at 100 Hz. AC's steer follows it as
+  a smooth ramp (−0.129 → −0.098 over the same 0.12 s), so the jitter is filtered out before the wheel.
+- **The nose is where it is.** car18b's nose swings 3.65° p2p in 2.5-7 Hz on the shared stretches, and 3.96° (p90 7.09; 153 blocks)
+  over its whole record (`sm_c18b_all.out`). That is the "nose-swing item" of L, the same on car18, car16 and run 11 (4.18-4.46°
+  on the same stretches). His side has no heading, so his nose cannot be put beside it.
+- **The ride.** The heave's dominant frequency is 1 Hz on every side: the road's rises and dips taken at 300-450 km/h. In 1-5 Hz,
+  car18b's heave power is under his: 132 against 433 on the same stretches, and 172 against 433 at the same speed. The height over
+  the road reads 0.036 m on car18b, about as car18 and car16 (0.035-0.036), below run 11's 0.047 on the same stretches. B's
+  oval reference was 0.006 (`p-l292-run6-jackride-B`), from a different reader. Read only: the numbers, not the fix.
+
+### 11.6 The bar for car17's rebase: the nose number
+
+- **On `smooth706.js` (st rule): car18b reads 3.96° p50 (p90 7.09, 153 blocks) over its whole record, 3.65° (8.62, 59 blocks) on the
+  stretches his files cover.**
+- **Run 11, on the same reader, reads 3.40° (p90 6.96, 466 blocks).** B's figure is 3.24° (p90 5.45, 148 blocks), from B's `band.js`
+  (sha256 df8f90710ef8e7a3). **That file is not on D, and I did not reproduce its figure.** I tried four ground rules on run 11 (the
+  outputs are not kept; the commands are `node smooth706.js ai <run 11 rec> $PR <rule>`):
+
+| rule | p50 | p90 | blocks |
+|---|---|---|---|
+| all four lk over 0 | 4.48 | 9.68 | 230 |
+| lk and suspension | 4.29 | 9.92 | 205 |
+| no ground test | 4.10 | 8.10 | 717 |
+| the ground ray and suspension | 3.40 | 8.37 | 463 |
+| suspension (the rule used) | 3.40 | 6.96 | 466 |
+
+  The rule used is the closest median, not a match. inferred: band.js keeps blocks by a test its text does not state.
+- **So C should register car17 against a figure on one reader.** Either car18b's 3.96° and run 11's 3.40° on `smooth706.js`, or both
+  re-read with B's band.js on L. Mixing B's 3.24° with this reader's numbers would compare two instruments.
+
+### 11.7 Evidence (sha256, first 16)
+
+| file | sha256 |
+|---|---|
+| `card_c18b.out` | 76acbc593adf8d06 |
+| `b_c18b.out` | 8940cb8aeee881bc |
+| `ro_c18b.out` | e3e4ff795e5d7b42 |
+| `land42_c18b.out` | 17e2fb5bca8bd351 |
+| `trace42_c18b.out` | d89af171b88f48a1 |
+| `c12_c18b.out` | 97de6ef72586fd0f |
+| `sign42_c18b.out` | 7a17db6bef90d781 |
+| `h1_c18b.out` | a2707c1429ce69fb |
+| `why706.js` | df68f77eeb8a84fc |
+| `why_c18b_p1.out` | 03bc60e2f82e6da4 |
+| `why_stuck.out` | f02ca9e1c9e0be1f |
+| `smooth706.js` | 280d1e6a9c061d53 |
+| `rows_shared.txt` | 62e695e8ea6f448c |
+| `sm_his.out` | 3793f1ed72e90467 |
+| `sm_c18b.out` | 109a0de5a90dc509 |
+| `sm_his_k.out` | 500872f7036f6abc |
+| `sm_c18b_k.out` | 91b30060e540820d |
+| `sm_c18.out` | a42f094b7a31a631 |
+| `sm_tth.out` | ea480df28d607619 |
+| `sm_run11.out` | 2903aab5fd2e279c |
+| `sm_run11_all.out` | a806acaa4823d615 |
+| `sm_c18b_all.out` | 64e33a36770f0ebf |
+| `sm_his_all.out` | 7bf68e7da5c6b83c |
+
+`why706.js` and `smooth706.js` read B's `rec706.js` from B's readers folder beside this one, as `row46.js` does (§5.1), or from the path in `B706`. B's `sign42.js`, `runout18.js`, `gap18.js`, `land42.js` and `trace42.js` are B's, in `p-d706-landing-B_2026-12-07_evidence` (the car18 pair in its `car18/`), run as their usage gives them.
+
+**In one line:** car18b ran as registered. It landed clean and level both times, then slid at +0.665 s as the recovery's steer came
+back. That is the over-correction he saw: the yaw leads the slip, the slide goes the steer's way, and the counter-steer throws it off
+the road at the bank. It got stuck below the road as car18 did. E's pass 1 was no crash: the driver read a 1.2 s hole in its own steps
+as a teleport. The ride in the record is no bumpier than his, so the bumpiness he saw is the camera. The jank is the nose's 2.5-7 Hz
+swing, about 3.7-4.0°, which becomes car17's bar.
+
+## 12. car19c read before its run, blocking only, as the non-author (the chair's 10:40:25Z order)
+
+The car is C's car19c (handback/p-d706-car17-C_2026-12-07.md, 8d27c4442): list sha256 e16f1139…, script aaf3702a0c61f780, built on
+B's car19 (list 8e86da1f…, script 9b2408d561f501b5). Read only; no AC. **No blocker.** One thing named for the score (12.2).
+
+### 12.1 It differs from car19 only in the intercept law (checked)
+
+- Both trees pass `sha256sum -c` against their lists: 121 files each. The lists differ on one line, `data/script_opponent.lua`.
+- **The change is car17's own, read independently of C's diff file.** I unpacked `script_opponent.lua` from L310's `car15.tgz` and
+  `car17.tgz` on D (sha256 992a17829cb1bca1 and e2a7aaa9e6c273e8, the hashes C names). The `<`/`>` lines of `diff car15 car17` and of
+  `diff car19 car19c` are byte-equal (`cmp`): 81 lines each. That is the ICPT constants, `lineAt`, `interceptSteer`, its call in the
+  line law, the drift loop's aim, and the `icptActiveWas` line.
+
+### 12.2 The cap bounds the steer it writes: yes for 203; the rear drift loop is not under it (checked, from the script)
+
+- **203 (Data.steer, `autoSteer`) is bounded.** `interceptSteer` returns through `profileSteer` (:953-956), before the landing recovery
+  (:1795-1810) acts on `steer`. So the recovery shapes C-I1's steer:
+  - it is held at 0 to +1.3 s;
+  - then it is clamped to ±0.25 at 0.5 per s until LAND_REC_S 2.0 s;
+  - then it rejoins at 0.5 per s.
+  The lip step replaces the recovery as in car19. In a flight the steer is 0 and `airSteer` drives (unchanged).
+- **The rear wheels are not under the hold or the cap.** `updateSteer` (:1088-1110) drives the rear wheels (`steeringAngleRear` →
+  `wheel_RL/RR`, :1896-1900) by the drift loop. In car19 its aim is the written steer, which is 0 in the hold. In car19c, whenever
+  `interceptSteer` ran that step (every ground step at 100 km/h or more, the hold included), the aim is `-icptNose`. That is C-I1's
+  line-turn target −K_S κ_L:
+  - clamped only to ±1;
+  - rate-limited at 1.0 per s;
+  - after a flight it **starts at the target, not from 0** (`icptActiveWas` is false in the air).
+  C names this in its §1 ("the drift loop aims at the line's turn whenever C-I1 ran that step"). It is not among its unwelcome
+  outcomes.
+  - inferred: in the hold, car19c's rear steer acts where car19's held 0 did not.
+  - It is recorded on channel 211 (the drift loop's output). If car19c slides in the first 1.3 s where car19 did not, 211 is the
+    first place to read.
+  - Not a blocker: it is C-I1 as registered, and the record can show it.
+
+### 12.3 The bar can be scored from E's record, with a block margin to watch (checked)
+
+- I ran the registered reader (`smooth706.js` at 9654c72c1, sha256 280d1e6a9c061d53, `st`, all rows) on E's car19 record
+  (`e-d706\p1\car19\rec`, rec_0034 last, closed, `H car0 parked`). It reads nose p50 **3.98°** (p90 7.09) on **109 blocks**
+  (`sm_c19_all.out`). Every column the reader needs is in E's 81-column record.
+- **The margin:** 109 blocks from a 170 s record, all at rows 59-5582, because the car never drives past the landing. §3.1's floor is
+  100 blocks, below which the bar reads "not reached". A car19c run as short as car19's, or one stuck sooner, could fall under it.
+  So **E should let car19c's run go its length** (CAP_S 480) unless the chair says otherwise.
+
+### 12.4 Nothing touches car 0 (checked)
+
+- `script.lua:30` loads the driver only for `car.index ~= 0` ("Car 0 runs exactly as before"). `script.lua` is byte-equal in both
+  lists, and the change is inside `script_opponent.lua` alone.
+- E's car19 run was parked (`H car0 parked`).
+
+**In one line:** car19c is car19 plus car17's 81 lines exactly. The cap and the hold bound the steer it writes on 203, but not the
+rear drift loop, which aims at the intercept target from the first ground step. The bar is scorable on E's record format with a thin
+margin over 100 blocks. Car 0 is untouched. No blocker.
+
+## 13. car19 scored (the chair's 10:40:25Z order, job 2): it lands smooth, then runs wide where the line bends during the hold
+
+The registration is B's `handback/p-d706-zone-B_2026-12-07.md` §11 (3d46f775b; unchanged at 22a09516c): R10 to row 5655 and on to
+5700, the hold, his hand-back rate, rows 4 and 5, the put-back. The chair adds: row 8 at the bank, the steer and ride numbers, and
+smooth706's nose. His eyes, 04:39: "lands smooth but doesn't aim left into the banking for the next right turn".
+
+The record is `e-d706\p1\car19\rec` (rec_0034 last; 170.04 s; `H car0 parked`), with E's CSP log copy `car19-csp.log`. The readers
+are §10-11's, plus a new one of mine, `wide706.js` (evidence folder). It reads where the car is against the line's own turn:
+- **One sign for the whole run-out:** the direction of the bend from row 5650 to 5800, which turns 79.8°. So no handedness is
+  assumed.
+  - `in m` is the car's offset from the line: + toward the inside of that bend, − toward its outside.
+  - `nose` is the car's heading less the line's, with the same sign.
+- It also scores B's hold, rate, R10-to-5700 and put-back rows from the every-frame lines.
+
+inferred, from his words: the 79.8° bend from row 5650 is his "next right turn". Rows 5506 to 5600 bend 4.8° the other way. That is
+his "aim left into the banking".
+
+### 13.1 The rows (checked)
+
+| row | bar | pass 1 (t 74.761) | pass 2 (164.047) |
+|---|---|---|---|
+| build: M-st / M-gas / M-rmp / M-214 | as car18b | 0.000 / 1.000-0.000 / 0.003 / 100% | 0.000 / 1.000-0.000 / 0.003 / 100% |
+| **hold** (B §11) | 203 = 0 on every frame to +1.3 s | **green**: 203 first leaves 0 at t1 + 1.298 s (−0.002). wide706 prints 0.002 RED over [t1, t1 + 1.3] for the 2 ms of the driver's own clock against the record's | **green**: first off 0 at t1 + 1.299 s |
+| **his hand-back rate** (B §11) | while 214 = 1, \|Δ203\| over 0.1 s ≤ 0.055 | **green, 0.053**, with the driver steering (209 = 1); see the note | **green, 0.053** |
+| **R10 to 5655** | \|slip\| ≤ 15° | **green, 4.4°** | **green, 3.9°** |
+| **R10 to 5700** (B's extension) | \|slip\| ≤ 15° | **green, 13.5°** | **green, 12.8°** |
+| slip after 5700 (not scored) | | over 15° at +1.637 s, row ~5705; peak **27.6°** at +1.99 s | +1.638 s; **27.1°** at +1.97 s |
+| 1 / 2 / 3 | 0-12 m; 0.25-0.75; ±2° | 4.5 m; 0.38; −1.02 | 6.1 m; 0.34; −1.47 |
+| 4 | ≤ 50 all four unloaded to +2.0 s | **0** green | **0** green |
+| 5 | ≤ 25° roll − road / ≤ 45° roll | **40.6 RED** (at +1.99 s) / 12.8 | **36.7 RED** (+2.00 s) / 10.5 |
+| 6 | 330-450 km/h at +1.5 s | 372.8 | 370.5 |
+| 7 | none over 0.05 s; none all four unloaded | green (the touches at +1.93-2.0 s are single frames, rows 5727-5730) | green |
+| 8 | ≤ 45° off the line at +0.75 s | −4.8 green | −4.8 green |
+| **row 8 at the bank** (the chair) | heading off the line | at the bank entry (row 5657, +1.2 s): nose **+3.1°**, 11.1 m inside; at 5700 (+1.6 s): **−16.9°**; at 5719 (+1.8 s): **−50.7°** | at 5659: +3.4°, 9.3 m inside; at 5701: −17.5°; at 5720: −51.5° |
+| 9 | both lines; held 0.2-0.9 s; factor 0.80-1.00 | both; 0.51 s; 0.957 | both; 0.55 s; 0.941 |
+| **put-back** (B §11) | every put-back line "reset counter rose"; any "not a put-back" line recorded | **green**: one line, "put back by the game at row 9606 (moved 908 m, reset counter rose)"; no "not a put-back" line | the same ("moved 915 m … rose"), after the record's last frame |
+| H1, car 0 | within 1.0 m; nearest | green, 0.01 m; nearest 506.9 m | 507.3 m |
+| off the road | | all four off at **+2.081 s, row 5733.4**, 267 km/h, **5.7 m outside**, nose −76.9° | **+2.049 s, row 5733.2**, 275 km/h, 5.8 m outside |
+| stuck | | 209 = 7 at +4.46 s, row 5764. CSP "stuck (off the line) at row 5768; … its road is 66 m below the car" | +4.44 s, row 5767; "… row 5771 … 66 m below" |
+
+- **The two passes are alike to a tenth of a metre and a degree.** Every figure below is pass 1's, and pass 2's is within the table.
+- **The rate note.** 214 stays 1 to the stuck (+4.46 s), because the recovery never rejoins: the CSP has "landing recovery from row
+  5506 ended at row 83 after 9.14 s". Read over every frame with 214 = 1, the rate is 0.519 at +4.462 s: that is the stuck hold
+  setting the steer to 0 (209 = 7), not the recovery. B's text reads the rate while 214 = 1. I score it with the driver steering
+  (209 = 1), and I give the literal figure here for the librarian's ruling. It changes nothing about where the car went.
+- **`gap18.js` crashes on pass 2**, as on car18b. Here the cause is that 214 is still on when the record ends (+6.0 s). It is shown
+  in `ro_c19.out`, not fixed (it is B's file).
+- **The card:**
+  - C3: 5728 m (row 5734; all four unloaded 4.99 s, 267 km/h: the run-out below);
+  - put-backs: 1 in the record (t 81.822, to row 9606);
+  - stalls: 1; collision events: 414;
+  - front lock: 0 of 24,885;
+  - laps: 0;
+  - jump passes: 2. Each lost only 24-26 km/h in the first second (car18b: 85-86), and max |roll| over 2.0 s was 18.5° and
+    11.7°: no tumble in the window.
+
+### 13.2 Where it runs wide (his 04:39 eyes)
+
+From `wide_c19.out` (every 0.1 s to +3.0 s). car16's clean passes 2 and 3 (`wide_tth.out`) ride the same rows, as the reference:
+
+| +s | row | the line's turn over 20 rows | car19: in m / nose / 203 / slip | car16 pass 2: in m / nose / 203 |
+|---|---|---|---|---|
+| 0.0 | 5507-5509 | 0 | +1.7 / −1.3 / 0 / 3.6 | +0.4 / −2.6 / −0.009 |
+| 0.3 | 5541-5544 | **−2.0** (the left bend, by his words) | +3.0 / +3.0 / **0** / −0.3 | +0.1 / −9.4 / **−0.009, after −0.104 at +0.1** |
+| 0.6 | 5568-5584 | −0.1 to −1.3 | +5.9 / +5.3 / 0 / 0.0 | −0.1 / −1.1 / −0.023 |
+| 1.0 | 5607-5635 | 0 | +9.9 / +3.5 / 0 / −0.1 | +0.1 / −2.3 / +0.006 |
+| 1.2 | 5627-5657 | 0 (the bank entry at 5655) | **+11.1** / +3.1 / 0 / −0.1 | −0.1 / +1.5 / +0.008 |
+| 1.4 | 5648-5678 | +1.1 | +12.2 / +0.6 / **−0.056** / 2.2 | −0.1 / +1.5 / −0.009 |
+| 1.6 | 5669-5699 | +4.4 (the right bend starts) | +12.3 / **−16.9** / −0.155 / 13.2 | 0.0 / −2.1 / −0.024 |
+| 1.8 | 5690-5719 | +8.9 | +7.6 / **−50.7** / **−0.250** / 23.9 | +0.1 / −1.0 / −0.007 |
+| 2.0 | 5710-5731 | +13.1 | −2.1 / −78.8 / −0.172 / **27.5** | 0.0 / +1.6 / **+0.025** |
+| 2.1 | 5719-5734 | +14.7 | **−6.6, all four off** (row 5733-5734) | −0.1 / +3.2 / +0.044 |
+| 2.6-3.0 | car16 to 5762-5791 | +20 to +25 | (off the road) | −1.3 to −2.0 / +6.5 to +12.0 / **+0.11 to +0.13** |
+
+**Where it runs wide: during the hold, from touchdown to row ~5680 (+1.3 s), through the line's left bend (rows 5506-5600, 4.8°).**
+- With 203 held at 0, car19 goes straight through it. Its nose stays 3-5° toward the inside of the coming right bend.
+- It ends **11-12 m off the line on that side by the bank entry** (row 5657, +1.2 s). That is the right side, if the bend is his
+  right turn.
+- car16's recovery steered into the left bend at once (−0.104 at +0.1 s). It kept within **0.5 m** of the line to row 5738, and within 2.0 m to row 5790.
+
+**Then the recovery's steer comes back the wrong way for the bend ahead.** At +1.3 s the line law asks for the line, which is now
+11-12 m to the car's left (the outside of the right bend).
+- 203 moves at 0.5 per s, within B's rate: −0.056 (+1.4), −0.155 (+1.6), −0.25 cap (+1.8 s). That is toward the line,
+  and away from the right bend that starts at row ~5680.
+- The nose swings out with it: −16.9° at row 5699, −50.7° at 5719, −78.8° at 5731.
+- The slip follows it, as on car18 and car18b (B's sign42: "side=steer yes" on both passes). It passes 15° at +1.637 s, just past
+  row 5700, and peaks at 27.6°.
+- The car crosses the line (−2.1 m at +2.0 s) and **leaves the road on the outside of the right bend at row 5733, 5.7 m out, at
+  267 km/h**, with 203 at −0.13.
+- car16 at the same rows steers **+0.11 to +0.13 into the bend**, the opposite sign.
+
+**In his words: it does not aim left into the banking.** The hold keeps the wheel straight through the left bend. Then the correction
+toward the line is a left turn too late. It is taken where the road already turns right, so it carries the car off the outside.
+
+### 13.3 B's unwelcome outcome (§11) and falsifiers
+
+- **"car19 does not slide, but runs wide at the bank entry and leaves the road on the outside, its steer at 0 or under 0.25": MET in
+  substance on both passes, not word for word.**
+  - It is wide at the bank entry: 11-12 m off the line with the steer at 0.
+  - It leaves the road on the outside of the bend with 203 at −0.13, under 0.25.
+  - But the wide side at the bank entry is the inside of the coming bend. The car crosses the line and goes off the outside only
+    after the recovery's steer returns.
+  - And it does slide, 27.6°, though only after row 5700. So R10, as extended, stays green.
+- **The falsifier "slides past 15° before row 5655 on 2 of 3 passes": not met** (4.4° and 3.9°). The hand-back rate is not shown
+  to be the cause.
+- **The falsifier "leaves the road wide at the bank with no slide": not met as worded either.** Both outcomes B named are partly
+  true. The record says the hold is what puts the car 11-12 m off the line, and the rejoin's direction is what takes it off. Which
+  of B's two readings that is, B and the librarian rule.
+- inferred, read only: the hold that fixed the slide in the first 1.3 s is the same hold that keeps the wheel straight through this
+  track's left bend. B's §11 already named it: "the hold is then too long for this bank, however right it is for his body".
+
+### 13.4 The nose and the ride (smooth706.js at 9654c72c1, sha256 280d1e6a…)
+
+| measure (p50 / p90) | car19, whole record | car19, shared stretches | car18b, shared (§11.5) | his, shared |
+|---|---|---|---|---|
+| blocks | 109 | 45 | 59 | 59 |
+| **nose p2p, 2.5-7 Hz (deg)** | **3.98** / 7.09 | 4.03 / 8.31 | 3.65 / 8.62 | cannot |
+| AC steer 2.5-7 Hz p2p (wheel deg) | 4.3 / 10.9 | 4.7 / 12.3 | 3.9 / 12.1 | 39.0 / 61.8 |
+| written 203: reversals per s / band power | 25.0 / 3.7 | 20.0 / 4.3 | 18.0 / 3.8 | cannot |
+| heave power 1-5 Hz (m²/s⁴) | 155 / 1044 | 143 / 1044 | 132 / 1082 | 433 / 1424 |
+| height over road sd (m) | 0.036 / 0.070 | 0.036 / 0.079 | 0.036 / 0.079 | cannot |
+| pitch / roll sd (deg) | 1.73 / 1.65 | 1.87 / 1.97 | 1.94 / 2.23 | 3.15 / 2.20 |
+
+- car19's nose is car18b's (3.98° against 3.96° on the whole record). It changed only the run-out, so the jank is unchanged, as C's
+  §3.1 inferred. car19c's bar stays 2.62°.
+- At 250-420 km/h on the shared stretches (`sm_c19_k.out`, 32 blocks):
+  - car19's heave power is 161 against his 433;
+  - pitch sd 2.33° against his 3.79°;
+  - roll sd 2.41° against his 1.90°.
+  So the record is as §11.5 found: no bumpier than his, apart from roll.
+
+**In one line:** car19 lands smooth and does not slide through the bank entry (R10 green to 5655 and to 5700, rows 4, 6 and 8
+green). But with the wheel held straight for 1.3 s it misses the line's left bend and sits 11-12 m off at the bank entry. The steer
+that then pulls it back toward the line turns it out of the right bend: it slides 27°, crosses the line and leaves the road on the
+outside at row 5733 on both passes, then sticks. Row 5 is red at the end of the window. B's named unwelcome outcome is met in
+substance.
+
+### 13.5 Evidence (sha256, first 16)
+
+| file | sha256 |
+|---|---|
+| `wide706.js` | a37ae61b87b5d4e1 |
+| `wide_c19.out` | 6ade5f3ce45df925 |
+| `wide_tth.out` | c7ee8741b786c481 |
+| `card_c19.out` | 26ed649edc2e2f40 |
+| `b_c19.out` | 787ae832c11f2796 |
+| `ro_c19.out` | 003b80bb2a86d645 |
+| `land42_c19.out` | 417dcfb385cacf41 |
+| `trace42_c19.out` | 12a2f8da548dcf3d |
+| `sign42_c19.out` | 253058bad9a6a9c4 |
+| `c12_c19.out` | ba1934917dd7a28c |
+| `h1_c19.out` | 1119572c60d6d0b6 |
+| `sm_c19_all.out` | 8e4c340e2534b324 |
+| `sm_c19.out` | 9b9989a730c1fbbc |
+| `sm_c19_k.out` | 9ed4c53da8f4e8d3 |
+
+Commands, in `C:consonance-scratchp-d706` (`PR` the TH profile l302): `node wide706.js <car19 rec> $PR 3.0 0.1` and the same on `tth/rec` (car16); the rows as in §10-11 (`card706.js`, B's `flt`, `hdg075`, `rollbank score`, `touches`, `row46.js`, `runout18` and `gap18`, `land42`, `trace42 <prof> <rec> 2.0 0.1`, `sign42`, `c12.js`, `h1.js <rec> 74.761 164.047`); the nose and ride as §11.5 with `smooth706.js` at 9654c72c1. `wide706.js` reads B's `rec706.js` as `row46.js` does, or from `B706`.
+
+## 14. car19c's two exits (the chair's 10:53:55Z order): both leave at the start of the left kerb's gap, rows 3103-3156
+
+car19c ran before the chair's withdrawal reached E (E, 04:46-04:51; the restore read SAME, the track BYTE-EQUAL). His eyes, 04:50:
+"it never reached the jump, and drove off where the kerb comes and goes". The record is `e-d706\p1\car19c\rec`, with
+`car19c-csp.log` beside it.
+
+**The rows the order names are where the car came to rest, not where it left.** The CSP log has:
+- "stuck (off the line) at row 3261; … its road is 73 m above the car";
+- "stuck (no ground) at row 4252; … its road is 53 m above the car".
+
+Both departures are earlier, at the same place on the two laps:
+- **Lap 1:** last wheel loaded at t 47.462. Over air at **t 47.466, row 3140.5, 280 km/h**.
+- **Lap 2:** last wheel loaded at t 109.900. Over air at **t 109.903, row 3142.2, 279 km/h**.
+- "Over air" means no `1ROAD` surface within 3 m below the car's centre and no wheel loaded.
+
+What happened after each departure:
+- **Lap 1** came down at t 49.8 on the paved pit area, a `1ROAD` surface in another of the track's model files, 22 m below rows
+  3189-3232. It moved about on it for 8 s, then dropped off its edge at about t 58. It was 98 m below the line by t 62, when the
+  CSP logged the stuck at row 3261.
+- **Lap 2** fell straight to the ground. Rows 4252-4262 are only the line passing overhead where it landed.
+
+**The reader is new: `exit706.js`.** It reads the road from the track's own physics meshes, in place and read-only, with A's
+`kn5.cjs` (`lines-l302/tools/A`).
+- The meshes are every `1ROAD_*` mesh in all five model files the layout loads. `1ROAD_KERB_L` and `1ROAD_KERB_R` are the kerbs;
+  the rest is the deck.
+- **The cross-section:** at each row it walks out from the line point along the line's left normal and back the other way, every
+  0.05 m. At each step it keeps the upward-facing `1ROAD` triangle nearest the line's height. The road's edge is where that runs out.
+- **Left** is `cross(up, t)`, which car17's `interceptSteer` calls "n-hat its left". Three things agree on the side: the kerb meshes
+  on that side are named `_L`, and the car's FL and RL wheels lost their load first (AC's wheel order).
+- **"car16's law"** is car19's `profileSteer` without the intercept (script :851-913): two aim points, the PID with
+  kP = clamp(|d|/2, 1, 4) and kD 0.1, the pull 0.065 per m, and the bank feed-forward. It is computed in the car's plane, with up
+  taken as the road's normal under the car.
+  - **Checked against car19's own record**, where that law wrote 203. The gap between the two (`law16_check_c19.out`):
+    p50 0.007, p90 0.026, max 0.069 over t 46-52 (rows 2850-3410, 2370 frames); p50 0.007 / p90 0.026 over t 135-141; p50 0.010 /
+    p90 0.031 / max 0.21 over t 20-45.
+  - Where no road lies under the car, up falls back to vertical; the table marks those frames with bank 0.
+
+### 14.1 The two exits, offset to the line and to the road edge (checked)
+
+| | lap 1 | lap 2 |
+|---|---|---|
+| left wheels unloaded (FL, then RL) | t 47.027 and 47.069, rows ~3101-3104 | t 109.434 and 109.474, rows ~3101-3104 |
+| all four unloaded first | t 47.152 (event "takeoff" 47.146), row ~3112 | t 109.597 (takeoff 109.563) |
+| over air (no road under the centre) | t 47.466, row 3140.5, 280 km/h | t 109.903, row 3142.2, 279 km/h |
+| **offset to the line there** | **+4.77 m (left)** | **+4.92 m (left)** |
+| **the road's left edge there** | 4.82 m from the line: **the car's centre is at the edge**, half the car over it | 4.97 m: at the edge |
+| the road's right edge there | 13.33 m | 13.18 m |
+| speed into the gap → over air | 365 → 280 km/h | 365 → 279 km/h |
+| at row 3096-3098 (0.5 s before), on the kerb | +2.25 m, edge 4.37 m, margin 2.13 m, kerb under the car (1.60-4.40) | +2.30 m, edge 4.52 m, margin 2.23 m |
+| at row 3106-3108 (0.4 s before), first rows of the gap | **+2.42 m, edge 2.32 m, margin −0.10 m** | **+2.41 m, edge 2.47 m, margin +0.07 m** |
+
+**car19 and car16 on the same rows** (car16's law, in its own record), 4-wheel frames at 0.05 s:
+- over rows 2850-3160, at most 0.73 m off the line (car19) and 0.77 m (car16);
+- over rows 3095-3145, at most **0.33 m** left (both).
+
+car19c on the same rows: up to 4.72 m off the line, 2.41 m of it to the left.
+
+### 14.2 The kerb's gaps there (checked; `gap_3100.out`, every 4 rows; `exit_c19c.out`, every row)
+
+Rows are 1 m of the line here (s_m 3103 at row 3103). The left side, from row 2941:
+
+| rows | left kerb | its width | the road's left edge from the line | right edge |
+|---|---|---|---|---|
+| 2941-2996 | KERB_L, with one-row breaks at 2953, 2973 and 2996 (inferred: seams between kerb pieces) | 0.05-1.85 m | 2.2-4.4 m | 12.3-13.2 m |
+| 2997-3102 | KERB_L | 1.80-2.85 m | 3.4-4.8 m (the kerb's outer edge) | 12.1-16.2 m |
+| **3103-3156** | **none: 54 m with no kerb** | — | **2.32 m at 3106**, widening to 6.0 m at 3154 | 15.7 → 12.0 m |
+| 3157-3288 | KERB_L | 2.00-2.95 m | 8.9-15.5 m | 2.4-11.6 m |
+
+**The gap's first row is where the edge steps in.**
+- At row 3102 the kerb's outer edge, the road's edge, is 4.80 m left of the line. At row 3106 the deck's own edge is 2.32 m from it,
+  with nothing outboard: 2.5 m of road gone at once.
+- No other model's `1ROAD` surface fills the gap at the road's height. I re-ran it with all five files.
+- No kerb on the right side, rows 3086-3170.
+
+At rows 3261 and 4252, where the car came to rest, the road overhead is not where it left:
+- the left kerb is continuous at row 3261 (3157-3288);
+- the car was never on the road near row 4252.
+
+### 14.3 What car17's intercept wrote against what car16's law would have (lap 1; lap 2 below the table)
+
+203's sign: − steers left (toward the line when the car is right of it), + steers right. The law reproduces car19's 203 in sign and
+size, as above.
+
+| +s | row | line m | edge m / margin | intercept's 203 (recorded) | car16's law (from this state) | its bank feed-forward |
+|---|---|---|---|---|---|---|
+| −2.5 | 2912 | **−4.59** (right) | 3.52 / 8.12 | **+0.136** | **−0.852** (full lock left, plus the bank's +0.15) | +0.148 |
+| −1.5 | 3006 | −2.70 | 4.72 / 7.42 | +0.118 | −0.764 | +0.152 |
+| −1.0 | 3049 | +0.20 (crossing) | 3.97 / 3.77 | +0.059 | +0.165 | +0.049 |
+| −0.7 | 3077 | +1.45 | 3.42 / 1.98 | +0.107 | +0.280 | +0.004 |
+| −0.5 | 3096 | +2.25 (on the kerb) | 4.37 / 2.13 | **+0.022** | **+0.253** | −0.005 |
+| −0.4 | 3106 | +2.42 (gap) | **2.32 / −0.10** | **+0.018** | **+0.360** | 0.000 |
+| −0.3 | 3116 | +2.59 | 2.97 / 0.39 | +0.049 | +0.360 | −0.004 |
+| −0.2 | 3125 | +3.20 | 3.57 / 0.37 | +0.057 | +0.579 | 0.000 |
+| −0.1 | 3133 | +4.00 | 4.32 / 0.33 | +0.068 | +0.938 | +0.004 |
+| 0.0 | 3140.5 | +4.77 | 4.82 / 0.06 | +0.313 | +1.008 | +0.008 |
+
+Lap 2 at the same steps: line m −4.64, −2.58, +0.31, +1.57, +2.30, +2.41, +2.69, +3.36, +4.17, +4.92; the intercept's 203 +0.135,
++0.117, +0.057, +0.099, +0.015, +0.063, +0.050, +0.234, +0.186, +0.320; car16's law −0.836, −0.742, +0.142, +0.280, +0.264, +0.229,
++0.393, +0.638, +1.004, +1.009.
+
+**Before the line (−2.5 to −1.2 s, rows 2912-3030).** The car was 4.6-1.1 m to the right of the line, travelling parallel to the line and
+then up to 4° toward it, with its body yawed 17-24° right (the crab of C §1's drift loop, aimed at the line's turn).
+- The intercept wrote +0.08 to +0.15. That is about the bank's own turn: car16's law's feed-forward there is +0.12 to +0.20.
+- So it let a miss of up to 4.7 m stand while the course closed. It aims to meet the line D = max(20, V × 0.6) ≈ 50-60 m on, not to
+  bring the car back to it.
+- car16's law, from the same state, asks full lock toward the line (−0.85 with the feed-forward).
+
+**Through the line and onto the kerb (−1.0 to −0.5 s).**
+- The car crossed the line at about row 3045 and went on left: +2.25 m by row 3096, on the kerb's inner half.
+- The intercept wrote +0.02 to +0.11 against car16's law's +0.17 to +0.28.
+
+**Into the gap (−0.4 s to the departure).**
+- At row 3103 the kerb ends and the edge steps in to 2.3 m. The car's centre, at +2.42 m, is at the edge, and its left wheels are
+  over it: FL and RL unloaded at rows ~3101-3104.
+- Over the next 0.4 s the intercept wrote +0.02 to +0.07 (lap 2: +0.05 to +0.23). car16's law, from the same states, asks +0.36 to +0.94
+  (lap 2: +0.23 to +1.00). Then it was +0.31 against +1.0 as the car left at row 3140.
+- The car's travel turned further left, from about +1.5° to +6° against the line. It lost 85 km/h and went over the edge, 37 m into
+  the gap.
+
+**The caveat, read only:** "car16's law" is that law's answer to car19c's state, frame by frame. It is not what car16 would have done
+over the run. car16's own law never put the car there: car19 and car16 stayed within 0.33 m on these rows.
+
+**In one line:** car19c left on both laps where his eyes say. Before the line, the intercept let the car run 4.7 m right of the line
+and wrote only the bank's turn. The car crossed and ran 2.4 m left, onto the kerb. At row 3103 the kerb stops and the road's edge
+steps in to 2.3 m, so the car's left wheels were over the edge. The intercept's steer back stayed at 0.02-0.07 (lap 2: 0.05-0.23)
+while car16's law, from the same states, asks 0.25-1.0. The car went off the left edge at row 3140-3142, 37-39 m into the 54 m gap, at 280 km/h.
+
+inferred, for car19d's read: at the gap's first rows the line runs 2.3-2.6 m from the deck's edge, so a car 2 m or more left of
+the line there has its left wheels over it. car16's law came no closer than about 2.0 m to it (0.33 m left at most). The registered "turns in before row 5655" cannot be scored on a run that never
+reaches the jump. The first thing car19d's record must show is that it passes rows 3100-3160 within about 1 m of the line.
+
+### 14.4 Evidence (sha256, first 16)
+
+| file | sha256 |
+|---|---|
+| `exit706.js` | 3068d0e6ce9300b6 |
+| `ov706.js` | 5f4a888f85d1f66d |
+| `exit_c19c.out` | 48b794619216cdba |
+| `gap_3100.out` | 44e910b2eb74d51f |
+| `law16_check_c19.out` | 3b12cb66e2a6cf1e |
+| `ov_c19c.out` | c874e3647b854586 |
+| A's `kn5.cjs` (lines-l302/tools/A, not copied) | 909b2dcb0c300867 |
+
+Commands, in `C:consonance-scratchp-d706`, with `B706` as `row46.js`, `KN5` the path of `kn5.cjs`, and `K` the five model files the layout loads, comma-separated:
+- `node exit706.js <car19c rec> $PR $K 45:48.6 108:111.5`;
+- `SECTIONS=3086:3170:4 node exit706.js x $PR $K 0:1`;
+- `VALIDATE=46:52` (and `135:141`, `20:45`) `node exit706.js <car19 rec> $PR $K 0:1`;
+- `node ov706.js <rec> $PR 0 125 1.0`, and at 0.05 s for the offsets over rows 2850-3160.
+
+The track's files are read in place, read-only.
+
+## 15. car19d's exit and his lag hypothesis (the chair's 11:14:43Z, 11:15:56Z and 11:19:51Z orders)
+
+**Is he right? Yes, where 214 stays on after the 2.0 s window, and no elsewhere.** Where 214 is 0, neither the cap nor the lag stays on.
+After touchdown + 2.0 s, the recovery's rejoin moves 203 toward car16's law at no more than 0.5 per s (`LAND_STEER_RATE_OUT`; car19
+set it to 0.5, and the script's comment says it was 4.0). The recovery (214 = 1) ends only once 203 has caught the law. On car19d's
+lap 1 it never caught it. The car left the road 0.66 s after the window closed, with 203 1.15 s behind the law. Where 214 is 0, 203
+is car16's law: p50 gap 0.001-0.019, 0.00-0.01 s late, changing by up to 0.13-0.16 per 0.1 s, three times the cap.
+
+The record is `e-d706\p1\car19d\rec` (E §26, the restore BYTE-EQUAL). car19d's script against car19's, read whole: 203's three
+changes are all gated on `landRec` inside `LAND_REC_S` (2.0 s):
+- the intercept replaces `profileSteer`;
+- the drift loop aims at the intercept's nose;
+- the hold is 0 (car19: 1.3 s).
+
+Outside that, it is car19's script. So car19d is car16 outside the window, except for two things it shares with car19:
+- the 0.5/s rejoin;
+- `landRec` surviving a put-back (A §3a).
+
+### 15.1 Two corrections to the record as rung
+
+- **The "9.6 s flight from t 20.8" was not a flight.** The E lines' take-offs come from the recorder's `lk` keys, which read 0 on all
+  four wheels on 2365 of the 2370 frames in t 20.8-30.4. On those frames `st` (the tyre load) reads all four loaded, the car is on the
+  road, and p209 is 1.
+  - car19 has the same: 10,519 such frames on lap 1, rows 401-5506.
+  - car19d had all four tyres unloaded for 0.1 s or more exactly twice: t 71.38-72.83 (the jump, rows 5324-5500) and from t 75.48
+    (the exit, row 5788). So it reached the jump on lap 1, as E §26 says.
+- **214 did not stay 1 for all of lap 2 (checked).**
+  - The A lines: 345 at 1.000 in t 97.0-97.998, then 0.000 on all 9,201 to the end.
+  - The S lines, which E's `air706.js` reads, agree: 10 at 1 in t 97-98, then 0 on all 442.
+  - The CSP log: "landing recovery from row 5500 ended at row 54 after 6.10 s".
+  - inferred: E's "214 still reads 1 … to the last sample" read 214 only at p209's mode changes, and the last change is at t 97.012.
+
+**Lap 2's cap leak, in one line:** 214 = 1 from the put-back (mode 5 at t 80.5) through the box and pit lane, then in mode 1 from
+t 97.012 (row 31, 60 km/h) to t 97.998 (row 54). There, 203 changed by at most 0.053 per 0.1 s and trailed the law by 0.33 s (gap
+p50 0.22, max 0.55). From row 54 on, 214 is 0 and 203 is the law (t 98-99: p50 0.001). car19's lap 2 had the same leak, longer: to
+t 102.834, row 83 (gap p50 0.29, max 0.67, 0.053 per 0.1 s).
+
+The record ends at t 145.806 on lap 2, at row 4526, 411 km/h, on the road and 0.33 m off the line. No exit happened there. E §26
+infers that he closed AC; acs.exe exited at 05:14:02 local, his "not even making it to the jump now".
+
+### 15.2 Lap 1's exit, beside car19's lap 1 (checked; `exit_c19d.out`, `exit_c19_l1.out`)
+
+| | car19d lap 1 | car19 lap 1 |
+|---|---|---|
+| jump | jack 1.11 s at 436 km/h, override 0.62 s; flight rows 5324→5500, 1.43 s | (§13) |
+| touchdown | t 72.819, row 5502.2, 455 km/h; 214 from 72.806 | t ~74.76, 214 from 74.754 |
+| what wrote 203 to +2.0 s | the intercept, capped ±0.25, 0.5 per s; no hold | 0 to +1.30 s, then the law capped ±0.25, 0.5 per s |
+| the window's end (+2.0 s) | **row 5733.8**, where car19 left | after it left |
+| left the road (last wheel loaded → no `1ROAD` within 3 m below) | **t 75.471 → 75.479, row 5786.9, +2.66 s, 298 km/h** | t 76.840 → 76.842, **row 5733.4**, +2.08 s, 267 km/h |
+| 214 there | 1 (in the rejoin, 0.66 s after the window) | 1 (in the window) |
+| offset to the line | **+5.55 m (left, the outside of the right bend)** | +5.70 m (left) |
+| the road's left edge | 4.72 m: the centre is 0.83 m past it, over `KERB_L` 2.75-4.75 | 3.72 m: 1.98 m past it |
+| slip | up to 17.3-18.5° at rows 5734-5743 (+2.0 s); 3.8° at the exit | 22.0° at the exit, nose 77° off the line |
+| came to rest | stuck (mode 7) at +5.10 s; CSP "row 1084 … its road is 36 m below the car"; put back 715 m to the box | stuck at row 5768/5771 (§13) |
+
+The run-in on the same rows. 203's sign: − steers left, + steers right. "law" is car16's law from the same state, in the car's
+plane (§14; checked against car19's 203 at p50 0.007).
+
+| row | car19d +s | line m | margin | 203 | law | 214 phase | car19 row | line m | 203 | law |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 5649 | +1.17 | −0.18 | 4.9 | −0.001 | −0.011 | window, intercept | 5655.4 | **−11.02** | 0.000 (hold) | −0.999 |
+| 5701 | +1.66 | −0.73 | 4.8 | +0.033 | −0.137 | window | 5697.5 | −12.36 | −0.147 | −1.000 |
+| 5721 | +1.86 | −1.76 | 5.1 | +0.092 | −0.234 | window | 5717.2 | −8.30 | −0.246 | −0.935 |
+| 5730 | +1.96 | −2.22 | 5.8 | +0.127 | −0.339 | window (ends +2.00, row 5733.8) | 5730.0 | +1.12 | −0.183 | +1.085 |
+| 5740 | +2.06 | −2.54 | 6.8 | +0.100 | −0.469 | rejoin, 0.5/s | 5733.4 | **+5.70, left** | −0.132 | +1.000 |
+| 5749 | +2.16 | −2.54 | 7.2 | +0.050 | −0.496 | rejoin | | | | |
+| 5758 | +2.26 | −2.34 | 7.2 | −0.001 | −0.314 | rejoin | | | | |
+| 5766 | +2.36 | −1.36 | 6.3 | −0.050 | +0.097 | rejoin | | | | |
+| 5774 | +2.46 | +0.63 | 4.3 | −0.041 | +0.739 | rejoin | | | | |
+| 5781 | +2.56 | +3.15 | 1.7 | +0.007 | +1.135 | rejoin | | | | |
+| 5787 | +2.66 | **+5.55, left** | −0.8 | +0.056 | +1.000 | rejoin | | | | |
+
+(car19d's +s is from touchdown, t 72.819; the rows are the 0.1 s steps of `exit_c19d.out` before the departure at t 75.479. car19's rows are its own nearest 0.1 s steps, `exit_c19_l1.out`.)
+
+**The lag, by stretch** (`exit706.js` `LAG=`; |law − 203|; the shift that best fits 203(t) to law(t − d); 203's fastest change per
+0.1 s; `lag_c19d.out`, `lag_c19d_b.out`):
+
+| stretch | 214 | gap p50 / max | 203 trails the law by | 203's fastest change |
+|---|---|---|---|---|
+| car19d window, t 72.81-74.80 (intercept, ±0.25, 0.5/s) | 1 | 0.089 / 0.522 | 0.48 s | 0.054 |
+| **car19d rejoin, t 74.81-75.47, to the last loaded frame** | 1 | **0.545 / 1.146** | **1.15 s** | 0.054 |
+| car19 hold and window, t 74.80-76.05 | 1 | 0.998 / 1.001 | ≥ 1.50 s (the search's end) | 0.000 |
+| car19 window, t 76.06-76.75 | 1 | 0.864 / 1.305 | ≥ 1.50 s | 0.052 |
+| car19d lap 2, mode 1, t 97.02-97.99 (the leak) | 1 | 0.219 / 0.548 | 0.33 s | 0.053 |
+| car19d lap 1, t 16-30 | 0 | 0.014 / 0.438 | 0.01 s | 0.156 |
+| car19d lap 1, t 46-52 (the kerb gap, rows 2850-3410) | 0 | 0.019 / 0.160 | 0.01 s | 0.132 |
+| car19d lap 2, t 98-99 | 0 | 0.001 / 0.059 | 0.00 s | 0.074 |
+| car19, t 46-52 | 0 | 0.012 / 0.084 | 0.00 s | 0.125 |
+
+**What happened at the exit, in order:**
+1. In the window, the car stayed within 2.3 m of the line to row 5730, 2.5 m inside the right bend at most. It did not run wide
+   the way car19 did (11-12 m at row 5655).
+2. Through rows 5701-5730, the intercept steered 0.03-0.13 further into the bend than the law, which asked −0.14 to −0.34 (out).
+   The slip grew to 17-18.5° at rows 5734-5743, as the window closed at row 5733.8.
+3. In the rejoin, 203 followed the law's −0.5 at 0.5 per s, from +0.13 down to −0.05. Then the car snapped back: the nose went from
+   −19° to +27° in 0.5 s. The law turned to +0.74 to +1.14 to catch it, while 203 could climb only to +0.06. The car went over the
+   left edge at row 5787, 298 km/h.
+
+inferred: a 203 free to move at the law's own rate (0.13-0.16 per 0.1 s off the window) would have met the snap. That is his "the
+twitchy steering is what kept it on track". This is not proved: "law" is the law's answer to car19d's state, frame by frame, not
+what car16 would have done over the run.
+
+**Rows 3100-3160 (§14's first check for car19d):** within about 1 m of the line on both laps: at 0.05 s over rows 3095-3165, at most 0.34 m (lap 1) and 0.35 m (lap 2), both
+to the left (`ov706.js`; `ov_c19d.out` has the 1 s steps). 214 was 0 there, and 203 was the law.
+
+### 15.3 Evidence (in `p-d706-scorecard-P_2026-12-07_evidence/`)
+
+- `exit706.js` (sha256 98c444c1232bacb7), which now prints 214 and has `LAG=t0:t1[,…]`, the lag reader above. Also `ov706.js`
+  (5f4a888f85d1f66d) and `wide706.js` (a37ae61b87b5d4e1).
+- `exit_c19d.out`, `exit_c19_l1.out` (`NEAR=5750`, windows 73.3:77 and 75.3:78); `lag_c19d.out`, `lag_c19d_b.out`;
+  `ov_c19d.out` (`ov706.js … 0 160 1.0`); `wide_c19d.out` (`wide706.js … 3.0 0.1`).
+- The 214 and load counts are one-off node reads of the A and S lines (`p214`, `p209`, `lk0-3`, `st0-3`), not kept.
+
+The track's files are read in place, read-only.
+
+## 16. car19e scored (the chair's 11:34:05Z order): on the road through row 5900 on 3 of 3, but it spins about 330° at rows 5755-5787 on every pass
+
+**In one line:** the bar is green on 3 of 3 passes (2 of 2 registered), and the falsifier cannot be met because it never left the
+road. But each pass is already 18.7-23.0° sideways at the window's end, row 5735-5739. The 4 per s rejoin swings 203 from +0.14 to about
+−0.45 in 0.15 s, and the car then spins about 330°, through backwards, at rows 5755-5787, down to 152-158 km/h. It stays on the road
+and drives on. By B's scope, the slide row is the window's on all three passes.
+
+The record is `e-d706\p1\car19e\rec`: three laps, t 0-319.27, record ending at row 9628 of lap 3.
+- acs.exe ran 11:35:13Z-11:40:42Z (329.2 s, exit 0); his track BYTE-EQUAL at step 3.
+- The restore was still running when I read; it is E's to report.
+- The car: B's tree (B §13, 505e02a8…), checked 121 of 121 against `car19e.sha`. Its script differs from car19d's by B's two anchors
+  only (diff read whole): `LAND_STEER_RATE_OUT` 0.5 → 4.0, and the put-back clears `landRec` and `self.air`.
+
+### 16.1 The rows (`score19e.js`, new, on car19e, car19d and car19; `score_c19e.out`)
+
+| row | pass 1 | pass 2 | pass 3 |
+|---|---|---|---|
+| touchdown (t, row, km/h) | 73.377, 5506.9, 456 | 174.089, 5508.8, 453 | 274.691, 5505.7, 453 |
+| **bar: on the road through row 5900** | **green**: row 5900 at +4.68 s, 299 km/h, 0.04 m off the line | **green**: +4.70 s, 298 km/h, 0.05 m | **green**: +4.70 s, 302 km/h, 0.04 m |
+| **falsifier: leaves with 214 = 0** | not met: never left | not met | not met |
+| \|slip\| at the window's end (row) | **23.0° (5739)** | **22.1° (5738)** | **18.7° (5735)** |
+| **the chair's slide row, B's scope** (no \|slip\| over 15° within 0.7 s of the window's end, read only where under 15° at the end) | **the window's**: over 15° at the end, so not scored as the rejoin's | the window's | the window's |
+| **O §4: 214 ends within 0.5 s of the window's end** (scored where 209 = 1 through the end + 0.5 s) | **green**: +0.169 s, row 5753 | **green**: +0.148 s, row 5750 | **green**: +0.137 s, row 5747 |
+| CSP: "landing recovery … ended … after" | 2.17 s, at row 5753 | 2.15 s, at row 5750 | 2.15 s, at row 5747 |
+| R10 from touchdown to 5655 / 5700 (max \|slip\|) | 4.0 / 4.0 | 7.3 / 7.3 | 8.5 / 8.5 |
+| first over 15° | +1.90 s, row ~5730 | +1.90 s, row ~5729 | +2.0 s, row ~5736 |
+
+**Bar: on the road through row 5900 on 3 of 3 passes read.** There were no holds and no put-backs: no 209 = 5, 7 or 8 frames in the
+record. 214 was 1 only inside the three windows (t 73.372-75.541, 174.083-176.231, 274.688-276.825) and 0 everywhere else.
+
+**O §4's two notes:**
+1. The law far off: not seen. Each recovery ended at 2.15-2.17 s on the CSP's own line.
+2. A hold: none in the run.
+
+**On the scorer** (`score19e.js`, sha256 481395f859da8177), run on the earlier cars as a check:
+- car19d: the bar reads "LEFT at row 5786.9, +2.66 s, 214 = 1", as §15.
+- car19: both passes left at row 5733, as §13.
+- The window's end there was already 16.6° (car19d) and 26-27° (car19): B's scope puts those in the window as well.
+
+### 16.2 What happens at the window's end (checked; `wide_c19e.out`, `spin19e.out`)
+
+Pass 1, every 0.1 s from touchdown. "in m" is the offset toward the inside of the right bend from row 5650. Nose and slip are in
+degrees, + the way the bend turns.
+
+| +s | row | in m | nose | slip | 203 | 214 | km/h |
+|---|---|---|---|---|---|---|---|
+| 1.80 | 5720.7 | 2.5 | 12.7 | −9.8 | +0.088 | 1 | 340 |
+| 1.90 | 5730.2 | 2.9 | 17.5 | −15.4 | +0.132 | 1 | 328 |
+| 2.00 | 5739.4 | 3.1 | 23.2 | −23.0 | +0.141 | 1 (the window ends) | 318 |
+| 2.10 | 5748.2 | 2.9 | 9.0 | −12.3 | **−0.267** | 1 (rejoin, 4 per s) | 279 |
+| 2.20 | 5755.6 | 1.8 | −51.1 | 37.6 | −0.239 | 0 | 251 |
+| 2.30 | 5762.2 | 0.0 | −123.6 | 106.0 | +0.307 | 0 | 245 |
+| 2.40 | 5768.0 | −1.6 | −171.9 | 158.8 | +0.444 | 0 | 222 |
+| 2.50 | 5773.1 | −2.5 | 120.1 (−240) | −126.1 | +0.418 | 0 | 179 |
+| 2.60 | 5777.5 | −2.7 | 27.5 (−333) | −30.1 | +0.305 | 0 | 165 |
+| 2.80 | 5785.8 | −3.0 | 8.3 | −5.5 | +0.228 | 0 | 152 |
+
+Passes 2 and 3 are the same shape at the same rows (`wide_c19e.out`).
+
+| | pass 1 | pass 2 | pass 3 |
+|---|---|---|---|
+| 203 in the rejoin (window's end → 214 = 0) | +0.141 → −0.507 | +0.150 → −0.426 | +0.111 → −0.429 |
+| the heading over the next 1.5 s | turned to 333°, net 311° | to 338°, net 310° | to 333°, net 305° |
+| backwards (\|slip\| over 90°) from | row 5760 | row 5759 | row 5758 |
+| lowest speed | 152 km/h, row 5786 | 152, 5787 | 158, 5785 |
+| the offset through it | +3.1 → −3.0 m, on the road (four tyres loaded on most frames) | +2.7 → −2.9 m | +2.4 → −2.7 m |
+
+The raw heading, pass 1, read every 0.05 s:
+- the car turns 20° into the bend to t 75.40;
+- then 336° the other way by t 76.05, while the direction of travel turns 38°;
+- speed falls 311 → 160 km/h.
+
+This is a spin, not a wrap in the reader.
+
+**car19d and car19e from the same state.** At the window's end both are sideways and 2.5-3 m inside, with 203 at +0.14 (car19d at
+row 5732: 16.6°, 203 +0.137). After that:
+- car19d's 0.5 per s rejoin left 203 near +0.1 while the car went out over the left edge at row 5787 (§15);
+- car19e's 4 per s rejoin brought 203 to −0.43 to −0.51 within 0.15-0.17 s, toward car16's law, and the car spun.
+
+inferred: this is the snap B named for a 4 per s rejoin, starting from the window's slide. B's scope puts that pass in the window
+(C-I1), because the slide was over 15° before the rejoin began. Neither rejoin rate brings the car through row 5787 without either
+leaving the road or spinning, once the window ends 18-23° sideways.
+
+### 16.3 His lag hypothesis on car19e (`exit706.js` `LAG=`, `lag_c19e.out`)
+
+| stretch | 214 | gap p50 / max | 203 trails the law by | 203's fastest change per 0.1 s |
+|---|---|---|---|---|
+| the windows (2.0 s each), passes 1/2/3 | 1 | 0.202 / 0.056 / 0.097 p50; max 0.86 / 0.68 / 0.54 | 1.50 (the search's end) / 0.43 / 0.48 s | 0.053 / 0.052 / 0.053 (the cap) |
+| the rejoins (0.13-0.17 s) | 1 | 0.43 / 0.27 / 0.21 | 0.44 / 0.44 / 0.20 s | **0.42 / 0.41 / 0.42 (4 per s)** |
+| 1.5 s after 214 = 0 (through the spin) | 0 | 0.22 / 0.23 / 0.22 | 0.05-0.07 s | 0.66 / 0.54 / 0.42 |
+| lap 1, t 16-30 | 0 | 0.012 / 0.44 | 0.01 s | 0.157 |
+| lap 1, t 46-52 (the kerb gap) | 0 | 0.018 / 0.17 | 0.06 s | 0.141 |
+
+- The rejoin now ends within 0.14-0.17 s of the window's end, so the cap no longer rides the lap.
+- Off the window, 203 is the law, as on car19d.
+- The 0.22 gap through the spin is my law's reconstruction failing at slips of 30-180°. It was checked only to 0.007 p50 on car19's
+  ordinary driving (§14). It is not a lag: the best shift there is 0.05-0.07 s.
+
+**Rows 3095-3165, the kerb gap where car19c left (§14):** at most 0.33 m off the line on all three laps (0.33 at row 3099, 0.32 at
+row 3098, 0.33 at row 3098; to the left; 0.05 s steps).
+
+### 16.4 The steer, the nose and the ride, beside car19d and his TH (`smooth706.js` at 9654c72c1, as §13.4)
+
+| measure (p50 / p90) | car19e, whole | car19d, whole | car19e, shared | car19d, shared | his, shared (whole) |
+|---|---|---|---|---|---|
+| blocks | 283 | 96 | 62 | 37 | 59 (151) |
+| **nose p2p, 2.5-7 Hz (deg)** | **4.13** / 7.70 | **4.64** / 6.85 | 4.43 / 8.38 | 4.32 / 6.84 | cannot (no heading in his files) |
+| AC steer 2.5-7 Hz p2p (wheel deg) | 4.1 / 11.7 | 4.5 / 10.8 | 4.9 / 12.3 | 4.5 / 12.1 | 39.0 / 61.8 (31.9 / 60.9) |
+| written 203 reversals per s / band power | 14.0 / 3.3 | 22.0 / 3.6 | 17.0 / 4.9 | 17.0 / 3.4 | cannot |
+| heave power 1-5 Hz (m²/s⁴) | 125 / 673 | 145 / 1130 | 167 / 904 | 140 / 1063 | 433 / 1424 (194 / 824) |
+| height over road sd (m) | 0.035 / 0.064 | 0.036 / 0.068 | 0.036 / 0.070 | 0.033 / 0.071 | cannot |
+| pitch / roll sd (deg) | 1.50 / 1.47 | 1.61 / 1.95 | 2.20 / 2.25 | 1.63 / 2.23 | 3.15 / 2.20 (2.72 / 1.96) |
+
+At 250-420 km/h on the shared stretches (`sm_c19e_k.out`, 43 blocks; car19d's `sm_c19d_k.out`, 27; his `sm_his_k.out`, 39):
+
+| | car19e | car19d | his |
+|---|---|---|---|
+| nose | 4.75° | 4.89° | — |
+| heave | 167 | 140 | 433 |
+| pitch sd | 2.52° | 1.74° | 3.79° |
+| roll sd | 2.27° | 2.36° | 1.90° |
+
+- **The nose is car19d's, and above the 2.62° bar** registered for car19d: 4.13° whole, 4.43° shared. car19e changed only the
+  rejoin and the put-back, so the jank is unchanged.
+- The ride is no bumpier than his apart from roll, as for every car since §11.5.
+- On the shared stretches his wheel moves about 8 times as far in the 2.5-7 Hz band as the AI's (39.0° against 4.5-4.9°). inferred: his car's lock is the same 180
+  (§11.5).
+
+### 16.5 Evidence (in `p-d706-scorecard-P_2026-12-07_evidence/`)
+
+- New: `score19e.js` (481395f859da8177) and `spin19e.js` (56a3d3191eb416e8).
+- Outputs: `score_c19e.out`, `score_c19d.out`, `score_c19.out`, `spin19e.out` (its car19d and car19 lines are after those cars had
+  left the road, so they are not comparable), `wide_c19e.out`, `lag_c19e.out`, `ov_c19e.out`, and `sm_c19e{,_all,_k}.out`,
+  `sm_c19d{,_all,_k}.out`.
+- Commands, in `C:\consonance-scratch\p-d706` (`PR` the TH profile l302, `ROWS` line 2 of `rows_shared.txt`, `B706` B's rec706.js):
+  - `node score19e.js <rec> $PR`;
+  - `node spin19e.js <rec>`;
+  - `node wide706.js <rec> $PR 3.0 0.1`;
+  - `NEAR=5750 LAG=… node exit706.js <rec> $PR <kn5s> 0:1`;
+  - `node ov706.js <rec> $PR 0 320 1.0`, and at 0.05 s over t 46-49, 146-149.5 and 246-249.5 for rows 3095-3165;
+  - `smooth706.js ai <rec> $PR st`, with `ROWS` and `KMH=250-420` as §11.5.
+
+The track's files are read in place, read-only.
+
+## 17. car20r scored (the chair's 11:49:32Z and 11:54:02Z orders): car16 again, 2 clean and 2 bad, split by the lip yaw on 4 of 4
+
+**In one line:**
+- **The bar:** on the road through row 5900 on 2 of 4 passes.
+- **The scored slip row:** scores no pass. Passes 2 and 3 were clean (max |slip| 11.6° and 12.0° to row 5800) but touched down at
+  13.1° and 13.3° of roll, so they fall outside the registered gate (under 13°). The two bad passes are far outside it: 1.8 m and
+  19-20°.
+- **A's prediction** (clean where |lip yaw| < 10°/s, bad where ≥ 10°/s) **held on 4 of 4**.
+- **B's named risk occurred once:** car16's 20 m put-back rule read a 1.54 s record hole on lap 2 as a put-back, and the car went
+  off the road at row ~2233.
+
+The record is `e-d706\p1\car20r\rec`: t 0-480.004.
+- acs.exe ran 11:54:48Z-12:02:59Z (491.6 s, exit 0). The restore is E's to report.
+- The record ends at E's 480 s cap, in a fifth flight (row 5338, mode 4). There is no touchdown, so that flight is not scored.
+- The car: B's tree (B §14), checked 121 of 121 against `car20r.sha`. Its script is car16's (3bfde48d814136c4) plus B's 8 added
+  lines, and nothing else (diff read whole).
+
+### 17.1 The rows, per pass (`score20r.js`, new; `lip.js`, A's, sha256 0880060cb6d73920, run unchanged)
+
+`score20r.js` is §16's `score19e.js` plus the gate: |206| ≤ 1.0 m (land42's measure) and roll under 13° at the touchdown frame. Its
+lip yaw is A's tumble window (touchdown −1.45 to −1.30 s, the record's heading). Checked on car16's record (`score20r_tth.out`): it
+gives −12.1, −7.3 and −8.2°/s, against A's −12.3, −7.4 and −8.3 (A's §2.1 read the heading from the wheel axles).
+
+| pass | lip yaw, yawL / yawT (°/s) | touchdown 206 (m) / roll | the gate | bar: through row 5900 | max \|slip\| to 5800 (first >15°) | A's outcome | A's prediction |
+|---|---|---|---|---|---|---|---|
+| 1 (t 73.0) | **−12.2 / −12.8** | **−1.77 / 19.8°** | outside: upstream | **LEFT** at row 5664.5, +1.70 s, 5.97 m left, 214 = 1 | 179.9 (row 5528, +0.20 s) | slide → spin → off | **held** (≥ 10, bad) |
+| 2 (t 200.1) | −7.9 / −7.9 | −0.38 / **13.1°** | outside by 0.1° of roll | **ON** (+4.37 s, 0.01 m off) | **11.6**, never | clean | **held** (< 10, clean) |
+| 3 (t 300.4) | −8.4 / −8.5 | −0.56 / **13.3°** | outside by 0.3° of roll | **ON** (+4.32 s, 0.01 m off) | **12.0**, never | clean | **held** (< 10, clean) |
+| 4 (t 400.8) | **−12.1 / −12.2** | **−1.78 / 19.1°** | outside: upstream | **LEFT** at row 5668.0, +1.74 s, 6.44 m left, 214 = 1 | 180.0 (row 5529, +0.19 s) | slide → spin → off | **held** (≥ 10, bad) |
+
+For A's table, the upstream passes (`lip_c20r.out`, A's columns):
+
+| pass | lip row | lip km/h | lip offset | touchdown row | touchdown offset (206) | roll / pitch | pitch against the deck |
+|---|---|---|---|---|---|---|---|
+| 1 | 5323.0 | 439.1 | 0.17 | 5504.9 | −1.81 (−1.77) | 19.8 / −16.4 | −5.5 |
+| 2 | 5322.8 | 439.0 | 0.16 | 5507.9 | −0.35 (−0.38) | 13.1 / −16.7 | −5.4 |
+| 3 | 5323.0 | 439.1 | 0.17 | 5508.1 | −0.53 (−0.56) | 13.3 / −16.7 | −5.6 |
+| 4 | 5322.9 | 439.1 | 0.17 | 5506.0 | −1.80 (−1.78) | 19.1 / −16.6 | −5.4 |
+
+- **The split is bimodal, as A found.** The lip yaw is −12.1 to −12.2 or −7.9 to −8.4°/s, and nothing falls between. Each high-yaw
+  pass touched down at 1.8 m and 19-20°; each low one at 0.35-0.56 m and 13.1-13.3°.
+- The lip itself is the same on all four: row 5323, 439 km/h, 0.16-0.17 m off. The jack released 0.047-0.048 s before the lip after
+  1.11 s held, on the CSP's lines.
+- **car20r is car16 again.** car16 on TH (`score20r_tth.out`): −12.1 bad, −7.3 and −8.2 clean, with clean max |slip| 12.1° and 11.2°.
+  car20r: 2 bad and 2 clean, the same way round.
+
+**A's falsifier, scored as written** (p-d706-lip-A, bcd022fc7):
+- **A low-group pass sliding past 15° before row 5800:** none. The low group is |lip yaw| ≤ 8.1°/s within 0.6 m and 13°.
+  - Pass 2 has yaw 7.9 and 0.38 m but roll 13.1°, so as written it is outside A's low group too.
+  - Pass 3 (8.4°/s) is outside it by its yaw.
+  - Both stayed within 12.0°.
+- **A high-group pass (≥ 11.2°/s) staying within 15° to row 5800:** none. Both high passes passed 15° at +0.19-0.20 s.
+- **A yaw between the groups (−9 to −10.5°/s):** none.
+- So A's falsifier is not met, and the prediction holds on 4 of 4.
+
+**B's unwelcome outcome** (an inside-gate pass sliding past 15° before row 5800) is not met, because no pass is inside the gate.
+
+inferred: the gate's 13° sits 0.1-0.3° under car20r's clean touchdowns. car16's clean passes touched down at 12.1° and 11.1°,
+and car19e's pass 2 at 12.98° (A). A 14° gate would score passes 2 and 3 green. That is the
+librarian's or the chair's call, not mine; I scored the row as registered.
+
+### 17.2 The put-backs, and the named risk (checked; CSP log, `ov_c20r.out`)
+
+**Passes 1 and 4.** Stuck at rows 5778 and 5772: "its road is 40 m (35 m) above the car". Each was put back to the box with the
+counter rising: 943 m and 941 m.
+
+**Lap 2, between passes 1 and 2, B's named risk:**
+1. The record has one hole, t 116.168 → 117.712 (1.54 s, no frames; checked over the whole record, no other gap over 0.25 s).
+   Across it, the script's row (205) goes 2079 → 2080 while the car's placed row reaches 2207, and the speed goes 259 → 349 km/h.
+   inferred: the game or the script stalled 1.5 s while the car ran on, about 125 m at that speed.
+2. car16's rule read the step as a put-back: "put back by the game at row 2207 (moved 125 m, reset counter unchanged)".
+3. The car went into the box's settle mode (209 = 5, 203 = 0) at 336 km/h. CSP: "not settled after 2.00 s (… 11.7 km/h, roll rate
+   104, yaw rate −89 …); holding".
+4. It left the road at row ~2233 and was about 8 m below the road by t 122. The game put it back to the box (407 m, the counter rose).
+
+This is the car18b pass 1 kind that B named. It cost lap 2 before the jump: pass 2 came 127 s after pass 1, where the other laps' passes
+are 100 s apart.
+
+**The clear (car19e's lines):**
+- There is no "cleared by the put-back" line. Each recovery had already ended, at 2.00-2.17 s ("ended at row 5696 / 5708 / 5708 /
+  5701"), before the stuck or the put-back.
+- 214 was 1 only inside the four windows (checked over the whole record: t 73.002-75.064, 200.095-202.091, 300.363-302.356,
+  400.752-402.910). `score20r.js` counts 2 frames before pass 2's touchdown: those are the window itself, which opens 8 ms before
+  touchdown.
+
+### 17.3 Evidence (in `p-d706-scorecard-P_2026-12-07_evidence/`)
+
+- `score20r.js` (sha256 in the commit); `score20r_c20r.out`, `score20r_tth.out` (car16), `score20r_c19e.out`.
+- `lip_c20r.out`: A's `lip.js` (0880060cb6d73920, in `a-d706\lip`, run from there unchanged:
+  `node lip.js car20r <rec> <the TH profile csv>`). Its car16 check reproduces A's table: −11.9 / −7.6 / −8.1 yawL.
+- `ov_c20r.out` (`ov706.js … 0 481 1.0`). The record's gaps were read with a one-off node read of the A lines' `t`, not kept.
+
+car19e through the same gate (`score20r_c19e.out`), for the record: its touchdowns were +2.73 m at −1.4°, −0.56 m at 13.0° (inside),
+and −1.70 m at 18.9°, with lip yaw +0.7, −8.1 and −12.0°/s. All three spun the same way at rows 5755-5787 (§16). On car19e, the
+inside pass is RED by the slip row (first over 15° at row 5729): the spin there is the run-out's, whatever the touchdown.
+
+The track's files are read in place, read-only.
+
+## 18. car19f scored (the chair's 12:04:13Z order), with car20r as the control: 3 of 3 on the road, one pass of each lip class
+
+**In one line:**
+- **The bar:** on the road through row 5900, **3 of 3**.
+- **The reader's prediction (B §15):**
+  - **|slip| ≤ 12° to row 5800: RED on 3 of 3, by 0.14-0.52°** (12.14, 12.38, 12.52).
+  - **|206| ≤ 0.5 m at row 5738: green 3 of 3** (−0.20 to −0.21).
+  - **No spin: green 3 of 3.**
+- **Both falsifiers are not met.** No pass went over 15° before row 5800, and none slid before row 5655.
+- **The unwelcome outcome (car19f spins as car19e did, at the same rows) did not occur.** At row 5730 the yaw rate is −35 to −40°/s,
+  where car19e's was −89 to −97.
+- **Every lip class landed clean:**
+  - one high (−11.6 / −12.0°/s, touchdown 1.71 m and 17.7° of roll);
+  - one low (−7.8);
+  - one near zero (−3.5, touchdown +1.06 m and 5.1°).
+  - car20r, the control, slid and spun on both its high passes.
+- **The 12° row is at car16's law's own bend slip:** car16's clean passes reach 11.2-12.1° and car20r's 11.6-12.0°. On car19f the
+  maximum comes at rows 5747-5794, after the hand-over, under the law.
+
+The record is `e-d706\p1\car19f\rec`: t 0-316.775, 3 laps. acs.exe ran 12:10:19Z-12:15:49Z (330.4 s, exit 0, launch exit 0). The
+restore is E's to report. The record ends on the road at row 9628, 503 km/h, with no fourth touchdown.
+
+The car: B's tree (B §15), checked 121 of 121 against `car19f.sha` (a34b4f865e5133fb). Its script against car19e's (diff read
+whole) is B's six edits, and nothing else:
+- `LAND_STEER_WIN_S = 1.2`, read by C-I1's gate and the recovery's `inWin`;
+- the pedals' own clock `landPedT` to LAND_REC_S, cleared by a lip and a put-back;
+- the start line.
+
+### 18.1 The rows, per pass (`score19f.js`, `yaw5730.js`, new; A's `lip.js` 0880060cb6d73920, unchanged)
+
+`score19f.js` is §17's `score20r.js` plus B §15's rows. The hand-over is 214's first 0 after touchdown. Row 5738 is the first frame
+at or past it.
+
+| | car19f 1 | car19f 2 | car19f 3 | car20r 2 | car20r 3 | car20r 1 / 4 |
+|---|---|---|---|---|---|---|
+| lip yaw, yawL / yawT (°/s) | **−3.5 / −3.5** | **−11.6 / −12.0** | −7.8 / −7.8 | −7.9 / −7.9 | −8.4 / −8.5 | −12.2 / −12.8, −12.1 / −12.2 |
+| lip class (A) | near zero | **high** | low | low | low | high |
+| touchdown 206 / roll | +1.06 m / 5.1° | −1.71 m / 17.7° | −0.45 m / 12.5° | −0.38 / 13.1° | −0.56 / 13.3° | −1.77 / 19.8°, −1.78 / 19.1° |
+| hand-over: +s, row, km/h | +1.21 s, 5659.8, 380 | +1.19 s, 5653.9, 381 | +1.21 s, 5659.5, 377 | +1.99 s, 5707.4, 353 | +1.99 s, 5707.9, 353 | +2.06 s, 5695.4; +2.16 s, 5700.8 |
+| at the hand-over: \|slip\| / 206 / 203 | 2.8° / −0.37 / −0.113 | 0.8° / +0.05 / −0.004 | 1.4° / −0.37 / −0.094 | 1.4° / −0.25 / +0.027 | 1.4° / −0.25 / +0.025 | 48.7°, 48.5° (already spinning) |
+| R10: max \|slip\| to 5655 / 5700 | 5.3 / 7.8 | 8.8 / 8.8 | 7.3 / 7.3 | 8.6 / 8.6 | 10.3 / 10.3 | 58.4, 60.9 |
+| yaw rate at 5700 / 5730 / 5760 (°/s) | −32 / −35 / −76 | −19 / −40 / −81 | −27 / −36 / −81 | −23 / −37 / −93 | −22 / −36 / −82 | −126 / −152 / −1; −150 / −156 / −17 |
+| **row 1:** max \|slip\| to 5800 (where) | **12.14** (5746.8) | **12.38** (5794.2) | **12.52** (5791.4) | 11.55 | 12.00 (over 12 past the 2nd decimal) | 179.9, 180.0 |
+| **row 2:** 206 at row 5738 | **−0.199** | **−0.207** | **−0.203** | −0.211 | −0.209 | off the road |
+| **row 3:** spin to 5800 | no | no | no | no | no | yes |
+| first over 15° before 5800 | never | never | never | never | never | row 5528, 5529 |
+| bar: through row 5900 | **on**, +4.04 s | **on**, +4.03 s | **on**, +4.02 s | on | on | left at 5664.5, 5668.0 |
+| A's outcome (`lip.js`) | clean | clean | clean | clean | clean | slide → spin → off |
+
+car19e and car16 at row 5730 (`yaw_car19e.out`, `yaw_tth.out`):
+- car19e: −94, −97 and −89°/s, with |slip| 14.7-15.9°. That is the reader's −89 to −97, reproduced.
+- car16's clean passes: −38 and −39.
+
+**The falsifiers, as registered:**
+- **15° before row 5800 with 214 = 0 from before row 5690:** not met. 214 was 0 from rows 5654-5660 on all three passes (the
+  hand-over came before row 5690), and no pass reached 15° before row 5800.
+- **A slide before row 5655:** not met. The maximum to row 5655 was 5.3-8.8°.
+
+**A's lip-yaw prediction under car19f.** A's rule (clean under 10°/s, bad at or over it) fails on pass 2. That pass is high
+(−11.6 / −12.0) and touched down 1.71 m off at 17.7°, like car20r's two bad passes and car16's pass 1. It stayed clean to row 5900:
+max 12.4°, never over 15°. A scoped the rule to car16's run-out, and under car16's run-out it held: car20r 4 of 4 (§17). Under
+car19f's run-out, the lip yaw does not decide the pass.
+
+Pass 1 had the flattest touchdown of the three: −3.5°/s, +1.06 m, 5.1° of roll. It is the kind of car19e's pass 1 (+0.7°/s, +2.73 m,
+−1.4°), which spun under car19e's run-out (§16). Under car19f it stayed clean.
+
+inferred: this is the reader's mechanism B, read on the record:
+- C-I1 to row ~5655-5660 brings the car to within 0.4 m of the line at 0.8-2.8° of slip, from every touchdown here. On pass 2 that is
+  from 1.71 m and 17.7°.
+- car16's law from there turns at car16's own rate (−35 to −40°/s at row 5730, against −36 to −39 on car16's and car20r's clean
+  passes).
+- car19e kept C-I1 to 2.0 s (row ~5735) and turned at −89 to −97.
+
+Not proved here: three passes, one of each class.
+
+### 18.2 The row that went RED
+
+**Row 1 (|slip| ≤ 12° to row 5800) is RED on all three passes, by 0.14, 0.38 and 0.52°.**
+- On passes 2 and 3 the maximum is at rows 5791-5794. On pass 1 it is at row 5746.8. All three are after the hand-over, with 214 = 0
+  and the law steering.
+- The same law on its own clean passes reaches the same: car16 12.1° and 11.2° (A's table), car20r 11.55° and 12.00° (RED by under 0.005).
+- inferred: the 12° bar sits at the law's own bend slip. It reads the bend, not the landing. A bar the law itself fails on 2 of these 4
+  on clean passes cannot separate a good hand-over from a bad one. The bar is the reader's and the librarian's to restate, not mine. I
+  scored it as registered.
+
+### 18.3 The record's hole, and the put-back rule (checked)
+
+The record has one gap over 0.25 s: t 164.196 → 165.160 (0.96 s, lap 2):
+- The script's row (205) goes 4610 → 4632 while the car's placed row reaches 4743.5.
+- CSP: "moved 110 m in one step near row 4632 with the reset counter unchanged; not a put-back".
+
+So car19f's rule (car19's, the counter's) passed over a hole like car20r's lap-2 hole of §17.2. car16's 20 m rule turned that hole
+into a lost lap.
+
+There were no stucks and no put-backs. 214 was 1 only in the three windows: 73.121-74.336, 173.159-174.355, 273.077-274.290. Each
+window lasted 1.20-1.22 s, with the CSP's "ended at row 5660 / 5654 / 5659 after 1.22 / 1.20 / 1.22 s".
+
+### 18.4 Evidence (in `p-d706-scorecard-P_2026-12-07_evidence/`)
+
+- `score19f.js` (sha256 eea6d26af201d420) → `score19f_c19f.out`, `score19f_c20r.out` (the control), `score19f_c19e.out`.
+- `yaw5730.js` (a57ba44773cf54ed) → `yaw_car19f.out`, `yaw_car20r.out`, `yaw_car19e.out`, `yaw_tth.out`.
+- `lip_c19f.out`: A's `lip.js`, run from `a-d706\lip` unchanged (`node lip.js car19f <rec> <the TH profile csv>`).
+- `ov_c19f.out` (`ov706.js … 0 317 1.0`).
+
+The track's files are read in place, read-only.
+
+## 19. car19f's window, per pass by lip class, for the port (the chair's 12:19:09Z order)
+
+**(1) Which lines:**
+- Every score in §17 and §18 read E's **A lines** (every frame of car 1): `score20r.js`, `score19f.js`, `yaw5730.js`, A's `lip.js`,
+  `ov706.js` and this section's `window19f.js`.
+- None reads the S lines (~10 Hz).
+- checked, `window_c19f.out`: car19f's A lines are 74,307 frames over 316.8 s, median dt 4.00 ms (250 Hz), mean 235 per s. car20r's
+  are 116,572 over 480.0 s, median 4.00 ms, mean 243 per s.
+- That is faster than O's ~208 Hz. Each figure here is the record's own count.
+
+**(2) What the window did** (`window19f.js` → `window_c19f.out`). The window is C-I1, the cap 0.25, 0.5 per s and no hold, for
+1.2 s from touchdown. The pedals are full gas for 0.5 s, then the brake ramp to 2.0 s. Then the 4 per s rejoin to car16's law.
+
+| | near zero (pass 1) | high (pass 2) | low (pass 3) |
+|---|---|---|---|
+| lip yaw | −3.5°/s | −12.0°/s | −7.8°/s |
+| touchdown: 206 / roll / \|slip\| / km/h | +1.06 m / 5.1° / 3.3° / 455 | −1.71 m / 17.7° / 3.8° / 455 | −0.45 m / 12.5° / 3.6° / 453 |
+| +0.2 s | +1.33 m, roll −0.7°, yaw +21/s | −2.24 m, roll 6.4°, yaw +26/s | −0.59 m, roll 1.8°, yaw +24/s |
+| +0.4 s (the most off and the most slip) | **+1.43 m**, \|slip\| 4.4°, 473 km/h | **−2.26 m**, \|slip\| **8.8°**, yaw +37/s, 469 | **−0.65 m**, \|slip\| 7.1°, 467 |
+| +0.6 s | +1.02 m, yaw −14/s | −1.37 m, yaw **−39/s** | −0.41 m, yaw −22/s |
+| +0.8 s | +0.31 m, slip 0.2° | −0.86 m, slip 0.0° | −0.50 m, slip 0.6° |
+| +1.0 s | −0.10 m, 427 km/h | −0.34 m, 424 | −0.43 m, 423 |
+| **the hand-over** (214's first 0) | **+1.21 s, row 5660, 380 km/h, −0.37 m, \|slip\| 2.8°** | **+1.19 s, row 5654, 381, +0.05 m, 0.8°** | **+1.21 s, row 5659, 377, −0.37 m, 1.4°** |
+| 203 over the window: range | −0.092 … −0.002 | −0.092 … +0.016 | −0.076 … +0.005 |
+| the game's steer, +0 … +1.2 s | −0.024 … 0.000 | −0.065 … +0.006 | −0.049 … +0.001 |
+| gas / brake at +0.2, +0.6, +1.0, +1.2 s | 0.67/0, 0.76/0.01, 0.52/0.14, 0.19/0.23 | 0.65/0, 0.73/0.01, 0.51/0.14, 0.18/0.23 | 0.74/0, 0.77/0.01, 0.54/0.14, 0.20/0.23 |
+| after: hand-over +0.3 s / +0.8 s | −0.34 m, yaw −33/s / −0.18 m, slip 7.0°, yaw −69/s | −0.02 m, +5/s / −0.24 m, 4.5°, −45/s | −0.22 m, −26/s / −0.19 m, 7.0°, −74/s |
+
+**What it did, in words, for B:**
+- **On every class, the window steered little.**
+  - 203 stayed within −0.09 … +0.02. The cap is ±0.25, and it was never reached.
+  - The game's steer stayed within −0.065 … +0.006.
+  - 203's change was at most 0.041, 0.053 and 0.051 per 0.1 s on spans ending by +1.18 s, which is the cap rate (checked, a one-off read of the A lines). The "fastest" 0.052-0.095 per 0.1 s in the table's run includes the
+    rejoin's last 0.01 s at 4 per s, inside 214 = 1.
+- **The first 0.4 s:** the car rolled level (17.7° → 6.4° on the high pass; 12.5° → 1.8° on the low), yawed right at +21 to +37°/s,
+  and drifted 0.2-0.6 m further from the line. That is where the most slip was: 8.8° on the high pass, 7.1° low, 4.4° near zero.
+- **+0.4 to +1.0 s:** it came back, at −14 to −39°/s, with slip ≤ 1.1° by +0.8 s and speed peaking at 467-479 km/h at +0.4-0.6 s
+  (rows 5556-5586).
+- **The hand-over came at +1.19-1.21 s, rows 5654-5660, 377-381 km/h.** On every class: within 0.37 m of the line, |slip| ≤ 2.8°, 203
+  within 0.11 of 0.
+  - From −1.71 m and 17.7° (high), the window reached +0.05 m.
+  - From +1.06 m and 5.1° (near zero), it reached −0.37 m.
+  - From −0.45 m (low), it held −0.37 m.
+- **The pedals:** the recorded gas is 0.62-0.77 to +0.8 s (not 1.0; the column is the game's input as written), falling to 0.18-0.20
+  by the hand-over. The brake starts at +0.6 s and reaches 0.23-0.24 at the hand-over. The same numbers on all three classes, to 0.03.
+- **After the hand-over** car16's law turned in: −26 to −74°/s at +0.3-0.8 s, slip up to 7.0° at row ~5739, within 0.34 m.
+
+inferred, for the port:
+- What carries to his real car is the targets, not 203's values:
+  - **by +1.2 s / row ~5655-5660: within 0.4 m of the line, |slip| under 3°, ~380 km/h;**
+  - with the deepest excursion at +0.4 s (up to 0.55 m further off, 9° of slip on a high-yaw lip).
+- The steer that did it here is small. Under 0.1 of 203, it is this car's lock and hub; B's hub steer will need its own value for the
+  same path.
+- Not measured here: how much of the recovery is the steer and how much the car settling by itself. car20r's clean passes (car16's
+  run-out, no C-I1) reach similar offsets by row 5700 (−0.25 m at the hand-over, §18.1), but not from a high-yaw touchdown.
+
+Evidence: `window19f.js` (sha256 in the commit) → `window_c19f.out`, `window_c20r.out` (the control, the same columns), in
+`p-d706-scorecard-P_2026-12-07_evidence/`.
+
+The track's files are read in place, read-only.
+
+## 20. car0a scored (the chair's 12:49:10Z order): it never left the pit area, so R1, R2, R5 and R8 have nothing to read
+
+**In one line:**
+- car0a, his whole car in the car-0 slot on his tyres, never reached TH's line in a way the rows can read.
+- From box 0, 52 m off the line, the pure pursuit drove it into a wall 25 m off the line. It slid along the wall at 57 km/h, then fell
+  off an edge at rows 140-150 and was put back in the box. That happened 17 times in 360 s.
+- **Rows:**
+  - **R7 is RED.**
+  - **R3, R4 and R6 are green.** R6 is green only vacuously: every frame over 100 km/h was a fall.
+  - **R1, R2, R5 and R8 are not read:** no landing, no ground frame at 150-300 km/h, no lap.
+- **Neither falsifier can be tested.** The run did not test the law on the line.
+
+The record is `e-d706\p1\car0a\rec`: t 0-360.000, E's cap. acs.exe ran 13:02:40Z-13:08:47Z (366.3 s, exit 0, launch exit 0).
+- E's "SPAWN OK: car 0 started in AC_PIT_0".
+- E also left a folder `car0a-try1` (one record file). It is E's to report, and I did not score it.
+
+**The frames (the chair's point 2): the A lines of car 0 are present.**
+- 150,194 A lines, median dt 2.00 ms (500 Hz), beside 3,555 S lines.
+- 203, 204, 206, 207 and 209 are finite on every frame.
+- Every row below reads the A lines (`score0a.js`, `plant0a.js` and the one-off reads named in 20.3).
+- car19f's car 0 had S lines only (`score0a.js` with CAR=0 on it says so on its first line). E's record now carries what B §8 asked
+  for.
+
+### 20.1 The rows as registered (B §7; `score0a.js` → `score0a_c0a.out`)
+
+| row | registered | car0a | verdict |
+|---|---|---|---|
+| R1 | per landing: +0.4 s ≤ 0.55 m more off and \|slip\| ≤ 8.8°; +1.2 s ≤ 0.37 m and ≤ 2.8° | **0 landings** (no pass over row 5502) | **not read** |
+| R2 | on the road through row 5900 | no pass | **not read** |
+| R3 | F1-F5 green on the built car; the run's car is `car0a.sha` (121 OK) | B's `car0test_car.out` (7613ec79bb3810da): 49 passed, 0 failed, F1-F5 ok. E 0c: "list sha256 4753e702…; 121 files, 121 listed; EQUAL". My own `sha256sum -c` in B's car folder: 121 OK | **green** |
+| R4 | his car 0 untouched outside the run: snapshot and restore SAME, race.ini included | E 5: Documents 1645 equal → SAME (race.ini is among the 4 the run changed, and was put back); AC 42741 equal → SAME. E 6 and 6b: his track and his installed car BYTE-EQUAL after. E 7: no acs.exe | **green** |
+| R5 | course rate against the column on ground frames at 150-300 km/h, column steady 0.3 s: K in −1.0 … −4.0 | **no frame qualifies**: with all four tyres loaded car 0 never passed 85.6 km/h (t 339.76); all 18,806 frames over 100 km/h have no tyre loaded, the falls of 20.2 | **not read** |
+| R6 | above 100 km/h, 0 sign flips with \|column\| > 0.5 | 0 frames over 0.5 above 100 km/h (max \|203\| 0.43), 0 flips | **green, vacuously** (every frame there is a fall) |
+| R7 | within 6 m of the line within 20 s of the green, no wall contact | the green at t 10.381 (209 leaves 2), 206 52.4 m. First within 6 m at **t 337.65 (+327.27 s)**. Collision events from +2.69 s: 1,138 in the first 20 s, **10,726 in the run** | **RED** |
+| R8 | one flying lap timed | **no lap event** for car 0 | **not read** |
+
+**The falsifiers:**
+- **R5 outside −1.0 … −4.0:** not testable; R5 has no frame.
+- **R1 met with the ask at its bound on more than half of touchdown … +1.2 s:** not testable; there is no landing.
+
+**The unwelcome outcome (B §7):** "his car on his tyres cannot hold TH's line at his own speeds with this law". This run does not
+reach it either way. The car failed before the line, at the pit exit. B §4 lists the pit exit as not ported: car 0 drives from its
+box by the plain pure pursuit, under 60 km/h until it is within 6 m of the line.
+
+**R8's reference, named as ordered:**
+- B :202 reads "slower than his 100.8 s (A's step 0)". **100.8 s is not his.** It is car16's TH lap 2 at p70: 100.814 s, §8 of
+  this scorecard, E's lap event "lap=2;ms=100814".
+- **His lap is 88.5 s** (the brief :333), and that is the goal.
+- R8 reads against car16's 100.814 s. car0a gave no lap to read against either.
+
+### 20.2 What car 0 did (`plant0a.js` → `plant0a_c0a.out`, `plant0a_end.out`; `steps_c0a.out`; `cycle_c0a.out`; `fall_c0a.out`)
+
+**One cycle, t 99.5-117.5 (`cycle_c0a.out`, 0.5 s steps).** The 17 cycles repeat it to within a few rows.
+1. **From the box** (206 ≈ 52 m), the law turned toward the line: 203 −0.03 → −0.61, the target 60 km/h. 206 went 52 → 27 m in
+   2.5 s.
+2. **At 206 ≈ 24-25 m it met a wall.** Collision events started (5 per 0.5 s), and the column swung to +1.0, then +0.76.
+3. **Along the wall, rows 3-134, t 103-111.5:**
+   - 57 km/h and 206 25.3 m, steady;
+   - 203 a steady 0.76 (the game's steer ~137°); the law's ask 207 −0.38 rad/s;
+   - |slip| 25°;
+   - 6-43 collision events per 0.5 s, mostly 20-30.
+   - The course rate is ~0 (t 14-21: +0.002 rad/s; t 195-225: −0.000). The wall holds the car's course while the column asks a
+     turn into it.
+4. **At the wall's end, rows 134-147:** slip −100 → ±178° (it turned round). It left the ground at row ~144 (2 then 0 tyres loaded),
+   23 m off the line.
+5. **It fell** (`fall_c0a.out`): −0.9 m at +0.5 s, −16.6 m at +2.0 s, −91.7 m at +4.5 s, at 152 km/h, with 0 tyres loaded. The
+   "speeds" of 118-175 km/h in this run are these falls.
+6. **The put-back** (`steps_c0a.out`): a step of 211-221 m, 114-121 m up, to the box. The driver then read row 9621 and 206 ≈ 52.4 m.
+   This happened 17 times: t 27.64, 45.96, 63.60, … 327.53, every 17.6-18.3 s. One more was a 25 m step at t 131.05, at standstill.
+   The CSP log has 18 "car 0: jumped; clock restarts at 0, gear 1st".
+
+**The end, t 337-360.** After the last put-back, it got to the line: 206 15.2 → −0.6 m at rows 9596-27, t 337-341. Then:
+- the column went to +1.00 and stayed there to the end (t 343-360), at 20-30 km/h in gear 6;
+- 206 went from 6.2 to 18.9 and back to 2.7 m;
+- the heading turned at 15-20 rad/s while the course turned −0.05 to −0.07 rad/s (`plant0a_end.out`). inferred: it spun on the
+  spot, sliding.
+
+**The plant at low speed, for B (not R5):**
+- On the wall, the steady-column fit at 30-80 km/h reads K −0.03 rad/s per unit. That is the wall, not the plant.
+- At full column off the wall (t 343-357), the course rate is −0.06 per unit with the car spinning. That is not a plant either.
+- One unsteady stretch, t 337-341 (wall to line), reads +0.376 rad/s at a mean column of +0.111, a ratio of +3.4. Its sign is
+  against B's K_HAT −2.0. inferred: this is one swing, not a fit. It is named only so the next run checks the sign first.
+- **This record does not identify the plant on car 0.** R5 needs ground frames at 150-300 km/h.
+
+inferred, for B and the chair:
+- car16's pit exit, which car20r and car19f carry ("leaves its box along the pit line … to the merge at row 92", in car20r's CSP log, §17.2), avoids this wall.
+- The plain law from box 0 cannot, because the line it pursues is on the far side of a wall from the box.
+- Either a pit-line exit, as car16's, or a start placed on the line, would let R1-R8 read the law. This run tested only the pit
+  exit.
+
+### 20.3 Evidence (in `p-d706-scorecard-P_2026-12-07_evidence/`)
+
+- `score0a.js` (sha256 95d8c6aca4c70065) → `score0a_c0a.out`. It reads B §7's rows from the A lines and recomputes the driver's
+  μ(Fz)·g/v bound from the car's `tire_lat_curve.lut` for the premise falsifier.
+  - Checked on car19f's car 1 (CAR=1): R1 3 of 3, R2 3 of 3, its laps 100.082 and 99.817 s. That run is not this row's; the check
+    only shows the reader reads.
+- `plant0a.js` (e53f53793755c34f) → `plant0a_c0a.out` (stretches and fits), `plant0a_end.out` (`ST=337:341,343:357,…`).
+- `steps_c0a.out`, `cycle_c0a.out`, `fall_c0a.out`: one-off node reads of the A lines and E lines (car 0), kept as outputs. Their
+  commands print t, rows, 206, km/h, the pedals, 203, slip, the collision count per 0.5 s, and the height change. No position is
+  printed.
+
+The track's files are read in place, read-only.
+
+## 21. car0c2 scored, why first (the chair's 14:41:15Z and 14:42:56Z): the loop's plant gain grows with speed, and the course lags the yaw
+
+**The mechanism (measured):**
+- The law steers the course rate with a fixed plant, K_HAT −2.0 per unit column.
+- His car's yaw per unit column grows with speed. On grip frames it is −1.4 at 20-80 km/h, −1.9 at 80-150, −3.3 at 150-250 and −7.3
+  at 250-320, while the course follows 0.4-0.6 s late.
+- So at 250-300 km/h the column the law asks for yaws the car 1.6-3.7 times as fast as the law assumes. The slip builds past 15° in
+  0.15-0.45 s and the course hardly moves. The law sees no course change, adds column, then swings it the other way.
+- That is the "drunk" swing he saw.
+
+**Where:** each of the three fast departures starts where the slip passes 15°:
+- t 21.45: row 171, 260 km/h;
+- t 39.65: row 172, 279 km/h;
+- t 65.40: row 142, 248 km/h.
+
+All three are in section 1 of C's table (rows 9150-200, "The Back Straight"). His band there is 0.0-3.4°.
+
+The record is `e-d706\p1\car0c2\rec`, car 0's A lines: 27,502 frames, t 0-115.0, at 4.00 ms (250 Hz). The run was ended early at his
+word (acs.exe 14:38:43Z-14:40:52Z, 128.7 s, exit 0). E's restore reads SAME (Documents 1645, AC 42741), his track and his installed
+car are BYTE-EQUAL, and no acs.exe was left running.
+
+### 21.1 The five reads the chair asked for
+
+**R5, the plant gain (`why0c2.js` (1) → `why_c0c2.out`):**
+- **As registered: not read.** No ground frame at 150-300 km/h held the column steady for 0.3 s. The column never settles at speed.
+- **The wider read:** grip frames are all four tyres loaded, |slip| < 15°, 209 = 1 or 6, |203| ≥ 0.02. Each fit takes the rate at
+  its best lag.
+
+| km/h | frames | yaw rate per unit column (lag) | course rate per unit column (lag) |
+|---|---|---|---|
+| 20-80 | 4,479 | −1.36 (0.42 s), corr −0.70 | −0.33 (0.26 s), corr −0.34 |
+| 80-150 | 479 | −1.87 (0.18 s), corr −0.80 | −1.01 (0.60 s), corr −0.86 |
+| 150-250 | 332 | **−3.28** (0.02 s), corr −0.85 | −1.43 (0.42 s), corr −0.69 |
+| 250-320 | 77 | **−7.31** (0.12 s), corr −0.99 | +1.02 (0 s), corr +0.77 |
+
+- At 150-250 km/h the course-rate gain, −1.43, is inside B's −1.0 … −4.0, but only at a 0.42 s lag.
+- The 250-320 km/h row is 77 frames, mostly from the departures, where the car turned one way while its course went the other.
+
+**R6, sign flips with |column| > 0.5 above 100 km/h:**
+- **1 flip**, at t 23.55, row 301, 114 km/h, with **0 tyres loaded**. That is the car tumbling after the first departure, not a swing
+  on grip.
+- The lock-to-lock swings came at slip, before that point:
+  - in the pit exit at 57 km/h, the column went +0.58 → −1.00 in under 1 s, then held full lock for 2 s;
+  - in the departures it went +0.43 → −0.91 (t 39.5-40.4) and +0.37 → −1.00 (t 65.35-66.25).
+- Each reversal crossed zero at a slip already over 20° (29-31°, 48° and 43°).
+
+**The ask against the measured rate (`why0c2.js` (2), `dep0c2.js` → `dep_c0c2.out`):**
+
+| stretch on the line | km/h | course rate behind the ask | yaw rate behind 203 |
+|---|---|---|---|
+| t 18.95-20.86, rows 48-133 | 100-208 | 0.08 s, corr 0.49, gain 1.29 | 0.02 s, −3.25 per unit |
+| t 37.30-39.13, rows 48-135 | 100-253 | 0.68 s, corr 0.60, gain 2.03 | 0.02 s, −4.47 |
+| t 39.22-40.60, rows 141-245 | 252-264 | 0.56 s, corr 0.88, gain 0.38 | 0.40 s, −4.72 |
+| t 63.67-65.44, rows 66-145 | 100-248 | 0.52 s, corr 0.84, gain 1.38 | 0.36 s, −3.83 |
+
+- **Is the loop oscillating? Yes, and the swing grows.**
+  - On the line the column's half-swing grows from the first half of each stretch to the second, on all four (0.14 → 0.31,
+    0.06 → 0.08, 0.19 → 0.47, 0.14 → 0.23).
+  - Its half-period is about 0.9-1.0 s, so about **0.5 Hz** (inferred, from the swings in `dep_c0c2.out` and `tl_c0c2.out`).
+  - No stretch completes two swings before it departs, so no period is fitted.
+- **One departure, read at 0.05 s (t 21.0-22.4):**
+  - At rows 141-171 the column sat at −0.20 to −0.01, the yaw rate went up to +1.0 rad/s, the course rate went only 0.07 → 0.39,
+    and the slip grew 1° → 15°.
+  - The ask turned the column to +0.43 by row 210. The yaw went to −2.3 rad/s while the course was still +0.46 (row 206), then to
+    −3.2.
+  - 206 went from −2.1 to +7.5 m, the slip from 2° to 93° by row 247, and the tyres unloaded at row 235.
+  - Gas was 1.00 throughout. At 206 > 6 m the target falls to 60 km/h, and the brake came on at row 210 (0.41, then 1.0), with the
+    car already yawing at −3 rad/s.
+
+**The clutch (his corner-control pedal):**
+- **What the law sent:** 0, where his press bin is ≥ 0.5 and the brake is 0, at **rows 191-210** on each pass (his bins 19-20).
+  That is 1,041 frames on the line, t 20.45-99.16.
+- **When:** each departure's slide started before row 191 (slip past 15° at rows 142-175).
+- inferred: the clutch did not start the slides. It does sit inside the first spin's second rise (rows 194-210).
+- The game's clutch column also reads 0 where the law sent 1 (for example rows 140-156 on passes 2 and 3). I did not separate those.
+  inferred: his car's own shift clutch.
+
+**Where each crash starts (`why0c2.js` (5); a spin, four tyres unloaded for 0.2 s, or a collision; events within 3 s grouped):**
+- **The pit exit.** It overshoots the pit line from 14.4 m to −14 m and −25 m, at full lock for 2 s and 30-70° of slip, at 57 km/h.
+  Contacts at t 15.33 (pit row 53) and t 32.20 (pit row 45).
+  - Exits 3 and 4 gave up at 25 m (pit rows 36-38). The profile law then drove from there.
+- **The line, section 1 (rows 9150-200).** The three fast departures named above, at rows 142-175 and 248-279 km/h. Each ends with
+  the tyres unloaded and a fall, and then the game put the car back at t 27.24, 46.46 and 71.18.
+- **The pit area.** After the give-ups:
+  - spins at the start line at rows 9592-9628 (t 51.67, 400 events; t 76.30, 619 events);
+  - the wall 25 m off the line at rows 42-140 (t 88.76-108.53, 441 events), as in car0a's run (§20).
+
+**The mechanism in one line:**
+- The law closes its loop on the course rate with a gain fixed at −2.0, while his car's yaw per unit column is −3.3 to −7.3 at
+  150-320 km/h and its course follows 0.4-0.6 s behind the yaw.
+- So the law over-rotates the car into slip, sees no course change, adds column, then reverses: a growing 0.5 Hz swing that ends in a
+  spin at 250-300 km/h.
+- measured: the gains, the lags and the order of events. inferred: that this order is the cause.
+
+**For the AI car's law (inferred):**
+- A law on this car needs the yaw rate, not the course rate, as its measured state, and a gain that falls with speed.
+- Or it needs a slip state: his own drift is 20-60° in most sections (C's table).
+
+### 21.2 R1-R9 and PE1-PE3, as registered (`score0c.js`, base rows → `score0c_c0c2_base.out`; `r9c2.js` → `r9_c0c2.out`)
+
+| row | car0c2 | verdict |
+|---|---|---|
+| PE1-PE2 | four exits: 1 and 2 reached pit row 91, while 3 and 4 gave up at 25 m. Max \|206\| 14.39, 24.95, 24.99, 24.96 | **RED** |
+| PE3 | the first exit ends at +7.45 s, with 3 collision events before it | **RED** |
+| the port's falsifier | 9 collision events with 209 = 6 | **MET** |
+| R1, R2 | 0 landings | not read |
+| R3 | E: "123 files, 123 listed; EQUAL" (09da5ca5…); B's `car0c2_car.out`: 123 passed | green |
+| R4 | SAME / SAME, BYTE-EQUAL ×2, no acs.exe | green |
+| R5 | no frame qualifies (21.1) | not read |
+| R6 | 1 flip, airborne (21.1) | RED as registered |
+| R7 | within 6 m at +7.46 s, 6 collision events in 20 s | **RED** |
+| R8 | no lap | not read |
+| R9 | section 1: median \|drift\| 21.0° against his 0.0-3.4°, 1,090 spin frames → **slid (spin)**. Section 2: 60.8° against 9.4-34.8° → **slid high**. Sections 3-22 not reached | **slid** |
+
+- B §11.5's R9 prediction ("grips everywhere, slides low") is wrong on the two sections the car reached. It slid high and spun.
+- B's car0c bound rows (§10's 300 row, C1 and the bound's falsifier) were not computed. The chair's 14:42:56Z put the mechanism first
+  and the car-0 route is closed.
+
+### 21.3 Evidence (in `p-d706-scorecard-P_2026-12-07_evidence/`)
+
+- `why0c2.js` → `why_c0c2.out`
+- `dep0c2.js` → `dep_c0c2.out`
+- `tl0c2.js` → `tl_c0c2.out` (every 0.25 s)
+- `r9c2.js` → `r9_c0c2.out`
+- `score0c.js` with `env0c.js` → `score0c_c0c2_base.out`. PLAN was unset, so car0c's bound block did not run.
+
+They print numbers, rows and collision depths, and no position. The track's files are read in place, read-only.
+
+## 22. car11 on D, timed (the chair's 14:47:09Z and 14:55:10Z): A §5's control reads "the physics version"
+
+The record is `e-d706\p1\car11\rec`, car 1, the AI car (car 0 is his, parked). E's checks:
+- the car is exactly its sha list: "146 files, 146 listed; EQUAL" (3c7bd610…);
+- the restore reads SAME / SAME;
+- his track is BYTE-EQUAL;
+- no acs.exe was left running;
+- exit 0.
+
+**Laps** (`lap11.js` → `lap_c11_D.out`, `cmp11.js` → `cmp_c11.out`; the timed laps are lap 2 on, with no pit frames):
+
+| run | timed laps, s | mean | spread |
+|---|---|---|---|
+| **car11 on D** (this run) | **99.475, 99.280, 99.392** | **99.382** | 0.195 |
+| car11 on L (run 11, from lib-l310) | 99.642, 99.787, 99.514, 99.590 | 99.633 (A: 99.616) | 0.273 |
+| car19f on D (E §32) | 100.082, 99.817 | 99.950 | 0.265 |
+
+- Laps 1 and 2 (189.954 s and 194.993 s) carry pit frames and put-back steps. They are not timed and I did not read them.
+- Against the times the chair named:
+  - car11 on L, 99.5 s: −0.1 s;
+  - car16, 100.8 s: −1.4 s;
+  - **his 88.5 s: +10.9 s (+12.3 %).**
+
+**A's §5 reading: ~99.6 means the physics version; ~99.95 means the machine or the track copy.**
+- **Ruled: the physics version.** car11 laps 99.28-99.48 on D. That is no slower than on L (0.25 s faster), and 0.34-0.80 s under
+  car19f's 99.817-100.082, outside A's 0.2 s window.
+- So D's machine and track copy do not cost car11 the 0.578 s.
+- A's falsifier ("laps within 0.2 s of car19f's 99.817-100.082") is not met.
+- By section, car11's D run matches its L run within ±0.07 s everywhere. Its whole difference from car19f is car19f's own:
+
+| | car11 on L | car11 on D | car19f on D | car19f − car11 on L |
+|---|---|---|---|---|
+| on the ground (20 sections) | 95.157 | 94.925 | 95.739 | **+0.582** (A: +0.578) |
+| the jump and the run-out (sections 14-15) | 4.471 | 4.450 | 4.203 | **−0.268** (A: −0.252) |
+
+- car19f's largest ground losses are S2 (rows 200-1650) +0.201, section 17 (rows 6250-6800) +0.149, section 10 (rows 4050-4450)
+  +0.105 and section 8 (rows 3450-3700) +0.101. My section edges are C's, not A's pieces, hence the 0.004 s and 0.016 s differences.
+- inferred: the 0.578 s lives in car19f's physics, the v0.12.0 car files, against car11's head. The driver is not the cause (A §1)
+  and the machine is not the cause (this run).
+
+**Against his 88.5 s, by section: not read.** His whole TH lap is not on D:
+- his speed by row (`his_by_row.json`) and his lap file are on L only (L292);
+- his recorder files here are short practice runs;
+- his one replay is not a whole lap.
+
+On D, car11 is 10.9 s slower than him over the lap. Where that time goes needs his lap on D, or L runs `lap11.js` against
+`his_by_row.json`.
+
+Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`): `lap11.js`, `cmp11.js`, `lap_c11_D.out`, `lap_c19f_D.out`, `lap_run11_L.out`,
+`cmp_c11.out`. They print lap and section times and rows, and no position.
+
+## 23. car21 scored (the chair's 15:23:44Z; `handback/p-d706-car21-B_2026-12-07.md` §4, §4a, as registered): sideways where he asked, 1.05 s slower than car19f
+
+**The run:**
+- The record is `e-d706\p1\car21\rec`, car 1 (car 0, his car, parked).
+- E's car is `car21-p70`: B §6's 124-file list, line for line, plus one file, `data/t180_pace_sweep.txt`, the skill 0.70 sweep. Its
+  list reads "125 files, 125 listed; EQUAL" (bc6abf28…).
+- The restore reads SAME / SAME, his track is BYTE-EQUAL, no acs.exe was left running, and the run exited 0.
+- Laps 2 and 3 are timed. Lap 1 is the out-lap.
+
+**What it shows:** his "more sideways" (09:05) is met in all three places. car21 is inside his p50 ±10° at the Chicane, the Bus
+Stop and Cup Corner's exit, and both controls are outside on the low side, 17-44° under his p50. It does that with 0 lock-to-lock swings, with
+no spin, inside his band in every one of C's 22 sections, and with car19f's landing rows green. It costs 1.05 s a lap against car19f,
+mostly in S2 (rows 200-1650).
+
+### 23.1 The ±10° rows (B §4a; `side21.js` → `side_car21.out`, `side_car19f.out`, `side_car11.out`)
+
+This is the section median |drift| over ground frames (209 = 1, all four tyres loaded) on the timed laps. Drift is the record's
+heading less its velocity's direction, folded to 0-90°. The record carries no local velocity, so this is the same proxy §21 used.
+
+| row | his p50 ±10° | **car21** | car19f (control) | car11 (control) | his words met? |
+|---|---|---|---|---|---|
+| R9-CH, the Chicane (rows 3450-3700) | 29.0-49.0 | **32.3, inside** | 9.0, outside | 9.3, outside | **yes** |
+| R9-BS, the Bus Stop (rows 2000-2200) | 40.6-60.6 | **48.4, inside** | 9.2, outside | 6.8, outside | **yes** |
+| R9-CX, Cup Corner's exit (rows 7550-7750) | 20.4-40.4 | **35.7, inside** | 13.0, outside | 13.8, outside | **yes** |
+
+- Per lap, car21 reads 32.4 / 32.3, 48.3 / 48.4 and 35.7 / 35.8. There is no spin frame in any of the three.
+- All three are inside his band too.
+- B §4a's prediction, "inside ±10° in all three", is right. Its "wrong if" (outside in two or more, or under a control in two or
+  more) is not met.
+- The Bus Stop drives 48.4° against W-d's 50.6° setpoint, and the Chicane 32.3° against the law's 35.1°. The car reaches within
+  3° of its setpoint.
+
+### 23.2 The other rows
+
+- **D1, the drunk row (0 lock-to-lock swings a lap):** 0 on lap 2 and 0 on lap 3. **Green.** No ground frame over 100 km/h reaches
+  |203| ≥ 0.8. On the ground 203 stays within −0.345 to +0.292. The controls are 0 too.
+- **R9 (C's table, `side_car21.out`):** inside his band in **all 22 sections**, with no spin.
+  - B §4's prediction is right: in the band in S2 (17.9° against 9.4-34.8), Parabola (23.9 against 7.8-32.8), Eagle (22.7 against
+    17.1-31.3) and Cup Corner (25.7 against 21.4-36.8).
+  - The controls sit low in five sections each (S2, the Bus Stop, Parabola, Eagle and Cup Corner). car11 is also high in the run-out (19.0° against 0.0-4.4).
+- **car19f's landing rows** (`score19f.js` → `score19f_c21.out`, 3 passes):
+
+| row | pass 1 | pass 2 | pass 3 | verdict |
+|---|---|---|---|---|
+| L1, on the road through row 5900 | yes, −0.04 m | yes, −0.04 m | yes, −0.05 m | **green** |
+| L2, \|206\| ≤ 0.5 m at row 5738 | −0.172 | −0.177 | −0.174 | **green** |
+| L3, no spin to row 5800 | none | none | none | **green** |
+| L4, \|slip\| ≤ 12° to row 5655 | 6.4 | 5.8 | 5.9 | **green** (car19f's own: 5.3-8.8) |
+
+- The slip reaches 46.7° by row 5800, first over 15° at row 5741. That is in the bend from row 5700, where the drift target asks for
+  angle by design. B §4 does not carry that row (P §18.2).
+
+### 23.3 The lap (`lap11.js` → `lap_c21_D.out`; `cmp11.js` → `cmp_c21.out`)
+
+| run on D | timed laps, s | median |
+|---|---|---|
+| **car21** | **101.015, 100.991** | **101.003** (spread 0.024) |
+| car19f (E §32) | 100.082, 99.817 | 99.950 |
+| car11 (§22) | 99.475, 99.280, 99.392 | 99.382 |
+
+- **T1, against car19f:** +1.053 s. B predicted 0.3-1.5 s slower, so **inside the prediction**. Not faster and not over 3 s, so
+  not wrong.
+- **P1, faster than car11's 99.382:** +1.621 s. **Fails**, as B §4a predicted for v0.12.0's physics.
+- **T2, against his 88.5 s:** +12.5 s (+14.1 %). B predicted the gap would stay near 11-13 s: inside.
+- **Where it loses and gains against car19f, by C's sections** (the whole ground loss is +1.065; the jump and run-out −0.008):
+  - It loses most in S2 (rows 200-1650), **+0.897**. Then section 10 (4050-4450) +0.311, section 17 (6250-6800) +0.240,
+    section 3 (1650-2000) +0.168 and section 21 (8100-8400) +0.150.
+  - It gains in Cup Corner, section 19 (7230-7700), **−0.388**, the Chicane, section 8 (3450-3700), **−0.344**, and Parabola,
+    section 6 (2700-3100), −0.192.
+  - inferred: S2's 0.9 s is the ceiling's cost that B §2 put on S2's targets. The gains are where the drift target turns the car
+    sooner.
+  - Not read: the speed by row against the targets, which would tell the ceiling from the drift.
+
+**The unwelcome outcome named in B §4** (leaving the road or spinning on a lap where car19f did not, or more than 3 s slower) **did
+not happen.**
+
+Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`): `side21.js`, `side_car21.out`, `side_car19f.out`, `side_car11.out`,
+`score19f_c21.out`, `lap_c21_D.out`, `cmp_c21.out`. They print rows, angles and times, and no position.
+
+NEXT: librarian reads §23 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair shows him car21's sideways rows and its 101.0 s, and routes car22, when the librarian has read §23

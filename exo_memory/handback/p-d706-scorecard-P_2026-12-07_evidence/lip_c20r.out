@@ -1,0 +1,7 @@
+car20r: 116572 frames, 4 crossings of row 5502
+pass   t_td  lipRow lipKmh  yawL  yawT  yawG pathL  offL | tdRow  offT o206  roll pitch p-deck | max|slip|5800 5900  first>15 row  outcome
+   1   73.01  5323.0  439.1 -12.2 -12.8  -0.1  -0.5  0.17 | 5504.9 -1.81 -1.77  19.8 -16.4   -5.5 |     179.9 179.9    +0.20 5528  off (put back at row 5786), spin before
+   2  200.10  5322.8  439.0  -7.9  -7.9  -0.1  -0.3  0.16 | 5507.9 -0.35 -0.38  13.1 -16.7   -5.4 |      11.6  11.6    never    -  clean
+   3  300.37  5323.0  439.1  -8.4  -8.5  -0.1  -0.3  0.17 | 5508.1 -0.53 -0.56  13.3 -16.7   -5.6 |      12.0  12.0    never    -  clean
+   4  400.76  5322.9  439.1 -12.1 -12.2  -0.1  -0.5  0.17 | 5506.0 -1.80 -1.78  19.1 -16.6   -5.4 |     180.0 180.0    +0.19 5529  off (put back at row 5781), spin before
+sign check: offT agrees with 206 in sign on 4, disagrees on 0 (|206| > 0.1)

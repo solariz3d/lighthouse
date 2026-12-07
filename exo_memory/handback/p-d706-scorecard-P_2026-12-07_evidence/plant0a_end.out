@@ -1,0 +1,4 @@
+t 337-341: 1565 frames; 203 0.111, game steer 20.1, 207 ask 0.273 rad/s, 64 km/h; course rate 0.376 rad/s, heading rate -0.516; radius 47 m; rate / 203 = 3.37; rows 9596 -> 27, 206 15.3 -> -0.6
+t 343-357: 5024 frames; 203 1.000, game steer 180.0, 207 ask -0.242 rad/s, 24 km/h; course rate -0.057 rad/s, heading rate -16.864; radius 114 m; rate / 203 = -0.06; rows 44 -> 129, 206 6.2 -> 2.8
+t 343-349: 2152 frames; 203 1.000, game steer 180.0, 207 ask -0.497 rad/s, 27 km/h; course rate -0.065 rad/s, heading rate -19.572; radius 116 m; rate / 203 = -0.07; rows 44 -> 87, 206 6.2 -> 18.9
+t 349-357: 2873 frames; 203 1.000, game steer 180.0, 207 ask -0.051 rad/s, 21 km/h; course rate -0.051 rad/s, heading rate -14.833; radius 112 m; rate / 203 = -0.05; rows 87 -> 129, 206 18.9 -> 2.8

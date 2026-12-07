@@ -1,0 +1,5 @@
+pass 1: 5700: yaw -46 deg/s, |slip| 3.9, +1.59 s; 5730: yaw -94 deg/s, |slip| 15.4, +1.90 s; 5760: yaw 581 deg/s, |slip| 85.0, +2.27 s
+pass 2: 5700: yaw -44 deg/s, |slip| 4.8, +1.60 s; 5730: yaw -97 deg/s, |slip| 15.9, +1.91 s; 5760: yaw 506 deg/s, |slip| 99.5, +2.28 s
+pass 3: 5700: yaw -38 deg/s, |slip| 5.2, +1.63 s; 5730: yaw -89 deg/s, |slip| 14.7, +1.94 s; 5760: yaw 422 deg/s, |slip| 107.1, +2.33 s
+gaps over 0.25 s: none
+214 = 1: 73.372-75.539; 174.083-176.228; 274.688-276.822

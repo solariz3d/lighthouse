@@ -1,0 +1,5 @@
+takeoff 43.321: c12 over 0 on 538 frames, 0.076 .. 1.504 s (1.43 s); in first 1.0 s: yes
+takeoff 67.490: c12 over 0 on 566 frames, 0.074 .. 1.415 s (1.34 s); in first 1.0 s: yes
+put-back at t 11.647
+put-back at t 54.780
+last frame t 102.092, km/h 0.0

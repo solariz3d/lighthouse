@@ -1,0 +1,17 @@
+base-name lengths (chars): s00:18 s01:18 s02:16 s03:16 s04:25 s05:25 s06:3 s07:3 s08:4 s09:4 s10:12 s11:12
+
+220826-131336: "setup" at byte offsets (fraction of file) 0.1198, 0.1198
+  around it: MODEL_CONFIG= | <18 chars> | <15 chars> | <12 chars> | SETUP= | <12 chars> | <37 chars> | <15 chars> | <10 chars> | <12 chars> | <17 chars> | <20 chars> | <11 chars> | <9 chars> | FILE= | <6 chars> | <9 chars> | <11 chars> | <23 chars> | <8 chars> | <10 chars> | <15 chars> | <15 chars> | <8 chars> | <9 chars> | <18 chars> | <17 chars> | <20 chars> | <10 chars> | <17 chars> | <16 chars>
+  around it: <11 chars> | <6 chars> | <24 chars> | <12 chars> | FIXED_SETUP=0 | <20 chars> | <27 chars> | MODEL_CONFIG= | <11 chars> | <11 chars> | <12 chars> | <25 chars> | <8 chars> | <8 chars> | <8 chars> | <35 chars> | <21 chars> | <24 chars> | <59 chars> | <16 chars> | TEAM= | <8 chars> | <8 chars> | <53 chars>
+
+240826-103654: "setup" at byte offsets (fraction of file) 0.0806, 0.0806
+  around it: MODEL_CONFIG= | <18 chars> | <15 chars> | <12 chars> | SETUP= | <12 chars> | <37 chars> | <15 chars> | <10 chars> | <12 chars> | <17 chars> | <20 chars> | <11 chars> | <9 chars> | FILE= | <6 chars> | <9 chars> | <11 chars> | <23 chars> | <8 chars> | <10 chars> | <15 chars> | <15 chars> | <8 chars> | <9 chars> | <18 chars> | <17 chars> | <20 chars> | <10 chars> | <17 chars> | <16 chars>
+  around it: <11 chars> | <6 chars> | <24 chars> | <12 chars> | FIXED_SETUP=0 | <20 chars> | <27 chars> | MODEL_CONFIG= | <11 chars> | <11 chars> | <12 chars> | <25 chars> | <8 chars> | <8 chars> | <8 chars> | <35 chars> | <21 chars> | <24 chars> | <59 chars> | <16 chars> | TEAM= | <8 chars> | <8 chars> | <53 chars>
+
+240826-104551: "setup" at byte offsets (fraction of file) 0.0739, 0.0739
+  around it: MODEL_CONFIG= | <18 chars> | <15 chars> | <12 chars> | SETUP= | <12 chars> | <37 chars> | <15 chars> | <10 chars> | <12 chars> | <17 chars> | <20 chars> | <11 chars> | <9 chars> | FILE= | <6 chars> | <9 chars> | <11 chars> | <23 chars> | <8 chars> | <10 chars> | <15 chars> | <15 chars> | <8 chars> | <9 chars> | <18 chars> | <17 chars> | <20 chars> | <10 chars> | <17 chars> | <16 chars>
+  around it: <11 chars> | <6 chars> | <24 chars> | <12 chars> | FIXED_SETUP=0 | <20 chars> | <27 chars> | MODEL_CONFIG= | <11 chars> | <11 chars> | <12 chars> | <25 chars> | <8 chars> | <8 chars> | <8 chars> | <35 chars> | <21 chars> | <24 chars> | <59 chars> | <16 chars> | TEAM= | <8 chars> | <8 chars> | <53 chars>
+
+270826-042552: "setup" at byte offsets (fraction of file) 0.8251, 0.8253
+  around it: MODEL_CONFIG= | <18 chars> | <15 chars> | <12 chars> | SETUP= | <12 chars> | <37 chars> | <15 chars> | <10 chars> | <12 chars> | <17 chars> | <20 chars> | <11 chars> | <9 chars> | FILE= | <6 chars> | <9 chars> | <11 chars> | <23 chars> | <8 chars> | <10 chars> | <15 chars> | <15 chars> | <8 chars> | <9 chars> | <18 chars> | <17 chars> | <20 chars> | <10 chars> | <17 chars> | <16 chars>
+  around it: <11 chars> | <6 chars> | <24 chars> | <12 chars> | FIXED_SETUP=0 | <20 chars> | <27 chars> | MODEL_CONFIG= | <11 chars> | <11 chars> | <12 chars> | <25 chars> | <8 chars> | <8 chars> | <8 chars> | <35 chars> | <21 chars> | <24 chars> | <59 chars> | <16 chars> | TEAM= | <8 chars> | <8 chars> | <53 chars>
