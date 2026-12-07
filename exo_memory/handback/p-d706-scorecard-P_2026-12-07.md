@@ -3012,4 +3012,149 @@ Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
 
 They print rows, offsets, speeds, rates, columns and counts, and no position and no value of his.
 
-NEXT: librarian reads §32 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair routes the departure past row 360 (R fails on every size, × 0.70 the winner) when the librarian has read §32
+## 33. Why × 0.70 leaves after row 360, read against car21 (the chair's 21:44:58Z; librarian "15:4x"; P §32; TIER check it; no AC run)
+
+**The departure is decided before row 355. The first row where it goes wrong is row 323, and what goes first is the yaw ask.**
+- **Row 323** is where the law's own predicted miss, 1.5 s ahead, passes its dead band to the + side: −0.11 m at row 320, then
+  **+0.72 m at row 323**. From there, on its own reckoning, the car is set to cross the line.
+- At row 323 the column still asks for more turn toward + than the line has: +0.605 rad/s against the line's +0.432.
+  - **The law's own ask is under the line's turn** (+0.335: the × 0.70 feed-forward +0.302 and the line part +0.032).
+  - **The extra is the column's drift part, +0.270 rad/s**: the drift target β* at −16.6° asked of a car at β −8.0°.
+- What follows comes from the car's response, not the ask:
+  - **rows 326-347: the yaw rate lags the falling ask** by +0.16 to +0.24 rad/s;
+  - **rows 332-365: the body slip unwinds** from −8° to +1°, which adds +0.24 to +0.47 rad/s to the course beyond the yaw.
+  - So **the course's angle to the line, ψ, grows from 1.7° at row 323 to 8.0° at row 347**. There the line part reaches its bound on
+    17 of 17 passes, with its predicted miss at +15.9 m.
+- **Inside rows 355-410 nothing new goes wrong:**
+  - the speed is 12-13 km/h under the window;
+  - the yaw follows its ask within 0.10 rad/s to row 368;
+  - the course follows the line's turn within 0.10 rad/s to row 374;
+  - the line part stays at its bound on 16-17 of 17 passes.
+  - The car carries the 10-14° angle it built at rows 320-353, and its 206 climbs about 0.23 m a row to +7.35 m at row 386. It leaves
+    at row 388.
+- **car21 holds it by drifting.** Its body slip is −54° at row 305, swings through 0° at row 347 and reaches +28° by row 389. It yaws
+  −1.2 to −2.9 rad/s through rows 314-386, while its course stays within 0.2 rad/s of the line's turn to row 374. Its ψ stays within
+  −1.3° to +3.1°, and its 206 within −0.66 to +0.13 m.
+
+### 33.1 The rows (medians: car23e-070 over its 17 passes, car21 over its 3 laps; `why23.js` → `why_23e070.out`)
+
++ is the side the line turns toward at rows 160-350 (P §30). The line's turn rate V κ changes sign between rows 344 and 347 (§32.2).
+
+| row | 206, m: car23e / car21 | ψ, deg: car23e / car21 | the line's turn V κ, rad/s | car23e ask: column = law + drift part | car23e yaw / course | car21 yaw / course | β, deg: car23e / car21 | line part (bound), passes at it | km/h over the window: car23e / car21 |
+|---|---|---|---|---|---|---|---|---|---|
+| 305 | −3.05 / −0.66 | −0.2 / +3.1 | +0.617 | +0.950 = +0.529 + 0.421 | +0.838 / +0.780 | +1.467 / +0.746 | −8.3 / −54.1 | +0.097 (0.126), 0 | −4.6 / +0.4 |
+| 314 | −3.04 / −0.21 | +0.6 / +2.6 | +0.566 | +0.828 = +0.439 + 0.389 | +0.736 / +0.785 | −1.954 / +0.512 | −8.7 / −48.6 | +0.065, 0 | −1.1 / −0.1 |
+| 320 | −2.92 / +0.04 | +1.4 / +1.6 | +0.483 | +0.669 = +0.388 + 0.281 | +0.631 / +0.709 | −2.881 / +0.282 | −8.0 / −34.5 | +0.050, 0 | −4.5 / +0.1 |
+| **323** | −2.84 / +0.10 | +1.7 / +1.0 | +0.432 | **+0.605 = +0.335 + 0.270** | +0.682 / +0.654 | −2.669 / +0.227 | −8.0 / −28.0 | +0.032, 0 | −6.4 / −0.1 |
+| 332 | −2.46 / +0.10 | +3.2 / −0.8 | +0.280 | +0.291 = +0.193 + 0.098 | +0.504 / +0.743 | −1.405 / +0.178 | −7.8 / −14.2 | −0.004, 0 | −10.2 / +0.2 |
+| 341 | −1.74 / −0.09 | +6.1 / −1.3 | +0.094 | −0.022 = −0.011 − 0.011 | +0.213 / +0.630 | −1.240 / +0.093 | −5.5 / −5.6 | −0.077, 0 | −12.4 / −0.0 |
+| **347** | −0.99 / −0.23 | **+8.0** / −1.1 | −0.021 | −0.219 = −0.143 − 0.077 | −0.115 / +0.353 | −1.206 / +0.038 | −3.5 / −0.3 | **−0.128 (0.121), 17** | −13.1 / −0.2 |
+| 353 | −0.02 / −0.33 | +9.7 / −0.6 | −0.125 | −0.380 = −0.205 − 0.175 | −0.407 / −0.003 | −1.270 / −0.036 | −1.5 / +4.8 | −0.117, 17 | −13.1 / +0.2 |
+| 359 | +1.05 / −0.35 | +11.0 / +0.1 | −0.251 | −0.585 = −0.300 − 0.285 | −0.566 / −0.304 | −1.421 / −0.243 | −0.2 / +9.4 | −0.124, 17 | −13.2 / −0.2 |
+| 368 | +2.99 / −0.28 | +12.7 / +0.8 | −0.480 | −0.877 = −0.461 − 0.417 | −0.776 / −0.525 | −1.630 / −0.520 | +1.4 / +16.3 | −0.124, 17 | −12.7 / −0.0 |
+| 377 | +5.11 / −0.09 | +12.9 / +1.7 | −0.533 | −1.016 = −0.490 − 0.526 | −1.441 / −1.001 | −1.697 / −0.709 | +2.9 / +22.3 | −0.117, 17 | −12.4 / +0.3 |
+| 386 | +7.35 / +0.11 | +13.8 / +0.3 | −0.553 | −1.148 = −0.501 − 0.647 | −0.671 / −0.974 | −1.868 / −1.431 | +2.7 / +26.6 | −0.121, 17 | −8.8 / +0.5 |
+| 388-410 | off from row 388 / −0.18 to +0.11 | – / −0.8 to −0.1 | | | | car21: yaw −0.6 to −1.6, course −0.9 to −1.2 | – / +25.6 to +28.5 | | – / +0.1 to +0.4 |
+
+- **Speed against the window** (the cap: car21's own recorded speed, row by row): car23e is under it on every row from 290 to 386,
+  by 1.1-13.3 km/h. Its gas is 0.03-0.55, against car21's 0.86-1.00, and its brake is 0.00-0.05. **The speed does not go first. The
+  car is slower than the car that holds the corner.**
+- **Yaw ask against yaw:**
+  - The column's ask is −|G| × 203, in the law's own rad/s (yawSteer: col = −ask / |G|). Over rows 200-340 the yaw follows it with
+    correlation 0.82.
+  - Rows 305-323: within 0.1 rad/s.
+  - Rows 326-347: it lags the falling ask by +0.16 to +0.24 rad/s.
+  - Rows 350-368: within 0.10 again.
+  - Rows 371-374: 0.13-0.27 short. Rows 377-383: 0.3-0.6 over.
+- **Slip per axle:**
+  - **The record has no steered wheel angle**: wa0-3 read under 0.02° on every wheel while the column moves, and wj flips between 0° and
+    180°. So the tyre's own slip angle is not read.
+  - **What is read is the angle of each axle's velocity to the body.** car23e's is −7° to −9° on both axles through row 329, near 0° by
+    row 359, and +1° to +6° from row 365, the rear more than the front. car21's goes from −55° to +29° on both.
+  - Slip ratio: car23e −0.004 to +0.005 on both axles; car21 +0.01 to +0.09 at full gas.
+  - No axle of car23e passes 10° anywhere in rows 290-386.
+- **The line:**
+  - V κ is the line's turn at the car's speed, from 213 at lead 0: −213 × |G| / 0.70.
+  - car23e crosses the line at row 353 with ψ at 9.7°, passes +3 m at row 368, and is off at row 388.
+  - car21 is within 0.66 m of the line on every row from 305 to 413.
+  - At rows 377-386 **both** cars' course rates jump 0.4-1.0 rad/s past the line's turn (car21 too), so this is not read as a cause.
+
+### 33.2 The same reading on the other sizes (`why_23d-000.out`, `why_23e-055.out`)
+
+| size | β at row 320 | predicted miss passes +0.3 m | line part at its bound on 15+ passes (rows 340 on) | ψ at its largest | leaves (§32) |
+|---|---|---|---|---|---|
+| × 1.00 | −11.1° | row 302 (drift part +0.40 rad/s) | from row 344 (17 of 17 at row 332 already) | 18.0° at row 362 | 363 |
+| **× 0.70** | −8.0° | **row 323** (drift part +0.27) | from row 347 | 13.9° at row 383 | 388 |
+| × 0.55 | −7.7° | row 341 (drift part −0.02) | from row 362 | 12.8° at row 401 | 408 |
+
+- On every size the line part is pinned at its bound for 30-50 rows before the car leaves. ψ grows to 13-18° on every size, and more
+  with more body slip mid-turn.
+- At × 0.55 the drift part is already near 0 when the predicted miss turns +. There the extra turn at the crossing is the car's response
+  alone: the yaw lag and the body slip unwinding (course over yaw +0.30 rad/s at row 341). **So the drift part's ask is the first
+  quantity on × 0.70 and × 1.00, not on every size. The body slip unwinding into the course is common to all three.**
+
+### 33.3 What it says (inferred)
+
+- The law asks a **yaw** rate for the line's turn: ask = V κ plus a line part. But the path follows the **course**, which is the yaw
+  plus the rate of the body slip (β̇ = course − yaw).
+  - Through the turn the car carries 7-11° of body slip, asked by the drift target through the column.
+  - When the drift target unwinds at the exit, that slip returns to zero, and its 7-11° goes into the course toward the + side, on top
+    of the line's turn. Neither the feed-forward nor the line part counts β̇.
+  - The line part sees the miss coming (its own predicted miss turns + at row 323). It is held near zero to row 332 by its integral,
+    still wound up toward + from the mid-turn outside miss: +0.04 to +0.05 rad/s, near its limit of 0.063. Then it is pinned at its
+    bound, 9.81 / V, about 0.12 rad/s.
+  - At that bound, taking back a 0.17-0.24 rad heading (ψ 10-14°) takes 1.4-2 s. The car has about 0.4 s between rows 353 and 388.
+- car21 does the reverse: it yaws hard the other way, at −1.2 to −2.9 rad/s, from row 314. Its large body slip swings through zero
+  while its course stays on the line's turn.
+- **Readings for B's car23f, not a design:** the departure is a β̇ that neither part of the law asks for, behind a line part that is at
+  its bound. The levers that this reading touches are:
+  - the drift target's unwinding at the exit;
+  - asking a course rate rather than a yaw rate (taking β̇ off the ask);
+  - the line part's bound.
+  - **The falsifier of "β̇ is the cause":** an arm that removes β̇ from the course (an ask on course, or no body slip carried
+    mid-turn), and still builds ψ past 8° by row 350 at × 0.70.
+
+### 33.4 How it was read, and what it cannot see
+
+- **`why23.js`** is new. Per row it takes the medians, from each traversal of the window on 209 = 1, at the frame nearest the row,
+  over car23e's passes while on the road (|206| ≤ 8 m, two or more tyres loaded) and over car21's laps.
+  - The ask is split as the law builds it:
+    - the law's own ask is −|G| × (203 − 211 × m), since steer23 has 203 = (u_line + 211) × m;
+    - the feed-forward is −|G| × 213;
+    - the line part is the rest, and its bound is 9.81 / V.
+  - m is maxSteer / 180, from his item 20, read in memory from the CSP log's line of his values and **never printed**. The axle
+    distances come from his suspensions.ini and are **not printed**.
+  - The drift target is β* = β + 12 τ × 211 (τ 0.50 s, the log's).
+  - The predicted miss is 206 + V × 1.5 s × sin ψ, with ψ = asin((d206/dt) / V) over ±0.05 s.
+- **The self-check:** before the bound binds (rows 290-344), the integral's share is the line part less the proportional term, which is
+  rebuilt from 206 and ψ alone. It stays within its limit (0.035-0.061 against 0.061-0.063) on every row. So the units of the split, 211
+  × m included, hold together.
+  - After the bound binds the split is not exact (the line part is clipped), and the integral column there is not read.
+- **Not read:**
+  - the tyres' slip angles (no wheel angle in the record);
+  - the integral itself (it is a remainder, not a channel);
+  - why the course rates of both cars jump at rows 377-386.
+  - |G| is the law's model gain, not the car's measured one (Y: 1.8× his at 20-80 km/h). So the "ask" is the law's own ask, and the
+    yaw-against-ask gap is in the law's units.
+
+### 33.5 Correction to §32 (§32.5's withdrawal is withdrawn)
+
+- §32.5 withdrew §31's inference that the line part is at its limit through the exit. It did so because 203 − 211 − 213 reached
+  −0.039 on × 0.55.
+  - **That comparison was in the wrong units.** 211 is u − u_line, in u, not in column. It enters the column times m.
+  - The bound is a yaw rate, 9.81 / V, so the column has to be converted through |G| first.
+- Done as §33.4 does it, the line part **is** at its bound:
+  - × 1.00, at 17 of 17 passes by row 332-344 to the departure;
+  - × 0.70, from row 347 to 386;
+  - × 0.55, from row 362.
+- **§31's inference stands, now as a reading.** §31.2's column figures (+0.010 to +0.031, the 0.017-0.025 estimate) mixed the same
+  units and are superseded by these rows.
+
+Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
+- `why23.js` (the reader, header states every formula) → `why_23e070.out` (rows 290-415), `why_23d-000.out` and `why_23e-055.out`
+  (rows 290-412, the same reading on × 1.00 and × 0.55).
+
+They print rows, offsets, speeds, rates, angles, columns and counts. They print no position, no length, no item of his, and no
+value of his.
+
+NEXT: librarian reads §33 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; B builds car23f from §33.3's readings when the librarian has read §33
