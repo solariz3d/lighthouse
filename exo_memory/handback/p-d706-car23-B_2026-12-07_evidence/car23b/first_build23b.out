@@ -1,0 +1,4 @@
+base car23 (tree sha256 f3028778375b4213..., list rebuilt byte-equal); 4 edits to script_opponent.lua
+  script_opponent.lua: 8075fe1feb651e67 -> 7ade4de55df4bade; t180_steer.lua (unchanged): c36c888516463c17
+  against car23: 1 file changed (script_opponent.lua), 0 added, 0 removed
+car23b: 127 files; tree sha256 d5ebb62f92aec50f9d38c1e5a241dd9d8d5ce5ac923c62f75d56e90463d0c52b

@@ -1,0 +1,10 @@
+FAIL L23b the car loads as car23b (no script setup values (the setup.ini path)): the (car23) line, none nil; the (car23b) line; no car23 warning: car23 line true, none nil true, car23b line false, car23 warning false
+FAIL L23b the car loads as car23b (his values from ac.getScriptSetupValue): the (car23) line, none nil; the (car23b) line; no car23 warning: car23 line true, none nil true, car23b line false, car23 warning false
+FAIL Y1 (the car has no yawSteer): not run
+FAIL Y1-red (the car has no yawSteer): not run
+FAIL Y2 bound (the car has no yawSteer): not run
+FAIL Y2 hold (the car has no yawSteer): not run
+FAIL Y2-red (the car has no yawSteer): not run
+FAIL Y3-red (the car has no yawSteer): not run
+FAIL Y3 (the car has no yawSteer): not run
+bench23b: 0 passed, 9 failed

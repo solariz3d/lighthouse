@@ -1,0 +1,58 @@
+     (1) as built, traced every 10 rows
+       row 160 off +0.50 ff -0.0081 col -0.0077 line -0.0027 I +0.000000
+       row 170 off +0.49 ff -0.0151 col -0.0151 line -0.0001 I +0.000001
+       row 180 off +0.47 ff -0.0273 col -0.0273 line -0.0001 I +0.000001
+       row 190 off +0.44 ff -0.0416 col -0.0416 line -0.0001 I +0.000001
+       row 200 off +0.37 ff -0.0586 col -0.0592 line +0.0040 I -0.000001
+       row 210 off +0.19 ff -0.0634 col -0.0683 line +0.0359 I -0.000009
+       row 220 off -0.16 ff -0.0714 col -0.0789 line +0.0543 I -0.000031
+       row 230 off -0.67 ff -0.0682 col -0.0807 line +0.0915 I -0.000064
+       row 240 off -1.28 ff -0.0765 col -0.0899 line +0.0982 I -0.000107
+       row 250 off -1.92 ff -0.0806 col -0.0962 line +0.1140 I -0.000155
+       row 260 off -2.45 ff -0.0988 col -0.1124 line +0.0993 I -0.000199
+       row 270 off -2.92 ff -0.1033 col -0.1189 line +0.1137 I -0.000242
+       row 280 off -3.36 ff -0.1117 col -0.1266 line +0.1093 I -0.000280
+       row 290 off -3.81 ff -0.1002 col -0.1163 line +0.1177 I -0.000297
+       row 300 off -4.25 ff -0.0916 col -0.1077 line +0.1177 I -0.000302
+       row 310 off -4.65 ff -0.0659 col -0.0820 line +0.1177 I -0.000314
+       row 320 off -4.92 ff -0.0391 col -0.0531 line +0.1025 I -0.000349
+       row 330 off -5.02 ff -0.0020 col -0.0133 line +0.0826 I -0.000380
+     D as built (G x 1.00, lag 0.26, yaw lag 0.080): slip 12.2 deg, offset 5.02 m
+     (2) the line part's bound at 3 g
+     D A 3 g (G x 1.00, lag 0.26, yaw lag 0.080): slip 12.3 deg, offset 4.98 m
+     (3) the feed-forward window, s
+     D ff 0.3 (G x 0.67, lag 0.26, yaw lag 0.080): slip 6.3 deg, offset 8.04 m
+     D ff 0.3 (G x 1.00, lag 0.26, yaw lag 0.080): slip 12.7 deg, offset 8.01 m
+     D ff 0.3 (G x 1.50, lag 0.26, yaw lag 0.080): slip 14.5 deg, offset 6.18 m
+     D ff 0.6 (G x 0.67, lag 0.26, yaw lag 0.080): slip 7.3 deg, offset 8.02 m
+     D ff 0.6 (G x 1.00, lag 0.26, yaw lag 0.080): slip 12.2 deg, offset 5.02 m
+     D ff 0.6 (G x 1.50, lag 0.26, yaw lag 0.080): slip 13.6 deg, offset 8.01 m
+     D ff 0.9 (G x 0.67, lag 0.26, yaw lag 0.080): slip 7.8 deg, offset 8.02 m
+     D ff 0.9 (G x 1.00, lag 0.26, yaw lag 0.080): slip 10.9 deg, offset 3.96 m
+     D ff 0.9 (G x 1.50, lag 0.26, yaw lag 0.080): slip 12.7 deg, offset 8.01 m
+     D ff 1.2 (G x 0.67, lag 0.26, yaw lag 0.080): slip 7.4 deg, offset 8.04 m
+     D ff 1.2 (G x 1.00, lag 0.26, yaw lag 0.080): slip 9.6 deg, offset 3.89 m
+     D ff 1.2 (G x 1.50, lag 0.26, yaw lag 0.080): slip 11.6 deg, offset 8.00 m
+     D ff 1.5 (G x 0.67, lag 0.26, yaw lag 0.080): slip 6.8 deg, offset 8.00 m
+     D ff 1.5 (G x 1.00, lag 0.26, yaw lag 0.080): slip 8.5 deg, offset 4.68 m
+     D ff 1.5 (G x 1.50, lag 0.26, yaw lag 0.080): slip 10.5 deg, offset 8.00 m
+     D ff 2 (G x 0.67, lag 0.26, yaw lag 0.080): slip 5.7 deg, offset 8.03 m
+     D ff 2 (G x 1.00, lag 0.26, yaw lag 0.080): slip 6.9 deg, offset 8.06 m
+     D ff 2 (G x 1.50, lag 0.26, yaw lag 0.080): slip 8.9 deg, offset 8.02 m
+     (4) the line part's lookahead, with the window 1.2 s
+     D ff 1.2, T_L 1 (G x 0.67, lag 0.26, yaw lag 0.080): slip 7.4 deg, offset 8.01 m
+     D ff 1.2, T_L 1 (G x 1.00, lag 0.26, yaw lag 0.080): slip 9.8 deg, offset 3.82 m
+     D ff 1.2, T_L 1 (G x 1.50, lag 0.26, yaw lag 0.080): slip 11.5 deg, offset 8.01 m
+     D ff 1.2, T_L 2 (G x 0.67, lag 0.26, yaw lag 0.080): slip 7.4 deg, offset 8.01 m
+     D ff 1.2, T_L 2 (G x 1.00, lag 0.26, yaw lag 0.080): slip 9.5 deg, offset 3.92 m
+     D ff 1.2, T_L 2 (G x 1.50, lag 0.26, yaw lag 0.080): slip 11.7 deg, offset 8.04 m
+     (5) an integral on the measured yaw error (ask - body yaw), time s
+     D yaw integral 0.15 (G x 0.67, lag 0.26, yaw lag 0.080): slip 29.0 deg, offset 8.04 m
+     D yaw integral 0.15 (G x 1.00, lag 0.26, yaw lag 0.080): slip 31.0 deg, offset 8.02 m
+     D yaw integral 0.15 (G x 1.50, lag 0.26, yaw lag 0.080): slip 36.4 deg, offset 8.06 m
+     D yaw integral 0.3 (G x 0.67, lag 0.26, yaw lag 0.080): slip 25.9 deg, offset 8.05 m
+     D yaw integral 0.3 (G x 1.00, lag 0.26, yaw lag 0.080): slip 24.6 deg, offset 8.03 m
+     D yaw integral 0.3 (G x 1.50, lag 0.26, yaw lag 0.080): slip 25.7 deg, offset 8.01 m
+     D yaw integral 0.6 (G x 0.67, lag 0.26, yaw lag 0.080): slip 19.2 deg, offset 5.99 m
+     D yaw integral 0.6 (G x 1.00, lag 0.26, yaw lag 0.080): slip 22.1 deg, offset 8.03 m
+     D yaw integral 0.6 (G x 1.50, lag 0.26, yaw lag 0.080): slip 21.1 deg, offset 8.04 m

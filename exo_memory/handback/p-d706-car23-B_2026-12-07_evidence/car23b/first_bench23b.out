@@ -1,0 +1,29 @@
+ok   L23b the car loads as car23b (no script setup values (the setup.ini path)): the (car23) line, none nil; the (car23b) line; no car23 warning: car23 line true, none nil true, car23b line true, car23 warning false
+ok   L23b the car loads as car23b (his values from ac.getScriptSetupValue): the (car23) line, none nil; the (car23b) line; no car23 warning: car23 line true, none nil true, car23b line true, car23 warning false
+ok   Y1 inside its bound with I = 0, the yaw law's column = C-I1's (lookahead 1.5 s) x 2.6 clamp(g, 1, 4) / |G(v)|, to 1e-9, so of C-I1's sign: 2592 placements, 1476 inside the bound; equal and of the same sign 1476 of 1476; largest relative difference 4.65e-16
+ok   Y1-red |G| a constant 2.6: Y1 fails (so the schedule is seen): 1476 inside the bound; equal 0 of 1476
+ok   Y2 the line part is A_LINE / V where it binds (to 1e-9) and never over it: 1080 placements; binding 484; over the bound 0; largest |line part| - A/V where binding 2.78e-17 rad/s
+FAIL Y2 held 3 s at a 10 m miss: I never grows while the bound binds its way; I's share |I| V within half the bound; at a 1 m miss (free) I grows, within half the bound: 10 m: steps binding 1000 of 1000, steps I grew while binding 0, largest share 0.000 of the bound; 1 m: steps binding 1000, I moved false, largest share 0.000
+ok   Y2-red the hold removed: I grows while the bound binds (so Y2 can fire): 10 m: steps I grew while binding 236 of 1000
+     Y3 model: rows 160-330 at 300 km/h; a_max 147.1 m/s2 (twice the line's largest V^2 kappa there); yaw lag 0.08 s
+ok   Y3-red car23's line law on the nominal plant (G x 1, course lag 0.26 s, from +0.5 m): spins or goes 8 m off before row 330 (so Y3 can fire): spun at row 313; largest slip 90.8 deg, largest offset 6.79 m; ended at row 313
+     Y3 G x 0.67, lag 0.24 s, from -0.5 m: off 8 m, row 310; largest slip 6.3 deg, offset 8.05 m
+     Y3 G x 0.67, lag 0.24 s, from +0.5 m: off 8 m, row 312; largest slip 6.3 deg, offset 8.01 m
+     Y3 G x 0.67, lag 0.26 s, from -0.5 m: off 8 m, row 307; largest slip 6.8 deg, offset 8.00 m
+     Y3 G x 0.67, lag 0.26 s, from +0.5 m: off 8 m, row 309; largest slip 6.8 deg, offset 8.04 m
+     Y3 G x 0.67, lag 0.28 s, from -0.5 m: off 8 m, row 304; largest slip 7.3 deg, offset 8.03 m
+     Y3 G x 0.67, lag 0.28 s, from +0.5 m: off 8 m, row 307; largest slip 7.3 deg, offset 8.02 m
+     Y3 G x 1.00, lag 0.24 s, from -0.5 m: reached, row 330; largest slip 8.1 deg, offset 4.98 m
+     Y3 G x 1.00, lag 0.24 s, from +0.5 m: reached, row 330; largest slip 8.0 deg, offset 5.45 m
+     Y3 G x 1.00, lag 0.26 s, from -0.5 m: reached, row 330; largest slip 8.8 deg, offset 4.47 m
+     Y3 G x 1.00, lag 0.26 s, from +0.5 m: reached, row 330; largest slip 8.8 deg, offset 4.94 m
+     Y3 G x 1.00, lag 0.28 s, from -0.5 m: reached, row 330; largest slip 9.5 deg, offset 3.95 m
+     Y3 G x 1.00, lag 0.28 s, from +0.5 m: reached, row 330; largest slip 9.5 deg, offset 4.43 m
+     Y3 G x 1.50, lag 0.24 s, from -0.5 m: off 8 m, row 252; largest slip 9.9 deg, offset 8.01 m
+     Y3 G x 1.50, lag 0.24 s, from +0.5 m: off 8 m, row 249; largest slip 9.9 deg, offset 8.01 m
+     Y3 G x 1.50, lag 0.26 s, from -0.5 m: off 8 m, row 255; largest slip 10.8 deg, offset 8.01 m
+     Y3 G x 1.50, lag 0.26 s, from +0.5 m: off 8 m, row 251; largest slip 10.8 deg, offset 8.05 m
+     Y3 G x 1.50, lag 0.28 s, from -0.5 m: off 8 m, row 257; largest slip 11.7 deg, offset 8.01 m
+     Y3 G x 1.50, lag 0.28 s, from +0.5 m: off 8 m, row 254; largest slip 11.7 deg, offset 8.03 m
+FAIL Y3 car23b on the model plant, 18 runs (G x 0.67, 1, 1.5; course lag 0.24, 0.26, 0.28 s; from either side): slip under 15 deg and offset under 1.0 m to row 330: 0 of 18 runs held; largest slip 11.7 deg, largest offset 8.05 m
+bench23b: 7 passed, 2 failed
