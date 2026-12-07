@@ -1,0 +1,4 @@
+airtest: parts/car18b; 5 lips on the profile; the record's flights 33; 2 cases
+  ok   O his way, the pedals: gas 1 and brake 0 for the first 0.5 s from touchdown, then the brake at most 0.5 x (t - 0.5) and reaching it by 2 s, then the profile's own: touchdown step 315; first 166 steps: gas min 1.000, brake max 0.000 (brake 0.9 first at step -1); ramp 500 steps, brake over the bound by 0.000000, last 0.750 against 0.750; after the window 1.000
+  ok   O no flight, no hold: the profile brakes in full within 0.2 s at 100 m/s against its 300 km/h (its 30 Hz filter: 0.95 at 0.1 s): 733 steps; brake max in the first 0.2 s 0.998
+airtest: 2 passed, 0 failed

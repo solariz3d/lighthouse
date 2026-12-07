@@ -1,0 +1,31 @@
+--- car16/b_d691_t180_ai/data/script_opponent.lua
++++ car18/b_d691_t180_ai/data/script_opponent.lua
+@@ -475,6 +475,7 @@
+ local LAND_STEER_CAP = 0.25         -- its cap on the steer (run 7's run-up steers 0.04-0.15 on the banks; pass 5 went to -1.00)
+ local LAND_STEER_RATE = 1.0         -- its steer rate in the window, per s (0 to the cap in 0.25 s)
+ local LAND_STEER_RATE_OUT = 4.0     -- after the window, the rate at which it rejoins the line law's steer, per s
++local LAND_STEER_HOLD_S = 0.5      -- (D706, car18) his way at touchdown: the recovery's steer is 0 for this long, then as above
+ local BANK_FF_FROM_DEG = 10         -- (L292, r7 item 5) the bank terms start where the car is tilted this much (acos car.up.y) and
+ local BANK_FF_FULL_DEG = 20         -- are whole from this; flat rows keep the line law as it was (F1 run 3's, his reference)
+ local BANK_FF_K_M = 10.8           -- the turn's steer per unit of in-plane curvature, m: run 6's 203 on P's k_g over banked rows
+@@ -1691,8 +1692,8 @@
+     -- (L293, r8) touchdown: the first ground step after a flight starts the landing recovery
+     if self.air then
+       self.landRec = { t = 0, out = 0, row = i }
+-      ac.log(string.format('T-180 local AI: landing recovery from row %d: steer capped at %.2f, %.1f per s, for %.2f s', i,
+-        LAND_STEER_CAP, LAND_STEER_RATE, LAND_REC_S))
++      ac.log(string.format('T-180 local AI: landing recovery from row %d: steer capped at %.2f, %.1f per s, for %.2f s; held at 0 for the first %.2f s', i,
++        LAND_STEER_CAP, LAND_STEER_RATE, LAND_REC_S, LAND_STEER_HOLD_S))
+     end
+     self.air = nil
+     steer, self.pubOffset = self:profileSteer(i, f, linePoint, dir, dt)
+@@ -1710,7 +1711,8 @@
+     if r then
+       r.t = r.t + dt
+       local inWin = r.t <= LAND_REC_S
+-      local want = inWin and math.clamp(steer, -LAND_STEER_CAP, LAND_STEER_CAP) or steer
++      -- (D706, car18) his steer 0 at touchdown: the first LAND_STEER_HOLD_S the recovery asks 0 (out starts at 0, so it stays 0)
++      local want = r.t <= LAND_STEER_HOLD_S and 0 or inWin and math.clamp(steer, -LAND_STEER_CAP, LAND_STEER_CAP) or steer
+       local step = (inWin and LAND_STEER_RATE or LAND_STEER_RATE_OUT) * dt
+       r.out = r.out + math.clamp(want - r.out, -step, step)
+       if not inWin and math.abs(steer - r.out) <= step then

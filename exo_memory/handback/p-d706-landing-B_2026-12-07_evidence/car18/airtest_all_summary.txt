@@ -1,0 +1,12 @@
+== car16: airtest: 130 passed, 3 failed
+  FAIL M the aimed hold, on-face (lip 439 km/h on a 9.33 deg path, alpha 2, nose rate 0 deg/s) at WING_1 -4: the nose clears the landing's top (by 0 m or more) and the car lands 5-30 m past it: nose o
+  FAIL M the aimed hold, short (lip 425 km/h on a 9 deg path, alpha 2, nose rate 0 deg/s) at WING_1 -4: the nose clears the landing's top (by 0 m or more) and the car lands 5-30 m past it: nose over t
+  FAIL N the aimed hold from his 95% lip (454.2 km/h on a 10.3 deg path, alpha 3.11, nose rate 7 deg/s) at WING_1 -4, on the L-S2-shaped jump: the nose clears the top (by 0 m or more) and the CG lands
+== car18: airtest: 131 passed, 3 failed
+  FAIL M the aimed hold, on-face (lip 439 km/h on a 9.33 deg path, alpha 2, nose rate 0 deg/s) at WING_1 -4: the nose clears the landing's top (by 0 m or more) and the car lands 5-30 m past it: nose o
+  FAIL M the aimed hold, short (lip 425 km/h on a 9 deg path, alpha 2, nose rate 0 deg/s) at WING_1 -4: the nose clears the landing's top (by 0 m or more) and the car lands 5-30 m past it: nose over t
+  FAIL N the aimed hold from his 95% lip (454.2 km/h on a 10.3 deg path, alpha 3.11, nose rate 7 deg/s) at WING_1 -4, on the L-S2-shaped jump: the nose clears the top (by 0 m or more) and the CG lands
+== car18b: airtest: 133 passed, 3 failed
+  FAIL M the aimed hold, on-face (lip 439 km/h on a 9.33 deg path, alpha 2, nose rate 0 deg/s) at WING_1 -4: the nose clears the landing's top (by 0 m or more) and the car lands 5-30 m past it: nose o
+  FAIL M the aimed hold, short (lip 425 km/h on a 9 deg path, alpha 2, nose rate 0 deg/s) at WING_1 -4: the nose clears the landing's top (by 0 m or more) and the car lands 5-30 m past it: nose over t
+  FAIL N the aimed hold from his 95% lip (454.2 km/h on a 10.3 deg path, alpha 3.11, nose rate 7 deg/s) at WING_1 -4, on the L-S2-shaped jump: the nose clears the top (by 0 m or more) and the CG lands

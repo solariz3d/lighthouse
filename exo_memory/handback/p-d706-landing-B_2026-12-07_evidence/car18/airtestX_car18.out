@@ -1,0 +1,4 @@
+airtest: parts/car18; 5 lips on the profile; the record's flights 33; 2 cases
+  ok   X the landing recovery: 2 s from touchdown (the driver's) the steer is capped at 0.25 and moves at most 1 per s from 0, 214 = 1, then it rejoins the line law (one start, one end line): touchdown step 787; window 666 steps, |steer| max 0.2500, rate max 1.000/s, 214 1; after: |steer| max 0.976; last 214 0; lines 1/1
+  ok   X no flight, no recovery: 214 = 0 throughout, no line, and the line law steers past the cap from the start: 999 steps; 214 0; |steer| max in the first 20 0.656; lines 0
+airtest: 2 passed, 0 failed

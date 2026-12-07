@@ -1,0 +1,3 @@
+airtest: parts/car16; 5 lips on the profile; the record's flights 33; 1 cases
+  FAIL Q his way, the steer: 0 on every step of the first 0.5 s from touchdown, then at most 1 per s from 0 to the cap 0.25 until 2 s; 214 = 1, one start and one end line: touchdown step 787; hold 166 steps, |steer| max 0.250000; then 500 steps, |steer| max 0.2500, rate max 0.000/s; 214 1; lines 1/1
+airtest: 0 passed, 1 failed

@@ -1,0 +1,11 @@
+# diff car16.sha car18.sha (car16.sha: lib-l310, tree sha256 ef0504b4...; the full lists: C:\consonance-scratch\b-d706\car18\cars\car18.sha, car18b.sha)
+56c56
+< 3bfde48d814136c48376c8ea44486e0d1fcbbda956db949501213305143090db  b_d691_t180_ai/data/script_opponent.lua
+---
+> 936b8a23025e689e8983e27c066194d53057ea523e76f433cec4d0e141794bfa  b_d691_t180_ai/data/script_opponent.lua
+# diff car18.sha car18b.sha
+56c56
+< 936b8a23025e689e8983e27c066194d53057ea523e76f433cec4d0e141794bfa  b_d691_t180_ai/data/script_opponent.lua
+---
+> 47659c0b204da6e5fe6225e7099d7436d311fa1391698adbe945bb7586495696  b_d691_t180_ai/data/script_opponent.lua
+# all other 120 lines are car16.sha's, byte-equal; tree sha256: car18 86260804ae97450cd40489a399fc54a35c3aa053ca4a9c369e4afbf8f4d16d75, car18b f87a84d24d2f3410be671f70878f8561955b0f833e4400412ce85ae26be60d04

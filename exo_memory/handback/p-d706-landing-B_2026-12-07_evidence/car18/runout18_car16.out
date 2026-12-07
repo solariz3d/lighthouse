@@ -1,0 +1,4 @@
+run      pass  td km/h  +0.5 km/h | R10 max|slip| to bank  first>15 (s, row) | M-st max|203|  M-br max202  M-gas min201/max202  M-rmp over  M-214
+car16       1      455       324 |   44.5 RED                0.197 s,  5529 |        0.215        0.99      0.000/ 0.995      -0.005   100%  (t1 td -0.005 s)
+car16       2      453       335 |    8.2 green                  never       |        0.105        0.99      0.000/ 0.994      -0.006   100%  (t1 td -0.005 s)
+car16       3      456       334 |    8.9 green                  never       |        0.105        0.99      0.000/ 0.994      -0.005   100%  (t1 td -0.002 s)
