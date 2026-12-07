@@ -1,0 +1,4 @@
+195c195
+<         if (self.x or 0) > 1 + 1e-9 then car22bN[4 + k] = car22bN[4 + k] + 1 end
+---
+>         if (self.x or 0) > 1 + 1e-4 then car22bN[4 + k] = car22bN[4 + k] + 1 end
