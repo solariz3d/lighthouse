@@ -1,0 +1,64 @@
+ok   flt run 15 pass 1 touchdown row: 5566.7 against 5566.7 +-0.15
+ok   flt run 15 pass 1 m past the top: 64.7 against 64.7 +-0.15
+ok   flt run 15 pass 1 path - deck: -10.61 against -10.65 +-0.15
+ok   flt run 15 pass 2 touchdown row: 5553.7 against 5553.7 +-0.15
+ok   flt run 15 pass 2 m past the top: 51.7 against 51.7 +-0.15
+ok   flt run 15 pass 2 path - deck: -9.10 against -9.15 +-0.15
+ok   flt run 14fit pass 1 touchdown row: 5524.8 against 5524.8 +-0.15
+ok   flt run 14fit pass 1 m past the top: 22.8 against 22.8 +-0.15
+ok   flt run 14fit pass 1 path - deck: -5.42 against -5.51 +-0.15
+ok   flt run 14fit pass 2 touchdown row: 5525.3 against 5525.3 +-0.15
+ok   flt run 14fit pass 2 m past the top: 23.3 against 23.3 +-0.15
+ok   flt run 14fit pass 2 path - deck: -4.86 against -4.88 +-0.15
+ok   flt run 15 pass 1 pitch - deck: -16.01 against -16.1 +-0.15
+ok   flt run 15 pass 2 pitch - deck: -15.04 against -15.1 +-0.15
+ok   flt run 15 pass 1 CG over the top: 5.45 in 4.9-5.6
+ok   flt run 14fit pass 1 CG over the top: 2.22 against 2.3 +-0.1
+ok   hdg075 run 15 pass 1: 33.3 against 32.8 +-1
+ok   hdg075 run 15 pass 2: 12.8 against 12.5 +-1
+ok   hdg075 run 14fit pass 1: 22.0 against 22.9 +-1
+ok   hdg075 run 14fit pass 2: 150.7 against 151.1 +-1
+ok   hdg075 run 11 clean passes, least: 47.1 against 47.6 +-1
+ok   hdg075 run 11 clean passes, most: 66.7 against 66.4 +-1
+ok   hdg075 run 10b, least: 95.4 against 95.7 +-1
+ok   hdg075 run 10b, most: 99.0 against 99.1 +-1
+ok   run 11 touchdown times (section 16.3): 73.281 172.316 254.215 353.675 453.494 553.087 652.749 752.442
+ok   road table bin 5550-5559: -0.2 against 0 +-1.5
+ok   road table bin 5580-5589: 1.3 against 0 +-1.5
+ok   road table bin 5650-5659: -10.1 against -10 +-1.5
+ok   road table bin 5680-5689: -14.0 against -14 +-1.5
+ok   road table bin 5700-5709: -22.0 against -22 +-1.5
+ok   road table bin 5730-5739: -36.4 against -36 +-1.5
+ok   road table bin 5750-5759: -41.4 against -41 +-1.5
+ok   rollbank run 11 frames in +0.2 .. +2.0 s (section 16.3): 415 421 390 424 418 337 344 425
+ok   rollbank run 11 pass 1 max |roll|: 37.0 against 37 +-0.1
+ok   rollbank run 11 pass 1 max |roll - road|: 13.7 against 13.6 +-1
+ok   rollbank run 11 pass 2 max |roll|: 179.4 against 179.4 +-0.1
+ok   rollbank run 11 pass 2 max |roll - road|: 197.5 against 197.4 +-1
+ok   rollbank run 11 pass 3 max |roll|: 37.9 against 37.9 +-0.1
+ok   rollbank run 11 pass 3 max |roll - road|: 16.4 against 16.7 +-1
+ok   rollbank run 11 pass 4 max |roll|: 34.1 against 34.1 +-0.1
+ok   rollbank run 11 pass 4 max |roll - road|: 28.4 against 29.4 +-1
+ok   rollbank run 11 pass 5 max |roll|: 36.8 against 36.8 +-0.1
+ok   rollbank run 11 pass 5 max |roll - road|: 17.6 against 17.9 +-1
+ok   rollbank run 11 pass 6 max |roll|: 36.5 against 36.5 +-0.1
+ok   rollbank run 11 pass 6 max |roll - road|: 12.5 against 12.5 +-1
+ok   rollbank run 11 pass 7 max |roll|: 38.3 against 38.3 +-0.1
+ok   rollbank run 11 pass 7 max |roll - road|: 20.0 against 20.4 +-1
+ok   rollbank run 11 pass 8 max |roll|: 37.0 against 37 +-0.1
+ok   rollbank run 11 pass 8 max |roll - road|: 26.9 against 27.3 +-1
+ok   rollbank run 10b pass 1 max |roll - road|: 44.0 against 43.9 +-1
+ok   rollbank run 10b pass 2 max |roll - road|: 11.3 against 11.6 +-1
+ok   rollbank run 10b pass 3 max |roll - road|: 84.9 against 84.7 +-1
+ok   touches run 11 pass 1: none in the window: 0 touches
+ok   touches run 11 pass 2: 0.052 s, all four unloaded: [{"a":0.443,"len":0.013,"off":0,"row":5593.4},{"a":1.451,"len":0.017,"off":0,"row":5682.3},{"a":1.481,"len":0.052,"off":8,"row":5684.6},{"a":1.626,"len":0.143,"off":34,"row":5695.2}]
+ok   touches run 11 pass 2: 0.143 s, all four unloaded: 
+ok   touches run 11 pass 7: 0.026 s, wheels loaded: [{"a":0.418,"len":0.005,"off":0,"row":5596.7},{"a":1.336,"len":0.026,"off":0,"row":5681.1}]
+ok   touches run 11 passes 3-8: one valley touch each, 0.005-0.013 s at +0.41 to +0.45 s, rows 5585-5597: 0.009@+0.432 row 5589.9 | 0.012@+0.439 row 5593.3 | 0.011@+0.432 row 5591.9 | 0.011@+0.432 row 5586.2 | 0.005@+0.418 row 5596.7 | 0.008@+0.428 row 5594.3
+ok   touches run 10b pass 3: 0.128 s, all four unloaded: [{"a":1.482,"len":0.128,"off":18,"row":5679.9}]
+ok   81 columns: the first collider touch after the flight, t: 28.802 against 28.802 +-0.0015
+ok   81 columns: the first wheel loaded, s after that touch: 0.005 in 0-0.01
+ok   81 columns: flt.js reads it: a pass line
+ok   81 columns: hdg075.js reads it: a pass line
+
+62 passed, 0 failed
