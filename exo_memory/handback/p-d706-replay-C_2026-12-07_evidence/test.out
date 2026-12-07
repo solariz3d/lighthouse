@@ -1,0 +1,28 @@
+✔ rates: a steady heading turn reads its rate, across the +-180 wrap (6.792ms)
+✔ rates: beta is vdir - hdg in rad (1.4083ms)
+✔ rates: the yaw window is centred on the frame (0.9773ms)
+✔ F1 is unread when a band has under 200 frames, even with 50 turning (12.0228ms)
+✔ F3' folds the turn: a deeper angle in turns of either sign reads as the same delta (21.9249ms)
+✔ rates: no frame whose windows leave the pass (0.2376ms)
+✔ passes: a gap of 0.1 s or more starts a new pass; a dropped frame ends one (0.5159ms)
+✔ F1 holds when beta = -0.2 r in both corner bands (12.2432ms)
+✔ F1 breaks (b) when beta has the turn's own sign (11.7203ms)
+✔ F1 breaks (a) when the residual p90 is over 3 deg (14.9862ms)
+✔ F1 breaks (c) when beta does not follow r (held angle) (12.9441ms)
+✔ F1 breaks (d) when two records need different taus in one band (15.8444ms)
+✔ F1 is unread when a corner band has too few turning frames (6.6542ms)
+✔ F1 keeps press-0 frames only, and drops |rdot| over 0.5 (0.086ms)
+✔ F3' moves beta when pressed frames sit 4 deg deeper at the same r (13.5785ms)
+✔ F3' does not move beta when the groups agree (9.9389ms)
+✔ F3' is not decided at a 1.5 deg shift (12.7772ms)
+✔ F3' is not decided with fewer than 3 readable cells (0.6954ms)
+✔ F3' leaves out braking frames and half-pressed frames (0.0635ms)
+✔ wmedian weights (0.0468ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 215.8429
