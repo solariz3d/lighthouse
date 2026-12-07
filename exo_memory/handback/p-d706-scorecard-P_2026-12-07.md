@@ -1367,4 +1367,110 @@ inside pass is RED by the slip row (first over 15° at row 5729): the spin there
 
 The track's files are read in place, read-only.
 
-NEXT: librarian reads §17 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; P scores car19f with car20r beside it as the control when E files car19f's record
+## 18. car19f scored (the chair's 12:04:13Z order), with car20r as the control: 3 of 3 on the road, one pass of each lip class
+
+**In one line:**
+- **The bar:** on the road through row 5900, **3 of 3**.
+- **The reader's prediction (B §15):**
+  - **|slip| ≤ 12° to row 5800: RED on 3 of 3, by 0.14-0.52°** (12.14, 12.38, 12.52).
+  - **|206| ≤ 0.5 m at row 5738: green 3 of 3** (−0.20 to −0.21).
+  - **No spin: green 3 of 3.**
+- **Both falsifiers are not met.** No pass went over 15° before row 5800, and none slid before row 5655.
+- **The unwelcome outcome (car19f spins as car19e did, at the same rows) did not occur.** At row 5730 the yaw rate is −35 to −40°/s,
+  where car19e's was −89 to −97.
+- **Every lip class landed clean:**
+  - one high (−11.6 / −12.0°/s, touchdown 1.71 m and 17.7° of roll);
+  - one low (−7.8);
+  - one near zero (−3.5, touchdown +1.06 m and 5.1°).
+  - car20r, the control, slid and spun on both its high passes.
+- **The 12° row is at car16's law's own bend slip:** car16's clean passes reach 11.2-12.1° and car20r's 11.6-12.0°. On car19f the
+  maximum comes at rows 5747-5794, after the hand-over, under the law.
+
+The record is `e-d706\p1\car19f\rec`: t 0-316.775, 3 laps. acs.exe ran 12:10:19Z-12:15:49Z (330.4 s, exit 0, launch exit 0). The
+restore is E's to report. The record ends on the road at row 9628, 503 km/h, with no fourth touchdown.
+
+The car: B's tree (B §15), checked 121 of 121 against `car19f.sha` (a34b4f865e5133fb). Its script against car19e's (diff read
+whole) is B's six edits, and nothing else:
+- `LAND_STEER_WIN_S = 1.2`, read by C-I1's gate and the recovery's `inWin`;
+- the pedals' own clock `landPedT` to LAND_REC_S, cleared by a lip and a put-back;
+- the start line.
+
+### 18.1 The rows, per pass (`score19f.js`, `yaw5730.js`, new; A's `lip.js` 0880060cb6d73920, unchanged)
+
+`score19f.js` is §17's `score20r.js` plus B §15's rows. The hand-over is 214's first 0 after touchdown. Row 5738 is the first frame
+at or past it.
+
+| | car19f 1 | car19f 2 | car19f 3 | car20r 2 | car20r 3 | car20r 1 / 4 |
+|---|---|---|---|---|---|---|
+| lip yaw, yawL / yawT (°/s) | **−3.5 / −3.5** | **−11.6 / −12.0** | −7.8 / −7.8 | −7.9 / −7.9 | −8.4 / −8.5 | −12.2 / −12.8, −12.1 / −12.2 |
+| lip class (A) | near zero | **high** | low | low | low | high |
+| touchdown 206 / roll | +1.06 m / 5.1° | −1.71 m / 17.7° | −0.45 m / 12.5° | −0.38 / 13.1° | −0.56 / 13.3° | −1.77 / 19.8°, −1.78 / 19.1° |
+| hand-over: +s, row, km/h | +1.21 s, 5659.8, 380 | +1.19 s, 5653.9, 381 | +1.21 s, 5659.5, 377 | +1.99 s, 5707.4, 353 | +1.99 s, 5707.9, 353 | +2.06 s, 5695.4; +2.16 s, 5700.8 |
+| at the hand-over: \|slip\| / 206 / 203 | 2.8° / −0.37 / −0.113 | 0.8° / +0.05 / −0.004 | 1.4° / −0.37 / −0.094 | 1.4° / −0.25 / +0.027 | 1.4° / −0.25 / +0.025 | 48.7°, 48.5° (already spinning) |
+| R10: max \|slip\| to 5655 / 5700 | 5.3 / 7.8 | 8.8 / 8.8 | 7.3 / 7.3 | 8.6 / 8.6 | 10.3 / 10.3 | 58.4, 60.9 |
+| yaw rate at 5700 / 5730 / 5760 (°/s) | −32 / −35 / −76 | −19 / −40 / −81 | −27 / −36 / −81 | −23 / −37 / −93 | −22 / −36 / −82 | −126 / −152 / −1; −150 / −156 / −17 |
+| **row 1:** max \|slip\| to 5800 (where) | **12.14** (5746.8) | **12.38** (5794.2) | **12.52** (5791.4) | 11.55 | 12.00 (over 12 past the 2nd decimal) | 179.9, 180.0 |
+| **row 2:** 206 at row 5738 | **−0.199** | **−0.207** | **−0.203** | −0.211 | −0.209 | off the road |
+| **row 3:** spin to 5800 | no | no | no | no | no | yes |
+| first over 15° before 5800 | never | never | never | never | never | row 5528, 5529 |
+| bar: through row 5900 | **on**, +4.04 s | **on**, +4.03 s | **on**, +4.02 s | on | on | left at 5664.5, 5668.0 |
+| A's outcome (`lip.js`) | clean | clean | clean | clean | clean | slide → spin → off |
+
+car19e and car16 at row 5730 (`yaw_car19e.out`, `yaw_tth.out`):
+- car19e: −94, −97 and −89°/s, with |slip| 14.7-15.9°. That is the reader's −89 to −97, reproduced.
+- car16's clean passes: −38 and −39.
+
+**The falsifiers, as registered:**
+- **15° before row 5800 with 214 = 0 from before row 5690:** not met. 214 was 0 from rows 5654-5660 on all three passes (the
+  hand-over came before row 5690), and no pass reached 15° before row 5800.
+- **A slide before row 5655:** not met. The maximum to row 5655 was 5.3-8.8°.
+
+**A's lip-yaw prediction under car19f.** A's rule (clean under 10°/s, bad at or over it) fails on pass 2. That pass is high
+(−11.6 / −12.0) and touched down 1.71 m off at 17.7°, like car20r's two bad passes and car16's pass 1. It stayed clean to row 5900:
+max 12.4°, never over 15°. A scoped the rule to car16's run-out, and under car16's run-out it held: car20r 4 of 4 (§17). Under
+car19f's run-out, the lip yaw does not decide the pass.
+
+Pass 1 had the flattest touchdown of the three: −3.5°/s, +1.06 m, 5.1° of roll. It is the kind of car19e's pass 1 (+0.7°/s, +2.73 m,
+−1.4°), which spun under car19e's run-out (§16). Under car19f it stayed clean.
+
+inferred: this is the reader's mechanism B, read on the record:
+- C-I1 to row ~5655-5660 brings the car to within 0.4 m of the line at 0.8-2.8° of slip, from every touchdown here. On pass 2 that is
+  from 1.71 m and 17.7°.
+- car16's law from there turns at car16's own rate (−35 to −40°/s at row 5730, against −36 to −39 on car16's and car20r's clean
+  passes).
+- car19e kept C-I1 to 2.0 s (row ~5735) and turned at −89 to −97.
+
+Not proved here: three passes, one of each class.
+
+### 18.2 The row that went RED
+
+**Row 1 (|slip| ≤ 12° to row 5800) is RED on all three passes, by 0.14, 0.38 and 0.52°.**
+- On passes 2 and 3 the maximum is at rows 5791-5794. On pass 1 it is at row 5746.8. All three are after the hand-over, with 214 = 0
+  and the law steering.
+- The same law on its own clean passes reaches the same: car16 12.1° and 11.2° (A's table), car20r 11.55° and 12.00° (RED by under 0.005).
+- inferred: the 12° bar sits at the law's own bend slip. It reads the bend, not the landing. A bar the law itself fails on 2 of these 4
+  on clean passes cannot separate a good hand-over from a bad one. The bar is the reader's and the librarian's to restate, not mine. I
+  scored it as registered.
+
+### 18.3 The record's hole, and the put-back rule (checked)
+
+The record has one gap over 0.25 s: t 164.196 → 165.160 (0.96 s, lap 2):
+- The script's row (205) goes 4610 → 4632 while the car's placed row reaches 4743.5.
+- CSP: "moved 110 m in one step near row 4632 with the reset counter unchanged; not a put-back".
+
+So car19f's rule (car19's, the counter's) passed over a hole like car20r's lap-2 hole of §17.2. car16's 20 m rule turned that hole
+into a lost lap.
+
+There were no stucks and no put-backs. 214 was 1 only in the three windows: 73.121-74.336, 173.159-174.355, 273.077-274.290. Each
+window lasted 1.20-1.22 s, with the CSP's "ended at row 5660 / 5654 / 5659 after 1.22 / 1.20 / 1.22 s".
+
+### 18.4 Evidence (in `p-d706-scorecard-P_2026-12-07_evidence/`)
+
+- `score19f.js` (sha256 eea6d26af201d420) → `score19f_c19f.out`, `score19f_c20r.out` (the control), `score19f_c19e.out`.
+- `yaw5730.js` (a57ba44773cf54ed) → `yaw_car19f.out`, `yaw_car20r.out`, `yaw_car19e.out`, `yaw_tth.out`.
+- `lip_c19f.out`: A's `lip.js`, run from `a-d706\lip` unchanged (`node lip.js car19f <rec> <the TH profile csv>`).
+- `ov_c19f.out` (`ov706.js … 0 317 1.0`).
+
+The track's files are read in place, read-only.
+
+NEXT: librarian reads §17-§18 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair names the next score when the librarian has read them
