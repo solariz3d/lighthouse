@@ -1,0 +1,40 @@
+A lines of car 1: 74307 frames, t 0.000-316.775; median dt 4.00 ms (250 Hz), mean 235 per s
+
+pass 1: lip yaw -3.5 deg/s (touchdown - 1.45 ... - 1.30 s); touchdown t 73.129
+  +0.0 s    row 5508  455 km/h  206   1.06  |slip|   3.3  roll   5.1  yaw    5/s  203 -0.006  steer  0.000  gas 0.67  brake 0.00  214 1
+  +0.2 s    row 5533  455 km/h  206   1.33  |slip|   0.6  roll  -0.7  yaw   21/s  203 -0.033  steer -0.013  gas 0.67  brake 0.00  214 1
+  +0.4 s    row 5559  473 km/h  206   1.43  |slip|   4.4  roll  -1.4  yaw  -10/s  203 -0.005  steer -0.024  gas 0.66  brake 0.00  214 1
+  +0.6 s    row 5585  479 km/h  206   1.02  |slip|   1.8  roll  -1.9  yaw  -14/s  203 -0.002  steer -0.009  gas 0.76  brake 0.01  214 1
+  +0.8 s    row 5611  461 km/h  206   0.31  |slip|   0.2  roll  -4.5  yaw   -2/s  203 -0.013  steer -0.008  gas 0.73  brake 0.06  214 1
+  +1.0 s    row 5636  427 km/h  206  -0.10  |slip|   0.9  roll  -8.7  yaw    7/s  203 -0.016  steer -0.010  gas 0.52  brake 0.14  214 1
+  +1.2 s    row 5659  382 km/h  206  -0.36  |slip|   2.6  roll -11.8  yaw   26/s  203 -0.068  steer -0.017  gas 0.19  brake 0.23  214 1
+  hand +1.21 row 5660  380 km/h  206  -0.37  |slip|   2.8  roll -12.0  yaw   30/s  203 -0.113  steer -0.022  gas 0.18  brake 0.24  214 0
+  hand+0.3  row 5691  371 km/h  206  -0.34  |slip|   1.1  roll -15.7  yaw  -33/s  203  0.004  steer -0.011  gas 0.10  brake 0.10  214 0
+  hand+0.8  row 5739  319 km/h  206  -0.18  |slip|   7.0  roll -35.3  yaw  -69/s  203  0.131  steer  0.073  gas 0.01  brake 0.10  214 0
+  window: 320 frames; 203 from -0.092 to -0.002; fastest change 0.095 per 0.1 s; 206 1.06 -> -0.37 m
+
+pass 2: lip yaw -12.0 deg/s (touchdown - 1.45 ... - 1.30 s); touchdown t 173.167
+  +0.0 s    row 5505  455 km/h  206  -1.71  |slip|   3.8  roll  17.7  yaw    8/s  203 -0.006  steer  0.000  gas 0.62  brake 0.00  214 1
+  +0.2 s    row 5530  455 km/h  206  -2.24  |slip|   2.7  roll   6.4  yaw   26/s  203 -0.035  steer -0.026  gas 0.65  brake 0.00  214 1
+  +0.4 s    row 5556  469 km/h  206  -2.26  |slip|   8.8  roll   6.2  yaw   37/s  203 -0.053  steer -0.065  gas 0.64  brake 0.00  214 1
+  +0.6 s    row 5582  474 km/h  206  -1.37  |slip|   4.2  roll   1.0  yaw  -39/s  203  0.003  steer -0.012  gas 0.73  brake 0.01  214 1
+  +0.8 s    row 5608  456 km/h  206  -0.86  |slip|   0.0  roll  -1.7  yaw  -13/s  203  0.015  steer  0.006  gas 0.71  brake 0.06  214 1
+  +1.0 s    row 5632  424 km/h  206  -0.34  |slip|   1.1  roll  -7.3  yaw   -2/s  203  0.005  steer  0.006  gas 0.51  brake 0.14  214 1
+  +1.2 s    row 5655  378 km/h  206   0.07  |slip|   0.8  roll -11.6  yaw   -3/s  203  0.001  steer  0.004  gas 0.18  brake 0.23  214 0
+  hand +1.19 row 5654  381 km/h  206   0.05  |slip|   0.8  roll -11.5  yaw   -2/s  203 -0.004  steer  0.004  gas 0.20  brake 0.23  214 0
+  hand+0.3  row 5685  378 km/h  206  -0.02  |slip|   0.1  roll -14.7  yaw    5/s  203 -0.005  steer -0.001  gas 0.10  brake 0.10  214 0
+  hand+0.8  row 5734  325 km/h  206  -0.24  |slip|   4.5  roll -35.5  yaw  -45/s  203  0.073  steer  0.049  gas 0.01  brake 0.09  214 0
+  window: 298 frames; 203 from -0.092 to 0.016; fastest change 0.052 per 0.1 s; 206 -1.71 -> 0.05 m
+
+pass 3: lip yaw -7.8 deg/s (touchdown - 1.45 ... - 1.30 s); touchdown t 273.083
+  +0.0 s    row 5509  453 km/h  206  -0.45  |slip|   3.6  roll  12.5  yaw    7/s  203 -0.004  steer  0.000  gas 0.68  brake 0.00  214 1
+  +0.2 s    row 5534  451 km/h  206  -0.59  |slip|   1.5  roll   1.8  yaw   24/s  203 -0.039  steer -0.021  gas 0.74  brake 0.00  214 1
+  +0.4 s    row 5559  467 km/h  206  -0.65  |slip|   7.1  roll   1.1  yaw   13/s  203 -0.028  steer -0.049  gas 0.69  brake 0.00  214 1
+  +0.6 s    row 5586  472 km/h  206  -0.41  |slip|   1.9  roll  -0.3  yaw  -22/s  203  0.001  steer -0.010  gas 0.77  brake 0.01  214 1
+  +0.8 s    row 5612  455 km/h  206  -0.50  |slip|   0.6  roll  -2.2  yaw  -10/s  203  0.004  steer  0.001  gas 0.74  brake 0.06  214 1
+  +1.0 s    row 5636  423 km/h  206  -0.43  |slip|   0.6  roll  -7.5  yaw    6/s  203 -0.005  steer -0.001  gas 0.54  brake 0.14  214 1
+  +1.2 s    row 5658  379 km/h  206  -0.37  |slip|   1.0  roll -10.9  yaw   25/s  203 -0.051  steer -0.008  gas 0.20  brake 0.23  214 1
+  hand +1.21 row 5659  377 km/h  206  -0.37  |slip|   1.4  roll -11.2  yaw   31/s  203 -0.094  steer -0.017  gas 0.19  brake 0.24  214 0
+  hand+0.3  row 5691  371 km/h  206  -0.22  |slip|   0.4  roll -15.5  yaw  -26/s  203  0.004  steer -0.002  gas 0.11  brake 0.09  214 0
+  hand+0.8  row 5739  320 km/h  206  -0.19  |slip|   7.0  roll -35.6  yaw  -74/s  203  0.132  steer  0.074  gas 0.01  brake 0.10  214 0
+  window: 305 frames; 203 from -0.076 to 0.005; fastest change 0.082 per 0.1 s; 206 -0.45 -> -0.37 m

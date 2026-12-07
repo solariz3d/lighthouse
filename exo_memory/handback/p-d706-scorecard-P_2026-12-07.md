@@ -1473,4 +1473,65 @@ window lasted 1.20-1.22 s, with the CSP's "ended at row 5660 / 5654 / 5659 after
 
 The track's files are read in place, read-only.
 
-NEXT: librarian reads §17-§18 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair names the next score when the librarian has read them
+## 19. car19f's window, per pass by lip class, for the port (the chair's 12:19:09Z order)
+
+**(1) Which lines:**
+- Every score in §17 and §18 read E's **A lines** (every frame of car 1): `score20r.js`, `score19f.js`, `yaw5730.js`, A's `lip.js`,
+  `ov706.js` and this section's `window19f.js`.
+- None reads the S lines (~10 Hz).
+- checked, `window_c19f.out`: car19f's A lines are 74,307 frames over 316.8 s, median dt 4.00 ms (250 Hz), mean 235 per s. car20r's
+  are 116,572 over 480.0 s, median 4.00 ms, mean 243 per s.
+- That is faster than O's ~208 Hz. Each figure here is the record's own count.
+
+**(2) What the window did** (`window19f.js` → `window_c19f.out`). The window is C-I1, the cap 0.25, 0.5 per s and no hold, for
+1.2 s from touchdown. The pedals are full gas for 0.5 s, then the brake ramp to 2.0 s. Then the 4 per s rejoin to car16's law.
+
+| | near zero (pass 1) | high (pass 2) | low (pass 3) |
+|---|---|---|---|
+| lip yaw | −3.5°/s | −12.0°/s | −7.8°/s |
+| touchdown: 206 / roll / \|slip\| / km/h | +1.06 m / 5.1° / 3.3° / 455 | −1.71 m / 17.7° / 3.8° / 455 | −0.45 m / 12.5° / 3.6° / 453 |
+| +0.2 s | +1.33 m, roll −0.7°, yaw +21/s | −2.24 m, roll 6.4°, yaw +26/s | −0.59 m, roll 1.8°, yaw +24/s |
+| +0.4 s (the most off and the most slip) | **+1.43 m**, \|slip\| 4.4°, 473 km/h | **−2.26 m**, \|slip\| **8.8°**, yaw +37/s, 469 | **−0.65 m**, \|slip\| 7.1°, 467 |
+| +0.6 s | +1.02 m, yaw −14/s | −1.37 m, yaw **−39/s** | −0.41 m, yaw −22/s |
+| +0.8 s | +0.31 m, slip 0.2° | −0.86 m, slip 0.0° | −0.50 m, slip 0.6° |
+| +1.0 s | −0.10 m, 427 km/h | −0.34 m, 424 | −0.43 m, 423 |
+| **the hand-over** (214's first 0) | **+1.21 s, row 5660, 380 km/h, −0.37 m, \|slip\| 2.8°** | **+1.19 s, row 5654, 381, +0.05 m, 0.8°** | **+1.21 s, row 5659, 377, −0.37 m, 1.4°** |
+| 203 over the window: range | −0.092 … −0.002 | −0.092 … +0.016 | −0.076 … +0.005 |
+| the game's steer, +0 … +1.2 s | −0.024 … 0.000 | −0.065 … +0.006 | −0.049 … +0.001 |
+| gas / brake at +0.2, +0.6, +1.0, +1.2 s | 0.67/0, 0.76/0.01, 0.52/0.14, 0.19/0.23 | 0.65/0, 0.73/0.01, 0.51/0.14, 0.18/0.23 | 0.74/0, 0.77/0.01, 0.54/0.14, 0.20/0.23 |
+| after: hand-over +0.3 s / +0.8 s | −0.34 m, yaw −33/s / −0.18 m, slip 7.0°, yaw −69/s | −0.02 m, +5/s / −0.24 m, 4.5°, −45/s | −0.22 m, −26/s / −0.19 m, 7.0°, −74/s |
+
+**What it did, in words, for B:**
+- **On every class, the window steered little.**
+  - 203 stayed within −0.09 … +0.02. The cap is ±0.25, and it was never reached.
+  - The game's steer stayed within −0.065 … +0.006.
+  - 203's change was at most 0.041, 0.053 and 0.051 per 0.1 s on spans ending by +1.18 s, which is the cap rate (checked, a one-off read of the A lines). The "fastest" 0.052-0.095 per 0.1 s in the table's run includes the
+    rejoin's last 0.01 s at 4 per s, inside 214 = 1.
+- **The first 0.4 s:** the car rolled level (17.7° → 6.4° on the high pass; 12.5° → 1.8° on the low), yawed right at +21 to +37°/s,
+  and drifted 0.2-0.6 m further from the line. That is where the most slip was: 8.8° on the high pass, 7.1° low, 4.4° near zero.
+- **+0.4 to +1.0 s:** it came back, at −14 to −39°/s, with slip ≤ 1.1° by +0.8 s and speed peaking at 467-479 km/h at +0.4-0.6 s
+  (rows 5556-5586).
+- **The hand-over came at +1.19-1.21 s, rows 5654-5660, 377-381 km/h.** On every class: within 0.37 m of the line, |slip| ≤ 2.8°, 203
+  within 0.11 of 0.
+  - From −1.71 m and 17.7° (high), the window reached +0.05 m.
+  - From +1.06 m and 5.1° (near zero), it reached −0.37 m.
+  - From −0.45 m (low), it held −0.37 m.
+- **The pedals:** the recorded gas is 0.62-0.77 to +0.8 s (not 1.0; the column is the game's input as written), falling to 0.18-0.20
+  by the hand-over. The brake starts at +0.6 s and reaches 0.23-0.24 at the hand-over. The same numbers on all three classes, to 0.03.
+- **After the hand-over** car16's law turned in: −26 to −74°/s at +0.3-0.8 s, slip up to 7.0° at row ~5739, within 0.34 m.
+
+inferred, for the port:
+- What carries to his real car is the targets, not 203's values:
+  - **by +1.2 s / row ~5655-5660: within 0.4 m of the line, |slip| under 3°, ~380 km/h;**
+  - with the deepest excursion at +0.4 s (up to 0.55 m further off, 9° of slip on a high-yaw lip).
+- The steer that did it here is small. Under 0.1 of 203, it is this car's lock and hub; B's hub steer will need its own value for the
+  same path.
+- Not measured here: how much of the recovery is the steer and how much the car settling by itself. car20r's clean passes (car16's
+  run-out, no C-I1) reach similar offsets by row 5700 (−0.25 m at the hand-over, §18.1), but not from a high-yaw touchdown.
+
+Evidence: `window19f.js` (sha256 in the commit) → `window_c19f.out`, `window_c20r.out` (the control, the same columns), in
+`p-d706-scorecard-P_2026-12-07_evidence/`.
+
+The track's files are read in place, read-only.
+
+NEXT: librarian reads §17-§19 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; B ports car19f's window to his real car from §19 when the librarian routes it
