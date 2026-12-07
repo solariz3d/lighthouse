@@ -1,0 +1,7 @@
+base car22b (tree sha256 24f7bef9184b976c..., list rebuilt byte-equal); 3 edits; stripped of the car22c lines the script is car22b's
+car21's record: 66 files; laps 2 (101015 ms) and 3 (100991 ms) by its lap lines; 102925 frames of car 1 with p204 over 0 used
+the cap: 9629 rows (the TH profile's); from both laps 9628, one lap 1, filled 0; km/h min 199.8, median 355.6, max 587.2
+  t180_speedcap22c.csv: 9fe3d745775d79f7
+  script_opponent.lua: a5a2da6a30c4cdbf
+  against car22b: 1 file changed (script_opponent.lua), 1 added (t180_speedcap22c.csv), 0 removed
+car22c: 126 files; tree sha256 dec36c457bbd26343e6a5b56b481f998cb529bb5443eed68e365d841f32fc5ef

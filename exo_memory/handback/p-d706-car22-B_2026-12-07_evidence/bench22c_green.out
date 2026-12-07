@@ -1,0 +1,9 @@
+     log: T-180 local AI (car22c): the speed target capped at car21's recorded speed per row (t180_speedcap22c.csv, 9629 rows), skill 0.70: 9295 row(s) lowered, by 39.1 km/h on average; 165 held at a take-off floor
+ok   C0 car22c logs car21's two lines, his tyre law, the servo and one cap line with rows lowered; no car22 warning: car21 lines 2, car22 true, car22b true, cap lines 1 (9295 rows lowered), a car22 warning false
+ok   C1 each row's target is the lower of car22b's and the cap, never under a take-off floor; the line's counts are the rows': cap rows 9629 of 9629; 9629 of 9629 rows as expected; 9629 at or under the cap or the floor; lowered 9295 (line 9295), held at a floor 165 (line 165); skill 0.70 / 0.70
+info C1 rows (car22b's target / the cap / car22c's, km/h): 218: 325 / 312.8 / 313; 236: 318 / 304.0 / 304; 258: 324 / 305.1 / 305; 276: 332 / 303.4 / 303; 298: 338 / 287.6 / 288; 316: 346 / 282.5 / 283; 2041: 285 / 259.2 / 259; 2053: 282 / 252.8 / 253
+ok   C2 after a pace sweep's rebuild (skill 0.70 to 0.80) the target is again the lower of car22b's and the cap, with its line: skill 0.80 / 0.80; 9629 of 9629 rows as expected; cap lines 1
+     log: T-180 local AI (car22c): the speed target capped at car21's recorded speed per row (t180_speedcap22c.csv, 9629 rows), skill 0.80: 9318 row(s) lowered, by 40.2 km/h on average; 165 held at a take-off floor
+ok   C3 no cap file, a row short, or a bad line: a warning naming it, no cap line, and car22b's target on every row: no file: warned as named true, cap lines 0, 9629 of 9629 rows car22b's; a row short: warned as named true, cap lines 0, 9629 of 9629 rows car22b's; a bad line: warned as named true, cap lines 0, 9629 of 9629 rows car22b's
+ok   C4 stripped of the tagged block and the tagged lines, car22c's script is car22b's byte for byte: the block removed true, 2 tagged lines removed, equal true
+bench22c: 5 passed, 0 failed
