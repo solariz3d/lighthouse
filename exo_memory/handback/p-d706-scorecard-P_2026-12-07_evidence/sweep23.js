@@ -6,6 +6,7 @@
 // m250 / m350: median over passes of 206 at the on-road frame nearest row 250 / 350 (within 2 rows); m350 only over passes that reach
 // row 345 on the road, and defined only if at least half the passes do. SPIN: a frame past 90 deg of body slip on the road at rows
 // 160-360. Readings beside it: section 9.4's N (rows 250-300), W350, and the furthest row on the road. Numbers and rows only.
+// B section 13.2 adds "misses outside", 11.2's "misses inside" mirrored: m250 or m350 past -3 m, or the median pass leaving to the - side before row 360.
 // usage: CAR=1 node sweep23.js <rec dir> [label]
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -52,6 +53,7 @@ const w350 = r345.filter((p) => p.at[350] && Math.abs(p.at[350].o) <= 3).length;
 console.log(`m250 ${f2(m250)} m (${v250.length} passes); m350 ${def350 ? f2(m350) + ' m (' + v350.length + ' passes)' : 'NOT DEFINED (' + r345.length + ' of ' + P.length + ' passes reach row 345 on the road)'}; spin on the road ${spins.length ? 'YES, ' + spins.length + ' pass(es), first row ' + Math.min(...spins.map((p) => p.spin.r)).toFixed(0) : 'no'}`);
 console.log(`leaves the road on ${deps.length} of ${P.length}: median row ${isNaN(depRow) ? '-' : (depRow >= 100000 ? Math.floor(depRow / 100000) + ' lap(s) + ' + (depRow % 100000).toFixed(0) : depRow.toFixed(0))}, rows ${deps.length ? Math.min(...deps.map((p) => p.dep.r)).toFixed(0) + '-' + Math.max(...deps.map((p) => p.dep.r)).toFixed(0) : '-'}; inside (+) on ${depIn}, outside on ${deps.length - depIn}; furthest row on the road ${Math.max(...P.map((p) => p.furthest)) >= 100000 ? 'past a lap' : Math.max(...P.map((p) => p.furthest)).toFixed(0)}`);
 const inside = m250 > 3 || (def350 && m350 > 3) || (deps.length * 2 > P.length && depIn * 2 > deps.length && depRow < 360);
+const outside = m250 < -3 || (def350 && m350 < -3) || (deps.length * 2 > P.length && (deps.length - depIn) * 2 > deps.length && depRow < 360);
 const worse = def350 ? Math.max(Math.abs(m250), Math.abs(m350)) : NaN;
-console.log(`RULE: spin ${spins.length ? 'yes (out)' : 'no'}; m350 ${def350 ? 'defined' : 'not defined'}; worse of |m250|, |m350| ${isNaN(worse) ? '-' : worse.toFixed(2) + ' m'}; median departure row ${isNaN(depRow) ? '-' : depRow.toFixed(0)}; misses inside: ${inside ? 'YES' : 'no'}; W350 (reading) ${w350} of ${r345.length} reaching row 345 within 3 m`);
-console.log(`JSON ${JSON.stringify({ label, passes: P.length, m250, m350: def350 ? m350 : null, spin: spins.length, depRow: isNaN(depRow) ? null : depRow, depIn, deps: deps.length, worse: isNaN(worse) ? null : worse, inside, w350, r345: r345.length })}`);
+console.log(`RULE: spin ${spins.length ? 'yes (out)' : 'no'}; m350 ${def350 ? 'defined' : 'not defined'}; worse of |m250|, |m350| ${isNaN(worse) ? '-' : worse.toFixed(2) + ' m'}; median departure row ${isNaN(depRow) ? '-' : depRow.toFixed(0)}; misses inside: ${inside ? 'YES' : 'no'}; misses outside (B 13.2, mirrored): ${outside ? 'YES' : 'no'}; W350 (reading) ${w350} of ${r345.length} reaching row 345 within 3 m`);
+console.log(`JSON ${JSON.stringify({ label, passes: P.length, m250, m350: def350 ? m350 : null, spin: spins.length, depRow: isNaN(depRow) ? null : depRow, depIn, deps: deps.length, worse: isNaN(worse) ? null : worse, inside, outside, w350, r345: r345.length })}`);

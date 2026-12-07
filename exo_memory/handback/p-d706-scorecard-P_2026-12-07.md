@@ -2888,4 +2888,128 @@ Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
 
 They print rows, offsets, speeds, rates, columns and counts, and no position and no value of his.
 
-NEXT: librarian reads §31 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair routes the feed-forward's size (B §11.2's rule), with B §11.6's line-part-bound arm beside it if the chair wants it, when the librarian has read §31
+## 32. The size sweep scored (the chair's 21:02:30Z; `handback/p-d706-car23-B_2026-12-07.md` §13.2; E's car23e-055, -070, -085 runs; the control car23d-000 from its existing record): × 0.70 wins
+
+**The winner by §13.2's rule is × 0.70:** −0.04 m at row 250 and −0.54 m at row 350, with no spin.
+- **"× 0.55 still misses inside at 350" did not happen.** × 0.55 misses to the OUTSIDE at row 350, at −3.54 m. So by the chair's rule
+  the line correction's strength is not next on that count. The size is a lever that crosses the line.
+- **The rank** (no spin anywhere, m350 defined on all four, then the worse of |m250| and |m350|, smallest first):
+  1. **× 0.70: 0.54 m**;
+  2. × 0.85: 1.95 m;
+  3. × 0.55: 3.54 m;
+  4. × 1.00 (the control): 4.05 m.
+  - The margin between the top two is 1.41 m, so not a tie. The control does not win, so the size helped.
+- **What the rule does not read.** Every arm, the winner included, still leaves the road, later than the control: at rows 373-408.
+  - Each leaves on the + side, after row 360, so §11.2's "misses inside" (a departure before row 360) does not count it.
+  - No car reaches row 2000, so R fails on every arm.
+  - The winner is also 3.02-3.06 m outside at rows 300-310 (medians). × 0.85 is the only arm within 3 m at every tenth row from 160 to 350
+    (its largest is −2.05 m at row 300).
+
+### 32.1 The one table (`sweep23.js` → `sweep_23e055.out`, `sweep_23e070.out`, `sweep_23e085.out`, `sweep_23d000_b.out`)
+
++ is the inside of the turn at rows 160-350 (P §30). On the road, m250, m350, spin and the departure are §11.2's words, read exactly as
+§31 read them. "Misses outside" is §13.2's mirror: m250 or m350 past −3 m, or the median pass leaving to the − side before row 360.
+
+| arm (lead 0, the circle law) | passes | m250 (side) | m350 (side) | spin on the road | leaves the road: median row (rows), side | furthest row on the road | misses | §13.2 rank |
+|---|---|---|---|---|---|---|---|---|
+| **× 1.00, car23d-000** (the control, its §31 record) | 17 | +0.56 m (inside) | +4.05 m (inside) | no | 363 (363), +, 17 of 17 | 363 | inside (m350) | 4th (4.05 m) |
+| **× 0.85, car23e-085** | 15 | +0.26 m (inside) | +1.95 m (inside) | no | 373 (373-374), +, 15 of 15 | 373 | neither | 2nd (1.95 m) |
+| **× 0.70, car23e-070** | 17 | **−0.04 m** (outside) | **−0.54 m** (outside) | no | 388 (388), +, 17 of 17 | 388 | neither | **1st (0.54 m)** |
+| **× 0.55, car23e-055** | 16 (a 17th cut by the 480 s cap at row 154) | −0.58 m (outside) | **−3.54 m (outside)** | no | 408 (408-409), +, 16 of 16 | 408 | **outside** (m350) | 3rd (3.54 m) |
+
+- **How far each got:** the smaller the feed-forward, the later the car leaves: rows 363, 373, 388 and 408 for × 1.00, 0.85, 0.70 and 0.55.
+  None reaches row 2000.
+- The passes agree within 0.06 m at rows 250 and 350 on every arm (`sweep_23e*.out`, per pass).
+- `sweep23.js` gained the mirrored "misses outside" line for §13.2. It reads car23d-000's passes exactly as §31 did: only the label in
+  the first line differs, and m250, m350 and the rest are unchanged (`sweep_23d000_b.out`).
+
+### 32.2 The offset by row, per size (medians over passes; `m23c_23e055/070/085.out`, `m23c_23d000.out`)
+
+| row | 160 | 200 | 220 | 240 | 250 | 270 | 290 | 300 | 310 | 320 | 330 | 340 | 350 | 360 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| × 1.00 | +0.82 | +1.91 | +1.79 | +1.20 | +0.56 | −0.53 | −1.22 | −1.21 | −0.93 | −0.44 | +0.40 | +1.81 | **+4.05** | +6.86 |
+| × 0.85 | +0.72 | +1.82 | +1.68 | +0.98 | +0.26 | −1.00 | −1.91 | −2.05 | −1.93 | −1.59 | −0.96 | +0.17 | **+1.95** | +4.25 |
+| × 0.70 | +0.63 | +1.74 | +1.56 | +0.74 | −0.04 | −1.54 | −2.72 | −3.02 | −3.06 | −2.92 | −2.57 | −1.85 | **−0.54** | +1.27 |
+| × 0.55 | +0.15 | +1.27 | +1.10 | +0.24 | −0.58 | −2.24 | −3.62 | −4.05 | −4.32 | −4.45 | −4.50 | −4.23 | **−3.54** | −2.33 |
+
+- measured: each step of 0.15 in the scale moves the car outside by about 0.7-0.9 m at row 290 and by 2.1-3.0 m at row 350.
+- inferred (a straight line between × 0.70 and × 0.85, not a measurement): m350 would be near 0 at about × 0.73.
+- **Every arm is past the line on the + side by row 360-410, and leaves there.** On pass 1 the feed-forward column (213) changes sign
+  between rows 335 and 352 on every arm (`line_23e*.out`, `line_23d000.out`). So the line's curvature changes sign there.
+  - inferred: from about row 350 on, the + side is the outside of the line's next bend. The departures at rows 363-408 run wide on
+    that bend rather than cutting the first one. §31's "leaves on the inside" at rows 348-363 is §11.2's sign, read the same way.
+  - The scale moves where that departure comes, 45 rows later from × 1.00 to × 0.55. It does not remove it.
+
+### 32.3 What it says, and B's registration (inferred where marked)
+
+- **The size moved the exit as the lead did not.** At lead 0, the scale from 1.00 to 0.55 moves m350 from +4.05 m to −3.54 m. It passes
+  the line between × 0.70 and × 0.85. The lead sweep moved m350 only from +4.05 to +7.67 m, all on one side (§31).
+- **The cost is mid-turn.** A smaller feed-forward runs outside at rows 270-340: about −2 m at × 0.85, −3 m at × 0.70, and −4.5 m at
+  × 0.55. B §13.6's second outcome ("the arm that holds row 350 within 3 m falls outside past 3 m at rows 270-330") holds for × 0.70,
+  but only by 0.02-0.06 m at rows 300-310. It does not hold for × 0.85, which stays within 2.05 m along rows 160-350.
+- **B's predictions (§13.5):**
+  - × 0.85 wins (about 45%): no, it is second;
+  - the control wins (about 25%): no;
+  - × 0.70 wins (about 20%): **yes**;
+  - × 0.55 wins (about 10%): no;
+  - × 0.55 leaves outside before row 345 (about 55%): no. It is on the road to row 408, at −4.50 m at its widest;
+  - × 0.55 still misses inside at row 350 (about 15%): no;
+  - some arm within 3 m at rows 250 and 350 (about 30%): **yes**, × 0.70 and × 0.85;
+  - some arm spins on the road (about 15%): no.
+- **B §13.4's model directions** were right in side and order. The sizes were about half as large: B's model said −3.5 m at row 310 for
+  × 0.85 (the car −1.93), −4.8 m at row 290 for × 0.70 (the car −2.72), and −5.1 m at row 280 for × 0.55, growing (the car −3.02, and
+  −4.50 at row 330).
+- **B §13.6:** "× 0.55 still misses inside" did not happen. "All three leave outside before 345" did not happen. "An arm spins" did not
+  happen. The trade outcome is the near miss above.
+- **The registered next step is not named by this result.** The chair's rule names only the line correction, on × 0.55 missing inside,
+  and it did not. What the sweep leaves open is the departure past row 360 on every size (R fails). Which change addresses that is the
+  chair's to route.
+
+### 32.4 The readings on every arm (B §11.2: N, W350, R; car23's rows)
+
+| row | × 0.85 | × 0.70 | × 0.55 | × 1.00 (§31) |
+|---|---|---|---|---|
+| N | holds, 15 of 15 | holds, 17 of 17 | holds, 16 of 16 | holds, 17 of 17 |
+| W350 | **holds, 15 of 15** (+1.93 to +1.99 m) | **holds, 17 of 17** (−0.52 to −0.55 m) | wrong, 0 of 16 (−3.52 to −3.55 m) | wrong, 0 of 17 |
+| R (two passes reach row 2000) | wrong, 0 | wrong, 0 | wrong, 0 | wrong, 0 |
+| Y (§6.3) | wrong as worded: outside in 3 of 3 bands (1.8×, 4.9× and 1.9× his) | 20-80 km/h only: 1.8× his, outside | the same as × 0.70 | the same |
+| C | **wrong**: under 0.26 s in 2 of 3 (0.16 s, 0.00 s), 0.32 s at 20-80 km/h | 0.32 s at 20-80 km/h; neither | the same | the same |
+| H5 (3 laps, no put-back) | fails: 0 laps, 18 put-backs | fails: 0 laps, 17 put-backs | fails: 0 laps, 16 put-backs | fails |
+| S1 (a reading) | x past his peak 0.0-5.4% of ground steps | 0.0% | 0.0% | 0.0% |
+| the cap | 0 frames over | 0 | 0 | 0 |
+
+- × 0.85's 80-150 and 150-250 km/h bands are 887 and 385 frames. inferred: they come from the restarts after its 18 put-backs (the
+  other arms read under 100 there). Its Y and C on those bands are readings of that, not of a lap.
+- H1-H4 are not reached on any arm: there is no timed lap.
+- **The first car23 arms to hold W350** are × 0.70 and × 0.85.
+
+### 32.5 The runs, and two corrections to §31
+
+- **Which car (B §14.3):**
+  - E's tree lists read "128 files, 128 listed; EQUAL" (× 0.55 9f585dde…, × 0.70 287d5ce3…, × 0.85 9056bff7…).
+  - `diff -rq` of each `car23e-<arm>-p70` against B's `run23e\cars\car23e-<arm>`: only the added `t180_pace_sweep.txt`.
+  - Each log has the "(car23)" none-nil line, the "(car23b)" line, "rows 2000-2200 driven at 50.6 deg", the "(car23c)" line at
+    "0.00 s ahead", and **the "(car23e)" line with the arm's own scale**: "scaled x0.55", "x0.70" and "x0.85".
+  - No warning and no "drives as" line. The log's line of his item values is not copied anywhere.
+- **The checks:** on each arm, SPAWN OK, the restore SAME / SAME, his track BYTE-EQUAL, no acs.exe left, exit 0. acs.exe exited with
+  code 0 after 486.8 s (× 0.55), 486.4 s (× 0.70) and 486.5 s (× 0.85).
+- **Correction to §31 (the line part's limit).**
+  - §31.2 inferred that the line part is "at or near its limit through the exit". That rested on 203 − 211 − 213 (with a clamp of 1)
+    reaching +0.031 against an estimated bound of about 0.017-0.025 of column.
+  - On × 0.55 the same quantity reaches −0.039 at rows 278-293, at 284-287 km/h (`line_23e055.out`). That is past that estimate.
+  - So either the clamp is not 1 there, or the bound is not what §31 estimated. Either way, the comparison does not show the line part
+    at its limit. §31's inference is withdrawn, and so is §31.3's "at or near its bound".
+- **Correction to §31 (the side past row 350).** As §32.2 says, "inside" in §31 for the departures at rows 348-363 is §11.2's sign.
+  - From about row 350, where 213 changes sign, the + side is the outside of the line's next bend (inferred).
+  - §31's measured rows and offsets, its rank and its verdict ("all three miss inside", by §11.2's definition) stand.
+
+Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
+- `sweep23.js` (now with §13.2's mirrored "misses outside") → `sweep_23e055.out`, `sweep_23e070.out`, `sweep_23e085.out`, and the
+  control's re-read `sweep_23d000_b.out`;
+- `line_23e055.out`, `line_23e070.out`, `line_23e085.out` (pass 1, rows 150-420);
+- `run23.sh`'s outputs per arm: `m23c_23e<arm>.out`, `score_23e<arm>.out`, `y23_23e<arm>.out`, `y23all_23e<arm>.out`,
+  `side_23e<arm>.out`, `score19f_23e<arm>.out`, `lap_23e<arm>.out`, `m23b_23e<arm>.out`.
+
+They print rows, offsets, speeds, rates, columns and counts, and no position and no value of his.
+
+NEXT: librarian reads §32 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair routes the departure past row 360 (R fails on every size, × 0.70 the winner) when the librarian has read §32
