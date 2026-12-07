@@ -1,0 +1,24 @@
+# card706 (pane P, D706): car18/rec; profile 9629 rows, jumps (air rows) 5323-5501
+# record: 81 columns, 46954 car-1 A frames after the start (t 11.03-159.24); slip ratios recorded
+end	no end event; last frame t 159.24
+laps completed	0
+best lap s	na (no lap)
+lap 2 s	na
+distance before first off, m	5624 (row 6 -> row 5630; all four unloaded 1.88 s, 339.7 km/h)
+distance reached on the first pass, m	5624 (row 5630)
+put-backs	1 (rows 9606)
+stalls after the start, collision events	1, 186
+worst slide |beta|, first pass	38.3 deg at row 5593
+front lock frames (a loaded front, sr <= -0.30), first pass	0 of 17910
+jump passes	2
+  jump 5323-5501	take-off 439.5 km/h at row 5323; flight 1.49 s; first wheel loaded at row 5507.8 = 5.8 m past the top (on the landing); km/h lost in 1.0 s 129.7; max |roll| in 2.0 s 179.8 TUMBLE; collider frames in 0.2 s 9
+  jump 5323-5501	take-off 439.7 km/h at row 5324; flight 1.49 s; first wheel loaded at row 5507.3 = 5.3 m past the top (on the landing); km/h lost in 1.0 s 147.0; max |roll| in 2.0 s 156.8 TUMBLE; collider frames in 0.2 s 12
+profile jumps passed with no flight read	none
+profile jumps not reached on the first pass	none
+section (1000 rows)	offH peak m | median km/h against the profile (ground frames), first pass before the first off
+  s0 rows 0-999	5.0 | -308.6 (3423 frames)
+  s1 rows 1000-1999	1.2 | -406.0 (2279 frames)
+  s2 rows 2000-2999	1.0 | -383.6 (3919 frames)
+  s3 rows 3000-3999	1.0 | -543.0 (3439 frames)
+  s4 rows 4000-4999	2.4 | -573.5 (3034 frames)
+  s5 rows 5000-5999	6.7 | -313.7 (1816 frames)

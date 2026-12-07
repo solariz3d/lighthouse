@@ -290,4 +290,106 @@ registered for TH only, so this cell gets the shared columns.
 - acs.exe's exit code 0xC0000374 at close comes after the record's `end` line (E §13: the app closed AC at the run's end). Nothing
   in the record reads it.
 
-NEXT: librarian reads §9 (T/L-S4) of handback/p-d706-scorecard-P_2026-12-07.md when it is rung; P scores the next cell when the chair names its record
+## 10. car18 scored against B's registration (the chair's 09:22:47Z order)
+
+The registration is `handback/p-d706-landing-B_2026-12-07.md` §8.3-8.5, written before the run. The record is
+`e-d706\p1\car18\rec` (34 files, digest list sha256 66c7a818584a7b4e), with E's CSP log copy `car18-csp.log`. The readers:
+- rows 1-9: as for car16 (§5.1, §8);
+- R10, the M rows and the touchdown state: B's `runout18.js` (38bf8dfda4bf319b), `gap18.js` (ee30a8e55ddee01e), `land42.js` and
+  `trace42.js`, run as B's usage gives them;
+- car 0: my `h1.js` (e2cdc6049eae75fb).
+
+Outputs are in the evidence folder:
+
+| file | sha256 |
+|---|---|
+| `card_c18.out` | 84a4489edccc6bee |
+| `b_c18.out` | f1df1757e3ecf7d4 |
+| `ro_c18.out` (runout18, then gap18) | 0dfa864cfa436b40 |
+| `land42_c18.out` (car18 beside car16) | c4e18745e2740d29 |
+| `trace42_c18.out` (to +1.0 s, every 0.05 s) | 5766d5eaa3f1082b |
+| `h1_c18.out` | 3141c92c04fb2238 |
+| `c12_c18.out` | 6fae32b7721df3f5 |
+
+### 10.1 The build check: the registered car ran (green)
+
+- **M-st:** max |203| over [t1, t1 + 0.49 s] is 0.000 on both passes (≤ 0.001).
+- **M-br:** 0.99 and 1.00 (≥ 0.9).
+- **M-214:** 100% on both passes. The driver's touchdown t1 is 0.005 and 0.006 s before the record's.
+- **CSP:** both touchdowns log "landing recovery from row 5507: … held at 0 for the first 0.50 s".
+- M-gas and M-rmp are car18b's rows, not car18's.
+
+### 10.2 B's rows, per pass
+
+| row | bar | pass 1 (t 74.167) | pass 2 (156.429) |
+|---|---|---|---|
+| 1 | 0-12 m; none before 5500 | 5.8 m (5507.8) green | 5.3 m (5507.3) green |
+| 2 | 0.25-0.75 m | 0.34 green | 0.41 green |
+| 3 | ±2° | −1.47 green | −0.99 green |
+| 4 | ≤ 50 | **324 RED** (320 with droop) | **255 RED** (247) |
+| 5 | ≤ 25° / ≤ 45° | **195.6 / 179.8 RED** | **170.8 / 156.8 RED** |
+| 6 | 330-450 km/h at +1.5 s | 338.8 green | **312.6 RED** |
+| 7 | none over 0.05 s, none all four unloaded | green (2 touches at +0.10-0.12 s; the run of 27 from +3.17 s is outside the window, §10.3) | green (1 touch, 0.034 s) |
+| 8 | ≤ 45° | 25.3 green | 24.3 green |
+| 9 | both lines; 0.2-0.9 s; 0.80-1.00 | both; 0.59 s; 0.947 green | both; 0.53 s; 0.947 green |
+| **R10** | \|slip\| ≤ 15° to row 5655 | **RED: 110.3°; first over 15° at +0.713 s, row 5578** | **RED: 56.0°; +0.717 s, row 5578** |
+| H1 | car 0 within 1.0 m of its start | **RED by design**: a driven run (`no_input skipped=car0 driven`), car 0 up to 504.75 m from its start | (same) |
+| L1 / L2 | lap 2 | not reached: no lap completed | not reached |
+
+- B expected car18 green on rows 4, 5 and R10 on every pass. **It is red on all three, on both passes.**
+- **Row 6 on pass 2** is 312.6 km/h, against B's "as car16, 345-380".
+
+**Touchdown state, read beside R10 (land42, not scored):**
+- Pass 1 landed small and level: 206 −0.49 m, roll 11.7°. car16's clean passes 2-3 landed the same way (−0.42 m / 12.1°; −0.59 m /
+  11.1°) and stayed at 8.2° and 8.9°.
+- Pass 2 landed like car16's pass 1: −1.66 m, 18.0°.
+- **So car18 slid on the kind of touchdown that car16 rode clean.**
+
+**What came first (trace42, both passes, checked):**
+- The slip is −1.1° and −0.3° at +0.50 s, with the written steer held at 0 to there.
+- The recovery's written steer leaves 0 at +0.50 s and moves at its 1.0 per s: −0.06 at +0.55 s, −0.21 at +0.70 s.
+- The yaw rate climbs with it, 23 → 175 deg/s on pass 1 and 22 → 164 on pass 2.
+- The slip crosses 15° at +0.71 s, with 4 wheels loaded and no brake (the brake is off from +0.25-0.30 s on both).
+- inferred: the slide starts when the post-hold steer starts. I read the order of events only; which way the steer's sign turns the
+  car is B's sign42.js question, which I did not run.
+
+### 10.3 What the registered rows make of the stuck
+
+The librarian's 03:22 reads car 1 stuck 4.6 s after pass 1's touchdown. In the record, car 1 is first under 1 km/h at +3.25 s
+(`h1_c18.out`). The CSP log reads "landing recovery from row 5507 ended at row 5754 after 2.82 s". It then reads "stuck (off the
+line) at row 5766; no tow to row 5766 (its road is 32 m above the car); held for the game's reset". The put-back comes at t 82.826
+(+8.66 s, to row 9606).
+- **No registered row reads the stuck itself.** Every window ends before it: rows 4-8 at +2.0 s, R10 at the bank entry (row 5655).
+- **Every row that reads the run-out was red before it, in order:**
+  - R10 at +0.713 s (row 5578);
+  - row 5's roll at its maximum, 179.8° at +1.80 s (upside down);
+  - row 4's 324 frames all four unloaded.
+- The 27 collider touches at +3.17-3.51 s are at row 5769, every frame with all four unloaded. That is the car off the road, below
+  it, where it stuck. They are listed by touches.js and lie outside row 7's window, so row 7 stays green.
+- **The stuck is downstream of the slide and the roll, not a separate failure.** §19.7's third unwelcome outcome reads it: "lands at
+  the top, parallel (rows 1-3 green), and still tumbles or is put back". **MET on both passes.** Pass 1 tumbled and was put back;
+  pass 2 tumbled (156.8°) and the record ends at +2.81 s, at his close (librarian 03:22), at 308.2 km/h.
+
+### 10.4 Car 0 near any pass: none
+
+- Car 0 is read from its S samples (1,558; the harness writes no every-frame lines for car 0).
+- Over −2 to +5 s of each touchdown, car 0's nearest approach to car 1 is **507.2 m** (pass 1) and **506.9 m** (pass 2). **No pass had
+  car 0 nearby.**
+- Car 0's six collision events (t 28.270-28.409) are at least 154.1 m from car 1. Their partner is not in the event. E's "0 car-0
+  contacts" stands.
+
+### 10.5 B's unwelcome outcomes (§8.4)
+
+- **Falsifier for the steer** ("a pass with M-st ≤ 0.001 whose slip passes 15° before t1 + 0.5 s"): **not met**. The first frame
+  over 15° is at +0.718 and +0.723 s from t1.
+- **"car18 slides past 15° before the bank, starting after +0.5 s": MET on both passes.** In B's words: "the hold delays the slide
+  but does not remove it. The suspect is the recovery's pull after the hold (or the bank), not the touchdown." Both slides start at
+  row 5578, before the bank entry (5655).
+- "Rows 1-3 red on either car": not met.
+- The car18b outcomes wait for car18b's run.
+
+**In one line:** car18 ran as registered and landed in the window both times. It held the steer at 0 for 0.5 s, then slid as the
+steer came back, and tumbled both times. R10 and rows 4-5 are red on both passes, against B's expectation of green. Pass 1's stuck
+follows that tumble.
+
+NEXT: P scores car18b as §10 when E posts its record; librarian reads §10-11 of handback/p-d706-scorecard-P_2026-12-07.md when P rings after car18b

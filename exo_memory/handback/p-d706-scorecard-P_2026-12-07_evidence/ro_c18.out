@@ -1,0 +1,6 @@
+run      pass  td km/h  +0.5 km/h | R10 max|slip| to bank  first>15 (s, row) | M-st max|203|  M-br max202  M-gas min201/max202  M-rmp over  M-214
+car18       1      455       335 |  110.3 RED                0.713 s,  5578 |        0.000        0.99      0.000/ 0.995      -0.006   100%  (t1 td -0.005 s)
+car18       2      453       335 |   56.0 RED                0.717 s,  5578 |        0.000        1.00      0.000/ 0.996      -0.006   100%  (t1 td -0.006 s)
+===gap18
+pass 1: last flight frame to td 0.008 s; 214 on at td -0.005 s; 214 off at td +2.812 s; frame dt 0.0020
+pass 2: last flight frame to td 0.009 s; 214 on at td -0.006 s; 214 off at td +2.207 s; frame dt 0.0030
