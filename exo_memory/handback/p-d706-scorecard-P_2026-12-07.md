@@ -2647,4 +2647,118 @@ Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
 
 They print rows, offsets, speeds, rates, columns and counts, and no position and no value of his.
 
-NEXT: librarian reads §29 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; B builds car23c (B §8.4: κ_L at the lag's lead) against the exit overshoot at rows 315-350 (29.3) when the librarian has read §29
+## 30. car23c scored (the chair's 19:49:24Z; `handback/p-d706-car23-B_2026-12-07.md` §9.4, §10.5; E's car23c run): it misses INSIDE, early, and leaves the road at row 258 on every pass
+
+**Which way it misses: inside, and before the window the order named.**
+- car23c never reaches rows 340-360 on the road. On all 19 passes it cuts to the inside from row 160 and leaves the road there, with
+  no spin:
+  - the tyres first come unloaded at **row 258, 206 +5.67 m**, 303 km/h, slip 12.7° (`off_c23c.out`; every pass within 0.01 m);
+  - no tyre is loaded from row 265, and none in the 3 s after;
+  - speed falls by 99-119 km/h within 0.1 s at rows 279-282. inferred: it strikes something off the road.
+- **The side and the size against car23b, the control, on the same rows** (`m23c_c23c.out`, `m23b_c23b.out`; medians over the passes,
+  + is the inside):
+
+  | row | 160 | 180 | 200 | 220 | 240 | 250 | 258 (car23c leaves) |
+  |---|---|---|---|---|---|---|---|
+  | car23c's 206, m (19 passes) | +0.56 | +1.46 | +2.81 | +4.29 | +5.34 | +5.61 | +5.67 |
+  | car23b's 206, m (17 passes) | +0.71 | +1.38 | +2.03 | +2.41 | +2.45 | +2.09 | about +1.9 |
+  | car23c further inside by, m | −0.15 | +0.08 | +0.78 | +1.88 | +2.89 | +3.52 | about +3.8 |
+
+  - car23b first comes off four tyres at row 351, +8.15 m, also on the inside (`off_c23b.out`).
+- **τ's sign of error: too long.** At 0.48 s the lead turns the car in too early on the entry. It is 3.5 m further inside than car23b by
+  row 250, and off the road 93 rows before car23b.
+- **Your §29.3 falsifier is not read.** It asks whether a car with the lead still leaves past 8 m at rows 340-360 with no spin, and
+  car23c does not get there.
+- This is close to **B §9.6's second outcome**, "the lead buys the exit with the entry". The entry fails, but not by a spin: by the
+  inside edge, before the exit is reached. Whether the lead would buy the exit is not read.
+- **B §10.5's warning was right in sign.** B's own fitted model, which failed P2, liked 0.10 s and put car23c inside. On that model
+  (Y4, not a check), car23c is +3.58 m at row 250. The car is +5.61 m.
+  - The 2 m it under-reads is the size and sign of the entry miss B found in P2: "1.36-1.81 m short at rows 240-270 … The real course
+    turns in faster" (B §10.1).
+
+**How it gets there (pass 1, `line_c23c.out` against `line_c23b.out`):**
+
+| row | car23c 206, m | 203 / 213 | yaw / course | car23b 206, m | 203 / 213 | yaw / course |
+|---|---|---|---|---|---|---|
+| 162 | +0.64 | −0.032 / −0.036 | 0.14 / 0.06 | +0.78 | −0.006 / −0.007 | 0.03 / 0.02 |
+| 174 | +1.16 | −0.052 / −0.059 | 0.28 / 0.13 | +1.21 | −0.020 / −0.019 | 0.10 / 0.04 |
+| 187 | +1.90 | −0.069 / −0.074 | 0.39 / 0.22 | +1.65 | −0.050 / −0.040 | 0.25 / 0.11 |
+| 200-201 | +2.87 | −0.077 / −0.071 | 0.47 / 0.31 | +2.07 | −0.082 / −0.059 | 0.46 / 0.21 |
+| 214 | +3.87 | −0.093 / −0.068 | 0.51 / 0.41 | +2.35 | −0.108 / −0.067 | 0.63 / 0.40 |
+| 227 | +4.72 | −0.124 / −0.090 | 0.59 / 0.43 | +2.47 | −0.124 / −0.074 | 0.61 / 0.53 |
+| 240 | +5.34 | −0.133 / −0.109 | 0.73 / 0.34 | +2.44 | −0.118 / −0.075 | 0.65 / 0.15 |
+| 253 | +5.65 | −0.127 / −0.110 | 0.65 / 0.31 | +1.95 | −0.115 / −0.083 | 0.72 / 0.67 |
+| 262 | +5.65 (3 tyres) | −0.133 / −0.105 | 0.40 / 0.21 | +1.70 | −0.136 / −0.095 | 0.71 / 0.46 |
+
+- measured: car23c's column turns in 10-20 rows earlier. At rows 162-187 it is −0.032 to −0.069, against car23b's −0.006 to −0.050.
+  Its course rate there is two to three times car23b's.
+- From row 200 the two columns are within 0.015 of each other. But car23c is already 0.8 m further inside, and its offset keeps
+  growing to +5.67 m.
+- With a clamp of 1, 203 − 211 − 213 is within ±0.008 at rows 160-262. So car23c's column is its feed-forward, and the line part adds
+  almost nothing while the car runs 3-5 m inside.
+- inferred: the earlier turn-in stores a heading toward the inside that the line part, bounded and slow, does not take back. That is the
+  same slow return §29 inferred at car23b's exit, now on the entry.
+
+**The registered rows (B §9.4):**
+
+| row | registered | read | verdict |
+|---|---|---|---|
+| **N** | at rows 250-300, on every pass: no frame past 90°, never 0.2 s with all four unloaded, never over 8 m | all four unloaded from row 265 on every pass, for 0.2 s by row 287-290 (pass 1: under 0.2 s to row 285, two tyres touch at row 287, none from row 288); one pass has 36 frames past 90° from row 298, off the road; the other 18 none | **fails**, 0 of 19 |
+| **W350** | on every pass that reaches row 345 on the line, \|206\| ≤ 3 m at row 350; wrong if any is over, or if none reaches row 345 | no pass reaches row 345 on the road. The record's rows past 265 are the nearest row to a car off the road (209 stays 1), and they read 2 of 19 within 3 m by chance | **wrong** |
+| **R** | at least two passes reach row 2000 on the line | 0 (the largest row on the line with four tyres within 8 m is 258); 19 put-backs | **fails**; B not reached |
+| Y (§6.3) | inside his band in 2 of 3 | 20-80 km/h only, 54,434 frames: −2.44 per unit at 0.18 s, 1.8× his, outside; 80-150 and 150-250 km/h 0 frames | wrong as worded; the pass cannot be met on one band |
+| C (§6.3) | lag 0.26-0.60 s in 2 of 3 | 0.32 s at 20-80 km/h; the other bands not read | neither (1 of 1 inside) |
+| L | no bar | yaw lag 0.18 s at 20-80 km/h (his 0.42) | – |
+| H1 | the timed laps | no timed lap | not reached |
+| H2 | as §29.2, ruled | no timed lap | not reached (the librarian's ruling, 13:33) |
+| H3 | 0 swings a lap | no lap; 0 swings over the run (`d1_c23c.out`) | not reached; 0 as a reading |
+| H4 | over the jump | 0 passes over row 5502 | not reached |
+| **H5** | 3 laps, no put-back | 0 laps, 19 put-backs | **fails** |
+| S1 | a reading | x past his peak on 0.0-0.3% of ground steps (the rear, 20-45 a minute; car23b 0) | – |
+
+- The spin frames (`score_c23c.out`: first at rows 298-321, 184-208 km/h) come after the car is off the road and has struck. They are
+  not a spin on the road.
+- **B's odds (§10.5):** N about 65%, wrong. W350 about 35%, wrong. R about 30%, wrong. "The likelier failure has moved … to the
+  inside of the turn at rows 280-340": right in side, and earlier than B put it (rows 160-258).
+
+**Correction to §29 (the side).**
+- §29 said car23b "overshoots to the outside" at rows 303-350 and leaves "to the other side" of the model. It leaves to the **inside**.
+  - + on 206 is the side the line turns toward at rows 250-330, as B §10 reads it.
+  - car23b's course turns further that way than car21's at rows 315-339, and 206 grows + as it does.
+  - car23c confirms the sign: it turns in earlier and its 206 grows +.
+- §29's open question on the model's sign is closed. B's harness uses 206's sign: B §10.1's open-loop model reproduces car23b's
+  +0.71 / +2.03 / +3.12. So the model's −5.02 m at row 330 is the outside, and the car's +3.12 m is the inside. They are on opposite
+  sides, as §29 said with a caveat.
+- The librarian's 13:33 entry carries §29 as "runs wide". On this reading car23b's exit miss was a cut to the inside after the turn,
+  not a run wide. Its measured rows and offsets stand.
+- §28.3's H2 and §29.2's H2 read **not reached**, by the librarian's 13:33 ruling.
+
+**The run:** E's `p1/car23c/rec`, car 1 (car 0, his car, parked).
+- **Which car (B §10.4):**
+  - E's tree list reads "128 files, 128 listed; EQUAL" (8d3720fd…).
+  - `diff -rq` of E's `car23c-p70` against B's `run23c\cars\car23c`: only the added `t180_pace_sweep.txt`.
+  - The log has the "(car23)" none-nil line, the "(car23b)" line, the "(car23c)" line ("the feed-forward reads the line's own
+    curvature 0.48 s ahead (a circle over +-10 m), in place of the chord over 0.6 s"), and "rows 2000-2200 driven at 50.6 deg".
+  - It has no warning and no "drives as" line. So it is car23c. The log's line of his item values is not copied anywhere.
+- **The checks:** acs.exe exited with code 0 after 486.4 s, SPAWN OK, the restore SAME / SAME, his track BYTE-EQUAL, no acs.exe left,
+  exit 0.
+- **The cap:** 0 frames over it.
+
+**What it says.**
+- inferred: car23b's chord leads too little at the exit, and car23c's 0.48 s leads too much on the entry. So one τ in this feed-forward cannot hold both. Or the right τ lies between, with the line part still too slow to take back
+  either miss.
+- Not read: a τ between them, and whether the line part's return, not the lead, is what lets both misses grow. B §10.5's τ = 0.10 s
+  car23c is one constant away.
+- **The falsifier for τ alone:** a car23c with τ 0.10-0.20 s that still leaves on the inside before row 300, or after row 330. Then the
+  lead is not what fails, and the line part's return is.
+
+Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
+- `m23c.js` (the side and size at rows 280-340, W350, the first row over 8 m, N) → `m23c_c23c.out`, with car23b's `m23c_c23b.out`;
+- `off23c.js` (where it leaves the road, per pass) → `off_c23c.out`, `off_c23b.out`;
+- `line23.js` → `line_c23c.out` (rows 150-420, pass 1);
+- `run23.sh` (now runs m23c.js) → `score_c23c.out`, `y23_c23c.out`, `y23all_c23c.out`, `side_c23c.out`, `score19f_c23c.out`,
+  `lap_c23c.out`, `m23b_c23c.out`, `d1_c23c.out`.
+
+They print rows, offsets, speeds, rates, columns and counts, and no position and no value of his.
+
+NEXT: librarian reads §30 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair routes the τ between (B §10.5's 0.10 s, or a sweep) or the line part's return when the librarian has read §30
