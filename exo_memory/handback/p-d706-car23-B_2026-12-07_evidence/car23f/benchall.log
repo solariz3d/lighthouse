@@ -1,0 +1,7 @@
+arm a exit 0
+arm b exit 0
+cross red exit 1
+tree red exit 1
+R0 a exit 0
+R0 b exit 0
+DONE

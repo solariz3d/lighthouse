@@ -1,0 +1,45 @@
+== car23f-a against car23f-b (diff -r, the car folder masked)
+diff -r run23f/cars/car23f-a/<car>/data/script_opponent.lua run23f/cars/car23f-b/<car>/data/script_opponent.lua
+634c634
+< local C23F_DRIFT = 'none'
+---
+> local C23F_DRIFT = 'rate'
+== car23e-070 against car23f-a
+diff -r run23e/cars/car23e-070/<car>/data/script_opponent.lua run23f/cars/car23f-a/<car>/data/script_opponent.lua
+630a631,636
+> -- (D706, car23f; lighthouse handback p-d706-car23-B section 15, registered at 68bd5965a) the column's drift part, at x0.70 and lead 0:
+> -- P section 33 found the drift target's ask (beta* - beta) / tau adding turn beyond the line's, and the body slip unwinding into the
+> -- course. 'none' (arm a): no drift part. 'rate' (arm b): the rate of beta*_rl, a rate-limited beta*, through |G| (Opponent:drift23f)
+> local C23F_DRIFT = 'none'
+> local C23F_RATE = 1.0             -- beta*_rl's rate limit, rad/s (arm b)
+> local C23F_TS = 0.05              -- beta*_rl follows beta* at (beta* - beta*_rl) / C23F_TS, never past C23F_RATE (arm b), s
+1503a1510
+>     self.b23f = nil   -- (D706, car23f) beta*_rl starts again from the car's beta on the ground
+1506c1513
+<     local u = math.clamp(uLine + (sp and (sp - beta) / (12 * C23_TAU_S) or 0), -1, 1)
+---
+>     local u = math.clamp(uLine + self:drift23f(sp, beta, dt) / m, -1, 1)   -- (D706, car23f) the drift part, Opponent:drift23f
+1521a1529,1543
+> -- (D706, car23f; lighthouse handback p-d706-car23-B section 15) the column's drift part, in column units (steer23 divides by m).
+> -- 'none' (arm a): 0, so the yaw ask is the line law's alone. 'rate' (arm b): the kinematic drift ask. In AC's sign a yaw rate below
+> -- 0 raises beta, so r = course - beta-dot: to build or unwind the angle without moving the course, the ask carries -beta*_rl-dot,
+> -- through |G| as the line's turn is (col = -ask / |G|). beta*_rl starts at the car's beta on the first step with a target after
+> -- none (the start, the lip window, a flight, a put-back) and follows beta* at (beta* - beta*_rl) / C23F_TS, never past
+> -- C23F_RATE. There is no term in beta itself: the angle is not fed back.
+> function Opponent:drift23f(sp, beta, dt)
+>   if not sp then self.b23f = nil; return 0 end
+>   if C23F_DRIFT ~= 'rate' then return 0 end
+>   if self.b23f == nil then self.b23f = beta end
+>   local rate = math.clamp((sp - self.b23f) / C23F_TS, -C23F_RATE, C23F_RATE)
+>   self.b23f = self.b23f + rate * dt
+>   return rate / yawG(car.speedKmh)
+> end
+> 
+1565a1588,1592
+>   if YAW_ON then
+>     ac.log(C23F_DRIFT == 'rate' and string.format('T-180 local AI (car23f): the drift ask is the rate of beta* (arm b), ' ..
+>       'rate-limited at %.2f rad/s and smoothed over %.2f s, through |G|; no term in beta', C23F_RATE, C23F_TS)
+>       or 'T-180 local AI (car23f): the drift ask is removed from the column (arm a)')
+>   end
+1879a1907
+>   self.b23f = nil   -- (D706, car23f) beta*_rl starts again from the car's beta

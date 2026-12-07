@@ -1,0 +1,11 @@
+base car23e-070 (tree sha256 57b630880a716e6c..., list rebuilt byte-equal); arm car23f-a: C23F_DRIFT = 'none'; 6 edits
+  script_opponent.lua: f3709180ac3fe5ce -> f9feb88c8447d441; 28 lines added, 1 changed
+  against car23e-070: 1 file changed (script_opponent.lua), 0 added, 0 removed
+car23f-a: 127 files; tree sha256 78bbc71d5e01952347521b608d8a37d963cfebd9e8b83849cab1b0a8982657af
+base car23e-070 (tree sha256 57b630880a716e6c..., list rebuilt byte-equal); arm car23f-b: C23F_DRIFT = 'rate'; 6 edits
+  script_opponent.lua: f3709180ac3fe5ce -> e532db808b8ae75c; 28 lines added, 1 changed
+  against car23e-070: 1 file changed (script_opponent.lua), 0 added, 0 removed
+car23f-b: 127 files; tree sha256 ff3915038c321a84474c82f523ec2715e8d275482abb63d2408074ff841a92cb
+-- refusals
+REFUSED: the form must be one of the registered arms: none (arm a), rate (arm b)
+REFUSED: the base is not the registered car23e-070 (57b63088...)
