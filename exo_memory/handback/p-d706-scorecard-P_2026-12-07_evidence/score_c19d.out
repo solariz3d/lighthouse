@@ -1,0 +1,11 @@
+record: 30729 frames of car 1, t 0.000-145.878; passes over row 5502: 1
+
+pass 1: touchdown t 72.819, row 5502.2, 455 km/h; the window from t 72.806 to 74.806
+  bar: LEFT at t 75.479 (+2.66 s), row 5786.9, 298 km/h, 5.55 m off the line (+ left), all four tyres unloaded 0.1 s or more; 214 = 1, 209 = 1 -> falsifier "leaves with 214 = 0": not met (214 = 1)
+  R10 to 5655: max |slip| 9.1; to 5700: 9.1; none over 15 to row 5700
+  at the window's end: row 5732.6, |slip| 16.6, 209 = 1, 214 = 1, 203 0.137
+  slide row (no |slip| over 15 within 0.7 s of the window's end, B's scope): the window's (C-I1): already 16.6 at the end, not scored as the rejoin's
+  214 ends: t 97.998, +23.192 s from the window's end, row 53.7, 209 = 1; 209 = 1 through the end + 0.5 s: yes -> RED
+
+bar: on the road through row 5900 on 0 of 1 passes read
+put-back to the box at t 80.457: 214 = 1 on 3118 frames before the next touchdown (t 80.457-97.995)

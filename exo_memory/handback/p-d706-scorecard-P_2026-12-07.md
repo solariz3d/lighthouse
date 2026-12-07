@@ -1125,4 +1125,148 @@ to the left (`ov706.js`; `ov_c19d.out` has the 1 s steps). 214 was 0 there, and 
 
 The track's files are read in place, read-only.
 
-NEXT: librarian reads §15 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; P scores car19d's one landing (R10, turns in before row 5655, the 15° falsifier to +0.7 s, nose p50 ≤ 2.62°, row 5733 named) when the librarian has read §15
+## 16. car19e scored (the chair's 11:34:05Z order): on the road through row 5900 on 3 of 3, but it spins about 330° at rows 5755-5787 on every pass
+
+**In one line:** the bar is green on 3 of 3 passes (2 of 2 registered), and the falsifier cannot be met because it never left the
+road. But each pass is already 18.7-23.0° sideways at the window's end, row 5735-5739. The 4 per s rejoin swings 203 from +0.14 to about
+−0.45 in 0.15 s, and the car then spins about 330°, through backwards, at rows 5755-5787, down to 152-158 km/h. It stays on the road
+and drives on. By B's scope, the slide row is the window's on all three passes.
+
+The record is `e-d706\p1\car19e\rec`: three laps, t 0-319.27, record ending at row 9628 of lap 3.
+- acs.exe ran 11:35:13Z-11:40:42Z (329.2 s, exit 0); his track BYTE-EQUAL at step 3.
+- The restore was still running when I read; it is E's to report.
+- The car: B's tree (B §13, 505e02a8…), checked 121 of 121 against `car19e.sha`. Its script differs from car19d's by B's two anchors
+  only (diff read whole): `LAND_STEER_RATE_OUT` 0.5 → 4.0, and the put-back clears `landRec` and `self.air`.
+
+### 16.1 The rows (`score19e.js`, new, on car19e, car19d and car19; `score_c19e.out`)
+
+| row | pass 1 | pass 2 | pass 3 |
+|---|---|---|---|
+| touchdown (t, row, km/h) | 73.377, 5506.9, 456 | 174.089, 5508.8, 453 | 274.691, 5505.7, 453 |
+| **bar: on the road through row 5900** | **green**: row 5900 at +4.68 s, 299 km/h, 0.04 m off the line | **green**: +4.70 s, 298 km/h, 0.05 m | **green**: +4.70 s, 302 km/h, 0.04 m |
+| **falsifier: leaves with 214 = 0** | not met: never left | not met | not met |
+| \|slip\| at the window's end (row) | **23.0° (5739)** | **22.1° (5738)** | **18.7° (5735)** |
+| **the chair's slide row, B's scope** (no \|slip\| over 15° within 0.7 s of the window's end, read only where under 15° at the end) | **the window's**: over 15° at the end, so not scored as the rejoin's | the window's | the window's |
+| **O §4: 214 ends within 0.5 s of the window's end** (scored where 209 = 1 through the end + 0.5 s) | **green**: +0.169 s, row 5753 | **green**: +0.148 s, row 5750 | **green**: +0.137 s, row 5747 |
+| CSP: "landing recovery … ended … after" | 2.17 s, at row 5753 | 2.15 s, at row 5750 | 2.15 s, at row 5747 |
+| R10 from touchdown to 5655 / 5700 (max \|slip\|) | 4.0 / 4.0 | 7.3 / 7.3 | 8.5 / 8.5 |
+| first over 15° | +1.90 s, row ~5730 | +1.90 s, row ~5729 | +2.0 s, row ~5736 |
+
+**Bar: on the road through row 5900 on 3 of 3 passes read.** There were no holds and no put-backs: no 209 = 5, 7 or 8 frames in the
+record. 214 was 1 only inside the three windows (t 73.372-75.541, 174.083-176.231, 274.688-276.825) and 0 everywhere else.
+
+**O §4's two notes:**
+1. The law far off: not seen. Each recovery ended at 2.15-2.17 s on the CSP's own line.
+2. A hold: none in the run.
+
+**On the scorer** (`score19e.js`, sha256 481395f859da8177), run on the earlier cars as a check:
+- car19d: the bar reads "LEFT at row 5786.9, +2.66 s, 214 = 1", as §15.
+- car19: both passes left at row 5733, as §13.
+- The window's end there was already 16.6° (car19d) and 26-27° (car19): B's scope puts those in the window as well.
+
+### 16.2 What happens at the window's end (checked; `wide_c19e.out`, `spin19e.out`)
+
+Pass 1, every 0.1 s from touchdown. "in m" is the offset toward the inside of the right bend from row 5650. Nose and slip are in
+degrees, + the way the bend turns.
+
+| +s | row | in m | nose | slip | 203 | 214 | km/h |
+|---|---|---|---|---|---|---|---|
+| 1.80 | 5720.7 | 2.5 | 12.7 | −9.8 | +0.088 | 1 | 340 |
+| 1.90 | 5730.2 | 2.9 | 17.5 | −15.4 | +0.132 | 1 | 328 |
+| 2.00 | 5739.4 | 3.1 | 23.2 | −23.0 | +0.141 | 1 (the window ends) | 318 |
+| 2.10 | 5748.2 | 2.9 | 9.0 | −12.3 | **−0.267** | 1 (rejoin, 4 per s) | 279 |
+| 2.20 | 5755.6 | 1.8 | −51.1 | 37.6 | −0.239 | 0 | 251 |
+| 2.30 | 5762.2 | 0.0 | −123.6 | 106.0 | +0.307 | 0 | 245 |
+| 2.40 | 5768.0 | −1.6 | −171.9 | 158.8 | +0.444 | 0 | 222 |
+| 2.50 | 5773.1 | −2.5 | 120.1 (−240) | −126.1 | +0.418 | 0 | 179 |
+| 2.60 | 5777.5 | −2.7 | 27.5 (−333) | −30.1 | +0.305 | 0 | 165 |
+| 2.80 | 5785.8 | −3.0 | 8.3 | −5.5 | +0.228 | 0 | 152 |
+
+Passes 2 and 3 are the same shape at the same rows (`wide_c19e.out`).
+
+| | pass 1 | pass 2 | pass 3 |
+|---|---|---|---|
+| 203 in the rejoin (window's end → 214 = 0) | +0.141 → −0.507 | +0.150 → −0.426 | +0.111 → −0.429 |
+| the heading over the next 1.5 s | turned to 333°, net 311° | to 338°, net 310° | to 333°, net 305° |
+| backwards (\|slip\| over 90°) from | row 5760 | row 5759 | row 5758 |
+| lowest speed | 152 km/h, row 5786 | 152, 5787 | 158, 5785 |
+| the offset through it | +3.1 → −3.0 m, on the road (four tyres loaded on most frames) | +2.7 → −2.9 m | +2.4 → −2.7 m |
+
+The raw heading, pass 1, read every 0.05 s:
+- the car turns 20° into the bend to t 75.40;
+- then 336° the other way by t 76.05, while the direction of travel turns 38°;
+- speed falls 311 → 160 km/h.
+
+This is a spin, not a wrap in the reader.
+
+**car19d and car19e from the same state.** At the window's end both are sideways and 2.5-3 m inside, with 203 at +0.14 (car19d at
+row 5732: 16.6°, 203 +0.137). After that:
+- car19d's 0.5 per s rejoin left 203 near +0.1 while the car went out over the left edge at row 5787 (§15);
+- car19e's 4 per s rejoin brought 203 to −0.43 to −0.51 within 0.15-0.17 s, toward car16's law, and the car spun.
+
+inferred: this is the snap B named for a 4 per s rejoin, starting from the window's slide. B's scope puts that pass in the window
+(C-I1), because the slide was over 15° before the rejoin began. Neither rejoin rate brings the car through row 5787 without either
+leaving the road or spinning, once the window ends 18-23° sideways.
+
+### 16.3 His lag hypothesis on car19e (`exit706.js` `LAG=`, `lag_c19e.out`)
+
+| stretch | 214 | gap p50 / max | 203 trails the law by | 203's fastest change per 0.1 s |
+|---|---|---|---|---|
+| the windows (2.0 s each), passes 1/2/3 | 1 | 0.202 / 0.056 / 0.097 p50; max 0.86 / 0.68 / 0.54 | 1.50 (the search's end) / 0.43 / 0.48 s | 0.053 / 0.052 / 0.053 (the cap) |
+| the rejoins (0.13-0.17 s) | 1 | 0.43 / 0.27 / 0.21 | 0.44 / 0.44 / 0.20 s | **0.42 / 0.41 / 0.42 (4 per s)** |
+| 1.5 s after 214 = 0 (through the spin) | 0 | 0.22 / 0.23 / 0.22 | 0.05-0.07 s | 0.66 / 0.54 / 0.42 |
+| lap 1, t 16-30 | 0 | 0.012 / 0.44 | 0.01 s | 0.157 |
+| lap 1, t 46-52 (the kerb gap) | 0 | 0.018 / 0.17 | 0.06 s | 0.141 |
+
+- The rejoin now ends within 0.14-0.17 s of the window's end, so the cap no longer rides the lap.
+- Off the window, 203 is the law, as on car19d.
+- The 0.22 gap through the spin is my law's reconstruction failing at slips of 30-180°. It was checked only to 0.007 p50 on car19's
+  ordinary driving (§14). It is not a lag: the best shift there is 0.05-0.07 s.
+
+**Rows 3095-3165, the kerb gap where car19c left (§14):** at most 0.33 m off the line on all three laps (0.33 at row 3099, 0.32 at
+row 3098, 0.33 at row 3098; to the left; 0.05 s steps).
+
+### 16.4 The steer, the nose and the ride, beside car19d and his TH (`smooth706.js` at 9654c72c1, as §13.4)
+
+| measure (p50 / p90) | car19e, whole | car19d, whole | car19e, shared | car19d, shared | his, shared (whole) |
+|---|---|---|---|---|---|
+| blocks | 283 | 96 | 62 | 37 | 59 (151) |
+| **nose p2p, 2.5-7 Hz (deg)** | **4.13** / 7.70 | **4.64** / 6.85 | 4.43 / 8.38 | 4.32 / 6.84 | cannot (no heading in his files) |
+| AC steer 2.5-7 Hz p2p (wheel deg) | 4.1 / 11.7 | 4.5 / 10.8 | 4.9 / 12.3 | 4.5 / 12.1 | 39.0 / 61.8 (31.9 / 60.9) |
+| written 203 reversals per s / band power | 14.0 / 3.3 | 22.0 / 3.6 | 17.0 / 4.9 | 17.0 / 3.4 | cannot |
+| heave power 1-5 Hz (m²/s⁴) | 125 / 673 | 145 / 1130 | 167 / 904 | 140 / 1063 | 433 / 1424 (194 / 824) |
+| height over road sd (m) | 0.035 / 0.064 | 0.036 / 0.068 | 0.036 / 0.070 | 0.033 / 0.071 | cannot |
+| pitch / roll sd (deg) | 1.50 / 1.47 | 1.61 / 1.95 | 2.20 / 2.25 | 1.63 / 2.23 | 3.15 / 2.20 (2.72 / 1.96) |
+
+At 250-420 km/h on the shared stretches (`sm_c19e_k.out`, 43 blocks; car19d's `sm_c19d_k.out`, 27; his `sm_his_k.out`, 39):
+
+| | car19e | car19d | his |
+|---|---|---|---|
+| nose | 4.75° | 4.89° | — |
+| heave | 167 | 140 | 433 |
+| pitch sd | 2.52° | 1.74° | 3.79° |
+| roll sd | 2.27° | 2.36° | 1.90° |
+
+- **The nose is car19d's, and above the 2.62° bar** registered for car19d: 4.13° whole, 4.43° shared. car19e changed only the
+  rejoin and the put-back, so the jank is unchanged.
+- The ride is no bumpier than his apart from roll, as for every car since §11.5.
+- On the shared stretches his wheel moves about 8 times as far in the 2.5-7 Hz band as the AI's (39.0° against 4.5-4.9°). inferred: his car's lock is the same 180
+  (§11.5).
+
+### 16.5 Evidence (in `p-d706-scorecard-P_2026-12-07_evidence/`)
+
+- New: `score19e.js` (481395f859da8177) and `spin19e.js` (56a3d3191eb416e8).
+- Outputs: `score_c19e.out`, `score_c19d.out`, `score_c19.out`, `spin19e.out` (its car19d and car19 lines are after those cars had
+  left the road, so they are not comparable), `wide_c19e.out`, `lag_c19e.out`, `ov_c19e.out`, and `sm_c19e{,_all,_k}.out`,
+  `sm_c19d{,_all,_k}.out`.
+- Commands, in `C:\consonance-scratch\p-d706` (`PR` the TH profile l302, `ROWS` line 2 of `rows_shared.txt`, `B706` B's rec706.js):
+  - `node score19e.js <rec> $PR`;
+  - `node spin19e.js <rec>`;
+  - `node wide706.js <rec> $PR 3.0 0.1`;
+  - `NEAR=5750 LAG=… node exit706.js <rec> $PR <kn5s> 0:1`;
+  - `node ov706.js <rec> $PR 0 320 1.0`, and at 0.05 s over t 46-49, 146-149.5 and 246-249.5 for rows 3095-3165;
+  - `smooth706.js ai <rec> $PR st`, with `ROWS` and `KMH=250-420` as §11.5.
+
+The track's files are read in place, read-only.
+
+NEXT: librarian reads §16 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair decides what the window does about the 18-23° slide at row 5735-5739, from which car19d left the road and car19e spun, when the librarian has read §16
