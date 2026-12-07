@@ -2761,4 +2761,131 @@ Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
 
 They print rows, offsets, speeds, rates, columns and counts, and no position and no value of his.
 
-NEXT: librarian reads §30 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair routes the τ between (B §10.5's 0.10 s, or a sweep) or the line part's return when the librarian has read §30
+## 31. The three-arm lead sweep scored (the chair's 20:19:09Z and 20:20:53Z; `handback/p-d706-car23-B_2026-12-07.md` §11.2; E's car23d-000, -010, -020 runs): all three miss inside, so the feed-forward's size is next
+
+**All three arms miss inside** (B §11.2: m250 or m350 past +3 m). m350 is +4.05 m, +5.34 m and +7.67 m, and every arm leaves the road
+on the inside, at rows 348-363. **By the chair's rule the feed-forward's SIZE is next, not the lead.**
+- **The ranking by §11.2's rule, among the arms:**
+  - no arm spins on the road;
+  - m350 is defined on all three;
+  - ranked by the worse of |m250| and |m350|: **lead 0 first (4.05 m)**, lead 0.10 s second (5.34 m), lead 0.20 s third (7.67 m);
+  - the margin between the top two is 1.29 m, so not a tie.
+  - So arm 000 ranks first, but it misses inside like the other two, and §11.2 sends the next step to the size.
+- **The lead is a monotone lever, and the wrong way for the exit.** Shorter is better at both rows: m250 +0.56 / +1.37 / +2.32 / +5.61
+  m and m350 +4.05 / +5.34 / +7.67 / not defined, for leads 0 / 0.10 / 0.20 / 0.48 s. At lead 0 the entry is on the line, and the exit
+  still leaves inside. So no lead of this law, at 0 or more, holds row 350 within 3 m.
+
+### 31.1 The one table (`sweep23.js` → `sweep_23d000.out`, `sweep_23d010.out`, `sweep_23d020.out`, `sweep_c23c.out`, `sweep_c23b.out`)
+
++ is the inside of the turn at rows 160-350 (P §30). "On the road", m250, m350, spin and the departure are §11.2's words, read exactly.
+
+| car | the law | passes | m250 (side) | m350 (side) | spin on the road | leaves the road: median row (rows), side | furthest row on the road | misses inside | §11.2 rank |
+|---|---|---|---|---|---|---|---|---|---|
+| **car23d-000** | the circle law, lead **0** | 17 | **+0.56 m** (inside) | **+4.05 m** (inside; 17 of 17 reach row 345) | no | **363** (363), inside, 17 of 17 | 363 | yes (m350) | **1st** (4.05 m) |
+| **car23d-010** | the circle law, lead **0.10 s** | 18 | +1.37 m (inside) | +5.34 m (inside; 17 of 18) | no | 360 (360), inside, 17 of 18 (the 18th is cut by the 480 s cap at row 284) | 360 | yes (m350) | 2nd (5.34 m) |
+| **car23d-020** | the circle law, lead **0.20 s** | 5 (the record ends at 184 s, below) | +2.32 m (inside) | +7.67 m (inside; 5 of 5) | no | 349 (348-349), inside, 5 of 5 | 348 | yes (m350) | 3rd (7.67 m) |
+| car23c (control) | the circle law, lead **0.48 s**: the same law's fourth point | 19 | +5.61 m (inside) | not defined (0 of 19 reach row 345 on the road) | no | 287 (287-290), inside, 19 of 19 | 290 | yes (m250) | – |
+| car23b (control) | **a different law:** C-I1's chord over 0.6 s, not the circle | 17 | +2.09 m (inside) | +7.84 m (inside; 17 of 17) | no | 350 (350), inside, 17 of 17 | 350 | yes (m350) | – |
+
+- **The labels** (the chair's 20:20:53Z, O §48-49 at 78fd79c60; B §11.1):
+  - arm 000 is car23c's circle law at lead 0, not car23b's chord law;
+  - the three arms and car23c are one law at four leads;
+  - car23b is the chord law.
+- **How far each got:** no car reaches row 2000. By rows: 000 363, 010 360, car23b 350, 020 348-349, car23c 287-290.
+- car23c's departure here is §11.2's: four tyres unloaded for 0.2 s, at rows 287-290. Its first frame under four tyres is row 258 (P §30).
+- arm 020's m350 is the on-road frame within 2 rows of row 350, at row 348 (+7.67 m). Its median at the frame nearest row 350 on any
+  frame is +8.50 m (`m23c_23d020.out`), past its departure.
+
+### 31.2 The offset by row, per lead (medians over passes; `m23c_23d000/010/020.out`, `m23c_c23c.out`, `m23b_c23b.out`)
+
+| row | 160 | 200 | 220 | 240 | 250 | 270 | 290 | 300 | 320 | 330 | 340 | 350 | 360 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| lead 0 | +0.82 | +1.91 | +1.79 | +1.20 | +0.56 | −0.53 | −1.22 | −1.21 | −0.44 | +0.40 | +1.81 | **+4.05** | +6.86 |
+| lead 0.10 s | +0.76 | +1.91 | +2.04 | +1.83 | +1.37 | +0.56 | −0.05 | +0.02 | +0.95 | +1.81 | +3.29 | **+5.34** | +7.95 |
+| lead 0.20 s | +0.70 | +1.99 | +2.43 | +2.60 | +2.32 | +1.76 | +1.22 | +1.29 | +2.34 | +3.46 | +5.35 | **+7.67** (row 348) | off |
+| lead 0.48 s (car23c) | +0.56 | +2.81 | +4.29 | +5.34 | +5.61 | off from row 287 | | | | | | | |
+| car23b (chord) | +0.71 | +2.03 | +2.41 | +2.45 | +2.09 | +1.44 | +0.87 | +0.95 | +2.01 | +3.12 | +4.98 | +7.84 | off |
+| car21 (pass 1, the control of §29) | +0.14 | +0.01 | −0.27 | −0.28 | −0.49 | −1.02 | −1.26 | −0.95 | +0.10 | +0.15 | | | |
+
+- **On the entry** (rows 200-300), lead 0 runs within 2 m of the line, and from row 270 on car21's side (−0.5 to −1.2 m against car21's
+  −0.95 to −1.26). The entry is solved at lead 0.
+- **At the exit** (rows 320-360), every lead turns inside. Between rows 330 and 350 the offset grows by 3.6 / 3.5 / 4.2 m for leads
+  0 / 0.10 / 0.20 s, and by 4.7 m for car23b. The exit's growth hardly depends on the lead; the lead sets where it starts.
+- **Lead 0's exit, pass 1** (`line_23d000.out`):
+  - at rows 325-337 the column is −0.067 → −0.012 and the yaw 0.72 → 0.28 rad/s, but the course stays at 0.80-0.88 rad/s;
+  - by row 349 the course is 0.02, yaw −0.53, and the offset +3.94 m;
+  - it leaves at row 363, at 299 km/h with slip 0°.
+  - With a clamp of 1, 203 − 211 − 213 rises from +0.010 at row 329 to +0.031 at row 361. The line part's bound is 0.016-0.017 of column
+    at 290-298 km/h (9.81/V ÷ 7.31), and about 0.025 with its integral's half.
+  - inferred: the line part is at or near its limit through the exit while the car goes from +1.4 m to +7.3 m. The clamp is not in the
+    record, so that is not checked.
+
+### 31.3 What it says (inferred)
+
+- The lead fixed the entry, at lead 0: it is within 2 m, and the car no longer cuts in at rows 200-260. It does not fix the exit.
+  - At lead 0 the course still turns at 0.80 rad/s at row 337, where the column is near 0, and is at 0.02 only by row 349, about
+    0.15 s later. car23b did the same (§29.1). The line part, at or near its bound, takes back too little of the +3.5 to +4.7 m that
+    builds between rows 330 and 350 at every lead.
+- **The chair's rule names the size next.** B §11.6's view, beside it: it would read a size arm and a line-part-bound arm side by side.
+  - This sweep has one fact for that choice. At lead 0 the feed-forward's column at the exit (213, −0.029 → +0.032 at rows 337-361) is
+    about the size of the line part (+0.017 → +0.031).
+  - A larger or smaller feed-forward would move the exit. A larger line-part bound would take back the miss.
+  - Which of the two is the cause is not read here. A size arm that holds the entry at lead 0 and still leaves inside at rows 350-365
+    would be the falsifier of "size".
+- **B's predictions (§11.5):**
+  - lead 0 wins (about 50%): it ranks first by the rule, but misses inside;
+  - the order at row 250, lead 0 least inside (about 85%): right;
+  - all three miss inside (about 35%): happened;
+  - lead 0 misses to the outside (about 20%): no;
+  - some arm spins on the road (about 15%): no;
+  - some arm within 3 m at both rows (about 35%): no.
+  - B §11.4's model-plus-offset directions (lead 0 near 0 and +2 m; 0.10 s near +1 and +6.7 m; 0.20 s near +2 m and past 8 m) were right
+    in order. The car is +0.56 / +4.05, +1.37 / +5.34, +2.32 / +7.67.
+
+### 31.4 The readings on every arm (B §11.2: N, W350, R; car23's rows)
+
+| row | lead 0 | lead 0.10 s | lead 0.20 s |
+|---|---|---|---|
+| N (no spin at rows 250-300, never 0.2 s unloaded, never over 8 m) | holds, 17 of 17 | holds, 18 of 18 | holds, 5 of 5 |
+| W350 (within 3 m at row 350) | wrong: 0 of 17 | wrong: 0 of 17 | wrong: 0 of 5 |
+| R (two passes reach row 2000) | wrong: 0 | wrong: 0 | wrong: 0 |
+| Y (§6.3, any lap) | 20-80 km/h only: 1.8× his, outside; wrong as worded | the same | the same (80-150 km/h 6 frames) |
+| C | 0.32 s at 20-80 km/h, inside; neither | the same | the same |
+| H1, H2 (the librarian's ruling), H3, H4 | not reached (no lap); H3 0 swings as a reading | the same | the same |
+| H5 (3 laps, no put-back) | fails: 0 laps, 17 put-backs | fails: 0 laps, 17 put-backs | fails: 0 laps, 4 put-backs |
+| S1 (a reading) | x past his peak 0.0% | 0.0% | 0.0-0.9% |
+| the cap | 0 frames over | 0 | 0 |
+
+### 31.5 The runs
+
+- **Which car (B §12.3):**
+  - E's tree lists read "128 files, 128 listed; EQUAL" for each arm (000 01fc34f9…, 010 feaeec0f…, 020 82faa08b…).
+  - `diff -rq` of each `car23d-<arm>-p70` against B's `run23d\cars\car23d-<arm>`: only the added `t180_pace_sweep.txt`.
+  - Each log has the "(car23)" none-nil line, the "(car23b)" line, "rows 2000-2200 driven at 50.6 deg", and the "(car23c)" line with
+    **the arm's own lead**: "0.00 s ahead", "0.10 s ahead", "0.20 s ahead". No log prints 0.48.
+  - No warning and no "drives as" line. The log's line of his item values is not copied anywhere.
+- **The checks:** on each arm, SPAWN OK, the restore SAME / SAME, his track BYTE-EQUAL, no acs.exe left, exit 0. acs.exe exited with
+  code 0 after 486.5 s (000), 486.7 s (010) and **190.6 s (020)**.
+- **Arm 020's short session.** Its record ends with its own end event at t 184.2 s, reason "stalled": the car was at 0 km/h, mode 8,
+  after a stall event at 164.2 s. The game then closed with code 0. E's §61 for arm 020 is not filed as I write, so the cause is not
+  stated here.
+  - Its 5 passes agree within 0.07 m at rows 250 and 350, so its medians are steady.
+  - Its rank does not depend on the missing passes: its m250 alone (+2.32 m) is worse than both other arms' m250, and its m350 is
+    worse by 2.3 m.
+- **Correction to §30.** §30 said car23c has "no tyre … loaded from row 265, and none in the 3 s after". That is wrong. On pass 1:
+  - all four are unloaded from row 265;
+  - one tyre touches at rows 271-275, then none;
+  - one to three tyres touch at rows 281-287 (the strike);
+  - all four are unloaded for 0.2 s from row 288.
+  - What holds is that no frame has four tyres loaded after row 258, in the 3 s that follow. §30's N row and its verdict stand.
+
+Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
+- `sweep23.js` (B §11.2's rule, exactly as worded) → `sweep_23d000.out`, `sweep_23d010.out`, `sweep_23d020.out`, and the controls
+  `sweep_c23c.out`, `sweep_c23b.out`;
+- `m23c_23d000/010/020.out` (the offset by row, N, W350), `line_23d000.out` (lead 0's exit);
+- `run23.sh`'s outputs per arm: `score_23d<arm>.out`, `y23_23d<arm>.out`, `y23all_23d<arm>.out`, `side_23d<arm>.out`,
+  `score19f_23d<arm>.out`, `lap_23d<arm>.out`, `m23b_23d<arm>.out`.
+
+They print rows, offsets, speeds, rates, columns and counts, and no position and no value of his.
+
+NEXT: librarian reads §31 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair routes the feed-forward's size (B §11.2's rule), with B §11.6's line-part-bound arm beside it if the chair wants it, when the librarian has read §31

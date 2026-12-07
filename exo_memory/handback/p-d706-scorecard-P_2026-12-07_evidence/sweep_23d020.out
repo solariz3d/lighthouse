@@ -1,0 +1,10 @@
+arm-020: car 1, 87749 A frames; 5 passes from row 150 on the line
+  pass 1 (t 19.7): 206 at row 250 +2.32; at row 350 +7.67; spin on the road no; leaves at row 349 inside (+) +8.05 m, over 8 m, slip 14.7 deg, 286 km/h; furthest row on the road 348
+  pass 2 (t 51.2): 206 at row 250 +2.31; at row 350 +7.74; spin on the road no; leaves at row 348 inside (+) +8.01 m, over 8 m, slip 13.7 deg, 287 km/h; furthest row on the road 348
+  pass 3 (t 83.1): 206 at row 250 +2.32; at row 350 +7.66; spin on the road no; leaves at row 349 inside (+) +8.01 m, over 8 m, slip 14.3 deg, 287 km/h; furthest row on the road 348
+  pass 4 (t 114.5): 206 at row 250 +2.32; at row 350 +7.68; spin on the road no; leaves at row 348 inside (+) +8.00 m, over 8 m, slip 14.7 deg, 286 km/h; furthest row on the road 348
+  pass 5 (t 146.5): 206 at row 250 +2.32; at row 350 +7.64; spin on the road no; leaves at row 349 inside (+) +8.13 m, over 8 m, slip 14.5 deg, 287 km/h; furthest row on the road 348
+m250 +2.32 m (5 passes); m350 +7.67 m (5 passes); spin on the road no
+leaves the road on 5 of 5: median row 349, rows 348-349; inside (+) on 5, outside on 0; furthest row on the road 348
+RULE: spin no; m350 defined; worse of |m250|, |m350| 7.67 m; median departure row 349; misses inside: YES; W350 (reading) 0 of 5 reaching row 345 within 3 m
+JSON {"label":"arm-020","passes":5,"m250":2.32,"m350":7.666,"spin":0,"depRow":349,"depIn":5,"deps":5,"worse":7.666,"inside":true,"w350":0,"r345":5}
