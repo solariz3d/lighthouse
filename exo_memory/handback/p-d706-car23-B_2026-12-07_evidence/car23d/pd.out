@@ -1,0 +1,63 @@
+ok   L23b the car loads as car23b (no script setup values (the setup.ini path)): the (car23) line, none nil; the (car23b) line; no car23 warning: car23 line true, none nil true, car23b line true, car23 warning false
+ok   L23b the car loads as car23b (his values from ac.getScriptSetupValue): the (car23) line, none nil; the (car23b) line; no car23 warning: car23 line true, none nil true, car23b line true, car23 warning false
+     the fitted plant (P1): k 1.02, d 0.03 s, T_y 0.16 s, tau_c 0.29 s; start at row 150: 206 +0.40 m, course angle +1.84 deg, slip -0.08 deg
+     the car (median of 17), 206 at rows 160-360 by 10: +0.73 +1.06 +1.40 +1.73 +2.05 +2.28 +2.41 +2.49 +2.44 +2.08 +1.77 +1.42 +1.01 +0.87 +0.96 +1.37 +2.04 +3.18 +5.06 +7.97 +10.51
+     P2 car23b on the fitted plant, 206 at rows 160-360 by 10: +0.73 +1.04 +1.32 +1.55 +1.66 +1.57 +1.21 +0.63 -0.08 -0.78 -1.31 -1.67 -1.92 -2.07 -2.06 -1.86 -1.35 -0.51 +0.76 +2.56 +4.92
+     P2 FAILS: rows 160-330 within 1.0 m of the car at 6 of 18 rows (largest difference 3.69 m); past 8 m at row nil (must be 335-365); slip at 250-300 14.6 deg, largest 14.7 deg, reached
+     P3 tau 0.00 s: largest |206| over rows 160-360  7.72 m at row 313; at row 350 -3.14; slip at 250-300 14.9 deg, largest 15.8; past 8 m nil; reached
+     P3 tau 0.02 s: largest |206| over rows 160-360  6.96 m at row 310; at row 350 -2.15; slip at 250-300 15.1 deg, largest 15.8; past 8 m nil; reached
+     P3 tau 0.04 s: largest |206| over rows 160-360  6.20 m at row 309; at row 350 -1.16; slip at 250-300 15.2 deg, largest 15.8; past 8 m nil; reached
+     P3 tau 0.06 s: largest |206| over rows 160-360  5.48 m at row 306; at row 350 -0.23; slip at 250-300 15.3 deg, largest 15.7; past 8 m nil; reached
+     P3 tau 0.08 s: largest |206| over rows 160-360  4.78 m at row 302; at row 350 +0.60; slip at 250-300 15.3 deg, largest 15.6; past 8 m nil; reached
+     P3 tau 0.10 s: largest |206| over rows 160-360  4.62 m at row 360; at row 350 +1.34; slip at 250-300 15.3 deg, largest 15.5; past 8 m nil; reached
+     P3 tau 0.12 s: largest |206| over rows 160-360  5.13 m at row 360; at row 350 +1.97; slip at 250-300 15.2 deg, largest 15.4; past 8 m nil; reached
+     P3 tau 0.14 s: largest |206| over rows 160-360  5.60 m at row 360; at row 350 +2.55; slip at 250-300 15.2 deg, largest 15.3; past 8 m nil; reached
+     P3 tau 0.16 s: largest |206| over rows 160-360  5.82 m at row 360; at row 350 +2.98; slip at 250-300 15.0 deg, largest 15.1; past 8 m nil; reached
+     P3 tau 0.18 s: largest |206| over rows 160-360  5.98 m at row 360; at row 350 +3.32; slip at 250-300 14.9 deg, largest 14.9; past 8 m nil; reached
+     P3 tau 0.20 s: largest |206| over rows 160-360  6.14 m at row 360; at row 350 +3.65; slip at 250-300 14.7 deg, largest 14.7; past 8 m nil; reached
+     P3 tau 0.22 s: largest |206| over rows 160-360  6.29 m at row 360; at row 350 +3.98; slip at 250-300 14.6 deg, largest 14.6; past 8 m nil; reached
+     P3 tau 0.24 s: largest |206| over rows 160-360  6.45 m at row 360; at row 350 +4.27; slip at 250-300 14.4 deg, largest 14.4; past 8 m nil; reached
+     P3 tau 0.26 s: largest |206| over rows 160-360  6.57 m at row 360; at row 350 +4.62; slip at 250-300 14.2 deg, largest 14.2; past 8 m nil; reached
+     P3 tau 0.28 s: largest |206| over rows 160-360  6.64 m at row 360; at row 350 +4.89; slip at 250-300 14.0 deg, largest 14.0; past 8 m nil; reached
+     P3 tau 0.30 s: largest |206| over rows 160-360  6.69 m at row 360; at row 350 +5.14; slip at 250-300 13.9 deg, largest 13.9; past 8 m nil; reached
+     P3 tau 0.32 s: largest |206| over rows 160-360  6.73 m at row 360; at row 350 +5.42; slip at 250-300 13.7 deg, largest 13.7; past 8 m nil; reached
+     P3 tau 0.34 s: largest |206| over rows 160-360  6.73 m at row 360; at row 350 +5.63; slip at 250-300 13.5 deg, largest 13.5; past 8 m nil; reached
+     P3 tau 0.36 s: largest |206| over rows 160-360  6.79 m at row 360; at row 350 +5.88; slip at 250-300 13.4 deg, largest 13.4; past 8 m nil; reached
+     P3 tau 0.38 s: largest |206| over rows 160-360  6.73 m at row 360; at row 350 +6.05; slip at 250-300 13.2 deg, largest 13.2; past 8 m nil; reached
+     P3 tau 0.40 s: largest |206| over rows 160-360  6.69 m at row 360; at row 350 +6.22; slip at 250-300 13.1 deg, largest 13.1; past 8 m nil; reached
+     P3 tau 0.42 s: largest |206| over rows 160-360  6.69 m at row 360; at row 350 +6.40; slip at 250-300 12.9 deg, largest 12.9; past 8 m nil; reached
+     P3 tau 0.44 s: largest |206| over rows 160-360  6.74 m at row 360; at row 350 +6.64; slip at 250-300 12.8 deg, largest 12.8; past 8 m nil; reached
+     P3 tau 0.46 s: largest |206| over rows 160-360  6.90 m at row 349; at row 350 +6.90; slip at 250-300 12.7 deg, largest 12.7; past 8 m nil; reached
+     P3 tau 0.48 s: largest |206| over rows 160-360  7.26 m at row 335; at row 350 +7.15; slip at 250-300 12.7 deg, largest 12.7; past 8 m nil; reached
+     P3 tau 0.50 s: largest |206| over rows 160-360  7.68 m at row 331; at row 350 +7.38; slip at 250-300 12.6 deg, largest 12.6; past 8 m nil; reached
+     P3 tau 0.52 s: largest |206| over rows 160-360  8.11 m at row 328; at row 350 +7.60; slip at 250-300 12.5 deg, largest 12.5; past 8 m 318; reached
+     P3 tau 0.54 s: largest |206| over rows 160-360  8.60 m at row 325; at row 350 +7.87; slip at 250-300 12.5 deg, largest 12.5; past 8 m 303; reached
+     P3 tau 0.56 s: largest |206| over rows 160-360  9.13 m at row 324; at row 350 +8.17; slip at 250-300 12.5 deg, largest 12.5; past 8 m 294; reached
+     P3 tau 0.58 s: largest |206| over rows 160-360  9.71 m at row 324; at row 350 +8.56; slip at 250-300 12.4 deg, largest 12.4; past 8 m 287; reached
+     P3 tau 0.60 s: largest |206| over rows 160-360 10.31 m at row 323; at row 350 +8.95; slip at 250-300 12.4 deg, largest 12.4; past 8 m 281; reached
+     P3 tau 0.62 s: largest |206| over rows 160-360 10.88 m at row 321; at row 350 +9.32; slip at 250-300 12.4 deg, largest 12.4; past 8 m 276; reached
+     P3 tau 0.64 s: largest |206| over rows 160-360 11.48 m at row 320; at row 350 +9.69; slip at 250-300 12.4 deg, largest 12.4; past 8 m 272; reached
+     P3 tau 0.66 s: largest |206| over rows 160-360 12.00 m at row 319; at row 350 -; slip at 250-300 12.4 deg, largest 12.4; past 8 m 269; past 12 m
+     P3 tau 0.68 s: largest |206| over rows 160-360 12.02 m at row 304; at row 350 -; slip at 250-300 12.5 deg, largest 12.5; past 8 m 266; past 12 m
+     P3 tau 0.70 s: largest |206| over rows 160-360 12.02 m at row 297; at row 350 -; slip at 250-300 12.5 deg, largest 12.5; past 8 m 263; past 12 m
+     P3 tau 0.72 s: largest |206| over rows 160-360 12.00 m at row 292; at row 350 -; slip at 250-300 12.5 deg, largest 12.5; past 8 m 261; past 12 m
+     P3 tau 0.74 s: largest |206| over rows 160-360 12.03 m at row 288; at row 350 -; slip at 250-300 12.5 deg, largest 12.5; past 8 m 259; past 12 m
+     P3 tau 0.76 s: largest |206| over rows 160-360 12.03 m at row 285; at row 350 -; slip at 250-300 12.5 deg, largest 12.5; past 8 m 257; past 12 m
+     P3 tau 0.78 s: largest |206| over rows 160-360 12.03 m at row 283; at row 350 -; slip at 250-300 12.5 deg, largest 12.5; past 8 m 255; past 12 m
+     P3 tau 0.80 s: largest |206| over rows 160-360 12.02 m at row 280; at row 350 -; slip at 250-300 12.5 deg, largest 12.5; past 8 m 254; past 12 m
+     P3 the tau built: 0.10 s (largest |206| 4.62 m)
+     P3 at 0.10 s, 206 at rows 160-360 by 10: +0.73 +1.04 +1.31 +1.51 +1.56 +1.36 +0.85 +0.06 -0.84 -1.77 -2.52 -3.12 -3.59 -3.96 -4.12 -4.01 -3.49 -2.49 -0.90 +1.34 +4.38
+     P3 reading at 0.10 s, k x 0.85        : at row 350 -8.11; largest |206| 9.45 m at row 329; slip at 250-300 13.2 deg; reached
+     P3 reading at 0.10 s, k x 1.15        : at row 350 +8.25; largest |206| 12.02 m at row 359; slip at 250-300 16.3 deg; past 12 m
+     P3 reading at 0.10 s, tau_c - 0.04    : at row 350 +3.02; largest |206| 6.16 m at row 360; slip at 250-300 13.0 deg; reached
+     P3 reading at 0.10 s, tau_c + 0.04    : at row 350 -0.70; largest |206| 5.51 m at row 306; slip at 250-300 17.3 deg; reached
+     P3 reading at 0.10 s, d - 0.03        : at row 350 +2.47; largest |206| 5.47 m at row 360; slip at 250-300 15.0 deg; reached
+     P3 reading at 0.10 s, d + 0.04        : at row 350 -0.85; largest |206| 6.11 m at row 306; slip at 250-300 15.3 deg; reached
+     D tau 0.00 s, 206 at rows 160-360 by 10: +0.73 +1.04 +1.31 +1.49 +1.51 +1.24 +0.60 -0.40 -1.60 -2.83 -3.95 -4.95 -5.85 -6.69 -7.33 -7.70 -7.58 -6.88 -5.45 -3.14 +0.04
+     D tau 0.00 s: at row 250 -2.83, at row 350 -3.14; largest |206| 7.72 m at row 313 (signed -7.72); slip at 250-300 14.9 deg; past 8 m nil; reached
+     D tau 0.10 s, 206 at rows 160-360 by 10: +0.73 +1.04 +1.31 +1.51 +1.56 +1.36 +0.85 +0.06 -0.84 -1.77 -2.52 -3.12 -3.59 -3.96 -4.12 -4.01 -3.49 -2.49 -0.90 +1.34 +4.38
+     D tau 0.10 s: at row 250 -1.77, at row 350 +1.34; largest |206| 4.62 m at row 360 (signed +4.38); slip at 250-300 15.3 deg; past 8 m nil; reached
+     D tau 0.20 s, 206 at rows 160-360 by 10: +0.73 +1.04 +1.32 +1.54 +1.65 +1.56 +1.23 +0.71 +0.10 -0.49 -0.91 -1.18 -1.33 -1.37 -1.26 -0.95 -0.36 +0.55 +1.86 +3.65 +5.95
+     D tau 0.20 s: at row 250 -0.49, at row 350 +3.65; largest |206| 6.14 m at row 360 (signed +5.95); slip at 250-300 14.7 deg; past 8 m nil; reached
+     D tau 0.48 s, 206 at rows 160-360 by 10: +0.73 +1.06 +1.40 +1.81 +2.24 +2.66 +2.98 +3.19 +3.36 +3.58 +3.97 +4.51 +5.15 +5.76 +6.32 +6.76 +7.08 +7.23 +7.25 +7.15 +6.93
+     D tau 0.48 s: at row 250 +3.58, at row 350 +7.15; largest |206| 7.26 m at row 335 (signed +7.25); slip at 250-300 12.7 deg; past 8 m nil; reached
