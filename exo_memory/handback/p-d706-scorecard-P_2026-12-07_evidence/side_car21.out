@@ -1,0 +1,34 @@
+car 1: 165365 A frames; 203 on 209 = 1 from -0.345 to 0.292; timed laps: 2 101.015, 3 100.991
+
+the +-10 deg rows (section median |drift| on the timed laps' ground frames):
+  R9-CH, the Chicane (rows 3450-3700): 3683 frames, median 32.3 deg; his p50 39 +-10 = 29.0-49.0 -> INSIDE; band 3.2-74.8 -> in; spin frames 0; per lap: lap 2 32.4, lap 3 32.3
+  R9-BS, the Bus Stop (rows 2000-2200): 2733 frames, median 48.4 deg; his p50 50.6 +-10 = 40.6-60.6 -> INSIDE; band 29.3-71.9 -> in; spin frames 0; per lap: lap 2 48.3, lap 3 48.4
+  R9-CX, Cup Corner's exit (rows 7550-7750): 2896 frames, median 35.7 deg; his p50 30.4 +-10 = 20.4-40.4 -> INSIDE; band 22.3-38.5 -> in; spin frames 0; per lap: lap 2 35.7, lap 3 35.8
+
+R9 per section (C's table):
+  1 (rows 9150-200): median 1.8 against 0.0-3.4 -> in
+  2 (rows 200-1650): median 17.9 against 9.4-34.8 -> in
+  3 (rows 1650-2000): median 14.1 against 0.0-54.1 -> in
+  4 (rows 2000-2200): median 48.4 against 29.3-71.9 -> in
+  5 (rows 2200-2700): median 28.7 against 0.0-50.4 -> in
+  6 (rows 2700-3100): median 23.9 against 7.8-32.8 -> in
+  7 (rows 3100-3450): median 8.0 against 0.0-21.1 -> in
+  8 (rows 3450-3700): median 32.3 against 3.2-74.8 -> in
+  9 (rows 3700-4050): median 25.1 against 0.0-47.8 -> in
+  10 (rows 4050-4450): median 5.8 against 0.0-15.1 -> in
+  11 (rows 4450-4750): median 22.7 against 17.1-31.3 -> in
+  12 (rows 4750-4980): median 18.2 against 0.0-41.4 -> in
+  13 (rows 4980-5200): median 18.8 against 0.0-56.8 -> in
+  14 (rows 5200-5502): median 0.7 against 0.1-1.1 -> in
+  15 (rows 5502-5700): median 1.9 against 0.0-4.4 -> in
+  16 (rows 5700-6250): median 21.9 against 0.0-69.8 -> in
+  17 (rows 6250-6800): median 13.6 against 0.0-76.2 -> in
+  18 (rows 6800-7230): median 9.4 against 0.0-54.1 -> in
+  19 (rows 7230-7700): median 25.7 against 21.4-36.8 -> in
+  20 (rows 7700-8100): median 3.2 against 0.0-32.9 -> in
+  21 (rows 8100-8400): median 26.8 against 0.0-48.7 -> in
+  22 (rows 8400-9150): median 16.8 against 0.0-45.4 -> in
+
+D1, lock-to-lock swings (ground, over 100 km/h, 203 from <= -0.8 to >= +0.8 or the reverse within 0.5 s):
+  lap 2: 0 swing(s); ground frames over 100 km/h with |203| >= 0.8: 0 -> green
+  lap 3: 0 swing(s); ground frames over 100 km/h with |203| >= 0.8: 0 -> green

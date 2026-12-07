@@ -1816,4 +1816,83 @@ On D, car11 is 10.9 s slower than him over the lap. Where that time goes needs h
 Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`): `lap11.js`, `cmp11.js`, `lap_c11_D.out`, `lap_c19f_D.out`, `lap_run11_L.out`,
 `cmp_c11.out`. They print lap and section times and rows, and no position.
 
-NEXT: librarian reads §22 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair rules A §5's reading (the physics version) into car21 when the librarian has read §22
+## 23. car21 scored (the chair's 15:23:44Z; `handback/p-d706-car21-B_2026-12-07.md` §4, §4a, as registered): sideways where he asked, 1.05 s slower than car19f
+
+**The run:**
+- The record is `e-d706\p1\car21\rec`, car 1 (car 0, his car, parked).
+- E's car is `car21-p70`: B §6's 124-file list, line for line, plus one file, `data/t180_pace_sweep.txt`, the skill 0.70 sweep. Its
+  list reads "125 files, 125 listed; EQUAL" (bc6abf28…).
+- The restore reads SAME / SAME, his track is BYTE-EQUAL, no acs.exe was left running, and the run exited 0.
+- Laps 2 and 3 are timed. Lap 1 is the out-lap.
+
+**What it shows:** his "more sideways" (09:05) is met in all three places. car21 is inside his p50 ±10° at the Chicane, the Bus
+Stop and Cup Corner's exit, and both controls are outside on the low side, 17-44° under his p50. It does that with 0 lock-to-lock swings, with
+no spin, inside his band in every one of C's 22 sections, and with car19f's landing rows green. It costs 1.05 s a lap against car19f,
+mostly in S2 (rows 200-1650).
+
+### 23.1 The ±10° rows (B §4a; `side21.js` → `side_car21.out`, `side_car19f.out`, `side_car11.out`)
+
+This is the section median |drift| over ground frames (209 = 1, all four tyres loaded) on the timed laps. Drift is the record's
+heading less its velocity's direction, folded to 0-90°. The record carries no local velocity, so this is the same proxy §21 used.
+
+| row | his p50 ±10° | **car21** | car19f (control) | car11 (control) | his words met? |
+|---|---|---|---|---|---|
+| R9-CH, the Chicane (rows 3450-3700) | 29.0-49.0 | **32.3, inside** | 9.0, outside | 9.3, outside | **yes** |
+| R9-BS, the Bus Stop (rows 2000-2200) | 40.6-60.6 | **48.4, inside** | 9.2, outside | 6.8, outside | **yes** |
+| R9-CX, Cup Corner's exit (rows 7550-7750) | 20.4-40.4 | **35.7, inside** | 13.0, outside | 13.8, outside | **yes** |
+
+- Per lap, car21 reads 32.4 / 32.3, 48.3 / 48.4 and 35.7 / 35.8. There is no spin frame in any of the three.
+- All three are inside his band too.
+- B §4a's prediction, "inside ±10° in all three", is right. Its "wrong if" (outside in two or more, or under a control in two or
+  more) is not met.
+- The Bus Stop drives 48.4° against W-d's 50.6° setpoint, and the Chicane 32.3° against the law's 35.1°. The car reaches within
+  3° of its setpoint.
+
+### 23.2 The other rows
+
+- **D1, the drunk row (0 lock-to-lock swings a lap):** 0 on lap 2 and 0 on lap 3. **Green.** No ground frame over 100 km/h reaches
+  |203| ≥ 0.8. On the ground 203 stays within −0.345 to +0.292. The controls are 0 too.
+- **R9 (C's table, `side_car21.out`):** inside his band in **all 22 sections**, with no spin.
+  - B §4's prediction is right: in the band in S2 (17.9° against 9.4-34.8), Parabola (23.9 against 7.8-32.8), Eagle (22.7 against
+    17.1-31.3) and Cup Corner (25.7 against 21.4-36.8).
+  - The controls sit low in five sections each (S2, the Bus Stop, Parabola, Eagle and Cup Corner). car11 is also high in the run-out (19.0° against 0.0-4.4).
+- **car19f's landing rows** (`score19f.js` → `score19f_c21.out`, 3 passes):
+
+| row | pass 1 | pass 2 | pass 3 | verdict |
+|---|---|---|---|---|
+| L1, on the road through row 5900 | yes, −0.04 m | yes, −0.04 m | yes, −0.05 m | **green** |
+| L2, \|206\| ≤ 0.5 m at row 5738 | −0.172 | −0.177 | −0.174 | **green** |
+| L3, no spin to row 5800 | none | none | none | **green** |
+| L4, \|slip\| ≤ 12° to row 5655 | 6.4 | 5.8 | 5.9 | **green** (car19f's own: 5.3-8.8) |
+
+- The slip reaches 46.7° by row 5800, first over 15° at row 5741. That is in the bend from row 5700, where the drift target asks for
+  angle by design. B §4 does not carry that row (P §18.2).
+
+### 23.3 The lap (`lap11.js` → `lap_c21_D.out`; `cmp11.js` → `cmp_c21.out`)
+
+| run on D | timed laps, s | median |
+|---|---|---|
+| **car21** | **101.015, 100.991** | **101.003** (spread 0.024) |
+| car19f (E §32) | 100.082, 99.817 | 99.950 |
+| car11 (§22) | 99.475, 99.280, 99.392 | 99.382 |
+
+- **T1, against car19f:** +1.053 s. B predicted 0.3-1.5 s slower, so **inside the prediction**. Not faster and not over 3 s, so
+  not wrong.
+- **P1, faster than car11's 99.382:** +1.621 s. **Fails**, as B §4a predicted for v0.12.0's physics.
+- **T2, against his 88.5 s:** +12.5 s (+14.1 %). B predicted the gap would stay near 11-13 s: inside.
+- **Where it loses and gains against car19f, by C's sections** (the whole ground loss is +1.065; the jump and run-out −0.008):
+  - It loses most in S2 (rows 200-1650), **+0.897**. Then section 10 (4050-4450) +0.311, section 17 (6250-6800) +0.240,
+    section 3 (1650-2000) +0.168 and section 21 (8100-8400) +0.150.
+  - It gains in Cup Corner, section 19 (7230-7700), **−0.388**, the Chicane, section 8 (3450-3700), **−0.344**, and Parabola,
+    section 6 (2700-3100), −0.192.
+  - inferred: S2's 0.9 s is the ceiling's cost that B §2 put on S2's targets. The gains are where the drift target turns the car
+    sooner.
+  - Not read: the speed by row against the targets, which would tell the ceiling from the drift.
+
+**The unwelcome outcome named in B §4** (leaving the road or spinning on a lap where car19f did not, or more than 3 s slower) **did
+not happen.**
+
+Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`): `side21.js`, `side_car21.out`, `side_car19f.out`, `side_car11.out`,
+`score19f_c21.out`, `lap_c21_D.out`, `cmp_c21.out`. They print rows, angles and times, and no position.
+
+NEXT: librarian reads §23 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair shows him car21's sideways rows and its 101.0 s, and routes car22, when the librarian has read §23
