@@ -31,7 +31,7 @@ for (const f of fs.readdirSync(dir).filter((n) => /^rec_\d+\.tsv$/.test(n)).sort
   if (c[0] !== 'A' || !ix || c[ix.car] !== '1') continue;
   const g = (k) => (ix[k] === undefined || c[ix[k]] === '' ? NaN : +c[ix[k]]);
   F.push({ t: g('t'), x: g('x'), y: g('y'), z: g('z'), kmh: g('kmh'), hdg: g('hdg'), vdir: g('vdir'), pitch: g('pitch'), roll: g('roll'),
-    ground: g('ground'), w203: g('p203'), w211: g('p211'), mode: g('p209'), row205: g('p205'), gas: g('gas'), brake: g('brake'),
+    ground: g('ground'), w203: g('p203'), w211: g('p211'), w214: g('p214'), mode: g('p209'), row205: g('p205'), gas: g('gas'), brake: g('brake'),
     st: [g('st0'), g('st1'), g('st2'), g('st3')] });
 }
 F.sort((a, b) => a.t - b.t); R.placeAll(F, P);
@@ -121,6 +121,20 @@ function law16(q, st, dt) {
 }
 if (process.env.SECTIONS) { const [s0, s1, ss] = process.env.SECTIONS.split(":").map(Number); console.log("row    left edge  left kerb             right edge  right kerb");
   for (let r = s0; r <= s1; r += ss) { const c = section(r); console.log(`${String(r).padEnd(6)} ${edgeNum(c.left.edge).toFixed(2).padStart(9)}  ${kerbText(c.left.kerb).padEnd(21)} ${edgeNum(c.right.edge).toFixed(2).padStart(10)}  ${kerbText(c.right.kerb)}`); } process.exit(0); }
+// LAG=t0:t1[,t0:t1...]: on each window, the recorded 203 against car16's law from the same states: 214's share, |law - 203| (p50, max),
+// the time 203 trails the law (the shift d in 0..1.5 s that best fits 203(t) to law(t - d), by mean |difference|, and that mean), and
+// 203's fastest change over 0.1 s. Read only
+if (process.env.LAG) { for (const w of process.env.LAG.split(",")) { const [l0, l1] = w.split(":").map(Number); const st = {}; let pt = null; const S = [];
+  for (const q of F) { if (q.t < l0 - 2 || q.t > l1) continue; const dt = pt === null ? 0 : q.t - pt; pt = q.t; const lw = law16(q, st, dt); S.push({ t: q.t, w: q.w203, l: lw.steer, on: q.w214 >= 0.5, m: q.mode }); }
+  const W = S.filter((x) => x.t >= l0); if (!W.length) { console.log(`LAG ${w}: no frames`); continue; }
+  const d = W.map((x) => Math.abs(x.l - x.w)).sort((x, y) => x - y), on = W.filter((x) => x.on).length;
+  const lawAt = (t) => { let lo = 0, hi = S.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (S[m].t < t) lo = m + 1; else hi = m; } return S[lo].l; };
+  let best = null; for (let k = 0; k <= 150; k++) { const sh = k / 100; let sum = 0; for (const x of W) sum += Math.abs(x.w - lawAt(x.t - sh)); const mean = sum / W.length; if (!best || mean < best.mean) best = { sh, mean }; }
+  const m0 = W.reduce((a2, x) => a2 + Math.abs(x.w - x.l), 0) / W.length;
+  let rate = 0; for (let j = 0, k = 0; j < W.length; j++) { while (k < j && W[k + 1].t <= W[j].t - 0.1) k++; if (W[j].t - W[k].t >= 0.095) rate = Math.max(rate, Math.abs(W[j].w - W[k].w)); }
+  const modes = [...new Set(W.map((x) => x.m))].join("/");
+  console.log(`LAG ${l0}-${l1}: ${W.length} frames, 214 on ${(100 * on / W.length).toFixed(0)}%, mode ${modes}; |law16 - 203| p50 ${d[d.length >> 1].toFixed(3)} max ${d[d.length - 1].toFixed(3)}, mean ${m0.toFixed(3)}; 203 fits the law best ${best.sh.toFixed(2)} s late (mean |diff| ${best.mean.toFixed(3)}); 203 fastest change ${rate.toFixed(3)} per 0.1 s`); }
+  process.exit(0); }
 if (process.env.VALIDATE) { const [v0, v1] = process.env.VALIDATE.split(":").map(Number); const st = {}; let pt = null, n = 0, sa = 0, sd = [];
   for (const q of F) { if (q.t < v0 - 1 || q.t > v1) continue; const dt = pt === null ? 0 : q.t - pt; pt = q.t; const lw = law16(q, st, dt); if (q.t < v0 || q.mode !== 1) continue;
     n++; sd.push(Math.abs(lw.steer - q.w203)); sa += lw.steer * q.w203; if (process.env.VSHOW && n % 120 === 1) console.log(q.t.toFixed(2), q.row.toFixed(0), "203", q.w203.toFixed(3), "law", lw.steer.toFixed(3), "ff", lw.ff.toFixed(3), "bank", lw.bankDeg.toFixed(1), "d", lw.disp.toFixed(2)); }
@@ -150,7 +164,7 @@ for (const W of ROWS_W()) {
   for (const u of runs) console.log(`    rows ${String(u.from).padStart(5)}-${String(u.to).padEnd(5)} ${String(u.to - u.from + 1).padStart(4)} rows  kerb ${u.kinds.padEnd(6)} width ${rng(u.w).padEnd(10)} edge ${rng(u.e).padEnd(11)} other edge ${rng(u.eo)}`);
   // the run-in: every 0.1 s from -3.0 s to +0.5 s of the all-four-off frame
   console.log(`  the run-in (+ left of the line; margin = the road's ${sideOff} edge less the car's offset on that side, + still on the road; law16 = car16's law from this frame's state):`);
-  console.log('      +s     row   line m  edge m  margin  kerb here         w203   law16   ff16  bank   slip   nose  km/h  on  ground mode');
+  console.log('      +s     row   line m  edge m  margin  kerb here         w203   law16   ff16  bank   slip   nose  km/h  on  ground mode 214');
   const st = {}; let prevT = null;
   const i0 = R.at(F, off.t - 3.6), i1 = R.at(F, off.t + 0.5);
   let nextPrint = -3.0;
@@ -161,6 +175,6 @@ for (const W of ROWS_W()) {
     const sc = section(q.row), sd = sc[sideOff], e = edgeNum(sd.edge), lm = lat(q);
     const fr = frame(q.row);
     console.log(`${fx(ts, 2, 8)} ${fx(q.row, 1, 7)} ${fx(lm, 2, 8)} ${fx(e * sg, 2, 7)} ${fx(e - lm * sg, 2, 7)}  ${kerbText(sd.kerb).padEnd(17).slice(0, 17)} ${fx(q.w203, 3, 6)} ${fx(lw.steer, 3, 7)} ${fx(lw.ff, 3, 6)} ${fx(lw.bankDeg, 0, 5)} ` +
-      `${fx(wrap(q.hdg - q.vdir), 1, 6)} ${fx(wrap(q.hdg - fr.L.hdg), 1, 6)} ${fx(q.kmh, 0, 5)} ${String(onCount(q)).padStart(3)} ${fx(q.ground, 2, 7)} ${fx(q.mode, 0, 4)}`);
+      `${fx(wrap(q.hdg - q.vdir), 1, 6)} ${fx(wrap(q.hdg - fr.L.hdg), 1, 6)} ${fx(q.kmh, 0, 5)} ${String(onCount(q)).padStart(3)} ${fx(q.ground, 2, 7)} ${fx(q.mode, 0, 4)} ${fx(q.w214, 0, 3)}`);
   }
 }

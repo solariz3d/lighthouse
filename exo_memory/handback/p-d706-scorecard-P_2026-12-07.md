@@ -1010,4 +1010,119 @@ Commands, in `C:consonance-scratchp-d706`, with `B706` as `row46.js`, `KN5` the 
 
 The track's files are read in place, read-only.
 
-NEXT: librarian reads §14 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; P scores car19d (R10, turns in before row 5655, the 15° falsifier to +0.7 s, nose p50 ≤ 2.62°, row 5733 named, and rows 3100-3160 within about 1 m of the line) when E posts its record
+## 15. car19d's exit and his lag hypothesis (the chair's 11:14:43Z, 11:15:56Z and 11:19:51Z orders)
+
+**Is he right? Yes, where 214 stays on after the 2.0 s window, and no elsewhere.** Where 214 is 0, neither the cap nor the lag stays on.
+After touchdown + 2.0 s, the recovery's rejoin moves 203 toward car16's law at no more than 0.5 per s (`LAND_STEER_RATE_OUT`; car19
+set it to 0.5, and the script's comment says it was 4.0). The recovery (214 = 1) ends only once 203 has caught the law. On car19d's
+lap 1 it never caught it. The car left the road 0.66 s after the window closed, with 203 1.15 s behind the law. Where 214 is 0, 203
+is car16's law: p50 gap 0.001-0.019, 0.00-0.01 s late, changing by up to 0.13-0.16 per 0.1 s, three times the cap.
+
+The record is `e-d706\p1\car19d\rec` (E §26, the restore BYTE-EQUAL). car19d's script against car19's, read whole: 203's three
+changes are all gated on `landRec` inside `LAND_REC_S` (2.0 s):
+- the intercept replaces `profileSteer`;
+- the drift loop aims at the intercept's nose;
+- the hold is 0 (car19: 1.3 s).
+
+Outside that, it is car19's script. So car19d is car16 outside the window, except for two things it shares with car19:
+- the 0.5/s rejoin;
+- `landRec` surviving a put-back (A §3a).
+
+### 15.1 Two corrections to the record as rung
+
+- **The "9.6 s flight from t 20.8" was not a flight.** The E lines' take-offs come from the recorder's `lk` keys, which read 0 on all
+  four wheels on 2365 of the 2370 frames in t 20.8-30.4. On those frames `st` (the tyre load) reads all four loaded, the car is on the
+  road, and p209 is 1.
+  - car19 has the same: 10,519 such frames on lap 1, rows 401-5506.
+  - car19d had all four tyres unloaded for 0.1 s or more exactly twice: t 71.38-72.83 (the jump, rows 5324-5500) and from t 75.48
+    (the exit, row 5788). So it reached the jump on lap 1, as E §26 says.
+- **214 did not stay 1 for all of lap 2 (checked).**
+  - The A lines: 345 at 1.000 in t 97.0-97.998, then 0.000 on all 9,201 to the end.
+  - The S lines, which E's `air706.js` reads, agree: 10 at 1 in t 97-98, then 0 on all 442.
+  - The CSP log: "landing recovery from row 5500 ended at row 54 after 6.10 s".
+  - inferred: E's "214 still reads 1 … to the last sample" read 214 only at p209's mode changes, and the last change is at t 97.012.
+
+**Lap 2's cap leak, in one line:** 214 = 1 from the put-back (mode 5 at t 80.5) through the box and pit lane, then in mode 1 from
+t 97.012 (row 31, 60 km/h) to t 97.998 (row 54). There, 203 changed by at most 0.053 per 0.1 s and trailed the law by 0.33 s (gap
+p50 0.22, max 0.55). From row 54 on, 214 is 0 and 203 is the law (t 98-99: p50 0.001). car19's lap 2 had the same leak, longer: to
+t 102.834, row 83 (gap p50 0.29, max 0.67, 0.053 per 0.1 s).
+
+The record ends at t 145.806 on lap 2, at row 4526, 411 km/h, on the road and 0.33 m off the line. No exit happened there. E §26
+infers that he closed AC; acs.exe exited at 05:14:02 local, his "not even making it to the jump now".
+
+### 15.2 Lap 1's exit, beside car19's lap 1 (checked; `exit_c19d.out`, `exit_c19_l1.out`)
+
+| | car19d lap 1 | car19 lap 1 |
+|---|---|---|
+| jump | jack 1.11 s at 436 km/h, override 0.62 s; flight rows 5324→5500, 1.43 s | (§13) |
+| touchdown | t 72.819, row 5502.2, 455 km/h; 214 from 72.806 | t ~74.76, 214 from 74.754 |
+| what wrote 203 to +2.0 s | the intercept, capped ±0.25, 0.5 per s; no hold | 0 to +1.30 s, then the law capped ±0.25, 0.5 per s |
+| the window's end (+2.0 s) | **row 5733.8**, where car19 left | after it left |
+| left the road (last wheel loaded → no `1ROAD` within 3 m below) | **t 75.471 → 75.479, row 5786.9, +2.66 s, 298 km/h** | t 76.840 → 76.842, **row 5733.4**, +2.08 s, 267 km/h |
+| 214 there | 1 (in the rejoin, 0.66 s after the window) | 1 (in the window) |
+| offset to the line | **+5.55 m (left, the outside of the right bend)** | +5.70 m (left) |
+| the road's left edge | 4.72 m: the centre is 0.83 m past it, over `KERB_L` 2.75-4.75 | 3.72 m: 1.98 m past it |
+| slip | up to 17.3-18.5° at rows 5734-5743 (+2.0 s); 3.8° at the exit | 22.0° at the exit, nose 77° off the line |
+| came to rest | stuck (mode 7) at +5.10 s; CSP "row 1084 … its road is 36 m below the car"; put back 715 m to the box | stuck at row 5768/5771 (§13) |
+
+The run-in on the same rows. 203's sign: − steers left, + steers right. "law" is car16's law from the same state, in the car's
+plane (§14; checked against car19's 203 at p50 0.007).
+
+| row | car19d +s | line m | margin | 203 | law | 214 phase | car19 row | line m | 203 | law |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 5649 | +1.17 | −0.18 | 4.9 | −0.001 | −0.011 | window, intercept | 5655.4 | **−11.02** | 0.000 (hold) | −0.999 |
+| 5701 | +1.66 | −0.73 | 4.8 | +0.033 | −0.137 | window | 5697.5 | −12.36 | −0.147 | −1.000 |
+| 5721 | +1.86 | −1.76 | 5.1 | +0.092 | −0.234 | window | 5717.2 | −8.30 | −0.246 | −0.935 |
+| 5730 | +1.96 | −2.22 | 5.8 | +0.127 | −0.339 | window (ends +2.00, row 5733.8) | 5730.0 | +1.12 | −0.183 | +1.085 |
+| 5740 | +2.06 | −2.54 | 6.8 | +0.100 | −0.469 | rejoin, 0.5/s | 5733.4 | **+5.70, left** | −0.132 | +1.000 |
+| 5749 | +2.16 | −2.54 | 7.2 | +0.050 | −0.496 | rejoin | | | | |
+| 5758 | +2.26 | −2.34 | 7.2 | −0.001 | −0.314 | rejoin | | | | |
+| 5766 | +2.36 | −1.36 | 6.3 | −0.050 | +0.097 | rejoin | | | | |
+| 5774 | +2.46 | +0.63 | 4.3 | −0.041 | +0.739 | rejoin | | | | |
+| 5781 | +2.56 | +3.15 | 1.7 | +0.007 | +1.135 | rejoin | | | | |
+| 5787 | +2.66 | **+5.55, left** | −0.8 | +0.056 | +1.000 | rejoin | | | | |
+
+(car19d's +s is from touchdown, t 72.819; the rows are the 0.1 s steps of `exit_c19d.out` before the departure at t 75.479. car19's rows are its own nearest 0.1 s steps, `exit_c19_l1.out`.)
+
+**The lag, by stretch** (`exit706.js` `LAG=`; |law − 203|; the shift that best fits 203(t) to law(t − d); 203's fastest change per
+0.1 s; `lag_c19d.out`, `lag_c19d_b.out`):
+
+| stretch | 214 | gap p50 / max | 203 trails the law by | 203's fastest change |
+|---|---|---|---|---|
+| car19d window, t 72.81-74.80 (intercept, ±0.25, 0.5/s) | 1 | 0.089 / 0.522 | 0.48 s | 0.054 |
+| **car19d rejoin, t 74.81-75.47, to the last loaded frame** | 1 | **0.545 / 1.146** | **1.15 s** | 0.054 |
+| car19 hold and window, t 74.80-76.05 | 1 | 0.998 / 1.001 | ≥ 1.50 s (the search's end) | 0.000 |
+| car19 window, t 76.06-76.75 | 1 | 0.864 / 1.305 | ≥ 1.50 s | 0.052 |
+| car19d lap 2, mode 1, t 97.02-97.99 (the leak) | 1 | 0.219 / 0.548 | 0.33 s | 0.053 |
+| car19d lap 1, t 16-30 | 0 | 0.014 / 0.438 | 0.01 s | 0.156 |
+| car19d lap 1, t 46-52 (the kerb gap, rows 2850-3410) | 0 | 0.019 / 0.160 | 0.01 s | 0.132 |
+| car19d lap 2, t 98-99 | 0 | 0.001 / 0.059 | 0.00 s | 0.074 |
+| car19, t 46-52 | 0 | 0.012 / 0.084 | 0.00 s | 0.125 |
+
+**What happened at the exit, in order:**
+1. In the window, the car stayed within 2.3 m of the line to row 5730, 2.5 m inside the right bend at most. It did not run wide
+   the way car19 did (11-12 m at row 5655).
+2. Through rows 5701-5730, the intercept steered 0.03-0.13 further into the bend than the law, which asked −0.14 to −0.34 (out).
+   The slip grew to 17-18.5° at rows 5734-5743, as the window closed at row 5733.8.
+3. In the rejoin, 203 followed the law's −0.5 at 0.5 per s, from +0.13 down to −0.05. Then the car snapped back: the nose went from
+   −19° to +27° in 0.5 s. The law turned to +0.74 to +1.14 to catch it, while 203 could climb only to +0.06. The car went over the
+   left edge at row 5787, 298 km/h.
+
+inferred: a 203 free to move at the law's own rate (0.13-0.16 per 0.1 s off the window) would have met the snap. That is his "the
+twitchy steering is what kept it on track". This is not proved: "law" is the law's answer to car19d's state, frame by frame, not
+what car16 would have done over the run.
+
+**Rows 3100-3160 (§14's first check for car19d):** within about 1 m of the line on both laps: at 0.05 s over rows 3095-3165, at most 0.34 m (lap 1) and 0.35 m (lap 2), both
+to the left (`ov706.js`; `ov_c19d.out` has the 1 s steps). 214 was 0 there, and 203 was the law.
+
+### 15.3 Evidence (in `p-d706-scorecard-P_2026-12-07_evidence/`)
+
+- `exit706.js` (sha256 98c444c1232bacb7), which now prints 214 and has `LAG=t0:t1[,…]`, the lag reader above. Also `ov706.js`
+  (5f4a888f85d1f66d) and `wide706.js` (a37ae61b87b5d4e1).
+- `exit_c19d.out`, `exit_c19_l1.out` (`NEAR=5750`, windows 73.3:77 and 75.3:78); `lag_c19d.out`, `lag_c19d_b.out`;
+  `ov_c19d.out` (`ov706.js … 0 160 1.0`); `wide_c19d.out` (`wide706.js … 3.0 0.1`).
+- The 214 and load counts are one-off node reads of the A and S lines (`p214`, `p209`, `lk0-3`, `st0-3`), not kept.
+
+The track's files are read in place, read-only.
+
+NEXT: librarian reads §15 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; P scores car19d's one landing (R10, turns in before row 5655, the 15° falsifier to +0.7 s, nose p50 ≤ 2.62°, row 5733 named) when the librarian has read §15
