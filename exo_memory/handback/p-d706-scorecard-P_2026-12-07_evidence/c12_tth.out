@@ -1,0 +1,14 @@
+takeoff 63.402: c12 over 0 on 0 frames, -; in first 1.0 s: NO
+takeoff 71.902: c12 over 0 on 411 frames, 0.081 .. 1.237 s (1.16 s); in first 1.0 s: yes
+takeoff 134.055: c12 over 0 on 0 frames, -; in first 1.0 s: NO
+takeoff 142.538: c12 over 0 on 468 frames, 0.078 .. 1.120 s (1.04 s); in first 1.0 s: yes
+takeoff 160.240: c12 over 0 on 0 frames, -; in first 1.0 s: NO
+takeoff 163.421: c12 over 0 on 0 frames, -; in first 1.0 s: NO
+takeoff 234.749: c12 over 0 on 0 frames, -; in first 1.0 s: NO
+takeoff 243.249: c12 over 0 on 597 frames, 0.081 .. 1.324 s (1.24 s); in first 1.0 s: yes
+takeoff 260.984: c12 over 0 on 0 frames, -; in first 1.0 s: NO
+takeoff 264.181: c12 over 0 on 0 frames, -; in first 1.0 s: NO
+takeoff 335.506: c12 over 0 on 0 frames, -; in first 1.0 s: NO
+takeoff 343.983: c12 over 0 on 545 frames, 0.081 .. 1.100 s (1.02 s); in first 1.0 s: yes
+put-back at t 80.016
+last frame t 345.083, km/h 448.9

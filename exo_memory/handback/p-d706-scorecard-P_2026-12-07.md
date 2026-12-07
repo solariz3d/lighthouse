@@ -133,7 +133,7 @@ shared checkout); `row46.js` loads B's `rec706.js` from B's evidence folder besi
   §12.2). `split.js` is on L only: not in L's release l310, and the `split.js` on D is an older, unrelated tool. L can score L3 from
   T/TH's record, or the chair routes a rewrite. Until then L3 reads "not scored", never a substitute.
 
-### 5.3 The T/TH score block, to fill from the run
+### 5.3 The T/TH score block (filled in §8.3)
 
 | row | bar (§19.7) | pass 1 | pass 2 | pass 3 |
 |---|---|---|---|---|
@@ -161,4 +161,92 @@ shared checkout); `row46.js` loads B's `rec706.js` from B's evidence folder besi
 
 Written by pane P (sibling-372c8abc), machine D.
 
-NEXT: E launches T/TH when this scorecard's board post is up; librarian reads handback/p-d706-scorecard-P_2026-12-07.md when it is rung
+## 8. T/TH scored (the chair's 08:22:35Z order: score T/TH from the record, §19.7's rows as registered; "not reached", not red)
+
+His words 02:22: he watched it drive off, then freeze in the pits, and closed AC. M on TH is dropped (librarian/2026-12-06.md
+"02:2x"). This is the one score; it is not redone after E's freeze read. E has not yet named the record on the board. I scored the one
+record E's launcher wrote, `e-d706\p1\tth\rec` (9 files, digest list sha256 5f532084e8b10866), with E's CSP log copy `tth-csp.log`
+beside it. If E names a different record, this score is void, not redone.
+
+Outputs, in the evidence folder: `card_tth.out` (card706.js, 7f439651e396165d); `b_tth.out` (B's flt, hdg075, rollbank score,
+touches, then row46.js; c73253be3f061ce5, with one account path replaced by the table's file name); `c12_tth.out` (`c12.js`
+4130e7a9e90d4d53: channel 12 around each takeoff over 400 km/h, and the put-backs).
+
+### 8.1 What the record holds (checked)
+
+- **Car 1 drove two whole laps.** The `lap` events: lap 1 ends at t 188.333 (178.081 s, from the box, with the put-back); lap 2 ends at
+  t 289.141 (**100.814 s**).
+- **The record ends in the air.** The last frame is at t 345.083, at 448.9 km/h, 1.10 s into the fourth flight over the jump (the
+  takeoff at 343.983). There is no `end` event and no frame after that. Car 1's record shows no freeze in the pits. Why the record
+  stops there is E's read.
+- **Passes:** four takeoffs over the jump. Pass 1 (t 71.90) and pass 2 (142.54) are in lap 1, pass 3 (243.25) is in lap 2, and pass 4
+  (343.98) is in lap 3, which the record cuts off.
+- **One put-back**, at t 80.016 (to row 9606), 6.6 s after pass 1's touchdown. No other.
+
+### 8.2 The shared columns, T/TH beside M/L-S4
+
+| column | T/TH (car16-p70) | M/L-S4 (v5u, §3) |
+|---|---|---|
+| C1 end | no end event; the record stops at t 345.08, in flight | stalled at t 64.03 |
+| C2 laps; best; lap 2 | **2**: 178.08 (with the put-back), **100.81**; best 100.81; lap 2 100.81 | 0 |
+| C3 distance before first off | **5661 m** (row 6 → 5667; all four unloaded 4.95 s at 352.8 km/h: pass 1's tumble) | 781 m |
+| C4 reached, first pass | 5661 m (row 5667) | 781 m |
+| C5 put-backs | 1 (t 80.016, row 9606) | 0 |
+| C6 stalls after the start; collision events | 0; 795 | 1; 131 |
+| C7 worst slide | 44.5° at row 5627 (pass 1's landing run-out) | 6.1° at row 63 |
+| C8 front lock frames | 0 of 23,450 | 7 of 7,037 |
+| C9 jump passes | 4 (§8.3); touchdowns 4.2, 7.3, 5.8 m past the top, the 4th not in the record | 0 |
+| C10 | none passed unread; none unreached | all five unreached |
+| C11 offH peak m / median km/h against the profile | s0 5.0 / −313.0; s1 1.2 / −445.4; s2 1.0 / −383.7; s3 1.0 / −562.8; s4 2.4 / −580.6; s5 5.0 / −294.0 | s0 5.6 / −441.8; s10 0.3 / −346.9 |
+
+- C9 per pass (card706): take-off 439.5, 439.5, 439.4 and 439.6 km/h at row 5323-5324; flights 1.47, 1.50 and 1.49 s, the 4th cut
+  at 1.09 s. Km/h lost in 1.0 s: 133.0, 127.2, 131.4. Max |roll| in 2.0 s: **137.9 (TUMBLE)**, 26.0, 24.9. Collider frames in 0.2 s:
+  12, 10, 10.
+- C11 compares drivers on one track. The tracks are different here, so the row says how each driver sits against its own track's
+  plan (§2).
+
+### 8.3 §19.7, scored as registered
+
+| row | bar (§19.7) | pass 1 (t 73.383) | pass 2 (144.047) | pass 3 (244.743) | pass 4 (in flight at the record's end) |
+|---|---|---|---|---|---|
+| 1 | 0-12 m past the top; none before 5500 | 4.2 m (row 5506.2) green | 7.3 m (5509.3) green | 5.8 m (5507.8) green | not reached |
+| 2 | CG 0.25-0.75 m over the line at the top | 0.39 green | 0.38 green | 0.33 green | not reached (the record ends before the top) |
+| 3 | path − deck within ±2° | −1.09 green | −1.74 green | −1.67 green | not reached |
+| 4 | ≤ 50 frames all four unloaded, +0.2..+2.0 s | **116 RED** (109 with droop) | 0 green | 0 green | not reached |
+| 5 | ≤ 25° / ≤ 45° | **153.8 / 137.9 RED** | 10.4 / 26.0 green | 10.4 / 24.9 green | not reached |
+| 6 | 330-450 km/h at +1.5 s | 347.7 green | 374.6 green | 374.0 green | not reached |
+| 7 | none over 0.05 s, none all four unloaded | green (3 touches, +0.10..+0.14 s, none in the window) | green (5, +0.10..+0.13 s) | green (4, +0.09..+0.12 s) | not reached |
+| 8 | ≤ 45° heading off the line at +0.75 s | 24.2 green | 2.3 green | 1.3 green | not reached |
+| 9 | both CSP lines every flight; held 0.2-0.9 s; factor 0.80-1.00 | both; 0.61 s; 0.934 green | both; 0.49 s; 0.939 green | both; 0.72 s; 0.918 green | both; 0.46 s; 0.961 green |
+
+The row 9 lines are the CSP log's four "override aim from" and four "override aim ended" lines, one pair a flight, in order.
+
+**Correction, row 9's hold.** §5.2 (written before the run) said the hold is read from channel 12's first to last frame over 0. That
+is not §19.7's text. Its text is "the aim's CSP lines: … held 0.2-0.9 s", which is the "held" figure the "ended" line prints. Channel
+12 also does not mark the hold. It ramps up on each press and then decays smoothly (pass 1: from 1.000 at t 72.039 to 0.020 by
+72.272). So its first-to-last span includes the decay tail: 1.16, 1.04, 1.24 and 1.02 s (`c12_tth.out`). On those spans row 9 would read red on every pass.
+Row 9 is scored above as §19.7 registers it. This correction came after I saw the run, and the librarian rules on it. Channel 12 is
+over 0 from +0.08 s on every flight, so the "never shows" outcome is not met by either reading.
+
+**The laps:**
+- **L1**, lap 2 completes with no put-back and no stall over 2 s outside the start: **green**. Lap 2 runs t 188.333-289.141; the one
+  put-back (t 80.016) is in lap 1; the one stall (11.0 s) is the start's.
+- **L2**, lap 2 in 92.0-101.5 s: **100.814 s, green**.
+- **L3:** not scored on D (§5.2).
+
+### 8.4 The unwelcome outcomes, §19.7's words
+
+- "meets the face or lands long" (first wheel before row 5500 or past 5525): **not met**. The touchdowns are 5506.2, 5509.3 and 5507.8.
+- "The override never shows": **not met**. Both lines are on every flight, and channel 12 is over 0 from +0.08 s.
+- **"It lands at the top, parallel (rows 1-3 green), and still tumbles or is put back": MET on pass 1.** Rows 1-3 are green
+  (4.2 m, 0.39 m, −1.09°). Then max |roll| reaches 137.9° (at +2.00 s, the end of the window), 116 frames have all four unloaded,
+  and it is put back at t 80.016. Passes 2 and 3 land the same way (rows 1-3 green) and stay green on every row.
+- "The learned factor reads at a clamp (0.70 or 1.10)": **not met** (0.918-0.961).
+- "Lap 2 slower than car14's fit-run 109.188 s with no put-back": **not met** (100.814 s).
+- The librarian's 01:32 (one driver wins one track and loses the other): **not reached**. M on TH is dropped, and T/L-S4 has not run.
+
+**In one line:** car16 on TH landed in the window on all three recorded passes. It tumbled and was put back after the first, then
+ran two clean passes and a 100.8 s lap 2 inside every §19.7 bar. Pass 1 alone carries the red rows (4 and 5) and the third
+unwelcome outcome.
+
+NEXT: librarian reads the T/TH score in §8 of handback/p-d706-scorecard-P_2026-12-07.md when it is rung; P scores T/L-S4 when E names its record
