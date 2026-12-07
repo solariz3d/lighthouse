@@ -647,4 +647,58 @@ the road at the bank. It got stuck below the road as car18 did. E's pass 1 was n
 as a teleport. The ride in the record is no bumpier than his, so the bumpiness he saw is the camera. The jank is the nose's 2.5-7 Hz
 swing, about 3.7-4.0°, which becomes car17's bar.
 
-NEXT: librarian reads §10-11 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; C registers car17 against §11.6's nose figure, on one reader, when the librarian rules
+## 12. car19c read before its run, blocking only, as the non-author (the chair's 10:40:25Z order)
+
+The car is C's car19c (handback/p-d706-car17-C_2026-12-07.md, 8d27c4442): list sha256 e16f1139…, script aaf3702a0c61f780, built on
+B's car19 (list 8e86da1f…, script 9b2408d561f501b5). Read only; no AC. **No blocker.** One thing named for the score (12.2).
+
+### 12.1 It differs from car19 only in the intercept law (checked)
+
+- Both trees pass `sha256sum -c` against their lists: 121 files each. The lists differ on one line, `data/script_opponent.lua`.
+- **The change is car17's own, read independently of C's diff file.** I unpacked `script_opponent.lua` from L310's `car15.tgz` and
+  `car17.tgz` on D (sha256 992a17829cb1bca1 and e2a7aaa9e6c273e8, the hashes C names). The `<`/`>` lines of `diff car15 car17` and of
+  `diff car19 car19c` are byte-equal (`cmp`): 81 lines each. That is the ICPT constants, `lineAt`, `interceptSteer`, its call in the
+  line law, the drift loop's aim, and the `icptActiveWas` line.
+
+### 12.2 The cap bounds the steer it writes: yes for 203; the rear drift loop is not under it (checked, from the script)
+
+- **203 (Data.steer, `autoSteer`) is bounded.** `interceptSteer` returns through `profileSteer` (:953-956), before the landing recovery
+  (:1795-1810) acts on `steer`. So the recovery shapes C-I1's steer:
+  - it is held at 0 to +1.3 s;
+  - then it is clamped to ±0.25 at 0.5 per s until LAND_REC_S 2.0 s;
+  - then it rejoins at 0.5 per s.
+  The lip step replaces the recovery as in car19. In a flight the steer is 0 and `airSteer` drives (unchanged).
+- **The rear wheels are not under the hold or the cap.** `updateSteer` (:1088-1110) drives the rear wheels (`steeringAngleRear` →
+  `wheel_RL/RR`, :1896-1900) by the drift loop. In car19 its aim is the written steer, which is 0 in the hold. In car19c, whenever
+  `interceptSteer` ran that step (every ground step at 100 km/h or more, the hold included), the aim is `-icptNose`. That is C-I1's
+  line-turn target −K_S κ_L:
+  - clamped only to ±1;
+  - rate-limited at 1.0 per s;
+  - after a flight it **starts at the target, not from 0** (`icptActiveWas` is false in the air).
+  C names this in its §1 ("the drift loop aims at the line's turn whenever C-I1 ran that step"). It is not among its unwelcome
+  outcomes.
+  - inferred: in the hold, car19c's rear steer acts where car19's held 0 did not.
+  - It is recorded on channel 211 (the drift loop's output). If car19c slides in the first 1.3 s where car19 did not, 211 is the
+    first place to read.
+  - Not a blocker: it is C-I1 as registered, and the record can show it.
+
+### 12.3 The bar can be scored from E's record, with a block margin to watch (checked)
+
+- I ran the registered reader (`smooth706.js` at 9654c72c1, sha256 280d1e6a9c061d53, `st`, all rows) on E's car19 record
+  (`e-d706\p1\car19\rec`, rec_0034 last, closed, `H car0 parked`). It reads nose p50 **3.98°** (p90 7.09) on **109 blocks**
+  (`sm_c19_all.out`). Every column the reader needs is in E's 81-column record.
+- **The margin:** 109 blocks from a 170 s record, all at rows 59-5582, because the car never drives past the landing. §3.1's floor is
+  100 blocks, below which the bar reads "not reached". A car19c run as short as car19's, or one stuck sooner, could fall under it.
+  So **E should let car19c's run go its length** (CAP_S 480) unless the chair says otherwise.
+
+### 12.4 Nothing touches car 0 (checked)
+
+- `script.lua:30` loads the driver only for `car.index ~= 0` ("Car 0 runs exactly as before"). `script.lua` is byte-equal in both
+  lists, and the change is inside `script_opponent.lua` alone.
+- E's car19 run was parked (`H car0 parked`).
+
+**In one line:** car19c is car19 plus car17's 81 lines exactly. The cap and the hold bound the steer it writes on 203, but not the
+rear drift loop, which aims at the intercept target from the first ground step. The bar is scorable on E's record format with a thin
+margin over 100 blocks. Car 0 is untouched. No blocker.
+
+NEXT: E runs car19c after car19 and lets it go its length; P scores car19 when its record closes (§13); librarian reads §12 of handback/p-d706-scorecard-P_2026-12-07.md when P rings
