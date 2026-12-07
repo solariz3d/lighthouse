@@ -392,4 +392,259 @@ line) at row 5766; no tow to row 5766 (its road is 32 m above the car); held for
 steer came back, and tumbled both times. R10 and rows 4-5 are red on both passes, against B's expectation of green. Pass 1's stuck
 follows that tumble.
 
-NEXT: P scores car18b as §10 when E posts its record; librarian reads §10-11 of handback/p-d706-scorecard-P_2026-12-07.md when P rings after car18b
+## 11. car18b scored, beside car18; why pass 1 was put back; what stuck both; the steer and the ride beside his TH driving
+
+The orders: 10:06:06Z (the steer's smoothness, beside his TH recorder files), 10:07:06Z (the ride columns), 10:08:56Z (score car18b:
+B §8.3, R10, the M rows; name where the post-touchdown over-correction shows), 10:10:46Z (heave and height-over-road power in 1-5 Hz,
+and a one-line camera-or-car answer), and 10:11:51Z (why pass 1 was put back before the jump; what stuck pass 2, beside car18's;
+car18 and car18b in one table).
+
+The record is `e-d706\p1\car18b\rec` (47 files, rec_0045 last; digest list sha256 a0f4e9e3229c2cd2), with E's CSP log copy
+`car18b-csp.log`. E's §20 reads it as parked (`H car0 parked`), AC exiting 0 at his close. The readers are the same as for §10. Three
+are new and mine, in the evidence folder: `why706.js` (car 1 step by step against the line, and its events), `smooth706.js` (§11.5),
+and B's `sign42.js` run as its usage gives it.
+
+**Pass numbering.** E counts three passes at the jump (64.5 s, 144 s, 224 s). The first never reached the jump (§11.3). So my
+passes 1 and 2 below are E's passes 2 and 3, at touchdowns t 144.443 and 224.403.
+
+Outputs (sha256 in §11.7): `card_c18b.out`, `b_c18b.out`, `ro_c18b.out`, `land42_c18b.out`, `trace42_c18b.out`, `c12_c18b.out`,
+`sign42_c18b.out`, `h1_c18b.out`, `why_c18b_p1.out`, `why_stuck.out`, the `sm_*.out` files and `rows_shared.txt`.
+
+### 11.1 car18 and car18b, one table (B §8.3, §19.7's rows, R10, the M rows)
+
+| row | bar | car18 p1 (t 74.167) | car18 p2 (156.429) | car18b p1 (144.443) | car18b p2 (224.403) |
+|---|---|---|---|---|---|
+| M-st | max \|203\| ≤ 0.001 over [t1, t1 + 0.49 s] | 0.000 | 0.000 | 0.000 | 0.000 |
+| M-br (car18) | max 202 ≥ 0.9 | 0.99 | 1.00 | (car18b: 0.00, as built) | (0.00) |
+| M-gas (car18b) | min 201 / max 202 = 1.000 / 0.000 | n/a | n/a | **1.000 / 0.000** | **1.000 / 0.000** |
+| M-rmp (car18b) | 202 over its ramp ≤ 0.01 | n/a | n/a | 0.003 | 0.002 |
+| M-214 | 100% | 100% | 100% | 100% | 100% |
+| CSP | the recovery line names the build | "held at 0 for the first 0.50 s" | (same) | "… held at 0 for the first 0.50 s; full gas, no brake for 0.50 s, then the brake at most 0.50 per s" | (same) |
+| 1 | 0-12 m past the top; none before 5500 | 5.8 m | 5.3 m | 8.4 m (5510.4) | 5.7 m (5507.7) |
+| 2 | CG 0.25-0.75 m | 0.34 | 0.41 | 0.42 | 0.33 |
+| 3 | path − deck ±2° | −1.47 | −0.99 | −1.87 | −1.40 |
+| 4 | ≤ 50 frames all four unloaded | **324 RED** | **255 RED** | **563 RED** (546 with droop) | **322 RED** (304) |
+| 5 | ≤ 25° roll − road / ≤ 45° roll | **195.6 / 179.8 RED** | **170.8 / 156.8 RED** | **198.8 / 165.9 RED** | **111.9 / 97.8 RED** |
+| 6 | 330-450 km/h at +1.5 s | 338.8 | **312.6 RED** | 364.5 | 365.3 |
+| 7 | none over 0.05 s; none all four unloaded | green | green | green (6 touches, +0.09-0.12 s) | green (5) |
+| 8 | ≤ 45° off the line at +0.75 s | 25.3 | 24.3 | 36.4 | 36.8 |
+| 9 | both lines; held 0.2-0.9 s; factor 0.80-1.00 | both; 0.59; 0.947 | both; 0.53; 0.947 | both; 0.46; 0.940 | both; 0.59; 0.948 |
+| **R10** | \|slip\| ≤ 15° from touchdown to row 5655 | **110.3° RED**, first > 15° at +0.713 s | **56.0° RED**, +0.717 s | **49.2° RED**, +0.665 s (row 5596) | **45.1° RED**, +0.667 s (row 5594) |
+| touchdown (land42) | not scored | 206 −0.49 m, roll 11.7° | −1.66 m, 18.0° | −0.40 m, 12.2° | −0.42 m, 11.6° |
+| km/h at +0.5 s | not scored | 335 | | 477 | 480 |
+| H1 | car 0 within 1.0 m of its start | RED by design (driven, 504.75 m) | | **green: 0.01 m** (parked) | |
+| car 0 nearest, −2..+5 s | not scored | 507.2 m | 506.9 m | 507.2 m | 507.2 m |
+
+- **The build check is green on car18b.** It ran as registered. It held the steer at 0 and gave full gas and no brake for 0.5 s from
+  t1 (t1 is 0.008 and 0.006 s before the record's touchdown). Then the brake ramped at 0.5 per s, and 214 was on for the whole window.
+  `gap18.js` reads pass 1: the last flight frame is 0.011 s before touchdown, and 214 is on from −0.008 to +2.192 s. **gap18 crashes
+  on pass 2** (TypeError at gap18.js:14) because the record ends 1.58 s after that touchdown. The crash is shown in `ro_c18b.out`, not
+  fixed (it is B's file).
+- **Pass 2's windows are cut at +1.58 s, where the record ends** (his close). Rows 4, 5 and 7 are read to there, and row 6 (+1.5 s) is
+  inside it. Row 5 is red before the cut.
+- **B expected car18b green on rows 4, 5 and R10, and row 6 at 355-400.** Rows 4, 5 and R10 are red on both passes. Row 6 is 364.5 and
+  365.3, inside B's inference.
+- **Row 9 is read from the CSP lines.** 2 "override aim from" and 2 "ended" lines, one pair a flight. Channel 12 is over 0 from
+  +0.078 and +0.082 s (`c12_c18b.out`). The two takeoffs over 400 km/h at t 134.5 and 214.5 are an earlier jump, with no aim, and
+  are not passes here.
+- **The card columns.** The C3 distance before the first off is 4554 m (row 4560: the excursion of §11.3). Put-backs: 2 by the game
+  (t 70.700 and 150.545, both to row 9606). Stalls: 2. Collision events: 711, all car 1's. Worst slide on the first lap: 30.4° at row
+  2750. Front lock: 0 of 22,938 frames. Laps: 0.
+
+**B's unwelcome outcomes (§8.4):**
+- "a pass with M-st ≤ 0.001 whose slip passes 15° before t1 + 0.5 s": **not met** on either car.
+- "car18 slides past 15° before the bank, starting after +0.5 s": **MET** (§10).
+- "car18b slides where car18 did not": **not met**. Both slide, on every pass.
+- "car18b slides past 15° within +0.5 s with M-gas and M-st green": **not met**. The first frame over 15° is at +0.673 s from t1 on
+  both passes.
+- "Rows 1-3 red on either car": **not met**.
+- §19.7's third ("lands at the top, parallel, and still tumbles or is put back"): **MET on every pass of both cars.**
+
+### 11.2 Where the post-touchdown over-correction shows (his 04:07 eyes: "lands well … then over-corrects into oversteer")
+
+From `trace42_c18b.out` (every 0.05 s to +1.0 s), `sign42_c18b.out` and `why_stuck.out` (every 0.25 s to the stuck). Checked; the
+two passes are alike to within a few degrees, so pass 1's figures stand for both:
+
+- **The landing is clean, as he saw.** From +0.10 s all four wheels are loaded. Slip stays within −1.5° to +4.0° and yaw within −60
+  to +9 deg/s while the steer is held at 0 (to +0.50 s). The car gains speed under the gas: 453 → 477 km/h.
+- **The written steer (203) starts it.** At +0.50 s the hold ends. 203 leaves 0 and moves at its 1.0 per s: −0.063 (+0.55),
+  −0.111 (+0.60), −0.162 (+0.65), −0.210 (+0.70), and the 0.25 cap at +0.75 s, held to +0.80 s.
+- **The yaw follows the steer at once and leads the slip:** 8 deg/s (+0.50) → 38 → 123 → 191 → 241 → 249 (+0.75). The slip goes
+  −0.2° → 1.5 → 5.9 → 12.9 → 21.1 → 31.9, and passes 15° at +0.665 s with 203 at −0.177 and the brake at 0.09. Its peak is 48.5°
+  at +0.85 s.
+- **The slide goes the way the steer turns** (B's `sign42.js`: "side=steer yes" on all four passes of car18 and car18b). The mean
+  203 over the 0.1 s before the slide is −0.128 on car18b and −0.17 on car18. So car18b slid on less steer than car18, at 477 km/h
+  against 335.
+- **Then the second correction overshoots the other way.** 203 unwinds (−0.055 by +1.00 s) and the yaw reverses (−97 and −124
+  deg/s at +1.00 s). The steer crosses to +0.19 and +0.25 at +1.25-1.50 s, and the slip swings through 0 to −39° (+1.50) and −131°
+  (+2.25). **The car leaves the road at +1.25 s** (E's pass 2: all four off, the ground ray lost, 10.8 m off the line by row 5657),
+  at the bank entry, at 366 km/h.
+- **The rows that show it:** R10 (first over 15° at +0.665 s, rows 5596 and 5594); row 4 (563 and 322 frames all four unloaded, from
+  +1.25 s on); row 5 (198.8° and 111.9° roll against the road). Row 8 reads 36.4° and 36.8° off the line at +0.75 s. That is the slide
+  itself, inside row 8's 45° bar.
+- Read only: these are the numbers, not the fix.
+
+### 11.3 Why E's pass 1 was put back at 64.5 s, before the jump
+
+`why_c18b_p1.out` (car 1 every 0.5 s, t 52-71, against the line) and the CSP log. Checked, except where marked:
+
+- **The record has a hole: 1.23 s with no lines at all, t 63.166 to 64.395.** There are no S lines for either car and no A lines for
+  car 1 (the last at 63.254). It is the only such hole in car18b's record. The car was in a flight that began at 61.950 at 375 km/h,
+  and the first frame after the hole is its landing (64.395, 464 km/h, 6.5 m off the line).
+- **The driver read the hole as a put-back.** CSP: "put back by the game at row 4505 (moved 124 m, reset counter unchanged)". The
+  driver's own rule (script_opponent.lua :10) is "a put-back by the game (a teleport to the pit box: a one-step move over 20 m or a rise
+  of car.resetCounter) is a fresh start there". 124 m in one step is 1.1 s at 375-464 km/h. **The reset counter did not rise:** the
+  game did not move the car. inferred: the driver's step did not run during the hole, so its next step saw the flight's 124 m as a
+  teleport.
+- **So it stopped driving on the track at speed.** Mode 209 goes to 5 at 64.52 s ("5 held at the box after a put-back", :444). The
+  speed falls 464 → 374 → 151 km/h by 65.0 s. It leaves the road at 65.255 at 110.8 km/h, and is in the air or off the road for
+  5.44 s, drifting to 27 m off the line. The game's own reset (CSP "put back … at row 9606 (moved 392 m, reset counter rose)") comes
+  at t 70.700. That is E's "put back to its box".
+- **car18's record has one hole too** (t 33.29 to 34.04, 0.75 s). Its CSP log has no "reset counter unchanged" line, so the hole
+  did not trip the rule there. T/TH and T/L-S4 have none.
+- inferred: what made the hole (the game, the recorder, or the machine) is not in the record. The record and the CSP log show only
+  that both the record's writer and the driver's step missed the same 1.1-1.2 s.
+
+### 11.4 What stuck car18b's pass 2 (E's numbering), beside car18's pass 1
+
+`why_stuck.out` (car 1 every 0.25 s from touchdown) and the CSP lines. Checked:
+
+| | car18 pass 1 (td 74.167) | car18b E-pass 2 (td 144.443) |
+|---|---|---|
+| the slide | over 15° at +0.713 s; steer then crosses to +0.25 by +1.25 s | over 15° at +0.665 s; steer crosses to +0.25 by +1.50 s |
+| off the road | +1.25-1.50 s, row 5627-5650, 6-9 m off the line, 340 km/h | +1.25 s, row 5657, 10.8 m off the line, 366 km/h |
+| then | spins (slip to −158°, +135°) and falls: 30 m below the road and 61 m off the line by +3.25 s, where it stops (2 km/h, two wheels on terrain) | spins (slip to −131°) and is still falling at 359-366 km/h: 64 m below the road and 231 m off the line at +4.5 s |
+| stuck (209 = 7) | +4.75 s; CSP "stuck (off the line) at row 5766; … its road is 32 m above the car; held for the game's reset" | +4.0 s; CSP "stuck (off the line) at row 5775; … its road is 44 m above the car" |
+| put back | t 82.826 (+8.66 s), to row 9606 | t 150.545 (+6.10 s), to row 9606 |
+
+- **The same thing stuck both: the over-correction of §11.2 put the car off the road at the bank entry.** It fell below the road, and
+  the driver's tow check found its road 32-47 m above it ("no tow", so held for the game's reset).
+- The difference: car18 had braked to 335 km/h, landed on the terrain below and stopped there. car18b, under full gas, left at 366
+  km/h and was still in the air when the stuck was declared. The stuck is declared from the place, not the speed.
+- car18b's last pass (my pass 2, E's 3) has the same CSP line ("stuck … at row 5774 … 47 m above") after the record's last frame. The
+  record ends 1.58 s after that touchdown, so the record cannot show it.
+
+### 11.5 The steer and the ride, beside his TH driving (the 10:06-10:10Z orders)
+
+**Camera or car: the physics record is no bumpier than his own driving over the same TH stretches at the same speed. His heave in
+1-5 Hz is 433 m²/s⁴ against car18b's 172, and his pitch sd 3.79° against 2.30°; only roll is higher on car18b, 2.30° against 1.90°.
+So the extra bumpiness he saw from the cockpit view is the camera, not the car's body. Two things are in the physics: the road's own
+bumps (height over road sd 0.037 m on TH, near run 11's 0.047 on the same stretches), and the nose's 2.5-7 Hz swing (§11.6).**
+
+**The reader.** `smooth706.js` (evidence folder) runs one pipeline on an AI record (car 1's every-frame A lines) and on his recorder
+files (lib-l310's `his-landing-2026-12-05.tgz`, jump_practice 0.1.0, 32 files, their F lines at about 100 Hz). The steps:
+- **Frames:** on the road (AI: every wheel's suspension over 0.012 m; his: the recorder's air flag 0), over 100 km/h, no gap over 0.05 s.
+- **Blocks:** each stretch is resampled to 100 Hz and cut into 1 s blocks.
+- **The band:** band.js's 2.5-7 Hz band (a 0.4 s centred mean removed, then a 0.07 s mean).
+- **Steer** in wheel degrees: the AI's normalised steer × 180 (STEER_LOCK 180 in car16's car.ini), and his recorded degrees.
+  - inferred: his car's lock is the same 180. His files do not say.
+  - Reversals count direction changes after a move of 1° or more.
+- **Heave:** y differentiated twice (±0.03 s), the same way on both sides.
+- **Height over road:** the AI's `ground` ray, in blocks over 150 km/h. His recorder has no ray, so his column **cannot be produced**.
+- **Pitch and roll:** sd after a linear detrend.
+- **Same stretches:** the AI's blocks and his are placed on the TH profile (B's rec706 placement). Only the 100-row bins that both
+  sides cover are kept: 19 bins (`rows_shared.txt`), 59 blocks each.
+- **Same speed:** the third and fourth columns keep only blocks with a median of 250-420 km/h (`KMH=250-420`).
+
+**Commands** (in `C:\consonance-scratch\p-d706`, `PR` the TH profile l302, `ROWS` the second line of `rows_shared.txt`):
+```
+ROWS=$ROWS node smooth706.js his his/jump_practice $PR             > sm_his.out
+ROWS=$ROWS node smooth706.js ai  <e-d706>/p1/car18b/rec $PR st      > sm_c18b.out
+ROWS=$ROWS KMH=250-420 node smooth706.js his his/jump_practice $PR  > sm_his_k.out
+ROWS=$ROWS KMH=250-420 node smooth706.js ai <e-d706>/p1/car18b/rec $PR st > sm_c18b_k.out
+ROWS=$ROWS node smooth706.js ai <e-d706>/p1/car18/rec $PR st        > sm_c18.out
+ROWS=$ROWS node smooth706.js ai <e-d706>/p1/tth/rec $PR st          > sm_tth.out      (car16, T/TH)
+ROWS=$ROWS node smooth706.js ai <b-d706>/l310/ls2-run11/.../rec $PR st > sm_run11.out  (run 11, car11)
+node smooth706.js ai <run 11 rec> $PR st > sm_run11_all.out;  node smooth706.js ai <car18b rec> $PR st > sm_c18b_all.out
+```
+
+**The table** (p50 / p90 over 1 s blocks; checked, from the outputs named):
+
+| measure | **his TH** (sm_his) | **car18b** (sm_c18b) | his, 250-420 km/h (sm_his_k) | car18b, 250-420 (sm_c18b_k) | car18 | car16 T/TH | run 11 |
+|---|---|---|---|---|---|---|---|
+| blocks | 59 | 59 | 39 | 41 | 43 | 86 | 131 |
+| km/h, block median | 356 / 468 | 308 / 455 | 315 / 390 | 308 / 392 | 308 / 434 | 315 / 444 | 336 / 447 |
+| steer reversals per s (the wheel: his pad's steer; the AI's AC steer) | 0.0 / 3.0 | 0.0 / 0.0 | 1.0 / 3.0 | 0.0 / 1.0 | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 1.0 |
+| steer 2.5-7 Hz power (deg²) | **101.4** / 214.0 | **0.9** / 8.9 | 113.0 / 240.1 | 1.0 / 10.4 | 1.3 / 9.4 | 1.2 / 7.9 | 1.1 / 5.3 |
+| steer 2.5-7 Hz p2p (wheel deg) | 39.0 / 61.8 | 3.9 / 12.1 | 43.9 / 64.3 | 4.5 / 12.4 | 4.8 / 12.2 | 4.4 / 12.2 | 4.5 / 9.8 |
+| written 203: reversals per s | cannot (no 203) | **18.0** / 41.0 | cannot | 18.0 / 40.0 | 18.0 / 38.0 | 18.0 / 41.0 | 18.0 / 37.0 |
+| written 203: 2.5-7 Hz power (deg²) | cannot | 3.8 / 23.3 | cannot | 4.1 / 25.5 | 4.8 / 22.3 | 3.8 / 22.3 | 5.8 / 22.6 |
+| **nose p2p, 2.5-7 Hz (deg)** | cannot (no heading) | **3.65** / 8.62 | cannot | 4.17 / 9.35 | 4.18 / 8.54 | 4.24 / 8.55 | 4.46 / 6.55 |
+| heave: vertical accel sd (m/s²) | 29.67 / 46.50 | 19.73 / 33.56 | 30.23 / 48.61 | 22.49 / 33.56 | 19.62 / 33.83 | 19.77 / 37.15 | 23.14 / 42.21 |
+| **heave power, 1-5 Hz (m²/s⁴)** | **433** / 1424 | **132** / 1082 | **433** / 1868 | **172** / 1093 | 115 / 1052 | 175 / 1013 | 256 / 810 |
+| heave dominant frequency | 1 Hz | 1 Hz | 1 Hz | 1 Hz | 1 Hz | 1 Hz | 1 Hz |
+| height over road sd (m), > 150 km/h | cannot (no ray) | **0.036** / 0.079 | cannot | 0.037 / 0.089 | 0.035 / 0.078 | 0.036 / 0.078 | 0.047 / 0.088 |
+| **height over road power, 1-5 Hz (m² × 10⁻⁶)** | cannot | **1283** / 5962 | cannot | 1375 / 7792 | 1186 / 5832 | 1296 / 5991 | 2103 / 6985 |
+| pitch sd on the ground (deg) | 3.15 / 9.91 | 1.94 / 3.50 | 3.79 / 10.22 | 2.30 / 3.51 | 2.08 / 3.49 | 2.08 / 3.46 | 1.83 / 5.10 |
+| roll sd on the ground (deg) | 2.20 / 4.46 | 2.23 / 4.07 | 1.90 / 4.13 | 2.30 / 4.05 | 2.27 / 4.30 | 1.89 / 4.06 | 1.75 / 4.05 |
+
+What the table says, checked unless marked:
+- **The wheel he watches (AC's steer) is not where the AI's jank is.** In 2.5-7 Hz its p2p is 3.9° against his pad's 39°, and it
+  makes no 1° reversals in a typical second. The written 203 is jittery: it moves by 1-3 wheel degrees step to step (t 110.00-110.12
+  in the raw lines: −0.133, −0.126, −0.119, … −0.069, −0.083), 18 reversals of 1° or more a second at 100 Hz. AC's steer follows it as
+  a smooth ramp (−0.129 → −0.098 over the same 0.12 s), so the jitter is filtered out before the wheel.
+- **The nose is where it is.** car18b's nose swings 3.65° p2p in 2.5-7 Hz on the shared stretches, and 3.96° (p90 7.09; 153 blocks)
+  over its whole record (`sm_c18b_all.out`). That is the "nose-swing item" of L, the same on car18, car16 and run 11 (4.18-4.46°
+  on the same stretches). His side has no heading, so his nose cannot be put beside it.
+- **The ride.** The heave's dominant frequency is 1 Hz on every side: the road's rises and dips taken at 300-450 km/h. In 1-5 Hz,
+  car18b's heave power is under his: 132 against 433 on the same stretches, and 172 against 433 at the same speed. The height over
+  the road reads 0.036 m on car18b, about as car18 and car16 (0.035-0.036), below run 11's 0.047 on the same stretches. B's
+  oval reference was 0.006 (`p-l292-run6-jackride-B`), from a different reader. Read only: the numbers, not the fix.
+
+### 11.6 The bar for car17's rebase: the nose number
+
+- **On `smooth706.js` (st rule): car18b reads 3.96° p50 (p90 7.09, 153 blocks) over its whole record, 3.65° (8.62, 59 blocks) on the
+  stretches his files cover.**
+- **Run 11, on the same reader, reads 3.40° (p90 6.96, 466 blocks).** B's figure is 3.24° (p90 5.45, 148 blocks), from B's `band.js`
+  (sha256 df8f90710ef8e7a3). **That file is not on D, and I did not reproduce its figure.** I tried four ground rules on run 11 (the
+  outputs are not kept; the commands are `node smooth706.js ai <run 11 rec> $PR <rule>`):
+
+| rule | p50 | p90 | blocks |
+|---|---|---|---|
+| all four lk over 0 | 4.48 | 9.68 | 230 |
+| lk and suspension | 4.29 | 9.92 | 205 |
+| no ground test | 4.10 | 8.10 | 717 |
+| the ground ray and suspension | 3.40 | 8.37 | 463 |
+| suspension (the rule used) | 3.40 | 6.96 | 466 |
+
+  The rule used is the closest median, not a match. inferred: band.js keeps blocks by a test its text does not state.
+- **So C should register car17 against a figure on one reader.** Either car18b's 3.96° and run 11's 3.40° on `smooth706.js`, or both
+  re-read with B's band.js on L. Mixing B's 3.24° with this reader's numbers would compare two instruments.
+
+### 11.7 Evidence (sha256, first 16)
+
+| file | sha256 |
+|---|---|
+| `card_c18b.out` | 76acbc593adf8d06 |
+| `b_c18b.out` | 8940cb8aeee881bc |
+| `ro_c18b.out` | e3e4ff795e5d7b42 |
+| `land42_c18b.out` | 17e2fb5bca8bd351 |
+| `trace42_c18b.out` | d89af171b88f48a1 |
+| `c12_c18b.out` | 97de6ef72586fd0f |
+| `sign42_c18b.out` | 7a17db6bef90d781 |
+| `h1_c18b.out` | a2707c1429ce69fb |
+| `why706.js` | df68f77eeb8a84fc |
+| `why_c18b_p1.out` | 03bc60e2f82e6da4 |
+| `why_stuck.out` | f02ca9e1c9e0be1f |
+| `smooth706.js` | 280d1e6a9c061d53 |
+| `rows_shared.txt` | 62e695e8ea6f448c |
+| `sm_his.out` | 3793f1ed72e90467 |
+| `sm_c18b.out` | 109a0de5a90dc509 |
+| `sm_his_k.out` | 500872f7036f6abc |
+| `sm_c18b_k.out` | 91b30060e540820d |
+| `sm_c18.out` | a42f094b7a31a631 |
+| `sm_tth.out` | ea480df28d607619 |
+| `sm_run11.out` | 2903aab5fd2e279c |
+| `sm_run11_all.out` | a806acaa4823d615 |
+| `sm_c18b_all.out` | 64e33a36770f0ebf |
+| `sm_his_all.out` | 7bf68e7da5c6b83c |
+
+`why706.js` and `smooth706.js` read B's `rec706.js` from B's readers folder beside this one, as `row46.js` does (§5.1), or from the path in `B706`. B's `sign42.js`, `runout18.js`, `gap18.js`, `land42.js` and `trace42.js` are B's, in `p-d706-landing-B_2026-12-07_evidence` (the car18 pair in its `car18/`), run as their usage gives them.
+
+**In one line:** car18b ran as registered. It landed clean and level both times, then slid at +0.665 s as the recovery's steer came
+back. That is the over-correction he saw: the yaw leads the slip, the slide goes the steer's way, and the counter-steer throws it off
+the road at the bank. It got stuck below the road as car18 did. E's pass 1 was no crash: the driver read a 1.2 s hole in its own steps
+as a teleport. The ride in the record is no bumpier than his, so the bumpiness he saw is the camera. The jank is the nose's 2.5-7 Hz
+swing, about 3.7-4.0°, which becomes car17's bar.
+
+NEXT: librarian reads §10-11 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; C registers car17 against §11.6's nose figure, on one reader, when the librarian rules

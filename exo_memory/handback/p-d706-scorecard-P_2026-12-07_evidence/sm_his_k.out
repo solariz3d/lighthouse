@@ -1,0 +1,12 @@
+# smooth706 his jump_practice; ground rule air flag 0; rows 100-199.999,200-299.999,300-399.999,400-499.999,1500-1599.999,1600-1699.999,1700-1799.999,1900-1999.999,3600-3699.999,3700-3799.999,3800-3899.999,4000-4099.999,4100-4199.999,4400-4499.999,4700-4799.999,4800-4899.999,4900-4999.999,5100-5199.999,5200-5299.999; km/h 250-420; 39 blocks of 1 s
+measure                                            p50       p90
+block middles, rows 169-5227
+km/h, block median                                 315       390   (39 blocks)
+steer reversals per s (AC steer, wheel deg)        1.0       3.0   (39 blocks)
+steer band power (deg^2)                         113.0     240.1   (39 blocks)
+steer band p2p (wheel deg)                        43.9      64.3   (39 blocks)
+heave: vertical accel sd (m/s2)                  30.23     48.61   (39 blocks)
+heave: vertical accel power 1-5 Hz (m2/s4)      433.09   1868.14   (39 blocks)
+heave: dominant frequency (summed spectra)         1 Hz  (1 Hz bins, 1-20 Hz; 39 blocks)
+pitch sd, detrended (deg)                         3.79     10.22   (39 blocks)
+roll sd, detrended (deg)                          1.90      4.13   (39 blocks)

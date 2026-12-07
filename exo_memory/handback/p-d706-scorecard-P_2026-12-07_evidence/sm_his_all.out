@@ -1,0 +1,11 @@
+# smooth706 his jump_practice; ground rule air flag 0; rows all; 151 blocks of 1 s
+measure                                            p50       p90
+block middles, rows 169-9001
+steer reversals per s (AC steer, wheel deg)        1.0       3.0   (151 blocks)
+steer band power (deg^2)                          72.9     218.0   (151 blocks)
+steer band p2p (wheel deg)                        31.9      60.9   (151 blocks)
+heave: vertical accel sd (m/s2)                  20.08     38.46   (151 blocks)
+heave: vertical accel power 1-5 Hz (m2/s4)      193.98    823.56   (151 blocks)
+heave: dominant frequency (summed spectra)         1 Hz  (1 Hz bins, 1-20 Hz; 151 blocks)
+pitch sd, detrended (deg)                         2.72      6.43   (151 blocks)
+roll sd, detrended (deg)                          1.96      4.10   (151 blocks)

@@ -1,0 +1,13 @@
+run      pass  t td     row     km/h   206 m  roll  mode | slip +0.4  first>15  max|203|  brake | max slip 2.0 at  | F-a F-b
+car18b      1   144.443  5510.4    453   -0.40   12.2    1 |      -0.9    never     0.000   0.00 |     91.6  2.00   |   -    -  
+car18b      2   224.403  5507.7    455   -0.42   11.6    1 |      -0.8    never     0.000   0.00 |     48.1  1.58   |   -    -  
+
+|206| >= 1.5 m at touchdown                    0 passes, 0 past 15 deg by +0.4 s
+|206| 0.7-1.5 m                                0 passes, 0 past 15 deg by +0.4 s
+|206| <= 0.7 m                                 2 passes, 0 past 15 deg by +0.4 s
+|206| <= 0.7 m and |roll| <= 13 deg (F-b set)   2 passes, 0 past 15 deg by +0.4 s
+|roll| > 13 deg at touchdown                   0 passes, 0 past 15 deg by +0.4 s
+|roll| <= 13 deg                               2 passes, 0 past 15 deg by +0.4 s
+|206| >= 1.5 m and max|203| <= 0.05 (F-a set)   0 passes, 0 past 15 deg by +0.4 s
+
+F-a fires on 0 of 2 passes; F-b fires on 0 of 2
