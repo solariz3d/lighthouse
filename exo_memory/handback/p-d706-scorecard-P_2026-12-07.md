@@ -1269,4 +1269,102 @@ At 250-420 km/h on the shared stretches (`sm_c19e_k.out`, 43 blocks; car19d's `s
 
 The track's files are read in place, read-only.
 
-NEXT: librarian reads §16 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair decides what the window does about the 18-23° slide at row 5735-5739, from which car19d left the road and car19e spun, when the librarian has read §16
+## 17. car20r scored (the chair's 11:49:32Z and 11:54:02Z orders): car16 again, 2 clean and 2 bad, split by the lip yaw on 4 of 4
+
+**In one line:**
+- **The bar:** on the road through row 5900 on 2 of 4 passes.
+- **The scored slip row:** scores no pass. Passes 2 and 3 were clean (max |slip| 11.6° and 12.0° to row 5800) but touched down at
+  13.1° and 13.3° of roll, so they fall outside the registered gate (under 13°). The two bad passes are far outside it: 1.8 m and
+  19-20°.
+- **A's prediction** (clean where |lip yaw| < 10°/s, bad where ≥ 10°/s) **held on 4 of 4**.
+- **B's named risk occurred once:** car16's 20 m put-back rule read a 1.54 s record hole on lap 2 as a put-back, and the car went
+  off the road at row ~2233.
+
+The record is `e-d706\p1\car20r\rec`: t 0-480.004.
+- acs.exe ran 11:54:48Z-12:02:59Z (491.6 s, exit 0). The restore is E's to report.
+- The record ends at E's 480 s cap, in a fifth flight (row 5338, mode 4). There is no touchdown, so that flight is not scored.
+- The car: B's tree (B §14), checked 121 of 121 against `car20r.sha`. Its script is car16's (3bfde48d814136c4) plus B's 8 added
+  lines, and nothing else (diff read whole).
+
+### 17.1 The rows, per pass (`score20r.js`, new; `lip.js`, A's, sha256 0880060cb6d73920, run unchanged)
+
+`score20r.js` is §16's `score19e.js` plus the gate: |206| ≤ 1.0 m (land42's measure) and roll under 13° at the touchdown frame. Its
+lip yaw is A's tumble window (touchdown −1.45 to −1.30 s, the record's heading). Checked on car16's record (`score20r_tth.out`): it
+gives −12.1, −7.3 and −8.2°/s, against A's −12.3, −7.4 and −8.3 (A's §2.1 read the heading from the wheel axles).
+
+| pass | lip yaw, yawL / yawT (°/s) | touchdown 206 (m) / roll | the gate | bar: through row 5900 | max \|slip\| to 5800 (first >15°) | A's outcome | A's prediction |
+|---|---|---|---|---|---|---|---|
+| 1 (t 73.0) | **−12.2 / −12.8** | **−1.77 / 19.8°** | outside: upstream | **LEFT** at row 5664.5, +1.70 s, 5.97 m left, 214 = 1 | 179.9 (row 5528, +0.20 s) | slide → spin → off | **held** (≥ 10, bad) |
+| 2 (t 200.1) | −7.9 / −7.9 | −0.38 / **13.1°** | outside by 0.1° of roll | **ON** (+4.37 s, 0.01 m off) | **11.6**, never | clean | **held** (< 10, clean) |
+| 3 (t 300.4) | −8.4 / −8.5 | −0.56 / **13.3°** | outside by 0.3° of roll | **ON** (+4.32 s, 0.01 m off) | **12.0**, never | clean | **held** (< 10, clean) |
+| 4 (t 400.8) | **−12.1 / −12.2** | **−1.78 / 19.1°** | outside: upstream | **LEFT** at row 5668.0, +1.74 s, 6.44 m left, 214 = 1 | 180.0 (row 5529, +0.19 s) | slide → spin → off | **held** (≥ 10, bad) |
+
+For A's table, the upstream passes (`lip_c20r.out`, A's columns):
+
+| pass | lip row | lip km/h | lip offset | touchdown row | touchdown offset (206) | roll / pitch | pitch against the deck |
+|---|---|---|---|---|---|---|---|
+| 1 | 5323.0 | 439.1 | 0.17 | 5504.9 | −1.81 (−1.77) | 19.8 / −16.4 | −5.5 |
+| 2 | 5322.8 | 439.0 | 0.16 | 5507.9 | −0.35 (−0.38) | 13.1 / −16.7 | −5.4 |
+| 3 | 5323.0 | 439.1 | 0.17 | 5508.1 | −0.53 (−0.56) | 13.3 / −16.7 | −5.6 |
+| 4 | 5322.9 | 439.1 | 0.17 | 5506.0 | −1.80 (−1.78) | 19.1 / −16.6 | −5.4 |
+
+- **The split is bimodal, as A found.** The lip yaw is −12.1 to −12.2 or −7.9 to −8.4°/s, and nothing falls between. Each high-yaw
+  pass touched down at 1.8 m and 19-20°; each low one at 0.35-0.56 m and 13.1-13.3°.
+- The lip itself is the same on all four: row 5323, 439 km/h, 0.16-0.17 m off. The jack released 0.047-0.048 s before the lip after
+  1.11 s held, on the CSP's lines.
+- **car20r is car16 again.** car16 on TH (`score20r_tth.out`): −12.1 bad, −7.3 and −8.2 clean, with clean max |slip| 12.1° and 11.2°.
+  car20r: 2 bad and 2 clean, the same way round.
+
+**A's falsifier, scored as written** (p-d706-lip-A, bcd022fc7):
+- **A low-group pass sliding past 15° before row 5800:** none. The low group is |lip yaw| ≤ 8.1°/s within 0.6 m and 13°.
+  - Pass 2 has yaw 7.9 and 0.38 m but roll 13.1°, so as written it is outside A's low group too.
+  - Pass 3 (8.4°/s) is outside it by its yaw.
+  - Both stayed within 12.0°.
+- **A high-group pass (≥ 11.2°/s) staying within 15° to row 5800:** none. Both high passes passed 15° at +0.19-0.20 s.
+- **A yaw between the groups (−9 to −10.5°/s):** none.
+- So A's falsifier is not met, and the prediction holds on 4 of 4.
+
+**B's unwelcome outcome** (an inside-gate pass sliding past 15° before row 5800) is not met, because no pass is inside the gate.
+
+inferred: the gate's 13° sits 0.1-0.3° under car20r's clean touchdowns. car16's clean passes touched down at 12.1° and 11.1°,
+and car19e's pass 2 at 12.98° (A). A 14° gate would score passes 2 and 3 green. That is the
+librarian's or the chair's call, not mine; I scored the row as registered.
+
+### 17.2 The put-backs, and the named risk (checked; CSP log, `ov_c20r.out`)
+
+**Passes 1 and 4.** Stuck at rows 5778 and 5772: "its road is 40 m (35 m) above the car". Each was put back to the box with the
+counter rising: 943 m and 941 m.
+
+**Lap 2, between passes 1 and 2, B's named risk:**
+1. The record has one hole, t 116.168 → 117.712 (1.54 s, no frames; checked over the whole record, no other gap over 0.25 s).
+   Across it, the script's row (205) goes 2079 → 2080 while the car's placed row reaches 2207, and the speed goes 259 → 349 km/h.
+   inferred: the game or the script stalled 1.5 s while the car ran on, about 125 m at that speed.
+2. car16's rule read the step as a put-back: "put back by the game at row 2207 (moved 125 m, reset counter unchanged)".
+3. The car went into the box's settle mode (209 = 5, 203 = 0) at 336 km/h. CSP: "not settled after 2.00 s (… 11.7 km/h, roll rate
+   104, yaw rate −89 …); holding".
+4. It left the road at row ~2233 and was about 8 m below the road by t 122. The game put it back to the box (407 m, the counter rose).
+
+This is the car18b pass 1 kind that B named. It cost lap 2 before the jump: pass 2 came 127 s after pass 1, where the other laps' passes
+are 100 s apart.
+
+**The clear (car19e's lines):**
+- There is no "cleared by the put-back" line. Each recovery had already ended, at 2.00-2.17 s ("ended at row 5696 / 5708 / 5708 /
+  5701"), before the stuck or the put-back.
+- 214 was 1 only inside the four windows (checked over the whole record: t 73.002-75.064, 200.095-202.091, 300.363-302.356,
+  400.752-402.910). `score20r.js` counts 2 frames before pass 2's touchdown: those are the window itself, which opens 8 ms before
+  touchdown.
+
+### 17.3 Evidence (in `p-d706-scorecard-P_2026-12-07_evidence/`)
+
+- `score20r.js` (sha256 in the commit); `score20r_c20r.out`, `score20r_tth.out` (car16), `score20r_c19e.out`.
+- `lip_c20r.out`: A's `lip.js` (0880060cb6d73920, in `a-d706\lip`, run from there unchanged:
+  `node lip.js car20r <rec> <the TH profile csv>`). Its car16 check reproduces A's table: −11.9 / −7.6 / −8.1 yawL.
+- `ov_c20r.out` (`ov706.js … 0 481 1.0`). The record's gaps were read with a one-off node read of the A lines' `t`, not kept.
+
+car19e through the same gate (`score20r_c19e.out`), for the record: its touchdowns were +2.73 m at −1.4°, −0.56 m at 13.0° (inside),
+and −1.70 m at 18.9°, with lip yaw +0.7, −8.1 and −12.0°/s. All three spun the same way at rows 5755-5787 (§16). On car19e, the
+inside pass is RED by the slip row (first over 15° at row 5729): the spin there is the run-out's, whatever the touchdown.
+
+The track's files are read in place, read-only.
+
+NEXT: librarian reads §17 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; P scores car19f with car20r beside it as the control when E files car19f's record
