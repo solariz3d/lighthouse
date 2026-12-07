@@ -859,4 +859,155 @@ substance.
 
 Commands, in `C:consonance-scratchp-d706` (`PR` the TH profile l302): `node wide706.js <car19 rec> $PR 3.0 0.1` and the same on `tth/rec` (car16); the rows as in §10-11 (`card706.js`, B's `flt`, `hdg075`, `rollbank score`, `touches`, `row46.js`, `runout18` and `gap18`, `land42`, `trace42 <prof> <rec> 2.0 0.1`, `sign42`, `c12.js`, `h1.js <rec> 74.761 164.047`); the nose and ride as §11.5 with `smooth706.js` at 9654c72c1. `wide706.js` reads B's `rec706.js` as `row46.js` does, or from `B706`.
 
-NEXT: librarian reads §13 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; B rules on §13.3 (which of §11's two readings car19 met) when the librarian routes it; P scores car19c the same way when E posts its record
+## 14. car19c's two exits (the chair's 10:53:55Z order): both leave at the start of the left kerb's gap, rows 3103-3156
+
+car19c ran before the chair's withdrawal reached E (E, 04:46-04:51; the restore read SAME, the track BYTE-EQUAL). His eyes, 04:50:
+"it never reached the jump, and drove off where the kerb comes and goes". The record is `e-d706\p1\car19c\rec`, with
+`car19c-csp.log` beside it.
+
+**The rows the order names are where the car came to rest, not where it left.** The CSP log has:
+- "stuck (off the line) at row 3261; … its road is 73 m above the car";
+- "stuck (no ground) at row 4252; … its road is 53 m above the car".
+
+Both departures are earlier, at the same place on the two laps:
+- **Lap 1:** last wheel loaded at t 47.462. Over air at **t 47.466, row 3140.5, 280 km/h**.
+- **Lap 2:** last wheel loaded at t 109.900. Over air at **t 109.903, row 3142.2, 279 km/h**.
+- "Over air" means no `1ROAD` surface within 3 m below the car's centre and no wheel loaded.
+
+What happened after each departure:
+- **Lap 1** came down at t 49.8 on the paved pit area, a `1ROAD` surface in another of the track's model files, 22 m below rows
+  3189-3232. It moved about on it for 8 s, then dropped off its edge at about t 58. It was 98 m below the line by t 62, when the
+  CSP logged the stuck at row 3261.
+- **Lap 2** fell straight to the ground. Rows 4252-4262 are only the line passing overhead where it landed.
+
+**The reader is new: `exit706.js`.** It reads the road from the track's own physics meshes, in place and read-only, with A's
+`kn5.cjs` (`lines-l302/tools/A`).
+- The meshes are every `1ROAD_*` mesh in all five model files the layout loads. `1ROAD_KERB_L` and `1ROAD_KERB_R` are the kerbs;
+  the rest is the deck.
+- **The cross-section:** at each row it walks out from the line point along the line's left normal and back the other way, every
+  0.05 m. At each step it keeps the upward-facing `1ROAD` triangle nearest the line's height. The road's edge is where that runs out.
+- **Left** is `cross(up, t)`, which car17's `interceptSteer` calls "n-hat its left". Three things agree on the side: the kerb meshes
+  on that side are named `_L`, and the car's FL and RL wheels lost their load first (AC's wheel order).
+- **"car16's law"** is car19's `profileSteer` without the intercept (script :851-913): two aim points, the PID with
+  kP = clamp(|d|/2, 1, 4) and kD 0.1, the pull 0.065 per m, and the bank feed-forward. It is computed in the car's plane, with up
+  taken as the road's normal under the car.
+  - **Checked against car19's own record**, where that law wrote 203. The gap between the two (`law16_check_c19.out`):
+    p50 0.007, p90 0.026, max 0.069 over t 46-52 (rows 2850-3410, 2370 frames); p50 0.007 / p90 0.026 over t 135-141; p50 0.010 /
+    p90 0.031 / max 0.21 over t 20-45.
+  - Where no road lies under the car, up falls back to vertical; the table marks those frames with bank 0.
+
+### 14.1 The two exits, offset to the line and to the road edge (checked)
+
+| | lap 1 | lap 2 |
+|---|---|---|
+| left wheels unloaded (FL, then RL) | t 47.027 and 47.069, rows ~3101-3104 | t 109.434 and 109.474, rows ~3101-3104 |
+| all four unloaded first | t 47.152 (event "takeoff" 47.146), row ~3112 | t 109.597 (takeoff 109.563) |
+| over air (no road under the centre) | t 47.466, row 3140.5, 280 km/h | t 109.903, row 3142.2, 279 km/h |
+| **offset to the line there** | **+4.77 m (left)** | **+4.92 m (left)** |
+| **the road's left edge there** | 4.82 m from the line: **the car's centre is at the edge**, half the car over it | 4.97 m: at the edge |
+| the road's right edge there | 13.33 m | 13.18 m |
+| speed into the gap → over air | 365 → 280 km/h | 365 → 279 km/h |
+| at row 3096-3098 (0.5 s before), on the kerb | +2.25 m, edge 4.37 m, margin 2.13 m, kerb under the car (1.60-4.40) | +2.30 m, edge 4.52 m, margin 2.23 m |
+| at row 3106-3108 (0.4 s before), first rows of the gap | **+2.42 m, edge 2.32 m, margin −0.10 m** | **+2.41 m, edge 2.47 m, margin +0.07 m** |
+
+**car19 and car16 on the same rows** (car16's law, in its own record), 4-wheel frames at 0.05 s:
+- over rows 2850-3160, at most 0.73 m off the line (car19) and 0.77 m (car16);
+- over rows 3095-3145, at most **0.33 m** left (both).
+
+car19c on the same rows: up to 4.72 m off the line, 2.41 m of it to the left.
+
+### 14.2 The kerb's gaps there (checked; `gap_3100.out`, every 4 rows; `exit_c19c.out`, every row)
+
+Rows are 1 m of the line here (s_m 3103 at row 3103). The left side, from row 2941:
+
+| rows | left kerb | its width | the road's left edge from the line | right edge |
+|---|---|---|---|---|
+| 2941-2996 | KERB_L, with one-row breaks at 2953, 2973 and 2996 (inferred: seams between kerb pieces) | 0.05-1.85 m | 2.2-4.4 m | 12.3-13.2 m |
+| 2997-3102 | KERB_L | 1.80-2.85 m | 3.4-4.8 m (the kerb's outer edge) | 12.1-16.2 m |
+| **3103-3156** | **none: 54 m with no kerb** | — | **2.32 m at 3106**, widening to 6.0 m at 3154 | 15.7 → 12.0 m |
+| 3157-3288 | KERB_L | 2.00-2.95 m | 8.9-15.5 m | 2.4-11.6 m |
+
+**The gap's first row is where the edge steps in.**
+- At row 3102 the kerb's outer edge, the road's edge, is 4.80 m left of the line. At row 3106 the deck's own edge is 2.32 m from it,
+  with nothing outboard: 2.5 m of road gone at once.
+- No other model's `1ROAD` surface fills the gap at the road's height. I re-ran it with all five files.
+- No kerb on the right side, rows 3086-3170.
+
+At rows 3261 and 4252, where the car came to rest, the road overhead is not where it left:
+- the left kerb is continuous at row 3261 (3157-3288);
+- the car was never on the road near row 4252.
+
+### 14.3 What car17's intercept wrote against what car16's law would have (lap 1; lap 2 below the table)
+
+203's sign: − steers left (toward the line when the car is right of it), + steers right. The law reproduces car19's 203 in sign and
+size, as above.
+
+| +s | row | line m | edge m / margin | intercept's 203 (recorded) | car16's law (from this state) | its bank feed-forward |
+|---|---|---|---|---|---|---|
+| −2.5 | 2912 | **−4.59** (right) | 3.52 / 8.12 | **+0.136** | **−0.852** (full lock left, plus the bank's +0.15) | +0.148 |
+| −1.5 | 3006 | −2.70 | 4.72 / 7.42 | +0.118 | −0.764 | +0.152 |
+| −1.0 | 3049 | +0.20 (crossing) | 3.97 / 3.77 | +0.059 | +0.165 | +0.049 |
+| −0.7 | 3077 | +1.45 | 3.42 / 1.98 | +0.107 | +0.280 | +0.004 |
+| −0.5 | 3096 | +2.25 (on the kerb) | 4.37 / 2.13 | **+0.022** | **+0.253** | −0.005 |
+| −0.4 | 3106 | +2.42 (gap) | **2.32 / −0.10** | **+0.018** | **+0.360** | 0.000 |
+| −0.3 | 3116 | +2.59 | 2.97 / 0.39 | +0.049 | +0.360 | −0.004 |
+| −0.2 | 3125 | +3.20 | 3.57 / 0.37 | +0.057 | +0.579 | 0.000 |
+| −0.1 | 3133 | +4.00 | 4.32 / 0.33 | +0.068 | +0.938 | +0.004 |
+| 0.0 | 3140.5 | +4.77 | 4.82 / 0.06 | +0.313 | +1.008 | +0.008 |
+
+Lap 2 at the same steps: line m −4.64, −2.58, +0.31, +1.57, +2.30, +2.41, +2.69, +3.36, +4.17, +4.92; the intercept's 203 +0.135,
++0.117, +0.057, +0.099, +0.015, +0.063, +0.050, +0.234, +0.186, +0.320; car16's law −0.836, −0.742, +0.142, +0.280, +0.264, +0.229,
++0.393, +0.638, +1.004, +1.009.
+
+**Before the line (−2.5 to −1.2 s, rows 2912-3030).** The car was 4.6-1.1 m to the right of the line, travelling parallel to the line and
+then up to 4° toward it, with its body yawed 17-24° right (the crab of C §1's drift loop, aimed at the line's turn).
+- The intercept wrote +0.08 to +0.15. That is about the bank's own turn: car16's law's feed-forward there is +0.12 to +0.20.
+- So it let a miss of up to 4.7 m stand while the course closed. It aims to meet the line D = max(20, V × 0.6) ≈ 50-60 m on, not to
+  bring the car back to it.
+- car16's law, from the same state, asks full lock toward the line (−0.85 with the feed-forward).
+
+**Through the line and onto the kerb (−1.0 to −0.5 s).**
+- The car crossed the line at about row 3045 and went on left: +2.25 m by row 3096, on the kerb's inner half.
+- The intercept wrote +0.02 to +0.11 against car16's law's +0.17 to +0.28.
+
+**Into the gap (−0.4 s to the departure).**
+- At row 3103 the kerb ends and the edge steps in to 2.3 m. The car's centre, at +2.42 m, is at the edge, and its left wheels are
+  over it: FL and RL unloaded at rows ~3101-3104.
+- Over the next 0.4 s the intercept wrote +0.02 to +0.07 (lap 2: +0.05 to +0.23). car16's law, from the same states, asks +0.36 to +0.94
+  (lap 2: +0.23 to +1.00). Then it was +0.31 against +1.0 as the car left at row 3140.
+- The car's travel turned further left, from about +1.5° to +6° against the line. It lost 85 km/h and went over the edge, 37 m into
+  the gap.
+
+**The caveat, read only:** "car16's law" is that law's answer to car19c's state, frame by frame. It is not what car16 would have done
+over the run. car16's own law never put the car there: car19 and car16 stayed within 0.33 m on these rows.
+
+**In one line:** car19c left on both laps where his eyes say. Before the line, the intercept let the car run 4.7 m right of the line
+and wrote only the bank's turn. The car crossed and ran 2.4 m left, onto the kerb. At row 3103 the kerb stops and the road's edge
+steps in to 2.3 m, so the car's left wheels were over the edge. The intercept's steer back stayed at 0.02-0.07 (lap 2: 0.05-0.23)
+while car16's law, from the same states, asks 0.25-1.0. The car went off the left edge at row 3140-3142, 37-39 m into the 54 m gap, at 280 km/h.
+
+inferred, for car19d's read: at the gap's first rows the line runs 2.3-2.6 m from the deck's edge, so a car 2 m or more left of
+the line there has its left wheels over it. car16's law came no closer than about 2.0 m to it (0.33 m left at most). The registered "turns in before row 5655" cannot be scored on a run that never
+reaches the jump. The first thing car19d's record must show is that it passes rows 3100-3160 within about 1 m of the line.
+
+### 14.4 Evidence (sha256, first 16)
+
+| file | sha256 |
+|---|---|
+| `exit706.js` | 3068d0e6ce9300b6 |
+| `ov706.js` | 5f4a888f85d1f66d |
+| `exit_c19c.out` | 48b794619216cdba |
+| `gap_3100.out` | 44e910b2eb74d51f |
+| `law16_check_c19.out` | 3b12cb66e2a6cf1e |
+| `ov_c19c.out` | c874e3647b854586 |
+| A's `kn5.cjs` (lines-l302/tools/A, not copied) | 909b2dcb0c300867 |
+
+Commands, in `C:consonance-scratchp-d706`, with `B706` as `row46.js`, `KN5` the path of `kn5.cjs`, and `K` the five model files the layout loads, comma-separated:
+- `node exit706.js <car19c rec> $PR $K 45:48.6 108:111.5`;
+- `SECTIONS=3086:3170:4 node exit706.js x $PR $K 0:1`;
+- `VALIDATE=46:52` (and `135:141`, `20:45`) `node exit706.js <car19 rec> $PR $K 0:1`;
+- `node ov706.js <rec> $PR 0 125 1.0`, and at 0.05 s for the offsets over rows 2850-3160.
+
+The track's files are read in place, read-only.
+
+NEXT: librarian reads §14 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; P scores car19d (R10, turns in before row 5655, the 15° falsifier to +0.7 s, nose p50 ≤ 2.62°, row 5733 named, and rows 3100-3160 within about 1 m of the line) when E posts its record

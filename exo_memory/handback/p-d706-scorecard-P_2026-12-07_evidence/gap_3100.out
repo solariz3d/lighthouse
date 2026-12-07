@@ -1,0 +1,23 @@
+row    left edge  left kerb             right edge  right kerb
+3086        3.77  KERB_L 1.30-3.80           16.18  no kerb
+3090        3.97  KERB_L 1.50-4.00           16.18  no kerb
+3094        4.22  KERB_L 1.70-4.25           16.08  no kerb
+3098        4.52  KERB_L 1.90-4.55           15.98  no kerb
+3102        4.77  KERB_L 1.95-4.80           15.88  no kerb
+3106        2.32  no kerb                    15.73  no kerb
+3110        2.57  no kerb                    15.53  no kerb
+3114        2.97  no kerb                    15.33  no kerb
+3118        3.12  no kerb                    15.08  no kerb
+3122        3.37  no kerb                    14.83  no kerb
+3126        3.67  no kerb                    14.53  no kerb
+3130        4.12  no kerb                    14.23  no kerb
+3134        4.27  no kerb                    13.93  no kerb
+3138        4.62  no kerb                    13.58  no kerb
+3142        4.92  no kerb                    13.23  no kerb
+3146        5.27  no kerb                    12.83  no kerb
+3150        5.67  no kerb                    12.38  no kerb
+3154        6.02  no kerb                    11.98  no kerb
+3158        9.02  KERB_L 6.45-9.05           11.48  no kerb
+3162        9.37  KERB_L 6.85-9.40           10.98  no kerb
+3166        9.78  KERB_L 7.30-9.80           10.48  no kerb
+3170       10.18  KERB_L 7.75-10.20           9.93  no kerb
