@@ -1,0 +1,26 @@
+    else
+      self.driftMode = (self.entry and self.entry[i]) and 1 or 0
+    end
+    -- (L293, r8) the landing recovery: the line law's steer, capped and rate-limited for LAND_REC_S, then rejoined (the lip keeps its own)
+    local r = self.landRec
+    if r and lipSteer then self.landRec, r = nil, nil end
+    if r then
+      r.t = r.t + dt
+      local inWin = r.t <= LAND_REC_S
+      local want = inWin and math.clamp(steer, -LAND_STEER_CAP, LAND_STEER_CAP) or steer
+      local step = (inWin and LAND_STEER_RATE or LAND_STEER_RATE_OUT) * dt
+      r.out = r.out + math.clamp(want - r.out, -step, step)
+      if not inWin and math.abs(steer - r.out) <= step then
+        self.landRec = nil
+        ac.log(string.format('T-180 local AI: landing recovery from row %d ended at row %d after %.2f s', r.row, i, r.t))
+      else
+        steer = r.out
+      end
+    end
+    self.pubMode = 1
+    gas, brake = self:profilePedals(target, floor, dt)
+    self.groundGas, self.groundBrake = gas, brake
+  end
+
+  -- mid-run, never cut the gas for a gear; log a spell out of the requested gear with gas, once per spell
+  if Data.gear ~= OWNED_GEAR and gas > 0.05 then
