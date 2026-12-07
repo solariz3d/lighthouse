@@ -1,0 +1,4 @@
+base car22 (tree sha256 e649c8ecb52a887c..., list rebuilt byte-equal); arm hold; 7 edits
+  script_opponent.lua: 51671a6792e1778c
+  against car22: 1 file changed (script_opponent.lua), 0 added, 0 removed
+car22b-hold: 125 files; tree sha256 bf76b7a42478f4026eb1e8e9202c1fce7e8345b1f02c4b71ac2970c4bfeded2d
