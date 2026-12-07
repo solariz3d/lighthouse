@@ -701,4 +701,162 @@ B's car19 (list 8e86da1f…, script 9b2408d561f501b5). Read only; no AC. **No bl
 rear drift loop, which aims at the intercept target from the first ground step. The bar is scorable on E's record format with a thin
 margin over 100 blocks. Car 0 is untouched. No blocker.
 
-NEXT: E runs car19c after car19 and lets it go its length; P scores car19 when its record closes (§13); librarian reads §12 of handback/p-d706-scorecard-P_2026-12-07.md when P rings
+## 13. car19 scored (the chair's 10:40:25Z order, job 2): it lands smooth, then runs wide where the line bends during the hold
+
+The registration is B's `handback/p-d706-zone-B_2026-12-07.md` §11 (3d46f775b; unchanged at 22a09516c): R10 to row 5655 and on to
+5700, the hold, his hand-back rate, rows 4 and 5, the put-back. The chair adds: row 8 at the bank, the steer and ride numbers, and
+smooth706's nose. His eyes, 04:39: "lands smooth but doesn't aim left into the banking for the next right turn".
+
+The record is `e-d706\p1\car19\rec` (rec_0034 last; 170.04 s; `H car0 parked`), with E's CSP log copy `car19-csp.log`. The readers
+are §10-11's, plus a new one of mine, `wide706.js` (evidence folder). It reads where the car is against the line's own turn:
+- **One sign for the whole run-out:** the direction of the bend from row 5650 to 5800, which turns 79.8°. So no handedness is
+  assumed.
+  - `in m` is the car's offset from the line: + toward the inside of that bend, − toward its outside.
+  - `nose` is the car's heading less the line's, with the same sign.
+- It also scores B's hold, rate, R10-to-5700 and put-back rows from the every-frame lines.
+
+inferred, from his words: the 79.8° bend from row 5650 is his "next right turn". Rows 5506 to 5600 bend 4.8° the other way. That is
+his "aim left into the banking".
+
+### 13.1 The rows (checked)
+
+| row | bar | pass 1 (t 74.761) | pass 2 (164.047) |
+|---|---|---|---|
+| build: M-st / M-gas / M-rmp / M-214 | as car18b | 0.000 / 1.000-0.000 / 0.003 / 100% | 0.000 / 1.000-0.000 / 0.003 / 100% |
+| **hold** (B §11) | 203 = 0 on every frame to +1.3 s | **green**: 203 first leaves 0 at t1 + 1.298 s (−0.002). wide706 prints 0.002 RED over [t1, t1 + 1.3] for the 2 ms of the driver's own clock against the record's | **green**: first off 0 at t1 + 1.299 s |
+| **his hand-back rate** (B §11) | while 214 = 1, \|Δ203\| over 0.1 s ≤ 0.055 | **green, 0.053**, with the driver steering (209 = 1); see the note | **green, 0.053** |
+| **R10 to 5655** | \|slip\| ≤ 15° | **green, 4.4°** | **green, 3.9°** |
+| **R10 to 5700** (B's extension) | \|slip\| ≤ 15° | **green, 13.5°** | **green, 12.8°** |
+| slip after 5700 (not scored) | | over 15° at +1.637 s, row ~5705; peak **27.6°** at +1.99 s | +1.638 s; **27.1°** at +1.97 s |
+| 1 / 2 / 3 | 0-12 m; 0.25-0.75; ±2° | 4.5 m; 0.38; −1.02 | 6.1 m; 0.34; −1.47 |
+| 4 | ≤ 50 all four unloaded to +2.0 s | **0** green | **0** green |
+| 5 | ≤ 25° roll − road / ≤ 45° roll | **40.6 RED** (at +1.99 s) / 12.8 | **36.7 RED** (+2.00 s) / 10.5 |
+| 6 | 330-450 km/h at +1.5 s | 372.8 | 370.5 |
+| 7 | none over 0.05 s; none all four unloaded | green (the touches at +1.93-2.0 s are single frames, rows 5727-5730) | green |
+| 8 | ≤ 45° off the line at +0.75 s | −4.8 green | −4.8 green |
+| **row 8 at the bank** (the chair) | heading off the line | at the bank entry (row 5657, +1.2 s): nose **+3.1°**, 11.1 m inside; at 5700 (+1.6 s): **−16.9°**; at 5719 (+1.8 s): **−50.7°** | at 5659: +3.4°, 9.3 m inside; at 5701: −17.5°; at 5720: −51.5° |
+| 9 | both lines; held 0.2-0.9 s; factor 0.80-1.00 | both; 0.51 s; 0.957 | both; 0.55 s; 0.941 |
+| **put-back** (B §11) | every put-back line "reset counter rose"; any "not a put-back" line recorded | **green**: one line, "put back by the game at row 9606 (moved 908 m, reset counter rose)"; no "not a put-back" line | the same ("moved 915 m … rose"), after the record's last frame |
+| H1, car 0 | within 1.0 m; nearest | green, 0.01 m; nearest 506.9 m | 507.3 m |
+| off the road | | all four off at **+2.081 s, row 5733.4**, 267 km/h, **5.7 m outside**, nose −76.9° | **+2.049 s, row 5733.2**, 275 km/h, 5.8 m outside |
+| stuck | | 209 = 7 at +4.46 s, row 5764. CSP "stuck (off the line) at row 5768; … its road is 66 m below the car" | +4.44 s, row 5767; "… row 5771 … 66 m below" |
+
+- **The two passes are alike to a tenth of a metre and a degree.** Every figure below is pass 1's, and pass 2's is within the table.
+- **The rate note.** 214 stays 1 to the stuck (+4.46 s), because the recovery never rejoins: the CSP has "landing recovery from row
+  5506 ended at row 83 after 9.14 s". Read over every frame with 214 = 1, the rate is 0.519 at +4.462 s: that is the stuck hold
+  setting the steer to 0 (209 = 7), not the recovery. B's text reads the rate while 214 = 1. I score it with the driver steering
+  (209 = 1), and I give the literal figure here for the librarian's ruling. It changes nothing about where the car went.
+- **`gap18.js` crashes on pass 2**, as on car18b. Here the cause is that 214 is still on when the record ends (+6.0 s). It is shown
+  in `ro_c19.out`, not fixed (it is B's file).
+- **The card:**
+  - C3: 5728 m (row 5734; all four unloaded 4.99 s, 267 km/h: the run-out below);
+  - put-backs: 1 in the record (t 81.822, to row 9606);
+  - stalls: 1; collision events: 414;
+  - front lock: 0 of 24,885;
+  - laps: 0;
+  - jump passes: 2. Each lost only 24-26 km/h in the first second (car18b: 85-86), and max |roll| over 2.0 s was 18.5° and
+    11.7°: no tumble in the window.
+
+### 13.2 Where it runs wide (his 04:39 eyes)
+
+From `wide_c19.out` (every 0.1 s to +3.0 s). car16's clean passes 2 and 3 (`wide_tth.out`) ride the same rows, as the reference:
+
+| +s | row | the line's turn over 20 rows | car19: in m / nose / 203 / slip | car16 pass 2: in m / nose / 203 |
+|---|---|---|---|---|
+| 0.0 | 5507-5509 | 0 | +1.7 / −1.3 / 0 / 3.6 | +0.4 / −2.6 / −0.009 |
+| 0.3 | 5541-5544 | **−2.0** (the left bend, by his words) | +3.0 / +3.0 / **0** / −0.3 | +0.1 / −9.4 / **−0.009, after −0.104 at +0.1** |
+| 0.6 | 5568-5584 | −0.1 to −1.3 | +5.9 / +5.3 / 0 / 0.0 | −0.1 / −1.1 / −0.023 |
+| 1.0 | 5607-5635 | 0 | +9.9 / +3.5 / 0 / −0.1 | +0.1 / −2.3 / +0.006 |
+| 1.2 | 5627-5657 | 0 (the bank entry at 5655) | **+11.1** / +3.1 / 0 / −0.1 | −0.1 / +1.5 / +0.008 |
+| 1.4 | 5648-5678 | +1.1 | +12.2 / +0.6 / **−0.056** / 2.2 | −0.1 / +1.5 / −0.009 |
+| 1.6 | 5669-5699 | +4.4 (the right bend starts) | +12.3 / **−16.9** / −0.155 / 13.2 | 0.0 / −2.1 / −0.024 |
+| 1.8 | 5690-5719 | +8.9 | +7.6 / **−50.7** / **−0.250** / 23.9 | +0.1 / −1.0 / −0.007 |
+| 2.0 | 5710-5731 | +13.1 | −2.1 / −78.8 / −0.172 / **27.5** | 0.0 / +1.6 / **+0.025** |
+| 2.1 | 5719-5734 | +14.7 | **−6.6, all four off** (row 5733-5734) | −0.1 / +3.2 / +0.044 |
+| 2.6-3.0 | car16 to 5762-5791 | +20 to +25 | (off the road) | −1.3 to −2.0 / +6.5 to +12.0 / **+0.11 to +0.13** |
+
+**Where it runs wide: during the hold, from touchdown to row ~5680 (+1.3 s), through the line's left bend (rows 5506-5600, 4.8°).**
+- With 203 held at 0, car19 goes straight through it. Its nose stays 3-5° toward the inside of the coming right bend.
+- It ends **11-12 m off the line on that side by the bank entry** (row 5657, +1.2 s). That is the right side, if the bend is his
+  right turn.
+- car16's recovery steered into the left bend at once (−0.104 at +0.1 s). It kept within **0.5 m** of the line to row 5738, and within 2.0 m to row 5790.
+
+**Then the recovery's steer comes back the wrong way for the bend ahead.** At +1.3 s the line law asks for the line, which is now
+11-12 m to the car's left (the outside of the right bend).
+- 203 moves at 0.5 per s, within B's rate: −0.056 (+1.4), −0.155 (+1.6), −0.25 cap (+1.8 s). That is toward the line,
+  and away from the right bend that starts at row ~5680.
+- The nose swings out with it: −16.9° at row 5699, −50.7° at 5719, −78.8° at 5731.
+- The slip follows it, as on car18 and car18b (B's sign42: "side=steer yes" on both passes). It passes 15° at +1.637 s, just past
+  row 5700, and peaks at 27.6°.
+- The car crosses the line (−2.1 m at +2.0 s) and **leaves the road on the outside of the right bend at row 5733, 5.7 m out, at
+  267 km/h**, with 203 at −0.13.
+- car16 at the same rows steers **+0.11 to +0.13 into the bend**, the opposite sign.
+
+**In his words: it does not aim left into the banking.** The hold keeps the wheel straight through the left bend. Then the correction
+toward the line is a left turn too late. It is taken where the road already turns right, so it carries the car off the outside.
+
+### 13.3 B's unwelcome outcome (§11) and falsifiers
+
+- **"car19 does not slide, but runs wide at the bank entry and leaves the road on the outside, its steer at 0 or under 0.25": MET in
+  substance on both passes, not word for word.**
+  - It is wide at the bank entry: 11-12 m off the line with the steer at 0.
+  - It leaves the road on the outside of the bend with 203 at −0.13, under 0.25.
+  - But the wide side at the bank entry is the inside of the coming bend. The car crosses the line and goes off the outside only
+    after the recovery's steer returns.
+  - And it does slide, 27.6°, though only after row 5700. So R10, as extended, stays green.
+- **The falsifier "slides past 15° before row 5655 on 2 of 3 passes": not met** (4.4° and 3.9°). The hand-back rate is not shown
+  to be the cause.
+- **The falsifier "leaves the road wide at the bank with no slide": not met as worded either.** Both outcomes B named are partly
+  true. The record says the hold is what puts the car 11-12 m off the line, and the rejoin's direction is what takes it off. Which
+  of B's two readings that is, B and the librarian rule.
+- inferred, read only: the hold that fixed the slide in the first 1.3 s is the same hold that keeps the wheel straight through this
+  track's left bend. B's §11 already named it: "the hold is then too long for this bank, however right it is for his body".
+
+### 13.4 The nose and the ride (smooth706.js at 9654c72c1, sha256 280d1e6a…)
+
+| measure (p50 / p90) | car19, whole record | car19, shared stretches | car18b, shared (§11.5) | his, shared |
+|---|---|---|---|---|
+| blocks | 109 | 45 | 59 | 59 |
+| **nose p2p, 2.5-7 Hz (deg)** | **3.98** / 7.09 | 4.03 / 8.31 | 3.65 / 8.62 | cannot |
+| AC steer 2.5-7 Hz p2p (wheel deg) | 4.3 / 10.9 | 4.7 / 12.3 | 3.9 / 12.1 | 39.0 / 61.8 |
+| written 203: reversals per s / band power | 25.0 / 3.7 | 20.0 / 4.3 | 18.0 / 3.8 | cannot |
+| heave power 1-5 Hz (m²/s⁴) | 155 / 1044 | 143 / 1044 | 132 / 1082 | 433 / 1424 |
+| height over road sd (m) | 0.036 / 0.070 | 0.036 / 0.079 | 0.036 / 0.079 | cannot |
+| pitch / roll sd (deg) | 1.73 / 1.65 | 1.87 / 1.97 | 1.94 / 2.23 | 3.15 / 2.20 |
+
+- car19's nose is car18b's (3.98° against 3.96° on the whole record). It changed only the run-out, so the jank is unchanged, as C's
+  §3.1 inferred. car19c's bar stays 2.62°.
+- At 250-420 km/h on the shared stretches (`sm_c19_k.out`, 32 blocks):
+  - car19's heave power is 161 against his 433;
+  - pitch sd 2.33° against his 3.79°;
+  - roll sd 2.41° against his 1.90°.
+  So the record is as §11.5 found: no bumpier than his, apart from roll.
+
+**In one line:** car19 lands smooth and does not slide through the bank entry (R10 green to 5655 and to 5700, rows 4, 6 and 8
+green). But with the wheel held straight for 1.3 s it misses the line's left bend and sits 11-12 m off at the bank entry. The steer
+that then pulls it back toward the line turns it out of the right bend: it slides 27°, crosses the line and leaves the road on the
+outside at row 5733 on both passes, then sticks. Row 5 is red at the end of the window. B's named unwelcome outcome is met in
+substance.
+
+### 13.5 Evidence (sha256, first 16)
+
+| file | sha256 |
+|---|---|
+| `wide706.js` | a37ae61b87b5d4e1 |
+| `wide_c19.out` | 6ade5f3ce45df925 |
+| `wide_tth.out` | c7ee8741b786c481 |
+| `card_c19.out` | 26ed649edc2e2f40 |
+| `b_c19.out` | 787ae832c11f2796 |
+| `ro_c19.out` | 003b80bb2a86d645 |
+| `land42_c19.out` | 417dcfb385cacf41 |
+| `trace42_c19.out` | 12a2f8da548dcf3d |
+| `sign42_c19.out` | 253058bad9a6a9c4 |
+| `c12_c19.out` | ba1934917dd7a28c |
+| `h1_c19.out` | 1119572c60d6d0b6 |
+| `sm_c19_all.out` | 8e4c340e2534b324 |
+| `sm_c19.out` | 9b9989a730c1fbbc |
+| `sm_c19_k.out` | 9ed4c53da8f4e8d3 |
+
+Commands, in `C:consonance-scratchp-d706` (`PR` the TH profile l302): `node wide706.js <car19 rec> $PR 3.0 0.1` and the same on `tth/rec` (car16); the rows as in §10-11 (`card706.js`, B's `flt`, `hdg075`, `rollbank score`, `touches`, `row46.js`, `runout18` and `gap18`, `land42`, `trace42 <prof> <rec> 2.0 0.1`, `sign42`, `c12.js`, `h1.js <rec> 74.761 164.047`); the nose and ride as §11.5 with `smooth706.js` at 9654c72c1. `wide706.js` reads B's `rec706.js` as `row46.js` does, or from `B706`.
+
+NEXT: librarian reads §13 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; B rules on §13.3 (which of §11's two readings car19 met) when the librarian routes it; P scores car19c the same way when E posts its record
