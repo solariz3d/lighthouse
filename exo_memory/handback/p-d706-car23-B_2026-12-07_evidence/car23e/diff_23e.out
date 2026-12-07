@@ -1,0 +1,32 @@
+== diff -r car23e-055 car23e-070
+diff -r car23e-055/<car folder>/data/script_opponent.lua car23e-070/<car folder>/data/script_opponent.lua
+630c630
+< local YAW_FF_SCALE = 0.55           -- the feed-forward's scale: arm x0.55 of the size sweep (section 13)
+---
+> local YAW_FF_SCALE = 0.70           -- the feed-forward's scale: arm x0.70 of the size sweep (section 13)
+== diff -r car23e-070 car23e-085
+diff -r car23e-070/<car folder>/data/script_opponent.lua car23e-085/<car folder>/data/script_opponent.lua
+630c630
+< local YAW_FF_SCALE = 0.70           -- the feed-forward's scale: arm x0.70 of the size sweep (section 13)
+---
+> local YAW_FF_SCALE = 0.85           -- the feed-forward's scale: arm x0.85 of the size sweep (section 13)
+== diff -r car23e-055 car23e-085
+diff -r car23e-055/<car folder>/data/script_opponent.lua car23e-085/<car folder>/data/script_opponent.lua
+630c630
+< local YAW_FF_SCALE = 0.55           -- the feed-forward's scale: arm x0.55 of the size sweep (section 13)
+---
+> local YAW_FF_SCALE = 0.85           -- the feed-forward's scale: arm x0.85 of the size sweep (section 13)
+== diff -r ../../run23d/cars/car23d-000 car23e-070
+diff -r ../../run23d/cars/car23d-000/<car folder>/data/script_opponent.lua car23e-070/<car folder>/data/script_opponent.lua
+627a628,630
+> -- (D706, car23e; lighthouse handback p-d706-car23-B section 13, registered at fa5ef23d9) the feed-forward V kappa_L scaled, at lead 0:
+> -- the three lead arms all missed inside at row 350 (P section 31), so the size is swept; the line part is not scaled
+> local YAW_FF_SCALE = 0.70           -- the feed-forward's scale: arm x0.70 of the size sweep (section 13)
+1233c1236
+<   local kappaL = lineKappaAt(p, i, f + V * YAW_T_LEAD_S, up)
+---
+>   local kappaL = YAW_FF_SCALE * lineKappaAt(p, i, f + V * YAW_T_LEAD_S, up)   -- (D706, car23e) scaled
+1558a1562,1564
+>   end
+>   if YAW_ON then
+>     ac.log(string.format('T-180 local AI (car23e): the feed-forward is scaled x%.2f (the line part is not)', YAW_FF_SCALE))

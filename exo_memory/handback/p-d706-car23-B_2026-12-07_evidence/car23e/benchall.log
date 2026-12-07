@@ -1,0 +1,9 @@
+arm 055 exit 0
+arm 070 exit 0
+arm 085 exit 0
+cross red exit 1
+tree red exit 1
+R0 055 exit 0
+R0 070 exit 0
+R0 085 exit 0
+DONE

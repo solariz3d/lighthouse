@@ -1,0 +1,38 @@
+ok   L23c the car loads as the arm (no script setup values (the setup.ini path)): the (car23) line, none nil; the (car23b) line; the (car23c) line printing the lead 0.00 s; the (car23e) line printing x0.85; no car23 warning: car23 line true, none nil true, car23b line true, car23c and car23e lines true (car23e true), car23 warning false
+ok   L23c the car loads as the arm (his values from ac.getScriptSetupValue): the (car23) line, none nil; the (car23b) line; the (car23c) line printing the lead 0.00 s; the (car23e) line printing x0.85; no car23 warning: car23 line true, none nil true, car23b line true, car23c and car23e lines true (car23e true), car23 warning false
+ok   L23c steps: placed on the line at row 1000, 150 km/h, 333 steps: four finite angles on every step: 333 steps, 333 with four finite angles
+ok   Y1c (a) the feed-forward column = 0.85 x -V kappa / |G(v)| (kappa the bench's circle over +-10 m at V x 0.00 s ahead; to 1e-9, same sign), and (b) the line part = the registered formula on an independent miss (to 1e-9): 2592 placements: feed-forward equal and of the same sign 2592, largest difference 5.55e-17; line part equal 2592, largest difference 5.12e-17; 2452 with the line part acting inside its bound
+ok   Y1c-red the unscaled reference (x 1.00, car23d-000's): the feed-forward disagrees beyond 1e-6 on 90% or more of the placements with |kappa| > 1e-4 (so the row sees the scale): 2592 of 2592 placements with |kappa| > 1e-4 disagree
+ok   Y1c (c) the line part's sign: every straight placement off the line turns toward the line, in car23b's feed-forward's sign: the map: 1099 bend placements, line ahead to cross(up) -> -1, other side -> 1, 0 disagree; 372 placements, 372 toward, 0 away
+ok   Y1c (c)-red the line part's sign flipped: every placement turns away (so (c) can fire): 372 placements, 0 toward, 372 away
+ok   Y2 the line part is A_LINE / V where it binds (to 1e-9) and never over it: 1080 placements; binding 93; over the bound 0; largest |line part| - A/V where binding 2.78e-17 rad/s
+ok   Y2 held 3 s at a 10 m miss: I never grows while the bound binds its way; I's share |I| V within half the bound; at a 1 m miss (free) I grows, within half the bound: 10 m: steps binding 831 of 1000, steps I grew while binding 0, largest share 0.145 of the bound; 1 m: steps binding 0, I moved true, largest share 0.040
+ok   Y2-red the hold removed: I grows while the bound binds (so Y2 can fire): 10 m: steps I grew while binding 415 of 831
+     Y3 model: rows 160-330 at 300 km/h; a_max 147.1 m/s2 (twice the line's largest V^2 kappa there); yaw lag 0.08 s
+     READING (not counted) Y3-red car23's line law on the nominal plant (G x 1, course lag 0.26 s, from +0.5 m): spins or goes 8 m off before row 330 (so Y3 can fire): it would hold; spun at row 313; largest slip 90.8 deg, largest offset 6.79 m; ended at row 313
+     Y3 G x 0.67, lag 0.24 s, from -0.5 m: off 8 m, row 256; largest slip 4.5 deg, offset 8.04 m
+     Y3 G x 0.67, lag 0.24 s, from +0.5 m: off 8 m, row 259; largest slip 4.6 deg, offset 8.01 m
+     Y3 G x 0.67, lag 0.26 s, from -0.5 m: off 8 m, row 255; largest slip 4.8 deg, offset 8.04 m
+     Y3 G x 0.67, lag 0.26 s, from +0.5 m: off 8 m, row 259; largest slip 4.9 deg, offset 8.01 m
+     Y3 G x 0.67, lag 0.28 s, from -0.5 m: off 8 m, row 254; largest slip 5.0 deg, offset 8.02 m
+     Y3 G x 0.67, lag 0.28 s, from +0.5 m: off 8 m, row 258; largest slip 5.1 deg, offset 8.05 m
+     Y3 G x 1.00, lag 0.24 s, from -0.5 m: off 8 m, row 269; largest slip 7.3 deg, offset 8.03 m
+     Y3 G x 1.00, lag 0.24 s, from +0.5 m: off 8 m, row 273; largest slip 7.7 deg, offset 8.01 m
+     Y3 G x 1.00, lag 0.26 s, from -0.5 m: off 8 m, row 267; largest slip 7.7 deg, offset 8.00 m
+     Y3 G x 1.00, lag 0.26 s, from +0.5 m: off 8 m, row 271; largest slip 8.0 deg, offset 8.01 m
+     Y3 G x 1.00, lag 0.28 s, from -0.5 m: off 8 m, row 265; largest slip 8.0 deg, offset 8.03 m
+     Y3 G x 1.00, lag 0.28 s, from +0.5 m: off 8 m, row 269; largest slip 8.3 deg, offset 8.00 m
+     Y3 G x 1.50, lag 0.24 s, from -0.5 m: reached, row 330; largest slip 13.4 deg, offset 3.80 m
+     Y3 G x 1.50, lag 0.24 s, from +0.5 m: reached, row 330; largest slip 13.5 deg, offset 3.26 m
+     Y3 G x 1.50, lag 0.26 s, from -0.5 m: reached, row 330; largest slip 14.7 deg, offset 4.17 m
+     Y3 G x 1.50, lag 0.26 s, from +0.5 m: reached, row 330; largest slip 14.8 deg, offset 3.70 m
+     Y3 G x 1.50, lag 0.28 s, from -0.5 m: reached, row 330; largest slip 16.0 deg, offset 4.60 m
+     Y3 G x 1.50, lag 0.28 s, from +0.5 m: reached, row 330; largest slip 16.2 deg, offset 4.20 m
+     READING (not counted) Y3 the arm on the model plant, 18 runs (G x 0.67, 1, 1.5; course lag 0.24, 0.26, 0.28 s; from either side): slip under 15 deg and offset under 1.0 m to row 330: it would fail; 0 of 18 runs held; largest slip 16.2 deg, largest offset 8.05 m
+     Y4 the fitted plant: k 1.02, d 0.03 s, T_y 0.16 s, tau_c 0.29 s, a_max 147.1 m/s2; from row 150 (206 +0.40 m, course angle +1.84 deg)
+     Y4 car23b, 206 at rows 160-360 by 10: +0.73 +1.04 +1.32 +1.55 +1.66 +1.57 +1.21 +0.63 -0.08 -0.78 -1.31 -1.67 -1.92 -2.07 -2.06 -1.86 -1.35 -0.51 +0.76 +2.56 +4.92
+     READING (not counted) Y4-red car23b on the fitted plant goes past 8 m by row 365 (section 9.2 P2's departure half; so Y4 can fire): it would fail; past 8 m at row -; at row 350 +2.56; slip at 250-300 14.6 deg; reached
+     Y4 the arm (lead 0.00 s, x0.85), 206 at rows 160-360 by 10: +0.73 +1.04 +1.31 +1.49 +1.50 +1.22 +0.55 -0.51 -1.80 -3.22 -4.55 -5.82 -7.12 -8.46 -9.70 -10.77 -11.46 -11.63 -11.11 -9.85 -7.76
+     READING (not counted) Y4 the arm on the fitted plant from row 150: no slip past 90 deg at rows 250-300, |206| <= 3 m at row 350, never past 8 m to row 365: it would fail; at row 250 -3.22; slip at 250-300 13.4 deg (largest 14.1); at row 350 -9.85; past 8 m at row 286; reached
+the arm: lead 0.00 s, feed-forward x0.85
+bench23e: 10 passed, 0 failed
