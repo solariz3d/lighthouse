@@ -2120,4 +2120,126 @@ Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
 They print rows, speeds, rates, commands, x and counts, and no position and no value of his. why22.js's x for car22b ignores the servo,
 so it is read as the ask, as 25.2 says.
 
-NEXT: librarian reads §25 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; B checks 25.4's single-precision reading on the bench and the chair routes the hold arm or the lowered window when the librarian has read §25
+## 26. car22c-r2 scored (the chair's 17:27:21Z; B §10.4-§10.5, §12-§13; E's car22c-r2 run): O3, and at car21's own speed it still spins at the Bus Stop
+
+**Which registered outcome happened: O3, neither** (B §10.5).
+- Not O2: no frame past 90° at rows 290-320 on any of the 9 passes that reach them.
+- Not O1: no lap finished, the game put the car back 11 times, and every pass spins past 90° at the Bus Stop, from row 2050-2051 at
+  248 km/h.
+- So by B's registration neither "the tyre and the servo work" nor "the servo or the law is wrong" follows.
+- **S1 holds** as §12.2 states it for car22c-r2: x past his peak is F 0 and R 0 on all 8 counts lines.
+
+**The mechanism, in one line, as a candidate:**
+- With the speed capped at car21's, car22c-r2 still spins where car21 does not: at the Bus Stop (rows 2045-2065) and at rows 6919-6955.
+- In both places its commands go to their stops (203 to 1.06-1.12, 211 to −1.00) and the yaw keeps building to −4 to −7 rad/s.
+  car21 at the same rows, faster, holds the car with 203 at 0.05-0.18.
+- inferred: past the peak the servo fixes each wheel's force to his peak, across the wheel's own velocity. The commands then change
+  neither the force's size nor its direction, so the drift loop has nothing to steer with.
+  - car21's past-peak wheels keep their force at the ceiling along the commanded wheel's frame. Its commands still turn that force.
+- measured: the rows, speeds, commands, yaw and counts below. inferred: that lost authority, not speed, is the cause.
+- **This corrects §25.** §25's speed candidate holds for S2's entry: capped at car21's speed, the S2 spin is gone. It fails at the Bus
+  Stop and at rows 6919-6955, where car22c-r2 is at or under car21's speed and still spins.
+
+**The run:** E's `p1/car22c-r2/rec`, car 1 (car 0, his car, parked).
+- **Its car:**
+  - E's tree list reads "127 files, 127 listed; EQUAL" (f0b19b94…).
+  - `diff -rq` of E's `car22c-r2-p70` against B's `run22c2\cars\car22c-r2`: only the added `t180_pace_sweep.txt`.
+  - Its `script_opponent.lua`:195 reads `> 1 + 1e-4`.
+  - So it is car22c-r2 as §13 built it.
+- **The log:** car21's two lines, car22's tyre-law line, car22b's servo line and car22c's cap line ("skill 0.70: 9295 row(s) lowered,
+  by 39.1 km/h on average; 165 held at a take-off floor"). No "drives as car21" warning, no "(car22c)" warning. So it counts (§10.4).
+- **The checks:** the restore SAME / SAME, his track BYTE-EQUAL, no acs.exe left, exit 0.
+- **The first car22c run (E, 17:32Z) was VOID** by E's own spawn check: acs.exe exited with code 0 after 5.0 s, during car loading,
+  with no record. Its cause is not in either log. It was car22c (the 1e-9 count), not r2, and is not scored.
+
+### 26.1 Where it leaves the line (`score_c22c.out`)
+
+| pass | spin past 90° at rows 290-320 / 222-405 | at rows 2000-2200 | first spin | leaves (all four tyres unloaded 0.2 s; over 8 m) |
+|---|---|---|---|---|
+| 1-4, 7-10 (8 passes) | 0 / 0 | 959-976 frames | row 2050-2051, 248 km/h | rows 2274-2288; 2273-2299 |
+| 5 | 0 / 0 | 968 frames | row 2050, 248 km/h | recovers, drives rows 2373-6930 on four tyres, leaves at rows 6919-6955 (over 8 m at 6982) |
+
+- In pass 5, `score_c22c.out`'s "tyres unloaded at row 5324" is the jump (rows 5298-5658), not a departure. The next "pass"
+  (rows 3673-3681, 9-75 km/h) is the car off the road after it.
+- The stuck rows in the log (4873-5130) are where the stuck check finds the nearest row once the car is under the road.
+- car21 on all three laps: no frame past 90° anywhere on the line, never more than 1.87 m off it (§23, §25).
+
+### 26.2 S2's entry: the cap removes the spin (`why_c22c_s2_pub.out`, pass 1, against car21 lap 2)
+
+| row | car22c-r2 km/h (204) | gas | 203 / 211 | slip | yaw | car21 L2 km/h (204) | 203 / 211 | slip | yaw |
+|---|---|---|---|---|---|---|---|---|---|
+| 221 | 303 (304) | 0.74 | −0.21 / 0.03 | 14 | 1.8 | 312 (318) | −0.11 / 0.31 | 21 | 1.3 |
+| 264 | 300 (299) | 0.29 | −0.42 / 0.33 | 42 | 1.4 | 306 (326) | −0.19 / −0.21 | 22 | 0.6 |
+| 284 | 283 (287) | 0.12 | −0.52 / 0.52 | 58 | 2.3 | 298 (334) | −0.22 / −0.01 | 31 | 2.3 |
+| 304 | 277 (285) | 0.12 | −0.20 / 1.00 | 79 | 2.2 | 287 (340) | −0.09 / 0.26 | 52 | 2.1 |
+| 323 | 277 (287) | 0.22 | 0.09 / 0.63 | 79 | −0.9 | 286 (350) | −0.01 / −0.16 | 30 | −2.7 |
+
+- car22c-r2 runs 6-15 km/h under car21 here and reaches 83° at most, under 90. car22b reached 85° at row 298 and spun at row 301-302,
+  at 315-327 km/h (§25.2). car21 reaches 52°.
+- Its commands still run larger than car21's (203 to −0.52, 211 to 1.00).
+
+### 26.3 The Bus Stop: at car21's speed it still spins (`why_c22c_busstop_pub.out`, pass 1, against car21 lap 2)
+
+x is the slip the commands **asked** for, over his peak angle, before the servo. The servo holds each wheel's slip at or under the peak,
+and S1 = 0 says it did.
+
+| row | car22c-r2 km/h (204) | gas | 203 / 211 | slip | yaw | x asked F / R | car21 L2 km/h | 203 / 211 | slip | yaw |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2013 | 274 (273) | 0.08 | 0.17 / 0.25 | 13 | −2.6 | 0.3 / 1.8 | 288 | 0.07 / 0.87 | 10 | −2.4 |
+| 2024 | 262 (260) | 0.04 | 0.37 / 0.10 | 19 | −4.2 | 0.7 / 1.1 | 279 | 0.15 / 0.44 | 22 | −5.3 |
+| 2035 | 253 (253) | 0.02 | 0.51 / −0.16 | 45 | −3.4 | 1.3 / 0.6 | 268 | 0.18 / −0.26 | 55 | −3.9 |
+| 2045 | 249 (254) | 0.02 | 0.75 / −0.40 | 68 | −4.1 | 2.2 / 2.0 | 257 | 0.18 / −0.31 | 73 | −1.8 |
+| 2055 | **247** (253) | 0.08 | **1.06 / −0.70** | **past 90** | **−6.0** | 3.9 / 4.1 | **253** | **0.16 / −0.17** | 70 | **+1.1** |
+| 2065 | 245 (259) | 0.19 | 1.10 / −0.99 | past 90 | −4.0 | 4.1 / 5.9 | 257 | 0.07 / −0.03 | 51 | +1.0 |
+| 2085 | 254 (276) | 0.46 | 0.51 / 1.00 | past 90 | −1.7 | 2.0 / 5.4 | 274 | 0.07 / −0.05 | 40 | −0.6 |
+| 2129 | 270 (274) | 0.65 | 0.05 / −1.00 | past 90 | −0.3 | 0.2 / 6.0 | 275 | 0.16 / −0.10 | 49 | −1.0 |
+
+- **Speed:** car22c-r2 is within 6 km/h of its capped target (204) to row 2055, and 5-20 km/h **under** car21's driven speed. So
+  speed is not the cause here.
+- **The same rows, the same slip, different commands:** both cars are at 68-73° by row 2044-2045 with the yaw at −4.1 against −1.8.
+  - car21 turns the yaw round by row 2054 with 203 at 0.16-0.18.
+  - car22c-r2's 203 goes to full lock (1.06-1.10) and 211 to −0.70…−1.00, and its yaw builds to −6.0.
+- **The rear command at its stop for 60 rows:** from row 2075 to 2152, |211| reads 0.96-1.00 at every printed row, and the slip stays past 90°.
+- The drift ask at the Bus Stop is W-d's 50.6° (the log's car21 line). The setpoint by row (215) is not in the record.
+
+### 26.4 Pass 5 at rows 6919-6955 (`why_c22c_p5_pub.out`, against car21 lap 2)
+
+- The car is at 298-327 km/h, 15-53 km/h under car21's 338-351 at the same rows.
+- The slip goes 24° (row 6910), 40° (6919), 59° (6932), 89° (6944), past 90° (6955).
+- 203 goes 0.30 → 1.12 and the yaw holds −3.0 to −7.2. Tyres 3, 2, then 0 by row 6955.
+- car21 at the same rows: slip 27-37°, 203 0.05-0.14, yaw −2.3 to +0.2.
+
+### 26.5 The registered rows
+
+| row (B) | registered | read | verdict |
+|---|---|---|---|
+| **S1** (§12.2) | x past his peak F 0 R 0 on every counts line | **F 0 R 0 on all 8** (the start line and seven 60 s lines); the servo acting F 1.0-6.5%, R 7.7-23.2% | **holds**: no wheel past his peak by more than 1e-4 of his peak angle |
+| S2 (§8.3) | servo on 10-60% of the rear's and 1-30% of the front's steps, per timed lap; wrong if the rear is under 2% | no timed lap. Per 60 s: rear 7.7-23.2% (one line, 7.7%, under 10), front 1.0-6.5% | not read per lap; never under 2% |
+| **O2** | a frame past 90° at rows 290-320 on any pass | 0 frames on 9 passes | **did not happen** |
+| **O1** | 3 laps, no put-back, no frame past 90° at rows 222-405 or 2000-2200 | 0 laps, 11 put-backs, 959-976 frames past 90° at rows 2000-2200 on every pass | **did not happen** |
+| **O3** | neither | | **this** |
+| the cap held (§10.4) | p204 within 0.1 km/h of the cap of its row or the next, unless a take-off floor holds it | 627 of 167,311 frames over it, on 165 rows (row 5299 and rows 5322-5485, the jump's take-off), by up to 13.0 km/h | held: 165 rows is the cap line's "165 held at a take-off floor", at the take-off. Not checked row by row |
+
+- `score_c22c.out`'s "S1 (B 12.2): holds" uses `S1=zero`. Without it the scorer applies §10.2's band, which §12.2 replaced for this
+  car. Under that band, 0 past reads as a fault.
+
+### 26.6 What would test the candidate
+
+- **The hold arm with the cap** (B §8.2's `car22b-hold` plus §10.4's cap): no servo, and the force past the peak held at his peak along
+  the commanded wheel's frame, as car21's ceiling does. That keeps the commands' authority over the force's direction.
+  - If it holds the Bus Stop at car21's speed without a spin, the servo's fixed direction is the cause.
+  - If it still spins there, lost authority is not the cause, and the difference from car21 is elsewhere: the load, the friction circle,
+    or the fall-off on the wheels under the peak.
+- The hold arm was not run, by the chair's 17:15:51Z order (B §10.3). This candidate is why it would now earn its run. The call is
+  the chair's.
+- **Falsifier of this reading:** car22c-r2's servo never acts on either axle at rows 2045-2065. The 60 s lines say it acts on 1-23% of
+  steps, but not which rows. A per-row count would tell.
+
+Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
+- `score22c.js` → `score_c22c.out` (with `S1=zero`);
+- `why_c22c_s2_pub.out`, `why_c22c_busstop_pub.out` and `why_c22c_p5_pub.out` (`why22.js`, `PUBLIC=1`; `PASS=5` for pass 5).
+
+They print rows, speeds, rates, commands, x and counts, and no position and no value of his. why22.js's x for car22c-r2 ignores the
+servo, so it is read as the ask.
+
+NEXT: librarian reads §26 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair rules whether the hold arm with the cap (26.6) runs when the librarian has read §26

@@ -1,0 +1,65 @@
+// score22c.js (pane P, D706): car22c against B's registered outcomes (handback p-d706-car22-B section 10.5) and S1 as section 10.2
+// states, from E's record, the car's CSP log and its cap file. Per pass (as why22.js splits them: on the line, 209 1 or 4, a step over
+// 5 m ends a pass): spin frames (|hdg - vdir| past 90) at rows 290-320, 222-405 and 2000-2200 where the pass covers them, the first
+// spin row, the first 0.2 s with all four tyres unloaded, the first frame over 8 m off the line. Laps from the record's lap events,
+// put-backs from the log. The cap held: frames with p204 > 0 over the cap of their row and the next by more than 0.1 km/h (B 10.4; a
+// take-off floor may hold a row over it, which this cannot tell, so those rows are listed). Rows, speeds and counts only; no position.
+// S1=zero (car22c-r2, B section 12.2, whose count is x > 1 + 1e-4): S1 holds only with x past F 0 and R 0 on every counts line; else B 10.2's band.
+// usage: [S1=zero] node score22c.js <rec dir> <t180_speedcap22c.csv> <csp log>
+'use strict';
+const fs = require('fs'), path = require('path');
+const [dir, capF, logF] = process.argv.slice(2);
+let ix = null, ixE = null; const F = [], LAPS = [];
+for (const f of fs.readdirSync(dir).filter((n) => /^rec_\d+\.tsv$/.test(n)).sort()) for (const l of fs.readFileSync(path.join(dir, f), 'utf8').split(/\r?\n/)) {
+  const c = l.split('\t');
+  if (c[0] === 'H' && c[1] === 'cols_S') { ix = {}; c[2].split(',').forEach((k, j) => { ix[k] = j + 1; }); continue; }
+  if (c[0] === 'H' && c[1] === 'cols_E') { ixE = {}; c[2].split(',').forEach((k, j) => { ixE[k] = j + 1; }); continue; }
+  if (c[0] === 'E' && ixE && c[ixE.car] === '1' && c[ixE.kind] === 'lap') { const m = /lap=(\d+);ms=(\d+)/.exec(c[ixE.info]); if (m) LAPS.push({ lap: +m[1], ms: +m[2], t: +c[ixE.t] }); continue; }
+  if (c[0] !== 'A' || !ix || c[ix.car] !== '1') continue;
+  const g = (k) => +c[ix[k]];
+  F.push({ t: g('t'), x: g('x'), y: g('y'), z: g('z'), m: g('p209'), r: g('p205'), o: g('p206'), kmh: g('kmh'), tg: g('p204'), hdg: g('hdg'), vdir: g('vdir'),
+    ld: [0, 1, 2, 3].filter((k) => g('st' + k) > 0.012).length });
+}
+if (!F.length) throw new Error('no frames of car 1');
+F.sort((a, b) => a.t - b.t);
+const wrap = (a) => ((a + 540) % 360) - 180;
+for (const q of F) q.spin = Math.abs(wrap(q.hdg - q.vdir)) > 90;
+const P = []; { let s = -1; for (let i = 0; i < F.length; i++) { const q = F[i], p = F[i - 1];
+  const on = q.m === 1 || q.m === 4, step = p && Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z) > 5;
+  if (on && s < 0) s = i; else if (s >= 0 && (!on || step)) { P.push([s, i - 1]); s = on ? i : -1; } } if (s >= 0) P.push([s, F.length - 1]); }
+const WIN = [['290-320', 290, 320], ['222-405', 222, 405], ['2000-2200', 2000, 2200]];
+const tot = { '290-320': 0, '222-405': 0, '2000-2200': 0 }; let o2 = 0;
+console.log(`car 1: ${F.length} frames, t ${F[0].t.toFixed(1)}-${F[F.length - 1].t.toFixed(1)}; ${P.length} passes on the line`);
+for (const [s, e] of P) {
+  const W = F.slice(s, e + 1).filter((q) => q.m === 1); if (!W.length) continue;
+  const parts = WIN.map(([k, a, b]) => { const in_ = W.filter((q) => q.r >= a && q.r <= b); const n = in_.filter((q) => q.spin).length; tot[k] += n; if (k === '290-320' && n) o2++;
+    return `${k}: ${in_.length ? n + ' past 90' : 'not reached'}`; });
+  const sp = W.find((q) => q.spin), off = W.find((q) => Math.abs(q.o) > 8);
+  let un = null; for (let j = 0; j < W.length && !un; j++) if (W[j].ld === 0) { let k = j; while (k < W.length && W[k].ld === 0) k++; if (k >= W.length || W[k - 1].t - W[j].t >= 0.2) un = W[j]; else j = k; }
+  console.log(`  pass t ${F[s].t.toFixed(1)}-${F[e].t.toFixed(1)}, rows ${W[0].r.toFixed(0)} -> ${W[W.length - 1].r.toFixed(0)}: ${parts.join('; ')}; first spin ${sp ? 'row ' + sp.r.toFixed(0) + ' ' + sp.kmh.toFixed(0) + ' km/h' : 'none'}; tyres unloaded 0.2 s ${un ? 'row ' + un.r.toFixed(0) + ' ' + un.kmh.toFixed(0) + ' km/h' : 'never'}; over 8 m ${off ? 'row ' + off.r.toFixed(0) : 'never'}`);
+}
+console.log(`laps (record): ${LAPS.length ? LAPS.map((l) => `lap ${l.lap} ${l.ms} ms`).join(', ') : 'none'}`);
+const log = fs.readFileSync(logF, 'utf8').split(/\r?\n/).filter((l) => /T-180 local AI/.test(l));
+const pb = log.filter((l) => /put back by the game/.test(l)).length;
+console.log(`log: put back by the game ${pb}; drives as car21 ${log.filter((l) => /drives as car21/.test(l)).length}; (car22c) lines ${log.filter((l) => /\(car22c\)/.test(l)).length}`);
+for (const l of log.filter((l) => /\(car22c\)/.test(l))) console.log('  ' + l.replace(/^.*T-180 local AI /, '').replace(/\([^)]*\.csv[^)]*\)/, '(<cap file>)').slice(0, 220));
+// S1 as B 10.2 states, S2's shares
+let s1 = 'holds';
+for (const l of log.filter((l) => /\(car22b\): .*wheel-steps/.test(l))) {
+  const m = /\(car22b\): (.*?): .*F (\d+) R (\d+); the servo acting F ([\d.]+)% R ([\d.]+)%; x past his peak F (\d+) R (\d+)/.exec(l); if (!m) throw new Error('unread: ' + l.slice(-120));
+  const [, w, nf, nr, sf, sr, pf, pr] = m; const out = [];
+  for (const [ax, n, sh, p] of [['F', +nf, +sf, +pf], ['R', +nr, +sr, +pr]]) { const act = n * sh / 100;  // the share is printed to 0.1 %, so acting is +-0.05 % of n
+    const over = p > act + n * 0.0005; const rat = act ? p / act : NaN; const bad = process.env.S1 === 'zero' ? p > 0 : over || (act >= 200 && (rat < 0.30 || rat > 0.70));
+    if (bad) s1 = 'FAILS'; out.push(`${ax} steps ${n} servo ${sh}% (${act.toFixed(0)}) past ${p} ratio ${act ? rat.toFixed(3) : '-'}${bad ? ' **S1 FAIL**' : ''}`); }
+  console.log(`  counts ${w}: ${out.join(' | ')}`);
+}
+console.log(`S1 (${process.env.S1 === 'zero' ? 'B 12.2: 0 on every line' : 'B 10.2'}): ${s1}`);
+// the cap held
+const cap = new Map(); for (const l of fs.readFileSync(capF, 'utf8').split(/\r?\n/)) { const m = /^(\d+),([\d.]+)$/.exec(l.trim()); if (m) cap.set(+m[1], +m[2]); }
+const over = new Map(); let nTg = 0, nOver = 0, worst = 0;
+for (const q of F) { if (!(q.tg > 0)) continue; nTg++; const r = Math.round(q.r); const c = Math.max(cap.get(r) ?? Infinity, cap.get(r + 1) ?? -Infinity);
+  if (q.tg > c + 0.1) { nOver++; worst = Math.max(worst, q.tg - c); over.set(r, (over.get(r) || 0) + 1); } }
+const rows = [...over.keys()].sort((a, b) => a - b); const runs = []; for (const r of rows) { const L = runs[runs.length - 1]; if (L && r <= L[1] + 1) L[1] = r; else runs.push([r, r]); }
+console.log(`cap: ${cap.size} rows read; frames with p204 > 0: ${nTg}; over the cap of their row and the next by > 0.1 km/h: ${nOver} frames on ${rows.length} rows (worst +${worst.toFixed(1)} km/h)${runs.length ? '; rows ' + runs.slice(0, 30).map(([a, b]) => (a === b ? a : a + '-' + b)).join(', ') + (runs.length > 30 ? ', ...' : '') : ''}`);
+const o1 = LAPS.length >= 3 && pb === 0 && tot['222-405'] === 0 && tot['2000-2200'] === 0;
+console.log(`O2 (a frame past 90 at rows 290-320 on any pass): ${o2 ? 'YES, on ' + o2 + ' pass(es)' : 'no'}; O1 (3 laps, no put-back, no frame past 90 at 222-405 or 2000-2200): ${o1 ? 'YES' : 'no'}; so ${o2 ? 'O2' : o1 ? 'O1' : 'O3'}`);
