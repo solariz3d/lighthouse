@@ -5,6 +5,8 @@ daa891477). TIER: check it. No AC. stopped at: nothing.
 
 ## 1. Verdict
 
+**Re-read of fix 1 (§6): no blocker.** The finding below is fixed in A's build_fix1, tree b7e8c8cf.
+
 **BLOCKING, one finding.** The override half of the grid does not do what its pass lines say. In AC, a cell with override 0 would fly
 with car16's override pressed, because the pass's cell is cleared at the lip, on the ground, before the flight starts. That is 48 of
 the 96 cells per lip, and the pass line would still say "override 0".
@@ -100,3 +102,61 @@ from one pass into the next. Each pass logs what it was asked, with two notes in
 - Read only: A's car, A's tools, car16's tree, E's tth record and log.
 - Added: `C:\consonance-scratch\o-d706\sweepread\` (my harness copy with case H, run.lua, h.out) and `o-d706\sweep-opp.diff`.
 - A's files are not edited. No AC.
+
+## 6. Re-read: A's fix 1 (the chair's 10:31:09Z order; p-d706-sweep-A §7, faf621b49)
+
+This is the one re-read of a BLOCKING fix. It was stopped at 10:32:35Z for the car19 read (p-d706-read19-O_2026-12-07.md, b0cc50811)
+and finished after it.
+
+**Verdict: no blocker.** The cell now lives through its own flight and is cleared at its landing. Each pass advances once, after its
+flight. Nothing else changed.
+
+- **Only script_opponent.lua changed:**
+  - checked: `sha256sum build_fix1/sweep706.sha` → b7e8c8cf51556def, A's tree sha.
+  - checked: in the car, `sha256sum -c ../sweep706.sha` → 123 of 123 OK, and 123 files on disk.
+  - checked: `diff build/sweep706.sha build_fix1/sweep706.sha` → one line, `script_opponent.lua` 31bc3e7d… → 481a08d0…. t180_sweep.lua
+    and t180_sweep.txt are unchanged.
+- **The script's diff is the fix and nothing else:**
+  - checked: `diff` of the two script_opponent.lua files with CR stripped (`o-d706\fix1-opp.diff`, sha256 1e1d21a1584925dd, 55 lines).
+  - Its hunks: two comments; the init of `sweepDue` and `sweepFlown`; `self.sweepCell = nil` taken out of `sweepAdvance`; the new
+    `sweepPassOver` and `sweepLanded`; the forget calls `sweepPassOver`; a due pass advances when a lip comes in reach (:1143); the
+    release keeps `sweepLip` with the cell; a put-back clears the cell and the flown mark; touchdown calls `sweepLanded` (:1791).
+  - checked: on the lip row, `Profile.lipAhead` returns nil (`t180_profile.lua:269`: an air row gives nil). So :1143 cannot advance
+    the pass on the ground steps at the lip, and the release cannot run twice there.
+- **Case H on the fix** (my H unchanged, in a copy that adds H2, `o-d706\sweepread\sweep_test_o2.lua` sha256 c4fd2a66454ea4a4). It was
+  run through B's luarun.ps1 with `run_fix1.lua` (fix 1) and `run_old2.lua` (sweep706): `h2_fix1.out` sha256 17811aa04b1df013 and
+  `h2_old.out` sha256 6fad2fbbdac5d283.
+  - **H0:** "sweepCell true, burnerHold after sweepOverride false, advanced 0", on both cars.
+  - **H1** (3 ground steps at the lip): sweep706 gives **"sweepCell false, burnerHold … true, advanced 1"**; fix 1 gives **"sweepCell
+    true, burnerHold … false, advanced 0"**. Red, then green.
+- **H2, three laps in the car's order.** A closed loop of 400 rows with one lip at row 201 and cells alternating override 0 and
+  override 1. Each step follows the fix's runProfileControl order:
+  - in a flight, the press (`burnerHold = true`), then `sweepOverride`;
+  - on the ground, `if self.air then sweepLanded`, then jackStep;
+  - K ground steps on the lip row before the flight.
+- What H2 printed:
+
+| case | fix 1: burner in each flight (on / off steps), laps 0, 1, 2 | sweep706 |
+|---|---|---|
+| K = 3 (E's record) | 0/414, 414/0, 0/413 | 414/0, 414/0, 413/0 (override 0 ignored) |
+| K = 0 | 0/417, 417/0, 0/416 | the same as fix 1 |
+
+  - The log order on fix 1, each lap: pass line, flight, landing, then "pass N next". lipPass is 3 after 3 laps.
+  - **No flight (K none, A's untested case):** 3 pass lines and 2 advances, each at the next lip in reach. The third is still due when
+    the run ends before the next lip. lipPass 2, so once per pass.
+  - **Put-back mid-flight (H2p, A's untested case):** the put-back by the game (reset counter rose) cleared the cell. The flight ran 0/240
+    up to it; on sweep706 it ran 240/0. The pass advanced once, at the next ground step, and the next three passes ran 413/0, 0/413 and
+    413/0. lipPass is 4 after 4 passes.
+  - The stubs: H2p gives the PID objects a no-op `reset`. The four "D/E … ERROR none" lines are the real-profile cases with no CSV
+    given, as in my first run's h.out.
+- **Not blocking:**
+  - After a pass with no flight, the cell stays set until the next release overwrites it. K none ends with "sweepCell at the end true".
+    It reaches a flight only if the next pass is let go early, and then that pass writes no pass line, which A §5 already counts as lost.
+    Clearing the cell at :1143 too would close it.
+  - A hop of more than 0.45 m between the release and the lip would land, clear the cell and mark it flown. The real flight would then
+    fly car16's override. The record shows none: the car is on the ground until the lip, §2.
+  - AC's own frame order is still the last check. That is A's falsifier (fix 1): c12 pressed in an override-0 flight, or an advance
+    line before its pass's "flight from row … ended".
+- **Corrections:** none.
+- **Scope:** read only on A's files. Added `fix1-opp.diff`, `sweep_test_o2.lua`, `run_fix1.lua`, `run_old2.lua` and the two outputs
+  in scratch. No AC.
