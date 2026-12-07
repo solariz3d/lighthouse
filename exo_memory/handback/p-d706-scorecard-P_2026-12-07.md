@@ -1637,4 +1637,132 @@ inferred, for B and the chair:
 
 The track's files are read in place, read-only.
 
-NEXT: librarian reads §20 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair routes car0a's pit exit to B when the librarian has read §20
+## 21. car0c2 scored, why first (the chair's 14:41:15Z and 14:42:56Z): the loop's plant gain grows with speed, and the course lags the yaw
+
+**The mechanism (measured):**
+- The law steers the course rate with a fixed plant, K_HAT −2.0 per unit column.
+- His car's yaw per unit column grows with speed. On grip frames it is −1.4 at 20-80 km/h, −1.9 at 80-150, −3.3 at 150-250 and −7.3
+  at 250-320, while the course follows 0.4-0.6 s late.
+- So at 250-300 km/h the column the law asks for yaws the car 1.6-3.7 times as fast as the law assumes. The slip builds past 15° in
+  0.15-0.45 s and the course hardly moves. The law sees no course change, adds column, then swings it the other way.
+- That is the "drunk" swing he saw.
+
+**Where:** each of the three fast departures starts where the slip passes 15°:
+- t 21.45: row 171, 260 km/h;
+- t 39.65: row 172, 279 km/h;
+- t 65.40: row 142, 248 km/h.
+
+All three are in section 1 of C's table (rows 9150-200, "The Back Straight"). His band there is 0.0-3.4°.
+
+The record is `e-d706\p1\car0c2\rec`, car 0's A lines: 27,502 frames, t 0-115.0, at 4.00 ms (250 Hz). The run was ended early at his
+word (acs.exe 14:38:43Z-14:40:52Z, 128.7 s, exit 0). E's restore reads SAME (Documents 1645, AC 42741), his track and his installed
+car are BYTE-EQUAL, and no acs.exe was left running.
+
+### 21.1 The five reads the chair asked for
+
+**R5, the plant gain (`why0c2.js` (1) → `why_c0c2.out`):**
+- **As registered: not read.** No ground frame at 150-300 km/h held the column steady for 0.3 s. The column never settles at speed.
+- **The wider read:** grip frames are all four tyres loaded, |slip| < 15°, 209 = 1 or 6, |203| ≥ 0.02. Each fit takes the rate at
+  its best lag.
+
+| km/h | frames | yaw rate per unit column (lag) | course rate per unit column (lag) |
+|---|---|---|---|
+| 20-80 | 4,479 | −1.36 (0.42 s), corr −0.70 | −0.33 (0.26 s), corr −0.34 |
+| 80-150 | 479 | −1.87 (0.18 s), corr −0.80 | −1.01 (0.60 s), corr −0.86 |
+| 150-250 | 332 | **−3.28** (0.02 s), corr −0.85 | −1.43 (0.42 s), corr −0.69 |
+| 250-320 | 77 | **−7.31** (0.12 s), corr −0.99 | +1.02 (0 s), corr +0.77 |
+
+- At 150-250 km/h the course-rate gain, −1.43, is inside B's −1.0 … −4.0, but only at a 0.42 s lag.
+- The 250-320 km/h row is 77 frames, mostly from the departures, where the car turned one way while its course went the other.
+
+**R6, sign flips with |column| > 0.5 above 100 km/h:**
+- **1 flip**, at t 23.55, row 301, 114 km/h, with **0 tyres loaded**. That is the car tumbling after the first departure, not a swing
+  on grip.
+- The lock-to-lock swings came at slip, before that point:
+  - in the pit exit at 57 km/h, the column went +0.58 → −1.00 in under 1 s, then held full lock for 2 s;
+  - in the departures it went +0.43 → −0.91 (t 39.5-40.4) and +0.37 → −1.00 (t 65.35-66.25).
+- Each reversal crossed zero at a slip already over 20° (29-31°, 48° and 43°).
+
+**The ask against the measured rate (`why0c2.js` (2), `dep0c2.js` → `dep_c0c2.out`):**
+
+| stretch on the line | km/h | course rate behind the ask | yaw rate behind 203 |
+|---|---|---|---|
+| t 18.95-20.86, rows 48-133 | 100-208 | 0.08 s, corr 0.49, gain 1.29 | 0.02 s, −3.25 per unit |
+| t 37.30-39.13, rows 48-135 | 100-253 | 0.68 s, corr 0.60, gain 2.03 | 0.02 s, −4.47 |
+| t 39.22-40.60, rows 141-245 | 252-264 | 0.56 s, corr 0.88, gain 0.38 | 0.40 s, −4.72 |
+| t 63.67-65.44, rows 66-145 | 100-248 | 0.52 s, corr 0.84, gain 1.38 | 0.36 s, −3.83 |
+
+- **Is the loop oscillating? Yes, and the swing grows.**
+  - On the line the column's half-swing grows from the first half of each stretch to the second, on all four (0.14 → 0.31,
+    0.06 → 0.08, 0.19 → 0.47, 0.14 → 0.23).
+  - Its half-period is about 0.9-1.0 s, so about **0.5 Hz** (inferred, from the swings in `dep_c0c2.out` and `tl_c0c2.out`).
+  - No stretch completes two swings before it departs, so no period is fitted.
+- **One departure, read at 0.05 s (t 21.0-22.4):**
+  - At rows 141-171 the column sat at −0.20 to −0.01, the yaw rate went up to +1.0 rad/s, the course rate went only 0.07 → 0.39,
+    and the slip grew 1° → 15°.
+  - The ask turned the column to +0.43 by row 210. The yaw went to −2.3 rad/s while the course was still +0.46 (row 206), then to
+    −3.2.
+  - 206 went from −2.1 to +7.5 m, the slip from 2° to 93° by row 247, and the tyres unloaded at row 235.
+  - Gas was 1.00 throughout. At 206 > 6 m the target falls to 60 km/h, and the brake came on at row 210 (0.41, then 1.0), with the
+    car already yawing at −3 rad/s.
+
+**The clutch (his corner-control pedal):**
+- **What the law sent:** 0, where his press bin is ≥ 0.5 and the brake is 0, at **rows 191-210** on each pass (his bins 19-20).
+  That is 1,041 frames on the line, t 20.45-99.16.
+- **When:** each departure's slide started before row 191 (slip past 15° at rows 142-175).
+- inferred: the clutch did not start the slides. It does sit inside the first spin's second rise (rows 194-210).
+- The game's clutch column also reads 0 where the law sent 1 (for example rows 140-156 on passes 2 and 3). I did not separate those.
+  inferred: his car's own shift clutch.
+
+**Where each crash starts (`why0c2.js` (5); a spin, four tyres unloaded for 0.2 s, or a collision; events within 3 s grouped):**
+- **The pit exit.** It overshoots the pit line from 14.4 m to −14 m and −25 m, at full lock for 2 s and 30-70° of slip, at 57 km/h.
+  Contacts at t 15.33 (pit row 53) and t 32.20 (pit row 45).
+  - Exits 3 and 4 gave up at 25 m (pit rows 36-38). The profile law then drove from there.
+- **The line, section 1 (rows 9150-200).** The three fast departures named above, at rows 142-175 and 248-279 km/h. Each ends with
+  the tyres unloaded and a fall, and then the game put the car back at t 27.24, 46.46 and 71.18.
+- **The pit area.** After the give-ups:
+  - spins at the start line at rows 9592-9628 (t 51.67, 400 events; t 76.30, 619 events);
+  - the wall 25 m off the line at rows 42-140 (t 88.76-108.53, 441 events), as in car0a's run (§20).
+
+**The mechanism in one line:**
+- The law closes its loop on the course rate with a gain fixed at −2.0, while his car's yaw per unit column is −3.3 to −7.3 at
+  150-320 km/h and its course follows 0.4-0.6 s behind the yaw.
+- So the law over-rotates the car into slip, sees no course change, adds column, then reverses: a growing 0.5 Hz swing that ends in a
+  spin at 250-300 km/h.
+- measured: the gains, the lags and the order of events. inferred: that this order is the cause.
+
+**For the AI car's law (inferred):**
+- A law on this car needs the yaw rate, not the course rate, as its measured state, and a gain that falls with speed.
+- Or it needs a slip state: his own drift is 20-60° in most sections (C's table).
+
+### 21.2 R1-R9 and PE1-PE3, as registered (`score0c.js`, base rows → `score0c_c0c2_base.out`; `r9c2.js` → `r9_c0c2.out`)
+
+| row | car0c2 | verdict |
+|---|---|---|
+| PE1-PE2 | four exits: 1 and 2 reached pit row 91, while 3 and 4 gave up at 25 m. Max \|206\| 14.39, 24.95, 24.99, 24.96 | **RED** |
+| PE3 | the first exit ends at +7.45 s, with 3 collision events before it | **RED** |
+| the port's falsifier | 9 collision events with 209 = 6 | **MET** |
+| R1, R2 | 0 landings | not read |
+| R3 | E: "123 files, 123 listed; EQUAL" (09da5ca5…); B's `car0c2_car.out`: 123 passed | green |
+| R4 | SAME / SAME, BYTE-EQUAL ×2, no acs.exe | green |
+| R5 | no frame qualifies (21.1) | not read |
+| R6 | 1 flip, airborne (21.1) | RED as registered |
+| R7 | within 6 m at +7.46 s, 6 collision events in 20 s | **RED** |
+| R8 | no lap | not read |
+| R9 | section 1: median \|drift\| 21.0° against his 0.0-3.4°, 1,090 spin frames → **slid (spin)**. Section 2: 60.8° against 9.4-34.8° → **slid high**. Sections 3-22 not reached | **slid** |
+
+- B §11.5's R9 prediction ("grips everywhere, slides low") is wrong on the two sections the car reached. It slid high and spun.
+- B's car0c bound rows (§10's 300 row, C1 and the bound's falsifier) were not computed. The chair's 14:42:56Z put the mechanism first
+  and the car-0 route is closed.
+
+### 21.3 Evidence (in `p-d706-scorecard-P_2026-12-07_evidence/`)
+
+- `why0c2.js` → `why_c0c2.out`
+- `dep0c2.js` → `dep_c0c2.out`
+- `tl0c2.js` → `tl_c0c2.out` (every 0.25 s)
+- `r9c2.js` → `r9_c0c2.out`
+- `score0c.js` with `env0c.js` → `score0c_c0c2_base.out`. PLAN was unset, so car0c's bound block did not run.
+
+They print numbers, rows and collision depths, and no position. The track's files are read in place, read-only.
+
+NEXT: librarian reads §21 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair routes the mechanism to the AI car's law when the librarian has read §21

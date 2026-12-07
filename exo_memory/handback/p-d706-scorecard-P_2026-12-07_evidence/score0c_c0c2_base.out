@@ -1,0 +1,32 @@
+car 0: the A lines (27502 A, 1123 S); 27502 frames, t 0.000-115.023, median dt 4.00 ms
+channels not finite: 203 0, 204 0, 206 0, 207 0, 209 0, vdir 0 of 27502
+209 frames: 1: 17692, 2: 3028, 6: 6782
+
+landings (passes over row 5502): 0
+R1 met on 0 of 0 landings; R2 on the road through 5900 on 0 of 0; premise falsifier (R1 at the bound) on 0
+
+R5: no frame qualifies (ground, 150-300 km/h, 203 steady 0.3 s, |203| >= 0.01)
+
+R6: above 100 km/h, max |203| 1.000; 1613 frames over 0.5; sign flips between them 1 (t 23.55 row 301) -> RED; on 209 = 1 frames only: 1613 over 0.5, 1 flips
+
+R7: the green at t 10.705, row 9620.1, 206 14.387; within 6 m: t 18.162 (+7.46 s), row 30.7, 59 km/h; collision events in green + 20 s: 6 (+4.63 s depth=0.026; +4.87 s depth=0.015; +4.92 s depth=0.005; +8.58 s depth=0.007; +9.97 s depth=0.023; +12.10 s depth=0.062) -> RED or read
+
+R8: lap events of car 0: none
+  flying laps (lap 2 on): none
+
+the pit exit: 4 stretch(es) with 209 = 6; the green at t 10.705
+exit 1: t 10.705-18.158 (7.45 s), pit rows 6 -> 91, 206 14.387 -> 0.088, 59 km/h at its end; next 209 1, row 30.7, 206 1.042
+  PE2: max |206| 14.39 (<= 14.9) ; joined (|206| <= 2) at +2.69 s, pit row 34, then max |206| 14.09 -> RED; km/h max 61
+  collision events in this exit: 3 (+4.63 s depth=0.026; +4.87 s depth=0.015; +4.92 s depth=0.005)
+exit 2: t 27.247-36.521 (9.27 s), pit rows 6 -> 91, 206 14.383 -> -0.501, 59 km/h at its end; next 209 1, row 30.7, 206 0.455
+  PE2: max |206| 24.95 (<= 14.9) ; joined (|206| <= 2) at +2.88 s, pit row 35, then max |206| 24.95 -> RED; km/h max 65
+  collision events in this exit: 6 (+4.95 s depth=0.042; +5.05 s depth=0.049; +6.42 s depth=0.011; +6.53 s depth=0.003; +7.34 s depth=0.000; +7.50 s depth=0.001)
+exit 3: t 46.499-51.172 (4.67 s), pit rows 5 -> 38, 206 14.374 -> -24.986, 56 km/h at its end; next 209 1, row 9591.9, 206 7.250
+  PE2: max |206| 24.99 (<= 14.9) ; joined (|206| <= 2) at +2.90 s, pit row 36, then max |206| 24.99 -> RED; km/h max 66
+  collision events in this exit: 0
+exit 4: t 71.194-75.930 (4.74 s), pit rows 6 -> 39, 206 14.373 -> -24.962, 56 km/h at its end; next 209 1, row 9593.1, 206 5.456
+  PE2: max |206| 24.96 (<= 14.9) ; joined (|206| <= 2) at +2.93 s, pit row 36, then max |206| 24.96 -> RED; km/h max 66
+  collision events in this exit: 0
+PE3: the first exit ends at t 18.158, +7.45 s from the green, pit row 91; collision events from the green to it: 3 -> RED
+the port's falsifier (collision events while 209 = 6): 9 -> MET
+events of car 0: spawn 1, no_input 1, focus 1, stall 1, stall_end 1, collision 74, takeoff 15, landing 15
