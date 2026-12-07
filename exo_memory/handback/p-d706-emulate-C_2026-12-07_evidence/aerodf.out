@@ -1,0 +1,16 @@
+aero.ini sections: [HEADER] [WING_0] [WING_1]; WING_1 NAME says lateral
+G#200's setup range covers every case: true
+
+300 km/h (rho 1.225): WING_1 at the copy's pin = -3.32% of the car's weight; WING_0 (body) = 69.27%
+  the copy's pin (= his s06 and s08), +0 clicks: WING_1 -3.32% of weight; minus the pin's = 0.00% of weight = 0.0% of the copy's total vertical aero
+  his s04, +5 clicks: WING_1 0.00% of weight; minus the pin's = 3.32% of weight = 5.0% of the copy's total vertical aero
+  his s00, s01, s02, s10, +7 clicks: WING_1 1.33% of weight; minus the pin's = 4.64% of weight = 7.0% of the copy's total vertical aero
+  car11's pin, +9 clicks: WING_1 2.65% of weight; minus the pin's = 5.97% of weight = 9.0% of the copy's total vertical aero
+  aero.ini default (no setup loaded), +11 clicks: WING_1 3.98% of weight; minus the pin's = 7.29% of weight = 11.1% of the copy's total vertical aero
+
+450 km/h (rho 1.225): WING_1 at the copy's pin = -7.46% of the car's weight; WING_0 (body) = 155.86%
+  the copy's pin (= his s06 and s08), +0 clicks: WING_1 -7.46% of weight; minus the pin's = 0.00% of weight = 0.0% of the copy's total vertical aero
+  his s04, +5 clicks: WING_1 0.00% of weight; minus the pin's = 7.46% of weight = 5.0% of the copy's total vertical aero
+  his s00, s01, s02, s10, +7 clicks: WING_1 2.98% of weight; minus the pin's = 10.44% of weight = 7.0% of the copy's total vertical aero
+  car11's pin, +9 clicks: WING_1 5.97% of weight; minus the pin's = 13.43% of weight = 9.0% of the copy's total vertical aero
+  aero.ini default (no setup loaded), +11 clicks: WING_1 8.95% of weight; minus the pin's = 16.41% of weight = 11.1% of the copy's total vertical aero

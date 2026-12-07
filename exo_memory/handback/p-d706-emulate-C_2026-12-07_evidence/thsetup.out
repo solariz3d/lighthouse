@@ -1,0 +1,41 @@
+## his TH setups folder for G#200: 12 files
+  s00 .ini  modified 2026-05-09T17:27Z created 2026-05-09T17:27Z; modified before 4 of the 4 laps; WING_1: +7 clicks from the copy's pin, -2 from car11's
+  s01 .ini  modified 2026-02-12T20:03Z created 2026-02-12T20:03Z; modified before 4 of the 4 laps; WING_1: +7 clicks from the copy's pin, -2 from car11's
+  s02 .ini  modified 2026-01-22T08:30Z created 2026-01-21T22:17Z; modified before 4 of the 4 laps; WING_1: +7 clicks from the copy's pin, -2 from car11's
+  s03 .sp   modified 2026-01-22T08:30Z created 2026-01-21T22:36Z; modified before 4 of the 4 laps; WING_1: -
+  s04 .ini  modified 2026-01-22T00:13Z created 2026-01-22T00:13Z; modified before 4 of the 4 laps; WING_1: +5 clicks from the copy's pin, -4 from car11's
+  s05 .sp   modified 2026-01-22T00:13Z created 2026-01-22T00:13Z; modified before 4 of the 4 laps; WING_1: -
+  s06 .ini  modified 2026-07-01T10:38Z created 2026-06-30T18:53Z; modified before 4 of the 4 laps; WING_1: +0 clicks from the copy's pin, -9 from car11's
+  s07 .sp   modified 2026-07-01T10:38Z created 2026-06-30T18:53Z; modified before 4 of the 4 laps; WING_1: -
+  s08 .ini  modified 2026-09-13T23:15Z created 2026-08-22T17:34Z; modified before 0 of the 4 laps; WING_1: +0 clicks from the copy's pin, -9 from car11's
+  s09 .sp   modified 2026-09-13T23:15Z created 2026-08-22T17:34Z; modified before 0 of the 4 laps; WING_1: -
+  s10 .ini  modified 2026-01-24T06:26Z created 2026-01-24T06:26Z; modified before 4 of the 4 laps; WING_1: +7 clicks from the copy's pin, -2 from car11's
+  s11 .sp   modified 2026-01-24T06:26Z created 2026-01-24T06:26Z; modified before 4 of the 4 laps; WING_1: -
+
+## the 4 TH lap replays: does any name a setup? (also the word "setup" and "WING_1")
+  220826-131336: 32.1 MB; setup names: s06 s07; "setup" x2; "wing_1" x0
+  240826-103654: 26.8 MB; setup names: s06 s07; "setup" x2; "wing_1" x0
+  240826-104551: 31.8 MB; setup names: s06 s07; "setup" x2; "wing_1" x0
+  270826-042552: 2.6 MB; setup names: none; "setup" x2; "wing_1" x0
+
+## other places that could record the setup loaded
+  Documents/Assetto Corsa/cfg file (mtime 2026-01-13): names s06 s07
+  Documents/Assetto Corsa/cfg file (mtime 2026-12-04): names s06 s07
+  Documents/Assetto Corsa/cfg file (mtime 2026-09-27): names s06 s07
+  Documents/Assetto Corsa/cfg file (mtime 2026-09-27): names s06 s07
+  Documents/Assetto Corsa/cfg file (mtime 2026-09-27): names s06 s07
+  Documents/Assetto Corsa/cfg file (mtime 2026-09-27): names s06 s07
+  Documents/Assetto Corsa/cfg: 458 files read, 6 name a setup
+  Documents/Assetto Corsa/logs file (mtime 2026-10-03): names s06 s07
+  Documents/Assetto Corsa/logs: 18 files read, 1 name a setup
+  Documents/Assetto Corsa/out: 3 files read, 0 name a setup
+  Content Manager (Presets, Progress, Values.data) file (mtime 2025-09-05): names s06 s07
+  Content Manager (Presets, Progress, Values.data) file (mtime 2026-10-08): names s06 s07
+  Content Manager (Presets, Progress, Values.data) file (mtime 2025-12-10): names s06 s07
+  Content Manager (Presets, Progress, Values.data) file (mtime 2026-12-07): names s08 s09
+  Content Manager (Presets, Progress, Values.data): 971 files read, 4 name a setup
+
+## the generic setups folder for G#200: 10 files
+## other track folders for G#200: [33m71[39m
+
+## the pins: the copy and car11 differ by 9 clicks; the copy inside G#200 range true
