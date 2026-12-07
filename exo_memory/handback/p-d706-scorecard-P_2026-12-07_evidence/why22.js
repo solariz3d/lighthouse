@@ -87,8 +87,8 @@ for (const [s, e] of P22) { const W = C22.slice(s, e + 1); if (W.length < 100) c
   console.log(`  t ${W[0].t.toFixed(1)}: S2 max |slip| ${mx.toFixed(0)}, ${sp} frames past 90; |206| > 8 m first at row ${off ? off.r.toFixed(0) + ' (' + off.kmh.toFixed(0) + ' km/h, |slip| ' + off.slip.toFixed(0) + ')' : '-'}; tyres unloaded 0.2 s first at row ${un ? un.r.toFixed(0) + ' (' + un.kmh.toFixed(0) + ' km/h)' : '-'}`); }
 { const W = C21.filter((q) => q.m === 1); for (const [lab, t0, t1] of [['car21 lap 1 (out)', 0, wraps[0]], ['car21 lap 2', wraps[0], wraps[1]], ['car21 lap 3', wraps[1], 1e9]]) {
   const S2 = W.filter((q) => q.t >= t0 && q.t < t1 && q.r >= 200 && q.r < 1650); console.log(`  ${lab}: S2 max |slip| ${Math.max(...S2.map((q) => q.slip)).toFixed(0)}, ${S2.filter((q) => q.spin).length} frames past 90; max |206| on the lap ${Math.max(...W.filter((q) => q.t >= t0 && q.t < t1).map((q) => Math.abs(q.o))).toFixed(2)} m`); } }
-// WIN=a-b: car22's first pass through rows a-b every 0.05 s, with car21's three laps at the same rows
-if (process.env.WIN) { const [a, b] = process.env.WIN.split('-').map(Number); const [s, e] = P22[0]; const W = C22.slice(s, e + 1).filter((q) => q.m === 1 && q.r >= a && q.r <= b);
-  console.log(`\nrows ${a}-${b}, car22 pass 1 every 0.05 s, car21 laps 1-3 at the same rows:`); let nt = -1;
+// WIN=a-b: car22's first pass (PASS=n: its n-th) through rows a-b every 0.05 s, with car21's three laps at the same rows
+if (process.env.WIN) { const [a, b] = process.env.WIN.split('-').map(Number); const PN = +(process.env.PASS || 1); const [s, e] = P22[PN - 1]; const W = C22.slice(s, e + 1).filter((q) => q.m === 1 && q.r >= a && q.r <= b);
+  console.log(`\nrows ${a}-${b}, car22 pass ${PN} every 0.05 s, car21 laps 1-3 at the same rows:`); let nt = -1;
   for (const q of W) { if (q.t < nt) continue; nt = q.t + 0.05; console.log(fmt(q, '  c22'));
     for (const [j, lt] of [0, ...wraps].entries()) { const z = at21(q.r, lt); if (z && (j === 0 ? z.t < wraps[0] : true)) console.log(fmt(z, `  c21L${j + 1}`)); } } }

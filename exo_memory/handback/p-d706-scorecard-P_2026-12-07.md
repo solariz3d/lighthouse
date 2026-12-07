@@ -1996,4 +1996,128 @@ still spins at rows 2041-2053. That is B's car22b to run.
 Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`): `why22.js`, `why_c22_pub.out`, `why_c22_busstop_pub.out`,
 `why_c22_signs_pub.out`, `tl_c22.out` (every 4 s). They print rows, speeds, rates, commands and x, and no position and no value of his.
 
-NEXT: librarian reads §24 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; B proposes car22b when the librarian has read §24
+## 25. car22b scored why first (the chair's 17:12:37Z; E §52): every wheel held at his peak and it still spins; the difference from car21 is speed, not the force past the peak
+
+**The mechanism, in one line, as a candidate:**
+- car22b, like car22, drives at the speed window: 315-327 km/h through S2's entry and 274-276 at the Bus Stop. car21 drives 10-65 km/h
+  under it at rows 236-316, and 18-29 under at the Bus Stop, with more gas.
+- With every wheel held at his peak, car22b still slides past 90° at row 301-302 on all 16 passes. Its drift loops then swing between
+  their stops, and it leaves the road at rows 530-594, on 15 passes of 16.
+- measured: the rows, speeds, gas, commands, yaw and counts below. inferred: that the speed is the cause. car21's past-peak wheels
+  scrub it down under the window, and the window asks more than his peak gives while the car is sideways. Not proven: that is a
+  falsifier to run, not a finding (25.5).
+- **This corrects §24.** §24's mechanism, the force lost past the peak, is not enough. car22b holds every wheel at his peak and still
+  spins at rows 2041-2053, which is §24's own falsifier in the servo's form. §24.2's "so the speed is not the cause" was wrong. I read
+  car22 against its own target, when the control, car21, ran 3-29 km/h under it.
+
+The run is E §52: `e-d706\p1\car22b\rec`, car 1 (car 0, his car, parked). E's checks:
+- the car list "126 files, 126 listed; EQUAL" (13fc8d05…);
+- the restore SAME / SAME, his track BYTE-EQUAL, no acs.exe left, exit 0.
+
+The CSP log carries car21's two lines, car22's tyre-law line and car22b's servo line, with no "drives as car21" warning. So it counts
+under B §8.3. It finished no lap.
+
+### 25.1 Where it leaves the line (not rows 663 or 1258-1334)
+
+| | car22b, 16 passes (`why_c22b_pub.out`) | car21, laps 1-3 |
+|---|---|---|
+| slip past 15° | row 222-223, 316 km/h, every pass | |
+| slip past 90° | **row 301-302, 0.91-0.92 s later, every pass** (car22: row 309, 1.01 s) | never; S2 at most 54-55° |
+| all four tyres unloaded 0.2 s | **rows 530-594 on 15 passes**; pass 2 at row 2110 | never |
+| more than 8 m off the line | rows 537-603; pass 2 at row 2105 | at most 1.87 m |
+
+- **Rows 1258-1334** are where the stuck check finds the nearest row once the car is under the road. The log says "no ground … its
+  road is 23-104 m above the car" (one pass, 22 m below). They are not where it left.
+- **Row 663** is pass 11 (t 321-335 s). It left at row 594 (tyres) and 603 (8 m) like the others. It was then seen "stuck (off the line)
+  at row 663; towing", and the game put it back.
+- After each put-back it waits 10.0 s for his parked car in the box, as car22 did (§24.4).
+
+### 25.2 The seconds before: S2's entry, rows 200-560 (pass 1; `why_c22b_s2_pub.out`)
+
+car21 L1 is its out-lap from the same pit start (laps 2 and 3 agree within 0-4 km/h). Yaw is in rad/s.
+
+The x column is car22's steer without the servo: the slip the commands **asked** for, over his peak angle. The servo turns each wheel
+so its own slip is at most his peak (25.3), so the slip it **got** is min(ask, 1) per wheel. The record keeps no wheel's steer, so no
+per-wheel slip is read.
+
+| row | car22b km/h (target 204) | gas | 203 / 211 | slip | yaw | x asked F / R | car21 L1 km/h | gas | 203 / 211 | slip | yaw |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 218 | 317 (318) | 0.87 | −0.19 / 0.05 | 12 | 1.6 | 0.6 / 0.1 | 316 | 0.89 | −0.11 / 0.20 | 19 | 1.0 |
+| 236 | 315 (318) | 0.70 | −0.24 / 0.49 | 27 | 1.5 | 0.8 / 3.2 | 308 | 0.72 | −0.11 / −0.17 | 24 | 0.7 |
+| 258 | 315 (324) | 0.47 | −0.39 / 0.35 | 42 | 1.6 | 1.5 / 2.3 | 305 | 0.59 | −0.17 / 0.27 | 24 | 0.6 |
+| 276 | 319 (332) | 0.43 | −0.59 / 0.49 | 58 | 2.6 | 2.3 / 3.3 | 302 | 0.69 | −0.23 / −0.12 | 29 | 1.6 |
+| 298 | 322 (338) | 0.59 | −0.46 / 0.24 | **85** | 3.2 | 1.9 / 1.7 | **285** | 0.90 | −0.15 / 0.15 | 47 | 2.4 |
+| 316 | 327 (347) | 0.76 | −0.07 / 0.90 | past 90 | 2.4 | 0.4 / 6.6 | **282** | 0.97 | −0.02 / 0.23 | 44 | −2.4 |
+| 353 | 342 (372) | 0.97 | 0.39 / −0.71 | past 90 | **8.7** | 1.1 / 4.5 | 307 | 1.00 | 0.00 / 0.16 | 3 | −1.3 |
+| 429 | 343 (360) | 0.75 | 0.26 / −0.84 | 90 | **−9.4** | 1.2 / 6.4 | 304 | 1.00 | 0.11 / −0.01 | 26 | −1.5 |
+| 488 | 356 (390) | 0.98 | 0.38 / 1.00 | past 90 | 3.4 | 1.4 / 8.2 | 300 | 1.00 | 0.07 / −0.03 | 23 | −1.0 |
+| 507 | 355 (398) | 0.99 | 0.68 / −0.06 | 76 | **12.2** | 3.5 / 0.9 | 309 | 1.00 | 0.06 / −0.18 | 18 | −1.0 |
+| 544 | 308 (403) | 1.00 | 1.14 / 0.73 | past 90, **tyres 0** | 7.2 | | 326 | 1.00 | 0.07 / 0.15 | 15 | −1.3 |
+
+- **Speed against the window:** car22b stays within 1-20 km/h of 204 through rows 218-316. car21 falls to 282-308, 10-65 km/h
+  under it, with more gas (0.59-0.97 against 0.43-0.76) and no brake. Neither car brakes.
+  - inferred: car21's wheels past his peak (asked x 2-8) point away from their own travel. Its capped force then has a part along the
+    travel, which slows it (B §8.2's "leans against the travel").
+  - car22b's servo turns each wheel toward its own velocity, so that part is gone. It holds the window's speed into the slide.
+- **The slide:**
+  - car22b's front command goes to −0.59 by row 276, against car21's −0.23. The slip still grows to 85° at row 298, and past 90°.
+  - Past the peak, more command gives no more slip and no more force (the servo holds it at the peak). So the loops' commands buy
+    nothing.
+  - From row 316 the commands swing between their stops: 211 from −0.84 to +1.00, 203 from −0.07 to +1.14. The yaw swings +8.7, −9.4,
+    +12.2. On two tyres at row 507, on none by row 544.
+  - car21's yaw stays within −2.4 to +2.4 and its commands within ±0.7.
+- **The drift ask:** the setpoint (215) is not in the record. In S2 the law's ask is −0.64 s × the turn rate (W-c), not read by row.
+- **The friction circle** (§24.3) still acts under gas on car22b's law. Gas is 0.43-0.76 in the slide, so it is a contributor there, not
+  read by row.
+
+### 25.3 The servo's counts lines (`counts_c22b.out`)
+
+| line | ground steps F / R | servo acting F / R | x past his peak F / R | **past ÷ servo-acting** F / R |
+|---|---|---|---|---|
+| to the start of lap 1 | 0 / 0 | 0.0% / 0.0% | 0 / 0 | – |
+| 60 s (×7) | 15,861-19,294 / 15,450-19,197 | **7.2-12.8% / 17.5-27.5%** | 699-1,123 / 1,670-2,429 | **0.479-0.512 / 0.484-0.511** |
+
+- **B §8.3 S2** (the servo acting on 1-30% of the front's steps and 10-60% of the rear's): inside on every 60 s line. Not read per lap,
+  since there is no timed lap.
+- **B §8.3 S1** (x past his peak on 0 steps): **fails as registered**: 699-2,429 a line.
+
+### 25.4 What points at the wiring (for B's bench, in parallel)
+
+- **The past-peak steps are half the servo-held steps, on every line and both axles: 0.479-0.512 in all 14.** A servo that did not run
+  would give no such fixed ratio. A wrong axle or a wrong limit would not give one half either.
+- inferred: the servo sets each held wheel's slip to exactly his peak, so x is exactly 1 there. The count's test is
+  `x > 1 + 1e-9`. If the game's vectors are single precision (CSP's `vec3`; not checked), the rounding in `localVel` (about 1e-7) puts
+  half of the held steps a hair over 1 and half under. The bench runs in doubles, which is why B6 read 0.
+- **Falsifier:** on the bench, round `localVel`'s three parts to single precision (`Math.fround`, or a float `vec3`). S1 should then
+  read about half of the servo-acting steps. If it still reads 0, this is not the cause.
+- Nothing else in the record or the log points at the wiring:
+  - the servo's line is in the log;
+  - the servo's shares are inside B's S2;
+  - the counts are 0 in the box, under 20 km/h.
+- The count cannot say **how far** past 1 those steps were. If any step sits well past 1, it is a wiring fault the ratio hides.
+  - A count with the test at `x > 1 + 1e-4`, or counting x past 1 only on steps where the servo did not act, would tell them apart.
+
+### 25.5 B §8.3's other bars, and the falsifier
+
+- **B** (no spin at the Bus Stop or in S2): **fails.** Every pass is past 90° from row 301-302. Pass 2, the one that reached the Bus Stop:
+  - it is past 90° at row 2053 with 203 at full lock (1.10), 211 at −0.82 (−1.00 by row 2060) and yaw −6.6;
+  - car21 lap 2 at the same row: 73°, yaw +0.6 (`why_c22b_busstop_pub.out`);
+  - car22b runs 274-276 km/h there against a window of 282-286, while car21 runs 253-264.
+- **H5** (a lap finished): fails. **H1-H4 and T** are not read, since there is no timed lap.
+- **B §8.4's first unwelcome outcome is what happened:** it spins with S1 at 0 in effect (25.4). B's next step there is "the speed
+  window, not the steer".
+- **The hold arm** (`car22b-hold`, B §8.3: run it "only if car22b fails B") is now routed by B's own rule. It tests what is left of §24:
+  - the force held at the peak with car22's steer, so the past-peak wheels still point away from their travel.
+  - If it keeps car21's speeds and does not spin, the scrub is the difference, and the speed reading stands.
+- **Falsifier of the speed reading:** car22b with its window lowered to car21's driven speed by row (car21 L1's 204 less its shortfall)
+  still slides past 90° at rows 290-320. Then speed is not the cause.
+
+Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
+- `why22.js` (now with `PASS=n` for the window's pass) and `counts22b.js`;
+- `why_c22b_pub.out`, `why_c22b_s2_pub.out` and `why_c22b_busstop_pub.out`, written with `PUBLIC=1`;
+- `counts_c22b.out`.
+
+They print rows, speeds, rates, commands, x and counts, and no position and no value of his. why22.js's x for car22b ignores the servo,
+so it is read as the ask, as 25.2 says.
+
+NEXT: librarian reads §25 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; B checks 25.4's single-precision reading on the bench and the chair routes the hold arm or the lowered window when the librarian has read §25
