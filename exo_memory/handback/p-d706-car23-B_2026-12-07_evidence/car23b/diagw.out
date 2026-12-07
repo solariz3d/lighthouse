@@ -1,0 +1,59 @@
+ok   L23b the car loads as car23b (no script setup values (the setup.ini path)): the (car23) line, none nil; the (car23b) line; no car23 warning: car23 line true, none nil true, car23b line true, car23 warning false
+ok   L23b the car loads as car23b (his values from ac.getScriptSetupValue): the (car23) line, none nil; the (car23b) line; no car23 warning: car23 line true, none nil true, car23b line true, car23 warning false
+     row spacing: rows 160-330 0.998 m per row; rows 1-9628 0.992 m per row
+     (0) hooks unset, G x 0.67: as built 8.0173 m / 7.312 deg, hooked 8.0173 m / 7.312 deg: same
+     (0) hooks unset, G x 1.00: as built 5.0245 m / 12.204 deg, hooked 5.0245 m / 12.204 deg: same
+     (0) hooks unset, G x 1.50: as built 8.0101 m / 13.618 deg, hooked 8.0101 m / 13.618 deg: same
+     S1 the feed-forward: 1099 bend placements; line ahead to the travel's cross(up) side -> 213 sign -1, other side -> 1; 0 disagree
+     S1 PASS the line part as built: 360 straight placements off the line, 360 turn toward the line's side as the feed-forward does, 0 away
+     S1 red PASS the line part's sign flipped (hooked): 360 placements, 0 toward, 360 away (must be all away)
+     S2 the straightest 400 rows: from row 9200, largest curvature 0.00093 1/m (V^2 k at 200 km/h 2.87 m/s2)
+     S2 FAIL as built, step -3 m: offset at 1/2/3/4 s -2.81 / -0.83 / +0.86 / +0.78; largest 3.08 m; reached
+     S2 PASS as built, step +3 m: offset at 1/2/3/4 s +2.03 / +0.46 / -0.28 / -0.34; largest 3.00 m; reached
+     S2 red PASS sign flipped, step -3 m: largest 8.02 m, off 8 m (must grow)
+     S2 red PASS sign flipped, step +3 m: largest 8.02 m, off 8 m (must grow)
+     S the line part's sign: NOT SHOWN RIGHT
+     (F1) the law told the plant's true G (|G| x the plant's multiplier): is the past-8 m at 0.67x and 1.5x the feed-forward's size?
+     as built                           G x 0.67 lag 0.24: slip   7.0 deg, offset  8.03 m (largest at row 277), off 8 m
+     |G| told the truth                 G x 0.67 lag 0.24: slip  11.2 deg, offset  4.42 m (largest at row 330), reached
+     as built                           G x 0.67 lag 0.26: slip   7.3 deg, offset  8.02 m (largest at row 275), off 8 m
+     |G| told the truth                 G x 0.67 lag 0.26: slip  12.2 deg, offset  5.02 m (largest at row 330), reached
+     as built                           G x 0.67 lag 0.28: slip   7.6 deg, offset  8.01 m (largest at row 273), off 8 m
+     |G| told the truth                 G x 0.67 lag 0.28: slip  13.1 deg, offset  5.78 m (largest at row 330), reached
+     as built                           G x 1.50 lag 0.24: slip  12.6 deg, offset  8.03 m (largest at row 323), off 8 m
+     |G| told the truth                 G x 1.50 lag 0.24: slip  11.2 deg, offset  4.42 m (largest at row 330), reached
+     as built                           G x 1.50 lag 0.26: slip  13.6 deg, offset  8.01 m (largest at row 328), off 8 m
+     |G| told the truth                 G x 1.50 lag 0.26: slip  12.2 deg, offset  5.02 m (largest at row 330), reached
+     as built                           G x 1.50 lag 0.28: slip  14.7 deg, offset  7.64 m (largest at row 330), reached
+     |G| told the truth                 G x 1.50 lag 0.28: slip  13.1 deg, offset  5.78 m (largest at row 330), reached
+     (F2) the nominal plant, the feed-forward x k (k != 1: the feed-forward sized off G on purpose)
+     feed-forward x 0.80                G x 1.00 lag 0.26: slip  10.1 deg, offset  8.02 m (largest at row 293), off 8 m
+     feed-forward x 0.90                G x 1.00 lag 0.26: slip  11.2 deg, offset  8.00 m (largest at row 316), off 8 m
+     feed-forward x 0.95                G x 1.00 lag 0.26: slip  11.8 deg, offset  6.88 m (largest at row 330), reached
+     feed-forward x 1.00                G x 1.00 lag 0.26: slip  12.2 deg, offset  5.02 m (largest at row 330), reached
+     feed-forward x 1.05                G x 1.00 lag 0.26: slip  12.4 deg, offset  3.64 m (largest at row 322), reached
+     feed-forward x 1.10                G x 1.00 lag 0.26: slip  12.5 deg, offset  2.42 m (largest at row 310), reached
+     feed-forward x 1.20                G x 1.00 lag 0.26: slip  12.8 deg, offset  0.87 m (largest at row 262), reached
+     (W2) the line's own curvature tau s ahead, in place of the chord (no window): the lead the lags want is about 0.08 + 0.26 s
+     exact curvature at 0.00 s          G x 0.67 lag 0.26: slip   5.6 deg, offset  8.04 m (largest at row 261), off 8 m
+     exact curvature at 0.00 s          G x 1.00 lag 0.26: slip  10.4 deg, offset  8.02 m (largest at row 283), off 8 m
+     exact curvature at 0.00 s          G x 1.50 lag 0.26: slip  15.3 deg, offset  4.19 m (largest at row 330), reached
+     exact curvature at 0.10 s          G x 0.67 lag 0.26: slip   6.5 deg, offset  8.00 m (largest at row 268), off 8 m
+     exact curvature at 0.10 s          G x 1.00 lag 0.26: slip  12.7 deg, offset  7.42 m (largest at row 326), reached
+     exact curvature at 0.10 s          G x 1.50 lag 0.26: slip  14.5 deg, offset  6.66 m (largest at row 330), reached
+     exact curvature at 0.20 s          G x 0.67 lag 0.26: slip   7.8 deg, offset  8.04 m (largest at row 278), off 8 m
+     exact curvature at 0.20 s          G x 1.00 lag 0.26: slip  12.3 deg, offset  3.96 m (largest at row 326), reached
+     exact curvature at 0.20 s          G x 1.50 lag 0.26: slip  14.1 deg, offset  8.02 m (largest at row 317), off 8 m
+     exact curvature at 0.30 s          G x 0.67 lag 0.26: slip   8.5 deg, offset  8.03 m (largest at row 290), off 8 m
+     exact curvature at 0.30 s          G x 1.00 lag 0.26: slip  11.2 deg, offset  1.89 m (largest at row 330), reached
+     exact curvature at 0.30 s          G x 1.50 lag 0.26: slip  13.9 deg, offset  8.03 m (largest at row 291), off 8 m
+     exact curvature at 0.34 s          G x 0.67 lag 0.26: slip   8.4 deg, offset  8.04 m (largest at row 295), off 8 m
+     exact curvature at 0.34 s          G x 1.00 lag 0.26: slip  10.9 deg, offset  1.14 m (largest at row 330), reached
+     exact curvature at 0.34 s          G x 1.50 lag 0.26: slip  13.7 deg, offset  8.03 m (largest at row 281), off 8 m
+     exact curvature at 0.40 s          G x 0.67 lag 0.26: slip   8.4 deg, offset  8.00 m (largest at row 303), off 8 m
+     exact curvature at 0.40 s          G x 1.00 lag 0.26: slip  10.4 deg, offset  1.95 m (largest at row 288), reached
+     exact curvature at 0.40 s          G x 1.50 lag 0.26: slip  13.0 deg, offset  8.03 m (largest at row 268), off 8 m
+     exact curvature at 0.50 s          G x 0.67 lag 0.26: slip   8.1 deg, offset  8.04 m (largest at row 312), off 8 m
+     exact curvature at 0.50 s          G x 1.00 lag 0.26: slip   9.7 deg, offset  3.93 m (largest at row 288), reached
+     exact curvature at 0.50 s          G x 1.50 lag 0.26: slip  12.3 deg, offset  8.02 m (largest at row 253), off 8 m
+     W2 sign check: the exact curvature (0.2 s) and the chord agree in sign on 49 of 49 rows in 170-320
