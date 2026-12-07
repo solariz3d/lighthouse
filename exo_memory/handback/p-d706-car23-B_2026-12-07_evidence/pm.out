@@ -1,0 +1,12 @@
+T_L 0.34 tc 0.24: crossover 4.50 rad/s, PM -10.2 deg
+T_L 0.34 tc 0.26: crossover 4.40 rad/s, PM -12.0 deg
+T_L 0.34 tc 0.28: crossover 4.30 rad/s, PM -13.7 deg
+T_L 0.6 tc 0.24: crossover 3.01 rad/s, PM 11.7 deg
+T_L 0.6 tc 0.26: crossover 2.95 rad/s, PM 9.7 deg
+T_L 0.6 tc 0.28: crossover 2.90 rad/s, PM 8.0 deg
+T_L 1.5 tc 0.24: crossover 1.39 rad/s, PM 39.6 deg
+T_L 1.5 tc 0.26: crossover 1.38 rad/s, PM 38.2 deg
+T_L 1.5 tc 0.28: crossover 1.37 rad/s, PM 36.8 deg
+T_L 2 tc 0.24: crossover 1.07 rad/s, PM 45.6 deg
+T_L 2 tc 0.26: crossover 1.06 rad/s, PM 44.5 deg
+T_L 2 tc 0.28: crossover 1.06 rad/s, PM 43.4 deg
