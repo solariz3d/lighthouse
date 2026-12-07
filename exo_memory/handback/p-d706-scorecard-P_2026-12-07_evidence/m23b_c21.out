@@ -1,0 +1,23 @@
+car 1: 165365 A frames; 3 traversal(s) of rows 150-340 on the line that reach row 250
+
+pass at t 19.1 (306 km/h at row 250):
+  rows 250-300: 0 frames past 90; all four unloaded 0.2 s never; over 8 m never; largest |206| 1.28 m (-1.28) at row 286
+  the chair's row (no spin AND largest |206| 3-8 m): FAILS; N: holds
+  206 at rows 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330: 0.14 0.15 0.13 0.09 0.01 -0.13 -0.27 -0.28 -0.28 -0.49 -0.73 -1.02 -1.24 -1.26 -0.95 -0.37 0.10 0.15
+  rows 160-330: largest |206| 1.28 m at row 286; largest slip 53.6 deg
+
+pass at t 120.2 (304 km/h at row 250):
+  rows 250-300: 0 frames past 90; all four unloaded 0.2 s never; over 8 m never; largest |206| 1.19 m (-1.19) at row 286
+  the chair's row (no spin AND largest |206| 3-8 m): FAILS; N: holds
+  206 at rows 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330: 0.32 0.31 0.25 0.14 -0.03 -0.28 -0.45 -0.44 -0.38 -0.47 -0.62 -0.88 -1.13 -1.18 -0.92 -0.41 0.03 0.12
+  rows 160-330: largest |206| 1.19 m at row 286; largest slip 55.0 deg
+
+pass at t 221.2 (305 km/h at row 250):
+  rows 250-300: 0 frames past 90; all four unloaded 0.2 s never; over 8 m never; largest |206| 1.20 m (-1.20) at row 286
+  the chair's row (no spin AND largest |206| 3-8 m): FAILS; N: holds
+  206 at rows 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330: 0.32 0.31 0.25 0.14 -0.04 -0.28 -0.45 -0.44 -0.37 -0.47 -0.63 -0.89 -1.14 -1.19 -0.92 -0.40 0.04 0.12
+  rows 160-330: largest |206| 1.20 m at row 286; largest slip 55.1 deg
+
+the model (B diag23b.out, lag 0.26 s, nominal G), 206 at the same rows: 0.50 0.49 0.47 0.44 0.37 0.19 -0.16 -0.67 -1.28 -1.92 -2.45 -2.92 -3.36 -3.81 -4.25 -4.65 -4.92 -5.02; largest |206| at rows 250-300 4.25 m
+the car, median 206 per row over the passes: 0.32 0.31 0.25 0.14 -0.03 -0.28 -0.45 -0.44 -0.37 -0.47 -0.63 -0.89 -1.14 -1.19 -0.92 -0.40 0.04 0.12
+the chair's row holds on 0 of 3; N holds on 3 of 3; so the chair's row FAILS, N HOLDS

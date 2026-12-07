@@ -2490,4 +2490,161 @@ Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
 
 They print rows, offsets, speeds, rates, columns and counts, and no position and no value of his.
 
-NEXT: librarian reads §28 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; B proposes the line law's fit to car23's plant (28.4) and Y's timed-lap wording (28.1) when the librarian has read §28
+## 29. car23b scored (the chair's 19:13:00Z and 19:13:14Z; `handback/p-d706-car23-B_2026-12-07.md` §6.2-§6.5, §7-§8; librarian "13:12"; E's car23b run): no spin at rows 250-300, but the model's row fails, and the car leaves wide at row 350 on every pass
+
+**The chair's row first (librarian "13:12", registered before the run): fails on all 17 passes.**
+- The row: no spin at rows 250-300, AND the offset there 3-8 m (the model's band). I read it as: no frame past 90° at rows 250-300,
+  and the largest |206| over those rows inside 3-8 m.
+- **No spin:** holds. 0 frames past 90° at rows 250-300 on all 17 passes.
+- **The offset 3-8 m:** fails. The largest |206| at rows 250-300 is **2.09-2.10 m**, at row 250, on every pass. The model's is 4.25 m.
+- So no spin shows the model plant wrong; the row fails on its other half. At these rows the car runs narrower than the model, and on
+  the other side of the line if the model's offset is signed as 206 is (I did not check that).
+- The control: car21's largest |206| at rows 250-300 is 1.19-1.28 m (`m23b_c21.out`). So the 3-8 m band reads the model's fidelity,
+  not a good line. A car that drives the line well fails it too.
+
+**The bench's Y3 red, beside the score** (B §7.2): on the model, car23b runs **4.4-5.8 m wide** at row 330 at the nominal gain, and
+past 8 m at 0.67× or 1.5×, with its slip under 15°. On the car, at the same places (`m23b_c23b.out`, every 10 rows from 160 to 330,
+the frame nearest each row; the 17 passes agree within 0.02 m):
+
+| row | 160 | 180 | 200 | 220 | 230 | 240 | 250 | 260 | 270 | 280 | 290 | 300 | 310 | 320 | 330 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| the model's 206, m (B `diag23b.out`, lag 0.26 s, nominal gain) | +0.50 | +0.47 | +0.37 | −0.16 | −0.67 | −1.28 | −1.92 | −2.45 | −2.92 | −3.36 | −3.81 | −4.25 | −4.65 | −4.92 | **−5.02** |
+| **car23b's 206, m** (median of 17) | +0.71 | +1.38 | +2.03 | +2.41 | +2.48 | +2.45 | +2.09 | +1.77 | +1.44 | +1.02 | +0.87 | +0.95 | +1.35 | +2.01 | **+3.12** |
+| car21's 206, m (the control, its first pass) | +0.14 | +0.13 | +0.01 | −0.27 | −0.28 | −0.28 | −0.49 | −0.73 | −1.02 | −1.24 | −1.26 | −0.95 | −0.37 | +0.10 | +0.15 |
+
+- **Is the model's wide line real?**
+  - In size, partly. The car is 2.0-2.5 m off at rows 200-250, and 3.1-3.3 m off around row 330 against the model's 5.0 m.
+  - In shape, no. The car goes out early (rows 160-240), comes back to 0.9 m at row 290, then goes out again from row 300. The model's
+    offset grows one way from row 210 to row 330.
+- **Past the model's last row it goes on:** +4.8 m at row 339 and **+8.1 m at row 350** (pass 1). All four tyres are off the road by
+  row 355-361. The model stops at row 330, so it cannot show this.
+
+**N, no spin at rows 250-300 (B §6.3): holds, on all 17 passes.**
+- At rows 250-300 there are 0 frames past 90°, the tyres are never unloaded for 0.2 s, and the car is never over 8 m off. The largest
+  slip over rows 160-330 is 16.5-16.6°.
+- car23 (§28) spun at row 256-258 on all 18 passes. So **the spin §28 traced to the line law's wind-up is gone**. B §6.4's N held, at
+  about 60%, lowered to about 45% after the red Y3 (B §7.5).
+
+**R, reach and hold the Bus Stop: fails, as registered.** No pass reaches row 2000, and §6.3 is wrong if fewer than two do.
+- Every pass leaves the line at row **350**: over 8 m at row 350, and all four tyres unloaded for 0.2 s at row 355, at 291 km/h. There is
+  no spin before it: in pass 1 the slip is 2-9° at rows 339-350.
+- That is **B §6.5's second unwelcome outcome**, "holds rows 250-300 but leaves wide … more than 8 m off the line, with no frame past
+  90°, at a turn the bound starves". It comes 20 rows past the model's last row.
+- The first frame past 90° on each pass is at row 911-915, at 218-236 km/h. By then the car has been off the road for about 560 rows.
+
+**The mechanism, in one line, as a candidate:**
+- The car rotates on the line's turn at rows 279-303, yawing at +1.0 to +1.15 rad/s.
+- Its course follows late and keeps turning at 0.65-1.0 rad/s through rows 315-339, where the line has eased: car21's course is
+  0.1-0.4 rad/s there.
+- So the car overshoots to the outside, from +1.0 m at row 303 to +8.1 m at row 350, with its slip falling from 16° to 2°.
+- Meanwhile its column stays near 0 (−0.06 → +0.08). The feed-forward (213) turns it only from −0.05 to +0.05.
+- The line part's bound is 1 g, 9.81/80.6 = 0.12 rad/s at 290 km/h. That is about a fifth of the course's excess over car21's here.
+- measured: the rows, offsets, columns, 213 and rates below. inferred: the cause, that the feed-forward is late and the bounded line
+  part returns too slowly after the corner's exit.
+  - This is B §8.4's cause 1 ("the feed-forward is late", about 0.1-0.2 s of lead against 0.34 s of lag).
+  - It is also B §8.3's untested residual: "the line part's slow return … after the corner's exit". There the model's largest offset
+    was at row 330, the end of its span.
+  - On the car the miss lands at the exit too, 20 rows later and larger.
+- B §7.3 ruled out the bound itself on the model (3 g: 4.98 m).
+
+**The run:** E's `p1/car23b/rec`, car 1 (car 0, his car, parked).
+- **Which car (B §7.5):**
+  - E's tree list reads "128 files, 128 listed; EQUAL" (5f48d62d…).
+  - `diff -rq` of E's `car23b-p70` against B's `run23b\cars\car23b`: only the added `t180_pace_sweep.txt`.
+  - The log has the "(car23)" controller line ("his steer items read, none nil") and the "(car23b)" line ("the line law asks a yaw
+    rate … bounded at 9.81 m/s2, its integral 3.0 s, held at the bound … |G| 2.42/3.93/5.03/7.31").
+  - It has the section line "rows 2000-2200 driven at 50.6 deg". It has no warning and no "drives as" line.
+  - So it is car23b. The log's line of his item values is not copied anywhere.
+- **The checks:** acs.exe exited with code 0 after 486.6 s, SPAWN OK, the restore SAME / SAME, his track BYTE-EQUAL, exit 0.
+- **The cap:** 0 frames over it.
+
+### 29.1 Where it leaves: rows 150-361, car23b pass 1 against car21's out-lap (`line_c23b.out`, `line_c21L1_b.out`)
+
+Rates are in rad/s. 203 and 211 are the record's columns. 213 is the yaw law's feed-forward column (B §6.1).
+
+| row | car23b km/h | 206, m | 203 / 211 / 213 | yaw | course | slip | tyres | car21 L1 206, m | yaw | course | slip |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 201 | 315 | +2.07 | −0.08 / −0.02 / −0.06 | 0.46 | 0.21 | 3 | 4 | +0.01 | 1.53 | 0.24 | 9 |
+| 227 | 303 | +2.47 | −0.12 / −0.03 / −0.07 | 0.61 | 0.53 | 6 | 4 | −0.30 | 1.19 | 0.68 | 22 |
+| 253 | 302 | +1.95 | −0.12 / −0.02 / −0.08 | 0.72 | 0.67 | 11 | 4 | −0.59 | 0.44 | 0.53 | 24 |
+| 279 | 287 | +1.04 | −0.14 / −0.03 / −0.10 | 1.13 | 1.11 | 15 | 4 | −1.24 | 1.95 | 1.01 | 32 |
+| 303 | 280 | +1.02 | −0.11 / −0.02 / −0.08 | 1.01 | 1.06 | 16 | 4 | −0.73 | 1.56 | 0.84 | 52 |
+| 315 | 279 | +1.66 | −0.06 / −0.01 / −0.05 | 0.73 | **0.87** | 16 | 4 | −0.06 | −2.55 | **0.38** | 42 |
+| 327 | 279 | +2.73 | −0.00 / −0.00 / −0.02 | 0.61 | **1.00** | 14 | 4 | +0.17 | −1.55 | **0.20** | 18 |
+| 339 | 284 | +4.78 | +0.04 / +0.01 / +0.02 | −0.07 | **0.65** | 9 | 4 | −0.07 | −1.17 | **0.12** | 7 |
+| 350 | 290 | **+8.10** | +0.08 / +0.01 / +0.05 | −0.38 | −0.01 | 2 | 4 | −0.34 | −1.27 | −0.03 | 4 |
+| 361 | 290 | +10.65 | +0.16 / +0.03 / +0.10 | 0.04 | −0.02 | 1 | **0** | −0.30 | −1.65 | −0.49 | 15 |
+
+- **On the way in** (rows 200-300): car23b stays at slip 3-16°, against car21's 9-52°, with its column about car21's size.
+  - It holds the line within +2.5 m and does not wind up: |203| peaks at 0.146 at row 275.
+  - §28's line part went to −0.96 here.
+- **On the way out** (rows 315-339): car21 swings its tail (yaw −2.55 to −1.17) and its course eases to 0.1-0.4 rad/s. car23b's yaw
+  falls to 0, but its course stays at 0.65-1.0, so it keeps turning the way the line has stopped turning.
+- **The speed** rises from 279 to 291 km/h through rows 327-354, under gas. car21 L1 is at 282-308 on the same rows.
+- **The line part** is not printed as a column. B §6.1's formula, 203 − 211 × the column's clamp − 213, needs the clamp, which the
+  record does not carry.
+  - With a clamp of 1-1.5 it is +0.017 to +0.022 at row 350.
+  - The bound, in column units at 290 km/h, is 0.12 rad/s ÷ |G| 7.31 = 0.017.
+  - So the line part sits at or near its bound there. That is inferred, not checked.
+
+### 29.2 car23's rows (B §2.2-§2.5, and §6.3's wording for Y and C)
+
+| row | registered | read | verdict |
+|---|---|---|---|
+| **the chair's** (librarian "13:12") | no spin at rows 250-300, AND the offset there 3-8 m | no spin on 17 of 17; the largest \|206\| is 2.09-2.10 m | **fails** (the offset half) |
+| **N** (§6.3) | at rows 250-300: no spin, no 0.2 s unloaded, never over 8 m | 17 of 17 | **holds** |
+| **R** (§6.3) | at least two passes reach row 2000, and B holds on each | 0 reach row 2000; every pass leaves at row 350 | **fails** |
+| **Y** (§6.3: all ground grip frames, any lap reached) | inside his band in 2 of 3 | one band read: 20-80 km/h, 48,186 frames, −2.44 per unit at 0.18 s, 1.8× his, outside. 80-150 km/h 61 frames and 150-250 km/h 0 frames, so not read | **wrong as worded** (inside in 0 of 1 read); the pass cannot be met on one band |
+| **C** (§6.3) | lag 0.26-0.60 s in 2 of 3 | 0.32 s at 20-80 km/h, inside; the other bands not read | neither pass nor wrong (1 of 1 inside) |
+| L | no bar | yaw lag 0.18 s at 20-80 km/h (his 0.42) | – |
+| H1 (§2.3) | on the timed laps | no timed lap | not reached |
+| H2 (§2.5) | inside his band in all 22 of C's sections, no spin frame (as P §23.2 read it: section medians on the timed laps) | no timed lap and no ground frame in any section. The spin frames (from row 911) come after the car has left the road | not reached on the sections; see below |
+| H3 (§2.5) | 0 lock-to-lock swings a lap | no lap. A reading over the run: 0 swings (`d1_c23b.out`) | not reached; 0 as a reading |
+| H4 (§2.5) | car19f's L1-L4 over the jump | 0 passes over row 5502 | not reached |
+| **H5** (§2.5) | 3 laps, no put-back | 0 laps, 16 put-backs | **fails** |
+| S1 | a reading | x past his peak on 0 steps on all 9 counts lines (car23: 11.4-18.1%) | – |
+
+- **Why so few grip frames above 80 km/h.** Of car23b's 73,480 frames at 80-250 km/h:
+  - 35,404 are off the line (209 neither 1 nor 6) and 21,582 are on fewer than four tyres, mostly after the departure;
+  - 16,433 are on the line with |203| under 0.02, the straight before the turn;
+  - 61 are grip frames.
+  - Where it turns, the car is at 278-315 km/h, above the top band. So Y and C read only the 20-80 km/h band, as in §28.1. Read it as a
+    direction, not a lap's value.
+- **H2, a question for the librarian, not a correction.** §28 read car23's H2 as "fails" on its spin frames on the line at rows
+  222-405. B §6.3 ruled that H1 with no timed lap is "not reached", but said nothing of H2.
+  - For car23b I read H2 as not reached: the sections have no ground frame, and its spin frames are off the road.
+  - If H2 with no timed lap should be "not reached" for car23 as well, §28.3's H2 changes from fails to not reached. That ruling is
+    the librarian's. §28's other verdicts stand either way.
+- **The registered "wrong if" rows met:** the chair's, R, Y as worded, and H5.
+- **B's predictions (§6.4):**
+  - N held (about 60%; about 45% after §7.5): right.
+  - R reached on two or more passes (about 50%): wrong. B held where reached (about 45%): not reached.
+  - Y "nearer his than car23's 1.5-2.1×; inside in 2 of 3 (about 35%)": wrong. 1.8× is inside car23's range, inside in 0 of 1.
+  - H1 short in at least one row (about 65%): not reached.
+
+### 29.3 What it says
+
+- The line law's refit removed §28's spin. The car now holds the turn's entry at 3-16° of slip with a small column.
+- It leaves on the way out. Its course keeps turning for 0.3 s or more after the line has eased, and the bounded line part does not take
+  back the excess.
+  - That is where B's model put its own residual (B §8.3: "the line part's slow return … after the corner's exit", untested).
+  - On the car it happens 20 rows past the model's last row, and larger.
+- The model's wide line is not the car's line at rows 250-300: 2.1 m against 4.25 m, and on the other side if the signs mean the same.
+  At row 330 the two differ by 2 m in size.
+- So Y3's red warned of a real wide line, but not where it is. The car's is at the exit, past the model's span.
+- **Falsifier of the candidate:** B §8.4's car23c reads κ_L at the lag's lead (0.34 s ahead on the model, 1.14 m at row 330). If such
+  a car still goes over 8 m at rows 340-355 with no spin, lateness is not the cause. Then the line part's slow return is: its bandwidth,
+  or its bound at the exit.
+- Not read: the yaw law's own ω_ask and line part by row. The record carries 213 but not the clamp, so the line part is inferred. A
+  record of the line part (or of the clamp) would settle 29.1's last point.
+
+Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
+- `m23b.js` (the chair's row, N, and the offset at the model's rows) → `m23b_c23b.out`, with the controls `m23b_c21.out` and
+  `m23b_c23.out`;
+- `line23.js` (now with 213) → `line_c23b.out`, `line_c21L1_b.out` (rows 150-370);
+- `run23.sh` (now runs m23b.js) → `y23_c23b.out`, `y23all_c23b.out` (the registered Y and C, by §6.3), `score_c23b.out`,
+  `side_c23b.out`, `score19f_c23b.out`, `lap_c23b.out`, `d1_c23b.out`.
+
+They print rows, offsets, speeds, rates, columns and counts, and no position and no value of his.
+
+NEXT: librarian reads §29 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; B builds car23c (B §8.4: κ_L at the lag's lead) against the exit overshoot at rows 315-350 (29.3) when the librarian has read §29
