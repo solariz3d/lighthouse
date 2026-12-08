@@ -41,7 +41,11 @@ const T = ini('tyres.ini'), SU = ini('suspensions.ini'), CI = ini('car.ini');
 const lut = (n) => fs.readFileSync(path.join(DATA, n), 'utf8').split(/\r?\n/).map((l) => /^\s*([\d.]+)\s*\|\s*([\d.]+)/.exec(l)).filter(Boolean).map((m) => [+m[1], +m[2]]);
 const muAt = (L, fz) => { if (fz <= L[0][0]) return L[0][1]; if (fz >= L[L.length - 1][0]) return L[L.length - 1][1];
   for (let k = 1; k < L.length; k++) if (fz <= L[k][0]) return L[k - 1][1] + (L[k][1] - L[k - 1][1]) * (fz - L[k - 1][0]) / (L[k][0] - L[k - 1][0]); };
-const MASS = +CI.BASIC.TOTALMASS, G = 9.81, SUCTION = 200;   // the suction is car21's own C21_SUCTION (script_opponent.lua)
+// the suction is car21's own C21_SUCTION, read in place from the built script_opponent.lua (as read21c.js does), never written here
+const sucM = /C21_MASS,\s*C21_SUCTION\s*=\s*[\d.]+\s*,\s*([\d.]+)/.exec(fs.readFileSync(path.join(DATA, 'script_opponent.lua'), 'utf8'));
+if (!sucM) die('no C21_SUCTION in script_opponent.lua');
+const MASS = +CI.BASIC.TOTALMASS, G = 9.81, SUCTION = +sucM[1];
+if (!(SUCTION > 0)) die('C21_SUCTION in script_opponent.lua is not a positive number');
 const LAT = lut(T.FRONT.DY_CURVE), LONG = lut(T.FRONT.DX_CURVE), NMAX = 4 * Math.min(LAT[LAT.length - 1][0], LONG[LONG.length - 1][0]) / MASS;
 const AX = ['FRONT', 'REAR'].map((k) => ({ a: +T[k].FRICTION_LIMIT_ANGLE * Math.PI / 180, L: +T[k].FALLOFF_LEVEL, S: +T[k].FALLOFF_SPEED }));
 const WB = +SU.BASIC.WHEELBASE, CG = +SU.BASIC.CG_LOCATION, DF = WB * (1 - CG), DR = WB * CG;

@@ -2508,3 +2508,9 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 - Evidence: `exo_memory/handback/p-d706-grip-C_2026-12-07_evidence/` (`read21c.js` 5c2eadb39b03c596 → `read21c.public.out` 9811e081cd4590d5; `brake21c.js` d066b934de0cd2c3 → `brake21c.public.out` 176e086304361199; `timeline21c.js` 19ea9704dfb21783 → `timeline21c.p2.out` 7135296d6425ca5f, `timeline21c.p6.out` 39ababdea349ed29; sha256)
 - Hand-back: `exo_memory/handback/p-d706-grip-C_2026-12-07.md` §10
 - Habit: read the pedals the wheel law gets (published 201/202), never the record's game `gas`/`brake` columns; read a CSP "stuck row" as the nearest row of a car in the air, and find the take-off by the first frames with no wheel down.
+
+## 2026-12-08 — D706 slide21.js forward fix: car21's suction read in place
+- `slide21.js` (9316ce0ef) wrote car21's `C21_SUCTION` as a literal; now it reads it from the built `script_opponent.lua` as `read21c.js` does, refusing when absent (sha256 1918666c648aac0a, was 51cf6495f747c1e4).
+- Before/after on §9's inputs (run21 data, p1/car21 record, lap A): both public outputs and the scratch output byte-identical (7ec5d4e91dbc951b, 40a8a633dbb2fa98; scratch 67f4e359c87f785d).
+- Hand-back: `exo_memory/handback/p-d706-grip-C_2026-12-07.md` §10.7
+- Habit: any constant car21's script labels as his car's (mass, suction) is read from the built script in place, never typed into a committed script; grep origin for the figure before ringing.
