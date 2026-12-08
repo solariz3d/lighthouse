@@ -1,0 +1,4 @@
+car21d: 131 files (car21c 130); added <car>/data/t180_c21d.lua; changed <car>/data/script_opponent.lua, <car>/data/t180_arms.txt; removed 0
+script_opponent.lua: 13 anchored edits, each found once; sha256 5de8a2181331a3bbc8648a308c44ccd85cbb042fe437ad1e1540732886ad695a
+t180_c21d.lua sha256 c2d82f2b25ff02a0e7670466caaca77fc5634752e92313a7bd79ee15d3b5e8ac; t180_arms.txt sha256 e54f7369ad37ff7d...
+the tree sha256 5fc7089b67465df194f5d88fcd5d4d6f3306122e930551a16e884f5e3179c524

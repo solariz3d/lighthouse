@@ -1,0 +1,20 @@
+ok   B0 both cars read the profile: car21 9629 rows, car19f 9629 rows; skill 0.70
+ok   B0 car21 loaded the ceiling and the drift target: grip loaded
+     log: T-180 local AI (car21): grip ceiling from t180_up_<track id>.csv (9450 rows) and his tyre luts (mass <masked> kg, suction <masked> N per m/s): 902 ground row ceiling(s) set or lowered to the window's top; held at no speed before the guard 0 (carried 0); drift target 0.64 s x the turn rate
+     log: T-180 local AI (car21): rows 2000-2200 driven at 50.6 deg with the turn rate's sign, blended from the law over 30 rows at each end (t180_drift_<track id>.txt)
+     log: T-180 local AI (car21): grip ceiling from t180_up_<track id>.csv (9450 rows) and his tyre luts (mass <masked> kg, suction <masked> N per m/s): 902 ground row ceiling(s) set or lowered to the window's top; held at no speed before the guard 0 (carried 0); drift target 0.64 s x the turn rate
+     log: T-180 local AI (car21): rows 2000-2200 driven at 50.6 deg with the turn rate's sign, blended from the law over 30 rows at each end (t180_drift_<track id>.txt)
+     log: (arms) car 1 pass 1 arm v3g
+FAIL R0 the car reads the four arms with B21_T and B21_G, logs a (car21d) start line, "edit d off" 0, and car 1 starts on d-all: arms v3g (5); car21d start lines 0; capped target NONE; "edit d off" 0
+FAIL G1 the gear: at 0.03 and 0.29 of his speed on rows 31 and 1106 (his gear 5th), on his ratios, the requested index is under 6 and its factor >= 1: his ratios read; 4 steps, 4 off; his gear not 5th on 0; v3g row 30 at 0.03: index 6, factor 0.40; v3g row 30 at 0.29: index 6, factor >= 1; v3g row 1105 at 0.03: index 6, factor 0.40; v3g row 1105 at 0.29: index 6, factor >= 1
+FAIL G2 at his own speed: the module steps down none of his rows, and every placement asks his gear + 1 with the mask's 8: NO t180_c21d; his rows stepped down - of 9629; 40 placements, 0 off
+FAIL L1 the V3 law: on car 1 each wheel's |grip| is cap x x up to his peak and cap x shape(x) past it (1e-6), with the twin's sign; at his peak (the servo, x = 1) it is the cap where car21's linear law is under it: 192 wheel-steps (at the peak 106, under it 54, past it under 20 km/h 32), 192 off, sign against the twin 0; car21's linear law under the cap at the peak on 96
+FAIL T1 the target cap: rows are capped, none of them a take-off row and none raised; on d-all and d-noV3 the published target is never over car21's and is under it with the mask's 64 where the cap binds; gate and c21 publish car21's: capped rows 0 (0 of rows 241-250), take-off or raised 0; 0 binding placements, not under car21's 0; over car21's 0; gate and c21 off car21's 0 of 60
+FAIL B1 edit b: on his run rows over the guard, the brake is his deceleration over car21's brake law per unit input (1e-9), with the mask's 2, and under his pedal on some: the script's mass read; 20 steps, 20 off; under his pedal on 0
+FAIL S1 the counter: the built script counts x past his peak at x > 1.001, once, and no 1 + 1e-9 counter is left (the source; the bench cannot show the game's rounding): x > 1.001 counters 0; 1 + 1e-9 left 1
+FAIL P1 the gate: on his rows under 10 deg the setpoint is 0; on his rows of 10 deg or more it is his |beta| (1e-9) with the law's sign; on gate, d-all and d-noV3; c21's is car21's: 15 steps under 10 deg (setpoint 0 on 0), 15 at 10 deg or more, 30 off; c21 off car21 on 0; his beta's sign agrees with the law's on 15 of 15
+FAIL C1 arm c21 is car21: no car21d in this car
+FAIL I1 the arms isolate: no car21d in this car
+FAIL A1 the arms by lap: no car21d in this car
+FAIL A2 a tow advances the arm: no car21d in this car
+bench21d: 2 passed, 12 failed
