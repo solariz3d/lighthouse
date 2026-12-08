@@ -10,6 +10,8 @@ if (!refName) { console.error('usage: node envelope-run.js <analyze.js> <TH prof
 const { series } = require(path.resolve(anaF));
 if (!process.env.TH_FILE_RE) throw new Error("set TH_FILE_RE: the pattern of the TH replay file names (kept out of this file)");
 const TH_RE = new RegExp(process.env.TH_FILE_RE, "i");
+// PLAN=1: the course rate from the plan heading of the positions, for a record that carries no body-frame rate (a record read the same way)
+if (process.env.PLAN === "1") console.error("PLAN=1: course rate from the plan heading of the positions");
 const h6 = (s) => crypto.createHash('sha256').update(String(s)).digest('hex').slice(0, 6);
 const SEC = [9150, 200, 1650, 2000, 2200, 2700, 3100, 3450, 3700, 4050, 4450, 4750, 4980, 5200, 5502, 5700, 6250, 6800, 7230, 7700, 8100, 8400];
 // sector k runs from gate SEC[k] to SEC[k+1]; k = 0 is C's section 1 (9150 -> 200), as in P §35-37
@@ -43,7 +45,7 @@ for (const f of files) {
   // (lap A: 5902 frames x 0.015 s = 88.530 s against AC's 88.534), so either base would do; the lap clock is the one used
   const fr = []; let tt = 0, pt = null; for (let i = 1; i < S.n - 1; i++) { const o = S.rows[i]; if (!o) continue;
     const d = pt === null ? 0 : o.t - pt; tt += pt === null ? 0 : (d > 0 && d < 10 * S.dt ? d : S.dt); pt = o.t;
-    fr.push({ i, tt, x: o.x, y: o.y, z: o.z, v: o.v, air: o.air, gear: o.gear, rpm: o.rpm, srMax: Math.max(...['FL', 'FR', 'RL', 'RR'].map((k) => Math.abs(o['sr' + k]))), beta: o.beta, gas: o.gas, brake: o.brake, cr: Number.isFinite(o.courseRate) ? o.courseRate : NaN }); }
+    fr.push({ i, tt, x: o.x, y: o.y, z: o.z, v: o.v, air: o.air, gear: o.gear, rpm: o.rpm, srMax: Math.max(...['FL', 'FR', 'RL', 'RR'].map((k) => Math.abs(o['sr' + k]))), beta: o.beta, gas: o.gas, brake: o.brake, ...(process.env.PLAN === "1" ? {} : { cr: Number.isFinite(o.courseRate) ? o.courseRate : NaN }) }); }
   const sig = E.gearSignature(fr);
   E.kinematics(fr, S.dt);
   const th = TH_RE.test(f); // the TH label's file pattern comes from the environment, so no track name is written here

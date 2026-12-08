@@ -1,0 +1,48 @@
+record: car 1, 407501 frames, 9 lap events; armsplit: 10 passes; log: 0 tows, 0 put-backs, 9 pass-end lines
+
+| lap | time s | arm (armsplit) | passes over it | tows / put-backs in it | pass-end lines at its end | O's falsifier |
+| 1 | 109.766 | all | 1 | 0 / 0 | all | holds |
+| 2 | 102.162 | ped | 1 | 0 / 0 | ped | holds |
+| 3 | 102.942 | drv | 1 | 0 / 0 | drv | holds |
+| 4 | 102.258 | c21 | 1 | 0 / 0 | c21 | holds |
+| 5 | 102.537 | all | 1 | 0 / 0 | all | holds |
+| 6 | 102.077 | ped | 1 | 0 / 0 | ped | holds |
+| 7 | 103.143 | drv | 1 | 0 / 0 | drv | holds |
+| 8 | 102.158 | c21 | 1 | 0 / 0 | c21 | holds |
+| 9 | 102.530 | all | 1 | 0 / 0 | all | holds |
+pass-end lines at no lap end: 0
+
+| arm | timed laps (lap: s) | mean s | against lap A 88.534 | against the ideal 87.861 | departures |
+| all | 5: 102.537, 9: 102.530 | 102.534 | +13.999 | +14.672 | 0 |
+| ped | 2: 102.162, 6: 102.077 | 102.120 | +13.585 | +14.258 | 0 |
+| drv | 3: 102.942, 7: 103.143 | 103.043 | +14.508 | +15.181 | 0 |
+| c21 | 4: 102.258, 8: 102.158 | 102.208 | +13.674 | +14.347 | 0 |
+LAPS lines for sec37b: all=5,9 ped=2,6 drv=3,7 c21=4,8
+
+gearing: the car's signature over its timed laps has 1 gears (6); classes it matches: none; its rpm per km/h against G13 (lap A), by gear: 6: differs by more than 2%
+  arm all: 1 gears (6); classes none; against G13 6: differs by more than 2%
+  arm ped: 1 gears (6); classes none; against G13 6: differs by more than 2%
+  arm drv: 1 gears (6); classes none; against G13 6: differs by more than 2%
+  arm c21: 1 gears (6); classes none; against G13 6: differs by more than 2%
+judged as: no class of his (every frame unseen under check); the second reading uses G13, his TH gearing, gear-free
+
+check() against the car's own gearing class (none), clean timed laps, frames at 0.015 s
+| arm | frames | flagged | by reason |
+| all | 13671 | 13671 (100.00%) | unseen 13671 (100.00%) |
+| ped | 13616 | 13616 (100.00%) | unseen 13616 (100.00%) |
+| drv | 13739 | 13739 (100.00%) | unseen 13739 (100.00%) |
+| c21 | 13627 | 13627 (100.00%) | unseen 13627 (100.00%) |
+
+the second reading: G13, the loosest of his gears in the band (a frame out here is out in any gear)
+| arm | frames | flagged | by reason |
+| all | 13671 | 2364 (17.29%) | unread 1525 (11.15%), accel 402 (2.94%), brake 285 (2.08%), unseen 93 (0.68%), slide 59 (0.43%) |
+| ped | 13616 | 2537 (18.63%) | unread 1732 (12.72%), accel 328 (2.41%), brake 304 (2.23%), unseen 103 (0.76%), slide 70 (0.51%) |
+| drv | 13739 | 2149 (15.64%) | unread 1751 (12.74%), unseen 268 (1.95%), brake 118 (0.86%), slide 14 (0.10%) |
+| c21 | 13627 | 2007 (14.73%) | unread 1663 (12.20%), unseen 186 (1.36%), brake 105 (0.77%), slide 53 (0.39%) |
+
+the second reading, frames out by section (accel, brake, course, latg, slide; unseen and unread left out)
+| arm | sections with frames out (section: count by reason) |
+| all | 1: brake 36 accel 377; 2: slide 5; 3: brake 39; 10: brake 46; 17: brake 68; 18: brake 4; 19: brake 43; 20: slide 4 accel 25 brake 12; 21: brake 18; 22: brake 19 slide 50 |
+| ped | 1: brake 52 accel 303; 2: slide 5; 3: brake 38; 4: slide 10; 10: brake 42; 11: slide 3; 17: brake 69; 18: brake 4; 19: brake 44; 20: slide 3 accel 25 brake 13; 21: brake 18; 22: brake 24 slide 49 |
+| drv | 1: brake 30; 17: brake 74; 20: slide 5; 22: brake 14 slide 9 |
+| c21 | 1: brake 2; 11: slide 2; 17: brake 75; 20: slide 4; 22: brake 28 slide 47 |

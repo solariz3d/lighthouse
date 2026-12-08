@@ -3773,3 +3773,253 @@ rate`, which is his own fitted law (B §9.1). The agreement is the setpoint law 
 - This read compares the angle only as a description, in 37.1. It is not evidence for the plant.
 
 NEXT: librarian call_librarian with handback/p-d706-scorecard-P_2026-12-07.md when the per-section scorecard is read; B builds car21b from it
+
+## 38. car21b's run: each arm against lap A and his ideal lap, O's falsifier, and every frame against his envelope (the chair's 01:46:24Z; B §10.4; O §69; P envelope 360049392; TIER prove it for the envelope reading, check it for the bars; no AC run by me)
+
+stopped at: nothing open when the order came. The envelope was pushed (360049392) and rung, and no merge, commit, push or AC run was
+open. The order was new work.
+
+The source is E's car21b run, read from its record, because E's filing was not on origin when I scored:
+- the record: `e-d706\p1\car21b\rec`, 189 files, digest list sha256 bf2a577e7b5321b7;
+- the CSP log: `e-d706\p1\car21b-csp.log`, sha256 fbdc2ebd05efc96a;
+- the launcher's own exit lines: "trackhash compare … BYTE-EQUAL", no acs.exe after, exit 0.
+
+The arm table is the car's `data\t180_arms.txt` in `e-d706\car21b2` (sha256 c0e43229ef0299f3). His lap A is `ref_rows.tsv` (sha256
+92f364c0ce82849d, scratch). Evidence is in this hand-back's evidence folder; every output is listed in 38.7.
+
+### 38.1 The lead: each arm's laps against lap A (88.534 s) and his ideal (87.861 s)
+
+| arm | edits on (B §10.3) | its timed laps, s | mean s | over lap A | over the ideal |
+|---|---|---|---|---|---|
+| `all` | a, b, c, d | 5: 102.537, 9: 102.530 | **102.534** | +13.999 | +14.672 |
+| `ped` | a, b | 2: 102.162, 6: 102.077 | **102.120** | +13.585 | +14.258 |
+| `drv` | c, d | 3: 102.942, 7: 103.143 | **103.043** | +14.508 | +15.181 |
+| `c21` | none (the control) | 4: 102.258, 8: 102.158 | **102.208** | +13.674 | +14.347 |
+
+- Lap 1, the standing start on arm `all`, took 109.766 s and is not timed.
+- **No arm reaches the first target.** The best arm, `ped`, is 13.585 s over lap A.
+- **`all` is 0.326 s slower than its own control `c21`.** `drv` is 0.835 s slower than `c21`, and `ped` is 0.088 s faster.
+- **The control is itself 1.205 s slower than car21's p1 record** (102.208 against §37's 101.003), on the same car with every edit off.
+  So comparing this session with p1 carries about 1.2 s of drift. Within this session the arms compare cleanly against `c21`.
+
+### 38.2 Split and departures: O's §69 falsifier holds on all nine laps
+
+- O's armsplit (driver a1bed40, `armsplit.js`, run as a module) gives **10 passes**. The log gives **0 tows and 0 put-backs**.
+- Each of laps 1-9 lies inside exactly one pass, in the order all, ped, drv, c21, all, ped, drv, c21, all, which is the rotation O
+  §68 inferred.
+- **The falsifier holds on every lap.** Each lap's end has exactly one `(car21b): pass end, arm X` line within 0.5 s, and it names
+  armsplit's label for that lap.
+  - No pass-end line falls away from a lap end.
+  - All nine laps are clean, so **F does not fire**.
+- **The pass-end lines' own edit counters:**
+
+| arm | ground steps per pass | a | b | c | d |
+|---|---|---|---|---|---|
+| `all` | ~32,900-33,400 | ~14,900 | ~5,000-5,400 | ~13,800-14,300 | **0** |
+| `ped` | | ~14,800 | ~5,000 | 0 | 0 |
+| `drv` | | 0 | 0 | ~14,000 | **0** |
+| `c21` | | 0 | 0 | 0 | 0 |
+
+- **Edit (d), the geared drive, never acted on any pass.** Every frame of every arm is in 6th gear (`gearprobe.out`: all 13,671 frames
+  in 6th, ped 13,616, drv 13,739, c21 13,627). The car's gear is his on 1.3% of the ground rows on every arm, the same as car21's
+  (§37). **So `drv` is edit (c) alone, and `all` is (a) + (b) + (c).**
+
+### 38.3 The sections, per arm against lap A, and the control
+
+Each arm's section times are the mean of its two timed laps, by §37's method (`sec37b.js`, which is §37's `sec37.js` with a lap
+filter). The filter reproduces §37 exactly: with no filter, car21's p1 reads 101.003 s, over by 12.467 s.
+
+| section (rows) | his A | all | ped | drv | c21 | all − c21 |
+|---|---|---|---|---|---|---|
+| 1 (9150-200) | 4.564 | 5.088 | 4.949 | 4.999 | 5.037 | +0.051 |
+| 2 (200-1650) | 11.273 | 13.547 | 13.495 | 13.520 | 13.541 | +0.006 |
+| 3 (1650-2000) | 3.172 | 4.079 | 4.097 | 3.620 | 3.617 | **+0.462** |
+| 4 (2000-2200) | 2.535 | 2.659 | 2.605 | 2.623 | 2.630 | +0.029 |
+| 5 (2200-2700) | 4.628 | 5.559 | 5.597 | 5.664 | 5.686 | **−0.127** |
+| 6 (2700-3100) | 3.765 | 4.212 | 4.210 | 4.233 | 4.233 | −0.021 |
+| 7 (3100-3450) | 2.918 | 3.235 | 3.233 | 3.239 | 3.231 | +0.004 |
+| 8 (3450-3700) | 3.510 | 3.770 | 3.763 | 3.773 | 3.769 | +0.001 |
+| 9 (3700-4050) | 3.563 | 4.179 | 4.194 | 4.180 | 4.190 | −0.011 |
+| 10 (4050-4450) | 3.360 | 3.865 | 3.761 | 3.909 | 3.993 | **−0.128** |
+| 11 (4450-4750) | 2.370 | 2.679 | 2.755 | 2.669 | 2.755 | −0.076 |
+| 12 (4750-4980) | 2.190 | 2.474 | 2.421 | 2.490 | 2.439 | +0.035 |
+| 13 (4980-5200) | 2.655 | 2.972 | 2.995 | 3.010 | 3.028 | −0.056 |
+| 14 (5200-5502) | 2.430 | 2.551 | 2.555 | 2.558 | 2.560 | −0.009 |
+| 15 (5502-5700) | 1.530 | 1.654 | 1.644 | 1.653 | 1.653 | +0.001 |
+| 16 (5700-6250) | 5.895 | 6.593 | 6.593 | 6.662 | 6.660 | −0.067 |
+| 17 (6250-6800) | 5.775 | 7.382 | 7.302 | 7.667 | 7.394 | −0.012 |
+| 18 (6800-7230) | 3.578 | 4.034 | 4.016 | 4.072 | 4.024 | +0.010 |
+| 19 (7230-7700) | 4.957 | 6.043 | 6.006 | 5.559 | 5.563 | **+0.480** |
+| 20 (7700-8100) | 3.635 | 3.851 | 3.841 | 4.096 | 4.087 | **−0.236** |
+| 21 (8100-8400) | 2.957 | 3.683 | 3.655 | 3.687 | 3.661 | +0.022 |
+| 22 (8400-9150) | 7.275 | 8.422 | 8.430 | 9.161 | 8.459 | −0.037 |
+| Bus Stop (1921-2409) | 5.565 | 6.469 | 6.439 | 6.265 | 6.287 | +0.182 |
+| Cup Corner (7182-7619) | 4.237 | 5.351 | 5.311 | 4.851 | 4.852 | +0.499 |
+
+**What each edit does, read against `c21` in the same session:**
+
+- **The pedals, (a) + (b), on `ped`, cost time in 3 and 19 and gain it in 20, 10 and 5.**
+  - Section 3:
+    - **his brake point is now met**, with the first brake row at 1674 against his 1675;
+    - but the car brakes on 150 rows against his 98 and leaves at 240 km/h against his 322 and c21's 289;
+    - it is +0.480 s on `ped` against `c21`.
+  - The Cup Corner is +0.459 s on `ped`. The Bus Stop is +0.152 s on `ped` against `c21`.
+  - Section 20 gains −0.246 s: it leaves at 463 km/h against c21's 400 and his 500.
+  - Section 10 gains −0.232 s and section 5 −0.089 s.
+  - The pedal arms' lap books 0.15-0.16 s for "no brake where he brakes", against c21's 0.24. Their "part gas in his slides" is 2.18-2.26
+    s, against c21's 2.66.
+- **Edit (c) alone, on `drv`, costs 0.835 s,** most of it in 22 (+0.702 against `c21`) and 17 (+0.273). Its sliding time per lap is
+  57.4 s, against c21's 59.7.
+- **`all` is close to the sum.** `ped`'s −0.088 s plus `drv`'s +0.835 s predicts +0.747 s over `c21`; `all` ran +0.326 s. inferred: so
+  (c) costs less with the pedals on than alone, but I have not split where.
+
+**Section 1 carries the previous arm's line speed, and the order says so where it matters.**
+- Section 1 is rows 9150-9629 at the end of the arm's own lap plus rows 1-200 at its start. Those start rows run from the line speed
+  the previous lap's arm left: `all`'s laps 5 and 9 follow `c21`; `ped`'s laps 2 and 6 follow `all`; `drv`'s follow `ped`; and
+  `c21`'s follow `drv`.
+- The pedal arms are also the ones over his acceleration on the run to the line (38.5).
+- So section 1's spread, from 4.949 (`ped`) to 5.088 (`all`), is not read as any arm's own. Section 2's opening carries the same
+  speed.
+
+### 38.4 B §10.4's bars
+
+| bar | the rule | read | verdict |
+|---|---|---|---|
+| **B1** | `all` ≤ 9.5 s over lap A, and better than `c21` | +13.999 s; 0.326 s slower than `c21` | **fails** |
+| **B2 (a)** | "part gas in his slides" ≤ 0.8 s on `all`, `ped` | 2.26, 2.18 (c21 2.66; car21 p1 2.43) | **fails** |
+| **B2 (b)**, rows | in 3, 4, 22, the Bus Stop: brake rows ≥ half his, first within 30 rows; in 1, 10, 20: first within 30 | `all`: 3 150/98 first 1673/1675; 4 43/36, 2000/2000; 22 124/80, 8415/8410; Bus Stop 96/74, 1921/1921; 1 first 9628 against his 5 (6 rows across the line); 10 4245/4240; 20 8095/8088. `ped` the same within 10 rows | **holds** |
+| **B2 (b)**, exit | the Bus Stop's exit ≥ 380 km/h | `all` 320.7, `ped` 319.9 (his 410.9) | **fails** |
+| **B2 (c)** | "slides he does not take" ≤ 0.5 s, and sliding ≤ 52 s a lap, on `all`, `drv` | 0.99 and 56.3 s; 1.17 and 57.4 s | **fails** |
+| **B2 (d)** | his gear on ≥ 90% of ground rows; m > 1 on some steps | 1.3% on both; counter d = 0 on every pass | **fails: (d) never acted** |
+| **B3** | `all` no section slower than car21's p1 by > 0.10 s | over in 3 (+0.491), 17 (+0.341), 19 (+0.498), 21 (+0.105), 22 (+0.197) | **fails** |
+| **F** | a tow or put-back on a timed lap of `all` | 0 and 0 | **does not fire** |
+
+- **B3 carries the session's drift.** `c21` itself is over car21's p1 in 17 (+0.353) and 22 (+0.234). Against `c21` in this session,
+  `all` is over by more than 0.10 s only in 3 (+0.462) and 19 (+0.480), with the Cup Corner inside 19.
+- **B §10.5's unwelcome outcomes, in their own words:**
+  1. "`all` is within 1 s of `c21`": **true**. It is 0.326 s slower.
+  2. "`ped` is slower than `c21` in 3, 4, 22 or the Bus Stop": **true in 3** (+0.480) **and the Bus Stop** (+0.152). It is not slower
+     in 4 (−0.025) or 22 (−0.029).
+  3. "Edit (a) has nothing to act on": **not as worded.** (a) acted on about 14,900 of about 33,000 ground steps per pass. It moved
+     "part gas in his slides" from 2.66 to 2.18 s.
+- **B §10.6's predictions:** B1 holds (30%): no. The Bus Stop exit ≥ 380 (25%): no. (c)'s ≤ 0.5 s (50%): no. F fires (25%): no.
+
+### 38.5 Every frame against his envelope (prove it)
+
+**check(), as the order asks, judges nothing here: every frame of every arm is `unseen`.** The envelope is keyed by gearing, and
+car21b matches none of his classes.
+- Its signature over the timed laps has one gear, 6th, because it never shifted (38.2). A class needs two gears shared.
+- Its 6th gear's rpm per km/h also differs from G13's (lap A's gearing) by more than 2%.
+- `check()` does what the envelope's rule says: no gearing of his, no verdict.
+
+**The second reading, so the run is judged at all.** Each frame is checked against G13, his TH gearing, gear-free. The bound is the
+loosest of his limits over every gear he has in that 50 km/h band (`anyGearBound`, `checkAnyGear` in `score21b.js`). A frame out of it
+is out in whatever gear it ran.
+
+**The ruler: the plan heading, on both drivers.**
+- car21b's record carries no body-frame course rate, only the plan heading of its velocity and its positions.
+- On TH the plan reading is not his envelope's. Read by plan heading against the committed envelope, his own lap A is out on course or
+  lateral g on 1,266 of 5,902 frames, 594 of them in section 2. Read by the body-frame rate, it is out on 0. The plan rate there is
+  1.78× the body-frame rate, and 2.89× in section 10 (`hisplan_out.out`): TH is banked or steep there.
+- So course and lateral g are judged against an envelope built from his replays the same way, by the plan heading: `envelope-run.js`
+  with `PLAN=1`, tables in scratch (`p-d706\envelope\out-plan\`, cells sha256 909138743d2cd9dc). Its acceleration, braking and slide
+  limits are the same as the committed envelope's; the slide table's sha256 is the same, a3525fbca36302df.
+- **On that ruler, his own lap A is out on 26 of 5,902 frames (0.44%)**, all course or lateral g, 17 in section 2 and 9 in section 10
+  (`hisplan_out-plan.out`).
+
+**Clean timed laps, frames at his replays' 0.015 s:**
+
+| arm | frames | accel out | brake out | slide out | course or latg out | unread | unseen |
+|---|---|---|---|---|---|---|---|
+| `all` | 13,671 | **402 (2.94%)** | 285 (2.08%) | 59 (0.43%) | 0 | 1,525 (11.2%) | 93 |
+| `ped` | 13,616 | **328 (2.41%)** | 304 (2.23%) | 70 (0.51%) | 0 | 1,732 (12.7%) | 103 |
+| `drv` | 13,739 | 0 | 118 (0.86%) | 14 (0.10%) | 0 | 1,751 (12.7%) | 268 |
+| `c21` | 13,627 | 0 | 105 (0.77%) | 53 (0.39%) | 0 | 1,663 (12.2%) | 186 |
+
+- **accel: the unfair frames.**
+  - They occur only on the pedal arms, on full gas (median gas 1.00), at 450-700 km/h, between rows 8047 and 9612 (sections 20-22 and
+    1, the run to the line), with no wheel in the air.
+  - There car21b gains speed faster than his car does in any gear at that speed. His own limit falls with speed: at 600 km/h it is
+    0.54 of the 250 band's (envelope §4). car21b's drive is 5,000 N × gas, held in 6th.
+  - inferred: this is what edit (d)'s factor m would have shaped, and it never acted.
+  - inferred: `c21` and `drv` do not cross the limit there because they are on part gas there (§37's "part gas on grip").
+  - **This is the frame set the envelope cap must stop. It is the fairness finding of the run.**
+- **brake: out, but not in car21b's favour.**
+  - The frames are at 200-500 km/h with median brake 0.13 on the pedal arms and 0.01 on `drv` and `c21`.
+  - The car loses speed faster than his hardest braking at that speed while barely on the brake: it sheds speed in its own slides (§37's
+    "sliding where he slides, both on full gas", 3.7-4.2 s a lap).
+  - That is outside what his car does, and it makes car21b slower, not faster. Most of it is in sections 1, 3, 10, 17, 19, 21 and 22;
+    on `drv` and `c21`, mostly in 17 and 22 (`score21b.out`, by section).
+- **slide: 0.1-0.5% of frames**, mostly in section 22, gain speed at a slip angle faster than he did at that speed and angle.
+- **Course and lateral g: none**, on any arm, on the ruler his own lap A passes at 0.44%.
+- **unread** frames have no kinematics. They lie within 0.3 s of a wheel off the ground (load ≤ 0.001 and full droop), or a jump falls in
+  their ±0.1 s window. **unseen** frames are those where his data is thin at that band (or that slip band).
+
+**Proof.**
+- `score21b.test.js`: 9 of 9 pass, on made-up passes, lines and cells: the lap's arm, the falsifier, the gear-free bound, the check and
+  the resampling.
+- `score21b.mutants.js`: 15 of 15 mutants killed, after a baseline that must be green with the same test count.
+  - The first run had one survivor (the braking bound taken as the softer limit). It was killed by a new test with two known braking
+    limits.
+- The envelope module itself is unchanged from 360049392. 33 tests and 47 mutants are not re-counted here.
+- **The runner changed since 360049392:**
+  - `PLAN=1`, the plan-heading build;
+  - a corrected comment on the clock. It said the frame count runs 0.3% slow; that was refuted at 360049392 §6.
+  - Its new copy is in that evidence folder.
+
+### 38.6 What car21c needs, from this run (for B)
+
+1. **Edit (d) did not engage.** Its counter is 0 and the gear is 6th on every frame, on `all` and `drv` both. Until it engages, the
+   envelope cannot class car21b's gearing, and `check()` judges nothing.
+2. **The envelope cap, where it binds now:**
+   - acceleration above G13's gear-free bound at 450-700 km/h on full gas, on the run to the line (rows 8047-9612);
+   - that is 2.4-2.9% of the pedal arms' frames.
+   - inferred: the cap costs little time on this run, since `ped`'s gain in section 20 (−0.246 s) is exit speed at 463 km/h, under his
+     500. But I have not split how much of that gain is over-limit acceleration.
+3. **His braking point is met, but the car arrives slower than he does.** In section 3 it brakes on 150 rows against his 98 and leaves
+   about 80 km/h under him, which is B's unwelcome outcome 2. inferred: braking to his rows from a lower entry speed overshoots. A brake
+   matched to the car's own entry speed, not to his rows, is the next thing to try.
+
+### 38.7 Evidence (in `p-d706-scorecard-P_2026-12-07_evidence/`)
+
+**Scripts:**
+
+| file | sha256 | what it is |
+|---|---|---|
+| `score21b.js` | 7e5a49626502b96c | the final copy |
+| `score21b.test.js` | a155f2729e8493cc | |
+| `score21b.mutants.js` | 89099e471d9336f3 | |
+| `sec37b.js` | 4e1d33eba7a63153 | |
+| `combine.js` | ea75d48db3886790 | |
+| `gearprobe.js` | 88c103d9f089c2d6 | |
+| `hisplan.js` | 9bec71dc7965d575 | reads his replay in scratch, prints counts only |
+
+`score21b.js` no longer prints car21b's 6th-gear
+ratio to G13's, which would give away his gearing; it says "within 2%" or "differs by more than 2%".
+
+**Outputs:**
+
+| file | sha256 |
+|---|---|
+| `score21b.out` | cbceb5d585f63ef8 |
+| `sec_all.out` | 827914a9a09e2945 |
+| `sec_ped.out` | 3bf1e39eb11ff996 |
+| `sec_drv.out` | c6679e5761d1fbe4 |
+| `sec_c21.out` | 7925dd72a6f02c9c |
+| `combine.out` | d89d02680b5564ad |
+| `gearprobe.out` | ae4e2ca32b10d0f2 |
+| `passend.out` | d343ab0f98a44d8f |
+| `hisplan_out.out` | aad047972e727bef |
+| `hisplan_out-plan.out` | 32666d571bb84cc4 |
+
+**Run lines:**
+- `node score21b.js <rec> <t180_arms.txt> <csp log> <armsplit.js> <envelope dir> <envelope out-plan dir>`;
+- `LAPS=5,9 node sec37b.js ref_rows.tsv <rec>` (and 2,6; 3,7; 4,8);
+- `node combine.js`; `node gearprobe.js <rec> <out-plan>`;
+- `node hisplan.js <analyze.js> <TH profile> <lap A replay> <out | out-plan>`.
+
+None of these prints a position, a name or a value of his car.
+
+SOURCES: the chair's 01:46:24Z; B `p-d706-car21-B` §10.3-§10.7, §10.9; O `p-d706-readcar0-O` §64, §68-§69; P envelope 360049392; E's
+record and CSP log above
+NEXT: librarian reads §38 of the P D706 scorecard when this ring lands; B builds car21c after
