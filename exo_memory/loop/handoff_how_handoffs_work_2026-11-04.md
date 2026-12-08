@@ -146,3 +146,19 @@ download check and the two reproductions; step 5 is owed. **Owed, when the hold 
 `consonance/tools/handoff-check.js` (it already reads OWED; it gains `--close`, which refuses while step 4 has no green output file).
 **Falsifier:** this is prose if the next handoff that uses it still leaves L or D unable to run its first step from origin and the
 release alone.
+
+### The carry tool, for files bigger than one release asset (his 12:22: *"add the method into the system, to push certain releases on private repos to transfer files bigger than the single file limit"*)
+GitHub's limits, from the docs (About releases, docs.github.com, read 12-08; re-read the live page at build): each release asset under
+2 GiB, up to 1,000 assets per release, no limit on a release's total size or bandwidth. So anything bigger is split, never skipped.
+`consonance/tools/carry.js`, four verbs, one shape (owed, built when the hold lifts; TIER prove it: push, stored data, data transfer):
+- `pack <list> --out <dir>`: tar the listed paths (Windows' own tar), split into 1 GiB parts, write `MANIFEST.sha256` (every file
+  inside) and `PARTS.sha256` (every part). The keyscan runs over every text file in the list first; any hit refuses.
+- `push --repo <owner/repo> --tag <tag>`: REFUSES unless `gh repo view` says PRIVATE; uploads each part with retry; then lists the
+  release and compares every asset's name and size with PARTS.sha256.
+- `verify --tag <tag>`: downloads into an empty folder, checks every part, joins them, untars, runs `sha256sum -c MANIFEST.sha256`,
+  prints N of N. This is close step 5's first half.
+- `fetch --tag <tag> --to <dir>`: verify, then unpack where the receiving machine's tools expect it (close step 7).
+Tests, red first: a round trip byte-equal; a file exactly on a part boundary; an empty file; one file over 2 GiB; a public repo
+refused; a missing or edited part refused; a keyscan hit refused.
+Tonight, by hand, the same shape: E tars the release, splits anything over 2 GiB (the replays alone are 3.1 G) into 1 GiB parts, and
+writes both sha256 lists.
