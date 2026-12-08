@@ -1,5 +1,7 @@
 # Handoff, D to L, 2026-12-08 (written 12:1x D by the librarian at his "comprehensive audit into our work for the laptop handoff for tonight")
 
+**CLOSED 12:3x D, read §7 first: everything in §2 is now on origin or in the release, checked.**
+
 **Budget first.** His 06:26: "we are 20% away from using up our whole week usage till friday afternoon". L runs on the same
 subscription, so the hold carries over: one ladder step per night at most, no stacked builds, no extra read rounds.
 
@@ -85,3 +87,17 @@ turned C's falsifier "rows 200-320" into "rows <masked>-320": a row number equal
 may have lost other numbers the same way. Owed, B, just do it: list every `<masked>` its two commits wrote (c59e75bc8 and B's own
 mask commit) where the original token was not the figure in a suction context, and restore those by a forward commit (history keeps
 the originals). C's falsifier is rows 200-320 (`handback/p-d706-grip-C_2026-12-07.md` §10.5).
+
+## 7. Close state, 12:3x D (the close as a lap, run by hand; the §2 git table above is the 12:1x state)
+- lighthouse main 06c44fce7 on origin (0 0 with D). t180-ai-driver: `o-d706-armpass` a1bed405177, `e-d706-car0` ce8e3a1bd989, B's
+  car21 drivers (21d e429d5e6f). All checked on origin by `git ls-remote` / `merge-base`.
+- Release `d706-to-l-2026-12-08` (PRIVATE): 7 assets, MANIFEST 2150 files; E's download check PARTS 6/6, MANIFEST 2150/2150, and
+  from the downloaded copy only sec37b 101.003 s and slide21 7ec5d4e9… matched (`handback/p-d706-runs-E_2026-12-07.md` §86: sizes,
+  what was left out and why, relguard for scripts with a hard-coded `C:/consonance-scratch/` path). Every §2 row found by name in the
+  MANIFEST by the librarian (`librarian/2026-12-06.md` 12:34).
+- Non-author read (O, `handback/p-d706-readcar0-O_2026-12-07.md` §75): no blocker; L can start ladder step 1 from origin and the
+  release alone. Note: probe21d.js reads `driver/car21/bench21.lua` from a driver checkout (b-d706-car21d on origin); not on ladder 1's path.
+- **On arrival (step 7):** download the release into an empty folder, `sha256sum -c PARTS.sha256` and `MANIFEST.sha256`, unpack under
+  `C:\consonance-scratch\`, re-run the two reproductions, and check L's TH against a record's `-track-before.json`, before any work.
+- Not in the release: his [T4] practice of 12-08 (`Documents\Assetto Corsa\jump_practice\2026-12-08_122724_[T4].tsv`,
+  recording at 12:27) unless he asks for it.
