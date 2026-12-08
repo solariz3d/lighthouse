@@ -1,0 +1,6 @@
+k rebuilt from the files and the log's top speed matches the log's k to 4 places: NO
+the JS factor equals the record's 219 within 0.02 on 168 of 176 geared road rows
+0-60 km/h, 136 geared road rows: factor as car21c asked median 0.45 (min 0.29); his gear at the car's speed median 1.24 (min 0.66); B.bestGear median 2.27; the fix asks the same gear as car21c on 0
+60-150 km/h, 1 geared road rows: factor as car21c asked median 1.23 (min 1.23); his gear at the car's speed median 4.16 (min 4.16); B.bestGear median 7.75; the fix asks the same gear as car21c on 0
+150-up km/h, 39 geared road rows: factor as car21c asked median 1.65 (min 1.13); his gear at the car's speed median 2.06 (min 0.00); B.bestGear median 2.08; the fix asks the same gear as car21c on 0
+at his own speed on his 9629 rows, the fix's gear differs from his row's on 2437

@@ -1,0 +1,7 @@
+game ratios read: 6 of 6
+c21 rec gear 6: n 943, script rpm / game ratio: median 1.001, p5 0.987, p95 1.008
+ped rec gear 6: n 971, script rpm / game ratio: median 1.001, p5 0.987, p95 1.009
+v3 rec gear 6: n 28, script rpm / game ratio: median 1.003, p5 0.976, p95 1.004
+v3g rec gear 3: n 37, script rpm / game ratio: median 0.998, p5 0.957, p95 1.017
+v3g rec gear 4: n 8, script rpm / game ratio: median 1.001, p5 0.996, p95 1.014
+v3g rec gear 5: n 15, script rpm / game ratio: median 1.002, p5 0.984, p95 1.012

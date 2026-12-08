@@ -1,0 +1,12 @@
+AI car S rows 2720
+A v3g: rows with a requested gear 176; engaged = requested-1 (record) 155; record gear <= 0 (reverse/neutral) 99; {"idx6->rec5":106,"idx5->rec4":8,"idx4->rec3":41,"idx6->rec3":21}
+A gear: rows with a requested gear 77; engaged = requested-1 (record) 77; record gear <= 0 (reverse/neutral) 0; {"idx6->rec5":56,"idx4->rec3":21}
+A v3: record gear values {"6":91}
+A ped: record gear values {"6":1184}
+A c21: record gear values {"6":1008}
+D factor 219, ground, 0-60 km/h: n 97, median 0.42, min 0.29, max 1.19
+D factor 219, ground, 150-up km/h: n 2, median 2.25, min 2.25, max 2.25
+B ped: rpm/(wheel rpm) over 92 ground rows: p1 96.74%, p99 113.65% of its median
+B c21: rpm/(wheel rpm) over 43 ground rows: p1 95.16%, p99 106.27% of its median
+B v3g: rpm/(wheel rpm) over 88 ground rows: p1 89.76%, p99 164.28% of its median
+C his gear by row (share of 9629 rows): 2: 11.8%, 3: 32.5%, 4: 32.9%, 5: 21.4%, 6: 1.4%
