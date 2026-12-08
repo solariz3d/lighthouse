@@ -223,5 +223,173 @@ Per pass, per section (P's 22), read from the record against the table (1.2):
 
 None this turn.
 
-SOURCES: the chair's 00:18:06Z; research/realtyre_synthesis_2026-12-07.md; librarian/2026-12-06.md "18:17" (both); research/realtyre_fable_2026-12-07/1_ilc.md, 3_hishands.md, 4_limitfirst.md, 5_instrument.md, 6_skeptic.md, 7_hisreplays.md, 8_hisinputs.md; realtyre summary_output.txt (head), summarize.js, analyze.js (series), per_corner_timeseries.csv (header); tech0/maprows.js → maprows.out (run this turn, laps A and B on TH's profile); t180-ai-driver 30fd82a59 lines/sections_ls2.json; car21-B car21s/ps.out
-NEXT: librarian reads it now; the build waits on 0a (C's stationary arm) and the chair's order
+## 9. The build on car21's model: registered before any code (the chair's 00:26:57Z)
+
+The order: build this spec on car21's model; it carries O's `t180_arms.lua` (`o-d706-armpass` 2271775); the drive force is
+GEARED, so his downshifts act; three arms, one per pass, trim cap 0 / 0.15 / 0.30; register before any run, scored against HIS
+rows by §3 (H3 ≤ 10°, H5 ≤ 30% on cap), with the unwelcome outcome; own sha list; bench green and red. TIER: check it. The
+ruling it rests on is P §36 (d328a2d7f): car21's plant is near his, and car21 differs only in technique.
+
+**stopped at:** nothing. The spec was committed (9509c8233) and rung; no merge, commit, push or AC run was in flight.
+
+### 9.1 car21's plant, as read before the design (checked in car21's tree, `run21/cars/car21.sha`, tree sha256 119203ac…)
+
+- checked: `script_opponent.lua` `Wheel:update` (:110-150).
+  - Each wheel's grip is `-slip x 300 x clamp(g_y, 1, 4)`, clamped by his tyre's limit (W-a).
+  - The drive is `5000 x gas` N on every wheel, in any gear. The brake is `-v_z x 400 x brake`. The tyres are forceless.
+- checked: `updateSteer` (:1202).
+  - The front wheels' angle is `driftDeg + s x 108°`, so the front is steered **relative to the velocity**, not the body.
+  - The rear wheels' angle is `driftDeg + driftPID x 180°`. The drift PID holds the body angle at `c21sp`.
+- checked: `driftSetpoint` (:854). `c21sp = -0.64 s x the line's turn rate at (row, v)`, with the Bus Stop's own angle blended in
+  (W-d).
+- checked: `ownControls` (:1979). It requests gear index 7 (6th) every step; `update` sets the engine rpm from 6th's ratio.
+- **What this means for the technique (inferred, and it is the first unwelcome outcome, 9.5):**
+  - On this plant the **rear loop commands the body angle** from the line's turn rate and the speed. His brake, lift and
+    downshift reach β only through v, in the setpoint and the drive, and through the front.
+  - P's "31° vs his 33°" (§36 R1) is that law's angle. This build keeps the rear loop as it is, because it is the plant P ruled
+    near.
+  - What would change my mind: a ruling that the rear loop is the driver and not the plant. Then the arm to run is car21 with
+    the rear wheels fixed to the body. That is not built here.
+
+### 9.2 What is built
+
+**a. The reference table, `t180_tech_ref.txt` in the car's data (scratch only; his inputs never enter git).**
+- Made by `driver/car21t/reftable.js` from lap A (night_optimized 130926, 88.534 s), with `analyze.js`'s `series`.
+- **Mapping:** each frame goes to a fractional row on TH's profile, by §1.1's nearest-row search. Then it is projected onto that
+  row's segment.
+- **Per row:** linear between frames by fractional row. Gear and phase hold the earlier frame's value.
+- **Fields:** `δ*`, `gas*`, `brake*`, `gear*`, `v*`, `e*`, `χ*`, `r*`, `β*`, `phase*`, `t*` (his lap time at the row).
+- **All angles are toward `cross(up, look)`.** That is the side car21's own `profileSteer` and plant steer toward, so no
+  left/right convention is assumed.
+  - `up` is the road's up at the row, from car21's `t180_up_` file.
+  - `e*` is his offset from the profile's line along the row's side.
+  - `χ*` is his course angle against the line's direction.
+  - `r*` is his yaw rate.
+  - `β*` is `atan2(v·side_body, v·look_body)`.
+- **`δ*` is his front wheels' angle against the body,** the mean of FL and FR from `series`, with the sign put onto that side.
+  - It is his column through his own steering controller, so a non-linear controller is carried in.
+  - The column is `u* = δ*/δ_lock`. `δ_lock` is the median |δ| on his frames at ≥ 97% of his largest column.
+  - `δ_lock` and his wheelbase, from the replay's wheel positions and used by G(v) below, are his car's values. They sit in the
+    table's header in scratch and are never printed.
+- **Phase per row, by §2.1's rules on lap A,** priority F > R > C > T > S > G:
+  - S needs gas ≥ 0.9 and |β*| ≥ 20°, with no column condition. The share of S rows with the column into or against the turn
+    is reported.
+  - T counts as S for the cap.
+  - F runs from the lock-to-lock start until β* changes sign, at most 0.8 s.
+- **Sections:** P's 22 sections (`sections_ls2.json` at 30fd82a59) go in its header.
+
+**b. The column on car21's front:** `column = clamp(u*(s + v·τ) + L_arm[s] + trim, −1, +1)`, τ 0.03 s.
+- `steerInput = −(δ_lock × column − driftDeg) / 108°`, so the front wheels stand at `δ_lock × column` **against the body**, as
+  his do.
+- This changes car21's front from velocity-relative to body-relative on technique rows. That is a change to the plant P
+  measured, registered as such (9.5).
+
+**c. The trim, §2.2 with units:** `ω_d = k_e(e* − e) + k_χ(χ* − χ) + k_r(r* − r)`.
+- Gains: k_e 0.10 rad/s per m, k_χ 0.8 /s, k_r 0.3.
+- `trim = clamp(ω_d / G(v), ±cap_phase)`, with `G(v) = max(v, 10 m/s) × δ_lock / wheelbase`, the kinematic yaw per unit column
+  (proposed; not measured on this plant).
+- **cap_phase:** the arm's TRIM_CAP on G, S and T rows, half of it on R and C rows, 0 on F rows.
+- **Fallback to car21's line law,** with its steer, pedals and 6th gear, until the next G row:
+  - when the trim sits on its cap for more than 0.3 s; or
+  - when |e − e*| > 3 m.
+
+**d. Pass learning, §2.3, kept per arm.** A table learned under one cap is never driven under another.
+- **The cap-0 arm learns nothing.** Its trim is 0, so it is his hands plus nothing, on every pass.
+- `L` is updated at each pass's end, from that pass's trim, by §2.3's rule. good_to is the last row visited before the pass's
+  first fall-back or 3 m departure.
+- `v_cap` per arm, §2.4: it starts at 0.95 v*. It falls 2% over the 1.5 s before the R onset that led into a fall-back or
+  departure. It rises 1% on a section passed clean with ≤ 30% of its rows on cap.
+
+**e. Pedals and gear by row,** at the preview.
+- **The yield acts only on G rows and on R rows:**
+  - On G rows, gas falls linearly to 0 over 5% above v_cap.
+  - On a G row approaching an R onset, the brake comes early: the R onset's brake is applied once shedding to v_cap there needs at
+    least his own R deceleration.
+  - On R rows over v_cap, his R's peak brake is held.
+- C, S, T and F rows take his pedals untouched.
+- **Gear:** `gear*` is requested (index gear* + 1).
+  - His byte-0 frames (653 frames of lap A, read this turn with `series`: 0 sits at shifts) hold the earlier gear; neutral is never requested.
+  - In fall-back, and wherever the technique is off, 6th, as car21.
+
+**f. The geared drive (the order's GEARED):** on technique rows, `drive = 5000 × gas × m_g` per wheel.
+- `m_g = ratio_g × T(rpm_g) / (ratio_6 × T(rpm_6))`.
+- `rpm_g = v / R × final × ratio_g × 60/2π`.
+- R is the tyre radius from the car's `tyres.ini`. T is from the car's `power.lut`, and is 0 past `engine.ini`'s LIMITER.
+- The ratios and final are the game's `Physics.gearRatios` / `finalRatio`, read from the **engaged** gear (`Data.gear`).
+- Neutral and reverse give m = 0. The denominator is floored at 0.25 × the lut's peak.
+- **Where m > 1,** the surplus `5000·gas·(m−1)` is limited to `max(0, √(cap² − grip²) − 5000·gas)` per wheel: a lower gear never
+  takes the wheel past his tyre's limit.
+- **In 6th, m = 1 exactly,** and the force is car21's. Off technique rows, m = 1.
+- `setEngineRPM` uses the engaged gear's ratio.
+- **No coast torque (engine braking).** So his downshifts act through the drive on gas (the catch), not through the braking in
+  R. Registered as a limit of this build.
+- If the radius, the lut or the limiter fails to read, a warning is logged and m = 1 (car21's drive). The technique still runs.
+
+**g. The arms:** O's `t180_arms.lua` at 2271775, pinned by sha256 2d3b163b….
+- The table, `t180_arms.txt`: `a00 TRIM_CAP=0`, `b15 TRIM_CAP=0.15`, `c30 TRIM_CAP=0.30`.
+- With one AI car (index 1), pass p drives arm ((p − 1) mod 3) + 1: a00, b15, c30, a00…
+- A pass starts at each rise of `car.resetCounter` (O's rule). A pass's end writes one log line: arm, ground rows, the share on
+  cap, the rows fallen back, good_to, max |L|, and the v_cap moves. H5 is scorable from the log alone.
+
+**h. Where it does not act:** air rows, the lip window, the landing recovery and its pedal clock, the pit exit, the put-back and the
+tow keep car21's code. With no `t180_tech_ref.txt`, or one refused, the car is car21 and says so in a warning.
+
+**i. Channels:** 217-224 carry the column, the trim, the phase, L, fall-back, the arm's cap, m_g and the requested gear.
+- E's recorder takes p200-p215 only (E §66). So these need its range widened before a run can score H5 by row (O ships, E
+  runs). Until then, the pass lines carry H5.
+
+### 9.3 The bars
+
+**Scored on a run (E's), against HIS rows by §3,** per arm:
+- **H3:** median |β − β*| ≤ 10° on his sliding rows.
+- **H5:** ≤ 30% of ground rows on cap.
+- **H2:** p95 |e − e*| ≤ 3 m.
+- **F1-F4 as §5.** F1's "leaves before his Bus Stop entry" is a departure or fall-back before row 1921 (P §36's Bus Stop start).
+
+**F2, checked offline in this build, with no AC:**
+- the table's own time, Σ 1 m / v* round the lap, within 0.1 s of 88.534 s;
+- R onsets within 0.2 s of Fable 7's t15.1, t16.0 (Bus Stop) and t29.8 (Chicane);
+- a C onset within 0.2 s of t16.75;
+- an F onset within 0.2 s of t18.3.
+
+**Bench, green on the new tree (car21t), red on car21:**
+- T0 the car loads the table and the arms, logs both, and drives the technique.
+- T1 car21's equal: with the table absent, steer, pedals, gear and every wheel force match car21's at the same placements.
+- T2 the arms: pass 1 a00, then b15, c30, a00 at each counter rise, with one log line each.
+- T3 cap 0 drives his column: on G rows, steer = `−(δ_lock·u*(s + v·τ) − driftDeg)/108` exactly.
+- T4 the cap holds: |trim| ≤ cap on G/S/T rows, ≤ cap/2 on R/C rows, 0 on F rows.
+- T5 gear by row: on technique rows the requested index is gear* + 1; in fall-back it is 7.
+- T6 the geared drive:
+  - 6th equals car21's force;
+  - a lower gear gives 5000·m_g by the formula, or the circle's limit where that binds;
+  - neutral gives 0;
+  - no wheel goes over the cap when m > 1.
+- T7 fall-back: |e − e*| > 3 m gives car21's own steer and pedals at that placement.
+- T8 learning: the cap-0 arm's L stays 0; |L| ≤ 0.30, a per-pass change ≤ 0.05, and none on F rows.
+- T9 the yield: over v_cap on a G row the gas falls; on S rows it does not.
+
+### 9.4 Predictions (inferred)
+
+- F2's time holds: 85%. All five phase onsets inside 0.2 s: 50%.
+- On a run, F1 fires: **80%**, raised from §7's 70% by 9.1's rear loop.
+- H3 ≤ 10° on the cap-0.30 arm: 15%.
+- H5 ≤ 30% on the cap-0.15 arm: 40%.
+- The cap-0 arm departs before row 1921 on its first pass: 50%.
+
+### 9.5 The unwelcome outcomes, in the words that would make them true
+
+1. **"His technique has no lever on car21's body angle."** On his R and T rows, the car's β moves by less than 5° from car21's own β
+   at those rows (P's car21 record), whatever the arm. Then the rear loop, not his hands, sets the angle, and §36's "differs only
+   in technique" does not hold on this plant. The angle is the law's.
+2. **"The build changed the plant it was meant to test."** Two of its changes are plant, not driver:
+   - the geared drive;
+   - the body-relative front.
+   If H3 moves away from P's 31° at 40-60 °/s on G rows, those two are the suspects, readable by gear* and by the phase.
+3. **"The trim is the driver."** The cap-0.30 arm stays on the road and the cap-0 arm does not, with H5 > 30%. Then it is the
+   trim, not his column, that drives.
+
+**My bias:** as §7. And I chose the body-relative front and kept the rear loop. Both are choices about what counts as plant, made
+by the author of the driver.
+
+SOURCES: the chair's 00:18:06Z; research/realtyre_synthesis_2026-12-07.md; librarian/2026-12-06.md "18:17" (both); research/realtyre_fable_2026-12-07/1_ilc.md, 3_hishands.md, 4_limitfirst.md, 5_instrument.md, 6_skeptic.md, 7_hisreplays.md, 8_hisinputs.md; realtyre summary_output.txt (head), summarize.js, analyze.js (series), per_corner_timeseries.csv (header); tech0/maprows.js → maprows.out (run this turn, laps A and B on TH's profile); t180-ai-driver 30fd82a59 lines/sections_ls2.json; car21-B car21s/ps.out; §9: the chair's 00:26:57Z; car21's tree (run21/cars/car21.sha) script_opponent.lua :110-150, :854, :1202, :1813-1975, :1979, :2008-2046, t180_grip.lua; t180-ai-driver 2271775 driver/armpass/t180_arms.lua; research/realtyre_fable_2026-12-07/7_hisreplays.md lines 6-7
+NEXT: B builds §9 now; the chair is rung when it is built and benched green and red
