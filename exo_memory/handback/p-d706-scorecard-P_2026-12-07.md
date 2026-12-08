@@ -4023,3 +4023,140 @@ None of these prints a position, a name or a value of his car.
 SOURCES: the chair's 01:46:24Z; B `p-d706-car21-B` §10.3-§10.7, §10.9; O `p-d706-readcar0-O` §64, §68-§69; P envelope 360049392; E's
 record and CSP log above
 NEXT: librarian reads §38 of the P D706 scorecard when this ring lands; B builds car21c after
+
+## 39. car21c's run, ended by him: where the car slides and he does not, by section, ranked (the chair's 11:09:00Z; TIER check it; no AC)
+
+stopped at: building the car21c per-arm scorer (score21c.js and sec37c.js, in scratch only, not run on car21c). No merge, commit,
+push or AC run was open. This order replaced that work; those scripts stay in scratch and are not filed.
+
+**His word, as the order gives it:** "too much angle in corners it shouldnt". He ended the run. Only `ped` and `c21` lapped.
+
+**The source:**
+- E's car21c record (`e-d706\p1\car21c\rec`, 56 files, digest list sha256 c1524e5b78b8ba50) and its CSP log (sha256 b0807cf0b035e874).
+- His lap A is `ref_rows.tsv` (sha256 92f364c0ce82849d, scratch).
+- E has not filed the run; this is read offline from the record.
+
+**What the run did** (the CSP log, car 1):
+- The start logged "gearing from the rule" and "V3 reads his peak angle and fall-off per axle". So O §71's first two clauses hold.
+- `v3g` ended in a tow at row 11, `v3` in a tow at row 1105, and `gear` in a put-back by the game at row 492. None of them finished a lap.
+- `ped` then ran from the put-back near the line: mode 1 from row 31 at 60 km/h (60.014 s) to the line (163.400 s), 103.386 s.
+- `c21` ran a full flying lap, lap 2: 163.400-265.386 s, **101.985 s**.
+- The second `v3g` was held at row 521 ("no tow", its road 47 m above the car), and he ended the run.
+- The non-V3 arms' `(car21c)` lines carry no V3 count.
+- The V3 arms' fragments are not laps and are not read here.
+
+### 39.1 The measure
+
+Per TH row, his lap A's slip angle |β| (velocity against heading) is set against the car's frames on that row: mode 1, on the ground.
+- A row of his **without a slide** is one where his |β| is under 10° and he is on the ground. 3,507 of his 9,629 rows qualify.
+- On those rows the car **slides** when its |β| ≥ 15° (§37's slide line).
+- **How much** is given three ways:
+  - the car's seconds sliding there, per lap;
+  - the excess, deg·s: the integral of (car |β| − his |β|) over those frames;
+  - its worst row: the car's median |β| on it, against his.
+- A second reading counts his rows under 15° instead of 10° (4,243 rows). Its extra rows are mostly where he holds 10-15°, so it
+  mixes "more angle than his" with "a slide where he has none". It is in the outputs, and section 39.4 says where it differs.
+- Rows 5325-5504 are not in mode 1 on either lap (mode 4), so section 14's tail and section 15's head are read on fewer rows.
+
+### 39.2 The ranking: the car's slide where he has none, by section (mean of `ped` and `c21`)
+
+| rank | section | car sliding there, s (ped / c21) | excess deg·s (ped / c21) | mean |β| there, car / his | its worst rows: car / his |β| at the worst; the rows | km/h while sliding |
+|---|---|---|---|---|---|---|
+| 1 | **13** (4980-5200) | **0.60** (0.60 / 0.59) | 15.4 (15.7 / 15.1) | 15.8° / **1.2°** | 42.7° / 1.7° at 5101; rows 5100-5122, 5142-5167 | 293-295 |
+| 2 | **22** (8400-9150) | **0.54** (0.43 / 0.66) | 11.8 (5.5 / 18.2) | 9.1° / 3.6° | c21 60.8° / 7.5° at 8526; rows 9117-9145 (both), 8524-8551 (c21), 8691-8697 and 8880-8885 | 356-374 |
+| 3 | **21** (8100-8400) | **0.50** (0.50 / 0.51) | 13.8 (13.7 / 13.8) | 14.8° / 3.0° | 54.3° / 9.9° at 8334; rows 8334-8379 in three runs | 293-294 |
+| 4 | **17** (6250-6800) | **0.46** (0.46 / 0.46) | 6.0 | 8.3° / 4.1° | 28.6° / 9.6° at 6738; rows 6433-6445, 6738-6750, 6250-6256 | 259-262 |
+| 5 | **9** (3700-4050) | **0.32** (0.32 / 0.31) | 4.1 | 14.6° / 6.2° | 24.3° / 9.8° at 3916; rows 3916-3931 (the Chicane's exit), 4036-4049 | 343-344 |
+| 6 | 1 (9150-200) | 0.31 (0 / **0.61**) | 5.9 (0 / 11.8) | 3.9° / 1.0° | c21 25.6° / 0.1° at row 46; rows 21-69, 109-134 | 446 |
+| 7 | 2 (200-1650) | 0.23 | 1.4 | 12.0° / 7.8° | 15.7° / 9.1° at 560; rows 550-570 | 330-332 |
+| 8 | **19** (7230-7700), the Cup Exit | 0.22 | 5.3 | **26.4° / 5.0°** | 42.2° / 9.6° at 7639; rows 7639-7654 | 266-268 |
+| 9 | 5 (2200-2700) | 0.20 | 2.8 | 12.4° / 5.6° | 28.4° / 9.9° at 2668; rows 2409-2418 (the Bus Stop's exit), 2668-2675 | 345-349 |
+| 10 | 6 (2700-3100) | 0.20 | 2.0 | 8.8° / 4.9° | 21.0° / 10.0° at 3061; rows 2711-2722, 3061-3067 | 355 |
+
+- Sections 16, 18, 10, 4, 12, 11, 8 and 3 have 0.04-0.14 s each.
+- Sections 7, 14, 15 and 20 have none (≤ 0.01 s).
+- The lap's total is **3.86 s on `ped` and 4.66 s on `c21`**. On those rows the mean |β| is 6.4° on `ped` and 7.2° on `c21`, against his 3.1°.
+  The sections sum to the lap exactly on both (`check:` lines).
+
+**By his corners** (the same reading):
+- **Cup Exit (7628-7816):** 0.22-0.23 s, mean 12.7-13.8° against his 4.8°, worst 42° at row 7639.
+- **Bus Stop (1921-2409):** 0.13 s, worst 22-28° at row 1997.
+- **Chicane (3446-3924):** 0.16 s, worst 24° at row 3916.
+- **Cup Corner (7182-7619):** none.
+
+**So the corners where the car takes angle he does not are, in order:**
+1. section 13 (rows 5100-5167), where he is almost straight (1.2°) and the car reaches 43°;
+2. section 22's exit run (9117-9145) and, on `c21`, rows 8524-8551 (61°);
+3. section 21 (8334-8379), up to 54°;
+4. section 17 (6433-6445, 6738-6750);
+5. the Chicane's exit into section 9 (3916-3931, 4036-4049);
+6. the Cup Exit (7639-7654), the largest angle per frame of any, 26° on average against his 5°.
+
+These are all at 260-375 km/h.
+
+### 39.3 It is car21's own, not car21c's, and section 1 is carried
+
+- **The same sections, the same size, in two runs.** `ped` and `c21` here differ by ≤ 0.02 s in every section except 1, 4, 10 and
+  22. On car21b's two `c21` laps (4 and 8) the same reading gives:
+  - section 13: 0.59 and 0.60 s;
+  - section 22: 0.63 and 0.65;
+  - section 21: 0.49 and 0.50;
+  - section 17: 0.48 and 0.47;
+  - section 9: 0.32 and 0.32 (`angle_21b_c21_lap{4,8}_his10.out`).
+  So the angle comes from car21's steering and grip law, which `ped` and `c21` share. The pedals ((a) and (b)) do not move it.
+  inferred: V3 (car21c's change to the tyre) was meant to act on exactly this, and none of its arms finished a lap.
+- **Section 1 slides when the lap before crossed the line at ~695 km/h.**
+  - Rows 21-142 slide on every lap in car21b and car21c whose previous lap was a pedal arm's: car21b laps 2, 3, 6 and 7 (0.47-0.65
+    s), and car21c's `c21` (0.61 s).
+  - Those previous laps crossed at 694.4-698.9 km/h. Every lap entered at ~503 km/h has 0.00 s there: car21b's laps 4, 5, 8 and 9.
+  - That is nine laps without an exception (`line_speeds.out`, `angle_21b_lap*_his10.out`). He is at 549 km/h at row 46, slowing.
+  - `ped`'s own section 1 began from 60 km/h and has none.
+  - inferred: section 1's slide is the car shedding ~150 km/h it carried over the line from the previous arm's run (§38.5's
+    over-limit acceleration). It is not this arm's own.
+
+### 39.4 Where the 15° reading differs
+
+On his rows under 15°, sections 7 (0.83 s), 5 (0.69), 6 (0.66) and 2 (0.64) rise into the top six, and 16 (0.59) comes eighth.
+- There he is at 10-15° himself; the car's mean there is 10.8-17.7° against his 5.6-11.7°.
+- That is more angle than his where he is already near the line, not a slide where he has none.
+- Sections 13, 21, 22, 17 and 9 stay in the top ten in both readings (`rank.out`).
+
+### 39.5 Checks (TIER check it)
+
+- The sections' times and excesses sum to the lap's own on every window read: 12 windows, `check:` lines.
+- `ped` and `c21` agree within 0.02 s in 18 of 22 sections. car21b's two `c21` laps reproduce the top five within 0.04 s.
+- No unit test was written for `angle21c.js`. It is a read: what it prints can be seen against two independent laps and the
+  sums.
+- The windows come from the log's own lines:
+  - `ped`'s pass-end line is at the log's 174.453 s, and the lap 1 event at 163.400 s; `c21`'s is at 276.438 s, and lap 2's at 265.386 s.
+  - So the log runs 11.05 s ahead of the record both times.
+  - The put-back at the log's 54.888 s is the record's 43.84 s, after which the car is in modes 5 and 6 until mode 1 starts at 60.014 s.
+
+### 39.6 Evidence (in `p-d706-scorecard-P_2026-12-07_evidence/`)
+
+| file | sha256 |
+|---|---|
+| `angle21c.js` | d4ad7f3d433a56fc |
+| `angle_ped_his10.out` | 37c6f970ffb76c1e |
+| `angle_c21_his10.out` | e957c82675354e7f |
+| `angle_ped.out` (his rows under 15°) | f825638091e66665 |
+| `angle_c21.out` (his rows under 15°) | ea73a2101c165747 |
+| `angle_21b_c21_lap4_his10.out` | 608144fcaaeaf922 |
+| `angle_21b_c21_lap8_his10.out` | 823f2fcc59e709dc |
+| `angle_21b_lap2_his10.out` | 0f09e005b93553b8 |
+| `angle_21b_lap3_his10.out` | d614b1e65d1d8828 |
+| `angle_21b_lap5_his10.out` | 3f51057b51b8d041 |
+| `angle_21b_lap6_his10.out` | e43c11ea8d4cc423 |
+| `angle_21b_lap7_his10.out` | 97926dcfd30360e1 |
+| `angle_21b_lap9_his10.out` | 9f737f97a75f2fac |
+| `rank.out` | d9e0b4a26a466d20 |
+| `line_speeds.out` | 5c9a58a83a624e58 |
+| `21b_laps.txt` (car21b's lap events: lap, end s, ms) | f0658403adf9ff9e |
+
+- Run line: `HIS=10 node angle21c.js ref_rows.tsv <rec> <label> <t0> <t1>`. car21c: `ped 60.014 163.400` and `c21 163.400 265.386`.
+  car21b: each lap from its own end less its time.
+- The outputs print rows, seconds, degrees and km/h; no position.
+
+SOURCES: the chair's 11:09:00Z (librarian/2026-12-06.md "05:0x"); E's car21c record and CSP log above; car21b's record (§38); B
+`p-d706-car21-B` §11.3; O `p-d706-readcar0-O` §71
+NEXT: librarian reads §39 of the P D706 scorecard when this ring lands
