@@ -374,3 +374,4 @@ stay on the laptop only. State: `loop/handoff_t180_2026-12-02-L.md`, "2026-12-03
 - 2026-12-07 09:05 (D), his eyes on car11 on D: "the pace was a bit slow and it can send it more sideways in chicane and other bus stop even the even at the end of the cup corner right before the dogbowl straight". Targets: pace; more angle in the Chicane, the Bus Stop and Cup Corner's exit before the Dogbowl straight.
 
 - 2026-12-07 18:14 D, his words, after Fable 8 read his recorder inputs (brake + lift to rotate, full gas to hold, downshifts into each corner): "see with my braking technqiue, i also brake to get into a lower gear sometimes while weight transferring"
+- 2026-12-07 18:17 D, his words: "worst case scenario, if nothing works, cant we just try to balance out the model we made that works to be just as fast as the real cars?"
