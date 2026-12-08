@@ -3442,4 +3442,179 @@ Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
 They print rows, seconds, speeds, accelerations, angles, counts and the record's own column values. They print no position, no length,
 no item of his, and no per-row target.
 
-NEXT: librarian reads §35 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; B builds the pace fix from §35 when the librarian has read it
+## 36. The plant check (step 0b): the car23 family against his replays, and car21 on his own corners (the chair's 00:18:03Z; research/realtyre_synthesis_2026-12-07.md; librarian "18:17"; TIER check it; no AC run)
+
+**The lead:**
+- **The car23 family's plant is far from his:**
+  - At the same speed (250-350 km/h) and the same turn rate of the course, its body angle is **2-11× smaller**.
+  - It yaws **1.2-1.5× his** per unit column in grip, and car23 yaws **2.7×** his while sliding.
+  - It holds no slide on the road: from car23b on, there is **0 s** of ground frames at a body angle of 20° or more. Every slide past
+    20° is in a departure.
+  - So its angle growth by pedal state is **unread on the road**, except car23's 9.7 s.
+- **car21, the model the synthesis's fallback would balance, is near his plant in body angle per turn rate** (31° against his 33° at
+  40-60°/s). On his four corners, aligned to TH rows, it differs from him in **how it drives the angle, not how much angle the car
+  carries**:
+  - it never brakes, downshifts or lifts into a slide;
+  - it never uses full lock or countersteer;
+  - it holds 6th gear;
+  - it runs 41-65 km/h slower than he does there.
+- **By section:** the car23 family has frames only in C's sections 1-2 (rows under about 410). His series covers his four corners
+  only, so they share no section, and the car23 family is compared state for state. car21 is compared at his corners' own rows (36.4).
+
+### 36.1 Body angle against turn rate (R1; ground frames, 250-350 km/h; median |β| per band of |course rate|)
+
+| | 20-40°/s | 40-60°/s | 60-90°/s | seconds at 40-60 |
+|---|---|---|---|---|
+| **his six laps** (four corners) | **23.6°** | **33.2°** | **37.6°** | 20.5 |
+| car21 | 21.8° | 31.0° | 26.3° | 22.1 |
+| car23 | 8.4° | 68.4° (its spins) | – | 3.7 |
+| car23b | 9.0° | 15.2° | 16.1° | 10.9 |
+| car23c | 5.5° | – | – | 0 |
+| car23d-000 / -010 / -020 | 5.6 / 6.0 / 11.3° | 11.1 / 12.0 / 17.6° | 11.5 / 12.7 / 18.2° | 14.0 / 11.4 / 3.3 |
+| car23e-055 / -070 / -085 | 7.0 / 4.8 / 5.2° | 7.3 / 8.5 / 9.7° | 3.5 / 3.9 / 10.2° | 10.2 / 13.2 / 14.1 |
+| car23f-a | 3.2° | 2.9° | – | 5.6 |
+| car23f-b | (0.0 s) | – | – | 0 |
+
+- At 0-10°/s, a straight, his body angle is 1.4°, car21's 5.6°, and the car23 family's 0.1-1.7°.
+- So at a given turn rate the car23 family turns with the body nearly on its path (a grip car). He turns with the body 23-38° across it.
+- This matches the synthesis's "body angle per turn rate ~6x smaller" in direction, and puts it at 2-11× by car, at matched speed.
+
+### 36.2 Yaw per column (R2; |column| ≥ 0.1; 250-350 km/h; deg/s per unit column)
+
+| | grip (|β| < 15°) | slide (|β| 20-65°) |
+|---|---|---|
+| **his** | **239.6** (7.5 s) | **76.5** (40.7 s) |
+| car23 | 277.1 (11.1 s), 1.16× | 204.2 (5.0 s), **2.67×** |
+| car23b / car23c | 330.6 / 282.8, 1.38× / 1.18× | no frames |
+| car23d-000 / -010 / -020 | 334.2 / 346.0 / 314.4, 1.31-1.44× | no frames |
+| car23e-055 / -070 / -085 | 357.8 / 352.0 / 343.1, 1.43-1.49× | no frames |
+| car23f-a / car23f-b | no frames / 169.9 (0.5 s) | no frames |
+| car21 (its own unit, not comparable) | 405.6 | 662.7 |
+
+The units:
+- **His column** is his steer column as a fraction of its full lock. The lock is read from the series' own largest |column|, in memory,
+  and is not printed.
+- **The car23 family's 203** is taken as the same fraction, since B's car23 runs his steering controller (B car23 §1). That is
+  assumed, not checked against a wheel.
+- **car21's 203** is its own steer command (`updateSteer` with a profile, script_opponent :1202), not a fraction of his lock. So its
+  R2 is shown, and no ratio is taken.
+- **A common unit was tried and dropped.** That unit was the wheel angle against the body: his `wheelF_deg` against the records' `wa0-3`.
+  - The records' `wa0-3` read 0.00-0.02 on every car: CSP does not turn an AI slot's steer joints (librarian 18:12 and the synthesis).
+  - His wheel angle carries the part that follows the travel, so yaw per wheel angle changes sign in grip.
+- His wheels toward the travel, front / rear (R4, his only): 2.8 / 4.0° at |β| 0-10°, 15.1 / 22.6° at 20-30°, and 32.4 / 38.9° at
+  45-65°. This is Fable 7's "all four wheels follow the travel direction".
+- In grip, the car23 family's 1.2-1.5× is at or under the bottom of the synthesis's 1.5-2.1× (§28.1, read against his recorder). Against his
+  replays at 250-350 km/h, car23 itself is 1.16×.
+
+### 36.3 Angle growth by pedal state (R3; ground, 150+ km/h, |β| 20-65°; median d|β|/dt in deg/s, with seconds)
+
+**His (six laps, four corners; 72.2 s):**
+
+| pedal | full lock in | part in | near zero | counter | all |
+|---|---|---|---|---|---|
+| brake/downshift | +22 (3.9 s) | +91 (1.7 s) | – | – | **+37 (5.6 s)** |
+| lift | +20 (7.9 s) | +70 (4.7 s) | – | – | **+33 (12.7 s)** |
+| part gas | +27 (1.6 s) | +47 (0.9 s) | – | – | +27 (2.6 s) |
+| full gas | −5 (20.4 s) | −17 (21.2 s) | −38 (5.0 s) | −69 (4.7 s) | **−17 (51.3 s)** |
+
+**car21 (whole record; 135.0 s):**
+
+| pedal | full lock in | part in | near zero | counter | all |
+|---|---|---|---|---|---|
+| brake/downshift | – | +62 (0.3 s) | −24 (0.5 s) | – | −22 (0.8 s) |
+| lift | – | +61 (1.8 s) | −23 (1.2 s) | – | +54 (3.0 s) |
+| part gas | – | +32 (23.5 s) | −13 (12.2 s) | – | **+21 (35.7 s)** |
+| full gas | – | **+16 (38.3 s)** | −19 (57.2 s) | – | −5 (95.5 s) |
+
+- **His angle is built off the power and bled on it:**
+  - It grows at brake/downshift (+37°/s) and on a lift (+33).
+  - At full gas it bleeds (−17), more the less column he holds: −5 at full lock in, −17 part in, −38 near zero, −69 counter.
+  - Read against Fable 7's table for the same six laps, the sign agrees in all seven of its cells. Mine are smaller in the full-lock
+    cells (brake + full lock +22 against its +73), because the cuts differ: ground, 150+ km/h, medians over ±0.05 s, and a downshift
+    counted with the brake.
+- **car21 never builds the angle his way.** Of its slide time:
+  - brake/downshift is 0.6%, against his 7.8%;
+  - lift is 2.2%, against 17.6%;
+  - part gas is **26.4%**, against 3.6%;
+  - it is never at full lock or countersteering, where he spends 53% of his slide time (38.6 of 72.2 s).
+  - Its median gear in a slide is 6; his is 3.
+- **At full gas with the column part in, car21's angle grows (+16°/s, 38.3 s), where his bleeds (−17°/s).** With the column near zero,
+  car21's bleeds at half his rate (−19 against −38).
+  - inferred: car21's plant holds or grows the angle under power where his car sheds it. That is one candidate for §35's 60 s of
+    sliding per lap.
+- **The car23 family:**
+  - car23 has 9.7 s on the road at 20° or more, during its spins: part gas **+88°/s** (4.6 s), a lift +103 (0.4 s), full gas countersteer
+    −262 (0.4 s).
+  - car23b to car23f-b have 0 s. Their angle growth on the road is unread. B §15 and §34 read their slides as departures.
+
+### 36.4 By section: car21 on his four corners (his lap A's metres aligned to TH rows by `align.js`)
+
+**The alignment** correlates his lap A's course rate by metre with car21's median course rate by row, and finds:
+
+| his corner | row | correlation |
+|---|---|---|
+| Bus Stop | sA − 10 | 0.96 |
+| Chicane | sA − 25 | 0.96 |
+| Cup | sA − 69 | 0.88 |
+| Cup exit | sA − 63 | 0.89 |
+
+So his corners are rows 1921-2409, 3446-3924, 7182-7619 and 7628-7816 (C's sections 3-5, 8-9, 18-19 and 19-20).
+
+| corner | median km/h, his / car21 | R1 at 20-40 / 40-60 / 60-90°/s, his | car21 | slide time by pedal (brake, lift, part, full), his | car21 | growth at full gas, his / car21 |
+|---|---|---|---|---|---|---|
+| Bus Stop | 321 / 280 | 22.9 / 33.8 / 36.8° | **47.1** / 39.9 / 37.5° | 1.0, 4.0, 1.3, 15.2 s; gear 2 | 0.1, 0.5, **6.0**, 8.4 s; gear 6 | −20 / −16 |
+| Chicane | 319 / 259 | 20.1 / 31.0 / 39.7° | 19.6 / 26.1 / 37.8° | 0.8, 3.8, 0.6, 16.4 s; gear 2 | 0.0, 0.0, 2.7, 12.5 s; gear 6 | −33 / −13 |
+| Cup | 392 / 327 | 16.7 / 27.9 / 31.5° | 11.1 / 16.1 (0.3 s) / 25.9° | 3.8, 4.4, 0.6, 12.9 s; gear 3 | 0.0, 0.0, 4.5, 7.6 s; gear 6 | −3 / −1 |
+| Cup exit | 318 / 267 | 22.4 / 32.5 / 40.7° | **45.2 / 46.0** / 40.0° | 0.0, 0.5, 0.1, 6.8 s; gear 2 | 0.0, 0.5, 1.4, 2.9 s; gear 6 | −25 / **−40** |
+
+Read per corner:
+- **Bus Stop:** car21 carries twice his angle at 20-40°/s, and spends 6.0 s at part gas where he spends 1.3 s. His brake/downshift
+  builds at +95°/s for 1.0 s; car21 has 0.1 s there.
+- **Chicane:** the angle per turn rate is close (within 5°). His lift builds at +88°/s for 3.8 s; car21 never lifts or brakes in a slide
+  there. His full gas part in bleeds at −48; car21's holds at +3.
+- **Cup:** car21 carries less angle than he does (25.9 against 31.5° at 60-90°/s) and is 65 km/h slower. His 3.8 s of brake/downshift
+  and 4.4 s of lift are 0 s on car21.
+- **Cup exit:** car21 carries more angle (45-46 against 22-33°) and bleeds it faster at full gas (−40, near zero −98). His only
+  countersteer, 1.7 s at full gas at −53°/s, has no counterpart: car21 never countersteers.
+- On every corner car21 is 41-65 km/h slower than he is, in 6th gear against his 2nd or 3rd.
+
+### 36.5 What this read is, and its limits
+
+**His data:** Fable 7's per-corner series (six laps A-F, four corners, 3,479 rows at 15 or 30 ms). It is read in place, off git; no
+row of it is copied.
+- β, yaw and course rates are his series' own columns. Ground means wheels_unloaded = 0, and gear is his.
+- His lap A is the reference (1:28.534). The other five run 1-31 m off its path (Fable 7), so their sA is lap A's by nearest point.
+
+**The AI:** E's records (car 1, mode 1).
+- β = vdir − hdg, and the rates come from hdg and vdir over ±0.05 s.
+- Ground is three or more tyres loaded and `ground` over −0.5. On the road `ground` reads −0.001, so a test of ≥ 0 dropped 96% of frames
+  and was corrected before any reading.
+- The pedal is 201/202: the hub forces take the asked gas and brake, not AC's car.gas.
+- Runs break at a put-back, a mode change or a gap. A first, speed-blind 5 m put-back test was corrected before any reading.
+
+**The classes:**
+- Pedal, first that applies:
+  - brake/downshift: brake over 0.1, or a lower gear within 0.3 s at gas under 0.95;
+  - full gas: 0.95+;
+  - lift: under 0.1;
+  - part gas: anything else.
+- Column: full lock at |col| ≥ 0.9, part at 0.1-0.9, near zero under 0.1. "In" means the column's yaw sign agrees with the course
+  rate's direction. The sign is taken per dataset from grip frames, and reads − on all 13.
+
+**Limits:**
+- His series covers his four corners only, so his straights and the car23 family's rows (sections 1-2) are not in it. A full-lap
+  export of his lap A (Fable 7's `acreplay.js` on its source) would let the car23 family be read on the same rows. The source replays
+  are in the librarian's scratchpad copy, not in my folders.
+- car21's whole record includes its out-lap.
+- Seconds under 0.15 are shown in brackets, with no median.
+
+Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
+- `plant.js` (R1-R4; `his` and `ai` modes; `V0`/`V1` speed window; `ROWS` row windows; `SECTIONS=1`) → `his.out` and
+  `his_v250.out`, plus `<car>.out` and `<car>_v250.out` for car21 and the eleven car23-family records.
+- `car21_corners.out` (his four corners' rows).
+- `align.js` → `align.out`.
+
+They print speeds, angles, rates, seconds, gears, counts and row numbers. They print no position, no length, no lock or other value of
+his car's files, and no row of his series.
+
+NEXT: librarian reads §36 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the synthesis's 0a decides whether §36 is needed (it matters only if 0a fails)

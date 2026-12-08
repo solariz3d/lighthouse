@@ -1,0 +1,4 @@
+BusStop: his lap A metres 1931-2419; best shift -10 rows (row = sA - 10), correlation 0.96 on 489 m; at shift 0: 0.91
+Chicane: his lap A metres 3471-3949; best shift -25 rows (row = sA - 25), correlation 0.96 on 479 m; at shift 0: 0.80
+CupCorner: his lap A metres 7251-7688; best shift -69 rows (row = sA - 69), correlation 0.88 on 438 m; at shift 0: -0.21
+CupExit: his lap A metres 7691-7879; best shift -63 rows (row = sA - 63), correlation 0.89 on 189 m; at shift 0: -0.31
