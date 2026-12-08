@@ -2514,3 +2514,10 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 - Before/after on §9's inputs (run21 data, p1/car21 record, lap A): both public outputs and the scratch output byte-identical (7ec5d4e91dbc951b, 40a8a633dbb2fa98; scratch 67f4e359c87f785d).
 - Hand-back: `exo_memory/handback/p-d706-grip-C_2026-12-07.md` §10.7
 - Habit: any constant car21's script labels as his car's (mass, suction) is read from the built script in place, never typed into a committed script; grep origin for the figure before ringing.
+
+## 2026-12-08 — D706 O's rows 230-269 hold checked: the crest's measured load
+- O (5b0344320 §72) put d-all at 0.60-0.71 of the cap's ceiling at rows 230-249 and 260-269, 1.02 at 250-259. On the load the c21 car measured over the crest it is 1.04, 1.11, 0.85 and 1.07 (path load 0.90, 0.97, 0.89, 0.95). A car on its ceiling gives 0.96/0.90/0.93 of the asked; 240-249 sits on the 0.9 bar. Not blocking.
+- Correction: §10.5.2's 241-250 came from one row's geometry; on the bin's median it holds at about the target.
+- Evidence: `ceil230.js` fc1702d107832c21, `ceil230.public.out` 8dfee91d65ae80f6 (sha256)
+- Hand-back: `exo_memory/handback/p-d706-grip-C_2026-12-07.md` §10.8
+- Habit: on a crest, read the ceiling on the load the record measured (f · u), never on a line's or a path's curvature; and take a bin's curvature as the median of its rows, never one row or a table's rounded asked.
