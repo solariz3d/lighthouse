@@ -1,0 +1,6 @@
+base car21 (tree sha256 119203acbaea6646..., list rebuilt byte-equal); car21-sk: car21 plus data/t180_pace_sweep.txt (sha256 b344154778381644: base 0.70, step 0.05, max 0.90)
+  against car21: 0 files changed, 1 added (the sweep file), 0 removed
+car21-sk: 125 files; tree sha256 244a46a486a31d188b2e8f745ed8bdaf91ed52f2eb3fb06e4e294b33e2dcde0a
+-- refusals
+REFUSED: the base is not the registered car21 (119203ac...)
+REFUSED: exists: run21s\cars\car21-sk

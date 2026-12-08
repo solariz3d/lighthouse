@@ -1,0 +1,19 @@
+ok   B0 both cars read the profile: car21 9629 rows, car19f 9629 rows; skill 0.70
+ok   B0 car21 loaded the ceiling and the drift target: grip loaded
+     log: T-180 local AI (car21): grip ceiling from t180_up_<track id>.csv (9450 rows) and his tyre luts (mass 850 kg, suction 200 N per m/s): 902 ground row ceiling(s) set or lowered to the window's top; held at no speed before the guard 0 (carried 0); drift target 0.64 s x the turn rate
+     log: T-180 local AI (car21): rows 2000-2200 driven at 50.6 deg with the turn rate's sign, blended from the law over 30 rows at each end (t180_drift_<track id>.txt)
+     lap 1: skill 0.70; the target's own time 90.65 s; rows differing from the tree pinned at 0.70 by > 0.01 km/h: 0 (largest 0.00)
+     lap 2: skill 0.75; the target's own time 90.41 s; rows differing from the tree pinned at 0.75 by > 0.01 km/h: 0 (largest 0.00)
+     lap 3: skill 0.80; the target's own time 90.26 s; rows differing from the tree pinned at 0.80 by > 0.01 km/h: 0 (largest 0.00)
+     lap 4: skill 0.85; the target's own time 90.16 s; rows differing from the tree pinned at 0.85 by > 0.01 km/h: 0 (largest 0.00)
+     lap 5: skill 0.90; the target's own time 90.11 s; rows differing from the tree pinned at 0.90 by > 0.01 km/h: 0 (largest 0.00)
+     lap 6: skill 0.90; the target's own time 90.11 s; rows differing from the tree pinned at 0.90 by > 0.01 km/h: 0 (largest 0.00)
+     log: T-180 local AI: pace sweep, lap 2, skill 0.75
+     log: T-180 local AI: pace sweep, lap 3, skill 0.80
+     log: T-180 local AI: pace sweep, lap 4, skill 0.85
+     log: T-180 local AI: pace sweep, lap 5, skill 0.90
+     log: T-180 local AI: pace sweep, lap 6, skill 0.90
+ok   K2 the car's own sweep file is read: base 0.70, step 0.05, max 0.90: 1 init log line(s) naming it
+ok   K2 laps 1-6 drive skills 0.70 / 0.75 / 0.80 / 0.85 / 0.90 / 0.90: got 0.70 / 0.75 / 0.80 / 0.85 / 0.90 / 0.90
+ok   K3 at every lap the session's target equals the tree pinned at that skill (to 0.01 km/h): 0 lap(s) differ; largest 0.0000 km/h
+bench21s: 5 passed, 0 failed

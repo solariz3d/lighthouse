@@ -1,0 +1,7 @@
+== car21 against car21-sk (diff -r, the car folder masked)
+Only in run21s/cars/car21-sk/<car>/data: t180_pace_sweep.txt
+== car21-p70's sweep file against car21-sk's
+3c3
+< max=0.70
+---
+> max=0.90

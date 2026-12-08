@@ -1,0 +1,33 @@
+ok   B0 both cars read the profile: car21 9629 rows, car19f 9629 rows; skill 0.70
+ok   B0 car21 loaded the ceiling and the drift target: grip loaded
+     log: T-180 local AI (car21): grip ceiling from t180_up_<track id>.csv (9450 rows) and his tyre luts (mass 850 kg, suction 200 N per m/s): 902 ground row ceiling(s) set or lowered to the window's top; held at no speed before the guard 0 (carried 0); drift target 0.64 s x the turn rate
+     log: T-180 local AI (car21): rows 2000-2200 driven at 50.6 deg with the turn rate's sign, blended from the law over 30 rows at each end (t180_drift_<track id>.txt)
+ok   B1 W-b: on no ground row is car21's target over the window's top: 0 rows over (worst 0.000 km/h)
+ok   B1 W-b: on no row is car21's target over car19f's: 0 rows raised
+     W-b: lowered by > 0.5 km/h on 1212 rows; the targets' own time (sum of 1 m / v) car19f 90.05 s, car21 90.65 s (+0.60)
+ok   B2 W-a on the straightest ground row: the cap is wheelCap at the located row and speed: row 8080 (placed 8081), 436 km/h: cap 13094.8 N, wheelCap 13094.8 N
+ok   B2 W-a on the straightest ground row: slip 0.3x the cap's, every wheel's grip is min(cap, car19f's own) against the slip: 4 arrows, 4 right (worst relative miss 2.2e-08), 2 at the cap; slip 13.1 m/s
+ok   B2 W-a on the straightest ground row: slip 3.0x the cap's, every wheel's grip is min(cap, car19f's own) against the slip: 4 arrows, 4 right (worst relative miss 3.8e-08), 4 at the cap; slip 130.9 m/s
+ok   B2 W-a on the hardest-turning ground row: the cap is wheelCap at the located row and speed: row 5779 (placed 5780), 304 km/h: cap 30128.6 N, wheelCap 30128.6 N
+ok   B2 W-a on the hardest-turning ground row: slip 0.3x the cap's, every wheel's grip is min(cap, car19f's own) against the slip: 4 arrows, 4 right (worst relative miss 3.8e-08), 0 at the cap; slip 30.1 m/s
+ok   B2 W-a on the hardest-turning ground row: slip 3.0x the cap's, every wheel's grip is min(cap, car19f's own) against the slip: 4 arrows, 4 right (worst relative miss 7.4e-08), 0 at the cap; slip 301.3 m/s
+ok   B2 W-a on the heaviest-loaded ground row: the cap is wheelCap at the located row and speed: row 1063 (placed 1064), 507 km/h: cap 46540.5 N, wheelCap 46540.5 N
+ok   B2 W-a on the heaviest-loaded ground row: slip 0.3x the cap's, every wheel's grip is min(cap, car19f's own) against the slip: 4 arrows, 4 right (worst relative miss 4.4e-08), 0 at the cap; slip 46.5 m/s
+ok   B2 W-a on the heaviest-loaded ground row: slip 3.0x the cap's, every wheel's grip is min(cap, car19f's own) against the slip: 4 arrows, 4 right (worst relative miss 1.6e-07), 2 at the cap; slip 465.4 m/s
+ok   B2 W-a on row 4366 (the road rolled past 150 deg): the cap is wheelCap at the located row and speed: row 4365 (placed 4366), 396 km/h: cap 46551.8 N, wheelCap 46551.8 N
+ok   B2 W-a on row 4366 (the road rolled past 150 deg): slip 0.3x the cap's, every wheel's grip is min(cap, car19f's own) against the slip: 4 arrows, 4 right (worst relative miss 1.2e-07), 0 at the cap; slip 46.6 m/s
+ok   B2 W-a on row 4366 (the road rolled past 150 deg): slip 3.0x the cap's, every wheel's grip is min(cap, car19f's own) against the slip: 4 arrows, 4 right (worst relative miss 2e-07), 2 at the cap; slip 465.5 m/s
+ok   B2 W-a: at 3x the cap slip the cap binds on wheels of the rows above: 8 wheels at the cap
+ok   B2 W-a held, no located ground row: the cap is the flat road's: cap 8017.4 N, the flat road at 50 m/s 8017.4 N
+ok   B3 W-c: on every sampled bend the published setpoint is -0.64 s x the turn rate: 1239 of 1239 exact (worst 0 rad); 0 in the lip or landing window skipped
+ok   B3 W-c: on left bends (turn rate +) the setpoint carries the line law's steer's sign on at least 90%: 597 of 602
+ok   B3 W-c: on right bends (turn rate -) the setpoint carries the line law's steer's sign on at least 90%: 623 of 637
+ok   B4 W-d: the section file loaded as rows 2000-2200, 50.6 deg, 30 rows: rows 2000-2200, 0.8831 rad, 30 rows
+ok   B4 W-d: rows 1999 and 2201 (outside) and 2000 and 2200 (the ends) are the law: 1999 -0.2416 / -0.2416, 2201 0.3428 / 0.3428
+ok   B4 W-d: row 2100 is 0.8831 rad with the law's sign: 0.8831 rad (the law there 0.4130, the turn rate's sign -1)
+ok   B4 W-d: row 2015 is half way from the law to the section's angle: 0.5212, want 0.5212
+     W-d: rows 2030-2170 at 50.6 deg: 141 of 141; sign changes inside 0; the law at row 2100 alone 23.7 deg
+ok   B4 W-d: driven at row 2100, the published setpoint is the section's angle: 215 = 0.8831 rad at row 2099 (zone 1)
+ok   B5 no up file: a warning, no grip, cap -1, car19f's target on every row: warned true, grip false, 216 -1, target equal on 9629 of 9629
+ok   B5 no up file: the setpoint is car19f's, the steer itself: 215 0.1930, 203 0.1930
+bench21: 28 passed, 0 failed
