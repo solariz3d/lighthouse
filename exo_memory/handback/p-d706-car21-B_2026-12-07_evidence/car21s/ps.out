@@ -1,0 +1,23 @@
+ok   B0 both cars read the profile: car21 9629 rows, car19f 9629 rows; skill 0.70
+ok   B0 car21 loaded the ceiling and the drift target: grip loaded
+     log: T-180 local AI (car21): grip ceiling from t180_up_<track id>.csv (9450 rows) and his tyre luts (mass 850 kg, suction 200 N per m/s): 902 ground row ceiling(s) set or lowered to the window's top; held at no speed before the guard 0 (carried 0); drift target 0.64 s x the turn rate
+     log: T-180 local AI (car21): rows 2000-2200 driven at 50.6 deg with the turn rate's sign, blended from the law over 30 rows at each end (t180_drift_<track id>.txt)
+     pinned 0.70: speed x skill alone 66.13 s; rows with a ceiling 9450, target at its ceiling 6116
+     pinned 0.70: skill 0.70; the targets' own time 90.65 s; ground rows held more than 0.5 km/h under speed x skill: 8939
+     pinned 0.75: speed x skill alone 61.72 s; rows with a ceiling 9450, target at its ceiling 6247
+     pinned 0.75: skill 0.75; the targets' own time 90.41 s; ground rows held more than 0.5 km/h under speed x skill: 9132
+     pinned 0.80: speed x skill alone 57.87 s; rows with a ceiling 9450, target at its ceiling 6272
+     pinned 0.80: skill 0.80; the targets' own time 90.26 s; ground rows held more than 0.5 km/h under speed x skill: 9191
+     pinned 0.85: speed x skill alone 54.46 s; rows with a ceiling 9450, target at its ceiling 6344
+     pinned 0.85: skill 0.85; the targets' own time 90.16 s; ground rows held more than 0.5 km/h under speed x skill: 9298
+     pinned 0.90: speed x skill alone 51.44 s; rows with a ceiling 9450, target at its ceiling 6344
+     pinned 0.90: skill 0.90; the targets' own time 90.11 s; ground rows held more than 0.5 km/h under speed x skill: 9328
+     session base 0.70, lap 1: skill 0.70; own time 90.65 s against the pinned 90.65 s; rows differing > 0.01 km/h 0 (session lower 0, higher 0), largest 0.00 km/h
+     session base 0.70, lap 2: skill 0.75; own time 90.41 s against the pinned 90.41 s; rows differing > 0.01 km/h 0 (session lower 0, higher 0), largest 0.00 km/h
+     session base 0.70, lap 3: skill 0.80; own time 90.26 s against the pinned 90.26 s; rows differing > 0.01 km/h 0 (session lower 0, higher 0), largest 0.00 km/h
+     session base 0.70, lap 4: skill 0.85; own time 90.16 s against the pinned 90.16 s; rows differing > 0.01 km/h 0 (session lower 0, higher 0), largest 0.00 km/h
+     session base 0.70, lap 5: skill 0.90; own time 90.11 s against the pinned 90.11 s; rows differing > 0.01 km/h 0 (session lower 0, higher 0), largest 0.00 km/h
+     session base 0.75, lap 1: skill 0.75; own time 90.41 s against the pinned 90.41 s; rows differing > 0.01 km/h 0 (session lower 0, higher 0), largest 0.00 km/h
+     session base 0.75, lap 2: skill 0.80; own time 90.26 s against the pinned 90.26 s; rows differing > 0.01 km/h 0 (session lower 0, higher 0), largest 0.00 km/h
+     session base 0.75, lap 3: skill 0.85; own time 90.16 s against the pinned 90.16 s; rows differing > 0.01 km/h 0 (session lower 0, higher 0), largest 0.00 km/h
+     session base 0.75, lap 4: skill 0.90; own time 90.11 s against the pinned 90.11 s; rows differing > 0.01 km/h 0 (session lower 0, higher 0), largest 0.00 km/h
