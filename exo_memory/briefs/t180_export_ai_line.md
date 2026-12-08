@@ -375,3 +375,4 @@ stay on the laptop only. State: `loop/handoff_t180_2026-12-02-L.md`, "2026-12-03
 
 - 2026-12-07 18:14 D, his words, after Fable 8 read his recorder inputs (brake + lift to rotate, full gas to hold, downshifts into each corner): "see with my braking technqiue, i also brake to get into a lower gear sometimes while weight transferring"
 - 2026-12-07 18:17 D, his words: "worst case scenario, if nothing works, cant we just try to balance out the model we made that works to be just as fast as the real cars?"
+- 2026-12-07 18:56 D, his words, asked whether the benchmark AI for his top drivers could be a ghost lap from the player seat or must be a car on track: "on the track with them"
