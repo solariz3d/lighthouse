@@ -3617,4 +3617,159 @@ Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
 They print speeds, angles, rates, seconds, gears, counts and row numbers. They print no position, no length, no lock or other value of
 his car's files, and no row of his series.
 
-NEXT: librarian reads §36 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the synthesis's 0a decides whether §36 is needed (it matters only if 0a fails)
+## 37. car21 against his lap A, section by section: where it loses, tied to §35's causes (the chair's 01:10:55Z; librarian "19:1x"; P §35; TIER check it; no AC run)
+
+stopped at: the car21t start read (the chair's 01:08:59Z), dropped on this order with nothing committed and no AC run open. What it had
+read, for the record only: at row 31 the technique takes over in phase R with his brake 1.00 and gas 0.00. Row 31 is the start of his
+braking at the lap line (rows 3-240). The car is braked from 60 km/h to 1 km/h by row 41 and held there, with 0 N of drive. m_g was not the cause.
+
+**The lead:** car21's two timed laps (101.015 and 100.991 s, E's p1 record) are **12.467 s over his lap A** (88.534 s), read row by row.
+The loss is in every section, 0.08-2.22 s. Five sections hold about half of it (6.17 s): **2, 17, 5, 22 and 16**, at 2.22, 1.27, 1.00, 0.95 and 0.73 s.
+Booked by cause, frame by frame (the parts sum to the 12.467 s exactly):
+
+| rank | cause, car21's frame against his row | s per lap |
+|---|---|---|
+| 1 | **sliding where he slides, both on full gas**: the same input, and car21 is slower | **3.46** |
+| 2 | **same inputs, no slide**: mostly speed carried in from a lower minimum (§35's exits) | **3.11** |
+| 3 | **part gas in his slides**: he is at 0.9+, car21's gas got is under 0.9 (§35.4's lag) | **2.43** |
+| 4 | slides he does not take: car21 at 15° or more, him under | 1.23 |
+| 5 | sliding where he slides, he is off gas | 0.71 |
+| 6 | air or held | 0.65 |
+| 7 | part gas on grip | 0.45 |
+| 8 | **no brake where he brakes** | 0.22 |
+| 9 | **early braking or lift**: car21 brakes or lifts where he is on full gas | 0.20 |
+
+- **Gears are not a cause in car21's plant.** car21 runs in 6th on every frame, and he is off 6th on 99% of his rows. But car21's drive is
+  `5000 × gas` N in any gear (B §9.1), so its gear changes no force. The gears are a lever only on a geared drive, which is car21t's build
+  and not this car.
+- **car21 slides 59.3 s of the lap against his 47.3 s.** Its slide angle on his sliding rows is close to his in most sections (below),
+  so the angle is not where the time goes. What car21 lacks is the speed his slides keep.
+- **Braking: the row-level booking undercounts it** (ranks 8-9). That booking charges each frame for the time lost on its own row. A brake
+  car21 does not make shows up as a faster entry and a deeper slide later, which is booked under the slide. The braking is read
+  directly from the rows instead:
+  - **No brake into his corners.** He brakes and car21 does not, in sections 3 (98 rows against 0), 4 (36 against 0) and 22 (80 against 0).
+    It also happens at **the Bus Stop**: 74 rows from row 1921 against 20 rows from row 2236, and car21 never lifts below 0.05 there.
+    In 19 it is 99 rows against 36.
+  - **Early braking.** Section 1 (car21 from row 9538, about 100 rows before his braking at the line), section 10 (110 rows from row 4147,
+    against his 18 from row 4240) and section 20 (39 against 12, from row 8061 against his 8088).
+
+### 37.1 By section (C's 22; car21 the mean of laps 2 and 3; s, km/h, degrees)
+
+| sec (rows) | his A / car21 s | over | mean km/h his / car21 | min km/h his (row) / car21 (row) | exit km/h his / car21 | sliding s his / car21 | median \|β\| on his slide rows, his / car21 | brake rows his / car21 (first row) | the largest causes (s) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 (9150-200) | 4.564 / 5.037 | +0.473 | 535.2 / 485.3 | 385.9 (199) / 325.0 (199) | 385.9 / 325.0 | 0.00 / 0.00 | - | 195 (5) / 291 (9538) | same inputs 0.27, part gas on grip 0.10 |
+| 2 (200-1650) | 11.273 / 13.494 | **+2.222** | 465.8 / 388.1 | 339.3 (244) / 281.8 (313) | 466.5 / 451.9 | 10.07 / 11.80 | 22.8 / 18.1 | 61 / 27 | slide, both full gas 1.55; same inputs 0.26 |
+| 3 (1650-2000) | 3.172 / 3.588 | +0.415 | 403.8 / 352.7 | 321.6 (1999) / 289.0 (1994) | 321.6 / 289.4 | 1.85 / 1.86 | 40.6 / 27.7 | **98 (1675) / 0** | part gas in his slides 0.14; same inputs 0.13 |
+| 4 (2000-2200) | 2.535 / 2.618 | +0.083 | 281.3 / 276.1 | 242.6 (2065) / 252.9 (2054) | 321.1 / 294.4 | 1.87 / 2.46 | 37.2 / 48.9 | **36 (2000) / 0** | part gas in his slides 0.09 |
+| 5 (2200-2700) | 4.628 / 5.624 | **+0.996** | 393.6 / 320.6 | 321.7 (2200) / 243.4 (2259) | 457.9 / 389.7 | 3.40 / 4.71 | 31.4 / 29.2 | 0 / 20 (2236) | slide, both full gas 0.56; part gas in his slides 0.14 |
+| 6 (2700-3100) | 3.765 / 4.221 | +0.456 | 386.6 / 341.9 | 326.4 (2946) / 287.9 (2999) | 408.8 / 352.4 | 2.41 / 2.97 | 27.8 / 27.9 | 95 (2786) / 44 (2850) | slides he does not take 0.11; slide, both full gas 0.10 |
+| 7 (3100-3450) | 2.918 / 3.218 | +0.301 | 433.7 / 391.8 | 323.1 (3449) / 291.3 (3449) | 323.1 / 291.3 | 0.46 / 1.39 | 16.9 / 36.0 | 134 (3316) / 118 (3332) | same inputs 0.20 |
+| 8 (3450-3700) | 3.510 / 3.740 | +0.230 | 263.5 / 240.6 | 211.6 (3532) / 222.2 (3507) | 325.6 / 260.8 | 3.02 / 2.99 | 34.1 / 35.3 | 42 / 52 | slide, both full gas 0.13 |
+| 9 (3700-4050) | 3.563 / 4.137 | +0.574 | 359.1 / 306.0 | 315.8 (3777) / 261.8 (3700) | 431.2 / 394.2 | 2.27 / 3.69 | 30.4 / 30.9 | 0 / 0 | slide, both full gas 0.31; air or held 0.10 |
+| 10 (4050-4450) | 3.360 / 3.976 | +0.616 | 432.7 / 364.7 | 360.3 (4292) / 301.3 (4276) | 452.1 / 397.5 | 0.40 / 0.49 | 20.1 / 16.5 | **18 (4240) / 110 (4147)** | early braking 0.15; part gas on grip 0.13 |
+| 11 (4450-4750) | 2.370 / 2.739 | +0.369 | 459.6 / 395.5 | 448.9 (4605) / 377.3 (4598) | 467.7 / 416.7 | 1.68 / 2.20 | 25.4 / 24.2 | 0 / 0 | slide, both full gas 0.23 |
+| 12 (4750-4980) | 2.190 / 2.403 | +0.213 | 376.7 / 344.7 | 281.6 (4979) / 284.3 (4979) | 281.6 / 284.3 | 1.11 / 1.33 | 28.3 / 30.8 | 128 (4767) / 67 (4790) | part gas in his slides 0.12 |
+| 13 (4980-5200) | 2.655 / 2.993 | +0.338 | 298.6 / 265.0 | 244.8 (5018) / 204.4 (5032) | 404.7 / 365.1 | 1.24 / 1.76 | **52.7 / 36.5** | 7 / 44 | part gas in his slides 0.16 |
+| 14 (5200-5502) | 2.430 / 2.550 | +0.120 | 448.5 / 427.6 | 398.3 (5218) / 366.1 (5200) | 468.8 / 454.0 | 0.00 / 0.00 | - | 0 / 0 | air or held 0.06 |
+| 15 (5502-5700) | 1.530 / 1.644 | +0.114 | 465.1 / 433.3 | 392.3 (5699) / 361.5 (5699) | 392.3 / 361.5 | 0.00 / 0.00 | - | 100 (5600) / 92 (5608) | same inputs 0.08 |
+| 16 (5700-6250) | 5.895 / 6.627 | **+0.732** | 337.3 / 300.6 | 267.5 (6140) / 239.7 (6160) | 327.8 / 294.1 | 3.27 / 3.66 | **48.0 / 35.8** | 102 / 153 | part gas in his slides 0.32; same inputs 0.24 |
+| 17 (6250-6800) | 5.775 / 7.041 | **+1.266** | 346.6 / 282.4 | 287.0 (6387) / **200.3 (6393)** | 398.6 / 336.3 | 2.39 / 3.59 | **44.6 / 30.1** | 93 (6291) / 80 (6317) | part gas in his slides 0.50; same inputs 0.44 |
+| 18 (6800-7230) | 3.578 / 3.944 | +0.367 | 433.7 / 394.8 | 381.2 (6931) / 337.1 (6927) | 486.3 / 422.3 | 1.29 / 1.53 | 31.7 / 26.3 | 36 / 51 | same inputs 0.17 |
+| 19 (7230-7700) | 4.957 / 5.545 | +0.588 | 349.2 / 305.7 | 258.9 (7599) / 246.9 (7594) | 276.9 / 254.8 | 4.27 / 5.04 | 28.9 / 25.6 | **99 / 36** | slide, he is off gas 0.22; slide, both full gas 0.21 |
+| 20 (7700-8100) | 3.635 / 4.058 | +0.423 | 396.5 / 355.3 | 277.2 (7700) / 246.4 (7715) | 500.0 / 399.9 | 0.81 / 1.07 | 42.2 / 47.1 | 12 (8088) / 39 (8061) | same inputs 0.15; part gas in his slides 0.14 |
+| 21 (8100-8400) | 2.957 / 3.578 | +0.621 | 370.0 / 302.5 | 312.7 (8235) / 254.8 (8226) | 396.7 / 335.6 | 1.70 / 2.48 | 27.3 / 33.3 | 106 / 94 | same inputs 0.18; slide, both full gas 0.12 |
+| 22 (8400-9150) | 7.275 / 8.225 | **+0.950** | 374.0 / 331.1 | 281.1 (8602) / **200.1 (8649)** | 461.4 / 437.9 | 3.77 / 4.33 | 29.2 / 29.6 | **80 (8410) / 0** | same inputs 0.33; part gas in his slides 0.29 |
+
+- **Speed:** car21 is under his mean speed in every section, by 5-78 km/h. Its minimum is under his in 19 of 22 sections (over in 4, 8 and 12). In 17 and 22
+  car21's minimum is about 81-87 km/h under his. These are §35.2's slow points 6388 and 8620, now read against him and not against the target.
+- **Slide angle:** on his sliding rows, car21's median |β| is within 5° of his in 11 of the 19 sections where he slides. It is **12-16°
+  shallower** in 3, 13, 16 and 17, the sections where he slides deepest (40-53°), and 5° shallower in 18. It is **deeper**, by 6-19°, in 4, 7 and 21.
+
+### 37.2 His corners
+
+| corner (rows) | his A / car21 s | over | min km/h his (row) / car21 (row) | exit km/h his / car21 | sliding s his / car21 | median \|β\| his / car21 | brake rows his / car21 (first) | the largest causes (s) |
+|---|---|---|---|---|---|---|---|---|
+| **Bus Stop** (1921-2409) | 5.565 / 6.243 | **+0.678** | 242.6 (2065) / 243.4 (2259) | **410.9 / 321.0** | 4.42 / 5.48 | 34.3 / 38.7 | **74 (1921) / 20 (2236)** | slide, both full gas 0.31; part gas in his slides 0.27 |
+| Chicane (3446-3924) | 5.985 / 6.645 | +0.660 | 211.6 (3532) / 222.2 (3507) | 394.8 / 317.8 | 5.04 / 5.45 | 32.3 / 33.9 | 46 / 56 | slide, both full gas 0.43; part gas on grip 0.13 |
+| Cup (7182-7619) | 4.237 / 4.834 | +0.596 | 258.9 (7599) / 246.9 (7594) | 275.2 / 251.8 | 3.88 / 4.23 | 29.0 / 25.3 | 117 / 70 | slide, both full gas 0.21; slide, he is off gas 0.21 |
+| Cup exit (7628-7816) | 2.272 / 2.511 | +0.238 | 272.2 (7680) / 246.4 (7715) | 362.8 / 326.0 | 1.08 / 1.76 | 42.2 / 44.6 | 0 / 0 | part gas in his slides 0.16 |
+| the opening run (1-2350) | 20.070 / 23.456 | **+3.386** | | 365.8 / 284.5 | 15.22 / 17.84 | 24.3 / 18.7 | 390 / 246 | slide, both full gas 1.75; same inputs 0.66; part gas in his slides 0.50 |
+
+- **The Bus Stop**, which the run opens through:
+  - He brakes in from row 1921 and is at his minimum by row 2065.
+  - car21 brakes 315 rows later, for 20 rows, and reaches the same minimum (243 km/h) 194 rows later, at row 2259.
+  - It leaves **90 km/h slower** (321 against 411), and that is what section 5 then pays: +1.00 s, with car21's minimum 78 km/h under his.
+  - So the Bus Stop's loss is not its minimum. It is **where the minimum falls**: car21 takes the corner late, with no brake, and does not exit.
+- **The Chicane** has the same exit: 318 against 395 km/h. There car21's braking matches his (46 against 56 rows, both from row 3446).
+  Its loss there is the slide on full gas, 0.43 s.
+
+### 37.3 Ranked: where car21 loses, and the §35 cause each loss ties to
+
+1. **Section 2 (+2.22 s): the slide on full gas, 1.55 s.**
+   - He and car21 both slide there, both at full gas. He slides 10.1 s and car21 11.8 s, and car21's angle is shallower (18° against 23°).
+   - car21 is still 78 km/h slower on average. This is the plant, not an input: the same input in the same slide gives less speed.
+   - **§35's "the car sliding"** (35.1: 1.53 s in section 2 against car21's own target).
+2. **Section 17 (+1.27 s): part gas in his slides, 0.50 s, and same inputs, 0.44 s.**
+   - car21's minimum is 200 km/h against his 287.
+   - **§35.4's gas lag**: the gas got follows the ask at about 0.8 per second. The deeper minimum is then carried as §35's exits.
+3. **Section 5 (+1.00 s): the Bus Stop's exit**, then the slide on full gas, 0.56 s. **No brake into the corner** (37.2).
+4. **Section 22 (+0.95 s): same inputs, 0.33 s, and part gas in his slides, 0.29 s.**
+   - **No brake: he brakes 80 rows from row 8410, car21 none.** car21's minimum is 200 km/h at row 8649, against his 281.
+   - It is §35.2's slow point 8620, where the car "loses speed sliding, not braking".
+5. **Section 16 (+0.73 s): part gas in his slides, 0.32 s**, with car21's angle 12° shallower than his 48°. The §35.4 gas lag again.
+6. **Sections 21, 10, 19, 9 and 1 (+0.47-0.62 s each):**
+   - **10 and 1 are early braking.** In 10, 110 rows from row 4147 against his 18 from 4240. In 1, from row 9538, about 100 rows before him.
+   - **19 is no brake.** 99 rows against 36, with car21 sliding where he lifts.
+   - 21 and 9 are the slide and speed carried.
+7. The other 12 sections are 0.46 s or under each. Sections 14 and 15, the jump and its run-out, lose 0.12 and 0.11 s.
+
+**Inferred, for car21b:**
+- The order of levers by booked time is:
+  - car21's speed in a slide at the same input (3.5 s);
+  - the speed it carries (3.1 s; where that speed was lost is not split here);
+  - the gas lag in slides (2.4 s);
+  - the slides he does not take (1.2 s);
+  - brakes into the Bus Stop and sections 3, 4, 19 and 22, which pay out as exits;
+  - early braking in 1, 10 and 20.
+- **Gears are a lever only if the drive is geared.**
+- The slide-speed term is the plant. car21's grip in a slide is the `-slip × 300 × clamp(g_y,1,4)` law (B §9.1). That makes it the one item
+  on this list that no change of input reaches.
+
+### 37.4 What this read is, and its limits
+
+- **His lap A** is from his replay mapped to TH's rows (`ref.js`, §36). It covers 9616 of 9629 rows, median 1.13 m off. A row's time is
+  to his next mapped row, and the lap closes on his 88.534 s.
+- **car21** is E's p1 record, timed laps 2 and 3 (from the record's lap events), on the mode-1 frames with 205 on the row.
+- **The booking.**
+  - A row's loss (car21's time minus his) is shared over car21's frames on the row in proportion to their time.
+  - Each frame's share goes to the first state that holds:
+    1. air or held;
+    2. car21 slides (15°) and he does not;
+    3. both slide, he is at 0.9+ gas and car21's gas got is under 0.9;
+    4. both slide, by his gas;
+    5. he brakes (0.05+) and car21 does not;
+    6. car21 brakes or lifts (under 0.05) where he is at full gas;
+    7. car21's gas is under 0.9 where his is 0.9+;
+    8. the rest.
+  - The order decides which cause a frame with two is booked under. The 15° line is the same as §35's.
+- **Brake and lift rows** count the rows where car21's frames reach brake 0.05+ (any frame), or where its median gas is under 0.05.
+  "First" is the first such row in the window.
+- **Not read:**
+  - what starts each slide;
+  - his laps B-F (lap B is not read here, and laps C-F map at only 28-34% within 5 m; §36);
+  - car21's out-lap.
+- **The sign:** |β| is compared, never the signed β. car21's β (vdir − hdg) is reversed against his (§36).
+
+Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`): `sec37.js` → `sec37.out`. It prints rows, seconds, km/h, degrees and counts.
+It prints no position and no value of his car. His per-row lap stays in scratch.
+
+### 37.5 §36 corrected
+
+§36's "car21 31° against his 33°" is **circular**. car21's body angle is commanded by its drift PID, holding `0.64 s × the line's turn
+rate`, which is his own fitted law (B §9.1). The agreement is the setpoint law matching its own fit, not car21's physics.
+- On car21's record, the measured |β| / |course rate| at 20°/s or more is **0.439 s**, against the 0.64 s setpoint gain (`outcomes.js`, not
+  committed; the figure only).
+- So §36's "plant near his" stands withdrawn, as the librarian's 18:57 entry says.
+- This read compares the angle only as a description, in 37.1. It is not evidence for the plant.
+
+NEXT: librarian call_librarian with handback/p-d706-scorecard-P_2026-12-07.md when the per-section scorecard is read; B builds car21b from it
