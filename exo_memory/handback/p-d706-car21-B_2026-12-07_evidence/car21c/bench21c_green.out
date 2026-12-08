@@ -1,0 +1,30 @@
+ok   B0 both cars read the profile: car21 9629 rows, car19f 9629 rows; skill 0.70
+ok   B0 car21 loaded the ceiling and the drift target: grip loaded
+     log: T-180 local AI (car21): grip ceiling from t180_up_<track id>.csv (9450 rows) and his tyre luts (mass <masked> kg, suction 200 N per m/s): 902 ground row ceiling(s) set or lowered to the window's top; held at no speed before the guard 0 (carried 0); drift target 0.64 s x the turn rate
+     log: T-180 local AI (car21): rows 2000-2200 driven at 50.6 deg with the turn rate's sign, blended from the law over 30 rows at each end (t180_drift_<track id>.txt)
+     log: T-180 local AI (car21): grip ceiling from t180_up_<track id>.csv (9450 rows) and his tyre luts (mass <masked> kg, suction 200 N per m/s): 902 ground row ceiling(s) set or lowered to the window's top; held at no speed before the guard 0 (carried 0); drift target 0.64 s x the turn rate
+     log: T-180 local AI (car21): rows 2000-2200 driven at 50.6 deg with the turn rate's sign, blended from the law over 30 rows at each end (t180_drift_<track id>.txt)
+     log: T-180 local AI (car21b): 5 arms from t180_arms.txt; his table read; gearing from the rule, longer than his (k <masked>), top at 663.3 km/h
+     log: T-180 local AI (car21c): V3 reads his peak angle and fall-off per axle from tyres.ini; on the arms with B21_V3 1
+     log: (arms) car 1 pass 1 arm v3g
+ok   R0 the car reads five arms, his table and the gearing under the game's ratio type (an FFI array), and car 1 starts on arm v3g: arms v3g (5), table read, gearing rule; "edit d off" logged 0
+ok   D1 the gearing reads the game's ratios as an FFI array, by index, with his spacing; a number is refused as unreadable by index, nil as no ratios; a Lua table still reads: drive read; FFI ratios: read; spacing off on 0; the number: b21b: the game ratios cannot be read by index; nil: b21b: no game ratios; a table: read
+ok   R4a edit d: on arm 1 (B21_D 1) every ground step requests his gear + 1, with the mask's 8, under the game's ratio type: arm v3g; 20 steps, gear not his on 0, mask without 8 on 0
+     arms: car 1 v3g, car 2 v3, car 3 gear, car 4 ped, car 5 c21
+ok   R1 arm c21 is car21: steer, pedals, the requested gear, the setpoint and every hub force equal: 60 placements (slide, braking, late and grip rows), 0 differ (first at row nil)
+ok   R2 edit c dropped: on his grip rows the setpoint is car21's on all five arms, and no step carries the mask's 4: 100 steps (car21 non-zero on 20 rows), setpoint off on 0, mask 4 on 0
+ok   R3 edit a: on his slide rows the four non-control arms ask gas 1, brake 0, with the mask's 1; c21 asks car21's pedals: 80 steps on 20 slide rows, 0 not full gas; c21 off car21 on 0
+ok   R3 edit b: on his braking rows, faster than his lowest speed ahead, the four arms' pedals are his; slower, no brake and car21's gas: 80 steps over the guard, his pedals off on 0; 80 under it, off on 0
+ok   R4 edit d: the requested gear index is his gear + 1 on arms v3g and gear, 6th on v3, ped and c21: 200 steps, 0 off
+ok   R5 the rule: the top gear gives 0 at 1.001 v_top and more than 0 at 0.99 v_top; each ratio over the top one is the game's: source rule, v_top as the rule true; at 1.001 v_top m = 0, at 0.99 v_top m > 0; spacing off on 0 gears
+ok   R5 the drive: each front wheel on gear moves from ped's by 5000 gas (m - 1), the circle's limit where it binds; the published factor is m: 784 wheel steps on 30 rows (28 skipped: gas under 0.5, unequal, or located apart), 0 off, factor off 0, over the circle 0; cases: m 0 278, m > 1 166, circle-bound 34, m < 1 306
+ok   R6 V3's servo: over 20 km/h a wheel past his peak (its own slip, before the servo) is turned to x = 1 (1e-9), one under it is not turned and keeps its slip (1e-4); the twins carry no V3; the mask's 16 marks V3 only: 192 wheel-steps on v3 and v3g (0 skipped: no grip arrow or within 1e-4 rad of the peak): past the peak 124, under it 68, off 0; V3 on the twins 0; mask 16 wrong on 0
+ok   R7 V3's fall-off: under 20 km/h, with no servo, each wheel's |grip| on v3 is ped's or cap x shape(x) past the peak, whichever is less, and the bound binds: 64 wheel-steps (0 placements with no cap), 0 off; past the peak 62, the bound binding on 30
+ok   R8 a tow ends the pass: tow count 1, and the next step moves car 1 from v3g to v3 with one car21b and one car21c pass-end line: 1 row(s) tried, towed true; arm v3g -> v3; pass-end lines 1 and 1
+     log: T-180 local AI (car21c): pass end, arm v3g: V3 wheel-steps on the ground over 20 km/h F 8 R 8; the servo acting F 6 R 6; x past his peak F 0 R 0
+     log: T-180 local AI (car21c): pass end, arm v3: V3 wheel-steps on the ground over 20 km/h F 8 R 8; the servo acting F 6 R 6; x past his peak F 0 R 0
+     log: T-180 local AI (car21c): pass end, arm gear: V3 wheel-steps on the ground over 20 km/h F 0 R 0; the servo acting F 0 R 0; x past his peak F 0 R 0
+     log: T-180 local AI (car21c): pass end, arm ped: V3 wheel-steps on the ground over 20 km/h F 0 R 0; the servo acting F 0 R 0; x past his peak F 0 R 0
+     log: T-180 local AI (car21c): pass end, arm c21: V3 wheel-steps on the ground over 20 km/h F 0 R 0; the servo acting F 0 R 0; x past his peak F 0 R 0
+ok   R9 the arms by lap: car 1 runs v3g, v3, gear, ped, c21, v3g; each pass ends with one car21b and one car21c line; V3's counts are on v3g and v3 only, with x never past his peak: arms v3g v3 gear ped c21 v3g; 5 car21c and 5 car21b pass-end lines; 0 count line(s) off
+bench21c: 16 passed, 0 failed
