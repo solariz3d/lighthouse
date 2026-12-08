@@ -1,0 +1,12 @@
+frames 5770 mapped of lap A (132 over 5 m); side's sign against his car's right the same on 5770 of 5770; column against wheel angle: same sign
+rows 9629: 230 rows with no frame within 3 rows (largest step 72.4 rows); 1140 rows of gear 0 held at the earlier gear
+frames at full column for the lock: 1062; lock-to-lock flips found: 1
+phase rows: G 4294, R 1986, C 915, S 2344, T 4, F 86; S rows with the column into the turn (by the yaw's sign) 622 of 2344
+F2 time: sum of 1 m / v* = 87.789 s against lap A 88.534 s (|d| 0.745 s; bar 0.1 s): FIRES
+F2 phase: Bus Stop entry, R onset nearest t15.1: row 1899, t14.90, |d| 0.20 s -> within 0.2 s
+F2 phase: Bus Stop main, R onset nearest t16: row 1992, t15.83, |d| 0.17 s -> within 0.2 s
+F2 phase: Bus Stop catch, C onset nearest t16.75: row 2064, t16.78, |d| 0.03 s -> within 0.2 s
+F2 phase: Bus Stop flip, F onset nearest t18.3: row 2149, t17.89, |d| 0.41 s -> OUTSIDE 0.2 s
+F2 phase: Chicane entry, R onset nearest t29.8: row 3317, t28.58, |d| 1.22 s -> OUTSIDE 0.2 s
+F2 phase onsets within 0.2 s: 3 of 5
+wrote t180_tech_ref.txt: 9653 lines

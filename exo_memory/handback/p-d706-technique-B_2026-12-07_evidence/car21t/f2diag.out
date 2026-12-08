@@ -1,0 +1,8 @@
+his path over lap A 9697.9 m; the profile round the lap 9628.7 m; difference 69.2 m
+t* round the table: sum of forward steps 88.512 s; backward steps 0
+t15.1: row 1922 phase R, that run rows 1899-1961 (t14.90-15.49); gas 0.00 brake 1.00 |beta| 17 deg
+t16: row 2007 phase R, that run rows 1992-2060 (t15.83-16.72); gas 0.30 brake 1.00 |beta| 0 deg
+t16.75: row 2062 phase G, that run rows 2061-2063 (t16.74-16.77); gas 0.34 brake 0.00 |beta| 36 deg
+t18.3: row 2186 phase F, that run rows 2149-2234 (t17.89-18.82); gas 1.00 brake 0.00 |beta| 21 deg
+t29.8: row 3453 phase R, that run rows 3317-3525 (t28.58-30.82); gas 0.01 brake 1.00 |beta| 1 deg
+t30.5: row 3505 phase R, that run rows 3317-3525 (t28.58-30.82); gas 0.00 brake 0.00 |beta| 49 deg

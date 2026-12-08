@@ -1,0 +1,26 @@
+ok   B0 both cars read the profile: car21 9629 rows, car19f 9629 rows; skill 0.70
+ok   B0 car21 loaded the ceiling and the drift target: grip loaded
+     log: T-180 local AI (car21): grip ceiling from t180_up_<track id>.csv (9450 rows) and his tyre luts (mass <masked> kg, suction 200 N per m/s): 902 ground row ceiling(s) set or lowered to the window's top; held at no speed before the guard 0 (carried 0); drift target 0.64 s x the turn rate
+     log: T-180 local AI (car21): rows 2000-2200 driven at 50.6 deg with the turn rate's sign, blended from the law over 30 rows at each end (t180_drift_<track id>.txt)
+     log: T-180 local AI (car21): grip ceiling from t180_up_<track id>.csv (9450 rows) and his tyre luts (mass <masked> kg, suction 200 N per m/s): 902 ground row ceiling(s) set or lowered to the window's top; held at no speed before the guard 0 (carried 0); drift target 0.64 s x the turn rate
+     log: T-180 local AI (car21): rows 2000-2200 driven at 50.6 deg with the turn rate's sign, blended from the law over 30 rows at each end (t180_drift_<track id>.txt)
+     log: T-180 local AI (car21t): technique table read, 9629 rows, 39 R runs, his lap 88534 ms; 3 arms from t180_arms.txt; geared drive on
+     log: (arms) car 1 pass 1 arm a00
+ok   T0 the car reads the table, the arms and the geared drive, and starts on arm a00: table read, arm a00, geared drive on
+ok   T1 without its table the car is car21: steer, pedals, the requested gear and every hub force equal: 44 placements, 0 differ (first at row nil); the no-table warning logged 1 time(s)
+ok   T3 cap 0 drives his column: on G rows the steer is -(lock x u*(s + v tau) - drift) / 108 exactly: 25 G rows, 0 off (worst 0.00e+00), 0 fell back; located at another row than placed: 25
+ok   T5 on technique steps the requested gear index is his gear + 1: 25 rows, 0 off
+ok   T4 arm b15: |trim| never over its cap by phase (G/S/T 0.15, R/C 0.075, F 0), and the cap binds: arm b15, 48 steps (G 12, R 12, C 10, S 14, T 0, F 0), 0 over, 43 at the cap
+ok   T4 arm c30: |trim| never over its cap by phase (G/S/T 0.30, R/C 0.150, F 0), and the cap binds: arm c30, 48 steps (G 12, R 12, C 10, S 14, T 0, F 0), 0 over, 36 at the cap
+ok   T6 the geared drive: each front wheel's force moves by 5000 gas (m - 1), the circle's limit where it binds; 6th 0; neutral -5000 gas: 518 wheel steps on 37 rows, 0 off, published factor off 0; cases: m 0 148, m > 1 134, circle-bound 162, m < 1 0
+ok   T6 with m > 1 no wheel goes over its cap (or over car21's own force where that is larger), to 1e-6 of it: 0 over
+ok   T7 4 m off his path: the fall-back gives car21's own steer and pedals at that placement, and 6th: 8 off-path placements, 0 not car21's
+ok   T8 the cap-0 arm learns nothing: max |L| 0 after 3 passes
+     pass line: arm x15 (cap 0.15): ground steps 1001, on cap 0 (0.0%), at the stop 448, fell back 0 (from row none), good_to 1001 of 1001 rows visited, L rows learned 439 (largest move 0.017), max |L| 0.017, v_cap rows down 0, up 700
+ok   T8 one pass learns on the rows it drove, none on F rows, none in the last 70 rows: 439 rows moved; F rows 86, of them moved 0; the last 70 rows moved 0
+ok   T8 after 60 passes |L| <= 0.30, and the bound is reached: max |L| 0.3000, 505 rows at the bound
+ok   T8 a pass changes L by at most 0.05 per row, and the bound binds: largest move 0.0500
+ok   T9 at 1.2 v* the gas falls on G rows, and on S rows the pedals are his: G rows 13, gas fell on 13; S rows 15, his pedals on 15
+     log: T-180 local AI (car21t): pass end, arm a00 (cap 0.00): ground steps 1, on cap 0 (0.0%), at the stop 1, fell back 1 (from row 2061), good_to 0 of 1 rows visited, L rows learned 0 (largest move 0.000), max |L| 0.000, v_cap rows down 142, up 0
+ok   T2 the arms: pass 1 a00, then b15, c30, a00 at each rise of the reset counter, one arm line each; a pass-end line for the pass that drove (a00): arms a00 b15 c30 a00; 4 arm line(s), 1 pass-end line(s)
+bench21t: 17 passed, 0 failed
