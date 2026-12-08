@@ -382,3 +382,4 @@ stay on the laptop only. State: `loop/handoff_t180_2026-12-02-L.md`, "2026-12-03
 - 2026-12-07 19:19 D, his words: "someone in the community asked me if we can set AIs individual tunes for the cars, which makes me think no since its not even really the car. Just one difficulty setting and thats it for the tweaking. But see, there has to be at least gear ratios and flight stabalizer. Thunderhead is a shorter technical track, but some tracks require higher top speed and longer gears"
 - 2026-12-08 05:08 D, his words, watching car21c: "i ended the run bc it  crashed, but it is too slow, and uses too much angle in corners it shouldnt, also from what i can hear, it is barely reving"
 - 2026-12-08 06:12 D, his words, watching car21d: "saw it crash on jump. it isnt doing it right, so ended it."
+- 2026-12-08 06:26 D, his words: "u sure you know what ur doing, we are 20% away from using up our whole week usage till friday afternoon. So we are cooked for this week"
