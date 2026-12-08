@@ -53,7 +53,7 @@ ODE source: https://bitbucket.org/odedevs/ode at commit 0e0e94b59d4336be322a1f65
    **Two readings:** tyre `B` (base): tyre force is zero once the hub centre is under the one-sided sheet;
    tyre `A`: the tyre spring goes on linearly. Which the game does could not be determined from the sources.
 8. **Downforce.** `script.lua:377-383` at v0.12.0: ray from `car.position + car.up*0.4 + car.look*1.0`, length 1.0;
-   `suctionMult = clamp(remap(sensor, 0.5, 0.9, 1, 0))`, `-200 * speed`. At 800 km/h it is 44.4 kN (5.3 g).
+   `suctionMult = clamp(remap(sensor, 0.5, 0.9, 1, 0))`, `-<masked> * speed`. At 800 km/h it is 44.4 kN (5.3 g).
    The stated load in g is taken as the total at full suction; the part lost when the car is higher is subtracted.
 9. **Rigid** (v1 past MAX_DEPTH, v2 always): ERP 0.2 and CFM 1e-10 (ODE world defaults; the game's are unknown).
    Patch doc, https://cup.acstuff.club/docs/csp/tracks/collision-parameters :

@@ -21,7 +21,7 @@ Seat: pane C (seat 0845a868, L). It answers the chair's order of 2026-12-03T13:1
   - The ramp is straight at 7.5° to the lip (P's note), so no kicker did it.
 - **His suspension cannot give it:**
   - each corner is a coil of 80,000 N/m (`suspensions.ini:56-70`) with a tyre of 270,000 N/m in series (`tyres.ini:24`, `:73`);
-  - the suction's pull at 452 km/h is at most 200 N per m/s × 125.6 m/s ≈ 25 kN (`script.lua:377-386`);
+  - the suction's pull at 452 km/h is at most <masked> N per m/s × 125.6 m/s ≈ 25 kN (`script.lua:377-386`);
   - inferred: releasing that preload as the suction lets go gives a few tenths of a m/s.
 - **The jack can give it** (my jack read, `p-l286-jack-track6-C_2026-12-03.md` §0.1):
   - his car's rods push at up to about 41 kN each on contact (`script_jumpjack.lua:116`);

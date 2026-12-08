@@ -2149,7 +2149,7 @@ Read from E's run folder (`C:/consonance-scratch/e-l286/runs/run9-jump*`), AC no
   wheel sideways by its own slip, 300 N per m/s, times the vertical g held between 1 and 4. **No surface term and no ceiling:**
   it holds any sideways g by sliding more. The 0.75 changes nothing for it.
 - **His car (C):** AC's own tyres carry it (`tire_lat_curve.lut`: 2.000 at 1,000 N, 1.379 at 15,000 N), times the surface's
-  FRICTION (inferred: the key's purpose; AC's tyre code is not in these files), under a suction of 200 N per m/s of speed.
+  FRICTION (inferred: the key's purpose; AC's tyre code is not in these files), under a suction of <masked> N per m/s of speed.
 - **What he holds (P):** on L-S1 (friction 1) 18 to 19 g sideways from 300 to 650 km/h, the most 19.07 g; on L-S4 (0.75) 13.9
   to 15.7 g from 250 to 450 km/h. **Where both laps have turns, L-S4's most is 0.73 to 0.82 of L-S1's; the friction ratio is
   0.75** (three bands, different corners: consistent, not shown). Above 450 km/h on L-S4 his figures are a lower bound.

@@ -59,7 +59,7 @@ sides", C's item (packet `loop/packet_t180_ai_driver_rebuild_on_L_2026-12-03.md:
   (the librarian's lookup, packet `:1923-1924`).
   - inferred, not shown by any file read: AC multiplies a tyre's friction by the FRICTION of the surface under it. That is the
     key's purpose in AC; its tyre code is not in these files.
-- **Load raises his grip with speed.** The suction pushes down by 200 N per m/s of speed when the sensor reads 0.5 m or less, and
+- **Load raises his grip with speed.** The suction pushes down by <masked> N per m/s of speed when the sensor reads 0.5 m or less, and
   fades to none at 0.9 m (`script.lua:377-384`).
   - inferred: at 800 km/h that is about 44,400 N, about 5.3 times the car's weight.
   - That load goes into AC's tyres, at the curve's lower coefficient for high load, times the surface's friction.

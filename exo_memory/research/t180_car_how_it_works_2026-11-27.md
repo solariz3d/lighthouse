@@ -74,7 +74,7 @@ Not present: ABS and traction control (`electronics.ini:4`, `:11` `PRESENT=0`), 
 - Installed downforce (`script.lua:377-386 @v0.12.0`):
   - sensor: `physics.raycastTrack(car.position + (car.up * 0.4) + (car.look * 1.0), -car.up, 1.0)`;
   - `suctionMult = clamp(remap(rideHeightSensor, 0.5, 0.9, 1, 0), 0, 1)`, and 0 when the ray hits nothing;
-  - `aeroForce = aeroForceBase * velocityMagnitude * cosineDropoff * suctionMult`, base `-200` for T-180s,
+  - `aeroForce = aeroForceBase * velocityMagnitude * cosineDropoff * suctionMult`, base `-<masked>` for T-180s,
     with `directionalDropoff = 1.0` (no loss when sideways).
 - Head downforce (`script.lua:429-456`): ray from 0.4 m above the car origin, length 2.0; fades from full at
   0.5 to zero at 2.0; `aeroForceBase = -150`; and a new "stalling" term,

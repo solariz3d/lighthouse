@@ -123,7 +123,7 @@ once.**
   - full when the road is within 0.5 m of the ray's start;
   - falling to none at 0.9 m;
   - **none if the ray hits nothing.** That −1 means a miss is inferred from the code, not documented.
-- The force is `-200 × horizontal speed × suction` (−160 on two other cars), straight down the car's up axis, applied
+- The force is `-<masked> × horizontal speed × suction` (−160 on two other cars), straight down the car's up axis, applied
   at the origin.
 - **UNVERIFIED arithmetic, if speed is in m/s:** 100 m/s gives 20 kN, about 2.4 × the car's 850 kg weight (8.3 kN).
   It is linear in speed, so it roughly doubles again at 200 m/s.
