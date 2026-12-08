@@ -1,0 +1,13 @@
+req 0 / actual 0: 825
+req 0 / actual 1: 5819
+req 0 / actual 6: 48896
+req 2 / actual 1: 64682
+req 3 / actual 1: 44388
+req 3 / actual 2: 1071
+req 4 / actual 1: 404
+req 4 / actual 3: 2086
+req 5 / actual 1: 77
+req 5 / actual 4: 2242
+req 5 / actual 5: 91
+req 6 / actual 5: 1418
+car 1 events: {"focus_set":2,"focus":2,"stall":5,"stall_end":5,"takeoff":144,"landing":143,"collision":191,"lap":3}

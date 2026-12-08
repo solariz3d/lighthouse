@@ -1,0 +1,17 @@
+gear 1 0+ km/h (gas on, clutch in): n 149; wheel/road median front 3.59, rear 3.59
+gear 1 60+ km/h (gas on, clutch in): n 350; wheel/road median front 2.47, rear 2.47
+gear 1 180+ km/h (gas on, clutch in): n 95652; wheel/road median front 0.95, rear 0.95
+gear 1 240+ km/h (gas on, clutch in): n 9762; wheel/road median front 0.97, rear 0.97
+gear 1 300+ km/h (gas on, clutch in): n 360; wheel/road median front 0.89, rear 0.89
+gear 1 360+ km/h (gas on, clutch in): n 236; wheel/road median front 0.90, rear 0.90
+gear 2 240+ km/h (gas on, clutch in): n 133; wheel/road median front 0.96, rear 0.96
+gear 2 300+ km/h (gas on, clutch in): n 198; wheel/road median front 0.91, rear 0.91
+gear 3 300+ km/h (gas on, clutch in): n 100; wheel/road median front 0.94, rear 0.93
+gear 3 360+ km/h (gas on, clutch in): n 596; wheel/road median front 0.97, rear 0.97
+gear 6 0+ km/h (gas on, clutch in): n 175; wheel/road median front 12.69, rear 12.69
+gear 6 60+ km/h (gas on, clutch in): n 516; wheel/road median front 7.06, rear 7.06
+gear 6 120+ km/h (gas on, clutch in): n 229; wheel/road median front 4.69, rear 4.69
+gear 6 180+ km/h (gas on, clutch in): n 795; wheel/road median front 0.98, rear 0.98
+gear 6 240+ km/h (gas on, clutch in): n 4859; wheel/road median front 0.83, rear 0.83
+gear 6 300+ km/h (gas on, clutch in): n 6177; wheel/road median front 0.94, rear 0.94
+gear 6 360+ km/h (gas on, clutch in): n 8344; wheel/road median front 0.90, rear 0.90

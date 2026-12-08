@@ -1,0 +1,9 @@
+limiter/window 6.1
+upshift 1->2 at the limiter asks an rpm drop of 1.84 windows
+upshift 2->3 at the limiter asks an rpm drop of 1.42 windows
+upshift 3->4 at the limiter asks an rpm drop of 1.15 windows
+upshift 4->5 at the limiter asks an rpm drop of 0.97 windows
+upshift 5->6 at the limiter asks an rpm drop of 1.07 windows
+upshift 1->6 at the limiter asks 4.27 windows
+made shifts in mode 1 (rpm step asked, in windows): 1->6 4.26; 6->5 1.01; 5->4 0.87; 4->3 1.08; 3->4 1.24; 4->5 0.99; 5->4 1.05; 4->3 0.98; 3->2 1.54; 2->3 1.45; 3->4 1.23; 4->5 0.85; 5->4 0.88; 4->3 1.12; 3->4 1.21; 4->5 0.88; 5->4 0.83; 4->3 1.07; 3->2 1.47; 2->3 1.09; 3->4 1.12; 4->5 1.03; 5->4 0.77; 4->3 1.02; 3->4 1.07; 4->3 1.14; 3->2 1.59; 6->1 1.37
+refused 1->2 (in first, second asked, clutch in): 44182 steps; rpm step asked in windows: min 1.57, median 2.05, max 2.59
