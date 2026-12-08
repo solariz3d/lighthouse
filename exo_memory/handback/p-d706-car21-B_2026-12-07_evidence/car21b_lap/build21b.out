@@ -1,0 +1,3 @@
+car21b: 129 files (car21 124); added <car>/data/t180_arms.lua, <car>/data/t180_arms.txt, <car>/data/t180_b21b.lua, <car>/data/t180_tech.lua, <car>/data/t180_tech_ref.txt; changed <car>/data/script_opponent.lua; removed 0
+script_opponent.lua: 13 anchored edits, each found once; the tree sha256 f3dc28de5143b212f85fbc095fd7617a04545837593397991c5b6abc95e796cd
+t180_b21b.lua sha256 aa85964ffdfee5b1d84fb244eb9ab5c92d77ebd217cc2c70dcd40be1bc4d3641; t180_tech.lua sha256 1de443334e54d387...; t180_arms.lua sha256 2d3b163b9ea35c44...; gearing by the rule (no setup given)

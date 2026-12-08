@@ -1,0 +1,26 @@
+ok   B0 both cars read the profile: car21 9629 rows, car19f 9629 rows; skill 0.70
+ok   B0 car21 loaded the ceiling and the drift target: grip loaded
+     log: T-180 local AI (car21): grip ceiling from t180_up_<track id>.csv (9450 rows) and his tyre luts (mass <masked> kg, suction 200 N per m/s): 902 ground row ceiling(s) set or lowered to the window's top; held at no speed before the guard 0 (carried 0); drift target 0.64 s x the turn rate
+     log: T-180 local AI (car21): rows 2000-2200 driven at 50.6 deg with the turn rate's sign, blended from the law over 30 rows at each end (t180_drift_<track id>.txt)
+     log: T-180 local AI (car21): grip ceiling from t180_up_<track id>.csv (9450 rows) and his tyre luts (mass <masked> kg, suction 200 N per m/s): 902 ground row ceiling(s) set or lowered to the window's top; held at no speed before the guard 0 (carried 0); drift target 0.64 s x the turn rate
+     log: T-180 local AI (car21): rows 2000-2200 driven at 50.6 deg with the turn rate's sign, blended from the law over 30 rows at each end (t180_drift_<track id>.txt)
+     log: T-180 local AI (car21b): 4 arms from t180_arms.txt; his table read; gearing from the rule, longer than his (k <masked>), top at 663.3 km/h
+     log: (arms) car 1 pass 1 arm all
+ok   R0 the car reads the arms, his table and the gearing, and car 1 starts on arm all: arms all, table read, gearing rule
+     arms: car 1 all, car 2 ped, car 3 drv, car 4 c21
+ok   R1 arm c21 is car21: steer, pedals, the requested gear, the setpoint and every hub force equal: 60 placements (slide, braking, late and grip rows), 0 differ (first at row nil)
+ok   R2 edit a: on his slide rows arms all and ped ask gas 1, brake 0; arm drv asks car21's pedals: 40 steps on 20 slide rows (5 placements located off one), 0 not full gas; drv off car21 on 0; car21 itself asked under 1 on 20 of those rows at 1.05 v*
+     his first brake row per window (brake >= 0.05): section 3 1675; section 4 2000; section 19 7230; section 22 8410; Bus Stop 1921; section 1 3; section 10 4240; section 20 8088
+ok   R3 edit b: his first brake row in each window is within 5 rows of P section 37's: 0 of 7 more than 5 rows off P's; section 19 first row 7230
+ok   R3 edit b: on his braking rows, faster than his lowest speed ahead, the pedals are his; slower, no brake and car21's gas (full gas on a slide row): 20 steps over the guard, his pedals off on 0; 20 under it, off on 0; 20 located off a braking row
+ok   R3 edit b: in sections 1, 10 and 20 before his first brake row, no brake and his gas: 18 rows, 0 off (2 located off one); car21 braked on 18 of them at 1.1 v*
+ok   R4 edit c: on grip rows 30 off his slides the setpoint is 0 (all, drv) where car21's is not, and car21's on ped; on his slide rows it is car21's: 10 grip steps (car21 non-zero on 5 rows), 0 off; 11 slide-row steps, 0 off; 1809 rows on the 30-row ramp
+ok   R5 edit d: the requested gear index is his gear + 1 on arms all and drv, 6th on ped and c21: 160 steps, 0 off
+ok   R6 the rule: the top gear gives 0 at 1.001 v_top and more than 0 at 0.99 v_top (v_top 1.03 x the fastest of the target and his lap); each ratio over the top one is his car's: source rule, v_top as the rule true; at 1.001 v_top m = 0, at 0.99 v_top m > 0; spacing off on 0 gears
+ok   R7 the drive: each front wheel moves by 5000 gas (m - 1) under the track's gearing, the circle's limit where it binds; the published factor is m: 784 wheel steps on 30 rows (28 steps skipped: gas under 0.5, unequal, or located off), 0 off, factor off 0, over the circle 0; cases: m 0 288, m > 1 164, circle-bound 32, m < 1 300
+ok   R8 his setup's gearing file replaces the rule; a file missing a gear turns edit d off, logged: source setup; the short file: gearing off, logged 1
+     log: T-180 local AI (car21b): pass end, arm all: ground steps 1; a 1, b 0, c 0, d 1
+ok   R9 a tow ends the pass: tow count 1, and the next step moves car 1 from all to ped with a pass-end line for all: 1 row(s) tried, towed true; arm all -> ped; 1 pass-end line(s)
+ok   R10 the arms: car 1 runs all, ped, drv, c21, all, one arm line each: arms all ped drv c21 all; 5 arm line(s)
+FAIL R11 a clean lap ends the pass: with no reset and no tow, a lap count rise moves the arm one on, with one pass-end line: arm all -> all on lap 1; resets 4, tows 0; 0 pass-end line(s)
+bench21b: 15 passed, 1 failed

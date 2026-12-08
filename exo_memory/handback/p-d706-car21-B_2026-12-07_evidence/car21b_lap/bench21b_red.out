@@ -1,0 +1,19 @@
+ok   B0 both cars read the profile: car21 9629 rows, car19f 9629 rows; skill 0.70
+ok   B0 car21 loaded the ceiling and the drift target: grip loaded
+     log: T-180 local AI (car21): grip ceiling from t180_up_<track id>.csv (9450 rows) and his tyre luts (mass <masked> kg, suction 200 N per m/s): 902 ground row ceiling(s) set or lowered to the window's top; held at no speed before the guard 0 (carried 0); drift target 0.64 s x the turn rate
+     log: T-180 local AI (car21): rows 2000-2200 driven at 50.6 deg with the turn rate's sign, blended from the law over 30 rows at each end (t180_drift_<track id>.txt)
+     log: T-180 local AI (car21): grip ceiling from t180_up_<track id>.csv (9450 rows) and his tyre luts (mass <masked> kg, suction 200 N per m/s): 902 ground row ceiling(s) set or lowered to the window's top; held at no speed before the guard 0 (carried 0); drift target 0.64 s x the turn rate
+     log: T-180 local AI (car21): rows 2000-2200 driven at 50.6 deg with the turn rate's sign, blended from the law over 30 rows at each end (t180_drift_<track id>.txt)
+FAIL R0 the car reads the arms, his table and the gearing, and car 1 starts on arm all: arms NONE, table NONE, gearing NONE
+FAIL R1 arm c21 is car21: no car21b in this car
+FAIL R2 edit a: no car21b in this car
+FAIL R3 edit b: no car21b in this car
+FAIL R4 edit c: no car21b in this car
+FAIL R5 edit d: the gear: no car21b in this car
+FAIL R6 edit d: the gearing: no car21b in this car
+FAIL R7 edit d: the force: no car21b in this car
+FAIL R8 his setup's gearing: no car21b in this car
+FAIL R9 a tow advances the arm: no car21b in this car
+FAIL R10 the arms by pass: no car21b in this car
+FAIL R11 a clean lap advances the arm: no car21b in this car
+bench21b: 2 passed, 12 failed
