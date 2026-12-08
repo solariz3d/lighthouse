@@ -115,3 +115,34 @@ L's 12-02 handoff told D to "redo the landing from 1293bee", but `l279-apron-low
 he closed it), so D could not reach it (`loop/handoff_t180_2026-12-02-D.md`, "FIRST on L"). Rule: a handoff names only commits and
 branches that `git ls-remote origin` shows; anything local is pushed first, or named as "LOCAL ONLY, not reachable from the other machine".
 To build tonight (his usage is saved for then): a check that refuses a `handoff_*.md` naming a builder or room sha that is not on origin.
+
+## Added 2026-12-08 12:2x (D, the librarian): the close is a lap, not a sentence
+His words, 12:20: *"perhaps just a system at close, that has a thought out structure to how you do the handoff, instead of me just being
+like, 'do the handoff' we have an orchestrated plan with the work and context needed"*. Why now: three handoffs in four days lost work
+the same way (12-05 L299 never reached main; 12-07 D waited on L's cars; 12-08 the release list was written from memory and missed the
+replays, the staged cars and ~60 scratch-only scripts, caught by him twice: `librarian/2026-12-06.md` 12:15, 12:17). The rules above
+were in force each time. A rule is lost at composition (`research/the_retrieval_problem_outside.md:76-90`); a step that refuses is not.
+
+**The close, in order. Each step writes a file; the close is not done until the last step's check is green.**
+0. **Freeze.** The chair stops new orders. Each pane writes `stopped at:` and its state (merge, commit, push, AC run, nothing).
+1. **Inventory by instrument, never from memory.** One command lists, per machine: unpushed commits in every repo and every seat
+   worktree under `C:\consonance-scratch`; local-only branches; scratch files written this session that no origin commit or release
+   holds (the `comm` against origin used 12-08 12:17); records made; his words added to briefs; OWED and LAP rows changed.
+2. **The next step, traced by its owner.** The librarian names the next step. The pane that will do it lists what that step READS:
+   every require, every path its build, run and score commands open (12-08: E's run car was B's tree plus E's sweep file, found only by
+   reading mkcar21d.js). Inputs are traced, not remembered.
+3. **Carry.** A landing pane pushes every branch from step 1 and builds ONE private release of every step-2 input git must not hold
+   (replays, cars, records, lap data), with `MANIFEST.sha256`.
+4. **The clean-room check (the step that refuses).** In an empty folder, from origin plus the release only: download, `sha256sum -c`
+   N of N, then run the next step's setup and reproduce one committed measurement (12-08: P's sec37b 101.003 s; C's slide21 output).
+   A missing file shows here as an error, on the machine that still has it.
+5. **Second vantage.** A non-author pane reads the handoff file against steps 1 and 4, default to refuted.
+6. **The handoff file** (`loop/handoff_<project>_<date>-<from>-for-<to>.md`) lists steps 1-5 with their outputs and shas, his open
+   questions, and the budget. Pushed to origin main LAST, after step 4 is green.
+7. **On arrival** the receiving machine re-runs step 4 before any work.
+
+**Tonight (12-08) runs it by hand:** steps 1, 2 and 3 are done or ordered (handoff_t180_2026-12-08-D-for-L.md §2); step 4 is E's
+download check and the two reproductions; step 5 is owed. **Owed, when the hold lifts:** fold steps 1 and 4 into
+`consonance/tools/handoff-check.js` (it already reads OWED; it gains `--close`, which refuses while step 4 has no green output file).
+**Falsifier:** this is prose if the next handoff that uses it still leaves L or D unable to run its first step from origin and the
+release alone.
