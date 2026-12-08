@@ -42,3 +42,10 @@ a pane did not start. G: is his games drive, read only. One change per build; ea
 
 NEXT: chair (D) pushes lighthouse main after the credential scan, O pushes o-d706-armpass, E pushes e-d706-car0 and releases the
 scoring data privately, before the laptop opens; L's librarian checks each sha on arrival, then routes ladder step 1 to B.
+
+## 6. Found while auditing (12:1x D): the suction mask hit row numbers too
+B's suct.js (§12.8-12.9) replaces the figure as a bare number on any line that names suction. In `librarian/2026-12-06.md:936` it
+turned C's falsifier "rows 200-320" into "rows <masked>-320": a row number equal to the figure was masked with it. So the masked lines
+may have lost other numbers the same way. Owed, B, just do it: list every `<masked>` its two commits wrote (c59e75bc8 and B's own
+mask commit) where the original token was not the figure in a suction context, and restore those by a forward commit (history keeps
+the originals). C's falsifier is rows 200-320 (`handback/p-d706-grip-C_2026-12-07.md` §10.5).
