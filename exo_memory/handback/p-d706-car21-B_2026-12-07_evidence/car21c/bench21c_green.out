@@ -1,8 +1,8 @@
 ok   B0 both cars read the profile: car21 9629 rows, car19f 9629 rows; skill 0.70
 ok   B0 car21 loaded the ceiling and the drift target: grip loaded
-     log: T-180 local AI (car21): grip ceiling from t180_up_<track id>.csv (9450 rows) and his tyre luts (mass <masked> kg, suction 200 N per m/s): 902 ground row ceiling(s) set or lowered to the window's top; held at no speed before the guard 0 (carried 0); drift target 0.64 s x the turn rate
+     log: T-180 local AI (car21): grip ceiling from t180_up_<track id>.csv (9450 rows) and his tyre luts (mass <masked> kg, suction <masked> N per m/s): 902 ground row ceiling(s) set or lowered to the window's top; held at no speed before the guard 0 (carried 0); drift target 0.64 s x the turn rate
      log: T-180 local AI (car21): rows 2000-2200 driven at 50.6 deg with the turn rate's sign, blended from the law over 30 rows at each end (t180_drift_<track id>.txt)
-     log: T-180 local AI (car21): grip ceiling from t180_up_<track id>.csv (9450 rows) and his tyre luts (mass <masked> kg, suction 200 N per m/s): 902 ground row ceiling(s) set or lowered to the window's top; held at no speed before the guard 0 (carried 0); drift target 0.64 s x the turn rate
+     log: T-180 local AI (car21): grip ceiling from t180_up_<track id>.csv (9450 rows) and his tyre luts (mass <masked> kg, suction <masked> N per m/s): 902 ground row ceiling(s) set or lowered to the window's top; held at no speed before the guard 0 (carried 0); drift target 0.64 s x the turn rate
      log: T-180 local AI (car21): rows 2000-2200 driven at 50.6 deg with the turn rate's sign, blended from the law over 30 rows at each end (t180_drift_<track id>.txt)
      log: T-180 local AI (car21b): 5 arms from t180_arms.txt; his table read; gearing from the rule, longer than his (k <masked>), top at 663.3 km/h
      log: T-180 local AI (car21c): V3 reads his peak angle and fall-off per axle from tyres.ini; on the arms with B21_V3 1

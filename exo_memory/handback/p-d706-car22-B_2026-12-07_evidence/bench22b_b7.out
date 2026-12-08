@@ -1,5 +1,5 @@
 ok   B0 both cars read the profile: car22 9629 rows, car21 9629 rows; skill 0.70
-     log: T-180 local AI (car21): grip ceiling from t180_up_<track id>.csv (9450 rows) and his tyre luts ([not printed: his car.ini], suction 200 N per m/s): 902 ground row ceiling(s) set or lowered to the window's top; held at no speed before the guard 0 (carried 0); drift target 0.64 s x the turn rate
+     log: T-180 local AI (car21): grip ceiling from t180_up_<track id>.csv (9450 rows) and his tyre luts ([not printed: his car.ini], suction <masked> N per m/s): 902 ground row ceiling(s) set or lowered to the window's top; held at no speed before the guard 0 (carried 0); drift target 0.64 s x the turn rate
      log: T-180 local AI (car21): rows 2000-2200 driven at 50.6 deg with the turn rate's sign, blended from the law over 30 rows at each end (t180_drift_<track id>.txt)
      log: T-180 local AI (car22): his tyre law from tyres.ini ([FRONT], [REAR]: mu by load from DY_CURVE, the peak, the fall-off; the friction circle); each wheel's load from its hover lift; the command unit kept (rho on channel 217)
 ok   B0 car22 loaded car21's ceiling and his tyre law, no car22 warning: car21 grip line 1, car22 line true, car22 warning false, module loaded
