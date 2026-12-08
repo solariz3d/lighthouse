@@ -1,0 +1,114 @@
+car21: 101385 mode-1 frames on laps 2-3 (lap 2 101.014 s); 66965 frames for the sign fit
+B1 the command signs (front/rear): binned rms |modelled lateral|/m - measured in-plane lateral, m/s2 | P's fit, median x on grip frames
+  1/1     42.31 | 0.59
+  1/-1     8.25 | 0.53   <- kept (the force balance)
+  -1/1     8.23 | 0.50
+  -1/-1   41.68 | 0.43
+B2 the along-travel model, binned |measured - modelled|: on 8430 full-gas grip frames by speed: mean 1.34, largest 2.23 m/s2 over 4 bins; on full-gas slides (15+ deg) by in-plane lateral: mean 2.93, largest 5.86 m/s2 over 6 bins
+
+his lap A: 88.534 s; 5814 frames on car21's rows within 6 m
+A (measured) along-travel acceleration + g x climb, full gas, ground, no brake; mean m/s2 (frames) and mean slide angle, deg
+  km/h | in-plane lateral m/s2 | car21 | his | car21 minus his
+  200-300 | 40-60 | 8.6 (2064), 34.8 deg | 18.6 (93), 35.9 deg | -10.0
+  200-300 | 60-80 | 2.1 (2995), 35.0 deg | 13.4 (102), 44.7 deg | -11.3
+  200-300 | 80-100 | -6.1 (484), 41.4 deg | 11.8 (134), 45.7 deg | -17.9
+  200-300 | 100-120 | -22.1 (162), 33.3 deg | 7.1 (52), 55.6 deg | -29.2
+  300-400 | 0-20 | 19.4 (10084), 5.0 deg | 20.0 (330), 2.2 deg | -0.7
+  300-400 | 20-40 | 12.8 (4564), 13.6 deg | 18.9 (217), 9.4 deg | -6.2
+  300-400 | 40-60 | 9.0 (6063), 19.6 deg | 12.7 (218), 25.3 deg | -3.6
+  300-400 | 60-80 | -1.0 (4027), 25.3 deg | 10.2 (210), 32.4 deg | -11.2
+  300-400 | 80-100 | -9.3 (1245), 24.1 deg | 7.6 (248), 34.9 deg | -16.9
+  300-400 | 100-120 | -6.6 (274), 26.2 deg | 4.3 (405), 35.6 deg | -10.9
+  400-500 | 0-20 | 16.0 (1951), 8.2 deg | 16.6 (512), 1.8 deg | -0.6
+  400-500 | 20-40 | 15.7 (1328), 14.5 deg | 14.3 (205), 7.1 deg | 1.4
+  400-500 | 40-60 | 7.9 (1517), 17.6 deg | 10.9 (176), 12.4 deg | -3.1
+  400-500 | 60-80 | 2.4 (6292), 18.3 deg | 5.7 (206), 17.9 deg | -3.2
+  400-500 | 80-100 | -9.4 (588), 26.3 deg | 5.5 (258), 24.5 deg | -14.8
+  the drag per unit of lateral (the slope of along-travel on in-plane lateral, full gas, ground), per speed band: car21 | his
+  200-300 km/h: -0.33 | -0.20
+  300-400 km/h: -0.30 | -0.17
+  400-500 km/h: -0.28 | -0.17
+  car21 under his by more than 1 m/s2 in 12 of 15 cells
+
+B3 P §37 rank 1 (both sliding 15+ deg on full gas, ground): 13178 car21 frames, 12.79 s a lap
+  measured along-travel + g x climb, median: car21 5.56, his at the rows 9.02 m/s2; in-plane lateral car21 64.6, his 97.1 m/s2; speed car21 313.2, his 391.2 km/h
+  the largest pull against the travel, frames: the rear's side force tilted by the drift loop 5867 (45%), the front's by the column 7282 (55%), drive lost to the turn 29
+  wheels past his peak (x > 1): rear on 40%, front on 47%; x median rear 0.84, front 0.96; p90 rear 3.64
+  the model on these frames, binned by in-plane lateral: mean 3.33, largest 3.89 m/s2 over 4 bins
+
+C the change (his fall-off past the peak), open loop on the rank-1 frames: it cuts a wheel's force on 5206 (40%)
+  of those, the lateral the wheels make falls by 5% or more on 4327; the grip's drag per unit of lateral stays within 10% on 2935 (56%)
+  the drag per unit of lateral, where it moves: lower by 10%+ on 1490, higher by 10%+ on 780
+
+D the edge: 703 bins of 10 rows where his lap A's in-plane lateral p90 is 20 m/s2 or more
+  car21's median speed over his by more than 5 km/h: 10 bins
+  car21's in-plane lateral p90 over 1.1 x his: 43 bins (28 with half or more of car21's frames past the peak); with the change, still over: 24
+  rows | car21 / his km/h | in-plane lateral p90 car21 / his, m/s2 | car21 frames past the peak | with the change
+  1860-1869 | 338.4 / 426.2 | 46.3 / 30.2 | 24% | still over
+  2020-2029 | 277.6 / 275.1 | 56.6 / 49.5 | 100% | within 1.1x
+  2030-2039 | 266.1 / 257.7 | 56.2 / 46.0 | 100% | within 1.1x
+  2040-2049 | 256.5 / 253.8 | 52.5 / 45.2 | 100% | within 1.1x
+  2100-2109 | 280.8 / 278.6 | 56.7 / 47.3 | 100% | within 1.1x
+  2120-2129 | 275.9 / 295.6 | 58.7 / 49.9 | 100% | within 1.1x
+  2130-2139 | 274.3 / 302.9 | 52.7 / 47.5 | 100% | within 1.1x
+  2160-2169 | 286.4 / 304.0 | 52.1 / 42.3 | 100% | within 1.1x
+  2170-2179 | 287.8 / 308.4 | 74.3 / 66.3 | 100% | within 1.1x
+  2210-2219 | 301.5 / 334.4 | 36.9 / 22.7 | 47% | still over
+  2440-2449 | 345.4 / 418.8 | 25.1 / 21.3 | 19% | still over
+  2520-2529 | 359.3 / 432.0 | 73.5 / 54.2 | 100% | still over
+  3290-3299 | 446.0 / 481.0 | 60.5 / 54.2 | 100% | within 1.1x
+  3300-3309 | 434.2 / 484.3 | 70.9 / 64.0 | 100% | within 1.1x
+  3570-3579 | 241.6 / 261.1 | 62.7 / 44.3 | 72% | still over
+  3740-3749 | 288.2 / 324.7 | 85.7 / 71.6 | 100% | within 1.1x
+  4090-4099 | 424.8 / 456.7 | 32.3 / 27.7 | 10% | still over
+  4200-4209 | 371.1 / 480.4 | 26.9 / 24.1 | 23% | still over
+  4930-4939 | 312.3 / 359.1 | 59.2 / 50.6 | 29% | still over
+  4940-4949 | 314.9 / 339.2 | 47.6 / 41.7 | 30% | still over
+  5920-5929 | 323.0 / 366.0 | 87.0 / 72.9 | 100% | still over
+  5930-5939 | 306.6 / 355.7 | 100.2 / 82.5 | 100% | still over
+  5940-5949 | 292.8 / 349.0 | 111.4 / 97.0 | 100% | within 1.1x
+  6110-6119 | 275.3 / 302.6 | 47.4 / 33.7 | 100% | still over
+  6120-6129 | 264.2 / 284.7 | 61.3 / 55.1 | 100% | within 1.1x
+  6210-6219 | 271.7 / 312.9 | 51.5 / 43.8 | 100% | within 1.1x
+  6220-6229 | 274.8 / 311.7 | 67.7 / 53.5 | 100% | within 1.1x
+  6330-6339 | 304.7 / 308.3 | 51.8 / 40.2 | 100% | still over
+  6340-6349 | 297.1 / 305.0 | 52.2 / 44.5 | 100% | within 1.1x
+  6550-6559 | 364.5 / 412.8 | 35.1 / 28.6 | 12% | still over
+  6910-6919 | 345.0 / 390.6 | 112.2 / 94.7 | 100% | within 1.1x
+  7200-7209 | 443.5 / 504.6 | 44.9 / 23.5 | 26% | still over
+  7210-7219 | 434.4 / 503.7 | 48.9 / 38.0 | 43% | still over
+  8330-8339 | 285.5 / 371.2 | 43.8 / 39.7 | 100% | within 1.1x
+  8340-8349 | 288.9 / 378.2 | 35.9 / 27.0 | 97% | still over
+  8400-8409 | 340.1 / 400.9 | 35.9 / 28.0 | 0% | still over
+  8510-8519 | 337.3 / 386.2 | 41.1 / 34.5 | 100% | within 1.1x
+  8520-8529 | 332.2 / 390.3 | 43.1 / 29.3 | 100% | still over
+  8870-8879 | 339.8 / 390.3 | 79.9 / 66.1 | 52% | still over
+  9110-9119 | 417.6 / 437.6 | 63.7 / 56.5 | 10% | still over
+  9120-9129 | 423.4 / 444.5 | 62.9 / 41.5 | 17% | still over
+  9130-9139 | 429.1 / 452.4 | 54.9 / 28.5 | 16% | still over
+  9140-9149 | 435.3 / 458.9 | 40.3 / 20.1 | 21% | still over
+
+E the variants, open loop, anchored to the measured: rank-1 frames at or above his along-travel | of them, lateral kept (within 5%) | rank-1 frames whose lateral falls 5%+ | A cells (car21 within 1 m/s2 of his or over) | D bins still over 1.1x his
+  as built (held at the cap past the peak) | 32% | 32% | 0% | 3 of 15 | 43 of 43
+  V1 his fall-off past the peak | 43% | 24% | 33% | 5 of 15 | 24 of 43
+  V2 the rear kept at his peak slip from its own travel (the drift loop clamped at the wheel), fall-off past it | 50% | 27% | 34% | 9 of 15 | 26 of 43
+  V3 every wheel kept at his peak slip from its own travel, fall-off past it | 55% | 23% | 51% | 13 of 15 | 24 of 43
+  V4 his tyre's shape in x x the cap (to the peak and past it), the linear law gone | 30% | 21% | 19% | 1 of 15 | 27 of 43
+  V5 V4 with every wheel kept at his peak slip from its own travel | 38% | 30% | 11% | 4 of 15 | 43 of 43
+
+F the line held (quasi-static), anchored to the measured: rank-1 frames at or above his along-travel | rank-1 frames the law cannot hold | A cells below his by 1.5+ / within 1.5 / above by 1.5+ m/s2 (frames the law cannot hold, of the cells' frames)
+  as built, measured (its own slips) | 32% | 0% | 12 / 3 / 0
+  as built, the line held at the least slip (no slip past what the lateral needs) | 44% | 2% | 7 / 5 / 3 (1%)
+  the linear law with his fall-off past the peak, the line held | 47% | 35% | 4 / 8 / 3 (24%)
+  his tyre's shape x the cap, the line held | 69% | 14% | 0 / 4 / 11 (9%)
+  as built with the friction circle (drive within what the side force leaves), the line held | 43% | 21% | 7 / 6 / 2 (15%)
+  the linear law, his fall-off past the peak and the friction circle, the line held | 47% | 35% | 5 / 7 / 3 (25%)
+  his tyre's shape x the cap with the friction circle, the line held | 64% | 20% | 1 / 3 / 11 (13%)
+  linear in x to the cap at his peak, his fall-off past it, the line held | 58% | 14% | 0 / 5 / 10 (9%)
+  linear in x to the cap at his peak, his fall-off past it, the friction circle, the line held | 55% | 20% | 2 / 5 / 8 (14%)
+
+G the edge, the line held under the change: of the 43 bins over 1.1 x his, 25 have half or more of car21's frames the change cannot hold at that speed
+  the other 18, made at or under his peak slip (share the change cannot hold): 1860-1869 (11%), 2210-2219 (15%), 2440-2449 (14%), 3300-3309 (9%), 3570-3579 (39%), 4090-4099 (10%), 4200-4209 (1%), 4930-4939 (17%), 4940-4949 (23%), 6550-6559 (8%), 7200-7209 (0%), 7210-7219 (0%), 8400-8409 (0%), 8870-8879 (26%), 9110-9119 (10%), 9120-9129 (17%), 9130-9139 (12%), 9140-9149 (2%)
+  the bins where car21's median speed is over his lap A's by 5+ km/h (car21 / his): 2030-2039 (266.1 / 257.7), 2060-2069 (257.9 / 243.4), 2070-2079 (268.0 / 248.6), 2080-2089 (275.1 / 258.7), 2090-2099 (281.0 / 268.8), 2870-2879 (362.4 / 355.8), 2880-2889 (353.0 / 346.4), 3520-3529 (223.5 / 215.8), 3530-3539 (224.6 / 213.6), 4980-4989 (277.3 / 271.3)
+
+H the measurement's baseline, as built: P's rank-1 rows, 223 bins of 10 rows (20+ car21 frames): car21's median speed below his lap A's by 5+ km/h in 223, within 5 in 0, over by 5+ in 0; median difference -76.0 km/h
