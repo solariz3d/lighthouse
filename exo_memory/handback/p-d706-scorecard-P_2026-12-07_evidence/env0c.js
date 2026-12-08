@@ -16,7 +16,7 @@ function load(planJson, carDir) {
   const bin = (i) => Math.floor((i - 1) / 10);
   const band = (kmh) => Math.floor(Math.max(kmh, 0) / 50);
   const covered = (i, kmh) => { const e = rate[bin(i)]; return !!e && e.rate[band(kmh)] != null; };
-  // the driver's law.rBoundFormula, ported line for line (G 9.81, mass 850, suction 200 N per m/s, 6 iterations, den floor 0.05);
+  // the driver's law.rBoundFormula, ported line for line (G 9.81, mass 850, suction <masked> N per m/s, 6 iterations, den floor 0.05);
   // checked against the dump's grid and samples when run directly
   const lut = fs.readFileSync(path.join(D, 'tire_lat_curve.lut'), 'utf8').split(/\r?\n/).map((l) => l.split('|').map(Number)).filter((p) => p.length === 2 && p.every(Number.isFinite));
   const muAt = (fz) => { if (fz <= lut[0][0]) return lut[0][1]; for (let k = 1; k < lut.length; k++) if (fz <= lut[k][0]) { const a = lut[k - 1], b = lut[k]; return a[1] + (b[1] - a[1]) * (fz - a[0]) / (b[0] - a[0]); } return lut[lut.length - 1][1]; };
