@@ -1,0 +1,2 @@
+rising (asked 0.95+, got under 0.9): 16296 frames; the gas got rises at a median 0.81 /s (10th-90th 0.25 to 0.94)
+falling (asked 0.05 or less, got over 0.1): 10780 frames; it falls at a median -0.86 /s (10th-90th -1.19 to -0.44)

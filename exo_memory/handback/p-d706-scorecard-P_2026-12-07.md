@@ -3296,4 +3296,150 @@ Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
 They print rows, offsets, speeds, rates, angles, counts and the record's own column values. They print no position, no length, no item
 of his, and no value of his. m and |G| are used in memory only.
 
-NEXT: librarian reads §34 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; the chair decides car23f's next step from §34 when the librarian has read it
+## 35. car21's pace read against its own target: the 10.35 s is mostly the car sliding (the chair's 00:04:08Z and 00:06:23Z; librarian "18:0x", "18:06"; B §7.1; TIER check it; no AC run)
+
+**The lead:** car21's two timed laps (101.015 and 100.991 s) are **10.35 s** over its own target. The target is B §7.1's 90.65 s, rebuilt
+here from car21's own Lua at 0.70 as **90.654 s**. Split exactly, frame by frame (booked 10.357 of 10.361 s and 10.332 of 10.337 s):
+
+| rank | cause | s per lap (mean of laps 2 and 3) | rows |
+|---|---|---|---|
+| 1 | **the car sliding**: under its own 204 at a body slip of 15° or more | **+6.57** | 5,152 |
+| 2 | **exits**: under 204 at full gas, gas got, slip under 15°, the target 30 km/h or more lower in the 150 rows before | **+1.67** | 1,318 |
+| 3 | **early braking**: 204 under the row's target (the look-ahead) | **+1.52** | 4,194 |
+| 4 | **the path off the line**: the distance the car covers on a row against the line's 1 m | +0.36 | (every row) |
+| 5 | full gas on a straight (no slow point in the 150 rows before) | +0.18 | 129 |
+| 6 | part gas | +0.10 | 1,322 |
+| 7 | **take-off floors**: rows held by a floor, plus floors that raise 204 over the target | +0.02 and −0.02, net 0.00 | 69 and 728 |
+| 8 | flights and held modes | +0.02 | 182 |
+| 9 | gas held back with no slide (asked 0.95+, got under 0.9) | −0.00 | 164 |
+| 10 | braking (brake got over 0.05) | −0.04 | 1,294 |
+
+How to read the rows column:
+- For rank 3 it counts rows where 204 is more than 0.5 km/h under the target.
+- For every other rank it counts rows where that state holds most of the row's time.
+- A row can be counted under rank 3 and one other.
+
+**What it says:**
+- **The car slides for 60 s of each 101 s lap**, at a body slip |hdg − vdir| of 15° or more. Frames that slide carry 6.6 s of the loss.
+- **The target is nearly reachable for a car that does not slide.** On clean frames (gas got 0.95+, slip under 5°, four tyres loaded),
+  the car accelerates at **23-25 m/s² from 280 to 380 km/h**. Limiting the target by that acceleration adds only **0.48 s** (91.137 s).
+  - On all its full-gas frames, slides included, the car accelerates at 3-19 m/s² by band, and the same limit adds 3.74 s (94.397 s).
+  - So the target's missing forward-acceleration limit is worth about 0.5 s. The rest of the exits' 1.7 s starts from minima the
+    slides made low (35.3).
+- **Of the chair's list:**
+  - exits: 1.67 s, plus most of the sliding;
+  - early braking: 1.52 s;
+  - take-off floors: 0.00 s net;
+  - the line part: 0.36 s in path length (its share in starting the slides is not read);
+  - gas: 0.10 s as part gas, plus 2.42 s inside the slides, on frames where the gas got is under 0.9 (35.4).
+- inferred: a pace fix aimed at early braking or at the target's acceleration limit reaches at most about 1.5 s and 0.5 s. The slides
+  are the 6-8 s. **What starts a slide is not read here**:
+  - the driver's own ask (car21 carries a drift target; 212 reads 1 on 24.4 s of the 60 s and 0 on 35.7 s);
+  - the gas;
+  - the tyres under car21's grip window.
+  Whether a slide is meant is the design's question. Its cost against the target is what is read.
+
+### 35.1 By section (C's 22; mean of laps 2 and 3; s)
+
+| section (rows) | over the target | car / target mean km/h (lap 2) | sliding | early braking | exits | full gas, straight | part gas | path |
+|---|---|---|---|---|---|---|---|---|
+| 1 (9150-200) | +0.17 | 485.3 / 502.6 | 0.00 | 0.12 | 0.01 | 0.00 | 0.06 | −0.00 |
+| 2 (200-1650) | **+1.90** | 388.0 / 450.1 | **1.53** | 0.11 | 0.19 | 0.03 | 0.00 | 0.05 |
+| 3 (1650-2000) | +0.45 | 352.7 / 401.8 | 0.16 | 0.10 | 0.00 | 0.13 | 0.01 | 0.02 |
+| 4 (2000-2200) | +0.17 | 276.1 / 294.7 | 0.14 | 0.02 | 0.00 | 0.00 | 0.00 | 0.01 |
+| 5 (2200-2700) | **+0.80** | 320.6 / 373.1 | 0.61 | 0.06 | 0.10 | 0.00 | 0.00 | 0.01 |
+| 6 (2700-3100) | +0.38 | 342.0 / 375.0 | 0.25 | 0.06 | 0.06 | 0.00 | 0.01 | 0.01 |
+| 7 (3100-3450) | +0.23 | 391.8 / 421.0 | 0.05 | 0.10 | 0.09 | 0.00 | 0.00 | 0.00 |
+| 8 (3450-3700) | +0.40 | 240.7 / 269.3 | 0.30 | 0.07 | 0.02 | 0.00 | 0.00 | 0.00 |
+| 9 (3700-4050) | **+0.65** | 306.0 / 361.2 | 0.55 | 0.02 | 0.06 | 0.00 | 0.00 | 0.02 |
+| 10 (4050-4450) | +0.40 | 364.7 / 402.3 | 0.01 | 0.09 | 0.13 | 0.00 | 0.02 | 0.03 |
+| 11 (4450-4750) | +0.36 | 395.3 / 454.2 | 0.27 | 0.02 | 0.06 | 0.00 | 0.00 | 0.01 |
+| 12 (4750-4980) | +0.19 | 344.7 / 374.1 | 0.09 | 0.09 | 0.00 | 0.00 | −0.00 | 0.00 |
+| 13 (4980-5200) | +0.28 | 265.0 / 292.2 | 0.18 | 0.04 | 0.05 | 0.00 | 0.00 | 0.01 |
+| 14 (5200-5502), the jump | +0.07 | 427.6 / 438.4 | 0.00 | 0.00 | 0.01 | 0.00 | 0.01 | 0.00 |
+| 15 (5502-5700), the run-out | **−0.34** | 433.1 / 358.7 | 0.00 | 0.01 | 0.00 | 0.00 | −0.10 | −0.00 |
+| 16 (5700-6250) | **+0.61** | 300.6 / 328.8 | 0.30 | 0.15 | 0.09 | 0.00 | 0.00 | 0.04 |
+| 17 (6250-6800) | **+1.15** | 282.0 / 335.9 | **0.70** | 0.11 | 0.30 | 0.00 | 0.01 | 0.03 |
+| 18 (6800-7230) | +0.28 | 394.7 / 422.5 | 0.11 | 0.05 | 0.09 | 0.00 | 0.01 | 0.03 |
+| 19 (7230-7700) | **+0.55** | 305.7 / 338.5 | 0.41 | 0.12 | 0.00 | 0.00 | 0.01 | 0.01 |
+| 20 (7700-8100) | +0.29 | 355.4 / 382.0 | 0.13 | 0.02 | 0.11 | 0.00 | 0.03 | 0.01 |
+| 21 (8100-8400) | +0.43 | 302.6 / 342.8 | 0.33 | 0.06 | 0.03 | 0.00 | 0.00 | 0.01 |
+| 22 (8400-9150) | **+0.94** | 331.2 / 370.8 | 0.45 | 0.10 | 0.28 | 0.02 | 0.03 | 0.07 |
+
+- The car is under its target's mean speed in 21 of 22 sections, by 11-62 km/h. It is over only in 15, the run-out after the jump.
+  There the target carries the landing's value, and the car carries 74 km/h more.
+- The two laps agree to 0.02 s in every section.
+- Sliding reads 0.00 on section 1's straight and is largest in 2, 17, 5, 9 and 22.
+
+### 35.2 The slow points
+
+There are 17 slow points: rows where the target is at its lowest within ±150 rows and at least 30 km/h under its highest in the 400 rows
+before.
+- At 16 of the 17, the car's lowest speed within −150 to +60 rows is **11-90 km/h under the target's minimum**. The 17th, row 5503,
+  is the landing, where the car is over the target.
+- The three costliest are rows **8620, 6671 and 6388**: 81-90 km/h under on both laps.
+
+How the car comes in to those three (`dip21_git.out`, medians over both laps; brake got 0.00-0.01 at each minimum):
+
+| slow point | the drop | body slip | gas asked / got |
+|---|---|---|---|
+| 6388 | 262.5 km/h (row 6368) → 208.4 (row 6388) | 31° → 62° | 0.83-1.00 / 0.28-0.36 |
+| 6671 | 308.3 km/h (row 6621) → 209.5 (row 6671), 99 km/h in 50 rows | 22° → 63° | 0.20-1.00 / 0.11-0.56 |
+| 8620 | 274.6 km/h (row 8610) → 201.1 (row 8650) | 12° → 50° | 0.85-1.00 from row 8620 / 0.29-0.60 |
+
+- Before 8620's braking, at rows 8490-8540, the car already slides at 34-57° with the gas asked at 0.81-1.00. Its speed falls from
+  356.9 to 316.0 km/h with no brake.
+- So the speed the car loses under the target at these minima is lost **sliding, not braking**. Its brake got is under 0.12 on every
+  row read.
+
+### 35.3 The exits' cost of a lower minimum
+
+- Measured by a forward pass at the car's all-frame full-gas acceleration, from the car's minimum and from the target's, capped by the
+  target until the two meet. It is **3.25 and 3.23 s per lap** (`apex21_git.out`).
+- The three above cost **0.66, 0.59 and 0.52 s**.
+- This is a second view of ranks 1-2, not an addition to the table.
+
+### 35.4 The gas the car gets
+
+- car21 asks its gas as 201 and hands it to AC each step (`ownControls`: `ac.overrideGasInput(gas)`). The record's gas is AC's
+  `car.gas`.
+- On the timed laps the gas got **follows the ask at about 0.8 per second**:
+  - rising toward an ask of 0.95+ from under 0.9: a median of 0.81/s over 16,296 frames (10th-90th percentile 0.25-0.94);
+  - falling toward an ask of 0.05 or less: −0.86/s over 10,780 frames (−0.44 to −1.19).
+- So after a lift the car takes about a second to have its gas back. Inside the slides, 2.42 s of the 6.6 s is on frames whose gas got
+  is under 0.9.
+- Where that rate comes from is **not read**: AC's override, the car's own control scripts, or the drivetrain.
+- inferred: it is a candidate for both starting slides and prolonging them, and is untested as either.
+
+### 35.5 What this read is, and its limits
+
+- **The target:** car21's own `buildTarget` at 0.70, read by B's bench with a dump step appended (`dump21_tail.lua`).
+  - Its own time is 90.654 s in the dump, and the same recomputed by the reader. That equals B §7.1's 90.65.
+  - The per-row dump stays in scratch, because its ceilings are built from his tyre data. No target value of a single row is printed
+    here or in the evidence: `apex21_git.out` and `dip21_git.out` drop those columns, and only section means are shown.
+- **The split:** per row, T is the time the car spends with 205 = r, D is the distance it covers there (km/h × dt), and τ = 1 m / t.
+  - The loss T − τ is split exactly into three parts: the path (T − T/D), the target term (1/g − τ, with g the driver's 204 as a
+    distance-weighted harmonic mean), and the follow term (T/D − 1/g).
+  - The follow term is given frame by frame to the first state that applies: floor, braking, slide, gas held back, then full gas
+    (exit or straight), then part gas.
+  - Frames whose 204 is 0 or less, or whose mode is not 1, and air rows go to "flights and held modes".
+- **Limits:**
+  - The 15° slide line and the 30-km/h-in-150-rows exit test are my choices. The slide figure moves with the line, and the order of
+    states decides which cause a sliding exit is booked under.
+  - The acceleration bands are medians, and the clean set is small at 240-260 km/h (77 and 255 frames).
+  - The out-lap (lap 1) is not read.
+- **B §7.1's view, "His 'slow' is mostly the 10 s between the car and its own target"**, holds. The 10 s is 10.35 s, and it is mostly
+  the car sliding.
+
+Evidence (`p-d706-scorecard-P_2026-12-07_evidence/`):
+- `pace21.js` → `pace21.out`, `sec21.out` (the split, and the section table above).
+- `accel21.js` → `accel21.out`, `accel21_clean.out` (`CLEAN=1`).
+- `apex21.js` → `apex21_git.out`.
+- `dip21.js` → `dip21_git.out` (rows 8620, 6388 and 6671; A=250 B=80 STEP=10).
+- `gasrate21.js` → `gasrate21.out`.
+- `dump21_tail.lua`.
+
+They print rows, seconds, speeds, accelerations, angles, counts and the record's own column values. They print no position, no length,
+no item of his, and no per-row target.
+
+NEXT: librarian reads §35 of handback/p-d706-scorecard-P_2026-12-07.md when P rings; B builds the pace fix from §35 when the librarian has read it
