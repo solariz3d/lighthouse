@@ -1,0 +1,107 @@
+car 1: 284224 A frames; 17 traversal(s) of rows 150-340 on the line that reach row 250
+
+pass at t 19.5 (302 km/h at row 250):
+  rows 250-300: 0 frames past 90; all four unloaded 0.2 s never; over 8 m never; largest |206| 2.10 m (2.10) at row 250
+  the chair's row (no spin AND largest |206| 3-8 m): FAILS; N: holds
+  206 at rows 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330: 0.72 1.05 1.38 1.72 2.03 2.27 2.41 2.48 2.45 2.10 1.77 1.44 1.01 0.87 0.95 1.35 2.01 3.12
+  rows 160-330: largest |206| 3.26 m at row 330; largest slip 16.6 deg
+
+pass at t 47.1 (302 km/h at row 250):
+  rows 250-300: 0 frames past 90; all four unloaded 0.2 s never; over 8 m never; largest |206| 2.09 m (2.09) at row 250
+  the chair's row (no spin AND largest |206| 3-8 m): FAILS; N: holds
+  206 at rows 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330: 0.71 1.05 1.38 1.72 2.04 2.28 2.41 2.48 2.45 2.09 1.78 1.43 1.02 0.87 0.95 1.36 2.02 3.14
+  rows 160-330: largest |206| 3.25 m at row 330; largest slip 16.6 deg
+
+pass at t 75.6 (302 km/h at row 250):
+  rows 250-300: 0 frames past 90; all four unloaded 0.2 s never; over 8 m never; largest |206| 2.09 m (2.09) at row 250
+  the chair's row (no spin AND largest |206| 3-8 m): FAILS; N: holds
+  206 at rows 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330: 0.72 1.05 1.39 1.72 2.03 2.27 2.41 2.49 2.45 2.09 1.78 1.43 1.02 0.87 0.95 1.35 2.03 3.11
+  rows 160-330: largest |206| 3.25 m at row 330; largest slip 16.5 deg
+
+pass at t 104.0 (302 km/h at row 250):
+  rows 250-300: 0 frames past 90; all four unloaded 0.2 s never; over 8 m never; largest |206| 2.09 m (2.09) at row 250
+  the chair's row (no spin AND largest |206| 3-8 m): FAILS; N: holds
+  206 at rows 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330: 0.72 1.05 1.38 1.72 2.03 2.28 2.41 2.48 2.45 2.09 1.77 1.43 1.01 0.87 0.95 1.35 2.01 3.12
+  rows 160-330: largest |206| 3.21 m at row 330; largest slip 16.6 deg
+
+pass at t 132.0 (302 km/h at row 250):
+  rows 250-300: 0 frames past 90; all four unloaded 0.2 s never; over 8 m never; largest |206| 2.09 m (2.09) at row 250
+  the chair's row (no spin AND largest |206| 3-8 m): FAILS; N: holds
+  206 at rows 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330: 0.71 1.05 1.39 1.72 2.03 2.27 2.41 2.48 2.45 2.09 1.77 1.43 1.02 0.87 0.95 1.35 2.01 3.12
+  rows 160-330: largest |206| 3.24 m at row 330; largest slip 16.5 deg
+
+pass at t 160.4 (302 km/h at row 250):
+  rows 250-300: 0 frames past 90; all four unloaded 0.2 s never; over 8 m never; largest |206| 2.10 m (2.10) at row 250
+  the chair's row (no spin AND largest |206| 3-8 m): FAILS; N: holds
+  206 at rows 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330: 0.72 1.05 1.39 1.72 2.04 2.28 2.41 2.49 2.45 2.10 1.78 1.44 1.02 0.87 0.95 1.35 2.01 3.13
+  rows 160-330: largest |206| 3.22 m at row 330; largest slip 16.6 deg
+
+pass at t 188.8 (302 km/h at row 250):
+  rows 250-300: 0 frames past 90; all four unloaded 0.2 s never; over 8 m never; largest |206| 2.10 m (2.10) at row 250
+  the chair's row (no spin AND largest |206| 3-8 m): FAILS; N: holds
+  206 at rows 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330: 0.71 1.05 1.38 1.72 2.03 2.28 2.41 2.49 2.45 2.10 1.78 1.44 1.02 0.88 0.95 1.36 2.01 3.13
+  rows 160-330: largest |206| 3.22 m at row 330; largest slip 16.6 deg
+
+pass at t 217.2 (302 km/h at row 250):
+  rows 250-300: 0 frames past 90; all four unloaded 0.2 s never; over 8 m never; largest |206| 2.09 m (2.09) at row 250
+  the chair's row (no spin AND largest |206| 3-8 m): FAILS; N: holds
+  206 at rows 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330: 0.71 1.05 1.38 1.72 2.03 2.28 2.41 2.48 2.45 2.09 1.77 1.43 1.01 0.87 0.95 1.34 2.01 3.12
+  rows 160-330: largest |206| 3.23 m at row 330; largest slip 16.5 deg
+
+pass at t 245.7 (302 km/h at row 250):
+  rows 250-300: 0 frames past 90; all four unloaded 0.2 s never; over 8 m never; largest |206| 2.09 m (2.09) at row 250
+  the chair's row (no spin AND largest |206| 3-8 m): FAILS; N: holds
+  206 at rows 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330: 0.71 1.04 1.38 1.72 2.03 2.27 2.41 2.49 2.45 2.09 1.78 1.45 1.03 0.88 0.95 1.36 2.02 3.13
+  rows 160-330: largest |206| 3.25 m at row 330; largest slip 16.6 deg
+
+pass at t 273.6 (302 km/h at row 250):
+  rows 250-300: 0 frames past 90; all four unloaded 0.2 s never; over 8 m never; largest |206| 2.09 m (2.09) at row 250
+  the chair's row (no spin AND largest |206| 3-8 m): FAILS; N: holds
+  206 at rows 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330: 0.72 1.05 1.39 1.72 2.03 2.27 2.41 2.48 2.45 2.09 1.77 1.44 1.02 0.87 0.95 1.35 2.01 3.12
+  rows 160-330: largest |206| 3.26 m at row 330; largest slip 16.5 deg
+
+pass at t 302.1 (302 km/h at row 250):
+  rows 250-300: 0 frames past 90; all four unloaded 0.2 s never; over 8 m never; largest |206| 2.09 m (2.09) at row 250
+  the chair's row (no spin AND largest |206| 3-8 m): FAILS; N: holds
+  206 at rows 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330: 0.71 1.05 1.38 1.72 2.03 2.27 2.41 2.49 2.45 2.09 1.78 1.45 1.02 0.87 0.95 1.35 2.01 3.12
+  rows 160-330: largest |206| 3.24 m at row 330; largest slip 16.6 deg
+
+pass at t 330.4 (302 km/h at row 250):
+  rows 250-300: 0 frames past 90; all four unloaded 0.2 s never; over 8 m never; largest |206| 2.09 m (2.09) at row 250
+  the chair's row (no spin AND largest |206| 3-8 m): FAILS; N: holds
+  206 at rows 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330: 0.72 1.05 1.38 1.71 2.04 2.28 2.41 2.49 2.45 2.09 1.78 1.44 1.02 0.87 0.94 1.35 2.01 3.13
+  rows 160-330: largest |206| 3.23 m at row 330; largest slip 16.6 deg
+
+pass at t 358.4 (302 km/h at row 250):
+  rows 250-300: 0 frames past 90; all four unloaded 0.2 s never; over 8 m never; largest |206| 2.09 m (2.09) at row 250
+  the chair's row (no spin AND largest |206| 3-8 m): FAILS; N: holds
+  206 at rows 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330: 0.71 1.04 1.39 1.71 2.03 2.28 2.41 2.48 2.45 2.09 1.77 1.43 1.02 0.87 0.95 1.35 2.03 3.11
+  rows 160-330: largest |206| 3.23 m at row 330; largest slip 16.6 deg
+
+pass at t 386.7 (302 km/h at row 250):
+  rows 250-300: 0 frames past 90; all four unloaded 0.2 s never; over 8 m never; largest |206| 2.09 m (2.09) at row 250
+  the chair's row (no spin AND largest |206| 3-8 m): FAILS; N: holds
+  206 at rows 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330: 0.71 1.05 1.39 1.71 2.04 2.27 2.41 2.48 2.45 2.09 1.77 1.44 1.02 0.87 0.94 1.35 2.03 3.13
+  rows 160-330: largest |206| 3.24 m at row 330; largest slip 16.6 deg
+
+pass at t 416.5 (302 km/h at row 250):
+  rows 250-300: 0 frames past 90; all four unloaded 0.2 s never; over 8 m never; largest |206| 2.10 m (2.10) at row 250
+  the chair's row (no spin AND largest |206| 3-8 m): FAILS; N: holds
+  206 at rows 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330: 0.72 1.05 1.39 1.72 2.04 2.27 2.41 2.48 2.45 2.10 1.77 1.44 1.02 0.87 0.94 1.35 2.01 3.11
+  rows 160-330: largest |206| 3.25 m at row 330; largest slip 16.6 deg
+
+pass at t 444.1 (302 km/h at row 250):
+  rows 250-300: 0 frames past 90; all four unloaded 0.2 s never; over 8 m never; largest |206| 2.09 m (2.09) at row 250
+  the chair's row (no spin AND largest |206| 3-8 m): FAILS; N: holds
+  206 at rows 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330: 0.72 1.05 1.39 1.72 2.04 2.28 2.41 2.49 2.45 2.09 1.77 1.45 1.02 0.87 0.95 1.35 2.02 3.14
+  rows 160-330: largest |206| 3.23 m at row 330; largest slip 16.6 deg
+
+pass at t 472.0 (302 km/h at row 250):
+  rows 250-300: 0 frames past 90; all four unloaded 0.2 s never; over 8 m never; largest |206| 2.09 m (2.09) at row 250
+  the chair's row (no spin AND largest |206| 3-8 m): FAILS; N: holds
+  206 at rows 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330: 0.71 1.05 1.38 1.72 2.03 2.28 2.41 2.49 2.45 2.09 1.77 1.43 1.01 0.87 0.95 1.35 2.01 3.12
+  rows 160-330: largest |206| 3.23 m at row 330; largest slip 16.6 deg
+
+the model (B diag23b.out, lag 0.26 s, nominal G), 206 at the same rows: 0.50 0.49 0.47 0.44 0.37 0.19 -0.16 -0.67 -1.28 -1.92 -2.45 -2.92 -3.36 -3.81 -4.25 -4.65 -4.92 -5.02; largest |206| at rows 250-300 4.25 m
+the car, median 206 per row over the passes: 0.71 1.05 1.38 1.72 2.03 2.28 2.41 2.48 2.45 2.09 1.77 1.44 1.02 0.87 0.95 1.35 2.01 3.12
+the chair's row holds on 0 of 17; N holds on 17 of 17; so the chair's row FAILS, N HOLDS

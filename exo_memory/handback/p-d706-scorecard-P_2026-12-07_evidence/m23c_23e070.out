@@ -1,0 +1,141 @@
+car 1: 302835 A frames; 17 traversal(s) of rows 150-400 on the line that reach row 250
+
+pass at t 18.7 (rows 150-400 on the line; 302 km/h at row 250)
+  N (rows 250-300): 0 past 90; all four unloaded 0.2 s never; over 8 m never -> holds
+  rows 280-340: largest + (inside) -1.76 m at row 340; most outside (smallest) -3.07 m at row 306
+  W350: -0.54 m at row 350: within 3 m
+  first over 8 m: row 388, inside (+) +8.01 m, slip 2.4 deg, 3 tyres, 304 km/h
+  206 at rows 160 180 200 220 240 250 260 270 280 290 300 310 320 330 340 350 360: +0.63 +1.28 +1.74 +1.56 +0.75 -0.04 -0.80 -1.55 -2.24 -2.72 -3.02 -3.06 -2.93 -2.58 -1.85 -0.54 +1.28
+  largest slip rows 160-360: 10.2 deg
+
+pass at t 45.8 (rows 150-400 on the line; 302 km/h at row 250)
+  N (rows 250-300): 0 past 90; all four unloaded 0.2 s never; over 8 m never -> holds
+  rows 280-340: largest + (inside) -1.78 m at row 340; most outside (smallest) -3.06 m at row 306
+  W350: -0.54 m at row 350: within 3 m
+  first over 8 m: row 388, inside (+) +8.06 m, slip 2.4 deg, 3 tyres, 304 km/h
+  206 at rows 160 180 200 220 240 250 260 270 280 290 300 310 320 330 340 350 360: +0.62 +1.28 +1.74 +1.57 +0.75 -0.03 -0.79 -1.53 -2.22 -2.72 -3.01 -3.06 -2.92 -2.57 -1.85 -0.54 +1.27
+  largest slip rows 160-360: 10.2 deg
+
+pass at t 73.0 (rows 150-400 on the line; 302 km/h at row 250)
+  N (rows 250-300): 0 past 90; all four unloaded 0.2 s never; over 8 m never -> holds
+  rows 280-340: largest + (inside) -1.78 m at row 340; most outside (smallest) -3.06 m at row 306
+  W350: -0.55 m at row 350: within 3 m
+  first over 8 m: row 388, inside (+) +8.02 m, slip 2.3 deg, 3 tyres, 304 km/h
+  206 at rows 160 180 200 220 240 250 260 270 280 290 300 310 320 330 340 350 360: +0.63 +1.28 +1.74 +1.57 +0.75 -0.03 -0.79 -1.53 -2.24 -2.73 -3.02 -3.06 -2.92 -2.57 -1.85 -0.55 +1.27
+  largest slip rows 160-360: 10.2 deg
+
+pass at t 100.1 (rows 150-400 on the line; 302 km/h at row 250)
+  N (rows 250-300): 0 past 90; all four unloaded 0.2 s never; over 8 m never -> holds
+  rows 280-340: largest + (inside) -1.78 m at row 340; most outside (smallest) -3.06 m at row 306
+  W350: -0.54 m at row 350: within 3 m
+  first over 8 m: row 388, inside (+) +8.00 m, slip 2.5 deg, 3 tyres, 304 km/h
+  206 at rows 160 180 200 220 240 250 260 270 280 290 300 310 320 330 340 350 360: +0.63 +1.28 +1.74 +1.57 +0.75 -0.04 -0.79 -1.54 -2.24 -2.72 -3.02 -3.06 -2.92 -2.57 -1.85 -0.54 +1.28
+  largest slip rows 160-360: 10.2 deg
+
+pass at t 127.3 (rows 150-400 on the line; 302 km/h at row 250)
+  N (rows 250-300): 0 past 90; all four unloaded 0.2 s never; over 8 m never -> holds
+  rows 280-340: largest + (inside) -1.75 m at row 340; most outside (smallest) -3.06 m at row 306
+  W350: -0.54 m at row 350: within 3 m
+  first over 8 m: row 388, inside (+) +8.01 m, slip 2.5 deg, 3 tyres, 304 km/h
+  206 at rows 160 180 200 220 240 250 260 270 280 290 300 310 320 330 340 350 360: +0.62 +1.28 +1.74 +1.57 +0.74 -0.03 -0.79 -1.54 -2.22 -2.73 -3.01 -3.06 -2.92 -2.57 -1.82 -0.54 +1.24
+  largest slip rows 160-360: 10.2 deg
+
+pass at t 154.4 (rows 150-400 on the line; 302 km/h at row 250)
+  N (rows 250-300): 0 past 90; all four unloaded 0.2 s never; over 8 m never -> holds
+  rows 280-340: largest + (inside) -1.76 m at row 340; most outside (smallest) -3.07 m at row 306
+  W350: -0.54 m at row 350: within 3 m
+  first over 8 m: row 388, inside (+) +8.02 m, slip 2.4 deg, 3 tyres, 304 km/h
+  206 at rows 160 180 200 220 240 250 260 270 280 290 300 310 320 330 340 350 360: +0.63 +1.28 +1.74 +1.56 +0.74 -0.04 -0.79 -1.54 -2.24 -2.72 -3.02 -3.06 -2.93 -2.57 -1.85 -0.54 +1.28
+  largest slip rows 160-360: 10.2 deg
+
+pass at t 181.6 (rows 150-400 on the line; 302 km/h at row 250)
+  N (rows 250-300): 0 past 90; all four unloaded 0.2 s never; over 8 m never -> holds
+  rows 280-340: largest + (inside) -1.76 m at row 340; most outside (smallest) -3.07 m at row 306
+  W350: -0.55 m at row 350: within 3 m
+  first over 8 m: row 388, inside (+) +8.02 m, slip 2.5 deg, 3 tyres, 304 km/h
+  206 at rows 160 180 200 220 240 250 260 270 280 290 300 310 320 330 340 350 360: +0.63 +1.28 +1.73 +1.56 +0.75 -0.03 -0.79 -1.54 -2.24 -2.73 -3.02 -3.06 -2.93 -2.58 -1.86 -0.55 +1.27
+  largest slip rows 160-360: 10.2 deg
+
+pass at t 208.7 (rows 150-400 on the line; 302 km/h at row 250)
+  N (rows 250-300): 0 past 90; all four unloaded 0.2 s never; over 8 m never -> holds
+  rows 280-340: largest + (inside) -1.78 m at row 340; most outside (smallest) -3.06 m at row 306
+  W350: -0.54 m at row 350: within 3 m
+  first over 8 m: row 388, inside (+) +8.00 m, slip 2.4 deg, 3 tyres, 304 km/h
+  206 at rows 160 180 200 220 240 250 260 270 280 290 300 310 320 330 340 350 360: +0.63 +1.28 +1.74 +1.56 +0.75 -0.04 -0.79 -1.53 -2.23 -2.72 -3.01 -3.06 -2.92 -2.57 -1.85 -0.54 +1.28
+  largest slip rows 160-360: 10.2 deg
+
+pass at t 235.9 (rows 150-400 on the line; 302 km/h at row 250)
+  N (rows 250-300): 0 past 90; all four unloaded 0.2 s never; over 8 m never -> holds
+  rows 280-340: largest + (inside) -1.79 m at row 340; most outside (smallest) -3.07 m at row 306
+  W350: -0.55 m at row 350: within 3 m
+  first over 8 m: row 388, inside (+) +8.06 m, slip 2.3 deg, 3 tyres, 304 km/h
+  206 at rows 160 180 200 220 240 250 260 270 280 290 300 310 320 330 340 350 360: +0.63 +1.27 +1.74 +1.56 +0.74 -0.03 -0.78 -1.54 -2.22 -2.72 -3.02 -3.07 -2.92 -2.57 -1.86 -0.55 +1.23
+  largest slip rows 160-360: 10.2 deg
+
+pass at t 263.0 (rows 150-400 on the line; 302 km/h at row 250)
+  N (rows 250-300): 0 past 90; all four unloaded 0.2 s never; over 8 m never -> holds
+  rows 280-340: largest + (inside) -1.76 m at row 340; most outside (smallest) -3.06 m at row 306
+  W350: -0.54 m at row 350: within 3 m
+  first over 8 m: row 388, inside (+) +8.02 m, slip 2.4 deg, 3 tyres, 304 km/h
+  206 at rows 160 180 200 220 240 250 260 270 280 290 300 310 320 330 340 350 360: +0.62 +1.27 +1.74 +1.56 +0.75 -0.04 -0.81 -1.54 -2.23 -2.73 -3.01 -3.06 -2.92 -2.57 -1.85 -0.54 +1.24
+  largest slip rows 160-360: 10.2 deg
+
+pass at t 290.1 (rows 150-400 on the line; 302 km/h at row 250)
+  N (rows 250-300): 0 past 90; all four unloaded 0.2 s never; over 8 m never -> holds
+  rows 280-340: largest + (inside) -1.78 m at row 340; most outside (smallest) -3.06 m at row 306
+  W350: -0.53 m at row 350: within 3 m
+  first over 8 m: row 388, inside (+) +8.02 m, slip 2.4 deg, 3 tyres, 304 km/h
+  206 at rows 160 180 200 220 240 250 260 270 280 290 300 310 320 330 340 350 360: +0.62 +1.27 +1.74 +1.56 +0.73 -0.04 -0.81 -1.52 -2.23 -2.72 -3.02 -3.06 -2.92 -2.57 -1.82 -0.53 +1.28
+  largest slip rows 160-360: 10.2 deg
+
+pass at t 317.3 (rows 150-400 on the line; 302 km/h at row 250)
+  N (rows 250-300): 0 past 90; all four unloaded 0.2 s never; over 8 m never -> holds
+  rows 280-340: largest + (inside) -1.78 m at row 340; most outside (smallest) -3.07 m at row 306
+  W350: -0.54 m at row 350: within 3 m
+  first over 8 m: row 388, inside (+) +8.05 m, slip 2.5 deg, 3 tyres, 304 km/h
+  206 at rows 160 180 200 220 240 250 260 270 280 290 300 310 320 330 340 350 360: +0.62 +1.28 +1.74 +1.57 +0.74 -0.04 -0.80 -1.53 -2.23 -2.73 -3.02 -3.07 -2.93 -2.57 -1.86 -0.54 +1.28
+  largest slip rows 160-360: 10.2 deg
+
+pass at t 344.4 (rows 150-400 on the line; 302 km/h at row 250)
+  N (rows 250-300): 0 past 90; all four unloaded 0.2 s never; over 8 m never -> holds
+  rows 280-340: largest + (inside) -1.75 m at row 340; most outside (smallest) -3.06 m at row 306
+  W350: -0.55 m at row 350: within 3 m
+  first over 8 m: row 388, inside (+) +8.02 m, slip 2.5 deg, 3 tyres, 304 km/h
+  206 at rows 160 180 200 220 240 250 260 270 280 290 300 310 320 330 340 350 360: +0.63 +1.27 +1.74 +1.57 +0.74 -0.06 -0.79 -1.54 -2.24 -2.72 -3.01 -3.06 -2.92 -2.56 -1.84 -0.55 +1.24
+  largest slip rows 160-360: 10.2 deg
+
+pass at t 371.6 (rows 150-400 on the line; 302 km/h at row 250)
+  N (rows 250-300): 0 past 90; all four unloaded 0.2 s never; over 8 m never -> holds
+  rows 280-340: largest + (inside) -1.76 m at row 340; most outside (smallest) -3.06 m at row 306
+  W350: -0.52 m at row 350: within 3 m
+  first over 8 m: row 388, inside (+) +8.06 m, slip 2.5 deg, 3 tyres, 304 km/h
+  206 at rows 160 180 200 220 240 250 260 270 280 290 300 310 320 330 340 350 360: +0.63 +1.28 +1.74 +1.56 +0.74 -0.03 -0.79 -1.52 -2.22 -2.71 -3.01 -3.06 -2.91 -2.56 -1.84 -0.52 +1.29
+  largest slip rows 160-360: 10.2 deg
+
+pass at t 398.7 (rows 150-400 on the line; 302 km/h at row 250)
+  N (rows 250-300): 0 past 90; all four unloaded 0.2 s never; over 8 m never -> holds
+  rows 280-340: largest + (inside) -1.76 m at row 340; most outside (smallest) -3.07 m at row 306
+  W350: -0.55 m at row 350: within 3 m
+  first over 8 m: row 388, inside (+) +8.06 m, slip 2.5 deg, 3 tyres, 304 km/h
+  206 at rows 160 180 200 220 240 250 260 270 280 290 300 310 320 330 340 350 360: +0.63 +1.28 +1.74 +1.56 +0.74 -0.04 -0.80 -1.54 -2.23 -2.72 -3.02 -3.07 -2.92 -2.57 -1.84 -0.55 +1.24
+  largest slip rows 160-360: 10.2 deg
+
+pass at t 425.8 (rows 150-400 on the line; 302 km/h at row 250)
+  N (rows 250-300): 0 past 90; all four unloaded 0.2 s never; over 8 m never -> holds
+  rows 280-340: largest + (inside) -1.77 m at row 340; most outside (smallest) -3.06 m at row 306
+  W350: -0.54 m at row 350: within 3 m
+  first over 8 m: row 388, inside (+) +8.07 m, slip 2.6 deg, 3 tyres, 304 km/h
+  206 at rows 160 180 200 220 240 250 260 270 280 290 300 310 320 330 340 350 360: +0.62 +1.28 +1.74 +1.57 +0.75 -0.04 -0.79 -1.54 -2.22 -2.71 -3.01 -3.06 -2.91 -2.56 -1.84 -0.54 +1.25
+  largest slip rows 160-360: 10.2 deg
+
+pass at t 453.0 (rows 150-400 on the line; 302 km/h at row 250)
+  N (rows 250-300): 0 past 90; all four unloaded 0.2 s never; over 8 m never -> holds
+  rows 280-340: largest + (inside) -1.78 m at row 340; most outside (smallest) -3.06 m at row 306
+  W350: -0.53 m at row 350: within 3 m
+  first over 8 m: row 388, inside (+) +8.01 m, slip 2.3 deg, 3 tyres, 304 km/h
+  206 at rows 160 180 200 220 240 250 260 270 280 290 300 310 320 330 340 350 360: +0.63 +1.28 +1.74 +1.57 +0.74 -0.03 -0.79 -1.52 -2.23 -2.73 -3.01 -3.06 -2.92 -2.56 -1.85 -0.53 +1.28
+  largest slip rows 160-360: 10.2 deg
+
+median 206 per row over the passes: 160 +0.63; 180 +1.28; 200 +1.74; 220 +1.56; 240 +0.74; 250 -0.04; 260 -0.79; 270 -1.54; 280 -2.23; 290 -2.72; 300 -3.02; 310 -3.06; 320 -2.92; 330 -2.57; 340 -1.85; 350 -0.54; 360 +1.27
+rows 280-340 over the passes: largest + -1.79..-1.75 m; largest - -3.07..-3.06 m
+N holds on 17 of 17 -> HOLDS; W350: 17 of 17 passes reaching row 345 within 3 m -> HOLDS

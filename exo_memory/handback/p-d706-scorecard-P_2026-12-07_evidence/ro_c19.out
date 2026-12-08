@@ -1,0 +1,6 @@
+run      pass  td km/h  +0.5 km/h | R10 max|slip| to bank  first>15 (s, row) | M-st max|203|  M-br max202  M-gas min201/max202  M-rmp over  M-214
+car19       1      453       482 |    4.4 green                  never       |        0.000        0.00      1.000/ 0.000       0.003   100%  (t1 td -0.007 s)
+car19       2      454       481 |    3.9 green                  never       |        0.000        0.00      1.000/ 0.000       0.003   100%  (t1 td -0.007 s)
+===gap18
+pass 1: last flight frame to td 0.009 s; 214 on at td -0.007 s; 214 off at td +28.073 s; frame dt 0.0030
+gap18 pass 2: TypeError: Cannot read properties of undefined (reading 't') at gap18.js:14 (stack trace with account paths removed by P; 214 is still on when the record ends, +6.0 s after this touchdown, so gap18 finds no 214-off frame)

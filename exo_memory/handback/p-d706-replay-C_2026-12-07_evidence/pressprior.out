@@ -1,0 +1,39 @@
+row map: 152929 frames of car 1 on the line
+f00: 333 S rows, 140 moving; on the TH line 0.67: not TH, skipped
+f01: TH; 643 moving S rows (64 s), line crossings 1; clutch >= 0.95 on 0.896; pressed S rows in BS 2/25 (1 presses), CH 5/35 (3 presses), CX 0/0 (0 presses)
+f02: TH; 113 moving S rows (11 s), line crossings 0; clutch >= 0.95 on 0.903; pressed S rows in BS 0/0 (0 presses), CH 0/0 (0 presses), CX 0/0 (0 presses)
+f03: TH; 241 moving S rows (24 s), line crossings 1; clutch >= 0.95 on 0.913; pressed S rows in BS 0/0 (0 presses), CH 0/0 (0 presses), CX 0/0 (0 presses)
+f04: TH; 117 moving S rows (12 s), line crossings 0; clutch >= 0.95 on 0.923; pressed S rows in BS 0/0 (0 presses), CH 0/0 (0 presses), CX 0/0 (0 presses)
+f05: TH; 116 moving S rows (12 s), line crossings 0; clutch >= 0.95 on 0.931; pressed S rows in BS 0/0 (0 presses), CH 0/0 (0 presses), CX 0/0 (0 presses)
+f06: TH; 242 moving S rows (24 s), line crossings 1; clutch >= 0.95 on 0.909; pressed S rows in BS 0/0 (0 presses), CH 0/0 (0 presses), CX 0/0 (0 presses)
+f07: TH; 98 moving S rows (10 s), line crossings 0; clutch >= 0.95 on 0.929; pressed S rows in BS 0/0 (0 presses), CH 0/0 (0 presses), CX 0/0 (0 presses)
+f08: TH; 84 moving S rows (8 s), line crossings 0; clutch >= 0.95 on 0.905; pressed S rows in BS 0/0 (0 presses), CH 0/0 (0 presses), CX 0/0 (0 presses)
+f09: TH; 238 moving S rows (24 s), line crossings 1; clutch >= 0.95 on 0.870; pressed S rows in BS 0/0 (0 presses), CH 0/0 (0 presses), CX 0/0 (0 presses)
+f10: TH; 78 moving S rows (8 s), line crossings 0; clutch >= 0.95 on 0.923; pressed S rows in BS 0/0 (0 presses), CH 0/0 (0 presses), CX 0/0 (0 presses)
+f11: TH; 75 moving S rows (8 s), line crossings 0; clutch >= 0.95 on 0.933; pressed S rows in BS 0/0 (0 presses), CH 0/0 (0 presses), CX 0/0 (0 presses)
+f12: TH; 665 moving S rows (67 s), line crossings 1; clutch >= 0.95 on 0.892; pressed S rows in BS 1/26 (1 presses), CH 5/35 (2 presses), CX 0/0 (0 presses)
+f13: TH; 250 moving S rows (25 s), line crossings 1; clutch >= 0.95 on 0.892; pressed S rows in BS 0/0 (0 presses), CH 0/0 (0 presses), CX 0/0 (0 presses)
+f14: TH; 357 moving S rows (36 s), line crossings 1; clutch >= 0.95 on 0.616; pressed S rows in BS 0/0 (0 presses), CH 0/0 (0 presses), CX 0/0 (0 presses)
+f15: TH; 584 moving S rows (58 s), line crossings 1; clutch >= 0.95 on 0.872; pressed S rows in BS 0/26 (0 presses), CH 3/35 (2 presses), CX 0/0 (0 presses)
+f16: 158 S rows, 128 moving; on the TH line 0.80: not TH, skipped
+f17: TH; 692 moving S rows (69 s), line crossings 1; clutch >= 0.95 on 0.900; pressed S rows in BS 0/26 (0 presses), CH 0/35 (0 presses), CX 0/0 (0 presses)
+f18: TH; 652 moving S rows (65 s), line crossings 1; clutch >= 0.95 on 0.899; pressed S rows in BS 0/25 (0 presses), CH 0/34 (0 presses), CX 0/0 (0 presses)
+f19: TH; 79 moving S rows (8 s), line crossings 0; clutch >= 0.95 on 0.962; pressed S rows in BS 0/0 (0 presses), CH 0/0 (0 presses), CX 0/0 (0 presses)
+f20: TH; 645 moving S rows (65 s), line crossings 1; clutch >= 0.95 on 0.895; pressed S rows in BS 0/26 (0 presses), CH 2/34 (1 presses), CX 0/0 (0 presses)
+f21: TH; 292 moving S rows (29 s), line crossings 1; clutch >= 0.95 on 0.914; pressed S rows in BS 0/0 (0 presses), CH 0/0 (0 presses), CX 0/0 (0 presses)
+f22: TH; 343 moving S rows (34 s), line crossings 1; clutch >= 0.95 on 0.878; pressed S rows in BS 3/26 (2 presses), CH 0/0 (0 presses), CX 0/0 (0 presses)
+f23: TH; 94 moving S rows (9 s), line crossings 0; clutch >= 0.95 on 0.766; pressed S rows in BS 0/0 (0 presses), CH 0/0 (0 presses), CX 0/0 (0 presses)
+f24: TH; 333 moving S rows (33 s), line crossings 1; clutch >= 0.95 on 0.928; pressed S rows in BS 0/17 (0 presses), CH 0/0 (0 presses), CX 0/0 (0 presses)
+f25: TH; 230 moving S rows (23 s), line crossings 1; clutch >= 0.95 on 0.891; pressed S rows in BS 0/0 (0 presses), CH 0/0 (0 presses), CX 0/0 (0 presses)
+f26: TH; 294 moving S rows (29 s), line crossings 1; clutch >= 0.95 on 0.912; pressed S rows in BS 0/0 (0 presses), CH 0/0 (0 presses), CX 0/0 (0 presses)
+f27: TH; 296 moving S rows (30 s), line crossings 1; clutch >= 0.95 on 0.909; pressed S rows in BS 0/0 (0 presses), CH 0/0 (0 presses), CX 0/0 (0 presses)
+f28: TH; 67 moving S rows (7 s), line crossings 0; clutch >= 0.95 on 0.970; pressed S rows in BS 0/0 (0 presses), CH 0/0 (0 presses), CX 0/0 (0 presses)
+f29: 7404 S rows, 0 moving; on the TH line -: not TH, skipped
+f30: 2923 S rows, 0 moving; on the TH line -: not TH, skipped
+f31: 2336 S rows, 0 moving; on the TH line -: not TH, skipped
+TH files 27; moving S rows 7918 (792 s); line crossings 17
+pressed / all S rows by band 0-20/20-80/80-150/150-250/250-320/320+: 0/0 113/367 15/315 72/835 90/1273 436/4761
+clutch < 0.95 S rows at >= 80 km/h, every file (deep = clutch <= 0.5; shift = a gear change within 0.3 s): {"deep_shift":531,"part_noshift":55,"deep_noshift":173,"part_shift":76}
+BS: pressed 6 of 197 S rows, 4 press events; mean gas pressed 0.77, free 0.51
+CH: pressed 15 of 208 S rows, 8 press events; mean gas pressed 0.57, free 0.62
+CX: pressed 0 of 0 S rows, 0 press events; mean gas pressed -, free -

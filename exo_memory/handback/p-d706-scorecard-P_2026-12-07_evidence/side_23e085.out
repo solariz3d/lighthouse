@@ -1,0 +1,32 @@
+car 1: 297700 A frames; 203 on 209 = 1 from -5.122 to 4.281; timed laps: none
+
+the +-10 deg rows (section median |drift| on the timed laps' ground frames):
+  R9-CH, the Chicane (rows 3450-3700): 0 frames, median NaN deg; his p50 39 +-10 = 29.0-49.0 -> OUTSIDE (over); band 3.2-74.8 -> in; spin frames 0; per lap: 
+  R9-BS, the Bus Stop (rows 2000-2200): 0 frames, median NaN deg; his p50 50.6 +-10 = 40.6-60.6 -> OUTSIDE (over); band 29.3-71.9 -> in; spin frames 0; per lap: 
+  R9-CX, Cup Corner's exit (rows 7550-7750): 0 frames, median NaN deg; his p50 30.4 +-10 = 20.4-40.4 -> OUTSIDE (over); band 22.3-38.5 -> in; spin frames 0; per lap: 
+
+R9 per section (C's table):
+  1 (rows 9150-200): no ground frames
+  2 (rows 200-1650): no ground frames
+  3 (rows 1650-2000): no ground frames
+  4 (rows 2000-2200): no ground frames
+  5 (rows 2200-2700): no ground frames
+  6 (rows 2700-3100): no ground frames
+  7 (rows 3100-3450): no ground frames
+  8 (rows 3450-3700): no ground frames
+  9 (rows 3700-4050): no ground frames
+  10 (rows 4050-4450): no ground frames
+  11 (rows 4450-4750): no ground frames
+  12 (rows 4750-4980): no ground frames
+  13 (rows 4980-5200): no ground frames
+  14 (rows 5200-5502): no ground frames
+  15 (rows 5502-5700): no ground frames
+  16 (rows 5700-6250): no ground frames
+  17 (rows 6250-6800): no ground frames
+  18 (rows 6800-7230): no ground frames
+  19 (rows 7230-7700): no ground frames
+  20 (rows 7700-8100): no ground frames
+  21 (rows 8100-8400): no ground frames
+  22 (rows 8400-9150): no ground frames
+
+D1, lock-to-lock swings (ground, over 100 km/h, 203 from <= -0.8 to >= +0.8 or the reverse within 0.5 s):

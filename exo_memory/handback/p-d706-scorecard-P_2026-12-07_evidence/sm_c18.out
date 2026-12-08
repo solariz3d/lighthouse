@@ -1,0 +1,17 @@
+# smooth706 ai car18; ground rule st; rows 100-199.999,200-299.999,300-399.999,400-499.999,1500-1599.999,1600-1699.999,1700-1799.999,1900-1999.999,3600-3699.999,3700-3799.999,3800-3899.999,4000-4099.999,4100-4199.999,4400-4499.999,4700-4799.999,4800-4899.999,4900-4999.999,5100-5199.999,5200-5299.999; 43 blocks of 1 s
+measure                                            p50       p90
+block middles, rows 110-5236
+km/h, block median                                 308       434   (43 blocks)
+nose p2p, 2.5-7 Hz band (deg)                     4.18      8.54   (43 blocks)
+steer reversals per s (AC steer, wheel deg)        0.0       0.0   (43 blocks)
+steer band power (deg^2)                           1.3       9.4   (43 blocks)
+steer band p2p (wheel deg)                         4.8      12.2   (43 blocks)
+written 203 reversals per s (wheel deg)           18.0      38.0   (43 blocks)
+written 203 band power (deg^2)                     4.8      22.3   (43 blocks)
+heave: vertical accel sd (m/s2)                  19.62     33.83   (43 blocks)
+heave: vertical accel power 1-5 Hz (m2/s4)      115.03   1052.37   (43 blocks)
+heave: dominant frequency (summed spectra)         1 Hz  (1 Hz bins, 1-20 Hz; 43 blocks)
+height over road sd, >150 km/h blocks (m)        0.035     0.078   (43 blocks)
+height over road power 1-5 Hz (m2 x 1e6)        1185.8    5831.5   (43 blocks)
+pitch sd, detrended (deg)                         2.08      3.49   (43 blocks)
+roll sd, detrended (deg)                          2.27      4.30   (43 blocks)

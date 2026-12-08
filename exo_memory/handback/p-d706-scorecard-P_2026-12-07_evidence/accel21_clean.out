@@ -1,0 +1,6 @@
+CLEAN=1: only frames where the car also got gas 0.95 or more and its body slip is under 5 deg
+full-gas frames on the timed laps: 6474; the gas the car got there: median 0.999, under 0.95 on 0
+the car's acceleration at full gas, median per 20 km/h band (m/s2; frames): 240 14.62 (77); 260 16.20 (255); 280 25.44 (526); 300 23.28 (666); 320 23.34 (1033); 340 23.25 (1533); 360 23.77 (1448); 380 23.22 (547); 400 12.32 (169); 420 24.29 (212)
+the target as built: 90.654 s; with the car's own full-gas acceleration added: 91.137 s (+0.483 s; rows it lowers by more than 0.5 km/h: 2485)
+the timed laps: 101.015, 100.991; over the acceleration-limited target: +9.878, +9.854 s
+by section, the acceleration limit's cost on the target (s): 1 +0.000; 2 +0.067; 3 +0.000; 4 +0.000; 5 +0.016; 6 +0.008; 7 +0.008; 8 +0.012; 9 +0.014; 10 +0.098; 11 +0.043; 12 +0.000; 13 +0.103; 14 +0.034; 15 +0.000; 16 +0.012; 17 +0.009; 18 +0.023; 19 +0.001; 20 +0.021; 21 +0.000; 22 +0.013

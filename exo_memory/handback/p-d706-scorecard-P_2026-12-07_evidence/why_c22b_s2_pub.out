@@ -1,0 +1,431 @@
+command signs fitted on 48387 car21 grip frames (209 1, four loaded, over 100 km/h, slip under 10): median x F+R -1/-1 0.42, -1/1 0.49, 1/-1 0.52, 1/1 0.57; kept -1/-1
+car22: 17 passes on the line
+pass t 17.74-27.51, rows 31 -> 1258, ends 209 7; slip past 15 at row 222, 316 km/h, t 21.14; spin (> 90) at row 302, +0.92 s
+pass t 48.27-71.34, rows 31 -> 2437, ends 209 7; slip past 15 at row 222, 316 km/h, t 51.67; spin (> 90) at row 301, +0.92 s
+pass t 92.68-102.92, rows 31 -> 1334, ends 209 7; slip past 15 at row 223, 316 km/h, t 96.09; spin (> 90) at row 302, +0.92 s
+pass t 122.39-132.57, rows 31 -> 1267, ends 209 7; slip past 15 at row 222, 316 km/h, t 125.80; spin (> 90) at row 302, +0.92 s
+pass t 150.69-161.18, rows 31 -> 1267, ends 209 7; slip past 15 at row 222, 316 km/h, t 154.09; spin (> 90) at row 301, +0.92 s
+pass t 178.96-189.04, rows 31 -> 1302, ends 209 7; slip past 15 at row 222, 316 km/h, t 182.37; spin (> 90) at row 301, +0.92 s
+pass t 207.62-217.90, rows 31 -> 1258, ends 209 7; slip past 15 at row 223, 316 km/h, t 211.03; spin (> 90) at row 302, +0.92 s
+pass t 235.85-245.72, rows 31 -> 1278, ends 209 7; slip past 15 at row 222, 316 km/h, t 239.26; spin (> 90) at row 302, +0.92 s
+pass t 264.15-274.13, rows 31 -> 1282, ends 209 7; slip past 15 at row 222, 316 km/h, t 267.56; spin (> 90) at row 302, +0.92 s
+pass t 292.51-302.90, rows 31 -> 1270, ends 209 7; slip past 15 at row 222, 316 km/h, t 295.92; spin (> 90) at row 302, +0.92 s
+pass t 321.11-334.58, rows 31 -> 664, ends 209 1; slip past 15 at row 222, 316 km/h, t 324.51; spin (> 90) at row 302, +0.92 s
+pass t 334.58-334.58, rows 664 -> 664, ends 209 5; no spin on the ground
+pass t 351.11-361.31, rows 31 -> 1326, ends 209 7; slip past 15 at row 223, 316 km/h, t 354.52; spin (> 90) at row 302, +0.92 s
+pass t 380.62-390.76, rows 31 -> 1318, ends 209 7; slip past 15 at row 222, 316 km/h, t 384.03; spin (> 90) at row 302, +0.91 s
+pass t 410.03-419.89, rows 31 -> 1267, ends 209 7; slip past 15 at row 222, 316 km/h, t 413.44; spin (> 90) at row 302, +0.92 s
+pass t 438.29-448.29, rows 31 -> 1297, ends 209 7; slip past 15 at row 223, 316 km/h, t 441.70; spin (> 90) at row 302, +0.92 s
+pass t 467.89-478.00, rows 31 -> 1297, ends 209 7; slip past 15 at row 222, 316 km/h, t 471.30; spin (> 90) at row 302, +0.92 s
+car21 lap starts (205 wrap) at t 119.0, 220.0
+
+per pass (car22):
+  t 17.7: S2 max |slip| 90, 1411 frames past 90; |206| > 8 m first at row 537 (310 km/h, |slip| 77); tyres unloaded 0.2 s first at row 530 (311 km/h)
+  t 48.3: S2 max |slip| 90, 615 frames past 90; |206| > 8 m first at row 2105 (275 km/h, |slip| 60); tyres unloaded 0.2 s first at row 2110 (274 km/h)
+  t 92.7: S2 max |slip| 90, 760 frames past 90; |206| > 8 m first at row 596 (318 km/h, |slip| 5); tyres unloaded 0.2 s first at row 575 (318 km/h)
+  t 122.4: S2 max |slip| 90, 1557 frames past 90; |206| > 8 m first at row 548 (317 km/h, |slip| 85); tyres unloaded 0.2 s first at row 536 (318 km/h)
+  t 150.7: S2 max |slip| 90, 1551 frames past 90; |206| > 8 m first at row 546 (316 km/h, |slip| 90); tyres unloaded 0.2 s first at row 535 (317 km/h)
+  t 179.0: S2 max |slip| 90, 726 frames past 90; |206| > 8 m first at row 575 (327 km/h, |slip| 4); tyres unloaded 0.2 s first at row 557 (327 km/h)
+  t 207.6: S2 max |slip| 90, 1495 frames past 90; |206| > 8 m first at row 558 (312 km/h, |slip| 0); tyres unloaded 0.2 s first at row 546 (314 km/h)
+  t 235.8: S2 max |slip| 90, 1415 frames past 90; |206| > 8 m first at row 549 (311 km/h, |slip| 54); tyres unloaded 0.2 s first at row 542 (312 km/h)
+  t 264.1: S2 max |slip| 90, 1538 frames past 90; |206| > 8 m first at row 559 (313 km/h, |slip| 70); tyres unloaded 0.2 s first at row 552 (314 km/h)
+  t 292.5: S2 max |slip| 90, 1595 frames past 90; |206| > 8 m first at row 544 (318 km/h, |slip| 83); tyres unloaded 0.2 s first at row 534 (318 km/h)
+  t 321.1: S2 max |slip| 90, 2252 frames past 90; |206| > 8 m first at row 603 (337 km/h, |slip| 42); tyres unloaded 0.2 s first at row 594 (338 km/h)
+  t 351.1: S2 max |slip| 90, 722 frames past 90; |206| > 8 m first at row 585 (317 km/h, |slip| 13); tyres unloaded 0.2 s first at row 566 (317 km/h)
+  t 380.6: S2 max |slip| 90, 710 frames past 90; |206| > 8 m first at row 582 (326 km/h, |slip| 12); tyres unloaded 0.2 s first at row 562 (326 km/h)
+  t 410.0: S2 max |slip| 90, 1384 frames past 90; |206| > 8 m first at row 549 (308 km/h, |slip| 22); tyres unloaded 0.2 s first at row 540 (309 km/h)
+  t 438.3: S2 max |slip| 90, 1465 frames past 90; |206| > 8 m first at row 560 (309 km/h, |slip| 41); tyres unloaded 0.2 s first at row 553 (310 km/h)
+  t 467.9: S2 max |slip| 90, 690 frames past 90; |206| > 8 m first at row 576 (314 km/h, |slip| 14); tyres unloaded 0.2 s first at row 552 (314 km/h)
+  car21 lap 1 (out): S2 max |slip| 54, 0 frames past 90; max |206| on the lap 1.87 m
+  car21 lap 2: S2 max |slip| 55, 0 frames past 90; max |206| on the lap 1.87 m
+  car21 lap 3: S2 max |slip| 55, 0 frames past 90; max |206| on the lap 1.86 m
+
+rows 200-600, car22 pass 1 every 0.05 s, car21 laps 1-3 at the same rows:
+  c22 t   20.89 row   200 209 1 324 km/h (204 324) gas 0.98 brk 0.00 203 -0.108 slip   3  yaw   0.74 | x F  0.38 R  0.04 | 211  0.006 | tyres 4
+  c21L1 t   19.70 row   199 209 1 322 km/h (204 325) gas 0.99 brk 0.00 203 -0.075 slip   8  yaw   1.37 | x F  0.70 R  1.79 | 211 -0.086 | tyres 4
+  c21L2 t  120.69 row   199 209 1 325 km/h (204 325) gas 0.00 brk 0.15 203 -0.097 slip   6  yaw   1.51 | x F  0.93 R  1.90 | 211 -0.091 | tyres 4
+  c21L3 t  221.70 row   199 209 1 325 km/h (204 325) gas 0.00 brk 0.15 203 -0.096 slip   6  yaw   1.51 | x F  0.92 R  1.91 | 211 -0.092 | tyres 4
+  c22 t   20.94 row   204 209 1 324 km/h (204 322) gas 0.96 brk 0.00 203 -0.125 slip   5  yaw   0.97 | x F  0.43 R  0.15 | 211 -0.005 | tyres 4
+  c21L1 t   19.74 row   203 209 1 323 km/h (204 323) gas 0.97 brk 0.00 203 -0.093 slip  11  yaw   1.55 | x F  0.88 R  1.92 | 211 -0.092 | tyres 4
+  c21L2 t  120.73 row   203 209 1 323 km/h (204 324) gas 0.00 brk 0.15 203 -0.111 slip   9  yaw   1.76 | x F  1.06 R  2.00 | 211 -0.095 | tyres 4
+  c21L3 t  221.75 row   203 209 1 323 km/h (204 323) gas 0.00 brk 0.15 203 -0.111 slip   9  yaw   1.77 | x F  1.06 R  2.00 | 211 -0.095 | tyres 4
+  c22 t   20.99 row   209 209 1 322 km/h (204 320) gas 0.94 brk 0.00 203 -0.160 slip   7  yaw   1.05 | x F  0.56 R  0.17 | 211 -0.007 | tyres 4
+  c21L1 t   19.80 row   208 209 1 321 km/h (204 321) gas 0.95 brk 0.00 203 -0.101 slip  15  yaw   1.46 | x F  0.98 R  3.44 | 211  0.190 | tyres 4
+  c21L2 t  120.79 row   208 209 1 320 km/h (204 321) gas 0.00 brk 0.13 203 -0.127 slip  14  yaw   1.77 | x F  1.24 R  3.50 | 211  0.195 | tyres 4
+  c21L3 t  221.80 row   208 209 1 320 km/h (204 321) gas 0.00 brk 0.13 203 -0.128 slip  14  yaw   1.73 | x F  1.26 R  3.46 | 211  0.193 | tyres 4
+  c22 t   21.04 row   213 209 1 319 km/h (204 319) gas 0.91 brk 0.01 203 -0.186 slip   9  yaw   1.27 | x F  0.64 R  0.12 | 211  0.004 | tyres 4
+  c21L1 t   19.84 row   212 209 1 319 km/h (204 319) gas 0.92 brk 0.00 203 -0.097 slip  17  yaw   1.13 | x F  0.98 R  4.23 | 211  0.230 | tyres 4
+  c21L2 t  120.83 row   212 209 1 318 km/h (204 319) gas 0.00 brk 0.11 203 -0.120 slip  17  yaw   1.59 | x F  1.18 R  4.41 | 211  0.242 | tyres 4
+  c21L3 t  221.84 row   212 209 1 317 km/h (204 319) gas 0.00 brk 0.11 203 -0.120 slip  17  yaw   1.58 | x F  1.19 R  4.37 | 211  0.240 | tyres 4
+  c22 t   21.09 row   218 209 1 317 km/h (204 318) gas 0.87 brk 0.03 203 -0.191 slip  12  yaw   1.61 | x F  0.62 R  0.14 | 211  0.046 | tyres 4
+  c21L1 t   19.90 row   217 209 1 316 km/h (204 318) gas 0.89 brk 0.00 203 -0.109 slip  19  yaw   0.97 | x F  1.13 R  3.61 | 211  0.196 | tyres 4
+  c21L2 t  120.89 row   217 209 1 314 km/h (204 318) gas 0.01 brk 0.09 203 -0.117 slip  20  yaw   1.34 | x F  1.18 R  3.91 | 211  0.214 | tyres 4
+  c21L3 t  221.90 row   217 209 1 314 km/h (204 318) gas 0.01 brk 0.09 203 -0.116 slip  20  yaw   1.30 | x F  1.17 R  3.85 | 211  0.211 | tyres 4
+  c22 t   21.14 row   222 209 1 316 km/h (204 318) gas 0.83 brk 0.03 203 -0.191 slip  15  yaw   1.94 | x F  0.58 R  0.17 | 211  0.056 | tyres 4
+  c21L1 t   19.95 row   221 209 1 313 km/h (204 318) gas 0.85 brk 0.00 203 -0.105 slip  20  yaw   1.02 | x F  1.08 R  4.47 | 211  0.242 | tyres 4
+  c21L2 t  120.94 row   221 209 1 311 km/h (204 318) gas 0.02 brk 0.07 203 -0.115 slip  21  yaw   1.36 | x F  1.15 R  5.10 | 211  0.277 | tyres 4
+  c21L3 t  221.95 row   221 209 1 311 km/h (204 318) gas 0.02 brk 0.07 203 -0.114 slip  21  yaw   1.34 | x F  1.15 R  5.02 | 211  0.273 | tyres 4
+  c22 t   21.20 row   227 209 1 315 km/h (204 318) gas 0.79 brk 0.03 203 -0.193 slip  19  yaw   2.13 | x F  0.56 R  0.66 | 211  0.129 | tyres 4
+  c21L1 t   20.00 row   226 209 1 310 km/h (204 318) gas 0.81 brk 0.00 203 -0.079 slip  21  yaw   1.22 | x F  0.76 R  5.86 | 211 -0.302 | tyres 4
+  c21L2 t  121.00 row   226 209 1 308 km/h (204 318) gas 0.04 brk 0.05 203 -0.093 slip  24  yaw   1.61 | x F  0.88 R  4.84 | 211 -0.246 | tyres 4
+  c21L3 t  222.00 row   226 209 1 308 km/h (204 318) gas 0.04 brk 0.05 203 -0.096 slip  23  yaw   1.58 | x F  0.91 R  4.95 | 211 -0.252 | tyres 4
+  c22 t   21.25 row   231 209 1 315 km/h (204 319) gas 0.75 brk 0.02 203 -0.206 slip  24  yaw   1.80 | x F  0.66 R  0.77 | 211  0.139 | tyres 4
+  c21L1 t   20.05 row   230 209 1 309 km/h (204 319) gas 0.77 brk 0.00 203 -0.085 slip  22  yaw   1.06 | x F  0.85 R  4.95 | 211 -0.255 | tyres 4
+  c21L2 t  121.04 row   230 209 1 306 km/h (204 319) gas 0.07 brk 0.04 203 -0.093 slip  26  yaw   1.48 | x F  0.89 R  3.63 | 211 -0.183 | tyres 4
+  c21L3 t  222.05 row   230 209 1 306 km/h (204 319) gas 0.07 brk 0.04 203 -0.095 slip  26  yaw   1.45 | x F  0.92 R  3.76 | 211 -0.190 | tyres 4
+  c22 t   21.30 row   236 209 1 315 km/h (204 318) gas 0.70 brk 0.02 203 -0.241 slip  27  yaw   1.52 | x F  0.84 R  3.23 | 211  0.486 | tyres 4
+  c21L1 t   20.11 row   235 209 1 308 km/h (204 318) gas 0.72 brk 0.00 203 -0.106 slip  24  yaw   0.70 | x F  1.13 R  3.36 | 211 -0.173 | tyres 4
+  c21L2 t  121.10 row   235 209 1 304 km/h (204 318) gas 0.10 brk 0.03 203 -0.109 slip  29  yaw   0.81 | x F  1.15 R  2.21 | 211 -0.112 | tyres 4
+  c21L3 t  222.11 row   235 209 1 304 km/h (204 318) gas 0.11 brk 0.03 203 -0.107 slip  29  yaw   0.82 | x F  1.13 R  2.34 | 211 -0.119 | tyres 4
+  c22 t   21.35 row   240 209 1 315 km/h (204 318) gas 0.66 brk 0.01 203 -0.277 slip  31  yaw   1.60 | x F  0.99 R  1.26 | 211  0.204 | tyres 4
+  c21L1 t   20.15 row   239 209 1 307 km/h (204 318) gas 0.68 brk 0.00 203 -0.117 slip  25  yaw   0.45 | x F  1.28 R  3.67 | 211 -0.191 | tyres 4
+  c21L2 t  121.15 row   239 209 1 304 km/h (204 318) gas 0.14 brk 0.02 203 -0.108 slip  30  yaw   0.26 | x F  1.20 R  2.81 | 211 -0.147 | tyres 4
+  c21L3 t  222.16 row   239 209 1 304 km/h (204 318) gas 0.14 brk 0.02 203 -0.108 slip  29  yaw   0.24 | x F  1.20 R  2.92 | 211 -0.153 | tyres 4
+  c22 t   21.40 row   245 209 1 315 km/h (204 318) gas 0.61 brk 0.01 203 -0.315 slip  35  yaw   1.56 | x F  1.16 R  3.12 | 211  0.470 | tyres 4
+  c21L1 t   20.21 row   244 209 1 307 km/h (204 318) gas 0.64 brk 0.00 203 -0.130 slip  25  yaw   0.27 | x F  1.45 R  8.55 | 211  0.453 | tyres 4
+  c21L2 t  121.21 row   244 209 1 304 km/h (204 318) gas 0.18 brk 0.01 203 -0.115 slip  29  yaw  -0.25 | x F  1.33 R  8.82 | 211  0.464 | tyres 4
+  c21L3 t  222.22 row   244 209 1 304 km/h (204 318) gas 0.19 brk 0.01 203 -0.115 slip  28  yaw  -0.20 | x F  1.33 R  8.76 | 211  0.461 | tyres 4
+  c22 t   21.45 row   249 209 1 315 km/h (204 320) gas 0.56 brk 0.01 203 -0.335 slip  37  yaw   1.45 | x F  1.26 R  1.69 | 211  0.262 | tyres 4
+  c21L1 t   20.26 row   248 209 1 307 km/h (204 319) gas 0.61 brk 0.00 203 -0.148 slip  25  yaw   0.23 | x F  1.66 R  8.54 | 211  0.452 | tyres 4
+  c21L2 t  121.25 row   248 209 1 304 km/h (204 319) gas 0.22 brk 0.01 203 -0.129 slip  26  yaw  -0.41 | x F  1.51 R  8.48 | 211  0.445 | tyres 4
+  c21L3 t  222.27 row   248 209 1 304 km/h (204 319) gas 0.23 brk 0.01 203 -0.130 slip  26  yaw  -0.35 | x F  1.52 R  8.45 | 211  0.444 | tyres 4
+  c22 t   21.50 row   253 209 1 314 km/h (204 322) gas 0.52 brk 0.01 203 -0.352 slip  40  yaw   1.40 | x F  1.34 R  1.94 | 211  0.298 | tyres 4
+  c21L1 t   20.31 row   252 209 1 306 km/h (204 321) gas 0.59 brk 0.00 203 -0.163 slip  24  yaw   0.35 | x F  1.81 R  8.52 | 211  0.452 | tyres 4
+  c21L2 t  121.30 row   252 209 1 304 km/h (204 321) gas 0.26 brk 0.01 203 -0.139 slip  24  yaw  -0.25 | x F  1.61 R  8.23 | 211  0.433 | tyres 4
+  c21L3 t  222.31 row   252 209 1 305 km/h (204 321) gas 0.27 brk 0.01 203 -0.140 slip  24  yaw  -0.19 | x F  1.61 R  8.28 | 211  0.436 | tyres 4
+  c22 t   21.56 row   258 209 1 315 km/h (204 324) gas 0.47 brk 0.01 203 -0.388 slip  42  yaw   1.60 | x F  1.48 R  2.27 | 211  0.346 | tyres 4
+  c21L1 t   20.37 row   257 209 1 305 km/h (204 323) gas 0.59 brk 0.00 203 -0.174 slip  24  yaw   0.64 | x F  1.91 R  5.10 | 211  0.273 | tyres 4
+  c21L2 t  121.36 row   257 209 1 305 km/h (204 324) gas 0.32 brk 0.01 203 -0.162 slip  22  yaw   0.18 | x F  1.82 R  4.70 | 211  0.249 | tyres 4
+  c21L3 t  222.37 row   257 209 1 305 km/h (204 323) gas 0.32 brk 0.01 203 -0.156 slip  22  yaw   0.21 | x F  1.75 R  4.73 | 211  0.251 | tyres 4
+  c22 t   21.61 row   262 209 1 316 km/h (204 326) gas 0.44 brk 0.00 203 -0.434 slip  46  yaw   1.74 | x F  1.67 R  2.43 | 211  0.368 | tyres 4
+  c21L1 t   20.41 row   261 209 1 306 km/h (204 325) gas 0.60 brk 0.00 203 -0.193 slip  24  yaw   0.79 | x F  2.11 R  4.78 | 211  0.257 | tyres 4
+  c21L2 t  121.41 row   261 209 1 306 km/h (204 325) gas 0.36 brk 0.00 203 -0.176 slip  22  yaw   0.44 | x F  1.95 R  4.31 | 211  0.230 | tyres 4
+  c21L3 t  222.42 row   261 209 1 306 km/h (204 325) gas 0.36 brk 0.00 203 -0.183 slip  22  yaw   0.48 | x F  2.03 R  4.34 | 211  0.232 | tyres 4
+  c22 t   21.66 row   267 209 1 317 km/h (204 328) gas 0.42 brk 0.00 203 -0.494 slip  50  yaw   1.93 | x F  1.93 R  0.37 | 211  0.073 | tyres 4
+  c21L1 t   20.47 row   266 209 1 306 km/h (204 328) gas 0.63 brk 0.00 203 -0.224 slip  26  yaw   0.99 | x F  2.44 R  7.57 | 211 -0.394 | tyres 4
+  c21L2 t  121.47 row   266 209 1 307 km/h (204 328) gas 0.41 brk 0.00 203 -0.210 slip  22  yaw   0.82 | x F  2.30 R  8.09 | 211 -0.422 | tyres 4
+  c21L3 t  222.48 row   266 209 1 307 km/h (204 328) gas 0.42 brk 0.00 203 -0.211 slip  23  yaw   0.87 | x F  2.30 R  8.04 | 211 -0.419 | tyres 4
+  c22 t   21.71 row   271 209 1 318 km/h (204 330) gas 0.42 brk 0.00 203 -0.548 slip  54  yaw   2.20 | x F  2.15 R  2.85 | 211  0.427 | tyres 4
+  c21L1 t   20.52 row   270 209 1 305 km/h (204 330) gas 0.65 brk 0.00 203 -0.242 slip  27  yaw   1.26 | x F  2.61 R  8.07 | 211 -0.419 | tyres 4
+  c21L2 t  121.52 row   270 209 1 307 km/h (204 330) gas 0.46 brk 0.00 203 -0.235 slip  24  yaw   1.19 | x F  2.54 R  8.56 | 211 -0.445 | tyres 4
+  c21L3 t  222.53 row   270 209 1 307 km/h (204 330) gas 0.46 brk 0.00 203 -0.235 slip  24  yaw   1.20 | x F  2.54 R  8.53 | 211 -0.443 | tyres 4
+  c22 t   21.76 row   276 209 1 319 km/h (204 332) gas 0.43 brk 0.00 203 -0.585 slip  58  yaw   2.56 | x F  2.30 R  3.30 | 211  0.490 | tyres 4
+  c21L1 t   20.58 row   275 209 1 302 km/h (204 332) gas 0.69 brk 0.00 203 -0.232 slip  29  yaw   1.62 | x F  2.46 R  2.48 | 211 -0.122 | tyres 4
+  c21L2 t  121.57 row   275 209 1 304 km/h (204 332) gas 0.51 brk 0.00 203 -0.225 slip  26  yaw   1.63 | x F  2.38 R  2.98 | 211 -0.148 | tyres 4
+  c21L3 t  222.59 row   275 209 1 304 km/h (204 332) gas 0.52 brk 0.00 203 -0.224 slip  26  yaw   1.66 | x F  2.36 R  2.95 | 211 -0.146 | tyres 4
+  c22 t   21.82 row   280 209 1 319 km/h (204 334) gas 0.45 brk 0.00 203 -0.607 slip  62  yaw   2.78 | x F  2.41 R  3.65 | 211  0.539 | tyres 4
+  c21L1 t   20.63 row   279 209 1 299 km/h (204 333) gas 0.72 brk 0.00 203 -0.233 slip  31  yaw   1.88 | x F  2.44 R  1.03 | 211 -0.044 | tyres 4
+  c21L2 t  121.62 row   279 209 1 302 km/h (204 333) gas 0.56 brk 0.00 203 -0.221 slip  28  yaw   1.96 | x F  2.29 R  1.50 | 211 -0.068 | tyres 4
+  c21L3 t  222.63 row   279 209 1 301 km/h (204 333) gas 0.56 brk 0.00 203 -0.222 slip  28  yaw   2.03 | x F  2.30 R  1.47 | 211 -0.066 | tyres 4
+  c22 t   21.87 row   284 209 1 320 km/h (204 335) gas 0.48 brk 0.00 203 -0.609 slip  68  yaw   3.04 | x F  2.44 R  4.13 | 211  0.603 | tyres 4
+  c21L1 t   20.68 row   283 209 1 295 km/h (204 334) gas 0.76 brk 0.00 203 -0.220 slip  34  yaw   2.11 | x F  2.27 R  0.08 | 211  0.007 | tyres 4
+  c21L2 t  121.67 row   283 209 1 298 km/h (204 334) gas 0.60 brk 0.00 203 -0.217 slip  31  yaw   2.33 | x F  2.21 R  0.49 | 211 -0.013 | tyres 4
+  c21L3 t  222.68 row   283 209 1 298 km/h (204 334) gas 0.60 brk 0.00 203 -0.217 slip  31  yaw   2.32 | x F  2.21 R  0.47 | 211 -0.012 | tyres 4
+  c22 t   21.92 row   289 209 1 320 km/h (204 335) gas 0.51 brk 0.00 203 -0.588 slip  73  yaw   3.11 | x F  2.39 R  4.69 | 211  0.676 | tyres 4
+  c21L1 t   20.74 row   288 209 1 290 km/h (204 335) gas 0.81 brk 0.00 203 -0.207 slip  39  yaw   2.20 | x F  2.13 R  5.63 | 211  0.714 | tyres 4
+  c21L2 t  121.73 row   288 209 1 293 km/h (204 335) gas 0.66 brk 0.00 203 -0.203 slip  36  yaw   2.48 | x F  2.05 R  5.72 | 211  0.711 | tyres 4
+  c21L3 t  222.74 row   288 209 1 293 km/h (204 335) gas 0.66 brk 0.00 203 -0.205 slip  36  yaw   2.38 | x F  2.08 R  5.73 | 211  0.710 | tyres 4
+  c22 t   21.97 row   293 209 1 321 km/h (204 336) gas 0.55 brk 0.00 203 -0.545 slip  80  yaw   3.31 | x F  2.24 R  1.53 | 211  0.225 | tyres 4
+  c21L1 t   20.79 row   292 209 1 286 km/h (204 336) gas 0.85 brk 0.00 203 -0.187 slip  42  yaw   2.29 | x F  1.90 R  4.96 | 211  0.273 | tyres 4
+  c21L2 t  121.78 row   292 209 1 289 km/h (204 336) gas 0.71 brk 0.00 203 -0.191 slip  40  yaw   2.46 | x F  1.92 R  4.94 | 211  0.273 | tyres 4
+  c21L3 t  222.79 row   292 209 1 289 km/h (204 336) gas 0.71 brk 0.00 203 -0.192 slip  41  yaw   2.50 | x F  1.93 R  4.96 | 211  0.274 | tyres 4
+  c22 t   22.02 row   298 209 1 322 km/h (204 338) gas 0.59 brk 0.00 203 -0.458 slip  85  yaw   3.20 | x F  1.92 R  1.67 | 211  0.239 | tyres 4
+  c21L1 t   20.86 row   297 209 1 285 km/h (204 338) gas 0.90 brk 0.00 203 -0.150 slip  47  yaw   2.39 | x F  1.48 R  2.54 | 211  0.145 | tyres 4
+  c21L2 t  121.85 row   297 209 1 288 km/h (204 338) gas 0.77 brk 0.00 203 -0.156 slip  46  yaw   2.63 | x F  1.53 R  2.58 | 211  0.148 | tyres 4
+  c21L3 t  222.86 row   297 209 1 288 km/h (204 338) gas 0.77 brk 0.00 203 -0.155 slip  46  yaw   2.70 | x F  1.51 R  2.57 | 211  0.148 | tyres 4
+  c22 t   22.07 row   303 209 1 322 km/h (204 340) gas 0.63 brk 0.00 203 -0.369 slip  89* yaw   3.09 | x F  1.58 R  4.00 | 211  0.560 | tyres 4
+  c21L1 t   20.92 row   302 209 1 285 km/h (204 340) gas 0.93 brk 0.00 203 -0.093 slip  51  yaw   1.99 | x F  0.89 R  0.88 | 211 -0.038 | tyres 4
+  c21L2 t  121.91 row   302 209 1 287 km/h (204 340) gas 0.83 brk 0.00 203 -0.099 slip  51  yaw   2.28 | x F  0.93 R  0.80 | 211 -0.033 | tyres 4
+  c21L3 t  222.92 row   302 209 1 287 km/h (204 340) gas 0.83 brk 0.00 203 -0.096 slip  51  yaw   2.26 | x F  0.90 R  0.80 | 211 -0.033 | tyres 4
+  c22 t   22.12 row   307 209 1 323 km/h (204 342) gas 0.67 brk 0.00 203 -0.257 slip  83* yaw   2.96 | x F  1.14 R  5.22 | 211  0.725 | tyres 4
+  c21L1 t   20.97 row   306 209 1 283 km/h (204 341) gas 0.94 brk 0.00 203 -0.070 slip  53  yaw   0.91 | x F  0.72 R  1.57 | 211 -0.079 | tyres 4
+  c21L2 t  121.96 row   306 209 1 285 km/h (204 341) gas 0.86 brk 0.00 203 -0.078 slip  55  yaw   1.16 | x F  0.80 R  1.15 | 211 -0.056 | tyres 4
+  c21L3 t  222.97 row   306 209 1 285 km/h (204 341) gas 0.87 brk 0.00 203 -0.078 slip  55  yaw   1.21 | x F  0.79 R  1.09 | 211 -0.053 | tyres 4
+  c22 t   22.17 row   311 209 1 325 km/h (204 344) gas 0.72 brk 0.00 203 -0.167 slip  78* yaw   2.77 | x F  0.79 R  5.82 | 211  0.802 | tyres 4
+  c21L1 t   21.02 row   310 209 1 281 km/h (204 343) gas 0.96 brk 0.00 203 -0.046 slip  52  yaw  -0.69 | x F  0.58 R  2.35 | 211 -0.127 | tyres 4
+  c21L2 t  122.01 row   310 209 1 283 km/h (204 343) gas 0.90 brk 0.00 203 -0.059 slip  54  yaw  -0.38 | x F  0.70 R  1.64 | 211 -0.088 | tyres 4
+  c21L3 t  223.02 row   310 209 1 283 km/h (204 343) gas 0.90 brk 0.00 203 -0.058 slip  54  yaw  -0.46 | x F  0.69 R  1.67 | 211 -0.090 | tyres 4
+  c22 t   22.23 row   316 209 1 327 km/h (204 347) gas 0.76 brk 0.00 203 -0.073 slip  73* yaw   2.41 | x F  0.40 R  6.56 | 211  0.897 | tyres 4
+  c21L1 t   21.08 row   315 209 1 282 km/h (204 346) gas 0.97 brk 0.00 203 -0.017 slip  44  yaw  -2.42 | x F  0.42 R  4.58 | 211  0.229 | tyres 4
+  c21L2 t  122.07 row   315 209 1 282 km/h (204 346) gas 0.93 brk 0.00 203 -0.025 slip  47  yaw  -2.29 | x F  0.48 R  5.10 | 211  0.258 | tyres 4
+  c21L3 t  223.09 row   315 209 1 282 km/h (204 346) gas 0.93 brk 0.00 203 -0.024 slip  47  yaw  -2.33 | x F  0.48 R  5.07 | 211  0.256 | tyres 4
+  c22 t   22.28 row   321 209 1 329 km/h (204 349) gas 0.81 brk 0.00 203  0.006 slip  69* yaw   2.19 | x F  0.06 R  7.24 | 211  0.983 | tyres 4
+  c21L1 t   21.15 row   320 209 1 285 km/h (204 349) gas 0.98 brk 0.00 203 -0.011 slip  32  yaw  -2.74 | x F  0.42 R  9.27 | 211  0.473 | tyres 4
+  c21L2 t  122.14 row   320 209 1 285 km/h (204 349) gas 0.95 brk 0.00 203 -0.014 slip  35  yaw  -2.88 | x F  0.46 R  9.40 | 211  0.487 | tyres 4
+  c21L3 t  223.15 row   320 209 1 285 km/h (204 349) gas 0.95 brk 0.00 203 -0.013 slip  35  yaw  -2.89 | x F  0.45 R  9.42 | 211  0.486 | tyres 4
+  c22 t   22.33 row   325 209 1 332 km/h (204 352) gas 0.85 brk 0.00 203  0.066 slip  65* yaw   2.28 | x F  0.18 R  7.43 | 211  1.000 | tyres 4
+  c21L1 t   21.20 row   324 209 1 288 km/h (204 351) gas 0.99 brk 0.00 203 -0.017 slip  24  yaw  -2.26 | x F  0.45 R  8.99 | 211  0.460 | tyres 4
+  c21L2 t  122.19 row   324 209 1 288 km/h (204 351) gas 0.96 brk 0.00 203 -0.016 slip  26  yaw  -2.54 | x F  0.47 R  9.09 | 211  0.464 | tyres 4
+  c21L3 t  223.20 row   324 209 1 288 km/h (204 351) gas 0.96 brk 0.00 203 -0.015 slip  26  yaw  -2.46 | x F  0.45 R  9.08 | 211  0.464 | tyres 4
+  c22 t   22.38 row   330 209 1 333 km/h (204 355) gas 0.88 brk 0.00 203  0.126 slip  59* yaw   3.10 | x F  0.37 R  7.54 | 211  1.000 | tyres 4
+  c21L1 t   21.26 row   329 209 1 291 km/h (204 354) gas 0.99 brk 0.00 203 -0.016 slip  17  yaw  -1.47 | x F  0.36 R  3.48 | 211  0.174 | tyres 4
+  c21L2 t  122.25 row   329 209 1 291 km/h (204 354) gas 0.98 brk 0.00 203 -0.015 slip  18  yaw  -1.72 | x F  0.38 R  3.49 | 211  0.173 | tyres 4
+  c21L3 t  223.26 row   329 209 1 291 km/h (204 354) gas 0.98 brk 0.00 203 -0.014 slip  18  yaw  -1.67 | x F  0.36 R  3.48 | 211  0.173 | tyres 4
+  c22 t   22.43 row   334 209 1 335 km/h (204 358) gas 0.91 brk 0.00 203  0.186 slip  49* yaw   4.43 | x F  0.48 R  7.71 | 211  1.000 | tyres 4
+  c21L1 t   21.31 row   333 209 1 294 km/h (204 357) gas 0.99 brk 0.00 203 -0.015 slip  13  yaw  -1.15 | x F  0.31 R  3.86 | 211  0.196 | tyres 4
+  c21L2 t  122.30 row   333 209 1 294 km/h (204 357) gas 0.98 brk 0.00 203 -0.012 slip  13  yaw  -1.36 | x F  0.30 R  3.84 | 211  0.194 | tyres 4
+  c21L3 t  223.31 row   333 209 1 294 km/h (204 357) gas 0.98 brk 0.00 203 -0.013 slip  13  yaw  -1.36 | x F  0.31 R  3.84 | 211  0.194 | tyres 4
+  c22 t   22.48 row   339 209 1 336 km/h (204 362) gas 0.93 brk 0.00 203  0.251 slip  34* yaw   6.26 | x F  0.51 R  7.97 | 211  1.000 | tyres 4
+  c21L1 t   21.37 row   338 209 1 298 km/h (204 361) gas 1.00 brk 0.00 203 -0.009 slip   9  yaw  -1.13 | x F  0.24 R  1.28 | 211  0.060 | tyres 4
+  c21L2 t  122.36 row   338 209 1 298 km/h (204 361) gas 0.99 brk 0.00 203 -0.006 slip   8  yaw  -1.24 | x F  0.22 R  1.27 | 211  0.059 | tyres 4
+  c21L3 t  223.37 row   338 209 1 298 km/h (204 361) gas 0.99 brk 0.00 203 -0.007 slip   8  yaw  -1.27 | x F  0.24 R  1.28 | 211  0.059 | tyres 4
+  c22 t   22.53 row   344 209 1 337 km/h (204 366) gas 0.95 brk 0.00 203  0.327 slip  14* yaw   8.02 | x F  0.58 R  8.28 | 211  1.000 | tyres 4
+  c21L1 t   21.43 row   343 209 1 301 km/h (204 364) gas 1.00 brk 0.00 203 -0.007 slip   4  yaw  -1.17 | x F  0.22 R  4.20 | 211  0.214 | tyres 4
+  c21L2 t  122.42 row   343 209 1 301 km/h (204 364) gas 0.99 brk 0.00 203 -0.004 slip   4  yaw  -1.22 | x F  0.20 R  4.17 | 211  0.212 | tyres 4
+  c21L3 t  223.43 row   343 209 1 301 km/h (204 364) gas 0.99 brk 0.00 203 -0.005 slip   4  yaw  -1.22 | x F  0.21 R  4.19 | 211  0.213 | tyres 4
+  c22 t   22.58 row   349 209 1 339 km/h (204 369) gas 0.96 brk 0.00 203  0.386 slip  10* yaw   8.90 | x F  0.81 R  3.25 | 211 -0.565 | tyres 4
+  c21L1 t   21.49 row   348 209 1 304 km/h (204 368) gas 1.00 brk 0.00 203 -0.002 slip   0  yaw  -1.19 | x F  0.17 R  4.39 | 211  0.224 | tyres 4
+  c21L2 t  122.48 row   348 209 1 304 km/h (204 368) gas 0.99 brk 0.00 203  0.000 slip   1  yaw  -1.21 | x F  0.15 R  4.39 | 211  0.224 | tyres 4
+  c21L3 t  223.49 row   348 209 1 304 km/h (204 368) gas 0.99 brk 0.00 203 -0.001 slip   0  yaw  -1.20 | x F  0.16 R  4.35 | 211  0.222 | tyres 4
+  c22 t   22.63 row   353 209 1 342 km/h (204 372) gas 0.97 brk 0.00 203  0.393 slip  39* yaw   8.74 | x F  1.11 R  4.52 | 211 -0.708 | tyres 4
+  c21L1 t   21.54 row   352 209 1 307 km/h (204 371) gas 1.00 brk 0.00 203  0.003 slip   3  yaw  -1.25 | x F  0.12 R  3.22 | 211  0.162 | tyres 4
+  c21L2 t  122.53 row   352 209 1 306 km/h (204 371) gas 1.00 brk 0.00 203  0.004 slip   4  yaw  -1.27 | x F  0.11 R  3.20 | 211  0.161 | tyres 4
+  c21L3 t  223.54 row   352 209 1 307 km/h (204 371) gas 1.00 brk 0.00 203  0.003 slip   4  yaw  -1.26 | x F  0.12 R  3.18 | 211  0.160 | tyres 4
+  c22 t   22.68 row   358 209 1 344 km/h (204 374) gas 0.98 brk 0.00 203  0.420 slip  67* yaw   8.63 | x F  1.60 R  3.58 | 211 -0.527 | tyres 4
+  c21L1 t   21.60 row   357 209 1 310 km/h (204 374) gas 1.00 brk 0.00 203  0.025 slip   7  yaw  -1.35 | x F  0.12 R  7.28 | 211  0.376 | tyres 4
+  c21L2 t  122.58 row   357 209 1 309 km/h (204 374) gas 1.00 brk 0.00 203  0.026 slip   8  yaw  -1.32 | x F  0.14 R  7.32 | 211  0.378 | tyres 4
+  c21L3 t  223.60 row   357 209 1 310 km/h (204 374) gas 1.00 brk 0.00 203  0.025 slip   8  yaw  -1.32 | x F  0.13 R  7.26 | 211  0.375 | tyres 4
+  c22 t   22.73 row   363 209 1 345 km/h (204 369) gas 0.98 brk 0.00 203  0.446 slip  85  yaw   8.23 | x F  2.11 R  2.64 | 211 -0.333 | tyres 4
+  c21L1 t   21.65 row   362 209 1 312 km/h (204 372) gas 1.00 brk 0.00 203  0.054 slip  11  yaw  -1.56 | x F  0.43 R  8.33 | 211  0.430 | tyres 4
+  c21L2 t  122.64 row   362 209 1 312 km/h (204 372) gas 1.00 brk 0.00 203  0.054 slip  12  yaw  -1.54 | x F  0.43 R  8.29 | 211  0.428 | tyres 4
+  c21L3 t  223.66 row   362 209 1 312 km/h (204 372) gas 1.00 brk 0.00 203  0.054 slip  12  yaw  -1.56 | x F  0.43 R  8.40 | 211  0.434 | tyres 4
+  c22 t   22.78 row   368 209 1 347 km/h (204 364) gas 0.99 brk 0.00 203  0.455 slip  60  yaw   7.13 | x F  2.43 R  2.25 | 211 -0.238 | tyres 4
+  c21L1 t   21.71 row   367 209 1 314 km/h (204 367) gas 1.00 brk 0.00 203  0.070 slip  15  yaw  -1.71 | x F  0.60 R  0.51 | 211 -0.037 | tyres 4
+  c21L2 t  122.70 row   367 209 1 315 km/h (204 367) gas 1.00 brk 0.00 203  0.068 slip  16  yaw  -1.63 | x F  0.59 R  0.54 | 211 -0.038 | tyres 4
+  c21L3 t  223.71 row   367 209 1 315 km/h (204 367) gas 1.00 brk 0.00 203  0.070 slip  15  yaw  -1.67 | x F  0.60 R  0.42 | 211 -0.032 | tyres 4
+  c22 t   22.83 row   372 209 1 349 km/h (204 359) gas 0.99 brk 0.00 203  0.494 slip  40  yaw   5.34 | x F  2.70 R  0.92 | 211 -0.059 | tyres 4
+  c21L1 t   21.76 row   371 209 1 316 km/h (204 363) gas 1.00 brk 0.00 203  0.094 slip  18  yaw  -1.53 | x F  0.90 R  1.18 | 211 -0.071 | tyres 4
+  c21L2 t  122.75 row   371 209 1 316 km/h (204 363) gas 1.00 brk 0.00 203  0.094 slip  18  yaw  -1.53 | x F  0.90 R  1.16 | 211 -0.070 | tyres 4
+  c21L3 t  223.76 row   371 209 1 316 km/h (204 363) gas 1.00 brk 0.00 203  0.094 slip  19  yaw  -1.54 | x F  0.90 R  1.18 | 211 -0.071 | tyres 4
+  c22 t   22.88 row   377 209 1 350 km/h (204 358) gas 0.98 brk 0.00 203  0.548 slip  27  yaw   3.02 | x F  2.82 R  0.03 | 211  0.042 | tyres 3
+  c21L1 t   21.81 row   376 209 1 318 km/h (204 358) gas 1.00 brk 0.00 203  0.138 slip  21  yaw  -1.64 | x F  1.39 R  5.13 | 211 -0.280 | tyres 4
+  c21L2 t  122.80 row   376 209 1 318 km/h (204 358) gas 1.00 brk 0.00 203  0.139 slip  22  yaw  -1.61 | x F  1.40 R  5.13 | 211 -0.280 | tyres 4
+  c21L3 t  223.81 row   376 209 1 318 km/h (204 358) gas 1.00 brk 0.00 203  0.138 slip  22  yaw  -1.61 | x F  1.39 R  5.11 | 211 -0.279 | tyres 4
+  c22 t   22.93 row   382 209 1 350 km/h (204 358) gas 0.97 brk 0.00 203  0.612 slip  20  yaw   0.56 | x F  2.90 R  0.04 | 211  0.002 | tyres 4
+  c21L1 t   21.87 row   381 209 1 317 km/h (204 358) gas 1.00 brk 0.00 203  0.155 slip  24  yaw  -2.00 | x F  1.54 R  8.91 | 211  0.459 | tyres 4
+  c21L2 t  122.86 row   381 209 1 317 km/h (204 358) gas 1.00 brk 0.00 203  0.150 slip  25  yaw  -2.00 | x F  1.49 R  8.89 | 211  0.458 | tyres 4
+  c21L3 t  223.87 row   381 209 1 317 km/h (204 358) gas 1.00 brk 0.00 203  0.148 slip  25  yaw  -1.99 | x F  1.47 R  8.91 | 211  0.459 | tyres 4
+  c22 t   22.99 row   387 209 1 349 km/h (204 360) gas 0.95 brk 0.00 203  0.673 slip  16  yaw  -0.75 | x F  3.03 R  0.19 | 211 -0.034 | tyres 4
+  c21L1 t   21.93 row   386 209 1 313 km/h (204 359) gas 1.00 brk 0.00 203  0.119 slip  26  yaw  -1.89 | x F  1.15 R  9.07 | 211  0.511 | tyres 4
+  c21L2 t  122.92 row   386 209 1 313 km/h (204 359) gas 1.00 brk 0.00 203  0.115 slip  27  yaw  -1.87 | x F  1.11 R  9.05 | 211  0.512 | tyres 4
+  c21L3 t  223.93 row   386 209 1 313 km/h (204 359) gas 1.00 brk 0.00 203  0.120 slip  27  yaw  -1.78 | x F  1.17 R  9.08 | 211  0.511 | tyres 4
+  c22 t   23.04 row   392 209 1 348 km/h (204 360) gas 0.92 brk 0.00 203  0.709 slip  15  yaw  -1.23 | x F  3.14 R  3.69 | 211 -0.497 | tyres 4
+  c21L1 t   21.98 row   391 209 1 310 km/h (204 360) gas 1.00 brk 0.00 203  0.093 slip  28  yaw  -1.47 | x F  0.90 R  9.38 | 211 -0.503 | tyres 4
+  c21L2 t  122.97 row   391 209 1 310 km/h (204 360) gas 1.00 brk 0.00 203  0.093 slip  28  yaw  -1.42 | x F  0.90 R  9.33 | 211 -0.500 | tyres 4
+  c21L3 t  223.99 row   391 209 1 311 km/h (204 360) gas 1.00 brk 0.00 203  0.096 slip  28  yaw  -1.39 | x F  0.94 R  9.33 | 211 -0.500 | tyres 4
+  c22 t   23.09 row   396 209 1 347 km/h (204 358) gas 0.89 brk 0.00 203  0.731 slip  16  yaw  -1.75 | x F  3.18 R  0.83 | 211 -0.131 | tyres 4
+  c21L1 t   22.03 row   395 209 1 309 km/h (204 358) gas 1.00 brk 0.00 203  0.087 slip  28  yaw  -1.09 | x F  0.87 R  9.08 | 211 -0.485 | tyres 4
+  c21L2 t  123.02 row   395 209 1 309 km/h (204 358) gas 1.00 brk 0.00 203  0.085 slip  29  yaw  -1.06 | x F  0.85 R  9.17 | 211 -0.490 | tyres 4
+  c21L3 t  224.03 row   395 209 1 309 km/h (204 358) gas 1.00 brk 0.00 203  0.092 slip  28  yaw  -1.03 | x F  0.94 R  8.89 | 211 -0.475 | tyres 4
+  c22 t   23.14 row   401 209 1 346 km/h (204 358) gas 0.85 brk 0.00 203  0.732 slip  19  yaw  -2.10 | x F  3.14 R  1.41 | 211 -0.212 | tyres 4
+  c21L1 t   22.09 row   400 209 1 307 km/h (204 358) gas 1.00 brk 0.00 203  0.100 slip  28  yaw  -0.64 | x F  1.07 R  6.73 | 211 -0.359 | tyres 4
+  c21L2 t  123.08 row   400 209 1 307 km/h (204 358) gas 1.00 brk 0.00 203  0.100 slip  28  yaw  -0.64 | x F  1.07 R  6.72 | 211 -0.358 | tyres 4
+  c21L3 t  224.09 row   400 209 1 308 km/h (204 358) gas 1.00 brk 0.00 203  0.106 slip  28  yaw  -0.70 | x F  1.13 R  6.71 | 211 -0.358 | tyres 4
+  c22 t   23.19 row   406 209 1 344 km/h (204 359) gas 0.81 brk 0.00 203  0.714 slip  21  yaw  -2.48 | x F  3.00 R  2.13 | 211 -0.313 | tyres 4
+  c21L1 t   22.15 row   405 209 1 306 km/h (204 359) gas 1.00 brk 0.00 203  0.106 slip  27  yaw  -0.60 | x F  1.14 R  6.98 | 211  0.628 | tyres 4
+  c21L2 t  123.14 row   405 209 1 306 km/h (204 359) gas 1.00 brk 0.00 203  0.109 slip  27  yaw  -0.63 | x F  1.17 R  7.00 | 211  0.627 | tyres 4
+  c21L3 t  224.15 row   405 209 1 306 km/h (204 359) gas 1.00 brk 0.00 203  0.107 slip  27  yaw  -0.67 | x F  1.14 R  6.92 | 211  0.631 | tyres 4
+  c22 t   23.24 row   410 209 1 343 km/h (204 360) gas 0.78 brk 0.00 203  0.676 slip  26  yaw  -3.49 | x F  2.73 R  2.35 | 211 -0.354 | tyres 4
+  c21L1 t   22.20 row   409 209 1 306 km/h (204 360) gas 1.00 brk 0.00 203  0.100 slip  26  yaw  -0.81 | x F  1.05 R  6.30 | 211  0.663 | tyres 4
+  c21L2 t  123.19 row   409 209 1 306 km/h (204 360) gas 1.00 brk 0.00 203  0.103 slip  26  yaw  -0.83 | x F  1.08 R  6.33 | 211  0.661 | tyres 4
+  c21L3 t  224.20 row   409 209 1 306 km/h (204 360) gas 1.00 brk 0.00 203  0.100 slip  26  yaw  -0.88 | x F  1.04 R  6.37 | 211  0.659 | tyres 4
+  c22 t   23.29 row   415 209 1 343 km/h (204 360) gas 0.75 brk 0.00 203  0.615 slip  35  yaw  -5.13 | x F  2.32 R  3.37 | 211 -0.501 | tyres 4
+  c21L1 t   22.25 row   414 209 1 305 km/h (204 360) gas 1.00 brk 0.00 203  0.087 slip  25  yaw  -1.15 | x F  0.86 R  6.64 | 211  0.344 | tyres 4
+  c21L2 t  123.24 row   414 209 1 305 km/h (204 360) gas 1.00 brk 0.00 203  0.087 slip  26  yaw  -1.12 | x F  0.86 R  6.83 | 211  0.354 | tyres 4
+  c21L3 t  224.26 row   414 209 1 305 km/h (204 360) gas 1.00 brk 0.00 203  0.084 slip  26  yaw  -1.16 | x F  0.83 R  6.62 | 211  0.343 | tyres 4
+  c22 t   23.34 row   420 209 1 343 km/h (204 359) gas 0.74 brk 0.00 203  0.514 slip  48  yaw  -7.05 | x F  1.77 R  4.26 | 211 -0.625 | tyres 4
+  c21L1 t   22.32 row   419 209 1 305 km/h (204 360) gas 1.00 brk 0.00 203  0.091 slip  26  yaw  -1.27 | x F  0.89 R  6.37 | 211 -0.671 | tyres 4
+  c21L2 t  123.31 row   419 209 1 305 km/h (204 360) gas 1.00 brk 0.00 203  0.093 slip  26  yaw  -1.25 | x F  0.92 R  6.31 | 211 -0.674 | tyres 4
+  c21L3 t  224.32 row   419 209 1 305 km/h (204 360) gas 1.00 brk 0.00 203  0.089 slip  26  yaw  -1.23 | x F  0.88 R  6.29 | 211 -0.675 | tyres 4
+  c22 t   23.39 row   425 209 1 343 km/h (204 360) gas 0.74 brk 0.00 203  0.386 slip  65  yaw  -9.12 | x F  1.27 R  1.04 | 211  0.090 | tyres 4
+  c21L1 t   22.38 row   424 209 1 304 km/h (204 360) gas 1.00 brk 0.00 203  0.116 slip  26  yaw  -1.39 | x F  1.16 R  1.59 | 211 -0.092 | tyres 4
+  c21L2 t  123.36 row   424 209 1 304 km/h (204 360) gas 1.00 brk 0.00 203  0.106 slip  26  yaw  -1.40 | x F  1.05 R  1.57 | 211 -0.091 | tyres 4
+  c21L3 t  224.37 row   424 209 1 304 km/h (204 360) gas 1.00 brk 0.00 203  0.106 slip  26  yaw  -1.31 | x F  1.06 R  1.56 | 211 -0.090 | tyres 4
+  c22 t   23.44 row   429 209 1 343 km/h (204 360) gas 0.75 brk 0.00 203  0.260 slip  90  yaw  -9.38 | x F  1.18 R  6.37 | 211 -0.841 | tyres 4
+  c21L1 t   22.42 row   428 209 1 304 km/h (204 360) gas 1.00 brk 0.00 203  0.110 slip  26  yaw  -1.50 | x F  1.08 R  0.01 | 211 -0.008 | tyres 4
+  c21L2 t  123.41 row   428 209 1 304 km/h (204 360) gas 1.00 brk 0.00 203  0.115 slip  27  yaw  -1.50 | x F  1.14 R  0.28 | 211  0.006 | tyres 4
+  c21L3 t  224.42 row   428 209 1 304 km/h (204 360) gas 1.00 brk 0.00 203  0.110 slip  27  yaw  -1.43 | x F  1.09 R  0.04 | 211 -0.006 | tyres 4
+  c22 t   23.49 row   434 209 1 343 km/h (204 361) gas 0.77 brk 0.00 203  0.122 slip  69* yaw  -7.81 | x F  0.91 R  7.85 | 211 -1.000 | tyres 4
+  c21L1 t   22.48 row   433 209 1 303 km/h (204 361) gas 1.00 brk 0.00 203  0.108 slip  27  yaw  -1.48 | x F  1.06 R  6.43 | 211  0.652 | tyres 4
+  c21L2 t  123.47 row   433 209 1 304 km/h (204 361) gas 1.00 brk 0.00 203  0.111 slip  27  yaw  -1.49 | x F  1.10 R  6.43 | 211  0.652 | tyres 4
+  c21L3 t  224.48 row   433 209 1 304 km/h (204 361) gas 1.00 brk 0.00 203  0.107 slip  27  yaw  -1.48 | x F  1.05 R  6.42 | 211  0.653 | tyres 4
+  c22 t   23.54 row   438 209 1 344 km/h (204 362) gas 0.79 brk 0.00 203  0.042 slip  56* yaw  -5.66 | x F  0.57 R  7.49 | 211 -0.945 | tyres 4
+  c21L1 t   22.53 row   437 209 1 302 km/h (204 362) gas 1.00 brk 0.00 203  0.107 slip  27  yaw  -1.37 | x F  1.06 R  6.60 | 211  0.644 | tyres 4
+  c21L2 t  123.52 row   437 209 1 302 km/h (204 362) gas 1.00 brk 0.00 203  0.111 slip  27  yaw  -1.40 | x F  1.11 R  6.61 | 211  0.643 | tyres 4
+  c21L3 t  224.53 row   437 209 1 303 km/h (204 362) gas 1.00 brk 0.00 203  0.106 slip  27  yaw  -1.41 | x F  1.05 R  6.59 | 211  0.644 | tyres 4
+  c22 t   23.59 row   443 209 1 345 km/h (204 364) gas 0.81 brk 0.00 203 -0.023 slip  47* yaw  -4.32 | x F  0.23 R  7.91 | 211 -1.000 | tyres 4
+  c21L1 t   22.59 row   442 209 1 301 km/h (204 363) gas 1.00 brk 0.00 203  0.094 slip  27  yaw  -1.32 | x F  0.92 R  6.54 | 211 -0.353 | tyres 4
+  c21L2 t  123.58 row   442 209 1 301 km/h (204 363) gas 1.00 brk 0.00 203  0.094 slip  27  yaw  -1.30 | x F  0.92 R  6.58 | 211 -0.355 | tyres 4
+  c21L3 t  224.59 row   442 209 1 301 km/h (204 363) gas 1.00 brk 0.00 203  0.096 slip  27  yaw  -1.29 | x F  0.95 R  6.51 | 211 -0.351 | tyres 4
+  c22 t   23.64 row   448 209 1 346 km/h (204 366) gas 0.83 brk 0.00 203 -0.067 slip  40* yaw  -4.15 | x F  0.05 R  7.97 | 211 -1.000 | tyres 4
+  c21L1 t   22.65 row   447 209 1 299 km/h (204 365) gas 1.00 brk 0.00 203  0.103 slip  26  yaw  -1.08 | x F  1.05 R  7.26 | 211 -0.623 | tyres 4
+  c21L2 t  123.64 row   447 209 1 299 km/h (204 365) gas 1.00 brk 0.00 203  0.102 slip  26  yaw  -1.09 | x F  1.04 R  7.26 | 211 -0.623 | tyres 4
+  c21L3 t  224.65 row   447 209 1 299 km/h (204 365) gas 1.00 brk 0.00 203  0.102 slip  26  yaw  -1.09 | x F  1.04 R  7.26 | 211 -0.623 | tyres 4
+  c22 t   23.69 row   452 209 1 347 km/h (204 368) gas 0.86 brk 0.00 203 -0.094 slip  32* yaw  -4.48 | x F  0.01 R  8.06 | 211 -1.000 | tyres 4
+  c21L1 t   22.70 row   451 209 1 297 km/h (204 367) gas 1.00 brk 0.00 203  0.101 slip  25  yaw  -1.03 | x F  1.03 R  7.45 | 211 -0.613 | tyres 4
+  c21L2 t  123.69 row   451 209 1 298 km/h (204 367) gas 1.00 brk 0.00 203  0.107 slip  25  yaw  -1.02 | x F  1.10 R  7.48 | 211 -0.611 | tyres 4
+  c21L3 t  224.70 row   451 209 1 298 km/h (204 367) gas 1.00 brk 0.00 203  0.103 slip  25  yaw  -1.01 | x F  1.06 R  7.45 | 211 -0.613 | tyres 4
+  c22 t   23.75 row   458 209 1 348 km/h (204 371) gas 0.89 brk 0.00 203 -0.149 slip  22* yaw  -5.09 | x F  0.17 R  8.18 | 211 -1.000 | tyres 4
+  c21L1 t   22.77 row   457 209 1 295 km/h (204 370) gas 1.00 brk 0.00 203  0.093 slip  24  yaw  -1.12 | x F  0.93 R  7.12 | 211  0.369 | tyres 4
+  c21L2 t  123.76 row   457 209 1 295 km/h (204 370) gas 1.00 brk 0.00 203  0.088 slip  25  yaw  -1.11 | x F  0.87 R  7.06 | 211  0.366 | tyres 4
+  c21L3 t  224.77 row   457 209 1 295 km/h (204 370) gas 1.00 brk 0.00 203  0.090 slip  25  yaw  -1.12 | x F  0.89 R  7.04 | 211  0.365 | tyres 4
+  c22 t   23.80 row   463 209 1 349 km/h (204 373) gas 0.91 brk 0.00 203 -0.192 slip  12* yaw  -5.58 | x F  0.29 R  8.28 | 211 -1.000 | tyres 4
+  c21L1 t   22.83 row   462 209 1 294 km/h (204 373) gas 1.00 brk 0.00 203  0.084 slip  24  yaw  -1.05 | x F  0.83 R  6.51 | 211 -0.663 | tyres 4
+  c21L2 t  123.82 row   462 209 1 294 km/h (204 373) gas 1.00 brk 0.00 203  0.084 slip  24  yaw  -1.02 | x F  0.84 R  6.48 | 211 -0.664 | tyres 4
+  c21L3 t  224.83 row   462 209 1 294 km/h (204 373) gas 1.00 brk 0.00 203  0.085 slip  24  yaw  -1.07 | x F  0.84 R  6.49 | 211 -0.664 | tyres 4
+  c22 t   23.85 row   468 209 1 350 km/h (204 376) gas 0.93 brk 0.00 203 -0.243 slip   1* yaw  -5.20 | x F  0.58 R  5.80 | 211  0.821 | tyres 4
+  c21L1 t   22.89 row   467 209 1 294 km/h (204 376) gas 1.00 brk 0.00 203  0.094 slip  22  yaw  -1.30 | x F  0.91 R  2.98 | 211 -0.165 | tyres 4
+  c21L2 t  123.88 row   467 209 1 294 km/h (204 375) gas 1.00 brk 0.00 203  0.094 slip  23  yaw  -1.29 | x F  0.92 R  2.96 | 211 -0.164 | tyres 4
+  c21L3 t  224.89 row   467 209 1 294 km/h (204 375) gas 1.00 brk 0.00 203  0.095 slip  23  yaw  -1.26 | x F  0.93 R  2.98 | 211 -0.165 | tyres 4
+  c22 t   23.90 row   473 209 1 353 km/h (204 379) gas 0.95 brk 0.00 203 -0.166 slip  12* yaw  -3.45 | x F  0.43 R  4.57 | 211  0.632 | tyres 4
+  c21L1 t   22.95 row   472 209 1 295 km/h (204 379) gas 1.00 brk 0.00 203  0.093 slip  23  yaw  -1.62 | x F  0.87 R  3.20 | 211  0.159 | tyres 4
+  c21L2 t  123.94 row   472 209 1 295 km/h (204 379) gas 1.00 brk 0.00 203  0.095 slip  23  yaw  -1.57 | x F  0.89 R  3.21 | 211  0.160 | tyres 4
+  c21L3 t  224.96 row   472 209 1 295 km/h (204 379) gas 1.00 brk 0.00 203  0.091 slip  23  yaw  -1.59 | x F  0.85 R  3.19 | 211  0.159 | tyres 4
+  c22 t   23.95 row   478 209 1 355 km/h (204 383) gas 0.96 brk 0.00 203 -0.010 slip  18* yaw  -1.11 | x F  0.06 R  4.78 | 211  0.624 | tyres 4
+  c21L1 t   23.02 row   477 209 1 296 km/h (204 382) gas 1.00 brk 0.00 203  0.074 slip  24  yaw  -1.43 | x F  0.68 R  1.01 | 211 -0.062 | tyres 4
+  c21L2 t  124.01 row   477 209 1 296 km/h (204 382) gas 1.00 brk 0.00 203  0.072 slip  24  yaw  -1.39 | x F  0.66 R  1.07 | 211 -0.065 | tyres 4
+  c21L3 t  225.02 row   477 209 1 296 km/h (204 382) gas 1.00 brk 0.00 203  0.072 slip  24  yaw  -1.40 | x F  0.66 R  1.07 | 211 -0.065 | tyres 4
+  c22 t   24.00 row   483 209 1 356 km/h (204 386) gas 0.97 brk 0.00 203  0.174 slip  16* yaw   1.38 | x F  0.68 R  5.46 | 211  0.676 | tyres 4
+  c21L1 t   23.08 row   482 209 1 298 km/h (204 386) gas 1.00 brk 0.00 203  0.066 slip  23  yaw  -1.09 | x F  0.62 R  5.50 | 211 -0.297 | tyres 4
+  c21L2 t  124.07 row   482 209 1 299 km/h (204 386) gas 1.00 brk 0.00 203  0.071 slip  23  yaw  -1.09 | x F  0.68 R  5.48 | 211 -0.296 | tyres 4
+  c21L3 t  225.08 row   482 209 1 299 km/h (204 386) gas 1.00 brk 0.00 203  0.071 slip  23  yaw  -1.10 | x F  0.68 R  5.48 | 211 -0.296 | tyres 4
+  c22 t   24.05 row   488 209 1 356 km/h (204 390) gas 0.98 brk 0.00 203  0.378 slip   6* yaw   3.44 | x F  1.42 R  8.22 | 211  1.000 | tyres 4
+  c21L1 t   23.14 row   487 209 1 300 km/h (204 389) gas 1.00 brk 0.00 203  0.071 slip  23  yaw  -0.97 | x F  0.69 R  0.40 | 211 -0.027 | tyres 4
+  c21L2 t  124.13 row   487 209 1 300 km/h (204 389) gas 1.00 brk 0.00 203  0.067 slip  22  yaw  -0.96 | x F  0.65 R  0.40 | 211 -0.027 | tyres 4
+  c21L3 t  225.14 row   487 209 1 300 km/h (204 389) gas 1.00 brk 0.00 203  0.069 slip  23  yaw  -0.98 | x F  0.67 R  0.40 | 211 -0.027 | tyres 4
+  c22 t   24.10 row   492 209 1 356 km/h (204 391) gas 0.98 brk 0.00 203  0.469 slip  10* yaw   4.31 | x F  1.78 R  1.82 | 211 -0.288 | tyres 4
+  c21L1 t   23.19 row   491 209 1 302 km/h (204 392) gas 1.00 brk 0.00 203  0.062 slip  22  yaw  -0.88 | x F  0.60 R  0.50 | 211  0.021 | tyres 4
+  c21L2 t  124.18 row   491 209 1 302 km/h (204 392) gas 1.00 brk 0.00 203  0.062 slip  21  yaw  -0.89 | x F  0.60 R  0.50 | 211  0.021 | tyres 4
+  c21L3 t  225.19 row   491 209 1 302 km/h (204 392) gas 1.00 brk 0.00 203  0.065 slip  22  yaw  -0.89 | x F  0.64 R  0.50 | 211  0.021 | tyres 4
+  c22 t   24.15 row   498 209 1 358 km/h (204 390) gas 0.99 brk 0.00 203  0.497 slip  29* yaw   6.44 | x F  1.80 R  2.86 | 211 -0.440 | tyres 4
+  c21L1 t   23.26 row   497 209 1 305 km/h (204 391) gas 1.00 brk 0.00 203  0.052 slip  20  yaw  -0.92 | x F  0.48 R  3.13 | 211 -0.171 | tyres 4
+  c21L2 t  124.25 row   497 209 1 305 km/h (204 391) gas 1.00 brk 0.00 203  0.054 slip  20  yaw  -0.91 | x F  0.51 R  3.08 | 211 -0.168 | tyres 4
+  c21L3 t  225.26 row   497 209 1 305 km/h (204 391) gas 1.00 brk 0.00 203  0.053 slip  20  yaw  -0.89 | x F  0.50 R  3.14 | 211 -0.171 | tyres 4
+  c22 t   24.20 row   502 209 1 358 km/h (204 394) gas 0.99 brk 0.00 203  0.522 slip  61* yaw  11.33 | x F  1.99 R  0.55 | 211 -0.156 | tyres 4
+  c21L1 t   23.31 row   501 209 1 307 km/h (204 392) gas 1.00 brk 0.00 203  0.059 slip  19  yaw  -1.02 | x F  0.55 R  3.39 | 211 -0.185 | tyres 4
+  c21L2 t  124.30 row   501 209 1 307 km/h (204 392) gas 1.00 brk 0.00 203  0.058 slip  19  yaw  -0.98 | x F  0.55 R  3.39 | 211 -0.185 | tyres 4
+  c21L3 t  225.31 row   501 209 1 307 km/h (204 392) gas 1.00 brk 0.00 203  0.059 slip  19  yaw  -0.98 | x F  0.56 R  3.39 | 211 -0.185 | tyres 4
+  c22 t   24.25 row   507 209 1 355 km/h (204 398) gas 0.99 brk 0.00 203  0.681 slip  76  yaw  12.23 | x F  3.45 R  0.88 | 211 -0.064 | tyres 2
+  c21L1 t   23.36 row   506 209 1 309 km/h (204 394) gas 1.00 brk 0.00 203  0.061 slip  18  yaw  -0.95 | x F  0.58 R  3.32 | 211 -0.181 | tyres 4
+  c21L2 t  124.35 row   506 209 1 309 km/h (204 394) gas 1.00 brk 0.00 203  0.061 slip  18  yaw  -0.95 | x F  0.58 R  3.30 | 211 -0.180 | tyres 4
+  c21L3 t  225.37 row   506 209 1 309 km/h (204 394) gas 1.00 brk 0.00 203  0.060 slip  18  yaw  -0.95 | x F  0.57 R  3.32 | 211 -0.181 | tyres 4
+  c22 t   24.30 row   512 209 1 334 km/h (204 400) gas 1.00 brk 0.00 203  0.863 slip  39  yaw   8.55 | x F  4.48 R  0.61 | 211  0.194 | tyres 2
+  c21L1 t   23.42 row   511 209 1 311 km/h (204 401) gas 1.00 brk 0.00 203  0.063 slip  17  yaw  -0.98 | x F  0.60 R  2.33 | 211  0.117 | tyres 4
+  c21L2 t  124.41 row   511 209 1 311 km/h (204 402) gas 1.00 brk 0.00 203  0.063 slip  16  yaw  -0.98 | x F  0.60 R  2.31 | 211  0.116 | tyres 4
+  c21L3 t  225.43 row   511 209 1 311 km/h (204 401) gas 1.00 brk 0.00 203  0.062 slip  17  yaw  -0.97 | x F  0.59 R  2.33 | 211  0.117 | tyres 4
+  c22 t   24.36 row   516 209 1 324 km/h (204 404) gas 1.00 brk 0.00 203  1.062 slip  19  yaw   5.05 | x F  5.09 R  0.57 | 211  0.158 | tyres 2
+  c21L1 t   23.47 row   515 209 1 312 km/h (204 405) gas 1.00 brk 0.00 203  0.061 slip  16  yaw  -1.07 | x F  0.57 R  2.64 | 211  0.133 | tyres 4
+  c21L2 t  124.46 row   515 209 1 313 km/h (204 405) gas 1.00 brk 0.00 203  0.063 slip  16  yaw  -1.08 | x F  0.59 R  2.66 | 211  0.134 | tyres 4
+  c21L3 t  225.47 row   515 209 1 313 km/h (204 405) gas 1.00 brk 0.00 203  0.066 slip  16  yaw  -1.07 | x F  0.63 R  2.64 | 211  0.133 | tyres 4
+  c22 t   24.41 row   520 209 1 321 km/h (204 405) gas 1.00 brk 0.00 203  1.108 slip   5  yaw   6.26 | x F  5.43 R  1.09 | 211  0.256 | tyres 1
+  c21L1 t   23.52 row   519 209 1 314 km/h (204 406) gas 1.00 brk 0.00 203  0.066 slip  16  yaw  -1.10 | x F  0.62 R  3.08 | 211  0.156 | tyres 4
+  c21L2 t  124.50 row   519 209 1 314 km/h (204 406) gas 1.00 brk 0.00 203  0.062 slip  16  yaw  -1.10 | x F  0.58 R  3.06 | 211  0.155 | tyres 4
+  c21L3 t  225.52 row   519 209 1 314 km/h (204 406) gas 1.00 brk 0.00 203  0.065 slip  16  yaw  -1.07 | x F  0.62 R  3.08 | 211  0.156 | tyres 4
+  c22 t   24.46 row   525 209 1 316 km/h (204 404) gas 1.00 brk 0.00 203  1.129 slip  18  yaw   8.74 | x F  5.75 R  1.32 | 211  0.322 | tyres 1
+  c21L1 t   23.57 row   524 209 1 316 km/h (204 405) gas 1.00 brk 0.00 203  0.061 slip  15  yaw  -1.13 | x F  0.56 R  0.73 | 211  0.032 | tyres 4
+  c21L2 t  124.56 row   524 209 1 317 km/h (204 405) gas 1.00 brk 0.00 203  0.059 slip  15  yaw  -1.08 | x F  0.55 R  0.73 | 211  0.032 | tyres 4
+  c21L3 t  225.57 row   524 209 1 317 km/h (204 405) gas 1.00 brk 0.00 203  0.061 slip  15  yaw  -1.09 | x F  0.57 R  0.73 | 211  0.032 | tyres 4
+  c22 t   24.51 row   529 209 1 311 km/h (204 403) gas 1.00 brk 0.00 203  1.136 slip  48  yaw  10.51 | x F  5.66 R  0.91 | 211  0.237 | tyres 1
+  c21L1 t   23.62 row   528 209 1 318 km/h (204 403) gas 1.00 brk 0.00 203  0.062 slip  15  yaw  -1.16 | x F  0.57 R  0.41 | 211  0.015 | tyres 4
+  c21L2 t  124.61 row   528 209 1 319 km/h (204 403) gas 1.00 brk 0.00 203  0.059 slip  15  yaw  -1.13 | x F  0.54 R  0.41 | 211  0.015 | tyres 4
+  c21L3 t  225.62 row   528 209 1 319 km/h (204 403) gas 1.00 brk 0.00 203  0.060 slip  15  yaw  -1.13 | x F  0.55 R  0.41 | 211  0.015 | tyres 4
+  c22 t   24.56 row   533 209 1 310 km/h (204 402) gas 1.00 brk 0.00 203  1.132 slip  79  yaw  10.00 | x F  4.95 R  3.29 | 211  0.508 | tyres 0
+  c21L1 t   23.66 row   532 209 1 320 km/h (204 402) gas 1.00 brk 0.00 203  0.060 slip  15  yaw  -1.16 | x F  0.55 R  0.02 | 211 -0.006 | tyres 4
+  c21L2 t  124.65 row   532 209 1 321 km/h (204 402) gas 1.00 brk 0.00 203  0.058 slip  15  yaw  -1.19 | x F  0.53 R  0.02 | 211 -0.008 | tyres 4
+  c21L3 t  225.66 row   532 209 1 321 km/h (204 402) gas 1.00 brk 0.00 203  0.058 slip  15  yaw  -1.21 | x F  0.52 R  0.04 | 211 -0.009 | tyres 4
+  c22 t   24.61 row   537 209 1 310 km/h (204 405) gas 1.00 brk 0.00 203  1.124 slip  75* yaw   8.36 | x F  4.32 R  4.27 | 211  0.592 | tyres 0
+  c21L1 t   23.71 row   536 209 1 322 km/h (204 404) gas 1.00 brk 0.00 203  0.060 slip  15  yaw  -1.24 | x F  0.54 R  0.30 | 211 -0.023 | tyres 4
+  c21L2 t  124.70 row   536 209 1 323 km/h (204 405) gas 1.00 brk 0.00 203  0.057 slip  15  yaw  -1.24 | x F  0.51 R  0.34 | 211 -0.025 | tyres 4
+  c21L3 t  225.71 row   536 209 1 323 km/h (204 404) gas 1.00 brk 0.00 203  0.059 slip  15  yaw  -1.26 | x F  0.53 R  0.30 | 211 -0.023 | tyres 4
+  c22 t   24.66 row   540 209 1 309 km/h (204 405) gas 1.00 brk 0.00 203  1.127 slip  55* yaw   7.23 | x F  4.05 R  4.96 | 211  0.662 | tyres 0
+  c21L1 t   23.74 row   539 209 1 324 km/h (204 405) gas 1.00 brk 0.00 203  0.067 slip  15  yaw  -1.29 | x F  0.62 R  3.15 | 211  0.159 | tyres 4
+  c21L2 t  124.73 row   539 209 1 324 km/h (204 405) gas 1.00 brk 0.00 203  0.066 slip  15  yaw  -1.27 | x F  0.61 R  3.15 | 211  0.159 | tyres 4
+  c21L3 t  225.74 row   539 209 1 324 km/h (204 405) gas 1.00 brk 0.00 203  0.068 slip  15  yaw  -1.29 | x F  0.63 R  3.15 | 211  0.159 | tyres 4
+  c22 t   24.71 row   544 209 1 308 km/h (204 403) gas 1.00 brk 0.00 203  1.137 slip  34* yaw   7.18 | x F  3.87 R  5.61 | 211  0.727 | tyres 0
+  c21L1 t   23.79 row   543 209 1 326 km/h (204 404) gas 1.00 brk 0.00 203  0.067 slip  15  yaw  -1.27 | x F  0.62 R  2.89 | 211  0.145 | tyres 4
+  c21L2 t  124.78 row   543 209 1 326 km/h (204 404) gas 1.00 brk 0.00 203  0.065 slip  15  yaw  -1.27 | x F  0.60 R  2.87 | 211  0.144 | tyres 4
+  c21L3 t  225.79 row   543 209 1 326 km/h (204 404) gas 1.00 brk 0.00 203  0.068 slip  16  yaw  -1.26 | x F  0.63 R  2.87 | 211  0.144 | tyres 4
+  c22 t   24.76 row   548 209 1 308 km/h (204 402) gas 1.00 brk 0.00 203  1.128 slip  14* yaw   7.80 | x F  3.65 R  6.06 | 211  0.763 | tyres 0
+  c21L1 t   23.83 row   547 209 1 328 km/h (204 403) gas 1.00 brk 0.00 203  0.066 slip  16  yaw  -1.23 | x F  0.61 R  2.88 | 211  0.145 | tyres 4
+  c21L2 t  124.82 row   547 209 1 328 km/h (204 403) gas 1.00 brk 0.00 203  0.063 slip  16  yaw  -1.23 | x F  0.58 R  2.90 | 211  0.146 | tyres 4
+  c21L3 t  225.83 row   547 209 1 328 km/h (204 403) gas 1.00 brk 0.00 203  0.064 slip  16  yaw  -1.21 | x F  0.60 R  2.90 | 211  0.146 | tyres 4
+  c22 t   24.81 row   551 209 1 307 km/h (204 402) gas 1.00 brk 0.00 203  1.172 slip  11* yaw   8.88 | x F  3.76 R  6.05 | 211  0.733 | tyres 0
+  c21L1 t   23.87 row   550 209 1 329 km/h (204 402) gas 1.00 brk 0.00 203  0.063 slip  16  yaw  -1.18 | x F  0.59 R  0.37 | 211  0.013 | tyres 4
+  c21L2 t  124.86 row   550 209 1 329 km/h (204 402) gas 1.00 brk 0.00 203  0.065 slip  16  yaw  -1.18 | x F  0.61 R  0.37 | 211  0.013 | tyres 4
+  c21L3 t  225.87 row   550 209 1 329 km/h (204 402) gas 1.00 brk 0.00 203  0.067 slip  16  yaw  -1.17 | x F  0.63 R  0.35 | 211  0.012 | tyres 4
+  c22 t   24.86 row   555 209 1 306 km/h (204 405) gas 1.00 brk 0.00 203  1.282 slip  39* yaw   9.50 | x F  4.41 R  5.85 | 211  0.715 | tyres 0
+  c21L1 t   23.91 row   554 209 1 331 km/h (204 404) gas 1.00 brk 0.00 203  0.064 slip  16  yaw  -1.16 | x F  0.60 R  0.77 | 211  0.034 | tyres 4
+  c21L2 t  124.90 row   554 209 1 331 km/h (204 404) gas 1.00 brk 0.00 203  0.065 slip  16  yaw  -1.16 | x F  0.61 R  0.77 | 211  0.034 | tyres 4
+  c21L3 t  225.91 row   554 209 1 331 km/h (204 404) gas 1.00 brk 0.00 203  0.066 slip  16  yaw  -1.17 | x F  0.62 R  0.75 | 211  0.033 | tyres 4
+  c22 t   24.91 row   557 209 1 306 km/h (204 407) gas 1.00 brk 0.00 203 -1.723 slip  67* yaw   8.72 | x F  7.34 R  1.77 | 211  0.188 | tyres 0
+  c21L1 t   23.93 row   556 209 1 332 km/h (204 405) gas 1.00 brk 0.00 203  0.057 slip  16  yaw  -1.16 | x F  0.52 R  2.60 | 211 -0.144 | tyres 4
+  c21L2 t  124.92 row   556 209 1 332 km/h (204 405) gas 1.00 brk 0.00 203  0.057 slip  16  yaw  -1.15 | x F  0.52 R  2.61 | 211 -0.144 | tyres 4
+  c21L3 t  225.93 row   556 209 1 332 km/h (204 405) gas 1.00 brk 0.00 203  0.061 slip  16  yaw  -1.18 | x F  0.57 R  2.64 | 211 -0.146 | tyres 4
+  c22 t   24.96 row   560 209 1 305 km/h (204 409) gas 1.00 brk 0.00 203 -1.177 slip  89  yaw   7.72 | x F  4.75 R  0.81 | 211  0.123 | tyres 0
+  c21L1 t   23.96 row   559 209 1 333 km/h (204 408) gas 1.00 brk 0.00 203  0.057 slip  16  yaw  -1.13 | x F  0.53 R  2.17 | 211  0.108 | tyres 4
+  c21L2 t  124.95 row   559 209 1 333 km/h (204 408) gas 1.00 brk 0.00 203  0.063 slip  16  yaw  -1.12 | x F  0.60 R  2.19 | 211  0.109 | tyres 4
+  c21L3 t  225.97 row   559 209 1 333 km/h (204 408) gas 1.00 brk 0.00 203  0.060 slip  16  yaw  -1.12 | x F  0.56 R  2.15 | 211  0.107 | tyres 4
+  c22 t   25.02 row   563 209 1 305 km/h (204 411) gas 1.00 brk 0.00 203 -1.138 slip  68  yaw   7.27 | x F  4.31 R  0.64 | 211  0.153 | tyres 0
+  c21L1 t   24.00 row   562 209 1 334 km/h (204 410) gas 1.00 brk 0.00 203  0.064 slip  16  yaw  -1.09 | x F  0.61 R  0.93 | 211  0.043 | tyres 4
+  c21L2 t  124.98 row   562 209 1 334 km/h (204 410) gas 1.00 brk 0.00 203  0.065 slip  16  yaw  -1.10 | x F  0.62 R  0.91 | 211  0.042 | tyres 4
+  c21L3 t  226.00 row   562 209 1 334 km/h (204 410) gas 1.00 brk 0.00 203  0.062 slip  16  yaw  -1.10 | x F  0.59 R  0.95 | 211  0.044 | tyres 4
+  c22 t   25.07 row   565 209 1 305 km/h (204 413) gas 1.00 brk 0.00 203 -1.126 slip  47  yaw   7.32 | x F  4.01 R  0.08 | 211  0.089 | tyres 0
+  c21L1 t   24.02 row   564 209 1 335 km/h (204 412) gas 1.00 brk 0.00 203  0.056 slip  16  yaw  -1.12 | x F  0.52 R  3.03 | 211 -0.166 | tyres 4
+  c21L2 t  125.01 row   564 209 1 335 km/h (204 412) gas 1.00 brk 0.00 203  0.056 slip  16  yaw  -1.12 | x F  0.52 R  3.05 | 211 -0.167 | tyres 4
+  c21L3 t  226.02 row   564 209 1 335 km/h (204 412) gas 1.00 brk 0.00 203  0.056 slip  16  yaw  -1.12 | x F  0.52 R  3.06 | 211 -0.168 | tyres 4
+  c22 t   25.12 row   568 209 1 305 km/h (204 415) gas 1.00 brk 0.00 203 -1.164 slip  25  yaw   8.58 | x F  3.83 R  0.95 | 211  0.010 | tyres 0
+  c21L1 t   24.05 row   567 209 1 336 km/h (204 413) gas 1.00 brk 0.00 203  0.056 slip  16  yaw  -1.15 | x F  0.51 R  2.04 | 211  0.101 | tyres 4
+  c21L2 t  125.04 row   567 209 1 336 km/h (204 413) gas 1.00 brk 0.00 203  0.058 slip  16  yaw  -1.14 | x F  0.54 R  2.07 | 211  0.103 | tyres 4
+  c21L3 t  226.05 row   567 209 1 336 km/h (204 414) gas 1.00 brk 0.00 203  0.055 slip  16  yaw  -1.16 | x F  0.50 R  2.04 | 211  0.101 | tyres 4
+  c22 t   25.17 row   570 209 1 305 km/h (204 416) gas 1.00 brk 0.00 203 -1.140 slip   1  yaw  11.88 | x F  3.18 R  1.73 | 211 -0.047 | tyres 0
+  c21L1 t   24.07 row   569 209 1 337 km/h (204 415) gas 1.00 brk 0.00 203  0.056 slip  16  yaw  -1.16 | x F  0.51 R  3.65 | 211 -0.199 | tyres 4
+  c21L2 t  125.06 row   569 209 1 337 km/h (204 415) gas 1.00 brk 0.00 203  0.056 slip  16  yaw  -1.16 | x F  0.51 R  3.65 | 211 -0.199 | tyres 4
+  c21L3 t  226.07 row   569 209 1 337 km/h (204 415) gas 1.00 brk 0.00 203  0.058 slip  16  yaw  -1.12 | x F  0.54 R  3.65 | 211 -0.199 | tyres 4
+  c22 t   25.22 row   572 209 1 157 km/h (204 418) gas 1.00 brk 0.00 203 -1.115 slip  75  yaw  18.70 | x F  1.14 R  2.80 | 211 -0.617 | tyres 2
+  c21L1 t   24.09 row   571 209 1 337 km/h (204 417) gas 1.00 brk 0.00 203  0.055 slip  15  yaw  -1.14 | x F  0.50 R  1.86 | 211  0.092 | tyres 4
+  c21L2 t  125.08 row   571 209 1 338 km/h (204 417) gas 1.00 brk 0.00 203  0.053 slip  15  yaw  -1.14 | x F  0.48 R  1.83 | 211  0.090 | tyres 4
+  c21L3 t  226.09 row   571 209 1 338 km/h (204 417) gas 1.00 brk 0.00 203  0.053 slip  15  yaw  -1.14 | x F  0.48 R  1.81 | 211  0.089 | tyres 4
+  c22 t   25.27 row   574 209 1 153 km/h (204 418) gas 1.00 brk 0.00 203 -1.010 slip  43* yaw  18.43 | x F  7.08 R  0.15 | 211 -0.665 | tyres 0
+  c21L1 t   24.11 row   573 209 1 338 km/h (204 418) gas 1.00 brk 0.00 203  0.055 slip  15  yaw  -1.08 | x F  0.51 R  3.18 | 211 -0.174 | tyres 4
+  c21L2 t  125.10 row   573 209 1 338 km/h (204 418) gas 1.00 brk 0.00 203  0.056 slip  15  yaw  -1.08 | x F  0.52 R  3.18 | 211 -0.174 | tyres 4
+  c21L3 t  226.12 row   573 209 1 338 km/h (204 418) gas 1.00 brk 0.00 203  0.057 slip  15  yaw  -1.08 | x F  0.53 R  3.20 | 211 -0.175 | tyres 4
+  c22 t   25.32 row   576 209 1 153 km/h (204 418) gas 1.00 brk 0.00 203  1.038 slip   2* yaw  11.11 | x F  0.47 R  0.07 | 211 -0.723 | tyres 0
+  c21L1 t   24.14 row   575 209 1 339 km/h (204 420) gas 1.00 brk 0.00 203  0.051 slip  15  yaw  -1.05 | x F  0.47 R  1.29 | 211  0.062 | tyres 4
+  c21L2 t  125.13 row   575 209 1 339 km/h (204 420) gas 1.00 brk 0.00 203  0.052 slip  15  yaw  -1.03 | x F  0.48 R  1.26 | 211  0.061 | tyres 4
+  c21L3 t  226.14 row   575 209 1 339 km/h (204 420) gas 1.00 brk 0.00 203  0.053 slip  15  yaw  -1.04 | x F  0.49 R  1.30 | 211  0.063 | tyres 4
+  c22 t   25.37 row   576 209 1 153 km/h (204 420) gas 1.00 brk 0.00 203  1.111 slip  23* yaw   8.44 | x F  0.62 R  3.71 | 211  0.478 | tyres 0
+  c21L1 t   24.14 row   575 209 1 339 km/h (204 420) gas 1.00 brk 0.00 203  0.051 slip  15  yaw  -1.05 | x F  0.47 R  1.29 | 211  0.062 | tyres 4
+  c21L2 t  125.13 row   575 209 1 339 km/h (204 420) gas 1.00 brk 0.00 203  0.052 slip  15  yaw  -1.03 | x F  0.48 R  1.26 | 211  0.061 | tyres 4
+  c21L3 t  226.14 row   575 209 1 339 km/h (204 420) gas 1.00 brk 0.00 203  0.053 slip  15  yaw  -1.04 | x F  0.49 R  1.30 | 211  0.063 | tyres 4
+  c22 t   25.42 row   578 209 1 154 km/h (204 419) gas 1.00 brk 0.00 203 -0.718 slip  49* yaw  12.28 | x F  2.86 R  3.62 | 211  0.219 | tyres 0
+  c21L1 t   24.16 row   577 209 1 340 km/h (204 418) gas 1.00 brk 0.00 203  0.056 slip  15  yaw  -0.99 | x F  0.53 R  2.95 | 211 -0.161 | tyres 4
+  c21L2 t  125.15 row   577 209 1 340 km/h (204 418) gas 1.00 brk 0.00 203  0.054 slip  15  yaw  -1.01 | x F  0.51 R  2.96 | 211 -0.162 | tyres 4
+  c21L3 t  226.16 row   577 209 1 340 km/h (204 418) gas 1.00 brk 0.00 203  0.059 slip  15  yaw  -1.00 | x F  0.56 R  2.96 | 211 -0.162 | tyres 4
+  c22 t   25.47 row   580 209 1 155 km/h (204 420) gas 1.00 brk 0.00 203 -0.961 slip  83  yaw  18.74 | x F  1.66 R  3.56 | 211 -0.446 | tyres 0
+  c21L1 t   24.18 row   579 209 1 341 km/h (204 420) gas 1.00 brk 0.00 203  0.055 slip  15  yaw  -1.02 | x F  0.52 R  1.45 | 211  0.071 | tyres 4
+  c21L2 t  125.17 row   579 209 1 341 km/h (204 421) gas 1.00 brk 0.00 203  0.056 slip  15  yaw  -1.01 | x F  0.53 R  1.45 | 211  0.071 | tyres 4
+  c21L3 t  226.18 row   579 209 1 341 km/h (204 420) gas 1.00 brk 0.00 203  0.053 slip  15  yaw  -1.01 | x F  0.50 R  1.45 | 211  0.071 | tyres 4
+  c22 t   25.52 row   580 209 1 156 km/h (204 419) gas 1.00 brk 0.00 203 -1.075 slip  23  yaw  15.87 | x F  0.40 R  4.15 | 211 -0.059 | tyres 0
+  c21L1 t   24.18 row   579 209 1 341 km/h (204 420) gas 1.00 brk 0.00 203  0.055 slip  15  yaw  -1.02 | x F  0.52 R  1.45 | 211  0.071 | tyres 4
+  c21L2 t  125.17 row   579 209 1 341 km/h (204 421) gas 1.00 brk 0.00 203  0.056 slip  15  yaw  -1.01 | x F  0.53 R  1.45 | 211  0.071 | tyres 4
+  c21L3 t  226.18 row   579 209 1 341 km/h (204 420) gas 1.00 brk 0.00 203  0.053 slip  15  yaw  -1.01 | x F  0.50 R  1.45 | 211  0.071 | tyres 4
+  c22 t   25.58 row   582 209 1 157 km/h (204 419) gas 1.00 brk 0.00 203 -1.098 slip   9  yaw   9.61 | x F  0.01 R  2.00 | 211  0.010 | tyres 0
+  c21L1 t   24.20 row   581 209 1 342 km/h (204 418) gas 1.00 brk 0.00 203  0.059 slip  15  yaw  -0.99 | x F  0.57 R  2.53 | 211 -0.139 | tyres 4
+  c21L2 t  125.19 row   581 209 1 342 km/h (204 418) gas 1.00 brk 0.00 203  0.059 slip  15  yaw  -1.02 | x F  0.56 R  2.55 | 211 -0.140 | tyres 4
+  c21L3 t  226.20 row   581 209 1 341 km/h (204 419) gas 1.00 brk 0.00 203  0.054 slip  15  yaw  -1.00 | x F  0.51 R  2.55 | 211 -0.140 | tyres 4
+  c22 t   25.63 row   583 209 1 158 km/h (204 418) gas 1.00 brk 0.00 203 -1.223 slip  33  yaw   9.06 | x F  0.43 R  1.00 | 211  0.137 | tyres 0
+  c21L1 t   24.21 row   582 209 1 342 km/h (204 421) gas 1.00 brk 0.00 203  0.057 slip  14  yaw  -1.01 | x F  0.54 R  2.36 | 211  0.119 | tyres 4
+  c21L2 t  125.20 row   582 209 1 342 km/h (204 421) gas 1.00 brk 0.00 203  0.058 slip  14  yaw  -1.03 | x F  0.55 R  2.34 | 211  0.118 | tyres 4
+  c21L3 t  226.21 row   582 209 1 342 km/h (204 421) gas 1.00 brk 0.00 203  0.061 slip  14  yaw  -1.01 | x F  0.59 R  2.36 | 211  0.119 | tyres 4
+  c22 t   25.68 row   584 209 1 158 km/h (204 418) gas 1.00 brk 0.00 203  0.723 slip  64  yaw  14.81 | x F  4.47 R  2.48 | 211  1.000 | tyres 0
+  c21L1 t   24.22 row   583 209 1 342 km/h (204 420) gas 1.00 brk 0.00 203  0.056 slip  14  yaw  -1.06 | x F  0.52 R  1.55 | 211  0.076 | tyres 4
+  c21L2 t  125.21 row   583 209 1 342 km/h (204 420) gas 1.00 brk 0.00 203  0.057 slip  14  yaw  -1.05 | x F  0.54 R  1.55 | 211  0.076 | tyres 4
+  c21L3 t  226.22 row   583 209 1 342 km/h (204 420) gas 1.00 brk 0.00 203  0.054 slip  14  yaw  -1.07 | x F  0.50 R  1.51 | 211  0.074 | tyres 4
+  c22 t   25.73 row   585 209 1 157 km/h (204 420) gas 1.00 brk 0.00 203  1.070 slip  60* yaw  18.41 | x F  2.40 R  3.94 | 211  0.753 | tyres 0
+  c21L1 t   24.23 row   584 209 1 343 km/h (204 419) gas 1.00 brk 0.00 203  0.056 slip  14  yaw  -1.06 | x F  0.52 R  3.15 | 211 -0.172 | tyres 4
+  c21L2 t  125.22 row   584 209 1 343 km/h (204 419) gas 1.00 brk 0.00 203  0.055 slip  14  yaw  -1.06 | x F  0.51 R  3.19 | 211 -0.174 | tyres 4
+  c21L3 t  226.23 row   584 209 1 343 km/h (204 419) gas 1.00 brk 0.00 203  0.056 slip  14  yaw  -1.07 | x F  0.52 R  3.15 | 211 -0.172 | tyres 4
+  c22 t   25.78 row   587 209 1 157 km/h (204 418) gas 1.00 brk 0.00 203  1.122 slip   8* yaw  13.04 | x F  0.69 R  5.18 | 211  0.728 | tyres 0
+  c21L1 t   24.25 row   586 209 1 344 km/h (204 420) gas 1.00 brk 0.00 203  0.057 slip  14  yaw  -1.04 | x F  0.54 R  2.46 | 211  0.124 | tyres 4
+  c21L2 t  125.24 row   586 209 1 344 km/h (204 421) gas 1.00 brk 0.00 203  0.057 slip  14  yaw  -1.05 | x F  0.54 R  2.44 | 211  0.123 | tyres 4
+  c21L3 t  226.25 row   586 209 1 344 km/h (204 421) gas 1.00 brk 0.00 203  0.061 slip  14  yaw  -1.06 | x F  0.58 R  2.42 | 211  0.122 | tyres 4

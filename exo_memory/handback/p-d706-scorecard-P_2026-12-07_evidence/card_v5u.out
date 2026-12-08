@@ -1,0 +1,18 @@
+# card706 (pane P, D706): v5u/rec; profile 10534 rows, jumps (air rows) 688-797, 2399-2550, 5808-5904, 6674-6753, 10164-10236
+# record: 79 columns, 28581 car-1 A frames after the start (t 10.35-64.03); slip ratios recorded
+end	stalled at t 64.03
+laps completed	0
+best lap s	na (no lap)
+lap 2 s	na
+distance before first off, m	781 (row 10368 -> row 615; all four unloaded 3.47 s, 302.9 km/h)
+distance reached on the first pass, m	781 (row 615)
+put-backs	0
+stalls after the start, collision events	1, 131
+worst slide |beta|, first pass	6.1 deg at row 63
+front lock frames (a loaded front, sr <= -0.30), first pass	7 of 7037
+jump passes	0
+profile jumps passed with no flight read	none
+profile jumps not reached on the first pass	688-797, 2399-2550, 5808-5904, 6674-6753, 10164-10236
+section (1000 rows)	offH peak m | median km/h against the profile (ground frames), first pass before the first off
+  s0 rows 0-999	5.6 | -441.8 (5201 frames)
+  s10 rows 10000-10533	0.3 | -346.9 (2103 frames)

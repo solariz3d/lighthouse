@@ -1,0 +1,7 @@
+AI car 1: 74307 frames; his: 4 laps, 23725 frames
+20-80 km/h | full-gas accel median: AI NaN (0), his NaN (0) | lateral p50/p95: AI 1.6/2.3 (56), his NaN/NaN (0)
+80-150 km/h | full-gas accel median: AI NaN (0), his NaN (0) | lateral p50/p95: AI 5.8/8.6 (177), his NaN/NaN (0)
+150-250 km/h | full-gas accel median: AI 9.2 (3251), his 6.0 (544) | lateral p50/p95: AI 72.7/113.5 (8121), his 65.3/86.1 (749)
+250-320 km/h | full-gas accel median: AI 15.2 (10860), his 13.2 (3355) | lateral p50/p95: AI 65.6/122.9 (22408), his 64.0/113.3 (5032)
+320-400 km/h | full-gas accel median: AI 17.7 (10269), his 14.8 (5832) | lateral p50/p95: AI 44.9/156.8 (21512), his 52.3/114.4 (8149)
+400-500 km/h | full-gas accel median: AI 13.8 (5023), his 11.3 (5826) | lateral p50/p95: AI 29.6/165.3 (12014), his 36.1/108.9 (7429)

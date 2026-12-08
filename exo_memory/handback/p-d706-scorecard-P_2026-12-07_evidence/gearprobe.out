@@ -1,0 +1,4 @@
+all: gears 6:13671; accel out 402 by band 450:76 500:103 550:78 600:80 650:65, gas med 1, air 0, rows 8047-9612; brake out 285 by band 200:57 250:58 300:56 350:46 400:34 450:24 500:10, brake med 0.13, gas med 0.60
+ped: gears 6:13616; accel out 328 by band 450:5 500:103 550:79 600:79 650:62, gas med 1, air 0, rows 8047-9609; brake out 304 by band 200:60 250:61 300:53 350:46 400:34 450:24 500:14 550:7 600:5, brake med 0.14, gas med 0.66
+drv: gears 6:13739; accel out 0 by band , gas med -, air 0, ; brake out 118 by band 200:71 250:17 450:11 500:7 550:6 600:6, brake med 0.01, gas med 0.27
+c21: gears 6:13627; accel out 0 by band , gas med -, air 0, ; brake out 105 by band 200:86 250:17 500:2, brake med 0.01, gas med 0.24

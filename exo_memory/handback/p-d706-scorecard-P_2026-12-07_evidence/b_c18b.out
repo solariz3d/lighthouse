@@ -1,0 +1,30 @@
+110384 frames of car 1; top row 5502
+pass  t cross   t touch   td row    m past  CG over top m  path-deck  pitch-deck  km/h td
+   1   144.376   144.443   5510.4      8.4          0.42      -1.87       -6.21    452.9
+   2   224.360   224.403   5507.7      5.7          0.33      -1.40       -5.50    454.5
+110384 frames of car 1; top row 5502; heading at touchdown + 0.75 s
+pass  t touch   t read    row     heading off line  |off|
+   1   144.443   145.193   5606.3           36.4       36.4
+   2   224.403   225.153   5604.0           36.8       36.8
+110384 frames of car 1; top row 5502; window +0.2 .. +2 s; table road_10_10b_11.json (662 bins)
+pass  t touch   frames  no bin  max|roll-road|  at +s   max|roll|  at +s
+   1   144.443    1079     190          198.8    2.00      165.9    2.00
+   2   224.403     860     221          111.9    1.58       97.8    1.58
+110384 frames of car 1; top row 5502; touches from -0.5 to +3.5 s; row 7 window +0.2 .. +2 s
+pass 1: touchdown  144.443 s; 6 touches; in the window 0; row 7 green
+   +   0.088 .. +   0.091 s     0.003 s    2 frames  all four off on   0  row  5521.5  coll peak    0.046
+   +   0.095 .. +   0.097 s     0.002 s    2 frames  all four off on   0  row  5522.4  coll peak    0.034
+   +   0.101 .. +   0.103 s     0.002 s    2 frames  all four off on   0  row  5523.1  coll peak    0.023
+   +   0.108 .. +   0.110 s     0.002 s    2 frames  all four off on   0  row  5523.9  coll peak    0.025
+   +   0.114 .. +   0.115 s     0.001 s    2 frames  all four off on   0  row  5524.7  coll peak    0.009
+   +   0.119 .. +   0.119 s     0.000 s    1 frames  all four off on   0  row  5525.4  coll peak    0.009
+pass 2: touchdown  224.403 s; 5 touches; in the window 0; row 7 green
+   +   0.091 .. +   0.093 s     0.002 s    2 frames  all four off on   0  row  5519.1  coll peak    0.044
+   +   0.097 .. +   0.099 s     0.002 s    2 frames  all four off on   0  row  5519.9  coll peak    0.027
+   +   0.103 .. +   0.105 s     0.002 s    2 frames  all four off on   0  row  5520.7  coll peak    0.019
+   +   0.110 .. +   0.115 s     0.005 s    3 frames  all four off on   0  row  5521.5  coll peak    0.023
+   +   0.119 .. +   0.121 s     0.002 s    2 frames  all four off on   0  row  5522.6  coll peak    0.010
+110384 frames of car 1; top row 5502
+pass  t touch   row4 lk-only  row4 lk+droop  frames in window  row6 km/h at +1.5 s
+   1   144.443           563            546              1079                364.5
+   2   224.403           322            304               860                365.3

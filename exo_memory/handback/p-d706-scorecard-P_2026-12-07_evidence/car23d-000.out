@@ -1,0 +1,36 @@
+
+== car23d-000, whole record (mode 1): ground frames at 150+ km/h 70.1 s, at |beta| 20+ 0.0 s; median speed 283 km/h; the column's yaw sign -
+  R1 |beta| by |course rate|: 0-10 deg/s 0.5 deg (37.0 s); 10-20 deg/s 3.3 deg (6.2 s); 20-40 deg/s 5.6 deg (11.6 s); 40-60 deg/s 11.1 deg (14.0 s); 60-90 deg/s 11.5 deg (1.3 s); 90- deg/s - deg (0.0 s)
+  R2 yaw per column, grip |beta|<15: 150-250 km/h - deg/s per unit (0.0 s); 250-350 km/h 334.2 deg/s per unit (23.8 s); 350- km/h - deg/s per unit (0.0 s)
+  R2 yaw per column, slide |beta| 20-65: 150-250 km/h - deg/s per unit (0.0 s); 250-350 km/h - deg/s per unit (0.0 s); 350- km/h - deg/s per unit (0.0 s)
+  R4 wheel angle toward the travel, front / rear (deg), by |beta|: 0-10 deg 0.0 / 0.0 (52.5 s); 10-20 deg 0.0 / 0.0 (17.6 s); 20-30 deg - / - (0.0 s); 30-45 deg - / - (0.0 s); 45-65 deg - / - (0.0 s); median |front wheel| on all ground frames 0.00
+  R3 d|beta|/dt at |beta| 20-65 (deg/s, seconds): pedal | full lock in | part in | near zero | counter | all
+    brake/downshift | - | - | - | - | -
+    lift | - | - | - | - | -
+    part gas | - | - | - | - | -
+    full gas | - | - | - | - | -
+  pedal time at |beta| 20-65: brake/downshift 0.0 s; lift 0.0 s; part gas 0.0 s; full gas 0.0 s; median gear -
+
+== car23d-000, C's section 1: ground frames at 150+ km/h 35.2 s, at |beta| 20+ 0.0 s; median speed 239 km/h; the column's yaw sign -
+  R1 |beta| by |course rate|: 0-10 deg/s 0.5 deg (35.2 s); 10-20 deg/s - deg (0.0 s); 20-40 deg/s - deg (0.0 s); 40-60 deg/s - deg (0.0 s); 60-90 deg/s - deg (0.0 s); 90- deg/s - deg (0.0 s)
+  R2 yaw per column, grip |beta|<15: 150-250 km/h - deg/s per unit (0.0 s); 250-350 km/h - deg/s per unit (0.0 s); 350- km/h - deg/s per unit (0.0 s)
+  R2 yaw per column, slide |beta| 20-65: 150-250 km/h - deg/s per unit (0.0 s); 250-350 km/h - deg/s per unit (0.0 s); 350- km/h - deg/s per unit (0.0 s)
+  R4 wheel angle toward the travel, front / rear (deg), by |beta|: 0-10 deg 0.0 / 0.0 (35.2 s); 10-20 deg - / - (0.0 s); 20-30 deg - / - (0.0 s); 30-45 deg - / - (0.0 s); 45-65 deg - / - (0.0 s); median |front wheel| on all ground frames 0.00
+  R3 d|beta|/dt at |beta| 20-65 (deg/s, seconds): pedal | full lock in | part in | near zero | counter | all
+    brake/downshift | - | - | - | - | -
+    lift | - | - | - | - | -
+    part gas | - | - | - | - | -
+    full gas | - | - | - | - | -
+  pedal time at |beta| 20-65: brake/downshift 0.0 s; lift 0.0 s; part gas 0.0 s; full gas 0.0 s; median gear -
+
+== car23d-000, C's section 2: ground frames at 150+ km/h 34.9 s, at |beta| 20+ 0.0 s; median speed 292 km/h; the column's yaw sign -
+  R1 |beta| by |course rate|: 0-10 deg/s 2.1 deg (1.8 s); 10-20 deg/s 3.3 deg (6.2 s); 20-40 deg/s 5.6 deg (11.6 s); 40-60 deg/s 11.1 deg (14.0 s); 60-90 deg/s 11.5 deg (1.3 s); 90- deg/s - deg (0.0 s)
+  R2 yaw per column, grip |beta|<15: 150-250 km/h - deg/s per unit (0.0 s); 250-350 km/h 334.2 deg/s per unit (23.8 s); 350- km/h - deg/s per unit (0.0 s)
+  R2 yaw per column, slide |beta| 20-65: 150-250 km/h - deg/s per unit (0.0 s); 250-350 km/h - deg/s per unit (0.0 s); 350- km/h - deg/s per unit (0.0 s)
+  R4 wheel angle toward the travel, front / rear (deg), by |beta|: 0-10 deg 0.0 / 0.0 (17.3 s); 10-20 deg 0.0 / 0.0 (17.6 s); 20-30 deg - / - (0.0 s); 30-45 deg - / - (0.0 s); 45-65 deg - / - (0.0 s); median |front wheel| on all ground frames 0.01
+  R3 d|beta|/dt at |beta| 20-65 (deg/s, seconds): pedal | full lock in | part in | near zero | counter | all
+    brake/downshift | - | - | - | - | -
+    lift | - | - | - | - | -
+    part gas | - | - | - | - | -
+    full gas | - | - | - | - | -
+  pedal time at |beta| 20-65: brake/downshift 0.0 s; lift 0.0 s; part gas 0.0 s; full gas 0.0 s; median gear -

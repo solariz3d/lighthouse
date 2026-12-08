@@ -1,0 +1,37 @@
+car 0: 27502 A frames, t 0.000-115.023
+
+(1) the plant: rate per unit column on grip frames (all four loaded, |slip| < 15, 209 1 or 6), best lag
+  20-80 km/h, yaw rate   : 4479 frames; best lag 0.42 s, K -1.36 rad/s per unit (corr -0.70); K_HAT -2.0
+  20-80 km/h, course rate: 4479 frames; best lag 0.26 s, K -0.33 rad/s per unit (corr -0.34); K_HAT -2.0
+  80-150 km/h, yaw rate   : 479 frames; best lag 0.18 s, K -1.87 rad/s per unit (corr -0.80); K_HAT -2.0
+  80-150 km/h, course rate: 479 frames; best lag 0.60 s, K -1.01 rad/s per unit (corr -0.86); K_HAT -2.0
+  150-250 km/h, yaw rate   : 332 frames; best lag 0.02 s, K -3.28 rad/s per unit (corr -0.85); K_HAT -2.0
+  150-250 km/h, course rate: 332 frames; best lag 0.42 s, K -1.43 rad/s per unit (corr -0.69); K_HAT -2.0
+  250-320 km/h, yaw rate   : 77 frames; best lag 0.12 s, K -7.31 rad/s per unit (corr -0.99); K_HAT -2.0
+  250-320 km/h, course rate: 77 frames; best lag 0.00 s, K 1.02 rad/s per unit (corr 0.77); K_HAT -2.0
+
+(2) the loop on the line (209 = 1, 3+ tyres loaded, over 100 km/h): stretches of 1 s or more
+  t 18.95-20.86, rows 48-133, 100-208 km/h: 203 -0.51 ... 0.10; upward crossings 1, period na s (na Hz); 203's half-swing first half 0.14, second 0.31
+    the course rate behind the ask (207): lag 0.08 s, corr 0.49, gain 1.29; the yaw rate behind 203: lag 0.02 s, corr -0.89, gain -3.25 rad/s per unit
+  t 37.30-39.13, rows 48-135, 100-253 km/h: 203 -0.17 ... 0.04; upward crossings 1, period na s (na Hz); 203's half-swing first half 0.06, second 0.08
+    the course rate behind the ask (207): lag 0.68 s, corr 0.60, gain 2.03; the yaw rate behind 203: lag 0.02 s, corr -0.77, gain -4.47 rad/s per unit
+  t 39.22-40.60, rows 141-245, 252-264 km/h: 203 -0.91 ... 0.44; upward crossings 0, period na s (na Hz); 203's half-swing first half 0.19, second 0.47
+    the course rate behind the ask (207): lag 0.56 s, corr 0.88, gain 0.38; the yaw rate behind 203: lag 0.40 s, corr -0.95, gain -4.72 rad/s per unit
+  t 63.67-65.44, rows 66-145, 100-248 km/h: 203 -0.34 ... 0.37; upward crossings 1, period na s (na Hz); 203's half-swing first half 0.14, second 0.23
+    the course rate behind the ask (207): lag 0.52 s, corr 0.84, gain 1.38; the yaw rate behind 203: lag 0.36 s, corr -0.75, gain -3.83 rad/s per unit
+
+(3) R6: flips of 203 between |203| > 0.5 frames within 2 s, above 100 km/h: 1 (t 23.55, row 301, 209 1, 114 km/h, 0 tyres loaded)
+
+(4) the clutch: the law sent 0 (his press bin >= 0.5, brake 0) on 1041 of 17692 frames on the line, rows 111-130, 191-210, t 20.45-99.16
+  the game's clutch column under 0.5 on 9998 of 27502 frames; of them, brake > 0.5 on 7082, under 20 km/h on 3521, all four loaded on 5474
+
+(5) crash starts: 9 episode(s) (events within 3 s grouped)
+  t 15.33: collision depth=0.026; 209 6, row 53, 56 km/h, 206 -13.98, 203 -0.84; 3 events to t 15.63; the 5 s before: 203 -1.00 ... 0.58, yaw rate -1.21 ... 2.36, max |206| 14.39
+  t 19.28: collision depth=0.007; 209 1, row 59, 124 km/h, 206 -0.38, 203 -0.12; 6 events to t 22.96; the 5 s before: 203 -1.00 ... 0.18, yaw rate -3.21 ... 1.42, max |206| 14.09
+  t 32.20: collision depth=0.042; 209 6, row 45, 51 km/h, 206 -24.84, 203 -0.59; 6 events to t 34.74; the 5 s before: 203 -1.00 ... 0.58, yaw rate -32.21 ... 31.12, max |206| 46.95
+  t 38.59: collision depth=0.009; 209 1, row 102, 194 km/h, 206 -0.96, 203 -0.17; 19 events to t 43.30; the 5 s before: 203 -0.17 ... 0.27, yaw rate -0.31 ... 1.14, max |206| 14.72
+  t 51.67: collision depth=0.054; 209 1, row 9592, 72 km/h, 206 -1.22, 203 -1.00; 400 events to t 59.93; the 5 s before: 203 -1.00 ... 0.60, yaw rate -1.61 ... 3.80, max |206| 24.99
+  t 63.72: collision depth=0.021; 209 1, row 67, 103 km/h, 206 -0.10, 203 -0.34; 4 events to t 66.19; the 5 s before: 203 -0.35 ... 0.39, yaw rate -0.66 ... 1.48, max |206| 20.65
+  t 76.30: collision depth=0.052; 209 1, row 9593, 71 km/h, 206 -1.01, 203 -1.00; 619 events to t 85.66; the 5 s before: 203 -1.00 ... 0.61, yaw rate -1.53 ... 4.04, max |206| 24.96
+  t 88.76: collision depth=0.020; 209 1, row 42, 59 km/h, 206 25.35, 203 0.00; 441 events to t 108.53; the 5 s before: 203 -1.00 ... 1.00, yaw rate -4.40 ... 4.39, max |206| 34.38
+  t 112.04: collision depth=0.076; 209 1, row 9607, 80 km/h, 206 -1.59, 203 -1.00; 2 events to t 112.26; the 5 s before: 203 -1.00 ... -0.99, yaw rate -0.11 ... 2.71, max |206| 25.34

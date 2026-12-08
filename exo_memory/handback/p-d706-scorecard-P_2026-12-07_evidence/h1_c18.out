@@ -1,0 +1,4 @@
+car 0: 1558 frames, t 0.09-159.16; max distance from its first frame 504.75 m (t 30.67); H1 RED
+pass at 74.167: car 0 nearest to car 1 over -2..+5 s: 507.2 m; car 1 first under 1 km/h at +3.25 s
+pass at 156.429: car 0 nearest to car 1 over -2..+5 s: 506.9 m; car 1 first under 1 km/h at never in the record
+car 0 events (pad_input, no_input, collision): 7: 0.000 no_input; 28.270 collision; 28.318 collision; 28.335 collision; 28.353 collision; 28.375 collision; 28.409 collision

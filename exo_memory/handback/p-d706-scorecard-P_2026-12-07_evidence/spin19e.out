@@ -1,0 +1,9 @@
+== car19e
+window t 73.372-75.372 (row 5739 at its end, |slip| 23.0): over the next 1.5 s the heading turned net 311 deg (from -3 to 333), peak yaw 1516 deg/s, peak |slip| 180, backwards (|slip| over 90) from t 75.650, row 5760; lowest 152 km/h at row 5786; 203 in the rejoin 0.141 -> -0.507 (furthest), -0.507 at 214's end
+window t 174.083-176.083 (row 5738 at its end, |slip| 22.1): over the next 1.5 s the heading turned net 310 deg (from -4 to 338), peak yaw 1131 deg/s, peak |slip| 180, backwards (|slip| over 90) from t 176.360, row 5759; lowest 152 km/h at row 5787; 203 in the rejoin 0.150 -> -0.426 (furthest), -0.426 at 214's end
+window t 274.688-276.688 (row 5735 at its end, |slip| 18.7): over the next 1.5 s the heading turned net 305 deg (from -3 to 333), peak yaw 1529 deg/s, peak |slip| 180, backwards (|slip| over 90) from t 276.985, row 5758; lowest 158 km/h at row 5785; 203 in the rejoin 0.111 -> -0.429 (furthest), -0.429 at 214's end
+== car19d
+window t 72.806-74.806 (row 5732 at its end, |slip| 16.6): over the next 1.5 s the heading turned net 31 deg (from -8 to 31), peak yaw 203 deg/s, peak |slip| 42, never backwards; lowest 285 km/h at row 5824; 203 in the rejoin 0.137 -> 0.848 (furthest), -0.065 at 214's end
+== car19
+window t 74.754-76.754 (row 5731 at its end, |slip| 27.3): over the next 1.5 s the heading turned net -144 deg (from -144 to 2), peak yaw 0 deg/s, peak |slip| 117, backwards (|slip| over 90) from t 78.060, row 5762; lowest 239 km/h at row 5764; 203 in the rejoin -0.176 -> 0.998 (furthest), 0.998 at 214's end
+window t 164.040-166.040 (row 5732 at its end, |slip| 26.4): over the next 1.5 s the heading turned net -153 deg (from -153 to 0), peak yaw 0 deg/s, peak |slip| 125, backwards (|slip| over 90) from t 167.272, row 5764; lowest 246 km/h at row 5766; 203 in the rejoin no rejoin read

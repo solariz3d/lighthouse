@@ -1,0 +1,35 @@
+car 1: 305387 frames, t 0.0-480.0; 17 passes on the line
+  pass t 16.6-25.4, rows 31 -> 1044: 290-320: 0 past 90; 222-405: 0 past 90; 2000-2200: not reached; first spin row 994 161 km/h; tyres unloaded 0.2 s row 408 301 km/h; over 8 m row 410
+  pass t 44.7-53.5, rows 31 -> 1047: 290-320: 0 past 90; 222-405: 0 past 90; 2000-2200: not reached; first spin row 994 157 km/h; tyres unloaded 0.2 s row 409 301 km/h; over 8 m row 410
+  pass t 75.0-83.7, rows 31 -> 1046: 290-320: 0 past 90; 222-405: 0 past 90; 2000-2200: not reached; first spin row 994 169 km/h; tyres unloaded 0.2 s row 408 301 km/h; over 8 m row 410
+  pass t 105.3-114.0, rows 31 -> 1043: 290-320: 0 past 90; 222-405: 0 past 90; 2000-2200: not reached; first spin row 994 162 km/h; tyres unloaded 0.2 s row 409 301 km/h; over 8 m row 410
+  pass t 133.4-142.1, rows 31 -> 1044: 290-320: 0 past 90; 222-405: 0 past 90; 2000-2200: not reached; first spin row 994 162 km/h; tyres unloaded 0.2 s row 408 301 km/h; over 8 m row 409
+  pass t 162.4-171.2, rows 31 -> 1042: 290-320: 0 past 90; 222-405: 0 past 90; 2000-2200: not reached; first spin row 994 162 km/h; tyres unloaded 0.2 s row 408 301 km/h; over 8 m row 410
+  pass t 191.4-200.2, rows 31 -> 1046: 290-320: 0 past 90; 222-405: 0 past 90; 2000-2200: not reached; first spin row 994 159 km/h; tyres unloaded 0.2 s row 408 301 km/h; over 8 m row 410
+  pass t 220.5-229.3, rows 31 -> 1045: 290-320: 0 past 90; 222-405: 0 past 90; 2000-2200: not reached; first spin row 994 166 km/h; tyres unloaded 0.2 s row 408 301 km/h; over 8 m row 410
+  pass t 248.6-257.4, rows 31 -> 1044: 290-320: 0 past 90; 222-405: 0 past 90; 2000-2200: not reached; first spin row 994 171 km/h; tyres unloaded 0.2 s row 408 301 km/h; over 8 m row 410
+  pass t 276.7-285.4, rows 31 -> 1046: 290-320: 0 past 90; 222-405: 0 past 90; 2000-2200: not reached; first spin row 994 161 km/h; tyres unloaded 0.2 s row 408 301 km/h; over 8 m row 410
+  pass t 305.8-314.5, rows 31 -> 1045: 290-320: 0 past 90; 222-405: 0 past 90; 2000-2200: not reached; first spin row 994 162 km/h; tyres unloaded 0.2 s row 408 301 km/h; over 8 m row 410
+  pass t 334.8-343.6, rows 31 -> 1046: 290-320: 0 past 90; 222-405: 0 past 90; 2000-2200: not reached; first spin row 994 169 km/h; tyres unloaded 0.2 s row 408 301 km/h; over 8 m row 410
+  pass t 362.9-371.7, rows 31 -> 1042: 290-320: 0 past 90; 222-405: 0 past 90; 2000-2200: not reached; first spin row 994 166 km/h; tyres unloaded 0.2 s row 408 301 km/h; over 8 m row 410
+  pass t 391.0-399.8, rows 31 -> 1046: 290-320: 0 past 90; 222-405: 0 past 90; 2000-2200: not reached; first spin row 994 162 km/h; tyres unloaded 0.2 s row 408 301 km/h; over 8 m row 410
+  pass t 420.1-428.8, rows 31 -> 1047: 290-320: 0 past 90; 222-405: 0 past 90; 2000-2200: not reached; first spin row 994 154 km/h; tyres unloaded 0.2 s row 408 301 km/h; over 8 m row 410
+  pass t 449.3-458.0, rows 31 -> 1047: 290-320: 0 past 90; 222-405: 0 past 90; 2000-2200: not reached; first spin row 994 169 km/h; tyres unloaded 0.2 s row 408 301 km/h; over 8 m row 410
+  pass t 477.4-480.0, rows 31 -> 154: 290-320: not reached; 222-405: not reached; 2000-2200: not reached; first spin none; tyres unloaded 0.2 s never; over 8 m never
+laps (record): none
+log: put back by the game 16; drives as car21 0; (car22c) lines 1
+  (car22c): the speed target capped at car21's recorded speed per row (<cap file>), skill 0.70: 9295 row(s) lowered, by 39.1 km/h on average; 165 held at a take-off floor
+  counts to the start of lap 1: F steps 0 servo 0% (0) past 0 ratio - | R steps 0 servo 0% (0) past 0 ratio -
+  counts 60 s: F steps 14488 servo 0% (0) past 0 ratio - | R steps 14527 servo 0% (0) past 0 ratio -
+  counts 60 s: F steps 14491 servo 0% (0) past 0 ratio - | R steps 14531 servo 0% (0) past 0 ratio -
+  counts 60 s: F steps 14487 servo 0% (0) past 0 ratio - | R steps 14527 servo 0% (0) past 0 ratio -
+  counts 60 s: F steps 14488 servo 0% (0) past 0 ratio - | R steps 14529 servo 0% (0) past 0 ratio -
+  counts 60 s: F steps 14488 servo 0% (0) past 0 ratio - | R steps 14529 servo 0% (0) past 0 ratio -
+  counts 60 s: F steps 15871 servo 0% (0) past 0 ratio - | R steps 15911 servo 0% (0) past 0 ratio -
+  counts 60 s: F steps 16393 servo 0% (0) past 0 ratio - | R steps 16433 servo 0% (0) past 0 ratio -
+  counts 60 s: F steps 16280 servo 0% (0) past 0 ratio - | R steps 16319 servo 0% (0) past 0 ratio -
+S1 (B 10.2): a reading: x past his peak on 0.0-0.0 % of ground steps, per line and axle; counts lines read 9 (car23: not a bar, B section 2.6; a reading only)
+cap: 9629 rows read; frames with p204 > 0: 136294; over the cap of their row and the next by > 0.1 km/h: 0 frames on 0 rows (worst +0.0 km/h)
+O2 (a frame past 90 at rows 290-320 on any pass): no; O1 (3 laps, no put-back, no frame past 90 at 222-405 or 2000-2200): no; so O3
+which car (B 14.2): "the law on every row" lines 0; "rows 2000-2200 driven at" lines 1
+B (car23, B section 2.4): 0 traversals reach row 2000; 0 spin at 2000-2200; 0 leave there without a spin; so not reached

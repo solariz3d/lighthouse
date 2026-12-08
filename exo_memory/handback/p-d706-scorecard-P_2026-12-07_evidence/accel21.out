@@ -1,0 +1,6 @@
+all full-gas frames
+full-gas frames on the timed laps: 50975; the gas the car got there: median 1.000, under 0.95 on 9514
+the car's acceleration at full gas, median per 20 km/h band (m/s2; frames): 200 19.20 (594); 220 12.26 (1993); 240 13.37 (2662); 260 14.02 (3885); 280 8.28 (6315); 300 11.39 (6718); 320 17.01 (5149); 340 15.71 (5484); 360 11.95 (4370); 380 12.69 (3008); 400 7.05 (3156); 420 5.38 (2795); 440 3.28 (2534); 460 3.37 (1876); 480 4.35 (420)
+the target as built: 90.654 s; with the car's own full-gas acceleration added: 94.397 s (+3.744 s; rows it lowers by more than 0.5 km/h: 5579)
+the timed laps: 101.015, 100.991; over the acceleration-limited target: +6.618, +6.594 s
+by section, the acceleration limit's cost on the target (s): 1 +0.621; 2 +0.532; 3 +0.010; 4 +0.009; 5 +0.285; 6 +0.033; 7 +0.160; 8 +0.044; 9 +0.098; 10 +0.233; 11 +0.157; 12 +0.002; 13 +0.205; 14 +0.209; 15 +0.000; 16 +0.106; 17 +0.267; 18 +0.190; 19 +0.005; 20 +0.372; 21 +0.009; 22 +0.197

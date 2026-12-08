@@ -1,0 +1,22 @@
+arm-000: car 1, 299881 A frames; 17 passes from row 150 on the line
+  pass 1 (t 19.7): 206 at row 250 +0.56; at row 350 +4.04; spin on the road no; leaves at row 363 inside (+) +8.08 m, over 8 m, slip 0.0 deg, 299 km/h; furthest row on the road 363
+  pass 2 (t 47.7): 206 at row 250 +0.56; at row 350 +4.08; spin on the road no; leaves at row 363 inside (+) +8.01 m, over 8 m, slip 0.0 deg, 298 km/h; furthest row on the road 363
+  pass 3 (t 75.8): 206 at row 250 +0.55; at row 350 +4.05; spin on the road no; leaves at row 363 inside (+) +8.06 m, over 8 m, slip 0.0 deg, 299 km/h; furthest row on the road 363
+  pass 4 (t 103.8): 206 at row 250 +0.56; at row 350 +4.05; spin on the road no; leaves at row 363 inside (+) +8.05 m, over 8 m, slip 0.1 deg, 299 km/h; furthest row on the road 363
+  pass 5 (t 131.9): 206 at row 250 +0.55; at row 350 +4.07; spin on the road no; leaves at row 363 inside (+) +8.03 m, over 8 m, slip 0.0 deg, 299 km/h; furthest row on the road 363
+  pass 6 (t 159.9): 206 at row 250 +0.55; at row 350 +4.07; spin on the road no; leaves at row 363 inside (+) +8.03 m, over 8 m, slip 0.0 deg, 299 km/h; furthest row on the road 363
+  pass 7 (t 187.9): 206 at row 250 +0.55; at row 350 +4.06; spin on the road no; leaves at row 363 inside (+) +8.06 m, over 8 m, slip 0.1 deg, 299 km/h; furthest row on the road 363
+  pass 8 (t 216.0): 206 at row 250 +0.56; at row 350 +4.05; spin on the road no; leaves at row 363 inside (+) +8.00 m, over 8 m, slip 0.0 deg, 298 km/h; furthest row on the road 363
+  pass 9 (t 244.0): 206 at row 250 +0.56; at row 350 +4.05; spin on the road no; leaves at row 363 inside (+) +8.03 m, over 8 m, slip 0.0 deg, 299 km/h; furthest row on the road 363
+  pass 10 (t 272.1): 206 at row 250 +0.56; at row 350 +4.08; spin on the road no; leaves at row 363 inside (+) +8.05 m, over 8 m, slip 0.1 deg, 299 km/h; furthest row on the road 363
+  pass 11 (t 300.1): 206 at row 250 +0.56; at row 350 +4.04; spin on the road no; leaves at row 363 inside (+) +8.04 m, over 8 m, slip 0.1 deg, 299 km/h; furthest row on the road 363
+  pass 12 (t 328.2): 206 at row 250 +0.56; at row 350 +4.04; spin on the road no; leaves at row 363 inside (+) +8.01 m, over 8 m, slip 0.0 deg, 299 km/h; furthest row on the road 363
+  pass 13 (t 356.3): 206 at row 250 +0.56; at row 350 +4.08; spin on the road no; leaves at row 363 inside (+) +8.05 m, over 8 m, slip 0.0 deg, 299 km/h; furthest row on the road 363
+  pass 14 (t 384.3): 206 at row 250 +0.56; at row 350 +4.07; spin on the road no; leaves at row 363 inside (+) +8.02 m, over 8 m, slip 0.0 deg, 299 km/h; furthest row on the road 363
+  pass 15 (t 412.3): 206 at row 250 +0.55; at row 350 +4.06; spin on the road no; leaves at row 363 inside (+) +8.01 m, over 8 m, slip 0.0 deg, 299 km/h; furthest row on the road 363
+  pass 16 (t 440.4): 206 at row 250 +0.55; at row 350 +4.04; spin on the road no; leaves at row 363 inside (+) +8.08 m, over 8 m, slip 0.0 deg, 299 km/h; furthest row on the road 363
+  pass 17 (t 468.4): 206 at row 250 +0.56; at row 350 +4.04; spin on the road no; leaves at row 363 inside (+) +8.02 m, over 8 m, slip 0.0 deg, 299 km/h; furthest row on the road 363
+m250 +0.56 m (17 passes); m350 +4.05 m (17 passes); spin on the road no
+leaves the road on 17 of 17: median row 363, rows 363-363; inside (+) on 17, outside on 0; furthest row on the road 363
+RULE: spin no; m350 defined; worse of |m250|, |m350| 4.05 m; median departure row 363; misses inside: YES; W350 (reading) 0 of 17 reaching row 345 within 3 m
+JSON {"label":"arm-000","passes":17,"m250":0.559,"m350":4.053,"spin":0,"depRow":363,"depIn":17,"deps":17,"worse":4.053,"inside":true,"w350":0,"r345":17}

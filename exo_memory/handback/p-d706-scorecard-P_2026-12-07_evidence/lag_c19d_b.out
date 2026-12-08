@@ -1,0 +1,5 @@
+car19d lap 2, mode 1 with 214 = 1:
+LAG 97.02-97.99: 337 frames, 214 on 100%, mode 1; |law16 - 203| p50 0.219 max 0.548, mean 0.267; 203 fits the law best 0.33 s late (mean |diff| 0.201); 203 fastest change 0.053 per 0.1 s
+car19d window 72.81:74.80 and rejoin 74.81:75.47 (to the last loaded frame):
+LAG 72.81-74.8: 308 frames, 214 on 100%, mode 1; |law16 - 203| p50 0.089 max 0.522, mean 0.121; 203 fits the law best 0.48 s late (mean |diff| 0.104); 203 fastest change 0.054 per 0.1 s
+LAG 74.81-75.47: 95 frames, 214 on 100%, mode 1; |law16 - 203| p50 0.545 max 1.146, mean 0.584; 203 fits the law best 1.15 s late (mean |diff| 0.060); 203 fastest change 0.054 per 0.1 s

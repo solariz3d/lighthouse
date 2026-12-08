@@ -1,0 +1,17 @@
+# smooth706 ai ls2-run11; ground rule st; rows all; 466 blocks of 1 s
+measure                                            p50       p90
+block middles, rows 59-9628
+km/h, block median                                 358       498   (466 blocks)
+nose p2p, 2.5-7 Hz band (deg)                     3.40      6.96   (466 blocks)
+steer reversals per s (AC steer, wheel deg)        0.0       1.0   (466 blocks)
+steer band power (deg^2)                           0.9       4.7   (466 blocks)
+steer band p2p (wheel deg)                         3.6       9.2   (466 blocks)
+written 203 reversals per s (wheel deg)           18.0      43.0   (466 blocks)
+written 203 band power (deg^2)                     2.5      17.4   (466 blocks)
+heave: vertical accel sd (m/s2)                  17.02     32.34   (466 blocks)
+heave: vertical accel power 1-5 Hz (m2/s4)      122.84    666.31   (466 blocks)
+heave: dominant frequency (summed spectra)         1 Hz  (1 Hz bins, 1-20 Hz; 466 blocks)
+height over road sd, >150 km/h blocks (m)        0.041     0.077   (464 blocks)
+height over road power 1-5 Hz (m2 x 1e6)        1536.7    4428.8   (464 blocks)
+pitch sd, detrended (deg)                         1.36      3.13   (466 blocks)
+roll sd, detrended (deg)                          1.43      3.60   (466 blocks)

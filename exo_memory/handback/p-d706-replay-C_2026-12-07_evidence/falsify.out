@@ -1,0 +1,39 @@
+F1 car23: 284668 frames; 14998 on the line, four loaded, >= 20 km/h, press 0, windows inside a pass; 2361 with |rdot| <= 0.5
+F1 car23b: 284224 frames; 28509 on the line, four loaded, >= 20 km/h, press 0, windows inside a pass; 14739 with |rdot| <= 0.5
+F1 car23c: 289302 frames; 21178 on the line, four loaded, >= 20 km/h, press 0, windows inside a pass; 14955 with |rdot| <= 0.5
+F1 car23d-000: 299881 frames; 30245 on the line, four loaded, >= 20 km/h, press 0, windows inside a pass; 17351 with |rdot| <= 0.5
+F1 car23d-010: 306389 frames; 32517 on the line, four loaded, >= 20 km/h, press 0, windows inside a pass; 17349 with |rdot| <= 0.5
+F1 car23d-020: 87749 frames; 6693 on the line, four loaded, >= 20 km/h, press 0, windows inside a pass; 3725 with |rdot| <= 0.5
+F1 car23e-055: 305387 frames; 34992 on the line, four loaded, >= 20 km/h, press 0, windows inside a pass; 18722 with |rdot| <= 0.5
+F1 car23e-070: 302835 frames; 34791 on the line, four loaded, >= 20 km/h, press 0, windows inside a pass; 18928 with |rdot| <= 0.5
+F1 car23e-085: 297700 frames; 28909 on the line, four loaded, >= 20 km/h, press 0, windows inside a pass; 16133 with |rdot| <= 0.5
+F1 car23f-a: 309307 frames; 28324 on the line, four loaded, >= 20 km/h, press 0, windows inside a pass; 20691 with |rdot| <= 0.5
+F1 car23f-b: 307493 frames; 15757 on the line, four loaded, >= 20 km/h, press 0, windows inside a pass; 13572 with |rdot| <= 0.5
+F1 sign check, car23e-070, beta / r at P 33.1's rows (P: -0.17 / -0.21 / -0.20 s): 305: -0.17 s (n 105); 314: -0.21 s (n 116); 323: -0.21 s (n 124)
+F1 band 20-80: 0 frames, UNREAD
+F1 band 80-150: 0 frames, UNREAD
+F1 band 150-250: 73388 frames; tau_beta 0.140 s; |e| p90 1.31 deg, p99 1.43, max 3.37; explained share 0.574; broken d
+   per record: car23 0.108 (1960); car23e-085 0.092 (6690)
+F1 band 250-320: 85138 frames; tau_beta 0.194 s; |e| p90 2.87 deg, p99 4.99, max 11.53; explained share 0.909; broken d
+   per record: car23 0.109 (401); car23b 0.237 (7624); car23c 0.190 (6894); car23d-000 0.217 (10121); car23d-010 0.224 (9348); car23d-020 0.277 (1888); car23e-055 0.149 (11256); car23e-070 0.185 (11028); car23e-085 0.206 (9443); car23f-a 0.103 (12781); car23f-b 0.044 (4354)
+F1 band 320+: 0 frames, UNREAD
+F1: BROKEN
+F3' car0a: 150194 frames; 20521 four loaded, >= 20 km/h, brake <= 0.05, windows inside a pass; pressed 123, free 16145
+F3' car0c2: 27502 frames; 7980 four loaded, >= 20 km/h, brake <= 0.05, windows inside a pass; pressed 1577, free 4043
+F3' cell 20-80|0.1: pressed 279, free 62; delta -23.78 deg; gas pressed 1.00 / free 0.69
+F3' cell 20-80|0.2: pressed 64, free 32; delta 2.50 deg; gas pressed 0.85 / free 0.00
+F3' cell 20-80|0.3: pressed 48, free 101; delta -33.69 deg; gas pressed 0.67 / free 1.00
+F3' cell 20-80|0.4: pressed 34, free 27; delta -4.87 deg; gas pressed 0.13 / free 1.00
+F3' cell 20-80|0.5: pressed 14, free 124; unread
+F3' cell 20-80|0.6: pressed 13, free 202; unread
+F3' cell 20-80|0.8: pressed 19, free 15; unread
+F3' cell 20-80|1.6: pressed 1, free 0; unread
+F3' cell 20-80|2.2: pressed 4, free 18; unread
+F3' cell 20-80|2.3: pressed 6, free 23; unread
+F3' cell 20-80|2.6: pressed 14, free 2; unread
+F3' cell 20-80|2.7: pressed 15, free 23; unread
+F3' cell 20-80|4.7: pressed 1, free 0; unread
+F3' cell 20-80|4.8: pressed 1, free 0; unread
+F3' cell 20-80|4.9: pressed 4, free 0; unread
+F3' cell 20-80|5.0: pressed 1, free 0; unread
+F3': MOVES; weighted median delta -23.78 deg; 3 of 4 readable cells share its sign

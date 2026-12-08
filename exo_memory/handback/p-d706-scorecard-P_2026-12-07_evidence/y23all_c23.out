@@ -1,0 +1,6 @@
+car 1: 284668 A frames, t 0.000-480.000; lap events 0 (none); ALL=1: every frame read (a reading, not the registered rows)
+  20-80 km/h: 52678 frames | Y yaw -2.42 per unit at 0.14 s (corr -0.99); his -1.36 band -1.77 ... -0.95: outside; 1.8x his | C course -2.40 per unit, best lag 0.28 s (corr -0.99): inside 0.26-0.60 | L yaw lag 0.14 s
+  80-150 km/h: 6647 frames | Y yaw -3.93 per unit at 0.08 s (corr -1.00); his -1.87 band -2.43 ... -1.31: outside; 2.1x his | C course -3.19 per unit, best lag 0.24 s (corr -1.00): under 0.26 | L yaw lag 0.08 s
+  150-250 km/h: 8977 frames | Y yaw -5.03 per unit at 0.06 s (corr -1.00); his -3.28 band -4.26 ... -2.3: outside; 1.5x his | C course -3.14 per unit, best lag 0.24 s (corr -1.00): under 0.26 | L yaw lag 0.06 s
+Y: inside in 0 of 3 bands read; WRONG as worded (inside in fewer than 2 of the bands read)
+C: lag inside 0.26-0.60 s in 1 of 3; under 0.26 in 2; WRONG (under 0.26 in 2 or more)

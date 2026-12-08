@@ -1,0 +1,60 @@
+
+== car21, whole record (mode 1): ground frames at 150+ km/h 295.0 s, at |beta| 20+ 135.8 s; median speed 333 km/h; the column's yaw sign -
+  R1 |beta| by |course rate|: 0-10 deg/s 3.1 deg (67.8 s); 10-20 deg/s 8.6 deg (37.4 s); 20-40 deg/s 21.6 deg (48.7 s); 40-60 deg/s 26.1 deg (48.8 s); 60-90 deg/s 25.7 deg (78.9 s); 90- deg/s 36.7 deg (13.4 s)
+  R2 yaw per column, grip |beta|<15: 150-250 km/h 356.7 deg/s per unit (0.9 s); 250-350 km/h 405.6 deg/s per unit (4.3 s); 350- km/h 967.9 deg/s per unit (0.8 s)
+  R2 yaw per column, slide |beta| 20-65: 150-250 km/h 672.1 deg/s per unit (13.9 s); 250-350 km/h 662.7 deg/s per unit (42.4 s); 350- km/h 813.4 deg/s per unit (7.5 s)
+  R4 wheel angle toward the travel, front / rear (deg), by |beta|: 0-10 deg 0.0 / 0.0 (93.6 s); 10-20 deg 0.0 / 0.0 (65.5 s); 20-30 deg 0.0 / 0.0 (59.6 s); 30-45 deg 0.0 / 0.0 (55.9 s); 45-65 deg 0.0 / 0.0 (19.5 s); median |front wheel| on all ground frames 0.01
+  R3 d|beta|/dt at |beta| 20-65 (deg/s, seconds): pedal | full lock in | part in | near zero | counter | all
+    brake/downshift | - | 62 (0.3 s) | -24 (0.5 s) | - | -22 (0.8 s)
+    lift | - | 61 (1.8 s) | -23 (1.2 s) | - | 54 (3.0 s)
+    part gas | - | 32 (23.5 s) | -13 (12.2 s) | - | 21 (35.7 s)
+    full gas | - | 16 (38.3 s) | -19 (57.2 s) | - | -5 (95.5 s)
+  pedal time at |beta| 20-65: brake/downshift 0.8 s; lift 3.0 s; part gas 35.7 s; full gas 95.5 s; median gear 6
+
+== car21, his corner rows BusStop: ground frames at 150+ km/h 18.5 s, at |beta| 20+ 15.7 s; median speed 280 km/h; the column's yaw sign -
+  R1 |beta| by |course rate|: 0-10 deg/s 9.1 deg (1.0 s); 10-20 deg/s 31.7 deg (1.2 s); 20-40 deg/s 47.1 deg (5.1 s); 40-60 deg/s 39.9 deg (5.6 s); 60-90 deg/s 37.5 deg (4.4 s); 90- deg/s 31.8 deg (1.2 s)
+  R2 yaw per column, grip |beta|<15: 150-250 km/h - deg/s per unit (0.0 s); 250-350 km/h 1365.2 deg/s per unit (0.5 s); 350- km/h - deg/s per unit (0.0 s)
+  R2 yaw per column, slide |beta| 20-65: 150-250 km/h 600.1 deg/s per unit (1.4 s); 250-350 km/h 320.8 deg/s per unit (7.3 s); 350- km/h - deg/s per unit (0.0 s)
+  R4 wheel angle toward the travel, front / rear (deg), by |beta|: 0-10 deg 0.0 / 0.0 (1.3 s); 10-20 deg 0.0 / 0.0 (1.4 s); 20-30 deg 0.0 / 0.0 (1.5 s); 30-45 deg 0.0 / 0.0 (9.6 s); 45-65 deg 0.0 / 0.0 (3.9 s); median |front wheel| on all ground frames 0.01
+  R3 d|beta|/dt at |beta| 20-65 (deg/s, seconds): pedal | full lock in | part in | near zero | counter | all
+    brake/downshift | - | (0.12 s) | - | - | (0.12 s)
+    lift | - | 68 (0.4 s) | (0.07 s) | - | 69 (0.5 s)
+    part gas | - | 11 (4.7 s) | -13 (1.3 s) | - | 9 (6.0 s)
+    full gas | - | -5 (3.5 s) | -25 (4.9 s) | - | -16 (8.4 s)
+  pedal time at |beta| 20-65: brake/downshift 0.1 s; lift 0.5 s; part gas 6.0 s; full gas 8.4 s; median gear 6
+
+== car21, his corner rows Chicane: ground frames at 150+ km/h 20.0 s, at |beta| 20+ 15.2 s; median speed 259 km/h; the column's yaw sign -
+  R1 |beta| by |course rate|: 0-10 deg/s 7.4 deg (0.5 s); 10-20 deg/s 5.9 deg (2.1 s); 20-40 deg/s 19.6 deg (2.9 s); 40-60 deg/s 26.1 deg (4.6 s); 60-90 deg/s 37.8 deg (6.9 s); 90- deg/s 38.2 deg (3.0 s)
+  R2 yaw per column, grip |beta|<15: 150-250 km/h 358.8 deg/s per unit (0.4 s); 250-350 km/h 268.1 deg/s per unit (0.5 s); 350- km/h - deg/s per unit (0.0 s)
+  R2 yaw per column, slide |beta| 20-65: 150-250 km/h 782.2 deg/s per unit (4.6 s); 250-350 km/h 888.7 deg/s per unit (3.9 s); 350- km/h - deg/s per unit (0.0 s)
+  R4 wheel angle toward the travel, front / rear (deg), by |beta|: 0-10 deg 0.0 / 0.0 (2.4 s); 10-20 deg 0.0 / 0.0 (2.4 s); 20-30 deg 0.0 / 0.0 (4.8 s); 30-45 deg 0.0 / 0.0 (9.4 s); 45-65 deg 0.0 / 0.0 (0.9 s); median |front wheel| on all ground frames 0.01
+  R3 d|beta|/dt at |beta| 20-65 (deg/s, seconds): pedal | full lock in | part in | near zero | counter | all
+    brake/downshift | - | - | - | - | -
+    lift | - | (0.03 s) | - | - | (0.03 s)
+    part gas | - | 38 (2.4 s) | 76 (0.3 s) | - | 39 (2.7 s)
+    full gas | - | 3 (6.1 s) | -29 (6.4 s) | - | -13 (12.5 s)
+  pedal time at |beta| 20-65: brake/downshift 0.0 s; lift 0.0 s; part gas 2.7 s; full gas 12.5 s; median gear 6
+
+== car21, his corner rows CupCorner: ground frames at 150+ km/h 14.5 s, at |beta| 20+ 12.1 s; median speed 327 km/h; the column's yaw sign -
+  R1 |beta| by |course rate|: 0-10 deg/s 3.5 deg (0.2 s); 10-20 deg/s 2.0 deg (0.4 s); 20-40 deg/s 11.1 deg (1.2 s); 40-60 deg/s 16.1 deg (0.3 s); 60-90 deg/s 25.9 deg (12.5 s); 90- deg/s 32.3 deg (0.0 s)
+  R2 yaw per column, grip |beta|<15: 150-250 km/h - deg/s per unit (0.0 s); 250-350 km/h - deg/s per unit (0.0 s); 350- km/h - deg/s per unit (0.0 s)
+  R2 yaw per column, slide |beta| 20-65: 150-250 km/h 1003.4 deg/s per unit (1.1 s); 250-350 km/h 716.7 deg/s per unit (4.5 s); 350- km/h 953.6 deg/s per unit (1.0 s)
+  R4 wheel angle toward the travel, front / rear (deg), by |beta|: 0-10 deg 0.0 / 0.0 (1.0 s); 10-20 deg 0.0 / 0.0 (1.4 s); 20-30 deg 0.0 / 0.0 (8.5 s); 30-45 deg 0.0 / 0.0 (2.9 s); 45-65 deg 0.0 / 0.0 (0.7 s); median |front wheel| on all ground frames 0.02
+  R3 d|beta|/dt at |beta| 20-65 (deg/s, seconds): pedal | full lock in | part in | near zero | counter | all
+    brake/downshift | - | - | - | - | -
+    lift | - | - | - | - | -
+    part gas | - | 23 (3.9 s) | 3 (0.7 s) | - | 19 (4.5 s)
+    full gas | - | 1 (2.8 s) | -4 (4.8 s) | - | -1 (7.6 s)
+  pedal time at |beta| 20-65: brake/downshift 0.0 s; lift 0.0 s; part gas 4.5 s; full gas 7.6 s; median gear 6
+
+== car21, his corner rows CupExit: ground frames at 150+ km/h 7.6 s, at |beta| 20+ 4.8 s; median speed 267 km/h; the column's yaw sign -
+  R1 |beta| by |course rate|: 0-10 deg/s 7.7 deg (2.2 s); 10-20 deg/s 22.0 deg (1.7 s); 20-40 deg/s 45.2 deg (1.7 s); 40-60 deg/s 46.0 deg (1.7 s); 60-90 deg/s 40.0 deg (0.3 s); 90- deg/s - deg (0.0 s)
+  R2 yaw per column, grip |beta|<15: 150-250 km/h - deg/s per unit (0.0 s); 250-350 km/h - deg/s per unit (0.0 s); 350- km/h - deg/s per unit (0.0 s)
+  R2 yaw per column, slide |beta| 20-65: 150-250 km/h 532.4 deg/s per unit (0.8 s); 250-350 km/h 523.0 deg/s per unit (1.8 s); 350- km/h - deg/s per unit (0.0 s)
+  R4 wheel angle toward the travel, front / rear (deg), by |beta|: 0-10 deg 0.0 / 0.0 (1.7 s); 10-20 deg 0.0 / 0.0 (1.1 s); 20-30 deg 0.0 / 0.0 (1.1 s); 30-45 deg 0.0 / 0.0 (1.8 s); 45-65 deg 0.0 / 0.0 (1.9 s); median |front wheel| on all ground frames 0.00
+  R3 d|beta|/dt at |beta| 20-65 (deg/s, seconds): pedal | full lock in | part in | near zero | counter | all
+    brake/downshift | - | - | - | - | -
+    lift | - | 58 (0.5 s) | (0.00 s) | - | 58 (0.5 s)
+    part gas | - | 43 (0.9 s) | -123 (0.5 s) | - | 25 (1.4 s)
+    full gas | - | 48 (1.2 s) | -98 (1.7 s) | - | -40 (2.9 s)
+  pedal time at |beta| 20-65: brake/downshift 0.0 s; lift 0.5 s; part gas 1.4 s; full gas 2.9 s; median gear 6

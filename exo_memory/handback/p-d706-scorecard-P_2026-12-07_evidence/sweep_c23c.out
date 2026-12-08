@@ -1,0 +1,24 @@
+car23c: car 1, 289302 A frames; 19 passes from row 150 on the line
+  pass 1 (t 18.7): 206 at row 250 +5.60; at row 350 - (not reached on the road); spin on the road no; leaves at row 288 inside (+) +3.83 m, four tyres unloaded 0.2 s, slip 0.8 deg, 199 km/h; furthest row on the road 287
+  pass 2 (t 43.9): 206 at row 250 +5.61; at row 350 - (not reached on the road); spin on the road no; leaves at row 288 inside (+) +3.90 m, four tyres unloaded 0.2 s, slip 0.9 deg, 195 km/h; furthest row on the road 288
+  pass 3 (t 69.1): 206 at row 250 +5.61; at row 350 - (not reached on the road); spin on the road no; leaves at row 287 inside (+) +4.03 m, four tyres unloaded 0.2 s, slip 3.9 deg, 204 km/h; furthest row on the road 287
+  pass 4 (t 94.3): 206 at row 250 +5.61; at row 350 - (not reached on the road); spin on the road no; leaves at row 290 inside (+) +4.54 m, four tyres unloaded 0.2 s, slip 18.5 deg, 182 km/h; furthest row on the road 290
+  pass 5 (t 119.4): 206 at row 250 +5.61; at row 350 - (not reached on the road); spin on the road no; leaves at row 287 inside (+) +4.05 m, four tyres unloaded 0.2 s, slip 2.7 deg, 193 km/h; furthest row on the road 287
+  pass 6 (t 144.6): 206 at row 250 +5.60; at row 350 - (not reached on the road); spin on the road no; leaves at row 287 inside (+) +3.86 m, four tyres unloaded 0.2 s, slip 0.4 deg, 198 km/h; furthest row on the road 287
+  pass 7 (t 169.8): 206 at row 250 +5.61; at row 350 - (not reached on the road); spin on the road no; leaves at row 287 inside (+) +3.85 m, four tyres unloaded 0.2 s, slip 2.1 deg, 190 km/h; furthest row on the road 287
+  pass 8 (t 194.9): 206 at row 250 +5.61; at row 350 - (not reached on the road); spin on the road no; leaves at row 288 inside (+) +3.75 m, four tyres unloaded 0.2 s, slip 0.2 deg, 202 km/h; furthest row on the road 288
+  pass 9 (t 220.1): 206 at row 250 +5.61; at row 350 - (not reached on the road); spin on the road no; leaves at row 288 inside (+) +3.93 m, four tyres unloaded 0.2 s, slip 0.0 deg, 199 km/h; furthest row on the road 287
+  pass 10 (t 245.3): 206 at row 250 +5.61; at row 350 - (not reached on the road); spin on the road no; leaves at row 287 inside (+) +3.89 m, four tyres unloaded 0.2 s, slip 1.2 deg, 195 km/h; furthest row on the road 287
+  pass 11 (t 270.4): 206 at row 250 +5.61; at row 350 - (not reached on the road); spin on the road no; leaves at row 287 inside (+) +3.88 m, four tyres unloaded 0.2 s, slip 0.6 deg, 194 km/h; furthest row on the road 287
+  pass 12 (t 295.6): 206 at row 250 +5.61; at row 350 - (not reached on the road); spin on the road no; leaves at row 288 inside (+) +3.87 m, four tyres unloaded 0.2 s, slip 0.6 deg, 198 km/h; furthest row on the road 287
+  pass 13 (t 320.8): 206 at row 250 +5.61; at row 350 - (not reached on the road); spin on the road no; leaves at row 287 inside (+) +3.90 m, four tyres unloaded 0.2 s, slip 0.3 deg, 198 km/h; furthest row on the road 287
+  pass 14 (t 346.0): 206 at row 250 +5.61; at row 350 - (not reached on the road); spin on the road no; leaves at row 288 inside (+) +3.85 m, four tyres unloaded 0.2 s, slip 0.6 deg, 201 km/h; furthest row on the road 288
+  pass 15 (t 371.1): 206 at row 250 +5.61; at row 350 - (not reached on the road); spin on the road no; leaves at row 287 inside (+) +3.92 m, four tyres unloaded 0.2 s, slip 1.4 deg, 193 km/h; furthest row on the road 287
+  pass 16 (t 396.3): 206 at row 250 +5.60; at row 350 - (not reached on the road); spin on the road no; leaves at row 288 inside (+) +3.87 m, four tyres unloaded 0.2 s, slip 1.3 deg, 193 km/h; furthest row on the road 288
+  pass 17 (t 421.5): 206 at row 250 +5.60; at row 350 - (not reached on the road); spin on the road no; leaves at row 287 inside (+) +3.82 m, four tyres unloaded 0.2 s, slip 1.9 deg, 194 km/h; furthest row on the road 287
+  pass 18 (t 446.6): 206 at row 250 +5.61; at row 350 - (not reached on the road); spin on the road no; leaves at row 287 inside (+) +4.00 m, four tyres unloaded 0.2 s, slip 1.9 deg, 199 km/h; furthest row on the road 287
+  pass 19 (t 471.8): 206 at row 250 +5.61; at row 350 - (not reached on the road); spin on the road no; leaves at row 287 inside (+) +4.00 m, four tyres unloaded 0.2 s, slip 2.5 deg, 202 km/h; furthest row on the road 287
+m250 +5.61 m (19 passes); m350 NOT DEFINED (0 of 19 passes reach row 345 on the road); spin on the road no
+leaves the road on 19 of 19: median row 287, rows 287-290; inside (+) on 19, outside on 0; furthest row on the road 290
+RULE: spin no; m350 not defined; worse of |m250|, |m350| -; median departure row 287; misses inside: YES; W350 (reading) 0 of 0 reaching row 345 within 3 m
+JSON {"label":"car23c","passes":19,"m250":5.606,"m350":null,"spin":0,"depRow":287,"depIn":19,"deps":19,"worse":null,"inside":true,"w350":0,"r345":0}

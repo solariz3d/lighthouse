@@ -1,0 +1,12 @@
+car0a pressed frames by band 20-80/80-150/150-250/250-320/320+ and below 20:
+  all 1068/16926/6064/0/0 (<20: 8934); rows 156..173 (median 164) at >= 80 km/h
+  four loaded 192/0/0/0/0
+  and brake <= 0.05 148/0/0/0/0
+  and windows inside a pass 123/0/0/0/0
+  and |rdot| <= 0.5 36/0/0/0/0; and |r| >= 0.1 36/0/0/0/0
+car0c2 pressed frames by band 20-80/80-150/150-250/250-320/320+ and below 20:
+  all 2562/1726/669/1520/0 (<20: 3521); rows 1..9629 (median 695) at >= 80 km/h
+  four loaded 2114/11/0/0/0
+  and brake <= 0.05 2031/0/0/0/0
+  and windows inside a pass 1577/0/0/0/0
+  and |rdot| <= 0.5 770/0/0/0/0; and |r| >= 0.1 482/0/0/0/0

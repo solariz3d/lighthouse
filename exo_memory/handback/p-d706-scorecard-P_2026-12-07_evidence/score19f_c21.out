@@ -1,0 +1,39 @@
+record: 165365 frames of car 1, t 0.000-320.954; passes over row 5502: 3
+
+pass 1: touchdown t 75.048, row 5505.6, 454 km/h; the window from t 75.044 to 77.044
+  bar: ON THE ROAD through row 5900 (t 78.977, +3.93 s, 357 km/h, -0.04 m off the line)
+  touchdown state: 206 0.787 m, roll 8.2 deg; lip yaw -5.5 deg/s (t 73.597-73.749) -> INSIDE the gate
+  |slip| from touchdown to row 5800: max 46.7 at +2.729 s, row 5794.5; first over 15 at +2.045 s, row 5740.7 -> RED
+  hand-over (214's first 0 after touchdown): t 76.262, +1.214 s, row 5658.6, 379 km/h, |slip| 2.5, 206 -0.327, 203 -0.103
+  19f row 1, |slip| <= 12 to 5800: max 46.70 -> RED; row 2, |206| <= 0.5 at 5738: -0.172 at row 5738.0 -> green; row 3, no spin to 5800: green
+  19f falsifiers: 15 before 5800 with 214 = 0 from before 5690: MET (hand-over row 5658.6, over 15 at row 5740.7); a slide before 5655: not met
+  R10 to 5655: max |slip| 6.4; to 5700: 8.1; none over 15 to row 5700
+  at the window's end: row 5736.4, |slip| 12.7, 209 = 1, 214 = 0, 203 0.083
+  slide row (no |slip| over 15 within 0.7 s of the window's end, B's scope): max 46.3 to +0.7 s, first over 15 at +0.049 s, row 5740.7: RED
+  214 ends: t 76.262, -0.782 s from the window's end, row 5658.6, 209 = 1; 209 = 1 through the end + 0.5 s: yes -> green
+
+pass 2: touchdown t 176.037, row 5505.5, 455 km/h; the window from t 176.033 to 178.033
+  bar: ON THE ROAD through row 5900 (t 179.973, +3.94 s, 357 km/h, -0.04 m off the line)
+  touchdown state: 206 0.730 m, roll 8.1 deg; lip yaw -5.4 deg/s (t 174.588-174.736) -> INSIDE the gate
+  |slip| from touchdown to row 5800: max 46.7 at +2.733 s, row 5794.2; first over 15 at +2.052 s, row 5740.8 -> RED
+  hand-over (214's first 0 after touchdown): t 177.251, +1.214 s, row 5657.9, 378 km/h, |slip| 2.6, 206 -0.377, 203 -0.110
+  19f row 1, |slip| <= 12 to 5800: max 46.68 -> RED; row 2, |206| <= 0.5 at 5738: -0.177 at row 5738.0 -> green; row 3, no spin to 5800: green
+  19f falsifiers: 15 before 5800 with 214 = 0 from before 5690: MET (hand-over row 5657.9, over 15 at row 5740.8); a slide before 5655: not met
+  R10 to 5655: max |slip| 5.8; to 5700: 8.7; none over 15 to row 5700
+  at the window's end: row 5735.8, |slip| 12.5, 209 = 1, 214 = 0, 203 0.089
+  slide row (no |slip| over 15 within 0.7 s of the window's end, B's scope): max 46.0 to +0.7 s, first over 15 at +0.056 s, row 5740.8: RED
+  214 ends: t 177.251, -0.782 s from the window's end, row 5657.9, 209 = 1; 209 = 1 through the end + 0.5 s: yes -> green
+
+pass 3: touchdown t 277.044, row 5506.1, 455 km/h; the window from t 277.036 to 279.036
+  bar: ON THE ROAD through row 5900 (t 280.974, +3.93 s, 357 km/h, -0.05 m off the line)
+  touchdown state: 206 0.730 m, roll 8.2 deg; lip yaw -5.4 deg/s (t 275.594-275.744) -> INSIDE the gate
+  |slip| from touchdown to row 5800: max 46.8 at +2.728 s, row 5794.4; first over 15 at +2.046 s, row 5740.8 -> RED
+  hand-over (214's first 0 after touchdown): t 278.257, +1.213 s, row 5658.5, 379 km/h, |slip| 2.7, 206 -0.422, 203 -0.114
+  19f row 1, |slip| <= 12 to 5800: max 46.75 -> RED; row 2, |206| <= 0.5 at 5738: -0.174 at row 5738.1 -> green; row 3, no spin to 5800: green
+  19f falsifiers: 15 before 5800 with 214 = 0 from before 5690: MET (hand-over row 5658.5, over 15 at row 5740.8); a slide before 5655: not met
+  R10 to 5655: max |slip| 5.9; to 5700: 9.2; none over 15 to row 5700
+  at the window's end: row 5736.0, |slip| 12.7, 209 = 1, 214 = 0, 203 0.086
+  slide row (no |slip| over 15 within 0.7 s of the window's end, B's scope): max 46.3 to +0.7 s, first over 15 at +0.054 s, row 5740.8: RED
+  214 ends: t 278.257, -0.779 s from the window's end, row 5658.5, 209 = 1; 209 = 1 through the end + 0.5 s: yes -> green
+
+bar: on the road through row 5900 on 3 of 3 passes read

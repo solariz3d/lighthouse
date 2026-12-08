@@ -1,0 +1,159 @@
+his 4 TH lap replays found: 1,1,1,1
+the 4 agree on one track and layout: [33mtrue[39m
+the 4 TH laps, car 0: G#200, G#200, G#200, G#200 | same skin in all 4: [33mtrue[39m
+
+## every replay (108), car 0, by track
+  TH G#200: 6 replays, newest 2026-08-27
+  other G#176: 2 replays, newest 2026-10-30
+  other G#178: 1 replays, newest 2026-10-31
+  other G#180: 4 replays, newest 2026-10-31
+  other G#182: 1 replays, newest 2026-10-31
+  other G#184: 2 replays, newest 2026-10-31
+  other G#196: 2 replays, newest 2026-10-30
+  other G#198: 1 replays, newest 2026-07-25
+  other G#200: 81 replays, newest 2026-11-25
+  other G#201: 2 replays, newest 2026-10-31
+  other G#202: 2 replays, newest 2026-01-18
+  other G#203: 3 replays, newest 2026-11-27
+  other G#31: 1 replays, newest 2026-07-22
+  unreadable or not v16: [33m0[39m
+
+## cfg/race.ini (the last launch)
+  written 2026-12-04T19:33Z; track TH: false; [RACE] MODEL G#200; [CAR_0] MODEL NOT INSTALLED; skin folder exists in it: false
+  out/race_out.json, written 2026-12-04T20:01Z: track TH false; player car G#200
+
+## setups: car folders holding a folder for the TH track (existence only)
+  G#178: 0 files, newest -
+  G#180: 0 files, newest -
+  G#182: 0 files, newest -
+  G#184: 0 files, newest -
+  G#198: 0 files, newest -
+  G#200: 12 files, newest 2026-09-13
+  G#201: 5 files, newest 2026-10-04
+  G#202: 0 files, newest -
+  G#203: 0 files, newest -
+
+## Content Manager: files naming the TH track id, and the installed car ids each names (counts)
+  a file in Progress (mtime 2026-10-31): names TH; installed car ids named: G#209
+  a file in Progress (mtime 2026-12-04): names TH; installed car ids named: G#31 G#32 G#46 G#58 G#72 G#80 G#93 G#100 G#108 G#146 G#148 G#157 G#160 G#161 G#175 G#178 G#180 G#182 G#184 G#186 G#192 G#194 G#197 G#198 G#200 G#201 G#202 G#203 G#209
+  a file in Progress (mtime 2026-12-04): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-09-04): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-09-04): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-09-04): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-09-04): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-09-04): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-09-05): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-09-05): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-09-05): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-09-05): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-09-05): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-09-05): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-09-05): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-09-05): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-09-05): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-09-07): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-09-07): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-09-08): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-09-08): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-09-15): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-09-15): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-09-15): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-09-23): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-09-25): names TH; installed car ids named: G#176 G#200
+  a file in Progress (mtime 2025-09-25): names TH; installed car ids named: G#176 G#200
+  a file in Progress (mtime 2025-09-25): names TH; installed car ids named: G#176 G#180
+  a file in Progress (mtime 2025-09-25): names TH; installed car ids named: G#176 G#180
+  a file in Progress (mtime 2025-09-25): names TH; installed car ids named: G#176 G#200
+  a file in Progress (mtime 2025-10-01): names TH; installed car ids named: G#176 G#184
+  a file in Progress (mtime 2025-10-02): names TH; installed car ids named: G#176 G#200
+  a file in Progress (mtime 2025-10-02): names TH; installed car ids named: G#176 G#200
+  a file in Progress (mtime 2025-10-04): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-11-10): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-11-10): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-11-12): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-11-12): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-11-27): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-11-28): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-11-28): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-11-28): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-11-28): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-11-28): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-11-28): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-11-28): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-11-28): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-11-28): names TH; installed car ids named: G#182 G#200
+  a file in Progress (mtime 2025-11-28): names TH; installed car ids named: G#180 G#200
+  a file in Progress (mtime 2025-11-28): names TH; installed car ids named: G#200 G#203
+  a file in Progress (mtime 2025-11-28): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-12-19): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2025-12-31): names TH; installed car ids named: G#178 G#182 G#186 G#188 G#200 G#203
+  a file in Progress (mtime 2026-01-04): names TH; installed car ids named: G#178 G#182 G#186 G#188 G#200 G#202 G#203
+  a file in Progress (mtime 2026-01-07): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-01-10): names TH; installed car ids named: G#178 G#182 G#186 G#188 G#200 G#202 G#203
+  a file in Progress (mtime 2026-01-17): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-01-19): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-01-19): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-01-19): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-01-20): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-01-22): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-01-22): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-01-23): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-01-23): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-01-24): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-01-25): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-01-25): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-01-27): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-01-28): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-01-28): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-01-30): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-01-31): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-01-31): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-02-01): names TH; installed car ids named: G#175 G#176 G#180 G#182 G#184 G#186 G#188 G#194 G#197 G#198 G#200 G#202 G#203
+  a file in Progress (mtime 2026-02-07): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-02-10): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-02-11): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-02-12): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-02-12): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-02-14): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-02-15): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-02-15): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-02-15): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-02-15): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-02-16): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-03-14): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-06-30): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-07-01): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-08-30): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-09-04): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-09-05): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-09-10): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-09-17): names TH; installed car ids named: G#200
+  a file in Progress (mtime 2026-10-07): names TH; installed car ids named: G#200 G#201
+  a file in Values.data (mtime 2026-12-07): names TH; installed car ids named: none
+
+## hashes (sha256, first 16) of the 13 physics files
+  AI copy car19f (E, car19f-p70): data folder true, data.acd false
+  B's car21 source (run19f/cars/car19f): data folder true, data.acd false
+  G#200: data folder false, data.acd true sha 310923234c261cf6
+  G#201 (emulate: best match): data folder true, data.acd false
+
+  file | col0 | col1 | col2 | col3
+    col0 = AI copy car19f (E, car19f-p70)
+    col1 = B's car21 source (run19f/cars/car19f)
+    col2 = G#200
+    col3 = G#201 (emulate: best match)
+  tyres.ini | 103ed20551317d97 | 103ed20551317d97 | - | 103ed20551317d97
+  tire_lat_curve.lut | 000432e5615624df | 000432e5615624df | - | 000432e5615624df
+  tire_long_curve.lut | 7bd525f45f6dd6a3 | 7bd525f45f6dd6a3 | - | 7bd525f45f6dd6a3
+  power.lut | fd50f32bd90e896c | fd50f32bd90e896c | - | 48bc4ae3611e238b
+  drivetrain.ini | 83f5adf470d698da | 83f5adf470d698da | - | 83f5adf470d698da
+  brakes.ini | 3cc7df47447c2041 | 3cc7df47447c2041 | - | 3cc7df47447c2041
+  car.ini | 63d53008ae87e220 | 63d53008ae87e220 | - | 891b363103da4cab
+  engine.ini | 13f05d5082a61970 | 13f05d5082a61970 | - | 13f05d5082a61970
+  aero.ini | d525fc7aff7a7546 | d525fc7aff7a7546 | - | d525fc7aff7a7546
+  suspensions.ini | db38f7d1627ee668 | db38f7d1627ee668 | - | 1bbd6e1ce14f81ba
+  script.lua | ad4be5e5e5ed6807 | ad4be5e5e5ed6807 | - | 1df19146ef414cea
+  script_wheelsteerctrlr.lua | 11faaee4b20333e8 | 11faaee4b20333e8 | - | 8f98b9ab1e186ced
+  steering_mult_options.lut | edf403768fc01bf2 | edf403768fc01bf2 | - | edf403768fc01bf2
+
+  equal to col0 (the AI copy), of 13: 13 | 13 | 0 | 8
