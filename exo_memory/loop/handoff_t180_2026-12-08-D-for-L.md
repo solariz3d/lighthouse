@@ -36,6 +36,9 @@ Each asset under 2 GiB (split the replays by track if needed). Lap data and car 
 | car21 base tree | `C:\consonance-scratch\b-d706\run21\cars\car21` + car21.sha | 181 M | the base every car21 build starts from |
 | car21d tree | `C:\consonance-scratch\b-d706\run21d\cars\car21d` + car21d.sha | 182 M | ladder step 1 is built from it (B §12.10's fix) |
 | run records | `e-d706\p1\car21`, `car21b`, `car21c`, `car21d` (rec/ 86+235+76+105 M) + each -csp.log and -log.txt | ~0.5 G | the c21 control laps and the failures, for comparison |
+| E's staged cars, AS THEY RAN | `C:\consonance-scratch\e-d706\car21-p70` and `e-d706\car21d` (+ each .sha) | 181 M each | the run car is B's tree PLUS E's 0.70 sweep file (mkcar21d.js:2-3); B's tree alone is not what ran |
+| E's staging and post-run files | `e-d706\mkcar21*.js`, `mkpostrun21*.js`, `postrun21*.sh`, `passes21d.js`, `p1\d706-car21*.run.ini` and `.cmd` | small | how each run was staged and checked |
+| seats' scratch-only tools | P: `p-d706\*.js` (28, incl. score21c/d, give21d, passes21d, sec37c); C: `c-d706\*.js` (15, incl. grip21, r1bscore); O: `o-d706\probe21d.js`, `cmpok.js`, `treediff.js` | small | found by `comm` of scratch .js against every .js on origin's hand-back evidence: none of these is on git |
 
 Left out on purpose: `c-d706\car17r` (1.5 G) and C's other car17/jackfit/ps copies (not on this ladder); the `e-d706\p1` runs
 before car21 (15 G in all).
@@ -45,7 +48,12 @@ before car21 (15 G in all).
 2. E then DOWNLOADS every asset back into a fresh folder and runs `sha256sum -c MANIFEST.sha256` there. The hand-back carries the
    count (N of N OK) and each asset's size. An upload alone is not the check.
 3. The librarian reads the hand-back and checks the asset list against this table by name.
-4. On L, L's librarian downloads, runs `sha256sum -c` again, and checks L's CSP and TH layout against the records' track hash
+4. **The third check, that the SET is complete and not only the bytes:** from the downloaded folder only (scratch renamed out of
+   reach for the run), E runs P's `sec37b.js` on the car21 record against lap A's rows, and C's `slide21.js` (run21 data, the car21 record, lap A's
+   replay, through the realtyre parser). Both must print their committed outputs (P §37: car21 101.003 s; slide21's public output
+   sha256 7ec5d4e91dbc951b, C §10.7). A missing file
+   shows as a require or open error. No AC.
+5. On L, L's librarian downloads, runs `sha256sum -c` again, and checks L's CSP and TH layout against the records' track hash
    (each run's track-before.json) before any run.
 
 Inferred, to check on L: whether L already holds any of these (it held car14-17 and the run 7-11 records on 12-07).
