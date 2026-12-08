@@ -12,15 +12,43 @@ subscription, so the hold carries over: one ladder step per night at most, no st
   driver b-d706-car21d e429d5e6f; G1 amended by name. Arms: gear vs c21. Bar: laps TH clean, engine rpm follows the engaged gear.
   This is also his "barely reving" (05:08).
 
-## 2. What D must push before L can work (checked 12:1x D)
-| what | where | state |
+## 2. What D must push and release before L can work (checked 12:1x D by du, ls, git ls-remote, gh)
+**His 12:13 catch:** "make sure all relevant info is double checked, especially a release to carry the relevant bigger files and replays.
+I know you didnt do that". He was right: the first version of this table named three small files and no replays, no cars, no records.
+
+### Git (origin branches)
+| what | where | state at 12:1x |
 |---|---|---|
-| lighthouse main | Desktop checkout | 9 commits not on origin (4b8cb928d back to cce3561d5); origin has 1 not here (9e2e25c18) |
-| O's arm-split tow + lap cut | t180-ai-driver `o-d706-armpass` a1bed40 | NOT on origin (2 ahead of origin/main in o-d706/wt-arms) |
-| E's run harness | t180-ai-driver `e-d706-car0` | local ce8e3a1, origin 38e10a59a: newer local commits not pushed |
-| B's car21 family drivers | b-d706-car21, 21b, 21c, 21d (e429d5e6f), 21s, 21t | on origin |
-| lap data L needs to score: his lap A rows (P's ref_rows.tsv), P's envelope tables, the car21 base tree list | D scratch only | no release yet; private release only, never git |
-Inferred, to check on L: whether L holds the car21 base tree (run21/cars/car21) and the TH profile (release l302-lines-2026-12-06).
+| lighthouse main | Desktop checkout | 13 commits local; origin has 9e2e25c18 not here. Chair pulls, then pushes |
+| O's arm split, tow + lap cut | t180-ai-driver `o-d706-armpass` a1bed40 | NOT on origin. O pushes |
+| E's run harness | t180-ai-driver `e-d706-car0` | local ce8e3a1, origin 38e10a59a. E pushes |
+| B's car21 drivers | b-d706-car21, 21b, 21c, 21d e429d5e6f, 21s, 21t | on origin |
+
+### Private release `d706-to-l-2026-12-08` on solariz3d/t180-ai-driver (PRIVATE, checked by gh), every asset in a sha256 MANIFEST
+Each asset under 2 GiB (split the replays by track if needed). Lap data and car files go here only, never git.
+| asset | source on D | size (du) | why L needs it |
+|---|---|---|---|
+| replays | `C:\consonance-scratch\o-d690\replays\` (108 .acreplay; lap A 130926-180804 is in it) | 3.1 G | P's envelope and ideal lap, lap A, C's slide reads |
+| replay parser | `C:\consonance-scratch\realtyre\` (analyze.js sha256 0aa50e50…, acreplay.js, the rest) | 588 K | every reader of his replays requires it |
+| his recorder files | `C:\consonance-scratch\a-d706\his\` | 13 M | his inputs (Fable 8) |
+| P's scoring data | `C:\consonance-scratch\p-d706\envelope\` (352 K) and `p-d706\tech\` (ref_rows.tsv; 4.4 M) | ~5 M | envelope check(), lap A rows by section |
+| C's grip readers' scratch | `C:\consonance-scratch\c-d706\v3\` | 152 K | read21c, ceil230, brake21c inputs |
+| car21 base tree | `C:\consonance-scratch\b-d706\run21\cars\car21` + car21.sha | 181 M | the base every car21 build starts from |
+| car21d tree | `C:\consonance-scratch\b-d706\run21d\cars\car21d` + car21d.sha | 182 M | ladder step 1 is built from it (B §12.10's fix) |
+| run records | `e-d706\p1\car21`, `car21b`, `car21c`, `car21d` (rec/ 86+235+76+105 M) + each -csp.log and -log.txt | ~0.5 G | the c21 control laps and the failures, for comparison |
+
+Left out on purpose: `c-d706\car17r` (1.5 G) and C's other car17/jackfit/ps copies (not on this ladder); the `e-d706\p1` runs
+before car21 (15 G in all).
+
+### The double check (the step that was missing)
+1. E builds the release with `MANIFEST.sha256` (one line per file: sha256 and path).
+2. E then DOWNLOADS every asset back into a fresh folder and runs `sha256sum -c MANIFEST.sha256` there. The hand-back carries the
+   count (N of N OK) and each asset's size. An upload alone is not the check.
+3. The librarian reads the hand-back and checks the asset list against this table by name.
+4. On L, L's librarian downloads, runs `sha256sum -c` again, and checks L's CSP and TH layout against the records' track hash
+   (each run's track-before.json) before any run.
+
+Inferred, to check on L: whether L already holds any of these (it held car14-17 and the run 7-11 records on 12-07).
 
 ## 3. Room items still owed (loop/OWED.md, open rows)
 - D: pull, rebuild and restart (D694, L300 guard, L301 holds); D: the car15-17 line files' sha256 check (L302).
