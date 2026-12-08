@@ -4160,3 +4160,143 @@ On his rows under 15°, sections 7 (0.83 s), 5 (0.69), 6 (0.66) and 2 (0.64) ris
 SOURCES: the chair's 11:09:00Z (librarian/2026-12-06.md "05:0x"); E's car21c record and CSP log above; car21b's record (§38); B
 `p-d706-car21-B` §11.3; O `p-d706-readcar0-O` §71
 NEXT: librarian reads §39 of the P D706 scorecard when this ring lands
+
+## 40. car21d's run, ended by him: the jump approach, rows 4900-5650, d-all pass 5 and d-noV3 pass 2 against c21 pass 4 (the chair's 12:13:32Z; TIER check it; no AC)
+
+stopped at: writing a pass-by-pass reader for the car21d per-arm score of 11:54:57Z, in scratch, never filed; no merge, commit, push or
+AC run was open. This order replaced that score. The crest-load addition of 11:59:12Z is not in hand: its reader (`give21d.js`,
+scratch) is built and checked on car21c, but it has not been read on car21d, so it waits.
+- On car21c the reader reproduces O's probe21d line-load figures at rows 230-269: 0.70, 0.60, 1.02, 0.72, against O's 0.69, 0.60, 1.02, 0.71.
+- It also reproduces C's measured-load figures for c21 exactly: given / ceiling 0.95, 1.03, 0.81, 0.85 (C §10.8's `[o230b]`).
+
+**His word, as the order gives it:** "saw it crash on jump. it isnt doing it right". He ended the run.
+
+**The source:**
+- E's car21d record (`e-d706\p1\car21d\rec`, 188 files). Its digest is sha256 ee4733d08ec75e7a, taken over the `sha256sum rec_*.tsv` listing.
+- Its CSP log (sha256 44ca468abf9c3149).
+- Read offline. The lip is row 5324 and the landing row is 5503 (the car's own log).
+
+### 40.0 Answer
+
+**d-all (pass 5) never reached the take-off.** At rows 4852-4893 it spun at 351-357 km/h: |β| went from 21° to 88° in 0.3 s. It left the ground at rows 4931-4940 at 336 km/h, 5-7 m off the line, with the steer going to full lock. It rolled through ±180° in the air and came down off the road. The game put it back at row 5040.
+- c21 crossed the same rows 40-45 km/h slower: 307 km/h at rows 4875-4899 against d-all's 348. It slid there too, 47.6° against d-all's 83°.
+- c21 then took off straight from the crest at row 4967 (300 km/h, |β| 10°, offset 0.13 m) and landed at row 5103.
+
+**d-noV3 (pass 2) went over the lip at 260 km/h against c21's 435.** It was in first gear for the whole pass with full gas, held at 203 km/h on the approach and reaching 252 km/h at the lip. It asked for second on 35% of its ground frames and never got it.
+- Its flight lasted 2.41 s, against c21's 1.42 s.
+- In the air it pitched nose-down to 33° and rolled to 35°. c21 pitched 14° nose-down and rolled 17° the other way.
+- It touched at row 5501 at pitch −54° and roll −112°. Its speed fell from 276 to 125 km/h.
+- It then rolled over to row 5599, with no 25-row bin there that had all four wheels down. The steer was at full lock under the ground law (mode 1), and it was towed.
+
+**Which edit differs at each departure:**
+
+d-all: the masks there are the same as on the rows before, so no edit switches on at the departure itself.
+- The masks were 56 (gear stepped down d, V3, the gate) and 57 (with edit a).
+- Edit b and the target cap (64) were never set anywhere in rows 4600-5650.
+- Edit a's rows begin at row 4862, the row the spin begins, and end at row 4921. Over them the gas rises from 0.03 to 0.52.
+- What differs from c21 is the speed. The target is the same, 349 km/h at rows 4875-4899, and was not capped. d-all drove at it; c21 ran 42 km/h under it.
+- The gate arm (pass 7, gate only) crossed the same rows at 309 km/h, c21's speed, with |β| 61°, and took off straight at row 4968 (299 km/h, |β| 4°, offset 0.14 m). So the gate alone does not throw the car at the crest.
+- **Not separated by this run:** whether V3, edit a or the gear gives d-all its extra 40 km/h. Both d-noV3 passes that crossed these rows were in first gear at 203 km/h, so V3's half has no pair here.
+
+d-noV3: the gear (edit d) differs. Its passes from the box never leave first (40.3). The gate was on (mask 40/41), but at the lip its |β| was under 2°. In the flight (mode 4) every arm reads mask 0.
+
+**The first crest (rows 4930-4970) has no air control on any arm.** The car stays in mode 1, its ground law, while airborne. d-all there steered to full lock (1.02-1.07) and braked up to 0.75 in the air. c21 and the gate arm take off straight there and survive it. Only the lip at row 5324 is flown in mode 4.
+
+### 40.1 The passes (the record's arm index and the log's pass-end lines; passes21d.js)
+
+Every pass ended on a tow, a put-back or a line crossing. After a put-back the next arm started from the pit box. No arm drove a flying timed lap, so the per-arm lap score is not readable from this run.
+
+| # | arm | from-to s | start | how it ended | engaged gear, ground frames | requested (as gear) |
+|---|---|---|---|---|---|---|
+| 1 | d-all | 0.0-174.4 | from the pit, 60 km/h at row 31 | the line, lap 1 162.786 s | 1st 100% | 1st 48%, 2nd 51% |
+| 2 | d-noV3 | 174.4-269.9 | rolling, 261 km/h at row 4 | stuck (no ground) at row 5599, towed | 1st 100% | 1st 65%, 2nd 35% |
+| 3 | gate | 269.9-272.7 | at row 5601 after the tow | put back by the game | - | - |
+| 4 | c21 | 272.8-393.1 | from the pit | the line (lap 2 event, 218.740 s, spans passes 2-4) | 6th 100% | 5th |
+| 5 | d-all | 393.2-443.8 | rolling, 472 km/h at row 7 | off the road at row 5032, put back | 2nd 12%, 3rd 33%, 4th 35%, 5th 20% | the same within 2 points |
+| 6 | d-noV3 | 443.8-559.7 | from the pit | stuck (no ground) at row 5723, put back | 1st 100% | 1st 71%, 2nd 29% |
+| 7 | gate | 559.7-658.0 | from the pit | stuck (no ground), towed; the log names row 5218 | 6th 100% | - |
+| 8 | c21 | 658.0-661.9 | after the tow | put back by the game | - | - |
+| 9 | d-all | 662.0-836.2 | from the pit | the line (lap 3 event, 443.058 s, spans passes 5-9) | 1st 100% | 1st 52%, 2nd 47% |
+| 10 | d-noV3 | 836.2-932.1 | rolling, 261 km/h at row 3 | stuck (slow) at row 5514, towed | 1st 100% | 1st 68%, 2nd 32% |
+
+- Every arm that departed did so between rows 5032 and 5723: d-all (5), d-noV3 (2, 6, 10) and the gate (7).
+- The gate pass 7 spun at rows 5150-5199, down to 48 km/h. It then went over the lip at 267 km/h and landed at row 5502. It left the road later: its last 3 s are airborne at full lock, and the record's row there jumps from 6717 to 5227. Where it left is not read here.
+
+### 40.2 The approach, per 25 rows (km/h · gear · |β| median · offset (206) median, m · fewest wheels with travel)
+
+| rows | c21 p4 | d-all p5 | d-noV3 p2 | gate p7 |
+|---|---|---|---|---|
+| 4700-4724 | 398 · 6 · 25° · −0.49 · 4 | 462 · 4 · 38° · −0.31 · 4 | 228 · 1 · 42° · −0.47 · 4 | |
+| 4775-4799 | 408 · 6 · 12° · −0.34 · 4 | 409 · 4 · 16° · −0.32 · 4 | 221 · 1 · 18° · 0.00 · 4 | |
+| 4825-4849 | 364 · 6 · 15° · 0.18 · 4 | 366 · 3 · 13° · −0.03 · 4 | 216 · 1 · 12° · 0.19 · 4 | 365 · 6 · 13° · 0.14 · 4 |
+| 4850-4874 | 344 · 6 · 26° · 0.46 · 4 | 354 · 3 · 36° · 0.06 · 4 | 204 · 1 · 32° · 0.40 · 4 | 344 · 6 · 30° · 0.59 · 4 |
+| 4875-4899 | 307 · 6 · 48° · 0.55 · 4 | **348 · 3 · 83°** · 0.46 · 4 | 203 · 1 · 45° · −0.26 · 4 | 309 · 6 · 61° · 0.74 · 4 |
+| 4900-4924 | 281 · 6 · 47° · 0.30 · 4 | 342 · 3 · 44° · **3.19** · 3 | 203 · 1 · 30° · −0.32 · 4 | 307 · 6 · 31° · −0.22 · 4 |
+| 4925-4949 | 296 · 6 · 25° · −0.19 · 4 | 336 · 3 · 16° · **6.58 · 0** | 203 · 1 · 23° · −0.07 · 4 | 319 · 6 · 21° · −0.16 · 4 |
+| 4950-4974 | 301 · 6 · 10° · −0.13 · 4 | 333 · 3 · 75° · 14.47 · 0 | 203 · 1 · 3° · −0.29 · 4 | 306 · 6 · 4° · −0.14 · 4 |
+| 5025-5049 | 202 · 6 · 46° · 0.30 · 4 | off the road (mode 7) | 203 · 1 · 72° · −0.77 · 4 | |
+| 5200-5224 | 372 · 6 · 3° · 0.02 · 4 | | 232 · 1 · 2° · −0.05 · 4 | |
+| 5300-5324 | 432 · 6 · 0.2° · 0.09 · 4 | | 252 · 1 · 0.6° · 0.08 · 0 | |
+| 5475-5499, in the air | 452; pitch −13.8°, roll 17.0° | | 276; pitch −32.7°, roll −35.1° | |
+| 5500-5524 | 455 · 6 · 2° · −1.35 · 0 | | 123 · 1 · 37° · −3.60 · 0 | |
+| 5550-5574 | 477 · 6 · 8° · −1.35 · 4 | | 123 · 1 · 37° · 15.92 · 0 | |
+
+The targets (204) on these rows are the same profile on every arm: 349-351 km/h at rows 4875-4924, 453 at the lip.
+
+### 40.3 Speed, gear, take-off and landing
+
+| | c21 p4 | d-all p5 | d-noV3 p2 |
+|---|---|---|---|
+| crest take-off (record) | row 4967, 300 km/h; landed row 5103 after 2.06 s, on the road | row 4897, 341 km/h (0.21 s); again at row 4933, 336 km/h, with no landing on the road | row 4970, 203 km/h; landed row 5101 after 2.31 s, on the road |
+| the lip, row 5324 (log) | jack held 1.09 s, released at 435 km/h; flight 1.42 s, ended at row 5501 | not reached | jack held 1.07 s, released at 260 km/h; flight 2.41 s, ended at row 5501 |
+| after landing | recovery ended at row 5652 | | recovery ended at row 5544; stuck (no ground) at row 5599 |
+| gear on the approach | 6th | 4th, down to 3rd at row 4841 (gas 0.01), down to 2nd at row 4986 (in the air) | 1st; asks for 2nd on rows 4600-4849 and 5125-5324 |
+| "gear … with gas" lines | none | one (5th at row 1661) | rows 1216, 3146, 4073, 4395, 5160, 5506 |
+
+**d-all, every 0.1 s from 437.85 s** (jump21d-dall-takeoff.out):
+- Row 4841: the downshift to 3rd at 362 km/h. Gas 0.01, brake 0.10, |β| 13.5°.
+- Rows 4852-4883: |β| 21 → 37 → 64 → 88° with the gas at 0.01-0.16. Mask 57 from row 4862.
+- Rows 4893-4931: |β| falls 87 → 23° as the steer goes 0.27 → 0.92, but the offset grows 1.04 → 4.98 m.
+- Rows 4931-4940: the last wheels leave the ground at 336 km/h. In the air the steer is 1.02-1.07 and the brake goes 0.10 → 0.75.
+- By row 4978 the roll is −77°; by 4997 it is 166°.
+
+**The engine braking does not show apart from c21's pattern** (the slip ratios sr0-3, by slipr.js, per 10 rows):
+- Rows 4800-4849: the front and rear are the same on d-all, −0.014 to 0.008, as on c21.
+- Rows 4850-4859: the rear right is ahead of the front right on both cars. d-all reads 0.067 against 0.031; c21 reads 0.021 against 0.005.
+- From row 4860, all four of d-all's go to 0.28-4.1 together as the car goes sideways. c21's reach 0.02-0.32.
+- A rear-only slip after the downshift would show the rear apart from the front well before the spin, and it does not.
+
+**d-noV3's first gear:**
+- Every pass that began in first stays in 1st on 100% of its ground frames, while asking for 2nd on 29-51% of them. That is d-all's passes from the pit (1 and 9), d-noV3's from the pit (6), and d-noV3's rolling on from a first-gear d-all pass (2 and 10).
+- The pass that started rolling in 6th from c21's lap (d-all 5) shifts from 2nd to 5th, with the engaged gear matching the request within 2 points.
+- So the stepped-down gear (edit d), once in first, does not shift up. The car stays at 203 km/h with full gas.
+- §12.3's B-gear clause "the engaged gear is the requested gear on ≥ 90% of ground rows" fails on those passes. Why it does not shift is B's question; it is not read here.
+
+### 40.4 What this does not read
+- Lap times per arm: no arm has a flying timed lap (40.1).
+- Section angles, the envelope flags and O §73's falsifier: replaced by this order. The crest-load reader waits, checked as above.
+- The landing's slope and bank, the aim and air-control lines: they are left out; they carry the track's geometry.
+
+### 40.5 Evidence (in `p-d706-scorecard-P_2026-12-07_evidence/`)
+
+| file | sha256 | what |
+|---|---|---|
+| `d40_jump21d.js` | dc3291e7cab9d47c | the jump reader: log jump lines, take-off and landing events, per-bin and per-0.1 s tables |
+| `d40_passes21d.js` | 2c7d0412d4f08c14 | the passes: arm, start, end cause, gears |
+| `d40_slipr.js` | c11149a347fd7e15 | slip ratios per wheel, per 10 rows |
+| `d40_jump21d.out` | 50da2f64b8bc55b6 | rows 4900-5650: c21 p4, d-all p5, d-noV3 p2 |
+| `d40_jump21d-approach.out` | 3fb4b694ba7d8e57 | rows 4600-4949, the same three |
+| `d40_jump21d-dall-takeoff.out` | 585a017fc977ed22 | d-all p5, the last 7.4 s at 0.1 s |
+| `d40_jump21d-gate7.out` | c33b1a6134b1294f | the gate arm, pass 7, rows 4825-5249 |
+| `d40_passes21d.out` | d60aba9bda37027c | the ten passes |
+
+Run them like this:
+- `node passes21d.js <rec dir> <CSP log> <armsplit.js>`
+- `[FROM TO BIN LAST STEP] node jump21d.js <rec dir> <CSP log> <armsplit.js> <label:t0-t1> ...`
+- `node slipr.js <rec dir> <t0> <t1> <row0> <row1>`
+
+`armsplit.js` is O's, from its log-zero only. The outputs print rows, seconds, km/h, degrees, metres of offset, masks and counts: no position and no value of his car.
+
+SOURCES: the chair's 12:13:32Z (librarian/2026-12-06.md "06:12"); E's car21d record and CSP log above; B `p-d706-car21-B` §12; C
+`p-d706-grip-ring-C_2026-12-08c` §10.8 (dd927dd1d); O `p-d706-readcar0-O` §72-§73 (5b0344320)
+NEXT: librarian reads §40 of the P D706 scorecard when this ring lands

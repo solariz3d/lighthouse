@@ -1,0 +1,14 @@
+record: 172079 car-1 frames, 3 lap events (lap 1 162.786 s at 174.4 s; lap 2 218.740 s at 393.1 s; lap 3 443.058 s at 836.2 s); log: 10 pass-end lines
+| # | arm | from s | to s | start | rows driven in mode 1 (first -> last) | km/h median, max | crossings in it | how it ended | engaged gear on ground frames (gear: share) | requested as gear (share) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | d-all | 0.0 | 174.4 | rolling, 60 km/h at row 31 | 9335 (31 -> 3) | 213, 381 | lap 1 162.786 s | a line crossing | 1: 100% | 1: 48%, 2: 51%, 3: 1%, 4: 0% |
+| 2 | d-noV3 | 174.4 | 269.9 | rolling, 261 km/h at row 4 | 5419 (4 -> 5600) | 205, 271 | none | stuck (no ground) at row 5599; towing to row 5599 | 1: 100% | 1: 65%, 2: 35% |
+| 3 | gate | 269.9 | 272.7 | rolling, 131 km/h at row 5601 | 18 (5601 -> 5603) | 66, 131 | none | put back by the game at row 9606 (moved 538 m, reset counter rose) | - | - |
+| 4 | c21 | 272.8 | 393.1 | rolling, 60 km/h at row 31 | 9102 (31 -> 7) | 321, 587 | lap 2 218.740 s | a line crossing | 5: 0%, 6: 100% | 5: 100% |
+| 5 | d-all | 393.2 | 443.8 | rolling, 472 km/h at row 7 | 4503 (7 -> 5032) | 376, 549 | none | put back by the game at row 5040 (moved 0 m, reset counter rose) | 2: 12%, 3: 33%, 4: 35%, 5: 20% | 2: 12%, 3: 33%, 4: 37%, 5: 19% |
+| 6 | d-noV3 | 443.8 | 559.7 | rolling, 60 km/h at row 31 | 5516 (31 -> 5723) | 204, 265 | none | put back by the game at row 9606 (moved 653 m, reset counter rose) | 1: 100% | 1: 71%, 2: 29% |
+| 7 | gate | 559.7 | 658.0 | rolling, 60 km/h at row 31 | 6462 (31 -> 5218) | 308, 527 | none | stuck (no ground) at row 5218; towing to row 5218 | 6: 100% | - |
+| 8 | c21 | 658.0 | 661.9 | rolling, 126 km/h at row 5217 | 8 (5217 -> 5218) | 70, 126 | none | put back by the game at row 5218 (moved 0 m, reset counter rose) | - | - |
+| 9 | d-all | 662.0 | 836.2 | rolling, 60 km/h at row 31 | 9424 (31 -> 3) | 211, 381 | lap 3 443.058 s | a line crossing | 1: 100%, 6: 0% | 1: 52%, 2: 47%, 3: 1%, 4: 0% |
+| 10 | d-noV3 | 836.2 | 932.1 | rolling, 261 km/h at row 3 | 5336 (3 -> 5514) | 204, 271 | none | stuck (slow) at row 5514; towing to row 5514 | 1: 100% | 1: 68%, 2: 32% |
+after the last pass-end line: 0 frames to - s, 0 rows in mode 1
