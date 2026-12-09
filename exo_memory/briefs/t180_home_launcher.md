@@ -138,3 +138,8 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **2026-12-09 03:14 (L), his words:** "i dont think we should have a server list since there is only like two people who have persistent port forwarded servers, what people usually do is we just send the link for the server, you click it, and it causes content manager to open the server window to join. So we dont even rlly need to do anything for that regular servers without AI. People can join servers the same way they always have. What we will have to worry about eventually, is some how getting our AI to work for everyone at once on a multiplayer server, and I have no clue how that is going to work"
   - Ruled by him: no server list, no Online lap. Join links keep working through CM as they always have. This replaces the 03:10 entry's plan.
   - Open, his: the AI on a multiplayer server, for everyone at once. A research agent started 03:1x (librarian on L) maps the options before anything is planned.
+- **2026-12-09 03:17 (L), his words:** "this might help: <a CM join link> this is a portforwarded server for a t-180 track". The link is acstuff.club's `race/online/join` with ip, httpPort and an encrypted password. Its address is not written here.
+  - Read by the librarian with two GETs, `/INFO` and `/api/details`, on its HTTP port. That is the same public page CM reads when the link opens.
+    - 8 T-180 cars (ma_ and ohyeah2389_), 12 slots, a T-180 track, password set.
+    - No Server header, and `/api/details` is empty. Inferred: stock Kunos acServer, not AssettoServer.
+  - Passed to the multiplayer-AI research agent: whether any AI path needs hosts to change server software.
