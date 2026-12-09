@@ -159,3 +159,16 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **2026-12-09 06:41 (L), his words, after the first live hub:** "the hub looks decent for how it is now. one thing that I want fixed straight away, when you click builder, it then prompts you into another button press, it should auto open the moment you click builder"
   - Seen in P's live 03_hub_build_tab.png: the Build tab shows a card with "Open the Track Builder"; a second press is needed.
   - Reading: pressing Build opens the builder at once, with no card in between. The same rule holds for any mode tab that is a whole program (Paint and Textures, when they exist). He also sent an image at 06:4x that arrived on the librarian's side as a placeholder only.
+- **2026-12-09 06:49 (L), his words, as two screenshot names** (C:\Users\zackn\OneDrive\Pictures\Screenshots\):
+  - Content Manager's Quick drive screen: "we are missing so many functions from the drive screen, we need to replicate every function"
+  - Content Manager's Settings ▸ Assetto Corsa ▸ Video: "also for the settings we copy everything and then add our own section for the hub settings in the global content manager settings within the wrapper"
+  - Seen in the first picture, beyond what the hub has:
+    - modes: PRACTICE / HOTLAP / RACE / MORE ▸ (CM: Drift, Drag, Time attack, Track day, Weekend, Custom);
+    - stats: best lap, best lap on this track, driven in car, driven on track;
+    - the assists preset (Pro) and its fields; tyre blankets, car-specific controls, extended physics;
+    - conditions: real conditions, ideal conditions, temperature, wind with direction, track state (Green);
+    - hotlap options: penalties, ghost car, do not record ghost, ghost advantage; ballast and restrictor;
+    - presets: save preset, share link; the skin picker.
+  - Still out, by his earlier words: career, championships and challenges (01:52); a server list (03:14).
+  - Reading of the settings word: the hub's Settings tab carries CM's settings whole (Content Manager, Assetto Corsa, Custom Shaders Patch), plus one section of its own for the hub.
+  - Prior art: research/cm_acsettings_map_2026-12-09.md (A, L314) maps the Assetto Corsa tab in 381 rows. It does not map CM's own tab, the CSP tab, or Python apps, App windows, Damage displayer, Fanatec and Presets per mode (its "Not mapped" section). CM's Quick drive source is in the local clone, C:\consonance-scratch\a-l312\actools\AcManager\Pages\Drive\QuickDrive*.
