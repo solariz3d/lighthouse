@@ -97,3 +97,6 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - This replaces the 01:52 direction ("more like, Speed Raceresque then we had the trackbuilder"). The hub takes the BUILDER's look (its themes, type, panels and controls), so hub and builder are one program in one look.
   - Kept from round 2: the pruned tabs, the layout, the one-window navigation and the racing FX (his 01:58), with the FX drawn in the builder's look. The Speed Racer palette, slant and fonts yield. My reading; to confirm with him on the next render.
   - Folded into L315 for C: style app/home from the builder's own theme tokens (app/lib/tokens.js and the builder's css), not from speed_racer_ui_direction.
+- **2026-12-09 02:58 (L), his words, refining 02:57:** "but take our style for what we want the hub to be, and put it into the structure and UI of trackbuilder"
+  - So: STRUCTURE and UI come from the builder (its menubar, panels, controls, layout patterns and theme system); STYLE comes from the hub direction (the palette, the racing FX and the hub's character). My reading: the hub's style becomes a builder skin, `app/themes/<hub>.css`, through the builder's own token system. Hub pages are built from the builder's components, and the builder can wear the same skin, so the two are seamless.
+  - This corrects my 02:57 addendum 3, which dropped the style.
