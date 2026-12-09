@@ -64,3 +64,16 @@ His calls 1-5, then B, E and A at once; C after L315 lands; O and P as each piec
 - tyre blankets, car-specific controls, extended physics;
 - "Switch to full version";
 - a server list.
+
+## His answers, 2026-12-09 07:16 (L), verbatim
+"3. keep restrictor. 4. idk. 5. yes. 2. you shoould be able to tweak fuel usage, tire wear as well. Even the road temperature extended or whatever like how I have my current setup in content manager"
+
+What each answer means for the build:
+- **Call 2.**
+  - Fuel usage and tyre wear are Drive controls he can change, not locked values. Their defaults are 1×.
+  - The rest of the set holds as proposed: auto shifter off, damage 100 %, visual damage on, slipstream 1. These are not objected to and can be changed later.
+  - "road temperature extended": CM's custom road temperature, and its "expand bounds" ranges (A's map, conditions; E's map names "expand bounds"). The ranges match his current CM setup. B and E read his CM's current values READ-ONLY, from CM's own files, and set our ranges and defaults from them.
+- **Call 3:** the restrictor is kept.
+- **Call 4, "idk", so the librarian rules it:** no share link in L318. Save preset writes a file he can send; a share format of our own waits until someone needs it.
+- **Call 5:** online messages and developer apps go in the hub's Settings.
+- **Call 1 is still open** (assistsFile). B builds everything else; the assist-lock wiring waits for his word.
