@@ -33,3 +33,10 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
     - 4 track folders carry `t180` in their id.
     - 5 tracks name T-180 inside `ui/ui_track.json` (Miandros, centrifuge, coast, hazenloop, ohyeah2389_t180testtrack).
     - thunderhead_raceway matches neither test. So an id filter alone misses TH; it needs a stamp at export for builder tracks, plus a pin list.
+- **2026-12-09 01:41 (L), his words:** "shouldnt we copy all of the settings in content manager, but not CSP, so it is the base graphic settings and control settings, you know what I mean? Then you can make profiles just like in regular content manager, and it will even save the profile in base content manager. Will make it so people can tweak settings in both"
+  - This replaces the 01:4x line "CM's own settings … are linked to, not rebuilt" for AC's base settings. CSP stays in CM.
+  - Checked in CM's source (gh api, gro-ove/actools master) and on L:
+    - CM's AC-settings pages are `AcManager/Pages/AcSettings/` (Video, Audio, Controls with wheel, keyboard and controller pages, General, System, View, Chase camera, Python apps, Damage displayer, Fanatec, presets per mode).
+    - AC's live settings are `Documents\Assetto Corsa\cfg\*.ini` (video, controls, audio, assists, gameplay, camera_*). Both apps edit the same files, so a change in one shows in the other.
+    - **Controls profiles** are AC's own .ini files in `cfg\controllers\savedsetups` (`ControlsSettings.cs`:40-47), shared by AC and CM. L holds 2.
+    - **Video, audio and assists profiles** are CM's `.cmpreset` files under `%LOCALAPPDATA%\AcTools Content Manager\Presets\<Video Settings|Audio Settings|Assists>\` (`AcSettingsHolder.cs`:110, `PresetsManager.cs`:19). L has those folders. The Video folder is empty, so a video .cmpreset's inside has not been read: read one CM saves before the hub writes any.
