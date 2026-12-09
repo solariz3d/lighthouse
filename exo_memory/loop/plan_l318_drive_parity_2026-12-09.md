@@ -81,3 +81,5 @@ What each answer means for the build:
 - **His 07:18 (L), verbatim:** "and air temp". Air (ambient) temperature is set on its own, beside road temperature, both with his CM's extended ranges. It was already on the kept list (Temperature); this makes it explicit for B.
 
 - **His 07:20 (L), the modes** (brief `t180_home_launcher.md`, last entry): the world layer persists; the UI is a mode that swaps (Drive/hub, then the Livery editor, then the Track texture maker). For C: build the Drive UI as one mode layer, apart from the world layer, so a later mode can replace it whole, with the UI ascending out as the mode changes. For A: the prototype's world takes no UI and renders full-window behind any mode.
+
+- **Call 1 answered, 07:22 (L):** asked whether his yes covered the assist lock (a hub race leaves CM's Quick drive assists at the T-180 set and clears his preset name), he answered "yes?". So the lock goes in through `assistsFile=` (ArgumentsHandler.Race.cs:70-73). B wires it, carrying his player-set fuel and tyre wear.
