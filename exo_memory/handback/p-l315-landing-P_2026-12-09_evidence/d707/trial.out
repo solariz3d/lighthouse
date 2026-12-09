@@ -1,0 +1,102 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+[32m✔ rule 1 names a raw colour by file:line, and lets a token and a token's fallback through [90m(1.1439ms)[39m[39m
+[32m✔ rule 2 names an unknown token and a property the page defines, and lets a named layout variable through [90m(0.2449ms)[39m[39m
+[32m✔ rule 3 names a size, a weight, a face or a corner off the builder's scales, and passes the builder's own [90m(0.4901ms)[39m[39m
+[32m✔ rule 4 names a rule that restyles a builder control, and lets a page lay one out [90m(0.6653ms)[39m[39m
+[32m✔ rule 5 names a glow, a heavy shadow and a page's own focus mark, and passes the builder's small neutral shadow [90m(0.537ms)[39m[39m
+[32m✔ the hub's style is read from all three places: a stylesheet, an HTML page's <style> and style="", and a script's style strings [90m(5.1056ms)[39m[39m
+[32m✔ the builder's vocabulary is read: the shared tokens (lib/tokens.css, else index.html's :root) and every skin [90m(4.518ms)[39m[39m
+[32m✔ one copy of the tokens: once lib/tokens.css exists, both pages link it and app/index.html defines none of its names itself [90m(1.6835ms)[39m[39m
+[32m✔ the hub: rule 1, no raw colour [90m(0.261ms)[39m[39m
+[32m✔ the hub: rule 2, no token the builder does not have, and no property of its own but the layout ones [90m(3.5416ms)[39m[39m
+[32m✔ the hub: rule 3, no one-off size, weight, face or corner [90m(0.1136ms)[39m[39m
+[32m✔ the hub: rule 4, no restyled builder control [90m(0.4811ms)[39m[39m
+[32m✔ the hub: rule 5, no glow, and no focus mark but the builder's ring [90m(0.0814ms)[39m[39m
+[32m✔ a scan reads the cars and tracks, sorted by name, and picks the first of each with its first skin and layout [90m(7.2048ms)[39m[39m
+[32m✔ no Assetto Corsa: DRIVE is blocked as ac_not_found and launch_race is never called [90m(0.3145ms)[39m[39m
+[32m✔ a scan command that is not there is an error state named no_native, not a throw [90m(0.2703ms)[39m[39m
+[32m✔ AC found but no T-180 track: blocked as no_tracks [90m(0.1427ms)[39m[39m
+[32m✔ loose answers are read: no name falls back to the id, duplicates dropped, no layouts is one default layout, a non-data picture is dropped [90m(0.2209ms)[39m[39m
+[32m✔ the saved choice comes back where it still exists, and falls back to the first where it does not [90m(0.2467ms)[39m[39m
+[32m✔ a choice is kept across starts through the store [90m(0.7547ms)[39m[39m
+[32m✔ the spec is B's RaceSpec: practice carries its minutes, a race its laps, AI and AI level, a hotlap neither; the weather always; unused numbers are left out, never null [90m(0.3567ms)[39m[39m
+[32m✔ a track with one layout and a car with no skins send empty strings, as B reads them [90m(0.1433ms)[39m[39m
+[32m✔ the AI count is held under the layout's pit boxes less the player's, and comes down when a smaller layout is chosen [90m(0.1798ms)[39m[39m
+[32m✔ time of day snaps to five minutes inside 08:00 to 18:00; text that is not a time is ignored [90m(0.0883ms)[39m[39m
+[32m✔ DRIVE hands the spec to launch_race and waits; a second DRIVE while waiting calls nothing [90m(0.1978ms)[39m[39m
+[32m✔ Content Manager not found is an error state with its kind (B answers { ok: false, kind, message }); an unknown kind keeps its own message [90m(0.2718ms)[39m[39m
+[32m✔ while waiting, a result that is not in yet keeps it waiting; a new result ends it and becomes the last result [90m(0.3093ms)[39m[39m
+[32m✔ the native side holding no race ends the wait as noresult; the race is never shown as still running [90m(0.1014ms)[39m[39m
+[32m✔ stop waiting ends the wait, and a read that comes back after it is not applied [90m(0.1302ms)[39m[39m
+[32m✔ a result is read loosely: the player's best clean lap, other cars and cut laps left out, varied extras ignored [90m(0.1323ms)[39m[39m
+[32m✔ the racing FX run only when the system does not ask for reduced motion and the hub's switch is on [90m(0.0494ms)[39m[39m
+[32m✔ the car slot's still follows the skin, falls back to the car's, and the choice does not depend on it [90m(0.1574ms)[39m[39m
+[32m✔ every change reaches a subscriber; unsubscribing stops it [90m(0.2955ms)[39m[39m
+[32m✔ a result's track reads as the scan's names: track and layout, a bare track, or the text itself when nothing matches [90m(0.1639ms)[39m[39m
+[32m✔ the weather is one of AC's own, B's 3_clear by default; another id is refused; it is saved with the race [90m(0.1765ms)[39m[39m
+[32m✔ the AI level is 95 by default (launch.rs's), kept from 70 to 100, and saved; an older saved 60 reads as 70 [90m(0.0982ms)[39m[39m
+[32m✔ drive(over) lays the Drive mode's fields over the spec and sends them on the one launch path; a non-object is refused [90m(0.1969ms)[39m[39m
+[32m✔ the grid is B's: the AI first, each AI <n> in the player's car with its skins in folder order in turn, the player last; none outside a race [90m(0.4604ms)[39m[39m
+[32m✔ home_image: a path home_scan gave is read once, with { path }, and its data: image kept; a refusal or a missing file is null with its words [90m(0.4748ms)[39m[39m
+[32m✔ home_image keeps the newest 24 paths: the 25th read lets the oldest go, so it is read again when asked [90m(0.3369ms)[39m[39m
+[32m✔ home_image with no native side answers null, never a throw [90m(0.2151ms)[39m[39m
+[32m✔ a track picked by default whose picture is blank gives way to the first track with a real one, which is saved [90m(0.3215ms)[39m[39m
+[32m✔ a saved track is kept, blank or not: the walk is only for a track picked by default [90m(0.3126ms)[39m[39m
+[32m✔ a track chosen by hand while the pictures are read wins; with no real picture anywhere the first stays [90m(0.2576ms)[39m[39m
+[32m✔ the spec carries every kept control as launch.rs names it, at launch.rs's defaults, over the Home's choice [90m(7.4482ms)[39m[39m
+[32m✔ a practice with no length goes as 0 minutes (CM's untimed); a timed one as its minutes; other sessions keep the Home's [90m(0.4165ms)[39m[39m
+[32m✔ the temperatures top out at his ruled 36 and 60 °C (N1), in whole degrees; under 0 is 0 [90m(0.2947ms)[39m[39m
+[32m✔ fuel usage and tyre wear step by 0.01 inside launch.rs's 0-50 and 0-5 (F8) [90m(0.1903ms)[39m[39m
+[32m✔ a value that is not one leaves the field as it was: text, NaN, null, an empty field, a yes/no for a number, an unknown track state [90m(0.1951ms)[39m[39m
+[32m✔ the opponents' range: a weakest above the strongest pushes the strongest up, a strongest under the weakest pushes the weakest down (F7); both stay in 70-100 [90m(0.2045ms)[39m[39m
+[32m✔ the wind range moves together: a from above the to raises the to, a to under the from lowers the from [90m(0.5871ms)[39m[39m
+[32m✔ the grid shows each AI at the level launch.rs gives it: strongest first, down to the weakest, halves to even; one level when the ends meet [90m(0.4768ms)[39m[39m
+[32m✔ DRIVE sends the whole spec on the Home's one launch path, and the Home waits for its result [90m(0.3863ms)[39m[39m
+[32m✔ the choices are kept: a new session reads them back; a saved value out of range comes back inside it [90m(0.9849ms)[39m[39m
+[32m✔ the four stats come from home_stats for the current choice, and an answer for an older choice is dropped [90m(0.3845ms)[39m[39m
+[32m✔ stats that cannot be read are said as such, never thrown: no command in this build, or no choice [90m(0.3513ms)[39m[39m
+[32m✔ his CM's air and road temperature become the defaults when the hub has none saved, read only and not saved as the hub's own [90m(0.3357ms)[39m[39m
+[32m✔ his CM's temperatures do not replace the hub's own, and a CM over the hub's tops comes in at the top [90m(0.2324ms)[39m[39m
+[32m✔ his CM not read: no reader in this build, the command failing, or CM with no Quick Drive saved; the defaults stand and the reason is kept [90m(0.1799ms)[39m[39m
+[32m✔ a preset is the hub's own format and brings the whole choice back: car, track, session and every kept control [90m(1.1916ms)[39m[39m
+[32m✔ a preset naming a car or track not installed applies the rest and says what it skipped; a value out of range comes in clamped [90m(0.2146ms)[39m[39m
+[32m✔ what is not a preset is refused with its reason and changes nothing: another format, another version, not JSON, too big, not an object [90m(0.1942ms)[39m[39m
+[32m✔ presets are kept in the hub's list by name: the same name replaces, a nameless one is refused, delete removes; the list survives a restart [90m(0.3407ms)[39m[39m
+[32m✔ a preset's file has a name Windows takes and the preset's own text, which reads back [90m(0.2833ms)[39m[39m
+[32m✔ the session needs the Home and invoke, said by name [90m(0.2837ms)[39m[39m
+[32m✔ the Drive mode's files load only the app's own scripts and name no native command but the ones E and B wrote [90m(1.5714ms)[39m[39m
+[32m✔ a file value is read as CM reads it: "1" alone is on, an inverted key flips, a 0-1 level is a percentage, a missing key is CM's default [90m(0.957ms)[39m[39m
+[32m✔ a page value is written as CM writes it, and one out of range or off its list is refused [90m(0.3389ms)[39m[39m
+[32m✔ load reads the files and CM's own values for the mirror, and the rows show what the files hold [90m(0.813ms)[39m[39m
+[32m✔ save writes each changed file once, with the local stamp, and a change set back to the file's value is not written [90m(0.8635ms)[39m[39m
+[32m✔ a file whose write fails keeps its changes and its error, and the others are saved [90m(0.2495ms)[39m[39m
+[32m✔ without the native side the page is an error state, never a throw [90m(0.1681ms)[39m[39m
+[32m✔ the backup stamp is the local time as yyyy-mm-dd_hhmmss [90m(0.1407ms)[39m[39m
+[32m✔ CM's Quick Drive state reads as named fields, and anything else as null [90m(0.153ms)[39m[39m
+[32m✔ the schema writes only AC's files, never a CM or CSP key, and every row names a file on its list [90m(0.6661ms)[39m[39m
+[32m✔ the rows his rulings leave out are not written: the H-shifter (F1), the ABS, TC, turbo, engine-brake and MGU messages (F2-F5), and the downshift notification (H1, not answered) [90m(0.1713ms)[39m[39m
+[32m✔ online messages and developer apps are in (his 07:16, "5. yes") [90m(0.0963ms)[39m[39m
+[32m✔ design-tokens.test.js passes over the Settings page (run on a copy of the tree whose home/ is app/home/settings) [90m(132.495ms)[39m[39m
+[32m✔ one window: the app declares the one window `main`, and it opens on the hub [90m(2.3714ms)[39m[39m
+[32m✔ the two pages name each other in the same window: the hub's Build goes to app/index.html, the HUB slab to app/home/index.html [90m(0.3445ms)[39m[39m
+[32m✔ leaving the builder with nothing unsaved goes to the hub, after the builder's cleanup [90m(0.3932ms)[39m[39m
+[32m✔ unsaved work: Cancel stays put, and nothing is saved or cleaned up [90m(0.0998ms)[39m[39m
+[32m✔ unsaved work: Save goes once saved, and stays when the save did not happen (no name yet) or failed [90m(0.1671ms)[39m[39m
+[32m✔ unsaved work: Don't save goes, through the same cleanup the X runs (which keeps the autosave for recovery) [90m(0.0864ms)[39m[39m
+[32m✔ a question that cannot be asked goes, as the X does; a second press while the question is open is ignored [90m(0.1686ms)[39m[39m
+[32m✔ the builder's menubar puts a HUB slab first in the bar, before the wordmark, when the page gives toHub, and its click runs it; with no toHub there is none [90m(0.4837ms)[39m[39m
+[32m✔ the builder's page builds toHub from nav.js over its own leaving question, its save and cleanup, and hands it to the menubar; the X keeps its closing question [90m(0.8202ms)[39m[39m
+[32m✔ the hub's page loads only the app's own files, with no inline script, and every file it names is there [90m(2.3058ms)[39m[39m
+[32m✔ the hub wears every look the builder has, and both pages link the one copy of the tokens and controls, first, then their own rules, then the skins [90m(1.7158ms)[39m[39m
+[32m✔ the builder's own <style> uses no var(--tex): the tile resolves only from app/lib and app/home [90m(1.3554ms)[39m[39m
+[32m✔ the hub wears its own look unless a look is chosen by name: a chosen look as named, sigil none; Random, nothing saved or unreadable text the hub's [90m(8.5322ms)[39m[39m
+[32m✔ the car slot is one element with its own id (addendum 1: L316 puts the showroom there), sized by the layout and never by its content, with no context menu on it [90m(1.2646ms)[39m[39m
+[32m✔ the hub's Build tab opens the builder at once: no Build page and no button in between; Paint and Textures keep their next panel [90m(0.7224ms)[39m[39m
+[34mℹ tests 93[39m
+[34mℹ suites 0[39m
+[34mℹ pass 93[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 518.0431[39m

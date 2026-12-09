@@ -1,0 +1,207 @@
+ℹ tests 4149
+ℹ suites 0
+ℹ pass 4116
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 21
+ℹ todo 3
+ℹ duration_ms 2197642.0775
+
+✖ failing tests:
+
+test at app\test\aclook.test.js:219:1
+⚠ list: the preview's material and texture list EQUALS the kn5's (0.9633ms) # the preview does not draw the start and grid paint (t180b_paint, PAINT_* meshes) or the closing seam the export builds (D177 §3)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+  -     't180b_paint',
+        't180b_road'
+      ],
+      [
+        '1ROAD_w1_body_0',
+        '1ROAD_w1_in_0',
+  ...
+        '1ROAD_w8_out_0',
+  +     'PAINT_GRID_0',
+  +     'PAINT_GRID_1',
+  +     'PAINT_GRID_2',
+  +     'PAINT_GRID_3',
+  +     'PAINT_PIT_0',
+  +     'PAINT_PIT_1',
+  +     'PAINT_START_LINE'
+      ]
+    ]
+  
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      [ 't180b_road' ],
+      [
+        '1ROAD_w1_body_0',  '1ROAD_w1_in_0',
+        '1ROAD_w1_out_0',   '1ROAD_w2_body_0',
+        '1ROAD_w2_in_0',    '1ROAD_w2_out_0',
+        '1ROAD_w3_body_0',  '1ROAD_w3_in_0',
+        '1ROAD_w3_out_0',   '1ROAD_w4_body_0',
+        '1ROAD_w4_in_0',    '1ROAD_w4_out_0',
+        '1ROAD_w5_body_0',  '1ROAD_w5_in_0',
+        '1ROAD_w5_out_0',   '1ROAD_w6_body_0',
+        '1ROAD_w6_in_0',    '1ROAD_w6_out_0',
+        '1ROAD_w7_body_0',  '1ROAD_w7_in_0',
+        '1ROAD_w7_out_0',   '1ROAD_w8_body_0',
+        '1ROAD_w8_in_0',    '1ROAD_w8_out_0',
+        'PAINT_GRID_0',     'PAINT_GRID_1',
+        'PAINT_GRID_2',     'PAINT_GRID_3',
+        'PAINT_PIT_0',      'PAINT_PIT_1',
+        'PAINT_START_LINE'
+      ]
+    ],
+    expected: [
+      [ 't180b_paint', 't180b_road' ],
+      [
+        '1ROAD_w1_body_0', '1ROAD_w1_in_0',
+        '1ROAD_w1_out_0',  '1ROAD_w2_body_0',
+        '1ROAD_w2_in_0',   '1ROAD_w2_out_0',
+        '1ROAD_w3_body_0', '1ROAD_w3_in_0',
+        '1ROAD_w3_out_0',  '1ROAD_w4_body_0',
+        '1ROAD_w4_in_0',   '1ROAD_w4_out_0',
+        '1ROAD_w5_body_0', '1ROAD_w5_in_0',
+        '1ROAD_w5_out_0',  '1ROAD_w6_body_0',
+        '1ROAD_w6_in_0',   '1ROAD_w6_out_0',
+        '1ROAD_w7_body_0', '1ROAD_w7_in_0',
+        '1ROAD_w7_out_0',  '1ROAD_w8_body_0',
+        '1ROAD_w8_in_0',   '1ROAD_w8_out_0'
+      ]
+    ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at app\test\core-extra-bank-drag-cost.test.js:94:1
+✖ D642: dragging the extra bank back toward level on his p2 (a moving first ramp), the first time, costs a move within 2 × the same drag with the bank early (p95) (2187.6245ms)
+  AssertionError [ERR_ASSERTION]: the rolling drag's p95 is 17.9 ms a move, the early drag's 7.9 ms: 2.28 ×, over 2 ×
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at app\test\core-extra-bank-drag-cost.test.js:111:1
+⚠ D642: dragging the extra bank on past what fits, into the hold, the first time, costs a move within 2 × the same drag with the bank early (p95) (2022.894ms) # the approach to the hold builds one probe road a move (the core's probe cost, pane B): 2.8-3.1 × measured, the panel already at one question a move
+  AssertionError [ERR_ASSERTION]: the rolling drag went past −88.45 and is held short of where the pointer went (-360°)
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at app\test\drag-frame.test.js:121:1
+✖ row 1: a 1,000 m turn dragged in every look: the work frames' p95 is within one frame at 165 Hz (6.0 ms) (22432.465ms)
+  AssertionError [ERR_ASSERTION]: skyline 1000 m turn: the drag moved nothing (the field still reads ): the handle was not held
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: '',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at app\test\drag-frame.test.js:127:1
+✖ row 2: a 2,000 m turn dragged in every look: p95 within one frame at 165 Hz (6.0 ms) (27689.4551ms)
+  AssertionError [ERR_ASSERTION]: glass 2000 m turn: the drag moved nothing (the field still reads ): the handle was not held
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: '',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at app\test\drag-frame.test.js:133:1
+✖ row 3: a 1,000 m and a 2,000 m piece stretched by its length handle: p95 within one frame at 165 Hz (6.0 ms) (24443.9926ms)
+  AssertionError [ERR_ASSERTION]: aqua, a 2000 m stretch drag: p95 6.3 / 6.1 ms (median 2.4 / 2.4), over 6 ms
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at app\test\drag-frame.test.js:187:1
+✖ row 8: a 1,000 m piece with a left edge typed, stretched on an empty track: the page works only on a move (at most 120 work frames a second), p95 within one frame at 144 Hz (6.9 ms) (14857.4742ms)
+  AssertionError [ERR_ASSERTION]: aqua, a 1000 m stretch with a left edge typed on an empty track drag: p95 7.9 / 7.5 ms (median 2.3 / 2.6), over 6.9 ms, 88.3 / 84.3 work frames a second (at most 120)
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at app\test\leftcolumn-page.test.js:162:1
+✖ row 5: a press as the column comes back presses nothing; after its fade the same click on Extend lays a piece (5941.2262ms)
+  AssertionError [ERR_ASSERTION]: a press inside the fade laid no piece
+  
+  1 !== 0
+  
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app\test\markwindow-page.test.js:77:1
+✖ row 1: in every look the shown window blurs what is behind it with the look's own blur, is cornered at --mark-win-radius, lets the blur through its fill and takes no pointer event; under prefers-reduced-transparency its fill is solid and nothing is blurred (6870.3584ms)
+  AssertionError [ERR_ASSERTION]: sigil: hovering the length handle shows one window, its readout ([])
+  
+  0 !== 1
+  
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app\test\release-frame.test.js:121:1
+✖ row 1: letting go of a 1,000 m turn and length handle, every look: nothing it causes takes more than 6.0 ms (46804.1492ms)
+  AssertionError [ERR_ASSERTION]: glass, letting go of a 1,000 m turn: handler 5.8, worst frame 7.9 / handler 4.1, worst frame 6.6 ms, over 6
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test\core_bank_flow.test.js:197:1
+⚠ built 1, straight road: the built bank on the run-in and the ease-out is within 0.1° of the document (48.1522ms) # the adapter re-rounds a straight road's bank (3.82° and 9.58°, measured); the fix is owed in the solve, next lap
+  AssertionError [ERR_ASSERTION]: run-in 3.819° at 360; ease-out 9.583° at 673
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test\geom_mesh_handlekey.test.js:42:1
+✖ a mesh made and dropped leaves no per-piece text behind while its segments live (6,000 pieces of 300-knot frozen profiles) (13359.8429ms)
+  AssertionError [ERR_ASSERTION]: 272.4 MB stayed after the mesh was dropped (the segments are still alive)
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

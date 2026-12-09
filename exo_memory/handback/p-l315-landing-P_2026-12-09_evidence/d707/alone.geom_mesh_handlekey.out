@@ -1,0 +1,11 @@
+[32m✔ the key a piece keeps is small, whatever its cross-section (a 400-knot profile, frozen or not) [90m(18.2467ms)[39m[39m
+[32m✔ the key is the same for the same content, frozen or not and whatever the ids, and differs for one changed number [90m(16.0844ms)[39m[39m
+[32m✔ a mesh made and dropped leaves no per-piece text behind while its segments live (6,000 pieces of 300-knot frozen profiles) [90m(8470.9997ms)[39m[39m
+[34mℹ tests 3[39m
+[34mℹ suites 0[39m
+[34mℹ pass 3[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 8606.5392[39m

@@ -1,0 +1,16 @@
+[32m✔ row 1: letting go of a 1,000 m turn and length handle, every look: nothing it causes takes more than 6.0 ms [90m(67051.651ms)[39m[39m
+[34mℹ worst ms by case: {"aqua turn":[3.9],"aqua stretch":[3.6],"skyline turn":[4.4],"skyline stretch":[3],"glass turn":[3.4],"glass stretch":[3.4],"aurora turn":[3],"aurora stretch":[2.9],"sigil turn":[4.1],"sigil stretch":[4.8]}[39m
+[32m✔ row 2: past the ordinary range it does not stall: letting go of a 20,000 m turn, nothing takes more than 120 ms, and the exact ghost is whole within 10 s [90m(18362.1021ms)[39m[39m
+[34mℹ 20,000 m: handler 44.4, worst frame 48.5 ms; 10001 stations after 10 s[39m
+[32m✔ row 3: the exact ghost arrives and nothing blinks: after letting go of a 2,000 m turn the ghost is on show at every frame, and the exact one is in place within 1 s [90m(6674.7009ms)[39m[39m
+[34mℹ 1700 frames watched; the exact ghost (1001 stations) after 56 ms; 0 without a ghost[39m
+[32m✔ row 4: a number typed into the Turn field on a 12-piece track: each change costs at most 6.0 ms at the 95th percentile, its longest frame with the handler counted in the first [90m(7451.611ms)[39m[39m
+[34mℹ a field change, its longest frame: p95 4.1 ms (median 3.3); handler and frames summed, not asserted: p95 4.5 ms (median 3.4)[39m
+[34mℹ tests 4[39m
+[34mℹ suites 0[39m
+[34mℹ pass 4[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 99960.128[39m
