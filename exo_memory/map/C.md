@@ -2527,3 +2527,9 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 - Evidence: 11 theme blobs equal to t180-track-builder ea93c66 (`git hash-object` vs `git ls-tree`); 24 headless shots in `exo_memory/research/launcher_mock/shots/`; `--dump-dom` aqua Cars → 7 rows marked t180.
 - Hand-back: `exo_memory/handback/p-l312-mock-C_2026-12-09.md`
 - Falsifier: wrong if a look leaves a hub part unstyled (SIGIL's colours under a skin) or Quick Drive scrolls at 1400×860 in any look.
+
+## 2026-12-09 — L313 the hub mock round 2: the Speed Racer direction works for a launcher with two measured changes
+- Finding (could be wrong): the direction's blue #1E6BFF fails its own 4.5:1 rule with paper text (4.08:1), so selected fills take #1557D9 (5.53:1); its fonts are not on L, so a self-contained mock runs on Bahnschrift condensed; with those, the cut navigation, one yellow DRIVE and four moment-tied FX pass 10 of the slop survey's 15 tells, 4 partial, 0 fail.
+- Evidence: `node C:/consonance-scratch/c-l313/contrast.js`; 16 shots in `exo_memory/research/launcher_mock_r2/shots/`; reduced-motion `--dump-dom` with the lights off.
+- Hand-back: `exo_memory/handback/p-l313-mock-C_2026-12-09.md`
+- Falsifier: wrong if a palette pair the mock uses measures under 4.5:1, or any FX but the start lights runs over 600 ms.

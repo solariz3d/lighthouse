@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-180 HUB: home, round 2 (mock, 2026-12-09)</title>
+<!--
+  A MOCKUP, NOT THE APP. L313 (C): the hub's home, round 2.
+  - Navigation (his 01:52): only what the hub will have. Drive (Quick Drive: Practice, Hotlap, Race vs AI; Online links out to CM's server list),
+    Media (Replays, Screenshots), Content (T-180 cars and tracks, with "show all"), Settings (the hub's own page, then AC's Video, Audio, Controls,
+    General, System, View, Chase camera, each with a profile picker; no CSP), and the tools: Build, Paint, Textures.
+  - Look: exo_memory/research/speed_racer_ui_direction_2026-12-09.md, its twelve rules (:18-30). No Speed Racer marks, stills, logos, lettering or
+    silhouettes. The builder's theme files are not the base this time. Two measured deviations, both in the hand-back:
+      the selected blue is #1557D9, the direction's hue deepened, since paper on #1E6BFF is 4.08:1 (under 4.5:1);
+      the display face is Windows' Bahnschrift at its condensed width, slanted 12° by transform, since Saira/Barlow Condensed and IBM Plex are not
+      installed and a self-contained mock fetches nothing. A build would bundle the direction's fonts (all are OFL).
+  - FX (his 01:58): each tied to a moment, never idle. DRIVE pressed: start lights, then speed lines and a wipe out. Tab change: the wipe with a
+    speed-streak edge. A car or track selected: a light sweep across its card. Scanning: a tach-needle sweep. CSS and the Web Animations API only,
+    no library, no sound. prefers-reduced-motion turns all of them off, and so does Settings > Hub > Racing FX.
+  - Settings fields are STAND-INS (CM's AcSettings/*.xaml not read), and each page says so.
+  Placeholders only: no car art, no track art or geometry, track labels only.
+  Open with #<tab>[/<page>], e.g. #content/Tracks, #settings/Controls. Tabs: drive media content settings build paint textures.
+-->
+<style>
+  /* THE PALETTE (rule 1), one colour per role (rule 2): yellow acts (DRIVE only), fuchsia is live or alert, blue is selected or yours */
+  :root {
+    --ink: #0F1222; --panel: #1A1F3A; --raise: #242A4D; --field: #0F1222; --edge: #2E3560; --band: #141935;
+    --paper: #F5F2EA; --dim: #A3AACB;
+    --yellow: #FFC21A; --fuchsia: #FF2D87; --blue: #1557D9; --blue-text: #5B8CFF;
+    --s12: .2126;   /* tan 12°: every slant in the hub, slabs, chamfers and the display type, is this one angle (rule 5) */
+    --disp: Bahnschrift, "Barlow Condensed", "Saira Condensed", "Arial Narrow", sans-serif;
+    --body: "Segoe UI Variable Text", "Segoe UI", "IBM Plex Sans", system-ui, sans-serif;
+    --wipe: 200ms; --ease: cubic-bezier(.1, .9, .2, 1);   /* rule 9: 180-220 ms, a hard ease-out */
+  }
+  * { box-sizing: border-box; border-radius: 0; }   /* square corners, everywhere (rule 5) */
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--ink); color: var(--paper); font: 400 14px/1.4 var(--body); font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+  ::selection { background: var(--blue); color: var(--paper); }
+  ::-webkit-scrollbar { width: 8px; height: 8px; } ::-webkit-scrollbar-thumb { background: var(--edge); } ::-webkit-scrollbar-track { background: transparent; }
+
+  /* the display face: condensed, heavy, slanted at the one angle (rule 6) */
+  .disp { font-family: var(--disp); font-weight: 700; font-stretch: 75%; font-variation-settings: "wdth" 75, "wght" 700; display: inline-block; transform: skewX(-12deg); line-height: 1; }
+  .t12 { font-size: 12px; } .t14 { font-size: 14px; } .t18 { font-size: 18px; } .t28 { font-size: 28px; } .t48 { font-size: 48px; }
+  .dim { color: var(--dim); }
+  .lab { font-size: 12px; font-weight: 600; color: var(--dim); }
+
+  /* the two shapes, both at the one angle: a slab (both sides slanted) and a chamfer (one corner cut). No border: flat fills (rule 4) */
+  .slab { --s: calc(var(--h, 34px) * var(--s12)); clip-path: polygon(var(--s) 0, 100% 0, calc(100% - var(--s)) 100%, 0 100%); }
+  .chamfer { clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%, 0 75px); }   /* 16 / 75 = tan 12° */
+
+  /* LAYER 1, the background art: flat bands at the one angle, hard edges, no blur, no gradient (rule 4) */
+  .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .bg i { position: absolute; top: -10%; bottom: -10%; background: var(--band); transform: skewX(-12deg); }
+  .bg i:nth-child(1) { left: 8%; width: 22%; } .bg i:nth-child(2) { left: 52%; width: 9%; } .bg i:nth-child(3) { left: 78%; width: 3px; background: var(--blue); }
+
+  /* LAYER 3, the one foreground strip: the title row and the page row; the content slides under it */
+  body { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  .strip { position: relative; z-index: 20; background: var(--ink); user-select: none; }
+  .bar { display: flex; align-items: flex-end; gap: 0; height: 48px; padding: 0 0 0 16px; }
+  .mark { align-self: center; margin-right: 28px; white-space: nowrap; }
+  .mark .disp { font-size: 28px; }
+  .tabs { display: flex; align-items: flex-end; gap: 2px; }
+  .tabs .gap { width: 22px; }
+  .tab { --h: 36px; height: 36px; padding: 0 22px; border: 0; background: var(--panel); color: var(--dim); cursor: pointer; font: inherit; }
+  .tab .disp { font-size: 18px; }
+  .tab:hover { color: var(--paper); }
+  .tab[aria-selected="true"] { background: var(--blue); color: var(--paper); }
+  .tab:focus-visible { outline-offset: -4px; }
+  .grow { flex: 1; }
+  .win { display: flex; align-self: stretch; }
+  .win button { width: 46px; border: 0; background: transparent; color: var(--paper); cursor: default; position: relative; }
+  .win button:hover { background: var(--raise); } .win button.x:hover { background: #B3122A; }
+  .win button::before, .win button::after { content: ""; position: absolute; left: 50%; top: 50%; }
+  .win .mn::before { width: 10px; border-top: 1px solid currentColor; transform: translate(-50%, -50%); }
+  .win .mx::before { width: 10px; height: 10px; border: 1px solid currentColor; transform: translate(-50%, -50%); }
+  .win .x::before, .win .x::after { width: 13px; border-top: 1px solid currentColor; transform: translate(-50%, -50%) rotate(45deg); }
+  .win .x::after { transform: translate(-50%, -50%) rotate(-45deg); }
+  .rule { height: 3px; background: var(--blue); }
+  .pages { display: flex; align-items: center; gap: 2px; height: 38px; padding: 0 16px; background: var(--ink); }
+  .pg { --h: 26px; height: 26px; padding: 0 16px; border: 0; background: transparent; color: var(--dim); font: 600 14px var(--body); cursor: pointer; }
+  .pg:hover { color: var(--paper); background: var(--panel); }
+  .pg[aria-current="page"] { background: var(--raise); color: var(--paper); box-shadow: inset 0 -2px 0 var(--blue-text); }
+  .pages .note { margin-left: 14px; color: var(--dim); font-size: 12px; }
+  .pages .out { color: var(--blue-text); }
+  .pages .right { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+
+  /* LAYER 2, the content plane: pages side by side under the strip; a change wipes them horizontally (rule 9) */
+  .plane { position: relative; z-index: 10; overflow: hidden; }
+  .page { position: absolute; inset: 0; visibility: hidden; padding: 16px 18px 16px; }
+  .page.on { visibility: visible; }
+  /* the speed-streak edge (his 01:58): the leading edge of the incoming page, horizontal streaks, only while it wipes */
+  .page .streak { position: absolute; top: 0; bottom: 0; width: 90px; pointer-events: none; visibility: hidden; z-index: 5;
+    background: repeating-linear-gradient(180deg, transparent 0 9px, var(--paper) 9px 10px, transparent 10px 23px, var(--blue-text) 23px 25px, transparent 25px 37px); opacity: .55; }
+  .page.wiping .streak { visibility: visible; }
+
+  /* controls: flat, square, on the ink */
+  button.act { height: 30px; padding: 0 14px; border: 0; background: var(--raise); color: var(--paper); font: 600 14px var(--body); cursor: pointer; }
+  button.act:hover { background: #2E3560; }
+  button.act[disabled] { color: var(--dim); background: var(--panel); cursor: default; }
+  select, input[type="text"], input[type="number"], input:not([type]) { height: 30px; background: var(--field); color: var(--paper); border: 1px solid var(--edge); padding: 0 8px; font: 400 14px var(--body); min-width: 0; }
+  select:hover, input:hover { border-color: var(--dim); }
+  input[type="range"], input[type="checkbox"] { accent-color: var(--blue); }
+  input[type="checkbox"] { width: 16px; height: 16px; margin: 0; }
+  label.ck { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+  .panel { background: var(--panel); }
+  h2 { margin: 0; } h3 { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: var(--dim); }
+
+  /* DRIVE ▸ QUICK DRIVE: CM's page order (A's map §2) trimmed to three modes; the race column on the right ends in DRIVE */
+  .qd { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 16px; height: 100%; }
+  .qd-left { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 12px; min-height: 0; }
+  .objs { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; min-height: 0; }
+  .obj { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; padding: 14px 16px 14px 22px; min-height: 0; }
+  .obj .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
+  .obj .head select { width: 150px; }
+  .obj .name { font-size: 28px; }
+  .view { position: relative; overflow: hidden; background: var(--ink); display: grid; place-items: center; text-align: center; color: var(--dim); min-height: 150px;
+    background-image: repeating-linear-gradient(-78deg, transparent 0 18px, rgba(163, 170, 203, .07) 18px 19px); }
+  .view small { display: block; font-size: 12px; margin-top: 4px; }
+  /* the light sweep (his 01:58): a flat band at the one angle crosses the object's own view once, when it is chosen; never the chrome (rule 11) */
+  .view .sweep { position: absolute; top: -10%; bottom: -10%; left: 0; width: 70px; background: rgba(245, 242, 234, .22); transform: translateX(-120px) skewX(-12deg); pointer-events: none; }
+  .obj .row, .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .cond { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; }
+  .cond > div { background: var(--panel); padding: 8px 12px 10px; display: grid; gap: 6px; align-content: start; }
+  .cond .v { font-size: 18px; }
+  .cond input[type="range"] { width: 100%; }
+  .stats { display: grid; grid-template-columns: repeat(4, auto) minmax(0, 1fr); gap: 24px; align-items: end; padding: 10px 16px; background: var(--panel); }
+  .stats .n { font-size: 18px; }
+  .stats .assist { justify-self: end; display: flex; gap: 12px; align-items: center; }
+  .race { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 12px; padding: 14px 16px 16px; min-height: 0; }
+  .modes { display: flex; gap: 2px; }
+  .mode { --h: 34px; height: 34px; flex: 1; border: 0; background: var(--raise); color: var(--dim); cursor: pointer; }
+  .mode .disp { font-size: 18px; }
+  .mode[aria-pressed="true"] { background: var(--blue); color: var(--paper); }
+  .ctrls { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 12px; align-content: start; overflow: auto; min-height: 0; }
+  .ctrls > span { color: var(--dim); align-self: center; }
+  .sl { display: grid; grid-template-columns: minmax(0, 1fr) 60px; gap: 10px; align-items: center; }
+  .sl output { text-align: right; }
+  .mm { display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 10px; align-items: center; }
+  .mm .bar { position: relative; height: 4px; background: var(--edge); }
+  .mm .bar i { position: absolute; top: 0; bottom: 0; background: var(--blue-text); }
+  .mm .bar b { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; background: var(--paper); }
+  .mm output { text-align: right; }
+  .grid-list { grid-column: 1 / -1; margin-top: 4px; }
+  .grid-list ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; max-height: 128px; overflow: auto; }
+  .grid-list li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; padding: 4px 8px; background: var(--ink); align-items: center; }
+  .grid-list li .p { color: var(--dim); }
+  .grid-list li.you { background: var(--blue); }
+  .grid-list li.you .p { color: var(--paper); }
+  .presets { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+  /* DRIVE: the one yellow object, slanted, the full column width (rule 8), with the checker along its top: start/finish (rule 10) */
+  .go { position: relative; }
+  .checker { height: 8px; margin: 0 0 2px; background: repeating-conic-gradient(var(--paper) 0 25%, var(--ink) 0 50%) 0 0 / 8px 8px; }
+  .drive { --h: 72px; width: 100%; height: 72px; border: 0; background: var(--yellow); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+  .drive .disp { font-size: 48px; }
+  .drive:hover { background: #FFD04D; }
+  .drive:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+  .go .hint { margin-top: 6px; font-size: 12px; color: var(--dim); display: flex; justify-content: space-between; }
+
+  /* LISTS (CM's list page, A's map §3): names, the item's page beside them */
+  .ld { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 12px; height: 100%; }
+  .list { display: grid; grid-template-rows: minmax(0, 1fr) 36px; min-height: 0; }
+  .list ul { list-style: none; margin: 0; padding: 6px 0; overflow: auto; }
+  .list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 6px 14px; cursor: pointer; }
+  .list li .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .list li .k { font-size: 12px; color: var(--dim); }
+  .list li .new { color: var(--fuchsia); font-size: 12px; font-weight: 600; }
+  .list li:hover { background: var(--raise); }
+  .list li[aria-selected="true"] { background: var(--blue); }
+  .list li[aria-selected="true"] .k { color: var(--paper); }
+  .list li.other .nm { color: var(--dim); }
+  .list li.grp { cursor: default; padding-top: 12px; font-size: 12px; font-weight: 600; color: var(--dim); }
+  .list li.grp:hover { background: none; }
+  .list .empty { padding: 18px 14px; color: var(--dim); }
+  .list .empty b { display: block; color: var(--paper); font-weight: 600; margin-bottom: 4px; }
+  .list .foot { display: flex; align-items: center; gap: 10px; padding: 0 10px 0 14px; background: var(--raise); }
+  .list .foot .count { flex: 1; color: var(--dim); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .list .foot button.act { height: 26px; padding: 0 10px; font-size: 12px; background: var(--panel); }
+  .item { display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 14px; padding: 16px 20px 18px 24px; min-height: 0; overflow: auto; }
+  .item .tools { display: flex; gap: 4px; flex-wrap: wrap; }
+  .item .body { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; align-content: start; }
+  .item .view { min-height: 260px; }
+  .kv { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 6px 14px; margin: 0; align-content: start; }
+  .kv dt { color: var(--dim); } .kv dd { margin: 0; }
+  .swatches { display: flex; gap: 4px; margin-top: 8px; } .swatches i { width: 32px; height: 32px; background: var(--raise); } .swatches i:first-child { box-shadow: inset 0 0 0 2px var(--blue-text); }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); grid-auto-rows: 124px; gap: 4px; height: 100%; overflow: auto; align-content: start; }
+  .shots .t { position: relative; background: var(--panel); }
+  .shots .t span { position: absolute; left: 0; right: 0; bottom: 0; padding: 3px 8px; background: var(--ink); font-size: 12px; }
+
+  /* the tach (his 01:58): a needle sweep while a scan runs, never idle */
+  .tach { width: 34px; height: 20px; flex: none; }
+  .tach .needle { transform-origin: 17px 18px; transform: rotate(-90deg); }
+
+  /* SETTINGS */
+  .set { display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 14px; height: 100%; padding: 16px 22px 18px; }
+  .set .prof { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding-bottom: 12px; box-shadow: inset 0 -1px 0 var(--edge); }
+  .set .prof select { width: 240px; }
+  .set .where { color: var(--dim); font-size: 12px; margin-left: 6px; }
+  .set .standin { color: var(--dim); font-size: 12px; }
+  .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; overflow: auto; min-height: 0; align-content: start; }
+  .fields .col { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 8px 14px; align-content: start; }
+  .fields .col h3 { grid-column: 1 / -1; margin: 12px 0 0; }
+  .fields .col > span { color: var(--dim); align-self: center; }
+  .bind { height: 30px; display: grid; align-items: center; padding: 0 8px; background: var(--ink); color: var(--dim); font-size: 12px; }
+  .seg { display: flex; gap: 2px; }
+  .seg button { --h: 30px; height: 30px; padding: 0 18px; border: 0; background: var(--raise); color: var(--dim); cursor: pointer; font: 600 14px var(--body); }
+  .seg button[aria-pressed="true"] { background: var(--blue); color: var(--paper); }
+
+  /* BUILD, PAINT, TEXTURES */
+  .tool { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; height: 100%; }
+  .tool .lead { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; padding: 24px 26px 22px 30px; }
+  .tool .lead p { margin: 0; max-width: 60ch; }
+  .later { display: grid; place-items: center; height: 100%; }
+  .later .panel { width: min(620px, 100%); padding: 26px 30px 28px 34px; display: grid; gap: 12px; }
+  .later p { margin: 0; }
+
+  /* THE START LIGHTS (his 01:58): over the plane, under nothing; three reds one by one, then green, then speed lines and the wipe out */
+  .lights { position: absolute; inset: 0; z-index: 30; display: none; place-items: center; background: rgba(15, 18, 34, .86); }
+  .lights.on { display: grid; }
+  .gantry { display: flex; gap: 18px; padding: 18px 22px; background: var(--ink); }
+  .gantry i { width: 54px; height: 54px; background: #2A2F4A; }
+  .gantry i.red { background: #E0253A; } .gantry i.green { background: #19C46B; }
+  .lines { position: absolute; inset: 0; z-index: 31; pointer-events: none; display: none; overflow: hidden; }
+  .lines.on { display: block; }
+  .lines i { position: absolute; left: 100%; height: 2px; width: 40%; background: var(--paper); }
+  .lines i:nth-child(3n) { background: var(--blue-text); height: 3px; } .lines i:nth-child(4n) { width: 25%; }
+  .toast { position: absolute; right: 18px; bottom: 16px; z-index: 32; padding: 10px 14px; background: var(--raise); display: none; }
+  .toast.on { display: block; }
+
+  @media (prefers-reduced-motion: reduce) { .page .streak { display: none; } }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- LAYER 3: the foreground strip -->
+<div class="strip">
+  <div class="bar">
+    <div class="mark"><span class="disp">T-180 HUB</span></div>
+    <nav class="tabs" role="tablist" aria-label="the hub">
+      <button class="tab slab" role="tab" data-tab="drive"><span class="disp">Drive</span></button>
+      <button class="tab slab" role="tab" data-tab="media"><span class="disp">Media</span></button>
+      <button class="tab slab" role="tab" data-tab="content"><span class="disp">Content</span></button>
+      <button class="tab slab" role="tab" data-tab="settings"><span class="disp">Settings</span></button>
+      <span class="gap"></span>
+      <button class="tab slab" role="tab" data-tab="build"><span class="disp">Build</span></button>
+      <button class="tab slab" role="tab" data-tab="paint"><span class="disp">Paint</span></button>
+      <button class="tab slab" role="tab" data-tab="textures"><span class="disp">Textures</span></button>
+    </nav>
+    <span class="grow"></span>
+    <div class="win"><button class="mn" aria-label="Minimize"></button><button class="mx" aria-label="Maximize"></button><button class="x" aria-label="Close"></button></div>
+  </div>
+  <div class="rule"></div>
+  <div class="pages" id="pages"></div>
+</div>
+
+<!-- LAYER 2: the content plane -->
+<main class="plane" id="plane">
+
+  <!-- DRIVE ▸ QUICK DRIVE -->
+  <section class="page" data-page="drive/Quick Drive"><div class="streak"></div>
+    <div class="qd">
+      <div class="qd-left">
+        <div class="objs">
+          <div class="obj panel chamfer" id="car-card">
+            <div class="head"><div><div class="lab">Car</div><span class="disp name" id="car-name">T-180, car A</span></div><select aria-label="skin"><option>Skin 1</option><option>Skin 2</option><option>Skin 3</option></select></div>
+            <div class="view"><div>The car, rendered: the one glossy thing on screen<small>placeholder</small></div><i class="sweep"></i></div>
+            <div class="row"><button class="act" data-pick="car">Change car</button><button class="act">Showroom</button><button class="act">Setups</button></div>
+          </div>
+          <div class="obj panel chamfer" id="track-card">
+            <div class="head"><div><div class="lab">Track</div><span class="disp name" id="track-name">L-S2</span></div><select aria-label="layout"><option>Layout 1</option><option>Layout 2</option></select></div>
+            <div class="view"><div>Preview and outline<small>placeholder</small></div><i class="sweep"></i></div>
+            <div class="row"><button class="act" data-pick="track">Change track</button><button class="act" data-goto="build">Open in Track Builder</button></div>
+          </div>
+        </div>
+        <div class="cond">
+          <div><span class="lab">Time</span><span class="disp v" id="time-v">14:00</span><input type="range" min="480" max="1080" step="5" value="840" id="time" aria-label="time"></div>
+          <div><span class="lab">Weather</span><select aria-label="weather"><option>Clear</option><option>Few clouds</option><option>Overcast</option><option>Light rain</option></select></div>
+          <div><span class="lab">Track state</span><select aria-label="track state"><option>Optimum</option><option>Fast</option><option>Green</option><option>Dusty</option></select></div>
+          <div><span class="lab">Air temperature</span><span class="disp v" id="temp-v">22 °C</span><input type="range" min="0" max="40" value="22" id="temp" aria-label="temperature"></div>
+          <div><span class="lab">Wind</span><span class="disp v">2 to 6 m/s</span><span class="dim t12">from 220°</span></div>
+          <div><span class="lab">Conditions</span><label class="ck"><input type="checkbox"> Real</label><label class="ck"><input type="checkbox"> Ideal</label></div>
+        </div>
+        <div class="stats">
+          <div><div class="lab">Best lap, this car here</div><span class="disp n">1:38.204</span></div>
+          <div><div class="lab">Best lap on this track</div><span class="disp n">1:36.911</span> <span class="dim t12">car C</span></div>
+          <div><div class="lab">Driven in this car</div><span class="disp n">412 km</span></div>
+          <div><div class="lab">Driven on this track</div><span class="disp n">97 km</span></div>
+          <div class="assist"><span class="lab">Assists</span><select aria-label="assists"><option>Real</option><option>Pro</option><option>Gamer</option></select><label class="ck"><input type="checkbox" checked> Tyre blankets</label></div>
+        </div>
+      </div>
+
+      <div class="race panel">
+        <div class="modes" role="group" aria-label="mode" id="modes"></div>
+        <div class="ctrls" id="ctrls"></div>
+        <div class="presets"><select aria-label="preset"><option>Preset: none</option><option>Saved: Saturday race</option></select><button class="act">Share link</button></div>
+        <div class="go">
+          <div class="checker" aria-hidden="true"></div>
+          <button class="drive slab" id="drive" title="Ctrl+G"><span class="disp">DRIVE</span></button>
+          <div class="hint"><span>Content Manager starts Assetto Corsa with this race</span><span>Ctrl+G</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEDIA ▸ REPLAYS -->
+  <section class="page" data-page="media/Replays"><div class="streak"></div>
+    <div class="ld">
+      <div class="list panel"><ul id="replays" role="listbox" aria-label="replays"></ul><div class="foot"><span class="count">7 replays</span><button class="act">Show in folder</button></div></div>
+      <div class="item panel">
+        <div class="tools"><button class="act">Play</button><button class="act" data-goto="drive">Drive this race</button><button class="act">Rename</button><button class="act">Share</button><button class="act">Delete</button></div>
+        <div><div class="lab" id="rep-cat">Saved</div><span class="disp t28" id="rep-title"></span></div>
+        <div class="body"><div class="view"><div>Replay preview<small>placeholder</small></div><i class="sweep"></i></div><dl class="kv" id="rep-kv"></dl></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEDIA ▸ SCREENSHOTS -->
+  <section class="page" data-page="media/Screenshots"><div class="streak"></div><div class="shots" id="shots"></div></section>
+
+  <!-- CONTENT ▸ CARS, TRACKS -->
+  <section class="page" data-page="content/Cars"><div class="streak"></div></section>
+  <section class="page" data-page="content/Tracks"><div class="streak"></div></section>
+
+  <!-- SETTINGS: the hub's own page, then AC's (filled by the script) -->
+  <section class="page" data-page="settings/Hub"><div class="streak"></div>
+    <div class="set panel">
+      <div class="prof"><span class="disp t28">Hub</span></div>
+      <div class="standin">The hub's own settings. Assetto Corsa's are the pages beside this one; Custom Shaders Patch stays in Content Manager.</div>
+      <div class="fields"><div class="col">
+        <h3>Motion</h3>
+        <span>Racing FX</span><label class="ck"><input type="checkbox" id="fx" checked> start lights, wipes, sweeps and the tach</label>
+        <span>Your system</span><span id="rm-state" class="dim"></span>
+        <h3>Content</h3>
+        <span>Car and track lists</span><select><option>T-180 only</option><option>Show all</option></select>
+        <span>Pinned tracks</span><span>TH <span class="dim t12">(no builder stamp, no t180 in its id)</span></span>
+        <h3>Content Manager</h3>
+        <span>State</span><span>Installed, found</span>
+        <span>Its own settings</span><span><button class="act">Open in Content Manager</button></span>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- BUILD, PAINT, TEXTURES -->
+  <section class="page" data-page="build/Track Builder"><div class="streak"></div>
+    <div class="tool">
+      <div class="lead panel chamfer"><div><div class="lab">Build</div><span class="disp t48">Track Builder</span></div>
+        <p>The builder opens in this window, under the same strip. A track you export from it shows up in Drive and in Content, Tracks, with its stamp.</p>
+        <div class="row"><button class="act">New track</button><button class="act">Open the Track Builder</button></div></div>
+      <div class="list panel"><ul role="listbox" aria-label="recent tracks" id="recent"></ul><div class="foot"><span class="count">Recent tracks</span></div></div>
+    </div>
+  </section>
+  <section class="page" data-page="paint/"><div class="streak"></div><div class="later"><div class="panel chamfer"><div class="lab">Paint</div><span class="disp t48">Livery maker</span><p>Later. Paint on the 3D car and the hub puts it on the texture, so nobody unfolds UVs by hand.</p></div></div></section>
+  <section class="page" data-page="textures/"><div class="streak"></div><div class="later"><div class="panel chamfer"><div class="lab">Textures</div><span class="disp t48">Track textures</span><p>Later. Road, kerb and apron textures, and the apron's underside as a canvas.</p></div></div></section>
+
+  <div class="lights" id="lights" aria-live="polite"><div class="gantry"><i></i><i></i><i></i></div></div>
+  <div class="lines" id="lines" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status"></div>
+</main>
+
+<script>
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+// ---- FX: on unless the system asks for reduced motion or the hub's switch is off ----
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const fxOn = () => !reduce.matches && $('#fx').checked;
+$('#rm-state').textContent = reduce.matches ? 'asks for reduced motion: the FX are off whatever this switch says' : 'does not ask for reduced motion';
+const EASE = 'cubic-bezier(.1, .9, .2, 1)';
+function sweep(card) {   // a light sweep across the chosen object's view, 450 ms
+  if (!fxOn()) return;
+  const s = $('.sweep', card), w = $('.view', card).clientWidth;
+  s.animate([{ transform: 'translateX(-120px) skewX(-12deg)' }, { transform: `translateX(${w + 40}px) skewX(-12deg)` }], { duration: 450, easing: EASE });
+}
+function tach(svg, ms = 560) {   // the needle runs to the red line and back while a scan runs (560 ms)
+  const n = $('.needle', svg);
+  if (!fxOn()) return new Promise((r) => setTimeout(r, 120));
+  return n.animate([{ transform: 'rotate(-90deg)' }, { transform: 'rotate(70deg)', offset: .55 }, { transform: 'rotate(-90deg)' }], { duration: ms, easing: 'ease-in-out' }).finished;
+}
+const TACH = '<svg class="tach" viewBox="0 0 34 20" aria-hidden="true"><path d="M3 18 A14 14 0 0 1 31 18" fill="none" stroke="#2E3560" stroke-width="3"/><path d="M26 7 A14 14 0 0 1 31 18" fill="none" stroke="#FF2D87" stroke-width="3"/><line class="needle" x1="17" y1="18" x2="17" y2="5" stroke="#F5F2EA" stroke-width="2"/></svg>';
+
+// ---- THE NAVIGATION: only what the hub will have (his 01:52) ----
+const NAV = {
+  drive: { pages: ['Quick Drive'], extra: () => { const a = el('button', 'pg slab out', 'Online'); a.title = "opens Content Manager's server list"; a.onclick = () => toast("Online opens Content Manager's server list."); return [a, el('span', 'note', "Online is Content Manager's server list, opened from here")]; } },
+  media: { pages: ['Replays', 'Screenshots'], start: 'Replays' },
+  content: { pages: ['Cars', 'Tracks'], right: true },
+  settings: { pages: ['Hub', 'Video', 'Audio', 'Controls', 'General', 'System', 'View', 'Chase camera'] },
+  build: { pages: ['Track Builder'] },
+  paint: { pages: [], note: 'Later' },
+  textures: { pages: [], note: 'Later' },
+};
+const ORDER = Object.keys(NAV);
+let cur = { tab: null, page: null };
+function strip(tab, page) {
+  const p = $('#pages'); p.textContent = '';
+  for (const name of NAV[tab].pages) {
+    const b = el('button', 'pg slab', name); if (name === page) b.setAttribute('aria-current', 'page');
+    b.onclick = () => go(tab, name); p.append(b);
+  }
+  if (NAV[tab].extra) p.append(...NAV[tab].extra());
+  if (NAV[tab].note) p.append(el('span', 'note', NAV[tab].note));
+  if (NAV[tab].right) {
+    const r = el('div', 'right');
+    const f = el('input'); f.placeholder = page === 'Cars' ? 'Filter cars' : 'Filter tracks'; f.setAttribute('aria-label', 'filter'); f.value = filters[page] || '';
+    f.oninput = () => { filters[page] = f.value; fillList(page, false); };
+    const all = el('label', 'ck'); const cb = el('input'); cb.type = 'checkbox'; cb.checked = showAll; cb.onchange = () => { showAll = cb.checked; fillList(page, false); };
+    all.append(cb, document.createTextNode('Show all, not only T-180'));
+    r.append(all, f); p.append(r);
+  }
+}
+function go(tab, page) {
+  if (!NAV[tab]) tab = 'drive';
+  const pages = NAV[tab].pages; page = pages.includes(page) ? page : (NAV[tab].start || pages[0] || '');
+  $$('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === tab)));
+  strip(tab, page);
+  if (tab === 'settings' && page !== 'Hub') fillSettings(page);
+  if (tab === 'content') fillList(page, true);
+  const next = $(`.page[data-page="${tab}/${page}"]`) || $(`.page[data-page="settings/AC"]`);
+  const from = $('.page.on'), dir = cur.tab === null ? 0 : Math.sign((ORDER.indexOf(tab) - ORDER.indexOf(cur.tab)) || (NAV[tab].pages.indexOf(page) - NAV[tab].pages.indexOf(cur.page)) || 1);
+  cur = { tab, page };
+  history.replaceState(null, '', `#${tab}${page ? '/' + encodeURIComponent(page) : ''}`);
+  if (from === next) return;
+  next.classList.add('on');
+  if (!from || !fxOn()) { if (from) from.classList.remove('on'); return; }
+  // the wipe (rule 9): the new page slides in under the fixed strip, its leading edge streaked; the old one slides out the other side
+  const w = $('#plane').clientWidth, d = $('.streak', next);
+  d.style.left = dir > 0 ? '0' : 'auto'; d.style.right = dir > 0 ? 'auto' : '0';
+  next.classList.add('wiping');
+  next.animate([{ transform: `translateX(${dir * w}px)` }, { transform: 'translateX(0)' }], { duration: 200, easing: EASE }).onfinish = () => next.classList.remove('wiping');
+  from.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${-dir * w}px)` }], { duration: 200, easing: EASE }).onfinish = () => { if (from !== next) from.classList.remove('on'); };
+}
+$$('.tab').forEach((t) => { t.onclick = () => go(t.dataset.tab); });
+document.addEventListener('click', (e) => { const g = e.target.closest('[data-goto]'); if (g) go(g.dataset.goto); });
+
+// ---- QUICK DRIVE: three modes (his 01:52), each mode's controls in CM's source order (A's map §2) ----
+const PEN = ['Penalties', 'check', true], BAL = ['Ballast', 'slide', 0, 200, 0, ' kg'], RES = ['Restrictor', 'slide', 0, 100, 0, '%'];
+const MODES = {
+  Practice: [PEN, ['Start from', 'select', ['Pits', 'Track']], BAL, RES],
+  Hotlap: [PEN, ['Ghost car', 'check', true], ["Don't record the ghost", 'check', false], BAL, RES, ['Ghost advantage', 'slide', 0, 5, 0, ' s']],
+  'Race vs AI': [['Race length', 'slide', 1, 120, 10, ' laps'], ['AI strength', 'mm', 88, 98], ['AI aggression', 'mm', 10, 35], PEN, ['Jump start', 'select', ['Drive-through', 'Back to the pits', 'No penalty']],
+    ['Grid', 'select', ['Same car', 'T-180s, random', 'Custom']], ['Opponents', 'num', 9], ['Start from', 'select', ['Random', 'Last', 'First', '5th']], ['grid']],
+};
+function control(r) {
+  const [, kind] = r;
+  if (kind === 'check') { const l = el('label', 'ck'); const c = el('input'); c.type = 'checkbox'; c.checked = r[2]; l.append(c, document.createTextNode(r[2] ? 'On' : 'Off')); c.onchange = () => { l.lastChild.textContent = c.checked ? 'On' : 'Off'; }; return l; }
+  if (kind === 'select') { const s = el('select'); r[2].forEach((o) => s.append(new Option(o))); s.setAttribute('aria-label', r[0]); return s; }
+  if (kind === 'num') { const i = el('input'); i.type = 'number'; i.value = r[2]; i.min = 1; i.title = 'limited by the pit boxes the layout has'; return i; }
+  if (kind === 'mm') { const w = el('div', 'mm'); w.innerHTML = `<div class="bar"><i style="left:${r[2]}%;width:${r[3] - r[2]}%"></i><b style="left:${r[2]}%"></b><b style="left:${r[3]}%"></b></div><output>${r[2]} to ${r[3]}%</output>`; return w; }
+  if (kind === 'bind') { return el('span', 'bind', r[2]); }
+  const [min, max, val, unit] = r.slice(2), w = el('div', 'sl');
+  w.innerHTML = `<input type="range" min="${min}" max="${max}" value="${val}" aria-label="${r[0]}"><output>${val}${unit}</output>`;
+  const i = $('input', w), o = $('output', w); i.oninput = () => { o.textContent = i.value + unit; };
+  return w;
+}
+function showMode(name) {
+  $$('#modes .mode').forEach((m) => m.setAttribute('aria-pressed', String(m.dataset.mode === name)));
+  const c = $('#ctrls'); c.textContent = '';
+  for (const r of MODES[name]) {
+    if (r[0] === 'grid') {
+      const g = el('div', 'grid-list'); g.append(el('h3', null, 'The grid, 10 cars'));
+      const ol = el('ol');
+      ['T-180, car B', 'T-180, car D', 'You, T-180 car A', 'T-180, car F', 'T-180, car C', 'T-180, car E'].forEach((n, i) => {
+        const li = el('li', n.startsWith('You') ? 'you' : ''); li.append(el('span', 'p', `P${i + 1}`), el('span', null, n), el('span', 'p', n.startsWith('You') ? '' : `${90 + (i % 4) * 2}%`)); ol.append(li);
+      });
+      g.append(ol); c.append(g); continue;
+    }
+    c.append(el('span', null, r[0]), control(r));
+  }
+}
+for (const m of Object.keys(MODES)) { const b = el('button', 'mode slab'); b.dataset.mode = m; b.innerHTML = `<span class="disp">${m}</span>`; b.onclick = () => showMode(m); $('#modes').append(b); }
+showMode('Race vs AI');
+const fmtTime = (v) => `${String(Math.floor(v / 60)).padStart(2, '0')}:${String(v % 60).padStart(2, '0')}`;
+$('#time').oninput = (e) => { $('#time-v').textContent = fmtTime(+e.target.value); };
+$('#temp').oninput = (e) => { $('#temp-v').textContent = `${e.target.value} °C`; };
+// choosing a car or track: the name changes and the light sweeps its card
+const CARS = ['T-180, car A', 'T-180, car B', 'T-180, car C'], TRK = ['L-S2', 'L-S1', 'TH', 'N2-3'];
+$$('[data-pick]').forEach((b) => { b.onclick = () => {
+  const car = b.dataset.pick === 'car', n = car ? $('#car-name') : $('#track-name'), list = car ? CARS : TRK;
+  n.textContent = list[(list.indexOf(n.textContent) + 1) % list.length]; sweep(car ? $('#car-card') : $('#track-card'));
+}; });
+
+// ---- DRIVE: the start lights (about 2 s), then speed lines and the wipe out; then the hand-over ----
+let driving = false;
+function toast(t) { const x = $('#toast'); x.textContent = t; x.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => x.classList.remove('on'), 2600); }
+let lightScale = 1;   // the demo hook sets 0 to go straight to the speed lines
+const wait = (ms) => new Promise((r) => setTimeout(r, ms * lightScale));
+async function drive() {
+  if (driving) return; driving = true;
+  if (!fxOn()) { toast('Handed to Content Manager: Assetto Corsa is starting.'); driving = false; return; }
+  const L = $('#lights'), pods = $$('.gantry i', L);
+  pods.forEach((p) => { p.className = ''; }); L.classList.add('on');
+  for (let i = 0; i < 3; i++) { await wait(400); pods[i].className = 'red'; }        // three reds, 400 ms apart
+  await wait(500); pods.forEach((p) => { p.className = 'green'; });                  // then all green
+  await wait(250);
+  const lines = $('#lines'); lines.textContent = ''; lines.classList.add('on');
+  const h = lines.clientHeight, w = lines.clientWidth;
+  for (let i = 0; i < 22; i++) {
+    const s = el('i'); s.style.top = `${Math.round((i + .5) * h / 22)}px`; lines.append(s);
+    s.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${-w * 1.6}px)` }], { duration: 380 + (i % 5) * 25, delay: (i * 37) % 120, easing: 'cubic-bezier(.5, 0, .9, .4)' });
+  }
+  const page = $('.page.on');
+  await page.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${-w}px)` }], { duration: 420, delay: 120, easing: 'cubic-bezier(.6, 0, .9, .3)', fill: 'forwards' }).finished;
+  L.classList.remove('on'); lines.classList.remove('on');
+  toast('Handed to Content Manager: Assetto Corsa is starting.');
+  await wait(700);
+  page.getAnimations().forEach((a) => a.cancel());   // the mock comes back; the hub would wait for the session to end
+  driving = false;
+}
+$('#drive').onclick = drive;
+document.addEventListener('keydown', (e) => { if (e.ctrlKey && (e.key === 'g' || e.key === 'G')) { e.preventDefault(); if (cur.tab === 'drive') drive(); } });
+
+// ---- LISTS: T-180 only, with show all (brief :32-35); cars by t180 in the id, tracks by the builder's stamp or the pin list ----
+let showAll = false; const filters = {};
+const DATA = {
+  Cars: [...['A', 'B', 'C', 'D', 'E', 'F'].map((x) => ({ name: `T-180, car ${x}`, k: 't180 in the id' })),
+    { name: 'T-180, car G, a long placeholder name that the row cuts with an ellipsis', k: 't180 in the id', isNew: true }],
+  Tracks: [...['L-S1', 'L-S2', 'L-S3', 'L-S4', 'N2-3', 'F1', '2b', 'oval'].map((t) => ({ name: t, k: 'builder stamp' })), { name: 'TH', k: 'pinned', isNew: true }],
+};
+const OTHERS = { Cars: ['Other car 1', 'Other car 2', 'Other car 3'], Tracks: ['Other track 1', 'Other track 2', 'Other track 3'] };
+function fillList(kind, fresh) {
+  const page = $(`.page[data-page="content/${kind}"]`);
+  if (fresh || !$('.ld', page)) {
+    page.querySelectorAll('.ld').forEach((x) => x.remove());
+    const one = kind === 'Cars' ? 'car' : 'track';
+    const ld = el('div', 'ld');
+    ld.innerHTML = `<div class="list panel"><ul role="listbox" aria-label="${kind}"></ul><div class="foot"><span class="count"></span>${TACH}<button class="act scan">Rescan</button></div></div>
+      <div class="item panel"><div class="tools"><button class="act" data-goto="drive">Drive this ${one}</button>${kind === 'Tracks' ? '<button class="act" data-goto="build">Open in Track Builder</button>' : '<button class="act">Showroom</button><button class="act">Skins</button>'}<button class="act">Show in folder</button><button class="act">Disable</button></div>
+      <div><div class="lab k"></div><span class="disp t28 title"></span></div>
+      <div class="body"><div><div class="view"><div>${kind === 'Cars' ? 'The car, rendered' : 'Preview and outline'}<small>placeholder</small></div><i class="sweep"></i></div>${kind === 'Cars' ? '<div class="swatches"><i></i><i></i><i></i><i></i><i></i></div>' : ''}</div><dl class="kv"></dl></div></div>`;
+    page.append(ld);
+    $('.scan', ld).onclick = async (e) => {   // scanning: the tach needle sweeps while it runs
+      const b = e.target; b.disabled = true; $('.count', ld).textContent = 'Scanning the content folder';
+      await tach($('.tach', ld)); b.disabled = false; fillList(kind, false);
+    };
+  }
+  const ld = $('.ld', page), ul = $('ul', ld), q = (filters[kind] || '').toLowerCase();
+  let rows = DATA[kind].slice(); if (showAll) rows = rows.concat(OTHERS[kind].map((n) => ({ name: n, other: true })));
+  const shown = rows.filter((r) => r.name.toLowerCase().includes(q));
+  ul.textContent = '';
+  const mine = DATA[kind].length, one = kind === 'Cars' ? 'car' : 'track';
+  $('.count', ld).textContent = showAll ? `${rows.length} ${kind.toLowerCase()}, ${mine} of them T-180` : `${mine} T-180 ${kind.toLowerCase()}`;
+  if (!shown.length) {   // the empty state: the filter matched nothing
+    const li = el('li', 'empty'); li.innerHTML = `<b>No ${showAll ? '' : 'T-180 '}${one} matches "${q.replace(/[<&"]/g, '')}"</b>Clear the filter${showAll ? '' : ', or turn on Show all'}.`; ul.append(li);
+    return;
+  }
+  shown.forEach((r, i) => {
+    const li = el('li', r.other ? 'other' : ''); li.setAttribute('role', 'option');
+    li.append(el('span', 'nm', r.name), r.isNew ? el('span', 'new', 'New') : el('span', 'k', r.other ? '' : r.k));
+    li.onclick = () => { $$('li', ul).forEach((x) => x.setAttribute('aria-selected', String(x === li))); pick(r, li !== ul.firstChild || !fresh); };
+    ul.append(li);
+    if (i === 0) { li.setAttribute('aria-selected', 'true'); pick(r, false); }
+  });
+  function pick(r, fx) {
+    $('.title', ld).textContent = r.name; $('.lab.k', ld).textContent = r.other ? 'Not a T-180: shown by Show all' : `In the list by: ${r.k}`;
+    const kv = $('.kv', ld); kv.textContent = '';
+    const pairs = kind === 'Cars' ? [['Class', 'T-180'], ['Skins', '5'], ['Version', '1.2'], ['Author', 'placeholder']] : [['Layouts', '2'], ['Pit boxes', '12'], ['Made with', r.k === 'builder stamp' ? 'T-180 Track Builder' : 'placeholder'], ['Version', '1.0']];
+    for (const [k, v] of pairs) kv.append(el('dt', null, k), el('dd', null, v));
+    if (fx) sweep($('.item', ld));
+  }
+}
+
+// ---- MEDIA ----
+(function media() {
+  const ul = $('#replays'), rows = [['Saved'], ['Race, L-S1', 'L-S1', '4:10', '18 MB'], ['Hotlap, N2-3', 'N2-3', '1:42', '6 MB'], ['Race, TH', 'TH', '12:31', '41 MB'],
+    ['Autosave'], ['Autosave, L-S2', 'L-S2', '9:02', '30 MB'], ['Autosave, oval', 'oval', '3:55', '14 MB'], ['Autosave, F1', 'F1', '6:20', '22 MB'], ['Autosave, 2b', '2b', '2:48', '9 MB']];
+  let first = true;
+  for (const r of rows) {
+    if (r.length === 1) { ul.append(el('li', 'grp', r[0])); continue; }
+    const li = el('li'); li.append(el('span', 'nm', r[0]), el('span', 'k', r[2]));
+    const show = (fx) => { $$('li', ul).forEach((x) => x.setAttribute('aria-selected', String(x === li))); $('#rep-title').textContent = r[0]; $('#rep-cat').textContent = r[0].startsWith('Autosave') ? 'Autosave' : 'Saved';
+      const kv = $('#rep-kv'); kv.textContent = ''; for (const [k, v] of [['Track', r[1]], ['Car', 'T-180, car A'], ['Length', r[2]], ['Size', r[3]]]) kv.append(el('dt', null, k), el('dd', null, v));
+      if (fx) sweep($('.page[data-page="media/Replays"] .item')); };
+    li.onclick = () => show(true); ul.append(li); if (first) { show(false); first = false; }
+  }
+  const g = $('#shots');
+  ['L-S1', 'L-S2', 'TH', 'N2-3', 'oval', 'F1', '2b', 'L-S3', 'L-S4', 'TH'].forEach((t, i) => { const d = el('div', 't'); d.append(el('span', null, `Screenshot ${i + 1}, ${t}`)); g.append(d); });
+  const rec = $('#recent'); ['L-S1, saved 01:12', 'L-S3, saved yesterday', 'N2-3, saved 12-06', 'TH, saved 12-05'].forEach((t, i) => { const li = el('li'); li.append(el('span', 'nm', t)); if (!i) li.setAttribute('aria-selected', 'true'); rec.append(li); });
+})();
+
+// ---- SETTINGS ▸ AC's pages. Every field is a STAND-IN (CM's AcSettings/*.xaml not read); the profile picker is real per the brief (:40-42) ----
+const VIDEO = 'Content Manager preset (.cmpreset), Presets, Video Settings';
+const AC = {
+  Video: { where: VIDEO, cols: [['Display', ['Resolution', 'select', ['2560 × 1440, 165 Hz', '1920 × 1080, 60 Hz']], ['Screen mode', 'select', ['Fullscreen', 'Windowed', 'Triple screens', 'VR']], ['Vertical sync', 'check', false], ['Frame limit', 'num', 0], ['Anti-aliasing', 'select', ['4×', '2×', '8×', 'Off']]],
+    ['Quality', ['Shadows', 'select', ['4096', '2048', '1024']], ['World detail', 'select', ['Maximum', 'High', 'Medium']], ['Reflections', 'select', ['High', 'Medium', 'Low']], ['Mirrors', 'select', ['1024', '512']], ['Post-processing', 'check', true], ['Motion blur', 'slide', 0, 12, 0, '']]] },
+  Audio: { where: 'Content Manager preset (.cmpreset), Presets, Audio Settings', cols: [['Levels', ['Master', 'slide', 0, 100, 80, '%'], ['Engine', 'slide', 0, 100, 100, '%'], ['Tyres', 'slide', 0, 100, 70, '%'], ['Surfaces', 'slide', 0, 100, 60, '%'], ['Wind', 'slide', 0, 100, 40, '%']], ['Output', ['Opponents', 'slide', 0, 100, 70, '%'], ['Latency', 'select', ['Normal', 'Low', 'Ultra low']]]] },
+  Controls: { where: "AC's own saved setup (.ini) in cfg, controllers, savedsetups; AC and Content Manager share it", input: true },
+  General: { where: null, cols: [['Driving', ['Units', 'select', ['Metric', 'Imperial']], ['Ghost car', 'check', false], ['Driver names', 'check', true]], ['Replays', ['Quality', 'select', ['High', 'Normal', 'Low']], ['Length', 'slide', 1, 60, 10, ' min']]] },
+  System: { where: null, cols: [['Simulation', ['Free camera', 'check', false], ['Developer apps', 'check', false], ['Logging', 'check', false]], ['Process', ['Priority', 'select', ['Normal', 'High']]]] },
+  View: { where: null, cols: [['Cockpit', ['Field of view', 'slide', 30, 90, 56, '°'], ['Head movement', 'slide', 0, 100, 35, '%'], ['Lock to horizon', 'check', false], ['Hide arms', 'check', false]], ['Mirrors', ['Virtual mirror', 'select', ['On', 'Off']], ['Mirror field of view', 'slide', 5, 30, 10, '°']]] },
+  'Chase camera': { where: null, cols: [['Camera 1', ['Distance', 'slide', 1, 10, 4, ' m'], ['Height', 'slide', 0, 4, 1, ' m'], ['Pitch', 'slide', -20, 20, 4, '°']], ['Camera 2', ['Distance', 'slide', 1, 10, 6, ' m'], ['Height', 'slide', 0, 4, 2, ' m'], ['Pitch', 'slide', -20, 20, 6, '°']]] },
+};
+const INPUT = {
+  Wheel: [['Device', ['Wheel', 'select', ['Wheel 1 (placeholder)']], ['Steer axis', 'bind', 'Turn the wheel to set'], ['Steering lock', 'slide', 180, 1080, 900, '°'], ['Steer gamma', 'slide', 100, 300, 100, '%'], ['Speed sensitivity', 'slide', 0, 100, 0, '%']],
+    ['Force feedback', ['Gain', 'slide', 0, 200, 80, '%'], ['Filter', 'slide', 0, 100, 0, '%'], ['Minimum force', 'slide', 0, 50, 3, '%'], ['Kerb effects', 'slide', 0, 100, 20, '%'], ['Road effects', 'slide', 0, 100, 30, '%'], ['Gear up', 'bind', 'Not set'], ['Gear down', 'bind', 'Not set']]],
+  Keyboard: [['Steering', ['Steering speed', 'slide', 0, 100, 50, '%'], ['Steering gamma', 'slide', 100, 300, 150, '%'], ['Mouse steering', 'check', false]], ['Keys', ['Throttle', 'bind', 'Up'], ['Brake', 'bind', 'Down'], ['Gear up', 'bind', 'A'], ['Gear down', 'bind', 'Z']]],
+  Controller: [['Steering', ['Speed sensitivity', 'slide', 0, 100, 10, '%'], ['Steering speed', 'slide', 0, 100, 60, '%'], ['Deadzone', 'slide', 0, 50, 0, '%']], ['Feedback', ['Rumble', 'slide', 0, 100, 60, '%'], ['Controller', 'select', ['Controller 1 (placeholder)']]]],
+};
+let input = 'Wheel';
+(function acPage() { const s = el('section', 'page'); s.dataset.page = 'settings/AC'; s.innerHTML = '<div class="streak"></div><div class="set panel"><div class="prof"></div><div class="standin"></div><div class="fields"></div></div>'; $('#plane').insertBefore(s, $('#lights')); })();
+function fillSettings(name) {
+  const p = AC[name], s = $('.page[data-page="settings/AC"]'), prof = $('.prof', s);
+  prof.innerHTML = `<span class="disp t28">${name}</span><span style="width:18px"></span><span class="lab">Profile</span>`;
+  const sel = el('select'); sel.setAttribute('aria-label', 'profile');
+  (name === 'Controls' ? ['Saved setup 1', 'Saved setup 2'] : p.where ? ['Current', 'Preset 1'] : ['Current']).forEach((o) => sel.append(new Option(o)));
+  prof.append(sel, el('button', 'act', 'Save as'), el('button', 'act', 'Delete'), el('span', 'where', p.where ? `Kept as: ${p.where}` : 'Where this page keeps its profiles: not in the brief yet (:40-42), to be read'));
+  $('.standin', s).textContent = 'The fields below are stand-ins from Assetto Corsa\'s own options. Content Manager\'s pages for them are not read yet, so their order and wording will change.';
+  const f = $('.fields', s); f.textContent = '';
+  let cols = p.cols;
+  if (p.input) {
+    const seg = el('div', 'seg'); seg.style.gridColumn = '1 / -1'; seg.style.marginBottom = '6px';
+    for (const k of Object.keys(INPUT)) { const b = el('button', 'slab', k); b.setAttribute('aria-pressed', String(k === input)); b.onclick = () => { input = k; fillSettings('Controls'); }; seg.append(b); }
+    f.append(seg); cols = INPUT[input];
+  }
+  for (const [head, ...rows] of cols) {
+    const c = el('div', 'col'); c.append(el('h3', null, head));
+    for (const r of rows) c.append(el('span', null, r[0]), control(r));
+    f.append(c);
+  }
+}
+
+// start: #<tab>[/<page>]
+const at = (location.hash || '#drive').slice(1).split('/').map(decodeURIComponent);
+if (at[2]) input = at[2];
+go(at[0], at[1]);
+// ?demo=<lights|wipe|sweep|tach>: start one FX at load, so a headless screenshot can catch it mid-flight (the mock's pictures only)
+const demo = new URL(location.href).searchParams.get('demo');
+if (demo === 'lights') setTimeout(drive, 50);
+if (demo === 'wipe') setTimeout(() => go('media', 'Replays'), 50);
+if (demo === 'sweep') setTimeout(() => $('[data-pick="car"]').click(), 50);
+if (demo === 'tach') setTimeout(() => $('.page.on .scan').click(), 50);
+if (demo === 'lines') { lightScale = 0; setTimeout(drive, 50); }
+// &freeze=<ms>: pause every running animation at that time, so the picture shows the FX mid-flight
+const freeze = +new URL(location.href).searchParams.get('freeze');
+if (freeze) setTimeout(() => document.getAnimations().forEach((a) => { a.pause(); a.currentTime = freeze; }), 120);
+</script>
+</body>
+</html>
