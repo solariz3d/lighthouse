@@ -124,3 +124,6 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
     - plan Q4: Install AI car needs Python today, and a player's machine cannot assume it;
     - the difficulty slider's two choices (handback/p-d697-slider-P_2026-12-05.md §3-4, his).
   - Queued with Replays as the next lap after L315, split across panes. It is built against the AI as it stands; the parts come later.
+- **2026-12-09 03:06 (L), his words:** "so it makes sense for the solo play first, can start offline sessions by adding x amount of AI and their cars to spawn into the offline session with the player"
+  - Solo first: an offline session (practice or race) with the player plus N AI, each AI with ITS OWN car, like CM's Quick Drive grid.
+  - Change owed in launch.rs: B's spec takes one `aiCar` for every AI (handback/p-l315-launch-B_2026-12-09.md §2). It needs a grid, a list of opponents `{car, skin, level?}`, written as one race.ini CAR_n per AI. This is part of the AI-housing lap after L315.
