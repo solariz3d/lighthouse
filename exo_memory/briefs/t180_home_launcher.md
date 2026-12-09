@@ -127,3 +127,11 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **2026-12-09 03:06 (L), his words:** "so it makes sense for the solo play first, can start offline sessions by adding x amount of AI and their cars to spawn into the offline session with the player"
   - Solo first: an offline session (practice or race) with the player plus N AI, each AI with ITS OWN car, like CM's Quick Drive grid.
   - Change owed in launch.rs: B's spec takes one `aiCar` for every AI (handback/p-l315-launch-B_2026-12-09.md §2). It needs a grid, a list of opponents `{car, skin, level?}`, written as one race.ini CAR_n per AI. This is part of the AI-housing lap after L315.
+- **2026-12-09 03:10 (L), his words:** "we should also plan to add in the server connect function first into the hub. We could just say fuck it to adding our own wrapper for the content manager popup window that lets you connect to the server and still use the native one, thoughts"
+  - My answer: yes. Read in CM's source (gro-ove/actools e5e5c94):
+    - `AcManager/Tools/ArgumentsHandler.Commands.cs`:190-194 routes `race/online` and `race/online/join`.
+    - `ArgumentsHandler.Race.cs`:419-438 reads `ip`, `httpPort`, and `plainPassword` or `password`, then `JoinInvitation(ip, httpPort, password)`, which is CM's own join window.
+    - So the hub lists T-180 servers and hands Join to `"Content Manager.exe" "acmanager://race/online/join?ip=<ip>&httpPort=<port>"`. CM does the car pick, password, content checks and join. The same CM route as Go.
+  - Not read yet: where the hub gets the server list (the AC lobby list CM reads), and how a server is known as T-180 (its car list). Read before the lap.
+  - Also found: a `replay` route (Commands.cs:245, `ProcessReplay(url, …)`), which bears on the Replays lap. Whether it plays a local file is not read.
+  - Order, his "first": Online join comes before the AI housing, after L315.
