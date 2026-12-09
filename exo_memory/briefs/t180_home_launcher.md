@@ -53,3 +53,7 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - A car or track selected: a light sweep across its card.
   - Loading or scanning: a tach needle sweep.
   - Respect reduced motion, and an off switch in the hub's own settings.
+- **2026-12-09 02:07 (L), his words, on the round-2 mock (research/launcher_home_mock_r2_2026-12-09.html):** "i like the mockup better, defintelly on the right track,but will need to be refined for final product". Round 2 is the direction. Before P1 is built, two unknowns close (L314):
+  - the CM launch link, proved on L;
+  - CM's real AC-settings fields, read from AcSettings/*.xaml.
+  Refinement items carried to the build: bundle the OFL fonts; draw the missing states (CM or AC not found, first run).
