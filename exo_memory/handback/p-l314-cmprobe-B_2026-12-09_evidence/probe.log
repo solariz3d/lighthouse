@@ -1,0 +1,53 @@
+﻿08:15:24.923Z gate clear: no acs, CM or AssettoCorsa process
+08:15:24.932Z url: acmanager://race/config?configFile=C%3A%5Cconsonance-scratch%5Cb-l314%5Cprobe%5Crace.ini
+08:15:25.020Z call 1 started CM process #16856; race_out.json mtime before: 2026-12-05T10:09:18.2880000Z
+08:15:25.074Z call 1 t+0s procs=[Content Manager#16856] windows=[]
+08:15:29.164Z call 1 acs.exe up after 4.2 s: #30864
+08:15:30.192Z call 1 t+5s procs=[acs#30864 Content Manager#16856] windows=[16856:HwndWrapper[Content Manager.exe;;df13a8cc-99bc-4fe3-ba44-9010d9afbd23]:Waiting… | 30864:acsW:Assetto Corsa]
+08:15:35.315Z call 1 t+10s procs=[acs#30864 Content Manager#16856] windows=[16856:HwndWrapper[Content Manager.exe;;df13a8cc-99bc-4fe3-ba44-9010d9afbd23]:Waiting… | 30864:acsW:Assetto Corsa]
+08:15:40.404Z call 1 t+15s procs=[acs#30864 Content Manager#16856] windows=[30864:acsW:Assetto Corsa]
+08:15:45.495Z call 1 t+21s procs=[acs#30864 Content Manager#16856] windows=[30864:acsW:Assetto Corsa]
+08:15:50.597Z call 1 t+26s procs=[acs#30864 Content Manager#16856] windows=[30864:acsW:Assetto Corsa]
+08:15:55.706Z call 1 t+31s procs=[acs#30864 Content Manager#16856] windows=[30864:acsW:Assetto Corsa]
+08:16:00.794Z call 1 t+36s procs=[acs#30864 Content Manager#16856] windows=[30864:acsW:Assetto Corsa]
+08:16:05.884Z call 1 t+41s procs=[acs#30864 Content Manager#16856] windows=[30864:acsW:Assetto Corsa]
+08:16:09.947Z call 1 t+45s procs=[acs#30864 Content Manager#16856] windows=[30864:acsW:Assetto Corsa]
+08:16:15.021Z call 1 t+50s procs=[acs#30864 Content Manager#16856] windows=[30864:acsW:Assetto Corsa]
+08:16:20.123Z call 1 t+55s procs=[acs#30864 Content Manager#16856] windows=[30864:acsW:Assetto Corsa]
+08:16:25.223Z call 1 t+60s procs=[acs#30864 Content Manager#16856] windows=[30864:acsW:Assetto Corsa]
+08:16:30.320Z call 1 t+65s procs=[acs#30864 Content Manager#16856] windows=[30864:acsW:Assetto Corsa]
+08:16:35.408Z call 1 t+70s procs=[acs#30864 Content Manager#16856] windows=[30864:acsW:Assetto Corsa]
+08:16:39.476Z call 1 before close procs=[acs#30864 Content Manager#16856] windows=[30864:acsW:Assetto Corsa]
+08:16:39.478Z call 1 process #16856 exited before the race end: False
+08:16:39.501Z call 1 closing acs#30864 by its window
+08:16:40.546Z call 1 acs gone
+08:16:40.552Z call 1 race_out.json mtime after: 2026-12-09T08:16:39.5958590Z (changed: True)
+08:16:48.574Z call 1 after the race procs=[Content Manager#16856] windows=[16856:HwndWrapper[Content Manager.exe;;df13a8cc-99bc-4fe3-ba44-9010d9afbd23]:PROBE L314]
+08:16:48.577Z call 1 process #16856 still running after the race
+08:16:48.607Z call 2 started CM process #36372; race_out.json mtime before: 2026-12-09T08:16:39.5958590Z
+08:16:48.629Z call 2 t+0s procs=[Content Manager#16856 Content Manager#36372] windows=[16856:HwndWrapper[Content Manager.exe;;df13a8cc-99bc-4fe3-ba44-9010d9afbd23]:PROBE L314]
+08:16:49.633Z call 2 process #36372 EXITED after 1.0 s, code 0
+08:16:49.641Z call 2 acs.exe up after 1.0 s: #36476
+08:16:53.724Z call 2 t+5s procs=[acs#36476 Content Manager#16856] windows=[16856:HwndWrapper[Content Manager.exe;;fb515d64-cc6b-4d25-91f4-73114d5c51e3]:Waiting… | 16856:HwndWrapper[Content Manager.exe;;df13a8cc-99bc-4fe3-ba44-9010d9afbd23]:PROBE L314 | 36476:acsW:Assetto Corsa]
+08:16:58.844Z call 2 t+10s procs=[acs#36476 Content Manager#16856] windows=[36476:acsW:Assetto Corsa]
+08:17:03.938Z call 2 t+15s procs=[acs#36476 Content Manager#16856] windows=[36476:acsW:Assetto Corsa]
+08:17:09.028Z call 2 t+20s procs=[acs#36476 Content Manager#16856] windows=[36476:acsW:Assetto Corsa]
+08:17:14.126Z call 2 t+26s procs=[acs#36476 Content Manager#16856] windows=[36476:acsW:Assetto Corsa]
+08:17:19.221Z call 2 t+31s procs=[acs#36476 Content Manager#16856] windows=[36476:acsW:Assetto Corsa]
+08:17:24.312Z call 2 t+36s procs=[acs#36476 Content Manager#16856] windows=[36476:acsW:Assetto Corsa]
+08:17:29.394Z call 2 t+41s procs=[acs#36476 Content Manager#16856] windows=[36476:acsW:Assetto Corsa]
+08:17:34.479Z call 2 t+46s procs=[acs#36476 Content Manager#16856] windows=[36476:acsW:Assetto Corsa]
+08:17:39.570Z call 2 t+51s procs=[acs#36476 Content Manager#16856] windows=[36476:acsW:Assetto Corsa]
+08:17:43.628Z call 2 t+55s procs=[acs#36476 Content Manager#16856] windows=[36476:acsW:Assetto Corsa]
+08:17:48.737Z call 2 t+60s procs=[acs#36476 Content Manager#16856] windows=[36476:acsW:Assetto Corsa]
+08:17:53.836Z call 2 t+65s procs=[acs#36476 Content Manager#16856] windows=[36476:acsW:Assetto Corsa]
+08:17:58.953Z call 2 t+70s procs=[acs#36476 Content Manager#16856] windows=[36476:acsW:Assetto Corsa]
+08:17:59.985Z call 2 before close procs=[acs#36476 Content Manager#16856] windows=[36476:acsW:Assetto Corsa]
+08:17:59.986Z call 2 process #36372 exited before the race end: True
+08:18:00.000Z call 2 closing acs#36476 by its window
+08:18:01.035Z call 2 acs gone
+08:18:01.037Z call 2 race_out.json mtime after: 2026-12-09T08:18:00.0884338Z (changed: True)
+08:18:09.062Z call 2 after the race procs=[Content Manager#16856] windows=[16856:HwndWrapper[Content Manager.exe;;fb515d64-cc6b-4d25-91f4-73114d5c51e3]:PROBE L314 | 16856:HwndWrapper[Content Manager.exe;;df13a8cc-99bc-4fe3-ba44-9010d9afbd23]:PROBE L314]
+08:18:09.076Z closing CM#16856 by its window
+08:18:12.137Z end procs=[] windows=[]
+08:18:12.147Z end: acs/CM/AssettoCorsa processes left: 0
