@@ -2,7 +2,8 @@
 // reply-slot-replay.js - D220 step 1 (seat A). Replays the INSTALLED reply slot's verdict() over the librarian's past replies and writes the counts, every
 // would-block with its turn's calls, and the draw B judges. It JUDGES NOTHING: no REAL/NOT, no comment on whether a flag is right.
 //
-//   node consonance/tools/reply-slot-replay.js [--out <file>] [--from <ISO>] [--to <ISO>]      (run it under heavy-run's hold: see runReplay in the hand-back)
+//   node consonance/tools/reply-slot-replay.js [--out <file>] [--from <ISO>] [--to <ISO>] [--hooks <dir>]      (run it under heavy-run's hold: see runReplay in the hand-back)
+//   --hooks: the folder holding reply-slot.js and sources-gate.js (default the INSTALLED ones). L316: a fix is replayed from its own worktree before it is installed.
 //
 // The verdict logic is NOT copied: it is `require`d from the installed hook (~/.claude/shell/hooks/reply-slot.js, with its sibling sources-gate.js), unmodified;
 // the script prints both file hashes so a reader can see which logic ran. A Stop point is an assistant message that carries text and stops with `end_turn`;
@@ -15,13 +16,14 @@ const path = require('path');
 const readline = require('readline');
 const crypto = require('crypto');
 
-const HOOKS = path.join(os.homedir(), '.claude', 'shell', 'hooks');
+const arg = (k, d) => { const i = process.argv.indexOf(k); return i >= 0 && process.argv[i + 1] ? process.argv[i + 1] : d; };
+const HOOKS = path.resolve(arg('--hooks', path.join(os.homedir(), '.claude', 'shell', 'hooks')));
+const HOOKS_SHOWN = HOOKS.split(os.homedir()).join('<home>');   // the user folder is never written
 const RS = require(path.join(HOOKS, 'reply-slot.js'));
 const G = require(path.join(HOOKS, 'sources-gate.js'));
 const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 const fileSha = (p) => sha256(fs.readFileSync(p));
 
-const arg = (k, d) => { const i = process.argv.indexOf(k); return i >= 0 && process.argv[i + 1] ? process.argv[i + 1] : d; };
 const FROM = Date.parse(arg('--from', '2026-09-28T00:00:00Z'));
 const TO = Date.parse(arg('--to', '2026-10-03T10:35:00Z'));
 const OUT = arg('--out', path.join(__dirname, '..', '..', 'exo_memory', 'loop', 'reply_slot_replay_2026-10-03.md'));
@@ -92,8 +94,8 @@ async function main() {
   o.push('Counts and units only. **Nothing here judges a flag**: no REAL / NOT, no comment on whether a would-block is right (B does that, blind).');
   o.push('');
   o.push('## What ran');
-  o.push('- Script: `consonance/tools/reply-slot-replay.js` (`require`s the INSTALLED hook; the verdict logic is not copied).');
-  o.push('- Installed `reply-slot.js` sha256 `' + fileSha(path.join(HOOKS, 'reply-slot.js')) + '`; installed `sources-gate.js` sha256 `' + fileSha(path.join(HOOKS, 'sources-gate.js')) + '`; `RS.SHADOW` = ' + RS.SHADOW + ' (verdict called with live:false, seat:"librarian").');
+  o.push('- Script: `consonance/tools/reply-slot-replay.js` (`require`s the hook in ' + HOOKS_SHOWN + '; the verdict logic is not copied).');
+  o.push('- `reply-slot.js` sha256 `' + fileSha(path.join(HOOKS, 'reply-slot.js')) + '`; `sources-gate.js` sha256 `' + fileSha(path.join(HOOKS, 'sources-gate.js')) + '`; `RS.SHADOW` = ' + RS.SHADOW + ' (verdict called with live:false, seat:"librarian").');
   o.push('- Source: the librarian session transcript `0c0c0c0b-...-00000000115b.jsonl`, ' + lines + ' lines, streamed; window ' + new Date(FROM).toISOString() + ' to ' + new Date(TO).toISOString() + ' (by the assistant message timestamp).');
   o.push('- A Stop point = an assistant message with text and `stop_reason: end_turn` (' + stops + ' in the window). Its reply = that message\'s text blocks; its entries = the transcript from the turn\'s last prompt up to it; calls = `turnCalls` of those entries (completed, non-errored).');
   o.push('');
@@ -132,6 +134,6 @@ async function main() {
   let hits = 0; for (const re of G.SECRET_SHAPES) { const mm = text.match(new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g')); if (mm) hits += mm.length; }
   if (hits) { console.error('key scan: ' + hits + ' hit(s); NOT written'); process.exit(4); }
   fs.writeFileSync(OUT, text);
-  console.log(JSON.stringify({ out: OUT, lines, stops, evaluated: nEval, pass: nPass, wouldBlock: rows.length, byKind, skipped, evaluatedByKind: evaluated, drawn: draw.length, keyScanHits: hits, stats }));
+  console.log(JSON.stringify({ out: OUT, lines, stops, evaluated: nEval, pass: nPass, wouldBlock: rows.length, byKind, skipped, evaluatedByKind: evaluated, drawn: draw.length, keyScanHits: hits, stats, hooks: HOOKS_SHOWN, wouldBlockShas: rows.map((r) => r.replySha.slice(0, 16)) }));
 }
 main().catch((e) => { console.error('replay failed: ' + String((e && e.stack) || e).split('\n')[0]); process.exit(1); });

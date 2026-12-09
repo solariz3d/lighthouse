@@ -80,6 +80,12 @@ the seat's next reply ends the turn either way.
 **How to answer it** (the seat does, not you): open the source and send the reply again ending with the Sources line; or drop the
 claim; or end with `Sources: none`.
 
+**What counts as opened or ran** (L316, 2026-12-09). The same matching as SOURCES (section 1), and two more: a file's full `C:\` path, when the
+turn opened it by a shorter name after a `cd` in the same command; and a whole command from inside a `;` `&&` `||` chain, or several whole ones
+in a row, written exactly as they ran. Never a piece of one, never one from an earlier turn, and never one that only prints (`echo`) or only
+changes directory (`cd`). A command whose last character is a quote keeps that quote. Before the fix, 6 of the 11 blocks on 2026-12-09 were these
+([`exo_memory/handback/p-l316-replyslot-E_2026-12-09.md`](https://github.com/solariz3d/lighthouse/blob/main/exo_memory/handback/p-l316-replyslot-E_2026-12-09.md)).
+
 **To turn it off:** set `SHADOW = true` in `consonance/hooks/reply-slot.js` (it then only writes down what it would have blocked)
 and re-install it (below: the running copy is the installed one), or remove the `reply-slot.js` entry from `%USERPROFILE%\.claude\settings.json`
 (under `hooks` → `Stop`).

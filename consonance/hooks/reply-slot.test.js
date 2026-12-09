@@ -362,3 +362,117 @@ test('D309 STAMP: a pane ring and a chair ring that end on the send line (sent, 
     assert.strictEqual(last(dir).kind, 'skip-not-keeper-ring');
   }
 });
+
+// ------------------------------------------------------------------ L316: the false blocks of 2026-12-09 (C:\Consonance\data\reply-slot.jsonl; classes at
+// exo_memory/librarian/2026-12-09.laptop.md :134-139). Accept classes 1-3, keep blocking class 4. Shapes are the logged cases', with hosts and names replaced.
+const slotVerdict = (entries, items) => R.verdict({ reply: 'It is there, 3 of 5.\n\nSources: ' + items, entries, stopHookActive: false, live: true, seat: 'librarian' });
+const ranThisTurn = (...cmds) => KEEPER_TURN(...cmds.flatMap((c, i) => bashCall('t' + i, c)));
+
+test('L316 CLASS 1: a file read by a relative name after a cd in the same command matches its full C:\\ path (08:53, 09:48)', () => {
+  const v1 = slotVerdict(ranThisTurn("cd /c/Consonance/lighthouse/exo_memory/research && grep -n -E '^#|risk' livery_pipeline_2026-12-09.md | head -40; grep -c '' a_2026-12-09.md b_2026-12-09.md"),
+    'C:\\Consonance\\lighthouse\\exo_memory\\research\\livery_pipeline_2026-12-09.md');
+  assert.strictEqual(v1.kind, 'pass-matched', JSON.stringify(v1.unmatched));
+  const v2 = slotVerdict(ranThisTurn("cd /c/consonance-scratch/c-l315 && grep '✖' rerun.log | head -4 | cut -c1-200; tail -n 12 rerun.log | cut -c1-200"), 'C:\\consonance-scratch\\c-l315\\rerun.log');
+  assert.strictEqual(v2.kind, 'pass-matched', JSON.stringify(v2.unmatched));
+  const v3 = slotVerdict(ranThisTurn('Set-Location C:\\work\\logs; Get-Content rerun.log -Tail 5'), 'C:\\work\\logs\\rerun.log');
+  assert.strictEqual(v3.kind, 'pass-matched', 'PowerShell: ' + JSON.stringify(v3.unmatched));
+  const v4 = slotVerdict(ranThisTurn('cd "/c/Program Files (x86)/x y" && cat rerun.log'), 'C:\\Program Files (x86)\\x y\\rerun.log');
+  assert.strictEqual(v4.kind, 'pass-matched', 'a quoted cd: ' + JSON.stringify(v4.unmatched));
+});
+
+test('L316 CLASS 1 EDGES: the same name in another directory, only listed, under a subfolder, with a suffix, or after a later cd still blocks', () => {
+  const item = 'C:\\consonance-scratch\\c-l315\\rerun.log';
+  for (const cmd of [
+    'cd /c/consonance-scratch/other && grep x rerun.log',            // another directory
+    'cd /c/consonance-scratch/c-l315 && ls -l rerun.log',           // only listed: ls opens nothing
+    'cd /c/consonance-scratch/c-l315 && echo rerun.log',            // only printed
+    'cd /c/consonance-scratch/c-l315 && cat old/rerun.log',         // a different file under the cd
+    'cd /c/consonance-scratch/c-l315 && cat rerun.log.bak',         // a different file by its suffix
+    'cd /c/consonance-scratch/c-l315 && cd /c/elsewhere && cat rerun.log',   // a later cd moved the base
+    'cd /c/consonance-scratch/c-l315 && cd - && cat rerun.log',     // a cd to an unknown place
+    'cat rerun.log',                                                // no cd at all: the base is unknown
+  ]) assert.strictEqual(slotVerdict(ranThisTurn(cmd), item).kind, 'would-block-unmatched', cmd);
+  assert.strictEqual(slotVerdict(ranThisTurn('cd /c/consonance-scratch && cd c-l315 && cat rerun.log'), item).kind, 'pass-matched', 'a relative cd after an absolute one');
+  assert.strictEqual(slotVerdict(ranThisTurn('cd /c/consonance-scratch/c-l315/sub && cat ../rerun.log'), item).kind, 'would-block-unmatched', 'a ../ name is not resolved');
+});
+
+test('L316 CLASS 2: a whole sub-command cited from inside a ; && || chain matches, pipes and all (09:00, 09:22)', () => {
+  const v1 = slotVerdict(ranThisTurn("cd /c/repo && git log -1 --format=%h origin/main | cut -c1-50; cd /c/other && git ls-tree --name-only origin/main app/themes/tex/ | head -8"),
+    '`git ls-tree --name-only origin/main app/themes/tex/ | head -8`');
+  assert.strictEqual(v1.kind, 'pass-matched', JSON.stringify(v1.unmatched));
+  const v2 = slotVerdict(ranThisTurn('cd /c/repo && git push -q origin HEAD:main && git log -1; ls exo_memory/handback/ | grep -i l315 ; tail -n 3 /c/s/c-l315/*.log 2>/dev/null | tail -5'),
+    '`ls exo_memory/handback/ | grep -i l315`');
+  assert.strictEqual(v2.kind, 'pass-matched', 'an ls pipeline cited whole: ' + JSON.stringify(v2.unmatched));
+  const v3 = slotVerdict(ranThisTurn('false || git status --short | head -3'), '`git status --short | head -3`');
+  assert.strictEqual(v3.kind, 'pass-matched', 'after ||: ' + JSON.stringify(v3.unmatched));
+  const v4 = slotVerdict(ranThisTurn('curl -s -m 8 -D - -o /dev/null "http://example.invalid:8086/INFO"; curl -s -m 8 -D - -o /dev/null "http://example.invalid:8086/api/details"'),
+    '`curl -s -m 8 -D - -o /dev/null "http://example.invalid:8086/INFO"; curl -s -m 8 -D - -o /dev/null "http://example.invalid:8086/api/details"`');
+  assert.strictEqual(v4.kind, 'pass-matched', 'the whole command, run of whole sub-commands: ' + JSON.stringify(v4.unmatched));
+});
+
+test('L316 CLASS 2 EDGES: a shortened or changed sub-command and a printer alone still block', () => {
+  const block = (cmd, item, why) => assert.strictEqual(slotVerdict(ranThisTurn(cmd), item).kind, 'would-block-unmatched', why + ': ' + cmd);
+  block("cd /c/s && grep -m3 -i 'landing' b/out/gears-csp.log; grep -c x b/out/gears-csp.log", '`grep gears-csp.log`', 'a shortened sub-command (07:06)');
+  block('git ls-tree --name-only origin/main app/ | head -8; git log -1', '`git ls-tree --name-only origin/main app/ | head -8; git log -2`', 'a run with one sub-command changed');
+  block('cd /c/repo && echo 42/50; git log -1', '`echo 42/50`', 'a printer cited alone');
+});
+
+// These five pieces the sources gate's strict matcher ALREADY accepts (it cuts at every ; and newline, quoted or not: pre-existing, reported in the L316 hand-back,
+// not changed here). The rows hold the NEW matcher to never accepting them, so L316 adds no fragment of its own.
+test('L316 CLASS 2 EDGES, the new matcher alone: a cut inside quotes, a heredoc line, a ; in a comment, a cd alone and an escaped \\; are never a whole sub-command', () => {
+  const none = (cmd, item, why) => assert.strictEqual(R.subcommandMatch(item, [{ name: 'Bash', input: { command: cmd } }]), null, why + ': ' + cmd);
+  none("node -e 'a(); b()'", "b()'", 'a piece cut at a ; inside single quotes');
+  none('node -e "a(\'x\'); b(\'y\')"', 'b(\'y\')"', 'a piece cut at a ; inside double quotes');
+  none("cat > f.md <<'EOF'\ngit log -1 --format=%h origin/main\nEOF\nwc -l f.md", 'git log -1 --format=%h origin/main', 'a line of a heredoc body');
+  none('git status # then; git log -1', 'git log -1', 'a ; inside a comment');
+  none('cd /c/repo && git log -1', 'cd /c/repo', 'a cd cited alone');
+  none('find . -name x -exec grep -l y {} \\; ; git log -1', 'grep -l y {}', 'an escaped \\; does not cut');
+  assert.strictEqual(R.subcommandMatch('wc -l f.md', [{ name: 'Bash', input: { command: "cat > f.md <<'EOF'\ngit log -1\nEOF\nwc -l f.md" } }]), 'subcommand', 'the command after a heredoc is still found');
+});
+
+test('L316 CLASS 3: an item whose last character is a quote just before the closing backtick keeps that quote (09:18, 09:22); a wrapped pair is still taken off', () => {
+  const items = (line) => R.slotOf('x\n\n' + line).items;
+  assert.deepStrictEqual(items("Sources: `ls exo_memory/handback/ | grep -i 'l315'` · `tail -n 3 x.log`"), ["ls exo_memory/handback/ | grep -i 'l315'", 'tail -n 3 x.log']);
+  assert.deepStrictEqual(items('Sources: `curl -s "http://example.invalid/api/details"`'), ['curl -s "http://example.invalid/api/details"']);
+  assert.deepStrictEqual(items('Sources: `"C:\\work\\a b.md"` · `\'C:/work/c.md\'` · **`git log -1 "x"`**'), ['C:\\work\\a b.md', 'C:/work/c.md', 'git log -1 "x"'], 'a pair around the whole item, and emphasis outside the backticks, are still taken off');
+  assert.deepStrictEqual(items('Sources: "exo_memory/a.md" · \'exo_memory/b.md\''), ['exo_memory/a.md', 'exo_memory/b.md'], 'an unquoted item is unchanged');
+});
+
+test('L316 CLASS 3 end to end: the 09:22 and 09:18 shapes, cited whole, pass', () => {
+  const v1 = slotVerdict(ranThisTurn("cd /c/repo && git log -1 --format=%h origin/main; ls exo_memory/handback/ | grep -i 'l315' ; tail -n 3 /c/s/c-l315/*.log 2>/dev/null | tail -5"),
+    "`ls exo_memory/handback/ | grep -i 'l315'` · `tail -n 3 /c/s/c-l315/*.log 2>/dev/null | tail -5`");
+  assert.strictEqual(v1.kind, 'pass-matched', JSON.stringify(v1.unmatched));
+  const A = 'curl -s -m 8 "http://example.invalid:8086/INFO" | head -c 1500; echo; echo ---; curl -s -m 8 -o /dev/null -w \'%{http_code}\\n\' "http://example.invalid:8086/api/details"';
+  const B = 'curl -s -m 8 -D - -o /dev/null "http://example.invalid:8086/INFO"; curl -s -m 8 -D - -o /dev/null "http://example.invalid:8086/api/details"';
+  const v2 = slotVerdict(ranThisTurn(A, 'curl -s -m 8 "http://example.invalid:8086/api/details" | node -e "1"', B), '`' + A + '` · `' + B + '`');
+  assert.strictEqual(v2.kind, 'pass-matched', JSON.stringify(v2.unmatched));
+});
+
+test('L316 CLASS 4 still blocks: a command or file from an earlier turn, and a shortened citation (06:44-07:42)', () => {
+  const earlier = [USER('x'), HUMAN('first question'), ...bashCall('t0', "cd /c/consonance-scratch/c-l315 && grep '✖' rerun.log; git ls-tree --name-only origin/main app/ | head -8"), ASSIST({ type: 'text', text: 'answered' }), HUMAN('and now?')];
+  for (const item of ['C:\\consonance-scratch\\c-l315\\rerun.log', '`git ls-tree --name-only origin/main app/ | head -8`'])
+    assert.strictEqual(slotVerdict(earlier, item).kind, 'would-block-unmatched', 'an earlier turn: ' + item);
+  const block = (cmd, item, why) => assert.strictEqual(slotVerdict(ranThisTurn(cmd), item).kind, 'would-block-unmatched', why);
+  block('cd "/c/games/tracks/track_x" && ls -d */ ; ls ui', '`ls track_x`', 'a shortened ls (06:44)');
+  block('gh api "repos/o/r/contents/a/B.xaml" --jq \'.content\' | base64 -d | grep -c x', '`gh api repos/o/r/contents/a/B.xaml`', 'a gh api call without its quotes and flags (07:33, 07:42)');
+  block('r=$(git remote get-url origin); gh release list --repo $r --limit 4', '`gh release list --repo o/track-builder`', 'a variable expanded by hand (07:16)');
+  block('cd /c/repo/exo_memory && for b in a_brief b_brief; do grep -n x briefs/$b.md; done', 'exo_memory/briefs/b_brief.md', 'a file named through a loop variable (07:16)');
+});
+
+test('L316 CLASS 1 SHAPES: a PowerShell call, a cd with a flag or a redirection, and a popd', () => {
+  const ps = (id, cmd) => [ASSIST(USE(id, 'PowerShell', { command: cmd })), RESULT(id, 'out')];
+  assert.strictEqual(slotVerdict(KEEPER_TURN(...ps('p1', 'Set-Location -Path C:\\work\\logs; Get-Content rerun.log -Tail 5')), 'C:\\work\\logs\\rerun.log').kind, 'pass-matched', 'a PowerShell call with -Path');
+  assert.strictEqual(slotVerdict(ranThisTurn('cd /c/consonance-scratch/b-l311 2>/dev/null && grep -c x rerun.log'), 'C:\\consonance-scratch\\b-l311\\rerun.log').kind, 'pass-matched', 'a cd with 2>/dev/null (07:06 shape)');
+  assert.strictEqual(slotVerdict(ranThisTurn('cd 2>/dev/null /c/consonance-scratch/c-l315 && grep -c x rerun.log'), 'C:\\consonance-scratch\\c-l315\\rerun.log').kind, 'pass-matched', 'a redirection before the directory');
+  assert.strictEqual(slotVerdict(ranThisTurn('pushd /c/y && popd && cat rerun.log'), 'C:\\y\\rerun.log').kind, 'would-block-unmatched', 'after popd the directory is not known');
+});
+
+test('L316 SPLIT: a continued line is one command, a here-string opens no body, and a find cited whole with its \\; matches', () => {
+  const call = (cmd) => [{ name: 'Bash', input: { command: cmd } }];
+  assert.strictEqual(R.subcommandMatch('git log -1', call('git log \\\n  -1; git status')), 'subcommand', 'a continued line');
+  assert.strictEqual(R.subcommandMatch('git log -1', call('grep -c x <<< "a"\ngit log -1')), 'subcommand', 'a here-string');
+  assert.strictEqual(R.subcommandMatch('find . -name x -exec grep -l y {} \\;', call('find . -name x -exec grep -l y {} \\; ; git log -1')), 'subcommand', 'a find with its escaped ;');
+  assert.strictEqual(R.subcommandMatch('find . -name x -exec grep -l y {}', call('find . -name x -exec grep -l y {} \\; ; git log -1')), null, 'the same find without its \;');
+  assert.strictEqual(R.subcommandMatch('git status --short | head -3', call('false || git status --short | head -3')), 'subcommand', 'a whole sub-command after ||, by the new matcher alone');
+  assert.strictEqual(R.subcommandMatch('find . -name x -exec grep -l y {} \\', call('find . -name x -exec grep -l y {} \\; ; git log -1')), null, 'the same find cut before its ;');
+});
