@@ -100,3 +100,7 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **2026-12-09 02:58 (L), his words, refining 02:57:** "but take our style for what we want the hub to be, and put it into the structure and UI of trackbuilder"
   - So: STRUCTURE and UI come from the builder (its menubar, panels, controls, layout patterns and theme system); STYLE comes from the hub direction (the palette, the racing FX and the hub's character). My reading: the hub's style becomes a builder skin, `app/themes/<hub>.css`, through the builder's own token system. Hub pages are built from the builder's components, and the builder can wear the same skin, so the two are seamless.
   - This corrects my 02:57 addendum 3, which dropped the style.
+- **2026-12-09 03:00 (L), his words, on the showroom themes (L316):** "yes, but we also make the garage theme a real place, the rest of the themes are just like, the skybox with the added ground needed to hold the platform with the cars and their positions within space there"
+  - Showroom themes = the builder's own themes. Each theme's sky (the builder's skins carry a sky, `--sky-style`, read by app/lib/tokens.js, with textures in app/themes/tex) plus a ground plane holding the turntables at their spots.
+  - The garage is the one real place: modelled in Blender, with a curated spot per T-180.
+  - So the hub theme a user picks styles the UI and sets the showroom's world at once. That is my reading, and fits his 02:58.
