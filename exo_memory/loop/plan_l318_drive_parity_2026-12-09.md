@@ -79,3 +79,5 @@ What each answer means for the build:
 - **Call 1 is still open** (assistsFile). B builds everything else; the assist-lock wiring waits for his word.
 
 - **His 07:18 (L), verbatim:** "and air temp". Air (ambient) temperature is set on its own, beside road temperature, both with his CM's extended ranges. It was already on the kept list (Temperature); this makes it explicit for B.
+
+- **His 07:20 (L), the modes** (brief `t180_home_launcher.md`, last entry): the world layer persists; the UI is a mode that swaps (Drive/hub, then the Livery editor, then the Track texture maker). For C: build the Drive UI as one mode layer, apart from the world layer, so a later mode can replace it whole, with the UI ascending out as the mode changes. For A: the prototype's world takes no UI and renders full-window behind any mode.
