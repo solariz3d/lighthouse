@@ -47,3 +47,9 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - Navigation: keep only what the hub will have. No career, championships or challenges. His 01:42 "whole structure" is now read as CM's structure for the features we keep.
   - Look: Speed Racer (the 2008 film first; the T-180 cars come from it), moving away from the builder's looks. A research agent was started at 01:5x, building on research/ai_slop_ui_survey_2026-10-29.md and ui_unslop_guide_2026-10-27.md, with no Speed Racer marks used.
   - The mock's next round waits for that research, so C redraws once.
+- **2026-12-09 01:58 (L), his words:** "it would be cool if we had racing FX baked into animations within the client wrapper". Folded into L313 as an addendum before C's redraw. The FX are tied to moments, so they mark events instead of decorating (the Speed Racer direction's rules 9-10; ai_slop_ui_survey's motion tells):
+  - DRIVE pressed: a start-light sequence, then speed lines and a wipe out.
+  - A tab change: the layer wipe with a speed-streak edge.
+  - A car or track selected: a light sweep across its card.
+  - Loading or scanning: a tach needle sweep.
+  - Respect reduced motion, and an off switch in the hub's own settings.
