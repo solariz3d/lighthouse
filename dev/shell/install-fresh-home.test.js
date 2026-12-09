@@ -86,3 +86,22 @@ test('row 3: D273 ruling 5 (Jev retired): a fresh install registers no jev-flags
     assert.ok(!fs.existsSync(path.join(home, '.claude', 'shell', 'hooks', 'jev-flags.js')), 'no jev-flags.js copied');
   } finally { fs.rmSync(home, { recursive: true, force: true }); }
 });
+
+// L316 follow-up, item 4 (P's landing §3): -Check compared raw bytes, so a text file installed with CRLF read as DRIFT against the same file checked
+// out LF in a fresh worktree. Line endings alone are not drift; any other byte still is.
+test('row 6: -Check reads a text file that differs only in its line endings as ok, and a changed byte as DRIFT', { skip }, () => {
+  const home = require('../../consonance/tools/scratch.js').mkdtemp('fresh-home-');
+  try {
+    const r = install(home);
+    assert.strictEqual(r.status, 0, (r.stdout + r.stderr).slice(-2000));
+    const hooks = path.join(home, '.claude', 'shell', 'hooks');
+    const flip = (f, eol) => { const p = path.join(hooks, f); fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n').replace(/\n/g, eol)); };
+    const lf = fs.readFileSync(path.join(__dirname, '..', '..', 'consonance', 'hooks', 'reply-slot.js'), 'utf8').includes('\r\n') ? '\n' : '\r\n';   // the other ending from the repo's
+    flip('reply-slot.js', lf);
+    const p = path.join(hooks, 'sources-gate.js'); fs.writeFileSync(p, fs.readFileSync(p, 'utf8') + '// one changed byte\n');
+    const c = spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', SCRIPT, '-Check'], { encoding: 'utf8', env: { ...process.env, USERPROFILE: home, HOME: home }, timeout: 240000 });
+    const out = c.stdout + c.stderr;
+    assert.match(out, /^ok\s+hooks\\reply-slot\.js\s*$/m, 'a line-ending-only difference read as drift:\n' + out.split('\n').filter((l) => /reply-slot|sources-gate/.test(l)).join('\n'));
+    assert.match(out, /^DRIFT\s+hooks\\sources-gate\.js\s*$/m, 'a changed byte must still read as DRIFT');
+  } finally { fs.rmSync(home, { recursive: true, force: true }); }
+});

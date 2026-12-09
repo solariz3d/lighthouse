@@ -82,9 +82,9 @@ const MUTANTS = [
   ['fail-open: a missing last_assistant_message is not logged', HOOK, "if (reply === null) {", 'if (false) {'],
   ['fail-open: a missing sources-gate is not handled', HOOK, 'if (!G) {', 'if (false) {'],
   // ---- L316: the slot's own two matches (a full path after a cd; a whole sub-command), the splitter under them, and the parser's closing quote (sources-gate.js) ----
-  ["L316 the slot's own matches are never tried", HOOK, "&& !slotMatch(it, calls));", ");"],
-  ["L316 class 1: the cd-relative match is gone", HOOK, "const slotMatch = (item, calls) => cdRelativeMatch(item, calls) || subcommandMatch(item, calls);", "const slotMatch = (item, calls) => subcommandMatch(item, calls);"],
-  ["L316 class 2: the whole sub-command match is gone", HOOK, "const slotMatch = (item, calls) => cdRelativeMatch(item, calls) || subcommandMatch(item, calls);", "const slotMatch = (item, calls) => cdRelativeMatch(item, calls);"],
+  ["L316 the slot's own matches are never tried", HOOK, "&& !slotMatch(it, calls, mode));", ");"],
+  ["L316 class 1: the cd-relative match is gone", HOOK, "=> cdRelativeMatch(item, calls) || subcommandMatch(item, calls) ||", "=> subcommandMatch(item, calls) ||"],   // re-anchored at the follow-up: slotMatch gained mode and two matches
+  ["L316 class 2: the whole sub-command match is gone", HOOK, "=> cdRelativeMatch(item, calls) || subcommandMatch(item, calls) ||", "=> cdRelativeMatch(item, calls) ||"],   // re-anchored, as above
   ["L316 class 1: a later cd does not move the base", HOOK, "if (CD_WORDS.test(lead)) { base = cdTarget(sub, base); continue; }", "if (CD_WORDS.test(lead)) { base = base || cdTarget(sub, base); continue; }"],
   ["L316 class 1: an ls or echo segment counts as opening the file", HOOK, "if (!G.NON_OPENING.has(G.leadingWord(seg)) && re.test(G.norm(seg)))", "if (re.test(G.norm(seg)))"],
   ["L316 class 1: a name under a subfolder (sub/x.log) counts as the file", HOOK, "'(?:^|[\\\\s\"\\'=<>(])(?:\\\\./)?'", "'(?:^|[\\\\s\"\\'=<>(/])(?:\\\\./)?'"],
@@ -108,6 +108,17 @@ const MUTANTS = [
   ["L316 class 2: only the first sub-command is compared", HOOK, "k + want.length <= have.length; k++", "k < 1 && k + want.length <= have.length; k++"],
   ["L316 class 3: a closing quote is stripped from a backticked item again", 'sources-gate.js', "let s = r.quoted ? r.s.replace(/^[*_]+|[*_]+$/g, '').trim() : r.s.replace(", "let s = r.quoted ? r.s.replace(/^[\"'*_]+|[\"'*_]+$/g, '').trim() : r.s.replace("],
   ["L316 class 3: a quote pair around the whole backticked item is kept", 'sources-gate.js', "if (r.quoted) s = /^([\"'])[\\s\\S]*\\1$/.test(s) && s.length > 1 ? s.slice(1, -1).trim() : s.replace(/^[\"']+/, '').trim();", ""],
+  // ---- L316 follow-up (12:06Z): O's F1 (doubled backslashes), the web-search shape and the slot's bulleted list ----
+  ["L316 follow-up F1: the undoubled match is never tried", HOOK, " || undoubledMatch(item, calls, mode)", ""],
+  ["L316 follow-up F1: a doubled backslash is not made single", HOOK, "const undouble = (s) => String(s).split('\\\\\\\\').join('\\\\');", "const undouble = (s) => String(s);"],
+  ["L316 follow-up web: the web-search match is never tried", HOOK, " || webSearchMatch(item, calls);", ";"],
+  ["L316 follow-up web: a URL matches as a prefix of a result URL", HOOK, ".some((u) => urlKey(u) === key)) return 'websearch-url';", ".some((u) => urlKey(u).startsWith(key))) return 'websearch-url';"],
+  ["L316 follow-up web: a part of the query matches", HOOK, "if (q && q === G.norm(c.input.query)) return 'websearch';", "if (q && G.norm(c.input.query).includes(q)) return 'websearch';"],
+  ["L316 follow-up web: www. is not taken off a URL", HOOK, ".replace(/^www\\./, '')", ""],
+  ["L316 follow-up web: the WebSearch(\"…\") form is not read", HOOK, "if ((m = itemN.match(/^websearch\\s*\\(\\s*([\\s\\S]*?)\\s*\\)$/))) q = unquote(m[1]);\n  else ", ""],
+  ["L316 follow-up slot: a bulleted list under a bare head is not read", HOOK, " && under.every((l) => BULLET.test(l))) slot = ", " && false) slot = "],
+  ["L316 follow-up slot: a list under a FILLED head replaces the head", HOOK, "/^\\s*[*_>\\-\\s]*sources[*_]*\\s*:[*_\\s]*$/i.test(lines[head]) && ", ""],
+  ["L316 follow-up slot: a markdown link is not read as its URL", HOOK, "  slot = slot.replace(/\\[[^\\]\\n]*\\]\\((https?:\\/\\/[^)\\s]+)\\)/g, '$1');\n", ""],
   // ---- registration ----
   ['install: the reply slot registers on Stop with a matcher', INSTALL, "@{ Event = 'Stop';             Rel = 'hooks\\reply-slot.js';        Runner = 'node' }", "@{ Event = 'Stop';             Rel = 'hooks\\reply-slot.js';        Runner = 'node'; Matcher = 'x' }"],
   ['install: sources-gate.js installs to a different directory than reply-slot.js', INSTALL, "To = 'hooks\\sources-gate.js' }", "To = 'sources-gate.js' }"],

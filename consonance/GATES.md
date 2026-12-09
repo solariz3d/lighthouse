@@ -463,4 +463,6 @@ your reason (the script never registers an `Excluded` entry). The NEXT trailer (
 
 **Editing a hook in the repo changes nothing on its own.** Claude Code runs the copies `install.ps1` put under `%USERPROFILE%\.claude\shell\`
 (most in its `hooks\` folder), not the files in your clone. After editing one, re-install it:
-`powershell -ExecutionPolicy Bypass -File dev\shell\install.ps1 -Only reply-slot.js,sources-gate.js` (the files' names; a hook that calls a shared file is installed with it, since L316 reply-slot.js needs sources-gate.js), or a bare run for all of them.
+`powershell -ExecutionPolicy Bypass -File dev\shell\install.ps1 -Only sources-gate.js` (the file's name), or a bare run for all of them.
+A hook that requires another goes with it: `-Only reply-slot.js,sources-gate.js`, never `reply-slot.js` alone (L316: beside an older sources-gate.js it
+throws and fails open on every reply it would block).
