@@ -2533,3 +2533,9 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 - Evidence: `node C:/consonance-scratch/c-l313/contrast.js`; 16 shots in `exo_memory/research/launcher_mock_r2/shots/`; reduced-motion `--dump-dom` with the lights off.
 - Hand-back: `exo_memory/handback/p-l313-mock-C_2026-12-09.md`
 - Falsifier: wrong if a palette pair the mock uses measures under 4.5:1, or any FX but the start lights runs over 600 ms.
+
+## 2026-12-09 — L315 the hub's UI: one window, the builder's structure, the hub's look as a builder skin
+- Finding (could be wrong): the hub fits inside the builder rather than beside it. It is one window whose start page is the hub, the builder's own structure and tokens (copied word for word), and the hub direction as a seventh builder look (`app/themes/hub.css`, no melody). The leave from the builder is the builder's own close handler on a stand-in window, so its unsaved-work rule is the X's by construction. Outside the new rows, the builder's JS suite changed only where it names the looks, the bar's order or a look's blur.
+- Evidence: branch `c-l315-ui` (t180-track-builder); `app/test/home-windows.test.js` (one window, the leave through the real closer.js, the token copy); 21 shots in `exo_memory/handback/p-l315-ui-C_2026-12-09_evidence/`; the two timing rows that fail here fail on base ea93c66 too.
+- Hand-back: `exo_memory/handback/p-l315-ui-C_2026-12-09.md`
+- Falsifier: wrong if on P's install the HUB button or the X loses unsaved work, the bar overflows at 900 px, or a row this branch did not amend fails on it alone.
