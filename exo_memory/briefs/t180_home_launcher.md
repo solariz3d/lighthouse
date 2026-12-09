@@ -57,3 +57,4 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - the CM launch link, proved on L;
   - CM's real AC-settings fields, read from AcSettings/*.xaml.
   Refinement items carried to the build: bundle the OFL fonts; draw the missing states (CM or AC not found, first run).
+- **2026-12-09 02:39 (L), his word:** "go", the first build. L315 = P1 (plan_t180_launcher_2026-12-05.md:39-50): the hub shell in the round-2 look, with Home/Drive and Go through the CM link, in the builder repo (t180-track-builder, from origin/main ea93c66). Split three ways; P lands.
