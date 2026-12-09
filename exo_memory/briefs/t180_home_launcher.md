@@ -26,3 +26,10 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - Checked 01:4x: CM's source is public, gro-ove/actools, licence MS-PL (`gh api repos/gro-ove/actools`). Its top-level groups (`AcManager/Pages/Windows/MainWindow.xaml`) are drive, lapTimes, stats, media, workshop, content, server, settings, downloads, about. Drive holds Quick Drive (`AcManager/Pages/Drive/QuickDrive*.xaml`, one page per mode), career, challenges, online.
   - The librarian's plan: copy CM's STRUCTURE (its tabs and the Quick Drive layout) and draw it in the builder's themes. CM stays installed as the engine underneath: Go hands a race.ini to CM by `acmanager://race/config` (plan §3.1). CM's own settings, CSP and content install are linked to, not rebuilt.
   - Tonight: research and a mockup only (the budget hold). The build starts after he sees the mock.
+- **2026-12-09 01:37 (L), his words:** "but how will people install it, will there be a release in trackbuilder repo, or will we make a new repo for the client itself? Also, will it just be an EXE you install and it auto finds your main assetto folder and content, the same accesss as base content manager, but then it also doesnt overwrite content manager, you can still open content manager and itd be normal, but then if you click T-180 HUB, it will open the wrapper around content manager. And then it will only show you the tracks made for t-180s and just the t-180s in the car list."
+  - Name in his words: **T-180 HUB** (not yet confirmed as final).
+  - Checked on L, 01:4x:
+    - 14 car folders carry `t180` in their id (`ma_t180_*`).
+    - 4 track folders carry `t180` in their id.
+    - 5 tracks name T-180 inside `ui/ui_track.json` (Miandros, centrifuge, coast, hazenloop, ohyeah2389_t180testtrack).
+    - thunderhead_raceway matches neither test. So an id filter alone misses TH; it needs a stamp at export for builder tracks, plus a pin list.
