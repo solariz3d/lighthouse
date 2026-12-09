@@ -205,3 +205,15 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
     - So the honest design is hybrid. Still, the car path-traces to a near-photo; moving or spinning, it is a fast PBR raster with an environment map and soft shadows, which runs on modest PCs.
     - Not checked: frame rates on his or anyone's hardware. The prototype measures it on L.
   - A new dependency in the product needs his yes; a prototype in scratch does not.
+- **07:1x (L), his words:** "look into our dreamzone rt work"
+  - **Found:**
+    - DreamZone 3 (`C:\Users\zackn\Downloads\dreamzone-3`, c2af9d9) is the room's own hardware ray tracer: C++ on DX12, with inline DXR ray queries (`render/shaders/dz.hlsl`:123-124, RayQuery; compute TraceCS and TraceCS2).
+    - It has one or two bounces of indirect light (dz.hlsl:44-46, giBounces), a temporal blend with last frame (:6), a spatial filter (filterPasses), TAA, and ray masks per instance (D651, `handback/p-d651-render-C_2026-11-11.md`).
+  - **Its lessons, which a spinning car will hit:**
+    - his own words (`briefs/dreamzone2_the_game.md`:507-508): grain, and "shimmering after images" where a moving body cuts the lighting;
+    - C's registered fix order (`handback/p-l165-render-C_2026-11-11.md`:176-180): per-instance motion vectors, a disocclusion term, and a depth- and normal-guided spatial pass;
+    - the two-bounce experiment in `Desktop\dz3-gi-experiment` (D).
+  - **What it means for the hub:**
+    - DXR lives in native DX12, which a WebView2 page cannot call.
+    - So there are two arms: (web) three.js with progressive path tracing when still and PBR raster when moving; (native) a DX12 ray-traced layer UNDER a transparent WebView2, the hub's UI floating on it. The native arm is his "the background layer itself is the window" taken literally.
+    - DXR needs an RT-capable GPU, so a raster fallback is required either way.
