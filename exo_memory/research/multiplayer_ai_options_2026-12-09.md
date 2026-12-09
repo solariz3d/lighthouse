@@ -31,3 +31,9 @@ Ask: his 03:14, "some how getting our AI to work for everyone at once on a multi
 - **(c) Our line and speeds fed into AssettoServer traffic AI.** Cheapest, but it slides along a line: no physics, no reactions. A visual stand-in only. Needs AssettoServer.
 
 Sources: github.com/compujuckel/AssettoServer (Server/Ai/AiState.cs, AiBehavior.cs, Configuration/Extra/AiParams.cs, EntryCarAi.cs, Network/Http/HttpController.cs) · compujuckel/assettoserver-docs (intro.mdx, thebeginnersguide.md) · cup.acstuff.club/docs/csp/misc/server-extra-options · cup.acstuff.club/docs/csp/other-things/custom-ai · c1xtz.github.io/csp-logs/0-3-0p302 (community mirror) · ac-custom-shaders-patch/acc-lua-internal included-new-modes/p2p-1v1/mode.lua · ac-custom-shaders-patch/acc-lua-examples new_modes/altonline_ghost/script.lua · github.com/ProfessorTee/AssettoServer-AI-Race (sec) · shockbyte.com AC free-roam AI guide (sec).
+
+## His ruling, 2026-12-09 03:22 (L)
+"several copies is stupid, forget that forever. Maybe there can be a way to rewrite our model when it comes to that to work on kunos, IDK THO. Either way, we arent worrrying about AI work tonight."
+- Option (d), one AC copy per AI car, is struck for good.
+- His open lean: rewrite the model so it works on Kunos' stock server. Unexplored. Note that this file found no AI support in stock acServer, so that path starts from zero.
+- The AI stays parked tonight.
