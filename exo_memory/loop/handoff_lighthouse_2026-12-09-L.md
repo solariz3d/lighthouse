@@ -41,3 +41,9 @@ Started by the librarian at 07:3x L, at his word, 07:33: "we could pause all wor
 4. A library in the product for the world (three-gpu-pathtracer) needs his yes. The DreamZone DX12 arm is the alternative (brief 07:1x).
 
 ## Pause items (filled in as each pane rings)
+- **A, the world prototype: PAUSED, its source on main.**
+  - Hand-back: `handback/p-l318-world-A_2026-12-09.md`.
+  - Source: `research/world_proto_2026-12-09/` (kn5scene.cjs reads the car with the builder's own readers; world.html/js is the full-window world with no UI; three 0.187 WebGPU plus three-gpu-pathtracer 0.0.30).
+  - Three of its pictures were copied into `research/world_proto_2026-12-09/shots/` by the librarian, so D sees them: path-traced at 512 samples, skyline-night and sigil, and one raster.
+  - The other pictures are only on L, `C:\consonance-scratch\a-l318\shots\`. They can be remade from the hand-back's steps.
+  - Not run: the frame-time bench (`drive.cjs bench`). That is D's next step for this piece, along with the missing looks' pictures.
