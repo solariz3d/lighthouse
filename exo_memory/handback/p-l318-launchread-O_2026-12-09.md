@@ -152,3 +152,108 @@ fs.writeFileSync(process.argv[3],(b[0]===11?lzf(b.subarray(1)):b).toString('utf8
 ## Map line
 
 Appended to `exo_memory/map/O.md` in this commit.
+
+## D707: the read finished on D (pane O, machine D, 2026-12-09, about 10:25 local)
+
+- **Order:** D707 (16:21:37Z), with the addendum (16:22:08Z). Item (3) was dropped because the librarian had already put N1 and F1 to him. Item (4) is settled: N2 is accepted, so B is not blocked on ABS/TC. Items (1) and (2) are done below.
+- **Source:** gro-ove/actools cloned fresh on D.
+  - checked: `git log -1` → `e5e5c94b8dee7511def0b670bfd5dbb233831c11`.
+  - Location: `C:\consonance-scratch\o-d707\actools`.
+- **Branch:**
+  - checked: `git rev-parse origin/b-l318-launch` → `acec523ece51fbdb86296391c79cc49959c3c3b8` (unmoved).
+  - Worktree: `C:\consonance-scratch\o-d707\wt`, detached at acec523ec, with `_probe.patch` applied (`git apply --check` passed; 1 file, +15).
+- **No AC, no window on his screen.** D's own CM race.ini was copied read-only into scratch for a key-name check (below). Its values are not printed here.
+
+### Verdict: 0 BLOCKING. B's set holds: 29 of 29, plus the probe
+
+- **The run.**
+  - The command: `heavy-run.js --run --priority belownormal --cmd "o-d707 cargo test --lib launch:: (B set + O probe)" -- cargo.exe test --lib launch::`, run with `CARGO_TARGET_DIR=C:\consonance-scratch\o-d707\target`.
+  - checked: `run.log` → "test result: ok. 30 passed; 0 failed", "Finished … in 1m 32s". Of the 30, 29 are B's `launch::` tests and 1 is `o_probe_print_for_his_quick_drive`.
+- **One correction to my own run:** the first attempt exited 2 ("spawnSync cargo ENOENT", because cargo is not on the Bash PATH on D). It was re-run with cargo's full path. The lock was free both times.
+
+### Item 1 of L's "Next step": the probe against F3
+
+- **The probe's hotlap race.ini (fixture car and track), checked key by key against F3's values, all equal:**
+  - AMBIENT 0 and ROAD 36;
+  - WIND 0/0/0;
+  - PENALTIES 1;
+  - BALLAST 0 and RESTRICTOR 0;
+  - GHOST RECORDING, PLAYING and LOAD all 1;
+  - `3_clear`;
+  - **SUN_ANGLE -23.83**, his race.ini's value exactly, at hour 11.510555…
+- **The two known differences:**
+  - DYNAMIC_TRACK 95/2/132/90, which is F1;
+  - SECONDS_ADVANTAGE 0.5. This is expected: the probe's spec passed no `ghostAdvantage`, and his value is 0.501.
+  - checked: `C:\consonance-scratch\o-d707\probe\race.ini`.
+- **The assists, with his fuel 0.02 and tyre wear 0.**
+  - checked: `race.ini.assists` → 14 keys, ABS and TC 0, `"TyreWear":0.0,"FuelConsumption":0.02`.
+  - The defaults file `race.ini.assists1` is the same with 1.0 and 1.0.
+- **The AI spread, six grids, each recomputed by hand from CM's expression with ties to even (F5):**
+  - 7/85-95 → 95 93 92 90 88 87 85;
+  - 5/70-100 → 100 92 85 78 70 (22.5 → 22 and 7.5 → 8);
+  - 9/85-95 → 95 94 93 91 90 89 87 86 85;
+  - 4, 2 and 1 cars also equal.
+  - Every grid gives [RACE] AI_LEVEL 100.
+  - checked: `race.ini.levels`.
+- **Key presence against D's own CM race.ini.**
+  - The copy: `probe\cm_race.ini.copy`, sha256 `b8957d75…`, CM-written (`__CM` keys present), TYPE 4.
+  - checked: `node probe\keydiff.js race.ini cm_race.ini.copy`:
+    - 0 keys in the hub's race.ini and not in CM's.
+    - Two CM keys the hub lacks: `CAR_0.NATION_CODE` (CM's DriverName helper adds it at start, see item 4) and `REPLAY.FILENAME`.
+    - Skipped from the check: CM's `__` markers and its stale `[REMOTE]` block (names only, 19).
+  - D's file is a different session from L's 12-05 copy: 8 of the 31 compared values differ. So it is not his Quick drive state, and F3 (L's copy) stays the reference for values.
+
+### Item 3 (L): B §2's remaining rows against CM source, all hold
+
+- **Ballast and restrictor.**
+  - checked: ballast 0-200 and restrictor 0-100 are slider bounds (`QuickDrive_Hotlap.xaml`:43, :48).
+  - checked: CM's setters do not clamp (`QuickDriveSingleModeViewModel.cs`:34-53).
+  - The hub refuses 201 and 101 (`launch.rs`:235-236).
+- **Ghost advantage.**
+  - checked: 0-5 is a slider bound (`QuickDrive_Hotlap.xaml`:54); the setter does not clamp (`QuickDrive_Hotlap.xaml.cs`:28-31).
+  - The hub refuses outside 0-5.
+- **Fuel and tyre wear.**
+  - checked: CM's setters clamp fuel to 0-50 and tyre wear to 0-5, and round both to 2 decimals (`AssistsViewModelBase.cs`:311, :330).
+  - The hub refuses outside the same ranges.
+- **Untimed practice.**
+  - checked: Quick drive practice sets no Duration (`QuickDrive_Practice.xaml.cs`:62-65).
+  - `Duration` defaults to 0 and is written as DURATION_MINUTES (`Game.Properties.cs`:144, :263).
+  - The hub writes 0 (B's test at `launch.rs`:1006).
+- **The single-level AI path.**
+  - checked: `AiLevelFixed => AiLevel <= AiLevelMin` (`RaceGridViewModel.cs`:1142).
+  - When fixed, [RACE] AI_LEVEL = AiLevel (`QuickDrive_Race.xaml.cs`:364) and each car gets 100 (`RaceGridViewModel.cs`:1397; the generator returns null at :1527).
+  - B's `ai_levels` does the same: it returns `(strongest, [100; n])` when weakest ≥ strongest.
+
+**New FYI F7: weakest above strongest.**
+- CM can't hold that state: its `AiLevelMin` setter raises AiLevel to the weakest (`RaceGridViewModel.cs`:1105-1107), so CM would run fixed at the *weakest* value.
+- The hub accepts it and runs fixed at the *strongest*.
+- It is reachable only if C's page lets the weakest exceed the strongest. Either refuse it in the hub or let the page push the other value, as CM's UI does. Not blocking.
+
+**New FYI F8: decimals in fuel and tyre wear.**
+- CM rounds fuel and tyre wear to 2 decimals when it imports the assists file.
+  - checked: `ImportFromPresetData` → the setters (`AssistsViewModelBase.cs`:450-451).
+- The hub accepts any decimals and writes them unrounded (`{:?}`). A hub value of 0.025 would therefore show in CM as 0.02 (C#'s `Math.Round` rounds ties to even).
+- Harmless if C's page steps by 0.01.
+
+### Item 4 (L): what `race/config` does to the hub's race.ini, read through
+
+- **CM keeps the prepared file as given.**
+  - checked: `ProcessRaceConfig` starts with `PreparedConfig = IniFile.Parse(config)` (`ArgumentsHandler.Race.cs`:67-78).
+  - checked: `StartProperties.Set` skips `ClearUpIniFile`, `SetDefaultProperties` and every Basic, Mode, Condition and Track writer when PreparedConfig is set (`Game.cs`:350-382).
+- **What does write into it is the `RaceIniProperties` helpers GameWrapper adds** (`Game.cs`:384-386; `GameWrapper.cs`:153-250, :439-445):
+  - **DriverName** overwrites `CAR_0` DRIVER_NAME, NATIONALITY and NATION_CODE from CM's own player settings (`DriverName.cs`:24-50; added at `GameWrapper.cs`:118). So the hub's `Player` reaches AC only as CM's name.
+  - **TrackDetails** adds the `__TRACK_GEOTAG_*` and `__TRACK_TIMEZONE_*` keys. It uses `__CM_DATE`, which the hub doesn't write, so it uses `DateTime.Now` (`TrackDetails.cs`:13-48).
+  - **WeatherProceduralHelper** is made with `updateRoadTemperature` false, because ConditionProperties is null under PreparedConfig (`GameWrapper.cs`:182-183). So the hub's ROAD reaches AC as written, with no CM clamp or recompute (`WeatherProceduralHelper.cs`:36-43).
+  - The RSR temperature floor also needs ConditionProperties, so it is skipped (`GameWrapper.cs`:135-142).
+  - The other helpers read the file or apply settings presets; none rewrites a hub key: CarRaceTextures, CarSpecific*, ModeSpecificPresetsHelper.
+- **race.ini restoration is off unless CM is started with its flag** (`Game.cs`:17, :346; `App.xaml.cs`:279), so the hub's race.ini stays in `cfg` after the race.
+- **What this settles:**
+  - F4: the hub's `SECONDS_ADVANTAGE=0` reaches AC. It stays harmless, since LOAD and PLAYING are 0.
+  - N1: the hub's own range check is the only bound on the temperatures AC receives. CM adds none on this path, so 72/120 would reach AC as sent.
+
+### Clean-up
+
+- Left in place, all scratch:
+  - `C:\consonance-scratch\o-d707\` (actools, the worktree `wt` with the probe edit, `target`, `probe\`);
+  - `probe\cm_race.ini.copy` holds a stale [REMOTE] block, so it stays in scratch.
+- To remove the worktree: `git -C C:\Users\nname\Downloads\t180-fresh worktree remove --force C:\consonance-scratch\o-d707\wt`.
