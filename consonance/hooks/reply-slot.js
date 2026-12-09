@@ -28,6 +28,8 @@
 //
 // REUSE, NOT COPY. The turn reader (readTurnEntries / turnCalls / isPrompt), the item grammar (parseSources) and the matcher (itemMatches) are the SOURCES gate's, taken
 // with require('./sources-gate.js'): installed side by side in ~/.claude/shell/hooks/. If it cannot be loaded this hook fails open with an error row.
+// L316: after the gate's matcher fails, the slot tries two of its own (slotMatch): a full path read by a relative name after a cd in the same command, and a whole
+// sub-command cited from inside a chain. The ring gate does not use them.
 //
 // FAILS OPEN on every error, and on a 5 s watchdog. NO MESSAGE TEXT is stored: a sha256 of the reply, its length, the flagged tokens (clipped, redacted) and, for an
 // unmatched Sources item, that item.
@@ -169,6 +171,107 @@ function slotOf(reply) {
   return G.parseSources(slot);
 }
 
+// ------------------------------------------------------------------ L316: the slot's own two matches, tried only after the sources gate's has failed
+
+// The librarian's false blocks of 2026-12-09 (exo_memory/handback/p-l316-replyslot-E_2026-12-09.md): a file named by a relative path after a cd, cited by its full
+// path (class 1), and a whole sub-command cited from inside a ; && || chain (class 2). Both are the reply slot's own: the sources gate's strict grammar, which rings
+// go through, is not changed by them. An earlier turn's call is never here (calls are this turn's, turnCalls), and a shortened citation is no whole sub-command.
+const CD_WORDS = /^(?:cd|set-location|pushd|sl|chdir)$/;
+/**
+ * A command cut into its sub-commands at ; && || and line ends (and, with `pipes`, at a single | as well). Never inside quotes, never at an escaped \; and never in a
+ * comment, which is dropped; the body of a heredoc is data, not commands, and is dropped up to its terminator line. Each piece is trimmed; empty pieces are dropped.
+ */
+function splitTop(command, pipes = false) {
+  const s = String(command == null ? '' : command), out = [], docs = [];
+  let cur = '', q = '';
+  const cut = () => { const t = cur.trim(); if (t) out.push(t); cur = ''; };
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (q) { cur += ch; if (ch === '\\' && q === '"' && i + 1 < s.length) cur += s[++i]; else if (ch === q) q = ''; continue; }
+    if (ch === '\\' && s[i + 1] === '\n') { cur += ' '; i++; continue; }   // a continued line is one command
+    if (ch === '\\' && i + 1 < s.length) { cur += ch + s[++i]; continue; }
+    if (ch === "'" || ch === '"') { q = ch; cur += ch; continue; }
+    if (ch === '#' && /(^|\s)$/.test(cur)) { while (i + 1 < s.length && s[i + 1] !== '\n') i++; continue; }
+    if (ch === '<' && s[i + 1] === '<' && s[i + 2] === '<') { cur += '<<<'; i += 2; continue; }   // a here-string opens no body
+    if (ch === '<' && s[i + 1] === '<') {
+      const m = s.slice(i).match(/^<<(-?)\s*(['"]?)([A-Za-z_][\w-]*)\2/);
+      if (m) { docs.push({ word: m[3], tabs: m[1] === '-' }); cur += m[0]; i += m[0].length - 1; continue; }
+    }
+    if (ch === '\n' || ch === '\r') {
+      cut();
+      if (ch === '\r' && s[i + 1] === '\n') i++;
+      while (docs.length) {   // each heredoc opened on this line: skip its body, up to and including its terminator line
+        const d = docs.shift();
+        for (;;) {
+          if (i + 1 >= s.length) { i = s.length; break; }
+          let nl = s.indexOf('\n', i + 1); if (nl < 0) nl = s.length;
+          const line = s.slice(i + 1, nl).replace(/\r$/, '');
+          i = nl;
+          if ((d.tabs ? line.replace(/^\t+/, '') : line) === d.word) break;
+        }
+      }
+      continue;
+    }
+    if (ch === ';') { cut(); continue; }
+    if (ch === '&' && s[i + 1] === '&') { cut(); i++; continue; }
+    if (ch === '|') { if (s[i + 1] === '|') { cut(); i++; continue; } if (pipes) { cut(); continue; } }
+    cur += ch;
+  }
+  cut();
+  return out;
+}
+/** Where a cd sub-command leaves the shell: an absolute directory, one under `base` (. and .. resolved), or null when it cannot be known (no directory, -, ~, a variable, relative with no base). */
+function cdTarget(sub, base) {
+  const args = (sub.match(/"[^"]*"|'[^']*'|\S+/g) || []).slice(1).filter((t) => !(/^-./.test(t)) && !/^\d*[<>]/.test(t));   // flags (-Path) and redirections (2>/dev/null) are not the directory
+  const raw = args[0];
+  if (!raw || raw === '-') return null;
+  const dir = G.norm(raw.replace(/^(["'])([\s\S]*)\1$/, '$2'));
+  if (!dir || dir === '~' || /[$`%]/.test(dir)) return null;
+  if (/^[a-z]:(\/|$)/.test(dir) || dir.startsWith('/')) return dir.replace(/\/+$/, '');
+  if (!base) return null;
+  const parts = base.split('/');
+  for (const p of dir.split('/')) { if (p === '..') { if (parts.length > 1) parts.pop(); } else if (p && p !== '.') parts.push(p); }
+  return parts.join('/');
+}
+const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const shellCalls = (calls) => calls.filter((c) => (c.name === 'Bash' || c.name === 'PowerShell') && c.input && typeof c.input.command === 'string');
+/**
+ * Class 1. A FULL-path item (C:\...) matches a sub-command that names the file by its path relative to the directory a cd in the SAME command left the shell in. The
+ * name must stand as a word of its own (so sub/x.log and x.log.bak are other files), in a segment that opens something (never an echo, ls or stat: the gate's NON_OPENING).
+ */
+function cdRelativeMatch(item, calls) {
+  const itemN = G.norm(item);
+  if (!/^[a-z]:\//.test(itemN)) return null;   // a relative item is the sources gate's, by its tails
+  for (const c of shellCalls(calls)) {
+    let base = null;
+    for (const sub of splitTop(c.input.command)) {
+      const lead = G.leadingWord(sub);
+      if (CD_WORDS.test(lead)) { base = cdTarget(sub, base); continue; }
+      if (lead === 'popd') { base = null; continue; }
+      if (!base || !itemN.startsWith(base + '/')) continue;
+      const re = new RegExp('(?:^|[\\s"\'=<>(])(?:\\./)?' + escRe(itemN.slice(base.length + 1)) + '(?=$|[\\s"\'<>|;&)])');
+      for (const seg of splitTop(sub, true)) if (!G.NON_OPENING.has(G.leadingWord(seg)) && re.test(G.norm(seg))) return 'cd-relative';
+    }
+  }
+  return null;
+}
+/**
+ * Class 2. A command item matches when it IS one whole sub-command of a command that ran, or a run of whole consecutive ones, compared after the gate's norm; a piece
+ * of one never matches. One of its sub-commands must do something: an item that only prints (echo, printf, true, :) or only changes directory is no source. A listing
+ * (ls, stat) is: the item says the listing ran, and it did. (The gate's rule that ls opens no FILE is for a path item, and stays.)
+ */
+function subcommandMatch(item, calls) {
+  const want = splitTop(item).map(G.norm);
+  const acts = (w) => { const l = G.leadingWord(w); return !G.PRINTERS.includes(l) && !CD_WORDS.test(l) && l !== 'popd'; };
+  if (!want.length || !want.some(acts)) return null;
+  for (const c of shellCalls(calls)) {
+    const have = splitTop(c.input.command).map(G.norm);
+    for (let k = 0; k + want.length <= have.length; k++) if (want.every((w, j) => have[k + j] === w)) return 'subcommand';
+  }
+  return null;
+}
+const slotMatch = (item, calls) => cdRelativeMatch(item, calls) || subcommandMatch(item, calls);
+
 // ------------------------------------------------------------------ the verdict
 
 /**
@@ -194,7 +297,7 @@ function verdict({ reply, entries, stopHookActive, live = false, seat = null, ga
   else if (slot.none) r.kind = 'pass-none';
   else if (!slot.items.length) r.kind = 'would-block-empty';
   else {
-    r.unmatched = slot.items.filter((it) => !G.itemMatches(it, calls, '', mode));
+    r.unmatched = slot.items.filter((it) => !G.itemMatches(it, calls, '', mode) && !slotMatch(it, calls));   // L316: the slot's own two matches after the gate's
     r.kind = r.unmatched.length ? 'would-block-unmatched' : 'pass-matched';
   }
   r.wouldBlock = r.kind.startsWith('would-block');
@@ -244,4 +347,4 @@ function main() {
 
 if (require.main === module) { try { main(); } catch (_) { process.exit(0); } }   // fail OPEN, without exception
 
-module.exports = { LEDGER, SHADOW, SEAT_IDS, TOKEN_KINDS, seatOf, tokensIn, promptKind, slotOf, verdict };
+module.exports = { LEDGER, SHADOW, SEAT_IDS, TOKEN_KINDS, seatOf, tokensIn, promptKind, slotOf, splitTop, cdTarget, cdRelativeMatch, subcommandMatch, verdict };
