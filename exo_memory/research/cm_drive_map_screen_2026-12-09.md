@@ -179,3 +179,68 @@ The stats are reads only: `personalbest.ini`, plus CM's LZF storage for the dist
 - **I added files to A's clone.** My first search here was `git grep` over `HEAD` in A's clone. That clone is blobless, so every blob the search touched was fetched from GitHub into A's `.git`, and git ran its automatic repack four times. I stopped the search.
   - checked afterwards: no lock files in `.git`, `git status --short` empty, HEAD unchanged at `e5e5c94…`.
   - A's working tree did not change; its object store grew. Every later read used my own clone, with `gc.auto 0`.
+
+## §assists-lock — making AC run with our locked T-180 set under race/config (L317 addendum 1)
+
+His 07:06 ruling (`exo_memory/librarian/2026-12-09.laptop.md` :295-305):
+
+- One locked T-180 set: ABS 0, TC 0, stability 0, ideal line off. O sets the rest from the cars' files.
+- The route is race/config, with race.ini extended through launch.rs.
+
+The question: how can the hub make AC run with that set, when CM fills in the assists on that route?
+
+Read-only. Nothing below was run. Every "works" is from source, and is marked untested where it is.
+
+### Where CM's own set comes from, in order
+
+1. **The link is parsed.** `AcManager/Tools/ArgumentsHandler.Race.cs:67-79`, `ProcessRaceConfig`, reads only two things:
+   - `config` / `configData` / `configFile`, which become the race.ini;
+   - `assists` / `assistsData` / `assistsFile`.
+   - It starts the game with `PreparedConfig` and nothing else.
+2. **The empty assists are filled.** `AcManager.Tools/SemiGui/GameWrapper.cs:444` calls `StartAsync_PrepareRace` for race mode. `:255-256` sees no assists and calls the factory.
+   - The factory is registered unconditionally at start-up: `AcManager/App.xaml.cs:406`, `GameWrapper.RegisterFactory(new DefaultAssistsFactory())`.
+   - It returns his CM's Quick drive assists (`AcManager/Tools/DefaultAssistsFactory.cs:7`).
+3. **The game is prepared.** `AcTools/Processes/Game.cs:137` runs `properties.Set()` before the starter runs (:143). Inside `Set()` (:341-395) the order is:
+   - race.ini is saved (:389);
+   - **then assists.ini is written, first of the extras** (:391-392). The `.Prepend(AssistsProperties?.Set())` argument is evaluated when the call is built, so its write comes before any other extra's `Set()`;
+   - the writer is `Game.Properties.cs:743-744`, a plain `File.WriteAllText` (`AcTools/DataFile/DataFileBase.cs:50-62`).
+4. **The game starts.** `Game.cs:143-149`: the starter runs and the game process is waited for.
+5. **After the race, nothing is put back.** `AssistsProperties.Set()` returns `null` (`Game.Properties.cs:745`), so `RevertChanges` (:408-411) has nothing to undo. inferred: whatever was in `cfg\assists.ini` when the game started stays there until CM's next start rewrites it.
+6. **On a restart, it isn't written again.** A restart from inside AC loops back to :140 without calling `Set()` again (:157-163). So the file is written once per start.
+
+### Timing on L, from CM's main log of the L315 run (lines 16-40)
+
+checked: these are CM's own timestamps, local time.
+
+| Time | Log line | Meaning |
+|---|---|---|
+| 39.120 | `ProcessArgument` | the link arrives |
+| 39.203 | `GameWrapper:262 Assists: (TyreBlankets=False, ABS=1, TC=1)` | the factory's set is chosen |
+| 39.389 | `Game:113 Starting AC` | `Set()` begins |
+| 39.755 – 39.804 | `TrackDetails`, `WeatherSpecificLightingHelper`, `ModeSpecificPresetsHelper`, `CarSpecificControlsPresetHelper`, `CarRaceTextures` | the race.ini extras (`Game.cs:385-387`), so race.ini is saved just after |
+| 39.826 | `Game:142 Starting: AppIdStarter` | `Set()` is done, so **assists.ini was written between 39.804 and 39.826** (inferred from the order above) |
+| 39.885 | `StarterBase:101 WaitUntilGameAsync(): Game is already here!` | the game process exists |
+
+So the game process existed about **60-80 ms after CM wrote assists.ini**.
+
+When acs.exe *reads* assists.ini is not in CM's source. It is somewhere after its process starts. inferred: when it loads the session. That moment was not measured.
+
+### The ways, each with a verdict
+
+| # | Way | Source | Verdict | What it costs launch.rs |
+|---|---|---|---|---|
+| 1 | **An [ASSISTS] section or key in our race.ini** | `ProcessRaceConfig` (`ArgumentsHandler.Race.cs:67-79`) passes the ini through as `PreparedConfig` and never reads assists from it. The only `ASSISTS` section in the source read (`AcManager`, `AcManager.Tools`, `AcManager.Controls`, `AcTools/Processes`, `Utils`, `DataFile`) is the one CM writes to assists.ini (`Game.Properties.cs:724`). CM never puts assists in race.ini | **Doesn't, as far as CM goes**: CM ignores it and writes assists.ini anyway. Whether acs.exe would honour an `[ASSISTS]` in race.ini over assists.ini is not in CM's source; inferred no, untested | nothing worth adding without a live test |
+| 2 | **The URL parameter** `&assistsFile=<path>` (or `assistsData=<base64>`, or `assists=<json>`) | `ArgumentsHandler.Race.cs:70-73`: `GetSettings` (:39-44) reads the file, then `UserPresetsControl.LoadSerializedPreset` imports it into CM's Quick drive assists (`AcManager.Controls/UserPresetsControl.cs:140-158`). Then step 2's factory returns *our* set, and step 3 writes it | **Works from source, untested.** It is deterministic: CM itself writes our set, so there is no race to lose. **The cost is his CM.** The import is CM's live Quick drive assists, saved under key `qdassists` (`AssistsViewModel.cs:14-18`). `LoadSerializedPreset` also removes his chosen preset's name (`__userpresets_p_qdassists`, :141) and marks it unchanged (:142). So after one hub race his CM's Quick drive shows the T-180 set with no preset named, until he picks "Pro" again. No link restores the name: every assists parameter goes through the same call | small: write a 14-key JSON into `<data>\launch\assists.cmpreset` and add one parameter in `config_url` (the same encoding as `configFile`). **All 14 keys must be written** (`AssistsViewModelBase.cs:365-385`, key names as in §1): inferred, a key left out takes the C# default, e.g. `Damage 0`, `TyreWear 0`, `SlipSteam 0`, `VisualDamage false`, not CM's reset values. Tests: the JSON writer and the URL. **Needs his word first**, because it changes his CM |
+| 3 | **Overwrite assists.ini after CM's write, before acs.exe reads it** | the order and timing above | **Untested, and the margin is thin.** CM's write lands about 60-80 ms before the game process exists. The hub would have to see that write (its mtime moves past the call time, or the 14 keys differ from ours) and replace the file inside that gap, or at least before acs.exe's unmeasured read. **Risks:** (a) the hub misses it, and AC runs his CM's set with nothing saying so; (b) `Documents` is under OneDrive on L, and inferred a sync can hold the file just then; (c) the hub's file stays in his cfg after the race (step 5) until CM's next start. That is harmless to CM, which rewrites the file, but AC started some other way would read our set | a watcher thread after the start call: poll at ~10 ms for the write, write our ini atomically, then check it again when acs.exe appears and again when race_out.json lands. `launch_result` would report `assists: locked / not_locked`, never claim it silently. It would need the start-and-backup gates of a live run to prove. Tests: the detect-and-replace logic against a fake clock and file |
+| 4 | **Make assists.ini read-only** so CM cannot write it | CM's write is `File.WriteAllText` (`DataFileBase.cs:62`) inside `Set()` (`Game.cs:137`). An exception there reaches `GameWrapper.cs:428-431` (`ui.OnError`) | **Doesn't**: inferred, CM's write throws and **no race starts**. It would also break his own CM Quick drive | — |
+| 5 | **A command-line argument** | CM handles command-line arguments as links (`ArgumentsHandler.cs:205-215`, `ProcessArgument`). `AcManager/AppFlag.cs` and `AppArguments.cs` contain no assists flag (checked: grep `-i assist` → no match) | **The same as #2**, with the same cost | as #2 |
+| 6 | **A CM setting** | the factory is registered with no condition (`App.xaml.cs:406`). Presets per mode (`ModeSpecificPresetsHelper`, run on every start; log line `Custom presets active: False`) carries Audio, Video and Controls presets only (`AcManager.Tools/Helpers/PresetsPerMode/PresetsPerModeBase.cs:125-127`), no assists. "Load assists with Quick drive presets" (`SettingsHolder.Drive.cs:754`) only touches `race/quick` | **None exists** | — |
+| 7 | **A preset file CM reads first** | the factory reads CM's live view model, not a file (`DefaultAssistsFactory.cs:7`). A `.cmpreset` placed in `CM data\Presets\Assists` is only offered in CM's picker; nothing selects it on our route | **Doesn't** on its own. #2 can name a file, but its effect is the import, not a selection | — |
+| 8 | **Outside the ruled route: start acs.exe without CM** | — | then nothing overwrites assists.ini, and the hub's own write stands. Not mapped: the route is ruled as race/config | — |
+
+### Verdict
+
+- **#2 is the only way in CM's source that locks the set without a race against CM.** CM itself writes our set. The price is that his CM's Quick drive assists become the T-180 set, with his preset name cleared. That is a change to his CM, so it is his to allow.
+- **#3 leaves his CM untouched, but it is a race with a margin of about 60-80 ms** before the game process even exists. I would not call it a lock until a live run shows AC actually used our values.
+- **None of the others lock it.**
+- inferred: the check for either #2 or #3 in a live run is AC's own shared memory while the car is on track, not the file: its static page carries the assist fields and its physics page the ABS and TC levels. That reading is not from CM's source and has not been tried here.
