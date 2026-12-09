@@ -2551,3 +2551,9 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 - Evidence: t180-track-builder c-l315-ui 3cedc5f; home-controller rows for preferShownTrack; 01_hub_drive.png and 08_hub_build.png in exo_memory/handback/p-l315-ui-C_2026-12-09_evidence/.
 - Hand-back: `exo_memory/handback/p-l315-ui-C_2026-12-09.md` §live-fixes
 - Falsifier: wrong if on P's reinstall a first start still opens on a blank track while a track with a real preview is installed, ‹ HUB still says closing, or Build shows any card before the builder.
+
+## D707 (2026-12-09): the Drive screen as one mode layer
+- Finding: the hub's Drive is now a mode layer over a world slot it does not own (app/home/drive/), carrying every kept Quick Drive control as a launch.rs RaceSpec field, with N1's tops and F1 as one open constant; mounting it replaces page.js's Drive half and index.html's Drive section, so it is four named landing edits, not one mount line.
+- Evidence: t180-track-builder c-d707-drive 87a6eff13; node --test of home-drive, home-controller and design-tokens gives 66/66; red.js planted 11 / red 11 / NOT APPLIED 0; pictures in exo_memory/handback/p-d707-drive-C_2026-12-09_evidence/.
+- Hand-back: `exo_memory/handback/p-d707-drive-C_2026-12-09.md` §4
+- Falsifier: wrong if, after the landing mounts it, a race from Drive reaches race.ini without the mode's fields (e.g. FUEL_RATE or the AI range at their launch.rs defaults while set otherwise), or the car at the centre is covered by a panel at 1400 × 860.
