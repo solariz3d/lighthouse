@@ -553,6 +553,18 @@ if (-not (Test-Path $dest) -and -not $GatesOpen) {
 $drift  = 0   # exists at the destination and the bytes differ
 $absent = 0   # not at the destination at all - a different fact, and it used to print as drift
 $held   = 0
+# L316 follow-up, item 4 (exo_memory/handback/p-l316-landing-P_2026-12-09.md §3): the compare below was raw bytes, so on L a text file checked out LF in
+# a fresh worktree read as DRIFT against its CRLF install from the shared checkout (core.autocrlf), though only the line endings differed. A TEXT file
+# (the extensions listed) is now hashed with each CR that ends a line dropped, so CRLF and LF compare equal and every other byte still counts; any
+# other file keeps the raw hash. It decides "the same" for -Check AND for a sync, so a sync no longer rewrites a file whose content is unchanged.
+$eolBlindExt = @('.js', '.cjs', '.mjs', '.ps1', '.psm1', '.py', '.md', '.json', '.cmd', '.bat', '.sh', '.txt')
+function Get-EolBlindHash([string]$p) {
+  if ($eolBlindExt -notcontains ([IO.Path]::GetExtension($p).ToLower())) { return (Get-FileHash $p).Hash }
+  $latin = [Text.Encoding]::GetEncoding(28591)   # one char per byte, both ways
+  $bytes = $latin.GetBytes($latin.GetString([IO.File]::ReadAllBytes($p)).Replace("`r`n", "`n"))
+  $sha = [Security.Cryptography.SHA256]::Create()
+  try { return [BitConverter]::ToString($sha.ComputeHash($bytes)).Replace('-', '') } finally { $sha.Dispose() }
+}
 $holdExpired = 0   # Lap I, I7: a dated hold past its date; red in -Check's exit
 # A DATED HOLD HAS ITS OWN COUNT (the librarian's ruling, 2026-11-13): `$held` is the two-way conflict alone, and its summary line tells the
 # reader to resolve by hand and drop Hold, which, said of a dated hold, read as an order to drop K3's ruled holds on D.
@@ -583,7 +595,7 @@ foreach ($f in $syncFiles) {
   $exists = Test-Path $dst
   $same = $false
   if ($exists) {
-    $same = (Get-FileHash $src).Hash -eq (Get-FileHash $dst).Hash
+    $same = (Get-EolBlindHash $src) -eq (Get-EolBlindHash $dst)
   }
 
   if ($same) {
@@ -632,7 +644,7 @@ foreach ($a in $syncAgents) {
   $dst = Join-Path $agentsDest $a.Name
   if (-not (Test-Path $src)) { Write-Host ("ABSENT FROM REPO  {0}" -f $a.Src) -ForegroundColor Red; $drift++; continue }
   $exists = Test-Path $dst
-  $same = $exists -and ((Get-FileHash $src).Hash -eq (Get-FileHash $dst).Hash)
+  $same = $exists -and ((Get-EolBlindHash $src) -eq (Get-EolBlindHash $dst))
   if ($same) { Write-Host ("ok       agents\{0}" -f $a.Name) -ForegroundColor DarkGray }
   elseif ($Check) {
     if ($exists) { Write-Host ("DRIFT    agents\{0}" -f $a.Name) -ForegroundColor Yellow; $drift++ }

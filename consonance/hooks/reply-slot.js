@@ -167,7 +167,13 @@ function slotOf(reply) {
   for (let i = last; i >= 0 && lines[i].trim(); i--) if (/^\s*[*_>\-\s]*sources[*_]*\s*:/i.test(lines[i])) { head = i; break; }
   if (head < 0) return { present: false, none: false, items: [] };
   // reuse the gate's own item grammar: hand it the slot with the head normalised to the uppercase form it reads
-  const slot = lines.slice(head, last + 1).join('\n').replace(/^\s*[*_>\-\s]*sources([*_]*\s*:)/i, 'SOURCES$1');
+  let slot = lines.slice(head, last + 1).join('\n').replace(/^\s*[*_>\-\s]*sources([*_]*\s*:)/i, 'SOURCES$1');
+  // L316 follow-up (the web-search shape, 10:54): a bare "Sources:" head over a bulleted list, the form a web search's own answer takes, is read as one
+  // line of items. The gate reads only its head line (L307), so the list read as EMPTY. Only when EVERY line under the head is a bullet: a prose line
+  // under it leaves the slot as it was. A markdown link stands for its URL.
+  const under = lines.slice(head + 1, last + 1), BULLET = /^\s*(?:[-*+]|\d+[.)])\s+(\S.*)$/;
+  if (under.length && /^\s*[*_>\-\s]*sources[*_]*\s*:[*_\s]*$/i.test(lines[head]) && under.every((l) => BULLET.test(l))) slot = 'SOURCES: ' + under.map((l) => l.match(BULLET)[1].trim()).join(' · ');
+  slot = slot.replace(/\[[^\]\n]*\]\((https?:\/\/[^)\s]+)\)/g, '$1');
   return G.parseSources(slot);
 }
 
@@ -270,7 +276,37 @@ function subcommandMatch(item, calls) {
   }
   return null;
 }
-const slotMatch = (item, calls) => cdRelativeMatch(item, calls) || subcommandMatch(item, calls);
+/** O's F1 (10:27:48): a path written with doubled backslashes (bash's escaped form, "C:\\\\x\\\\y") names the same file as C:\\x\\y; the gate's norm made it
+ *  c://x//y, which nothing matched. The commands are read again with each doubled backslash single, through the same strict and class 1 matches. */
+const undouble = (s) => String(s).split('\\\\').join('\\');
+function undoubledMatch(item, calls, mode) {
+  const re = shellCalls(calls).filter((c) => c.input.command.includes('\\\\')).map((c) => ({ ...c, input: { ...c.input, command: undouble(c.input.command) } }));
+  if (!re.length) return null;
+  return G.itemMatches(undouble(item), re, '', mode) || cdRelativeMatch(undouble(item), re) ? 'undoubled' : null;
+}
+/**
+ * The web-search shape (the librarian's 05:0x, the 10:54 block): a WebSearch made THIS turn is a source. An item matches it by its query (`WebSearch: <query>`,
+ * `WebSearch("<query>")` or the query alone), or as one of the URLs its result returned, compared without scheme, www. or a trailing slash. A URL the search did
+ * not return, a shortened one, another query, a failed search (not in calls) or an earlier turn's (not in calls) matches nothing.
+ */
+const urlKey = (u) => G.norm(u).replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/[.,;:!?]+$/, '');   // a trailing slash is already gone: G.norm takes it off
+const unquote = (s) => s.replace(/^(["'])([\s\S]*)\1$/, '$2').trim();
+function webSearchMatch(item, calls) {
+  const searches = calls.filter((c) => c.name === 'WebSearch' && c.input && typeof c.input.query === 'string');
+  if (!searches.length) return null;
+  const itemN = G.norm(item);
+  let q = null, m;
+  if ((m = itemN.match(/^websearch\s*\(\s*([\s\S]*?)\s*\)$/))) q = unquote(m[1]);
+  else if ((m = itemN.match(/^websearch\s*:\s*([\s\S]+)$/))) q = unquote(m[1]);
+  else q = unquote(itemN);
+  const key = urlKey(item);
+  for (const c of searches) {
+    if (q && q === G.norm(c.input.query)) return 'websearch';
+    if (key.includes('/') && (String(c.result).match(/https?:\/\/[^\s"'<>\]\\)]+/g) || []).some((u) => urlKey(u) === key)) return 'websearch-url';
+  }
+  return null;
+}
+const slotMatch = (item, calls, mode = 'strict') => cdRelativeMatch(item, calls) || subcommandMatch(item, calls) || undoubledMatch(item, calls, mode) || webSearchMatch(item, calls);
 
 // ------------------------------------------------------------------ the verdict
 
@@ -297,7 +333,7 @@ function verdict({ reply, entries, stopHookActive, live = false, seat = null, ga
   else if (slot.none) r.kind = 'pass-none';
   else if (!slot.items.length) r.kind = 'would-block-empty';
   else {
-    r.unmatched = slot.items.filter((it) => !G.itemMatches(it, calls, '', mode) && !slotMatch(it, calls));   // L316: the slot's own two matches after the gate's
+    r.unmatched = slot.items.filter((it) => !G.itemMatches(it, calls, '', mode) && !slotMatch(it, calls, mode));   // L316: the slot's own matches after the gate's
     r.kind = r.unmatched.length ? 'would-block-unmatched' : 'pass-matched';
   }
   r.wouldBlock = r.kind.startsWith('would-block');
@@ -347,4 +383,4 @@ function main() {
 
 if (require.main === module) { try { main(); } catch (_) { process.exit(0); } }   // fail OPEN, without exception
 
-module.exports = { LEDGER, SHADOW, SEAT_IDS, TOKEN_KINDS, seatOf, tokensIn, promptKind, slotOf, splitTop, cdTarget, cdRelativeMatch, subcommandMatch, verdict };
+module.exports = { LEDGER, SHADOW, SEAT_IDS, TOKEN_KINDS, seatOf, tokensIn, promptKind, slotOf, splitTop, cdTarget, cdRelativeMatch, subcommandMatch, undoubledMatch, webSearchMatch, verdict };
