@@ -174,3 +174,24 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - Prior art: research/cm_acsettings_map_2026-12-09.md (A, L314) maps the Assetto Corsa tab in 381 rows. It does not map CM's own tab, the CSP tab, or Python apps, App windows, Damage displayer, Fanatec and Presets per mode (its "Not mapped" section). CM's Quick drive source is in the local clone, C:\consonance-scratch\a-l312\actools\AcManager\Pages\Drive\QuickDrive*.
 - **2026-12-09 07:02 (L), his words:** "but see, some of it is also not related to t-180s. i just realized, content manager is for all cars, so some options dont apply"
   - Reading: parity means every function that applies to T-180 racing, not every CM control. The plan gives each mapped item a column: applies to T-180 (yes / no / his call), checked against the T-180 cars' own data where a file can settle it (their data.acd/ini, the tyre and fuel sections), not guessed. Items that don't apply leave the hub, or sit behind an "all cars" switch if he wants one.
+- **2026-12-09 07:04 (L), his words, as a screenshot name with red marks on CM's Quick drive:** "this should narrow it down look for the things i crossed out meaning dont add this"
+  - **Crossed out, so not added:**
+    - Career and Championships;
+    - "Switch to full version";
+    - Real conditions and Ideal conditions;
+    - MORE ▸ (the extra modes);
+    - the assists preset (Pro);
+    - Tyre blankets;
+    - Car-specific controls;
+    - Use extended physics.
+  - **Kept, so the Drive page carries them:**
+    - car + skin, track + layout;
+    - the stats: best lap, best lap on this track, driven in car, driven on track;
+    - Practice / Hotlap / Race;
+    - Penalties, Ghost car, Do not record ghost car, Ghost car advantage;
+    - Ballast and Restrictor;
+    - Time; Weather; Track state (Green); Temperature; Wind and its direction;
+    - Save preset, Share link, Go.
+  - Open for the plan:
+    - With the assists preset out, the hub's races still take CM's last-used assists (B, L317 §1). The plan proposes one fixed T-180 assist set or "leave CM's", for his word.
+    - CM's share-link format is in a closed dll (B §5), so "Share link" needs a design of our own or CM's.
