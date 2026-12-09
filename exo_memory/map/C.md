@@ -2545,3 +2545,9 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 - Evidence: t180-track-builder c-l315-ui 90def61 on a-design-rules 6378a3a9a; app/test/design-tokens.test.js 13 of 13; C:/consonance-scratch/c-l315/cssdiff.js; 22 pictures in exo_memory/handback/p-l315-ui-C_2026-12-09_evidence/.
 - Hand-back: `exo_memory/handback/p-l315-ui-C_2026-12-09.md` §revision, §design
 - Falsifier: wrong if on P's install any builder look draws differently from 0.4.43 (a tile, a menu, a field), the hub's pictures fail to load through home_image, or a later page using var(--tex) in app/index.html's <style> passes the home-windows row.
+
+## 2026-12-09 — L315 addenda 9-10: the live fixes (D464, the leaving question, a first start on a real picture, Build at once)
+- Finding (could be wrong): a builder export's preview.png is a flat backdrop by design (CM lays outline.png over it), so any hub that shows previews alone opens blank on builder tracks; picking the first track with a non-flat picture fixes the first start, not the choice of a builder track, which would need the outline drawn over the preview as CM does.
+- Evidence: t180-track-builder c-l315-ui 3cedc5f; home-controller rows for preferShownTrack; 01_hub_drive.png and 08_hub_build.png in exo_memory/handback/p-l315-ui-C_2026-12-09_evidence/.
+- Hand-back: `exo_memory/handback/p-l315-ui-C_2026-12-09.md` §live-fixes
+- Falsifier: wrong if on P's reinstall a first start still opens on a blank track while a track with a real preview is installed, ‹ HUB still says closing, or Build shows any card before the builder.
