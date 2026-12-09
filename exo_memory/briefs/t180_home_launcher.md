@@ -151,3 +151,4 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
     - Keep L315's UI (the builder's structure and the hub skin). Online stays out (his 03:14). Only fields B's spec carries are live; the rest of the r2 fields are drawn as later.
   - The HUB button moves to the far left of the builder's title bar, before the wordmark, as a back control. It sat mid-bar because the builder's menus are centred.
   - L315 landing held until C revises.
+- **2026-12-09 04:29 (L), his words, confirming:** "yeah the 01 that isnt the sigil one you opened was it, i like the formatting and structure of it, but now how the UI looks filling in the structure". The layout is round 2's (launcher_mock_r2/shots/01_drive.png). The UI filling it is L315's (the builder's parts and the hub skin), not round 2's own. That is C's revision as ordered at 04:25. ("now" read as "not".)
