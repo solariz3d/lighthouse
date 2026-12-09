@@ -2521,3 +2521,9 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 - Evidence: `ceil230.js` fc1702d107832c21, `ceil230.public.out` 8dfee91d65ae80f6 (sha256)
 - Hand-back: `exo_memory/handback/p-d706-grip-C_2026-12-07.md` §10.8
 - Habit: on a crest, read the ceiling on the load the record measured (f · u), never on a line's or a path's curvature; and take a bin's curvature as the median of its rows, never one row or a table's rounded asked.
+
+## 2026-12-09 — L312 the T-180 HUB home mock: CM's whole structure fits the builder's six looks unchanged
+- Finding (could be wrong): every hub part (CM's nine groups and second rows, Quick Drive in source order, the list pages, the AC-settings pages with profile pickers, T-180-only lists) is reached by all six looks through selectors the builder's theme files already style; no theme file needed a hub rule, and Quick Drive fits 1400×860 unscrolled.
+- Evidence: 11 theme blobs equal to t180-track-builder ea93c66 (`git hash-object` vs `git ls-tree`); 24 headless shots in `exo_memory/research/launcher_mock/shots/`; `--dump-dom` aqua Cars → 7 rows marked t180.
+- Hand-back: `exo_memory/handback/p-l312-mock-C_2026-12-09.md`
+- Falsifier: wrong if a look leaves a hub part unstyled (SIGIL's colours under a skin) or Quick Drive scrolls at 1400×860 in any look.

@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-180 HUB: home (mock, 2026-12-09)</title>
+<!--
+  A MOCKUP, NOT THE APP. L312 (C): the home of the T-180 HUB (his name, 01:37, not final), drawn in the Track Builder's own look.
+
+  THE STRUCTURE IS CM'S (his 01:31 and 01:42; exo_memory/research/cm_structure_map_2026-12-09.md, A's map):
+  - the title row is CM's nine groups in CM's order (Downloads and Server drawn off, as CM ships them), then the T-180 tools: Build, Paint, Textures;
+  - the second row is the group's link groups, then the chosen link group's links (NAV in the script);
+  - Drive ▸ Quick is CM's Quick Drive page in its source order (map §2); Media and Content are CM's list page and Screenshots' tile grid (map §3);
+  - Settings ▸ Assetto Corsa is CM's AC-settings pages without CSP (brief :37-42), each with a profile picker; their fields are stand-ins (see AC);
+  - Content's Cars and Tracks show T-180 only, with "show all" (brief :32-35);
+  - every other page CM has is named in the navigation and opens a stub that says it is not drawn.
+
+  THE LOOK IS THE BUILDER'S, NOT RE-DRAWN:
+  - launcher_mock/themes/*.css and launcher_mock/themes/tex/*.png are byte copies of t180-track-builder app/themes/ at ea93c66
+    (git-blob hashes equal, checked when copied; the hand-back lists them). They are linked unchanged, exactly as app/index.html links them.
+  - The SIGIL block below (the base look, no data-theme) is copied from app/index.html at ea93c66: its :root tokens, the bar, the menu names,
+    buttons, fields, h3, the list rows and the left column. Only the texture's path is changed (themes/tex/ -> launcher_mock/themes/tex/).
+  - The look switch is app/lib/theme.js's applyTheme and LOOKS, copied (the script at the end).
+  - Each launcher part wears a builder selector the themes already style, so every look reaches it without a launcher rule of its own:
+      tab strip and sub-tabs  -> the bar's menu names (.more > summary; the chosen tab is .more[open], each look's open-menu style)
+      Look menu, Mode menu    -> the builder's drop-down menus (.more-menu, .menu-row)
+      panels                  -> .reference-panel (each look styles it with its menus: `.more-menu, .reference-panel`)
+      Quick Drive's settings  -> #left, the builder's control column
+      sub-tab row             -> #banner .brush-strip, the Sculpt strip under the bar
+      lists                   -> .track li / li.selected
+      section heads           -> h3 with its hairline
+      Go                      -> .ask-row .ask-main, a dialog's main choice
+  - What is new is layout only (grid, sizes, the placeholders), written with the look's tokens (var(--accent) ...), never a hue of its own,
+    so it follows every look. The block is marked LAUNCHER LAYOUT below.
+
+  Placeholders only: no Content Manager art, no car author's art, no track names (labels only), no track geometry.
+  Open with ?look=<aqua|skyline|skyline-night|glass|aurora|sigil> and #<group>[/<link group>[/<link>[/<AC page>]]],
+  e.g. #content/Tracks or #settings/Settings/Assetto%20Corsa/Wheel. Group ids: drive laptimes results media content settings about build paint textures.
+-->
+<style>
+  /* ===== SIGIL, copied from t180-track-builder app/index.html at ea93c66 (lines 32-92, 97-121, 150, 166-173, 206, 219-220, 230-248, 253-254, 270, 279-280, 328-337, 383-386) ===== */
+  :root {
+    --bg: #060606; --panel: #0b0b0a; --raise: #121211; --line: #24221f; --hair: rgba(235, 230, 220, .14);
+    --text: #ebe6dc; --dim: #8a847a; --accent: #b9a8ff; --accent-dim: rgba(185, 168, 255, .16);
+    --mine: #d9a55a; --bad: #e0573f; --warn: #e3b448; --ok: #8fc9a2;
+    --bad-text: #f18680; --warn-text: #ffad1a;
+    --ink: #0b0d11; --on-ink: #eef1f6; --on-ink-strong: #ffffff; --veil: #0b0d11; --veil-rule: rgba(255, 255, 255, .14);
+    --display: Bahnschrift, "DIN Alternate", "Segoe UI", system-ui, sans-serif;
+    --body: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+    --radius-factor: .5;
+    --r1: calc(2px * var(--radius-factor)); --r2: calc(4px * var(--radius-factor)); --r3: calc(8px * var(--radius-factor)); --r4: calc(12px * var(--radius-factor));
+    --menu-pad: 8px; --dialog-pad: 22px;
+    --hover: color-mix(in srgb, var(--raise) 94%, var(--text)); --accent-hover: color-mix(in srgb, var(--accent) 88%, var(--text));
+    --dpx: 1px;
+    --tex: url(launcher_mock/themes/tex/sigil.png) 0 0 / calc(128 * var(--dpx)) calc(128 * var(--dpx)) repeat;
+  }
+  @media (min-resolution: 1.125dppx) { :root { --dpx: calc(1px / 1.25); } }
+  @media (min-resolution: 1.375dppx) { :root { --dpx: calc(1px / 1.5); } }
+  @media (min-resolution: 1.625dppx) { :root { --dpx: calc(1px / 1.75); } }
+  @media (min-resolution: 1.875dppx) { :root { --dpx: calc(1px / 2); } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font: 300 12px/1.45 var(--body); letter-spacing: .01em; }
+  ::selection { background: var(--accent-dim); color: var(--text); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; } ::-webkit-scrollbar-thumb { background: var(--line); } ::-webkit-scrollbar-track { background: transparent; }
+  header { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; padding: 0 12px; border-bottom: 1px solid var(--line); background: var(--tex), var(--panel); min-width: 0; }
+  header h1 { font: 300 12px var(--display); margin: 0 14px 0 2px; letter-spacing: .08em; white-space: nowrap; display: flex; align-items: center; gap: 10px; }
+  header h1::before { content: ""; width: 14px; height: 14px; border: 1px solid var(--text); border-radius: 50%; background: radial-gradient(circle, var(--accent) 0 16%, transparent 18%); flex: none; }
+  header h1 .wm-rest { color: var(--dim); margin-left: -8px; padding-left: 5px; border-left: 1px solid var(--hair); }
+  header input, header select { background: transparent; color: var(--text); border: 1px solid var(--hair); border-radius: var(--r1); padding: 5px 8px; font: inherit; }
+  header label { color: var(--dim); white-space: nowrap; }
+  header { padding-right: 0; user-select: none; }
+  header .drag { flex: 1 1 0; align-self: stretch; min-width: 24px; }
+  #winctl { display: flex; align-self: stretch; margin-left: 8px; }
+  #winctl button { width: 46px; height: 100%; border: 0; border-radius: 0; background: transparent; padding: 0; position: relative; cursor: default; }
+  #winctl button::before, #winctl button::after { content: ""; position: absolute; left: 50%; top: 50%; box-sizing: border-box; }
+  #win-min::before { width: 10px; height: 0; border-top: 1px solid var(--text); transform: translate(-50%, -50%); }
+  #win-max::before { width: 10px; height: 10px; border: 1px solid var(--text); transform: translate(-50%, -50%); }
+  #win-close::before, #win-close::after { width: 13px; height: 0; border-top: 1px solid var(--text); }
+  #win-close::before { transform: translate(-50%, -50%) rotate(45deg); }
+  #win-close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+  #win-min:hover, #win-max:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+  #win-close:hover { background: #b0303a; }
+  #win-close:hover::before, #win-close:hover::after { border-color: #fff; }
+  .ask-row .ask-main { border-color: var(--accent); color: var(--accent); }
+  .more { position: relative; }
+  .more > summary { list-style: none; cursor: pointer; background: transparent; border: 1px solid var(--hair); border-radius: var(--r2); padding: 5px 10px; }
+  .more > summary::-webkit-details-marker { display: none; }
+  .more[open] > summary { border-color: var(--accent); }
+  :root:not([data-theme]) .more > summary:hover { background: var(--hover); }
+  .more-menu { position: absolute; top: calc(100% + 4px); right: 0; z-index: 30; display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: var(--menu-pad); min-width: 260px; background: var(--tex), var(--panel); border: 1px solid var(--line); border-radius: var(--r3);
+    box-shadow: inset 0 1px 0 var(--hair), 0 2px 3px rgba(0, 0, 0, .12), 0 6px 12px rgba(0, 0, 0, .10); }
+  header .more > summary { white-space: nowrap; }
+  header > * { flex: none; }
+  #banner .brush-strip { padding: 6px 12px; background: var(--raise); border-bottom: 1px solid var(--line); }
+  .more-menu .menu-row { padding: 4px 8px; color: var(--text); white-space: nowrap; cursor: pointer; outline: none; }
+  .more-menu .menu-row:hover, .more-menu .menu-row:focus { background: var(--hover); }
+  button { background: transparent; color: var(--text); border: 1px solid var(--hair); border-radius: var(--r2); padding: 5px 11px; cursor: pointer; font: 400 12px var(--body); letter-spacing: .06em; transition: border-color .12s, color .12s; }
+  button:hover:not([disabled]) { border-color: var(--accent); color: var(--accent); }
+  button:active:not([disabled]) { background: var(--accent-dim); }
+  input, select, textarea { font: inherit; }
+  input[type="number"], input[type="text"], input:not([type]), textarea { background: transparent; color: var(--text); border: 1px solid var(--hair); border-radius: var(--r1); padding: 4px 7px; }
+  input[type="number"] { font-family: var(--mono); font-size: 12px; }
+  :is(button, input, select, textarea, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .more-menu :is(button, .menu-row, .menu-list-head, input, select) { border-radius: max(0px, calc(var(--r3) - var(--menu-pad))); }
+  input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--accent); }
+  select { background: var(--bg); color: var(--text); }
+  option { background: var(--bg); color: var(--text); }
+  option:checked { background: var(--accent-dim); color: #fff; }
+  button[disabled] { opacity: .4; cursor: default; }
+  #left { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-gutter: stable; background: var(--tex), rgba(8, 8, 7, .84); border: 1px solid var(--hair); border-width: 0 1px 0 0;
+    position: relative; z-index: 10; margin: 0; align-self: stretch; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  h3 { font: 400 12px var(--display); color: var(--dim); margin: 18px 0 8px; display: flex; align-items: center; gap: 10px; }
+  h3::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
+  .picker { display: grid; grid-template-columns: 60px minmax(0, 1fr); align-items: center; gap: 6px; }
+  .picker input:not([type="checkbox"]):not([type="radio"]), .picker select { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .picker select { background: var(--bg); color: var(--text); border: 1px solid var(--hair); border-radius: var(--r1); padding: 3px; }
+  .picker > span, .picker > label { color: var(--dim); font-size: 12px; }
+  .track { list-style: none; padding: 0; margin: 0; max-height: 30vh; overflow: auto; font-family: var(--mono); font-size: 12px; }
+  .track li { padding: 2px 6px; border-radius: var(--r1); cursor: pointer; }
+  .track li.selected { background: var(--accent-dim); color: var(--accent); }
+  .head { color: var(--dim); margin-bottom: 8px; }
+  /* .reference-panel's look, copied from app/reference/panel.js at ea93c66 (its CSS, line 46-48: the look parts, not its position) */
+  .reference-panel { padding: 8px 10px; font: 12px/1.4 var(--body, system-ui);
+    background: var(--tex, none), var(--panel, #0b0b0a); color: var(--text, #ebe6dc); border: 1px solid var(--line, #24221f); border-radius: var(--r3, 4px);
+    box-shadow: inset 0 1px 0 var(--hair, transparent); }
+
+  /* ===== LAUNCHER LAYOUT: new, the mock's own. Boxes only, and the look's tokens; no hue of its own ===== */
+  body { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 44px auto minmax(0, 1fr); height: 100vh; }
+  header .tabs { display: flex; gap: 4px; }
+  header .tabs .more > summary { min-width: 62px; text-align: center; }
+  header .look .more-menu { min-width: 180px; }
+  .more-menu .menu-row { background: transparent; border: 0; text-align: left; font: 400 12px var(--body); }
+  .more-menu .menu-row[aria-checked="true"] { color: var(--accent); }
+  .more-menu .menu-row[aria-checked="true"]::after { content: "  ●"; font-size: 8px; vertical-align: middle; }
+  #banner .brush-strip { display: flex; gap: 6px; align-items: center; min-height: 37px; }
+  #banner .brush-strip .note { margin-left: auto; color: var(--dim); }
+  #banner .brush-strip .more > summary { padding: 3px 10px; }
+  main { min-height: 0; overflow: hidden; }
+  .page { height: 100%; min-height: 0; }
+  .page[hidden] { display: none !important; }   /* over the pages' own display (#p-drive's is an id rule) */
+  .scroll { overflow-y: auto; }
+  .ph { display: grid; place-items: center; text-align: center; color: var(--dim); border: 1px dashed var(--hair); border-radius: var(--r2);
+    background: repeating-linear-gradient(135deg, transparent 0 9px, color-mix(in srgb, var(--text) 4%, transparent) 9px 10px); }
+  .ph b { display: block; font: 400 12px var(--display); letter-spacing: .3em; text-transform: uppercase; color: var(--dim); }
+  .ph small { display: block; margin-top: 4px; color: var(--dim); }
+  .label { font: 400 11px var(--display); letter-spacing: .3em; text-transform: uppercase; color: var(--dim); }
+  .big { font: 300 24px var(--display); letter-spacing: .04em; color: var(--text); }
+  .val { font-family: var(--mono); color: var(--text); }
+  .dim { color: var(--dim); }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .grow { flex: 1 1 auto; min-width: 0; }
+
+  /* DRIVE ▸ QUICK: CM's page in its order (A's map §2, QuickDrive.xaml:264-276): a top row (the car cell, the track cell, the conditions 3×2), a
+     middle row (a left panel, then the mode tabs and the mode's page), a bottom row (presets, Share link, Go!), right-aligned */
+  #p-drive { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; padding: 12px 16px 14px; }
+  .qd-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.55fr); gap: 12px; }
+  .cell { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px; padding: 8px 10px 10px; }
+  .cell .combos { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 6px; }
+  .cell .ph { min-height: 150px; position: relative; }
+  .cell .ph .name { position: absolute; left: 8px; right: 8px; bottom: 6px; text-align: left; font: 300 16px var(--display); color: var(--text); }
+  .cell .row button { padding: 3px 8px; white-space: nowrap; }
+  .cell .row .more-btn { margin-left: auto; padding: 3px 8px; }
+  .ph svg { width: min(70%, 220px); height: auto; color: var(--dim); opacity: .7; }
+  .cond { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 12px 14px; padding: 10px 12px 12px; align-content: start; }
+  .cond .c { display: grid; gap: 4px; align-content: start; }
+  .cond .c .head-row { display: flex; justify-content: space-between; align-items: baseline; }
+  .cond output, .dual output { font-family: var(--mono); color: var(--text); }
+  .cond .checks { display: grid; gap: 4px; }
+  .cond .checks label, .mpage label.check { display: flex; gap: 6px; align-items: center; }
+  .wind { display: grid; grid-template-columns: minmax(0, 1fr) 40px; gap: 10px; align-items: center; }
+  .wind svg { width: 40px; height: 40px; color: var(--dim); }
+  .xbtn { padding: 0 6px; line-height: 16px; font-size: 11px; }
+  /* the min-max range (Opponents strength, aggression, wind): two knobs on one track, drawn with the look's accent */
+  .dual { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+  .dual .bar { position: relative; height: 4px; border-radius: 2px; background: var(--line); }
+  .dual .bar i { position: absolute; top: 0; bottom: 0; background: var(--accent); border-radius: 2px; }
+  .dual .bar b { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--accent); }
+  .qd-mid { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 12px; min-height: 0; }
+  #left { padding: 4px 12px 12px; border: 1px solid var(--hair); border-radius: var(--r3); }
+  #left .stat { display: grid; gap: 1px; margin: 0 0 8px; }
+  #left .stat span:first-child { color: var(--dim); }
+  #left .stat span:last-child { font-family: var(--mono); }
+  #left label.check { display: flex; gap: 6px; align-items: center; margin: 4px 0; }
+  .modes { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 10px; padding: 8px 12px 12px; min-height: 0; }
+  .modes .mtabs { display: flex; gap: 4px; align-items: center; }
+  .modes .mtabs .more > summary { padding: 4px 14px; }
+  .modes .mtabs .pin-hint { margin-left: 8px; color: var(--dim); }
+  .modes .mtabs .all .more-menu { left: 0; right: auto; min-width: 180px; }
+  .mbody { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; min-height: 0; }
+  .mbody.solo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .mpage { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 12px; align-content: start; overflow: auto; min-height: 0; }
+  .mpage > span { color: var(--dim); align-self: center; }
+  .mpage .slide { display: grid; grid-template-columns: minmax(0, 1fr) 64px; gap: 10px; align-items: center; }
+  .mpage .slide output { font-family: var(--mono); text-align: right; }
+  .gridcol { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 6px; min-height: 0; border-left: 1px solid var(--hair); padding-left: 14px; }
+  .gridcol .track { max-height: none; font-family: var(--body); }
+  .gridcol .track li { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 6px; align-items: center; }
+  .gridcol .track li input { padding: 1px 4px; }
+  .qd-foot { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+  .qd-foot select { min-width: 300px; }
+  .ask-row { display: flex; gap: 8px; align-items: center; }
+  .go { font: 400 16px var(--display); letter-spacing: .2em; padding: 8px 34px; }
+
+  /* BUILD */
+  #p-build { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; padding: 18px; }
+  .hero { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; padding: 16px 18px; }
+  .hero .ph { min-height: 280px; }
+  /* LATER (Paint, Textures) */
+  .later { display: grid; place-items: center; height: 100%; padding: 24px; }
+  .later .reference-panel { width: min(560px, 100%); padding: 22px 26px 24px; }
+  .later .ph { height: 200px; margin: 14px 0; }
+  /* MEDIA and CONTENT: CM's one list page (A's map §3, AcListPage.xaml:124-129): the list, a splitter, the selected item's page; under the list a
+     status bar (:200-210). Rows are names only, small marks on the right (no columns, no thumbnails). Screenshots is a tile grid of its own */
+  .ld { display: grid; grid-template-columns: 300px 9px minmax(0, 1fr); padding: 12px 16px 14px; }
+  .ld .split { cursor: col-resize; display: grid; place-items: center; }
+  .ld .split::after { content: ""; width: 1px; height: 40px; background: var(--hair); }
+  .ld .list { display: grid; grid-template-rows: minmax(0, 1fr) 33px; padding: 6px 0 0; min-height: 0; }
+  .ld .list .track { max-height: none; font-family: var(--body); padding: 0 6px; }
+  .ld .list .track li { display: flex; gap: 8px; align-items: center; padding: 4px 8px; }
+  .ld .list .track li .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ld .list .track li .marks { color: var(--dim); font-size: 11px; letter-spacing: .1em; }
+  .ld .list .track li .new { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .ld .list .track li.grp { cursor: default; color: var(--dim); font: 400 11px var(--display); letter-spacing: .3em; text-transform: uppercase; padding: 10px 8px 2px; }
+  .ld .list .status { display: flex; align-items: center; gap: 4px; padding: 0 8px; border-top: 1px solid var(--line); }
+  .ld .list .status span { flex: 1; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ld .list .status button { padding: 1px 7px; font-size: 11px; }
+  .ld .item { display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 10px; padding: 8px 14px 14px; min-height: 0; overflow: auto; }
+  .ld .item .tools { display: flex; flex-wrap: wrap; gap: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .ld .item .tools button { padding: 3px 9px; }
+  .ld .item .body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-content: start; }
+  .ld .item .ph { min-height: 200px; }
+  .ld .item .swatchrow { display: flex; gap: 4px; margin-top: 6px; }
+  .ld .item .swatchrow i { width: 32px; height: 32px; border: 1px dashed var(--hair); border-radius: var(--r1); }
+  .ld .item .swatchrow i:first-child { border: 1px solid var(--accent); }
+  .ld .item .outlines { display: flex; gap: 6px; margin-bottom: 6px; }
+  .ld .item .outlines i { width: 80px; height: 60px; border: 1px dashed var(--hair); border-radius: var(--r1); display: grid; place-items: center; font-style: normal; color: var(--dim); font-size: 11px; }
+  .ld .item .outlines i:first-child { border-color: var(--accent); color: var(--accent); }
+  .kv { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 4px 12px; margin: 0; align-content: start; }
+  .kv dt { color: var(--dim); } .kv dd { margin: 0; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, 196px); grid-auto-rows: 112px; gap: 0; padding: 12px 16px; overflow: auto; align-content: start; }
+  .shots .tile { position: relative; width: 192px; height: 108px; margin: 2px; display: block; }
+  .shots .tile .ph { position: absolute; inset: 0; }
+  .shots .tile span { position: absolute; left: 0; right: 0; bottom: 0; padding: 2px 6px; font: 400 11px var(--mono); color: var(--on-ink-strong); background: color-mix(in srgb, var(--veil) 80%, transparent); }
+  #banner .brush-strip .filter { margin-left: auto; width: 220px; padding: 3px 8px; }
+  .ld[hidden], .shots[hidden] { display: none; }
+  /* SETTINGS */
+  #p-settings { display: grid; grid-template-columns: minmax(0, 1fr); padding: 14px 18px 18px; }
+  .set-body { padding: 14px 18px 18px; overflow: auto; }
+  .set-body section { max-width: 640px; }
+  .set-body .picker { grid-template-columns: 180px minmax(0, 1fr); margin-bottom: 8px; }
+  .swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 4px 0 10px; }
+  .swatches button { display: grid; gap: 6px; padding: 8px; text-align: left; }
+  .swatches button i { display: block; height: 36px; border-radius: var(--r1); border: 1px solid var(--hair); }
+  .swatches button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  /* ADDENDUM 1 (his 01:41-01:42): CM's whole navigation and its AC settings pages */
+  header .tabs .t180 { margin-left: 10px; padding-left: 10px; border-left: 1px solid var(--hair); display: flex; gap: 4px; }
+  header .tabs .more.off > summary { opacity: .4; cursor: default; }
+  header .tabs .more > summary { min-width: 0; }
+  #banner .brush-strip .sep { color: var(--dim); padding: 0 2px; }
+  #banner .brush-strip .lnk > summary { padding: 2px 8px; font-size: 11px; }
+  #banner .brush-strip .lnk.off > summary { opacity: .4; cursor: default; }
+  .stub { display: grid; place-items: center; height: 100%; padding: 24px; }
+  .stub .reference-panel { width: min(640px, 100%); padding: 20px 24px 22px; }
+  .stub .ph { height: 180px; margin: 14px 0; }
+  #p-acset { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 12px; padding: 12px 16px 14px; }
+  .acnav { padding: 8px 6px; }
+  .acnav .track { max-height: none; font-family: var(--body); }
+  .acnav .track li { padding: 5px 8px; }
+  .acnav .track li.sub { padding-left: 24px; }
+  .acbody { display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 10px; padding: 10px 16px 14px; min-height: 0; }
+  .acbody .profile { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .acbody .profile select { min-width: 240px; }
+  .acbody .profile .where { color: var(--dim); margin-left: 6px; }
+  .acfields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; overflow: auto; min-height: 0; align-content: start; }
+  .acfields .col { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 12px; align-content: start; }
+  .acfields .col h3 { grid-column: 1 / -1; margin: 10px 0 2px; }
+  .acfields .col > span { color: var(--dim); align-self: center; }
+  .acfields .slide { display: grid; grid-template-columns: minmax(0, 1fr) 56px; gap: 10px; align-items: center; }
+  .acfields .slide output { font-family: var(--mono); text-align: right; }
+  .acfields .bind { font-family: var(--mono); color: var(--dim); border: 1px dashed var(--hair); border-radius: var(--r1); padding: 2px 8px; }
+  .ld .list .status label { display: flex; gap: 4px; align-items: center; color: var(--text); white-space: nowrap; margin-right: 4px; }
+  .ld .list .track li .marks.kind { font-family: var(--mono); font-size: 10px; letter-spacing: .04em; border: 1px solid var(--hair); border-radius: var(--r1); padding: 0 4px; }
+  .ld .list .track li.other .nm { color: var(--dim); }
+</style>
+<!-- the builder's skins, unchanged, each scoped to its own [data-theme] (as app/index.html links them) -->
+<link rel="stylesheet" href="launcher_mock/themes/skyline.css">
+<link rel="stylesheet" href="launcher_mock/themes/skyline-night.css">
+<link rel="stylesheet" href="launcher_mock/themes/aurora.css">
+<link rel="stylesheet" href="launcher_mock/themes/aqua.css">
+<link rel="stylesheet" href="launcher_mock/themes/glass.css">
+</head>
+<body>
+<header>
+  <h1><span class="wm-name">T-180</span> <span class="wm-rest">HUB</span></h1>
+  <!-- the title row: CM's nine groups in CM's order (A's map §1), then the T-180 tools. Filled by the script (NAV) -->
+  <nav class="tabs" role="tablist" aria-label="the hub's groups"></nav>
+  <span class="drag"></span>
+  <details class="more look" id="look"><summary title="the builder's looks (app/lib/theme.js)">Look ▾</summary>
+    <div class="more-menu" role="menu"></div>
+  </details>
+  <div id="winctl"><button id="win-min" aria-label="Minimize"></button><button id="win-max" aria-label="Maximize"></button><button id="win-close" aria-label="Close"></button></div>
+</header>
+
+<div id="banner"><div class="brush-strip" id="subtabs"></div></div>
+
+<main>
+  <!-- ===================== DRIVE ▸ QUICK (CM's page in its order: A's map §2, exo_memory/research/cm_structure_map_2026-12-09.md) ===================== -->
+  <section class="page" id="p-drive" data-page="drive">
+    <!-- TOP ROW (QuickDrive.xaml:272): the car cell, the track cell, the conditions 3×2 -->
+    <div class="qd-top">
+      <div class="cell reference-panel">
+        <div class="combos">
+          <select title="tunable version (the car's upgrades)"><option>base</option><option>upgrade 1</option></select>
+          <select title="skin"><option>Skin 1</option><option>Skin 2</option><option>Skin 3</option></select>
+        </div>
+        <div class="ph">
+          <div><svg viewBox="0 0 320 110" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 78 L40 52 L120 40 L210 40 L262 56 L306 62 L308 80 L14 80 Z"/><circle cx="76" cy="82" r="16"/><circle cx="252" cy="82" r="16"/><path d="M128 42 L148 26 L206 26 L220 42"/></svg>
+          <b>skin preview</b><small>placeholder</small></div>
+          <span class="name">Car A</span>
+        </div>
+        <div class="row" title="CM shows these over the card on hover"><button>Change car…</button><button>Showroom</button><button>Setups</button><button>Manage</button><button class="more-btn" aria-label="the car's menu">⋯</button></div>
+      </div>
+      <div class="cell reference-panel">
+        <div class="combos" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+          <select title="layout (only for a track with layouts)"><option>layout 1</option><option>layout 2</option></select>
+          <select title="track skins: many can be on"><option>track skins: none</option></select>
+        </div>
+        <div class="ph">
+          <div><svg viewBox="0 0 240 130" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" aria-hidden="true"><rect x="16" y="14" width="208" height="102" rx="40"/></svg>
+          <b>preview and outline</b><small>placeholder</small></div>
+          <span class="name">L-S2</span>
+        </div>
+        <div class="row" title="CM shows these over the card on hover"><button>Change track…</button><button>Manage</button><button class="more-btn" aria-label="the track's menu">⋯</button></div>
+      </div>
+      <div class="cond reference-panel">
+        <div class="c"><div class="head-row"><span class="label">Time</span><span><output id="time-out">14:00</output> <button class="xbtn" title="Random time · Time multiplier · Specific date">⋯</button></span></div>
+          <input type="range" min="480" max="1080" step="5" value="840" data-out="time" data-to="time-out"></div>
+        <div class="c"><div class="head-row"><span class="label">Weather</span></div>
+          <select><option>Clear</option><option>Few clouds</option><option>Overcast</option><option>Light rain</option><option>Random</option><option>Random, by type ▸</option></select></div>
+        <div class="c"><div class="head-row"><span class="label">Track</span><button class="xbtn" title="the track-state editor">⋯</button></div>
+          <select title="track state preset"><option>Optimum</option><option>Fast</option><option>Green</option><option>Dusty</option><option>Old</option></select></div>
+        <div class="c checks"><label><input type="checkbox"> Real conditions</label><label><input type="checkbox"> Ideal conditions</label></div>
+        <div class="c"><div class="head-row"><span class="label">Temperature</span><span><output id="temp-out">22 °C</output> <button class="xbtn" title="Random temperature · Custom road temperature · Recommended">⋯</button></span></div>
+          <input type="range" min="0" max="40" value="22" data-out="temp" data-to="temp-out" title="road 31 °C"></div>
+        <div class="c"><div class="head-row"><span class="label">Wind</span><output>2–6 m/s · 220°</output></div>
+          <div class="wind"><div class="dual"><div class="bar"><i style="left:6%;width:11%"></i><b style="left:6%"></b><b style="left:17%"></b></div></div>
+            <svg viewBox="0 0 40 40" aria-label="wind direction"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor"/><path d="M20 20 L9 29" stroke="var(--accent)" stroke-width="2"/><circle cx="20" cy="20" r="2" fill="currentColor"/></svg></div></div>
+      </div>
+    </div>
+
+    <!-- MIDDLE ROW (:899): the 180 px left panel, then the mode tabs -->
+    <div class="qd-mid">
+      <aside id="left">
+        <h3 style="margin-top:8px">This car here</h3>
+        <div class="stat"><span>Best lap</span><span>1:38.204</span></div>
+        <div class="stat"><span>Best lap on this track</span><span>1:36.911 · Car C</span></div>
+        <div class="stat"><span>Driven in car</span><span>412 km</span></div>
+        <div class="stat"><span>Driven on track</span><span>97 km</span></div>
+        <h3>Assists</h3>
+        <div class="row"><select class="grow"><option>Real</option><option>Pro</option><option>Gamer</option><option>Custom</option></select><button class="xbtn" title="the full assists editor">⋯</button></div>
+        <label class="check"><input type="checkbox" checked> Tyre blankets</label>
+        <label class="check"><input type="checkbox"> Car-specific controls</label>
+      </aside>
+
+      <div class="modes reference-panel">
+        <div class="mtabs" id="mtabs"></div>
+        <div class="mbody" id="mbody"><div class="mpage" id="mpage"></div><div class="gridcol" id="gridcol">
+          <h3 style="margin:0">Grid</h3>
+          <div class="row"><span class="dim">Filter:</span><input class="grow" placeholder="cars"></div>
+          <ul class="track" id="grid-list"></ul>
+          <div class="row"><button>Add opponent…</button><button class="xbtn" title="Arrange way · Car variety limit · Pick skins sequentially · Avoid cars without skin numbers · Use skins' names">⋯</button></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- BOTTOM ROW (:1003), right-aligned: presets, Share link, (Fix car, only with repair suggestions), Go! -->
+    <div class="qd-foot">
+      <select title="Quick Drive presets: save, load"><option>Preset: none</option><option>Saved: evening race</option></select>
+      <button title="Ctrl+Page Up">Share link</button>
+      <div class="ask-row"><button class="ask-main go" title="Start race (Ctrl+G): the launcher hands the race to Content Manager (acmanager://race/config, plan §3.1)">Go!</button></div>
+    </div>
+  </section>
+
+
+  <!-- ===================== BUILD ===================== -->
+  <section class="page" id="p-build" data-page="build" hidden>
+    <div class="hero reference-panel">
+      <div><span class="label">Track Builder</span><div class="big">Build a track</div></div>
+      <div class="ph"><div><b>the builder</b><small>opens here, in this window, under the same tab strip: the builder's page as it is today (app/index.html)</small></div></div>
+      <div class="row"><button class="grow" style="text-align:left">New track</button><div class="ask-row"><button class="ask-main" style="padding:7px 22px">Open the Track Builder</button></div></div>
+    </div>
+    <div class="reference-panel" style="display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px">
+      <h3 style="margin-top:4px">Recent tracks</h3>
+      <ul class="track" style="max-height:none">
+        <li class="selected">L-S1 · saved 01:12</li><li>L-S3 · saved yesterday</li><li>N2-3 · saved 12-06</li><li>TH · saved 12-05</li><li>oval · saved 12-02</li>
+      </ul>
+      <p class="dim" style="margin:0">Export to Assetto Corsa stays in the builder; a track it installs shows in Drive and in Content ▸ Tracks.</p>
+    </div>
+  </section>
+
+  <!-- ===================== PAINT (later) ===================== -->
+  <section class="page later" id="p-paint" data-page="paint" hidden>
+    <div class="reference-panel">
+      <span class="label">Paint</span><div class="big">Livery maker: later</div>
+      <div class="ph"><div><b>later</b><small>paint on the 3D car; the launcher projects it onto the texture</small></div></div>
+      <p class="dim" style="margin:0">Not built. Its place in the tab strip is kept so the home does not change shape when it arrives.</p>
+    </div>
+  </section>
+
+  <!-- ===================== TEXTURES (later) ===================== -->
+  <section class="page later" id="p-textures" data-page="textures" hidden>
+    <div class="reference-panel">
+      <span class="label">Textures</span><div class="big">Track texture maker: later</div>
+      <div class="ph"><div><b>later</b><small>road, kerb and apron textures; the apron's underside as a canvas</small></div></div>
+      <p class="dim" style="margin:0">Not built. The builder's own texture panel stays in the builder until then.</p>
+    </div>
+  </section>
+
+  <!-- ===================== MEDIA (A's map §3: Replays on the shared list page; Screenshots a tile grid) ===================== -->
+  <section class="page" id="p-media" data-page="media" hidden>
+    <div class="ld" id="replays" style="height:100%">
+      <div class="reference-panel list"><ul class="track" id="media-list"></ul>
+        <div class="status"><span id="media-count"></span><button title="Scroll to selected">⇣</button><button title="menu">⋯</button></div></div>
+      <div class="split" aria-hidden="true"></div>
+      <div class="reference-panel item">
+        <div class="tools"><button>Folder</button><button>Reload</button><button title="Quick Drive with the replay's car and track">Drive ▾</button><button>Upload &amp; share</button><div class="ask-row"><button class="ask-main">Play</button></div><button>Rename</button><button>Delete</button></div>
+        <div><span class="label" id="media-kind">Replay</span><div class="big" id="media-title"></div></div>
+        <div class="body">
+          <div><div class="ph"><div><b>car: skin preview</b><small>placeholder</small></div></div></div>
+          <div><div class="ph" style="min-height:120px"><div><b>track: preview and outline</b><small>placeholder</small></div></div>
+            <dl class="kv" id="media-kv" style="margin-top:10px"></dl></div>
+        </div>
+      </div>
+    </div>
+    <div class="shots" id="shots" hidden style="height:100%"></div>
+  </section>
+
+  <!-- ===================== CONTENT (A's map §3: the shared list page; a car's and a track's page) ===================== -->
+  <section class="page ld" id="p-content" data-page="content" hidden>
+    <div class="reference-panel list"><ul class="track" id="content-list"></ul>
+      <div class="status"><span id="content-count"></span><label id="show-all-wrap" title="T-180 only by default; on, every installed one"><input type="checkbox" id="show-all"> show all</label><button title="Scroll to selected">⇣</button><button title="Save all (Ctrl+Shift+S)">Save all</button><button title="Create new">+</button><button title="menu">⋯</button></div></div>
+    <div class="split" aria-hidden="true"></div>
+    <div class="reference-panel item">
+      <div class="tools" id="content-tools"></div>
+      <div><span class="label" id="content-kind">Car</span><div class="big" id="content-title"></div></div>
+      <div class="body" id="content-body"></div>
+    </div>
+  </section>
+
+  <!-- ===================== SETTINGS ▸ T-180 HUB (the hub's own settings, where CM has its own "Content Manager" page) ===================== -->
+  <section class="page" id="p-settings" data-page="settings" hidden>
+    <div class="reference-panel set-body">
+      <section>
+        <h3 style="margin-top:4px">Look</h3>
+        <p class="dim" style="margin:0 0 8px">The Track Builder's own looks, read from its theme files; the hub and the builder share one choice.</p>
+        <div class="swatches" id="swatches"></div>
+        <div class="picker"><span class="dim">Music picks the look</span><label><input type="checkbox"> a melody's look at each start (the builder's "music" choice)</label></div>
+        <h3>Sound</h3>
+        <div class="picker"><span class="dim">Volume</span><input type="range" min="0" max="100" value="60"></div>
+        <h3>Content Manager</h3>
+        <div class="picker"><span class="dim">State</span><span class="val">installed · found</span></div>
+        <div class="picker"><span class="dim">Its own settings</span><span><button title="CM's own app settings stay CM's (linked)">Open in Content Manager</button></span></div>
+        <h3>Custom Shaders Patch</h3>
+        <div class="picker"><span class="dim">Its settings</span><span><button title="CSP stays in CM (his 01:41: not CSP)">Open in Content Manager</button></span></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ===================== SETTINGS ▸ ASSETTO CORSA (CM's AC-settings pages, brief :37-42; no CSP) ===================== -->
+  <section class="page" id="p-acset" data-page="acset" hidden>
+    <div class="reference-panel acnav"><ul class="track" id="acnav"></ul></div>
+    <div class="reference-panel acbody">
+      <div class="profile row"><span class="label">Profile</span><select id="ac-prof"></select><button>Save as…</button><button>Delete</button><span class="where" id="ac-where"></span></div>
+      <div><span class="label">Assetto Corsa</span><div class="big" id="ac-title"></div></div>
+      <div class="acfields" id="ac-fields"></div>
+    </div>
+  </section>
+
+  <!-- ===================== A PAGE THIS MOCK NAMES BUT DOES NOT DRAW ===================== -->
+  <section class="page stub" id="p-stub" data-page="stub" hidden>
+    <div class="reference-panel">
+      <span class="label" id="stub-path"></span><div class="big" id="stub-title"></div>
+      <div class="ph"><div><b>CM's page</b><small id="stub-note"></small></div></div>
+      <p class="dim" style="margin:0">Its place in the navigation is CM's (A's map §1); the page itself is not drawn in this mock.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+'use strict';
+// THE LOOK SWITCH: applyTheme and LOOKS from t180-track-builder app/lib/theme.js at ea93c66, copied.
+const THEMES = Object.freeze(['aqua', 'skyline', 'glass', 'aurora']);
+const NIGHT = Object.freeze({ 'skyline-night': 'skyline' });
+const LOOKS = Object.freeze([...THEMES, ...Object.keys(NIGHT)]);
+function applyTheme(doc, melody) {
+  const root = doc && doc.documentElement;
+  if (!root) throw new Error('theme: applyTheme needs a document');
+  if (typeof melody === 'string' && LOOKS.includes(melody)) { root.setAttribute('data-theme', melody); return melody; }
+  root.removeAttribute('data-theme');
+  return 'sigil';
+}
+// the mock's own from here on
+const NAMES = { sigil: 'Sigil', aqua: 'Aqua', skyline: 'Skyline', 'skyline-night': 'Skyline Night', glass: 'Glass', aurora: 'Aurora' };
+const SWATCH = { sigil: ['#060606', '#b9a8ff'], aqua: ['#022a35', '#3fe0f5'], skyline: ['#eef6ff', '#0757b3'], 'skyline-night': ['#08142c', '#7cc8ff'], glass: ['#06111b', '#8fe6ff'], aurora: ['#04050d', '#6ff5c0'] };
+const ORDER = ['sigil', 'aqua', 'skyline', 'skyline-night', 'glass', 'aurora'];
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const lookMenu = $('#look .more-menu'), sw = $('#swatches');
+function setLook(look) {
+  const shown = applyTheme(document, look);
+  $$('.menu-row', lookMenu).forEach((b) => b.setAttribute('aria-checked', String(b.dataset.look === shown)));
+  $$('button', sw).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.look === shown)));
+  const u = new URL(location.href); u.searchParams.set('look', shown); history.replaceState(null, '', u);
+}
+for (const l of ORDER) {
+  const b = document.createElement('button'); b.className = 'menu-row'; b.setAttribute('role', 'menuitemradio'); b.dataset.look = l; b.textContent = NAMES[l];
+  b.onclick = () => { setLook(l); $('#look').open = false; }; lookMenu.append(b);
+  const s = document.createElement('button'); s.dataset.look = l; s.innerHTML = `<i style="background:linear-gradient(135deg, ${SWATCH[l][0]} 55%, ${SWATCH[l][1]} 55%)"></i>${NAMES[l]}`;
+  s.onclick = () => setLook(l); sw.append(s);
+}
+
+// THE NAVIGATION (addendum 1, his 01:42 "copy the whole structure of content manager even down to the settings"): CM's title groups in CM's
+// order (A's map §1, MainWindow.xaml TitleLinks :723-934), each with its second row (MenuLinkGroups :541-721): the group's link groups, then
+// the chosen link group's links. The T-180 tools sit after them. A tab is a menu name; the chosen one is held open (each look's open-menu style)
+const NAV = [
+  { id: 'drive', title: 'Drive', groups: [
+    { name: 'Single', links: ['Quick', 'Career', 'Championships'] },
+    { name: 'Challenges', filter: true, links: ['Hotlaps', 'Races', 'Drift', 'Drag', 'Time Attack', 'Rarest to be won', 'Not passed yet', 'Something to improve'] },
+    { name: 'Live', links: ['Grid Finder', 'RSR', 'SRS', 'World Sim Series', 'Configure'] },
+    { name: 'Online', filter: true, links: ['Kunos'] }] },
+  { id: 'laptimes', title: 'Lap Times', groups: [{ name: 'Recent', filter: true }, { name: 'Table', filter: true }, { name: 'Sources', filter: true }] },
+  { id: 'results', title: 'Results', groups: [{ name: 'Results' }, { name: 'Stats', filter: true, links: ['Kunos cars only', 'Kunos cars & tracks only', 'Mods only', 'Most used', 'Top Speed'] }] },
+  { id: 'media', title: 'Media', start: 'Replays', groups: [{ name: 'Screenshots' }, { name: 'Replays', filter: true }] },
+  { id: 'content', title: 'Content', note: 'T-180 only: cars by t180 in the id; tracks by the builder\'s stamp or the pin list', groups: [
+    { name: 'Cars', filter: true }, { name: 'Tracks', filter: true },
+    { name: 'Miscellaneous', links: ['Python Apps', 'Lua Apps', 'Driver models', 'Fonts', 'PP filters', 'Showrooms', 'User championships', 'Weather'], off: ['User championships'] },
+    { name: 'Mods' }, { name: 'Tools', links: ['Collector tools', 'Creator tools'] }, { name: 'Get new mods', links: ['Manage Sources'] }] },
+  { id: 'downloads', title: 'Downloads', off: 'CM shows it only when "Get new mods" is moved here', groups: [{ name: 'Downloads & Installations' }] },
+  { id: 'server', title: 'Server', off: 'off by default in CM, and its title link disabled', groups: [{ name: 'Presets' }, { name: 'Banned drivers' }] },
+  { id: 'settings', title: 'Settings', start: 'Settings', note: 'Custom Shaders Patch stays in Content Manager', groups: [{ name: 'Settings', filter: true, links: ['T-180 HUB', 'Assetto Corsa'] }] },
+  { id: 'about', title: 'About', groups: [{ name: 'About' }, { name: 'Release notes' }, { name: 'Important tips' }, { name: 'Everything about filtering' }] },
+  { id: 'build', title: 'Build', t180: true, groups: [{ name: 'Track Builder' }] },
+  { id: 'paint', title: 'Paint', t180: true, groups: [], note: 'later' },
+  { id: 'textures', title: 'Textures', t180: true, groups: [], note: 'later' },
+];
+const navEl = $('header .tabs'), t180El = document.createElement('span'); t180El.className = 't180';
+for (const g of NAV) {
+  const d = document.createElement('details'); d.className = `more${g.off ? ' off' : ''}`; d.dataset.tab = g.id;
+  const s = document.createElement('summary'); s.setAttribute('role', 'tab'); s.textContent = g.title; if (g.off) s.title = g.off;
+  s.addEventListener('click', (e) => { e.preventDefault(); if (!g.off) go(g.id); });
+  d.append(s); (g.t180 ? t180El : navEl).append(d);
+}
+navEl.append(t180El);
+let showAll = false;
+// which page a place opens: the pages this mock draws, else a named stub
+function pageFor(tab, group, link) {
+  if (tab === 'drive' && link === 'Quick') return ['drive'];
+  if (tab === 'media') return ['media', group];
+  if (tab === 'content' && (group === 'Cars' || group === 'Tracks')) return ['content', group];
+  if (tab === 'content' && group === 'Miscellaneous' && link !== 'User championships') return ['content', link];
+  if (tab === 'settings') return [link === 'Assetto Corsa' ? 'acset' : 'settings'];
+  if (tab === 'build' || tab === 'paint' || tab === 'textures') return [tab];
+  return ['stub'];
+}
+function go(tab, groupName, linkName) {
+  const g = NAV.find((x) => x.id === tab && !x.off) || NAV[0]; tab = g.id;
+  const group = g.groups.find((x) => x.name === groupName) || g.groups.find((x) => x.name === g.start) || g.groups[0];
+  const link = group && group.links ? (group.links.includes(linkName) ? linkName : group.links[0]) : null;
+  $$('header .tabs details').forEach((d) => { d.open = d.dataset.tab === tab; d.querySelector('summary').setAttribute('aria-selected', String(d.open)); });
+  // the second row
+  const strip = $('#subtabs'); strip.textContent = '';
+  for (const lg of g.groups) {
+    const d = document.createElement('details'); d.className = 'more'; d.open = lg === group;
+    const s = document.createElement('summary'); s.textContent = lg.name; s.onclick = (e) => { e.preventDefault(); go(tab, lg.name); }; d.append(s); strip.append(d);
+  }
+  // then the chosen link group's links, after every group's name
+  if (group && group.links) {
+    const sep = document.createElement('span'); sep.className = 'sep'; sep.textContent = '›'; strip.append(sep);
+    for (const l of group.links) {
+      const off = (group.off || []).includes(l);
+      const ld = document.createElement('details'); ld.className = `more lnk${off ? ' off' : ''}`; ld.open = l === link;
+      const ls = document.createElement('summary'); ls.textContent = l; if (off) ls.title = 'disabled in CM';
+      ls.onclick = (e) => { e.preventDefault(); if (!off) go(tab, group.name, l); }; ld.append(ls); strip.append(ld);
+    }
+  }
+  if (g.note && !(tab === 'content' && !['Cars', 'Tracks'].includes(group.name))) { const n = document.createElement('span'); n.className = 'note'; n.textContent = g.note; strip.append(n); }
+  if (group && group.filter) { const f = document.createElement('input'); f.className = 'filter'; f.placeholder = 'filter'; f.setAttribute('aria-label', 'filter'); strip.append(f); }
+  // the page
+  const [page, kind] = pageFor(tab, group && group.name, link);
+  $$('.page').forEach((p) => { p.hidden = p.dataset.page !== page; });
+  if (page === 'media') fillMedia(kind);
+  if (page === 'content') fillContent(kind);
+  if (page === 'acset') showAc(acPage);
+  if (page === 'stub') {
+    $('#stub-path').textContent = [g.title, group && group.name, link].filter(Boolean).join(' › ');
+    $('#stub-title').textContent = link || (group && group.name) || g.title;
+    $('#stub-note').textContent = 'not drawn in this mock';
+  }
+  history.replaceState(null, '', `${location.pathname}${location.search}#${[tab, group && group.name, link].filter(Boolean).map(encodeURIComponent).join('/')}`);
+}
+const showTab = (tab) => go(tab);
+
+// QUICK DRIVE's modes: each page's controls in CM's source order (A's map §2, "Each mode page"). Three tabs always shown, the rest in a drop-down
+// at the end of the strip (QuickDrive.xaml:996-998, :73). A control: [label, kind, ...]; kinds: check, select, slide (min, max, value, unit), dual, num
+const STRENGTH = ['Opponents strength', 'dual', 88, 98, '%'], AGGR = ['Opponents aggression', 'dual', 10, 35, '%'];
+const PEN = ['Penalties', 'check', true], JUMP = ['Penalty for jump start', 'select', ['Drive-through', 'Teleport to pits', 'Off']];
+const GRIDT = ['Grid type:', 'select', ['Same car', 'Random ▸', 'Custom', 'Presets']], OPP = ['Opponents', 'num', 9, 'Limited by number of pits available'];
+const START = ['Start from:', 'select', ['(CM’s start types; not read)']];
+const BALLAST = ['Ballast', 'slide', 0, 200, 0, ' kg'], RESTR = ['Restrictor', 'slide', 0, 100, 0, '%'];
+const MODES = {
+  Practice: { grid: false, rows: [PEN, START, BALLAST, RESTR] },
+  Hotlap: { grid: false, rows: [PEN, ['Ghost car', 'check', true], ['Do not record ghost car', 'check', false], BALLAST, RESTR, ['Ghost car advantage', 'slide', 0, 5, 0, ' s']] },
+  Race: { grid: true, rows: [['Race duration', 'slide', 1, 120, 10, ' laps'], STRENGTH, AGGR, PEN, JUMP, GRIDT, OPP, ['Starting position', 'select', ['Random', 'Last', 'First', '5th']]] },
+  'Track Day': { grid: true, rows: [STRENGTH, AGGR, PEN, GRIDT, OPP, ['Speed limit for opponents', 'slide', 0, 200, 0, ' km/h']] },
+  Weekend: { grid: true, rows: [['Race duration', 'slide', 1, 120, 10, ' laps'], STRENGTH, AGGR, PEN, GRIDT, OPP, JUMP, ['Practice', 'slide', 0, 90, 30, ' min'], ['Qualification', 'slide', 5, 90, 15, ' min']] },
+  Drift: { grid: false, rows: [PEN, START, BALLAST, RESTR] },
+  'Drag Race': { grid: true, rows: [['Total rounds', 'slide', 1, 20, 3, ''], GRIDT, PEN, ['AI level', 'slide', 70, 100, 95, '%']] },
+  'Time Attack': { grid: false, rows: [PEN, BALLAST, RESTR] },
+};
+const TABBED = ['Practice', 'Hotlap', 'Race'], MORE = ['Track Day', 'Weekend', 'Drift', 'Drag Race', 'Time Attack'];
+function control(row) {
+  const [label, kind] = row, el = document.createElement('span');
+  if (kind === 'check') { el.innerHTML = `<label class="check"><input type="checkbox"${row[2] ? ' checked' : ''}> on</label>`; return el; }
+  if (kind === 'select') { const s = document.createElement('select'); row[2].forEach((o) => s.append(new Option(o))); return s; }
+  if (kind === 'num') { const i = document.createElement('input'); i.type = 'number'; i.value = row[2]; i.title = row[3]; return i; }
+  if (kind === 'dual') {
+    const [lo, hi, u] = [row[2], row[3], row[4]];
+    el.className = 'dual'; el.innerHTML = `<span class="bar"><i style="left:${lo}%;width:${hi - lo}%"></i><b style="left:${lo}%"></b><b style="left:${hi}%"></b></span><output>${lo}–${hi}${u}</output>`;
+    el.firstChild.style.display = 'block'; return el;
+  }
+  const [min, max, val, unit] = row.slice(2);
+  el.className = 'slide'; el.innerHTML = `<input type="range" min="${min}" max="${max}" value="${val}"><output>${val}${unit}</output>`;
+  const r = el.querySelector('input'), o = el.querySelector('output'); r.oninput = () => { o.textContent = `${r.value}${unit}`; };
+  return el;
+}
+function showMode(name) {
+  const m = MODES[name], page = $('#mpage'); page.textContent = '';
+  for (const row of m.rows) { const l = document.createElement('span'); l.textContent = row[0]; page.append(l, control(row)); }
+  $('#gridcol').hidden = !m.grid; $('#mbody').classList.toggle('solo', !m.grid);
+  const strip = $('#mtabs'); strip.textContent = '';
+  for (const t of TABBED) {
+    const d = document.createElement('details'); d.className = 'more'; d.open = t === name;
+    const s = document.createElement('summary'); s.textContent = t; s.onclick = (e) => { e.preventDefault(); showMode(t); }; d.append(s); strip.append(d);
+  }
+  const all = document.createElement('details'); all.className = 'more all'; if (MORE.includes(name)) all.open = false;
+  const head = document.createElement('summary'); head.textContent = MORE.includes(name) ? `${name} ▾` : 'More modes ▾';
+  if (MORE.includes(name)) head.style.borderColor = 'var(--accent)';
+  const menu = document.createElement('div'); menu.className = 'more-menu';
+  for (const t of MORE) { const b = document.createElement('button'); b.className = 'menu-row'; b.textContent = t; b.setAttribute('aria-checked', String(t === name)); b.onclick = () => showMode(t); menu.append(b); }
+  all.append(head, menu); strip.append(all);
+  const hint = document.createElement('span'); hint.className = 'pin-hint'; hint.textContent = 'a mode from the list can be pinned as a tab'; strip.append(hint);
+}
+const GRID = ['Car A', 'Car B', 'Car C', 'Car D'];
+for (const c of GRID) { const li = document.createElement('li'); li.innerHTML = `<span>${c}</span><input type="number" value="1" title="Random chance multiplier">`; $('#grid-list').append(li); }
+showMode('Race');
+// the conditions' readouts
+$$('input[type="range"][data-out]').forEach((r) => {
+  const out = document.getElementById(r.dataset.to);
+  const show = () => {
+    const v = Number(r.value);
+    out.textContent = r.dataset.out === 'time' ? `${String(Math.floor(v / 60)).padStart(2, '0')}:${String(v % 60).padStart(2, '0')}` : `${v} °C`;
+  };
+  r.addEventListener('input', show); show();
+});
+
+// MEDIA and CONTENT (A's map §3): names-only rows, the item's page beside them; placeholders: labels, never names
+const TRACKS = ['L-S1', 'L-S2', 'L-S3', 'L-S4', 'N2-3', 'TH', 'F1', '2b', 'oval'];
+function kvInto(kvEl, pairs) {
+  kvEl.textContent = '';
+  for (const [k, v] of pairs) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; kvEl.append(dt, dd); }
+}
+function list(el, rows, pick, onDouble) {
+  el.textContent = '';
+  let first = true;
+  for (const r of rows) {
+    const li = document.createElement('li');
+    if (r.group) { li.className = 'grp'; li.textContent = r.group; el.append(li); continue; }
+    li.innerHTML = `<span class="nm"></span>${r.isNew ? '<span class="new" title="new"></span>' : ''}<span class="marks">${r.fav ? '★' : ''}</span>${r.mark ? `<span class="marks kind" title="let in by: ${r.mark === 't180' ? 't180 in the id' : r.mark === 'pin' ? 'the pin list' : 'the builder\'s export stamp'}">${r.mark}</span>` : ''}`;
+    if (r.other) li.classList.add('other');
+    li.querySelector('.nm').textContent = r.name;
+    if (first) { li.classList.add('selected'); pick(r); first = false; }
+    li.onclick = () => { $$('li', el).forEach((x) => x.classList.toggle('selected', x === li)); pick(r); };
+    if (onDouble) li.ondblclick = () => onDouble(r);
+    el.append(li);
+  }
+}
+function fillMedia(kind) {
+  const rep = kind === 'Replays';
+  $('#replays').hidden = !rep; $('#shots').hidden = rep;
+  if (!rep) {   // Screenshots: tiles 192×108, the file name on a dark strip (ScreenshotsListPage.xaml:11-28)
+    const g = $('#shots'); g.textContent = '';
+    for (let i = 0; i < 14; i++) {
+      const t = document.createElement('div'); t.className = 'tile'; t.title = `Name, Date and Size`;
+      t.innerHTML = `<div class="ph"><div><b>shot</b></div></div><span>screenshot_${String(i + 1).padStart(3, '0')} · ${TRACKS[i % TRACKS.length]}</span>`;
+      g.append(t);
+    }
+    return;
+  }
+  // Replays: grouped by category, "Autosave" for the auto-saved (ReplaysListPage.xaml.cs:38-50)
+  const rows = [{ group: 'Saved' }, ...TRACKS.slice(0, 4).map((t, i) => ({ name: `Replay ${i + 1} · ${t}`, t, i, fav: i === 0 })),
+    { group: 'Autosave' }, ...TRACKS.slice(4, 7).map((t, i) => ({ name: `Autosave ${i + 1} · ${t}`, t, i: i + 4, isNew: i === 0 }))];
+  $('#media-count').textContent = '7 replays · placeholders';
+  list($('#media-list'), rows, (r) => {
+    $('#media-title').textContent = r.name;
+    kvInto($('#media-kv'), [['Category', r.name.startsWith('Autosave') ? 'Autosave' : 'Saved'], ['Rating', '★★★☆☆'], ['Car', 'Car A'], ['Track', r.t], ['Date', `12-0${(r.i % 8) + 1}`], ['Size', `${18 + 3 * r.i} MB`]]);
+  });
+}
+const TOOLS = {
+  Cars: ['Folder', 'Reload', 'Showroom ▾', 'Drive ▾', 'Skins', 'Setups', 'Disable', 'Save', 'Delete'],
+  Tracks: ['Folder', 'Reload', 'Drive ▾', 'Open in Track Builder', 'Skins', 'Disable', 'Save', 'Delete'],
+  other: ['Folder', 'Reload', 'Disable', 'Save', 'Delete'],
+};
+function fillContent(kind) {
+  const one = { Cars: 'Car', Tracks: 'Track', Showrooms: 'Showroom', Weather: 'Weather', 'PP filters': 'PP filter', Fonts: 'Font', 'Driver models': 'Driver model', 'Python Apps': 'Python app', 'Lua Apps': 'Lua app' }[kind] || kind;
+  // T-180 ONLY (his 01:37; brief :32-35): cars by t180 in the id; tracks by the builder's export stamp or the pin list (an id test alone misses TH).
+  // "show all" adds the rest, dimmed. The marks say which test let a row in; all rows are placeholders, labels only
+  const t180 = kind === 'Cars' || kind === 'Tracks';
+  let rows = kind === 'Tracks'
+    ? TRACKS.map((t, i) => ({ name: t, i, fav: i === 1, isNew: i === 5, mark: t === 'TH' ? 'pin' : 'stamp' }))
+    : t180 ? ['A', 'B', 'C', 'D', 'E', 'F', 'G'].map((x, i) => ({ name: `${one} ${x}`, i, fav: i === 2, isNew: i === 6, mark: 't180' }))
+      : ['A', 'B', 'C', 'D', 'E', 'F', 'G'].map((x, i) => ({ name: `${one} ${x}`, i, fav: i === 2, isNew: i === 6 }));
+  const mine = rows.length;
+  if (t180 && showAll) rows = rows.concat([1, 2, 3, 4].map((n) => ({ name: `Other ${one.toLowerCase()} ${n}`, i: mine + n, other: true })));
+  $('#show-all-wrap').hidden = !t180;
+  $('#show-all').checked = showAll; $('#show-all').onchange = (e) => { showAll = e.target.checked; fillContent(kind); };
+  $('#content-kind').textContent = one;
+  $('#content-count').textContent = t180 ? (showAll ? `${rows.length} ${kind.toLowerCase()}, ${mine} T-180` : `${mine} T-180 ${kind.toLowerCase()}`) : `${rows.length} ${kind.toLowerCase()} · placeholders`;
+  const tools = $('#content-tools'); tools.textContent = '';
+  for (const t of TOOLS[kind] || TOOLS.other) {
+    const b = document.createElement('button'); b.textContent = t;
+    if (t === 'Drive ▾') { const w = document.createElement('div'); w.className = 'ask-row'; b.className = 'ask-main'; b.title = 'Quick Drive with it'; b.onclick = () => showTab('drive'); w.append(b); tools.append(w); continue; }
+    if (t === 'Open in Track Builder') { b.title = 'A\'s map §3, opinion: the builder sits on the track page beside Drive'; b.onclick = () => showTab('build'); }
+    tools.append(b);
+  }
+  list($('#content-list'), rows, (r) => {
+    $('#content-title').textContent = r.name;
+    const body = $('#content-body');
+    if (kind === 'Cars') {
+      body.innerHTML = `<div><div class="ph"><div><b>skin preview</b><small>placeholder</small></div></div><div class="swatchrow"><i></i><i></i><i></i><i></i><i></i></div></div><dl class="kv"></dl>`;
+      kvInto($('dl', body), [['Brand', 'placeholder'], ['Country', 'placeholder'], ['Class', 'placeholder'], ['Year', String(2020 + r.i)], ['Parent', '—'], ['Version', `1.${r.i}`], ['Specs', 'placeholder']]);
+    } else if (kind === 'Tracks') {
+      body.innerHTML = `<div><div class="outlines"><i>layout 1</i><i>layout 2</i></div><div class="ph"><div><b>preview and outline</b><small>placeholder</small></div></div></div><div><dl class="kv"></dl><h3>Best laps on this layout</h3><dl class="kv" id="laps"></dl></div>`;
+      kvInto($('dl', body), [['Country', 'placeholder'], ['City', 'placeholder'], ['Version', `1.${r.i}`], ['Made with', r.i < 6 ? 'T-180 Track Builder' : 'placeholder'], ['Notes', '—']]);
+      kvInto($('#laps', body), [['Car A', '1:38.204'], ['Car C', '1:36.911']]);
+    } else {
+      body.innerHTML = `<div class="ph"><div><b>${one.toLowerCase()} preview</b><small>placeholder</small></div></div><dl class="kv"></dl>`;
+      kvInto($('dl', body), [['Author', 'placeholder'], ['Version', `1.${r.i}`], ['Description', 'placeholder']]);
+    }
+  }, (kind === 'Cars' || kind === 'Tracks') ? (r) => { showTab('drive'); if (kind === 'Tracks') $$('.cell .ph .name')[1].textContent = r.name; else $$('.cell .ph .name')[0].textContent = r.name; } : null);
+}
+// SETTINGS ▸ ASSETTO CORSA: CM's AC-settings pages (brief :37-42; AcManager/Pages/AcSettings/), no CSP. Each page draws a profile picker like CM's;
+// where each profile kind lives is the brief's (:40-42), and the mock only draws the picker. The FIELDS are inferred from AC's own options:
+// CM's pages were not read for this mock, so each list is a stand-in until a map of AcSettings/*.xaml gives the order
+const VIDEO_PRESET = { kind: 'Video Settings', where: 'CM preset (.cmpreset) in CM\'s Presets › Video Settings; AC and CM share cfg › video.ini' };
+const AC = [
+  { page: 'Video', prof: VIDEO_PRESET, cols: [
+    ['Display', ['Resolution', 'select', ['2560 × 1440, 165 Hz', '1920 × 1080, 60 Hz']], ['Screen mode', 'select', ['Fullscreen', 'Windowed', 'Triple screens', 'VR']], ['Vertical sync', 'check', false], ['Frame limit', 'num', 0], ['Anti-aliasing', 'select', ['4×', '2×', '8×', 'Off']], ['Anisotropic filtering', 'select', ['16×', '8×', '4×', 'Off']]],
+    ['Quality', ['Shadow resolution', 'select', ['4096', '2048', '1024']], ['World detail', 'select', ['Maximum', 'High', 'Medium', 'Low']], ['Smoke', 'select', ['Maximum', 'High', 'Off']], ['Reflections resolution', 'select', ['High', 'Medium', 'Low']], ['Reflections frequency', 'select', ['Every frame', 'Six faces', 'One face', 'Static']], ['Mirror resolution', 'select', ['1024', '512']]],
+    ['Post-processing', ['Enabled', 'check', true], ['Quality', 'select', ['High', 'Medium', 'Low']], ['Filter', 'select', ['default']], ['Glare', 'select', ['High', 'Low', 'Off']], ['Depth of field', 'select', ['High', 'Low', 'Off']], ['Motion blur', 'slide', 0, 12, 0, ''], ['Sunrays', 'check', true]]] },
+  { page: 'Audio', prof: { kind: 'Audio Settings', where: 'CM preset (.cmpreset) in CM\'s Presets › Audio Settings; shared cfg › audio.ini' }, cols: [
+    ['Levels', ['Master', 'slide', 0, 100, 80, '%'], ['Engine', 'slide', 0, 100, 100, '%'], ['Tyres', 'slide', 0, 100, 70, '%'], ['Brakes', 'slide', 0, 100, 60, '%'], ['Surfaces', 'slide', 0, 100, 60, '%'], ['Wind', 'slide', 0, 100, 40, '%'], ['Opponents', 'slide', 0, 100, 70, '%'], ['Interface', 'slide', 0, 100, 50, '%']],
+    ['Output', ['Latency', 'select', ['Normal', 'Low', 'Ultra low']], ['Skid feedback', 'slide', 0, 100, 50, '%']]] },
+  { page: 'Controls', group: true },
+  { page: 'Wheel', sub: true, prof: { kind: 'controls', where: 'AC\'s own saved setup (.ini) in cfg › controllers › savedsetups, shared by AC and CM' }, cols: [
+    ['Device', ['Wheel', 'select', ['Wheel 1 (placeholder)']], ['Steer axis', 'bind', 'turn the wheel'], ['Steering lock', 'slide', 180, 1080, 900, '°'], ['Steer gamma', 'slide', 100, 300, 100, '%'], ['Steer filter', 'slide', 0, 100, 0, '%'], ['Speed sensitivity', 'slide', 0, 100, 0, '%']],
+    ['Force feedback', ['Gain', 'slide', 0, 200, 80, '%'], ['Filter', 'slide', 0, 100, 0, '%'], ['Minimum force', 'slide', 0, 50, 3, '%'], ['Kerb effects', 'slide', 0, 100, 20, '%'], ['Road effects', 'slide', 0, 100, 30, '%'], ['Slip effects', 'slide', 0, 100, 0, '%'], ['Enhanced understeer', 'check', false]],
+    ['Buttons', ['Gear up', 'bind', 'not set'], ['Gear down', 'bind', 'not set'], ['Handbrake', 'bind', 'not set'], ['Look left', 'bind', 'not set'], ['Look right', 'bind', 'not set']]] },
+  { page: 'Keyboard', sub: true, prof: { kind: 'controls', where: 'AC\'s own saved setup (.ini) in cfg › controllers › savedsetups' }, cols: [
+    ['Steering', ['Steering speed', 'slide', 0, 100, 50, '%'], ['Steering gamma', 'slide', 100, 300, 150, '%'], ['Opposite lock speed', 'slide', 0, 300, 200, '%'], ['Mouse steering', 'check', false]],
+    ['Keys', ['Throttle', 'bind', 'Up'], ['Brake', 'bind', 'Down'], ['Gear up', 'bind', 'A'], ['Gear down', 'bind', 'Z']]] },
+  { page: 'Controller', sub: true, prof: { kind: 'controls', where: 'AC\'s own saved setup (.ini) in cfg › controllers › savedsetups' }, cols: [
+    ['Steering', ['Speed sensitivity', 'slide', 0, 100, 10, '%'], ['Steering speed', 'slide', 0, 100, 60, '%'], ['Steering deadzone', 'slide', 0, 50, 0, '%'], ['Steering gamma', 'slide', 100, 300, 200, '%']],
+    ['Feedback', ['Rumble effects', 'slide', 0, 100, 60, '%'], ['Controller', 'select', ['Controller 1 (placeholder)']]]] },
+  { page: 'General', prof: null, cols: [
+    ['Driving', ['Units', 'select', ['Metric', 'Imperial']], ['Ghost car', 'check', false], ['Show driver names', 'check', true]],
+    ['Session', ['Replay quality', 'select', ['High', 'Normal', 'Low']], ['Max. replay length', 'slide', 1, 60, 10, ' min']]] },
+  { page: 'System', prof: null, cols: [
+    ['Simulation', ['Allow free camera', 'check', false], ['Developer apps', 'check', false], ['Logging', 'check', false]],
+    ['Hardware', ['Process priority', 'select', ['Normal', 'High']]]] },
+  { page: 'View', prof: null, cols: [
+    ['Cockpit', ['Field of view', 'slide', 30, 90, 56, '°'], ['Head movement', 'slide', 0, 100, 35, '%'], ['Lock to horizon', 'check', false], ['Hide arms', 'check', false], ['Hide steering wheel', 'check', false]],
+    ['Mirrors', ['Virtual mirror', 'select', ['On', 'Off']], ['Mirror field of view', 'slide', 5, 30, 10, '°']]] },
+  { page: 'Chase camera', prof: null, cols: [
+    ['Camera 1', ['Distance', 'slide', 1, 10, 4, ' m'], ['Height', 'slide', 0, 4, 1, ' m'], ['Pitch', 'slide', -20, 20, 4, '°']],
+    ['Camera 2', ['Distance', 'slide', 1, 10, 6, ' m'], ['Height', 'slide', 0, 4, 2, ' m'], ['Pitch', 'slide', -20, 20, 6, '°']]] },
+];
+let acPage = 'Video';
+function acControl(row) {
+  if (row[1] === 'bind') { const b = document.createElement('span'); b.className = 'bind'; b.textContent = row[2]; return b; }
+  return control(row);
+}
+function showAc(name) {
+  acPage = name;
+  const nav = $('#acnav'); nav.textContent = '';
+  for (const p of AC) {
+    const li = document.createElement('li'); li.textContent = p.page; if (p.sub) li.classList.add('sub');
+    if (p.page === name) li.classList.add('selected');
+    li.onclick = () => showAc(p.group ? 'Wheel' : p.page); nav.append(li);
+  }
+  const p = AC.find((x) => x.page === name);
+  $('#ac-title').textContent = p.sub ? `Controls › ${p.page}` : p.page;
+  const prof = $('#ac-prof'); prof.textContent = '';
+  const where = $('#ac-where');
+  if (p.prof && p.prof.kind === 'controls') { ['Saved setup 1', 'Saved setup 2', 'New…'].forEach((o) => prof.append(new Option(o))); }
+  else if (p.prof) { ['Current', 'Preset 1', 'New…'].forEach((o) => prof.append(new Option(o))); }
+  else { ['Current', 'New…'].forEach((o) => prof.append(new Option(o))); }
+  where.textContent = p.prof ? p.prof.where : 'where this page\'s profiles live is not named in the brief (:39-42): to be read';
+  const f = $('#ac-fields'); f.textContent = '';
+  for (const [head, ...rows] of p.cols) {
+    let col = f.lastElementChild;
+    if (!col || col.childElementCount > 16 || f.childElementCount < 2) { col = document.createElement('div'); col.className = 'col'; f.append(col); }
+    const h = document.createElement('h3'); h.textContent = head; col.append(h);
+    for (const row of rows) { const l = document.createElement('span'); l.textContent = row[0]; col.append(l, acControl(row)); }
+  }
+}
+
+// start: ?look=<look> and #<tab> or #<tab>/<sub-tab>
+// start: ?look=<look> and #<tab>[/<link group>[/<link>[/<AC page>]]]
+setLook(new URL(location.href).searchParams.get('look') || 'sigil');
+const startAt = (location.hash || '#drive').slice(1).split('/').map(decodeURIComponent); if (startAt[3]) acPage = startAt[3]; go(startAt[0], startAt[1], startAt[2]);
+</script>
+</body>
+</html>
