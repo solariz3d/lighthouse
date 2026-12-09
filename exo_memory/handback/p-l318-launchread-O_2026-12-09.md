@@ -257,3 +257,26 @@ Appended to `exo_memory/map/O.md` in this commit.
   - `C:\consonance-scratch\o-d707\` (actools, the worktree `wt` with the probe edit, `target`, `probe\`);
   - `probe\cm_race.ini.copy` holds a stale [REMOTE] block, so it stays in scratch.
 - To remove the worktree: `git -C C:\Users\nname\Downloads\t180-fresh worktree remove --force C:\consonance-scratch\o-d707\wt`.
+
+## D707 landing: the notes batch, merged and HELD at the key scan (pane O, D)
+
+Ordered 19:18:45Z: land the lighthouse notes batch, merge origin/main, run the checks, push. TIER: prove it.
+
+- Merge: `git fetch origin` brought 3 commits (37f4f0e31, f0f26d085, 61d254f85), all under exo_memory.
+  - checked: incoming paths against `git status --short` → 0 dirty files, 0 under dirty directories, 0 paths changed on both sides.
+  - Merged as 21d5c9781 (parents e8874d0b0, 37f4f0e31). checked: `git rev-list --left-right --count origin/main...HEAD` → 0 23; dirty count still 61, none touched.
+- The work check: `git diff --stat origin/main...HEAD -- . ':!exo_memory' | wc -l` → 0.
+- fungi_samurai grep over the 555 added lines → 0; over the 26 range paths → 0.
+- The four-name grep over the added lines → **1**: one line of `exo_memory/librarian/2026-12-09.laptop.md` (the 10:09 "D current" entry) names [TH]'s 13 night files.
+  - checked: `git log -S night_optimized origin/main..HEAD -- <that file>` → added by 167dd8fb0, the librarian's "current on L's 12-09 handoff".
+  - For scale, not as an excuse: `git grep -c` on origin/main finds that name in 317 files under exo_memory already, 7 of them in exo_memory/librarian. This push would still add a new one.
+- keyscan.js over the added lines → **{"T1":1}**, joined form {"T1":1}; split per file, the one hit is the same note; every other file reads {}. Range paths → {}.
+- The credential scan: not run. It runs inside the push gate at push time, and no push was made.
+
+**HELD, not pushed.** The order's gate is keyscan {} and it reads {"T1":1}, as at D706 §76. The §77 fix (the librarian amending the commit) isn't available here: 167dd8fb0 has 16 of the librarian's commits on top, and rewriting them would need a rebase that the dirty tree refuses.
+Two ways forward, for the chair:
+- (a) The librarian masks that line in a new commit. The net diff then reads {}, but 167dd8fb0 still carries the name in the pushed history.
+- (b) Rewrite the 22 local commits so the name never reaches origin. That needs a clean checkout, not the Desktop one with 61 entries.
+The order's NEXT (the librarian, when the batch is on origin) doesn't apply yet, so this rings the chair.
+
+State left: lighthouse main at 21d5c9781 plus this section's commit, 0 behind and 24 ahead of origin, not pushed. Nothing stashed, reset or cleaned.
