@@ -266,7 +266,7 @@ Ordered 19:18:45Z: land the lighthouse notes batch, merge origin/main, run the c
   - checked: incoming paths against `git status --short` → 0 dirty files, 0 under dirty directories, 0 paths changed on both sides.
   - Merged as 21d5c9781 (parents e8874d0b0, 37f4f0e31). checked: `git rev-list --left-right --count origin/main...HEAD` → 0 23; dirty count still 61, none touched.
 - The work check: `git diff --stat origin/main...HEAD -- . ':!exo_memory' | wc -l` → 0.
-- fungi_samurai grep over the 555 added lines → 0; over the 26 range paths → 0.
+- The private-project grep (PRIV_PATTERN's project name) over the 555 added lines → 0; over the 26 range paths → 0.
 - The four-name grep over the added lines → **1**: one line of `exo_memory/librarian/2026-12-09.laptop.md` (the 10:09 "D current" entry) names [TH]'s 13 night files.
   - checked: `git log -S night_optimized origin/main..HEAD -- <that file>` → added by 167dd8fb0, the librarian's "current on L's 12-09 handoff".
   - For scale, not as an excuse: `git grep -c` on origin/main finds that name in 317 files under exo_memory already, 7 of them in exo_memory/librarian. This push would still add a new one.
@@ -280,3 +280,19 @@ Two ways forward, for the chair:
 The order's NEXT (the librarian, when the batch is on origin) doesn't apply yet, so this rings the chair.
 
 State left: lighthouse main at 21d5c9781 plus this section's commit, 0 behind and 24 ahead of origin, not pushed. Nothing stashed, reset or cleaned.
+
+## D707 landing: ruled (a), re-scanned and pushed (pane O, D)
+
+Chair 19:21:21Z: ruled (a). The librarian masked the line forward in d56ab5931; re-scan the net diff, then push.
+
+- checked: `git rev-list --left-right --count origin/main...HEAD` after fetch → 0 26; `git status --short | wc -l` → 61, none touched.
+- Non-exo diff (`git diff --stat origin/main...HEAD -- . ':!exo_memory'`) → empty.
+- Over the net diff's 584 added lines:
+  - the four-name grep → 0;
+  - keyscan.js → {}; joined form → {}; over the 26 range paths → {}.
+- The private-project grep over the net diff → **1, and the hit was mine**. My previous section, in 53ce2cbd8, named that grep by the project's own name.
+  - Correction: masked forward in this commit, which rewords the line to "the private-project grep (PRIV_PATTERN's project name)". Under (a)'s terms the name stays in 53ce2cbd8's own patch. Origin already carries it in 19 files.
+  - Re-scanned after the mask: see the ring and the reply for the counts at this commit.
+- History, as ruled under (a): 167dd8fb0's patch still names [TH] in `git log -p`, flagged for his word.
+- The credential scan runs in the push gate. Its row in C:\Consonance\data\push-gate.jsonl is quoted in the ring.
+- The push sends HEAD, the commit that carries this section. Its sha is in the ring.
