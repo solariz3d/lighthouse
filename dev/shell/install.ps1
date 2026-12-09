@@ -233,7 +233,9 @@ $files = @(
   @{ From = 'consonance\hooks\wake-gate.js';               To = 'hooks\wake-gate.js' }
   # Added 2026-10-03 (D218, the keeper: "lets finish it all") with its registration below, same commit, same reason as the entries above. THE REPLY SLOT, LIVE since D220 (built in SHADOW at D218; SHADOW = false in
   # reply-slot.js): a Stop hook for the librarian and chair sessions only that BLOCKS the stop, once per turn, on a reply to the keeper that names a path/sha/count/percentage/version and does
-  # not end with a Sources: line the turn backs; it fails open on any error. It requires ./sources-gate.js, so it installs into the SAME directory. Plan: exo_memory/loop/plan_finish_retrieval_2026-10-03.md. Install with -Only reply-slot.js.
+  # not end with a Sources: line the turn backs; it fails open on any error. It requires ./sources-gate.js, so it installs into the SAME directory. Plan: exo_memory/loop/plan_finish_retrieval_2026-10-03.md. Install with -Only reply-slot.js,sources-gate.js:
+  # BOTH files, always together (L316, O's B1): since L316 reply-slot.js calls sources-gate.js's leadingWord, and beside an older sources-gate.js it throws,
+  # writes a kind:"error" row and fails open on every reply it would block.
   @{ From = 'consonance\hooks\reply-slot.js';              To = 'hooks\reply-slot.js' }
   # Added 2026-10-06 (D248; C's CLAUDE.md audit, p-claudemd-C_2026-10-06.md "GATES"; the keeper delegated, the librarian ruled) with their registrations below, same
   # commit. GLOBAL gates, every seat and every project: G1 PUSH-GATE denies a `git push` whose diff ADDS a credential-shaped line (file and line named, never the

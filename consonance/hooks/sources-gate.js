@@ -146,7 +146,10 @@ function parseSources(text) {
   push();
   const items = [];
   for (const r of raw) {
-    let s = r.s.replace(/^["'*_]+|["'*_]+$/g, '').trim();
+    // L316 (class 3, the reply slot's 09:18 and 09:22 false blocks): a quote that ends a backticked item stays, unless the same kind of quote opens it (a pair around the whole item), so
+    // `grep -i 'x'` and `curl "…/details"` keep their closing quote; an item wrapped whole in one pair, and emphasis outside the backticks, still come off.
+    let s = r.quoted ? r.s.replace(/^[*_]+|[*_]+$/g, '').trim() : r.s.replace(/^["'*_]+|["'*_]+$/g, '').trim();
+    if (r.quoted) s = /^(["'])[\s\S]*\1$/.test(s) && s.length > 1 ? s.slice(1, -1).trim() : s.replace(/^["']+/, '').trim();
     if (!r.quoted) s = s.replace(/\s*\([^)]*\)\s*$/, '').trim();   // an unquoted item may carry a trailing "(lines 1-40)"; a quoted command is taken whole
     if (!/\s/.test(s)) s = s.replace(/(?<![\\/:]|^[A-Za-z]):\d+(?:-\d+)?$/, '').replace(/#L\d+(?:-L?\d+)?$/, '');   // path:123 / path#L10
     if (s) items.push(s);
@@ -407,4 +410,4 @@ function main() {
 
 if (require.main === module) { try { main(); } catch (_) { process.exit(0); } }   // fail OPEN, without exception
 
-module.exports = { DISPATCH_TOOL, redactToken, RING_TOOLS, LEDGER, SECRET_SHAPES, PRINTERS, METADATA, NON_OPENING, isPrompt, isNotificationOnly, parseSources, norm, tails, opensInSegment, turnCalls, itemMatches, lightMatch, gatesModeFrom, gatesMode, decide, readTurnEntries, scrub, GATES_REL, gatesDocFrom, gatesDoc };
+module.exports = { DISPATCH_TOOL, redactToken, RING_TOOLS, LEDGER, SECRET_SHAPES, PRINTERS, METADATA, NON_OPENING, isPrompt, isNotificationOnly, parseSources, norm, tails, leadingWord, opensInSegment, turnCalls, itemMatches, lightMatch, gatesModeFrom, gatesMode, decide, readTurnEntries, scrub, GATES_REL, gatesDocFrom, gatesDoc };
