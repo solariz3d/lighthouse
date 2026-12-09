@@ -110,3 +110,9 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
     - Leaving asks the same save | discard | cancel as the builder's closer (app/closer.js:24-25), so every mode shares one leave rule.
   - **Paint:** it has its own entry, not a button in the car picker, but it builds the SAME world as the car picker (the theme's sky and ground or the garage, the turntables, the parked cars). You paint the car where it stands. The showroom (L316) is therefore Paint's stage, built once.
   - **Textures:** take Photoshop's working model: layers panel, tool bar, history, masks, blend modes, adjustment layers. Copy the conventions and the workflow; never Adobe's code, icons, names or files.
+- **2026-12-09 03:05 (L), his words:** "is there currently a replay tab for saved replays in the hub, there should be a way to access and save replays just like the native function within content manager"
+  - Today, in L315: Media has a Replays page in the tabs, but it is a "next" panel. A's `home_media` already lists replays and their folder, with `temp` = AC's autosave (handback/p-l315-home-A_2026-12-09.md).
+  - CM's replay page, read in its source (gro-ove/actools e5e5c94, AcManager/Pages/Selected/SelectedReplayPage.xaml and .xaml.cs:263-268): Play, **Keep replay** (an autosave becomes a kept replay: its category is cleared and it is saved, so it moves out of `temp`), category change and clear, rating, Drive (the same car and track), rename and save, delete, show in Explorer, share.
+  - Keep replay matters here: AC rotates `temp`, which is how his 12-05 04:08 replay was lost tonight (librarian/2026-12-09.laptop.md, L314 B read).
+  - How CM starts a replay's playback is not read yet. Read it before the lap.
+  - Queued as its own lap after L315: Media ▸ Replays, live.
