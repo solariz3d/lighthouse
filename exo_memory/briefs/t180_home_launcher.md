@@ -93,3 +93,7 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - L315 change (addendum to C): ONE window. It starts on the hub page; Build takes that same window to the builder; a Hub slab in the builder brings it back.
     - Leaving the builder runs its unsaved-work ask (app/closer.js:24-25, 'save' | 'discard' | 'cancel') before the page changes.
   - Seamless look: a later lap restyles the builder in the hub's look (the Speed Racer tokens), so both read as one program. Order: after L315 lands, before or beside the showroom (L316); his call on which first.
+- **2026-12-09 02:57 (L), his words:** "the UI in track builder should be the target, it is better"
+  - This replaces the 01:52 direction ("more like, Speed Raceresque then we had the trackbuilder"). The hub takes the BUILDER's look (its themes, type, panels and controls), so hub and builder are one program in one look.
+  - Kept from round 2: the pruned tabs, the layout, the one-window navigation and the racing FX (his 01:58), with the FX drawn in the builder's look. The Speed Racer palette, slant and fonts yield. My reading; to confirm with him on the next render.
+  - Folded into L315 for C: style app/home from the builder's own theme tokens (app/lib/tokens.js and the builder's css), not from speed_racer_ui_direction.
