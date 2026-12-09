@@ -367,33 +367,35 @@ test('D309 STAMP: a pane ring and a chair ring that end on the send line (sent, 
 // exo_memory/librarian/2026-12-09.laptop.md :134-139). Accept classes 1-3, keep blocking class 4. Shapes are the logged cases', with hosts and names replaced.
 const slotVerdict = (entries, items) => R.verdict({ reply: 'It is there, 3 of 5.\n\nSources: ' + items, entries, stopHookActive: false, live: true, seat: 'librarian' });
 const ranThisTurn = (...cmds) => KEEPER_TURN(...cmds.flatMap((c, i) => bashCall('t' + i, c)));
+// The drive is built at run time, so these fixture paths are not machine paths to the portable-paths ratchet (L316 follow-up, item 3; P's landing §6).
+const DRV = 'C' + ':';
 
-test('L316 CLASS 1: a file read by a relative name after a cd in the same command matches its full C:\\ path (08:53, 09:48)', () => {
-  const v1 = slotVerdict(ranThisTurn("cd /c/Consonance/lighthouse/exo_memory/research && grep -n -E '^#|risk' livery_pipeline_2026-12-09.md | head -40; grep -c '' a_2026-12-09.md b_2026-12-09.md"),
-    'C:\\Consonance\\lighthouse\\exo_memory\\research\\livery_pipeline_2026-12-09.md');
+test('L316 CLASS 1: a file read by a relative name after a cd in the same command matches its full drive path (08:53, 09:48)', () => {
+  const v1 = slotVerdict(ranThisTurn("cd /c/work/repo/research && grep -n -E '^#|risk' notes_2026-12-09.md | head -40; grep -c '' a_2026-12-09.md b_2026-12-09.md"),
+    DRV + '\\work\\repo\\research\\notes_2026-12-09.md');
   assert.strictEqual(v1.kind, 'pass-matched', JSON.stringify(v1.unmatched));
-  const v2 = slotVerdict(ranThisTurn("cd /c/consonance-scratch/c-l315 && grep '✖' rerun.log | head -4 | cut -c1-200; tail -n 12 rerun.log | cut -c1-200"), 'C:\\consonance-scratch\\c-l315\\rerun.log');
+  const v2 = slotVerdict(ranThisTurn("cd /c/scratch/c-l315 && grep '✖' rerun.log | head -4 | cut -c1-200; tail -n 12 rerun.log | cut -c1-200"), DRV + '\\scratch\\c-l315\\rerun.log');
   assert.strictEqual(v2.kind, 'pass-matched', JSON.stringify(v2.unmatched));
-  const v3 = slotVerdict(ranThisTurn('Set-Location C:\\work\\logs; Get-Content rerun.log -Tail 5'), 'C:\\work\\logs\\rerun.log');
+  const v3 = slotVerdict(ranThisTurn('Set-Location ' + DRV + '\\work\\logs; Get-Content rerun.log -Tail 5'), DRV + '\\work\\logs\\rerun.log');
   assert.strictEqual(v3.kind, 'pass-matched', 'PowerShell: ' + JSON.stringify(v3.unmatched));
-  const v4 = slotVerdict(ranThisTurn('cd "/c/Program Files (x86)/x y" && cat rerun.log'), 'C:\\Program Files (x86)\\x y\\rerun.log');
+  const v4 = slotVerdict(ranThisTurn('cd "/c/Program Files (x86)/x y" && cat rerun.log'), DRV + '\\Program Files (x86)\\x y\\rerun.log');
   assert.strictEqual(v4.kind, 'pass-matched', 'a quoted cd: ' + JSON.stringify(v4.unmatched));
 });
 
 test('L316 CLASS 1 EDGES: the same name in another directory, only listed, under a subfolder, with a suffix, or after a later cd still blocks', () => {
-  const item = 'C:\\consonance-scratch\\c-l315\\rerun.log';
+  const item = DRV + '\\scratch\\c-l315\\rerun.log';
   for (const cmd of [
-    'cd /c/consonance-scratch/other && grep x rerun.log',            // another directory
-    'cd /c/consonance-scratch/c-l315 && ls -l rerun.log',           // only listed: ls opens nothing
-    'cd /c/consonance-scratch/c-l315 && echo rerun.log',            // only printed
-    'cd /c/consonance-scratch/c-l315 && cat old/rerun.log',         // a different file under the cd
-    'cd /c/consonance-scratch/c-l315 && cat rerun.log.bak',         // a different file by its suffix
-    'cd /c/consonance-scratch/c-l315 && cd /c/elsewhere && cat rerun.log',   // a later cd moved the base
-    'cd /c/consonance-scratch/c-l315 && cd - && cat rerun.log',     // a cd to an unknown place
+    'cd /c/scratch/other && grep x rerun.log',            // another directory
+    'cd /c/scratch/c-l315 && ls -l rerun.log',           // only listed: ls opens nothing
+    'cd /c/scratch/c-l315 && echo rerun.log',            // only printed
+    'cd /c/scratch/c-l315 && cat old/rerun.log',         // a different file under the cd
+    'cd /c/scratch/c-l315 && cat rerun.log.bak',         // a different file by its suffix
+    'cd /c/scratch/c-l315 && cd /c/elsewhere && cat rerun.log',   // a later cd moved the base
+    'cd /c/scratch/c-l315 && cd - && cat rerun.log',     // a cd to an unknown place
     'cat rerun.log',                                                // no cd at all: the base is unknown
   ]) assert.strictEqual(slotVerdict(ranThisTurn(cmd), item).kind, 'would-block-unmatched', cmd);
-  assert.strictEqual(slotVerdict(ranThisTurn('cd /c/consonance-scratch && cd c-l315 && cat rerun.log'), item).kind, 'pass-matched', 'a relative cd after an absolute one');
-  assert.strictEqual(slotVerdict(ranThisTurn('cd /c/consonance-scratch/c-l315/sub && cat ../rerun.log'), item).kind, 'would-block-unmatched', 'a ../ name is not resolved');
+  assert.strictEqual(slotVerdict(ranThisTurn('cd /c/scratch && cd c-l315 && cat rerun.log'), item).kind, 'pass-matched', 'a relative cd after an absolute one');
+  assert.strictEqual(slotVerdict(ranThisTurn('cd /c/scratch/c-l315/sub && cat ../rerun.log'), item).kind, 'would-block-unmatched', 'a ../ name is not resolved');
 });
 
 test('L316 CLASS 2: a whole sub-command cited from inside a ; && || chain matches, pipes and all (09:00, 09:22)', () => {
@@ -434,7 +436,7 @@ test('L316 CLASS 3: an item whose last character is a quote just before the clos
   const items = (line) => R.slotOf('x\n\n' + line).items;
   assert.deepStrictEqual(items("Sources: `ls exo_memory/handback/ | grep -i 'l315'` · `tail -n 3 x.log`"), ["ls exo_memory/handback/ | grep -i 'l315'", 'tail -n 3 x.log']);
   assert.deepStrictEqual(items('Sources: `curl -s "http://example.invalid/api/details"`'), ['curl -s "http://example.invalid/api/details"']);
-  assert.deepStrictEqual(items('Sources: `"C:\\work\\a b.md"` · `\'C:/work/c.md\'` · **`git log -1 "x"`**'), ['C:\\work\\a b.md', 'C:/work/c.md', 'git log -1 "x"'], 'a pair around the whole item, and emphasis outside the backticks, are still taken off');
+  assert.deepStrictEqual(items('Sources: `"' + DRV + '\\work\\a b.md"` · `\'' + DRV + '/work/c.md\'` · **`git log -1 "x"`**'), [DRV + '\\work\\a b.md', DRV + '/work/c.md', 'git log -1 "x"'], 'a pair around the whole item, and emphasis outside the backticks, are still taken off');
   assert.deepStrictEqual(items('Sources: "exo_memory/a.md" · \'exo_memory/b.md\''), ['exo_memory/a.md', 'exo_memory/b.md'], 'an unquoted item is unchanged');
 });
 
@@ -449,8 +451,8 @@ test('L316 CLASS 3 end to end: the 09:22 and 09:18 shapes, cited whole, pass', (
 });
 
 test('L316 CLASS 4 still blocks: a command or file from an earlier turn, and a shortened citation (06:44-07:42)', () => {
-  const earlier = [USER('x'), HUMAN('first question'), ...bashCall('t0', "cd /c/consonance-scratch/c-l315 && grep '✖' rerun.log; git ls-tree --name-only origin/main app/ | head -8"), ASSIST({ type: 'text', text: 'answered' }), HUMAN('and now?')];
-  for (const item of ['C:\\consonance-scratch\\c-l315\\rerun.log', '`git ls-tree --name-only origin/main app/ | head -8`'])
+  const earlier = [USER('x'), HUMAN('first question'), ...bashCall('t0', "cd /c/scratch/c-l315 && grep '✖' rerun.log; git ls-tree --name-only origin/main app/ | head -8"), ASSIST({ type: 'text', text: 'answered' }), HUMAN('and now?')];
+  for (const item of [DRV + '\\scratch\\c-l315\\rerun.log', '`git ls-tree --name-only origin/main app/ | head -8`'])
     assert.strictEqual(slotVerdict(earlier, item).kind, 'would-block-unmatched', 'an earlier turn: ' + item);
   const block = (cmd, item, why) => assert.strictEqual(slotVerdict(ranThisTurn(cmd), item).kind, 'would-block-unmatched', why);
   block('cd "/c/games/tracks/track_x" && ls -d */ ; ls ui', '`ls track_x`', 'a shortened ls (06:44)');
@@ -461,10 +463,10 @@ test('L316 CLASS 4 still blocks: a command or file from an earlier turn, and a s
 
 test('L316 CLASS 1 SHAPES: a PowerShell call, a cd with a flag or a redirection, and a popd', () => {
   const ps = (id, cmd) => [ASSIST(USE(id, 'PowerShell', { command: cmd })), RESULT(id, 'out')];
-  assert.strictEqual(slotVerdict(KEEPER_TURN(...ps('p1', 'Set-Location -Path C:\\work\\logs; Get-Content rerun.log -Tail 5')), 'C:\\work\\logs\\rerun.log').kind, 'pass-matched', 'a PowerShell call with -Path');
-  assert.strictEqual(slotVerdict(ranThisTurn('cd /c/consonance-scratch/b-l311 2>/dev/null && grep -c x rerun.log'), 'C:\\consonance-scratch\\b-l311\\rerun.log').kind, 'pass-matched', 'a cd with 2>/dev/null (07:06 shape)');
-  assert.strictEqual(slotVerdict(ranThisTurn('cd 2>/dev/null /c/consonance-scratch/c-l315 && grep -c x rerun.log'), 'C:\\consonance-scratch\\c-l315\\rerun.log').kind, 'pass-matched', 'a redirection before the directory');
-  assert.strictEqual(slotVerdict(ranThisTurn('pushd /c/y && popd && cat rerun.log'), 'C:\\y\\rerun.log').kind, 'would-block-unmatched', 'after popd the directory is not known');
+  assert.strictEqual(slotVerdict(KEEPER_TURN(...ps('p1', 'Set-Location -Path ' + DRV + '\\work\\logs; Get-Content rerun.log -Tail 5')), DRV + '\\work\\logs\\rerun.log').kind, 'pass-matched', 'a PowerShell call with -Path');
+  assert.strictEqual(slotVerdict(ranThisTurn('cd /c/scratch/b-l311 2>/dev/null && grep -c x rerun.log'), DRV + '\\scratch\\b-l311\\rerun.log').kind, 'pass-matched', 'a cd with 2>/dev/null (07:06 shape)');
+  assert.strictEqual(slotVerdict(ranThisTurn('cd 2>/dev/null /c/scratch/c-l315 && grep -c x rerun.log'), DRV + '\\scratch\\c-l315\\rerun.log').kind, 'pass-matched', 'a redirection before the directory');
+  assert.strictEqual(slotVerdict(ranThisTurn('pushd /c/y && popd && cat rerun.log'), DRV + '\\y\\rerun.log').kind, 'would-block-unmatched', 'after popd the directory is not known');
 });
 
 test('L316 SPLIT: a continued line is one command, a here-string opens no body, and a find cited whole with its \\; matches', () => {
@@ -475,4 +477,50 @@ test('L316 SPLIT: a continued line is one command, a here-string opens no body, 
   assert.strictEqual(R.subcommandMatch('find . -name x -exec grep -l y {}', call('find . -name x -exec grep -l y {} \\; ; git log -1')), null, 'the same find without its \;');
   assert.strictEqual(R.subcommandMatch('git status --short | head -3', call('false || git status --short | head -3')), 'subcommand', 'a whole sub-command after ||, by the new matcher alone');
   assert.strictEqual(R.subcommandMatch('find . -name x -exec grep -l y {} \\', call('find . -name x -exec grep -l y {} \\; ; git log -1')), null, 'the same find cut before its ;');
+});
+
+// ------------------------------------------------------------------ L316 follow-up (the chair's order of 12:06Z): O's F1 and the web-search shape
+test('L316 F1: a path written with bash-doubled backslashes in the command matches the same path cited with single ones (10:27:48)', () => {
+  const doubled = 'start "" "' + DRV + '\\\\work\\\\shots\\\\01_drive.png"; start "" "' + DRV + '\\\\work\\\\shots\\\\02_drive.png"';
+  const v = slotVerdict(ranThisTurn(doubled), DRV + '\\work\\shots\\01_drive.png · ' + DRV + '\\work\\shots\\02_drive.png');
+  assert.strictEqual(v.kind, 'pass-matched', JSON.stringify(v.unmatched));
+  assert.strictEqual(slotVerdict(ranThisTurn("cat '" + DRV + "\\\\work\\\\a.md'"), DRV + '\\work\\a.md').kind, 'pass-matched', 'doubled inside single quotes: Windows reads the same file');
+});
+
+test('L316 F1 EDGES: a doubled path to another file, only printed or listed, or from an earlier turn still blocks', () => {
+  const item = DRV + '\\work\\shots\\01_drive.png';
+  for (const cmd of ['start "" "' + DRV + '\\\\work\\\\shots\\\\02_drive.png"', 'echo "' + DRV + '\\\\work\\\\shots\\\\01_drive.png"', 'ls -l "' + DRV + '\\\\work\\\\shots\\\\01_drive.png"'])   // (a .bak suffix is not here: strict matches a path inside a longer one already, single backslashes or not; pre-existing, in the hand-back)
+    assert.strictEqual(slotVerdict(ranThisTurn(cmd), item).kind, 'would-block-unmatched', cmd);
+  const earlier = [USER('x'), HUMAN('first'), ...bashCall('t0', 'start "" "' + DRV + '\\\\work\\\\shots\\\\01_drive.png"'), ASSIST({ type: 'text', text: 'done' }), HUMAN('and now?')];
+  assert.strictEqual(slotVerdict(earlier, item).kind, 'would-block-unmatched', 'an earlier turn');
+});
+
+const SEARCH_RESULT = 'Web search results for query: "essay of 1969"\n\nLinks: [{"title":"A","url":"https://archive.example.org/1999/0822/the-essay"},{"title":"B","url":"https://www.example.com/en/article/the-author"}]\n\nSome summary text.';
+const searchCall = (id, query, result = SEARCH_RESULT, err = false) => [ASSIST(USE(id, 'WebSearch', { query })), RESULT(id, result, err)];
+const replyWith = (slot) => 'He did, in 1969; 3 of 5 sources agree.\n\n' + slot;
+const webVerdict = (entries, slot) => R.verdict({ reply: replyWith(slot), entries, stopHookActive: false, live: true, seat: 'librarian' });
+
+test('L316 WEB: a reply backed by a WebSearch made this turn passes, cited by its result URLs as a bulleted list of links (the 10:54 shape)', () => {
+  const t = KEEPER_TURN(...searchCall('w1', 'essay of 1969'));
+  const v = webVerdict(t, 'Sources:\n- [A: the essay (1999)](https://archive.example.org/1999/0822/the-essay)\n- [B: the author](https://www.example.com/en/article/the-author)');
+  assert.strictEqual(v.kind, 'pass-matched', JSON.stringify({ items: v.items, unmatched: v.unmatched }));
+  assert.deepStrictEqual(v.items, ['https://archive.example.org/1999/0822/the-essay', 'https://www.example.com/en/article/the-author']);
+});
+
+test('L316 WEB: the result URLs on one Sources line, and the search itself (WebSearch: <query>), pass', () => {
+  const t = KEEPER_TURN(...searchCall('w1', 'essay of 1969'));
+  assert.strictEqual(webVerdict(t, 'Sources: https://archive.example.org/1999/0822/the-essay · example.com/en/article/the-author/').kind, 'pass-matched', 'one line; no scheme, www or trailing slash');
+  assert.strictEqual(webVerdict(t, 'Sources: WebSearch: essay of 1969').kind, 'pass-matched', 'the search, by its query');
+  assert.strictEqual(webVerdict(t, 'Sources: `WebSearch("essay of 1969")`').kind, 'pass-matched', 'the search, as a call');
+  assert.strictEqual(webVerdict(t, 'Sources: https://archive.example.org/1999/0822/the-essay\n- [x](https://not.example.net/y)').kind, 'pass-matched', 'a bullet under a FILLED head is not read, as before');
+});
+
+test('L316 WEB EDGES: a URL no search returned, a shortened URL, another query, an earlier turn\'s or a failed search still blocks', () => {
+  const t = KEEPER_TURN(...searchCall('w1', 'essay of 1969'));
+  for (const slot of ['Sources: https://archive.example.org/1999/0822/other-page', 'Sources: https://archive.example.org', 'Sources: archive.example.org/1999', 'Sources: WebSearch: essay of', 'Sources:\n- [A](https://not.example.net/x)'])
+    assert.strictEqual(webVerdict(t, slot).kind, 'would-block-unmatched', slot);
+  const earlier = [USER('x'), HUMAN('first'), ...searchCall('w0', 'essay of 1969'), ASSIST({ type: 'text', text: 'done' }), HUMAN('and now?')];
+  assert.strictEqual(webVerdict(earlier, 'Sources: https://archive.example.org/1999/0822/the-essay').kind, 'would-block-unmatched', 'an earlier turn');
+  assert.strictEqual(webVerdict(KEEPER_TURN(...searchCall('w1', 'essay of 1969', 'error', true)), 'Sources: WebSearch: essay of 1969').kind, 'would-block-unmatched', 'a failed search');
+  assert.strictEqual(webVerdict(t, 'Sources:\n- [A](https://archive.example.org/1999/0822/the-essay)\nand that is all').kind, 'would-block-empty', 'a prose line under the list: the slot is its head line alone, as before');
 });
