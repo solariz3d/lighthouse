@@ -74,3 +74,7 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
     - Unweighed lean, my reasoning: the garage is exported from Blender with a named marker per spot (e.g. `spot_<car id>`) and a camera marker per spot, so the hub reads the spots from the file.
     - Load only the cars near the camera (current and next/previous), since a kn5 runs up to 30 MB.
   - To research before L316 is planned: NFS Underground 2's car select and other showroom menus; the scene format Blender exports to WebGL with markers; free-licence garage assets.
+- **2026-12-09 02:51 (L), his words, on A's track filter:** "im pretty sure if you just look at the track geometry its easy to tell which is a t-180 track lol"
+  - The proposed signal, my reasoning and not yet measured: the share of drivable road surface that is steeply banked. Road meshes come from surfaces.ini's valid-track keys, the steepness from the kn5 normals, and `tools/kn5.cjs` already reads kn5. T-180 tracks have walls and bowls; ordinary tracks stay near flat.
+  - It covers tracks with no tag or name, as a third test beside the id and tag tests. The scan runs once per track and is cached, since track kn5s are large.
+  - To prove before it ships: run it on every track on L and check that T-180 and non-T-180 separate with no overlap. Queued after L315.
