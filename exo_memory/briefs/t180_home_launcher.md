@@ -116,3 +116,11 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - Keep replay matters here: AC rotates `temp`, which is how his 12-05 04:08 replay was lost tonight (librarian/2026-12-09.laptop.md, L314 B read).
   - How CM starts a replay's playback is not read yet. Read it before the lap.
   - Queued as its own lap after L315: Media ▸ Replays, live.
+- **2026-12-09 03:06 (L), his words:** "also, even though we parked the AI work, we should create the housing for it within the hub since it will be complete soon, we are just building this first"
+  - The housing is the plan's P2 (plan_t180_launcher_2026-12-05.md:52-61):
+    - Drive ▸ Race vs AI: a preset handed to CM's link. B's launch_race already takes aiCount, aiLevel and aiCar (handback/p-l315-launch-B_2026-12-09.md §2).
+    - An "AI driver" place with Install AI car. It shows whether the AI car is installed, and the install button waits on the driver.
+  - Still open, and not blocking the housing:
+    - plan Q4: Install AI car needs Python today, and a player's machine cannot assume it;
+    - the difficulty slider's two choices (handback/p-d697-slider-P_2026-12-05.md §3-4, his).
+  - Queued with Replays as the next lap after L315, split across panes. It is built against the AI as it stands; the parts come later.
