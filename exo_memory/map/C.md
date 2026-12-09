@@ -2539,3 +2539,9 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 - Evidence: branch `c-l315-ui` (t180-track-builder); `app/test/home-windows.test.js` (one window, the leave through the real closer.js, the token copy); 21 shots in `exo_memory/handback/p-l315-ui-C_2026-12-09_evidence/`; the two timing rows that fail here fail on base ea93c66 too.
 - Hand-back: `exo_memory/handback/p-l315-ui-C_2026-12-09.md`
 - Falsifier: wrong if on P's install the HUB button or the X loses unsaved work, the bar overflows at 900 px, or a row this branch did not amend fails on it alone.
+
+## 2026-12-09 — L315 addenda 5-8: the r2 Drive layout, one copy of the builder's tokens and controls, the hub on DESIGN.md
+- Finding (could be wrong): the hub can share the builder's CSS without changing the builder: :root moved to app/lib/tokens.css and the shared control rules to app/lib/chrome.css, word for word, and the builder's computed style was identical in all seven looks (584 boxes, every property). Two traps on the way: a relative url() inside a custom property resolves against the stylesheet that USES it (SIGIL's tile went missing from #left until its ground moved to chrome.css), and three page tests served .css as octet-stream, so no skin had ever loaded in them.
+- Evidence: t180-track-builder c-l315-ui 90def61 on a-design-rules 6378a3a9a; app/test/design-tokens.test.js 13 of 13; C:/consonance-scratch/c-l315/cssdiff.js; 22 pictures in exo_memory/handback/p-l315-ui-C_2026-12-09_evidence/.
+- Hand-back: `exo_memory/handback/p-l315-ui-C_2026-12-09.md` §revision, §design
+- Falsifier: wrong if on P's install any builder look draws differently from 0.4.43 (a tile, a menu, a field), the hub's pictures fail to load through home_image, or a later page using var(--tex) in app/index.html's <style> passes the home-windows row.
