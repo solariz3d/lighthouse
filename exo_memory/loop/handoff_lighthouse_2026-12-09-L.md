@@ -47,3 +47,16 @@ Started by the librarian at 07:3x L, at his word, 07:33: "we could pause all wor
   - Three of its pictures were copied into `research/world_proto_2026-12-09/shots/` by the librarian, so D sees them: path-traced at 512 samples, skyline-night and sigil, and one raster.
   - The other pictures are only on L, `C:\consonance-scratch\a-l318\shots\`. They can be remade from the hand-back's steps.
   - Not run: the frame-time bench (`drive.cjs bench`). That is D's next step for this piece, along with the missing looks' pictures.
+- **P, the L315 fold: PAUSED, pushed.**
+  - Branch: `p-l315-land` **da8901b**. Installed on L: sha256 F99988F9…, 0.4.43.
+  - Seven live pictures of the four fixes, in `C:\consonance-scratch\p-l315\fold\live\` (L only; they show his car and track names).
+  - **Owed to D:** the JS set on da8901b. At the pause it was partial: 1104 pass and 5 fail, all drag-frame timing rows. Push builder main (a fast-forward from ea93c66) when he says he has seen the hub.
+  - Every window P opened is closed. Hand-back: `handback/p-l315-landing-P_2026-12-09.md` §fold.
+- **E, stats and Settings: PAUSED WIP, pushed.**
+  - Branch: `e-l318-settings` **5bdbbd7**, on p-l315-land, with stats.rs (the four stats, read-only, its own LZF reader, no new crate) and settings.rs.
+  - lib.rs and app/home are not touched.
+  - D's next steps, in order: `handback/p-l318-settings-E_2026-12-09.md` "Where I stopped" (:71) and "Scratch D needs" (:95).
+- **O, the read of B's launch piece: PAUSED, partial.** 0 BLOCKING, 2 NIT, 6 FYI so far (`handback/p-l318-launchread-O_2026-12-09.md`; next step at :135).
+  - **N1, for him:** CM's sliders top out at air 36 °C and road 60 °C even with expand bounds on. Only typed values go to ×2. So "extended" as doubled tops (72/120) is our reading, not CM's; his word decides.
+  - **F1:** the track state, also his call.
+- **Origin, checked by `git ls-remote` at 07:3x:** builder main ea93c66 (held), p-l315-land da8901b, b-l318-launch acec523, e-l318-settings 5bdbbd7. Lighthouse main has everything above.
