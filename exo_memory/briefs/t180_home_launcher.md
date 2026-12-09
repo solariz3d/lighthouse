@@ -78,3 +78,13 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - The proposed signal, my reasoning and not yet measured: the share of drivable road surface that is steeply banked. Road meshes come from surfaces.ini's valid-track keys, the steepness from the kn5 normals, and `tools/kn5.cjs` already reads kn5. T-180 tracks have walls and bowls; ordinary tracks stay near flat.
   - It covers tracks with no tag or name, as a third test beside the id and tag tests. The scan runs once per track and is cached, since track kn5s are large.
   - To prove before it ships: run it on every track on L and check that T-180 and non-T-180 separate with no overlap. Queued after L315.
+- **2026-12-09 02:54 (L), his words:** "do you think, we can even change the material of the model of each car to customize it further? Like the finishes of the material on top of the livery designs and color of the models that make up the car, it could be interesting."
+  - Yes: the car's own skins already do it, per skin. Checked on L:
+    - `ohyeah2389_t180_mach6/skins/default/ext_config.ini` has `[INCLUDE: common/materials_carpaint.ini]` and `[Material_CarPaint]` with `CarPaintMaterial=BodyPaintMach6, MDecalPaint`, `BrightnessAdjustment = 0.7` and `FlakesK = -0.1`.
+    - The same file carries InteriorPBR, Fabric_v2, Carbon and Glass blocks.
+    - grx, gigerbon, gladiator and typea skins carry ext_config.ini files too. These are CSP features, which T-180 players run.
+  - Two levers, my reading:
+    1. Per part (material): CSP ext_config blocks written into the skin. Finish (gloss, flakes, carbon) and colour per material.
+    2. Per pixel (on the livery): the body material's `txMaps` slot (grx_body: `color_pure_white_FFFFFF.dds`). In ksPerPixelMultiMap its channels drive specular, gloss and reflection.
+       - Caution: a skin swaps a texture by FILE NAME, and a shared name like that may feed other materials too. A per-skin finish map may need its own name, which only CSP can point a material at. Not checked.
+  - Which CSP keys tint a material's colour is not read yet: read `common/materials_carpaint.ini` and CSP's docs before planning.
