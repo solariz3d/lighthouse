@@ -58,3 +58,10 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - CM's real AC-settings fields, read from AcSettings/*.xaml.
   Refinement items carried to the build: bundle the OFL fonts; draw the missing states (CM or AC not found, first run).
 - **2026-12-09 02:39 (L), his word:** "go", the first build. L315 = P1 (plan_t180_launcher_2026-12-05.md:39-50): the hub shell in the round-2 look, with Home/Drive and Go through the CM link, in the builder repo (t180-track-builder, from origin/main ea93c66). Split three ways; P lands.
+- **2026-12-09 02:43 (L), his words:** "i had this idea, you know how there is a massive window to show the car you picked? What if its like, not just a static image, but rather the window is its own screen showing the car with the skin equiped, and its in its own scene, and you can right click to turn it around like its on one of those circular things that turn it, and it has its own lighting and world behind it. You get what I mean? This means within the car select window is our own house made in world preview of the car drawn in for the users to see and spin around right clicking, you get what I mean?"
+  - Read as a live 3D showroom in the car window: the car's kn5 with the chosen skin's textures, on a turntable, with its own lighting and backdrop. Right-drag orbits.
+  - Checked in the builder (origin/main ea93c66): `tools/kn5.cjs` has `readKn5`, and the WebGL preview already draws kn5 materials the AC way (`app/preview/aclook.js`, `acshaders.js`, mapping from actools' Kn5MaterialDark).
+  - Skins swap textures by file name (research/livery_cars_measured_2026-12-09.md). Not checked: whether the builder decodes DDS (DXT5, uncompressed, PNG named .dds).
+  - Prior art: CM's own showroom (AcTools.Render).
+  - The same 3D car view is the livery painter's canvas, so it is built once for both.
+  - Queued as L316, after L315 lands (one lap at a time). L315's C draws the car window as its slot.
