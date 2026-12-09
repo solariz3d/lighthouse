@@ -1,83 +1,100 @@
-# Plan: the T-180 hub, the whole road from here (librarian, D, 2026-12-09 13:5x)
+# Plan: the T-180 hub, the whole road from here (librarian, D, 2026-12-09 13:5x; rewritten 14:0x)
 
 Written at his word, 13:54: "going to bed, try use up the rest 8% of usage finishing up the plans for the hub. do you have the plasn".
-This file is the map. It replaces nothing; each piece points at its own master. His words are in `briefs/t180_home_launcher.md`
-(the brief); the older masters are `loop/plan_t180_launcher_2026-12-05.md` (the launcher plan, §1 the parts, §5 his six questions) and
-`loop/plan_l318_drive_parity_2026-12-09.md` (Drive parity).
+**Rewritten at his 13:56, "but there was more than that":** the first version was drawn from the last few hours only and left out most
+of the brief. This version is read from the WHOLE brief, `briefs/t180_home_launcher.md` (lines 1-250, his words from 12-03 to 12-09),
+with each piece citing the brief entry it comes from. The older masters stand: `loop/plan_t180_launcher_2026-12-05.md` (the launcher
+plan: §1 the parts, §3 research, §5 his six questions) and `loop/plan_l318_drive_parity_2026-12-09.md` (Drive parity).
 
-SOURCE: what produces the hub is the builder repo (`Downloads/t180-fresh`, branches below) plus CM underneath it; what limits it is
-his eye for the look, his 11:12 "instant", the 8% weekly budget left until Friday afternoon, and the names he has not yet given.
+SOURCE: what produces the hub is the builder repo (`Downloads/t180-fresh`) with CM underneath; what limits it is his eye, his 11:12
+"instant", the budget (8% until Friday afternoon), and the calls only he can make.
 
-## Where each piece stands (checked against origin 2026-12-09 13:2x unless marked)
+## The architecture rules (his, standing over every piece)
 
-| # | Piece | State | Master |
+- **One program, one window.** The hub is THE program; Build, Paint and Textures are modes inside its window, each entered from the
+  hub and left by a HUB control with the same save | discard | cancel ask (brief 02:56, 03:03; app/closer.js:24-25).
+- **CM underneath, never overwritten.** An exe that finds AC and its content as CM does; CM still opens normally on its own; T-180 HUB
+  shows only T-180 cars and tracks (brief 01:37). Go hands a race.ini to CM (`acmanager://race/config`).
+- **CM's structure, for the features we keep.** Its navigation and Quick Drive, down to the AC settings; no career, championships,
+  challenges, MORE modes or server list (brief 01:31, 01:42, 01:52, 03:14, 07:04). CSP stays in CM until the mod's next T-180 update
+  (01:44).
+- **The look.** Structure and UI from the builder (menubar, panels, controls, theme system); the hub's style as a builder skin through
+  its token system; DESIGN.md and the design-tokens test govern (brief 02:57, 02:58, 04:43).
+- **The world is the window.** The Drive screen's whole background is the 3D world with the car at the centre; the UI is a mode layer
+  that swaps while the world stays (brief 07:13, 07:20, 11:09).
+- **Instant.** Open, car, skin, theme and rotation with no visible wait, at the display's refresh rate (brief 11:12).
+
+## Where each piece stands
+
+| # | Piece | State | Brief / master |
 |---|---|---|---|
-| 1 | The hub shell (tabs, looks, Build opens at once) | landed on `p-l315-land` da8901b; builder main HELD | handback/p-l315-landing-P_2026-12-09.md |
-| 2 | Settings (CM's settings mirrored, the hub's own section) | done, `e-l318-settings` 0a1a4e1f3 | handback/p-l318-settings-E_2026-12-09.md §D707 |
-| 3 | Drive screen (edges only, centre clear, folded panels) | done, `c-d707-drive` 9cf66bc5d; **his yes 13:19** | handback/p-d707-drive-C_2026-12-09.md §7 |
-| 4 | Launch (race.ini via CM, assist lock, tops 36/60) | done, `b-l318-launch` 43fe34290 | handback/p-l318-launch-B_2026-12-09.md §D707 |
-| 5 | **The landing of 2-4** (merge, full sets, install on D, live checks) | **routed to P at 13:19, in flight** | handback/p-l315-landing-P_2026-12-09.md §D707 (trial merge) |
-| 6 | The live run of record + the grip read (F1) | after 5 | launchread-O §F1; brief 10:25 |
-| 7 | The world: real-time look | prototype done in scratch; **his "i like the look for now" 13:19** | handback/p-l318-world-A_2026-12-09.md "D707 — real time" |
-| 8 | **The world: the showroom ring** | **routed to A 13:45-13:52, in flight** | brief 13:45, 13:46-13:48, 13:51-13:52 |
-| 9 | The world inside the hub | not started; **needs his yes on three.js** | this file, below |
-| 10 | The hub intro | queued after 9 | brief 11:13 |
-| 11 | Builder main | HELD until he has tried 5 installed | brief 13:19 |
+| 1 | Hub shell, one window, Build opens at once, "Save before leaving?" | landed on `p-l315-land` da8901b; builder main HELD | 02:39, 02:56, 06:41; landing-P |
+| 2 | Settings: AC's settings mirrored (not CSP), the hub's section, online messages and dev apps | done, `e-l318-settings` 0a1a4e1f3 | 01:41, 06:49, 07:16 call 5; settings-E §D707 |
+| 3 | Drive screen at T-180 parity (his crossed-out list), centre clear | done, `c-d707-drive` 9cf66bc5d; his yes 13:19 | 06:49-07:04, 11:09, 13:19; drive-C §7 |
+| 4 | Launch: race.ini via CM, the T-180 assist lock, fuel and tyre adjustable, tops 36/60 | done, `b-l318-launch` 43fe34290 | 07:06-07:22, 10:25; launch-B §D707 |
+| 5 | **Landing 2-4**: merge, full sets, install on D, live read-only checks | **in flight (P)** | landing-P §D707 trial merge |
+| 6 | Live run of record + the grip read (F1) | after 5 | 10:25; launchread-O F1 |
+| 7 | World, real-time look (motivated light, baked floor, SSR) | prototype done; his "i like the look for now" | 11:09-11:12, 13:19; world-A "real time" |
+| 8 | **World: the showroom ring** (N turntables, 18 fixture sets one lit, 0.5 s glide with FOV kick, fling) | **in flight (A)** | 13:42-13:52 |
+| 9 | World inside the hub | not started; three.js needs his yes | below |
+| 10 | Hub intro covering the preload | queued after 9 | 11:13 |
+| 11 | Racing FX: start lights on DRIVE, tab wipe with speed streak, light sweep on a pick, tach needle on load; reduced motion and an off switch | partly in L315 (FX switch exists, `fxOn`); not checked against the list | 01:58 |
+| 12 | The T-180 filter: only T-180 cars and tracks; id, tag, export stamp, pin list, plus the geometry test (steep banked road share) | not started; queued after L315 | 01:37, 02:51 |
+| 13 | **The garage theme**: one REAL place modelled in Blender, a curated spot per T-180 (named markers `spot_<car id>` plus camera markers), beside the void themes | not started; research owed (NFS Underground 2 car select, Blender → WebGL with markers, free garage assets) | 02:48, 03:00 |
+| 14 | Media ▸ Replays: play, **Keep replay** (out of AC's rotating `temp`), category, rating, Drive same car and track, rename, delete, show in Explorer | not started; how CM starts playback not read yet | 03:05 |
+| 15 | AI housing: solo grid with N AI, each its own car (launch.rs needs a list `{car, skin, level?}`); "AI driver" place with Install AI car | not started; AI line parked | 03:06; launcher plan P2 |
+| 16 | Paint, the livery editor: in the SAME world as the car picker, paint on the 3D car projected onto its texture (no UV unwrapping); per-part finishes via CSP ext_config (gloss, flakes, carbon, colour) | research done (3 files below); build blocked on the art licence | 01:46, 02:54, 03:03; launcher plan §3.3, §3.5 |
+| 17 | Textures, the track texture maker, on Photoshop's working model (layers, tools, history, masks, blend modes, adjustment layers) | `src/texmaker/` mostly built; mount owed | 03:03; launcher plan §1 |
+| 18 | The apron underside as a canvas: images, details and sculpt, never the catch band | plan only; physics vs visual answered (§3.4) | 12-05 14:00-14:02; launcher plan Q5 |
+| 19 | Seamless builder: the builder wears the hub skin so both read as one program | not started | 02:56-02:58 |
+| 20 | Install and distribution: one exe, finds AC like CM, CM untouched | open: a release in the builder repo or a new repo | 01:37 |
+| 21 | Settings profiles that CM also reads (video, audio, assists `.cmpreset`; controls in AC's savedsetups) | not written yet; read a video `.cmpreset` CM saves before the hub writes one | 01:41 |
+| 22 | Multiplayer AI | research only; join links keep working through CM | 03:10-03:17 |
+| 23 | Builder main + one batched release | HELD until he has tried 5 installed | 13:19 |
 
-## The order from here, and who does it
+Research already on disk for these: `research/cm_structure_map_2026-12-09.md` (CM's tabs), `research/cm_drive_parity_table_2026-12-09.md`,
+`research/cm_settings_map2_2026-12-09.md`, `research/cm_acsettings_map_2026-12-09.md`, `research/livery_cars_measured_2026-12-09.md`,
+`research/livery_editors_ux_2026-12-09.md`, `research/livery_pipeline_2026-12-09.md`, `research/launcher_mock_r2/`,
+`research/world_proto_2026-12-09/`.
 
-1. **P lands 2-4** (in flight). TIER: prove it (install, a gate). E first, then C, from P's trial resolution (one walker, C's);
-   C §4's mount edits; the full JS and Rust sets; install on D, announced; live, read-only: Settings shows his values, a preset file
-   saves. Then **6**: one AC session (B's live run of record) with AC's surface grip read under his CM's 200 and under Green 95.
-2. **A builds the ring** (in flight), scratch only. TIER: check it. All T-180s converted with every skin; N turntables evenly on one circle,
-   the camera outside looking in; 18 fixture sets, dark, only the chosen slot's on (his 13:48); the glide about 0.5 s with a wind-up,
-   an FOV kick with speed and an overshoot settle, lights on at arrival (13:51-13:52); only the chosen car turns, with the right-drag
-   fling (13:42); lighter detail for far cars if the frame needs it. The timing table at 1080p and 2560×1600; the preview keys in
-   `view.html` (arrows move between cars).
-3. **His look at the ring**, in the preview the librarian opens.
-4. **The world into the hub** (piece 9), only with his yes on three.js as a product dependency (the named trade: a new library in a
-   public app). Then, by one pane:
-   - the world as the layer under the Drive mode, through C's `mount({ world })` (C §5); nothing at the centre (C's test holds);
-   - the look-change hitch (about 50 ms, A's table) fixed by a material set per look, so a look change is a swap like a skin;
-   - the car's paint and reflection tuned toward the trace (A's named next steps: a per-look environment boost, a blurred SSR);
-   - SSR at half resolution above 1080p (2560×1600 misses 6.9 ms at full);
-   - the fling on the right button, so left clicks stay with the UI.
-   TIER: check it, raised to prove it for the preload and the shader cache (stored data).
-5. **The intro** (piece 10): short, in the spirit of Consonance's signal intro; it covers the preload; skippable; ends early when
-   the load is done; never hides an unbounded load (A's table says what fits: all of the 2-car prototype in 2.1-2.4 s; the full ring
-   is measured in step 2).
-6. **Builder main** gets 5 (a fast-forward) after he has tried the install. Then one batched release (release in batches).
+## Small items owed inside landed pieces
 
-## Later pieces, each its own lap, in his order where he gave one
+- Settings (E step 5): the Python apps' own ini rows; key and button bindings mirrored read-only; a warning on Save while acs.exe runs.
+- The round-2 refinements (02:07): bundle the OFL fonts; draw the missing states (CM or AC not found, first run).
+- C §3: the preset file download in the real app (inferred only; P's install is the first look).
+- At 900×600 the Drive panels cover the car's edges (C's picture 05).
+- E dropped the "Your system" reduced-motion line with the old card; it belongs in the hub's Settings section if he wants it.
 
-- **AI housing** (launcher plan §1, brief 03:06): solo first, an offline grid where each AI has its own car (launch.rs today takes one
-  `aiCar`; it needs a list `{car, skin, level?}` written as one CAR_n each). Install AI car waits on the AI driver and on plan Q4
-  (no Python on a player's machine).
-- **Replays**: CM's `replay` route (Commands.cs:245) is found, not read; read it first.
-- **Paint (the livery editor)**: a mode that swaps the Drive UI away over the same world (his 07:20). Projection painting, no UV
-  unwrapping (launcher plan §3.3). **Blocked on launcher plan Q1, the car-art licence (CC BY-NC-ND).**
-- **Textures (the track texture maker)**: mostly built in `src/texmaker/`; the part is finishing its mount and opening it from the hub
-  (launcher plan §1).
-- **The apron underside sculpt** (brief 12-05 14:02; launcher plan §3.4, Q5): visual only, capped in size.
-- **Multiplayer AI**: research only so far (brief 03:14).
-- **Media** and **Content** tabs: present in the shell, not yet planned. Each needs his word on what it holds before a plan.
+## The order from here
 
-## His open calls (none blocks steps 1-3)
+1. **Tonight, in flight only:** P lands 5, then 6. A builds 8. Nothing new opens (budget).
+2. **His look:** the installed hub; the ring preview (the librarian opens it).
+3. **9, the world in the hub**, with his yes on three.js: the world under the Drive mode through C's `mount({ world })`; the look-change
+   hitch fixed by a material set per look; the car's paint and reflection tuned toward the trace; SSR at half above 1080p; the fling
+   on the right button. Then **10, the intro**.
+4. **12, the T-180 filter**, and **11, the FX list checked** against his 01:58 (small, can run beside 9).
+5. **14, Replays** (his "should be a way to access and save replays", and the lost 12-05 replay is the reason).
+6. **13, the garage**: research first (three questions above), then the Blender scene with markers.
+7. **16 Paint**, once the licence is answered; it builds on 8 and 13 (the same world).
+8. **17 Textures**, **19 the seamless builder**, **15 AI housing** when the AI line resumes, **18 the apron**, **21 profiles**.
+9. **20 distribution** and **23 the release**, batched, when he says the hub is ready for players.
 
-1. three.js in the product (step 4).
-2. F1, the track state's default, once the grip read is in (step 1).
-3. The launcher plan's six questions (§5): the livery licence, one app or two (answered in practice: one), "See it in Assetto",
-   Install AI car without Python, the sculpt's limits, the name.
-4. The difficulty slider's two choices (handback/p-d697-slider-P_2026-12-05.md §3-4).
-5. The label glow in four looks (handback/p-l315-design-A_2026-12-09.md §re-grounded §4).
-6. The "T-180" name itself (the Speed Racer research's flag, research/speed_racer_ui_direction_2026-12-09.md, "Rights").
+## His open calls
+
+1. three.js in the product (step 3).
+2. F1, the track state's default, once the grip read is in.
+3. The car-art licence for Paint (CC BY-NC-ND; launcher plan Q1).
+4. Where the hub ships: the builder repo or a new repo (brief 01:37).
+5. The name: "T-180 HUB" is his working name, not final; the research flags "T-180" itself as a name from the film (speed_racer research, "Rights").
+6. The launcher plan's other questions: "See it in Assetto", Install AI car without Python, the sculpt's limits.
+7. The difficulty slider's two choices; the label glow in four looks.
+8. The garage's style: what real place he pictures (his 02:48 "a real scene in a real garage with real blender design").
 
 ## Budget
 
-8% of the week is left until Friday afternoon (his 13:54). Steps 1 and 2 are in flight and are where it goes. Nothing new is opened
-tonight beyond them; this file is the queue for when the budget resets.
+8% of the week left until Friday afternoon (his 13:54). It goes to step 1 only. This file is the queue for when it resets.
 
 ## Falsifier
 
-This plan failed if, at the next wake, a seat starts a hub piece from memory rather than from this table and the master it names, or if
-a piece listed here as his call is built without his word.
+This plan failed if, at the next wake, a seat starts a hub piece from memory rather than from this table and the brief entry it names, or
+if a piece marked as his call is built without his word, or if he again has to say "there was more than that".
