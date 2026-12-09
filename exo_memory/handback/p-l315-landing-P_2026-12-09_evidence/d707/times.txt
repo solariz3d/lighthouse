@@ -1,0 +1,7 @@
+sha da8901bfa814104cdc64d2f034764abe119eaec2 queued 2026-12-09T16:24:23Z acs=0 builder=0
+js end 2026-12-09T17:01:33Z rc=1 acs=0 builder=0
+heavy-run status (C:\Consonance\data), read only:
+  EXCLUSIVE HOLD: none
+  slot 1: free
+  slot 2: free
+done
