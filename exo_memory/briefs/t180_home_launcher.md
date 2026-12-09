@@ -143,3 +143,11 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
     - 8 T-180 cars (ma_ and ohyeah2389_), 12 slots, a T-180 track, password set.
     - No Server header, and `/api/details` is empty. Inferred: stock Kunos acServer, not AssettoServer.
   - Passed to the multiplayer-AI research agent: whether any AI path needs hosts to change server software.
+- **2026-12-09 04:25 (L), his words, on L315's pictures (01_hub_drive, 30_builder_hub):** "i dont like the second Hub shown, i like the layout more of the first one, even if i didnt like the UI as much, the layout was solid. Also, The button where it says hub on the track builder is in a stupid location, seemingly right in the middle"
+  - Read as: L315's Drive layout (a left column with the session and DRIVE; car and track stacked) loses to the round-2 mock's layout (research/launcher_mock_r2/shots/01_drive.png):
+    - car and track side by side, large;
+    - a conditions strip under them, then a stats strip;
+    - a right column with Practice, Hotlap and Race vs AI, its settings, the grid, and DRIVE at the bottom right.
+    - Keep L315's UI (the builder's structure and the hub skin). Online stays out (his 03:14). Only fields B's spec carries are live; the rest of the r2 fields are drawn as later.
+  - The HUB button moves to the far left of the builder's title bar, before the wordmark, as a back control. It sat mid-bar because the builder's menus are centred.
+  - L315 landing held until C revises.
