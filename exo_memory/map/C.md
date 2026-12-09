@@ -2557,3 +2557,9 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 - Evidence: t180-track-builder c-d707-drive 87a6eff13; node --test of home-drive, home-controller and design-tokens gives 66/66; red.js planted 11 / red 11 / NOT APPLIED 0; pictures in exo_memory/handback/p-d707-drive-C_2026-12-09_evidence/.
 - Hand-back: `exo_memory/handback/p-d707-drive-C_2026-12-09.md` §4
 - Falsifier: wrong if, after the landing mounts it, a race from Drive reaches race.ini without the mode's fields (e.g. FUEL_RATE or the AI range at their launch.rs defaults while set otherwise), or the car at the centre is covered by a panel at 1400 × 860.
+
+## D707 revision (2026-12-09): the background is the window
+- Finding: the Drive placeholder world now draws nothing at its centre and is full-bleed (the look's sky and ground, or a backdrop picture covering it), with 4 panels where there were 5 and the grid, car and rules, and wind folded; a headless test fails if any drawn element of the mode or world enters the middle 30 % × 40 % at 1400 × 860 or 900 × 600.
+- Evidence: t180-track-builder c-d707-drive 9cf66bc5d; app/test/home-drive-page.test.js red on 87a6eff13 (33 at the centre) and red with a panel planted there (85), green on 9cf66bc5d; 3 files 37/37; pictures 04-07 in exo_memory/handback/p-d707-drive-C_2026-12-09_evidence/.
+- Hand-back: `exo_memory/handback/p-d707-drive-C_2026-12-09.md` §7
+- Falsifier: wrong if, mounted in the hub, a panel, a frame or a picture other than the world itself is drawn over the car's centre at 1400 × 860 with no menu open.
