@@ -1,0 +1,19 @@
+﻿08:49:35.820Z gate clear: no acs, CM or AssettoCorsa process
+08:49:36.217Z backup: 78 files of cfg, out and replay\temp, 0 mismatches
+08:49:36.271Z video.ini windowed 1280x720 for the run (exit 0)
+08:49:38.352Z the launch test started, #36344
+08:49:38.382Z t+0s procs=[] windows=[]
+08:49:40.435Z acs.exe up after 2.1 s: #33064
+08:49:48.663Z t+10s procs=[acs#33064 Content Manager#5212] windows=[33064:Assetto Corsa]
+08:49:58.898Z t+21s procs=[acs#33064 Content Manager#5212] windows=[33064:Assetto Corsa]
+08:50:09.092Z t+31s procs=[acs#33064 Content Manager#5212] windows=[33064:Assetto Corsa]
+08:50:19.248Z t+41s procs=[acs#33064 Content Manager#5212] windows=[33064:Assetto Corsa]
+08:50:28.408Z t+50s procs=[acs#33064 Content Manager#5212] windows=[33064:Assetto Corsa]
+08:50:38.570Z t+60s procs=[acs#33064 Content Manager#5212] windows=[33064:Assetto Corsa]
+08:50:40.617Z before close procs=[acs#33064 Content Manager#5212] windows=[33064:Assetto Corsa]
+08:50:40.625Z closing acs#33064 by its window
+08:50:41.668Z acs gone
+08:50:41.672Z the launch test exited
+08:50:47.688Z after the race procs=[] windows=[]
+08:50:49.740Z end procs=[] windows=[]
+08:50:49.750Z end: acs/CM/AssettoCorsa processes left: 0

@@ -1,0 +1,8 @@
+﻿running 1 test
+test live::live_go_on_this_machine ... LIVE 1796806178.3935866 cm found: true
+LIVE 1796806178.4939501 acs running before: false
+LIVE 1796806178.4999516 launched in 0.01 s; old result stamped: true
+LIVE 1796806178.501172 t+0.0s state waiting
+LIVE 1796806241.0721512 t+62.6s state done
+LIVE 1796806241.073652 result keys ["extras", "number_of_sessions", "players", "sessions", "track"]; sessions[0].name "Practice"
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 102 filtered out; finished in 62.69s
