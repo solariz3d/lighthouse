@@ -195,3 +195,13 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - Open for the plan:
     - With the assists preset out, the hub's races still take CM's last-used assists (B, L317 §1). The plan proposes one fixed T-180 assist set or "leave CM's", for his word.
     - CM's share-link format is in a closed dll (B §5), so "Share link" needs a design of our own or CM's.
+- **2026-12-09 07:10 (L), his words:** "i almost want to see the world the cars load into on the turnstile, like ofc we didnt do the garage work yet, but i want to see how it would look with the void themes and ground added, also i want there to be like good lighting effects to showcase the car, like tbh id love ray traced lighting in the previewer for it. Would be so dope, and hopefully could run easily on everyones pcs since its just cosmetic within the hub. I almost had an idea, the background layer itself, is the window, or layer that is showcasing the world or show room of cars, and all the UI elements would be elegantly placed ontop of it in an optimized way to let you see the car"
+  - Reading:
+    - a prototype he can SEE: the T-180 car (kn5 + skin) on a turntable in each void theme (builder sky + ground + platform);
+    - showcase lighting;
+    - the 3D world full-bleed as the hub's background, with the UI floating over it, placed to leave the car visible.
+  - **Research, same turn:**
+    - three-gpu-pathtracer (gkjohnson; WebGL2, on three.js) is real path tracing in a browser. It is PROGRESSIVE: each frame adds a sample, and the image converges when nothing moves. Its author says performance has work left, and there is no good JS denoiser.
+    - So the honest design is hybrid. Still, the car path-traces to a near-photo; moving or spinning, it is a fast PBR raster with an environment map and soft shadows, which runs on modest PCs.
+    - Not checked: frame rates on his or anyone's hardware. The prototype measures it on L.
+  - A new dependency in the product needs his yes; a prototype in scratch does not.
