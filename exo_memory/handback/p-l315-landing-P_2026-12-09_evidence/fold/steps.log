@@ -1,0 +1,34 @@
+2026-12-09T13:26:42.698Z launch pid 17924 port 9347: about:blank
+2026-12-09T13:26:50.856Z state http://tauri.localhost/app/home/index.html#drive imgs 2 dialogs 0
+2026-12-09T13:26:57.640Z shot 01_first_start_hub: page 1640246 B; window rect -11,-11 2582 x 1622
+2026-12-09T13:26:57.839Z ERROR eval: page: SyntaxError: missing ) after argument list
+2026-12-09T13:27:02.764Z click .tab[data-tab=build] -> BUTTON# "Build" at 474,22
+2026-12-09T13:27:03.959Z state http://tauri.localhost/app/index.html imgs 0 dialogs 0
+2026-12-09T13:27:08.123Z state http://tauri.localhost/app/index.html imgs 0 dialogs 1
+2026-12-09T13:27:09.546Z shot 02_build_opens_builder: page 680708 B; window rect -11,-11 2582 x 1622
+2026-12-09T13:27:14.837Z clicktext Extend -> BUTTON# "Extend" at 37,88
+2026-12-09T13:27:15.997Z click #hub-slab -> BUTTON#hub-slab "HUB" at 36,22
+2026-12-09T13:27:18.700Z shot 03_hub_asks_leaving: page 461829 B; window rect -11,-11 2582 x 1622
+2026-12-09T13:27:24.346Z click .ask-card button:not(.ask-main) -> BUTTON# "Don't save" at 731,575
+2026-12-09T13:27:28.159Z state http://tauri.localhost/app/home/index.html#drive imgs 2 dialogs 0
+2026-12-09T13:27:34.929Z shot 04_dont_save_back_to_hub: page 1640246 B; window rect -11,-11 2582 x 1622
+2026-12-09T13:27:35.031Z click .tab[data-tab=build] -> BUTTON# "Build" at 474,22
+2026-12-09T13:27:40.109Z clicktext Extend -> BUTTON# "Extend" at 37,132
+2026-12-09T13:27:41.293Z click #hub-slab -> BUTTON#hub-slab "HUB" at 36,22
+2026-12-09T13:27:42.485Z clicktext Cancel -> BUTTON# "Cancel" at 929,575
+2026-12-09T13:27:45.411Z shot 05_cancel_stays: page 706858 B; window rect -11,-11 2582 x 1622
+2026-12-09T13:27:50.053Z click #hub-slab -> BUTTON#hub-slab "HUB" at 36,22
+2026-12-09T13:27:51.416Z click .ask-card .ask-main -> BUTTON# "Save" at 994,575
+2026-12-09T13:27:54.400Z shot 06_save_unnamed_stays: page 727561 B; window rect -11,-11 2582 x 1622
+2026-12-09T13:28:02.921Z state http://tauri.localhost/app/index.html imgs 0 dialogs 1
+2026-12-09T13:28:03.067Z click #win-close -> BUTTON#win-close "" at 1684,22
+2026-12-09T13:28:05.852Z shot 07_x_asks_closing: page 476306 B; window rect -11,-11 2582 x 1622
+2026-12-09T13:28:05.984Z clicktext Cancel -> BUTTON# "Cancel" at 929,566
+2026-12-09T13:28:12.810Z kill pid 17924: SUCCESS: The process with PID 41232 (child process of PID 34492) has been terminated.
+SUCCESS: The process with PID 37520 (child process of PID 34492) has been terminated.
+SUCCESS: The process with PID 40684 (child process of PID 34492) has been terminated.
+SUCCESS: The process with PID 22872 (child process of PID 34492) has been terminated.
+SUCCESS: The process with PID 12000 (child process of PID 34492) has been terminated.
+SUCCESS: The process with PID 41848 (child process of PID 34492) has been terminated.
+SUCCESS: The process with PID 34492 (child process of PID 17924) has been terminated.
+SUCCESS: The process with PID 17924 (child process of PID 37312) has been terminated.
