@@ -1,0 +1,24 @@
+diff --git a/src-tauri/src/launch.rs b/src-tauri/src/launch.rs
+index 3f05812..e95d31f 100644
+--- a/src-tauri/src/launch.rs
++++ b/src-tauri/src/launch.rs
+@@ -1065,4 +1065,19 @@ mod tests {
+         fs::remove_dir_all(&d).unwrap();
+     }
+ 
++
++    #[test]
++    fn o_probe_print_for_his_quick_drive() {
++        let (d, ac, _, _) = fake("oprobe");
++        let r = resolve(&spec_with(serde_json::json!({ "session": "hotlap", "aiCount": 0, "laps": 2, "hour": 11.510555555555555 })), &ac).unwrap();
++        let ini = race_ini(&r, &player_from(None));
++        fs::write(std::env::var("O_PROBE_OUT").unwrap(), &ini).unwrap();
++        let mut r2 = r.clone(); r2.fuel_rate = 0.02; r2.tyre_wear = 0.0;
++        fs::write(std::env::var("O_PROBE_OUT").unwrap() + ".assists", assists_json(&r2)).unwrap();
++        fs::write(std::env::var("O_PROBE_OUT").unwrap() + ".assists1", assists_json(&r)).unwrap();
++        let mut lv = String::new();
++        for (n, lo, hi) in [(7usize, 85u32, 95u32), (5, 70, 100), (4, 85, 95), (2, 80, 81), (1, 85, 95), (9, 85, 95)] { lv += &format!("{n} {lo} {hi} {:?}\n", ai_levels(n, lo, hi)); }
++        fs::write(std::env::var("O_PROBE_OUT").unwrap() + ".levels", lv).unwrap();
++        let _ = fs::remove_dir_all(&d);
++    }
+ }
