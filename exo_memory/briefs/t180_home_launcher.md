@@ -264,3 +264,6 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **2026-12-09 13:52 (D), his words:** "half second sounds right". The glide stays at about 0.5 s as the default.
 - **2026-12-09 13:54 (D), his words:** "going to bed, try use up the rest 8% of usage finishing up the plans for the hub. do you have the plasn". The whole road is now one map: `loop/plan_t180_hub_roadmap_2026-12-09.md`.
 - **2026-12-09 13:56 (D), his words:** "but there was more than that". The roadmap was rewritten from the whole brief: 23 pieces, the architecture rules, his 8 open calls.
+- **2026-12-09 13:59 (D), his words, with a screenshot of the installed hub (exe 13:56, P's landing):** "no cars, still loading" (file name: "this is all that comes up the loading takes way too long").
+  - Seen in his picture: the Drive panels at the edges over an empty dark background; the scan's needle still turning; "24 T-180 cars · 56 tracks"; Air at 0 °C.
+  - Read: (1) no car because the world is not in the product yet (piece 9, three.js unanswered), and C's placeholder draws only the look's sky and ground; to him the screen is empty. (2) The load is too long: measure the scan on his machine. (3) 56 "tracks" means the T-180 track filter (piece 12) is not in; the count is every track. (4) Air 0 °C looks like a wrong seed from his CM.
