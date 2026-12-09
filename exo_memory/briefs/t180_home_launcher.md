@@ -255,3 +255,6 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **2026-12-09 13:47 (D), his words, replacing the 13:46 reading:** "no light would be better then it makes it easier to run and load? the lighting only exists on the car when you pick it, when you change cars, the light moves to the next car location as the camera moves"
   - Ruled by him: ONE light rig (the bars, blades and floor ring), on the chosen car only. The other cars stand unlit, lit only by the look's sky. Changing car, the rig travels with the camera to the next slot.
   - Why it is cheaper, and true: one set of lights instead of N; one baked floor pool per look, made in the rig's own frame, that slides with the rig, instead of one per slot.
+- **2026-12-09 13:48 (D), his words, correcting the librarian's reading of 13:47:** "well its not just one set of lights, there will be eighteen, just only one is on at a time"
+  - Ruled: every slot has its own fixtures, visible as objects (housings, bars, blades, ring), dark when off. Only the chosen slot's are ON. Changing car switches the old slot off and the new one on as the camera glides.
+  - Cost stays low: the fixtures are cheap geometry; only one slot is a light source at a time, and the baked floor pool (in the rig's frame) is drawn at the lit slot only.
