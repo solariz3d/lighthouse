@@ -240,3 +240,6 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **2026-12-09 11:13 (D), his words:** "We could have like, a subtle intro like we do for consonance, but for t-180 hub, giving us a few seconds to start loading shit in the background, just an extra idea"
   - Reading: a short opening animation, in the spirit of Consonance's signal intro (`consonance/ui/index.html`), that covers the preload: shader compile, the cars and skins, each theme's lighting. Skippable by click or key, and it ends early if the load is done. It must not hide an unbounded load: A's timing table says what fits inside the intro's few seconds.
   - Queued as a piece after the world and the Drive revision; not started.
+- **2026-12-09 13:19 (D), his words, on the revised Drive screen (artifact PPSwrU89B3gd9mpD6aJdu5 v2) and the live world (54Zfb3QAPnpFBPAfByjgmj v2):** "should be good i like the look for now"
+  - Read: the Drive screen revision is approved for the landing (E's Settings, then C's Drive, one install on D, the live checks). The live world's look is approved for now.
+  - Not covered by it (named trade, needs its own yes): three.js entering the product as the world layer. The look-change hitch (~50 ms) is queued for the world's integration lap, since his 11:12 asks for instant.
