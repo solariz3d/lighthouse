@@ -192,4 +192,94 @@ properties, assists, `IdealConditions`, wind speed min-max and direction, random
 
 ## 3. How Media and Content list their items
 
-(to follow in the next commit)
+### Most lists share one page: a list on the left, the selected item on the right
+
+- **Used by** Replays, Cars and Tracks, and every Content list (Python Apps, Fonts, Weather and so on). Screenshots is the exception
+  (below).
+  - Each page is a one-line `<c:AcListPage ItemsSource="{Binding MainList}" …/>`: `AcManager/Pages/Lists/ReplaysListPage.xaml`:1-5,
+    `TracksListPage.xaml`:1-4.
+  - Their look is the shared template `AcManager.Controls/Themes/AcListPage.xaml`.
+- **Three columns** (`AcListPage.xaml`:124-129):
+  - the list, 50-400 px wide;
+  - a 9 px splitter whose position is saved (:275);
+  - the selected item's page in a frame (:276). The frame's page is chosen by the object's type (`AcListPage.cs`:59,
+    `AcObjectsUriManager.GetUri`): a car opens `Pages/Selected/SelectedCarPage.xaml`, and so on.
+- **The list** (:144-148):
+  - one row per item: its name, with small icons on the right for favourite, rating and notes, and a dot for new items
+    (`AcManager.Controls/Assets/AcItemWrapperSpecific.xaml`:54-100). A disabled item shows greyed;
+  - no columns, no thumbnails;
+  - it can be grouped: Replays groups by category, with "Autosave" for auto-saved replays (`ReplaysListPage.xaml.cs`:38-50);
+  - the filter is the search box of the second-row group (§1, "filterable").
+- **Under the list, a 33 px status bar** (:200-210):
+  - the count (`Status`);
+  - right to left: a ⋯ menu, **+** (create new; only where the type allows it), **Save all** (Ctrl+Shift+S), **Scroll to selected**.
+- **Selecting many:** with more than one row selected, an accent-coloured panel slides up over the list's foot (:212-271; it slides in over 0.22 s, :313). It holds a
+  batch-action picker, the action's description, **Run** and **Close**; an action with settings shows them over the frame (:284-292).
+  - Every list's batch actions (`AcManager.Tools/Helpers/CommonBatchActions.cs`:24-40): Add to favourites · Remove from favourites
+    · Set rating.
+  - Content objects add Remove (to the Recycle Bin) · Enable · Disable · Compress; JSON-described content adds Add tag and Replace
+    names.
+  - Cars add their own (`CarsListPage.xaml.cs`:99-109): fix brand, fix class, recalculate curves and weight, tags, P/W ratio, specs
+    format, brand badge, logo, pack. Each has a settings template in `CarsListPage.xaml`:9-158.
+  - Replays add Remove and, with autosave on, "Keep replay" (`ReplaysListPage.xaml.cs`:57-80).
+- **Double-click on a row:**
+  - a track opens Quick Drive with that track (`TracksListPage.xaml.cs`:73-77);
+  - a replay plays it in AC (`ReplaysListPage.xaml.cs`:83-92).
+- **An empty list** shows "Nothing to display" and, where allowed, "Create new" (`AcListPage.xaml`:356-366).
+
+### Media: Screenshots, a tile grid of its own
+
+- **Not the shared list page.** `AcManager/Pages/Lists/ScreenshotsListPage.xaml`, 34 lines: a ListBox (:7) on a virtualising tile
+  panel, tiles 196×112 (:11-12).
+- **Each tile** is 192×108 (:17): the image (:26), with its file name on a dark strip along the bottom (:27-28). The tooltip gives
+  Name, Date and Size (:21-23).
+- **Click:** opens a full-window image viewer that steps through all the screenshots, up to 3840 px wide
+  (`ScreenshotsListPage.xaml.cs`:160-170).
+- **Right-click:** Open in system · Show in folder · Remove to the Recycle Bin (:172-179).
+- **No** selection panel, batch actions, filter or grouping here.
+
+### Media: a replay's page (`AcManager/Pages/Selected/SelectedReplayPage.xaml`)
+
+- **Toolbar** (:16-60): Folder · Reload · **Drive** (with a menu; Quick Drive with the replay's car and track, :23-40) · Upload & share
+  (:41-50) · **Play** (:52) · Rename (:56) · Delete (:58).
+- **Body:**
+  - category, with Clear and Change (:67-68);
+  - rating (:74);
+  - the car cell: its skin's preview and brand badge (:89-100);
+  - the track cell: preview with outline (:108-115);
+  - Date and Size (:123-141);
+  - "Keep replay" for an auto-saved one (:245).
+
+### Content: a car's and a track's page
+
+- **Car** (`AcManager/Pages/Selected/SelectedCarPage.xaml`):
+  - **Toolbar** (:22-97): Folder · Reload · Showroom (menu, :29) · CM Showroom (:41) · **Drive** (menu, :43) · Analyze · Skins ·
+    Setups · Disable or Enable · Save · Delete · Find information · Update previews (:74) · Pack data · Unpack data · Replace sound.
+  - **Body:**
+    - the selected skin's preview, with the upgrade icon at the top right (:112-115);
+    - a strip of 32 px livery swatches, one per skin (:121-133);
+    - Brand · Country · Class · Year · Parent · version · Specs (:182-272).
+- **Track** (`AcManager/Pages/Selected/SelectedTrackPage.xaml`):
+  - **Toolbar** (:27-77): Folder · Reload · **Drive** (menu, :34) · "Apply AI lane" (shown when new AI-lane candidates are found,
+    :40) · Skins · Disable or Enable · Save · Delete · Find information · Copy values (disabled) · Update preview · Update outline ·
+    Update map (:63-73).
+  - **Body:**
+    - a row of layout outlines, 80×60 each, for a track with layouts (:91-103);
+    - the preview, 355×200, with the outline over it (:124-126);
+    - two property columns: Country, City, geo tags, version (:139-194), and more at :200;
+    - Notes (:284);
+    - best laps on this layout (:320);
+    - a column of track skins, each with a preview and its description (:323-345).
+- **Not read:** the rest of the Content pages (Python Apps, Fonts, Weather and so on). By §1 they are the same `AcListPage` shape
+  (`Lists/*ListPage.xaml`).
+  - inferred: a list and a selected page like the two above.
+
+### For the launcher (opinion)
+
+- **Content and Replays:** the list + splitter + item page is CM's one pattern for everything it owns. The launcher's Content tab can
+  take it as it is: Cars, Tracks, and the T-180 tracks the builder exported.
+  - The track page's toolbar is where the builder would sit: "Open in Track Builder" beside Drive.
+- **Screenshots:** a tile grid with a viewer, not a list. It is the simpler of the two and needs no item page.
+- **Two of CM's habits the mock can keep cheaply:**
+  - double-click a track or car to go to Quick Drive with it;
+  - a Drive button on every item page.
