@@ -88,3 +88,8 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
     2. Per pixel (on the livery): the body material's `txMaps` slot (grx_body: `color_pure_white_FFFFFF.dds`). In ksPerPixelMultiMap its channels drive specular, gloss and reflection.
        - Caution: a skin swaps a texture by FILE NAME, and a shared name like that may feed other materials too. A per-skin finish map may need its own name, which only CSP can point a material at. Not checked.
   - Which CSP keys tint a material's colour is not read yet: read `common/materials_carpaint.ini` and CSP's docs before planning.
+- **2026-12-09 02:56 (L), his words:** "but see, one thing I need, is the track builder app, to exist within the hub, not opening its own program from it, but it exists within the window, and you can go back into the hub from it all within one program, It has made me also realize how different the UI is, it all needs to feel seemless."
+  - Checked in C's L315 worktree: tauri.conf.json adds a "home" window and makes the builder's "main" window `create: false`, so Build would open a second window. That is the thing he rules out.
+  - L315 change (addendum to C): ONE window. It starts on the hub page; Build takes that same window to the builder; a Hub slab in the builder brings it back.
+    - Leaving the builder runs its unsaved-work ask (app/closer.js:24-25, 'save' | 'discard' | 'cancel') before the page changes.
+  - Seamless look: a later lap restyles the builder in the hub's look (the Speed Racer tokens), so both read as one program. Order: after L315 lands, before or beside the showroom (L316); his call on which first.
