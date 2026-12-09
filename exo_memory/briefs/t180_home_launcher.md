@@ -252,3 +252,6 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **2026-12-09 13:46 (D), his words:** "it could be like, the car selected the lights come on, almost as if to showcase"
   - Reading: each turntable on the ring has its own fixtures; the others sit dim. When a car is chosen its lights power on (a short ramp, like stage lights), and the last car's fade down. A showcase moment, timed with the camera's glide.
   - For the bake: the floor light can no longer be one fixed picture. Each slot's lights are baked on their own and blended live by each slot's power (additive, cheap), so the pools come up with the lights.
+- **2026-12-09 13:47 (D), his words, replacing the 13:46 reading:** "no light would be better then it makes it easier to run and load? the lighting only exists on the car when you pick it, when you change cars, the light moves to the next car location as the camera moves"
+  - Ruled by him: ONE light rig (the bars, blades and floor ring), on the chosen car only. The other cars stand unlit, lit only by the look's sky. Changing car, the rig travels with the camera to the next slot.
+  - Why it is cheaper, and true: one set of lights instead of N; one baked floor pool per look, made in the rig's own frame, that slides with the rig, instead of one per slot.
