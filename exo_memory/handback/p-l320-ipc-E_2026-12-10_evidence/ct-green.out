@@ -1,0 +1,18 @@
+
+running 13 tests
+test world::tests::a_network_share_path_is_refused_before_it_is_looked_up ... ok
+test world::tests::a_dotdot_path_is_judged_where_it_lands ... ok
+test world::tests::the_uri_refuses_a_path_outside_content_cars_written_plainly_with_dotdot_or_with_encoded_dots ... ok
+test world::tests::a_car_lists_its_one_car_kn5_and_each_skins_pictures ... ok
+test world::tests::the_scheme_answers_a_refusal_with_403_and_its_refused_text_and_nothing_but_get_is_read ... ok
+test world::tests::the_uri_refuses_a_collider_and_any_other_file_of_a_t180_car ... ok
+test world::tests::the_uri_refuses_a_relative_path_a_broken_escape_and_a_nul ... ok
+test world::tests::the_scheme_answers_a_get_with_the_files_bytes_and_the_apps_origin_only ... ok
+test world::tests::only_a_cars_kn5_or_a_skins_picture_is_readable ... ok
+test world::tests::the_uri_serves_a_t180_cars_kn5_and_its_skins_pictures ... ok
+test world::tests::a_folder_with_no_or_two_car_kn5s_and_a_folder_outside_cars_are_refused ... ok
+test world::tests::a_car_folder_that_is_not_a_t180_car_is_refused_through_the_uri_and_world_read ... ok
+test world::tests::reading_leaves_the_folder_as_it_was ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 157 filtered out; finished in 0.06s
+

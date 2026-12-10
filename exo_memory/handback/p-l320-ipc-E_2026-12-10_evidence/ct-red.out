@@ -1,0 +1,53 @@
+
+running 10 tests
+test world::tests::the_uri_refuses_a_path_outside_content_cars_written_plainly_with_dotdot_or_with_encoded_dots ... FAILED
+test world::tests::the_uri_refuses_a_relative_path_a_broken_escape_and_a_nul ... FAILED
+test world::tests::the_uri_serves_a_t180_cars_kn5_and_its_skins_pictures ... FAILED
+test world::tests::the_uri_refuses_a_collider_and_any_other_file_of_a_t180_car ... FAILED
+test world::tests::a_car_folder_that_is_not_a_t180_car_is_refused_through_the_uri_and_world_read ... FAILED
+test world::tests::a_dotdot_path_is_judged_where_it_lands ... ok
+test world::tests::a_car_lists_its_one_car_kn5_and_each_skins_pictures ... ok
+test world::tests::only_a_cars_kn5_or_a_skins_picture_is_readable ... ok
+test world::tests::a_folder_with_no_or_two_car_kn5s_and_a_folder_outside_cars_are_refused ... ok
+test world::tests::reading_leaves_the_folder_as_it_was ... ok
+
+failures:
+
+---- world::tests::the_uri_refuses_a_path_outside_content_cars_written_plainly_with_dotdot_or_with_encoded_dots stdout ----
+
+thread 'world::tests::the_uri_refuses_a_path_outside_content_cars_written_plainly_with_dotdot_or_with_encoded_dots' (11492) panicked at src\world.rs:182:64:
+/C%3A%5CUsers%5Cnname%5CAppData%5CLocal%5CTemp%5Ct180tb-world-uri-out-27584%5Csecret.dds was served
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- world::tests::the_uri_refuses_a_relative_path_a_broken_escape_and_a_nul stdout ----
+
+thread 'world::tests::the_uri_refuses_a_relative_path_a_broken_escape_and_a_nul' (36256) panicked at src\world.rs:182:64:
+/content%5Ccars%5Ct180_x_active%5Ct180_x.kn5 was served
+
+---- world::tests::the_uri_serves_a_t180_cars_kn5_and_its_skins_pictures stdout ----
+
+thread 'world::tests::the_uri_serves_a_t180_cars_kn5_and_its_skins_pictures' (17904) panicked at src\world.rs:189:9:
+assertion `left == right` failed
+  left: "/C%3A%5CUsers%5Cnname%5CAppData%5CLocal%5CTemp%5Ct180tb-world-uri-ok-27584%5Cac%5Ccontent%5Ccars%5Ct180_x_active%5Ct180_x.kn5"
+ right: "\\\\?\\C:\\Users\\nname\\AppData\\Local\\Temp\\t180tb-world-uri-ok-27584\\ac\\content\\cars\\t180_x_active\\t180_x.kn5"
+
+---- world::tests::the_uri_refuses_a_collider_and_any_other_file_of_a_t180_car stdout ----
+
+thread 'world::tests::the_uri_refuses_a_collider_and_any_other_file_of_a_t180_car' (20216) panicked at src\world.rs:182:64:
+/C%3A%5CUsers%5Cnname%5CAppData%5CLocal%5CTemp%5Ct180tb-world-uri-coll-27584%5Cac%5Ccontent%5Ccars%5Ct180_x_active%5Ccollider.kn5 was served
+
+---- world::tests::a_car_folder_that_is_not_a_t180_car_is_refused_through_the_uri_and_world_read stdout ----
+
+thread 'world::tests::a_car_folder_that_is_not_a_t180_car_is_refused_through_the_uri_and_world_read' (33320) panicked at src\world.rs:182:64:
+/C%3A%5CUsers%5Cnname%5CAppData%5CLocal%5CTemp%5Ct180tb-world-uri-plain-27584%5Cac%5Ccontent%5Ccars%5Cks_plain%5Cplain.kn5 was served
+
+
+failures:
+    world::tests::a_car_folder_that_is_not_a_t180_car_is_refused_through_the_uri_and_world_read
+    world::tests::the_uri_refuses_a_collider_and_any_other_file_of_a_t180_car
+    world::tests::the_uri_refuses_a_path_outside_content_cars_written_plainly_with_dotdot_or_with_encoded_dots
+    world::tests::the_uri_refuses_a_relative_path_a_broken_escape_and_a_nul
+    world::tests::the_uri_serves_a_t180_cars_kn5_and_its_skins_pictures
+
+test result: FAILED. 5 passed; 5 failed; 0 ignored; 0 measured; 157 filtered out; finished in 0.04s
+

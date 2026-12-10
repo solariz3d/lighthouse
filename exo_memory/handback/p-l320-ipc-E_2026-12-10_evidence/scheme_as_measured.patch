@@ -1,0 +1,234 @@
+diff --git a/src-tauri/src/lib.rs b/src-tauri/src/lib.rs
+index ac3d0cb..7b44c09 100644
+--- a/src-tauri/src/lib.rs
++++ b/src-tauri/src/lib.rs
+@@ -961,6 +961,8 @@ pub fn run() {
+     tauri::Builder::default()
+         .plugin(tauri_plugin_dialog::init())
+         .manage(Staged::default())   // the slot a long export's body is staged in (stage_files)
++        // the world's car files, fetched by its worker (world.rs: SCHEME, protocol; only a T-180 car's kn5 or a skin's picture, judged as world_read's)
++        .register_asynchronous_uri_scheme_protocol(world::SCHEME, world::protocol)
+         // The window is created hidden (tauri.conf.json "visible": false) and the page shows it once it has painted (app/titlebar.js revealWindow).
+         // If the page never runs at all, the window is shown here after a few seconds, so a broken page is never an invisible app
+         .setup(|app| {
+diff --git a/src-tauri/src/world.rs b/src-tauri/src/world.rs
+index 0e2eb28..c439c9c 100644
+--- a/src-tauri/src/world.rs
++++ b/src-tauri/src/world.rs
+@@ -60,6 +60,7 @@ pub fn car_files(root: &Path, path: &Path) -> Result<CarFiles, String> {
+ 
+ /// The file world_read may hand over, or why not: the car kn5 of a car folder, or a picture directly in one of its skins/<id>/.
+ pub fn readable(root: &Path, path: &Path) -> Result<PathBuf, String> {
++    not_remote(path)?;
+     let cars = cars_dir(root)?;
+     let p = fs::canonicalize(path).map_err(|e| format!("refused: {}: {e}", path.display()))?;
+     if !p.starts_with(&cars) { return Err(format!("refused: {} is not inside the AC folder's content\\cars", path.display())); }
+@@ -69,10 +70,79 @@ pub fn readable(root: &Path, path: &Path) -> Result<PathBuf, String> {
+     let parent_is = |name: &str, up: usize| p.ancestors().nth(up).and_then(|a| a.file_name()).and_then(|n| n.to_str()).map(|n| n.eq_ignore_ascii_case(name)).unwrap_or(false);
+     let ok = (depth == 2 && is_car_kn5(&p)) || (depth == 4 && parent_is("skins", 2) && PICTURE_EXT.contains(&ext_of(&p).as_str()));
+     if !ok { return Err(format!("refused: {} is not a car's kn5 or a skin's picture", path.display())); }
++    let car = p.ancestors().find(|a| a.parent() == Some(cars.as_path()));
++    let t180 = car.and_then(|c| c.file_name().and_then(|n| n.to_str()).map(|id| crate::home::read_car(c, id, crate::home::PINNED_CARS).is_some()));
++    if t180 != Some(true) { return Err(format!("refused: {} is not a T-180 car's file (the scan's test, home.rs read_car)", path.display())); }
+     if md.len() > READ_MAX_BYTES { return Err(format!("refused: {} is {} bytes, over the {} byte cap", path.display(), md.len(), READ_MAX_BYTES)); }
+     Ok(p)
+ }
+ 
++/// A path on a network share (\\host\share, \\?\UNC\, \\.\) is refused before any file-system call: canonicalize would reach out to that host.
++fn not_remote(path: &Path) -> Result<(), String> {
++    #[cfg(windows)]
++    {
++        use std::path::{Component, Prefix};
++        if let Some(Component::Prefix(pr)) = path.components().next() {
++            if !matches!(pr.kind(), Prefix::Disk(_) | Prefix::VerbatimDisk(_)) { return Err(format!("refused: {} is not on a local drive", path.display())); }
++        }
++    }
++    Ok(())
++}
++
++/// A URI path's %XX escapes decoded to the UTF-8 text they spell (any other byte passes as it is), or None for a broken escape, a NUL, or bytes that
++/// are not UTF-8.
++fn percent_decode(x: &str) -> Option<String> {
++    let b = x.as_bytes(); let mut out = Vec::with_capacity(b.len()); let mut i = 0;
++    while i < b.len() {
++        if b[i] == b'%' {
++            let h = b.get(i + 1..i + 3).filter(|h| h.iter().all(u8::is_ascii_hexdigit))?;
++            out.push(u8::from_str_radix(std::str::from_utf8(h).ok()?, 16).ok()?); i += 3;
++        } else { out.push(b[i]); i += 1; }
++    }
++    if out.contains(&0) { return None; }
++    String::from_utf8(out).ok()
++}
++
++/// The file a request to the t180car scheme may be answered with, or why not. The URI's path is one absolute file path, percent-encoded whole (the
++/// page's encodeURIComponent), judged by readable() exactly as world_read's was: decoded first, so an encoded `..` (%2e%2e) is judged where it lands.
++pub fn uri_file(root: &Path, uri_path: &str) -> Result<PathBuf, String> {
++    let text = percent_decode(uri_path.strip_prefix('/').unwrap_or(uri_path)).ok_or_else(|| format!("refused: {uri_path} is not a percent-encoded path"))?;
++    if !Path::new(&text).is_absolute() { return Err(format!("refused: {text} is not an absolute path")); }
++    readable(root, Path::new(&text))
++}
++
++/// The scheme's name: the page asks `http://t180car.localhost/<encodeURIComponent(path)>` (Windows; `t180car://localhost/...` elsewhere).
++pub const SCHEME: &str = "t180car";
++/// The app's own origins (Windows, Windows with https, the other platforms): only these may read an answer (a cross-origin fetch from the page).
++const APP_ORIGINS: &[&str] = &["http://tauri.localhost", "https://tauri.localhost", "tauri://localhost"];
++
++/// One request to the scheme answered: a GET for a file uri_file allows gets its bytes (200); anything else gets 403 (or 405 for a method other
++/// than GET) and the "refused: ..." text world_read gave as its Err. The Access-Control-Allow-Origin header names the asker only when it is the app.
++pub fn answer(root: Result<PathBuf, String>, method: &str, uri_path: &str, origin: Option<&str>) -> tauri::http::Response<Vec<u8>> {
++    let mut r = tauri::http::Response::builder();
++    if let Some(o) = origin.filter(|o| APP_ORIGINS.contains(o)) { r = r.header("Access-Control-Allow-Origin", o); }
++    let (status, kind, body) = if method != "GET" {
++        (405, "text/plain; charset=utf-8", format!("refused: {method} (the {SCHEME} scheme only reads)").into_bytes())
++    } else {
++        match root.and_then(|root| uri_file(&root, uri_path)) {
++            Err(e) => (403, "text/plain; charset=utf-8", e.into_bytes()),
++            Ok(p) => match fs::read(&p) {
++                Ok(b) => (200, "application/octet-stream", b),
++                Err(e) => (500, "text/plain; charset=utf-8", format!("{}: {e}", p.display()).into_bytes()),
++            },
++        }
++    };
++    r.status(status).header("Content-Type", kind).body(body).unwrap_or_else(|e| tauri::http::Response::new(format!("the answer could not be made: {e}").into_bytes()))
++}
++
++/// The scheme's handler (lib.rs registers it): each request answered off the page's thread, as world_read was.
++pub fn protocol(ctx: tauri::UriSchemeContext<'_, tauri::Wry>, req: tauri::http::Request<Vec<u8>>, responder: tauri::UriSchemeResponder) {
++    let app = ctx.app_handle().clone();
++    let (method, path) = (req.method().as_str().to_string(), req.uri().path().to_string());
++    let origin = req.headers().get("Origin").and_then(|v| v.to_str().ok()).map(|s| s.to_string());
++    tauri::async_runtime::spawn_blocking(move || responder.respond(answer(ac_root(&app), &method, &path, origin.as_deref())));
++}
++
+ fn ac_root(app: &tauri::AppHandle) -> Result<PathBuf, String> {
+     crate::ac::root_or_find(&crate::data_dir(app)?, &crate::ac::steam_path)?.ok_or_else(|| "refused: no Assetto Corsa folder is known".to_string())
+ }
+@@ -170,6 +240,115 @@ mod tests {
+         assert_eq!(walk(&d), before);
+         let _ = fs::remove_dir_all(&d);
+     }
++    /// The page's encodeURIComponent: every byte but A-Z a-z 0-9 - _ . ! ~ * ' ( ) as %XX, so a whole path is one URI segment.
++    fn enc(p: &Path) -> String {
++        s(p).bytes().map(|b| if b.is_ascii_alphanumeric() || b"-_.!~*'()".contains(&b) { (b as char).to_string() } else { format!("%{b:02X}") }).collect()
++    }
++    fn uri(p: &Path) -> String { format!("/{}", enc(p)) }
++    fn refused_for(ac: &Path, uri_path: &str, why: &str) {
++        let e = uri_file(ac, uri_path).err().unwrap_or_else(|| panic!("{uri_path} was served"));
++        assert!(e.starts_with("refused:") && e.contains(why), "{uri_path} gave {e}, not \"refused: ... {why}\"");
++    }
++
++    #[test]
++    fn the_uri_serves_a_t180_cars_kn5_and_its_skins_pictures() {
++        let d = tmp("uri-ok"); let ac = fake(&d); let car = ac.join("content").join("cars").join("t180_x_active");
++        assert_eq!(s(&uri_file(&ac, &uri(&car.join("t180_x.kn5"))).unwrap()), canon(car.join("t180_x.kn5")));
++        assert_eq!(s(&uri_file(&ac, &uri(&car.join("skins").join("red").join("body.dds"))).unwrap()), canon(car.join("skins").join("red").join("body.dds")));
++        let _ = fs::remove_dir_all(&d);
++    }
++
++    #[test]
++    fn the_uri_refuses_a_path_outside_content_cars_written_plainly_with_dotdot_or_with_encoded_dots() {
++        let d = tmp("uri-out"); let ac = fake(&d); let car = ac.join("content").join("cars").join("t180_x_active");
++        refused_for(&ac, &uri(&d.join("secret.dds")), "not inside the AC folder's content\\cars");
++        refused_for(&ac, &uri(&ac.join("content").join("tracks").join("t").join("t.kn5")), "not inside the AC folder's content\\cars");
++        let up6 = car.join("skins").join("red").join("..").join("..").join("..").join("..").join("..").join("..").join("secret.dds");
++        refused_for(&ac, &uri(&up6), "not inside the AC folder's content\\cars");
++        // the dots themselves encoded (%2e%2e), and the separators left raw: each decodes to the same six steps up
++        let red = uri(&car.join("skins").join("red"));
++        refused_for(&ac, &format!("{red}{}%5Csecret.dds", "%5C%2e%2e".repeat(6)), "not inside the AC folder's content\\cars");
++        refused_for(&ac, &format!("{red}{}%5Csecret.dds", "%5C%2E%2E".repeat(6)), "not inside the AC folder's content\\cars");
++        refused_for(&ac, &format!("{red}{}/secret.dds", "/..".repeat(6)), "not inside the AC folder's content\\cars");
++        let _ = fs::remove_dir_all(&d);
++    }
++
++    #[test]
++    fn the_uri_refuses_a_relative_path_a_broken_escape_and_a_nul() {
++        let d = tmp("uri-form"); let ac = fake(&d);
++        refused_for(&ac, "/content%5Ccars%5Ct180_x_active%5Ct180_x.kn5", "not an absolute path");
++        refused_for(&ac, "", "not an absolute path");
++        refused_for(&ac, "/C%3A%5Cx%zz.kn5", "not a percent-encoded path");
++        refused_for(&ac, "/C%3A%5Cx%5", "not a percent-encoded path");
++        refused_for(&ac, &format!("{}%00.dds", uri(&ac)), "not a percent-encoded path");
++        refused_for(&ac, "/C%3A%5C%FF%FE.kn5", "not a percent-encoded path");   // not UTF-8
++        let _ = fs::remove_dir_all(&d);
++    }
++
++    #[test]
++    fn the_uri_refuses_a_collider_and_any_other_file_of_a_t180_car() {
++        let d = tmp("uri-coll"); let ac = fake(&d); let car = ac.join("content").join("cars").join("t180_x_active");
++        refused_for(&ac, &uri(&car.join("collider.kn5")), "not a car's kn5 or a skin's picture");
++        refused_for(&ac, &uri(&car.join("data.acd")), "not a car's kn5 or a skin's picture");
++        refused_for(&ac, &uri(&car.join("skins").join("red").join("ui_skin.json")), "not a car's kn5 or a skin's picture");
++        let _ = fs::remove_dir_all(&d);
++    }
++
++    #[test]
++    fn a_car_folder_that_is_not_a_t180_car_is_refused_through_the_uri_and_world_read() {
++        let d = tmp("uri-plain"); let ac = fake(&d); let plain = ac.join("content").join("cars").join("ks_plain");
++        put(&plain.join("plain.kn5"), b"kn5"); put(&plain.join("skins").join("a").join("body.dds"), b"DDS");
++        put(&plain.join("ui").join("ui_car.json"), br#"{"name":"Plain","tags":["street"]}"#);
++        for f in [plain.join("plain.kn5"), plain.join("skins").join("a").join("body.dds")] {
++            refused_for(&ac, &uri(&f), "not a T-180 car");
++            assert!(readable(&ac, &f).unwrap_err().contains("not a T-180 car"), "world_read's judge too");
++        }
++        // a car the scan counts by its tag alone (no t180 in its id) is served
++        let tagged = ac.join("content").join("cars").join("ks_tagged");
++        put(&tagged.join("tagged.kn5"), b"kn5"); put(&tagged.join("ui").join("ui_car.json"), br#"{"name":"Tagged","tags":["T-180"]}"#);
++        assert!(uri_file(&ac, &uri(&tagged.join("tagged.kn5"))).is_ok());
++        let _ = fs::remove_dir_all(&d);
++    }
++
++    #[test]
++    #[cfg(windows)]
++    fn a_network_share_path_is_refused_before_it_is_looked_up() {
++        let d = tmp("uri-unc"); let ac = fake(&d);
++        for p in [r"\\example.invalid\share\t180_x\t180_x.kn5", r"\\?\UNC\example.invalid\share\t180_x.kn5", r"\\.\pipe\t180_x.kn5"] {
++            refused_for(&ac, &uri(Path::new(p)), "not on a local drive");
++            assert!(readable(&ac, Path::new(p)).unwrap_err().contains("not on a local drive"));
++        }
++        let _ = fs::remove_dir_all(&d);
++    }
++
++    fn header<'a>(r: &'a tauri::http::Response<Vec<u8>>, k: &str) -> Option<&'a str> { r.headers().get(k).and_then(|v| v.to_str().ok()) }
++
++    #[test]
++    fn the_scheme_answers_a_get_with_the_files_bytes_and_the_apps_origin_only() {
++        let d = tmp("ans-ok"); let ac = fake(&d); let car = ac.join("content").join("cars").join("t180_x_active");
++        let r = answer(Ok(ac.clone()), "GET", &uri(&car.join("skins").join("red").join("body.dds")), Some("http://tauri.localhost"));
++        assert_eq!((r.status().as_u16(), r.body().as_slice()), (200, &b"DDS red"[..]));
++        assert_eq!(header(&r, "Access-Control-Allow-Origin"), Some("http://tauri.localhost"));
++        let r = answer(Ok(ac.clone()), "GET", &uri(&car.join("t180_x.kn5")), Some("http://example.com"));
++        assert_eq!(header(&r, "Access-Control-Allow-Origin"), None, "another origin is not allowed to read the answer");
++        let _ = fs::remove_dir_all(&d);
++    }
++
++    #[test]
++    fn the_scheme_answers_a_refusal_with_403_and_its_refused_text_and_nothing_but_get_is_read() {
++        let d = tmp("ans-no"); let ac = fake(&d); let car = ac.join("content").join("cars").join("t180_x_active");
++        let r = answer(Ok(ac.clone()), "GET", &uri(&car.join("collider.kn5")), Some("http://tauri.localhost"));
++        assert_eq!(r.status().as_u16(), 403);
++        assert!(String::from_utf8_lossy(r.body()).starts_with("refused: "), "the page shows the same reason world_read gave");
++        assert_eq!(header(&r, "Access-Control-Allow-Origin"), Some("http://tauri.localhost"), "so the page can read why");
++        let r = answer(Err("refused: no Assetto Corsa folder is known".into()), "GET", &uri(&car.join("t180_x.kn5")), Some("http://tauri.localhost"));
++        assert_eq!((r.status().as_u16(), String::from_utf8_lossy(r.body()).into_owned()), (403, "refused: no Assetto Corsa folder is known".to_string()));
++        let r = answer(Ok(ac.clone()), "POST", &uri(&car.join("t180_x.kn5")), Some("http://tauri.localhost"));
++        assert_eq!(r.status().as_u16(), 405);
++        assert!(r.body().starts_with(b"refused: "));
++        let _ = fs::remove_dir_all(&d);
++    }
++
+     fn walk(d: &Path) -> Vec<(String, Vec<u8>)> {
+         let mut out = Vec::new(); let mut st = vec![d.to_path_buf()];
+         while let Some(p) = st.pop() { for e in fs::read_dir(&p).unwrap().filter_map(|e| e.ok()) { let q = e.path(); if q.is_dir() { st.push(q.clone()); out.push((s(&q), vec![])); } else { out.push((s(&q), fs::read(&q).unwrap())); } } }
+diff --git a/src-tauri/tauri.conf.json b/src-tauri/tauri.conf.json
+index dc41c49..b04d174 100644
+--- a/src-tauri/tauri.conf.json
++++ b/src-tauri/tauri.conf.json
+@@ -30,7 +30,7 @@
+         "style-src": "'self' 'unsafe-inline'",
+         "img-src": "'self' data:",
+         "worker-src": "'self' blob:",
+-        "connect-src": "'self' ipc: http://ipc.localhost",
++        "connect-src": "'self' ipc: http://ipc.localhost http://t180car.localhost",
+         "object-src": "'none'",
+         "base-uri": "'self'"
+       },

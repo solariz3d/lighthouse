@@ -1,0 +1,99 @@
+{
+ "at": "2026-12-10T07:21:46.782Z",
+ "app": "E release build (e-l320ipc)",
+ "rounds": 5,
+ "firstFrameMs": 2096.3,
+ "carsListed": 24,
+ "skin": {
+  "bytes": 67108992,
+  "sameBytesOnEveryRoute": true,
+  "routes": {
+   "invoke": {
+    "msEach": [
+     282.2,
+     292.2,
+     289.3,
+     281.1,
+     278.9
+    ],
+    "medianMs": 282.2,
+    "medianMBps": 238
+   },
+   "worker": {
+    "msEach": [
+     282.7,
+     284.6,
+     281.6,
+     278.3,
+     291.6
+    ],
+    "medianMs": 282.7,
+    "medianMBps": 237,
+    "inWorkerMsEach": [
+     279.4,
+     278.4,
+     278.5,
+     275.6,
+     288.2
+    ]
+   },
+   "page": {
+    "msEach": [
+     277,
+     313.3,
+     286.5,
+     275.5,
+     276.4
+    ],
+    "medianMs": 277,
+    "medianMBps": 242
+   }
+  }
+ },
+ "kn5": {
+  "bytes": 72955008,
+  "sameBytesOnEveryRoute": true,
+  "routes": {
+   "invoke": {
+    "msEach": [
+     298.8,
+     359.1,
+     303.7,
+     300.1,
+     303.3
+    ],
+    "medianMs": 303.3,
+    "medianMBps": 241
+   },
+   "worker": {
+    "msEach": [
+     304.8,
+     307.6,
+     301.8,
+     304.4,
+     305.2
+    ],
+    "medianMs": 304.8,
+    "medianMBps": 239,
+    "inWorkerMsEach": [
+     298.8,
+     301.2,
+     298.7,
+     297.9,
+     301.7
+    ]
+   },
+   "page": {
+    "msEach": [
+     300.4,
+     333.2,
+     330.5,
+     311,
+     297.9
+    ],
+    "medianMs": 311,
+    "medianMBps": 235
+   }
+  }
+ }
+}
