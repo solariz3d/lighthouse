@@ -1,0 +1,12 @@
+✔ row 1: a 1,000 m turn dragged in every look: the work frames' p95 is within one frame at 165 Hz (6.0 ms) (36492.171ms)
+ℹ p95 ms by look: {"aqua":[3.4],"skyline":[3.4],"glass":[2.7],"aurora":[3.1],"sigil":[3.1]}
+✔ row 2: a 2,000 m turn dragged in every look: p95 within one frame at 165 Hz (6.0 ms) (37521.3476ms)
+ℹ p95 ms by look: {"aqua":[3.3],"skyline":[3.5],"glass":[3.6],"aurora":[3.3],"sigil":[3.4]}
+✔ row 3: a 1,000 m and a 2,000 m piece stretched by its length handle: p95 within one frame at 165 Hz (6.0 ms) (14743.2557ms)
+ℹ p95 ms by length: {"1000":[3.8],"2000":[4.3]}
+✔ row 4: past the ordinary range the drag adapts and does not stall: a 20,000 m turn's p95 stays under 40 ms, at 20 or more rebuilds a second (11074.5622ms)
+ℹ 20,000 m: p95 9 ms, 42.3 rebuilds a second
+✔ row 5: the release is the exact road: a few hundred stations while the handle is held, a station every 2 m the moment it is let go (7451.5368ms)
+✔ row 6: a 1,000 m piece with bank, cup and edge typed, stretched by its length handle: p95 within 0.4.19's cost with margin (13.4 ms) (7469.0754ms)
+ℹ p95 8.6 ms, 65.7 rebuilds a second
+✔ row 7: a 1,000 m piece with a left edge typed, turned after a placed piece: p95 within one frame at 144 Hz (6.9 ms) (10185.716ms)

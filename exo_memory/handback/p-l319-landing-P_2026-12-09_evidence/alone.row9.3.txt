@@ -1,0 +1,4 @@
+✔ row 9: after 21 km whose last piece still rolls at its end (his 88.45°), the next piece stretched by its length handle: p95 at most 2 x the same drag with that piece flat (a proposed bar) (71508.2267ms)
+ℹ p95 rolling 38.3 / 33.9 ms, flat 18.6 / 20.4 ms (1.82 x)
+ℹ pass 1
+ℹ fail 0

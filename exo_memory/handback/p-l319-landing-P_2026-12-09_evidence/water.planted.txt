@@ -1,0 +1,6 @@
+✖ no water: the panel has no Water section, the shell no pour and no water state, an edit pours and draws nothing, and no file of the app names the water (83.6532ms)
+ℹ pass 0
+ℹ fail 1
+✖ failing tests:
+✖ no water: the panel has no Water section, the shell no pour and no water state, an edit pours and draws nothing, and no file of the app names the water (83.6532ms)
+  AssertionError [ERR_ASSERTION]: files of the app that still name the water: home\zz-probe.js
