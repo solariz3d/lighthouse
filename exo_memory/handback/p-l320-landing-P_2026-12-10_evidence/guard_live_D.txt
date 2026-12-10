@@ -1,0 +1,2 @@
+PLIVE scanned_cars=24 list_fail=0 files=407 readable=407 refused=0 other_cars_with_kn5=185 other_refused_as_not_t180=185 other_served=0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 164 filtered out; finished in 0.87s

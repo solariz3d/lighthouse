@@ -1,0 +1,10 @@
+# L320 fourth section (E's guard), P, D. Read only before the install; announced on the board first.
+at 07:28:56Z: t180 0, acs 0, LogonUI 1
+before: sha256 77F18888F109155B 28507648 B, backup byte-equal        (A's FX install; kept in scratch as installed-before-l320ipc.exe)
+installer exit 0 in 2205 ms                                          (setup /S, hidden; setup sha256 8651c6260270e2b8, 20377878 B, 0.4.43)
+after: sha256 EAEEC065502B169A 28515328 B
+built: sha256 B1C8EF28413C8FB2 (release build ended 07:27:50Z, from the clean tree at 2a4d4802f)
+t180 running after install: 0
+# cmp -l installed built | wc -l -> 3   (the installer stamp, as before)
+# grep -ac 'is not a T-180 car' installed exe -> 1; grep -ac 'is not on a local drive' -> 1
+# src-tauri/dist: 337 files, 0 kn5/dds/acd; cars.js over the dist list: 80 checked, 0 found

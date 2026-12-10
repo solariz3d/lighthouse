@@ -1,0 +1,31 @@
+// Appended to src-tauri/src/world.rs in P's landing worktree at 2a4d4802f, run once, then removed (git checkout -- src-tauri/src/world.rs):
+//   cargo test --lib p_live_guard_over_d_cars -- --ignored --nocapture   (under heavy-run, BelowNormal; target C:\consonance-scratch\p-d707\target)
+// Read only over D's AC folder; prints counts only, never a car's name.
+#[cfg(test)]
+mod p_live_tmp {
+    use super::*;
+    #[test]
+    #[ignore]
+    fn p_live_guard_over_d_cars() {
+        let root = Path::new(r"G:\SteamLibrary\steamapps\common\assettocorsa");
+        let sc = crate::home::scan(Some(root), crate::home::PINNED_TRACKS, crate::home::PINNED_CARS);
+        let (mut cars, mut files, mut ok, mut refused, mut listfail) = (0, 0, 0, 0, 0);
+        for c in &sc.cars {
+            cars += 1;
+            let cf = match car_files(root, Path::new(&c.path)) { Ok(cf) => cf, Err(_) => { listfail += 1; continue } };
+            let mut all = vec![cf.kn5.clone()]; for v in cf.skins.values() { all.extend(v.iter().cloned()); }
+            for f in all { files += 1; match readable(root, Path::new(&f)) { Ok(_) => ok += 1, Err(e) if e.contains("bytes, over the") => ok += 1, Err(_) => refused += 1 } }
+        }
+        let scanned: std::collections::HashSet<String> = sc.cars.iter().map(|c| c.id.to_ascii_lowercase()).collect();
+        let (mut others, mut other_refused, mut other_served) = (0, 0, 0);
+        for e in fs::read_dir(root.join("content").join("cars")).unwrap().filter_map(|e| e.ok()) {
+            let id = e.file_name().to_string_lossy().to_ascii_lowercase();
+            if scanned.contains(&id) || !e.path().is_dir() { continue; }
+            let Some(k) = fs::read_dir(e.path()).ok().and_then(|r| r.filter_map(|x| x.ok()).map(|x| x.path()).find(|p| p.is_file() && is_car_kn5(p))) else { continue };
+            others += 1;
+            match readable(root, &k) { Err(e) if e.contains("not a T-180 car") => other_refused += 1, Err(_) => {}, Ok(_) => other_served += 1 }
+        }
+        println!("PLIVE scanned_cars={cars} list_fail={listfail} files={files} readable={ok} refused={refused} other_cars_with_kn5={others} other_refused_as_not_t180={other_refused} other_served={other_served}");
+        assert_eq!(refused + listfail + other_served, 0);
+    }
+}
