@@ -1,0 +1,12 @@
+# L320 fifth section (C's Replays), P, D. Announced on the board first; checked his hub closed first.
+at 07:36:31Z: t180 0, acs 0, Content Manager 0, LogonUI 1 (no launch here, so the lock screen does not matter)
+before: sha256 EAEEC065502B169A 28515328 B, backup byte-equal        (E's guard install; kept in scratch as installed-before-l320replays.exe)
+setup: sha256 8680ED6BAB5256C8 20413233 B (0.4.43), built exe sha256 58D10397BA45EAF0 (release build ended 07:35:50Z, clean tree at c5932ffc3)
+installer exit 0 in 2239 ms at 07:36:43Z                             (setup /S, hidden)
+after: sha256 EDC6F6ACDD23EEC3 28662784 B
+t180 running after install: 0
+# cmp -l installed built | wc -l -> 3   (the installer stamp, as before)
+# grep -ac in the installed exe: "is not in AC's replay folder" 1, "replay_rename" 1, "T180_RECYCLE_PATH" 2, "is not a T-180 car" 1 (E's guard still in),
+#   "home/media/replays.js" 1 (the asset key). The page's own text is not found in the clear, nor is A's fx.js text: the frontend is stored compressed.
+# src-tauri/dist: 338 files (337 + media/replays.js), 0 kn5/dds/acd; cars.js over the dist list: 80 checked, 0 found;
+#   dist app/home/media/replays.js byte-equal to app/home/media/replays.js (cmp)

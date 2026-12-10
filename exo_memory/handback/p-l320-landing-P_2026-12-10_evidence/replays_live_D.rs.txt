@@ -1,0 +1,21 @@
+
+#[cfg(test)]
+mod p_live_tmp {
+    // P, L320 landing fifth section: READ ONLY over his real replay folder. list() and spot() only; nothing is moved, renamed or deleted;
+    // only counts are printed, never a name.
+    use super::*;
+    #[test]
+    #[ignore]
+    fn p_live_list_and_guard_over_d_replays() {
+        let docs = PathBuf::from(std::env::var("T180_PLIVE_DOCS").expect("T180_PLIVE_DOCS"));
+        let v = list(&docs);
+        let (mut root, mut temp, mut other, mut spot_ok, mut spot_refused, mut no_ending) = (0, 0, 0, 0, 0, 0);
+        for f in &v {
+            match f.category.as_deref() { None => root += 1, Some(c) if c.eq_ignore_ascii_case(AUTOSAVE) => temp += 1, Some(_) => other += 1 }
+            if Path::new(&f.path).extension().is_none() { no_ending += 1; }
+            match spot(&docs, Path::new(&f.path)) { Ok(_) => spot_ok += 1, Err(_) => spot_refused += 1 }
+        }
+        let outside = spot(&docs, &docs.join("cfg").join("race.ini")).is_err();
+        println!("PLIVE listed={} root={root} temp={temp} other_category={other} no_ending={no_ending} spot_ok={spot_ok} spot_refused={spot_refused} cfg_race_ini_refused={outside}", v.len());
+    }
+}
