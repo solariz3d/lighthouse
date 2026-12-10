@@ -111,3 +111,20 @@ In this order. Each item is its own small lap. Each pane stops clean with "stopp
 4. **Piece 13, the garage: research only.** NFS Underground 2's car select and other showroom menus; Blender → three.js (glTF) with named
    spot and camera markers; free-licence garage assets. One researcher, to a file.
 Not tonight, because each is his call: the standby glow, the car list for the slots, the test-installed tracks, Paint (licence).
+
+## Night, part 2 (librarian, 12-10 01:4x): the first queue is done, and his 23:20 says work until the budget ends
+
+These are the next roadmap pieces that need no call from him, in order. Each is one small lap, and each stops clean on "stopped at:".
+1. **Two small owed fixes**, one pane, check it:
+   - replays.rs `spot()` refuses a network-share path before it canonicalises (E's `not_remote` from world.rs).
+   - The world's bytes: cars that are not chosen load a smaller mip of their 64 MB skins first. The full skin streams in when a car is
+     chosen or near. Measure the cold open before and after with P's cold.js. Bar: no visible change on the chosen car.
+2. **Piece 21, settings profiles CM also reads**, prove it (stored data):
+   - First read a Video `.cmpreset` that CM itself saves. On D, have CM save one only if the folder is empty; otherwise read an existing one.
+   - Then Save as profile and Load profile in the hub's Settings for video, audio and assists, written byte-for-byte as CM writes them.
+     Controls profiles go to AC's savedsetups.
+   - Red first on fixtures. Never overwrite one of his presets without the save | cancel ask.
+3. **Piece 17, Textures**: mount `src/texmaker/` as the hub's Textures mode, entered from the hub and left by HUB with the shared leave ask.
+   This is the existing maker only; the Photoshop-model work is a later lap. Check it.
+Not tonight, because each is his call: the garage (hangar, or a garage with numbered spots), GLTFLoader, the standby glow, the slot list,
+the test-installed tracks, Paint (licence), and 0.5.0.
