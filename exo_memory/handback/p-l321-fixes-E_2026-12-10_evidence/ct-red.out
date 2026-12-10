@@ -1,0 +1,39 @@
+
+running 20 tests
+test replays::tests::plain_drops_the_verbatim_prefix ... ok
+test replays::tests::a_replay_folder_that_is_missing_refuses_everything ... ok
+test replays::tests::keep_takes_the_autosave_folder_in_any_case ... ok
+test replays::tests::the_list_is_newest_first ... ok
+test replays::tests::the_real_delete_puts_the_file_in_the_recycle_bin ... ok
+test replays::tests::a_network_share_replay_path_is_refused_before_it_is_looked_up_and_nothing_runs ... FAILED
+test replays::tests::a_dotdot_path_is_judged_where_it_lands ... ok
+test replays::tests::delete_hands_the_plain_path_to_the_recycle_bin_once ... ok
+test replays::tests::show_hands_explorer_the_plain_file ... ok
+test replays::tests::play_hands_cm_the_plain_file_and_is_refused_with_no_cm_or_while_ac_runs ... ok
+test replays::tests::rename_stays_in_its_folder_and_ends_in_acreplay ... ok
+test replays::tests::keep_moves_an_autosave_up_into_the_replay_folder_with_its_bytes_and_time ... ok
+test replays::tests::the_list_is_every_acreplay_and_file_with_no_ending_one_level_down_with_its_category ... ok
+test replays::tests::a_delete_that_leaves_the_file_or_fails_is_an_error_and_nothing_else_is_touched ... ok
+test replays::tests::keep_refuses_when_a_kept_replay_has_that_name_and_both_stay_as_they_were ... ok
+test replays::tests::keep_refuses_a_replay_that_is_not_an_autosave ... ok
+test replays::tests::rename_refuses_a_name_that_is_taken_and_both_stay_as_they_were ... ok
+test replays::tests::rename_to_its_own_name_changes_nothing_and_a_change_of_case_is_made ... ok
+test replays::tests::rename_refuses_names_windows_or_cm_refuse_and_changes_nothing ... ok
+test replays::tests::every_operation_refuses_a_path_outside_the_replay_folder_and_runs_nothing ... ok
+
+failures:
+
+---- replays::tests::a_network_share_replay_path_is_refused_before_it_is_looked_up_and_nothing_runs stdout ----
+
+thread 'replays::tests::a_network_share_replay_path_is_refused_before_it_is_looked_up_and_nothing_runs' (7664) panicked at src\replays.rs:388:9:
+each path refused as not local, before it is looked up:
+\\example.invalid\share\race one.acreplay gave Err("refused: \\\\example.invalid\\share\\race one.acreplay: The network path was not found. (os error 53)")
+\\?\UNC\example.invalid\share\race one.acreplay gave Err("refused: \\\\?\\UNC\\example.invalid\\share\\race one.acreplay: The network path was not found. (os error 53)")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    replays::tests::a_network_share_replay_path_is_refused_before_it_is_looked_up_and_nothing_runs
+
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 164 filtered out; finished in 0.04s
+

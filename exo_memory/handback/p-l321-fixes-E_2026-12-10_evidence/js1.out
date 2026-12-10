@@ -1,0 +1,41 @@
+[32m✔ row 1: nothing is drawn at the centre, where the car sits: the world slot is empty and no panel reaches in, at 1400 x 860 and 900 x 600 in every session [90m(9840.8282ms)[39m[39m
+[32m✔ row 2: the placeholder world is full-bleed: its box is the whole Drive page, and a backdrop picture covers it [90m(3211.0308ms)[39m[39m
+[32m✔ row 3: the world fills its slot: the <t180-world> element in #drive-world has the slot's whole box when it is ready [90m(3208.3673ms)[39m[39m
+[32m✔ row 4: Content Manager not found is drawn before DRIVE, with a field for its path; a wrong path is refused in words, the right one ends the state [90m(3191.8617ms)[39m[39m
+[32m✔ row 5: the first run shows a welcome at the left, never at the centre, until Got it; a hub with a saved choice shows none [90m(4985.5785ms)[39m[39m
+[32m✔ row 6: the hub look's bundled faces load in the page: DRIVE is drawn in Barlow Condensed and the words in IBM Plex Sans (L320) [90m(1587.7691ms)[39m[39m
+[32m✔ two asks for one car share one read, in flight and after [90m(0.7894ms)[39m[39m
+[32m✔ a skin is kept per car and skin, apart from the car [90m(0.1442ms)[39m[39m
+[32m✔ a failed read reaches every asker and is not kept: the next ask reads again [90m(0.2791ms)[39m[39m
+[32m✔ a new AC folder drops everything kept, each value once through onDrop [90m(0.1605ms)[39m[39m
+[32m✔ the same AC folder again keeps everything [90m(0.5172ms)[39m[39m
+[32m✔ a read still in flight when the folder changes reaches its asker but is never kept, and is dropped [90m(2.5914ms)[39m[39m
+[32m✔ keep(list) drops the cars no longer listed, with their skins, and keeps the rest [90m(0.1923ms)[39m[39m
+[32m✔ an empty or non-string car or skin id is refused before any read [90m(0.1398ms)[39m[39m
+[32m✔ a BC1 file is read as stored: its format, size and every mip level, with no texel decoded [90m(1.4047ms)[39m[39m
+[32m✔ DXT3 and DXT5 are BC2 and BC3, 16 bytes a block [90m(0.1409ms)[39m[39m
+[32m✔ a BC1 block decodes to its four colours, red to blue in thirds [90m(0.2148ms)[39m[39m
+[32m✔ BC1 with colour 0 not above colour 1 has a transparent black fourth colour [90m(0.1044ms)[39m[39m
+[32m✔ a BC3 block decodes its alpha from the eight-step ramp [90m(0.0893ms)[39m[39m
+[32m✔ an uncompressed 32-bit DDS (the builder's own writer) is read back texel for texel as RGBA8 [90m(0.3564ms)[39m[39m
+[32m✔ a 24-bit DDS is read through its masks with alpha 255 [90m(0.0862ms)[39m[39m
+[32m✔ the plan keeps BC compressed where the adapter has BC, and decodes level 0 where it does not [90m(0.1796ms)[39m[39m
+[32m✔ a BC texture whose sides are not whole blocks is decoded, never uploaded compressed [90m(0.1709ms)[39m[39m
+[32m✔ a short file, a missing magic and an unknown format are refused by name [90m(0.3755ms)[39m[39m
+[32m✔ a file that claims more mips than it holds keeps the levels it has, and says so [90m(0.0996ms)[39m[39m
+[32m✔ 32-bit DDS in each byte order, with and without alpha, read as RGBA8; a mask that is not whole bytes is scaled to 0..255 [90m(0.2038ms)[39m[39m
+[32m✔ a large uncompressed level reads the same texels whichever byte order it is stored in [90m(1.9791ms)[39m[39m
+[32m✔ a DX10 BC3 file (DXGI 76, 77 or 78, the sRGB one his skins use) is read as BC3 from byte 148, every mip level [90m(0.2594ms)[39m[39m
+[32m✔ a DX10 BC1 or BC2 file is read as BC1 or BC2 [90m(0.1574ms)[39m[39m
+[32m✔ a DX10 BC7 file (DXGI 98 or 99) is read as BC7, 16 bytes a block, and goes to the GPU compressed where the adapter has BC [90m(0.1627ms)[39m[39m
+[32m✔ BC7 where it cannot go compressed (no BC on the adapter, or not whole blocks) is refused by name, never drawn wrong [90m(0.1185ms)[39m[39m
+[32m✔ a DX10 8-bit RGBA or BGRA file is read to RGBA8 in its own byte order; BGRX gets alpha 255 [90m(0.1384ms)[39m[39m
+[32m✔ a DX10 file the world cannot show is refused by name: another format, a cube, an array, not 2D, or a header cut short [90m(0.2836ms)[39m[39m
+[34mℹ tests 33[39m
+[34mℹ suites 0[39m
+[34mℹ pass 33[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 26556.6488[39m

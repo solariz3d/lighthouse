@@ -1,0 +1,507 @@
+{
+ "at": "2026-12-10T07:57:32.559Z",
+ "rounds": 3,
+ "summary": {
+  "before": {
+   "n": 3,
+   "firstFrameMs": [
+    2519.1,
+    2091.1,
+    2100.4
+   ],
+   "medianFirstFrameMs": 2100.4,
+   "carsStepMs": [
+    1930.9,
+    1682.6,
+    1705.8
+   ],
+   "medianCarsStepMs": 1705.8,
+   "restMs": [
+    6717.3,
+    6401.5,
+    6144.6
+   ],
+   "medianRestMs": 6401.5,
+   "texMB": [
+    2187,
+    2187,
+    2187
+   ]
+  },
+  "after": {
+   "n": 3,
+   "firstFrameMs": [
+    1822.1,
+    1580.8,
+    1648.7
+   ],
+   "medianFirstFrameMs": 1648.7,
+   "carsStepMs": [
+    1384.7,
+    1178.6,
+    1210.2
+   ],
+   "medianCarsStepMs": 1210.2,
+   "restMs": [
+    4838,
+    4684.3,
+    5145.3
+   ],
+   "medianRestMs": 4838,
+   "texMB": [
+    1469,
+    1469,
+    1469
+   ]
+  }
+ },
+ "runs": [
+  {
+   "build": "before",
+   "msSpawnToFirstFrameRead": 13776,
+   "firstFrameMs": 2519.1,
+   "carsStepMs": 1930.9,
+   "restMs": 6717.3,
+   "chosenAtFirstFrame": null,
+   "steps": [
+    {
+     "name": "scan",
+     "ms": 37.2
+    },
+    {
+     "name": "looks",
+     "ms": 2.2
+    },
+    {
+     "name": "renderer.init",
+     "ms": 246
+    },
+    {
+     "name": "look glass",
+     "ms": 10.5
+    },
+    {
+     "name": "cars (5 first)",
+     "ms": 1930.9
+    },
+    {
+     "name": "compile",
+     "ms": 176.8
+    },
+    {
+     "name": "first frame",
+     "ms": 31.2
+    }
+   ],
+   "slots": 24,
+   "loaded": 24,
+   "sharp": null,
+   "texMB": 2187,
+   "decoded": 422,
+   "bc": true,
+   "sides": {
+    "chosen": null,
+    "right1": null,
+    "left1": null,
+    "right2": null,
+    "left2": null
+   },
+   "glide": null
+  },
+  {
+   "build": "after",
+   "msSpawnToFirstFrameRead": 11967,
+   "firstFrameMs": 1822.1,
+   "carsStepMs": 1384.7,
+   "restMs": 4838,
+   "chosenAtFirstFrame": {
+    "i": 0,
+    "side": 4096,
+    "sharp": true,
+    "skin": true
+   },
+   "steps": [
+    {
+     "name": "scan",
+     "ms": 36.8
+    },
+    {
+     "name": "looks",
+     "ms": 4.1
+    },
+    {
+     "name": "renderer.init",
+     "ms": 118.1
+    },
+    {
+     "name": "look glass",
+     "ms": 10.6
+    },
+    {
+     "name": "cars (5 first)",
+     "ms": 1384.7
+    },
+    {
+     "name": "compile",
+     "ms": 162.7
+    },
+    {
+     "name": "first frame",
+     "ms": 26.7
+    }
+   ],
+   "slots": 24,
+   "loaded": 24,
+   "sharp": 3,
+   "texMB": 1469,
+   "decoded": 424,
+   "bc": true,
+   "sides": {
+    "chosen": {
+     "i": 0,
+     "side": 4096,
+     "sharp": true,
+     "skin": true
+    },
+    "right1": {
+     "i": 1,
+     "side": 4096,
+     "sharp": true,
+     "skin": true
+    },
+    "left1": {
+     "i": 23,
+     "side": 4096,
+     "sharp": true,
+     "skin": true
+    },
+    "right2": {
+     "i": 2,
+     "side": 16,
+     "sharp": false,
+     "skin": true
+    },
+    "left2": {
+     "i": 22,
+     "side": 1024,
+     "sharp": false,
+     "skin": true
+    }
+   },
+   "glide": {
+    "before": {
+     "i": 3,
+     "side": 16,
+     "sharp": false,
+     "skin": true
+    },
+    "sharpAfterMs": 11.2,
+    "glideLandedMs": 717.9,
+    "after": {
+     "i": 3,
+     "side": 16,
+     "sharp": true,
+     "skin": true
+    }
+   }
+  },
+  {
+   "build": "after",
+   "msSpawnToFirstFrameRead": 11418,
+   "firstFrameMs": 1580.8,
+   "carsStepMs": 1178.6,
+   "restMs": 4684.3,
+   "chosenAtFirstFrame": {
+    "i": 0,
+    "side": 4096,
+    "sharp": true,
+    "skin": true
+   },
+   "steps": [
+    {
+     "name": "scan",
+     "ms": 35.5
+    },
+    {
+     "name": "looks",
+     "ms": 2.5
+    },
+    {
+     "name": "renderer.init",
+     "ms": 107
+    },
+    {
+     "name": "look glass",
+     "ms": 9.9
+    },
+    {
+     "name": "cars (5 first)",
+     "ms": 1178.6
+    },
+    {
+     "name": "compile",
+     "ms": 149.5
+    },
+    {
+     "name": "first frame",
+     "ms": 25.6
+    }
+   ],
+   "slots": 24,
+   "loaded": 24,
+   "sharp": 3,
+   "texMB": 1469,
+   "decoded": 424,
+   "bc": true,
+   "sides": {
+    "chosen": {
+     "i": 0,
+     "side": 4096,
+     "sharp": true,
+     "skin": true
+    },
+    "right1": {
+     "i": 1,
+     "side": 4096,
+     "sharp": true,
+     "skin": true
+    },
+    "left1": {
+     "i": 23,
+     "side": 4096,
+     "sharp": true,
+     "skin": true
+    },
+    "right2": {
+     "i": 2,
+     "side": 16,
+     "sharp": false,
+     "skin": true
+    },
+    "left2": {
+     "i": 22,
+     "side": 1024,
+     "sharp": false,
+     "skin": true
+    }
+   },
+   "glide": {
+    "before": {
+     "i": 3,
+     "side": 16,
+     "sharp": false,
+     "skin": true
+    },
+    "sharpAfterMs": 10.5,
+    "glideLandedMs": 718.3,
+    "after": {
+     "i": 3,
+     "side": 16,
+     "sharp": true,
+     "skin": true
+    }
+   }
+  },
+  {
+   "build": "before",
+   "msSpawnToFirstFrameRead": 13027,
+   "firstFrameMs": 2091.1,
+   "carsStepMs": 1682.6,
+   "restMs": 6401.5,
+   "chosenAtFirstFrame": null,
+   "steps": [
+    {
+     "name": "scan",
+     "ms": 26.8
+    },
+    {
+     "name": "looks",
+     "ms": 4.3
+    },
+    {
+     "name": "renderer.init",
+     "ms": 113.7
+    },
+    {
+     "name": "look glass",
+     "ms": 10.8
+    },
+    {
+     "name": "cars (5 first)",
+     "ms": 1682.6
+    },
+    {
+     "name": "compile",
+     "ms": 149.8
+    },
+    {
+     "name": "first frame",
+     "ms": 26.7
+    }
+   ],
+   "slots": 24,
+   "loaded": 24,
+   "sharp": null,
+   "texMB": 2187,
+   "decoded": 422,
+   "bc": true,
+   "sides": {
+    "chosen": null,
+    "right1": null,
+    "left1": null,
+    "right2": null,
+    "left2": null
+   },
+   "glide": null
+  },
+  {
+   "build": "before",
+   "msSpawnToFirstFrameRead": 12710,
+   "firstFrameMs": 2100.4,
+   "carsStepMs": 1705.8,
+   "restMs": 6144.6,
+   "chosenAtFirstFrame": null,
+   "steps": [
+    {
+     "name": "scan",
+     "ms": 32.7
+    },
+    {
+     "name": "looks",
+     "ms": 2.1
+    },
+    {
+     "name": "renderer.init",
+     "ms": 100.1
+    },
+    {
+     "name": "look glass",
+     "ms": 9.9
+    },
+    {
+     "name": "cars (5 first)",
+     "ms": 1705.8
+    },
+    {
+     "name": "compile",
+     "ms": 151.6
+    },
+    {
+     "name": "first frame",
+     "ms": 26.5
+    }
+   ],
+   "slots": 24,
+   "loaded": 24,
+   "sharp": null,
+   "texMB": 2187,
+   "decoded": 422,
+   "bc": true,
+   "sides": {
+    "chosen": null,
+    "right1": null,
+    "left1": null,
+    "right2": null,
+    "left2": null
+   },
+   "glide": null
+  },
+  {
+   "build": "after",
+   "msSpawnToFirstFrameRead": 11980,
+   "firstFrameMs": 1648.7,
+   "carsStepMs": 1210.2,
+   "restMs": 5145.3,
+   "chosenAtFirstFrame": {
+    "i": 0,
+    "side": 4096,
+    "sharp": true,
+    "skin": true
+   },
+   "steps": [
+    {
+     "name": "scan",
+     "ms": 46.6
+    },
+    {
+     "name": "looks",
+     "ms": 3.4
+    },
+    {
+     "name": "renderer.init",
+     "ms": 117.2
+    },
+    {
+     "name": "look glass",
+     "ms": 10.6
+    },
+    {
+     "name": "cars (5 first)",
+     "ms": 1210.2
+    },
+    {
+     "name": "compile",
+     "ms": 161
+    },
+    {
+     "name": "first frame",
+     "ms": 26.6
+    }
+   ],
+   "slots": 24,
+   "loaded": 24,
+   "sharp": 3,
+   "texMB": 1469,
+   "decoded": 424,
+   "bc": true,
+   "sides": {
+    "chosen": {
+     "i": 0,
+     "side": 4096,
+     "sharp": true,
+     "skin": true
+    },
+    "right1": {
+     "i": 1,
+     "side": 4096,
+     "sharp": true,
+     "skin": true
+    },
+    "left1": {
+     "i": 23,
+     "side": 4096,
+     "sharp": true,
+     "skin": true
+    },
+    "right2": {
+     "i": 2,
+     "side": 16,
+     "sharp": false,
+     "skin": true
+    },
+    "left2": {
+     "i": 22,
+     "side": 1024,
+     "sharp": false,
+     "skin": true
+    }
+   },
+   "glide": {
+    "before": {
+     "i": 3,
+     "side": 16,
+     "sharp": false,
+     "skin": true
+    },
+    "sharpAfterMs": 11.8,
+    "glideLandedMs": 725.1,
+    "after": {
+     "i": 3,
+     "side": 16,
+     "sharp": true,
+     "skin": true
+    }
+   }
+  }
+ ]
+}

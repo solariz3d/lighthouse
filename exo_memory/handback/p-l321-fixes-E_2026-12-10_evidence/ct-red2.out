@@ -1,0 +1,46 @@
+
+running 11 tests
+test world::tests::a_24_bit_dds_that_is_not_square_shrinks_each_side_to_fit ... FAILED
+test world::tests::a_dds_shrink_cannot_make_leaves_the_file_as_it_is ... ok
+test world::tests::a_dds_with_stored_mips_is_cut_to_its_first_level_inside_the_side_and_keeps_the_rest ... FAILED
+test world::tests::a_large_32_bit_dds_with_one_level_is_box_averaged_to_the_side_asked_for ... FAILED
+test world::tests::a_network_share_path_is_refused_before_it_is_looked_up ... ok
+test world::tests::a_dotdot_path_is_judged_where_it_lands ... ok
+test world::tests::a_car_lists_its_one_car_kn5_and_each_skins_pictures ... ok
+test world::tests::a_folder_with_no_or_two_car_kn5s_and_a_folder_outside_cars_are_refused ... ok
+test world::tests::only_a_cars_kn5_or_a_skins_picture_is_readable ... ok
+test world::tests::a_car_folder_that_is_not_a_t180_car_is_refused_and_one_the_scan_counts_by_its_tag_is_read ... ok
+test world::tests::reading_leaves_the_folder_as_it_was ... ok
+
+failures:
+
+---- world::tests::a_24_bit_dds_that_is_not_square_shrinks_each_side_to_fit stdout ----
+
+thread 'world::tests::a_24_bit_dds_that_is_not_square_shrinks_each_side_to_fit' (18088) panicked at src\world.rs:285:9:
+assertion `left == right` failed
+  left: (8, 2, 176)
+ right: (2, 1, 134)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- world::tests::a_dds_with_stored_mips_is_cut_to_its_first_level_inside_the_side_and_keeps_the_rest stdout ----
+
+thread 'world::tests::a_dds_with_stored_mips_is_cut_to_its_first_level_inside_the_side_and_keeps_the_rest' (20732) panicked at src\world.rs:259:9:
+assertion `left == right` failed: 4x4, three levels left
+  left: (16, 16, 5)
+ right: (4, 4, 3)
+
+---- world::tests::a_large_32_bit_dds_with_one_level_is_box_averaged_to_the_side_asked_for stdout ----
+
+thread 'world::tests::a_large_32_bit_dds_with_one_level_is_box_averaged_to_the_side_asked_for' (13320) panicked at src\world.rs:245:9:
+assertion `left == right` failed: width, height, header + 4x4 texels
+  left: (8, 8, 384)
+ right: (4, 4, 192)
+
+
+failures:
+    world::tests::a_24_bit_dds_that_is_not_square_shrinks_each_side_to_fit
+    world::tests::a_dds_with_stored_mips_is_cut_to_its_first_level_inside_the_side_and_keeps_the_rest
+    world::tests::a_large_32_bit_dds_with_one_level_is_box_averaged_to_the_side_asked_for
+
+test result: FAILED. 8 passed; 3 failed; 0 ignored; 0 measured; 177 filtered out; finished in 0.03s
+
