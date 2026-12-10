@@ -1,0 +1,12 @@
+# L320 third section (A's FX), P, D. Read only before the install; announced on the board first.
+# 07:20:58Z: t180 1 = pid 35072, E's scratch build (e-d707 target), parent node, started 07:20:53Z: not his installed hub. Waited.
+# wait loop (tasklist every 2 s) -> "absent 60 s at 07:22:49Z"; heavy-run --status: no exclusive hold, slots 1 and 2 free
+at 07:23:01Z: t180 0, acs 0, LogonUI 1
+before: sha256 DC37796704C85A17 28506112 B, backup byte-equal        (E's L320 install; kept in scratch as installed-before-l320fx.exe)
+installer exit 0 in 2214 ms                                          (setup /S, hidden; setup sha256 599cbc137c30d710, 20376577 B, 0.4.43)
+after: sha256 77F18888F109155B 28507648 B
+built: sha256 2BB62FBDD922CA4E
+t180 running after install: 0
+# cmp -l installed built | wc -l -> 3   (the installer stamp, as before)
+# grep -ac 'fx/fx.js' installed exe -> 1 (the asset path; content is compressed)
+# src-tauri/dist: 337 files (336 + fx.js), 0 kn5/dds/acd; cars.js over the dist list: 80 checked, 0 found
