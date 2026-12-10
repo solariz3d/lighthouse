@@ -1,0 +1,37 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+✔ a new name is saved at once, with a stamp profiles.rs accepts and no assist values for video (1.6345ms)
+✔ a taken name stops at the ask; Cancel sends nothing more (0.2096ms)
+✔ a taken name is saved over only after Save (0.6372ms)
+✔ a load waits for its Load, then tells the page to re-read (0.3641ms)
+✔ an assists profile carries the hub's fuel and tyre wear, and reading one asks nothing and names what T-180 keeps locked (0.2478ms)
+✔ an error is shown as it came, the ask closes, and one action runs at a time (0.118ms)
+✔ the card asks Save | Cancel in its own place and is disabled with its reason (0.5095ms)
+✔ the stamp is local time in the one form profiles.rs accepts (0.066ms)
+✔ row 1: every slider shows the value its file holds, off CM's tick grid too (Saturation 110 is not shown as 108) (883.9038ms)
+✔ a file value is read as CM reads it: "1" alone is on, an inverted key flips, a 0-1 level is a percentage, a missing key is CM's default (0.8528ms)
+✔ a page value is written as CM writes it, and one out of range or off its list is refused (0.3464ms)
+✔ load reads the files and CM's own values for the mirror, and the rows show what the files hold (0.7583ms)
+✔ save writes each changed file once, with the local stamp, and a change set back to the file's value is not written (0.8931ms)
+✔ a file whose write fails keeps its changes and its error, and the others are saved (0.2316ms)
+✔ without the native side the page is an error state, never a throw (0.1682ms)
+✔ the backup stamp is the local time as yyyy-mm-dd_hhmmss (0.0521ms)
+✔ CM's Quick Drive state reads as named fields, and anything else as null (0.0975ms)
+✔ the schema writes only AC's files, never a CM or CSP key, and every row names a file on its list (0.64ms)
+✔ the rows his rulings leave out are not written: the H-shifter (F1), the ABS, TC, turbo, engine-brake and MGU messages (F2-F5), and the downshift notification (H1, not answered) (0.1673ms)
+✔ online messages and developer apps are in (his 07:16, "5. yes") (0.0984ms)
+✔ design-tokens.test.js passes over the Settings page (run on a copy of the tree whose home/ is app/home/settings) (198.2809ms)
+✔ row 1: a setting survives a reload, saved as t180.settings.<key> in JSON, and nothing else is written (0.8443ms)
+✔ row 2: nothing saved, or saved text that is not JSON, gives the fallback (0.0828ms)
+✔ row 3: a store that throws on every read and write, or none at all, throws nothing, and the value lasts the session (1.2784ms)
+✔ row 4: on(key) hears each change of that key once, not a set to the same value, not another key; its return stops it (0.5588ms)
+✔ row 5: an unknown key, or a value that is not a boolean, a finite number or a string, is refused by name (0.3019ms)
+✔ row 6: two copies of the module share one instance: a set through one is read, and heard, through the other (1.0684ms)
+✔ row 7 (D394): theme takes one of its seven names, saved and read back; any other value is refused by name; a saved name nothing knows gives the fallback (0.1941ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1298.4763
