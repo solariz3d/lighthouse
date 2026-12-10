@@ -1,0 +1,15 @@
+PASS  ready at 2.5 s: up at 1.25 s  {"intro":"up","how":null,"placeholder":"true","worldInSlot":true,"header":"7 T-180 cars · 5 T-180 tracks"}
+PASS  ready at 2.5 s: gone after, slot no longer the placeholder  {"intro":"gone","how":null,"placeholder":"false","worldInSlot":true,"header":"7 T-180 cars · 5 T-180 tracks"}
+PASS  ready at 2.5 s: header reads T-180 tracks  "7 T-180 cars · 5 T-180 tracks"
+PASS  ready at 2.5 s: no error or warning  []
+PASS  never: still up at 3.75 s  {"intro":"up","how":null,"placeholder":"true","worldInSlot":true,"header":"7 T-180 cars · 5 T-180 tracks"}
+PASS  never: gone by 4.65 s (the cap), placeholder stays  {"intro":"gone","how":null,"placeholder":"true","worldInSlot":true,"header":"7 T-180 cars · 5 T-180 tracks"}
+PASS  never: the cap is said once  ["warning the intro ended at its cap (4002 ms) with a load still running: the world comes in when it is ready"]
+PASS  skip: a key ends it at once (gone 0.35 s after)  {"intro":"gone","how":null,"placeholder":"true","worldInSlot":true,"header":"7 T-180 cars · 5 T-180 tracks"}
+PASS  skip: a click ends it at once  {"intro":"gone","how":null,"placeholder":"true","worldInSlot":true,"header":"7 T-180 cars · 5 T-180 tracks"}
+PASS  fail: gone, placeholder, slot empty  {"intro":"gone","how":null,"placeholder":"true","worldInSlot":true,"header":"7 T-180 cars · 5 T-180 tracks"}
+PASS  fail: said as an error  ["error the world did not load, so the Drive page keeps its placeholder: the stand-in world failed, as asked"]
+PASS  reduced motion: up, and no frames requested by it  {"intro":"up","how":null,"placeholder":"true","worldInSlot":true,"header":"7 T-180 cars · 5 T-180 tracks","rafs":0}
+PASS  reduced motion: gone when loaded  {"intro":"gone","how":null,"placeholder":"false","worldInSlot":true,"header":"7 T-180 cars · 5 T-180 tracks"}
+PASS  stub: gone after the scan, placeholder stays (no world)  {"intro":"gone","how":null,"placeholder":"true","worldInSlot":true,"header":"7 T-180 cars · 5 T-180 tracks"}
+PASS  900 x 600: up mid-load  {"intro":"up","how":null,"placeholder":"true","worldInSlot":true,"header":"7 T-180 cars · 5 T-180 tracks"}
