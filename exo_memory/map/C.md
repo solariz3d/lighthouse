@@ -2569,3 +2569,9 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 - Evidence: t180-track-builder c-l319-intro 055b531; app/test/home-intro.test.js 8/8, red with the cap timer removed and red on the first version's browser-illegal setTimeout call; touched files' tests 36/36 and 55/55; headless check of the real index.html 15/15 (evidence check.txt).
 - Hand-back: `exo_memory/handback/p-l319-intro-C_2026-12-09.md`
 - Falsifier: wrong if, in the installed hub, the intro stays up more than 4 s after launch, or a key or click does not end it, or a world that fails leaves anything but the placeholder in #drive-world.
+
+## L320 (2026-12-10): Media ▸ Replays, live
+- Finding: CM plays a local replay when "Content Manager.exe" is given the file path as its argument (ProcessArgument → ProcessInputFile → StartReplayAsync, which writes race.ini [REPLAY] itself); the `replay` route is for remote files. CM's delete is the Recycle Bin (RecycleVisible), not a hard delete. The hub's replays.rs does list, play, keep, rename, delete and show only inside Documents\Assetto Corsa\replay and one folder down, never replacing a file.
+- Evidence: t180-track-builder c-l320-replays 6cfaa17a3; cargo test --lib replays:: red on stubs (17 failing), then 19/19; planted faults applied 3 / caught 3 / NOT APPLIED 0; the real Recycle Bin row once on a fixture (in the bin, count 1); headless check of the real page 17/17 (evidence check.txt).
+- Hand-back: `exo_memory/handback/p-l320-replays-C_2026-12-10.md`
+- Falsifier: wrong if, in the installed hub, Keep, Rename or Delete changes any file outside Documents\Assetto Corsa\replay, overwrites a replay, or deletes one so that it is not in the Recycle Bin; or Play on a listed replay does not bring up that replay in AC through Content Manager.
