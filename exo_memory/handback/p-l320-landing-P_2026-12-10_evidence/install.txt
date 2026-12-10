@@ -1,0 +1,9 @@
+# 06:31:37Z, read only, before the install: t180 0, acs 0, LogonUI 1 (desktop locked), live.pid absent
+# announced on the board, then (PowerShell, refuses if any t180-track-builder runs):
+before: sha256 83175CC3BB4F98A0 27970560 B, backup byte-equal        (the L319 install, b8186a2's build; kept in scratch as installed-before-l320.exe)
+installer exit 0 in 2257 ms                                          (setup /S, hidden; setup sha256 fa40f90d08b02643, 19849008 B, 0.4.43)
+after: sha256 11EB48C233A49A96 27971584 B, written 06:30:56Z
+built: sha256 59A4185B0E00E4BC
+t180 running after install: 0
+# cmp -l installed built | wc -l -> 3   (the same 3-byte installer stamp as at L319)
+# dist: 325 files, 0 kn5/dds/acd; cars.js over the dist list: 80 checked, 0 found
