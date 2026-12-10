@@ -1,0 +1,806 @@
+heavy-run: took over a stale lock — 6e6e002c pid 13116 (P L315 fold JS set on builder da8901bfa, since 2026-12-09T13:26:17.960Z) is not running; it was 1188m old (slot 1)
+heavy-run: took over a stale lock — a2122153 pid 26868 (E L318 JS + Rust sets (t180 e-l318-settings), since 2026-12-09T13:33:08.797Z) is not running; it was 1181m old (slot 2)
+TAP version 13
+# Subtest: a right width typed alone is sent as its difference from the head's width; with the width typed, from the typed one; blank sends none
+ok 1 - a right width typed alone is sent as its difference from the head's width; with the width typed, from the typed one; blank sends none
+  ---
+  duration_ms: 1.1799
+  type: 'test'
+  ...
+# Subtest: a right width with no width to measure it from is refused by name
+ok 2 - a right width with no width to measure it from is refused by name
+  ---
+  duration_ms: 0.3493
+  type: 'test'
+  ...
+# Subtest: a right width's change is sent against the width in force at its mark: the width's own change there, else its target
+ok 3 - a right width's change is sent against the width in force at its mark: the width's own change there, else its target
+  ---
+  duration_ms: 0.9236
+  type: 'test'
+  ...
+# Subtest: the right width at the start: its ramp is the width's own early ramp
+ok 4 - the right width at the start: its ramp is the width's own early ramp
+  ---
+  duration_ms: 0.1962
+  type: 'test'
+  ...
+# Subtest: the mounted panel: "right width m" shows the head's right width, and typed it lays a piece whose right side has its own width; the width typed alone keeps the step
+ok 5 - the mounted panel: "right width m" shows the head's right width, and typed it lays a piece whose right side has its own width; the width typed alone keeps the step
+  ---
+  duration_ms: 113.9097
+  type: 'test'
+  ...
+# Subtest: L258 F2: with the width left as shown, a right width typed as the width is SHOWN is sent as wd 0; any other number, and one beside a typed width, is measured as before
+ok 6 - L258 F2: with the width left as shown, a right width typed as the width is SHOWN is sent as wd 0; any other number, and one beside a typed width, is measured as before
+  ---
+  duration_ms: 0.4408
+  type: 'test'
+  ...
+# Subtest: L258 F2: SPLIT_HEAD's advice, typed as it is written, lays the piece, on a head of width 19.1346 and on one left by the width brush
+ok 7 - L258 F2: SPLIT_HEAD's advice, typed as it is written, lays the piece, on a head of width 19.1346 and on one left by the width brush
+  ---
+  duration_ms: 160.3723
+  type: 'test'
+  ...
+# Subtest: L258 F2: the CHANGELOG's way back holds on such a width: a piece laid with the right width set to the width as shown writes no wd, and the file keeps its schema, not core/7
+ok 8 - L258 F2: the CHANGELOG's way back holds on such a width: a piece laid with the right width set to the width as shown writes no wd, and the file keeps its schema, not core/7
+  ---
+  duration_ms: 59.6478
+  type: 'test'
+  ...
+# Subtest: there is a policy, and everything it does not name comes from the app itself
+ok 9 - there is a policy, and everything it does not name comes from the app itself
+  ---
+  duration_ms: 1.2726
+  type: 'test'
+  ...
+# Subtest: scripts come only from the app: no inline script but the hashed one, and nothing remote anywhere
+ok 10 - scripts come only from the app: no inline script but the hashed one, and nothing remote anywhere
+  ---
+  duration_ms: 0.2901
+  type: 'test'
+  ...
+# Subtest: the export host's relay script is named by its hash in script-src
+ok 11 - the export host's relay script is named by its hash in script-src
+  ---
+  duration_ms: 0.9497
+  type: 'test'
+  ...
+# Subtest: the build is told to leave style-src alone, so inline styles keep working
+ok 12 - the build is told to leave style-src alone, so inline styles keep working
+  ---
+  duration_ms: 0.1243
+  type: 'test'
+  ...
+# Subtest: one window: the app declares the one window `main`, and it opens on the hub
+ok 13 - one window: the app declares the one window `main`, and it opens on the hub
+  ---
+  duration_ms: 3.3569
+  type: 'test'
+  ...
+# Subtest: the two pages name each other in the same window: the hub's Build goes to app/index.html, the HUB slab to app/home/index.html
+ok 14 - the two pages name each other in the same window: the hub's Build goes to app/index.html, the HUB slab to app/home/index.html
+  ---
+  duration_ms: 0.453
+  type: 'test'
+  ...
+# Subtest: leaving the builder with nothing unsaved goes to the hub, after the builder's cleanup
+ok 15 - leaving the builder with nothing unsaved goes to the hub, after the builder's cleanup
+  ---
+  duration_ms: 0.4914
+  type: 'test'
+  ...
+# Subtest: unsaved work: Cancel stays put, and nothing is saved or cleaned up
+ok 16 - unsaved work: Cancel stays put, and nothing is saved or cleaned up
+  ---
+  duration_ms: 0.1279
+  type: 'test'
+  ...
+# Subtest: unsaved work: Save goes once saved, and stays when the save did not happen (no name yet) or failed
+ok 17 - unsaved work: Save goes once saved, and stays when the save did not happen (no name yet) or failed
+  ---
+  duration_ms: 0.5179
+  type: 'test'
+  ...
+# Subtest: unsaved work: Don't save goes, through the same cleanup the X runs (which keeps the autosave for recovery)
+ok 18 - unsaved work: Don't save goes, through the same cleanup the X runs (which keeps the autosave for recovery)
+  ---
+  duration_ms: 0.1562
+  type: 'test'
+  ...
+# Subtest: a question that cannot be asked goes, as the X does; a second press while the question is open is ignored
+ok 19 - a question that cannot be asked goes, as the X does; a second press while the question is open is ignored
+  ---
+  duration_ms: 0.2864
+  type: 'test'
+  ...
+# Subtest: the builder's menubar puts a HUB slab first in the bar, before the wordmark, when the page gives toHub, and its click runs it; with no toHub there is none
+ok 20 - the builder's menubar puts a HUB slab first in the bar, before the wordmark, when the page gives toHub, and its click runs it; with no toHub there is none
+  ---
+  duration_ms: 0.7377
+  type: 'test'
+  ...
+# Subtest: the builder's page builds toHub from nav.js over its own leaving question, its save and cleanup, and hands it to the menubar; the X keeps its closing question
+ok 21 - the builder's page builds toHub from nav.js over its own leaving question, its save and cleanup, and hands it to the menubar; the X keeps its closing question
+  ---
+  duration_ms: 0.7666
+  type: 'test'
+  ...
+# Subtest: the hub's page loads only the app's own files, with no inline script, and every file it names is there
+ok 22 - the hub's page loads only the app's own files, with no inline script, and every file it names is there
+  ---
+  duration_ms: 4.2761
+  type: 'test'
+  ...
+# Subtest: the hub wears every look the builder has, and both pages link the one copy of the tokens and controls, first, then their own rules, then the skins
+ok 23 - the hub wears every look the builder has, and both pages link the one copy of the tokens and controls, first, then their own rules, then the skins
+  ---
+  duration_ms: 1.0236
+  type: 'test'
+  ...
+# Subtest: the builder's own <style> uses no var(--tex): the tile resolves only from app/lib and app/home
+ok 24 - the builder's own <style> uses no var(--tex): the tile resolves only from app/lib and app/home
+  ---
+  duration_ms: 1.7059
+  type: 'test'
+  ...
+# Subtest: the hub wears its own look unless a look is chosen by name: a chosen look as named, sigil none; Random, nothing saved or unreadable text the hub's
+ok 25 - the hub wears its own look unless a look is chosen by name: a chosen look as named, sigil none; Random, nothing saved or unreadable text the hub's
+  ---
+  duration_ms: 6.08
+  type: 'test'
+  ...
+# Subtest: the world slot is one element with its own id (the world goes there), sized by the layout and never by its content, with no context menu on it
+ok 26 - the world slot is one element with its own id (the world goes there), sized by the layout and never by its content, with no context menu on it
+  ---
+  duration_ms: 0.6808
+  type: 'test'
+  ...
+# Subtest: the hub's Build tab opens the builder at once: no Build page and no button in between; Paint keeps its next panel (Textures is a mode since L321)
+ok 27 - the hub's Build tab opens the builder at once: no Build page and no button in between; Paint keeps its next panel (Textures is a mode since L321)
+  ---
+  duration_ms: 0.4267
+  type: 'test'
+  ...
+# Subtest: row 1: the bar reads File, Edit, Build, Track, Pieces, View, Settings, then Export to Assetto Corsa; the ⋯ menu is gone and every control keeps its id
+ok 28 - row 1: the bar reads File, Edit, Build, Track, Pieces, View, Settings, then Export to Assetto Corsa; the ⋯ menu is gone and every control keeps its id
+  ---
+  duration_ms: 2948.0797
+  type: 'test'
+  ...
+# Subtest: row 2: one menu open at a time; Esc, a press outside it and a command each close it
+ok 29 - row 2: one menu open at a time; Esc, a press outside it and a command each close it
+  ---
+  duration_ms: 2674.889
+  type: 'test'
+  ...
+# Subtest: row 3: the moved controls work from their new place
+ok 30 - row 3: the moved controls work from their new place
+  ---
+  duration_ms: 3003.9528
+  type: 'test'
+  ...
+# Subtest: row 4: a choice in Settings and a tick in View survive a reload, saved as t180.settings.<key>
+ok 31 - row 4: a choice in Settings and a tick in View survive a reload, saved as t180.settings.<key>
+  ---
+  duration_ms: 3737.1114
+  type: 'test'
+  ...
+# Subtest: row 5: with localStorage refused, the page starts, the menus open, and a setting holds for the session
+ok 32 - row 5: with localStorage refused, the page starts, the menus open, and a setting holds for the session
+  ---
+  duration_ms: 1753.8488
+  type: 'test'
+  ...
+# Subtest: row 6: Reset the guide forgets that the guide was finished
+ok 33 - row 6: Reset the guide forgets that the guide was finished
+  ---
+  duration_ms: 1696.4106
+  type: 'test'
+  ...
+# Subtest: row 7: Build and Track open and say something, never an error
+ok 34 - row 7: Build and Track open and say something, never an error
+  ---
+  duration_ms: 1912.2225
+  type: 'test'
+  ...
+# Subtest: row 8: the bar fits at 1400 px: the seven menus and Export to Assetto Corsa each on one line and inside the window, the status and install note giving way
+ok 35 - row 8: the bar fits at 1400 px: the seven menus and Export to Assetto Corsa each on one line and inside the window, the status and install note giving way
+  ---
+  duration_ms: 1654.5763
+  type: 'test'
+  ...
+# Subtest: row 9: Settings ▸ Wall raycasting and the checker's CSP box follow each other both ways, and the choice survives a reload
+ok 36 - row 9: Settings ▸ Wall raycasting and the checker's CSP box follow each other both ways, and the choice survives a reload
+  ---
+  duration_ms: 3151.1491
+  type: 'test'
+  ...
+# Subtest: row 10: with the Track part, the road surface has one controller, alive before the Track menu is opened
+ok 37 - row 10: with the Track part, the road surface has one controller, alive before the Track menu is opened
+  ---
+  duration_ms: 1711.1141
+  type: 'test'
+  ...
+# Subtest: row 11: Build ▸ Sculpt mode shows the Sculpt strip under the bar, keeps it there across an edit, and hides it again
+ok 38 - row 11: Build ▸ Sculpt mode shows the Sculpt strip under the bar, keeps it there across an edit, and hides it again
+  ---
+  duration_ms: 2641.1883
+  type: 'test'
+  ...
+# Subtest: row 12: with the Track part, a menu panel gives its controls back when the menu closes
+ok 39 - row 12: with the Track part, a menu panel gives its controls back when the menu closes
+  ---
+  duration_ms: 2043.4096
+  type: 'test'
+  ...
+# Subtest: row 13: a part that fails to load says why in its menu, and the other menus still work
+ok 40 - row 13: a part that fails to load says why in its menu, and the other menus still work
+  ---
+  duration_ms: 1916.3691
+  type: 'test'
+  ...
+# Subtest: row 14: File holds Export layouts…, its modules load on the page, and off the app it says it needs the native side instead of doing nothing
+ok 41 - row 14: File holds Export layouts…, its modules load on the page, and off the app it says it needs the native side instead of doing nothing
+  ---
+  duration_ms: 1667.753
+  type: 'test'
+  ...
+# Subtest: row 15: Settings ▸ Sound: the volume slider shows 45 on a fresh start, and a saved volume shows as saved
+ok 42 - row 15: Settings ▸ Sound: the volume slider shows 45 on a fresh start, and a saved volume shows as saved
+  ---
+  duration_ms: 3172.4009
+  type: 'test'
+  ...
+# Subtest: row 16 (D394): Settings ▸ Theme: a fixed theme sets the look at once and fetches its own melody's two files; it survives a reload as that look and melody; SIGIL plays its own, Obsidian (D402)
+ok 43 - row 16 (D394): Settings ▸ Theme: a fixed theme sets the look at once and fetches its own melody's two files; it survives a reload as that look and melody; SIGIL plays its own, Obsidian (D402)
+  ---
+  duration_ms: 3924.6815
+  type: 'test'
+  ...
+# Subtest: row 17 (D396): the bar fits at 900, 1100, 1280 and 1400 px and on both sides of each fold: no overflow, the window buttons wholly inside the window, a grab strip of at least 24 px, every menu and Export on one line left of them; at 125% scaling too, where a window can be a fraction of a pixel wide
+ok 44 - row 17 (D396): the bar fits at 900, 1100, 1280 and 1400 px and on both sides of each fold: no overflow, the window buttons wholly inside the window, a grab strip of at least 24 px, every menu and Export on one line left of them; at 125% scaling too, where a window can be a fraction of a pixel wide
+  ---
+  duration_ms: 29886.578
+  type: 'test'
+  ...
+# Subtest: row 18 (D401, AMENDED): Settings ▸ Theme offers Random, not Music, after the named looks; a fresh start is Sigil; with Random saved, choosing it picks another look at once and that look's melody follows; a saved music loads as Random
+ok 45 - row 18 (D401, AMENDED): Settings ▸ Theme offers Random, not Music, after the named looks; a fresh start is Sigil; with Random saved, choosing it picks another look at once and that look's melody follows; a saved music loads as Random
+  ---
+  duration_ms: 5072.2034
+  type: 'test'
+  ...
+# Subtest: row 18b (D401, B's D408 probe): the same with Math.random pinned, so both branches run every time: at 0.1 the start look is the pick (its files already in), at 0.5 it is not
+ok 46 - row 18b (D401, B's D408 probe): the same with Math.random pinned, so both branches run every time: at 0.1 the start look is the pick (its files already in), at 0.5 it is not
+  ---
+  duration_ms: 10124.9945
+  type: 'test'
+  ...
+# Subtest: row 19 (D401, A's read §8, AMENDED): Random saved and ticked: one click on Random picks another look and its melody, and so does the next
+ok 47 - row 19 (D401, A's read §8, AMENDED): Random saved and ticked: one click on Random picks another look and its melody, and so does the next
+  ---
+  duration_ms: 3489.2463
+  type: 'test'
+  ...
+# Subtest: row 19b (D401, AMENDED): on a fresh install, Sigil; the first click on Random picks once, not twice: with Math.random at 0.4, Sigil becomes Glass, then Aurora
+ok 48 - row 19b (D401, AMENDED): on a fresh install, Sigil; the first click on Random picks once, not twice: with Math.random at 0.4, Sigil becomes Glass, then Aurora
+  ---
+  duration_ms: 1786.3509
+  type: 'test'
+  ...
+# Subtest: row 20: File ▸ Open… is a list the page draws: no select in any menu, its rows are the saved tracks, a click opens one, Esc closes it
+ok 49 - row 20: File ▸ Open… is a list the page draws: no select in any menu, its rows are the saved tracks, a click opens one, Esc closes it
+  ---
+  duration_ms: 4290.8731
+  type: 'test'
+  ...
+# Subtest: row 1: each look's tile is the top background layer of the header, the left panel and an open menu, and it loads; the 3D view carries none
+ok 50 - row 1: each look's tile is the top background layer of the header, the left panel and an open menu, and it loads; the 3D view carries none
+  ---
+  duration_ms: 14481.6105
+  type: 'test'
+  ...
+# Subtest: row 2: the texture pushes no text under 4.5:1 in any look, in the builder and with the File menu open
+ok 51 - row 2: the texture pushes no text under 4.5:1 in any look, in the builder and with the File menu open
+  ---
+  duration_ms: 51914.1914
+  type: 'test'
+  ...
+# sigil builder: 75 texts compared, 0 pushed under; sigil file: 83 texts compared, 0 pushed under; aqua builder: 75 texts compared, 0 pushed under; aqua file: 83 texts compared, 0 pushed under; skyline builder: 75 texts compared, 0 pushed under; skyline file: 83 texts compared, 0 pushed under; glass builder: 75 texts compared, 0 pushed under; glass file: 83 texts compared, 0 pushed under; aurora builder: 75 texts compared, 0 pushed under; aurora file: 83 texts compared, 0 pushed under; skyline-night builder: 75 texts compared, 0 pushed under; skyline-night file: 83 texts compared, 0 pushed under
+# Subtest: row 3 (D409): with no pieces, in every look, the empty builder shows no picture over the 3D view: no \#empty-art and no <pre> in \#stage
+ok 52 - row 3 (D409): with no pieces, in every look, the empty builder shows no picture over the 3D view: no \#empty-art and no <pre> in \#stage
+  ---
+  duration_ms: 11859.8781
+  type: 'test'
+  ...
+# Subtest: row 5: at display scales 1.25 and 1.5, each fine tile is drawn one tile pixel per device pixel (its size times the pixel ratio is its own size)
+ok 53 - row 5: at display scales 1.25 and 1.5, each fine tile is drawn one tile pixel per device pixel (its size times the pixel ratio is its own size)
+  ---
+  duration_ms: 20213.3069
+  type: 'test'
+  ...
+# 1.25 sigil: {"dpr":1.25,"header":[128,128],"left":[128,128],"menu":[128,128]}; 1.25 skyline: {"dpr":1.25,"header":[128,128],"left":[128,128],"menu":[128,128]}; 1.25 glass: {"dpr":1.25,"header":[8,300],"left":[8,300],"menu":[8,300]}; 1.25 aurora: {"dpr":1.25,"header":[3,3],"left":[3,3],"menu":[3,3]}; 1.25 skyline-night: {"dpr":1.25,"header":[128,128],"left":[128,128],"menu":[128,128]}; 1.5 sigil: {"dpr":1.5,"header":[128,128],"left":[128,128],"menu":[128,128]}; 1.5 skyline: {"dpr":1.5,"header":[128,128],"left":[128,128],"menu":[128,128]}; 1.5 glass: {"dpr":1.5,"header":[8,300],"left":[8,300],"menu":[8,300]}; 1.5 aurora: {"dpr":1.5,"header":[3,3],"left":[3,3],"menu":[3,3]}; 1.5 skyline-night: {"dpr":1.5,"header":[128,128],"left":[128,128],"menu":[128,128]}
+# Subtest: row 8 (D405): Skyline Night: every enabled text is 4.5:1 or more on its own pixels, in the builder and with the File menu open
+ok 54 - row 8 (D405): Skyline Night: every enabled text is 4.5:1 or more on its own pixels, in the builder and with the File menu open
+  ---
+  duration_ms: 13870.6571
+  type: 'test'
+  ...
+# skyline-night builder: 75 texts, 0 under 4.5:1; skyline-night file: 79 texts, 0 under 4.5:1, left out as partly under the menu: edge start, 0.00, °, +30.00° · ends straight; skyline builder: 75 texts, 1 under 4.5:1 (100.00 m 1.16); skyline file: 79 texts, 1 under 4.5:1 (100.00 m 1.16), left out as partly under the menu: edge start, 0.00, °, +30.00° · ends straight
+# Subtest: row 6 (D409): no label in the 3D view sits under the top readout or the camera and grid bars, in every look, at 1400 x 860 and 2560 x 1440
+ok 55 - row 6 (D409): no label in the 3D view sits under the top readout or the camera and grid bars, in every look, at 1400 x 860 and 2560 x 1440
+  ---
+  duration_ms: 68676.1429
+  type: 'test'
+  ...
+# 1400 sigil: clear; 1400 aqua: clear; 1400 skyline: clear; 1400 glass: clear; 1400 aurora: clear; 1400 skyline-night: clear; 2560 sigil: clear; 2560 aqua: clear; 2560 skyline: clear; 2560 glass: clear; 2560 aurora: clear; 2560 skyline-night: clear
+# Subtest: row 7 (D417): the first actions row is Extend, Straight, Undo, Redo, and Extend sits above "Extend at the head", in every look
+ok 56 - row 7 (D417): the first actions row is Extend, Straight, Undo, Redo, and Extend sits above "Extend at the head", in every look
+  ---
+  duration_ms: 12299.8867
+  type: 'test'
+  ...
+# Subtest: row 7b (L253): with a saved piece's ghost up, the first actions row is still Extend, Straight, Undo, Redo, and Extend, Place piece and Cancel piece are reachable without scrolling at 1400 x 860, in every look
+ok 57 - row 7b (L253): with a saved piece's ghost up, the first actions row is still Extend, Straight, Undo, Redo, and Extend, Place piece and Cancel piece are reachable without scrolling at 1400 x 860, in every look
+  ---
+  duration_ms: 19821.4861
+  type: 'test'
+  ...
+# sigil: Extend 75-101, Place piece 183-209, Cancel piece 183-209 (Extend at 75.390625 before the ghost; panel bottom 860); aqua: Extend 75-101, Place piece 183-209, Cancel piece 183-209 (Extend at 75.390625 before the ghost; panel bottom 860); skyline: Extend 75-101, Place piece 183-209, Cancel piece 183-209 (Extend at 75.390625 before the ghost; panel bottom 860); glass: Extend 75-101, Place piece 183-209, Cancel piece 183-209 (Extend at 75.390625 before the ghost; panel bottom 860); aurora: Extend 75-101, Place piece 183-209, Cancel piece 183-209 (Extend at 75.390625 before the ghost; panel bottom 860); skyline-night: Extend 75-101, Place piece 183-209, Cancel piece 183-209 (Extend at 75.390625 before the ghost; panel bottom 860)
+# Subtest: row 9: the warning texts (the checker's red, amber and lap lines, and Track ▸ Pit lane…) read 4.5:1 or more on their own pixels in every look
+ok 58 - row 9: the warning texts (the checker's red, amber and lap lines, and Track ▸ Pit lane…) read 4.5:1 or more on their own pixels in every look
+  ---
+  duration_ms: 35987.5391
+  type: 'test'
+  ...
+# sigil: 4 warning lines, 36 pit lane texts; aqua: 4 warning lines, 36 pit lane texts; skyline: 4 warning lines, 36 pit lane texts; glass: 4 warning lines, 36 pit lane texts; aurora: 4 warning lines, 36 pit lane texts; skyline-night: 4 warning lines, 36 pit lane texts
+# Subtest: row 10 (D575): every dialog the page draws reads 4.5:1 or more on its own pixels in every look, its buttons (main, plain and quiet) first among them
+ok 59 - row 10 (D575): every dialog the page draws reads 4.5:1 or more on its own pixels in every look, its buttons (main, plain and quiet) first among them
+  ---
+  duration_ms: 35753.2275
+  type: 'test'
+  ...
+# sigil save before closing: 5 texts, buttons Don't save 5.46, Cancel 16.29, Save 9.75 · 0 under 4.5:1; sigil export layouts: 20 texts, buttons Cancel 16.29, Export… 9.75 · 0 under 4.5:1; sigil export for blender: 6 texts, buttons Cancel 16.29, Export… 9.75 · 0 under 4.5:1; aqua save before closing: 5 texts, buttons Don't save 11.52, Cancel 8.34, Save 8.34 · 0 under 4.5:1; aqua export layouts: 20 texts, buttons Cancel 8.33, Export… 8.33 · 0 under 4.5:1; aqua export for blender: 6 texts, buttons Cancel 8.33, Export… 8.33 · 0 under 4.5:1; skyline save before closing: 5 texts, buttons Don't save 6.52, Cancel 11.76, Save 5.43 · 0 under 4.5:1; skyline export layouts: 20 texts, buttons Cancel 11.76, Export… 5.43 · 0 under 4.5:1; skyline export for blender: 6 texts, buttons Cancel 11.76, Export… 5.43 · 0 under 4.5:1; glass save before closing: 5 texts, buttons Don't save 8.56, Cancel 14.13, Save 10.71 · 0 under 4.5:1; glass export layouts: 20 texts, buttons Cancel 14.13, Export… 10.71 · 0 under 4.5:1; glass export for blender: 6 texts, buttons Cancel 14.10, Export… 10.67 · 0 under 4.5:1; aurora save before closing: 5 texts, buttons Don't save 9.83, Cancel 15.66, Save 12.69 · 0 under 4.5:1; aurora export layouts: 20 texts, buttons Cancel 15.84, Export… 12.86 · 0 under 4.5:1; aurora export for blender: 6 texts, buttons Cancel 15.79, Export… 12.71 · 0 under 4.5:1; skyline-night save before closing: 5 texts, buttons Don't save 5.44, Cancel 8.69, Save 5.41 · 0 under 4.5:1; skyline-night export layouts: 20 texts, buttons Cancel 8.84, Export… 5.50 · 0 under 4.5:1; skyline-night export for blender: 6 texts, buttons Cancel 8.57, Export… 5.34 · 0 under 4.5:1
+# Subtest: row 11 (D581): the hover card reads 4.5:1 or more on its own pixels in every look
+ok 60 - row 11 (D581): the hover card reads 4.5:1 or more on its own pixels in every look
+  ---
+  duration_ms: 21454.8698
+  type: 'test'
+  ...
+# the card's text, worst on its own pixels: sigil 14.15; aqua 6.00; skyline 12.68; glass 10.45; aurora 13.04; skyline-night 12.12
+# Subtest: row 12: the export banner reads 4.5:1 or more on its own pixels in every look, running, done and failed
+ok 61 - row 12: the export banner reads 4.5:1 or more on its own pixels in every look, running, done and failed
+  ---
+  duration_ms: 29321.7167
+  type: 'test'
+  ...
+# the banner's texts on their own pixels: sigil failed 7.09; sigil failed 14.15; sigil running 14.15; sigil running 14.15; sigil done 8.47; sigil done 14.15; aqua failed 5.15; aqua failed 11.26; aqua running 7.75; aqua running 11.27; aqua done 5.28; aqua done 11.29; skyline failed 7.70; skyline failed 12.49; skyline running 12.87; skyline running 12.49; skyline done 5.94; skyline done 12.49; glass failed 5.80; glass failed 11.52; glass running 10.44; glass running 11.67; glass done 7.91; glass done 11.83; aurora failed 6.04; aurora failed 13.72; aurora running 12.87; aurora running 13.55; aurora done 10.43; aurora done 13.55; skyline-night failed 6.83; skyline-night failed 12.79; skyline-night running 12.25; skyline-night running 12.81; skyline-night done 7.56; skyline-night done 12.79
+# Subtest: row 13 (L249): the corners are the spec's scale times each look's factor (a panel button, a menu, the left column, Export, a dialog), and focus is a 2 px ring in the accent
+ok 62 - row 13 (L249): the corners are the spec's scale times each look's factor (a panel button, a menu, the left column, Export, a dialog), and focus is a 2 px ring in the accent
+  ---
+  duration_ms: 15958.9476
+  type: 'test'
+  ...
+# Subtest: row 14 (L249): a hovered menu row, a hovered Export and a hovered panel button read 4.5:1 or more on their own pixels in every look
+ok 63 - row 14 (L249): a hovered menu row, a hovered Export and a hovered panel button read 4.5:1 or more on their own pixels in every look
+  ---
+  duration_ms: 32543.9891
+  type: 'test'
+  ...
+# sigil: menu row 13.27, Export 8.47, panel button 8.63; aqua: menu row 8.65, Export 10.77, panel button 10.77; skyline: menu row 11.65, Export 7.67, panel button 5.41; glass: menu row 12.89, Export 12.78, panel button 12.10; aurora: menu row 14.62, Export 14.31, panel button 11.85; skyline-night: menu row 10.81, Export 9.54, panel button 5.09
+# Subtest: row 15 (L255): a real pointer over Export to Assetto Corsa changes its pixels in every look
+ok 64 - row 15 (L255): a real pointer over Export to Assetto Corsa changes its pixels in every look
+  ---
+  duration_ms: 18915.0385
+  type: 'test'
+  ...
+# Export hovered, pixels changed: sigil 18.7%, aqua 80.3%, skyline 69.4%, glass 16.7%, aurora 71.5%, skyline-night 72.2%
+# Subtest: row 16 (L255): a real pointer over the File menu's title changes its pixels in every look
+ok 65 - row 16 (L255): a real pointer over the File menu's title changes its pixels in every look
+  ---
+  duration_ms: 19035.783
+  type: 'test'
+  ...
+# File title hovered, pixels changed: sigil 80.4%, aqua 79.0%, skyline 14.2%, glass 13.3%, aurora 80.5%, skyline-night 81.5%
+# Subtest: row 17 (L255): every menu on the bar, opened, lies wholly inside the window at every width from 900 px, in every look
+ok 66 - row 17 (L255): every menu on the bar, opened, lies wholly inside the window at every width from 900 px, in every look
+  ---
+  duration_ms: 77757.3385
+  type: 'test'
+  ...
+# the menus at 900 px, left..right: sigil m-file 158..418 m-edit 209..469 m-build 56..316 m-track 116..376 pieces 22..442 m-view 239..499 m-settings 313..573; aqua m-file 158..418 m-edit 209..469 m-build 56..316 m-track 116..376 pieces 22..442 m-view 239..499 m-settings 313..573; skyline m-file 158..418 m-edit 209..469 m-build 56..316 m-track 116..376 pieces 22..442 m-view 239..499 m-settings 313..573; glass m-file 158..418 m-edit 209..469 m-build 56..316 m-track 116..376 pieces 22..442 m-view 239..499 m-settings 313..573; aurora m-file 158..418 m-edit 209..469 m-build 56..316 m-track 116..376 pieces 22..442 m-view 239..499 m-settings 313..573; skyline-night m-file 158..418 m-edit 209..469 m-build 56..316 m-track 116..376 pieces 22..442 m-view 239..499 m-settings 313..573
+# Subtest: row 17b (L255): File with a 61-character saved name (64 stored, the native limit) in its Open… list, unfolded, lies wholly inside the window at every 10 px from 900 to 1400, in every look
+ok 67 - row 17b (L255): File with a 61-character saved name (64 stored, the native limit) in its Open… list, unfolded, lies wholly inside the window at every 10 px from 900 to 1400, in every look
+  ---
+  duration_ms: 63972.312
+  type: 'test'
+  ...
+# File with the long name open, left..right: sigil at 1000 258..635; sigil at 1400 584..961; aqua at 1000 258..635; aqua at 1400 584..961; skyline at 1000 258..635; skyline at 1400 584..961; glass at 1000 258..635; glass at 1400 584..961; aurora at 1000 258..635; aurora at 1400 584..961; skyline-night at 1000 258..635; skyline-night at 1400 584..961
+# Subtest: row 18 (L255): a field clicked into wears one frame, the 2 px ring in the accent, and its border keeps its resting colour, in every look
+ok 68 - row 18 (L255): a field clicked into wears one frame, the 2 px ring in the accent, and its border keeps its resting colour, in every look
+  ---
+  duration_ms: 17216.3439
+  type: 'test'
+  ...
+# Subtest: the X asks the window to close (so the close handler still runs) and never destroys it itself
+ok 69 - the X asks the window to close (so the close handler still runs) and never destroys it itself
+  ---
+  duration_ms: 1.5663
+  type: 'test'
+  ...
+# Subtest: minimize and maximize reach the window, and maximize turns the glyph into restore and back
+ok 70 - minimize and maximize reach the window, and maximize turns the glyph into restore and back
+  ---
+  duration_ms: 0.96
+  type: 'test'
+  ...
+# Subtest: a window maximized some other way (double-click, Win+Up) shows restore after the resize
+ok 71 - a window maximized some other way (double-click, Win+Up) shows restore after the resize
+  ---
+  duration_ms: 3.6318
+  type: 'test'
+  ...
+# Subtest: a window that opens maximized shows restore from the start
+ok 72 - a window that opens maximized shows restore from the start
+  ---
+  duration_ms: 0.3409
+  type: 'test'
+  ...
+# Subtest: outside the app (no window) the controls stay hidden and nothing is wired
+ok 73 - outside the app (no window) the controls stay hidden and nothing is wired
+  ---
+  duration_ms: 0.1335
+  type: 'test'
+  ...
+# Subtest: a refused window call is logged, not thrown, so the bar keeps working
+ok 74 - a refused window call is logged, not thrown, so the bar keeps working
+  ---
+  duration_ms: 0.2872
+  type: 'test'
+  ...
+# Subtest: a page with no title bar markup is left alone
+ok 75 - a page with no title bar markup is left alone
+  ---
+  duration_ms: 0.1227
+  type: 'test'
+  ...
+# Subtest: the window is shown after the page's second animation frame, not before, and then focused
+ok 76 - the window is shown after the page's second animation frame, not before, and then focused
+  ---
+  duration_ms: 1.3758
+  type: 'test'
+  ...
+# Subtest: the window is maximized BEFORE it is shown, so it appears at full size and never at its 1400 x 860 size
+ok 77 - the window is maximized BEFORE it is shown, so it appears at full size and never at its 1400 x 860 size
+  ---
+  duration_ms: 0.2116
+  type: 'test'
+  ...
+# Subtest: a hidden page that gets no animation frames is shown after two 100 ms ticks, long before the fallback
+ok 78 - a hidden page that gets no animation frames is shown after two 100 ms ticks, long before the fallback
+  ---
+  duration_ms: 0.6451
+  type: 'test'
+  ...
+# Subtest: a reveal whose frames never come at all is shown anyway by the fallback timer, and only once
+ok 79 - a reveal whose frames never come at all is shown anyway by the fallback timer, and only once
+  ---
+  duration_ms: 0.4141
+  type: 'test'
+  ...
+# Subtest: a refused maximize still shows the window, and a refused show is logged, not thrown
+ok 80 - a refused maximize still shows the window, and a refused show is logged, not thrown
+  ---
+  duration_ms: 0.3367
+  type: 'test'
+  ...
+# Subtest: outside the app (no window, or one that cannot be shown) nothing is scheduled
+ok 81 - outside the app (no window, or one that cannot be shown) nothing is scheduled
+  ---
+  duration_ms: 0.0924
+  type: 'test'
+  ...
+# Subtest: the window is created hidden, maximized and dark, and its capability lets the page show, focus and maximize it
+ok 82 - the window is created hidden, maximized and dark, and its capability lets the page show, focus and maximize it
+  ---
+  duration_ms: 1.3611
+  type: 'test'
+  ...
+# Subtest: a clamped cubic starts at P0 with slope 3(P1 − P0)/t4 (ref 09 §1), against a finite difference
+ok 83 - a clamped cubic starts at P0 with slope 3(P1 − P0)/t4 (ref 09 §1), against a finite difference
+  ---
+  duration_ms: 2.6901
+  type: 'test'
+  ...
+# Subtest: a piece placed after another starts at its end value AND slope in every channel (C1 joints, so the line is G2)
+ok 84 - a piece placed after another starts at its end value AND slope in every channel (C1 joints, so the line is G2)
+  ---
+  duration_ms: 2.3437
+  type: 'test'
+  ...
+# Subtest: a joint that is not C1 is refused by name (JOINT)
+ok 85 - a joint that is not C1 is refused by name (JOINT)
+  ---
+  duration_ms: 1.1217
+  type: 'test'
+  ...
+# Subtest: checkDoc REFUSES a hand-built document with a broken joint, by the name JOINT (a κh step, a bank tear, a slope kink)
+ok 86 - checkDoc REFUSES a hand-built document with a broken joint, by the name JOINT (a κh step, a bank tear, a slope kink)
+  ---
+  duration_ms: 0.4716
+  type: 'test'
+  ...
+# Subtest: a frozen piece that passed after one piece is still refused (JOINT) after a different piece it does not join
+ok 87 - a frozen piece that passed after one piece is still refused (JOINT) after a different piece it does not join
+  ---
+  duration_ms: 0.4756
+  type: 'test'
+  ...
+# Subtest: a piece that is not frozen is checked again every time: changed after a pass, it is refused
+ok 88 - a piece that is not frozen is checked again every time: changed after a pass, it is refused
+  ---
+  duration_ms: 0.3372
+  type: 'test'
+  ...
+# Subtest: a piece frozen only at the top is checked again: its channels changed after a pass, it is refused
+ok 89 - a piece frozen only at the top is checked again: its channels changed after a pass, it is refused
+  ---
+  duration_ms: 0.2237
+  type: 'test'
+  ...
+# Subtest: a frozen piece after a piece that is not frozen is checked again: the piece before it changed after a pass, it is refused
+ok 90 - a frozen piece after a piece that is not frozen is checked again: the piece before it changed after a pass, it is refused
+  ---
+  duration_ms: 0.1909
+  type: 'test'
+  ...
+# Subtest: a frozen piece that passed as a joint is still refused (LANDING) as the landing of a flight from the same piece
+ok 91 - a frozen piece that passed as a joint is still refused (LANDING) as the landing of a flight from the same piece
+  ---
+  duration_ms: 0.4395
+  type: 'test'
+  ...
+# Subtest: a frozen piece that passed as a landing is still refused (JOINT) straight after the same take-off piece
+ok 92 - a frozen piece that passed as a landing is still refused (JOINT) straight after the same take-off piece
+  ---
+  duration_ms: 0.2824
+  type: 'test'
+  ...
+# Subtest: a flight must follow road; the road after it starts level (κh = κv = 0) at the flight's bank, the rest carried
+ok 93 - a flight must follow road; the road after it starts level (κh = κv = 0) at the flight's bank, the rest carried
+  ---
+  duration_ms: 1.0685
+  type: 'test'
+  ...
+# Subtest: load then save is byte-exact, and a value finer than its quantum is snapped as it enters
+ok 94 - load then save is byte-exact, and a value finer than its quantum is snapped as it enters
+  ---
+  duration_ms: 2.7464
+  type: 'test'
+  ...
+# Subtest: the same document serialises to the same bytes whatever order its keys were in
+ok 95 - the same document serialises to the same bytes whatever order its keys were in
+  ---
+  duration_ms: 0.3957
+  type: 'test'
+  ...
+# Subtest: a piece whose keys come in another order (as another module may build it) still serialises canonically
+ok 96 - a piece whose keys come in another order (as another module may build it) still serialises canonically
+  ---
+  duration_ms: 0.3939
+  type: 'test'
+  ...
+# Subtest: a file of a different schema version is refused, saying a newer file needs a newer builder
+ok 97 - a file of a different schema version is refused, saying a newer file needs a newer builder
+  ---
+  duration_ms: 0.1796
+  type: 'test'
+  ...
+# Subtest: undo is the document history: undo and redo are byte-identical, and a whole drag is one entry
+ok 98 - undo is the document history: undo and redo are byte-identical, and a whole drag is one entry
+  ---
+  duration_ms: 0.8758
+  type: 'test'
+  ...
+# Subtest: a fitted channel holds its start exactly and reproduces a cubic polynomial (ref 03 §2: the cubic lies in the spline space)
+ok 99 - a fitted channel holds its start exactly and reproduces a cubic polynomial (ref 03 §2: the cubic lies in the spline space)
+  ---
+  duration_ms: 1.111
+  type: 'test'
+  ...
+# Subtest: a circle's position fit loads as κh = 1/R, κv = 0 and no bank (ref 09 §4)
+ok 100 - a circle's position fit loads as κh = 1/R, κv = 0 and no bank (ref 09 §4)
+  ---
+  duration_ms: 16.1539
+  type: 'test'
+  ...
+# Subtest: a helix loads with κv = 0 at its constant pitch, and κh = cos p / R (the heading turns about WORLD up)
+ok 101 - a helix loads with κv = 0 at its constant pitch, and κh = cos p / R (the heading turns about WORLD up)
+  ---
+  duration_ms: 12.2259
+  type: 'test'
+  ...
+# Subtest: the default brush is a HILL, and while the document has no height channel it is refused by name (never faked through the rate)
+ok 102 - the default brush is a HILL, and while the document has no height channel it is refused by name (never faked through the rate) # SKIP the offset channels are in: the hill tests below run instead
+  ---
+  duration_ms: 0.8422
+  type: 'test'
+  ...
+# Subtest: a value brush (bank) leaves every sample past its piece bit for bit, moves the roll past W⁺ by under 0.001°, and calls no close
+ok 103 - a value brush (bank) leaves every sample past its piece bit for bit, moves the roll past W⁺ by under 0.001°, and calls no close
+  ---
+  duration_ms: 153.5221
+  type: 'test'
+  ...
+# Subtest: a RATE brush must be asked for: a heading-rate channel under the hill or value mode is refused
+ok 104 - a RATE brush must be asked for: a heading-rate channel under the hill or value mode is refused
+  ---
+  duration_ms: 0.7898
+  type: 'test'
+  ...
+# Subtest: a RATE brush on an OPEN track changes the track downstream and does not close it
+ok 105 - a RATE brush on an OPEN track changes the track downstream and does not close it
+  ---
+  duration_ms: 81.806
+  type: 'test'
+  ...
+# Subtest: a RATE brush on a CLOSED track re-closes it, with the brushed stretch protected
+ok 106 - a RATE brush on a CLOSED track re-closes it, with the brushed stretch protected
+  ---
+  duration_ms: 377.0738
+  type: 'test'
+  ...
+# Subtest: a RATE brush has no kink at its edges: κ_new − κ_old steps no more at the edges than inside
+ok 107 - a RATE brush has no kink at its edges: κ_new − κ_old steps no more at the edges than inside
+  ---
+  duration_ms: 106.9496
+  type: 'test'
+  ...
+# Subtest: a hill of 5 m, r 20 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+ok 108 - a hill of 5 m, r 20 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+  ---
+  duration_ms: 121.9997
+  type: 'test'
+  ...
+# Subtest: a hill of 5 m, r 100 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+ok 109 - a hill of 5 m, r 100 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+  ---
+  duration_ms: 142.9331
+  type: 'test'
+  ...
+# Subtest: a hill of -5 m, r 20 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+ok 110 - a hill of -5 m, r 20 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+  ---
+  duration_ms: 122.8877
+  type: 'test'
+  ...
+# Subtest: a hill of -5 m, r 100 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+ok 111 - a hill of -5 m, r 100 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+  ---
+  duration_ms: 120.9146
+  type: 'test'
+  ...
+# Subtest: a swerve of 3 m, r 20 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+ok 112 - a swerve of 3 m, r 20 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+  ---
+  duration_ms: 132.6645
+  type: 'test'
+  ...
+# Subtest: a swerve of 3 m, r 100 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+ok 113 - a swerve of 3 m, r 100 m: upstream and downstream bit for bit, no close, the other channels untouched, the peak as asked
+  ---
+  duration_ms: 148.2077
+  type: 'test'
+  ...
+# Subtest: a SHARP brush (refine first) acts at the asked radius, and costs what the hand-back says: it is opt-in
+ok 114 - a SHARP brush (refine first) acts at the asked radius, and costs what the hand-back says: it is opt-in
+  ---
+  duration_ms: 30.6369
+  type: 'test'
+  ...
+# Subtest: a SHARP rate brush on kh at 25%, r 20 m (a D185 miss): C2 at s₀ ± 20 on κ_new − κ_old, at the asked radius
+ok 115 - a SHARP rate brush on kh at 25%, r 20 m (a D185 miss): C2 at s₀ ± 20 on κ_new − κ_old, at the asked radius
+  ---
+  duration_ms: 177.7389
+  type: 'test'
+  ...
+# Subtest: a SHARP rate brush on kh at 75%, r 20 m (a D185 miss): C2 at s₀ ± 20 on κ_new − κ_old, at the asked radius
+ok 116 - a SHARP rate brush on kh at 75%, r 20 m (a D185 miss): C2 at s₀ ± 20 on κ_new − κ_old, at the asked radius
+  ---
+  duration_ms: 176.6156
+  type: 'test'
+  ...
+# Subtest: a SHARP rate brush on kv at 25%, r 20 m (a D185 miss): C2 at s₀ ± 20 on κ_new − κ_old, at the asked radius
+ok 117 - a SHARP rate brush on kv at 25%, r 20 m (a D185 miss): C2 at s₀ ± 20 on κ_new − κ_old, at the asked radius
+  ---
+  duration_ms: 193.9442
+  type: 'test'
+  ...
+# Subtest: a refinement ALONE leaves the curve unchanged up to its stored step: every channel within 2 of its quanta, everywhere (1.69 measured)
+ok 118 - a refinement ALONE leaves the curve unchanged up to its stored step: every channel within 2 of its quanta, everywhere (1.69 measured)
+  ---
+  duration_ms: 14.2746
+  type: 'test'
+  ...
+# Subtest: undo removes both the brush and its knots: one commit, one undo, the document as it was
+ok 119 - undo removes both the brush and its knots: one commit, one undo, the document as it was
+  ---
+  duration_ms: 39.7543
+  type: 'test'
+  ...
+# Subtest: a SHARP phi brush, r 20 m: outside W⁺ every channel moves under half a quantum and the track past it under 0.1 mm, as declared
+ok 120 - a SHARP phi brush, r 20 m: outside W⁺ every channel moves under half a quantum and the track past it under 0.1 mm, as declared
+  ---
+  duration_ms: 422.0867
+  type: 'test'
+  ...
+# Subtest: a SHARP w brush, r 20 m: outside W⁺ every channel moves under half a quantum and the track past it under 0.1 mm, as declared
+ok 121 - a SHARP w brush, r 20 m: outside W⁺ every channel moves under half a quantum and the track past it under 0.1 mm, as declared
+  ---
+  duration_ms: 371.5515
+  type: 'test'
+  ...
+# Subtest: a SHARP h brush, r 20 m: outside W⁺ every channel moves under half a quantum and the track past it under 0.1 mm, as declared
+ok 122 - a SHARP h brush, r 20 m: outside W⁺ every channel moves under half a quantum and the track past it under 0.1 mm, as declared
+  ---
+  duration_ms: 384.2407
+  type: 'test'
+  ...
+# Subtest: the brush always reports the radius it used (the default widens, and says how far)
+ok 123 - the brush always reports the radius it used (the default widens, and says how far)
+  ---
+  duration_ms: 2.7179
+  type: 'test'
+  ...
+# Subtest: D421a: a hill and a swerve brush step fits three frames (one alone) on a 2 km and a 10 km track (warm), and the first, cold step stays under 100 ms
+ok 124 - D421a: a hill and a swerve brush step fits three frames (one alone) on a 2 km and a 10 km track (warm), and the first, cold step stays under 100 ms
+  ---
+  duration_ms: 111.8465
+  type: 'test'
+  ...
+# Subtest: D421b: the peak scan finds the same peak as reading the whole track again at every 0.25 m, so the brushed document is bit for bit the same
+ok 125 - D421b: the peak scan finds the same peak as reading the whole track again at every 0.25 m, so the brushed document is bit for bit the same
+  ---
+  duration_ms: 11628.3321
+  type: 'test'
+  ...
+# Subtest: the script writes every file tauri.conf.json names, at its size, and the ico carries 16, 24, 32, 48 and 256
+ok 126 - the script writes every file tauri.conf.json names, at its size, and the ico carries 16, 24, 32, 48 and 256
+  ---
+  duration_ms: 2351.7632
+  type: 'test'
+  ...
+# Subtest: two runs write the same bytes, and the committed icons are what the script draws
+ok 127 - two runs write the same bytes, and the committed icons are what the script draws
+  ---
+  duration_ms: 4713.9834
+  type: 'test'
+  ...
+# Subtest: the icon is the Crossover loop in Skyline's colours: a light tile, the dark track and the blue car
+ok 128 - the icon is the Crossover loop in Skyline's colours: a light tile, the dark track and the blue car
+  ---
+  duration_ms: 8.1356
+  type: 'test'
+  ...
+# Subtest: on a light taskbar (\#f3f3f3) the tile's edge reads at 24 and 32 px: at least 3:1 at the middle of every side
+ok 129 - on a light taskbar (\#f3f3f3) the tile's edge reads at 24 and 32 px: at least 3:1 at the middle of every side
+  ---
+  duration_ms: 300.0232
+  type: 'test'
+  ...
+# Subtest: the title bar still reads "T-180 Track Builder", now as the wordmark: the name, a hairline rule, the dimmed rest
+ok 130 - the title bar still reads "T-180 Track Builder", now as the wordmark: the name, a hairline rule, the dimmed rest
+  ---
+  duration_ms: 1.7736
+  type: 'test'
+  ...
+1..130
+# tests 130
+# suites 0
+# pass 129
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 581645.7942
