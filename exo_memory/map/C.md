@@ -2581,3 +2581,9 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 - Evidence: t180-track-builder c-l321-profiles 9e47a5aab; cargo test --lib profiles:: red on stubs (14 of 16), then 17/17; planted faults Rust applied 4 / caught 4 / NOT APPLIED 0, JS applied 2 / caught 2 / NOT APPLIED 0; cargo test --lib 196/0/6; headless 15/15 (evidence check.txt). Read only on his presets: video round trip 3/3 byte for byte, audio 0/3.
 - Hand-back: `exo_memory/handback/p-l321-profiles-C_2026-12-10.md`
 - Falsifier: wrong if a profile the hub saves is not listed in CM's own preset menu, a hub load of a CM video preset leaves AC's files different from CM's own load, Save as profile replaces a profile without the Save | Cancel ask, or a load writes a file without a .bak-t180h- copy first.
+
+## L322 (2026-12-10): backups claim their name; profiles refuse a network folder
+- Finding: the hub's backups never lost a copy to a second write in the same second (backup_path already moved to _2), but they did lose copies to backups made in the same moment: exists() then fs::write let 12 concurrent backups keep 1. settings::back_up now claims each name with create_new and is the one backup writer (Settings and profiles). Profiles' dir() refuses a share (\\host\share, \\?\UNC\) before any lookup.
+- Evidence: t180-track-builder c-l322-profiles 97d9dbd83; the race and network rows red before the fix and green after; the same-second row green on the old code; cargo test --lib 205/0/6; planted faults applied 2 / caught 2 / NOT APPLIED 0.
+- Hand-back: `exo_memory/handback/p-l322-profiles-C_2026-12-10.md`
+- Falsifier: wrong if any hub backup leaves fewer .bak-t180h- copies than writes that needed one, or a profile call with a folder on a share does anything but refuse it as not local without a network lookup.
