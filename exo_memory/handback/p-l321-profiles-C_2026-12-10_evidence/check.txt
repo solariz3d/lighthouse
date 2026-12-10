@@ -1,0 +1,16 @@
+PASS  the Video tab is headed by a Profiles card listing the two video profiles
+PASS  a taken name ("race NIGHT") stops at Save | Cancel: ["Save","Cancel"]
+PASS  Cancel closes the ask and no overwrite was sent
+PASS  Save sends overwrite once, after the ask: [false,false,true]
+PASS  the note says the old one is kept beside it
+PASS  Load profile asks first, naming the files it replaces; nothing is sent yet
+PASS  Load sends one load and the page re-reads the settings (settings_read 1 -> 2)
+PASS  with an unsaved change on the page the card is off and says why
+PASS  the Controls tab has its card, saved to savedsetups
+PASS  Audio with no profiles says none saved yet
+PASS  a tab with no profiles has no card
+PASS  the assists card shows Drive's saved fuel 1.2× and tyre 0.9×
+PASS  reading an assists profile shows its two values and the locked one it differs on, and asks nothing
+PASS  an assists save carries Drive's two values: ["assists",1.2,0.9]
+PASS  no script error on the page (0)
+15/15 PASS
