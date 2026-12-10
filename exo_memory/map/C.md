@@ -2563,3 +2563,9 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 - Evidence: t180-track-builder c-d707-drive 9cf66bc5d; app/test/home-drive-page.test.js red on 87a6eff13 (33 at the centre) and red with a panel planted there (85), green on 9cf66bc5d; 3 files 37/37; pictures 04-07 in exo_memory/handback/p-d707-drive-C_2026-12-09_evidence/.
 - Hand-back: `exo_memory/handback/p-d707-drive-C_2026-12-09.md` §7
 - Falsifier: wrong if, mounted in the hub, a panel, a frame or a picture other than the world itself is drawn over the car's centre at 1400 × 860 with no menu open.
+
+## L319 (2026-12-09): the intro, and the mount
+- Finding: the hub's intro covers the first scan and the world's load and ends at the load, at a click or a key, or at 4 s; page.js mounts the Drive layer over a world slot it makes, holding A's world to T180World.create(slot, …) -> { ready, dispose? }, with a stub that keeps the placeholder until A lands.
+- Evidence: t180-track-builder c-l319-intro 055b531; app/test/home-intro.test.js 8/8, red with the cap timer removed and red on the first version's browser-illegal setTimeout call; touched files' tests 36/36 and 55/55; headless check of the real index.html 15/15 (evidence check.txt).
+- Hand-back: `exo_memory/handback/p-l319-intro-C_2026-12-09.md`
+- Falsifier: wrong if, in the installed hub, the intro stays up more than 4 s after launch, or a key or click does not end it, or a world that fails leaves anything but the placeholder in #drive-world.
