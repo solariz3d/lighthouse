@@ -1,0 +1,68 @@
+[
+ {
+  "scenario": "ok",
+  "shape": {
+   "title": "zz-headless-test",
+   "world": true,
+   "mode": true,
+   "panels": 4,
+   "oldPage": false,
+   "drives": 1,
+   "car": "T-180, car A",
+   "worldBox": [
+    1400,
+    816
+   ],
+   "pageBox": [
+    1400,
+    816
+   ]
+  },
+  "mid": {
+   "lightsOn": true,
+   "fx": true
+  },
+  "after": {
+   "launch": "waiting",
+   "kind": null,
+   "lightsOn": false,
+   "result": "Last resultHanded to Content Manager at 13:26Waiting for the resultAssetto Corsa writes it when the session ends. Content Manager may then keep its own results window open; close it there.Stop waiting"
+  },
+  "errors": [
+   "log: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:51480/favicon.ico"
+  ]
+ },
+ {
+  "scenario": "nocm",
+  "shape": {
+   "title": "zz-headless-test",
+   "world": true,
+   "mode": true,
+   "panels": 4,
+   "oldPage": false,
+   "drives": 1,
+   "car": "T-180, car A",
+   "worldBox": [
+    1400,
+    816
+   ],
+   "pageBox": [
+    1400,
+    816
+   ]
+  },
+  "mid": {
+   "lightsOn": true,
+   "fx": true
+  },
+  "after": {
+   "launch": "error",
+   "kind": "cm_not_found",
+   "lightsOn": true,
+   "result": "Last resultContent Manager was not foundThe hub starts every race through Content Manager. Install it (or keep it on the Desktop or in Downloads, where the hub looks), then press DRIVE again.Content Manager.exe was not found in the places the hub looks"
+  },
+  "errors": [
+   "log: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:64424/favicon.ico"
+  ]
+ }
+]
