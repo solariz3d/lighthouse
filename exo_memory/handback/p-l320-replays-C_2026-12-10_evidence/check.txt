@@ -1,0 +1,17 @@
+PASS  list: Media is on, autosaves first (3) then your replays (3)  ["Autosaves · 3","Your replays · 3"]
+PASS  list: Keep replay on every autosave and on no kept one  [["Play|Keep replay|Rename|Delete|Show in Explorer","Play|Keep replay|Rename|Delete|Show in Explorer","Play|Keep replay|Rename|Delete|Show in Explorer"],["Play|Rename|Delete|Show in Explorer","Play|Rename|Delete|Show in Explorer","Play|Rename|Delete|Show in Explorer"]]
+PASS  list: every row has Play, Rename, Delete, Show in Explorer  null
+PASS  list: the count and the screenshots line  {"count":"6 replays","next":"Screenshots: next, listed here as the replays are. Found now: 10 screenshots."}
+PASS  keep: Autosave 1 left the autosaves and is in your replays  {"auto":["Autosave 2","Autosave 3"],"kept":["Autosave 1","Best lap, L-S2","Race vs 7 AI, TH","Round 1"],"note":{"bad":false,"text":"“Autosave 1” is kept: it is in your replays, where AC does not replace it."}}
+PASS  rename: "Lap [2]" refused, its words shown, the replay keeps its name  {"bad":true,"text":"refused: a replay's name cannot hold that character"}
+PASS  rename: a taken name is refused, nothing moved  {"bad":true,"text":"refused: a replay named Race vs 7 AI, TH.acreplay is already there; nothing was moved"}
+PASS  rename: Escape closes the field with nothing sent  null
+PASS  rename: "Best lap" is made  {"kept":["Autosave 1","Best lap","Race vs 7 AI, TH","Round 1"],"note":{"bad":false,"text":"Renamed to “Best lap”."}}
+PASS  delete: asks first  "Autosave 3Dec 8, 2026 11:30 PM · 12.4 MBMove it to the Recycle Bin?DeleteCancel"
+PASS  delete: Cancel keeps it  ["Autosave 2","Autosave 3"]
+PASS  delete: Delete takes it off the list and says where it went  {"auto":["Autosave 2"],"note":{"bad":false,"text":"“Autosave 3” is in the Recycle Bin."}}
+PASS  play: CM is starting it  {"bad":false,"text":"Content Manager is starting “Round 1”."}
+PASS  flow: no error or warning on the page  []
+PASS  no CM: Play says Content Manager was not found  {"bad":true,"text":"Content Manager was not found: the hub hands a replay to Content Manager to play"}
+PASS  empty: says there are none, and where it looked  "No replays in Documents\\Assetto Corsa\\replay."
+PASS  900x600: the list is drawn  ["Autosaves · 3","Your replays · 3"]
