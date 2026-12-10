@@ -1,0 +1,16 @@
+ℹ tests 4277
+ℹ suites 0
+ℹ pass 4253
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 21
+ℹ todo 3
+ℹ duration_ms 1177024.323
+
+# the 'failing tests' list (todo only):
+test at app\test\aclook.test.js:219:1
+⚠ list: the preview's material and texture list EQUALS the kn5's (1.0454ms) # the preview does not draw the start and grid paint (t180b_paint, 
+test at app\test\core-extra-bank-drag-cost.test.js:111:1
+⚠ D642: dragging the extra bank on past what fits, into the hold, the first time, costs a move within 2 × the same drag with the bank early (p95) (
+test at test\core_bank_flow.test.js:197:1
+⚠ built 1, straight road: the built bank on the run-in and the ease-out is within 0.1° of the document (39.489ms) # the adapter re-rounds a st
