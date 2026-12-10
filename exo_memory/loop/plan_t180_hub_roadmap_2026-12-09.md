@@ -98,3 +98,16 @@ Research already on disk for these: `research/cm_structure_map_2026-12-09.md` (C
 
 This plan failed if, at the next wake, a seat starts a hub piece from memory rather than from this table and the brief entry it names, or
 if a piece marked as his call is built without his word, or if he again has to say "there was more than that".
+
+## Tonight after the release (his 23:20: "work the rest of the night here until usage runs out")
+
+In this order. Each item is its own small lap. Each pane stops clean with "stopped at:" when the budget ends.
+1. **Small fixes owed in landed pieces:** E's Saturation slider (step 12 snaps his value); the round-2 states (CM or AC not found, first
+   run); the OFL fonts bundled. One pane, check it.
+2. **Piece 11, the racing FX against his 01:58 list:** check what L315 shipped against each of the four moments, and build what is missing.
+   One pane, check it.
+3. **Piece 14, Replays:** first read how CM starts a replay's playback (gro-ove/actools). Then Media ▸ Replays live: list, play, **Keep
+   replay**, rename, delete, show in Explorer. One pane, with prove it for Keep and delete (they move and delete his files).
+4. **Piece 13, the garage: research only.** NFS Underground 2's car select and other showroom menus; Blender → three.js (glTF) with named
+   spot and camera markers; free-licence garage assets. One researcher, to a file.
+Not tonight, because each is his call: the standby glow, the car list for the slots, the test-installed tracks, Paint (licence).
