@@ -1,0 +1,176 @@
+{
+ "steps": [
+  {
+   "name": "scan",
+   "ms": 63.1
+  },
+  {
+   "name": "looks",
+   "ms": 1.6
+  },
+  {
+   "name": "renderer.init",
+   "ms": 92
+  },
+  {
+   "name": "look glass",
+   "ms": 11.1
+  },
+  {
+   "name": "cars (5 first)",
+   "ms": 1708.3
+  },
+  {
+   "name": "compile",
+   "ms": 150.5
+  },
+  {
+   "name": "first frame",
+   "ms": 26.3
+  }
+ ],
+ "firstFrameMs": 2104.5,
+ "carsStepMs": 1708.3,
+ "s0": 370.3,
+ "reads": {
+  "n": 9,
+  "busyUnionMs": 1539.4,
+  "firstStartAt": 10.6,
+  "lastEndAt": 1550,
+  "each": [
+   {
+    "at": 10.6,
+    "ms": 286.1,
+    "mb": 0
+   },
+   {
+    "at": 10.7,
+    "ms": 444.1,
+    "mb": 0
+   },
+   {
+    "at": 10.8,
+    "ms": 786.5,
+    "mb": 0
+   },
+   {
+    "at": 10.9,
+    "ms": 4.9,
+    "mb": 0
+   },
+   {
+    "at": 11.1,
+    "ms": 616.3,
+    "mb": 0
+   },
+   {
+    "at": 469.1,
+    "ms": 530.9,
+    "mb": 0
+   },
+   {
+    "at": 814,
+    "ms": 416.4,
+    "mb": 0
+   },
+   {
+    "at": 907.6,
+    "ms": 491.1,
+    "mb": 0
+   },
+   {
+    "at": 999.1,
+    "ms": 550.9,
+    "mb": 0
+   }
+  ]
+ },
+ "listings": {
+  "n": 5,
+  "busyUnionMs": 9.7,
+  "lastEndAt": 9.7
+ },
+ "worker": {
+  "n": 9,
+  "mb": 573.1,
+  "runSumMs": 830.3,
+  "waitSumMs": 90.3,
+  "firstPostAt": 17.2,
+  "lastDoneAt": 1704.1,
+  "jobs": [
+   {
+    "kind": "car",
+    "mb": 0.9,
+    "postAt": 17.2,
+    "waitMs": 0,
+    "runMs": 5.8,
+    "doneAt": 23
+   },
+   {
+    "kind": "car",
+    "mb": 73,
+    "postAt": 387.9,
+    "waitMs": 0,
+    "runMs": 79.3,
+    "doneAt": 467.2
+   },
+   {
+    "kind": "car",
+    "mb": 73,
+    "postAt": 547.6,
+    "waitMs": 0,
+    "runMs": 264.9,
+    "doneAt": 812.5
+   },
+   {
+    "kind": "car",
+    "mb": 78.9,
+    "postAt": 728.9,
+    "waitMs": 83.6,
+    "runMs": 94.1,
+    "doneAt": 906.6
+   },
+   {
+    "kind": "car",
+    "mb": 78.9,
+    "postAt": 899.9,
+    "waitMs": 6.7,
+    "runMs": 91.3,
+    "doneAt": 997.9
+   },
+   {
+    "kind": "tex",
+    "mb": 67.1,
+    "postAt": 1092.8,
+    "waitMs": 0,
+    "runMs": 72.3,
+    "doneAt": 1165.1
+   },
+   {
+    "kind": "tex",
+    "mb": 67.1,
+    "postAt": 1317.5,
+    "waitMs": 0,
+    "runMs": 74.2,
+    "doneAt": 1391.7
+   },
+   {
+    "kind": "tex",
+    "mb": 67.1,
+    "postAt": 1487.1,
+    "waitMs": 0,
+    "runMs": 73.8,
+    "doneAt": 1560.9
+   },
+   {
+    "kind": "tex",
+    "mb": 67.1,
+    "postAt": 1629.5,
+    "waitMs": 0,
+    "runMs": 74.6,
+    "doneAt": 1704.1
+   }
+  ]
+ },
+ "jobsAll": 47
+}

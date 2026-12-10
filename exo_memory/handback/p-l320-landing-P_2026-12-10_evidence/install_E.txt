@@ -1,0 +1,9 @@
+# 07:10:31Z, read only, before the install: t180 0, acs 0, LogonUI 1 (desktop locked), live.pid absent; announced on the board, then:
+before: sha256 11EB48C233A49A96 27971584 B, backup byte-equal        (A's L320 install; kept in scratch as installed-before-l320e.exe)
+installer exit 0 in 2278 ms                                          (setup /S, hidden; setup sha256 8cc5cc2c3090d49d, 20372109 B, 0.4.43)
+after: sha256 DC37796704C85A17 28506112 B
+built: sha256 03B76C1EA6705B8A
+t180 running after install: 0
+# cmp -l installed built | wc -l -> 3   (the installer stamp, as before)
+# dist: 336 files (325 + E's 8 fonts, 2 OFL texts, fonts.css), 0 kn5/dds/acd; cars.js over the dist list: 80 checked, 0 found
+# after the cold open, the reload and carsread.js: node world-live.js close -> {"closed":26788,"forced":false,"runningAfter":0}; acs 0

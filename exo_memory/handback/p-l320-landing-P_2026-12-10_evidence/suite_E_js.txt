@@ -1,0 +1,7 @@
+ℹ tests 4241
+ℹ pass 4217
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 21
+ℹ todo 3
+ℹ duration_ms 1186518.0162
