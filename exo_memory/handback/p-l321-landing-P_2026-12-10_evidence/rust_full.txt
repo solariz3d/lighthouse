@@ -1,0 +1,5 @@
+     Running unittests src\lib.rs (<target>\debug\deps\t180_track_builder_lib-3baeb848029f26ba.exe)
+test result: ok. 201 passed; 0 failed; 6 ignored; 0 measured; 0 filtered out; finished in 0.45s
+     Running unittests src\main.rs (<target>\debug\deps\t180_track_builder-f5bae35c60c786f6.exe)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

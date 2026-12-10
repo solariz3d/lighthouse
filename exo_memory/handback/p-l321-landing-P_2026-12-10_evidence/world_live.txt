@@ -1,0 +1,12 @@
+# L321 world-live check, P, D: the INSTALLED hub (FE7A999A...), one process of mine started with the DevTools port (world-live.js start), pid 29796.
+# Step names masked; car folder names never leave the page.
+start 08:25:02Z: {"pid":29796,"page":true}
+check: {"waitedMs":509,"el":true,"first":1811.1,"scan":"24 T-180 cars · 56 T-180 tracks","tab":"drive"}
+check: {"steps":[7 steps, ms 65.9, 2.9, 228.4, 12.2, 1237, 150.4, 27.4],"firstFrameMs":1811.1,"restMs":4954.8,"hubCars":24,"ringSlots":24,"chosen":0,"chosenIsHubCar":true,
+        "stats":{"slots":24,"loaded":24,"tris":2823124,"draws":537,"texMB":1469,"geoMB":95,"decoded":424,"bc":true,"backend":"webgpu"},"visible":"2560x1396","placeholderHidden":true,"theme":"glass","vis":"visible"}
+check: {"key":"ArrowRight","from":0,"to":1,"settledMs":691,"moving":false,"panelFollows":true}
+check: {"key":"ArrowLeft","from":1,"to":0,"settledMs":686,"moving":false,"panelFollows":true}
+peek (read only, added for L321): {"chosen":0,"chosenWear":{"i":0,"side":4096,"sharp":true,"skin":true},"settingsMounted":true,"settingsChars":807,"assistsLine":"neither","tab":"drive"}
+close: {"closed":29796,"forced":false,"runningAfter":0}
+after: t180 0, acs 0; msedgewebview2 19, of them with port 9333 0 and with the hub's data folder 0; TabProxyWindow 0 (Shell_TrayWnd 1)
+# Screenshots w-1-open.png, w-2-right.png, w-3-left.png stay in scratch (they show car names).
