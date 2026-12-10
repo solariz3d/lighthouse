@@ -1,0 +1,507 @@
+{
+ "tSpawn": "2026-12-10T06:32:10.300Z",
+ "msSpawnToPortUp": 379,
+ "msSpawnToPageTarget": 434,
+ "msSpawnToTimeOrigin": 422.3,
+ "page": {
+  "timeOrigin": 1796884330722.3,
+  "nav": {
+   "domInteractive": 54.8,
+   "dcl": 54.9,
+   "load": 97.9
+  },
+  "resources": 151,
+  "resourceBufferFull": false,
+  "worldFiles": [
+   {
+    "file": "world/entry.js",
+    "start": 26.4,
+    "end": 32.9
+   },
+   {
+    "file": "world/world.js",
+    "start": 42.1,
+    "end": 43.3
+   }
+  ],
+  "ipc": [
+   {
+    "cmd": "plugin%3Aevent%7Clisten",
+    "start": 39.8,
+    "ms": 1110.2
+   },
+   {
+    "cmd": "plugin%3Aevent%7Clisten",
+    "start": 40.3,
+    "ms": 1110.3
+   },
+   {
+    "cmd": "plugin%3Awindow%7Cis_maximized",
+    "start": 40.5,
+    "ms": 1120.8
+   },
+   {
+    "cmd": "settings_read",
+    "start": 41.7,
+    "ms": 1109.5
+   },
+   {
+    "cmd": "home_scan",
+    "start": 44.4,
+    "ms": 1107.3
+   },
+   {
+    "cmd": "plugin%3Awindow%7Cmaximize",
+    "start": 135.2,
+    "ms": 1027.2
+   },
+   {
+    "cmd": "settings_cm_values",
+    "start": 1153,
+    "ms": 14.3
+   },
+   {
+    "cmd": "home_stats",
+    "start": 1161.1,
+    "ms": 21.8
+   },
+   {
+    "cmd": "home_media",
+    "start": 1162,
+    "ms": 21.1
+   },
+   {
+    "cmd": "plugin%3Awindow%7Cshow",
+    "start": 1167.8,
+    "ms": 22.5
+   },
+   {
+    "cmd": "plugin%3Awindow%7Cis_maximized",
+    "start": 1189.8,
+    "ms": 6.1
+   },
+   {
+    "cmd": "plugin%3Awindow%7Cis_maximized",
+    "start": 1190.1,
+    "ms": 6
+   },
+   {
+    "cmd": "plugin%3Awindow%7Cset_focus",
+    "start": 1190.9,
+    "ms": 7.4
+   },
+   {
+    "cmd": "world_car",
+    "start": 1583.6,
+    "ms": 12.2
+   },
+   {
+    "cmd": "world_car",
+    "start": 1583.9,
+    "ms": 12.3
+   },
+   {
+    "cmd": "world_car",
+    "start": 1584.2,
+    "ms": 12.2
+   },
+   {
+    "cmd": "world_car",
+    "start": 1584.4,
+    "ms": 12.2
+   },
+   {
+    "cmd": "world_car",
+    "start": 1584.5,
+    "ms": 11.5
+   },
+   {
+    "cmd": "world_read",
+    "start": 1597,
+    "ms": 356
+   },
+   {
+    "cmd": "world_read",
+    "start": 1597.9,
+    "ms": 952
+   },
+   {
+    "cmd": "world_read",
+    "start": 1598.2,
+    "ms": 536.9
+   },
+   {
+    "cmd": "world_read",
+    "start": 1598.4,
+    "ms": 751.2
+   },
+   {
+    "cmd": "world_read",
+    "start": 1598.8,
+    "ms": 43
+   },
+   {
+    "cmd": "world_read",
+    "start": 2148.4,
+    "ms": 653.7
+   },
+   {
+    "cmd": "world_read",
+    "start": 2540.1,
+    "ms": 531.5
+   },
+   {
+    "cmd": "world_read",
+    "start": 2673.7,
+    "ms": 592.5
+   },
+   {
+    "cmd": "world_read",
+    "start": 2779.9,
+    "ms": 739.2
+   },
+   {
+    "cmd": "world_car",
+    "start": 3894.2,
+    "ms": 2.9
+   },
+   {
+    "cmd": "world_read",
+    "start": 3998.2,
+    "ms": 10.1
+   },
+   {
+    "cmd": "world_car",
+    "start": 4117.1,
+    "ms": 6.1
+   },
+   {
+    "cmd": "world_read",
+    "start": 4126.1,
+    "ms": 15.7
+   },
+   {
+    "cmd": "world_read",
+    "start": 4150.7,
+    "ms": 92.3
+   },
+   {
+    "cmd": "world_car",
+    "start": 4303.8,
+    "ms": 4.1
+   },
+   {
+    "cmd": "world_read",
+    "start": 4308.8,
+    "ms": 94.5
+   },
+   {
+    "cmd": "world_read",
+    "start": 4462.6,
+    "ms": 75
+   },
+   {
+    "cmd": "world_car",
+    "start": 4581.7,
+    "ms": 2.4
+   },
+   {
+    "cmd": "world_read",
+    "start": 4589.1,
+    "ms": 87.7
+   },
+   {
+    "cmd": "world_read",
+    "start": 4741.6,
+    "ms": 67.7
+   },
+   {
+    "cmd": "world_car",
+    "start": 4853.3,
+    "ms": 4
+   },
+   {
+    "cmd": "world_read",
+    "start": 4860.2,
+    "ms": 123.2
+   },
+   {
+    "cmd": "world_read",
+    "start": 5035.7,
+    "ms": 103
+   },
+   {
+    "cmd": "world_car",
+    "start": 5174.7,
+    "ms": 3.2
+   },
+   {
+    "cmd": "world_read",
+    "start": 5181.8,
+    "ms": 111
+   },
+   {
+    "cmd": "world_read",
+    "start": 5339.7,
+    "ms": 90.5
+   },
+   {
+    "cmd": "world_car",
+    "start": 5463.7,
+    "ms": 3.5
+   },
+   {
+    "cmd": "world_read",
+    "start": 5477.1,
+    "ms": 42.2
+   },
+   {
+    "cmd": "world_read",
+    "start": 5567.8,
+    "ms": 296.8
+   },
+   {
+    "cmd": "world_read",
+    "start": 5568.2,
+    "ms": 7.3
+   },
+   {
+    "cmd": "world_read",
+    "start": 5568.4,
+    "ms": 486.2
+   },
+   {
+    "cmd": "world_car",
+    "start": 6303.4,
+    "ms": 5.6
+   },
+   {
+    "cmd": "world_read",
+    "start": 6312.1,
+    "ms": 48.2
+   },
+   {
+    "cmd": "world_read",
+    "start": 6425.1,
+    "ms": 477.3
+   },
+   {
+    "cmd": "world_read",
+    "start": 6425.4,
+    "ms": 3.6
+   },
+   {
+    "cmd": "world_read",
+    "start": 6425.6,
+    "ms": 281.3
+   },
+   {
+    "cmd": "world_car",
+    "start": 7076.7,
+    "ms": 3.3
+   },
+   {
+    "cmd": "world_read",
+    "start": 7085.4,
+    "ms": 39.1
+   },
+   {
+    "cmd": "world_car",
+    "start": 7212.2,
+    "ms": 3.1
+   },
+   {
+    "cmd": "world_read",
+    "start": 7235.8,
+    "ms": 36.3
+   },
+   {
+    "cmd": "world_car",
+    "start": 7343.8,
+    "ms": 2.4
+   },
+   {
+    "cmd": "world_read",
+    "start": 7346.9,
+    "ms": 432.3
+   },
+   {
+    "cmd": "world_car",
+    "start": 7968.7,
+    "ms": 3.6
+   },
+   {
+    "cmd": "world_read",
+    "start": 7992,
+    "ms": 467
+   },
+   {
+    "cmd": "world_car",
+    "start": 8626.5,
+    "ms": 2.6
+   },
+   {
+    "cmd": "world_read",
+    "start": 8631,
+    "ms": 274.8
+   },
+   {
+    "cmd": "world_read",
+    "start": 9080.9,
+    "ms": 209.9
+   },
+   {
+    "cmd": "world_car",
+    "start": 9449.7,
+    "ms": 3.3
+   },
+   {
+    "cmd": "world_read",
+    "start": 9456.9,
+    "ms": 284.9
+   },
+   {
+    "cmd": "world_read",
+    "start": 9964.2,
+    "ms": 254.6
+   },
+   {
+    "cmd": "world_car",
+    "start": 10380.8,
+    "ms": 3
+   },
+   {
+    "cmd": "world_read",
+    "start": 10387.8,
+    "ms": 10.3
+   },
+   {
+    "cmd": "world_read",
+    "start": 10402.3,
+    "ms": 2
+   },
+   {
+    "cmd": "world_car",
+    "start": 10405.6,
+    "ms": 10.5
+   },
+   {
+    "cmd": "world_read",
+    "start": 10416.7,
+    "ms": 13.3
+   },
+   {
+    "cmd": "world_read",
+    "start": 10438.1,
+    "ms": 78.2
+   },
+   {
+    "cmd": "world_car",
+    "start": 10596.7,
+    "ms": 4.9
+   },
+   {
+    "cmd": "world_read",
+    "start": 10602.2,
+    "ms": 17.9
+   },
+   {
+    "cmd": "world_read",
+    "start": 10630.2,
+    "ms": 3.1
+   },
+   {
+    "cmd": "world_read",
+    "start": 10630.5,
+    "ms": 10.5
+   },
+   {
+    "cmd": "world_read",
+    "start": 10630.7,
+    "ms": 2.5
+   },
+   {
+    "cmd": "world_car",
+    "start": 10686.3,
+    "ms": 4
+   },
+   {
+    "cmd": "world_read",
+    "start": 10691.8,
+    "ms": 94.8
+   },
+   {
+    "cmd": "world_read",
+    "start": 10848.6,
+    "ms": 6.1
+   },
+   {
+    "cmd": "world_read",
+    "start": 10848.8,
+    "ms": 59
+   },
+   {
+    "cmd": "world_car",
+    "start": 10950.4,
+    "ms": 3.2
+   },
+   {
+    "cmd": "world_read",
+    "start": 10957.2,
+    "ms": 91.4
+   },
+   {
+    "cmd": "world_read",
+    "start": 11122.9,
+    "ms": 3.3
+   },
+   {
+    "cmd": "world_read",
+    "start": 11123.2,
+    "ms": 74.2
+   }
+  ],
+  "steps": [
+   {
+    "name": "scan",
+    "ms": 0
+   },
+   {
+    "name": "looks",
+    "ms": 2.1
+   },
+   {
+    "name": "renderer.init",
+    "ms": 251
+   },
+   {
+    "name": "look glass",
+    "ms": 13.3
+   },
+   {
+    "name": "cars (5 first)",
+    "ms": 2106.1
+   },
+   {
+    "name": "compile",
+    "ms": 172.8
+   },
+   {
+    "name": "first frame",
+    "ms": 31.8
+   }
+  ],
+  "firstFrameMs": 2676.4,
+  "restMs": 7346.8,
+  "now": 11241.9,
+  "slots": 24,
+  "loaded": 24,
+  "backend": "webgpu",
+  "bc": true,
+  "size": "2560x1396",
+  "hubCars": 24,
+  "vis": "visible",
+  "focus": true
+ },
+ "console": []
+}

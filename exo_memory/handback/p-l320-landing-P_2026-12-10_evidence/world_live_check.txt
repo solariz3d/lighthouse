@@ -1,0 +1,7 @@
+# node world-live.js check, on the same session the cold open started (pid 19204), 06:33:1xZ; then node world-live.js close
+{"waitedMs":517,"el":true,"first":2676.4,"scan":"24 T-180 cars · 56 T-180 tracks","tab":"drive"}
+{"steps":[{"name":"scan","ms":0},{"name":"looks","ms":2.1},{"name":"renderer.init","ms":251},{"name":"look glass","ms":13.3},{"name":"cars (5 first)","ms":2106.1},{"name":"compile","ms":172.8},{"name":"first frame","ms":31.8}],"firstFrameMs":2676.4,"restMs":7346.8,"hubCars":24,"ringSlots":24,"chosen":0,"chosenIsHubCar":true,"stats":{"slots":24,"loaded":24,"tris":2823124,"draws":537,"texMB":2187,"geoMB":95,"decoded":422,"bc":true,"backend":"webgpu"},"visible":"2560x1396","placeholderHidden":true,"theme":"glass","vis":"visible"}
+{"key":"ArrowRight","from":0,"to":1,"settledMs":687,"moving":false,"panelFollows":true}
+{"key":"ArrowLeft","from":1,"to":0,"settledMs":689,"moving":false,"panelFollows":true}
+{"closed":19204,"forced":false,"runningAfter":0}
+# screenshots w-1-open.png, w-2-right.png, w-3-left.png stay in scratch (they show car names)
