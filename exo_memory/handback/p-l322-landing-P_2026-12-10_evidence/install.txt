@@ -1,0 +1,15 @@
+# L322 landing (C's profiles fix), P, D. Announced on the board first; his hub, AC and CM counted closed first (separate step), and again in-chain.
+at 08:39:41Z: t180 0, acs 0, Content Manager 0, LogonUI 1 (no AC launch here)
+before: sha256 FE7A999A5CC4AAE4 28797952 B, backup byte-equal        (the L321 install; kept in scratch as installed-before-l322.exe)
+setup: sha256 1DF9342C4E4EC905 20446034 B (0.4.43); built exe sha256 DDC51D2CE39F348B (release build ended 08:35:29Z, clean tree at 97d9dbd83)
+installer exit 0 in 2227 ms at 08:39:43Z                             (setup /S, hidden)
+after: sha256 8A5A97C649F07410 28749824 B
+t180 running after install: 0
+# cmp -l installed built | wc -l -> 3   (the installer stamp, as before)
+# grep -ac, new install / L321 install: "backups of stamp" 1 / 0 (C's L322 back_up refusal); unchanged 1/1 or 2/2:
+#   "is not on a local drive" 1, "profiles_save" 1, "profiles_load" 1, ".bak-t180h-" 2, "replay_rename" 1, "is not a T-180 car" 1,
+#   "home/textures/mode.js" 1, "home/settings/profiles.js" 1, "lib/cjs.js" 1, "home/world/world.js" 1
+# src-tauri/dist: 341 files, 0 kn5/dds/acd; cars.js over the dist list: 80 checked, 0 found;
+#   dist == source (cmp) for app/home/page.js, app/home/settings/profiles.js, app/home/textures/mode.js, app/home/world/world.js, app/lib/chrome.css
+# push: git push origin 97d9dbd83…:refs/heads/p-l315-land rc 0; push-gate.jsonl 08:40:00.082Z decision allow, scanned the land worktree at 97d9dbd83;
+#   git ls-remote: p-l315-land 97d9dbd83d36…, main ea93c667bde2… (held)
