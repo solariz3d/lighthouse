@@ -471,3 +471,10 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **2026-12-12 07:24 (L), his pick for MIRROR's trail, from B's L357 A/B/C** (`b-l357\page\clip_360_ABC.mp4`): "i think C is the best?"
   - MIRROR's design is chosen: one car travelling and drifting, its trail of echoes at 0.2, 0.6 and 1.2 s, feedback life 2.6 s with no zoom, and the near-camera echo fade (handback/p-l357-mirror5-B_2026-12-12.md). The green haze over the floor is accepted with C.
   - By the 12-12 COMMITTEE amendment, a chosen design gets its one timing row now.
+- **STATE at the close, 2026-12-12 ~07:55 (L):**
+  - Builder main is 4da9526 (trains 1-4).
+  - The World row exists; only the Showroom is built.
+  - MIRROR variant C is chosen and carried at `exo_memory/carry/mirror_c_2026-12-12/`, at 49.7 %. MONUMENT and FRACTAL are parked.
+  - The port waits on C's L360 (the switch residue) and on his answer: MIRROR as a whole World, or a per-car theme.
+  - The Content Manager window branch, e-l355-cmbehind, waits on his live-run go.
+  - Handoff: loop/handoff_lighthouse_2026-12-12-L.md.
