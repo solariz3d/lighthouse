@@ -131,3 +131,6 @@ the test-installed tracks, Paint (licence), and 0.5.0.
 
 ## Next session, first (his 03:41 on 12-10, L; brief t180_home_launcher.md, the 03:40 entry)
 1. **The world renders at the user's display resolution.** `app/home/world/world.js`:79 has `PIXEL_RATIO = 1` (CSS pixels); make it the device pixel ratio. Measure the frame time on D, show him. Anti-aliasing (`antialias: false` at :201, no pass) ONLY if his eyes say it still needs it after this.
+
+## The roadmap page (artifact)
+- https://claude.ai/artifact/SvvsoW2HVaXkYumuJoUb5a, published 12-12 00:3x L at his "bring back that one artifact for the t-180 hub that shows our road map". No earlier roadmap artifact was found in the account listing, so it was rebuilt from this file plus handoff_t180_hub_2026-12-11-D-for-L.md. Source: scratchpad hub_roadmap.html; republish to the same URL when a piece moves.
