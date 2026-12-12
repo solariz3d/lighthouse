@@ -410,3 +410,4 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
     - Jim Clark: smoothness;
     - Colin McRae and Bruce McLaren: love of it past fear.
   - Guard: design inspiration only. Their names, likenesses and quotes stay out of the product unless licensed.
+- **2026-12-12 02:59 (L), his words:** "I love the smoke idea ken". The Reflection Point's silk streaks become tire smoke, the drawing a car's line leaves (journal 2026-12-12, the drivers' gathering). Also from the gathering: the light keeps a tunnel in it somewhere, "a little frightening".
