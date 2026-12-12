@@ -1,0 +1,330 @@
+{
+ "label": "after2",
+ "css": [
+  1707,
+  1040
+ ],
+ "ratio": 1.5,
+ "limitMs": 50,
+ "runs": [
+  {
+   "before": {
+    "at": "2026-12-12T07:36:44.894Z",
+    "acs": false,
+    "gpu": 8,
+    "watts": 16.12,
+    "clockMHz": 1125,
+    "memMiB": 1558,
+    "pstate": "P4"
+   },
+   "after": {
+    "at": "2026-12-12T07:37:13.320Z",
+    "acs": false,
+    "gpu": 7,
+    "watts": 36.92,
+    "clockMHz": 1185,
+    "memMiB": 3789,
+    "pstate": "P4"
+   },
+   "lap1": [
+    {
+     "move": 1,
+     "to": 6,
+     "frames": 90,
+     "longest": 505.4
+    },
+    {
+     "move": 2,
+     "to": 0,
+     "frames": 90,
+     "longest": 23.5
+    },
+    {
+     "move": 3,
+     "to": 1,
+     "frames": 90,
+     "longest": 17.6
+    },
+    {
+     "move": 4,
+     "to": 2,
+     "frames": 90,
+     "longest": 29.6
+    },
+    {
+     "move": 5,
+     "to": 3,
+     "frames": 90,
+     "longest": 8.5
+    },
+    {
+     "move": 6,
+     "to": 4,
+     "frames": 90,
+     "longest": 14.5
+    },
+    {
+     "move": 7,
+     "to": 5,
+     "frames": 90,
+     "longest": 11
+    }
+   ],
+   "lap2": [
+    {
+     "move": 1,
+     "to": 6,
+     "frames": 90,
+     "longest": 17.6
+    },
+    {
+     "move": 2,
+     "to": 0,
+     "frames": 90,
+     "longest": 9.1
+    },
+    {
+     "move": 3,
+     "to": 1,
+     "frames": 90,
+     "longest": 14.1
+    },
+    {
+     "move": 4,
+     "to": 2,
+     "frames": 90,
+     "longest": 20.1
+    },
+    {
+     "move": 5,
+     "to": 3,
+     "frames": 90,
+     "longest": 18.8
+    },
+    {
+     "move": 6,
+     "to": 4,
+     "frames": 90,
+     "longest": 11.6
+    },
+    {
+     "move": 7,
+     "to": 5,
+     "frames": 90,
+     "longest": 14
+    }
+   ],
+   "tailLongest": 12.2,
+   "pipes": [
+    {
+     "at": 5157.3,
+     "ms": 0,
+     "sync": true,
+     "obj": "Mesh",
+     "parent": "Group",
+     "mat": "MeshPhysicalMaterial",
+     "lights": 8,
+     "frag": 32754
+    }
+   ],
+   "syncPipes": 1,
+   "longtasks": [],
+   "reads": [
+    [
+     "augury_ao.dds",
+     67.1,
+     106.1
+    ],
+    [
+     "gigerbon_skin.dds",
+     16.8,
+     38.4
+    ],
+    [
+     "grx.dds",
+     22.4,
+     40.4
+    ],
+    [
+     "hangulSusp.dds",
+     0,
+     3.5
+    ],
+    [
+     "hangul2.dds",
+     67.1,
+     126.7
+    ],
+    [
+     "hangul1.dds",
+     67.1,
+     171.2
+    ]
+   ],
+   "errs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ]
+  },
+  {
+   "before": {
+    "at": "2026-12-12T07:37:15.410Z",
+    "acs": false,
+    "gpu": 8,
+    "watts": 17.28,
+    "clockMHz": 1305,
+    "memMiB": 1631,
+    "pstate": "P4"
+   },
+   "after": {
+    "at": "2026-12-12T07:37:44.514Z",
+    "acs": false,
+    "gpu": 8,
+    "watts": 42.15,
+    "clockMHz": 1230,
+    "memMiB": 3863,
+    "pstate": "P4"
+   },
+   "lap1": [
+    {
+     "move": 1,
+     "to": 6,
+     "frames": 90,
+     "longest": 486.1
+    },
+    {
+     "move": 2,
+     "to": 0,
+     "frames": 90,
+     "longest": 24.4
+    },
+    {
+     "move": 3,
+     "to": 1,
+     "frames": 90,
+     "longest": 11
+    },
+    {
+     "move": 4,
+     "to": 2,
+     "frames": 90,
+     "longest": 31.4
+    },
+    {
+     "move": 5,
+     "to": 3,
+     "frames": 90,
+     "longest": 17.3
+    },
+    {
+     "move": 6,
+     "to": 4,
+     "frames": 90,
+     "longest": 15.3
+    },
+    {
+     "move": 7,
+     "to": 5,
+     "frames": 90,
+     "longest": 13.2
+    }
+   ],
+   "lap2": [
+    {
+     "move": 1,
+     "to": 6,
+     "frames": 90,
+     "longest": 16.9
+    },
+    {
+     "move": 2,
+     "to": 0,
+     "frames": 90,
+     "longest": 20.9
+    },
+    {
+     "move": 3,
+     "to": 1,
+     "frames": 90,
+     "longest": 8.6
+    },
+    {
+     "move": 4,
+     "to": 2,
+     "frames": 90,
+     "longest": 8.8
+    },
+    {
+     "move": 5,
+     "to": 3,
+     "frames": 90,
+     "longest": 15.2
+    },
+    {
+     "move": 6,
+     "to": 4,
+     "frames": 90,
+     "longest": 19.1
+    },
+    {
+     "move": 7,
+     "to": 5,
+     "frames": 90,
+     "longest": 12.7
+    }
+   ],
+   "tailLongest": 19.1,
+   "pipes": [
+    {
+     "at": 5433.1,
+     "ms": 0.1,
+     "sync": true,
+     "obj": "Mesh",
+     "parent": "Group",
+     "mat": "MeshPhysicalMaterial",
+     "lights": 8,
+     "frag": 32754
+    }
+   ],
+   "syncPipes": 1,
+   "longtasks": [],
+   "reads": [
+    [
+     "augury_ao.dds",
+     67.1,
+     91.8
+    ],
+    [
+     "gigerbon_skin.dds",
+     16.8,
+     40.4
+    ],
+    [
+     "grx.dds",
+     22.4,
+     58.3
+    ],
+    [
+     "hangulSusp.dds",
+     0,
+     4
+    ],
+    [
+     "hangul2.dds",
+     67.1,
+     141.1
+    ],
+    [
+     "hangul1.dds",
+     67.1,
+     188.9
+    ]
+   ],
+   "errs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ]
+  }
+ ],
+ "worstLap1": 505.4,
+ "badErrs": 0,
+ "pass": false
+}

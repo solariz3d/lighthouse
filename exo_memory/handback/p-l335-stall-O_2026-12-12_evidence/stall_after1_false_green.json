@@ -1,0 +1,313 @@
+{
+ "label": "after",
+ "css": [
+  1707,
+  1040
+ ],
+ "ratio": 1.5,
+ "limitMs": 50,
+ "runs": [
+  {
+   "before": {
+    "at": "2026-12-12T07:34:33.907Z",
+    "acs": false,
+    "gpu": 7,
+    "watts": 18.77,
+    "clockMHz": 1410,
+    "memMiB": 1621,
+    "pstate": "P4"
+   },
+   "after": {
+    "at": "2026-12-12T07:35:00.539Z",
+    "acs": false,
+    "gpu": 8,
+    "watts": 39.04,
+    "clockMHz": 1215,
+    "memMiB": 3867,
+    "pstate": "P4"
+   },
+   "lap1": [
+    {
+     "move": 1,
+     "to": 6,
+     "frames": 90,
+     "longest": 20.8
+    },
+    {
+     "move": 2,
+     "to": 0,
+     "frames": 90,
+     "longest": 21.6
+    },
+    {
+     "move": 3,
+     "to": 1,
+     "frames": 90,
+     "longest": 19.7
+    },
+    {
+     "move": 4,
+     "to": 2,
+     "frames": 90,
+     "longest": 31
+    },
+    {
+     "move": 5,
+     "to": 3,
+     "frames": 90,
+     "longest": 8.1
+    },
+    {
+     "move": 6,
+     "to": 4,
+     "frames": 90,
+     "longest": 8.4
+    },
+    {
+     "move": 7,
+     "to": 5,
+     "frames": 90,
+     "longest": 15
+    }
+   ],
+   "lap2": [
+    {
+     "move": 1,
+     "to": 6,
+     "frames": 90,
+     "longest": 7.7
+    },
+    {
+     "move": 2,
+     "to": 0,
+     "frames": 90,
+     "longest": 8.8
+    },
+    {
+     "move": 3,
+     "to": 1,
+     "frames": 90,
+     "longest": 13.4
+    },
+    {
+     "move": 4,
+     "to": 2,
+     "frames": 90,
+     "longest": 8.5
+    },
+    {
+     "move": 5,
+     "to": 3,
+     "frames": 90,
+     "longest": 8.7
+    },
+    {
+     "move": 6,
+     "to": 4,
+     "frames": 90,
+     "longest": 14.1
+    },
+    {
+     "move": 7,
+     "to": 5,
+     "frames": 90,
+     "longest": 11.5
+    }
+   ],
+   "tailLongest": 23.4,
+   "pipes": [],
+   "syncPipes": 0,
+   "longtasks": [],
+   "reads": [
+    [
+     "augury_ao.dds",
+     67.1,
+     110.6
+    ],
+    [
+     "gigerbon_skin.dds",
+     16.8,
+     41.6
+    ],
+    [
+     "grx.dds",
+     22.4,
+     40.3
+    ],
+    [
+     "hangulSusp.dds",
+     0,
+     3.1
+    ],
+    [
+     "hangul2.dds",
+     67.1,
+     129.1
+    ],
+    [
+     "hangul1.dds",
+     67.1,
+     176.3
+    ]
+   ],
+   "errs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.WebGPURenderer: Render pipeline creation failed (renderPipeline_RenderPipeline_59): Color target has no corresponding fragment stage output but writeMask (ColorWriteMask::(Red|Green|Blue|Alpha)) is not zero.\n - While validating targets[1] framebuffer output.\n - While validating fragment state.",
+    "THREE.WebGPURenderer: Uncaptured WebGPU GPUValidationError: [Invalid RenderPipeline \"renderPipeline_RenderPipeline_59\"] is invalid due to a previous error.\n - While encoding [RenderPassEncoder (unlabeled)].SetPipeline([Invalid RenderPipeline \"renderPipeline_RenderPipeline_59\"]).\n - While finishing [",
+    "THREE.WebGPURenderer: Uncaptured WebGPU GPUValidationError: [Invalid CommandBuffer from CommandEncoder \"renderContext_2\"] is invalid due to a previous error.\n - While calling [Queue].Submit([[Invalid CommandBuffer from CommandEncoder \"renderContext_2\"]])\n"
+   ]
+  },
+  {
+   "before": {
+    "at": "2026-12-12T07:35:02.605Z",
+    "acs": false,
+    "gpu": 7,
+    "watts": 16.54,
+    "clockMHz": 1215,
+    "memMiB": 1621,
+    "pstate": "P4"
+   },
+   "after": {
+    "at": "2026-12-12T07:35:29.209Z",
+    "acs": false,
+    "gpu": 7,
+    "watts": 19.83,
+    "clockMHz": 1237,
+    "memMiB": 3848,
+    "pstate": "P4"
+   },
+   "lap1": [
+    {
+     "move": 1,
+     "to": 6,
+     "frames": 90,
+     "longest": 26.9
+    },
+    {
+     "move": 2,
+     "to": 0,
+     "frames": 90,
+     "longest": 23.6
+    },
+    {
+     "move": 3,
+     "to": 1,
+     "frames": 90,
+     "longest": 10
+    },
+    {
+     "move": 4,
+     "to": 2,
+     "frames": 90,
+     "longest": 36.8
+    },
+    {
+     "move": 5,
+     "to": 3,
+     "frames": 90,
+     "longest": 17.3
+    },
+    {
+     "move": 6,
+     "to": 4,
+     "frames": 90,
+     "longest": 8.3
+    },
+    {
+     "move": 7,
+     "to": 5,
+     "frames": 90,
+     "longest": 15.8
+    }
+   ],
+   "lap2": [
+    {
+     "move": 1,
+     "to": 6,
+     "frames": 90,
+     "longest": 21.1
+    },
+    {
+     "move": 2,
+     "to": 0,
+     "frames": 90,
+     "longest": 9
+    },
+    {
+     "move": 3,
+     "to": 1,
+     "frames": 90,
+     "longest": 9.4
+    },
+    {
+     "move": 4,
+     "to": 2,
+     "frames": 90,
+     "longest": 17.4
+    },
+    {
+     "move": 5,
+     "to": 3,
+     "frames": 90,
+     "longest": 8
+    },
+    {
+     "move": 6,
+     "to": 4,
+     "frames": 90,
+     "longest": 12.9
+    },
+    {
+     "move": 7,
+     "to": 5,
+     "frames": 90,
+     "longest": 20.3
+    }
+   ],
+   "tailLongest": 14.7,
+   "pipes": [],
+   "syncPipes": 0,
+   "longtasks": [],
+   "reads": [
+    [
+     "augury_ao.dds",
+     67.1,
+     91.1
+    ],
+    [
+     "gigerbon_skin.dds",
+     16.8,
+     40.9
+    ],
+    [
+     "grx.dds",
+     22.4,
+     39.8
+    ],
+    [
+     "hangulSusp.dds",
+     0,
+     5
+    ],
+    [
+     "hangul2.dds",
+     67.1,
+     118.6
+    ],
+    [
+     "hangul1.dds",
+     67.1,
+     172.2
+    ]
+   ],
+   "errs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.WebGPURenderer: Render pipeline creation failed (renderPipeline_RenderPipeline_59): Color target has no corresponding fragment stage output but writeMask (ColorWriteMask::(Red|Green|Blue|Alpha)) is not zero.\n - While validating targets[1] framebuffer output.\n - While validating fragment state.",
+    "THREE.WebGPURenderer: Uncaptured WebGPU GPUValidationError: [Invalid RenderPipeline \"renderPipeline_RenderPipeline_59\"] is invalid due to a previous error.\n - While encoding [RenderPassEncoder (unlabeled)].SetPipeline([Invalid RenderPipeline \"renderPipeline_RenderPipeline_59\"]).\n - While finishing [",
+    "THREE.WebGPURenderer: Uncaptured WebGPU GPUValidationError: [Invalid CommandBuffer from CommandEncoder \"renderContext_2\"] is invalid due to a previous error.\n - While calling [Queue].Submit([[Invalid CommandBuffer from CommandEncoder \"renderContext_2\"]])\n"
+   ]
+  }
+ ],
+ "worstLap1": 36.8,
+ "pass": true
+}
