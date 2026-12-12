@@ -496,3 +496,6 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **16:04 (D), his, on the installed Reflection Point:** "wait, it looks so good, but its also not the same as it was on L, the recursive trail is too spread out, and the car images behind the main one are too spread out, do you see what I mean?" Port constants equal the bench (0.2/0.6/1.2 s, 20 m/s, FADE 2.6); A renders bench vs hub side by side to find where it runs differently.
 
 - **16:05 (D), his:** "OH brilliant idea I seen that we could do, is there a way, you can make the wheels of the t-180, follow the direction the camera is moving as the car follows it to emulate the look of the wheels actually working like a real t-180 drifting". Routed to A with the spacing fix: each wheel yaws to the travel heading (psi - th, the drift), Reflection Point only.
+
+- **16:07 (D), his:** "if you look at the middle top part of the wheels, its like on the hangul some parts of the geometry are moving with the wheel". The spin catches the swivel mount; to A.
+- **16:09 (D), his:** "i also think it would be good to remove the wire frame mirror shit since it doesnt rlly make sense". Read as the glass-wall lattice and its frame lines; floor, twin, echoes, trail kept; walls behind a flag. To A.
