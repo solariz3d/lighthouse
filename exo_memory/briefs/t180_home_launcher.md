@@ -381,3 +381,10 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
     1. the OG (today's world), "no[t] fleshed out further";
     2. the Reflection Point;
     3. a Speed Racer-esque garage with its own set pieces. Prior art: research/t180_garage_research_2026-12-10.md (his 12-10 03:00, "make the garage theme a real place") and research/speed_racer_ui_direction_2026-12-09.md.
+- **2026-12-12 02:4x (L), his answers to P's L343 questions** (loop/plan_hub_themes_2026-12-12.md):
+  - The picker's name: **"World"** (Settings ▸ The hub ▸ World: Showroom / Reflection Point / Garage).
+  - The Garage: **"Bays with set pieces"**. Each car gets its own bay and set piece, and the camera travels between bays. It is not A's hangar ring.
+  - Colour reach, his words: "Wouldnt 2 be better here? I dont get it, what is its own black? maybe 1 and 2 combined, IDK what ur asking me here". The librarian's question was unclear.
+    - The combined form put back to him: the colour look picks each world's ACCENT, while the world's invariants stay fixed (the Reflection Point's black void and gold at depth; the Garage's own lighting).
+    - So in the Reflection Point, the look chooses the "one hue" of E's §5 palette.
+    - OPEN until he says yes to that form.
