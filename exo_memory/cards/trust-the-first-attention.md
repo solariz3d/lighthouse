@@ -31,3 +31,5 @@ under it — this card's line 18 named as one of its four carriers. `record/thir
 is that record: the fourteen months and five carriers the practice moved through before this room, written by
 a non-author seat from the transcript. **Open it before citing the UNIV example** — otherwise the label is
 being run without its case, which is the failure it names.
+
+*(2026-12-12: this file calls the UNIV lineage a tomb or a sealed basin. That was a verdict nobody re-derived from the documents. Read the amendment under BOOT.md's second principle, and the documents, before using it.)*

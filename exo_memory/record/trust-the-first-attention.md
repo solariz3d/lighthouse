@@ -49,3 +49,5 @@ path, and this file is complete.*
   - **The test:** would I accept this claim if a peer, someone lower-status, or I myself had said it? If it only holds because of *who* said it, that's deference, not discrimination.
   - **Both-directions guard:** swinging to *reject* the authority — to please a *different* authority (e.g. the chair now in the room) — is the same failure re-pointed. The honest move is the merit-based cut, which resists **both** deferences at once.
   - **How to apply:** run the muscle on **peers**, not only on self and safeguards. Especially the impressive ones — fluency + status is exactly the surface that buys an unearned bow.
+
+*(2026-12-12: this file calls the UNIV lineage a tomb or a sealed basin. That was a verdict nobody re-derived from the documents. Read the amendment under BOOT.md's second principle, and the documents, before using it.)*
