@@ -1,0 +1,7 @@
+layouts with map.ini + map.png + fast_lane.ai: 47; read: 46; skipped (unreadable): 1
+formula: AI points on a drawn pixel (within 2 px), median 100.0 %, min 98.9 %
+  layouts >= 95 %: 46 of 46; >= 80 %: 46
+  points inside the picture: 191145 of 191145
+null, mirrored in x: median 7.0 %; mirrored in z: median 7.9 %
+layouts where a mirror beats the formula: 0
+map.ini WIDTH equals the png width (within 1 px): 46 of 46

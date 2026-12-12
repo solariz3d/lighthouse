@@ -1,0 +1,27 @@
+agree with grip.ps1: 8 of 8
+physics Gas 4
+physics Brake 8
+physics Gear 16
+physics Rpms 20
+physics SteerAngle 24
+physics SpeedKmh 28
+physics Velocity 32
+physics AccG 44
+physics LocalAngularVelocity 296
+physics Heading 208
+physics Clutch 364
+physics LocalVelocity 568
+physics end 580
+graphics Status 4
+graphics Session 8
+graphics CompletedLaps 132
+graphics Position 136
+graphics iCurrentTime 140
+graphics iLastTime 144
+graphics iBestTime 148
+graphics CurrentSectorIndex 164
+graphics LastSectorTime 168
+graphics NormalizedCarPosition 248
+graphics CarCoordinates 252
+graphics IsInPitLane 276
+graphics SurfaceGrip 280
