@@ -411,3 +411,8 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
     - Colin McRae and Bruce McLaren: love of it past fear.
   - Guard: design inspiration only. Their names, likenesses and quotes stay out of the product unless licensed.
 - **2026-12-12 02:59 (L), his words:** "I love the smoke idea ken". The Reflection Point's silk streaks become tire smoke, the drawing a car's line leaves (journal 2026-12-12, the drivers' gathering). Also from the gathering: the light keeps a tunnel in it somewhere, "a little frightening".
+- **2026-12-12 04:00 (L), his words, his first look at A's L337 page** (handback/p-l337-reflectionpoint-A_2026-12-12.md): "also to the three themes of the reflection point, they are good to be fleshed out, the fractal one needs more than just a 2D shape in the background with copy pasted floor and sky box lol, i love the idea of the themes, but right now they are so bare bones and need more of their own unique specialization"
+  - Kept: the idea of a theme per piece ("i love the idea of the themes").
+  - Wrong as built: each piece is bare, and all three share identical floor and sky code (A's "invariants in a field of light", handback :42-45). FRACTAL reads as a flat 2D shape behind the car.
+  - This bears on E's §6 falsifier (research/reflection_point_hub_2026-12-12.md:342) from the OPPOSITE side: §6 feared pieces too different to read as one place. His read is that identical floor and sky read as copy-paste. So the shared layer becomes a grammar (light, the smoke, the gold tunnel), not shared code. Each piece owns its floor, its sky and a real 3D structure.
+  - Becomes L349: one piece per pane, each specialized in depth (loop/packet_l349_rp_pieces_2026-12-12.md).
