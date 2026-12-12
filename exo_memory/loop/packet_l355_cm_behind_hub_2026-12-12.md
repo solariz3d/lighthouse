@@ -28,3 +28,11 @@ CM can show its own dialogs: an error, a missing-content prompt, or its full win
 - One live run on his laptop, ANNOUNCED to him by the chair before it opens (AC and CM on his screen). Back up `replay\temp` first.
 - Pictures or a short screen clip of the hub staying in front while CM loads, and of AC taking the screen.
 - Falsifier: if any launch leaves the game behind the hub, or hides a CM dialog that needs him, this design is wrong.
+
+## AMENDMENT, 05:58, his words: "well is there a way we can bypass content managers sub window and make our own?"
+- **"Our own" exists already:** the hub's loading screen with the track thumbnail (o-l329, on main since train 2). He confirmed at 05:56 that it works.
+- **What is kept:** CM stays the engine underneath, by the brief's ruling (`briefs/t180_home_launcher.md:27`, plan §3.1). It does the race.ini rewrite, the assists import, the start of AC, and session watching (CM counts distance only for launches it watches: `research/cm_drive_map_screen_2026-12-09.md:135`). Launching acs.exe directly would drop that work silently, so it is NOT the route.
+- **So the target is now:** CM's small loading window is not seen at all while the hub's own loading screen shows. E weighs two ways:
+  - (a) the hub on top, as lean A;
+  - (b) CM's small loading window HIDDEN by its handle (found by CM's process and that window's class or title, measured on the real machine), shown again if the launch fails.
+  - In both, never hide or cover any other CM window (errors, prompts, the full window). E picks (a) or (b) with the reason.
