@@ -1,0 +1,30 @@
+== shots mainA (base)
+{"label":"mainA","rest":{"chosen":5,"moving":false,"n":7,"title":"zz-headless-test"},"glide":{"from":5,"chosen":6,"moving":true,"fov":31.370187,"pos":[25.852312,1.719067,-5.148417],"file":"C:\\consonance-scratch\\o-l353\\bench\\out\\mainA_glide.png"},"errs":1}
+== shots mainB (base)
+{"label":"mainB","rest":{"chosen":5,"moving":false,"n":7,"title":"zz-headless-test"},"glide":{"from":5,"chosen":6,"moving":true,"fov":31.370187,"pos":[25.852312,1.719067,-5.148417],"file":"C:\\consonance-scratch\\o-l353\\bench\\out\\mainB_glide.png"},"errs":1}
+== shots cut (wt)
+{"label":"cut","rest":{"chosen":5,"moving":false,"n":7,"title":"zz-headless-test"},"glide":{"from":5,"chosen":6,"moving":true,"fov":31.370187,"pos":[25.852312,1.719067,-5.148417],"file":"C:\\consonance-scratch\\o-l353\\bench\\out\\cut_glide.png"},"errs":1}
+== rest control mainA vs mainB
+2561x1560 (RGB): 0 of 3995160 pixels differ, largest channel difference 0
+== rest mainA vs cut
+2561x1560 (RGB): 0 of 3995160 pixels differ, largest channel difference 0
+== glide control mainA vs mainB
+2561x1560 (RGB): 0 of 3995160 pixels differ, largest channel difference 0
+== glide mainA vs cut
+2561x1560 (RGB): 0 of 3995160 pixels differ, largest channel difference 0
+== stall main
+heavy-run: gave up waiting on an exclusive hold after 30m — 0845a868 pid 36304 (C L354: red, green, full JS set, planted faults, dispose bench (headless real world), since 2026-12-12T11:49:30.818Z) still holds C:\Consonance\data\heavy-run.hold. Not running inside it: an exclusive hold is a quiet window (a timing session or a landing). Wait for it, or ask that seat.
+== stall cut
+Failed to load resource: the server responded with a status of 404 (Not Found)
+Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+    at open (C:\consonance-scratch\o-l353\stall\bench.cjs:87:21)
+    at async C:\consonance-scratch\o-l353\stall\stalltest.cjs:15:40
+== suite
+exit [33m1[39m 
+# tests 4348
+# suites 0
+# pass 4313
+# fail 4
+# cancelled 0
+# skipped 28
+# todo 3

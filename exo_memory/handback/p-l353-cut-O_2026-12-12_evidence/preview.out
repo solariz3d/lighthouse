@@ -1,0 +1,15 @@
+== baseA (base)
+heavy-run: waiting on an exclusive hold by 12fb81f6 pid 23876 (B L351 MIRRORmeasure t_def: headless world on the one GPU, since 2026-12-12T11:14:24.896Z)
+{"label":"pre_baseA","rest":{"chosen":5,"moving":false,"n":7,"title":"zz-headless-test"},"glide":{"from":5,"chosen":6,"moving":true,"fov":31.370187,"pos":[25.852312,1.719067,-5.148417],"file":"C:\\consonance-scratch\\o-l353\\bench\\out\\pre_baseA_glide.png"},"errs":1}
+== baseB (base)
+{"label":"pre_baseB","rest":{"chosen":5,"moving":false,"n":7,"title":"zz-headless-test"},"glide":{"from":5,"chosen":6,"moving":true,"fov":31.370187,"pos":[25.852312,1.719067,-5.148417],"file":"C:\\consonance-scratch\\o-l353\\bench\\out\\pre_baseB_glide.png"},"errs":1}
+== cut1 (cutwt)
+{"label":"pre_cut1","rest":{"chosen":5,"moving":false,"n":7,"title":"zz-headless-test"},"glide":{"from":5,"chosen":6,"moving":true,"fov":31.370187,"pos":[25.852312,1.719067,-5.148417],"file":"C:\\consonance-scratch\\o-l353\\bench\\out\\pre_cut1_glide.png"},"errs":1}
+== rest: control baseA vs baseB
+2561x1560 (RGB): 0 of 3995160 pixels differ, largest channel difference 0
+== rest: baseA vs cut
+2561x1560 (RGB): 0 of 3995160 pixels differ, largest channel difference 0
+== glide: control baseA vs baseB
+2561x1560 (RGB): 0 of 3995160 pixels differ, largest channel difference 0
+== glide: baseA vs cut
+2561x1560 (RGB): 0 of 3995160 pixels differ, largest channel difference 0
