@@ -490,3 +490,5 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - Read: ‹ HUB asks only when shell dirty is true (app/index.html :429, :472). Packet `loop/packet_l361_save_on_leave_2026-12-12.md`, prove tier, ahead of the other hub packets. His 15:01 "app loop track": t180b_app_loop is the builder's export-test sample, in his AC since 10-03 17:32; one of E's 32; cleaning them waits on his yes.
 - **2026-12-12 15:04 (D), his:** "WAIT BC I DIDNT PLACE A PIECE THATS WHY, I MOVED THE SHAPES BUT NOT PLACED IT"
   - So no data loss: the track had no placed piece, and leaving without asking is the design. The save-on-leave packet is HELD, unrouted. Open, his: should a shaped but unplaced piece count as unsaved?
+
+- **15:58 (D), his, on the Reflection Point still:** "nice, also, i need to see it in the program before i make up my mind". The World-vs-car-theme call waits on him seeing it in the hub (train 7: a-l361-mirror 788c93427 + lib-no-arrows 7551f02).
