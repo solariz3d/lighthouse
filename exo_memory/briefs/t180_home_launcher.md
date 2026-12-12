@@ -317,3 +317,16 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **2026-12-12 00:55 (L), his words, refining 00:52:** "i mean it doesnt have to be full path traced, it should be ray traced like dreamzone, it still conveys light and darkness good, right?"
   - So the top mode is HYBRID ray tracing as in DreamZone 3 (this brief, the "07:1x" entry of 12-09): raster first hits, then traced shadows, occlusion and 1-2 bounces of indirect light, with temporal and spatial denoising. It is not a full path tracer.
   - The constraint carried from 12-09: DXR is native DX12, which a WebView2 page cannot call. The two arms are (web) ray queries done in WebGPU compute against our own BVH, and (native) a DX12 traced layer under a transparent WebView2. DreamZone's known artefacts (grain, "shimmering after images" on a moving body) and C's registered fix order (handback/p-l165-render-C_2026-11-11.md :176-180) apply to a spinning car.
+- **2026-12-12 00:56 (L), his words:** "well what if we do a directx 12 one, what if we used the wrong archtetecture for hwat we want"
+  - The librarian's read (a lean; A's L331 file weighs it):
+    - The web stack is right for the UI and the builder: about 54,000 program lines in JS, every mode, and the themes.
+    - It may be wrong for the WORLD alone, if he wants hardware ray tracing. WebGPU has no ray-tracing API; DXR is DX12-native.
+    - The hub is Windows-only anyway (AC is), so DX12 costs no reach.
+    - The seam already exists. The world is a separate layer the modes do not own (layer.js :8, `mount({ world })`; the L318 two-layer rule, his 07:20 of 12-09). So a native world can replace the three.js one without a rewrite.
+    - DreamZone 3 (C++/DX12/DXR, on L at C:\Users\zackn\Downloads\dreamzone-3) is the room's own starting point.
+    - The hard parts:
+      1. compositing a DX12 swapchain under a transparent WebView2 in one Tauri window;
+      2. passing mouse input (drag, fling) through to the native layer;
+      3. car loading (kn5) in C++;
+      4. a raster fallback for GPUs without RT.
+  - Proposed: after A's research, a SPIKE before any decision. One T-180 on a turntable, rendered by a DX12 layer under the hub's WebView2 with DXR shadows and one bounce. Measured against the refresh rate on L, with drag passing through. If the spike fails any of those, the web arm stays.
