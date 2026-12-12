@@ -334,3 +334,6 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - RULED by him: stay on the current stack (three.js on WebGPU in the hub's window). The native DX12 arm and the live ray-tracing mode are dropped for now; they stay in this brief (00:52-00:56) if he reopens them.
   - The goal has three parts, each measured: run smooth (the refresh rate is the bar), load fast (open, car change, skin, theme: no visible wait), and look far better.
   - The path tracer keeps its role as the BAKER: it already bakes the floor; it can bake more of what the live frame then just reads.
+- **2026-12-12 01:02 (L), his words, a catch on the librarian:** "well tell me your plan, i think what you should have started with was researching brilliant and clever lighting techniques beyond what we already do to make the environment better"
+  - His catch, and it holds: the librarian went to architecture (path tracing, DX12) before researching what lighting techniques could do on the stack we have. The research should have come first.
+  - L331 widened to "clever techniques beyond what we do", with the librarian's candidate list to verify, refute or beat, in the chair ring of 01:0x.
