@@ -1,0 +1,59 @@
+{
+ "name": "monument",
+ "piece": 0,
+ "query": "bloom",
+ "rest": {
+  "n": 300,
+  "p50": 4.9,
+  "p95": 7.5,
+  "max": 17.6,
+  "mean": 5.19
+ },
+ "restGpu": {
+  "n": 300,
+  "p50": 1.07,
+  "p95": 1.35,
+  "max": 1.63,
+  "mean": 1.12
+ },
+ "stats": {
+  "draws": 43,
+  "tris": 299350,
+  "canvas": [
+   2560,
+   1560
+  ],
+  "ratio": 1.5
+ },
+ "sustain240": {
+  "hz": 240,
+  "ms": 9000,
+  "moving": false,
+  "frames": 2153,
+  "fps": 239.2,
+  "samples": 31,
+  "gpuPct": 44.8,
+  "watts": 71.5,
+  "clockMHz": 2236.7,
+  "gpuPctMax": 49
+ },
+ "gate": {
+  "at": "2026-12-12T10:22:35.407Z",
+  "acs": false,
+  "gpu": 8,
+  "watts": 15.84,
+  "clockMHz": 1080,
+  "memMiB": 1460,
+  "pstate": "P4"
+ },
+ "after": {
+  "at": "2026-12-12T10:22:53.441Z",
+  "acs": false,
+  "gpu": 43,
+  "watts": 66.22,
+  "clockMHz": 2055,
+  "memMiB": 1987,
+  "pstate": "P4"
+ },
+ "errs": []
+}
