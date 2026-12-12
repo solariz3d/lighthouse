@@ -1,0 +1,148 @@
+{
+ "world": {
+  "el": true,
+  "first": 1635,
+  "tab": "drive",
+  "mode": null
+ },
+ "top": {
+  "x": 1280,
+  "y": 742,
+  "rect": [
+   0,
+   44,
+   2560,
+   1396
+  ],
+  "dpr": 1,
+  "inWorld": true,
+  "top": "canvas",
+  "chain": [
+   "canvas",
+   "t180-world",
+   "div#drive-world.dm-world",
+   "section.page.on",
+   "main#stage",
+   "body",
+   "html"
+  ],
+  "stack": [
+   "canvas",
+   "t180-world",
+   "div#drive-world.dm-world",
+   "section.page.on",
+   "main#stage",
+   "body"
+  ],
+  "topStyle": {
+   "position": "static",
+   "zIndex": "auto",
+   "pointerEvents": "auto",
+   "opacity": "1",
+   "display": "block"
+  },
+  "reduce": false,
+  "visible": "visible"
+ },
+ "turnObj": {
+  "moving": 1,
+  "best": {
+   "rate": 0.36
+  },
+  "others": []
+ },
+ "right": {
+  "button": "right",
+  "movedRad": -7.792,
+  "secs": 0.498,
+  "idleRatePerS": 0.36,
+  "idleTries": 1,
+  "idleShareRad": 0.179,
+  "dragShareRad": -7.971,
+  "designRad": 1.6,
+  "events": [
+   {
+    "button": 2,
+    "target": "canvas"
+   },
+   {
+    "up": 2,
+    "target": "canvas"
+   },
+   {
+    "contextmenu": true,
+    "target": "canvas",
+    "prevented": true
+   }
+  ]
+ },
+ "left": {
+  "button": "left",
+  "movedRad": 0,
+  "secs": 0.451,
+  "idleRatePerS": 0,
+  "idleTries": 20,
+  "idleShareRad": 0,
+  "dragShareRad": 0,
+  "designRad": 1.6,
+  "events": [
+   {
+    "button": 0,
+    "target": "canvas"
+   },
+   {
+    "up": 0,
+    "target": "canvas"
+   }
+  ]
+ },
+ "right2": {
+  "button": "right",
+  "movedRad": 0,
+  "secs": 0.437,
+  "idleRatePerS": 0,
+  "idleTries": 20,
+  "idleShareRad": 0,
+  "dragShareRad": 0,
+  "designRad": 1.6,
+  "events": [
+   {
+    "button": 2,
+    "target": "canvas"
+   },
+   {
+    "up": 2,
+    "target": "t180-world"
+   },
+   {
+    "contextmenu": true,
+    "target": "canvas",
+    "prevented": true
+   }
+  ]
+ },
+ "left2": {
+  "button": "left",
+  "movedRad": 0,
+  "secs": 0.467,
+  "idleRatePerS": 0,
+  "idleTries": 20,
+  "idleShareRad": 0,
+  "dragShareRad": 0,
+  "designRad": 1.6,
+  "events": [
+   {
+    "button": 0,
+    "target": "canvas"
+   },
+   {
+    "up": 0,
+    "target": "canvas"
+   }
+  ]
+ },
+ "after": {
+  "tab": "drive",
+  "mode": null
+ }
+}

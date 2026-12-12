@@ -1,0 +1,264 @@
+{
+ "world": {
+  "el": true,
+  "first": 1800.8,
+  "tab": "drive",
+  "mode": null
+ },
+ "top": {
+  "x": 1280,
+  "y": 742,
+  "rect": [
+   0,
+   44,
+   2560,
+   1396
+  ],
+  "dpr": 1,
+  "inWorld": true,
+  "top": "canvas",
+  "chain": [
+   "canvas",
+   "t180-world",
+   "div#drive-world.dm-world",
+   "section.page.on",
+   "main#stage",
+   "body",
+   "html"
+  ],
+  "stack": [
+   "canvas",
+   "t180-world",
+   "div#drive-world.dm-world",
+   "section.page.on",
+   "main#stage",
+   "body"
+  ],
+  "topStyle": {
+   "position": "static",
+   "zIndex": "auto",
+   "pointerEvents": "auto",
+   "opacity": "1",
+   "display": "block"
+  },
+  "reduce": false,
+  "visible": "visible"
+ },
+ "turnObj": {
+  "moving": 1,
+  "best": {
+   "rate": 0.359
+  },
+  "others": []
+ },
+ "right": {
+  "button": "right",
+  "movedRad": 1.607,
+  "secs": 0.481,
+  "idleRatePerS": 0.36,
+  "idleTries": 1,
+  "idleShareRad": 0.173,
+  "dragShareRad": 1.433,
+  "designRad": 1.6,
+  "found": {
+   "moving": 1,
+   "rate": 0.359
+  },
+  "before": {
+   "chosen": 7,
+   "gliding": false,
+   "choice": 7
+  },
+  "atRelease": {
+   "chosen": 7,
+   "gliding": false,
+   "choice": 7
+  },
+  "after": {
+   "chosen": 7,
+   "gliding": false,
+   "choice": 7
+  },
+  "trailRad": [
+   1.947,
+   2.242,
+   2.499,
+   2.729,
+   2.927,
+   3.099,
+   3.256,
+   3.397
+  ],
+  "events": [
+   {
+    "button": 2,
+    "target": "canvas"
+   },
+   {
+    "up": 2,
+    "target": "t180-world"
+   },
+   {
+    "contextmenu": true,
+    "target": "canvas",
+    "prevented": true
+   }
+  ]
+ },
+ "left": {
+  "button": "left",
+  "movedRad": 0.175,
+  "secs": 0.484,
+  "idleRatePerS": 0.363,
+  "idleTries": 1,
+  "idleShareRad": 0.176,
+  "dragShareRad": -0.001,
+  "designRad": 1.6,
+  "found": {
+   "moving": 1,
+   "rate": 0.364
+  },
+  "before": {
+   "chosen": 7,
+   "gliding": false,
+   "choice": 7
+  },
+  "atRelease": {
+   "chosen": 7,
+   "gliding": false,
+   "choice": 7
+  },
+  "after": {
+   "chosen": 7,
+   "gliding": false,
+   "choice": 7
+  },
+  "trailRad": [
+   0.231,
+   0.287,
+   0.343,
+   0.399,
+   0.454,
+   0.51,
+   0.566,
+   0.622
+  ],
+  "events": [
+   {
+    "button": 0,
+    "target": "canvas"
+   },
+   {
+    "up": 0,
+    "target": "canvas"
+   }
+  ]
+ },
+ "right2": {
+  "button": "right",
+  "movedRad": 1.608,
+  "secs": 0.456,
+  "idleRatePerS": 0.36,
+  "idleTries": 1,
+  "idleShareRad": 0.164,
+  "dragShareRad": 1.444,
+  "designRad": 1.6,
+  "found": {
+   "moving": 1,
+   "rate": 0.36
+  },
+  "before": {
+   "chosen": 7,
+   "gliding": false,
+   "choice": 7
+  },
+  "atRelease": {
+   "chosen": 7,
+   "gliding": false,
+   "choice": 7
+  },
+  "after": {
+   "chosen": 7,
+   "gliding": false,
+   "choice": 7
+  },
+  "trailRad": [
+   2.017,
+   2.382,
+   2.692,
+   2.958,
+   3.199,
+   3.406,
+   3.589,
+   3.753
+  ],
+  "events": [
+   {
+    "button": 2,
+    "target": "canvas"
+   },
+   {
+    "up": 2,
+    "target": "t180-world"
+   },
+   {
+    "contextmenu": true,
+    "target": "canvas",
+    "prevented": true
+   }
+  ]
+ },
+ "left2": {
+  "button": "left",
+  "movedRad": 0.165,
+  "secs": 0.456,
+  "idleRatePerS": 0.364,
+  "idleTries": 1,
+  "idleShareRad": 0.166,
+  "dragShareRad": -0.001,
+  "designRad": 1.6,
+  "found": {
+   "moving": 1,
+   "rate": 0.365
+  },
+  "before": {
+   "chosen": 7,
+   "gliding": false,
+   "choice": 7
+  },
+  "atRelease": {
+   "chosen": 7,
+   "gliding": false,
+   "choice": 7
+  },
+  "after": {
+   "chosen": 7,
+   "gliding": false,
+   "choice": 7
+  },
+  "trailRad": [
+   0.221,
+   0.277,
+   0.333,
+   0.388,
+   0.443,
+   0.5,
+   0.556,
+   0.613
+  ],
+  "events": [
+   {
+    "button": 0,
+    "target": "canvas"
+   },
+   {
+    "up": 0,
+    "target": "canvas"
+   }
+  ]
+ },
+ "after": {
+  "tab": "drive",
+  "mode": null
+ }
+}
