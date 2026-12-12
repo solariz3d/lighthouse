@@ -1,0 +1,227 @@
+[
+ {
+  "round": 1,
+  "gate": {
+   "at": "2026-12-12T07:01:43.126Z",
+   "acs": false,
+   "gpu": 9,
+   "watts": 12.56,
+   "clockMHz": 1350,
+   "memMiB": 1528,
+   "pstate": "P8"
+  },
+  "first": {
+   "readyMs": 2606.3,
+   "firstFrameMs": 2604.5,
+   "restMs": 3251
+  },
+  "stats": {
+   "tris": 1151768,
+   "draws": 155,
+   "texMB": 1105,
+   "geoMB": 39,
+   "loaded": 7,
+   "slots": 7
+  },
+  "shown": {
+   "samples": 31,
+   "gpuPct": 80.3,
+   "gpuPctMax": 85,
+   "watts": 79.7,
+   "clockMHz": 2402.9,
+   "memMiB": 3415,
+   "memMiBMax": 3440,
+   "frames": 2160
+  },
+  "held": {
+   "samples": 31,
+   "gpuPct": 8.7,
+   "gpuPctMax": 12,
+   "watts": 15.3,
+   "clockMHz": 1341.5,
+   "memMiB": 3383.5,
+   "memMiBMax": 3431,
+   "frames": 0
+  },
+  "heldBack": {
+   "ms": 35.7,
+   "framesDrawn": 5
+  },
+  "released": {
+   "samples": 31,
+   "gpuPct": 11,
+   "gpuPctMax": 15,
+   "watts": 16.8,
+   "clockMHz": 1616.3,
+   "memMiB": 1692.1,
+   "memMiBMax": 1738
+  },
+  "releasedBack": {
+   "readyMs": 1414.7,
+   "firstFrameMs": 1414.1,
+   "restMs": 2034
+  },
+  "afterRebuild": {
+   "samples": 12,
+   "gpuPct": 79.9,
+   "gpuPctMax": 82,
+   "watts": 79.8,
+   "clockMHz": 2422.3,
+   "memMiB": 3433,
+   "memMiBMax": 3433
+  },
+  "consoleErrors": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ {
+  "round": 2,
+  "gate": {
+   "at": "2026-12-12T07:02:31.164Z",
+   "acs": false,
+   "gpu": 8,
+   "watts": 15.71,
+   "clockMHz": 1432,
+   "memMiB": 1594,
+   "pstate": "P4"
+  },
+  "first": {
+   "readyMs": 2434.5,
+   "firstFrameMs": 2429.8,
+   "restMs": 3084.2
+  },
+  "stats": {
+   "tris": 1151768,
+   "draws": 155,
+   "texMB": 1105,
+   "geoMB": 39,
+   "loaded": 7,
+   "slots": 7
+  },
+  "shown": {
+   "samples": 31,
+   "gpuPct": 81.4,
+   "gpuPctMax": 87,
+   "watts": 79.7,
+   "clockMHz": 2411.2,
+   "memMiB": 3444,
+   "memMiBMax": 3444,
+   "frames": 2156
+  },
+  "held": {
+   "samples": 31,
+   "gpuPct": 10.8,
+   "gpuPctMax": 16,
+   "watts": 16.3,
+   "clockMHz": 1411.7,
+   "memMiB": 3429.5,
+   "memMiBMax": 3431,
+   "frames": 0
+  },
+  "heldBack": {
+   "ms": 38,
+   "framesDrawn": 4
+  },
+  "released": {
+   "samples": 31,
+   "gpuPct": 8.6,
+   "gpuPctMax": 11,
+   "watts": 20.5,
+   "clockMHz": 1807.8,
+   "memMiB": 1677.4,
+   "memMiBMax": 1698
+  },
+  "releasedBack": {
+   "readyMs": 1429.4,
+   "firstFrameMs": 1428.9,
+   "restMs": 2186.5
+  },
+  "afterRebuild": {
+   "samples": 12,
+   "gpuPct": 80,
+   "gpuPctMax": 82,
+   "watts": 79.7,
+   "clockMHz": 2419.8,
+   "memMiB": 3365.7,
+   "memMiBMax": 3369
+  },
+  "consoleErrors": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ {
+  "round": 3,
+  "gate": {
+   "at": "2026-12-12T07:03:19.127Z",
+   "acs": false,
+   "gpu": 11,
+   "watts": 15.65,
+   "clockMHz": 1365,
+   "memMiB": 1539,
+   "pstate": "P4"
+  },
+  "first": {
+   "readyMs": 2489.6,
+   "firstFrameMs": 2488.1,
+   "restMs": 3113.8
+  },
+  "stats": {
+   "tris": 1151768,
+   "draws": 155,
+   "texMB": 1105,
+   "geoMB": 39,
+   "loaded": 7,
+   "slots": 7
+  },
+  "shown": {
+   "samples": 31,
+   "gpuPct": 80.5,
+   "gpuPctMax": 90,
+   "watts": 79.7,
+   "clockMHz": 2406.1,
+   "memMiB": 3395.1,
+   "memMiBMax": 3440,
+   "frames": 2154
+  },
+  "held": {
+   "samples": 31,
+   "gpuPct": 8.8,
+   "gpuPctMax": 11,
+   "watts": 14.8,
+   "clockMHz": 1229,
+   "memMiB": 3406.7,
+   "memMiBMax": 3431,
+   "frames": 0
+  },
+  "heldBack": {
+   "ms": 35.5,
+   "framesDrawn": 4
+  },
+  "released": {
+   "samples": 31,
+   "gpuPct": 12.5,
+   "gpuPctMax": 23,
+   "watts": 15.8,
+   "clockMHz": 1410.5,
+   "memMiB": 1705.9,
+   "memMiBMax": 1711
+  },
+  "releasedBack": {
+   "readyMs": 1390.8,
+   "firstFrameMs": 1390.4,
+   "restMs": 2055.5
+  },
+  "afterRebuild": {
+   "samples": 12,
+   "gpuPct": 80.5,
+   "gpuPctMax": 85,
+   "watts": 79.7,
+   "clockMHz": 2410.3,
+   "memMiB": 3433,
+   "memMiBMax": 3433
+  },
+  "consoleErrors": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ }
+]

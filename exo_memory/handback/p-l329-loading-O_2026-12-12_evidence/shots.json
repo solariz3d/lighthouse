@@ -1,0 +1,173 @@
+[
+ {
+  "name": "1_both_hub",
+  "scenario": "waiting",
+  "track": "l_s2",
+  "layout": "full",
+  "look": "hub",
+  "seen": {
+   "ldHidden": false,
+   "kind": "both",
+   "track": "L-S2",
+   "layout": "Full",
+   "car": "T-180, car A · Skin 1",
+   "session": "Race · 7 laps · 5 opponents · 16:35 · Clear",
+   "preview": true,
+   "outline": true,
+   "empty": false,
+   "launch": "waiting",
+   "worldShows": null,
+   "worldId": null,
+   "worldStub": true,
+   "slotPlaceholder": "true"
+  },
+  "errs": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ {
+  "name": "2_both_skyline",
+  "scenario": "waiting",
+  "track": "l_s2",
+  "layout": "short",
+  "look": "skyline",
+  "seen": {
+   "ldHidden": false,
+   "kind": "both",
+   "track": "L-S2",
+   "layout": "Short",
+   "car": "T-180, car A · Skin 1",
+   "session": "Race · 3 laps · 7 opponents · 16:35 · Clear",
+   "preview": true,
+   "outline": true,
+   "empty": false,
+   "launch": "waiting",
+   "worldShows": null,
+   "worldId": null,
+   "worldStub": true,
+   "slotPlaceholder": "true"
+  },
+  "errs": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ {
+  "name": "3_preview_only",
+  "scenario": "waiting",
+  "track": "l_s1",
+  "layout": null,
+  "look": "hub",
+  "seen": {
+   "ldHidden": false,
+   "kind": "preview",
+   "track": "L-S1",
+   "layout": "",
+   "car": "T-180, car A · Skin 1",
+   "session": "Practice · untimed · 16:35 · Clear",
+   "preview": true,
+   "outline": false,
+   "empty": false,
+   "launch": "waiting",
+   "worldShows": null,
+   "worldId": null,
+   "worldStub": true,
+   "slotPlaceholder": "true"
+  },
+  "errs": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ {
+  "name": "4_none",
+  "scenario": "waiting",
+  "track": "n2_3",
+  "layout": null,
+  "look": "hub",
+  "seen": {
+   "ldHidden": false,
+   "kind": "none",
+   "track": "N2-3",
+   "layout": "",
+   "car": "T-180, car A · Skin 1",
+   "session": "Hotlap · 16:35 · Clear",
+   "preview": false,
+   "outline": false,
+   "empty": true,
+   "launch": "waiting",
+   "worldShows": null,
+   "worldId": null,
+   "worldStub": true,
+   "slotPlaceholder": "true"
+  },
+  "errs": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ {
+  "name": "5_wipe_mid",
+  "scenario": "waiting",
+  "track": "l_s2",
+  "layout": "full",
+  "look": "hub",
+  "seen": {
+   "ldHidden": false,
+   "kind": "both",
+   "track": "L-S2",
+   "layout": "Full",
+   "car": "T-180, car A · Skin 1",
+   "session": "Race · 7 laps · 5 opponents · 16:35 · Clear",
+   "preview": true,
+   "outline": true,
+   "empty": false,
+   "launch": "waiting",
+   "worldShows": null,
+   "worldId": null,
+   "worldStub": true,
+   "slotPlaceholder": "true"
+  },
+  "errs": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ {
+  "name": "6_race_ended_hub",
+  "scenario": "ok",
+  "track": "l_s2",
+  "layout": "full",
+  "look": "hub",
+  "before": {
+   "worldId": 1,
+   "worldStub": false
+  },
+  "during": {
+   "ldShown": true,
+   "launch": "waiting",
+   "worldId": null,
+   "worldStub": true,
+   "slotPlaceholder": "true"
+  },
+  "seen": {
+   "ldHidden": true,
+   "kind": "both",
+   "track": "L-S2",
+   "layout": "Full",
+   "car": "T-180, car A · Skin 1",
+   "session": "Race · 5 laps · 5 opponents · 16:35 · Clear",
+   "preview": true,
+   "outline": true,
+   "empty": false,
+   "launch": "done",
+   "worldShows": [
+    true,
+    true
+   ],
+   "worldId": 2,
+   "worldStub": false,
+   "slotPlaceholder": "false"
+  },
+  "errs": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ }
+]
