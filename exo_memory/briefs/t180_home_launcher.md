@@ -346,3 +346,5 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
     - the light: a bake per set piece, not one slot tile reused round a ring (world/bake/README.md), so bake time and shipped size grow with the car count;
     - load: only the current piece and its neighbours drawn at full detail;
     - the ring-light bug (L326) and the arrows (L328) stay valid now and carry over.
+- **2026-12-12 01:05 (L), his words, settling the 01:04 reading:** "i meant the camera flies around in between the cars in different locations with different abstract themes of the racing ether"
+  - RULED by his words: the CAMERA flies; the cars stay at their places. Each car's place is a different location, and each has its own abstract theme of the racing ether. So the themes are no longer one look for the whole hub: every set piece is its own theme, and the flight crosses from one theme to the next.
