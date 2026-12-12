@@ -1,0 +1,32 @@
+✔ row 1: nothing is drawn at the centre, where the car sits: the world slot is empty and no panel reaches in, at 1400 x 860 and 900 x 600 in every session (10120.2799ms)
+✔ row 2: the placeholder world is full-bleed: its box is the whole Drive page, and a backdrop picture covers it (3212.0945ms)
+✔ row 3: the world fills its slot: the <t180-world> element in #drive-world has the slot's whole box when it is ready (3205.3208ms)
+✔ row 4: Content Manager not found is drawn before DRIVE, with a field for its path; a wrong path is refused in words, the right one ends the state (3207.8589ms)
+✔ row 5: the first run shows a welcome at the left, never at the centre, until Got it; a hub with a saved choice shows none (5056.2542ms)
+✔ row 6: the hub look's bundled faces load in the page: DRIVE is drawn in Barlow Condensed and the words in IBM Plex Sans (L320) (1620.1977ms)
+✔ row 1: the light set is the 2 bars and the 2 blades; the 4 ring quads cast no light (3391.9232ms)
+✔ row 2: the set reaches only the lit slot: its car and its deck, and the floor; every other car, deck and fixture takes the sky alone (1678.2537ms)
+✔ row 3: the set moves with the choice: after a glide only the new car and its deck take it; under reduced motion on the first frame (3670.8757ms)
+✔ row 4: SSR is traced only where the frame mixes it in (the clearcoat's Fresnel): nothing elsewhere, and the turntable top still reflects (1757.4332ms)
+✔ the tabs: the world shows on Drive and is told it does not under Media and Settings, and shows again back on Drive (1568.0877ms)
+✔ the hub opened on another tab tells the world at once that it does not show (992.6891ms)
+✔ the Textures mode: entering it tells the world it does not show (the tab under it is still Drive), and ‹ HUB back shows it (1114.8789ms)
+✔ shown: start asks for one frame, and each frame asks for the next with the time since the last (1.0784ms)
+✔ covered: show(false) takes back the frame already asked for, and no frame is asked or drawn while hidden (0.9404ms)
+✔ back: show(true) asks for the next frame at once, and that frame moves the world by the time since the show, not by the pause (0.1223ms)
+✔ a frame time from before the show (the browser's frame already begun) is a step of 0, never negative (0.1138ms)
+✔ a slow frame moves the world MAX_DT at most, as before the pause existed (0.0721ms)
+✔ show(true) twice, or while a frame is already asked, asks no second frame and keeps the clock (0.0608ms)
+✔ hidden before the start (the page said so before the world loaded): no frame until it shows (0.0604ms)
+✔ not started: show(true) asks nothing; stop ends the loop, and a show after it asks nothing (0.067ms)
+✔ an element taken out of the page (alive() false) ends the loop at its next frame, drawing nothing (0.0991ms)
+✔ a frame that throws ends the loop (as the world's own loop did): the error is not swallowed (0.3346ms)
+✔ the loop refuses what it needs and was not given, by name (0.5797ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26948.8252

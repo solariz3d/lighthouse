@@ -1,0 +1,14 @@
+heavy-run: waiting on 8bcb0f46 pid 35384 (O L329 addendum 2: home-loading (DOM-free, no GPU), since 2026-12-12T08:32:16.975Z) — it holds this tree
+before {"n":7,"lap2":[[17.5,0.1],[8.5,0.1],[9.2,0.1],[13.2,0.2],[8.5,0.2],[8.3,0.1],[15.2,0.1]],"lap3":[[8.7,0.1],[11.6,0.2],[8.7,0.1],[8.6,0.1],[15,0.2],[8.5,0.1],[16.6,0.1]]} errs 1
+after {"n":7,"lap2":[[13.9,0.2],[7.3,0.2],[6.8,0.2],[17,0.1],[6.9,0.2],[8.2,0.1],[9.2,0.6]],"lap3":[[8.9,0.1],[11.8,0.2],[8.4,0.1],[8.6,0.2],[17.1,0.3],[11.6,0.1],[8.1,0.2]]} errs 1
+# 2026-12-12T08:33:09.069Z plan final, exclusive hold taken; GPU at start {"at":"2026-12-12T08:33:09.275Z","acs":false,"gpu":6,"watts":40.71,"clockMHz":1560,"memMiB":1478,"pstate":"P4"}
+before               ssr x0.5 | turn gpu p50/p95 3.32/3.93 ms | glide gpu p50/p95 3.34/4.09 | glide frame p95/max 10.4/586.8 ms | 240Hz 237.1fps 100% 81.5W 2183.8MHz ; 240Hz mov 238.4fps 96.5% 80.8W 2176.4MHz | paused 8.1% 16.7W | errs 1
+  errors: Failed to load resource: the server responded with a status of 404 (Not Found)
+after-final          ssr x0.5 | turn gpu p50/p95 1.53/1.69 ms | glide gpu p50/p95 1.21/1.89 | glide frame p95/max 8.4/277.2 ms | 240Hz 238.9fps 59.7% 78W 2393.6MHz ; 240Hz mov 238.1fps 47.9% 72.6W 2311.7MHz | paused 8.6% 16.8W | errs 1
+  errors: Failed to load resource: the server responded with a status of 404 (Not Found)
+before-repeat        ssr x0.5 | turn gpu p50/p95 3.15/3.59 ms | glide gpu p50/p95 3.15/3.65 | glide frame p95/max 8.9/457.3 ms | 240Hz 238.9fps 99.4% 81W 2187.7MHz ; 240Hz mov 238.1fps 98% 81.5W 2195.8MHz | paused 9.4% 16.5W | errs 1
+  errors: Failed to load resource: the server responded with a status of 404 (Not Found)
+after-final-repeat   ssr x0.5 | turn gpu p50/p95 1.53/1.69 ms | glide gpu p50/p95 1.23/1.99 | glide frame p95/max 8.7/251 ms | 240Hz 239fps 59.4% 77.3W 2277.8MHz ; 240Hz mov 236.8fps 47.5% 70.1W 2191.9MHz | paused 83.6% 69.1W | errs 1
+  errors: Failed to load resource: the server responded with a status of 404 (Not Found)
+# 2026-12-12T08:36:16.483Z done; GPU at end {"at":"2026-12-12T08:36:16.679Z","acs":false,"gpu":100,"watts":84.02,"clockMHz":2250,"memMiB":2924,"pstate":"P4"}
+after-final: C:\consonance-scratch\c-l338\bench\shots\after-final.png gpu p50 1.62 ms p95 1.96 ssr x0.5 canvas 2560,1560 moving false title zz-headless-test errs 1

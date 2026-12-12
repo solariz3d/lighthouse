@@ -1,0 +1,5 @@
+ring quads cast light again: caught — failing: ✖ row 1: the light set is the 2 bars and the 2 blades; the 4 | ✖ row 1: the light set is the 2 bars and the 2 blades; the 4
+every car and deck takes the set: caught — failing: ✖ row 2: the set reaches only the lit slot: its car and its  | ✖ row 3: the set moves with the choice: after a glide only t | ✖ row 2: the set reaches only the lit slot: its car and its  | ✖ row 3: the set moves with the choice: after a glide only t
+the set does not move to the new slot: caught — failing: ✖ row 3: the set moves with the choice: after a glide only t | ✖ row 3: the set moves with the choice: after a glide only t
+the floor loses the set: caught — failing: ✖ row 2: the set reaches only the lit slot: its car and its  | ✖ row 2: the set reaches only the lit slot: its car and its 
+SSR traced everywhere (unmasked): caught — failing: ✖ row 4: SSR is traced only where the frame mixes it in (the | ✖ row 4: SSR is traced only where the frame mixes it in (the

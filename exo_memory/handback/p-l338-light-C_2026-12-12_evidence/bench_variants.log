@@ -1,0 +1,17 @@
+heavy-run: waiting on an exclusive hold by 12fb81f6 pid 38788 (B L326 ringlight + loop + pause, green 1 (3 files), since 2026-12-12T08:05:45.418Z)
+# 2026-12-12T08:06:16.158Z plan l338, exclusive hold taken; GPU at start {"at":"2026-12-12T08:06:16.319Z","acs":false,"gpu":7,"watts":18.58,"clockMHz":1485,"memMiB":1397,"pstate":"P4"}
+before               ssr x0.5 | turn gpu p50/p95 3.18/3.67 ms | glide gpu p50/p95 3.21/3.8 | glide frame p95/max 9.5/487.6 ms | 240Hz 238.8fps 99.6% 81.6W 2187.3MHz ; 240Hz mov 238.4fps 97.5% 80.8W 2179.8MHz | paused 8% 18.3W | errs 1
+  errors: Failed to load resource: the server responded with a status of 404 (Not Found)
+after-lights-only    ssr x0.5 | turn gpu p50/p95 1.54/1.57 ms | glide gpu p50/p95 1.27/1.89 | glide frame p95/max 10/325.4 ms | 240Hz 238.9fps 57.6% 77.9W 2397.8MHz ; 240Hz mov 231.7fps 47.6% 68.8W 2160.5MHz | paused 8.3% 19.9W | errs 1
+  errors: Failed to load resource: the server responded with a status of 404 (Not Found)
+after-mask           ssr x0.5 | turn gpu p50/p95 1.24/1.39 ms | glide gpu p50/p95 0.89/1.52 | glide frame p95/max 9.2/282.2 ms | 240Hz 238.8fps 51.7% 72.6W 2263.1MHz ; 240Hz mov 233.4fps 38.2% 60.7W 2019.6MHz | paused 8% 16.4W | errs 1
+  errors: Failed to load resource: the server responded with a status of 404 (Not Found)
+after-quarter        ssr x0.25 | turn gpu p50/p95 1.08/1.25 ms | glide gpu p50/p95 0.74/1.28 | glide frame p95/max 8.3/261.3 ms | 240Hz 239.1fps 45.9% 68.2W 2125.2MHz ; 240Hz mov 232.2fps 35.3% 58.9W 2016.6MHz | paused 10.1% 17.2W | errs 1
+  errors: Failed to load resource: the server responded with a status of 404 (Not Found)
+after-mask-quarter   ssr x0.25 | turn gpu p50/p95 1.07/1.41 ms | glide gpu p50/p95 0.61/1.34 | glide frame p95/max 9.9/341.7 ms | 240Hz 238fps 45.3% 69.5W 2205.5MHz ; 240Hz mov 228.7fps 35.7% 62.8W 2156.2MHz | paused 7.4% 21.6W | errs 1
+  errors: Failed to load resource: the server responded with a status of 404 (Not Found)
+after-mask-floorlit  ssr x0.5 | turn gpu p50/p95 1.72/1.98 ms | glide gpu p50/p95 1.21/2 | glide frame p95/max 9.5/273.9 ms | 240Hz 238.9fps 58.6% 77.2W 2351.4MHz ; 240Hz mov 233fps 47.4% 69.7W 2145.9MHz | paused 8.3% 18.8W | errs 1
+  errors: Failed to load resource: the server responded with a status of 404 (Not Found)
+# 2026-12-12T08:10:49.660Z done; GPU at end {"at":"2026-12-12T08:10:49.823Z","acs":false,"gpu":9,"watts":11.88,"clockMHz":1350,"memMiB":1422,"pstate":"P8"}
+after-floorlit: C:\consonance-scratch\c-l338\bench\shots\after-floorlit.png gpu p50 1.6 ms p95 1.87 ssr x0.5 canvas 2560,1560 moving false title zz-headless-test errs 1
+after-lights-only: C:\consonance-scratch\c-l338\bench\shots\after-lights-only.png gpu p50 1.59 ms p95 1.67 ssr x0.5 canvas 2560,1560 moving false title zz-headless-test errs 1
