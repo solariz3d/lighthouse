@@ -108,3 +108,15 @@ TIER: just do it (COMMITTEE.md, the 2026-12-12 amendment): no hold, no timing. S
 - Keep: the lattice streaming, the travel and drift, the trail by age, the aura, the feedback (if it streams only the one car's colour).
 - Keep the same car.
 - Hand back: clip_360 again, same script, and one still.
+
+## L357, MIRROR's trail holds its curve longer (B), after his 07:18 look at L356
+His words, verbatim: "mirror is so close to perfect for the trail, i feel like, the trail straightens out a little too fast down the recursion, or maybe im wrong and its perfect"
+TIER: just do it. No hold, no timing. Scratch `b-l357`, copied from b-l356.
+- The librarian's reading, for B to confirm by looking:
+  - The echoes are only 0.12, 0.24 and 0.36 s back (B's L351 hand-back :36), too short a stretch of path to show a bend.
+  - The feedback pass zooms the last frame straight out from the car (L350), so "down the recursion" the smear runs radially straight and forgets the curve.
+- Make the trail keep the curve of the path further back:
+  - the feedback streams ALONG the car's past path (offset by the travel's motion on screen, turning with the heading's change), not a radial zoom;
+  - it lives longer before it fades;
+  - the echoes go further back, if they can without tangling over the car facing away (B dropped 0.2 s spacing for that, :47).
+- Hand back clip_360 as two or three variants side by side (current, and how far the curve holds), so he picks by eye.
