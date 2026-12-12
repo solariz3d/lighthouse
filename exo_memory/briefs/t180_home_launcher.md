@@ -505,3 +505,6 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **16:14 (D), his, with a screenshot (Pictures/Screenshots/"look at the red lines where it should be smooth streaks.png"):** "also do u see what i see". The feedback trail draws as fine stripes instead of smooth streaks. To A as item 5 (target type, filtering, size vs dpr cap, per-frame shift).
 
 - **16:32 (D), his:** "fuck, each t-180 has different wheel assembly to get correct for the wheels turning without ruining the design of how they should turn". Checked: every T-180 kn5 carries AC's WHEEL_/HUB_/SUSP_ dummies per corner; kn5car.js keeps node paths. Method to A: spin under WHEEL_, yaw under SUSP_/HUB_, per car by its own tree.
+
+- **17:08 (D), his:** "GRX tirees are bugged out, also the mach 6 wheels are just hallucinating movement like its not how it should be on pretty much every car. IDK how we will figure this out". Installed train 8 still has the old drum-guess spin; train 9 (node tree) + A checks the two named cars.
+- **17:09 (D), his:** "also the trails needs to me more dense, and then like 10x further away as well like crank that shit". To a free pane: ~40-50 echoes out to ~7.5 s, feedback life ~16 s, SPACING/REACH as two knobs, frame time read.
