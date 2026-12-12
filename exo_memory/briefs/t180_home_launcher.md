@@ -395,3 +395,7 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
     - The Garage's UI is half designed already (research/speed_racer_ui_direction_2026-12-09.md).
     - It waits on A's Reflection Point pictures, at his own condition.
     - The readability bar (B's L333 WCAG AA check) applies to every skin.
+- **2026-12-12 02:51 (L), his words, RULED, the Reflection Point is LIGHT, not dark:** "in my head i dont imagine the reflection point as a dark void, but rather the opposite, like a void of light and wispy elegant silky flowing streaks and abstract shapes of an infinite realm, the racing ether, the seat of the racing gods beyond time, we can work with that descrption to see what comes out of it"
+  - This overrides the dark-void reading in E's L339 §4-§6 ("colour on black", "black, one hue, and gold") and the librarian's 02:47 wording ("the black void").
+  - What stands: one place, a piece per car, one verb each, the flight, and the bar.
+  - Open for A to find: what the invariants become in a field of light (the luminous void, the silk streaks, the floor), and how a car reads against a bright ground.
