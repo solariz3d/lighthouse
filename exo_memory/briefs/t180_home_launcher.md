@@ -388,3 +388,10 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
     - The combined form put back to him: the colour look picks each world's ACCENT, while the world's invariants stay fixed (the Reflection Point's black void and gold at depth; the Garage's own lighting).
     - So in the Reflection Point, the look chooses the "one hue" of E's §5 palette.
     - OPEN until he says yes to that form.
+- **2026-12-12 02:48 (L), his words:** "i was thinking, depending on how the reflection point looks, I might want to design world specific UI theme design, all the function will be the same, but the look will arrive with the feel of the world, thoughts>"
+  - The librarian's read, given to him, open:
+    - It fits P's seam (loop/plan_hub_themes_2026-12-12.md §1: function shared, look owned) one level up. Each World owns its UI skin as style tokens (an `<html data-world>` beside `data-theme`); the pages, controls and their tests stay one copy.
+    - It settles the colour question the same way: the World brings the UI's shape, type, frame and motion, and the colour theme picks the accent inside it.
+    - The Garage's UI is half designed already (research/speed_racer_ui_direction_2026-12-09.md).
+    - It waits on A's Reflection Point pictures, at his own condition.
+    - The readability bar (B's L333 WCAG AA check) applies to every skin.
