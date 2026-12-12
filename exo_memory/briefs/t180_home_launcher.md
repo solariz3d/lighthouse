@@ -499,3 +499,5 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 
 - **16:07 (D), his:** "if you look at the middle top part of the wheels, its like on the hangul some parts of the geometry are moving with the wheel". The spin catches the swivel mount; to A.
 - **16:09 (D), his:** "i also think it would be good to remove the wire frame mirror shit since it doesnt rlly make sense". Read as the glass-wall lattice and its frame lines; floor, twin, echoes, trail kept; walls behind a flag. To A.
+
+- **16:13 (D), his:** "since the car auto spins on its own, the wheels should follow the auto spin, but also in real time to the users right click turn, making the wheels move relative to where the car is going and where the wheels turn too. You get what i mean right, research how a t-180s wheels work". From research/t180_car_how_it_works_2026-11-27.md:60-68: per wheel, yaw = direction of its own contact-patch velocity (travel + spin x r), servo +/-180 deg at 200 deg/s. To A as item 2.
