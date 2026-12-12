@@ -449,3 +449,10 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
     - The imprints are dark-ground, and the Reflection Point is ruled LIGHT (02:51). Whether FRACTAL inverts into light or keeps its depth is his call.
     - The card that bears on it is cards/essence-at-the-edge.md: the imprint's fringe dies if it is rendered crisp and resolved.
     - FRACTAL stays PARKED until MIRROR is seen (04:36).
+- **2026-12-12 04:41 (L), his words, how FRACTAL is made:** "that is where the wispy, smoke ken said could come into the equation, the geometry isnt resolved the same way the shape of smoke isnt, and how the imprint is in motion, captured by a still frame"
+  - The ruling for FRACTAL's next build: the crater (`Downloads\5.webp`) is NOT solid geometry. It is a standing form made of moving smoke. The imprint is one frame of something in motion; in the hub it moves, and it holds its shape only because the flow keeps making it.
+  - The librarian's translation, unweighed:
+    - Smoke ribbons (the class A measured at +1.7-1.9 %) trace the streamlines of a standing vortex shaped as the crater: rings drawing down into the gold, and the beam from above.
+    - The ribbons are always moving; the crater is their envelope. Edges stay unresolved and wispy.
+    - A volumetric raymarch is the heavier alternative, unmeasured.
+  - It is his 02:21 belief made visible ("if a form persists its because of the motion underneath it that creates it is still happening"; journal 2026-12-12).
