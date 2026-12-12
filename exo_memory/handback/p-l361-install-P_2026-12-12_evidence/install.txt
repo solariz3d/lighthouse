@@ -1,0 +1,16 @@
+# L361, P, D: train 4 (builder main 4da9526f5) built on D and installed through scripts/install-local.ps1 (the repo's, at 4da9526f5).
+# Announced on the board first; his hub, AC and CM counted 0 in a separate step (20:31Z, LogonUI 0: the desktop unlocked) and again in-chain; the heavy-run lock free.
+at 20:31:57.619Z: t180 0, acs 0, CM 0
+installer: <my target>\release\bundle\nsis\T-180 Track Builder_0.5.0_x64-setup.exe (20,467,491 B, sha256 45e1eab49407bba5…)
+built: <my target>\release\t180-track-builder.exe sha256 76A931DCE63C3C26BE448E80CAD2E55F337463BCE84D4040C10BB1048A8FDD9A (28,774,400 B); stamped at byte 26137352,
+       expected installed sha256 59C5DC166F305652E065A9D11B32720920EC2EEE3853518660193EF3845E197E
+builder processes before: 0
+backup: %LOCALAPPDATA%\T-180 Track Builder\t180-track-builder.exe.before-l361-4da9526-p sha256 346339DE7598999D9B4D1216E56699CB7AC30746B9352FC50FFFF1F7FE0D14A2 (the L322 install, 0.4.43)
+installed: %LOCALAPPDATA%\T-180 Track Builder\t180-track-builder.exe sha256 59C5DC166F305652E065A9D11B32720920EC2EEE3853518660193EF3845E197E, ProductVersion 0.5.0, 28774400 B
+builder processes after: 0
+stamped compare: equal (the built exe with UNK -> NSS at byte 26137352 is the installed exe)
+install-local exit 0 in 3547 ms at 20:32:01.195Z
+# against L (handback/p-train4-land-P_2026-12-12.md :16, :44): L's built exe 28,731,392 B sha256 7d944a4a…, installed B76C7794…. D's built exe is 43,008 B larger.
+# D's inputs are the commit exactly: HEAD 4da9526f5, git status clean (untracked 0, ignored under app/src/tools 0), Cargo.lock tracked;
+#   src-tauri/dist 345 files = the 345 tracked non-test files of app/, src/, tools/, every one cmp-equal to the tree.
+# The exe embeds no build path: grep -ac "consonance-scratch" 0, ".cargo/registry" 0. D's toolchain: rustc 1.96.0 (ac68faa20 2026-05-25), cargo 1.96.0. L's is not recorded.

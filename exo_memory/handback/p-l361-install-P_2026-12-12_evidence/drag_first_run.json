@@ -1,0 +1,100 @@
+{
+ "world": {
+  "el": true,
+  "first": 3685.4,
+  "tab": "drive",
+  "mode": null
+ },
+ "top": {
+  "x": 1280,
+  "y": 742,
+  "rect": [
+   0,
+   44,
+   2560,
+   1396
+  ],
+  "dpr": 1,
+  "inWorld": true,
+  "top": "canvas",
+  "chain": [
+   "canvas",
+   "t180-world",
+   "div#drive-world.dm-world",
+   "section.page.on",
+   "main#stage",
+   "body",
+   "html"
+  ],
+  "stack": [
+   "canvas",
+   "t180-world",
+   "div#drive-world.dm-world",
+   "section.page.on",
+   "main#stage",
+   "body"
+  ],
+  "topStyle": {
+   "position": "static",
+   "zIndex": "auto",
+   "pointerEvents": "auto",
+   "opacity": "1",
+   "display": "block"
+  },
+  "reduce": false,
+  "visible": "visible"
+ },
+ "turnObj": {
+  "moving": 1,
+  "best": {
+   "rate": 0.055
+  },
+  "others": []
+ },
+ "right": {
+  "button": "right",
+  "movedRad": 1.608,
+  "secs": 0.45,
+  "slowTurnAloneRad": 0.162,
+  "dragShareRad": 1.446,
+  "designRad": 1.6,
+  "events": [
+   {
+    "button": 2,
+    "target": "canvas"
+   },
+   {
+    "contextmenu": true,
+    "target": "canvas",
+    "prevented": true
+   }
+  ]
+ },
+ "left": {
+  "button": "left",
+  "movedRad": 0.624,
+  "secs": 0.466,
+  "slowTurnAloneRad": 0.168,
+  "dragShareRad": 0.456,
+  "designRad": 1.6,
+  "events": [
+   {
+    "contextmenu": true,
+    "target": "canvas",
+    "prevented": true
+   },
+   {
+    "button": 2,
+    "target": "canvas"
+   },
+   {
+    "button": 0,
+    "target": "t180-world"
+   }
+  ]
+ },
+ "after": {
+  "tab": "drive",
+  "mode": null
+ }
+}
