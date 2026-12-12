@@ -373,3 +373,11 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - RULED: one world, the Reflection Point, and every car's set piece is its own theme or shape OF it, each unmistakably the same place.
   - The register: an out-of-body DMT experience (the reported visual grammar: self-transforming geometry, hyper-saturated colour, recursive and tessellated space, a felt sense of beings present, everything more real than real) mixed with arriving at the home of the racing gods, outside time (vast, still, reverent, monumental, a place the cars belong to).
   - What makes them one place (the librarian's lean, for A to test): a shared grammar across every piece (the mirror-fracture, the water-ripple floor the cars rise from, the gold light at depth, the cars reflected as their "versions"), with each piece varying shape, palette and motion.
+- **2026-12-12 02:38 (L), his words, on the train-1 build:** "lol the right arrow moves the camera left, left moves it right. also the inital take off of the animation could be smoother, it looks good, however i think instead of building this we should work on the reflection point design now. Perhaps if people dont like it, we can always have different themes, the OG one we have no fleshed out further, and then the reflection point, perhaps even the speed racereqsue garage with their own set pieces, three themes for the hub itself"
+  - BUG (his eye, f771313): the arrows are reversed. It is a small fix, so it goes into train 2.
+  - The glide's take-off should be smoother. That folds into the Reflection Point's camera flight, which replaces the glide; it is not a separate polish lap.
+  - PRIORITY NOW: the Reflection Point design (L337 ahead of L336's sideways intro).
+  - THREE HUB THEMES, the viewer's pick:
+    1. the OG (today's world), "no[t] fleshed out further";
+    2. the Reflection Point;
+    3. a Speed Racer-esque garage with its own set pieces. Prior art: research/t180_garage_research_2026-12-10.md (his 12-10 03:00, "make the garage theme a real place") and research/speed_racer_ui_direction_2026-12-09.md.
