@@ -2608,3 +2608,9 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 
 ## L360 (2026-12-12): one GPU device for the page
 - t180-track-builder c-l360-device 2369a4d (on 4da9526; not on a train): world/device.js pageDevice(), one GPUDevice for the page's life handed to every world (WebGPURenderer({ device })). Race cycles PASS: about 11 MiB a cycle left, from 32-36 (+69.7 after 6). World switches still FAIL: about 39 MiB a switch (+471.2 after 12) with every world on the one device, so the device was not that path's cause; my L354 "per device" held only for races. Next test: the switch with the intro skipped, and one made from Drive. Tests 60 of 60. Hand-back p-l360-device-C_2026-12-12.md. Wrong if ten race cycles in the app leave the hub more than about 150 MiB up.
+
+## L361 (2026-12-12): the World switch's residue, measured on D
+- Finding: on D (RTX 5080) a World switch leaves about 6–11 MiB of GPU memory, and the same in every row: on Settings or from Drive, with the intro, as a still frame, or with no intro at all (0 intros, 10.7 MiB a switch). The intro is not the cause, and L's 39 MiB a switch does not reproduce on D.
+- Evidence: bench361.cjs, four rows of 8 switches under the exclusive hold; slopes D0 6.2, a 11.2, a0 10.7, b 7.2 MiB a switch; JS heap +1.8 MiB a switch in every row.
+- Hand-back: `exo_memory/handback/p-l361-switch-C_2026-12-12.md`
+- Falsifier: wrong if, on D, the same bench's a0 row run again climbs under 3 MiB a switch while D0 stays at 6 or more.
