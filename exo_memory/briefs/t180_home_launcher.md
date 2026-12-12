@@ -510,3 +510,5 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **17:09 (D), his:** "also the trails needs to me more dense, and then like 10x further away as well like crank that shit". To a free pane: ~40-50 echoes out to ~7.5 s, feedback life ~16 s, SPACING/REACH as two knobs, frame time read.
 
 - **17:13 (D), his:** "but yes all wheels on all cars need to be redone completely btw". To A: rebuild on the AC node model (SUSP steers, WHEEL steers + spins, both about the WHEEL origin = the swivel hinge); the drum guess deleted; 14 strips.
+
+- **17:54 (D), his:** "the trail is defintelly too long now, maybe cut it to quarter the amount". Librarian wrote it: REACH 7.5 -> 1.875 s, FADE 16 -> 4 s (lib-trail-quarter 519f02d); train 13.
