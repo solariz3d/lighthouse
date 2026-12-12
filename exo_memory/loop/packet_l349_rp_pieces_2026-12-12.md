@@ -100,3 +100,11 @@ TIER: just do it (pictures). Scratch only: `C:\consonance-scratch\b-l351\`, copi
   - Through the turn, the car is sideways to its own travel.
 - **The trail follows the path, so it curves** with the turn: each echo is where the car was in the place, at the angle it had then.
 - **The clip:** a full 360 at the platform's turn speed, while travelling, then held facing the camera, then held facing away.
+
+## L356, MIRROR's fourth pass (B), after his 07:03 look at clip_360
+His words, verbatim: "the video u sent me looks good, however, there are artifacts from the first mirror change in the background, there should just be one car and then the trail of it in the center, also good choice picking the hangul good looking t-180"
+TIER: just do it (COMMITTEE.md, the 2026-12-12 amendment): no hold, no timing. Scratch `b-l356`, copied from b-l351.
+- Remove every image of the car in the lattice's mirrors. One car in the centre, and its trail only.
+- Keep: the lattice streaming, the travel and drift, the trail by age, the aura, the feedback (if it streams only the one car's colour).
+- Keep the same car.
+- Hand back: clip_360 again, same script, and one still.
