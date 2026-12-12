@@ -2614,3 +2614,9 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 - Evidence: bench361.cjs, four rows of 8 switches under the exclusive hold; slopes D0 6.2, a 11.2, a0 10.7, b 7.2 MiB a switch; JS heap +1.8 MiB a switch in every row.
 - Hand-back: `exo_memory/handback/p-l361-switch-C_2026-12-12.md`
 - Falsifier: wrong if, on D, the same bench's a0 row run again climbs under 3 MiB a switch while D0 stays at 6 or more.
+
+## L361 (2026-12-12): the pulse is named per machine in install.ps1
+- Finding: one `$register` pulse row could not describe both machines. With the Node pulse On D and the Python pulse NotOn D, each row naming the other in Conflicts, D's live `-Check` goes from exit 1 (1 registered-not-declared: userprompt-submit.js) to exit 0, and no machine can be given a second pulse.
+- Evidence: install-pulse-machine.test.js 3/5 red on 91ad535c5, 5/5 green on e781a2562 (branch c-l361-pulse); the base and fixed `-Check` on D read-only, with settings.json sha256 unchanged.
+- Hand-back: `exo_memory/handback/p-l361-pulse-C_2026-12-12.md`
+- Falsifier: wrong if L's `-Check` after this branch lands reports userprompt_pulse.py or userprompt-submit.js as registered-not-declared or two-live.
