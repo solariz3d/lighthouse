@@ -462,3 +462,5 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
     - Turning the car (the platform's turn, the arrow keys) does not spin it in place. It sets a DRIFT angle: the car slides sideways while its travel goes on.
     - The echoes lie BEHIND along the line of travel, each holding the angle the car had then. They do not fan around the spin axis.
   - It fits the car: a T-180's four wheels each steer a full turn, so it can rotate while it travels (A's L337 MIRROR line, handback/p-l337-reflectionpoint-A_2026-12-12.md:56).
+- **2026-12-12 05:03 (L), his words, refining 05:00:** "so if the car faces you it looks like its traveling towards you, but when you do a full 180 degrees and beyond, the trail looks like its coming at you and the car is going away, you know? Full 360 degree spin that makes the car seem like it is changing its orienation drifting through the space while it remains still in the center"
+  - The car travels where it points, with a lag (the drift), and stays in the centre. Facing you, it comes toward you; turned past 180, it goes away and the trail comes at you. Into the L351 packet as an amendment.

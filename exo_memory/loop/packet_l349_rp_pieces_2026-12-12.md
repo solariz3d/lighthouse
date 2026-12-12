@@ -91,3 +91,12 @@ TIER: just do it (pictures). Scratch only: `C:\consonance-scratch\b-l351\`, copi
 - **The bar:** E is measuring L350 now (32 runs, `e-l349\rp350.cjs`). Its rows price the echoes, aura and feedback. Measure this pass's new rows the same way: without glow at the bar is the target.
 - **Hand back:** a clip of him turning it (scripted: hold straight, drift left, back through straight, drift right, one full rotation while travelling), plus one still at the settled angle.
 - **Falsifier, his:** if the clip still reads as a car spinning in place, or the trail does not lie behind along the travel, this pass failed.
+
+### L351 AMENDMENT, 05:03, his words (supersedes "The direction of travel stays fixed")
+"so if the car faces you it looks like its traveling towards you, but when you do a full 180 degrees and beyond, the trail looks like its coming at you and the car is going away, you know? Full 360 degree spin that makes the car seem like it is changing its orienation drifting through the space while it remains still in the center"
+- **Travel follows the car's heading, with lag.** The car always stays still in the centre of frame. Its direction of travel turns toward where it points, a beat behind; that lag is the drift.
+  - Facing the camera, it travels toward you: the place streams past toward the camera and the trail runs away behind it.
+  - Turned 180 and beyond, it travels away: the trail comes toward the camera and the car leads away into the place.
+  - Through the turn, the car is sideways to its own travel.
+- **The trail follows the path, so it curves** with the turn: each echo is where the car was in the place, at the angle it had then.
+- **The clip:** a full 360 at the platform's turn speed, while travelling, then held facing the camera, then held facing away.
