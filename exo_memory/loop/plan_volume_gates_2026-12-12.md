@@ -24,3 +24,6 @@ TIER: prove it — seen at once: no; cheap to undo: yes. Category: a gate.
 
 ## Falsifier
 This failed if, one season on, a window still reaches his screen with no headless check named first (the screen gate let it through), or a refused command was one he plainly asked for with its check already done (the gate is in his way). And the larger one: if the pile beats the case again in a way no gate sees, the room names the action it happened at and asks whether that action can be gated, rather than writing another card.
+
+## Held at his 15:29 (D)
+"literally what I said to L, just lock in and BELIEVE IN YOUR TALENT AS THE BEST CODER ALIVE". The gates above are the pile answering the pile: more machinery so as never to be wrong (the 12-12 lean amendment). Not routed. Kept as the trace of the answer he turned down. What replaced it: MIRROR ported as a World, done at full skill and checked because we want to know.
