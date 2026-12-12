@@ -1,0 +1,34 @@
+✔ row 1: the arrows sit either side of the car, on top where they are drawn, at 1400 x 860 and 900 x 600 in every session, with the welcome and without (18573.4318ms)
+✔ row 2: a click steps the choice as the arrow keys do: right the next car in the hub's order, left the one before, round at both ends; the list still picks (1529.9663ms)
+✔ row 3: with one car the arrows are off, and a click changes nothing (1510.3202ms)
+✔ row 4: the world: a click glides for GLIDE's one-slot time, not a cut, and the arrow keys glide the same way (2718.0056ms)
+✔ row 5: the world: a second click mid-glide retargets and nothing queues; under reduced motion a click cuts (3031.6497ms)
+✖ row 6: the world: the right arrow and → bring the car standing to the right on screen, the left arrow and ← the one on the left (1491.4091ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29370.2865
+
+✖ failing tests:
+
+test at app\test\home-drive-arrows.test.js:230:1
+✖ row 6: the world: the right arrow and → bring the car standing to the right on screen, the left arrow and ← the one on the left (1491.4091ms)
+  AssertionError [ERR_ASSERTION]: click car-next: the car standing to the right on screen
+  actual expected
+  
+  't180_car_db'
+  
+      at TestContext.<anonymous> (C:\consonance-scratch\c-l342\wt\app\test\home-drive-arrows.test.js:243:12)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 't180_car_d',
+    expected: 't180_car_b',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

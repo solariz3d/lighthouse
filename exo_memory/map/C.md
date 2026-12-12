@@ -2599,3 +2599,6 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 
 ## L338 (2026-12-12): High keeps its look at a lighter load
 - t180-track-builder c-l338-light eb5a86bab (on bb49977f8): the light set is bars and blades (LIT_KINDS), reaching only the lit slot's car and deck and the floor (LIT_FLOOR); moved by swapping each material for its unlit copy (unlitOf), never by changing it (that rebuilt shaders, 30-45 ms at every landing, fixed in the lap); SSR masked to refl.r. GPU at 240 Hz 99-100 % -> 59-60 %, 3.2 -> 1.53 ms; look 0.18 of 255. Tests 24/24, 5 planted faults caught. Hand-back p-l338-light-C_2026-12-12.md. Wrong if High looks different from bb49977 in the app, a landing stutters, or 240 Hz reads over ~65 % on this view.
+
+## L342 (2026-12-12): the arrows went the wrong way
+- t180-track-builder c-l342-arrows c002629d1 (on f771313): the Drive arrows and the world's keys both call home.stepCar(side) in controller.js, right being the car before in the order (RIGHT_ON_SCREEN -1: the ring's camera looks in, so the next car stands to the left). Row 6 of home-drive-arrows.test.js projects the neighbours through the world's camera: red on f771313, green here; 82 of 82 with the Drive rows. Hand-back p-l342-arrows-C_2026-12-12.md. Wrong if the right arrow or the right key brings any car but the one standing to the right on screen.
