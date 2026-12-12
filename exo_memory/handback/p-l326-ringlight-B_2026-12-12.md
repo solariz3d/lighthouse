@@ -100,3 +100,50 @@ Headless Chrome over this tree's app files, 1920 × 1080, the `hub` look, 7 slot
   - I read his "floor ring" as the turntable's rim, because the rim is what glows.
   - The probe hides every torus at once, not slot 2's alone. Slot 5's own rim is in the foreground, outside the crop.
 - **Falsifier:** after this lands, on his machine, change cars twice and look back at the first car left. If a ring at its turntable or on the floor is still lit, §2's cause is wrong or not the only one, and this hand-back says the wrong light.
+
+## §fade: addendum 1, the 0.1 s fade on every change (ruled from §5)
+
+Order: `[chair:MAIN]` L326 addendum 1, 07:26:10Z, run after the L333 read was filed.
+
+**Head:** `b-l326-ringlight` at **0e3e5d6**, pushed. checked: `git ls-remote origin b-l326-ringlight` → `0e3e5d64073208694b929738af836b52e378a104`.
+
+### The change
+
+- **world.js `go()`:** when it leaves `'on'` or `'up'`, it now sets `lightPhase = 'down'`, `lightT = 0` and `fadeFrom = power.value`. A change while already `'down'` lets the fade go on.
+- **The `'down'` step:** sets `fadeFrom × smoothstep`.
+- So the old slot fades over `GLIDE.LIGHT_OFF` from the power it has, never from above it.
+- `LIGHT_OFF` stays 0.1. GLIDE's T1, T_PER_SLOT and T_MAX are untouched (C's L328).
+- The lines touched are :408 (`fadeFrom` declared), :425-427 (`go`) and :446 (the step).
+
+### One thing §5 did not say
+
+The jump the order warned about was already there before this change. A change while the next slot's lights were still coming up made them jump up: `'down'` reused the rise's `lightT`. Row 3 caught it on the old code: retargeted mid-rise at 0.222, the ring went up.
+
+### Tests
+
+Headless Chrome, the hub page on demo answers with the real world. Rows 2 and 3 pause the world's loop and step it at 120 frames a second.
+
+| row | what it checks | before | after |
+|---|---|---|---|
+| 1 | after two car changes the old slot draws as dark as a slot never lit (amended, below) | red | green |
+| 2 | every change, the first, second and third, fades over LIGHT_OFF (12 frames ± 1, never rising) | red: "the second change: one frame after it the old floor ring still shines at 0 of 0.9" | green |
+| 3 | a retarget mid-fade, and one mid-rise, never sends the lights back up | red: "retargeted mid-rise at 0.22230081161408322: the floor ring jumped up instead of going out" | green |
+
+checked: `evidence/fade_red.txt` (rows 2 and 3 red, row 1 green).
+
+**Row 1, amended by me, the reason in a comment:**
+- Restoring the fade took away row 1's trigger. With the rim moved back onto the turning deck, row 1 passed. checked: one run with the rim back, `pass 1`.
+- But the rim can still stick in the app. The loop caps a frame at 0.1 s (`loop.js` MAX_DT), which is `LIGHT_OFF`. So after a stall (a full skin's upload as a change starts), the old lights go out in the very frame the old turntable stops.
+- So row 1 now steps its second change's first frame at 0.1 s, the world's loop paused, and every frame after at 60 a second.
+- Red twice with the rim back on the deck: "draws at 217 where slot 1, never lit, draws at 64".
+
+**Green on the fixed tree,** twice: ringlight + world-loop + home-world-pause, 17 of 17, 0 failed, 0 skipped. checked: `evidence/fade_check.txt` (the script is scratch `C:\consonance-scratch\b-l326\check.sh`, each run under `heavy-run --run --exclusive`).
+
+**Not run:** world-cache, world-dds and world-kn5 (their files are untouched since 35/35 in §4), and the mutation harness (tier check it).
+
+### Corrections (mine)
+
+- **One rim-on-the-deck run passed, then two failed.** I did not check that the edit putting the rim back had applied in that run.
+  - inferred: it had not, and the tree was the fixed one.
+  - The script now counts `turn.add(rim)` before each run (×1 both times).
+- **A background rerun produced no test lines.** `heavy-run` waited behind other seats' holds until my `timeout 300` cut it off. The tree was restored after it. checked: `cmp` with the saved fixed `world.js` → equal.
