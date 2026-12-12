@@ -13,7 +13,7 @@ It lands as one install with 306415448 and db43b5d (train 9 as the chair named i
   - **car#4 (his "GRX"; car#5 is its active version, the same model).** The gold arm round the front wheel is torn in two, and
     half of it rolls with the tyre: the guess cut one part along the tyre's drum. Scratch only (the car carries a brand mark):
     C:\consonance-scratch\a-l361m-run\shots\b4_sheet.png, sha256 ea987415…
-  - **car#8 (my match for his "mach 6", see below; car#9 its active version).** The parts inside the domed cover turn about the
+  - **car#8 (~~my match for the second car he named~~ wrong, it is car#14 / car#15, see below; car#9 its active version).** The parts inside the domed cover turn about the
     wrong axis, a disc standing sideways in the opening. Scratch only (livery text): shots\b8_sheet.png, sha256 7c5c99ba…
 - On db43b5d (the node tree, not installed yet) both were already whole. The rebuild keeps that and removes the guess.
 
@@ -61,8 +61,36 @@ Scratch sheets are at C:\consonance-scratch\a-l361m-run\shots\<tag>_sheet.png. N
 
 ## Names
 - "GRX" is car#4 and car#5 (the folder and the car's own name both say so; matched in scratch, printing slot numbers only).
-- "mach 6" matches no car's folder, name or file: no "mach", "mac" or a 6 in any. I took car#8 / car#9, the only car whose name
-  starts with "ma". That is a guess; if he meant another, all 14 are above.
+- ~~The second car he named at 17:08 matches no car's folder, name or file. I took car#8 / car#9, the only car whose name
+  starts with "ma". That is a guess; if he meant another, all 14 are above.~~ **Wrong (corrected 23:29Z, chair 23:23Z):** the car
+  is in his AC, as two folders (labelled car#14, car#15 here). My scratch renderer's filter dropped every folder carrying the author
+  tag D707 excluded, and both of these carry it, so they were never among the 14. See the next section.
+
+## The car he named at 17:08 (car#14, car#15), added at the chair's 23:23Z
+Rendered headless on 85a9ed4 (TAG m6v0, m6v1; 240 frames, below normal, no window, CORRECTNESS=1), and car#14 once on train 8
+306415448 (TAG m6b0), the build he saw. Both exit 0, 23 shots each on 85a9ed4 (16 on train 8, which has no close-up). No still corner;
+all four corners come from the tree. TabProxyWindow 0 before and after; 0 bench Chrome left. The two folders draw the same.
+Picked in scratch by a folder match (`MATCH`, an env switch added to the scratch renderer and probe); no name printed.
+D707 said not to use that author's cars; the chair's order named this one, so it was rendered in scratch only, and nothing of it
+is committed.
+- **The nodes** (`wheelprobe.cjs`, `m6probe.cjs`, numbers only): r 0.389 m at all four, origin on the axle (radial offset 0), axis x,
+  0 blur meshes. Per corner, 4 meshes under WHEEL_ (tyre 0.78 m, rim 0.55 m, two small hub discs) and 4 under SUSP_: a flat cover
+  plate, two wheel-sized shells, and **a half-shaft** (0.83 m long, 0.16 thick, reaching inboard from the wheel centre). All four
+  corners have one. None of the other 14 cars has a part like that under SUSP_.
+- **Train 8 (what he saw):** the cover plate and shells roll with the tyre, so the wheel reads as a different star or propeller in
+  every frame of the spin (scratch `shots\m6b0_auto_strip.png`, sha256 67e54e09…; drag `m6b0_drag_strip.png`, sha256 b7451571…).
+  That is his "hallucinating movement", the same fault as car#4 and car#8 above.
+- **85a9ed4:** the cover and shells hold and steer, and only the tyre, rim and hub discs roll (the rim's holes move frame to frame,
+  the cover does not). Sheets: `shots\m6v0_sheet.png` sha256 c4bbe2f4…, `m6v1_sheet.png` sha256 a46df377….
+- **Where it differs from the other 13: the half-shafts.** They hang under SUSP_, so by the order they turn with the steer about
+  the wheel's own centre line. The mirror steers every wheel to its travel, about 50° on the turntable and −67° to −133° on the
+  front pair in the right-drag (`m6v0_drag_strip.png` sha256 dacd7f6c…). At those angles the shaft swings with the wheel. It shows
+  as a dark rod across the hub in the close-up (`m6v0_mount_strip.png` sha256 75022233…), and past about 100° it pokes out of the
+  bodywork beside the wheel (drag frames 5–6). In AC that shaft turns only through the front steering lock, and the rear ones do
+  not turn, so he would not see it there. This is the rebuild doing what the order says, on a car whose model put a shaft under
+  SUSP_. Not changed: it is his eye's call. The plainest fix, if he wants one, is to leave a SUSP_ mesh that reaches inboard past the tyre's inner face on the body
+  (it stays still); that brings back a geometry rule, which the 23:14Z order removed, so it is the chair's to order.
+- The shots carry the car's livery marks, so they stay in scratch, cited by path (C:\consonance-scratch\a-l361m-run\shots\).
 
 ## Risk, registered
 - **The roll is now uncapped.** At 20 m/s a 0.38 m wheel turns about 54 rad/s: about 52° a frame at 60 fps, 21° at 144 Hz.
