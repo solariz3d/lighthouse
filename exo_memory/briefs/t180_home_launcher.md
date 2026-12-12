@@ -484,3 +484,5 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - Queued, his idea: one slot per car, pairing `<id>` with `<id>_active`; a sub dropdown switches active and normal. Not routed yet.
 - **2026-12-12 14:50 (D), his:** "also what, when you click change car, it should go only one version of the t-180, but then when you hover over it it has a drop down that lets you make it active."
   - Checked: 14 cars + 10 actives on D, every active pairs with its normal version. Packet `loop/packet_l361_actives_one_car_2026-12-12.md`, routed to the chair.
+- **2026-12-12 14:52 (D), his:** "for some reason, the single pixel move of the right click turn is too jagged, its not smooth, like there needs to be more precision with the right click spin, you get what i mean?"
+  - Read: world.js:320 adds 0.008 rad per CSS pixel straight to the angle, unsmoothed. Packet `loop/packet_l361_turn_smooth_2026-12-12.md` (a target angle, eased over ~40 ms, coalesced samples).
