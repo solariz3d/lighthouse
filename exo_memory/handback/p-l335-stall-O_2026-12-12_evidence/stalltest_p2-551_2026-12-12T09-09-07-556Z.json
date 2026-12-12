@@ -1,0 +1,308 @@
+{
+ "label": "p2-551",
+ "css": [
+  1707,
+  1040
+ ],
+ "ratio": 1.5,
+ "limitMs": 50,
+ "runs": [
+  {
+   "before": {
+    "at": "2026-12-12T09:08:09.708Z",
+    "acs": false,
+    "gpu": 9,
+    "watts": 15.7,
+    "clockMHz": 1162,
+    "memMiB": 1380,
+    "pstate": "P5"
+   },
+   "after": {
+    "at": "2026-12-12T09:08:37.287Z",
+    "acs": false,
+    "gpu": 9,
+    "watts": 48.58,
+    "clockMHz": 1582,
+    "memMiB": 3678,
+    "pstate": "P4"
+   },
+   "lap1": [
+    {
+     "move": 1,
+     "to": 6,
+     "frames": 90,
+     "longest": 28.1
+    },
+    {
+     "move": 2,
+     "to": 0,
+     "frames": 90,
+     "longest": 19.3
+    },
+    {
+     "move": 3,
+     "to": 1,
+     "frames": 90,
+     "longest": 15
+    },
+    {
+     "move": 4,
+     "to": 2,
+     "frames": 90,
+     "longest": 33.7
+    },
+    {
+     "move": 5,
+     "to": 3,
+     "frames": 90,
+     "longest": 16
+    },
+    {
+     "move": 6,
+     "to": 4,
+     "frames": 90,
+     "longest": 12.8
+    },
+    {
+     "move": 7,
+     "to": 5,
+     "frames": 90,
+     "longest": 8.6
+    }
+   ],
+   "lap2": [
+    {
+     "move": 1,
+     "to": 6,
+     "frames": 90,
+     "longest": 12.7
+    },
+    {
+     "move": 2,
+     "to": 0,
+     "frames": 90,
+     "longest": 18.3
+    },
+    {
+     "move": 3,
+     "to": 1,
+     "frames": 90,
+     "longest": 16.4
+    },
+    {
+     "move": 4,
+     "to": 2,
+     "frames": 90,
+     "longest": 8.6
+    },
+    {
+     "move": 5,
+     "to": 3,
+     "frames": 90,
+     "longest": 9.8
+    },
+    {
+     "move": 6,
+     "to": 4,
+     "frames": 90,
+     "longest": 11.8
+    },
+    {
+     "move": 7,
+     "to": 5,
+     "frames": 90,
+     "longest": 8.8
+    }
+   ],
+   "tailLongest": 15.6,
+   "pipes": [],
+   "syncPipes": 0,
+   "longtasks": [],
+   "reads": [
+    [
+     "augury_ao.dds",
+     67.1,
+     89.3
+    ],
+    [
+     "gigerbon_skin.dds",
+     16.8,
+     36.1
+    ],
+    [
+     "grx.dds",
+     22.4,
+     36.7
+    ],
+    [
+     "hangulSusp.dds",
+     0,
+     2.7
+    ],
+    [
+     "hangul2.dds",
+     67.1,
+     115.3
+    ],
+    [
+     "hangul1.dds",
+     67.1,
+     170.7
+    ]
+   ],
+   "errs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ]
+  },
+  {
+   "before": {
+    "at": "2026-12-12T09:08:39.361Z",
+    "acs": false,
+    "gpu": 8,
+    "watts": 16.81,
+    "clockMHz": 1282,
+    "memMiB": 1467,
+    "pstate": "P4"
+   },
+   "after": {
+    "at": "2026-12-12T09:09:07.282Z",
+    "acs": false,
+    "gpu": 8,
+    "watts": 46.24,
+    "clockMHz": 1440,
+    "memMiB": 3774,
+    "pstate": "P4"
+   },
+   "lap1": [
+    {
+     "move": 1,
+     "to": 6,
+     "frames": 90,
+     "longest": 35.5
+    },
+    {
+     "move": 2,
+     "to": 0,
+     "frames": 90,
+     "longest": 15.4
+    },
+    {
+     "move": 3,
+     "to": 1,
+     "frames": 90,
+     "longest": 17.9
+    },
+    {
+     "move": 4,
+     "to": 2,
+     "frames": 90,
+     "longest": 35.3
+    },
+    {
+     "move": 5,
+     "to": 3,
+     "frames": 90,
+     "longest": 10.5
+    },
+    {
+     "move": 6,
+     "to": 4,
+     "frames": 90,
+     "longest": 8.7
+    },
+    {
+     "move": 7,
+     "to": 5,
+     "frames": 90,
+     "longest": 15.2
+    }
+   ],
+   "lap2": [
+    {
+     "move": 1,
+     "to": 6,
+     "frames": 90,
+     "longest": 12.6
+    },
+    {
+     "move": 2,
+     "to": 0,
+     "frames": 90,
+     "longest": 8.5
+    },
+    {
+     "move": 3,
+     "to": 1,
+     "frames": 90,
+     "longest": 8.9
+    },
+    {
+     "move": 4,
+     "to": 2,
+     "frames": 90,
+     "longest": 13.6
+    },
+    {
+     "move": 5,
+     "to": 3,
+     "frames": 90,
+     "longest": 13.9
+    },
+    {
+     "move": 6,
+     "to": 4,
+     "frames": 90,
+     "longest": 16
+    },
+    {
+     "move": 7,
+     "to": 5,
+     "frames": 90,
+     "longest": 10.1
+    }
+   ],
+   "tailLongest": 23.1,
+   "pipes": [],
+   "syncPipes": 0,
+   "longtasks": [],
+   "reads": [
+    [
+     "augury_ao.dds",
+     67.1,
+     94.8
+    ],
+    [
+     "gigerbon_skin.dds",
+     16.8,
+     40.9
+    ],
+    [
+     "grx.dds",
+     22.4,
+     35
+    ],
+    [
+     "hangulSusp.dds",
+     0,
+     4.5
+    ],
+    [
+     "hangul2.dds",
+     67.1,
+     99.2
+    ],
+    [
+     "hangul1.dds",
+     67.1,
+     155.3
+    ]
+   ],
+   "errs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ]
+  }
+ ],
+ "worstLap1": 35.5,
+ "badErrs": 0,
+ "pass": true
+}

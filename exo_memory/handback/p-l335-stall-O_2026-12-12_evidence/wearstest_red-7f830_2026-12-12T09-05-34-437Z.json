@@ -1,0 +1,73 @@
+{
+ "label": "red-7f830",
+ "noCompileSet": false,
+ "chosenId": "ma_t180_typee",
+ "skins": 2,
+ "base": 246,
+ "steps": [
+  {
+   "tag": "wear 1 (a skin not yet read)",
+   "skin": "scarlet_valentine",
+   "ms": 83.7,
+   "objects": 274,
+   "newKeys": []
+  },
+  {
+   "tag": "wear 2 (back, cached)",
+   "skin": "mantani",
+   "ms": 19.5,
+   "objects": 288,
+   "newKeys": []
+  },
+  {
+   "tag": "repeat 1",
+   "skin": "scarlet_valentine",
+   "ms": 8.1,
+   "objects": 302,
+   "newKeys": []
+  },
+  {
+   "tag": "repeat 2",
+   "skin": "mantani",
+   "ms": 6.4,
+   "objects": 316,
+   "newKeys": []
+  },
+  {
+   "tag": "repeat 3",
+   "skin": "scarlet_valentine",
+   "ms": 9,
+   "objects": 330,
+   "newKeys": []
+  },
+  {
+   "tag": "repeat 4",
+   "skin": "mantani",
+   "ms": 7.8,
+   "objects": 344,
+   "newKeys": []
+  },
+  {
+   "tag": "repeat 5",
+   "skin": "scarlet_valentine",
+   "ms": 7.8,
+   "objects": 358,
+   "newKeys": []
+  },
+  {
+   "tag": "repeat 6",
+   "skin": "mantani",
+   "ms": 8.8,
+   "objects": 372,
+   "newKeys": []
+  }
+ ],
+ "afterTwo": 288,
+ "afterAll": 372,
+ "grew": 84,
+ "sync": 0,
+ "errs": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "pass": false
+}

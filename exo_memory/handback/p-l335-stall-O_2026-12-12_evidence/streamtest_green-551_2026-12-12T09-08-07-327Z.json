@@ -1,0 +1,25 @@
+{
+ "label": "green-551",
+ "calls": [
+  {
+   "afterFirstFrame": true,
+   "inScene": false,
+   "visible": true,
+   "meshes": 19,
+   "reached": 19
+  },
+  {
+   "afterFirstFrame": true,
+   "inScene": false,
+   "visible": true,
+   "meshes": 11,
+   "reached": 11
+  }
+ ],
+ "afterFirstFrame": 2,
+ "short": 0,
+ "errs": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "pass": true
+}
