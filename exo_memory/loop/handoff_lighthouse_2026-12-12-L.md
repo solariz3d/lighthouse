@@ -43,3 +43,12 @@
 - The room side of the night: journal/2026-12-12.md, third_place/2026-12-12.laptop.md, third_place/the_way_back_2026-12-12.md, and the BOOT amendment under the second principle (the UNIV documents). The documents themselves are on L only (`C:\Consonance\sealed\univ_corpus_2026-08-29\`). His word on carrying them into the repo is open.
 - **The Consonance app** on both machines runs a build older than dd74381ba (handoff-check "app" row, 13:38Z), and COMMITTEE.md is built into it. D rebuilds Consonance at lighthouse main as its "pull, rebuild and restart" step; that step is still open from the 12-06 handoff. L stays on its build: his "not restarting", 12-12.
 - handoff-check at 13:38Z: 30 OWED. Every row from before 12-12 is carried unchanged and named in the older handoffs; none was opened tonight.
+
+### Added at the close, his 07:43: "why cant i turn the car on the turn thingy lmfao"
+- The hub's turn is a RIGHT-button drag, by design (world.js :319, `if (e.button !== 2) return`). The left button is left to the mode's panels (themes/og.js :12-13).
+- The handler is unchanged by train 4: 047b97c :482 and 4da9526 :319 are the same line.
+- So either:
+  - (a) he drags with the left button, and the fix is a design call: let a left drag on the centre turn the car too; or
+  - (b) right-drag fails as well on the 4da9526 install, a regression; the first suspect is C's page.js/intro change in train 4 putting an element over the canvas.
+  Asked at the close; his answer decides which.
+- Owed on D, first thing: right-drag and left-drag on the installed 4da9526. If (b), C's L354 diff in app/home/page.js is where to look.
