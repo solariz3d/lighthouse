@@ -337,3 +337,6 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **2026-12-12 01:02 (L), his words, a catch on the librarian:** "well tell me your plan, i think what you should have started with was researching brilliant and clever lighting techniques beyond what we already do to make the environment better"
   - His catch, and it holds: the librarian went to architecture (path tracing, DX12) before researching what lighting techniques could do on the stack we have. The research should have come first.
   - L331 widened to "clever techniques beyond what we do", with the librarian's candidate list to verify, refute or beat, in the chair ring of 01:0x.
+- **2026-12-12 01:03 (L), his words, the art direction for the world:** "I like the idea of GT scapes but more abstract like in the racing ether in the racing dimension type beat"
+  - So: the car sits lit and grounded as GT7's Scapes do it (the light on the car matches its place exactly), but the place is abstract, a racing dimension. Not a real location: a space made of racing itself (light, lines, speed, depth) that the car belongs to.
+  - It shapes the void looks (his 12-09 03:00: the garage is the one real place; the other themes are skyboxes with the ground for the platform). It also echoes the intro concepts (L330) and his 00:47 racing lines.
