@@ -41,3 +41,11 @@ TIER: just do it — seen at once: yes (pictures); cheap to undo: yes (scratch o
 - The key light's source above the frame.
 - P's interface gaps (A's handback :66-72).
 - The deck material's compile failure (A's handback :76).
+
+## AMENDMENT, 04:16, his words (supersedes item 1 of "What changes")
+"each theme should arrive in the same space like how it is now, but each theme should have something drastic around the space that differentiates it from just the light void in a unique way. Not just a reskined re coloured version of the same space, evem though it is the same space, each one should have big character that gives each one their own flavor of the reflection point"
+- **Keep the arrival space shared, as it is now:** the light void, and the ground under the car. Do NOT give each piece its own floor (item 1 is withdrawn for the ground).
+- **Each piece builds a DRASTIC SURROUND:** big, in character, around the space, owning the horizon and the sky. It should be what you remember the theme by.
+- **Not this:** a recolour, a reskin, or one object placed in the room.
+- Items 2-3 stand: real 3D depth, read from the hub camera and in the flight; the piece's verb carried by the surround.
+- The falsifier sharpens: if any theme reads as "the same space with a different colour or one new object", it failed.
