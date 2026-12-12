@@ -2587,3 +2587,6 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 - Evidence: t180-track-builder c-l322-profiles 97d9dbd83; the race and network rows red before the fix and green after; the same-second row green on the old code; cargo test --lib 205/0/6; planted faults applied 2 / caught 2 / NOT APPLIED 0.
 - Hand-back: `exo_memory/handback/p-l322-profiles-C_2026-12-10.md`
 - Falsifier: wrong if any hub backup leaves fewer .bak-t180h- copies than writes that needed one, or a profile call with a folder on a share does anything but refuse it as not local without a network lookup.
+
+## L323 (2026-12-10): the 0.5.0 release text
+- c-l323-release bb49977 (f4ffa7b Version 0.5.0 + Release 0.5.0, from p-l315-land ddcf60a4c): the section rewritten against 0.4.43 (intermediate states folded, the T-180 assist set added, the misfiled DX10 entry moved out of [0.4.43]); README 0.5.0 with 54,000 program lines (214,710 by the method less 160,841 vendored three.js; my call) and 68,000 test lines; doc tests 129/0/1; scans ids 0, his words 0; hand-back `exo_memory/handback/p-l323-release-text-C_2026-12-10.md`; wrong if O finds a user-visible change since ea93c66 the section does not name, or a claim the code does not do.

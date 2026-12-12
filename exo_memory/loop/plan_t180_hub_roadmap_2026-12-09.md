@@ -128,3 +128,6 @@ These are the next roadmap pieces that need no call from him, in order. Each is 
    This is the existing maker only; the Photoshop-model work is a later lap. Check it.
 Not tonight, because each is his call: the garage (hangar, or a garage with numbered spots), GLTFLoader, the standby glow, the slot list,
 the test-installed tracks, Paint (licence), and 0.5.0.
+
+## Next session, first (his 03:41 on 12-10, L; brief t180_home_launcher.md, the 03:40 entry)
+1. **The world renders at the user's display resolution.** `app/home/world/world.js`:79 has `PIXEL_RATIO = 1` (CSS pixels); make it the device pixel ratio. Measure the frame time on D, show him. Anti-aliasing (`antialias: false` at :201, no pass) ONLY if his eyes say it still needs it after this.

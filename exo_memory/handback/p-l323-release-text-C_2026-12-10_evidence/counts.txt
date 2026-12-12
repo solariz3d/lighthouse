@@ -1,0 +1,2 @@
+v0.4.43 tests 64757 in 424 files; program 44748 {"app":18509,"scripts":1593,"src-tauri/src":3751,"src":20895}
+bb49977 tests 67828 in 444 files; program 214710 {"app":183954,"scripts":1837,"src-tauri/src":8024,"src":20895}

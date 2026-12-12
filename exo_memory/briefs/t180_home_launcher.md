@@ -274,3 +274,10 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **2026-12-09 23:20 (D), his words:** "do you think after you get the work done you planned, you can make the next release, push and commit all, but dont need to make a handoff for the laptop, work the rest of the night here until usage runs out."
   - His word for the release: after L319 lands, builder main takes p-l315-land (L315 + L318 + L319, one batched release), version 0.5.0 (the app becomes the hub; my call), plain changelog, no lap ids.
   - No laptop handoff tonight. After the release, the night runs on the roadmap's order until the budget ends (loop/plan_t180_hub_roadmap_2026-12-09.md, "Tonight after the release").
+- **2026-12-10 03:40 (L), his words, on 0.5.0 installed:** "damn the main hom screen looks so sick with how the cars sit and look, but i wonder, there is no anti aliasing or its too low resolution"
+  - **Checked in the code, both are true** (builder main bb49977):
+    - `app/home/world/world.js`:201 creates the renderer with `antialias: false`, and there is no FXAA/SMAA/TAA pass;
+    - `:79` sets `PIXEL_RATIO = 1`, so the world draws at CSS pixels. On a screen scaled above 100 % it renders below the screen's resolution and is stretched up; the UI text stays sharp.
+  - **For the next session:** turn anti-aliasing on (MSAA in the renderer, or an FXAA/SMAA pass), and render at the device pixel ratio, capped. Measure the frame time against the world's budget on both machines, and offer a quality setting if the cost is real. His eyes judge the look.
+  - **His ruling, 2026-12-10 03:41 (L):** "it should at least scale to the users display resolution first, then we will see if it needs AA. but write that down for the desktop when we get more usage later this week."
+    - Order: (1) the world renders at the display's resolution (the device pixel ratio, not 1), then (2) his eyes on the result, and AA only if he says it still needs it.
