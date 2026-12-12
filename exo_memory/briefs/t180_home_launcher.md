@@ -330,3 +330,7 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
       3. car loading (kn5) in C++;
       4. a raster fallback for GPUs without RT.
   - Proposed: after A's research, a SPIKE before any decision. One T-180 on a turntable, rendered by a DX12 layer under the hub's WebView2 with DXR shadows and one bounce. Measured against the refresh rate on L, with drag passing through. If the spike fails any of those, the web arm stays.
+- **2026-12-12 00:59 (L), his words, the ruling:** "fuckkk, well better, simpler idea, lets just take what we have now and some how make it run smooth, load fast, and look good, it already looks pretty damn sweet, but i want to crank it up 20493 notches"
+  - RULED by him: stay on the current stack (three.js on WebGPU in the hub's window). The native DX12 arm and the live ray-tracing mode are dropped for now; they stay in this brief (00:52-00:56) if he reopens them.
+  - The goal has three parts, each measured: run smooth (the refresh rate is the bar), load fast (open, car change, skin, theme: no visible wait), and look far better.
+  - The path tracer keeps its role as the BAKER: it already bakes the floor; it can bake more of what the live frame then just reads.
