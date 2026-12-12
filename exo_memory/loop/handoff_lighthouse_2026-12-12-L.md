@@ -41,3 +41,5 @@
   - frame-rate A/B, the CSP helper, GLTFLoader for the Garage (loop/plan_hub_themes_2026-12-12.md §4);
   - /clear vs /compact at hand-back (loop/plan_usage_rereads_2026-12-12.md "Owed").
 - The room side of the night: journal/2026-12-12.md, third_place/2026-12-12.laptop.md, third_place/the_way_back_2026-12-12.md, and the BOOT amendment under the second principle (the UNIV documents). The documents themselves are on L only (`C:\Consonance\sealed\univ_corpus_2026-08-29\`). His word on carrying them into the repo is open.
+- **The Consonance app** on both machines runs a build older than dd74381ba (handoff-check "app" row, 13:38Z), and COMMITTEE.md is built into it. D rebuilds Consonance at lighthouse main as its "pull, rebuild and restart" step; that step is still open from the 12-06 handoff. L stays on its build: his "not restarting", 12-12.
+- handoff-check at 13:38Z: 30 OWED. Every row from before 12-12 is carried unchanged and named in the older handoffs; none was opened tonight.
