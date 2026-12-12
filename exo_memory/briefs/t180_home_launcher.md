@@ -340,3 +340,9 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **2026-12-12 01:03 (L), his words, the art direction for the world:** "I like the idea of GT scapes but more abstract like in the racing ether in the racing dimension type beat"
   - So: the car sits lit and grounded as GT7's Scapes do it (the light on the car matches its place exactly), but the place is abstract, a racing dimension. Not a real location: a space made of racing itself (light, lines, speed, depth) that the car belongs to.
   - It shapes the void looks (his 12-09 03:00: the garage is the one real place; the other themes are skyboxes with the ground for the platform). It also echoes the intro concepts (L330) and his 00:47 racing lines.
+- **2026-12-12 01:04 (L), his words, the layout follows from the racing dimension:** "but see this would mean, each t-180 isnt just in a circle, but flies around to their own unique set pieces, within reasonable proximity of each other."
+  - Reading (librarian's): the ring of turntables (ringlayout.js) gives way to a set piece per car, each its own small scene in the racing dimension, placed near one another. Changing car becomes a flight from one set piece to the next, which is what the longer glide (L328) and the arrows grow into. Open reading: whether the CAMERA flies between parked cars, or the CARS fly in to their pieces; both fit his words.
+  - What it touches:
+    - the light: a bake per set piece, not one slot tile reused round a ring (world/bake/README.md), so bake time and shipped size grow with the car count;
+    - load: only the current piece and its neighbours drawn at full detail;
+    - the ring-light bug (L326) and the arrows (L328) stay valid now and carry over.
