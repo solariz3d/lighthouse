@@ -401,3 +401,12 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - Open for A to find: what the invariants become in a field of light (the luminous void, the silk streaks, the floor), and how a car reads against a bright ground.
 - **2026-12-12 02:52 (L), his words:** "i think you should research trip reports of DMT and even high doses of acid to get an idea for the type of abstract design and vibe i want, mixed with the energy of racing and the love of the drive"
   - Becomes L344 (P): first-person trip reports (DMT, high-dose LSD), read for visuals, motion, light and feeling, with the light-void reading of 02:51 first; plus racing's own altered state (flow, "the zone", drivers' first-person accounts), and how speed is seen (optic flow, streaks, the narrowing field). Each translated into a render technique with its cost class, for A's L337.
+- **2026-12-12 02:54 (L), his words:** "What if we brought the essence of real drivers into here for their own account, Ken block comes to mind, maybe even ayrton senna or who would you suggest?"
+  - Folded into L344 (P) as drivers' own first-person accounts. The librarian's suggestions, each for what it adds to the vibe:
+    - Senna: the zone;
+    - Ken Block: joy and play;
+    - Keiichi Tsuchiya and Gilles Villeneuve: the slide as art and commitment;
+    - Jackie Stewart: feeling the car;
+    - Jim Clark: smoothness;
+    - Colin McRae and Bruce McLaren: love of it past fear.
+  - Guard: design inspiration only. Their names, likenesses and quotes stay out of the product unless licensed.
