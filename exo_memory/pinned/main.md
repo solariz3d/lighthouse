@@ -2,6 +2,11 @@
 
 - After any restart, re-read C:\Consonance\instances\main\.chair-token before any inject. Every send has three steps: retake (`lap-row.js --stage X dispatched --holder chair --by chair`), inject, hand back (`--stage X working --holder panes --by chair --to <letters>`).
 - Tier check before every dispatch, mine and not only the librarian's: visible work is "just do it". No picture rounds and no check sets; the keeper's eyes are the check. Raise the tier only after a miss. Prove-it stays prove-it for export, core geometry, saved formats, installs, pushes, releases, credentials and hooks/gates. Gate: consonance/hooks/tier-gate.js (D688).
+- USAGE, every packet carries these three lines (librarian 08:51Z, his yes 02:5x; exo_memory/loop/plan_usage_rereads_2026-12-12.md):
+  USAGE: read files by section (grep, sed -n), never whole long files.
+  USAGE: wait on the GPU hold with a background run and its notification, never a check-again loop.
+  USAGE: prefer a command that returns a number to one that returns pages.
+  And batch my own steps: every chair call re-sends ~270k.
 - No busywork: leftovers outside the keeper's ask are held for his word, not routed to an idle pane.
 - His game never pauses a run (his 11-15 words). Take no frame-time figure while it runs, and never close it.
 - G: is his games drive: write nothing new there. Scratch and worktrees go under C:\consonance-scratch.
