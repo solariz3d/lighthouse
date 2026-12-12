@@ -456,3 +456,9 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
     - The ribbons are always moving; the crater is their envelope. Edges stay unresolved and wispy.
     - A volumetric raymarch is the heavier alternative, unmeasured.
   - It is his 02:21 belief made visible ("if a form persists its because of the motion underneath it that creates it is still happening"; journal 2026-12-12).
+- **2026-12-12 05:00 (L), his words, on B's L350 clip** (`b-l350\page\clip_side_by_side.mp4`): "the clip sideby side is missing somemthing, the trails only spawn in from the spin of the car standing still, I wonder for that one, we could make the car seem to be in motion, just like the spongebob pic, it is still in the reflection point, but is moving through it at the same time, and when you turn the car like how you would on the platform, it starts to drift it sideways, showing the trail behind it, not in the directions it spins, you know what I mean?"
+  - The ruling for MIRROR (L351):
+    - The car is TRAVELLING. It stays in the Reflection Point and in frame, but the place streams past, so it is moving through it.
+    - Turning the car (the platform's turn, the arrow keys) does not spin it in place. It sets a DRIFT angle: the car slides sideways while its travel goes on.
+    - The echoes lie BEHIND along the line of travel, each holding the angle the car had then. They do not fan around the spin axis.
+  - It fits the car: a T-180's four wheels each steer a full turn, so it can rotate while it travels (A's L337 MIRROR line, handback/p-l337-reflectionpoint-A_2026-12-12.md:56).

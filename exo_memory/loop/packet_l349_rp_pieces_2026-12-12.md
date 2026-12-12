@@ -70,3 +70,24 @@ TIER: just do it (pictures). Scratch only: `C:\consonance-scratch\b-l350\`, copi
 
 MONUMENT (O) and FRACTAL (A) are PARKED at his word; nothing is spent on them until he has seen this.
 E's measurement of all three (ordered 10:3x) is narrowed to MIRROR, after this pass.
+
+## L351, MIRROR's third pass (B), the car in motion, after his 05:00 look at the L350 clip
+His words, verbatim: "the clip sideby side is missing somemthing, the trails only spawn in from the spin of the car standing still, I wonder for that one, we could make the car seem to be in motion, just like the spongebob pic, it is still in the reflection point, but is moving through it at the same time, and when you turn the car like how you would on the platform, it starts to drift it sideways, showing the trail behind it, not in the directions it spins, you know what I mean?"
+
+TIER: just do it (pictures). Scratch only: `C:\consonance-scratch\b-l351\`, copied from b-l350.
+
+- **Travel.** The car holds its place in frame. The place streams past: the lattice, its corridors and the floor's ripple and reflections all move, so the car reads as moving through the Reflection Point at speed.
+  - The lattice repeats, so it can loop with no seam.
+  - The wheels turn.
+  - The direction of travel stays fixed (down a corridor, toward the gold).
+- **Turning is drift.** The platform's turn input (as in the hub: arrow keys or drag) sets the car's angle against its travel. The car slides sideways and its travel goes on.
+  - A T-180 can go all the way round while it travels, so do not clamp to a road car's drift.
+  - At rest, with no input, the car settles to a held angle that shows its side and its trail. Pick it, and say which.
+- **The trail lies behind, along the travel.** Each echo is where the car WAS in the travelling frame, holding the angle it had then.
+  - When the car drifts, the echoes fan out behind it along its path, like his SpongeBob frame. Not around the spin axis.
+  - Keep the colour ramp by age, the aura, and the mirror images lagging by the beat.
+  - Smoke from the sliding tyres, if it fits (A's ribbon class).
+- **Keep:** the feedback pass, if it still reads; it should now stream backwards along the travel.
+- **The bar:** E is measuring L350 now (32 runs, `e-l349\rp350.cjs`). Its rows price the echoes, aura and feedback. Measure this pass's new rows the same way: without glow at the bar is the target.
+- **Hand back:** a clip of him turning it (scripted: hold straight, drift left, back through straight, drift right, one full rotation while travelling), plus one still at the settled angle.
+- **Falsifier, his:** if the clip still reads as a car spinning in place, or the trail does not lie behind along the travel, this pass failed.
