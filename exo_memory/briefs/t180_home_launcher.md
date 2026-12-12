@@ -433,3 +433,7 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - The translation for MIRROR (librarian's lean, unweighed): the car's echoes trail its motion a beat late, along the arc of its turn, hue-shifting and fading with age, with an aura on the present car.
     - Cost classes: car echoes as geometry (A's L337 versions, already built and measured), and/or a screen-space feedback pass (the last frame, zoomed and tinted, blended under this one). The feedback pass is in the glow's class, a full-screen pass, unmeasured.
   - Guard: the titles are references for mood only. No frames, characters or designs from them in the product.
+- **2026-12-12 04:36 (L), his words, on A's L349 page of three** (`a-l349\page\index.html`): "monument looks goofy ai vibe coded as haters would say, fractal looks too busy and not clean, then we will see how the mirror one looks when done"
+  - MONUMENT (O's loops and great road): rejected as built, "goofy ai vibe coded".
+  - FRACTAL (A's spiral arcade): rejected as built, "too busy and not clean".
+  - MIRROR goes on: its next pass (the trailing echoes, his 04:31 and 04:33) is the one he waits to see. MONUMENT and FRACTAL are PARKED; nothing is spent on them until he has seen MIRROR.

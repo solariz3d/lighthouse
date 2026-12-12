@@ -49,3 +49,24 @@ TIER: just do it — seen at once: yes (pictures); cheap to undo: yes (scratch o
 - **Not this:** a recolour, a reskin, or one object placed in the room.
 - Items 2-3 stand: real 3D depth, read from the hub camera and in the flight; the piece's verb carried by the surround.
 - The falsifier sharpens: if any theme reads as "the same space with a different colour or one new object", it failed.
+
+## L350, MIRROR's second pass (B), after his 04:36 look at the page
+His words, verbatim:
+- 04:31: "the mirror one was actually closer to how i wanted it originally in the concept, where its like, the trailing feedback loop of recursive acid trip, loved that"
+- 04:36: "monument looks goofy ai vibe coded as haters would say, fractal looks too busy and not clean, then we will see how the mirror one looks when done"
+The references (04:33) are described in the brief's 04:33 entry; mood only.
+
+TIER: just do it (pictures). Scratch only: `C:\consonance-scratch\b-l350\`, copied from b-l349.
+
+- **Keep:** B's lattice and corridors, the arrival space, the car repeating outward.
+- **Add, the trailing:** the car's echoes follow its motion a beat late, each later than the one before, along the arc of its turn on the turntable. When the car turns, the turn ripples outward. A's L337 MIRROR versions already did the lag (`a-l337\bench\reflection.js`, the versions), and were measured.
+- **Add, colour with age:** each echo shifts hue and fades by its age (in his frame: warm near, cool far).
+- **Add, an aura** on the present car.
+- **Try, measured on its own row:** a screen-space feedback pass (the last frame, zoomed and tinted, blended under this one), so the lattice smears into recursion while things move. Keep it only if it reads and fits.
+- **Clean, not busy:** his FRACTAL note ("too busy and not clean") applies here too. Fewer, stronger echoes over many faint ones.
+- **The bar:** ~50 % mean by E's method. MIRROR with glow was 51.1 % on one run; B's lever is the car images out to ~70 m. A row with and without each added pass.
+- **Hand back:** rest and mid-turn pictures (the echoes need the car turning: a still of the turntable mid-turn, plus a short clip); the rows; what was tried and dropped.
+- **Falsifier, his:** if his look at it does not read as "the trailing feedback loop", the echoes are wrong (too few, too faint, or not following the motion).
+
+MONUMENT (O) and FRACTAL (A) are PARKED at his word; nothing is spent on them until he has seen this.
+E's measurement of all three (ordered 10:3x) is narrowed to MIRROR, after this pass.
