@@ -1,0 +1,69 @@
+heavy-run: waiting on an exclusive hold by 8bcb0f46 pid 37272 (O L329 race-mode bench: the world renders on the one GPU (hold against release), since 2026-12-12T07:01:12.108Z)
+[32m✔ rule 1 names a raw colour by file:line, and lets a token and a token's fallback through [90m(1.282ms)[39m[39m
+[32m✔ rule 2 names an unknown token and a property the page defines, and lets a named layout variable through [90m(0.2864ms)[39m[39m
+[32m✔ rule 3 names a size, a weight, a face or a corner off the builder's scales, and passes the builder's own [90m(0.5587ms)[39m[39m
+[32m✔ rule 4 names a rule that restyles a builder control, and lets a page lay one out [90m(0.572ms)[39m[39m
+[32m✔ rule 5 names a glow, a heavy shadow and a page's own focus mark, and passes the builder's small neutral shadow [90m(0.5363ms)[39m[39m
+[32m✔ the hub's style is read from all three places: a stylesheet, an HTML page's <style> and style="", and a script's style strings [90m(6.834ms)[39m[39m
+[32m✔ the builder's vocabulary is read: the shared tokens (lib/tokens.css, else index.html's :root) and every skin [90m(2.1202ms)[39m[39m
+[32m✔ one copy of the tokens: once lib/tokens.css exists, both pages link it and app/index.html defines none of its names itself [90m(1.1586ms)[39m[39m
+[32m✔ the hub: rule 1, no raw colour [90m(0.5209ms)[39m[39m
+[32m✔ the hub: rule 2, no token the builder does not have, and no property of its own but the layout ones [90m(2.2302ms)[39m[39m
+[32m✔ the hub: rule 3, no one-off size, weight, face or corner [90m(0.2914ms)[39m[39m
+[32m✔ the hub: rule 4, no restyled builder control [90m(0.9276ms)[39m[39m
+[32m✔ the hub: rule 5, no glow, and no focus mark but the builder's ring [90m(0.2312ms)[39m[39m
+[32m✔ row 1: the arrows sit either side of the car, on top where they are drawn, at 1400 x 860 and 900 x 600 in every session, with the welcome and without [90m(18679.8703ms)[39m[39m
+[32m✔ row 2: a click steps the choice as the arrow keys do: right the next car in the hub's order, left the one before, round at both ends; the list still picks [90m(1539.7341ms)[39m[39m
+[32m✔ row 3: with one car the arrows are off, and a click changes nothing [90m(1518.4821ms)[39m[39m
+[32m✔ row 4: the world: a click glides for GLIDE's one-slot time, not a cut, and the arrow keys glide the same way [90m(3250.9591ms)[39m[39m
+[32m✔ row 5: the world: a second click mid-glide retargets and nothing queues; under reduced motion a click cuts [90m(3033.9335ms)[39m[39m
+[32m✔ row 1: nothing is drawn at the centre, where the car sits: the world slot is empty and no panel reaches in, at 1400 x 860 and 900 x 600 in every session [90m(10189.1889ms)[39m[39m
+[32m✔ row 2: the placeholder world is full-bleed: its box is the whole Drive page, and a backdrop picture covers it [90m(3224.1055ms)[39m[39m
+[32m✔ row 3: the world fills its slot: the <t180-world> element in #drive-world has the slot's whole box when it is ready [90m(3221.2717ms)[39m[39m
+[32m✔ row 4: Content Manager not found is drawn before DRIVE, with a field for its path; a wrong path is refused in words, the right one ends the state [90m(3224.5654ms)[39m[39m
+[32m✔ row 5: the first run shows a welcome at the left, never at the centre, until Got it; a hub with a saved choice shows none [90m(5045.3805ms)[39m[39m
+[32m✔ row 6: the hub look's bundled faces load in the page: DRIVE is drawn in Barlow Condensed and the words in IBM Plex Sans (L320) [90m(1609.7091ms)[39m[39m
+[32m✔ the spec carries every kept control as launch.rs names it, at launch.rs's defaults, over the Home's choice [90m(7.7826ms)[39m[39m
+[32m✔ a practice with no length goes as 0 minutes (CM's untimed); a timed one as its minutes; other sessions keep the Home's [90m(0.5217ms)[39m[39m
+[32m✔ the temperatures top out at his ruled 36 and 60 °C (N1), in whole degrees; under 0 is 0 [90m(0.3598ms)[39m[39m
+[32m✔ fuel usage and tyre wear step by 0.01 inside launch.rs's 0-50 and 0-5 (F8) [90m(0.3606ms)[39m[39m
+[32m✔ a value that is not one leaves the field as it was: text, NaN, null, an empty field, a yes/no for a number, an unknown track state [90m(0.2725ms)[39m[39m
+[32m✔ the opponents' range: a weakest above the strongest pushes the strongest up, a strongest under the weakest pushes the weakest down (F7); both stay in 70-100 [90m(0.2566ms)[39m[39m
+[32m✔ the wind range moves together: a from above the to raises the to, a to under the from lowers the from [90m(0.8868ms)[39m[39m
+[32m✔ the grid shows each AI at the level launch.rs gives it: strongest first, down to the weakest, halves to even; one level when the ends meet [90m(0.4708ms)[39m[39m
+[32m✔ DRIVE sends the whole spec on the Home's one launch path, and the Home waits for its result [90m(0.372ms)[39m[39m
+[32m✔ the choices are kept: a new session reads them back; a saved value out of range comes back inside it [90m(0.5246ms)[39m[39m
+[32m✔ the four stats come from home_stats for the current choice, and an answer for an older choice is dropped [90m(0.4189ms)[39m[39m
+[32m✔ stats that cannot be read are said as such, never thrown: no command in this build, or no choice [90m(0.2719ms)[39m[39m
+[32m✔ his CM's air and road temperature become the defaults when the hub has none saved, read only and not saved as the hub's own [90m(0.2607ms)[39m[39m
+[32m✔ his CM's temperatures do not replace the hub's own, and a CM over the hub's tops comes in at the top [90m(0.211ms)[39m[39m
+[32m✔ his CM not read: no reader in this build, the command failing, or CM with no Quick Drive saved; the defaults stand and the reason is kept [90m(0.1842ms)[39m[39m
+[32m✔ a preset is the hub's own format and brings the whole choice back: car, track, session and every kept control [90m(1.4617ms)[39m[39m
+[32m✔ a preset naming a car or track not installed applies the rest and says what it skipped; a value out of range comes in clamped [90m(0.2686ms)[39m[39m
+[32m✔ what is not a preset is refused with its reason and changes nothing: another format, another version, not JSON, too big, not an object [90m(0.1991ms)[39m[39m
+[32m✔ presets are kept in the hub's list by name: the same name replaces, a nameless one is refused, delete removes; the list survives a restart [90m(0.3615ms)[39m[39m
+[32m✔ a preset's file has a name Windows takes and the preset's own text, which reads back [90m(0.3031ms)[39m[39m
+[32m✔ the session needs the Home and invoke, said by name [90m(0.3404ms)[39m[39m
+[32m✔ the Drive mode's files load only the app's own scripts and name no native command but the ones E and B wrote [90m(1.1836ms)[39m[39m
+[32m✔ the tabs: the world shows on Drive and is told it does not under Media and Settings, and shows again back on Drive [90m(1534.2108ms)[39m[39m
+[32m✔ the hub opened on another tab tells the world at once that it does not show [90m(995.9988ms)[39m[39m
+[32m✔ the Textures mode: entering it tells the world it does not show (the tab under it is still Drive), and ‹ HUB back shows it [90m(1136.7933ms)[39m[39m
+[32m✔ shown: start asks for one frame, and each frame asks for the next with the time since the last [90m(1.1457ms)[39m[39m
+[32m✔ covered: show(false) takes back the frame already asked for, and no frame is asked or drawn while hidden [90m(0.8389ms)[39m[39m
+[32m✔ back: show(true) asks for the next frame at once, and that frame moves the world by the time since the show, not by the pause [90m(0.1799ms)[39m[39m
+[32m✔ a frame time from before the show (the browser's frame already begun) is a step of 0, never negative [90m(0.1658ms)[39m[39m
+[32m✔ a slow frame moves the world MAX_DT at most, as before the pause existed [90m(0.1659ms)[39m[39m
+[32m✔ show(true) twice, or while a frame is already asked, asks no second frame and keeps the clock [90m(0.1217ms)[39m[39m
+[32m✔ hidden before the start (the page said so before the world loaded): no frame until it shows [90m(0.1921ms)[39m[39m
+[32m✔ not started: show(true) asks nothing; stop ends the loop, and a show after it asks nothing [90m(0.1548ms)[39m[39m
+[32m✔ an element taken out of the page (alive() false) ends the loop at its next frame, drawing nothing [90m(0.2437ms)[39m[39m
+[32m✔ a frame that throws ends the loop (as the world's own loop did): the error is not swallowed [90m(0.5781ms)[39m[39m
+[32m✔ the loop refuses what it needs and was not given, by name [90m(0.8185ms)[39m[39m
+[34mℹ tests 60[39m
+[34mℹ suites 0[39m
+[34mℹ pass 60[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 28499.548[39m

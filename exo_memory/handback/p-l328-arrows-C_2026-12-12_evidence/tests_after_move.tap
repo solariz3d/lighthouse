@@ -1,0 +1,33 @@
+heavy-run: waiting on an exclusive hold by a2122153 pid 4312 (E L327 GPU cost bench (lights): world renders on the one GPU, since 2026-12-12T07:05:07.683Z)
+[32m✔ rule 1 names a raw colour by file:line, and lets a token and a token's fallback through [90m(1.3973ms)[39m[39m
+[32m✔ rule 2 names an unknown token and a property the page defines, and lets a named layout variable through [90m(0.3165ms)[39m[39m
+[32m✔ rule 3 names a size, a weight, a face or a corner off the builder's scales, and passes the builder's own [90m(0.6005ms)[39m[39m
+[32m✔ rule 4 names a rule that restyles a builder control, and lets a page lay one out [90m(0.6232ms)[39m[39m
+[32m✔ rule 5 names a glow, a heavy shadow and a page's own focus mark, and passes the builder's small neutral shadow [90m(0.569ms)[39m[39m
+[32m✔ the hub's style is read from all three places: a stylesheet, an HTML page's <style> and style="", and a script's style strings [90m(7.944ms)[39m[39m
+[32m✔ the builder's vocabulary is read: the shared tokens (lib/tokens.css, else index.html's :root) and every skin [90m(2.7627ms)[39m[39m
+[32m✔ one copy of the tokens: once lib/tokens.css exists, both pages link it and app/index.html defines none of its names itself [90m(1.522ms)[39m[39m
+[32m✔ the hub: rule 1, no raw colour [90m(0.6038ms)[39m[39m
+[32m✔ the hub: rule 2, no token the builder does not have, and no property of its own but the layout ones [90m(2.4744ms)[39m[39m
+[32m✔ the hub: rule 3, no one-off size, weight, face or corner [90m(0.2952ms)[39m[39m
+[32m✔ the hub: rule 4, no restyled builder control [90m(0.8631ms)[39m[39m
+[32m✔ the hub: rule 5, no glow, and no focus mark but the builder's ring [90m(0.3316ms)[39m[39m
+[32m✔ row 1: the arrows sit either side of the car, on top where they are drawn, at 1400 x 860 and 900 x 600 in every session, with the welcome and without [90m(18740.0474ms)[39m[39m
+[32m✔ row 2: a click steps the choice as the arrow keys do: right the next car in the hub's order, left the one before, round at both ends; the list still picks [90m(1531.1575ms)[39m[39m
+[32m✔ row 3: with one car the arrows are off, and a click changes nothing [90m(1513.6794ms)[39m[39m
+[32m✔ row 4: the world: a click glides for GLIDE's one-slot time, not a cut, and the arrow keys glide the same way [90m(2936.8418ms)[39m[39m
+[32m✔ row 5: the world: a second click mid-glide retargets and nothing queues; under reduced motion a click cuts [90m(3328.0738ms)[39m[39m
+[32m✔ row 1: nothing is drawn at the centre, where the car sits: the world slot is empty and no panel reaches in, at 1400 x 860 and 900 x 600 in every session [90m(10100.5575ms)[39m[39m
+[32m✔ row 2: the placeholder world is full-bleed: its box is the whole Drive page, and a backdrop picture covers it [90m(3222.8169ms)[39m[39m
+[32m✔ row 3: the world fills its slot: the <t180-world> element in #drive-world has the slot's whole box when it is ready [90m(3229.8244ms)[39m[39m
+[32m✔ row 4: Content Manager not found is drawn before DRIVE, with a field for its path; a wrong path is refused in words, the right one ends the state [90m(3209.6761ms)[39m[39m
+[32m✔ row 5: the first run shows a welcome at the left, never at the centre, until Got it; a hub with a saved choice shows none [90m(5043.0677ms)[39m[39m
+[32m✔ row 6: the hub look's bundled faces load in the page: DRIVE is drawn in Barlow Condensed and the words in IBM Plex Sans (L320) [90m(1600.5888ms)[39m[39m
+[34mℹ tests 24[39m
+[34mℹ suites 0[39m
+[34mℹ pass 24[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 28902.4192[39m
