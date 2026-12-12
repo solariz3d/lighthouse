@@ -399,3 +399,5 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - This overrides the dark-void reading in E's L339 §4-§6 ("colour on black", "black, one hue, and gold") and the librarian's 02:47 wording ("the black void").
   - What stands: one place, a piece per car, one verb each, the flight, and the bar.
   - Open for A to find: what the invariants become in a field of light (the luminous void, the silk streaks, the floor), and how a car reads against a bright ground.
+- **2026-12-12 02:52 (L), his words:** "i think you should research trip reports of DMT and even high doses of acid to get an idea for the type of abstract design and vibe i want, mixed with the energy of racing and the love of the drive"
+  - Becomes L344 (P): first-person trip reports (DMT, high-dose LSD), read for visuals, motion, light and feeling, with the light-void reading of 02:51 first; plus racing's own altered state (flow, "the zone", drivers' first-person accounts), and how speed is seen (optic flow, streaks, the narrowing field). Each translated into a render technique with its cost class, for A's L337.
