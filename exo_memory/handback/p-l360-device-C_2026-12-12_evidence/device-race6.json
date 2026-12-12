@@ -1,0 +1,445 @@
+{
+ "label": "device-race6",
+ "mode": "race",
+ "tree": "C:\\consonance-scratch\\c-l360\\wt",
+ "switches": 6,
+ "rows": [
+  {
+   "at": "browser, blank page",
+   "gate": {
+    "gpu": 10,
+    "mem": 1779
+   },
+   "procMiB": 92.8,
+   "cardMiB": 1879,
+   "procAll": [
+    100.8,
+    92.8,
+    92.8
+   ],
+   "cardAll": [
+    1879,
+    1861,
+    1936
+   ],
+   "heapMiB": 0.4
+  },
+  {
+   "at": "one world (the open)",
+   "made": 1,
+   "world": {
+    "firstFrameMs": 2660.5,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    },
+    "sameDevice": true
+   },
+   "procMiB": 1942.2,
+   "cardMiB": 3787,
+   "procAll": [
+    1941.3,
+    1992.3,
+    1942.2
+   ],
+   "cardAll": [
+    3749,
+    3787,
+    3793
+   ],
+   "heapMiB": 21.4
+  },
+  {
+   "at": "one world, a garbage collection later",
+   "procMiB": 1877.3,
+   "cardMiB": 3669,
+   "procAll": [
+    1877.3,
+    1877.3,
+    1877.3
+   ],
+   "cardAll": [
+    3659,
+    3669,
+    3669
+   ],
+   "heapMiB": 16.5
+  },
+  {
+   "at": "after switch 1 (a race cycle)",
+   "made": 2,
+   "worlds": 1,
+   "old": {
+    "inPage": false,
+    "disposed": true,
+    "three": {
+     "textures": 0,
+     "geometries": 0
+    }
+   },
+   "world": {
+    "firstFrameMs": 893.1,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    },
+    "sameDevice": true
+   },
+   "procMiB": 1891,
+   "cardMiB": 3668,
+   "procAll": [
+    1891,
+    1891,
+    1891
+   ],
+   "cardAll": [
+    3683,
+    3668,
+    3668
+   ],
+   "heapMiB": 19.1
+  },
+  {
+   "at": "after switch 1, a garbage collection later",
+   "procMiB": 1891,
+   "cardMiB": 3673,
+   "procAll": [
+    1891,
+    1891,
+    1891
+   ],
+   "cardAll": [
+    3668,
+    3673,
+    3778
+   ],
+   "heapMiB": 18.8
+  },
+  {
+   "at": "after switch 2 (a race cycle)",
+   "made": 3,
+   "worlds": 1,
+   "old": {
+    "inPage": false,
+    "disposed": true,
+    "three": {
+     "textures": 0,
+     "geometries": 0
+    }
+   },
+   "world": {
+    "firstFrameMs": 1122,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    },
+    "sameDevice": true
+   },
+   "procMiB": 1905.9,
+   "cardMiB": 5600,
+   "procAll": [
+    1914.4,
+    1905.9,
+    1905.9
+   ],
+   "cardAll": [
+    5600,
+    5575,
+    5665
+   ],
+   "heapMiB": 24.7
+  },
+  {
+   "at": "after switch 2, a garbage collection later",
+   "procMiB": 1905.9,
+   "cardMiB": 5830,
+   "procAll": [
+    1905.9,
+    1905.9,
+    1905.9
+   ],
+   "cardAll": [
+    5653,
+    5830,
+    5860
+   ],
+   "heapMiB": 20.2
+  },
+  {
+   "at": "after switch 3 (a race cycle)",
+   "made": 4,
+   "worlds": 1,
+   "old": {
+    "inPage": false,
+    "disposed": true,
+    "three": {
+     "textures": 0,
+     "geometries": 0
+    }
+   },
+   "world": {
+    "firstFrameMs": 1106.5,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    },
+    "sameDevice": true
+   },
+   "procMiB": 1917.2,
+   "cardMiB": 5797,
+   "procAll": [
+    1929.7,
+    1917.2,
+    1917.2
+   ],
+   "cardAll": [
+    5810,
+    5797,
+    5787
+   ],
+   "heapMiB": 19.9
+  },
+  {
+   "at": "after switch 3, a garbage collection later",
+   "procMiB": 1917.2,
+   "cardMiB": 3860,
+   "procAll": [
+    1917.2,
+    1917.2,
+    1917.2
+   ],
+   "cardAll": [
+    3862,
+    3860,
+    3843
+   ],
+   "heapMiB": 22.4
+  },
+  {
+   "at": "after switch 4 (a race cycle)",
+   "made": 5,
+   "worlds": 1,
+   "old": {
+    "inPage": false,
+    "disposed": true,
+    "three": {
+     "textures": 0,
+     "geometries": 0
+    }
+   },
+   "world": {
+    "firstFrameMs": 829.1,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    },
+    "sameDevice": true
+   },
+   "procMiB": 1928.4,
+   "cardMiB": 3755,
+   "procAll": [
+    1928.4,
+    1928.4,
+    1928.4
+   ],
+   "cardAll": [
+    3818,
+    3755,
+    3755
+   ],
+   "heapMiB": 25.8
+  },
+  {
+   "at": "after switch 4, a garbage collection later",
+   "procMiB": 1928.4,
+   "cardMiB": 3827,
+   "procAll": [
+    1928.4,
+    1928.4,
+    1928.4
+   ],
+   "cardAll": [
+    3827,
+    3827,
+    3827
+   ],
+   "heapMiB": 24
+  },
+  {
+   "at": "after switch 5 (a race cycle)",
+   "made": 6,
+   "worlds": 1,
+   "old": {
+    "inPage": false,
+    "disposed": true,
+    "three": {
+     "textures": 0,
+     "geometries": 0
+    }
+   },
+   "world": {
+    "firstFrameMs": 822.9,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    },
+    "sameDevice": true
+   },
+   "procMiB": 1939.7,
+   "cardMiB": 3743,
+   "procAll": [
+    1939.7,
+    1939.7,
+    1939.7
+   ],
+   "cardAll": [
+    3779,
+    3734,
+    3743
+   ],
+   "heapMiB": 28.2
+  },
+  {
+   "at": "after switch 5, a garbage collection later",
+   "procMiB": 1939.7,
+   "cardMiB": 3780,
+   "procAll": [
+    1939.7,
+    1939.7,
+    1939.7
+   ],
+   "cardAll": [
+    3780,
+    3762,
+    3834
+   ],
+   "heapMiB": 26.8
+  },
+  {
+   "at": "after switch 6 (a race cycle)",
+   "made": 7,
+   "worlds": 1,
+   "old": {
+    "inPage": false,
+    "disposed": true,
+    "three": {
+     "textures": 0,
+     "geometries": 0
+    }
+   },
+   "world": {
+    "firstFrameMs": 929.4,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    },
+    "sameDevice": true
+   },
+   "procMiB": 1947,
+   "cardMiB": 3823,
+   "procAll": [
+    1947,
+    1947,
+    1947
+   ],
+   "cardAll": [
+    3823,
+    3823,
+    3823
+   ],
+   "heapMiB": 31.3
+  },
+  {
+   "at": "after switch 6, a garbage collection later",
+   "procMiB": 1947,
+   "cardMiB": 3833,
+   "procAll": [
+    1947,
+    1947,
+    1947
+   ],
+   "cardAll": [
+    3833,
+    3833,
+    3748
+   ],
+   "heapMiB": 28
+  },
+  {
+   "at": "the page gone (about:blank), a garbage collection later",
+   "procMiB": 201.5,
+   "cardMiB": 2034,
+   "procAll": [
+    201.5,
+    201.5,
+    201.5
+   ],
+   "cardAll": [
+    2097,
+    2034,
+    2024
+   ],
+   "heapMiB": 0.7
+  }
+ ],
+ "logs": [
+  "THREE.MeshPhysicalMaterial: The \"iridescenceThicknessRange\" property has been replaced by \"iridescenceThicknessMinimum\" and \"iridescenceThicknessMaximum\".",
+  "EXC SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.\n    at <anonymous>:16:3"
+ ]
+}

@@ -1,0 +1,793 @@
+{
+ "label": "device-switch12",
+ "mode": "dispose",
+ "tree": "C:\\consonance-scratch\\c-l360\\wt",
+ "switches": 12,
+ "rows": [
+  {
+   "at": "browser, blank page",
+   "gate": {
+    "gpu": 9,
+    "mem": 1844
+   },
+   "procMiB": 67.9,
+   "cardMiB": 1836,
+   "procAll": [
+    93.1,
+    67.9,
+    67.9
+   ],
+   "cardAll": [
+    1872,
+    1836,
+    1836
+   ],
+   "heapMiB": 0.4
+  },
+  {
+   "at": "one world (the open)",
+   "made": 1,
+   "world": {
+    "firstFrameMs": 2707.4,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    },
+    "sameDevice": true
+   },
+   "procMiB": 1949.2,
+   "cardMiB": 3820,
+   "procAll": [
+    1945.2,
+    1999.4,
+    1949.2
+   ],
+   "cardAll": [
+    3820,
+    3874,
+    3751
+   ],
+   "heapMiB": 22.2
+  },
+  {
+   "at": "one world, a garbage collection later",
+   "procMiB": 1881.3,
+   "cardMiB": 3747,
+   "procAll": [
+    1881.3,
+    1881.3,
+    1881.3
+   ],
+   "cardAll": [
+    3747,
+    3747,
+    3756
+   ],
+   "heapMiB": 16.8
+  },
+  {
+   "at": "after switch 1 (to the second id, drawn as the Showroom)",
+   "made": 2,
+   "worlds": 1,
+   "old": {
+    "inPage": false,
+    "disposed": true,
+    "three": {
+     "textures": 0,
+     "geometries": 0
+    }
+   },
+   "world": {
+    "firstFrameMs": 886.3,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    },
+    "sameDevice": true
+   },
+   "procMiB": 1966.1,
+   "cardMiB": 3809,
+   "procAll": [
+    1966.1,
+    1966.1,
+    1920.6
+   ],
+   "cardAll": [
+    3809,
+    3822,
+    3768
+   ],
+   "heapMiB": 17.1
+  },
+  {
+   "at": "after switch 1, a garbage collection later",
+   "procMiB": 1920.6,
+   "cardMiB": 3663,
+   "procAll": [
+    1920.6,
+    1920.6,
+    1920.6
+   ],
+   "cardAll": [
+    3663,
+    3663,
+    3727
+   ],
+   "heapMiB": 19.5
+  },
+  {
+   "at": "after switch 2 (to the Showroom)",
+   "made": 3,
+   "worlds": 1,
+   "old": {
+    "inPage": false,
+    "disposed": true,
+    "three": {
+     "textures": 0,
+     "geometries": 0
+    }
+   },
+   "world": {
+    "firstFrameMs": 921.3,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    },
+    "sameDevice": true
+   },
+   "procMiB": 2020.2,
+   "cardMiB": 3758,
+   "procAll": [
+    2020.2,
+    2020.2,
+    2020.2
+   ],
+   "cardAll": [
+    3831,
+    3758,
+    3758
+   ],
+   "heapMiB": 29
+  },
+  {
+   "at": "after switch 2, a garbage collection later",
+   "procMiB": 1959.7,
+   "cardMiB": 3770,
+   "procAll": [
+    1959.7,
+    1959.7,
+    1959.7
+   ],
+   "cardAll": [
+    3761,
+    3770,
+    3770
+   ],
+   "heapMiB": 20.9
+  },
+  {
+   "at": "after switch 3 (to the second id, drawn as the Showroom)",
+   "made": 4,
+   "worlds": 1,
+   "old": {
+    "inPage": false,
+    "disposed": true,
+    "three": {
+     "textures": 0,
+     "geometries": 0
+    }
+   },
+   "world": {
+    "firstFrameMs": 863.3,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    },
+    "sameDevice": true
+   },
+   "procMiB": 2059.5,
+   "cardMiB": 3848,
+   "procAll": [
+    2059.5,
+    2059.5,
+    2059.5
+   ],
+   "cardAll": [
+    3848,
+    3848,
+    3770
+   ],
+   "heapMiB": 33.4
+  },
+  {
+   "at": "after switch 3, a garbage collection later",
+   "procMiB": 1999,
+   "cardMiB": 3769,
+   "procAll": [
+    1999,
+    1999,
+    1999
+   ],
+   "cardAll": [
+    3705,
+    3769,
+    3769
+   ],
+   "heapMiB": 22.3
+  },
+  {
+   "at": "after switch 4 (to the Showroom)",
+   "made": 5,
+   "worlds": 1,
+   "old": {
+    "inPage": false,
+    "disposed": true,
+    "three": {
+     "textures": 0,
+     "geometries": 0
+    }
+   },
+   "world": {
+    "firstFrameMs": 926,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    },
+    "sameDevice": true
+   },
+   "procMiB": 2083.8,
+   "cardMiB": 3821,
+   "procAll": [
+    2083.8,
+    2083.8,
+    2098.8
+   ],
+   "cardAll": [
+    3758,
+    3821,
+    3845
+   ],
+   "heapMiB": 32.5
+  },
+  {
+   "at": "after switch 4, a garbage collection later",
+   "procMiB": 2038.3,
+   "cardMiB": 3766,
+   "procAll": [
+    2038.3,
+    2038.3,
+    2038.3
+   ],
+   "cardAll": [
+    3766,
+    3766,
+    3766
+   ],
+   "heapMiB": 24.9
+  },
+  {
+   "at": "after switch 5 (to the second id, drawn as the Showroom)",
+   "made": 6,
+   "worlds": 1,
+   "old": {
+    "inPage": false,
+    "disposed": true,
+    "three": {
+     "textures": 0,
+     "geometries": 0
+    }
+   },
+   "world": {
+    "firstFrameMs": 897.3,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    },
+    "sameDevice": true
+   },
+   "procMiB": 2138.2,
+   "cardMiB": 3842,
+   "procAll": [
+    2123.2,
+    2138.2,
+    2138.2
+   ],
+   "cardAll": [
+    3842,
+    3857,
+    3752
+   ],
+   "heapMiB": 35.9
+  },
+  {
+   "at": "after switch 5, a garbage collection later",
+   "procMiB": 2077.7,
+   "cardMiB": 3692,
+   "procAll": [
+    2077.7,
+    2077.7,
+    2077.7
+   ],
+   "cardAll": [
+    3686,
+    3692,
+    3692
+   ],
+   "heapMiB": 26.3
+  },
+  {
+   "at": "after switch 6 (to the Showroom)",
+   "made": 7,
+   "worlds": 1,
+   "old": {
+    "inPage": false,
+    "disposed": true,
+    "three": {
+     "textures": 0,
+     "geometries": 0
+    }
+   },
+   "world": {
+    "firstFrameMs": 877.5,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    },
+    "sameDevice": true
+   },
+   "procMiB": 2177.4,
+   "cardMiB": 3759,
+   "procAll": [
+    2177.4,
+    2177.4,
+    2177.4
+   ],
+   "cardAll": [
+    3824,
+    3759,
+    3759
+   ],
+   "heapMiB": 36.1
+  },
+  {
+   "at": "after switch 6, a garbage collection later",
+   "procMiB": 2116.9,
+   "cardMiB": 3773,
+   "procAll": [
+    2116.9,
+    2116.9,
+    2116.9
+   ],
+   "cardAll": [
+    3773,
+    3802,
+    3739
+   ],
+   "heapMiB": 28
+  },
+  {
+   "at": "after switch 7 (to the second id, drawn as the Showroom)",
+   "made": 8,
+   "worlds": 1,
+   "old": {
+    "inPage": false,
+    "disposed": true,
+    "three": {
+     "textures": 0,
+     "geometries": 0
+    }
+   },
+   "world": {
+    "firstFrameMs": 914.5,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    },
+    "sameDevice": true
+   },
+   "procMiB": 2216.7,
+   "cardMiB": 3858,
+   "procAll": [
+    2216.7,
+    2216.7,
+    2216.7
+   ],
+   "cardAll": [
+    3799,
+    3858,
+    3858
+   ],
+   "heapMiB": 44.2
+  },
+  {
+   "at": "after switch 7, a garbage collection later",
+   "procMiB": 2156.2,
+   "cardMiB": 3807,
+   "procAll": [
+    2156.2,
+    2156.2,
+    2156.2
+   ],
+   "cardAll": [
+    3807,
+    3807,
+    3807
+   ],
+   "heapMiB": 29.8
+  },
+  {
+   "at": "after switch 8 (to the Showroom)",
+   "made": 9,
+   "worlds": 1,
+   "old": {
+    "inPage": false,
+    "disposed": true,
+    "three": {
+     "textures": 0,
+     "geometries": 0
+    }
+   },
+   "world": {
+    "firstFrameMs": 1046.3,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    },
+    "sameDevice": true
+   },
+   "procMiB": 2256,
+   "cardMiB": 3865,
+   "procAll": [
+    2241,
+    2256,
+    2256
+   ],
+   "cardAll": [
+    3864,
+    3879,
+    3865
+   ],
+   "heapMiB": 37.5
+  },
+  {
+   "at": "after switch 8, a garbage collection later",
+   "procMiB": 2195.5,
+   "cardMiB": 3809,
+   "procAll": [
+    2195.5,
+    2195.5,
+    2195.5
+   ],
+   "cardAll": [
+    3809,
+    3805,
+    3814
+   ],
+   "heapMiB": 31.2
+  },
+  {
+   "at": "after switch 9 (to the second id, drawn as the Showroom)",
+   "made": 10,
+   "worlds": 1,
+   "old": {
+    "inPage": false,
+    "disposed": true,
+    "three": {
+     "textures": 0,
+     "geometries": 0
+    }
+   },
+   "world": {
+    "firstFrameMs": 929.2,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    },
+    "sameDevice": true
+   },
+   "procMiB": 2295.2,
+   "cardMiB": 3886,
+   "procAll": [
+    2295.2,
+    2295.2,
+    2295.2
+   ],
+   "cardAll": [
+    3890,
+    3872,
+    3886
+   ],
+   "heapMiB": 44
+  },
+  {
+   "at": "after switch 9, a garbage collection later",
+   "procMiB": 2234.7,
+   "cardMiB": 3811,
+   "procAll": [
+    2234.7,
+    2234.7,
+    2234.7
+   ],
+   "cardAll": [
+    3811,
+    3812,
+    3785
+   ],
+   "heapMiB": 34
+  },
+  {
+   "at": "after switch 10 (to the Showroom)",
+   "made": 11,
+   "worlds": 1,
+   "old": {
+    "inPage": false,
+    "disposed": true,
+    "three": {
+     "textures": 0,
+     "geometries": 0
+    }
+   },
+   "world": {
+    "firstFrameMs": 984.4,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    },
+    "sameDevice": true
+   },
+   "procMiB": 2334.5,
+   "cardMiB": 3853,
+   "procAll": [
+    2334.5,
+    2334.5,
+    2334.5
+   ],
+   "cardAll": [
+    3788,
+    3853,
+    3880
+   ],
+   "heapMiB": 40.8
+  },
+  {
+   "at": "after switch 10, a garbage collection later",
+   "procMiB": 2274,
+   "cardMiB": 3818,
+   "procAll": [
+    2274,
+    2274,
+    2274
+   ],
+   "cardAll": [
+    3838,
+    3818,
+    3718
+   ],
+   "heapMiB": 34.8
+  },
+  {
+   "at": "after switch 11 (to the second id, drawn as the Showroom)",
+   "made": 12,
+   "worlds": 1,
+   "old": {
+    "inPage": false,
+    "disposed": true,
+    "three": {
+     "textures": 0,
+     "geometries": 0
+    }
+   },
+   "world": {
+    "firstFrameMs": 856.2,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    },
+    "sameDevice": true
+   },
+   "procMiB": 2373.8,
+   "cardMiB": 3785,
+   "procAll": [
+    2358.8,
+    2373.8,
+    2373.8
+   ],
+   "cardAll": [
+    3781,
+    3785,
+    3785
+   ],
+   "heapMiB": 46.6
+  },
+  {
+   "at": "after switch 11, a garbage collection later",
+   "procMiB": 2313.3,
+   "cardMiB": 3729,
+   "procAll": [
+    2313.3,
+    2313.3,
+    2313.3
+   ],
+   "cardAll": [
+    3729,
+    3725,
+    3735
+   ],
+   "heapMiB": 37.2
+  },
+  {
+   "at": "after switch 12 (to the Showroom)",
+   "made": 13,
+   "worlds": 1,
+   "old": {
+    "inPage": false,
+    "disposed": true,
+    "three": {
+     "textures": 0,
+     "geometries": 0
+    }
+   },
+   "world": {
+    "firstFrameMs": 866.5,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    },
+    "sameDevice": true
+   },
+   "procMiB": 2352.5,
+   "cardMiB": 3742,
+   "procAll": [
+    2352.5,
+    2352.5,
+    2352.5
+   ],
+   "cardAll": [
+    3747,
+    3737,
+    3742
+   ],
+   "heapMiB": 34.4
+  },
+  {
+   "at": "after switch 12, a garbage collection later",
+   "procMiB": 2352.5,
+   "cardMiB": 3816,
+   "procAll": [
+    2352.5,
+    2352.5,
+    2352.5
+   ],
+   "cardAll": [
+    3816,
+    3816,
+    3756
+   ],
+   "heapMiB": 35.8
+  },
+  {
+   "at": "the page gone (about:blank), a garbage collection later",
+   "procMiB": 610.9,
+   "cardMiB": 2075,
+   "procAll": [
+    610.9,
+    610.9,
+    610.9
+   ],
+   "cardAll": [
+    2001,
+    2075,
+    2075
+   ],
+   "heapMiB": 0.8
+  }
+ ],
+ "logs": [
+  "THREE.MeshPhysicalMaterial: The \"iridescenceThicknessRange\" property has been replaced by \"iridescenceThicknessMinimum\" and \"iridescenceThicknessMaximum\".",
+  "EXC SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.\n    at <anonymous>:16:3"
+ ]
+}

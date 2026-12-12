@@ -1,0 +1,370 @@
+TAP version 13
+# Subtest: row 1: the arrows sit either side of the car, on top where they are drawn, at 1400 x 860 and 900 x 600 in every session, with the welcome and without
+ok 1 - row 1: the arrows sit either side of the car, on top where they are drawn, at 1400 x 860 and 900 x 600 in every session, with the welcome and without
+  ---
+  duration_ms: 19044.6956
+  type: 'test'
+  ...
+# Subtest: row 2: a click steps the choice as the arrow keys do: right the car before in the hub's order (standing to the right, row 6), left the one after, round at both ends; the list still picks
+ok 2 - row 2: a click steps the choice as the arrow keys do: right the car before in the hub's order (standing to the right, row 6), left the one after, round at both ends; the list still picks
+  ---
+  duration_ms: 1520.4403
+  type: 'test'
+  ...
+# Subtest: row 3: with one car the arrows are off, and a click changes nothing
+ok 3 - row 3: with one car the arrows are off, and a click changes nothing
+  ---
+  duration_ms: 1523.5744
+  type: 'test'
+  ...
+# Subtest: row 4: the world: a click glides for GLIDE's one-slot time, not a cut, and the arrow keys glide the same way
+ok 4 - row 4: the world: a click glides for GLIDE's one-slot time, not a cut, and the arrow keys glide the same way
+  ---
+  duration_ms: 2725.9469
+  type: 'test'
+  ...
+# Subtest: row 5: the world: a second click mid-glide retargets and nothing queues; under reduced motion a click cuts
+ok 5 - row 5: the world: a second click mid-glide retargets and nothing queues; under reduced motion a click cuts
+  ---
+  duration_ms: 2997.504
+  type: 'test'
+  ...
+# Subtest: row 6: the world: the right arrow and → bring the car standing to the right on screen, the left arrow and ← the one on the left
+ok 6 - row 6: the world: the right arrow and → bring the car standing to the right on screen, the left arrow and ← the one on the left
+  ---
+  duration_ms: 1553.7421
+  type: 'test'
+  ...
+# Subtest: row 1: nothing is drawn at the centre, where the car sits: the world slot is empty and no panel reaches in, at 1400 x 860 and 900 x 600 in every session
+ok 7 - row 1: nothing is drawn at the centre, where the car sits: the world slot is empty and no panel reaches in, at 1400 x 860 and 900 x 600 in every session
+  ---
+  duration_ms: 10001.3402
+  type: 'test'
+  ...
+# Subtest: row 2: the placeholder world is full-bleed: its box is the whole Drive page, and a backdrop picture covers it
+ok 8 - row 2: the placeholder world is full-bleed: its box is the whole Drive page, and a backdrop picture covers it
+  ---
+  duration_ms: 3230.028
+  type: 'test'
+  ...
+# Subtest: row 3: the world fills its slot: the <t180-world> element in \#drive-world has the slot's whole box when it is ready
+ok 9 - row 3: the world fills its slot: the <t180-world> element in \#drive-world has the slot's whole box when it is ready
+  ---
+  duration_ms: 3233.0217
+  type: 'test'
+  ...
+# Subtest: row 4: Content Manager not found is drawn before DRIVE, with a field for its path; a wrong path is refused in words, the right one ends the state
+ok 10 - row 4: Content Manager not found is drawn before DRIVE, with a field for its path; a wrong path is refused in words, the right one ends the state
+  ---
+  duration_ms: 3206.2826
+  type: 'test'
+  ...
+# Subtest: row 5: the first run shows a welcome at the left, never at the centre, until Got it; a hub with a saved choice shows none
+ok 11 - row 5: the first run shows a welcome at the left, never at the centre, until Got it; a hub with a saved choice shows none
+  ---
+  duration_ms: 5104.1346
+  type: 'test'
+  ...
+# Subtest: row 6: the hub look's bundled faces load in the page: DRIVE is drawn in Barlow Condensed and the words in IBM Plex Sans (L320)
+ok 12 - row 6: the hub look's bundled faces load in the page: DRIVE is drawn in Barlow Condensed and the words in IBM Plex Sans (L320)
+  ---
+  duration_ms: 1598.1064
+  type: 'test'
+  ...
+# Subtest: one window: the app declares the one window `main`, and it opens on the hub
+ok 13 - one window: the app declares the one window `main`, and it opens on the hub
+  ---
+  duration_ms: 2.7434
+  type: 'test'
+  ...
+# Subtest: the two pages name each other in the same window: the hub's Build goes to app/index.html, the HUB slab to app/home/index.html
+ok 14 - the two pages name each other in the same window: the hub's Build goes to app/index.html, the HUB slab to app/home/index.html
+  ---
+  duration_ms: 0.3479
+  type: 'test'
+  ...
+# Subtest: leaving the builder with nothing unsaved goes to the hub, after the builder's cleanup
+ok 15 - leaving the builder with nothing unsaved goes to the hub, after the builder's cleanup
+  ---
+  duration_ms: 0.3038
+  type: 'test'
+  ...
+# Subtest: unsaved work: Cancel stays put, and nothing is saved or cleaned up
+ok 16 - unsaved work: Cancel stays put, and nothing is saved or cleaned up
+  ---
+  duration_ms: 0.0744
+  type: 'test'
+  ...
+# Subtest: unsaved work: Save goes once saved, and stays when the save did not happen (no name yet) or failed
+ok 17 - unsaved work: Save goes once saved, and stays when the save did not happen (no name yet) or failed
+  ---
+  duration_ms: 1.2184
+  type: 'test'
+  ...
+# Subtest: unsaved work: Don't save goes, through the same cleanup the X runs (which keeps the autosave for recovery)
+ok 18 - unsaved work: Don't save goes, through the same cleanup the X runs (which keeps the autosave for recovery)
+  ---
+  duration_ms: 0.1271
+  type: 'test'
+  ...
+# Subtest: a question that cannot be asked goes, as the X does; a second press while the question is open is ignored
+ok 19 - a question that cannot be asked goes, as the X does; a second press while the question is open is ignored
+  ---
+  duration_ms: 0.1858
+  type: 'test'
+  ...
+# Subtest: the builder's menubar puts a HUB slab first in the bar, before the wordmark, when the page gives toHub, and its click runs it; with no toHub there is none
+ok 20 - the builder's menubar puts a HUB slab first in the bar, before the wordmark, when the page gives toHub, and its click runs it; with no toHub there is none
+  ---
+  duration_ms: 0.6372
+  type: 'test'
+  ...
+# Subtest: the builder's page builds toHub from nav.js over its own leaving question, its save and cleanup, and hands it to the menubar; the X keeps its closing question
+ok 21 - the builder's page builds toHub from nav.js over its own leaving question, its save and cleanup, and hands it to the menubar; the X keeps its closing question
+  ---
+  duration_ms: 0.9102
+  type: 'test'
+  ...
+# Subtest: the hub's page loads only the app's own files, with no inline script, and every file it names is there
+ok 22 - the hub's page loads only the app's own files, with no inline script, and every file it names is there
+  ---
+  duration_ms: 3.5215
+  type: 'test'
+  ...
+# Subtest: the hub wears every look the builder has, and both pages link the one copy of the tokens and controls, first, then their own rules, then the skins
+ok 23 - the hub wears every look the builder has, and both pages link the one copy of the tokens and controls, first, then their own rules, then the skins
+  ---
+  duration_ms: 1.82
+  type: 'test'
+  ...
+# Subtest: the builder's own <style> uses no var(--tex): the tile resolves only from app/lib and app/home
+ok 24 - the builder's own <style> uses no var(--tex): the tile resolves only from app/lib and app/home
+  ---
+  duration_ms: 2.3347
+  type: 'test'
+  ...
+# Subtest: the hub wears its own look unless a look is chosen by name: a chosen look as named, sigil none; Random, nothing saved or unreadable text the hub's
+ok 25 - the hub wears its own look unless a look is chosen by name: a chosen look as named, sigil none; Random, nothing saved or unreadable text the hub's
+  ---
+  duration_ms: 9.7059
+  type: 'test'
+  ...
+# Subtest: the world slot is one element with its own id (the world goes there), sized by the layout and never by its content, with no context menu on it
+ok 26 - the world slot is one element with its own id (the world goes there), sized by the layout and never by its content, with no context menu on it
+  ---
+  duration_ms: 1.9834
+  type: 'test'
+  ...
+# Subtest: the hub's Build tab opens the builder at once: no Build page and no button in between; Paint keeps its next panel (Textures is a mode since L321)
+ok 27 - the hub's Build tab opens the builder at once: no Build page and no button in between; Paint keeps its next panel (Textures is a mode since L321)
+  ---
+  duration_ms: 0.9122
+  type: 'test'
+  ...
+# Subtest: a world with no such name is refused at once by WORLD_CONNECT, nothing started, and the element can still connect
+ok 28 - a world with no such name is refused at once by WORLD_CONNECT, nothing started, and the element can still connect
+  ---
+  duration_ms: 408.1435
+  type: 'test'
+  ...
+# Subtest: a name on Object.prototype is not a world
+ok 29 - a name on Object.prototype is not a world
+  ---
+  duration_ms: 3.6677
+  type: 'test'
+  ...
+# Subtest: og is the world when none is named, and when it is named
+ok 30 - og is the world when none is named, and when it is named
+  ---
+  duration_ms: 1.8104
+  type: 'test'
+  ...
+# Subtest: row 1: two worlds one after the other draw with ONE device; the first one's dispose leaves it alive and usable
+ok 31 - row 1: two worlds one after the other draw with ONE device; the first one's dispose leaves it alive and usable
+  ---
+  duration_ms: 3342.6322
+  type: 'test'
+  ...
+# Subtest: row 2: a lost device is never handed out again: the next world asks for a new one and draws on it
+ok 32 - row 2: a lost device is never handed out again: the next world asks for a new one and draws on it
+  ---
+  duration_ms: 2022.2849
+  type: 'test'
+  ...
+# Subtest: row 3: with no WebGPU, pageDevice() is null and nothing is held
+ok 33 - row 3: with no WebGPU, pageDevice() is null and nothing is held
+  ---
+  duration_ms: 1426.431
+  type: 'test'
+  ...
+# Subtest: row 1: the light set is the 2 bars and the 2 blades; the 4 ring quads cast no light
+ok 34 - row 1: the light set is the 2 bars and the 2 blades; the 4 ring quads cast no light
+  ---
+  duration_ms: 2906.7025
+  type: 'test'
+  ...
+# Subtest: row 2: the set reaches only the lit slot: its car and its deck, and the floor; every other car, deck and fixture takes the sky alone
+ok 35 - row 2: the set reaches only the lit slot: its car and its deck, and the floor; every other car, deck and fixture takes the sky alone
+  ---
+  duration_ms: 1722.0124
+  type: 'test'
+  ...
+# Subtest: row 3: the set moves with the choice: after a glide only the new car and its deck take it; under reduced motion on the first frame
+ok 36 - row 3: the set moves with the choice: after a glide only the new car and its deck take it; under reduced motion on the first frame
+  ---
+  duration_ms: 3362.8176
+  type: 'test'
+  ...
+# Subtest: row 4: SSR is traced only where the frame mixes it in (the clearcoat's Fresnel): nothing elsewhere, and the turntable top still reflects
+ok 37 - row 4: SSR is traced only where the frame mixes it in (the clearcoat's Fresnel): nothing elsewhere, and the turntable top still reflects
+  ---
+  duration_ms: 1848.6307
+  type: 'test'
+  ...
+# Subtest: the tabs: the world shows on Drive and is told it does not under Media and Settings, and shows again back on Drive
+ok 38 - the tabs: the world shows on Drive and is told it does not under Media and Settings, and shows again back on Drive
+  ---
+  duration_ms: 1345.1969
+  type: 'test'
+  ...
+# Subtest: the hub opened on another tab tells the world at once that it does not show
+ok 39 - the hub opened on another tab tells the world at once that it does not show
+  ---
+  duration_ms: 999.6375
+  type: 'test'
+  ...
+# Subtest: the Textures mode: entering it tells the world it does not show (the tab under it is still Drive), and ‹ HUB back shows it
+ok 40 - the Textures mode: entering it tells the world it does not show (the tab under it is still Drive), and ‹ HUB back shows it
+  ---
+  duration_ms: 1124.5158
+  type: 'test'
+  ...
+# Subtest: row 1: the World row offers his three in his order; the Showroom is chosen and the other two are not built yet and cannot be chosen
+ok 41 - row 1: the World row offers his three in his order; the Showroom is chosen and the other two are not built yet and cannot be chosen
+  ---
+  duration_ms: 1329.981
+  type: 'test'
+  ...
+# Subtest: row 2: a switch disposes the world worn first, then creates the chosen one with its id, saved beside fx; and back again
+ok 42 - row 2: a switch disposes the world worn first, then creates the chosen one with its id, saved beside fx; and back again
+  ---
+  duration_ms: 1233.8323
+  type: 'test'
+  ...
+# Subtest: row 3: the switch's load is not covered over Settings; Drive opened while it runs is covered by the intro until it is done; a load done before Drive is not
+ok 43 - row 3: the switch's load is not covered over Settings; Drive opened while it runs is covered by the intro until it is done; a load done before Drive is not
+  ---
+  duration_ms: 8503.9615
+  type: 'test'
+  ...
+# Subtest: row 4: the open's intro plays over the hub's whole load (on 63535fb it never started: worldEl was not defined)
+ok 44 - row 4: the open's intro plays over the hub's whole load (on 63535fb it never started: worldEl was not defined)
+  ---
+  duration_ms: 999.1156
+  type: 'test'
+  ...
+# Subtest: row 5: a race out: the switch starts nothing while the world is released, and the race's end starts the chosen world
+ok 45 - row 5: a race out: the switch starts nothing while the world is released, and the race's end starts the chosen world
+  ---
+  duration_ms: 3330.0948
+  type: 'test'
+  ...
+# Subtest: row 6: a saved world that is not built opens the Showroom; the entry lists the built worlds and refuses another loudly
+ok 46 - row 6: a saved world that is not built opens the Showroom; the entry lists the built worlds and refuses another loudly
+  ---
+  duration_ms: 997.0678
+  type: 'test'
+  ...
+# Subtest: after a car change the old slot draws as dark as a slot never lit: no fixture of it is left on (the turntable rim, the floor ring, the pool)
+ok 47 - after a car change the old slot draws as dark as a slot never lit: no fixture of it is left on (the turntable rim, the floor ring, the pool)
+  ---
+  duration_ms: 5159.0769
+  type: 'test'
+  ...
+# Subtest: every car change fades the old slot out over LIGHT_OFF, the second and later ones too, not in one frame
+ok 48 - every car change fades the old slot out over LIGHT_OFF, the second and later ones too, not in one frame
+  ---
+  duration_ms: 1602.3018
+  type: 'test'
+  ...
+# Subtest: a new choice while the lights are going down or coming up never sends them back up: they go out from where they are
+ok 49 - a new choice while the lights are going down or coming up never sends them back up: they go out from where they are
+  ---
+  duration_ms: 1560.9057
+  type: 'test'
+  ...
+# Subtest: shown: start asks for one frame, and each frame asks for the next with the time since the last
+ok 50 - shown: start asks for one frame, and each frame asks for the next with the time since the last
+  ---
+  duration_ms: 1.1052
+  type: 'test'
+  ...
+# Subtest: covered: show(false) takes back the frame already asked for, and no frame is asked or drawn while hidden
+ok 51 - covered: show(false) takes back the frame already asked for, and no frame is asked or drawn while hidden
+  ---
+  duration_ms: 0.8617
+  type: 'test'
+  ...
+# Subtest: back: show(true) asks for the next frame at once, and that frame moves the world by the time since the show, not by the pause
+ok 52 - back: show(true) asks for the next frame at once, and that frame moves the world by the time since the show, not by the pause
+  ---
+  duration_ms: 0.1235
+  type: 'test'
+  ...
+# Subtest: a frame time from before the show (the browser's frame already begun) is a step of 0, never negative
+ok 53 - a frame time from before the show (the browser's frame already begun) is a step of 0, never negative
+  ---
+  duration_ms: 0.0908
+  type: 'test'
+  ...
+# Subtest: a slow frame moves the world MAX_DT at most, as before the pause existed
+ok 54 - a slow frame moves the world MAX_DT at most, as before the pause existed
+  ---
+  duration_ms: 0.0666
+  type: 'test'
+  ...
+# Subtest: show(true) twice, or while a frame is already asked, asks no second frame and keeps the clock
+ok 55 - show(true) twice, or while a frame is already asked, asks no second frame and keeps the clock
+  ---
+  duration_ms: 0.0551
+  type: 'test'
+  ...
+# Subtest: hidden before the start (the page said so before the world loaded): no frame until it shows
+ok 56 - hidden before the start (the page said so before the world loaded): no frame until it shows
+  ---
+  duration_ms: 0.0739
+  type: 'test'
+  ...
+# Subtest: not started: show(true) asks nothing; stop ends the loop, and a show after it asks nothing
+ok 57 - not started: show(true) asks nothing; stop ends the loop, and a show after it asks nothing
+  ---
+  duration_ms: 0.0596
+  type: 'test'
+  ...
+# Subtest: an element taken out of the page (alive() false) ends the loop at its next frame, drawing nothing
+ok 58 - an element taken out of the page (alive() false) ends the loop at its next frame, drawing nothing
+  ---
+  duration_ms: 0.0915
+  type: 'test'
+  ...
+# Subtest: a frame that throws ends the loop (as the world's own loop did): the error is not swallowed
+ok 59 - a frame that throws ends the loop (as the world's own loop did): the error is not swallowed
+  ---
+  duration_ms: 0.3477
+  type: 'test'
+  ...
+# Subtest: the loop refuses what it needs and was not given, by name
+ok 60 - the loop refuses what it needs and was not given, by name
+  ---
+  duration_ms: 0.4937
+  type: 'test'
+  ...
+1..60
+# tests 60
+# suites 0
+# pass 60
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 104977.5741
