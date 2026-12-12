@@ -424,3 +424,12 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - The KEEP: MIRROR's recursion, the lattice of corridors repeating the car outward. It is the closest of the three to his original Reflection Point.
   - His words for the feel: "the trailing feedback loop of recursive acid trip". The librarian's lean, unweighed: this points at true feedback (each frame carrying a trace of the last, the images trailing the car's motion a beat late), which A's L337 MIRROR had in its versions and B's build does not yet.
   - Open: whether this direction also pulls MONUMENT and FRACTAL toward it, or stays MIRROR's own. Not asked yet.
+- **2026-12-12 04:33 (L), his words, the references for MIRROR's feedback loop:** "they did the same thing in arcane season 2, when jayce touches the wild rune or whatever it was, also in spongebob the movie, when spongebob goes IN on the guitar solo, i will find a screen shot bc it is so viseral and gives me goosebumps how it is the recursion in my childhood movie"
+  - His screenshot is on his machine, NOT copied here (a film frame; mood only, as with Acceleracers): `C:\Users\zackn\OneDrive\Pictures\Screenshots\visual feedback recusion psychedelia.png`.
+  - What the frame shows, in words:
+    - the figure's past poses trail behind it in a long arc, each echo a beat older;
+    - each echo shifts hue with its age (warm near, cool far), and they fan and shrink as they go;
+    - a glowing aura sits around the present figure, with spirals and repeated shapes in the field behind.
+  - The translation for MIRROR (librarian's lean, unweighed): the car's echoes trail its motion a beat late, along the arc of its turn, hue-shifting and fading with age, with an aura on the present car.
+    - Cost classes: car echoes as geometry (A's L337 versions, already built and measured), and/or a screen-space feedback pass (the last frame, zoomed and tinted, blended under this one). The feedback pass is in the glow's class, a full-screen pass, unmeasured.
+  - Guard: the titles are references for mood only. No frames, characters or designs from them in the product.
