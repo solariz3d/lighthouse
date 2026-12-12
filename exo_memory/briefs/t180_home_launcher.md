@@ -437,3 +437,15 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - MONUMENT (O's loops and great road): rejected as built, "goofy ai vibe coded".
   - FRACTAL (A's spiral arcade): rejected as built, "too busy and not clean".
   - MIRROR goes on: its next pass (the trailing echoes, his 04:31 and 04:33) is the one he waits to see. MONUMENT and FRACTAL are PARKED; nothing is spent on them until he has seen MIRROR.
+- **2026-12-12 04:39 (L), his words, FRACTAL from his imprints:** "we could almost mimic the fractal theme with a real imprint design, i will send you some now to see an you can choose which one you love the most"
+  - Five of his images, left in place (not copied): `C:\Users\zackn\Downloads\12.webp`, `6.webp`, `5.webp`, `2.webp`, `7.webp`. In words:
+    - 12: a gold spiral core in a web of filaments with glowing nodes, on deep blue.
+    - 6: one vertical line of light splitting cool silver blooms (left) from warm gold blooms (right).
+    - 5: a crater ring of fractal cloud-coral around concentric gold rings, a beam of light falling into the centre, threads of light above, a horizon of cloud.
+    - 2: a symmetric bloom of curling wave crests over a sea, a pink-white heart.
+    - 7: a ring of gold lace and smoke curls around a glowing core.
+  - The librarian chose 5 (the reply, 04:4x): it is a PLACE. It has the gold tunnel already, rings drawing down to a light, plus a beam from above and a horizon to stand on. It is busy in detail but has one centre.
+  - Open:
+    - The imprints are dark-ground, and the Reflection Point is ruled LIGHT (02:51). Whether FRACTAL inverts into light or keeps its depth is his call.
+    - The card that bears on it is cards/essence-at-the-edge.md: the imprint's fringe dies if it is rendered crisp and resolved.
+    - FRACTAL stays PARKED until MIRROR is seen (04:36).
