@@ -468,3 +468,6 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - Kept: the travel, the drift, and the trail lying behind along the path ("looks good").
   - Out: the car's IMAGES in the lattice's mirrors (the copies down the corridors, from L349/L350). One car only, with its own trail, in the centre. The lattice and its streaming stay; that is the librarian's reading, to be checked against his next look.
   - The car B used is one he likes. B picked it, not the librarian.
+- **2026-12-12 07:24 (L), his pick for MIRROR's trail, from B's L357 A/B/C** (`b-l357\page\clip_360_ABC.mp4`): "i think C is the best?"
+  - MIRROR's design is chosen: one car travelling and drifting, its trail of echoes at 0.2, 0.6 and 1.2 s, feedback life 2.6 s with no zoom, and the near-camera echo fade (handback/p-l357-mirror5-B_2026-12-12.md). The green haze over the floor is accepted with C.
+  - By the 12-12 COMMITTEE amendment, a chosen design gets its one timing row now.
