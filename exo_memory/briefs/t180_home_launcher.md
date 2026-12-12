@@ -478,3 +478,7 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - The port waits on C's L360 (the switch residue) and on his answer: MIRROR as a whole World, or a per-car theme.
   - The Content Manager window branch, e-l355-cmbehind, waits on his live-run go.
   - Handoff: loop/handoff_lighthouse_2026-12-12-L.md.
+
+- **2026-12-12 14:33 (D), his:** "damn when did you add the actives to the list, good idea but just wondering when you figured that out on your own? Also, even better idea, since they are technically the same cars, just different config, we can combine them into one car in the hub, and then there is a sub drop down in the thing that lets you change it from active to normal."
+  - State, checked: nobody added them. His AC has 10 `*_t180_*_active` folders since 2026-09-25 00:43 (the mod pack's), and the hub's T-180 filter (L319, home.rs) takes any id with t180, so they were in the ring from its first day.
+  - Queued, his idea: one slot per car, pairing `<id>` with `<id>_active`; a sub dropdown switches active and normal. Not routed yet.
