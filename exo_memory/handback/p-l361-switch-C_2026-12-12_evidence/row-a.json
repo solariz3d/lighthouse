@@ -1,0 +1,226 @@
+{
+ "label": "l361-a",
+ "tree": "wt",
+ "summary": {
+  "row": "a",
+  "switches": 8,
+  "oneWorldMiB": 1890.7,
+  "residueMiB": [
+   -76.5,
+   -77.9,
+   -54.1,
+   -43,
+   -31.7,
+   -20.4,
+   -21.6,
+   2.1
+  ],
+  "perSwitchMiB": 11.2,
+  "introsPerSwitch": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "fxOn": false,
+  "logs": 1
+ },
+ "rows": [
+  {
+   "at": "idle gate",
+   "gate": {
+    "mem": 1556,
+    "gpu": 4
+   }
+  },
+  {
+   "at": "browser, blank page",
+   "procMiB": 169.5,
+   "cardMiB": 1745,
+   "heapMiB": 0.4
+  },
+  {
+   "at": "setup",
+   "row": "a",
+   "fxOn": false,
+   "worlds": 2,
+   "start": "og",
+   "other": "reflection",
+   "first": {
+    "stub": false,
+    "intros": 1,
+    "introOn": false,
+    "placeholder": "false"
+   }
+  },
+  {
+   "at": "one world (the open)",
+   "procMiB": 2029.7,
+   "cardMiB": 3663,
+   "heapMiB": 20.4
+  },
+  {
+   "at": "one world, a garbage collection later",
+   "procMiB": 2060.2,
+   "cardMiB": 3584,
+   "heapMiB": 15.6
+  },
+  {
+   "at": "switch 1 state",
+   "to": "reflection",
+   "intros": 1,
+   "worldNow": "reflection"
+  },
+  {
+   "at": "after switch 1",
+   "procMiB": 1983.7,
+   "cardMiB": 3586,
+   "heapMiB": 22.2
+  },
+  {
+   "at": "after switch 1, a garbage collection later",
+   "procMiB": 1983.7,
+   "cardMiB": 3352,
+   "heapMiB": 17.7
+  },
+  {
+   "at": "switch 2 state",
+   "to": "og",
+   "intros": 1,
+   "worldNow": "og"
+  },
+  {
+   "at": "after switch 2",
+   "procMiB": 1994.8,
+   "cardMiB": 3425,
+   "heapMiB": 31.3
+  },
+  {
+   "at": "after switch 2, a garbage collection later",
+   "procMiB": 1982.3,
+   "cardMiB": 3517,
+   "heapMiB": 19.5
+  },
+  {
+   "at": "switch 3 state",
+   "to": "reflection",
+   "intros": 1,
+   "worldNow": "reflection"
+  },
+  {
+   "at": "after switch 3",
+   "procMiB": 2018.5,
+   "cardMiB": 3547,
+   "heapMiB": 33.8
+  },
+  {
+   "at": "after switch 3, a garbage collection later",
+   "procMiB": 2006.1,
+   "cardMiB": 3803,
+   "heapMiB": 21.4
+  },
+  {
+   "at": "switch 4 state",
+   "to": "og",
+   "intros": 1,
+   "worldNow": "og"
+  },
+  {
+   "at": "after switch 4",
+   "procMiB": 2029.7,
+   "cardMiB": 3999,
+   "heapMiB": 31.6
+  },
+  {
+   "at": "after switch 4, a garbage collection later",
+   "procMiB": 2017.2,
+   "cardMiB": 3689,
+   "heapMiB": 23.3
+  },
+  {
+   "at": "switch 5 state",
+   "to": "reflection",
+   "intros": 1,
+   "worldNow": "reflection"
+  },
+  {
+   "at": "after switch 5",
+   "procMiB": 2028.5,
+   "cardMiB": 3792,
+   "heapMiB": 29.8
+  },
+  {
+   "at": "after switch 5, a garbage collection later",
+   "procMiB": 2028.5,
+   "cardMiB": 3648,
+   "heapMiB": 25
+  },
+  {
+   "at": "switch 6 state",
+   "to": "og",
+   "intros": 1,
+   "worldNow": "og"
+  },
+  {
+   "at": "after switch 6",
+   "procMiB": 2052.2,
+   "cardMiB": 3844,
+   "heapMiB": 28.5
+  },
+  {
+   "at": "after switch 6, a garbage collection later",
+   "procMiB": 2039.8,
+   "cardMiB": 3906,
+   "heapMiB": 26.7
+  },
+  {
+   "at": "switch 7 state",
+   "to": "reflection",
+   "intros": 1,
+   "worldNow": "reflection"
+  },
+  {
+   "at": "after switch 7",
+   "procMiB": 2051.1,
+   "cardMiB": 3720,
+   "heapMiB": 30.7
+  },
+  {
+   "at": "after switch 7, a garbage collection later",
+   "procMiB": 2038.6,
+   "cardMiB": 3568,
+   "heapMiB": 28.7
+  },
+  {
+   "at": "switch 8 state",
+   "to": "og",
+   "intros": 1,
+   "worldNow": "og"
+  },
+  {
+   "at": "after switch 8",
+   "procMiB": 2074.8,
+   "cardMiB": 3774,
+   "heapMiB": 35.3
+  },
+  {
+   "at": "after switch 8, a garbage collection later",
+   "procMiB": 2062.3,
+   "cardMiB": 3818,
+   "heapMiB": 30.9
+  },
+  {
+   "at": "the page gone (about:blank)",
+   "procMiB": 2128.6,
+   "cardMiB": 3807,
+   "heapMiB": 0.5
+  }
+ ],
+ "logs": [
+  "THREE.MeshPhysicalMaterial: The \"iridescenceThicknessRange\" property has been replaced by \"iridescenceThicknessMinimum\" and \"iridescenceThicknessMaximum\"."
+ ]
+}
