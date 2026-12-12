@@ -2620,3 +2620,9 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 - Evidence: install-pulse-machine.test.js 3/5 red on 91ad535c5, 5/5 green on e781a2562 (branch c-l361-pulse); the base and fixed `-Check` on D read-only, with settings.json sha256 unchanged.
 - Hand-back: `exo_memory/handback/p-l361-pulse-C_2026-12-12.md`
 - Falsifier: wrong if L's `-Check` after this branch lands reports userprompt_pulse.py or userprompt-submit.js as registered-not-declared or two-live.
+
+## L361 (2026-12-12): MIRROR's trail, dense and 10x further
+- Finding: 50 echoes out to 7.5 s, with the recursive trail at 16 s, cost nothing measurable on D. The idle frame p50 is 3.5 ms for train 8, the base and this alike. What actually cut the long trail was the near-camera fade, not R_CARS.
+- Evidence: c-l361-trail 51fdc5a1c; one timing session of three rows (p50 3.5/3.5/3.5, p95 5.1/5.0/5.1); stills c1 (old fade, run cut) and c2 (lifted, run visible) in C:\consonance-scratch\c-l361t\run\shots.
+- Hand-back: `exo_memory/handback/p-l361-trail-C_2026-12-12.md`
+- Falsifier: wrong if his installed hub on D drops below 144 Hz on this world with the trail on, where train 8 held it.
