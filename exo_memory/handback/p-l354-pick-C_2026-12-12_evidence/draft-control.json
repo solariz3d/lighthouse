@@ -1,0 +1,186 @@
+{
+ "label": "draft-control",
+ "mode": "nodispose",
+ "tree": "C:\\consonance-scratch\\c-l354\\draft",
+ "switches": 2,
+ "rows": [
+  {
+   "at": "browser, blank page",
+   "gate": {
+    "gpu": 8,
+    "mem": 1650
+   },
+   "procMiB": 64.1,
+   "cardMiB": 1709,
+   "procAll": [
+    89.9,
+    64.1,
+    64.1
+   ],
+   "cardAll": [
+    1735,
+    1709,
+    1699
+   ]
+  },
+  {
+   "at": "one world (the open)",
+   "made": 1,
+   "world": {
+    "firstFrameMs": 3157.3,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    }
+   },
+   "procMiB": 1942.2,
+   "cardMiB": 3586,
+   "procAll": [
+    1939.8,
+    1992.2,
+    1942.2
+   ],
+   "cardAll": [
+    3574,
+    3636,
+    3586
+   ]
+  },
+  {
+   "at": "one world, a garbage collection later",
+   "procMiB": 1877.1,
+   "cardMiB": 3521,
+   "procAll": [
+    1877.2,
+    1877.1,
+    1877.1
+   ],
+   "cardAll": [
+    3521,
+    3513,
+    3521
+   ]
+  },
+  {
+   "at": "after switch 1 (to the second id, drawn as the Showroom)",
+   "made": 2,
+   "worlds": 1,
+   "old": {
+    "inPage": false,
+    "disposed": false,
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    }
+   },
+   "world": {
+    "firstFrameMs": 1181,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    }
+   },
+   "procMiB": 3781.7,
+   "cardMiB": 5300,
+   "procAll": [
+    3781.7,
+    3781.7,
+    3781.7
+   ],
+   "cardAll": [
+    5305,
+    5300,
+    5290
+   ]
+  },
+  {
+   "at": "after switch 1, a garbage collection later",
+   "procMiB": 3721.2,
+   "cardMiB": 5234,
+   "procAll": [
+    3721.2,
+    3721.2,
+    3721.2
+   ],
+   "cardAll": [
+    5304,
+    5234,
+    5229
+   ]
+  },
+  {
+   "at": "after switch 2 (to the Showroom)",
+   "made": 3,
+   "worlds": 1,
+   "old": {
+    "inPage": false,
+    "disposed": false,
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    }
+   },
+   "world": {
+    "firstFrameMs": 853,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    }
+   },
+   "procMiB": 5625.6,
+   "cardMiB": 7112,
+   "procAll": [
+    5625.6,
+    5625.6,
+    5625.6
+   ],
+   "cardAll": [
+    7112,
+    7177,
+    7106
+   ]
+  },
+  {
+   "at": "after switch 2, a garbage collection later",
+   "procMiB": 5565.1,
+   "cardMiB": 7197,
+   "procAll": [
+    5565.1,
+    5565.1,
+    5565.1
+   ],
+   "cardAll": [
+    7041,
+    7197,
+    7319
+   ]
+  }
+ ],
+ "logs": [
+  "THREE.MeshPhysicalMaterial: The \"iridescenceThicknessRange\" property has been replaced by \"iridescenceThicknessMinimum\" and \"iridescenceThicknessMaximum\"."
+ ]
+}

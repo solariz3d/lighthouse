@@ -1,0 +1,670 @@
+TAP version 13
+# Subtest: a scan reads the cars and tracks, sorted by name, and picks the first of each with its first skin and layout
+ok 1 - a scan reads the cars and tracks, sorted by name, and picks the first of each with its first skin and layout
+  ---
+  duration_ms: 7.0878
+  type: 'test'
+  ...
+# Subtest: stepCar (L342): right is the car before in the order (it stands to the right on screen), left the one after, round at both ends; one car or a wrong side changes nothing
+ok 2 - stepCar (L342): right is the car before in the order (it stands to the right on screen), left the one after, round at both ends; one car or a wrong side changes nothing
+  ---
+  duration_ms: 0.4506
+  type: 'test'
+  ...
+# Subtest: no Assetto Corsa: DRIVE is blocked as ac_not_found and launch_race is never called
+ok 3 - no Assetto Corsa: DRIVE is blocked as ac_not_found and launch_race is never called
+  ---
+  duration_ms: 0.9412
+  type: 'test'
+  ...
+# Subtest: a scan command that is not there is an error state named no_native, not a throw
+ok 4 - a scan command that is not there is an error state named no_native, not a throw
+  ---
+  duration_ms: 0.2076
+  type: 'test'
+  ...
+# Subtest: AC found but no T-180 track: blocked as no_tracks
+ok 5 - AC found but no T-180 track: blocked as no_tracks
+  ---
+  duration_ms: 0.1443
+  type: 'test'
+  ...
+# Subtest: loose answers are read: no name falls back to the id, duplicates dropped, no layouts is one default layout, a non-data picture is dropped
+ok 6 - loose answers are read: no name falls back to the id, duplicates dropped, no layouts is one default layout, a non-data picture is dropped
+  ---
+  duration_ms: 0.2456
+  type: 'test'
+  ...
+# Subtest: the saved choice comes back where it still exists, and falls back to the first where it does not
+ok 7 - the saved choice comes back where it still exists, and falls back to the first where it does not
+  ---
+  duration_ms: 0.2401
+  type: 'test'
+  ...
+# Subtest: a choice is kept across starts through the store
+ok 8 - a choice is kept across starts through the store
+  ---
+  duration_ms: 0.3361
+  type: 'test'
+  ...
+# Subtest: the spec is B's RaceSpec: practice carries its minutes, a race its laps, AI and AI level, a hotlap neither; the weather always; unused numbers are left out, never null
+ok 9 - the spec is B's RaceSpec: practice carries its minutes, a race its laps, AI and AI level, a hotlap neither; the weather always; unused numbers are left out, never null
+  ---
+  duration_ms: 0.3105
+  type: 'test'
+  ...
+# Subtest: a track with one layout and a car with no skins send empty strings, as B reads them
+ok 10 - a track with one layout and a car with no skins send empty strings, as B reads them
+  ---
+  duration_ms: 0.1657
+  type: 'test'
+  ...
+# Subtest: the AI count is held under the layout's pit boxes less the player's, and comes down when a smaller layout is chosen
+ok 11 - the AI count is held under the layout's pit boxes less the player's, and comes down when a smaller layout is chosen
+  ---
+  duration_ms: 0.1244
+  type: 'test'
+  ...
+# Subtest: time of day snaps to five minutes inside 08:00 to 18:00; text that is not a time is ignored
+ok 12 - time of day snaps to five minutes inside 08:00 to 18:00; text that is not a time is ignored
+  ---
+  duration_ms: 0.0739
+  type: 'test'
+  ...
+# Subtest: DRIVE hands the spec to launch_race and waits; a second DRIVE while waiting calls nothing
+ok 13 - DRIVE hands the spec to launch_race and waits; a second DRIVE while waiting calls nothing
+  ---
+  duration_ms: 0.1314
+  type: 'test'
+  ...
+# Subtest: Content Manager not found is an error state with its kind (B answers { ok: false, kind, message }); an unknown kind keeps its own message
+ok 14 - Content Manager not found is an error state with its kind (B answers { ok: false, kind, message }); an unknown kind keeps its own message
+  ---
+  duration_ms: 0.268
+  type: 'test'
+  ...
+# Subtest: while waiting, a result that is not in yet keeps it waiting; a new result ends it and becomes the last result
+ok 15 - while waiting, a result that is not in yet keeps it waiting; a new result ends it and becomes the last result
+  ---
+  duration_ms: 0.3614
+  type: 'test'
+  ...
+# Subtest: the native side holding no race ends the wait as noresult; the race is never shown as still running
+ok 16 - the native side holding no race ends the wait as noresult; the race is never shown as still running
+  ---
+  duration_ms: 0.1348
+  type: 'test'
+  ...
+# Subtest: stop waiting ends the wait, and a read that comes back after it is not applied
+ok 17 - stop waiting ends the wait, and a read that comes back after it is not applied
+  ---
+  duration_ms: 0.1136
+  type: 'test'
+  ...
+# Subtest: a result is read loosely: the player's best clean lap, other cars and cut laps left out, varied extras ignored
+ok 18 - a result is read loosely: the player's best clean lap, other cars and cut laps left out, varied extras ignored
+  ---
+  duration_ms: 0.0782
+  type: 'test'
+  ...
+# Subtest: the racing FX run only when the system does not ask for reduced motion and the hub's switch is on
+ok 19 - the racing FX run only when the system does not ask for reduced motion and the hub's switch is on
+  ---
+  duration_ms: 0.038
+  type: 'test'
+  ...
+# Subtest: the car slot's still follows the skin, falls back to the car's, and the choice does not depend on it
+ok 20 - the car slot's still follows the skin, falls back to the car's, and the choice does not depend on it
+  ---
+  duration_ms: 0.1547
+  type: 'test'
+  ...
+# Subtest: every change reaches a subscriber; unsubscribing stops it
+ok 21 - every change reaches a subscriber; unsubscribing stops it
+  ---
+  duration_ms: 0.3064
+  type: 'test'
+  ...
+# Subtest: a result's track reads as the scan's names: track and layout, a bare track, or the text itself when nothing matches
+ok 22 - a result's track reads as the scan's names: track and layout, a bare track, or the text itself when nothing matches
+  ---
+  duration_ms: 0.1604
+  type: 'test'
+  ...
+# Subtest: the weather is one of AC's own, B's 3_clear by default; another id is refused; it is saved with the race
+ok 23 - the weather is one of AC's own, B's 3_clear by default; another id is refused; it is saved with the race
+  ---
+  duration_ms: 0.1677
+  type: 'test'
+  ...
+# Subtest: the AI level is 95 by default (launch.rs's), kept from 70 to 100, and saved; an older saved 60 reads as 70
+ok 24 - the AI level is 95 by default (launch.rs's), kept from 70 to 100, and saved; an older saved 60 reads as 70
+  ---
+  duration_ms: 0.1112
+  type: 'test'
+  ...
+# Subtest: drive(over) lays the Drive mode's fields over the spec and sends them on the one launch path; a non-object is refused
+ok 25 - drive(over) lays the Drive mode's fields over the spec and sends them on the one launch path; a non-object is refused
+  ---
+  duration_ms: 0.2118
+  type: 'test'
+  ...
+# Subtest: the grid is B's: the AI first, each AI <n> in the player's car with its skins in folder order in turn, the player last; none outside a race
+ok 26 - the grid is B's: the AI first, each AI <n> in the player's car with its skins in folder order in turn, the player last; none outside a race
+  ---
+  duration_ms: 0.2143
+  type: 'test'
+  ...
+# Subtest: home_image: a path home_scan gave is read once, with { path }, and its data: image kept; a refusal or a missing file is null with its words
+ok 27 - home_image: a path home_scan gave is read once, with { path }, and its data: image kept; a refusal or a missing file is null with its words
+  ---
+  duration_ms: 0.2482
+  type: 'test'
+  ...
+# Subtest: home_image keeps the newest 24 paths: the 25th read lets the oldest go, so it is read again when asked
+ok 28 - home_image keeps the newest 24 paths: the 25th read lets the oldest go, so it is read again when asked
+  ---
+  duration_ms: 0.2562
+  type: 'test'
+  ...
+# Subtest: home_image with no native side answers null, never a throw
+ok 29 - home_image with no native side answers null, never a throw
+  ---
+  duration_ms: 0.1435
+  type: 'test'
+  ...
+# Subtest: a track picked by default whose picture is blank gives way to the first track with a real one, which is saved
+ok 30 - a track picked by default whose picture is blank gives way to the first track with a real one, which is saved
+  ---
+  duration_ms: 0.3914
+  type: 'test'
+  ...
+# Subtest: a saved track is kept, blank or not: the walk is only for a track picked by default
+ok 31 - a saved track is kept, blank or not: the walk is only for a track picked by default
+  ---
+  duration_ms: 0.2082
+  type: 'test'
+  ...
+# Subtest: a track chosen by hand while the pictures are read wins; with no real picture anywhere the first stays
+ok 32 - a track chosen by hand while the pictures are read wins; with no real picture anywhere the first stays
+  ---
+  duration_ms: 0.2256
+  type: 'test'
+  ...
+# Subtest: a scan that says Content Manager was not found blocks DRIVE as cm_not_found, after AC and before the content; one that says nothing does not
+ok 33 - a scan that says Content Manager was not found blocks DRIVE as cm_not_found, after AC and before the content; one that says nothing does not
+  ---
+  duration_ms: 0.2315
+  type: 'test'
+  ...
+# Subtest: setCmPath hands the path to set_cm_path and rescans; a refusal comes back in its own words and nothing is rescanned
+ok 34 - setCmPath hands the path to set_cm_path and rescans; a refusal comes back in its own words and nothing is rescanned
+  ---
+  duration_ms: 0.267
+  type: 'test'
+  ...
+# Subtest: the first run is a hub with nothing saved: it says so until welcomed, and once welcomed (or once anything is saved) never again
+ok 35 - the first run is a hub with nothing saved: it says so until welcomed, and once welcomed (or once anything is saved) never again
+  ---
+  duration_ms: 0.1643
+  type: 'test'
+  ...
+# Subtest: the worlds are his three, in his order and with his names; with nothing saved the Showroom is worn and only it is built
+ok 36 - the worlds are his three, in his order and with his names; with nothing saved the Showroom is worn and only it is built
+  ---
+  duration_ms: 1.1796
+  type: 'test'
+  ...
+# Subtest: a world that is not built is refused by setWorld: nothing changes, nothing is saved, no listener is told
+ok 37 - a world that is not built is refused by setWorld: nothing changes, nothing is saved, no listener is told
+  ---
+  duration_ms: 0.237
+  type: 'test'
+  ...
+# Subtest: a built world is taken and saved beside fx, and the next opening wears it
+ok 38 - a built world is taken and saved beside fx, and the next opening wears it
+  ---
+  duration_ms: 0.1513
+  type: 'test'
+  ...
+# Subtest: a saved world that is not built here, or unknown, opens the Showroom; built must be a list of ids
+ok 39 - a saved world that is not built here, or unknown, opens the Showroom; built must be a list of ids
+  ---
+  duration_ms: 0.1842
+  type: 'test'
+  ...
+# Subtest: row 1: the arrows sit either side of the car, on top where they are drawn, at 1400 x 860 and 900 x 600 in every session, with the welcome and without
+ok 40 - row 1: the arrows sit either side of the car, on top where they are drawn, at 1400 x 860 and 900 x 600 in every session, with the welcome and without
+  ---
+  duration_ms: 18605.7018
+  type: 'test'
+  ...
+# Subtest: row 2: a click steps the choice as the arrow keys do: right the car before in the hub's order (standing to the right, row 6), left the one after, round at both ends; the list still picks
+ok 41 - row 2: a click steps the choice as the arrow keys do: right the car before in the hub's order (standing to the right, row 6), left the one after, round at both ends; the list still picks
+  ---
+  duration_ms: 1533.9313
+  type: 'test'
+  ...
+# Subtest: row 3: with one car the arrows are off, and a click changes nothing
+ok 42 - row 3: with one car the arrows are off, and a click changes nothing
+  ---
+  duration_ms: 1514.6622
+  type: 'test'
+  ...
+# Subtest: row 4: the world: a click glides for GLIDE's one-slot time, not a cut, and the arrow keys glide the same way
+ok 43 - row 4: the world: a click glides for GLIDE's one-slot time, not a cut, and the arrow keys glide the same way
+  ---
+  duration_ms: 2317.229
+  type: 'test'
+  ...
+# Subtest: row 5: the world: a second click mid-glide retargets and nothing queues; under reduced motion a click cuts
+ok 44 - row 5: the world: a second click mid-glide retargets and nothing queues; under reduced motion a click cuts
+  ---
+  duration_ms: 3059.1371
+  type: 'test'
+  ...
+# Subtest: row 6: the world: the right arrow and → bring the car standing to the right on screen, the left arrow and ← the one on the left
+ok 45 - row 6: the world: the right arrow and → bring the car standing to the right on screen, the left arrow and ← the one on the left
+  ---
+  duration_ms: 1512.4655
+  type: 'test'
+  ...
+# Subtest: the intro ends when the load is done, and not before
+ok 46 - the intro ends when the load is done, and not before
+  ---
+  duration_ms: 17.0143
+  type: 'test'
+  ...
+# Subtest: a load that never ends is not hidden: the intro ends at its cap
+ok 47 - a load that never ends is not hidden: the intro ends at its cap
+  ---
+  duration_ms: 44.8098
+  type: 'test'
+  ...
+# Subtest: the cap is a real bound by default: bounded, at most 20 s
+ok 48 - the cap is a real bound by default: bounded, at most 20 s
+  ---
+  duration_ms: 0.3094
+  type: 'test'
+  ...
+# Subtest: the minimum is the resolve and one full lap, so the name and a lap always play out
+ok 49 - the minimum is the resolve and one full lap, so the name and a lap always play out
+  ---
+  duration_ms: 0.1096
+  type: 'test'
+  ...
+# Subtest: a load done before the minimum is held until the minimum, then ends as loaded
+ok 50 - a load done before the minimum is held until the minimum, then ends as loaded
+  ---
+  duration_ms: 78.161
+  type: 'test'
+  ...
+# Subtest: a load done after the minimum ends it at once
+ok 51 - a load done after the minimum ends it at once
+  ---
+  duration_ms: 14.5856
+  type: 'test'
+  ...
+# Subtest: a load already done when the intro starts still shows nothing: it ends at once, under QUICK_MS, never held to the minimum
+ok 52 - a load already done when the intro starts still shows nothing: it ends at once, under QUICK_MS, never held to the minimum
+  ---
+  duration_ms: 0.3439
+  type: 'test'
+  ...
+# Subtest: a skip during the minimum ends it at once
+ok 53 - a skip during the minimum ends it at once
+  ---
+  duration_ms: 62.8257
+  type: 'test'
+  ...
+# Subtest: a failed load still ends it at once, minimum or not, with its error
+ok 54 - a failed load still ends it at once, minimum or not, with its error
+  ---
+  duration_ms: 0.8382
+  type: 'test'
+  ...
+# Subtest: the cap covers the whole load on a slow PC: at least SLOW_PC times the whole load measured on L, and above the minimum
+ok 55 - the cap covers the whole load on a slow PC: at least SLOW_PC times the whole load measured on L, and above the minimum
+  ---
+  duration_ms: 0.1899
+  type: 'test'
+  ...
+# Subtest: a minimum that is not a time of 0 or more is refused loudly
+ok 56 - a minimum that is not a time of 0 or more is refused loudly
+  ---
+  duration_ms: 0.8353
+  type: 'test'
+  ...
+# Subtest: whole() waits for the scan, the world ready, every car placed and the sharp set, not the world ready alone
+ok 57 - whole() waits for the scan, the world ready, every car placed and the sharp set, not the world ready alone
+  ---
+  duration_ms: 76.7077
+  type: 'test'
+  ...
+# Subtest: whole() fails at once when the world fails or the scan fails, so the intro ends and the placeholder shows
+ok 58 - whole() fails at once when the world fails or the scan fails, so the intro ends and the placeholder shows
+  ---
+  duration_ms: 0.6208
+  type: 'test'
+  ...
+# Subtest: whole() with no world element (the stub, or a world with no W) ends with the scan and the ready, and a rejected rest never holds it
+ok 59 - whole() with no world element (the stub, or a world with no W) ends with the scan and the ready, and a rejected rest never holds it
+  ---
+  duration_ms: 0.1205
+  type: 'test'
+  ...
+# Subtest: a load that fails ends the intro at once, with its error, before the cap
+ok 60 - a load that fails ends the intro at once, with its error, before the cap
+  ---
+  duration_ms: 0.1136
+  type: 'test'
+  ...
+# Subtest: a skip ends it at once, and nothing after changes how it ended
+ok 61 - a skip ends it at once, and nothing after changes how it ended
+  ---
+  duration_ms: 0.8877
+  type: 'test'
+  ...
+# Subtest: a load already done (a value, or a settled promise) ends it before the cap can fire
+ok 62 - a load already done (a value, or a settled promise) ends it before the cap can fire
+  ---
+  duration_ms: 0.3279
+  type: 'test'
+  ...
+# Subtest: a cap that is not a time above 0 is refused loudly, never read as no cap
+ok 63 - a cap that is not a time above 0 is refused loudly, never read as no cap
+  ---
+  duration_ms: 0.224
+  type: 'test'
+  ...
+# Subtest: the default cap timer is called as a browser calls setTimeout, so the cap fires in a page too
+ok 64 - the default cap timer is called as a browser calls setTimeout, so the cap fires in a page too
+  ---
+  duration_ms: 49.9818
+  type: 'test'
+  ...
+# Subtest: 1 loading with both pictures: the layout's preview and outline, read once each, with the car, the track and the session as sent
+ok 65 - 1 loading with both pictures: the layout's preview and outline, read once each, with the car, the track and the session as sent
+  ---
+  duration_ms: 9.7308
+  type: 'test'
+  ...
+# Subtest: 2 preview only: the outline stays empty, never filled with the preview
+ok 66 - 2 preview only: the outline stays empty, never filled with the preview
+  ---
+  duration_ms: 0.4493
+  type: 'test'
+  ...
+# Subtest: 3 outline only: the preview stays empty, never filled with the outline (the Home's layout picture falls back to it)
+ok 67 - 3 outline only: the preview stays empty, never filled with the outline (the Home's layout picture falls back to it)
+  ---
+  duration_ms: 0.3225
+  type: 'test'
+  ...
+# Subtest: 4 none: a track with no pictures, and one whose pictures home_image refuses, both give the empty state
+ok 68 - 4 none: a track with no pictures, and one whose pictures home_image refuses, both give the empty state
+  ---
+  duration_ms: 0.5295
+  type: 'test'
+  ...
+# Subtest: 5 a one-layout track (layout id ""): its own ui pictures, and no layout name repeated after the track's
+ok 69 - 5 a one-layout track (layout id ""): its own ui pictures, and no layout name repeated after the track's
+  ---
+  duration_ms: 1.4328
+  type: 'test'
+  ...
+# Subtest: 6 race ended -> hub: a result, no result and Stop waiting each close the screen, and say which
+ok 70 - 6 race ended -> hub: a result, no result and Stop waiting each close the screen, and say which
+  ---
+  duration_ms: 1.7148
+  type: 'test'
+  ...
+# Subtest: 7 opens only while a race is out; Back to the hub leaves it and the race keeps waiting
+ok 71 - 7 opens only while a race is out; Back to the hub leaves it and the race keeps waiting
+  ---
+  duration_ms: 0.6243
+  type: 'test'
+  ...
+# Subtest: 8 a picture read that answers after the screen closed does not paint
+ok 72 - 8 a picture read that answers after the screen closed does not paint
+  ---
+  duration_ms: 3.1747
+  type: 'test'
+  ...
+# Subtest: 9 race mode: the world draws on Drive with nothing over it, and never while the race is out; it comes back when the launch stops waiting
+ok 73 - 9 race mode: the world draws on Drive with nothing over it, and never while the race is out; it comes back when the launch stops waiting
+  ---
+  duration_ms: 0.3796
+  type: 'test'
+  ...
+# Subtest: 10 the world is released only once the loading screen covers the stage: never under the start lights or the wipe (with the FX); at waiting without them
+ok 74 - 10 the world is released only once the loading screen covers the stage: never under the start lights or the wipe (with the FX); at waiting without them
+  ---
+  duration_ms: 0.3174
+  type: 'test'
+  ...
+# Subtest: 11 the race's end brings the world back once, covered or not; the next race releases it again only once covered
+ok 75 - 11 the race's end brings the world back once, covered or not; the next race releases it again only once covered
+  ---
+  duration_ms: 0.4832
+  type: 'test'
+  ...
+# Subtest: 12 the world draws under the start lights and the hand-over until it is released, and not after
+ok 76 - 12 the world draws under the start lights and the hand-over until it is released, and not after
+  ---
+  duration_ms: 0.1174
+  type: 'test'
+  ...
+# Subtest: 13 the way back: the screen stays up after the race ends until the new world's first frame, then closes and says why
+ok 77 - 13 the way back: the screen stays up after the race ends until the new world's first frame, then closes and says why
+  ---
+  duration_ms: 7.9987
+  type: 'test'
+  ...
+# Subtest: 14 a hold that fails still closes the screen, one that never answers closes at the cap, and Back during the hold closes it at once
+ok 78 - 14 a hold that fails still closes the screen, one that never answers closes at the cap, and Back during the hold closes it at once
+  ---
+  duration_ms: 125.2501
+  type: 'test'
+  ...
+# Subtest: row 1: every slider shows the value its file holds, off CM's tick grid too (Saturation 110 is not shown as 108)
+ok 79 - row 1: every slider shows the value its file holds, off CM's tick grid too (Saturation 110 is not shown as 108)
+  ---
+  duration_ms: 1096.529
+  type: 'test'
+  ...
+# Subtest: one window: the app declares the one window `main`, and it opens on the hub
+ok 80 - one window: the app declares the one window `main`, and it opens on the hub
+  ---
+  duration_ms: 2.3761
+  type: 'test'
+  ...
+# Subtest: the two pages name each other in the same window: the hub's Build goes to app/index.html, the HUB slab to app/home/index.html
+ok 81 - the two pages name each other in the same window: the hub's Build goes to app/index.html, the HUB slab to app/home/index.html
+  ---
+  duration_ms: 0.3121
+  type: 'test'
+  ...
+# Subtest: leaving the builder with nothing unsaved goes to the hub, after the builder's cleanup
+ok 82 - leaving the builder with nothing unsaved goes to the hub, after the builder's cleanup
+  ---
+  duration_ms: 0.3364
+  type: 'test'
+  ...
+# Subtest: unsaved work: Cancel stays put, and nothing is saved or cleaned up
+ok 83 - unsaved work: Cancel stays put, and nothing is saved or cleaned up
+  ---
+  duration_ms: 0.1528
+  type: 'test'
+  ...
+# Subtest: unsaved work: Save goes once saved, and stays when the save did not happen (no name yet) or failed
+ok 84 - unsaved work: Save goes once saved, and stays when the save did not happen (no name yet) or failed
+  ---
+  duration_ms: 0.2666
+  type: 'test'
+  ...
+# Subtest: unsaved work: Don't save goes, through the same cleanup the X runs (which keeps the autosave for recovery)
+ok 85 - unsaved work: Don't save goes, through the same cleanup the X runs (which keeps the autosave for recovery)
+  ---
+  duration_ms: 0.1142
+  type: 'test'
+  ...
+# Subtest: a question that cannot be asked goes, as the X does; a second press while the question is open is ignored
+ok 86 - a question that cannot be asked goes, as the X does; a second press while the question is open is ignored
+  ---
+  duration_ms: 0.2008
+  type: 'test'
+  ...
+# Subtest: the builder's menubar puts a HUB slab first in the bar, before the wordmark, when the page gives toHub, and its click runs it; with no toHub there is none
+ok 87 - the builder's menubar puts a HUB slab first in the bar, before the wordmark, when the page gives toHub, and its click runs it; with no toHub there is none
+  ---
+  duration_ms: 0.5872
+  type: 'test'
+  ...
+# Subtest: the builder's page builds toHub from nav.js over its own leaving question, its save and cleanup, and hands it to the menubar; the X keeps its closing question
+ok 88 - the builder's page builds toHub from nav.js over its own leaving question, its save and cleanup, and hands it to the menubar; the X keeps its closing question
+  ---
+  duration_ms: 0.9106
+  type: 'test'
+  ...
+# Subtest: the hub's page loads only the app's own files, with no inline script, and every file it names is there
+ok 89 - the hub's page loads only the app's own files, with no inline script, and every file it names is there
+  ---
+  duration_ms: 3.255
+  type: 'test'
+  ...
+# Subtest: the hub wears every look the builder has, and both pages link the one copy of the tokens and controls, first, then their own rules, then the skins
+ok 90 - the hub wears every look the builder has, and both pages link the one copy of the tokens and controls, first, then their own rules, then the skins
+  ---
+  duration_ms: 1.5683
+  type: 'test'
+  ...
+# Subtest: the builder's own <style> uses no var(--tex): the tile resolves only from app/lib and app/home
+ok 91 - the builder's own <style> uses no var(--tex): the tile resolves only from app/lib and app/home
+  ---
+  duration_ms: 1.1243
+  type: 'test'
+  ...
+# Subtest: the hub wears its own look unless a look is chosen by name: a chosen look as named, sigil none; Random, nothing saved or unreadable text the hub's
+ok 92 - the hub wears its own look unless a look is chosen by name: a chosen look as named, sigil none; Random, nothing saved or unreadable text the hub's
+  ---
+  duration_ms: 9.9457
+  type: 'test'
+  ...
+# Subtest: the world slot is one element with its own id (the world goes there), sized by the layout and never by its content, with no context menu on it
+ok 93 - the world slot is one element with its own id (the world goes there), sized by the layout and never by its content, with no context menu on it
+  ---
+  duration_ms: 1.6513
+  type: 'test'
+  ...
+# Subtest: the hub's Build tab opens the builder at once: no Build page and no button in between; Paint keeps its next panel (Textures is a mode since L321)
+ok 94 - the hub's Build tab opens the builder at once: no Build page and no button in between; Paint keeps its next panel (Textures is a mode since L321)
+  ---
+  duration_ms: 1.1886
+  type: 'test'
+  ...
+# Subtest: row 1: the light set is the 2 bars and the 2 blades; the 4 ring quads cast no light
+ok 95 - row 1: the light set is the 2 bars and the 2 blades; the 4 ring quads cast no light
+  ---
+  duration_ms: 2930.4528
+  type: 'test'
+  ...
+# Subtest: row 2: the set reaches only the lit slot: its car and its deck, and the floor; every other car, deck and fixture takes the sky alone
+ok 96 - row 2: the set reaches only the lit slot: its car and its deck, and the floor; every other car, deck and fixture takes the sky alone
+  ---
+  duration_ms: 1680.7771
+  type: 'test'
+  ...
+# Subtest: row 3: the set moves with the choice: after a glide only the new car and its deck take it; under reduced motion on the first frame
+ok 97 - row 3: the set moves with the choice: after a glide only the new car and its deck take it; under reduced motion on the first frame
+  ---
+  duration_ms: 3507.828
+  type: 'test'
+  ...
+# Subtest: row 4: SSR is traced only where the frame mixes it in (the clearcoat's Fresnel): nothing elsewhere, and the turntable top still reflects
+ok 98 - row 4: SSR is traced only where the frame mixes it in (the clearcoat's Fresnel): nothing elsewhere, and the turntable top still reflects
+  ---
+  duration_ms: 1765.9309
+  type: 'test'
+  ...
+# Subtest: the tabs: the world shows on Drive and is told it does not under Media and Settings, and shows again back on Drive
+ok 99 - the tabs: the world shows on Drive and is told it does not under Media and Settings, and shows again back on Drive
+  ---
+  duration_ms: 1378.5384
+  type: 'test'
+  ...
+# Subtest: the hub opened on another tab tells the world at once that it does not show
+ok 100 - the hub opened on another tab tells the world at once that it does not show
+  ---
+  duration_ms: 996.3483
+  type: 'test'
+  ...
+# Subtest: the Textures mode: entering it tells the world it does not show (the tab under it is still Drive), and ‹ HUB back shows it
+ok 101 - the Textures mode: entering it tells the world it does not show (the tab under it is still Drive), and ‹ HUB back shows it
+  ---
+  duration_ms: 1127.806
+  type: 'test'
+  ...
+# Subtest: row 1: the World row offers his three in his order; the Showroom is chosen and the other two are not built yet and cannot be chosen
+ok 102 - row 1: the World row offers his three in his order; the Showroom is chosen and the other two are not built yet and cannot be chosen
+  ---
+  duration_ms: 2274.8687
+  type: 'test'
+  ...
+# Subtest: row 2: a switch disposes the world worn first, then creates the chosen one with its id, saved beside fx; and back again
+ok 103 - row 2: a switch disposes the world worn first, then creates the chosen one with its id, saved beside fx; and back again
+  ---
+  duration_ms: 1013.2803
+  type: 'test'
+  ...
+# Subtest: row 3: the switch's load is not covered over Settings; Drive opened while it runs is covered by the intro until it is done; a load done before Drive is not
+ok 104 - row 3: the switch's load is not covered over Settings; Drive opened while it runs is covered by the intro until it is done; a load done before Drive is not
+  ---
+  duration_ms: 8508.9854
+  type: 'test'
+  ...
+# Subtest: row 4: the open's intro plays over the hub's whole load (on 63535fb it never started: worldEl was not defined)
+ok 105 - row 4: the open's intro plays over the hub's whole load (on 63535fb it never started: worldEl was not defined)
+  ---
+  duration_ms: 993.7256
+  type: 'test'
+  ...
+# Subtest: row 5: a race out: the switch starts nothing while the world is released, and the race's end starts the chosen world
+ok 106 - row 5: a race out: the switch starts nothing while the world is released, and the race's end starts the chosen world
+  ---
+  duration_ms: 3330.4092
+  type: 'test'
+  ...
+# Subtest: row 6: a saved world that is not built opens the Showroom; the entry lists the built worlds and refuses another loudly
+ok 107 - row 6: a saved world that is not built opens the Showroom; the entry lists the built worlds and refuses another loudly
+  ---
+  duration_ms: 999.2897
+  type: 'test'
+  ...
+# Subtest: after a car change the old slot draws as dark as a slot never lit: no fixture of it is left on (the turntable rim, the floor ring, the pool)
+ok 108 - after a car change the old slot draws as dark as a slot never lit: no fixture of it is left on (the turntable rim, the floor ring, the pool)
+  ---
+  duration_ms: 4784.5655
+  type: 'test'
+  ...
+# Subtest: every car change fades the old slot out over LIGHT_OFF, the second and later ones too, not in one frame
+ok 109 - every car change fades the old slot out over LIGHT_OFF, the second and later ones too, not in one frame
+  ---
+  duration_ms: 1801.1293
+  type: 'test'
+  ...
+# Subtest: a new choice while the lights are going down or coming up never sends them back up: they go out from where they are
+ok 110 - a new choice while the lights are going down or coming up never sends them back up: they go out from where they are
+  ---
+  duration_ms: 1788.6341
+  type: 'test'
+  ...
+1..110
+# tests 110
+# suites 0
+# pass 110
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 80154.9737

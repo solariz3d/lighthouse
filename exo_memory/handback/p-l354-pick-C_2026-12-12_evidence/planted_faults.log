@@ -1,0 +1,12 @@
+CAUGHT  the world worn is not disposed  (pass 5, fail 1)  ✖ row 2: a switch disposes the world worn first, then creates the chosen one with its id, 
+CAUGHT  dispose after the new world is made  (pass 5, fail 1)  ✖ row 2: a switch disposes the world worn first, then creates the chosen one with its id, 
+CAUGHT  the choice not handed to create  (pass 2, fail 4)  ✖ row 1: the World row offers his three in his order; the Showroom is chosen and the other | ✖ row 2: a switch disposes the world worn first, then creates the chosen one with its id,  | ✖ row 5: a race out: the switch starts nothing while the world is released, and the race's
+CAUGHT  a world not built is choosable in the row  (pass 5, fail 1)  ✖ row 1: the World row offers his three in his order; the Showroom is chosen and the other
+CAUGHT  setWorld takes any listed world  (pass 39, fail 6)  ✖ the worlds are his three, in his order and with his names; with nothing saved the Showro | ✖ a world that is not built is refused by setWorld: nothing changes, nothing is saved, no  | ✖ a built world is taken and saved beside fx, and the next opening wears it (0.3023ms)
+CAUGHT  the world not saved  (pass 43, fail 2)  ✖ a built world is taken and saved beside fx, and the next opening wears it (0.5811ms) | ✖ row 2: a switch disposes the world worn first, then creates the chosen one with its id, 
+CAUGHT  no cover for the switch  (pass 5, fail 1)  ✖ row 3: the switch's load is not covered over Settings; Drive opened while it runs is cov
+CAUGHT  the cover over Settings too  (pass 5, fail 1)  ✖ row 3: the switch's load is not covered over Settings; Drive opened while it runs is cov
+CAUGHT  a switch while the race has the world released  (pass 5, fail 1)  ✖ row 5: a race out: the switch starts nothing while the world is released, and the race's
+CAUGHT  the open's intro back on worldEl  (pass 5, fail 1)  ✖ row 4: the open's intro plays over the hub's whole load (on 63535fb it never started: wo
+CAUGHT  the entry takes a world not built  (pass 5, fail 1)  ✖ row 6: a saved world that is not built opens the Showroom; the entry lists the built wor
+caught 11 of 11

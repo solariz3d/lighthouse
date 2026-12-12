@@ -1,0 +1,202 @@
+{
+ "label": "branch-control",
+ "mode": "nodispose",
+ "tree": "C:\\consonance-scratch\\c-l354\\wt",
+ "switches": 2,
+ "rows": [
+  {
+   "at": "browser, blank page",
+   "gate": {
+    "gpu": 8,
+    "mem": 1860
+   },
+   "procMiB": 63.5,
+   "cardMiB": 1943,
+   "procAll": [
+    91.9,
+    63.5,
+    63.5
+   ],
+   "cardAll": [
+    1943,
+    1998,
+    1909
+   ]
+  },
+  {
+   "at": "one world (the open)",
+   "made": 1,
+   "world": {
+    "firstFrameMs": 2614.6,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    }
+   },
+   "procMiB": 1941.8,
+   "cardMiB": 3781,
+   "procAll": [
+    1930.2,
+    1941.8,
+    1946.3
+   ],
+   "cardAll": [
+    3770,
+    3837,
+    3781
+   ]
+  },
+  {
+   "at": "one world, a garbage collection later",
+   "procMiB": 1881.3,
+   "cardMiB": 3711,
+   "procAll": [
+    1881.3,
+    1881.3,
+    1881.3
+   ],
+   "cardAll": [
+    3722,
+    3711,
+    3711
+   ]
+  },
+  {
+   "at": "after switch 1 (to the second id, drawn as the Showroom)",
+   "made": 2,
+   "worlds": 1,
+   "old": {
+    "inPage": false,
+    "disposed": false,
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    }
+   },
+   "world": {
+    "firstFrameMs": 959.1,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    }
+   },
+   "procMiB": 3785.7,
+   "cardMiB": 5694,
+   "procAll": [
+    3785.7,
+    3785.7,
+    3785.7
+   ],
+   "cardAll": [
+    5594,
+    5694,
+    5694
+   ]
+  },
+  {
+   "at": "after switch 1, a garbage collection later",
+   "procMiB": 3725.2,
+   "cardMiB": 5625,
+   "procAll": [
+    3725.2,
+    3725.2,
+    3725.2
+   ],
+   "cardAll": [
+    5625,
+    5625,
+    5561
+   ]
+  },
+  {
+   "at": "after switch 2 (to the Showroom)",
+   "made": 3,
+   "worlds": 1,
+   "old": {
+    "inPage": false,
+    "disposed": false,
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    }
+   },
+   "world": {
+    "firstFrameMs": 915.4,
+    "slots": 7,
+    "loaded": 7,
+    "sharp": 3,
+    "texMB": 1038,
+    "geoMB": 39,
+    "decoded": 134,
+    "bc": true,
+    "backend": "webgpu",
+    "three": {
+     "textures": 138,
+     "geometries": 142
+    }
+   },
+   "procMiB": 5614.6,
+   "cardMiB": 7482,
+   "procAll": [
+    5614.6,
+    5614.6,
+    5614.6
+   ],
+   "cardAll": [
+    7482,
+    7482,
+    7418
+   ]
+  },
+  {
+   "at": "after switch 2, a garbage collection later",
+   "procMiB": 5569.1,
+   "cardMiB": 7373,
+   "procAll": [
+    5569.1,
+    5569.1,
+    5569.1
+   ],
+   "cardAll": [
+    7373,
+    7373,
+    7436
+   ]
+  },
+  {
+   "at": "the page gone (about:blank), a garbage collection later",
+   "procMiB": 191.7,
+   "cardMiB": 2060,
+   "procAll": [
+    191.7,
+    191.7,
+    191.7
+   ],
+   "cardAll": [
+    2064,
+    2050,
+    2060
+   ]
+  }
+ ],
+ "logs": [
+  "THREE.MeshPhysicalMaterial: The \"iridescenceThicknessRange\" property has been replaced by \"iridescenceThicknessMinimum\" and \"iridescenceThicknessMaximum\".",
+  "EXC SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.\n    at <anonymous>:15:3"
+ ]
+}

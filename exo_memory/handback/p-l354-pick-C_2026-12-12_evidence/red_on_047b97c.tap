@@ -1,0 +1,394 @@
+TAP version 13
+# Subtest: a scan reads the cars and tracks, sorted by name, and picks the first of each with its first skin and layout
+ok 1 - a scan reads the cars and tracks, sorted by name, and picks the first of each with its first skin and layout
+  ---
+  duration_ms: 8.5677
+  type: 'test'
+  ...
+# Subtest: stepCar (L342): right is the car before in the order (it stands to the right on screen), left the one after, round at both ends; one car or a wrong side changes nothing
+ok 2 - stepCar (L342): right is the car before in the order (it stands to the right on screen), left the one after, round at both ends; one car or a wrong side changes nothing
+  ---
+  duration_ms: 0.6183
+  type: 'test'
+  ...
+# Subtest: no Assetto Corsa: DRIVE is blocked as ac_not_found and launch_race is never called
+ok 3 - no Assetto Corsa: DRIVE is blocked as ac_not_found and launch_race is never called
+  ---
+  duration_ms: 0.2702
+  type: 'test'
+  ...
+# Subtest: a scan command that is not there is an error state named no_native, not a throw
+ok 4 - a scan command that is not there is an error state named no_native, not a throw
+  ---
+  duration_ms: 0.5226
+  type: 'test'
+  ...
+# Subtest: AC found but no T-180 track: blocked as no_tracks
+ok 5 - AC found but no T-180 track: blocked as no_tracks
+  ---
+  duration_ms: 0.6979
+  type: 'test'
+  ...
+# Subtest: loose answers are read: no name falls back to the id, duplicates dropped, no layouts is one default layout, a non-data picture is dropped
+ok 6 - loose answers are read: no name falls back to the id, duplicates dropped, no layouts is one default layout, a non-data picture is dropped
+  ---
+  duration_ms: 0.2777
+  type: 'test'
+  ...
+# Subtest: the saved choice comes back where it still exists, and falls back to the first where it does not
+ok 7 - the saved choice comes back where it still exists, and falls back to the first where it does not
+  ---
+  duration_ms: 0.2675
+  type: 'test'
+  ...
+# Subtest: a choice is kept across starts through the store
+ok 8 - a choice is kept across starts through the store
+  ---
+  duration_ms: 0.3166
+  type: 'test'
+  ...
+# Subtest: the spec is B's RaceSpec: practice carries its minutes, a race its laps, AI and AI level, a hotlap neither; the weather always; unused numbers are left out, never null
+ok 9 - the spec is B's RaceSpec: practice carries its minutes, a race its laps, AI and AI level, a hotlap neither; the weather always; unused numbers are left out, never null
+  ---
+  duration_ms: 0.304
+  type: 'test'
+  ...
+# Subtest: a track with one layout and a car with no skins send empty strings, as B reads them
+ok 10 - a track with one layout and a car with no skins send empty strings, as B reads them
+  ---
+  duration_ms: 0.1871
+  type: 'test'
+  ...
+# Subtest: the AI count is held under the layout's pit boxes less the player's, and comes down when a smaller layout is chosen
+ok 11 - the AI count is held under the layout's pit boxes less the player's, and comes down when a smaller layout is chosen
+  ---
+  duration_ms: 0.1345
+  type: 'test'
+  ...
+# Subtest: time of day snaps to five minutes inside 08:00 to 18:00; text that is not a time is ignored
+ok 12 - time of day snaps to five minutes inside 08:00 to 18:00; text that is not a time is ignored
+  ---
+  duration_ms: 0.0984
+  type: 'test'
+  ...
+# Subtest: DRIVE hands the spec to launch_race and waits; a second DRIVE while waiting calls nothing
+ok 13 - DRIVE hands the spec to launch_race and waits; a second DRIVE while waiting calls nothing
+  ---
+  duration_ms: 0.1506
+  type: 'test'
+  ...
+# Subtest: Content Manager not found is an error state with its kind (B answers { ok: false, kind, message }); an unknown kind keeps its own message
+ok 14 - Content Manager not found is an error state with its kind (B answers { ok: false, kind, message }); an unknown kind keeps its own message
+  ---
+  duration_ms: 0.2408
+  type: 'test'
+  ...
+# Subtest: while waiting, a result that is not in yet keeps it waiting; a new result ends it and becomes the last result
+ok 15 - while waiting, a result that is not in yet keeps it waiting; a new result ends it and becomes the last result
+  ---
+  duration_ms: 0.3582
+  type: 'test'
+  ...
+# Subtest: the native side holding no race ends the wait as noresult; the race is never shown as still running
+ok 16 - the native side holding no race ends the wait as noresult; the race is never shown as still running
+  ---
+  duration_ms: 0.1499
+  type: 'test'
+  ...
+# Subtest: stop waiting ends the wait, and a read that comes back after it is not applied
+ok 17 - stop waiting ends the wait, and a read that comes back after it is not applied
+  ---
+  duration_ms: 0.1294
+  type: 'test'
+  ...
+# Subtest: a result is read loosely: the player's best clean lap, other cars and cut laps left out, varied extras ignored
+ok 18 - a result is read loosely: the player's best clean lap, other cars and cut laps left out, varied extras ignored
+  ---
+  duration_ms: 0.0983
+  type: 'test'
+  ...
+# Subtest: the racing FX run only when the system does not ask for reduced motion and the hub's switch is on
+ok 19 - the racing FX run only when the system does not ask for reduced motion and the hub's switch is on
+  ---
+  duration_ms: 0.0694
+  type: 'test'
+  ...
+# Subtest: the car slot's still follows the skin, falls back to the car's, and the choice does not depend on it
+ok 20 - the car slot's still follows the skin, falls back to the car's, and the choice does not depend on it
+  ---
+  duration_ms: 0.2492
+  type: 'test'
+  ...
+# Subtest: every change reaches a subscriber; unsubscribing stops it
+ok 21 - every change reaches a subscriber; unsubscribing stops it
+  ---
+  duration_ms: 0.3683
+  type: 'test'
+  ...
+# Subtest: a result's track reads as the scan's names: track and layout, a bare track, or the text itself when nothing matches
+ok 22 - a result's track reads as the scan's names: track and layout, a bare track, or the text itself when nothing matches
+  ---
+  duration_ms: 0.1346
+  type: 'test'
+  ...
+# Subtest: the weather is one of AC's own, B's 3_clear by default; another id is refused; it is saved with the race
+ok 23 - the weather is one of AC's own, B's 3_clear by default; another id is refused; it is saved with the race
+  ---
+  duration_ms: 0.1655
+  type: 'test'
+  ...
+# Subtest: the AI level is 95 by default (launch.rs's), kept from 70 to 100, and saved; an older saved 60 reads as 70
+ok 24 - the AI level is 95 by default (launch.rs's), kept from 70 to 100, and saved; an older saved 60 reads as 70
+  ---
+  duration_ms: 0.0937
+  type: 'test'
+  ...
+# Subtest: drive(over) lays the Drive mode's fields over the spec and sends them on the one launch path; a non-object is refused
+ok 25 - drive(over) lays the Drive mode's fields over the spec and sends them on the one launch path; a non-object is refused
+  ---
+  duration_ms: 0.245
+  type: 'test'
+  ...
+# Subtest: the grid is B's: the AI first, each AI <n> in the player's car with its skins in folder order in turn, the player last; none outside a race
+ok 26 - the grid is B's: the AI first, each AI <n> in the player's car with its skins in folder order in turn, the player last; none outside a race
+  ---
+  duration_ms: 0.3274
+  type: 'test'
+  ...
+# Subtest: home_image: a path home_scan gave is read once, with { path }, and its data: image kept; a refusal or a missing file is null with its words
+ok 27 - home_image: a path home_scan gave is read once, with { path }, and its data: image kept; a refusal or a missing file is null with its words
+  ---
+  duration_ms: 0.2545
+  type: 'test'
+  ...
+# Subtest: home_image keeps the newest 24 paths: the 25th read lets the oldest go, so it is read again when asked
+ok 28 - home_image keeps the newest 24 paths: the 25th read lets the oldest go, so it is read again when asked
+  ---
+  duration_ms: 0.2536
+  type: 'test'
+  ...
+# Subtest: home_image with no native side answers null, never a throw
+ok 29 - home_image with no native side answers null, never a throw
+  ---
+  duration_ms: 0.2628
+  type: 'test'
+  ...
+# Subtest: a track picked by default whose picture is blank gives way to the first track with a real one, which is saved
+ok 30 - a track picked by default whose picture is blank gives way to the first track with a real one, which is saved
+  ---
+  duration_ms: 0.4662
+  type: 'test'
+  ...
+# Subtest: a saved track is kept, blank or not: the walk is only for a track picked by default
+ok 31 - a saved track is kept, blank or not: the walk is only for a track picked by default
+  ---
+  duration_ms: 0.2817
+  type: 'test'
+  ...
+# Subtest: a track chosen by hand while the pictures are read wins; with no real picture anywhere the first stays
+ok 32 - a track chosen by hand while the pictures are read wins; with no real picture anywhere the first stays
+  ---
+  duration_ms: 0.3144
+  type: 'test'
+  ...
+# Subtest: a scan that says Content Manager was not found blocks DRIVE as cm_not_found, after AC and before the content; one that says nothing does not
+ok 33 - a scan that says Content Manager was not found blocks DRIVE as cm_not_found, after AC and before the content; one that says nothing does not
+  ---
+  duration_ms: 0.2072
+  type: 'test'
+  ...
+# Subtest: setCmPath hands the path to set_cm_path and rescans; a refusal comes back in its own words and nothing is rescanned
+ok 34 - setCmPath hands the path to set_cm_path and rescans; a refusal comes back in its own words and nothing is rescanned
+  ---
+  duration_ms: 0.2857
+  type: 'test'
+  ...
+# Subtest: the first run is a hub with nothing saved: it says so until welcomed, and once welcomed (or once anything is saved) never again
+ok 35 - the first run is a hub with nothing saved: it says so until welcomed, and once welcomed (or once anything is saved) never again
+  ---
+  duration_ms: 0.174
+  type: 'test'
+  ...
+# Subtest: row 1: the World row offers his three in his order; the Showroom is chosen and the other two are not built yet and cannot be chosen
+not ok 36 - row 1: the World row offers his three in his order; the Showroom is chosen and the other two are not built yet and cannot be chosen
+  ---
+  duration_ms: 1378.1962
+  type: 'test'
+  location: 'C:\\consonance-scratch\\c-l354\\before\\app\\test\\home-world-pick.test.js:85:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    [32m+ actual[39m [31m- expected[39m
+    
+    [32m+[39m null
+    [31m-[39m [
+    [31m-[39m   {
+    [31m-[39m     checked: true,
+    [31m-[39m     disabled: false,
+    [31m-[39m     id: 'og',
+    [31m-[39m     text: 'Showroom'
+    [31m-[39m   },
+    [31m-[39m   {
+    [31m-[39m     checked: false,
+    [31m-[39m     disabled: true,
+    [31m-[39m     id: 'reflection',
+    [31m-[39m     text: 'Reflection Point (not built yet)'
+    [31m-[39m   },
+    [31m-[39m   {
+    [31m-[39m     checked: false,
+    [31m-[39m     disabled: true,
+    [31m-[39m     id: 'garage',
+    [31m-[39m     text: 'Garage (not built yet)'
+    [31m-[39m   }
+    [31m-[39m ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      text: 'Showroom'
+      id: 'og'
+      checked: true
+      disabled: false
+    1:
+      text: 'Reflection Point (not built yet)'
+      id: 'reflection'
+      checked: false
+      disabled: true
+    2:
+      text: 'Garage (not built yet)'
+      id: 'garage'
+      checked: false
+      disabled: true
+  actual: ~
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\c-l354\before\app\test\home-world-pick.test.js:87:10)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# Subtest: row 2: a switch disposes the world worn first, then creates the chosen one with its id, saved beside fx; and back again
+not ok 37 - row 2: a switch disposes the world worn first, then creates the chosen one with its id, saved beside fx; and back again
+  ---
+  duration_ms: 994.5212
+  type: 'test'
+  location: 'C:\\consonance-scratch\\c-l354\\before\\app\\test\\home-world-pick.test.js:99:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading '1')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\c-l354\before\app\test\home-world-pick.test.js:101:29)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: row 3: the switch's load is not covered over Settings; Drive opened while it runs is covered by the intro until it is done; a load done before Drive is not
+not ok 38 - row 3: the switch's load is not covered over Settings; Drive opened while it runs is covered by the intro until it is done; a load done before Drive is not
+  ---
+  duration_ms: 996.207
+  type: 'test'
+  location: 'C:\\consonance-scratch\\c-l354\\before\\app\\test\\home-world-pick.test.js:113:1'
+  failureType: 'testCodeFailure'
+  error: `page: {"exceptionId":1,"text":"Uncaught (in promise) TypeError: Cannot read properties of null (reading 'click')","lineNumber":1,"columnNumber":84,"scriptId":"68","stackTrace":{"callFrames":[{"functionName":"","scriptId":"68","url":"","lineNumber":0,"columnNumber":83},{"functionName":"","scriptId":"68","url":"","lineNumber":0,"columnNumber":129}]},"exception":{"type":"object","subtype":"error","className":"TypeError","description":"TypeError: Cannot read properties of null (reading 'click')\\n    at <a`
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    ev (C:\consonance-scratch\c-l354\before\app\test\home-world-pick.test.js:61:206)
+    async TestContext.<anonymous> (C:\consonance-scratch\c-l354\before\app\test\home-world-pick.test.js:116:3)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: row 4: the open's intro plays over the hub's whole load (on 63535fb it never started: worldEl was not defined)
+not ok 39 - row 4: the open's intro plays over the hub's whole load (on 63535fb it never started: worldEl was not defined)
+  ---
+  duration_ms: 991.2297
+  type: 'test'
+  location: 'C:\\consonance-scratch\\c-l354\\before\\app\\test\\home-world-pick.test.js:136:1'
+  failureType: 'testCodeFailure'
+  error: 'an intro was put in the stage at the open'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\c-l354\before\app\test\home-world-pick.test.js:138:10)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: row 5: a race out: the switch starts nothing while the world is released, and the race's end starts the chosen world
+not ok 40 - row 5: a race out: the switch starts nothing while the world is released, and the race's end starts the chosen world
+  ---
+  duration_ms: 1307.0277
+  type: 'test'
+  location: 'C:\\consonance-scratch\\c-l354\\before\\app\\test\\home-world-pick.test.js:143:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    [32m+ actual[39m [31m- expected[39m
+    
+    [39m  [
+    [39m    [
+    [39m      'create',
+    [39m      1,
+    [32m+[39m     null
+    [31m-[39m     'og'
+    [39m    ],
+    [39m    [
+    [39m      'dispose',
+    [39m      1
+    [39m    ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      0: 'create'
+      1: 1
+      2: 'og'
+    1:
+      0: 'dispose'
+      1: 1
+  actual:
+    0:
+      0: 'create'
+      1: 1
+      2: ~
+    1:
+      0: 'dispose'
+      1: 1
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\c-l354\before\app\test\home-world-pick.test.js:148:10)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: row 6: a saved world that is not built opens the Showroom; the entry lists the built worlds and refuses another loudly
+not ok 41 - row 6: a saved world that is not built opens the Showroom; the entry lists the built worlds and refuses another loudly
+  ---
+  duration_ms: 992.6092
+  type: 'test'
+  location: 'C:\\consonance-scratch\\c-l354\\before\\app\\test\\home-world-pick.test.js:158:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    undefined !== 'og'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'og'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\c-l354\before\app\test\home-world-pick.test.js:160:10)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+1..41
+# tests 41
+# suites 0
+# pass 35
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7182.1788
