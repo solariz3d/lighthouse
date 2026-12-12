@@ -1,0 +1,66 @@
+✖ row 1: a history step back after a piece is placed leaves the builder where it is, the piece kept (4289.9288ms)
+✖ row 2: ‹ HUB with no changes while a crash recovery is offered goes with no question, and the recovery is still there (3030.4061ms)
+✖ row 3: a reload inside the autosave's 1.5 s keeps the edit in the autosave (3068.7633ms)
+✔ row 4: ‹ HUB with a piece placed asks; Cancel stays; Don't save goes with the piece in the autosave; Save with a name saves and goes (10437.1864ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21307.7335
+
+✖ failing tests:
+
+test at app\test\leave-history-page.test.js:81:1
+✖ row 1: a history step back after a piece is placed leaves the builder where it is, the piece kept (4289.9288ms)
+  AssertionError [ERR_ASSERTION]: still in the builder
+  actual expected
+  
+  '/app/home/inavdex.jshtml'
+  
+      at TestContext.<anonymous> (C:\consonance-scratch\e-l361\wt\app\test\leave-history-page.test.js:85:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/app/home/nav.js',
+    expected: '/app/index.html',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app\test\leave-history-page.test.js:89:1
+✖ row 2: ‹ HUB with no changes while a crash recovery is offered goes with no question, and the recovery is still there (3030.4061ms)
+  AssertionError [ERR_ASSERTION]: nothing cleared the autosave
+  
+  true !== false
+  
+      at TestContext.<anonymous> (C:\consonance-scratch\e-l361\wt\app\test\leave-history-page.test.js:98:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at app\test\leave-history-page.test.js:102:1
+✖ row 3: a reload inside the autosave's 1.5 s keeps the edit in the autosave (3068.7633ms)
+  AssertionError [ERR_ASSERTION]: the autosave carries both pieces
+  
+  null !== 2
+  
+      at TestContext.<anonymous> (C:\consonance-scratch\e-l361\wt\app\test\leave-history-page.test.js:105:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

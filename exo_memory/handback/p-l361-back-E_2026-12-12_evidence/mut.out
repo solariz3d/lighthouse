@@ -1,0 +1,7 @@
+CAUGHT       N1 the hub's Build adds a page (assign) again  exit 1  by: the two pages name each other in the same window: the hub's Build go | row 1: a history step back after a piece is placed leaves the builde
+CAUGHT       H1 ‹ HUB adds a page (assign) again  exit 1  by: the builder's page builds toHub from nav.js over its own leaving que
+CAUGHT       H2 no flush when the page goes  exit 1  by: row 3: a reload inside the autosave's 1.5 s keeps the edit in the au
+CAUGHT       H3 the flush on pagehide only when clean  exit 1  by: row 3: a reload inside the autosave's 1.5 s keeps the edit in the au
+CAUGHT       C1 a clean exit clears an unanswered recovery again  exit 1  by: row 2: ‹ HUB with no changes while a crash recovery is offered goes 
+CAUGHT       C2 a clean exit clears only when a recovery is offered  exit 1  by: Discard clears the offer and the file; Save under a name clears the  | row 2: ‹ HUB with no changes while a crash recovery is offered goes 
+applied 6 / caught 6 / NOT APPLIED 0

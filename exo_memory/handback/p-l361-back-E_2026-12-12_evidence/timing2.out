@@ -1,0 +1,64 @@
+✔ D642: dragging the extra bank back toward level on his p2 (a moving first ramp), the first time, costs a move within 2 × the same drag with the bank early (p95) (2048.7508ms)
+ℹ rolling (first drag) p95 12.3 ms a move, early p95 6.7 ms: 1.82 ×; both ended at -12.63°
+⚠ D642: dragging the extra bank on past what fits, into the hold, the first time, costs a move within 2 × the same drag with the bank early (p95) (1639.1145ms) # the approach to the hold builds one probe road a move (the core's probe cost, pane B): 2.8-3.1 × measured, the panel already at one question a move
+ℹ rolling (first drag, into the hold) p95 39.3 ms a move, early p95 5.6 ms: 7.04 ×; rolling held at -360°, early ended at -163.5°
+✔ D642: his p2's extra bank still reaches −88.45° from 500 (the bank-back he asked for), laid by the core (58.6772ms)
+✔ D642 3j: his p2's extra bank mark, dragged across 420-540 through the panel, lays at every from the panel keeps (1854.1451ms)
+ℹ kept 121 distinct froms; refused 0
+✔ row 1: a 1,000 m turn dragged in every look: the work frames' p95 is within one frame at 165 Hz (6.0 ms) (43578.108ms)
+ℹ p95 ms by look: {"aqua":[4.2],"skyline":[4.1],"glass":[4.5],"[look-masked]":[4],"sigil":[4.3]}
+✔ row 2: a 2,000 m turn dragged in every look: p95 within one frame at 165 Hz (6.0 ms) (37715.8153ms)
+ℹ p95 ms by look: {"aqua":[5.2],"skyline":[4.9],"glass":[5.2],"[look-masked]":[4.7],"sigil":[4.2]}
+✔ row 3: a 1,000 m and a 2,000 m piece stretched by its length handle: p95 within one frame at 165 Hz (6.0 ms) (22368.5164ms)
+ℹ p95 ms by length: {"1000":[5],"2000":[6.1,5.9]}
+✔ row 4: past the ordinary range the drag adapts and does not stall: a 20,000 m turn's p95 stays under 40 ms, at 20 or more rebuilds a second (11091.2628ms)
+ℹ 20,000 m: p95 12 ms, 52.7 rebuilds a second
+✔ row 5: the release is the exact road: a few hundred stations while the handle is held, a station every 2 m the moment it is let go (7496.4518ms)
+ℹ ghost stations during the drag 97, after the release 1001
+✔ row 6: a 1,000 m piece with bank, cup and edge typed, stretched by its length handle: p95 within 0.4.19's cost with margin (13.4 ms) (7541.0655ms)
+ℹ p95 12.9 ms, 84.7 rebuilds a second
+✔ row 7: a 1,000 m piece with a left edge typed, turned after a placed piece: p95 within one frame at 144 Hz (6.9 ms) (10461.0298ms)
+ℹ p95 6.4 ms (median 4.9), 84.3 work frames a second
+✖ row 8: a 1,000 m piece with a left edge typed, stretched on an empty track: the page works only on a move (at most 120 work frames a second), p95 within one frame at 144 Hz (6.9 ms) (14794.8348ms)
+ℹ p95 9.2 / 9.7 ms (median 6.0 / 6.3), 60.7 / 57.0 work frames a second
+✔ row 9: after 21 km whose last piece still rolls at its end (his 88.45°), the next piece stretched by its length handle: p95 at most 2 x the same drag with that piece flat (a proposed bar) (36928.7111ms)
+ℹ p95 rolling 64.4 ms, flat 33.7 ms (1.91 x)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 11
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 1
+ℹ duration_ms 192554.7118
+
+✖ failing tests:
+
+test at app\test\core-extra-bank-drag-cost.test.js:111:1
+⚠ D642: dragging the extra bank on past what fits, into the hold, the first time, costs a move within 2 × the same drag with the bank early (p95) (1639.1145ms) # the approach to the hold builds one probe road a move (the core's probe cost, pane B): 2.8-3.1 × measured, the panel already at one question a move
+  AssertionError [ERR_ASSERTION]: the rolling drag went past −88.45 and is held short of where the pointer went (-360°)
+      at TestContext.<anonymous> (C:\consonance-scratch\e-l361\wt\app\test\core-extra-bank-drag-cost.test.js:117:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at app\test\drag-frame.test.js:187:1
+✖ row 8: a 1,000 m piece with a left edge typed, stretched on an empty track: the page works only on a move (at most 120 work frames a second), p95 within one frame at 144 Hz (6.9 ms) (14794.8348ms)
+  AssertionError [ERR_ASSERTION]: aqua, a 1000 m stretch with a left edge typed on an empty track drag: p95 9.2 / 9.7 ms (median 6.0 / 6.3), over 6.9 ms, 60.7 / 57.0 work frames a second (at most 120)
+      at edgeRow (C:\consonance-scratch\e-l361\wt\app\test\drag-frame.test.js:175:10)
+      at async TestContext.<anonymous> (C:\consonance-scratch\e-l361\wt\app\test\drag-frame.test.js:188:3)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

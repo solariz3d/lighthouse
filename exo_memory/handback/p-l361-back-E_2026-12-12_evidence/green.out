@@ -1,0 +1,27 @@
+✔ one window: the app declares the one window `main`, and it opens on the hub (2.2262ms)
+✔ the two pages name each other in the same window: the hub's Build goes to app/index.html, the HUB slab to app/home/index.html (0.3407ms)
+✔ leaving the builder with nothing unsaved goes to the hub, after the builder's cleanup (0.3565ms)
+✔ unsaved work: Cancel stays put, and nothing is saved or cleaned up (0.1159ms)
+✔ unsaved work: Save goes once saved, and stays when the save did not happen (no name yet) or failed (0.2438ms)
+✔ unsaved work: Don't save goes, through the same cleanup the X runs (which keeps the autosave for recovery) (0.1091ms)
+✔ a question that cannot be asked goes, as the X does; a second press while the question is open is ignored (0.226ms)
+✔ the builder's menubar puts a HUB slab first in the bar, before the wordmark, when the page gives toHub, and its click runs it; with no toHub there is none (0.522ms)
+✔ the builder's page builds toHub from nav.js over its own leaving question, its save and cleanup, and hands it to the menubar; the X keeps its closing question (0.8244ms)
+✔ the hub's page loads only the app's own files, with no inline script, and every file it names is there (3.3065ms)
+✔ the hub wears every look the builder has, and both pages link the one copy of the tokens and controls, first, then their own rules, then the skins (1.416ms)
+✔ the builder's own <style> uses no var(--tex): the tile resolves only from app/lib and app/home (1.5099ms)
+✔ the hub wears its own look unless a look is chosen by name: a chosen look as named, sigil none; Random, nothing saved or unreadable text the hub's (4.8291ms)
+✔ the world slot is one element with its own id (the world goes there), sized by the layout and never by its content, with no context menu on it (0.9999ms)
+✔ the hub's Build tab opens the builder at once: no Build page and no button in between; Paint keeps its next panel (Textures is a mode since L321) (0.327ms)
+✔ row 1: a history step back after a piece is placed leaves the builder where it is, the piece kept (4304.6043ms)
+✔ row 2: ‹ HUB with no changes while a crash recovery is offered goes with no question, and the recovery is still there (3036.19ms)
+✔ row 3: a reload inside the autosave's 1.5 s keeps the edit in the autosave (3501.5945ms)
+✔ row 4: ‹ HUB with a piece placed asks; Cancel stays; Don't save goes with the piece in the autosave; Save with a name saves and goes (10906.0487ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22254.8011

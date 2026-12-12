@@ -1,0 +1,43 @@
+✔ row 1: a 1,000 m turn dragged in every look: the work frames' p95 is within one frame at 165 Hz (6.0 ms) (36956.2703ms)
+ℹ p95 ms by look: {"aqua":[4.8],"skyline":[4.3],"glass":[5],"[look-masked]":[4.3],"sigil":[4.4]}
+✔ row 2: a 2,000 m turn dragged in every look: p95 within one frame at 165 Hz (6.0 ms) (37833.9535ms)
+ℹ p95 ms by look: {"aqua":[4.9],"skyline":[4.6],"glass":[5],"[look-masked]":[5.4],"sigil":[4.9]}
+✔ row 3: a 1,000 m and a 2,000 m piece stretched by its length handle: p95 within one frame at 165 Hz (6.0 ms) (22339.4401ms)
+ℹ p95 ms by length: {"1000":[4.3],"2000":[6.2,5.6]}
+✔ row 4: past the ordinary range the drag adapts and does not stall: a 20,000 m turn's p95 stays under 40 ms, at 20 or more rebuilds a second (11133.2653ms)
+ℹ 20,000 m: p95 10 ms, 50.0 rebuilds a second
+✔ row 5: the release is the exact road: a few hundred stations while the handle is held, a station every 2 m the moment it is let go (7481.1296ms)
+ℹ ghost stations during the drag 97, after the release 1001
+✔ row 6: a 1,000 m piece with bank, cup and edge typed, stretched by its length handle: p95 within 0.4.19's cost with margin (13.4 ms) (7524.3037ms)
+ℹ p95 11.8 ms, 93.7 rebuilds a second
+✔ row 7: a 1,000 m piece with a left edge typed, turned after a placed piece: p95 within one frame at 144 Hz (6.9 ms) (10518.1452ms)
+ℹ p95 6.4 ms (median 4.6), 98.7 work frames a second
+✖ row 8: a 1,000 m piece with a left edge typed, stretched on an empty track: the page works only on a move (at most 120 work frames a second), p95 within one frame at 144 Hz (6.9 ms) (14759.3302ms)
+ℹ p95 8.5 / 8.4 ms (median 6.1 / 6.1), 57.3 / 57.7 work frames a second
+✔ row 9: after 21 km whose last piece still rolls at its end (his 88.45°), the next piece stretched by its length handle: p95 at most 2 x the same drag with that piece flat (a proposed bar) (36665.9629ms)
+ℹ p95 rolling 47.1 ms, flat 30.5 ms (1.54 x)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 185797.5088
+
+✖ failing tests:
+
+test at app\test\drag-frame.test.js:187:1
+✖ row 8: a 1,000 m piece with a left edge typed, stretched on an empty track: the page works only on a move (at most 120 work frames a second), p95 within one frame at 144 Hz (6.9 ms) (14759.3302ms)
+  AssertionError [ERR_ASSERTION]: aqua, a 1000 m stretch with a left edge typed on an empty track drag: p95 8.5 / 8.4 ms (median 6.1 / 6.1), over 6.9 ms, 57.3 / 57.7 work frames a second (at most 120)
+      at edgeRow (C:\consonance-scratch\e-l361\base\app\test\drag-frame.test.js:175:10)
+      at async TestContext.<anonymous> (C:\consonance-scratch\e-l361\base\app\test\drag-frame.test.js:188:3)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
