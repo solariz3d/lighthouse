@@ -1,0 +1,115 @@
+[
+ {
+  "fx": true,
+  "round": 1,
+  "before": {
+   "fxOn": true,
+   "worldId": 1,
+   "stub": false
+  },
+  "release": {
+   "ms": 2533,
+   "lights": false,
+   "wipeLines": false,
+   "pageAnimating": 0,
+   "ldUp": true,
+   "ldAnimating": 0,
+   "launch": "waiting"
+  },
+  "after": {
+   "worldId": 2,
+   "stub": false,
+   "placeholder": "false",
+   "ldHidden": true
+  },
+  "verdict": "ok",
+  "errs": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ {
+  "fx": true,
+  "round": 2,
+  "before": {
+   "fxOn": true,
+   "worldId": 1,
+   "stub": false
+  },
+  "release": {
+   "ms": 2529,
+   "lights": false,
+   "wipeLines": false,
+   "pageAnimating": 0,
+   "ldUp": true,
+   "ldAnimating": 0,
+   "launch": "waiting"
+  },
+  "after": {
+   "worldId": 2,
+   "stub": false,
+   "placeholder": "false",
+   "ldHidden": true
+  },
+  "verdict": "ok",
+  "errs": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ {
+  "fx": false,
+  "round": 1,
+  "before": {
+   "fxOn": false,
+   "worldId": 1,
+   "stub": false
+  },
+  "release": {
+   "ms": 316,
+   "lights": false,
+   "wipeLines": false,
+   "pageAnimating": 0,
+   "ldUp": true,
+   "ldAnimating": 0,
+   "launch": "waiting"
+  },
+  "after": {
+   "worldId": 2,
+   "stub": false,
+   "placeholder": "false",
+   "ldHidden": true
+  },
+  "verdict": "ok",
+  "errs": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ {
+  "fx": false,
+  "round": 2,
+  "before": {
+   "fxOn": false,
+   "worldId": 1,
+   "stub": false
+  },
+  "release": {
+   "ms": 318,
+   "lights": false,
+   "wipeLines": false,
+   "pageAnimating": 0,
+   "ldUp": true,
+   "ldAnimating": 0,
+   "launch": "waiting"
+  },
+  "after": {
+   "worldId": 2,
+   "stub": false,
+   "placeholder": "false",
+   "ldHidden": true
+  },
+  "verdict": "ok",
+  "errs": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ }
+]
