@@ -13,6 +13,7 @@
 #   pwsh dev/shell/install.ps1 -Check     # report drift only, change nothing
 #   pwsh dev/shell/install.ps1 -NoRegister  # files only, print the block instead
 #   pwsh dev/shell/install.ps1 -Only userprompt_pulse.py   # ONE entry: sync it, wire it, nothing else
+#     (the pulse is per machine since L361: on D name userprompt-submit.js; there the .py is synced and SAID to be unwired)
 #
 # -- 2026-09-08: -Only, AND WHY IT IS THE SMALLER HALF OF THE FIX (L044, pane A) ---------------
 #
@@ -130,7 +131,7 @@ $files = @(
   # Wiring (Lap I, E3; pane P, 2026-11-13): why a file is installed and has no $register row, cited path:line. Read by
   # consonance/tools/install-manifest.test.js; nothing in this script acts on it.
   @{ From = 'dev\shell\hooks\userprompt-submit.js';      To = 'hooks\userprompt-submit.js';
-     Wiring = 'exo_memory/loop/absent_hooks_ruling_2026-08-25.md:19 - DO NOT INSTALL; the Python pulse is declared instead, with a Conflicts guard' }
+     Wiring = 'dev/shell/install.ps1:303 - registered On D only (L361); every other machine registers the Python pulse, each guarded against the other by Conflicts' }
   @{ From = 'dev\shell\hooks\stop.js';                   To = 'hooks\stop.js' }
   @{ From = 'dev\shell\hooks\session-end.js';            To = 'hooks\session-end.js' }
   @{ From = 'dev\shell\hooks\precompact.js';             To = 'hooks\precompact.js' }
@@ -274,6 +275,10 @@ $files = @(
 #   Conflicts — leaf names of OTHER files that must not be live on the same event when this one is
 #           registered. The registration step REFUSES to add the entry if one is, and -Check reports
 #           both live as a finding. Exists for the pulse (below); nothing else uses it yet.
+#   On / NotOn — the machines a row is for (L361): On = only on the machine tags it names, NotOn = on every machine but those. A row
+#           for another machine is dropped from $register once, where the machine is read ($hereTag, below), so registration, -Only and
+#           -Check all see THIS machine's rows only. The tag is the room's one rule (CONSONANCE_MACHINE, then ~/.consonance.json
+#           machine_tag, then the computer name), the same as HoldOn and LiveOn. Exists for the pulse (below).
 $register = @(
   @{ Event = 'SessionStart';     Rel = 'hooks\session-start.js';      Runner = 'node' }
   # THE PULSE — 2026-08-31 (L022 P2b, pane Around). This line used to declare the NODE pulse,
@@ -289,8 +294,14 @@ $register = @(
   # whatever it runs (this script never unregisters). If the desktop runs the Node pulse its -Check
   # will now say REGISTERED, NOT DECLARED for it, which is the true state and the reason the
   # Conflicts guard below exists: on THAT machine a bare run must not add a second pulse either.
-  @{ Event = 'UserPromptSubmit'; Rel = 'userprompt_pulse.py';         Runner = 'py';
+  # L361 (librarian 20:57Z, 2026-12-12): ONE row could not describe two machines. D runs the Node pulse, hooks\userprompt-submit.js, and
+  # L the Python one, so D's -Check said REGISTERED, NOT DECLARED for its own pulse at every launch. Each machine now has its row:
+  # the Node pulse On D, the Python pulse everywhere else (L, and any machine not named, as before). Each still names the other in
+  # Conflicts, so a machine that already runs the other pulse is REFUSED a second one, never given two.
+  @{ Event = 'UserPromptSubmit'; Rel = 'userprompt_pulse.py';         Runner = 'py';   NotOn = @('D');
      Conflicts = @('userprompt-submit.js') }
+  @{ Event = 'UserPromptSubmit'; Rel = 'hooks\userprompt-submit.js';  Runner = 'node'; On = @('D');
+     Conflicts = @('userprompt_pulse.py') }
   @{ Event = 'UserPromptSubmit'; Rel = 'findings-return.js';          Runner = 'node' }
   # RETIRED, 2026-10-08 (D273 ruling 5: "drop the jev-flags.js registration from install.ps1 (Jev is retired in dev too)"; Jev off since D164).
   # Excluded, not deleted, by the D105 precedent below: no write path registers it, and -Check reports EXCLUDED BUT LIVE on any machine where an older
@@ -479,6 +490,10 @@ if (-not $hereTag) {
   try { $cfgHere = ([IO.File]::ReadAllText((Join-Path $HOME '.consonance.json')).TrimStart([char]0xFEFF) | ConvertFrom-Json).machine_tag; if ($cfgHere) { $hereTag = [string]$cfgHere } } catch { }
 }
 if (-not $hereTag) { $hereTag = [Environment]::MachineName }
+# L361: the $register rows for this machine only (On / NotOn, documented at $register). Kept whole as $registerAll for -Only's word on a
+# row that is another machine's.
+$registerAll = $register
+$register = @($register | Where-Object { (-not $_.On -or (@($_.On) -contains $hereTag)) -and (-not $_.NotOn -or -not (@($_.NotOn) -contains $hereTag)) })
 $today = Get-Date
 if ($env:CONSONANCE_INSTALL_NOW) { $today = [datetime]::Parse($env:CONSONANCE_INSTALL_NOW, [Globalization.CultureInfo]::InvariantCulture) }
 function Get-HoldHere($row) {
@@ -527,6 +542,9 @@ if ($Only) {
   $regEntries = @($register | Where-Object { $wanted.ContainsKey((Split-Path -Leaf $_.Rel).ToLower()) })
   foreach ($f in $syncFiles)  { $wanted[(Split-Path -Leaf $f.To).ToLower()] = $true }
   foreach ($e in $regEntries) { $wanted[(Split-Path -Leaf $e.Rel).ToLower()] = $true }
+  foreach ($e in @($registerAll | Where-Object { $wanted.ContainsKey((Split-Path -Leaf $_.Rel).ToLower()) -and -not (@($register) -contains $_) })) {
+    Write-Host ("-Only: {0} is not registered on this machine ({1}): its row is {2}." -f (Split-Path -Leaf $e.Rel), $hereTag, $(if ($e.On) { 'for ' + (@($e.On) -join ', ') + ' only' } else { 'for every machine but ' + (@($e.NotOn) -join ', ') })) -ForegroundColor Yellow
+  }
   $syncAgents = @($agentFiles | Where-Object { $wanted.ContainsKey($_.Name.ToLower()) })
   foreach ($a in $syncAgents) { $wanted[$a.Name.ToLower()] = $true }
   # A NAME NOBODY CARRIES IS A REFUSAL, NOT AN EMPTY RUN. A typo that silently syncs nothing is the
@@ -1359,6 +1377,13 @@ untouched; nothing is deleted; this script still never unregisters anything. The
 not visible from here: if it runs the Node pulse, its -Check now reports that as REGISTERED, NOT
 DECLARED (true), and the Conflicts guard on the Python entry refuses to add a second pulse there.
 That guard is the reason declaring Python is safe on a machine nobody here can see.
+
+PER MACHINE SINCE L361 (2026-12-12, pane C). The desktop DID run the Node pulse, and its -Check
+said REGISTERED, NOT DECLARED for it at every launch. `$register now carries a row for each: the
+Node pulse On D, the Python pulse NotOn D (L and any machine not named, as before). The rows for
+another machine are dropped once, where the machine tag is read, so registration, -Only and -Check
+see this machine's row only. Each row names the other in Conflicts, so a machine already running
+the other pulse is REFUSED a second one. Pinned by dev/shell/install-pulse-machine.test.js.
 
 OUT OF SCOPE OF THAT CHANGE AND STILL RED on this machine, so nobody reads the pulse line as a
 green -Check: five hooks remain REGISTERED, NOT DECLARED — sessionstart-ambient.js (SessionStart),
