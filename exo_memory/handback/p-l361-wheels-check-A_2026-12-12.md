@@ -92,6 +92,32 @@ is committed.
   (it stays still); that brings back a geometry rule, which the 23:14Z order removed, so it is the chair's to order.
 - The shots carry the car's livery marks, so they stay in scratch, cited by path (C:\consonance-scratch\a-l361m-run\shots\).
 
+## The half-shaft held on the body (chair 23:30Z, librarian 23:29Z): a-l361-shaft d9a616f
+- **Branch** a-l361-shaft from builder main 904b44621, one commit **d9a616f** (d9a616f1ebef583ec49f6e783a7b0f2b9312b486), pushed.
+  Four files: `app/home/world/kn5car.js` `assemblyOf`, `app/test/world-kn5.test.js`, CHANGELOG.md (Fixed), MAP.md (one clause).
+- **The rule as worded caught too much, so I tightened it; the librarian's and his to veto.** Measured on all 16 folders by label
+  (`shaftmeasure.cjs`, scratch): "a SUSP_ mesh reaching inboard past the tyre's inner face" holds 4 to 66 meshes on every car
+  (car#0/1 12, car#2/3 66, car#4/5 4, car#6/7 4, car#8/9 8, car#10/11 4, car#12/13 12). Those are the covers and pods wider than the tyre,
+  past both faces by about the same 0.07–0.23 m, and in AC they steer. The rule shipped: **past the inner face by more than the tyre's
+  own width.** Inboard is toward the middle of the wheels' origins; with wheels on one side only, or a tyre with no width, nothing is held.
+- **Count by label, what the shipped rule holds** (`heldcount.cjs`, scratch, per corner LF/RF/LR/RR): car#0–car#13 **0/0/0/0**
+  each; car#14 and car#15 **1/1/1/1**, meshes #48, #52, #56, #60: the four half-shafts of the 17:08 section. Margin: the shaft
+  reaches 0.788 m past a 0.512 m tyre (1.54 widths); the furthest anything reaches on the other 14 is 0.51 of its tyre's width (car#8/9).
+  The other 14 cars' tags are therefore unchanged, mesh for mesh; their SUSP_ meshes still steer.
+- **Tests (check it, under the four cuts):** world-kn5 gets two rows: a shaft each side (LF inboard −x, RF +x), a cover past both
+  faces and a stub 0.19 m past a 0.2 m tyre; the shafts hold, the cover and stub steer, and with wheels on one side only nothing is held.
+  Red before the change (the shaft read 5, `held` undefined); after, `node --test app/test/world-kn5.test.js app/test/world-wheelsteer.test.js`
+  21/21, exit 0. No sweep, no mutation.
+- **The strip, looked at** (headless, `mwheels.cjs` TAG m6s0, car#14, 240 frames, below normal, no window; TabProxyWindow 0 before
+  and after; exit 0, 23 shots, the one 404 as before). Drag strip `shots\m6s0_drag_strip.png` sha256 1c5b3f0a…, side by side with
+  85a9ed4's `m6v0_drag_strip.png` sha256 dacd7f6c…, same steer angles (F −66.7° to −133.4°): the dark rod beside the front wheel in
+  frames 5–6 is gone, in every frame; the wheel, its red cover and the body read the same. Close-up `shots\m6s0_mount_strip.png`
+  sha256 5eaf925a…: no rod across the hub; the cover and M shapes hold, the rim's holes roll.
+- **What it does not do:** the held shaft now stays still even through the front lock, where AC turns it a little. At 50° to 133°
+  that is the right trade; at a real lock it is a few degrees of a part mostly hidden behind the wheel.
+- Scans on the diff's 55 added lines: keyscan 0, email 0, credentials 0, file names 0 (the hits are `world-kn5`/`writeKn5`, code
+  names), terms 0/12, cars 0/26, fold 0/10.
+
 ## Risk, registered
 - **The roll is now uncapped.** At 20 m/s a 0.38 m wheel turns about 54 rad/s: about 52° a frame at 60 fps, 21° at 144 Hz.
   A rim with 5 spokes repeats every 72°, so at 60 fps it can read as turning slowly backwards (the wagon wheel). The old cap
@@ -105,4 +131,4 @@ is committed.
 - On these 14 cars the rebuild draws exactly what db43b5d drew, apart from the roll rate: the pivot already sat on the wheel and
   the drum was used by none. What he called bugged out is train 8's guess, and db43b5d already removed it; it is not yet installed.
 
-NEXT: P land a-l361-mirror2 85a9ed4 when a-l361-mirror2a 306415448 has landed and the librarian has read this hand-back
+NEXT: P land a-l361-shaft d9a616f when the librarian has read the half-shaft section of this hand-back
