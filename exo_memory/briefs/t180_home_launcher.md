@@ -492,3 +492,5 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - So no data loss: the track had no placed piece, and leaving without asking is the design. The save-on-leave packet is HELD, unrouted. Open, his: should a shaped but unplaced piece count as unsaved?
 
 - **15:58 (D), his, on the Reflection Point still:** "nice, also, i need to see it in the program before i make up my mind". The World-vs-car-theme call waits on him seeing it in the hub (train 7: a-l361-mirror 788c93427 + lib-no-arrows 7551f02).
+
+- **16:04 (D), his, on the installed Reflection Point:** "wait, it looks so good, but its also not the same as it was on L, the recursive trail is too spread out, and the car images behind the main one are too spread out, do you see what I mean?" Port constants equal the bench (0.2/0.6/1.2 s, 20 m/s, FADE 2.6); A renders bench vs hub side by side to find where it runs differently.
