@@ -420,3 +420,7 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
   - This AMENDS L349 item 1 ("no shared floor or sky code"). The arrival space stays one space, as it is now: the light void and the ground the car stands on.
   - What differs is a DRASTIC SURROUND: something big around the space, with its own character, that owns the horizon and the sky. It is not a recolour, not a reskin, and not one object placed in the room.
   - His 04:00 catch still stands: the sky as it is now is the bare part. The surround is where each theme's flavour lives.
+- **2026-12-12 04:31 (L), his words, on B's L349 MIRROR** (handback/p-l349-mirror-B_2026-12-12.md, `b-l349\page\mirror_rest.jpg`): "the mirror one was actually closer to how i wanted it originally in the concept, where its like, the trailing feedback loop of recursive acid trip, loved that"
+  - The KEEP: MIRROR's recursion, the lattice of corridors repeating the car outward. It is the closest of the three to his original Reflection Point.
+  - His words for the feel: "the trailing feedback loop of recursive acid trip". The librarian's lean, unweighed: this points at true feedback (each frame carrying a trace of the last, the images trailing the car's motion a beat late), which A's L337 MIRROR had in its versions and B's build does not yet.
+  - Open: whether this direction also pulls MONUMENT and FRACTAL toward it, or stays MIRROR's own. Not asked yet.
