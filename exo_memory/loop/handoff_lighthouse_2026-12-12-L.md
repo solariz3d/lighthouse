@@ -52,3 +52,9 @@
   - (b) right-drag fails as well on the 4da9526 install, a regression; the first suspect is C's page.js/intro change in train 4 putting an element over the canvas.
   Asked at the close; his answer decides which.
 - Owed on D, first thing: right-drag and left-drag on the installed 4da9526. If (b), C's L354 diff in app/home/page.js is where to look.
+
+### L360 at the close (C): handback/p-l360-device-C_2026-12-12.md; branch c-l360-device 2369a4d, pushed, on 4da9526, not on a train
+- One device is now shared by every world. Race cycles PASS: about 11 MiB a cycle, down from 32-36.
+- World switches still leave about 39 MiB each (+471 after 12, against 188), so the device was not that path's cause.
+- inferred (C, :46-48): the intro's full-screen 2D canvas, made once per switch.
+- D's next step is C's cheap test (:50): the switch row with the intro skipped, and one with the switch made from Drive. Whichever drops the 39 names the cause. The Reflection Point's port waits on it.
