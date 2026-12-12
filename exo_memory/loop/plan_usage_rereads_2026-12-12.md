@@ -49,3 +49,29 @@ So the cost is **requests × context**. The reread he likes, a seat opening a fi
 - **His yes or no** on lever 1, and **his number** for lever 2.
 - Lever 3 starts now in this seat.
 - Lever 4 goes to the chair as a packet line once he has answered, in one ring.
+
+## 02:5x: his yes, and a correction of lever 1 (librarian)
+
+His words: "also yes to your usage questions, do everything you see that wont comprimise consonances efficiency and quality".
+
+**CORRECTION (mine).** Lever 1 was already built, and I proposed it as new.
+- `cut_at_handback` (consonance/src-tauri/src/cut_at_handback.rs:1-22, read) already compacts a listed pane at its hand-back when it is over DIAL = 100,000 tokens. It also cuts a cold, large pane before its next dispatch.
+- All six panes are listed (`~/.consonance.json` "cut_at_handback").
+- The builder panes' own 600k window (four `sibling-*/.claude/settings.local.json`, set 11-25 at his "we could try it") is there on purpose, so a lap is never cut mid-work.
+- So tonight's 165k-285k pane medians are growth INSIDE a lap, not carry-over between laps.
+- Also wrong in my reply to him: "would cap everyone". The machine-wide window does not reach the builders or this seat, which have their own.
+
+**Done at his word:**
+- `~/.claude/settings.json` `autoCompactWindow` 400000 → 250000 (backup `.before-250k-2026-12-12`). It reaches the seats with no window of their own: the chair, the Third Place, the fresh-* seats.
+- The librarian's own `settings.local.json` 450000 → 250000 (backup beside it). This is the top spender, and it is own-seat authority plus his yes.
+- Read at each seat's next launch.
+
+**Left alone, on purpose:** the builders' 600k, and the 100k hand-back dial. Both are the 11-21/11-25 design, and they spare a lap in progress.
+
+**What actually shrinks a pane's growth inside a lap** (owed to the chair as packet lines):
+- (a) read by section (grep, `sed -n`), not whole files;
+- (b) wait on the GPU hold by a background run and its notification, never a check-again loop;
+- (c) prefer a command that returns a number to one that returns a thousand lines.
+
+**Owed, not done:**
+- Whether `/clear` at hand-back (a fresh start) beats `/compact` (a summary). It needs the post-compact context size measured. The ledger read here showed no in-session drop, so the unit is unknown. A code change in cut_at_handback.rs, prove tier.
