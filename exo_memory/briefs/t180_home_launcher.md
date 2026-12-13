@@ -549,3 +549,5 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **00:32 (D, 12-13), his:** "defintelyt should have installed it long ago". Trains 18-24 waited ~5.5 h on his word. Rule now: install when tasklist shows no hub process.
 
 - **00:36 (D, 12-13), his:** "it looks so good, except the particles are too big and too far and in between also dont like their color". Librarian: lib-motes 10ffd40 (600 specks, 60 m box near the car, r 0.018-0.048, cool white).
+
+- **00:41 (D, 12-13), his:** "also i think the water effect needs to be rendered at slightly further, as well sometimes when you right click and turn it, it does like some unnatural backwards turn not like the actual care like it dooesnt change and straighten coursse like the cars shoudl". Cause: travel heading chased the unwound angle. Librarian: lib-motes 0c34de7 (short-way course; wake 150 m).
