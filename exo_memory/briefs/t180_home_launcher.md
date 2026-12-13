@@ -554,3 +554,5 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 
 - **00:47 (D, 12-13), his:** "also needs to be a lot more smoke on increased angle, like BILLOWING". Librarian start lib-billow 5d2fabb; invisible in stills despite 1200 puffs; to C.
 - **00:48, his:** "i swear the first time swapping cars in reflection point, it stutters" / "or even a second time IDK WHY" / "i want it to be smooth". To E: trace the switches.
+
+- **01:02 (D, 12-13), his:** "it should be a monument to the racing gods, but some how a theme" (answering the librarian's "the car meets its own colossal version"). Librarian's proposal (unweighed, his to take): the monuments are the great racing LINES raised from the water as colossal ribbon architecture, gold racing line along each; research section 5 (one vertical, light from above, stillness, three crayons).
