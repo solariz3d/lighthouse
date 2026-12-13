@@ -578,3 +578,5 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **04:28 (D, 12-13), his** (two car names masked): "remove the first trail outline off [two cars he named] and ALL THE cars that some how still have the first trail outline that i asked to be removed. Also, the water almost looks alright, but its not high enough resolution and the dark sides of the wave look almost too solid black or something like metalicky in a way idk". Outline sweep to A; water to C.
 
 - 2026-12-13 06:09 (D), on the light ray pair (A removed / B soft shaft): "maybe B? but idk i feel like, i almost wish there was a backdrop like far far away moutains like sky box illusion that never gets closer, would remind me of an etheral lake or salt flat but its water"
+
+- 2026-12-13 06:41 (D), his pick on the far-range page (v2: 1 B alone / 2 B plus the far range; water as built / far water stilled): "B and yes far water still???". Read as B (the shaft) with the range he asked for at 06:09, plus the far water stilled; told him MOUNTAINS is one switch if he meant B alone.
