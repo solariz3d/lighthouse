@@ -556,3 +556,5 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **00:48, his:** "i swear the first time swapping cars in reflection point, it stutters" / "or even a second time IDK WHY" / "i want it to be smooth". To E: trace the switches.
 
 - **01:02 (D, 12-13), his:** "it should be a monument to the racing gods, but some how a theme" (answering the librarian's "the car meets its own colossal version"). Librarian's proposal (unweighed, his to take): the monuments are the great racing LINES raised from the water as colossal ribbon architecture, gold racing line along each; research section 5 (one vertical, light from above, stillness, three crayons).
+
+- **01:13 (D, 12-13), his:** "also the red streaks sometimes bug out by passing through the other side of the car likes its opaque". To A: feedback no-depth texels or streak sheets drawn over the car.
