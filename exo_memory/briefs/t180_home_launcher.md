@@ -590,3 +590,4 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - 2026-12-13 17:15 (D), his, after the research summary: "lets do it". Plan: loop/plan_showroom_concepts_2026-12-13.md (L362): four concepts, one per pane (O Oculus Conservatory, A Slit Temple, E Heliostat Atrium, C Louvred Canopy), each a new world module on its own branch, for his pick.
 - 17:16 (D), his, on train 40: "the car trail is too far behind, like there is still the gap between real car and the trail, also the trail is too close to eachother when it starts too compacted"
 - 17:18 (D), his (car name masked): "OHHH, the turbine for the [car he named] is rlly the top exhaust outlets on the top of the back, you will see them there is 8 of them, shoot fire from the top of the car towards the back, the turbine for the [car he named] rn is coming out of the brake light lol"
+- 17:22 (D), his: "id say it takes a little too long to load the reflection point"
