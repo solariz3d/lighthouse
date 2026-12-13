@@ -558,3 +558,5 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **01:02 (D, 12-13), his:** "it should be a monument to the racing gods, but some how a theme" (answering the librarian's "the car meets its own colossal version"). Librarian's proposal (unweighed, his to take): the monuments are the great racing LINES raised from the water as colossal ribbon architecture, gold racing line along each; research section 5 (one vertical, light from above, stillness, three crayons).
 
 - **01:13 (D, 12-13), his:** "also the red streaks sometimes bug out by passing through the other side of the car likes its opaque". To A: feedback no-depth texels or streak sheets drawn over the car.
+
+- **01:20 (D, 12-13), his:** "also, the first frame on changing cars while it zoomes away, you can see the FX downgrade and its not seemless". The switchfx trade (one FX set) vetoed; to A: two live FX sets during a flight.
