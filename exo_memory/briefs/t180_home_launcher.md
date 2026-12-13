@@ -564,3 +564,5 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **01:33 (D, 12-13), his:** "the smoke is a little too thick now and doesnt evaporate naturally quick enough". Librarian: lib-smoke-thin 354fda8 (GAIN 7, life 2.4-4.2 s, thins from birth).
 
 - **01:49 (D, 12-13), his:** "yes patch it lol" (the vendored three.js: PMREM async and the post chain pre-built, to end the intro hitches). To E, with vendor/three/PATCHES.md.
+
+- **01:53 (D, 12-13), his:** "are they doing the test suites again for every step, its been taking a while again". No suites; E's exclusive timing hold (a low-value kept-profile run) blocked A's streak check. Rule: checks for fixes he waits on go ahead of timing runs.
