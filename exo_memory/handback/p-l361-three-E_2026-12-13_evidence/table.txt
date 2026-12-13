@@ -1,0 +1,71 @@
+before-cold1: page errors 15 (the run's own count, its .out)
+  OPEN    max 236 | >25 21 >50 9 >100 3 | sync 10 | intro off 6.19 s | after intro >25 0 max null
+  CYCLE   max 25 | >25 0 >50 0 | sync 0
+  REFLECT max 900 | >25 12 >50 5 >100 3 | sync 14 | intro off 8.05 s | after intro >25 0 max null
+    open2 1.18s 236ms steps ["cars (5 first)"] tex 0 | pipes ["mipmap-rgba8unorm-srgb-2d-array","PMREM_equirect_19","mipmap-rgba16float-2d-array","PMREM_ggx_20","PMREM_integration_21"] | CompileShaderDXC 79, APICreateRenderPipeline 74
+    open2 2.42s 161.1ms steps ["first frame"] tex 0 | pipes ["SSRNode.SSR_110","SSRNode.Copy_112","SSRNode.Blur_111","RenderPipeline_109"] | APICreateRenderPipeline 78.7, CompileShaderDXC 72.6
+    open2 0.04s 138.8ms steps ["scan"] tex 0 | pipes [] | CompileShaderFXC 196.2, Flush 129.6
+    reflect 0.14s 900ms steps ["cars (5 first)","compile"] tex 123.73 | pipes ["Background.material_1157","MeshBasicNodeMaterial_1150","PMREM_cubemap_1158","mipmap-rgba16float-2d-array","PMREM_ggx_1159","PMREM_integration_1160"] | CompileShaderDXC 650.3, APICreateRenderPipeline 228.2
+    reflect 7.65s 177.7ms steps [] tex 0 | pipes ["MeshBasicNodeMaterial_2889","MeshBasicNodeMaterial_2889","MeshBasicNodeMaterial_2888","MeshBasicNodeMaterial_2888","NodeMaterial_1162"] | APICreateRenderPipeline 84.1, CompileShaderDXC 77.3
+    reflect 1.04s 172.2ms steps ["compile"] tex 0 | pipes ["mipmap-rgba8unorm-2d-array"] | Flush 60.8, HandleDawnCommands 55.9
+after-cold1: page errors 15 (the run's own count, its .out)
+  OPEN    max 155.5 | >25 19 >50 10 >100 1 | sync 3 | intro off 5.69 s | after intro >25 0 max null
+  CYCLE   max 25 | >25 0 >50 0 | sync 0
+  REFLECT max 189 | >25 8 >50 3 >100 1 | sync 8 | intro off 7.77 s | after intro >25 0 max null
+    open2 0.04s 155.5ms steps ["scan"] tex 0 | pipes [] | CompileShaderFXC 222.6, Flush 147.7
+    open2 1.19s 94.5ms steps [] tex 0 | pipes ["mipmap-rgba8unorm-srgb-2d-array","mipmap-rgba16float-2d-array"] | CompileShaderDXC 58.2, HandleDawnCommands 31.4
+    open2 0.32s 80.6ms steps ["scan"] tex 0 | pipes [] | CompileShaderFXC 132.1, Flush 118.4
+    reflect 7.35s 189ms steps [] tex 0 | pipes ["MeshBasicNodeMaterial_2889","MeshBasicNodeMaterial_2889","MeshBasicNodeMaterial_2888","MeshBasicNodeMaterial_2888","NodeMaterial_1162"] | APICreateRenderPipeline 89.3, CompileShaderDXC 83.1
+    reflect 3.71s 75ms steps [] tex 0 | pipes [] | HandleDawnCommands 18.3, MapInternal 11.9
+    reflect 0.15s 58.4ms steps ["env"] tex 0 | pipes ["mipmap-rgba16float-2d-array"] | CompileShaderDXC 175.4, CompileShaderFXC 61
+before-cold2: page errors 15 (the run's own count, its .out)
+  OPEN    max 277.8 | >25 19 >50 9 >100 3 | sync 10 | intro off 5.98 s | after intro >25 0 max null
+  CYCLE   max 38.9 | >25 2 >50 0 | sync 0
+  REFLECT max 777.7 | >25 11 >50 6 >100 3 | sync 14 | intro off 9.04 s | after intro >25 0 max null
+    open2 1.25s 277.8ms steps ["cars (5 first)"] tex 0 | pipes ["mipmap-rgba8unorm-srgb-2d-array","PMREM_equirect_19","mipmap-rgba16float-2d-array","PMREM_ggx_20","PMREM_integration_21"] | CompileShaderDXC 89, APICreateRenderPipeline 82.4
+    open2 0.03s 266.6ms steps ["scan"] tex 0 | pipes [] | CompileShaderFXC 295.6, Flush 219
+    open2 2.52s 138.8ms steps ["first frame"] tex 0 | pipes ["SSRNode.SSR_110","SSRNode.Copy_112","SSRNode.Blur_111","RenderPipeline_109"] | APICreateRenderPipeline 70.5, CompileShaderDXC 62.8
+    reflect 0.13s 777.7ms steps ["cars (5 first)","compile"] tex 123.59 | pipes ["Background.material_1157","MeshBasicNodeMaterial_1150","PMREM_cubemap_1158","mipmap-rgba16float-2d-array","PMREM_ggx_1159","PMREM_integration_1160"] | CompileShaderDXC 539.6, APICreateRenderPipeline 216.4
+    reflect 8.57s 244.4ms steps [] tex 0 | pipes ["MeshBasicNodeMaterial_2889","MeshBasicNodeMaterial_2889","MeshBasicNodeMaterial_2888","MeshBasicNodeMaterial_2888","NodeMaterial_1162"] | APICreateRenderPipeline 114.4, CompileShaderDXC 110.4
+    reflect 0.91s 113.9ms steps ["compile"] tex 0.13 | pipes ["mipmap-rgba8unorm-2d-array"] | HandleDawnCommands 67.5, MapInternal 18.2
+after-cold2: page errors 15 (the run's own count, its .out)
+  OPEN    max 136.1 | >25 21 >50 11 >100 1 | sync 3 | intro off 5.79 s | after intro >25 0 max null
+  CYCLE   max 27.7 | >25 1 >50 0 | sync 0
+  REFLECT max 172.2 | >25 11 >50 4 >100 1 | sync 8 | intro off 7.74 s | after intro >25 0 max null
+    open2 0.04s 136.1ms steps ["scan"] tex 0 | pipes [] | CompileShaderFXC 199.4, Flush 131.1
+    open2 0.3s 80.6ms steps ["scan"] tex 0 | pipes [] | CompileShaderFXC 131.9, Flush 117.5
+    open2 1s 75ms steps ["renderer.init"] tex 0 | pipes [] | HandleDawnCommands 74.1, SignalFence 0.6
+    reflect 7.34s 172.2ms steps [] tex 0 | pipes ["MeshBasicNodeMaterial_2889","MeshBasicNodeMaterial_2889","MeshBasicNodeMaterial_2888","MeshBasicNodeMaterial_2888","NodeMaterial_1162"] | APICreateRenderPipeline 81.8, CompileShaderDXC 75.4
+    reflect 3.72s 72.3ms steps [] tex 0 | pipes [] | HandleDawnCommands 17.9, MapInternal 11.7
+    reflect 0.14s 52.8ms steps ["env"] tex 0 | pipes ["mipmap-rgba16float-2d-array"] | CompileShaderDXC 178.2, Flush 53
+before-fill: page errors 15 (the run's own count, its .out)
+  OPEN    max 283.3 | >25 22 >50 10 >100 3 | sync 10 | intro off 6.27 s | after intro >25 0 max null
+  CYCLE   max 41.5 | >25 1 >50 0 | sync 0
+  REFLECT max 675 | >25 13 >50 4 >100 3 | sync 14 | intro off 7.33 s | after intro >25 0 max null
+    open2 1.24s 283.3ms steps ["cars (5 first)"] tex 0 | pipes ["mipmap-rgba8unorm-srgb-2d-array","PMREM_equirect_19","mipmap-rgba16float-2d-array","PMREM_ggx_20","PMREM_integration_21"] | CompileShaderDXC 93.1, APICreateRenderPipeline 87.7
+    open2 2.54s 174.9ms steps ["first frame"] tex 0 | pipes ["SSRNode.SSR_110","SSRNode.Copy_112","SSRNode.Blur_111","RenderPipeline_109"] | APICreateRenderPipeline 88.8, InitializeImpl 82.9
+    open2 0.04s 152.7ms steps ["scan"] tex 0 | pipes [] | CompileShaderFXC 217.7, Flush 141.3
+    reflect 0.12s 675ms steps ["cars (5 first)","compile"] tex 123.73 | pipes ["Background.material_1157","MeshBasicNodeMaterial_1150","PMREM_cubemap_1158","mipmap-rgba16float-2d-array","PMREM_ggx_1159","PMREM_integration_1160"] | CompileShaderDXC 487.5, APICreateRenderPipeline 171.1
+    reflect 6.93s 172.2ms steps [] tex 0 | pipes ["MeshBasicNodeMaterial_2889","MeshBasicNodeMaterial_2889","MeshBasicNodeMaterial_2888","MeshBasicNodeMaterial_2888","NodeMaterial_1162"] | APICreateRenderPipeline 82.4, CompileShaderDXC 75.8
+    reflect 0.8s 105.5ms steps ["compile"] tex 0 | pipes ["mipmap-rgba8unorm-2d-array"] | HandleDawnCommands 54.6, APICreateRenderPipeline 21.2
+after-fill: page errors 15 (the run's own count, its .out)
+  OPEN    max 138.9 | >25 22 >50 10 >100 1 | sync 3 | intro off 5.95 s | after intro >25 0 max null
+  CYCLE   max 25 | >25 0 >50 0 | sync 0
+  REFLECT max 175 | >25 11 >50 6 >100 1 | sync 8 | intro off 7.51 s | after intro >25 0 max null
+    open2 0.04s 138.9ms steps ["scan"] tex 0 | pipes [] | CompileShaderFXC 208.6, Flush 137.4
+    open2 0.32s 97.3ms steps ["scan"] tex 0 | pipes [] | CompileShaderFXC 150.4, Flush 134.7
+    open2 0.24s 83.3ms steps ["scan"] tex 0 | pipes [] | Flush 126, CompileShaderFXC 119.3
+    reflect 7.11s 175ms steps [] tex 0 | pipes ["MeshBasicNodeMaterial_2889","MeshBasicNodeMaterial_2889","MeshBasicNodeMaterial_2888","MeshBasicNodeMaterial_2888","NodeMaterial_1162"] | APICreateRenderPipeline 82.2, CompileShaderDXC 77.1
+    reflect 1.22s 80.5ms steps ["compile"] tex 0 | pipes [] | InitializeImpl 702.4, CompileShaderDXC 526.1
+    reflect 3.61s 72.2ms steps [] tex 0 | pipes [] | HandleDawnCommands 19.2, MapInternal 13
+before-warm: page errors 15 (the run's own count, its .out)
+  OPEN    max 100 | >25 12 >50 4 >100 0 | sync 10 | intro off 4.57 s | after intro >25 0 max null
+  CYCLE   max 36.1 | >25 1 >50 0 | sync 0
+  REFLECT max 213.9 | >25 10 >50 5 >100 1 | sync 14 | intro off 7.66 s | after intro >25 0 max null
+    open2 0.04s 100ms steps [] tex 0 | pipes [] | CompileShaderFXC 137.9, Flush 78.6
+    open2 1.03s 86.1ms steps ["renderer.init"] tex 0 | pipes [] | HandleDawnCommands 85, SignalFence 0.6
+    open2 1.15s 77.8ms steps ["cars (5 first)"] tex 33.55 | pipes [] | HandleDawnCommands 44.9, DoWritePixelsINTERNAL 12.1
+    reflect 7.22s 213.9ms steps [] tex 0 | pipes ["MeshBasicNodeMaterial_2889","MeshBasicNodeMaterial_2889","MeshBasicNodeMaterial_2888","MeshBasicNodeMaterial_2888","NodeMaterial_1162"] | APICreateRenderPipeline 104, CompileShaderDXC 91.9
+    reflect 3.95s 80.6ms steps [] tex 0 | pipes [] | HandleDawnCommands 20, MapInternal 4
+    reflect 0s 69.4ms steps [] tex 0 | pipes [] | HandleDawnCommands 1.1
+after-warm missing

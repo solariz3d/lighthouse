@@ -1,0 +1,7 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+profile A launch 1 exit 127
+  cache ./Default/DawnGraphiteCache files 5 bytes 557424
+  cache ./Default/DawnWebGPUCache files 223 bytes 12682620
+  cache ./Default/GPUCache files 5 bytes 557424
+  cache ./GPUPersistentCache/DawnGraphiteCache files 3 bytes 2612088
+  cache ./ShaderCache files 5 bytes 557424

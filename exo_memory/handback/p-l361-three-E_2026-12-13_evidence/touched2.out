@@ -1,0 +1,22 @@
+✔ a world with no such name is refused at once by WORLD_CONNECT, nothing started, and the element can still connect (626.6299ms)
+✔ a name on Object.prototype is not a world (12.0345ms)
+✔ og is the world when none is named, and when it is named (2.1732ms)
+✔ the Reflection Point is a world connect accepts (L361) (0.9244ms)
+✔ row 1: the World row offers his three in his order; the Showroom is chosen, the Reflection Point can be chosen, the Garage is not built yet and cannot be (1464.0515ms)
+✔ row 2: a switch disposes the world worn first, then creates the chosen one with its id, saved beside fx; and back again (1002.3584ms)
+✔ row 3: the switch's load is not covered over Settings; Drive opened while it runs is covered by the intro until it is done; a load done before Drive is not (8446.3147ms)
+✔ row 4: the open's intro plays over the hub's whole load (on 63535fb it never started: worldEl was not defined) (985.2644ms)
+✔ row 5: a race out: the switch starts nothing while the world is released, and the race's end starts the chosen world (3305.238ms)
+✔ row 6: a saved world that is not built opens the Showroom; the entry lists the built worlds and refuses another loudly (998.4687ms)
+✔ the world draws no frame between its first one and the moment its load is whole (the rest, the sharp set and the warm), and draws once it is (3525.8072ms)
+✔ after a car change the old slot draws as dark as a slot never lit: no fixture of it is left on (the turntable rim, the floor ring, the pool) (3635.6783ms)
+✔ every car change fades the old slot out over LIGHT_OFF, the second and later ones too, not in one frame (1659.1539ms)
+✔ a new choice while the lights are going down or coming up never sends them back up: they go out from where they are (1639.2744ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16696.6172
