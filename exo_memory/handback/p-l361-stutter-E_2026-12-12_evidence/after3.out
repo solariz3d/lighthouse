@@ -1,0 +1,12 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+trace: 351992 events
+trace: 2517532 events
+trace: 588867 events
+cars 14, back where it began true, errors 15
+OPEN    frames 759 median 7.9 p95 9 p99 64 max 228.6 | >25ms 21 >50ms 9 >100ms 3 (long total 1347.5 ms) | sync pipelines 14, tex 851 MB, env 0 | intro off at 5.64 s; after it: >25ms 0, >50ms 0, max null
+  by cause {"other main-thread task":{"frames":1,"ms":228.6},"unattributed":{"frames":12,"ms":812.9},"shader compile + texture upload":{"frames":2,"ms":96.5},"texture upload":{"frames":6,"ms":209.5}}
+CYCLE   frames 5440 median 7.8 p95 8.1 p99 8.5 max 31.5 | >25ms 1 >50ms 0 >100ms 0 (long total 31.5 ms) | sync pipelines 0, tex 324.4 MB, env 0
+  by cause {"unattributed":{"frames":1,"ms":31.5}}
+REFLECT frames 683 median 8 p95 15.5 p99 23.5 max 397.2 | >25ms 4 >50ms 1 >100ms 1 (long total 504.3 ms) | sync pipelines 11, tex 549.8 MB, env 13 | intro off at 4.98 s; after it: >25ms 0, >50ms 0, max null
+  by cause {"shader compile + texture upload":{"frames":1,"ms":397.2},"unattributed":{"frames":2,"ms":70},"shader compile":{"frames":1,"ms":37.1}}
+exit 0

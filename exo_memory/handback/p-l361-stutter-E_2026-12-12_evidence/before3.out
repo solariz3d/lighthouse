@@ -1,0 +1,14 @@
+heavy-run: took over a stale lock — a2122153 pid 21364 (E L361 stutter: frame trace BEFORE (38ba12291), headless, stops for any install, since 2026-12-13T02:32:15.147Z) is not running; it was 0m old (slot hold)
+heavy-run: took over a stale lock — a2122153 pid 21364 (E L361 stutter: frame trace BEFORE (38ba12291), headless, stops for any install, since 2026-12-13T02:32:15.147Z) is not running; it was 0m old (slot 1)
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+trace: 301744 events
+trace: 2497091 events
+trace: 580328 events
+cars 14, back where it began true, errors 15
+OPEN    frames 675 median 7.9 p95 8.9 p99 62.5 max 233.8 | >25ms 20 >50ms 10 >100ms 3 (long total 1360 ms) | sync pipelines 14, tex 851 MB, env 0 | intro off at 4.95 s; after it: >25ms 0, >50ms 0, max null
+  by cause {"other main-thread task":{"frames":1,"ms":233.8},"unattributed":{"frames":12,"ms":854.7},"shader compile + texture upload":{"frames":2,"ms":94.1},"texture upload":{"frames":5,"ms":177.4}}
+CYCLE   frames 5389 median 7.7 p95 8.1 p99 8.6 max 303.9 | >25ms 5 >50ms 5 >100ms 4 (long total 902.4 ms) | sync pipelines 5, tex 324.4 MB, env 0
+  by cause {"unattributed":{"frames":5,"ms":902.4}}
+REFLECT frames 704 median 8 p95 15.3 p99 23 max 337.1 | >25ms 6 >50ms 1 >100ms 1 (long total 500.1 ms) | sync pipelines 11, tex 549.8 MB, env 13 | intro off at 3.29 s; after it: >25ms 0, >50ms 0, max null
+  by cause {"shader compile + texture upload":{"frames":1,"ms":337.1},"shader compile":{"frames":1,"ms":38.3},"unattributed":{"frames":4,"ms":124.7}}
+exit 0

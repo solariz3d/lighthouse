@@ -1,0 +1,6 @@
+app/test/home-drive-arrows.test.js
+app/test/home-intro.test.js
+app/test/home-world-connect.test.js
+app/test/home-world-light.test.js
+app/test/home-world-ringlight.test.js
+app/test/world-turn.test.js

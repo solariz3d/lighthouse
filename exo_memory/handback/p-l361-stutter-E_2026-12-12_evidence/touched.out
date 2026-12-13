@@ -1,0 +1,57 @@
+heavy-run: note: this label mentions timing, but a label is not read for that: only --timing (hold({ timing: true }) from node) marks a timing session, so this run does not gate another seat's --status. A timing session also takes --exclusive (GATES.md). If it is not one, nothing to do; "(not a timing session)" is no longer needed.
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+✔ row 1: no arrow buttons on Drive, in any session, with the welcome and without (removed at his word, 2026-12-12) (9244.3411ms)
+✔ row 2: the world: → glides for GLIDE's one-slot time, not a cut (2138.8718ms)
+✔ row 3: the world: a second → mid-glide retargets and nothing queues; under reduced motion a key cuts (3065.4862ms)
+✔ row 4: the world: → brings the car standing to the right on screen, ← the one on the left (1533.8557ms)
+✔ the intro ends when the load is done, and not before (21.3305ms)
+✔ a load that never ends is not hidden: the intro ends at its cap (47.6271ms)
+✔ the cap is a real bound by default: bounded, at most 20 s (0.1163ms)
+✔ the minimum is the resolve and one full lap, so the name and a lap always play out (0.0475ms)
+✔ a load done before the minimum is held until the minimum, then ends as loaded (80.1705ms)
+✔ a load done after the minimum ends it at once (0.5769ms)
+✔ a load already done when the intro starts still shows nothing: it ends at once, under QUICK_MS, never held to the minimum (0.1695ms)
+✔ a skip during the minimum ends it at once (61.4148ms)
+✔ a failed load still ends it at once, minimum or not, with its error (1.6551ms)
+✔ the cap covers the whole load on a slow PC: at least SLOW_PC times the whole load measured on L, and above the minimum (0.3106ms)
+✔ a minimum that is not a time of 0 or more is refused loudly (0.8629ms)
+✔ whole() waits for the scan, the world ready, every car placed and the sharp set, not the world ready alone (90.1905ms)
+✔ whole() also waits for the world's warm (W.looksWarm), so its captures and compiles happen under the intro (91.9903ms)
+✔ whole() fails at once when the world fails or the scan fails, so the intro ends and the placeholder shows (0.2442ms)
+✔ whole() with no world element (the stub, or a world with no W) ends with the scan and the ready, and a rejected rest never holds it (0.1216ms)
+✔ a load that fails ends the intro at once, with its error, before the cap (0.0717ms)
+✔ a skip ends it at once, and nothing after changes how it ended (0.5991ms)
+✔ a load already done (a value, or a settled promise) ends it before the cap can fire (0.1889ms)
+✔ a cap that is not a time above 0 is refused loudly, never read as no cap (0.1268ms)
+✔ the default cap timer is called as a browser calls setTimeout, so the cap fires in a page too (44.9987ms)
+✔ a world with no such name is refused at once by WORLD_CONNECT, nothing started, and the element can still connect (308.9084ms)
+✔ a name on Object.prototype is not a world (3.1539ms)
+✔ og is the world when none is named, and when it is named (1.1616ms)
+✔ the Reflection Point is a world connect accepts (L361) (0.6282ms)
+✔ row 1: the light set is the 2 bars and the 2 blades; the 4 ring quads cast no light (2832.9119ms)
+✔ row 2: the set reaches only the lit slot: its car and its deck, and the floor; every other car, deck and fixture takes the sky alone (1682.0227ms)
+✔ row 3: the set moves with the choice: after a glide only the new car and its deck take it; under reduced motion on the first frame (3214.3518ms)
+✔ row 4: SSR is traced only where the frame mixes it in (the clearcoat's Fresnel): nothing elsewhere, and the turntable top still reflects (1648.6895ms)
+✔ after a car change the old slot draws as dark as a slot never lit: no fixture of it is left on (the turntable rim, the floor ring, the pool) (4666.8494ms)
+✔ every car change fades the old slot out over LIGHT_OFF, the second and later ones too, not in one frame (1583.0711ms)
+✔ a new choice while the lights are going down or coming up never sends them back up: they go out from where they are (1559.9086ms)
+✔ a one-pixel drag moves the drawn angle by less than the full step in its first frame, and reaches it within 0.2 s (0.8495ms)
+✔ the drag is not laggy: half the step is drawn within 40 ms (TAU_DRAG) (0.1213ms)
+✔ the step does not depend on the frame rate: 60 and 144 Hz reach the same angle at the same time (0.1407ms)
+✔ a release flings from the drawn angle: the next frame continues from where the car is drawn, at the drag's speed (0.7294ms)
+✔ a release after the mouse held still 60 ms or more goes back to the slow turn (0.1443ms)
+✔ under reduced motion the drawn angle is the target at once, and the slow turn is still (0.559ms)
+✔ with no drag the car turns slowly at BASE, and a move with no drag changes nothing (0.0924ms)
+✔ another car chosen mid-drag: the drag carries on from that car's own angle, never jumping it to the old car's target (0.1656ms)
+✔ the refusals name what is wrong (0.41ms)
+✔ baseAt sets the slow turn: with no drag the car turns at baseAt(now), eases between rates, and can go straight or the other way (his 18:17) (0.7608ms)
+✔ baseAt must be a function, and a non-finite rate from it is refused (0.1675ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19281.3987
+exit 0

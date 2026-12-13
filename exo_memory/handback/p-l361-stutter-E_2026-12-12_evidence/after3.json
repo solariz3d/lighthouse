@@ -1,0 +1,1084 @@
+{
+ "syncCycle": [],
+ "syncOpenAfterIntro": [
+  {
+   "t": 1130.2000000029802,
+   "label": "mipmap-rgba8unorm-srgb-2d-array",
+   "fragLen": 1827,
+   "vertLen": 1827,
+   "targets": 1,
+   "words": [],
+   "lights": 0,
+   "textures": 2
+  },
+  {
+   "t": 1131.3999999985099,
+   "label": "renderPipeline_PMREM_equirect_19",
+   "fragLen": 2351,
+   "vertLen": 1405,
+   "targets": 1,
+   "words": [],
+   "lights": 0,
+   "textures": 1
+  },
+  {
+   "t": 1133,
+   "label": "mipmap-rgba16float-2d-array",
+   "fragLen": 1827,
+   "vertLen": 1827,
+   "targets": 1,
+   "words": [],
+   "lights": 0,
+   "textures": 2
+  },
+  {
+   "t": 1137.3999999985099,
+   "label": "renderPipeline_PMREM_ggx_20",
+   "fragLen": 3479,
+   "vertLen": 1550,
+   "targets": 1,
+   "words": [],
+   "lights": 0,
+   "textures": 0
+  },
+  {
+   "t": 1142,
+   "label": "renderPipeline_PMREM_integration_21",
+   "fragLen": 3739,
+   "vertLen": 1926,
+   "targets": 1,
+   "words": [],
+   "lights": 0,
+   "textures": 0
+  },
+  {
+   "t": 1803,
+   "label": "mipmap-rgba8unorm-2d-array",
+   "fragLen": 1827,
+   "vertLen": 1827,
+   "targets": 1,
+   "words": [],
+   "lights": 0,
+   "textures": 2
+  },
+  {
+   "t": 2281.7000000029802,
+   "label": "renderPipeline_SSRNode.SSR_110",
+   "fragLen": 12786,
+   "vertLen": 654,
+   "targets": 1,
+   "words": [],
+   "lights": 0,
+   "textures": 4
+  },
+  {
+   "t": 2282.39999999851,
+   "label": "renderPipeline_SSRNode.Copy_112",
+   "fragLen": 801,
+   "vertLen": 652,
+   "targets": 1,
+   "words": [],
+   "lights": 0,
+   "textures": 1
+  },
+  {
+   "t": 2283,
+   "label": "renderPipeline_SSRNode.Blur_111",
+   "fragLen": 1339,
+   "vertLen": 652,
+   "targets": 1,
+   "words": [],
+   "lights": 0,
+   "textures": 1
+  },
+  {
+   "t": 2283.39999999851,
+   "label": "renderPipeline_RenderPipeline_109",
+   "fragLen": 3999,
+   "vertLen": 652,
+   "targets": 1,
+   "words": [],
+   "lights": 0,
+   "textures": 4
+  },
+  {
+   "t": 4192.80000000447,
+   "label": "renderPipeline_SSRNode.SSR_110",
+   "fragLen": 12786,
+   "vertLen": 654,
+   "targets": 1,
+   "words": [],
+   "lights": 0,
+   "textures": 4
+  },
+  {
+   "t": 4193.30000000447,
+   "label": "renderPipeline_SSRNode.Copy_112",
+   "fragLen": 801,
+   "vertLen": 652,
+   "targets": 1,
+   "words": [],
+   "lights": 0,
+   "textures": 1
+  },
+  {
+   "t": 4193.89999999851,
+   "label": "renderPipeline_SSRNode.Blur_111",
+   "fragLen": 1339,
+   "vertLen": 652,
+   "targets": 1,
+   "words": [],
+   "lights": 0,
+   "textures": 1
+  },
+  {
+   "t": 4194.20000000298,
+   "label": "renderPipeline_RenderPipeline_109",
+   "fragLen": 3999,
+   "vertLen": 652,
+   "targets": 4,
+   "words": [],
+   "lights": 0,
+   "textures": 4
+  }
+ ],
+ "summary": {
+  "open2": {
+   "introOffS": 5.64,
+   "afterIntro": {
+    "frames": 208,
+    "over25": 0,
+    "over50": 0,
+    "max": null,
+    "worst": []
+   },
+   "frames": 759,
+   "seconds": 7.2,
+   "median": 7.9,
+   "p95": 9,
+   "p99": 64,
+   "max": 228.6,
+   "over25": 21,
+   "over50": 9,
+   "over100": 3,
+   "longMsTotal": 1347.5,
+   "pipeSyncTotal": 14,
+   "texMBTotal": 851,
+   "envTotal": 0,
+   "byCause": {
+    "other main-thread task": {
+     "frames": 1,
+     "ms": 228.6
+    },
+    "unattributed": {
+     "frames": 12,
+     "ms": 812.9
+    },
+    "shader compile + texture upload": {
+     "frames": 2,
+     "ms": 96.5
+    },
+    "texture upload": {
+     "frames": 6,
+     "ms": 209.5
+    }
+   },
+   "worst": [
+    {
+     "atS": 1.17,
+     "ms": 228.6,
+     "intro": 1,
+     "cause": "other main-thread task (165 ms)",
+     "gpu": [
+      [
+       "CompileShaderDXC",
+       78.7
+      ],
+      [
+       "DeviceBase::APICreateRenderPipeline",
+       72.5
+      ],
+      [
+       "CompileShaderFXC",
+       49.8
+      ],
+      [
+       "RasterDecoderImpl::DoEndRasterCHROMIUM::Flush",
+       49.3
+      ],
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       28.1
+      ],
+      [
+       "RasterDecoderImpl::DoWritePixelsINTERNAL",
+       8.6
+      ],
+      [
+       "tint::hlsl::writer::Generate",
+       4.7
+      ],
+      [
+       "Queue::Submit",
+       2.8
+      ]
+     ],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0.7,
+     "texwMs": 0,
+     "rafMs": 0,
+     "longMs": 165,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 2.29,
+     "ms": 156.6,
+     "intro": 1,
+     "cause": "unattributed (GPU or compositor)",
+     "gpu": [
+      [
+       "DeviceBase::APICreateRenderPipeline",
+       76.8
+      ],
+      [
+       "CompileShaderDXC",
+       69.7
+      ],
+      [
+       "CreatePipelineAsyncEvent::InitializeImpl",
+       53.8
+      ],
+      [
+       "tint::hlsl::writer::Generate",
+       3
+      ],
+      [
+       "Queue::Submit",
+       2.9
+      ],
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       2.8
+      ],
+      [
+       "DeviceBase::APICreateShaderModule",
+       2
+      ],
+      [
+       "D3D11Device::SignalFence",
+       0.7
+      ]
+     ],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0.2,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 0.03,
+     "ms": 129.7,
+     "intro": 1,
+     "cause": "unattributed (GPU or compositor)",
+     "gpu": [
+      [
+       "CompileShaderFXC",
+       191.6
+      ],
+      [
+       "RasterDecoderImpl::DoEndRasterCHROMIUM::Flush",
+       124.8
+      ],
+      [
+       "tint::hlsl::writer::Generate",
+       15.2
+      ],
+      [
+       "DeviceBase::APICreateShaderModule",
+       8.2
+      ],
+      [
+       "Scheduler::RunTask",
+       4.1
+      ],
+      [
+       "Queue::Submit",
+       1.3
+      ]
+     ],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 0.3,
+     "ms": 78.6,
+     "intro": 1,
+     "cause": "unattributed (GPU or compositor)",
+     "gpu": [
+      [
+       "CompileShaderFXC",
+       132.4
+      ],
+      [
+       "RasterDecoderImpl::DoEndRasterCHROMIUM::Flush",
+       120.3
+      ],
+      [
+       "tint::hlsl::writer::Generate",
+       5.7
+      ],
+      [
+       "DeviceBase::APICreateShaderModule",
+       2
+      ]
+     ],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 1.6,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 0.23,
+     "ms": 70.8,
+     "intro": 1,
+     "cause": "unattributed (GPU or compositor)",
+     "gpu": [
+      [
+       "RasterDecoderImpl::DoEndRasterCHROMIUM::Flush",
+       111
+      ],
+      [
+       "CompileShaderFXC",
+       106.3
+      ],
+      [
+       "tint::hlsl::writer::Generate",
+       4.1
+      ],
+      [
+       "DeviceBase::APICreateShaderModule",
+       1.3
+      ]
+     ],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0.5,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 0.16,
+     "ms": 69.7,
+     "intro": 1,
+     "cause": "unattributed (GPU or compositor)",
+     "gpu": [
+      [
+       "CompileShaderFXC",
+       120.7
+      ],
+      [
+       "RasterDecoderImpl::DoEndRasterCHROMIUM::Flush",
+       99.3
+      ],
+      [
+       "tint::hlsl::writer::Generate",
+       5.8
+      ],
+      [
+       "DeviceBase::APICreateShaderModule",
+       2.8
+      ],
+      [
+       "DXGISwapChainImageBacking::Present",
+       1.4
+      ],
+      [
+       "Queue::Submit",
+       1.3
+      ],
+      [
+       "Scheduler::RunTask",
+       1.2
+      ],
+      [
+       "D3D11Device::SignalFence",
+       1
+      ]
+     ],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 1.4,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 0.99,
+     "ms": 68.4,
+     "intro": 1,
+     "cause": "unattributed (GPU or compositor)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       68.7
+      ],
+      [
+       "RasterDecoderImpl::DoEndRasterCHROMIUM::Flush",
+       0.6
+      ]
+     ],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 1.8,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 1.1,
+     "ms": 64,
+     "intro": 1,
+     "cause": "shader compile (5 pipelines built at draw) + texture upload (33.6 MB)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       36.1
+      ],
+      [
+       "RasterDecoderImpl::DoWritePixelsINTERNAL",
+       8.6
+      ],
+      [
+       "CompileShaderDXC",
+       8.6
+      ],
+      [
+       "CompileShaderFXC",
+       2.8
+      ],
+      [
+       "BufferD3D12::MapInternal",
+       0.9
+      ],
+      [
+       "D3D11Device::SignalFence",
+       0.6
+      ],
+      [
+       "tint::hlsl::writer::Generate",
+       0.6
+      ],
+      [
+       "RasterDecoderImpl::DoEndRasterCHROMIUM::Flush",
+       0.5
+      ]
+     ],
+     "pipeSync": 5,
+     "pipeSyncMs": 0.2,
+     "texMB": 33.55,
+     "texMs": 26.2,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 0.42,
+     "ms": 55.1,
+     "intro": 1,
+     "cause": "unattributed (GPU or compositor)",
+     "gpu": [
+      [
+       "CompileShaderFXC",
+       113.9
+      ],
+      [
+       "RasterDecoderImpl::DoEndRasterCHROMIUM::Flush",
+       91.5
+      ],
+      [
+       "tint::hlsl::writer::Generate",
+       5.9
+      ],
+      [
+       "DeviceBase::APICreateShaderModule",
+       1.8
+      ],
+      [
+       "Queue::Submit",
+       0.6
+      ],
+      [
+       "RasterDecoderImpl::DoRasterCHROMIUM::Deserializing",
+       0.5
+      ]
+     ],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0.2,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 5.44,
+     "ms": 46.9,
+     "intro": 1,
+     "cause": "unattributed (GPU or compositor)",
+     "gpu": [
+      [
+       "CompileShaderFXC",
+       74.8
+      ],
+      [
+       "Scheduler::RunTask",
+       47.4
+      ],
+      [
+       "CreatePipelineAsyncEvent::InitializeImpl",
+       22.5
+      ],
+      [
+       "tint::hlsl::writer::Generate",
+       3.7
+      ],
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       0.5
+      ]
+     ],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0.7,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 2.54,
+     "ms": 46.7,
+     "intro": 1,
+     "cause": "texture upload (43.0 MB)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       8.2
+      ],
+      [
+       "RasterDecoderImpl::DoWritePixelsINTERNAL",
+       4.5
+      ],
+      [
+       "Queue::Submit",
+       2.4
+      ],
+      [
+       "CommandBufferService:PutChanged",
+       1.1
+      ]
+     ],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 42.99,
+     "texMs": 38.1,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 2.5,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 3.07,
+     "ms": 39.3,
+     "intro": 1,
+     "cause": "unattributed (GPU or compositor)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       32.8
+      ],
+      [
+       "BufferD3D12::MapInternal",
+       18.7
+      ],
+      [
+       "Queue::Submit",
+       12.5
+      ]
+     ],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0.7,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 2.62,
+     "ms": 38.1,
+     "intro": 1,
+     "cause": "texture upload (43.0 MB)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       7.6
+      ],
+      [
+       "RasterDecoderImpl::DoWritePixelsINTERNAL",
+       4.4
+      ],
+      [
+       "Queue::Submit",
+       2.1
+      ]
+     ],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 42.99,
+     "texMs": 26.2,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 1.9,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 1.89,
+     "ms": 35.3,
+     "intro": 1,
+     "cause": "unattributed (GPU or compositor)",
+     "gpu": [
+      [
+       "CompileShaderDXC",
+       409.8
+      ],
+      [
+       "CreatePipelineAsyncEvent::InitializeImpl",
+       70.3
+      ],
+      [
+       "tint::hlsl::writer::Generate",
+       25.9
+      ],
+      [
+       "DeviceBase::APICreateShaderModule",
+       13.1
+      ],
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       1.7
+      ],
+      [
+       "RasterDecoderImpl::DoWritePixelsINTERNAL",
+       1.6
+      ],
+      [
+       "ShaderModuleD3D12::Compile",
+       1.4
+      ]
+     ],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0.2,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 1.79,
+     "ms": 32.5,
+     "intro": 1,
+     "cause": "shader compile (1 pipeline built at draw) + texture upload (67.6 MB)",
+     "gpu": [
+      [
+       "BufferD3D12::MapInternal",
+       9.7
+      ],
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       8.1
+      ]
+     ],
+     "pipeSync": 1,
+     "pipeSyncMs": 0,
+     "texMB": 67.64,
+     "texMs": 15.2,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    }
+   ]
+  },
+  "tree": "wt",
+  "cars": 14,
+  "carsLoaded": 14,
+  "cycleBack": true,
+  "open": {
+   "firstFrameMs": 2297.9,
+   "restMs": 2983
+  },
+  "cycle": {
+   "introOffS": null,
+   "afterIntro": {
+    "frames": 0,
+    "over25": 0,
+    "over50": 0,
+    "max": null,
+    "worst": []
+   },
+   "frames": 5440,
+   "seconds": 41.9,
+   "median": 7.8,
+   "p95": 8.1,
+   "p99": 8.5,
+   "max": 31.5,
+   "over25": 1,
+   "over50": 0,
+   "over100": 0,
+   "longMsTotal": 31.5,
+   "pipeSyncTotal": 0,
+   "texMBTotal": 324.4,
+   "envTotal": 0,
+   "byCause": {
+    "unattributed": {
+     "frames": 1,
+     "ms": 31.5
+    }
+   },
+   "worst": [
+    {
+     "atS": 13.79,
+     "ms": 31.5,
+     "intro": 0,
+     "cause": "unattributed (GPU or compositor)",
+     "gpu": [
+      [
+       "BufferD3D12::MapInternal",
+       18.3
+      ],
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       18.1
+      ],
+      [
+       "Queue::Submit",
+       12
+      ],
+      [
+       "WinVSyncProvider::GetVSyncIntervalIfAvailable",
+       0.5
+      ]
+     ],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 1.2,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    }
+   ]
+  },
+  "reflect": {
+   "state": {
+    "envs": 14,
+    "compiled": 14,
+    "n": 14,
+    "world": "reflection"
+   },
+   "introOffS": 4.98,
+   "afterIntro": {
+    "frames": 166,
+    "over25": 0,
+    "over50": 0,
+    "max": null,
+    "worst": []
+   },
+   "frames": 683,
+   "seconds": 6.3,
+   "median": 8,
+   "p95": 15.5,
+   "p99": 23.5,
+   "max": 397.2,
+   "over25": 4,
+   "over50": 1,
+   "over100": 1,
+   "longMsTotal": 504.3,
+   "pipeSyncTotal": 11,
+   "texMBTotal": 549.8,
+   "envTotal": 13,
+   "byCause": {
+    "shader compile + texture upload": {
+     "frames": 1,
+     "ms": 397.2
+    },
+    "unattributed": {
+     "frames": 2,
+     "ms": 70
+    },
+    "shader compile": {
+     "frames": 1,
+     "ms": 37.1
+    }
+   },
+   "worst": [
+    {
+     "atS": 0.16,
+     "ms": 397.2,
+     "intro": 1,
+     "cause": "shader compile (1 pipeline built at draw) + texture upload (56.0 MB)",
+     "gpu": [
+      [
+       "CompileShaderDXC",
+       258
+      ],
+      [
+       "DeviceBase::APICreateRenderPipeline",
+       113
+      ],
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       40.2
+      ],
+      [
+       "tint::hlsl::writer::Generate",
+       4.6
+      ],
+      [
+       "DeviceBase::APICreateShaderModule",
+       2.7
+      ],
+      [
+       "Queue::Submit",
+       2
+      ],
+      [
+       "BufferD3D12::MapInternal",
+       1.5
+      ]
+     ],
+     "pipeSync": 1,
+     "pipeSyncMs": 0,
+     "texMB": 55.95,
+     "texMs": 3.6,
+     "carMs": 1.9,
+     "texwMs": 0.2,
+     "rafMs": 0.2,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 0.04,
+     "ms": 38.4,
+     "intro": 0,
+     "cause": "unattributed (GPU or compositor)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       47
+      ]
+     ],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 1.61,
+     "ms": 37.1,
+     "intro": 1,
+     "cause": "shader compile (1 pipeline built at draw)",
+     "gpu": [
+      [
+       "BufferD3D12::MapInternal",
+       19.2
+      ],
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       18.4
+      ],
+      [
+       "Queue::Submit",
+       12.8
+      ]
+     ],
+     "pipeSync": 1,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 3.9,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 1.2,
+     "ms": 31.6,
+     "intro": 1,
+     "cause": "unattributed (GPU or compositor)",
+     "gpu": [
+      [
+       "DeviceBase::APICreateRenderPipeline",
+       34.5
+      ],
+      [
+       "CompileShaderDXC",
+       31
+      ],
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       3
+      ],
+      [
+       "tint::hlsl::writer::Generate",
+       2
+      ],
+      [
+       "Queue::Submit",
+       0.7
+      ],
+      [
+       "DeviceBase::APICreateShaderModule",
+       0.7
+      ],
+      [
+       "CommandBufferService:PutChanged",
+       0.5
+      ]
+     ],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 2.1,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    }
+   ]
+  },
+  "traced": {
+   "open": 351992,
+   "cycle": 2517532,
+   "reflect": 588867,
+   "gpuPids": 1
+  },
+  "errors": 15
+ },
+ "logs": [
+  "THREE.MeshPhysicalMaterial: The \"iridescenceThicknessRange\" property has been replaced by \"iridescenceThicknessMinimum\" and \"iridescenceThicknessMaximum\".",
+  "THREE.WebGPURenderer: Render pipeline creation failed (renderPipeline_RenderPipeline_109): Color target has no corresponding fragment stage output but writeMask (ColorWriteMask::(Red|Green|Blue|Alpha)",
+  "THREE.WebGPURenderer: Uncaptured WebGPU GPUValidationError: [Invalid RenderPipeline \"renderPipeline_RenderPipeline_109\"] is invalid due to a previous error.\n - While encoding [RenderPassEncoder (unlab",
+  "THREE.WebGPURenderer: Uncaptured WebGPU GPUValidationError: [Invalid CommandBuffer from CommandEncoder \"renderContext_5\"] is invalid due to a previous error.\n - While calling [Queue].Submit([[Invalid ",
+  "THREE.WebGPURenderer: Uncaptured WebGPU GPUValidationError: [Invalid RenderPipeline \"renderPipeline_RenderPipeline_109\"] is invalid due to a previous error.\n - While encoding [RenderPassEncoder (unlab",
+  "THREE.WebGPURenderer: Uncaptured WebGPU GPUValidationError: [Invalid CommandBuffer from CommandEncoder \"renderContext_5\"] is invalid due to a previous error.\n - While calling [Queue].Submit([[Invalid ",
+  "THREE.WebGPURenderer: Uncaptured WebGPU GPUValidationError: [Invalid RenderPipeline \"renderPipeline_RenderPipeline_109\"] is invalid due to a previous error.\n - While encoding [RenderPassEncoder (unlab",
+  "THREE.WebGPURenderer: Uncaptured WebGPU GPUValidationError: [Invalid CommandBuffer from CommandEncoder \"renderContext_5\"] is invalid due to a previous error.\n - While calling [Queue].Submit([[Invalid ",
+  "THREE.WebGPURenderer: Render pipeline creation failed (renderPipeline_RenderPipeline_1160): Color target has no corresponding fragment stage output but writeMask (ColorWriteMask::(Red|Green|Blue|Alpha",
+  "THREE.WebGPURenderer: Uncaptured WebGPU GPUValidationError: [Invalid RenderPipeline \"renderPipeline_RenderPipeline_1160\"] is invalid due to a previous error.\n - While encoding [RenderPassEncoder (unla",
+  "THREE.WebGPURenderer: Uncaptured WebGPU GPUValidationError: [Invalid CommandBuffer from CommandEncoder \"renderContext_13\"] is invalid due to a previous error.\n - While calling [Queue].Submit([[Invalid",
+  "THREE.WebGPURenderer: Uncaptured WebGPU GPUValidationError: [Invalid RenderPipeline \"renderPipeline_RenderPipeline_1160\"] is invalid due to a previous error.\n - While encoding [RenderPassEncoder (unla",
+  "THREE.WebGPURenderer: Uncaptured WebGPU GPUValidationError: [Invalid CommandBuffer from CommandEncoder \"renderContext_13\"] is invalid due to a previous error.\n - While calling [Queue].Submit([[Invalid",
+  "THREE.WebGPURenderer: Uncaptured WebGPU GPUValidationError: [Invalid RenderPipeline \"renderPipeline_RenderPipeline_1160\"] is invalid due to a previous error.\n - While encoding [RenderPassEncoder (unla",
+  "THREE.WebGPURenderer: Uncaptured WebGPU GPUValidationError: [Invalid CommandBuffer from CommandEncoder \"renderContext_13\"] is invalid due to a previous error.\n - While calling [Queue].Submit([[Invalid"
+ ],
+ "reflectSteps": [
+  {
+   "name": "scan",
+   "ms": 0
+  },
+  {
+   "name": "renderer.init",
+   "ms": 103.4
+  },
+  {
+   "name": "env",
+   "ms": 14
+  },
+  {
+   "name": "cars (5 first)",
+   "ms": 475.2
+  },
+  {
+   "name": "compile",
+   "ms": 518.4
+  },
+  {
+   "name": "first frame",
+   "ms": 45.8
+  }
+ ]
+}
