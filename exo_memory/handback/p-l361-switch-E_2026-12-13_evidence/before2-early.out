@@ -1,0 +1,49 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+trace: 468964 events
+trace: 467 events
+trace: 506686 events
+trace: 2228494 events
+cars 14, back where it began true, errors 15
+OPEN    frames 2219 median 2.8 p95 3 p99 22.2 max 261.1 | >25ms 19 >50ms 9 >100ms 3 (long total 1444.6 ms) | sync pipelines 10, tex 851 MB, env 0 | intro off at 6.59 s; after it: >25ms 0, >50ms 0, max null
+  by cause {"other main-thread task":{"frames":1,"ms":261.1},"unattributed":{"frames":9,"ms":816.9},"shader compile + texture upload":{"frames":2,"ms":113.8},"texture upload":{"frames":7,"ms":252.8}}
+CYCLE   frames 0 median null p95 null p99 null max null | >25ms 0 >50ms 0 >100ms 0 (long total 0 ms) | sync pipelines 0, tex 0 MB, env 0
+  by cause {}
+SW1     frames 1369 median 2.8 p95 2.9 p99 2.9 max 372.2 | >25ms 3 >50ms 1 >100ms 1 (long total 433.3 ms) | sync pipelines 2, tex 0 MB, env 0 | car 13 envs 14 compiled 13
+    RUN 0.135s 52.5ms self [["build three.tsl.js:1851",3.1],["createCommandEncoder ",2.2],["sweep page.js:46",2.1],["_update three.webgpu.js:8906",2]]
+    RUN 0.548s 627.4ms self [["_renderObjectDirect three.webgpu.js:26288",18.8],["writeBuffer ",16.4],["updateByType three.webgpu.js:27090",13.3],["submit ",10.5]]
+    RUN 1.178s 530.7ms self [["updateMatrixWorld three.core.js:13071",16.8],["_renderObjectDirect three.webgpu.js:26288",12.4],["updateByType three.webgpu.js:27090",8.7],["writeBuffer ",8.4]]
+    RUN 1.734s 111.1ms self [["submit ",7.9],["writeBuffer ",2.8],["_renderScene three.webgpu.js:24221",1.7],["_renderObjectDirect three.webgpu.js:26288",1.6]]
+    RUN 1.848s 67.9ms self [["updateMatrixWorld three.core.js:13071",2.2],["(anon) reflection.js:277",1.6],["writeBuffer ",1.4],["past mirror.js:323",1.1]]
+    RUN 1.949s 294.8ms self [["updateMatrixWorld three.core.js:13071",9.5],["updateByType three.webgpu.js:27090",8.1],["_renderObjectDirect three.webgpu.js:26288",7.6],["(anon) reflection.js:277",6.1]]
+    RUN 2.27s 2142.7ms self [["submit ",72.7],["_renderObjectDirect three.webgpu.js:26288",69.4],["writeBuffer ",65.5],["updateMatrixWorld three.core.js:13071",37.2]]
+    FX [["attach",0.006,0.1],["prime",0.006,0.7],["feedbackStep",0.008,20.6],["feedbackStep",0.036,6.7],["feedbackStep",0.406,3.4],["feedbackStep",1.766,3.7],["feedbackStep",2.049,4.5],["feedbackStep",4.06,4.9]]
+    0.03s 372.2ms unattributed (GPU or compositor) | fx [["tick",0.4],["feedbackStep",9.7]] | pipes [] | raf 10.7 long 0 | CompileShaderDXC 200, APICreateRenderPipeline 103.7, Generate 39.5
+    1.77s 33.3ms unattributed (GPU or compositor) | fx [["feedbackStep",6.2],["tick",0.1]] | pipes [] | raf 1.7 long 0 | CompileShaderDXC 16.6, APICreateRenderPipeline 14, Generate 1.9
+    0s 27.8ms shader compile (1 pipeline built at draw) | fx [["feedbackStep",24.3],["tick",0.3],["attach",0.1],["prime",0.7]] | pipes ["renderPipeline_MeshBasicNodeMaterial_966"] | raf 22.8 long 0 | 
+SW2     frames 1385 median 2.8 p95 2.9 p99 3 max 50 | >25ms 2 >50ms 0 >100ms 0 (long total 77.8 ms) | sync pipelines 0, tex 0 MB, env 0 | car 12 envs 14 compiled 12
+    RUN 0.2s 480.8ms self [["submit ",18.4],["writeBuffer ",13.7],["_renderObjectDirect three.webgpu.js:26288",12.8],["updateByType three.webgpu.js:27090",8.2]]
+    RUN 0.685s 131.5ms self [["(anon) reflection.js:277",3.8],["_renderObjectDirect three.webgpu.js:26288",3.7],["writeBuffer ",3.3],["submit ",2.9]]
+    RUN 0.822s 476.2ms self [["_renderObjectDirect three.webgpu.js:26288",15.4],["updateMatrixWorld three.core.js:13071",13.7],["writeBuffer ",11.7],["(anon) reflection.js:277",8.1]]
+    RUN 1.302s 139.4ms self [["submit ",3.5],["updateByType three.webgpu.js:27090",3.3],["(anon) reflection.js:277",3.2],["beginRenderPass ",2.8]]
+    RUN 1.447s 150.2ms self [["submit ",9.2],["updateMatrixWorld three.core.js:13071",5],["writeBuffer ",3.3],["updateByType three.webgpu.js:27090",2.7]]
+    RUN 1.638s 392.3ms self [["build three.tsl.js:1851",11.8],["writeBuffer ",11.4],["_renderObjectDirect three.webgpu.js:26288",8.8],["updateMatrixWorld three.core.js:13071",7.8]]
+    RUN 2.035s 34.3ms self [["updateByType three.webgpu.js:27090",1.1],["updateMatrixWorld three.core.js:13071",1.1],["getCurrentTexture ",1.1],["get value three.tsl.js:18773",0.6]]
+    RUN 2.072s 33.3ms self [["updateMatrixWorld three.core.js:13071",1.1],["submit ",1.1],["updateForRender three.webgpu.js:18850",0.6],["beginRender three.webgpu.js:49469",0.6]]
+    RUN 2.108s 72.4ms self [["updateByType three.webgpu.js:27090",3.3],["updateForRender three.webgpu.js:18850",1.8],["updateMatrixWorld three.core.js:13071",1.6],["multiplyMatrices three.core.js:10564",1.6]]
+    RUN 2.186s 945.2ms self [["submit ",29.8],["writeBuffer ",22.4],["updateMatrixWorld three.core.js:13071",21.3],["now ",14.8]]
+    RUN 3.136s 659.2ms self [["submit ",23.1],["writeBuffer ",17.1],["_renderObjectDirect three.webgpu.js:26288",14.6],["updateByType three.webgpu.js:27090",13.2]]
+    RUN 3.8s 281.3ms self [["submit ",12.6],["writeBuffer ",8.1],["(anon) reflection.js:277",7.3],["_renderObjectDirect three.webgpu.js:26288",5.5]]
+    FX [["attach",0.002,0],["prime",0.002,0.3],["feedbackStep",0.004,11.4],["feedbackStep",1.495,50.2],["feedbackStep",1.546,29.1]]
+    1.5s 50ms other main-thread task (50 ms) | fx [["tick",0.1],["feedbackStep",50.2]] | pipes [] | raf 0 long 50 | 
+    1.55s 27.8ms frame JS (50 ms in rAF) | fx [["feedbackStep",79.3],["tick",0.2]] | pipes [] | raf 50.3 long 0 | 
+SW3     frames 1357 median 2.8 p95 2.9 p99 5.5 max 155.6 | >25ms 1 >50ms 1 >100ms 1 (long total 155.6 ms) | sync pipelines 2, tex 0 MB, env 0 | car 11 envs 14 compiled 11
+    RUN 0.133s 1461.5ms self [["writeBuffer ",44.4],["submit ",38.6],["_renderObjectDirect three.webgpu.js:26288",32.9],["updateByType three.webgpu.js:27090",29.8]]
+    RUN 1.597s 31.1ms self [["updateByType three.webgpu.js:27090",1.7],["_renderObjectDirect three.webgpu.js:26288",1.6],["updateMatrixWorld three.core.js:13071",1.1],["beginRenderPass ",0.9]]
+    RUN 1.633s 135.1ms self [["build three.tsl.js:1851",26.1],["getDataFromNode three.webgpu.js:14596",6.6],["analyze three.tsl.js:1729",6],["_getChildren three.tsl.js:1356",4.7]]
+    RUN 1.772s 866.8ms self [["_renderObjectDirect three.webgpu.js:26288",29.4],["writeBuffer ",29.4],["updateByType three.webgpu.js:27090",28.6],["updateMatrixWorld three.core.js:13071",21.9]]
+    RUN 2.751s 1388.4ms self [["_renderObjectDirect three.webgpu.js:26288",53.7],["submit ",48.4],["updateByType three.webgpu.js:27090",42.7],["writeBuffer ",39.4]]
+    FX [["attach",0.002,0],["prime",0.002,0.5],["feedbackStep",0.004,9.7],["feedbackStep",1.493,15.5],["feedbackStep",1.509,155],["feedbackStep",2.528,3.2],["feedbackStep",3.915,4.4]]
+    1.51s 155.6ms other main-thread task (155 ms) | fx [["feedbackStep",170.5],["tick",0]] | pipes ["renderPipeline_MeshPhysicalNodeMaterial_2651"] | raf 15.7 long 155 | Submit 0.6
+REFLECT frames 1674 median 2.8 p95 8.5 p99 22.2 max 758.4 | >25ms 13 >50ms 5 >100ms 2 (long total 1561.2 ms) | sync pipelines 14, tex 550.1 MB, env 13 | intro off at 6.31 s; after it: >25ms 0, >50ms 0, max null
+  by cause {"shader compile + texture upload":{"frames":1,"ms":758.4},"unattributed":{"frames":10,"ms":722},"other main-thread task":{"frames":1,"ms":55.7},"texture upload":{"frames":1,"ms":25.1}}
+exit 0

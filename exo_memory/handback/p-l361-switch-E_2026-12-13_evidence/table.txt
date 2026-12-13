@@ -1,0 +1,74 @@
+main 0c34de74c [before-settled]
+  SW1 264 ms, 2 over 25 (worst at 0.02 s)
+  SW2 47.3 ms, 2 over 25 (worst at 1.5 s)
+  SW3 127.9 ms, 1 over 25 (worst at 1.5 s)
+  load: intro lets go at 5.94 s, worst frame under it 572.3 ms at 0.15 s
+    SW1 0.02s 264ms unattributed (GPU or compositor) | fx [["tick",0.2],["feedbackStep",1.9]] | pipes [] | CompileShaderDXC 140.5, APICreateRenderPipeline 78, Generate 27.2
+    SW1 1.66s 33.4ms unattributed (GPU or compositor) | fx [["tick",0.2],["feedbackStep",2.1]] | pipes [] | CompileShaderDXC 16.7, APICreateRenderPipeline 14.4, Generate 1.7
+    SW2 1.5s 47.3ms unattributed (GPU or compositor) | fx [["tick",0.1],["feedbackStep",47.3]] | pipes [] | 
+    SW2 1.54s 30.5ms frame JS (47 ms in rAF) | fx [["feedbackStep",78.2],["tick",0]] | pipes [] | HandleDawnCommands 0.6
+    SW3 1.5s 127.9ms shader compile (1 pipeline built at draw) | fx [["feedbackStep",134],["tick",0.1]] | pipes ["renderPipeline_MeshPhysicalNodeMaterial_2651","renderPipeline_MeshPhysicalNodeMaterial_2649"] | APICreateRenderPipeline 4.4, Submit 0.6
+main 0c34de74c [before2-settled]
+  SW1 269.3 ms, 2 over 25 (worst at 0.02 s)
+  SW2 44.4 ms, 2 over 25 (worst at 1.5 s)
+  SW3 169.5 ms, 1 over 25 (worst at 1.5 s)
+  load: intro lets go at 6.45 s, worst frame under it 719.4 ms at 0.15 s
+    SW1 0.02s 269.3ms unattributed (GPU or compositor) | fx [["feedbackStep",12.1],["tick",0]] | pipes ["renderPipeline_MeshBasicNodeMaterial_966"] | CompileShaderDXC 145, APICreateRenderPipeline 79, Generate 27.6
+    SW1 1.67s 41.7ms unattributed (GPU or compositor) | fx [["feedbackStep",5.7],["tick",0.1]] | pipes [] | Present 25.9, CompileShaderDXC 22.1, APICreateRenderPipeline 13.6
+    SW2 1.5s 44.4ms unattributed (GPU or compositor) | fx [["feedbackStep",46.7],["tick",0.1]] | pipes [] | Present 38.7
+    SW2 1.54s 36.2ms frame JS (46 ms in rAF) | fx [["feedbackStep",80.7],["tick",0.2]] | pipes [] | Present 7.4
+    SW3 1.5s 169.5ms frame JS (19 ms in rAF) | fx [["feedbackStep",186.2],["tick",0.1]] | pipes ["renderPipeline_MeshPhysicalNodeMaterial_2651"] | Present 23.9, Submit 0.7
+main 0c34de74c [before3]
+  SW1 322.2 ms, 2 over 25 (worst at 0.02 s)
+  SW2 63.9 ms, 3 over 25 (worst at 1.49 s)
+  SW3 183.3 ms, 1 over 25 (worst at 1.51 s)
+  load: intro lets go at 7.24 s, worst frame under it 713.8 ms at 0.13 s
+    SW1 0.02s 322.2ms unattributed (GPU or compositor) | fx [["feedbackStep",20.1],["tick",0.3]] | pipes [] | CompileShaderDXC 178.5, APICreateRenderPipeline 93.8, Generate 29.7
+    SW1 1.72s 41.7ms unattributed (GPU or compositor) | fx [["feedbackStep",7.7],["tick",0.1]] | pipes ["renderPipeline_MeshBasicNodeMaterial_967"] | CompileShaderDXC 20.9, APICreateRenderPipeline 15.8, Generate 2.2
+    SW2 1.49s 63.9ms other main-thread task (66 ms) | fx [["feedbackStep",66.3],["tick",0.1]] | pipes [] | 
+    SW2 1.56s 47.3ms frame JS (66 ms in rAF) | fx [["feedbackStep",112.6],["tick",0.1]] | pipes [] | 
+    SW3 1.51s 183.3ms frame JS (19 ms in rAF) | fx [["feedbackStep",201.6],["tick",0.1]] | pipes ["renderPipeline_MeshPhysicalNodeMaterial_2651"] | APICreateRenderPipeline 9.8, Submit 0.8
+main 0c34de74c [before4]
+  SW1 275 ms, 2 over 25 (worst at 0.03 s)
+  SW2 58.4 ms, 2 over 25 (worst at 1.5 s)
+  SW3 152.7 ms, 1 over 25 (worst at 1.51 s)
+  load: intro lets go at 6.22 s, worst frame under it 719.6 ms at 0.14 s
+    SW1 0.03s 275ms unattributed (GPU or compositor) | fx [["tick",0.3],["feedbackStep",5]] | pipes [] | CompileShaderDXC 146.9, APICreateRenderPipeline 78.9, Generate 30.1
+    SW1 1.67s 38.9ms unattributed (GPU or compositor) | fx [["feedbackStep",6.7],["tick",0.1]] | pipes ["renderPipeline_MeshBasicNodeMaterial_967"] | CompileShaderDXC 17.8, APICreateRenderPipeline 15.4, Generate 1.8
+    SW2 1.5s 58.4ms other main-thread task (59 ms) | fx [["tick",0.1],["feedbackStep",59.5]] | pipes [] | 
+    SW2 1.56s 38.9ms frame JS (60 ms in rAF) | fx [["feedbackStep",97.2],["tick",0.2]] | pipes [] | HandleDawnCommands 0.5
+    SW3 1.51s 152.7ms frame JS (21 ms in rAF) | fx [["feedbackStep",173.3],["tick",0.1]] | pipes ["renderPipeline_MeshPhysicalNodeMaterial_2651"] | APICreateRenderPipeline 8.8, RunTask 0.9, Submit 0.6
+main 0c34de74c, early [before2-early]
+  SW1 372.2 ms, 3 over 25 (worst at 0.03 s)
+  SW2 50 ms, 2 over 25 (worst at 1.5 s)
+  SW3 155.6 ms, 1 over 25 (worst at 1.51 s)
+  load: intro lets go at 6.31 s, worst frame under it 758.4 ms at 0.13 s
+    SW1 0.03s 372.2ms unattributed (GPU or compositor) | fx [["tick",0.4],["feedbackStep",9.7]] | pipes [] | CompileShaderDXC 200, APICreateRenderPipeline 103.7, Generate 39.5
+    SW1 1.77s 33.3ms unattributed (GPU or compositor) | fx [["feedbackStep",6.2],["tick",0.1]] | pipes [] | CompileShaderDXC 16.6, APICreateRenderPipeline 14, Generate 1.9
+    SW2 1.5s 50ms other main-thread task (50 ms) | fx [["tick",0.1],["feedbackStep",50.2]] | pipes [] | 
+    SW2 1.55s 27.8ms frame JS (50 ms in rAF) | fx [["feedbackStep",79.3],["tick",0.2]] | pipes [] | 
+    SW3 1.51s 155.6ms other main-thread task (155 ms) | fx [["feedbackStep",170.5],["tick",0]] | pipes ["renderPipeline_MeshPhysicalNodeMaterial_2651"] | Submit 0.6
+fix 967fd8960 [after-settled]
+  SW1 25 ms, 0 over 25
+  SW2 13.9 ms, 0 over 25
+  SW3 150.1 ms, 1 over 25 (worst at 2.39 s)
+  load: intro lets go at 8.56 s, worst frame under it 922.3 ms at 0.16 s
+    SW3 2.39s 150.1ms other main-thread task (150 ms) | fx [["feedbackStep",149.9],["tick",0.2]] | pipes [] | GetVSyncIntervalIfAvailable 86.3, RunTask 31.6, CommandBufferService:PutChanged 29.4
+fix 967fd8960 [after-settled2]
+  SW1 22.3 ms, 0 over 25
+  SW2 16.6 ms, 0 over 25
+  SW3 160.7 ms, 2 over 25 (worst at 2.21 s)
+  load: intro lets go at 8.64 s, worst frame under it 713.9 ms at 0.12 s
+    SW3 2.21s 160.7ms other main-thread task (159 ms) | fx [["tick",0.3],["feedbackStep",156.7]] | pipes [] | RunTask 75.3, GetVSyncIntervalIfAvailable 30.6, HandleDawnCommands 25.7
+    SW3 2.09s 60.4ms other main-thread task (58 ms) | fx [["feedbackStep",60.8],["tick",0.1]] | pipes [] | GetVSyncIntervalIfAvailable 35.3, SignalFence 29.6, HandleDawnCommands 12.6
+fix 967fd8960 [after-settled3]
+  SW1 27.8 ms, 1 over 25 (worst at 0.03 s)
+  SW2 16.8 ms, 0 over 25
+  SW3 22.2 ms, 0 over 25
+  load: intro lets go at 8.58 s, worst frame under it 652.9 ms at 0.15 s
+    SW1 0.03s 27.8ms unattributed (GPU or compositor) | fx [["tick",0.3],["feedbackStep",4.6]] | pipes [] | RunTask 25.9, CompileShaderFXC 23.7, Submit 1.4
+fix 967fd8960, early [after-early]
+  SW1 25 ms, 0 over 25
+  SW2 14 ms, 0 over 25
+  SW3 16.7 ms, 0 over 25
+  load: intro lets go at 9.51 s, worst frame under it 880.7 ms at 0.12 s
