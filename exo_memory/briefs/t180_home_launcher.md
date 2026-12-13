@@ -545,3 +545,5 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **18:56 (D), his:** "keep the lit streaks and add the new smoke too it looks sick". Streaks stay as built (ungated); the Black Box billows are added on the 9/14 deg gate.
 
 - **18:58 (D), his:** "going in between cars it looks even worse imo the effects are just toned down rather than finding the right calcualtions to make it look correct from all angles". Veto of the quieting; to A: depth-carrying feedback reprojected per pixel by the camera change.
+
+- **00:32 (D, 12-13), his:** "defintelyt should have installed it long ago". Trains 18-24 waited ~5.5 h on his word. Rule now: install when tasklist shows no hub process.
