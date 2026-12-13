@@ -2626,3 +2626,5 @@ Claim (could be wrong): his 08:19 crash was Export to Assetto Corsa: `v8-oom-sta
 - Evidence: c-l361-trail 51fdc5a1c; one timing session of three rows (p50 3.5/3.5/3.5, p95 5.1/5.0/5.1); stills c1 (old fade, run cut) and c2 (lifted, run visible) in C:\consonance-scratch\c-l361t\run\shots.
 - Hand-back: `exo_memory/handback/p-l361-trail-C_2026-12-12.md`
 - Falsifier: wrong if his installed hub on D drops below 144 Hz on this world with the trail on, where train 8 held it.
+- L361 depth (2026-12-12): the car's wake (a Kelvin V of feathered crests, transverse crests and churned wheel lines from rec.trail, in the floor's slope and shade) reads through the hub's feedback trail only as light/dark inside its amber tint, and from the low camera as streaming troughs rather than a drawn V; at 35 m/s with r 0.38 m the X hubs alias to about -2 deg/frame at 60 Hz (inferred). Evidence: builder c-l361-depth 5c97ccb, stills w4_* and wdbg3/4 in C:/consonance-scratch/c-l361d/run/shots. Hand-back: exo_memory/handback/p-l361-depth-C_2026-12-12.md
+- Falsifier: wrong if on his 144 Hz screen the floor behind the moving car shows no wake he can point to.
