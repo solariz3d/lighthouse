@@ -522,3 +522,6 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 
 - **18:16 (D), his:** "also increase the trail like 10% with the same measure of opacity". Librarian: REACH 2.5 -> 2.75 s (lib-trail-110 1e737cb).
 - **18:17 (D), his:** "also in the reflection point, the car only cycles spinning one way, what if it randomly turned the other way every once and a while, or even drove straight for a bit etc". Librarian: turn.js baseAt + reflection spells (lib-wander 88d9cb7); og unchanged.
+
+- **18:19 (D), his:** "also  just noticed this, but the water texture on the ground is static and does not move, while the car supposedly is supposed to be traversing it." To C: the floor ripple offset by the travel (uFlow).
+- **18:20 (D), his:** "also towards the light ray in the background, the orange horizon looks like a solid line, you shouldnnt be able to see a horizon at all". To C: fade the floor into the sky, no edge.
