@@ -551,3 +551,6 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **00:36 (D, 12-13), his:** "it looks so good, except the particles are too big and too far and in between also dont like their color". Librarian: lib-motes 10ffd40 (600 specks, 60 m box near the car, r 0.018-0.048, cool white).
 
 - **00:41 (D, 12-13), his:** "also i think the water effect needs to be rendered at slightly further, as well sometimes when you right click and turn it, it does like some unnatural backwards turn not like the actual care like it dooesnt change and straighten coursse like the cars shoudl". Cause: travel heading chased the unwound angle. Librarian: lib-motes 0c34de7 (short-way course; wake 150 m).
+
+- **00:47 (D, 12-13), his:** "also needs to be a lot more smoke on increased angle, like BILLOWING". Librarian start lib-billow 5d2fabb; invisible in stills despite 1200 puffs; to C.
+- **00:48, his:** "i swear the first time swapping cars in reflection point, it stutters" / "or even a second time IDK WHY" / "i want it to be smooth". To E: trace the switches.
