@@ -534,3 +534,5 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **18:43 (D), his:** "when switching cars, the FX also do not get put on the car fast enough and it looks off from the cameras frame of reference as it zooms in, in other words ,it isnt consistent from all angles". Cause: attach at s>=0.5 with an emptied trail; screen-space feedback. To A after the smoke.
 
 - **18:46 (D), his:** "also lags when first loading in still, needs to be smooth, take longer to load even a few seconds if you have to". His trade ruling: load time over stutter. To E: precompile everything before the intro lets go.
+
+- **18:48 (D), his:** "gosh, we NEED to make our own turbine FX but have it so beauitful, we have something from black box we can use as reference, it could be like always slightly on u know, but then randomlly boost when the car would be doing a straight". References: blackbox ui/lightfx.js:136-200 (drawThruster, the blue afterburner he confirmed 07-23), ui/loaders.js:906-912 (nozzle from /turbineglow/); the mod's afterburner_plume.lua (blackbody, shock diamonds). Idle ~0.2, random boost on the wander's straights.
