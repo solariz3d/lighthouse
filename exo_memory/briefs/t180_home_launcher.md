@@ -527,3 +527,5 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **18:20 (D), his:** "also towards the light ray in the background, the orange horizon looks like a solid line, you shouldnnt be able to see a horizon at all". To C: fade the floor into the sky, no edge.
 
 - **18:21 (D), his:** "i dont like the animation when switching cars either, they should just be drawn as normal and come up to them the way it works now, no inverted mirroring through the ground, it was a cool idea, just not executed well". Librarian: lib-switch 8a04ed7 (no dive, no sink/rise, no white-out).
+
+- **18:41 (D), his:** "there is still no frame of reference, imagine if the t-180 made water physics over the water as it drove, and it should be faster than 20ms say 35". To C: SPEED 35, and a wake (V + tyre tracks) on the floor from the car's path, leading the floor piece.
