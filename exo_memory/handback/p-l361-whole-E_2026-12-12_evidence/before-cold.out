@@ -1,0 +1,12 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+trace: 364120 events
+trace: 2521954 events
+trace: 795029 events
+cars 14, back where it began true, errors 29
+OPEN    frames 800 median 7.8 p95 8.5 p99 48.6 max 232.9 | >25ms 15 >50ms 7 >100ms 3 (long total 1115.3 ms) | sync pipelines 14, tex 851 MB, env 0 | intro off at 5.78 s; after it: >25ms 0, >50ms 0, max null
+  by cause {"other main-thread task":{"frames":2,"ms":294.2},"unattributed":{"frames":7,"ms":563.5},"shader compile + texture upload":{"frames":2,"ms":94.3},"texture upload":{"frames":4,"ms":163.3}}
+CYCLE   frames 5446 median 7.7 p95 8.1 p99 8.5 max 22.9 | >25ms 0 >50ms 0 >100ms 0 (long total 0 ms) | sync pipelines 0, tex 324.4 MB, env 0
+  by cause {}
+REFLECT frames 650 median 8 p95 15.8 p99 31.1 max 602.2 | >25ms 8 >50ms 5 >100ms 3 (long total 1222.6 ms) | sync pipelines 15, tex 550.1 MB, env 13 | intro off at 5.35 s; after it: >25ms 0, >50ms 0, max null
+  by cause {"shader compile + texture upload":{"frames":1,"ms":602.2},"texture upload":{"frames":1,"ms":275.3},"unattributed":{"frames":3,"ms":180.8},"shader compile":{"frames":1,"ms":79.1},"other main-thread task":{"frames":1,"ms":54.1},"frame JS":{"frames":1,"ms":31.1}}
+exit 0

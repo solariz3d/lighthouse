@@ -1,0 +1,57 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+[32m✔ row 1: no arrow buttons on Drive, in any session, with the welcome and without (removed at his word, 2026-12-12) [90m(9897.697ms)[39m[39m
+[32m✔ row 2: the world: → glides for GLIDE's one-slot time, not a cut [90m(1990.4027ms)[39m[39m
+[32m✔ row 3: the world: a second → mid-glide retargets and nothing queues; under reduced motion a key cuts [90m(3082.8788ms)[39m[39m
+[32m✔ row 4: the world: → brings the car standing to the right on screen, ← the one on the left [90m(1566.039ms)[39m[39m
+[32m✔ the intro ends when the load is done, and not before [90m(12.3906ms)[39m[39m
+[32m✔ a load that never ends is not hidden: the intro ends at its cap [90m(45.5497ms)[39m[39m
+[32m✔ the cap is a real bound by default: bounded, at most 20 s [90m(0.1946ms)[39m[39m
+[32m✔ the minimum is the resolve and one full lap, so the name and a lap always play out [90m(0.1566ms)[39m[39m
+[32m✔ a load done before the minimum is held until the minimum, then ends as loaded [90m(166.8507ms)[39m[39m
+[32m✔ a load done after the minimum ends it at once [90m(60.6595ms)[39m[39m
+[32m✔ a load already done when the intro starts still shows nothing: it ends at once, under QUICK_MS, never held to the minimum [90m(0.3214ms)[39m[39m
+[32m✔ a skip during the minimum ends it at once [90m(286.8778ms)[39m[39m
+[32m✔ a failed load still ends it at once, minimum or not, with its error [90m(15.7276ms)[39m[39m
+[32m✔ the cap covers the whole load on a slow PC: at least SLOW_PC times the whole load measured on L, and above the minimum [90m(0.2151ms)[39m[39m
+[32m✔ a minimum that is not a time of 0 or more is refused loudly [90m(0.3648ms)[39m[39m
+[32m✔ whole() waits for the scan, the world ready, every car placed and the sharp set, not the world ready alone [90m(76.1157ms)[39m[39m
+[32m✔ whole() also waits for the world's warm (W.looksWarm), so its captures and compiles happen under the intro [90m(94.2692ms)[39m[39m
+[32m✔ whole() also waits for the world's first frames after its load (W.drawnWhole), so their first-draw work happens under the intro [90m(93.4869ms)[39m[39m
+[32m✔ whole() fails at once when the world fails or the scan fails, so the intro ends and the placeholder shows [90m(0.3721ms)[39m[39m
+[32m✔ whole() with no world element (the stub, or a world with no W) ends with the scan and the ready, and a rejected rest never holds it [90m(0.1879ms)[39m[39m
+[32m✔ a load that fails ends the intro at once, with its error, before the cap [90m(0.1437ms)[39m[39m
+[32m✔ a skip ends it at once, and nothing after changes how it ended [90m(0.895ms)[39m[39m
+[32m✔ a load already done (a value, or a settled promise) ends it before the cap can fire [90m(0.1702ms)[39m[39m
+[32m✔ a cap that is not a time above 0 is refused loudly, never read as no cap [90m(0.177ms)[39m[39m
+[32m✔ the default cap timer is called as a browser calls setTimeout, so the cap fires in a page too [90m(46.7788ms)[39m[39m
+[32m✔ a world with no such name is refused at once by WORLD_CONNECT, nothing started, and the element can still connect [90m(859.9362ms)[39m[39m
+[32m✔ a name on Object.prototype is not a world [90m(27.07ms)[39m[39m
+[32m✔ og is the world when none is named, and when it is named [90m(10.8916ms)[39m[39m
+[32m✔ the Reflection Point is a world connect accepts (L361) [90m(3.9509ms)[39m[39m
+[32m✔ row 1: the light set is the 2 bars and the 2 blades; the 4 ring quads cast no light [90m(3385.6759ms)[39m[39m
+[32m✔ row 2: the set reaches only the lit slot: its car and its deck, and the floor; every other car, deck and fixture takes the sky alone [90m(1649.4508ms)[39m[39m
+[32m✔ row 3: the set moves with the choice: after a glide only the new car and its deck take it; under reduced motion on the first frame [90m(3272.8128ms)[39m[39m
+[32m✔ row 4: SSR is traced only where the frame mixes it in (the clearcoat's Fresnel): nothing elsewhere, and the turntable top still reflects [90m(1687.0189ms)[39m[39m
+[32m✔ the world draws no frame between its first one and the moment its load is whole (the rest, the sharp set and the warm), and draws once it is [90m(3719.8503ms)[39m[39m
+[32m✔ after a car change the old slot draws as dark as a slot never lit: no fixture of it is left on (the turntable rim, the floor ring, the pool) [90m(3572.7925ms)[39m[39m
+[32m✔ every car change fades the old slot out over LIGHT_OFF, the second and later ones too, not in one frame [90m(1656.6102ms)[39m[39m
+[32m✔ a new choice while the lights are going down or coming up never sends them back up: they go out from where they are [90m(1597.8518ms)[39m[39m
+[32m✔ a one-pixel drag moves the drawn angle by less than the full step in its first frame, and reaches it within 0.2 s [90m(0.6772ms)[39m[39m
+[32m✔ the drag is not laggy: half the step is drawn within 40 ms (TAU_DRAG) [90m(0.0903ms)[39m[39m
+[32m✔ the step does not depend on the frame rate: 60 and 144 Hz reach the same angle at the same time [90m(0.0784ms)[39m[39m
+[32m✔ a release flings from the drawn angle: the next frame continues from where the car is drawn, at the drag's speed [90m(0.4761ms)[39m[39m
+[32m✔ a release after the mouse held still 60 ms or more goes back to the slow turn [90m(0.1043ms)[39m[39m
+[32m✔ under reduced motion the drawn angle is the target at once, and the slow turn is still [90m(0.3389ms)[39m[39m
+[32m✔ with no drag the car turns slowly at BASE, and a move with no drag changes nothing [90m(0.0744ms)[39m[39m
+[32m✔ another car chosen mid-drag: the drag carries on from that car's own angle, never jumping it to the old car's target [90m(0.1162ms)[39m[39m
+[32m✔ the refusals name what is wrong [90m(0.5799ms)[39m[39m
+[32m✔ baseAt sets the slow turn: with no drag the car turns at baseAt(now), eases between rates, and can go straight or the other way (his 18:17) [90m(0.3198ms)[39m[39m
+[32m✔ baseAt must be a function, and a non-finite rate from it is refused [90m(0.1131ms)[39m[39m
+[34mℹ tests 48[39m
+[34mℹ suites 0[39m
+[34mℹ pass 48[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 16996.287[39m
