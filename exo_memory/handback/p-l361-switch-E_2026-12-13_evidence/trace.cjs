@@ -96,8 +96,18 @@ const RECORDER = `(() => {
     Object.defineProperty(w, 'onmessage', { configurable: true, get: () => h, set: (f) => { h = f; d.set.call(w, (e) => { const t = now(), kind = e.data && e.data.car ? 'car' : 'texw'; f.call(w, e); queueMicrotask(() => queueMicrotask(() => push(kind, 1, now() - t))); }); } });
     return w; };
   window.Worker.prototype = W0.prototype;
+  // HZ=60: presentation HELD at 60 Hz. Headless Chrome has no vsync and draws uncapped, so every rAF the page asks for (the world's loop and this
+  // recorder alike) is held to the next tick of a 1000/HZ ms clock, as a display's vsync would: a frame that overruns its tick waits for the next one.
+  // The native rAF still runs underneath; on a native frame between ticks nothing is called and nothing is drawn.
+  const rafN = window.requestAnimationFrame.bind(window), cafN = window.cancelAnimationFrame.bind(window), HZ = +${JSON.stringify(process.env.HZ || '0')};
+  let raf0 = rafN;
+  if (HZ > 0) { const P = 1000 / HZ; let q = new Map(), id = 0, nx = 0, on = false;
+    const pump = (ts) => { if (!nx) nx = ts; if (ts >= nx - 0.5) { nx += P * Math.max(1, Math.ceil((ts - nx + 0.5) / P)); const run = q; q = new Map(); for (const c of run.values()) c(ts); }
+      if (q.size) rafN(pump); else on = false; };
+    raf0 = (cb) => { q.set(++id, cb); if (!on) { on = true; rafN(pump); } return id; };
+    window.cancelAnimationFrame = (i) => { q.delete(i); };
+    T.hz = HZ; }
   // rAF: every callback's JS time
-  const raf0 = window.requestAnimationFrame.bind(window);
   window.requestAnimationFrame = (cb) => raf0((ts) => { const t = now(); try { cb(ts); } finally { const ms = now() - t; if (cb.__rec !== true) push('raf', 1, ms); } });
   try { new PerformanceObserver((l) => { for (const e of l.getEntries()) T.ev.push([e.startTime, 'long', 1, e.duration]); }).observe({ type: 'longtask', buffered: true }); } catch (e) { /* no longtask */ }
   // the recorder's own loop: each frame's timestamp, and the reflection's env count when there is one
