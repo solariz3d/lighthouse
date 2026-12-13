@@ -532,3 +532,5 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 
 - **18:42 (D), his:** "where. is . the. smoke". A's smoke was built (a-l361-smoke 6aefca6) and stuck behind E's timing hold; pushed through as train 16.
 - **18:43 (D), his:** "when switching cars, the FX also do not get put on the car fast enough and it looks off from the cameras frame of reference as it zooms in, in other words ,it isnt consistent from all angles". Cause: attach at s>=0.5 with an emptied trail; screen-space feedback. To A after the smoke.
+
+- **18:46 (D), his:** "also lags when first loading in still, needs to be smooth, take longer to load even a few seconds if you have to". His trade ruling: load time over stutter. To E: precompile everything before the intro lets go.
