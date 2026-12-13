@@ -576,3 +576,5 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **03:23 (D, 12-13), his:** "it took a longer time to loead than usual". **03:24:** "hmmm, what if we replace the smoke, for tire wakes since i realized smoke on water doesnt make sense, fire in the skyyyyyy" (to C, with the ripples). **03:25:** "also, i still dont like how there is a trail after image on top of the cars, like on the same place like an outline, remove those" (to A).
 
 - **04:28 (D, 12-13), his** (two car names masked): "remove the first trail outline off [two cars he named] and ALL THE cars that some how still have the first trail outline that i asked to be removed. Also, the water almost looks alright, but its not high enough resolution and the dark sides of the wave look almost too solid black or something like metalicky in a way idk". Outline sweep to A; water to C.
+
+- 2026-12-13 06:09 (D), on the light ray pair (A removed / B soft shaft): "maybe B? but idk i feel like, i almost wish there was a backdrop like far far away moutains like sky box illusion that never gets closer, would remind me of an etheral lake or salt flat but its water"
