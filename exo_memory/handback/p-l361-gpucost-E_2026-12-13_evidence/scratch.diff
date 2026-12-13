@@ -1,0 +1,37 @@
+diff --git a/app/home/world/themes/mirror.js b/app/home/world/themes/mirror.js
+index 2fbbc00..f764dac 100644
+--- a/app/home/world/themes/mirror.js
++++ b/app/home/world/themes/mirror.js
+@@ -518,8 +518,8 @@ export function mirrorPiece(ctx) {
+   const V2 = new THREE.Vector2(), P3 = new THREE.Vector3(), Q3 = new THREE.Vector3(), D3 = new THREE.Vector3(), VPn = new THREE.Matrix4(), CAMn = new THREE.Vector3();
+   const FB_STEPS = 24, FB_TEXEL = 0.75;   // the most steps a frame; the longest step, in texels of the trail's buffer
+   function feedbackStep(dt, camera, slot) {
+-    if (!fb || !(dt > 0) || capturing) return;
+-    renderer.getDrawingBufferSize(V2); const w = Math.max(2, V2.x >> 1), h = Math.max(2, V2.y >> 1);
++    if (!fb || !(dt > 0) || capturing || (typeof window !== "undefined" && window.__NOFB)) return;   /* E L361 gpucost: scratch knob, not committed */
++    renderer.getDrawingBufferSize(V2); const SH = (typeof window !== "undefined" && window.__FB_SHIFT) || 1, w = Math.max(2, V2.x >> SH), h = Math.max(2, V2.y >> SH);   /* E L361 gpucost: scratch knob, not committed */
+     if (fb.A.width !== w || fb.A.height !== h) { fb.A.setSize(w, h); fb.B.setSize(w, h); } fb.uRes.value.set(w, h);
+     P3.set(0, 0.7, 0).applyMatrix4(slot.sg.matrixWorld); fb.uPc.value.copy(P3);
+     { let best = null, bp = 0.002; for (const [lr, ls] of leaving) if (lr.pres && lr.pres.value > bp) { bp = lr.pres.value; best = ls; }
+@@ -536,7 +536,7 @@ export function mirrorPiece(ctx) {
+     { const fw = at && at.mir ? at.mir.fwd : 1, c = Math.cos(slot.sg.rotation.y), s = Math.sin(slot.sg.rotation.y), ux = SPEED * fw * Math.sin(lastPsi) * dt, uz = SPEED * fw * Math.cos(lastPsi) * dt;
+       D3.set(ux * c + uz * s, 0, -ux * s + uz * c); }
+     P3.copy(fb.uPc.value).project(camera); Q3.copy(fb.uPc.value).add(D3).project(camera);
+-    const texels = Math.hypot((Q3.x - P3.x) * w / 2, (Q3.y - P3.y) * h / 2), n = Math.min(FB_STEPS, Math.max(1, Math.ceil(texels / FB_TEXEL)));
++    const texels = Math.hypot((Q3.x - P3.x) * w / 2, (Q3.y - P3.y) * h / 2), n = Math.min((typeof window !== "undefined" && window.__FB_STEPS) || FB_STEPS, Math.max(1, Math.ceil(texels / FB_TEXEL)));   /* E L361 gpucost: scratch knob, not committed */
+     fb.uDel.value.copy(D3).divideScalar(n); fb.uKeep.value = Math.exp(-dt / n / FADE); fb.uHueA.value = HUE_RATE * dt / n;
+     // every step but the last keeps the trail in the kept eye (the last frame's colour is laid in each one, in that eye); the last takes it to now's
+     const keep = renderer.getRenderTarget(), keepM = renderer.getMRT(); renderer.setMRT(null);
+diff --git a/app/home/world/themes/reflection.js b/app/home/world/themes/reflection.js
+index a8b17ac..1ab1673 100644
+--- a/app/home/world/themes/reflection.js
++++ b/app/home/world/themes/reflection.js
+@@ -503,7 +503,7 @@ export async function build({ renderer, scene, camera, N, slot, slots, chosen, t
+   // and synchronous, so no frame sees its changes; what it drew is discarded and the capture taken again with every pipeline ready
+   await timed('env', async () => { await renderer.rehearseAsync(() => captureEnv(cur)); envs[cur].dispose(); envs[cur] = null; captureEnv(cur); envNode.value = envs[cur]; });
+   cleanup(() => { pmrem.dispose(); MIR.dispose(); TURB.dispose(); floorGeo.dispose(); floorMat.dispose(); for (const rec of S) for (const v of rec.vars.values()) { v.up.dispose(); v.dn.dispose(); } for (const t of envs) if (t) t.dispose(); });
+-  W.reflection = { frames, S, mir: MIR, envs: () => envs.filter(Boolean).length, compiled: () => S.filter((r) => r.compiled && r.compiled === r.vars).length, at: () => attachedTo, flight: () => (fl ? +fl.s.toFixed(3) : null), info: () => MIR.info(), flow: () => [+uFlow.value.x.toFixed(2), +uFlow.value.y.toFixed(2)], wake: () => ({ on: +uWake.value.toFixed(2), reach: +uWS[NW - 1].value.toFixed(1), track: +uTrack.value.toFixed(2), rec: wakeLast.n }), cues: { floor: CUE_FLOOR, forms: CUE_FORMS ? FORM_N : 0, motes: CUE_MOTES ? MOTE_N : 0 } };
++  W.reflection = { __turb: TURB, __uWake: uWake, /* E L361 gpucost: scratch handles, not committed */ frames, S, mir: MIR, envs: () => envs.filter(Boolean).length, compiled: () => S.filter((r) => r.compiled && r.compiled === r.vars).length, at: () => attachedTo, flight: () => (fl ? +fl.s.toFixed(3) : null), info: () => MIR.info(), flow: () => [+uFlow.value.x.toFixed(2), +uFlow.value.y.toFixed(2)], wake: () => ({ on: +uWake.value.toFixed(2), reach: +uWS[NW - 1].value.toFixed(1), track: +uTrack.value.toFixed(2), rec: wakeLast.n }), cues: { floor: CUE_FLOOR, forms: CUE_FORMS ? FORM_N : 0, motes: CUE_MOTES ? MOTE_N : 0 } };
+ 
+   // THE CAR WANDERS (his 18:17: "the car only cycles spinning one way, what if it randomly turned the other way every once and a while, or even drove
+   // straight for a bit"): the slow turn's rate is a run of spells, each a turn one way, the other way, or straight, for 4 to 11 s, drawn from a seeded

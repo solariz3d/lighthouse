@@ -1,0 +1,22 @@
+GPU per pass, all effects on (tsA "none", n=885 frames):
+  feedback  mean 0.937
+  scene     mean 0.365  p95 0.592
+  output    mean 0.077
+  total     mean 1.380  p50 1.309  p95 1.662
+  feedback mean across the 9 interleaved sets: 0.614 - 0.937
+  scene pass with every effect hidden ("all"): mean 0.356  p95 0.607
+
+Per effect, ranked by the frame it saves when hidden (thB throughput mean, ms a frame; "none" = all on = 2.183 mean, p50 2.15, p95 2.725):
+  pr=1+fb=2    saves 0.534  (frame mean 1.649, p95 2.125, n 1214)
+  pr=1         saves 0.497  (frame mean 1.686, p95 2.175, n 1188)
+  nofb=1       saves 0.454  (frame mean 1.729, p95 2.325, n 1159)
+  fb=2         saves 0.315  (frame mean 1.868, p95 2.475, n 1071)
+  st=8         saves 0.110  (frame mean 2.073, p95 2.65, n 967)
+  wake         saves 0.056  (frame mean 2.127, p95 2.75, n 943)   scene pass -0.044 GPU
+  aura         saves 0.054  (frame mean 2.129, p95 2.65, n 941)   scene pass -0.067 GPU
+  motes        saves 0.025  (frame mean 2.158, p95 2.825, n 929)   scene pass -0.025 GPU
+  echoes       saves-0.002  (frame mean 2.185, p95 2.7, n 918)   scene pass -0.007 GPU
+  all          saves-0.033  (frame mean 2.216, p95 2.775, n 905)   scene pass  0.009 GPU
+  billows      saves-0.079  (frame mean 2.262, p95 2.875, n 886)   scene pass -0.009 GPU
+  turbine      saves-0.084  (frame mean 2.267, p95 2.875, n 884)   scene pass -0.031 GPU
+  smokeSheets  saves-0.114  (frame mean 2.297, p95 2.95, n 872)   scene pass -0.052 GPU
