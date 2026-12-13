@@ -514,3 +514,5 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **17:54 (D), his:** "the trail is defintelly too long now, maybe cut it to quarter the amount". Librarian wrote it: REACH 7.5 -> 1.875 s, FADE 16 -> 4 s (lib-trail-quarter 519f02d); train 13.
 
 - **17:56 (D), his:** "you see KENBLOCKS smoke suggestion, could be good now". The suggestion: journal/2026-12-12.md:62 ("put tire smoke in the light"). To A: the bench's tyre smoke (carry mirror.js :168), per wheel by its slide, lit.
+
+- **18:01 (D), his:** "i guess, its hard to tell the car is turning in a void with no frame of reference, and the old wire frame gave it that, but also wasnt the right one, maybe the smoke on the tires can give the effect, but there should be sublt environmental elements that give depth". To C: floor ripple streaming with the travel, 3-5 distant verticals in fog (parallax), sparse light points at depth; each flagged; from research/reflection_point_hub_2026-12-12.md :141, :201, :295.
