@@ -547,3 +547,5 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **18:58 (D), his:** "going in between cars it looks even worse imo the effects are just toned down rather than finding the right calcualtions to make it look correct from all angles". Veto of the quieting; to A: depth-carrying feedback reprojected per pixel by the camera change.
 
 - **00:32 (D, 12-13), his:** "defintelyt should have installed it long ago". Trains 18-24 waited ~5.5 h on his word. Rule now: install when tasklist shows no hub process.
+
+- **00:36 (D, 12-13), his:** "it looks so good, except the particles are too big and too far and in between also dont like their color". Librarian: lib-motes 10ffd40 (600 specks, 60 m box near the car, r 0.018-0.048, cool white).
