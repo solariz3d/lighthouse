@@ -580,3 +580,4 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - 2026-12-13 06:09 (D), on the light ray pair (A removed / B soft shaft): "maybe B? but idk i feel like, i almost wish there was a backdrop like far far away moutains like sky box illusion that never gets closer, would remind me of an etheral lake or salt flat but its water"
 
 - 2026-12-13 06:41 (D), his pick on the far-range page (v2: 1 B alone / 2 B plus the far range; water as built / far water stilled): "B and yes far water still???". Read as B (the shaft) with the range he asked for at 06:09, plus the far water stilled; told him MOUNTAINS is one switch if he meant B alone.
+- 06:42, his: "PLUS THE FAR RANGE I MEANT" (confirms MOUNTAINS=true).
