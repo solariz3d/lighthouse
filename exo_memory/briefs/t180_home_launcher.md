@@ -536,3 +536,6 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **18:46 (D), his:** "also lags when first loading in still, needs to be smooth, take longer to load even a few seconds if you have to". His trade ruling: load time over stutter. To E: precompile everything before the intro lets go.
 
 - **18:48 (D), his:** "gosh, we NEED to make our own turbine FX but have it so beauitful, we have something from black box we can use as reference, it could be like always slightly on u know, but then randomlly boost when the car would be doing a straight". References: blackbox ui/lightfx.js:136-200 (drawThruster, the blue afterburner he confirmed 07-23), ui/loaders.js:906-912 (nozzle from /turbineglow/); the mod's afterburner_plume.lua (blackbody, shock diamonds). Idle ~0.2, random boost on the wander's straights.
+
+- **18:51 (D), his:** "you have to be wary of how each t-180s turbine is modeled to get it right". Survey of car_coordinates.lua: 11 single rear (0-3 nozzles), 1 dual left/right, 1 with front+rear turboshaft; all 14 carry a flame{} block. One plume per nozzle, per car flame{}.
+- **18:52 (D), his:** "also smoke only on increased angle". To A: smoke gated by slide angle (~12 to ~35 deg).
