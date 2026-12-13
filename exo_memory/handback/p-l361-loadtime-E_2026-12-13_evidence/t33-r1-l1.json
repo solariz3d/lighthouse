@@ -1,0 +1,2560 @@
+{
+ "syncCycle": [],
+ "syncOpenAfterIntro": [
+  {
+   "t": 1206.4000000059605,
+   "label": "mipmap-rgba8unorm-srgb-2d-array",
+   "fragLen": 1827,
+   "vertLen": 1827,
+   "targets": 1,
+   "words": [],
+   "lights": 0,
+   "textures": 2
+  },
+  {
+   "t": 1210,
+   "label": "mipmap-rgba16float-2d-array",
+   "fragLen": 1827,
+   "vertLen": 1827,
+   "targets": 1,
+   "words": [],
+   "lights": 0,
+   "textures": 2
+  },
+  {
+   "t": 1824.4000000059605,
+   "label": "mipmap-rgba8unorm-2d-array",
+   "fragLen": 1827,
+   "vertLen": 1827,
+   "targets": 1,
+   "words": [],
+   "lights": 0,
+   "textures": 2
+  }
+ ],
+ "asyncAll": [
+  {
+   "t": 1208,
+   "label": "renderPipeline_PMREM_equirect_19"
+  },
+  {
+   "t": 1215.3000000044703,
+   "label": "renderPipeline_PMREM_ggx_20"
+  },
+  {
+   "t": 1219.8000000044703,
+   "label": "renderPipeline_PMREM_integration_21"
+  },
+  {
+   "t": 1843,
+   "label": "renderPipeline_Background.material_310"
+  },
+  {
+   "t": 1864,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_25"
+  },
+  {
+   "t": 1869.9000000059605,
+   "label": "renderPipeline_MeshPhysicalMaterial_278"
+  },
+  {
+   "t": 1877.4000000059605,
+   "label": "renderPipeline_MeshPhysicalMaterial_282"
+  },
+  {
+   "t": 1884.5,
+   "label": "renderPipeline_MeshPhysicalMaterial_287"
+  },
+  {
+   "t": 1887.7000000029802,
+   "label": "renderPipeline_MeshStandardMaterial_26"
+  },
+  {
+   "t": 1891.5,
+   "label": "renderPipeline_MeshPhysicalMaterial_226"
+  },
+  {
+   "t": 1898.4000000059605,
+   "label": "renderPipeline_MeshPhysicalMaterial_233"
+  },
+  {
+   "t": 1900.5,
+   "label": "renderPipeline_MeshPhysicalMaterial_234"
+  },
+  {
+   "t": 1914.1000000014901,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_100"
+  },
+  {
+   "t": 1942.4000000059605,
+   "label": "renderPipeline_MeshStandardNodeMaterial_22"
+  },
+  {
+   "t": 1946.9000000059605,
+   "label": "renderPipeline_MeshPhysicalMaterial_288"
+  },
+  {
+   "t": 1949.1000000014901,
+   "label": "renderPipeline_MeshPhysicalMaterial_242"
+  },
+  {
+   "t": 1967.6000000014901,
+   "label": "renderPipeline_SSRNode.SSR_110"
+  },
+  {
+   "t": 1968.2000000029802,
+   "label": "renderPipeline_SSRNode.Copy_112"
+  },
+  {
+   "t": 1969.1000000014901,
+   "label": "renderPipeline_SSRNode.Blur_111"
+  },
+  {
+   "t": 1969.5,
+   "label": "renderPipeline_RenderPipeline_109"
+  },
+  {
+   "t": 3835.9000000059605,
+   "label": "renderPipeline_MeshPhysicalMaterial_736"
+  },
+  {
+   "t": 4031.2000000029802,
+   "label": "renderPipeline_MeshPhysicalMaterial_786"
+  },
+  {
+   "t": 4057.5,
+   "label": "renderPipeline_MeshPhysicalMaterial_817"
+  },
+  {
+   "t": 4066.2000000029802,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_30"
+  },
+  {
+   "t": 4073.5,
+   "label": "renderPipeline_MeshPhysicalMaterial_334"
+  },
+  {
+   "t": 4147.10000000149,
+   "label": "renderPipeline_MeshPhysicalMaterial_702"
+  },
+  {
+   "t": 4163.60000000149,
+   "label": "renderPipeline_MeshPhysicalMaterial_740"
+  },
+  {
+   "t": 74485.60000000149,
+   "label": "renderPipeline_Background.material_1155"
+  },
+  {
+   "t": 74490.20000000298,
+   "label": "renderPipeline_MeshBasicNodeMaterial_1150"
+  },
+  {
+   "t": 74492.20000000298,
+   "label": "renderPipeline_PMREM_cubemap_1156"
+  },
+  {
+   "t": 74494.5,
+   "label": "renderPipeline_PMREM_ggx_1157"
+  },
+  {
+   "t": 74496.70000000298,
+   "label": "renderPipeline_PMREM_integration_1158"
+  },
+  {
+   "t": 75268.90000000596,
+   "label": "renderPipeline_Background.material_1155"
+  },
+  {
+   "t": 75276,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1599"
+  },
+  {
+   "t": 75282.20000000298,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1603"
+  },
+  {
+   "t": 75299.60000000149,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1615"
+  },
+  {
+   "t": 75323,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1635"
+  },
+  {
+   "t": 75348.60000000149,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1601"
+  },
+  {
+   "t": 75379.10000000149,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1617"
+  },
+  {
+   "t": 75416.80000000447,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1637"
+  },
+  {
+   "t": 75447.90000000596,
+   "label": "renderPipeline_MeshBasicNodeMaterial_1150"
+  },
+  {
+   "t": 75451,
+   "label": "renderPipeline_MeshBasicNodeMaterial_1154"
+  },
+  {
+   "t": 75452.10000000149,
+   "label": "renderPipeline_MeshBasicNodeMaterial_1154"
+  },
+  {
+   "t": 75452.20000000298,
+   "label": "renderPipeline_MeshBasicNodeMaterial_1154"
+  },
+  {
+   "t": 75452.5,
+   "label": "renderPipeline_MeshBasicNodeMaterial_1154"
+  },
+  {
+   "t": 75454.5,
+   "label": "renderPipeline_MeshBasicNodeMaterial_1595"
+  },
+  {
+   "t": 75463.5,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1639"
+  },
+  {
+   "t": 75483.40000000596,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1641"
+  },
+  {
+   "t": 75522.5,
+   "label": "renderPipeline_MeshBasicNodeMaterial_1594"
+  },
+  {
+   "t": 75531.30000000447,
+   "label": "renderPipeline_MeshStandardNodeMaterial_1597"
+  },
+  {
+   "t": 75536.20000000298,
+   "label": "renderPipeline_MeshStandardNodeMaterial_1597"
+  },
+  {
+   "t": 75542.80000000447,
+   "label": "renderPipeline_MeshStandardNodeMaterial_1596"
+  },
+  {
+   "t": 75548.30000000447,
+   "label": "renderPipeline_MeshStandardNodeMaterial_1596"
+  },
+  {
+   "t": 75882.60000000149,
+   "label": "renderPipeline_RenderPipeline_1159"
+  },
+  {
+   "t": 76488.5,
+   "label": "renderPipeline_MeshPhysicalMaterial_1894"
+  },
+  {
+   "t": 76494.20000000298,
+   "label": "renderPipeline_MeshPhysicalMaterial_1895"
+  },
+  {
+   "t": 76496.70000000298,
+   "label": "renderPipeline_MeshPhysicalMaterial_1899"
+  },
+  {
+   "t": 76541.80000000447,
+   "label": "renderPipeline_MeshPhysicalMaterial_1904"
+  },
+  {
+   "t": 77973.5,
+   "label": "renderPipeline_MeshPhysicalMaterial_2631"
+  },
+  {
+   "t": 78254.70000000298,
+   "label": "renderPipeline_MeshPhysicalMaterial_2753"
+  },
+  {
+   "t": 78474.80000000447,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1703"
+  },
+  {
+   "t": 78512.80000000447,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1731"
+  },
+  {
+   "t": 78517.40000000596,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1735"
+  },
+  {
+   "t": 78553.40000000596,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1701"
+  },
+  {
+   "t": 78588,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1729"
+  },
+  {
+   "t": 78597.90000000596,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1733"
+  },
+  {
+   "t": 78631.90000000596,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1767"
+  },
+  {
+   "t": 78651.30000000447,
+   "label": "renderPipeline_MeshBasicNodeMaterial_2913"
+  },
+  {
+   "t": 78653.20000000298,
+   "label": "renderPipeline_MeshBasicNodeMaterial_2913"
+  },
+  {
+   "t": 78669.80000000447,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1765"
+  },
+  {
+   "t": 78687.70000000298,
+   "label": "renderPipeline_MeshBasicNodeMaterial_1401"
+  },
+  {
+   "t": 78700.10000000149,
+   "label": "renderPipeline_MeshBasicNodeMaterial_2912"
+  },
+  {
+   "t": 78701.30000000447,
+   "label": "renderPipeline_MeshBasicNodeMaterial_2912"
+  },
+  {
+   "t": 78710.60000000149,
+   "label": "renderPipeline_MeshBasicNodeMaterial_1402"
+  },
+  {
+   "t": 79034.60000000149,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1809"
+  },
+  {
+   "t": 79049.90000000596,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1821"
+  },
+  {
+   "t": 79098.80000000447,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1807"
+  },
+  {
+   "t": 79112.70000000298,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1819"
+  },
+  {
+   "t": 79157,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1845"
+  },
+  {
+   "t": 79172,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1843"
+  },
+  {
+   "t": 79182.70000000298,
+   "label": "renderPipeline_MeshBasicNodeMaterial_1280"
+  },
+  {
+   "t": 79192.5,
+   "label": "renderPipeline_MeshBasicNodeMaterial_1281"
+  },
+  {
+   "t": 79503.30000000447,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1521"
+  },
+  {
+   "t": 79509.20000000298,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1525"
+  },
+  {
+   "t": 79544.90000000596,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1519"
+  },
+  {
+   "t": 79551.60000000149,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1523"
+  },
+  {
+   "t": 79591.70000000298,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1553"
+  },
+  {
+   "t": 79608.5,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1551"
+  },
+  {
+   "t": 79619.20000000298,
+   "label": "renderPipeline_MeshBasicNodeMaterial_1514"
+  },
+  {
+   "t": 79630.30000000447,
+   "label": "renderPipeline_MeshBasicNodeMaterial_1515"
+  },
+  {
+   "t": 80046.40000000596,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1919"
+  },
+  {
+   "t": 80051.70000000298,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1923"
+  },
+  {
+   "t": 80067.5,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1939"
+  },
+  {
+   "t": 80105.90000000596,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1917"
+  },
+  {
+   "t": 80111,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1921"
+  },
+  {
+   "t": 80126.5,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1937"
+  },
+  {
+   "t": 80161.60000000149,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1959"
+  },
+  {
+   "t": 80176.30000000447,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_1957"
+  },
+  {
+   "t": 80185.5,
+   "label": "renderPipeline_MeshBasicNodeMaterial_1912"
+  },
+  {
+   "t": 80196.20000000298,
+   "label": "renderPipeline_MeshBasicNodeMaterial_1913"
+  },
+  {
+   "t": 80516.10000000149,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_2791"
+  },
+  {
+   "t": 80602.80000000447,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_2789"
+  },
+  {
+   "t": 80897.80000000447,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_2028"
+  },
+  {
+   "t": 80935.5,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_2064"
+  },
+  {
+   "t": 80955,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_2026"
+  },
+  {
+   "t": 80995.70000000298,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_2062"
+  },
+  {
+   "t": 81014.70000000298,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_2068"
+  },
+  {
+   "t": 81033.20000000298,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_2066"
+  },
+  {
+   "t": 81043.40000000596,
+   "label": "renderPipeline_MeshBasicNodeMaterial_2021"
+  },
+  {
+   "t": 81052,
+   "label": "renderPipeline_MeshBasicNodeMaterial_2022"
+  },
+  {
+   "t": 81419.60000000149,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_2704"
+  },
+  {
+   "t": 81483,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_2702"
+  },
+  {
+   "t": 81966.10000000149,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_2243"
+  },
+  {
+   "t": 81979.90000000596,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_2255"
+  },
+  {
+   "t": 82012.70000000298,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_2241"
+  },
+  {
+   "t": 82031.30000000447,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_2253"
+  },
+  {
+   "t": 82062.40000000596,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_2279"
+  },
+  {
+   "t": 82081.60000000149,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_2277"
+  },
+  {
+   "t": 82105.90000000596,
+   "label": "renderPipeline_MeshBasicNodeMaterial_2236"
+  },
+  {
+   "t": 82115.40000000596,
+   "label": "renderPipeline_MeshBasicNodeMaterial_2237"
+  },
+  {
+   "t": 82425.30000000447,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_2411"
+  },
+  {
+   "t": 82479.60000000149,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_2409"
+  },
+  {
+   "t": 82532.80000000447,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_2439"
+  },
+  {
+   "t": 82550.90000000596,
+   "label": "renderPipeline_MeshPhysicalNodeMaterial_2437"
+  },
+  {
+   "t": 82568.5,
+   "label": "renderPipeline_MeshBasicNodeMaterial_2404"
+  },
+  {
+   "t": 82577.90000000596,
+   "label": "renderPipeline_MeshBasicNodeMaterial_2405"
+  }
+ ],
+ "shapes": [
+  [
+   "sync",
+   1206.4000000059605,
+   "mipmap-rgba8unorm-srgb-2d-array",
+   "{\"t\":[[\"rgba8unorm-srgb\",null,\"null\"]],\"ds\":null,\"ms\":[1,false],\"pr\":[null,null,null,null],\"vb\":0,\"fe\":\"main_2d_array\",\"f\":\"758a6b8d\",\"v\":\"758a6b8d\",\"lay\":\"auto\"}"
+  ],
+  [
+   "async",
+   1208,
+   "renderPipeline_PMREM_equirect_19",
+   "{\"t\":[[\"rgba16float\",15,\"null\"]],\"ds\":null,\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":1,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"462ab187\",\"v\":\"e3f55624\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "sync",
+   1210.1000000014901,
+   "mipmap-rgba16float-2d-array",
+   "{\"t\":[[\"rgba16float\",null,\"null\"]],\"ds\":null,\"ms\":[1,false],\"pr\":[null,null,null,null],\"vb\":0,\"fe\":\"main_2d_array\",\"f\":\"758a6b8d\",\"v\":\"758a6b8d\",\"lay\":\"auto\"}"
+  ],
+  [
+   "async",
+   1215.3000000044703,
+   "renderPipeline_PMREM_ggx_20",
+   "{\"t\":[[\"rgba16float\",15,\"null\"]],\"ds\":null,\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":1,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"ddd5ae95\",\"v\":\"2ba2bef2\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   1219.8000000044703,
+   "renderPipeline_PMREM_integration_21",
+   "{\"t\":[[\"rgba16float\",15,\"null\"]],\"ds\":null,\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":2,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"5e89f38e\",\"v\":\"eaca2d90\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "sync",
+   1824.4000000059605,
+   "mipmap-rgba8unorm-2d-array",
+   "{\"t\":[[\"rgba8unorm\",null,\"null\"]],\"ds\":null,\"ms\":[1,false],\"pr\":[null,null,null,null],\"vb\":0,\"fe\":\"main_2d_array\",\"f\":\"758a6b8d\",\"v\":\"758a6b8d\",\"lay\":\"auto\"}"
+  ],
+  [
+   "async",
+   1843,
+   "renderPipeline_Background.material_310",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"always\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":2,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"52d27b22\",\"v\":\"93bd335f\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   1864,
+   "renderPipeline_MeshPhysicalNodeMaterial_25",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":2,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"936ab17b\",\"v\":\"82fd2356\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   1869.9000000059605,
+   "renderPipeline_MeshPhysicalMaterial_278",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"d3fe4608\",\"v\":\"cf2300b4\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   1877.4000000059605,
+   "renderPipeline_MeshPhysicalMaterial_282",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"f6cd8ac0\",\"v\":\"b159c07e\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   1884.5,
+   "renderPipeline_MeshPhysicalMaterial_287",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"9d6b68fb\",\"v\":\"b09d983c\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   1887.7000000029802,
+   "renderPipeline_MeshStandardMaterial_26",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"none\",\"ccw\",null],\"vb\":2,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"29da6486\",\"v\":\"f1a821b8\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   1891.5,
+   "renderPipeline_MeshPhysicalMaterial_226",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"d138fa42\",\"v\":\"a1cde20\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   1898.4000000059605,
+   "renderPipeline_MeshPhysicalMaterial_233",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"fc335d94\",\"v\":\"9c8f7222\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   1900.5,
+   "renderPipeline_MeshPhysicalMaterial_234",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":2,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"1ca3ed95\",\"v\":\"4c8516ed\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   1914.1000000014901,
+   "renderPipeline_MeshPhysicalNodeMaterial_100",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":2,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"23de68fd\",\"v\":\"46693992\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   1942.4000000059605,
+   "renderPipeline_MeshStandardNodeMaterial_22",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"d28c934a\",\"v\":\"41e1be3a\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   1946.9000000059605,
+   "renderPipeline_MeshPhysicalMaterial_288",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"71dfea82\",\"v\":\"cf2300b4\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   1949.1000000014901,
+   "renderPipeline_MeshPhysicalMaterial_242",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"dbdfa912\",\"v\":\"a1cde20\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   1967.6000000014901,
+   "renderPipeline_SSRNode.SSR_110",
+   "{\"t\":[[\"rgba16float\",15,\"null\"]],\"ds\":null,\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":1,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"bc898a9d\",\"v\":\"9d556d48\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   1968.2000000029802,
+   "renderPipeline_SSRNode.Copy_112",
+   "{\"t\":[[\"rgba16float\",15,\"null\"]],\"ds\":null,\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":1,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"18a180f8\",\"v\":\"5b44a2ee\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   1969.1000000014901,
+   "renderPipeline_SSRNode.Blur_111",
+   "{\"t\":[[\"rgba16float\",15,\"null\"]],\"ds\":null,\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":1,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"e812d3e3\",\"v\":\"5b44a2ee\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   1969.5,
+   "renderPipeline_RenderPipeline_109",
+   "{\"t\":[[\"bgra8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":1,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"edccc065\",\"v\":\"3ca0cce2\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   3835.9000000059605,
+   "renderPipeline_MeshPhysicalMaterial_736",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"228811c2\",\"v\":\"4ce6e3ef\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   4031.2000000029802,
+   "renderPipeline_MeshPhysicalMaterial_786",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"e8a854e6\",\"v\":\"c7bf96f9\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   4057.5,
+   "renderPipeline_MeshPhysicalMaterial_817",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"f4113a6e\",\"v\":\"8551a93\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   4066.2000000029802,
+   "renderPipeline_MeshPhysicalNodeMaterial_30",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":2,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"8a2937b1\",\"v\":\"82fd2356\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   4073.5,
+   "renderPipeline_MeshPhysicalMaterial_334",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":2,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"5bfc4f6\",\"v\":\"343945a\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   4147.10000000149,
+   "renderPipeline_MeshPhysicalMaterial_702",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"4890e4f8\",\"v\":\"71c0e2d3\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   4163.60000000149,
+   "renderPipeline_MeshPhysicalMaterial_740",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"73e52ffd\",\"v\":\"c0fea72f\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   74485.60000000149,
+   "renderPipeline_Background.material_1155",
+   "{\"t\":[[\"rgba16float\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"always\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":1,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"f0b6af2f\",\"v\":\"4e8587f7\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   74490.20000000298,
+   "renderPipeline_MeshBasicNodeMaterial_1150",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"zero\\\",\\\"dstFactor\\\":\\\"one\\\",\\\"operation\\\":\\\"add\\\"}}\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":1,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"6b809c0e\",\"v\":\"6ea013e3\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   74492.20000000298,
+   "renderPipeline_PMREM_cubemap_1156",
+   "{\"t\":[[\"rgba16float\",15,\"null\"]],\"ds\":null,\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":1,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"73b7ab4c\",\"v\":\"7319343b\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "sync",
+   74492.70000000298,
+   "mipmap-rgba16float-2d-array",
+   "{\"t\":[[\"rgba16float\",null,\"null\"]],\"ds\":null,\"ms\":[1,false],\"pr\":[null,null,null,null],\"vb\":0,\"fe\":\"main_2d_array\",\"f\":\"758a6b8d\",\"v\":\"758a6b8d\",\"lay\":\"auto\"}"
+  ],
+  [
+   "async",
+   74494.5,
+   "renderPipeline_PMREM_ggx_1157",
+   "{\"t\":[[\"rgba16float\",15,\"null\"]],\"ds\":null,\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":1,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"ddd5ae95\",\"v\":\"2ba2bef2\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   74496.70000000298,
+   "renderPipeline_PMREM_integration_1158",
+   "{\"t\":[[\"rgba16float\",15,\"null\"]],\"ds\":null,\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":2,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"5e89f38e\",\"v\":\"eaca2d90\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "sync",
+   74614.40000000596,
+   "mipmap-rgba8unorm-srgb-2d-array",
+   "{\"t\":[[\"rgba8unorm-srgb\",null,\"null\"]],\"ds\":null,\"ms\":[1,false],\"pr\":[null,null,null,null],\"vb\":0,\"fe\":\"main_2d_array\",\"f\":\"758a6b8d\",\"v\":\"758a6b8d\",\"lay\":\"auto\"}"
+  ],
+  [
+   "sync",
+   75249.30000000447,
+   "mipmap-rgba8unorm-2d-array",
+   "{\"t\":[[\"rgba8unorm\",null,\"null\"]],\"ds\":null,\"ms\":[1,false],\"pr\":[null,null,null,null],\"vb\":0,\"fe\":\"main_2d_array\",\"f\":\"758a6b8d\",\"v\":\"758a6b8d\",\"lay\":\"auto\"}"
+  ],
+  [
+   "async",
+   75268.90000000596,
+   "renderPipeline_Background.material_1155",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"always\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":2,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"9925f72f\",\"v\":\"f8688a51\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   75276,
+   "renderPipeline_MeshPhysicalNodeMaterial_1599",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"6476b30f\",\"v\":\"c0f0877c\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   75282.20000000298,
+   "renderPipeline_MeshPhysicalNodeMaterial_1603",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"8eb38f79\",\"v\":\"c0f0877c\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   75299.60000000149,
+   "renderPipeline_MeshPhysicalNodeMaterial_1615",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"dd1e7ad5\",\"v\":\"f7ae70c\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   75323,
+   "renderPipeline_MeshPhysicalNodeMaterial_1635",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"76ccefa4\",\"v\":\"222010f7\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   75348.60000000149,
+   "renderPipeline_MeshPhysicalNodeMaterial_1601",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"34da0fc1\",\"v\":\"459cfc51\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   75379.10000000149,
+   "renderPipeline_MeshPhysicalNodeMaterial_1617",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"24c73d06\",\"v\":\"28342193\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   75416.80000000447,
+   "renderPipeline_MeshPhysicalNodeMaterial_1637",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"103f480d\",\"v\":\"c6725542\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   75447.90000000596,
+   "renderPipeline_MeshBasicNodeMaterial_1150",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"zero\\\",\\\"dstFactor\\\":\\\"one\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":2,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"2823a953\",\"v\":\"a9ae1817\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   75451,
+   "renderPipeline_MeshBasicNodeMaterial_1154",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"739c8e28\",\"v\":\"86694f26\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   75452.10000000149,
+   "renderPipeline_MeshBasicNodeMaterial_1154",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"7b37921c\",\"v\":\"86694f26\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   75452.20000000298,
+   "renderPipeline_MeshBasicNodeMaterial_1154",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"739c8e28\",\"v\":\"86694f26\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   75452.5,
+   "renderPipeline_MeshBasicNodeMaterial_1154",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"7b37921c\",\"v\":\"86694f26\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   75454.5,
+   "renderPipeline_MeshBasicNodeMaterial_1595",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"d3b893a2\",\"v\":\"11665ca2\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   75463.5,
+   "renderPipeline_MeshPhysicalNodeMaterial_1639",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"538b2f85\",\"v\":\"c0f0877c\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   75483.40000000596,
+   "renderPipeline_MeshPhysicalNodeMaterial_1641",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"15d82673\",\"v\":\"459cfc51\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   75522.5,
+   "renderPipeline_MeshBasicNodeMaterial_1594",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"5539b3f4\",\"v\":\"dd6a2a36\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   75531.30000000447,
+   "renderPipeline_MeshStandardNodeMaterial_1597",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"867503ca\",\"v\":\"9f86a56b\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   75536.20000000298,
+   "renderPipeline_MeshStandardNodeMaterial_1597",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"c7cdcaae\",\"v\":\"9f86a56b\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   75542.80000000447,
+   "renderPipeline_MeshStandardNodeMaterial_1596",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"867503ca\",\"v\":\"9f86a56b\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   75548.30000000447,
+   "renderPipeline_MeshStandardNodeMaterial_1596",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"c7cdcaae\",\"v\":\"9f86a56b\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   75882.60000000149,
+   "renderPipeline_RenderPipeline_1159",
+   "{\"t\":[[\"bgra8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":0,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"31a3e519\",\"v\":\"ff8cfe1e\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   76488.5,
+   "renderPipeline_MeshPhysicalMaterial_1894",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"d138fa42\",\"v\":\"a1cde20\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   76494.20000000298,
+   "renderPipeline_MeshPhysicalMaterial_1895",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"fc335d94\",\"v\":\"9c8f7222\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   76496.70000000298,
+   "renderPipeline_MeshPhysicalMaterial_1899",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":2,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"1ca3ed95\",\"v\":\"4c8516ed\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   76541.80000000447,
+   "renderPipeline_MeshPhysicalMaterial_1904",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"dbdfa912\",\"v\":\"a1cde20\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   77973.5,
+   "renderPipeline_MeshPhysicalMaterial_2631",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"228811c2\",\"v\":\"4ce6e3ef\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   78254.70000000298,
+   "renderPipeline_MeshPhysicalMaterial_2753",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"e8a854e6\",\"v\":\"c7bf96f9\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   78474.80000000447,
+   "renderPipeline_MeshPhysicalNodeMaterial_1703",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"34da0fc1\",\"v\":\"d92979cf\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   78512.80000000447,
+   "renderPipeline_MeshPhysicalNodeMaterial_1731",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"24c73d06\",\"v\":\"6bb7f031\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   78517.40000000596,
+   "renderPipeline_MeshPhysicalNodeMaterial_1735",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"653ac8b\",\"v\":\"76e53f12\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   78553.40000000596,
+   "renderPipeline_MeshPhysicalNodeMaterial_1701",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"8eb38f79\",\"v\":\"3f7e441a\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   78588,
+   "renderPipeline_MeshPhysicalNodeMaterial_1729",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"dd1e7ad5\",\"v\":\"1c6fb886\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   78597.90000000596,
+   "renderPipeline_MeshPhysicalNodeMaterial_1733",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"8c103ac4\",\"v\":\"37200359\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   78631.90000000596,
+   "renderPipeline_MeshPhysicalNodeMaterial_1767",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"15d82673\",\"v\":\"d92979cf\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   78651.30000000447,
+   "renderPipeline_MeshBasicNodeMaterial_2913",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":5,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"597387da\",\"v\":\"3e4c3cdd\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   78653.20000000298,
+   "renderPipeline_MeshBasicNodeMaterial_2913",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":5,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"597387da\",\"v\":\"3e4c3cdd\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   78669.80000000447,
+   "renderPipeline_MeshPhysicalNodeMaterial_1765",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"538b2f85\",\"v\":\"3f7e441a\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   78687.70000000298,
+   "renderPipeline_MeshBasicNodeMaterial_1401",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"5539b3f4\",\"v\":\"21f2f0a4\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   78700.10000000149,
+   "renderPipeline_MeshBasicNodeMaterial_2912",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":5,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"f3c2fb0e\",\"v\":\"3e4c3cdd\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   78701.30000000447,
+   "renderPipeline_MeshBasicNodeMaterial_2912",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":5,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"f3c2fb0e\",\"v\":\"3e4c3cdd\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   78710.60000000149,
+   "renderPipeline_MeshBasicNodeMaterial_1402",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"d3b893a2\",\"v\":\"9a2ce088\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   79034.60000000149,
+   "renderPipeline_MeshPhysicalNodeMaterial_1809",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"34da0fc1\",\"v\":\"797f592d\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   79049.90000000596,
+   "renderPipeline_MeshPhysicalNodeMaterial_1821",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"24c73d06\",\"v\":\"bdea496f\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   79098.80000000447,
+   "renderPipeline_MeshPhysicalNodeMaterial_1807",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"8eb38f79\",\"v\":\"c2679020\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   79112.70000000298,
+   "renderPipeline_MeshPhysicalNodeMaterial_1819",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"dd1e7ad5\",\"v\":\"e5a252a8\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   79157,
+   "renderPipeline_MeshPhysicalNodeMaterial_1845",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"15d82673\",\"v\":\"797f592d\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   79172,
+   "renderPipeline_MeshPhysicalNodeMaterial_1843",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"538b2f85\",\"v\":\"c2679020\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   79182.70000000298,
+   "renderPipeline_MeshBasicNodeMaterial_1280",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"5539b3f4\",\"v\":\"8b5b50ea\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   79192.5,
+   "renderPipeline_MeshBasicNodeMaterial_1281",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"d3b893a2\",\"v\":\"23c9a55e\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   79503.30000000447,
+   "renderPipeline_MeshPhysicalNodeMaterial_1521",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"34da0fc1\",\"v\":\"42fc74f8\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   79509.20000000298,
+   "renderPipeline_MeshPhysicalNodeMaterial_1525",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"24c73d06\",\"v\":\"e66013ca\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   79544.90000000596,
+   "renderPipeline_MeshPhysicalNodeMaterial_1519",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"8eb38f79\",\"v\":\"bfec7d0b\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   79551.60000000149,
+   "renderPipeline_MeshPhysicalNodeMaterial_1523",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"dd1e7ad5\",\"v\":\"734896cb\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   79591.70000000298,
+   "renderPipeline_MeshPhysicalNodeMaterial_1553",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"15d82673\",\"v\":\"42fc74f8\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   79608.5,
+   "renderPipeline_MeshPhysicalNodeMaterial_1551",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"538b2f85\",\"v\":\"bfec7d0b\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   79619.20000000298,
+   "renderPipeline_MeshBasicNodeMaterial_1514",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"5539b3f4\",\"v\":\"5b4bae08\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   79630.30000000447,
+   "renderPipeline_MeshBasicNodeMaterial_1515",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"d3b893a2\",\"v\":\"e7cc07b1\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   80046.40000000596,
+   "renderPipeline_MeshPhysicalNodeMaterial_1919",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"34da0fc1\",\"v\":\"b11e98b9\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   80051.70000000298,
+   "renderPipeline_MeshPhysicalNodeMaterial_1923",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"24c73d06\",\"v\":\"145d4873\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   80067.5,
+   "renderPipeline_MeshPhysicalNodeMaterial_1939",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"653ac8b\",\"v\":\"98894f0c\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   80105.90000000596,
+   "renderPipeline_MeshPhysicalNodeMaterial_1917",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"8eb38f79\",\"v\":\"17a2a504\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   80111,
+   "renderPipeline_MeshPhysicalNodeMaterial_1921",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"dd1e7ad5\",\"v\":\"b2d99bbc\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   80126.5,
+   "renderPipeline_MeshPhysicalNodeMaterial_1937",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"8c103ac4\",\"v\":\"3ec5faf7\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   80161.60000000149,
+   "renderPipeline_MeshPhysicalNodeMaterial_1959",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"15d82673\",\"v\":\"b11e98b9\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   80176.30000000447,
+   "renderPipeline_MeshPhysicalNodeMaterial_1957",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"538b2f85\",\"v\":\"17a2a504\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   80185.5,
+   "renderPipeline_MeshBasicNodeMaterial_1912",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"5539b3f4\",\"v\":\"915c4022\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   80196.20000000298,
+   "renderPipeline_MeshBasicNodeMaterial_1913",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"d3b893a2\",\"v\":\"98af84c6\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   80516.10000000149,
+   "renderPipeline_MeshPhysicalNodeMaterial_2791",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"a5f5ecc8\",\"v\":\"10ea87ba\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   80602.80000000447,
+   "renderPipeline_MeshPhysicalNodeMaterial_2789",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"8e7a73e9\",\"v\":\"2da1b45d\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   80897.80000000447,
+   "renderPipeline_MeshPhysicalNodeMaterial_2028",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"34da0fc1\",\"v\":\"ec508f8b\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   80935.5,
+   "renderPipeline_MeshPhysicalNodeMaterial_2064",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"24c73d06\",\"v\":\"2cb202dd\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   80955,
+   "renderPipeline_MeshPhysicalNodeMaterial_2026",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"8eb38f79\",\"v\":\"cbd0b75e\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   80995.70000000298,
+   "renderPipeline_MeshPhysicalNodeMaterial_2062",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"dd1e7ad5\",\"v\":\"c7ed43f2\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   81014.70000000298,
+   "renderPipeline_MeshPhysicalNodeMaterial_2068",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"15d82673\",\"v\":\"ec508f8b\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   81033.20000000298,
+   "renderPipeline_MeshPhysicalNodeMaterial_2066",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"538b2f85\",\"v\":\"cbd0b75e\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   81043.40000000596,
+   "renderPipeline_MeshBasicNodeMaterial_2021",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"5539b3f4\",\"v\":\"d7825394\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   81052,
+   "renderPipeline_MeshBasicNodeMaterial_2022",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"d3b893a2\",\"v\":\"7749dc64\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   81419.60000000149,
+   "renderPipeline_MeshPhysicalNodeMaterial_2704",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"f1aaac55\",\"v\":\"7a71ed57\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   81483,
+   "renderPipeline_MeshPhysicalNodeMaterial_2702",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"346ddaba\",\"v\":\"8b4b5823\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   81966.10000000149,
+   "renderPipeline_MeshPhysicalNodeMaterial_2243",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"34da0fc1\",\"v\":\"4ccabac1\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   81979.90000000596,
+   "renderPipeline_MeshPhysicalNodeMaterial_2255",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"24c73d06\",\"v\":\"8bd604e3\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   82012.70000000298,
+   "renderPipeline_MeshPhysicalNodeMaterial_2241",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"8eb38f79\",\"v\":\"bea1dd7c\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   82031.30000000447,
+   "renderPipeline_MeshPhysicalNodeMaterial_2253",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"dd1e7ad5\",\"v\":\"380b6bdc\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   82062.40000000596,
+   "renderPipeline_MeshPhysicalNodeMaterial_2279",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"15d82673\",\"v\":\"4ccabac1\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   82081.60000000149,
+   "renderPipeline_MeshPhysicalNodeMaterial_2277",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"538b2f85\",\"v\":\"bea1dd7c\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   82105.90000000596,
+   "renderPipeline_MeshBasicNodeMaterial_2236",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"5539b3f4\",\"v\":\"c10eff4\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   82115.40000000596,
+   "renderPipeline_MeshBasicNodeMaterial_2237",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"d3b893a2\",\"v\":\"77b86586\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   82425.30000000447,
+   "renderPipeline_MeshPhysicalNodeMaterial_2411",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"34da0fc1\",\"v\":\"b1d476d1\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   82479.60000000149,
+   "renderPipeline_MeshPhysicalNodeMaterial_2409",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"8eb38f79\",\"v\":\"3a5f256c\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   82532.80000000447,
+   "renderPipeline_MeshPhysicalNodeMaterial_2439",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"cw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"15d82673\",\"v\":\"b1d476d1\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   82550.90000000596,
+   "renderPipeline_MeshPhysicalNodeMaterial_2437",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",false,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"538b2f85\",\"v\":\"3a5f256c\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   82568.5,
+   "renderPipeline_MeshBasicNodeMaterial_2404",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":4,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"5539b3f4\",\"v\":\"9fc1a59e\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "async",
+   82577.90000000596,
+   "renderPipeline_MeshBasicNodeMaterial_2405",
+   "{\"t\":[[\"rgba16float\",15,\"{\\\"color\\\":{\\\"srcFactor\\\":\\\"src-alpha\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"},\\\"alpha\\\":{\\\"srcFactor\\\":\\\"one\\\",\\\"dstFactor\\\":\\\"one-minus-src-alpha\\\",\\\"operation\\\":\\\"add\\\"}}\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"],[\"rgba8unorm\",15,\"null\"]],\"ds\":[\"depth24plus\",true,\"less-equal\",\"null\"],\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":3,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"d3b893a2\",\"v\":\"125fad16\",\"lay\":\"explicit\"}"
+  ],
+  [
+   "sync",
+   82982.30000000447,
+   "renderPipeline_NodeMaterial_1160",
+   "{\"t\":[[\"rgba16float\",15,\"null\"],[\"rgba16float\",15,\"null\"]],\"ds\":null,\"ms\":[1,false],\"pr\":[\"triangle-list\",\"back\",\"ccw\",null],\"vb\":1,\"fe\":\"main\",\"ve\":\"main\",\"f\":\"c6d128c1\",\"v\":\"72573f3a\",\"lay\":\"explicit\"}"
+  ]
+ ],
+ "syncAll": [
+  {
+   "t": 1206.4000000059605,
+   "label": "mipmap-rgba8unorm-srgb-2d-array",
+   "fragLen": 1827
+  },
+  {
+   "t": 1210,
+   "label": "mipmap-rgba16float-2d-array",
+   "fragLen": 1827
+  },
+  {
+   "t": 1824.4000000059605,
+   "label": "mipmap-rgba8unorm-2d-array",
+   "fragLen": 1827
+  },
+  {
+   "t": 74492.70000000298,
+   "label": "mipmap-rgba16float-2d-array",
+   "fragLen": 1827
+  },
+  {
+   "t": 74614.40000000596,
+   "label": "mipmap-rgba8unorm-srgb-2d-array",
+   "fragLen": 1827
+  },
+  {
+   "t": 75249.30000000447,
+   "label": "mipmap-rgba8unorm-2d-array",
+   "fragLen": 1827
+  },
+  {
+   "t": 82982.10000000149,
+   "label": "renderPipeline_NodeMaterial_1160",
+   "fragLen": 19141
+  }
+ ],
+ "steps": [
+  [
+   "scan",
+   194.90000000596046,
+   1019.8000000044703
+  ],
+  [
+   "looks",
+   1019.8000000044703,
+   1023.6000000014901
+  ],
+  [
+   "renderer.init",
+   1024.6000000014901,
+   1149.6000000014901
+  ],
+  [
+   "look hub",
+   1152.5,
+   1159.3000000044703
+  ],
+  [
+   "cars (5 first)",
+   1265.2000000029802,
+   1825.1000000014901
+  ],
+  [
+   "compile",
+   1825.1000000014901,
+   1953.7000000029802
+  ],
+  [
+   "first frame",
+   1953.7000000029802,
+   1980
+  ],
+  [
+   "scan",
+   74397.80000000447,
+   74397.80000000447
+  ],
+  [
+   "renderer.init",
+   74398.20000000298,
+   74470.60000000149
+  ],
+  [
+   "env",
+   74476.20000000298,
+   74505.10000000149
+  ],
+  [
+   "cars (5 first)",
+   74507,
+   75253.90000000596
+  ],
+  [
+   "compile",
+   75253.90000000596,
+   75873.30000000447
+  ],
+  [
+   "first frame",
+   75873.40000000596,
+   75961.90000000596
+  ]
+ ],
+ "marks": [
+  [
+   "open",
+   32.400000005960464
+  ],
+  [
+   "open end",
+   6015.20000000298
+  ],
+  [
+   "cycle",
+   7581.80000000447
+  ],
+  [
+   "cycle end",
+   49663.30000000447
+  ],
+  [
+   "reflect",
+   74374.30000000447
+  ],
+  [
+   "reflect end",
+   84489.20000000298
+  ]
+ ],
+ "summary": {
+  "open2": {
+   "introOffS": 4.42,
+   "afterIntro": {
+    "frames": 575,
+    "over25": 0,
+    "over50": 0,
+    "max": null,
+    "worst": []
+   },
+   "frames": 1769,
+   "seconds": 6,
+   "median": 2.8,
+   "p95": 3,
+   "p99": 16.7,
+   "max": 111.1,
+   "over25": 12,
+   "over50": 3,
+   "over100": 1,
+   "longMsTotal": 603.1,
+   "pipeSyncTotal": 3,
+   "texMBTotal": 851,
+   "envTotal": 0,
+   "byCause": {
+    "other main-thread task": {
+     "frames": 1,
+     "ms": 111.1
+    },
+    "unattributed": {
+     "frames": 2,
+     "ms": 136.2
+    },
+    "shader compile + texture upload": {
+     "frames": 2,
+     "ms": 108.3
+    },
+    "texture upload": {
+     "frames": 7,
+     "ms": 247.5
+    }
+   },
+   "worst": [
+    {
+     "atS": 0.04,
+     "ms": 111.1,
+     "intro": 1,
+     "cause": "other main-thread task (61 ms)",
+     "gpu": [
+      [
+       "CompileShaderFXC",
+       215.2
+      ],
+      [
+       "RasterDecoderImpl::DoEndRasterCHROMIUM::Flush",
+       82.3
+      ],
+      [
+       "tint::hlsl::writer::Generate",
+       36
+      ],
+      [
+       "DeviceBase::APICreateShaderModule",
+       17.4
+      ],
+      [
+       "Scheduler::RunTask",
+       12.5
+      ],
+      [
+       "D3D11Device::SignalFence",
+       2.5
+      ],
+      [
+       "Queue::Submit",
+       2.3
+      ],
+      [
+       "RasterDecoderImpl::DoRasterCHROMIUM::Deserializing",
+       2.1
+      ]
+     ],
+     "pipes": [],
+     "steps": [],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0,
+     "longMs": 61,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 1.04,
+     "ms": 89,
+     "intro": 1,
+     "cause": "unattributed (GPU or compositor)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       87.3
+      ],
+      [
+       "RasterDecoderImpl::DoEndRasterCHROMIUM::Flush",
+       3.6
+      ],
+      [
+       "D3D11Device::SignalFence",
+       1.5
+      ],
+      [
+       "RasterDecoderImpl::DoRasterCHROMIUM::Deserializing",
+       1.1
+      ]
+     ],
+     "pipes": [],
+     "steps": [
+      "renderer.init"
+     ],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0.1,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 1.16,
+     "ms": 66.7,
+     "intro": 1,
+     "cause": "shader compile (2 pipelines built at draw) + texture upload (33.6 MB)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       41.9
+      ],
+      [
+       "RasterDecoderImpl::DoWritePixelsINTERNAL",
+       9.8
+      ],
+      [
+       "D3D11Device::SignalFence",
+       0.6
+      ],
+      [
+       "BufferD3D12::MapInternal",
+       0.6
+      ],
+      [
+       "CommandBufferService:PutChanged",
+       0.6
+      ]
+     ],
+     "pipes": [
+      "mipmap-rgba8unorm-srgb-2d-array",
+      "mipmap-rgba16float-2d-array"
+     ],
+     "steps": [],
+     "pipeSync": 2,
+     "pipeSyncMs": 0.1,
+     "texMB": 33.55,
+     "texMs": 30.1,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 2.59,
+     "ms": 47.2,
+     "intro": 1,
+     "cause": "unattributed (GPU or compositor)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       38.2
+      ],
+      [
+       "BufferD3D12::MapInternal",
+       15.9
+      ],
+      [
+       "Queue::Submit",
+       10.4
+      ]
+     ],
+     "pipes": [],
+     "steps": [],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0.5,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 2.08,
+     "ms": 44.5,
+     "intro": 1,
+     "cause": "texture upload (43.0 MB)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       8.6
+      ],
+      [
+       "RasterDecoderImpl::DoWritePixelsINTERNAL",
+       5.6
+      ],
+      [
+       "Queue::Submit",
+       3
+      ]
+     ],
+     "pipes": [],
+     "steps": [],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 42.99,
+     "texMs": 38.7,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0.3,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 1.81,
+     "ms": 41.6,
+     "intro": 1,
+     "cause": "shader compile (1 pipeline built at draw) + texture upload (67.6 MB)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       17.1
+      ],
+      [
+       "BufferD3D12::MapInternal",
+       7.8
+      ]
+     ],
+     "pipes": [
+      "mipmap-rgba8unorm-2d-array"
+     ],
+     "steps": [
+      "cars (5 first)",
+      "compile"
+     ],
+     "pipeSync": 1,
+     "pipeSyncMs": 0,
+     "texMB": 67.64,
+     "texMs": 17,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 2.12,
+     "ms": 41.6,
+     "intro": 1,
+     "cause": "texture upload (43.0 MB)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       7.8
+      ],
+      [
+       "RasterDecoderImpl::DoWritePixelsINTERNAL",
+       3.2
+      ],
+      [
+       "Queue::Submit",
+       2.8
+      ]
+     ],
+     "pipes": [],
+     "steps": [],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 42.99,
+     "texMs": 33.5,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0.3,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 2.16,
+     "ms": 36.1,
+     "intro": 1,
+     "cause": "texture upload (43.0 MB)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       8.1
+      ],
+      [
+       "RasterDecoderImpl::DoWritePixelsINTERNAL",
+       4.3
+      ],
+      [
+       "Queue::Submit",
+       2.9
+      ]
+     ],
+     "pipes": [],
+     "steps": [],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 42.99,
+     "texMs": 29.8,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0.3,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 2.01,
+     "ms": 33.4,
+     "intro": 1,
+     "cause": "texture upload (43.0 MB)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       7.4
+      ],
+      [
+       "CreatePipelineAsyncEvent::InitializeImpl",
+       7.2
+      ],
+      [
+       "RasterDecoderImpl::DoWritePixelsINTERNAL",
+       5.1
+      ],
+      [
+       "Queue::Submit",
+       3.3
+      ],
+      [
+       "CommandBufferService:PutChanged",
+       0.6
+      ]
+     ],
+     "pipes": [],
+     "steps": [],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 42.99,
+     "texMs": 29.3,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0.5,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 2.04,
+     "ms": 33.4,
+     "intro": 1,
+     "cause": "texture upload (43.0 MB)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       8.3
+      ],
+      [
+       "RasterDecoderImpl::DoWritePixelsINTERNAL",
+       6.7
+      ],
+      [
+       "Queue::Submit",
+       3.5
+      ]
+     ],
+     "pipes": [],
+     "steps": [],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 42.99,
+     "texMs": 25.7,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0.3,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 3.61,
+     "ms": 30.7,
+     "intro": 1,
+     "cause": "texture upload (71.3 MB)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       13
+      ],
+      [
+       "BufferD3D12::MapInternal",
+       8.7
+      ],
+      [
+       "Queue::Submit",
+       5.1
+      ]
+     ],
+     "pipes": [],
+     "steps": [],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 71.32,
+     "texMs": 4.7,
+     "carMs": 0.5,
+     "texwMs": 0,
+     "rafMs": 0.3,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 1.98,
+     "ms": 27.8,
+     "intro": 1,
+     "cause": "texture upload (43.0 MB)",
+     "gpu": [
+      [
+       "CreatePipelineAsyncEvent::InitializeImpl",
+       21.2
+      ],
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       4.6
+      ],
+      [
+       "RasterDecoderImpl::DoWritePixelsINTERNAL",
+       2.7
+      ],
+      [
+       "Queue::Submit",
+       1.3
+      ],
+      [
+       "CommandBufferService:PutChanged",
+       0.6
+      ]
+     ],
+     "pipes": [],
+     "steps": [],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 42.99,
+     "texMs": 26.2,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    }
+   ]
+  },
+  "tree": "t33",
+  "cars": 14,
+  "carsLoaded": 14,
+  "cycleBack": true,
+  "open": {
+   "firstFrameMs": 1785.1,
+   "restMs": 2202
+  },
+  "cycle": {
+   "introOffS": null,
+   "afterIntro": {
+    "frames": 0,
+    "over25": 0,
+    "over50": 0,
+    "max": null,
+    "worst": []
+   },
+   "frames": 15049,
+   "seconds": 42.1,
+   "median": 2.8,
+   "p95": 2.9,
+   "p99": 3,
+   "max": 24.9,
+   "over25": 0,
+   "over50": 0,
+   "over100": 0,
+   "longMsTotal": 0,
+   "pipeSyncTotal": 0,
+   "texMBTotal": 324.4,
+   "envTotal": 0,
+   "byCause": {},
+   "worst": []
+  },
+  "reflect": {
+   "state": {
+    "envs": 14,
+    "compiled": 14,
+    "n": 14,
+    "world": "reflection"
+   },
+   "introOffS": 8.97,
+   "afterIntro": {
+    "frames": 413,
+    "over25": 0,
+    "over50": 0,
+    "max": null,
+    "worst": []
+   },
+   "frames": 2645,
+   "seconds": 10.1,
+   "median": 2.8,
+   "p95": 8.4,
+   "p99": 16.7,
+   "max": 191.7,
+   "over25": 13,
+   "over50": 4,
+   "over100": 2,
+   "longMsTotal": 708.7,
+   "pipeSyncTotal": 4,
+   "texMBTotal": 550.6,
+   "envTotal": 13,
+   "byCause": {
+    "other main-thread task": {
+     "frames": 1,
+     "ms": 191.7
+    },
+    "unattributed": {
+     "frames": 7,
+     "ms": 352.7
+    },
+    "texture upload": {
+     "frames": 4,
+     "ms": 136.4
+    },
+    "shader compile + texture upload": {
+     "frames": 1,
+     "ms": 27.9
+    }
+   },
+   "worst": [
+    {
+     "atS": 3.91,
+     "ms": 191.7,
+     "intro": 1,
+     "cause": "other main-thread task (192 ms)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       15.6
+      ],
+      [
+       "BufferD3D12::MapInternal",
+       7.1
+      ],
+      [
+       "CreatePipelineAsyncEvent::InitializeImpl",
+       3
+      ],
+      [
+       "Queue::Submit",
+       2.1
+      ]
+     ],
+     "pipes": [],
+     "steps": [],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0.2,
+     "longMs": 192,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 8.61,
+     "ms": 130.5,
+     "intro": 1,
+     "cause": "unattributed (GPU or compositor)",
+     "gpu": [
+      [
+       "CompileShaderDXC",
+       58
+      ],
+      [
+       "DeviceBase::APICreateRenderPipeline",
+       57.6
+      ],
+      [
+       "tint::hlsl::writer::Generate",
+       5.5
+      ],
+      [
+       "DeviceBase::APICreateShaderModule",
+       2.8
+      ],
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       2.6
+      ],
+      [
+       "CommandBufferService:PutChanged",
+       0.6
+      ]
+     ],
+     "pipes": [
+      "renderPipeline_NodeMaterial_1160"
+     ],
+     "steps": [],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 3.6,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 2.1,
+     "ms": 52.8,
+     "intro": 1,
+     "cause": "texture upload (67.1 MB)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       22.3
+      ],
+      [
+       "BufferD3D12::MapInternal",
+       16.7
+      ],
+      [
+       "Queue::Submit",
+       12.5
+      ]
+     ],
+     "pipes": [],
+     "steps": [],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 67.11,
+     "texMs": 4.3,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0.5,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 1.18,
+     "ms": 52.7,
+     "intro": 1,
+     "cause": "unattributed (GPU or compositor)",
+     "gpu": [
+      [
+       "CompileShaderDXC",
+       595.7
+      ],
+      [
+       "CreatePipelineAsyncEvent::InitializeImpl",
+       475.7
+      ],
+      [
+       "tint::hlsl::writer::Generate",
+       75.6
+      ],
+      [
+       "DeviceBase::APICreateShaderModule",
+       12.2
+      ],
+      [
+       "RasterDecoderImpl::DoRasterCHROMIUM::Deserializing",
+       1.9
+      ],
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       0.7
+      ],
+      [
+       "ShaderModuleD3D12::Compile",
+       0.5
+      ]
+     ],
+     "pipes": [],
+     "steps": [
+      "compile"
+     ],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 0.03,
+     "ms": 44.5,
+     "intro": 0,
+     "cause": "unattributed (GPU or compositor)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       47.6
+      ]
+     ],
+     "pipes": [],
+     "steps": [
+      "renderer.init"
+     ],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 1.23,
+     "ms": 41.7,
+     "intro": 1,
+     "cause": "unattributed (GPU or compositor)",
+     "gpu": [
+      [
+       "CompileShaderDXC",
+       571.6
+      ],
+      [
+       "CreatePipelineAsyncEvent::InitializeImpl",
+       523.2
+      ],
+      [
+       "tint::hlsl::writer::Generate",
+       52.6
+      ],
+      [
+       "ShaderModuleD3D12::Compile",
+       0.5
+      ]
+     ],
+     "pipes": [],
+     "steps": [
+      "compile"
+     ],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0.8,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 3.36,
+     "ms": 30.6,
+     "intro": 1,
+     "cause": "texture upload (71.3 MB)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       13.5
+      ],
+      [
+       "BufferD3D12::MapInternal",
+       9.4
+      ],
+      [
+       "Queue::Submit",
+       5.5
+      ],
+      [
+       "D3D11Device::SignalFence",
+       1.3
+      ]
+     ],
+     "pipes": [],
+     "steps": [],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 71.31,
+     "texMs": 4.4,
+     "carMs": 0.3,
+     "texwMs": 0,
+     "rafMs": 0.5,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 0.48,
+     "ms": 30.4,
+     "intro": 1,
+     "cause": "unattributed (GPU or compositor)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       32
+      ],
+      [
+       "BufferD3D12::MapInternal",
+       2.3
+      ],
+      [
+       "Queue::Submit",
+       1.8
+      ],
+      [
+       "D3D11Device::SignalFence",
+       0.8
+      ],
+      [
+       "RasterDecoderImpl::DoEndRasterCHROMIUM::Flush",
+       0.8
+      ]
+     ],
+     "pipes": [],
+     "steps": [
+      "cars (5 first)"
+     ],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 0.61,
+     "ms": 27.9,
+     "intro": 1,
+     "cause": "texture upload (39.2 MB)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       23.8
+      ],
+      [
+       "RasterDecoderImpl::DoEndRasterCHROMIUM::Flush",
+       0.6
+      ]
+     ],
+     "pipes": [],
+     "steps": [
+      "cars (5 first)"
+     ],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 39.16,
+     "texMs": 3.5,
+     "carMs": 0,
+     "texwMs": 0.1,
+     "rafMs": 0.4,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 0.86,
+     "ms": 27.9,
+     "intro": 1,
+     "cause": "shader compile (1 pipeline built at draw) + texture upload (67.6 MB)",
+     "gpu": [
+      [
+       "BufferD3D12::MapInternal",
+       10.4
+      ],
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       8.7
+      ],
+      [
+       "D3D11Device::SignalFence",
+       1.5
+      ]
+     ],
+     "pipes": [
+      "mipmap-rgba8unorm-2d-array"
+     ],
+     "steps": [
+      "cars (5 first)",
+      "compile"
+     ],
+     "pipeSync": 1,
+     "pipeSyncMs": 0,
+     "texMB": 67.64,
+     "texMs": 9.1,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 0.65,
+     "ms": 27.8,
+     "intro": 1,
+     "cause": "unattributed (GPU or compositor)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       39.5
+      ],
+      [
+       "BufferD3D12::MapInternal",
+       5.3
+      ],
+      [
+       "Queue::Submit",
+       2
+      ],
+      [
+       "RasterDecoderImpl::DoEndRasterCHROMIUM::Flush",
+       0.6
+      ],
+      [
+       "D3D11Device::SignalFence",
+       0.5
+      ]
+     ],
+     "pipes": [],
+     "steps": [
+      "cars (5 first)"
+     ],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0.4,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 2.68,
+     "ms": 25.1,
+     "intro": 1,
+     "cause": "texture upload (67.1 MB)",
+     "gpu": [
+      [
+       "WebGPUDecoderImpl::HandleDawnCommands",
+       10.2
+      ],
+      [
+       "BufferD3D12::MapInternal",
+       8.8
+      ],
+      [
+       "Queue::Submit",
+       6
+      ],
+      [
+       "DXGISwapChainImageBacking::Present",
+       0.6
+      ],
+      [
+       "D3D11Device::SignalFence",
+       0.5
+      ]
+     ],
+     "pipes": [],
+     "steps": [],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 67.11,
+     "texMs": 3.7,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0.4,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    },
+    {
+     "atS": 3.78,
+     "ms": 25.1,
+     "intro": 1,
+     "cause": "unattributed (GPU or compositor)",
+     "gpu": [],
+     "pipes": [],
+     "steps": [],
+     "pipeSync": 0,
+     "pipeSyncMs": 0,
+     "texMB": 0,
+     "texMs": 0,
+     "carMs": 0,
+     "texwMs": 0,
+     "rafMs": 0,
+     "longMs": 0,
+     "env": 0,
+     "comp": 0
+    }
+   ]
+  },
+  "traced": {
+   "open": 454478,
+   "cycle": 6890493,
+   "reflect": 589908,
+   "gpuPids": 1
+  },
+  "errors": 15
+ },
+ "logs": [
+  "THREE.MeshPhysicalMaterial: The \"iridescenceThicknessRange\" property has been replaced by \"iridescenceThicknessMinimum\" and \"iridescenceThicknessMaximum\".",
+  "TURBINE: no turbines for a car: refused: not a kn5 or a skin picture",
+  "TURBINE: no turbines for a car: refused: not a kn5 or a skin picture",
+  "TURBINE: no turbines for a car: refused: not a kn5 or a skin picture",
+  "TURBINE: no turbines for a car: refused: not a kn5 or a skin picture",
+  "TURBINE: no turbines for a car: refused: not a kn5 or a skin picture",
+  "TURBINE: no turbines for a car: refused: not a kn5 or a skin picture",
+  "TURBINE: no turbines for a car: refused: not a kn5 or a skin picture",
+  "TURBINE: no turbines for a car: refused: not a kn5 or a skin picture",
+  "TURBINE: no turbines for a car: refused: not a kn5 or a skin picture",
+  "TURBINE: no turbines for a car: refused: not a kn5 or a skin picture",
+  "TURBINE: no turbines for a car: refused: not a kn5 or a skin picture",
+  "TURBINE: no turbines for a car: refused: not a kn5 or a skin picture",
+  "TURBINE: no turbines for a car: refused: not a kn5 or a skin picture",
+  "TURBINE: no turbines for a car: refused: not a kn5 or a skin picture"
+ ],
+ "reflectSteps": [
+  {
+   "name": "scan",
+   "ms": 0
+  },
+  {
+   "name": "renderer.init",
+   "ms": 72.4
+  },
+  {
+   "name": "env",
+   "ms": 28.9
+  },
+  {
+   "name": "cars (5 first)",
+   "ms": 746.9
+  },
+  {
+   "name": "compile",
+   "ms": 619.4
+  },
+  {
+   "name": "first frame",
+   "ms": 88.5
+  }
+ ]
+}

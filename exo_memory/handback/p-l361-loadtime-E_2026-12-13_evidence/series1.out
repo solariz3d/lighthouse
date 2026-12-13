@@ -1,0 +1,62 @@
+seed1 exit 0 09:41:30 abort: 
+find: 'C:/consonance-scratch/e-l361-load/prof/S1/./Default/Code': No such file or directory
+du: cannot access 'C:/consonance-scratch/e-l361-load/prof/S1/./Default/Code': No such file or directory
+  cache ./Default/Code files 0 bytes 
+find: 'C:/consonance-scratch/e-l361-load/prof/S1/Cache': No such file or directory
+du: cannot access 'C:/consonance-scratch/e-l361-load/prof/S1/Cache': No such file or directory
+  cache Cache files 0 bytes 
+  cache ./Default/DawnGraphiteCache files 5 bytes 557424
+  cache ./Default/DawnWebGPUCache files 224 bytes 12700059
+  cache ./Default/GPUCache files 5 bytes 557424
+  cache ./GPUPersistentCache/DawnGraphiteCache files 3 bytes 2575008
+  cache ./ShaderCache files 5 bytes 557424
+t30-r1-l1 exit 0 09:45:01 abort: 
+find: 'C:/consonance-scratch/e-l361-load/prof/S30-1/./Default/Code': No such file or directory
+du: cannot access 'C:/consonance-scratch/e-l361-load/prof/S30-1/./Default/Code': No such file or directory
+  cache ./Default/Code files 0 bytes 
+find: 'C:/consonance-scratch/e-l361-load/prof/S30-1/Cache': No such file or directory
+du: cannot access 'C:/consonance-scratch/e-l361-load/prof/S30-1/Cache': No such file or directory
+  cache Cache files 0 bytes 
+  cache ./Default/DawnGraphiteCache files 5 bytes 557424
+  cache ./Default/DawnWebGPUCache files 362 bytes 17770568
+  cache ./Default/GPUCache files 5 bytes 557424
+  cache ./GPUPersistentCache/DawnGraphiteCache files 2 bytes 3221848
+  cache ./ShaderCache files 5 bytes 557424
+t33-r1-l1 exit 0 09:48:30 abort: 
+find: 'C:/consonance-scratch/e-l361-load/prof/S33-1/./Default/Code': No such file or directory
+du: cannot access 'C:/consonance-scratch/e-l361-load/prof/S33-1/./Default/Code': No such file or directory
+  cache ./Default/Code files 0 bytes 
+find: 'C:/consonance-scratch/e-l361-load/prof/S33-1/Cache': No such file or directory
+du: cannot access 'C:/consonance-scratch/e-l361-load/prof/S33-1/Cache': No such file or directory
+  cache Cache files 0 bytes 
+  cache ./Default/DawnGraphiteCache files 5 bytes 557424
+  cache ./Default/DawnWebGPUCache files 366 bytes 17840580
+  cache ./Default/GPUCache files 5 bytes 557424
+  cache ./GPUPersistentCache/DawnGraphiteCache files 2 bytes 3238328
+  cache ./ShaderCache files 5 bytes 557424
+t30-r1-l2 exit 0 09:51:59 abort: 
+find: 'C:/consonance-scratch/e-l361-load/prof/S30-1/./Default/Code': No such file or directory
+du: cannot access 'C:/consonance-scratch/e-l361-load/prof/S30-1/./Default/Code': No such file or directory
+  cache ./Default/Code files 0 bytes 
+find: 'C:/consonance-scratch/e-l361-load/prof/S30-1/Cache': No such file or directory
+du: cannot access 'C:/consonance-scratch/e-l361-load/prof/S30-1/Cache': No such file or directory
+  cache Cache files 0 bytes 
+  cache ./Default/DawnGraphiteCache files 5 bytes 557424
+  cache ./Default/DawnWebGPUCache files 362 bytes 17770568
+  cache ./Default/GPUCache files 5 bytes 557424
+  cache ./GPUPersistentCache/DawnGraphiteCache files 2 bytes 3221848
+  cache ./ShaderCache files 5 bytes 557424
+t33-r1-l2 exit 0 09:55:29 abort: 
+find: 'C:/consonance-scratch/e-l361-load/prof/S33-1/./Default/Code': No such file or directory
+du: cannot access 'C:/consonance-scratch/e-l361-load/prof/S33-1/./Default/Code': No such file or directory
+  cache ./Default/Code files 0 bytes 
+find: 'C:/consonance-scratch/e-l361-load/prof/S33-1/Cache': No such file or directory
+du: cannot access 'C:/consonance-scratch/e-l361-load/prof/S33-1/Cache': No such file or directory
+  cache Cache files 0 bytes 
+  cache ./Default/DawnGraphiteCache files 5 bytes 557424
+  cache ./Default/DawnWebGPUCache files 366 bytes 17840580
+  cache ./Default/GPUCache files 5 bytes 557424
+  cache ./GPUPersistentCache/DawnGraphiteCache files 2 bytes 3238328
+  cache ./ShaderCache files 5 bytes 557424
+
+[exited with code 0]

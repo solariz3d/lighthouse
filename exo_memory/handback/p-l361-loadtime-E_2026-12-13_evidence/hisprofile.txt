@@ -1,0 +1,13 @@
+# read only: his app's WebView2 profile (%LOCALAPPDATA%/<app identifier>/EBWebView), file counts and dates; the install ended 09:20:54-57Z = 03:20:54 local
+Default/DawnWebGPUCache: files 299, older than the install 135, newest 2026-12-13 03:25 local
+Default/DawnGraphiteCache: files 5, older than the install 4, newest 2026-12-13 03:25 local
+GPUPersistentCache/DawnGraphiteCache: files 2, older than the install 2, newest 2026-12-12 15:02 local
+Default/GPUCache: files 6, older than the install 4, newest 2026-12-13 03:25 local
+ShaderCache: files 5, older than the install 3, newest 2026-12-13 03:25 local
+Default/Code Cache/js: files 80, older than the install 73, newest 2026-12-13 03:23 local
+Default/Code Cache/wasm: files 2, older than the install 2, newest 2026-09-27 15:09 local
+# the room's benches around his launch: gpucost dry runs (no hold), finished at (file mtimes, UTC):
+  gc_dry5.json 09:19:24Z
+  gc_dry6.json 09:21:46Z
+  gc_dry7.json 09:23:51Z
+  gc_tsA.json 09:26:09Z

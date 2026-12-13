@@ -1,0 +1,6 @@
+round 1 (profile warmed by t29 f83f0a9, copied per tree):
+  seed1       | OPEN intro off  6.24 s  max  277.8  >25 20  long 1492.3  sync 10  tex 851 MB | REFLECT intro off  9.15 s  max  833.3  >25 16  long 1797.3  sync 14  env 13
+  t30-r1-l1   | OPEN intro off  4.32 s  max    125  >25 13  long  680.8  sync 10  tex 851 MB | REFLECT intro off  8.73 s  max    200  >25 12  long  808.2  sync 10  env 13
+  t33-r1-l1   | OPEN intro off  4.42 s  max  111.1  >25 12  long  603.1  sync 3  tex 851 MB | REFLECT intro off  8.97 s  max  191.7  >25 13  long  708.7  sync 4  env 13
+  t30-r1-l2   | OPEN intro off  4.41 s  max   86.2  >25 13  long  611.3  sync 10  tex 851 MB | REFLECT intro off  8.93 s  max  194.5  >25 16  long  969.4  sync 10  env 13
+  t33-r1-l2   | OPEN intro off   4.4 s  max   77.8  >25 15  long  622.4  sync 3  tex 851 MB | REFLECT intro off  8.79 s  max  191.7  >25 10  long  597.4  sync 4  env 13
