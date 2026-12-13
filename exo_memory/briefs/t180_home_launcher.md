@@ -541,3 +541,5 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **18:52 (D), his:** "also smoke only on increased angle". To A: smoke gated by slide angle (~12 to ~35 deg).
 
 - **18:54 (D), his:** "blackbox also had smoke but idk how much we could yoink". Black Box is his own: port smokesim.js (soft billboards, baked fbm, curl motion, half-Lambert, soft depth fade) and its gate SMOKE_ON 9 deg, RANGE 14 (carrender.js:279-281). To A.
+
+- **18:56 (D), his:** "keep the lit streaks and add the new smoke too it looks sick". Streaks stay as built (ungated); the Black Box billows are added on the 9/14 deg gate.
