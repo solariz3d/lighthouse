@@ -560,3 +560,5 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **01:13 (D, 12-13), his:** "also the red streaks sometimes bug out by passing through the other side of the car likes its opaque". To A: feedback no-depth texels or streak sheets drawn over the car.
 
 - **01:20 (D, 12-13), his:** "also, the first frame on changing cars while it zoomes away, you can see the FX downgrade and its not seemless". The switchfx trade (one FX set) vetoed; to A: two live FX sets during a flight.
+
+- **01:33 (D, 12-13), his:** "the smoke is a little too thick now and doesnt evaporate naturally quick enough". Librarian: lib-smoke-thin 354fda8 (GAIN 7, life 2.4-4.2 s, thins from birth).
