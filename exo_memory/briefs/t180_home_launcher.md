@@ -529,3 +529,6 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - **18:21 (D), his:** "i dont like the animation when switching cars either, they should just be drawn as normal and come up to them the way it works now, no inverted mirroring through the ground, it was a cool idea, just not executed well". Librarian: lib-switch 8a04ed7 (no dive, no sink/rise, no white-out).
 
 - **18:41 (D), his:** "there is still no frame of reference, imagine if the t-180 made water physics over the water as it drove, and it should be faster than 20ms say 35". To C: SPEED 35, and a wake (V + tyre tracks) on the floor from the car's path, leading the floor piece.
+
+- **18:42 (D), his:** "where. is . the. smoke". A's smoke was built (a-l361-smoke 6aefca6) and stuck behind E's timing hold; pushed through as train 16.
+- **18:43 (D), his:** "when switching cars, the FX also do not get put on the car fast enough and it looks off from the cameras frame of reference as it zooms in, in other words ,it isnt consistent from all angles". Cause: attach at s>=0.5 with an emptied trail; screen-space feedback. To A after the smoke.
