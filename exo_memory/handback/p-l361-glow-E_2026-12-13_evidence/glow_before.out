@@ -1,0 +1,1 @@
+glow_before time {"pieces":{"motes":2,"echoes":104,"instanced700":6,"smokeSheets":8},"canvas":[2538,1333],"sets":{"none":{"n":1119,"gpu":{"mean":1.25,"p50":1.346,"p95":1.539},"scene":{"mean":0.422,"p50":0.402,"p95":0.59},"feedback":{"mean":0.751},"output":{"mean":0.077},"cpu":{"tick":0.8,"encode":0,"wait":3.7},"wall":{"p50":4.6,"p95":6.4,"mean":4.727}}},"puffs":241,"errors":1}
