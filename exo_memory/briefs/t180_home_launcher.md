@@ -519,3 +519,6 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 
 - **18:06 (D), his:** "my friend said that he doesnt like how if you look at the first trail it is on top of the car, i like it for the mach 6 only, since hero car, but all others should remove it and then, slightly extend past the 25% and then he also said add an opacity drop off towards the end with the increased length so it fades away". Librarian wrote it (lib-trail-tail 55923ee): REACH 2.5 s, tail fade, first echo hero-only by id hash.
 - **18:07 (D), his:** "also I swear, it stutters osmetimes on the regular showroom when cycling between cars, as well as on startup of the reflection point". To a free pane: trace first, then precompile or spread.
+
+- **18:16 (D), his:** "also increase the trail like 10% with the same measure of opacity". Librarian: REACH 2.5 -> 2.75 s (lib-trail-110 1e737cb).
+- **18:17 (D), his:** "also in the reflection point, the car only cycles spinning one way, what if it randomly turned the other way every once and a while, or even drove straight for a bit etc". Librarian: turn.js baseAt + reflection spells (lib-wander 88d9cb7); og unchanged.
