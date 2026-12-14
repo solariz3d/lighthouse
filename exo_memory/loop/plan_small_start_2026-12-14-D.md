@@ -1,0 +1,54 @@
+# Small start: making the saving L planned show up on the meter (D, 2026-12-14 17:4x, librarian)
+
+His 17:34: "it will save us 40-60% of our usage L said, HOIW DID U NOT SEE IT?"
+
+## Where the 40-60% comes from
+- `research/consonance_as_graph_2026-12-14.md:43-50`, carried into `loop/plan_graph_workchain_2026-12-14.md:102-106`:
+  - fresh builders with small contexts cut about 41%;
+  - a smaller hub intake as well brings it to about 50%;
+  - the graph adds the last 10-15 points.
+- So most of the saving comes from small contexts, not from the graph.
+
+## Measured on D (`node consonance/tools/usage-median.js`, run 17:36)
+| Window | All-seats median per request | Note |
+|---|---|---|
+| L's window, 16:46:41Z (the Harmonia push, `handoff_lighthouse_2026-12-14-L.md:71`) to 23:11:34Z | 173,763 | 7% under L's 187,583; the bar is 93,792. The librarian was 283,975 over 217 requests. |
+| 23:11:34Z (the restart) to 23:36Z | 107,258 | Third Place 236,527; librarian 130,539 |
+
+- A fresh seat's first request: the chair at 23:22:25Z was **55,919** (cache_read 27,719, cache_create 28,198), against the bar of 40k (`plan_one_lap_cores_sessions_2026-12-14.md`, whole-machine test step 2). Its first user message was 897 characters.
+
+## Why the meter doesn't show it
+1. **Fixed seats resume their old threads.** The core intake only applies to a fresh session. The fix for that is the lap-close fix, D720.
+2. **A fresh start costs about 56k before a word is said.** The attachments in the chair's fresh transcript (`~/.claude/projects/C--Consonance-instances-main/0c0c0c0a-…a01.jsonl`, 23:22:02):
+   - skill_listing: 23,813 B (plugin skills the room never uses: Android and iPhone widgets, docx, pptx, xlsx, morning, and others);
+   - agent_listing: 5,934 B;
+   - SessionStart hooks: about 4.2 KB;
+   - deferred tools: 1,730 B;
+   - MCP instructions: 1,456 B.
+   - The files every seat loads: `~/.claude/CLAUDE.md` 14,633 B; `instances/main/CLAUDE.md` 7,935 B; the chair's MEMORY.md 8,822 B and the librarian's 11,556 B.
+   - The rest is the built-in tool definitions, about 28k tokens. Inferred: that is the cached 27,719 read, the prefix shared across sessions.
+
+## Piece S1, the startup trim. The chair routes it.
+- **The job:** break the 56k down by source, from a real fresh transcript and the ledger, not from file sizes. Then cut what the room never uses, without changing a seat's rules.
+- **Candidates:**
+  - turn off the unused plugin skills for the seats;
+  - drop the agent listing where a seat never spawns;
+  - check whether the seats can launch with a narrower tool set (the Claude Code docs on settings and CLI flags, read for the installed version first).
+- **Must not break:**
+  - his own Claude sessions outside the room (`~/.claude/settings.json` is global, so a per-seat setting or launch flag is preferred);
+  - any tool a seat's core or gate relies on;
+  - the cores' bytes.
+- **The check:** a fresh seat's first request in usage-ledger.jsonl, before and after, for at least two seats. Bar: under 40k.
+- **TIER:** check it. Seen at once: yes (the ledger). Cheap to undo: yes (a setting or flag).
+
+## Order
+1. D720, the lap-close fix.
+2. He rebuilds.
+3. The whole-machine test, steps 1-5, which proves D720 and measures S1's before.
+4. S1.
+5. Step 2 again, for S1's after.
+
+S1 can be built alongside D720, because it touches settings and launch arguments, not the retire code. If the fix needs those same launch lines in main.rs, the chair orders them.
+
+## Falsifier
+This plan is wrong if, after D720 and S1, a fresh seat's first request is still over 40k, or if the all-seats median over the next six-hour window is not under 93,792.
