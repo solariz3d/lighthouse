@@ -708,3 +708,9 @@ Read as: likely not new tonight; a fast machine shortens the spike but does not 
 "but see, not every track reached 900+kmh, thunderhead you get barely past 570kmh on the first spiral turn"
 
 Read as: the world is scaled to the speed at each section, not to one top speed. True sizes do not change with speed; the spacing and strobe limits do (calc: 570 km/h at 60 fps = 2.64 m a frame, strobe limit about 5.3 m; at 900 km/h 8.3 m). The test strip adds 570 km/h. The builder can read each section's speed from the AI line.
+
+## 04:26 (L), his, a community track that feels slow
+
+"[track I] is a good one on disk here, the grass looks too big, even tho we are going like 400-500kmh+ feels like we are in a go kart going like 100kmh lol" (the track's name replaced by its label, as the rule for other authors' tracks asks)
+
+State: B's in-progress measure.json (scratch, not yet handed back) classes 0 meshes of track I as grass, so the grass he sees is a terrain texture or a mesh named otherwise; its road texture repeats every ~80 x 67 m at 12.8 texels/m, no detail map found. Unchecked until B hands back.
