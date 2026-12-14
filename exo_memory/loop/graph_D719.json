@@ -1,0 +1,10 @@
+{
+  "lap": "D719",
+  "base": {"C:/Users/nname/Desktop/lighthouse": "452f796ee4bf3568dd4e01a97b7594587d2ee872"},
+  "nodes": [
+    {"id": "s1", "pane": "P", "packet": "exo_memory/loop/graph_D719/s1.md", "handback": "exo_memory/handback/p-l373-s3-P_2026-12-14.md", "allow": ["exo_memory/handback/**"], "tests": ["consonance/tools/lap-row.test.js"]},
+    {"id": "s2", "pane": "P", "packet": "exo_memory/loop/graph_D719/s2.md", "handback": "exo_memory/handback/p-l373-s3end-P_2026-12-14.md", "allow": ["exo_memory/handback/**"], "tests": []}
+  ],
+  "edges": [{"from": "s1", "to": "s2", "gates": ["digest", "lap", "map", "scope", "tests"]}],
+  "end": "s2"
+}
