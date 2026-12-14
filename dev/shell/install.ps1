@@ -261,6 +261,10 @@ $files = @(
   # registration is Excluded below. The entry was:
   #   @{ From = 'consonance\hooks\fetch-foreground.js';        To = 'hooks\fetch-foreground.js' }
   @{ From = 'consonance\hooks\send-gate.js';               To = 'hooks\send-gate.js' }
+  # Added 2026-12-14 (L370 piece 1, pane E) with its registration below, same commit. THE GRAPH WRITE GATE: a PreToolUse hook on the file tools and the two
+  # shell tools that DENIES a write to a lap graph registered by register_graph (<data>/graph-registry.jsonl), except from the chair (its session id and
+  # CONSONANCE_PANE both MAIN_SID). Fails closed only for a call that names a graph file. Install with -Only graph-write-gate.js.
+  @{ From = 'consonance\hooks\graph-write-gate.js';        To = 'hooks\graph-write-gate.js' }
   # Added 2026-10-09 (D281; the keeper: "you ding when the laps are complete, not like one if a new one opens, but when the final product is pushed, you ding through desktop audio even if
   # minimized something pleasant") with its registration below, same commit. RELEASE-CHIME: a PostToolUse hook on the two shell tools that plays a built-in Windows sound when a
   # `gh release create` or a `git push` that updated main on t180, consonance or lighthouse SUCCEEDED; one chime per 2 minutes; "chime": false in ~/.consonance.json silences it. It prints
@@ -431,6 +435,9 @@ $register = @(
   # L299: SEND-GATE on SendMessage and ListAgents, anchored (the hook's own MATCHER). It fails closed; -FailClosed send-gate.js adds onFailure: block.
   @{ Event = 'PreToolUse';       Rel = 'hooks\send-gate.js';          Runner = 'node';
      Matcher = '^(SendMessage|ListAgents)$' }
+  # L370: GRAPH-WRITE-GATE on the file tools and the two shell tools, anchored (the hook's own MATCHER). It exits at once unless the call names graph_.
+  @{ Event = 'PreToolUse';       Rel = 'hooks\graph-write-gate.js';   Runner = 'node';
+     Matcher = '^(Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell)$' }
   # G3 (D248), SHADOW ONLY: a Stop hook, no matcher. Silent on every path (no output, exit 0); it only writes ask-ending.jsonl.
   @{ Event = 'Stop';             Rel = 'hooks\ask-ending.js';         Runner = 'node' }
   # RELEASE-CHIME (D281): after a Bash or PowerShell call. Reads the command and what came back, and exits at once unless a release or a push to main really shipped.
