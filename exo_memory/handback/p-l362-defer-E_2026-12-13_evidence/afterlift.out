@@ -1,0 +1,10 @@
+defer2-glide60-1.json    lift 9.177 | intro off 9.17 | after: frames 1513 >25ms 0 >50ms 0 max null
+defer2-glide60-2.json    lift 9.124 | intro off 9.12 | after: frames 1518 >25ms 0 >50ms 0 max null
+defer2-glide60-3.json    lift 9.359 | intro off 9.35 | after: frames 1512 >25ms 0 >50ms 0 max null
+defer2-open60-1.json     lift 9.431 | intro off 9.42 | after: frames 299 >25ms 0 >50ms 0 max null
+defer2-open60-2.json     lift 9.33 | intro off 9.32 | after: frames 299 >25ms 0 >50ms 0 max null
+defer2-open60-3.json     lift 9.442 | intro off 9.43 | after: frames 312 >25ms 0 >50ms 0 max null
+defer2-openU.json        lift 9.698 | intro off 9.7 | after: frames 1145 >25ms 0 >50ms 0 max null
+defer2-pick60-1.json     lift 8.359 | intro off 8.35 | after: frames 305 >25ms 0 >50ms 0 max null
+defer2-pick60-2.json     lift 7.876 | intro off 7.87 | after: frames 296 >25ms 0 >50ms 0 max null
+defer2-pick60-3.json     lift 7.958 | intro off 7.95 | after: frames 301 >25ms 0 >50ms 0 max null

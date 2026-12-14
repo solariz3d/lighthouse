@@ -1,0 +1,21 @@
+== e-l362-load/ev/after2.out
+after-pick60-1     frameMed 2.8 lift 8.374 carsLast 7.594 gap 0.780
+after-open60-1     frameMed 2.8 lift 9.317 carsLast 8.563 gap 0.754
+after-pick60-2     frameMed 2.8 lift 8.194 carsLast 7.438 gap 0.756
+after-open60-2     frameMed 2.8 lift 9.153 carsLast 8.445 gap 0.708
+after-pick60-3     frameMed 2.8 lift 8.002 carsLast 7.265 gap 0.737
+after-open60-3     frameMed 2.8 lift 9.18 carsLast 8.468 gap 0.712
+== e-l362-defer/ev/series.out
+defer-pick60-1     frameMed 6.1 lift 6.205 carsLast 5.841 gap 0.364
+defer-open60-1     frameMed 6.1 lift 7.284 carsLast 6.886 gap 0.398
+defer-pick60-2     frameMed 6.1 lift 6.447 carsLast 6.095 gap 0.352
+defer-open60-2     frameMed 6.1 lift 7.318 carsLast 6.956 gap 0.362
+defer-pick60-3     frameMed 7.6 lift 6.157 carsLast 5.789 gap 0.368
+defer-open60-3     frameMed 7.6 lift 7.086 carsLast 6.723 gap 0.363
+== e-l362-defer/ev/series2.out
+defer2-pick60-1    frameMed 7.7 lift 8.359 carsLast 7.976 gap 0.383
+defer2-open60-1    frameMed 7.6 lift 9.431 carsLast 9.061 gap 0.370
+defer2-pick60-2    frameMed 7.6 lift 7.876 carsLast 7.507 gap 0.369
+defer2-open60-2    frameMed 7.6 lift 9.33 carsLast 8.961 gap 0.369
+defer2-pick60-3    frameMed 7.6 lift 7.958 carsLast 7.587 gap 0.371
+defer2-open60-3    frameMed 7.6 lift 9.442 carsLast 9.058 gap 0.384

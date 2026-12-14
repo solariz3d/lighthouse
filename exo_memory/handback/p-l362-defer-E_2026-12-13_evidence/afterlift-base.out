@@ -1,0 +1,8 @@
+after-open60-1.json      lift 9.317 | intro off 9.31 | after: frames 571 >25ms 0 >50ms 0 max null
+after-open60-2.json      lift 9.153 | intro off 9.15 | after: frames 572 >25ms 0 >50ms 0 max null
+after-open60-3.json      lift 9.18 | intro off 9.18 | after: frames 569 >25ms 0 >50ms 0 max null
+after-openU.json         lift 9.808 | intro off 9.81 | after: frames 670 >25ms 0 >50ms 0 max null
+after-pick60-1.json      lift 8.374 | intro off 8.37 | after: frames 432 >25ms 0 >50ms 0 max null
+after-pick60-2.json      lift 8.194 | intro off 8.19 | after: frames 442 >25ms 0 >50ms 0 max null
+after-pick60-3.json      lift 8.002 | intro off 8 | after: frames 446 >25ms 0 >50ms 0 max null
+after-pickU.json         lift 8.937 | intro off 8.93 | after: frames 539 >25ms 0 >50ms 0 max null

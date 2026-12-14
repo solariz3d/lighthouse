@@ -1,0 +1,18 @@
+✔ a world with no such name is refused at once by WORLD_CONNECT, nothing started, and the element can still connect (446.1639ms)
+✔ a name on Object.prototype is not a world (4.1308ms)
+✔ og is the world when none is named, and when it is named (1.6195ms)
+✔ the Reflection Point is a world connect accepts (L361) (0.8869ms)
+✔ row 1: the World row offers his three in his order; the Showroom is chosen, the Reflection Point can be chosen, the Garage is not built yet and cannot be (1322.7018ms)
+✔ row 2: a switch disposes the world worn first, then creates the chosen one with its id, saved beside fx; and back again (1000.4462ms)
+✔ row 3: the switch's load is not covered over Settings; Drive opened while it runs is covered by the intro until it is done; a load done before Drive is not (8468.2661ms)
+✔ row 4: the open's intro plays over the hub's whole load (on 63535fb it never started: worldEl was not defined) (982.7708ms)
+✔ row 5: a race out: the switch starts nothing while the world is released, and the race's end starts the chosen world (3337.1062ms)
+✔ row 6: a saved world that is not built opens the Showroom; the entry lists the built worlds and refuses another loudly (982.0024ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16554.7454
