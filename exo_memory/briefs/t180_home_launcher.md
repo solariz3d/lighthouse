@@ -727,3 +727,9 @@ State: the L365 stutter fix (a04661fde, builder 908bf51) passes his look as "mos
 "after teasing the hub visual in the community discord, someone gave us an idea, they were like, a royalton factory angle, which is so sweet, since we planned on doing a Racer motorsesque garage, why not the Corporate conglomerate royalton industries? This one will be harder to do but will pay off. Mark this for future research, no build yet we need to get consonance solid first"
 
 State: marked for future research, NO BUILD, until Consonance is solid (his word). Correction, his, 06:3x: "no royalton is SPEED RACER". The librarian had misfiled it under Acceleracers. Royalton Industries and Racer Motors are both from Speed Racer, another owner's property, so the same treatment as Acceleracers applies until he rules otherwise: mood only, with no names, logos or likenesses in a build. Research would cover the corporate-factory look as a second hub style beside the garage.
+
+## 06:4x (L), his, the turntable reflection
+
+"also i swear, how the reflections work in the showroom, the cars reflection on the turntables, it isnt a real reflection how it used to be, when the car is facing or looking away from the camera, the reflection bugs out."
+
+State: queued for the next T-180 lap, after the Consonance one-lap (L368). inferred, not checked: the Reflection Point's floor runs a screen-space reflection mix (`og.js`, "after the SSR mix", handback/p-l365-glide-E_2026-12-14.md:64). A screen-space reflection can only mirror what is on screen, so the car's nose or tail goes missing from it when the car faces toward or away from the camera. "how it used to be" points to an earlier true mirror (a planar reflector). The first step is a bisect against the kept exes for when it changed; the test is a still with the car facing the camera and one facing away, compared with the old build.
