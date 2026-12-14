@@ -62,10 +62,8 @@ Every seat's CLAUDE.md becomes its core plus a short by-path block. Every seat s
 - Hooks are installed copies, so the lander runs `dev/shell/install.ps1` (GATES.md 476-480).
 - Tests: one per rule changed. The `fanout` holder passes N injects; the debt gate is silent under `fanout`; the map gate ignores a ring without BASE.
 
-**Piece 4, E: the wake gate reads the core** (wake-gate.js, installed copy)
-- Today the gate demands whole reads of the newest note and the handoffs, about 81 KB again, before a woken seat's first `call_chair` (GATES.md 218-252).
-- Under core mode, the core plus `handoff-check.js --fast` satisfies it. **His ruling first** (see below).
-- Tests: a core-woken seat's first ring passes after the core and handoff-check; a `full`-mode seat behaves as today.
+**Piece 4, E: no build. E reads this plan against the live code before dispatch** (the room-catches-itself read, part of planning, not a test)
+- The wake gate stays as it is, ruled by the librarian at 06:0x under the captain's reins. It gates only the librarian, only its first ring after a wake, refuses only on D and warns on L (GATES.md:218-252). What it makes the seat read is today's note plus D's newest handoffs: 44,436 B measured (`wc -c`), about 11k tokens, once per wake. That is the state a core cannot carry, and the gate exists because a ring was built on a grep (2026-11-13). Not the 81 KB the dispatch reader guessed.
 
 **Piece 5, the seats themselves: their cores** (room files, no code; each seat writes its own)
 - The chair writes `brief/core/main.md`. The Third Place writes `brief/core/third_place.md`, at his word. **A** drafts one shared `brief/core/builder.md` for all letters, and B, C, E, O and P each read it once.
@@ -92,7 +90,7 @@ Every seat's CLAUDE.md becomes its core plus a short by-path block. Every seat s
 - **1 ↔ 2:** both edit `spawn_*`. Piece 1 owns only the intake call inside each spawn; piece 2 owns the resume decision and the rename. A function both touch is merged by P in that order.
 - **1 ↔ 5:** the core file paths are `brief/core/<seat>.md`, and `exo_memory/librarian/core.md` for the librarian. A core under `brief/` is bundled; the librarian's is read from the repo.
 - **2 ↔ 3:** retirement is triggered by the hand-back ring landing. Piece 3's file-plus-`call_chair` hand-back is the event piece 2 listens for.
-- **3 ↔ 4:** both change gates. Hooks are installed together in P's one `install.ps1` run.
+- **3 ↔ install:** piece 3's hook changes are installed in P's one `install.ps1` run.
 
 ## Not in this lap
 - The `hand_on` runner (G2): the research puts it last, and `fanout` gives one lap without it.
@@ -100,7 +98,7 @@ Every seat's CLAUDE.md becomes its core plus a short by-path block. Every seat s
 - Deleting any transcript.
 
 ## Open, his
-1. **The wake gate** (piece 4): does the core plus handoff-check satisfy it for a core-woken seat? It was ruled for D (plan_room_stretch ruling 2).
+1. ~~The wake gate~~: ruled by the librarian 06:0x, kept as is (piece 4).
 2. **Builders as fresh sessions per task:** taken as yes from his 05:22 and 05:44. The `full` switch undoes it.
 3. **The Third Place carves its own core:** it offered "at his word".
 
