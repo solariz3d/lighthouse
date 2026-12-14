@@ -1,0 +1,62 @@
+consonance\tools\carrier-drift.test.js  (3)
+  L238 'testCodeFailure' | THE BAR, half one: the shipped registry is GREEN against the working tree | CARRIER DRIFT — registered withdrawals vs the carriers that still assert them
+  L337 'testCodeFailure' | the shipped frozen CH-4 list still matches a live walk — the registry is self-consistent | walk and frozen list disagree — re-run --ch4-walk and re-freeze AFTER reading what changed
+  L494 'testCodeFailure' | MUTATION over the REAL tree: the shipped cant-lose entry is ARMED and green; break its marker and it fires, disarm it and the same findings  | CARRIER DRIFT — registered withdrawals vs the carriers that still assert them
+consonance\tools\consumer-fork-wiring.test.js  (1)
+  L25 'testCodeFailure' | a generated tree carries the fork note at all three sites, naming HEAD, and the relabel table applied | 'refused: 1 exo_memory/ entr(ies) are in neither column'
+consonance\tools\gen-brief-gate.test.js  (5)
+  L74 'testCodeFailure' | gen-brief runs and exits 0 against the current BOOT | gen-brief REFUSED against the current exo_memory/BOOT.md — the installer build will fail:
+  L81 'testCodeFailure' | it says the self-check is clean, rather than merely not crashing | 'gen-brief exited 0 without reporting a clean self-check — an exit code is not a verdict'
+  L87 'testCodeFailure' | the generated brief carries no dated journal citation | "ENOENT: no such file or directory, open 'C:\\Users\\nname\\AppData\\Local\\Temp\\gen-brief-gate-pNSfry\\brief\\BOOT.md'"
+  L97 'testCodeFailure' | dedangling keeps the DATE, so the prose still says when | "ENOENT: no such file or directory, open 'C:\\Users\\nname\\AppData\\Local\\Temp\\gen-brief-gate-pNSfry\\brief\\BOOT.md'"
+  L136 'testCodeFailure' | the shipped brief does not assign the reader's keeper a gender | "ENOENT: no such file or directory, open 'C:\\Users\\nname\\AppData\\Local\\Temp\\gen-brief-gate-pNSfry\\brief\\BOOT.md'"
+consonance\tools\gen-consumer.fixture-scope.test.js  (1)
+  L237 'testCodeFailure' | the repaired generator still BUILDS — no leak refuses it | 'the generator refused: "1 exo_memory/ entr(ies) are in neither column" — leaks in []'
+consonance\tools\gen-consumer.test.js  (33)
+  L217 'testCodeFailure' | a full dry run over the real tree is clean and refuses nothing | 'the generator refused: 1 exo_memory/ entr(ies) are in neither column'
+  L394 'testCodeFailure' | RE-POINT: restoring the UNREACHABLE: prefix REFUSES the build | and clean once the prefix is dropped
+  L422 'testCodeFailure' | SEED: the registry ships and the private bytes do not | "ENOENT: no such file or directory, open 'C:\\Users\\nname\\AppData\\Local\\Temp\\gc-seed-25808\\consonance\\tools\\carrier-drift.registry.json'"
+  L723 'testCodeFailure' | L038 · every exo_memory/ entry is in exactly one column | 'exo_memory/carry is in NEITHER column. C §4 measured 17 files that accumulated in exactly this gap with nothing complaining.'
+  L925 'testCodeFailure' | L038/A · and the produced tree carries no $<digit> that is not regex source | 'the build refused: 1 exo_memory/ entr(ies) are in neither column'
+  L946 'testCodeFailure' | L038/A · a dirty tree is REFUSED, because the sha it would stamp is not earned | '--allow-dirty did not lift the refusal: 1 exo_memory/ entr(ies) are in neither column'
+  L1151 'testCodeFailure' | L038 · no [[wiki-link]] in the produced tree points at a card that is not there | 'the build refused: 1 exo_memory/ entr(ies) are in neither column'
+  L1278 'testCodeFailure' | D273: the output is a FRESH-HISTORY git repository: one commit, a neutral author, a clean tree, no remote, and a push goes nowhere | 'refused: 1 exo_memory/ entr(ies) are in neither column'
+  L1294 'testCodeFailure' | D273: generating into a directory that already holds a history is REFUSED before anything is written (fresh history means fresh) | 'not refused: 1 exo_memory/ entr(ies) are in neither column'
+  L1340 'testCodeFailure' | D273/A: the six composer screens ship SCRUBBED, byte for byte A's acceptance hashes, each the length of its source | '1 exo_memory/ entr(ies) are in neither column'
+  L1381 'testCodeFailure' | D273/A: the declared JS rows (26 of A + 1 Jev) and 12 Rust tests are declared in the OUTPUT, and plain in the SOURCE so the source suite sti | '1 exo_memory/ entr(ies) are in neither column'
+  L1436 'testCodeFailure' | D273 lap 3: METHOD.md, INSTRUMENTS.md, dev/SPINE.md and consonance/AUTONOMY.md ship through the scan, and the README links no excluded jev/R | '1 exo_memory/ entr(ies) are in neither column'
+  L1450 'testCodeFailure' | D273 lap 3 (A's catch): the GENERATED corrections-gate.js guards exactly what the source one guards (the muscle_map rule had emptied its reg | '1 exo_memory/ entr(ies) are in neither column'
+  L1521 'testCodeFailure' | D273: consonance/GATES.md ships, and the gate refusals' pointer resolves to it in the generated tree | '1 exo_memory/ entr(ies) are in neither column'
+  L1612 'testCodeFailure' | D273 lap 4 (A13): the USB mode ships, scanned: the stick scripts, launch.ps1 and their tests, finding the repo the way the app does | '1 exo_memory/ entr(ies) are in neither column'
+  L1631 'testCodeFailure' | D273 lap 4 (A14): the docs that name catch-ledger.js say this copy does not carry it; tools/README names resonance/atoms.jsonl as the data f | '1 exo_memory/ entr(ies) are in neither column'
+  L1655 'testCodeFailure' | D273 lap 4 (C, the cold read C3/C4): a new user's memory starts blank: the generated memory/ holds only MEMORY.md, with no entries | '1 exo_memory/ entr(ies) are in neither column'
+  L1678 'testCodeFailure' | D273 lap 5 (C4): the keeper's two record files ship in inheritance/, not record/, and no shipped text points at their old place | '1 exo_memory/ entr(ies) are in neither column'
+  L1691 'testCodeFailure' | D273 lap 5 (A2): CONSUMER-STATUS.md ships only MEASURED (parity, identity-diff, cold read), for this commit; unmeasured it does not ship | '1 exo_memory/ entr(ies) are in neither column'
+  L1757 'testCodeFailure' | D273 lap 5 (E): both launch files ship, launch.vbs beside launch.ps1, scanned, and launch.vbs finds launch.ps1 beside itself (no machine pat | '1 exo_memory/ entr(ies) are in neither column'
+  L1772 'testCodeFailure' | D273 lap 5b: dev/dream/ ships as system (librarian ruling): its four files, scanned with no leak, and the runner sets the variable dream-gat | '1 exo_memory/ entr(ies) are in neither column'
+  L1792 'testCodeFailure' | D273 lap 6 (A3): the PreCompact hook finds its script: exo_memory/loop/checkpoint.py ships (the scan passes it), so the registered hook is n | '1 exo_memory/ entr(ies) are in neither column'
+  L1803 'testCodeFailure' | D273 lap 6 (A4): what the docs say about jev-flags.js is true in a generated copy: not "in the repo", and the README counts the hooks by a c | '1 exo_memory/ entr(ies) are in neither column'
+  L1820 'testCodeFailure' | D273 lap 6 (A5): the unshipped names the cold read listed are linked to the public record or say where they live | '1 exo_memory/ entr(ies) are in neither column'
+  L1836 'testCodeFailure' | D273 lap 6 (LICENSE): the MIT LICENSE ships at the consumer root byte for byte, the copyright holder intact (the keeper's choice) | '1 exo_memory/ entr(ies) are in neither column'
+  L1860 'testCodeFailure' | D273 lap 7: the NSIS installer images ship byte for byte, SCANNED (kind image), and the build is not refused | '1 exo_memory/ entr(ies) are in neither column'
+  L1875 'testCodeFailure' | D273 lap 7 GUARD: every path the GENERATED tauri.conf.json references (frontendDist, resources, icons, nsis images, any other path-valued fi | '1 exo_memory/ entr(ies) are in neither column'
+  L1913 'testCodeFailure' | D273 lap 7 (CRLF): under a global core.autocrlf=true the generated repo's HEAD carries every screen fixture byte for byte | 'refused: 1 exo_memory/ entr(ies) are in neither column'
+  L1944 'testCodeFailure' | D273 lap 7 (CRLF): the consumer ships its own .gitattributes: eol pinned, the binary list, *.bin and screens/** binary, and none of our two- | '1 exo_memory/ entr(ies) are in neither column'
+  L2000 'testCodeFailure' | D454: the t180 product research (exo_memory/research/t180_*) is withheld; the rest of research/ ships | 'exo_memory/research/t180_driver_reacts_to_other_cars_2026-12-03.md must be EXCLUDED, live, with its reason'
+  L2107 'testCodeFailure' | D454 PRIVATE: a run that requires the guard refuses with PRIV_PATTERN unset, dry or real, before it writes anything | 'a dry run without the guard reported a tree: 1 exo_memory/ entr(ies) are in neither column'
+  L2124 'testCodeFailure' | D454 PRIVATE: the command line requires the guard: gen-consumer.js --dry with PRIV_PATTERN unset exits non-zero, naming PRIV_PATTERN | 'the refusal does not name what is missing'
+  L2131 'testCodeFailure' | D454 (E §7): the consumer ships its own .gitignore keeping the build output out of git, and it ignores no shipped file | '1 exo_memory/ entr(ies) are in neither column'
+consonance\tools\identity-diff.test.js  (1)
+  L73 'testCodeFailure' | on a REAL generation: one planted edit in a shipped card adds exactly one unregistered line, named path:line, and the CLI exits 1 | 'refused: 1 exo_memory/ entr(ies) are in neither column'
+consonance\tools\portable-paths.test.js  (2)
+  L504 'testCodeFailure' | the green line says how many baselined sites are FATAL — exempted is not fixed | portable-paths: RED — 51 machine-specific path(s) not in the baseline
+  L522 'testCodeFailure' | the real repo is green against its committed baseline | portable-paths: RED — 51 machine-specific path(s) not in the baseline
+consonance\tools\scratch.test.js  (2)
+  L88 'testCodeFailure' | gen-consumer: a REFUSED real run (output already holds a history) leaves no staging folder | The input did not match the regular expression /already holds a git history/. Input:
+  L107 'testCodeFailure' | gen-consumer build(): a THROW after staging was made removes the staging folder | 'Missing expected exception.'
+consonance\tools\targetless-pull.test.js  (4)
+  L151 'testCodeFailure' | no live PullRequest is constructed with a bare empty target | an empty-literal target cannot be told apart from an address that was LOST — name it with mcp::UNADDRESSED instead:
+  L159 'testCodeFailure' | raise_from_forming names its unaddressed pull | 'raise_from_forming still writes a bare empty target; the app raising its own hand is the by-design case and must be the one that SAYS so'
+  L169 'testCodeFailure' | raise_pull stops collapsing an absent target into a blank one | 'unwrap_or_default() makes `target` omitted (deliberate) and `target: ""` (lost) the same value — the collapse this patch exists to undo'
+  L179 'testCodeFailure' | the name lives beside PullRequest, and it is exported | 'the name has to live beside PullRequest, not at a call site'
+leaf not ok: 52, files: 9
