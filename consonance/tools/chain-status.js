@@ -622,9 +622,14 @@ const LIST_CAP = 3;
 function chainLaps(rows) {
   const by = new Map();
   const events = new Map();   // L370: event rows per lap, counted and kept out of the baton rows
+  const disputes = new Map(); // L370 piece 5: premise-disputed back-edges, counted apart from edges and replans
   for (const r of rows) {
     if (!r || r.stage !== 'chain' || !r.lap) continue;
-    if (EVENT_CHAINS.has(r.chain)) { events.set(r.lap, (events.get(r.lap) || 0) + 1); continue; }
+    if (EVENT_CHAINS.has(r.chain)) {
+      events.set(r.lap, (events.get(r.lap) || 0) + 1);
+      if (r.chain === 'premise-disputed') disputes.set(r.lap, (disputes.get(r.lap) || 0) + 1);
+      continue;
+    }
     if (!by.has(r.lap)) by.set(r.lap, []);
     by.get(r.lap).push(r);
   }
@@ -638,6 +643,7 @@ function chainLaps(rows) {
       attested: rs.some(r => WORK_ATTESTING.has(r.chain)),
       damaged: rs.some(r => !CHAIN_STAGES.has(r.chain)),
       events: events.get(lap) || 0,
+      disputes: disputes.get(lap) || 0,
     });
   }
   return out.sort((a, b) => b.at - a.at);

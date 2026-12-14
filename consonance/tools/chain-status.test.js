@@ -2133,3 +2133,18 @@ test('L370: a lap holding only event rows is no open lap', () => {
   const rows = [{ lap: 'D716', stage: 'chain', chain: 'graph-edge', from: 'n1', to: 'n2', ok: false, at: 200, by: 'app' }];
   assert.strictEqual(mod().openLaps(rows).length, 0);
 });
+
+// L370 piece 5 (pane C, red first): a premise_disputed back-edge is counted APART from the graph's edges and replans (the research's
+// critique 4: "a back-edge counted apart from replans"), so the falsifier can count pane->hub corrections per lap.
+test('L370 piece 5: premise-disputed rows are counted apart, and still in events', () => {
+  const rows = [
+    { lap: 'D716', stage: 'chain', chain: 'working', holder: 'panes', at: 100 },
+    { lap: 'D716', stage: 'chain', chain: 'graph-edge', from: 'n1', to: 'n2', ok: true, at: 200, by: 'app' },
+    { lap: 'D716', stage: 'chain', chain: 'premise-disputed', from: 'C', note: 'x', at: 300 },
+    { lap: 'D716', stage: 'chain', chain: 'premise-disputed', from: 'E', note: 'y', at: 400 },
+  ];
+  const l = mod().chainLaps(rows)[0];
+  assert.strictEqual(l.disputes, 2);
+  assert.strictEqual(l.events, 3);
+  assert.strictEqual(mod().chainLaps([rows[0]])[0].disputes, 0, 'none is zero, not missing');
+});
