@@ -132,3 +132,11 @@ His words, verbatim, are in the brief at 01:15: "research all the tracks we have
 
 **His bar:** the track has to be as good as one he would make. So no AC drive and no AI run without telling him first. The last check is his own drive, and that is his call.
 **Falsifier for 7b-0:** it failed if the design uses a word class outside the corpus's p10-p90 that the hand-back does not name, or if a T-180 layout made by real people on L or D was left unread without saying so.
+
+## Amended 01:1x: his 01:16, the track ships with the hub (librarian)
+
+His words: "no the track will just be released along side the hub". So the track is not a hidden egg: it is released together with the hub. In 7b, step 3's export is therefore heading for release, which means:
+- the track's name, its folder and its ui text get release quality (a label of its own, not another author's);
+- the export passes the builder's own release checks.
+
+It still stays in scratch until his pick and his drive. How it is shipped with the hub (in the installer, or as a separate download beside it) is P's question at release, and it goes to him before 0.5.0. The open call "how the egg is found" is withdrawn.
