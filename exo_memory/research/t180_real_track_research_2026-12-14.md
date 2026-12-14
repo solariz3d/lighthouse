@@ -4,7 +4,7 @@ His 01:15: "research all the tracks we have on disk made by real people first, a
 
 Sections, each by the pane that wrote it:
 - **§brief** (A): one page a designer can start from.
-- **§layouts** (A): the T-180 layouts on L against the corpus's 16. The mesh reads of the missing ones are NOT in yet; they follow A's load traces.
+- **§layouts** (A): the T-180 layouts on L against the corpus's 16. With the mesh reads of every T-180 layout on L, each one's make-up, and the real layouts held to tests 1–6.
 - **§research** (A): what the room's research files say a track must be, with the file and line.
 - **§score** (A): the corpus table, the rule, and the script.
 - **§web** (B): the web pass.
@@ -41,7 +41,9 @@ Every number here is repeated with its source in §research or §score.
 
 **11. The mesh matters as much as the shape.** Road rows about 2 m apart, seams between rows under about 1° at the median, finer where the road curves hard. Roll no faster than 0.93°/m (the editor's amber line; red is 1.21°/m). The soft-contact block the builder already writes is required.
 
-**12. What nobody knows.** No file gives a minimum speed for a wall-ride or an inversion, a landing-angle rule, or a load at which the car is sure to break. §research says so line by line.
+**12. The lap's make-up, on the 11 real layouts read on L.** Straight is 12–34 % of the lap by length. Tight corner, wall-ride and inversion together are 29–67 %. Straights longer than 224 m take at most 18 % of the lap. The lap spans 41 m of height at the least (a 2 km layout) and 85–99 m on the three layouts of 7.9–9.2 km. The table is in §layouts and the test in §score (test 6).
+
+**13. What nobody knows.** No file gives a minimum speed for a wall-ride or an inversion, a landing-angle rule, or a load at which the car is sure to break. §research says so line by line.
 
 ---
 
@@ -84,10 +86,56 @@ Every number here is repeated with its source in §research or §score.
 
 **Not on L, so not readable from here (D only):** track D (three layouts), track L and "T-180 Bowl Track". The findings also name, on D and outside the corpus: other tracks by track D's author, copies of track I by one of its two authors alone, and one track with no author. None of those can be read from L.
 
-**Still to do, after A's load traces finish (reading a mesh is CPU work that would spoil the timing):**
-1. Read track M and both layouts of track N on L with the corpus's own reader, and say whether each closes.
-2. Re-read the corpus layouts that are on L, and print each one's make-up (each class's share of the lap by length, its jumps, its height range) and its own score by the §score rule. That shows what a real layout scores, so the rule is not stricter than the real ones.
-3. Read the 13.2 km builder export the same way, for comparison only.
+**Read on L, 2026-12-14**, each folder read only, with the corpus's own reader, each read in its own heavy-run slot.
+- checked: `node readall.cjs` → `readall.out`; `node scoreall.cjs` → `scoreall.out`, both in `C:\consonance-scratch\a-l365\trk\`.
+- **The 11 corpus layouts on L all close.** Ten read back at the corpus's own length to the metre. Track G reads 19,240 m and 312 words here against 20,298 m and 394 in the corpus; the builder's findings record both readings and say the width argument behind the longer one was not written down (§7f). Track G's rows below are from the 19,240 m read.
+- **Track M does not close on L either:** the walk stops at its length limit after 11,845 m and 237 words. It is not scored.
+- **Track N closes:** the medium layout at 16,850 m (271 words, 2 jumps), the long one at 53,791 m (882 words, 8 jumps). The long one is longer than any corpus layout.
+- **The 13.2 km builder export** closes at 12,574 m.
+
+**Each layout's make-up.** Shares are of the lap by length. "Tight or steeper" is tight corner, wall-ride and inversion together. "Long straights" is the share of the lap lying in straight runs over 224 m, the corpus's 90th percentile for a straight run. The vertical curvature is the RMS of the change of the road's pitch per metre, taken as the builder's findings §7g took it.
+
+| layout | lap m | straight % | sweep % | turn % | tight % | wall-ride + inversion % | tight or steeper % | long straights % | longest straight m | height range m | m of height per km | vertical curvature 1/m | jumps: gap, drop m |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| track J | 2,008 | 12.0 | 10.6 | 10.4 | 67.1 | 0 | 67.1 | 0 | 60 | 41 | 20.6 | 0.00060 | none |
+| track I (short) | 2,308 | 34.4 | 12.7 | 11.3 | 41.6 | 0 | 41.6 | 17.8 | 404 | 48 | 20.6 | 0.00114 | none |
+| track K | 7,852 | 23.8 | 8.9 | 13.2 | 52.0 | 2.1 | 54.1 | 9.8 | 420 | 99 | 12.6 | 0.00263 | 141, 14 |
+| track I | 8,327 | 16.4 | 14.9 | 31.0 | 37.7 | 0 | 37.7 | 0 | 224 | 99 | 11.9 | 0.00093 | none |
+| track H | 9,166 | 17.9 | 11.1 | 13.8 | 55.9 | 1.2 | 57.1 | 3.6 | 320 | 85 | 9.3 | 0.00221 | 173, 23 |
+| track G | 19,240 | 29.6 | 21.2 | 20.2 | 8.0 | 21.1 | 29.1 | 11.1 | 632 | 707 | 36.7 | 0.00208 | none |
+| track F | 20,681 | 25.2 | 14.0 | 25.3 | 35.4 | 0 | 35.4 | 14.1 | 720 | 152 | 7.3 | 0.00101 | 121, 20; 81, 14 |
+| track E | 20,968 | 25.1 | 17.5 | 21.8 | 27.2 | 8.4 | 35.6 | 8.3 | 319 | 410 | 19.5 | 0.00170 | 133, 14 |
+| track C | 30,963 | 27.7 | 15.5 | 27.9 | 28.3 | 0.5 | 28.8 | 7.5 | 416 | 165 | 5.3 | 0.00197 | seven: gaps 109–225, drops 11–56 |
+| track B | 34,353 | 15.2 | 12.4 | 23.5 | 28.4 | 20.5 | 48.9 | 5.1 | 456 | 1,180 | 34.3 | 0.00175 | none |
+| track A | 43,316 | 16.2 | 16.5 | 36.4 | 29.3 | 1.6 | 30.9 | 9.1 | 928 | 703 | 16.2 | 0.00132 | 29, 2; 81, 14; 133, 14 |
+| *not in the corpus:* | | | | | | | | | | | | | |
+| track N (medium) | 16,850 | 38.6 | 15.3 | 19.1 | 7.1 | 19.8 | 26.9 | 26.2 | 888 | 579 | 34.4 | 0.00140 | 205, 26; 201, 32 |
+| track N (long) | 53,791 | 37.8 | 16.5 | 14.1 | 8.6 | 23.0 | 31.6 | 21.0 | 1,044 | 712 | 13.2 | 0.00174 | eight: gaps 121–233, drops −4 to 38 |
+| builder export, 13.2 km | 12,574 | 23.6 | 8.4 | 11.5 | 15.9 | 40.6 | 56.5 | 12.5 | 944 | 947 | 75.3 | 0.00121 | none |
+
+**The real layouts against tests 1–6** (§score). The 11 corpus layouts on L:
+
+| layout | test 1: class medians outside the band | test 2: jumps | test 3: joins never seen | test 4: length | test 6 |
+|---|---|---|---|---|---|
+| track J | 0 of 27 | none | 0 | inside | inside |
+| track I (short) | 0 of 27 | none | 0 | inside | inside |
+| track K | 1: inversion width 28 m (3 words) | inside | 0 | inside | inside |
+| track I | 0 of 27 | none | 0 | inside | inside |
+| track H | 4: width 23–24 m on straight, sweep and turn; inversion width 27.5 m (3 words) | inside | 0 | inside | inside |
+| track G | 1: inversion width 28.3 m | none | 0 | inside | inside |
+| track F | 0 of 27 | inside | 0 | inside | inside |
+| track E | 0 of 41 | inside | 0 | inside | inside |
+| track C | 0 of 27 | inside; 2 of 7 outside the 10th–90th (two 225 m gaps, with drops of 47 and 56 m) | 0 | inside | inside |
+| track B | 0 of 41 | none | 0 | inside | inside |
+| track A | 0 of 41 | inside; 1 of 3 outside the 10th–90th (a 29 m gap) | 0 | inside | inside |
+
+- **Test 1: 8 of 11 pass outright. The three that do not miss only on width:** one layout's whole road is narrow (23–24 m against the band's 28–29 m low end), and two have three or so inversion words a metre under the band.
+- **Test 2 as first written failed 2 of the 6 real layouts that have jumps.** It asked every jump inside the 10th–90th band, and a tenth of real jumps are over it and a tenth under by that band's meaning. It is revised in §score to the real jumps' own range.
+- **Test 3: no real layout has a join the corpus never saw.** It could not be otherwise for layouts the corpus was counted from.
+- **Test 5** (single words outside the band): per class of 7 words or more, 0–48 % of a real layout's words are outside on radius, 0–43 % on bank, and 0–94 % on width (the narrow layout). So it is a figure to print, not a pass mark.
+- **Test 6: all 11 are inside, because the range is their own.** Held against the other ten's range, 4 of the 11 are inside on every figure (tracks E, F, H, I). Each of the other 7 sets one end of a range or more: the shortest layout (track J, 2 km) sets the low end of straight, turn, height and vertical curvature and the high end of tight. So each end of the range rests on one layout.
+- **Track N, the real people's track outside the learning library, is outside test 6 on straight (38.6 and 37.8 %) and on long straights (26.2 and 21.0 %).** The range is the learning library's, not every real track's. That is his rule of three authors, kept.
+- **Not in these ranges:** track D's three layouts, track L and "T-180 Bowl Track", which are on D only.
 
 The reader is not in the builder's tree today. It is in the builder's history from before the rewrite: `git show backup/pre-rewrite-main-L:tools/read_track.cjs` (with `tools/kn5.cjs` and `tools/corpus.cjs` beside it), in the checkout on L. Those three files carry track and author names, so they stay out of this repo; copies are in scratch at `C:\consonance-scratch\a-l365\trk\tools\`.
 - checked: `git log backup/pre-rewrite-main-L -1 -- tools/read_track.cjs` → 8868531 (2026-09-28); `git merge-base --is-ancestor 8868531 origin/main` → not an ancestor.
@@ -257,27 +305,46 @@ checked: `node -e` over `src/doc/corpus.json` on builder d713d85d5, 2026-12-14.
 A design passes when all five hold. Anything that does not hold is named in the design's hand-back, one line each, with the reason.
 
 1. **Every class median inside the band.** For each word class the design uses (three words or more), and each of length, radius, heading, width, bank, climb angle and climb height, the design's median lies inside the corpus's 10th–90th percentile for that class.
-2. **Every jump inside the band.** Each jump's gap is 81–206 m and its drop 2–27.8 m, and a straight follows it.
+2. **Every jump inside the real jumps' range.** Each jump's gap is 29–225 m and its drop 2–56 m (the 15 jumps on the corpus layouts read on L), and a straight follows it. A jump outside the corpus's 10th–90th (gap 81–206 m, drop 2–27.8 m) is allowed but named. *Revised 2026-12-14: as first written, with the 10th–90th as the limit, it failed 2 of the 6 real layouts that have jumps.*
 3. **No join the real layouts never make.** Every run-to-run change in the design appears in the table above. A join that appears there under 5 % (a straight into a tight corner, for one) is allowed but listed.
 4. **Length among the real layouts'.** The lap is between 2,008 m and 43,316 m, and the hand-back says which of the four groups it sits in.
 5. **Single words outside the band are counted, not forbidden.** By the meaning of a 10th–90th band, about one real word in five sits outside it on any one quantity. The hand-back gives the design's share outside per class for radius, width and bank. A share well over a fifth is named.
+6. **The lap's make-up inside the real layouts' range** *(added 2026-12-14 at the chair's addendum 4: tests 1–5 passed a ring that was 43.6 % straight, 5.2 % tight and 14 m high, because a long straight splits into normal words and test 1 sees only each class's median word)*. Each figure lies inside the range of the 11 corpus layouts read on L:
 
-Why the median and not every word: a rule that every word sits inside the band would fail every real layout, since a fifth of their own words are outside it on each quantity. The check of what the real layouts score by this rule is step 2 of §layouts' list, not run yet.
+   | figure | the real layouts' range | the three layouts of 7.9–9.2 km |
+   |---|---|---|
+   | straight, % of the lap by length | 12.0–34.4 | 16.4–23.8 |
+   | sweep, % | 8.9–21.2 | 8.9–14.9 |
+   | turn, % | 10.4–36.4 | 13.2–31.0 |
+   | tight, % | 8.0–67.1 | 37.7–55.9 |
+   | tight, wall-ride and inversion together, % | 28.8–67.1 | 37.7–57.1 |
+   | straight runs over 224 m, % of the lap | 0–17.8 | 0–9.8 |
+   | the longest straight run, m | 60–928 | 224–420 |
+   | height range of the lap, m | 41–1,180 | 85–99 |
+   | height per km of lap, m | 5.3–36.7 | 9.3–12.6 |
+   | vertical curvature, RMS, 1/m | 0.00060–0.00263 | 0.00093–0.00263 |
+
+   - The first column is the test. The second is where a design of that length should aim; a design outside its own group's range names it.
+   - The tight share's low end, 8 %, is one layout that builds wall-rides where others build tight corners. "Tight, wall-ride and inversion together" is the figure that holds for all of them: never under 28.8 %.
+   - The real layouts' own rows are in §layouts.
+
+Why the median and not every word: a rule that every word sits inside the band would fail every real layout, since a fifth of their own words are outside it on each quantity. What the real layouts score by this rule is in §layouts: 8 of 11 pass test 1 outright and the other three miss only on width.
 
 The rule says the design is made of the same pieces as the real ones. It does not say the track is good. That is his drive.
 
 ### The script
 
-`research/t180_real_track_research_2026-12-14_evidence/score.cjs`. **Written, parses, NOT yet run** (it waits on the same traces as the mesh reads; its first run is on the real layouts on L).
+`research/t180_real_track_research_2026-12-14_evidence/score.cjs`. Run on every layout on L on 2026-12-14 (§layouts). `real_layouts.jsonl` beside it holds the 11 real layouts' own output lines (labels and numbers only); test 6 and the jump range are taken from it.
 
 ```
 # 1. read the exported track with the corpus's reader (length and width from the track's own card)
 READ_PROFILE=1 node tools/read_track.cjs <track folder> <length m> <width m> > reads/<name>.read.json
 # 2. score it
-node score.cjs reads <name> <builder>/src/doc/corpus.json "<label>"
+node score.cjs reads <name> <builder>/src/doc/corpus.json "<label>" real_layouts.jsonl
 ```
 - It needs `tools/read_track.cjs`, `tools/kn5.cjs` and `tools/corpus.cjs` beside it, from the builder's history (see §layouts). It measures each word with the corpus tool's own code, on the one layout.
-- It prints one line of JSON: whether the read closed, the length, the count of class medians checked and the list of those outside, any join the corpus never saw, each class's share of the lap by length, the jumps, the height range and the width.
+- It prints one line of JSON: whether the read closed, the length, the count of class medians checked and the list of those outside (`outside`, `outsideList`: test 1, and the jumps against the 10th–90th), any join the corpus never saw (`unseenTransitions`: test 3), the share of words outside the band per class (`fivePct`: test 5), and the make-up (`six`).
+- With `real_layouts.jsonl` as the last argument it adds `test6`: each figure with the real range and `ok`, the list of figures outside (`test6.outside`), and any jump outside the real jumps' range (`test6.jumpsOutsideReal`: test 2).
 - A design has to be exported to a track folder before it can be read. A design that is still a document can be checked by hand against the table with the class rules under "What a word is".
 
 ---
