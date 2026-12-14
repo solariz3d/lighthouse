@@ -463,6 +463,8 @@ fn deliver(app: &tauri::AppHandle, lap: &str, p: &Prepared, e: &Edge, root: Opti
     let before = std::fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
     let submit = crate::inject_to_pane(&panes, &tid, &msg, &app.state::<crate::PaneEmus>())?;
     let receipt = crate::delivery_receipt(crate::await_render(&cap, before, &crate::receipt_needle(&text), &crate::receipt_needle_tail(&text)), submit);
+    // C's §4: the counted row in the one shape, so lap-row's gate and the chip count a direct edge (the drain writes a queued one)
+    crate::chair_audit(app, crate::graph_delivery_row(false, lap, &p.from, &e.to, &want, &format!("{receipt:?}"), &pv));
     Ok(format!("delivered [{receipt:?}]"))
 }
 
@@ -484,6 +486,8 @@ fn red(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, edge:
         let before = std::fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
         crate::inject_to_pane(&panes, crate::MAIN_SID, &msg, &app.state::<crate::PaneEmus>()).map(|submit| {
             let r = crate::delivery_receipt(crate::await_render(&cap, before, &crate::receipt_needle(&text), &crate::receipt_needle_tail(&text)), submit);
+            // C's §4: the red ring's counted row in the one shape (the drain writes a queued one)
+            crate::chair_audit(app, crate::graph_delivery_row(true, lap, &p.from, "MAIN", letter, &format!("{r:?}"), &pv));
             format!("delivered [{r:?}]")
         })
     };
@@ -786,6 +790,22 @@ mod tests {
         let baton = f.find("red_baton_row(").unwrap();
         assert!(ok < baton && baton < err, "the baton row is in the rung arm only");
         assert!(f.contains("crate::MAIN_SID") && !f.contains("with_order_note"), "{f}");
+    }
+
+    /// C's §4 (handback/p-l370-fixes-C_2026-12-14.md:71): a DIRECT delivery (not queued; the drain writes the queued one) writes the
+    /// counted board row in C's one shape after the write, so lap-row's gate and the chip count it: the edge to the receiving pane's
+    /// letter, the red ring to Main.
+    #[test]
+    fn a_direct_delivery_writes_the_counted_graph_row() {
+        let g = src("src/graph.rs");
+        let d = body(&g, "\nfn deliver(");
+        let row = d.find(r#"crate::chair_audit(app, crate::graph_delivery_row(false, lap, &p.from, &e.to, &want, &format!("{receipt:?}"), &pv));"#).expect("the edge's counted row");
+        assert!(d.find("crate::inject_to_pane(").unwrap() < row && d.find("crate::gate_or_queue(").unwrap() < row, "after the direct write, never for a queued one");
+        let r = body(&g, "\nfn red(");
+        let row = r.find(r#"crate::chair_audit(app, crate::graph_delivery_row(true, lap, &p.from, "MAIN", letter, &format!("{r:?}"), &pv));"#).expect("the red ring's counted row");
+        assert!(r.find("crate::inject_to_pane(").unwrap() < row && r.find("crate::gate_or_queue(").unwrap() < row, "after the direct write, never for a queued one");
+        assert_eq!(crate::graph_delivery_row(false, "D716", "n1", "n2", "O", "Received", "p"), r#"graph-edge D716 n1→n2 -> O [Received]: "p""#);
+        assert_eq!(crate::graph_delivery_row(true, "D716", "n1", "MAIN", "C", "Received", "p"), r#"graph-red D716 n1→MAIN -> Main [Received]: "p""#);
     }
 
     #[test]

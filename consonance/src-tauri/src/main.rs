@@ -15132,6 +15132,16 @@ fn counted_ring_row(letter: &str, receipt: &str, preview: &str) -> String {
     format!("call_librarian {letter} -> LIB [{receipt}]: \"{preview}\"")
 }
 
+/// STUB of C's `graph_delivery_row` (c-l370-fixes 16c110274, main.rs), the same signature and body, so hand_on's two direct paths call
+/// the one shape now (C's handback/p-l370-fixes-C_2026-12-14.md §4). P: at the merge keep C's copy (with its doc and tests) and drop this one.
+fn graph_delivery_row(to_main: bool, lap: &str, from: &str, to: &str, letter: &str, receipt: &str, preview: &str) -> String {
+    if to_main {
+        format!("graph-red {lap} {from}→{to} -> Main [{receipt}]: \"{preview}\"")
+    } else {
+        format!("graph-edge {lap} {from}→{to} -> {letter} [{receipt}]: \"{preview}\"")
+    }
+}
+
 #[cfg(test)]
 mod l295_interrupt_rule_tests {
     use super::*;
