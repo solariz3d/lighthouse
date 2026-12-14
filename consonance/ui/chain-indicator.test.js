@@ -1240,8 +1240,19 @@ t('graph: the red ring draws a red ring on the chair and points at orch to repla
   assert.strictEqual(dot.strokeVar, 'var(--graph-red)');
   assert.strictEqual(C.dotLook(v, 'terminal'), null, 'only the chair wears it');
 });
-t('graph: an unconfirmed red ring, a green edge, or a red ring followed by a newer hop draws no red', () => {
-  const unc = chair('graph-red D716 n2→n3 -> Main [Unconfirmed]: "x"', T0 + 60000);
+// AMENDED before landing (pane C, L370): the red ring reports the GATE, a fact whatever the delivery's receipt, so a queued or
+// unconfirmed red ring draws red (MAIN is usually mid-turn, so the ring is queued: DeliveredFromQueue). Only its arrow waits on the
+// receipt. A ring never attempted draws none.
+t('graph: a queued or unconfirmed red ring still draws red, with no arrow until it is confirmed', () => {
+  const queued = chair('graph-red D716 n2→n3 -> Main [DeliveredFromQueue]: "x"', T0 + 60000);
+  const v = C.chainView([queued], T0 + 120000, {});
+  assert.strictEqual(v.graphRed, true);
+  assert.strictEqual(v.arrow, null, 'the arrow still waits on a confirmed receipt');
+  assert.strictEqual(C.dotLook(v, 'main').strokeVar, 'var(--graph-red)');
+  assert.strictEqual(C.chainView([chair('graph-red D716 n2→n3 -> Main [Unconfirmed]: "x"', T0 + 60000)], T0 + 120000, {}).graphRed, true);
+});
+t('graph: a red ring never attempted, a green edge, or a red ring followed by a newer hop draws no red', () => {
+  const unc = chair('graph-red D716 n2→n3 -> Main [NotAttempted]: "x"', T0 + 60000);
   assert.strictEqual(C.chainView([unc], T0 + 120000, {}).graphRed, false);
   assert.strictEqual(C.chainView([DISPATCH, GRAPH_EDGE], T0 + 120000, {}).graphRed, false);
   const later = chair('chair injected (chair: claude-opus-5) -> a2122153 [delivered and received]: L370 replan', T0 + 90000);

@@ -709,11 +709,12 @@
     opts = opts || {};
     var chain = opts.chain && typeof opts.chain === 'object' ? opts.chain : null;
     var view = decorateTabs(chainViewCore(entries, nowMs, opts), chain, entries);
-    // L370 (pane C, piece 4 fix 3): the newest hop is the graph's CONFIRMED red ring, so the chair's dot wears a red ring (dotLook)
-    // until a newer hop answers it. An unconfirmed one draws no red, as an unconfirmed delivery draws no arrow.
+    // L370 (pane C, piece 4 fix 3): the newest hop is the graph's red ring, so the chair's dot wears a red ring (dotLook) until a newer
+    // hop answers it. The ring reports the GATE, a fact whatever the receipt, so a queued (DeliveredFromQueue) or unconfirmed ring draws
+    // red too; only its ARROW waits on a confirmed receipt, as every hop's does. A ring never attempted draws none.
     var boardUsable = Array.isArray(entries) && !blindOpen(entries);
     var found = boardUsable ? latestHop(entries) : null;
-    view.graphRed = !!(found && found.hop.kind === 'graph-red' && found.hop.confirmed);
+    view.graphRed = !!(found && found.hop.kind === 'graph-red' && found.hop.receipt !== 'NotAttempted');
     return view;
   }
 
