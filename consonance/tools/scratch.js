@@ -17,6 +17,7 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const crypto = require('crypto');   // L363 part A: the store's sha256 (a Node built-in)
 
 // The folder name a machine's scratch_dir conventionally ends in (G:consonance-scratch here). Exported as before; it no longer picks a drive (D454).
 const DEFAULT_DRIVE_DIR = 'consonance-scratch';
@@ -264,6 +265,131 @@ function holdOf(p, opts = {}) {
   return null;
 }
 
+// ── L363 PART A: ONE STORE FOR BIG INPUTS (plan_sealed_scratch_2026-12-13.md §3 A) ─────────────────────────────────────────────────────
+// <scratch root>\.store\<2 hex>\<sha256> holds one read-only copy of each distinct file. place(src, dest) hashes the file, stores it if new, and
+// HARD-LINKS it to dest: a program sees an ordinary file, and a run cannot change the store through it (it is read-only; a write is refused).
+// A run that must change a file asks for { writable: true }: a private copy, never in the store, listed under the lap's `own`. Linked files are
+// listed under `placed`. Both lists hold { path (relative to the lap folder), sha256, bytes }; part D seals a `placed` file as one line.
+// snapshot(src, dest) places every file of a folder and writes SNAPSHOT.json (path, bytes, sha256 per file), so a second snapshot of a folder
+// costs only the files that changed. It refuses a folder holding a link (it would reach outside the folder), before writing anything.
+// Every placed path gets one row in <store>\place.jsonl. Nothing is ever overwritten, and nothing is placed in a held folder. Hard links need the
+// store and the lap on one volume (the librarian's §8 default); across volumes place refuses rather than copying.
+//   node consonance/tools/scratch.js place <src> <dest> [--writable] [--apply]   DRY unless --apply: says what it would do
+//   node consonance/tools/scratch.js snapshot <src dir> <dest dir> [--apply]      DRY unless --apply: counts, bytes, new blobs
+const STORE_DIR = '.store', PLACE_LEDGER = 'place.jsonl', HASH_CHUNK = 1 << 20;
+
+/** Does anything (a file, a folder, a dangling link) sit at p? */
+function present(p) { try { fs.lstatSync(p); return true; } catch (e) { if (e.code === 'ENOENT') return false; throw e; } }
+
+/** sha256 and size of a file, read in 1 MiB chunks so a multi-GB input never sits in memory. */
+function hashFile(p) {
+  const h = crypto.createHash('sha256'), buf = Buffer.allocUnsafe(HASH_CHUNK), fd = fs.openSync(p, 'r');
+  let bytes = 0;
+  try { for (;;) { const n = fs.readSync(fd, buf, 0, HASH_CHUNK, null); if (!n) break; h.update(buf.subarray(0, n)); bytes += n; } } finally { fs.closeSync(fd); }
+  return { sha256: h.digest('hex'), bytes };
+}
+
+const storeOf = (root) => path.join(root || scratchRoot(), STORE_DIR);
+const blobPath = (store, sha) => path.join(store, sha.slice(0, 2), sha);
+
+/** The hold on dir or on a folder above it, or null. (A hold BELOW dir does not stop a new file beside it.) */
+function heldAtOrAbove(dir) {
+  for (let d = path.resolve(dir); ; d = path.dirname(d)) {
+    const h = holdIn(d); if (h) return h;
+    if (path.dirname(d) === d) return null;
+  }
+}
+
+/** The nearest folder at or above dir whose LAP.json reads, or null. */
+function lapAbove(dir) {
+  for (let d = path.resolve(dir); ; d = path.dirname(d)) {
+    if (readLap(d).state === 'ok') return d;
+    if (path.dirname(d) === d) return null;
+  }
+}
+
+const WOULD = { stored: 'would store', linked: 'would link', copied: 'would copy' };
+
+/** Place src at dest: stored and linked read-only, or { writable } a private copy; { dry } says what it would do and writes nothing.
+ *  -> { how, sha256, bytes, blob, dest, lap, dry } */
+function place(src, dest, opts = {}) {
+  if (!src || !dest) throw new Error('scratch: place takes a source file and a destination path');
+  const s = path.resolve(String(src)), d = path.resolve(String(dest));
+  let st; try { st = fs.lstatSync(s); } catch (e) { throw new Error('scratch: ' + s + ' is not a file (' + (e.code || e.message) + ')'); }
+  if (!st.isFile()) throw new Error('scratch: ' + s + ' is not a file (a folder or a link is not placed)');
+  if (present(d)) throw new Error('scratch: ' + d + ' exists; place never overwrites');
+  const held = heldAtOrAbove(path.dirname(d));
+  if (held) throw new Error('scratch: ' + d + ' is in a held folder (' + held.why + (held.lap ? ' [' + held.lap + ']' : '') + '); nothing is placed in a held folder');
+  const store = storeOf(opts.root), { sha256, bytes } = hashFile(s), blob = blobPath(store, sha256);
+  const checkBlob = () => { const bs = fs.statSync(blob); if (!bs.isFile() || bs.size !== bytes) throw new Error('scratch: the store\'s ' + blob + ' is ' + bs.size + ' bytes, not ' + bytes + ': the store is damaged, and nothing was placed'); };
+  const stored = present(blob);
+  if (stored && !opts.writable) checkBlob();
+  let how = opts.writable ? 'copied' : stored ? 'linked' : 'stored';
+  const lapDir = lapAbove(path.dirname(d));
+  if (opts.dry) return { dry: true, how: WOULD[how], sha256, bytes, blob: opts.writable ? null : blob, dest: d, lap: lapDir };
+  fs.mkdirSync(path.dirname(d), { recursive: true });
+  if (opts.writable) {
+    fs.copyFileSync(s, d, fs.constants.COPYFILE_EXCL);
+    if (hashFile(d).sha256 !== sha256) { fs.rmSync(d, { force: true }); throw new Error('scratch: ' + s + ' changed while it was copied; nothing was placed'); }
+    fs.chmodSync(d, 0o644);   // a copy of a read-only source would otherwise stay read-only
+  } else {
+    if (!stored) {
+      fs.mkdirSync(path.dirname(blob), { recursive: true });
+      const tmp = blob + '.tmp-' + process.pid + '-' + crypto.randomBytes(4).toString('hex');
+      try {
+        fs.copyFileSync(s, tmp, fs.constants.COPYFILE_EXCL);
+        if (hashFile(tmp).sha256 !== sha256) throw new Error('scratch: ' + s + ' changed while it was stored; nothing was placed');
+        try { fs.linkSync(tmp, blob); } catch (e) { if (e.code !== 'EEXIST') throw e; how = 'linked'; checkBlob(); }   // another run stored it first
+      } finally { try { fs.unlinkSync(tmp); } catch (_) { /* already gone */ } }
+      fs.chmodSync(blob, 0o444);
+    }
+    try { fs.linkSync(blob, d); } catch (e) {
+      if (e.code === 'EXDEV') throw new Error('scratch: ' + d + ' is on another volume than the store (' + store + '): a hard link cannot cross volumes, and nothing was placed');
+      throw e;
+    }
+  }
+  if (lapDir && opts.record !== false) {
+    const key = opts.writable ? 'own' : 'placed', rel = path.relative(lapDir, d).split(path.sep).join('/');
+    editLap(lapDir, (rec) => { if (!Array.isArray(rec[key])) rec[key] = []; rec[key].push({ path: rel, sha256, bytes }); });
+  }
+  fs.mkdirSync(store, { recursive: true });
+  fs.appendFileSync(path.join(store, PLACE_LEDGER), JSON.stringify({ t: iso(opts.now), src: s, dest: d, sha256, bytes, how, lap: lapDir }) + '\n');
+  return { how, sha256, bytes, blob: opts.writable ? null : blob, dest: d, lap: lapDir };
+}
+
+/** Place every file of srcDir under destDir (a new or empty folder) and write SNAPSHOT.json. { dry } writes nothing.
+ *  -> { dir, count, bytes, newBlobs, newBytes, dry } */
+function snapshot(srcDir, destDir, opts = {}) {
+  const s = path.resolve(String(srcDir || '')), d = path.resolve(String(destDir || ''));
+  if (!srcDir || !destDir) throw new Error('scratch: snapshot takes a source folder and a destination folder');
+  if (!fs.statSync(s).isDirectory()) throw new Error('scratch: ' + s + ' is not a folder');
+  if (present(d) && (!fs.statSync(d).isDirectory() || fs.readdirSync(d).length)) throw new Error('scratch: ' + d + ' is not empty; a snapshot goes into a new folder');
+  const held = heldAtOrAbove(d);
+  if (held) throw new Error('scratch: ' + d + ' is in a held folder (' + held.why + '); nothing is placed in a held folder');
+  const files = [], stack = [''];
+  while (stack.length) {   // the whole walk first, so a link refuses before anything is written
+    const rel = stack.pop();
+    for (const e of fs.readdirSync(path.join(s, rel), { withFileTypes: true })) {
+      const r = rel ? rel + '/' + e.name : e.name;
+      if (e.isSymbolicLink()) throw new Error('scratch: ' + path.join(s, r) + ' is a link; a snapshot does not follow a link out of the folder, and nothing was written');
+      if (e.isDirectory()) stack.push(r);
+      else if (e.isFile()) files.push(r);
+      else throw new Error('scratch: ' + path.join(s, r) + ' is neither a file nor a folder; nothing was written');
+    }
+  }
+  files.sort();
+  if (!opts.dry) fs.mkdirSync(d, { recursive: true });
+  const list = [], seen = new Set(); let bytes = 0, newBlobs = 0, newBytes = 0;
+  for (const r of files) {
+    const res = place(path.join(s, ...r.split('/')), path.join(d, ...r.split('/')), { root: opts.root, dry: opts.dry, record: false, now: opts.now });
+    list.push({ path: r, bytes: res.bytes, sha256: res.sha256 }); bytes += res.bytes;
+    if ((res.how === 'stored' || res.how === 'would store') && !seen.has(res.sha256)) { newBlobs++; newBytes += res.bytes; }
+    seen.add(res.sha256);
+  }
+  if (!opts.dry) fs.writeFileSync(path.join(d, 'SNAPSHOT.json'), JSON.stringify({ schema: 1, source: s, taken: iso(opts.now), count: list.length, bytes, files: list }, null, 1) + '\n');
+  return { dir: d, count: list.length, bytes, newBlobs, newBytes, dry: !!opts.dry };
+}
+
 function cli(argv) {
   const [cmd, ...a] = argv;
   const out = (x) => process.stdout.write(x + '\n');
@@ -275,11 +401,16 @@ function cli(argv) {
   if (cmd === 'keep') { keepPath(a[0], a[1]); return 0; }
   if (cmd === 'hold') { hold(a[0], a.slice(1).join(' ')); out('held: ' + path.resolve(a[0])); return 0; }
   if (cmd === 'held') { const h = holdOf(a[0]); if (!h) { out('not held'); return 3; } out('held (' + h.where + '): ' + h.why + (h.lap ? '  [' + h.lap + ']' : '')); return 0; }
-  process.stderr.write('scratch: lap <pane> <lap> | run <dir> <exit> <seed|-> <command...> | keep <dir> <path> | hold <dir> <reason...> | held <path>\n');
+  if (cmd === 'place' || cmd === 'snapshot') {
+    const flags = new Set(a.filter((x) => x.startsWith('--'))), [x, y] = a.filter((v) => !v.startsWith('--')), dry = !flags.has('--apply');
+    if (cmd === 'place') { const r = place(x, y, { dry, writable: flags.has('--writable') }); out((dry ? 'DRY ' : '') + r.how + ' ' + r.sha256.slice(0, 12) + ' ' + r.bytes + ' bytes -> ' + r.dest + (dry ? '   (nothing written; --apply acts)' : '')); return 0; }
+    const r = snapshot(x, y, { dry }); out((dry ? 'DRY ' : '') + 'snapshot ' + r.dir + ': ' + r.count + ' file(s), ' + r.bytes + ' bytes; ' + r.newBlobs + ' new blob(s), ' + r.newBytes + ' bytes ' + (dry ? 'would be stored   (nothing written; --apply acts)' : 'stored')); return 0;
+  }
+  process.stderr.write('scratch: lap <pane> <lap> | run <dir> <exit> <seed|-> <command...> | keep <dir> <path> | hold <dir> <reason...> | held <path> | place <src> <dest> [--writable] [--apply] | snapshot <src dir> <dest dir> [--apply]\n');
   return 1;
 }
 
-module.exports = { scratchRoot, mkdtemp, keep, rm, withDir, tempEnv, DEFAULT_DRIVE_DIR, lap, readLap, recordRun, keepPath, hold, holdOf, LAP_FILE };
+module.exports = { scratchRoot, mkdtemp, keep, rm, withDir, tempEnv, DEFAULT_DRIVE_DIR, lap, readLap, recordRun, keepPath, hold, holdOf, LAP_FILE, place, snapshot, hashFile, STORE_DIR };
 
 if (require.main === module) {
   try { process.exitCode = cli(process.argv.slice(2)); } catch (e) { process.stderr.write(String(e.message || e) + '\n'); process.exitCode = 1; }
