@@ -127,8 +127,84 @@ pub fn station_allows(required: Option<&str>, open: bool, holders: &[String]) ->
     }
     match required {
         None => true,
-        Some(req) => holders.iter().any(|h| h == req),
+        Some(req) => holders.iter().any(|h| holder_satisfies(h, req)),
     }
+}
+
+/// L368: THE FANOUT HOLDER. A lap dispatched to several builders at once is held by `fanout`: the chair may still dispatch on it
+/// (every `chair_inject` for that lap, N of them) and the lander's `call_librarian` passes (its station is the panes'), because in
+/// one lap the chair fans the work out and the panes hand it back without the baton being moved between them. Builders ring the
+/// chair with `call_chair`, which has no station gate. `fanout` stands for those two stations and for no other.
+pub fn holder_satisfies(holder: &str, required: &str) -> bool {
+    holder == required || (holder == "fanout" && (required == "chair" || required == "panes"))
+}
+
+/// L368: the round a builder's hand-back is collected against: an OPEN lap whose newest chain row is held by `fanout` and whose
+/// `to` (lap-row.js `--to`) names the ringing letter. `at` is that row's time, so a ring is counted only against the round it
+/// answers. None when no such lap stands, or the row names no `to`: with no N there is nothing to count, and the ring is
+/// delivered as before.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FanoutRound {
+    pub lap: String,
+    pub at: u64,
+    pub to: Vec<String>,
+}
+
+pub fn fanout_round(rows: &[serde_json::Value], letter: &str) -> Option<FanoutRound> {
+    let mut laps: Vec<&str> = Vec::new();
+    for r in rows {
+        if r.get("stage").and_then(|v| v.as_str()) == Some("chain") {
+            if let Some(l) = r.get("lap").and_then(|v| v.as_str()) {
+                if !laps.contains(&l) {
+                    laps.push(l);
+                }
+            }
+        }
+    }
+    let mut best: Option<FanoutRound> = None;
+    for lap in laps {
+        let mut newest: Option<&serde_json::Value> = None;
+        for r in rows {
+            if r.get("stage").and_then(|v| v.as_str()) != Some("chain") || r.get("lap").and_then(|v| v.as_str()) != Some(lap) {
+                continue;
+            }
+            let at = r.get("at").and_then(|v| v.as_u64()).unwrap_or(0);
+            if newest.map_or(true, |n| at >= n.get("at").and_then(|v| v.as_u64()).unwrap_or(0)) {
+                newest = Some(r);
+            }
+        }
+        let Some(r) = newest else { continue };
+        if r.get("chain").and_then(|v| v.as_str()) == Some("filed") || r.get("holder").and_then(|v| v.as_str()) != Some("fanout") {
+            continue;
+        }
+        let to: Vec<String> = r.get("to").and_then(|v| v.as_array()).map(|a| a.iter().filter_map(|x| x.as_str()).map(|x| x.to_ascii_uppercase()).collect()).unwrap_or_default();
+        if to.is_empty() || !to.iter().any(|t| t.eq_ignore_ascii_case(letter)) {
+            continue;
+        }
+        let at = r.get("at").and_then(|v| v.as_u64()).unwrap_or(0);
+        if best.as_ref().map_or(true, |b| at >= b.at) {
+            best = Some(FanoutRound { lap: lap.to_string(), at, to });
+        }
+    }
+    best
+}
+
+/// L368: COLLECT ONCE. A builder's hand-back under a fanout round is held until every letter of the round has handed back, then
+/// released to the chair as ONE ring. `have` is the letters already held for this round (the ringing one is added here).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Collect {
+    Hold { have: usize, of: usize },
+    Release { of: usize },
+}
+
+pub fn collect_step(to: &[String], have: &[String], letter: &str) -> Collect {
+    let mut got: Vec<String> = have.iter().map(|l| l.to_ascii_uppercase()).collect();
+    if !got.iter().any(|l| l.eq_ignore_ascii_case(letter)) {
+        got.push(letter.to_ascii_uppercase());
+    }
+    let n = to.len();
+    let k = to.iter().filter(|t| got.iter().any(|g| g.eq_ignore_ascii_case(t))).count();
+    if k >= n { Collect::Release { of: n } } else { Collect::Hold { have: k, of: n } }
 }
 
 // ── D621: A DISPATCH IS CHECKED AGAINST THE LAP IT SERVES ────────────────────────────────────────
@@ -215,7 +291,7 @@ pub fn station_allows_for_lap(required: Option<&str>, open: bool, holders: &[Str
     let Some(req) = required else { return true };
     match lap {
         None => station_allows(Some(req), open, holders),
-        Some((LapState::Open(h), _)) => h.as_deref() == Some(req),
+        Some((LapState::Open(h), _)) => h.as_deref().map_or(false, |h| holder_satisfies(h, req)),
         Some((LapState::Unknown | LapState::Filed, LapSource::Named)) => true,
         Some((LapState::Unknown | LapState::Filed, LapSource::Inferred)) => station_allows(Some(req), open, holders),
     }
@@ -432,5 +508,54 @@ mod tests {
         assert!(gate(&[W_FILED, Y_PANES, D614_CHAIR], "D613 checked, all clean; Ledger D614: the next build", None));
         assert!(!gate(&[W_FILED, D614_PANES], "D613 checked, all clean; Ledger D614: the next build", None),
             "D614 is the panes': refused, though D613 named first is filed");
+    }
+
+    // ── L368: THE FANOUT HOLDER ──────────────────────────────────────────────────────────────────────────────────────────────
+
+    const F_LAP: &str = r#"{"lap":"L368","stage":"chain","chain":"dispatched","holder":"fanout","to":["B","C"],"at":500}"#;
+    const F_NO_TO: &str = r#"{"lap":"L368","stage":"chain","chain":"dispatched","holder":"fanout","at":500}"#;
+
+    /// One lap held by `fanout` passes every chair_inject for it (N of them) AND the lander's call_librarian, by both rules.
+    #[test]
+    fn a_fanout_lap_passes_the_chair_s_injects_and_the_lander_s_call_librarian() {
+        let r = rows(&[F_LAP]);
+        let hs = open_holders(&r);
+        let st = lap_state(&r, "L368");
+        for req in ["chair", "panes"] {
+            assert!(station_allows(Some(req), true, &hs), "{req} under fanout (no lap named): {hs:?}");
+            for _ in 0..3 {
+                assert!(station_allows_for_lap(Some(req), true, &hs, Some((&st, LapSource::Named))), "{req} under fanout, lap named");
+            }
+        }
+    }
+
+    /// The holder it replaces still refuses what it refused: `panes` does not pass the chair, `chair` does not pass the panes,
+    /// and `fanout` stands for those two stations only.
+    #[test]
+    fn fanout_satisfies_the_chair_and_the_panes_and_nothing_else() {
+        assert!(holder_satisfies("fanout", "chair") && holder_satisfies("fanout", "panes"));
+        assert!(!holder_satisfies("fanout", "librarian"));
+        assert!(!holder_satisfies("panes", "chair") && !holder_satisfies("chair", "panes"));
+        assert!(holder_satisfies("librarian", "librarian"));
+    }
+
+    /// The round a collect counts against: the open fanout lap whose `to` names the ringing letter, with its row's time.
+    #[test]
+    fn the_fanout_round_is_the_open_fanout_lap_that_names_the_letter() {
+        let r = rows(&[F_LAP]);
+        assert_eq!(fanout_round(&r, "b"), Some(FanoutRound { lap: "L368".into(), at: 500, to: vec!["B".into(), "C".into()] }));
+        assert_eq!(fanout_round(&r, "E"), None, "a letter the dispatch did not name is not collected");
+        assert_eq!(fanout_round(&rows(&[F_NO_TO]), "B"), None, "a fanout row with no --to has no N: rings are delivered as before");
+        let filed = r#"{"lap":"L368","stage":"chain","chain":"filed","holder":"chair","at":600}"#;
+        assert_eq!(fanout_round(&rows(&[F_LAP, filed]), "B"), None, "a filed lap collects nothing");
+    }
+
+    /// Collect once: held until every letter of the round is in, then released once, with every letter's newest pointer.
+    #[test]
+    fn a_round_is_held_until_all_n_are_in_then_released_once() {
+        let to = vec!["B".to_string(), "C".to_string()];
+        assert_eq!(collect_step(&to, &[], "B"), Collect::Hold { have: 1, of: 2 });
+        assert_eq!(collect_step(&to, &["B".into()], "B"), Collect::Hold { have: 1, of: 2 }, "a second ring from B is not C's");
+        assert_eq!(collect_step(&to, &["B".into()], "c"), Collect::Release { of: 2 });
     }
 }

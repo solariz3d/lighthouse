@@ -1203,6 +1203,13 @@ ta('start() is inert when the chip is absent — it must never throw into the pa
   return Promise.resolve();
 });
 
+// L368 (B): the `fanout` holder is drawn, not dropped: the arrow points at the chair that collects, the aura on the builders.
+t('fanout: holderArrow and holderTab both draw it', () => {
+  assert.deepStrictEqual(C.holderArrow('fanout'), { who: 'orch', verb: 'to hand back to, collected once' });
+  assert.strictEqual(C.holderTab('fanout'), 'terminal');
+  assert.strictEqual(C.holderArrow('fan-out'), null, 'an unregistered word is still not a station');
+});
+
 (async () => {
   for (const [name, fn] of asyncTests) {
     try { await fn(); console.log('  ok   ' + name); pass++; }
@@ -1211,3 +1218,4 @@ ta('start() is inert when the chip is absent — it must never throw into the pa
   console.log('\n' + pass + ' passed, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
 })();
+

@@ -172,7 +172,11 @@ const INITIATORS = new Set(['human', 'chair', 'pane', 'librarian']);
  *
  * The four drifted rows are NOT edited. The ledger is append-only; the live reading is repaired by
  * appending a corrected row, which is the chair's command and not this file's business. */
-const STATIONS = new Set(['chair', 'panes', 'librarian', 'none']);
+/* L368 (B): `fanout`, the fifth station. A lap fanned out to several builders at once is held by the chair AND the panes: the chair
+ * dispatches on it N times and the lander rings the librarian, without the baton moving between them (lap_holders.rs
+ * `holder_satisfies`). It is a station, not a pane, so the gate above still refuses a pane name; the builders it went to are
+ * named in `--to`, which `pane_call_chair_exec` reads to collect their hand-backs once. */
+const STATIONS = new Set(['chair', 'panes', 'librarian', 'none', 'fanout']);
 
 /* WHICH DOOR THE WORK CAME IN BY. `brief/BUILDING.md` THE JOINT STEP, the keeper 2026-09-02: work
  * may enter at the orchestrator or go straight to the librarian, and "either way the chain works
@@ -934,7 +938,8 @@ function gateVerdict({ prevHolder, windowStart, holder, by, deliveries, armed })
   if (!by) return { verdict: 'no-by' };
   if (by === holder) return { verdict: 'retake' };       // pulling it to yourself needs no ring
   const inWindow = (deliveries || []).filter((d) => d && Number(d.ts) >= windowStart);
-  if (inWindow.some((d) => d.station === holder)) return { verdict: 'rung' };
+  // L368: a `fanout` lap is held by the panes it went to, so the chair's injects into them (audited as `panes`) are its ring.
+  if (inWindow.some((d) => d.station === holder || (holder === 'fanout' && d.station === 'panes'))) return { verdict: 'rung' };
   if (inWindow.some((d) => d.station === 'unknown')) return { verdict: 'rung-unknown' };
   return { verdict: 'refuse' };
 }
@@ -1016,10 +1021,10 @@ function chain(lap, stage, holder, note, now, to, by, parts) {
   if (toList.length) {
     const bad = toList.filter(x => !/^[A-Z]$/.test(x));
     if (bad.length) throw new Error(`--to names panes by LETTER: ${JSON.stringify(bad.join(','))} is not one. Example: --to A,B,C,E`);
-    if (h !== 'panes') {
+    if (h !== 'panes' && h !== 'fanout') {
       // `--to` says who the baton fanned out TO. Attached to any other station it is the same
       // overload the holder gate just closed, one field over.
-      throw new Error(`--to names the panes the baton went to, so it goes with --holder panes; got --holder ${JSON.stringify(h)}.`);
+      throw new Error(`--to names the panes the baton went to, so it goes with --holder panes (or fanout); got --holder ${JSON.stringify(h)}.`);
     }
   }
   /* PARTS (D293). How many parts the plan split this dispatch into (1 = a single pane), so split against single can be read later
@@ -1073,9 +1078,12 @@ function chain(lap, stage, holder, note, now, to, by, parts) {
    * that assertion testing what it names. This gate also reads the ledger's own prior rows, so it
    * cannot run before the existence check anyway. */
   const b = by == null ? null : String(by).trim();
-  if (b && !STATIONS.has(b)) {
-    throw new Error(`--by is the STATION writing this row, and it takes the same vocabulary as --holder: ` +
-      `${[...STATIONS].join('|')}. Got ${JSON.stringify(b)}.`);
+  // L368: `fanout` holds a lap but never writes a row (it is the chair and the panes at once; each writes as itself), so --by
+  // takes the four writing stations.
+  const WRITERS = [...STATIONS].filter((s) => s !== 'fanout');
+  if (b && !WRITERS.includes(b)) {
+    throw new Error(`--by is the STATION writing this row, and it takes the same vocabulary as --holder, less fanout: ` +
+      `${WRITERS.join('|')}. Got ${JSON.stringify(b)}.`);
   }
   const prior = cur.filter((r) => r.stage === 'chain' && r.holder);
   const prev = prior.length ? prior[prior.length - 1] : null;

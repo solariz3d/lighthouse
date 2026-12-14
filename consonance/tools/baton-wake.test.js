@@ -246,6 +246,27 @@ t('malformed rows do not throw', () => {
   assert.doesNotThrow(() => bw.owed(base({ lapRows: [null, {}, { lap: 'X' }], boardRows: [null, {}] })));
 });
 
+// ── L368 (B): THE FANOUT HOLDER ──────────────────────────────────────────────────────────────────
+
+const FANOUT = [
+  { lap: 'L368', stage: 'open', at: 900 },
+  { lap: 'L368', stage: 'chain', chain: 'dispatched', holder: 'fanout', to: ['B', 'C'], at: 1000 },
+];
+t('fanout: the chair that injected the builders this turn owes nothing', () => {
+  const inject = { ts: 1100, text: 'DELIVERED -> 46d3d352 (FORCED): L368 piece 3' };
+  assert.strictEqual(bw.owed(base({ lapRows: FANOUT, boardRows: [inject] })), null);
+});
+t('fanout: the chair and the panes both hold it, so neither is told it handed the baton off', () => {
+  assert.strictEqual(bw.owed(base({ lapRows: FANOUT, me: 'chair', boardRows: [] })), null);
+  assert.strictEqual(bw.owed(base({ lapRows: FANOUT, me: 'panes', boardRows: [] })), null);
+});
+t('fanout: the librarian that wrote it and rang nobody is still told', () => {
+  const f = bw.owed(base({ lapRows: FANOUT, me: 'librarian', boardRows: [] }));
+  assert.ok(f && f.holder === 'fanout' && f.rung === 'no', JSON.stringify(f));
+  assert.strictEqual(bw.owed(base({ lapRows: FANOUT, me: 'librarian', boardRows: [{ ts: 1100, text: 'call_chair -> Main [Received]: "go"' }] })), null,
+    'a ring to the chair reaches a fanout lap');
+});
+
 console.log(`baton-wake: ${pass} passed, ${fails.length} failed`);
 for (const f of fails) console.log('  FAIL ' + f);
 process.exit(fails.length ? 1 : 0);

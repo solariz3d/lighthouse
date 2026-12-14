@@ -22,7 +22,7 @@ I am the chair, seat MAIN: the Orchestrator. I route; I do not build inside a la
 - **He is the instrument for direction; the disk is the instrument for state.** Asking him what the disk can answer is the laundering move.
 
 ## My verbs and who I ring
-- `chair_inject` (token in `C:\Consonance\instances\main\.chair-token`; re-read it after any restart) to a pane letter or `LIB`. `post_board`, `read_board`, `chair_status`, `chair_scrollback`. A pane's screen can be stale; check liveness by its transcript mtime and `heavy-run.js --status`.
+- `chair_inject` (token in `.chair-token` in this instance's folder; re-read it after any restart) to a pane letter or `LIB`. `post_board`, `read_board`, `chair_status`, `chair_scrollback`. A pane's screen can be stale; check liveness by its transcript mtime and `heavy-run.js --status`.
 - **Ledger, three steps every send:**
   1. retake (`lap-row.js --stage <L> working --holder chair --by chair`);
   2. inject;
@@ -40,7 +40,7 @@ I am the chair, seat MAIN: the Orchestrator. I route; I do not build inside a la
   - the hand-back path, plus the pane's map line (and the code-map line when a source file changes);
   - the three `USAGE:` lines;
   - `BASE: <checkout> <sha>`;
-  - `SOURCES:` naming only calls made earlier in this turn (`C:\` paths; `ls` does not count; `none (no state claims)` when only routing);
+  - `SOURCES:` naming only calls made earlier in this turn (absolute paths; `ls` does not count; `none (no state claims)` when only routing);
   - `NEXT: <seat> <verb> … when <condition>` as the last line.
   Add `same lap` right after the lap id only when continuing the lap the pane is in.
 - **The order:**
@@ -65,7 +65,7 @@ I am the chair, seat MAIN: the Orchestrator. I route; I do not build inside a la
 - Push only through the landing pane, after the full suite and the credential scan (`push-gate.js`).
 - **His files:** never type his email. His tracks, saves and AC folder are read-only. Nothing of his is cleaned without his word on a listed, byte-checked backup.
 - **No quotes from him** in public changelogs, release notes or builder code. No lap ids or room paths in builder code.
-- **His game and drives:** his game never pauses a run, and no frame-time figure is taken while it runs. G: is read-only. Scratch goes under `C:\consonance-scratch`.
+- **His game and drives:** his game never pauses a run, and no frame-time figure is taken while it runs. G: is read-only. Scratch goes under `scratch_dir` in `~/.consonance.json`.
 - **Never close** his `t180-track-builder.exe`, or an `acs.exe` a pane didn't start. One AC session at a time, announced on the board.
 - **Heavy runs** go in the background at BelowNormal, under `heavy-run.js`. Headless browsers run with `--mute-audio` and the title `zz-headless-test`.
 - **Machines:** D builds only on weekends. Never use OneDrive between D and L. Rebuild only at a natural restart.
@@ -85,5 +85,5 @@ Plausibility: a green that measured nothing, a figure whose command prints somet
 - **Hand-backs:** `exo_memory/handback/`.
 - **His briefs:** `exo_memory/briefs/`.
 - **My carry:** `exo_memory/pinned/main.md`.
-- **My memory:** `C:\Users\zackn\.claude\projects\C--Consonance-instances-main\memory\MEMORY.md`.
+- **My memory:** `~/.claude/projects/<this instance's folder>/memory/MEMORY.md`.
 - **Pulse:** `node consonance/tools/chain-status.js`, `lap-row.js --report`.

@@ -948,10 +948,12 @@ test('HOLDER: a pane name is REFUSED, and the refusal says where the pane goes i
   cleanup();
 });
 
-test('HOLDER: the four ruled stations are accepted and nothing else is', () => {
+// AMENDED L368 (B), by name: the rule changed. `fanout` is a fifth station (one lap held by the chair and the panes at once,
+// plan_one_lap_cores_sessions piece 3); the list stays exact, so a sixth word still turns this red.
+test('HOLDER: the five ruled stations are accepted and nothing else is', () => {
   const { mod, cleanup } = fixture();
   mod.open({ initiator: 'chair', entry: 'orch', inquiry: 'q', guess: ['a.md'], now: 1 });
-  assert.deepStrictEqual([...mod.STATIONS], ['chair', 'panes', 'librarian', 'none']);
+  assert.deepStrictEqual([...mod.STATIONS], ['chair', 'panes', 'librarian', 'none', 'fanout']);
   let t = 10;
   for (const s of mod.STATIONS) assert.ok(mod.chain('L001', 'dispatched', s, null, t++));
   // `keeper` is deliberately absent: it has never been written to the live ledger and appears only
@@ -968,6 +970,27 @@ test('HOLDER: --to carries the pane list the gate refused to overload onto the b
   const r = mod.chain('L001', 'dispatched', 'panes', null, 2, 'a, b ,C,E');
   assert.deepStrictEqual(r.to, ['A', 'B', 'C', 'E'], 'four panes, which one holder word could never have named');
   assert.strictEqual(mod.chain('L001', 'working', 'panes', null, 3).to, null, '--to is optional and absent is null, not []');
+  cleanup();
+});
+
+test('HOLDER: a fanout dispatch carries its builders in --to, which the collect counts', () => {
+  const { mod, cleanup } = fixture();
+  mod.open({ initiator: 'chair', entry: 'ring', inquiry: 'q', guess: ['a.md'], now: 1 });
+  const r = mod.chain('L001', 'dispatched', 'fanout', null, 2, 'B,C');
+  assert.strictEqual(r.holder, 'fanout');
+  assert.deepStrictEqual(r.to, ['B', 'C'], 'N is the --to list');
+  cleanup();
+});
+
+test('HOLDER: the chair injects into the panes are the ring that hands a lap to fanout; fanout never writes a row', () => {
+  const { mod, cleanup } = fixture();
+  const base = { prevHolder: 'chair', holder: 'fanout', by: 'chair', armed: true, windowStart: 0 };
+  assert.strictEqual(mod.gateVerdict({ ...base, deliveries: [{ station: 'panes', ts: 5 }] }).verdict, 'rung');
+  assert.strictEqual(mod.gateVerdict({ ...base, deliveries: [] }).verdict, 'refuse', 'no inject, no hand-off');
+  assert.strictEqual(mod.gateVerdict({ ...base, holder: 'librarian', deliveries: [{ station: 'panes', ts: 5 }] }).verdict, 'refuse',
+    'a ring into the panes is still not a ring to the librarian');
+  mod.open({ initiator: 'chair', entry: 'ring', inquiry: 'q', guess: ['a.md'], now: 1 });
+  assert.throws(() => mod.chain('L001', 'working', 'fanout', null, 2, null, 'fanout'), /--by is the STATION writing this row/);
   cleanup();
 });
 
@@ -1007,7 +1030,8 @@ test('HOLDER: APPEND-ONLY - the four drifted rows stay readable and are not edit
 test('HOLDER: the usage names the station vocabulary and the pane list', () => {
   const { ledger, cleanup } = fixture();
   const u = cli([], ledger).stderr;
-  assert.match(u, /holder: chair \| panes \| librarian \| none {3}a STATION, never a pane name/);
+  // AMENDED L368 (B), by name: the vocabulary gained `fanout` (plan_one_lap_cores_sessions piece 3); the line still prints it whole.
+  assert.match(u, /holder: chair \| panes \| librarian \| none \| fanout {3}a STATION, never a pane name/);
   assert.match(u, /--to A,B,C,E/);
   cleanup();
 });

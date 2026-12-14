@@ -259,6 +259,9 @@ const MANIFEST = [
   /* D273 lap 3 (pane B): C's fork-note TEMPLATE ({FORK_SHA}, {FORK_DATE}). consumer-relabel.js fills it into BOOT and SEED; main.rs's fork test
    * include_str!s this file, so without it the generated tree's tests did not compile (lap-3 parity). It must ship byte for byte (a test pins it). */
   { from: 'consonance/src-tauri/brief/frag-fork.md', to: 'consonance/src-tauri/brief/frag-fork.md', kind: 'prose' },
+  /* L369 (pane C): every seat's core brief. tauri.conf DECLARES "brief/core/*.md" (L368 piece 1, 5c5275441), so the tree does not build
+   * without them. A dir row, so a new seat's core (Harmonia's) ships when it lands; kind 'prose' gives it the pipeline LIBRARIAN.md gets. */
+  { dir: 'consonance/src-tauri/brief/core', to: 'consonance/src-tauri/brief/core', match: /\.md$/, kind: 'prose' },
 
   /* TWO MANIFEST GAPS WERE KNOWINGLY LEFT OPEN, 2026-09-04. **CLOSED 2026-09-06 (L037 P2), BY
    * SHIPPING**, which is the only way a gap closes. The block below is kept in full because the

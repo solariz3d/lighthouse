@@ -244,6 +244,15 @@ fn owed_refusal_text(
     ))
 }
 
+/// PURE (L368). Does the debt gate read this dispatch? Not when the lap it serves is open and held by `fanout`; when the dispatch
+/// names no open lap, not when the newest open row's holder is `fanout`. Every other case reads it as before.
+fn debt_gate_applies(served: Option<&crate::lap_holders::LapState>, newest_holder: Option<&str>) -> bool {
+    match served {
+        Some(crate::lap_holders::LapState::Open(Some(h))) => h != "fanout",
+        _ => newest_holder != Some("fanout"),
+    }
+}
+
 /// PURE. Which silence a refused hand-back is in. See `out_of_turn_handback_message` for the why.
 fn handback_refusal_text(baton_at: Option<u64>, m: &LoopMarks, lap: &str) -> String {
     let base = "refused: OUT OF TURN — a lap is open and the panes are not the holder (the attempt \
@@ -590,8 +599,13 @@ impl ConsonanceMcp {
         // to a correct fan-out. It cannot wedge the loop: the chair holds the baton here, and the
         // ring the row-gate wants is the inject that created the debt, so the printed row is legal
         // the moment it is read.
-        if let Some(msg) = self.owed_handback_refusal() {
-            return Ok(CallToolResult::success(vec![Content::text(msg)]));
+        // L368: NOT UNDER `fanout`. A fanned-out lap is held by the chair and the panes at once, so no hand-back on it is owed and
+        // undeliverable, and an early finisher on it must not freeze the chair's remaining dispatches (`debt_gate_applies`).
+        let served = lap.as_ref().and_then(|(l, _)| crate::chain_lap_state(l));
+        if debt_gate_applies(served.as_ref(), crate::chain_state().holder.as_deref()) {
+            if let Some(msg) = self.owed_handback_refusal() {
+                return Ok(CallToolResult::success(vec![Content::text(msg)]));
+            }
         }
         // THE SEAL GATE (P-SEAL-GATE, D068). After the station and debt gates and narrower than both, on the debt
         // gate's own precedent: it fires only on a dispatch that declares a key or names a sealed task's path. Off
@@ -1639,6 +1653,26 @@ mod tests {
                     "{verb} with holder {holder}: expected {}, got {allowed}", holder == want);
             }
         }
+    }
+
+    /// L368: under `fanout` both gated verbs pass: the chair's injects for the lap and the lander's call_librarian.
+    #[test]
+    fn under_fanout_chair_inject_and_call_librarian_both_pass() {
+        let f = ["fanout".to_string()];
+        assert!(ConsonanceMcp::station_allows("chair_inject", true, &f), "the chair dispatches N times on a fanout lap");
+        assert!(ConsonanceMcp::station_allows("call_librarian", true, &f), "the lander rings the librarian on it");
+        assert_eq!(ConsonanceMcp::required_station("call_chair"), None, "builders ring the chair through no station gate");
+    }
+
+    /// L368: the debt gate is silent under `fanout`, and reads every other holder as before.
+    #[test]
+    fn the_debt_gate_is_silent_under_fanout() {
+        use crate::lap_holders::LapState;
+        assert!(!debt_gate_applies(Some(&LapState::Open(Some("fanout".into()))), Some("panes")), "the served lap is fanout");
+        assert!(!debt_gate_applies(None, Some("fanout")), "no lap named, the newest open row is fanout");
+        assert!(debt_gate_applies(Some(&LapState::Open(Some("panes".into()))), Some("fanout")), "the served lap is the panes': read it");
+        assert!(debt_gate_applies(None, Some("panes")), "and every case without fanout reads it, as before");
+        assert!(debt_gate_applies(Some(&LapState::Unknown), None));
     }
 
     /// BAR 4, AND IT IS THE ONE THAT DECIDES WHETHER THE FIRST FREESTYLE NIGHT LOOKS BROKEN.

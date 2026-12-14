@@ -33,6 +33,7 @@ mod harvest_guard;  // the capture watcher's recovery + liveness policy; one mut
 mod sync_launch;  // pull-verify-then-start, and the retire rule for a second machine (C, L052)
 mod pane_exit;  // a pane's claude process ending by itself: shown, recorded, a fixed seat reopened ONCE (A, D143)
 mod close_small;  // "Compact warm seats" (was "Close for the night"): the click's check, the ask, the compaction read from the transcript (B, L212)
+mod retire;  // L368 piece 2: the retire marker, read at a spawn before the resume decision; a builder's hand-back writes it (O)
 mod cut_at_handback;  // a listed builder pane cut at its hand-back, or before its dispatch when cold and large; the key is empty by default (B, L218)
 mod priority;  // High class and no EcoQoS for this process and its WebView2 children, set at startup and kept (A, D338)
 mod native_door;  // ONE seat's rings posted into its own inbox pipe instead of pasted, the paste kept as the fallback (B, D694)
@@ -4278,8 +4279,12 @@ fn prepare_sibling_dir() -> Result<String, String> {
     let id = Uuid::new_v4().to_string();
     let dir = instances_root().join(format!("sibling-{}", &id[..8]));
     fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-    // Q2: a new sibling is a builder folder; its first brief takes the floor as its resumes do
-    let brief = builder_floor_for(&dir.to_string_lossy(), assemble_intake());
+    // L368 piece 1: a new builder wakes on the builder core when there is one (the floor keys on the full brief's headers, so the core
+    // skips it). Q2: a new sibling is a builder folder; its first brief takes the floor as its resumes do
+    let brief = match seat_core("builder") {
+        Some(core) => core_brief("builder", &core),
+        None => builder_floor_for(&dir.to_string_lossy(), assemble_intake()),
+    };
     fs::write(dir.join("CLAUDE.md"), format!("{}{}", shelf_stamp(), brief)).map_err(|e| e.to_string())?;   // W1 (a)
     dir.to_str().map(|s| s.to_string()).ok_or_else(|| "bad sibling path".into())
 }
@@ -4392,6 +4397,314 @@ fn room_brief_at(name: &str) -> Result<(PathBuf, String), String> {
     fs::read_to_string(&disk)
         .map(|t| (disk.clone(), t))
         .map_err(|e| format!("brief {name} not found at {}: {e}", disk.display()))
+}
+
+// ---- L368 piece 1 (C): THE CORE INTAKE. Every seat's CLAUDE.md is its core plus a short by-path block, in place of today's assembly.
+//
+// His words (exo_memory/loop/plan_one_lap_cores_sessions_2026-12-14.md :6, :8): "so we get rid of the long transcript fk it, it is
+// storage, and who you are isnt storage." The switch is in the five CALLERS (main_intake, third_place_intake, librarian_intake,
+// intake_with_map, prepare_sibling_dir), each an early return before its light branch; `assemble_intake_for` is not touched, because
+// source-text tests split its body. A core that is missing, empty or whitespace-only is None, and None is today's assembly byte for
+// byte, with one board row saying so. `"intake": "full"` in ~/.consonance.json is the kill switch: every seat wakes on today's bytes.
+
+/// Which intake the seats wake on. Absent, unreadable, not JSON, or any value but "full": the core.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum IntakeMode {
+    Core,
+    Full,
+}
+/// The ONE reader for the switch: `retire::enabled` calls it too (L368 landing). Read past a BOM, as the retire's own reader did.
+fn intake_mode_from(raw: &str) -> IntakeMode {
+    let v = serde_json::from_str::<serde_json::Value>(raw.trim_start_matches('\u{feff}')).ok();
+    match v.as_ref().and_then(|v| v.get("intake")).and_then(|x| x.as_str()) {
+        Some(s) if s.trim().eq_ignore_ascii_case("full") => IntakeMode::Full,
+        _ => IntakeMode::Core,
+    }
+}
+// Under `cargo test` the live ~/.consonance.json and the real cores are NOT read (as `intake_light`): a row sets the mode and the
+// fixture core it means. With no fixture every seat has no core, so every other row reads today's intake.
+#[cfg(test)]
+thread_local! {
+    static TEST_INTAKE_MODE: std::cell::Cell<IntakeMode> = const { std::cell::Cell::new(IntakeMode::Core) };
+    static TEST_CORES: std::cell::RefCell<std::collections::HashMap<String, String>> = std::cell::RefCell::new(std::collections::HashMap::new());
+}
+fn intake_mode() -> IntakeMode {
+    #[cfg(test)]
+    {
+        TEST_INTAKE_MODE.with(|m| m.get())
+    }
+    #[cfg(not(test))]
+    {
+        intake_mode_from(&fs::read_to_string(config_path()).unwrap_or_default())
+    }
+}
+
+/// Where each seat's core lives (seam 1↔5): `brief/core/<seat>.md`, found by `room_brief_at`'s three tiers (the editable copy, the
+/// bundled resource that `tauri.conf.json`'s `brief/core/*.md` line ships, the repo), and the librarian's in the repo at
+/// `exo_memory/librarian/core.md`, which the librarian alone writes. Any other seat has no core.
+fn seat_core_name(seat: &str) -> Option<&'static str> {
+    match seat {
+        "main" => Some("core/main.md"),
+        "third_place" => Some("core/third_place.md"),
+        "builder" => Some("core/builder.md"),
+        _ => None,
+    }
+}
+fn seat_core_raw(seat: &str) -> Option<String> {
+    #[cfg(test)]
+    {
+        TEST_CORES.with(|c| c.borrow().get(seat).cloned())
+    }
+    #[cfg(not(test))]
+    {
+        if seat == "librarian" {
+            return fs::read_to_string(repo_root()?.join("exo_memory").join("librarian").join("core.md")).ok();
+        }
+        room_brief_at(seat_core_name(seat)?).ok().map(|(_, t)| t)
+    }
+}
+
+/// The core, or None when the switch is `full` or the core is missing, empty or whitespace-only. Quiet: `seat_core` is the one that
+/// says so on the board.
+fn seat_core_quiet(seat: &str) -> Option<String> {
+    if intake_mode() == IntakeMode::Full {
+        return None;
+    }
+    seat_core_raw(seat).filter(|t| !t.trim().is_empty())
+}
+
+/// THE CORE A SEAT WAKES ON, or None for today's intake. A None under the core switch posts one row (the log, and the board through
+/// the handle set at setup, as `inject_to_pane`'s paste row does), so a seat that fell back is never read as one that woke small.
+fn seat_core(seat: &str) -> Option<String> {
+    let core = seat_core_quiet(seat);
+    if core.is_none() && intake_mode() == IntakeMode::Core {
+        let row = format!(
+            "CORE INTAKE FALLBACK -> {seat}: no core (missing, empty or whitespace-only), so this seat wakes on the full intake"
+        );
+        plog(&row);
+        if let Some(app) = SHUTDOWN_APP.get() {
+            chair_audit(app, row);
+        }
+    }
+    core
+}
+
+/// The short by-path block under a core: where the rest is, one Read away. Each brief is named by the path it resolves to, or said
+/// missing; never a body. It carries no `Built ` line and no `YOUR OWN MAP` (the stamp test and the map-carry audits count them).
+fn core_by_path_block(seat: &str) -> String {
+    let briefs: &[&str] = match seat {
+        "librarian" => &["LIBRARIAN.md"],
+        "third_place" => &["THIRD_PLACE.md"],
+        "main" => &["BUILDING.md", "COMMITTEE.md"],
+        _ => &["COMMITTEE.md", "BUILDING.md"],
+    };
+    let mut s = String::from(
+        "\n\n---\n\n# By path, not carried\n\nThis seat woke on its core. The rest is one Read away: open it when a job needs it, \
+         and never claim or deny what is in it without opening it.\n\n",
+    );
+    s.push_str(&format!("- The room: `{}` (the librarian holds it).\n", room_master_path().display()));
+    for b in briefs {
+        match room_brief_at(b) {
+            Ok((p, _)) => s.push_str(&format!("- {b} in full: `{}`\n", p.display())),
+            Err(e) => s.push_str(&format!("- {b}: not found ({e})\n")),
+        }
+    }
+    s.push_str(&format!("- The cards: `{}`\n", cards_dir().display()));
+    s
+}
+
+/// A seat's whole intake on the core path: the core, then the by-path block. The stamp is the caller's, first, as on today's path.
+fn core_brief(seat: &str, core: &str) -> String {
+    format!("{}{}", core.trim_end(), core_by_path_block(seat))
+}
+
+/// L368 piece 1's rows (plan :32-36): a core present, a core absent, and the kill switch, on every seat's intake, against fixture cores.
+#[cfg(test)]
+mod l368_core_intake_tests {
+    use super::*;
+    const CORE: &str = "# A fixture core\n\nThe verbs, who it rings, the hand-back contract.\n";
+    const BOOT_HEADER: &str = "# BOOT — the room you wake into";
+
+    /// Sets this thread's mode and fixture cores; puts both back (core, none) on drop, even when an assertion fails.
+    struct Cores;
+    impl Cores {
+        fn set(mode: IntakeMode, cores: &[(&str, &str)]) -> Self {
+            TEST_INTAKE_MODE.with(|m| m.set(mode));
+            TEST_CORES.with(|c| {
+                let mut c = c.borrow_mut();
+                c.clear();
+                for (k, v) in cores {
+                    c.insert(k.to_string(), v.to_string());
+                }
+            });
+            Cores
+        }
+    }
+    impl Drop for Cores {
+        fn drop(&mut self) {
+            TEST_INTAKE_MODE.with(|m| m.set(IntakeMode::Core));
+            TEST_CORES.with(|c| c.borrow_mut().clear());
+        }
+    }
+
+    fn seats() -> Vec<(&'static str, String)> {
+        vec![
+            ("main", main_intake()),
+            ("third_place", third_place_intake().expect("the Third Place's intake")),
+            ("librarian", librarian_intake().expect("the librarian's intake")),
+        ]
+    }
+
+    #[test]
+    fn the_switch_reads_full_only_when_it_says_full() {
+        for raw in ["", "not json", "{}", r#"{"intake":"core"}"#, r#"{"intake":"fulll"}"#, r#"{"intake":1}"#] {
+            assert_eq!(intake_mode_from(raw), IntakeMode::Core, "{raw:?} is not the kill switch");
+        }
+        for raw in [r#"{"intake":"full"}"#, r#"{"intake":" Full "}"#] {
+            assert_eq!(intake_mode_from(raw), IntakeMode::Full, "{raw:?} is the kill switch");
+        }
+    }
+
+    #[test]
+    fn a_missing_empty_or_blank_core_is_none_and_full_hides_a_real_one() {
+        let _c = Cores::set(IntakeMode::Core, &[("main", ""), ("third_place", " \n\t\n")]);
+        assert!(seat_core("main").is_none(), "an empty core was taken");
+        assert!(seat_core("third_place").is_none(), "a whitespace-only core was taken");
+        assert!(seat_core("librarian").is_none(), "a missing core was taken");
+        drop(_c);
+        let _c = Cores::set(IntakeMode::Core, &[("main", CORE)]);
+        assert_eq!(seat_core("main").as_deref(), Some(CORE));
+        drop(_c);
+        let _c = Cores::set(IntakeMode::Full, &[("main", CORE)]);
+        assert!(seat_core("main").is_none(), "the kill switch let a core through");
+    }
+
+    #[test]
+    fn the_cores_live_where_seam_1_5_says() {
+        assert_eq!(seat_core_name("main"), Some("core/main.md"));
+        assert_eq!(seat_core_name("third_place"), Some("core/third_place.md"));
+        assert_eq!(seat_core_name("builder"), Some("core/builder.md"));
+        assert_eq!(seat_core_name("librarian"), None, "the librarian's core is read from the repo, not from brief/core");
+        assert_eq!(seat_core_name("human"), None);
+    }
+
+    #[test]
+    fn a_seat_with_a_core_opens_on_stamp_and_core_under_12_kb_with_no_boot() {
+        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _c = Cores::set(IntakeMode::Core, &[("main", CORE), ("third_place", CORE), ("librarian", CORE)]);
+        let head = format!("{}{}", shelf_stamp(), CORE.trim_end());
+        for (seat, i) in seats() {
+            assert!(i.starts_with(&head), "{seat}: the intake does not open on the stamp and the core");
+            assert!(i.len() < 12 * 1024, "{seat}: {} B is not under 12 KB", i.len());
+            assert!(!i.contains(BOOT_HEADER), "{seat}: the BOOT body rides");
+            assert!(i.contains("# By path, not carried"), "{seat}: the by-path block is missing");
+            assert!(!i.contains("YOUR OWN MAP"), "{seat}: a map body heading rides");
+            assert_eq!(i.matches("Built ").count(), shelf_stamp().matches("Built ").count(), "{seat}: a second Built line");
+        }
+    }
+
+    #[test]
+    fn no_core_and_the_kill_switch_are_byte_identical_to_today() {
+        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let today = {
+            let _c = Cores::set(IntakeMode::Full, &[]);
+            seats()
+        };
+        for cores in [&[][..], &[("main", "  \n"), ("third_place", ""), ("librarian", "\n")][..]] {
+            let _c = Cores::set(IntakeMode::Core, cores);
+            assert_eq!(seats(), today, "core None is not today's bytes ({cores:?})");
+        }
+        let _c = Cores::set(IntakeMode::Full, &[("main", CORE), ("third_place", CORE), ("librarian", CORE)]);
+        assert_eq!(seats(), today, "the kill switch is not today's bytes");
+    }
+
+    #[test]
+    fn the_core_path_keeps_the_refusal_when_the_brief_is_missing() {
+        // The refusal reads LIBRARIAN.md and THIRD_PLACE.md through room_brief; the bodies show the check comes before the core.
+        let src = std::fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        // The needles are split so this row's own text is never the first match.
+        for (f, brief) in [(concat!("fn librarian_", "intake()"), concat!("room_brief(\"LIBRARIAN", ".md\").ok()?;")), (concat!("fn third_place_", "intake()"), concat!("room_brief(\"THIRD_PLACE", ".md\").ok()?;"))] {
+            let body = src.split(f).nth(1).expect("intake moved").split("\nfn ").next().unwrap();
+            let check = body.find(brief).unwrap_or_else(|| panic!("{f} no longer checks its brief"));
+            let ret = body.find(concat!("core_", "brief(")).unwrap_or_else(|| panic!("{f} has no core path"));
+            assert!(check < ret, "{f} returns its core before it checks its brief");
+        }
+    }
+
+    /// A builder folder under a scratch instances root, with a capture on disk for its pane.
+    fn builder_room(tag: &str) -> (DirsGuard<'static>, crate::test_scratch::Scratch, String) {
+        let g = DirsGuard::take();
+        let root = crate::test_scratch::root().join(format!("l368-{tag}-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        let s = crate::test_scratch::Scratch::owning(root.clone());
+        let (instances, data) = (root.join("instances"), root.join("data"));
+        fs::create_dir_all(&instances).unwrap();
+        fs::create_dir_all(&data).unwrap();
+        *DIRS.lock().unwrap() = Some(Dirs {
+            room: root.join("BOOT.md").display().to_string(),
+            instances: instances.display().to_string(),
+            data: data.display().to_string(),
+        });
+        let cwd = instances.join(format!("sibling-l368{tag}"));
+        fs::create_dir_all(&cwd).unwrap();
+        (g, s, cwd.display().to_string())
+    }
+
+    #[test]
+    fn a_builder_folder_wakes_on_the_builder_core_and_no_core_is_today() {
+        let (_g, _s, cwd) = builder_room("map");
+        let today = {
+            let _c = Cores::set(IntakeMode::Full, &[]);
+            intake_with_map("PANE-L368", &cwd)
+        };
+        assert!(!today.is_empty(), "the fixture builder is unbriefed, so the comparison proves nothing");
+        {
+            let _c = Cores::set(IntakeMode::Core, &[]);
+            assert_eq!(intake_with_map("PANE-L368", &cwd), today, "no builder core is not today's bytes");
+        }
+        let _c = Cores::set(IntakeMode::Core, &[("builder", CORE)]);
+        let i = intake_with_map("PANE-L368", &cwd);
+        assert!(i.starts_with(&format!("{}{}", shelf_stamp(), CORE.trim_end())), "the builder does not open on the stamp and its core");
+        assert!(i.contains("# By path, not carried"), "the by-path block is missing");
+        assert!(i.contains("# Your map: "), "the builder lost its map section");
+        assert!(!i.contains("# THE DECK"), "the full brief rides beside the core");
+        assert!(i.len() < 12 * 1024, "{} B is not under 12 KB", i.len());
+    }
+
+    #[test]
+    fn a_builder_on_its_core_gets_no_capture_on_a_warm_restore() {
+        let (_g, _s, cwd) = builder_room("warm");
+        let pane = "PANE-L368-WARM";
+        fs::write(capture_text_path(pane), "❯ the exchange that must not ride\n\nthe reply\n").unwrap();
+        let target = PathBuf::from(&cwd).join("CLAUDE.md");
+        {
+            let _c = Cores::set(IntakeMode::Core, &[]);
+            assert!(warm_resume_brief(pane, &cwd), "the control wrote no brief");
+            assert!(fs::read_to_string(&target).unwrap().contains("PRIOR CONVERSATION"), "the control has no capture, so the row below proves nothing");
+        }
+        let _c = Cores::set(IntakeMode::Core, &[("builder", CORE)]);
+        assert!(warm_resume_brief(pane, &cwd), "the core path wrote no brief");
+        let i = fs::read_to_string(&target).unwrap();
+        assert!(!i.contains("PRIOR CONVERSATION") && !i.contains("the exchange that must not ride"), "the capture rides on the core path");
+        assert!(i.starts_with(&format!("{}{}", shelf_stamp(), CORE.trim_end())), "the warm brief is not the core");
+    }
+
+    #[test]
+    fn every_core_in_the_repo_is_bundled() {
+        let conf: serde_json::Value = serde_json::from_str(&std::fs::read_to_string("tauri.conf.json").expect("tauri.conf.json")).expect("json");
+        let res = conf["bundle"]["resources"].as_object().expect("bundle.resources is a map");
+        let mut found = 0;
+        for e in fs::read_dir("brief/core").expect("brief/core exists, so its resource line never fails the build").flatten() {
+            let name = e.file_name().to_string_lossy().to_string();
+            if !name.ends_with(".md") {
+                continue;
+            }
+            found += 1;
+            let covered = res.iter().any(|(k, v)| (k == &format!("brief/core/{name}") && v == &format!("core/{name}")) || (k == "brief/core/*.md" && v == "core/"));
+            assert!(covered, "brief/core/{name} has no resource line: an installed build would have no such core");
+        }
+        assert!(found > 0, "brief/core holds no .md, and a glob that matches nothing fails the build");
+    }
 }
 
 fn prepare_room_dir(name: Option<String>) -> Result<String, String> {
@@ -7207,8 +7520,13 @@ fn intake_with_map(pane: &str, cwd: &str) -> String {
     };
     // L294: the map's body no longer rides (below), so it reserves nothing: 0 asked and no newest entry.
     // D585: the code maps of the repositories this pane's newest packet names ride ahead of the deck
+    // L368 piece 1: a builder folder wakes on the builder core when there is one; this is both builder writers (`resumed_intake` and
+    // `warm_resume_brief`). The core path carries no repo maps: the core and its by-path block are the brief.
+    let core = if !is_fresh_cwd(cwd) && is_builder_dir_name(cwd) { seat_core("builder") } else { None };
     let mut brief = if is_fresh_cwd(cwd) {
         String::new()
+    } else if let Some(c) = core.as_deref() {
+        core_brief("builder", c)
     } else {
         let (repo_maps, repo_notes) = packet_maps_for(pane);
         assemble_intake_for(0, None, &repo_maps, &repo_notes).0
@@ -7235,7 +7553,8 @@ fn intake_with_map(pane: &str, cwd: &str) -> String {
         }
     }
     // Q2 / L223: a builder folder's brief loses the three pieces for their lines, after every allowance above was taken from the whole
-    let mut brief = builder_floor_for(cwd, brief);
+    // L368 piece 1: not on the core path, because the floor keys on the full brief's headers (plan :28)
+    let mut brief = if core.is_some() { brief } else { builder_floor_for(cwd, brief) };
     // W1 (a): the stamp, first, on a briefed pane only. A fresh pane's brief is empty by design and `resumed_intake` removes
     // its CLAUDE.md when it is, so an unconditional stamp would brief every fresh pane (the spec's second reader, :621).
     if !brief.is_empty() {
@@ -7294,6 +7613,11 @@ fn write_intake(cwd: &str, brief: &str) -> bool {
 fn warm_resume_brief(pane: &str, cwd: &str) -> bool {
     if !is_managed_cwd(cwd) {
         return false;
+    }
+    // L368 piece 1: a builder on its core gets no capture append; its core and by-path block are the whole brief (plan :29). Seam 1↔2:
+    // piece 2 owns whether this runs at all (the resume decision and the rename); this only decides what it writes.
+    if !is_fresh_cwd(cwd) && is_builder_dir_name(cwd) && seat_core_quiet("builder").is_some() {
+        return write_intake(cwd, &intake_with_map(pane, cwd));
     }
     let transcript = match fs::read_to_string(capture_text_path(pane)) {
         Ok(t) if !t.trim().is_empty() => t,
@@ -7440,6 +7764,25 @@ fn pane_jsonl(pane: &str, cwd: &str) -> PathBuf {
         .join("projects")
         .join(encode_cwd(cwd))
         .join(format!("{pane}.jsonl"))
+}
+
+/// L368 piece 2: the retire marker, read at a spawn before the resume decision (`retire.rs`). On a marker the seat's transcript goes
+/// to the attic, so the `exists()` its caller reads next is false and the spawn is fresh on the same id. Returns whether it retired.
+/// A failed move is a row and a resume: the seat wakes as it would have, never blank by accident.
+fn retire_on_spawn(pane: &str, cwd: &str) -> bool {
+    // milliseconds: two retirements of one seat in one second must not share an attic name (a rename onto it would replace it)
+    let stamp = chrono::Local::now().format("%Y%m%d-%H%M%S-%3f").to_string();
+    match retire::on_spawn(&data_dir(), Path::new(&home()), &encode_cwd(cwd), pane, &stamp) {
+        retire::OnSpawn::Kept => false,
+        retire::OnSpawn::Retired(to) => {
+            plog(&format!("retire pane={pane} -> fresh on the same id; transcript {}", to.map(|p| p.display().to_string()).unwrap_or_else(|| "none on disk".into())));
+            true
+        }
+        retire::OnSpawn::MoveFailed(e) => {
+            plog(&format!("retire pane={pane} FAILED to move its transcript aside ({e}) -> it resumes"));
+            false
+        }
+    }
 }
 
 /// What `ensure_resume_cwd` found, when it let the resume through.
@@ -7696,6 +8039,8 @@ mod where_a_seat_lives_tests {
     }
 
     /// **THE ORDERING TRAP.** The rename to `.jsonl.orphaned` is what makes a resume impossible —
+    /// (L368: a pane retired at a task boundary is set aside BEFORE the plan on purpose, by `retire_on_spawn`, to the attic, not
+    /// by this rename; `retire_wiring_tests` pins that path. This trap is about a pane that should have resumed.)
     /// it is the reason the 07-11 decision survived two vendor minors unexamined. It is still
     /// needed on the fallback, so it has to come SECOND.
     #[test]
@@ -8093,6 +8438,9 @@ fn resume_pane(
     // conversation a second time at a worse fidelity — the stacking that put 8-9 copies of one
     // exchange into a 204k `CLAUDE.md` is exactly this shape. A seat that genuinely remembers must
     // not also be handed a summary of what it remembers.
+    // L368 piece 2: a retired pane's transcript goes to the attic BEFORE the plan, so the plan reads Fresh and the fallback below
+    // has nothing to rename. Same id, so the same letter.
+    retire_on_spawn(&pane, &cwd);
     let jsonl = pane_jsonl(&pane, &cwd);
     let plan = plan_resume(&jsonl);
     // a fresh pane keeps stock permissions across restarts too — resuming must not quietly
@@ -8100,6 +8448,8 @@ fn resume_pane(
     let skip_perms = !is_fresh_cwd(&cwd);
     // The fallback, and the ONLY writer of the orphan rename. It runs after a refusal, never
     // before an attempt: that rename is what makes a resume impossible, so it has to come second.
+    // (L368: a RETIRED pane is the one deliberate exception, and it does not pass through here: `retire_on_spawn` above moves
+    // its transcript to the attic, timestamped, before the plan is read, so it is a fresh start by decision, not a lost resume.)
     let fresh = |app: AppHandle| -> Result<PtySession, String> {
         let warmed = warm_resume_brief(&pane, &cwd);
         let jsonl_existed = jsonl.exists();
@@ -8453,6 +8803,10 @@ fn chair_with_him_block(master: &Path) -> String {
 }
 
 fn main_intake() -> String {
+    // L368 piece 1: the chair's core, before anything else is built
+    if let Some(core) = seat_core("main") {
+        return format!("{}{}", shelf_stamp(), core_brief("main", &core));
+    }
     // Hand the SITUATION as trace, not an identity assertion (per the desktop instance's catch:
     // a line that tells you who you are is museum-drift; hand a tool/trace, leave the rest to be run).
     let mut s = shelf_stamp();   // W1 (a)
@@ -8719,6 +9073,10 @@ fn third_place_shelf(used: usize) -> String {
 
 fn third_place_intake() -> Option<String> {
     let brief = room_brief("THIRD_PLACE.md").ok()?;
+    // L368 piece 1: its core, after the brief's check, so a Third Place with no THIRD_PLACE.md is still refused (plan :31)
+    if let Some(core) = seat_core("third_place") {
+        return Some(format!("{}{}", shelf_stamp(), core_brief("third_place", &core)));
+    }
     let mut s = shelf_stamp();   // W1 (a)
     s.push_str("# The Third Place\n\n");
     s.push_str(&brief);
@@ -11185,6 +11543,11 @@ mod intake_light_tests {
 /// the whole design exists to avoid -- and a silent fallback would produce exactly that while
 /// looking like success.
 fn librarian_intake() -> Option<String> {
+    // L368 piece 1: its core, before the light branch; LIBRARIAN.md must still exist, or the seat is refused as before (plan :31)
+    if let Some(core) = seat_core("librarian") {
+        room_brief("LIBRARIAN.md").ok()?;
+        return Some(format!("{}{}", shelf_stamp(), core_brief("librarian", &core)));
+    }
     let mut s = librarian_intake_head()?;
     // D277 part 6: the light shelf is a fixed set, not a walk filled to the cap (`librarian_shelf_light`). Strict is untouched below.
     if intake_light() {
@@ -11329,6 +11692,8 @@ fn spawn_third_place(
         append_synced_tail(&mut intake, THIRD_PLACE_SID);
     }
     let _ = fs::write(PathBuf::from(&cwd).join("CLAUDE.md"), intake);
+    // L368 piece 2: a retired seat wakes fresh on its fixed id; its thread goes to the attic (`retire_on_spawn`)
+    retire_on_spawn(THIRD_PLACE_SID, &cwd);
     let resume = transcript.exists();
     let session = spawn_claude_pane(app.clone(), THIRD_PLACE_SID.to_string(), cwd.clone(), resume, true)?;
     start_tailer(app, THIRD_PLACE_SID.to_string(), cwd.clone(), cost.0.clone(), board.0.clone());
@@ -11371,6 +11736,7 @@ fn spawn_librarian(
         append_synced_tail(&mut intake, LIBRARIAN_SID);
     }
     let _ = fs::write(PathBuf::from(&cwd).join("CLAUDE.md"), intake);
+    retire_on_spawn(LIBRARIAN_SID, &cwd); // L368 piece 2, as in spawn_third_place
     let resume = transcript.exists();
     let session = spawn_claude_pane(app.clone(), LIBRARIAN_SID.to_string(), cwd.clone(), resume, true)?;
     start_tailer(app, LIBRARIAN_SID.to_string(), cwd.clone(), cost.0.clone(), board.0.clone());
@@ -11428,6 +11794,7 @@ fn spawn_main(
     }
     // the room is refreshed into CLAUDE.md each launch; --resume continues the same conversation
     let _ = fs::write(PathBuf::from(&cwd).join("CLAUDE.md"), intake);
+    retire_on_spawn(MAIN_SID, &cwd); // L368 piece 2, as in spawn_third_place
     let resume = transcript.exists(); // first wake = new session; thereafter = resume the same one
     let session = spawn_claude_pane(app.clone(), MAIN_SID.to_string(), cwd.clone(), resume, true)?;
     start_tailer(app, MAIN_SID.to_string(), cwd.clone(), cost.0.clone(), board.0.clone());
@@ -17503,6 +17870,105 @@ fn cut_at_handback_after_ring(app: &AppHandle, letter: &str, text: &str) {
     });
 }
 
+/// L368 piece 2: a builder's hand-back ring retires it (plan :47, :50). Called after a delivered ring in both ring executors. A
+/// hand-back is told from a question by the L218 cut's own rule (`retire::is_handback_ring` is `cut_at_handback::at_ring`). Returns
+/// true when the ring retired the pane, and the caller then skips the L218 cut: retire wins (the session is ending anyway).
+///
+/// The marker is written at once, so a pane whose app closes before its turn ends still wakes fresh. Then, on its own thread, the
+/// ringing turn is waited out exactly as the cut waits for it, with the pane's deliveries held in the cut's own `pending_cuts` (a
+/// dispatch never lands in a session being retired), and the pane is started fresh on its own id (`retire_respawn`). A turn that
+/// never ends, or a later turn that begins first, withdraws the marker, with a row. The fixed seats are never retired here: they
+/// retire at lap close and at the end of the sitting (the librarian rings `call_chair` too). Off under `"intake": "full"`.
+fn retire_after_ring(app: &AppHandle, letter: &str, text: &str) -> bool {
+    const HOW: &str = "retire at hand-back";
+    if !retire::enabled(fs::read_to_string(config_path()).ok().as_deref()) || !retire::is_handback_ring(text) {
+        return false;
+    }
+    let Some(pane) = read_letters().into_iter().find(|(_, l)| l.eq_ignore_ascii_case(letter)).map(|(p, _)| p) else {
+        return false;
+    };
+    if fixed_seat_cwd(&pane).is_some() {
+        return false;
+    }
+    let Some(cwd) = read_kept().into_iter().find(|k| k.pane == pane).map(|k| k.cwd).filter(|c| !c.trim().is_empty()) else {
+        chair_audit(app, format!("{HOW} -> {letter}: left alone: no kept record, so no folder to wake it fresh in"));
+        return false;
+    };
+    if let Err(e) = retire::mark(&data_dir(), &pane, &format!("{HOW} -> {letter}")) {
+        chair_audit(app, format!("{HOW} -> {letter}: the marker could not be written ({e}); left to the cut"));
+        return false;
+    }
+    let ring_ms = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
+    let Some(gen) = pending_cuts().lock().ok().and_then(|mut p| p.begin(&pane, ring_ms)) else {
+        chair_audit(app, format!("{HOW} -> {letter}: a cut for it is already being sent; the marker stands, so its next wake is fresh"));
+        return true;
+    };
+    let a = app.clone();
+    let letter = letter.to_string();
+    std::thread::spawn(move || {
+        let current = || pending_cuts().lock().map(|p| p.is_current(&pane, gen)).unwrap_or(false);
+        let start = Instant::now();
+        let decided = loop {
+            if !current() {
+                return; // a newer hand-back took the pane over; its own thread reports
+            }
+            let tail = close_small_tail(&a, &pane);
+            let later = tail.as_deref().is_some_and(|t| cut_at_handback::later_turn_began(t, ring_ms));
+            let ended = pane_state(&a.state::<PaneEmus>(), &pane).0 == PaneGate::Ready;
+            match cut_at_handback::poll(ended, later, start.elapsed(), CUT_TURN_WAIT) {
+                cut_at_handback::Poll::Wait => std::thread::sleep(CLOSE_SMALL_POLL),
+                cut_at_handback::Poll::Drop(why) => break Err(why),
+                cut_at_handback::Poll::Go => break Ok(()),
+            }
+        };
+        let outcome = match decided {
+            Err(why) => {
+                retire::unmark(&data_dir(), &pane);
+                format!("left alone: {why}; the marker is withdrawn")
+            }
+            Ok(()) => {
+                if !pending_cuts().lock().map(|mut p| p.mark_sent(&pane, gen)).unwrap_or(false) {
+                    return; // taken over between the look and the respawn
+                }
+                match retire_respawn(&a, &pane, &cwd) {
+                    Ok(true) => "started fresh on its own id (same letter); its thread is in the attic".to_string(),
+                    Ok(false) => "its transcript could not be moved aside, so it RESUMED (see persist.log)".to_string(),
+                    Err(e) => format!("the respawn FAILED: {e} — ↻ on its pane retries it by hand"),
+                }
+            }
+        };
+        cut_release(&pane, gen);
+        chair_audit(&a, format!("{HOW} -> {letter}: {outcome}; anything held for it is delivered now"));
+    });
+    true
+}
+
+/// L368 piece 2: end a retired builder's session and start it on the SAME id in its own folder, so it keeps its letter (letters are
+/// keyed by pane id and never recycle). The reopen sequence `on_pane_exit` uses, with the retire in the middle: the old child leaves
+/// the map before it is killed (so its exit is not news), the marker moves its transcript to the attic, the intake is rewritten as
+/// a resumed seat's (`resumed_intake`: the room, with no screen baked in), and the new child goes in. Ok(false): the move failed and
+/// the seat resumed its own conversation instead.
+fn retire_respawn(app: &AppHandle, pane: &str, cwd: &str) -> Result<bool, String> {
+    harvest_guard::recover(reopening().lock()).insert(pane.to_string());
+    if let Some(mut old) = app.state::<Panes>().0.lock().unwrap().remove(pane) {
+        let _ = old.killer.kill();
+    }
+    std::thread::sleep(Duration::from_millis(500)); // the killed child lets go of its transcript before the move
+    let retired = retire_on_spawn(pane, cwd);
+    let _ = resumed_intake(pane, cwd);
+    let resume = pane_jsonl(pane, cwd).exists();
+    let spawned = spawn_claude_pane(app.clone(), pane.to_string(), cwd.to_string(), resume, !is_fresh_cwd(cwd));
+    let out = spawned.map(|session| {
+        app.state::<Inbox>().restart_wait(pane, Instant::now());
+        insert_pane(&app.state::<Panes>(), pane.to_string(), session);
+        new_session_for(pane);
+        let _ = app.emit("pane-reopened", pane);
+        retired
+    });
+    harvest_guard::recover(reopening().lock()).remove(pane);
+    out
+}
+
 /// Before the chair's dispatch to a listed pane that is cold and large (`chair_inject_exec`, before its gate). Returns None when the
 /// dispatch goes on as before; Some(the chair's reply) when it is held for the cut. The held dispatch is delivered after the cut, or
 /// after the wait for it ends unconfirmed: a pane is never left without its work because a cut failed.
@@ -18030,6 +18496,70 @@ fn librarian_call_exec(app: &AppHandle, text: &str) -> String {
     }
 }
 
+/// L368: WHAT A PANE'S `call_chair` DOES UNDER A FANOUT ROUND. `Deliver` the text now (the ring as before); `Held` (the reply to the
+/// pane: its hand-back is kept and MAIN is not woken); `Release` (the one ring that carries every letter's hand-back).
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum FanoutStep {
+    Deliver,
+    Held(String),
+    Release(String),
+}
+
+/// L368: COLLECT ONCE. A builder's HAND-BACK ring (`cut_at_handback::is_handback`) on a lap held by `fanout` whose `--to` names
+/// its letter (`lap_holders::fanout_round`) is kept in `store` (append-only jsonl) and not injected; when every letter of the round
+/// is in, the last ring carries them all to MAIN at once, so the hub takes one turn for the round, not one per builder. Anything
+/// else is delivered as before: a question, a letter the dispatch did not name, a fanout row with no `--to`, a ring after the
+/// round was released. A store that cannot be read or written DELIVERS (a pointer is never lost to the collect).
+fn fanout_collect_at(lap_path: &Path, store: &Path, letter: &str, text: &str, now: u64) -> FanoutStep {
+    if !cut_at_handback::is_handback(text) {
+        return FanoutStep::Deliver;
+    }
+    let read_rows = |p: &Path| -> Option<Vec<serde_json::Value>> {
+        match fs::read_to_string(p) {
+            Ok(t) => Some(t.lines().filter(|l| !l.trim().is_empty()).filter_map(|l| serde_json::from_str(l).ok()).collect()),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Some(Vec::new()),
+            Err(_) => None,
+        }
+    };
+    let Some(ledger) = read_rows(lap_path) else { return FanoutStep::Deliver };
+    let Some(round) = lap_holders::fanout_round(&ledger, letter) else { return FanoutStep::Deliver };
+    let Some(kept) = read_rows(store) else { return FanoutStep::Deliver };
+    let mine: Vec<&serde_json::Value> = kept.iter()
+        .filter(|r| r.get("lap").and_then(|v| v.as_str()) == Some(round.lap.as_str()) && r.get("round").and_then(|v| v.as_u64()) == Some(round.at))
+        .collect();
+    if mine.iter().any(|r| r.get("released").and_then(|v| v.as_bool()) == Some(true)) {
+        return FanoutStep::Deliver;
+    }
+    let have: Vec<String> = mine.iter().filter_map(|r| r.get("letter").and_then(|v| v.as_str()).map(|s| s.to_string())).collect();
+    let step = lap_holders::collect_step(&round.to, &have, letter);
+    let append = |row: serde_json::Value| -> bool {
+        fs::OpenOptions::new().create(true).append(true).open(store).and_then(|mut f| writeln!(f, "{row}")).is_ok()
+    };
+    let up = letter.to_ascii_uppercase();
+    if !append(serde_json::json!({ "lap": round.lap, "round": round.at, "letter": up, "text": text, "at": now })) {
+        return FanoutStep::Deliver;
+    }
+    match step {
+        lap_holders::Collect::Hold { have, of } => FanoutStep::Held(format!(
+            "collected, not delivered: {have} of {of} hand-backs are in for lap {} (fanout). MAIN is rung once, when all {of} are in; \
+             your pointer is kept in {}. Nothing more is owed from you on this round.",
+            round.lap, store.display()
+        )),
+        lap_holders::Collect::Release { of } => {
+            let mut parts = Vec::new();
+            for t in &round.to {
+                let newest = if t.eq_ignore_ascii_case(&up) { Some(text.to_string()) } else {
+                    mine.iter().rev().find(|r| r.get("letter").and_then(|v| v.as_str()).map_or(false, |x| x.eq_ignore_ascii_case(t)))
+                        .and_then(|r| r.get("text").and_then(|v| v.as_str()).map(|s| s.to_string()))
+                };
+                parts.push(format!("[pane:{t}] {}", newest.unwrap_or_else(|| "(no pointer kept)".to_string())));
+            }
+            let _ = append(serde_json::json!({ "lap": round.lap, "round": round.at, "released": true, "at": now }));
+            FanoutStep::Release(format!("fanout lap {}: all {of} hand-backs are in (collected once):\n{}", round.lap, parts.join("\n")))
+        }
+    }
+}
+
 /// L307 (O): A COMMITTEE PANE SPEAKING INTO MAIN, his workchain (2026-12-06 06:49). Row 4 of `ADDRESS_TABLE`, built as
 /// `pane_call_librarian_exec` is: no target, the destination drawn from the table by (seat, verb), and the provenance written by
 /// the system from the MOUNT LETTER (`[pane:O]`). A caller with no letter is refused, for the reason that function gives.
@@ -18056,6 +18586,27 @@ fn pane_call_chair_exec(app: &AppHandle, from: Option<&str>, text: &str) -> Stri
         chair_audit(app, format!("call_chair {letter} REFUSED — {out}"));
         return out;
     }
+    // L368: COLLECT ONCE under a fanout round (`fanout_collect_at`). A held hand-back has LANDED (it is kept, and the round counts
+    // it): a step that acts on a landed hand-back acts on the held arm too, not only after delivery.
+    let now = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
+    let ring = text; // the pane's own ring: the retire reads this, never the released round's joined text
+    let released;
+    let text = match fanout_collect_at(&data_dir().join("lap.jsonl"), &data_dir().join("fanout-collect.jsonl"), letter, text, now) {
+        FanoutStep::Deliver => text,
+        FanoutStep::Held(reply) => {
+            let mut p: String = text.chars().take(110).collect();
+            if text.chars().count() > 110 {
+                p.push('…');
+            }
+            chair_audit(app, format!("call_chair {letter} -> COLLECTED (fanout, MAIN not woken): \"{p}\""));
+            retire_after_ring(app, letter, ring); // L368 landing, B's seam 2<->3: a held hand-back has landed, so it retires too
+            return reply;
+        }
+        FanoutStep::Release(all) => {
+            released = all;
+            released.as_str()
+        }
+    };
     let msg = format!("[pane:{letter}] {text}");
     let msg = with_send_stamp(&msg, chrono::Utc::now());
     // Receipt taken BEFORE the write, as in the other two ring executors.
@@ -18077,6 +18628,7 @@ fn pane_call_chair_exec(app: &AppHandle, from: Option<&str>, text: &str) -> Stri
     match delivered {
         Ok(_) => {
             chair_audit(app, format!("call_chair {letter} -> Main [{receipt:?}]: \"{preview}\""));
+            retire_after_ring(app, letter, ring); // L368 piece 2: a builder's hand-back to the chair retires it (seam 2<->3)
             ring_reply("Main", receipt)
         }
         Err(e) => {
@@ -18163,7 +18715,10 @@ fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str) -> 
             // as the letter's hand-back. Change the shape and change the reader in the same commit.
             chair_audit(app, counted_ring_row(letter, &format!("{receipt:?}"), &preview));
             // L218: a listed builder pane over the dial is cut once this hand-back's turn ends (nothing at all with the key empty).
-            cut_at_handback_after_ring(app, letter, text);
+            // L368 piece 2: unless the hand-back retires it: retire wins over the cut (the session is ending anyway).
+            if !retire_after_ring(app, letter, text) {
+                cut_at_handback_after_ring(app, letter, text);
+            }
             ring_reply("the librarian", receipt)
         }
         Err(e) => {
@@ -24265,6 +24820,58 @@ mod address_table_tests {
     }
 }
 
+/// L368 (B): COLLECT ONCE, driven through `fanout_collect_at` with a temp ledger and store.
+#[cfg(test)]
+mod fanout_collect_tests {
+    use super::*;
+
+    fn dir(name: &str) -> PathBuf {
+        let d = std::env::temp_dir().join(format!("l368-fanout-{name}-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&d);
+        fs::create_dir_all(&d).unwrap();
+        d
+    }
+    const FAN: &str = r#"{"lap":"L368","stage":"chain","chain":"dispatched","holder":"fanout","to":["B","C"],"at":500}"#;
+    const HB_B: &str = "L368 piece (B): exo_memory/handback/p-b.md\nNEXT: chair collect";
+    const HB_C: &str = "L368 piece (C): exo_memory/handback/p-c.md\nNEXT: chair collect";
+
+    #[test]
+    fn two_builders_hand_back_main_is_rung_once_with_both() {
+        let d = dir("two");
+        let (lap, store) = (d.join("lap.jsonl"), d.join("collect.jsonl"));
+        fs::write(&lap, format!("{FAN}\n")).unwrap();
+        let first = fanout_collect_at(&lap, &store, "B", HB_B, 1);
+        assert!(matches!(first, FanoutStep::Held(ref m) if m.contains("1 of 2")), "B is held: {first:?}");
+        match fanout_collect_at(&lap, &store, "C", HB_C, 2) {
+            FanoutStep::Release(all) => assert!(all.contains("[pane:B] L368 piece (B)") && all.contains("[pane:C] L368 piece (C)"), "{all}"),
+            other => panic!("C completes the round and releases it: {other:?}"),
+        }
+        assert_eq!(fanout_collect_at(&lap, &store, "B", HB_B, 3), FanoutStep::Deliver, "a ring after the release is delivered as before");
+    }
+
+    #[test]
+    fn a_question_another_letter_or_no_fanout_is_delivered_as_before() {
+        let d = dir("deliver");
+        let (lap, store) = (d.join("lap.jsonl"), d.join("collect.jsonl"));
+        fs::write(&lap, format!("{FAN}\n")).unwrap();
+        assert_eq!(fanout_collect_at(&lap, &store, "B", "blocked: which file owns the gate?", 1), FanoutStep::Deliver, "a question");
+        assert_eq!(fanout_collect_at(&lap, &store, "E", HB_B, 1), FanoutStep::Deliver, "a letter the dispatch did not name");
+        fs::write(&lap, "{\"lap\":\"L368\",\"stage\":\"chain\",\"chain\":\"working\",\"holder\":\"panes\",\"at\":500}\n").unwrap();
+        assert_eq!(fanout_collect_at(&lap, &store, "B", HB_B, 1), FanoutStep::Deliver, "the panes' holder: as before");
+        assert!(!store.exists() || fs::read_to_string(&store).unwrap().is_empty(), "nothing was kept for a delivered ring");
+    }
+
+    #[test]
+    fn a_store_that_cannot_be_written_delivers() {
+        let d = dir("ro");
+        let lap = d.join("lap.jsonl");
+        fs::write(&lap, format!("{FAN}\n")).unwrap();
+        let store = d.join("is-a-dir");
+        fs::create_dir_all(&store).unwrap();
+        assert_eq!(fanout_collect_at(&lap, &store, "B", HB_B, 1), FanoutStep::Deliver, "a pointer is never lost to the collect");
+    }
+}
+
 /// L307 (O): HIS WORKCHAIN (2026-12-06 06:49, packet_room_native_fix "## Added 06:5x"): "starts at lib, then goes to orch, then to
 /// panes, THEN BACK TO ORCH IF more work within that lap ... only the real finished landings come back the lib". Panes ring the chair
 /// with `call_chair`; the landing rings the librarian with `call_librarian`. Four rows, from the chair's order.
@@ -24289,6 +24896,10 @@ mod workchain_row_tests {
         let exec = body("src/main.rs", "fn pane_call_chair_exec(", "\n}\n");
         assert!(exec.contains("address_row(\"committee\", \"call_chair\")"), "the destination is the table's");
         assert!(exec.contains("format!(\"[pane:{letter}] {text}\")"), "the system names the pane, as call_librarian does");
+        // AMENDED L368 (B), by name: under a fanout round a hand-back is collected before anything renders into MAIN, so the collect
+        // must sit before the idle gate and the inject (a held ring that still rendered would wake MAIN N times).
+        let (c, g) = (exec.find("fanout_collect_at(").expect("the executor collects under fanout"), exec.find("gate_or_queue(").expect("the idle gate"));
+        assert!(c < g, "collect before the gate, so a held ring never renders");
         let src = fs::read_to_string("src/main.rs").unwrap().replace("\r\n", "\n");
         assert!(src.contains("mcp::ChairCmd::PaneCallChair { from, text, reply } => {"), "the actuator dispatches it");
     }
@@ -24309,6 +24920,8 @@ mod workchain_row_tests {
         // The chain chip (ui/chain-indicator.js RE_RING `^call_chair -> Main \[`) reads the unlettered row as the librarian's; the
         // pane's audit row names its letter, so it is never read as LIB.
         assert!(exec.contains("format!(\"call_chair {letter} -> Main [{receipt:?}]"), "the pane's audit row names its letter");
+        // AMENDED L368 (B), by name: the held arm's audit row names the letter too, and is not the chip's `call_chair -> Main [` shape.
+        assert!(exec.contains("format!(\"call_chair {letter} -> COLLECTED"), "a collected ring's row names its letter");
     }
 
     /// Row 3: the librarian's call_chair still works: same gate, same executor, same "[librarian:LIB]" provenance, same audit row.
@@ -30699,5 +31312,97 @@ mod pane_build_dir_tests {
         let spawn = &spawn[..spawn.find("\n}\n").unwrap()];
         assert!(spawn.contains("    if std::env::var_os(\"NODE_PATH\").is_none() {\n        if let Some(dir) = shared_tools_dir(scratch.as_deref()) {\n            cmd.env(\"NODE_PATH\", &dir);"), "every seat, guarded by an existing NODE_PATH");
         assert_eq!(spawn.matches("NODE_PATH").count(), 2, "set in one place only (the guard, the env)");
+    }
+}
+
+/// L368 piece 2 (O): the retire marker's wiring. The marker's own behaviour (moved aside, spent, nothing deleted, the full switch)
+/// is tested in `retire.rs`; these pin where it is read, where it is not, and the id a retired builder comes back on.
+#[cfg(test)]
+mod retire_wiring_tests {
+    fn src() -> String {
+        std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/main.rs")).unwrap().replace("\r\n", "\n")
+    }
+    fn body(s: &str, head: &str) -> String {
+        let f = s.split(head).nth(1).unwrap_or_else(|| panic!("{head} moved — re-point this test"));
+        f.split("\n}\n").next().unwrap_or(f).to_string()
+    }
+
+    /// Marker present: no `--resume`. Every spawn that decides resume reads the marker first, so the transcript is already in the
+    /// attic when `exists()` is read (and `retire.rs` proves the move: the jsonl is gone, the attic copy reads back).
+    #[test]
+    fn every_seat_spawn_reads_the_marker_before_it_decides_to_resume() {
+        let s = src();
+        for (f, marker, decision) in [
+            ("fn spawn_third_place(", "retire_on_spawn(THIRD_PLACE_SID, &cwd);", "let resume = transcript.exists();"),
+            ("fn spawn_librarian(", "retire_on_spawn(LIBRARIAN_SID, &cwd);", "let resume = transcript.exists();"),
+            ("fn spawn_main(", "retire_on_spawn(MAIN_SID, &cwd);", "let resume = transcript.exists();"),
+            ("fn resume_pane(", "retire_on_spawn(&pane, &cwd);", "let plan = plan_resume(&jsonl);"),
+        ] {
+            let b = body(&s, f);
+            let m = b.find(marker).unwrap_or_else(|| panic!("{f}: the marker is never read"));
+            let d = b.find(decision).unwrap_or_else(|| panic!("{f}: its resume decision moved"));
+            assert!(m < d, "{f}: the marker is read after the resume is decided, so a retired seat would resume");
+        }
+    }
+
+    /// Crash: `--resume`. The crash path never reads or writes a marker, and still asks for the same session back.
+    #[test]
+    fn a_crash_still_resumes_and_never_touches_the_marker() {
+        let s = src();
+        for f in ["fn on_pane_exit(", "fn pty_reopen("] {
+            let b = body(&s, f);
+            assert!(!b.contains("retire"), "{f} reads or writes the retire marker: a crash would wake a seat blank");
+            assert!(b.contains("spawn_claude_pane(app.clone(), pane"), "{f}: its reopen spawn moved");
+        }
+        assert!(body(&s, "fn on_pane_exit(").contains("spawn_claude_pane(app.clone(), pane.to_string(), cwd, true, true)"));
+        assert!(body(&s, "fn pty_reopen(").contains("spawn_claude_pane(app.clone(), pane.clone(), resolved_cwd, true, true)"));
+    }
+
+    /// The letter is inherited: a retired builder comes back on its OWN pane id (letters are keyed by pane id), and nothing on the
+    /// retire path writes the letter table or mints an id.
+    #[test]
+    fn a_retired_builder_comes_back_on_its_own_id_and_keeps_its_letter() {
+        let s = src();
+        let r = body(&s, "fn retire_respawn(");
+        assert!(r.contains("spawn_claude_pane(app.clone(), pane.to_string(), cwd.to_string(), resume,"), "respawned on another id");
+        assert!(r.contains("insert_pane(&app.state::<Panes>(), pane.to_string(), session)"), "inserted under another id");
+        for f in ["fn retire_respawn(", "fn retire_after_ring(", "fn retire_on_spawn("] {
+            let b = body(&s, f);
+            for bad in ["letters_path(", "pane_letter(", "Uuid", "uuid"] {
+                assert!(!b.contains(bad), "{f} touches {bad}: a retire must not move or mint a letter");
+            }
+        }
+    }
+
+    /// The trigger: one retire call after delivery in each ring executor; at the librarian it guards the L218 cut (retire wins).
+    #[test]
+    fn a_delivered_hand_back_retires_and_retire_wins_over_the_cut() {
+        let s = src();
+        let chair = body(&s, "fn pane_call_chair_exec(");
+        // AMENDED at the L368 landing (P), by name: the rule changed. Under a fanout round a held hand-back has LANDED (B's seam
+        // 2<->3, the librarian's 06:5x ruling), so pane_call_chair_exec retires on the held arm as well as after a delivery: two
+        // calls, not one. The delivered call still sits only on the Ok arm.
+        assert_eq!(chair.matches("retire_after_ring(").count(), 2, "one retire on the held arm, one after a delivery");
+        let (ok, call, err) = (chair.find("Ok(_) => {").unwrap(), chair.rfind("retire_after_ring(").unwrap(), chair.find("Err(e) => {").unwrap());
+        assert!(ok < call && call < err, "the delivered retire only on a delivered ring");
+        assert!(chair[call..err].contains("retire_after_ring(app, letter, ring)"), "the delivered retire reads the pane's own ring");
+        let lib = body(&s, "fn pane_call_librarian_exec(");
+        assert!(lib.contains("if !retire_after_ring(app, letter, text) {\n                cut_at_handback_after_ring(app, letter, text);\n            }"),
+            "the cut runs only when the ring did not retire the pane");
+        assert!(body(&s, "fn retire_after_ring(").contains("retire::is_handback_ring(text)"), "a second hand-back detector");
+    }
+
+    /// L368 landing (P), fix (a), B's catch at seam 2<->3: under a fanout round the N-1 hand-backs are HELD (kept, MAIN not woken),
+    /// and the held arm returns before the delivery. Without a retire there, the collected builders never retire. The held arm must
+    /// retire the pane on its own ring before it returns, and after it is kept (the collect decides first).
+    #[test]
+    fn a_held_fanout_hand_back_retires_its_builder() {
+        let s = src();
+        let chair = body(&s, "fn pane_call_chair_exec(");
+        let held = chair.find("FanoutStep::Held(reply) => {").expect("the held arm");
+        let ret = held + chair[held..].find("return reply;").expect("the held arm returns the reply");
+        let arm = &chair[held..ret];
+        assert!(arm.contains("retire_after_ring(app, letter, ring);"), "the held arm retires the builder on its own ring");
+        assert!(chair.find("fanout_collect_at(").unwrap() < held + arm.find("retire_after_ring(").unwrap(), "kept first, then retired");
     }
 }
