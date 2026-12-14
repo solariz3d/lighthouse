@@ -684,6 +684,76 @@ function sameReport(r) {
 }
 const SNAPSHOT_FILE = 'SNAPSHOT.json';
 
+// ── L363 PART B: THE SHARED NODE TOOLS (plan_sealed_scratch_2026-12-13.md §3 B; chair 03:43Z, item 3) ─────────────────────────────────────
+// <scratch root>\.tools\node_modules is one shared node_modules (the launcher points NODE_PATH at it, main.rs shared_tools_dir). It is filled
+// ONCE by COPYING one of the identical node_modules the seats already installed, never by moving one (a seat's run may still use it):
+//   node consonance/tools/scratch.js tools <node_modules> [<node_modules> ...] [--apply]     DRY unless --apply
+// Every source is read first and compared with the first, path by path, by size and sha256, folders too; any difference, a link or a thing
+// that is neither file nor folder refuses before anything is written. --apply copies the FIRST source into a partial folder, checks the copy
+// the same way, renames it into place, and writes one ledger row per file to .tools\tools.jsonl. It never overwrites a .tools\node_modules
+// that is there, and never writes into a held .tools.
+const TOOLS_DIR = '.tools', TOOLS_LEDGER = 'tools.jsonl';
+
+/** Every file (relative path -> { bytes, sha256 }) and folder under dir; a link, or anything else that is not a file or folder, throws. */
+function treeOf(dir) {
+  const files = new Map(), dirs = [], stack = [''];
+  while (stack.length) {
+    const rel = stack.pop();
+    for (const e of fs.readdirSync(path.join(dir, ...rel.split('/').filter(Boolean)), { withFileTypes: true })) {
+      const r = rel ? rel + '/' + e.name : e.name, p = path.join(dir, ...r.split('/'));
+      if (e.isSymbolicLink()) throw new Error('scratch: ' + p + ' is a link; tools copies only plain files and folders, and nothing was written');
+      if (e.isDirectory()) { dirs.push(r); stack.push(r); }
+      else if (e.isFile()) files.set(r, hashFile(p));
+      else throw new Error('scratch: ' + p + ' is neither a file nor a folder; nothing was written');
+    }
+  }
+  return { files, dirs: dirs.sort() };
+}
+
+/** The differences between two trees, as short lines ('' when there are none). */
+function treeDiff(a, b) {
+  const out = [];
+  for (const [r, x] of a.files) { const y = b.files.get(r); if (!y) out.push(r + ' is missing'); else if (y.bytes !== x.bytes || y.sha256 !== x.sha256) out.push(r + ' differs'); }
+  for (const r of b.files.keys()) if (!a.files.has(r)) out.push(r + ' is extra');
+  const bd = new Set(b.dirs), ad = new Set(a.dirs);
+  for (const r of a.dirs) if (!bd.has(r)) out.push(r + '/ is missing');
+  for (const r of b.dirs) if (!ad.has(r)) out.push(r + '/ is extra');
+  return out;
+}
+
+/** Fill <root>\.tools\node_modules by copying sources[0], after every source reads the same. { dry } writes nothing. -> the facts. */
+function tools(sources, opts = {}) {
+  const srcs = (Array.isArray(sources) ? sources : []).map((s) => path.resolve(String(s)));
+  if (!srcs.length) throw new Error('scratch: tools takes at least one node_modules folder to copy');
+  for (const s of srcs) { let st; try { st = fs.statSync(s); } catch (e) { throw new Error('scratch: ' + s + ' cannot be read (' + (e.code || e.message) + ')'); } if (!st.isDirectory()) throw new Error('scratch: ' + s + ' is not a folder'); }
+  const root = path.resolve(opts.root || scratchRoot()), home = path.join(root, TOOLS_DIR), dest = path.join(home, 'node_modules');
+  if (present(dest)) throw new Error('scratch: ' + dest + ' is already there; tools never overwrites it (remove it by hand first if it should be replaced)');
+  const held = heldAtOrAbove(home);
+  if (held) throw new Error('scratch: ' + home + ' is held (' + held.why + '); nothing is written into a held folder');
+  const first = treeOf(srcs[0]);
+  for (const s of srcs.slice(1)) {
+    const d = treeDiff(first, treeOf(s));
+    if (d.length) throw new Error('scratch: the sources are not the same: ' + s + ' against ' + srcs[0] + ': ' + d.slice(0, 5).join('; ') + (d.length > 5 ? '; and ' + (d.length - 5) + ' more' : '') + '; nothing was written');
+  }
+  let bytes = 0; for (const x of first.files.values()) bytes += x.bytes;
+  const result = { dry: !!opts.dry, same: true, compared: srcs.length, count: first.files.size, dirs: first.dirs.length, bytes, from: srcs[0], to: dest };
+  if (opts.dry) return result;
+  fs.mkdirSync(home, { recursive: true });
+  const part = path.join(home, '.partial-node_modules-' + process.pid);
+  try {
+    fs.mkdirSync(part);
+    for (const r of first.dirs) fs.mkdirSync(path.join(part, ...r.split('/')), { recursive: true });
+    for (const r of first.files.keys()) fs.copyFileSync(path.join(srcs[0], ...r.split('/')), path.join(part, ...r.split('/')), fs.constants.COPYFILE_EXCL);
+    if (opts.afterCopy) opts.afterCopy(part);   // the one fault hook (tests): after the copies, before the check
+    const d = treeDiff(first, treeOf(part));
+    if (d.length) throw new Error('scratch: the copy does not verify against ' + srcs[0] + ': ' + d.slice(0, 5).join('; ') + '; it was removed and nothing is at ' + dest);
+    fs.renameSync(part, dest);
+  } catch (e) { fs.rmSync(part, { recursive: true, force: true }); throw e; }
+  const t = iso(opts.now);
+  fs.appendFileSync(path.join(home, TOOLS_LEDGER), [...first.files].map(([r, x]) => JSON.stringify({ t, path: r, bytes: x.bytes, sha256: x.sha256, from: srcs[0], to: dest, compared: srcs.length })).join('\n') + '\n');
+  return result;
+}
+
 function cli(argv) {
   const [cmd, ...a] = argv;
   const out = (x) => process.stdout.write(x + '\n');
@@ -695,6 +765,12 @@ function cli(argv) {
   if (cmd === 'keep') { keepPath(a[0], a[1]); return 0; }
   if (cmd === 'hold') { hold(a[0], a.slice(1).join(' ')); out('held: ' + path.resolve(a[0])); return 0; }
   if (cmd === 'held') { const h = holdOf(a[0]); if (!h) { out('not held'); return 3; } out('held (' + h.where + '): ' + h.why + (h.lap ? '  [' + h.lap + ']' : '')); return 0; }
+  if (cmd === 'tools') {
+    const srcs = a.filter((v) => !v.startsWith('--')), dry = !a.includes('--apply');
+    const r = tools(srcs, { dry });
+    out((dry ? 'DRY ' : '') + 'tools: ' + r.compared + ' source(s) read the SAME (' + r.count + ' file(s), ' + r.dirs + ' folder(s), ' + r.bytes + ' bytes); ' + (dry ? 'would copy ' : 'copied ') + r.from + ' -> ' + r.to + (dry ? '   (nothing written; --apply acts)' : ''));
+    return 0;
+  }
   if (cmd === 'place' || cmd === 'snapshot') {
     const flags = new Set(a.filter((x) => x.startsWith('--'))), [x, y] = a.filter((v) => !v.startsWith('--')), dry = !flags.has('--apply');
     if (cmd === 'place') { const r = place(x, y, { dry, writable: flags.has('--writable') }); out((dry ? 'DRY ' : '') + r.how + ' ' + r.sha256.slice(0, 12) + ' ' + r.bytes + ' bytes -> ' + r.dest + (dry ? '   (nothing written; --apply acts)' : '')); return 0; }
@@ -725,7 +801,7 @@ function cli(argv) {
   return 1;
 }
 
-module.exports = { scratchRoot, mkdtemp, keep, rm, withDir, tempEnv, DEFAULT_DRIVE_DIR, lap, readLap, recordRun, keepPath, hold, holdOf, LAP_FILE, place, snapshot, hashFile, STORE_DIR, seal, unseal, same, sameReport, SEAL_FILE };
+module.exports = { tools, scratchRoot, mkdtemp, keep, rm, withDir, tempEnv, DEFAULT_DRIVE_DIR, lap, readLap, recordRun, keepPath, hold, holdOf, LAP_FILE, place, snapshot, hashFile, STORE_DIR, seal, unseal, same, sameReport, SEAL_FILE };
 
 if (require.main === module) {
   const fail = (e) => { process.stderr.write(String(e.message || e) + '\n'); process.exitCode = 1; };
