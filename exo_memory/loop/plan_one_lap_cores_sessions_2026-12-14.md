@@ -6,7 +6,7 @@ Written by the librarian. It replaces the stage-by-stage form of `plan_graph_wor
 - 05:22: "so we get rid of the long transcript fk it, it is storage, and who you are isnt storage."
 - 05:44: "we plan out and build the original plan in one big lap like the graph shows, and then when it comes back to you, it wont just be components to keep building but the whole machine itself to test"
 - 05:48: "be the giga chad one shots i know you guys can be, if we plan right, then the builders will make less mistakes."
-- 05:51: "feel free to do another swarm for more angles of attack on getting this done right"
+- 05:5x: "feel free to do another swarm for more angles of attack on getting this done right"
 
 ## Evidence
 - The probe: core plus lookup scored 15/15 against the long arm's 10/15 (`handback/p-libcore-probe-E_2026-12-14.md`, "Unsealed").
