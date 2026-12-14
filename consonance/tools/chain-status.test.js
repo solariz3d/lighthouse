@@ -2084,3 +2084,31 @@ test('L277 the floor: a live lap a later filing passes over WITHIN 24 h stays th
     assert.match(mod().line({ ledger: s.ledger, now, dirty: 0, full: true }).text || '', /chain: L300/);
   } finally { s.cleanup(); }
 });
+
+// ---------------------------------------------------------------- L368 (B): the fanout holder
+
+const FAN_ROW = { lap: 'L007', stage: 'chain', at: 2000, chain: 'dispatched', holder: 'fanout', to: ['B', 'C'] };
+
+test('fanout: the pulse draws the holder and the round count from the chair collect file', () => {
+  const fx = fixture([OPEN_ROW, FAN_ROW]);
+  const store = path.join(fx.dir, 'fanout-collect.jsonl');
+  let r = mod().line({ ledger: fx.ledger, now: 3000, dirty: 0 });
+  assert.match(r.text, /holder fanout/);
+  assert.match(r.text, /fanout 0 of 2 collected \(owing B,C\)/, r.text);
+  fs.writeFileSync(store, JSON.stringify({ lap: 'L007', round: 2000, letter: 'B', text: 'x', at: 2500 }) + '\n');
+  r = mod().line({ ledger: fx.ledger, now: 3000, dirty: 0 });
+  assert.match(r.text, /fanout 1 of 2 collected \(owing C\)/, r.text);
+  fs.appendFileSync(store, JSON.stringify({ lap: 'L007', round: 1500, letter: 'C', text: 'an older round', at: 1600 }) + '\n');
+  assert.match(mod().line({ ledger: fx.ledger, now: 3000, dirty: 0 }).text, /owing C/, 'a ring from another round is not this one');
+  fs.appendFileSync(store, JSON.stringify({ lap: 'L007', round: 2000, released: true, at: 2900 }) + '\n');
+  assert.match(mod().line({ ledger: fx.ledger, now: 3000, dirty: 0 }).text, /fanout 2 of 2 in, released to the chair once/);
+  fx.cleanup();
+});
+
+test('fanout: the keep-warm owes no visit under fanout, and says why', () => {
+  const fx = fixture([OPEN_ROW, FAN_ROW]);
+  const v = mod().owedVisit({ ledger: fx.ledger, now: 3000 });
+  assert.strictEqual(v.state, 'n/a');
+  assert.match(v.why, /^fanout: the chair collects the round itself/);
+  fx.cleanup();
+});

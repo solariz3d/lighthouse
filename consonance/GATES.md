@@ -422,6 +422,40 @@ profile's `games` field (`~/.consonance.json`, or `CONSONANCE_HEAVY_GAMES`). The
 
 **Why.** On 2026-11-14 three panes each wrote their own wait, and none saw Star Citizen.
 
+## The baton: whose turn it is, and the fan-out
+
+**What.** Two of the loop's verbs are refused out of turn, by the app.
+- A lap is open on the ledger (`lap.jsonl`, written by `consonance/tools/lap-row.js`), and its newest row names a **holder**, a station: `chair`, `panes`, `librarian`, `none` or `fanout`.
+- `chair_inject` needs the chair to hold the lap it serves. A pane's `call_librarian` needs the panes.
+- The refusal is `refused: OUT OF TURN …`, posted to the board.
+- `call_chair` has no turn: a pane's ring to the chair is always delivered.
+- A second refusal, the **debt gate**, stops the chair dispatching while a pane's hand-back has been refused since the baton last moved. Nothing more renders into a room where someone who finished cannot speak.
+
+**The fan-out (`fanout`, L368).** One lap dispatched to several builders at once is written `--holder fanout --to B,C,…`.
+- It is held by the chair **and** the panes: every `chair_inject` for it passes, the lander's `call_librarian` passes, and the debt gate does not fire on it.
+- The builders hand back by file and ring the chair with `call_chair`.
+- A hand-back ring (a pointer to a `handback/….md`) from a builder the row names is **collected, not delivered**:
+  - the builder is told `collected, not delivered: k of N …`;
+  - the hand-back is kept in `<data>/fanout-collect.jsonl`;
+  - the board gets `call_chair <letter> -> COLLECTED`.
+- When the last of the N is in, the chair is rung once, with all N pointers.
+- These are delivered at once, as before:
+  - a question;
+  - a builder the row does not name;
+  - a fanout row with no `--to`;
+  - a ring after the round was released;
+  - any ring whose collect file cannot be written.
+- Only the lander's ring carries a `BASE:` line (section 7).
+
+**Why.** One lap, the whole machine: the chair plans once, the builders build at once, and the chair takes one turn for the round, not one per builder. Without `fanout` the chair would have to move the baton between every dispatch and every hand-back.
+
+**How to answer it:**
+- An OUT OF TURN refusal names the lap and its holder. Move the baton with the `lap-row.js` command it prints, or wait for the loop.
+- A builder told `collected` owes nothing more on that round.
+- The pulse line shows the round as `fanout k of N collected (owing …)`.
+
+**To turn it off:** there is nothing to turn off; it is part of the app (`consonance/src-tauri/src/lap_holders.rs`, `mcp.rs`, and `main.rs` `fanout_collect_at`). A lap not written with `--holder fanout` keeps the old one-holder rule.
+
 ## The app's delivery refusal
 
 **What.** When a message is sent to a seat whose terminal has exited and is not being reopened, the app writes it nowhere. It sends

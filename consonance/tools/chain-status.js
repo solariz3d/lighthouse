@@ -1287,6 +1287,29 @@ function collation(opts = {}) {
  * means the librarian is owed the collation, with each letter's newest hand-back pointer from its call_librarian row.
  * Read-only: it reads the ledger, the board and letters.json, and writes nothing.
  */
+/**
+ * L368: A FANOUT ROUND'S COUNT. Under `fanout` the builders ring the chair, and main.rs `fanout_collect_at` keeps each hand-back
+ * in `fanout-collect.jsonl` beside the ledger until every `--to` letter is in, then releases them to the chair in one ring. This
+ * reads that file for the head lap's round (the round is the fanout row's `at`). Read-only. `unknown` when the file exists and
+ * cannot be read; `no-to` when the row names no builders (each hand-back then rings the chair as before).
+ */
+function fanoutCount(head, store) {
+  const to = Array.isArray(head.to) ? head.to.map((x) => String(x).toUpperCase()) : [];
+  if (!to.length) return { state: 'no-to' };
+  const p = path.join(store, 'fanout-collect.jsonl');
+  let rows = [];
+  try {
+    rows = fs.readFileSync(p, 'utf8').split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch (_) { return null; } }).filter(Boolean);
+  } catch (e) {
+    if (e.code !== 'ENOENT') return { state: 'unknown', why: 'cannot read ' + p + ' (' + e.code + ')' };
+  }
+  const mine = rows.filter((r) => r.lap === head.lap && r.round === head.at);
+  if (mine.some((r) => r.released === true)) return { state: 'released', of: to.length };
+  const got = new Set(mine.map((r) => String(r.letter || '').toUpperCase()));
+  const owing = to.filter((L) => !got.has(L));
+  return { state: 'owing', in: to.length - owing.length, of: to.length, owing };
+}
+
 function owedVisit(opts = {}) {
   const now = opts.now != null ? opts.now : Date.now();
   const ledger = opts.ledger || LEDGER;
@@ -1295,6 +1318,8 @@ function owedVisit(opts = {}) {
   if (led.missing) return { state: 'unknown', why: 'no ledger at ' + ledger };
   const head = headLap(led.rows, now);   // L277: never a lap another lap has been filed after (and over a day old)
   if (!head) return { state: 'n/a', why: openLaps(led.rows).length ? 'no live open lap: every open lap has a later lap filed after its last row, which is over a day old' : 'no open lap' };
+  // L368: under `fanout` the chair's executor collects the round itself (`fanoutCount`), so there is no visit to owe.
+  if (head.holder === 'fanout') return { state: 'n/a', lap: head.lap, holder: head.holder, why: 'fanout: the chair collects the round itself (fanout-collect.jsonl); the librarian is owed nothing until the lander rings' };
   if (head.holder !== 'panes') return { state: 'n/a', lap: head.lap, holder: head.holder, why: 'the panes are not the holder' };
   const store = path.dirname(ledger);
   const board = opts.board !== undefined ? opts.board : path.join(store, 'board.jsonl');
@@ -1497,6 +1522,14 @@ function line(opts = {}) {
     put('handbacks', 'HANDBACKS IN, NOT COLLATED — ' + col.examined + ' of ' + col.examined +
       ' (' + col.round.join(',') + '), last ' + ago(now - col.allIn) + ' ago');
   }
+  // L368: a fanout round's count, from the chair's collect file (the board count above is the panes' holder's).
+  if (head && head.holder === 'fanout' && !headUnwitnessed) {
+    const f = opts.fanout !== undefined ? opts.fanout : fanoutCount(head, path.dirname(opts.ledger || LEDGER || '.'));
+    if (f.state === 'owing') put('handbacks', 'fanout ' + f.in + ' of ' + f.of + ' collected' + (f.owing.length ? ' (owing ' + f.owing.join(',') + ')' : ''));
+    else if (f.state === 'released') put('handbacks', 'fanout ' + f.of + ' of ' + f.of + ' in, released to the chair once');
+    else if (f.state === 'no-to') put('handbacks', 'fanout with no --to: each hand-back rings the chair as before');
+    else put('handbacks', 'fanout count UNKNOWN — ' + f.why);
+  }
   if (col && col.unconfirmed) put('unconfirmed', col.unconfirmed + ' dispatch(es) delivery-unconfirmed');
   // A fused line is recovered, not cleaned: the count prints so the torn-append defect in
   // board_push stays visible from the one line everyone reads, instead of vanishing into a repair.
@@ -1587,7 +1620,7 @@ function main(argv, out = console.log, err = console.error) {
 if (require.main === module) process.exit(main(process.argv.slice(2)));
 
 module.exports = {
-  line, openLaps, headLap, staleLaps, STALE_MS, chainLaps, unwitnessed, readLedger, dirtyCount, tree, ago, main, collation, toLetter, tail, replay, owedVisit,
+  line, openLaps, headLap, fanoutCount, staleLaps, STALE_MS, chainLaps, unwitnessed, readLedger, dirtyCount, tree, ago, main, collation, toLetter, tail, replay, owedVisit,
   queueRow, queuedWaiting, queuedScan, QUEUED_WORKING_MS, QUEUED_BOUNDED_MS, idleHolders, idlePart, IDLE_PREFIX,
   ringRow, unreceived, UNRECEIVED_MS, UNRECEIVED_LOOKBACK_MS,
   openQuestion, waitingOnAnswer, findTranscript,

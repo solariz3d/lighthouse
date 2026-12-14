@@ -196,11 +196,17 @@ function openHolderRow(lapRows) {
  * and this returns null, so installing the hook cannot fire it on a five-day-old row. That
  * baseline-on-install rule is deliberate: an instrument whose first act is to fire on history is
  * one nobody believes the second time. */
+/* L368: THE FANOUT HOLDER. A lap held by `fanout` is held by the chair and the panes at once (lap_holders.rs `holder_satisfies`),
+ * so either of them holds it, and a delivery to either reaches it: the chair's injects into the builders are the fan-out's ring. */
+function holds(holder, me) {
+  return holder === me || (holder === 'fanout' && (me === 'chair' || me === 'panes'));
+}
+
 function owed({ lapRows, boardRows, panes, me, since, now }) {
   if (!me || since == null) return null;
   const row = openHolderRow(lapRows);
   if (!row) return null;
-  if (row.holder === me) return null;          // I hold it; nothing is owed to anyone else
+  if (holds(row.holder, me)) return null;      // I hold it; nothing is owed to anyone else
   if (!(row.at > since)) return null;          // not handed off during the turn that just ended
 
   /* THE WINDOW IS THE TURN, NOT "AFTER THE ROW" — and the first draft had this exactly backwards.
@@ -223,7 +229,7 @@ function owed({ lapRows, boardRows, panes, me, since, now }) {
     const ts = b && (b.ts || b.at);
     if (!ts || ts < since) continue;
     const st = deliveryStation(b.text, panes);
-    if (st === row.holder) return null;        // an audited delivery reached the holder
+    if (st && holds(row.holder, st)) return null;   // an audited delivery reached the holder
     if (st === 'unknown') rung = 'unknown';
   }
   return {
