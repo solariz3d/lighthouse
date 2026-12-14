@@ -18365,6 +18365,70 @@ fn librarian_call_exec(app: &AppHandle, text: &str) -> String {
     }
 }
 
+/// L368: WHAT A PANE'S `call_chair` DOES UNDER A FANOUT ROUND. `Deliver` the text now (the ring as before); `Held` (the reply to the
+/// pane: its hand-back is kept and MAIN is not woken); `Release` (the one ring that carries every letter's hand-back).
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum FanoutStep {
+    Deliver,
+    Held(String),
+    Release(String),
+}
+
+/// L368: COLLECT ONCE. A builder's HAND-BACK ring (`cut_at_handback::is_handback`) on a lap held by `fanout` whose `--to` names
+/// its letter (`lap_holders::fanout_round`) is kept in `store` (append-only jsonl) and not injected; when every letter of the round
+/// is in, the last ring carries them all to MAIN at once, so the hub takes one turn for the round, not one per builder. Anything
+/// else is delivered as before: a question, a letter the dispatch did not name, a fanout row with no `--to`, a ring after the
+/// round was released. A store that cannot be read or written DELIVERS (a pointer is never lost to the collect).
+fn fanout_collect_at(lap_path: &Path, store: &Path, letter: &str, text: &str, now: u64) -> FanoutStep {
+    if !cut_at_handback::is_handback(text) {
+        return FanoutStep::Deliver;
+    }
+    let read_rows = |p: &Path| -> Option<Vec<serde_json::Value>> {
+        match fs::read_to_string(p) {
+            Ok(t) => Some(t.lines().filter(|l| !l.trim().is_empty()).filter_map(|l| serde_json::from_str(l).ok()).collect()),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Some(Vec::new()),
+            Err(_) => None,
+        }
+    };
+    let Some(ledger) = read_rows(lap_path) else { return FanoutStep::Deliver };
+    let Some(round) = lap_holders::fanout_round(&ledger, letter) else { return FanoutStep::Deliver };
+    let Some(kept) = read_rows(store) else { return FanoutStep::Deliver };
+    let mine: Vec<&serde_json::Value> = kept.iter()
+        .filter(|r| r.get("lap").and_then(|v| v.as_str()) == Some(round.lap.as_str()) && r.get("round").and_then(|v| v.as_u64()) == Some(round.at))
+        .collect();
+    if mine.iter().any(|r| r.get("released").and_then(|v| v.as_bool()) == Some(true)) {
+        return FanoutStep::Deliver;
+    }
+    let have: Vec<String> = mine.iter().filter_map(|r| r.get("letter").and_then(|v| v.as_str()).map(|s| s.to_string())).collect();
+    let step = lap_holders::collect_step(&round.to, &have, letter);
+    let append = |row: serde_json::Value| -> bool {
+        fs::OpenOptions::new().create(true).append(true).open(store).and_then(|mut f| writeln!(f, "{row}")).is_ok()
+    };
+    let up = letter.to_ascii_uppercase();
+    if !append(serde_json::json!({ "lap": round.lap, "round": round.at, "letter": up, "text": text, "at": now })) {
+        return FanoutStep::Deliver;
+    }
+    match step {
+        lap_holders::Collect::Hold { have, of } => FanoutStep::Held(format!(
+            "collected, not delivered: {have} of {of} hand-backs are in for lap {} (fanout). MAIN is rung once, when all {of} are in; \
+             your pointer is kept in {}. Nothing more is owed from you on this round.",
+            round.lap, store.display()
+        )),
+        lap_holders::Collect::Release { of } => {
+            let mut parts = Vec::new();
+            for t in &round.to {
+                let newest = if t.eq_ignore_ascii_case(&up) { Some(text.to_string()) } else {
+                    mine.iter().rev().find(|r| r.get("letter").and_then(|v| v.as_str()).map_or(false, |x| x.eq_ignore_ascii_case(t)))
+                        .and_then(|r| r.get("text").and_then(|v| v.as_str()).map(|s| s.to_string()))
+                };
+                parts.push(format!("[pane:{t}] {}", newest.unwrap_or_else(|| "(no pointer kept)".to_string())));
+            }
+            let _ = append(serde_json::json!({ "lap": round.lap, "round": round.at, "released": true, "at": now }));
+            FanoutStep::Release(format!("fanout lap {}: all {of} hand-backs are in (collected once):\n{}", round.lap, parts.join("\n")))
+        }
+    }
+}
+
 /// L307 (O): A COMMITTEE PANE SPEAKING INTO MAIN, his workchain (2026-12-06 06:49). Row 4 of `ADDRESS_TABLE`, built as
 /// `pane_call_librarian_exec` is: no target, the destination drawn from the table by (seat, verb), and the provenance written by
 /// the system from the MOUNT LETTER (`[pane:O]`). A caller with no letter is refused, for the reason that function gives.
@@ -18391,6 +18455,25 @@ fn pane_call_chair_exec(app: &AppHandle, from: Option<&str>, text: &str) -> Stri
         chair_audit(app, format!("call_chair {letter} REFUSED — {out}"));
         return out;
     }
+    // L368: COLLECT ONCE under a fanout round (`fanout_collect_at`). A held hand-back has LANDED (it is kept, and the round counts
+    // it): a step that acts on a landed hand-back acts on the held arm too, not only after delivery.
+    let now = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
+    let released;
+    let text = match fanout_collect_at(&data_dir().join("lap.jsonl"), &data_dir().join("fanout-collect.jsonl"), letter, text, now) {
+        FanoutStep::Deliver => text,
+        FanoutStep::Held(reply) => {
+            let mut p: String = text.chars().take(110).collect();
+            if text.chars().count() > 110 {
+                p.push('…');
+            }
+            chair_audit(app, format!("call_chair {letter} -> COLLECTED (fanout, MAIN not woken): \"{p}\""));
+            return reply;
+        }
+        FanoutStep::Release(all) => {
+            released = all;
+            released.as_str()
+        }
+    };
     let msg = format!("[pane:{letter}] {text}");
     let msg = with_send_stamp(&msg, chrono::Utc::now());
     // Receipt taken BEFORE the write, as in the other two ring executors.
@@ -24600,6 +24683,58 @@ mod address_table_tests {
     }
 }
 
+/// L368 (B): COLLECT ONCE, driven through `fanout_collect_at` with a temp ledger and store.
+#[cfg(test)]
+mod fanout_collect_tests {
+    use super::*;
+
+    fn dir(name: &str) -> PathBuf {
+        let d = std::env::temp_dir().join(format!("l368-fanout-{name}-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&d);
+        fs::create_dir_all(&d).unwrap();
+        d
+    }
+    const FAN: &str = r#"{"lap":"L368","stage":"chain","chain":"dispatched","holder":"fanout","to":["B","C"],"at":500}"#;
+    const HB_B: &str = "L368 piece (B): exo_memory/handback/p-b.md\nNEXT: chair collect";
+    const HB_C: &str = "L368 piece (C): exo_memory/handback/p-c.md\nNEXT: chair collect";
+
+    #[test]
+    fn two_builders_hand_back_main_is_rung_once_with_both() {
+        let d = dir("two");
+        let (lap, store) = (d.join("lap.jsonl"), d.join("collect.jsonl"));
+        fs::write(&lap, format!("{FAN}\n")).unwrap();
+        let first = fanout_collect_at(&lap, &store, "B", HB_B, 1);
+        assert!(matches!(first, FanoutStep::Held(ref m) if m.contains("1 of 2")), "B is held: {first:?}");
+        match fanout_collect_at(&lap, &store, "C", HB_C, 2) {
+            FanoutStep::Release(all) => assert!(all.contains("[pane:B] L368 piece (B)") && all.contains("[pane:C] L368 piece (C)"), "{all}"),
+            other => panic!("C completes the round and releases it: {other:?}"),
+        }
+        assert_eq!(fanout_collect_at(&lap, &store, "B", HB_B, 3), FanoutStep::Deliver, "a ring after the release is delivered as before");
+    }
+
+    #[test]
+    fn a_question_another_letter_or_no_fanout_is_delivered_as_before() {
+        let d = dir("deliver");
+        let (lap, store) = (d.join("lap.jsonl"), d.join("collect.jsonl"));
+        fs::write(&lap, format!("{FAN}\n")).unwrap();
+        assert_eq!(fanout_collect_at(&lap, &store, "B", "blocked: which file owns the gate?", 1), FanoutStep::Deliver, "a question");
+        assert_eq!(fanout_collect_at(&lap, &store, "E", HB_B, 1), FanoutStep::Deliver, "a letter the dispatch did not name");
+        fs::write(&lap, "{\"lap\":\"L368\",\"stage\":\"chain\",\"chain\":\"working\",\"holder\":\"panes\",\"at\":500}\n").unwrap();
+        assert_eq!(fanout_collect_at(&lap, &store, "B", HB_B, 1), FanoutStep::Deliver, "the panes' holder: as before");
+        assert!(!store.exists() || fs::read_to_string(&store).unwrap().is_empty(), "nothing was kept for a delivered ring");
+    }
+
+    #[test]
+    fn a_store_that_cannot_be_written_delivers() {
+        let d = dir("ro");
+        let lap = d.join("lap.jsonl");
+        fs::write(&lap, format!("{FAN}\n")).unwrap();
+        let store = d.join("is-a-dir");
+        fs::create_dir_all(&store).unwrap();
+        assert_eq!(fanout_collect_at(&lap, &store, "B", HB_B, 1), FanoutStep::Deliver, "a pointer is never lost to the collect");
+    }
+}
+
 /// L307 (O): HIS WORKCHAIN (2026-12-06 06:49, packet_room_native_fix "## Added 06:5x"): "starts at lib, then goes to orch, then to
 /// panes, THEN BACK TO ORCH IF more work within that lap ... only the real finished landings come back the lib". Panes ring the chair
 /// with `call_chair`; the landing rings the librarian with `call_librarian`. Four rows, from the chair's order.
@@ -24624,6 +24759,10 @@ mod workchain_row_tests {
         let exec = body("src/main.rs", "fn pane_call_chair_exec(", "\n}\n");
         assert!(exec.contains("address_row(\"committee\", \"call_chair\")"), "the destination is the table's");
         assert!(exec.contains("format!(\"[pane:{letter}] {text}\")"), "the system names the pane, as call_librarian does");
+        // AMENDED L368 (B), by name: under a fanout round a hand-back is collected before anything renders into MAIN, so the collect
+        // must sit before the idle gate and the inject (a held ring that still rendered would wake MAIN N times).
+        let (c, g) = (exec.find("fanout_collect_at(").expect("the executor collects under fanout"), exec.find("gate_or_queue(").expect("the idle gate"));
+        assert!(c < g, "collect before the gate, so a held ring never renders");
         let src = fs::read_to_string("src/main.rs").unwrap().replace("\r\n", "\n");
         assert!(src.contains("mcp::ChairCmd::PaneCallChair { from, text, reply } => {"), "the actuator dispatches it");
     }
@@ -24644,6 +24783,8 @@ mod workchain_row_tests {
         // The chain chip (ui/chain-indicator.js RE_RING `^call_chair -> Main \[`) reads the unlettered row as the librarian's; the
         // pane's audit row names its letter, so it is never read as LIB.
         assert!(exec.contains("format!(\"call_chair {letter} -> Main [{receipt:?}]"), "the pane's audit row names its letter");
+        // AMENDED L368 (B), by name: the held arm's audit row names the letter too, and is not the chip's `call_chair -> Main [` shape.
+        assert!(exec.contains("format!(\"call_chair {letter} -> COLLECTED"), "a collected ring's row names its letter");
     }
 
     /// Row 3: the librarian's call_chair still works: same gate, same executor, same "[librarian:LIB]" provenance, same audit row.

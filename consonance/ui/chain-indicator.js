@@ -337,6 +337,8 @@
     if (h === 'chair' || h === 'orch' || h === 'orchestrator') return { who: 'panes', verb: 'to be dispatched to' };
     if (h === 'panes' || h === 'pane') return { who: 'LIB', verb: 'to hand back to' };
     if (h === 'librarian' || h === 'lib') return { who: 'orch', verb: 'to ring' };
+    // L368: a fanned-out lap. The builders are at work and hand back to the chair, which takes them once, all N together.
+    if (h === 'fanout') return { who: 'orch', verb: 'to hand back to, collected once' };
     return null;
   }
 
@@ -356,6 +358,7 @@
     if (h === 'chair' || h === 'orch' || h === 'orchestrator') return 'main';
     if (h === 'panes' || h === 'pane') return 'terminal';
     if (h === 'librarian' || h === 'lib') return 'librarian';
+    if (h === 'fanout') return 'terminal';   // L368: the builders hold the work, as under `panes`
     return null;
   }
 
