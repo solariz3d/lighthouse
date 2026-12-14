@@ -1132,6 +1132,11 @@ function onPaneExit(payload) {
 function onPaneReopened(id) {
   const p = panes.get(id);
   if (!p) return;
+  // L374 (6): the new child is the pane's now. A lap-close respawn ends the old child first, and its pty-exit dims the pane
+  // (markDead) before this lands; the terminal is not reset here, because the new session may already have written to it.
+  p.el.classList.remove('dead');
+  const btn = p.el.querySelector('.preopen');
+  if (btn) btn.remove();
   setSeatWake(p.role, 'awake');
   setTimeout(() => fitPane(id), 80);
 }

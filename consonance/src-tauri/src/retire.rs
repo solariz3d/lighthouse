@@ -76,16 +76,65 @@ pub fn on_spawn(data: &Path, home: &Path, encoded_cwd: &str, sid: &str, stamp: &
     }
 }
 
-/// LAP CLOSE, read from the lap ledger: the newest lap with a `stage: chain, chain: filed` row stamped after `since_ms`. Harmonia
-/// retires on it; no ring path is involved.
+/// L374: how old a filed row must be before it is read as a lap close. Filing one lap is part of opening the next: the chair's
+/// D717 `filed` row (23:19:38.491Z) and D718's `open` row (23:19:39.260Z) are 769 ms apart in lap.jsonl, and the watches poll every
+/// 5 s, so a tick could fall between them. A minute is far past that gap, and only delays a real lap close by a minute.
 pub const LAP_CLOSE_SETTLE_MS: u64 = 60_000;
-pub fn filed_after(rows: &[serde_json::Value], since_ms: u64, _now_ms: u64) -> Option<String> {
-    rows.iter()
-        .filter(|r| r.get("stage").and_then(|v| v.as_str()) == Some("chain") && r.get("chain").and_then(|v| v.as_str()) == Some("filed"))
-        .filter_map(|r| Some((r.get("at")?.as_u64()?, r.get("lap")?.as_str()?.to_string())))
+
+fn is_filed(r: &serde_json::Value) -> bool {
+    r.get("stage").and_then(|v| v.as_str()) == Some("chain") && r.get("chain").and_then(|v| v.as_str()) == Some("filed")
+}
+
+/// A lap's end: filed, or voided (`stage: void` or `chain: void`, as baton-wake.js reads it).
+fn is_closed(r: &serde_json::Value) -> bool {
+    is_filed(r) || r.get("stage").and_then(|v| v.as_str()) == Some("void") || r.get("chain").and_then(|v| v.as_str()) == Some("void")
+}
+
+fn is_open(r: &serde_json::Value) -> bool {
+    matches!(r.get("stage").and_then(|v| v.as_str()), Some("open") | Some("opened"))
+}
+
+fn lap_of(r: &serde_json::Value) -> Option<&str> {
+    r.get("lap").and_then(|v| v.as_str())
+}
+
+/// LAP CLOSE, read from the lap ledger: the newest lap with a `stage: chain, chain: filed` row stamped after `since_ms`, settled
+/// (`LAP_CLOSE_SETTLE_MS` old at `now_ms`), with NO OTHER LAP OPEN behind it. Harmonia, the chair and the librarian retire on it;
+/// no ring path is involved.
+///
+/// L374 (his 17:2x: "you broke all the seats"): filing D717 opened D718, and the watch retired all three fixed seats mid-lap. A
+/// lap still open behind the filed one is one opened after the filed lap itself opened (an older, abandoned lap does not count, or
+/// it would hold every seat forever) and not filed or voided since. While one is open, the seat is working in it: no lap close.
+pub fn filed_after(rows: &[serde_json::Value], since_ms: u64, now_ms: u64) -> Option<String> {
+    let (filed_at, lap) = rows
+        .iter()
+        .filter(|r| is_filed(r))
+        .filter_map(|r| Some((r.get("at")?.as_u64()?, lap_of(r)?.to_string())))
         .filter(|(at, _)| *at > since_ms)
-        .max_by_key(|(at, _)| *at)
-        .map(|(_, lap)| lap)
+        .max_by_key(|(at, _)| *at)?;
+    if now_ms < filed_at.saturating_add(LAP_CLOSE_SETTLE_MS) {
+        return None;
+    }
+    // one pass (lap.jsonl is ~19,000 rows and three watches read it every 5 s): each lap's first open, and the laps that ended
+    let mut first_open: HashMap<&str, u64> = HashMap::new();
+    let mut closed: std::collections::HashSet<&str> = std::collections::HashSet::new();
+    for r in rows {
+        let Some(l) = lap_of(r) else { continue };
+        if is_open(r) {
+            if let Some(at) = r.get("at").and_then(|v| v.as_u64()) {
+                first_open.entry(l).and_modify(|a| *a = (*a).min(at)).or_insert(at);
+            }
+        }
+        if is_closed(r) {
+            closed.insert(l);
+        }
+    }
+    let anchor = first_open.get(lap.as_str()).copied().unwrap_or(filed_at);
+    let later_open = first_open.iter().any(|(l, at)| *l != lap && *at > anchor && !closed.contains(l));
+    if later_open {
+        return None;
+    }
+    Some(lap)
 }
 
 #[cfg(test)]

@@ -961,11 +961,21 @@ fn clear_capture(pane: &str) {
 /// under `DirsGuard`); a test running beside one of them that logs (the core fallback test logs main, third_place, librarian)
 /// wrote its rows into the live persist.log, where at 23:24:35Z they read as the fixed seats falling back. Same dir, either spelling.
 fn plog_skips(target: &Path, live: &Path) -> bool {
-    let _ = (target, live);
-    false
+    let norm = |p: &Path| p.to_string_lossy().replace('\\', "/").trim_end_matches('/').to_lowercase();
+    norm(target) == norm(live)
 }
 
 fn plog(msg: &str) {
+    // the live dir as the config names it, read raw (`get_state` can complain, and a complaint must not come back here); a
+    // config naming none leaves the test's own default dir alone
+    #[cfg(test)]
+    {
+        let raw = fs::read_to_string(config_path()).unwrap_or_default();
+        let live = serde_json::from_str::<serde_json::Value>(raw.trim_start_matches('\u{feff}')).map(|v| stringish(&v, "data_dir")).unwrap_or_default();
+        if !live.is_empty() && plog_skips(&data_dir(), Path::new(&live)) {
+            return;
+        }
+    }
     let ts = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
     if let Ok(mut f) = fs::OpenOptions::new().create(true).append(true).open(data_dir().join("persist.log")) {
         let _ = writeln!(f, "{ts} {msg}");
@@ -1086,9 +1096,14 @@ struct PaneEmus(Mutex<HashMap<String, Arc<Mutex<EmuState>>>>);
 /// is this child's own (`Arc::ptr_eq`); a newer child's emulator under the same pane id is left in place, and the exit is reported
 /// to the UI (`pty-exit`, which dims the pane) only for the current child. No emulator under the id is no newer child: current.
 fn take_emu_if_current(map: &mut HashMap<String, Arc<Mutex<EmuState>>>, pane: &str, mine: &Arc<Mutex<EmuState>>) -> bool {
-    let _ = mine;
-    map.remove(pane);
-    true
+    match map.get(pane) {
+        Some(e) if !Arc::ptr_eq(e, mine) => false,
+        Some(_) => {
+            map.remove(pane);
+            true
+        }
+        None => true,
+    }
 }
 
 // spawn claude in a fresh ConPTY: stream output, and detect exit by WAITING on the child
@@ -1751,12 +1766,18 @@ fn spawn_claude_pane(app: AppHandle, pane_id: String, cwd: String, resume: bool,
         write_harvest_stamp(&pane_w, &hg);
     });
 
+    // L374 (6): this child's own emulator, so its exit can tell itself from a newer child's under the same pane id
+    let emu_x = emu.clone();
     std::thread::spawn(move || {
         let code = child.wait().ok().map(|st| st.exit_code());
-        if let Some(map) = app.try_state::<PaneEmus>() {
-            map.0.lock().unwrap().remove(&pane_id);
+        // a replaced child's late exit (a ↻ or a lap-close respawn) neither takes the new child's emulator nor dims its pane
+        let current = match app.try_state::<PaneEmus>() {
+            Some(map) => take_emu_if_current(&mut map.0.lock().unwrap(), &pane_id, &emu_x),
+            None => true,
+        };
+        if current {
+            let _ = app.emit("pty-exit", &pane_id);
         }
-        let _ = app.emit("pty-exit", &pane_id);
         // D143: the one exit watcher there is — this thread — also decides what the exit MEANS (pane_exit.rs).
         on_pane_exit(&app, &pane_id, pid, code);
     });
@@ -7817,7 +7838,9 @@ fn warm_resume_brief(pane: &str, cwd: &str) -> bool {
 /// Measured: a refusal exits inside the first second — `after_ms=0` on the first poll, 3/3, and
 /// that poll came after a 60 s boot wait. A second is several times the needed margin and is paid
 /// once per resumed pane at launch.
-const RESUME_CONFIRM: Duration = Duration::from_millis(1000);
+/// L374 (3): not under load. On 2026-12-14 a refusal took up to 1285 ms (`SLOWEST_RESUME_REFUSAL_MS`) and passed the 1000 ms
+/// window, so a dead pane was taken in as running. 3000 ms is over twice that; the cost is 2 s more per resumed pane.
+const RESUME_CONFIRM: Duration = Duration::from_millis(3000);
 
 /// L374 (3): the slowest `--resume` refusal measured on D (ms, an upper bound). At 23:20:28Z on 2026-12-14 the librarian's resume
 /// read "confirm held after=1002ms window=1000ms" (persist.log, second 1797290429) and its exit was recorded at 1797290429283 ms
@@ -11785,7 +11808,9 @@ fn spawn_third_place(
     board: State<Board>,
     roles: State<PaneRoles>,
 ) -> Result<SiblingInfo, String> {
-    if panes.0.lock().unwrap().contains_key(THIRD_PLACE_SID) {
+    // L374 (2): a dead child in the map is not awake (its exit recorded, nothing reopening it): the spawn takes the seat over
+    let in_map = panes.0.lock().unwrap().contains_key(THIRD_PLACE_SID);
+    if seat_awake(in_map, exit_gate_for(&app, THIRD_PLACE_SID)) {
         return Err("the Third Place is already open".into());
     }
     let mut intake = third_place_intake()
@@ -11855,7 +11880,9 @@ fn spawn_harmonia(
     board: State<Board>,
     roles: State<PaneRoles>,
 ) -> Result<SiblingInfo, String> {
-    if panes.0.lock().unwrap().contains_key(HARMONIA_SID) {
+    // L374 (2): a dead child in the map is not awake (its exit recorded, nothing reopening it): the spawn takes the seat over
+    let in_map = panes.0.lock().unwrap().contains_key(HARMONIA_SID);
+    if seat_awake(in_map, exit_gate_for(&app, HARMONIA_SID)) {
         return Err("Harmonia is already awake".into());
     }
     let intake = harmonia_intake().ok_or("brief/core/harmonia.md is missing or empty -- refusing to open Harmonia with no brief")?;
@@ -12154,7 +12181,9 @@ fn spawn_librarian(
     roles: State<PaneRoles>,
     names: State<PaneNames>,
 ) -> Result<SiblingInfo, String> {
-    if panes.0.lock().unwrap().contains_key(LIBRARIAN_SID) {
+    // L374 (2): a dead child in the map is not awake (its exit recorded, nothing reopening it): the spawn takes the seat over
+    let in_map = panes.0.lock().unwrap().contains_key(LIBRARIAN_SID);
+    if seat_awake(in_map, exit_gate_for(&app, LIBRARIAN_SID)) {
         return Err("the Librarian is already awake".into());
     }
     let mut intake = librarian_intake()
@@ -12221,7 +12250,9 @@ fn spawn_main(
     roles: State<PaneRoles>,
     names: State<PaneNames>,
 ) -> Result<SiblingInfo, String> {
-    if panes.0.lock().unwrap().contains_key(MAIN_SID) {
+    // L374 (2): a dead child in the map is not awake (its exit recorded, nothing reopening it): the spawn takes the seat over
+    let in_map = panes.0.lock().unwrap().contains_key(MAIN_SID);
+    if seat_awake(in_map, exit_gate_for(&app, MAIN_SID)) {
         return Err("the Main instance is already awake".into());
     }
     let cwd = main_cwd();
@@ -13245,20 +13276,19 @@ fn pty_kill(panes: State<Panes>, sandboxes: State<PaneSandboxes>, pane: String) 
 /// in the attic and the fresh session has written nothing yet, so `--resume` is refused by the vendor ("No conversation found");
 /// the reopen then starts fresh on the same id (`--session-id`), as `spawn_librarian` does with no transcript.
 fn reopen_resumes(transcript: &Path) -> bool {
-    let _ = transcript;
-    true
+    transcript.exists()
 }
 
 /// L374 (2): is a fixed seat awake, for its spawn command? A child in the map is awake unless the exit gate refuses for it (its exit
 /// is recorded under the pid the map holds and nothing is reopening it): a dead child does not answer "already awake".
 fn seat_awake(in_map: bool, gate: pane_exit::ExitGate) -> bool {
-    let _ = gate;
-    in_map
+    in_map && !matches!(gate, pane_exit::ExitGate::Refuse(_))
 }
 
 fn pty_reopen(app: AppHandle, panes: State<Panes>, pane: String, cwd: String) -> Result<(), String> {
     let resolved_cwd = if cwd.trim().is_empty() { home() } else { cwd };
-    let session = spawn_claude_pane(app.clone(), pane.clone(), resolved_cwd, true, true)?;
+    let resume = reopen_resumes(&pane_jsonl(&pane, &resolved_cwd));
+    let session = spawn_claude_pane(app.clone(), pane.clone(), resolved_cwd, resume, true)?;
     // D424 (P items 2, 5): the held messages wait for THIS child, and once it is in, the dead child's exit and its last
     // ready stamp stop counting for the pane
     app.state::<Inbox>().restart_wait(&pane, Instant::now());
@@ -13395,7 +13425,8 @@ fn on_pane_exit(app: &AppHandle, pane: &str, pid: Option<u32>, code: Option<u32>
     let Some(cwd) = cwd else { return };
     let who = if pane == THIRD_PLACE_SID { "the Third Place".to_string() } else { short_id(pane).to_string() };
     harvest_guard::recover(reopened_at().lock()).insert(pane.to_string(), at_ms);
-    let reopened = spawn_claude_pane(app.clone(), pane.to_string(), cwd, true, true);
+    let resume = reopen_resumes(&pane_jsonl(pane, &cwd));
+    let reopened = spawn_claude_pane(app.clone(), pane.to_string(), cwd, resume, true);
     match reopened {
         Ok(session) => {
             // the messages held across the reopen wait for THIS child from now; restarted before the new pid lands, so
@@ -13404,7 +13435,8 @@ fn on_pane_exit(app: &AppHandle, pane: &str, pid: Option<u32>, code: Option<u32>
             insert_pane(&app.state::<Panes>(), pane.to_string(), session);
             new_session_for(pane);
             harvest_guard::recover(reopening().lock()).remove(pane);
-            chair_audit(app, format!("pane REOPENED -> {who}: resumed the same session, once, automatically"));
+            let how = if resume { "resumed the same session" } else { "no transcript to resume, so started fresh on the same id" };
+            chair_audit(app, format!("pane REOPENED -> {who}: {how}, once, automatically"));
             let _ = app.emit("pane-reopened", pane);
         }
         Err(e) => {
@@ -20262,7 +20294,7 @@ const LEAVE_PUBLISH_TIMEOUT: Duration = Duration::from_secs(900);
 const SEAT_TEARDOWN_POLLS: u32 = 50;
 const SEAT_TEARDOWN_POLL: Duration = Duration::from_millis(100);
 /// §2.9 B2-1: how long the close waits for spawns already in flight to land in Panes before it drains — 100 checks,
-/// 100 ms apart, 10 s: RESUME_CONFIRM's 1 s, which a healthy resume sits in, plus margin for the spawn around it. A count
+/// 100 ms apart, 10 s: RESUME_CONFIRM's 3 s (1 s before L374), which a healthy resume sits in, plus margin for the spawn around it. A count
 /// above zero at the bound is NOT DONE, naming the count; the save still runs.
 const SPAWN_FLIGHT_POLLS: u32 = 100;
 const SPAWN_FLIGHT_POLL: Duration = Duration::from_millis(100);
@@ -32144,6 +32176,9 @@ mod retire_wiring_tests {
     }
 
     /// Crash: `--resume`. The crash path never reads or writes a marker, and still asks for the same session back.
+    /// AMENDED L374 (pane P): the two pins on a constant `true` are gone, because the rule changed: a reopen resumes when the
+    /// transcript is on disk and starts fresh when it is not (after a retire it is in the attic, and `--resume` is refused). The
+    /// crash case keeps its transcript, so it still resumes; `l374_seat_close_tests` pins the decision and proves it on files.
     #[test]
     fn a_crash_still_resumes_and_never_touches_the_marker() {
         let s = src();
@@ -32152,8 +32187,8 @@ mod retire_wiring_tests {
             assert!(!b.contains("retire"), "{f} reads or writes the retire marker: a crash would wake a seat blank");
             assert!(b.contains("spawn_claude_pane(app.clone(), pane"), "{f}: its reopen spawn moved");
         }
-        assert!(body(&s, "fn on_pane_exit(").contains("spawn_claude_pane(app.clone(), pane.to_string(), cwd, true, true)"));
-        assert!(body(&s, "fn pty_reopen(").contains("spawn_claude_pane(app.clone(), pane.clone(), resolved_cwd, true, true)"));
+        assert!(body(&s, "fn on_pane_exit(").contains("spawn_claude_pane(app.clone(), pane.to_string(), cwd, resume, true)"));
+        assert!(body(&s, "fn pty_reopen(").contains("spawn_claude_pane(app.clone(), pane.clone(), resolved_cwd, resume, true)"));
     }
 
     /// The letter is inherited: a retired builder comes back on its OWN pane id (letters are keyed by pane id), and nothing on the
@@ -32675,7 +32710,7 @@ mod l374_seat_close_tests {
     #[test]
     fn the_waiter_reports_an_exit_only_for_the_current_child() {
         let b = body(&src(), "fn spawn_claude_pane(");
-        let check = b.find("take_emu_if_current(&mut map.0.lock().unwrap(), &pane_id, &emu_w)").expect("the waiter does not ask whose exit it is");
+        let check = b.find("take_emu_if_current(&mut map.0.lock().unwrap(), &pane_id, &emu_x)").expect("the waiter does not ask whose exit it is");
         let gate = b.find("if current {\n            let _ = app.emit(\"pty-exit\", &pane_id);").expect("pty-exit is not gated on the current child");
         assert!(check < gate);
     }
