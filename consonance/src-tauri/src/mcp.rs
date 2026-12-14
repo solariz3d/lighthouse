@@ -45,6 +45,12 @@ const THIRD_PLACE_NOT_ECHOED: &str = "Your words are not echoed on the shared bo
 /// carries one verb, call_librarian (`new`), to the one seat its address row names.
 pub const THIRD_PLACE_MOUNT: &str = "third-place";
 
+/// HARMONIA, THE LANDER'S SEAT (L368, named 07:19). Not a letter: a fixed seat, like the librarian and the Third Place. This identity
+/// resolves to the `harmonia` seat, whose one address row is `call_librarian` (the landing's ring). The seat's spawn, intake and
+/// retire are O's; the string is O's `HARMONIA_SEAT` (o-harmonia 4ff5b9f1d), pinned by `harmonia_mount_tests`. L369 (C): its
+/// route `/mcp/harmonia` and its config `config_path_harmonia`, so a Harmonia pane connects as this seat and not as `/mcp`'s.
+pub const HARMONIA_MOUNT: &str = "harmonia";
+
 // per-verb refusal throttle state: verb -> (last posted ms, refusals absorbed since)
 static REFUSALS: Mutex<Option<HashMap<String, (u64, u32)>>> = Mutex::new(None);
 const REFUSAL_WINDOW_MS: u64 = 60_000;
@@ -528,6 +534,7 @@ impl ConsonanceMcp {
     fn seat(&self) -> String {
         match &self.identity {
             Some(m) if m == THIRD_PLACE_MOUNT => "third_place".to_string(),
+            Some(m) if m == HARMONIA_MOUNT => "harmonia".to_string(),
             Some(l) => crate::seat_role_for_letter(l).to_string(),
             None => "committee".to_string(),
         }
@@ -1433,6 +1440,11 @@ pub fn config_path_third_place() -> std::path::PathBuf {
     data_dir().join("mcp.consonance.third-place.json")
 }
 
+/// L369 (pane C): Harmonia's config, naming `/mcp/harmonia`. The spawn hands it to the pane whose id is O's `HARMONIA_SID`.
+pub fn config_path_harmonia() -> std::path::PathBuf {
+    data_dir().join("mcp.consonance.harmonia.json")
+}
+
 pub fn config_path_for(letter: char) -> std::path::PathBuf {
     data_dir().join(format!("mcp.consonance.{letter}.json"))
 }
@@ -2118,6 +2130,10 @@ pub fn start(
             let _ = std::fs::write(config_path_third_place(), format!(
                 "{{\"mcpServers\":{{\"consonance\":{{\"type\":\"http\",\"url\":\"http://127.0.0.1:{port}/mcp/{THIRD_PLACE_MOUNT}\"}}}}}}"
             ));
+            // L369 (pane C): Harmonia's own config, naming its own route; the spawn hands it to the pane with O's HARMONIA_SID.
+            let _ = std::fs::write(config_path_harmonia(), format!(
+                "{{\"mcpServers\":{{\"consonance\":{{\"type\":\"http\",\"url\":\"http://127.0.0.1:{port}/mcp/{HARMONIA_MOUNT}\"}}}}}}"
+            ));
             let _ = tx.send(port);
 
             // One mount per identity. rmcp builds a handler per connection from a factory
@@ -2147,6 +2163,7 @@ pub fn start(
                 router = router.nest_service(&format!("/mcp/{letter}"), make(Some(letter.to_string())));
             }
             router = router.nest_service(&format!("/mcp/{THIRD_PLACE_MOUNT}"), make(Some(THIRD_PLACE_MOUNT.to_string())));
+            router = router.nest_service(&format!("/mcp/{HARMONIA_MOUNT}"), make(Some(HARMONIA_MOUNT.to_string())));
             let _ = axum::serve(listener, router).await;
         });
     });
@@ -5100,6 +5117,62 @@ mod third_place_mount_tests {
     #[test]
     fn the_third_place_has_its_own_config() {
         assert!(config_path_third_place().to_string_lossy().ends_with("mcp.consonance.third-place.json"));
+    }
+}
+
+// L369 (pane C): HARMONIA'S MOUNT. B's row 5 and executor (L368) route a ring from the `harmonia` seat, but no connection could BE that
+// seat: there was no `/mcp/harmonia` route and no config naming it, so a Harmonia pane connected on the shared `/mcp` as an unidentified
+// `committee` seat with no letter, and its call_librarian was refused by the lettered panes' executor. These rows pin the three pieces a
+// seat needs to be reached by its own mount: a route, a config file that names the route, and the seat the route resolves to.
+#[cfg(test)]
+mod harmonia_mount_tests {
+    use super::*;
+
+    fn server(identity: Option<&str>) -> ConsonanceMcp {
+        let (p, _) = tokio::sync::mpsc::unbounded_channel();
+        let (c, _) = tokio::sync::mpsc::unbounded_channel();
+        ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), identity.map(|s| s.to_string()),
+            Arc::new(std::sync::atomic::AtomicBool::new(false)))
+    }
+    fn start_body() -> String {
+        let src = std::fs::read_to_string("src/mcp.rs").expect("read own source").replace("\r\n", "\n");
+        let f = src.split("\npub fn start(").nth(1).expect("mcp::start moved").to_string();
+        f.split("\n}\n").next().unwrap_or(&f).to_string()
+    }
+
+    /// THE SEAM with O (o-harmonia 4ff5b9f1d, main.rs `HARMONIA_SEAT`): the mount and the seat are the string "harmonia", exactly.
+    #[test]
+    fn the_harmonia_mount_is_the_harmonia_seat() {
+        assert_eq!(HARMONIA_MOUNT, "harmonia");
+        assert_eq!(server(Some(HARMONIA_MOUNT)).seat(), "harmonia");
+    }
+
+    /// Its own config file, beside the Third Place's.
+    #[test]
+    fn harmonia_has_its_own_config() {
+        assert!(config_path_harmonia().to_string_lossy().ends_with("mcp.consonance.harmonia.json"));
+        assert_ne!(config_path_harmonia(), config_path_third_place());
+        assert_ne!(config_path_harmonia(), config_path());
+    }
+
+    /// The server writes that file naming `/mcp/harmonia`, and mounts that route with the Harmonia identity. Without the route the
+    /// config would name a path nothing serves; without the file the spawn has nothing to hand the pane.
+    #[test]
+    fn the_server_writes_the_config_and_mounts_the_route() {
+        let body = start_body();
+        assert!(body.contains("std::fs::write(config_path_harmonia(), format!("), "the config is not written:\n{body}");
+        assert!(body.contains("/mcp/{HARMONIA_MOUNT}\\\""), "the config does not name the Harmonia route");
+        assert!(body.contains("router.nest_service(&format!(\"/mcp/{HARMONIA_MOUNT}\"), make(Some(HARMONIA_MOUNT.to_string())))"),
+            "the route is not mounted with the Harmonia identity");
+    }
+
+    /// Harmonia is a pane in the room, not behind a membrane: the mount keeps a pane's verbs (only the Third Place's is trimmed),
+    /// and call_librarian, the one ring its address row routes, is among them.
+    #[test]
+    fn the_harmonia_mount_keeps_a_panes_verbs() {
+        let mut t: Vec<String> = server(Some(HARMONIA_MOUNT)).tool_router.list_all().into_iter().map(|t| t.name.to_string()).collect();
+        t.sort();
+        assert!(t.contains(&"call_librarian".to_string()) && t.contains(&"read_board".to_string()) && t.contains(&"post_board".to_string()), "{t:?}");
     }
 }
 

@@ -117,6 +117,8 @@
   // D476: the Third Place's ring to the librarian (ADDRESS_TABLE row 3). Read for its ACTOR, and never a hop: the Third Place is
   // not a loop station, so its ring moves no arrow and opens no dwell.
   var RE_THIRD_PLACE = /^call_librarian \[third-place\] -> LIB \[([^\]]*)\]/;
+  // L368 (B): Harmonia's landing ring (ADDRESS_TABLE row 5). Unlike the Third Place's it IS a hop, the lander handing back to LIB.
+  var RE_HARMONIA = /^call_librarian \[harmonia\] -> LIB \[([^\]]*)\]/;
 
   // A FOURTH CONTRACT WITH main.rs, and it is pinned in the test against main.rs's own source for
   // the same reason the three above are: `chain_state` returns this exact sentence when every lap
@@ -162,6 +164,8 @@
     if (m) return { kind: 'dispatch', from: 'orch', to: 'pane', paneId: m[1], receipt: m[2], confirmed: confirmedReceipt('dispatch', m[2]) };
     m = RE_HANDBACK.exec(text);
     if (m) return { kind: 'handback', from: 'pane', to: 'lib', letter: m[1], receipt: m[2], confirmed: confirmedReceipt('handback', m[2]) };
+    m = RE_HARMONIA.exec(text);   // L368: the lander's landing, a hand-back to LIB from Harmonia's own seat
+    if (m) return { kind: 'handback', from: 'pane', to: 'lib', letter: 'harmonia', receipt: m[1], confirmed: confirmedReceipt('handback', m[1]) };
     m = RE_RING.exec(text);
     if (m) return { kind: 'ring', from: 'lib', to: 'orch', receipt: m[1], confirmed: confirmedReceipt('ring', m[1]) };
     return null;                                          // FAILED / REFUSED / EXPIRED land here
@@ -176,6 +180,7 @@
     if (!entry || entry.pane !== 'chair') return null;   // the spoof guard, as for hops
     var text = String(entry.text || '');
     if (RE_THIRD_PLACE.test(text)) return 'third-place';
+    if (RE_HARMONIA.test(text)) return 'harmonia';
     if (RE_DISPATCH.test(text)) return 'orch';
     var m = RE_HANDBACK.exec(text);
     if (m) return m[1];

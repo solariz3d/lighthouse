@@ -715,6 +715,7 @@ function setSeatWake(role, state) {
   if (role === 'main') setWakeMain(state);
   else if (role === 'librarian') setWakeLibrarian(state);
   else if (role === 'third_place') setWakeThirdPlace(state);
+  else if (role === 'harmonia') setWakeHarmonia(state);
 }
 
 function setWakeThirdPlace(state) {
@@ -724,6 +725,36 @@ function setWakeThirdPlace(state) {
 }
 
 function resetWakeThirdPlace() { setWakeThirdPlace('idle'); }
+
+/* L368 (B): Harmonia, the lander's own seat. Same shape as the librarian's and the Third Place's: a persistent seat in its own tab.
+ * Harmonia's backend (spawn, intake, retire) is O's; `spawn_harmonia` is the command this calls. */
+const WAKE_HARMONIA_STATES = {
+  idle:   { disabled: false, text: 'Wake Harmonia' },
+  waking: { disabled: true,  text: 'waking…' },
+  awake:  { disabled: true,  text: 'Harmonia is awake' },
+  reopening: { disabled: true, text: "Harmonia's process exited — reopening it once" },
+  exited: { disabled: true, text: "Harmonia's process EXITED — ↻ on Harmonia's pane" },
+};
+
+function setWakeHarmonia(state) {
+  const btn = document.getElementById('wakeharmonia');
+  const s = WAKE_HARMONIA_STATES[state];
+  if (btn && s) { btn.disabled = s.disabled; btn.textContent = s.text; }
+}
+
+async function wakeHarmonia(how) {
+  setWakeHarmonia('waking');
+  try {
+    const r = await inv('spawn_harmonia');
+    attachPane(r.pane, '◈ Harmonia', r.cwd, 'harmonia', 'harmoniapane');
+    setWakeHarmonia('awake');
+    setStatus('Harmonia is awake — they join the pieces and land them');
+  } catch (e) {
+    if (how === AT_LAUNCH && alreadyRunning(e)) { setWakeHarmonia('awake'); return; }
+    setStatus('' + e);
+    setWakeHarmonia('idle');
+  }
+}
 
 async function wakeThirdPlace(how) {
   setWakeThirdPlace('waking');
@@ -1148,6 +1179,10 @@ const wl = document.getElementById('wakelibrarian');
 if (wl) wl.onclick = wakeLibrarian;
 const wtp = document.getElementById('wakethirdplace');
 if (wtp) wtp.onclick = wakeThirdPlace;
+const wh = document.getElementById('wakeharmonia');
+if (wh) wh.onclick = wakeHarmonia;
+const htab = document.querySelector('.tabs button[data-tab="harmonia"]');
+if (htab) htab.addEventListener('click', () => setTimeout(fitAll, 40));
 const tptab = document.querySelector('.tabs button[data-tab="thirdplace"]');
 if (tptab) tptab.addEventListener('click', () => setTimeout(fitAll, 40));
 const ltab = document.querySelector('.tabs button[data-tab="librarian"]');
@@ -1220,7 +1255,8 @@ async function restoreKeptPanes() {
 
 // D696, the keeper (13:47): "just make it so it opens and they r awake"; amended at 13:51, "only used for very niche
 // circumstances". So ONLY on a launch started with CONSONANCE_WAKE_ALL=1 (main.rs WAKE_ALL_ENV, answered by wake_all_at_launch):
-// after the kept panes, Main, then the librarian, then the Third Place, one at a time, with the functions their buttons call.
+// after the kept panes, Main, then the librarian, then Harmonia (L369), then the Third Place, one at a time, with the functions their
+// buttons call.
 // Any other launch, and an app without the command, leaves them to their buttons, as before. Here rather than at the call below
 // so the stick's release (stick.js, which calls restoreKeptPanes once the transfer window lets the seats go) wakes them too. A
 // seat already running is a no-op (see AT_LAUNCH); one seat's failure is shown and the next is still woken (each catches its own).
@@ -1230,6 +1266,7 @@ async function wakeSeatsAtLaunch() {
   if (!asked) return;
   await wakeMain(AT_LAUNCH);
   await wakeLibrarian(AT_LAUNCH);
+  await wakeHarmonia(AT_LAUNCH);      // L369 (C): the lander, between the librarian and the Third Place, as the tabs are
   await wakeThirdPlace(AT_LAUNCH);
   // D696 amendment 2 (13:51-13:52): then ONE fixed line to Main saying why it woke. No target and no text from here: main.rs holds
   // the text (RESTART_LINE) and decides (flag, Main awake, once per launch), and sends it through the normal door, queued until Main

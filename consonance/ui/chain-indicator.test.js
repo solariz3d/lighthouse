@@ -1203,6 +1203,15 @@ ta('start() is inert when the chip is absent — it must never throw into the pa
   return Promise.resolve();
 });
 
+// L368 (B): Harmonia's landing ring (row 5) is a hop to LIB, read with their name as its actor; the Third Place's still is not.
+t('harmonia: the landing ring from Harmonia is a hand-back hop to LIB, and its actor is harmonia', () => {
+  const row = { pane: 'chair', text: 'call_librarian [harmonia] -> LIB [Received]: "L368 landed"' };
+  const hop = C.readHop(row);
+  assert.ok(hop && hop.kind === 'handback' && hop.to === 'lib' && hop.letter === 'harmonia', JSON.stringify(hop));
+  assert.strictEqual(C.readActor(row), 'harmonia');
+  assert.strictEqual(C.readHop({ pane: 'B', text: row.text }), null, 'the spoof guard holds for the Harmonia row too');
+});
+
 // L368 (B): the `fanout` holder is drawn, not dropped: the arrow points at the chair that collects, the aura on the builders.
 t('fanout: holderArrow and holderTab both draw it', () => {
   assert.deepStrictEqual(C.holderArrow('fanout'), { who: 'orch', verb: 'to hand back to, collected once' });

@@ -30,6 +30,7 @@ function region(src, start, end) {
 const MAIN_SID = '0c0c0c0a-0000-4000-8000-000000000a01';
 const LIB_SID = '0c0c0c0b-0000-4000-8000-00000000115b';
 const TP_SID = '3d000000-0000-4000-8000-000000003d00';
+const HAR_SID = '4a000000-0000-4000-8000-0000004a4a01';   // L369 (C): O's HARMONIA_SID
 
 /** The seat's spawn command in main.rs, from its name to the backend's refusal of a second one: [the text before it, the words]. */
 function refusalOf(cmd) {
@@ -41,6 +42,7 @@ function refusalOf(cmd) {
 const SEATS = {
   spawn_main: { role: 'main', ...refusalOf('spawn_main'), sid: MAIN_SID, constName: 'MAIN_SID' },
   spawn_librarian: { role: 'librarian', ...refusalOf('spawn_librarian'), sid: LIB_SID, constName: 'LIBRARIAN_SID' },
+  spawn_harmonia: { role: 'harmonia', ...refusalOf('spawn_harmonia'), sid: HAR_SID, constName: 'HARMONIA_SID' },
   spawn_third_place: { role: 'third_place', ...refusalOf('spawn_third_place'), sid: TP_SID, constName: 'THIRD_PLACE_SID' },
 };
 
@@ -74,14 +76,14 @@ async function launch({ flag = false, running = [], refuseAll = null, noKept = f
   const src = region(term, 'const WAKE_MAIN_STATES', '// ---- Stage 6') + '\n' + region(term, 'async function restoreKeptPanes(', 'const cvc =');
   // eslint-disable-next-line no-new-func
   const fns = new Function('inv', 'document', 'setStatus', 'attachPane', 'paintScrollback', 'refreshPaneLetters',
-    src + '\nreturn { wakeMain, wakeLibrarian, wakeThirdPlace, restoreKeptPanes };')(
+    src + '\nreturn { wakeMain, wakeLibrarian, wakeHarmonia, wakeThirdPlace, restoreKeptPanes };')(
     inv, document, (s) => statuses.push(s), (...a) => attached.push(a), async () => {}, async () => {});
   for (let i = 0; i < 50; i++) await new Promise((r) => setImmediate(r));
   const label = (id) => (buttons.get(id) || {}).textContent;
   return { ...fns, log, attached, statuses, held, buttons, label, lineArgs, settle: async () => { for (let i = 0; i < 50; i++) await new Promise((r) => setImmediate(r)); } };
 }
 
-t('with no flag (a shortcut launch) nothing is woken: the kept panes come back and the three wait for their buttons', async () => {
+t('with no flag (a shortcut launch) nothing is woken: the kept panes come back and the four wait for their buttons', async () => {
   // false: the app's answer with no CONSONANCE_WAKE_ALL=1. MISSING: an app built before D696. 1 and 'true': only a real true counts.
   for (const flag of [false, MISSING, 1, 'true']) {
     const app = await launch({ flag });
@@ -90,41 +92,43 @@ t('with no flag (a shortcut launch) nothing is woken: the kept panes come back a
     assert.ok(!app.log.includes('restart_line_to_main'), `${what}: the restart line was asked for`);
     assert.strictEqual(app.attached.length, 2, `${what}: only the two kept panes attach`);
     assert.deepStrictEqual(app.statuses, ['2 kept instances resumed'], `${what}: ${JSON.stringify(app.statuses)}`);
-    for (const b of ['wakemain', 'wakelibrarian', 'wakethirdplace']) assert.ok(!app.buttons.has(b), `${what}: ${b} was touched`);
+    for (const b of ['wakemain', 'wakelibrarian', 'wakeharmonia', 'wakethirdplace']) assert.ok(!app.buttons.has(b), `${what}: ${b} was touched`);
   }
 });
 
-t('with the flag, a launch wakes Main, then the librarian, then the Third Place, each once, after the kept panes', async () => {
+t('with the flag, a launch wakes Main, then the librarian, then Harmonia, then the Third Place, each once, after the kept panes', async () => {
   const app = await launch({ flag: true });
   assert.deepStrictEqual(app.log, ['list_kept_panes', 'resume_pane', 'resume_pane', 'wake_all_at_launch', ...SPAWNS, 'restart_line_to_main'], 'the launch called: ' + app.log.join(', '));
   assert.deepStrictEqual(app.attached.slice(2).map((a) => [a[0], a[3], a[4]]),
-    [[MAIN_SID, 'main', 'mainpane'], [LIB_SID, 'librarian', 'librarianpane'], [TP_SID, 'third_place', 'thirdplacepane']]);
+    [[MAIN_SID, 'main', 'mainpane'], [LIB_SID, 'librarian', 'librarianpane'], [HAR_SID, 'harmonia', 'harmoniapane'], [TP_SID, 'third_place', 'thirdplacepane']]);
   assert.strictEqual(app.label('wakemain'), 'Main is awake');
   assert.strictEqual(app.label('wakelibrarian'), 'the librarian is awake');
+  assert.strictEqual(app.label('wakeharmonia'), 'Harmonia is awake');
   assert.strictEqual(app.label('wakethirdplace'), 'the third place is open');
 });
 
-t('with the flag, the restart line is asked for once, after all three are woken, with no target and no text', async () => {
+t('with the flag, the restart line is asked for once, after all four are woken, with no target and no text', async () => {
   const app = await launch({ flag: true });
   const asks = app.log.map((c, i) => [c, i]).filter(([c]) => c === 'restart_line_to_main');
   assert.strictEqual(asks.length, 1, 'asked ' + asks.length + ' times: ' + app.log.join(', '));
-  assert.ok(asks[0][1] > app.log.indexOf('spawn_third_place'), 'asked before the three were woken: ' + app.log.join(', '));
+  assert.ok(asks[0][1] > app.log.indexOf('spawn_third_place'), 'asked before the four were woken: ' + app.log.join(', '));
   assert.deepStrictEqual(app.lineArgs, [undefined], 'the UI handed the command a target or a text: ' + JSON.stringify(app.lineArgs));
   // and the command exists and is registered; main.rs's own rows hold the text, Main-only, the door and the once
   assert.match(rs, /\n#\[tauri::command\]\nfn restart_line_to_main\(app: AppHandle\) -> String \{/, 'main.rs defines no restart_line_to_main(app) command');
   assert.match(rs, /^ {12}restart_line_to_main,$/m, 'restart_line_to_main is not in generate_handler');
 });
 
-t('with the flag, a launch with all three up spawns nothing new, says nothing, and the buttons read awake', async () => {
-  const app = await launch({ flag: true, running: [MAIN_SID, LIB_SID, TP_SID] });
+t('with the flag, a launch with all four up spawns nothing new, says nothing, and the buttons read awake', async () => {
+  const app = await launch({ flag: true, running: [MAIN_SID, LIB_SID, HAR_SID, TP_SID] });
   assert.deepStrictEqual(app.log.filter((c) => SPAWNS.includes(c)), SPAWNS, 'each seat was asked once: ' + app.log.join(', '));
-  assert.strictEqual(app.held.size, 3, 'a second seat was made');
+  assert.strictEqual(app.held.size, 4, 'a second seat was made');
   assert.strictEqual(app.attached.length, 2, 'a pane was attached for a seat already running');
   assert.deepStrictEqual(app.statuses, ['2 kept instances resumed'], 'a refusal reached the status line: ' + JSON.stringify(app.statuses));
   assert.strictEqual(app.label('wakemain'), 'Main is awake');
   assert.strictEqual(app.label('wakelibrarian'), 'the librarian is awake');
+  assert.strictEqual(app.label('wakeharmonia'), 'Harmonia is awake');
   assert.strictEqual(app.label('wakethirdplace'), 'the third place is open');
-  for (const b of ['wakemain', 'wakelibrarian', 'wakethirdplace']) assert.strictEqual(app.buttons.get(b).disabled, true, b + ' left clickable');
+  for (const b of ['wakemain', 'wakelibrarian', 'wakeharmonia', 'wakethirdplace']) assert.strictEqual(app.buttons.get(b).disabled, true, b + ' left clickable');
 });
 
 t("the backend's refusal of a second seat comes before any spawn, any board row and any log line (main.rs)", () => {
@@ -140,7 +144,7 @@ t("the backend's refusal of a second seat comes before any spawn, any board row 
 });
 
 t('a click on a running seat is unchanged: the backend says so and the button comes back', async () => {
-  const app = await launch({ flag: true, running: [MAIN_SID, LIB_SID, TP_SID] });
+  const app = await launch({ flag: true, running: [MAIN_SID, LIB_SID, HAR_SID, TP_SID] });
   app.statuses.length = 0;
   await app.wakeMain({ type: 'click' });                // onclick hands the function its MouseEvent
   assert.deepStrictEqual(app.statuses, [SEATS.spawn_main.words]);
@@ -152,25 +156,26 @@ t('with the flag, any other refusal at launch is shown, the button stays clickab
   const why = 'SEAT WITHHELD — the stick is holding the seats for its window';
   const app = await launch({ flag: true, refuseAll: why });
   assert.deepStrictEqual(app.log.filter((c) => SPAWNS.includes(c)), SPAWNS, 'a refusal stopped the next seat: ' + app.log.join(', '));
-  assert.deepStrictEqual(app.statuses, ['2 kept instances resumed', why, why, why]);
+  assert.deepStrictEqual(app.statuses, ['2 kept instances resumed', why, why, why, why]);
   assert.strictEqual(app.label('wakemain'), 'Wake the orchestrator');
   assert.strictEqual(app.label('wakelibrarian'), 'Wake the librarian');
+  assert.strictEqual(app.label('wakeharmonia'), 'Wake Harmonia');
   assert.strictEqual(app.label('wakethirdplace'), 'Open the third place');
 });
 
-t('with the flag, a launch the stick held wakes the three when stick.js releases the seats (it calls restoreKeptPanes again)', async () => {
+t('with the flag, a launch the stick held wakes the four when stick.js releases the seats (it calls restoreKeptPanes again)', async () => {
   assert.match(fs.readFileSync(path.join(__dirname, 'stick.js'), 'utf8'), /await restoreKeptPanes\(\)/, 'stick.js no longer calls restoreKeptPanes on release');
   const app = await launch({ flag: true, refuseAll: 'SEAT WITHHELD' });
-  assert.ok(!app.attached.some((x) => [MAIN_SID, LIB_SID, TP_SID].includes(x[0])), 'a held launch attached a seat');
+  assert.ok(!app.attached.some((x) => [MAIN_SID, LIB_SID, HAR_SID, TP_SID].includes(x[0])), 'a held launch attached a seat');
   app.log.length = 0;
   await app.restoreKeptPanes();                         // stick.js release(): the second call
   assert.deepStrictEqual(app.log.filter((c) => SPAWNS.includes(c)), SPAWNS, 'the release did not reach the seats: ' + app.log.join(', '));
 });
 
-t('with the flag, a launch whose kept list cannot be read still wakes the three', async () => {
+t('with the flag, a launch whose kept list cannot be read still wakes the four', async () => {
   const app = await launch({ flag: true, noKept: true });
   assert.deepStrictEqual(app.log, ['list_kept_panes', 'wake_all_at_launch', ...SPAWNS, 'restart_line_to_main'], 'the launch called: ' + app.log.join(', '));
-  assert.strictEqual(app.attached.length, 3);
+  assert.strictEqual(app.attached.length, 4);
 });
 
 (async () => {
