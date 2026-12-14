@@ -62,3 +62,16 @@ It agreed with all of the above, and found five more:
 3. **The Third Place runs on the full intake.** Its CLAUDE.md is 125,621 B, and it has the highest median since the restart: 236,527. Its own core waits on his word (`handoff_chair_2026-12-14-L.md:28`). Not routed; his.
 4. **The 30% falsifier's base is wrong in D's plans.** `plan_hub_night` :5 and `plan_graph_build` :41 use about 9.3M. The research's base is 6.06M input-equivalents per landed change, so the bar is ≤4.24M (research :41-45, :120, :163).
 5. **Harmonia is not yet the only seat that pushes** (L's handoff :62). Since 16:46Z, push-gate.jsonl shows pushes by the librarian, C, P, O, E and A, and none by Harmonia. Builders pushing their own work branches is fine. Pushes to main belong to Harmonia.
+
+## His 17:44: lighthouse first, then the hub as the measured load
+His words: "you need to get lighthouse right before. I want the setup to run lean to test to see if we rlly save usage, but all the seats opened larged".
+Why they opened large: at the 23:11Z restart every seat RESUMED its old thread (persist.log). A core reaches only a fresh session.
+
+**The order, replacing "Order" above for the hub night:**
+1. **Hub building pauses.** h2, h3 and h5, already in flight, finish their hand-backs and take no new work. W2, W3 and W4 wait.
+2. **D720 lands.** It includes fix piece 4: the CORE INTAKE FALLBACK "no core" for main, the librarian and the Third Place at 23:24:35Z. Without it, a fresh seat wakes on the full intake, which is large again.
+3. **S1 lands:** the startup trim and the Built stamp moved below the stable prefix.
+4. **The lean restart.** Once every hand-back is on disk, write a retire marker (`<data>/retire/<pane id>`, retire.rs:5-35) for every seat. Then his rebuild and restart opens all of them fresh on their cores. Their transcripts go to the attic; none are deleted.
+   - The Third Place's own core is his call. Without it, that seat stays on its 125 KB intake.
+5. **The whole-machine test, steps 1-5.** Step 2 is the before-and-after for S1.
+6. **The window opens** at that restart, and the hub's world line (W2, W3, W4) is the work it measures.
