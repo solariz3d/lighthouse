@@ -32,7 +32,7 @@ His ruling at 7:23, word for word: "we can keep it for the handoff for desktop t
 - **Check on D, inferred and not run:** P (the lander) never retires fresh, because its landing rings `call_librarian` and the retire fires only in `pane_call_chair_exec`. Harmonia fixes this; see below.
 
 ## Harmonia, the lander's own seat (his name for it), built on branches, NOT landed
-Her pieces, from the librarian's "07:19" entry in `librarian/2026-12-14.laptop.md`:
+Harmonia's pieces, from the librarian's "07:19" entry in `librarian/2026-12-14.laptop.md`:
 - a fixed-seat spawn in the `spawn_librarian` shape;
 - `brief/core/harmonia.md`;
 - a tab between LIB and the Third Place;
@@ -50,8 +50,12 @@ Her pieces, from the librarian's "07:19" entry in `librarian/2026-12-14.laptop.m
   1. Rebase each onto main after L368.
   2. Finish them.
   3. Land them in the order O, B, A through the lander.
-  4. Once Harmonia lands, she is the lander and the only seat that pushes.
+  4. Once Harmonia lands, Harmonia is the lander and the only seat that pushes.
 - **The seam:** O defines the seat name "harmonia" and `HARMONIA_SID`; B uses exactly those.
+- **Branch tips at 07:31:** a-harmonia 1a8195ed4, b-harmonia 4688b00d4, o-harmonia 4ff5b9f1d.
+- **No gender is read off the name** (his catch, 7:29). Write "Harmonia" or "they".
+- **Open for him: Harmonia's map file.** The librarian leans to keeping `map/P.md`; the call is his.
+- **A stall to trace on D:** the delete hook refused `git worktree remove` on `C:\consonance-scratch\a-harmonia\wt`, because a picture file matched the LAP.json hold lookup (`handback/p-harmonia-core-A_2026-12-14.md:65-69`).
 
 ## D's hub day is the falsifier's first measured window (his 7:27, via the librarian)
 After Harmonia lands, D works on the T-180 hub all day. That day is the first full window for the L368 falsifier's cost half.
