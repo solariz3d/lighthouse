@@ -1297,6 +1297,50 @@ fn seat_launch(pane_id: &str, builder: bool) -> SeatLaunch {
     l
 }
 
+/// L363 part B (`exo_memory/third_place/plan_sealed_scratch_2026-12-13.md` §3 B): ONE CARGO BUILD FOLDER PER PANE, NOT PER LAP.
+/// Every lap folder that built Rust carried its own `target` (33.8 GB of 126 GB idle scratch was build output, plan §1); with
+/// `CARGO_TARGET_DIR=<scratch root>\.build\<letter>` on the pane, a pane's builds reuse one folder however many laps it runs.
+///
+/// THE SCRATCH ROOT is read the way `consonance/tools/scratch.js` `scratchRoot()` reads it: `CONSONANCE_SCRATCH`, else
+/// `scratch_dir` in ~/.consonance.json (a key the Settings tab does not own, so it is read raw, as `machine_identity` reads
+/// `machine_tag`). With neither there is NO build folder: scratch.js falls back to the temp dir, and a build folder in %TEMP% is
+/// the scatter this replaces. PURE (env and file text in, path out), so the rule is testable without the disk.
+fn scratch_root_from(env: Option<String>, config_text: Option<&str>) -> Option<PathBuf> {
+    if let Some(e) = env.map(|e| e.trim().to_string()).filter(|e| !e.is_empty()) {
+        return Some(PathBuf::from(e));
+    }
+    let v: serde_json::Value = serde_json::from_str(config_text?.trim_start_matches('\u{feff}')).ok()?;
+    v.get("scratch_dir").and_then(|x| x.as_str()).map(str::trim).filter(|s| !s.is_empty()).map(PathBuf::from)
+}
+
+fn scratch_root() -> Option<PathBuf> {
+    let text = fs::read_to_string(PathBuf::from(home()).join(".consonance.json")).ok();
+    scratch_root_from(std::env::var("CONSONANCE_SCRATCH").ok(), text.as_deref())
+}
+
+/// `<root>\.build\<letter>` for a lettered seat, else None. A letter is what `pane_letter` hands out: one of A-Z, alone or followed
+/// by a generation number (A2 .. Z99). Anything else (Main and the librarian have none, "#" when letters ran out, a value someone
+/// edited into letters.json) gets no folder, so no text from a file can become a path segment. PURE.
+fn pane_build_dir(root: Option<&Path>, letter: Option<&str>) -> Option<PathBuf> {
+    let l = letter?;
+    let mut cs = l.chars();
+    let first_ok = cs.next().map_or(false, |c| c.is_ascii_uppercase());
+    let rest: String = cs.collect();
+    let rest_ok = rest.is_empty() || (rest.len() <= 2 && rest.chars().all(|c| c.is_ascii_digit()) && !rest.starts_with('0'));
+    if !first_ok || !rest_ok {
+        return None;
+    }
+    Some(root?.join(".build").join(l))
+}
+
+/// L363 part B: SHARED TOOLS ONCE. `<root>\.tools\node_modules`, passed to every seat as NODE_PATH, so a lap that needs the room's
+/// shared node tools (on 12-13 three laps each held the same 58 MB set: puppeteer-core, three and the rest) resolves them from one folder
+/// instead of installing its own. Node reads NODE_PATH only after the normal node_modules walk fails, so a folder's own copy still wins;
+/// ESM `import` does not read it at all. Filling it is one `npm install --prefix <root>\.tools <packages>`, not done here. PURE.
+fn shared_tools_dir(root: Option<&Path>) -> Option<PathBuf> {
+    Some(root?.join(".tools").join("node_modules"))
+}
+
 fn spawn_claude_pane(app: AppHandle, pane_id: String, cwd: String, resume: bool, skip_perms: bool) -> Result<PtySession, String> {
     // L052: READ-ONLY IS ENFORCED HERE, AT THE ONE FUNNEL, and that is the whole enforcement.
     //
@@ -1454,6 +1498,22 @@ fn spawn_claude_pane(app: AppHandle, pane_id: String, cwd: String, resume: bool,
     if let Some(token) = native_door::door_token_path(read_letters().get(&pane_id).map(String::as_str), &data_dir(), &pane_id) {
         let _ = fs::remove_file(&token);
         cmd.env(native_door::TOKEN_ENV, &token);
+    }
+    // L363 part B: this pane's cargo builds go to <scratch root>\.build\<letter> (see `pane_build_dir`), and every seat's shared node tools
+    // resolve from <scratch root>\.tools\node_modules (`shared_tools_dir`). A target folder already set in
+    // Consonance's own environment is his and is left as it is. Anything that needs the exe a build made asks `cargo metadata` for
+    // target_directory, as launch.ps1 has since 07-28, rather than assuming <checkout>\src-tauri\target.
+    let scratch = scratch_root();
+    if std::env::var_os("CARGO_TARGET_DIR").is_none() {
+        if let Some(dir) = pane_build_dir(scratch.as_deref(), read_letters().get(&pane_id).map(String::as_str)) {
+            cmd.env("CARGO_TARGET_DIR", &dir);
+            plog(&format!("BUILD DIR pane={pane_id} CARGO_TARGET_DIR={}", dir.display()));
+        }
+    }
+    if std::env::var_os("NODE_PATH").is_none() {
+        if let Some(dir) = shared_tools_dir(scratch.as_deref()) {
+            cmd.env("NODE_PATH", &dir);
+        }
     }
     // ambient location (Settings): passed as env so session hooks see the chair's chosen sky
     // immediately on new spawns. Local env on a local child — never leaves this machine.
@@ -30583,3 +30643,61 @@ mod interrupted_status_tests {
 #[cfg(test)] #[path = "d476p4_review_c_tests.rs"] mod d476p4_review_c_tests;
 #[cfg(test)] #[path = "d476p4_rr_c_tests.rs"] mod d476p4_rr_c_tests;
 #[cfg(test)] #[path = "d476p4_rr2_c_tests.rs"] mod d476p4_rr2_c_tests;
+
+// L363 part B's rows sit at the END of the file: their text holds the literal "fn spawn_claude_pane(" that every spawn row searches for,
+// and above the fn it was found first (18 rows failed on the first run, brun_green_all.log).
+#[cfg(test)]
+mod pane_build_dir_tests {
+    use super::*;
+    #[test]
+    fn a_lettered_pane_builds_in_its_own_folder_under_the_scratch_root() {
+        let root = Path::new(r"C:\consonance-scratch");
+        assert_eq!(pane_build_dir(Some(root), Some("O")), Some(root.join(".build").join("O")));
+        assert_eq!(pane_build_dir(Some(root), Some("A2")), Some(root.join(".build").join("A2")));
+        assert_eq!(pane_build_dir(Some(root), Some("Z99")), Some(root.join(".build").join("Z99")));
+    }
+    #[test]
+    fn no_folder_for_anything_that_is_not_a_letter_or_with_no_scratch_root() {
+        let root = Path::new(r"C:\consonance-scratch");
+        for bad in ["", "#", "o", "AB", "A0", "A100", "A-", "..", r"..\x", "O/..", " O", "Ö"] {
+            assert_eq!(pane_build_dir(Some(root), Some(bad)), None, "{bad:?}");
+        }
+        assert_eq!(pane_build_dir(Some(root), None), None, "Main and the librarian have no letter");
+        assert_eq!(pane_build_dir(None, Some("O")), None, "no scratch root, no folder");
+    }
+    #[test]
+    fn the_scratch_root_is_the_env_first_then_scratch_dir_in_the_config() {
+        let cfg = r#"{"scratch_dir":"C:\\consonance-scratch","data_dir":"C:\\Consonance\\data"}"#;
+        assert_eq!(scratch_root_from(Some(r"D:\s".into()), Some(cfg)), Some(PathBuf::from(r"D:\s")));
+        assert_eq!(scratch_root_from(None, Some(cfg)), Some(PathBuf::from(r"C:\consonance-scratch")));
+        assert_eq!(scratch_root_from(Some("  ".into()), Some(cfg)), Some(PathBuf::from(r"C:\consonance-scratch")), "a blank env is unset");
+        assert_eq!(scratch_root_from(None, Some(&format!("\u{feff}{cfg}"))), Some(PathBuf::from(r"C:\consonance-scratch")), "a BOM is read past");
+    }
+    #[test]
+    fn no_scratch_root_when_neither_is_set_or_the_config_cannot_be_read() {
+        for raw in ["", "{ not json", "{}", r#"{"scratch_dir":""}"#, r#"{"scratch_dir":"   "}"#, r#"{"scratch_dir":7}"#] {
+            assert_eq!(scratch_root_from(None, Some(raw)), None, "{raw:?}");
+        }
+        assert_eq!(scratch_root_from(None, None), None, "no config file");
+    }
+    #[test]
+    fn the_spawn_sets_cargo_target_dir_from_the_pane_letter_and_never_over_one_already_set() {
+        let s = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/main.rs")).unwrap();
+        let spawn = &s[s.find("fn spawn_claude_pane(").expect("the spawn")..];
+        let spawn = &spawn[..spawn.find("\n}\n").unwrap()];
+        let block = "    let scratch = scratch_root();\n    if std::env::var_os(\"CARGO_TARGET_DIR\").is_none() {\n        if let Some(dir) = pane_build_dir(scratch.as_deref(), read_letters().get(&pane_id).map(String::as_str)) {\n            cmd.env(\"CARGO_TARGET_DIR\", &dir);";
+        assert!(spawn.contains(block), "the one site, keyed by the pane's letter, guarded by an existing CARGO_TARGET_DIR");
+        assert_eq!(spawn.matches("CARGO_TARGET_DIR").count(), 3, "set in one place only (the guard, the env, the log line)");
+    }
+    #[test]
+    fn every_seat_resolves_shared_node_tools_from_one_folder_and_never_over_a_node_path_already_set() {
+        let root = Path::new(r"C:\consonance-scratch");
+        assert_eq!(shared_tools_dir(Some(root)), Some(root.join(".tools").join("node_modules")));
+        assert_eq!(shared_tools_dir(None), None, "no scratch root, no NODE_PATH");
+        let s = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/main.rs")).unwrap();
+        let spawn = &s[s.find("fn spawn_claude_pane(").expect("the spawn")..];
+        let spawn = &spawn[..spawn.find("\n}\n").unwrap()];
+        assert!(spawn.contains("    if std::env::var_os(\"NODE_PATH\").is_none() {\n        if let Some(dir) = shared_tools_dir(scratch.as_deref()) {\n            cmd.env(\"NODE_PATH\", &dir);"), "every seat, guarded by an existing NODE_PATH");
+        assert_eq!(spawn.matches("NODE_PATH").count(), 2, "set in one place only (the guard, the env)");
+    }
+}
