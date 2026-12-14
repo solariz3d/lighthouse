@@ -41,3 +41,10 @@ The carve decides which of his words ride with the seat on every call. Everythin
 
 ## The question the probe answers
 Is the seat still itself without these carried? If the blind probe says no, this list is where to look for what the size was doing.
+
+## The fold, 05:1x (the five reviews: `handback/p-libcore-review-{MAIN,B,C,O,P}_2026-12-14.md`)
+- **Moved out of the core:** his "earn your keep" line. Five of five reviews read it, carried on every call, as a verdict on the seat's worth. It stays whole, with the wager before it, at `librarian/2026-12-14.laptop.md:80`. It is his line: he can put it back.
+- **Moved out:** "Open now". It was dated state that went stale and broke a shared prefix. handoff-check and the newest note carry it now.
+- **Put back:** his car and tunes; verify by varying; bursts settle; baton is a default; no lap ids in builder code; the other half of stop-and-feel-it; record your own corrections; one "why" clause on some rules.
+- **Fixed:** the push line (the landing pane pushes), C's inverted "inch" line, and the user-folder path (now `~`-relative).
+- **Shape:** the shared block now comes first, with no date and no seat name. The librarian's block follows it. Whether a shared block shares the prompt cache across seat kinds is doubtful (C: tools and settings come before the shell). One `cache_read_input_tokens` measure settles it, and it is owed before any seat adopts it.
