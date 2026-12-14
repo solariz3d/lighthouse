@@ -52,3 +52,13 @@ S1 can be built alongside D720, because it touches settings and launch arguments
 
 ## Falsifier
 This plan is wrong if, after D720 and S1, a fresh seat's first request is still over 40k, or if the all-seats median over the next six-hour window is not under 93,792.
+
+## Added 17:4x, from an independent cold read of L's files (a fresh reader, not given my conclusions)
+It agreed with all of the above, and found five more:
+1. **Every fresh start measured on D is over 40k:**
+   - Harmonia 52,086, MAIN 55,919, A 59,334, E 58,245, B 52,730.
+   - The shared harness prefix is 17,230 cached tokens on builders and 27,719 on MAIN and Harmonia. So the cores alone can't get a seat under 40k. S1's trim has to reach the harness.
+2. **The `Built …` stamp is line 1 of every CLAUDE.md.** Moving it below the stable prefix lets seats share the cache of the core (research :116, critique 7d :200). Part of S1.
+3. **The Third Place runs on the full intake.** Its CLAUDE.md is 125,621 B, and it has the highest median since the restart: 236,527. Its own core waits on his word (`handoff_chair_2026-12-14-L.md:28`). Not routed; his.
+4. **The 30% falsifier's base is wrong in D's plans.** `plan_hub_night` :5 and `plan_graph_build` :41 use about 9.3M. The research's base is 6.06M input-equivalents per landed change, so the bar is ≤4.24M (research :41-45, :120, :163).
+5. **Harmonia is not yet the only seat that pushes** (L's handoff :62). Since 16:46Z, push-gate.jsonl shows pushes by the librarian, C, P, O, E and A, and none by Harmonia. Builders pushing their own work branches is fine. Pushes to main belong to Harmonia.
