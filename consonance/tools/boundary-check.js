@@ -57,9 +57,10 @@
 //                      So a window overlapping a blind period reports UNMEASURED, never HOLDS.
 //   A ZERO DENOMINATOR A window with no dispatches is UNMEASURED, not green. This is the exact
 //                      defect being replaced and it is refused here by exit code, not by a note.
-//   NON-CHAIR HANDOFFS Only `[chair:...]` arrivals count. A brief pasted into a pane by hand, a
-//                      file carried to the other machine, a pane-to-pane handoff — all left the
-//                      room and NONE of them appear. The denominator is a floor.
+//   NON-CHAIR HANDOFFS Only `[chair:...]` and `[graph:...]` arrivals count (the graph's, L370: an
+//                      edge `hand_on` delivers left the room as surely as a chair dispatch). A brief
+//                      pasted into a pane by hand, a file carried to the other machine, a pane's
+//                      own ring — all left the room and NONE of them appear. The denominator is a floor.
 //   A GOOD SEAL        It reads that a guess existed and was sealed before the dispatch. It cannot
 //                      read whether the guess was any good. Four junk paths pass.
 //   WHY A LAP IS ABSENT A dispatch with no covering lap fires whether the seat misclassified it or
@@ -95,8 +96,9 @@ const BOARD = process.env.BOARD_LEDGER || (DATA_DIR && path.join(DATA_DIR, 'boar
 const CLAUSE_LANDED = '2026-08-26T06:15:07Z';
 
 // Rows whose text begins with the app's own chair stamp. Applied in `main.rs fn chair_inject_exec`
-// by the backend, so a sending seat cannot omit it.
-const CHAIR = /^\s*\[chair:/;
+// by the backend, so a sending seat cannot omit it. L370 (pane C): or with the graph's label,
+// `[graph:<lap> <from>→<to>]`, which the app's `hand_on` puts at the head of an edge's delivery.
+const CHAIR = /^\s*\[(?:chair|graph):/;
 
 const EXIT = { HOLDS: 0, FIRES: 1, UNMEASURED: 2 };
 

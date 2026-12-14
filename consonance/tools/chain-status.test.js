@@ -2112,3 +2112,24 @@ test('fanout: the keep-warm owes no visit under fanout, and says why', () => {
   assert.match(v.why, /^fanout: the chair collects the round itself/);
   fx.cleanup();
 });
+
+// L370 (pane C, piece 4 fix 6, red first): the graph-edge and premise-disputed rows (plan_graph_build_2026-12-14-D.md, the seams) are
+// events: counted on their lap, never its baton (the holder stays the last baton row's) and never damage.
+test('L370: a graph-edge or premise-disputed row leaves the lap open with its holder, undamaged and counted', () => {
+  const rows = [
+    { lap: 'D716', stage: 'chain', chain: 'working', holder: 'panes', at: 100 },
+    { lap: 'D716', stage: 'chain', chain: 'graph-edge', from: 'n1', to: 'n2', gates: ['scope'], ok: true, at: 200, by: 'app' },
+    { lap: 'D716', stage: 'chain', chain: 'premise-disputed', from: 'C', note: 'x', at: 300 },
+  ];
+  const open = mod().openLaps(rows);
+  assert.strictEqual(open.length, 1);
+  assert.deepStrictEqual([open[0].chain, open[0].holder], ['working', 'panes']);
+  const l = mod().chainLaps(rows)[0];
+  assert.strictEqual(l.damaged, false, 'an event row is not damage');
+  assert.strictEqual(l.events, 2, 'and it is counted');
+  assert.deepStrictEqual([l.newest.chain, l.at], ['working', 100], 'the baton row is the newest');
+});
+test('L370: a lap holding only event rows is no open lap', () => {
+  const rows = [{ lap: 'D716', stage: 'chain', chain: 'graph-edge', from: 'n1', to: 'n2', ok: false, at: 200, by: 'app' }];
+  assert.strictEqual(mod().openLaps(rows).length, 0);
+});

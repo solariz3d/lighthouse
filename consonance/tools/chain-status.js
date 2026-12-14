@@ -500,7 +500,7 @@ function ago(ms) {
 function openLaps(rows) {
   const newest = new Map();
   for (const r of rows) {
-    if (!r || r.stage !== 'chain' || !r.lap) continue;
+    if (!r || r.stage !== 'chain' || !r.lap || EVENT_CHAINS.has(r.chain)) continue;
     const prev = newest.get(r.lap);
     if (!prev || (r.at || 0) >= (prev.at || 0)) newest.set(r.lap, r);
   }
@@ -596,6 +596,13 @@ const WORK_ATTESTING = new Set(['working', 'handbacks-in', 'return-leg']);
  * which is the safe direction for a drift between the two lists. */
 const CHAIN_STAGES = new Set(['inquiry', 'map', 'dispatched', 'working', 'handbacks-in', 'return-leg', 'filed']);
 
+/* L370 (pane C, piece 4 fix 6): rows that record an EVENT in a lap, never a move of its baton: the graph's `graph-edge` and the
+ * `premise-disputed` back-edge (exo_memory/loop/plan_graph_build_2026-12-14-D.md, the seams). COPIED from lap_holders.rs
+ * `EVENT_CHAINS`, as CHAIN_STAGES is copied from lap-row.js. Neither carries a holder, so read as a lap's newest row either would
+ * hide whose turn it is, and outside CHAIN_STAGES either would mark a healthy lap damaged. The baton readers skip them; chainLaps
+ * counts them. */
+const EVENT_CHAINS = new Set(['graph-edge', 'premise-disputed']);
+
 /* Borrowed from lap-row.js WINDOW, not minted here. It bounds the LISTING and nothing else: the
  * rule has no threshold, and this only stops a three-week-old death printing on every turn forever.
  * A hook that nags is a hook that gets uninstalled, which this file already says once above. */
@@ -614,8 +621,10 @@ const LIST_CAP = 3;
  */
 function chainLaps(rows) {
   const by = new Map();
+  const events = new Map();   // L370: event rows per lap, counted and kept out of the baton rows
   for (const r of rows) {
     if (!r || r.stage !== 'chain' || !r.lap) continue;
+    if (EVENT_CHAINS.has(r.chain)) { events.set(r.lap, (events.get(r.lap) || 0) + 1); continue; }
     if (!by.has(r.lap)) by.set(r.lap, []);
     by.get(r.lap).push(r);
   }
@@ -628,6 +637,7 @@ function chainLaps(rows) {
       filed: newest.chain === 'filed',
       attested: rs.some(r => WORK_ATTESTING.has(r.chain)),
       damaged: rs.some(r => !CHAIN_STAGES.has(r.chain)),
+      events: events.get(lap) || 0,
     });
   }
   return out.sort((a, b) => b.at - a.at);
@@ -1559,7 +1569,7 @@ function replay(opts = {}, out = console.log) {
   const store = path.dirname(opts.ledger || LEDGER || '.');
   const board = opts.board !== undefined ? opts.board : path.join(store, 'board.jsonl');
   const letters = opts.letters !== undefined ? opts.letters : path.join(store, 'letters.json');
-  const chain = led.rows.filter(r => r && r.stage === 'chain' && r.lap).sort((a, b) => (a.at || 0) - (b.at || 0));
+  const chain = led.rows.filter(r => r && r.stage === 'chain' && r.lap && !EVENT_CHAINS.has(r.chain)).sort((a, b) => (a.at || 0) - (b.at || 0));
   const at = (T) => {
     const seen = chain.filter(r => (r.at || 0) <= T);
     if (!seen.length) return null;
@@ -1624,6 +1634,6 @@ module.exports = {
   queueRow, queuedWaiting, queuedScan, QUEUED_WORKING_MS, QUEUED_BOUNDED_MS, idleHolders, idlePart, IDLE_PREFIX,
   ringRow, unreceived, UNRECEIVED_MS, UNRECEIVED_LOOKBACK_MS,
   openQuestion, waitingOnAnswer, findTranscript,
-  LEDGER, REPO, BOARD, LETTERS, WORK_ATTESTING, WINDOW, LIST_CAP, BOARD_TAIL_BYTES, DISPATCH_RE, REFUSED_RE,
+  LEDGER, REPO, BOARD, LETTERS, WORK_ATTESTING, EVENT_CHAINS, WINDOW, LIST_CAP, BOARD_TAIL_BYTES, DISPATCH_RE, REFUSED_RE,
   HANDBACK_DIR, parseBoardLine,
 };

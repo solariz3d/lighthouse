@@ -1219,6 +1219,39 @@ t('fanout: holderArrow and holderTab both draw it', () => {
   assert.strictEqual(C.holderArrow('fan-out'), null, 'an unregistered word is still not a station');
 });
 
+// L370 (pane C, piece 4 fix 3, red first): a graph's red ring to MAIN is its own hop, drawn as a red ring on the chair's dot;
+// it is never credited to the librarian, and a green graph edge draws no red.
+const GRAPH_RED = chair('graph-red D716 n2→n3 -> Main [Received]: "gate scope red: 2 files outside allow"', T0 + 60000);
+const GRAPH_EDGE = chair('graph-edge D716 n1→n2 -> C [DeliveredFromQueue]: "[graph:D716 n1→n2] p"', T0 + 60000);
+t('graph: a red ring is read as its own hop, from the graph to orch', () => {
+  const h = C.readHop(GRAPH_RED);
+  assert.deepStrictEqual([h.kind, h.lap, h.from, h.to, h.confirmed], ['graph-red', 'D716', 'n2', 'n3', true]);
+  assert.strictEqual(C.readActor(GRAPH_RED), 'graph', 'not LIB: the graph rang, not the librarian');
+  assert.strictEqual(C.readHop(Object.assign({}, GRAPH_RED, { pane: 'C' })), null, 'the spoof guard holds for the graph row too');
+  assert.strictEqual(C.positionStation(h), 'orch');
+});
+t('graph: the red ring draws a red ring on the chair and points at orch to replan', () => {
+  const v = C.chainView([DISPATCH, GRAPH_RED], T0 + 120000, {});
+  assert.strictEqual(v.graphRed, true);
+  assert.strictEqual(v.arrow, '-> orch');
+  assert.match(v.next.verb, /replan/);
+  assert.strictEqual(v.tab, 'main');
+  const dot = C.dotLook(v, 'main');
+  assert.strictEqual(dot.strokeVar, 'var(--graph-red)');
+  assert.strictEqual(C.dotLook(v, 'terminal'), null, 'only the chair wears it');
+});
+t('graph: an unconfirmed red ring, a green edge, or a red ring followed by a newer hop draws no red', () => {
+  const unc = chair('graph-red D716 n2→n3 -> Main [Unconfirmed]: "x"', T0 + 60000);
+  assert.strictEqual(C.chainView([unc], T0 + 120000, {}).graphRed, false);
+  assert.strictEqual(C.chainView([DISPATCH, GRAPH_EDGE], T0 + 120000, {}).graphRed, false);
+  const later = chair('chair injected (chair: claude-opus-5) -> a2122153 [delivered and received]: L370 replan', T0 + 90000);
+  assert.strictEqual(C.chainView([GRAPH_RED, later], T0 + 120000, {}).graphRed, false, 'the chair replanned: the ring is answered');
+});
+t('graph: main.rs still writes the red ring this chip reads', () => {
+  const rs = fs.readFileSync(MAIN_RS, 'utf8');
+  assert.ok(rs.includes('"graph-red {lap} {from}→{to} -> Main [{receipt}]'), 'the graph red ring format changed in main.rs');
+});
+
 (async () => {
   for (const [name, fn] of asyncTests) {
     try { await fn(); console.log('  ok   ' + name); pass++; }

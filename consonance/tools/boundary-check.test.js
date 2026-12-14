@@ -77,6 +77,19 @@ test('FIRES when a dispatch rendered with no sealed lap open', () => {
   } finally { fx.cleanup(); }
 });
 
+// L370 (pane C, piece 4 fix 2, red first): a graph delivery left the room as surely as a chair dispatch, so it is counted.
+test('a [graph: arrival is counted as a dispatch, and a sealed lap covers it', () => {
+  const g = boardRow(T0, '[graph:D716 n1→n2] the next node\'s packet', 'pane-c');
+  const fx = fixture({ board: [g], laps: [] });
+  try {
+    const r = run(fx);
+    assert.strictEqual(r.code, EXIT.FIRES, r.out);
+    assert.match(r.out, /FIRES - 1 of 1/);
+  } finally { fx.cleanup(); }
+  const fx2 = fixture({ board: [boardRow(T0, 'a line quoting [graph:D716 n1→n2] mid-text', 'pane-c')], laps: [] });
+  try { assert.strictEqual(run(fx2).code, EXIT.UNMEASURED, 'only a label at the head is an arrival'); } finally { fx2.cleanup(); }
+});
+
 test('HOLDS when every dispatch had a sealed lap open before it', () => {
   const fx = fixture({ board: [dispatch(T0), dispatch(T0 + 60000, 'y')], laps: [openRow('D9', T0 - 60000)] });
   try {
