@@ -96,3 +96,22 @@ After Harmonia lands, D works on the T-180 hub all day. That day is the first fu
   - the two frame rows that fail under load;
   - the late-frame run on about 1 in 6 first visits, cause unnamed.
 - **The corporate factory hub style:** research only, mood only. No build until Consonance is solid.
+
+## T-180 hub day on D (his 7:27 and 7:33, "dont forget the handoff for the hub too"; added by the librarian)
+T-180 is unparked for D's day, once L368 and Harmonia have landed (the order above). The hub work is the measured window.
+- **Briefs to open first:**
+  - `briefs/t180_home_launcher.md`: his words, 04:13 to 06:4x, are the newest;
+  - `loop/plan_world_in_builder_2026-12-14.md`: the world first, then the builder sees it. Stage 1 is the high desert, stage 2 the experimental builder (route 1, layer, unweighed), stage 3 his own track.
+- **The queue, in his order of mention:**
+  1. the Type A and Fumee axle that sticks out as the wheel steers (brief 06:3x);
+  2. the turntable reflection that no longer reflects as it used to (brief 06:4x; the SSR mix in `og.js` is inferred, not checked);
+  3. the five L365 leftovers listed above.
+- **Open, his:**
+  - is his track the one round the hub;
+  - does Paperclip come out of AC's tracks folder (plan_world_in_builder "Open, his").
+- **His standing rules for T-180:**
+  - tell him before any AC drive or AI run on a new track, and before any window opens on his screen;
+  - his own drive is the last check;
+  - pictures of real tracks and cars stay in scratch;
+  - no author's names in committed files.
+- Each lap opens with an idle pane reading the plan against the live code (room-catches-itself).
