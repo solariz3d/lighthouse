@@ -1,0 +1,268 @@
+heavy-run: waiting on c88002b1 pid 29572 (L370 premisecall green (pane O), since 2026-12-14T17:10:19.229Z) and 6fe15f0a pid 30968 (A L370 read: cargo test consonance bin, baseline + 16 mutants of o-l370-retire, since 2026-12-14T17:06:19.512Z) — all 2 slots are held
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+   Compiling consonance v0.2.0 (C:\consonance-scratch\e-l370\consonance\src-tauri)
+warning: unused doc comment
+    --> src\main.rs:9104:1
+     |
+9104 | / /// L237 call 1 (packet_intake_ceiling_BC_2026-11-25.md): THE GLOBAL FILE COUNTS. Claude Code loads `~/.claude/CLAUDE.md`
+9105 | | /// beside a seat's own CLAUDE.md and now warns on the two together, so a shelf budgeted to the single-file cap landed over it
+9106 | | /// at every launch (the Third Place at 152,320 with the global file's 7,479 B). Both shelves subtract this from their budget.
+9107 | | /// Read at each build, 0 when absent. Bytes, so it is never smaller than the host's character count.
+9108 | | /// Under `cargo test` the host's file is NOT read (as `~/.consonance.json` is not, `intake_light`): a row sets the size it means.
+     | |_---------------------------------------------------------------------------------------------------------------------------------^
+     |   |
+     |   rustdoc does not generate documentation for macro invocations
+     |
+     = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+     = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `HashMap`
+     --> src\main.rs:21549:28
+      |
+21549 |     use std::collections::{HashMap, HashSet};
+      |                            ^^^^^^^
+      |
+      = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `ratio`
+    --> src\cochlea.rs:3004:13
+     |
+3004 |         let ratio = |track: &[Option<f32>]| -> (f32, f32) {
+     |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_ratio`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `sr`
+    --> src\cochlea.rs:3157:13
+     |
+3157 |         let sr = 46.875;
+     |             ^^ help: if this is intentional, prefix it with an underscore: `_sr`
+
+warning: unused variable: `rows`
+     --> src\main.rs:21807:14
+      |
+21807 |         let (rows, flags) = render(&format!("❯ {msg}"));
+      |              ^^^^ help: if this is intentional, prefix it with an underscore: `_rows`
+
+warning: function `sysdrive` is never used
+   --> src\main.rs:550:4
+    |
+550 | fn sysdrive() -> String {
+    |    ^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `label` is never used
+    --> src\main.rs:6096:8
+     |
+6089 | impl MapTier {
+     | ------------ method in this implementation
+...
+6096 |     fn label(&self) -> &'static str {
+     |        ^^^^^
+
+warning: fields `lap`, `node_id`, `pane`, and `node_handback` are never read
+  --> src\graph_gates.rs:35:9
+   |
+34 | pub struct GateInput {
+   |            --------- fields in this struct
+35 |     pub lap: String,
+   |         ^^^
+...
+38 |     pub node_id: String,
+   |         ^^^^^^^
+39 |     pub pane: String,
+   |         ^^^^
+40 |     /// The node's declared hand-back (repo-relative).
+41 |     pub node_handback: String,
+   |         ^^^^^^^^^^^^^
+   |
+   = note: `GateInput` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: methods `root`, `git`, `lap_ledger`, `read`, `is_file`, and `node_tests` are never used
+  --> src\graph_gates.rs:60:8
+   |
+59 | pub trait Env {
+   |           --- methods in this trait
+60 |     fn root(&self) -> Option<PathBuf>;
+   |        ^^^^
+61 |     fn git(&mut self, checkout: &str, args: &[&str]) -> Result<GitOut, String>;
+   |        ^^^
+62 |     fn lap_ledger(&mut self) -> Option<String>;
+   |        ^^^^^^^^^^
+63 |     fn read(&mut self, path: &Path) -> Option<String>;
+   |        ^^^^
+64 |     fn is_file(&mut self, path: &Path) -> bool;
+   |        ^^^^^^^
+65 |     /// `node --test <files>` in `checkout` through heavy-run; (exit code, output).
+66 |     fn node_tests(&mut self, checkout: &str, files: &[String], label: &str) -> Result<(i32, String), String>;
+   |        ^^^^^^^^^^
+
+warning: struct `RealEnv` is never constructed
+  --> src\graph_gates.rs:69:12
+   |
+69 | pub struct RealEnv;
+   |            ^^^^^^^
+
+warning: constant `TESTS_LIMIT` is never used
+  --> src\graph_gates.rs:71:7
+   |
+71 | const TESTS_LIMIT: std::time::Duration = std::time::Duration::from_secs(45 * 60);
+   |       ^^^^^^^^^^^
+
+warning: function `run_gate` is never used
+   --> src\graph_gates.rs:101:8
+    |
+101 | pub fn run_gate(name: &str, input: &GateInput) -> GateOut {
+    |        ^^^^^^^^
+
+warning: function `handback_file` is never used
+   --> src\graph_gates.rs:123:4
+    |
+123 | fn handback_file(input: &GateInput, env: &mut dyn Env) -> Result<(PathBuf, String), String> {
+    |    ^^^^^^^^^^^^^
+
+warning: function `sha_of` is never used
+   --> src\graph_gates.rs:145:4
+    |
+145 | fn sha_of(o: &GitOut) -> Option<String> {
+    |    ^^^^^^
+
+warning: function `same_file` is never used
+   --> src\graph_gates.rs:155:4
+    |
+155 | fn same_file(a: &str, b: &str) -> bool {
+    |    ^^^^^^^^^
+
+warning: function `bases` is never used
+   --> src\graph_gates.rs:163:4
+    |
+163 | fn bases(input: &GateInput, env: &mut dyn Env) -> Result<Vec<(String, String)>, String> {
+    |    ^^^^^
+
+warning: field `0` is never read
+   --> src\graph_gates.rs:457:17
+    |
+457 |     struct Real(PathBuf);
+    |            ---- ^^^^^^^
+    |            |
+    |            field in this struct
+    |
+    = help: consider removing this field
+
+warning: `consonance` (bin "consonance" test) generated 17 warnings (run `cargo fix --bin "consonance" -p consonance --tests` to apply 4 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.76s
+     Running unittests src\main.rs (C:/consonance-scratch/.build/E\debug\deps\consonance-99995e0d7afe289f.exe)
+
+running 14 tests
+test graph_gates::graph_gates_tests::a_glob_matches_folders_with_double_star_and_names_with_star ... FAILED
+test graph_gates::graph_gates_tests::a_name_outside_the_fixed_list_is_no_such_gate_and_every_listed_name_is_a_gate ... ok
+test graph_gates::graph_gates_tests::scope_is_red_for_a_path_outside_and_names_it ... FAILED
+test graph_gates::graph_gates_tests::map_is_red_for_a_source_file_created_with_no_map_change ... FAILED
+test graph_gates::graph_gates_tests::scope_is_green_inside_the_allow_list_and_the_nodes_own_files ... FAILED
+test graph_gates::graph_gates_tests::tests_are_red_with_no_test_a_command_shaped_one_or_a_missing_file_and_nothing_runs ... FAILED
+test graph_gates::graph_gates_tests::digest_hashes_the_nodes_own_hand_back ... FAILED
+test graph_gates::graph_gates_tests::private_is_red_for_a_carried_path_or_hand_back_text_into_the_private_folder_and_never_echoes_it ... FAILED
+test graph_gates::graph_gates_tests::map_scope_and_tests_are_red_without_a_base_line_naming_the_graphs_commit ... FAILED
+test graph_gates::graph_gates_tests::lap_is_green_only_for_an_open_lap ... FAILED
+test graph_gates::graph_gates_tests::tests_run_the_nodes_files_in_the_base_checkout_and_go_red_on_a_failing_exit ... FAILED
+test graph_gates::graph_gates_tests::digest_is_red_for_a_missing_file_a_bad_hash_or_another_files_path ... FAILED
+test graph_gates::graph_gates_tests::the_tests_gate_runs_through_heavy_run_at_belownormal ... FAILED
+test graph_gates::graph_gates_tests::against_a_real_checkout_scope_reads_the_real_diff_and_digest_the_real_blob ... FAILED
+
+failures:
+
+---- graph_gates::graph_gates_tests::a_glob_matches_folders_with_double_star_and_names_with_star stdout ----
+
+thread 'graph_gates::graph_gates_tests::a_glob_matches_folders_with_double_star_and_names_with_star' (2824) panicked at src\graph_gates.rs:447:13:
+a/** should match a/b/c.rs
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- graph_gates::graph_gates_tests::scope_is_red_for_a_path_outside_and_names_it stdout ----
+
+thread 'graph_gates::graph_gates_tests::scope_is_red_for_a_path_outside_and_names_it' (18472) panicked at src\graph_gates.rs:393:9:
+GateOut { ok: false, name: "scope", out: "stub" }
+
+---- graph_gates::graph_gates_tests::map_is_red_for_a_source_file_created_with_no_map_change stdout ----
+
+thread 'graph_gates::graph_gates_tests::map_is_red_for_a_source_file_created_with_no_map_change' (10972) panicked at src\graph_gates.rs:404:9:
+GateOut { ok: false, name: "map", out: "stub" }
+
+---- graph_gates::graph_gates_tests::scope_is_green_inside_the_allow_list_and_the_nodes_own_files stdout ----
+
+thread 'graph_gates::graph_gates_tests::scope_is_green_inside_the_allow_list_and_the_nodes_own_files' (32728) panicked at src\graph_gates.rs:385:9:
+GateOut { ok: false, name: "scope", out: "stub" }
+
+---- graph_gates::graph_gates_tests::tests_are_red_with_no_test_a_command_shaped_one_or_a_missing_file_and_nothing_runs stdout ----
+
+thread 'graph_gates::graph_gates_tests::tests_are_red_with_no_test_a_command_shaped_one_or_a_missing_file_and_nothing_runs' (27848) panicked at src\graph_gates.rs:431:13:
+names no tests: GateOut { ok: false, name: "tests", out: "stub" }
+
+---- graph_gates::graph_gates_tests::digest_hashes_the_nodes_own_hand_back stdout ----
+
+thread 'graph_gates::graph_gates_tests::digest_hashes_the_nodes_own_hand_back' (25156) panicked at src\graph_gates.rs:321:9:
+GateOut { ok: false, name: "digest", out: "stub" } ran []
+
+---- graph_gates::graph_gates_tests::private_is_red_for_a_carried_path_or_hand_back_text_into_the_private_folder_and_never_echoes_it stdout ----
+
+thread 'graph_gates::graph_gates_tests::private_is_red_for_a_carried_path_or_hand_back_text_into_the_private_folder_and_never_echoes_it' (29628) panicked at src\graph_gates.rs:353:9:
+assertion failed: run_gate_with("private", &input(), &mut fake(WITH_BASE)).ok
+
+---- graph_gates::graph_gates_tests::map_scope_and_tests_are_red_without_a_base_line_naming_the_graphs_commit stdout ----
+
+thread 'graph_gates::graph_gates_tests::map_scope_and_tests_are_red_without_a_base_line_naming_the_graphs_commit' (31900) panicked at src\graph_gates.rs:368:13:
+map: GateOut { ok: false, name: "map", out: "stub" }
+
+---- graph_gates::graph_gates_tests::lap_is_green_only_for_an_open_lap stdout ----
+
+thread 'graph_gates::graph_gates_tests::lap_is_green_only_for_an_open_lap' (31348) panicked at src\graph_gates.rs:339:9:
+assertion failed: run_gate_with("lap", &input(), &mut fake("")).ok
+
+---- graph_gates::graph_gates_tests::tests_run_the_nodes_files_in_the_base_checkout_and_go_red_on_a_failing_exit stdout ----
+
+thread 'graph_gates::graph_gates_tests::tests_run_the_nodes_files_in_the_base_checkout_and_go_red_on_a_failing_exit' (15312) panicked at src\graph_gates.rs:415:9:
+GateOut { ok: false, name: "tests", out: "stub" }
+
+---- graph_gates::graph_gates_tests::digest_is_red_for_a_missing_file_a_bad_hash_or_another_files_path stdout ----
+
+thread 'graph_gates::graph_gates_tests::digest_is_red_for_a_missing_file_a_bad_hash_or_another_files_path' (12804) panicked at src\graph_gates.rs:327:9:
+GateOut { ok: false, name: "digest", out: "stub" }
+
+---- graph_gates::graph_gates_tests::the_tests_gate_runs_through_heavy_run_at_belownormal stdout ----
+
+thread 'graph_gates::graph_gates_tests::the_tests_gate_runs_through_heavy_run_at_belownormal' (20916) panicked at src\graph_gates.rs:441:9:
+ -> Result<(i32, String), String>;
+}
+
+pub struct RealEnv;
+
+const TESTS_LIMIT: std::time::Duration = std::time::Duration::from_secs(45 * 60);
+
+impl Env for RealEnv {
+    fn root(&self) -> Option<PathBuf> {
+        crate::repo_root()
+
+---- graph_gates::graph_gates_tests::against_a_real_checkout_scope_reads_the_real_diff_and_digest_the_real_blob stdout ----
+
+thread 'graph_gates::graph_gates_tests::against_a_real_checkout_scope_reads_the_real_diff_and_digest_the_real_blob' (33132) panicked at src\graph_gates.rs:506:9:
+GateOut { ok: false, name: "scope", out: "stub" }
+
+
+failures:
+    graph_gates::graph_gates_tests::a_glob_matches_folders_with_double_star_and_names_with_star
+    graph_gates::graph_gates_tests::against_a_real_checkout_scope_reads_the_real_diff_and_digest_the_real_blob
+    graph_gates::graph_gates_tests::digest_hashes_the_nodes_own_hand_back
+    graph_gates::graph_gates_tests::digest_is_red_for_a_missing_file_a_bad_hash_or_another_files_path
+    graph_gates::graph_gates_tests::lap_is_green_only_for_an_open_lap
+    graph_gates::graph_gates_tests::map_is_red_for_a_source_file_created_with_no_map_change
+    graph_gates::graph_gates_tests::map_scope_and_tests_are_red_without_a_base_line_naming_the_graphs_commit
+    graph_gates::graph_gates_tests::private_is_red_for_a_carried_path_or_hand_back_text_into_the_private_folder_and_never_echoes_it
+    graph_gates::graph_gates_tests::scope_is_green_inside_the_allow_list_and_the_nodes_own_files
+    graph_gates::graph_gates_tests::scope_is_red_for_a_path_outside_and_names_it
+    graph_gates::graph_gates_tests::tests_are_red_with_no_test_a_command_shaped_one_or_a_missing_file_and_nothing_runs
+    graph_gates::graph_gates_tests::tests_run_the_nodes_files_in_the_base_checkout_and_go_red_on_a_failing_exit
+    graph_gates::graph_gates_tests::the_tests_gate_runs_through_heavy_run_at_belownormal
+
+test result: FAILED. 1 passed; 13 failed; 0 ignored; 0 measured; 1541 filtered out; finished in 0.23s
+
+error: test failed, to rerun pass `--bin consonance`

@@ -1,0 +1,65 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+pre-flight (unmutated copy): green 16/0
+  killed    #1 an unknown name runs a gate   (graph_gates::graph_gates_tests::a_name_outside_the_fixed_list_is_no_such_gate_and_every_listed_name_is_a_gate)
+  killed    #2 digest skips the same-file check   (graph_gates::graph_gates_tests::digest_is_red_for_a_missing_file_a_bad_hash_or_another_files_path)
+  NO RESULT #3 digest takes any git output — did not compile; NOT counted as killed
+^^^^^^^^^ pattern `Some(_)` not covered
+    |
+note: `std::option::Option<std::string::String>` defined here
+   --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\core\src\option.rs:600:0
+   ::: /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\core\src\option.rs:608:4
+    |
+    = note: not covered
+    = note: the matched value is of type `std::option::Option<std::string::String>`
+    = note: match arms with guards don't count towards exhaustivity
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+    |
+159 ~         None => Err(format!("git could not hash {}", input.node_handback)),
+160 ~         Some(_) => todo!(),
+    |
+
+warning: unused variable: `rows`
+     --> src\main.rs:21807:14
+      |
+21807 |         let (rows, flags) = render(&format!("❯ {msg}"));
+      |              ^^^^ help: if this is intentional, prefix it with an underscore: `_rows`
+
+For more information about this error, try `rustc --explain E0004`.
+warning: `consonance` (bin "consonance" test) generated 5 warnings
+error: could not compile `consonance` (bin "consonance" test) due to 1 previous error; 5 warnings emitted
+
+  killed    #4 sha_of takes a failed git   (graph_gates::graph_gates_tests::digest_is_red_when_git_exits_non_zero_even_with_a_sha_on_stdout)
+  killed    #5 the absolute given path is ignored   (graph_gates::graph_gates_tests::a_hand_back_written_in_a_worktree_is_found_at_the_absolute_path_the_pane_gave)
+  killed    #6 no BASE line passes   (graph_gates::graph_gates_tests::map_scope_and_tests_are_red_without_a_base_line_naming_the_graphs_commit)
+  killed    #7 a base outside the graph passes   (graph_gates::graph_gates_tests::map_scope_and_tests_are_red_without_a_base_line_naming_the_graphs_commit)
+  killed    #8 a malformed BASE line is skipped   (graph_gates::graph_gates_tests::map_scope_and_tests_are_red_without_a_base_line_naming_the_graphs_commit)
+  killed    #9 map takes a stale map   (graph_gates::graph_gates_tests::map_is_red_for_a_source_file_created_with_no_map_change)
+  SURVIVED  #10 map takes a failed map_one
+  SURVIVED  #11 a filed lap is open
+  killed    #12 an unknown lap is open   (graph_gates::graph_gates_tests::lap_is_green_only_for_an_open_lap)
+  killed    #13 private skips carried paths   (graph_gates::graph_gates_tests::private_is_red_for_a_carried_path_or_hand_back_text_into_the_private_folder_and_never_echoes_it)
+  killed    #14 private skips the text   (graph_gates::graph_gates_tests::private_is_red_for_a_carried_path_or_hand_back_text_into_the_private_folder_and_never_echoes_it)
+  killed    #15 scope allows everything   (graph_gates::graph_gates_tests::scope_is_red_for_a_path_outside_and_names_it, graph_gates::graph_gates_tests::against_a_real_checkout_scope_reads_the_real_diff_and_digest_the_real_blob)
+  killed    #16 scope drops the node own files   (graph_gates::graph_gates_tests::scope_is_green_inside_the_allow_list_and_the_nodes_own_files, graph_gates::graph_gates_tests::against_a_real_checkout_scope_reads_the_real_diff_and_digest_the_real_blob)
+  killed    #17 scope reads a failed diff as empty   (graph_gates::graph_gates_tests::scope_is_red_for_a_path_outside_and_names_it)
+  killed    #18 scope ignores outside paths   (graph_gates::graph_gates_tests::scope_is_red_for_a_path_outside_and_names_it, graph_gates::graph_gates_tests::against_a_real_checkout_scope_reads_the_real_diff_and_digest_the_real_blob)
+  SURVIVED  #19 star crosses folders
+  killed    #20 double star needs a folder   (graph_gates::graph_gates_tests::a_glob_matches_folders_with_double_star_and_names_with_star)
+  killed    #21 a shorter path matches   (graph_gates::graph_gates_tests::a_glob_matches_folders_with_double_star_and_names_with_star)
+  killed    #22 tests pass with none named   (graph_gates::graph_gates_tests::tests_are_red_with_no_test_a_command_shaped_one_or_a_missing_file_and_nothing_runs)
+  killed    #23 a command-shaped test runs   (graph_gates::graph_gates_tests::tests_are_red_with_no_test_a_command_shaped_one_or_a_missing_file_and_nothing_runs)
+  killed    #24 a missing test file runs   (graph_gates::graph_gates_tests::tests_are_red_with_no_test_a_command_shaped_one_or_a_missing_file_and_nothing_runs)
+  killed    #25 a failing exit passes   (graph_gates::graph_gates_tests::tests_run_the_nodes_files_in_the_base_checkout_and_go_red_on_a_failing_exit)
+  killed    #26 tests skip heavy-run   (graph_gates::graph_gates_tests::the_tests_gate_runs_through_heavy_run_at_belownormal)
+
+e-l370-gates mutants: 26 listed · 22 killed · 3 survived · 1 no result · 0 not applied
+  #10 map takes a failed map_one
+      anchor: "Err(why) => return Err(format!(\"the map gate could not run"
+      became: "Err(why) => lines.push(format!(\"the map gate could not run"
+  #11 a filed lap is open
+      anchor: "crate::lap_holders::LapState::Filed => Err(format!(\"lap {} is filed\", input.lap)),"
+      became: "crate::lap_holders::LapState::Filed => Ok(format!(\"lap {} is filed\", input.lap)),"
+  #19 star crosses folders
+      anchor: "(Some(b'*'), _) => seg(&p[1..], s) || (!s.is_empty() && seg(p, &s[1..])),"
+      became: "(Some(b'*'), _) => true,"
+live consonance/src-tauri/src/graph_gates.rs unchanged: true
