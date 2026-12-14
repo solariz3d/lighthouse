@@ -672,3 +672,4 @@ Found: DREAMZONE-RT, `C:\Users\zackn\Downloads\dreamzone-rt\src\main.cpp` (8,900
 
 **03:05, his finish pick:** "the bloom plus grade might look sick, but tune it down like 5%". Read literally: bloomGrade, with the bloom mix, the black lift and the split-tone each at 95% of E's values (BLOOM 0.08 to 0.076, LIFT 0.02 to 0.019, SPLIT 0.15 to 0.1425). The dither is unchanged. His glide pick is still open.
 - **2026-12-14 03:33 (L), his glide pick:** "calmer". GLIDE_PICK goes calm → calmer on e-l365-glide (1.9 s for one slot, 3.2 s for five, FOV 30-32°, no overshoot). The grade pick, linear or display, is still open.
+- **2026-12-14 03:37 (L), his, before driving Paperclip:** "just going to say before i drive it, the top down layout looks way too simplified, but i will see how it drives, it looks way too simple, thought you could do better than that, maybe rlly reference the other tracks such as sakura speedway or even centrifuge, i will still drive it to see rn tho"
