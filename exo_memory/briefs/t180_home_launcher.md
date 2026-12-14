@@ -667,3 +667,5 @@ Found: DREAMZONE-RT, `C:\Users\zackn\Downloads\dreamzone-rt\src\main.cpp` (8,900
 **His 02:35:** "resonant YES". Confirmed: the engine is Resonant. E is ordered to try four versions after the glide clips, as stills: as now; Resonant's glow; the glow plus a gentle grade (from DREAMZONE-RT, his choice); and those plus anti-aliasing (his call). They go on one page with the clips, and he picks.
 
 **02:4x:** C's pass 2 is republished (v3), opening on the desert plus the far city: points of light, no grid, under 1 ms. The two dark-green blocks are the deck's gloss reflecting the masts. Ruled: fade the deck's rim gloss over its last 0.4 m and keep the masts as they are. C shows before-and-after stills, and it installs with B's and E's work.
+
+**02:5x:** E's glide and finish page is published for his pick at https://claude.ai/artifact/WbwZMxh9jJNGpxKrk1WrFD. There are four glides (today's, calm, calmer, settle) and three finishes (none, bloom, bloom + grade). The anti-aliasing version was skipped: the Showroom already has 4x MSAA.
