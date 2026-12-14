@@ -696,3 +696,9 @@ State: added to O's research and B's measurement (road texture tiling period and
 "when changing cars in reflection point, there is a noticible hitch in frame rate huge ugly stutter"
 
 State: to A (the frame-time harness), bisect against the kept exes .before-l365s4 (8487ceb) and .before-l365s3 (25389c2).
+
+## 04:19 (L), his, on the stutter and D
+
+"it might have been there but less noticible on my desktop, specs are 5080, ryzen 7 9850x3d, and 64gb ddr5 6000mts"
+
+Read as: likely not new tonight; a fast machine shortens the spike but does not remove it. A measures the spike on L, and the fix must hold on both.
