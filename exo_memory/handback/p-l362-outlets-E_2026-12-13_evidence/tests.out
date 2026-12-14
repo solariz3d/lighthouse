@@ -1,0 +1,45 @@
+[32m✔ every mesh's world positions equal the builder's readKn5, value for value [90m(4.952ms)[39m[39m
+[32m✔ textures and materials equal the builder's readLook: names, bytes, shaders, flags, properties, samplers [90m(0.6935ms)[39m[39m
+[32m✔ normals are turned by the dummies (not moved) and unit length; uvs are kept as stored; the flags are read [90m(0.8376ms)[39m[39m
+[32m✔ a short file, a missing magic, an unknown node class and bytes after the tree are refused with where [90m(0.5932ms)[39m[39m
+[32m✔ a skin picture replaces the kn5 texture of the same name, whatever its case, and keeps its own path [90m(0.1547ms)[39m[39m
+[32m✔ a skin picture whose name differs only by its extension, and an empty skin, replace nothing [90m(0.187ms)[39m[39m
+[32m✔ meshes of one material become one, each one's indices moved past the vertices before it; the bounds are of what is shown [90m(0.3699ms)[39m[39m
+[32m✔ a car with no shown mesh merges to nothing, with no bounds [90m(0.1048ms)[39m[39m
+[32m✔ readCar lists every dummy with its world matrix: its own times its parents' [90m(0.3626ms)[39m[39m
+[32m✔ a mesh under a WHEEL_ dummy is that corner's wheel, under its SUSP_ only its carrier, elsewhere the body [90m(0.7123ms)[39m[39m
+[32m✔ each corner: the wheel's origin, axle and radius, the steer axis through the wheel's own centre (the swivel hinge), a missing dummy null [90m(0.521ms)[39m[39m
+[32m✔ a corner with no WHEEL_ dummy stays still: what hangs under its SUSP_ is the body, and so is what hangs under a HUB_ [90m(0.5929ms)[39m[39m
+[32m✔ a SUSP_ part reaching inboard past its tyre's inner face by more than the tyre is wide stays on the body; a cover or a shorter part steers [90m(0.5925ms)[39m[39m
+[32m✔ with wheels on one side only, inboard is not known, and nothing is held [90m(0.317ms)[39m[39m
+[32m✔ the merge carries each vertex's tag when asked, and only then; a tag that is not a function is refused [90m(0.3307ms)[39m[39m
+[32m✔ a single rear turbine gives one plume per nozzle, each pointed along the car's -Z [90m(1.6205ms)[39m[39m
+[32m✔ a dual car gives a plume at each of its left and right nozzles [90m(0.4135ms)[39m[39m
+[32m✔ a turbine's own direction points its group's plumes, normalised; a group with no turbine of its name points -Z [90m(0.1455ms)[39m[39m
+[32m✔ a car whose exhaust groups are empty falls back to a plume at each turbine's position [90m(0.0899ms)[39m[39m
+[32m✔ a file with no turbines and no exhausts has no plumes, and empty or missing text is refused [90m(0.2523ms)[39m[39m
+[32m✔ the reader keeps negative numbers, exponents, comments and strings with braces, and skips what it does not know [90m(0.5274ms)[39m[39m
+[32m✔ the flame block gives the look: its colours times the blackbody at its temperature, its size against Black Box's, its heat rising [90m(0.3371ms)[39m[39m
+[32m✔ a white flame burns orange on a cool engine and blue-white on a hot one, and cools toward the tip [90m(0.1131ms)[39m[39m
+[32m✔ the blackbody runs red to white to blue, brightest channel 1, and holds at the ends of its range [90m(0.1059ms)[39m[39m
+[32m✔ a car with no flame block gets the default blue look, never nothing [90m(0.1045ms)[39m[39m
+[32m✔ idle is slightly on, and a turn never boosts [90m(0.1972ms)[39m[39m
+[32m✔ a straight boosts once it has held for straightS: up to full over the ramp, held, then back to idle [90m(0.1191ms)[39m[39m
+[32m✔ the ramp rises without a step: no frame jumps more than a smooth ramp allows [90m(0.0842ms)[39m[39m
+[32m✔ one draw per straight: a straight that lost its draw does not boost however long it lasts, and the next straight draws again [90m(0.1923ms)[39m[39m
+[32m✔ the boost is random over many straights: some fire and some do not, at about the chance [90m(1.7547ms)[39m[39m
+[32m✔ a turn during a boost ends it: it falls back to idle [90m(0.1373ms)[39m[39m
+[32m✔ a zero or bad frame time changes nothing, and createBoost refuses no rnd [90m(0.1423ms)[39m[39m
+[32m✔ force boosts at once from idle, for the proof's strip [90m(0.0804ms)[39m[39m
+[32m✔ outletsOf: one nozzle a funnel, at its wide mouth, firing up and bent back by OUTLET_BACK [90m(0.8677ms)[39m[39m
+[32m✔ outletsOf: each separate piece is one outlet, sorted by x then z; a run picks only its own triangles [90m(1.0883ms)[39m[39m
+[32m✔ outletsOf: a closed shape has no mouth, and nothing or a bad run gives none [90m(0.206ms)[39m[39m
+[32m✔ readCoords: the turbine glow mesh is read by its name, and is null when absent [90m(0.066ms)[39m[39m
+[34mℹ tests 37[39m
+[34mℹ suites 0[39m
+[34mℹ pass 37[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 64.5757[39m
