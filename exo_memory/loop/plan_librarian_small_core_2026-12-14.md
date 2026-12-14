@@ -43,3 +43,13 @@ If it passes, the next step is wiring core.md as this seat's intake in the app (
 
 ## Cost
 Small. One probe file, one headless run of about 16 questions, and my answers. No build until it passes.
+
+## After the reviews (05:1x)
+- The core was folded with the reviews of MAIN, B, C, O and P and the Third Place's read (59efce034, then this commit). What changed is in `librarian/core_dropped.md`, "The fold".
+- **The Third Place's measure, re-run by the librarian at 05:2x:** `py -3 -I -X utf8 exo_memory/third_place/scripts/usage_by_seat_since.py C:\Consonance\data\usage-ledger.jsonl`.
+  - L only, 06:29Z to 11:16Z: 9 seats, $296.38, 5,265 requests.
+  - The librarian (0c0c0c0b): $68.40, 983 requests, 176.6M cache read and 5.91M cache write. That is the most spend and the most writes of any seat.
+  - seven_day_pct went from 47 to 61.
+- **What it means for this plan:** the intake is about an eighth of an average reread (the Third Place's estimate, not measured). So the core is right, and it is the smaller lever. The larger one is the conversation's length times the number of requests.
+  - The probe still runs. It answers whether the seat is itself, not what the seat costs.
+  - **What is owed next, for cost:** this seat's requests per hour, and its length at each request. Both are in the same ledger (ctx_size per row).
