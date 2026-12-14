@@ -1,0 +1,708 @@
+// L370 piece 3 (pane E): THE EDGE GATES, a fixed compiled list.
+//
+// `hand_on` (O, piece 2, graph.rs) runs an edge's gates by NAME through `run_gate`, and a name is all a graph can say: C's amendment
+// (a), "a gate is a NAME from a fixed list compiled or checked in, never a free command string". The list is `graph_register::GATES`
+// (registration refuses any other name), and `run_gate` answers every name outside it "no such gate", ok false.
+//
+//   digest   the node's hand-back is a repo-relative file that exists, and git hashes it (`git hash-object --no-filters`, the digest
+//            gate's command); the out line carries the git-blob.
+//   map      for each BASE: line in the hand-back whose commit is the graph's base: mcp.rs `map_one`, the map gate's own rule (source
+//            files created or deleted under the gated folders with no MAP.md in the diff is red).
+//   lap      the graph's lap is open in <data>/lap.jsonl (a precondition: a filed or unknown lap is red).
+//   private  no path the edge carries points into the private folder (the hand-back path, the next node's packet and hand-back), and the
+//            hand-back's own text names none (mcp.rs `points_into_private`, the ring's refusal rule).
+//   (scope and tests are both red when that checkout has an uncommitted change to a tracked file, naming the files: see clean_tree.)
+//   scope    for each such BASE: `git diff --name-only BASE..HEAD` in that checkout, every path inside the node's `allow` globs, or its
+//            own hand-back, the hand-back's _evidence folder, or its seat's map line file (exo_memory/map/<pane>.md).
+//   tests    the node's `tests` (repo-relative *.test.js files, checked again here) run as `node --test` in the BASE checkout, through
+//            `heavy-run.js --run --priority belownormal`; ok when it exits 0.
+//
+// THE CHECKOUT COMES FROM THE HAND-BACK, THE COMMIT FROM THE GRAPH. A pane works in its own worktree, which only the pane can name, and
+// a hand-back that changed a repository already carries `BASE: <checkout> <sha>` (COMMITTEE.md). A BASE line counts only when its commit
+// is the same commit as one of the graph's `base` shas (both resolved in that checkout), so a pane cannot pick a base that hides its
+// diff. map, scope and tests FAIL CLOSED with no such line: the graph's author chose those gates for the edge, and a node that changed
+// nothing is given an edge without them.
+//
+// THE SEAM WITH graph.rs: O's `GateCtx` (graph, edge, node, hand-back) is not on main when this lands, so `run_gate` takes the same facts
+// as plain fields (`GateInput`). At the merge O's stub body becomes a call to `run_gate` with those fields (written in the
+// hand-back, handback/p-l370-gates-E_2026-12-14.md, as the adapter from GateCtx to GateInput).
+use std::path::{Path, PathBuf};
+
+use crate::mcp::GitOut;
+
+/// What a gate is given: the facts of `hand_on`'s context, as plain fields.
+#[derive(Debug, Clone, Default)]
+pub struct GateInput {
+    pub lap: String,
+    /// The graph's `base`: (repo path, sha).
+    pub base: Vec<(String, String)>,
+    pub node_id: String,
+    pub pane: String,
+    /// The node's declared hand-back (repo-relative).
+    pub node_handback: String,
+    pub allow: Vec<String>,
+    pub tests: Vec<String>,
+    /// The path the pane passed to hand_on.
+    pub handback: String,
+    /// The paths the delivery carries onward (the next node's packet and hand-back).
+    pub onward: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct GateOut {
+    pub ok: bool,
+    pub name: String,
+    pub out: String,
+}
+
+/// Everything outside the process the gates read or run, so a test can ask what a gate would do without a checkout, and one test
+/// runs the real thing.
+pub trait Env {
+    fn root(&self) -> Option<PathBuf>;
+    fn git(&mut self, checkout: &str, args: &[&str]) -> Result<GitOut, String>;
+    fn lap_ledger(&mut self) -> Option<String>;
+    fn read(&mut self, path: &Path) -> Option<String>;
+    fn is_file(&mut self, path: &Path) -> bool;
+    /// `node --test <files>` in `checkout` through heavy-run; (exit code, output).
+    fn node_tests(&mut self, checkout: &str, files: &[String], label: &str) -> Result<(i32, String), String>;
+}
+
+pub struct RealEnv;
+
+const TESTS_LIMIT: std::time::Duration = std::time::Duration::from_secs(45 * 60);
+
+impl Env for RealEnv {
+    fn root(&self) -> Option<PathBuf> {
+        crate::repo_root()
+    }
+    fn git(&mut self, checkout: &str, args: &[&str]) -> Result<GitOut, String> {
+        crate::mcp::run_git_for_seal(Path::new(checkout), args)
+    }
+    fn lap_ledger(&mut self) -> Option<String> {
+        std::fs::read_to_string(crate::data_dir().join("lap.jsonl")).ok()
+    }
+    fn read(&mut self, path: &Path) -> Option<String> {
+        std::fs::read_to_string(path).ok()
+    }
+    fn is_file(&mut self, path: &Path) -> bool {
+        path.is_file()
+    }
+    fn node_tests(&mut self, checkout: &str, files: &[String], label: &str) -> Result<(i32, String), String> {
+        let root = crate::repo_root().ok_or("no checkout resolves on this machine, so heavy-run.js cannot be found")?;
+        let heavy = root.join("consonance").join("tools").join("heavy-run.js");
+        let heavy = heavy.to_string_lossy().into_owned();
+        let mut args: Vec<&str> = vec![&heavy, "--run", "--priority", "belownormal", "--cmd", label, "--", "node", "--test", "--test-reporter=tap"];
+        args.extend(files.iter().map(|f| f.as_str()));
+        let o = crate::mcp::run_bounded("node", &args, Some(Path::new(checkout)), TESTS_LIMIT)?;
+        Ok((o.code, o.stdout))
+    }
+}
+
+/// The fixed list's runner. An unknown name is ok false, "no such gate".
+pub fn run_gate(name: &str, input: &GateInput) -> GateOut {
+    run_gate_with(name, input, &mut RealEnv)
+}
+
+pub fn run_gate_with(name: &str, input: &GateInput, env: &mut dyn Env) -> GateOut {
+    let r = match name {
+        "digest" => digest(input, env),
+        "map" => map(input, env),
+        "lap" => lap(input, env),
+        "private" => private(input, env),
+        "scope" => scope(input, env),
+        "tests" => tests(input, env),
+        _ => Err(format!("no such gate: {name} (the gates are: {})", crate::graph_register::GATES.join(", "))),
+    };
+    match r {
+        Ok(out) => GateOut { ok: true, name: name.to_string(), out },
+        Err(out) => GateOut { ok: false, name: name.to_string(), out },
+    }
+}
+
+/// The hand-back file: the node's declared path in the room's checkout, else the path the pane gave when it is absolute (a hand-back
+/// written in a worktree). Returns (where, its text).
+fn handback_file(input: &GateInput, env: &mut dyn Env) -> Result<(PathBuf, String), String> {
+    if let Some(why) = crate::graph_register::rel_path_problem(&input.node_handback) {
+        return Err(format!("the node's hand-back {} {why}", input.node_handback));
+    }
+    let mut tried = Vec::new();
+    if let Some(root) = env.root() {
+        tried.push(root.join(&input.node_handback));
+    }
+    let given = PathBuf::from(&input.handback);
+    if given.is_absolute() {
+        tried.push(given);
+    }
+    for p in &tried {
+        if env.is_file(p) {
+            if let Some(t) = env.read(p) {
+                return Ok((p.clone(), t));
+            }
+        }
+    }
+    Err(format!("no readable hand-back at {} (looked in {} place(s))", input.node_handback, tried.len()))
+}
+
+fn sha_of(o: &GitOut) -> Option<String> {
+    let s = o.stdout.trim();
+    (o.code == 0 && s.len() == 40 && s.chars().all(|c| c.is_ascii_hexdigit())).then(|| s.to_ascii_lowercase())
+}
+
+fn digest(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
+    if !same_file(&input.handback, &input.node_handback) {
+        return Err(format!("hand_on was given {}, and the node's hand-back is {}", input.handback, input.node_handback));
+    }
+    let (path, text) = handback_file(input, env)?;
+    let dir = path.parent().map(|p| p.to_string_lossy().into_owned()).unwrap_or_default();
+    let o = env.git(&dir, &["hash-object", "--no-filters", &path.to_string_lossy()])?;
+    match sha_of(&o) {
+        Some(id) => Ok(format!("git-blob {id} — {}, {} bytes", input.node_handback, text.len())),
+        None => Err(format!("git could not hash {}", input.node_handback)),
+    }
+}
+
+/// The same file named two ways (O's `same_path` rule): equal after folding slashes and case, or one ends with "/" + the other.
+fn same_file(a: &str, b: &str) -> bool {
+    let f = |p: &str| p.trim().replace('\\', "/").trim_start_matches("./").to_ascii_lowercase();
+    let (a, b) = (f(a), f(b));
+    !a.is_empty() && !b.is_empty() && (a == b || a.ends_with(&format!("/{b}")) || b.ends_with(&format!("/{a}")))
+}
+
+/// The hand-back's BASE lines whose commit is one of the graph's base commits: (checkout, the full base sha). Err when there is none,
+/// or a line names a commit that is not the graph's.
+fn bases(input: &GateInput, env: &mut dyn Env) -> Result<Vec<(String, String)>, String> {
+    let (_, text) = handback_file(input, env)?;
+    let lines: Vec<(String, String)> = text
+        .replace("\r\n", "\n")
+        .split('\n')
+        .filter_map(crate::mcp::base_line_rest)
+        .map(|r| crate::mcp::parse_base_line(r))
+        .collect::<Result<_, _>>()
+        .map_err(|e| format!("a BASE: line in the hand-back is malformed: {e}"))?;
+    if lines.is_empty() {
+        return Err(format!("the hand-back {} names no BASE: line, so there is no checkout to check", input.node_handback));
+    }
+    let mut out = Vec::new();
+    for (checkout, base) in lines {
+        let at = format!("{base}^{{commit}}");
+        let full = env
+            .git(&checkout, &["rev-parse", "--verify", "--quiet", &at])
+            .ok()
+            .and_then(|o| sha_of(&o))
+            .ok_or_else(|| format!("{base} is not a commit in {checkout}"))?;
+        let mut matched = false;
+        for (_, g) in &input.base {
+            let gat = format!("{g}^{{commit}}");
+            if env.git(&checkout, &["rev-parse", "--verify", "--quiet", &gat]).ok().and_then(|o| sha_of(&o)).as_deref() == Some(full.as_str()) {
+                matched = true;
+                break;
+            }
+        }
+        if !matched {
+            return Err(format!("BASE {checkout} {base} is not one of the graph's base commits ({})", input.base.iter().map(|(_, s)| s.as_str()).collect::<Vec<_>>().join(", ")));
+        }
+        out.push((checkout, full));
+    }
+    Ok(out)
+}
+
+fn map(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
+    let mut lines = Vec::new();
+    for (checkout, base) in bases(input, env)? {
+        let mut git = |c: &str, a: &[&str]| env.git(c, a);
+        match crate::mcp::map_one(&checkout, &base, &mut git) {
+            Ok(crate::mcp::MapOne::Clean(l)) | Ok(crate::mcp::MapOne::Updated(l)) => lines.push(l),
+            Ok(crate::mcp::MapOne::Stale(l)) => return Err(format!("{l}]")),
+            Err(why) => return Err(format!("the map gate could not run: {checkout} {base}: {why}")),
+        }
+    }
+    Ok(lines.join("; "))
+}
+
+fn lap(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
+    let ledger = env.lap_ledger().ok_or("the lap ledger could not be read, so the lap cannot be shown open")?;
+    let rows: Vec<serde_json::Value> = ledger.lines().filter_map(|l| serde_json::from_str(l).ok()).collect();
+    match crate::lap_holders::lap_state(&rows, &input.lap) {
+        crate::lap_holders::LapState::Open(h) => Ok(format!("lap {} is open (holder {})", input.lap, h.as_deref().unwrap_or("none named"))),
+        crate::lap_holders::LapState::Filed => Err(format!("lap {} is filed", input.lap)),
+        crate::lap_holders::LapState::Unknown => Err(format!("lap {} has no baton row", input.lap)),
+    }
+}
+
+fn private(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
+    let named = [&input.handback, &input.node_handback].into_iter().chain(input.onward.iter());
+    if named.clone().any(|p| crate::mcp::points_into_private(p)) {
+        return Err("a path this edge carries points into the private folder (the path is not echoed)".to_string());
+    }
+    let (_, text) = handback_file(input, env)?;
+    if crate::mcp::points_into_private(&text) {
+        return Err(format!("the hand-back {} names a path into the private folder (the path is not echoed)", input.node_handback));
+    }
+    Ok(format!("{} path(s) and the hand-back's text name nothing in the private folder", named.count()))
+}
+
+/// A path glob: `**` is any number of folders (none included), `*` any characters inside one folder name, `?` one character. Case
+/// sensitive, as git prints the paths.
+pub fn glob_match(pat: &str, path: &str) -> bool {
+    fn seg(p: &[u8], s: &[u8]) -> bool {
+        match (p.first(), s.first()) {
+            (None, None) => true,
+            (Some(b'*'), _) => seg(&p[1..], s) || (!s.is_empty() && seg(p, &s[1..])),
+            (Some(b'?'), Some(_)) => seg(&p[1..], &s[1..]),
+            (Some(a), Some(b)) if a == b => seg(&p[1..], &s[1..]),
+            _ => false,
+        }
+    }
+    fn segs(p: &[&str], s: &[&str]) -> bool {
+        match p.first() {
+            None => s.is_empty(),
+            Some(&"**") => (0..=s.len()).any(|k| segs(&p[1..], &s[k..])),
+            Some(one) => !s.is_empty() && seg(one.as_bytes(), s[0].as_bytes()) && segs(&p[1..], &s[1..]),
+        }
+    }
+    let p: Vec<&str> = pat.split('/').collect();
+    let s: Vec<&str> = path.split('/').collect();
+    segs(&p, &s)
+}
+
+/// The checkout's working tree must hold no uncommitted change to a tracked file. The tests gate runs in that tree while scope reads
+/// only the committed diff BASE..HEAD, so a dirty tree could pass tests on work the commit handed on does not carry (the librarian's
+/// fix, L370 17:25Z). Untracked files do not count (`--untracked-files=no`); a status that cannot run is red (fail closed). The files
+/// are named, except one in the private folder, which is only counted (the private gate's rule: a private path is never echoed).
+fn clean_tree(checkout: &str, env: &mut dyn Env) -> Result<(), String> {
+    let o = env.git(checkout, &["-c", "core.quotePath=false", "status", "--porcelain", "--untracked-files=no"])?;
+    if o.code != 0 {
+        return Err(format!("git status failed in {checkout} (exit {}), so its tree is not known to be clean", o.code));
+    }
+    let dirty: Vec<&str> = o.stdout.lines().map(str::trim_end).filter(|l| !l.is_empty()).map(|l| l.get(3..).unwrap_or(l)).collect();
+    if dirty.is_empty() {
+        return Ok(());
+    }
+    let k = dirty.len();
+    let (private, named): (Vec<&str>, Vec<&str>) = dirty.into_iter().partition(|p| crate::mcp::points_into_private(p));
+    let mut list = named.iter().take(20).cloned().collect::<Vec<_>>().join(", ");
+    if named.len() > 20 {
+        list.push_str(", …");
+    }
+    if !private.is_empty() {
+        list.push_str(&format!("{}{} in the private folder (not named)", if list.is_empty() { "" } else { "; " }, private.len()));
+    }
+    Err(format!("{checkout} has {k} uncommitted change(s) to tracked files, so what runs there is not the commit handed on: {list}"))
+}
+
+fn scope(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
+    let stem = input.node_handback.strip_suffix(".md").unwrap_or(&input.node_handback);
+    let own = [input.node_handback.clone(), format!("{stem}_evidence/**"), format!("exo_memory/map/{}.md", input.pane)];
+    let allowed = |p: &str| input.allow.iter().chain(own.iter()).any(|g| glob_match(g, p));
+    let mut outside = Vec::new();
+    let mut n = 0usize;
+    for (checkout, base) in bases(input, env)? {
+        clean_tree(&checkout, env)?;
+        let o = env.git(&checkout, &["-c", "core.quotePath=false", "diff", "--name-only", "--no-renames", &base, "HEAD"])?;
+        if o.code != 0 {
+            return Err(format!("git diff {}..HEAD failed in {checkout} (exit {})", &base[..7], o.code));
+        }
+        for p in o.stdout.lines().map(str::trim).filter(|p| !p.is_empty()) {
+            n += 1;
+            if !allowed(p) {
+                outside.push(p.to_string());
+            }
+        }
+    }
+    if outside.is_empty() {
+        Ok(format!("{n} changed path(s), all inside node {}'s allow-list", input.node_id))
+    } else {
+        let k = outside.len();
+        let list = outside.iter().take(20).cloned().collect::<Vec<_>>().join(", ");
+        Err(format!("{k} of {n} changed path(s) outside node {}'s allow-list: {list}{}", input.node_id, if k > 20 { ", …" } else { "" }))
+    }
+}
+
+fn tests(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
+    if input.tests.is_empty() {
+        return Err(format!("node {} names no tests", input.node_id));
+    }
+    for t in &input.tests {
+        if let Some(why) = crate::graph_register::test_path_problem(t) {
+            return Err(format!("the test {t} {why}"));
+        }
+    }
+    let (checkout, _) = bases(input, env)?.into_iter().next().ok_or("no checkout to run the tests in")?;
+    clean_tree(&checkout, env)?;
+    let missing: Vec<&String> = input.tests.iter().filter(|t| !env.is_file(&Path::new(&checkout).join(t))).collect();
+    if !missing.is_empty() {
+        return Err(format!("no such test file in {checkout}: {}", missing.iter().map(|s| s.as_str()).collect::<Vec<_>>().join(", ")));
+    }
+    let label = format!("graph {} {} tests (hand_on)", input.lap, input.node_id);
+    let (code, out) = env.node_tests(&checkout, &input.tests, &label)?;
+    let summary: Vec<&str> = out.lines().filter(|l| l.starts_with("# tests") || l.starts_with("# pass") || l.starts_with("# fail")).collect();
+    let fails: Vec<&str> = out.lines().filter(|l| l.starts_with("not ok")).take(10).collect();
+    let line = format!("node --test {} in {checkout}: exit {code}; {}{}", input.tests.join(" "), summary.join(", "),
+        if fails.is_empty() { String::new() } else { format!("; {}", fails.join("; ")) });
+    if code == 0 { Ok(line) } else { Err(line) }
+}
+
+#[cfg(test)]
+mod graph_gates_tests {
+    use super::*;
+    use std::collections::HashMap;
+
+    const B7: &str = "912d7bf";
+    const BFULL: &str = "912d7bf23aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+    const HEAD: &str = "cccccccccccccccccccccccccccccccccccccccc";
+    const BLOB: &str = "ce013625030ba8dba906f756967f9e9ca394464a";
+    const HB: &str = "exo_memory/handback/p-x-E_2026-12-14.md";
+
+    #[derive(Default)]
+    struct Fake {
+        files: HashMap<PathBuf, String>,
+        git: HashMap<String, GitOut>,
+        ledger: Option<String>,
+        tests: Option<(i32, String)>,
+        ran: Vec<String>,
+    }
+    fn ok(s: &str) -> GitOut {
+        GitOut { code: 0, stdout: s.to_string() }
+    }
+    impl Env for Fake {
+        fn root(&self) -> Option<PathBuf> {
+            Some(PathBuf::from("R"))
+        }
+        fn git(&mut self, checkout: &str, args: &[&str]) -> Result<GitOut, String> {
+            let k = format!("{checkout}|{}", args.join(" "));
+            self.ran.push(k.clone());
+            self.git.get(&k).cloned().ok_or_else(|| format!("no such call: {k}"))
+        }
+        fn lap_ledger(&mut self) -> Option<String> {
+            self.ledger.clone()
+        }
+        fn read(&mut self, path: &Path) -> Option<String> {
+            self.files.get(path).cloned()
+        }
+        fn is_file(&mut self, path: &Path) -> bool {
+            self.files.contains_key(path)
+        }
+        fn node_tests(&mut self, checkout: &str, files: &[String], label: &str) -> Result<(i32, String), String> {
+            self.ran.push(format!("TESTS {checkout} {} [{label}]", files.join(" ")));
+            self.tests.clone().ok_or("no tests result".to_string())
+        }
+    }
+
+    fn input() -> GateInput {
+        GateInput {
+            lap: "L370".into(),
+            base: vec![("C:/w/lighthouse".into(), B7.into())],
+            node_id: "n1".into(),
+            pane: "E".into(),
+            node_handback: HB.into(),
+            allow: vec!["consonance/src-tauri/src/**".into()],
+            tests: vec!["consonance/tools/x.test.js".into()],
+            handback: HB.into(),
+            onward: vec!["exo_memory/loop/packet_b.md".into(), "exo_memory/handback/p-b-P_2026-12-14.md".into()],
+        }
+    }
+
+    /// A hand-back with one BASE line at the worktree W, whose base resolves to the graph's base.
+    fn fake(handback_text: &str) -> Fake {
+        let mut f = Fake::default();
+        f.files.insert(Path::new("R").join(HB), handback_text.to_string());
+        f.files.insert(Path::new("W").join("consonance/tools/x.test.js"), String::new());
+        f.git.insert(format!("W|rev-parse --verify --quiet {B7}^{{commit}}"), ok(&format!("{BFULL}\n")));
+        f.git.insert(format!("W|rev-parse --verify --quiet {BFULL}^{{commit}}"), ok(&format!("{BFULL}\n")));
+        f.git.insert("W|rev-parse --verify --quiet HEAD^{commit}".to_string(), ok(&format!("{HEAD}\n")));
+        f.git.insert(STATUS.to_string(), ok(""));
+        f.ledger = Some(r#"{"stage":"chain","lap":"L370","chain":"dispatch","holder":"panes","at":10}"#.to_string());
+        f
+    }
+    const STATUS: &str = "W|-c core.quotePath=false status --porcelain --untracked-files=no";
+    const WITH_BASE: &str = "# hand-back\nBASE: W 912d7bf\nSOURCES: x\nNEXT: y when z";
+
+    fn diff(f: &mut Fake, paths: &str) {
+        f.git.insert(format!("W|-c core.quotePath=false diff --name-only --no-renames {BFULL} HEAD"), ok(paths));
+    }
+
+    #[test]
+    fn a_name_outside_the_fixed_list_is_no_such_gate_and_every_listed_name_is_a_gate() {
+        let r = run_gate_with("node -e 1", &input(), &mut Fake::default());
+        assert_eq!((r.ok, r.name.as_str()), (false, "node -e 1"));
+        assert!(r.out.starts_with("no such gate: node -e 1"), "{}", r.out);
+        for g in crate::graph_register::GATES {
+            let r = run_gate_with(g, &input(), &mut Fake::default());
+            assert!(!r.out.contains("no such gate"), "{g} is in the list but has no gate");
+            assert_eq!(r.name, g);
+        }
+        assert!(!run_gate_with("", &input(), &mut Fake::default()).ok);
+    }
+
+    #[test]
+    fn digest_hashes_the_nodes_own_hand_back() {
+        let mut f = fake(WITH_BASE);
+        let p = Path::new("R").join(HB);
+        f.git.insert(format!("{}|hash-object --no-filters {}", p.parent().unwrap().to_string_lossy(), p.to_string_lossy()), ok(&format!("{BLOB}\n")));
+        let r = run_gate_with("digest", &input(), &mut f);
+        assert!(r.ok && r.out.contains(BLOB), "{r:?} ran {:?}", f.ran);
+    }
+
+    #[test]
+    fn digest_is_red_for_a_missing_file_a_bad_hash_or_another_files_path() {
+        let r = run_gate_with("digest", &input(), &mut Fake::default());
+        assert!(!r.ok && r.out.contains("no readable hand-back"), "{r:?}");
+        let mut f = fake(WITH_BASE);
+        let r = run_gate_with("digest", &input(), &mut f);
+        assert!(!r.ok, "a hash git never gave was taken: {r:?}");
+        let mut i = input();
+        i.handback = "exo_memory/handback/other.md".into();
+        let r = run_gate_with("digest", &i, &mut fake(WITH_BASE));
+        assert!(!r.ok && r.out.contains("the node's hand-back is"), "{r:?}");
+    }
+
+    #[test]
+    fn digest_is_red_when_git_exits_non_zero_even_with_a_sha_on_stdout() {
+        let mut f = fake(WITH_BASE);
+        let p = Path::new("R").join(HB);
+        f.git.insert(format!("{}|hash-object --no-filters {}", p.parent().unwrap().to_string_lossy(), p.to_string_lossy()), GitOut { code: 1, stdout: format!("{BLOB}\n") });
+        let r = run_gate_with("digest", &input(), &mut f);
+        assert!(!r.ok, "{r:?}");
+    }
+
+    #[test]
+    fn a_hand_back_written_in_a_worktree_is_found_at_the_absolute_path_the_pane_gave() {
+        let abs = format!("C:/w/{HB}");
+        let mut f = Fake::default();
+        f.files.insert(PathBuf::from(&abs), "BASE: W 912d7bf\n".to_string());
+        let mut i = input();
+        i.handback = abs;
+        let r = run_gate_with("private", &i, &mut f);
+        assert!(r.ok, "{r:?}");
+        i.handback = HB.into();
+        assert!(!run_gate_with("private", &i, &mut f).ok, "found with no path to look in");
+    }
+
+    #[test]
+    fn lap_is_green_only_for_an_open_lap() {
+        assert!(run_gate_with("lap", &input(), &mut fake("")).ok);
+        let mut f = fake("");
+        f.ledger = Some("{\"stage\":\"chain\",\"lap\":\"L370\",\"chain\":\"x\",\"at\":1}\n{\"stage\":\"chain\",\"lap\":\"L370\",\"chain\":\"filed\",\"at\":2}".into());
+        let r = run_gate_with("lap", &input(), &mut f);
+        assert!(!r.ok && r.out.contains("is filed"), "{r:?}");
+        f.ledger = Some(String::new());
+        let r = run_gate_with("lap", &input(), &mut f);
+        assert!(!r.ok && r.out.contains("no baton row"), "{r:?}");
+        f.ledger = None;
+        let r = run_gate_with("lap", &input(), &mut f);
+        assert!(!r.ok && r.out.contains("could not be read"), "{r:?}");
+    }
+
+    #[test]
+    fn private_is_red_for_a_carried_path_or_hand_back_text_into_the_private_folder_and_never_echoes_it() {
+        assert!(run_gate_with("private", &input(), &mut fake(WITH_BASE)).ok);
+        let mut i = input();
+        i.onward.push("consonance/private/third_place/x.md".into());
+        let r = run_gate_with("private", &i, &mut fake(WITH_BASE));
+        assert!(!r.ok && !r.out.contains("third_place/x.md"), "{r:?}");
+        let r = run_gate_with("private", &input(), &mut fake("see C:\\Consonance\\private\\notes.md\n"));
+        assert!(!r.ok && !r.out.contains("notes.md"), "{r:?}");
+        let r = run_gate_with("private", &input(), &mut Fake::default());
+        assert!(!r.ok, "a hand-back that cannot be read was passed: {r:?}");
+    }
+
+    #[test]
+    fn map_scope_and_tests_are_red_without_a_base_line_naming_the_graphs_commit() {
+        for g in ["map", "scope", "tests"] {
+            let r = run_gate_with(g, &input(), &mut fake("# hand-back\nNEXT: x when y"));
+            assert!(!r.ok && r.out.contains("names no BASE: line"), "{g}: {r:?}");
+            let mut f = fake("BASE: W abcdef1\n");
+            f.git.insert("W|rev-parse --verify --quiet abcdef1^{commit}".into(), ok("abcdef1000000000000000000000000000000000\n"));
+            let r = run_gate_with(g, &input(), &mut f);
+            assert!(!r.ok && r.out.contains("is not one of the graph's base commits"), "{g}: {r:?}");
+            let r = run_gate_with(g, &input(), &mut fake("BASE: W main\n"));
+            assert!(!r.ok && r.out.contains("malformed"), "{g}: {r:?}");
+            let r = run_gate_with(g, &input(), &mut fake("BASE: W 1234567\n"));
+            assert!(!r.ok && r.out.contains("is not a commit in W"), "{g}: {r:?}");
+        }
+    }
+
+    #[test]
+    fn scope_is_green_inside_the_allow_list_and_the_nodes_own_files() {
+        let mut f = fake(WITH_BASE);
+        diff(&mut f, &format!("consonance/src-tauri/src/graph_gates.rs\n{HB}\nexo_memory/handback/p-x-E_2026-12-14_evidence/a/b.txt\nexo_memory/map/E.md\n"));
+        let r = run_gate_with("scope", &input(), &mut f);
+        assert!(r.ok && r.out.starts_with("4 changed path(s)"), "{r:?}");
+    }
+
+    #[test]
+    fn scope_is_red_for_a_path_outside_and_names_it() {
+        let mut f = fake(WITH_BASE);
+        diff(&mut f, "consonance/src-tauri/src/graph_gates.rs\nconsonance/tools/lap-row.js\nexo_memory/map/A.md\n");
+        let r = run_gate_with("scope", &input(), &mut f);
+        assert!(!r.ok && r.out.contains("2 of 3") && r.out.contains("consonance/tools/lap-row.js") && r.out.contains("exo_memory/map/A.md"), "{r:?}");
+        let mut f = fake(WITH_BASE);
+        f.git.insert(format!("W|-c core.quotePath=false diff --name-only --no-renames {BFULL} HEAD"), GitOut { code: 128, stdout: String::new() });
+        assert!(!run_gate_with("scope", &input(), &mut f).ok, "a failed diff passed");
+    }
+
+    #[test]
+    fn scope_and_tests_are_red_on_a_checkout_with_uncommitted_tracked_changes_and_name_the_files() {
+        for g in ["scope", "tests"] {
+            let mut f = fake(WITH_BASE);
+            diff(&mut f, "consonance/src-tauri/src/graph_gates.rs\n");
+            f.tests = Some((0, "# pass 1\n".into()));
+            f.git.insert(STATUS.to_string(), ok(" M consonance/tools/x.test.js\nM  consonance/src-tauri/src/graph_gates.rs\n"));
+            let r = run_gate_with(g, &input(), &mut f);
+            assert!(!r.ok && r.out.contains("uncommitted") && r.out.contains("consonance/tools/x.test.js") && r.out.contains("consonance/src-tauri/src/graph_gates.rs"), "{g}: {r:?}");
+            assert!(!f.ran.iter().any(|c| c.starts_with("TESTS")), "{g}: tests ran on a dirty tree");
+        }
+    }
+
+    #[test]
+    fn a_dirty_tree_list_counts_a_private_path_and_never_echoes_it() {
+        let mut f = fake(WITH_BASE);
+        diff(&mut f, "consonance/src-tauri/src/graph_gates.rs\n");
+        f.git.insert(STATUS.to_string(), ok(" M private/third_place/notes.md\n M consonance/tools/x.test.js\n"));
+        let r = run_gate_with("scope", &input(), &mut f);
+        assert!(!r.ok && r.out.contains("consonance/tools/x.test.js") && r.out.contains("1 in the private folder"), "{r:?}");
+        assert!(!r.out.contains("third_place") && !r.out.contains("notes.md"), "a private path was echoed: {r:?}");
+    }
+
+    #[test]
+    fn scope_and_tests_are_red_when_the_status_check_itself_fails() {
+        for g in ["scope", "tests"] {
+            let mut f = fake(WITH_BASE);
+            diff(&mut f, "consonance/src-tauri/src/graph_gates.rs\n");
+            f.tests = Some((0, "# pass 1\n".into()));
+            f.git.insert(STATUS.to_string(), GitOut { code: 128, stdout: String::new() });
+            let r = run_gate_with(g, &input(), &mut f);
+            assert!(!r.ok && r.out.contains("git status"), "{g}: {r:?}");
+        }
+    }
+
+    #[test]
+    fn map_is_red_for_a_source_file_created_with_no_map_change() {
+        let mut f = fake(WITH_BASE);
+        f.git.insert(format!("W|-c core.quotePath=false diff --no-renames --name-status {BFULL} {HEAD}"), ok("A\tconsonance/src-tauri/src/new.rs\n"));
+        let r = run_gate_with("map", &input(), &mut f);
+        assert!(!r.ok && r.out.contains("MAP NOT UPDATED"), "{r:?}");
+        f.git.insert(format!("W|-c core.quotePath=false diff --no-renames --name-status {BFULL} {HEAD}"), ok("A\tconsonance/src-tauri/src/new.rs\nM\tconsonance/src-tauri/src/MAP.md\n"));
+        let r = run_gate_with("map", &input(), &mut f);
+        assert!(r.ok, "{r:?}");
+    }
+
+    #[test]
+    fn map_is_red_when_the_map_check_itself_cannot_run() {
+        let r = run_gate_with("map", &input(), &mut fake(WITH_BASE));
+        assert!(!r.ok && r.out.contains("the map gate could not run"), "{r:?}");
+    }
+
+    #[test]
+    fn tests_run_the_nodes_files_in_the_base_checkout_and_go_red_on_a_failing_exit() {
+        let mut f = fake(WITH_BASE);
+        f.tests = Some((0, "TAP version 13\n# tests 3\n# pass 3\n# fail 0\n".into()));
+        let r = run_gate_with("tests", &input(), &mut f);
+        assert!(r.ok && r.out.contains("# pass 3"), "{r:?}");
+        assert!(f.ran.iter().any(|c| c.starts_with("TESTS W consonance/tools/x.test.js [graph L370 n1 tests")), "{:?}", f.ran);
+        let mut f = fake(WITH_BASE);
+        f.tests = Some((1, "not ok 2 - the seeded figure is wrong\n# fail 1\n".into()));
+        let r = run_gate_with("tests", &input(), &mut f);
+        assert!(!r.ok && r.out.contains("not ok 2 - the seeded figure is wrong"), "{r:?}");
+    }
+
+    #[test]
+    fn tests_are_red_with_no_test_a_command_shaped_one_or_a_missing_file_and_nothing_runs() {
+        for (tests, why) in [(vec![], "names no tests"), (vec!["x.js && del y".to_string()], "outside A-Z"), (vec!["consonance/tools/gone.test.js".to_string()], "no such test file")] {
+            let mut i = input();
+            i.tests = tests;
+            let mut f = fake(WITH_BASE);
+            f.tests = Some((0, String::new()));
+            let r = run_gate_with("tests", &i, &mut f);
+            assert!(!r.ok && r.out.contains(why), "{why}: {r:?}");
+            assert!(!f.ran.iter().any(|c| c.starts_with("TESTS")), "{why}: tests ran");
+        }
+    }
+
+    #[test]
+    fn the_tests_gate_runs_through_heavy_run_at_belownormal() {
+        let src = std::fs::read_to_string("src/graph_gates.rs").unwrap().replace("\r\n", "\n");
+        let body = src.split("impl Env for RealEnv {").nth(1).unwrap().split("fn node_tests(&mut self, checkout: &str, files: &[String], label: &str)").nth(1).unwrap();
+        let body = body.split("\n    }\n").next().unwrap();
+        assert!(body.contains("heavy-run.js") && body.contains("\"--run\", \"--priority\", \"belownormal\"") && body.contains("\"--test\""), "{body}");
+    }
+
+    #[test]
+    fn a_glob_matches_folders_with_double_star_and_names_with_star() {
+        for (g, p) in [("a/**", "a/b/c.rs"), ("a/**", "a/b"), ("a/**/c.rs", "a/c.rs"), ("a/**/c.rs", "a/x/y/c.rs"), ("a/*.rs", "a/b.rs"), ("a/?.rs", "a/b.rs"), ("x.md", "x.md")] {
+            assert!(glob_match(g, p), "{g} should match {p}");
+        }
+        for (g, p) in [("a/*.rs", "a/b/c.rs"), ("a/**", "b/a/c"), ("a/?.rs", "a/bc.rs"), ("x.md", "X.md"), ("a/b", "a/b/c"), ("a/*", "a"), ("a/*.rs", "a/b.txt")] {
+            assert!(!glob_match(g, p), "{g} should not match {p}");
+        }
+    }
+
+    // ── one real checkout ──────────────────────────────────────────────────────────────────────────────────────────────────────
+
+    /// Real git and real files in a scratch checkout; the room's root is the checkout itself.
+    struct Real(PathBuf);
+    impl Env for Real {
+        fn root(&self) -> Option<PathBuf> {
+            Some(self.0.clone())
+        }
+        fn git(&mut self, checkout: &str, args: &[&str]) -> Result<GitOut, String> {
+            crate::mcp::run_git_for_seal(Path::new(checkout), args)
+        }
+        fn lap_ledger(&mut self) -> Option<String> {
+            None
+        }
+        fn read(&mut self, path: &Path) -> Option<String> {
+            std::fs::read_to_string(path).ok()
+        }
+        fn is_file(&mut self, path: &Path) -> bool {
+            path.is_file()
+        }
+        fn node_tests(&mut self, _: &str, _: &[String], _: &str) -> Result<(i32, String), String> {
+            Err("not in this test".into())
+        }
+    }
+
+    #[test]
+    fn against_a_real_checkout_scope_reads_the_real_diff_and_digest_the_real_blob() {
+        let dir = crate::test_scratch::root().join(format!("graph-gates-{}-{}", std::process::id(), std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()));
+        let _s = crate::test_scratch::Scratch::owning(dir.clone());
+        let repo = dir.join("repo");
+        std::fs::create_dir_all(repo.join("src")).unwrap();
+        let git = |a: &[&str]| {
+            let o = std::process::Command::new("git").args(["-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]).args(a).current_dir(&repo).output().unwrap();
+            assert!(o.status.success(), "git {a:?}: {}", String::from_utf8_lossy(&o.stderr));
+            String::from_utf8(o.stdout).unwrap().trim().to_string()
+        };
+        git(&["init", "-q"]);
+        std::fs::write(repo.join("src/a.rs"), "a\n").unwrap();
+        git(&["add", "."]);
+        git(&["commit", "-qm", "base"]);
+        let base = git(&["rev-parse", "HEAD"]);
+        std::fs::create_dir_all(repo.join("exo_memory/handback")).unwrap();
+        let co = repo.to_string_lossy().replace('\\', "/");
+        std::fs::write(repo.join(HB), format!("hand-back\nBASE: {co} {}\nNEXT: x when y\n", &base[..9])).unwrap();
+        std::fs::write(repo.join("src/a.rs"), "b\n").unwrap();
+        std::fs::write(repo.join("notes.txt"), "outside\n").unwrap();
+        git(&["add", "."]);
+        git(&["commit", "-qm", "work"]);
+        let mut i = input();
+        i.base = vec![(co.clone(), base[..12].to_string())];
+        i.allow = vec!["src/**".into()];
+        let r = run_gate_with("scope", &i, &mut Real(repo.clone()));
+        assert!(!r.ok && r.out.contains("1 of 3") && r.out.contains("notes.txt"), "{r:?}");
+        i.allow.push("*.txt".into());
+        let r = run_gate_with("scope", &i, &mut Real(repo.clone()));
+        assert!(r.ok, "{r:?}");
+        let r = run_gate_with("digest", &i, &mut Real(repo.clone()));
+        assert!(r.ok && r.out.contains(&git(&["hash-object", "--no-filters", HB])), "{r:?}");
+        std::fs::write(repo.join("untracked.txt"), "new\n").unwrap();
+        let r = run_gate_with("scope", &i, &mut Real(repo.clone()));
+        assert!(r.ok, "an untracked file made the tree dirty: {r:?}");
+        std::fs::write(repo.join("src/a.rs"), "c\n").unwrap();
+        for g in ["scope", "tests"] {
+            i.tests = vec!["src/a.test.js".into()];
+            let r = run_gate_with(g, &i, &mut Real(repo.clone()));
+            assert!(!r.ok && r.out.contains("uncommitted") && r.out.contains("src/a.rs") && !r.out.contains("untracked.txt"), "{g}: {r:?}");
+        }
+    }
+}
