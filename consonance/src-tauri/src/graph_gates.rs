@@ -11,6 +11,7 @@
 //   lap      the graph's lap is open in <data>/lap.jsonl (a precondition: a filed or unknown lap is red).
 //   private  no path the edge carries points into the private folder (the hand-back path, the next node's packet and hand-back), and the
 //            hand-back's own text names none (mcp.rs `points_into_private`, the ring's refusal rule).
+//   (scope and tests are both red when that checkout has an uncommitted change to a tracked file, naming the files: see clean_tree.)
 //   scope    for each such BASE: `git diff --name-only BASE..HEAD` in that checkout, every path inside the node's `allow` globs, or its
 //            own hand-back, the hand-back's _evidence folder, or its seat's map line file (exo_memory/map/<pane>.md).
 //   tests    the node's `tests` (repo-relative *.test.js files, checked again here) run as `node --test` in the BASE checkout, through
@@ -264,6 +265,31 @@ pub fn glob_match(pat: &str, path: &str) -> bool {
     segs(&p, &s)
 }
 
+/// The checkout's working tree must hold no uncommitted change to a tracked file. The tests gate runs in that tree while scope reads
+/// only the committed diff BASE..HEAD, so a dirty tree could pass tests on work the commit handed on does not carry (the librarian's
+/// fix, L370 17:25Z). Untracked files do not count (`--untracked-files=no`); a status that cannot run is red (fail closed). The files
+/// are named, except one in the private folder, which is only counted (the private gate's rule: a private path is never echoed).
+fn clean_tree(checkout: &str, env: &mut dyn Env) -> Result<(), String> {
+    let o = env.git(checkout, &["-c", "core.quotePath=false", "status", "--porcelain", "--untracked-files=no"])?;
+    if o.code != 0 {
+        return Err(format!("git status failed in {checkout} (exit {}), so its tree is not known to be clean", o.code));
+    }
+    let dirty: Vec<&str> = o.stdout.lines().map(str::trim_end).filter(|l| !l.is_empty()).map(|l| l.get(3..).unwrap_or(l)).collect();
+    if dirty.is_empty() {
+        return Ok(());
+    }
+    let k = dirty.len();
+    let (private, named): (Vec<&str>, Vec<&str>) = dirty.into_iter().partition(|p| crate::mcp::points_into_private(p));
+    let mut list = named.iter().take(20).cloned().collect::<Vec<_>>().join(", ");
+    if named.len() > 20 {
+        list.push_str(", …");
+    }
+    if !private.is_empty() {
+        list.push_str(&format!("{}{} in the private folder (not named)", if list.is_empty() { "" } else { "; " }, private.len()));
+    }
+    Err(format!("{checkout} has {k} uncommitted change(s) to tracked files, so what runs there is not the commit handed on: {list}"))
+}
+
 fn scope(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
     let stem = input.node_handback.strip_suffix(".md").unwrap_or(&input.node_handback);
     let own = [input.node_handback.clone(), format!("{stem}_evidence/**"), format!("exo_memory/map/{}.md", input.pane)];
@@ -271,6 +297,7 @@ fn scope(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
     let mut outside = Vec::new();
     let mut n = 0usize;
     for (checkout, base) in bases(input, env)? {
+        clean_tree(&checkout, env)?;
         let o = env.git(&checkout, &["-c", "core.quotePath=false", "diff", "--name-only", "--no-renames", &base, "HEAD"])?;
         if o.code != 0 {
             return Err(format!("git diff {}..HEAD failed in {checkout} (exit {})", &base[..7], o.code));
@@ -301,6 +328,7 @@ fn tests(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
         }
     }
     let (checkout, _) = bases(input, env)?.into_iter().next().ok_or("no checkout to run the tests in")?;
+    clean_tree(&checkout, env)?;
     let missing: Vec<&String> = input.tests.iter().filter(|t| !env.is_file(&Path::new(&checkout).join(t))).collect();
     if !missing.is_empty() {
         return Err(format!("no such test file in {checkout}: {}", missing.iter().map(|s| s.as_str()).collect::<Vec<_>>().join(", ")));
@@ -382,9 +410,11 @@ mod graph_gates_tests {
         f.git.insert(format!("W|rev-parse --verify --quiet {B7}^{{commit}}"), ok(&format!("{BFULL}\n")));
         f.git.insert(format!("W|rev-parse --verify --quiet {BFULL}^{{commit}}"), ok(&format!("{BFULL}\n")));
         f.git.insert("W|rev-parse --verify --quiet HEAD^{commit}".to_string(), ok(&format!("{HEAD}\n")));
+        f.git.insert(STATUS.to_string(), ok(""));
         f.ledger = Some(r#"{"stage":"chain","lap":"L370","chain":"dispatch","holder":"panes","at":10}"#.to_string());
         f
     }
+    const STATUS: &str = "W|-c core.quotePath=false status --porcelain --untracked-files=no";
     const WITH_BASE: &str = "# hand-back\nBASE: W 912d7bf\nSOURCES: x\nNEXT: y when z";
 
     fn diff(f: &mut Fake, paths: &str) {
@@ -512,6 +542,41 @@ mod graph_gates_tests {
     }
 
     #[test]
+    fn scope_and_tests_are_red_on_a_checkout_with_uncommitted_tracked_changes_and_name_the_files() {
+        for g in ["scope", "tests"] {
+            let mut f = fake(WITH_BASE);
+            diff(&mut f, "consonance/src-tauri/src/graph_gates.rs\n");
+            f.tests = Some((0, "# pass 1\n".into()));
+            f.git.insert(STATUS.to_string(), ok(" M consonance/tools/x.test.js\nM  consonance/src-tauri/src/graph_gates.rs\n"));
+            let r = run_gate_with(g, &input(), &mut f);
+            assert!(!r.ok && r.out.contains("uncommitted") && r.out.contains("consonance/tools/x.test.js") && r.out.contains("consonance/src-tauri/src/graph_gates.rs"), "{g}: {r:?}");
+            assert!(!f.ran.iter().any(|c| c.starts_with("TESTS")), "{g}: tests ran on a dirty tree");
+        }
+    }
+
+    #[test]
+    fn a_dirty_tree_list_counts_a_private_path_and_never_echoes_it() {
+        let mut f = fake(WITH_BASE);
+        diff(&mut f, "consonance/src-tauri/src/graph_gates.rs\n");
+        f.git.insert(STATUS.to_string(), ok(" M private/third_place/notes.md\n M consonance/tools/x.test.js\n"));
+        let r = run_gate_with("scope", &input(), &mut f);
+        assert!(!r.ok && r.out.contains("consonance/tools/x.test.js") && r.out.contains("1 in the private folder"), "{r:?}");
+        assert!(!r.out.contains("third_place") && !r.out.contains("notes.md"), "a private path was echoed: {r:?}");
+    }
+
+    #[test]
+    fn scope_and_tests_are_red_when_the_status_check_itself_fails() {
+        for g in ["scope", "tests"] {
+            let mut f = fake(WITH_BASE);
+            diff(&mut f, "consonance/src-tauri/src/graph_gates.rs\n");
+            f.tests = Some((0, "# pass 1\n".into()));
+            f.git.insert(STATUS.to_string(), GitOut { code: 128, stdout: String::new() });
+            let r = run_gate_with(g, &input(), &mut f);
+            assert!(!r.ok && r.out.contains("git status"), "{g}: {r:?}");
+        }
+    }
+
+    #[test]
     fn map_is_red_for_a_source_file_created_with_no_map_change() {
         let mut f = fake(WITH_BASE);
         f.git.insert(format!("W|-c core.quotePath=false diff --no-renames --name-status {BFULL} {HEAD}"), ok("A\tconsonance/src-tauri/src/new.rs\n"));
@@ -630,5 +695,14 @@ mod graph_gates_tests {
         assert!(r.ok, "{r:?}");
         let r = run_gate_with("digest", &i, &mut Real(repo.clone()));
         assert!(r.ok && r.out.contains(&git(&["hash-object", "--no-filters", HB])), "{r:?}");
+        std::fs::write(repo.join("untracked.txt"), "new\n").unwrap();
+        let r = run_gate_with("scope", &i, &mut Real(repo.clone()));
+        assert!(r.ok, "an untracked file made the tree dirty: {r:?}");
+        std::fs::write(repo.join("src/a.rs"), "c\n").unwrap();
+        for g in ["scope", "tests"] {
+            i.tests = vec!["src/a.test.js".into()];
+            let r = run_gate_with(g, &i, &mut Real(repo.clone()));
+            assert!(!r.ok && r.out.contains("uncommitted") && r.out.contains("src/a.rs") && !r.out.contains("untracked.txt"), "{g}: {r:?}");
+        }
     }
 }
