@@ -384,6 +384,11 @@ pub(crate) fn hand_on_exec(app: &tauri::AppHandle, from: Option<&str>, handback:
     );
     let (a, hb) = (app.clone(), handback.to_string());
     std::thread::spawn(move || {
+        // L370 piece 5 (C's §4.1): a `premise_disputed:` in this hand-back goes to MAIN as its own counted back-edge, with the
+        // registered graph's lap (two open pane-held laps cannot be told apart from the ledger). A dispute is not a replan, so the
+        // edge still runs. Once per accepted edge, after the claim; an end node's dispute rides its call_librarian ring instead.
+        // forward slashes: premise::handback_names finds the name after `handback/`, which a Windows absolute path would not carry
+        crate::route_premise_on(&a, &letter, &hb.replace('\\', "/"), Some(&p.reg.lap));
         finish(&a, &letter, &hb, &p, root.as_deref());
         unclaim(&key);
     });
@@ -796,6 +801,31 @@ mod tests {
     /// C's §4 (handback/p-l370-fixes-C_2026-12-14.md:71): a DIRECT delivery (not queued; the drain writes the queued one) writes the
     /// counted board row in C's one shape after the write, so lap-row's gate and the chip count it: the edge to the receiving pane's
     /// letter, the red ring to Main.
+    /// L370 piece 5 (C's handback/p-l370-premise-C_2026-12-14.md §4.1): a hand-back carrying `premise_disputed:` in a graph lap goes
+    /// to MAIN as its own counted back-edge WITH THE REGISTERED GRAPH'S LAP, and the edge STILL RUNS: the plan counts a dispute apart
+    /// from a replan (plan_graph_build_2026-12-14-D.md :27; research critique 4, :183), and the red ring is the replan. It is routed
+    /// once per accepted edge: after the claim (a refused or already-green call routes nothing) and before the gates, off the verb's
+    /// reply. An END node is not routed here: its pane rings the librarian, whose door routes the dispute already.
+    #[test]
+    fn a_disputed_premise_in_a_graph_lap_goes_to_main_with_its_lap_and_the_edge_still_runs() {
+        let g = src("src/graph.rs");
+        let x = body(&g, "\npub(crate) fn hand_on_exec(");
+        // C's §4.1 residual: `premise::handback_names` reads a name after `handback/`, so a hand-back passed as an absolute Windows
+        // path is given with forward slashes (not `norm`, which also lowercases), or its dispute is silently not found
+        let call = r#"crate::route_premise_on(&a, &letter, &hb.replace('\\', "/"), Some(&p.reg.lap));"#;
+        let win = r"C:\Users\x\Desktop\lighthouse\exo_memory\handback\p-x_2026-12-14.md";
+        assert!(crate::premise::handback_names(win).is_empty(), "the raw backslash path names nothing (why the replace)");
+        assert_eq!(crate::premise::handback_names(&win.replace('\\', "/")), vec!["p-x_2026-12-14.md".to_string()]);
+        let at = x.find(call).expect("hand_on routes a disputed premise with its graph's lap");
+        assert_eq!(x.matches("route_premise_on(").count(), 1, "once per edge");
+        assert!(x.find("if !claim(&key)").unwrap() < at, "after the claim: a refused call routes nothing");
+        assert!(x.find("Ready::End").unwrap() < x.find("if !claim(&key)").unwrap(), "the end node returned before");
+        let spawned = x.find("std::thread::spawn(move ||").unwrap();
+        assert!(spawned < at, "off the verb's reply");
+        let rest = &x[at + call.len()..];
+        assert!(rest.trim_start().starts_with("finish(&a, &letter, &hb, &p, root.as_deref());"), "the edge still runs, right after");
+    }
+
     /// L370 (O's piece 8 §3): a graph red that falls in the chair's lap-close respawn gap is HELD in its inbox (`hold_for_respawn`),
     /// as the five ring executors hold one, not refused as "the Main orchestrator is not awake" (which leaves the baton unmoved).
     #[test]
