@@ -3,7 +3,16 @@
 His ruling at 7:23, word for word: "we can keep it for the handoff for desktop to do, i know i said i wouldnt work during the day at home on weekdays, but we need to get this done, so land everything except harmonia and push it all into the handoffs for D". He leaves L at 8:00.
 
 ## D must apply
-1. **Pull lighthouse main.** P's L368 push carries the one-lap machine: core intake, fresh sessions, fanout, usage-median. The sha is in `handback/p-l368-land-P_2026-12-14.md`, in the push section.
+0. **FIRST: finish L368's landing on D.**
+   - **Why it's not on main yet:** he closed L early, so P stopped the full JS set and pushed the landing as the branch `p-l368-land` (a3d2dda15), not to main. It holds the four merges (C, B, O, E) and fixes (a) to (c).
+   - **The cargo set on L is done:** 1,729 passed and 1 failed. The failure is `light_the_librarian_worst_case_intake_is_under_145_000`, which is red at base 4069ef434 too (`handback/p-l368-land-P_2026-12-14.md:57-64`).
+   - **On D, the lander:**
+     1. runs the full JS set plus TAP on a3d2dda15;
+     2. if it is green, merges it to main;
+     3. installs, runs `dev/shell/install.ps1`, scans and pushes.
+     A red that isn't red at base 4069ef434 is a finding, not a quiet fix.
+   - **Then, in this order:** Harmonia (below), then the measurement window, which opens when Harmonia's landing is pushed.
+1. **Pull lighthouse main.** It carries the handoffs, hand-backs and notes. The L368 code is on `p-l368-land` until step 0 merges it.
 2. **Copy two hooks into `~/.claude/shell/hooks/`:** `consonance/hooks/reply-slot.js` and `consonance/hooks/sources-gate.js`, from 48d3e35d3, which is already live on L. A blocked reply now asks only for the corrected Sources line.
 3. **L368 goes live only when Consonance is rebuilt and the seats respawn.** On D, `"intake": "core"` is the default, so D's seats wake on their cores at D's next install. `"intake": "full"` in `~/.consonance.json` brings back today's behaviour.
 4. **On D, the wake gate's 44 KB read is paid once per lap.** The librarian now wakes fresh at each lap close. This was accepted in the plan (`loop/plan_one_lap_cores_sessions_2026-12-14.md:117`).
