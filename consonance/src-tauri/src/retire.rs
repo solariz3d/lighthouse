@@ -76,6 +76,17 @@ pub fn on_spawn(data: &Path, home: &Path, encoded_cwd: &str, sid: &str, stamp: &
     }
 }
 
+/// LAP CLOSE, read from the lap ledger: the newest lap with a `stage: chain, chain: filed` row stamped after `since_ms`. Harmonia
+/// retires on it; no ring path is involved.
+pub fn filed_after(rows: &[serde_json::Value], since_ms: u64) -> Option<String> {
+    rows.iter()
+        .filter(|r| r.get("stage").and_then(|v| v.as_str()) == Some("chain") && r.get("chain").and_then(|v| v.as_str()) == Some("filed"))
+        .filter_map(|r| Some((r.get("at")?.as_u64()?, r.get("lap")?.as_str()?.to_string())))
+        .filter(|(at, _)| *at > since_ms)
+        .max_by_key(|(at, _)| *at)
+        .map(|(_, lap)| lap)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -167,5 +178,17 @@ mod tests {
     fn a_hand_back_is_told_from_a_question_by_the_cuts_own_rule() {
         assert!(is_handback_ring("exo_memory/handback/p-x-O_2026-12-14.md — piece 2 done"));
         assert!(!is_handback_ring("a question: which branch do I rebase on?"));
+    }
+
+    /// Lap close is a filed row NEWER than the session; an older one, or any other stage, is not.
+    #[test]
+    fn lap_close_is_a_filed_row_after_the_session_began() {
+        let row = |lap: &str, chain: &str, at: u64| serde_json::json!({"lap": lap, "stage": "chain", "chain": chain, "at": at});
+        let rows = vec![row("L367", "filed", 100), row("L368", "dispatched", 300), row("L368", "handbacks-in", 400)];
+        assert_eq!(filed_after(&rows, 200), None, "an earlier lap filed before Harmonia's session is not its lap close");
+        let mut rows = rows;
+        rows.push(row("L368", "filed", 500));
+        assert_eq!(filed_after(&rows, 200).as_deref(), Some("L368"));
+        assert_eq!(filed_after(&rows, 500), None, "a filed row at the session start is already behind that session");
     }
 }
