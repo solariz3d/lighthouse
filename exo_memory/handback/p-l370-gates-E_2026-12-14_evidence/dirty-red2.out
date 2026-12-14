@@ -1,0 +1,121 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+   Compiling consonance v0.2.0 (C:\consonance-scratch\e-l370\consonance\src-tauri)
+warning: unused doc comment
+    --> src\main.rs:9104:1
+     |
+9104 | / /// L237 call 1 (packet_intake_ceiling_BC_2026-11-25.md): THE GLOBAL FILE COUNTS. Claude Code loads `~/.claude/CLAUDE.md`
+9105 | | /// beside a seat's own CLAUDE.md and now warns on the two together, so a shelf budgeted to the single-file cap landed over it
+9106 | | /// at every launch (the Third Place at 152,320 with the global file's 7,479 B). Both shelves subtract this from their budget.
+9107 | | /// Read at each build, 0 when absent. Bytes, so it is never smaller than the host's character count.
+9108 | | /// Under `cargo test` the host's file is NOT read (as `~/.consonance.json` is not, `intake_light`): a row sets the size it means.
+     | |_---------------------------------------------------------------------------------------------------------------------------------^
+     |   |
+     |   rustdoc does not generate documentation for macro invocations
+     |
+     = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+     = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `HashMap`
+     --> src\main.rs:21549:28
+      |
+21549 |     use std::collections::{HashMap, HashSet};
+      |                            ^^^^^^^
+      |
+      = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `ratio`
+    --> src\cochlea.rs:3004:13
+     |
+3004 |         let ratio = |track: &[Option<f32>]| -> (f32, f32) {
+     |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_ratio`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `sr`
+    --> src\cochlea.rs:3157:13
+     |
+3157 |         let sr = 46.875;
+     |             ^^ help: if this is intentional, prefix it with an underscore: `_sr`
+
+warning: unused variable: `rows`
+     --> src\main.rs:21807:14
+      |
+21807 |         let (rows, flags) = render(&format!("❯ {msg}"));
+      |              ^^^^ help: if this is intentional, prefix it with an underscore: `_rows`
+
+warning: function `sysdrive` is never used
+   --> src\main.rs:550:4
+    |
+550 | fn sysdrive() -> String {
+    |    ^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `label` is never used
+    --> src\main.rs:6096:8
+     |
+6089 | impl MapTier {
+     | ------------ method in this implementation
+...
+6096 |     fn label(&self) -> &'static str {
+     |        ^^^^^
+
+warning: struct `RealEnv` is never constructed
+  --> src\graph_gates.rs:70:12
+   |
+70 | pub struct RealEnv;
+   |            ^^^^^^^
+
+warning: constant `TESTS_LIMIT` is never used
+  --> src\graph_gates.rs:72:7
+   |
+72 | const TESTS_LIMIT: std::time::Duration = std::time::Duration::from_secs(45 * 60);
+   |       ^^^^^^^^^^^
+
+warning: function `run_gate` is never used
+   --> src\graph_gates.rs:102:8
+    |
+102 | pub fn run_gate(name: &str, input: &GateInput) -> GateOut {
+    |        ^^^^^^^^
+
+warning: `consonance` (bin "consonance" test) generated 10 warnings (run `cargo fix --bin "consonance" -p consonance --tests` to apply 4 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.85s
+     Running unittests src\main.rs (C:/consonance-scratch/.build/E\debug\deps\consonance-99995e0d7afe289f.exe)
+
+running 20 tests
+test graph_gates::graph_gates_tests::a_glob_matches_folders_with_double_star_and_names_with_star ... ok
+test graph_gates::graph_gates_tests::a_hand_back_written_in_a_worktree_is_found_at_the_absolute_path_the_pane_gave ... ok
+test graph_gates::graph_gates_tests::digest_is_red_when_git_exits_non_zero_even_with_a_sha_on_stdout ... ok
+test graph_gates::graph_gates_tests::digest_hashes_the_nodes_own_hand_back ... ok
+test graph_gates::graph_gates_tests::a_name_outside_the_fixed_list_is_no_such_gate_and_every_listed_name_is_a_gate ... ok
+test graph_gates::graph_gates_tests::digest_is_red_for_a_missing_file_a_bad_hash_or_another_files_path ... ok
+test graph_gates::graph_gates_tests::map_is_red_when_the_map_check_itself_cannot_run ... ok
+test graph_gates::graph_gates_tests::scope_and_tests_are_red_when_the_status_check_itself_fails ... ok
+test graph_gates::graph_gates_tests::private_is_red_for_a_carried_path_or_hand_back_text_into_the_private_folder_and_never_echoes_it ... ok
+test graph_gates::graph_gates_tests::scope_is_green_inside_the_allow_list_and_the_nodes_own_files ... ok
+test graph_gates::graph_gates_tests::scope_and_tests_are_red_on_a_checkout_with_uncommitted_tracked_changes_and_name_the_files ... ok
+test graph_gates::graph_gates_tests::map_is_red_for_a_source_file_created_with_no_map_change ... ok
+test graph_gates::graph_gates_tests::a_dirty_tree_list_counts_a_private_path_and_never_echoes_it ... FAILED
+test graph_gates::graph_gates_tests::map_scope_and_tests_are_red_without_a_base_line_naming_the_graphs_commit ... ok
+test graph_gates::graph_gates_tests::scope_is_red_for_a_path_outside_and_names_it ... ok
+test graph_gates::graph_gates_tests::lap_is_green_only_for_an_open_lap ... ok
+test graph_gates::graph_gates_tests::tests_are_red_with_no_test_a_command_shaped_one_or_a_missing_file_and_nothing_runs ... ok
+test graph_gates::graph_gates_tests::tests_run_the_nodes_files_in_the_base_checkout_and_go_red_on_a_failing_exit ... ok
+test graph_gates::graph_gates_tests::the_tests_gate_runs_through_heavy_run_at_belownormal ... ok
+test graph_gates::graph_gates_tests::against_a_real_checkout_scope_reads_the_real_diff_and_digest_the_real_blob ... ok
+
+failures:
+
+---- graph_gates::graph_gates_tests::a_dirty_tree_list_counts_a_private_path_and_never_echoes_it stdout ----
+
+thread 'graph_gates::graph_gates_tests::a_dirty_tree_list_counts_a_private_path_and_never_echoes_it' (28408) panicked at src\graph_gates.rs:555:9:
+GateOut { ok: false, name: "scope", out: "W has 2 uncommitted change(s) to tracked files, so what runs there is not the commit handed on: exo_memory/third_place/notes.md, consonance/tools/x.test.js" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    graph_gates::graph_gates_tests::a_dirty_tree_list_counts_a_private_path_and_never_echoes_it
+
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 1541 filtered out; finished in 0.85s
+
+error: test failed, to rerun pass `--bin consonance`
