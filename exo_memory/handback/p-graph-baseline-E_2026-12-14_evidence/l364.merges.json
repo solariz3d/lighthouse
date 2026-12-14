@@ -1,0 +1,21 @@
+{
+ "label": "L364",
+ "window": [
+  "2026-12-14T06:20:30.626Z",
+  "2026-12-14T06:34:58.904Z"
+ ],
+ "hubTurns": {
+  "LIBRARIAN": {
+   "turns": 6,
+   "keepWarmTurns": 0
+  },
+  "MAIN": {
+   "turns": 1,
+   "keepWarmTurns": 0
+  }
+ },
+ "merges": {
+  "builder": [],
+  "lighthouse": []
+ }
+}
