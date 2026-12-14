@@ -1,0 +1,27 @@
+{
+ "name": "Showroom Circuit",
+ "lengthM": 8041.9,
+ "words": 54,
+ "connector": [
+  "sweep -0.3° 16 m",
+  "straight 0.0° 103 m",
+  "sweep 0.0° 1 m"
+ ],
+ "maxG": 1.3,
+ "red": 0,
+ "joins": [
+  [
+   "straight",
+   "jump",
+   0.034
+  ]
+ ],
+ "yRange": [
+  0,
+  13.6
+ ],
+ "showroom": [
+  184.81736015719866,
+  744.5938484843199
+ ]
+}
