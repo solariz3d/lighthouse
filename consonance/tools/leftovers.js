@@ -27,6 +27,8 @@
 //   worktrees       per repo, the entries in <repo>/.git/worktrees (names only: a repo is read no further than that, and its gitdir files).
 //   strays          entries in the strays folder named <prefix>* that are neither a repo's main checkout nor a worktree a repo has registered
 //                   (its .git file points into <repo>/.git/worktrees/<name>, and that exists).
+//                   L363 part C (D714): an entry scratch.js's holdOf() says is held (a LAP.json hold on it, above it or inside it) is left on
+//                   purpose, so it is not a stray: it is listed under `held` with its reason and left out of the stray count.
 //   fake roots      fake-* at each drive root.
 //   our long-running processes older than --min-age whose command line or executable names one of our places (a seat's Temp\claude
 //                   folder, the seats' shell snapshots, the scratch root, a given repo or one of its registered worktrees, the strays
@@ -41,6 +43,7 @@ const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const scratch = require('./scratch.js');
+const { holdOf } = scratch;   // L363 C
 
 const PROXY_CLASS = 'Windows.Internal.Shell.TabProxyWindow';
 const REPO = path.resolve(__dirname, '..', '..');
@@ -231,7 +234,7 @@ function oursFor(repos, strays) {
 }
 
 /** <prefix>* entries in the strays folder that are not a repo's main checkout and not a worktree a repo has registered. */
-function findStrays(strays, repos) {
+function findStrays(strays, repos, held = null) {
   const { dir, prefix } = strays;
   let es; try { es = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { throw new Error(`cannot read ${dir}: ${e.code || e.message}`); }
   const mains = new Set(repos.map((r) => norm(path.resolve(r.dir))));
@@ -241,6 +244,7 @@ function findStrays(strays, repos) {
     if (!e.name.toLowerCase().startsWith(prefix.toLowerCase())) continue;
     const p = path.join(dir, e.name);
     if (mains.has(norm(path.resolve(p)))) continue;
+    if (held) { const h = holdOf(p); if (h) { held.push({ name: e.name, why: h.why, lap: h.lap }); continue; } }   // L363 C: held, so not a stray
     if (e.isDirectory()) {
       let gd = null;
       try { const m = fs.readFileSync(path.join(p, '.git'), 'utf8').match(/^gitdir:\s*(.+?)\s*$/m); gd = m ? path.resolve(p, m[1]) : null; } catch (_) {}
@@ -312,8 +316,9 @@ function survey(opts = {}) {
   const windows = (opts.readWindows || readWindowsDefault)();
   const control = windows && windows.proxies > 0 ? null : (opts.makeControl || makeControlDefault)();
   const procs = (opts.listProcesses || listProcessesDefault)();
+  const held = strays ? [] : null;
   return {
-    at: new Date(now).toISOString(), minAgeMin, strays: strays ? findStrays(strays, repos) : null, straysAt: strays,
+    at: new Date(now).toISOString(), minAgeMin, strays: strays ? findStrays(strays, repos, held) : null, straysAt: strays, held: held && held.sort((a, b) => (a.name < b.name ? -1 : 1)),
     proxies: proxyVerdict(windows, control),
     worktrees: repos.map(countWorktrees),
     fakeRoots: findFakeRoots(opts.roots || driveRoots()),
@@ -331,6 +336,7 @@ function report(o) {
   L.push(`worktrees            ${o.worktrees.map((w) => `${w.label} ${w.linked === null ? `ERROR (${w.error})` : `${w.linked} linked + main`}`).join(' · ')}`);
   L.push(o.strays === null ? 'strays               not scanned (give --strays <folder> --prefix <name>-)'
     : `strays               ${o.strays.length} ${o.straysAt.prefix}* not worktrees, in ${o.straysAt.dir}${o.strays.length ? ': ' + o.strays.map((s) => (s.kind === 'folder' ? s.name : `${s.name} (${s.kind})`)).join(', ') : ''}`);
+  if (o.held && o.held.length) L.push(`held (left on purpose) ${o.held.length}: ${o.held.map((h) => `${h.name} (${h.why})`).join(', ')}`);
   L.push(`fake roots           ${o.fakeRoots.length}${o.fakeRoots.length ? ': ' + o.fakeRoots.join(', ') : ''}`);
   if (o.orphanBrowsers) {
     const by = new Map(); for (const b of o.orphanBrowsers) by.set(b.profile || '(no profile)', (by.get(b.profile || '(no profile)') || 0) + 1);

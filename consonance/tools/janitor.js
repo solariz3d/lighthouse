@@ -40,11 +40,16 @@
 // drive root. Never through a link: a candidate with a symlink or junction anywhere inside is KEPT and named, because removing a junction can
 // remove its target (t180's reads/, 2026-09-28). Every deletion is re-checked against its class root and its age at the moment of the act.
 //
+// A HOLD (L363 part C, D714): a candidate that scratch.js's holdOf() says is held (a LAP.json with a hold on it, above it, or on a folder anywhere
+// inside it; a LAP.json that is not valid counts as a hold) is kept in every class, listed in the plan's `held` with its reason, checked again at
+// the act, and on --apply each held path gets its own line in <data>/janitor.jsonl. Plan: exo_memory/third_place/plan_sealed_scratch_2026-12-13.md.
+//
 // The keep-rules carry mutants (janitor.mutants.js): a wrong keep-rule deletes evidence.
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
+const { holdOf } = require('./scratch.js');   // L363 C: no scratch.js beside this copy means no hold check, so the janitor does not run at all
 
 const DAY = 24 * 60 * 60 * 1000;
 const TEMP_MIN_AGE = 2 * DAY, LOG_MIN_AGE = 7 * DAY, SCRATCH_MIN_IDLE = 2 * DAY, WORKTREE_MIN_IDLE = 1 * DAY;
@@ -295,8 +300,10 @@ function assertSafe(p, root) {
 /** The plan: every candidate of every class, what would happen to it, and what is kept and why. Changes nothing. */
 function plan(opts = {}) {
   const o = { ...defaults(), ...opts }, now = o.now !== undefined ? o.now : Date.now();
-  const out = { at: new Date(now).toISOString(), classes: { a: [], b: [], c: [], d: [], e: [] }, kept: { a: {}, b: {}, c: {}, d: {}, e: {} }, strays: [], unmatched: {}, notes: [] };
+  const out = { at: new Date(now).toISOString(), classes: { a: [], b: [], c: [], d: [], e: [] }, kept: { a: {}, b: {}, c: {}, d: {}, e: {} }, strays: [], unmatched: {}, notes: [], held: [] };
   const keep = (cls, why, p) => { (out.kept[cls][why] = out.kept[cls][why] || []).push(p); };
+  // L363 C: asked last, of a candidate every other rule would act on, so `held` lists exactly what a hold saved
+  const onHold = (cls, p) => { const h = holdOf(p); if (!h) return false; keep(cls, 'a hold', p); out.held.push({ cls, path: p, why: h.why, lap: h.lap, where: h.where }); return true; };
 
   if (!o.archiveRoot) out.notes.push('(b) moves nothing: no archive is configured. Set archive_dir in ~/.consonance.json (or CONSONANCE_ARCHIVE) to the folder logs are moved to.');
   if (!o.worktreesDir) out.notes.push('(d) is not run, nor (e): no worktrees folder is configured. Set worktrees_dir in ~/.consonance.json (or CONSONANCE_WORKTREES).');
@@ -315,6 +322,7 @@ function plan(opts = {}) {
       const s = survey(p);
       if (s.links) { keep('a', 'a link inside', p); continue; }
       if (now - s.newest < TEMP_MIN_AGE) { keep('a', 'young', p); continue; }
+      if (onHold('a', p)) continue;
       out.classes.a.push({ path: p, root, bytes: s.bytes, newest: s.newest, act: 'delete' });
     }
   }
@@ -335,6 +343,7 @@ function plan(opts = {}) {
       if (cited.has(id)) { keep('b', 'cited in exo_memory', p); continue; }
       if (!o.archiveRoot) { keep('b', 'no archive configured', p); continue; }
       if (!archiveReady(o.archiveRoot)) { keep('b', 'no archive drive', p); continue; }
+      if (onHold('b', p)) continue;
       out.classes.b.push({ path: p, root: o.claudeTemp, bytes: st.size, newest: st.mtimeMs, act: 'move', to: path.join(o.archiveRoot, day, path.relative(o.claudeTemp, p)) });
     }
   }
@@ -346,6 +355,7 @@ function plan(opts = {}) {
       const s = survey(t);
       if (s.links) { keep('c', 'a link inside', t); continue; }
       if (now - s.newest < SCRATCH_MIN_IDLE) { keep('c', 'young', t); continue; }
+      if (onHold('c', t)) continue;
       out.classes.c.push({ path: t, root: pad, bytes: s.bytes, newest: s.newest, act: 'delete' });
     }
   }
@@ -368,6 +378,7 @@ function plan(opts = {}) {
       if (s.links) { keep('d', 'a link inside', t); continue; }
       const idle = now - Math.max(s.newest, f.touched || 0);
       if (idle < WORKTREE_MIN_IDLE) { keep('d', 'young', t); continue; }
+      if (onHold('d', t)) continue;
       out.classes.d.push({ path: t, root: wt, bytes: s.bytes, newest: Math.max(s.newest, f.touched || 0), act: 'delete' });
     }
   }
@@ -391,6 +402,7 @@ function plan(opts = {}) {
       : paneIn(wt, o.paneDirs, panes()) ? 'a live pane is working in it'
       : null;
     if (why) { keep('e', why, wt); continue; }
+    if (onHold('e', wt)) continue;
     out.classes.e.push({ path: wt, root: folder, bytes: s.bytes, newest: Math.max(s.newest, f.touched || 0), act: 'remove', main: f.mainCheckout, head: f.head });
   }
   for (const repo of o.worktreeRepos || []) for (const w of listWorktrees(repo).slice(1)) {
@@ -412,8 +424,13 @@ function apply(p, opts = {}) {
   const o = { ...defaults(), ...opts }, now = o.now !== undefined ? o.now : Date.now();
   const res = { done: { a: { n: 0, bytes: 0 }, b: { n: 0, bytes: 0 }, c: { n: 0, bytes: 0 }, d: { n: 0, bytes: 0 }, e: { n: 0, bytes: 0 } }, skipped: [], errors: [] };
   const minAge = { a: TEMP_MIN_AGE, b: LOG_MIN_AGE, c: SCRATCH_MIN_IDLE, d: WORKTREE_MIN_IDLE, e: REMOVE_MIN_IDLE };
+  // L363 C: one ledger line per held path, the plan's and any held since; a ledger that cannot be written is an error, never silent
+  const ledgerHeld = (cls, x, h) => { if (o.dataDir) fs.appendFileSync(path.join(o.dataDir, 'janitor.jsonl'), JSON.stringify({ at: new Date(now).toISOString(), held_skip: x.path, cls, why: h.why, lap: h.lap }) + '\n'); };
+  for (const h of p.held || []) { try { ledgerHeld(h.cls, h, h); } catch (e) { res.errors.push({ path: h.path, error: 'the held-skip ledger line was not written: ' + e.message }); } }
   for (const cls of ['a', 'b', 'c', 'd', 'e']) for (const x of p.classes[cls] || []) {
     try {
+      const h = holdOf(x.path);   // L363 C: the act asks again; a hold placed since the plan wins
+      if (h) { res.skipped.push({ path: x.path, why: 'a hold: ' + h.why, lap: h.lap }); ledgerHeld(cls, x, h); continue; }
       assertSafe(x.path, x.root);
       if (cls === 'b') {
         const st = fs.statSync(x.path);
@@ -453,6 +470,7 @@ function report(p, log = console.log) {
     log(`  ${name[cls]}: ${xs.length} → ${gb(bytes)} GB`);
     const kept = Object.entries(p.kept[cls]).map(([why, v]) => `${why} ${v.length}`).join(', ');
     if (kept) log(`      kept: ${kept}`);
+    for (const h of (p.held || []).filter((y) => y.cls === cls)) log(`      held ${h.path}: ${h.why}${h.lap ? `  [${h.lap}]` : ''}`);
     for (const x of cls === 'a' ? [] : xs) log(`      ${x.act === 'move' ? 'move' : x.act === 'remove' ? 'git worktree remove' : 'delete'} ${x.path}  (${gb(x.bytes)} GB)${x.to ? ' → ' + x.to : ''}`);
   }
   const strays = p.strays || [];
@@ -469,7 +487,7 @@ function main(argv = process.argv.slice(2)) {
   const p = plan();
   if (!doApply) { if (json) console.log(JSON.stringify(p, null, 1)); else { report(p); console.log('  DRY RUN — nothing changed. --apply to act.'); } return; }
   const r = apply(p);
-  const line = { at: p.at, apply: true, freed_gb: +gb(Object.values(r.done).reduce((a, x) => a + x.bytes, 0)), strays: (p.strays || []).length, classes: Object.fromEntries(Object.entries(r.done).map(([k, v]) => [k, { n: v.n, gb: +gb(v.bytes) }])), skipped: r.skipped.length, errors: r.errors.length };
+  const line = { at: p.at, apply: true, freed_gb: +gb(Object.values(r.done).reduce((a, x) => a + x.bytes, 0)), strays: (p.strays || []).length, classes: Object.fromEntries(Object.entries(r.done).map(([k, v]) => [k, { n: v.n, gb: +gb(v.bytes) }])), skipped: r.skipped.length, held: (p.held || []).length, errors: r.errors.length };
   const dir = defaults().dataDir;
   if (dir) fs.appendFileSync(path.join(dir, 'janitor.jsonl'), JSON.stringify(line) + '\n');
   if (json) console.log(JSON.stringify({ plan: p, result: r }, null, 1)); else { report(p); console.log(`  APPLIED: freed ${line.freed_gb} GB · skipped ${r.skipped.length} · errors ${r.errors.length}`); for (const e of r.errors.slice(0, 20)) console.log(`    error ${e.path}: ${e.error}`); }
