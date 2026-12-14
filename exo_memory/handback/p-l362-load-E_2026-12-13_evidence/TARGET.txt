@@ -1,0 +1,4 @@
+L362 load, pane E: the target, written 2026-12-13T23:28:56Z, before any change or baseline trace (the order's step 3)
+- pick (Settings > World > the Reflection Point, Drive at once) to the intro lifting: 6.0 s or less, median of 3 launches (train 33 was 8.8-9.0 s)
+- the hub opening straight into the Reflection Point to the intro lifting: 6.0 s or less, median of 3
+- after the lift: no frame over 50 ms in the settle the trace takes (the worst frame named, not traded for the seconds)

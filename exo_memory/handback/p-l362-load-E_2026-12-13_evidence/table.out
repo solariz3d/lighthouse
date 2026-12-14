@@ -1,0 +1,18 @@
+after open 60-1 lift 9.317 cars last 8.563 envs last 8.561 compiled last 8.956 after-lift frames 571 >25ms 0 >50ms 0 errors 14
+after open 60-2 lift 9.153 cars last 8.445 envs last 8.444 compiled last 8.797 after-lift frames 572 >25ms 0 >50ms 0 errors 14
+after open 60-3 lift 9.18 cars last 8.468 envs last 8.469 compiled last 8.813 after-lift frames 569 >25ms 0 >50ms 0 errors 14
+after open U lift 9.808 cars last 9.069 envs last 9.068 compiled last 9.453 after-lift frames 670 >25ms 0 >50ms 0 errors 14
+after pick 60-1 lift 8.374 cars last 7.594 envs last 7.591 compiled last 8.002 after-lift frames 432 >25ms 0 >50ms 0 errors 15
+after pick 60-2 lift 8.194 cars last 7.438 envs last 7.436 compiled last 7.827 after-lift frames 442 >25ms 0 >50ms 0 errors 15
+after pick 60-3 lift 8.002 cars last 7.265 envs last 7.263 compiled last 7.641 after-lift frames 446 >25ms 0 >50ms 0 errors 15
+after pick U lift 8.937 cars last 8.195 envs last 8.191 compiled last 8.571 after-lift frames 539 >25ms 0 >50ms 0 errors 15
+before open 60-1 lift 11.602 cars last 5.996 envs last 11.166 compiled last 11.241 after-lift frames 570 >25ms 0 >50ms 0 errors 14
+before open 60-2 lift 12.149 cars last 6.533 envs last 11.702 compiled last 11.785 after-lift frames 569 >25ms 0 >50ms 0 errors 14
+before open 60-3 lift 11.805 cars last 6.325 envs last 11.36 compiled last 11.438 after-lift frames 572 >25ms 0 >50ms 0 errors 14
+before pick 60-1 lift 10.241 cars last 5.021 envs last 9.79 compiled last 9.871 after-lift frames 424 >25ms 0 >50ms 0 errors 15
+before pick 60-2 lift 10.182 cars last 4.999 envs last 9.749 compiled last 9.824 after-lift frames 431 >25ms 0 >50ms 0 errors 15
+before pick 60-3 lift 10.569 cars last 5.122 envs last 10.121 compiled last 10.205 after-lift frames 416 >25ms 0 >50ms 0 errors 15
+MEDIAN after open 9.18 of 3 [9.317,9.153,9.18]
+MEDIAN after pick 8.194 of 3 [8.374,8.194,8.002]
+MEDIAN before open 11.805 of 3 [11.602,12.149,11.805]
+MEDIAN before pick 10.241 of 3 [10.241,10.182,10.569]
