@@ -1255,7 +1255,8 @@ async function restoreKeptPanes() {
 
 // D696, the keeper (13:47): "just make it so it opens and they r awake"; amended at 13:51, "only used for very niche
 // circumstances". So ONLY on a launch started with CONSONANCE_WAKE_ALL=1 (main.rs WAKE_ALL_ENV, answered by wake_all_at_launch):
-// after the kept panes, Main, then the librarian, then the Third Place, one at a time, with the functions their buttons call.
+// after the kept panes, Main, then the librarian, then Harmonia (L369), then the Third Place, one at a time, with the functions their
+// buttons call.
 // Any other launch, and an app without the command, leaves them to their buttons, as before. Here rather than at the call below
 // so the stick's release (stick.js, which calls restoreKeptPanes once the transfer window lets the seats go) wakes them too. A
 // seat already running is a no-op (see AT_LAUNCH); one seat's failure is shown and the next is still woken (each catches its own).
@@ -1265,6 +1266,7 @@ async function wakeSeatsAtLaunch() {
   if (!asked) return;
   await wakeMain(AT_LAUNCH);
   await wakeLibrarian(AT_LAUNCH);
+  await wakeHarmonia(AT_LAUNCH);      // L369 (C): the lander, between the librarian and the Third Place, as the tabs are
   await wakeThirdPlace(AT_LAUNCH);
   // D696 amendment 2 (13:51-13:52): then ONE fixed line to Main saying why it woke. No target and no text from here: main.rs holds
   // the text (RESTART_LINE) and decides (flag, Main awake, once per launch), and sends it through the normal door, queued until Main

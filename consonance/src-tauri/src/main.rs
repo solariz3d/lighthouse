@@ -1458,10 +1458,12 @@ fn spawn_claude_pane(app: AppHandle, pane_id: String, cwd: String, resume: bool,
     //
     // D476 part 2: THE MEMBRANE LANDS. The Third Place is launched with ITS OWN mount (mcp::THIRD_PLACE_MOUNT), never its letter's:
     // a letter mount is a committee seat with a pane's verbs, and the Third Place's server carries call_librarian alone.
+    // L369 (C): Harmonia likewise gets ITS OWN mount (mcp::HARMONIA_MOUNT): with no letter it would fall to the unidentified /mcp,
+    // and its call_librarian, the landing's ring, would be refused there.
     if MCP_PORT.load(Ordering::Relaxed) != 0 && !is_fresh_cwd(&cwd) {
         let letter = pane_letter(&pane_id);
         let mut chars = letter.chars();
-        let cfg = if pane_id == THIRD_PLACE_SID { mcp::config_path_third_place() } else { match (chars.next(), chars.next()) {
+        let cfg = if pane_id == THIRD_PLACE_SID { mcp::config_path_third_place() } else if pane_id == HARMONIA_SID { mcp::config_path_harmonia() } else { match (chars.next(), chars.next()) {
             (Some(c), None) if c.is_ascii_uppercase() => mcp::config_path_for(c),
             _ => mcp::config_path(),
         } };
@@ -31066,6 +31068,16 @@ mod third_place_return_tests {
         let body = f.split("\n}\n").next().unwrap_or(f);
         assert!(body.contains("mcp::config_path_third_place()"), "the Third Place must be given its own config");
         assert!(!body.contains("&& pane_id != THIRD_PLACE_SID {"), "the old exclusion, which left it mute, is gone");
+    }
+
+    /// L369 (C): Harmonia is launched with ITS OWN mount, chosen by O's HARMONIA_SID: with no letter it would fall to the
+    /// unidentified /mcp, and its call_librarian (the landing's ring, row 5) would be refused there.
+    #[test]
+    fn harmonia_is_launched_with_its_own_mount() {
+        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let f = src.split("fn spawn_claude_pane(").nth(1).expect("spawn_claude_pane moved");
+        let body = f.split("\n}\n").next().unwrap_or(f);
+        assert!(body.contains("else if pane_id == HARMONIA_SID { mcp::config_path_harmonia() }"), "Harmonia must be given its own config");
     }
 
     /// THE SHELF: the newest dated Third Place entry rides in the librarian's window; undated files and notes named otherwise do not.
