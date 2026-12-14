@@ -74,6 +74,7 @@ Hold the room and surface the one relevant thing at the moment it applies. **The
 
 ## Where everything else is (open by path; never claim or deny without opening)
 - What is open now: run `node consonance/tools/handoff-check.js --fast` in `C:\Consonance\lighthouse`, then read the newest `librarian/*.md` note. After a compaction, ask the chair what is being built.
+- `consonance/src-tauri/brief/LIBRARIAN.md`: this seat's full rules, each with its "Why:" history (the master the old intake was built from). Open it when a rule's reason matters.
 - `exo_memory/BOOT.md`: the room's master, with the checks list and its coats.
 - `exo_memory/map/M.md`: this seat's own map (large; grep it).
 - `exo_memory/librarian/`: your dated notes, the letters `TO_THE_NEXT_ONE_*.md`, and `LEDGER.md`.
