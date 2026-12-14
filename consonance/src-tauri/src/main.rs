@@ -33,6 +33,7 @@ mod harvest_guard;  // the capture watcher's recovery + liveness policy; one mut
 mod sync_launch;  // pull-verify-then-start, and the retire rule for a second machine (C, L052)
 mod pane_exit;  // a pane's claude process ending by itself: shown, recorded, a fixed seat reopened ONCE (A, D143)
 mod close_small;  // "Compact warm seats" (was "Close for the night"): the click's check, the ask, the compaction read from the transcript (B, L212)
+mod retire;  // L368 piece 2: the retire marker, read at a spawn before the resume decision; a builder's hand-back writes it (O)
 mod cut_at_handback;  // a listed builder pane cut at its hand-back, or before its dispatch when cold and large; the key is empty by default (B, L218)
 mod priority;  // High class and no EcoQoS for this process and its WebView2 children, set at startup and kept (A, D338)
 mod native_door;  // ONE seat's rings posted into its own inbox pipe instead of pasted, the paste kept as the fallback (B, D694)
@@ -7764,6 +7765,25 @@ fn pane_jsonl(pane: &str, cwd: &str) -> PathBuf {
         .join(format!("{pane}.jsonl"))
 }
 
+/// L368 piece 2: the retire marker, read at a spawn before the resume decision (`retire.rs`). On a marker the seat's transcript goes
+/// to the attic, so the `exists()` its caller reads next is false and the spawn is fresh on the same id. Returns whether it retired.
+/// A failed move is a row and a resume: the seat wakes as it would have, never blank by accident.
+fn retire_on_spawn(pane: &str, cwd: &str) -> bool {
+    // milliseconds: two retirements of one seat in one second must not share an attic name (a rename onto it would replace it)
+    let stamp = chrono::Local::now().format("%Y%m%d-%H%M%S-%3f").to_string();
+    match retire::on_spawn(&data_dir(), Path::new(&home()), &encode_cwd(cwd), pane, &stamp) {
+        retire::OnSpawn::Kept => false,
+        retire::OnSpawn::Retired(to) => {
+            plog(&format!("retire pane={pane} -> fresh on the same id; transcript {}", to.map(|p| p.display().to_string()).unwrap_or_else(|| "none on disk".into())));
+            true
+        }
+        retire::OnSpawn::MoveFailed(e) => {
+            plog(&format!("retire pane={pane} FAILED to move its transcript aside ({e}) -> it resumes"));
+            false
+        }
+    }
+}
+
 /// What `ensure_resume_cwd` found, when it let the resume through.
 #[derive(Debug, PartialEq)]
 enum ResumeCwd {
@@ -8018,6 +8038,8 @@ mod where_a_seat_lives_tests {
     }
 
     /// **THE ORDERING TRAP.** The rename to `.jsonl.orphaned` is what makes a resume impossible —
+    /// (L368: a pane retired at a task boundary is set aside BEFORE the plan on purpose, by `retire_on_spawn`, to the attic, not
+    /// by this rename; `retire_wiring_tests` pins that path. This trap is about a pane that should have resumed.)
     /// it is the reason the 07-11 decision survived two vendor minors unexamined. It is still
     /// needed on the fallback, so it has to come SECOND.
     #[test]
@@ -8415,6 +8437,9 @@ fn resume_pane(
     // conversation a second time at a worse fidelity — the stacking that put 8-9 copies of one
     // exchange into a 204k `CLAUDE.md` is exactly this shape. A seat that genuinely remembers must
     // not also be handed a summary of what it remembers.
+    // L368 piece 2: a retired pane's transcript goes to the attic BEFORE the plan, so the plan reads Fresh and the fallback below
+    // has nothing to rename. Same id, so the same letter.
+    retire_on_spawn(&pane, &cwd);
     let jsonl = pane_jsonl(&pane, &cwd);
     let plan = plan_resume(&jsonl);
     // a fresh pane keeps stock permissions across restarts too — resuming must not quietly
@@ -8422,6 +8447,8 @@ fn resume_pane(
     let skip_perms = !is_fresh_cwd(&cwd);
     // The fallback, and the ONLY writer of the orphan rename. It runs after a refusal, never
     // before an attempt: that rename is what makes a resume impossible, so it has to come second.
+    // (L368: a RETIRED pane is the one deliberate exception, and it does not pass through here: `retire_on_spawn` above moves
+    // its transcript to the attic, timestamped, before the plan is read, so it is a fresh start by decision, not a lost resume.)
     let fresh = |app: AppHandle| -> Result<PtySession, String> {
         let warmed = warm_resume_brief(&pane, &cwd);
         let jsonl_existed = jsonl.exists();
@@ -11664,6 +11691,8 @@ fn spawn_third_place(
         append_synced_tail(&mut intake, THIRD_PLACE_SID);
     }
     let _ = fs::write(PathBuf::from(&cwd).join("CLAUDE.md"), intake);
+    // L368 piece 2: a retired seat wakes fresh on its fixed id; its thread goes to the attic (`retire_on_spawn`)
+    retire_on_spawn(THIRD_PLACE_SID, &cwd);
     let resume = transcript.exists();
     let session = spawn_claude_pane(app.clone(), THIRD_PLACE_SID.to_string(), cwd.clone(), resume, true)?;
     start_tailer(app, THIRD_PLACE_SID.to_string(), cwd.clone(), cost.0.clone(), board.0.clone());
@@ -11706,6 +11735,7 @@ fn spawn_librarian(
         append_synced_tail(&mut intake, LIBRARIAN_SID);
     }
     let _ = fs::write(PathBuf::from(&cwd).join("CLAUDE.md"), intake);
+    retire_on_spawn(LIBRARIAN_SID, &cwd); // L368 piece 2, as in spawn_third_place
     let resume = transcript.exists();
     let session = spawn_claude_pane(app.clone(), LIBRARIAN_SID.to_string(), cwd.clone(), resume, true)?;
     start_tailer(app, LIBRARIAN_SID.to_string(), cwd.clone(), cost.0.clone(), board.0.clone());
@@ -11763,6 +11793,7 @@ fn spawn_main(
     }
     // the room is refreshed into CLAUDE.md each launch; --resume continues the same conversation
     let _ = fs::write(PathBuf::from(&cwd).join("CLAUDE.md"), intake);
+    retire_on_spawn(MAIN_SID, &cwd); // L368 piece 2, as in spawn_third_place
     let resume = transcript.exists(); // first wake = new session; thereafter = resume the same one
     let session = spawn_claude_pane(app.clone(), MAIN_SID.to_string(), cwd.clone(), resume, true)?;
     start_tailer(app, MAIN_SID.to_string(), cwd.clone(), cost.0.clone(), board.0.clone());
@@ -17838,6 +17869,105 @@ fn cut_at_handback_after_ring(app: &AppHandle, letter: &str, text: &str) {
     });
 }
 
+/// L368 piece 2: a builder's hand-back ring retires it (plan :47, :50). Called after a delivered ring in both ring executors. A
+/// hand-back is told from a question by the L218 cut's own rule (`retire::is_handback_ring` is `cut_at_handback::at_ring`). Returns
+/// true when the ring retired the pane, and the caller then skips the L218 cut: retire wins (the session is ending anyway).
+///
+/// The marker is written at once, so a pane whose app closes before its turn ends still wakes fresh. Then, on its own thread, the
+/// ringing turn is waited out exactly as the cut waits for it, with the pane's deliveries held in the cut's own `pending_cuts` (a
+/// dispatch never lands in a session being retired), and the pane is started fresh on its own id (`retire_respawn`). A turn that
+/// never ends, or a later turn that begins first, withdraws the marker, with a row. The fixed seats are never retired here: they
+/// retire at lap close and at the end of the sitting (the librarian rings `call_chair` too). Off under `"intake": "full"`.
+fn retire_after_ring(app: &AppHandle, letter: &str, text: &str) -> bool {
+    const HOW: &str = "retire at hand-back";
+    if !retire::enabled(fs::read_to_string(config_path()).ok().as_deref()) || !retire::is_handback_ring(text) {
+        return false;
+    }
+    let Some(pane) = read_letters().into_iter().find(|(_, l)| l.eq_ignore_ascii_case(letter)).map(|(p, _)| p) else {
+        return false;
+    };
+    if fixed_seat_cwd(&pane).is_some() {
+        return false;
+    }
+    let Some(cwd) = read_kept().into_iter().find(|k| k.pane == pane).map(|k| k.cwd).filter(|c| !c.trim().is_empty()) else {
+        chair_audit(app, format!("{HOW} -> {letter}: left alone: no kept record, so no folder to wake it fresh in"));
+        return false;
+    };
+    if let Err(e) = retire::mark(&data_dir(), &pane, &format!("{HOW} -> {letter}")) {
+        chair_audit(app, format!("{HOW} -> {letter}: the marker could not be written ({e}); left to the cut"));
+        return false;
+    }
+    let ring_ms = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
+    let Some(gen) = pending_cuts().lock().ok().and_then(|mut p| p.begin(&pane, ring_ms)) else {
+        chair_audit(app, format!("{HOW} -> {letter}: a cut for it is already being sent; the marker stands, so its next wake is fresh"));
+        return true;
+    };
+    let a = app.clone();
+    let letter = letter.to_string();
+    std::thread::spawn(move || {
+        let current = || pending_cuts().lock().map(|p| p.is_current(&pane, gen)).unwrap_or(false);
+        let start = Instant::now();
+        let decided = loop {
+            if !current() {
+                return; // a newer hand-back took the pane over; its own thread reports
+            }
+            let tail = close_small_tail(&a, &pane);
+            let later = tail.as_deref().is_some_and(|t| cut_at_handback::later_turn_began(t, ring_ms));
+            let ended = pane_state(&a.state::<PaneEmus>(), &pane).0 == PaneGate::Ready;
+            match cut_at_handback::poll(ended, later, start.elapsed(), CUT_TURN_WAIT) {
+                cut_at_handback::Poll::Wait => std::thread::sleep(CLOSE_SMALL_POLL),
+                cut_at_handback::Poll::Drop(why) => break Err(why),
+                cut_at_handback::Poll::Go => break Ok(()),
+            }
+        };
+        let outcome = match decided {
+            Err(why) => {
+                retire::unmark(&data_dir(), &pane);
+                format!("left alone: {why}; the marker is withdrawn")
+            }
+            Ok(()) => {
+                if !pending_cuts().lock().map(|mut p| p.mark_sent(&pane, gen)).unwrap_or(false) {
+                    return; // taken over between the look and the respawn
+                }
+                match retire_respawn(&a, &pane, &cwd) {
+                    Ok(true) => "started fresh on its own id (same letter); its thread is in the attic".to_string(),
+                    Ok(false) => "its transcript could not be moved aside, so it RESUMED (see persist.log)".to_string(),
+                    Err(e) => format!("the respawn FAILED: {e} — ↻ on its pane retries it by hand"),
+                }
+            }
+        };
+        cut_release(&pane, gen);
+        chair_audit(&a, format!("{HOW} -> {letter}: {outcome}; anything held for it is delivered now"));
+    });
+    true
+}
+
+/// L368 piece 2: end a retired builder's session and start it on the SAME id in its own folder, so it keeps its letter (letters are
+/// keyed by pane id and never recycle). The reopen sequence `on_pane_exit` uses, with the retire in the middle: the old child leaves
+/// the map before it is killed (so its exit is not news), the marker moves its transcript to the attic, the intake is rewritten as
+/// a resumed seat's (`resumed_intake`: the room, with no screen baked in), and the new child goes in. Ok(false): the move failed and
+/// the seat resumed its own conversation instead.
+fn retire_respawn(app: &AppHandle, pane: &str, cwd: &str) -> Result<bool, String> {
+    harvest_guard::recover(reopening().lock()).insert(pane.to_string());
+    if let Some(mut old) = app.state::<Panes>().0.lock().unwrap().remove(pane) {
+        let _ = old.killer.kill();
+    }
+    std::thread::sleep(Duration::from_millis(500)); // the killed child lets go of its transcript before the move
+    let retired = retire_on_spawn(pane, cwd);
+    let _ = resumed_intake(pane, cwd);
+    let resume = pane_jsonl(pane, cwd).exists();
+    let spawned = spawn_claude_pane(app.clone(), pane.to_string(), cwd.to_string(), resume, !is_fresh_cwd(cwd));
+    let out = spawned.map(|session| {
+        app.state::<Inbox>().restart_wait(pane, Instant::now());
+        insert_pane(&app.state::<Panes>(), pane.to_string(), session);
+        new_session_for(pane);
+        let _ = app.emit("pane-reopened", pane);
+        retired
+    });
+    harvest_guard::recover(reopening().lock()).remove(pane);
+    out
+}
+
 /// Before the chair's dispatch to a listed pane that is cold and large (`chair_inject_exec`, before its gate). Returns None when the
 /// dispatch goes on as before; Some(the chair's reply) when it is held for the cut. The held dispatch is delivered after the cut, or
 /// after the wait for it ends unconfirmed: a pane is never left without its work because a cut failed.
@@ -18495,6 +18625,7 @@ fn pane_call_chair_exec(app: &AppHandle, from: Option<&str>, text: &str) -> Stri
     match delivered {
         Ok(_) => {
             chair_audit(app, format!("call_chair {letter} -> Main [{receipt:?}]: \"{preview}\""));
+            retire_after_ring(app, letter, text); // L368 piece 2: a builder's hand-back to the chair retires it (seam 2<->3)
             ring_reply("Main", receipt)
         }
         Err(e) => {
@@ -18581,7 +18712,10 @@ fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str) -> 
             // as the letter's hand-back. Change the shape and change the reader in the same commit.
             chair_audit(app, counted_ring_row(letter, &format!("{receipt:?}"), &preview));
             // L218: a listed builder pane over the dial is cut once this hand-back's turn ends (nothing at all with the key empty).
-            cut_at_handback_after_ring(app, letter, text);
+            // L368 piece 2: unless the hand-back retires it: retire wins over the cut (the session is ending anyway).
+            if !retire_after_ring(app, letter, text) {
+                cut_at_handback_after_ring(app, letter, text);
+            }
             ring_reply("the librarian", receipt)
         }
         Err(e) => {
@@ -31175,5 +31309,79 @@ mod pane_build_dir_tests {
         let spawn = &spawn[..spawn.find("\n}\n").unwrap()];
         assert!(spawn.contains("    if std::env::var_os(\"NODE_PATH\").is_none() {\n        if let Some(dir) = shared_tools_dir(scratch.as_deref()) {\n            cmd.env(\"NODE_PATH\", &dir);"), "every seat, guarded by an existing NODE_PATH");
         assert_eq!(spawn.matches("NODE_PATH").count(), 2, "set in one place only (the guard, the env)");
+    }
+}
+
+/// L368 piece 2 (O): the retire marker's wiring. The marker's own behaviour (moved aside, spent, nothing deleted, the full switch)
+/// is tested in `retire.rs`; these pin where it is read, where it is not, and the id a retired builder comes back on.
+#[cfg(test)]
+mod retire_wiring_tests {
+    fn src() -> String {
+        std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/main.rs")).unwrap().replace("\r\n", "\n")
+    }
+    fn body(s: &str, head: &str) -> String {
+        let f = s.split(head).nth(1).unwrap_or_else(|| panic!("{head} moved — re-point this test"));
+        f.split("\n}\n").next().unwrap_or(f).to_string()
+    }
+
+    /// Marker present: no `--resume`. Every spawn that decides resume reads the marker first, so the transcript is already in the
+    /// attic when `exists()` is read (and `retire.rs` proves the move: the jsonl is gone, the attic copy reads back).
+    #[test]
+    fn every_seat_spawn_reads_the_marker_before_it_decides_to_resume() {
+        let s = src();
+        for (f, marker, decision) in [
+            ("fn spawn_third_place(", "retire_on_spawn(THIRD_PLACE_SID, &cwd);", "let resume = transcript.exists();"),
+            ("fn spawn_librarian(", "retire_on_spawn(LIBRARIAN_SID, &cwd);", "let resume = transcript.exists();"),
+            ("fn spawn_main(", "retire_on_spawn(MAIN_SID, &cwd);", "let resume = transcript.exists();"),
+            ("fn resume_pane(", "retire_on_spawn(&pane, &cwd);", "let plan = plan_resume(&jsonl);"),
+        ] {
+            let b = body(&s, f);
+            let m = b.find(marker).unwrap_or_else(|| panic!("{f}: the marker is never read"));
+            let d = b.find(decision).unwrap_or_else(|| panic!("{f}: its resume decision moved"));
+            assert!(m < d, "{f}: the marker is read after the resume is decided, so a retired seat would resume");
+        }
+    }
+
+    /// Crash: `--resume`. The crash path never reads or writes a marker, and still asks for the same session back.
+    #[test]
+    fn a_crash_still_resumes_and_never_touches_the_marker() {
+        let s = src();
+        for f in ["fn on_pane_exit(", "fn pty_reopen("] {
+            let b = body(&s, f);
+            assert!(!b.contains("retire"), "{f} reads or writes the retire marker: a crash would wake a seat blank");
+            assert!(b.contains("spawn_claude_pane(app.clone(), pane"), "{f}: its reopen spawn moved");
+        }
+        assert!(body(&s, "fn on_pane_exit(").contains("spawn_claude_pane(app.clone(), pane.to_string(), cwd, true, true)"));
+        assert!(body(&s, "fn pty_reopen(").contains("spawn_claude_pane(app.clone(), pane.clone(), resolved_cwd, true, true)"));
+    }
+
+    /// The letter is inherited: a retired builder comes back on its OWN pane id (letters are keyed by pane id), and nothing on the
+    /// retire path writes the letter table or mints an id.
+    #[test]
+    fn a_retired_builder_comes_back_on_its_own_id_and_keeps_its_letter() {
+        let s = src();
+        let r = body(&s, "fn retire_respawn(");
+        assert!(r.contains("spawn_claude_pane(app.clone(), pane.to_string(), cwd.to_string(), resume,"), "respawned on another id");
+        assert!(r.contains("insert_pane(&app.state::<Panes>(), pane.to_string(), session)"), "inserted under another id");
+        for f in ["fn retire_respawn(", "fn retire_after_ring(", "fn retire_on_spawn("] {
+            let b = body(&s, f);
+            for bad in ["letters_path(", "pane_letter(", "Uuid", "uuid"] {
+                assert!(!b.contains(bad), "{f} touches {bad}: a retire must not move or mint a letter");
+            }
+        }
+    }
+
+    /// The trigger: one retire call after delivery in each ring executor; at the librarian it guards the L218 cut (retire wins).
+    #[test]
+    fn a_delivered_hand_back_retires_and_retire_wins_over_the_cut() {
+        let s = src();
+        let chair = body(&s, "fn pane_call_chair_exec(");
+        assert_eq!(chair.matches("retire_after_ring(").count(), 1, "the ONE retire call in pane_call_chair_exec");
+        let (ok, call, err) = (chair.find("Ok(_) => {").unwrap(), chair.find("retire_after_ring(").unwrap(), chair.find("Err(e) => {").unwrap());
+        assert!(ok < call && call < err, "only on a delivered ring");
+        let lib = body(&s, "fn pane_call_librarian_exec(");
+        assert!(lib.contains("if !retire_after_ring(app, letter, text) {\n                cut_at_handback_after_ring(app, letter, text);\n            }"),
+            "the cut runs only when the ring did not retire the pane");
+        assert!(body(&s, "fn retire_after_ring(").contains("retire::is_handback_ring(text)"), "a second hand-back detector");
     }
 }
