@@ -651,3 +651,89 @@ test('seal() verifies by sha256, not size alone: a copy damaged at the SAME size
   assert.deepStrictEqual(filesUnder(f.dir), before);
   assert.ok(!fs.existsSync(path.join(f.seals, 'o-sd')));
 }));
+
+// ── L363 B: the shared node tools, filled once by COPYING one of several identical node_modules (chair 03:43Z, item 3) ───────────────
+/** Three identical fake node_modules under root\src<i>, and a scratch root; returns { srcs, scr }. */
+function toolsFixture(root, n = 3) {
+  const srcs = [];
+  for (let i = 1; i <= n; i++) {
+    const nm = path.join(root, 'src' + i, 'node_modules');
+    const w = (rel, body) => { const p = path.join(nm, ...rel.split('/')); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, body); };
+    w('three/package.json', '{"name":"three","version":"0.1.0"}');
+    w('three/build/three.module.js', 'export const x = 1;\n'.repeat(300));
+    w('puppeteer-core/lib/index.js', 'module.exports = {};\n');
+    w('.package-lock.json', '{}\n');
+    fs.mkdirSync(path.join(nm, 'empty-dir'), { recursive: true });
+    srcs.push(nm);
+  }
+  const scr = path.join(root, 'scr'); fs.mkdirSync(scr);
+  return { srcs, scr };
+}
+const toolsDest = (scr) => path.join(scr, '.tools', 'node_modules');
+
+test('tools, dry: identical sources are compared byte for byte, the first is named as the one to copy, and nothing is written', () => withRoot((root) => {
+  const { srcs, scr } = toolsFixture(root);
+  const r = scratch.tools(srcs, { root: scr, dry: true });
+  assert.deepStrictEqual([r.dry, r.same, r.compared, r.count, r.from, r.to], [true, true, 3, 4, srcs[0], toolsDest(scr)]);
+  const sizes = ['three/package.json', 'three/build/three.module.js', 'puppeteer-core/lib/index.js', '.package-lock.json'].map((r) => fs.statSync(path.join(srcs[0], ...r.split('/'))).size);
+  assert.strictEqual(r.bytes, sizes.reduce((x, y) => x + y, 0));
+  assert.strictEqual(fs.existsSync(path.join(scr, '.tools')), false, 'a dry run writes nothing');
+}));
+
+test('tools, applied: the first source is COPIED (not moved, not linked), verified, and every file gets one ledger row', () => withRoot((root) => {
+  const { srcs, scr } = toolsFixture(root);
+  const r = scratch.tools(srcs, { root: scr });
+  const dest = toolsDest(scr), rel = path.join('three', 'build', 'three.module.js');
+  assert.strictEqual(fs.readFileSync(path.join(dest, rel), 'utf8'), fs.readFileSync(path.join(srcs[0], rel), 'utf8'));
+  assert.ok(fs.statSync(path.join(dest, 'empty-dir')).isDirectory(), 'empty folders come too');
+  for (const s of srcs) assert.ok(fs.existsSync(path.join(s, rel)), 'every source is still there: ' + s);
+  assert.notStrictEqual(fs.statSync(path.join(dest, rel), { bigint: true }).ino, fs.statSync(path.join(srcs[0], rel), { bigint: true }).ino, 'a copy, not a hard link');
+  assert.strictEqual(fs.statSync(path.join(dest, rel)).nlink, 1);
+  const rows = fs.readFileSync(path.join(scr, '.tools', 'tools.jsonl'), 'utf8').trim().split('\n').map(JSON.parse);
+  assert.deepStrictEqual(rows.map((x) => x.path).sort(), ['.package-lock.json', 'puppeteer-core/lib/index.js', 'three/build/three.module.js', 'three/package.json']);
+  assert.ok(rows.every((x) => x.from === srcs[0] && x.to === dest && /^[0-9a-f]{64}$/.test(x.sha256) && Number.isInteger(x.bytes)), JSON.stringify(rows[0]));
+  assert.deepStrictEqual([r.dry, r.count], [false, 4]);
+  assert.deepStrictEqual(fs.readdirSync(path.join(scr, '.tools')).sort(), ['node_modules', 'tools.jsonl'], 'no partial folder is left');
+}));
+
+test('tools refuses, writing nothing, when the sources differ: one byte of the same size, an extra file, or a missing folder', () => withRoot((root) => {
+  const cases = [
+    ['one byte', (s) => fs.writeFileSync(path.join(s[2], 'puppeteer-core', 'lib', 'index.js'), 'module.exports = {}!\n'), /puppeteer-core\/lib\/index\.js/],
+    ['an extra file', (s) => fs.writeFileSync(path.join(s[1], 'extra.js'), ''), /extra\.js/],
+    ['a missing folder', (s) => fs.rmdirSync(path.join(s[1], 'empty-dir')), /empty-dir/],
+  ];
+  for (const [name, spoil, says] of cases) {
+    const sub = path.join(root, name.replace(/ /g, '-')); fs.mkdirSync(sub);
+    const { srcs, scr } = toolsFixture(sub);
+    spoil(srcs);
+    assert.throws(() => scratch.tools(srcs, { root: scr }), (e) => /not the same/.test(e.message) && says.test(e.message), name);
+    assert.strictEqual(fs.existsSync(path.join(scr, '.tools')), false, name + ': nothing written');
+  }
+}));
+
+test('tools refuses: a link inside a source, a .tools/node_modules already there (never overwritten), a held .tools, and no source at all', () => withRoot((root) => {
+  const a = path.join(root, 'a'); fs.mkdirSync(a);
+  const one = toolsFixture(a);
+  fs.symlinkSync(path.join(one.srcs[0], 'three'), path.join(one.srcs[0], 'three-link'), 'junction');
+  assert.throws(() => scratch.tools(one.srcs, { root: one.scr }), /is a link/);
+  const b = path.join(root, 'b'); fs.mkdirSync(b);
+  const two = toolsFixture(b);
+  fs.mkdirSync(toolsDest(two.scr), { recursive: true }); fs.writeFileSync(path.join(toolsDest(two.scr), 'mine.txt'), 'keep me');
+  assert.throws(() => scratch.tools(two.srcs, { root: two.scr }), /already there/);
+  assert.strictEqual(fs.readFileSync(path.join(toolsDest(two.scr), 'mine.txt'), 'utf8'), 'keep me');
+  const c = path.join(root, 'c'); fs.mkdirSync(c);
+  const three = toolsFixture(c);
+  fs.mkdirSync(path.join(three.scr, '.tools')); scratch.hold(path.join(three.scr, '.tools'), 'kept for a repro');
+  assert.throws(() => scratch.tools(three.srcs, { root: three.scr }), /held/);
+  assert.strictEqual(fs.existsSync(toolsDest(three.scr)), false);
+  assert.throws(() => scratch.tools([], { root: three.scr }), /at least one/);
+}));
+
+test('tools: a copy that does not verify is removed and nothing is left at .tools/node_modules', () => withRoot((root) => {
+  const { srcs, scr } = toolsFixture(root);
+  const spoil = (part) => fs.writeFileSync(path.join(part, 'three', 'package.json'), '{"name":"three","version":"9.9.9"}');   // same size, other bytes
+  assert.throws(() => scratch.tools(srcs, { root: scr, afterCopy: spoil }), /does not verify/);
+  assert.strictEqual(fs.existsSync(toolsDest(scr)), false);
+  assert.deepStrictEqual(fs.readdirSync(path.join(scr, '.tools')).filter((n) => !n.endsWith('.jsonl')), [], 'the partial copy is gone');
+  assert.strictEqual(fs.existsSync(path.join(scr, '.tools', 'tools.jsonl')), false, 'no ledger rows for a copy that was not kept');
+}));
