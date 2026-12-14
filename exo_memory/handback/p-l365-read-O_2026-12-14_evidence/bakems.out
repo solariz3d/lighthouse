@@ -1,0 +1,143 @@
+[
+ {
+  "ms": {
+   "maps": 262.6,
+   "bayVis": 0.3,
+   "pmrem": 139.2
+  },
+  "info": {
+   "rr": 16.13,
+   "half": 34.13,
+   "helix": 7.5,
+   "leaves": 117531,
+   "cols": 20
+  },
+  "n": 7,
+  "steps": [
+   [
+    "scan",
+    0.1
+   ],
+   [
+    "looks",
+    4.4
+   ],
+   [
+    "renderer.init",
+    233
+   ],
+   [
+    "look hub",
+    11.1
+   ],
+   [
+    "cars (5 first)",
+    8835
+   ],
+   [
+    "compile",
+    3614.2
+   ],
+   [
+    "first frame",
+    182.5
+   ]
+  ],
+  "title": "zz-headless-test",
+  "errs": 1
+ },
+ {
+  "ms": {
+   "maps": 255.1,
+   "bayVis": 0.2,
+   "pmrem": 148.4
+  },
+  "info": {
+   "rr": 16.13,
+   "half": 34.13,
+   "helix": 7.5,
+   "leaves": 117531,
+   "cols": 20
+  },
+  "n": 7,
+  "steps": [
+   [
+    "scan",
+    0
+   ],
+   [
+    "looks",
+    4.5
+   ],
+   [
+    "renderer.init",
+    269.1
+   ],
+   [
+    "look hub",
+    10
+   ],
+   [
+    "cars (5 first)",
+    9106.8
+   ],
+   [
+    "compile",
+    3768.1
+   ],
+   [
+    "first frame",
+    217.3
+   ]
+  ],
+  "title": "zz-headless-test",
+  "errs": 1
+ },
+ {
+  "ms": {
+   "maps": 245.6,
+   "bayVis": 0.2,
+   "pmrem": 136.7
+  },
+  "info": {
+   "rr": 16.13,
+   "half": 34.13,
+   "helix": 7.5,
+   "leaves": 117531,
+   "cols": 20
+  },
+  "n": 7,
+  "steps": [
+   [
+    "scan",
+    0.1
+   ],
+   [
+    "looks",
+    4.3
+   ],
+   [
+    "renderer.init",
+    240.4
+   ],
+   [
+    "look hub",
+    10.8
+   ],
+   [
+    "cars (5 first)",
+    8074.5
+   ],
+   [
+    "compile",
+    2973.9
+   ],
+   [
+    "first frame",
+    137
+   ]
+  ],
+  "title": "zz-headless-test",
+  "errs": 1
+ }
+]

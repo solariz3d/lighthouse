@@ -1,0 +1,195 @@
+{
+ "label": "v4",
+ "openAt": null,
+ "shots": {
+  "dawn": {
+   "clock": "Mon Dec 14 2026 07:55:00 GMT-0600 (Central Standard Time)",
+   "elev": 1.94,
+   "az": -53.72,
+   "day": 0.961,
+   "sunUp": 0.908,
+   "moonAge": 0.179,
+   "moonIllum": 0.285,
+   "moonElev": -34.1,
+   "ev": 0.04,
+   "baked": "sun"
+  },
+  "noon": {
+   "clock": "Mon Dec 14 2026 12:00:00 GMT-0600 (Central Standard Time)",
+   "elev": 21.78,
+   "az": 0,
+   "day": 1,
+   "sunUp": 1,
+   "moonAge": 0.185,
+   "moonIllum": 0.301,
+   "moonElev": 7.21,
+   "ev": 0,
+   "baked": "sun"
+  },
+  "dusk": {
+   "clock": "Mon Dec 14 2026 16:25:00 GMT-0600 (Central Standard Time)",
+   "elev": -0.98,
+   "az": 57.28,
+   "day": 0.587,
+   "sunUp": 0,
+   "moonAge": 0.191,
+   "moonIllum": 0.32,
+   "moonElev": 33.59,
+   "ev": 0.41,
+   "baked": "sun"
+  },
+  "midnight": {
+   "clock": "Mon Dec 14 2026 00:00:00 GMT-0600 (Central Standard Time)",
+   "elev": -68.22,
+   "az": -180,
+   "day": 0,
+   "sunUp": 0,
+   "moonAge": 0.168,
+   "moonIllum": 0.254,
+   "moonElev": -30.73,
+   "ev": 1,
+   "baked": "dark"
+  },
+  "moon": {
+   "clock": "Sun Dec 20 2026 00:00:00 GMT-0600 (Central Standard Time)",
+   "elev": -68.43,
+   "az": -180,
+   "day": 0,
+   "sunUp": 0,
+   "moonAge": 0.371,
+   "moonIllum": 0.845,
+   "moonElev": 41.34,
+   "ev": 1,
+   "baked": "dark"
+  }
+ },
+ "open": {
+  "steps": [
+   [
+    "scan",
+    0
+   ],
+   [
+    "looks",
+    3
+   ],
+   [
+    "renderer.init",
+    158
+   ],
+   [
+    "look hub",
+    8
+   ],
+   [
+    "cars (5 first)",
+    7236
+   ],
+   [
+    "compile",
+    2680
+   ],
+   [
+    "first frame",
+    148
+   ]
+  ],
+  "sky": {
+   "clock": "Mon Dec 14 2026 02:14:50 GMT-0600 (Central Standard Time)",
+   "elev": -55.06,
+   "az": -117.24,
+   "day": 0,
+   "sunUp": 0,
+   "moonAge": 0.171,
+   "moonIllum": 0.263,
+   "moonElev": -50.84,
+   "ev": 1,
+   "baked": "dark"
+  },
+  "info": {
+   "rr": 21.75,
+   "half": 39.75,
+   "cols": 27,
+   "fins": 60,
+   "helix": 13.75,
+   "ramp": {
+    "rc": 11.2,
+    "rin": 8.9,
+    "rout": 13.5,
+    "lane": 4.6,
+    "grade": 11.76,
+    "gradeIn": 14.79,
+    "gradeTrans": 5.88,
+    "transM": 3.96,
+    "risePerTurn": 7.85,
+    "turns": 2
+   },
+   "planters": 24,
+   "leaves": 171214,
+   "bake": {
+    "half": 39.75,
+    "well": 7.75,
+    "bayR": [
+     21.75,
+     21.75,
+     21.75,
+     21.75,
+     21.75,
+     21.75,
+     21.75
+    ],
+    "visN": 640,
+    "plW": 1216,
+    "bounceN": 75,
+    "bounceR": 4,
+    "helixR": 11
+   },
+   "bayVis": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "parity": {
+  "at": "2026-12-14T12:00:00",
+  "page": {
+   "maps": "699d6af0",
+   "bayV": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "fading": false,
+   "baking": false
+  },
+  "worker": {
+   "maps": "9b72ceeb",
+   "bayV": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "fading": false,
+   "baking": false
+  },
+  "ok": true,
+  "frames": 190,
+  "ms": 2138
+ },
+ "errs": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ]
+}

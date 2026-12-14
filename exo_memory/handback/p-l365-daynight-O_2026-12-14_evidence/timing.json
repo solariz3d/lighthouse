@@ -1,0 +1,694 @@
+[
+ {
+  "tree": "C:/consonance-scratch/o-l365/base",
+  "clock": "2026-12-14T12:00:00",
+  "readyMs": 9134,
+  "gpuBefore": {
+   "at": "2026-12-14T07:14:25.864Z",
+   "acs": false,
+   "gpu": 7,
+   "watts": 18,
+   "clockMHz": 1485,
+   "memMiB": 1500,
+   "pstate": "P4"
+  },
+  "steps": [
+   [
+    "scan",
+    0
+   ],
+   [
+    "looks",
+    3
+   ],
+   [
+    "renderer.init",
+    177
+   ],
+   [
+    "look hub",
+    7
+   ],
+   [
+    "cars (5 first)",
+    5170
+   ],
+   [
+    "compile",
+    2097
+   ],
+   [
+    "first frame",
+    124
+   ]
+  ],
+  "sky": null,
+  "errs": 1
+ },
+ {
+  "tree": "C:/consonance-scratch/o-l365/wt",
+  "clock": "2026-12-14T12:00:00",
+  "readyMs": 8932,
+  "gpuBefore": {
+   "at": "2026-12-14T07:14:40.277Z",
+   "acs": false,
+   "gpu": 7,
+   "watts": 21,
+   "clockMHz": 1470,
+   "memMiB": 1538,
+   "pstate": "P4"
+  },
+  "steps": [
+   [
+    "scan",
+    0
+   ],
+   [
+    "looks",
+    3
+   ],
+   [
+    "renderer.init",
+    188
+   ],
+   [
+    "look hub",
+    7
+   ],
+   [
+    "cars (5 first)",
+    4973
+   ],
+   [
+    "compile",
+    2104
+   ],
+   [
+    "first frame",
+    106
+   ]
+  ],
+  "sky": {
+   "clock": "Mon Dec 14 2026 12:00:00 GMT-0600 (Central Standard Time)",
+   "elev": 21.78,
+   "az": 0,
+   "day": 1,
+   "sunUp": 1,
+   "moonAge": 0.185,
+   "moonIllum": 0.301,
+   "moonElev": 7.21,
+   "ev": 0,
+   "baked": "sun"
+  },
+  "errs": 1
+ },
+ {
+  "tree": "C:/consonance-scratch/o-l365/base",
+  "clock": "2026-12-14T00:00:00",
+  "readyMs": 9832,
+  "gpuBefore": {
+   "at": "2026-12-14T07:14:54.571Z",
+   "acs": false,
+   "gpu": 8,
+   "watts": 17.15,
+   "clockMHz": 1282,
+   "memMiB": 1523,
+   "pstate": "P4"
+  },
+  "steps": [
+   [
+    "scan",
+    0
+   ],
+   [
+    "looks",
+    2
+   ],
+   [
+    "renderer.init",
+    179
+   ],
+   [
+    "look hub",
+    7
+   ],
+   [
+    "cars (5 first)",
+    5487
+   ],
+   [
+    "compile",
+    2352
+   ],
+   [
+    "first frame",
+    128
+   ]
+  ],
+  "sky": null,
+  "errs": 1
+ },
+ {
+  "tree": "C:/consonance-scratch/o-l365/wt",
+  "clock": "2026-12-14T00:00:00",
+  "readyMs": 9224,
+  "gpuBefore": {
+   "at": "2026-12-14T07:15:09.620Z",
+   "acs": false,
+   "gpu": 9,
+   "watts": 21.26,
+   "clockMHz": 1837,
+   "memMiB": 1527,
+   "pstate": "P4"
+  },
+  "steps": [
+   [
+    "scan",
+    0
+   ],
+   [
+    "looks",
+    4
+   ],
+   [
+    "renderer.init",
+    153
+   ],
+   [
+    "look hub",
+    8
+   ],
+   [
+    "cars (5 first)",
+    5272
+   ],
+   [
+    "compile",
+    2037
+   ],
+   [
+    "first frame",
+    109
+   ]
+  ],
+  "sky": {
+   "clock": "Mon Dec 14 2026 00:00:00 GMT-0600 (Central Standard Time)",
+   "elev": -68.22,
+   "az": -180,
+   "day": 0,
+   "sunUp": 0,
+   "moonAge": 0.168,
+   "moonIllum": 0.254,
+   "moonElev": -30.73,
+   "ev": 1,
+   "baked": "dark"
+  },
+  "errs": 1
+ },
+ {
+  "tree": "C:/consonance-scratch/o-l365/base",
+  "clock": "2026-12-14T12:00:00",
+  "readyMs": 9150,
+  "gpuBefore": {
+   "at": "2026-12-14T07:15:24.153Z",
+   "acs": false,
+   "gpu": 7,
+   "watts": 15.48,
+   "clockMHz": 1305,
+   "memMiB": 1454,
+   "pstate": "P4"
+  },
+  "steps": [
+   [
+    "scan",
+    0
+   ],
+   [
+    "looks",
+    3
+   ],
+   [
+    "renderer.init",
+    149
+   ],
+   [
+    "look hub",
+    7
+   ],
+   [
+    "cars (5 first)",
+    5164
+   ],
+   [
+    "compile",
+    2072
+   ],
+   [
+    "first frame",
+    119
+   ]
+  ],
+  "sky": null,
+  "errs": 1
+ },
+ {
+  "tree": "C:/consonance-scratch/o-l365/wt",
+  "clock": "2026-12-14T12:00:00",
+  "readyMs": 9883,
+  "gpuBefore": {
+   "at": "2026-12-14T07:15:38.539Z",
+   "acs": false,
+   "gpu": 7,
+   "watts": 15.93,
+   "clockMHz": 1290,
+   "memMiB": 1454,
+   "pstate": "P4"
+  },
+  "steps": [
+   [
+    "scan",
+    0
+   ],
+   [
+    "looks",
+    3
+   ],
+   [
+    "renderer.init",
+    145
+   ],
+   [
+    "look hub",
+    7
+   ],
+   [
+    "cars (5 first)",
+    5332
+   ],
+   [
+    "compile",
+    2477
+   ],
+   [
+    "first frame",
+    110
+   ]
+  ],
+  "sky": {
+   "clock": "Mon Dec 14 2026 12:00:00 GMT-0600 (Central Standard Time)",
+   "elev": 21.78,
+   "az": 0,
+   "day": 1,
+   "sunUp": 1,
+   "moonAge": 0.185,
+   "moonIllum": 0.301,
+   "moonElev": 7.21,
+   "ev": 0,
+   "baked": "sun"
+  },
+  "errs": 1
+ },
+ {
+  "tree": "C:/consonance-scratch/o-l365/base",
+  "clock": "2026-12-14T00:00:00",
+  "readyMs": 8967,
+  "gpuBefore": {
+   "at": "2026-12-14T07:15:53.538Z",
+   "acs": false,
+   "gpu": 8,
+   "watts": 16.51,
+   "clockMHz": 1267,
+   "memMiB": 1517,
+   "pstate": "P4"
+  },
+  "steps": [
+   [
+    "scan",
+    0
+   ],
+   [
+    "looks",
+    3
+   ],
+   [
+    "renderer.init",
+    143
+   ],
+   [
+    "look hub",
+    8
+   ],
+   [
+    "cars (5 first)",
+    4938
+   ],
+   [
+    "compile",
+    2149
+   ],
+   [
+    "first frame",
+    132
+   ]
+  ],
+  "sky": null,
+  "errs": 1
+ },
+ {
+  "tree": "C:/consonance-scratch/o-l365/wt",
+  "clock": "2026-12-14T00:00:00",
+  "readyMs": 9366,
+  "gpuBefore": {
+   "at": "2026-12-14T07:16:07.686Z",
+   "acs": false,
+   "gpu": 7,
+   "watts": 18.34,
+   "clockMHz": 1560,
+   "memMiB": 1526,
+   "pstate": "P4"
+  },
+  "steps": [
+   [
+    "scan",
+    0
+   ],
+   [
+    "looks",
+    4
+   ],
+   [
+    "renderer.init",
+    147
+   ],
+   [
+    "look hub",
+    8
+   ],
+   [
+    "cars (5 first)",
+    5464
+   ],
+   [
+    "compile",
+    2107
+   ],
+   [
+    "first frame",
+    126
+   ]
+  ],
+  "sky": {
+   "clock": "Mon Dec 14 2026 00:00:00 GMT-0600 (Central Standard Time)",
+   "elev": -68.22,
+   "az": -180,
+   "day": 0,
+   "sunUp": 0,
+   "moonAge": 0.168,
+   "moonIllum": 0.254,
+   "moonElev": -30.73,
+   "ev": 1,
+   "baked": "dark"
+  },
+  "errs": 1
+ },
+ {
+  "tree": "C:/consonance-scratch/o-l365/base",
+  "clock": "2026-12-14T12:00:00",
+  "readyMs": 9329,
+  "gpuBefore": {
+   "at": "2026-12-14T07:16:22.222Z",
+   "acs": false,
+   "gpu": 8,
+   "watts": 17.52,
+   "clockMHz": 1342,
+   "memMiB": 1618,
+   "pstate": "P4"
+  },
+  "steps": [
+   [
+    "scan",
+    0
+   ],
+   [
+    "looks",
+    3
+   ],
+   [
+    "renderer.init",
+    175
+   ],
+   [
+    "look hub",
+    7
+   ],
+   [
+    "cars (5 first)",
+    5149
+   ],
+   [
+    "compile",
+    2195
+   ],
+   [
+    "first frame",
+    111
+   ]
+  ],
+  "sky": null,
+  "errs": 1
+ },
+ {
+  "tree": "C:/consonance-scratch/o-l365/wt",
+  "clock": "2026-12-14T12:00:00",
+  "readyMs": 9197,
+  "gpuBefore": {
+   "at": "2026-12-14T07:16:36.654Z",
+   "acs": false,
+   "gpu": 8,
+   "watts": 17.21,
+   "clockMHz": 1245,
+   "memMiB": 1632,
+   "pstate": "P4"
+  },
+  "steps": [
+   [
+    "scan",
+    0
+   ],
+   [
+    "looks",
+    4
+   ],
+   [
+    "renderer.init",
+    198
+   ],
+   [
+    "look hub",
+    8
+   ],
+   [
+    "cars (5 first)",
+    5138
+   ],
+   [
+    "compile",
+    2055
+   ],
+   [
+    "first frame",
+    109
+   ]
+  ],
+  "sky": {
+   "clock": "Mon Dec 14 2026 12:00:00 GMT-0600 (Central Standard Time)",
+   "elev": 21.78,
+   "az": 0,
+   "day": 1,
+   "sunUp": 1,
+   "moonAge": 0.185,
+   "moonIllum": 0.301,
+   "moonElev": 7.21,
+   "ev": 0,
+   "baked": "sun"
+  },
+  "errs": 1
+ },
+ {
+  "tree": "C:/consonance-scratch/o-l365/base",
+  "clock": "2026-12-14T00:00:00",
+  "readyMs": 9297,
+  "gpuBefore": {
+   "at": "2026-12-14T07:16:51.050Z",
+   "acs": false,
+   "gpu": 8,
+   "watts": 15.75,
+   "clockMHz": 1305,
+   "memMiB": 1630,
+   "pstate": "P4"
+  },
+  "steps": [
+   [
+    "scan",
+    0
+   ],
+   [
+    "looks",
+    3
+   ],
+   [
+    "renderer.init",
+    147
+   ],
+   [
+    "look hub",
+    7
+   ],
+   [
+    "cars (5 first)",
+    5185
+   ],
+   [
+    "compile",
+    2137
+   ],
+   [
+    "first frame",
+    122
+   ]
+  ],
+  "sky": null,
+  "errs": 1
+ },
+ {
+  "tree": "C:/consonance-scratch/o-l365/wt",
+  "clock": "2026-12-14T00:00:00",
+  "readyMs": 9168,
+  "gpuBefore": {
+   "at": "2026-12-14T07:17:05.632Z",
+   "acs": false,
+   "gpu": 7,
+   "watts": 18.52,
+   "clockMHz": 1612,
+   "memMiB": 1631,
+   "pstate": "P4"
+  },
+  "steps": [
+   [
+    "scan",
+    0
+   ],
+   [
+    "looks",
+    3
+   ],
+   [
+    "renderer.init",
+    150
+   ],
+   [
+    "look hub",
+    19
+   ],
+   [
+    "cars (5 first)",
+    5098
+   ],
+   [
+    "compile",
+    2184
+   ],
+   [
+    "first frame",
+    106
+   ]
+  ],
+  "sky": {
+   "clock": "Mon Dec 14 2026 00:00:00 GMT-0600 (Central Standard Time)",
+   "elev": -68.22,
+   "az": -180,
+   "day": 0,
+   "sunUp": 0,
+   "moonAge": 0.168,
+   "moonIllum": 0.254,
+   "moonElev": -30.73,
+   "ev": 1,
+   "baked": "dark"
+  },
+  "errs": 1
+ },
+ {
+  "tree": "C:/consonance-scratch/o-l365/wt",
+  "clock": "2026-12-14T12:00:00",
+  "readyMs": 9607,
+  "gpuBefore": {
+   "at": "2026-12-14T07:17:20.154Z",
+   "acs": false,
+   "gpu": 8,
+   "watts": 17.33,
+   "clockMHz": 1380,
+   "memMiB": 1625,
+   "pstate": "P4"
+  },
+  "steps": [
+   [
+    "scan",
+    0
+   ],
+   [
+    "looks",
+    3
+   ],
+   [
+    "renderer.init",
+    148
+   ],
+   [
+    "look hub",
+    7
+   ],
+   [
+    "cars (5 first)",
+    5222
+   ],
+   [
+    "compile",
+    2438
+   ],
+   [
+    "first frame",
+    122
+   ]
+  ],
+  "sky": {
+   "clock": "Mon Dec 14 2026 12:00:00 GMT-0600 (Central Standard Time)",
+   "elev": 21.78,
+   "az": 0,
+   "day": 1,
+   "sunUp": 1,
+   "moonAge": 0.185,
+   "moonIllum": 0.301,
+   "moonElev": 7.21,
+   "ev": 0,
+   "baked": "sun"
+  },
+  "rebake": {
+   "ok": true,
+   "interval": {
+    "n": 272,
+    "max": 20.8,
+    "p99": 16.9,
+    "med": 8.4,
+    "over25": 0
+   },
+   "work": {
+    "n": 272,
+    "max": 19,
+    "p99": 14.6,
+    "med": 7.1,
+    "over25": 0
+   }
+  },
+  "errs": 1
+ }
+]

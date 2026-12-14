@@ -1,0 +1,13 @@
+{
+ "mode": "time",
+ "n": 918,
+ "gpu": {
+  "mean": 2.642,
+  "p50": 2.539,
+  "p95": 2.848
+ },
+ "contexts": 8,
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ]
+}

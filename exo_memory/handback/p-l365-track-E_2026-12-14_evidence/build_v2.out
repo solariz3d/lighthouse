@@ -1,0 +1,9 @@
+heavy-run: waiting on 0845a868 pid 31112 (C L365 7a rim gloss + pale mast feet: hub stills + hub GPU, 3 trees x3 (headless), since 2026-12-14T08:57:20.324Z) — it holds this tree
+heavy-run: waiting on 0845a868 pid 31112 (C L365 7a rim gloss + pale mast feet: hub stills + hub GPU, 3 trees x3 (headless), since 2026-12-14T08:57:20.324Z) — it holds this tree
+heavy-run: waiting on 0845a868 pid 31112 (C L365 7a rim gloss + pale mast feet: hub stills + hub GPU, 3 trees x3 (headless), since 2026-12-14T08:57:20.324Z) — it holds this tree
+closure 0 -66.003 -0.623 -1.956 {"A":192.287,"B":86.681,"Z":-0.976}
+closure 1 0 0 0 {"A":258.491,"B":86.031,"Z":-0.939}
+doc 124 words 222 ms
+closed {"R":250,"winding":1,"margin":88.98980071743146,"maxG":1.0101992825685364,"red":0,"lengthM":59.99989999999707,"candidates":4} 30341 ms
+BUILD OK {"warnings":0,"amber":0} 32860 ms
+EXPORTED {"folders":[{"variant":"block","dir":"C:\\consonance-scratch\\e-l365-track\\out\\t180b_paperclip","files":9}],"kn5Sha":"4f9a5fcd6c1ed91ef7d18e2a61997249564c4ef27037b4fdfab073c1c3f38044"} 35628 ms

@@ -1,0 +1,14 @@
+{
+ "centre": [
+  160.48,
+  780.87
+ ],
+ "arcR": 110.1,
+ "nearestEdgeGapM": 24.2,
+ "atS": 873,
+ "roadYThere": 6.1,
+ "buildMs": 1593,
+ "lengthM": 8041.9,
+ "meshes": 174,
+ "tris": 291196
+}

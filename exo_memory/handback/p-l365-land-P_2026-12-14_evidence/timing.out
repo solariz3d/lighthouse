@@ -1,0 +1,5 @@
+timing started 08:18:31Z
+base: ready 8969/9839/9292 ms, median 9292; steps median 7366; errs 1/1/1
+train: ready 9718/11555/9463 ms, median 9718; steps median 8131; errs 1/1/1
+TIME {"mode":"time","n":914,"gpu":{"mean":2.809,"p50":2.651,"p95":2.977},"contexts":8,"errors":["Failed to load resource: the server responded with a status of 404 (Not Found)"]}
+exit 0 ended 08:20:33Z

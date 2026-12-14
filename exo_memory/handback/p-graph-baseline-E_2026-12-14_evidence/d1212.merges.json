@@ -1,0 +1,33 @@
+{
+ "label": "12-12 L322-L360",
+ "window": [
+  "2026-12-12T06:31:58.726Z",
+  "2026-12-12T13:39:00.000Z"
+ ],
+ "hubTurns": {
+  "LIBRARIAN": {
+   "turns": 146,
+   "keepWarmTurns": 0
+  },
+  "MAIN": {
+   "turns": 77,
+   "keepWarmTurns": 0
+  }
+ },
+ "merges": {
+  "builder": [
+   "4da9526 2026-12-12T07:02:43-06:00 Merge c-l354-pick (L354 C): the World pick in Settings, and the open's intro plays again (train 4, merge 2 of 2)",
+   "b20bad5 2026-12-12T07:02:38-06:00 Merge o-l353-cut (L353 O): the world split into a shared core and themes/og.js, no behaviour change (train 4, merge 1 of 2)",
+   "047b97c 2026-12-12T05:12:05-06:00 Merge o-l346-wayback (L346 O): after a race the loading screen stays up until the car is drawn (train 3)",
+   "63535fb 2026-12-12T03:19:40-06:00 Merge c-l342-arrows (L342 C): the arrows and the arrow keys go the way they point (train 2, merge 5 of 5)",
+   "bb4747d 2026-12-12T03:19:14-06:00 Merge c-l338-light (L338 C): the world's light set, LIT_FLOOR = true as C shipped it (train 2, merge 4 of 5)",
+   "0c95272 2026-12-12T03:18:47-06:00 Merge o-l329-loading (L329 O): the loading screen after DRIVE, and race mode lets go of the world (train 2, merge 3 of 5)",
+   "c0f3ae4 2026-12-12T03:18:09-06:00 Merge o-l335-stall (L335 O): no frame meets an uncompiled car pipeline (train 2, merge 2 of 5)",
+   "7985c84 2026-12-12T03:17:51-06:00 Merge b-l326-ringlight (L326 B): the old slot's ring light goes dark on every car change (train 2, merge 1 of 5)",
+   "f771313 2026-12-12T01:31:47-06:00 Merge p-l330-intro 48f650961 (L330 P: the hub's intro covers the whole load) onto builder main",
+   "a492f26 2026-12-12T01:31:31-06:00 Merge c-l328-arrows 4f7e51599 (L328 C: arrows either side of the car, a slower glide) onto builder main",
+   "4342b2b 2026-12-12T01:30:35-06:00 Merge a-l325-dpr 4c53f6aa4 (L325 A: the world renders at the display's pixel ratio) onto builder main"
+  ],
+  "lighthouse": []
+ }
+}

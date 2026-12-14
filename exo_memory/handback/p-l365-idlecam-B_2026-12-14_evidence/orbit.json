@@ -1,0 +1,87 @@
+{
+ "rows": {
+  "rest": {
+   "orbit": 0,
+   "cam": [
+    0,
+    1.7,
+    31.775
+   ],
+   "clicks": 0,
+   "downs": 0
+  },
+  "click": {
+   "orbit": 0,
+   "cam": [
+    0,
+    1.7,
+    31.775
+   ],
+   "clicks": 1,
+   "downs": 1
+  },
+  "mid": {
+   "orbit": -0.72,
+   "cam": [
+    -6.611,
+    1.7,
+    29.287
+   ],
+   "clicks": 1,
+   "downs": 2
+  },
+  "held": {
+   "orbit": -1.52,
+   "cam": [
+    -10.012,
+    1.7,
+    22.259
+   ],
+   "clicks": 1,
+   "downs": 2
+  },
+  "easing": {
+   "orbit": -0.76,
+   "cam": [
+    -6.907,
+    1.7,
+    29.017
+   ],
+   "clicks": 2,
+   "downs": 2
+  },
+  "back": {
+   "orbit": 0,
+   "cam": [
+    0,
+    1.7,
+    31.775
+   ],
+   "clicks": 2,
+   "downs": 2
+  },
+  "eaten": {
+   "orbit": -1.52,
+   "cam": [
+    -10.012,
+    1.7,
+    22.259
+   ],
+   "clicks": 2,
+   "downs": 2
+  },
+  "eatenBack": {
+   "orbit": 0,
+   "cam": [
+    0,
+    1.7,
+    31.775
+   ],
+   "clicks": 2,
+   "downs": 2
+  }
+ },
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ]
+}

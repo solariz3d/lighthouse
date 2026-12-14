@@ -607,3 +607,111 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - 23:11 (D), his, continuing: "that cycle through" (the idle angles cycle, as part 5 has it).
 - 23:13 (D), his: "before maybe research good angles before building, then save it for L". State: a researcher is running now; its report goes to exo_memory/research/ and part 5 of the car park plan will cite it; the build waits for L.
 - 23:14 (D), his: "also one thing, i almost want to see our the windows and see a sky, but alass im always looking inward and cannot see beyond. sound familar?" Build half: the hub camera faces the ring, so the open sides and sky are never seen; outward shots were added to the idle-camera research.
+
+**2026-12-14 (L), his words, verbatim:**
+- 00:31: "yes do all of that, plan it out and then add the idle dozen camera angles from the research done, they will take place within the show room, also I think we need to make the show room bigger for the center piece, its like stair way or drive way? Too thin and too steep for a car to drive up that, but if that is supposed to be a stairway to walk it is chill. Im torn if the idle camera angles should still be centered around the car you have currently selected, or the whole showroom. pretty sure the whole showroom would be good?"
+- 00:32: "day and night cycle for showroom depending on users time IMAGINE, and enhanced lighting and even outside environment at night"
+- State: lap L365 opened (`loop/packet_l365_carpark_showroom_2026-12-14.md`). Cameras: whole showroom. Ramp measured at 28% at the centre line, to become ≤12%.
+- 00:59: "id say 30 seconds" (the idle time; B had set IDLE_S = 50 in app/home/world/idleshots.js:25).
+- 01:06 (L), verbatim: "but also, I would like a fleshed out outside environment, not crazy detail since no one will rlly explore out there, but from the windows it should look INSANE. GO ALL IN FROM THE PERSPECTIVES OF THE IDLE CAMERAS SINCE THOSE YOU WILL SEE OUTSIDE MORE! maybe make different looks and send it in an artifact before building. Also had a weird idea, right click spins the car, left click the car and it moves the camera around too in a circle!"
+  - Read as: (1) the outside beyond the car park's open sides, built cheap (no one walks there) but made to look stunning from the idle shots that look out; several looks, rendered and shown to him as an artifact, built only after his pick (L366). (2) left-drag orbits the camera round the chosen car; right-drag still turns the car. This answers the left-drag call held since 12-12 (handback/p-l361-install-P_2026-12-12.md:41-42). Rides L365 with B.
+  - Today's outside, for the record: "a sky with the sun low in it, and a city of three hazy bands of blocks on the horizon, the land below" (solar_carpark.js header :21, on d713d85).
+- 01:10 (L), verbatim: "and even like, IMAGINE, if you build like the geometry of tracks, with the builder, just for show to see out the window, like there will be a massive sprawling track around the world in the environment. they wont actually be drivable one, or maybe..... as an easteregg, there will be a real track, and IT WILL BE AROUND THE HUB IMAGINE!!!! So first, maybe you build a real track with the builder yourself, and then add it into the environment of the hub to look cool, like a solarpunk-brutalism racing city"
+  - Read as: the outside becomes a solarpunk-brutalist racing city. Track ribbons made with the builder's own geometry (src/geom, the same core the kn5 export uses) sprawl through it, for show. One of them is a REAL track whose route runs round the hub, made with the builder as a document, exportable to AC as a hidden drivable easter egg, and drawn in the hub from that same document. Real track first, then into the hub (his order). How the egg is found is his call, still open.
+- 01:15 (L), verbatim: "but see, this is the test for you, you should research all the tracks we have on disk made by real people first, and then couple it with all the real research behind what makes a t-180 track a real one, like tbh i could just make it if the track you make is buns"
+  - Read as: the real track (part 7b) starts with research, not design: every T-180 layout on disk made by real people, measured, plus the room's research on what makes a T-180 track real; the design is then scored against them. Bar: as good as one he would make.
+- 01:16 (L), verbatim: "no the track will just be released along side the hub"
+  - Answers the open call "how is the egg found": it is not hidden. The real track round the hub is released with the hub, as a track people install and drive in AC. Still open: whether the decorative ribbons are ever drivable.
+- 01:17 (L), verbatim: "but see in the track, you should see the HUB INSIDE ASSETTO, you know? all the cars spawned into the room if you look some how, so we replicate the track in the hub, and also replicate the hub within the assetto map"
+- 01:17 (L), verbatim: "they wont be real drivable cars just empty copies of the car models"
+  - Read as: a mirror both ways. The track is drawn in the hub; the Showroom (room, ramp, bays) is built into the AC track as scenery, with the T-180 cars standing in its bays as static display models.
+  - The constraint the librarian named: the cars are other authors' work. Baking copies of their models into a RELEASED track ships their meshes to everyone, which the room's rule (authors' work, the car cache in memory only) does not allow without their permission. The honest paths: load each car's model at run time from the player's own installed cars (as the hub does), through CSP's track script, if CSP allows it (to check); or ask the authors; or stand-ins. His call once the check is in.
+- 01:19 (L), verbatim: "also, i wonder if there could be a way, to drive up to the HUB IN THE MAP IMAGINE WE MAKE THE INTERIOR OF THE HUB UNDERNEATH A CAR PARK PEOPLE CAN JOIN AND CHILL TO TAKE PICS IN GAME LIKE A CAR MEET UNDERNEATH, AND IT CONNECTS TO THE SPIRAL DRIVE WAY UP TO THE ROOF EVEN LIKE, IT WOULD BE AN EXTENDED PART OF THE PITS EXTERNAL TO THE TRACK WHERE YOU CAN EXPLORE THE BUILDING, IT WILL BE EXPANSIVE BUT NOT THAT MASSIVE, YOU GET WHAT I MEAN RIGHT?"
+  - Read as: in the AC track the hub is a DRIVABLE building, not scenery. You leave the pits, drive into it; the hub's interior is an underground car park, a meet spot where players on a server park, chill and take photos; the spiral ramp climbs through it to the roof. It is part of the pits, off the racing line. Size: expansive, not massive.
+
+**His 01:43 (12-14, L):** "SHOULDNT it in theory, be very easy for you to bang out real, and maybe even good tracks with our house made builder? I always thought it was gonna be good for me to make em manually and it is, but you can also access it as well"
+- Reading (librarian): yes. `src/export/fromwords.js` takes a document of words to a whole AC folder in code, or refuses it, and `src/doc/grammar.js` gives the next word from the corpus. 7b becomes three tracks built in code (technical 7.4-9.2 km, fast 19-24 km, the hub circuit); he picks by driving.
+
+**His words, 2026-12-14 02:17-02:20 (L), on C's four outside looks** (https://claude.ai/artifact/XdkYkCFLXKNs2roAingUQG):
+- "god im not sure it all looks decent"
+- "maybe i would have to take a deeper look at all"
+- "where can i see more of it first. is the high desert track and hub world done?"
+- "i think your right, use the high desert as the base, then slowly add more of the other elements on top of it"
+
+State: High desert is the base. C's pass 2 adds the other looks' pieces one at a time on top of it, drawn as silhouettes in haze, with each step shown so he can say where to stop.
+
+**His idea, 2026-12-14 02:23 (L), verbatim:** "but see I had this idea, what if we make three distinct tracks all on the same world, but then when they load into assetto, the geometry for all other tracks is simplified to save work, BUT NO wouldnt it be better for all three to exist at once in the same world, the hard part will be wiring the sectors to each track as assetto will think all three tracks are one, and the replays saved on each track will be needing to measure the correct times on the right tracks, you get what I mean right? Players can explore the hub, and then choose where to drive out of the three tracks, or directly spawn on one of the races, gahh i think this is too complex to get right"
+
+Checked against AC on disk: this is what AC's layouts are for.
+- Kunos' ks_highlands is one world with four layouts. Every `models_layout_*.ini` loads the same shared kn5s (ks_highlands, 1, 2, 8, 9, 10, 100, 101) plus one kn5 of its own (3/4/5/6/7).
+- Each layout has its own `data/`: sections.ini, ideal_line.ai, surfaces.ini, map.ini, cameras.
+- cash_auroracryopticon does the same with environment.kn5.
+- AC keys lap times and replays by track plus layout. inferred, from how CM and AC name them; not opened tonight.
+
+Plan shape (not dispatched; waits on the three tracks passing test 6): one AC track folder, four layouts.
+- **hub (free roam):** spawns at the Showroom, no timing.
+- **One layout per track:** its own start, timing gates, pits, AI line and sections.
+- **Shared:** every layout loads all three roads and the world.
+- **Each road gets its own surface key,** so a layout can mark the other two roads as not valid for a lap. inferred: whether the exporter names road meshes per track is unchecked.
+
+**His words, 2026-12-14 02:24 and 02:30 (L):** "also dont let the camera left click reset, let it rest where ever the player puts it"; "add the left drag fix i can wait, also, i think we need to refactor the showroom car swap animation, its too quick, needs to be more subtle and elegant flow not brain rot roblox animation xD".
+
+State: B fixes the orbit so it stays where released. E reworks the glide (og.js GLIDE :38-55): 2-3 calm variants, shown to him as clips before one install with B's fix.
+
+**His words, 2026-12-14 02:31 (L):** "there is this project on laptop, one of the first ones we ever made, it was a graphic engine made from scratch, i wonder if we could learn a thing or two about what we did post processing and graphics wise to make it look more refined".
+
+Found: DREAMZONE-RT, `C:\Users\zackn\Downloads\dreamzone-rt\src\main.cpp` (8,900 lines, C++/D3D12/DXR). Its finish is kTonemapCS (:2791-2885) plus quarter-res bloom (:2689-2786): chromatic aberration, bloom, ACES, a cool black lift, contrast, split-tone (cool shadows, warm highlights), saturation and warmth, vignette, grain, and an always-on triangular dither. The hub (world.js:179) has ACES and SSR only. It has no bloom, grade, vignette, dither or anti-aliasing (pixels.js:8, "waits on his eyes"). State: E ports the grade as stills, A/B, after the glide clips. He picks.
+
+**Correction, 02:3x:** his reply was "it wont have a repo, but the folder should be on laptop somewhere. it wasnt dreamzone". So the DREAMZONE-RT line above is wrong as the answer to his question. The best candidate is `C:\Users\zackn\dev\resonant`: a Rust/wgpu engine built 2026-04-07 to 04-12, with a local .git and no remote, and its post chain in docs/018-postprocessing.md. He has not confirmed it, and nothing is dispatched.
+
+**His 02:35:** "resonant YES". Confirmed: the engine is Resonant. E is ordered to try four versions after the glide clips, as stills: as now; Resonant's glow; the glow plus a gentle grade (from DREAMZONE-RT, his choice); and those plus anti-aliasing (his call). They go on one page with the clips, and he picks.
+
+**02:4x:** C's pass 2 is republished (v3), opening on the desert plus the far city: points of light, no grid, under 1 ms. The two dark-green blocks are the deck's gloss reflecting the masts. Ruled: fade the deck's rim gloss over its last 0.4 m and keep the masts as they are. C shows before-and-after stills, and it installs with B's and E's work.
+
+**02:5x:** E's glide and finish page is published for his pick at https://claude.ai/artifact/WbwZMxh9jJNGpxKrk1WrFD. There are four glides (today's, calm, calmer, settle) and three finishes (none, bloom, bloom + grade). The anti-aliasing version was skipped: the Showroom already has 4x MSAA.
+
+**03:05, his finish pick:** "the bloom plus grade might look sick, but tune it down like 5%". Read literally: bloomGrade, with the bloom mix, the black lift and the split-tone each at 95% of E's values (BLOOM 0.08 to 0.076, LIFT 0.02 to 0.019, SPLIT 0.15 to 0.1425). The dither is unchanged. His glide pick is still open.
+- **2026-12-14 03:33 (L), his glide pick:** "calmer". GLIDE_PICK goes calm → calmer on e-l365-glide (1.9 s for one slot, 3.2 s for five, FOV 30-32°, no overshoot). The grade pick, linear or display, is still open.
+- **2026-12-14 03:37 (L), his, before driving Paperclip:** "just going to say before i drive it, the top down layout looks way too simplified, but i will see how it drives, it looks way too simple, thought you could do better than that, maybe rlly reference the other tracks such as sakura speedway or even centrifuge, i will still drive it to see rn tho"
+- **2026-12-14 03:38 (L), his:** "or nordic arena too" (a third reference, beside Sakura and Centrifuge).
+- **2026-12-14 03:41 (L), his, after driving Paperclip:** "wait the track was horrible, like actually horrible. I think i will design the track, you make the world first, then we port the environment into an experimental test version of builder to let me see the environment in the preview to build the track within. You get what I mean? This could be the start of the environmental creation, in the track builder you can make the environment now. We can at least semi start that."
+- **03:42 (L), his, on "horrible":** "just how it drove i meman tho"
+
+- 04:02, his, after the stage 3 install (8487ceb): "i actually dont like the post processing effect it makes the dark not rlly dark, i dont like that. Also found a bug, when you move the camera with left click, then position it somewhere off where it spawns, then change cars, the camera swings in a weird way and breaks because of where the left click moves the camera, i think maybe it should reset to baseline first if the user moved the camera with left click, then the animation kicks in, you know what I mean?"
+
+## 04:13 (L), his, the world around the hub and its scale
+
+"nice, i just wonder, cant you make the designs of the buildings and windows look more solarpunk and realistic? I know they are early models, but I want to get the surrounding world right before we make the experimental track builder where the environment is also a world. And then i can build the track, the center point should be the HUB, then maybe within like 1-2square kms around the hub, is densely packed environmental set pieces/buildings, for me to have fun building a track around. But see, the real thing we have to get right, is the scaling of the environment and the props relative to the size and speed of the track. One of the main problems in the community right now for hand made tracks, even the rlly good ones, the environment is way too big and it takes away from the actual speed cars are going, example, grass being way too big, trees being wayy to massive, the props need to have awareness of how it would look going by it at over 400-900kmh."
+
+State: filed; no pane yet (burst may continue; usage rationed). Leads to check before planning, unread: perceived self-motion speed and edge rate / global optic flow rate (eye-height scaled), the driving-simulation literature on it. Figures: 900 km/h = 250 m/s, so 2 km passes in 8 s.
+
+## 04:15 (L), his, the track texture too
+
+"this also goes for the track texture, sometimes people make the designs of the track, and the texture itself, scaled too large when in reality the size and speed you traverse the track it would look like a more dense and detailed design, more texture for the eye to see depth"
+
+State: added to O's research and B's measurement (road texture tiling period and texel density). The counterweight to check: at 900 km/h and 60 fps the road moves about 4.2 m a frame, so detail finer than that may strobe or shimmer; mip-mapping and motion blur decide how dense reads as dense.
+
+## 04:17 (L), his, a bug on 3ed7193
+
+"when changing cars in reflection point, there is a noticible hitch in frame rate huge ugly stutter"
+
+State: to A (the frame-time harness), bisect against the kept exes .before-l365s4 (8487ceb) and .before-l365s3 (25389c2).
+
+## 04:19 (L), his, on the stutter and D
+
+"it might have been there but less noticible on my desktop, specs are 5080, ryzen 7 9850x3d, and 64gb ddr5 6000mts"
+
+Read as: likely not new tonight; a fast machine shortens the spike but does not remove it. A measures the spike on L, and the fix must hold on both.
+
+## 04:23 (L), his, speed differs by track and by section
+
+"but see, not every track reached 900+kmh, thunderhead you get barely past 570kmh on the first spiral turn"
+
+Read as: the world is scaled to the speed at each section, not to one top speed. True sizes do not change with speed; the spacing and strobe limits do (calc: 570 km/h at 60 fps = 2.64 m a frame, strobe limit about 5.3 m; at 900 km/h 8.3 m). The test strip adds 570 km/h. The builder can read each section's speed from the AI line.
+
+## 04:26 (L), his, a community track that feels slow
+
+"[track I] is a good one on disk here, the grass looks too big, even tho we are going like 400-500kmh+ feels like we are in a go kart going like 100kmh lol" (the track's name replaced by its label, as the rule for other authors' tracks asks)
+
+State: B's in-progress measure.json (scratch, not yet handed back) classes 0 meshes of track I as grass, so the grass he sees is a terrain texture or a mesh named otherwise; its road texture repeats every ~80 x 67 m at 12.8 texels/m, no detail map found. Unchecked until B hands back.
+State (B, 10:5xZ, correcting the line above): the 80 x 67 m at 12.8 texels/m was the road's metal underside. Track I's top is 27.8 x 66.1 m at 36.9 / 46.5 texels/m, still with no detail map. Its grass is CSP Grass FX at SHAPE_SIZE 10 (10x CSP's default) on the ground material, over a texture of blades painted about 0.3-0.8 m long. Trees 56 m, light poles 44 m. Hand-back: exo_memory/handback/p-l365-scale-B_2026-12-14.md.

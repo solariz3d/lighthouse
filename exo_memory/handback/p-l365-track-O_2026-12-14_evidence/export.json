@@ -1,0 +1,18 @@
+{
+ "folders": [
+  "C:\\consonance-scratch\\o-l365-track\\export\\t180b_showroom_circuit"
+ ],
+ "lengthM": 8041.905755652011,
+ "kn5Sha": "02e0df019bcc85dac253af9fd01849badba705ef349059e8af73ff57ee9fc2bb",
+ "warnings": [
+  "amber: load-on-the-chassis at s 853.3–926.5 m (measured: the car's body reaches the road mesh at about 47 g, and the line's load read 6.2-9.2 g low at the peaks, so 40 g is predicted; 63 g has held for about 7 s on a continuous soft road, and 62 g went through the road once)",
+  "amber: load-on-the-chassis at s 2221.0–2258.4 m (measured: the car's body reaches the road mesh at about 47 g, and the line's load read 6.2-9.2 g low at the peaks, so 40 g is predicted; 63 g has held for about 7 s on a continuous soft road, and 62 g went through the road once)",
+  "amber: load-on-the-chassis at s 2878.3–2915.7 m (measured: the car's body reaches the road mesh at about 47 g, and the line's load read 6.2-9.2 g low at the peaks, so 40 g is predicted; 63 g has held for about 7 s on a continuous soft road, and 62 g went through the road once)",
+  "amber: load-on-the-chassis at s 3935.4–3984.6 m (measured: the car's body reaches the road mesh at about 47 g, and the line's load read 6.2-9.2 g low at the peaks, so 40 g is predicted; 63 g has held for about 7 s on a continuous soft road, and 62 g went through the road once)",
+  "amber: load-on-the-chassis at s 5258.9–5296.3 m (measured: the car's body reaches the road mesh at about 47 g, and the line's load read 6.2-9.2 g low at the peaks, so 40 g is predicted; 63 g has held for about 7 s on a continuous soft road, and 62 g went through the road once)",
+  "amber: load-on-the-chassis at s 6283.0–6339.1 m (measured: the car's body reaches the road mesh at about 47 g, and the line's load read 6.2-9.2 g low at the peaks, so 40 g is predicted; 63 g has held for about 7 s on a continuous soft road, and 62 g went through the road once)",
+  "amber: load-on-the-chassis at s 6931.6–6950.3 m (measured: the car's body reaches the road mesh at about 47 g, and the line's load read 6.2-9.2 g low at the peaks, so 40 g is predicted; 63 g has held for about 7 s on a continuous soft road, and 62 g went through the road once)",
+  "amber: load-on-the-chassis at s 7458.6–7515.0 m (measured: the car's body reaches the road mesh at about 47 g, and the line's load read 6.2-9.2 g low at the peaks, so 40 g is predicted; 63 g has held for about 7 s on a continuous soft road, and 62 g went through the road once)",
+  "csp-only: surfaces.ini sets WAV_PITCH=extended-0, CSP's extended physics. Assetto Corsa without Custom Shaders Patch can crash loading this track (CSP wiki, \"Tracks – Enabling extended physics\"). Turn off \"T-180 track\" to export without it."
+ ]
+}

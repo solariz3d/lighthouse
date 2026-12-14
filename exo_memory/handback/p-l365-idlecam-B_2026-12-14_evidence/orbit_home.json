@@ -1,0 +1,98 @@
+{
+ "n": 7,
+ "rows": {
+  "rest": {
+   "orbit": 0,
+   "chosen": 0,
+   "state": {
+    "state": "wait",
+    "shot": 0,
+    "t": 0,
+    "clock": 4.5
+   },
+   "cam": [
+    0,
+    1.7,
+    31.775
+   ]
+  },
+  "released": {
+   "orbit": -1.52,
+   "chosen": 0,
+   "state": {
+    "state": "wait",
+    "shot": 0,
+    "t": 0,
+    "clock": 0.033
+   },
+   "cam": [
+    -10.012,
+    1.7,
+    22.259
+   ]
+  },
+  "waited": {
+   "orbit": -1.52,
+   "chosen": 0,
+   "state": {
+    "state": "wait",
+    "shot": 0,
+    "t": 0,
+    "clock": 0.783
+   },
+   "cam": [
+    -10.012,
+    1.7,
+    22.259
+   ]
+  },
+  "chosen": {
+   "orbit": 0,
+   "chosen": 1,
+   "state": {
+    "state": "wait",
+    "shot": 0,
+    "t": 0,
+    "clock": 2
+   },
+   "cam": [
+    -24.432,
+    1.7,
+    20.316
+   ]
+  },
+  "idle": {
+   "orbit": 0,
+   "chosen": 1,
+   "state": {
+    "state": "run",
+    "shot": 0,
+    "t": 5,
+    "clock": 2
+   },
+   "cam": [
+    -27.755,
+    1.6,
+    22.134
+   ]
+  },
+  "back": {
+   "orbit": 0,
+   "chosen": 1,
+   "state": {
+    "state": "wait",
+    "shot": 0,
+    "t": 0.5,
+    "clock": 0
+   },
+   "cam": [
+    -24.843,
+    1.7,
+    19.812
+   ]
+  }
+ },
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ]
+}

@@ -41,3 +41,48 @@
 TIER: check it. Lands with or after part 1, since the shots are framed on the ported room.
 
 **Read first (his 23:13, "research good angles before building"):** `research/showroom_idle_cameras_2026-12-13.md`, the twelve-shot table, four of them looking OUT to the sky (his 23:14). It replaces the e.g. list above. Before fixing the per-shot EV offsets, measure the sky-to-concrete range in the engine (its "still unknown"). The outward shots need the far side checked for gaps: the hub camera has never looked there.
+
+## Amended on L, 2026-12-14 00:3x: his go, the bigger room, the cameras' centre, day and night (librarian)
+
+**His words (L, 2026-12-14):**
+- 00:31: "yes do all of that, plan it out and then add the idle dozen camera angles from the research done, they will take place within the show room, also I think we need to make the show room bigger for the center piece, its like stair way or drive way? Too thin and too steep for a car to drive up that, but if that is supposed to be a stairway to walk it is chill. Im torn if the idle camera angles should still be centered around the car you have currently selected, or the whole showroom. pretty sure the whole showroom would be good?"
+- 00:32: "day and night cycle for showroom depending on users time IMAGINE, and enhanced lighting and even outside environment at night"
+
+So the 23:02 hold is lifted. Lap **L365**, packet `loop/packet_l365_carpark_showroom_2026-12-14.md`.
+
+**The ramp, measured from the code** (`themes/solar_carpark.js:38`, `:46`, `:61`, `:371`, at f20467359):
+- Floor to floor is 7.85 m (CEIL 7.4 + SLAB_T 0.45), and the helix climbs one floor per turn.
+- The deck runs from radius 1.6 m (the core) to 7.25 m: a lane 5.65 m wide.
+- Grade at the centre line (r 4.4 m): 7.85 / 27.8 m = 28%. At the inside edge (r 1.6 m) it is 78%. That is why it reads as a stair.
+- Real curved car ramps, from local design guides (sourced, they differ by place): inside radius at least 5.5 m (Kitchener) or 15 ft (Evanston); a one-way lane 4.57 m (Kitchener); grade at most 12% (Kitchener), and transitions where it meets a floor.
+- To drive at 12% or less with one turn per 7.85 m floor, the centre line needs about 65 m per turn: a centre radius of about 10.4 m, so roughly 8.1 m inside to 12.7 m outside, plus the upstand.
+- The bays sit at `rr` = 16.13 m and the helix is capped at rr − 8.5 (`:61`). So the ring must grow to about 21.5-22 m to fit it. That is "make the showroom bigger".
+- `ringRadius` is shared through `ringlayout.js:14` and `frameAt` (`:21`), which the hub camera's glide uses. The car park's bigger ring must not move the other worlds' cars. How to do that is O's first question.
+
+**The cameras' centre, decided (his lean, the librarian agrees):** the whole showroom.
+- The shots are world-fixed shots of the room. The six car-relative shots in the research (2, 3, 6, 7, 8, 12) become room shots, and the new drivable ramp is the centrepiece the loop returns to.
+- The chosen car is not ignored: only its bay is lit (og's light set), so it is the brightest thing in any shot that passes it. Shot 1 (establishing) and the last shot frame its bay.
+- One setting can flip the loop to follow the chosen car later. That is a later choice, not built now.
+
+**Day and night, by his clock (new part 6):**
+- The sun's place comes from the PC's local clock and the date only. No location is read; latitude is a fixed constant.
+- Night means: the sun off, a night sky, the moon by its real phase (from the date alone), the city outside lit (windows, streets), and the bays' own lights becoming the key light. His 17:15 already asked for "the dedicated lights for each bay".
+- **The cost to hold:** the car park's look is baked for one sun about 11° up: the footprint shadow map, the planting map and `bayVis` (C's hand-back :20, :44, :73). A moving sun must not add a bake per hour to the load.
+  - The cheap form: bake once at open for the current time, which is the same cost as today.
+  - Then re-bake in the background every 10-15 min (the sun moves about 15° an hour) and crossfade.
+  - Night needs no sun bake at all.
+- The four outward camera shots' exposure (research "Looking out") must hold at night too. B and O agree the EV table.
+
+**Parts now (one pane each):**
+
+| Part | Pane | What |
+|---|---|---|
+| 0. The read | O | the packet against f20467359: how the car park's ring grows alone; where the glide reads bay positions; where the idle timer can listen for input; where the sun and its bakes are set |
+| 1. The port + the bigger room | C | the car park becomes the default Showroom (og kept); the ring grows; the helix becomes a drivable ramp (numbers above); the green brought inward; the tiers |
+| 2. Shimmer | E | unchanged |
+| 3. The load | A | unchanged, plus the bigger slab's leaves and the open-time bake counted |
+| 5. Idle cameras | B | the twelve shots, whole showroom, framed from `W.solar.info()` so they follow C's room; finalised on C's room |
+| 6. Day and night | O, after part 0 | the clock sun, the night sky, the moon, the city at night, the bays as key light; bake at open, background re-bake with crossfade |
+| 4. Landing | P | one train when ruled |
+
+**Falsifier, added:** this amendment is wrong if, after the landing, a car could not plausibly drive up the ramp (grade over 12% at the centre line, or inside radius under 5.5 m, measured from the code). It is also wrong if the open at night or by day is slower than today's open by more than A's stated target, or if any other world's cars moved.

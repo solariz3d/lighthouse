@@ -1,0 +1,5 @@
+heavy-run: note: this label mentions timing, but a label is not read for that: only --timing (hold({ timing: true }) from node) marks a timing session, so this run does not gate another seat's --status. A timing session also takes --exclusive (GATES.md). If it is not one, nothing to do; "(not a timing session)" is no longer needed.
+world {"solar":{"rr":16.13,"half":34.13,"cols":20,"fins":52,"helix":7.5,"leaves":117531,"bayVis":[0,0,0,0.65,0.74,0,0]},"n":7,"canvas":[5076,2667]}
+REF {"screenshot":[5076,2667],"frames":120,"errors":["Failed to load resource: the server responded with a status of 404 (Not Found)"]}
+world {"solar":{"rr":16.13,"half":34.13,"cols":20,"fins":52,"helix":7.5,"leaves":117531,"bayVis":[0,0,0,0.65,0.74,0,0]},"n":7,"canvas":[2538,1333]}
+CRAWL {"mode":"clip","go":3,"screenshot":[2538,1334],"rest":{"mean":0.169,"over24":"0.152%","frames":28},"glide":{"mean":22.26,"over24":"25.939%","frames":89},"vsRef":{"err":1.125,"errFlicker":1.412,"errFlickerOver24":"0.768%"},"errors":["Failed to load resource: the server responded with a status of 404 (Not Found)"]}

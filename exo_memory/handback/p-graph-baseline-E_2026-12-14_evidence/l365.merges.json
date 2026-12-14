@@ -1,0 +1,32 @@
+{
+ "label": "L365",
+ "window": [
+  "2026-12-14T06:34:58.904Z",
+  "2026-12-14T10:52:43.092Z"
+ ],
+ "hubTurns": {
+  "LIBRARIAN": {
+   "turns": 122,
+   "keepWarmTurns": 0
+  },
+  "MAIN": {
+   "turns": 63,
+   "keepWarmTurns": 0
+  }
+ },
+ "merges": {
+  "builder": [
+   "3ed7193 2026-12-14T04:09:31-06:00 Merge a-l365-load at 08de51a6d (L365 stage 4 install train)",
+   "6f52f0c 2026-12-14T04:08:50-06:00 Merge b-l365-orbithome at 7743ad3aa (L365 stage 4 install train)",
+   "4f67bef 2026-12-14T04:08:50-06:00 Merge e-l365-finishoff at 3c24365bd (L365 stage 4 install train)",
+   "8487ceb 2026-12-14T03:46:47-06:00 Merge c-l365-rim at 72e846dbe (L365 stage 3 install train)",
+   "1875104 2026-12-14T03:46:47-06:00 Merge e-l365-glide at 3731e11dc (L365 stage 3 install train)",
+   "935b009 2026-12-14T03:46:47-06:00 Merge b-l365-idlecam2 at 25183fbaf (L365 stage 3 install train)",
+   "25389c2 2026-12-14T02:16:41-06:00 Merge o-l365-daynight2 768fbe28e (L365 O: day and night, on C's room)",
+   "4401d1f 2026-12-14T02:15:50-06:00 Merge b-l365-idlecam 277884bb7 (L365 B: the idle cameras and the left-drag orbit)",
+   "045bf21 2026-12-14T02:15:27-06:00 Merge e-l365-shimmer 3f3d74490 (L365 E: the car park's shimmer)",
+   "8a4ef25 2026-12-14T02:14:45-06:00 Merge c-l365-showroom d713d85d5 (L365 C: the car park Showroom room)"
+  ],
+  "lighthouse": []
+ }
+}

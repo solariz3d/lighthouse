@@ -1,0 +1,11 @@
+heavy-run: note: this label mentions timing, but a label is not read for that: only --timing (hold({ timing: true }) from node) marks a timing session, so this run does not gate another seat's --status. A timing session also takes --exclusive (GATES.md). If it is not one, nothing to do; "(not a timing session)" is no longer needed.
+world {"solar":{"rr":16.13,"half":34.13,"cols":20,"fins":52,"helix":7.5,"leaves":117531,"bayVis":[0,0,0,0.65,0.74,0,0]},"n":7,"canvas":[2538,1333]}
+CRAWL {"mode":"clip","go":3,"screenshot":[2538,1334],"rest":{"mean":0.19,"over24":"0.186%","frames":28},"glide":{"mean":22.766,"over24":"26.288%","frames":89},"vsRef":{"err":1.342,"errFlicker":1.78,"errFlickerOver24":"1.705%"},"errors":["Failed to load resource: the server responded with a status of 404 (Not Found)"]}
+world {"solar":{"rr":16.13,"half":34.13,"cols":20,"fins":52,"helix":7.5,"leaves":117531,"bayVis":[0,0,0,0.65,0.74,0,0]},"n":7,"canvas":[5076,2667]}
+REF {"screenshot":[5076,2667],"frames":120,"errors":["Failed to load resource: the server responded with a status of 404 (Not Found)"]}
+world {"solar":{"rr":16.13,"half":34.13,"cols":20,"fins":52,"helix":7.5,"leaves":117531,"bayVis":[0,0,0,0.65,0.74,0,0]},"n":7,"canvas":[2538,1333]}
+CRAWL {"mode":"clip","go":3,"screenshot":[2538,1334],"rest":{"mean":0.17,"over24":"0.152%","frames":28},"glide":{"mean":22.202,"over24":"25.916%","frames":89},"vsRef":{"err":1.161,"errFlicker":1.451,"errFlickerOver24":"0.866%"},"errors":["Failed to load resource: the server responded with a status of 404 (Not Found)"]}
+world {"solar":{"rr":16.13,"half":34.13,"cols":20,"fins":52,"helix":7.5,"leaves":117531,"bayVis":[0,0,0,0.65,0.74,0,0]},"n":7,"canvas":[5076,2667]}
+REF {"screenshot":[5076,2667],"frames":120,"errors":["Failed to load resource: the server responded with a status of 404 (Not Found)"]}
+world {"solar":{"rr":16.13,"half":34.13,"cols":20,"fins":52,"helix":7.5,"leaves":117531,"bayVis":[0,0,0,0.65,0.74,0,0]},"n":7,"canvas":[2538,1333]}
+CRAWL {"mode":"clip","go":3,"screenshot":[2538,1334],"rest":{"mean":0.189,"over24":"0.185%","frames":28},"glide":{"mean":22.77,"over24":"26.285%","frames":89},"vsRef":{"err":1.334,"errFlicker":1.77,"errFlickerOver24":"1.687%"},"errors":["Failed to load resource: the server responded with a status of 404 (Not Found)"]}

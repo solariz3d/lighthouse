@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: row 1: the light set is the 2 bars and the 2 blades; the 4 ring quads cast no light
+ok 1 - row 1: the light set is the 2 bars and the 2 blades; the 4 ring quads cast no light
+  ---
+  duration_ms: 12389.5639
+  type: 'test'
+  ...
+# Subtest: row 2: the set reaches only the lit slot: its car and its deck, and the floor; every other car, deck and fixture takes the sky alone
+not ok 2 - row 2: the set reaches only the lit slot: its car and its deck, and the floor; every other car, deck and fixture takes the sky alone
+  ---
+  duration_ms: 2305.347
+  type: 'test'
+  location: 'C:\\consonance-scratch\\c-l365-base\\app\\test\\home-world-light.test.js:116:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the floor takes the set as LIT_FLOOR says
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\c-l365-base\app\test\home-world-light.test.js:119:10)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: row 3: the set moves with the choice: after a glide only the new car and its deck take it; under reduced motion on the first frame
+not ok 3 - row 3: the set moves with the choice: after a glide only the new car and its deck take it; under reduced motion on the first frame
+  ---
+  duration_ms: 2371.9077
+  type: 'test'
+  location: 'C:\\consonance-scratch\\c-l365-base\\app\\test\\home-world-light.test.js:126:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    after the glide
+    [32m+ actual[39m [31m- expected[39m
+    ... Skipped lines
+    
+    [39m  {
+    [39m    cars: [
+    [39m      1
+    [39m    ],
+    [39m    decks: [
+    [34m...[39m
+    [39m    lit: 1,
+    [32m+[39m   others: [
+    [32m+[39m     'MeshBasicNodeMaterial',
+    [32m+[39m     'MeshBasicNodeMaterial',
+    [32m+[39m     'MeshBasicNodeMaterial',
+    [32m+[39m     'MeshBasicNodeMaterial',
+    [32m+[39m     'MeshBasicNodeMaterial',
+    [32m+[39m     'MeshBasicNodeMaterial',
+    [32m+[39m     'MeshBasicNodeMaterial',
+    [32m+[39m     'MeshBasicNodeMaterial',
+    [32m+[39m     'MeshBasicNodeMaterial',
+    [32m+[39m     'MeshBasicNodeMaterial',
+    [32m+[39m     'MeshBasicNodeMaterial'
+    [32m+[39m   ]
+    [31m-[39m   others: []
+    [39m  }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    lit: 1
+    decks:
+      0: 1
+    cars:
+      0: 1
+    others:
+  actual:
+    lit: 1
+    decks:
+      0: 1
+    cars:
+      0: 1
+    others:
+      0: 'MeshBasicNodeMaterial'
+      1: 'MeshBasicNodeMaterial'
+      2: 'MeshBasicNodeMaterial'
+      3: 'MeshBasicNodeMaterial'
+      4: 'MeshBasicNodeMaterial'
+      5: 'MeshBasicNodeMaterial'
+      6: 'MeshBasicNodeMaterial'
+      7: 'MeshBasicNodeMaterial'
+      8: 'MeshBasicNodeMaterial'
+      9: 'MeshBasicNodeMaterial'
+      10: 'MeshBasicNodeMaterial'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\c-l365-base\app\test\home-world-light.test.js:133:10)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: row 4: SSR is traced only where the frame mixes it in (the clearcoat's Fresnel): nothing elsewhere, and the turntable top still reflects
+ok 4 - row 4: SSR is traced only where the frame mixes it in (the clearcoat's Fresnel): nothing elsewhere, and the turntable top still reflects
+  ---
+  duration_ms: 2210.1408
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 2
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19862.292
