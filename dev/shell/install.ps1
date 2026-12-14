@@ -245,6 +245,10 @@ $files = @(
   # -Only push-gate.js,delete-gate.js,ask-ending.js.
   @{ From = 'consonance\hooks\push-gate.js';               To = 'hooks\push-gate.js' }
   @{ From = 'consonance\hooks\delete-gate.js';             To = 'hooks\delete-gate.js' }
+  # L363 (pane O, the librarian's ruling 01:45Z, option 1; P's catch, handback/p-l363-landC-P_2026-12-13.md §4): delete-gate.js asks scratch.js's holdOf
+  # through require('../tools/scratch.js'), so a hand-typed delete of a held lap folder is refused. Without this row the installed gate found no scratch.js
+  # beside it and failed open (holdCheck 'unavailable'). scratch.js needs only fs, os and path. Install with -Only delete-gate.js,scratch.js.
+  @{ From = 'consonance\tools\scratch.js';                 To = 'tools\scratch.js'; Lib = $true; By = 'delete-gate.js'; NoWalk = 'one library from the tools directory, not a hook source (L363, librarian 01:45Z)' }
   @{ From = 'consonance\hooks\ask-ending.js';              To = 'hooks\ask-ending.js' }
   # Added 2026-12-05 (L299; his word "Yes, block them") with their registrations below, same commit. Two GLOBAL PreToolUse gates. FETCH-FOREGROUND denies an Agent
   # call of subagent_type web-fetch with run_in_background true (web-fetch runs in the foreground on this build and holds the turn; fails open). SEND-GATE denies
@@ -711,10 +715,20 @@ foreach ($f in $files) {
 # The directory list is DERIVED from the manifest rather than written out, so a manifest entry
 # pointing somewhere new brings its whole directory under audit automatically. A hardcoded list
 # would be a second hand-maintained denominator guarding the first one.
+# L363 (pane O): a row with NoWalk = '<reason>' copies ONE file from a directory that is not a hook source (tools\scratch.js, the delete gate's
+# holdOf library; consonance\tools holds some 126 instruments). Its directory is walked only if another row also draws from it; otherwise it is
+# printed below as NOT WALKED with the reason, so the narrowing is on the page and never silent.
 $srcDirs = @()
 foreach ($f in $files) {
+  if ($f.NoWalk) { continue }
   $d = Split-Path -Parent $f.From
   if ($d -and ($srcDirs -notcontains $d)) { $srcDirs += $d }
+}
+$noWalk = @()
+foreach ($f in $files) {
+  if (-not $f.NoWalk) { continue }
+  $d = Split-Path -Parent $f.From
+  if ($d -and ($srcDirs -notcontains $d)) { $noWalk += ("{0} (only {1}: {2})" -f $d, $f.From, $f.NoWalk) }
 }
 $umDecl = @{}
 foreach ($u in $unmanaged) { $umDecl[$u.Src.ToLower()] = $u.Why }
@@ -776,6 +790,7 @@ foreach ($u in $srcUnmanaged) {
 }
 Write-Host ("                {0,4} UNDECLARED  installable, on no manifest entry AND on no unmanaged declaration -- nobody has ruled" -f $srcUndeclared.Count) -ForegroundColor $(if ($srcUndeclared.Count) { 'Yellow' } else { 'DarkGray' })
 foreach ($u in $srcUndeclared) { Write-Host ("                     {0}" -f $u) -ForegroundColor Yellow }
+foreach ($w in $noWalk) { Write-Host ("                     NOT WALKED  {0}" -f $w) -ForegroundColor DarkGray }
 Write-Host ("  destination   {0,4} file(s) under {1}" -f $dstSeen, $dest)
 Write-Host ("                {0,4} skipped     rule: *.json, *.jsonl, *.log, *.md, *.txt, *.bak*  (runtime state, not code)" -f $dstState)
 Write-Host ("                {0,4} claimed at the exact path the manifest names" -f $dstClaimed)

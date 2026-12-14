@@ -68,8 +68,14 @@ function mkRepo(mutate, { keepR1 = false } = {}) {
       if (e.isFile()) fs.copyFileSync(path.join(from, e.name), path.join(to, e.name));
     }
   }
-  const script = path.join(root, 'dev', 'shell', 'install.ps1');
   let body = fs.readFileSync(path.join(REPO, 'dev', 'shell', 'install.ps1'), 'utf8');
+  // L363 (pane O): a row may copy ONE file from a directory the fixture does not copy whole (tools\scratch.js, a NoWalk row). Copy each such
+  // source file alone, so the fixture installs what the manifest names and never reads ABSENT FROM REPO.
+  for (const m of body.matchAll(/^\s*@\{\s*From\s*=\s*'([^']+)'/gm)) {
+    const rel = m[1].split('\\').join(path.sep), from = path.join(REPO, rel), to = path.join(root, rel);
+    if (!fs.existsSync(to) && fs.existsSync(from)) { fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(from, to); }
+  }
+  const script = path.join(root, 'dev', 'shell', 'install.ps1');
   if (!keepR1) body = body.replace(R1_EXCLUSION, '');
   if (mutate) body = mutate(body);
   fs.writeFileSync(script, body);
@@ -243,6 +249,21 @@ test('an installable hook on no manifest entry turns -Check RED and is NAMED', (
   assert.notStrictEqual(r.code, 0, 'a state nothing names is the defect; UNDECLARED must move the exit code:\n' + r.out);
   assert.ok(/zz-brand-new\.js/.test(r.out), 'it must name the file:\n' + r.out);
   assert.ok(/UNDECLARED/.test(r.out), 'and say which state it is in:\n' + r.out);
+});
+
+test('L363: a NoWalk row installs its one file, and its directory is NOT audited: a second tool beside it leaves -Check GREEN and the run says so', () => {
+  // tools\scratch.js is the delete gate's holdOf library (the librarian's ruling 01:45Z, option 1). Its directory, consonance\tools, holds some 126
+  // instruments that are not installable hooks; walking it made a fresh install check RED with every one of them UNDECLARED.
+  const repo = mkRepo(), home = mkHome();
+  fs.writeFileSync(path.join(repo.root, 'consonance', 'tools', 'zz-other-tool.js'), '// planted: a tool, not a hook\n');
+  run(repo, home, []);
+  const inst = path.join(home, '.claude', 'shell', 'tools', 'scratch.js');
+  assert.ok(fs.existsSync(inst), 'the row must install tools\\scratch.js beside hooks\\');
+  assert.strictEqual(fs.readFileSync(inst, 'utf8'), fs.readFileSync(path.join(REPO, 'consonance', 'tools', 'scratch.js'), 'utf8'), 'byte-identical to the repo');
+  const r = run(repo, home, ['-Check']);
+  assert.strictEqual(r.code, 0, 'a tool beside a NoWalk row must not set red:\n' + r.out);
+  assert.ok(!/zz-other-tool\.js/.test(r.out), 'the unwalked directory\'s other files must not be listed:\n' + r.out);
+  assert.ok(/NOT WALKED[^\n]*consonance\\tools/.test(r.out), 'the run must say which directory it did not walk:\n' + r.out);
 });
 
 test('a hook declared deliberately unmanaged prints its REASON and is not red', () => {
