@@ -1,0 +1,25 @@
+{
+  "lap": "D718",
+  "base": {
+    "C:/Users/nname/Desktop/lighthouse": "452f796ee4bf3568dd4e01a97b7594587d2ee872",
+    "C:/Users/nname/Downloads/t180-fresh": "908bf51064fc971879d3df4360640044a0e7fd44"
+  },
+  "nodes": [
+    {"id": "h0", "pane": "R", "packet": "exo_memory/loop/graph_D718/h0.md", "handback": "exo_memory/handback/p-l372-h0-R_2026-12-14.md", "allow": ["consonance/**", "dev/**"], "tests": []},
+    {"id": "h1", "pane": "R", "packet": "exo_memory/loop/graph_D718/h1.md", "handback": "exo_memory/handback/p-l372-h1-R_2026-12-14.md", "allow": ["app/home/world/idleshots.js"], "tests": []},
+    {"id": "h2", "pane": "A", "packet": "exo_memory/loop/graph_D718/h2.md", "handback": "exo_memory/handback/p-l372-axle-A_2026-12-14.md", "allow": ["app/home/world/**", "test/world_steer_axle.test.js", "MAP.md", "CHANGELOG.md"], "tests": ["test/world_steer_axle.test.js"]},
+    {"id": "h3", "pane": "O", "packet": "exo_memory/loop/graph_D718/h3.md", "handback": "exo_memory/handback/p-l372-reflect-O_2026-12-14.md", "allow": ["app/home/world/**", "test/**", "MAP.md", "CHANGELOG.md"], "tests": []},
+    {"id": "h4", "pane": "C", "packet": "exo_memory/loop/graph_D718/h4.md", "handback": "exo_memory/handback/p-l372-leftovers-C_2026-12-14.md", "allow": ["app/**", "src/**", "test/**", "MAP.md", "CHANGELOG.md"], "tests": ["test/vendor_patches_digest.test.js"]},
+    {"id": "h5", "pane": "E", "packet": "exo_memory/loop/graph_D718/h5.md", "handback": "exo_memory/handback/p-l372-frames-E_2026-12-14.md", "allow": ["app/home/world/**", "test/**", "MAP.md", "CHANGELOG.md"], "tests": []},
+    {"id": "h7", "pane": "R", "packet": "exo_memory/loop/graph_D718/h7.md", "handback": "exo_memory/handback/p-l372-land-R_2026-12-14.md", "allow": ["app/**", "src/**", "test/**", "MAP.md", "CHANGELOG.md"], "tests": []}
+  ],
+  "edges": [
+    {"from": "h0", "to": "h1", "gates": ["digest", "lap", "private"]},
+    {"from": "h1", "to": "h7", "gates": ["digest", "lap", "private", "scope"]},
+    {"from": "h2", "to": "h7", "gates": ["digest", "lap", "private", "map", "scope", "tests"]},
+    {"from": "h3", "to": "h7", "gates": ["digest", "lap", "private", "map", "scope"]},
+    {"from": "h4", "to": "h7", "gates": ["digest", "lap", "private", "map", "scope", "tests"]},
+    {"from": "h5", "to": "h7", "gates": ["digest", "lap", "private", "map", "scope"]}
+  ],
+  "end": "h7"
+}
