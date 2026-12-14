@@ -1,0 +1,38 @@
+not ok 239 - a full dry run over the real tree is clean and refuses nothing
+not ok 254 - RE-POINT: restoring the UNREACHABLE: prefix REFUSES the build
+not ok 256 - SEED: the registry ships and the private bytes do not
+not ok 270 - L038 · every exo_memory/ entry is in exactly one column
+not ok 277 - L038/A · and the produced tree carries no $<digit> that is not regex source
+not ok 278 - L038/A · a dirty tree is REFUSED, because the sha it would stamp is not earned
+not ok 284 - L038 · no [[wiki-link]] in the produced tree points at a card that is not there
+not ok 288 - D273: the output is a FRESH-HISTORY git repository: one commit, a neutral author, a clean tree, no remote, and a push goes nowhere
+not ok 289 - D273: generating into a directory that already holds a history is REFUSED before anything is written (fresh history means fresh)
+not ok 291 - D273/A: the six composer screens ship SCRUBBED, byte for byte A's acceptance hashes, each the length of its source
+not ok 295 - D273/A: the declared JS rows (26 of A + 1 Jev) and 12 Rust tests are declared in the OUTPUT, and plain in the SOURCE so the source suite still runs them
+not ok 298 - D273 lap 3: METHOD.md, INSTRUMENTS.md, dev/SPINE.md and consonance/AUTONOMY.md ship through the scan, and the README links no excluded jev/README.md
+not ok 299 - D273 lap 3 (A's catch): the GENERATED corrections-gate.js guards exactly what the source one guards (the muscle_map rule had emptied its regex)
+not ok 305 - D273: consonance/GATES.md ships, and the gate refusals' pointer resolves to it in the generated tree
+not ok 311 - D273 lap 4 (A13): the USB mode ships, scanned: the stick scripts, launch.ps1 and their tests, finding the repo the way the app does
+not ok 312 - D273 lap 4 (A14): the docs that name catch-ledger.js say this copy does not carry it; tools/README names resonance/atoms.jsonl as the data folder's
+not ok 314 - D273 lap 4 (C, the cold read C3/C4): a new user's memory starts blank: the generated memory/ holds only MEMORY.md, with no entries
+not ok 315 - D273 lap 5 (C4): the keeper's two record files ship in inheritance/, not record/, and no shipped text points at their old place
+not ok 316 - D273 lap 5 (A2): CONSUMER-STATUS.md ships only MEASURED (parity, identity-diff, cold read), for this commit; unmeasured it does not ship
+not ok 321 - D273 lap 5 (E): both launch files ship, launch.vbs beside launch.ps1, scanned, and launch.vbs finds launch.ps1 beside itself (no machine path)
+not ok 322 - D273 lap 5b: dev/dream/ ships as system (librarian ruling): its four files, scanned with no leak, and the runner sets the variable dream-gate checks
+not ok 323 - D273 lap 6 (A3): the PreCompact hook finds its script: exo_memory/loop/checkpoint.py ships (the scan passes it), so the registered hook is not silently dead
+not ok 324 - D273 lap 6 (A4): what the docs say about jev-flags.js is true in a generated copy: not "in the repo", and the README counts the hooks by a command, not a fixed number
+not ok 325 - D273 lap 6 (A5): the unshipped names the cold read listed are linked to the public record or say where they live
+not ok 326 - D273 lap 6 (LICENSE): the MIT LICENSE ships at the consumer root byte for byte, the copyright holder intact (the keeper's choice)
+not ok 328 - D273 lap 7: the NSIS installer images ship byte for byte, SCANNED (kind image), and the build is not refused
+not ok 329 - D273 lap 7 GUARD: every path the GENERATED tauri.conf.json references (frontendDist, resources, icons, nsis images, any other path-valued field) exists in the generated tree
+not ok 330 - D273 lap 7 (CRLF): under a global core.autocrlf=true the generated repo's HEAD carries every screen fixture byte for byte
+not ok 332 - D273 lap 7 (CRLF): the consumer ships its own .gitattributes: eol pinned, the binary list, *.bin and screens/** binary, and none of our two-machine merge rules
+not ok 335 - D454: the t180 product research (exo_memory/research/t180_*) is withheld; the rest of research/ ships
+not ok 341 - D454 PRIVATE: a run that requires the guard refuses with PRIV_PATTERN unset, dry or real, before it writes anything
+not ok 342 - D454 PRIVATE: the command line requires the guard: gen-consumer.js --dry with PRIV_PATTERN unset exits non-zero, naming PRIV_PATTERN
+not ok 343 - D454 (E §7): the consumer ships its own .gitignore keeping the build output out of git, and it ignores no shipped file
+not ok 406 - the green line says how many baselined sites are FATAL — exempted is not fixed
+not ok 407 - the real repo is green against its committed baseline
+# tests 415
+# pass 380
+# fail 35

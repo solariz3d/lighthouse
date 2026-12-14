@@ -1,0 +1,257 @@
+heavy-run: waiting on 6fe15f0a pid 26260 (A L370 core green and mutants, since 2026-12-14T16:48:33.756Z) and c88002b1 pid 16140 (L370 hand_on final (pane O), since 2026-12-14T16:48:31.479Z) — all 2 slots are held
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+   Compiling consonance v0.2.0 (C:\consonance-scratch\e-l370\consonance\src-tauri)
+warning: unused doc comment
+    --> src\main.rs:9103:1
+     |
+9103 | / /// L237 call 1 (packet_intake_ceiling_BC_2026-11-25.md): THE GLOBAL FILE COUNTS. Claude Code loads `~/.claude/CLAUDE.md`
+9104 | | /// beside a seat's own CLAUDE.md and now warns on the two together, so a shelf budgeted to the single-file cap landed over it
+9105 | | /// at every launch (the Third Place at 152,320 with the global file's 7,479 B). Both shelves subtract this from their budget.
+9106 | | /// Read at each build, 0 when absent. Bytes, so it is never smaller than the host's character count.
+9107 | | /// Under `cargo test` the host's file is NOT read (as `~/.consonance.json` is not, `intake_light`): a row sets the size it means.
+     | |_---------------------------------------------------------------------------------------------------------------------------------^
+     |   |
+     |   rustdoc does not generate documentation for macro invocations
+     |
+     = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+     = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `HashMap`
+     --> src\main.rs:21548:28
+      |
+21548 |     use std::collections::{HashMap, HashSet};
+      |                            ^^^^^^^
+      |
+      = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `ratio`
+    --> src\cochlea.rs:3004:13
+     |
+3004 |         let ratio = |track: &[Option<f32>]| -> (f32, f32) {
+     |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_ratio`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `sr`
+    --> src\cochlea.rs:3157:13
+     |
+3157 |         let sr = 46.875;
+     |             ^^ help: if this is intentional, prefix it with an underscore: `_sr`
+
+warning: unused variable: `rows`
+     --> src\main.rs:21806:14
+      |
+21806 |         let (rows, flags) = render(&format!("❯ {msg}"));
+      |              ^^^^ help: if this is intentional, prefix it with an underscore: `_rows`
+
+warning: function `sysdrive` is never used
+   --> src\main.rs:549:4
+    |
+549 | fn sysdrive() -> String {
+    |    ^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `label` is never used
+    --> src\main.rs:6095:8
+     |
+6088 | impl MapTier {
+     | ------------ method in this implementation
+...
+6095 |     fn label(&self) -> &'static str {
+     |        ^^^^^
+
+warning: function `rel_path_problem` is never used
+  --> src\graph.rs:70:8
+   |
+70 | pub fn rel_path_problem(p: &str) -> Option<&'static str> { let _ = p; None }
+   |        ^^^^^^^^^^^^^^^^
+
+warning: function `only_keys` is never used
+  --> src\graph.rs:79:4
+   |
+79 | fn only_keys(o: &serde_json::Map<String, Value>, allowed: &[&str], what: &str) -> Result<(), String> {
+   |    ^^^^^^^^^
+
+warning: function `str_of` is never used
+  --> src\graph.rs:86:4
+   |
+86 | fn str_of(o: &serde_json::Map<String, Value>, key: &str, what: &str) -> Result<String, String> {
+   |    ^^^^^^
+
+warning: function `list_of` is never used
+  --> src\graph.rs:93:4
+   |
+93 | fn list_of(o: &serde_json::Map<String, Value>, key: &str, what: &str) -> Result<Vec<String>, String> {
+   |    ^^^^^^^
+
+warning: function `is_sha` is never used
+   --> src\graph.rs:105:4
+    |
+105 | fn is_sha(s: &str) -> bool {
+    |    ^^^^^^
+
+warning: function `blob_of` is never used
+   --> src\graph.rs:118:8
+    |
+118 | pub fn blob_of(root: &Path, rel: &str, git: &mut dyn FnMut(&[&str]) -> Result<String, String>) -> Result<String, String> {
+    |        ^^^^^^^
+
+warning: function `registered_graph_here` is never used
+   --> src\graph.rs:174:8
+    |
+174 | pub fn registered_graph_here(lap: &str) -> Result<(Graph, Registration), String> {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+
+warning: `consonance` (bin "consonance" test) generated 14 warnings (run `cargo fix --bin "consonance" -p consonance --tests` to apply 4 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.68s
+     Running unittests src\main.rs (C:/consonance-scratch/.build/E\debug\deps\consonance-99995e0d7afe289f.exe)
+
+running 21 tests
+test graph::graph_tests::only_a_graph_path_in_the_loop_folder_names_a_lap ... FAILED
+test graph::graph_tests::a_graph_in_the_seams_shape_is_read_whole ... FAILED
+test graph::graph_tests::the_newest_registration_of_a_lap_is_the_one_in_force ... FAILED
+test graph::graph_tests::every_name_in_the_fixed_list_is_accepted_on_an_edge ... FAILED
+test graph::graph_tests::an_edge_or_end_naming_a_missing_node_is_refused ... FAILED
+test graph::graph_tests::a_path_that_leaves_the_checkout_or_enters_the_private_folder_is_refused ... FAILED
+test graph::graph_tests::a_self_edge_a_repeated_edge_and_a_repeated_node_are_refused ... FAILED
+test graph::graph_tests::a_gate_outside_the_fixed_list_is_refused_as_no_such_gate ... FAILED
+test graph::graph_tests::an_unknown_key_is_refused_at_every_level_so_no_command_can_ride_in ... FAILED
+test graph::graph_tests::a_test_is_a_test_file_never_a_command ... FAILED
+test graph::graph_tests::a_missing_field_or_a_wrong_type_is_refused_not_defaulted ... FAILED
+test graph::graph_tests::the_lap_the_base_and_the_pane_must_have_their_shapes ... FAILED
+test mcp::register_graph_tests::the_board_line_carries_a_registration_and_a_refusal_but_never_a_private_path ... FAILED
+test mcp::register_graph_tests::the_chairs_server_carries_register_graph_and_the_third_places_does_not ... ok
+test mcp::register_graph_tests::a_wrong_token_is_refused_before_anything_is_read_and_the_refusal_is_on_the_board ... ok
+test graph::graph_tests::a_graph_changed_after_registration_is_refused_with_both_blobs ... FAILED
+test graph::graph_tests::a_file_whose_lap_is_not_its_names_lap_is_refused ... FAILED
+test graph::graph_tests::a_lap_that_is_filed_unknown_or_unreadable_is_refused_and_nothing_is_recorded ... FAILED
+test graph::graph_tests::registration_records_the_files_own_git_blob_and_verify_reads_it_back ... FAILED
+test graph::graph_tests::an_invalid_graph_or_a_missing_file_or_checkout_is_refused_and_nothing_is_recorded ... FAILED
+test graph::graph_tests::a_lap_never_registered_is_refused_by_verify ... FAILED
+
+failures:
+
+---- graph::graph_tests::only_a_graph_path_in_the_loop_folder_names_a_lap stdout ----
+
+thread 'graph::graph_tests::only_a_graph_path_in_the_loop_folder_names_a_lap' (19276) panicked at src\graph.rs:356:73:
+called `Result::unwrap()` on an `Err` value: "exo_memory/loop/graph_L370.json"
+
+---- graph::graph_tests::a_graph_in_the_seams_shape_is_read_whole stdout ----
+
+thread 'graph::graph_tests::a_graph_in_the_seams_shape_is_read_whole' (30100) panicked at src\graph.rs:212:29:
+the seam's own shape is refused: "stub"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- graph::graph_tests::the_newest_registration_of_a_lap_is_the_one_in_force stdout ----
+
+thread 'graph::graph_tests::the_newest_registration_of_a_lap_is_the_one_in_force' (18040) panicked at src\graph.rs:449:53:
+called `Option::unwrap()` on a `None` value
+
+---- graph::graph_tests::every_name_in_the_fixed_list_is_accepted_on_an_edge stdout ----
+
+thread 'graph::graph_tests::every_name_in_the_fixed_list_is_accepted_on_an_edge' (32112) panicked at src\graph.rs:252:33:
+called `Result::unwrap()` on an `Err` value: "stub"
+
+---- graph::graph_tests::an_edge_or_end_naming_a_missing_node_is_refused stdout ----
+
+thread 'graph::graph_tests::an_edge_or_end_naming_a_missing_node_is_refused' (28224) panicked at src\graph.rs:206:23:
+the refusal "stub" does not name "\"n9\", which the graph does not have"
+
+---- graph::graph_tests::a_path_that_leaves_the_checkout_or_enters_the_private_folder_is_refused stdout ----
+
+thread 'graph::graph_tests::a_path_that_leaves_the_checkout_or_enters_the_private_folder_is_refused' (32760) panicked at src\graph.rs:206:23:
+the refusal "stub" does not name "not repo-relative"
+
+---- graph::graph_tests::a_self_edge_a_repeated_edge_and_a_repeated_node_are_refused stdout ----
+
+thread 'graph::graph_tests::a_self_edge_a_repeated_edge_and_a_repeated_node_are_refused' (33680) panicked at src\graph.rs:206:23:
+the refusal "stub" does not name "to itself"
+
+---- graph::graph_tests::a_gate_outside_the_fixed_list_is_refused_as_no_such_gate stdout ----
+
+thread 'graph::graph_tests::a_gate_outside_the_fixed_list_is_refused_as_no_such_gate' (30200) panicked at src\graph.rs:206:23:
+the refusal "stub" does not name "no such gate"
+
+---- graph::graph_tests::an_unknown_key_is_refused_at_every_level_so_no_command_can_ride_in stdout ----
+
+thread 'graph::graph_tests::an_unknown_key_is_refused_at_every_level_so_no_command_can_ride_in' (29024) panicked at src\graph.rs:206:23:
+the refusal "stub" does not name "unknown key \"cmd\""
+
+---- graph::graph_tests::a_test_is_a_test_file_never_a_command stdout ----
+
+thread 'graph::graph_tests::a_test_is_a_test_file_never_a_command' (25792) panicked at src\graph.rs:206:23:
+the refusal "stub" does not name "not a *.test.js"
+
+---- graph::graph_tests::a_missing_field_or_a_wrong_type_is_refused_not_defaulted stdout ----
+
+thread 'graph::graph_tests::a_missing_field_or_a_wrong_type_is_refused_not_defaulted' (30456) panicked at src\graph.rs:206:23:
+the refusal "stub" does not name "lap"
+
+---- graph::graph_tests::the_lap_the_base_and_the_pane_must_have_their_shapes stdout ----
+
+thread 'graph::graph_tests::the_lap_the_base_and_the_pane_must_have_their_shapes' (11780) panicked at src\graph.rs:206:23:
+the refusal "stub" does not name "not a lap id"
+
+---- mcp::register_graph_tests::the_board_line_carries_a_registration_and_a_refusal_but_never_a_private_path stdout ----
+
+thread 'mcp::register_graph_tests::the_board_line_carries_a_registration_and_a_refusal_but_never_a_private_path' (29648) panicked at src\mcp.rs:5272:9:
+assertion `left == right` failed
+  left: ""
+ right: "register_graph: L370 ok"
+
+---- graph::graph_tests::a_graph_changed_after_registration_is_refused_with_both_blobs stdout ----
+
+thread 'graph::graph_tests::a_graph_changed_after_registration_is_refused_with_both_blobs' (8376) panicked at src\graph.rs:405:113:
+called `Result::unwrap()` on an `Err` value: "stub"
+
+---- graph::graph_tests::a_file_whose_lap_is_not_its_names_lap_is_refused stdout ----
+
+thread 'graph::graph_tests::a_file_whose_lap_is_not_its_names_lap_is_refused' (34184) panicked at src\graph.rs:428:9:
+stub
+
+---- graph::graph_tests::a_lap_that_is_filed_unknown_or_unreadable_is_refused_and_nothing_is_recorded stdout ----
+
+thread 'graph::graph_tests::a_lap_that_is_filed_unknown_or_unreadable_is_refused_and_nothing_is_recorded' (24292) panicked at src\graph.rs:419:13:
+"stub" does not say "is filed"
+
+---- graph::graph_tests::registration_records_the_files_own_git_blob_and_verify_reads_it_back stdout ----
+
+thread 'graph::graph_tests::registration_records_the_files_own_git_blob_and_verify_reads_it_back' (29484) panicked at src\graph.rs:392:127:
+refused an open lap: "stub"
+
+---- graph::graph_tests::an_invalid_graph_or_a_missing_file_or_checkout_is_refused_and_nothing_is_recorded stdout ----
+
+thread 'graph::graph_tests::an_invalid_graph_or_a_missing_file_or_checkout_is_refused_and_nothing_is_recorded' (29968) panicked at src\graph.rs:435:9:
+stub
+
+---- graph::graph_tests::a_lap_never_registered_is_refused_by_verify stdout ----
+
+thread 'graph::graph_tests::a_lap_never_registered_is_refused_by_verify' (32948) panicked at src\graph.rs:458:9:
+stub
+
+
+failures:
+    graph::graph_tests::a_file_whose_lap_is_not_its_names_lap_is_refused
+    graph::graph_tests::a_gate_outside_the_fixed_list_is_refused_as_no_such_gate
+    graph::graph_tests::a_graph_changed_after_registration_is_refused_with_both_blobs
+    graph::graph_tests::a_graph_in_the_seams_shape_is_read_whole
+    graph::graph_tests::a_lap_never_registered_is_refused_by_verify
+    graph::graph_tests::a_lap_that_is_filed_unknown_or_unreadable_is_refused_and_nothing_is_recorded
+    graph::graph_tests::a_missing_field_or_a_wrong_type_is_refused_not_defaulted
+    graph::graph_tests::a_path_that_leaves_the_checkout_or_enters_the_private_folder_is_refused
+    graph::graph_tests::a_self_edge_a_repeated_edge_and_a_repeated_node_are_refused
+    graph::graph_tests::a_test_is_a_test_file_never_a_command
+    graph::graph_tests::an_edge_or_end_naming_a_missing_node_is_refused
+    graph::graph_tests::an_invalid_graph_or_a_missing_file_or_checkout_is_refused_and_nothing_is_recorded
+    graph::graph_tests::an_unknown_key_is_refused_at_every_level_so_no_command_can_ride_in
+    graph::graph_tests::every_name_in_the_fixed_list_is_accepted_on_an_edge
+    graph::graph_tests::only_a_graph_path_in_the_loop_folder_names_a_lap
+    graph::graph_tests::registration_records_the_files_own_git_blob_and_verify_reads_it_back
+    graph::graph_tests::the_lap_the_base_and_the_pane_must_have_their_shapes
+    graph::graph_tests::the_newest_registration_of_a_lap_is_the_one_in_force
+    mcp::register_graph_tests::the_board_line_carries_a_registration_and_a_refusal_but_never_a_private_path
+
+test result: FAILED. 2 passed; 19 failed; 0 ignored; 0 measured; 1521 filtered out; finished in 0.09s
+
+error: test failed, to rerun pass `--bin consonance`

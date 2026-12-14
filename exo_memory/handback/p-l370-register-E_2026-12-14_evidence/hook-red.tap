@@ -1,0 +1,228 @@
+TAP version 13
+# Subtest: a pane writing a registered graph is denied, and the reason names the lap and the way to the chair
+not ok 1 - a pane writing a registered graph is denied, and the reason names the lap and the way to the chair
+  ---
+  duration_ms: 1.1229
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-l370\\consonance\\hooks\\graph-write-gate.test.js:19:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'pass' !== 'deny'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'deny'
+  actual: 'pass'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-l370\consonance\hooks\graph-write-gate.test.js:21:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.start (node:internal/test_runner/test:1015:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+# Subtest: every file tool, either slash, any case and any worktree is the same registered file
+not ok 2 - every file tool, either slash, any case and any worktree is the same registered file
+  ---
+  duration_ms: 0.1601
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-l370\\consonance\\hooks\\graph-write-gate.test.js:28:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Edit
+    
+    'pass' !== 'deny'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'deny'
+  actual: 'pass'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-l370\consonance\hooks\graph-write-gate.test.js:33:13)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+# Subtest: an unregistered graph and every other file are not refused
+not ok 3 - an unregistered graph and every other file are not refused
+  ---
+  duration_ms: 0.1
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-l370\\consonance\\hooks\\graph-write-gate.test.js:36:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'pass' !== 'allow'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'allow'
+  actual: 'pass'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-l370\consonance\hooks\graph-write-gate.test.js:37:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: the chair is allowed only when its session id and its seat env are both the chair
+not ok 4 - the chair is allowed only when its session id and its seat env are both the chair
+  ---
+  duration_ms: 0.5589
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-l370\\consonance\\hooks\\graph-write-gate.test.js:44:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'pass' !== 'allow'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'allow'
+  actual: 'pass'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-l370\consonance\hooks\graph-write-gate.test.js:46:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: MAIN_SID is the app's own fixed id for the chair
+ok 5 - MAIN_SID is the app's own fixed id for the chair
+  ---
+  duration_ms: 3.0491
+  type: 'test'
+  ...
+# Subtest: a shell write naming a registered graph is denied, in Bash and PowerShell
+not ok 6 - a shell write naming a registered graph is denied, in Bash and PowerShell
+  ---
+  duration_ms: 0.2143
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-l370\\consonance\\hooks\\graph-write-gate.test.js:56:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    echo {} > exo_memory/loop/graph_L370.json
+    
+    'pass' !== 'deny'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'deny'
+  actual: 'pass'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-l370\consonance\hooks\graph-write-gate.test.js:65:13)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: a shell read of a registered graph, and a command naming no registered graph, are not refused
+not ok 7 - a shell read of a registered graph, and a command naming no registered graph, are not refused
+  ---
+  duration_ms: 0.1304
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-l370\\consonance\\hooks\\graph-write-gate.test.js:68:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'pass' !== 'allow'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'allow'
+  actual: 'pass'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-l370\consonance\hooks\graph-write-gate.test.js:69:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: a registry that cannot be read refuses a graph-file call and passes every other call
+not ok 8 - a registry that cannot be read refuses a graph-file call and passes every other call
+  ---
+  duration_ms: 0.1147
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-l370\\consonance\\hooks\\graph-write-gate.test.js:76:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'pass' !== 'deny'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'deny'
+  actual: 'pass'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\e-l370\consonance\hooks\graph-write-gate.test.js:78:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: malformed input passes: the hook refuses only what it can show names a graph
+ok 9 - malformed input passes: the hook refuses only what it can show names a graph
+  ---
+  duration_ms: 0.0965
+  type: 'test'
+  ...
+# Subtest: the registry reader: a missing file is nothing registered, a torn row is counted, paths are folded
+ok 10 - the registry reader: a missing file is nothing registered, a torn row is counted, paths are folded
+  ---
+  duration_ms: 2.5166
+  type: 'test'
+  ...
+# Subtest: end to end: the hook process denies a registered graph write on stdout and says nothing for other calls
+not ok 11 - end to end: the hook process denies a registered graph write on stdout and says nothing for other calls
+  ---
+  duration_ms: 35.9639
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-l370\\consonance\\hooks\\graph-write-gate.test.js:101:1'
+  failureType: 'testCodeFailure'
+  error: 'Unexpected end of JSON input'
+  code: 'ERR_TEST_FAILURE'
+  name: 'SyntaxError'
+  stack: |-
+    JSON.parse (<anonymous>)
+    TestContext.<anonymous> (C:\consonance-scratch\e-l370\consonance\hooks\graph-write-gate.test.js:108:29)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 3
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 103.2

@@ -1,0 +1,10 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+pre-flight (unmutated copy): green 3/0
+  killed    #1 the token gate is off   (mcp::register_graph_tests::a_wrong_token_is_refused_before_anything_is_read_and_the_refusal_is_on_the_board)
+  killed    #2 a private reason is echoed   (mcp::register_graph_tests::the_board_line_carries_a_registration_and_a_refusal_but_never_a_private_path)
+  killed    #3 the board line is on the chair's name   (mcp::register_graph_tests::the_board_line_carries_a_registration_and_a_refusal_but_never_a_private_path)
+  killed    #4 a registration is not on the board   (mcp::register_graph_tests::the_board_line_carries_a_registration_and_a_refusal_but_never_a_private_path)
+  killed    #5 a refusal is told as a success   (mcp::register_graph_tests::the_board_line_carries_a_registration_and_a_refusal_but_never_a_private_path)
+
+e-l370-verb mutants: 5 listed · 5 killed · 0 survived · 0 no result · 0 not applied
+live consonance/src-tauri/src/mcp.rs unchanged: true

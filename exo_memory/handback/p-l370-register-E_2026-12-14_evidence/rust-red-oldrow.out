@@ -1,0 +1,109 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+   Compiling consonance v0.2.0 (C:\consonance-scratch\e-l370\consonance\src-tauri)
+warning: unused doc comment
+    --> src\main.rs:9103:1
+     |
+9103 | / /// L237 call 1 (packet_intake_ceiling_BC_2026-11-25.md): THE GLOBAL FILE COUNTS. Claude Code loads `~/.claude/CLAUDE.md`
+9104 | | /// beside a seat's own CLAUDE.md and now warns on the two together, so a shelf budgeted to the single-file cap landed over it
+9105 | | /// at every launch (the Third Place at 152,320 with the global file's 7,479 B). Both shelves subtract this from their budget.
+9106 | | /// Read at each build, 0 when absent. Bytes, so it is never smaller than the host's character count.
+9107 | | /// Under `cargo test` the host's file is NOT read (as `~/.consonance.json` is not, `intake_light`): a row sets the size it means.
+     | |_---------------------------------------------------------------------------------------------------------------------------------^
+     |   |
+     |   rustdoc does not generate documentation for macro invocations
+     |
+     = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+     = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `HashMap`
+     --> src\main.rs:21548:28
+      |
+21548 |     use std::collections::{HashMap, HashSet};
+      |                            ^^^^^^^
+      |
+      = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `ratio`
+    --> src\cochlea.rs:3004:13
+     |
+3004 |         let ratio = |track: &[Option<f32>]| -> (f32, f32) {
+     |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_ratio`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `sr`
+    --> src\cochlea.rs:3157:13
+     |
+3157 |         let sr = 46.875;
+     |             ^^ help: if this is intentional, prefix it with an underscore: `_sr`
+
+warning: unused variable: `rows`
+     --> src\main.rs:21806:14
+      |
+21806 |         let (rows, flags) = render(&format!("❯ {msg}"));
+      |              ^^^^ help: if this is intentional, prefix it with an underscore: `_rows`
+
+warning: function `sysdrive` is never used
+   --> src\main.rs:549:4
+    |
+549 | fn sysdrive() -> String {
+    |    ^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `label` is never used
+    --> src\main.rs:6095:8
+     |
+6088 | impl MapTier {
+     | ------------ method in this implementation
+...
+6095 |     fn label(&self) -> &'static str {
+     |        ^^^^^
+
+warning: `consonance` (bin "consonance" test) generated 7 warnings (run `cargo fix --bin "consonance" -p consonance --tests` to apply 4 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.17s
+     Running unittests src\main.rs (C:/consonance-scratch/.build/E\debug\deps\consonance-99995e0d7afe289f.exe)
+
+running 17 tests
+test graph_register::graph_register_tests::only_a_graph_path_in_the_loop_folder_names_a_lap ... ok
+test graph_register::graph_register_tests::a_gate_outside_the_fixed_list_is_refused_as_no_such_gate ... ok
+test graph_register::graph_register_tests::a_self_edge_a_repeated_edge_and_a_repeated_node_are_refused ... ok
+test graph_register::graph_register_tests::a_test_is_a_test_file_never_a_command ... ok
+test graph_register::graph_register_tests::a_path_that_leaves_the_checkout_or_enters_the_private_folder_is_refused ... ok
+test graph_register::graph_register_tests::a_missing_field_or_a_wrong_type_is_refused_not_defaulted ... ok
+test graph_register::graph_register_tests::a_graph_in_the_seams_shape_is_read_whole ... ok
+test graph_register::graph_register_tests::an_unknown_key_is_refused_at_every_level_so_no_command_can_ride_in ... ok
+test graph_register::graph_register_tests::git_output_that_is_not_a_blob_id_is_refused_never_recorded_as_a_digest ... ok
+test graph_register::graph_register_tests::an_edge_or_end_naming_a_missing_node_is_refused ... ok
+test graph_register::graph_register_tests::every_name_in_the_fixed_list_is_accepted_on_an_edge ... ok
+test graph_register::graph_register_tests::the_lap_the_base_and_the_pane_must_have_their_shapes ... ok
+test graph_register::graph_register_tests::a_file_whose_lap_is_not_its_names_lap_is_refused ... ok
+test graph_register::graph_register_tests::an_invalid_graph_or_a_missing_file_or_checkout_is_refused_and_nothing_is_recorded ... ok
+test graph_register::graph_register_tests::registration_writes_exactly_the_seams_row_with_the_files_own_git_blob ... FAILED
+test graph_register::graph_register_tests::a_lap_that_is_filed_unknown_or_unreadable_is_refused_and_nothing_is_recorded ... ok
+test graph_register::graph_register_tests::a_second_registration_appends_so_the_newest_row_is_last ... FAILED
+
+failures:
+
+---- graph_register::graph_register_tests::registration_writes_exactly_the_seams_row_with_the_files_own_git_blob stdout ----
+
+thread 'graph_register::graph_register_tests::registration_writes_exactly_the_seams_row_with_the_files_own_git_blob' (23024) panicked at src\graph_register.rs:535:9:
+assertion `left == right` failed: the row is not the seam's shape: {"at":1234,"blob":"5c8edd5ee452e1e81c4775a386b2ba02c5885bd1","by":"chair","bytes":592,"edges":1,"lap":"L370","nodes":2,"path":"exo_memory/loop/graph_L370.json"}
+
+  left: ["at", "blob", "by", "bytes", "edges", "lap", "nodes", "path"]
+ right: ["at", "by", "digest", "lap", "path"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- graph_register::graph_register_tests::a_second_registration_appends_so_the_newest_row_is_last stdout ----
+
+thread 'graph_register::graph_register_tests::a_second_registration_appends_so_the_newest_row_is_last' (17048) panicked at src\graph_register.rs:547:47:
+called `Option::unwrap()` on a `None` value
+
+
+failures:
+    graph_register::graph_register_tests::a_second_registration_appends_so_the_newest_row_is_last
+    graph_register::graph_register_tests::registration_writes_exactly_the_seams_row_with_the_files_own_git_blob
+
+test result: FAILED. 15 passed; 2 failed; 0 ignored; 0 measured; 1524 filtered out; finished in 0.17s
+
+error: test failed, to rerun pass `--bin consonance`
