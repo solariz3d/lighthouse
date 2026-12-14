@@ -653,3 +653,7 @@ Plan shape (not dispatched; waits on the three tracks passing test 6): one AC tr
 - **One layout per track:** its own start, timing gates, pits, AI line and sections.
 - **Shared:** every layout loads all three roads and the world.
 - **Each road gets its own surface key,** so a layout can mark the other two roads as not valid for a lap. inferred: whether the exporter names road meshes per track is unchecked.
+
+**His words, 2026-12-14 02:24 and 02:30 (L):** "also dont let the camera left click reset, let it rest where ever the player puts it"; "add the left drag fix i can wait, also, i think we need to refactor the showroom car swap animation, its too quick, needs to be more subtle and elegant flow not brain rot roblox animation xD".
+
+State: B fixes the orbit so it stays where released. E reworks the glide (og.js GLIDE :38-55): 2-3 calm variants, shown to him as clips before one install with B's fix.
