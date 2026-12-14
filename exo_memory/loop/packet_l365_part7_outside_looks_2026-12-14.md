@@ -102,3 +102,33 @@ His words, verbatim, are in the brief at 01:10. In short: the outside is "a sola
 **Falsifier:**
 - If the hub's drawn road and the AC export of the same document differ by more than float error at any station, there are two roads, and the seam above failed.
 - If the track fails the builder's own checks, it is not a "real track".
+
+## Amended 01:2x: his 01:15, part 7b starts with research (librarian)
+
+His words, verbatim, are in the brief at 01:15: "research all the tracks we have on disk made by real people first, and then couple it with all the real research behind what makes a t-180 track a real one ... i could just make it if the track you make is buns".
+
+**Stage 7b-0, before any design (O). The prior art the librarian found, so none of it is worked out again:**
+- **The measured corpus already exists:** `src/doc/corpus.json` (schema t180b.corpus/1) has 16 layouts read, 255,190 m, 4,045 words. It gives p10, p50 and p90 per word class, plus runs, corners and transitions.
+  - Checked: node over corpus.json on c-l365. The layouts are labelled "track A" to "track L", plus "T-180 Bowl Track" (labels only, the authors' rule).
+  - Made by `tools/read_track.cjs` and `tools/corpus.cjs` (`handback/p-d182-corpus-E_2026-09-27.md:40-50`, `:121`). It was read on D from "every T-180 layout of the learning library installed on D" (`:4`).
+  - The built-in words' defaults are generated from it: `src/doc/vocabgen.js:1-10`.
+  - The plan behind it is `loop/plan_t180_vocabulary_2026-09-27.md`.
+- **On L:** AC's `content/tracks` holds 36 folders, of which 4 are named t180 (checked: ls).
+  - First, find which T-180 layouts made by real people are on L, and whether any are not in the corpus, such as newer ones.
+  - Read any missing ones with the same reader. Name them by label only in anything committed; pictures stay in scratch.
+- **What makes a T-180 track real, the room's research:**
+  - `research/t180_track_mathematics_2026-09-28.md` (a sculptable closed high-speed track);
+  - `research/t180_be_like_water_2026-09-28.md` (bobsleigh, water slides, open channels);
+  - `loop/plan_t180_width_presets_2026-10-04.md` (the known tracks' measured widths);
+  - `loop/grip_research_2026-10-06.md` (grip per piece);
+  - `research/t180_car_how_it_works_2026-11-27.md` (what the car needs from the road);
+  - `research/t180_why_a_car_goes_through_a_road_2026-11-27.md` and `research/t180_what_separates_a_break_2026-11-27.md` (the failures a real track must not have);
+  - `research/t180_soft_contact_simulation_2026-11-27.md`.
+- **Then a short web pass** for what the T-180 community says makes a good track: flow, speed, jumps, walls. Cite sources, and say where they agree or disagree with the corpus.
+- **The design is then scored against the corpus.**
+  - Every word class it uses must sit inside the real layouts' p10-p90 (length, radius, width, bank, ψ, climb), or the hand-back must name each one that does not, and why.
+  - The design's length must sit among the real layouts'.
+  - File the research and the score at `research/t180_real_track_research_2026-12-14.md` before building the document.
+
+**His bar:** the track has to be as good as one he would make. So no AC drive and no AI run without telling him first. The last check is his own drive, and that is his call.
+**Falsifier for 7b-0:** it failed if the design uses a word class outside the corpus's p10-p90 that the hand-back does not name, or if a T-180 layout made by real people on L or D was left unread without saying so.
