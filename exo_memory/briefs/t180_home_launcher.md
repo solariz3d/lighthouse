@@ -715,3 +715,15 @@ Read as: the world is scaled to the speed at each section, not to one top speed.
 
 State: B's in-progress measure.json (scratch, not yet handed back) classes 0 meshes of track I as grass, so the grass he sees is a terrain texture or a mesh named otherwise; its road texture repeats every ~80 x 67 m at 12.8 texels/m, no detail map found. Unchecked until B hands back.
 State (B, 10:5xZ, correcting the line above): the 80 x 67 m at 12.8 texels/m was the road's metal underside. Track I's top is 27.8 x 66.1 m at 36.9 / 46.5 texels/m, still with no detail map. Its grass is CSP Grass FX at SHAPE_SIZE 10 (10x CSP's default) on the ground material, over a texture of blades painted about 0.3-0.8 m long. Trees 56 m, light poles 44 m. Hand-back: exo_memory/handback/p-l365-scale-B_2026-12-14.md.
+
+## 06:3x (L), his, the hitch, and a wheel bug in the showroom
+
+"the hitch is mostly fixed and acceptable, but also, the type a, and fumee wheels have a bug in reflection point, when they turn, part of the axel is moving with the wheel point out like a knee capper lol"
+
+State: the L365 stutter fix (a04661fde, builder 908bf51) passes his look as "mostly fixed and acceptable"; L365 can close. The wheel bug is new and goes to the next T-180 lap: on the Type A and Fumee wheels, part of the axle mesh steers with the wheel and sticks out. Likely cause, not checked: a hub or axle node is parented to the steering pivot. The test: the steered node set excludes any axle part, on both wheel sets.
+
+## 06:3x (L), his, an idea from the community: a corporate factory hub
+
+"after teasing the hub visual in the community discord, someone gave us an idea, they were like, a royalton factory angle, which is so sweet, since we planned on doing a Racer motorsesque garage, why not the Corporate conglomerate royalton industries? This one will be harder to do but will pay off. Mark this for future research, no build yet we need to get consonance solid first"
+
+State: marked for future research, NO BUILD, until Consonance is solid (his word). Bound by the standing rule that Acceleracers is Mattel's and is mood only: no names, logos or likenesses in a build. Research would cover the corporate-factory look as a second hub style beside the garage.
