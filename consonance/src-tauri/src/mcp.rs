@@ -2758,7 +2758,7 @@ fn seal_declared(
 
 /// One bounded subprocess. Stdout is drained on its own thread: a child that fills the pipe while we only
 /// poll for its exit would block forever and read as a hang.
-fn run_bounded(program: &str, args: &[&str], cwd: Option<&std::path::Path>, limit: std::time::Duration) -> Result<GitOut, String> {
+pub(crate) fn run_bounded(program: &str, args: &[&str], cwd: Option<&std::path::Path>, limit: std::time::Duration) -> Result<GitOut, String> {
     use std::io::Read;
     use std::process::{Command, Stdio};
     let mut cmd = Command::new(program);
@@ -4013,14 +4013,14 @@ enum MapVerdict {
 }
 
 /// The rest of a `BASE:` line after its label (markdown emphasis around the label tolerated, as `is_sources_head` does), or None.
-fn base_line_rest(line: &str) -> Option<&str> {
+pub(crate) fn base_line_rest(line: &str) -> Option<&str> {
     let t = line.trim_start_matches(|c: char| c == '*' || c == '_' || c == '>' || c == '-' || c.is_whitespace());
     let rest = t.strip_prefix("BASE")?.trim_start_matches(|c: char| c == '*' || c == '_').trim_start();
     Some(rest.strip_prefix(':')?.trim_start_matches(|c: char| c == '*' || c == '_'))
 }
 
 /// One BASE line read: the checkout (everything before the last word, so a path keeps its spaces) and the commit, or what the line lacks.
-fn parse_base_line(rest: &str) -> Result<(String, String), String> {
+pub(crate) fn parse_base_line(rest: &str) -> Result<(String, String), String> {
     let quote = |c: char| c == '`' || c == '"' || c == '\'';
     let Some((checkout, commit)) = rest.trim().rsplit_once(char::is_whitespace) else {
         return Err("the line names no commit (BASE: <checkout path> <base commit>)".to_string());
@@ -4036,7 +4036,7 @@ fn parse_base_line(rest: &str) -> Result<(String, String), String> {
     Ok((checkout.to_string(), commit.to_string()))
 }
 
-enum MapOne {
+pub(crate) enum MapOne {
     /// Nothing created or deleted under the source folders.
     Clean(String),
     /// Files created or deleted, and MAP.md in the same diff.
@@ -4046,7 +4046,7 @@ enum MapOne {
 }
 
 /// One repository: resolve HEAD and the base there, read the diff between them, decide. `Err` is the gate failing, with why.
-fn map_one(checkout: &str, base: &str, git: &mut dyn FnMut(&str, &[&str]) -> Result<GitOut, String>) -> Result<MapOne, String> {
+pub(crate) fn map_one(checkout: &str, base: &str, git: &mut dyn FnMut(&str, &[&str]) -> Result<GitOut, String>) -> Result<MapOne, String> {
     let sha = |o: &GitOut| {
         let s = o.stdout.trim();
         (o.code == 0 && s.len() == 40 && s.chars().all(|c| c.is_ascii_hexdigit())).then(|| s.to_string())
