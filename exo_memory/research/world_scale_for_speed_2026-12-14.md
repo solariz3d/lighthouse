@@ -293,3 +293,70 @@ Each block has the same props on both sides:
 ---
 
 **Owed, for a second pass:** lamp-post height and spacing from a readable lighting standard; shrub heights; window sizes; guardrail post spacing; a racing-car eye height; one game studio's own statement on trackside scale.
+
+---
+
+## (f) The car as the ruler (his 04:39, plan :47-49)
+
+Read the same way as (a)-(e), one pass. `calc:` is my arithmetic. `inferred:` is a reading, not a finding.
+
+**Why the car works as the ruler.** The depth-perception literature names it.
+> "people are generally familiar with the size of an average automobile. This prior knowledge can be combined with information about the angle it subtends on the retina to determine the absolute depth of an automobile in a scene."
+
+Source: https://en.wikipedia.org/wiki/Depth_perception (read raw, "Familiar size")
+
+Relative size, from the same page: "If two objects are known to be the same size (for example, two trees) … relative size cues can provide information about the relative depth".
+
+inferred: every object of known size next to the track is a second ruler. If it is built wrong, the eye's two rulers disagree, and the world reads as too big or the car as too small.
+
+**The reference car (read).**
+
+| car | length | width | height | source |
+|---|---|---|---|---|
+| Bugatti Chiron | 4,544 mm | 2,038 mm | 1,212 mm | https://en.wikipedia.org/wiki/Bugatti_Chiron |
+| Rimac Nevera | 4,750 mm | 1,986 mm | 1,208 mm | https://en.wikipedia.org/wiki/Rimac_Nevera |
+| Koenigsegg Jesko (Attack / Absolut) | 4,626 / 4,845 mm | 2,030 mm | 1,210 mm | https://en.wikipedia.org/wiki/Koenigsegg_Jesko |
+
+All three are read raw from their infoboxes. The order's 4.5-4.8 m and 1.1-1.2 m hold, and every height read is 1.21 m.
+
+The ruler used below: **L = 4.6 m, H = 1.21 m, W = 2.03 m**. calc: the three cars' lengths are 0.99-1.05 L.
+
+**Which objects a driver judges size and speed against.**
+- The read sources name:
+  - posts and bushes passing close: Oseman, (c);
+  - edges passing in general: Larish & Flach, (a);
+  - the lateral stream: Frontiers, (a);
+  - the automobile itself: familiar size, above.
+- No read source ranks kerbs, signs or doors as speed cues: not found.
+
+inferred: they are in the table because each has a size every driver knows, and each sits beside the track.
+
+**The table: real size as a ratio to the car.**
+
+| object | real size (read) | ratio to the car (calc) | source |
+|---|---|---|---|
+| lane line, dash and gap (Canadian two-lane use) | 3 m dash, 7 m gap | dash 0.65 L, gap 1.52 L, cycle 2.17 L | https://en.wikipedia.org/wiki/Road_surface_marking |
+| lane width (German Autobahn) | 3.75 m | 1.85 W | https://en.wikipedia.org/wiki/Lane |
+| kerb face (street) | 6 in (152 mm) is the height past which it "may prevent the full opening of car doors" | 0.13 H | https://en.wikipedia.org/wiki/Curb |
+| barrier kerb | 14 in (356 mm), "much higher than standard curb" | 0.29 H | https://en.wikipedia.org/wiki/Curb |
+| race-track kerb (rumble kerb) | not found in a read source | | |
+| guardrail (W-beam), top of rail | 762-787 mm | 0.63-0.65 H | MwRSF, (b) |
+| stop sign, across | 750 mm (UK and NZ, smallest); 30 in (762 mm, US) | 0.62-0.63 H | https://en.wikipedia.org/wiki/Stop_sign |
+| fence line posts, spacing | 3-6 m | 0.65-1.30 L | Agricultural fencing, (b) |
+| person | 166-183 cm (population means quoted) | 1.37-1.51 H | Human height, (b) |
+| door (US residential exterior) | 36 × 80 in (914 × 2,032 mm) | 1.68 H tall, 0.20 L wide | https://en.wikipedia.org/wiki/Door |
+| storey | 3.1 m residential, 3.9 m commercial | 2.56-3.22 H | Storey, (b) |
+| trees: small, medium, large | 5-8 m, 8-12 m, 12 m and up | 4.1-6.6 H, 6.6-9.9 H, 9.9 H and up | DIT SA, (b) |
+| grass: mown, and a verge left to grow | 1.3-11 cm; up to 30 cm | 0.01-0.09 H; up to 0.25 H | UC ANR and Brent, (b) |
+
+**How to use it (inferred, for the builder).** Model every prop in car units:
+- a person stands about 1.4 car-heights;
+- a door is 1.7 car-heights;
+- a storey is 2.6-3.2 car-heights;
+- a small tree is 4-7 car-heights;
+- grass is under a tenth of a car-height when mown, and a quarter when left long;
+- the guardrail is about two-thirds of the car's height.
+
+His named failures, "grass being way too big, trees being wayy to massive", become checkable numbers: grass over 0.25 H, or a small tree over 6.6 H, is oversized. B's measured props (p-l365-scale-B) can be read against these columns.
+
+**Not found:** race-kerb width and height, sign-post heights, window sizes.
