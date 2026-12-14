@@ -15250,7 +15250,9 @@ mod l370_premise_wiring_tests {
     #[test]
     fn the_route_writes_the_ledger_row_then_goes_to_main_through_the_door() {
         let s = src();
-        let r = body(&s, concat!("fn route_", "premise("));
+        let r = body(&s, concat!("fn route_", "premise_on("));
+        assert!(body(&s, concat!("fn route_", "premise(")).contains("route_premise_on(app, letter, text, None)"), "a ring names no lap");
+        assert!(r.contains("lap.map(str::to_string).or_else(|| premise::dispute_lap(&rows, text))"), "a given lap wins over the ledger's");
         let note = r.find("premise::disputed(text)").expect("the ring's own text first");
         let file = r.find("premise::from_handbacks(text,").expect("then the hand-back it points at");
         let ledger = r.find("premise::row(").expect("the ledger row");
@@ -18927,7 +18929,13 @@ fn pane_call_chair_exec(app: &AppHandle, from: Option<&str>, text: &str) -> Stri
 /// (`FanoutStep::Held`) never holds the dispute (the chair's correction 2, 16:54Z). The research's critique 4
 /// (`research/consonance_as_graph_2026-12-14.md` :180-183): a gate catches the builder; nothing let a node correct the hub.
 /// A ledger that cannot be written is said on the board and the message still goes: a dispute is never lost to the count.
+/// A ring names no lap, so the ledger's is read (`premise::dispute_lap`); `hand_on` (graph.rs) calls `route_premise_on` with its
+/// registered graph's lap, which two open pane-held laps could not tell apart.
 fn route_premise(app: &AppHandle, letter: &str, text: &str) {
+    route_premise_on(app, letter, text, None)
+}
+
+fn route_premise_on(app: &AppHandle, letter: &str, text: &str, lap: Option<&str>) {
     let note = premise::disputed(text)
         .or_else(|| repo_root().and_then(|r| premise::from_handbacks(text, &r.join("exo_memory").join("handback"))));
     let Some(note) = note else { return };
@@ -18936,7 +18944,7 @@ fn route_premise(app: &AppHandle, letter: &str, text: &str) {
     let rows: Vec<serde_json::Value> = fs::read_to_string(&ledger)
         .map(|t| t.lines().filter(|l| !l.trim().is_empty()).filter_map(|l| serde_json::from_str(l).ok()).collect())
         .unwrap_or_default();
-    let lap = premise::dispute_lap(&rows, text).unwrap_or_else(|| premise::NO_LAP.to_string());
+    let lap = lap.map(str::to_string).or_else(|| premise::dispute_lap(&rows, text)).unwrap_or_else(|| premise::NO_LAP.to_string());
     let at = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
     let row = premise::row(&lap, &up, &note, at);
     if let Err(e) = fs::OpenOptions::new().create(true).append(true).open(&ledger).and_then(|mut f| writeln!(f, "{row}")) {
