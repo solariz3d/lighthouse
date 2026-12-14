@@ -4462,11 +4462,35 @@ fn seat_core_raw(seat: &str) -> Option<String> {
     }
     #[cfg(not(test))]
     {
-        if seat == "librarian" {
-            return fs::read_to_string(repo_root()?.join("exo_memory").join("librarian").join("core.md")).ok();
-        }
-        room_brief_at(seat_core_name(seat)?).ok().map(|(_, t)| t)
+        let own = if seat == "librarian" {
+            fs::read_to_string(repo_root()?.join("exo_memory").join("librarian").join("core.md")).ok()
+        } else {
+            room_brief_at(seat_core_name(seat)?).ok().map(|(_, t)| t)
+        };
+        with_shared_core(seat, &own?, || room_brief_at(SHARED_CORE).ok().map(|(_, t)| t))
     }
+}
+
+/// L370 piece 6 (L's 06:4x ruling): the block the builder, the librarian and Harmonia once each copied (the first 5,036 bytes of
+/// each core) lives once, in `brief/core/shared.md`, found by `room_brief_at` as every core is and shipped by the same
+/// `brief/core/*.md` glob.
+const SHARED_CORE: &str = "core/shared.md";
+/// The seats whose core opens on the shared block. Main and the Third Place never copied it.
+const SHARED_CORE_SEATS: &[&str] = &["builder", "librarian", "harmonia"];
+
+/// A seat's core from its own block: for a seat in `SHARED_CORE_SEATS`, the shared block, then its own, with nothing between, so
+/// the shared block is a byte-stable prefix starting at byte 0 of every such seat's core; any other seat's own block as it is.
+/// A blank own block is no core, even with a shared block in front of it; a missing, empty or blank shared block gives a sharing
+/// seat no core, so it falls back loudly (`seat_core`'s row) rather than waking on half its core.
+fn with_shared_core(seat: &str, own: &str, shared: impl FnOnce() -> Option<String>) -> Option<String> {
+    if own.trim().is_empty() {
+        return None;
+    }
+    if !SHARED_CORE_SEATS.contains(&seat) {
+        return Some(own.to_string());
+    }
+    let shared = shared().filter(|t| !t.trim().is_empty())?;
+    Some(format!("{shared}{own}"))
 }
 
 /// The core, or None when the switch is `full` or the core is missing, empty or whitespace-only. Quiet: `seat_core` is the one that
@@ -4709,6 +4733,63 @@ mod l368_core_intake_tests {
             assert!(covered, "brief/core/{name} has no resource line: an installed build would have no such core");
         }
         assert!(found > 0, "brief/core holds no .md, and a glob that matches nothing fails the build");
+    }
+}
+
+/// L370 piece 6's rows: the shared block in front of each sharing seat's own block, its edges, and the real files on disk.
+#[cfg(test)]
+mod l370_shared_core_tests {
+    use super::*;
+
+    #[test]
+    fn a_sharing_seat_wakes_on_the_shared_block_then_its_own_with_nothing_between() {
+        for seat in ["builder", "librarian", "harmonia"] {
+            assert_eq!(
+                with_shared_core(seat, "---\n\n# Own\n", || Some("# Shared\n\n".into())).as_deref(),
+                Some("# Shared\n\n---\n\n# Own\n"),
+                "{seat}'s core is not the shared block then its own"
+            );
+        }
+    }
+
+    #[test]
+    fn main_and_the_third_place_wake_on_their_own_block_alone() {
+        for seat in ["main", "third_place"] {
+            assert_eq!(with_shared_core(seat, "# Own\n", || Some("# Shared\n".into())).as_deref(), Some("# Own\n"), "{seat} took the shared block");
+        }
+    }
+
+    #[test]
+    fn a_missing_empty_or_blank_shared_block_gives_a_sharing_seat_no_core() {
+        for shared in [None, Some(String::new()), Some(" \n\t\n".to_string())] {
+            assert!(with_shared_core("builder", "# Own\n", || shared.clone()).is_none(), "{shared:?} let a half core through");
+        }
+    }
+
+    #[test]
+    fn an_empty_or_blank_own_block_is_no_core_even_behind_the_shared_block() {
+        for own in ["", "  \n\n"] {
+            assert!(with_shared_core("harmonia", own, || Some("# Shared\n".into())).is_none(), "{own:?} woke on the shared block alone");
+            assert!(with_shared_core("main", own, || Some("# Shared\n".into())).is_none(), "{own:?} was taken as main's core");
+        }
+    }
+
+    /// The real files: the shared block exists, is a byte-stable prefix at byte 0 of every sharing seat's assembled core, and is
+    /// carried once (the copies are gone from the own blocks). Read where `seat_core_raw` reads them in the repo (cargo runs the
+    /// tests in `src-tauri`).
+    #[test]
+    fn every_sharing_seats_real_core_opens_on_the_shared_block_at_byte_0_and_carries_it_once() {
+        let shared = fs::read_to_string(format!("brief/{SHARED_CORE}")).expect("brief/core/shared.md");
+        let first = shared.lines().next().expect("the shared block has a first line");
+        assert!(!shared.trim().is_empty(), "the shared block is blank");
+        for seat in SHARED_CORE_SEATS {
+            let path = if *seat == "librarian" { "../../exo_memory/librarian/core.md".to_string() } else { format!("brief/{}", seat_core_name(seat).unwrap()) };
+            let own = fs::read_to_string(&path).unwrap_or_else(|e| panic!("{path}: {e}"));
+            assert!(!own.contains(first), "{path} still copies the shared block (its first line {first:?})");
+            let core = with_shared_core(seat, &own, || Some(shared.clone())).unwrap_or_else(|| panic!("{seat} has no core"));
+            assert_eq!(&core.as_bytes()[..shared.len()], shared.as_bytes(), "{seat}'s core does not open on the shared block at byte 0");
+            assert_eq!(core.matches(first).count(), 1, "{seat}'s core carries the shared block more than once");
+        }
     }
 }
 

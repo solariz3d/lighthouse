@@ -7,8 +7,11 @@ Each file here is one seat's core, the small intake it wakes on instead of the f
 | `main.md` | the chair (Main) | the chair |
 | `third_place.md` | the Third Place | the Third Place, at his word |
 | `builder.md` | every builder letter | A drafts it; the builders read it |
+| `shared.md` | not a seat: the block the builder, the librarian and Harmonia share | the librarian |
 
 The librarian's core is not here. It is `exo_memory/librarian/core.md`, read from the repo, and the librarian alone writes it.
+
+`shared.md` (L370) is the one copy of the block the builder's, the librarian's and Harmonia's cores open on. `seat_core` puts it in front of each of those seats' own block with nothing between, so it is a byte-stable prefix at byte 0 of all three, and their own files no longer copy it. A missing, empty or whitespace-only `shared.md` gives those three seats no core (the full intake for the builder and the librarian, a refused spawn for Harmonia). The 10 KB limit below is the assembled core's, the shared block included.
 
 A core must:
 - stay under 10 KB;
