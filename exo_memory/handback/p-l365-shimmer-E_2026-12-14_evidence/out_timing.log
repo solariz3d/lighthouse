@@ -1,0 +1,7 @@
+clear 07:14:26Z
+heavy-run: waiting on an exclusive hold by 8bcb0f46 pid 19972 (O L365 day/night: the one timing row (open at noon and midnight vs base; frames across a re-bake), since 2026-12-14T07:05:42.871Z)
+world {"solar":{"rr":16.13,"half":34.13,"cols":20,"fins":52,"helix":7.5,"leaves":117531,"bayVis":[0,0,0,0.65,0.74,0,0]},"n":7,"canvas":[2538,1333]}
+TIME {"mode":"time","n":985,"gpu":{"mean":2.385,"p50":2.355,"p95":2.521},"contexts":8,"errors":["Failed to load resource: the server responded with a status of 404 (Not Found)"]}
+world {"solar":{"rr":16.13,"half":34.13,"cols":20,"fins":52,"helix":7.5,"leaves":117531,"bayVis":[0,0,0,0.65,0.74,0,0]},"n":7,"canvas":[2538,1333]}
+TIME {"mode":"time","n":918,"gpu":{"mean":2.642,"p50":2.539,"p95":2.848},"contexts":8,"errors":["Failed to load resource: the server responded with a status of 404 (Not Found)"]}
+done 07:18:14Z

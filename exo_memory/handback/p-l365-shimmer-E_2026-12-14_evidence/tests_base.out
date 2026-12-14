@@ -1,0 +1,113 @@
+heavy-run: waiting on 8bcb0f46 pid 14740 (O L365 day/night stills (v3), headless, no timing, since 2026-12-14T07:05:04.028Z) — it holds this tree
+heavy-run: waiting on an exclusive hold by 8bcb0f46 pid 19972 (O L365 day/night: the one timing row (open at noon and midnight vs base; frames across a re-bake), since 2026-12-14T07:05:42.871Z)
+[32m✔ row 1: no arrow buttons on Drive, in any session, with the welcome and without (removed at his word, 2026-12-12) [90m(9843.5822ms)[39m[39m
+[32m✔ row 2: the world: → glides for GLIDE's one-slot time, not a cut [90m(11346.3293ms)[39m[39m
+[32m✔ row 3: the world: a second → mid-glide retargets and nothing queues; under reduced motion a key cuts [90m(3857.0773ms)[39m[39m
+[32m✔ row 4: the world: → brings the car standing to the right on screen, ← the one on the left [90m(1759.9782ms)[39m[39m
+[32m✔ a world with no such name is refused at once by WORLD_CONNECT, nothing started, and the element can still connect [90m(1006.6349ms)[39m[39m
+[32m✔ a name on Object.prototype is not a world [90m(12.5518ms)[39m[39m
+[32m✔ og is the world when none is named, and when it is named [90m(3.6645ms)[39m[39m
+[32m✔ the Reflection Point is a world connect accepts (L361) [90m(1.4554ms)[39m[39m
+[32m✔ row 1: the light set is the 2 bars and the 2 blades; the 4 ring quads cast no light [90m(12514.7212ms)[39m[39m
+[31m✖ row 2: the set reaches only the lit slot: its car and its deck, and the floor; every other car, deck and fixture takes the sky alone [90m(2466.3082ms)[39m[39m
+[31m✖ row 3: the set moves with the choice: after a glide only the new car and its deck take it; under reduced motion on the first frame [90m(2162.9716ms)[39m[39m
+[32m✔ row 4: SSR is traced only where the frame mixes it in (the clearcoat's Fresnel): nothing elsewhere, and the turntable top still reflects [90m(2263.0808ms)[39m[39m
+[32m✔ row 1: the World row offers his three in his order; the Showroom is chosen, the Reflection Point can be chosen, the Garage is not built yet and cannot be [90m(1866.5812ms)[39m[39m
+[32m✔ row 2: a switch disposes the world worn first, then creates the chosen one with its id, saved beside fx; and back again [90m(1001.5438ms)[39m[39m
+[32m✔ row 3: the switch's load is not covered over Settings; Drive opened while it runs is covered by the intro until it is done; a load done before Drive is not [90m(8461.1008ms)[39m[39m
+[32m✔ row 4: the open's intro plays over the hub's whole load (on 63535fb it never started: worldEl was not defined) [90m(996.3431ms)[39m[39m
+[32m✔ row 5: a race out: the switch starts nothing while the world is released, and the race's end starts the chosen world [90m(3314.5234ms)[39m[39m
+[31m✖ row 6: a saved world that is not built opens the Showroom; the entry lists the built worlds and refuses another loudly [90m(994.1924ms)[39m[39m
+[32m✔ the world draws no frame between its first one and the moment its load is whole (the rest, the sharp set and the warm), and draws once it is [90m(12683.6354ms)[39m[39m
+[32m✔ after a car change the old slot draws as dark as a slot never lit: no fixture of it is left on (the turntable rim, the floor ring, the pool) [90m(4467.915ms)[39m[39m
+[32m✔ every car change fades the old slot out over LIGHT_OFF, the second and later ones too, not in one frame [90m(2253.6752ms)[39m[39m
+[32m✔ a new choice while the lights are going down or coming up never sends them back up: they go out from where they are [90m(2011.2746ms)[39m[39m
+[34mℹ tests 22[39m
+[34mℹ suites 0[39m
+[34mℹ pass 19[39m
+[34mℹ fail 3[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 27417.779[39m
+
+[31m✖ failing tests:[39m
+
+test at app\test\home-world-light.test.js:116:1
+[31m✖ row 2: the set reaches only the lit slot: its car and its deck, and the floor; every other car, deck and fixture takes the sky alone [90m(2466.3082ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: the floor takes the set as LIT_FLOOR says
+  
+  false !== true
+  
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\e-l365-bench\before\[39mapp\test\home-world-light.test.js:119:10[90m)[39m
+  [90m    at async Test.run (node:internal/test_runner/test:1332:7)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:911:7)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [33mfalse[39m,
+    expected: [33mtrue[39m,
+    operator: [32m'strictEqual'[39m,
+    diff: [32m'simple'[39m
+  }
+
+test at app\test\home-world-light.test.js:126:1
+[31m✖ row 3: the set moves with the choice: after a glide only the new car and its deck take it; under reduced motion on the first frame [90m(2162.9716ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: after the glide
+  [32m+ actual[39m [31m- expected[39m
+  ... Skipped lines
+  
+  [39m  {
+  [39m    cars: [
+  [39m      1
+  [39m    ],
+  [39m    decks: [
+  [34m...[39m
+  [39m    lit: 1,
+  [32m+[39m   others: [
+  [32m+[39m     'MeshBasicNodeMaterial',
+  [32m+[39m     'MeshBasicNodeMaterial',
+  [32m+[39m     'MeshBasicNodeMaterial',
+  [32m+[39m     'MeshBasicNodeMaterial',
+  [32m+[39m     'MeshBasicNodeMaterial',
+  [32m+[39m     'MeshBasicNodeMaterial',
+  [32m+[39m     'MeshBasicNodeMaterial',
+  [32m+[39m     'MeshBasicNodeMaterial',
+  [32m+[39m     'MeshBasicNodeMaterial',
+  [32m+[39m     'MeshBasicNodeMaterial',
+  [32m+[39m     'MeshBasicNodeMaterial'
+  [32m+[39m   ]
+  [31m-[39m   others: []
+  [39m  }
+  
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\e-l365-bench\before\[39mapp\test\home-world-light.test.js:133:10[90m)[39m
+  [90m    at async Test.run (node:internal/test_runner/test:1332:7)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:911:7)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: { lit: [33m1[39m, decks: [ [33m1[39m ], cars: [ [33m1[39m ], others: [ [32m'MeshBasicNodeMaterial'[39m, [32m'MeshBasicNodeMaterial'[39m, [32m'MeshBasicNodeMaterial'[39m, [32m'MeshBasicNodeMaterial'[39m, [32m'MeshBasicNodeMaterial'[39m, [32m'MeshBasicNodeMaterial'[39m, [32m'MeshBasicNodeMaterial'[39m, [32m'MeshBasicNodeMaterial'[39m, [32m'MeshBasicNodeMaterial'[39m, [32m'MeshBasicNodeMaterial'[39m, [32m'MeshBasicNodeMaterial'[39m ] },
+    expected: { lit: [33m1[39m, decks: [ [33m1[39m ], cars: [ [33m1[39m ], others: [] },
+    operator: [32m'deepStrictEqual'[39m,
+    diff: [32m'simple'[39m
+  }
+
+test at app\test\home-world-pick.test.js:159:1
+[31m✖ row 6: a saved world that is not built opens the Showroom; the entry lists the built worlds and refuses another loudly [90m(994.1924ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  [32m+ actual[39m [31m- expected[39m
+  
+  [39m  [
+  [39m    'og',
+  [39m    'reflection',
+  [32m+[39m   'solar_carpark'
+  [39m  ]
+  
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\e-l365-bench\before\[39mapp\test\home-world-pick.test.js:164:10[90m)[39m
+  [90m    at async Test.run (node:internal/test_runner/test:1332:7)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:911:7)[39m {
+    generatedMessage: [33mtrue[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [ [32m'og'[39m, [32m'reflection'[39m, [32m'solar_carpark'[39m ],
+    expected: [ [32m'og'[39m, [32m'reflection'[39m ],
+    operator: [32m'deepStrictEqual'[39m,
+    diff: [32m'simple'[39m
+  }
