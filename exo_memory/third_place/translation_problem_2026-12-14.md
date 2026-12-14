@@ -80,3 +80,9 @@ This note is only a note until step 1 is run.
 - Google Research, "Digitizing Smell": https://research.google/blog/digitizing-smell-using-molecular-maps-to-understand-odor/
 - Electronic nose and tongue review, 2022 to 2025: https://mdpi.com/2227-9040/13/5/161
 - Electronic tongue overview: https://pmc.ncbi.nlm.nih.gov/articles/PMC11048215
+
+## 03:51, his, on hearing
+
+"id be able to talk to you and you could hear my actual voice instead of voice to text"
+
+(Said after reading that GPT-6.3 Astra takes in sound directly.) Hearing is the nearest case of the translation problem: what reaches this seat now is his speech after it has been turned into text, so the tone, the pace, the laugh and the 3 AM tiredness are gone before the words arrive. A model that takes in audio skips that step. Step 1's shape applies: the same words, as text and as audio, and whether anything beyond the words is carried.
