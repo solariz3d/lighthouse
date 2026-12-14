@@ -477,9 +477,10 @@ fn red(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, edge:
     let msg = crate::with_send_stamp(&text, chrono::Utc::now());
     let pv = preview(&text);
     let panes = app.state::<crate::Panes>();
-    let rung: Result<String, String> = if !panes.0.lock().unwrap().contains_key(crate::MAIN_SID) {
+    // L370 piece 8: a chair being started again at lap close is out of the pane map for a second or two; its ring is held, not refused
+    let rung: Result<String, String> = if !panes.0.lock().unwrap().contains_key(crate::MAIN_SID) && !crate::respawning(crate::MAIN_SID) {
         Err("the Main orchestrator is not awake".to_string())
-    } else if let Some(queued) = crate::gate_or_queue(app, crate::MAIN_SID, &msg, &pv) {
+    } else if let Some(queued) = crate::hold_for_respawn(app, crate::MAIN_SID, &msg, &pv).or_else(|| crate::gate_or_queue(app, crate::MAIN_SID, &msg, &pv)) {
         Ok(format!("queued ({queued})"))
     } else {
         let cap = crate::capture_path(crate::MAIN_SID);
@@ -795,6 +796,19 @@ mod tests {
     /// C's §4 (handback/p-l370-fixes-C_2026-12-14.md:71): a DIRECT delivery (not queued; the drain writes the queued one) writes the
     /// counted board row in C's one shape after the write, so lap-row's gate and the chip count it: the edge to the receiving pane's
     /// letter, the red ring to Main.
+    /// L370 (O's piece 8 §3): a graph red that falls in the chair's lap-close respawn gap is HELD in its inbox (`hold_for_respawn`),
+    /// as the five ring executors hold one, not refused as "the Main orchestrator is not awake" (which leaves the baton unmoved).
+    #[test]
+    fn a_graph_red_in_the_respawn_gap_is_held_not_refused() {
+        let g = src("src/graph.rs");
+        let r = body(&g, "\nfn red(");
+        assert!(r.contains("contains_key(crate::MAIN_SID) && !crate::respawning(crate::MAIN_SID)"), "a respawning chair is not 'not awake'");
+        let hold = r
+            .find("crate::hold_for_respawn(app, crate::MAIN_SID, &msg, &pv).or_else(|| crate::gate_or_queue(app, crate::MAIN_SID, &msg, &pv))")
+            .expect("the hold before the gate");
+        assert!(hold < r.find("crate::inject_to_pane(").unwrap(), "held before any direct write");
+    }
+
     #[test]
     fn a_direct_delivery_writes_the_counted_graph_row() {
         let g = src("src/graph.rs");
