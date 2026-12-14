@@ -1,0 +1,77 @@
+{
+ "label": "v2",
+ "tree": "C:/consonance-scratch/c-l365",
+ "shots": [
+  "1_hub",
+  "2_glide_mid",
+  "2b_bay",
+  "3_wide",
+  "4_close",
+  "5_ramp_from_ring",
+  "6_ramp_lane",
+  "7_well"
+ ],
+ "open": {
+  "n": 7,
+  "ringR": 21.75,
+  "chosen": 5,
+  "info": {
+   "rr": 21.75,
+   "half": 39.75,
+   "cols": 27,
+   "fins": 60,
+   "helix": 13.75,
+   "ramp": {
+    "rc": 11.2,
+    "rin": 8.9,
+    "rout": 13.5,
+    "lane": 4.6,
+    "grade": 11.76,
+    "gradeIn": 14.79,
+    "gradeTrans": 5.88,
+    "transM": 3.96,
+    "risePerTurn": 7.85,
+    "turns": 2
+   },
+   "planters": 24,
+   "leaves": 171214
+  },
+  "steps": [
+   [
+    "scan",
+    0
+   ],
+   [
+    "looks",
+    4
+   ],
+   [
+    "renderer.init",
+    223
+   ],
+   [
+    "look hub",
+    9
+   ],
+   [
+    "cars (5 first)",
+    7970
+   ],
+   [
+    "compile",
+    3149
+   ],
+   [
+    "first frame",
+    147
+   ]
+  ]
+ },
+ "glide": {
+  "to": 6,
+  "frames": 64
+ },
+ "errs": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ]
+}

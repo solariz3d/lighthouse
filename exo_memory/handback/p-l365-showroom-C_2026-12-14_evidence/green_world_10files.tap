@@ -1,0 +1,526 @@
+TAP version 13
+# Subtest: row 1: no arrow buttons on Drive, in any session, with the welcome and without (removed at his word, 2026-12-12)
+ok 1 - row 1: no arrow buttons on Drive, in any session, with the welcome and without (removed at his word, 2026-12-12)
+  ---
+  duration_ms: 9660.8368
+  type: 'test'
+  ...
+# Subtest: row 2: the world: → glides for GLIDE's one-slot time, not a cut
+ok 2 - row 2: the world: → glides for GLIDE's one-slot time, not a cut
+  ---
+  duration_ms: 17069.4263
+  type: 'test'
+  ...
+# Subtest: row 3: the world: a second → mid-glide retargets and nothing queues; under reduced motion a key cuts
+ok 3 - row 3: the world: a second → mid-glide retargets and nothing queues; under reduced motion a key cuts
+  ---
+  duration_ms: 4350.4743
+  type: 'test'
+  ...
+# Subtest: row 4: the world: → brings the car standing to the right on screen, ← the one on the left
+ok 4 - row 4: the world: → brings the car standing to the right on screen, ← the one on the left
+  ---
+  duration_ms: 2206.8758
+  type: 'test'
+  ...
+# Subtest: a world with no such name is refused at once by WORLD_CONNECT, nothing started, and the element can still connect
+ok 5 - a world with no such name is refused at once by WORLD_CONNECT, nothing started, and the element can still connect
+  ---
+  duration_ms: 838.8784
+  type: 'test'
+  ...
+# Subtest: a name on Object.prototype is not a world
+ok 6 - a name on Object.prototype is not a world
+  ---
+  duration_ms: 5.5908
+  type: 'test'
+  ...
+# Subtest: og is the world when none is named, and when it is named
+ok 7 - og is the world when none is named, and when it is named
+  ---
+  duration_ms: 3.2038
+  type: 'test'
+  ...
+# Subtest: the Reflection Point is a world connect accepts (L361)
+ok 8 - the Reflection Point is a world connect accepts (L361)
+  ---
+  duration_ms: 1.2454
+  type: 'test'
+  ...
+# Subtest: row 1: the light set is the 2 bars and the 2 blades; the 4 ring quads cast no light
+ok 9 - row 1: the light set is the 2 bars and the 2 blades; the 4 ring quads cast no light
+  ---
+  duration_ms: 15683.8145
+  type: 'test'
+  ...
+# Subtest: row 2: the set reaches only the lit slot: its car and its deck, and the floor; every other car, deck and fixture takes the sky alone
+ok 10 - row 2: the set reaches only the lit slot: its car and its deck, and the floor; every other car, deck and fixture takes the sky alone
+  ---
+  duration_ms: 2268.1285
+  type: 'test'
+  ...
+# Subtest: row 3: the set moves with the choice: after a glide only the new car and its deck take it; under reduced motion on the first frame
+ok 11 - row 3: the set moves with the choice: after a glide only the new car and its deck take it; under reduced motion on the first frame
+  ---
+  duration_ms: 4648.1467
+  type: 'test'
+  ...
+# Subtest: row 4: SSR is traced only where the frame mixes it in (the clearcoat's Fresnel): nothing elsewhere, and the turntable top still reflects
+ok 12 - row 4: SSR is traced only where the frame mixes it in (the clearcoat's Fresnel): nothing elsewhere, and the turntable top still reflects
+  ---
+  duration_ms: 2505.6696
+  type: 'test'
+  ...
+# Subtest: the tabs: the world shows on Drive and is told it does not under Media and Settings, and shows again back on Drive
+ok 13 - the tabs: the world shows on Drive and is told it does not under Media and Settings, and shows again back on Drive
+  ---
+  duration_ms: 1483.8112
+  type: 'test'
+  ...
+# Subtest: the hub opened on another tab tells the world at once that it does not show
+ok 14 - the hub opened on another tab tells the world at once that it does not show
+  ---
+  duration_ms: 1128.2775
+  type: 'test'
+  ...
+# Subtest: the Textures mode: entering it tells the world it does not show (the tab under it is still Drive), and ‹ HUB back shows it
+ok 15 - the Textures mode: entering it tells the world it does not show (the tab under it is still Drive), and ‹ HUB back shows it
+  ---
+  duration_ms: 1115.8372
+  type: 'test'
+  ...
+# Subtest: row 1: the World row offers his three in his order; the Showroom is chosen, the Reflection Point can be chosen, the Garage is not built yet and cannot be
+ok 16 - row 1: the World row offers his three in his order; the Showroom is chosen, the Reflection Point can be chosen, the Garage is not built yet and cannot be
+  ---
+  duration_ms: 1508.3245
+  type: 'test'
+  ...
+# Subtest: row 2: a switch disposes the world worn first, then creates the chosen one with its id, saved beside fx; and back again
+ok 17 - row 2: a switch disposes the world worn first, then creates the chosen one with its id, saved beside fx; and back again
+  ---
+  duration_ms: 1048.6681
+  type: 'test'
+  ...
+# Subtest: row 3: the switch's load is not covered over Settings; Drive opened while it runs is covered by the intro until it is done; a load done before Drive is not
+ok 18 - row 3: the switch's load is not covered over Settings; Drive opened while it runs is covered by the intro until it is done; a load done before Drive is not
+  ---
+  duration_ms: 8500.8136
+  type: 'test'
+  ...
+# Subtest: row 4: the open's intro plays over the hub's whole load (on 63535fb it never started: worldEl was not defined)
+ok 19 - row 4: the open's intro plays over the hub's whole load (on 63535fb it never started: worldEl was not defined)
+  ---
+  duration_ms: 1001.1979
+  type: 'test'
+  ...
+# Subtest: row 5: a race out: the switch starts nothing while the world is released, and the race's end starts the chosen world
+ok 20 - row 5: a race out: the switch starts nothing while the world is released, and the race's end starts the chosen world
+  ---
+  duration_ms: 3332.1206
+  type: 'test'
+  ...
+# Subtest: row 6: a saved world that is not built opens the Showroom; the entry lists the built worlds and refuses another loudly
+ok 21 - row 6: a saved world that is not built opens the Showroom; the entry lists the built worlds and refuses another loudly
+  ---
+  duration_ms: 996.1838
+  type: 'test'
+  ...
+# Subtest: the world draws no frame between its first one and the moment its load is whole (the rest, the sharp set and the warm), and draws once it is
+ok 22 - the world draws no frame between its first one and the moment its load is whole (the rest, the sharp set and the warm), and draws once it is
+  ---
+  duration_ms: 17120.733
+  type: 'test'
+  ...
+# Subtest: after a car change the old slot draws as dark as a slot never lit: no fixture of it is left on (the turntable rim, the floor ring, the pool)
+ok 23 - after a car change the old slot draws as dark as a slot never lit: no fixture of it is left on (the turntable rim, the floor ring, the pool)
+  ---
+  duration_ms: 4379.5208
+  type: 'test'
+  ...
+# Subtest: every car change fades the old slot out over LIGHT_OFF, the second and later ones too, not in one frame
+ok 24 - every car change fades the old slot out over LIGHT_OFF, the second and later ones too, not in one frame
+  ---
+  duration_ms: 4510.7069
+  type: 'test'
+  ...
+# Subtest: a new choice while the lights are going down or coming up never sends them back up: they go out from where they are
+ok 25 - a new choice while the lights are going down or coming up never sends them back up: they go out from where they are
+  ---
+  duration_ms: 2273.0338
+  type: 'test'
+  ...
+# Subtest: a single rear turbine gives one plume per nozzle, each pointed along the car's -Z
+ok 26 - a single rear turbine gives one plume per nozzle, each pointed along the car's -Z
+  ---
+  duration_ms: 2.9419
+  type: 'test'
+  ...
+# Subtest: a dual car gives a plume at each of its left and right nozzles
+ok 27 - a dual car gives a plume at each of its left and right nozzles
+  ---
+  duration_ms: 0.879
+  type: 'test'
+  ...
+# Subtest: a turbine's own direction points its group's plumes, normalised; a group with no turbine of its name points -Z
+ok 28 - a turbine's own direction points its group's plumes, normalised; a group with no turbine of its name points -Z
+  ---
+  duration_ms: 0.2108
+  type: 'test'
+  ...
+# Subtest: a car whose exhaust groups are empty falls back to a plume at each turbine's position
+ok 29 - a car whose exhaust groups are empty falls back to a plume at each turbine's position
+  ---
+  duration_ms: 0.1191
+  type: 'test'
+  ...
+# Subtest: a file with no turbines and no exhausts has no plumes, and empty or missing text is refused
+ok 30 - a file with no turbines and no exhausts has no plumes, and empty or missing text is refused
+  ---
+  duration_ms: 0.3518
+  type: 'test'
+  ...
+# Subtest: the reader keeps negative numbers, exponents, comments and strings with braces, and skips what it does not know
+ok 31 - the reader keeps negative numbers, exponents, comments and strings with braces, and skips what it does not know
+  ---
+  duration_ms: 0.7431
+  type: 'test'
+  ...
+# Subtest: the flame block gives the look: its colours times the blackbody at its temperature, its size against Black Box's, its heat rising
+ok 32 - the flame block gives the look: its colours times the blackbody at its temperature, its size against Black Box's, its heat rising
+  ---
+  duration_ms: 0.7596
+  type: 'test'
+  ...
+# Subtest: a white flame burns orange on a cool engine and blue-white on a hot one, and cools toward the tip
+ok 33 - a white flame burns orange on a cool engine and blue-white on a hot one, and cools toward the tip
+  ---
+  duration_ms: 0.1436
+  type: 'test'
+  ...
+# Subtest: the blackbody runs red to white to blue, brightest channel 1, and holds at the ends of its range
+ok 34 - the blackbody runs red to white to blue, brightest channel 1, and holds at the ends of its range
+  ---
+  duration_ms: 0.1278
+  type: 'test'
+  ...
+# Subtest: a car with no flame block gets the default blue look, never nothing
+ok 35 - a car with no flame block gets the default blue look, never nothing
+  ---
+  duration_ms: 0.1289
+  type: 'test'
+  ...
+# Subtest: idle is slightly on, and a turn never boosts
+ok 36 - idle is slightly on, and a turn never boosts
+  ---
+  duration_ms: 0.4988
+  type: 'test'
+  ...
+# Subtest: a straight boosts once it has held for straightS: up to full over the ramp, held, then back to idle
+ok 37 - a straight boosts once it has held for straightS: up to full over the ramp, held, then back to idle
+  ---
+  duration_ms: 0.3074
+  type: 'test'
+  ...
+# Subtest: the ramp rises without a step: no frame jumps more than a smooth ramp allows
+ok 38 - the ramp rises without a step: no frame jumps more than a smooth ramp allows
+  ---
+  duration_ms: 0.1794
+  type: 'test'
+  ...
+# Subtest: one draw per straight: a straight that lost its draw does not boost however long it lasts, and the next straight draws again
+ok 39 - one draw per straight: a straight that lost its draw does not boost however long it lasts, and the next straight draws again
+  ---
+  duration_ms: 0.179
+  type: 'test'
+  ...
+# Subtest: the boost is random over many straights: some fire and some do not, at about the chance
+ok 40 - the boost is random over many straights: some fire and some do not, at about the chance
+  ---
+  duration_ms: 2.2265
+  type: 'test'
+  ...
+# Subtest: a turn during a boost ends it: it falls back to idle
+ok 41 - a turn during a boost ends it: it falls back to idle
+  ---
+  duration_ms: 0.1423
+  type: 'test'
+  ...
+# Subtest: a zero or bad frame time changes nothing, and createBoost refuses no rnd
+ok 42 - a zero or bad frame time changes nothing, and createBoost refuses no rnd
+  ---
+  duration_ms: 0.4828
+  type: 'test'
+  ...
+# Subtest: force boosts at once from idle, for the proof's strip
+ok 43 - force boosts at once from idle, for the proof's strip
+  ---
+  duration_ms: 0.1931
+  type: 'test'
+  ...
+# Subtest: outletsOf: one nozzle a funnel, at its wide mouth, firing up and bent back by OUTLET_BACK
+ok 44 - outletsOf: one nozzle a funnel, at its wide mouth, firing up and bent back by OUTLET_BACK
+  ---
+  duration_ms: 1.2571
+  type: 'test'
+  ...
+# Subtest: outletsOf: each separate piece is one outlet, sorted by x then z; a run picks only its own triangles
+ok 45 - outletsOf: each separate piece is one outlet, sorted by x then z; a run picks only its own triangles
+  ---
+  duration_ms: 1.8162
+  type: 'test'
+  ...
+# Subtest: outletsOf: a closed shape has no mouth, and nothing or a bad run gives none
+ok 46 - outletsOf: a closed shape has no mouth, and nothing or a bad run gives none
+  ---
+  duration_ms: 0.1781
+  type: 'test'
+  ...
+# Subtest: readCoords: the turbine glow mesh is read by its name, and is null when absent
+ok 47 - readCoords: the turbine glow mesh is read by its name, and is null when absent
+  ---
+  duration_ms: 0.0686
+  type: 'test'
+  ...
+# Subtest: a one-pixel drag moves the drawn angle by less than the full step in its first frame, and reaches it within 0.2 s
+ok 48 - a one-pixel drag moves the drawn angle by less than the full step in its first frame, and reaches it within 0.2 s
+  ---
+  duration_ms: 0.7786
+  type: 'test'
+  ...
+# Subtest: the drag is not laggy: half the step is drawn within 40 ms (TAU_DRAG)
+ok 49 - the drag is not laggy: half the step is drawn within 40 ms (TAU_DRAG)
+  ---
+  duration_ms: 0.1138
+  type: 'test'
+  ...
+# Subtest: the step does not depend on the frame rate: 60 and 144 Hz reach the same angle at the same time
+ok 50 - the step does not depend on the frame rate: 60 and 144 Hz reach the same angle at the same time
+  ---
+  duration_ms: 0.1017
+  type: 'test'
+  ...
+# Subtest: a release flings from the drawn angle: the next frame continues from where the car is drawn, at the drag's speed
+ok 51 - a release flings from the drawn angle: the next frame continues from where the car is drawn, at the drag's speed
+  ---
+  duration_ms: 1.2087
+  type: 'test'
+  ...
+# Subtest: a release after the mouse held still 60 ms or more goes back to the slow turn
+ok 52 - a release after the mouse held still 60 ms or more goes back to the slow turn
+  ---
+  duration_ms: 0.1384
+  type: 'test'
+  ...
+# Subtest: under reduced motion the drawn angle is the target at once, and the slow turn is still
+ok 53 - under reduced motion the drawn angle is the target at once, and the slow turn is still
+  ---
+  duration_ms: 0.4775
+  type: 'test'
+  ...
+# Subtest: with no drag the car turns slowly at BASE, and a move with no drag changes nothing
+ok 54 - with no drag the car turns slowly at BASE, and a move with no drag changes nothing
+  ---
+  duration_ms: 0.1577
+  type: 'test'
+  ...
+# Subtest: another car chosen mid-drag: the drag carries on from that car's own angle, never jumping it to the old car's target
+ok 55 - another car chosen mid-drag: the drag carries on from that car's own angle, never jumping it to the old car's target
+  ---
+  duration_ms: 0.6275
+  type: 'test'
+  ...
+# Subtest: the refusals name what is wrong
+ok 56 - the refusals name what is wrong
+  ---
+  duration_ms: 0.4267
+  type: 'test'
+  ...
+# Subtest: baseAt sets the slow turn: with no drag the car turns at baseAt(now), eases between rates, and can go straight or the other way (his 18:17)
+ok 57 - baseAt sets the slow turn: with no drag the car turns at baseAt(now), eases between rates, and can go straight or the other way (his 18:17)
+  ---
+  duration_ms: 0.3448
+  type: 'test'
+  ...
+# Subtest: baseAt must be a function, and a non-finite rate from it is refused
+ok 58 - baseAt must be a function, and a non-finite rate from it is refused
+  ---
+  duration_ms: 0.1271
+  type: 'test'
+  ...
+# (node:9228) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/c-l365/app/home/world/themes/wheelsteer.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\C:\\consonance-scratch\\c-l365\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: pure travel: all four wheels point down the travel, whatever the lag, either side the nose is on
+ok 59 - pure travel: all four wheels point down the travel, whatever the lag, either side the nose is on
+  ---
+  duration_ms: 3.7613
+  type: 'test'
+  ...
+# Subtest: pure spin: each wheel is tangent to its own circle about the turn's centre, and front and rear point different ways
+ok 60 - pure spin: each wheel is tangent to its own circle about the turn's centre, and front and rear point different ways
+  ---
+  duration_ms: 0.4353
+  type: 'test'
+  ...
+# Subtest: the drift: travel and spin together give each wheel its own angle between the two
+ok 61 - the drift: travel and spin together give each wheel its own angle between the two
+  ---
+  duration_ms: 0.3352
+  type: 'test'
+  ...
+# Subtest: the servo: a wheel turns at most 200 degrees a second, the short way round, and stays in [-pi, pi)
+ok 62 - the servo: a wheel turns at most 200 degrees a second, the short way round, and stays in [-pi, pi)
+  ---
+  duration_ms: 0.3205
+  type: 'test'
+  ...
+# Subtest: below the hold speed a wheel keeps the angle it had; with none yet it has none
+ok 63 - below the hold speed a wheel keeps the angle it had; with none yet it has none
+  ---
+  duration_ms: 0.9357
+  type: 'test'
+  ...
+# Subtest: a value that is not a number is refused loudly, not turned into an angle
+ok 64 - a value that is not a number is refused loudly, not turned into an angle
+  ---
+  duration_ms: 0.5354
+  type: 'test'
+  ...
+# Subtest: slip: a wheel's own steer off the car's line, either side and either way along it, and none with no angle yet
+ok 65 - slip: a wheel's own steer off the car's line, either side and either way along it, and none with no angle yet
+  ---
+  duration_ms: 0.3035
+  type: 'test'
+  ...
+# Subtest: smoke: a wheel rolling true makes a little, more the more it slides, and no more than all
+ok 66 - smoke: a wheel rolling true makes a little, more the more it slides, and no more than all
+  ---
+  duration_ms: 0.2796
+  type: 'test'
+  ...
+# Subtest: CONTROL: world-dds.test.js passes against an unmutated copy of ddstex.js
+ok 67 - CONTROL: world-dds.test.js passes against an unmutated copy of ddstex.js
+  ---
+  duration_ms: 131.6721
+  type: 'test'
+  ...
+# Subtest: CONTROL: world-cache.test.js passes against an unmutated copy of carcache.js
+ok 68 - CONTROL: world-cache.test.js passes against an unmutated copy of carcache.js
+  ---
+  duration_ms: 129.2204
+  type: 'test'
+  ...
+# Subtest: CONTROL: world-kn5.test.js passes against an unmutated copy of kn5car.js
+ok 69 - CONTROL: world-kn5.test.js passes against an unmutated copy of kn5car.js
+  ---
+  duration_ms: 161.4933
+  type: 'test'
+  ...
+# Subtest: mutant D1 DXT5 read as BC2: applied, and CAUGHT
+ok 70 - mutant D1 DXT5 read as BC2: applied, and CAUGHT
+  ---
+  duration_ms: 159.9642
+  type: 'test'
+  ...
+# D1 DXT5 read as BC2: caught by DXT3 and DXT5 are BC2 and BC3, 16 bytes a block
+# Subtest: mutant D2 a short level 0 kept, not refused: applied, and CAUGHT
+ok 71 - mutant D2 a short level 0 kept, not refused: applied, and CAUGHT
+  ---
+  duration_ms: 153.03
+  type: 'test'
+  ...
+# D2 a short level 0 kept, not refused: caught by a short file, a missing magic and an unknown format are refused by name | a DX10 file the world cannot show is refused by name: another format, a cube, an
+# Subtest: mutant D3 whole-byte masks: red and blue swapped: applied, and CAUGHT
+ok 72 - mutant D3 whole-byte masks: red and blue swapped: applied, and CAUGHT
+  ---
+  duration_ms: 158.4397
+  type: 'test'
+  ...
+# D3 whole-byte masks: red and blue swapped: caught by an uncompressed 32-bit DDS (the builder's own writer) is read back texel for tex | a 24-bit DDS is read through its masks with alpha 255 | 32-bit DDS in each byte order, with and without alpha, read as RGBA8; a mask tha | a large uncompressed level reads the same texels whichever byte order it is stor | a DX10 8-bit RGBA or BGRA file is read to RGBA8 in its own byte order; BGRX gets
+# Subtest: mutant D4 general masks: no scaling to 0..255: applied, and CAUGHT
+ok 73 - mutant D4 general masks: no scaling to 0..255: applied, and CAUGHT
+  ---
+  duration_ms: 162.8485
+  type: 'test'
+  ...
+# D4 general masks: no scaling to 0..255: caught by 32-bit DDS in each byte order, with and without alpha, read as RGBA8; a mask tha
+# Subtest: mutant D5 BC1 always four opaque colours: applied, and CAUGHT
+ok 74 - mutant D5 BC1 always four opaque colours: applied, and CAUGHT
+  ---
+  duration_ms: 172.7983
+  type: 'test'
+  ...
+# D5 BC1 always four opaque colours: caught by BC1 with colour 0 not above colour 1 has a transparent black fourth colour
+# Subtest: mutant D6 a size not whole blocks uploaded compressed: applied, and CAUGHT
+ok 75 - mutant D6 a size not whole blocks uploaded compressed: applied, and CAUGHT
+  ---
+  duration_ms: 185.4824
+  type: 'test'
+  ...
+# D6 a size not whole blocks uploaded compressed: caught by a BC texture whose sides are not whole blocks is decoded, never uploaded compres | BC7 where it cannot go compressed (no BC on the adapter, or not whole blocks) is
+# Subtest: mutant D7 BC uploaded where the adapter has none: applied, and CAUGHT
+ok 76 - mutant D7 BC uploaded where the adapter has none: applied, and CAUGHT
+  ---
+  duration_ms: 151.0049
+  type: 'test'
+  ...
+# D7 BC uploaded where the adapter has none: caught by the plan keeps BC compressed where the adapter has BC, and decodes level 0 where | BC7 where it cannot go compressed (no BC on the adapter, or not whole blocks) is
+# Subtest: mutant C1 a read under a folder since left is kept: applied, and CAUGHT
+ok 77 - mutant C1 a read under a folder since left is kept: applied, and CAUGHT
+  ---
+  duration_ms: 148.0951
+  type: 'test'
+  ...
+# C1 a read under a folder since left is kept: caught by a read still in flight when the folder changes reaches its asker but is never ke
+# Subtest: mutant C2 a failed read stays in flight: applied, and CAUGHT
+ok 78 - mutant C2 a failed read stays in flight: applied, and CAUGHT
+  ---
+  duration_ms: 136.1924
+  type: 'test'
+  ...
+# C2 a failed read stays in flight: caught by a failed read reaches every asker and is not kept: the next ask reads again
+# Subtest: mutant C3 an ask already in flight read again: applied, and CAUGHT
+ok 79 - mutant C3 an ask already in flight read again: applied, and CAUGHT
+  ---
+  duration_ms: 60014.7215
+  type: 'test'
+  ...
+# C3 an ask already in flight read again: caught by two asks for one car share one read, in flight and after | a skin is kept per car and skin, apart from the car
+# Subtest: mutant C4 a new root keeps the old cars: applied, and CAUGHT
+ok 80 - mutant C4 a new root keeps the old cars: applied, and CAUGHT
+  ---
+  duration_ms: 129.2043
+  type: 'test'
+  ...
+# C4 a new root keeps the old cars: caught by a new AC folder drops everything kept, each value once through onDrop
+# Subtest: mutant K1 a skin file matched without its case folded: applied, and CAUGHT
+ok 81 - mutant K1 a skin file matched without its case folded: applied, and CAUGHT
+  ---
+  duration_ms: 139.5059
+  type: 'test'
+  ...
+# K1 a skin file matched without its case folded: caught by a skin picture replaces the kn5 texture of the same name, whatever its case, and
+# Subtest: mutant K2 merged indices not moved past the vertices before: applied, and CAUGHT
+ok 82 - mutant K2 merged indices not moved past the vertices before: applied, and CAUGHT
+  ---
+  duration_ms: 154.4564
+  type: 'test'
+  ...
+# K2 merged indices not moved past the vertices before: caught by meshes of one material become one, each one's indices moved past the vertices be
+# Subtest: mutant K3 a hidden mesh merged and counted in the bounds: applied, and CAUGHT
+ok 83 - mutant K3 a hidden mesh merged and counted in the bounds: applied, and CAUGHT
+  ---
+  duration_ms: 138.4648
+  type: 'test'
+  ...
+# K3 a hidden mesh merged and counted in the bounds: caught by meshes of one material become one, each one's indices moved past the vertices be | a car with no shown mesh merges to nothing, with no bounds
+1..83
+# tests 83
+# suites 0
+# pass 83
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 174043.1005
