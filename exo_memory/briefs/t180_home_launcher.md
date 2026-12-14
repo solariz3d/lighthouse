@@ -605,3 +605,4 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - 23:02 (D), his: "but dont start more work". State: the car park plan is written and NOT routed; no pane was rung.
 - 23:11 (D), his, on the car park test build: "i love it, i wonder, could there be like, TEST DRIVE UNLIMITED camera angles that take over and show the whole car park when idle? like a dozen different angles". State: added to the car park plan as part 5 (idle cameras), not routed (his 23:02 hold; built on L when he says go).
 - 23:11 (D), his, continuing: "that cycle through" (the idle angles cycle, as part 5 has it).
+- 23:13 (D), his: "before maybe research good angles before building, then save it for L". State: a researcher is running now; its report goes to exo_memory/research/ and part 5 of the car park plan will cite it; the build waits for L.
