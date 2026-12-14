@@ -18,6 +18,9 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const crypto = require('crypto');   // L363 part A: the store's sha256 (a Node built-in)
+const zlib = require('zlib');   // L363 part D: a seal's text results (a Node built-in)
+const { pipeline } = require('stream/promises');
+const { spawnSync } = require('child_process');   // part D: git, to refuse an unpushed or dirty checkout
 
 // The folder name a machine's scratch_dir conventionally ends in (G:consonance-scratch here). Exported as before; it no longer picks a drive (D454).
 const DEFAULT_DRIVE_DIR = 'consonance-scratch';
@@ -366,13 +369,13 @@ function snapshot(srcDir, destDir, opts = {}) {
   if (present(d) && (!fs.statSync(d).isDirectory() || fs.readdirSync(d).length)) throw new Error('scratch: ' + d + ' is not empty; a snapshot goes into a new folder');
   const held = heldAtOrAbove(d);
   if (held) throw new Error('scratch: ' + d + ' is in a held folder (' + held.why + '); nothing is placed in a held folder');
-  const files = [], stack = [''];
+  const files = [], dirs = [], stack = [''];
   while (stack.length) {   // the whole walk first, so a link refuses before anything is written
     const rel = stack.pop();
     for (const e of fs.readdirSync(path.join(s, rel), { withFileTypes: true })) {
       const r = rel ? rel + '/' + e.name : e.name;
       if (e.isSymbolicLink()) throw new Error('scratch: ' + path.join(s, r) + ' is a link; a snapshot does not follow a link out of the folder, and nothing was written');
-      if (e.isDirectory()) stack.push(r);
+      if (e.isDirectory()) { dirs.push(r); stack.push(r); }
       else if (e.isFile()) files.push(r);
       else throw new Error('scratch: ' + path.join(s, r) + ' is neither a file nor a folder; nothing was written');
     }
@@ -382,13 +385,304 @@ function snapshot(srcDir, destDir, opts = {}) {
   const list = [], seen = new Set(); let bytes = 0, newBlobs = 0, newBytes = 0;
   for (const r of files) {
     const res = place(path.join(s, ...r.split('/')), path.join(d, ...r.split('/')), { root: opts.root, dry: opts.dry, record: false, now: opts.now });
-    list.push({ path: r, bytes: res.bytes, sha256: res.sha256 }); bytes += res.bytes;
+    list.push({ path: r, bytes: res.bytes, sha256: res.sha256, mtimeMs: Math.trunc(fs.statSync(path.join(s, ...r.split('/'))).mtimeMs) }); bytes += res.bytes;   // mtimeMs: part D's SAME check
     if ((res.how === 'stored' || res.how === 'would store') && !seen.has(res.sha256)) { newBlobs++; newBytes += res.bytes; }
     seen.add(res.sha256);
   }
-  if (!opts.dry) fs.writeFileSync(path.join(d, 'SNAPSHOT.json'), JSON.stringify({ schema: 1, source: s, taken: iso(opts.now), count: list.length, bytes, files: list }, null, 1) + '\n');
+  if (!opts.dry) fs.writeFileSync(path.join(d, 'SNAPSHOT.json'), JSON.stringify({ schema: 1, source: s, taken: iso(opts.now), count: list.length, bytes, files: list, dirs: dirs.sort() }, null, 1) + '\n');
   return { dir: d, count: list.length, bytes, newBlobs, newBytes, dry: !!opts.dry };
 }
+
+// ── L363 PART D: SEALING A LAP, AND UNSEALING IT (plan_sealed_scratch_2026-12-13.md §3 D, §5) ──────────────────────────────────────────
+// seal(<lap folder>) is run by the seat that ran the lap, as part of handing back. It writes <seal root>\<lap folder name>\ and then removes the
+// working folder. The seal root is <archive_dir>\laps (archive_dir in ~/.consonance.json, or CONSONANCE_ARCHIVE; the plan and the chair 02:58Z),
+// or --seal-root; with neither set, seal refuses rather than guess a place.
+//   kept whole   LAP.json; a file under `keep`; a file the hand-back CITES (its path appears in the hand-back text, the librarian's §8 default);
+//                and any file no rule below claims (nothing unclassified is lost)
+//   gz           text results (.txt .log .out .json .jsonl .csv .tsv .tap), compressed with Node's zlib
+//   store        a file placed from the store (the lap's `placed`, or a SNAPSHOT.json beside it) that is still the store's own file: one line
+//   dropped      node_modules and cargo targets, with the command that rebuilds them (and the checkout's commit when inside one)
+//   checkout     a git checkout: remote, branch and commit. REFUSED with uncommitted files, a stash, unpushed commits or no remote. Its ignored
+//                files that are not build output are kept whole (an ignored folder may be data nobody can rebuild).
+// It REFUSES, writing nothing and removing nothing: a folder outside the scratch root, one with no readable LAP.json, a held one (holdOf: on it,
+// above it or inside it), one inside a git checkout, one holding a link (a seal does not follow a link, and a removal can reach its target),
+// and while <data>\heavy-run.hold exists (it stands aside). It copies, VERIFIES by count, bytes and sha256 (a .gz by its unpacked bytes), and
+// only then writes one ledger row per removed path to <seal root>\seal.jsonl and removes the working folder.
+// unseal(<seal>, <dest>) rebuilds the folder from the seal and the store, read-only links for store files, and lists what it does not rebuild
+// (dropped build output, checkouts) with the commands. It refuses when a store file's blob is gone, before writing anything.
+//   node consonance/tools/scratch.js seal <lap folder> [--handback <file>] [--seal-root <dir>] [--apply]    DRY unless --apply
+//   node consonance/tools/scratch.js unseal <seal folder> <dest folder> [--apply]                           DRY unless --apply
+function archiveLaps(opts) {
+  if (opts.sealRoot) return path.resolve(opts.sealRoot);
+  let a = process.env.CONSONANCE_ARCHIVE && process.env.CONSONANCE_ARCHIVE.trim();
+  if (!a) { try { const v = (JSON.parse(fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^\uFEFF/, '')) || {}).archive_dir; a = typeof v === 'string' ? v.trim() : ''; } catch (_) { a = ''; } }
+  if (!a) throw new Error('scratch: no archive_dir is set (~/.consonance.json or CONSONANCE_ARCHIVE) and no --seal-root was given; nothing was sealed');
+  return path.join(path.resolve(a), 'laps');
+}
+
+const SEAL_FILE = 'SEAL.json', SEAL_LEDGER = 'seal.jsonl', HEAVY_HOLD = 'heavy-run.hold';
+const GZ_EXT = new Set(['.txt', '.log', '.out', '.json', '.jsonl', '.csv', '.tsv', '.tap']);
+const CARGO_TAG = 'Signature: 8a477f597d28d172789f06886806bc55';   // the first line of cargo's CACHEDIR.TAG (janitor.js's own test)
+const isCargoTarget = (dir) => { try { return fs.readFileSync(path.join(dir, 'CACHEDIR.TAG'), 'utf8').startsWith(CARGO_TAG); } catch (_) { return false; } };
+const toPosix = (p) => p.split(path.sep).join('/');
+const within = (root, p) => { const r = path.relative(path.resolve(root), path.resolve(p)); return !!r && !r.startsWith('..') && !path.isAbsolute(r); };
+
+/** The data dir heavy-run uses: opts.dataDir, else CONSONANCE_DATA, else data_dir in ~/.consonance.json; null when none is set. */
+function dataDirOf(opts) {
+  if (opts.dataDir !== undefined) return opts.dataDir;
+  if (process.env.CONSONANCE_DATA && process.env.CONSONANCE_DATA.trim()) return process.env.CONSONANCE_DATA.trim();
+  try { const d = (JSON.parse(fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^﻿/, '')) || {}).data_dir; return typeof d === 'string' && d.trim() ? d.trim() : null; } catch (_) { return null; }
+}
+
+/** Every link (symlink or junction) under dir, without following any. */
+function linksUnder(dir) {
+  const out = [], stack = [dir];
+  while (stack.length) {
+    const d = stack.pop();
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isSymbolicLink()) out.push(p); else if (e.isDirectory()) stack.push(p);
+    }
+  }
+  return out;
+}
+
+/** git facts of a checkout, or a refusal: uncommitted files, a stash, unpushed commits, no remote. */
+function checkoutFacts(abs, rel) {
+  const g = (...a) => {
+    const r = spawnSync('git', ['-C', abs, ...a], { encoding: 'utf8', windowsHide: true });
+    if (r.error) throw new Error('scratch: git could not run (' + r.error.message + '); the checkout ' + rel + ' cannot be checked, nothing was sealed');
+    if (r.status !== 0) throw new Error('scratch: git ' + a[0] + ' failed in the checkout ' + rel + ' (' + String(r.stderr).trim() + '); nothing was sealed');
+    return r.stdout;
+  };
+  const dirty = g('status', '--porcelain').split(/\r?\n/).filter(Boolean).length;
+  if (dirty) throw new Error('scratch: the checkout ' + rel + ' has ' + dirty + ' uncommitted file(s); commit and push them first, nothing was sealed');
+  if (g('stash', 'list').trim()) throw new Error('scratch: the checkout ' + rel + ' has a stash; nothing was sealed');
+  const unpushed = Number(g('rev-list', '--count', 'HEAD', '--branches', '--not', '--remotes').trim());
+  if (unpushed) throw new Error('scratch: the checkout ' + rel + ' has ' + unpushed + ' unpushed commit(s); push them first, nothing was sealed');
+  const remoteName = g('remote').split(/\r?\n/).filter(Boolean)[0];
+  if (!remoteName) throw new Error('scratch: the checkout ' + rel + ' has no remote, so it could not be rebuilt; nothing was sealed');
+  return {
+    path: rel, remote: g('remote', 'get-url', remoteName).trim(), branch: g('rev-parse', '--abbrev-ref', 'HEAD').trim(), commit: g('rev-parse', 'HEAD').trim(),
+    ignored: g('ls-files', '--others', '--ignored', '--exclude-standard', '--directory', '-z').split('\0').filter(Boolean).map((x) => x.replace(/\/$/, '')),
+  };
+}
+
+/** What each path of the lap becomes. -> { files: [{ path, how, bytes, sha256 }], dropped: [...], checkouts: [...] } */
+function sealPlan(dir, record, handbackText, store) {
+  const text = handbackText.toLowerCase(), base = path.basename(dir).toLowerCase();
+  const cited = (rel) => { const r = rel.toLowerCase(), b = r.replace(/\//g, '\\'), abs = path.join(dir, rel).toLowerCase(); return [r, b, abs, abs.replace(/\\/g, '/'), base + '/' + r, base + '\\' + b].some((v) => text.includes(v)); };
+  const keep = (record.keep || []).map((k) => String(k).replace(/\\/g, '/'));
+  const kept = (rel) => keep.some((k) => rel === k || rel.startsWith(k + '/'));
+  const fromStore = new Map((record.placed || []).map((x) => [x.path, x.sha256]));
+  const files = [], dropped = [], checkouts = [];
+  const fileRow = (abs, rel) => {
+    const st = fs.statSync(abs, { bigint: true }), bytes = Number(st.size), sha = fromStore.get(rel);
+    if (rel !== LAP_FILE && !kept(rel) && !cited(rel) && sha) {
+      const blob = blobPath(store, sha);
+      try { if (fs.statSync(blob, { bigint: true }).ino === st.ino) return files.push({ path: rel, how: 'store', bytes, sha256: sha }); } catch (_) { /* no blob: sealed as a file */ }
+    }
+    const how = rel === LAP_FILE || kept(rel) || cited(rel) || !GZ_EXT.has(path.extname(rel).toLowerCase()) ? 'kept' : 'gz';
+    files.push({ path: rel, how, bytes, sha256: hashFile(abs).sha256 });
+  };
+  const walk = (absDir, relDir, commit) => {
+    const snap = path.join(absDir, 'SNAPSHOT.json');
+    if (fs.existsSync(snap)) { try { for (const f of JSON.parse(fs.readFileSync(snap, 'utf8')).files || []) fromStore.set((relDir ? relDir + '/' : '') + f.path, f.sha256); } catch (_) { /* not a snapshot list: its files seal as files */ } }
+    for (const e of fs.readdirSync(absDir, { withFileTypes: true })) {
+      const abs = path.join(absDir, e.name), rel = relDir ? relDir + '/' + e.name : e.name;
+      if (!e.isDirectory()) { fileRow(abs, rel); continue; }
+      if (e.name === 'node_modules') { dropped.push({ path: rel, kind: 'node_modules', rebuild: 'npm ci', commit }); continue; }
+      if (isCargoTarget(abs)) { dropped.push({ path: rel, kind: 'cargo target', rebuild: 'cargo build', commit }); continue; }
+      if (present(path.join(abs, '.git'))) {
+        const c = checkoutFacts(abs, rel);
+        checkouts.push({ path: c.path, remote: c.remote, branch: c.branch, commit: c.commit });
+        for (const ig of c.ignored) {
+          const a = path.join(abs, ...ig.split('/')), r = rel + '/' + ig;
+          if (!fs.statSync(a).isDirectory()) { fileRow(a, r); continue; }
+          if (path.basename(a) === 'node_modules') dropped.push({ path: r, kind: 'node_modules', rebuild: 'npm ci', commit: c.commit });
+          else if (isCargoTarget(a)) dropped.push({ path: r, kind: 'cargo target', rebuild: 'cargo build', commit: c.commit });
+          else walk(a, r, c.commit);
+        }
+        continue;
+      }
+      walk(abs, rel, commit);
+    }
+  };
+  walk(dir, '', null);
+  const byPath = (a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
+  return { files: files.sort(byPath), dropped: dropped.sort(byPath), checkouts: checkouts.sort(byPath) };
+}
+
+async function gunzipHash(file) {
+  const h = crypto.createHash('sha256'); let bytes = 0;
+  await pipeline(fs.createReadStream(file), zlib.createGunzip(), async function* (src) { for await (const c of src) { h.update(c); bytes += c.length; } });
+  return { sha256: h.digest('hex'), bytes };
+}
+
+/** Throws unless every file of the record is in `dir` (kept, .gz) or the store, by count, bytes and sha256. */
+async function verifySealed(dir, files, store) {
+  const fail = (why) => { throw new Error('scratch: the seal did not verify (' + why + '); the working folder is left whole'); };
+  const inSeal = files.filter((f) => f.how !== 'store'), present_ = [];
+  const st = [dir]; while (st.length) { const d = st.pop(); for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) st.push(p); else present_.push(p); } }
+  if (present_.length !== inSeal.length + 1) fail(present_.length - 1 + ' file(s) in the seal, ' + inSeal.length + ' expected');
+  for (const f of files) {
+    if (f.how === 'store') { const b = blobPath(store, f.sha256); let s; try { s = fs.statSync(b); } catch (_) { fail(f.path + ': its store blob is gone'); } if (s.size !== f.bytes) fail(f.path + ': its store blob is ' + s.size + ' bytes, not ' + f.bytes); continue; }
+    const p = path.join(dir, ...f.path.split('/')) + (f.how === 'gz' ? '.gz' : '');
+    const got = f.how === 'gz' ? await gunzipHash(p) : hashFile(p);
+    if (got.bytes !== f.bytes || got.sha256 !== f.sha256) fail(f.path + ': ' + got.bytes + ' bytes, sha256 ' + got.sha256.slice(0, 12) + '; expected ' + f.bytes + ', ' + f.sha256.slice(0, 12));
+  }
+}
+
+/** Seal a lap folder. { dry } plans and writes nothing. -> { dir (the seal), counts: { kept, gz, store }, files, dropped, checkouts, dry } */
+async function seal(lapDir, opts = {}) {
+  const root = path.resolve(opts.root || scratchRoot()), name = String(lapDir || '');
+  const dir = /[\\/]/.test(name) || path.isAbsolute(name) ? path.resolve(name) : path.join(root, name);   // a <pane>-<lap> name, or a path
+  if (!lapDir || !within(root, dir)) throw new Error('scratch: ' + dir + ' is not inside the scratch root (' + root + '); seal works only there');
+  if (!present(dir) || !fs.statSync(dir).isDirectory()) throw new Error('scratch: ' + dir + ' is not a folder');
+  const lapRec = readLap(dir);
+  if (lapRec.state !== 'ok') throw new Error('scratch: ' + dir + ' has no readable LAP.json (' + (lapRec.why || 'none') + '); only a lap is sealed');
+  const data = dataDirOf(opts);
+  if (data && present(path.join(data, HEAVY_HOLD))) throw new Error('scratch: ' + HEAVY_HOLD + ' exists in ' + data + '; seal stands aside until it is gone');
+  const h = holdOf(dir);
+  if (h) throw new Error('scratch: ' + dir + ' is held (' + h.where + ': ' + h.why + '); a held lap is not sealed');
+  for (let d = path.dirname(dir); ; d = path.dirname(d)) {
+    if (present(path.join(d, '.git'))) throw new Error('scratch: ' + dir + ' is inside a git checkout (' + d + '); seal never removes inside one');
+    if (path.dirname(d) === d) break;
+  }
+  const links = linksUnder(dir);
+  if (links.length) throw new Error('scratch: ' + dir + ' holds ' + links.length + ' link(s) (first: ' + links[0] + '); a seal does not follow a link, nothing was sealed');
+  const hbText = opts.handback ? fs.readFileSync(opts.handback, 'utf8') : '';
+  const gone = citedMissing(dir, hbText);
+  if (gone.length) throw new Error('scratch: the hand-back cites ' + gone.length + ' path(s) in this lap that do not exist (first: ' + gone[0] + '); a seal could not reproduce them, nothing was sealed');
+  const store = storeOf(root), plan = sealPlan(dir, lapRec.record, hbText, store);
+  const counts = { kept: 0, gz: 0, store: 0 }; for (const f of plan.files) counts[f.how]++;
+  const sealRoot = archiveLaps(opts), dest = path.join(sealRoot, path.basename(dir));
+  const result = { dir: dest, counts, files: plan.files, dropped: plan.dropped, checkouts: plan.checkouts, dry: !!opts.dry };
+  if (opts.dry) return result;
+  if (present(dest)) throw new Error('scratch: ' + dest + ' exists; a seal is never overwritten');
+  const part = dest + '.partial-' + process.pid;
+  try {
+    for (const f of plan.files) {
+      if (f.how === 'store') continue;
+      const src = path.join(dir, ...f.path.split('/')), to = path.join(part, ...f.path.split('/'));
+      fs.mkdirSync(path.dirname(to), { recursive: true });
+      if (f.how === 'kept') fs.copyFileSync(src, to, fs.constants.COPYFILE_EXCL);
+      else await pipeline(fs.createReadStream(src), zlib.createGzip(), fs.createWriteStream(to + '.gz', { flags: 'wx' }));
+    }
+    fs.mkdirSync(part, { recursive: true });
+    const r = lapRec.record;
+    fs.writeFileSync(path.join(part, SEAL_FILE), JSON.stringify({ schema: 1, pane: r.pane, lap: r.lap, created: r.created, sealed: iso(opts.now), source: dir,
+      handback: opts.handback ? path.resolve(opts.handback) : null, counts, files: plan.files, dropped: plan.dropped, checkouts: plan.checkouts }, null, 1) + '\n');
+    if (opts.afterCopy) opts.afterCopy(part);   // the one fault hook (tests): after the copies, before the check
+    await verifySealed(part, plan.files, store);
+    fs.renameSync(part, dest);
+  } catch (e) { fs.rmSync(part, { recursive: true, force: true }); throw e; }
+  const rows = [...plan.files.map((f) => ({ path: f.path, how: f.how, bytes: f.bytes, sha256: f.sha256 })), ...plan.dropped.map((d) => ({ path: d.path, how: 'dropped', kind: d.kind })),
+    ...plan.checkouts.map((c) => ({ path: c.path, how: 'checkout', commit: c.commit }))];
+  fs.appendFileSync(path.join(sealRoot, SEAL_LEDGER), rows.map((x) => JSON.stringify({ t: iso(opts.now), lap: dir, seal: dest, ...x })).join('\n') + '\n');
+  fs.rmSync(dir, { recursive: true, force: true });
+  return result;
+}
+
+/** Rebuild a lap folder from its seal and the store. { dry } checks and writes nothing. -> { dir, files, rebuild: [{ path, kind, rebuild, commit }], dry } */
+async function unseal(sealDir, dest, opts = {}) {
+  const s = path.resolve(String(sealDir || '')), d = path.resolve(String(dest || '')), store = storeOf(opts.root);
+  const rec = JSON.parse(fs.readFileSync(path.join(s, SEAL_FILE), 'utf8').replace(/^﻿/, ''));
+  if (!rec || !Array.isArray(rec.files)) throw new Error('scratch: ' + path.join(s, SEAL_FILE) + ' is not a seal record');
+  if (present(d) && (!fs.statSync(d).isDirectory() || fs.readdirSync(d).length)) throw new Error('scratch: ' + d + ' is not empty; unseal writes a new folder');
+  const held = heldAtOrAbove(d); if (held) throw new Error('scratch: ' + d + ' is in a held folder (' + held.why + '); nothing was unsealed');
+  const missing = rec.files.filter((f) => f.how === 'store' && !present(blobPath(store, f.sha256)));
+  if (missing.length) throw new Error('scratch: ' + missing.length + ' store file(s) have no blob in ' + store + ' (first: ' + missing[0].path + '); nothing was unsealed');
+  const rebuild = [...(rec.dropped || []).map((x) => ({ path: x.path, kind: x.kind, rebuild: x.rebuild, commit: x.commit || null })),
+    ...(rec.checkouts || []).map((c) => ({ path: c.path, kind: 'checkout', rebuild: 'git clone ' + c.remote + ' ' + c.path + ' && git -C ' + c.path + ' checkout ' + c.commit, commit: c.commit }))];
+  if (opts.dry) return { dir: d, files: rec.files.length, rebuild, dry: true };
+  const part = d + '.partial-' + process.pid;
+  try {
+    fs.mkdirSync(part, { recursive: true });
+    for (const f of rec.files) {
+      const to = path.join(part, ...f.path.split('/')), from = path.join(s, ...f.path.split('/'));
+      fs.mkdirSync(path.dirname(to), { recursive: true });
+      if (f.how === 'store') fs.linkSync(blobPath(store, f.sha256), to);
+      else if (f.how === 'gz') await pipeline(fs.createReadStream(from + '.gz'), zlib.createGunzip(), fs.createWriteStream(to, { flags: 'wx' }));
+      else fs.copyFileSync(from, to, fs.constants.COPYFILE_EXCL);
+      const got = hashFile(to);
+      if (got.sha256 !== f.sha256 || got.bytes !== f.bytes) throw new Error('scratch: ' + f.path + ' did not come back byte-identical; nothing was unsealed');
+    }
+    fs.renameSync(part, d);
+  } catch (e) { fs.rmSync(part, { recursive: true, force: true }); throw e; }
+  return { dir: d, files: rec.files.length, rebuild, dry: false };
+}
+
+/** Paths the hand-back cites INSIDE this lap (written with the lap folder's name or its full path) that are not there. A bare relative path
+ *  cannot be told from any other path, so only a path that names the lap is checked. -> ['out/gone.csv', ...] */
+function citedMissing(dir, text) {
+  if (!text) return [];
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), heads = [path.resolve(dir), path.basename(dir)].map((h) => esc(h).replace(/\\\\/g, '[\\\\/]'));
+  const out = new Set(), re = new RegExp('(?:' + heads.join('|') + ')[\\\\/]([^\\s`\'"()<>|,;*?]+)', 'gi');
+  for (let m; (m = re.exec(text));) {
+    const rel = m[1].replace(/[.:]+$/, '').replace(/\\/g, '/');
+    if (rel && !present(path.join(dir, ...rel.split('/')))) out.add(rel);
+  }
+  return [...out].sort();
+}
+
+// ── THE SAME CHECK (the chair 02:58Z): a record read against the live folder, per path. The rule is E's restore compare (the e-d693 clone,
+// harness/tools/place286.js compare): a file is equal, differ (size or sha256), time only (same bytes, another mtime), missing or added; folders
+// added or missing count too; SAME only when every file is equal and no folder changed, so "time only" alone is NOT THE SAME, as there.
+// The record is a SNAPSHOT.json (it carries mtimes and folders) or a SEAL.json (no mtimes: a store file's mtime is its blob's, so time is
+// not compared; dropped build output and checkouts are not counted as added).
+//   node consonance/tools/scratch.js same <snapshot or seal folder> [<live folder>]     read only; exit 0 SAME, 1 NOT THE SAME
+function readRecord(recDir) {
+  for (const name of [SNAPSHOT_FILE, SEAL_FILE]) {
+    const p = path.join(recDir, name);
+    if (!present(p)) continue;
+    const r = JSON.parse(fs.readFileSync(p, 'utf8').replace(/^﻿/, ''));
+    if (!r || !Array.isArray(r.files)) throw new Error('scratch: ' + p + ' has no files list');
+    return { kind: name, rec: r };
+  }
+  throw new Error('scratch: ' + recDir + ' holds neither ' + SNAPSHOT_FILE + ' nor ' + SEAL_FILE);
+}
+
+function same(recDir, liveDir, opts = {}) {
+  const { kind, rec } = readRecord(path.resolve(recDir));
+  const live = path.resolve(liveDir || rec.source || '');
+  if (!liveDir && !rec.source) throw new Error('scratch: the record names no source folder; give the live folder');
+  if (!present(live) || !fs.statSync(live).isDirectory()) throw new Error('scratch: the live folder ' + live + ' is not there');
+  const skip = kind === SEAL_FILE ? [...(rec.dropped || []), ...(rec.checkouts || [])].map((x) => x.path) : [];
+  const skipped = (rel) => skip.some((s) => rel === s || rel.startsWith(s + '/'));
+  const files = new Map(), dirs = [];
+  const st = [['', live]];
+  while (st.length) {
+    const [relDir, d] = st.pop();
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const rel = relDir ? relDir + '/' + e.name : e.name, abs = path.join(d, e.name);
+      if (skipped(rel)) continue;
+      if (e.isDirectory()) { dirs.push(rel); st.push([rel, abs]); } else if (!(kind === SNAPSHOT_FILE && !relDir && e.name === SNAPSHOT_FILE)) files.set(rel, abs);
+    }
+  }
+  const r = { kind, live, total: rec.files.length, equal: 0, differ: [], timeOnly: [], missing: [], added: [], dirsAdded: [], dirsMissing: [] };
+  for (const f of rec.files) {
+    const abs = files.get(f.path);
+    if (!abs) { r.missing.push(f.path); continue; }
+    files.delete(f.path);
+    const s = fs.statSync(abs);
+    if (s.size !== f.bytes || hashFile(abs).sha256 !== f.sha256) r.differ.push(f.path);
+    else if (f.mtimeMs !== undefined && Math.trunc(s.mtimeMs) !== Math.trunc(f.mtimeMs)) r.timeOnly.push(f.path);
+    else r.equal++;
+  }
+  r.added = [...files.keys()].sort();
+  if (Array.isArray(rec.dirs)) { const was = new Set(rec.dirs), now = new Set(dirs); r.dirsAdded = dirs.filter((x) => !was.has(x)).sort(); r.dirsMissing = rec.dirs.filter((x) => !now.has(x)).sort(); }
+  r.same = !r.differ.length && !r.timeOnly.length && !r.missing.length && !r.added.length && !r.dirsAdded.length && !r.dirsMissing.length;
+  return r;
+}
+
+function sameReport(r) {
+  const lines = [r.live + ': ' + r.total + ' files in the record; equal ' + r.equal + ', differ ' + r.differ.length + ', time only ' + r.timeOnly.length + ', missing ' + r.missing.length
+    + ', added ' + r.added.length + '; folders added ' + r.dirsAdded.length + ', missing ' + r.dirsMissing.length + ' -> ' + (r.same ? 'SAME' : 'NOT THE SAME')];
+  for (const [label, list] of [['differ', r.differ], ['time only', r.timeOnly], ['missing', r.missing], ['added', r.added], ['folder added', r.dirsAdded], ['folder missing', r.dirsMissing]]) for (const p of list) lines.push('  ' + label + ' ' + p);
+  return lines.join('\n');
+}
+const SNAPSHOT_FILE = 'SNAPSHOT.json';
 
 function cli(argv) {
   const [cmd, ...a] = argv;
@@ -406,12 +700,34 @@ function cli(argv) {
     if (cmd === 'place') { const r = place(x, y, { dry, writable: flags.has('--writable') }); out((dry ? 'DRY ' : '') + r.how + ' ' + r.sha256.slice(0, 12) + ' ' + r.bytes + ' bytes -> ' + r.dest + (dry ? '   (nothing written; --apply acts)' : '')); return 0; }
     const r = snapshot(x, y, { dry }); out((dry ? 'DRY ' : '') + 'snapshot ' + r.dir + ': ' + r.count + ' file(s), ' + r.bytes + ' bytes; ' + r.newBlobs + ' new blob(s), ' + r.newBytes + ' bytes ' + (dry ? 'would be stored   (nothing written; --apply acts)' : 'stored')); return 0;
   }
-  process.stderr.write('scratch: lap <pane> <lap> | run <dir> <exit> <seed|-> <command...> | keep <dir> <path> | hold <dir> <reason...> | held <path> | place <src> <dest> [--writable] [--apply] | snapshot <src dir> <dest dir> [--apply]\n');
+  if (cmd === 'seal' || cmd === 'unseal') {
+    const pos = [], o = {}; let apply = false;
+    for (let i = 0; i < a.length; i++) {
+      if (a[i] === '--apply') apply = true;
+      else if (a[i] === '--handback' || a[i] === '--seal-root') { if (a[i + 1] === undefined) throw new Error('scratch: ' + a[i] + ' takes a path'); o[a[i] === '--handback' ? 'handback' : 'sealRoot'] = a[++i]; }
+      else if (a[i].startsWith('--')) throw new Error('scratch: ' + cmd + ' does not know ' + a[i]);
+      else pos.push(a[i]);
+    }
+    if (cmd === 'seal') return seal(pos[0], { ...o, dry: !apply }).then((r) => {
+      out((r.dry ? 'DRY ' : '') + 'seal -> ' + r.dir + ': kept ' + r.counts.kept + ', gz ' + r.counts.gz + ', store ' + r.counts.store + ', dropped ' + r.dropped.length + ', checkouts ' + r.checkouts.length + (r.dry ? '   (nothing written; --apply acts)' : '   (the working folder is removed)'));
+      for (const d of r.dropped) out('  dropped ' + d.path + ' (' + d.kind + '; rebuild: ' + d.rebuild + (d.commit ? ' at ' + d.commit : '') + ')');
+      for (const c of r.checkouts) out('  checkout ' + c.path + ' ' + c.branch + ' ' + c.commit);
+      return 0;
+    });
+    return unseal(pos[0], pos[1], { dry: !apply }).then((r) => {
+      out((r.dry ? 'DRY ' : '') + 'unseal -> ' + r.dir + ': ' + r.files + ' file(s)' + (r.dry ? '   (nothing written; --apply acts)' : ''));
+      for (const x of r.rebuild) out('  not rebuilt: ' + x.path + ' (' + x.kind + '): ' + x.rebuild);
+      return 0;
+    });
+  }
+  if (cmd === 'same') { const r = same(a[0], a[1]); out(sameReport(r)); return r.same ? 0 : 1; }
+  process.stderr.write('scratch: lap <pane> <lap> | run <dir> <exit> <seed|-> <command...> | keep <dir> <path> | hold <dir> <reason...> | held <path> | place <src> <dest> [--writable] [--apply] | snapshot <src dir> <dest dir> [--apply] | seal <pane>-<lap>|<dir> [--handback <file>] [--seal-root <dir>] [--apply] | unseal <seal dir> <dest dir> [--apply] | same <snapshot or seal dir> [<live dir>]\n');
   return 1;
 }
 
-module.exports = { scratchRoot, mkdtemp, keep, rm, withDir, tempEnv, DEFAULT_DRIVE_DIR, lap, readLap, recordRun, keepPath, hold, holdOf, LAP_FILE, place, snapshot, hashFile, STORE_DIR };
+module.exports = { scratchRoot, mkdtemp, keep, rm, withDir, tempEnv, DEFAULT_DRIVE_DIR, lap, readLap, recordRun, keepPath, hold, holdOf, LAP_FILE, place, snapshot, hashFile, STORE_DIR, seal, unseal, same, sameReport, SEAL_FILE };
 
 if (require.main === module) {
-  try { process.exitCode = cli(process.argv.slice(2)); } catch (e) { process.stderr.write(String(e.message || e) + '\n'); process.exitCode = 1; }
+  const fail = (e) => { process.stderr.write(String(e.message || e) + '\n'); process.exitCode = 1; };
+  try { Promise.resolve(cli(process.argv.slice(2))).then((code) => { process.exitCode = code; }, fail); } catch (e) { fail(e); }   // seal and unseal are async (streamed zlib)
 }
