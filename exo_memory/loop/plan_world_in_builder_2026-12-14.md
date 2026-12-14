@@ -37,3 +37,9 @@ State: filed; no pane yet (burst may continue; usage rationed). Leads to check b
 "this also goes for the track texture, sometimes people make the designs of the track, and the texture itself, scaled too large when in reality the size and speed you traverse the track it would look like a more dense and detailed design, more texture for the eye to see depth"
 
 State: added to O's research and B's measurement (road texture tiling period and texel density). The counterweight to check: at 900 km/h and 60 fps the road moves about 4.2 m a frame, so detail finer than that may strobe or shimmer; mip-mapping and motion blur decide how dense reads as dense.
+
+## 04:23 (L), his, speed differs by track and by section
+
+"but see, not every track reached 900+kmh, thunderhead you get barely past 570kmh on the first spiral turn"
+
+Read as: the world is scaled to the speed at each section, not to one top speed. True sizes do not change with speed; the spacing and strobe limits do (calc: 570 km/h at 60 fps = 2.64 m a frame, strobe limit about 5.3 m; at 900 km/h 8.3 m). The test strip adds 570 km/h. The builder can read each section's speed from the AI line.

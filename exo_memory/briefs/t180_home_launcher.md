@@ -702,3 +702,9 @@ State: to A (the frame-time harness), bisect against the kept exes .before-l365s
 "it might have been there but less noticible on my desktop, specs are 5080, ryzen 7 9850x3d, and 64gb ddr5 6000mts"
 
 Read as: likely not new tonight; a fast machine shortens the spike but does not remove it. A measures the spike on L, and the fix must hold on both.
+
+## 04:23 (L), his, speed differs by track and by section
+
+"but see, not every track reached 900+kmh, thunderhead you get barely past 570kmh on the first spiral turn"
+
+Read as: the world is scaled to the speed at each section, not to one top speed. True sizes do not change with speed; the spacing and strobe limits do (calc: 570 km/h at 60 fps = 2.64 m a frame, strobe limit about 5.3 m; at 900 km/h 8.3 m). The test strip adds 570 km/h. The builder can read each section's speed from the AI line.
