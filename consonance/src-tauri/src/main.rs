@@ -11775,6 +11775,127 @@ fn harmonia_session_began() {
     HARMONIA_SINCE.store(now, Ordering::SeqCst);
 }
 
+/// L370 piece 8 (O): what a fixed seat's lap-close watch does on one tick. Off under `"intake": "full"` (`retire::enabled`) and while
+/// the seat is not in the pane map; nothing without a `chain: filed` row newer than the seat's session (`retire::filed_after`). A filed
+/// lap MARKS the seat at once (so a closed app still wakes it fresh); it is RESPAWNED only when it is idle by its own Stop stamp, its
+/// inbox is empty (a ring or a dispatch already queued for it is delivered to the session it was meant for), and the app is not leaving.
+#[derive(Debug, Clone, PartialEq)]
+enum LapCloseTick {
+    Wait,
+    Mark(String),
+    Respawn(String),
+}
+
+fn lap_close_tick(enabled: bool, awake: bool, filed: Option<String>, ready: bool, inbox: usize, leaving: bool) -> LapCloseTick {
+    if !enabled || !awake {
+        return LapCloseTick::Wait;
+    }
+    let Some(lap) = filed else { return LapCloseTick::Wait };
+    if ready && inbox == 0 && !leaving {
+        LapCloseTick::Respawn(lap)
+    } else {
+        LapCloseTick::Mark(lap)
+    }
+}
+
+/// L370 piece 8: is this seat being started again (`reopening`: a D424 reopen, a retire, a lap-close respawn)? Its rings are then
+/// HELD in its inbox (`hold_for_respawn`), not refused as "not awake": it is out of the pane map for a second or two, and the
+/// librarian files a lap and rings the chair in the same turn.
+fn respawning(pane: &str) -> bool {
+    harvest_guard::recover(reopening().lock()).contains(pane)
+}
+
+/// L370 piece 8: when each fixed seat's current session began (ms), read by its lap-close watch against `chain: filed` rows.
+static FIXED_SINCE: std::sync::OnceLock<Mutex<HashMap<String, u64>>> = std::sync::OnceLock::new();
+fn fixed_seat_began(sid: &str) {
+    let now = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
+    harvest_guard::recover(FIXED_SINCE.get_or_init(|| Mutex::new(HashMap::new())).lock()).insert(sid.to_string(), now);
+}
+fn fixed_seat_since(sid: &str) -> u64 {
+    // no stamp is "now": a seat whose start was never stamped is not retired by a lap filed before this app run
+    harvest_guard::recover(FIXED_SINCE.get_or_init(|| Mutex::new(HashMap::new())).lock()).get(sid).copied().unwrap_or(u64::MAX)
+}
+
+/// L370 piece 8 (O): LAP CLOSE retires the chair and the librarian, by the ledger, as `start_harmonia_lap_close_watch` retires Harmonia,
+/// instead of only at the next launch. One thread per seat per app run; each tick is `lap_close_tick`. On a respawn the board says so.
+fn start_fixed_seat_lap_close_watch(app: AppHandle, sid: &'static str) {
+    static STARTED: std::sync::OnceLock<Mutex<HashSet<&'static str>>> = std::sync::OnceLock::new();
+    if !harvest_guard::recover(STARTED.get_or_init(|| Mutex::new(HashSet::new())).lock()).insert(sid) {
+        return;
+    }
+    let seat = if sid == MAIN_SID { "the chair" } else { "the librarian" };
+    std::thread::spawn(move || loop {
+        std::thread::sleep(CLOSE_SMALL_POLL);
+        let awake = app.state::<Panes>().0.lock().map(|m| m.contains_key(sid)).unwrap_or(false);
+        let enabled = retire::enabled(fs::read_to_string(config_path()).ok().as_deref());
+        if !awake || !enabled {
+            continue;
+        }
+        let Ok(text) = fs::read_to_string(data_dir().join("lap.jsonl")) else { continue };
+        let rows: Vec<serde_json::Value> = text.lines().filter(|l| !l.trim().is_empty()).filter_map(|l| serde_json::from_str(l).ok()).collect();
+        let filed = retire::filed_after(&rows, fixed_seat_since(sid));
+        let ready = pane_state(&app.state::<PaneEmus>(), sid).0 == PaneGate::Ready;
+        let inbox = app.state::<Inbox>().depth(sid);
+        let leaving = LEAVE_PHASE.load(Ordering::SeqCst) != LEAVE_IDLE;
+        match lap_close_tick(enabled, awake, filed, ready, inbox, leaving) {
+            LapCloseTick::Wait => {}
+            LapCloseTick::Mark(lap) => {
+                let _ = retire::mark(&data_dir(), sid, &format!("lap close: {lap} filed"));
+            }
+            LapCloseTick::Respawn(lap) => {
+                let _ = retire::mark(&data_dir(), sid, &format!("lap close: {lap} filed"));
+                let outcome = fixed_seat_respawn_fresh(&app, sid);
+                chair_audit(&app, format!("{seat} retired at lap close ({lap} filed): {outcome}"));
+            }
+        }
+    });
+}
+
+/// L370 piece 8: end a fixed seat's session and start it fresh on its fixed id, `harmonia_respawn_fresh`'s sequence. The seat is in
+/// `reopening` from before the kill until the new session is in, so a ring to it then is held in its inbox (`hold_for_respawn`).
+fn fixed_seat_respawn_fresh(app: &AppHandle, sid: &'static str) -> String {
+    let Some(cwd) = fixed_seat_cwd(sid) else { return "left alone: not a fixed seat".into() };
+    let transcript = PathBuf::from(home()).join(".claude").join("projects").join(encode_cwd(&cwd)).join(format!("{sid}.jsonl"));
+    let intake = match sid {
+        MAIN_SID => Some(main_intake_with_pulse(&cwd, &transcript)),
+        LIBRARIAN_SID => librarian_intake(),
+        _ => None,
+    };
+    let Some(intake) = intake else { return "left alone: its brief is missing; the marker stands".into() };
+    harvest_guard::recover(reopening().lock()).insert(sid.to_string());
+    if let Some(mut old) = app.state::<Panes>().0.lock().unwrap().remove(sid) {
+        let _ = old.killer.kill();
+    }
+    std::thread::sleep(Duration::from_millis(500)); // the killed child lets go of its transcript before the move
+    let _ = fs::write(PathBuf::from(&cwd).join("CLAUDE.md"), intake);
+    let retired = retire_on_spawn(sid, &cwd);
+    let resume = transcript.exists();
+    let out = match spawn_claude_pane(app.clone(), sid.to_string(), cwd, resume, true) {
+        Ok(session) => {
+            app.state::<Inbox>().restart_wait(sid, Instant::now());
+            insert_pane(&app.state::<Panes>(), sid.to_string(), session);
+            new_session_for(sid);
+            fixed_seat_began(sid);
+            let _ = app.emit("pane-reopened", sid);
+            if retired { "started fresh; its thread is in the attic".to_string() } else { "the move failed, so it RESUMED".to_string() }
+        }
+        Err(e) => format!("the respawn FAILED: {e}; the marker is spent, so ↻ or its tab reopens it"),
+    };
+    harvest_guard::recover(reopening().lock()).remove(sid);
+    out
+}
+
+/// L370 piece 8: a ring to a seat being started again (`respawning`) is held in its inbox, delivered when the new session is ready,
+/// as the D424 reopen holds one. None: not respawning, and the ring goes on to the delivery gate as before.
+fn hold_for_respawn(app: &AppHandle, dest: &str, msg: &str, preview: &str) -> Option<String> {
+    if !respawning(dest) {
+        return None;
+    }
+    let depth = app.state::<Inbox>().push(dest, msg.to_string(), preview.to_string(), Instant::now());
+    chair_audit(app, format!("QUEUED -> {} ({depth} waiting, it is being started again): {preview}", short_id(dest)));
+    Some(format!("queued for {} — it is being started again; it delivers when the new session is ready", short_id(dest)))
+}
+
 /// LAP CLOSE retires Harmonia, by the ledger and by nothing else: a `chain: filed` row in `lap.jsonl` newer than Harmonia's session
 /// (`retire::filed_after`). No ring path is involved (`pane_call_chair_exec`, `pane_call_librarian_exec`), so where Harmonia's landing
 /// ring goes, and whether it is delivered or held, cannot stop the retire. One thread per app run. On a filed lap it writes the
@@ -11862,12 +11983,43 @@ fn spawn_librarian(
     retire_on_spawn(LIBRARIAN_SID, &cwd); // L368 piece 2, as in spawn_third_place
     let resume = transcript.exists();
     let session = spawn_claude_pane(app.clone(), LIBRARIAN_SID.to_string(), cwd.clone(), resume, true)?;
-    start_tailer(app, LIBRARIAN_SID.to_string(), cwd.clone(), cost.0.clone(), board.0.clone());
+    start_tailer(app.clone(), LIBRARIAN_SID.to_string(), cwd.clone(), cost.0.clone(), board.0.clone());
     insert_pane(&panes, LIBRARIAN_SID.to_string(), session);
     roles.0.lock().unwrap().insert(LIBRARIAN_SID.to_string(), "librarian".to_string());
     names.0.lock().unwrap().insert("LIB".to_string(), LIBRARIAN_SID.to_string());
+    fixed_seat_began(LIBRARIAN_SID); // L370 piece 8: lap close starts the librarian fresh, as it does Harmonia
+    start_fixed_seat_lap_close_watch(app, LIBRARIAN_SID);
     Ok(SiblingInfo { pane: LIBRARIAN_SID.to_string(), cwd, role: "librarian".to_string() })
 }
+/// The chair's intake with its pulse and night table: written at `spawn_main` and at a lap-close respawn
+/// (`fixed_seat_respawn_fresh`, L370 piece 8), one builder so the two cannot drift.
+fn main_intake_with_pulse(cwd: &str, transcript: &Path) -> String {
+    // the pulse for the Main: it real-resumes (no warm brief), so its CLAUDE.md carries the
+    // witnessed interval instead. Last-settled = its capture's mtime (the watcher's last settled
+    // write, same instrument as the siblings), falling back to the session jsonl's.
+    let settled = fs::metadata(capture_text_path(MAIN_SID))
+        .ok()
+        .and_then(|m| m.modified().ok())
+        .or_else(|| fs::metadata(transcript).ok().and_then(|m| m.modified().ok()));
+    let mut intake = main_intake();
+    intake.push_str(&format!(
+        "\n\n---\n\n# THE PULSE\n\nIt is {}.",
+        pulse_when(chrono::Local::now())
+    ));
+    if let Some(at) = settled {
+        if let Ok(g) = SystemTime::now().duration_since(at) {
+            intake.push_str(&format!(
+                " Your last exchange settled on {} — the thread was dark for {}.",
+                pulse_when(chrono::DateTime::<chrono::Local>::from(at)),
+                human_gap(g.as_secs())
+            ));
+        }
+    }
+    intake.push('\n');
+    intake.push_str(&night_table(cwd, settled));
+    intake
+}
+
 #[tauri::command]
 fn spawn_main(
     app: AppHandle,
@@ -11886,29 +12038,7 @@ fn spawn_main(
         .join("projects")
         .join(encode_cwd(&cwd))
         .join(format!("{MAIN_SID}.jsonl"));
-    // the pulse for the Main: it real-resumes (no warm brief), so its CLAUDE.md carries the
-    // witnessed interval instead. Last-settled = its capture's mtime (the watcher's last settled
-    // write, same instrument as the siblings), falling back to the session jsonl's.
-    let settled = fs::metadata(capture_text_path(MAIN_SID))
-        .ok()
-        .and_then(|m| m.modified().ok())
-        .or_else(|| fs::metadata(&transcript).ok().and_then(|m| m.modified().ok()));
-    let mut intake = main_intake();
-    intake.push_str(&format!(
-        "\n\n---\n\n# THE PULSE\n\nIt is {}.",
-        pulse_when(chrono::Local::now())
-    ));
-    if let Some(at) = settled {
-        if let Ok(g) = SystemTime::now().duration_since(at) {
-            intake.push_str(&format!(
-                " Your last exchange settled on {} — the thread was dark for {}.",
-                pulse_when(chrono::DateTime::<chrono::Local>::from(at)),
-                human_gap(g.as_secs())
-            ));
-        }
-    }
-    intake.push('\n');
-    intake.push_str(&night_table(&cwd, settled));
+    let mut intake = main_intake_with_pulse(&cwd, &transcript);
     // L052: after a migrate this seat's own session file has been retired, so `resume` below is
     // false and the window would be empty. The thread rides in on the synced capture tail.
     // A kept (stick-placed) transcript resumes, so it gets no "your thread is on disk" pointer.
@@ -11920,10 +12050,12 @@ fn spawn_main(
     retire_on_spawn(MAIN_SID, &cwd); // L368 piece 2, as in spawn_third_place
     let resume = transcript.exists(); // first wake = new session; thereafter = resume the same one
     let session = spawn_claude_pane(app.clone(), MAIN_SID.to_string(), cwd.clone(), resume, true)?;
-    start_tailer(app, MAIN_SID.to_string(), cwd.clone(), cost.0.clone(), board.0.clone());
+    start_tailer(app.clone(), MAIN_SID.to_string(), cwd.clone(), cost.0.clone(), board.0.clone());
     insert_pane(&panes, MAIN_SID.to_string(), session);
     roles.0.lock().unwrap().insert(MAIN_SID.to_string(), "main".to_string());
     names.0.lock().unwrap().insert("M".to_string(), MAIN_SID.to_string()); // committee can target 'M'
+    fixed_seat_began(MAIN_SID); // L370 piece 8: lap close starts the chair fresh, as it does Harmonia
+    start_fixed_seat_lap_close_watch(app, MAIN_SID);
     Ok(SiblingInfo { pane: MAIN_SID.to_string(), cwd, role: "main".to_string() })
 }
 
@@ -18598,7 +18730,7 @@ fn chair_decide_exec(app: &AppHandle, id: &str, approve: bool) -> String {
 /// someone else's context needs a name on it or it is eventually mistaken for the person.
 fn librarian_call_exec(app: &AppHandle, text: &str) -> String {
     let panes = app.state::<Panes>();
-    if !panes.0.lock().unwrap().contains_key(MAIN_SID) {
+    if !panes.0.lock().unwrap().contains_key(MAIN_SID) && !respawning(MAIN_SID) {
         let out = "the Main orchestrator is not awake — nothing was delivered".to_string();
         chair_audit(app, format!("call_chair REFUSED — {out}"));
         return out;
@@ -18615,7 +18747,7 @@ fn librarian_call_exec(app: &AppHandle, text: &str) -> String {
         preview.push('…');
     }
     // L034: THE GATE. Nothing renders into a pane whose prompt is not idle.
-    if let Some(queued) = gate_or_queue(app, MAIN_SID, &msg, &preview) {
+    if let Some(queued) = hold_for_respawn(app, MAIN_SID, &msg, &preview).or_else(|| gate_or_queue(app, MAIN_SID, &msg, &preview)) {
         return queued;
     }
     let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
@@ -18721,7 +18853,7 @@ fn pane_call_chair_exec(app: &AppHandle, from: Option<&str>, text: &str) -> Stri
         return out;
     };
     let panes = app.state::<Panes>();
-    if !panes.0.lock().unwrap().contains_key(dest) {
+    if !panes.0.lock().unwrap().contains_key(dest) && !respawning(dest) {
         let out = "the Main orchestrator is not awake — nothing was delivered".to_string();
         chair_audit(app, format!("call_chair {letter} REFUSED — {out}"));
         return out;
@@ -18756,7 +18888,7 @@ fn pane_call_chair_exec(app: &AppHandle, from: Option<&str>, text: &str) -> Stri
         preview.push('…');
     }
     // L034: THE GATE. Nothing renders into a pane whose prompt is not idle.
-    if let Some(queued) = gate_or_queue(app, dest, &msg, &preview) {
+    if let Some(queued) = hold_for_respawn(app, dest, &msg, &preview).or_else(|| gate_or_queue(app, dest, &msg, &preview)) {
         return queued;
     }
     let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
@@ -18823,7 +18955,7 @@ fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str) -> 
         return out;
     };
     let panes = app.state::<Panes>();
-    if !panes.0.lock().unwrap().contains_key(dest) {
+    if !panes.0.lock().unwrap().contains_key(dest) && !respawning(dest) {
         let out = "the librarian is not awake — nothing was delivered".to_string();
         chair_audit(app, format!("call_librarian {letter} REFUSED — {out}"));
         return out;
@@ -18838,7 +18970,7 @@ fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str) -> 
         preview.push('…');
     }
     // L034: THE GATE. Nothing renders into a pane whose prompt is not idle.
-    if let Some(queued) = gate_or_queue(app, dest, &msg, &preview) {
+    if let Some(queued) = hold_for_respawn(app, dest, &msg, &preview).or_else(|| gate_or_queue(app, dest, &msg, &preview)) {
         // L295: the queued ring carries its letter, so the drain counts it when it delivers it (and not now)
         app.state::<Inbox>().mark_ring(dest, &msg, letter);
         return queued;
@@ -18880,7 +19012,7 @@ fn third_place_call_librarian_exec(app: &AppHandle, text: &str) -> String {
         return out;
     };
     let panes = app.state::<Panes>();
-    if !panes.0.lock().unwrap().contains_key(dest) {
+    if !panes.0.lock().unwrap().contains_key(dest) && !respawning(dest) {
         let out = "the librarian is not awake — nothing was delivered".to_string();
         chair_audit(app, format!("call_librarian [third-place] REFUSED — {out}"));
         return out;
@@ -18890,7 +19022,7 @@ fn third_place_call_librarian_exec(app: &AppHandle, text: &str) -> String {
     let cap = capture_path(dest);
     let preview = "a ring from the Third Place".to_string();
     // L034: THE GATE. Nothing renders into a pane whose prompt is not idle.
-    if let Some(queued) = gate_or_queue(app, dest, &msg, &preview) {
+    if let Some(queued) = hold_for_respawn(app, dest, &msg, &preview).or_else(|| gate_or_queue(app, dest, &msg, &preview)) {
         return queued;
     }
     let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
@@ -18922,7 +19054,7 @@ fn harmonia_call_librarian_exec(app: &AppHandle, text: &str) -> String {
         return out;
     };
     let panes = app.state::<Panes>();
-    if !panes.0.lock().unwrap().contains_key(dest) {
+    if !panes.0.lock().unwrap().contains_key(dest) && !respawning(dest) {
         let out = "the librarian is not awake — nothing was delivered".to_string();
         chair_audit(app, format!("call_librarian [harmonia] REFUSED — {out}"));
         return out;
@@ -18935,7 +19067,7 @@ fn harmonia_call_librarian_exec(app: &AppHandle, text: &str) -> String {
         preview.push('…');
     }
     // L034: THE GATE. Nothing renders into a pane whose prompt is not idle.
-    if let Some(queued) = gate_or_queue(app, dest, &msg, &preview) {
+    if let Some(queued) = hold_for_respawn(app, dest, &msg, &preview).or_else(|| gate_or_queue(app, dest, &msg, &preview)) {
         return queued;
     }
     let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
@@ -31772,5 +31904,119 @@ mod harmonia_tests {
             assert!(!body(&s, f).contains("HARMONIA"), "{f}: Harmonia's retire must not depend on a ring path");
         }
         assert!(!body(&s, "fn on_pane_exit(").contains("retire"), "crash recovery keeps --resume");
+    }
+}
+
+#[cfg(test)]
+mod l370_fixed_seat_retire_tests {
+    use super::*;
+
+    fn src() -> String {
+        fs::read_to_string("src/main.rs").expect("read main.rs").replace("\r\n", "\n")
+    }
+    fn body(s: &str, header: &str) -> String {
+        // anchored at a line start: the definition, never this module's own text naming it (the first red run passed 2 rows that way)
+        let f = s.split(&format!("\n{header}")).nth(1).unwrap_or_else(|| panic!("{header} is not defined")).to_string();
+        f.split("\n}\n").next().unwrap_or(&f).to_string()
+    }
+    fn lap() -> Option<String> {
+        Some("D716".to_string())
+    }
+
+    #[test]
+    fn a_filed_lap_respawns_an_idle_seat_with_an_empty_inbox() {
+        assert_eq!(lap_close_tick(true, true, lap(), true, 0, false), LapCloseTick::Respawn("D716".into()));
+    }
+
+    #[test]
+    fn a_busy_seat_is_marked_and_waits_for_its_turn_to_end() {
+        assert_eq!(lap_close_tick(true, true, lap(), false, 0, false), LapCloseTick::Mark("D716".into()));
+    }
+
+    #[test]
+    fn a_queued_message_is_delivered_to_the_session_it_was_meant_for_first() {
+        assert_eq!(lap_close_tick(true, true, lap(), true, 1, false), LapCloseTick::Mark("D716".into()));
+    }
+
+    #[test]
+    fn the_app_leaving_marks_and_never_respawns() {
+        assert_eq!(lap_close_tick(true, true, lap(), true, 0, true), LapCloseTick::Mark("D716".into()));
+    }
+
+    #[test]
+    fn nothing_happens_with_no_filed_lap_the_retire_off_or_the_seat_asleep() {
+        assert_eq!(lap_close_tick(true, true, None, true, 0, false), LapCloseTick::Wait);
+        assert_eq!(lap_close_tick(false, true, lap(), true, 0, false), LapCloseTick::Wait, "intake full: off");
+        assert_eq!(lap_close_tick(true, false, lap(), true, 0, false), LapCloseTick::Wait, "not in the pane map");
+    }
+
+    #[test]
+    fn a_seat_being_started_again_is_respawning() {
+        let p = "l370-test-respawning-seat";
+        assert!(!respawning(p));
+        harvest_guard::recover(reopening().lock()).insert(p.to_string());
+        assert!(respawning(p));
+        harvest_guard::recover(reopening().lock()).remove(p);
+        assert!(!respawning(p));
+    }
+
+    /// Both seats start their own watch at spawn, with their session's start time, as Harmonia does.
+    #[test]
+    fn the_chair_and_the_librarian_start_their_lap_close_watch_at_spawn() {
+        let s = src();
+        for (f, sid) in [("fn spawn_main(", "MAIN_SID"), ("fn spawn_librarian(", "LIBRARIAN_SID")] {
+            let b = body(&s, f);
+            let began = b.find(&format!("fixed_seat_began({sid});")).unwrap_or_else(|| panic!("{f}: no session start"));
+            let watch = b.find(&format!("start_fixed_seat_lap_close_watch(app, {sid});")).unwrap_or_else(|| panic!("{f}: no watch"));
+            assert!(b.find("insert_pane(").unwrap() < began && began < watch, "{f}: the start is stamped after the pane is in, before the watch");
+        }
+    }
+
+    /// The watch reads the switch, the ledger against the seat's own start, its idle stamp, its inbox and the Leave, through the tick.
+    #[test]
+    fn the_watch_decides_by_the_tick_on_the_ledger_and_the_seat() {
+        let b = body(&src(), "fn start_fixed_seat_lap_close_watch(");
+        for want in ["retire::enabled(", "retire::filed_after(&rows, fixed_seat_since(sid))", "PaneGate::Ready", "Inbox>().depth(sid)", "LEAVE_PHASE.load(", "lap_close_tick(", "retire::mark(", "fixed_seat_respawn_fresh(&app, sid)", "chair_audit("] {
+            assert!(b.contains(want), "{want}");
+        }
+    }
+
+    /// The respawn is Harmonia's sequence: held from before the kill until the new session is in, the transcript to the attic before
+    /// the resume decision, and the session's start stamped so the same filed row does not fire again.
+    #[test]
+    fn the_respawn_holds_the_seat_from_kill_to_insert_and_stamps_its_start() {
+        let b = body(&src(), "fn fixed_seat_respawn_fresh(");
+        let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("{n}"));
+        assert!(at("reopening().lock()).insert(") < at(".remove(sid)"));
+        assert!(at(".remove(sid)") < at("retire_on_spawn(sid, &cwd)"));
+        assert!(at("retire_on_spawn(sid, &cwd)") < at("let resume = transcript.exists();"));
+        assert!(at("insert_pane(") < at("fixed_seat_began(sid);"));
+        assert!(at("fixed_seat_began(sid);") < at("reopening().lock()).remove(sid)"));
+        assert!(b.contains("MAIN_SID => Some(main_intake_with_pulse(&cwd, &transcript))") && b.contains("LIBRARIAN_SID => librarian_intake()"));
+    }
+
+    /// One builder of the chair's intake: the spawn and the respawn write the same thing.
+    #[test]
+    fn the_chair_intake_is_built_once_for_the_spawn_and_the_respawn() {
+        let s = src();
+        assert!(body(&s, "fn spawn_main(").contains("let mut intake = main_intake_with_pulse(&cwd, &transcript);"));
+        assert!(body(&s, "fn main_intake_with_pulse(").contains("night_table(cwd, settled)"));
+    }
+
+    /// Every ring into the chair or the librarian holds for a respawn instead of refusing it as asleep.
+    #[test]
+    fn every_ring_to_a_fixed_seat_holds_while_it_is_started_again() {
+        let s = src();
+        for (f, dest) in [
+            ("fn librarian_call_exec(", "MAIN_SID"),
+            ("fn pane_call_chair_exec(", "dest"),
+            ("fn pane_call_librarian_exec(", "dest"),
+            ("fn third_place_call_librarian_exec(", "dest"),
+            ("fn harmonia_call_librarian_exec(", "dest"),
+        ] {
+            let b = body(&s, f);
+            assert!(b.contains(&format!("contains_key({dest}) && !respawning({dest})")), "{f}: the awake check");
+            assert!(b.contains(&format!("hold_for_respawn(app, {dest}, &msg, &preview).or_else(|| gate_or_queue(app, {dest}, &msg, &preview))")), "{f}: the hold");
+        }
     }
 }
