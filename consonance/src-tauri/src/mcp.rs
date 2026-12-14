@@ -45,6 +45,11 @@ const THIRD_PLACE_NOT_ECHOED: &str = "Your words are not echoed on the shared bo
 /// carries one verb, call_librarian (`new`), to the one seat its address row names.
 pub const THIRD_PLACE_MOUNT: &str = "third-place";
 
+/// HARMONIA, THE LANDER'S SEAT (L368, named 07:19). Not a letter: a fixed seat, like the librarian and the Third Place. This identity
+/// resolves to the `harmonia` seat, whose one address row is `call_librarian` (the landing's ring). The literal is B's; the seat's
+/// spawn, intake and retire are O's, and the name must match O's `HARMONIA_SID` seat when the two branches meet.
+pub const HARMONIA_MOUNT: &str = "harmonia";
+
 // per-verb refusal throttle state: verb -> (last posted ms, refusals absorbed since)
 static REFUSALS: Mutex<Option<HashMap<String, (u64, u32)>>> = Mutex::new(None);
 const REFUSAL_WINDOW_MS: u64 = 60_000;
@@ -528,6 +533,7 @@ impl ConsonanceMcp {
     fn seat(&self) -> String {
         match &self.identity {
             Some(m) if m == THIRD_PLACE_MOUNT => "third_place".to_string(),
+            Some(m) if m == HARMONIA_MOUNT => "harmonia".to_string(),
             Some(l) => crate::seat_role_for_letter(l).to_string(),
             None => "committee".to_string(),
         }

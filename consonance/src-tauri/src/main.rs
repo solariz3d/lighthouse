@@ -16072,6 +16072,10 @@ pub const ADDRESS_TABLE: &[AddressRow] = &[
     // Unlike row 1 this row ROUTES: `call_chair`'s gate admits a committee seat by it, and `pane_call_chair_exec` takes its one
     // destination from it (workchain_row_tests).
     AddressRow { from_seat: "committee", verb: "call_chair", to: MAIN_SID },
+    // L368 (B): Harmonia, the lander's own seat (named 07:19). The landing is the one ring that comes back to the librarian (his
+    // 06:49 workchain: "only the real finished landings come back the lib"); the lander rings it from her own seat, not a lettered
+    // pane. One verb, to one seat. No row INTO her: the chair reaches her by dispatch, as it reaches any seat (harmonia_row_tests).
+    AddressRow { from_seat: "harmonia", verb: "call_librarian", to: LIBRARIAN_SID },
 ];
 
 /// The one destination a seat may reach with a verb, or None — and None is REFUSED, never
@@ -18893,6 +18897,51 @@ fn third_place_call_librarian_exec(app: &AppHandle, text: &str) -> String {
     }
 }
 
+/// L368 (B): HARMONIA, THE LANDER, SPEAKING INTO THE LIBRARIAN. Row 5 of `ADDRESS_TABLE`, built as `pane_call_librarian_exec` is, apart
+/// from it because she has no letter: the system names the voice `[harmonia:HAR]` from the mount, and the audit row
+/// `call_librarian [harmonia] -> LIB [..]` carries a preview, because a landing is work and its pointer belongs on the board. The
+/// destination is the table's, so removing the row refuses here as at the gate.
+fn harmonia_call_librarian_exec(app: &AppHandle, text: &str) -> String {
+    let Some(dest) = address_row("harmonia", "call_librarian") else {
+        let out = "no address row for harmonia -> call_librarian — nothing was delivered".to_string();
+        chair_audit(app, format!("call_librarian [harmonia] REFUSED — {out}"));
+        return out;
+    };
+    let panes = app.state::<Panes>();
+    if !panes.0.lock().unwrap().contains_key(dest) {
+        let out = "the librarian is not awake — nothing was delivered".to_string();
+        chair_audit(app, format!("call_librarian [harmonia] REFUSED — {out}"));
+        return out;
+    }
+    let msg = format!("[harmonia:HAR] {text}");
+    let msg = with_send_stamp(&msg, chrono::Utc::now());
+    let cap = capture_path(dest);
+    let mut preview: String = text.chars().take(110).collect();
+    if text.chars().count() > 110 {
+        preview.push('…');
+    }
+    // L034: THE GATE. Nothing renders into a pane whose prompt is not idle.
+    if let Some(queued) = gate_or_queue(app, dest, &msg, &preview) {
+        return queued;
+    }
+    let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
+    let delivered = inject_to_pane(&panes, dest, &msg, &app.state::<PaneEmus>());
+    let receipt = match delivered {
+        Ok(submit) => delivery_receipt(await_render(&cap, before, &receipt_needle(text), &receipt_needle_tail(text)), submit),
+        Err(_) => Receipt::NotAttempted,
+    };
+    match delivered {
+        Ok(_) => {
+            chair_audit(app, format!("call_librarian [harmonia] -> LIB [{receipt:?}]: \"{preview}\""));
+            ring_reply("the librarian", receipt)
+        }
+        Err(e) => {
+            chair_audit(app, format!("call_librarian [harmonia] -> LIB FAILED: {e}"));
+            format!("delivery failed: {e}")
+        }
+    }
+}
+
 fn chair_scrollback_exec(app: &AppHandle, target: &str) -> String {
     let panes = app.state::<Panes>();
     let names = app.state::<PaneNames>();
@@ -21199,6 +21248,8 @@ fn main() {
                             }
                             if from.as_deref() == Some(mcp::THIRD_PLACE_MOUNT) {
                                 let _ = reply.send(third_place_call_librarian_exec(&chair_handle, &text));
+                            } else if from.as_deref() == Some(mcp::HARMONIA_MOUNT) {
+                                let _ = reply.send(harmonia_call_librarian_exec(&chair_handle, &text));
                             } else {
                                 let _ = reply.send(pane_call_librarian_exec(&chair_handle, from.as_deref(), &text));
                             }
@@ -24908,7 +24959,10 @@ mod address_table_tests {
         // AMENDED L307 (O), by name: the fourth row is the panes' call_chair (his 06:49 workchain), with its own tests
         // (`workchain_row_tests`).
         assert_eq!(address_row("committee", "call_chair"), Some(MAIN_SID));
-        assert_eq!(ADDRESS_TABLE.len(), 4, "a fifth row lands with its own tests");
+        // AMENDED L368 (B), by name and on purpose: the fifth row is Harmonia's call_librarian (the lander's own seat, named 07:19),
+        // and it lands with its own tests (`harmonia_row_tests`). A sixth row still turns this red.
+        assert_eq!(address_row("harmonia", "call_librarian"), Some(LIBRARIAN_SID));
+        assert_eq!(ADDRESS_TABLE.len(), 5, "a sixth row lands with its own tests");
         // ui/chain-indicator.js reads `call_chair -> Main` (no actor) as the librarian's ring (D476). AMENDED L307 (O), by name: there
         // are now two call_chair holders, so the check moves from "one holder" to "one UNLETTERED audit row": the pane's row names its
         // letter (`call_chair <letter> -> Main`), which the chip's `^call_chair -> Main \[` does not match (`workchain_row_tests`).
@@ -24941,6 +24995,42 @@ mod address_table_tests {
         let mcp = fs::read_to_string("src/mcp.rs").expect("read mcp.rs").replace("\r\n", "\n");
         let gate = mcp.split("fn auth_librarian(").nth(1).expect("auth_librarian moved");
         assert!(gate.split("\n    }\n").next().unwrap_or(gate).contains("== \"librarian\""), "call_chair's gate admits the librarian seat, as row 1 says");
+    }
+}
+
+/// L368 (B): HARMONIA'S ROW. The lander's seat rings the librarian, and nothing else.
+#[cfg(test)]
+mod harmonia_row_tests {
+    use super::*;
+
+    fn body(file: &str, head: &str) -> String {
+        let src = fs::read_to_string(file).expect("read own source").replace("\r\n", "\n");
+        let f = src.split(head).nth(1).unwrap_or_else(|| panic!("{head} moved — re-point this test")).to_string();
+        f.split("\n}\n").next().unwrap_or(&f).to_string()
+    }
+
+    #[test]
+    fn harmonia_rings_the_librarian_and_has_no_other_row() {
+        assert_eq!(address_row("harmonia", "call_librarian"), Some(LIBRARIAN_SID));
+        assert_eq!(address_row("harmonia", "call_chair"), None, "the landing goes to the librarian, not the chair");
+        assert_eq!(ADDRESS_TABLE.iter().filter(|r| r.from_seat == "harmonia").count(), 1, "one verb, one row");
+        assert!(ADDRESS_TABLE.iter().all(|r| r.to != "harmonia"), "no row INTO her: the chair reaches her by dispatch");
+    }
+
+    #[test]
+    fn harmonia_s_mount_resolves_to_her_seat_and_her_ring_to_her_executor() {
+        let seat = body("src/mcp.rs", "    fn seat(&self) -> String {");
+        assert!(seat.contains("Some(m) if m == HARMONIA_MOUNT => \"harmonia\".to_string()"), "the mount names the seat");
+        let src = fs::read_to_string("src/main.rs").unwrap().replace("\r\n", "\n");
+        let route = src.split("mcp::ChairCmd::CallLibrarian { from, text, reply } => {").nth(1).expect("dispatch moved");
+        let route = route.split("\n                        }\n").next().unwrap_or(route);
+        assert!(route.contains("Some(mcp::HARMONIA_MOUNT)") && route.contains("harmonia_call_librarian_exec("),
+            "a lettered-pane executor would refuse her: her mount carries no letter");
+        let exec = body("src/main.rs", "fn harmonia_call_librarian_exec(");
+        assert!(exec.contains("address_row(\"harmonia\", \"call_librarian\")"), "the destination is the table's");
+        assert!(!exec.contains("LIBRARIAN_SID") && !exec.contains("resolve_pane"), "no literal destination, no target");
+        assert!(exec.contains("format!(\"[harmonia:HAR] {text}\")"), "the system names her from the mount");
+        assert!(exec.find("gate_or_queue(").unwrap() < exec.find("inject_to_pane(").unwrap(), "the idle gate before the write");
     }
 }
 
