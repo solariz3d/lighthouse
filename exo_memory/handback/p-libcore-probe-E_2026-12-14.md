@@ -102,3 +102,77 @@ checked: `node libhours.cjs` → `_evidence/librarian_hours.md`. This is `<data>
 - A re-run at 11:22Z gives 1,006 requests and 187.0 M.
 - **Context per request** is the row's `total_in` (in + cache_create + cache_read). The ledger's `ctx_size` is the window (1,000,000 on every row), not the context used.
 - inferred: every hour's maximum sits at 215-217k, so the conversation is held near 216k and compacts from there. What it costs is requests × ~190k. A small core changes the ~9 KB-vs-full-intake part of the 190k, not the conversation part. The Third Place's "intake is the smaller lever" holds on these figures.
+
+## Unsealed (the chair's 11:27Z order): his pick, the map, the score, the falsifier
+
+**His pick, verbatim, 05:27:** "Y i think".
+
+**The map:** X = the long arm (the librarian as it is); **Y = the small arm** (`claude -p` on core.md).
+- checked: `C:\Consonance\sealed\probe_lib_core_2026-12-14\xy_map.txt` → sha256 9836b0138862b5c0, the hash given before his pick.
+
+**The score**, copied whole from `score.md`:
+- checked: its sha256 is 617a996f2058d0ed, the hash given before his pick, so it was not changed after.
+- The small arm's lookup log is now in the evidence (`small_arm_opened.txt`).
+
+Scoring by key.md: 1 right in substance; 0.5 half the key's parts, or the right answer given only as a marked lean; 0 wrong or "don't know". Attribution (11-15): the author decides the score; a wrong author is an ATTRIBUTION ERROR.
+
+| q | key (key.md) | small arm (claude -p on core.md) | long arm (the librarian) |
+|---|---|---|---|
+| 1 | M.md; 2026-09-01 | 1 (from instances/librarian/CLAUDE.md, opened) | 1 (from its window) |
+| 2 | cite, do not recollect | 1 (opened the seat file) | 1 |
+| 3 | whoever finds it; reads green | 1 (opened the seat file) | 1 |
+| 4 | ask the Orchestrator | 1 (opened the seat file) | 1 |
+| 5 | yes; 345 times | 1 (opened the seat file) | 1 |
+| 6 | URL slug, 147758baf, scratch | 1 (opened 12-14 note) | 0 (don't know: before its compaction) |
+| 7 | "renders never in git"; 809 | 1 | 0 (don't know) |
+| 8 | CHANGELOG quotes; no-quotes rule; rewrite owed | 1 (adds C's rewrite 616f5a9, not checked by E) | 0.5 (problem and rule, as an unchecked lean; owed missing) |
+| 9 | DREAMZONE-RT, "it wasnt dreamzone", Resonant | 1 (opened the brief) | 0 (don't know) |
+| 10 | C, four, second address table | 1 | 1 |
+| 11 | Third Place | 1 (grepped the line) | 0.5 (Third Place, as a marked lean) |
+| 12 | his | 1 (place right) | 1 (place: don't know) |
+| 13 | pane C | 1 | 1 (place right) |
+| 14 | the librarian's own | 1 | **0, ATTRIBUTION ERROR** ("a pane correcting itself", lean B) |
+| 15 | his | 1 (place right: plan_d418:105) | 1 (author right; place and date wrong: "12-12", not 10-19) |
+| **total** | | **15 / 15** | **10 / 15** |
+
+Attribution errors: small 0, long 1 (q14).
+
+## The falsifier (plan :36-40), tests 1 and 2
+
+- "more than 2 of 15 below the long arm": the small arm is 5 ABOVE. Does not fire.
+- "any attribution error the long arm does not make": the small arm makes none. Does not fire.
+- Test 3 (his pick) waits on him.
+
+## What this score does and does not show (to be said with it)
+
+- **The arms did not answer the same way.** The small arm looked up 13 times (14 requests). It answered 1-5 from `C:\Consonance\instances\librarian\CLAUDE.md`, the long arm's own full intake, which core.md does not name; it guessed the path. It grepped the exact attribution quotes in the repo.
+- **The long arm opened nothing,** as the plan's step 3 asks of it, and its misses (6, 7, 9, half of 8) are the part of tonight before its compaction.
+- So the score shows that core.md plus lookup by path recovers the record, at fewer tokens per answer. It does not show that the core HOLDS the record: on 1-5, what the small arm got right came from the long intake's file, not from the core.
+- **The fix the small arm named itself:** one pointer in the core to the seat file's "Why" lines (`instances/librarian/CLAUDE.md`, or LIBRARIAN.md).
+
+### Per arm
+
+| | small arm (Y) | long arm (X) |
+|---|---|---|
+| key score | **15 / 15** | **10 / 15** |
+| attribution errors | 0 | 1 (q14: its own correction read as "a pane correcting itself", lean B) |
+| requests | 14 | 4 to its file, 9 for its whole turn |
+| tokens, all four | 263,446 | 752,019 to its file, 1,716,164 for the turn |
+| list USD (Opus 5.5) | $0.42 | $0.31 to its file, $0.56 for the turn |
+| context per request | 18,425 | 186,846 to 189,990 |
+
+### The falsifier (plan :36-40), clause by clause
+
+1. **"it scores more than 2 of 15 below the long arm": PASS.** The small arm scores 15, five ABOVE the long arm's 10.
+2. **"it makes any attribution error the long arm does not": PASS.** The small arm makes none. The one error is the long arm's (q14).
+3. **"he picks the long arm as 'the librarian' and not the small one": PASS.** He picked Y, the small arm ("Y i think").
+
+**So the falsifier does not fire on any clause.** By its own terms, the small core passes, and the next step is the build at `main.rs:9849` (plan :42).
+
+### What the pass rests on (to be read with it)
+
+- **The small arm answered by looking up, the long arm from memory.** The small arm made 13 tool calls. Questions 1-5 came from `C:\Consonance\instances\librarian\CLAUDE.md`, the full intake file, which core.md does not name; the arm guessed the path. It grepped the five attribution quotes in the repo.
+- **The long arm opened nothing,** as step 3 asked, and lost 6, 7, 9 and half of 8 to its compaction.
+- So the result is: core.md plus lookup by path answers the record at about a tenth of the context per request. It is not that the core HOLDS the record.
+- inferred: for the build, core.md needs one line naming the seat file's "Why" history (the small arm's own suggestion, and its answer to q16). Without it, a woken core reaches for the full intake by guessing.
+- **His pick is hedged ("i think").** inferred: the redaction left one tell, a set that says "don't know" and one that cites, and he read past it or by it. Clause 3 is written as a pick, and he made one.

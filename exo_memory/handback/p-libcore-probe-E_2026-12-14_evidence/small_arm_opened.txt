@@ -1,0 +1,13 @@
+Glob C:\Consonance pattern=**/exo_memory/BOOT.md
+Glob C:\consonance-scratch\e-libcore\small pattern=*
+Glob C:\Consonance\lighthouse pattern=exo_memory/librarian/*2026-12-1*
+Read C:\Consonance\lighthouse\exo_memory\librarian\core_dropped.md
+Read C:\Consonance\lighthouse\exo_memory\librarian\2026-12-14.laptop.md
+Grep C:\Consonance\instances\librarian\CLAUDE.md pattern=(first|matters most|WRONG|compaction|empty turn|silence|Silence)
+Read C:\Consonance\instances\librarian\CLAUDE.md
+Grep C:\Consonance\lighthouse\exo_memory\briefs\t180_home_launcher.md pattern=dreamzone|Dreamzone|DreamZone
+Grep C:\Consonance\lighthouse\exo_memory pattern=Amended after C|wrong as written|wrong-as-written
+Read C:\Consonance\lighthouse\exo_memory\briefs\t180_home_launcher.md
+Grep C:\Consonance\lighthouse\exo_memory\loop\plan_graph_workchain_2026-12-14.md pattern=Amended after C
+Grep C:\Consonance\lighthouse\exo_memory pattern=A sense is a code|useless reviews and testing|second address table|top-level ui_track.json and concluded|do things good right away
+Read C:\Consonance\lighthouse\exo_memory\third_place\translation_problem_2026-12-14.md
