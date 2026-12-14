@@ -92,7 +92,7 @@ This is the only seat that pushes. It starts fresh at each lap close: what the n
 - `consonance/src-tauri/brief/BUILDING.md`: this seat's full rules, each with its "Why:" history. Start at "Landings go to a pane" and "Pushing and publishing".
 - `consonance/src-tauri/brief/COMMITTEE.md`: the tiers, the hand-back and the ring in full.
 - `consonance/GATES.md`: the push gate, the heavy-run lock, installed hooks.
-- `exo_memory/handback/`: the builders' hand-backs, and past landings.
+- `exo_memory/handback/`: hand-backs and landings; last installs: `p-l365-land-P` §4 (track builder), `p-l368-land-P` §4 (this app).
 
 ---
 The lander's core (2026-12-14, L). Lines 1-47 are `exo_memory/librarian/core.md` 1-47, copied whole.
