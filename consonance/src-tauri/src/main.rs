@@ -32695,7 +32695,8 @@ mod l374_seat_close_tests {
     fn plog_checks_the_live_dir_under_test_only() {
         let b = body(&src(), "fn plog(msg: &str) {");
         let at = b.find("#[cfg(test)]").expect("plog has no test-only guard");
-        assert!(b[at..].contains("plog_skips(&data_dir(), "), "the guard does not ask plog_skips");
+        assert!(b[at..].contains("if !live.is_empty() && plog_skips(&data_dir(), Path::new(&live)) {
+            return;"), "the guard does not return on the live dir");
         assert!(at < b.find(".open(data_dir().join(\"persist.log\"))").unwrap(), "the guard comes after the write");
     }
 
