@@ -1,3 +1,287 @@
+# What makes a T-180 track a real one: the layouts on disk, the room's research, and the score a design is held to (L365 stage 7b-0, 2026-12-14)
+
+His 01:15: "research all the tracks we have on disk made by real people first, and then couple it with all the real research behind what makes a t-180 track a real one ... i could just make it if the track you make is buns".
+
+Sections, each by the pane that wrote it:
+- **§brief** (A): one page a designer can start from.
+- **§layouts** (A): the T-180 layouts on L against the corpus's 16. The mesh reads of the missing ones are NOT in yet; they follow A's load traces.
+- **§research** (A): what the room's research files say a track must be, with the file and line.
+- **§score** (A): the corpus table, the rule, and the script.
+- **§web** (B): the web pass.
+
+Tracks and authors are named by label only. The labels are the corpus's own ("track A" to "track L", "T-180 Bowl Track"), plus three new ones defined in §layouts.
+
+How the claims are marked: `checked:` has its command or file and line beside it. `inferred:` is a claim nobody ran. In §research the lines were found by three reading agents and 20 of them were re-opened at source by A; all 20 matched (checked: `sed -n <line>p` on each file, 2026-12-14). The rest carry the agents' line numbers and are inferred to that extent.
+
+---
+
+## §brief: what to build, in one page (A)
+
+Every number here is repeated with its source in §research or §score.
+
+**1. Length.** The 16 real layouts fall in four groups: about 2.0–2.5 km (four short layouts), 7.4–9.2 km (four), 19–24 km (five), and 31–43 km (three). A lap at the pooled median speed of 460 km/h takes about 1 minute at 8 km and about 2.7 minutes at 21 km. A design under 2.0 km or over 43.3 km is outside the real layouts.
+
+**2. The road is a bowl, not a flat ribbon.** About half of every class is a bowl (a flatter floor curving up the outside), about a quarter a half-pipe, about a fifth flat. Width is 33 m at the median (28–46 m). Flat road under 8° is only 5–20 % of the drivable area on most real layouts.
+
+**3. It is banked everywhere, and more as it tightens.** The centre's bank at the median: straight 11°, sweep 20°, turn 28°, tight 31°. The steepest point across a section is 43–82° at the median.
+
+**4. Corners open and close in steps.** The pattern is sweep, turn, tight, turn, sweep. A straight leads into a tight corner 3 times in 100; into a sweep 78 times in 100. A whole corner that reaches "tight" is about 212 m long and turns about 88° (its range is 64–618 m and 32–256°).
+
+**5. Radii.** Tight is about 102 m (51–163), turn about 296 m (218–448), sweep about 800 m (585–1,205), on the centreline. The line a car drives is wider: on one long layout the centreline's median turn radius read 454 m and the replays drove about 300 m.
+
+**6. Straights are short.** A run of straight is 48 m at the median and 224 m at the 90th percentile. Nothing in the real layouts repeats at a fixed distance: no rhythm peak was found between 16 m and 512 m.
+
+**7. It never stops rising and falling.** Vertical curvature on T-180 layouts is about ten times a normal circuit's. A word climbs or drops about 6–9 m at the 10th and 90th percentiles; on the two long layouts measured for it, 21–31 % of the lap is climbing and 19–24 % dropping.
+
+**8. Jumps are rare and big.** 19 jumps in 255 km. The gap is 125 m at the median (81–206 m) and the drop 14 m (2–28 m). Every one of the 19 is followed by a straight: the landing ramp. Take-off ramps measured 3–7 % up; take-off angles from −7° to +11°. In the air the car falls at 3.2–6.3 g, not 1 g, so a jump check has to hold at both ends of that range.
+
+**9. Wall-rides and inversions come in runs, on some layouts only.** A wall-ride is road banked past 60°, an inversion past 110°. 10 of the 16 layouts have a wall-ride word and 9 an inversion word; four layouts hold most of them. A wall-ride run is 48 m at the median (up to 214 m at the 90th percentile). Wall-rides lead into more wall-ride (55 %) or an inversion (14 %); an inversion leads into inversion (70 %) or back to a wall-ride (30 %), never straight to level road.
+
+**10. Loads.** The cars run at 285 / 460 / 645 km/h (10th / 50th / 90th percentile of the measured laps). At 460 km/h a 102 m corner is 16 g and a 51 m corner 33 g. The suspension runs out at about 20–25 g; the floor of the car meets the road at about 47 g; 90 g is the highest load a car is known to have survived, on the finest mesh of the set. The editor's own lines are 25, 40 and 55 g held for 0.5 s, and 90 g.
+
+**11. The mesh matters as much as the shape.** Road rows about 2 m apart, seams between rows under about 1° at the median, finer where the road curves hard. Roll no faster than 0.93°/m (the editor's amber line; red is 1.21°/m). The soft-contact block the builder already writes is required.
+
+**12. What nobody knows.** No file gives a minimum speed for a wall-ride or an inversion, a landing-angle rule, or a load at which the car is sure to break. §research says so line by line.
+
+---
+
+## §layouts: the T-180 layouts on L against the corpus (A)
+
+**The corpus** is `src/doc/corpus.json` in the builder (schema t180b.corpus/1): 16 layouts, 255,190 m, 4,045 words.
+- checked: `node -e "const c=require('./src/doc/corpus.json'); …"` on builder d713d85d5 → 16 layouts; lengths below; `sharedWordsSkipped` names nine layouts.
+- It was read on D, from the learning library there (`handback/p-d182-corpus-E_2026-09-27.md:4`).
+
+| label | read length m | words counted | group |
+|---|---|---|---|
+| track A | 43,316 | 695 | 31–43 km |
+| track B | 34,353 | 514 | 31–43 km |
+| track C | 30,963 | 590 | 31–43 km |
+| track D (long) | 23,791 | 375 | 19–24 km |
+| track E | 20,968 | 338 | 19–24 km |
+| track F | 20,681 | 354 | 19–24 km |
+| track G | 20,298 | 394 | 19–24 km |
+| track D (medium) | 19,227 | 74 (the rest is track D long's road) | 19–24 km |
+| track H | 9,166 | 205 | 7.4–9.2 km |
+| track I | 8,327 | 147 | 7.4–9.2 km |
+| track K | 7,852 | 162 | 7.4–9.2 km |
+| track D (short) | 7,415 | 92 | 7.4–9.2 km |
+| track L | 2,459 | 39 | 2.0–2.5 km |
+| track I (short) | 2,308 | 4 (the rest is track I's road) | 2.0–2.5 km |
+| T-180 Bowl Track | 2,058 | 30 | 2.0–2.5 km |
+| track J | 2,008 | 32 | 2.0–2.5 km |
+
+**On L.** AC's `content/tracks` holds 36 folders. By each folder's own `ui_track.json`, 15 are tagged for the T-180: 12 made by real people and 3 exported by this builder. The packet's "4 of 36" counted only folder names that contain "t180".
+- checked: a node listing of every folder's `ui_track.json` name, length, width, author and tags (2026-12-14, read only) → 15 tagged; 21 are the game's own circuits.
+
+| what is on L | layouts | in the corpus? |
+|---|---|---|
+| tracks A, B, C, E, F, G, J, K | one each | yes |
+| track H | 2 on L (the normal one and one more) | the normal one; the other is the same road (the builder's findings §7f) |
+| track I | 2 (full and short) | yes, both |
+| **track M** (new label: about 10 km by its own card) | 1 | **no.** Its read did not close on D: it stopped at the walk limit or lost the road, and it was left out rather than counted from a wrong walk (findings §7f) |
+| **track N** (new label: two layouts, long and medium, by a fourth author) | 2 | **no.** It was outside the learning library's rule of three authors (findings §7c). An older read on D gave 54.0 km and 8 jumps for the long layout and 16.9 km and 2 jumps for the medium |
+| **builder exports** (new label: three tracks written by this builder, 3.8 km, 10.1 km and 13.2 km by their cards) | 3 | no. They are not real people's tracks in the corpus's sense; whether the 13.2 km one is his own design is not checked |
+
+**Not on L, so not readable from here (D only):** track D (three layouts), track L and "T-180 Bowl Track". The findings also name, on D and outside the corpus: other tracks by track D's author, copies of track I by one of its two authors alone, and one track with no author. None of those can be read from L.
+
+**Still to do, after A's load traces finish (reading a mesh is CPU work that would spoil the timing):**
+1. Read track M and both layouts of track N on L with the corpus's own reader, and say whether each closes.
+2. Re-read the corpus layouts that are on L, and print each one's make-up (each class's share of the lap by length, its jumps, its height range) and its own score by the §score rule. That shows what a real layout scores, so the rule is not stricter than the real ones.
+3. Read the 13.2 km builder export the same way, for comparison only.
+
+The reader is not in the builder's tree today. It is in the builder's history from before the rewrite: `git show backup/pre-rewrite-main-L:tools/read_track.cjs` (with `tools/kn5.cjs` and `tools/corpus.cjs` beside it), in the checkout on L. Those three files carry track and author names, so they stay out of this repo; copies are in scratch at `C:\consonance-scratch\a-l365\trk\tools\`.
+- checked: `git log backup/pre-rewrite-main-L -1 -- tools/read_track.cjs` → 8868531 (2026-09-28); `git merge-base --is-ancestor 8868531 origin/main` → not an ancestor.
+
+---
+
+## §research: what the room's files say a T-180 track must be (A)
+
+File names are short here; the full paths are at the end of the section.
+
+### The car, and what it asks of the road
+
+- **Speed.** Pooled over seven layouts' laps: 285 / 460 / 645 / 764 km/h at the 10th / 50th / 90th / 99th percentile, 967 at the most (findings §3d :474). The builder's design speed is the median, 460, and its cap the 99th, 764 (:476-485). On the four layouts with their own figure the median runs from 417 to 576 km/h (:467-473).
+- **Downforce is what holds it on banks and walls.** It is linear in speed, 200 N per m/s on the installed car (150 on the newer source), and acts along the car's own down axis, so it follows the car onto a wall (car :117, :83-84). At 360 km/h it is about 2.4 times the car's weight (:126-127, inferred there).
+- **It needs road close under it.** The installed car looks for a surface with a 1.0 m ray from 0.4 m above and 1.0 m ahead of its centre: full downforce with the road within 0.5 m, none at 0.9 m, none at all if the ray hits nothing (car :75-77). The newer source uses a 2.0 m ray (:79-82). A gap, a hole or a lip the car flies over switches the downforce off.
+- **Jacks.** Four, 1.2 m long. One acts only if road is within its reach under the car (car :93-100).
+- **It drifts.** Each wheel steers ±180°; the car corners at 30–60° of drift with a 3.43 m wheelbase, so it sweeps a wider path than its 1.8 m track (car :63-66, :149-150, inferred there). No file says how much width it needs.
+- **Mass and springs.** 850 kg; 0.5 m of coilover range at 80,000 N/m (car :106, :122-123). The suspension runs out at about 20 g (findings §4 :44-46); a later simulation put the stop at 24–26 g (soft :62).
+- **Grip.** The road surface's own figure on T-180 tracks runs 0.75 to 1.1, and the game's default road is 1.0 (grip :16-17, :44-46). The builder writes 100 % unless a piece says otherwise (:66-75).
+- **Not stated anywhere:** a minimum speed for a wall-ride or an inversion, a bank angle or loop radius limit, a width the car needs, jump height or airtime, a landing rule (car :148, :219, :226).
+
+### Loads: what the real layouts put the car through
+
+- Typical load per layout is 3.1 to 9.4 g; the top 1 % is 13 to 57 g (findings §6 :122-135, §3b).
+- Curves driven above 150 km/h are 33–50 m radius at the tightest and 179–273 m typically, on the driven line (findings §3 :39).
+- The car rides past vertical, at road tilts of 100–133° (findings §3 :40).
+- **About 20 g** the suspension runs out: "a change in how the car sits, not a failure" (findings §5 :102-104).
+- **About 47 g** the car's floor box meets the road (through :318; the editor shows this line as 40 g).
+- **Up to about 90 g is proven**, on a soft-contact surface with the finest mesh of the set (1.6 m triangles, 0.2° median seams). "The real red line is unknown" (findings §5 :105-108).
+- Side load from the corpus's own radii, v²/(R·g), worked by A (checked: node arithmetic, 2026-12-14):
+
+| centreline radius | at 285 km/h | at 460 km/h | at 645 km/h | at 764 km/h |
+|---|---|---|---|---|
+| tight, 51 m (p10) | 12.6 g | 32.8 g | 64.4 g | 90.4 g |
+| tight, 102 m (p50) | 6.3 g | 16.4 g | 32.2 g | 45.2 g |
+| tight, 163 m (p90) | 3.9 g | 10.2 g | 20.0 g | 28.1 g |
+| turn, 296 m (p50) | 2.2 g | 5.6 g | 11.0 g | 15.5 g |
+| sweep, 800 m (p50) | 0.8 g | 2.1 g | 4.1 g | 5.7 g |
+
+  - So a tight corner is where the load is. A 51 m corner is only inside the proven 90 g below about 760 km/h, and inside 25 g below about 400 km/h.
+  - A bank balances its corner when tan(bank) = v²/(g·R) (maths :27). At these loads the balancing bank is 80° and more, far over the 31° the real tight corners carry at their centre. The real layouts rely on the bowl's rising outside wall, grip and downforce, not on a balanced centre.
+
+### Shape: what the real layouts are made of
+
+- **Cross-section.** Bowl 50–88 % of profiles on most layouts; half-pipe second, up to 26 %; a plain constant bank is rare and found on three layouts (findings §1 :14-17). Per class the split is about 52 % bowl, 23–28 % pipe, 21–25 % flat (§7f :552-559).
+- **Bank.** The road centre sits at 16–50°; the steepest point across a section is 43–82° at the median and 86–90° in the top tenth (findings §1 :18).
+- **The side profile** (tilt from the centre's normal at ¼, ½, ¾ and the edge, median): a tight corner's inside rises 3.4 / 10.3 / 15.8 / 13.8°, its outside 2.4 / 9.4 / 15.3 / 15.4°; a straight's low side 2.1 / 7.1 / 14.9 / 6.1° (findings §7f :564-570). The reader stops at a fold sharper than 35° in a metre, so these stop short of the lip; the steep part of a wall shows only in the bank (:577-579).
+- **Width**, measured flat across the road, median per layout: 22, 24, 29, 29, 30, 30, 31, 32, 33, 34, 38, 39, 45 m; the one that did not close reads 21 m (width :12-25). In the builder a closed tube's width is its circumference, so a 31 m tube is 9.9 m across (:30-31).
+- **Corners step in and out:** sweep, turn, tight, turn, sweep, "never straight into tight" (findings §7 :180-181; vocabulary :16).
+- **What sets T-180 layouts apart from normal circuits** is the vertical and the bank, not the plan: their vertical curvature is about 1.7×10⁻³ 1/m against 1.2×10⁻⁴ and 3.9×10⁻⁵ for two circuits, and each T-180 layout's nearest neighbour by spectrum is another T-180 layout, 13 of 13 (findings §7g :667-695). No rhythm peak inside 16–512 m (:690-692).
+- **Transitions.** A curvature that changes in a straight line with distance gives constant sideways jerk; ones that start and end with no change in the rate (Bloss, sinusoidal) remove the jerk step and are the better shape in software (maths :30-32, :148). The human limits of railways do not apply: "use the shapes, not the limits" (:36). No file gives a jerk or roll-rate number for the T-180 beyond the editor's lines below (:162).
+- **Like water.** At 20–90 g the wall a body settles on is 87–89°, so ride height is set by how the floor turns into the wall, not by a gentle bank (water :33-34). The lip must sit above where the fastest car settles, with a margin (:28, untested there). Speed predictions can be 14 % low, as one real ice track's were (:21).
+
+### Jumps
+
+- 19 in the corpus: gap 125 m (81–206), drop 14 m (2–28). One layout has 7, one 4, one 3, one 2, three have 1 (findings §7f :561).
+- Every jump is followed by a straight (19 of 19): the landing ramp (:636-640).
+- One measured jump: 133–137 m gap, take-off ramp 3–7 % up, landing about 5 m above take-off, flown at 555 km/h at 7° up for 0.87 s (findings §8 :224-229).
+- Six jumps on another layout: flown at 535–639 km/h, take-off angles −7.0° to +11.0° (§7d :326-334).
+- **The fall is not 1 g.** Measured 3.2–6.3 g: 3.7–4.4 g around 535–560 km/h, 4.7–6.3 g around 600–640 km/h (§7d :336-337). Fitted: +1.9 g per 100 km/h and +0.39 g per degree nose-down (§7e :377). A jump check must hold at both ends, "which argues for long landing ramps" (:341-342).
+- The reader's ceiling for a reachable landing is `dist·tan10° + ½·6.5 g·(dist / 375 km/h)²` (§7d :313-314). It is a ceiling for finding landings, far above the drops the layouts build; it is not a design target.
+- A path that meets the road 18° or more off the surface at 970 km/h travels 0.25 m in one physics step and goes through; over 38° it passes with no contact (through :54, a rule that was not validated). The one recorded landing that went through has no angle recorded (:100, :282).
+
+### The mesh and the contact: what a track must not have
+
+- **Real meshes:** longest triangle edge 1.6–5.5 m at the median, typically 2–3 m; seam angle between neighbouring road triangles 0.2–1.1° at the median and 1.1–5.9° at the 90th percentile (findings §2 :24-25). Seam angle is about triangle size ÷ curve radius, so mesh finer as curves tighten (:26-27).
+- **The builder's export** rows are 2–2.1 m apart, measured (through :321).
+- **The editor's lines today:** seam 5.9° (amber only); roll rate red 1.2144°/m and amber 0.9338°/m over a 20 m chord; load 25 / 40 / 55 g for 0.5 s, and 90 g (through :181-183).
+- **Proposed, untested:** a seam is amber when the car closes on it by more than 0.05 m in one step and red over 0.10 m: 3.5° and 7.1° at 970 km/h, 5.7° and 11.4° at 600 (through :187). A concave road under 40 g or more is flagged under 80 m radius for the floor box and under 71 m for the body (:188).
+- **The soft-contact block is required.** All 11 real T-180 tracks carry the same block on their road meshes (findings §4c :80-82). The builder writes `SOFT_ERP=0.8`, `SOFT_CFM=0.00005`, `BOUNCE=0.1`, `FRICTION=0.05`, `MAX_DEPTH=4` (through :194). The stiffer setting held cars at 64.6–64.9 g with the box clear, and 71 g for 6.3 s (:13).
+- **The road is a sheet with no thickness**, and nothing underneath stops a car once it is through (through :9, :25).
+- **Edges.** A wheel 0.1–0.86 m past an open edge dropped 0.2–0.8 m and hung under the road with no load (through :34).
+- **A standing step** of 0.40–0.44 m threw the car up 3–6 m (through :109).
+- **How often it breaks:** 6 road breaks in 1,786 km of measured driving, about one per 300 km, offline (break :11-14).
+- **What did NOT separate a break from a hold, so must not be used alone as a warning:** bank angle, distance from the edge, speed, load, depth under the road, or inverted road (break :160-163, :201-204). All 14 passes on road rolled past 90° held (:163).
+- **Leads only, not rules:** a change of curvature, bank or cross-section over a few metres while loaded 50 g or more (break :208-211); and the moment a corkscrew passes through vertical while the car drifts sideways (:215-217). In one recorded event the road rolled from inverted to upright in about half a second and the car lost 54 km/h in 0.09 s (:176-187).
+- **The simulations did not reproduce the record** (soft :9-11), and the editor was not changed on their account (:209).
+
+### Closing the lap
+
+- The lap closes when the tangent sums to zero round the loop, the net heading and pitch are whole turns, and the roll closes with the frame's own twist (maths :97-99). A frame carried round a closed curve does not generally come back to itself; the difference has to be absorbed by roll (:84).
+- The builder's frame carries heading as a state, so a loop-the-loop and a corkscrew pass its tests (maths :169-171).
+
+### Where the files disagree, or are silent
+
+- **Width range.** The vocabulary plan says 10–50 m (:11); the width table has one layout reaching 90 m at its 90th percentile and one as low as 18 m (width :24-25).
+- **Top speed.** The car's own card says "over 700 km/h" (car :108); the measured laps reach 967 (findings :474).
+- **Where the floor meets the road:** 40 g in the editor, about 47 g measured (through :26, :318).
+- **The sink-rate line between holds and breaks** was registered and failed: 19 of 43 new passes on the wrong side (break :79). It is "a lean, on three breaks, not a separator" (:338-345).
+- **Silent:** jump take-off and landing angles as rules; crest and dip limits; a roll-rate limit for the car itself; wall-ride entry speed; lip height; a spacing rule for features.
+
+**The files** (all under `exo_memory/` unless said):
+- maths: `research/t180_track_mathematics_2026-09-28.md`
+- water: `research/t180_be_like_water_2026-09-28.md`
+- width: `loop/plan_t180_width_presets_2026-10-04.md`
+- grip: `loop/grip_research_2026-10-06.md`
+- vocabulary: `loop/plan_t180_vocabulary_2026-09-27.md`
+- car: `research/t180_car_how_it_works_2026-11-27.md`
+- through: `research/t180_why_a_car_goes_through_a_road_2026-11-27.md`
+- break: `research/t180_what_separates_a_break_2026-11-27.md`
+- soft: `research/t180_soft_contact_simulation_2026-11-27.md`
+- findings: the builder's `docs/FINDINGS.md` as of its commit 8868531 (in the builder's history from before the rewrite: `git show 8868531:docs/FINDINGS.md`). It names tracks and authors, so it is cited, not copied.
+
+---
+
+## §score: the table, the rule, and the script (A)
+
+### What a "word" is
+
+The corpus is counted in the reader's words, so a design is scored in the same unit.
+- The reader walks the road's centre and takes a station every 4 m.
+- Each station gets a name from four parts (checked: `tools/read_track.cjs:186-190` at the history commit above):
+  - **turn**, by the centreline's radius: straight over 1,500 m; sweep over 500 m; turn over 180 m; tight at 180 m and under;
+  - **roll**, by the centre's tilt from level: wall-ride over 60°; inversion over 110°. A wall-ride or inversion word is counted in that class, whatever its turn;
+  - **shape**, by the tilt at the two edges: flat if both are under 12°; pipe if both are over 25°; bowl otherwise;
+  - **slope**: up over +6 % grade, down under −6 %.
+- A word is a run of stations with the same name. Runs under 12 m are merged into their neighbour.
+- So a word is short: 28–48 m at the median. One builder piece is several words.
+
+### The table: 10th / 50th / 90th percentile per word class
+
+checked: `node -e` over `src/doc/corpus.json` on builder d713d85d5, 2026-12-14.
+
+| class | words | length m | radius m | heading ° | width m | bank ° | climb ° | climb m |
+|---|---|---|---|---|---|---|---|---|
+| straight | 668 | 16 / 40 / 168 | – | 0.1 / 0.4 / 1.6 | 28 / 33 / 46 | 2.6 / 11.3 / 37.0 | −11.1 / 0 / 9.7 | −6.6 / 0 / 9.2 |
+| sweep | 934 | 12 / 28 / 76 | 585 / 800 / 1,205 | 0.8 / 1.9 / 5.9 | 29 / 33 / 46 | 5.1 / 20.3 / 42.4 | −12.5 / 0 / 10.1 | −6.2 / 0 / 5.7 |
+| turn | 1,032 | 16 / 36 / 116 | 218 / 296 / 448 | 2.4 / 6.5 / 21.7 | 29 / 33 / 48 | 10.6 / 27.5 / 43.9 | −9.0 / 0.1 / 8.5 | −6.8 / 0.1 / 6.5 |
+| tight | 909 | 20 / 48 / 128 | 50.8 / 102 / 163 | 7.9 / 30.2 / 91.0 | 24 / 31 / 66.5 | 15.7 / 30.6 / 42.4 | −6.8 / 0 / 7.4 | −6.7 / 0.1 / 8.0 |
+| wall-ride | 334 | 12 / 36 / 107 | 166 / 646 / 2,778 | 0.5 / 3.0 / 19.3 | 29 / 36 / 42 | 63.0 / 79.8 / 102 | −36.4 / −0.4 / 37.5 | −34.1 / −0.1 / 27.5 |
+| inversion | 149 | 12 / 32 / 92 | 292 / 820 / 2,970 | 0.4 / 2.1 / 13.2 | 29 / 37 / 50.2 | 116 / 139 / 168 | −28.5 / 0.1 / 30.6 | −30.8 / 0 / 25.9 |
+| jump | 19 | gap 81 / 125 / 206 | | | | | | drop 2 / 14 / 27.8 |
+
+**Runs** (words of one class and one turn direction in a row):
+
+| class | runs | length m | heading ° |
+|---|---|---|---|
+| straight | 534 | 16 / 48 / 224 | 0.1 / 0.6 / 2.1 |
+| sweep | 880 | 12 / 28 / 84 | 0.8 / 2.0 / 6.3 |
+| turn | 903 | 16 / 36 / 132 | 2.5 / 6.8 / 25.8 |
+| tight | 527 | 24 / 91 / 212 | 9.0 / 52.8 / 181 |
+| wall-ride | 187 | 16 / 48 / 214 | 0.3 / 2.3 / 43.7 |
+| inversion | 93 | 12 / 44 / 162 | 0.3 / 1.6 / 23.0 |
+
+**Whole corners** (curved words turning one way, named by the tightest class reached):
+
+| reaches | corners | words | length m | heading ° | climb m |
+|---|---|---|---|---|---|
+| sweep only | 257 | 1 / 1 / 1 | 12 / 24 / 78 | 0.6 / 1.2 / 4.3 | −12.5 / −0.1 / 9.7 |
+| turn | 116 | 1 / 3 / 6.5 | 24 / 100 / 482 | 2.6 / 12.4 / 61.7 | −32.6 / −0.8 / 40.9 |
+| tight | 383 | 2 / 5 / 10 | 64 / 212 / 618 | 32.4 / 88.3 / 256 | −21.8 / 0.1 / 22.6 |
+
+**What follows what** (share of the runs that follow a run of each class):
+
+| after a… | comes |
+|---|---|
+| straight | sweep 78 %, turn 13 %, jump 3 %, tight 3 %, wall-ride 2 % |
+| sweep | straight 49 %, turn 44 %, sweep 4 %, wall-ride 2 %, tight 1 % |
+| turn | tight 46 %, sweep 43 %, straight 5 %, turn 3 %, wall-ride 3 % |
+| tight | turn 76 %, tight 15 % (the other way), sweep 5 %, straight 3 %, wall-ride 1 % |
+| wall-ride | wall-ride 55 %, inversion 14 %, sweep 11 %, turn 11 %, straight 7 %, tight 2 % |
+| inversion | inversion 70 %, wall-ride 30 % |
+| jump | straight 100 % |
+
+### The rule a design is held to
+
+A design passes when all five hold. Anything that does not hold is named in the design's hand-back, one line each, with the reason.
+
+1. **Every class median inside the band.** For each word class the design uses (three words or more), and each of length, radius, heading, width, bank, climb angle and climb height, the design's median lies inside the corpus's 10th–90th percentile for that class.
+2. **Every jump inside the band.** Each jump's gap is 81–206 m and its drop 2–27.8 m, and a straight follows it.
+3. **No join the real layouts never make.** Every run-to-run change in the design appears in the table above. A join that appears there under 5 % (a straight into a tight corner, for one) is allowed but listed.
+4. **Length among the real layouts'.** The lap is between 2,008 m and 43,316 m, and the hand-back says which of the four groups it sits in.
+5. **Single words outside the band are counted, not forbidden.** By the meaning of a 10th–90th band, about one real word in five sits outside it on any one quantity. The hand-back gives the design's share outside per class for radius, width and bank. A share well over a fifth is named.
+
+Why the median and not every word: a rule that every word sits inside the band would fail every real layout, since a fifth of their own words are outside it on each quantity. The check of what the real layouts score by this rule is step 2 of §layouts' list, not run yet.
+
+The rule says the design is made of the same pieces as the real ones. It does not say the track is good. That is his drive.
+
+### The script
+
+`research/t180_real_track_research_2026-12-14_evidence/score.cjs`. **Written, parses, NOT yet run** (it waits on the same traces as the mesh reads; its first run is on the real layouts on L).
+
+```
+# 1. read the exported track with the corpus's reader (length and width from the track's own card)
+READ_PROFILE=1 node tools/read_track.cjs <track folder> <length m> <width m> > reads/<name>.read.json
+# 2. score it
+node score.cjs reads <name> <builder>/src/doc/corpus.json "<label>"
+```
+- It needs `tools/read_track.cjs`, `tools/kn5.cjs` and `tools/corpus.cjs` beside it, from the builder's history (see §layouts). It measures each word with the corpus tool's own code, on the one layout.
+- It prints one line of JSON: whether the read closed, the length, the count of class medians checked and the list of those outside, any join the corpus never saw, each class's share of the lap by length, the jumps, the height range and the width.
+- A design has to be exported to a track folder before it can be read. A design that is still a document can be checked by hand against the table with the class rules under "What a word is".
+
+---
+
 ## §web: the web pass (B)
 
 **What the T-180 community says makes a good track, against the corpus.** The short answer: very little is written down where a fetch can reach it. What is written agrees with the corpus on every point it can be held against. Three things the community names cannot be held against it: banking set against the car's speed, held corners for boosting, and fitting the track's scale to the car's speed.
