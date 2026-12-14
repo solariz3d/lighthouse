@@ -8,7 +8,7 @@
 - **Pages read whole (10):**
   - the car mod's wiki, 3 pages;
   - its repository README and release notes;
-  - its issue tracker, through `gh api`: 7 issues, 3 of them touching tracks;
+  - its issue tracker, through `gh api`: 7 issues, of which only issue 4 is about tracks. A keyword filter matched 3, but issues 2 and 3 are a boost dial and a steering rewrite, which match only on "corner";
   - 2 track pages and a search page on a mod mirror;
   - one press article.
 - **Pages that loaded with no text (5):** five YouTube videos came back as page chrome only. Their descriptions and comments were not read.
