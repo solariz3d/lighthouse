@@ -639,3 +639,17 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - "i think your right, use the high desert as the base, then slowly add more of the other elements on top of it"
 
 State: High desert is the base. C's pass 2 adds the other looks' pieces one at a time on top of it, drawn as silhouettes in haze, with each step shown so he can say where to stop.
+
+**His idea, 2026-12-14 02:23 (L), verbatim:** "but see I had this idea, what if we make three distinct tracks all on the same world, but then when they load into assetto, the geometry for all other tracks is simplified to save work, BUT NO wouldnt it be better for all three to exist at once in the same world, the hard part will be wiring the sectors to each track as assetto will think all three tracks are one, and the replays saved on each track will be needing to measure the correct times on the right tracks, you get what I mean right? Players can explore the hub, and then choose where to drive out of the three tracks, or directly spawn on one of the races, gahh i think this is too complex to get right"
+
+Checked against AC on disk: this is what AC's layouts are for.
+- Kunos' ks_highlands is one world with four layouts. Every `models_layout_*.ini` loads the same shared kn5s (ks_highlands, 1, 2, 8, 9, 10, 100, 101) plus one kn5 of its own (3/4/5/6/7).
+- Each layout has its own `data/`: sections.ini, ideal_line.ai, surfaces.ini, map.ini, cameras.
+- cash_auroracryopticon does the same with environment.kn5.
+- AC keys lap times and replays by track plus layout. inferred, from how CM and AC name them; not opened tonight.
+
+Plan shape (not dispatched; waits on the three tracks passing test 6): one AC track folder, four layouts.
+- **hub (free roam):** spawns at the Showroom, no timing.
+- **One layout per track:** its own start, timing gates, pits, AI line and sections.
+- **Shared:** every layout loads all three roads and the world.
+- **Each road gets its own surface key,** so a layout can mark the other two roads as not valid for a lap. inferred: whether the exporter names road meshes per track is unchecked.
