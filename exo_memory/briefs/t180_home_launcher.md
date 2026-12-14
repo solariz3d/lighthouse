@@ -607,3 +607,8 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - 23:11 (D), his, continuing: "that cycle through" (the idle angles cycle, as part 5 has it).
 - 23:13 (D), his: "before maybe research good angles before building, then save it for L". State: a researcher is running now; its report goes to exo_memory/research/ and part 5 of the car park plan will cite it; the build waits for L.
 - 23:14 (D), his: "also one thing, i almost want to see our the windows and see a sky, but alass im always looking inward and cannot see beyond. sound familar?" Build half: the hub camera faces the ring, so the open sides and sky are never seen; outward shots were added to the idle-camera research.
+
+**2026-12-14 (L), his words, verbatim:**
+- 00:31: "yes do all of that, plan it out and then add the idle dozen camera angles from the research done, they will take place within the show room, also I think we need to make the show room bigger for the center piece, its like stair way or drive way? Too thin and too steep for a car to drive up that, but if that is supposed to be a stairway to walk it is chill. Im torn if the idle camera angles should still be centered around the car you have currently selected, or the whole showroom. pretty sure the whole showroom would be good?"
+- 00:32: "day and night cycle for showroom depending on users time IMAGINE, and enhanced lighting and even outside environment at night"
+- State: lap L365 opened (`loop/packet_l365_carpark_showroom_2026-12-14.md`). Cameras: whole showroom. Ramp measured at 28% at the centre line, to become ≤12%.
