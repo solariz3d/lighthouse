@@ -105,7 +105,9 @@ T-180 is unparked for D's day, once L368 and Harmonia have landed (the order abo
 - **The queue, in his order of mention:**
   1. the Type A and Fumee axle that sticks out as the wheel steers (brief 06:3x);
   2. the turntable reflection that no longer reflects as it used to (brief 06:4x; the SSR mix in `og.js` is inferred, not checked);
-  3. the five L365 leftovers listed above.
+  3. the five L365 leftovers listed above;
+  4. **unlanded builder work, found in the librarian's 7:4x triple check:** builder branch `c-l365-spots` 7b3b3f0, C's idle shots 4 and 7 on clear room-fixed spots (`app/home/world/idleshots.js`, +2 −2; `handback/p-l365-outside-C_2026-12-14.md:219`). It was never on origin and is not in builder main (`p-l365-land-P` :145 says "Not in it"). Pushed from L at 7:4x. Land it first thing in the hub day.
+- **Checked clean in the same pass:** every L368 and Harmonia worktree has 0 uncommitted tracked files and 0 unpushed commits. The cited scratch files are test outputs and A's drafts, whose text is in harmonia.md. Builder main is 0 ahead of origin. The chair's memory changes from tonight (the routing split, the cap lifted) are in `handoff_chair_2026-12-14-L.md` :16-20 and :47.
 - **Open, his:**
   - is his track the one round the hub;
   - does Paperclip come out of AC's tracks folder (plan_world_in_builder "Open, his").
