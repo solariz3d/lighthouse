@@ -1,5 +1,7 @@
 # Plan: the workchain becomes a graph (librarian, L, 2026-12-14 04:5x)
 
+> **PROVISIONAL, at his word, 04:58: "we should wait for our agents research before making any conclusions".** Everything below, including the amendments after C's read and the falsifier's count, is a working draft. Nothing is concluded, and nothing in S2 is dispatched, until the research swarm (`research/consonance_as_graph_2026-12-14.md`, with its adversarial read) is back and read whole. The research may change the shape itself: a graph, fresh workers per task, or both.
+
 His words, verbatim, 04:51: "I think we should use our remaining usage which is still 40% quite a bit, to rework how consonance and its workflow to be more efficient, replacing the loop work chain, with a proficient graph setup that makes sense and retains everything that makes you guys yourself."
 Before it, 04:36: "dont you think it is kind of absurd how fast we blow through our weekly limit for what we actually build?"
 
