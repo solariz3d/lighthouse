@@ -232,8 +232,10 @@ function holdIn(dir) {
 }
 
 /** Is p held? -> null, or { why, lap: the LAP.json that holds it, where: 'here' | 'above' | 'below' }. See the header. */
+// opts.cap (entries) and opts.deadline (a Date.now() value) limit the walk below; past either the answer is a hold (fail closed), unless
+// opts.openOnLimit, which returns { unfinished: true, why } instead: the delete gate's own rule, which fails open on its own limits.
 function holdOf(p, opts = {}) {
-  const abs = path.resolve(p), cap = opts.cap || HOLD_WALK_CAP;
+  const abs = path.resolve(p), cap = opts.cap || HOLD_WALK_CAP, deadline = opts.deadline || Infinity;
   let st; try { st = fs.lstatSync(abs); } catch (e) { if (e.code === 'ENOENT') return null; return { why: 'cannot be read for holds (' + (e.code || e.message) + ')', lap: null, where: 'here' }; }
   if (st.isDirectory()) { const h = holdIn(abs); if (h) return { ...h, where: 'here' }; }
   for (let d = path.dirname(abs); ; d = path.dirname(d)) {
@@ -249,7 +251,10 @@ function holdOf(p, opts = {}) {
       return { why: 'a folder inside could not be read for holds (' + (e.code || e.message) + '): ' + d, lap: null, where: 'below' };
     }
     for (const e of es) {
-      if (++n > cap) return { why: 'too large to check for holds (over ' + cap + ' entries)', lap: null, where: 'below' };
+      if (++n > cap || (n % 256 === 0 && Date.now() > deadline)) {
+        const why = n > cap ? 'too large to check for holds (over ' + cap + ' entries)' : 'out of time checking for holds';
+        return opts.openOnLimit ? { unfinished: true, why, lap: null, where: 'below' } : { why, lap: null, where: 'below' };
+      }
       if (e.isSymbolicLink() || !e.isDirectory()) continue;
       const c = path.join(d, e.name);
       const h = holdIn(c); if (h) return { ...h, where: 'below' };

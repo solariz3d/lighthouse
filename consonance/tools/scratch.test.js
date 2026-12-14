@@ -295,3 +295,11 @@ test('holdOf does not follow a link out of the folder: a held folder reached onl
   try { fs.symlinkSync(held, path.join(outer, 'link'), 'junction'); } catch (e) { return; }   // no link rights: the janitor keeps link-holders anyway
   assert.strictEqual(scratch.holdOf(outer), null);
 }));
+
+test('holdOf past its walk limit is HELD by default (fail closed); with openOnLimit it is { unfinished } instead, never silently unheld', () => withRoot((root) => {
+  const big = path.join(root, 'big'); for (let i = 0; i < 6; i++) fs.mkdirSync(path.join(big, 'd' + i), { recursive: true });
+  assert.match(scratch.holdOf(big, { cap: 2 }).why, /too large to check for holds/);
+  const u = scratch.holdOf(big, { cap: 2, openOnLimit: true });
+  assert.strictEqual(u.unfinished, true); assert.match(u.why, /too large/);
+  assert.strictEqual(scratch.holdOf(big), null);
+}));
