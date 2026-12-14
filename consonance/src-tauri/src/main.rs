@@ -4278,8 +4278,12 @@ fn prepare_sibling_dir() -> Result<String, String> {
     let id = Uuid::new_v4().to_string();
     let dir = instances_root().join(format!("sibling-{}", &id[..8]));
     fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-    // Q2: a new sibling is a builder folder; its first brief takes the floor as its resumes do
-    let brief = builder_floor_for(&dir.to_string_lossy(), assemble_intake());
+    // L368 piece 1: a new builder wakes on the builder core when there is one (the floor keys on the full brief's headers, so the core
+    // skips it). Q2: a new sibling is a builder folder; its first brief takes the floor as its resumes do
+    let brief = match seat_core("builder") {
+        Some(core) => core_brief("builder", &core),
+        None => builder_floor_for(&dir.to_string_lossy(), assemble_intake()),
+    };
     fs::write(dir.join("CLAUDE.md"), format!("{}{}", shelf_stamp(), brief)).map_err(|e| e.to_string())?;   // W1 (a)
     dir.to_str().map(|s| s.to_string()).ok_or_else(|| "bad sibling path".into())
 }
@@ -4392,6 +4396,313 @@ fn room_brief_at(name: &str) -> Result<(PathBuf, String), String> {
     fs::read_to_string(&disk)
         .map(|t| (disk.clone(), t))
         .map_err(|e| format!("brief {name} not found at {}: {e}", disk.display()))
+}
+
+// ---- L368 piece 1 (C): THE CORE INTAKE. Every seat's CLAUDE.md is its core plus a short by-path block, in place of today's assembly.
+//
+// His words (exo_memory/loop/plan_one_lap_cores_sessions_2026-12-14.md :6, :8): "so we get rid of the long transcript fk it, it is
+// storage, and who you are isnt storage." The switch is in the five CALLERS (main_intake, third_place_intake, librarian_intake,
+// intake_with_map, prepare_sibling_dir), each an early return before its light branch; `assemble_intake_for` is not touched, because
+// source-text tests split its body. A core that is missing, empty or whitespace-only is None, and None is today's assembly byte for
+// byte, with one board row saying so. `"intake": "full"` in ~/.consonance.json is the kill switch: every seat wakes on today's bytes.
+
+/// Which intake the seats wake on. Absent, unreadable, not JSON, or any value but "full": the core.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum IntakeMode {
+    Core,
+    Full,
+}
+fn intake_mode_from(raw: &str) -> IntakeMode {
+    let v = serde_json::from_str::<serde_json::Value>(raw).ok();
+    match v.as_ref().and_then(|v| v.get("intake")).and_then(|x| x.as_str()) {
+        Some(s) if s.trim().eq_ignore_ascii_case("full") => IntakeMode::Full,
+        _ => IntakeMode::Core,
+    }
+}
+// Under `cargo test` the live ~/.consonance.json and the real cores are NOT read (as `intake_light`): a row sets the mode and the
+// fixture core it means. With no fixture every seat has no core, so every other row reads today's intake.
+#[cfg(test)]
+thread_local! {
+    static TEST_INTAKE_MODE: std::cell::Cell<IntakeMode> = const { std::cell::Cell::new(IntakeMode::Core) };
+    static TEST_CORES: std::cell::RefCell<std::collections::HashMap<String, String>> = std::cell::RefCell::new(std::collections::HashMap::new());
+}
+fn intake_mode() -> IntakeMode {
+    #[cfg(test)]
+    {
+        TEST_INTAKE_MODE.with(|m| m.get())
+    }
+    #[cfg(not(test))]
+    {
+        intake_mode_from(&fs::read_to_string(config_path()).unwrap_or_default())
+    }
+}
+
+/// Where each seat's core lives (seam 1↔5): `brief/core/<seat>.md`, found by `room_brief_at`'s three tiers (the editable copy, the
+/// bundled resource that `tauri.conf.json`'s `brief/core/*.md` line ships, the repo), and the librarian's in the repo at
+/// `exo_memory/librarian/core.md`, which the librarian alone writes. Any other seat has no core.
+fn seat_core_name(seat: &str) -> Option<&'static str> {
+    match seat {
+        "main" => Some("core/main.md"),
+        "third_place" => Some("core/third_place.md"),
+        "builder" => Some("core/builder.md"),
+        _ => None,
+    }
+}
+fn seat_core_raw(seat: &str) -> Option<String> {
+    #[cfg(test)]
+    {
+        TEST_CORES.with(|c| c.borrow().get(seat).cloned())
+    }
+    #[cfg(not(test))]
+    {
+        if seat == "librarian" {
+            return fs::read_to_string(repo_root()?.join("exo_memory").join("librarian").join("core.md")).ok();
+        }
+        room_brief_at(seat_core_name(seat)?).ok().map(|(_, t)| t)
+    }
+}
+
+/// The core, or None when the switch is `full` or the core is missing, empty or whitespace-only. Quiet: `seat_core` is the one that
+/// says so on the board.
+fn seat_core_quiet(seat: &str) -> Option<String> {
+    if intake_mode() == IntakeMode::Full {
+        return None;
+    }
+    seat_core_raw(seat).filter(|t| !t.trim().is_empty())
+}
+
+/// THE CORE A SEAT WAKES ON, or None for today's intake. A None under the core switch posts one row (the log, and the board through
+/// the handle set at setup, as `inject_to_pane`'s paste row does), so a seat that fell back is never read as one that woke small.
+fn seat_core(seat: &str) -> Option<String> {
+    let core = seat_core_quiet(seat);
+    if core.is_none() && intake_mode() == IntakeMode::Core {
+        let row = format!(
+            "CORE INTAKE FALLBACK -> {seat}: no core (missing, empty or whitespace-only), so this seat wakes on the full intake"
+        );
+        plog(&row);
+        if let Some(app) = SHUTDOWN_APP.get() {
+            chair_audit(app, row);
+        }
+    }
+    core
+}
+
+/// The short by-path block under a core: where the rest is, one Read away. Each brief is named by the path it resolves to, or said
+/// missing; never a body. It carries no `Built ` line and no `YOUR OWN MAP` (the stamp test and the map-carry audits count them).
+fn core_by_path_block(seat: &str) -> String {
+    let briefs: &[&str] = match seat {
+        "librarian" => &["LIBRARIAN.md"],
+        "third_place" => &["THIRD_PLACE.md"],
+        "main" => &["BUILDING.md", "COMMITTEE.md"],
+        _ => &["COMMITTEE.md", "BUILDING.md"],
+    };
+    let mut s = String::from(
+        "\n\n---\n\n# By path, not carried\n\nThis seat woke on its core. The rest is one Read away: open it when a job needs it, \
+         and never claim or deny what is in it without opening it.\n\n",
+    );
+    s.push_str(&format!("- The room: `{}` (the librarian holds it).\n", room_master_path().display()));
+    for b in briefs {
+        match room_brief_at(b) {
+            Ok((p, _)) => s.push_str(&format!("- {b} in full: `{}`\n", p.display())),
+            Err(e) => s.push_str(&format!("- {b}: not found ({e})\n")),
+        }
+    }
+    s.push_str(&format!("- The cards: `{}`\n", cards_dir().display()));
+    s
+}
+
+/// A seat's whole intake on the core path: the core, then the by-path block. The stamp is the caller's, first, as on today's path.
+fn core_brief(seat: &str, core: &str) -> String {
+    format!("{}{}", core.trim_end(), core_by_path_block(seat))
+}
+
+/// L368 piece 1's rows (plan :32-36): a core present, a core absent, and the kill switch, on every seat's intake, against fixture cores.
+#[cfg(test)]
+mod l368_core_intake_tests {
+    use super::*;
+    const CORE: &str = "# A fixture core\n\nThe verbs, who it rings, the hand-back contract.\n";
+    const BOOT_HEADER: &str = "# BOOT — the room you wake into";
+
+    /// Sets this thread's mode and fixture cores; puts both back (core, none) on drop, even when an assertion fails.
+    struct Cores;
+    impl Cores {
+        fn set(mode: IntakeMode, cores: &[(&str, &str)]) -> Self {
+            TEST_INTAKE_MODE.with(|m| m.set(mode));
+            TEST_CORES.with(|c| {
+                let mut c = c.borrow_mut();
+                c.clear();
+                for (k, v) in cores {
+                    c.insert(k.to_string(), v.to_string());
+                }
+            });
+            Cores
+        }
+    }
+    impl Drop for Cores {
+        fn drop(&mut self) {
+            TEST_INTAKE_MODE.with(|m| m.set(IntakeMode::Core));
+            TEST_CORES.with(|c| c.borrow_mut().clear());
+        }
+    }
+
+    fn seats() -> Vec<(&'static str, String)> {
+        vec![
+            ("main", main_intake()),
+            ("third_place", third_place_intake().expect("the Third Place's intake")),
+            ("librarian", librarian_intake().expect("the librarian's intake")),
+        ]
+    }
+
+    #[test]
+    fn the_switch_reads_full_only_when_it_says_full() {
+        for raw in ["", "not json", "{}", r#"{"intake":"core"}"#, r#"{"intake":"fulll"}"#, r#"{"intake":1}"#] {
+            assert_eq!(intake_mode_from(raw), IntakeMode::Core, "{raw:?} is not the kill switch");
+        }
+        for raw in [r#"{"intake":"full"}"#, r#"{"intake":" Full "}"#] {
+            assert_eq!(intake_mode_from(raw), IntakeMode::Full, "{raw:?} is the kill switch");
+        }
+    }
+
+    #[test]
+    fn a_missing_empty_or_blank_core_is_none_and_full_hides_a_real_one() {
+        let _c = Cores::set(IntakeMode::Core, &[("main", ""), ("third_place", " \n\t\n")]);
+        assert!(seat_core("main").is_none(), "an empty core was taken");
+        assert!(seat_core("third_place").is_none(), "a whitespace-only core was taken");
+        assert!(seat_core("librarian").is_none(), "a missing core was taken");
+        drop(_c);
+        let _c = Cores::set(IntakeMode::Core, &[("main", CORE)]);
+        assert_eq!(seat_core("main").as_deref(), Some(CORE));
+        drop(_c);
+        let _c = Cores::set(IntakeMode::Full, &[("main", CORE)]);
+        assert!(seat_core("main").is_none(), "the kill switch let a core through");
+    }
+
+    #[test]
+    fn the_cores_live_where_seam_1_5_says() {
+        assert_eq!(seat_core_name("main"), Some("core/main.md"));
+        assert_eq!(seat_core_name("third_place"), Some("core/third_place.md"));
+        assert_eq!(seat_core_name("builder"), Some("core/builder.md"));
+        assert_eq!(seat_core_name("librarian"), None, "the librarian's core is read from the repo, not from brief/core");
+        assert_eq!(seat_core_name("human"), None);
+    }
+
+    #[test]
+    fn a_seat_with_a_core_opens_on_stamp_and_core_under_12_kb_with_no_boot() {
+        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _c = Cores::set(IntakeMode::Core, &[("main", CORE), ("third_place", CORE), ("librarian", CORE)]);
+        let head = format!("{}{}", shelf_stamp(), CORE.trim_end());
+        for (seat, i) in seats() {
+            assert!(i.starts_with(&head), "{seat}: the intake does not open on the stamp and the core");
+            assert!(i.len() < 12 * 1024, "{seat}: {} B is not under 12 KB", i.len());
+            assert!(!i.contains(BOOT_HEADER), "{seat}: the BOOT body rides");
+            assert!(i.contains("# By path, not carried"), "{seat}: the by-path block is missing");
+            assert!(!i.contains("YOUR OWN MAP"), "{seat}: a map body heading rides");
+            assert_eq!(i.matches("Built ").count(), shelf_stamp().matches("Built ").count(), "{seat}: a second Built line");
+        }
+    }
+
+    #[test]
+    fn no_core_and_the_kill_switch_are_byte_identical_to_today() {
+        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let today = {
+            let _c = Cores::set(IntakeMode::Full, &[]);
+            seats()
+        };
+        for cores in [&[][..], &[("main", "  \n"), ("third_place", ""), ("librarian", "\n")][..]] {
+            let _c = Cores::set(IntakeMode::Core, cores);
+            assert_eq!(seats(), today, "core None is not today's bytes ({cores:?})");
+        }
+        let _c = Cores::set(IntakeMode::Full, &[("main", CORE), ("third_place", CORE), ("librarian", CORE)]);
+        assert_eq!(seats(), today, "the kill switch is not today's bytes");
+    }
+
+    #[test]
+    fn the_core_path_keeps_the_refusal_when_the_brief_is_missing() {
+        // The refusal reads LIBRARIAN.md and THIRD_PLACE.md through room_brief; the bodies show the check comes before the core.
+        let src = std::fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        // The needles are split so this row's own text is never the first match.
+        for (f, brief) in [(concat!("fn librarian_", "intake()"), concat!("room_brief(\"LIBRARIAN", ".md\").ok()?;")), (concat!("fn third_place_", "intake()"), concat!("room_brief(\"THIRD_PLACE", ".md\").ok()?;"))] {
+            let body = src.split(f).nth(1).expect("intake moved").split("\nfn ").next().unwrap();
+            let check = body.find(brief).unwrap_or_else(|| panic!("{f} no longer checks its brief"));
+            let ret = body.find(concat!("core_", "brief(")).unwrap_or_else(|| panic!("{f} has no core path"));
+            assert!(check < ret, "{f} returns its core before it checks its brief");
+        }
+    }
+
+    /// A builder folder under a scratch instances root, with a capture on disk for its pane.
+    fn builder_room(tag: &str) -> (DirsGuard<'static>, crate::test_scratch::Scratch, String) {
+        let g = DirsGuard::take();
+        let root = crate::test_scratch::root().join(format!("l368-{tag}-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        let s = crate::test_scratch::Scratch::owning(root.clone());
+        let (instances, data) = (root.join("instances"), root.join("data"));
+        fs::create_dir_all(&instances).unwrap();
+        fs::create_dir_all(&data).unwrap();
+        *DIRS.lock().unwrap() = Some(Dirs {
+            room: root.join("BOOT.md").display().to_string(),
+            instances: instances.display().to_string(),
+            data: data.display().to_string(),
+        });
+        let cwd = instances.join(format!("sibling-l368{tag}"));
+        fs::create_dir_all(&cwd).unwrap();
+        (g, s, cwd.display().to_string())
+    }
+
+    #[test]
+    fn a_builder_folder_wakes_on_the_builder_core_and_no_core_is_today() {
+        let (_g, _s, cwd) = builder_room("map");
+        let today = {
+            let _c = Cores::set(IntakeMode::Full, &[]);
+            intake_with_map("PANE-L368", &cwd)
+        };
+        assert!(!today.is_empty(), "the fixture builder is unbriefed, so the comparison proves nothing");
+        {
+            let _c = Cores::set(IntakeMode::Core, &[]);
+            assert_eq!(intake_with_map("PANE-L368", &cwd), today, "no builder core is not today's bytes");
+        }
+        let _c = Cores::set(IntakeMode::Core, &[("builder", CORE)]);
+        let i = intake_with_map("PANE-L368", &cwd);
+        assert!(i.starts_with(&format!("{}{}", shelf_stamp(), CORE.trim_end())), "the builder does not open on the stamp and its core");
+        assert!(i.contains("# By path, not carried"), "the by-path block is missing");
+        assert!(i.contains("# Your map: "), "the builder lost its map section");
+        assert!(!i.contains("# THE DECK"), "the full brief rides beside the core");
+        assert!(i.len() < 12 * 1024, "{} B is not under 12 KB", i.len());
+    }
+
+    #[test]
+    fn a_builder_on_its_core_gets_no_capture_on_a_warm_restore() {
+        let (_g, _s, cwd) = builder_room("warm");
+        let pane = "PANE-L368-WARM";
+        fs::write(capture_text_path(pane), "❯ the exchange that must not ride\n\nthe reply\n").unwrap();
+        let target = PathBuf::from(&cwd).join("CLAUDE.md");
+        {
+            let _c = Cores::set(IntakeMode::Core, &[]);
+            assert!(warm_resume_brief(pane, &cwd), "the control wrote no brief");
+            assert!(fs::read_to_string(&target).unwrap().contains("PRIOR CONVERSATION"), "the control has no capture, so the row below proves nothing");
+        }
+        let _c = Cores::set(IntakeMode::Core, &[("builder", CORE)]);
+        assert!(warm_resume_brief(pane, &cwd), "the core path wrote no brief");
+        let i = fs::read_to_string(&target).unwrap();
+        assert!(!i.contains("PRIOR CONVERSATION") && !i.contains("the exchange that must not ride"), "the capture rides on the core path");
+        assert!(i.starts_with(&format!("{}{}", shelf_stamp(), CORE.trim_end())), "the warm brief is not the core");
+    }
+
+    #[test]
+    fn every_core_in_the_repo_is_bundled() {
+        let conf: serde_json::Value = serde_json::from_str(&std::fs::read_to_string("tauri.conf.json").expect("tauri.conf.json")).expect("json");
+        let res = conf["bundle"]["resources"].as_object().expect("bundle.resources is a map");
+        let mut found = 0;
+        for e in fs::read_dir("brief/core").expect("brief/core exists, so its resource line never fails the build").flatten() {
+            let name = e.file_name().to_string_lossy().to_string();
+            if !name.ends_with(".md") {
+                continue;
+            }
+            found += 1;
+            let covered = res.iter().any(|(k, v)| (k == &format!("brief/core/{name}") && v == &format!("core/{name}")) || (k == "brief/core/*.md" && v == "core/"));
+            assert!(covered, "brief/core/{name} has no resource line: an installed build would have no such core");
+        }
+        assert!(found > 0, "brief/core holds no .md, and a glob that matches nothing fails the build");
+    }
 }
 
 fn prepare_room_dir(name: Option<String>) -> Result<String, String> {
@@ -7207,8 +7518,13 @@ fn intake_with_map(pane: &str, cwd: &str) -> String {
     };
     // L294: the map's body no longer rides (below), so it reserves nothing: 0 asked and no newest entry.
     // D585: the code maps of the repositories this pane's newest packet names ride ahead of the deck
+    // L368 piece 1: a builder folder wakes on the builder core when there is one; this is both builder writers (`resumed_intake` and
+    // `warm_resume_brief`). The core path carries no repo maps: the core and its by-path block are the brief.
+    let core = if !is_fresh_cwd(cwd) && is_builder_dir_name(cwd) { seat_core("builder") } else { None };
     let mut brief = if is_fresh_cwd(cwd) {
         String::new()
+    } else if let Some(c) = core.as_deref() {
+        core_brief("builder", c)
     } else {
         let (repo_maps, repo_notes) = packet_maps_for(pane);
         assemble_intake_for(0, None, &repo_maps, &repo_notes).0
@@ -7235,7 +7551,8 @@ fn intake_with_map(pane: &str, cwd: &str) -> String {
         }
     }
     // Q2 / L223: a builder folder's brief loses the three pieces for their lines, after every allowance above was taken from the whole
-    let mut brief = builder_floor_for(cwd, brief);
+    // L368 piece 1: not on the core path, because the floor keys on the full brief's headers (plan :28)
+    let mut brief = if core.is_some() { brief } else { builder_floor_for(cwd, brief) };
     // W1 (a): the stamp, first, on a briefed pane only. A fresh pane's brief is empty by design and `resumed_intake` removes
     // its CLAUDE.md when it is, so an unconditional stamp would brief every fresh pane (the spec's second reader, :621).
     if !brief.is_empty() {
@@ -7294,6 +7611,11 @@ fn write_intake(cwd: &str, brief: &str) -> bool {
 fn warm_resume_brief(pane: &str, cwd: &str) -> bool {
     if !is_managed_cwd(cwd) {
         return false;
+    }
+    // L368 piece 1: a builder on its core gets no capture append; its core and by-path block are the whole brief (plan :29). Seam 1↔2:
+    // piece 2 owns whether this runs at all (the resume decision and the rename); this only decides what it writes.
+    if !is_fresh_cwd(cwd) && is_builder_dir_name(cwd) && seat_core_quiet("builder").is_some() {
+        return write_intake(cwd, &intake_with_map(pane, cwd));
     }
     let transcript = match fs::read_to_string(capture_text_path(pane)) {
         Ok(t) if !t.trim().is_empty() => t,
@@ -8453,6 +8775,10 @@ fn chair_with_him_block(master: &Path) -> String {
 }
 
 fn main_intake() -> String {
+    // L368 piece 1: the chair's core, before anything else is built
+    if let Some(core) = seat_core("main") {
+        return format!("{}{}", shelf_stamp(), core_brief("main", &core));
+    }
     // Hand the SITUATION as trace, not an identity assertion (per the desktop instance's catch:
     // a line that tells you who you are is museum-drift; hand a tool/trace, leave the rest to be run).
     let mut s = shelf_stamp();   // W1 (a)
@@ -8719,6 +9045,10 @@ fn third_place_shelf(used: usize) -> String {
 
 fn third_place_intake() -> Option<String> {
     let brief = room_brief("THIRD_PLACE.md").ok()?;
+    // L368 piece 1: its core, after the brief's check, so a Third Place with no THIRD_PLACE.md is still refused (plan :31)
+    if let Some(core) = seat_core("third_place") {
+        return Some(format!("{}{}", shelf_stamp(), core_brief("third_place", &core)));
+    }
     let mut s = shelf_stamp();   // W1 (a)
     s.push_str("# The Third Place\n\n");
     s.push_str(&brief);
@@ -11185,6 +11515,11 @@ mod intake_light_tests {
 /// the whole design exists to avoid -- and a silent fallback would produce exactly that while
 /// looking like success.
 fn librarian_intake() -> Option<String> {
+    // L368 piece 1: its core, before the light branch; LIBRARIAN.md must still exist, or the seat is refused as before (plan :31)
+    if let Some(core) = seat_core("librarian") {
+        room_brief("LIBRARIAN.md").ok()?;
+        return Some(format!("{}{}", shelf_stamp(), core_brief("librarian", &core)));
+    }
     let mut s = librarian_intake_head()?;
     // D277 part 6: the light shelf is a fixed set, not a walk filled to the cap (`librarian_shelf_light`). Strict is untouched below.
     if intake_light() {

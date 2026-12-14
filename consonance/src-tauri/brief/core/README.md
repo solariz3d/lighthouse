@@ -1,0 +1,20 @@
+# brief/core: the seats' cores
+
+Each file here is one seat's core, the small intake it wakes on instead of the full assembly (L368, `exo_memory/loop/plan_one_lap_cores_sessions_2026-12-14.md`). The app reads them by name through `seat_core` in `src/main.rs`; any other file here is never read as a core.
+
+| file | the seat | written by |
+|---|---|---|
+| `main.md` | the chair (Main) | the chair |
+| `third_place.md` | the Third Place | the Third Place, at his word |
+| `builder.md` | every builder letter | A drafts it; the builders read it |
+
+The librarian's core is not here. It is `exo_memory/librarian/core.md`, read from the repo, and the librarian alone writes it.
+
+A core must:
+- stay under 10 KB;
+- carry the seat's verbs and who it rings;
+- carry the hand-back contract, or the paths to COMMITTEE.md and BUILDING.md;
+- name `brief/<SEAT>.md` for the full rules;
+- never carry the stamp line the app writes first, or a map heading that the map-carry audits count.
+
+Bundling: `tauri.conf.json` ships this folder with one glob line, `"brief/core/*.md": "core/"`. This README keeps that glob from matching nothing, because a resource line that matches nothing fails the build. A missing, empty or whitespace-only core means that seat wakes on the full intake, with one board row saying so. `"intake": "full"` in `~/.consonance.json` wakes every seat on the full intake.
