@@ -459,3 +459,97 @@ test('(e) worktrees_dirs config: the env override (path-list), else the ~/.conso
     assert.deepEqual(J.listSetting('JANITOR_TEST_DIRS', 'k', { k: 'not-a-list' }, null), [], 'a malformed value is no folder, never a guess');
   } finally { if (was === undefined) delete process.env.JANITOR_TEST_DIRS; else process.env.JANITOR_TEST_DIRS = was; }
 });
+
+// ---- L363 part C (D714): a folder with a hold is skipped by every class, at the plan AND at the act, and the skip is said and ledgered ----
+// (exo_memory/third_place/plan_sealed_scratch_2026-12-13.md §3 C, §6: three folders a hand-back said to leave were thinned by a pass that could
+// not see the prose.) The hold is scratch.js's LAP.json; these rows hold real folders and run the real janitor on the sandbox.
+const heldLines = (s) => { try { return fs.readFileSync(path.join(s.data, 'janitor.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse).filter((x) => x.held_skip); } catch (_) { return []; } };
+
+test('a hold keeps an (a) temp folder, a (b) log in a held session and a (c) cargo target in a held scratchpad: kept as "a hold", reason listed, nothing removed', () => {
+  const s = sandbox();
+  try {
+    const a = path.join(s.tmp, 'jt-HeLd01'), aFree = path.join(s.tmp, 'jt-FrEe01');
+    put(path.join(a, 'f.txt')); put(path.join(aFree, 'f.txt'));
+    scratch.hold(a, 'a test folder kept for D714');
+    const sess = path.join(s.claude, 'c--consonance-instances-x', 'sess1');
+    const log = put(path.join(sess, 'tasks', 'b0ld0ld.output'));
+    scratch.hold(sess, 'this session is evidence');
+    const pad = path.join(s.claude, 'c--consonance-instances-x', 'sess2', 'scratchpad');
+    const t = target(path.join(pad, 'proj', 'target'));
+    scratch.hold(path.join(pad, 'proj'), 'its build is the repro');
+    for (const p of [a, aFree, log, t]) age(p, 30);
+    const p = J.plan(s.opts());
+    assert.deepEqual(paths(p.classes.a), [aFree]);
+    assert.deepEqual(p.classes.b, []); assert.deepEqual(p.classes.c, []);
+    assert.deepEqual(p.kept.a['a hold'], [a]); assert.deepEqual(p.kept.b['a hold'], [log]); assert.deepEqual(p.kept.c['a hold'], [t]);
+    assert.deepEqual(p.held.map((h) => [h.cls, h.path, h.why]).sort(), [['a', a, 'a test folder kept for D714'], ['b', log, 'this session is evidence'], ['c', t, 'its build is the repro']].sort());
+    const lines = []; J.report(p, (l) => lines.push(l));
+    assert.ok(lines.some((l) => l.includes('held ' + a) && l.includes('a test folder kept for D714')), 'the report names the held folder and its reason');
+    J.apply(p, s.opts());
+    for (const x of [a, log, t]) assert.equal(fs.existsSync(x), true, x);
+    assert.equal(fs.existsSync(aFree), false);
+    assert.deepEqual(heldLines(s).map((x) => x.held_skip).sort(), [a, log, t].sort(), 'one ledger line per held path');
+  } finally { scratch.rm(s.root); }
+});
+
+test('a hold keeps a (d) worktree target and an (e) worktree that every other rule would remove', () => {
+  const s = sandbox();
+  try {
+    const d = repoWithWorktree(s, 'heldd', true), e = repoWithWorktree(s, 'helde', true);
+    const t = target(path.join(d.wt, 'consonance', 'src-tauri', 'target'));
+    scratch.hold(t, 'the slow build to compare');
+    for (const w of [d, e]) { ageGit(w.wt, 3); age(w.wt, 3); }
+    // (e)'s hold is written outside its git tree (info/exclude keeps LAP.json from making the worktree dirty, so "clean" is not what keeps it)
+    fs.appendFileSync(path.join(git(e.wt, 'rev-parse', '--git-common-dir').replace(/^(?![A-Za-z]:|\/)/, e.wt + path.sep), 'info', 'exclude'), '\nLAP.json\nLAP.json.*\n');
+    scratch.hold(e.wt, 'a worktree under review'); age(e.wt, 3); ageGit(e.wt, 3);
+    const p = J.plan(s.opts({ worktreesDirs: [s.wts] }));
+    assert.deepEqual(p.classes.d.map((x) => x.path).filter((x) => x === t), []);
+    assert.deepEqual(p.kept.d['a hold'], [t]);
+    assert.deepEqual(p.classes.e.map((x) => x.path).filter((x) => x === e.wt), []);
+    assert.ok((p.kept.e['a hold'] || []).includes(e.wt), 'kept e: ' + JSON.stringify(p.kept.e));
+    J.apply(p, s.opts({ worktreesDirs: [s.wts] }));
+    assert.equal(fs.existsSync(t), true); assert.equal(fs.existsSync(e.wt), true);
+  } finally { scratch.rm(s.root); }
+});
+
+test('a held folder NESTED deep inside a candidate keeps the whole candidate; an invalid LAP.json inside keeps it too', () => {
+  const s = sandbox();
+  try {
+    const outer = path.join(s.tmp, 'jt-NeSt01'), deep = path.join(outer, 'p1', 'car19', 'before');
+    put(path.join(deep, 'a.bin')); put(path.join(outer, 'p2', 'b.bin'));
+    scratch.hold(deep, 'the one kept snapshot');
+    const bad = path.join(s.tmp, 'jt-BaDj01'); put(path.join(bad, 'sub', 'LAP.json'), '{ broken');
+    age(outer, 30); age(bad, 30);
+    const p = J.plan(s.opts());
+    assert.deepEqual(p.classes.a, []);
+    assert.deepEqual((p.kept.a['a hold'] || []).sort(), [bad, outer].sort());
+    assert.match(p.held.find((h) => h.path === bad).why, /LAP\.json is not valid/);
+    J.apply(p, s.opts());
+    assert.equal(fs.existsSync(path.join(deep, 'a.bin')), true); assert.equal(fs.existsSync(path.join(outer, 'p2', 'b.bin')), true);
+  } finally { scratch.rm(s.root); }
+});
+
+test('the act re-checks the hold: a folder held AFTER the plan is skipped at --apply, said in skipped and ledgered, and still on disk', () => {
+  const s = sandbox();
+  try {
+    const a = path.join(s.tmp, 'jt-LaTe01'); put(path.join(a, 'f.txt')); age(a, 30);
+    const p = J.plan(s.opts());
+    assert.deepEqual(paths(p.classes.a), [a]);
+    scratch.hold(a, 'held between the plan and the act');
+    const r = J.apply(p, s.opts());
+    assert.equal(r.done.a.n, 0);
+    assert.deepEqual(r.skipped.map((x) => [x.path, x.why]), [[a, 'a hold: held between the plan and the act']]);
+    assert.equal(fs.existsSync(path.join(a, 'f.txt')), true);
+    assert.deepEqual(heldLines(s).map((x) => [x.held_skip, x.why]), [[a, 'held between the plan and the act']]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('a dry run says what is held and writes nothing, not even the ledger', () => {
+  const s = sandbox();
+  try {
+    const a = path.join(s.tmp, 'jt-DrYh01'); put(path.join(a, 'f.txt')); scratch.hold(a, 'kept'); age(a, 30);
+    const p = J.plan(s.opts());
+    assert.deepEqual(p.held.map((h) => h.path), [a]);
+    assert.equal(fs.existsSync(path.join(s.data, 'janitor.jsonl')), false);
+  } finally { scratch.rm(s.root); }
+});

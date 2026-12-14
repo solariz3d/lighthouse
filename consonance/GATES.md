@@ -168,6 +168,14 @@ that said "no junctions"; a rule that has to be remembered was not enough.
 
 **How to answer it:** remove the link itself first (`rmdir <link>`, or `Remove-Item <link>` without `-Recurse`), then delete the tree.
 
+**A hold (L363 part C, 2026-12-13).** The same gate also asks `scratch.js`'s `holdOf()` of each target, and **refuses** when the
+target is held: a `LAP.json` hold on it, on a folder above it, or on a folder anywhere inside it. A `LAP.json` that is not valid, or a
+hold with no reason, counts as held (it fails closed). Why: on 2026-12-13 three folders a hand-back said to leave were thinned by a
+hand pass, not a tool (`exo_memory/third_place/plan_sealed_scratch_2026-12-13.md` §6). The refusal reads `delete refused (L363, a
+hold): …` and names the folder, the reason and the `LAP.json`. **How to answer it:** leave the folder; only the seat that placed the
+hold releases it, by editing that `LAP.json`'s `hold` list and saying so in a hand-back. The walk for holds shares the gate's limits;
+past them the delete is allowed and recorded as unfinished, as the junction walk is.
+
 **To turn it off:** remove the `delete-gate.js` entry from `%USERPROFILE%\.claude\settings.json` (under `hooks` → `PreToolUse`).
 
 ## 7. The map gate — a hand-back that added or removed source files

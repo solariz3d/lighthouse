@@ -4,7 +4,8 @@
 //
 // A WRONG KEEP-RULE DELETES EVIDENCE. janitor.js removes folders on a schedule, unattended; every line that decides to KEEP something (young,
 // cited, locked, unmerged, a main checkout, a link inside, not cargo's, the act's re-check, the refusals of D:, drive roots and the keeper's
-// folders, and since D319 every rule that keeps a WORKTREE from removal: unclean, unlanded, locked, linked, young, a live pane's, never --force) is broken here one at a time, and janitor.test.js must go RED for each. heavy-run.mutants.js is the pattern.
+// folders, and since D319 every rule that keeps a WORKTREE from removal: unclean, unlanded, locked, linked, young, a live pane's, never --force;
+// since L363 part C, the hold, in every class, at the act, and the three ways scratch.js's holdOf() finds one) is broken here one at a time, and janitor.test.js must go RED for each. heavy-run.mutants.js is the pattern.
 //
 // THE TRACKED SOURCES ARE NEVER WRITTEN. A temp tree mirrors what the suite reads (janitor.js, its test, scratch.js, state-manifest.js, and the
 // sources its prefix row reads: gen-consumer.js, main.rs and mcp.rs); the copy is mutated, the copy's suite runs, the tree is removed. Every anchor
@@ -71,6 +72,17 @@ const MUTANTS = [
   ['refusal: outside the class root is allowed', SRC, "if (!within(a, root)) throw new Error(`janitor: refusing ${a}: not under its class root ${root}`);", ''],
   // ---- the dry run ----
   ['dry run: plan() deletes what it finds', SRC, "      out.classes.a.push({ path: p, root, bytes: s.bytes, newest: s.newest, act: 'delete' });", "      out.classes.a.push({ path: p, root, bytes: s.bytes, newest: s.newest, act: 'delete' }); fs.rmSync(p, { recursive: true, force: true });"],
+  // ---- the hold (L363 part C, D714): a folder with a hold is skipped by every class, at the plan and at the act ----
+  ["hold (a): the plan does not ask", SRC, "      if (onHold('a', p)) continue;\n", ""],
+  ["hold (b): the plan does not ask", SRC, "      if (onHold('b', p)) continue;\n", ""],
+  ["hold (c): the plan does not ask", SRC, "      if (onHold('c', t)) continue;\n", ""],
+  ["hold (d): the plan does not ask", SRC, "      if (onHold('d', t)) continue;\n", ""],
+  ["hold (e): the plan does not ask", SRC, "    if (onHold('e', wt)) continue;\n", ""],
+  ["hold, act: a hold placed since the plan is not asked again", SRC, "      if (h) { res.skipped.push({ path: x.path, why: 'a hold: ' + h.why, lap: h.lap }); ledgerHeld(cls, x, h); continue; }\n", ""],
+  ["hold, act: a held skip is not ledgered", SRC, "ledgerHeld(cls, x, h); continue; }", "continue; }"],
+  ["hold, scratch.js: a LAP.json that is not valid does not hold (fails open)", 'scratch.js', "  if (r.state === 'invalid') return { why: LAP_FILE + ' is not valid (' + r.why + '): held until a seat fixes it', lap: r.file };", "  if (r.state === 'invalid') return null;"],
+  ["hold, scratch.js: a hold ABOVE the candidate is not seen", 'scratch.js', "const h = holdIn(d); if (h) return { ...h, where: 'above' };", "void 0;"],
+  ["hold, scratch.js: a hold NESTED below the candidate is not seen", 'scratch.js', "const h = holdIn(c); if (h) return { ...h, where: 'below' };", "void 0;"],
 ];
 
 function tree() {

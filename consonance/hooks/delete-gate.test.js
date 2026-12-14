@@ -144,3 +144,68 @@ test('APP RULE (D454): with CONSONANCE_DATA unset and data_dir empty, a delete t
   assert.ok(fs.existsSync(lp) && fs.readFileSync(lp, 'utf8').includes('"decision":"deny"'), 'the deny is recorded under the default data dir');
   assert.equal(fs.readFileSync(path.join(t.precious, 'keep.txt'), 'utf8'), 'irreplaceable', 'the hook deletes nothing');
 });
+
+// ---- L363 part C (D714): a HAND-TYPED recursive delete of a held folder is refused (exo_memory/third_place/plan_sealed_scratch_2026-12-13.md
+// §6: today's loss came through a hand pass, not a tool). The hold is scratch.js's LAP.json; holdOf() decides. No junction is in these trees,
+// so a refusal here is the hold's alone.
+const scratchJs = require('../tools/scratch.js');
+/** A lap tree with a file inside: { root, lap, deep }. */
+function lapTree() {
+  const root = tmp('dgh-'), lap = path.join(root, 'e-d693'), deep = path.join(lap, 'p4', 'run1', 'before');
+  fs.mkdirSync(deep, { recursive: true }); fs.writeFileSync(path.join(deep, 'race.ini'), 'x');
+  return { root, lap, deep };
+}
+
+test('RED (L363): a recursive delete of a HELD folder is refused, in every packet form, naming the reason and the LAP.json', () => {
+  const t = lapTree(), data = tmp('dgd-');
+  scratchJs.hold(t.lap, 'restore read NOT THE SAME');
+  for (const [c, tool] of [[`rm -rf "${t.lap}"`, 'Bash'], [`Remove-Item -Recurse -Force "${t.lap}"`, 'PowerShell'], [`git worktree remove "${t.lap}"`, 'Bash']]) {
+    const r = runHook(cmd(c, t.root, tool), data);
+    assert.equal(r.deny, true, `${c}\n${r.out}`);
+    assert.ok(r.reason.includes('restore read NOT THE SAME'), 'names the reason: ' + r.reason);
+    assert.ok(r.reason.includes(path.join(t.lap, 'LAP.json')), 'names the LAP.json');
+  }
+  assert.equal(fs.existsSync(path.join(t.deep, 'race.ini')), true, 'the hook deletes nothing');
+});
+
+test('RED (L363): a held PARENT refuses the delete of a folder inside it', () => {
+  const t = lapTree(), data = tmp('dgd-');
+  scratchJs.hold(t.lap, 'the whole lap is evidence');
+  const r = runHook(cmd(`rm -rf "${t.deep}"`, t.root), data);
+  assert.equal(r.deny, true, r.out); assert.ok(r.reason.includes('the whole lap is evidence'));
+});
+
+test('RED (L363): a NESTED hold refuses the delete of the folder holding it', () => {
+  const t = lapTree(), data = tmp('dgd-');
+  scratchJs.hold(t.deep, 'the one kept snapshot');
+  const r = runHook(cmd(`rm -rf "${t.root}"`, os.tmpdir()), data);
+  assert.equal(r.deny, true, r.out); assert.ok(r.reason.includes('the one kept snapshot'));
+});
+
+test('RED (L363): a LAP.json that is not valid fails CLOSED: the delete is refused and says the file is not valid', () => {
+  const t = lapTree(), data = tmp('dgd-');
+  fs.writeFileSync(path.join(t.deep, 'LAP.json'), '{ broken');
+  const r = runHook(cmd(`rm -rf "${t.lap}"`, t.root), data);
+  assert.equal(r.deny, true, r.out); assert.match(r.reason, /LAP\.json is not valid/);
+});
+
+test('pass (L363): a lap with no hold, and a held folder\'s unheld SIBLING, are deleted as before (allowed, no output); the refusal is recorded', () => {
+  const t = lapTree(), data = tmp('dgd-');
+  const free = scratchJs.lap('O', 'l999', { root: t.root }).dir;
+  assert.equal(runHook(cmd(`rm -rf "${free}"`, t.root), data).out, '');
+  const sib = path.join(t.lap, 'p5'); fs.mkdirSync(sib); scratchJs.hold(t.deep, 'kept');
+  assert.equal(runHook(cmd(`rm -rf "${sib}"`, t.root), data).out, '');
+  assert.equal(runHook(cmd(`rm -rf "${t.deep}"`, t.root), data).deny, true);
+  const rows = fs.readFileSync(path.join(data, 'delete-gate.jsonl'), 'utf8').trim().split('\n').map(JSON.parse);
+  const denied = rows.filter((x) => x.decision === 'deny');
+  assert.equal(denied.length, 1); assert.equal(denied[0].holds[0].why, 'kept'); assert.equal(denied[0].holds[0].target, t.deep);
+});
+
+test('L363: a hold walk past its limit is UNFINISHED, allowed and recorded as such, as G2\'s own walk is (the gate fails open on its own limits)', () => {
+  const t = lapTree();
+  for (let i = 0; i < 6; i++) fs.mkdirSync(path.join(t.lap, 'd' + i));
+  const d = G.decide(`rm -rf "${t.lap}"`, t.root, { holdCap: 2 });
+  assert.equal(d.decision, 'allow-unfinished');
+  assert.match(d.checked[0].holdUnfinished, /too large to check for holds/);
+  assert.equal(G.decide(`rm -rf "${t.lap}"`, t.root).decision, 'allow', 'with the real limits the same tree finishes, unheld');
+});

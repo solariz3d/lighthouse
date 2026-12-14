@@ -16,6 +16,12 @@
 // `Set-Location` earlier in the same command (F1); a wildcard in a target's last part checks only the entries it matches (F2); heredoc and here-string BODIES
 // are text, not commands, and are skipped (F3).
 //
+// L363 part C (D714), A HOLD: each target is also asked of scratch.js's holdOf() (exo_memory/third_place/plan_sealed_scratch_2026-12-13.md). A
+// target that is held (a LAP.json hold on it, on a folder above it, or on a folder anywhere inside it; a LAP.json that is not valid counts) is
+// REFUSED, naming the reason and the LAP.json: on 2026-12-13 three folders a hand-back said to leave were thinned by a hand pass. The walk below a
+// target shares the gate's limits (HOLD_MS, WALK_MAX); past them it is unfinished and allowed, as G2's own walk is. No scratch.js beside the hook:
+// no hold check, recorded as `holdCheck: unavailable`.
+//
 // NOT CAUGHT, and said so: a delete inside a script or a `node -e` string; a variable the command itself sets (`d=x; rm -rf $d`: environment variables ARE
 // expanded, $env:NAME, ${NAME}, $NAME); cmd's `rmdir /s`; other deleting tools (robocopy /MIR, rimraf, fs.rmSync in code). A wildcard in an EARLIER part of a
 // target checks the deepest folder above it. A chain that removes a link and then the tree in ONE command is refused (it is checked before any part runs).
@@ -28,7 +34,7 @@ const os = require('os');
 const path = require('path');
 
 const LEDGER = 'delete-gate.jsonl';
-const WATCHDOG_MS = 8000, WALK_MS = 6000, WALK_MAX = 200000;
+const WATCHDOG_MS = 8000, WALK_MS = 6000, WALK_MAX = 200000, HOLD_MS = 3000;
 const SHELL_TOOLS = new Set(['Bash', 'PowerShell']);
 
 function dataDir() {
@@ -179,26 +185,35 @@ function nativePath(p) {
  */
 const expandEnv = (p) => String(p).replace(/\$env:([A-Za-z_][A-Za-z0-9_]*)|\$\{([A-Za-z_][A-Za-z0-9_]*)\}|\$([A-Za-z_][A-Za-z0-9_]*)/gi, (m, a, b, c) => { const k = a || b || c, v = process.env[k] !== undefined ? process.env[k] : process.env[Object.keys(process.env).find((x) => x.toLowerCase() === k.toLowerCase())]; return v !== undefined ? v : m; });
 
-function decide(command, cwd) {
+/** L363 C: scratch.js's holdOf, or null when it is not beside this hook (then no hold is checked, and that is recorded). */
+function holdCheckFn() { try { return require('../tools/scratch.js').holdOf; } catch (_) { return null; } }
+/** opts.holdCap: the hold walk's entry limit (default WALK_MAX); a test passes a small one to reach the limit. */
+function decide(command, cwd, opts = {}) {
   const targets = deleteTargets(command, cwd);
   if (!targets.length) return { decision: 'not-a-delete' };
-  const t0 = Date.now(), hits = [], checked = [];
+  const t0 = Date.now(), hits = [], checked = [], holds = [], holdOf = holdCheckFn();
   for (const t of targets) {
     let stop = false;
     for (const abs of expandTarget(t.target, t.base)) {
+      const h = holdOf ? holdOf(abs, { cap: opts.holdCap || WALK_MAX, deadline: t0 + HOLD_MS, openOnLimit: true }) : null;
+      if (h && !h.unfinished) holds.push({ how: t.how, target: abs, why: h.why, lap: h.lap, where: h.where });
       const r = reparsePoints(abs, t0);
-      checked.push({ how: t.how, target: abs, missing: !!r.missing, unfinished: !!r.unfinished, links: r.found.length });
+      checked.push({ how: t.how, target: abs, missing: !!r.missing, unfinished: !!r.unfinished, links: r.found.length, held: !!(h && !h.unfinished), ...(h && h.unfinished ? { holdUnfinished: h.why } : {}), ...(holdOf ? {} : { holdCheck: 'unavailable' }) });
       for (const f of r.found) hits.push({ how: t.how, target: abs, link: f.path, to: f.to });
       if (r.unfinished) { stop = true; break; }   // out of walk budget: what was found so far still counts
     }
     if (stop) break;
   }
-  if (hits.length) return { decision: 'deny', checked, hits };   // a junction found is refused, whatever a later target's walk could not finish
-  return { decision: checked.some((c) => c.unfinished) ? 'allow-unfinished' : 'allow', checked };
+  if (hits.length || holds.length) return { decision: 'deny', checked, hits, holds };   // a junction or a hold found is refused, whatever a later target's walk could not finish
+  return { decision: checked.some((c) => c.unfinished || c.holdUnfinished) ? 'allow-unfinished' : 'allow', checked };
 }
 const reasonOf = (hits) => `delete refused (G2, junctions before a delete): the tree being removed holds ${hits.length} junction(s) or symlink(s). A recursive delete or \`git worktree remove\` can follow one and empty what it points to (memory worktree-remove-follows-junctions: the shared t180 reads/ was wiped this way on 2026-09-28):\n`
   + hits.slice(0, 12).map((h) => `  ${h.link}  ->  ${h.to}`).join('\n') + (hits.length > 12 ? `\n  … and ${hits.length - 12} more` : '')
   + `\nRemove each LINK first, in its OWN command and without recursing (cmd /c rmdir "<link>", or Remove-Item "<link>" with no -Recurse; the target stays untouched), then delete the tree in the next command. (A chain like \`rmdir link && rm -rf tree\` is checked before any of it runs, while the link is still there, so it is refused too.)`;
+
+const holdReasonOf = (holds) => `delete refused (L363, a hold): ${holds.length === 1 ? 'the folder being removed is' : holds.length + ' targets are'} HELD, and a held folder is kept by every tool:\n`
+  + holds.slice(0, 12).map((h) => `  ${h.target}  (${h.where === 'here' ? 'held itself' : h.where === 'above' ? 'inside a held folder' : 'holds a held folder'}): ${h.why}${h.lap ? `  [${h.lap}]` : ''}`).join('\n')
+  + `\nA hold is released only by the seat that placed it, by editing that LAP.json's hold list and saying so in a hand-back. Leave the folder.`;
 
 function emitDeny(reason) {
   process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: reason } }), () => process.exit(0));
@@ -213,11 +228,11 @@ function main() {
   const dir = dataDir(), seat = (process.env.CONSONANCE_PANE || '').trim() || null;
   let d; try { d = decide(command, payload.cwd || process.cwd()); } catch (e) { record(dir, { seat, decision: 'error', error: String(e && e.message || e).slice(0, 120) }); return process.exit(0); }
   if (d.decision === 'not-a-delete') return process.exit(0);
-  record(dir, { seat, session: payload.session_id || null, cwd: payload.cwd || null, decision: d.decision, checked: d.checked.slice(0, 20), ...(d.hits && d.hits.length ? { hits: d.hits.slice(0, 50) } : {}) });
+  record(dir, { seat, session: payload.session_id || null, cwd: payload.cwd || null, decision: d.decision, checked: d.checked.slice(0, 20), ...(d.hits && d.hits.length ? { hits: d.hits.slice(0, 50) } : {}), ...(d.holds && d.holds.length ? { holds: d.holds.slice(0, 50) } : {}) });
   if (d.decision !== 'deny') return process.exit(0);
-  return emitDeny(reasonOf(d.hits));
+  return emitDeny([d.holds && d.holds.length ? holdReasonOf(d.holds) : null, d.hits && d.hits.length ? reasonOf(d.hits) : null].filter(Boolean).join('\n\n'));
 }
 
 if (require.main === module) { try { main(); } catch (_) { process.exit(0); } }   // fail OPEN, without exception
 
-module.exports = { LEDGER, WALK_MAX, words, stripHeredocs, segments, deleteTargets, expandTarget, reparsePoints, decide, reasonOf, nativePath, cygpathCandidates, expandEnv };
+module.exports = { LEDGER, WALK_MAX, HOLD_MS, holdReasonOf, words, stripHeredocs, segments, deleteTargets, expandTarget, reparsePoints, decide, reasonOf, nativePath, cygpathCandidates, expandEnv };

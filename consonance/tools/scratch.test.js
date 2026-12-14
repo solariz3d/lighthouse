@@ -163,3 +163,143 @@ test('js-suite: a test file KILLED by the timeout leaves nothing behind (its exi
   assert.strictEqual(left('hung-'), 0, 'a killed file folders survived js-suite');
   assert.strictEqual(left('hung-os-'), 0);
 }));
+
+// ---- L363 part C: a lap folder that knows what it is (exo_memory/third_place/plan_sealed_scratch_2026-12-13.md §3 C, §5, §6) ----
+// A folder with a hold is skipped by every tool. These rows are the record of what LAP.json is and what counts as a hold. Real folders, no mocks.
+const LAPNOW = Date.parse('2026-12-14T01:00:00Z');
+const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+
+test('lap(pane, lapId) makes <pane>-<lap> under the root and writes LAP.json: pane, lap, created, state open, runs, keep and hold', () => withRoot((root) => {
+  const r = scratch.lap('O', 'l363', { root, now: LAPNOW });
+  assert.strictEqual(r.dir, path.join(root, 'o-l363'));
+  assert.strictEqual(r.file, path.join(root, 'o-l363', 'LAP.json'));
+  const j = readJson(r.file);
+  assert.deepStrictEqual(j, { schema: 1, pane: 'O', lap: 'l363', created: '2026-12-14T01:00:00.000Z', state: 'open', runs: [], keep: [], hold: [] });
+  assert.deepStrictEqual(fs.readdirSync(r.dir), ['LAP.json'], 'no temporary file is left beside it');
+}));
+
+test('lap() again on the same lap keeps what is recorded (runs, keep, hold): it never resets a lap', () => withRoot((root) => {
+  const { dir } = scratch.lap('O', 'l363', { root, now: LAPNOW });
+  scratch.recordRun(dir, { command: 'node bench.cjs', seed: 7, exit: 0 }, { now: LAPNOW });
+  scratch.keepPath(dir, 'shots/a.png');
+  scratch.hold(dir, 'the restore read NOT THE SAME', { now: LAPNOW });
+  const again = scratch.lap('O', 'l363', { root, now: LAPNOW + 1000 });
+  const j = readJson(again.file);
+  assert.strictEqual(j.created, '2026-12-14T01:00:00.000Z');
+  assert.strictEqual(j.runs.length, 1); assert.deepStrictEqual(j.keep, ['shots/a.png']); assert.strictEqual(j.hold.length, 1);
+}));
+
+test('lap() refuses a pane or lap id that is not a plain name (empty, a path, ..), and makes nothing', () => withRoot((root) => {
+  for (const [p, l] of [['', 'l1'], ['O', ''], ['O', '../x'], ['O/x', 'l1'], ['O', 'a\\b'], ['O', '..'], [null, 'l1'], ['O', 5]]) {
+    assert.throws(() => scratch.lap(p, l, { root }), /^Error: scratch: the (pane|lap id) must be/, `${p} ${l}`);
+  }
+  assert.deepStrictEqual(fs.readdirSync(root), []);
+}));
+
+test('lap() refuses to overwrite a LAP.json it cannot read: the bad file is evidence, left as it was', () => withRoot((root) => {
+  const dir = path.join(root, 'o-l363'); fs.mkdirSync(dir);
+  fs.writeFileSync(path.join(dir, 'LAP.json'), '{ not json');
+  assert.throws(() => scratch.lap('O', 'l363', { root }), /LAP\.json/);
+  assert.strictEqual(fs.readFileSync(path.join(dir, 'LAP.json'), 'utf8'), '{ not json');
+}));
+
+test('recordRun adds {command, seed, exit, at}; keepPath takes a relative path inside the lap and refuses one outside it', () => withRoot((root) => {
+  const { dir, file } = scratch.lap('E', 'd713', { root, now: LAPNOW });
+  scratch.recordRun(dir, { command: 'node runoc.cjs time oct1', seed: null, exit: 0 }, { now: LAPNOW });
+  scratch.recordRun(dir, { command: 'node sim.js', seed: 'abc', exit: 3 }, { now: LAPNOW + 1 });
+  assert.deepStrictEqual(readJson(file).runs, [
+    { command: 'node runoc.cjs time oct1', seed: null, exit: 0, at: '2026-12-14T01:00:00.000Z' },
+    { command: 'node sim.js', seed: 'abc', exit: 3, at: '2026-12-14T01:00:00.001Z' }]);
+  for (const bad of [{ command: '', exit: 0 }, { command: 'x', exit: 'zero' }, { command: 'x', exit: 0, seed: {} }, null]) assert.throws(() => scratch.recordRun(dir, bad), /run/);
+  scratch.keepPath(dir, 'p4\\run1\\before');
+  assert.deepStrictEqual(readJson(file).keep, ['p4/run1/before']);
+  for (const bad of ['', '../x', 'a/../../x', path.resolve(root, 'x')]) assert.throws(() => scratch.keepPath(dir, bad), /keep/, bad);
+}));
+
+test('recordRun from eight processes at once loses none of the eight runs (the lap file is locked and replaced whole)', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'scratch-test-'));
+  try {
+    const { dir, file } = scratch.lap('C', 'l363', { root });
+    const one = (i) => new Promise((res) => {
+      const c = require('child_process').spawn(process.execPath, ['-e', `require(${JSON.stringify(path.join(TOOLS, 'scratch.js'))}).recordRun(${JSON.stringify(dir)}, { command: 'run ${i}', seed: ${i}, exit: 0 })`]);
+      c.on('exit', (code) => res(code));
+    });
+    const codes = await Promise.all([0, 1, 2, 3, 4, 5, 6, 7].map(one));
+    assert.deepStrictEqual(codes, [0, 0, 0, 0, 0, 0, 0, 0]);
+    assert.deepStrictEqual(readJson(file).runs.map((r) => r.seed).sort(), [0, 1, 2, 3, 4, 5, 6, 7]);
+    assert.deepStrictEqual(fs.readdirSync(dir), ['LAP.json'], 'no lock or temporary file is left');
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
+test('hold() needs a reason: with none (empty, blanks, missing) it throws and the lap file is unchanged', () => withRoot((root) => {
+  const { dir, file } = scratch.lap('O', 'l363', { root, now: LAPNOW });
+  const before = fs.readFileSync(file, 'utf8');
+  for (const bad of [undefined, '', '   ', 5]) assert.throws(() => scratch.hold(dir, bad), /reason/);
+  assert.strictEqual(fs.readFileSync(file, 'utf8'), before);
+  const r = node(['scratch.js', 'hold', dir], {});
+  assert.notStrictEqual(r.status, 0, 'the CLI with no reason must fail');
+  assert.match(r.stderr, /reason/);
+  assert.strictEqual(fs.readFileSync(file, 'utf8'), before);
+}));
+
+test('hold() on a folder with no LAP.json (an existing folder, made by hand) writes one carrying only the hold; nothing else in it changes', () => withRoot((root) => {
+  const bak = path.join(root, 'e-d690', 'bak'); fs.mkdirSync(bak, { recursive: true }); fs.writeFileSync(path.join(bak, 'race.ini'), 'x');
+  scratch.hold(bak, "his pre-run originals (p-d706-diskmove-O §7)", { now: LAPNOW });
+  const j = readJson(path.join(bak, 'LAP.json'));
+  assert.deepStrictEqual(j.hold, [{ reason: 'his pre-run originals (p-d706-diskmove-O §7)', date: '2026-12-14T01:00:00.000Z' }]);
+  assert.strictEqual(j.pane, null); assert.strictEqual(j.lap, null); assert.strictEqual(j.state, 'open');
+  assert.deepStrictEqual(fs.readdirSync(bak).sort(), ['LAP.json', 'race.ini']);
+}));
+
+test('holdOf: no LAP.json, or a lap with no hold, is not held; a hold on the folder itself is, with its reason and file', () => withRoot((root) => {
+  const plain = path.join(root, 'old-folder'); fs.mkdirSync(plain);
+  assert.strictEqual(scratch.holdOf(plain), null);
+  const { dir, file } = scratch.lap('O', 'l363', { root });
+  assert.strictEqual(scratch.holdOf(dir), null);
+  scratch.hold(dir, 'evidence for D714');
+  assert.deepStrictEqual(scratch.holdOf(dir), { why: 'evidence for D714', lap: file, where: 'here' });
+}));
+
+test('holdOf: anything BELOW a held folder is held (a file, a deep folder), by the hold above it', () => withRoot((root) => {
+  const { dir, file } = scratch.lap('E', 'd693', { root });
+  const deep = path.join(dir, 'p4', 'run1', 'before'); fs.mkdirSync(deep, { recursive: true }); fs.writeFileSync(path.join(deep, 'a.bin'), 'x');
+  scratch.hold(dir, 'restore read NOT THE SAME');
+  assert.deepStrictEqual(scratch.holdOf(deep), { why: 'restore read NOT THE SAME', lap: file, where: 'above' });
+  assert.strictEqual(scratch.holdOf(path.join(deep, 'a.bin')).where, 'above');
+}));
+
+test('holdOf: a folder that CONTAINS a held folder, however deep, is held (the hold in a nested folder)', () => withRoot((root) => {
+  const outer = path.join(root, 'e-d706'), nested = path.join(outer, 'p1', 'car19', 'before');
+  fs.mkdirSync(nested, { recursive: true }); fs.mkdirSync(path.join(outer, 'p2'));
+  scratch.hold(nested, 'the one kept snapshot');
+  const h = scratch.holdOf(outer);
+  assert.deepStrictEqual(h, { why: 'the one kept snapshot', lap: path.join(nested, 'LAP.json'), where: 'below' });
+  assert.strictEqual(scratch.holdOf(path.join(outer, 'p2')), null, 'a sibling of the held folder is not held');
+}));
+
+test('holdOf fails closed: a LAP.json that is not valid, or a hand-written hold with no reason, holds the folder and says so', () => withRoot((root) => {
+  const cases = { 'bad-json': '{ nope', 'not-object': '[1]', 'hold-not-list': JSON.stringify({ schema: 1, hold: 'yes' }), 'no-hold-key': JSON.stringify({ schema: 1, pane: 'O' }), 'entry-not-object': JSON.stringify({ schema: 1, hold: ['x'] }) };
+  for (const [name, text] of Object.entries(cases)) {
+    const d = path.join(root, name); fs.mkdirSync(d); fs.writeFileSync(path.join(d, 'LAP.json'), text);
+    const h = scratch.holdOf(d);
+    assert.ok(h, name); assert.match(h.why, /LAP\.json is not valid/, name);
+  }
+  const d = path.join(root, 'no-reason'); fs.mkdirSync(d);
+  fs.writeFileSync(path.join(d, 'LAP.json'), JSON.stringify({ schema: 1, pane: 'O', lap: 'x', state: 'open', runs: [], keep: [], hold: [{ date: '2026-12-14' }] }));
+  assert.match(scratch.holdOf(d).why, /a hold with no reason/);
+}));
+
+test('holdOf does not follow a link out of the folder: a held folder reached only through a junction does not hold the folder holding the link', () => withRoot((root) => {
+  const held = path.join(root, 'held'); fs.mkdirSync(held); scratch.hold(held, 'kept');
+  const outer = path.join(root, 'outer'); fs.mkdirSync(outer);
+  try { fs.symlinkSync(held, path.join(outer, 'link'), 'junction'); } catch (e) { return; }   // no link rights: the janitor keeps link-holders anyway
+  assert.strictEqual(scratch.holdOf(outer), null);
+}));
+
+test('holdOf past its walk limit is HELD by default (fail closed); with openOnLimit it is { unfinished } instead, never silently unheld', () => withRoot((root) => {
+  const big = path.join(root, 'big'); for (let i = 0; i < 6; i++) fs.mkdirSync(path.join(big, 'd' + i), { recursive: true });
+  assert.match(scratch.holdOf(big, { cap: 2 }).why, /too large to check for holds/);
+  const u = scratch.holdOf(big, { cap: 2, openOnLimit: true });
+  assert.strictEqual(u.unfinished, true); assert.match(u.why, /too large/);
+  assert.strictEqual(scratch.holdOf(big), null);
+}));

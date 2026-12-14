@@ -262,3 +262,18 @@ test('the CLI is read-only without --reap-browsers: a survey ends nothing', () =
   L.survey({ repos: [{ label: 'x', dir: REPO_DIR }], strays: null, roots: [], now: 10, readWindows: () => ({ proxies: 1, titles: {}, trays: 1 }), listProcesses: () => BROWSERS, kill: (pid) => { ended.push(pid); return { ok: true }; } });
   assert.deepEqual(ended, []);
 });
+
+// L363 part C (D714): a held folder is left on purpose, so it is not a stray: it is listed apart, with its reason, and the stray count leaves it out
+// (exo_memory/third_place/plan_sealed_scratch_2026-12-13.md §3 C). A hold nested inside a stray holds it too.
+test('a held app-* folder is listed as held with its reason, not as a stray; a hold nested inside one holds it too', () => {
+  const f = fixture();
+  try {
+    scratch.hold(path.join(f.downloads, 'app-old'), 'a repro the next lap needs');
+    const nested = path.join(f.downloads, 'app-gone', 'deep', 'run1'); fs.mkdirSync(nested, { recursive: true });
+    scratch.hold(nested, 'restore read NOT THE SAME');
+    const o = run(f, { proxies: 2, titles: {}, trays: 1 }, null);
+    assert.deepEqual(o.strays.map((s) => s.name), ['app-notes.txt']);
+    assert.deepEqual(o.held.map((s) => [s.name, s.why]), [['app-gone', 'restore read NOT THE SAME'], ['app-old', 'a repro the next lap needs']]);
+    assert.match(L.report(o), /held \(left on purpose\)\s+2: app-gone \(restore read NOT THE SAME\), app-old \(a repro the next lap needs\)/);
+  } finally { scratch.rm(f.root); }
+});
