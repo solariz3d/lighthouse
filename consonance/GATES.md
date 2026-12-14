@@ -360,9 +360,13 @@ phrase rule's list of negations is always one behind, so the label is now prose 
 `--timing` is told so on stderr when it starts. A timing session also takes `--exclusive`; the two are separate flags. The rule and what
 broke under it: `exo_memory/handback/p-d678-heavyrun-stalls-O_2026-11-27.md`.
 
-**Run it before any run, light or heavy, and run nothing while it exits 1:**
+**Run it before any run, light or heavy, as its own command, and read what it prints. Start the run as a separate command, and run
+nothing while it exits 1:**
 
-    node consonance/tools/heavy-run.js --status && <your run>
+    node consonance/tools/heavy-run.js --status
+
+**Never chained with the run (L's ruling (2), 2026-12-14).** On 2026-12-14 a status read chained with an install let the install run
+inside another seat's timing hold, which was seen only after the install had run (`exo_memory/handback/p-l365-land-P_2026-12-14.md` §11).
 
 **Why.** On 2026-11-13 and 11-14 five runs went beside another seat's exclusive hold, each after the three files were read by hand
 and one was missed. The case a by-hand read misses is a hold file with no lock file; it is the status's first row.
@@ -416,9 +420,15 @@ closes anything. A game of his: `StarCitizen` and `acs` whatever their window; `
 window (the panes' offscreen runs have none); anything under `steamapps\common` with a visible window; and the names in the heavy
 profile's `games` field (`~/.consonance.json`, or `CONSONANCE_HEAVY_GAMES`). The RSI Launcher and Steam itself match none of these.
 
-**The line before any run, light or heavy:**
+**The two commands before any run, light or heavy, each its own, both read before the run starts as a third:**
 
-    node consonance/tools/heavy-run.js --wait-game && node consonance/tools/heavy-run.js --status && <your run>
+    node consonance/tools/heavy-run.js --wait-game
+    node consonance/tools/heavy-run.js --status
+
+**His hub counts as a game (L's ruling (3), 2026-12-14).** Its process name is in each machine's heavy profile `games` field, so
+`--wait-game` waits while his hub is open. It is a settings change per machine, not code: D's was made in L370 (the file backed up
+first); L's is owed (`exo_memory/handback/p-l370-core-A_2026-12-14.md`). It matches by name whatever the window, so a hub left open
+in the background holds a wait too.
 
 **Why.** On 2026-11-14 three panes each wrote their own wait, and none saw Star Citizen.
 
