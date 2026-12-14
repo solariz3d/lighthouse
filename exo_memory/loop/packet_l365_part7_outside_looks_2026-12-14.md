@@ -155,3 +155,18 @@ His words are in the brief at 01:17. The mirror runs both ways: the track is dra
 4. **Hand back** in the same file as 7b, `handback/p-l365-track-O_2026-12-14.md`, as a §7c.
 
 **Falsifier for 7c:** it is wrong if it names a CSP call it did not find in a source, or if any plan puts an author's car mesh into a released file without his choice.
+
+## Amended 01:19: his 01:19, the hub is a drivable car meet off the pits (librarian; held for one ring once his burst settles)
+
+His words are in the brief at 01:19. This changes 7c from "the room as scenery" to **a drivable building**:
+- From the pit lane you drive into the hub. Its interior is an underground car park, a meet where players on a server park, chill and take photos.
+- The spiral ramp climbs through it to the roof.
+- It is part of the pits, off the racing line. "expansive but not that massive."
+
+7c's read now also answers:
+- **Drivable surfaces off the road.** Can the builder's export write the building's floors and ramp as drivable surfaces joined to the pit lane (`src/export/pitlane.js`, `pitboxes.js`, `apron.js`)? Then cover:
+  - what AC and CSP do to a car off the racing line, including cut and penalty rules, out-of-track and teleport-to-pits behaviour;
+  - whether the AI line stays clear of it.
+- **The meet on a server.** What a car meet needs on an AC server: a practice session, pit boxes or spawns inside the building, and collisions between parked cars. Prior art is `research/multiplayer_ai_options_2026-12-09.md`.
+- **Size.** Use the hub's own measures (half 39.75 m, the ramp's 7.85 m rise a turn and 11.76% at the centre line on d713d85). Does the ramp clear an AC car? Give the count of floors up to the roof.
+- **The static cars and the meet cars together.** Bays for display copies and bays for real parked players: say how they share the floors.
