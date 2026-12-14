@@ -43,3 +43,9 @@ State: added to O's research and B's measurement (road texture tiling period and
 "but see, not every track reached 900+kmh, thunderhead you get barely past 570kmh on the first spiral turn"
 
 Read as: the world is scaled to the speed at each section, not to one top speed. True sizes do not change with speed; the spacing and strobe limits do (calc: 570 km/h at 60 fps = 2.64 m a frame, strobe limit about 5.3 m; at 900 km/h 8.3 m). The test strip adds 570 km/h. The builder can read each section's speed from the AI line.
+
+## 04:39, his, on buildings
+
+His words, verbatim: "i lol to they were undecided, i guess use the cars as the real life reference to size, and then research what objects should be compared to the cars and the track".
+
+State: the car is the ruler. O researches which objects a driver sizes against the car and the track. B checks that the cars on disk are true size, since a ruler that is off makes every comparison off. Packet rung 04:4x.
