@@ -447,8 +447,8 @@ They live in the seats' briefs:
   vouch for reads UNCALIBRATED, never 0.
 - **Seal a finished lap** (L363, `exo_memory/third_place/plan_sealed_scratch_2026-12-13.md` §8: remind first, gate only after a week
   runs clean): `seal-reminder.js`, a PostToolUse note on `call_librarian` and `call_chair`, shows the ringing seat its open laps
-  (with the dry `scratch.js seal` command) and its letter's folders that have no LAP.json (with the `scratch.js lap` command that adopts
-  one). It never blocks. Each note is a row in `<data>/seal-reminder.jsonl`, the week's record that decides whether it becomes a gate.
+  (with the dry `scratch.js seal` command) and those of its letter's folders with no LAP.json that were written in the last 24 h (with the
+  `scratch.js lap` command that adopts one); older ones are the janitor's (g) list. Nothing recent and nothing open is silence. It never blocks. Each note is a row in `<data>/seal-reminder.jsonl`, the week's record that decides whether it becomes a gate.
 
 ## Turning a gate off, and keeping it off
 

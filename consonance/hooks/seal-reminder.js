@@ -10,9 +10,13 @@
 // <data>/letters.json, as board-digest.js reads it:
 //   open      a LAP.json that reads, names this seat's letter as its pane, is open, and is not held (holdOf: a held lap is kept on purpose and
 //             seal refuses it anyway) -> the dry `scratch.js seal` command
-//   unlapped  a folder named `<letter>-*` with NO LAP.json -> the `scratch.js lap` command that adopts it (writes its LAP.json), since seal
-//             takes only a lap. On 12-14 every seat on D had folders only of this kind (O 20, E 41, B 23, P 12, A 54, C 24) and none open.
-//   broken    a folder named `<letter>-*` whose LAP.json does not read: counted, never named (lap() and seal() both refuse it)
+//   unlapped  a folder named `<letter>-*` with NO LAP.json, WRITTEN IN THE LAST 24 H (its own mtime, or any entry one level down; no deeper
+//             walk) -> the `scratch.js lap` command that adopts it (writes its LAP.json), since seal takes only a lap
+//   broken    a folder named `<letter>-*` whose LAP.json does not read, written in the last 24 h: counted, never named (lap() and seal() refuse it)
+// THE 24 H NARROWING (chair and librarian 03:50Z, 12-14): on 12-14 every seat on D had 12 to 54 old folders of the unlapped kind and none
+// open, so a note naming them would fire on every ring of every seat, the always-on pulse that printed 345 times in one night and was
+// skipped (exo_memory/librarian/2026-09-16.md:83). Older folders are janitor (g)'s list, by owner. Open laps are named however old.
+// NOTHING RECENT AND NOTHING OPEN IS SILENCE.
 // At most SHOW names per list. One readdir and one small read per folder; nothing is walked, so it stays well inside the hook's 10 s.
 //
 // A ledger row per note shown, in <data>/seal-reminder.jsonl: the seat, its letter, the open laps by name, the unlapped and broken counts. A
@@ -29,7 +33,16 @@ const RING_TOOLS = new Set(['mcp__consonance__call_librarian', 'mcp__consonance_
 const LEDGER = 'seal-reminder.jsonl';
 const SHOW = 8;
 const SCRATCH_JS = path.join(__dirname, '..', 'tools', 'scratch.js');   // the repo's consonance/tools, and the installed tools\ beside hooks\
-const LAP_ID = /^[A-Za-z0-9._-]+$/;   // what scratch.js lap() takes as a lap id (it also refuses '..')
+const LAP_ID = /^[A-Za-z0-9._-]+$/;
+const RECENT = 24 * 3600 * 1000, ONE_LEVEL_CAP = 2000;   // the 24 h window; at most this many entries one level down are looked at
+
+/** Was dir, or anything directly inside it, written in the last 24 h? One readdir and one lstat per entry, no deeper. */
+function recent(dir, now) {
+  if (now - fs.statSync(dir).mtimeMs < RECENT) return true;
+  const names = fs.readdirSync(dir);
+  for (const n of names.slice(0, ONE_LEVEL_CAP)) { try { if (now - fs.lstatSync(path.join(dir, n)).mtimeMs < RECENT) return true; } catch (_) { /* gone since the readdir */ } }
+  return false;
+}   // what scratch.js lap() takes as a lap id (it also refuses '..')
 
 function dataDir() {
   const env = (process.env.CONSONANCE_DATA || '').trim();
@@ -43,15 +56,16 @@ function record(dir, row) {
 }
 
 /** -> { open: [names], unlapped: [names], broken: n } for this seat's letter. */
-function survey(root, letter, scratch) {
+function survey(root, letter, scratch, now = Date.now()) {
   const open = [], unlapped = [], prefix = letter.toLowerCase() + '-';
   let broken = 0;
+  const fresh = (dir) => { try { return recent(dir, now); } catch (_) { return false; } };   // unreadable: not named (fail quiet)
   for (const e of fs.readdirSync(root, { withFileTypes: true })) {
     if (!e.isDirectory() || e.name.startsWith('.')) continue;
     const dir = path.join(root, e.name), mine = e.name.toLowerCase().startsWith(prefix);
     let lap; try { lap = scratch.readLap(dir); } catch (_) { lap = { state: 'invalid' }; }
-    if (lap.state === 'none') { if (mine) unlapped.push(e.name); continue; }
-    if (lap.state !== 'ok') { if (mine) broken++; continue; }
+    if (lap.state === 'none') { if (mine && fresh(dir)) unlapped.push(e.name); continue; }
+    if (lap.state !== 'ok') { if (mine && fresh(dir)) broken++; continue; }
     const r = lap.record;
     if (String(r.pane || '').toUpperCase() !== letter.toUpperCase()) continue;
     if (r.state && r.state !== 'open') continue;
@@ -71,11 +85,11 @@ function render(root, letter, s) {
     lines.push(`To seal one once its hand-back is written (dry; add --apply to act): node "${SCRATCH_JS}" seal ${s.open[0]} --handback <your hand-back file>`);
   }
   if (s.unlapped.length) {
-    lines.push(`${s.unlapped.length} folder(s) named ${prefix}* have no LAP.json (seal takes only a lap): ${list(s.unlapped)}.`);
+    lines.push(`${s.unlapped.length} folder(s) named ${prefix}* were written in the last 24 h and have no LAP.json (seal takes only a lap): ${list(s.unlapped)}.`);
     const first = s.unlapped.map((n) => n.slice(prefix.length)).find((id) => LAP_ID.test(id) && !id.includes('..'));
     if (first) lines.push(`To adopt one as a lap (writes its LAP.json, moves nothing): node "${SCRATCH_JS}" lap ${letter} ${first}`);
   }
-  if (s.broken) lines.push(`${s.broken} folder(s) of yours hold a LAP.json that does not read; lap and seal both refuse them.`);
+  if (s.broken) lines.push(`${s.broken} folder(s) of yours written in the last 24 h hold a LAP.json that does not read; lap and seal both refuse them.`);
   return lines.join('\n');
 }
 
