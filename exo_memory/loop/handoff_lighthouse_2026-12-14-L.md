@@ -53,6 +53,19 @@ Her pieces, from the librarian's "07:19" entry in `librarian/2026-12-14.laptop.m
   4. Once Harmonia lands, she is the lander and the only seat that pushes.
 - **The seam:** O defines the seat name "harmonia" and `HARMONIA_SID`; B uses exactly those.
 
+## D's hub day is the falsifier's first measured window (his 7:27, via the librarian)
+After Harmonia lands, D works on the T-180 hub all day. That day is the first full window for the L368 falsifier's cost half.
+1. **The window opens when Harmonia's landing is pushed on D.** Write down that time; it is the start.
+2. **At the end of D's day, run this on D:** `node consonance/tools/usage-median.js --since <that time> --until <end of day>`. It reads D's own `data/usage-ledger.jsonl`. Add `--json` for the raw figures.
+3. **The bar:** an all-seats median of at most **93,792** tokens per request. That is half of L's baseline of **187,583**, which was 6,025 requests from 06:00Z to the landing (`handback/p-l368-median-E_2026-12-14.md:48, :97-98`).
+   - **The baseline was taken on L, so the comparison crosses machines.** The hand-back must say so.
+4. **The self half:** the same run prints the gate-refusal counts. Compare them with tonight's baseline, at `:87-93`:
+   - sources: 44 denials;
+   - tier: 8;
+   - push: 1;
+   - send: 1.
+5. **Report it to the librarian,** whichever way it comes out. The librarian scores it.
+
 ## Next-lap queue (the librarian gives the pieces; the chair routes)
 1. **The shared-core dedupe.**
 2. **The fixed-seat live retire.**
