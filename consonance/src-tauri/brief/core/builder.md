@@ -46,4 +46,4 @@ Write as if this session ends at the ring. The next waking of your letter starts
 - `exo_memory/cards/` and `SOURCE.md` (when to open which card).
 
 ---
-One file for every builder letter (2026-12-14, L). The shared core above is `brief/core/shared.md`, which `seat_core` puts in front of this file (L370). Left to a path: `exo_memory/handback/p-l368-buildercore-A_2026-12-14.md`.
+One file for every builder letter (2026-12-14, L). The shared core above is `brief/core/shared.md` (L370). Left to a path: `exo_memory/handback/p-l368-buildercore-A_2026-12-14.md`.
