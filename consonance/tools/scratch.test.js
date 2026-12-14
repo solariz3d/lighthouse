@@ -303,3 +303,130 @@ test('holdOf past its walk limit is HELD by default (fail closed); with openOnLi
   assert.strictEqual(u.unfinished, true); assert.match(u.why, /too large/);
   assert.strictEqual(scratch.holdOf(big), null);
 }));
+
+// ── L363 part A: one store for big inputs (plan_sealed_scratch_2026-12-13.md §3 A). Each row uses its own root as the scratch root. ──
+const crypto = require('crypto');
+const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
+const ino = (p) => fs.statSync(p, { bigint: true }).ino;
+const blobs = (root) => { const s = path.join(root, '.store'); if (!fs.existsSync(s)) return 0; return fs.readdirSync(s, { withFileTypes: true }).filter((e) => e.isDirectory()).reduce((n, e) => n + fs.readdirSync(path.join(s, e.name)).length, 0); };
+const placeLedger = (root) => { const f = path.join(root, '.store', 'place.jsonl'); return fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse) : []; };
+function srcFile(root, name, body) { const p = path.join(root, 'src', name); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, body); return p; }
+
+test('place() stores a new file once under .store/<2 hex>/<sha256> and hard-links it into the lap, READ-ONLY, with one ledger row', () => withRoot((root) => {
+  const body = 'a big input\n'.repeat(1000), h = sha(Buffer.from(body));
+  const src = srcFile(root, 'in.csv', body), { dir } = scratch.lap('O', 'pa', { root }), dest = path.join(dir, 'inputs', 'in.csv');
+  const r = scratch.place(src, dest, { root });
+  const blob = path.join(root, '.store', h.slice(0, 2), h);
+  assert.deepStrictEqual([r.how, r.sha256, r.bytes, r.blob], ['stored', h, Buffer.byteLength(body), blob]);
+  assert.strictEqual(fs.readFileSync(dest, 'utf8'), body, 'a program sees an ordinary file');
+  assert.strictEqual(ino(dest), ino(blob), 'the lap file IS the stored copy (a hard link), not a second copy');
+  assert.throws(() => fs.writeFileSync(dest, 'changed'), 'a placed file is read-only: a run cannot change the store through it');
+  assert.strictEqual(fs.readFileSync(blob, 'utf8'), body);
+  const L = placeLedger(root);
+  assert.strictEqual(L.length, 1);
+  assert.deepStrictEqual([L[0].dest, L[0].sha256, L[0].bytes, L[0].how], [dest, h, Buffer.byteLength(body), 'stored']);
+}));
+
+test('place() of the same bytes from another file adds no blob: it links the one already stored', () => withRoot((root) => {
+  const a = srcFile(root, 'a.bin', 'same bytes'), b = srcFile(root, 'b.bin', 'same bytes'), { dir } = scratch.lap('O', 'pb', { root });
+  scratch.place(a, path.join(dir, 'a.bin'), { root });
+  const r = scratch.place(b, path.join(dir, 'b.bin'), { root });
+  assert.strictEqual(r.how, 'linked');
+  assert.strictEqual(blobs(root), 1, 'one copy of each distinct file');
+  assert.strictEqual(fs.statSync(r.blob).nlink, 3, 'the blob and its two links');
+}));
+
+test('place() of an EMPTY file works (the empty sha256), and the lap records each placed file: path, sha256, bytes', () => withRoot((root) => {
+  const src = srcFile(root, 'empty.txt', ''), { dir } = scratch.lap('O', 'pe', { root });
+  const r = scratch.place(src, path.join(dir, 'empty.txt'), { root });
+  assert.strictEqual(r.sha256, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855');
+  assert.strictEqual(r.bytes, 0);
+  assert.deepStrictEqual(readJson(path.join(dir, 'LAP.json')).placed, [{ path: 'empty.txt', sha256: r.sha256, bytes: 0 }]);
+}));
+
+test('place({ writable: true }) makes a PRIVATE copy: writable, not the stored file, no blob added, and listed as the run\'s own', () => withRoot((root) => {
+  const src = srcFile(root, 'tune.ini', 'x=1\n'), { dir } = scratch.lap('O', 'pw', { root }), dest = path.join(dir, 'tune.ini');
+  const r = scratch.place(src, dest, { root, writable: true });
+  assert.strictEqual(r.how, 'copied');
+  assert.strictEqual(blobs(root), 0, 'a private copy never enters the store');
+  fs.writeFileSync(dest, 'x=2\n');
+  assert.strictEqual(fs.readFileSync(src, 'utf8'), 'x=1\n', 'changing the copy does not change its source');
+  const lap = readJson(path.join(dir, 'LAP.json'));
+  assert.deepStrictEqual(lap.own, [{ path: 'tune.ini', sha256: sha(Buffer.from('x=1\n')), bytes: 4 }]);
+  assert.strictEqual((lap.placed || []).length, 0);
+}));
+
+test('place({ dry: true }) hashes and says what it WOULD do, and writes nothing: no store, no file, no ledger, no lap change', () => withRoot((root) => {
+  const src = srcFile(root, 'in.dat', 'dry'), { dir } = scratch.lap('O', 'pd', { root }), before = fs.readFileSync(path.join(dir, 'LAP.json'), 'utf8');
+  const r = scratch.place(src, path.join(dir, 'in.dat'), { root, dry: true });
+  assert.deepStrictEqual([r.how, r.dry], ['would store', true]);
+  assert.ok(!fs.existsSync(path.join(root, '.store')) && !fs.existsSync(path.join(dir, 'in.dat')));
+  assert.strictEqual(fs.readFileSync(path.join(dir, 'LAP.json'), 'utf8'), before);
+}));
+
+test('place() refuses, and writes nothing, when the destination exists, the source is not a plain file, or the destination is in a HELD folder', () => withRoot((root) => {
+  const src = srcFile(root, 'in.txt', 'v'), { dir } = scratch.lap('O', 'pr', { root });
+  fs.writeFileSync(path.join(dir, 'there.txt'), 'mine');
+  assert.throws(() => scratch.place(src, path.join(dir, 'there.txt'), { root }), /exists/);
+  assert.strictEqual(fs.readFileSync(path.join(dir, 'there.txt'), 'utf8'), 'mine', 'never overwritten');
+  assert.throws(() => scratch.place(path.join(root, 'src', 'missing.txt'), path.join(dir, 'm.txt'), { root }), /not a file|ENOENT/);
+  assert.throws(() => scratch.place(path.join(root, 'src'), path.join(dir, 'd'), { root }), /not a file/);
+  const held = path.join(root, 'held'); fs.mkdirSync(path.join(held, 'deep'), { recursive: true }); scratch.hold(held, 'kept', { now: LAPNOW });
+  assert.throws(() => scratch.place(src, path.join(held, 'deep', 'x.txt'), { root }), /held/);
+  assert.ok(!fs.existsSync(path.join(held, 'deep', 'x.txt')));
+  assert.strictEqual(blobs(root), 0, 'a refused place stores nothing');
+  assert.strictEqual(placeLedger(root).length, 0);
+}));
+
+test('place() refuses to link a stored blob whose size is not the file\'s: a damaged store is said, never spread', () => withRoot((root) => {
+  const body = 'twelve bytes', h = sha(Buffer.from(body)), src = srcFile(root, 'in.txt', body), { dir } = scratch.lap('O', 'ps', { root });
+  const blob = path.join(root, '.store', h.slice(0, 2), h); fs.mkdirSync(path.dirname(blob), { recursive: true }); fs.writeFileSync(blob, 'short');
+  assert.throws(() => scratch.place(src, path.join(dir, 'in.txt'), { root }), /store/);
+  assert.ok(!fs.existsSync(path.join(dir, 'in.txt')));
+}));
+
+test('snapshot(src, dest) lists every file (path, bytes, sha256) in SNAPSHOT.json and links each; a second snapshot costs only what changed', () => withRoot((root) => {
+  const s = path.join(root, 'his'); fs.mkdirSync(path.join(s, 'cfg'), { recursive: true });
+  fs.writeFileSync(path.join(s, 'a.ini'), 'a'); fs.writeFileSync(path.join(s, 'cfg', 'b.ini'), 'bb'); fs.writeFileSync(path.join(s, 'cfg', 'c.bin'), 'ccc');
+  const { dir } = scratch.lap('O', 'sn', { root });
+  const one = scratch.snapshot(s, path.join(dir, 'before1'), { root });
+  const man = readJson(path.join(dir, 'before1', 'SNAPSHOT.json'));
+  assert.deepStrictEqual(man.files.map((f) => [f.path, f.bytes, f.sha256]), [['a.ini', 1, sha(Buffer.from('a'))], ['cfg/b.ini', 2, sha(Buffer.from('bb'))], ['cfg/c.bin', 3, sha(Buffer.from('ccc'))]]);
+  assert.deepStrictEqual([man.count, man.bytes, one.newBlobs, one.newBytes], [3, 6, 3, 6]);
+  assert.strictEqual(ino(path.join(dir, 'before1', 'cfg', 'c.bin')), ino(path.join(root, '.store', sha(Buffer.from('ccc')).slice(0, 2), sha(Buffer.from('ccc')))));
+  const two = scratch.snapshot(s, path.join(dir, 'before2'), { root });
+  assert.deepStrictEqual([two.newBlobs, two.newBytes], [0, 0], 'an unchanged folder costs nothing new');
+  fs.writeFileSync(path.join(s, 'cfg', 'b.ini'), 'BBBB');
+  const three = scratch.snapshot(s, path.join(dir, 'before3'), { root });
+  assert.deepStrictEqual([three.newBlobs, three.newBytes], [1, 4], 'one changed file costs one blob');
+  assert.strictEqual(blobs(root), 4);
+  assert.strictEqual(placeLedger(root).length, 9, 'one ledger row per placed path');
+}));
+
+test('snapshot() refuses a source holding a link (it would copy outside the folder) and a destination that is not empty, writing nothing', () => withRoot((root) => {
+  const s = path.join(root, 'his'), out = path.join(root, 'elsewhere'); fs.mkdirSync(s, { recursive: true }); fs.mkdirSync(out);
+  fs.writeFileSync(path.join(s, 'a.ini'), 'a'); fs.symlinkSync(out, path.join(s, 'jl'), 'junction');
+  const { dir } = scratch.lap('O', 'sl', { root });
+  assert.throws(() => scratch.snapshot(s, path.join(dir, 'b'), { root }), /link/);
+  assert.ok(!fs.existsSync(path.join(dir, 'b')) && blobs(root) === 0);
+  fs.unlinkSync(path.join(s, 'jl'));
+  fs.mkdirSync(path.join(dir, 'full')); fs.writeFileSync(path.join(dir, 'full', 'x'), 'x');
+  assert.throws(() => scratch.snapshot(s, path.join(dir, 'full'), { root }), /not empty/);
+  assert.strictEqual(blobs(root), 0);
+}));
+
+test('CLI place and snapshot are DRY by default (they print what they would do and write nothing); --apply acts', () => withRoot((root) => {
+  const src = srcFile(root, 'in.txt', 'cli'), { dir } = scratch.lap('O', 'cl', { root }), env = { ...process.env, CONSONANCE_SCRATCH: root };
+  const cli = (...a) => spawnSync(process.execPath, [path.join(TOOLS, 'scratch.js'), ...a], { encoding: 'utf8', env });
+  let r = cli('place', src, path.join(dir, 'in.txt'));
+  assert.strictEqual(r.status, 0, r.stderr); assert.match(r.stdout, /DRY.*would store/);
+  assert.ok(!fs.existsSync(path.join(dir, 'in.txt')) && !fs.existsSync(path.join(root, '.store')));
+  r = cli('place', src, path.join(dir, 'in.txt'), '--apply');
+  assert.strictEqual(r.status, 0, r.stderr); assert.match(r.stdout, /stored/);
+  assert.ok(fs.existsSync(path.join(dir, 'in.txt')));
+  r = cli('snapshot', path.join(root, 'src'), path.join(dir, 'snap'));
+  assert.strictEqual(r.status, 0, r.stderr); assert.match(r.stdout, /DRY.*1 file/);
+  assert.ok(!fs.existsSync(path.join(dir, 'snap')));
+  r = cli('snapshot', path.join(root, 'src'), path.join(dir, 'snap'), '--apply');
+  assert.strictEqual(r.status, 0, r.stderr); assert.ok(fs.existsSync(path.join(dir, 'snap', 'SNAPSHOT.json')));
+}));
