@@ -665,3 +665,5 @@ Found: DREAMZONE-RT, `C:\Users\zackn\Downloads\dreamzone-rt\src\main.cpp` (8,900
 **Correction, 02:3x:** his reply was "it wont have a repo, but the folder should be on laptop somewhere. it wasnt dreamzone". So the DREAMZONE-RT line above is wrong as the answer to his question. The best candidate is `C:\Users\zackn\dev\resonant`: a Rust/wgpu engine built 2026-04-07 to 04-12, with a local .git and no remote, and its post chain in docs/018-postprocessing.md. He has not confirmed it, and nothing is dispatched.
 
 **His 02:35:** "resonant YES". Confirmed: the engine is Resonant. E is ordered to try four versions after the glide clips, as stills: as now; Resonant's glow; the glow plus a gentle grade (from DREAMZONE-RT, his choice); and those plus anti-aliasing (his call). They go on one page with the clips, and he picks.
+
+**02:4x:** C's pass 2 is republished (v3), opening on the desert plus the far city: points of light, no grid, under 1 ms. The two dark-green blocks are the deck's gloss reflecting the masts. Ruled: fade the deck's rim gloss over its last 0.4 m and keep the masts as they are. C shows before-and-after stills, and it installs with B's and E's work.
