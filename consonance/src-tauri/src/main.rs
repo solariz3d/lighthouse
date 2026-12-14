@@ -16032,7 +16032,8 @@ fn gate_decide(app: AppHandle, gate: State<Gate>, board: State<Board>, id: Strin
 ///
 /// Adding a role here is a real decision, so it is one line and it is visible in a diff. What
 /// must never appear in this list is "human".
-const ADDRESSABLE_SEATS: &[&str] = &["committee", "librarian"];
+/// L369 (C): "harmonia", the lander's seat (O's HARMONIA_SEAT), so the chair dispatches to it as it does to the librarian.
+const ADDRESSABLE_SEATS: &[&str] = &["committee", "librarian", "harmonia"];
 
 // ---- THE ADDRESS TABLE — who may speak to whom across seats, in one place (P-ADDRESS) ----
 //
@@ -16073,8 +16074,8 @@ pub const ADDRESS_TABLE: &[AddressRow] = &[
     // destination from it (workchain_row_tests).
     AddressRow { from_seat: "committee", verb: "call_chair", to: MAIN_SID },
     // L368 (B): Harmonia, the lander's own seat (named 07:19). The landing is the one ring that comes back to the librarian (his
-    // 06:49 workchain: "only the real finished landings come back the lib"); the lander rings it from her own seat, not a lettered
-    // pane. One verb, to one seat. No row INTO her: the chair reaches her by dispatch, as it reaches any seat (harmonia_row_tests).
+    // 06:49 workchain: "only the real finished landings come back the lib"); the lander rings it from Harmonia's own seat, not a lettered
+    // pane. One verb, to one seat. No row INTO Harmonia: the chair reaches them by dispatch, as it reaches any seat (harmonia_row_tests).
     AddressRow { from_seat: "harmonia", verb: "call_librarian", to: LIBRARIAN_SID },
 ];
 
@@ -18898,7 +18899,7 @@ fn third_place_call_librarian_exec(app: &AppHandle, text: &str) -> String {
 }
 
 /// L368 (B): HARMONIA, THE LANDER, SPEAKING INTO THE LIBRARIAN. Row 5 of `ADDRESS_TABLE`, built as `pane_call_librarian_exec` is, apart
-/// from it because she has no letter: the system names the voice `[harmonia:HAR]` from the mount, and the audit row
+/// from it because Harmonia has no letter: the system names the voice `[harmonia:HAR]` from the mount, and the audit row
 /// `call_librarian [harmonia] -> LIB [..]` carries a preview, because a landing is work and its pointer belongs on the board. The
 /// destination is the table's, so removing the row refuses here as at the gate.
 fn harmonia_call_librarian_exec(app: &AppHandle, text: &str) -> String {
@@ -24790,6 +24791,13 @@ mod addressable_seat_tests {
     fn the_chair_still_cannot_address_itself() {
         assert!(chair_target_guard(MAIN_SID, "main").is_err());
     }
+
+    /// L369 (pane C): Harmonia's seat (O's `HARMONIA_SEAT`, the role `spawn_harmonia` registers) is addressable, so the chair's
+    /// dispatch reaches the lander. Row 5 is Harmonia's way OUT; this is the chair's way IN, by chair_inject, as for the librarian.
+    #[test]
+    fn harmonia_is_addressable() {
+        assert!(chair_target_guard("4a000000-abcd", "harmonia").is_ok(), "the chair must be able to dispatch to the lander");
+    }
 }
 
 #[cfg(test)]
@@ -25014,7 +25022,7 @@ mod harmonia_row_tests {
         assert_eq!(address_row("harmonia", "call_librarian"), Some(LIBRARIAN_SID));
         assert_eq!(address_row("harmonia", "call_chair"), None, "the landing goes to the librarian, not the chair");
         assert_eq!(ADDRESS_TABLE.iter().filter(|r| r.from_seat == "harmonia").count(), 1, "one verb, one row");
-        assert!(ADDRESS_TABLE.iter().all(|r| r.to != "harmonia"), "no row INTO her: the chair reaches her by dispatch");
+        assert!(ADDRESS_TABLE.iter().all(|r| r.to != "harmonia"), "no row INTO Harmonia: the chair reaches them by dispatch");
     }
 
     #[test]
@@ -25025,11 +25033,11 @@ mod harmonia_row_tests {
         let route = src.split("mcp::ChairCmd::CallLibrarian { from, text, reply } => {").nth(1).expect("dispatch moved");
         let route = route.split("\n                        }\n").next().unwrap_or(route);
         assert!(route.contains("Some(mcp::HARMONIA_MOUNT)") && route.contains("harmonia_call_librarian_exec("),
-            "a lettered-pane executor would refuse her: her mount carries no letter");
+            "a lettered-pane executor would refuse Harmonia: their mount carries no letter");
         let exec = body("src/main.rs", "fn harmonia_call_librarian_exec(");
         assert!(exec.contains("address_row(\"harmonia\", \"call_librarian\")"), "the destination is the table's");
         assert!(!exec.contains("LIBRARIAN_SID") && !exec.contains("resolve_pane"), "no literal destination, no target");
-        assert!(exec.contains("format!(\"[harmonia:HAR] {text}\")"), "the system names her from the mount");
+        assert!(exec.contains("format!(\"[harmonia:HAR] {text}\")"), "the system names Harmonia from the mount");
         assert!(exec.find("gate_or_queue(").unwrap() < exec.find("inject_to_pane(").unwrap(), "the idle gate before the write");
     }
 }

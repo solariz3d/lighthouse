@@ -727,13 +727,13 @@ function setWakeThirdPlace(state) {
 function resetWakeThirdPlace() { setWakeThirdPlace('idle'); }
 
 /* L368 (B): Harmonia, the lander's own seat. Same shape as the librarian's and the Third Place's: a persistent seat in its own tab.
- * Her backend (spawn, intake, retire) is O's; `spawn_harmonia` is the command this calls. */
+ * Harmonia's backend (spawn, intake, retire) is O's; `spawn_harmonia` is the command this calls. */
 const WAKE_HARMONIA_STATES = {
   idle:   { disabled: false, text: 'Wake Harmonia' },
   waking: { disabled: true,  text: 'waking…' },
   awake:  { disabled: true,  text: 'Harmonia is awake' },
   reopening: { disabled: true, text: "Harmonia's process exited — reopening it once" },
-  exited: { disabled: true, text: "Harmonia's process EXITED — ↻ on her pane" },
+  exited: { disabled: true, text: "Harmonia's process EXITED — ↻ on Harmonia's pane" },
 };
 
 function setWakeHarmonia(state) {
@@ -748,7 +748,7 @@ async function wakeHarmonia(how) {
     const r = await inv('spawn_harmonia');
     attachPane(r.pane, '◈ Harmonia', r.cwd, 'harmonia', 'harmoniapane');
     setWakeHarmonia('awake');
-    setStatus('Harmonia is awake — she joins the pieces and lands them');
+    setStatus('Harmonia is awake — they join the pieces and land them');
   } catch (e) {
     if (how === AT_LAUNCH && alreadyRunning(e)) { setWakeHarmonia('awake'); return; }
     setStatus('' + e);

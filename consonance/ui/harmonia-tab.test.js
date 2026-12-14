@@ -1,5 +1,5 @@
-// harmonia-tab.test.js: node ui/harmonia-tab.test.js. L368 (B): Harmonia, the lander's own seat, has her own tab between the
-// librarian and the Third Place, a wake button that calls `spawn_harmonia` (O's backend), and a pane her role attaches to.
+// harmonia-tab.test.js: node ui/harmonia-tab.test.js. L368 (B): Harmonia, the lander's own seat, has their own tab between the
+// librarian and the Third Place, a wake button that calls `spawn_harmonia` (O's backend), and a pane their role attaches to.
 // Asserted against the shipped files themselves, as third-place-wiring.test.js does.
 'use strict';
 const assert = require('node:assert');
@@ -29,14 +29,14 @@ t('the tab has its section, its wake button and its pane', () => {
   assert.match(body, /<div id="harmoniapane" class="seatpane"><\/div>/);
 });
 
-t('the button wakes her through spawn_harmonia and attaches her pane under her role', () => {
+t('the button wakes Harmonia through spawn_harmonia and attaches their pane under their role', () => {
   assert.match(term, /if \(wh\) wh\.onclick = wakeHarmonia;/);
   const f = term.split('async function wakeHarmonia(how) {')[1];
   assert.ok(f, 'no wakeHarmonia');
   const body = f.split('\n}\n')[0];
   assert.match(body, /await inv\('spawn_harmonia'\)/);
   assert.match(body, /attachPane\(r\.pane, '◈ Harmonia', r\.cwd, 'harmonia', 'harmoniapane'\)/);
-  assert.match(term, /else if \(role === 'harmonia'\) setWakeHarmonia\(state\);/, "her pane's exit state reaches her button");
+  assert.match(term, /else if \(role === 'harmonia'\) setWakeHarmonia\(state\);/, "Harmonia's pane's exit state reaches their button");
 });
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

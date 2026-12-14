@@ -164,7 +164,7 @@
     if (m) return { kind: 'dispatch', from: 'orch', to: 'pane', paneId: m[1], receipt: m[2], confirmed: confirmedReceipt('dispatch', m[2]) };
     m = RE_HANDBACK.exec(text);
     if (m) return { kind: 'handback', from: 'pane', to: 'lib', letter: m[1], receipt: m[2], confirmed: confirmedReceipt('handback', m[2]) };
-    m = RE_HARMONIA.exec(text);   // L368: the lander's landing, a hand-back to LIB from her own seat
+    m = RE_HARMONIA.exec(text);   // L368: the lander's landing, a hand-back to LIB from Harmonia's own seat
     if (m) return { kind: 'handback', from: 'pane', to: 'lib', letter: 'harmonia', receipt: m[1], confirmed: confirmedReceipt('handback', m[1]) };
     m = RE_RING.exec(text);
     if (m) return { kind: 'ring', from: 'lib', to: 'orch', receipt: m[1], confirmed: confirmedReceipt('ring', m[1]) };

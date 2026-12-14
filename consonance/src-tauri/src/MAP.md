@@ -101,7 +101,7 @@ the functions do. Functions marked * are `#[tauri::command]`.
 
 ## `mcp.rs`, by area
 
-- **The server and its tools.** `struct ConsonanceMcp`, `impl ConsonanceMcp` (the `#[tool]` methods: `chair_inject`, `call_chair`, `call_librarian`, `chair_phase`, `chair_decide`, `chair_scrollback`, `chair_status`, `raise_pull`, `post_board`, `read_board`), `impl ServerHandler` (`get_info`), `start`.
+- **The server and its tools.** `struct ConsonanceMcp`, `impl ConsonanceMcp` (the `#[tool]` methods: `chair_inject`, `call_chair`, `call_librarian`, `chair_phase`, `chair_decide`, `chair_scrollback`, `chair_status`, `raise_pull`, `post_board`, `read_board`), `impl ServerHandler` (`get_info`), `start` (it writes one config per mount and nests its route: the letters, `/mcp/third-place`, and, L369, `/mcp/harmonia` with `config_path_harmonia` and `HARMONIA_MOUNT`, O's seat name "harmonia").
 - **Auth.** `auth_chair` (token), `auth_librarian` and `auth_address` (mount), `auth_station`, `required_station`, `station_allows`, `seat`.
 - **Refusals.** `refused_attempt_row`, `refused_address_row`, `refusal_should_post`, `points_into_private`.
 - **The return-leg trap** (a hand-back is owed before the next ring). `marks`, `mark_rung`, `mark_owed`, `mark_stands`, `owed_refusal_text`, `handback_refusal_text`, `move_baton_cmd`.
