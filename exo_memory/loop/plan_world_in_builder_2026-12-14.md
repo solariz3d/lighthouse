@@ -25,3 +25,9 @@ Lean, unweighed: route 1 for the experiment. A pane's opening read checks it aga
 ## Open, his
 - Is the track he designs the one round the hub (in the desert world)? The librarian's reading is yes.
 - Does Paperclip come out of AC's tracks folder?
+
+## 04:13 (L), his, the world around the hub and its scale
+
+"nice, i just wonder, cant you make the designs of the buildings and windows look more solarpunk and realistic? I know they are early models, but I want to get the surrounding world right before we make the experimental track builder where the environment is also a world. And then i can build the track, the center point should be the HUB, then maybe within like 1-2square kms around the hub, is densely packed environmental set pieces/buildings, for me to have fun building a track around. But see, the real thing we have to get right, is the scaling of the environment and the props relative to the size and speed of the track. One of the main problems in the community right now for hand made tracks, even the rlly good ones, the environment is way too big and it takes away from the actual speed cars are going, example, grass being way too big, trees being wayy to massive, the props need to have awareness of how it would look going by it at over 400-900kmh."
+
+State: filed; no pane yet (burst may continue; usage rationed). Leads to check before planning, unread: perceived self-motion speed and edge rate / global optic flow rate (eye-height scaled), the driving-simulation literature on it. Figures: 900 km/h = 250 m/s, so 2 km passes in 8 s.
