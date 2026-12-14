@@ -957,6 +957,14 @@ fn clear_capture(pane: &str) {
 // A durable persistence-lifecycle trace (data_dir/persist.log), so a future "it came back
 // blank/errored" is diagnosable from the record — not reconstructed from file timestamps, which is
 // what burned us on 2026-07-11.
+/// L374 (4): a TEST never writes the live log. Six tests point the global dirs at the live data dir (`set_dirs(&get_state())`,
+/// under `DirsGuard`); a test running beside one of them that logs (the core fallback test logs main, third_place, librarian)
+/// wrote its rows into the live persist.log, where at 23:24:35Z they read as the fixed seats falling back. Same dir, either spelling.
+fn plog_skips(target: &Path, live: &Path) -> bool {
+    let _ = (target, live);
+    false
+}
+
 fn plog(msg: &str) {
     let ts = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
     if let Ok(mut f) = fs::OpenOptions::new().create(true).append(true).open(data_dir().join("persist.log")) {
@@ -1073,6 +1081,15 @@ struct EmuState {
     last_byte: Instant,
 }
 struct PaneEmus(Mutex<HashMap<String, Arc<Mutex<EmuState>>>>);
+
+/// L374 (6): a child's exit, at its waiter: is it still the pane's current child? Its emulator is taken out of the map only when it
+/// is this child's own (`Arc::ptr_eq`); a newer child's emulator under the same pane id is left in place, and the exit is reported
+/// to the UI (`pty-exit`, which dims the pane) only for the current child. No emulator under the id is no newer child: current.
+fn take_emu_if_current(map: &mut HashMap<String, Arc<Mutex<EmuState>>>, pane: &str, mine: &Arc<Mutex<EmuState>>) -> bool {
+    let _ = mine;
+    map.remove(pane);
+    true
+}
 
 // spawn claude in a fresh ConPTY: stream output, and detect exit by WAITING on the child
 // process (the PTY master often doesn't EOF on conhost). resume=true reattaches a session.
@@ -7802,6 +7819,12 @@ fn warm_resume_brief(pane: &str, cwd: &str) -> bool {
 /// once per resumed pane at launch.
 const RESUME_CONFIRM: Duration = Duration::from_millis(1000);
 
+/// L374 (3): the slowest `--resume` refusal measured on D (ms, an upper bound). At 23:20:28Z on 2026-12-14 the librarian's resume
+/// read "confirm held after=1002ms window=1000ms" (persist.log, second 1797290429) and its exit was recorded at 1797290429283 ms
+/// (board.jsonl, "pane EXITED -> 0c0c0c0b"), so it exited between 1002 and 1285 ms after the spawn: past the window. The retry's
+/// refusal took 902 ms (persist.log, "RESUME_REFUSED ... after=902ms").
+const SLOWEST_RESUME_REFUSAL_MS: u128 = 1285;
+
 /// **The refusal row, as a value rather than a format string buried in a match arm.**
 ///
 /// It carries `after=<N>ms` — the elapsed at which `try_wait` returned the exit — so the confirm
@@ -11996,7 +12019,7 @@ fn start_fixed_seat_lap_close_watch(app: AppHandle, sid: &'static str) {
         }
         let Ok(text) = fs::read_to_string(data_dir().join("lap.jsonl")) else { continue };
         let rows: Vec<serde_json::Value> = text.lines().filter(|l| !l.trim().is_empty()).filter_map(|l| serde_json::from_str(l).ok()).collect();
-        let filed = retire::filed_after(&rows, fixed_seat_since(sid));
+        let filed = retire::filed_after(&rows, fixed_seat_since(sid), SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0));
         let ready = pane_state(&app.state::<PaneEmus>(), sid).0 == PaneGate::Ready;
         let inbox = app.state::<Inbox>().depth(sid);
         let leaving = LEAVE_PHASE.load(Ordering::SeqCst) != LEAVE_IDLE;
@@ -12081,7 +12104,7 @@ fn start_harmonia_lap_close_watch(app: AppHandle) {
         }
         let Ok(text) = fs::read_to_string(data_dir().join("lap.jsonl")) else { continue };
         let rows: Vec<serde_json::Value> = text.lines().filter(|l| !l.trim().is_empty()).filter_map(|l| serde_json::from_str(l).ok()).collect();
-        let Some(lap) = retire::filed_after(&rows, HARMONIA_SINCE.load(Ordering::SeqCst)) else { continue };
+        let Some(lap) = retire::filed_after(&rows, HARMONIA_SINCE.load(Ordering::SeqCst), SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0)) else { continue };
         let _ = retire::mark(&data_dir(), HARMONIA_SID, &format!("lap close: {lap} filed"));
         if pane_state(&app.state::<PaneEmus>(), HARMONIA_SID).0 != PaneGate::Ready {
             continue; // the marker stands; Harmonia is retired at the first idle tick, or at its next spawn
@@ -13218,6 +13241,21 @@ fn pty_kill(panes: State<Panes>, sandboxes: State<PaneSandboxes>, pane: String) 
 // crash-recovery: relaunch a dead pane against the SAME session via --resume (same
 // transcript continues, so the still-running tailer keeps catching turns).
 #[tauri::command]
+/// L374 (2): does a reopen ask for `--resume`? Only when the transcript it would resume is on disk. After a retire the old one is
+/// in the attic and the fresh session has written nothing yet, so `--resume` is refused by the vendor ("No conversation found");
+/// the reopen then starts fresh on the same id (`--session-id`), as `spawn_librarian` does with no transcript.
+fn reopen_resumes(transcript: &Path) -> bool {
+    let _ = transcript;
+    true
+}
+
+/// L374 (2): is a fixed seat awake, for its spawn command? A child in the map is awake unless the exit gate refuses for it (its exit
+/// is recorded under the pid the map holds and nothing is reopening it): a dead child does not answer "already awake".
+fn seat_awake(in_map: bool, gate: pane_exit::ExitGate) -> bool {
+    let _ = gate;
+    in_map
+}
+
 fn pty_reopen(app: AppHandle, panes: State<Panes>, pane: String, cwd: String) -> Result<(), String> {
     let resolved_cwd = if cwd.trim().is_empty() { home() } else { cwd };
     let session = spawn_claude_pane(app.clone(), pane.clone(), resolved_cwd, true, true)?;
@@ -32347,10 +32385,12 @@ mod l370_fixed_seat_retire_tests {
     }
 
     /// The watch reads the switch, the ledger against the seat's own start, its idle stamp, its inbox and the Leave, through the tick.
+    /// AMENDED L374 (pane P): `filed_after` now also takes the time now, because a filed row is read only once it has settled
+    /// (`retire::LAP_CLOSE_SETTLE_MS`); the pin names the two arguments it had and the clock it gained.
     #[test]
     fn the_watch_decides_by_the_tick_on_the_ledger_and_the_seat() {
         let b = body(&src(), "fn start_fixed_seat_lap_close_watch(");
-        for want in ["retire::enabled(", "retire::filed_after(&rows, fixed_seat_since(sid))", "PaneGate::Ready", "Inbox>().depth(sid)", "LEAVE_PHASE.load(", "lap_close_tick(", "retire::mark(", "fixed_seat_respawn_fresh(&app, sid)", "chair_audit("] {
+        for want in ["retire::enabled(", "retire::filed_after(&rows, fixed_seat_since(sid), SystemTime::now()","PaneGate::Ready", "Inbox>().depth(sid)", "LEAVE_PHASE.load(", "lap_close_tick(", "retire::mark(", "fixed_seat_respawn_fresh(&app, sid)", "chair_audit("] {
             assert!(b.contains(want), "{want}");
         }
     }
@@ -32498,5 +32538,145 @@ mod l370_fixed_seat_retire_tests {
     let depth = app.state::<Inbox>().push(dest,"),
             "it holds exactly what the door holds, in the inbox"
         );
+    }
+}
+
+/// L374 (pane P): the lap-close retire, the reopen gap, the resume window, the core fallback rows and the dimmed pane
+/// (packet exo_memory/loop/D720/P.md). Each was seen red at the branch's first commit, against stubs with today's behaviour.
+#[cfg(test)]
+mod l374_seat_close_tests {
+    use super::*;
+
+    fn src() -> String {
+        fs::read_to_string("src/main.rs").expect("read main.rs").replace("\r\n", "\n")
+    }
+    fn body(s: &str, head: &str) -> String {
+        let f = s.split(head).nth(1).unwrap_or_else(|| panic!("{head} moved — re-point this test"));
+        f.split("\n}\n").next().unwrap_or(f).to_string()
+    }
+    fn scratch(tag: &str) -> PathBuf {
+        let p = std::env::temp_dir().join(format!("consonance-l374-{tag}-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&p);
+        fs::create_dir_all(&p).unwrap();
+        p
+    }
+
+    /// (2) After a retire the transcript is in the attic: a reopen then starts fresh, and resumes only a transcript on disk.
+    #[test]
+    fn a_reopen_resumes_only_a_transcript_that_is_on_disk() {
+        let dir = scratch("reopen");
+        let jsonl = dir.join("0c0c0c0b-0000-4000-8000-00000000115b.jsonl");
+        assert!(!reopen_resumes(&jsonl), "no transcript: --resume is refused by the vendor, so the reopen must start fresh");
+        fs::write(&jsonl, "{}\n").unwrap();
+        assert!(reopen_resumes(&jsonl), "a crash with its transcript on disk still resumes");
+    }
+
+    /// (2) Both reopen paths decide by the transcript, never by a constant `true`, and neither reads the retire marker.
+    #[test]
+    fn both_reopen_paths_ask_the_transcript_before_they_resume() {
+        let s = src();
+        for (f, call) in [
+            ("fn on_pane_exit(", "spawn_claude_pane(app.clone(), pane.to_string(), cwd, resume, true)"),
+            ("fn pty_reopen(", "spawn_claude_pane(app.clone(), pane.clone(), resolved_cwd, resume, true)"),
+        ] {
+            let b = body(&s, f);
+            let decide = b.find("let resume = reopen_resumes(&pane_jsonl(").unwrap_or_else(|| panic!("{f}: the resume is not decided by the transcript"));
+            let spawn = b.find(call).unwrap_or_else(|| panic!("{f}: its spawn does not take the decision"));
+            assert!(decide < spawn, "{f}: decided after the spawn");
+            assert!(!b.contains("retire"), "{f}: a crash path reads the retire marker");
+        }
+    }
+
+    /// (2) A dead child in the map (its exit recorded under the pid the map holds, nothing reopening it) is not awake, so the seat's
+    /// own spawn command takes the seat over instead of answering "already awake"; a live child, or one being reopened, is awake.
+    #[test]
+    fn a_dead_child_does_not_answer_already_awake() {
+        let exit = pane_exit::PaneExit { pid: Some(7), code: Some(1), at_ms: 1 };
+        assert!(!seat_awake(true, pane_exit::ExitGate::Refuse(exit)), "the 23:20Z librarian: dead in the map, still 'already awake'");
+        assert!(seat_awake(true, pane_exit::ExitGate::Open));
+        assert!(seat_awake(true, pane_exit::ExitGate::AwaitReopen), "its one automatic reopen is running");
+        assert!(!seat_awake(false, pane_exit::ExitGate::Open));
+    }
+
+    /// (2) Every fixed seat's spawn asks `seat_awake` with the exit gate, not `contains_key` alone.
+    #[test]
+    fn every_fixed_seat_spawn_asks_whether_its_child_is_alive() {
+        let s = src();
+        for (f, sid, says) in [
+            ("fn spawn_librarian(", "LIBRARIAN_SID", "the Librarian is already awake"),
+            ("fn spawn_main(", "MAIN_SID", "the Main instance is already awake"),
+            ("fn spawn_harmonia(", "HARMONIA_SID", "Harmonia is already awake"),
+            ("fn spawn_third_place(", "THIRD_PLACE_SID", "the Third Place is already open"),
+        ] {
+            let b = body(&s, f);
+            let ask = format!("seat_awake(in_map, exit_gate_for(&app, {sid}))");
+            let at = b.find(&ask).unwrap_or_else(|| panic!("{f}: no {ask}"));
+            assert!(at < b.find(says).unwrap_or_else(|| panic!("{f}: no {says:?}")), "{f}: asked after it answered");
+        }
+    }
+
+    /// (3) The window covers the slowest refusal measured, with the margin the window was first written with ("several times").
+    #[test]
+    fn the_resume_window_covers_the_slowest_refusal_seen_twice_over() {
+        assert!(
+            RESUME_CONFIRM.as_millis() >= 2 * SLOWEST_RESUME_REFUSAL_MS,
+            "a {} ms window passed a resume the vendor refused up to {} ms in (23:20:28Z): a dead pane read as running",
+            RESUME_CONFIRM.as_millis(),
+            SLOWEST_RESUME_REFUSAL_MS
+        );
+    }
+
+    /// (4) A test's log row is not written into the live data dir, however the path is spelled; any other dir is written.
+    #[test]
+    fn a_test_never_logs_into_the_live_data_dir() {
+        let live = Path::new(r"C:\Consonance\data");
+        assert!(plog_skips(live, live));
+        assert!(plog_skips(Path::new("C:/Consonance/data/"), live), "the same dir, slashes and a trailing one");
+        assert!(plog_skips(Path::new(r"c:\consonance\DATA"), live), "Windows paths are case-blind");
+        assert!(!plog_skips(&std::env::temp_dir().join("consonance-test-data"), live));
+        assert!(!plog_skips(Path::new(r"C:\Consonance\data2"), live), "a sibling dir is not the live one");
+    }
+
+    /// (4) `plog` asks it, under test only, against the data dir the live config names.
+    #[test]
+    fn plog_checks_the_live_dir_under_test_only() {
+        let b = body(&src(), "fn plog(msg: &str) {");
+        let at = b.find("#[cfg(test)]").expect("plog has no test-only guard");
+        assert!(b[at..].contains("plog_skips(&data_dir(), "), "the guard does not ask plog_skips");
+        assert!(at < b.find(".open(data_dir().join(\"persist.log\"))").unwrap(), "the guard comes after the write");
+    }
+
+    fn emu() -> Arc<Mutex<EmuState>> {
+        Arc::new(Mutex::new(EmuState { parser: vt100::Parser::new(EMU_ROWS, EMU_COLS, 0), last_byte: Instant::now() }))
+    }
+
+    /// (6) The replaced child's late exit leaves the new child's emulator in the map and is not the pane's exit.
+    #[test]
+    fn an_old_childs_exit_leaves_the_new_childs_emulator_and_is_not_reported() {
+        let (old, new) = (emu(), emu());
+        let mut map = HashMap::new();
+        map.insert("LIB".to_string(), new.clone());
+        assert!(!take_emu_if_current(&mut map, "LIB", &old), "the old child's exit was reported: the live pane is dimmed");
+        assert!(map.get("LIB").is_some_and(|e| Arc::ptr_eq(e, &new)), "the new child's emulator was taken by the old child's exit");
+    }
+
+    /// (6) The current child's exit is the pane's exit: its emulator goes, and it is reported. So is an exit with no emulator left.
+    #[test]
+    fn the_current_childs_exit_takes_its_emulator_and_is_reported() {
+        let mine = emu();
+        let mut map = HashMap::new();
+        map.insert("LIB".to_string(), mine.clone());
+        assert!(take_emu_if_current(&mut map, "LIB", &mine));
+        assert!(map.is_empty());
+        assert!(take_emu_if_current(&mut map, "LIB", &mine), "a respawn took the pane out first: still this child's exit");
+    }
+
+    /// (6) The waiter emits `pty-exit` only for the current child, after the check.
+    #[test]
+    fn the_waiter_reports_an_exit_only_for_the_current_child() {
+        let b = body(&src(), "fn spawn_claude_pane(");
+        let check = b.find("take_emu_if_current(&mut map.0.lock().unwrap(), &pane_id, &emu_w)").expect("the waiter does not ask whose exit it is");
+        let gate = b.find("if current {\n            let _ = app.emit(\"pty-exit\", &pane_id);").expect("pty-exit is not gated on the current child");
+        assert!(check < gate);
     }
 }

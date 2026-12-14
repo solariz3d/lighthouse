@@ -58,7 +58,7 @@ function load(pane, id, { reopenFails = false } = {}) {
   const src = region('function fitPane(', 'function fitAll(') + '\n' + region('function markDead(', 'function renderResonance(');
   // eslint-disable-next-line no-new-func
   const fns = new Function('panes', 'inv', 'setStatus', 'setSeatWake', 'setTimeout', 'document',
-    src + '\nreturn { reopenPane, onPaneExit, onPaneReopened, fitPane };')(
+    src + '\nreturn { reopenPane, onPaneExit, onPaneReopened, fitPane, markDead };')(
     panes, inv, () => {}, (role, state) => wakes.push(state), (f) => f(), document);
   return { ...fns, log, wakes };
 }
@@ -117,6 +117,18 @@ t('a failed ↻ also leaves the pane dead with its ↻, not looking alive', asyn
   await app.reopenPane('P');
   assert.ok(pane.classes.has('dead') && pane.head.children.some((c) => c.className === 'preopen'));
   assert.ok(!app.wakes.includes('awake'), 'a failed reopen set a seat awake');
+});
+
+// L374 (6), his report of 2026-12-14 ("they are open now, but the chat window is dimmed like its bugged but still works"): a
+// lap-close respawn ends the old child, whose `pty-exit` dims the pane (markDead), and then the new child lands
+// (`pane-reopened`). A landed reopen is the pane's live child: it must not stay dimmed with a ↻ that would kill it.
+t('a landed reopen undims the pane the replaced child\'s exit dimmed', () => {
+  const pane = makePane('librarian');
+  const app = load(pane, 'LIB');
+  app.markDead('LIB'); // the old child's pty-exit
+  app.onPaneReopened('LIB');
+  assert.ok(!pane.classes.has('dead'), 'the live pane is still dimmed');
+  assert.ok(!pane.head.children.some((c) => c.className === 'preopen'), 'a ↻ is still offered over the live session');
 });
 
 (async () => {
