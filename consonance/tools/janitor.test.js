@@ -26,9 +26,11 @@ const git = (cwd, ...args) => { const r = spawnSync('git', args, { cwd, encoding
 /** A sandbox: the roots the janitor takes, all fake. */
 function sandbox() {
   const root = scratch.mkdtemp('janitor-test-');
-  const s = { root, tmp: path.join(root, 'tmp'), claude: path.join(root, 'tmp', 'claude'), wts: path.join(root, 'worktrees'), exo: path.join(root, 'exo'), arch: path.join(root, 'archive'), data: path.join(root, 'data') };
-  for (const d of [s.tmp, s.claude, s.wts, s.exo, s.data]) fs.mkdirSync(d, { recursive: true });
-  s.opts = (extra = {}) => ({ tempDirs: [s.tmp], claudeTemp: s.claude, worktreesDir: s.wts, exo: s.exo, dataDir: s.data, archiveRoot: s.arch, mainCheckouts: [], prefixes: { js: ['jt-'], rust: ['rshead_'] }, now: NOW, repo: root, worktreesDirs: null, worktreeRepos: [], paneDirs: [], paneText: () => '', ...extra });   // worktreesDirs null: only the sandbox's own folder, never the machine's configured list
+  const s = { root, tmp: path.join(root, 'tmp'), claude: path.join(root, 'tmp', 'claude'), wts: path.join(root, 'worktrees'), exo: path.join(root, 'exo'), arch: path.join(root, 'archive'), data: path.join(root, 'data'), scr: path.join(root, 'scr') };
+  for (const d of [s.tmp, s.claude, s.wts, s.exo, s.data, s.scr]) fs.mkdirSync(d, { recursive: true });
+  // L363 (f)(g): the store and the scratch root are the sandbox's too, so no row ever reads or removes the machine's store
+  s.store = path.join(s.scr, '.store'); s.laps = path.join(s.arch, 'laps');
+  s.opts = (extra = {}) => ({ tempDirs: [s.tmp], claudeTemp: s.claude, worktreesDir: s.wts, exo: s.exo, dataDir: s.data, archiveRoot: s.arch, storeDir: s.store, scratchDir: s.scr, mainCheckouts: [], prefixes: { js: ['jt-'], rust: ['rshead_'] }, now: NOW, repo: root, worktreesDirs: null, worktreeRepos: [], paneDirs: [], paneText: () => '', ...extra });   // worktreesDirs null: only the sandbox's own folder, never the machine's configured list
   return s;
 }
 /** A repo with main and one worktree whose HEAD is `merged` into main or not; returns the worktree path. */
@@ -551,5 +553,187 @@ test('a dry run says what is held and writes nothing, not even the ledger', () =
     const p = J.plan(s.opts());
     assert.deepEqual(p.held.map((h) => h.path), [a]);
     assert.equal(fs.existsSync(path.join(s.data, 'janitor.jsonl')), false);
+  } finally { scratch.rm(s.root); }
+});
+
+// ── L363 (f) THE STORE and (g) IDLE UNSEALED LAPS (plan_sealed_scratch_2026-12-13.md §4) ────────────────────────────────────────────────
+// (f) reads a blob's real ctime and birthtime (a blob whose last link went less than a day ago is young), so its rows run at FNOW, 40 days on.
+const FNOW = Date.now() + 40 * DAY;
+let nth = 0;
+/** A blob in the sandbox store, placed into a lap of pane O; { unlinked: true } removes the lap's link, so only the store holds it. */
+function blobOf(s, text, o = {}) {
+  fs.mkdirSync(s.arch, { recursive: true });   // (f) reads the seals, so it runs only where the archive folder is there
+  const src = put(path.join(s.root, 'src', 'in' + (++nth) + '.bin'), text);
+  const lapDir = scratch.lap('O', 'f' + nth, { root: s.scr }).dir;
+  const r = scratch.place(src, path.join(lapDir, 'in', 'x.bin'), { root: s.scr });
+  if (o.unlinked) fs.rmSync(r.dest, { force: true });
+  return { blob: r.blob, sha: r.sha256, bytes: r.bytes, dest: r.dest, lap: lapDir };
+}
+/** A seal record in the sandbox archive naming these blobs, sealed at the given time. */
+function sealNaming(s, name, sealedMs, blobs) {
+  put(path.join(s.laps, name, 'SEAL.json'), JSON.stringify({ schema: 1, pane: 'O', lap: name, sealed: new Date(sealedMs).toISOString(),
+    files: blobs.map((b, i) => ({ path: 'in/' + i + '.bin', how: 'store', bytes: b.bytes, sha256: b.sha })) }));
+}
+const removedLines = (s) => ledger(s).filter((x) => x.removed_blob);
+
+test('(f) a store blob no lap links and no seal names is removed at --apply with a ledger line by path; a linked blob is kept; a dry run removes nothing', () => {
+  const s = sandbox();
+  try {
+    const gone = blobOf(s, 'free blob', { unlinked: true }), linked = blobOf(s, 'linked blob');
+    const p = J.plan(s.opts({ now: FNOW }));
+    assert.deepEqual(paths(p.classes.f), [gone.blob]);
+    assert.equal(p.classes.f[0].bytes, gone.bytes);
+    assert.deepEqual(p.kept.f['linked'], [linked.blob]);
+    assert.equal(fs.existsSync(gone.blob), true, 'planning removes nothing');
+    const lines = []; J.report(p, (l) => lines.push(l));
+    assert.ok(lines.some((l) => l.startsWith('  (f)')), 'the report has an (f) line');
+    assert.ok(lines.some((l) => l.includes('delete ' + gone.blob)), 'and names the blob it would remove');
+    const r = J.apply(p, s.opts({ now: FNOW }));
+    assert.deepEqual(r.errors, []);
+    assert.equal(fs.existsSync(gone.blob), false);
+    assert.equal(fs.existsSync(linked.blob), true);
+    assert.equal(fs.readFileSync(linked.dest, 'utf8'), 'linked blob', 'the lap\'s file is untouched');
+    assert.deepEqual(r.done.f, { n: 1, bytes: gone.bytes });
+    assert.deepEqual(removedLines(s).map((x) => [x.removed_blob, x.sha256, x.bytes]), [[gone.blob, gone.sha, gone.bytes]]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(f) a blob named by a seal younger than N days is kept, one named only by an older seal is removed; N is store_days, 30 when unset', () => {
+  const s = sandbox();
+  try {
+    const young = blobOf(s, 'named young', { unlinked: true }), old = blobOf(s, 'named old', { unlinked: true });
+    sealNaming(s, 'o-young', FNOW - 5 * DAY, [young]);
+    sealNaming(s, 'o-old', FNOW - 31 * DAY, [old]);
+    const p = J.plan(s.opts({ now: FNOW }));
+    assert.deepEqual(paths(p.classes.f), [old.blob]);
+    assert.deepEqual(p.kept.f['named by a seal younger than 30 days'], [young.blob]);
+    assert.deepEqual(paths(J.plan(s.opts({ now: FNOW, storeDays: 3 })).classes.f), [young.blob, old.blob].sort());
+    assert.deepEqual(J.plan(s.opts({ now: FNOW, storeDays: 60 })).classes.f, []);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(f) a lap sealed by scratch.js keeps its store blob while the seal is young, and frees it once the seal is older than N days', async () => {
+  const s = sandbox();
+  try {
+    const lapDir = scratch.lap('O', 'sealed', { root: s.scr }).dir;
+    const r = scratch.place(put(path.join(s.root, 'src', 'big.bin'), 'z'.repeat(5000)), path.join(lapDir, 'in', 'big.bin'), { root: s.scr });
+    put(path.join(lapDir, 'out', 'result.csv'), 'a,b\n1,2\n');
+    await scratch.seal(lapDir, { root: s.scr, sealRoot: s.laps, dataDir: s.data, now: FNOW - 2 * DAY });
+    assert.equal(fs.existsSync(lapDir), false, 'the seal removed the lap, so only the store holds the blob');
+    const p = J.plan(s.opts({ now: FNOW }));
+    assert.deepEqual(p.classes.f, []);
+    assert.deepEqual(p.kept.f['named by a seal younger than 30 days'], [r.blob]);
+    assert.deepEqual(paths(J.plan(s.opts({ now: FNOW + 29 * DAY })).classes.f), [r.blob]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(f) is not run, and says why: no archive, no archive folder, a seal that does not read, the heavy-run hold, no ledger folder, a bad store_days', () => {
+  const cases = [
+    ['no archive', (s) => ({ archiveRoot: null }), /\(f\) is not run: no archive is configured/],
+    ['no archive folder', (s) => ({ archiveRoot: path.join(s.root, 'unplugged') }), /\(f\) is not run: the archive .* cannot be read/],
+    ['a bad seal', (s) => { put(path.join(s.laps, 'o-bad', 'SEAL.json'), '{ not json'); return {}; }, /\(f\) is not run: .*o-bad.*SEAL\.json does not read/],
+    ['a seal with no date', (s) => { put(path.join(s.laps, 'o-nodate', 'SEAL.json'), JSON.stringify({ schema: 1, files: [] })); return {}; }, /\(f\) is not run: .*o-nodate.*SEAL\.json does not read/],
+    ['the hold', (s) => { put(path.join(s.data, 'heavy-run.hold'), '{}'); return {}; }, /\(f\) is not run: heavy-run\.hold exists/],
+    ['no ledger', (s) => ({ dataDir: null }), /\(f\) is not run: no data folder for its ledger/],
+    ['store_days 0', (s) => ({ storeDays: 0 }), /\(f\) is not run: store_days must be a whole number of days, 1 or more/],
+    ['store_days text', (s) => ({ storeDays: 'thirty' }), /\(f\) is not run: store_days must be a whole number of days, 1 or more/],
+  ];
+  for (const [name, setup, said] of cases) {
+    const s = sandbox();
+    try {
+      const b = blobOf(s, 'orphan ' + name, { unlinked: true });
+      fs.mkdirSync(s.laps, { recursive: true });
+      const p = J.plan(s.opts({ now: FNOW, ...setup(s) }));
+      assert.deepEqual(p.classes.f, [], name + ': nothing is a candidate');
+      assert.ok(p.notes.some((n) => said.test(n)), name + ': said; notes were ' + JSON.stringify(p.notes));
+      J.apply(p, s.opts({ now: FNOW, ...setup(s) }));
+      assert.equal(fs.existsSync(b.blob), true, name + ': the blob is still there');
+    } finally { scratch.rm(s.root); }
+  }
+});
+
+test('(f) a blob whose last link went less than a day ago is kept as young; files in the store that are not blobs are never candidates', () => {
+  const s = sandbox();
+  try {
+    const b = blobOf(s, 'just unlinked', { unlinked: true });
+    const sub = path.dirname(b.blob);
+    const strays = [put(path.join(sub, b.sha + '.tmp-1-ab12cd34'), 'half'), put(path.join(sub, 'not-a-hash'), 'n'), put(path.join(s.store, 'place.jsonl'), '{}\n'),
+      put(path.join(s.store, 'zz', 'f'.repeat(64)), 'wrong folder'), put(path.join(s.store, 'f', 'f'.repeat(64)), 'one-digit folder'),
+      put(path.join(s.store, 'ab', 'c'.repeat(64)), 'not its folder')];
+    const p = J.plan(s.opts({ now: Date.now() }));
+    assert.deepEqual(p.classes.f, []);
+    assert.deepEqual(p.kept.f['young'], [b.blob]);
+    const late = J.plan(s.opts({ now: FNOW }));
+    assert.deepEqual(paths(late.classes.f), [b.blob], 'only the blob, never the leftovers');
+    J.apply(late, s.opts({ now: FNOW }));
+    for (const x of strays) assert.equal(fs.existsSync(x), true, x);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(f) the act re-checks: a blob linked again after the plan is skipped and still there; a hold on the store keeps every blob', () => {
+  const s = sandbox();
+  try {
+    const b = blobOf(s, 'relinked', { unlinked: true });
+    const p = J.plan(s.opts({ now: FNOW }));
+    assert.deepEqual(paths(p.classes.f), [b.blob]);
+    fs.linkSync(b.blob, path.join(b.lap, 'again.bin'));
+    const r = J.apply(p, s.opts({ now: FNOW }));
+    assert.equal(fs.existsSync(b.blob), true);
+    assert.ok(r.skipped.some((x) => x.path === b.blob && /changed since the plan/.test(x.why)), JSON.stringify(r.skipped));
+    assert.deepEqual(removedLines(s), []);
+    fs.rmSync(path.join(b.lap, 'again.bin'), { force: true });
+    scratch.hold(s.store, 'the store is evidence for D714');
+    const q = J.plan(s.opts({ now: FNOW }));
+    assert.deepEqual(q.classes.f, []);
+    assert.deepEqual(q.kept.f['a hold'], [b.blob]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(g) an open lap with no write for three days is listed by owner and never removed; a young lap and a folder with no LAP.json are not listed', () => {
+  const s = sandbox();
+  try {
+    const mk = (pane, id, days) => { const d = scratch.lap(pane, id, { root: s.scr }).dir; put(path.join(d, 'out', 'r.csv')); age(d, days); return d; };
+    const idleO = mk('O', 'idle', 5), idleE = mk('E', 'idle', 9), young = mk('O', 'young', 1);
+    const bare = put(path.join(s.scr, 'o-handmade', 'f.txt')); age(path.dirname(bare), 20);
+    const p = J.plan(s.opts());
+    assert.deepEqual(p.idle.map((x) => [x.pane, x.path]).sort(), [['E', idleE], ['O', idleO]]);
+    assert.ok(!p.idle.some((x) => x.path === young || x.path === path.dirname(bare)));
+    assert.deepEqual(p.classes.f, []);
+    const lines = []; J.report(p, (l) => lines.push(l));
+    const at = lines.findIndex((l) => l.startsWith('  (g)'));
+    assert.ok(at >= 0 && /never removed/.test(lines[at]), 'the (g) line says it removes nothing');
+    assert.ok(lines.some((l) => /^ {6}O: /.test(l) && l.includes('o-idle')), 'listed under its owner');
+    J.apply(p, s.opts());
+    for (const d of [idleO, idleE, young]) assert.equal(fs.existsSync(path.join(d, 'out', 'r.csv')), true, d);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(g) a folder of a seat\'s letter with no LAP.json and no write for three days is listed by owner with its size, never removed (librarian 03:50Z)', () => {
+  const s = sandbox();
+  try {
+    const mkBare = (name, days) => { const d = path.join(s.scr, name); put(path.join(d, 'sub', 'f.txt'), 'y'.repeat(300)); age(d, days); return d; };
+    const oOld = mkBare('o-handmade', 20), eOld = mkBare('e-d690', 5), a2 = mkBare('a2-run', 4);
+    const fresh = mkBare('o-fresh', 1), noOwner = mkBare('janitor-test-AbC123', 9), dot = mkBare('.build', 9), word = mkBare('readme-old', 9);
+    const lapDir = scratch.lap('O', 'withlap', { root: s.scr }).dir; age(lapDir, 9);
+    const p = J.plan(s.opts());
+    assert.deepEqual(p.unlapped.map((x) => [x.owner, x.path]).sort(), [['A2', a2], ['E', eOld], ['O', oOld]]);
+    assert.equal(p.unlapped.find((x) => x.path === oOld).bytes, 300);
+    for (const d of [fresh, noOwner, dot, word, lapDir]) assert.ok(!p.unlapped.some((x) => x.path === d), d);
+    const lines = []; J.report(p, (l) => lines.push(l));
+    const at = lines.findIndex((l) => l.startsWith('  (g) folders with no LAP.json'));
+    assert.ok(at >= 0 && /never removed/.test(lines[at]) && / 3 → /.test(lines[at]), lines[at]);
+    assert.ok(lines.some((l) => /^ {6}O: 1 \(/.test(l) && l.includes('o-handmade')), 'listed under its owner');
+    J.apply(p, s.opts());
+    for (const d of [oOld, eOld, a2]) assert.equal(fs.existsSync(path.join(d, 'sub', 'f.txt')), true, d);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(g) more than eight folders of one owner: eight named, the rest counted, so the report stays short', () => {
+  const s = sandbox();
+  try {
+    for (let i = 1; i <= 11; i++) { const d = path.join(s.scr, 'o-n' + String(i).padStart(2, '0')); put(path.join(d, 'f.txt')); age(d, 9); }
+    const lines = []; J.report(J.plan(s.opts()), (l) => lines.push(l));
+    const o = lines.find((l) => /^ {6}O: 11 \(/.test(l));
+    assert.ok(o && o.includes('o-n08') && !o.includes('o-n09') && /and 3 more/.test(o), String(o));
   } finally { scratch.rm(s.root); }
 });

@@ -44,16 +44,35 @@
 // inside it; a LAP.json that is not valid counts as a hold) is kept in every class, listed in the plan's `held` with its reason, checked again at
 // the act, and on --apply each held path gets its own line in <data>/janitor.jsonl. Plan: exo_memory/third_place/plan_sealed_scratch_2026-12-13.md.
 //
+// L363 §4 (D714; plan: exo_memory/third_place/plan_sealed_scratch_2026-12-13.md), two more:
+//   (f) STORE    a blob of <scratch root>\.store (scratch.js place: <2 hex>\<sha256>, read-only, hard-linked into laps) that nothing links to
+//                (its link count is 1: no lap, open or not, and no unseal holds it), that no seal younger than store_days names (a SEAL.json
+//                under <archive>\laps, a `how: store` line with its sha256), and whose last change is over a day old (place() stores a blob
+//                and only then links it, and a lap just removed leaves its blob alone a day). DELETED, one ledger line per blob in
+//                <data>/janitor.jsonl. store_days is his to set (CONSONANCE_STORE_DAYS, else store_days in ~/.consonance.json); unset it
+//                is 30, the librarian's §8 default. FAILS CLOSED: with no archive configured, an archive folder that cannot be read (the
+//                disk unplugged), any SEAL.json that does not read, heavy-run.hold present (§5 guard 3), no data folder for the ledger, or a
+//                store_days that is not a whole number of days, (f) is not run and the report says which. Anything in the store that is
+//                not named like a blob (a .tmp- leftover, place.jsonl) is never a candidate. A seal written with --seal-root outside
+//                <archive>\laps is not read, so it protects nothing here.
+//   (g) IDLE     an OPEN lap (a top-level folder of the scratch root with a LAP.json that reads, state open) with no write for 3 days is
+//                LISTED in the report by its pane, with its size. So is a folder named <letter>[digits]-* with NO LAP.json and no write for 3
+//                days, by the letter in its name (librarian 03:50Z: the seal reminder names only folders written in the last 24 h; the older
+//                ones are this list). Never removed, by any run: adopting, sealing or removing it is the seat's call.
+//
 // The keep-rules carry mutants (janitor.mutants.js): a wrong keep-rule deletes evidence.
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
-const { holdOf } = require('./scratch.js');   // L363 C: no scratch.js beside this copy means no hold check, so the janitor does not run at all
+const { holdOf, readLap } = require('./scratch.js');   // L363 C: no scratch.js beside this copy means no hold check, so the janitor does not run at all
 
 const DAY = 24 * 60 * 60 * 1000;
 const TEMP_MIN_AGE = 2 * DAY, LOG_MIN_AGE = 7 * DAY, SCRATCH_MIN_IDLE = 2 * DAY, WORKTREE_MIN_IDLE = 1 * DAY;
 const REMOVE_MIN_IDLE = 1 * DAY;   // (e): a worktree is removed only when nothing in it, and nothing git wrote for it, is younger than this
+const STORE_DAYS = 30, STORE_MIN_IDLE = 1 * DAY, LAP_IDLE = 3 * DAY;   // (f): N's default (§8), the grace after a blob's last change; (g)
+const BLOB_NAME = /^[0-9a-f]{64}$/;
+const UNLAPPED_OWNER = /^([A-Za-z]\d{0,2})-./;   // (g): a seat's folder is named <letter>[digits]-<lap>, as scratch.js lap() names one   // (f): a blob is named by its sha256 and sits in the folder named by its first two hex digits
 const PANE_TAIL = 4 * 1024 * 1024;   // (e): how much of each room transcript written in the last 24 h is read for a worktree's path
 const MKDTEMP_SUFFIX = /^[A-Za-z0-9]{6}$/;   // Node's mkdtemp appends exactly six of these
 const CARGO_TAG = 'Signature: 8a477f597d28d172789f06886806bc55';   // the first line of the CACHEDIR.TAG cargo writes in every target dir
@@ -249,6 +268,8 @@ function defaults() {
     worktreesDirs: listSetting('CONSONANCE_WORKTREES_DIRS', 'worktrees_dirs', cfg, setting('CONSONANCE_WORKTREES', 'worktrees_dir', cfg)),
     repo: REPO, exo: exo.filter((d, i, a) => a.findIndex((x) => norm(x) === norm(d)) === i), dataDir,
     archiveRoot: setting('CONSONANCE_ARCHIVE', 'archive_dir', cfg),
+    // L363 (f)(g): the store and the laps are under the scratch root; N is store_days, his to set (unset: STORE_DAYS)
+    storeDir: scratch ? path.join(scratch, '.store') : null, scratchDir: scratch, storeDays: setting('CONSONANCE_STORE_DAYS', 'store_days', cfg),
     mainCheckouts: [REPO],
     // (e): the repositories whose worktrees are listed for strays; the panes' own folders (instances_dir); the room transcripts read for a path
     worktreeRepos: [REPO],
@@ -300,7 +321,7 @@ function assertSafe(p, root) {
 /** The plan: every candidate of every class, what would happen to it, and what is kept and why. Changes nothing. */
 function plan(opts = {}) {
   const o = { ...defaults(), ...opts }, now = o.now !== undefined ? o.now : Date.now();
-  const out = { at: new Date(now).toISOString(), classes: { a: [], b: [], c: [], d: [], e: [] }, kept: { a: {}, b: {}, c: {}, d: {}, e: {} }, strays: [], unmatched: {}, notes: [], held: [] };
+  const out = { at: new Date(now).toISOString(), classes: { a: [], b: [], c: [], d: [], e: [], f: [] }, kept: { a: {}, b: {}, c: {}, d: {}, e: {}, f: {} }, strays: [], unmatched: {}, notes: [], held: [], idle: [], unlapped: [] };
   const keep = (cls, why, p) => { (out.kept[cls][why] = out.kept[cls][why] || []).push(p); };
   // L363 C: asked last, of a candidate every other rule would act on, so `held` lists exactly what a hold saved
   const onHold = (cls, p) => { const h = holdOf(p); if (!h) return false; keep(cls, 'a hold', p); out.held.push({ cls, path: p, why: h.why, lap: h.lap, where: h.where }); return true; };
@@ -410,8 +431,71 @@ function plan(opts = {}) {
     out.strays.push(w);
   }
 
+  // (f) STORE
+  const store = storeFacts(o, now);
+  if (store.not) out.notes.push('(f) is not run: ' + store.not);
+  else for (const sub of safeDirs(o.storeDir).filter((d) => /^[0-9a-f]{2}$/.test(path.basename(d)))) {
+    let es; try { es = fs.readdirSync(sub, { withFileTypes: true }); } catch (_) { continue; }
+    for (const e of es) {
+      if (!e.isFile() || !BLOB_NAME.test(e.name) || !e.name.startsWith(path.basename(sub))) continue;
+      const p = path.join(sub, e.name);
+      let st; try { st = fs.statSync(p); } catch (_) { continue; }
+      if (st.nlink > 1) { keep('f', 'linked', p); continue; }
+      if (store.named.has(e.name)) { keep('f', 'named by a seal younger than ' + store.days + ' days', p); continue; }
+      if (now - blobChanged(st) < STORE_MIN_IDLE) { keep('f', 'young', p); continue; }
+      if (onHold('f', p)) continue;
+      out.classes.f.push({ path: p, root: o.storeDir, bytes: st.size, newest: blobChanged(st), act: 'delete', sha256: e.name });
+    }
+  }
+
+  // (g) IDLE: listed only, never a class
+  for (const d of safeDirs(o.scratchDir).filter((x) => !path.basename(x).startsWith('.'))) {
+    const r = readLap(d);
+    if (r.state === 'none') {   // no LAP.json: listed by the seat letter its name starts with (librarian 03:50Z: the ring names only the last 24 h)
+      const owner = (path.basename(d).match(UNLAPPED_OWNER) || [])[1];
+      if (!owner) continue;
+      const s = survey(d);
+      if (now - s.newest >= LAP_IDLE) out.unlapped.push({ path: d, owner: owner.toUpperCase(), bytes: s.bytes, newest: s.newest });
+      continue;
+    }
+    if (r.state !== 'ok' || (r.record.state || 'open') !== 'open') continue;
+    const s = survey(d);
+    if (now - s.newest < LAP_IDLE) continue;
+    out.idle.push({ path: d, pane: String(r.record.pane || '?'), lap: r.record.lap || null, bytes: s.bytes, newest: s.newest });
+  }
+
   out.total = Object.values(out.classes).flat().reduce((a, x) => a + x.bytes, 0);
   return out;
+}
+
+/** (f): a blob's last change. ctime moves when its link count does (Windows' ChangeTime, POSIX ctime); birthtime is when it was stored. */
+const blobChanged = (st) => Math.max(st.mtimeMs || 0, st.ctimeMs || 0, st.birthtimeMs || 0);
+
+/** (f)'s preconditions and the seal names: -> { not: why it is not run } or { days, named: Set of sha256 a seal younger than `days` names }.
+ *  Every doubt is a reason not to run: a blob removed on a wrong guess is a hand-back's number gone for good. */
+function storeFacts(o, now) {
+  const raw = o.storeDays == null || o.storeDays === '' ? STORE_DAYS : o.storeDays;
+  const days = typeof raw === 'number' ? raw : /^\d+$/.test(String(raw).trim()) ? Number(String(raw).trim()) : NaN;
+  if (!Number.isInteger(days) || days < 1) return { not: 'store_days must be a whole number of days, 1 or more (it is ' + JSON.stringify(raw) + '). Set store_days in ~/.consonance.json (or CONSONANCE_STORE_DAYS).' };
+  if (!o.storeDir) return { not: 'no scratch root, so no store.' };
+  if (!o.dataDir) return { not: 'no data folder for its ledger, and every removal is a ledger line.' };
+  if (fs.existsSync(path.join(o.dataDir, 'heavy-run.hold'))) return { not: 'heavy-run.hold exists in ' + o.dataDir + '; (f) stands aside until it is gone.' };
+  if (!o.archiveRoot) return { not: 'no archive is configured, so the seals cannot be read. Set archive_dir in ~/.consonance.json (or CONSONANCE_ARCHIVE).' };
+  let ok = false; try { ok = fs.statSync(o.archiveRoot).isDirectory(); } catch (_) { ok = false; }
+  if (!ok) return { not: 'the archive ' + o.archiveRoot + ' cannot be read (is its disk plugged in?), so the seals cannot be read.' };
+  const laps = path.join(o.archiveRoot, 'laps'), named = new Set();
+  let es = []; try { es = fs.readdirSync(laps, { withFileTypes: true }); } catch (e) { if (e.code !== 'ENOENT') return { not: laps + ' cannot be read (' + e.code + ').' }; }
+  for (const e of es) {
+    if (!e.isDirectory()) continue;
+    const file = path.join(laps, e.name, 'SEAL.json');
+    let text; try { text = fs.readFileSync(file, 'utf8'); } catch (err) { if (err.code === 'ENOENT') continue; return { not: file + ' does not read (' + err.code + ').' }; }
+    let rec; try { rec = JSON.parse(text.replace(/^\uFEFF/, '')); } catch (_) { rec = null; }
+    const sealed = rec && typeof rec.sealed === 'string' ? Date.parse(rec.sealed) : NaN;
+    if (!rec || !Array.isArray(rec.files) || !Number.isFinite(sealed)) return { not: file + ' (SEAL.json does not read: it needs a sealed date and a files list), so what it names is unknown.' };
+    if (now - sealed >= days * DAY) continue;
+    for (const x of rec.files) if (x && x.how === 'store' && typeof x.sha256 === 'string') named.add(x.sha256.toLowerCase());
+  }
+  return { days, named };
 }
 function safeDirs(dir) {
   let es; try { es = fs.readdirSync(dir, { withFileTypes: true }); } catch (_) { return []; }
@@ -422,12 +506,12 @@ function archiveReady(root) { try { return fs.existsSync(path.parse(path.resolve
 /** Do what the plan says. Each act re-checks its target first (still under its root, still old, still no link); a failure is recorded, never fatal. */
 function apply(p, opts = {}) {
   const o = { ...defaults(), ...opts }, now = o.now !== undefined ? o.now : Date.now();
-  const res = { done: { a: { n: 0, bytes: 0 }, b: { n: 0, bytes: 0 }, c: { n: 0, bytes: 0 }, d: { n: 0, bytes: 0 }, e: { n: 0, bytes: 0 } }, skipped: [], errors: [] };
-  const minAge = { a: TEMP_MIN_AGE, b: LOG_MIN_AGE, c: SCRATCH_MIN_IDLE, d: WORKTREE_MIN_IDLE, e: REMOVE_MIN_IDLE };
+  const res = { done: { a: { n: 0, bytes: 0 }, b: { n: 0, bytes: 0 }, c: { n: 0, bytes: 0 }, d: { n: 0, bytes: 0 }, e: { n: 0, bytes: 0 }, f: { n: 0, bytes: 0 } }, skipped: [], errors: [] };
+  const minAge = { a: TEMP_MIN_AGE, b: LOG_MIN_AGE, c: SCRATCH_MIN_IDLE, d: WORKTREE_MIN_IDLE, e: REMOVE_MIN_IDLE, f: STORE_MIN_IDLE };
   // L363 C: one ledger line per held path, the plan's and any held since; a ledger that cannot be written is an error, never silent
   const ledgerHeld = (cls, x, h) => { if (o.dataDir) fs.appendFileSync(path.join(o.dataDir, 'janitor.jsonl'), JSON.stringify({ at: new Date(now).toISOString(), held_skip: x.path, cls, why: h.why, lap: h.lap }) + '\n'); };
   for (const h of p.held || []) { try { ledgerHeld(h.cls, h, h); } catch (e) { res.errors.push({ path: h.path, error: 'the held-skip ledger line was not written: ' + e.message }); } }
-  for (const cls of ['a', 'b', 'c', 'd', 'e']) for (const x of p.classes[cls] || []) {
+  for (const cls of ['a', 'b', 'c', 'd', 'e', 'f']) for (const x of p.classes[cls] || []) {
     try {
       const h = holdOf(x.path);   // L363 C: the act asks again; a hold placed since the plan wins
       if (h) { res.skipped.push({ path: x.path, why: 'a hold: ' + h.why, lap: h.lap }); ledgerHeld(cls, x, h); continue; }
@@ -440,6 +524,14 @@ function apply(p, opts = {}) {
         fs.copyFileSync(x.path, x.to, fs.constants.COPYFILE_EXCL);
         if (fs.statSync(x.to).size !== st.size) throw new Error('the archived copy is not the same size; the original is kept');
         fs.unlinkSync(x.path);
+      } else if (cls === 'f') {
+        // the act re-reads the blob: a link made since the plan, or a change, keeps it; the ledger line is written for every blob removed
+        const st = fs.statSync(x.path);
+        if (st.nlink > 1 || now - blobChanged(st) < minAge.f) { res.skipped.push({ path: x.path, why: 'changed since the plan' }); continue; }
+        if (!o.dataDir) throw new Error('no data folder for the ledger; the blob is kept');
+        fs.chmodSync(x.path, 0o644);   // the store keeps blobs read-only
+        try { fs.unlinkSync(x.path); } catch (e) { try { fs.chmodSync(x.path, 0o444); } catch (_) { /* reported below */ } throw e; }
+        fs.appendFileSync(path.join(o.dataDir, 'janitor.jsonl'), JSON.stringify({ at: new Date(now).toISOString(), removed_blob: x.path, sha256: x.sha256, bytes: x.bytes }) + '\n');
       } else if (cls === 'e') {
         // the act re-reads what the plan decided on; git itself refuses a worktree that is not clean, and nothing here can force it
         const f = (o.removalFacts || removalFacts)(x.path), s = survey(x.path), locks = heldLocks(o.dataDir);
@@ -464,15 +556,22 @@ function apply(p, opts = {}) {
 
 function report(p, log = console.log) {
   const name = { a: '(a) temp test folders (%TEMP%, scratch root), older than 2 days', b: '(b) task-output logs older than 7 days, MOVED to the archive', c: '(c) cargo targets in Claude scratchpads, idle over 2 days', d: '(d) cargo targets of merged worktrees idle over 24 h', e: '(e) worktrees REMOVED: clean, every patch in main, idle over 24 h' };
+  name.f = '(f) store blobs nothing links and no young seal names';
   log(`janitor ${p.at}`);
-  for (const cls of ['a', 'b', 'c', 'd', 'e']) {
+  for (const cls of ['a', 'b', 'c', 'd', 'e', 'f']) {
     const xs = p.classes[cls] || [], bytes = xs.reduce((a, x) => a + x.bytes, 0);
     log(`  ${name[cls]}: ${xs.length} → ${gb(bytes)} GB`);
-    const kept = Object.entries(p.kept[cls]).map(([why, v]) => `${why} ${v.length}`).join(', ');
+    const kept = Object.entries(p.kept[cls] || {}).map(([why, v]) => `${why} ${v.length}`).join(', ');
     if (kept) log(`      kept: ${kept}`);
     for (const h of (p.held || []).filter((y) => y.cls === cls)) log(`      held ${h.path}: ${h.why}${h.lap ? `  [${h.lap}]` : ''}`);
     for (const x of cls === 'a' ? [] : xs) log(`      ${x.act === 'move' ? 'move' : x.act === 'remove' ? 'git worktree remove' : 'delete'} ${x.path}  (${gb(x.bytes)} GB)${x.to ? ' → ' + x.to : ''}`);
   }
+  const idle = p.idle || [], owners = [...new Set(idle.map((x) => x.pane))].sort();
+  log(`  (g) open laps with no write for 3 days, never removed (seal them, or hold them): ${idle.length} → ${gb(idle.reduce((a, x) => a + x.bytes, 0))} GB`);
+  for (const who of owners) log(`      ${who}: ${idle.filter((x) => x.pane === who).map((x) => `${path.basename(x.path)} (${Math.floor((Date.parse(p.at) - x.newest) / DAY)} d, ${gb(x.bytes)} GB)`).join(', ')}`);
+  const un = p.unlapped || [], unOwners = [...new Set(un.map((x) => x.owner))].sort();
+  log(`  (g) folders with no LAP.json and no write for 3 days, never removed (adopt and seal them, or remove them by hand): ${un.length} → ${gb(un.reduce((a, x) => a + x.bytes, 0))} GB`);
+  for (const who of unOwners) { const xs = un.filter((x) => x.owner === who), names = xs.map((x) => path.basename(x.path)).sort(); log(`      ${who}: ${xs.length} (${gb(xs.reduce((a, x) => a + x.bytes, 0))} GB): ${names.slice(0, 8).join(', ')}${names.length > 8 ? `, and ${names.length - 8} more` : ''}`); }
   const strays = p.strays || [];
   log(`  worktrees OUTSIDE the worktrees folder (never removed; move or land them): ${strays.length}`);
   for (const w of strays) log(`      stray ${w.path}  ${w.branch ? '[' + w.branch + ']' : '(detached ' + String(w.head || '').slice(0, 8) + ')'}`);
