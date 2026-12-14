@@ -657,3 +657,7 @@ Plan shape (not dispatched; waits on the three tracks passing test 6): one AC tr
 **His words, 2026-12-14 02:24 and 02:30 (L):** "also dont let the camera left click reset, let it rest where ever the player puts it"; "add the left drag fix i can wait, also, i think we need to refactor the showroom car swap animation, its too quick, needs to be more subtle and elegant flow not brain rot roblox animation xD".
 
 State: B fixes the orbit so it stays where released. E reworks the glide (og.js GLIDE :38-55): 2-3 calm variants, shown to him as clips before one install with B's fix.
+
+**His words, 2026-12-14 02:31 (L):** "there is this project on laptop, one of the first ones we ever made, it was a graphic engine made from scratch, i wonder if we could learn a thing or two about what we did post processing and graphics wise to make it look more refined".
+
+Found: DREAMZONE-RT, `C:\Users\zackn\Downloads\dreamzone-rt\src\main.cpp` (8,900 lines, C++/D3D12/DXR). Its finish is kTonemapCS (:2791-2885) plus quarter-res bloom (:2689-2786): chromatic aberration, bloom, ACES, a cool black lift, contrast, split-tone (cool shadows, warm highlights), saturation and warmth, vignette, grain, and an always-on triangular dither. The hub (world.js:179) has ACES and SSR only. It has no bloom, grade, vignette, dither or anti-aliasing (pixels.js:8, "waits on his eyes"). State: E ports the grade as stills, A/B, after the glide clips. He picks.
