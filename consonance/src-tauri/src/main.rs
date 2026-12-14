@@ -1162,6 +1162,7 @@ fn seat_model_named(raw: &str, pane_id: &str, letter: Option<&str>) -> Option<St
         MAIN_SID => Some("main"),
         LIBRARIAN_SID => Some("librarian"),
         THIRD_PLACE_SID => Some("third_place"),
+        HARMONIA_SID => Some(HARMONIA_SEAT),
         _ => None,
     };
     [Some(pane_id), fixed, letter]
@@ -8600,6 +8601,8 @@ const LIBRARIAN_SID: &str = "0c0c0c0b-0000-4000-8000-00000000115b";
 /// that was the resolve_pane collision fixed at 561b967 tonight; a third member would make short
 /// targets ambiguous between three seats instead of two. Pinned by a test.
 const THIRD_PLACE_SID: &str = "3d000000-0000-4000-8000-000000003d00";
+/// Harmonia, the lander's seat (L368, O). Fixed like the three above; the seat name is `HARMONIA_SEAT`, "harmonia".
+const HARMONIA_SID: &str = "4a000000-0000-4000-8000-0000004a4a01";
 
 fn third_place_cwd() -> String {
     let dir = instances_root().join("third-place");
@@ -11370,6 +11373,123 @@ fn spawn_third_place(
     Ok(SiblingInfo { pane: THIRD_PLACE_SID.to_string(), cwd, role: "third_place".to_string() })
 }
 
+/// HARMONIA, the lander's own seat (L368, his 07:19 pick; the librarian's 2026-12-14.laptop.md "07:19" entry). The seat name is
+/// "harmonia", exactly; B's address row and tab use that string. A fixed session id, in the `spawn_librarian` shape: it resumes its
+/// own conversation, except after LAP CLOSE, when the retire marker makes its next spawn fresh (`retire_on_spawn`). Crash recovery
+/// (`on_pane_exit` through `fixed_seat_cwd`) keeps `--resume`. Drift clause, as for the librarian: the name marks where the seat
+/// stands, and is never used to tell a waking instance who it is.
+const HARMONIA_SEAT: &str = "harmonia";
+
+/// Harmonia's folder, beside the librarian's under the instances root.
+fn harmonia_cwd() -> String {
+    let dir = instances_root().join(HARMONIA_SEAT);
+    let _ = fs::create_dir_all(&dir);
+    dir.to_str().unwrap_or(".").to_string()
+}
+
+/// Harmonia's intake: her core, `brief/core/harmonia.md` (A writes it). There is no long brief behind it, so a missing or empty
+/// core refuses the spawn, as a missing LIBRARIAN.md does. TODO(D, after L368 lands): read it through C's `seat_core("harmonia")`
+/// (add the arm `"harmonia" => "core/harmonia.md"` to `seat_core_name`, and the tauri.conf.json resource line once the file exists),
+/// so `"intake": "full"` and the by-path block apply to her as to every seat. Until then it is read straight from the room.
+fn harmonia_intake() -> Option<String> {
+    harmonia_intake_from(room_brief_at("core/harmonia.md"))
+}
+/// The rule, apart from where the core was found: a readable, non-blank core is the intake; anything else is None (refused).
+fn harmonia_intake_from(found: Result<(PathBuf, String), String>) -> Option<String> {
+    found.ok().map(|(_, t)| t).filter(|t| !t.trim().is_empty())
+}
+
+#[tauri::command]
+fn spawn_harmonia(
+    app: AppHandle,
+    panes: State<Panes>,
+    cost: State<Cost>,
+    board: State<Board>,
+    roles: State<PaneRoles>,
+) -> Result<SiblingInfo, String> {
+    if panes.0.lock().unwrap().contains_key(HARMONIA_SID) {
+        return Err("Harmonia is already awake".into());
+    }
+    let intake = harmonia_intake().ok_or("brief/core/harmonia.md is missing or empty -- refusing to open Harmonia with no brief")?;
+    let cwd = harmonia_cwd();
+    let transcript = PathBuf::from(home())
+        .join(".claude")
+        .join("projects")
+        .join(encode_cwd(&cwd))
+        .join(format!("{HARMONIA_SID}.jsonl"));
+    let _ = fs::write(PathBuf::from(&cwd).join("CLAUDE.md"), intake);
+    retire_on_spawn(HARMONIA_SID, &cwd); // the lap-close marker, read before the resume decision
+    let resume = transcript.exists();
+    let session = spawn_claude_pane(app.clone(), HARMONIA_SID.to_string(), cwd.clone(), resume, true)?;
+    start_tailer(app.clone(), HARMONIA_SID.to_string(), cwd.clone(), cost.0.clone(), board.0.clone());
+    insert_pane(&panes, HARMONIA_SID.to_string(), session);
+    roles.0.lock().unwrap().insert(HARMONIA_SID.to_string(), HARMONIA_SEAT.to_string());
+    harmonia_session_began();
+    start_harmonia_lap_close_watch(app);
+    Ok(SiblingInfo { pane: HARMONIA_SID.to_string(), cwd, role: HARMONIA_SEAT.to_string() })
+}
+
+/// When Harmonia's current session began (ms). A lap filed after this closes HER lap; one filed before it is already behind her.
+static HARMONIA_SINCE: AtomicU64 = AtomicU64::new(0);
+fn harmonia_session_began() {
+    let now = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
+    HARMONIA_SINCE.store(now, Ordering::SeqCst);
+}
+
+/// LAP CLOSE retires Harmonia, by the ledger and by nothing else: a `chain: filed` row in `lap.jsonl` newer than her session
+/// (`retire::filed_after`). No ring path is involved (`pane_call_chair_exec`, `pane_call_librarian_exec`), so where her landing
+/// ring goes, and whether it is delivered or held, cannot stop her retire. One thread per app run. On a filed lap it writes the
+/// marker at once (so a closed app still wakes her fresh), waits for her to be idle by her own Stop stamp, and starts her fresh.
+fn start_harmonia_lap_close_watch(app: AppHandle) {
+    static STARTED: std::sync::OnceLock<()> = std::sync::OnceLock::new();
+    if STARTED.set(()).is_err() {
+        return;
+    }
+    std::thread::spawn(move || loop {
+        std::thread::sleep(CLOSE_SMALL_POLL);
+        if !app.state::<Panes>().0.lock().map(|m| m.contains_key(HARMONIA_SID)).unwrap_or(false) {
+            continue;
+        }
+        let Ok(text) = fs::read_to_string(data_dir().join("lap.jsonl")) else { continue };
+        let rows: Vec<serde_json::Value> = text.lines().filter(|l| !l.trim().is_empty()).filter_map(|l| serde_json::from_str(l).ok()).collect();
+        let Some(lap) = retire::filed_after(&rows, HARMONIA_SINCE.load(Ordering::SeqCst)) else { continue };
+        let _ = retire::mark(&data_dir(), HARMONIA_SID, &format!("lap close: {lap} filed"));
+        if pane_state(&app.state::<PaneEmus>(), HARMONIA_SID).0 != PaneGate::Ready {
+            continue; // the marker stands; she is retired at the first idle tick, or at her next spawn
+        }
+        let outcome = harmonia_respawn_fresh(&app);
+        chair_audit(&app, format!("Harmonia retired at lap close ({lap} filed): {outcome}"));
+    });
+}
+
+/// End Harmonia's session and start her fresh on her fixed id: the old child leaves the map and is killed, the intake is rewritten,
+/// the marker moves her transcript to the attic, and the new child goes in (`retire_respawn`'s sequence; no second tailer).
+fn harmonia_respawn_fresh(app: &AppHandle) -> String {
+    let Some(intake) = harmonia_intake() else { return "left alone: her core is missing; the marker stands".into() };
+    let cwd = harmonia_cwd();
+    harvest_guard::recover(reopening().lock()).insert(HARMONIA_SID.to_string());
+    if let Some(mut old) = app.state::<Panes>().0.lock().unwrap().remove(HARMONIA_SID) {
+        let _ = old.killer.kill();
+    }
+    std::thread::sleep(Duration::from_millis(500));
+    let _ = fs::write(PathBuf::from(&cwd).join("CLAUDE.md"), intake);
+    let retired = retire_on_spawn(HARMONIA_SID, &cwd);
+    let resume = pane_jsonl(HARMONIA_SID, &cwd).exists();
+    let out = match spawn_claude_pane(app.clone(), HARMONIA_SID.to_string(), cwd, resume, true) {
+        Ok(session) => {
+            app.state::<Inbox>().restart_wait(HARMONIA_SID, Instant::now());
+            insert_pane(&app.state::<Panes>(), HARMONIA_SID.to_string(), session);
+            new_session_for(HARMONIA_SID);
+            harmonia_session_began();
+            let _ = app.emit("pane-reopened", HARMONIA_SID);
+            if retired { "started fresh; her thread is in the attic".to_string() } else { "the move failed, so she RESUMED".to_string() }
+        }
+        Err(e) => format!("the respawn FAILED: {e}; the marker is spent, so ↻ or her tab reopens her"),
+    };
+    harvest_guard::recover(reopening().lock()).remove(HARMONIA_SID);
+    out
+}
+
 /// Wake the Librarian. Deliberately NOT given the deck or the resonance window that a working
 /// sibling gets: this seat reads from disk on demand and its context is for holding, not for
 /// carrying a pre-chewed selection someone else made.
@@ -12540,6 +12660,7 @@ fn fixed_seat_cwd(pane: &str) -> Option<String> {
         MAIN_SID => Some(main_cwd()),
         LIBRARIAN_SID => Some(librarian_cwd()),
         THIRD_PLACE_SID => Some(third_place_cwd()),
+        HARMONIA_SID => Some(harmonia_cwd()),
         _ => None,
     }
 }
@@ -17445,7 +17566,7 @@ const CUT_TURN_WAIT: Duration = Duration::from_secs(30 * 60);
 /// The key, read now, with the housed seats' letters (from the letter table, by their fixed session ids) refused.
 fn cut_listing() -> cut_at_handback::Listing {
     let letters = read_letters();
-    let housed: Vec<String> = [MAIN_SID, LIBRARIAN_SID, THIRD_PLACE_SID].iter().filter_map(|s| letters.get(*s).cloned()).collect();
+    let housed: Vec<String> = [MAIN_SID, LIBRARIAN_SID, THIRD_PLACE_SID, HARMONIA_SID].iter().filter_map(|s| letters.get(*s).cloned()).collect();
     cut_at_handback::listing(fs::read_to_string(config_path()).ok().as_deref(), &housed)
 }
 
@@ -18611,6 +18732,7 @@ fn fixed_id_seats() -> Vec<(String, String, String)> {
         ("main".to_string(), MAIN_SID.to_string(), encode_cwd(&main_cwd())),
         ("librarian".to_string(), LIBRARIAN_SID.to_string(), encode_cwd(&librarian_cwd())),
         ("third place".to_string(), THIRD_PLACE_SID.to_string(), encode_cwd(&third_place_cwd())),
+        (HARMONIA_SEAT.to_string(), HARMONIA_SID.to_string(), encode_cwd(&harmonia_cwd())),
     ]
 }
 
@@ -20911,6 +21033,7 @@ fn main() {
             set_pane_role, set_pane_name, gate_decide, open_channel, close_channel, spawn_body,
             set_breaker_ceiling, reset_breaker, spawn_main, set_spot_pair, dyad_spot,
             spawn_librarian,
+            spawn_harmonia,
             spawn_third_place,
             set_pane_kept, list_kept_panes, resume_pane, new_room, pane_letters,
             wake_all_at_launch,
@@ -30907,5 +31030,64 @@ mod retire_wiring_tests {
         assert!(lib.contains("if !retire_after_ring(app, letter, text) {\n                cut_at_handback_after_ring(app, letter, text);\n            }"),
             "the cut runs only when the ring did not retire the pane");
         assert!(body(&s, "fn retire_after_ring(").contains("retire::is_handback_ring(text)"), "a second hand-back detector");
+    }
+}
+
+/// Harmonia (L368, O): the lander's fixed seat. Her intake fixture, her place in every fixed-seat list, and a retire that hangs on
+/// the lap ledger and not on any ring.
+#[cfg(test)]
+mod harmonia_tests {
+    use super::*;
+    fn src() -> String {
+        std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/main.rs")).unwrap().replace("\r\n", "\n")
+    }
+    fn body(s: &str, head: &str) -> String {
+        let f = s.split(head).nth(1).unwrap_or_else(|| panic!("{head} moved — re-point this test"));
+        f.split("\n}\n").next().unwrap_or(f).to_string()
+    }
+
+    /// The seam with B: the seat name and the id are fixed strings, distinct from every other seat's.
+    #[test]
+    fn the_seat_name_is_harmonia_and_its_id_is_its_own() {
+        assert_eq!(HARMONIA_SEAT, "harmonia");
+        for other in [MAIN_SID, LIBRARIAN_SID, THIRD_PLACE_SID] {
+            assert_ne!(HARMONIA_SID, other, "two fixed seats cannot share a session id");
+        }
+    }
+
+    /// Crash recovery reopens her in her own folder with --resume (the fixed-seat path), and the migrate retire and the capture keep
+    /// know her; the L218 cut refuses her letter like the other housed seats.
+    #[test]
+    fn she_is_in_every_fixed_seat_list() {
+        // by source: calling harmonia_cwd() here would create her folder under the live instances root, and race the tests that
+        // swap that root
+        let s = src();
+        assert!(body(&s, "fn fixed_seat_cwd(").contains("HARMONIA_SID => Some(harmonia_cwd()),"), "crash recovery would not reopen her");
+        assert!(body(&s, "fn fixed_id_seats(").contains("(HARMONIA_SEAT.to_string(), HARMONIA_SID.to_string(), encode_cwd(&harmonia_cwd()))"));
+        assert!(body(&s, "fn cut_listing(").contains("HARMONIA_SID"));
+    }
+
+    /// Her intake is her core; a missing, empty or blank core refuses the spawn. Fixtures only: nothing under ~/.consonance is written.
+    #[test]
+    fn her_intake_is_her_core_and_a_missing_or_blank_one_is_refused() {
+        let at = || PathBuf::from("fixture/core/harmonia.md");
+        assert_eq!(harmonia_intake_from(Ok((at(), "# Harmonia core (fixture)\n".into()))).as_deref(), Some("# Harmonia core (fixture)\n"));
+        assert!(harmonia_intake_from(Ok((at(), "  \n".into()))).is_none(), "a blank core was taken");
+        assert!(harmonia_intake_from(Err("missing".into())).is_none(), "a missing core was taken");
+        assert!(body(&src(), "fn harmonia_intake(").contains("room_brief_at(\"core/harmonia.md\")"), "she reads another file");
+    }
+
+    /// Fresh at her next spawn: the marker is read before the resume decision. Her retire hangs on the ledger's filed row, and
+    /// neither ring executor names her.
+    #[test]
+    fn she_retires_at_lap_close_by_the_ledger_and_not_by_a_ring() {
+        let s = src();
+        let sp = body(&s, "fn spawn_harmonia(");
+        assert!(sp.find("retire_on_spawn(HARMONIA_SID, &cwd);").unwrap() < sp.find("let resume = transcript.exists();").unwrap());
+        assert!(body(&s, "fn start_harmonia_lap_close_watch(").contains("retire::filed_after(&rows"));
+        for f in ["fn pane_call_chair_exec(", "fn pane_call_librarian_exec(", "fn retire_after_ring("] {
+            assert!(!body(&s, f).contains("HARMONIA"), "{f}: her retire must not depend on a ring path");
+        }
+        assert!(!body(&s, "fn on_pane_exit(").contains("retire"), "crash recovery keeps --resume");
     }
 }
