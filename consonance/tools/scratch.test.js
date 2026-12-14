@@ -289,6 +289,58 @@ test('holdOf fails closed: a LAP.json that is not valid, or a hand-written hold 
   assert.match(scratch.holdOf(d).why, /a hold with no reason/);
 }));
 
+// L369 (D715): the delete gate refused `git worktree remove` on a lighthouse worktree because a tracked picture-data file named lap.json (lower
+// case, O's apron infographic) answered to the name LAP.json on Windows, then failed closed (handback/p-harmonia-core-A_2026-12-14.md:65-69).
+// Only the exact name LAP.json is a lap file. On a case-sensitive disk these rows pass as they always did; on Windows they are the case.
+const PICTURE = '{\n  "lead": "two moments from a drive on a banked test track",\n  "frames": []\n}\n';
+
+test('L369: a file named lap.json in another case is not a LAP.json: it holds nothing (the folder, a file in it, the folder above it)', () => withRoot((root) => {
+  const ev = path.join(root, 'checkout', 'handback', 'p-x_evidence'); fs.mkdirSync(ev, { recursive: true });
+  fs.writeFileSync(path.join(ev, 'lap.json'), PICTURE); fs.writeFileSync(path.join(ev, 'shot.svg'), '<svg/>');
+  const broken = path.join(root, 'checkout', 'handback', 'p-y_evidence'); fs.mkdirSync(broken, { recursive: true });
+  fs.writeFileSync(path.join(broken, 'Lap.Json'), '{ not json');
+  assert.strictEqual(scratch.readLap(ev).state, 'none');
+  assert.strictEqual(scratch.readLap(broken).state, 'none');
+  assert.strictEqual(scratch.holdOf(ev), null, 'the folder itself');
+  assert.strictEqual(scratch.holdOf(path.join(ev, 'shot.svg')), null, 'a file in it (the walk above)');
+  assert.strictEqual(scratch.holdOf(path.join(root, 'checkout')), null, 'the checkout holding it (the walk below)');
+}));
+
+test('L369: a real LAP.json with a bad hold still fails CLOSED, on the folder, below it and above it', () => withRoot((root) => {
+  const d = path.join(root, 'outer', 'o-l369'); fs.mkdirSync(path.join(d, 'run'), { recursive: true });
+  fs.writeFileSync(path.join(d, 'LAP.json'), JSON.stringify({ schema: 1, pane: 'O', lap: 'l369', state: 'open', runs: [], keep: [], hold: 'yes' }));
+  for (const [p, where] of [[d, 'here'], [path.join(root, 'outer'), 'below'], [path.join(d, 'run'), 'above']]) {
+    const h = scratch.holdOf(p);
+    assert.ok(h, where); assert.strictEqual(h.where, where); assert.match(h.why, /LAP\.json is not valid \(hold is not a list\)/, where);
+  }
+}));
+
+test('L369: hold() and lap() never write over a lap.json in another case: they refuse, and that file is left byte for byte', () => withRoot((root) => {
+  const d = path.join(root, 'pictures'); fs.mkdirSync(d); fs.writeFileSync(path.join(d, 'lap.json'), PICTURE);
+  assert.throws(() => scratch.hold(d, 'kept'), /lap\.json/);
+  const l = path.join(root, 'o-l9'); fs.mkdirSync(l); fs.writeFileSync(path.join(l, 'lap.json'), PICTURE);
+  assert.throws(() => scratch.lap('O', 'l9', { root }), /lap\.json/);
+  for (const x of [d, l]) {
+    assert.deepStrictEqual(fs.readdirSync(x), ['lap.json'], 'no LAP.json, no temporary file, no lock left');
+    assert.strictEqual(fs.readFileSync(path.join(x, 'lap.json'), 'utf8'), PICTURE);
+  }
+}));
+
+test('L369: when the name cannot be checked it fails CLOSED: a lap folder that cannot be listed, or a folder named LAP.json, holds', () => withRoot((root) => {
+  const d = path.join(root, 'o-l1'); fs.mkdirSync(d);
+  fs.writeFileSync(path.join(d, 'LAP.json'), JSON.stringify({ schema: 1, pane: 'O', lap: 'l1', state: 'open', runs: [], keep: [], hold: [] }));
+  const real = fs.readdirSync;   // the file system is the boundary: one folder refuses to be listed
+  fs.readdirSync = function (dir, ...rest) { if (path.resolve(String(dir)) === d) { const e = new Error('EACCES: listing refused'); e.code = 'EACCES'; throw e; } return real.call(this, dir, ...rest); };
+  try {
+    const h = scratch.holdOf(d);
+    assert.ok(h, 'held'); assert.match(h.why, /cannot be listed \(EACCES\)/);
+  } finally { fs.readdirSync = real; }
+  const f = path.join(root, 'o-l2'); fs.mkdirSync(path.join(f, 'LAP.json'), { recursive: true });
+  assert.match(scratch.holdOf(f).why, /LAP\.json is not valid \(cannot be read/);
+  const g = path.join(root, 'o-l3'); fs.mkdirSync(path.join(g, 'lap.json'), { recursive: true });
+  assert.strictEqual(scratch.holdOf(g), null, 'a folder named lap.json in another case is no lap file either');
+}));
+
 test('holdOf does not follow a link out of the folder: a held folder reached only through a junction does not hold the folder holding the link', () => withRoot((root) => {
   const held = path.join(root, 'held'); fs.mkdirSync(held); scratch.hold(held, 'kept');
   const outer = path.join(root, 'outer'); fs.mkdirSync(outer);
