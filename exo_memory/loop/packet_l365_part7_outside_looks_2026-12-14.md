@@ -140,3 +140,18 @@ His words: "no the track will just be released along side the hub". So the track
 - the export passes the builder's own release checks.
 
 It still stays in scratch until his pick and his drive. How it is shipped with the hub (in the installer, or as a separate download beside it) is P's question at release, and it goes to him before 0.5.0. The open call "how the egg is found" is withdrawn.
+
+## Amended 01:1x: his two 01:17 messages, the hub inside the AC track (librarian)
+
+His words are in the brief at 01:17. The mirror runs both ways: the track is drawn in the hub (7b), and the hub is built into the AC track. The Showroom room, its ramp and its bays become track scenery, with the T-180 cars in the bays as static display copies, "not real drivable cars".
+
+**Part 7c (O, after 7b-0; read and plan only, no build):**
+1. **The room as track scenery.** The hub draws the Showroom from code (`themes/solar_carpark.js`), and the builder's export writes kn5 (`src/export/kn5write.js`, `scene.js`, `finalscene.js`). Can the room's meshes be written into the track's kn5 at the same place relative to the road, the same coordinates both ways? Check its triangle count and materials against AC's limits.
+2. **The cars in the bays: the licence question comes first.**
+   - The cars are other authors' work. Copying their models into a RELEASED track ships their meshes to everyone, and the room's rule is that the car cache stays in memory only unless he chooses otherwise.
+   - Find out whether CSP's track Lua can load a car's model at run time from the player's own installed `content/cars` (the way the hub does) and place it in a bay as a static, non-drivable model. Search CSP's docs and SDK for a kn5-loading call on a scene node, cite the source, and do not answer from memory.
+   - If it can, nothing is redistributed. If it cannot, there are two ways left: ask the authors, or use stand-in shapes. His call.
+3. **Spawn in the room (optional, to state):** `src/export/markers.js` and `pitboxes.js` place AC_PIT_n and AC_START_n. Could the pit boxes sit in the Showroom's bays, so that the player's own drivable car starts in the room and drives the ramp out to the track? Say whether this fits the pit-lane checks.
+4. **Hand back** in the same file as 7b, `handback/p-l365-track-O_2026-12-14.md`, as a §7c.
+
+**Falsifier for 7c:** it is wrong if it names a CSP call it did not find in a source, or if any plan puts an author's car mesh into a released file without his choice.
