@@ -297,7 +297,7 @@ node score.cjs reads <name> <builder>/src/doc/corpus.json "<label>"
   - one press article.
 - **Pages that loaded with no text (5):** five YouTube videos came back as page chrome only. Their descriptions and comments were not read.
 - **Pages refused (9):**
-  - every overtake.gg page tried (HTTP 403): the track's download page, its history, and three forum threads (two on loops and local gravity, one on a ride-style test track);
+  - every overtake.gg page tried (HTTP 403): the track's download page, its history, two forum threads (one on loops, one on local gravity), and a ride-style test track's download page;
   - gtplanet (403);
   - assettocorsamods.io (403, 2 pages);
   - the Patreon post for track W3 (403).
@@ -418,7 +418,7 @@ This section is wrong if the pages it could not read (the overtake.gg threads an
 
 ### Sources
 
-Each source is cited by URL. The car mod's GitHub URLs carry its author's handle, which the room's privacy rule keeps out of commits, so they are written with `<author>`. The full URLs are in scratch at `C:\consonance-scratch\b-l365-bench\web_sources.txt`.
+Each source is cited by URL. The car mod's GitHub URLs carry its author's handle, which the room's privacy rule keeps out of commits, so they are written with `<author>`. URLs whose slugs carry an author's track title are given by label ("see scratch"). The full URLs are in scratch at `C:\consonance-scratch\b-l365-bench\web_sources.txt`.
 
 Read:
 - https://github-wiki-see.page/m/<author>/Assetto-T-180/wiki/What-is-a-T%E2%80%90180%3F (the wiki; S3, S2)
@@ -426,25 +426,24 @@ Read:
 - https://github.com/<author>/Assetto-T-180 (README)
 - https://github.com/<author>/Assetto-T-180/releases (v0.7.0, v0.9.0, v0.10.0, v0.11.0, v0.12.0; S1, S2, S5)
 - https://github.com/<author>/Assetto-T-180/issues/4 (read by `gh api repos/<author>/Assetto-T-180/issues?state=all` → 7 issues; issue 4 has 0 comments; discussions are disabled, HTTP 410; S1, S4)
-- https://modscloud.net/assetto-corsa/ac-tracks/t-180-test-track-v0-7-2/ (W1, 2026-02-18; S1, S2, S3, S7)
-- https://modscloud.net/assetto-corsa/ac-tracks/t-180-nordic-arena-v0-2-1/ (W2, 2026-04-25; S3, S4, S5, S7)
+- W1, mod mirror page, see scratch ( 2026-02-18; S1, S2, S3, S7)
+- W2, mod mirror page, see scratch ( 2026-04-25; S3, S4, S5, S7)
 - https://www.jank.cool/modders-have-turned-one-of-racings-most-hardcore-sims-into-a-speed-racer-game/ (the article; S6, S7)
 
 Loaded with no text: https://www.youtube.com/watch?v=Dp6ZYhYF6lw, https://www.youtube.com/watch?v=Y0wc3r1n7hw (W4), https://www.youtube.com/watch?v=euudfYyNsaA, https://www.youtube.com/watch?v=Frn-l4KTNHc, https://www.youtube.com/watch?v=ctkm1Y8OQGc
 
 Refused (403):
-- https://www.overtake.gg/downloads/t-180-test-track.77159/
-- https://www.overtake.gg/downloads/t-180-test-track.77159/history
+- W1, its overtake.gg download page and that page's history, see scratch
 - https://www.overtake.gg/threads/upside-down-track.146345/
 - https://www.overtake.gg/threads/is-it-possible-to-create-a-track-with-local-gravity.265928/
 - the ride-style test track's overtake.gg download page. Its slug trips the room's name grep, so the URL is in the scratch file
 - https://www.gtplanet.net/forum/threads/assetto-corsa-pc-mods-general-discussion.307899/page-2045
-- https://assettocorsamods.io/tracks/t_180_test_track/
+- W1, its assettocorsamods.io page, see scratch
 - W3's Patreon post. Its URL is withheld here because its slug carries a track name on the room's never-write list; it is in the scratch file.
 
 Not fetched once the site refused:
-- https://www.overtake.gg/threads/t-180-test-track.284042/
-- https://www.overtake.gg/threads/t-180-nordschleife-layout.284274/ (W5)
+- W1, its overtake.gg thread, see scratch
+- W5, its overtake.gg thread, see scratch
 - https://www.overtake.gg/downloads/assetto-t-180.75150/
 
 inferred, from a search summary only: one overtake.gg review of W1, five stars, "Very Good track", 2026-03-14.
