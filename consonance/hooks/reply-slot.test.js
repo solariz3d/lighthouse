@@ -170,6 +170,21 @@ test('D218 SCOPE: in the CHAIR session a [pane: ring (plain or pasted) stays ski
   run(dir, stopPayload(dir, [USER('x'), HUMAN('\n\n<pasted_content id="e1">\n[chair:MAIN] D218 go\n</pasted_content id="e1">')], '47/47 at exo_memory/x.md')); assert.strictEqual(last(dir).kind, 'skip-not-keeper-ring', 'a CHAIR ring in the librarian session is not keeper-facing');
   for (const lead of ['[librarian: x]', '[sync] x', '[lap D1] x', '[orchestrator] x']) { run(dir, stopPayload(dir, [USER('x'), HUMAN(lead)], '47/47 at exo_memory/x.md')); assert.strictEqual(last(dir).kind, 'skip-not-keeper-ring', lead); }
 });
+// L370: graph.rs labels a graph delivery `[graph:<lap> <from>→<to>]`, and its red ring into MAIN is `[graph:<lap> <from>→MAIN] RED ...`; main.rs names Harmonia's ring `[harmonia:HAR]`.
+test('L370 RING: a [graph: ring (plain or pasted) is not a keeper turn, in the chair session and the librarian session', () => {
+  const dir = tmpDir(), plain = '[graph:L370 n2→MAIN] RED n2 failed its gate: exo_memory/handback/p-x.md', pasted = '\n\n<pasted_content id="g1">\n' + plain + '\n</pasted_content id="g1">';
+  for (const [env, seat] of [[{ CONSONANCE_PANE: MAIN_ID }, 'chair'], [{}, 'librarian']]) for (const lead of [plain, pasted]) {
+    run(dir, stopPayload(dir, [USER('x'), HUMAN(lead)], '47/47 at exo_memory/x.md'), env); const row = last(dir);
+    assert.strictEqual(row.kind, 'skip-not-keeper-ring', seat + ' ' + JSON.stringify(lead)); assert.strictEqual(row.seat, seat); assert.strictEqual(row.prompt, 'ring');
+  }
+});
+test('L370 RING: a [harmonia: ring (plain or pasted) is not a keeper turn, in the librarian session and the chair session', () => {
+  const dir = tmpDir(), plain = '[harmonia:HAR] the hub piece is at exo_memory/handback/p-x.md', pasted = '\n\n<pasted_content id="h1">\n' + plain + '\n</pasted_content id="h1">';
+  for (const [env, seat] of [[{}, 'librarian'], [{ CONSONANCE_PANE: MAIN_ID }, 'chair']]) for (const lead of [plain, pasted]) {
+    run(dir, stopPayload(dir, [USER('x'), HUMAN(lead)], '47/47 at exo_memory/x.md'), env); const row = last(dir);
+    assert.strictEqual(row.kind, 'skip-not-keeper-ring', seat + ' ' + JSON.stringify(lead)); assert.strictEqual(row.seat, seat); assert.strictEqual(row.prompt, 'ring');
+  }
+});
 test('D218 SCOPE: keep-warm and machine prompts stay skipped in BOTH sessions, and a turn a notification started while the seat was idle is still not keeper-facing after a pane ring', () => {
   const dir = tmpDir(), kw = HUMAN('[keep-warm, from the chair — not the keeper] Reply with exactly: ok');
   for (const pane of [LIB_ID, MAIN_ID]) {
