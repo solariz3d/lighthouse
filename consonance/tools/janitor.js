@@ -56,7 +56,9 @@
 //                not named like a blob (a .tmp- leftover, place.jsonl) is never a candidate. A seal written with --seal-root outside
 //                <archive>\laps is not read, so it protects nothing here.
 //   (g) IDLE     an OPEN lap (a top-level folder of the scratch root with a LAP.json that reads, state open) with no write for 3 days is
-//                LISTED in the report by its pane, with its size. Never removed, by any run: sealing it is the seat's call.
+//                LISTED in the report by its pane, with its size. So is a folder named <letter>[digits]-* with NO LAP.json and no write for 3
+//                days, by the letter in its name (librarian 03:50Z: the seal reminder names only folders written in the last 24 h; the older
+//                ones are this list). Never removed, by any run: adopting, sealing or removing it is the seat's call.
 //
 // The keep-rules carry mutants (janitor.mutants.js): a wrong keep-rule deletes evidence.
 const fs = require('fs');
@@ -69,7 +71,8 @@ const DAY = 24 * 60 * 60 * 1000;
 const TEMP_MIN_AGE = 2 * DAY, LOG_MIN_AGE = 7 * DAY, SCRATCH_MIN_IDLE = 2 * DAY, WORKTREE_MIN_IDLE = 1 * DAY;
 const REMOVE_MIN_IDLE = 1 * DAY;   // (e): a worktree is removed only when nothing in it, and nothing git wrote for it, is younger than this
 const STORE_DAYS = 30, STORE_MIN_IDLE = 1 * DAY, LAP_IDLE = 3 * DAY;   // (f): N's default (§8), the grace after a blob's last change; (g)
-const BLOB_NAME = /^[0-9a-f]{64}$/;   // (f): a blob is named by its sha256 and sits in the folder named by its first two hex digits
+const BLOB_NAME = /^[0-9a-f]{64}$/;
+const UNLAPPED_OWNER = /^([A-Za-z]\d{0,2})-./;   // (g): a seat's folder is named <letter>[digits]-<lap>, as scratch.js lap() names one   // (f): a blob is named by its sha256 and sits in the folder named by its first two hex digits
 const PANE_TAIL = 4 * 1024 * 1024;   // (e): how much of each room transcript written in the last 24 h is read for a worktree's path
 const MKDTEMP_SUFFIX = /^[A-Za-z0-9]{6}$/;   // Node's mkdtemp appends exactly six of these
 const CARGO_TAG = 'Signature: 8a477f597d28d172789f06886806bc55';   // the first line of the CACHEDIR.TAG cargo writes in every target dir
@@ -318,7 +321,7 @@ function assertSafe(p, root) {
 /** The plan: every candidate of every class, what would happen to it, and what is kept and why. Changes nothing. */
 function plan(opts = {}) {
   const o = { ...defaults(), ...opts }, now = o.now !== undefined ? o.now : Date.now();
-  const out = { at: new Date(now).toISOString(), classes: { a: [], b: [], c: [], d: [], e: [], f: [] }, kept: { a: {}, b: {}, c: {}, d: {}, e: {}, f: {} }, strays: [], unmatched: {}, notes: [], held: [], idle: [] };
+  const out = { at: new Date(now).toISOString(), classes: { a: [], b: [], c: [], d: [], e: [], f: [] }, kept: { a: {}, b: {}, c: {}, d: {}, e: {}, f: {} }, strays: [], unmatched: {}, notes: [], held: [], idle: [], unlapped: [] };
   const keep = (cls, why, p) => { (out.kept[cls][why] = out.kept[cls][why] || []).push(p); };
   // L363 C: asked last, of a candidate every other rule would act on, so `held` lists exactly what a hold saved
   const onHold = (cls, p) => { const h = holdOf(p); if (!h) return false; keep(cls, 'a hold', p); out.held.push({ cls, path: p, why: h.why, lap: h.lap, where: h.where }); return true; };
@@ -448,6 +451,13 @@ function plan(opts = {}) {
   // (g) IDLE: listed only, never a class
   for (const d of safeDirs(o.scratchDir).filter((x) => !path.basename(x).startsWith('.'))) {
     const r = readLap(d);
+    if (r.state === 'none') {   // no LAP.json: listed by the seat letter its name starts with (librarian 03:50Z: the ring names only the last 24 h)
+      const owner = (path.basename(d).match(UNLAPPED_OWNER) || [])[1];
+      if (!owner) continue;
+      const s = survey(d);
+      if (now - s.newest >= LAP_IDLE) out.unlapped.push({ path: d, owner: owner.toUpperCase(), bytes: s.bytes, newest: s.newest });
+      continue;
+    }
     if (r.state !== 'ok' || (r.record.state || 'open') !== 'open') continue;
     const s = survey(d);
     if (now - s.newest < LAP_IDLE) continue;
@@ -559,6 +569,9 @@ function report(p, log = console.log) {
   const idle = p.idle || [], owners = [...new Set(idle.map((x) => x.pane))].sort();
   log(`  (g) open laps with no write for 3 days, never removed (seal them, or hold them): ${idle.length} → ${gb(idle.reduce((a, x) => a + x.bytes, 0))} GB`);
   for (const who of owners) log(`      ${who}: ${idle.filter((x) => x.pane === who).map((x) => `${path.basename(x.path)} (${Math.floor((Date.parse(p.at) - x.newest) / DAY)} d, ${gb(x.bytes)} GB)`).join(', ')}`);
+  const un = p.unlapped || [], unOwners = [...new Set(un.map((x) => x.owner))].sort();
+  log(`  (g) folders with no LAP.json and no write for 3 days, never removed (adopt and seal them, or remove them by hand): ${un.length} → ${gb(un.reduce((a, x) => a + x.bytes, 0))} GB`);
+  for (const who of unOwners) { const xs = un.filter((x) => x.owner === who), names = xs.map((x) => path.basename(x.path)).sort(); log(`      ${who}: ${xs.length} (${gb(xs.reduce((a, x) => a + x.bytes, 0))} GB): ${names.slice(0, 8).join(', ')}${names.length > 8 ? `, and ${names.length - 8} more` : ''}`); }
   const strays = p.strays || [];
   log(`  worktrees OUTSIDE the worktrees folder (never removed; move or land them): ${strays.length}`);
   for (const w of strays) log(`      stray ${w.path}  ${w.branch ? '[' + w.branch + ']' : '(detached ' + String(w.head || '').slice(0, 8) + ')'}`);

@@ -707,3 +707,33 @@ test('(g) an open lap with no write for three days is listed by owner and never 
     for (const d of [idleO, idleE, young]) assert.equal(fs.existsSync(path.join(d, 'out', 'r.csv')), true, d);
   } finally { scratch.rm(s.root); }
 });
+
+test('(g) a folder of a seat\'s letter with no LAP.json and no write for three days is listed by owner with its size, never removed (librarian 03:50Z)', () => {
+  const s = sandbox();
+  try {
+    const mkBare = (name, days) => { const d = path.join(s.scr, name); put(path.join(d, 'sub', 'f.txt'), 'y'.repeat(300)); age(d, days); return d; };
+    const oOld = mkBare('o-handmade', 20), eOld = mkBare('e-d690', 5), a2 = mkBare('a2-run', 4);
+    const fresh = mkBare('o-fresh', 1), noOwner = mkBare('janitor-test-AbC123', 9), dot = mkBare('.build', 9), word = mkBare('readme-old', 9);
+    const lapDir = scratch.lap('O', 'withlap', { root: s.scr }).dir; age(lapDir, 9);
+    const p = J.plan(s.opts());
+    assert.deepEqual(p.unlapped.map((x) => [x.owner, x.path]).sort(), [['A2', a2], ['E', eOld], ['O', oOld]]);
+    assert.equal(p.unlapped.find((x) => x.path === oOld).bytes, 300);
+    for (const d of [fresh, noOwner, dot, word, lapDir]) assert.ok(!p.unlapped.some((x) => x.path === d), d);
+    const lines = []; J.report(p, (l) => lines.push(l));
+    const at = lines.findIndex((l) => l.startsWith('  (g) folders with no LAP.json'));
+    assert.ok(at >= 0 && /never removed/.test(lines[at]) && / 3 → /.test(lines[at]), lines[at]);
+    assert.ok(lines.some((l) => /^ {6}O: 1 \(/.test(l) && l.includes('o-handmade')), 'listed under its owner');
+    J.apply(p, s.opts());
+    for (const d of [oOld, eOld, a2]) assert.equal(fs.existsSync(path.join(d, 'sub', 'f.txt')), true, d);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(g) more than eight folders of one owner: eight named, the rest counted, so the report stays short', () => {
+  const s = sandbox();
+  try {
+    for (let i = 1; i <= 11; i++) { const d = path.join(s.scr, 'o-n' + String(i).padStart(2, '0')); put(path.join(d, 'f.txt')); age(d, 9); }
+    const lines = []; J.report(J.plan(s.opts()), (l) => lines.push(l));
+    const o = lines.find((l) => /^ {6}O: 11 \(/.test(l));
+    assert.ok(o && o.includes('o-n08') && !o.includes('o-n09') && /and 3 more/.test(o), String(o));
+  } finally { scratch.rm(s.root); }
+});
