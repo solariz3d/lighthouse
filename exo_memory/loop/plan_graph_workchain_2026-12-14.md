@@ -57,7 +57,13 @@ The graph lap is worse if either:
 - its tokens per landed change are not at least 30% under the S0 baseline; or
 - a seeded defect (a hand-back with a known wrong figure, or a diff outside its scope) passes an edge gate that the hub read caught before.
 
-Either one: revert to the loop. The ADDRESS_TABLE rows are left in place until S3 passes.
+Either one: revert to the loop.
+
+**Which count, ruled 04:5x after E's baseline (`handback/p-graph-baseline-E_2026-12-14.md`):** cache read is 98% of raw tokens, so a raw sum would mostly measure re-reads. The falsifier holds to two counts, and both must clear:
+- **price-weighted tokens per landed change:** input ×1, cache write ×2 (1-hour TTL), cache read × the model's read fraction, output × the model's output multiple. E takes the rates from Anthropic's pricing page, not from memory;
+- **hub turns per landed change:** at most 12.95 (0.7 × L365's 18.5).
+
+The baseline is L365's 10 builder merges. My rough weighting, inferred with read 0.1 and output ×5, gives about 9.3 M input-equivalents per change, of which cache read is about 69%. The ADDRESS_TABLE rows are left in place until S3 passes.
 
 ## Open
 - His yes after S1's picture.
