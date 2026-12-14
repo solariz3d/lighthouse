@@ -604,3 +604,4 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 - 23:01 (D), his pick of the five showroom concepts: "open car park is my fav". State: plan exo_memory/loop/plan_showroom_carpark_build_2026-12-13.md; the car park becomes the Showroom (og kept, unselected); C ports it, E takes the shimmer, A the load, P lands.
 - 23:02 (D), his: "but dont start more work". State: the car park plan is written and NOT routed; no pane was rung.
 - 23:11 (D), his, on the car park test build: "i love it, i wonder, could there be like, TEST DRIVE UNLIMITED camera angles that take over and show the whole car park when idle? like a dozen different angles". State: added to the car park plan as part 5 (idle cameras), not routed (his 23:02 hold; built on L when he says go).
+- 23:11 (D), his, continuing: "that cycle through" (the idle angles cycle, as part 5 has it).
