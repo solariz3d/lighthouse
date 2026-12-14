@@ -1,0 +1,17 @@
+{
+ "name": "Showroom Circuit",
+ "lengthM": 8595.6,
+ "words": 136,
+ "connector": [
+  "turn -0.0° 1 m",
+  "straight 0.0° 118 m",
+  "turn 0.0° 1 m"
+ ],
+ "maxG": 1.026147102375685,
+ "red": 0,
+ "unseen": [],
+ "yRange": [
+  -61.7,
+  36.5
+ ]
+}

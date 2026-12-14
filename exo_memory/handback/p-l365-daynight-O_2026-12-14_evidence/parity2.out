@@ -1,0 +1,24 @@
+heavy-run: note: this label mentions timing, but a label is not read for that: only --timing (hold({ timing: true }) from node) marks a timing session, so this run does not gate another seat's --status. A timing session also takes --exclusive (GATES.md). If it is not one, nothing to do; "(not a timing session)" is no longer needed.
+heavy-run: waiting on an exclusive hold by a2122153 pid 29124 (E L365 part 8: glide variant captures (headless, 8 clips, GPU, no timing), since 2026-12-14T08:34:07.453Z)
+heavy-run: waiting on 6fe15f0a pid 15060 (A L365 mesh read track A (CPU only, one process), since 2026-12-14T08:35:24.474Z) — it holds this tree
+heavy-run: waiting on 12fb81f6 pid 20908 (B L365 framing: cut sweep + headless stills at dawn/noon/dusk/night (no timing), since 2026-12-14T08:38:41.556Z) — it holds this tree
+heavy-run: waiting on 12fb81f6 pid 14292 (B L365 framing: 16-bearing sun sweep before/after the row-4 fix, stills (no timing), since 2026-12-14T08:45:04.747Z) — it holds this tree
+heavy-run: waiting on 12fb81f6 pid 14292 (B L365 framing: 16-bearing sun sweep before/after the row-4 fix, stills (no timing), since 2026-12-14T08:45:04.747Z) — it holds this tree
+heavy-run: waiting on 12fb81f6 pid 14292 (B L365 framing: 16-bearing sun sweep before/after the row-4 fix, stills (no timing), since 2026-12-14T08:45:04.747Z) — it holds this tree
+heavy-run: waiting on 12fb81f6 pid 14292 (B L365 framing: 16-bearing sun sweep before/after the row-4 fix, stills (no timing), since 2026-12-14T08:45:04.747Z) — it holds this tree
+heavy-run: waiting on 12fb81f6 pid 14600 (B L365 framing: stills at four hours after the row-4 fix (no timing), since 2026-12-14T08:49:07.358Z) — it holds this tree
+heavy-run: waiting on 12fb81f6 pid 14600 (B L365 framing: stills at four hours after the row-4 fix (no timing), since 2026-12-14T08:49:07.358Z) — it holds this tree
+heavy-run: waiting on 0845a868 pid 29076 (C L365 7a rim gloss: hub stills + hub GPU, before/after x3 (headless), since 2026-12-14T08:50:53.653Z) — it holds this tree
+heavy-run: waiting on 0845a868 pid 29076 (C L365 7a rim gloss: hub stills + hub GPU, before/after x3 (headless), since 2026-12-14T08:50:53.653Z) — it holds this tree
+heavy-run: waiting on 0845a868 pid 29076 (C L365 7a rim gloss: hub stills + hub GPU, before/after x3 (headless), since 2026-12-14T08:50:53.653Z) — it holds this tree
+heavy-run: waiting on 0845a868 pid 29076 (C L365 7a rim gloss: hub stills + hub GPU, before/after x3 (headless), since 2026-12-14T08:50:53.653Z) — it holds this tree
+heavy-run: waiting on 12fb81f6 pid 12336 (B L365 framing: row 4 room-fixed, tests + cut sweep + 16-bearing clearance + stills (no timing), since 2026-12-14T08:54:44.274Z) — it holds this tree
+heavy-run: waiting on 12fb81f6 pid 12336 (B L365 framing: row 4 room-fixed, tests + cut sweep + 16-bearing clearance + stills (no timing), since 2026-12-14T08:54:44.274Z) — it holds this tree
+heavy-run: waiting on 0845a868 pid 31112 (C L365 7a rim gloss + pale mast feet: hub stills + hub GPU, 3 trees x3 (headless), since 2026-12-14T08:57:20.324Z) — it holds this tree
+heavy-run: waiting on 0845a868 pid 31112 (C L365 7a rim gloss + pale mast feet: hub stills + hub GPU, 3 trees x3 (headless), since 2026-12-14T08:57:20.324Z) — it holds this tree
+heavy-run: waiting on 0845a868 pid 31112 (C L365 7a rim gloss + pale mast feet: hub stills + hub GPU, 3 trees x3 (headless), since 2026-12-14T08:57:20.324Z) — it holds this tree
+heavy-run: waiting on 0845a868 pid 31112 (C L365 7a rim gloss + pale mast feet: hub stills + hub GPU, 3 trees x3 (headless), since 2026-12-14T08:57:20.324Z) — it holds this tree
+heavy-run: waiting on 0845a868 pid 31112 (C L365 7a rim gloss + pale mast feet: hub stills + hub GPU, 3 trees x3 (headless), since 2026-12-14T08:57:20.324Z) — it holds this tree
+heavy-run: waiting on 0845a868 pid 31112 (C L365 7a rim gloss + pale mast feet: hub stills + hub GPU, 3 trees x3 (headless), since 2026-12-14T08:57:20.324Z) — it holds this tree
+heavy-run: waiting on a2122153 pid 28316 (E L365 7b: Paperclip v2 build + export to scratch (CPU), since 2026-12-14T09:03:21.880Z) — it holds this tree
+{"travel":{"x":0,"y":-0.37107481724138697,"z":0.9286029722164749},"vis":{"n":1638400,"diffByChannel":[0,0,0,0],"maxByChannel":[0,0,0,0],"first":-1},"pl":{"n":1245184,"diffByChannel":[0,0,0,0],"maxByChannel":[0,0,0,0],"first":-1},"bayPage":[0,0,0,0,0,0,0],"bayWorker":[0,0,0,0,0,0,0],"VIS_N":640,"PL_W":1216}
