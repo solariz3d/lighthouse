@@ -631,3 +631,11 @@ Open: the car's art is CC BY-NC-ND; whether a livery tool may ship a template ma
 
 **His 01:43 (12-14, L):** "SHOULDNT it in theory, be very easy for you to bang out real, and maybe even good tracks with our house made builder? I always thought it was gonna be good for me to make em manually and it is, but you can also access it as well"
 - Reading (librarian): yes. `src/export/fromwords.js` takes a document of words to a whole AC folder in code, or refuses it, and `src/doc/grammar.js` gives the next word from the corpus. 7b becomes three tracks built in code (technical 7.4-9.2 km, fast 19-24 km, the hub circuit); he picks by driving.
+
+**His words, 2026-12-14 02:17-02:20 (L), on C's four outside looks** (https://claude.ai/artifact/XdkYkCFLXKNs2roAingUQG):
+- "god im not sure it all looks decent"
+- "maybe i would have to take a deeper look at all"
+- "where can i see more of it first. is the high desert track and hub world done?"
+- "i think your right, use the high desert as the base, then slowly add more of the other elements on top of it"
+
+State: High desert is the base. C's pass 2 adds the other looks' pieces one at a time on top of it, drawn as silhouettes in haze, with each step shown so he can say where to stop.
