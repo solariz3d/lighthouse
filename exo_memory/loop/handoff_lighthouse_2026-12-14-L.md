@@ -1,0 +1,72 @@
+# Handoff, lighthouse, L to D, 2026-12-14 (chair, written ~07:30 L)
+
+His ruling at 7:23, word for word: "we can keep it for the handoff for desktop to do, i know i said i wouldnt work during the day at home on weekdays, but we need to get this done, so land everything except harmonia and push it all into the handoffs for D". He leaves L at 8:00.
+
+## D must apply
+1. **Pull lighthouse main.** P's L368 push carries the one-lap machine: core intake, fresh sessions, fanout, usage-median. The sha is in `handback/p-l368-land-P_2026-12-14.md`, in the push section.
+2. **Copy two hooks into `~/.claude/shell/hooks/`:** `consonance/hooks/reply-slot.js` and `consonance/hooks/sources-gate.js`, from 48d3e35d3, which is already live on L. A blocked reply now asks only for the corrected Sources line.
+3. **L368 goes live only when Consonance is rebuilt and the seats respawn.** On D, `"intake": "core"` is the default, so D's seats wake on their cores at D's next install. `"intake": "full"` in `~/.consonance.json` brings back today's behaviour.
+4. **On D, the wake gate's 44 KB read is paid once per lap.** The librarian now wakes fresh at each lap close. This was accepted in the plan (`loop/plan_one_lap_cores_sessions_2026-12-14.md:117`).
+
+## L368, one lap for the whole machine
+- Plan: `loop/plan_one_lap_cores_sessions_2026-12-14.md`. Its falsifier is at the end, registered before dispatch.
+- Pieces and hand-backs, all `handback/p-l368-*_2026-12-14.md`:
+
+| Piece | Seat | What |
+|---|---|---|
+| 1 | C | core intake |
+| 2 | O | fresh sessions |
+| 3 | B | fanout |
+| 7 | E | usage-median, with tonight's baselines |
+| 5 | A | builder core |
+| 5 | MAIN | chair core, 2c672ea47 |
+
+- **Landing:** P merged C, B, O and E in that order, with fixes (a) retire on B's Held arm, (b) one intake reader, (c) a portable path in `brief/core/main.md:88`. Its state, suite totals and pushed sha are in `handback/p-l368-land-P_2026-12-14.md`. Read that file; this line is not the state.
+- **The whole-machine test (plan, piece 6, steps 1-5) moves to D if L's restart doesn't run it before 8:00:**
+  1. Every seat opens on its core, with CLAUDE.md under 12 KB.
+  2. Each seat's first request is under 40k tokens, read from `usage-ledger.jsonl` (`tools/usage-median.js`).
+  3. One small real lap runs through `fanout`: `lap-row.js --holder fanout --to <two letters>`, two builders hand back, and the lander rings the librarian once.
+  4. A builder's hand-back retires it, and its next wake is fresh with the same letter.
+  5. `"intake": "full"` brings today back.
+  Then he looks.
+- **Check on D, inferred and not run:** P (the lander) never retires fresh, because its landing rings `call_librarian` and the retire fires only in `pane_call_chair_exec`. Harmonia fixes this; see below.
+
+## Harmonia, the lander's own seat (his name for it), built on branches, NOT landed
+Her pieces, from the librarian's "07:19" entry in `librarian/2026-12-14.laptop.md`:
+- a fixed-seat spawn in the `spawn_librarian` shape;
+- `brief/core/harmonia.md`;
+- a tab between LIB and the Third Place;
+- an ADDRESS_TABLE row for `call_librarian`, which moves the len-4 test to 5 on purpose;
+- the retire marker at lap close.
+
+| Branch | Seat | Base | State |
+|---|---|---|---|
+| o-harmonia | O: spawn, HARMONIA_SID, the core intake path, the lap-close retire | o-l368-fresh 42fa114a5 | see `handback/p-harmonia-spawn-O_2026-12-14.md` |
+| b-harmonia | B: address row, holder readers, the UI tab | b-l368-fanout 2a0586725 | see `handback/p-harmonia-address-B_2026-12-14.md` |
+| a-harmonia | A: `consonance/src-tauri/brief/core/harmonia.md` (it needs a tauri.conf.json resource line) | main | see `handback/p-harmonia-core-A_2026-12-14.md` |
+
+- Each was committed by 7:45, finished or not, and P pushed them with its L368 push. Each hand-back says what is done and what isn't.
+- **On D:**
+  1. Rebase each onto main after L368.
+  2. Finish them.
+  3. Land them in the order O, B, A through the lander.
+  4. Once Harmonia lands, she is the lander and the only seat that pushes.
+- **The seam:** O defines the seat name "harmonia" and `HARMONIA_SID`; B uses exactly those.
+
+## Next-lap queue (the librarian gives the pieces; the chair routes)
+1. **The shared-core dedupe.**
+2. **The fixed-seat live retire.**
+3. **The pill count.**
+4. **The fresh mark.**
+5. **The GATES.md chained pre-run line.**
+6. **The hub in `--wait-game`.**
+
+## T-180 (parked; his 04:55, "put all effort into converting consonance")
+- **L365 closed:** builder origin/main 908bf51, the L installed exe 3D499D5E…3736. His 06:3x: "the hitch is mostly fixed and acceptable".
+- **Queued for the next T-180 lap:**
+  - the Type A and Fumee axle that steers with the wheel and sticks out (brief, d30fa45bb);
+  - the PATCHES.md dual digest (LF blob f992404f…, CRLF checkout 05e18fa7…);
+  - the "no water" red;
+  - the two frame rows that fail under load;
+  - the late-frame run on about 1 in 6 first visits, cause unnamed.
+- **The corporate factory hub style:** research only, mood only. No build until Consonance is solid.
