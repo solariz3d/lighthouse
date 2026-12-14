@@ -94,6 +94,12 @@ function tempEnv(dir) { return { TEMP: dir, TMP: dir, TMPDIR: dir }; }
 // keep and hold are the seat's to add to (keepPath, hold, or by hand). A FOLDER WITH A HOLD IS SKIPPED BY EVERY TOOL THAT REMOVES: janitor.js
 // asks holdOf() before it plans a removal and again at the act; leftovers.js lists a held folder as held, not as a stray.
 //
+// ONLY THE EXACT NAME LAP.json IS A LAP FILE (L369, D715). On a case-insensitive disk (Windows) a file named lap.json, in any other case, answers
+// to the name LAP.json: a tracked picture-data lap.json in the lighthouse made the delete gate refuse every worktree that checks it out
+// (handback/p-harmonia-core-A_2026-12-14.md:65-69). readLap lists the folder whenever something answers to the name and counts the file only
+// under its exact name; a lap.json in another case is no lap file (state none, and holds nothing), and no writer replaces it. The NAME decides,
+// not a marker field inside: a damaged LAP.json has no readable marker and must still hold, and the writers only ever write the exact name.
+//
 // holdOf(p) answers for p itself, for everything below a held folder (a LAP.json above p), and for a folder that holds a held folder anywhere
 // inside it (a LAP.json below p, found without following links). It FAILS CLOSED: a LAP.json that is not valid, a hold with no reason, a folder
 // inside that cannot be read, or a tree too big to finish, all count as held, with the reason said. A folder with no LAP.json at all (every folder
@@ -125,14 +131,26 @@ function lapProblem(j) {
   return null;
 }
 
-/** { state: 'none' } when the folder has no LAP.json; { state: 'ok', record }; { state: 'invalid', why }. */
+/** The entry in dir that answers to LAP.json in another case (lap.json), or null; '' when dir has the exact name. Throws when dir cannot be listed. */
+function otherCaseLap(dir) {
+  const names = fs.readdirSync(dir);
+  if (names.includes(LAP_FILE)) return '';
+  return names.find((n) => n.toLowerCase() === LAP_FILE.toLowerCase()) || null;
+}
+
+/** { state: 'none' } when the folder has no LAP.json (a lap.json in another case is none, named as `other`); { state: 'ok', record };
+ *  { state: 'invalid', why }. */
 function readLap(dir) {
   const file = path.join(dir, LAP_FILE);
-  let text;
+  let text, readErr = null;
   try { text = fs.readFileSync(file, 'utf8'); } catch (e) {
     if (e.code === 'ENOENT') return { state: 'none', file };
-    return { state: 'invalid', file, why: 'cannot be read (' + (e.code || e.message) + ')' };
+    readErr = e;
   }
+  // L369: something answers to the name; only the exact name counts. A folder that cannot be listed fails closed, as an unreadable file does.
+  let other; try { other = otherCaseLap(dir); } catch (e) { return { state: 'invalid', file, why: 'its folder cannot be listed (' + (e.code || e.message) + ')' }; }
+  if (other !== '') return { state: 'none', file, other: other || null };
+  if (readErr) return { state: 'invalid', file, why: 'cannot be read (' + (readErr.code || readErr.message) + ')' };
   let j; try { j = JSON.parse(text.replace(/^\uFEFF/, '')); } catch (_) { return { state: 'invalid', file, why: 'not JSON' }; }
   const bad = lapProblem(j);
   return bad ? { state: 'invalid', file, why: bad } : { state: 'ok', file, record: j };
@@ -155,8 +173,11 @@ function withLapLock(dir, fn) {
   try { fs.closeSync(fd); return fn(); } finally { fs.rmSync(lock, { force: true }); }
 }
 
-/** Replace LAP.json whole: a temporary file beside it, renamed over it. */
+/** Replace LAP.json whole: a temporary file beside it, renamed over it. Never over a lap.json in another case (L369): on Windows the rename
+ *  would replace that file, someone else's data, so it refuses and writes nothing. */
 function writeLapFile(dir, record) {
+  const other = otherCaseLap(dir);
+  if (other) throw new Error('scratch: ' + dir + ' holds a file named ' + other + ', which is not a ' + LAP_FILE + ' (only the exact name is); writing ' + LAP_FILE + ' would replace it, so nothing was written');
   const file = path.join(dir, LAP_FILE), tmp = file + '.' + process.pid + '.' + Math.random().toString(36).slice(2, 8) + '.tmp';
   fs.writeFileSync(tmp, JSON.stringify(record, null, 1) + '\n', { flag: 'wx' });
   try { fs.renameSync(tmp, file); } catch (e) { fs.rmSync(tmp, { force: true }); throw e; }

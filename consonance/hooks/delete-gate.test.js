@@ -201,6 +201,19 @@ test('pass (L363): a lap with no hold, and a held folder\'s unheld SIBLING, are 
   assert.equal(denied.length, 1); assert.equal(denied[0].holds[0].why, 'kept'); assert.equal(denied[0].holds[0].target, t.deep);
 });
 
+test('pass (L369): a worktree holding picture data named lap.json (not a LAP.json) is removed as before; a real bad LAP.json beside it still refuses', () => {
+  const t = lapTree(), data = tmp('dgd-');
+  const ev = path.join(t.root, 'wt', 'exo_memory', 'handback', 'p-x_evidence'); fs.mkdirSync(ev, { recursive: true });
+  fs.writeFileSync(path.join(ev, 'lap.json'), '{\n  "lead": "two moments from a drive",\n  "frames": []\n}\n');
+  for (const [c, tool] of [[`git worktree remove "${path.join(t.root, 'wt')}"`, 'Bash'], [`Remove-Item -Recurse -Force "${path.join(t.root, 'wt')}"`, 'PowerShell']]) {
+    const r = runHook(cmd(c, t.root, tool), data);
+    assert.equal(r.out, '', c + '\n' + r.out);
+  }
+  fs.writeFileSync(path.join(t.deep, 'LAP.json'), JSON.stringify({ schema: 1, hold: 'yes' }));
+  const r = runHook(cmd(`rm -rf "${t.lap}"`, t.root), data);
+  assert.equal(r.deny, true, r.out); assert.match(r.reason, /hold is not a list/);
+});
+
 test('L363: a hold walk past its limit is UNFINISHED, allowed and recorded as such, as G2\'s own walk is (the gate fails open on its own limits)', () => {
   const t = lapTree();
   for (let i = 0; i < 6; i++) fs.mkdirSync(path.join(t.lap, 'd' + i));
