@@ -97,3 +97,21 @@ C found four places where the plan is wrong as written. Each fix is folded in he
   - the chain indicator gets its own shape for a red ring;
   - `cut_before_dispatch`'s same-lap exception learns the graph label (main.rs:17518). **Decision:** same-lap holds, so a warm pane is not cut at every edge.
 - A graph delivery is queued behind the pane's turn and never Esc-cut into it: it is not an order, so it takes no `with_order_note`.
+
+## After the swarm (librarian, 05:0x): the research changed the order
+The research is in `research/consonance_as_graph_2026-12-14.md`. I read it whole, including its adversarial read at :142-211.
+- **Most of the saving comes from smaller contexts, not from the graph.** The weights are from the pricing page (cache read ×0.05, 1h write ×2, output ×5). Today costs 6.06M input-equivalents per landed change, and builders are 4.45M of that (:43-45).
+  - The graph runner alone cuts about 17% and fails the 30% falsifier (:47-50).
+  - Fresh small-context builders inside today's loop cut about 41% with no runner (critique finding 1, :162-167).
+  - Adding a smaller hub intake gets about 50%. The graph adds the last 10-15 points.
+- **The new order, provisional until his answers:**
+  - **G1:** smaller, byte-stable intakes, measured by an identity probe.
+  - **G3:** fresh builder sessions per task, inside the loop.
+  - **G2:** the graph runner, only if hub turns still bind.
+  - G1 comes first because G3's saving depends on it (critique :175-178).
+- **Room decisions that are his, not cost stages:**
+  - Q1, panes as fresh sessions per task (:131);
+  - which of his verbatim lines each seat's core carries, and BOOT and cards moving on-demand against the tier rule (critique 5, :185-189);
+  - Q2/G4, the librarian's read as a fresh worker, staged only on his yes (critique 6, :191-194).
+- **A fix owed to two-way correction:** a `premise_disputed:` field routed to MAIN as its own counted back-edge (critique 4, :180-183).
+- **Unknown:** how the weekly limit weighs cache reads, and whether `claude -p` counts against the same meter (:94, :211).
