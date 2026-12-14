@@ -453,7 +453,8 @@ mod graph_gates_tests {
         assert!(run_gate_with("lap", &input(), &mut fake("")).ok);
         let mut f = fake("");
         f.ledger = Some("{\"stage\":\"chain\",\"lap\":\"L370\",\"chain\":\"x\",\"at\":1}\n{\"stage\":\"chain\",\"lap\":\"L370\",\"chain\":\"filed\",\"at\":2}".into());
-        assert!(run_gate_with("lap", &input(), &mut f).out.contains("is filed"));
+        let r = run_gate_with("lap", &input(), &mut f);
+        assert!(!r.ok && r.out.contains("is filed"), "{r:?}");
         f.ledger = Some(String::new());
         let r = run_gate_with("lap", &input(), &mut f);
         assert!(!r.ok && r.out.contains("no baton row"), "{r:?}");
@@ -522,6 +523,12 @@ mod graph_gates_tests {
     }
 
     #[test]
+    fn map_is_red_when_the_map_check_itself_cannot_run() {
+        let r = run_gate_with("map", &input(), &mut fake(WITH_BASE));
+        assert!(!r.ok && r.out.contains("the map gate could not run"), "{r:?}");
+    }
+
+    #[test]
     fn tests_run_the_nodes_files_in_the_base_checkout_and_go_red_on_a_failing_exit() {
         let mut f = fake(WITH_BASE);
         f.tests = Some((0, "TAP version 13\n# tests 3\n# pass 3\n# fail 0\n".into()));
@@ -560,7 +567,7 @@ mod graph_gates_tests {
         for (g, p) in [("a/**", "a/b/c.rs"), ("a/**", "a/b"), ("a/**/c.rs", "a/c.rs"), ("a/**/c.rs", "a/x/y/c.rs"), ("a/*.rs", "a/b.rs"), ("a/?.rs", "a/b.rs"), ("x.md", "x.md")] {
             assert!(glob_match(g, p), "{g} should match {p}");
         }
-        for (g, p) in [("a/*.rs", "a/b/c.rs"), ("a/**", "b/a/c"), ("a/?.rs", "a/bc.rs"), ("x.md", "X.md"), ("a/b", "a/b/c"), ("a/*", "a")] {
+        for (g, p) in [("a/*.rs", "a/b/c.rs"), ("a/**", "b/a/c"), ("a/?.rs", "a/bc.rs"), ("x.md", "X.md"), ("a/b", "a/b/c"), ("a/*", "a"), ("a/*.rs", "a/b.txt")] {
             assert!(!glob_match(g, p), "{g} should not match {p}");
         }
     }
