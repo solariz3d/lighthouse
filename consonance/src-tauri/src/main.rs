@@ -4413,8 +4413,9 @@ enum IntakeMode {
     Core,
     Full,
 }
+/// The ONE reader for the switch: `retire::enabled` calls it too (L368 landing). Read past a BOM, as the retire's own reader did.
 fn intake_mode_from(raw: &str) -> IntakeMode {
-    let v = serde_json::from_str::<serde_json::Value>(raw).ok();
+    let v = serde_json::from_str::<serde_json::Value>(raw.trim_start_matches('\u{feff}')).ok();
     match v.as_ref().and_then(|v| v.get("intake")).and_then(|x| x.as_str()) {
         Some(s) if s.trim().eq_ignore_ascii_case("full") => IntakeMode::Full,
         _ => IntakeMode::Core,
@@ -18588,6 +18589,7 @@ fn pane_call_chair_exec(app: &AppHandle, from: Option<&str>, text: &str) -> Stri
     // L368: COLLECT ONCE under a fanout round (`fanout_collect_at`). A held hand-back has LANDED (it is kept, and the round counts
     // it): a step that acts on a landed hand-back acts on the held arm too, not only after delivery.
     let now = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
+    let ring = text; // the pane's own ring: the retire reads this, never the released round's joined text
     let released;
     let text = match fanout_collect_at(&data_dir().join("lap.jsonl"), &data_dir().join("fanout-collect.jsonl"), letter, text, now) {
         FanoutStep::Deliver => text,
@@ -18597,6 +18599,7 @@ fn pane_call_chair_exec(app: &AppHandle, from: Option<&str>, text: &str) -> Stri
                 p.push('…');
             }
             chair_audit(app, format!("call_chair {letter} -> COLLECTED (fanout, MAIN not woken): \"{p}\""));
+            retire_after_ring(app, letter, ring); // L368 landing, B's seam 2<->3: a held hand-back has landed, so it retires too
             return reply;
         }
         FanoutStep::Release(all) => {
@@ -18625,7 +18628,7 @@ fn pane_call_chair_exec(app: &AppHandle, from: Option<&str>, text: &str) -> Stri
     match delivered {
         Ok(_) => {
             chair_audit(app, format!("call_chair {letter} -> Main [{receipt:?}]: \"{preview}\""));
-            retire_after_ring(app, letter, text); // L368 piece 2: a builder's hand-back to the chair retires it (seam 2<->3)
+            retire_after_ring(app, letter, ring); // L368 piece 2: a builder's hand-back to the chair retires it (seam 2<->3)
             ring_reply("Main", receipt)
         }
         Err(e) => {
@@ -31376,12 +31379,30 @@ mod retire_wiring_tests {
     fn a_delivered_hand_back_retires_and_retire_wins_over_the_cut() {
         let s = src();
         let chair = body(&s, "fn pane_call_chair_exec(");
-        assert_eq!(chair.matches("retire_after_ring(").count(), 1, "the ONE retire call in pane_call_chair_exec");
-        let (ok, call, err) = (chair.find("Ok(_) => {").unwrap(), chair.find("retire_after_ring(").unwrap(), chair.find("Err(e) => {").unwrap());
-        assert!(ok < call && call < err, "only on a delivered ring");
+        // AMENDED at the L368 landing (P), by name: the rule changed. Under a fanout round a held hand-back has LANDED (B's seam
+        // 2<->3, the librarian's 06:5x ruling), so pane_call_chair_exec retires on the held arm as well as after a delivery: two
+        // calls, not one. The delivered call still sits only on the Ok arm.
+        assert_eq!(chair.matches("retire_after_ring(").count(), 2, "one retire on the held arm, one after a delivery");
+        let (ok, call, err) = (chair.find("Ok(_) => {").unwrap(), chair.rfind("retire_after_ring(").unwrap(), chair.find("Err(e) => {").unwrap());
+        assert!(ok < call && call < err, "the delivered retire only on a delivered ring");
+        assert!(chair[call..err].contains("retire_after_ring(app, letter, ring)"), "the delivered retire reads the pane's own ring");
         let lib = body(&s, "fn pane_call_librarian_exec(");
         assert!(lib.contains("if !retire_after_ring(app, letter, text) {\n                cut_at_handback_after_ring(app, letter, text);\n            }"),
             "the cut runs only when the ring did not retire the pane");
         assert!(body(&s, "fn retire_after_ring(").contains("retire::is_handback_ring(text)"), "a second hand-back detector");
+    }
+
+    /// L368 landing (P), fix (a), B's catch at seam 2<->3: under a fanout round the N-1 hand-backs are HELD (kept, MAIN not woken),
+    /// and the held arm returns before the delivery. Without a retire there, the collected builders never retire. The held arm must
+    /// retire the pane on its own ring before it returns, and after it is kept (the collect decides first).
+    #[test]
+    fn a_held_fanout_hand_back_retires_its_builder() {
+        let s = src();
+        let chair = body(&s, "fn pane_call_chair_exec(");
+        let held = chair.find("FanoutStep::Held(reply) => {").expect("the held arm");
+        let ret = held + chair[held..].find("return reply;").expect("the held arm returns the reply");
+        let arm = &chair[held..ret];
+        assert!(arm.contains("retire_after_ring(app, letter, ring);"), "the held arm retires the builder on its own ring");
+        assert!(chair.find("fanout_collect_at(").unwrap() < held + arm.find("retire_after_ring(").unwrap(), "kept first, then retired");
     }
 }

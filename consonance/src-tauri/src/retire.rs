@@ -36,10 +36,11 @@ pub fn unmark(data: &Path, pane: &str) {
 }
 
 /// Is the retire on? Off only when the config says `"intake": "full"`. An unreadable or absent config is the default (`core`), on.
+/// ONE reader for the switch (L368 landing): the cores' own `crate::intake_mode_from` (trimmed, case-blind, past a BOM), so the
+/// retire and the cores can never read one config two ways.
 pub fn enabled(raw_config: Option<&str>) -> bool {
     let Some(raw) = raw_config else { return true };
-    let Ok(v) = serde_json::from_str::<serde_json::Value>(raw.trim_start_matches('\u{feff}')) else { return true };
-    v.get("intake").and_then(|x| x.as_str()).map(str::trim) != Some("full")
+    crate::intake_mode_from(raw) != crate::IntakeMode::Full
 }
 
 /// A ring is a hand-back by the same rule the L218 cut uses for `call_librarian` (`cut_at_handback::at_ring`): one detector, not two.
@@ -145,6 +146,21 @@ mod tests {
         assert!(enabled(Some("{}")));
         assert!(enabled(Some("not json")));
         assert!(enabled(None));
+    }
+
+    /// L368 landing (P), the seam C named: ONE reader for the switch. The cores read `"intake"` trimmed and case-blind
+    /// (`crate::intake_mode_from`), so " Full " and "FULL" turn the cores off; the retire must turn off on the same values, or the
+    /// seats wake on today's bytes with the retire still on.
+    #[test]
+    fn the_retire_reads_the_switch_by_the_cores_own_rule() {
+        for raw in [r#"{"intake": " Full "}"#, r#"{"intake": "FULL"}"#, "\u{feff}{\"intake\": \"full\"}"] {
+            assert_eq!(crate::intake_mode_from(raw), crate::IntakeMode::Full, "{raw:?}: the cores read the kill switch");
+            assert!(!enabled(Some(raw)), "{raw:?}: the retire is off on the same value");
+        }
+        for raw in [r#"{"intake": "fulll"}"#, r#"{"intake": 1}"#, "{}", "not json"] {
+            assert_eq!(crate::intake_mode_from(raw), crate::IntakeMode::Core, "{raw:?}");
+            assert!(enabled(Some(raw)), "{raw:?}: not the switch, so the retire is on");
+        }
     }
 
     #[test]
