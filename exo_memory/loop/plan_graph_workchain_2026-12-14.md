@@ -68,3 +68,30 @@ The baseline is L365's 10 builder merges. My rough weighting, inferred with read
 ## Open
 - His yes after S1's picture.
 - Which lap runs first in S3.
+
+## Amended after C's read (`handback/p-graph-read-C_2026-12-14.md`, ce0c90ac2), librarian 04:5x
+C found four places where the plan is wrong as written. Each fix is folded in here:
+- **(a) The graph file is a second address table that panes can write** (C §1).
+  - MAIN registers the graph with a chair-only, token-gated verb that records its digest (`digest_gate_at`, mcp.rs:3431).
+  - `hand_on` refuses a graph whose digest changed or whose lap is not open.
+  - A PreToolUse deny on `graph_*.json` writes is a second belt.
+  - A gate is a NAME from a fixed list compiled or checked in, never a free command string. Anything heavier than a file read runs through `heavy-run.js --run --priority belownormal`.
+- **(b) The ADDRESS_TABLE stays as it is.** `hand_on` gets its own guard and tests, as the one verb whose destination comes from a registered file (C's second option; the table's tests at main.rs:24232-24237 keep their meaning).
+- **(c) The edge gates are:**
+  - the digest gate;
+  - the map gate;
+  - the lap gate as a precondition;
+  - the private-folder refusal;
+  - a new scope gate (`git diff --name-only BASE..HEAD` against each node's allow-list);
+  - node test commands.
+  - Not gate.rs, which is a human-click queue, and not trailer.rs.
+  - The seeded wrong figure is caught only by a node's own test command, so S3 measures E's commands.
+- **(d) A red gate moves the baton.** On red, the app appends the lap-row row that hands the holder to the chair (`--by panes`) after its ring to MAIN lands, and lap-row's `deliveryStation` learns the graph row shapes (lap-row.js:886-918). Otherwise MAIN's replan is refused (mcp.rs:583).
+- **The fixes S2 owes besides `hand_on` itself:**
+  - `latest_packet` accepts `[graph:` (main.rs:3629);
+  - `hand_on` calls `cut_at_handback_after_ring` (today only main.rs:18166 does);
+  - a graph edge gets its own counted row shape;
+  - `boundary-check.js` counts `[graph:` (boundary-check.js:99);
+  - the chain indicator gets its own shape for a red ring;
+  - `cut_before_dispatch`'s same-lap exception learns the graph label (main.rs:17518). **Decision:** same-lap holds, so a warm pane is not cut at every edge.
+- A graph delivery is queued behind the pane's turn and never Esc-cut into it: it is not an order, so it takes no `with_order_note`.
