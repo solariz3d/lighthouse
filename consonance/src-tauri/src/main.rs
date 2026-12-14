@@ -26,6 +26,7 @@ mod cochlea;   // audio as relationships: ratios, not frequencies. Pure maths, n
 mod listen;
 mod capture_audio;
 mod cochlea_service;  // threads, the ledger, and the refusal to run near an anti-cheat  // WASAPI process loopback: the untestable half, isolated on purpose    // choosing what to listen to: per-process, so a call is never delivered
+mod graph_register;  // L370 piece 1: the graph file's strict schema and its registration behind register_graph (E)
 mod lap_holders;  // whose turn it is when MORE THAN ONE lap is open — the guard's pure half (A, L040)
 mod seat_alias;  // what a person TYPES -> what PaneNames INDEXES; the 58 measured 'Main' failures (E, L040)
 mod nowplaying;  // what is actually playing, from Windows' own media session — so the title is read, not inferred

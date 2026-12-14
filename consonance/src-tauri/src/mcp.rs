@@ -456,6 +456,15 @@ pub struct ChairStatusArgs {
     token: String,
 }
 
+/// L370 piece 1: `register_graph`'s one argument besides the token.
+#[derive(serde::Deserialize, schemars::JsonSchema)]
+pub struct RegisterGraphArgs {
+    /// the chair token (read from .chair-token in the Main instance directory)
+    token: String,
+    /// the graph file, repo-relative: exo_memory/loop/graph_<lap>.json
+    path: String,
+}
+
 #[derive(serde::Deserialize, schemars::JsonSchema)]
 pub struct RaisePullArgs {
     /// who you want to engage, if any: a committee letter (A, B, C…), a raw pane id, or a
@@ -705,6 +714,24 @@ impl ConsonanceMcp {
             ts: now_ms(),
             ts_source: crate::TsSource::Push,
         });
+    }
+
+    /// L370: register_graph's board line, on its own pane name, for a registration and a refusal alike. A reason that names the private
+    /// folder is not echoed (D476's rule for the board). Returns what the chair is told.
+    fn graph_audit(&self, out: Result<String, String>) -> String {
+        let (board, reply) = match out {
+            Ok(line) => (line.clone(), line),
+            Err(why) if points_into_private(&why) => ("register_graph REFUSED (its reason names the private folder, not echoed)".to_string(), format!("refused: {why}")),
+            Err(why) => (format!("register_graph REFUSED: {why}"), format!("refused: {why}")),
+        };
+        board_push(&self.board, BoardEntry {
+            pane: "graph".to_string(),
+            role: "committee".to_string(),
+            text: board,
+            ts: now_ms(),
+            ts_source: crate::TsSource::Push,
+        });
+        reply
     }
 
     fn trailer_audit(&self, text: String) {
@@ -1237,6 +1264,20 @@ impl ConsonanceMcp {
         let (tx, rx) = tokio::sync::oneshot::channel();
         let out = self.send_chair(ChairCmd::Status { reply: tx }, rx).await;
         Ok(CallToolResult::success(vec![Content::text(out)]))
+    }
+
+    #[tool(description = "CHAIR VERB (token-gated, Main orchestrator only): register a lap's graph, exo_memory/loop/graph_<lap>.json (L370). The file is validated against the graph schema (unknown keys, unknown gate names and command-shaped test entries are refused), the lap must be open in the ledger, and the file's git-blob is recorded; hand_on refuses a graph whose file has changed since. Every registration and every refusal is audited to the board.")]
+    async fn register_graph(
+        &self,
+        Parameters(RegisterGraphArgs { token, path }): Parameters<RegisterGraphArgs>,
+    ) -> Result<CallToolResult, McpError> {
+        if !self.auth_chair(&token, "register_graph") {
+            return Ok(CallToolResult::success(vec![Content::text("refused: bad chair token (the attempt was posted to the board)")]));
+        }
+        let out = tokio::task::spawn_blocking(move || crate::graph_register::register_graph_here(&path, now_ms()))
+            .await
+            .unwrap_or_else(|e| Err(format!("the registration could not run ({e})")));
+        Ok(CallToolResult::success(vec![Content::text(self.graph_audit(out))]))
     }
 
     #[tool(description = "Raise your hand to the committee chair: signal that another instance's thread is novel / wrong / interesting and you want to engage. This NEVER acts — it only enqueues a request the human chair decides on. ONE EXCEPTION, gated by the MOUNT and not by anything you can pass: a pull raised from the LIBRARIAN's seat AT THE ORCHESTRATOR delivers without a click, because that is the librarian's return leg and not a hand raised for attention (the `from` field is yours to compose and buys nothing). A librarian pull at any other target, and every pull from every other seat, still waits for the human — that is the design, and the human deciding it is the point.")]
@@ -2224,9 +2265,9 @@ enum SealVerdict {
 }
 
 #[derive(Debug, Clone)]
-struct GitOut {
-    code: i32,
-    stdout: String,
+pub(crate) struct GitOut {
+    pub(crate) code: i32,
+    pub(crate) stdout: String,
 }
 
 /// Every ```seal block in a row file, validated before use: a missing, empty, duplicated or unknown field
@@ -2757,7 +2798,7 @@ fn run_bounded(program: &str, args: &[&str], cwd: Option<&std::path::Path>, limi
 }
 
 /// The real git runner for one checkout: `git -C <repo> …`, the fetch bounded longer than the rest.
-fn run_git_for_seal(repo: &std::path::Path, args: &[&str]) -> Result<GitOut, String> {
+pub(crate) fn run_git_for_seal(repo: &std::path::Path, args: &[&str]) -> Result<GitOut, String> {
     let limit = if args.first() == Some(&"fetch") { SEAL_FETCH_LIMIT } else { SEAL_GIT_LIMIT };
     let repo_s = repo.to_string_lossy().into_owned();
     let mut full: Vec<&str> = vec!["-C", repo_s.as_str()];
@@ -5197,5 +5238,59 @@ mod d476_review_c_tests {
         let arm = &arm[..arm.find("return Ok(").expect("the arm returns")];
         assert!(!arm.contains("refused_digest_row(&who, &text)") || arm.contains("third_place"),
             "the digest refusal posts the Third Place's words to the shared board: the arm has no Third Place branch");
+    }
+}
+
+// L370 piece 1 (pane E): the chair's `register_graph` verb. The registration itself is `graph.rs` (`register_at`, tested there against a
+// real git checkout); these rows test the verb's own lines: the token gate, its place in the tool list, and its board line.
+#[cfg(test)]
+mod register_graph_tests {
+    use super::*;
+
+    fn server(identity: Option<&str>) -> ConsonanceMcp {
+        let (p, _) = tokio::sync::mpsc::unbounded_channel();
+        let (c, _) = tokio::sync::mpsc::unbounded_channel();
+        ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), identity.map(|s| s.to_string()),
+            Arc::new(std::sync::atomic::AtomicBool::new(false)))
+    }
+    fn text_of(r: CallToolResult) -> String {
+        r.content.iter().filter_map(|c| c.as_text().map(|t| t.text.clone())).collect::<Vec<_>>().join("\n")
+    }
+    fn board_texts(s: &ConsonanceMcp) -> Vec<String> {
+        s.board.lock().unwrap().iter().map(|e| format!("{}|{}", e.pane, e.text)).collect()
+    }
+
+    #[test]
+    fn a_wrong_token_is_refused_before_anything_is_read_and_the_refusal_is_on_the_board() {
+        let s = server(Some("E"));
+        let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+        let out = rt
+            .block_on(s.register_graph(Parameters(RegisterGraphArgs { token: "not-the-token".into(), path: "exo_memory/loop/graph_L370.json".into() })))
+            .unwrap();
+        assert!(text_of(out).starts_with("refused: bad chair token"), "a wrong token was not refused");
+        let b = board_texts(&s);
+        assert!(b.iter().any(|t| t.contains("register_graph REFUSED")), "{b:?}");
+        assert!(!b.iter().any(|t| t.starts_with("graph|")), "the verb went past its token gate: {b:?}");
+    }
+
+    #[test]
+    fn the_chairs_server_carries_register_graph_and_the_third_places_does_not() {
+        let names = |s: &ConsonanceMcp| s.tool_router.list_all().into_iter().map(|t| t.name.to_string()).collect::<Vec<_>>();
+        assert!(names(&server(Some("E"))).contains(&"register_graph".to_string()));
+        assert!(!names(&server(Some(THIRD_PLACE_MOUNT))).contains(&"register_graph".to_string()));
+    }
+
+    #[test]
+    fn the_board_line_carries_a_registration_and_a_refusal_but_never_a_private_path() {
+        let s = server(Some("E"));
+        assert_eq!(s.graph_audit(Ok("register_graph: L370 ok".into())), "register_graph: L370 ok");
+        assert_eq!(s.graph_audit(Err("lap L370 is filed, not open".into())), "refused: lap L370 is filed, not open");
+        let r = s.graph_audit(Err("node \"n1\"'s packet \"consonance/private/x.md\" points into the private folder".into()));
+        assert!(r.starts_with("refused: ") && r.contains("private folder"), "the chair is told the whole reason: {r}");
+        let b = board_texts(&s);
+        assert_eq!(b.len(), 3, "{b:?}");
+        assert_eq!(b[0], "graph|register_graph: L370 ok");
+        assert_eq!(b[1], "graph|register_graph REFUSED: lap L370 is filed, not open");
+        assert!(b[2].starts_with("graph|register_graph REFUSED") && !b[2].contains("consonance/private"), "{}", b[2]);
     }
 }
