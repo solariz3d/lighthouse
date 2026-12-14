@@ -29,3 +29,13 @@
 **Not in this plan, offered to him (the librarian's grafts, his veto):** the Heliostat's mirror aiming the low sun at the chosen car, and more haze. Proposed after he has seen the port.
 
 **Falsifier:** wrong if, after the landing, he opens the hub and the car park reads worse in motion than in the stills (crawl, stutter on the glide), or if the load is longer than the Showroom's today.
+
+## Part 5, added at his 23:11: idle cameras
+
+**His words:** "i love it, i wonder, could there be like, TEST DRIVE UNLIMITED camera angles that take over and show the whole car park when idle? like a dozen different angles". (The mechanic, an idle attract camera in a dealership, not that game's shots or look.)
+
+| Part | Pane | What | Done when |
+|---|---|---|---|
+| 5. Idle cameras | A (it holds the hub camera's glide and the chase view) | after an idle time with no input, the camera hands over to about 12 authored shots of the car park, each 6-8 s of slow eased motion, cut or crossfaded: e.g. a dolly along the parapet fins with the city behind; low across the deck to the chosen car; a crane up the helical ramp; a shaft shot through the columns at the low sun; down through the ramp's hole; a slow orbit on the car's flank; outside looking in between the fins. Any input glides the camera back to the hub view. The shots stay on the chosen car's bay or show the whole floor, never an empty corner. | a 60-90 s clip of the loop; the idle time and the shot list in one table he can edit; a GPU row on the widest shot (more of the room, and its 117k leaves, in view) |
+
+TIER: check it. Lands with or after part 1, since the shots are framed on the ported room.
