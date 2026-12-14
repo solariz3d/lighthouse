@@ -1,0 +1,2 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+gc_helio time {"pieces":{"instanced28":1,"instanced37":1,"instanced4566":1,"instanced8858":1,"instanced11880":1,"instanced38575":1},"canvas":[2538,1333],"sets":{"none":{"n":1154,"gpu":{"mean":1.022,"p50":1.019,"p95":1.064},"scene":{"mean":0.806,"p50":0.804,"p95":0.848},"feedback":{"mean":0},"output":{"mean":0.048},"cpu":{"tick":0,"encode":0.7,"wait":3.5},"wall":{"p50":4.4,"p95":6.1,"mean":4.498}}},"puffs":null,"errors":1}

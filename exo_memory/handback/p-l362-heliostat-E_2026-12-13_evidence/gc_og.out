@@ -1,0 +1,2 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+gc_og time {"pieces":{},"canvas":[2538,1333],"sets":{"none":{"n":1209,"gpu":{"mean":0.756,"p50":0.755,"p95":0.789},"scene":{"mean":0.526,"p50":0.527,"p95":0.56},"feedback":{"mean":0},"output":{"mean":0.05},"cpu":{"tick":0,"encode":0.6,"wait":3.5},"wall":{"p50":4.1,"p95":5.8,"mean":4.302}}},"puffs":null,"errors":1}

@@ -1,0 +1,3 @@
+queue clear 03:43:03
+gc_og exit 0 03:47:27 abort:  | ces":{},"canvas":[2538,1333],"sets":{"none":{"n":1209,"gpu":{"mean":0.756,"p50":0.755,"p95":0.789},"scene":{"mean":0.526,"p50":0.527,"p95":0.56},"feedback":{"mean":0},"output":{"mean":0.05},"cpu":{"tick":0,"encode":0.6,"wait":3.5},"wall":{"p50":4.1,"p95":5.8,"mean":4.302}}},"puffs":null,"errors":1} 
+gc_helio exit 0 03:47:54 abort:  | 5":1},"canvas":[2538,1333],"sets":{"none":{"n":1154,"gpu":{"mean":1.022,"p50":1.019,"p95":1.064},"scene":{"mean":0.806,"p50":0.804,"p95":0.848},"feedback":{"mean":0},"output":{"mean":0.048},"cpu":{"tick":0,"encode":0.7,"wait":3.5},"wall":{"p50":4.4,"p95":6.1,"mean":4.498}}},"puffs":null,"errors":1} 

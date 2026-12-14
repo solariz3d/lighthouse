@@ -1,0 +1,8 @@
+92c92
+<       const rec = r.S[r.at()], mir = rec && rec.mir;
+---
+>       const rec = r && r.S ? r.S[r.at()] : null, mir = rec && rec.mir;   /* E L362 heliostat: og and the Heliostat have no W.reflection */
+97c97
+<       if (r.__turb) for (const t of r.__turb.rec.values()) { add('turbine', t.up); add('turbine', t.mirror); }
+---
+>       if (r && r.__turb) for (const t of r.__turb.rec.values()) { add('turbine', t.up); add('turbine', t.mirror); }
