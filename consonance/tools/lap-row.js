@@ -911,6 +911,12 @@ function deliveryStation(text, panes) {
   if (/^call_chair -> Main \[NotAttempted\]|^call_librarian \S+ -> LIB \[NotAttempted\]/.test(t)) return null;
   if (/^call_chair -> Main \[/.test(t)) return 'chair';
   if (/^call_librarian \S+ -> LIB \[/.test(t)) return 'librarian';
+  /* L370 (pane C, piece 4 fix 5): the graph's two board rows, main.rs `graph_delivery_row`. An edge `hand_on` delivered into a
+   * builder pane is a ring of the panes' station; the graph's red ring into MAIN (a gate red, or no edge) is a ring of the chair's,
+   * so the row that hands the baton to the chair after it passes this gate. NotAttempted is refused inside the bracket, as above. */
+  if (/^graph-(?:edge|red) \S+ \S+→\S+ -> \S+ \[NotAttempted\]/.test(t)) return null;
+  if (/^graph-red \S+ \S+→\S+ -> Main \[/.test(t)) return 'chair';
+  if (/^graph-edge \S+ \S+→\S+ -> \S+ \[/.test(t)) return 'panes';
   const m = t.match(/^(?:chair injected \(chair: [^)]*\) -> |QUEUED -> )([0-9a-f]{4,})/);
   if (!m) return null;
   /* AMBIGUITY IS UNKNOWN, NEVER A GUESS. MAIN_SID and LIBRARIAN_SID share their first seven

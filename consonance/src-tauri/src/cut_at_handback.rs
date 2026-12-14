@@ -319,6 +319,79 @@ pub fn before_dispatch_in_lap(listed: bool, last_call_age_min: Option<u64>, cont
     before_dispatch(listed, last_call_age_min, context, dial) && !(same_lap && context.is_some_and(|c| c <= HARD_WINDOW))
 }
 
+/// L370 (pane C, piece 4): a graph delivery's label at the head of a text, `[graph:<lap> <from>→<to>]` (the seam,
+/// exo_memory/loop/plan_graph_build_2026-12-14-D.md), read after an optional paste wrapper. Returns (lap, from, to). None for any other
+/// text: a chair packet that quotes the label, a label with no edge, an empty end, a third token, or no closing bracket.
+pub fn graph_label(text: &str) -> Option<(String, String, String)> {
+    let mut s = text.trim_start();
+    if s.starts_with("<pasted_content") {
+        s = s[s.find('>')? + 1..].trim_start();
+    }
+    let inner = s.strip_prefix("[graph:")?;
+    let inner = &inner[..inner.find(']')?];
+    let mut it = inner.split_whitespace();
+    let (lap, edge) = (it.next()?, it.next()?);
+    if it.next().is_some() {
+        return None;
+    }
+    let (from, to) = edge.split_once('→')?;
+    if from.is_empty() || to.is_empty() || to.contains('→') {
+        return None;
+    }
+    Some((lap.to_string(), from.to_string(), to.to_string()))
+}
+
+/// The prompt texts of a transcript's main-thread user rows, oldest first: sidechains and compact summaries are not deliveries. For each
+/// row, its string content, or the first text block `pick` accepts.
+fn prompt_texts<'a>(jsonl: &'a str, pick: impl Fn(&str) -> bool + 'a) -> impl Iterator<Item = String> + 'a {
+    jsonl
+        .lines()
+        .filter_map(|l| serde_json::from_str::<serde_json::Value>(l).ok())
+        .filter(|v| v.get("type").and_then(|x| x.as_str()) == Some("user") && v.get("isSidechain").and_then(|x| x.as_bool()) != Some(true))
+        .filter(|v| v.get("isCompactSummary").and_then(|x| x.as_bool()) != Some(true))
+        .filter_map(move |v| match v.get("message").and_then(|m| m.get("content"))? {
+            serde_json::Value::String(t) => Some(t.clone()),
+            serde_json::Value::Array(a) => a
+                .iter()
+                .filter(|b| b.get("type").and_then(|x| x.as_str()) == Some("text"))
+                .filter_map(|b| b.get("text").and_then(|x| x.as_str()))
+                .find(|t| pick(t))
+                .map(|t| t.to_string()),
+            _ => None,
+        })
+}
+
+/// L370: the lap of the last graph delivery in a transcript (a prompt whose head is a graph label), None when there is none.
+pub fn last_graph_lap(jsonl: &str) -> Option<String> {
+    prompt_texts(jsonl, |t| graph_label(t).is_some()).filter_map(|t| graph_label(&t)).map(|(lap, _, _)| lap).last()
+}
+
+/// L370: does the pane's last chair dispatch name `lap` as a whole token in its head (the first 160 characters after the stamp)? The
+/// chair writes the ledger's id beside its own ("L370 (Ledger D716)"), and a graph's lap is the ledger's.
+fn last_chair_dispatch_names(jsonl: &str, lap: &str) -> bool {
+    prompt_texts(jsonl, |t| t.contains("[chair:MAIN]"))
+        .filter(|t| t.contains("[chair:MAIN]"))
+        .last()
+        .is_some_and(|t| {
+            let head: String = t.split("[chair:MAIN]").nth(1).unwrap_or("").chars().take(160).collect();
+            head.split(|c: char| !c.is_alphanumeric()).any(|w| w == lap)
+        })
+}
+
+/// THE SAME-LAP READING `cut_before_dispatch` asks (L370, piece 4 fix 4; the librarian's decision in
+/// plan_graph_workchain_2026-12-14.md: "same-lap holds, so a warm pane is not cut at every edge").
+/// - A chair dispatch: today's rule, unchanged: its "same lap" marker against the pane's last chair dispatch.
+/// - A graph delivery: the same lap when the pane's last graph delivery carried the same lap, or its last chair dispatch names it.
+///   So the first edge into a pane that last worked another lap is cut as today, and every later edge of the graph is not.
+/// - Anything else: not the same lap.
+pub fn dispatch_same_lap(tail: Option<&str>, msg: &str) -> bool {
+    if msg.contains("[chair:MAIN]") {
+        return same_lap(tail.and_then(last_dispatch_lap).as_deref(), marked_lap(msg.split("[chair:MAIN]").nth(1).unwrap_or("")).as_deref());
+    }
+    let (Some((lap, _, _)), Some(t)) = (graph_label(msg), tail) else { return false };
+    same_lap(last_graph_lap(t).as_deref(), Some(&lap)) || last_chair_dispatch_names(t, &lap)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -573,5 +646,59 @@ mod tests {
     fn g1_a_ring_is_a_handback_only_when_it_points_into_the_handback_folder() {
         assert!(!is_handback("exo_memory/loop/packet_l218_cut_at_handback_B_2026-11-21.md"));
         assert!(!is_handback("p-l218-B_2026-11-21.md"));
+    }
+
+    // L370 (pane C, piece 4 fix 4, red first): a graph delivery `[graph:<lap> <from>→<to>]` (plan_graph_build_2026-12-14-D.md, the
+    // seams) holds the same-lap exception, so a warm pane is not cut at every edge; a chair dispatch keeps today's rule exactly.
+    fn user(text: &str) -> String {
+        serde_json::json!({"type": "user", "message": {"content": text}}).to_string()
+    }
+    #[test]
+    fn l370_a_graph_label_is_read_only_at_the_head_and_only_whole() {
+        assert_eq!(graph_label("[graph:D716 n1→n2] the packet"), Some(("D716".into(), "n1".into(), "n2".into())));
+        assert_eq!(graph_label("  [graph:D716 n2→n3]"), Some(("D716".into(), "n2".into(), "n3".into())));
+        assert_eq!(graph_label("[chair:MAIN] L370: latest_packet accepts `[graph:`"), None, "a chair packet quoting the label is not one");
+        assert_eq!(graph_label("note [graph:D716 n1→n2]"), None, "not at the head");
+        assert_eq!(graph_label("[graph:D716 n1]"), None, "no edge");
+        assert_eq!(graph_label("[graph:D716 →n2]"), None, "an empty end");
+        assert_eq!(graph_label("[graph: n1→n2]"), None, "no lap");
+        assert_eq!(graph_label("[graph:D716 n1→n2 extra]"), None, "three tokens");
+        assert_eq!(graph_label("[graph:D716 n1→n2"), None, "unclosed");
+        assert_eq!(graph_label(""), None);
+    }
+    #[test]
+    fn l370_the_graph_label_is_read_inside_a_paste_wrapper() {
+        assert_eq!(graph_label("<pasted_content id=\"e1\">\n[graph:D716 n1→n2] x"), Some(("D716".into(), "n1".into(), "n2".into())));
+    }
+    #[test]
+    fn l370_a_graph_edge_into_a_pane_whose_last_edge_was_the_same_graph_lap_holds() {
+        let tail = [user("[chair:MAIN] L369 old work"), user("[graph:D716 n1→n2] first edge")].join("\n");
+        assert!(dispatch_same_lap(Some(&tail), "[graph:D716 n3→n2] back edge"));
+    }
+    #[test]
+    fn l370_a_graph_edge_from_another_lap_is_cut_as_today() {
+        let tail = [user("[graph:D715 n1→n2] an old graph")].join("\n");
+        assert!(!dispatch_same_lap(Some(&tail), "[graph:D716 n1→n2] a new graph"));
+        assert!(!dispatch_same_lap(None, "[graph:D716 n1→n2] no tail"), "no tail is not the same lap");
+        assert!(!dispatch_same_lap(Some(""), "[graph:D716 n1→n2]"), "an empty tail is not the same lap");
+    }
+    #[test]
+    fn l370_a_graph_edge_after_a_chair_dispatch_naming_the_same_lap_holds() {
+        let tail = user("[chair:MAIN] D716 the first node's packet");
+        assert!(dispatch_same_lap(Some(&tail), "[graph:D716 n2→n3]"));
+    }
+    #[test]
+    fn l370_a_chair_dispatch_keeps_today_s_rule_after_a_graph_edge() {
+        let tail = [user("[chair:MAIN] L370 the order"), user("[graph:D716 n1→n2] an edge")].join("\n");
+        assert!(dispatch_same_lap(Some(&tail), "[chair:MAIN] L370 same lap: more"), "the chair's own last dispatch still decides");
+        assert!(!dispatch_same_lap(Some(&tail), "[chair:MAIN] L370, more"), "no marker is cut as today");
+        assert!(!dispatch_same_lap(Some(&tail), "[chair:MAIN] D716 same lap: x"), "a chair marker is read against the chair's last, not the graph's");
+    }
+    #[test]
+    fn l370_a_graph_delivery_is_a_dispatch_text_the_lap_reader_finds_in_a_text_block() {
+        let row = serde_json::json!({"type": "user", "message": {"content": [{"type": "text", "text": "<pasted_content id=\"a\">[graph:D716 n1→n2] x</pasted_content>"}]}}).to_string();
+        assert_eq!(last_graph_lap(&row).as_deref(), Some("D716"));
+        let summary = serde_json::json!({"type": "user", "isCompactSummary": true, "message": {"content": "[graph:D715 n1→n2] quoted"}}).to_string();
+        assert_eq!(last_graph_lap(&[row, summary].join("\n")).as_deref(), Some("D716"), "a compact summary is not a delivery");
     }
 }

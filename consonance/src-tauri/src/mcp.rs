@@ -326,6 +326,9 @@ pub enum ChairCmd {
     /// L307 (O), his workchain (2026-12-06 06:49): a COMMITTEE PANE speaking into the Main orchestrator, through `call_chair`. Row 4
     /// of the address table. `from` is the mount letter, for the provenance label; the destination is the table's, never carried.
     PaneCallChair { from: Option<String>, text: String, reply: tokio::sync::oneshot::Sender<String> },
+    /// L370 piece 2 (O): a COMMITTEE PANE handing on a finished graph node (`graph::hand_on_exec`). The destination is the REGISTERED
+    /// GRAPH's, never carried here and never the ADDRESS_TABLE's (C's amendment (b)); `from` is the mount letter, `handback` the path.
+    HandOn { from: Option<String>, handback: String, reply: tokio::sync::oneshot::Sender<String> },
 }
 
 #[derive(Clone)]
@@ -422,6 +425,13 @@ pub struct CallChairArgs {
 pub struct CallLibrarianArgs {
     /// the hand-back to deliver — a POINTER to the file you wrote, never the finding in prose (the system prefixes provenance: "[pane:<letter>] …")
     text: String,
+}
+
+#[derive(serde::Deserialize, schemars::JsonSchema)]
+pub struct HandOnArgs {
+    /// the path of the hand-back you wrote for your graph node (repo-relative, e.g. exo_memory/handback/<name>.md); the registered graph
+    /// names the node by it, and picks the next step — you name nothing else
+    handback: String,
 }
 
 #[derive(serde::Deserialize, schemars::JsonSchema)]
@@ -1157,6 +1167,31 @@ impl ConsonanceMcp {
             .send_chair(ChairCmd::CallLibrarian { from: self.identity.clone(), text, reply: tx }, rx)
             .await;
         Ok(CallToolResult::success(vec![Content::text(with_sender_note(out, note))]))
+    }
+
+    #[tool(description = "PANE VERB (graph laps, L370; committee panes only): HAND ON a finished graph node. Pass the path of the hand-back you wrote for your node. The app finds your node in the lap's REGISTERED graph, runs the edge's named gates, and on green delivers the next node's packet to its pane (labelled \"[graph:<lap> <from>→<to>]\") and retires your session; on red, or when the graph has no edge, it rings MAIN with the gate output and hands the baton to the chair. You cannot pick the destination: the registered graph does. Refused when no open registered graph names your hand-back, or the graph changed since it was registered. The end node does not hand on: it rings the librarian with call_librarian. Every use and refusal is posted to the board.")]
+    async fn hand_on(
+        &self,
+        Parameters(HandOnArgs { handback }): Parameters<HandOnArgs>,
+    ) -> Result<CallToolResult, McpError> {
+        // Its own guard (C's amendment (b)): the ADDRESS_TABLE is not consulted and has no row for it. A committee pane with a mount
+        // letter, or nothing: the chair, the librarian, Harmonia and an unlettered mount are refused, and the refusal is posted.
+        if self.seat() != "committee" || self.identity.is_none() {
+            let who = self.identity.clone().unwrap_or_else(|| "unattributed".to_string());
+            board_push(&self.board, BoardEntry {
+                pane: "chair".to_string(),
+                role: "committee".to_string(),
+                text: format!("hand_on REFUSED — mount {who} (seat {}) is not a lettered committee pane", self.seat()),
+                ts: now_ms(),
+                ts_source: crate::TsSource::Push,
+            });
+            return Ok(CallToolResult::success(vec![Content::text(
+                "refused: hand_on is a committee pane's verb (the attempt was posted to the board)",
+            )]));
+        }
+        let (tx, rx) = tokio::sync::oneshot::channel();
+        let out = self.send_chair(ChairCmd::HandOn { from: self.identity.clone(), handback, reply: tx }, rx).await;
+        Ok(CallToolResult::success(vec![Content::text(out)]))
     }
 
     /// WHICH SILENCE THIS IS — the two absences a refused hand-back can mean, told apart by an
