@@ -250,7 +250,7 @@ pub fn lap_state(rows: &[serde_json::Value], lap: &str) -> LapState {
 }
 
 /// A lap id: `D` or `L` and three to five digits, the ledger's own shape (L001, D620).
-fn is_lap_id(w: &str) -> bool {
+pub(crate) fn is_lap_id(w: &str) -> bool {
     let mut c = w.chars();
     matches!(c.next(), Some('D') | Some('L')) && { let d: Vec<char> = c.collect(); (3..=5).contains(&d.len()) && d.iter().all(|x| x.is_ascii_digit()) }
 }

@@ -213,6 +213,9 @@ const ENTRY = {
   // above `function main()` and above the call site, which is the entry marker (`try { main(); }` under require.main). Call site, not definition.
   // fetch-foreground.js was removed at D698 (L309, 2026-12-06), and its row with it.
   'send-gate.js': 'try { main(); }',
+  // Added 2026-12-14 (L370 piece 1, pane E) with graph-write-gate.js, in the same change as its install.ps1 entry. The CONSONANCE_DREAM guard is the first
+  // statement after 'use strict', above the call site, which is the entry marker (`try { main(); }` under require.main).
+  'graph-write-gate.js': 'try { main(); }',
   // Added 2026-10-03 (D218) with reply-slot.js, in the same change as its install.ps1 entry. Call site, not definition, per this table's header.
   'reply-slot.js': 'try { main(); }',
   // Added 2026-09-06 with the ready stamp's two hooks (P-READY-SIGNAL), in the same change as
