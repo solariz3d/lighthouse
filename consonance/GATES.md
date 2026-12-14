@@ -77,8 +77,9 @@ than 1 in 3 are still blocked after a week, it goes back to watch-only.
 **A refusal looks like:** `REPLY SLOT: this reply names <…> and does not END with a Sources: line …`. It blocks **once per turn**;
 the seat's next reply ends the turn either way.
 
-**How to answer it** (the seat does, not you): open the source and send the reply again ending with the Sources line; or drop the
-claim; or end with `Sources: none`.
+**How to answer it** (the seat does, not you): open the source and send ONLY the corrected Sources line, or one line withdrawing the claim and ending
+`Sources: none`. Never the reply again: it is already on his screen (the keeper, 2026-12-14 06:2x, on seeing every blocked reply twice). A note after a closed
+backtick (`` `cmd` (the burn rate) ``) is dropped before matching.
 
 **What counts as opened or ran** (L316, 2026-12-09). The same matching as SOURCES (section 1), and two more: a file's full `C:\` path, when the
 turn opened it by a shorter name after a `cd` in the same command; and a whole command from inside a `;` `&&` `||` chain, or several whole ones

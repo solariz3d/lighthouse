@@ -136,10 +136,11 @@ function parseSources(text) {
   rest = rest.trim();
   if (/^`?\**none\b/i.test(rest)) return { present: true, none: true, items: [] };
   const raw = [];
-  let cur = '', quoted = false, inTick = false;
-  const push = () => { const t = cur.trim(); if (t) raw.push({ s: t, quoted }); cur = ''; quoted = false; inTick = false; };
+  let cur = '', quoted = false, inTick = false, closedAt = -1;
+  // a note after a closed backtick ("`cmd` (the burn rate)") is a gloss, not part of the command: it comes off, so the command is matched as it ran
+  const push = () => { if (quoted && closedAt >= 0 && /^\s*\([^)]*\)\s*$/.test(cur.slice(closedAt))) cur = cur.slice(0, closedAt); const t = cur.trim(); if (t) raw.push({ s: t, quoted }); cur = ''; quoted = false; inTick = false; closedAt = -1; };
   for (const ch of rest) {
-    if (ch === '`') { if (inTick) { inTick = false; quoted = true; } else { inTick = true; } continue; }
+    if (ch === '`') { if (inTick) { inTick = false; quoted = true; closedAt = cur.length; } else { inTick = true; } continue; }
     if (ch === '·' && !inTick) { push(); continue; }
     cur += ch;
   }

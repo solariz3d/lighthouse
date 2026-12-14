@@ -524,3 +524,9 @@ test('L316 WEB EDGES: a URL no search returned, a shortened URL, another query, 
   assert.strictEqual(webVerdict(KEEPER_TURN(...searchCall('w1', 'essay of 1969', 'error', true)), 'Sources: WebSearch: essay of 1969').kind, 'would-block-unmatched', 'a failed search');
   assert.strictEqual(webVerdict(t, 'Sources:\n- [A](https://archive.example.org/1999/0822/the-essay)\nand that is all').kind, 'would-block-empty', 'a prose line under the list: the slot is its head line alone, as before');
 });
+
+test('the block asks for only the corrected Sources line, never the reply again (the keeper, 2026-12-14: every blocked reply showed twice)', () => {
+  const t = KEEPER_TURN(...readCall('t1', 'C:/work/a.md'));
+  const why = R.verdict({ reply: 'Done at C:/work/zzz.md, 3 of 5, 94%.\n\nSources: C:/work/zzz.md', entries: t, stopHookActive: false, live: true, seat: 'librarian' }).output.reason;
+  assert.ok(/send ONLY the corrected final line/.test(why) && /Do not send the reply again/.test(why), why);
+});

@@ -731,3 +731,13 @@ test('L307 1(b): a piped item is still refused when its opening command did not 
   const dir = tmpDir();
   assert.ok(isDeny(runGate(dir, payloadOf(dir, [USER('go'), ...bashCall('t1', 'git log -1')], { text: withSources('SOURCES: `' + PIPED + '`') }))));
 });
+
+test('a note after a closed backtick is dropped, so the command matches as it ran (the keeper, 2026-12-14: blocked replies came twice)', () => {
+  const G = require('./sources-gate.js');
+  assert.deepStrictEqual(G.parseSources('SOURCES: a.md · `py -3 -c "x"` (the burn rate)').items, ['a.md', 'py -3 -c "x"']);
+});
+
+test('text after a closed backtick that is not a whole (note) stays with the item', () => {
+  const G = require('./sources-gate.js');
+  assert.deepStrictEqual(G.parseSources('SOURCES: `git log` and more').items, ['git log and more']);
+});
