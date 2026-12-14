@@ -430,3 +430,224 @@ test('CLI place and snapshot are DRY by default (they print what they would do a
   r = cli('snapshot', path.join(root, 'src'), path.join(dir, 'snap'), '--apply');
   assert.strictEqual(r.status, 0, r.stderr); assert.ok(fs.existsSync(path.join(dir, 'snap', 'SNAPSHOT.json')));
 }));
+
+// ── L363 part D: sealing a lap, and unsealing it (plan_sealed_scratch_2026-12-13.md §3 D, §5). Real git, a bare remote in the row's own root. ──
+// Every row passes its own empty dataDir, so a real heavy-run hold on this machine cannot change a row's answer.
+const zlib = require('zlib');
+async function withRootAsync(fn) { const root = fs.mkdtempSync(path.join(os.tmpdir(), 'scratch-test-')); try { return await fn(root); } finally { fs.rmSync(root, { recursive: true, force: true }); } }
+const git = (cwd, ...a) => { const r = spawnSync('git', a, { cwd, encoding: 'utf8' }); if (r.status !== 0) throw new Error('git ' + a.join(' ') + ': ' + r.stderr); return r.stdout.trim(); };
+function sealFixture(root) {
+  const { dir } = scratch.lap('O', 'sd', { root });
+  const w = (rel, body) => { const p = path.join(dir, ...rel.split('/')); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, body); return p; };
+  w('out/result.csv', 'lap,ms\n1,91234\n'.repeat(50));          // text, cited by the hand-back: kept whole
+  w('out/trace.log', 'tick\n'.repeat(2000));                    // text, not cited: compressed
+  w('out/model.bin', Buffer.from([0, 1, 2, 3, 255]));           // binary, not cited: kept whole (nothing unclassified is lost)
+  w('keepme/notes.txt', 'keep this whole');                     // under keep: kept whole
+  scratch.keepPath(dir, 'keepme');
+  w('node_modules/pkg/index.js', 'module.exports=1');            // dropped: rebuilt by npm
+  w('target/CACHEDIR.TAG', 'Signature: 8a477f597d28d172789f06886806bc55\n'); w('target/debug/app.exe', 'MZ...');   // dropped: a cargo target
+  const big = srcFile(root, 'input.dat', 'big input bytes'); scratch.place(big, path.join(dir, 'in', 'input.dat'), { root });   // from the store
+  const hb = path.join(root, 'handback.md'); fs.writeFileSync(hb, 'The figure is in `out/result.csv` (lap 1, 91234 ms).\n');
+  const data = path.join(root, 'data'); fs.mkdirSync(data);
+  return { dir, hb, data, seals: path.join(root, '.seals') };
+}
+const sealOpts = (root, f, x) => ({ root, sealRoot: f.seals, dataDir: f.data, handback: f.hb, ...(x || {}) });
+const filesUnder = (d) => { const out = []; const st = [d]; while (st.length) { const x = st.pop(); for (const e of fs.readdirSync(x, { withFileTypes: true })) { const p = path.join(x, e.name); if (e.isDirectory()) st.push(p); else out.push(path.relative(d, p).split(path.sep).join('/')); } } return out.sort(); };
+
+test('seal({ dry }) says what each file would become, by class, and writes nothing: the lap is untouched and no seal exists', async () => withRootAsync(async (root) => {
+  const f = sealFixture(root), before = filesUnder(f.dir);
+  const r = await scratch.seal(f.dir, sealOpts(root, f, { dry: true }));
+  assert.strictEqual(r.dry, true);
+  assert.deepStrictEqual([r.counts.kept, r.counts.gz, r.counts.store, r.dropped.length], [4, 1, 1, 2]);   // kept: result.csv, model.bin, notes.txt, LAP.json
+  assert.deepStrictEqual(filesUnder(f.dir), before);
+  assert.ok(!fs.existsSync(f.seals));
+}));
+
+test('seal() keeps cited and kept files whole, compresses text, writes a store file as one line, drops build output with its rebuild command, then removes the lap', async () => withRootAsync(async (root) => {
+  const f = sealFixture(root);
+  const r = await scratch.seal(f.dir, sealOpts(root, f));
+  const S = readJson(path.join(r.dir, 'SEAL.json')), how = Object.fromEntries(S.files.map((x) => [x.path, x.how]));
+  assert.deepStrictEqual(how, { 'LAP.json': 'kept', 'in/input.dat': 'store', 'keepme/notes.txt': 'kept', 'out/model.bin': 'kept', 'out/result.csv': 'kept', 'out/trace.log': 'gz' });
+  assert.ok(S.files.every((x) => /^[0-9a-f]{64}$/.test(x.sha256) && Number.isInteger(x.bytes)), 'every file carries its sha256 and bytes');
+  assert.deepStrictEqual(S.dropped.map((d) => [d.path, d.kind, d.rebuild]), [['node_modules', 'node_modules', 'npm ci'], ['target', 'cargo target', 'cargo build']]);
+  assert.strictEqual(fs.readFileSync(path.join(r.dir, 'out', 'result.csv'), 'utf8'), 'lap,ms\n1,91234\n'.repeat(50), 'a cited file is whole');
+  assert.strictEqual(zlib.gunzipSync(fs.readFileSync(path.join(r.dir, 'out', 'trace.log.gz'))).toString(), 'tick\n'.repeat(2000));
+  assert.ok(!fs.existsSync(path.join(r.dir, 'in', 'input.dat')), 'a store file is a line, not a copy');
+  assert.ok(!fs.existsSync(f.dir), 'the working folder is removed after the seal verified');
+  const L = fs.readFileSync(path.join(f.seals, 'seal.jsonl'), 'utf8').trim().split('\n').map(JSON.parse);
+  assert.strictEqual(L.length, 8, 'one ledger row per path removed: six files and two dropped folders');
+}));
+
+test('unseal() rebuilds the working folder from the seal and the store: every file byte-identical, store files linked read-only', async () => withRootAsync(async (root) => {
+  const f = sealFixture(root), want = {};
+  for (const p of filesUnder(f.dir)) want[p] = sha(fs.readFileSync(path.join(f.dir, ...p.split('/'))));
+  const r = await scratch.seal(f.dir, sealOpts(root, f));
+  const back = path.join(root, 'back'), u = await scratch.unseal(r.dir, back, { root });
+  for (const [p, h] of Object.entries(want)) {
+    if (p.startsWith('node_modules/') || p.startsWith('target/')) continue;
+    assert.strictEqual(sha(fs.readFileSync(path.join(back, ...p.split('/')))), h, p + ' is byte-identical');
+  }
+  assert.throws(() => fs.writeFileSync(path.join(back, 'in', 'input.dat'), 'x'), 'a store file comes back read-only');
+  const line = readJson(path.join(r.dir, 'SEAL.json')).files.find((x) => x.how === 'store');
+  assert.strictEqual(ino(path.join(back, 'in', 'input.dat')), ino(path.join(root, '.store', line.sha256.slice(0, 2), line.sha256)), 'a store file comes back as a link to its blob, not a copy');
+  assert.deepStrictEqual(u.rebuild.map((x) => x.path), ['node_modules', 'target'], 'dropped build output is listed with its command, not rebuilt');
+}));
+
+test('seal() REFUSES, writing nothing and removing nothing: a held lap, a lap holding a link, a folder with no LAP.json, a folder outside the scratch root, and while heavy-run.hold exists', async () => withRootAsync(async (root) => {
+  const f = sealFixture(root), before = filesUnder(f.dir);
+  const refuse = async (dir, o, re) => { await assert.rejects(scratch.seal(dir, o), re); assert.ok(!fs.existsSync(f.seals) || !fs.readdirSync(f.seals).length, 'no seal written'); };
+  fs.writeFileSync(path.join(f.data, 'heavy-run.hold'), '{}');
+  await refuse(f.dir, sealOpts(root, f), /heavy-run\.hold|stand aside/i);
+  fs.unlinkSync(path.join(f.data, 'heavy-run.hold'));
+  scratch.hold(f.dir, 'kept for a test', { now: LAPNOW });
+  await refuse(f.dir, sealOpts(root, f), /held/);
+  assert.deepStrictEqual(filesUnder(f.dir), before, 'a refused seal removes nothing (the hold edits LAP.json, which was already there)');
+  const bare = path.join(root, 'o-bare'); fs.mkdirSync(bare); fs.writeFileSync(path.join(bare, 'x.txt'), 'x');
+  await refuse(bare, sealOpts(root, f), /LAP\.json/);
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'seal-outside-'));
+  try { scratch.lap('O', 'out', { root: out }); await refuse(path.join(out, 'o-out'), sealOpts(root, f), /scratch root/); } finally { fs.rmSync(out, { recursive: true, force: true }); }
+  const { dir: jl } = scratch.lap('O', 'jl', { root }); const tgt = path.join(root, 'elsewhere'); fs.mkdirSync(tgt); fs.writeFileSync(path.join(tgt, 'his.txt'), 'his');
+  fs.symlinkSync(tgt, path.join(jl, 'link'), 'junction');
+  await refuse(jl, sealOpts(root, f), /link/);
+  assert.ok(fs.existsSync(path.join(tgt, 'his.txt')), 'the link\'s target is untouched');
+}));
+
+test('seal() records a PUSHED clean checkout (remote, branch, commit) and drops it; an ignored build folder inside is dropped, an ignored data file is kept whole', async () => withRootAsync(async (root) => {
+  const f = sealFixture(root), remote = path.join(root, 'remote.git'); git(root, 'init', '-q', '--bare', remote);
+  const co = path.join(f.dir, 'repo'); git(root, 'clone', '-q', remote, co);
+  git(co, 'config', 'user.email', 't@t'); git(co, 'config', 'user.name', 't');
+  fs.writeFileSync(path.join(co, '.gitignore'), 'reads/\ntarget/\n'); fs.writeFileSync(path.join(co, 'a.txt'), 'a');
+  git(co, 'add', '.'); git(co, 'commit', '-q', '-m', 'one'); git(co, 'push', '-q', 'origin', 'HEAD');
+  fs.mkdirSync(path.join(co, 'reads')); fs.writeFileSync(path.join(co, 'reads', 'local.json'), '{"local":1}');
+  fs.mkdirSync(path.join(co, 'target')); fs.writeFileSync(path.join(co, 'target', 'CACHEDIR.TAG'), 'Signature: 8a477f597d28d172789f06886806bc55\n');
+  const head = git(co, 'rev-parse', 'HEAD');
+  const r = await scratch.seal(f.dir, sealOpts(root, f));
+  const S = readJson(path.join(r.dir, 'SEAL.json'));
+  assert.deepStrictEqual(S.checkouts.map((c) => [c.path, c.commit, c.remote]), [['repo', head, remote]]);
+  assert.ok(S.files.some((x) => x.path === 'repo/reads/local.json'), 'an ignored file that is not build output is kept (it may be data nobody can rebuild)');
+  assert.ok(S.dropped.some((d) => d.path === 'repo/target' && d.kind === 'cargo target'));
+  assert.ok(!S.files.some((x) => x.path === 'repo/a.txt'), 'a tracked file is rebuilt from its commit, not copied');
+}));
+
+test('seal() REFUSES a checkout with an unpushed commit, or with an uncommitted file, and says which; nothing is written or removed', async () => withRootAsync(async (root) => {
+  const f = sealFixture(root), remote = path.join(root, 'remote.git'); git(root, 'init', '-q', '--bare', remote);
+  const co = path.join(f.dir, 'repo'); git(root, 'clone', '-q', remote, co);
+  git(co, 'config', 'user.email', 't@t'); git(co, 'config', 'user.name', 't');
+  fs.writeFileSync(path.join(co, 'a.txt'), 'a'); git(co, 'add', '.'); git(co, 'commit', '-q', '-m', 'one'); git(co, 'push', '-q', 'origin', 'HEAD');
+  fs.writeFileSync(path.join(co, 'b.txt'), 'b'); git(co, 'add', '.'); git(co, 'commit', '-q', '-m', 'two, not pushed');
+  await assert.rejects(scratch.seal(f.dir, sealOpts(root, f)), /unpushed/);
+  assert.ok(fs.existsSync(path.join(co, 'b.txt')) && !fs.existsSync(f.seals));
+  git(co, 'push', '-q', 'origin', 'HEAD'); fs.writeFileSync(path.join(co, 'c.txt'), 'not committed');
+  await assert.rejects(scratch.seal(f.dir, sealOpts(root, f)), /uncommitted/);
+  assert.ok(fs.existsSync(path.join(co, 'c.txt')) && !fs.existsSync(f.seals));
+}));
+
+test('seal() verifies the seal by count, bytes and sha256 BEFORE it removes: a copy that does not verify leaves the lap whole and no seal behind', async () => withRootAsync(async (root) => {
+  const f = sealFixture(root), before = filesUnder(f.dir);
+  // The one fault hook: it runs after the copies and before the check, as a disk error would land.
+  const afterCopy = (dir) => fs.writeFileSync(path.join(dir, 'out', 'result.csv'), 'truncated');
+  await assert.rejects(scratch.seal(f.dir, sealOpts(root, f, { afterCopy })), /verif/);
+  assert.deepStrictEqual(filesUnder(f.dir), before, 'the working folder is untouched');
+  assert.ok(!fs.existsSync(path.join(f.seals, 'o-sd')) && !fs.existsSync(path.join(f.seals, 'seal.jsonl')), 'no seal and no ledger row');
+}));
+
+test('unseal() refuses when a store file\'s blob is gone, naming how many, and writes nothing', async () => withRootAsync(async (root) => {
+  const f = sealFixture(root), r = await scratch.seal(f.dir, sealOpts(root, f));
+  const line = readJson(path.join(r.dir, 'SEAL.json')).files.find((x) => x.how === 'store'), blob = path.join(root, '.store', line.sha256.slice(0, 2), line.sha256);
+  fs.chmodSync(blob, 0o666); fs.unlinkSync(blob);
+  const back = path.join(root, 'back');
+  await assert.rejects(scratch.unseal(r.dir, back, { root }), /1 store file/);
+  assert.ok(!fs.existsSync(back));
+}));
+
+test('CLI seal is DRY by default (prints the classes and writes nothing); --apply seals', () => withRoot((root) => {
+  const f = sealFixture(root), env = { ...process.env, CONSONANCE_SCRATCH: root, CONSONANCE_DATA: f.data };
+  const cli = (...a) => spawnSync(process.execPath, [path.join(TOOLS, 'scratch.js'), ...a], { encoding: 'utf8', env });
+  let r = cli('seal', 'o-sd', '--handback', f.hb, '--seal-root', f.seals);
+  assert.strictEqual(r.status, 0, r.stderr); assert.match(r.stdout, /DRY.*kept 4.*gz 1.*store 1.*dropped 2/);
+  assert.ok(fs.existsSync(f.dir) && !fs.existsSync(f.seals));
+  r = cli('seal', f.dir, '--handback', f.hb, '--seal-root', f.seals, '--apply');
+  assert.strictEqual(r.status, 0, r.stderr); assert.ok(!fs.existsSync(f.dir) && fs.existsSync(path.join(f.seals, 'o-sd', 'SEAL.json')));
+}));
+
+test('seal() REFUSES when the hand-back cites a path in this lap that does not exist, naming it; nothing is written or removed', async () => withRootAsync(async (root) => {
+  const f = sealFixture(root), before = filesUnder(f.dir);
+  fs.writeFileSync(f.hb, 'The figure is in `out/result.csv`; the trace was o-sd/out/gone.csv, and the run at ' + path.join(f.dir, 'out', 'result.csv') + '.\n');
+  await assert.rejects(scratch.seal(f.dir, sealOpts(root, f)), /cites 1 path.*out\/gone\.csv/);
+  assert.deepStrictEqual(filesUnder(f.dir), before);
+  assert.ok(!fs.existsSync(f.seals));
+}));
+
+test('CLI seal takes a <pane>-<lap> name under the scratch root and seals into <archive_dir>\\laps; with no archive_dir and no --seal-root it refuses', () => withRoot((root) => {
+  const f = sealFixture(root), arch = path.join(root, 'arch'), home = path.join(root, 'home'); fs.mkdirSync(home);
+  const env = { ...process.env, CONSONANCE_SCRATCH: root, CONSONANCE_DATA: f.data, USERPROFILE: home, HOME: home }; delete env.CONSONANCE_ARCHIVE;
+  const cli = (e, ...a) => spawnSync(process.execPath, [path.join(TOOLS, 'scratch.js'), ...a], { encoding: 'utf8', env: e });
+  let r = cli(env, 'seal', 'o-sd', '--apply');
+  assert.strictEqual(r.status, 1); assert.match(r.stderr, /no archive_dir/); assert.ok(fs.existsSync(f.dir));
+  r = cli({ ...env, CONSONANCE_ARCHIVE: arch }, 'seal', 'o-sd', '--handback', f.hb, '--apply');
+  assert.strictEqual(r.status, 0, r.stderr);
+  assert.ok(fs.existsSync(path.join(arch, 'laps', 'o-sd', 'SEAL.json')) && !fs.existsSync(f.dir));
+}));
+
+// The case to reproduce (the chair 02:58Z): e-d693 run 1's restore read AC NOT THE SAME with one settings file rewritten at the same size and
+// six with a new time only (handback/p-d693-p4-run1-E_2026-12-03.md, R3). Same shape here, in a folder of our own.
+function sameFixture(root) {
+  const live = path.join(root, 'live'), w = (rel, body) => { const p = path.join(live, ...rel.split('/')); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, body); return p; };
+  w('cfg/race.ini', '[RACE]\nLAPS=3\n'); w('cfg/video.ini', '[VIDEO]\nFULLSCREEN=1\n'); w('apps/a/settings.json', '{"v":1}'); w('apps/b/sol.ini', 'x=1\n');
+  const old = new Date('2026-12-02T20:11:00Z'); for (const p of filesUnder(live)) fs.utimesSync(path.join(live, ...p.split('/')), old, old);
+  const snap = path.join(root, 'snap'); scratch.snapshot(live, snap, { root });
+  return { live, snap, old };
+}
+
+test('same() reproduces e-d693: a file rewritten at the same size reads differ, a file with a new time only reads time only, and the folder is NOT THE SAME', () => withRoot((root) => {
+  const { live, snap } = sameFixture(root);
+  fs.writeFileSync(path.join(live, 'apps', 'a', 'settings.json'), '{"v":2}');                         // new bytes, same size
+  const now = new Date('2026-12-03T19:41:54Z'); fs.utimesSync(path.join(live, 'apps', 'b', 'sol.ini'), now, now);   // a new time only
+  const r = scratch.same(snap, live);
+  assert.deepStrictEqual([r.total, r.equal, r.differ, r.timeOnly, r.missing, r.added, r.same], [4, 2, ['apps/a/settings.json'], ['apps/b/sol.ini'], [], [], false]);
+  assert.match(scratch.sameReport(r), /4 files in the record; equal 2, differ 1, time only 1, missing 0, added 0; folders added 0, missing 0 -> NOT THE SAME\n  differ apps\/a\/settings\.json\n  time only apps\/b\/sol\.ini/);
+}));
+
+test('same() reads SAME on an untouched folder, and NOT THE SAME on a missing file, an added file, and an added or missing folder (each by path)', () => withRoot((root) => {
+  const { live, snap } = sameFixture(root);
+  assert.strictEqual(scratch.same(snap, live).same, true);
+  assert.match(scratch.sameReport(scratch.same(snap)), /-> SAME$/, 'with no live folder it reads the record\'s own source');
+  fs.unlinkSync(path.join(live, 'cfg', 'video.ini')); fs.writeFileSync(path.join(live, 'cfg', 'new.ini'), 'n');
+  fs.mkdirSync(path.join(live, 'made')); fs.rmSync(path.join(live, 'apps', 'b'), { recursive: true });
+  const r = scratch.same(snap, live);
+  assert.deepStrictEqual([r.missing, r.added, r.dirsAdded, r.dirsMissing, r.same], [['apps/b/sol.ini', 'cfg/video.ini'].sort(), ['cfg/new.ini'], ['made'], ['apps/b'], false]);
+}));
+
+test('same() reads a SEAL.json against an unsealed folder: SAME after unseal (dropped build output not counted), NOT THE SAME once a cited file changes', async () => withRootAsync(async (root) => {
+  const f = sealFixture(root), s = await scratch.seal(f.dir, sealOpts(root, f)), back = path.join(root, 'back');
+  await scratch.unseal(s.dir, back, { root });
+  fs.mkdirSync(path.join(back, 'node_modules', 'pkg'), { recursive: true }); fs.writeFileSync(path.join(back, 'node_modules', 'pkg', 'index.js'), 'rebuilt');
+  assert.strictEqual(scratch.same(s.dir, back).same, true, scratch.sameReport(scratch.same(s.dir, back)));
+  fs.writeFileSync(path.join(back, 'out', 'result.csv'), 'lap,ms\n1,91235\n'.repeat(50));
+  assert.deepStrictEqual(scratch.same(s.dir, back).differ, ['out/result.csv']);
+}));
+
+test('CLI same exits 0 on SAME and 1 on NOT THE SAME, printing the per-path lines, and writes nothing', () => withRoot((root) => {
+  const { live, snap } = sameFixture(root), before = filesUnder(live);
+  const cli = (...a) => spawnSync(process.execPath, [path.join(TOOLS, 'scratch.js'), ...a], { encoding: 'utf8', env: { ...process.env, CONSONANCE_SCRATCH: root } });
+  let r = cli('same', snap, live); assert.strictEqual(r.status, 0, r.stderr); assert.match(r.stdout, /-> SAME/);
+  fs.writeFileSync(path.join(live, 'cfg', 'race.ini'), '[RACE]\nLAPS=9\n');
+  r = cli('same', snap, live); assert.strictEqual(r.status, 1); assert.match(r.stdout, /NOT THE SAME\n  differ cfg\/race\.ini/);
+  assert.deepStrictEqual(filesUnder(live), before);
+}));
+
+test('seal() REFUSES a lap folder that sits inside a git checkout (plan §5: never inside a git checkout); nothing is written or removed', async () => withRootAsync(async (root) => {
+  const repo = path.join(root, 'repo'); fs.mkdirSync(repo); git(repo, 'init', '-q');
+  const { dir } = scratch.lap('O', 'in', { root: repo }); fs.writeFileSync(path.join(dir, 'x.log'), 'x');
+  const data = path.join(root, 'data'); fs.mkdirSync(data);
+  await assert.rejects(scratch.seal(dir, { root, sealRoot: path.join(root, '.seals'), dataDir: data }), /inside a git checkout/);
+  assert.ok(fs.existsSync(path.join(dir, 'x.log')) && !fs.existsSync(path.join(root, '.seals')));
+}));
+
+test('seal() verifies by sha256, not size alone: a copy damaged at the SAME size leaves the lap whole and no seal behind', async () => withRootAsync(async (root) => {
+  const f = sealFixture(root), before = filesUnder(f.dir), csv = 'lap,ms\n1,91234\n'.repeat(50);
+  const afterCopy = (dir) => fs.writeFileSync(path.join(dir, 'out', 'result.csv'), csv.replace('91234', '91235'));   // one digit, the same size
+  await assert.rejects(scratch.seal(f.dir, sealOpts(root, f, { afterCopy })), /verif/);
+  assert.deepStrictEqual(filesUnder(f.dir), before);
+  assert.ok(!fs.existsSync(path.join(f.seals, 'o-sd')));
+}));
