@@ -217,6 +217,9 @@ $files = @(
   # Added 2026-11-03 (D631 (b)) with its registration below, same commit. The second reader's SAME-TURN NOTE: a PostToolUse hook on call_chair that shows
   # the ringing seat the flags on the ring it just sent (the ring is already delivered: a note, never a block). Install with -Only second-reader.js,second-reader-worker.js,second-reader-note.js.
   @{ From = 'consonance\hooks\second-reader-note.js';      To = 'hooks\second-reader-note.js' }
+  # Added 2026-12-14 (L363, the chair 03:18Z; plan_sealed_scratch_2026-12-13.md §8: remind, don't gate) with its registration below, same commit. THE SEAL
+  # REMINDER: a PostToolUse note on both hand-back rings naming the ringing seat's open, unsealed laps. It requires ..\tools\scratch.js (the row above, By delete-gate.js).
+  @{ From = 'consonance\hooks\seal-reminder.js';           To = 'hooks\seal-reminder.js' }
   # Added 2026-10-02 (D212, the keeper's approval 13:42) with its registration below, same commit, same reason as the entries above. THE SOURCES GATE: a PreToolUse hook
   # on the same two hand-back verbs that DENIES a ring with no SOURCES: line or an item no call of this turn backs, fails open, logs every decision. Plan:
   # exo_memory/loop/plan_sources_gate_d212_2026-10-02.md. Install it with -Only sources-gate.js.
@@ -441,6 +444,9 @@ $register = @(
   # the worker's row (7.1 s median, 10.3 s p90), so it carries its own Timeout; every entry without one is registered at 10 s as before.
   @{ Event = 'PostToolUse';      Rel = 'hooks\second-reader-note.js'; Runner = 'node';
      Matcher = 'mcp__consonance__call_chair'; Timeout = 30; Excluded = 'R1 2026-11-25: keeper 09:33 green light; 9 of its newest 20 flags right (exo_memory/handback/p-r1-C_2026-11-25.md)' }
+  # The seal reminder (L363): a note on both hand-back rings, never a block. One readdir of the scratch root; the default 10 s.
+  @{ Event = 'PostToolUse';      Rel = 'hooks\seal-reminder.js';    Runner = 'node';
+     Matcher = 'mcp__consonance__call_librarian|mcp__consonance__call_chair' }
 )
 
 # DELIBERATELY UNMANAGED -- the THIRD STATE, named. A file in a manifest source directory that is

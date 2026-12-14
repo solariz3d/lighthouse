@@ -445,6 +445,10 @@ They live in the seats' briefs:
   disk-heavy ones at low I/O priority too. Headless browsers run muted, never take focus, and are titled `zz-headless-test`. Runs end
   what they start. The landing hand-back carries the output of `node consonance/tools/leftovers.js`, and a proxy count it cannot
   vouch for reads UNCALIBRATED, never 0.
+- **Seal a finished lap** (L363, `exo_memory/third_place/plan_sealed_scratch_2026-12-13.md` §8: remind first, gate only after a week
+  runs clean): `seal-reminder.js`, a PostToolUse note on `call_librarian` and `call_chair`, shows the ringing seat its open laps
+  (with the dry `scratch.js seal` command) and its letter's folders that have no LAP.json (with the `scratch.js lap` command that adopts
+  one). It never blocks. Each note is a row in `<data>/seal-reminder.jsonl`, the week's record that decides whether it becomes a gate.
 
 ## Turning a gate off, and keeping it off
 
