@@ -19089,13 +19089,14 @@ fn route_premise_on(app: &AppHandle, letter: &str, text: &str, lap: Option<&str>
         preview.push('…');
     }
     let panes = app.state::<Panes>();
-    if !panes.0.lock().unwrap().contains_key(MAIN_SID) {
+    // L370 piece 8: a chair being started again at lap close is out of the pane map for a second or two; the dispute is held, not dropped
+    if !panes.0.lock().unwrap().contains_key(MAIN_SID) && !respawning(MAIN_SID) {
         chair_audit(app, format!("{} — the Main orchestrator is not awake; the ledger row stands", premise::board_row(&lap, &up, "NotAttempted", &preview)));
         return;
     }
     let stamped = with_send_stamp(&msg, chrono::Utc::now());
     // L034: THE GATE. A dispute that waits is counted by the drain when it is delivered (`premise::of_message`), never here.
-    if gate_or_queue(app, MAIN_SID, &stamped, &preview).is_some() {
+    if hold_for_respawn(app, MAIN_SID, &stamped, &preview).or_else(|| gate_or_queue(app, MAIN_SID, &stamped, &preview)).is_some() {
         return;
     }
     let cap = capture_path(MAIN_SID);
@@ -32203,6 +32204,22 @@ mod l370_fixed_seat_retire_tests {
         let s = src();
         assert!(body(&s, "fn spawn_main(").contains("let mut intake = main_intake_with_pulse(&cwd, &transcript);"));
         assert!(body(&s, "fn main_intake_with_pulse(").contains("night_table(cwd, settled)"));
+    }
+
+    /// L370 (chair 17:15Z; premisecall hand-back §4): a premise_disputed back-edge that falls in the chair's lap-close respawn gap is
+    /// HELD in its inbox and delivered when the new session is ready, as the five ring executors hold a ring; it is not dropped with a
+    /// "not awake" board row. The held text is the same stamped message the gate would queue, so the drain still counts it on delivery.
+    #[test]
+    fn a_dispute_in_the_respawn_gap_is_held_and_delivered_not_dropped() {
+        let s = src();
+        let b = body(&s, "fn route_premise_on(");
+        assert!(b.contains("contains_key(MAIN_SID) && !respawning(MAIN_SID)"), "a respawning chair is not 'not awake'");
+        let hold = b
+            .find("hold_for_respawn(app, MAIN_SID, &stamped, &preview).or_else(|| gate_or_queue(app, MAIN_SID, &stamped, &preview)).is_some()")
+            .expect("the hold before the gate");
+        assert!(hold < b.find("inject_to_pane(").unwrap(), "held before any direct write");
+        let stamped = with_send_stamp(&premise::message("C", "D716", "the packet's premise is wrong"), chrono::Utc::now());
+        assert_eq!(premise::of_message(&stamped), Some(("C".to_string(), "D716".to_string())), "the drain counts the held one");
     }
 
     /// Every ring into the chair or the librarian holds for a respawn instead of refusing it as asleep.
