@@ -671,3 +671,4 @@ Found: DREAMZONE-RT, `C:\Users\zackn\Downloads\dreamzone-rt\src\main.cpp` (8,900
 **02:5x:** E's glide and finish page is published for his pick at https://claude.ai/artifact/WbwZMxh9jJNGpxKrk1WrFD. There are four glides (today's, calm, calmer, settle) and three finishes (none, bloom, bloom + grade). The anti-aliasing version was skipped: the Showroom already has 4x MSAA.
 
 **03:05, his finish pick:** "the bloom plus grade might look sick, but tune it down like 5%". Read literally: bloomGrade, with the bloom mix, the black lift and the split-tone each at 95% of E's values (BLOOM 0.08 to 0.076, LIFT 0.02 to 0.019, SPLIT 0.15 to 0.1425). The dither is unchanged. His glide pick is still open.
+- **2026-12-14 03:33 (L), his glide pick:** "calmer". GLIDE_PICK goes calm → calmer on e-l365-glide (1.9 s for one slot, 3.2 s for five, FOV 30-32°, no overshoot). The grade pick, linear or display, is still open.
