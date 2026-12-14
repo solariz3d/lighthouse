@@ -1,0 +1,13 @@
+{"tree":"base","clock":"12:00","readyMs":9134,"steps":[["scan",0],["looks",3],["renderer.init",177],["look hub",7],["cars (5 first)",5170],["compile",2097],["first frame",124]],"baked":null,"errs":1}
+{"tree":"dn","clock":"12:00","readyMs":8932,"steps":[["scan",0],["looks",3],["renderer.init",188],["look hub",7],["cars (5 first)",4973],["compile",2104],["first frame",106]],"baked":"sun","errs":1}
+{"tree":"base","clock":"00:00","readyMs":9832,"steps":[["scan",0],["looks",2],["renderer.init",179],["look hub",7],["cars (5 first)",5487],["compile",2352],["first frame",128]],"baked":null,"errs":1}
+{"tree":"dn","clock":"00:00","readyMs":9224,"steps":[["scan",0],["looks",4],["renderer.init",153],["look hub",8],["cars (5 first)",5272],["compile",2037],["first frame",109]],"baked":"dark","errs":1}
+{"tree":"base","clock":"12:00","readyMs":9150,"steps":[["scan",0],["looks",3],["renderer.init",149],["look hub",7],["cars (5 first)",5164],["compile",2072],["first frame",119]],"baked":null,"errs":1}
+{"tree":"dn","clock":"12:00","readyMs":9883,"steps":[["scan",0],["looks",3],["renderer.init",145],["look hub",7],["cars (5 first)",5332],["compile",2477],["first frame",110]],"baked":"sun","errs":1}
+{"tree":"base","clock":"00:00","readyMs":8967,"steps":[["scan",0],["looks",3],["renderer.init",143],["look hub",8],["cars (5 first)",4938],["compile",2149],["first frame",132]],"baked":null,"errs":1}
+{"tree":"dn","clock":"00:00","readyMs":9366,"steps":[["scan",0],["looks",4],["renderer.init",147],["look hub",8],["cars (5 first)",5464],["compile",2107],["first frame",126]],"baked":"dark","errs":1}
+{"tree":"base","clock":"12:00","readyMs":9329,"steps":[["scan",0],["looks",3],["renderer.init",175],["look hub",7],["cars (5 first)",5149],["compile",2195],["first frame",111]],"baked":null,"errs":1}
+{"tree":"dn","clock":"12:00","readyMs":9197,"steps":[["scan",0],["looks",4],["renderer.init",198],["look hub",8],["cars (5 first)",5138],["compile",2055],["first frame",109]],"baked":"sun","errs":1}
+{"tree":"base","clock":"00:00","readyMs":9297,"steps":[["scan",0],["looks",3],["renderer.init",147],["look hub",7],["cars (5 first)",5185],["compile",2137],["first frame",122]],"baked":null,"errs":1}
+{"tree":"dn","clock":"00:00","readyMs":9168,"steps":[["scan",0],["looks",3],["renderer.init",150],["look hub",19],["cars (5 first)",5098],["compile",2184],["first frame",106]],"baked":"dark","errs":1}
+{"tree":"dn","clock":"12:00","readyMs":9607,"steps":[["scan",0],["looks",3],["renderer.init",148],["look hub",7],["cars (5 first)",5222],["compile",2438],["first frame",122]],"baked":"sun","rebake":{"ok":true,"interval":{"n":272,"max":20.8,"p99":16.9,"med":8.4,"over25":0},"work":{"n":272,"max":19,"p99":14.6,"med":7.1,"over25":0}},"errs":1}

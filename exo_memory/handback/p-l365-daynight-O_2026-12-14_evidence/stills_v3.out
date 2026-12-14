@@ -1,0 +1,151 @@
+heavy-run: note: this label mentions timing, but a label is not read for that: only --timing (hold({ timing: true }) from node) marks a timing session, so this run does not gate another seat's --status. A timing session also takes --exclusive (GATES.md). If it is not one, nothing to do; "(not a timing session)" is no longer needed.
+{
+ "open": {
+  "steps": [
+   [
+    "scan",
+    0
+   ],
+   [
+    "looks",
+    5
+   ],
+   [
+    "renderer.init",
+    322
+   ],
+   [
+    "look hub",
+    15
+   ],
+   [
+    "cars (5 first)",
+    3056
+   ],
+   [
+    "compile",
+    15344
+   ],
+   [
+    "first frame",
+    149
+   ]
+  ],
+  "sky": {
+   "clock": "Mon Dec 14 2026 01:05:30 GMT-0600 (Central Standard Time)",
+   "elev": -64.5,
+   "az": -143.25,
+   "day": 0,
+   "sunUp": 0,
+   "moonAge": 0.17,
+   "moonIllum": 0.258,
+   "moonElev": -41.18,
+   "ev": 1,
+   "baked": "dark"
+  },
+  "info": {
+   "rr": 16.13,
+   "half": 34.13,
+   "helix": 7.5
+  }
+ },
+ "shots": {
+  "dawn": {
+   "clock": "Mon Dec 14 2026 07:55:00 GMT-0600 (Central Standard Time)",
+   "elev": 1.94,
+   "az": -53.72,
+   "day": 0.961,
+   "sunUp": 0.908,
+   "moonAge": 0.179,
+   "moonIllum": 0.285,
+   "moonElev": -34.1,
+   "ev": 0.04,
+   "baked": "sun"
+  },
+  "noon": {
+   "clock": "Mon Dec 14 2026 12:00:00 GMT-0600 (Central Standard Time)",
+   "elev": 21.78,
+   "az": 0,
+   "day": 1,
+   "sunUp": 1,
+   "moonAge": 0.185,
+   "moonIllum": 0.301,
+   "moonElev": 7.21,
+   "ev": 0,
+   "baked": "sun"
+  },
+  "dusk": {
+   "clock": "Mon Dec 14 2026 16:25:00 GMT-0600 (Central Standard Time)",
+   "elev": -0.98,
+   "az": 57.28,
+   "day": 0.587,
+   "sunUp": 0,
+   "moonAge": 0.191,
+   "moonIllum": 0.32,
+   "moonElev": 33.59,
+   "ev": 0.41,
+   "baked": "sun"
+  },
+  "midnight": {
+   "clock": "Mon Dec 14 2026 00:00:00 GMT-0600 (Central Standard Time)",
+   "elev": -68.22,
+   "az": -180,
+   "day": 0,
+   "sunUp": 0,
+   "moonAge": 0.168,
+   "moonIllum": 0.254,
+   "moonElev": -30.73,
+   "ev": 1,
+   "baked": "dark"
+  },
+  "moon": {
+   "clock": "Sun Dec 20 2026 00:00:00 GMT-0600 (Central Standard Time)",
+   "elev": -68.43,
+   "az": -180,
+   "day": 0,
+   "sunUp": 0,
+   "moonAge": 0.371,
+   "moonIllum": 0.845,
+   "moonElev": 41.34,
+   "ev": 1,
+   "baked": "dark"
+  }
+ },
+ "parity": {
+  "at": "2026-12-14T12:00:00",
+  "page": {
+   "maps": "f9a1c222",
+   "bayV": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "fading": false,
+   "baking": false
+  },
+  "worker": {
+   "maps": "f9a1c222",
+   "bayV": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "fading": false,
+   "baking": false
+  },
+  "ok": true,
+  "frames": 162,
+  "ms": 2126
+ },
+ "errs": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ]
+}
