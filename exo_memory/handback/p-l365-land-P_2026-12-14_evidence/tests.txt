@@ -1,0 +1,7 @@
+started 08:17:11Z at 25389c2, 16 files
+exit 0 ended 08:18:20Z
+# tests 159
+# pass 159
+# fail 0
+# cancelled 0
+# skipped 0

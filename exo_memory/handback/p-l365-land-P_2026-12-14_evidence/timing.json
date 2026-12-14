@@ -1,0 +1,49 @@
+{
+ "started": "2026-12-14T08:18:42.143Z",
+ "opens": [
+  {
+   "k": 0,
+   "tree": "base",
+   "readyMs": 8969,
+   "stepsMs": 7366,
+   "errs": 1
+  },
+  {
+   "k": 0,
+   "tree": "train",
+   "readyMs": 9718,
+   "stepsMs": 8131,
+   "errs": 1
+  },
+  {
+   "k": 1,
+   "tree": "base",
+   "readyMs": 9839,
+   "stepsMs": 8175,
+   "errs": 1
+  },
+  {
+   "k": 1,
+   "tree": "train",
+   "readyMs": 11555,
+   "stepsMs": 9669,
+   "errs": 1
+  },
+  {
+   "k": 2,
+   "tree": "base",
+   "readyMs": 9292,
+   "stepsMs": 7358,
+   "errs": 1
+  },
+  {
+   "k": 2,
+   "tree": "train",
+   "readyMs": 9463,
+   "stepsMs": 7738,
+   "errs": 1
+  }
+ ],
+ "gpu": "TIME {\"mode\":\"time\",\"n\":914,\"gpu\":{\"mean\":2.809,\"p50\":2.651,\"p95\":2.977},\"contexts\":8,\"errors\":[\"Failed to load resource: the server responded with a status of 404 (Not Found)\"]}",
+ "ended": "2026-12-14T08:20:33.016Z"
+}

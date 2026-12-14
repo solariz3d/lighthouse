@@ -1,0 +1,90 @@
+{
+ "pid": 13376,
+ "shots": [
+  {
+   "name": "1_hub_his_clock.jpg",
+   "bytes": 495194
+  },
+  {
+   "name": "2_noon.jpg",
+   "bytes": 514682,
+   "sky": {
+    "clock": "Mon Dec 14 2026 12:00:00 GMT-0600 (Central Standard Time)",
+    "elev": 21.78,
+    "az": 0,
+    "day": 1,
+    "sunUp": 1,
+    "moonAge": 0.185,
+    "moonIllum": 0.301,
+    "moonElev": 7.21,
+    "ev": 0,
+    "baked": "sun"
+   }
+  },
+  {
+   "name": "3_midnight.jpg",
+   "bytes": 495783,
+   "sky": {
+    "clock": "Mon Dec 14 2026 00:00:00 GMT-0600 (Central Standard Time)",
+    "elev": -68.22,
+    "az": -180,
+    "day": 0,
+    "sunUp": 0,
+    "moonAge": 0.168,
+    "moonIllum": 0.254,
+    "moonElev": -30.73,
+    "ev": 1,
+    "baked": "dark"
+   }
+  },
+  {
+   "name": "4_idle.jpg",
+   "bytes": 539564,
+   "idle": {
+    "state": "wait",
+    "shot": 0,
+    "t": 0.504,
+    "clock": 0.017
+   }
+  }
+ ],
+ "open": {
+  "el": true,
+  "first": 10540.6,
+  "tab": "drive"
+ },
+ "rest": {
+  "world": "og",
+  "sky": {
+   "clock": "Mon Dec 14 2026 02:23:49 GMT-0600 (Central Standard Time)",
+   "elev": -53.63,
+   "az": -114.68,
+   "day": 0,
+   "sunUp": 0,
+   "moonAge": 0.171,
+   "moonIllum": 0.263,
+   "moonElev": -51.9,
+   "ev": 1,
+   "baked": "dark"
+  },
+  "size": "1707x1022"
+ },
+ "back": {
+  "clock": "Mon Dec 14 2026 02:23:56 GMT-0600 (Central Standard Time)",
+  "elev": -53.57,
+  "az": -114.59,
+  "day": 0,
+  "sunUp": 0,
+  "moonAge": 0.171,
+  "moonIllum": 0.263,
+  "moonElev": -51.94,
+  "ev": 1,
+  "baked": "dark"
+ },
+ "errors": 0,
+ "closed": {
+  "pid": 13376,
+  "forced": false,
+  "runningAfter": 0
+ }
+}
