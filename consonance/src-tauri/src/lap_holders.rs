@@ -40,6 +40,16 @@
 /// Duplicates are kept out, but the ORDER of first appearance is preserved so a caller that wants
 /// to name the lap it was allowed by can still find it. A row with no `holder` contributes
 /// nothing: a lap that cannot say whose turn it is does not get to vote yes.
+/// L370 (pane C, piece 4 fix 6): chain rows that record an EVENT in a lap, never a move of its baton: the graph's `graph-edge` and the
+/// `premise-disputed` back-edge (the seam rows, exo_memory/loop/plan_graph_build_2026-12-14-D.md). Neither carries a holder, so read as a
+/// lap's newest row either would hide whose turn it is: the end node's call_librarian (it needs "panes") would be refused. Every baton
+/// reader skips them; chain-status.js counts them (its `EVENT_CHAINS` is a copy of this list).
+pub const EVENT_CHAINS: &[&str] = &["graph-edge", "premise-disputed"];
+
+pub fn is_event_row(r: &serde_json::Value) -> bool {
+    r.get("chain").and_then(|v| v.as_str()).is_some_and(|c| EVENT_CHAINS.contains(&c))
+}
+
 pub fn open_holders(rows: &[serde_json::Value]) -> Vec<String> {
     let mut newest: Vec<(String, &serde_json::Value)> = Vec::new();
     for r in rows {
@@ -49,6 +59,9 @@ pub fn open_holders(rows: &[serde_json::Value]) -> Vec<String> {
         ) else {
             continue;
         };
+        if is_event_row(r) {
+            continue;
+        }
         let at = r.get("at").and_then(|v| v.as_u64()).unwrap_or(0);
         match newest.iter_mut().find(|(l, _)| l == lap) {
             Some(slot) => {
@@ -165,7 +178,7 @@ pub fn fanout_round(rows: &[serde_json::Value], letter: &str) -> Option<FanoutRo
     for lap in laps {
         let mut newest: Option<&serde_json::Value> = None;
         for r in rows {
-            if r.get("stage").and_then(|v| v.as_str()) != Some("chain") || r.get("lap").and_then(|v| v.as_str()) != Some(lap) {
+            if r.get("stage").and_then(|v| v.as_str()) != Some("chain") || r.get("lap").and_then(|v| v.as_str()) != Some(lap) || is_event_row(r) {
                 continue;
             }
             let at = r.get("at").and_then(|v| v.as_u64()).unwrap_or(0);
@@ -234,7 +247,7 @@ pub enum LapState {
 pub fn lap_state(rows: &[serde_json::Value], lap: &str) -> LapState {
     let mut newest: Option<&serde_json::Value> = None;
     for r in rows {
-        if r.get("stage").and_then(|v| v.as_str()) != Some("chain") || r.get("lap").and_then(|v| v.as_str()) != Some(lap) {
+        if r.get("stage").and_then(|v| v.as_str()) != Some("chain") || r.get("lap").and_then(|v| v.as_str()) != Some(lap) || is_event_row(r) {
             continue;
         }
         let at = r.get("at").and_then(|v| v.as_u64()).unwrap_or(0);
@@ -557,5 +570,46 @@ mod tests {
         assert_eq!(collect_step(&to, &[], "B"), Collect::Hold { have: 1, of: 2 });
         assert_eq!(collect_step(&to, &["B".into()], "B"), Collect::Hold { have: 1, of: 2 }, "a second ring from B is not C's");
         assert_eq!(collect_step(&to, &["B".into()], "c"), Collect::Release { of: 2 });
+    }
+
+    // ── L370 (pane C, piece 4 fix 6, red first): THE GRAPH-EDGE ROW IS COUNTED, NOT READ AS THE BATON ─────────────────────────
+    // The seam (plan_graph_build_2026-12-14-D.md) writes `{"stage":"chain","chain":"graph-edge",...}` with no holder, and
+    // `premise-disputed` likewise. Read as the newest chain row, either would hide the panes' baton: the end node's
+    // call_librarian (needs "panes") would be refused, and the lap would read as one that cannot say whose turn it is.
+
+    const D716_PANES: &str = r#"{"lap":"D716","stage":"chain","chain":"working","holder":"panes","at":100}"#;
+    const D716_EDGE: &str = r#"{"lap":"D716","stage":"chain","chain":"graph-edge","from":"n1","to":"n2","gates":["scope"],"ok":true,"at":200,"by":"app"}"#;
+    const D716_DISPUTE: &str = r#"{"lap":"D716","stage":"chain","chain":"premise-disputed","from":"C","note":"x","at":300}"#;
+
+    #[test]
+    fn l370_a_graph_edge_row_is_an_event_and_a_baton_row_is_not() {
+        let r = rows(&[D716_PANES, D716_EDGE, D716_DISPUTE]);
+        assert!(!is_event_row(&r[0]));
+        assert!(is_event_row(&r[1]) && is_event_row(&r[2]));
+    }
+    #[test]
+    fn l370_a_newer_graph_edge_row_leaves_the_panes_holding_the_lap() {
+        let r = rows(&[D716_PANES, D716_EDGE, D716_DISPUTE]);
+        assert_eq!(open_holders(&r), vec!["panes".to_string()]);
+        assert_eq!(lap_state(&r, "D716"), LapState::Open(Some("panes".into())));
+        assert!(station_allows_for_lap(Some("panes"), true, &open_holders(&r), Some((&lap_state(&r, "D716"), LapSource::Named))),
+            "the end node's call_librarian passes");
+    }
+    #[test]
+    fn l370_a_lap_with_only_event_rows_is_unknown_not_open() {
+        let r = rows(&[D716_EDGE]);
+        assert!(open_holders(&r).is_empty());
+        assert_eq!(lap_state(&r, "D716"), LapState::Unknown);
+    }
+    #[test]
+    fn l370_a_graph_edge_row_does_not_end_a_fanout_round() {
+        let edge = r#"{"lap":"L368","stage":"chain","chain":"graph-edge","from":"n1","to":"n2","ok":true,"at":700,"by":"app"}"#;
+        assert_eq!(fanout_round(&rows(&[F_LAP, edge]), "B").map(|f| f.lap), Some("L368".to_string()));
+    }
+    #[test]
+    fn l370_the_red_edge_s_baton_row_still_moves_the_holder_to_the_chair() {
+        let red = r#"{"lap":"D716","stage":"chain","chain":"working","holder":"chair","by":"panes","at":400}"#;
+        let r = rows(&[D716_PANES, D716_EDGE, red]);
+        assert_eq!(lap_state(&r, "D716"), LapState::Open(Some("chair".into())));
     }
 }

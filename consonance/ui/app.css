@@ -3,6 +3,8 @@
   --text: #E6EAF2; --muted: #8893AD; --aqua: #5EEAD4; --aqua-d: #2BB7A3; --amber: #F2B880;
   /* the two golds of the loop aura — see .chain-hold-* below for why they are this far apart */
   --gold-live: #FFC24A; --gold-chill: #9C8A52;
+  /* L370: the graph's red ring on the chair's logo dot (chain-indicator.js dotLook), a gate red and a replan owed */
+  --graph-red: #F07A6E;
 }
 * { box-sizing: border-box; }
 html, body {

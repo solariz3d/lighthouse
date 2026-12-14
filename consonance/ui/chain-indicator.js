@@ -119,6 +119,9 @@
   var RE_THIRD_PLACE = /^call_librarian \[third-place\] -> LIB \[([^\]]*)\]/;
   // L368 (B): Harmonia's landing ring (ADDRESS_TABLE row 5). Unlike the Third Place's it IS a hop, the lander handing back to LIB.
   var RE_HARMONIA = /^call_librarian \[harmonia\] -> LIB \[([^\]]*)\]/;
+  // L370 (pane C, piece 4 fix 3): the graph's red ring into MAIN (main.rs `graph_delivery_row`): a gate went red, or the graph has no
+  // edge, and the chair must replan. Its own hop, so it is never credited to the librarian as a `call_chair -> Main` would be.
+  var RE_GRAPH_RED = /^graph-red (\S+) (\S+)→(\S+) -> Main \[([^\]]*)\]/;
 
   // A FOURTH CONTRACT WITH main.rs, and it is pinned in the test against main.rs's own source for
   // the same reason the three above are: `chain_state` returns this exact sentence when every lap
@@ -168,6 +171,8 @@
     if (m) return { kind: 'handback', from: 'pane', to: 'lib', letter: 'harmonia', receipt: m[1], confirmed: confirmedReceipt('handback', m[1]) };
     m = RE_RING.exec(text);
     if (m) return { kind: 'ring', from: 'lib', to: 'orch', receipt: m[1], confirmed: confirmedReceipt('ring', m[1]) };
+    m = RE_GRAPH_RED.exec(text);
+    if (m) return { kind: 'graph-red', from: m[2], to: m[3], lap: m[1], receipt: m[4], confirmed: confirmedReceipt('graph-red', m[4]) };
     return null;                                          // FAILED / REFUSED / EXPIRED land here
   }
 
@@ -185,6 +190,7 @@
     var m = RE_HANDBACK.exec(text);
     if (m) return m[1];
     if (RE_RING.test(text)) return 'LIB';
+    if (RE_GRAPH_RED.test(text)) return 'graph';         // L370: the graph rang, not the librarian
     return null;
   }
 
@@ -256,7 +262,7 @@
       var hop = readHop(entries[j]);
       if (!hop) continue;
       var ts = Number(entries[j].ts) || 0;
-      if (hop.kind === 'ring') {
+      if (hop.kind === 'ring' || hop.kind === 'graph-red') {   // L370: the red ring hands the leg back to the chair, as a ring does
         lastRingTs = ts;
       } else if (hop.kind === 'dispatch') {
         var label = paneLabel(hop.paneId, letters);
@@ -322,6 +328,7 @@
       case 'dispatch': return { who: 'pane ' + paneLabel(hop.paneId, letters), verb: 'to hand back to LIB' };
       case 'handback': return { who: 'LIB', verb: 'to ring the orchestrator' };
       case 'ring': return { who: 'orch', verb: 'to dispatch' };
+      case 'graph-red': return { who: 'orch', verb: 'to replan: a graph gate is red' };
       default: return null;
     }
   }
@@ -386,6 +393,7 @@
       case 'dispatch': return 'terminal';
       case 'handback': return 'librarian';
       case 'ring': return 'main';
+      case 'graph-red': return 'main';
       default: return null;
     }
   }
@@ -423,6 +431,7 @@
       case 'dispatch': return 'panes';
       case 'handback': return 'librarian';
       case 'ring': return 'orch';
+      case 'graph-red': return 'orch';
       default: return null;
     }
   }
@@ -433,6 +442,7 @@
       case 'dispatch': return paneLabel(hop.paneId, letters);
       case 'handback': return 'LIB';
       case 'ring': return 'orch';
+      case 'graph-red': return 'orch';
       default: return '?';
     }
   }
@@ -443,6 +453,7 @@
       case 'dispatch': return 'orch -> pane ' + paneLabel(hop.paneId, letters);
       case 'handback': return 'pane ' + hop.letter + ' -> LIB';
       case 'ring': return 'LIB -> orch';
+      case 'graph-red': return 'graph ' + hop.lap + ' ' + hop.from + '→' + hop.to + ' -> orch (a gate is red)';
       default: return '?';
     }
   }
@@ -697,7 +708,14 @@
   function chainView(entries, nowMs, opts) {
     opts = opts || {};
     var chain = opts.chain && typeof opts.chain === 'object' ? opts.chain : null;
-    return decorateTabs(chainViewCore(entries, nowMs, opts), chain, entries);
+    var view = decorateTabs(chainViewCore(entries, nowMs, opts), chain, entries);
+    // L370 (pane C, piece 4 fix 3): the newest hop is the graph's red ring, so the chair's dot wears a red ring (dotLook) until a newer
+    // hop answers it. The ring reports the GATE, a fact whatever the receipt, so a queued (DeliveredFromQueue) or unconfirmed ring draws
+    // red too; only its ARROW waits on a confirmed receipt, as every hop's does. A ring never attempted draws none.
+    var boardUsable = Array.isArray(entries) && !blindOpen(entries);
+    var found = boardUsable ? latestHop(entries) : null;
+    view.graphRed = !!(found && found.hop.kind === 'graph-red' && found.hop.receipt !== 'NotAttempted');
+    return view;
   }
 
   // ---- wiring (browser only) ---------------------------------------------------------------
@@ -772,7 +790,7 @@
    * the style (wins where it resolves, so app.css stays the source of truth). The literals below
    * are app.css:3 and :5 and the test pins them against that file rather than trusting this comment.
    */
-  var RADIANT = '#FFC24A', AMBER = '#F2B880', CHILL = '#9C8A52', MUTED = '#8893AD';
+  var RADIANT = '#FFC24A', AMBER = '#F2B880', CHILL = '#9C8A52', MUTED = '#8893AD', GRAPH_RED = '#F07A6E';
 
   /**
    * The four looks of AMENDMENT 2, moved from the tabs onto the ACTIVE DOT. The separation is
@@ -788,6 +806,12 @@
    * assertable without a browser. `null` means "leave it at its base colour".
    */
   function dotLook(view, station) {
+    var d = baseDotLook(view, station);
+    // L370: the graph's red ring, on the seat that must replan and only there.
+    if (d && view.graphRed && station === view.tab) { d.stroke = GRAPH_RED; d.strokeVar = 'var(--graph-red)'; d.dash = null; }
+    return d;
+  }
+  function baseDotLook(view, station) {
     var look = view.tabLook;
     if (look === 'unknown') {
       return { fill: 'none', fillVar: null, stroke: MUTED, strokeVar: 'var(--muted)', dash: '2.2 2.2', r: 4.2, breathe: null, opacity: 0.7 };

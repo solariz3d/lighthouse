@@ -1186,6 +1186,26 @@ test('gate/delivery: a REFUSAL or a FAILURE is not a delivery - the clause the w
   cleanup();
 });
 
+// L370 (pane C, piece 4 fix 5, red first): the graph's two board rows (main.rs `graph_delivery_row`) resolve to a station, so a
+// graph edge is a ring of the panes' station and a graph's red ring to MAIN is a ring of the chair's.
+test('gate/delivery: a graph edge is a delivery to the panes, and a graph red ring is one to the chair', () => {
+  const { mod, cleanup } = fixture();
+  const d = (t) => mod.deliveryStation(t, []);
+  assert.strictEqual(d('graph-edge D716 n1→n2 -> C [DeliveredFromQueue]: "[graph:D716 n1→n2] p"'), 'panes');
+  assert.strictEqual(d('graph-edge D716 n1→n2 -> C [Received]: "p"'), 'panes');
+  assert.strictEqual(d('graph-red D716 n2→n3 -> Main [Received]: "gate scope red"'), 'chair');
+  assert.strictEqual(d('graph-red D716 n2→n3 -> Main [NotAttempted]: "x"'), null, 'never attempted is not a delivery');
+  assert.strictEqual(d('graph-edge D716 n1→n2 -> C [NotAttempted]: "x"'), null);
+  assert.strictEqual(d('a prose line: graph-red D716 n2→n3 -> Main [Received]'), null, 'anchored at the head');
+  assert.strictEqual(d('graph-red D716 -> Main [Received]: "no edge"'), null, 'the edge is part of the shape');
+  cleanup();
+});
+test('gate/delivery: the graph row shapes are the ones main.rs writes', () => {
+  const rs = fs.readFileSync(path.join(__dirname, '..', 'src-tauri', 'src', 'main.rs'), 'utf8');
+  assert.ok(rs.includes('"graph-edge {lap} {from}→{to} -> {letter} [{receipt}]: \\"{preview}\\""'), 'the edge row moved in main.rs');
+  assert.ok(rs.includes('"graph-red {lap} {from}→{to} -> Main [{receipt}]: \\"{preview}\\""'), 'the red row moved in main.rs');
+});
+
 test('gate/delivery: a REAL delivery whose PREVIEW quotes a failure still counts', () => {
   /* THE MUTANT THAT SURVIVED, and it was not a missing test — it was a real defect. The first
    * draft opened with a keyword guard, `/REFUSED|FAILED|NotAttempted/`. Deleting it changed
