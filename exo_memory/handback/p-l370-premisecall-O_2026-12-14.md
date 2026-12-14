@@ -51,3 +51,21 @@ Pane O (sibling-36313935), machine D. Order: chair, L370 17:08Z (TIER prove it, 
 
 ## Corrections
 None to earlier claims. In this order's work I wrote the slash fix after the first green run, so the row went red a second time before its final green. Both reds are above.
+
+## 5. Addendum 17:21Z: §4's respawn-gap residual closed on the same branch
+Order: chair, 17:15Z. `route_premise_on` is C's function, taken on this branch by the chair's routing.
+
+- **The two lines.** `9b29a2b8e` on `o-l370-premisecall`, pushed. checked: `git ls-remote origin o-l370-premisecall` → `9b29a2b8e1d3`. In main.rs `route_premise_on`:
+  - the awake check is `contains_key(MAIN_SID) && !respawning(MAIN_SID)`;
+  - the gate line is `hold_for_respawn(app, MAIN_SID, &stamped, &preview).or_else(|| gate_or_queue(app, MAIN_SID, &stamped, &preview)).is_some()`.
+  - The order wrote `crate::`; inside main.rs the bare names are the five executors' form.
+- **What it does.** A dispute in the 1–2 s respawn gap is queued in the chair's inbox and delivered when the new session is Ready.
+  - The held text is the same stamped message the gate would queue, so `drain_inboxes` still counts it through `premise::of_message`.
+  - The ledger row is written before the hold, as before.
+- **The row.** `l370_fixed_seat_retire_tests::a_dispute_in_the_respawn_gap_is_held_and_delivered_not_dropped`.
+  - It pins the awake check, and the hold before the gate and before any direct write.
+  - It also checks that `premise::of_message` reads a stamped `premise::message` as `("C", "D716")`, so the drain counts the held one.
+  - Red before the lines. checked: `C:\consonance-scratch\o-l370\gap-red.out` → panicked "a respawning chair is not 'not awake'".
+  - Green after. checked: `gap-green.out`, the same filters as §3 → "ok. 501 passed; 0 failed", l370 12 of 12, premise 19. The 7 warnings are the same pre-existing set.
+- **Scans on the diff:** credential grep 0, the five-name grep 0, pronoun grep 0, keyscan {} plain and joined.
+- **What every ring into a fixed seat now does.** All seven paths hold while the seat is started again: the five executors, hand_on's red ring and the premise back-edge. Still open: reply-slot.js `RING` and `graph:` (C's §4.2, hooks).
