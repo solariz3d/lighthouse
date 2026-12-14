@@ -33,6 +33,7 @@ mod harvest_guard;  // the capture watcher's recovery + liveness policy; one mut
 mod sync_launch;  // pull-verify-then-start, and the retire rule for a second machine (C, L052)
 mod pane_exit;  // a pane's claude process ending by itself: shown, recorded, a fixed seat reopened ONCE (A, D143)
 mod close_small;  // "Compact warm seats" (was "Close for the night"): the click's check, the ask, the compaction read from the transcript (B, L212)
+mod graph;  // L370 piece 2: hand_on, the pane verb whose destination is the registered graph, not the address table (O)
 mod retire;  // L368 piece 2: the retire marker, read at a spawn before the resume decision; a builder's hand-back writes it (O)
 mod cut_at_handback;  // a listed builder pane cut at its hand-back, or before its dispatch when cold and large; the key is empty by default (B, L218)
 mod priority;  // High class and no EcoQoS for this process and its WebView2 children, set at startup and kept (A, D338)
@@ -21256,6 +21257,15 @@ fn main() {
                             } else {
                                 let _ = reply.send(pane_call_librarian_exec(&chair_handle, from.as_deref(), &text));
                             }
+                        }
+                        mcp::ChairCmd::HandOn { from, handback, reply } => {
+                            // L370 piece 2: a pane handing on a graph node. Same expiry rule: never fire late, drop LOUD. The gates and
+                            // the delivery run on hand_on_exec's own thread, so this loop is not held while they run.
+                            if reply.is_closed() {
+                                chair_audit(&chair_handle, "hand_on: EXPIRED unexecuted (caller timed out before the actuator ran)".to_string());
+                                continue;
+                            }
+                            let _ = reply.send(graph::hand_on_exec(&chair_handle, from.as_deref(), &handback));
                         }
                         mcp::ChairCmd::Scrollback { target, reply } => {
                             if reply.is_closed() {
