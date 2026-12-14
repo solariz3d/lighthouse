@@ -61,3 +61,44 @@ Falsifier: wrong if any look needs an install or a change on main to be seen, or
   - that `leftcolumn.js`'s capture `eat` does not swallow the drag on the canvas;
   - one still mid-orbit.
 - Hand back as an addendum to B's L365 hand-back.
+
+## Amended 01:1x: his 01:10, the racing city (librarian)
+
+His words, verbatim, are in the brief at 01:10. In short: the outside is "a solarpunk-brutalism racing city" of track ribbons made with the builder, for show. One of them is a real track "AROUND THE HUB", built first with the builder, and drivable in AC as an easter egg.
+
+**The seam that makes this honest:**
+- The builder's geometry core is pure JS: `src/geom/mesh.js` `buildMesh(path, segments)` turns a track document into a scene, the same triangles the kn5 export writes. The preview already draws that mesh as batches: `app/preview/batches.js:1`, "a src/geom mesh ... as draw batches for the renderer".
+- So the hub can draw a track from its document with the builder's own code, and the AC export of the same document is the same road. There is one source and two outputs. It must not be a second, hand-made copy of the road.
+
+**Part 7a (C, the looks), changed:**
+- The lead look is the racing city, in 2 or 3 variants that differ in kind. For example:
+  - ribbons high over the city on piers;
+  - ribbons weaving between towers at many heights;
+  - ribbons over water and through a cut.
+- Keep one non-track look from the first list for contrast.
+- Make the ribbons with `src/geom` from simple track documents, never with hand-made geometry, so what he picks is what the build can make.
+- The rest stands: research, renders from the four outward shots at noon, dusk and night, the artifact, and nothing into the product before his pick.
+- Research adds how games show tracks beyond the play space for spectacle. The Acceleracers rule holds: mood only.
+
+**Part 7b (O, after its day-and-night hand-back): the real track round the hub, built first, as he ordered.**
+1. **Design:**
+   - A closed circuit, at real scale, whose route runs round the Showroom. The car park sits in its infield, and the track passes the open sides and climbs past the upper floors, so the four outward shots see it.
+   - Use the room's measures from `W.solar.info()` on d713d85 (half 39.75 m; the slab and its floors) and the hub's world coordinates, so the track's place is fixed relative to the car park.
+2. **Build it with the builder** as a document: the vocabulary and pieces a user would use (`src/doc`), on the track maths of `research/t180_track_mathematics_2026-09-28.md`. It must pass the builder's own checks: `src/geom/bvh.js` selfCheck and the validate panel.
+3. **Export it to AC** with the builder's export, into scratch only.
+   - Do NOT install it into AC, and do NOT open AC, without announcing it to him first (standing rule).
+   - Name the track with a label only. Its files stay out of git.
+4. **Draw it in the hub, a sketch only:** the hub builds the same document's mesh through `src/geom` and draws it outside the car park. Report the open-time cost and the frame cost.
+   - If the build is too slow at open, say by how much. Doing it off the main thread or caching it is A's kind of question, for the build stage.
+5. **Hand back** at `handback/p-l365-track-O_2026-12-14.md`, with:
+   - stills from the four outward shots and one aerial;
+   - the track's length and its checks;
+   - where the export sits in scratch.
+
+**Open, his calls:**
+- How the egg is found: a hidden Drive entry, a key, or something else.
+- Whether the decorative ribbons may ever be drivable.
+
+**Falsifier:**
+- If the hub's drawn road and the AC export of the same document differ by more than float error at any station, there are two roads, and the seam above failed.
+- If the track fails the builder's own checks, it is not a "real track".
