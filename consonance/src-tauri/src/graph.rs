@@ -881,7 +881,6 @@ fn node_pane(p: &Prepared, id: &str) -> String {
 /// first, a busy pane queues it), with the graph label and without the order note. Ok(how it went) once delivered or queued.
 /// `froms`: the from-nodes whose hand-backs the packet carries (one, or every in-edge of a join, L378).
 fn deliver(app: &tauri::AppHandle, lap: &str, p: &Prepared, e: &Edge, froms: &[String], root: Option<&Path>) -> Result<String, String> {
-    use tauri::Manager;
     let from = p.graph.nodes.iter().find(|n| n.id == p.from).ok_or("the from-node vanished")?;
     let to = p.graph.nodes.iter().find(|n| n.id == e.to).ok_or("the to-node vanished")?;
     let backs: Vec<&Node> = froms.iter().filter_map(|f| p.graph.nodes.iter().find(|n| &n.id == f)).collect();
