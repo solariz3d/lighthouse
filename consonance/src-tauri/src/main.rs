@@ -32682,12 +32682,16 @@ mod l374_seat_close_tests {
     /// (4) A test's log row is not written into the live data dir, however the path is spelled; any other dir is written.
     #[test]
     fn a_test_never_logs_into_the_live_data_dir() {
-        let live = Path::new(r"C:\Consonance\data");
+        // built under the temp dir, so no machine's own path is written into the test (portable-paths)
+        let root = std::env::temp_dir().join("Consonance");
+        let live_buf = root.join("data");
+        let live = live_buf.as_path();
+        let shown = live.to_string_lossy().to_string();
         assert!(plog_skips(live, live));
-        assert!(plog_skips(Path::new("C:/Consonance/data/"), live), "the same dir, slashes and a trailing one");
-        assert!(plog_skips(Path::new(r"c:\consonance\DATA"), live), "Windows paths are case-blind");
+        assert!(plog_skips(Path::new(&format!("{}/", shown.replace('\\', "/"))), live), "the same dir, slashes and a trailing one");
+        assert!(plog_skips(Path::new(&shown.to_uppercase()), live), "Windows paths are case-blind");
         assert!(!plog_skips(&std::env::temp_dir().join("consonance-test-data"), live));
-        assert!(!plog_skips(Path::new(r"C:\Consonance\data2"), live), "a sibling dir is not the live one");
+        assert!(!plog_skips(&root.join("data2"), live), "a sibling dir is not the live one");
     }
 
     /// (4) `plog` asks it, under test only, against the data dir the live config names.
