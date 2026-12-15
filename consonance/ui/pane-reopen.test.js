@@ -129,6 +129,14 @@ t('a respawn that lands after the pane was dimmed undims it and takes its ↻ aw
   assert.ok(!pane.head.children.some((c) => c.className === 'preopen'), 'the ↻ stays on a live pane');
 });
 
+t("a respawn with no exit before it (a lap close starting the seat fresh) clears the old screen and sends the size", () => {
+  const pane = makePane("committee");
+  const app = load(pane, "B");
+  app.onPaneReopened("B");                                     // the old child was killed by the hub: no pane-exit came
+  assert.ok(pane.calls.includes("reset"), "the new session draws over the old screen");
+  assert.deepStrictEqual(app.log, ["pty_resize 40x200"], "the new PTY was never told its size: " + app.log.join(", "));
+});
+
 (async () => {
   for (const [name, fn] of queue) {
     try { await fn(); console.log('  ok   ' + name); pass++; }

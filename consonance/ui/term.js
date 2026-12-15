@@ -1132,10 +1132,10 @@ function onPaneExit(payload) {
 function onPaneReopened(id) {
   const p = panes.get(id);
   if (!p) return;
-  // a respawn (lap close, retire) can land after the old child's exit dimmed the pane: the new session is live, so undim it
-  p.el.classList.remove('dead');
-  const btn = p.el.querySelector('.preopen');
-  if (btn) btn.remove();
+  // a respawn (lap close, retire) can land after the old child's exit dimmed the pane, or with no exit event at all (the
+  // hub killed the old child itself): either way the new session is live, so undim it, clear the old screen and let
+  // fitPane send the new PTY its size
+  resetForReopen(p);
   setSeatWake(p.role, 'awake');
   setTimeout(() => fitPane(id), 80);
 }
