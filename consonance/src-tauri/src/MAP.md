@@ -119,7 +119,7 @@ the functions do. Functions marked * are `#[tauri::command]`.
 ## `sync_launch.rs`, by area
 
 - **The launch verdict.** `decide`, `seam_line`.
-- **Retiring a machine's past.** `retire_plan`, `apply_retire`, `attic_for`, `read_carried`.
+- **Retiring a machine's past.** `retire_plan`, `apply_retire`, `attic_for`, `read_carried`. The attic keeps the newest per seat: a landed retire prunes that sid's older attic transcripts (`RetireOutcome::prune_error` names a prune that failed).
 - **Promotion and adoption.** `read_completion`, `promotion_open`, `read_adopted`, `write_adopted`, `read_live_host`.
 - **The stick: arriving.** `layout_at`, `find_stick`, `arrive`, `await_handshake`, `offer_for`, `record_keep`, `rehearsal_is_quiet`, `keep_awake_work`, `kill_replaced`.
 - **The stick: leaving.** `await_seats`, `enter_flight`, `await_flights`, `run_leave`, `write_leave_result`, `leave_cleanup`.

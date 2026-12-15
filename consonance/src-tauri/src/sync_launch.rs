@@ -476,6 +476,10 @@ pub struct RetireOutcome {
     /// The transcript here IS the conversation the stick placed (see `read_carried`), so it was
     /// left where `--resume` finds it. Not moved, not an error, not absent — a fourth fact.
     pub kept_carried: bool,
+    /// Present iff the move landed and removing this seat's older attic transcripts then failed,
+    /// naming each file (or the folder) that could not be removed. The retire itself still stands:
+    /// `moved` is true and `error` is None, so a caller that reads only those two sees a retire.
+    pub prune_error: Option<String>,
 }
 
 /// THE ATTIC IS OUTSIDE `~/.claude/projects/`, DELIBERATELY, AND THE PACKET SAID "a projects
@@ -488,11 +492,13 @@ pub struct RetireOutcome {
 /// this machine's past" or "the seat did not wake at all". Moving it out of the indexed tree is
 /// what makes the retirement real rather than a rename.
 ///
-/// TIMESTAMPED, and that is the second lesson from the same function: `resume_pane` writes a single
-/// `<id>.jsonl.orphaned` and `remove_file`s the previous one first, so its archive is exactly one
-/// deep and the second retirement destroys the first. Here every retirement keeps its own name.
-/// "RETIRE, NEVER OVERWRITE is the keeper's word, and the attic is what makes it true rather than
-/// a label."
+/// ONE PER SEAT, THE NEWEST. The attic holds one transcript for each session id: when a retire's
+/// move lands, `apply_retire` removes that sid's older `<sid>.<stamp>.jsonl` files in the same attic
+/// folder. It never touches another sid's file or a file that does not end `.jsonl`, and it prunes
+/// nothing when the move did not land (no transcript, kept as carried, or the rename failed), so the
+/// older copy is let go only once the newer one is in place. The name stays timestamped so the new
+/// file never lands on the old one's name before that point. The move out of `projects/` above
+/// still stands: pruning only changes what the attic keeps, not where a retired transcript goes.
 pub fn attic_for(home: &Path, encoded_cwd: &str, sid: &str, stamp: &str) -> PathBuf {
     home.join(".claude")
         .join("consonance-attic")
@@ -602,6 +608,7 @@ pub fn apply_retire(plan: &[SeatTranscript], carried: &HashMap<String, String>) 
                     moved: false,
                     error: None,
                     kept_carried: false,
+                    prune_error: None,
                 };
             }
             if let Some(line) = carried.get(&s.sid) {
@@ -613,20 +620,68 @@ pub fn apply_retire(plan: &[SeatTranscript], carried: &HashMap<String, String>) 
                         moved: false,
                         error: None,
                         kept_carried: true,
+                        prune_error: None,
                     };
                 }
             }
             let mkdir = s.to.parent().map(std::fs::create_dir_all).unwrap_or(Ok(()));
             let res = mkdir.and_then(|_| std::fs::rename(&s.from, &s.to));
             match res {
-                Ok(()) => RetireOutcome {
-                    seat: s.seat.clone(),
-                    from: s.from.clone(),
-                    to: s.to.clone(),
-                    moved: true,
-                    error: None,
-                    kept_carried: false,
-                },
+                Ok(()) => {
+                    // The new one has landed: let go of this sid's older attic transcripts, and
+                    // only those (see `attic_for`). A failure here is named, never swallowed, and
+                    // does not undo the retire.
+                    let mut failed: Vec<String> = Vec::new();
+                    if let (Some(dir), Some(keep)) = (s.to.parent(), s.to.file_name()) {
+                        let prefix = format!("{}.", s.sid);
+                        match std::fs::read_dir(dir) {
+                            Err(e) => failed.push(format!("{}: {e}", dir.display())),
+                            Ok(entries) => {
+                                for entry in entries {
+                                    let entry = match entry {
+                                        Ok(x) => x,
+                                        Err(e) => {
+                                            failed.push(format!("{}: {e}", dir.display()));
+                                            continue;
+                                        }
+                                    };
+                                    let name = entry.file_name();
+                                    if name == keep {
+                                        continue;
+                                    }
+                                    let Some(n) = name.to_str() else { continue };
+                                    let older = n
+                                        .strip_prefix(&prefix)
+                                        .and_then(|rest| rest.strip_suffix(".jsonl"))
+                                        .is_some_and(|stamp| !stamp.is_empty());
+                                    if !older {
+                                        continue;
+                                    }
+                                    match entry.file_type() {
+                                        Ok(t) if t.is_file() => {}
+                                        Ok(_) => continue,
+                                        Err(e) => {
+                                            failed.push(format!("{n}: {e}"));
+                                            continue;
+                                        }
+                                    }
+                                    if let Err(e) = std::fs::remove_file(entry.path()) {
+                                        failed.push(format!("{n}: {e}"));
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    RetireOutcome {
+                        seat: s.seat.clone(),
+                        from: s.from.clone(),
+                        to: s.to.clone(),
+                        moved: true,
+                        error: None,
+                        kept_carried: false,
+                        prune_error: if failed.is_empty() { None } else { Some(failed.join("; ")) },
+                    }
+                }
                 Err(e) => RetireOutcome {
                     seat: s.seat.clone(),
                     from: s.from.clone(),
@@ -634,6 +689,7 @@ pub fn apply_retire(plan: &[SeatTranscript], carried: &HashMap<String, String>) 
                     moved: false,
                     error: Some(e.to_string()),
                     kept_carried: false,
+                    prune_error: None,
                 },
             }
         })
@@ -1966,11 +2022,37 @@ mod tests {
         let _ = std::fs::remove_dir_all(&home);
     }
 
-    /// THE LESSON FROM `resume_pane`, which keeps a single `.orphaned` file and deletes the
-    /// previous one: an archive exactly one deep destroys the first retirement on the second
-    /// migration. Two migrations, two files, both readable.
+    /// The attic files a seat's sid holds in one attic folder, as (name, contents), sorted by name.
+    fn attic_files_of(dir: &Path, sid: &str) -> Vec<(String, String)> {
+        let mut v: Vec<(String, String)> = std::fs::read_dir(dir)
+            .map(|rd| {
+                rd.filter_map(|e| e.ok())
+                    .map(|e| e.file_name().to_string_lossy().into_owned())
+                    .filter(|n| n.starts_with(&format!("{sid}.")) && n.ends_with(".jsonl"))
+                    .map(|n| {
+                        let body = std::fs::read_to_string(dir.join(&n)).unwrap_or_default();
+                        (n, body)
+                    })
+                    .collect()
+            })
+            .unwrap_or_default();
+        v.sort();
+        v
+    }
+
+    /// An older attic file for the first seat, as an earlier retire would have left it.
+    fn seed_older_attic_file(home: &Path, body: &str) -> PathBuf {
+        let s = &seats()[0];
+        let p = attic_for(home, &s.2, &s.1, "20260901-0800");
+        std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+        std::fs::write(&p, body).unwrap();
+        p
+    }
+
+    /// THE ATTIC KEEPS ONE TRANSCRIPT PER SEAT, THE NEWEST. Two retirements of the same seat leave
+    /// one file for it: the second, with the second's bytes.
     #[test]
-    fn a_second_retirement_does_not_destroy_the_first() {
+    fn a_second_retirement_leaves_only_the_newest_for_that_seat() {
         let home = fixture_root("twice");
         let first = retire_plan(&home, &seats(), "20260909-0800");
         std::fs::create_dir_all(first[0].from.parent().unwrap()).unwrap();
@@ -1981,9 +2063,130 @@ mod tests {
         std::fs::write(&second[0].from, "tuesday").unwrap();
         apply_retire(&second, &HashMap::new());
 
-        assert_ne!(first[0].to, second[0].to, "the stamp must make the names distinct");
-        assert_eq!(std::fs::read_to_string(&first[0].to).unwrap(), "monday");
-        assert_eq!(std::fs::read_to_string(&second[0].to).unwrap(), "tuesday");
+        let name = second[0].to.file_name().unwrap().to_string_lossy().into_owned();
+        assert_eq!(
+            attic_files_of(second[0].to.parent().unwrap(), &second[0].sid),
+            vec![(name, "tuesday".to_string())]
+        );
+        let _ = std::fs::remove_dir_all(&home);
+    }
+
+    /// The prune is by sid. Another sid's transcript in the same attic folder stays, including one
+    /// whose sid merely begins with the retiring one's.
+    #[test]
+    fn a_retirement_leaves_another_seats_attic_files_alone() {
+        let home = fixture_root("other-seat");
+        let plan = retire_plan(&home, &seats(), "20260910-0800");
+        let dir = plan[0].to.parent().unwrap().to_path_buf();
+        std::fs::create_dir_all(&dir).unwrap();
+        let other = dir.join("0c0c0c0f-9999.20260901-0800.jsonl");
+        let longer = dir.join(format!("{}0.20260901-0800.jsonl", plan[0].sid));
+        std::fs::write(&other, "another seat").unwrap();
+        std::fs::write(&longer, "a sid that begins with this one's").unwrap();
+        seed_older_attic_file(&home, "monday");
+        std::fs::create_dir_all(plan[0].from.parent().unwrap()).unwrap();
+        std::fs::write(&plan[0].from, "tuesday").unwrap();
+
+        apply_retire(&plan, &HashMap::new());
+
+        assert!(other.exists() && longer.exists(), "another seat's attic file must survive");
+        let _ = std::fs::remove_dir_all(&home);
+    }
+
+    /// Only transcripts are pruned: a file under the seat's sid that does not end `.jsonl` stays.
+    #[test]
+    fn a_retirement_leaves_files_that_are_not_transcripts_alone() {
+        let home = fixture_root("not-jsonl");
+        let plan = retire_plan(&home, &seats(), "20260910-0800");
+        let dir = plan[0].to.parent().unwrap().to_path_buf();
+        std::fs::create_dir_all(&dir).unwrap();
+        let note = dir.join(format!("{}.20260901-0800.txt", plan[0].sid));
+        std::fs::write(&note, "a note").unwrap();
+        seed_older_attic_file(&home, "monday");
+        std::fs::create_dir_all(plan[0].from.parent().unwrap()).unwrap();
+        std::fs::write(&plan[0].from, "tuesday").unwrap();
+
+        apply_retire(&plan, &HashMap::new());
+
+        assert!(note.exists(), "a file that is not a transcript must survive");
+        let _ = std::fs::remove_dir_all(&home);
+    }
+
+    /// The older file is let go only once the newer one has landed. No transcript here: nothing
+    /// moved, so nothing is pruned.
+    #[test]
+    fn nothing_is_pruned_when_the_seat_had_no_transcript() {
+        let home = fixture_root("prune-absent");
+        let older = seed_older_attic_file(&home, "monday");
+        let plan = retire_plan(&home, &seats(), "20260910-0800");
+
+        apply_retire(&plan, &HashMap::new());
+
+        assert_eq!(std::fs::read_to_string(&older).unwrap(), "monday");
+        let _ = std::fs::remove_dir_all(&home);
+    }
+
+    /// A transcript kept as the stick's placed conversation did not move, so nothing is pruned.
+    #[test]
+    fn nothing_is_pruned_when_the_transcript_is_kept_as_carried() {
+        let home = fixture_root("prune-carried");
+        let older = seed_older_attic_file(&home, "monday");
+        let plan = retire_plan(&home, &seats(), "20260910-0800");
+        let carried = convo("2026-06-30T05:00:00.000Z");
+        std::fs::create_dir_all(plan[0].from.parent().unwrap()).unwrap();
+        std::fs::write(&plan[0].from, &carried).unwrap();
+        write_receipt(&home, &plan[0].sid, carried.lines().nth(1).unwrap());
+
+        let out = apply_retire(&plan, &read_carried(&carried_receipt_path(&home)).unwrap());
+
+        assert!(out[0].kept_carried, "fixture: the transcript must be kept as carried");
+        assert_eq!(std::fs::read_to_string(&older).unwrap(), "monday");
+        let _ = std::fs::remove_dir_all(&home);
+    }
+
+    /// A move that failed landed nothing, so nothing is pruned: the older file is still the net.
+    #[test]
+    fn nothing_is_pruned_when_the_move_fails() {
+        let home = fixture_root("prune-failed");
+        let older = seed_older_attic_file(&home, "monday");
+        let plan = retire_plan(&home, &seats(), "20260910-0800");
+        // A non-empty directory where the new attic file would go: the rename cannot replace it.
+        std::fs::create_dir_all(&plan[0].to).unwrap();
+        std::fs::write(plan[0].to.join("blocker"), "x").unwrap();
+        std::fs::create_dir_all(plan[0].from.parent().unwrap()).unwrap();
+        std::fs::write(&plan[0].from, "tuesday").unwrap();
+
+        let out = apply_retire(&plan, &HashMap::new());
+
+        assert!(out[0].error.is_some(), "fixture: the move must have failed");
+        assert_eq!(std::fs::read_to_string(&older).unwrap(), "monday");
+        let _ = std::fs::remove_dir_all(&home);
+    }
+
+    /// A prune that fails does not fail the retire, and it is named in the outcome. The older file
+    /// is held open with no sharing, so Windows refuses to delete it.
+    #[cfg(windows)]
+    #[test]
+    fn a_prune_that_fails_is_named_and_the_retire_still_stands() {
+        use std::os::windows::fs::OpenOptionsExt;
+        let home = fixture_root("prune-held");
+        let older = seed_older_attic_file(&home, "monday");
+        let plan = retire_plan(&home, &seats(), "20260910-0800");
+        std::fs::create_dir_all(plan[0].from.parent().unwrap()).unwrap();
+        std::fs::write(&plan[0].from, "tuesday").unwrap();
+        let held = std::fs::OpenOptions::new().read(true).share_mode(0).open(&older).unwrap();
+
+        let out = apply_retire(&plan, &HashMap::new());
+        drop(held);
+
+        let older_name = older.file_name().unwrap().to_string_lossy().into_owned();
+        assert!(
+            out[0].moved
+                && out[0].error.is_none()
+                && out[0].prune_error.as_deref().is_some_and(|e| e.contains(&older_name)),
+            "{:?}",
+            out[0]
+        );
         let _ = std::fs::remove_dir_all(&home);
     }
 
@@ -1998,6 +2201,7 @@ mod tests {
             moved: false,
             error: Some("Access is denied. (os error 5)".into()),
             kept_carried: false,
+            prune_error: None,
         }];
         let line = seam_line(&decide(&synced(Some("laptop-L"), Some("desktop-D"))), &out);
         assert!(line.contains("RETIRE FAILED for main"));
@@ -2094,6 +2298,7 @@ mod tests {
             moved: false,
             error: None,
             kept_carried: true,
+            prune_error: None,
         }];
         let line = seam_line(&decide(&synced(Some("laptop-L"), Some("desktop-D"))), &out);
         assert!(line.contains("RETIRED 0 transcript(s), 0 seat(s) had none here"), "{line}");
