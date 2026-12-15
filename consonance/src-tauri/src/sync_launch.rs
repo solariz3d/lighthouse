@@ -428,6 +428,14 @@ pub fn seam_line(v: &Verdict, retired: &[RetireOutcome]) -> String {
         for r in &moved {
             s.push_str(&format!("; {} -> {}", r.seat, r.to.display()));
         }
+        for r in moved.iter().filter(|r| r.prune_error.is_some()) {
+            // The retire stands and nothing is lost: the older attic copy just stays beside the new one.
+            s.push_str(&format!(
+                "; ATTIC PRUNE FAILED for {} ({}) — the older attic copy stays",
+                r.seat,
+                r.prune_error.as_deref().unwrap_or("unknown")
+            ));
+        }
         if !kept.is_empty() {
             s.push_str(&format!("; KEPT {} the stick placed", kept.len()));
             for r in &kept {
@@ -2206,6 +2214,27 @@ mod tests {
         let line = seam_line(&decide(&synced(Some("laptop-L"), Some("desktop-D"))), &out);
         assert!(line.contains("RETIRE FAILED for main"));
         assert!(line.contains("will resume THIS machine's transcript"));
+    }
+
+    /// A retire whose clearing of the older attic copy failed is still a retire, and the row names
+    /// what could not be removed, so it can be found in the log and not only in the outcome.
+    #[test]
+    fn the_seam_row_names_a_prune_that_failed_and_still_counts_the_retire() {
+        let out = vec![RetireOutcome {
+            seat: "main".into(),
+            from: PathBuf::from("a"),
+            to: PathBuf::from("b"),
+            moved: true,
+            error: None,
+            kept_carried: false,
+            prune_error: Some("sid-1.20260909-0800.jsonl: Access is denied. (os error 5)".into()),
+        }];
+        let line = seam_line(&decide(&synced(Some("laptop-L"), Some("desktop-D"))), &out);
+        assert!(
+            line.contains("RETIRED 1 transcript(s)")
+                && line.contains("ATTIC PRUNE FAILED for main (sid-1.20260909-0800.jsonl: Access is denied. (os error 5))"),
+            "{line}"
+        );
     }
 
     /// The row a reader can act on: which seats moved, and to where.
