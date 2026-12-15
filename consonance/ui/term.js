@@ -1132,6 +1132,10 @@ function onPaneExit(payload) {
 function onPaneReopened(id) {
   const p = panes.get(id);
   if (!p) return;
+  // a respawn (lap close, retire) can land after the old child's exit dimmed the pane: the new session is live, so undim it
+  p.el.classList.remove('dead');
+  const btn = p.el.querySelector('.preopen');
+  if (btn) btn.remove();
   setSeatWake(p.role, 'awake');
   setTimeout(() => fitPane(id), 80);
 }

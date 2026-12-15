@@ -119,6 +119,16 @@ t('a failed ↻ also leaves the pane dead with its ↻, not looking alive', asyn
   assert.ok(!app.wakes.includes('awake'), 'a failed reopen set a seat awake');
 });
 
+t('a respawn that lands after the pane was dimmed undims it and takes its ↻ away', () => {
+  const pane = makePane('librarian');
+  const app = load(pane, 'LIB');
+  app.onPaneExit({ pane: 'LIB', action: 'reopen_failed' });   // the old child's exit dimmed it
+  assert.ok(pane.classes.has('dead'));
+  app.onPaneReopened('LIB');                                   // the new session is in
+  assert.ok(!pane.classes.has('dead'), 'the live pane stays dimmed');
+  assert.ok(!pane.head.children.some((c) => c.className === 'preopen'), 'the ↻ stays on a live pane');
+});
+
 (async () => {
   for (const [name, fn] of queue) {
     try { await fn(); console.log('  ok   ' + name); pass++; }

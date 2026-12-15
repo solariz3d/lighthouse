@@ -1736,10 +1736,14 @@ fn spawn_claude_pane(app: AppHandle, pane_id: String, cwd: String, resume: bool,
 
     std::thread::spawn(move || {
         let code = child.wait().ok().map(|st| st.exit_code());
-        if let Some(map) = app.try_state::<PaneEmus>() {
-            map.0.lock().unwrap().remove(&pane_id);
+        // A REPLACED child's late exit (a lap-close respawn, a ↻, a retire): the pane already belongs to the new session, or is
+        // being started again. Its exit must not drop the new session's emulator or dim the live pane (2026-12-14, D).
+        if !exit_of_replaced_child(&app, &pane_id, pid) {
+            if let Some(map) = app.try_state::<PaneEmus>() {
+                map.0.lock().unwrap().remove(&pane_id);
+            }
+            let _ = app.emit("pty-exit", &pane_id);
         }
-        let _ = app.emit("pty-exit", &pane_id);
         // D143: the one exit watcher there is — this thread — also decides what the exit MEANS (pane_exit.rs).
         on_pane_exit(&app, &pane_id, pid, code);
     });
@@ -11996,6 +12000,10 @@ fn start_harmonia_lap_close_watch(app: AppHandle) {
         if !app.state::<Panes>().0.lock().map(|m| m.contains_key(HARMONIA_SID)).unwrap_or(false) {
             continue;
         }
+        // the same off switch as the chair's and the librarian's watch: `"intake": "full"` stops the lap-close retire
+        if !retire::enabled(fs::read_to_string(config_path()).ok().as_deref()) {
+            continue;
+        }
         let Ok(text) = fs::read_to_string(data_dir().join("lap.jsonl")) else { continue };
         let rows: Vec<serde_json::Value> = text.lines().filter(|l| !l.trim().is_empty()).filter_map(|l| serde_json::from_str(l).ok()).collect();
         let Some(lap) = retire::filed_after(&rows, HARMONIA_SINCE.load(Ordering::SeqCst)) else { continue };
@@ -13132,12 +13140,30 @@ fn pty_kill(panes: State<Panes>, sandboxes: State<PaneSandboxes>, pane: String) 
     retire_capture_unless_kept(&pane);
 }
 
+/// Is this exit from a child that is no longer the pane's? True when the pane is being started again (`reopening`), or the map
+/// already holds a session for it with a different pid. Pure over its inputs (`replaced_child_from`).
+fn exit_of_replaced_child(app: &AppHandle, pane: &str, pid: Option<u32>) -> bool {
+    let restarting = harvest_guard::recover(reopening().lock()).contains(pane);
+    let held = app.try_state::<Panes>().and_then(|p| harvest_guard::recover(p.0.lock()).get(pane).map(|s| s.pid));
+    replaced_child_from(restarting, held, pid)
+}
+fn replaced_child_from(restarting: bool, held: Option<Option<u32>>, pid: Option<u32>) -> bool {
+    restarting || matches!(held, Some(h) if h != pid)
+}
+
+/// A reopen resumes only a session whose transcript is on disk. After a retire the transcript is in the attic until the fresh
+/// session writes its first record; `--resume` then is refused by claude and the seat cannot be started (2026-12-14 17:20, D).
+fn reopen_resumes(pane: &str, cwd: &str) -> bool {
+    pane_jsonl(pane, cwd).exists()
+}
+
 // crash-recovery: relaunch a dead pane against the SAME session via --resume (same
-// transcript continues, so the still-running tailer keeps catching turns).
+// transcript continues, so the still-running tailer keeps catching turns) — or fresh on the same id when there is no transcript.
 #[tauri::command]
 fn pty_reopen(app: AppHandle, panes: State<Panes>, pane: String, cwd: String) -> Result<(), String> {
     let resolved_cwd = if cwd.trim().is_empty() { home() } else { cwd };
-    let session = spawn_claude_pane(app.clone(), pane.clone(), resolved_cwd, true, true)?;
+    let resume = reopen_resumes(&pane, &resolved_cwd);
+    let session = spawn_claude_pane(app.clone(), pane.clone(), resolved_cwd, resume, true)?;
     // D424 (P items 2, 5): the held messages wait for THIS child, and once it is in, the dead child's exit and its last
     // ready stamp stop counting for the pane
     app.state::<Inbox>().restart_wait(&pane, Instant::now());
@@ -13275,7 +13301,8 @@ fn on_pane_exit(app: &AppHandle, pane: &str, pid: Option<u32>, code: Option<u32>
     let Some(cwd) = cwd else { return };
     let who = if pane == THIRD_PLACE_SID { "the Third Place".to_string() } else { short_id(pane).to_string() };
     harvest_guard::recover(reopened_at().lock()).insert(pane.to_string(), at_ms);
-    let reopened = spawn_claude_pane(app.clone(), pane.to_string(), cwd, true, true);
+    let resume = reopen_resumes(pane, &cwd);
+    let reopened = spawn_claude_pane(app.clone(), pane.to_string(), cwd, resume, true);
     match reopened {
         Ok(session) => {
             // the messages held across the reopen wait for THIS child from now; restarted before the new pid lands, so
@@ -32026,8 +32053,38 @@ mod retire_wiring_tests {
             assert!(!b.contains("retire"), "{f} reads or writes the retire marker: a crash would wake a seat blank");
             assert!(b.contains("spawn_claude_pane(app.clone(), pane"), "{f}: its reopen spawn moved");
         }
-        assert!(body(&s, "fn on_pane_exit(").contains("spawn_claude_pane(app.clone(), pane.to_string(), cwd, true, true)"));
-        assert!(body(&s, "fn pty_reopen(").contains("spawn_claude_pane(app.clone(), pane.clone(), resolved_cwd, true, true)"));
+        // a crash leaves its transcript on disk, so `reopen_resumes` asks for the same session back; only a seat whose transcript
+        // was moved to the attic (a retire) starts fresh on its id instead of being refused (2026-12-14, D)
+        assert!(body(&s, "fn on_pane_exit(").contains("let resume = reopen_resumes(pane, &cwd);"));
+        assert!(body(&s, "fn on_pane_exit(").contains("spawn_claude_pane(app.clone(), pane.to_string(), cwd, resume, true)"));
+        assert!(body(&s, "fn pty_reopen(").contains("let resume = reopen_resumes(&pane, &resolved_cwd);"));
+        assert!(body(&s, "fn pty_reopen(").contains("spawn_claude_pane(app.clone(), pane.clone(), resolved_cwd, resume, true)"));
+    }
+
+    /// A reopen of a pane with no transcript on disk does not ask for `--resume` (claude refuses it and the seat cannot start).
+    #[test]
+    fn a_reopen_with_no_transcript_on_disk_starts_fresh() {
+        assert!(!super::reopen_resumes("00000000-dead-4000-8000-no-such-pane", "C:\\no\\such\\dir\\for\\a\\test"));
+    }
+
+    /// A replaced child's late exit is not the pane's: not while it is being started again, and not once a newer pid holds it.
+    #[test]
+    fn the_late_exit_of_a_replaced_child_is_not_the_panes() {
+        assert!(super::replaced_child_from(true, None, Some(7)), "an exit while the seat is being started again");
+        assert!(super::replaced_child_from(false, Some(Some(8)), Some(7)), "an exit after a newer child is in");
+        assert!(!super::replaced_child_from(false, Some(Some(7)), Some(7)), "the pane's own child exiting");
+        assert!(!super::replaced_child_from(false, None, Some(7)), "an exit with nothing in the map (a plain close)");
+        let w = body(&src(), "fn spawn_claude_pane(");
+        let guard = w.find("if !exit_of_replaced_child(&app, &pane_id, pid) {").expect("the waiter does not ask whose exit it is");
+        assert!(guard < w.find("app.emit(\"pty-exit\", &pane_id)").unwrap(), "pty-exit is sent before the replaced-child check");
+    }
+
+    /// Harmonia's lap-close watch has the same off switch as the chair's and the librarian's.
+    #[test]
+    fn harmonias_lap_close_watch_obeys_intake_full() {
+        let b = body(&src(), "fn start_harmonia_lap_close_watch(");
+        let off = b.find("retire::enabled(fs::read_to_string(config_path()).ok().as_deref())").expect("Harmonia's watch ignores the off switch");
+        assert!(off < b.find("retire::mark(").unwrap(), "Harmonia is marked before the switch is read");
     }
 
     /// The letter is inherited: a retired builder comes back on its OWN pane id (letters are keyed by pane id), and nothing on the
