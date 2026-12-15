@@ -106,6 +106,69 @@ test('an OWED.md line marked done with a sha not on origin/main reads STALE, and
   assert.ok(!lines.some((l) => l.state !== 'OK' && l.text.includes('item-b')), JSON.stringify(lines));
 });
 
+// ---- what the owed check costs (L378) ---------------------------------------------------------------------------------------------------------
+// One git process per done row took 72 ms a row on L; at 18 rows, with the lap rows beside them, --fast ran past the start hook's 3.5 s and the
+// librarian's start read "not read: ETIMEDOUT". The rows only grow, so the count of processes must not grow with them.
+/** How many git processes `f` starts, and what it returned. Each git process writes one "start" event to the trace file the environment
+ *  names, so the count is git's own and does not depend on how the tool spawns it. */
+function gitStarts(f) {
+  const file = path.join(mkdtemp('git-starts-'), 'trace.jsonl');
+  const was = process.env.GIT_TRACE2_EVENT;
+  process.env.GIT_TRACE2_EVENT = file;
+  let out;
+  try { out = f(); } finally { if (was === undefined) delete process.env.GIT_TRACE2_EVENT; else process.env.GIT_TRACE2_EVENT = was; }
+  const n = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split('\n').filter((l) => l.includes('"event":"start"')).length : 0;
+  return { out, n };
+}
+/** Push an OWED.md whose done rows are `rows` ([id, sha]) to the fixture's origin/main. */
+function owedTable(work, rows) {
+  write(work, 'exo_memory/loop/OWED.md', ['| id | his word | machine | status | sha |', '|---|---|---|---|---|',
+    ...rows.map(([id, sha]) => `| ${id} | "do it" (12-02, x.md:1) | L | done | ${sha} |`)].join('\n') + '\n');
+  commit(work, 'owed', T0 + 120e3);
+  sh(work, ['push', '-q', 'origin', 'main']);
+}
+const staleIds = (lines) => lines.filter((l) => l.check === 'owed' && l.state === 'STALE').map((l) => l.text.split(' ')[0]).sort();
+
+test('L378: the owed check starts as many git processes for twelve done rows as for two', () => {
+  const work = room();
+  const onMain = sh(work, ['rev-parse', 'HEAD']);
+  write(work, 'local.txt', 'never pushed\n');
+  const local = commit(work, 'local only', T0 + 60e3);
+  sh(work, ['reset', '-q', '--hard', onMain]);
+  sh(work, ['branch', '-q', 'kept-local', local]);
+  owedTable(work, [['a1', local.slice(0, 9)], ['b1', onMain.slice(0, 9)]]);
+  const two = gitStarts(() => hc.checkOwed(work));
+  owedTable(work, [...[7, 8, 9, 10, 12, 16, 40].map((n, i) => [`b${i}`, onMain.slice(0, n)]), ['a1', local.slice(0, 9)], ['a2', local], ['a3', local.slice(0, 12)],
+    ['b7', onMain.slice(0, 9)], ['b8', onMain.slice(0, 11)]]);
+  const twelve = gitStarts(() => hc.checkOwed(work));
+  assert.ok(two.n > 0, 'the counter read no git process at all, so it proves nothing');
+  assert.strictEqual(twelve.n, two.n, `${two.n} git processes for 2 done rows, ${twelve.n} for 12`);
+  assert.deepStrictEqual(staleIds(two.out), ['a1']);
+  assert.deepStrictEqual(staleIds(twelve.out), ['a1', 'a2', 'a3']);
+  assert.ok(find(twelve.out, 'owed', 'OK', '9 done row(s), each sha on origin/main; 12 row(s)'), JSON.stringify(twelve.out));
+});
+
+test('L378: a done row whose sha names no commit here, or carries no sha, reads STALE beside rows that are on origin/main', () => {
+  const work = room();
+  const onMain = sh(work, ['rev-parse', 'HEAD']);
+  const blob = sh(work, ['rev-parse', 'HEAD:README.md']);
+  owedTable(work, [['ok1', onMain.slice(0, 9)], ['gone', 'deadbeef1'], ['none', '-'], ['blob', blob.slice(0, 12)], ['ok2', onMain]]);
+  const lines = hc.checkOwed(work);
+  assert.deepStrictEqual(staleIds(lines), ['blob', 'gone', 'none']);
+  assert.ok(find(lines, 'owed', 'STALE', 'none (L) is marked done at -, which is not on origin/main'), JSON.stringify(lines));
+  assert.ok(find(lines, 'owed', 'OK', '2 done row(s), each sha on origin/main; 5 row(s)'), JSON.stringify(lines));
+});
+
+test('GUARD L378: a table with no done row reads "0 done row(s)" and its open rows as OWED', () => {
+  const work = room();
+  write(work, 'exo_memory/loop/OWED.md', ['| id | his word | machine | status | sha |', '|---|---|---|---|---|', '| item-o | "do it" (12-02, x.md:1) | L | open | - |'].join('\n') + '\n');
+  commit(work, 'owed', T0 + 120e3);
+  sh(work, ['push', '-q', 'origin', 'main']);
+  const lines = hc.checkOwed(work);
+  assert.ok(find(lines, 'owed', 'OWED', 'item-o (L) open'), JSON.stringify(lines));
+  assert.ok(find(lines, 'owed', 'OK', '0 done row(s), each sha on origin/main; 1 row(s)'), JSON.stringify(lines));
+});
+
 // ---- the board line (L307, exo_memory/handback/p-l307-live-C_2026-12-06.md §2, ruled 06:4x) ----------------------------------------------
 // The two kinds as the app writes them on the board (C:\Consonance\data\board.jsonl, 2026-12-06): the 13-row failure, and the slash command
 // the door pastes on purpose.

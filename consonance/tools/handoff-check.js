@@ -182,6 +182,22 @@ function parseOwed(text) {
     .filter((c) => c.length >= 5 && !/^-+$/.test(c[0].replace(/:/g, '')) && c[0].toLowerCase() !== 'id')
     .map((c) => ({ id: c[0], word: c[1], machine: c[2], status: (c[3].toLowerCase().match(/^[a-z]+/) || [''])[0], statusText: c[3], sha: c[4] }));
 }
+/** Which of `shas` are ancestors of origin/main: the Set of those that are. Two git processes however many shas there are. One process a
+ *  sha took 72 ms each on L, and the done rows only grow: at 18 of them --fast ran past the start hook's 3.5 s (L378). The first process
+ *  resolves each sha to the commit it names; one that names no commit here answers "<what was asked> missing" on its own line and the rest
+ *  still read. The second lists the commits those reach that origin/main does not: a sha is on origin/main exactly when it is not listed. */
+function onOriginMain(repo, shas) {
+  const want = [...new Set(shas)];
+  if (!want.length) return new Set();
+  const named = (git(repo, ['cat-file', '--batch-check=%(objectname)'], want.map((s) => `${s}^{commit}`).join('\n') + '\n') || '').split(/\r?\n/);
+  const full = new Map();   // the sha as the table writes it -> the commit id it names
+  want.forEach((s, i) => { if (/^[0-9a-f]{40,64}$/.test(named[i] || '')) full.set(s, named[i]); });
+  if (!full.size) return new Set();
+  const off = git(repo, ['rev-list', '--stdin', `^${ORIGIN}`], [...new Set(full.values())].join('\n') + '\n');
+  if (off === null) return new Set();   // git could not answer (no origin/main here): no sha is known to be on it, as when each was asked alone
+  const notOn = new Set(off.split(/\r?\n/).filter(Boolean));
+  return new Set([...full].filter(([, id]) => !notOn.has(id)).map(([s]) => s));
+}
 function checkOwed(repo) {
   const out = [];
   let text = git(repo, ['show', `${ORIGIN}:${OWED_PATH}`]);
@@ -192,11 +208,13 @@ function checkOwed(repo) {
   } else if (local !== null && local.replace(/\r\n/g, '\n') !== text.replace(/\r\n/g, '\n')) out.push(L('OWED', 'owed', `${OWED_PATH} has local changes not on origin/main`));
   if (text === null) return out;
   const rows = parseOwed(text);
+  const shaOf = (r) => (/^[0-9a-f]{7,40}$/i.exec(r.sha) || [])[0];
+  const onMain = onOriginMain(repo, rows.filter((r) => r.status === 'done').map(shaOf).filter(Boolean));
   let done = 0;
   for (const r of rows) {
     if (r.status === 'done') {
-      const sha = (/^[0-9a-f]{7,40}$/i.exec(r.sha) || [])[0];
-      const ok = sha && spawnSync('git', ['-C', repo, 'merge-base', '--is-ancestor', sha, ORIGIN], { windowsHide: true }).status === 0;
+      const sha = shaOf(r);
+      const ok = sha && onMain.has(sha);
       if (ok) done++; else out.push(L('STALE', 'owed', `${r.id} (${r.machine}) is marked done at ${r.sha || 'no sha'}, which is not on origin/main`));
     } else if (r.status === 'declined') out.push(L('OK', 'owed', `${r.id} (${r.machine}) declined: ${short(r.statusText, 90)}; his to overrule`));
     else out.push(L('OWED', 'owed', `${r.id} (${r.machine}) ${short(r.statusText, 60)} · ${short(r.word, 90)}`));
