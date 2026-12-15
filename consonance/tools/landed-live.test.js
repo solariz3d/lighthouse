@@ -114,6 +114,19 @@ test('a library installed from OUTSIDE dev/shell and consonance/hooks (consonanc
   assert.strictEqual(stateOf(r.out, 'lib.js'), 'LIVE', r.out);
   assert.strictEqual(stateOf(r.out, 'gate.js'), 'LIVE', r.out);
 });
+test('a library installed from consonance/tools at an OLDER commit\'s bytes is OWED, and so is the hook that requires it, never LIVE', () => {
+  const HOOK = 'consonance/hooks/gate.js', LIB = 'consonance/tools/lib.js';
+  const files = [String.raw`  @{ From = 'consonance\hooks\gate.js';  To = 'hooks\gate.js' }`,
+    String.raw`  @{ From = 'consonance\tools\lib.js';  To = 'tools\lib.js'; Lib = $true; By = 'gate.js' }`];
+  const reg = [String.raw`  @{ Event = 'PreToolUse'; Rel = 'hooks\gate.js'; Runner = 'node' }`];
+  const hook = "const l = require('../tools/lib.js');\n";
+  const { repo } = repoWith(manifest(files, reg), [{ files: { [HOOK]: hook, [LIB]: 'module.exports = 0;\n' } }, { files: { [LIB]: 'module.exports = 1;\n' } }]);
+  const home = homeWith(repo, { 'hooks\\gate.js': hook, 'tools\\lib.js': 'module.exports = 0;\n' }, ['hooks\\gate.js']);
+  const r = run(repo, home, ['--all']);
+  assert.strictEqual(stateOf(r.out, 'lib.js'), 'OWED', r.out);
+  assert.strictEqual(stateOf(r.out, 'gate.js'), 'OWED', r.out);
+  assert.match(r.out, /requires lib\.js, not HEAD's/);
+});
 
 test('I1 B control: both at HEAD: LIVE, LIVE, exit 0', () => {
   const { repo, shas, home } = fixtureB(real('b0be06f0', BD), real('b0be06f0', BL));
