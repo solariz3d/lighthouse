@@ -5,11 +5,13 @@
  * WHY. Over 65 compactions of the librarian, third_place/ was touched in 20 windows and named in 7 summaries: the room side is what a summary drops
  * first (loop/wake_level2_2026-11-13/compaction_directive.md:286-291), and asking the summary harder (precompact-preserve.js) has not fixed it. So
  * the carry is kept OUTSIDE the summary: one short file per seat, exo_memory/pinned/<seat>.md, written by that seat only, put back verbatim by this
- * hook on SessionStart with source `compact` or `resume`. A startup is not served: the intake (CLAUDE.md) carries a start.
+ * hook on SessionStart with source `compact` or `resume`. A builder's startup is not served: the intake (CLAUDE.md) carries a start.
+ * THE FIXED SEATS (FIXED_SEATS: the chair `main`, the `librarian`, `harmonia`) are also served at a `startup`, and under FIXED_CAP, not CAP: they
+ * are retired and woken fresh mid-lap, and their intake does not carry what they held mid-lap, so a fresh start without the carry wipes it.
  *
  *   [pinned] exo_memory/pinned/<seat>.md, this seat's own carry, word for word (<n> bytes):
  *   <the file's bytes, unchanged>
- *   [pinned] cut: the file is <n> bytes and the cap is 2000; the first <m> are above. Open exo_memory/pinned/<seat>.md for the rest.   (only when cut)
+ *   [pinned] cut: the file is <n> bytes and the cap is <2000, or 12000 for a fixed seat>; the first <m> are above. Open exo_memory/pinned/<seat>.md for the rest.   (only when cut)
  *
  * THE SEAT is the pane's own folder name when that folder sits directly under the instances folder (the app's rule, as sessionstart-body.js's
  * isFreshCwd reads it): librarian, main, third-place, sibling-<id>. Any other cwd (the repo, exo_memory/librarian, a worktree) is no seat and gets
@@ -42,6 +44,9 @@ const DATA = process.env.CONSONANCE_DATA || consonanceDir('data_dir', '.consonan
 const LEDGER = path.join(DATA, 'sessionstart-pinned.jsonl');
 const CAP = 2000;                        // bytes, the packet's cap
 const SOURCES = ['compact', 'resume'];   // the packet: after every compaction and at every resume
+const FIXED_SEATS = ['main', 'librarian', 'harmonia'];   // the chair, the librarian, the lander: woken fresh mid-lap (seatOf's names)
+const FIXED_CAP = 12000;                                 // bytes, a fixed seat's cap
+const FIXED_SOURCES = [...SOURCES, 'startup'];           // a fixed seat is served at a startup too
 const WATCHDOG_MS = 6000;
 const SEAT_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 
@@ -65,25 +70,28 @@ function seatOf(cwd) {
   return SEAT_NAME.test(name) ? name : null;
 }
 
+/** Is this seat (seatOf's name, or null) one of the fixed seats? */
+function isFixed(seat) { return typeof seat === 'string' && FIXED_SEATS.includes(seat.toLowerCase()); }
+
 /** The text to inject for a file's bytes: the header, the bytes up to the cap (cut on a character boundary), and the cut line when cut. */
-function render(rel, buf, size) {
+function render(rel, buf, size, cap = CAP) {
   let k = buf.length;
-  if (size > CAP) { k = CAP; while (k > 0 && (buf[k] & 0xC0) === 0x80) k--; }   // back off a UTF-8 continuation byte: never split a character
+  if (size > cap) { k = cap; while (k > 0 && (buf[k] & 0xC0) === 0x80) k--; }   // back off a UTF-8 continuation byte: never split a character
   const shown = buf.subarray(0, k).toString('utf8');
   let text = `[pinned] ${rel}, this seat's own carry, word for word (${size} bytes):\n${shown}`;
-  if (size > CAP) text += `\n[pinned] cut: the file is ${size} bytes and the cap is ${CAP}; the first ${k} are above. Open ${rel} for the rest.`;
-  return { text, cut: size > CAP, shown: k };
+  if (size > cap) text += `\n[pinned] cut: the file is ${size} bytes and the cap is ${cap}; the first ${k} are above. Open ${rel} for the rest.`;
+  return { text, cut: size > cap, shown: k };
 }
 
-/** Read at most CAP + 4 bytes of the file (enough to find the character boundary at the cap) and its size. Throws on any read error. */
-function readHead(file) {
+/** Read at most cap + 4 bytes of the file (enough to find the character boundary at the cap) and its size. Throws on any read error. */
+function readHead(file, cap = CAP) {
   const fd = fs.openSync(file, 'r');
   try {
     const st = fs.fstatSync(fd);
     // On Windows a folder opens and reports size 0: without this it would read as an empty file, not as the error it is.
     if (!st.isFile()) { const e = new Error('not a file'); e.code = 'ENOTFILE'; throw e; }
     const size = st.size;
-    const buf = Buffer.alloc(Math.min(size, CAP + 4));
+    const buf = Buffer.alloc(Math.min(size, cap + 4));
     let got = 0;
     while (got < buf.length) { const n = fs.readSync(fd, buf, got, buf.length - got, got); if (n <= 0) break; got += n; }
     return { buf: buf.subarray(0, got), size };
@@ -99,24 +107,26 @@ function main() {
   let payload = {};
   try { payload = JSON.parse(fs.readFileSync(0, 'utf8') || '{}') || {}; } catch (_) { /* a bad payload must not break a start */ }
   const source = typeof payload.source === 'string' ? payload.source : null;
-  if (!SOURCES.includes(source)) return;   // a startup, or no source: not served, and not worth a row per start
+  if (!FIXED_SOURCES.includes(source)) return;   // no source, or one never served: not worth a row per start
   const skip = process.env.CLAUDE_OVERSEER_RUN ? 'overseer run' : null;
   const seat = seatOf(payload.cwd);
+  const fixed = isFixed(seat), cap = fixed ? FIXED_CAP : CAP;
+  if (!SOURCES.includes(source) && !fixed) return;   // a startup of any seat but a fixed one: not served, and not worth a row per start
   if (skip || !seat || seat.startsWith('fresh-')) return ledger({ event: 'skipped', source, reason: skip || (seat ? 'fresh pane' : 'no seat') });
   const repo = roomRepo();
   if (!repo) return ledger({ event: 'skipped', source, seat, reason: 'no room_path' });
   const rel = `exo_memory/pinned/${seat}.md`;
   const file = path.join(repo, 'exo_memory', 'pinned', `${seat}.md`);
   let head;
-  try { head = readHead(file); } catch (e) {
+  try { head = readHead(file, cap); } catch (e) {
     return ledger({ event: e && e.code === 'ENOENT' ? 'none' : 'error', source, seat, code: (e && e.code) || 'error' });
   }
   if (head.size === 0) return ledger({ event: 'none', source, seat, code: 'empty' });
-  const { text, cut, shown } = render(rel, head.buf, head.size);
+  const { text, cut, shown } = render(rel, head.buf, head.size, cap);
   process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: text } }));
   ledger({ event: 'emitted', source, seat, bytes: head.size, shown, cut });
 }
 
-module.exports = { seatOf, render, readHead, roomRepo, CAP, SOURCES };
+module.exports = { seatOf, isFixed, render, readHead, roomRepo, CAP, SOURCES, FIXED_SEATS, FIXED_CAP, FIXED_SOURCES };
 
 if (require.main === module) { try { main(); } catch (_) { process.exit(0); } }
