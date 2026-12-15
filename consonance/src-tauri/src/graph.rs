@@ -500,9 +500,10 @@ fn red(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, edge:
     let pv = preview(&text);
     let panes = app.state::<crate::Panes>();
     // L370 piece 8: a chair being started again at lap close is out of the pane map for a second or two; its ring is held, not refused
-    let rung: Result<String, String> = if !panes.0.lock().unwrap().contains_key(crate::MAIN_SID) && !crate::respawning(crate::MAIN_SID) {
+    let door = crate::ring_door(panes.0.lock().unwrap().contains_key(crate::MAIN_SID), crate::respawning(crate::MAIN_SID));
+    let rung: Result<String, String> = if door == crate::RingDoor::Refuse {
         Err("the Main orchestrator is not awake".to_string())
-    } else if let Some(queued) = crate::hold_for_respawn(app, crate::MAIN_SID, &msg, &pv).or_else(|| crate::gate_or_queue(app, crate::MAIN_SID, &msg, &pv)) {
+    } else if let Some(queued) = crate::hold_for_respawn(app, door, crate::MAIN_SID, &msg, &pv).or_else(|| crate::gate_or_queue(app, crate::MAIN_SID, &msg, &pv)) {
         Ok(format!("queued ({queued})"))
     } else {
         let cap = crate::capture_path(crate::MAIN_SID);
@@ -871,9 +872,10 @@ mod tests {
     fn a_graph_red_in_the_respawn_gap_is_held_not_refused() {
         let g = src("src/graph.rs");
         let r = body(&g, "\nfn red(");
-        assert!(r.contains("contains_key(crate::MAIN_SID) && !crate::respawning(crate::MAIN_SID)"), "a respawning chair is not 'not awake'");
+        // AMENDED L371: the door is `crate::ring_door`, and the hold takes it (the order 18:04Z)
+        assert!(r.contains("let door = crate::ring_door(panes.0.lock().unwrap().contains_key(crate::MAIN_SID), crate::respawning(crate::MAIN_SID));\n    let rung: Result<String, String> = if door == crate::RingDoor::Refuse {"), "a respawning chair is not 'not awake'");
         let hold = r
-            .find("crate::hold_for_respawn(app, crate::MAIN_SID, &msg, &pv).or_else(|| crate::gate_or_queue(app, crate::MAIN_SID, &msg, &pv))")
+            .find("crate::hold_for_respawn(app, door, crate::MAIN_SID, &msg, &pv).or_else(|| crate::gate_or_queue(app, crate::MAIN_SID, &msg, &pv))")
             .expect("the hold before the gate");
         assert!(hold < r.find("crate::inject_to_pane(").unwrap(), "held before any direct write");
     }

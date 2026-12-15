@@ -11895,6 +11895,83 @@ fn respawning(pane: &str) -> bool {
     harvest_guard::recover(reopening().lock()).contains(pane)
 }
 
+/// L371 (A's read of piece 8, handback/p-l370-retireRead-A_2026-12-14.md §3): THE DOOR of a ring into a fixed seat, decided once and
+/// pure. A seat being started again (`respawning`: a lap-close respawn, a D424 reopen) HOLDS the ring in its inbox, in the pane map
+/// or not; a seat in the map and not respawning goes to the ordinary gate; one in neither is REFUSED as not awake. The five ring
+/// executors, hand_on's red ring and the premise back-edge call it, so its arms are rows, not one source line per caller.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum RingDoor {
+    Refuse,
+    Hold,
+    Gate,
+}
+
+fn ring_door(in_map: bool, respawning: bool) -> RingDoor {
+    if respawning {
+        RingDoor::Hold
+    } else if in_map {
+        RingDoor::Gate
+    } else {
+        RingDoor::Refuse
+    }
+}
+
+/// L371 (A's read §4): the board row for a ring held through a fresh start that FAILED. It begins `REFUSED NOT DELIVERED -> <id8>`
+/// as `pane_exit::refused_row` does, so chain-status.js pairs it with its QUEUED row; it names the failed start, not an exit.
+fn failed_respawn_refused_row(short: &str, queued_s: u64, label: &str) -> String {
+    format!("REFUSED NOT DELIVERED -> {short} (queued {queued_s}s ago; its fresh start at lap close FAILED and it is not being reopened, so nothing was written into it — ↻ on its pane reopens it): {label}")
+}
+
+/// L371: the note its sender is told, in `pane_exit::refusal_notice`'s shape (so `refusal_recipient` reads it as Nobody's).
+fn failed_respawn_notice(short: &str, label: &str) -> String {
+    format!("[delivery, from the app — not the keeper] REFUSED: your message to {short} was not delivered. Its fresh start at lap close failed, and it is not being reopened, so nothing was written into it. ↻ on its pane reopens it. The message: {label}")
+}
+
+/// L371: what becomes of each message held for a seat whose fresh start failed: a withdrawn one is named WITHDRAWN, as the drain
+/// names it; every other one is REFUSED by name, with the note its sender is told.
+#[derive(Debug, Clone, PartialEq)]
+enum HeldAfterFailure {
+    Withdrawn(String),
+    Refused { row: String, text: String, note: String },
+}
+
+fn refusals_after_failed_respawn(short: &str, held: Vec<(String, String, Duration, bool)>) -> Vec<HeldAfterFailure> {
+    held.into_iter()
+        .map(|(text, label, waited, withdrawn)| {
+            if withdrawn {
+                HeldAfterFailure::Withdrawn(format!(
+                    "WITHDRAWN NOT DELIVERED -> {short} (queued {}s ago, cancelled before this pane was ready for it): {label}",
+                    waited.as_secs()
+                ))
+            } else {
+                HeldAfterFailure::Refused {
+                    row: failed_respawn_refused_row(short, waited.as_secs(), &label),
+                    note: failed_respawn_notice(short, &label),
+                    text,
+                }
+            }
+        })
+        .collect()
+}
+
+/// L371 (A's read §4): a fixed seat whose fresh start FAILED is out of the pane map with nothing reopening it, so what was held for
+/// it would wait out the drain's 240 s and be forced into nothing ("WRITE FAILED"), its sender never told. It is refused now, each
+/// message by name on the board and told to its sender, as D424's exit gate refuses a dead child's queue.
+fn refuse_held_after_failed_respawn(app: &AppHandle, sid: &str) {
+    let gate = pane_exit::ExitGate::Refuse(pane_exit::PaneExit { pid: None, code: None, at_ms: 0 });
+    let held = app.state::<Inbox>().take_refused(sid, gate, Instant::now());
+    for step in refusals_after_failed_respawn(short_id(sid), held) {
+        match step {
+            HeldAfterFailure::Withdrawn(row) => chair_audit(app, row),
+            HeldAfterFailure::Refused { row, text, note } => {
+                plog(&row);
+                chair_audit(app, row);
+                tell_refused_sender(app, sid, &text, note);
+            }
+        }
+    }
+}
+
 /// L370 piece 8: when each fixed seat's current session began (ms), read by its lap-close watch against `chain: filed` rows.
 static FIXED_SINCE: std::sync::OnceLock<Mutex<HashMap<String, u64>>> = std::sync::OnceLock::new();
 fn fixed_seat_began(sid: &str) {
@@ -11960,25 +12037,31 @@ fn fixed_seat_respawn_fresh(app: &AppHandle, sid: &'static str) -> String {
     let _ = fs::write(PathBuf::from(&cwd).join("CLAUDE.md"), intake);
     let retired = retire_on_spawn(sid, &cwd);
     let resume = transcript.exists();
-    let out = match spawn_claude_pane(app.clone(), sid.to_string(), cwd, resume, true) {
+    let (out, failed) = match spawn_claude_pane(app.clone(), sid.to_string(), cwd, resume, true) {
         Ok(session) => {
             app.state::<Inbox>().restart_wait(sid, Instant::now());
             insert_pane(&app.state::<Panes>(), sid.to_string(), session);
             new_session_for(sid);
             fixed_seat_began(sid);
             let _ = app.emit("pane-reopened", sid);
-            if retired { "started fresh; its thread is in the attic".to_string() } else { "the move failed, so it RESUMED".to_string() }
+            let out = if retired { "started fresh; its thread is in the attic".to_string() } else { "the move failed, so it RESUMED".to_string() };
+            (out, false)
         }
-        Err(e) => format!("the respawn FAILED: {e}; the marker is spent, so ↻ or its tab reopens it"),
+        Err(e) => (format!("the respawn FAILED: {e}; the marker is spent, so ↻ or its tab reopens it; what was held for it is refused, each sender told"), true),
     };
     harvest_guard::recover(reopening().lock()).remove(sid);
+    if failed {
+        // L371 (A's read §4): cleared first, so a ring arriving now is refused at its door; then what was held is refused and told
+        refuse_held_after_failed_respawn(app, sid);
+    }
     out
 }
 
 /// L370 piece 8: a ring to a seat being started again (`respawning`) is held in its inbox, delivered when the new session is ready,
-/// as the D424 reopen holds one. None: not respawning, and the ring goes on to the delivery gate as before.
-fn hold_for_respawn(app: &AppHandle, dest: &str, msg: &str, preview: &str) -> Option<String> {
-    if !respawning(dest) {
+/// as the D424 reopen holds one. L371: it holds exactly what the pure `ring_door` decided is Hold (refused, its sender told, if the
+/// respawn then fails: `refuse_held_after_failed_respawn`); None for any other door, and the ring goes on to the delivery gate.
+fn hold_for_respawn(app: &AppHandle, door: RingDoor, dest: &str, msg: &str, preview: &str) -> Option<String> {
+    if door != RingDoor::Hold {
         return None;
     }
     let depth = app.state::<Inbox>().push(dest, msg.to_string(), preview.to_string(), Instant::now());
@@ -13219,7 +13302,7 @@ fn exit_gate_for(app: &AppHandle, pane: &str) -> pane_exit::ExitGate {
 
 /// D424: a message refused in the queue is told to its sender, read from the app's own provenance label. The note is
 /// queued like any message, so it waits for the sender's own ready signal, and it carries no sender of its own.
-fn tell_refused_sender(app: &AppHandle, pane: &str, text: &str, e: &pane_exit::PaneExit, label: &str) {
+fn tell_refused_sender(app: &AppHandle, pane: &str, text: &str, note: String) {
     let who = match pane_exit::refusal_recipient(text) {
         pane_exit::Recipient::Tell(who) => who,
         pane_exit::Recipient::NotTold(letter) => {
@@ -13235,7 +13318,6 @@ fn tell_refused_sender(app: &AppHandle, pane: &str, text: &str, e: &pane_exit::P
             return;
         }
     };
-    let note = pane_exit::refusal_notice(short_id(pane), e, label);
     let preview = format!("refused: your message to {}", short_id(pane));
     let depth = app.state::<Inbox>().push(&to, note, preview.clone(), Instant::now());
     chair_audit(app, format!("QUEUED -> {} ({} waiting, the app's refusal note): {}", short_id(&to), depth, preview));
@@ -15854,7 +15936,7 @@ fn drain_inboxes(app: &AppHandle) {
             let row = pane_exit::refused_row(short_id(&pane), &e, Some(waited.as_secs()), &label);
             plog(&row);
             chair_audit(app, row);
-            tell_refused_sender(app, &pane, &text, &e, &label);
+            tell_refused_sender(app, &pane, &text, pane_exit::refusal_notice(short_id(&pane), &e, &label));
         }
         if exit != pane_exit::ExitGate::Open {
             return;
@@ -18982,7 +19064,8 @@ fn chair_decide_exec(app: &AppHandle, id: &str, approve: bool) -> String {
 /// someone else's context needs a name on it or it is eventually mistaken for the person.
 fn librarian_call_exec(app: &AppHandle, text: &str) -> String {
     let panes = app.state::<Panes>();
-    if !panes.0.lock().unwrap().contains_key(MAIN_SID) && !respawning(MAIN_SID) {
+    let door = ring_door(panes.0.lock().unwrap().contains_key(MAIN_SID), respawning(MAIN_SID));
+    if door == RingDoor::Refuse {
         let out = "the Main orchestrator is not awake — nothing was delivered".to_string();
         chair_audit(app, format!("call_chair REFUSED — {out}"));
         return out;
@@ -18999,7 +19082,7 @@ fn librarian_call_exec(app: &AppHandle, text: &str) -> String {
         preview.push('…');
     }
     // L034: THE GATE. Nothing renders into a pane whose prompt is not idle.
-    if let Some(queued) = hold_for_respawn(app, MAIN_SID, &msg, &preview).or_else(|| gate_or_queue(app, MAIN_SID, &msg, &preview)) {
+    if let Some(queued) = hold_for_respawn(app, door, MAIN_SID, &msg, &preview).or_else(|| gate_or_queue(app, MAIN_SID, &msg, &preview)) {
         return queued;
     }
     let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
@@ -19105,7 +19188,8 @@ fn pane_call_chair_exec(app: &AppHandle, from: Option<&str>, text: &str) -> Stri
         return out;
     };
     let panes = app.state::<Panes>();
-    if !panes.0.lock().unwrap().contains_key(dest) && !respawning(dest) {
+    let door = ring_door(panes.0.lock().unwrap().contains_key(dest), respawning(dest));
+    if door == RingDoor::Refuse {
         let out = "the Main orchestrator is not awake — nothing was delivered".to_string();
         chair_audit(app, format!("call_chair {letter} REFUSED — {out}"));
         return out;
@@ -19142,7 +19226,7 @@ fn pane_call_chair_exec(app: &AppHandle, from: Option<&str>, text: &str) -> Stri
         preview.push('…');
     }
     // L034: THE GATE. Nothing renders into a pane whose prompt is not idle.
-    if let Some(queued) = hold_for_respawn(app, dest, &msg, &preview).or_else(|| gate_or_queue(app, dest, &msg, &preview)) {
+    if let Some(queued) = hold_for_respawn(app, door, dest, &msg, &preview).or_else(|| gate_or_queue(app, dest, &msg, &preview)) {
         return queued;
     }
     let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
@@ -19200,13 +19284,14 @@ fn route_premise_on(app: &AppHandle, letter: &str, text: &str, lap: Option<&str>
     }
     let panes = app.state::<Panes>();
     // L370 piece 8: a chair being started again at lap close is out of the pane map for a second or two; the dispute is held, not dropped
-    if !panes.0.lock().unwrap().contains_key(MAIN_SID) && !respawning(MAIN_SID) {
+    let door = ring_door(panes.0.lock().unwrap().contains_key(MAIN_SID), respawning(MAIN_SID));
+    if door == RingDoor::Refuse {
         chair_audit(app, format!("{} — the Main orchestrator is not awake; the ledger row stands", premise::board_row(&lap, &up, "NotAttempted", &preview)));
         return;
     }
     let stamped = with_send_stamp(&msg, chrono::Utc::now());
     // L034: THE GATE. A dispute that waits is counted by the drain when it is delivered (`premise::of_message`), never here.
-    if hold_for_respawn(app, MAIN_SID, &stamped, &preview).or_else(|| gate_or_queue(app, MAIN_SID, &stamped, &preview)).is_some() {
+    if hold_for_respawn(app, door, MAIN_SID, &stamped, &preview).or_else(|| gate_or_queue(app, MAIN_SID, &stamped, &preview)).is_some() {
         return;
     }
     let cap = capture_path(MAIN_SID);
@@ -19266,7 +19351,8 @@ fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str) -> 
         return out;
     };
     let panes = app.state::<Panes>();
-    if !panes.0.lock().unwrap().contains_key(dest) && !respawning(dest) {
+    let door = ring_door(panes.0.lock().unwrap().contains_key(dest), respawning(dest));
+    if door == RingDoor::Refuse {
         let out = "the librarian is not awake — nothing was delivered".to_string();
         chair_audit(app, format!("call_librarian {letter} REFUSED — {out}"));
         return out;
@@ -19283,7 +19369,7 @@ fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str) -> 
         preview.push('…');
     }
     // L034: THE GATE. Nothing renders into a pane whose prompt is not idle.
-    if let Some(queued) = hold_for_respawn(app, dest, &msg, &preview).or_else(|| gate_or_queue(app, dest, &msg, &preview)) {
+    if let Some(queued) = hold_for_respawn(app, door, dest, &msg, &preview).or_else(|| gate_or_queue(app, dest, &msg, &preview)) {
         // L295: the queued ring carries its letter, so the drain counts it when it delivers it (and not now)
         app.state::<Inbox>().mark_ring(dest, &msg, letter);
         return queued;
@@ -19325,7 +19411,8 @@ fn third_place_call_librarian_exec(app: &AppHandle, text: &str) -> String {
         return out;
     };
     let panes = app.state::<Panes>();
-    if !panes.0.lock().unwrap().contains_key(dest) && !respawning(dest) {
+    let door = ring_door(panes.0.lock().unwrap().contains_key(dest), respawning(dest));
+    if door == RingDoor::Refuse {
         let out = "the librarian is not awake — nothing was delivered".to_string();
         chair_audit(app, format!("call_librarian [third-place] REFUSED — {out}"));
         return out;
@@ -19335,7 +19422,7 @@ fn third_place_call_librarian_exec(app: &AppHandle, text: &str) -> String {
     let cap = capture_path(dest);
     let preview = "a ring from the Third Place".to_string();
     // L034: THE GATE. Nothing renders into a pane whose prompt is not idle.
-    if let Some(queued) = hold_for_respawn(app, dest, &msg, &preview).or_else(|| gate_or_queue(app, dest, &msg, &preview)) {
+    if let Some(queued) = hold_for_respawn(app, door, dest, &msg, &preview).or_else(|| gate_or_queue(app, dest, &msg, &preview)) {
         return queued;
     }
     let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
@@ -19367,7 +19454,8 @@ fn harmonia_call_librarian_exec(app: &AppHandle, text: &str) -> String {
         return out;
     };
     let panes = app.state::<Panes>();
-    if !panes.0.lock().unwrap().contains_key(dest) && !respawning(dest) {
+    let door = ring_door(panes.0.lock().unwrap().contains_key(dest), respawning(dest));
+    if door == RingDoor::Refuse {
         let out = "the librarian is not awake — nothing was delivered".to_string();
         chair_audit(app, format!("call_librarian [harmonia] REFUSED — {out}"));
         return out;
@@ -19380,7 +19468,7 @@ fn harmonia_call_librarian_exec(app: &AppHandle, text: &str) -> String {
         preview.push('…');
     }
     // L034: THE GATE. Nothing renders into a pane whose prompt is not idle.
-    if let Some(queued) = hold_for_respawn(app, dest, &msg, &preview).or_else(|| gate_or_queue(app, dest, &msg, &preview)) {
+    if let Some(queued) = hold_for_respawn(app, door, dest, &msg, &preview).or_else(|| gate_or_queue(app, dest, &msg, &preview)) {
         return queued;
     }
     let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
@@ -32353,16 +32441,92 @@ mod l370_fixed_seat_retire_tests {
     fn a_dispute_in_the_respawn_gap_is_held_and_delivered_not_dropped() {
         let s = src();
         let b = body(&s, "fn route_premise_on(");
-        assert!(b.contains("contains_key(MAIN_SID) && !respawning(MAIN_SID)"), "a respawning chair is not 'not awake'");
+        // AMENDED L371: the door is `ring_door`, and the hold takes it (the order 18:04Z)
+        assert!(b.contains("let door = ring_door(panes.0.lock().unwrap().contains_key(MAIN_SID), respawning(MAIN_SID));\n    if door == RingDoor::Refuse {"), "a respawning chair is not 'not awake'");
         let hold = b
-            .find("hold_for_respawn(app, MAIN_SID, &stamped, &preview).or_else(|| gate_or_queue(app, MAIN_SID, &stamped, &preview)).is_some()")
+            .find("hold_for_respawn(app, door, MAIN_SID, &stamped, &preview).or_else(|| gate_or_queue(app, MAIN_SID, &stamped, &preview)).is_some()")
             .expect("the hold before the gate");
         assert!(hold < b.find("inject_to_pane(").unwrap(), "held before any direct write");
         let stamped = with_send_stamp(&premise::message("C", "D716", "the packet's premise is wrong"), chrono::Utc::now());
         assert_eq!(premise::of_message(&stamped), Some(("C".to_string(), "D716".to_string())), "the drain counts the held one");
     }
 
+    /// L371 (A's read of piece 8, §3): THE DOOR's arms, pure. H1 (the hold's guard inverted) and H2 (never holding) survived the
+    /// source-text row; they die here.
+    #[test]
+    fn the_door_holds_a_seat_being_started_again_in_the_map_or_not() {
+        assert_eq!(ring_door(false, true), RingDoor::Hold, "out of the map for its lap-close respawn");
+        assert_eq!(ring_door(true, true), RingDoor::Hold, "a D424 reopen, the dead child still in the map");
+    }
+
+    #[test]
+    fn the_door_gates_a_seat_in_the_map_and_not_being_started_again() {
+        assert_eq!(ring_door(true, false), RingDoor::Gate);
+    }
+
+    #[test]
+    fn the_door_refuses_a_seat_in_neither() {
+        assert_eq!(ring_door(false, false), RingDoor::Refuse);
+    }
+
+    /// L371 (A's read §3, F2): the hold is cleared by the statement after the spawn's match, so a FAILED spawn clears it too; moved
+    /// into the Ok arm, a failed respawn would leave every later ring to that seat held forever.
+    #[test]
+    fn the_respawn_clears_its_hold_after_the_match_on_both_arms() {
+        let s = src();
+        let b = body(&s, "fn fixed_seat_respawn_fresh(");
+        assert_eq!(b.matches("reopening().lock()).remove(sid)").count(), 1, "one clear");
+        assert!(b.contains("    };\n    harvest_guard::recover(reopening().lock()).remove(sid);\n"), "the clear is the statement after the match");
+    }
+
+    /// L371 (A's read §4): a ring held through a fresh start that FAILS is refused by name and told to its sender, now, not forced
+    /// into nothing after the drain's 240 s. A lettered sender is named on the board (NotTold, D423), as the drain's refusals are.
+    #[test]
+    fn a_ring_held_through_a_failed_respawn_is_refused_and_its_sender_told() {
+        let t0 = Instant::now();
+        let i = Inbox::new();
+        i.push(MAIN_SID, "[librarian:LIB] L371 filed".into(), "L371 filed".into(), t0);
+        i.push(MAIN_SID, "[pane:C] p-x.md".into(), "p-x.md".into(), t0);
+        i.push(MAIN_SID, "[librarian:LIB] gone".into(), "gone".into(), t0);
+        assert!(i.withdraw_tail_if(MAIN_SID, "gone"));
+        let gate = pane_exit::ExitGate::Refuse(pane_exit::PaneExit { pid: None, code: None, at_ms: 0 });
+        let short = short_id(MAIN_SID);
+        let steps = refusals_after_failed_respawn(short, i.take_refused(MAIN_SID, gate, t0 + Duration::from_secs(3)));
+        assert_eq!(i.depth(MAIN_SID), 0, "nothing is left for the drain to force");
+        assert_eq!(steps.len(), 3, "{steps:?}");
+        let HeldAfterFailure::Refused { row, text, note } = &steps[0] else { panic!("{:?}", steps[0]) };
+        assert!(row.starts_with(&format!("REFUSED NOT DELIVERED -> {short} (queued 3s ago;")), "{row}");
+        assert!(row.contains("fresh start at lap close FAILED") && row.ends_with(": L371 filed"), "{row}");
+        assert_eq!(pane_exit::refusal_recipient(text), pane_exit::Recipient::Tell("LIB"), "its sender is told");
+        assert!(note.starts_with(&format!("[delivery, from the app — not the keeper] REFUSED: your message to {short} was not delivered.")), "{note}");
+        assert!(note.ends_with("The message: L371 filed"), "{note}");
+        assert_eq!(pane_exit::refusal_recipient(note), pane_exit::Recipient::Nobody, "a refusal note is never refused back");
+        let HeldAfterFailure::Refused { text, .. } = &steps[1] else { panic!("{:?}", steps[1]) };
+        assert_eq!(pane_exit::refusal_recipient(text), pane_exit::Recipient::NotTold("C"));
+        let HeldAfterFailure::Withdrawn(row) = &steps[2] else { panic!("{:?}", steps[2]) };
+        assert!(row.starts_with(&format!("WITHDRAWN NOT DELIVERED -> {short} (queued 3s ago")), "{row}");
+    }
+
+    /// L371 (A's read §4), the wiring: the Err arm says it failed; the hold is cleared first (so a ring arriving now is refused at its
+    /// door), then what was held is refused through `refuse_held_after_failed_respawn`.
+    #[test]
+    fn a_failed_respawn_clears_then_refuses_what_was_held() {
+        let s = src();
+        let b = body(&s, "fn fixed_seat_respawn_fresh(");
+        let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("no {n}"));
+        assert!(at("Err(e) => (format!(\"the respawn FAILED") < at("), true),"), "the Err arm says it failed");
+        assert!(at("reopening().lock()).remove(sid)") < at("if failed {"));
+        assert!(at("if failed {") < at("refuse_held_after_failed_respawn(app, sid);"));
+        let r = body(&s, "fn refuse_held_after_failed_respawn(");
+        assert!(r.contains(".take_refused(sid, gate, Instant::now())"), "it takes what was held");
+        assert!(r.contains("refusals_after_failed_respawn(short_id(sid), held)"));
+        assert!(r.contains("tell_refused_sender(app, sid, &text, note);"), "its sender is told");
+    }
+
     /// Every ring into the chair or the librarian holds for a respawn instead of refusing it as asleep.
+    /// AMENDED L371 (the chair's order 18:04Z; A's read §3): the door is decided once by the pure `ring_door` (its arms are the rows
+    /// above) and `hold_for_respawn` takes it; this row now pins that all six doors in main.rs call them (the premise back-edge
+    /// joins the five executors; hand_on's red ring is pinned in graph.rs), and that the hold holds exactly what the door holds.
     #[test]
     fn every_ring_to_a_fixed_seat_holds_while_it_is_started_again() {
         let s = src();
@@ -32372,10 +32536,24 @@ mod l370_fixed_seat_retire_tests {
             ("fn pane_call_librarian_exec(", "dest"),
             ("fn third_place_call_librarian_exec(", "dest"),
             ("fn harmonia_call_librarian_exec(", "dest"),
+            ("fn route_premise_on(", "MAIN_SID"),
         ] {
             let b = body(&s, f);
-            assert!(b.contains(&format!("contains_key({dest}) && !respawning({dest})")), "{f}: the awake check");
-            assert!(b.contains(&format!("hold_for_respawn(app, {dest}, &msg, &preview).or_else(|| gate_or_queue(app, {dest}, &msg, &preview))")), "{f}: the hold");
+            assert!(
+                b.contains(&format!("let door = ring_door(panes.0.lock().unwrap().contains_key({dest}), respawning({dest}));\n    if door == RingDoor::Refuse {{")),
+                "{f}: the door"
+            );
+            assert!(b.contains(&format!("hold_for_respawn(app, door, {dest}, &")), "{f}: the hold");
+            assert!(b.contains(&format!(").or_else(|| gate_or_queue(app, {dest}, &")), "{f}: else the gate");
         }
+        let t = body(&s, "fn hold_for_respawn(");
+        assert!(
+            t.contains(") -> Option<String> {
+    if door != RingDoor::Hold {
+        return None;
+    }
+    let depth = app.state::<Inbox>().push(dest,"),
+            "it holds exactly what the door holds, in the inbox"
+        );
     }
 }
