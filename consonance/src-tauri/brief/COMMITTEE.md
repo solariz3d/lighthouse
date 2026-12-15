@@ -182,10 +182,12 @@ seat's in-flight file. Checkable from git history.*
   Why: a pane is respawned fresh from its capture tail plus that file (`main.rs` `own_map_path`), so a finding that
   reaches only the hand-back never reaches the next waking of you; 0 of 5 hand-backs wrote one on 2026-09-02.
   *Falsifier (the librarian's, 2026-09-02): `git log -- exo_memory/map/*.md` shows no pane-authored append three laps on.*
-- Then ring, carrying the pointer: loops ring the chair with `call_chair`; landings ring the librarian with `call_librarian`.
+- Then ring, carrying the pointer: inner hand-backs ring the chair with `call_chair`; finished ones ring `call_librarian`.
   Ring in the same turn, with the path and just enough to say which packet it answers, never the finding in prose. A
-  hand-back inside a lap (a build, a read, a fix round) goes to the chair, which routes the next step by the packet. The
-  landing, the finished work on main, goes to the librarian.
+  hand-back inside a lap (a build, a read, a fix round) goes to the chair, which routes the next step by the packet. A
+  finished hand-back goes to Harmonia, the lander: `call_librarian` keeps its name, and the address table delivers it to
+  Harmonia, not to the librarian. Harmonia lands the lap and alone rings the librarian. In a graph lap, hand on with
+  `hand_on`; at the graph's end node the app hands the end on to Harmonia, so the last builder rings nothing more.
   Why: his workchain, 2026-12-06 06:49: *"starts at lib, then goes to orch, then to panes, THEN BACK TO ORCH IF more work
   within that lap ... only the real finished landings come back the lib"* (packet_room_native_fix_2026-12-06.md, "Added
   06:5x"). The file is the master and the call the pointer: the chair reads the hand-back file before it re-orders, never
