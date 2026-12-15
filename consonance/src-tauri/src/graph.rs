@@ -10,6 +10,9 @@
 //!      delivered hand-back does (`retire_after_ring`, else `cut_at_handback_after_ring`);
 //!   4. RED, or no edge: rings MAIN with the gate output, then writes the `graph-edge` row (ok false) and the `handbacks-in` row
 //!      that moves the baton to the chair (`--by panes`), so MAIN's replan is not refused out of turn (amendment (d)).
+//!   5. THE END node (L377): no gates; the app hands it on to Harmonia, the lander, with every node's hand-back (`end_ring`,
+//!      through the builder's own ring executor), retires the sender, and writes the `graph-edge` row to harmonia; Harmonia not
+//!      awake rings MAIN red with that reason. Harmonia's landing then rings the librarian.
 //! The pane cannot pick the destination: it names only its own hand-back. The seams are fixed in plan_graph_build_2026-12-14-D.md.
 //!
 //! The gates and the delivery run on their own thread after the reply: the chair actuator is one serial loop and its caller waits
@@ -111,7 +114,7 @@ pub fn same_path(a: &str, b: &str) -> bool {
 /// What the found node does next.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Ready {
-    /// the end node: it rings the librarian itself (call_librarian); nothing is handed on
+    /// the end node: the app hands it on to Harmonia, the lander (`end_ring`), with every node's hand-back
     End,
     /// no edge to take: MAIN replans
     NoEdge { why: String },
