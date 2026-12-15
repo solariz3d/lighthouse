@@ -12150,7 +12150,16 @@ fn hold_for_respawn(app: &AppHandle, door: RingDoor, dest: &str, msg: &str, prev
 /// (`retire::filed_after`), or the marker its landing ring wrote (`harmonia_call_librarian_exec`, before the queue return). No builder
 /// ring path is involved (`pane_call_chair_exec`, `pane_call_librarian_exec`), so whether the landing ring is delivered or held
 /// cannot stop the retire. One thread per app run. On a filed lap it writes the marker at once (so a closed app still wakes Harmonia
-/// fresh); on either trigger it waits for Harmonia to be idle by its own Stop stamp, and starts it fresh.
+/// fresh); on either trigger it waits for Harmonia's turn-end gate (`harmonia_respawn_gate`), and starts it fresh.
+///
+/// THE GATE, the fixed seats' turn-end gate (`lap_close_tick`, plus the open-task check `cut_at_handback` makes): idle by its own
+/// Stop stamp, nothing waiting in its inbox, and no background task still open in its transcript. A hand-back that drains into
+/// Harmonia after the marker starts the next landing, whose background run outlives the turn; not met, the marker stands and the
+/// next tick looks again.
+fn harmonia_respawn_gate(ready: bool, inbox: usize, open_tasks: usize) -> bool {
+    ready && inbox == 0 && open_tasks == 0
+}
+
 fn start_harmonia_lap_close_watch(app: AppHandle) {
     static STARTED: std::sync::OnceLock<()> = std::sync::OnceLock::new();
     if STARTED.set(()).is_err() {
@@ -12179,7 +12188,18 @@ fn start_harmonia_lap_close_watch(app: AppHandle) {
             None => continue,
         };
         if pane_state(&app.state::<PaneEmus>(), HARMONIA_SID).0 != PaneGate::Ready {
-            continue; // the marker stands; Harmonia is retired at the first idle tick, or at its next spawn
+            continue; // the marker stands; a busy turn's tail is not read
+        }
+        let inbox = app.state::<Inbox>().depth(HARMONIA_SID);
+        // the tail is read only with the inbox empty; an unreadable tail is not a clear one, so the marker stands
+        let open = if inbox == 0 {
+            let Some(tail) = close_small_tail(&app, HARMONIA_SID) else { continue };
+            cut_at_handback::open_background_tasks(&tail).len()
+        } else {
+            0
+        };
+        if !harmonia_respawn_gate(true, inbox, open) {
+            continue; // the marker stands; Harmonia is retired at the first tick the gate holds, or at its next spawn
         }
         let outcome = harmonia_respawn_fresh(&app);
         chair_audit(&app, format!("Harmonia retired {why}: {outcome}"));
@@ -32600,6 +32620,27 @@ mod harmonia_tests {
     fn a_landing_ring_is_a_hand_back_and_a_bare_note_is_not() {
         assert!(retire::is_handback_ring("landing (Harmonia): hand-back at handback/p-x-land-R.md (pushed; tests green)"));
         assert!(!retire::is_handback_ring("landed; nothing to file"));
+    }
+
+    /// A marked Harmonia is respawned only at the fixed seats' turn-end gate: a hand-back that drained into it after the marker
+    /// starts the next landing, whose background run outlives the turn, and a cut then would end that landing mid-run.
+    #[test]
+    fn a_marked_harmonia_respawns_only_when_ready_with_an_empty_inbox_and_no_open_task() {
+        assert!(!harmonia_respawn_gate(true, 0, 1), "an open background task must keep it");
+        assert!(!harmonia_respawn_gate(true, 1, 0), "a waiting inbox must keep it");
+        assert!(!harmonia_respawn_gate(false, 0, 0), "a turn still running must keep it");
+        assert!(harmonia_respawn_gate(true, 0, 0), "ready, empty and idle respawns");
+    }
+
+    /// The watch feeds that gate the inbox and the open tasks read from Harmonia's own tail, and respawns only behind it.
+    #[test]
+    fn the_harmonia_watch_reads_inbox_and_open_tasks_before_it_respawns() {
+        let b = body(&src(), "fn start_harmonia_lap_close_watch(");
+        for needle in ["app.state::<Inbox>().depth(HARMONIA_SID)", "close_small_tail(&app, HARMONIA_SID)", "cut_at_handback::open_background_tasks("] {
+            assert!(b.contains(needle), "the watch no longer reads {needle}");
+        }
+        let gate = b.find("harmonia_respawn_gate(").expect("the watch must decide by harmonia_respawn_gate");
+        assert!(gate < b.find("harmonia_respawn_fresh(&app)").unwrap(), "the gate must come before the respawn");
     }
 }
 
