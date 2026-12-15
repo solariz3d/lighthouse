@@ -42,7 +42,7 @@
 /// nothing: a lap that cannot say whose turn it is does not get to vote yes.
 /// L370 (pane C, piece 4 fix 6): chain rows that record an EVENT in a lap, never a move of its baton: the graph's `graph-edge` and the
 /// `premise-disputed` back-edge (the seam rows, exo_memory/loop/plan_graph_build_2026-12-14-D.md). Neither carries a holder, so read as a
-/// lap's newest row either would hide whose turn it is: the end node's call_librarian (it needs "panes") would be refused. Every baton
+/// lap's newest row either would hide whose turn it is: Harmonia's call_librarian at the lap's end (it needs "panes") would be refused. Every baton
 /// reader skips them; chain-status.js counts them (its `EVENT_CHAINS` is a copy of this list).
 pub const EVENT_CHAINS: &[&str] = &["graph-edge", "premise-disputed"];
 
@@ -574,8 +574,8 @@ mod tests {
 
     // ── L370 (pane C, piece 4 fix 6, red first): THE GRAPH-EDGE ROW IS COUNTED, NOT READ AS THE BATON ─────────────────────────
     // The seam (plan_graph_build_2026-12-14-D.md) writes `{"stage":"chain","chain":"graph-edge",...}` with no holder, and
-    // `premise-disputed` likewise. Read as the newest chain row, either would hide the panes' baton: the end node's
-    // call_librarian (needs "panes") would be refused, and the lap would read as one that cannot say whose turn it is.
+    // `premise-disputed` likewise. Read as the newest chain row, either would hide the panes' baton: Harmonia's
+    // call_librarian at the lap's end (needs "panes") would be refused, and the lap would read as one that cannot say whose turn it is.
 
     const D716_PANES: &str = r#"{"lap":"D716","stage":"chain","chain":"working","holder":"panes","at":100}"#;
     const D716_EDGE: &str = r#"{"lap":"D716","stage":"chain","chain":"graph-edge","from":"n1","to":"n2","gates":["scope"],"ok":true,"at":200,"by":"app"}"#;
@@ -593,7 +593,7 @@ mod tests {
         assert_eq!(open_holders(&r), vec!["panes".to_string()]);
         assert_eq!(lap_state(&r, "D716"), LapState::Open(Some("panes".into())));
         assert!(station_allows_for_lap(Some("panes"), true, &open_holders(&r), Some((&lap_state(&r, "D716"), LapSource::Named))),
-            "the end node's call_librarian passes");
+            "Harmonia's call_librarian at the lap's end passes");
     }
     #[test]
     fn l370_a_lap_with_only_event_rows_is_unknown_not_open() {
@@ -611,5 +611,23 @@ mod tests {
         let red = r#"{"lap":"D716","stage":"chain","chain":"working","holder":"chair","by":"panes","at":400}"#;
         let r = rows(&[D716_PANES, D716_EDGE, red]);
         assert_eq!(lap_state(&r, "D716"), LapState::Open(Some("chair".into())));
+    }
+
+    // ── L377 (pane C, the baton test): THE GRAPH ENDS AT HARMONIA ─────────────────────────────────────────────────────────────
+    // At the end node the app hands the lap to Harmonia and writes a `graph-edge` row with `to: "harmonia"`. Harmonia's own
+    // call_librarian then names no lap, so mcp.rs `auth_station` asks `station_allows` for "panes" over every open lap's holder.
+    // The edge row is an event and moves nothing: the panes' baton row still decides. A second lap held by the chair stands
+    // open beside it, so with the panes' row dropped the only holder left is the chair and the ring is refused. (With the edge
+    // row alone on the ledger no lap reads open, and an ungated room lets every ring through: that fixture could not go red.)
+    const L377_PANES: &str = r#"{"lap":"L377","stage":"chain","chain":"working","holder":"panes","at":100}"#;
+    const L999_CHAIR: &str = r#"{"lap":"L999","stage":"chain","chain":"working","holder":"chair","at":200}"#;
+    const L377_TO_HARMONIA: &str = r#"{"lap":"L377","stage":"chain","chain":"graph-edge","from":"n3","to":"harmonia","gates":[],"ok":true,"at":300,"by":"app","digest":"d3"}"#;
+
+    #[test]
+    fn l377_an_edge_to_harmonia_leaves_the_lap_holdable_for_harmonia_s_one_ring() {
+        let r = rows(&[L377_PANES, L999_CHAIR, L377_TO_HARMONIA]);
+        let holders = open_holders(&r);
+        assert!(station_allows_for_lap(Some("panes"), true, &holders, None),
+            "Harmonia's call_librarian, naming no lap, is refused; the open laps' holders are {holders:?}");
     }
 }
