@@ -64,6 +64,7 @@ pub enum Action {
 /// number, `A2`) is also a seat — `pane_letter` assigns those — but a lowercase one is an article, not a pane.
 const STATIONS: &[&str] = &[
     "chair", "main", "librarian", "keeper", "pane", "panes",
+    "harmonia", "har", // L371: Harmonia, by name and by its mount label `[harmonia:HAR]` (main.rs)
     "alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india", "juliet", "kilo", "lima", "mike",
 ];
 
@@ -239,7 +240,7 @@ fn what_is_missing(why: Missing) -> &'static str {
     match why {
         Missing::NoTrailer => "the message has no NEXT: line at its end",
         Missing::NotLastLine => "a NEXT: line is present but is not the last line, and whatever follows it hides it",
-        Missing::NoStation => "the NEXT: line names no station — its first word must be a seat (chair, librarian, a pane letter) or the verb that reaches one",
+        Missing::NoStation => "the NEXT: line names no station — its first word must be a seat (chair, librarian, harmonia, a pane letter) or the verb that reaches one",
         Missing::NoCommand => "the NEXT: line names a station but has no command before `when`",
         Missing::NoCondition => "the NEXT: line has no `when <condition>` clause saying when the next seat acts",
         Missing::NoOutputNext => "the collation has no `OUTPUT → NEXT:` line",
@@ -385,6 +386,15 @@ mod tests {
         let t = check("x\nNEXT: C respells tail-carry.js:1303 when the chair rings").expect("a pane letter is a seat");
         assert_eq!(t.station, "C");
         assert_eq!(check("x\nNEXT: a note goes out when the lap closes"), Err(Missing::NoStation));
+    }
+
+    #[test]
+    fn harmonia_is_a_station_by_name_and_by_its_mount_label() {
+        // L371: the librarian's "NEXT: Harmonia land ..." was warned "names no station"; main.rs names the voice `[harmonia:HAR]`.
+        let t = check("x\nNEXT: Harmonia land the hub piece when the rebuild is in").expect("Harmonia is a seat");
+        assert_eq!(t.station, "Harmonia");
+        let t = check("x\nNEXT: HAR land the hub piece when the rebuild is in").expect("HAR, Harmonia's mount label, is a seat");
+        assert_eq!(t.station, "HAR");
     }
 
     #[test]
