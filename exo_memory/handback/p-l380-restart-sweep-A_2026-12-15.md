@@ -42,7 +42,7 @@ Each row: the item, its source, what a restart or rebuild does for it, the rulin
 - Sources of the words owed: `laptop.md:134` (the room-reader line, into B's packet; the chair's carry `pinned/main.md:45` holds it), E's (b) and (e) as its ring summarised them on the board (two word gaps in Harmonia's core; I did not open those sections of `handback/p-l380-retire-map-E_2026-12-15.md`), and row 6 below if the lander's rule is reworded.
 
 **Row 11. The push and the one tracked edit, before the relaunch.** FOLD: a step before the word, the lander's and the librarian's.
-- checked: handoff-check line 1, "local main has 11 commit(s) not on origin/main: push owed" (13 by now: E's map and two chair carries followed).
+- checked: handoff-check line 1, "local main has 11 commit(s) not on origin/main: push owed" (13 when this was written: E's map and one chair carry followed).
 - checked: `git status --short` → 1 tracked file modified (`exo_memory/librarian/2026-12-15.laptop.md`), 89 untracked, all under `exo_memory`.
 - checked: `launch.ps1:386-396`: at launch a tracked change is parked in a stash before the fast-forward, and stays parked if what arrived touched the same path.
 - inferred: with origin 0 ahead (last fetch 09:48Z) the launch has nothing to pull, so nothing parks. It turns real only if D pushes between now and the relaunch. Committed and pushed first, there is nothing for it to park.
