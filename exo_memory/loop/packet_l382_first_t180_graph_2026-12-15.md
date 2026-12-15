@@ -6,7 +6,7 @@ L381 (the attic, P, lighthouse `sync_launch.rs`) runs beside this lap; no file i
 TIER: prove it (install) — seen at once: yes; cheap to undo: yes
 (The nodes build on branches; the landing installs into his hub and pushes the builder's main, so the tier is the install's.)
 
-Graph: `exo_memory/loop/graph_l382.json`. Plan, the why: `exo_memory/loop/plan_l381_first_t180_graph_2026-12-15.md` (its header still says L380/L381; the lap is L382). Read in, before this file was written: A's read `exo_memory/handback/p-l379-nightread-A_2026-12-15.md`.
+Graph: `exo_memory/loop/graph_L382.json`. Plan, the why: `exo_memory/loop/plan_l381_first_t180_graph_2026-12-15.md` (its header still says L380/L381; the lap is L382). Read in, before this file was written: A's read `exo_memory/handback/p-l379-nightread-A_2026-12-15.md`.
 The chair dispatches the roots: axle (A), reflectread (E), desert (C). The app delivers reflect (O) when E's read is green.
 
 His words, verbatim (plan :3, and LAP.md row L382): 01:01 "yes do it the way you seen and then when its done we test the usage over the night building more t-180 hub"; 02:2x "well damn lets get this shit built and finished right"; 05:48 "yes. so now we get two birds stoned at once, testing the graph, while also continuing t-180 hub work".
@@ -84,5 +84,5 @@ His words (`briefs/t180_home_launcher.md:735`): "how the reflections work in the
 - **Push,** then ring the librarian once.
 
 BASE: C:/Users/zackn/Downloads/t180-track-builder 908bf51
-SOURCES: C:\Consonance\lighthouse\exo_memory\loop\plan_l381_first_t180_graph_2026-12-15.md · C:\Consonance\lighthouse\exo_memory\loop\graph_l382.json · C:\Consonance\lighthouse\exo_memory\loop\LAP.md (row L382) · C:\consonance-scratch\main\packet_l380_first_t180_graph_2026-12-15.draft.md · builder `git rev-parse` origin/main 908bf51, c-l365-spots 7b3b3f0; `git branch -a -v` origin a-l372-axle 5f141e8, c-l372-leftovers 3867fc6, c-l376-desert 0174a3c
+SOURCES: C:\Consonance\lighthouse\exo_memory\loop\plan_l381_first_t180_graph_2026-12-15.md · C:\Consonance\lighthouse\exo_memory\loop\graph_L382.json · C:\Consonance\lighthouse\exo_memory\loop\LAP.md (row L382) · C:\consonance-scratch\main\packet_l380_first_t180_graph_2026-12-15.draft.md · builder `git rev-parse` origin/main 908bf51, c-l365-spots 7b3b3f0; `git branch -a -v` origin a-l372-axle 5f141e8, c-l372-leftovers 3867fc6, c-l376-desert 0174a3c
 NEXT: each root hand_on its hand-back path (above) when its node's condition holds; the app delivers O on E's green and rings Harmonia on the last sink
