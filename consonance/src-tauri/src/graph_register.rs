@@ -4,7 +4,10 @@
 // `exo_memory/loop/plan_graph_build_2026-12-14-D.md` ("The seams"):
 //   { "lap": "D7xx", "base": {"<repo path>": "<sha>"},
 //     "nodes": [{"id", "pane", "packet", "handback", "allow": [<path glob>], "tests": [<test file>]}],
-//     "edges": [{"from", "to", "gates": [<gate name>]}], "end": "<node id>" }
+//     "edges": [{"from", "to", "gates": [<gate name>]}], "land_gates": [<gate name>] (optional, default ["scope"]) }
+// There is no "end": every lap ends at Harmonia. A node with no out-edge is a SINK, and its hand-on runs the land gates and goes to
+// Harmonia; a node with no in-edge is a ROOT, which the chair dispatches. A graph may split (several out-edges) and join (several
+// in-edges); it may not loop, leave a node no root reaches, or have no sink.
 // C's read found the file is a second address table that panes can write (`handback/p-graph-read-C_2026-12-14.md` §1), so it
 // counts only once the CHAIR has registered it: `register_graph` (mcp.rs) validates it here, refuses a lap that is not open, and
 // records its git-blob in `<data>/graph-registry.jsonl`, one row in the shape O's `hand_on` reads (graph.rs `registrations`, the seam in
@@ -24,6 +27,12 @@ pub const GATES: [&str; 6] = ["digest", "map", "lap", "private", "scope", "tests
 
 /// The registry, one JSON row per registration, under the data dir. The newest row for a lap is the one in force.
 pub const REGISTRY: &str = "graph-registry.jsonl";
+
+/// The land gates of a graph that names none: a sink's hand-on to Harmonia runs these.
+pub const LAND_GATES_DEFAULT: [&str; 1] = ["scope"];
+
+/// No node may carry this id: the ledger's graph-edge rows name Harmonia by it, as the sinks' "to" and the ring's marker.
+pub const RESERVED_ID: &str = "harmonia";
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Node {
@@ -49,7 +58,8 @@ pub struct Graph {
     pub base: Vec<(String, String)>,
     pub nodes: Vec<Node>,
     pub edges: Vec<Edge>,
-    pub end: String,
+    /// The gates every sink's hand-on runs before it goes to Harmonia: the file's "land_gates", else LAND_GATES_DEFAULT.
+    pub land_gates: Vec<String>,
 }
 
 /// What is wrong with a repo-relative path a graph names, or None. Forward slashes only, so one path has one spelling.
@@ -136,10 +146,54 @@ fn is_sha(s: &str) -> bool {
     (7..=40).contains(&s.len()) && s.chars().all(|c| c.is_ascii_hexdigit())
 }
 
+/// A gate list's problem, or None: no gate at all, a name outside GATES, a name twice. "what" names the list in the refusal.
+fn gates_problem(gates: &[String], what: &str) -> Option<String> {
+    if gates.is_empty() {
+        return Some(format!("{what} names no gate"));
+    }
+    for (j, g) in gates.iter().enumerate() {
+        if !GATES.contains(&g.as_str()) {
+            return Some(format!("{what} names \"{g}\": no such gate (the gates are: {})", GATES.join(", ")));
+        }
+        if gates[..j].contains(g) {
+            return Some(format!("{what} names \"{g}\" twice"));
+        }
+    }
+    None
+}
+
+/// The first cycle the edges make, as the ids along it with the first repeated at the end (n2, n3, n2), or None.
+fn find_cycle(nodes: &[Node], edges: &[Edge]) -> Option<Vec<String>> {
+    fn visit<'a>(at: &'a str, edges: &'a [Edge], path: &mut Vec<&'a str>, done: &mut Vec<&'a str>) -> Option<Vec<String>> {
+        if let Some(k) = path.iter().position(|p| *p == at) {
+            let mut c: Vec<String> = path[k..].iter().map(|s| s.to_string()).collect();
+            c.push(at.to_string());
+            return Some(c);
+        }
+        if done.contains(&at) {
+            return None;
+        }
+        path.push(at);
+        for e in edges.iter().filter(|e| e.from == at) {
+            if let Some(c) = visit(&e.to, edges, path, done) {
+                return Some(c);
+            }
+        }
+        path.pop();
+        done.push(at);
+        None
+    }
+    let mut done = Vec::new();
+    nodes.iter().find_map(|n| visit(&n.id, edges, &mut Vec::new(), &mut done))
+}
+
 /// The whole schema, strictly. Every refusal names what is wrong, so the chair can fix the file and register again.
 pub fn validate(v: &Value) -> Result<Graph, String> {
     let o = v.as_object().ok_or("the graph is not a JSON object")?;
-    only_keys(o, &["lap", "base", "nodes", "edges", "end"], "the graph")?;
+    if o.contains_key("end") {
+        return Err("the end is always Harmonia: remove \"end\"".to_string());
+    }
+    only_keys(o, &["lap", "base", "nodes", "edges", "land_gates"], "the graph")?;
     let lap = str_of(o, "lap", "the graph")?;
     if !crate::lap_holders::is_lap_id(&lap) {
         return Err(format!("\"lap\" is \"{lap}\", not a lap id (D or L and three to five digits)"));
@@ -170,6 +224,9 @@ pub fn validate(v: &Value) -> Result<Graph, String> {
         only_keys(no, &["id", "pane", "packet", "handback", "allow", "tests"], &what)?;
         let id = str_of(no, "id", &what)?;
         let what = format!("node \"{id}\"");
+        if id.eq_ignore_ascii_case(RESERVED_ID) {
+            return Err(format!("{what}: the id \"{RESERVED_ID}\" is reserved (the ledger names Harmonia by it); give the node another id"));
+        }
         if nodes.iter().any(|n| n.id == id) {
             return Err(format!("{what} is named twice"));
         }
@@ -212,24 +269,43 @@ pub fn validate(v: &Value) -> Result<Graph, String> {
             return Err(format!("{what} repeats the edge {from}→{to}"));
         }
         let gates = list_of(eo, "gates", &what)?;
-        if gates.is_empty() {
-            return Err(format!("{what} ({from}→{to}) names no gate"));
-        }
-        for (j, g) in gates.iter().enumerate() {
-            if !GATES.contains(&g.as_str()) {
-                return Err(format!("{what} ({from}→{to}) names \"{g}\": no such gate (the gates are: {})", GATES.join(", ")));
-            }
-            if gates[..j].contains(g) {
-                return Err(format!("{what} ({from}→{to}) names \"{g}\" twice"));
-            }
+        if let Some(why) = gates_problem(&gates, &format!("{what} ({from}→{to})")) {
+            return Err(why);
         }
         edges.push(Edge { from, to, gates });
     }
-    let end = str_of(o, "end", "the graph")?;
-    if !nodes.iter().any(|n| n.id == end) {
-        return Err(format!("\"end\" names node \"{end}\", which the graph does not have"));
+    let land_gates = if o.contains_key("land_gates") {
+        let g = list_of(o, "land_gates", "the graph")?;
+        if let Some(why) = gates_problem(&g, "\"land_gates\"") {
+            return Err(why);
+        }
+        g
+    } else {
+        LAND_GATES_DEFAULT.iter().map(|g| g.to_string()).collect()
+    };
+    // The shape. Without a cycle, every node has a root above it and some node is a sink, so "no sink" and "no root reaches" can
+    // only happen with a cycle; they are checked first so each gets its own sentence, and the cycle is named last.
+    if nodes.iter().all(|n| edges.iter().any(|e| e.from == n.id)) {
+        return Err("the graph has no sink: every node hands on to another, so none hands on to Harmonia (a sink is a node with no out-edge)".to_string());
     }
-    Ok(Graph { lap, base, nodes, edges, end })
+    let mut reached: Vec<&str> = nodes.iter().filter(|n| !edges.iter().any(|e| e.to == n.id)).map(|n| n.id.as_str()).collect();
+    let mut i = 0;
+    while i < reached.len() {
+        let at = reached[i];
+        for e in edges.iter().filter(|e| e.from == at) {
+            if !reached.contains(&e.to.as_str()) {
+                reached.push(&e.to);
+            }
+        }
+        i += 1;
+    }
+    if let Some(n) = nodes.iter().find(|n| !reached.contains(&n.id.as_str())) {
+        return Err(format!("node \"{}\" is reached from no root (a root is a node with no in-edge), so it could never be handed its packet", n.id));
+    }
+    if let Some(c) = find_cycle(&nodes, &edges) {
+        return Err(format!("the edges make a cycle: {} (a graph runs one way, to Harmonia)", c.join("→")));
+    }
+    Ok(Graph { lap, base, nodes, edges, land_gates })
 }
 
 pub fn parse(text: &str) -> Result<Graph, String> {
@@ -326,8 +402,7 @@ mod graph_register_tests {
         {"id": "n2", "pane": "P", "packet": "exo_memory/loop/packet_b.md", "handback": "exo_memory/handback/p-b-P_2026-12-14.md",
          "allow": [], "tests": []}
       ],
-      "edges": [{"from": "n1", "to": "n2", "gates": ["digest", "scope", "tests"]}],
-      "end": "n2"
+      "edges": [{"from": "n1", "to": "n2", "gates": ["digest", "scope", "tests"]}]
     }"#;
 
     fn good() -> Value {
@@ -350,7 +425,7 @@ mod graph_register_tests {
         assert_eq!(g.nodes[0].allow, vec!["consonance/src-tauri/src/**"]);
         assert_eq!(g.nodes[0].tests, vec!["consonance/tools/x.test.js"]);
         assert_eq!(g.edges, vec![Edge { from: "n1".into(), to: "n2".into(), gates: vec!["digest".into(), "scope".into(), "tests".into()] }]);
-        assert_eq!(g.end, "n2");
+        assert_eq!(g.land_gates, vec!["scope"], "a graph without land_gates lands through scope");
     }
 
     #[test]
@@ -387,16 +462,13 @@ mod graph_register_tests {
     }
 
     #[test]
-    fn an_edge_or_end_naming_a_missing_node_is_refused() {
+    fn an_edge_naming_a_missing_node_is_refused() {
         let mut v = good();
         v["edges"][0]["to"] = "n9".into();
         refused_with(v, "\"n9\", which the graph does not have");
         let mut v = good();
         v["edges"][0]["from"] = "n9".into();
         refused_with(v, "\"n9\", which the graph does not have");
-        let mut v = good();
-        v["end"] = "n9".into();
-        refused_with(v, "\"end\" names node \"n9\"");
     }
 
     #[test]
@@ -411,6 +483,91 @@ mod graph_register_tests {
         let mut v = good();
         v["nodes"][1]["id"] = "n1".into();
         refused_with(v, "named twice");
+    }
+
+    // ── the end is always Harmonia; a graph may split and join ────────────────────────────────────────────────────────────
+
+    /// Nodes n1..=count on panes A.., with the edges given (each through "scope"); the rest of GOOD's shape.
+    fn shaped(count: usize, edges: &[(&str, &str)]) -> Value {
+        let mut v = good();
+        let n0 = v["nodes"][1].clone();
+        v["nodes"] = (1..=count)
+            .map(|i| {
+                let mut n = n0.clone();
+                n["id"] = format!("n{i}").into();
+                n["pane"] = ((b'A' + i as u8 - 1) as char).to_string().into();
+                n
+            })
+            .collect();
+        v["edges"] = edges.iter().map(|(f, t)| serde_json::json!({"from": f, "to": t, "gates": ["scope"]})).collect();
+        v
+    }
+
+    #[test]
+    fn a_graph_that_names_end_is_refused_because_the_end_is_always_harmonia() {
+        let mut v = good();
+        v["end"] = "n2".into();
+        refused_with(v, "the end is always Harmonia: remove \"end\"");
+    }
+
+    #[test]
+    fn land_gates_named_on_the_graph_are_read_in_order() {
+        let mut v = good();
+        v["land_gates"] = serde_json::json!(["tests", "scope"]);
+        assert_eq!(validate(&v).expect("land_gates refused").land_gates, vec!["tests", "scope"]);
+    }
+
+    #[test]
+    fn land_gates_take_only_names_from_the_fixed_list_once_each() {
+        for (bad, why) in [
+            (serde_json::json!(["node -e 1"]), "no such gate"),
+            (serde_json::json!(["scope", "scope"]), "twice"),
+            (serde_json::json!([]), "names no gate"),
+            (serde_json::json!("scope"), "\"land_gates\" list"),
+            (serde_json::json!([""]), "not a non-empty string"),
+        ] {
+            let mut v = good();
+            v["land_gates"] = bad;
+            refused_with(v, why);
+        }
+    }
+
+    #[test]
+    fn a_node_whose_id_is_harmonia_is_refused_as_reserved() {
+        let mut v = good();
+        v["nodes"][1]["id"] = "harmonia".into();
+        v["edges"][0]["to"] = "harmonia".into();
+        refused_with(v, "\"harmonia\" is reserved");
+    }
+
+    #[test]
+    fn a_graph_with_no_sink_is_refused() {
+        refused_with(shaped(2, &[("n1", "n2"), ("n2", "n1")]), "no sink");
+    }
+
+    #[test]
+    fn a_node_no_root_reaches_is_refused() {
+        // n1→n2 is whole; n3⇄n4 has no in-edge from outside, so no root reaches it, though n4 hands on to the sink n2.
+        refused_with(shaped(4, &[("n1", "n2"), ("n3", "n4"), ("n4", "n3"), ("n4", "n2")]), "\"n3\" is reached from no root");
+    }
+
+    #[test]
+    fn a_cycle_that_a_root_reaches_is_refused_and_named() {
+        // Every node is reached from n1 and n4 is a sink, so only the cycle is wrong.
+        refused_with(shaped(4, &[("n1", "n2"), ("n2", "n3"), ("n3", "n2"), ("n3", "n4")]), "a cycle: n2→n3→n2");
+    }
+
+    #[test]
+    fn a_split_and_a_join_are_accepted_and_are_not_a_cycle() {
+        // The diamond: n1 splits to n2 and n3, which join at n4. Two paths to one node are not a cycle.
+        let g = validate(&shaped(4, &[("n1", "n2"), ("n1", "n3"), ("n2", "n4"), ("n3", "n4")])).expect("a diamond was refused");
+        assert_eq!(g.edges.len(), 4);
+    }
+
+    #[test]
+    fn a_split_with_a_lone_node_beside_it_has_two_roots_and_three_sinks_and_is_accepted() {
+        // One node splits to two; a fourth stands alone: roots n1 and n4, sinks n2, n3 and n4.
+        assert!(validate(&shaped(4, &[("n1", "n2"), ("n1", "n3")])).is_ok());
     }
 
     #[test]
@@ -434,7 +591,7 @@ mod graph_register_tests {
 
     #[test]
     fn a_missing_field_or_a_wrong_type_is_refused_not_defaulted() {
-        for (ptr, key) in [("/lap", "lap"), ("/end", "end"), ("/nodes/0/handback", "handback"), ("/nodes/0/allow", "allow"), ("/nodes/0/tests", "tests"), ("/edges/0/gates", "gates")] {
+        for (ptr, key) in [("/lap", "lap"), ("/nodes/0/handback", "handback"), ("/nodes/0/allow", "allow"), ("/nodes/0/tests", "tests"), ("/edges/0/gates", "gates")] {
             let mut v = good();
             let (parent, last) = ptr.rsplit_once('/').unwrap();
             let p = if parent.is_empty() { &mut v } else { v.pointer_mut(parent).unwrap() };
@@ -539,7 +696,7 @@ mod graph_register_tests {
     fn a_second_registration_appends_so_the_newest_row_is_last() {
         let (_s, repo, data) = checkout(GOOD);
         register_at(Some(&repo), "exo_memory/loop/graph_L370.json", Some(OPEN), &data, 1, &mut real_git(&repo)).unwrap();
-        std::fs::write(repo.join("exo_memory/loop/graph_L370.json"), GOOD.replace("\"end\": \"n2\"", "\"end\": \"n1\"")).unwrap();
+        std::fs::write(repo.join("exo_memory/loop/graph_L370.json"), GOOD.replace("[\"digest\", \"scope\", \"tests\"]", "[\"digest\", \"scope\"]")).unwrap();
         register_at(Some(&repo), "exo_memory/loop/graph_L370.json", Some(OPEN), &data, 2, &mut real_git(&repo)).unwrap();
         let rows: Vec<Value> = std::fs::read_to_string(data.join(REGISTRY)).unwrap().lines().map(|l| serde_json::from_str(l).unwrap()).collect();
         assert_eq!(rows.len(), 2);
