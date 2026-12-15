@@ -137,6 +137,15 @@ pub fn filed_after(rows: &[serde_json::Value], since_ms: u64, now_ms: u64) -> Op
     Some(lap)
 }
 
+/// THE FRESH LINE: the context, in tokens, at or over which the chair and the librarian start fresh at their next safe turn end,
+/// beside the lap close. The context is the seat's own last request (input + cache read + cache creation), read from its transcript.
+pub const FRESH_LINE: u64 = 150_000;
+
+/// Is a seat's context at or over the line? No recorded figure is never read as over.
+pub fn fresh_line_due(context: Option<u64>, line: u64) -> bool {
+    context.is_some_and(|n| n >= line)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -306,5 +315,26 @@ mod tests {
             lap_row("D717", "chain", Some("filed"), 1_000),
         ];
         assert_eq!(filed_after(&rows, 0, 1_000 + LAP_CLOSE_SETTLE_MS).as_deref(), Some("D717"));
+    }
+
+    #[test]
+    fn a_context_over_the_fresh_line_is_due() {
+        assert!(fresh_line_due(Some(FRESH_LINE + 1), FRESH_LINE));
+    }
+
+    #[test]
+    fn a_context_exactly_at_the_fresh_line_is_due() {
+        assert!(fresh_line_due(Some(150_000), FRESH_LINE));
+    }
+
+    #[test]
+    fn a_context_under_the_fresh_line_is_not_due() {
+        assert!(!fresh_line_due(Some(FRESH_LINE - 1), FRESH_LINE));
+    }
+
+    /// No figure is never a guess: a transcript with no recorded usage is not over the line.
+    #[test]
+    fn no_recorded_context_is_never_due() {
+        assert!(!fresh_line_due(None, FRESH_LINE));
     }
 }
