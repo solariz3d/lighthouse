@@ -352,8 +352,8 @@ So E → O ∥ C, B alone: the roots are E and B, the sinks are O, C and B, and 
 - One packet serves all four nodes, as L377's did; each `handback` must be its own file, since `hand_on` finds the
   node by it.
 - O and C's tests are Rust, which the `tests` gate does not run: the full cargo set stays Harmonia's, at the landing.
-- You dispatch E and B. E's green delivers O and C; the first of O, C and B to finish is told it is green and waiting on
-  the other two, and the last one's hand-on rings Harmonia with all four hand-backs.
+- You dispatch E and B. E's green delivers O and C; the board says which of O, C and B are still owed as each
+  goes green, and the last one's hand-on rings Harmonia with all four hand-backs.
 
 ---
 
