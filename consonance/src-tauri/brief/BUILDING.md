@@ -165,6 +165,25 @@ full suite plus TAP, installs, scans and pushes, and hands back like any pane.
   Why: same record, fix 2. Check: when the pulse's `QUEUED <seat> <n>m` line names the chair, this was broken.
 - Panes follow `COMMITTEE.md` for the tests they run before handing back and for the lock.
 
+## Going fresh
+
+- A seat goes fresh when the app moves its thread to the attic (nothing is deleted) and starts it again on the same id. The
+  triggers, each at a safe turn end:
+  - a builder, at its hand-back ring, delivered or queued, once the turn that rang has ended (`COMMITTEE.md`, "The hand-back");
+  - the chair and the librarian, at each lap close (a settled `chain: filed` row) and when the last request is at or over 150k
+    (`retire.rs` `FRESH_LINE`), once Ready with nothing waiting, the app not leaving, and for the 150k line no background task;
+  - Harmonia, after each landing ring and at each lap close, once Ready.
+  What carries: the intake, the seat's map, the librarian's notes and [restore], and the chair's carry
+  (`exo_memory/pinned/main.md`, served at the start whole up to 12,000 B), so the chair keeps its carry current before each turn ends.
+  Why: on 2026-12-15 the chair, the librarian and Harmonia rode to about 215k, while builders, fresh at each hand-back, stayed
+  under 160k at about half the cost (`exo_memory/librarian/2026-12-15.laptop.md`, "03:5x"). 150k leaves about 90k of work over a
+  fresh start near 60k, and the line is the seat's to set, since it is its own window (same note, "04:07").
+- Send a multi-file read to the room-reader subagent (`~/.claude/agents/room-reader.md`: Sonnet, Read/Grep/Glob, no intake),
+  then open the one line it cites yourself. Errands only, never the judgment. The chair and the librarian use it most; a builder
+  only for a wide sweep, since it needs the code it edits in its own window.
+  Why: a subagent's reads never ride in the parent's window, and a long seat re-sends what it read on every later request (same
+  note, "04:08"); errands and never the judgment is the rule of 2026-12-06.
+
 ## Leave the machine as you found it
 
 The keeper uses this machine while we work: he races, streams and records on it. What a run leaves behind in his shell,
