@@ -147,6 +147,40 @@ function thirdPlaceNewest(repo) {
   } catch (_) { return null; }
 }
 
+// The librarian's start carries the end of its pointed note, so a fresh seat has read its state before its first reply (a pointer is not a read).
+// Claude Code caps one hook string at 10,000 characters and over it swaps the WHOLE string for a file path and a 2,000-character preview the seat is
+// not asked to read; the restore comes last and is held under that cap with everything above it, so it never pushes the start out of view.
+const HOOK_CAP = 10000;        // characters, per hook string
+const RESTORE_CAP = 6000;      // bytes of note at most
+const RESTORE_LABEL = 200;     // characters kept for the [restore] label line and its newline
+/** The [restore] label and the note's last whole "## " sections under it, as many as fit in `cap` bytes, cut only at a heading (the text above the
+ * first heading counts as the oldest section). A newest section alone over the cap keeps its heading and its newest whole lines, and says so. */
+function restore(repo, note, cap, held) {
+  if (!note) return '[restore] no dated note in exo_memory/librarian, nothing restored';
+  let raw;
+  try { raw = fs.readFileSync(path.join(repo, note), 'utf8'); } catch (e) { return `[restore] not read: ${note}: ${e.code || e.message}`; }
+  const lines = raw.replace(/^﻿/, '').replace(/\r\n/g, '\n').split('\n');
+  if (lines.length && lines[lines.length - 1] === '') lines.pop();
+  const total = lines.length;
+  if (!total) return `[restore] ${note} is empty`;
+  const lb = lines.map((l) => Buffer.byteLength(l) + 1);
+  const starts = [0];
+  for (let i = 1; i < total; i++) if (lines[i].startsWith('## ')) starts.push(i);
+  let from = total, n = 0, used = 0;
+  for (let k = starts.length - 1; k >= 0; k--) {
+    let b = 0; for (let i = starts[k]; i < from; i++) b += lb[i];
+    if (used + b > cap) break;
+    used += b; from = starts[k]; n++;
+  }
+  if (n) return [`[restore] ${note}, last ${n} section${n === 1 ? '' : 's'} (lines ${from + 1}-${total} of ${total}, ${used} bytes${held})`, ...lines.slice(from)].join('\n');
+  const s = starts[starts.length - 1];
+  if (lb[s] > cap) return `[restore] ${note}: its newest section's first line alone is over ${cap} bytes${held}; read it from line ${s + 1}`;
+  let a = total; used = lb[s];
+  while (a - 1 > s && used + lb[a - 1] <= cap) used += lb[--a];
+  return [`[restore] ${note}, last 1 section, cut at a line: its lines ${s + 2}-${a} left out, over ${cap} bytes${held} (kept line ${s + 1}${a < total ? ` and ${a + 1}-${total}` : ''} of ${total})`,
+    lines[s], ...lines.slice(a)].join('\n');
+}
+
 /** The body line and the librarian's clause, each field caught on its own. Returns { text, srcs }. */
 function build(payload, t) {
   const src = { model: 'none', effort: 'none', ctx: 'none' };
@@ -196,8 +230,10 @@ function build(payload, t) {
   let text = line;
   let noteAt = null;   // the wake gate's ruled bar: which dated note, and how many lines it had at this wake (its S at the next wake is that + 1)
   if (isLibrarianCwd(payload.cwd)) {
+    let req = null;   // required()'s answer, read again by the restore below
     const room = repo ? field(() => {
       const r = required(repo, machine, t), tp = thirdPlaceNewest(repo);
+      req = r;
       if (r.note) noteAt = field(() => { const l = fs.readFileSync(path.join(repo, r.note), 'utf8').replace(/\r\n/g, '\n').split('\n'); if (l.length && l[l.length - 1] === '') l.pop(); return { note: r.note, lines: l.length }; });
       const parts = [`newest note ${r.note || 'none'}`, `the Third Place's newest ${tp || 'none'}`,
         r.other ? `${r.other}'s newest handoffs ${r.handoffs.length ? r.handoffs.join(', ') : 'none'}` : 'the other machine not readable'];
@@ -214,6 +250,13 @@ function build(payload, t) {
       return out || `[handoff-check] not read: ${r.error ? r.error.code || r.error.message : `exit ${r.status}`}`;
     }) : null;
     text += '\n' + (check || '[handoff-check] not read');
+    const cap = Math.min(RESTORE_CAP, HOOK_CAP - RESTORE_LABEL - text.length - 1);
+    const held = cap < RESTORE_CAP ? `, held to ${cap} under the ${HOOK_CAP}-character hook cap` : '';
+    const rs = !repo ? '[restore] not read: the room is not readable'
+      : !req ? '[restore] not read: the note list was not readable'
+      : cap <= 0 ? `[restore] not carried: this start is already ${text.length} of ${HOOK_CAP} characters; read ${req.note || 'the newest note'} from its end`
+      : field(() => restore(repo, req.note, cap, held));
+    text += '\n' + (rs || '[restore] not read');
   }
   return { text, src, noteAt };
 }
