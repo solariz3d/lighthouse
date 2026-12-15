@@ -23306,7 +23306,7 @@ mod committee_brief_tests {
             "the brief still carries the retired board route"
         );
         let intake = assemble_intake();
-        // the route is ONE sentence: ring the librarian with call_librarian, carrying the pointer. Both on the same line, so the pin goes red if the
+        // the route is ONE sentence: ring call_librarian (it reaches Harmonia, the lander), carrying the pointer. Both on the same line, so the pin goes red if the
         // sentence is deleted even while "call_librarian" survives elsewhere in the brief (4 occurrences) and "the pointer" in another rule
         assert!(
             intake.lines().any(|l| l.contains("carrying the pointer") && l.contains("call_librarian")),
