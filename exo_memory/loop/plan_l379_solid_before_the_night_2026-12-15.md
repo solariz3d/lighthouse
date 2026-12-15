@@ -103,3 +103,12 @@ After L379 lands, **no Consonance machine laps until the morning verdict.** One 
   - (1) A's `44b83f485` (`lap-open.js`) lands in L379, merged by Harmonia, run with `lap-open.test.js`, `dispatch-gate.test.js` and `tier-gate.test.js` (both gates load lap-open.js from the checkout). Why: the start hook's check runs 2,656-2,730 ms against 3,500, about 140 ms more per landed lap (p-l378-land-R §2.1).
   - (2) The dispatch-gate HOLD stays his. L379's install passes when `install.ps1 -Check`'s only not-ok line is that standing `HOLD dispatch-gate.js`, and both of L379's hooks show no DRIFT.
   - (3) BUILDING.md's worked example gets its first real run at L380's `register_graph`. A refusal names the key.
+
+## Amended 03:4x, his word on the dispatch gate ("do it", 03:3x, after the librarian's yes)
+- **Why it held on L (checked):** `dev/shell/install.ps1:203-204` gives dispatch-gate.js `Hold = '…K3, off D for good'; HoldOn = @('D')`. The dated-hold test (:617-622) rightly skips it on L, but then `elseif ($f.Hold)` (:651) is true for any non-empty Hold string, so L prints `HOLD … two-way conflict` and never updates. So L has run the 08-31 copy, without L306's lap rule. That is a D-only hold misread as a conflict.
+- **Harmonia, at L379's install:**
+  - copy `consonance/hooks/dispatch-gate.js` over `~/.claude/shell/dispatch-gate.js` by hand, keeping `dispatch-gate.js.bak-<stamp>` beside it;
+  - then `install.ps1 -Check` must show `ok dispatch-gate.js`;
+  - the registration is already in settings.json (PreToolUse), so nothing is registered.
+  - Proving row: the librarian's run of `lapCheck` on tonight's LAP.md (03:3x): L379 → ok, L380 → deny, an order with no lap → warn.
+- **Owed, not in this lap:** the `elseif ($f.Hold)` branch should apply only where HoldOn names this machine. Until it is fixed, the next repo change to dispatch-gate.js will HOLD on L again.
