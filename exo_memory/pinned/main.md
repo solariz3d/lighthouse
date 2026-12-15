@@ -31,3 +31,9 @@
 - D699's ruling stands (librarian 10:41): route c then a. Item 2 is the L-S4 crest, offline on v5e. car14-17 and case Z are on L only, and L pushes them by private release (OWED).
 - The room lap from 10:48 (the split into BUILDING.md, peer level, one loop drawing, the lap rule line) comes after D699, unless he says otherwise.
 - My miss of 09:49: I dispatched new work over the handoff's "D must apply, in order (before any new work)". Read a handoff's pick-up section before opening any lap.
+
+## Carry for L379's close (2026-12-15 03:5x, L): the fresh wake writes L380 from this
+- A's night read is folded in (`handback/p-l379-nightread-A_2026-12-15.md`, 1fbd8208d). The graph is written and committed: `exo_memory/loop/graph_l380.json`. Base is builder 908bf51 only, `og.js` is at its real path, land_gates are scope and tests, and CHANGELOG.md is in every sink's allow.
+- The packet is drafted at `C:\consonance-scratch\main\packet_l380_first_t180_graph_2026-12-15.draft.md`. The tier/lap gate refuses it under exo_memory/loop until L380's row is open (by design). Once L380 is open: copy it to `exo_memory/loop/packet_l380_first_t180_graph_2026-12-15.md`, commit, `register_graph`, then dispatch the roots A (axle), E (reflectread), C (desert) with the three ledger steps.
+- Builder hand-backs carry ONLY the builder BASE line. graph_gates.rs refuses a BASE that isn't the graph's base, so a lighthouse line would turn scope red.
+- Owed, after the freeze lifts: graph_gates.rs's header says a non-base BASE line "counts only when" it matches, but `bases()` refuses it (A's read, "beyond the four"). And COMMITTEE.md's "one line per repository" conflicts with a graph whose base is another repo.
