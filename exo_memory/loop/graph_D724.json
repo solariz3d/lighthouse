@@ -1,0 +1,23 @@
+{
+  "lap": "D724",
+  "base": {"C:/Users/nname/Downloads/t180-fresh": "908bf51064fc971879d3df4360640044a0e7fd44"},
+  "nodes": [
+    {"id": "desert-done", "pane": "C", "packet": "exo_memory/loop/packet_d724_desert_whole_2026-12-15.md",
+     "handback": "exo_memory/handback/p-d724-desert-C_2026-12-15.md",
+     "allow": ["app/home/world/outside/**", "app/test/world-desert.test.js", "CHANGELOG.md", "MAP.md"],
+     "tests": ["app/test/world-desert.test.js"]},
+    {"id": "hook", "pane": "A", "packet": "exo_memory/loop/packet_d724_desert_whole_2026-12-15.md",
+     "handback": "exo_memory/handback/p-d724-hook-A_2026-12-15.md",
+     "allow": ["app/home/world/themes/solar_carpark.js", "app/home/world/outside/**", "app/test/world-desert.test.js", "CHANGELOG.md", "MAP.md"],
+     "tests": ["app/test/world-desert.test.js", "app/test/world-cache.test.js", "app/test/world-daylight.test.js", "app/test/world-dds.test.js",
+               "app/test/world-idlecam.test.js", "app/test/world-kn5.test.js", "app/test/world-loop.test.js", "app/test/world-orbit.test.js",
+               "app/test/world-pixels.test.js", "app/test/world-turbine.test.js", "app/test/world-turn.test.js", "app/test/world-wheelsteer.test.js"]},
+    {"id": "load-check", "pane": "E", "packet": "exo_memory/loop/packet_d724_desert_whole_2026-12-15.md",
+     "handback": "exo_memory/handback/p-d724-load-E_2026-12-15.md", "allow": [], "tests": []}
+  ],
+  "edges": [
+    {"from": "desert-done", "to": "hook", "gates": ["lap", "digest", "private", "map", "scope", "tests"]},
+    {"from": "hook", "to": "load-check", "gates": ["lap", "digest", "private", "map", "scope", "tests"]}
+  ],
+  "land_gates": ["lap", "digest", "private"]
+}
