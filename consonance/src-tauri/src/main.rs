@@ -29375,7 +29375,7 @@ mod leave_wiring_tests {
     fn every_spawned_session_reaches_panes_through_the_helper_that_releases_its_flight() {
         let s = src();
         assert_eq!(s.matches(concat!("panes.0.lock().unwrap()", ".insert(")).count(), 0, "a session is inserted without releasing its flight");
-        assert_eq!(s.matches(concat!("insert_pane(&", "panes, ")).count(), 10, "not every spawn site inserts through insert_pane");
+        assert_eq!(s.matches(concat!("insert_pane(&", "panes, ")).count(), 11, "not every spawn site inserts through insert_pane");
         let body = body_of(&s, concat!("fn insert", "_pane("));
         let take = body.find(concat!("let flight = session.flight", ".take();")).expect("the flight is not kept out of the session until the insert");
         let insert = body.find(concat!("map.insert", "(")).expect("no insert");
