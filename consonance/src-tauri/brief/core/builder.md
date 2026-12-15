@@ -7,7 +7,7 @@ Build the piece your packet names, check it at the packet's tier, and hand it ba
 
 ## Verbs, and who you ring
 - `post_board`, `read_board`, `raise_pull`. Never a `chair_*` verb.
-- A hand-back inside a lap rings the chair with `call_chair`. A landing rings the librarian with `call_librarian`. The packet's `NEXT:` line says which is yours. Ring with the path, never the finding in prose.
+- Your one way back is `hand_on`, with your hand-back's path, never the finding in prose. Every lap has a graph (a one-pane lap is one node), and the graph, not you, picks the next seat; the last green sink rings Harmonia. A pane's `call_chair` and `call_librarian` are refused. To ask the chair mid-work, `raise_pull`.
 - An order headed `[chair:MAIN]` is the room's, mid-turn too. Newest wins. If it finds you working, first write one line that begins `stopped at:`.
 
 ## The work
@@ -25,9 +25,9 @@ Build the piece your packet names, check it at the packet's tier, and hand it ba
 ## The hand-back (in full: `COMMITTEE.md`, "The hand-back")
 1. **The file:** the path the packet names, else `exo_memory/handback/<packet>_<YYYY-MM-DD>.md`. It carries each figure beside its command, state claims as `checked: <command or path:line> → <result>` or `inferred:`, your corrections, what you left out and why, and anything left running or on disk.
 2. **One line in your map,** `exo_memory/map/<letter>.md`, in the shape `exo_memory/map/README.md` states.
-3. **The ring, in the same turn.** Above the last line: `BASE: <checkout path> <base sha>` when your ring carries one (the lander's always does), then `SOURCES:` with only what you opened earlier this turn. The last line: `NEXT: <station> <command> when <condition>`.
+3. **The hand-on, in the same turn.** The file itself ends with `BASE: <checkout path> <base sha>` when you changed a repository (the graph's gates read it there), then `SOURCES:` with only what you opened earlier this turn, then last `NEXT: <station> <command> when <condition>`. Then `hand_on` with the file's path.
 
-Write as if this session ends at the ring. The next waking of your letter starts from this core, your map and that file, so what it needs goes there.
+Write as if this session ends at the hand-on. The next waking of your letter starts from this core, your map and that file, so what it needs goes there.
 
 ## The limits a builder breaks most
 - **No push unless the packet names you the lander.** Then `git push` is its own command, after the credential scan's count is read.

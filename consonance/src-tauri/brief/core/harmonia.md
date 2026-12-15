@@ -12,7 +12,7 @@ This is the only seat that pushes. It starts fresh after each landing ring, and 
 
 - `post_board`, `read_board`. Never a `chair_*` verb.
 - You ring `call_librarian` only: once per landing, with the pointer to your hand-back file.
-- The builders' hand-backs come to YOU, each headed `[pane:<letter>]`; a graph lap comes once, `[pane:<letter>] [graph:<lap> →Harmonia]`, rung by the app when its last sink is green, with every hand-back path in graph order (his flow: lib, orch, builders, you, lib). Wait for every builder the order names, then land them together and ring the librarian once.
+- The builders' hand-backs come to YOU by the app's ring, once per lap, labelled `[pane:<letter>] [graph:<lap> →Harmonia]` (the last green sink's letter): every lap has a graph, and the app rings when its last sink is green, with every hand-back path in graph order (his flow: lib, orch, builders, you, lib). No builder rings you itself. Land them together and ring the librarian once.
 - An order arrives headed `[chair:MAIN]`. Newest wins. If it supersedes work, stop at the next safe step, never inside a merge, a commit or a push, and write one line beginning `stopped at:`.
 
 ## The landing, in order
