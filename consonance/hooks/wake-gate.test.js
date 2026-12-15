@@ -388,3 +388,30 @@ test('WG-BAR a persisted result covers nothing, though its preview shows numbere
   assert.ok(e.deny, 'an errored call is not counted, whatever it printed');
   assert.strictEqual(e.row.ranges[NOTE], '1-3');
 });
+
+// ── Which note required() points at, when each machine writes its own name: a note is YYYY-MM-DD.md or YYYY-MM-DD.<machine word>.md. The newest
+// date not more than a day ahead wins; on a tie, this machine's own (L writes .laptop.md; D's plain name, and its older .desktop.md, are D's). ──
+const LIB = 'exo_memory/librarian/';
+const NIGHT = new Date('2026-12-15T03:30:00-06:00');
+const noteOf = (files, machine) => require('./wake-gate.js').required(room(Object.fromEntries(files.map((f) => [LIB + f, 1]))), machine, NIGHT).note;
+
+test('W3/W4 on L, a newer .laptop.md note is pointed at over an older plain one', () => {
+  assert.strictEqual(noteOf(['2026-12-15.laptop.md', '2026-12-14.md'], 'L'), LIB + '2026-12-15.laptop.md');
+});
+
+test('W3/W4 on D, a tie on one date goes to the plain name, D\'s own', () => {
+  assert.strictEqual(noteOf(['2026-12-15.md', '2026-12-15.laptop.md'], 'D'), LIB + '2026-12-15.md');
+});
+
+test('W3/W4 on L, the same tie goes to .laptop.md, L\'s own', () => {
+  assert.strictEqual(noteOf(['2026-12-15.md', '2026-12-15.laptop.md'], 'L'), LIB + '2026-12-15.laptop.md');
+});
+
+test('W3/W4 a note dated two days ahead is passed over, whatever machine wrote it', () => {
+  assert.strictEqual(noteOf(['2026-12-17.laptop.md', '2026-12-15.md'], 'L'), LIB + '2026-12-15.md');
+});
+
+test('W3/W4 a folder with no dated note is the no-note skip', () => {
+  const r = require('./wake-gate.js').required(room({ [LIB + 'README.md']: 1, [LIB + '2026-12-15.laptop.notes.txt']: 1 }), 'L', NIGHT);
+  assert.deepStrictEqual([r.note, r.skips.includes('no-note')], [null, true]);
+});
