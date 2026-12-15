@@ -103,8 +103,11 @@ function commands(home) {
 
 // ── bytes ──
 const blobOf = (buf) => { const b = Buffer.from(buf.toString('binary').replace(/\r\n/g, '\n'), 'binary'); return crypto.createHash('sha1').update(`blob ${b.length}\0`).update(b).digest('hex'); };
-function headBlobs(repo, ref = 'HEAD') {
-  const out = git(repo, ['ls-tree', '-r', ref, '--', 'dev/shell', 'consonance/hooks']);
+function headBlobs(repo, ref = 'HEAD', from = []) {
+  // every directory a $files entry is copied FROM, not a fixed pair: L363 added consonance/tools/scratch.js, and a fixed pair read it
+  // (and the two hooks that require it) as OWED at every launch with HEAD's bytes installed
+  const dirs = [...new Set(['dev/shell', 'consonance/hooks', ...from.map((f) => path.posix.dirname(String(f).replace(/\\/g, '/')))])];
+  const out = git(repo, ['ls-tree', '-r', ref, '--', ...dirs]);
   if (out === null) return null;
   const m = new Map();
   for (const l of out.split('\n')) { const x = /^\d+ blob ([0-9a-f]+)\t(.+)$/.exec(l); if (x) m.set(x[2].toLowerCase(), x[1]); }
@@ -132,7 +135,7 @@ function classify(opts = {}) {
   if (man.error) return { unreadable: man.error };
   const cmds = commands(home);
   if (cmds === null) return { unreadable: 'UNKNOWN: settings.json is missing or not JSON; no guess is made' };
-  const blobs = headBlobs(repo, ref);
+  const blobs = headBlobs(repo, ref, man.files.map((f) => f.From));
   if (!blobs) return { unreadable: 'not readable (git ls-tree failed)' };
   const shell = path.join(home, '.claude', 'shell'), machine = machineTag(), t = now();
   let room = null;

@@ -102,6 +102,19 @@ test('I1 B2, the L0020 trap: board-digest.js synced ALONE, the blind.js it requi
   assert.strictEqual(stateOf(r.out, 'board-digest.js'), 'OWED', r.out);
   assert.match(r.out, /requires blind\.js, not HEAD's/);
 });
+test('a library installed from OUTSIDE dev/shell and consonance/hooks (consonance/tools), at HEAD, is LIVE, and so is the hook that requires it', () => {
+  const HOOK = 'consonance/hooks/gate.js', LIB = 'consonance/tools/lib.js';
+  const files = [String.raw`  @{ From = 'consonance\hooks\gate.js';  To = 'hooks\gate.js' }`,
+    String.raw`  @{ From = 'consonance\tools\lib.js';  To = 'tools\lib.js'; Lib = $true; By = 'gate.js' }`];
+  const reg = [String.raw`  @{ Event = 'PreToolUse'; Rel = 'hooks\gate.js'; Runner = 'node' }`];
+  const hook = "const l = require('../tools/lib.js');\n", lib = 'module.exports = 1;\n';
+  const { repo } = repoWith(manifest(files, reg), [{ files: { [HOOK]: hook, [LIB]: lib } }]);
+  const home = homeWith(repo, { 'hooks\\gate.js': hook, 'tools\\lib.js': lib }, ['hooks\\gate.js']);
+  const r = run(repo, home, ['--all']);
+  assert.strictEqual(stateOf(r.out, 'lib.js'), 'LIVE', r.out);
+  assert.strictEqual(stateOf(r.out, 'gate.js'), 'LIVE', r.out);
+});
+
 test('I1 B control: both at HEAD: LIVE, LIVE, exit 0', () => {
   const { repo, shas, home } = fixtureB(real('b0be06f0', BD), real('b0be06f0', BL));
   const r = run(repo, home, ['--range', `${shas[0]}..${shas[1]}`]);
