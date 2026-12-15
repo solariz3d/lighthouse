@@ -41,8 +41,11 @@ librarian (two doors, 2026-09-02, `0714963`, `c177984`), and once a lap is open 
          ▼
        Panes                             5. briefed, disjoint, each owning named files
          │
-         │  `call_librarian`             6. hand-backs go straight to the Librarian, as a pointer
-         ▼                                  to the file; the orchestrator is not in this hop
+         │  `hand_on`                    6. hand-backs go along the lap's registered graph, as a pointer
+         ▼                                  to the file; the orchestrator is not in this hop (a red edge
+      Harmonia                              alone comes back to it). The last green sink rings Harmonia,
+         │  `call_librarian`                the lander, who lands the lap and alone rings the Librarian
+         ▼
       Librarian ──────► Orchestrator     7. checked; silence is a valid answer; the orchestrator
          │                 │                names a landing pane for what the librarian collated,
          │                 │                and composes nothing; a landing hands back like any pane
@@ -61,7 +64,7 @@ librarian (two doors, 2026-09-02, `0714963`, `c177984`), and once a lap is open 
 - A committee pane raises work upward instead, and never uses chair verbs.
 
 - Take the exact verb names and the gate from the control plane, not from this file.
-  Why: one list, one place; `call_librarian` is named below only because there the route is the rule.
+  Why: one list, one place; `hand_on` is named below only because there the route is the rule.
 
 ## Your work: worktree, tests, commits
 
@@ -182,19 +185,23 @@ seat's in-flight file. Checkable from git history.*
   Why: a pane is respawned fresh from its capture tail plus that file (`main.rs` `own_map_path`), so a finding that
   reaches only the hand-back never reaches the next waking of you; 0 of 5 hand-backs wrote one on 2026-09-02.
   *Falsifier (the librarian's, 2026-09-02): `git log -- exo_memory/map/*.md` shows no pane-authored append three laps on.*
-- Then ring, carrying the pointer: inner hand-backs ring the chair with `call_chair`; finished ones ring `call_librarian`.
-  Ring in the same turn, with the path and just enough to say which packet it answers, never the finding in prose. A
-  hand-back inside a lap (a build, a read, a fix round) goes to the chair, which routes the next step by the packet. A
-  finished hand-back goes to Harmonia, the lander: `call_librarian` keeps its name, and the address table delivers it to
-  Harmonia, not to the librarian. Harmonia lands the lap and alone rings the librarian. In a graph lap, hand on with
-  `hand_on` instead: the app runs your out-edges' gates and delivers the next nodes. A node with no out-edge is a sink;
-  when the last sink is green the app rings Harmonia once with every hand-back, so a sink rings nothing more. Until
-  then the board names the sinks still owed.
+- Then hand on, in the same turn: `hand_on` with the path of your hand-back file, and nothing else. Every lap has a
+  registered graph (a one-pane lap is one node, root and sink at once), and the graph, not you, picks where it goes: the
+  app runs your out-edges' gates and delivers the next nodes, and a red edge rings the chair with the gate output. A node
+  with no out-edge is a sink; when the last sink is green the app rings Harmonia once with every hand-back, so a sink
+  rings nothing more. Until then the board names the sinks still owed. Harmonia lands the lap and alone rings the
+  librarian. A pane's `call_chair` and `call_librarian` are refused (L383): use `hand_on`. To ask the chair mid-work, raise
+  a hand with `raise_pull`; a dispute of the premise is a `premise_disputed:` line in the hand-back. If `hand_on` says no
+  graph is registered for your lap, the chair registers one: say so on the board and wait.
+  Why (L383): his 05:49 and 05:50 of 2026-12-15, the old loop's paths removed except those the graph runs on
+  (`exo_memory/loop/packet_l383_old_loop_out_2026-12-15.md`), so one way back is the only way back.
   Why: his workchain, 2026-12-06 06:49: *"starts at lib, then goes to orch, then to panes, THEN BACK TO ORCH IF more work
   within that lap ... only the real finished landings come back the lib"* (packet_room_native_fix_2026-12-06.md, "Added
   06:5x"). The file is the master and the call the pointer: the chair reads the hand-back file before it re-orders, never
   the ring's prose, because on 2026-09-01 a relay hop re-characterised a finding (`6677540`), and a summary in the call is
   the same copy.
+- `hand_on` carries only the path, so the three lines below end the hand-back file itself; the graph's `map` and `scope`
+  gates read its `BASE:` line there (`graph_gates.rs`).
 - When the lap changed a repository, carry one line per repository above the `SOURCES:` line,
   `BASE: <checkout path> <base sha>`: the checkout you worked in and the commit your packet names as the base (a sha, never a
   branch name). A lap that changed no repository carries none.
@@ -210,7 +217,7 @@ seat's in-flight file. Checkable from git history.*
 - End the hand-off with who acts next, and when, e.g. `NEXT: librarian collate the chunk when all four hand-backs
   are in`. You do not owe the `OUTPUT → NEXT` line; the collator writes that.
   Why: *"each seat tells the next where to hand it to remind it"* (the keeper, 2026-09-16); a missing line is delivered
-  with a warning, never refused, because a refused `call_librarian` would drop the pointer (`mcp.rs`).
+  with a warning, never refused, because a refused ring would drop the pointer (`mcp.rs`).
 - Your hand-back ring retires you: once the turn that rang has ended, the app moves your thread to the attic and starts you
   fresh on the same id and letter, from your core, your map and the hand-back. A ring that is queued, because the seat it
   goes to is busy, retires you as a delivered one does; a refused ring retires nothing. So the ring is the last thing you do.

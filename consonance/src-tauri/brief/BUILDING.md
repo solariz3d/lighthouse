@@ -20,8 +20,11 @@ chair, do. It began from measurements taken on 2026-08-23; where a rule rests on
          ▼
        Panes                             5. briefed, disjoint, each owning named files
          │
-         │  `call_librarian`             6. hand-backs go straight to the Librarian, as a pointer
-         ▼                                  to the file; the orchestrator is not in this hop
+         │  `hand_on`                    6. hand-backs go along the lap's registered graph, as a pointer
+         ▼                                  to the file; the orchestrator is not in this hop (a red edge
+      Harmonia                              alone comes back to it). The last green sink rings Harmonia,
+         │  `call_librarian`                the lander, who lands the lap and alone rings the Librarian
+         ▼
       Librarian ──────► Orchestrator     7. checked; silence is a valid answer; the orchestrator
          │                 │                names a landing pane for what the librarian collated,
          │                 │                and composes nothing; a landing hands back like any pane
@@ -44,11 +47,13 @@ second orchestrator nobody needs.
   (`P-ONE-STATION` refuses a dispatch or ring from a non-holder while a lap is open; `P-INBOX` queues each delivery until the
   target is ready with an empty prompt line). With no open lap, nothing is gated.
   Falsifier: `node consonance/tools/chain-status.js` prints `OUT OF TURN`.
-- On a hand-back, you route; you do not relay. Hand-backs go from the pane to the librarian by `call_librarian` with a
-  pointer; your inbound role is to name a landing pane for what the librarian collated, quoting its leg.
+- On a hand-back, you route; you do not relay. Hand-backs go from the pane along the lap's registered graph by `hand_on`
+  with a pointer; the app rings Harmonia when the last sink is green, and only a red edge comes to you. Every lap has a
+  graph, so register it before you dispatch ("Writing a graph"). Your inbound role is to name a landing pane for what the
+  librarian collated, quoting its leg.
   Why: the hop through the chair is where findings got re-characterised; the keeper's decision of 2026-08-31, landed
   2026-09-01 (`6677540`), after the chair relayed "a VOID, n=39" where the cell read NOT-RUN, n=40.
-  Panes follow `COMMITTEE.md` for writing the hand-back and ringing the librarian.
+  Panes follow `COMMITTEE.md` for writing the hand-back and handing it on.
 - Landings go to a pane. Merging, conflict fixes, the full suite plus TAP, installs, the credential scan, pushes and
   releases are a landing pane's work. You name the pane, the branches and the order; the landing pane hands back to the
   librarian with its suite totals, the hashes and the pushed sha; the librarian verifies them and
@@ -248,7 +253,7 @@ his process list or his disk is ours to clean, and he should never be the one to
    hand-backs wrote one because the packets never asked. Falsifier (the librarian's): three laps on,
    `git log -- exo_memory/map/*.md` shows no pane-authored append.
 7. Who acts next, and when, as the last line. Any plan step after that is a default the output may change:
-   `NEXT: librarian call_librarian with the pointer when the hand-back is written — plan default after it: <item>, unless the output says otherwise`.
+   `NEXT: <letter> hand_on with the hand-back path when it is written — plan default after it: <item>, unless the output says otherwise`.
    Why: the seat that knows where the work goes is the one sending it (the keeper, 2026-09-16: *"each seat tells the next where
    to hand it to remind it."*); a plan item written as a destination turns a guess into an order over the output (the keeper,
    2026-09-23, L084; `exo_memory/librarian/2026-09-22.md`, "2026-09-23 01:1x, ON L"). The trailer gate
@@ -316,8 +321,11 @@ his process list or his disk is ours to clean, and he should never be the one to
 
 ## Writing a graph
 
-A lap whose pieces have a fixed order can run as a graph: a file the app delivers along, so a green hand-back reaches the
-next pane without a hop through you, and a red one comes to you. Keep a lap with an open question on the loop.
+Every lap runs as a graph (L383): a file the app delivers along, so a green hand-back reaches the next pane without a hop
+through you, and a red one comes to you. A pane's old rings are refused, so `hand_on` is a builder's one way back, and a
+lap with no registered graph leaves its panes none. A one-pane lap is a one-node graph: one node, no edges, root and sink
+at once, whose hand-on rings Harmonia. A lap with an open question registers what is known now; when the answer changes
+the plan, register again.
 
 - **The file** is `exo_memory/loop/graph_<lap>.json`, with these keys and no others (an unknown key is refused):
   - `lap`, and `base`: `{"<checkout>": "<sha>"}`, the commit a hand-back's `BASE:` line must resolve to;
@@ -378,7 +386,7 @@ So E → O ∥ C, B alone: the roots are E and B, the sinks are O, C and B, and 
 
 ## Hand-backs and collation
 
-- Panes follow `COMMITTEE.md` for what a hand-back holds, where it is written, and how it rings the librarian.
+- Panes follow `COMMITTEE.md` for what a hand-back holds, where it is written, and how it is handed on.
 - Keep one brief per thing being built in `exo_memory/briefs/`: his words and pictures go into the brief in the turn they arrive; the state half is updated in the same turn as the work.
   Why: transcripts no longer travel between machines, so the repo is the handoff, and a summary of the problem is the step that loses it (`exo_memory/loop/handoff_how_handoffs_work_2026-11-04.md`).
 - The librarian's collation ring to you says whether the output changed the next step; that rule lives in `LIBRARIAN.md`.
