@@ -1087,9 +1087,32 @@ function resetForReopen(p) {
   p.el.classList.remove('dead');
   const btn = p.el.querySelector('.preopen');
   if (btn) btn.remove();
+  const kept = keptScreen(p.term);
   p.term.reset();
+  // The reset alone left a fresh start on a blank pane, and the user could not see where the seat had been. The old screen
+  // goes back above a divider, dimmed, as plain text, before the new process writes. It is on screen only: the new
+  // session never reads the terminal.
+  if (kept) p.term.write(`\x1b[2m${kept}\r\n── above: the earlier session, kept on screen only · the session below is new and has not read it ──\x1b[0m\r\n\r\n`);
   p.sentRows = undefined;
   p.sentCols = undefined;
+}
+
+// The old screen as plain text, read out of the xterm's normal buffer (scrollback and viewport). A line the terminal
+// wrapped is joined back to the line it continues, so the new width re-wraps it. Trailing blank lines dropped; '' when
+// nothing was on screen.
+function keptScreen(term) {
+  const buf = term && term.buffer && term.buffer.normal;
+  if (!buf || typeof buf.getLine !== 'function') return '';
+  const lines = [];
+  for (let i = 0; i < buf.length; i++) {
+    const line = buf.getLine(i);
+    if (!line) continue;
+    const text = line.translateToString(true);
+    if (line.isWrapped && lines.length) lines[lines.length - 1] += text;
+    else lines.push(text);
+  }
+  while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+  return lines.join('\r\n');
 }
 
 async function reopenPane(id) {

@@ -137,6 +137,37 @@ t("a respawn with no exit before it (a lap close starting the seat fresh) clears
   assert.deepStrictEqual(app.log, ["pty_resize 40x200"], "the new PTY was never told its size: " + app.log.join(", "));
 });
 
+// A seat started fresh came back to a blank pane: the reset wiped the old screen, so the user lost sight of where it had been.
+// The old screen is now written back above a divider, for the user's eyes only (the new session never reads the terminal).
+/** An xterm normal buffer holding these lines; a line given as { text, wrapped: true } continues the one before it. */
+function withScreen(pane, lines) {
+  const rows = lines.map((l) => (typeof l === 'string' ? { text: l, wrapped: false } : l));
+  pane.p.term.buffer = { normal: { length: rows.length,
+    getLine: (i) => (rows[i] ? { isWrapped: rows[i].wrapped, translateToString: () => rows[i].text } : undefined) } };
+  return pane;
+}
+const writesAfterReset = (pane) => pane.calls.slice(pane.calls.indexOf('reset') + 1).filter((c) => c.startsWith('write:')).join('');
+
+t('a fresh start keeps the old screen above a divider instead of going blank', () => {
+  const pane = withScreen(makePane('librarian'), ['where we were', 'the last answer', '', '']);
+  load(pane, 'LIB').onPaneReopened('LIB');
+  const after = writesAfterReset(pane);
+  assert.ok(after.includes('where we were\r\nthe last answer'), 'the old screen did not come back: ' + JSON.stringify(after));
+  assert.ok(after.includes('the session below is new'), 'no divider between the kept screen and the new session');
+});
+
+t('a blank old screen writes nothing back', () => {
+  const pane = withScreen(makePane('librarian'), ['', '   ', '']);
+  load(pane, 'LIB').onPaneReopened('LIB');
+  assert.strictEqual(writesAfterReset(pane), '', 'a divider was drawn over nothing');
+});
+
+t('a line the old terminal wrapped comes back whole, not broken at the old width', () => {
+  const pane = withScreen(makePane('librarian'), ['a long line that ', { text: 'wrapped once', wrapped: true }]);
+  load(pane, 'LIB').onPaneReopened('LIB');
+  assert.ok(writesAfterReset(pane).includes('a long line that wrapped once'), 'the wrapped line came back in two pieces');
+});
+
 (async () => {
   for (const [name, fn] of queue) {
     try { await fn(); console.log('  ok   ' + name); pass++; }
