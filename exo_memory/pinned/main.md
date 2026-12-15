@@ -14,25 +14,7 @@
 - Pane screens (chair_scrollback) can be stale. Check liveness by the pane's transcript mtime and heavy-run --status.
 - A queued message reaches a busy pane only when its turn ends. Fold a stream of his asks into one message where possible.
 
-## State at 2026-12-05 02:47 (L), before his /compact
-- L294 (slim seats): A landed and pushed (hand-back 6f4585a; built 02:00:14). My README push-hold reached A after the push. Panes held at L294 dispatched.
-- L293 (track) PAUSED at his 00:53 word; B's car8 green (p-l293-jack-B), C's least-steer hand-back in; run 8 waits for his go.
-- Token rotates at restart: re-read .chair-token.
-
-## Carry for the D696 restart (2026-12-05 13:55, D)
-- When the "[restart]" line wakes me: start L296 (the AI driver) from librarian/2026-12-05.md 13:52. That means where each pane stopped, B's 19-item head-vs-v0.12.0 finding, the L-S2-on-D check, and the D693 AC gates. Every L296 order carries his stop: work until ~22:45 local, then every seat writes its handoff for L and everything is pushed. Large files go by private release, never OneDrive. LIB checks that L sees it all (his 13:55, 199ff5840).
-- Before that restart: nothing but the D695 and D696 landings (A).
-- L296 runs as parallel pieces (his 13:57 "bang through more", librarian/2026-12-05.md:40): B+E car16/15/17 then the v0.12.0 probe via inputs (O's inp1); C the drift targets and per-lap variance; P the difficulty slider and its scoring; A L-S2 onto D, then the N2-3 and TH lines.
-- AC on D whenever the work wants it (his 13:58/14:00, librarian/2026-12-05.md 14:00, 43324541f). The gates stay. Lap data stays on C:, each run records only the channels its scoring needs, and it goes to L by private release at 22:45.
-- LAST, only if the L296 queue empties: refine the launcher plan, then plan and research the track builder, a T-180 skin maker, a track texture maker and apron-underside details in it. Plan and research only, no build. See briefs/t180_home_launcher.md; the look is the builder's own themes.
-
-## Carry for the 12-06 restart (his "also go", 10:56, D)
-- D698 is landed (origin 0888bc1a3) and filed. After the wake: re-read .chair-token. D699 (the track builder; his "i just need to hurry on the t-180") opens when the librarian's MAP arrives. His 10:45 shape (librarian/2026-12-06.md 10:48): the librarian maps before, the CHAIR reasons and divides, the librarian reads landings and gives the all-clear; no read of the split.
-- D699's ruling stands (librarian 10:41): route c then a. Item 2 is the L-S4 crest, offline on v5e. car14-17 and case Z are on L only, and L pushes them by private release (OWED).
-- The room lap from 10:48 (the split into BUILDING.md, peer level, one loop drawing, the lap rule line) comes after D699, unless he says otherwise.
-- My miss of 09:49: I dispatched new work over the handoff's "D must apply, in order (before any new work)". Read a handoff's pick-up section before opening any lap.
-
-## Carry for L379's close (2026-12-15 03:5x, L): the fresh wake writes L380 from this
+## Carry for L379's close (2026-12-15 03:5x, L): now for L381 (the T-180 night; graph and plan renamed l381)
 - A's night read is folded in (`handback/p-l379-nightread-A_2026-12-15.md`, 1fbd8208d). The graph is written and committed: `exo_memory/loop/graph_l380.json`. Base is builder 908bf51 only, `og.js` is at its real path, land_gates are scope and tests, and CHANGELOG.md is in every sink's allow.
 - The packet is drafted at `C:\consonance-scratch\main\packet_l380_first_t180_graph_2026-12-15.draft.md`. The tier/lap gate refuses it under exo_memory/loop until L380's row is open (by design). Once L380 is open: copy it to `exo_memory/loop/packet_l380_first_t180_graph_2026-12-15.md`, commit, `register_graph`, then dispatch the roots A (axle), E (reflectread), C (desert) with the three ledger steps.
 - Builder hand-backs carry ONLY the builder BASE line. graph_gates.rs refuses a BASE that isn't the graph's base, so a lighthouse line would turn scope red.
