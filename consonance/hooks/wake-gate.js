@@ -69,12 +69,17 @@ function machineTag() {
 }
 
 // W3/W4 required: begin
-/** What the librarian is held to at a wake (W4) and pointed at (W3), by the date in each name, none more than a day ahead of `today`. The same text is
+/** What the librarian is held to at a wake (W4) and pointed at (W3), by the date in each name, none more than a day ahead of `today`. A note is
+ * YYYY-MM-DD.md or YYYY-MM-DD.<machine word>.md; the newest date wins, and on a tie this machine's own (L writes .laptop.md; D's plain name, and its
+ * older .desktop.md, are D's), then a plain name, then by name. The same text is
  * in wake-gate.js and sessionstart-body.js; wake-gate.test.js compares the two and feeds both one repo. */
 function required(repo, machine, today) {
   const dated = (dir, re) => { try { return fs.readdirSync(path.join(repo, dir)).map((n) => ({ n, m: re.exec(n) })).filter((x) => x.m); } catch (_) { return []; } };
   const limit = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate() + 1)).toISOString().slice(0, 10);
-  const notes = dated('exo_memory/librarian', /^(\d{4}-\d{2}-\d{2})\.md$/).filter((x) => x.m[1] <= limit).sort((a, b) => (a.n < b.n ? 1 : -1));
+  const own = machine === 'L' ? ['laptop'] : machine === 'D' ? ['', 'desktop'] : [];
+  const rank = (x) => { const w = x.m[2] || '', i = own.indexOf(w); return i >= 0 ? i : own.length + (w ? 1 : 0); };
+  const notes = dated('exo_memory/librarian', /^(\d{4}-\d{2}-\d{2})(?:\.([a-z]+))?\.md$/).filter((x) => x.m[1] <= limit)
+    .sort((a, b) => (a.m[1] !== b.m[1] ? (a.m[1] < b.m[1] ? 1 : -1) : rank(a) - rank(b) || (a.n < b.n ? -1 : 1)));
   const other = machine === 'D' ? 'L' : machine === 'L' ? 'D' : null;
   const offs = other ? dated('exo_memory/loop', /^handoff_.+_(\d{4}-\d{2}-\d{2})-([A-Z])\.md$/).filter((x) => x.m[2] === other && x.m[1] <= limit) : [];
   const newest = offs.reduce((d, x) => (x.m[1] > d ? x.m[1] : d), '');
