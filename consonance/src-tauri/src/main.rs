@@ -11918,6 +11918,22 @@ fn lap_close_tick(enabled: bool, awake: bool, filed: Option<String>, ready: bool
     }
 }
 
+/// THE FRESH LINE, the second trigger beside the lap close: the seat's last request this session (`context`) at or over
+/// `retire::FRESH_LINE`. It respawns only at a safe turn end: the lap close's gate (idle by its own Stop stamp, inbox empty, the
+/// app not leaving) and no background task still open in its transcript. Over and busy, it WAITS and writes no marker, so a seat is
+/// never retired mid-task and a closed app does not wake it fresh on a size it may have since carried past. Returns the context it
+/// went fresh at.
+fn fresh_line_tick(enabled: bool, awake: bool, context: Option<u64>, ready: bool, inbox: usize, leaving: bool, open_tasks: usize) -> Option<u64> {
+    if !enabled || !awake || !retire::fresh_line_due(context, retire::FRESH_LINE) {
+        return None;
+    }
+    if ready && inbox == 0 && !leaving && open_tasks == 0 {
+        context
+    } else {
+        None
+    }
+}
+
 /// L370 piece 8: is this seat being started again (`reopening`: a D424 reopen, a retire, a lap-close respawn)? Its rings are then
 /// HELD in its inbox (`hold_for_respawn`), not refused as "not awake": it is out of the pane map for a second or two, and the
 /// librarian files a lap and rings the chair in the same turn.
@@ -12021,28 +12037,59 @@ fn start_fixed_seat_lap_close_watch(app: AppHandle, sid: &'static str) {
         return;
     }
     let seat = if sid == MAIN_SID { "the chair" } else { "the librarian" };
-    std::thread::spawn(move || loop {
-        std::thread::sleep(CLOSE_SMALL_POLL);
-        let awake = app.state::<Panes>().0.lock().map(|m| m.contains_key(sid)).unwrap_or(false);
-        let enabled = retire::enabled(fs::read_to_string(config_path()).ok().as_deref());
-        if !awake || !enabled {
-            continue;
-        }
-        let Ok(text) = fs::read_to_string(data_dir().join("lap.jsonl")) else { continue };
-        let rows: Vec<serde_json::Value> = text.lines().filter(|l| !l.trim().is_empty()).filter_map(|l| serde_json::from_str(l).ok()).collect();
-        let filed = retire::filed_after(&rows, fixed_seat_since(sid), SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0));
-        let ready = pane_state(&app.state::<PaneEmus>(), sid).0 == PaneGate::Ready;
-        let inbox = app.state::<Inbox>().depth(sid);
-        let leaving = LEAVE_PHASE.load(Ordering::SeqCst) != LEAVE_IDLE;
-        match lap_close_tick(enabled, awake, filed, ready, inbox, leaving) {
-            LapCloseTick::Wait => {}
-            LapCloseTick::Mark(lap) => {
-                let _ = retire::mark(&data_dir(), sid, &format!("lap close: {lap} filed"));
+    std::thread::spawn(move || {
+        // The fresh line's last read, keyed by (transcript, its length, the session start): an idle seat's transcript does not grow,
+        // so an idle tick costs one stat, not a 4 MiB parse. Holds (context this session, open background tasks).
+        let mut sized: Option<((PathBuf, u64, u64), Option<u64>, usize)> = None;
+        loop {
+            std::thread::sleep(CLOSE_SMALL_POLL);
+            let awake = app.state::<Panes>().0.lock().map(|m| m.contains_key(sid)).unwrap_or(false);
+            let enabled = retire::enabled(fs::read_to_string(config_path()).ok().as_deref());
+            if !awake || !enabled {
+                continue;
             }
-            LapCloseTick::Respawn(lap) => {
-                let _ = retire::mark(&data_dir(), sid, &format!("lap close: {lap} filed"));
+            // no ledger is no lap close, and the fresh line is still read
+            let text = fs::read_to_string(data_dir().join("lap.jsonl")).unwrap_or_default();
+            let rows: Vec<serde_json::Value> = text.lines().filter(|l| !l.trim().is_empty()).filter_map(|l| serde_json::from_str(l).ok()).collect();
+            let since = fixed_seat_since(sid);
+            let filed = retire::filed_after(&rows, fixed_seat_since(sid), SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0));
+            let ready = pane_state(&app.state::<PaneEmus>(), sid).0 == PaneGate::Ready;
+            let inbox = app.state::<Inbox>().depth(sid);
+            let leaving = LEAVE_PHASE.load(Ordering::SeqCst) != LEAVE_IDLE;
+            match lap_close_tick(enabled, awake, filed, ready, inbox, leaving) {
+                LapCloseTick::Wait => {}
+                LapCloseTick::Mark(lap) => {
+                    let _ = retire::mark(&data_dir(), sid, &format!("lap close: {lap} filed"));
+                    continue;
+                }
+                LapCloseTick::Respawn(lap) => {
+                    let _ = retire::mark(&data_dir(), sid, &format!("lap close: {lap} filed"));
+                    let outcome = fixed_seat_respawn_fresh(&app, sid);
+                    chair_audit(&app, format!("{seat} retired at lap close ({lap} filed): {outcome}"));
+                    continue;
+                }
+            }
+            // THE FRESH LINE, read only when the turn-end gate already holds (a busy seat's tail is not read at all).
+            if !(ready && inbox == 0 && !leaving) {
+                continue;
+            }
+            let Some(path) = app.state::<PaneTranscripts>().0.lock().ok().and_then(|m| m.get(sid).cloned()) else { continue };
+            let Ok(len) = fs::metadata(&path).map(|m| m.len()) else { continue };
+            let key = (path, len, since);
+            if sized.as_ref().map(|s| &s.0) != Some(&key) {
+                let Some(tail) = read_tail(&key.0, KEEP_WARM_TAIL_BYTES) else { continue };
+                // only a request made in THIS session counts: a respawned seat's old transcript, or a resumed one's last request
+                // from before this app run, is never read as the new session's size
+                let context = last_request(&tail).filter(|l| l.started_ms >= since).and_then(|l| l.context);
+                let open = cut_at_handback::open_background_tasks(&tail).len();
+                sized = Some((key, context, open));
+            }
+            let Some((_, context, open)) = sized.clone() else { continue };
+            if let Some(n) = fresh_line_tick(enabled, awake, context, ready, inbox, leaving, open) {
+                let _ = retire::mark(&data_dir(), sid, &format!("fresh line: context {n}"));
                 let outcome = fixed_seat_respawn_fresh(&app, sid);
-                chair_audit(&app, format!("{seat} retired at lap close ({lap} filed): {outcome}"));
+                chair_audit(&app, format!("{seat} went fresh at the fresh line ({}k): {outcome}", n / 1000));
+                sized = None;
             }
         }
     });
@@ -32622,6 +32669,73 @@ mod l370_fixed_seat_retire_tests {
     let depth = app.state::<Inbox>().push(dest,"),
             "it holds exactly what the door holds, in the inbox"
         );
+    }
+
+    const OVER: Option<u64> = Some(160_000);
+
+    #[test]
+    fn a_seat_over_the_fresh_line_and_idle_goes_fresh() {
+        assert_eq!(fresh_line_tick(true, true, OVER, true, 0, false, 0), Some(160_000));
+    }
+
+    #[test]
+    fn a_seat_exactly_at_the_fresh_line_and_idle_goes_fresh() {
+        assert_eq!(fresh_line_tick(true, true, Some(retire::FRESH_LINE), true, 0, false, 0), Some(retire::FRESH_LINE));
+    }
+
+    #[test]
+    fn a_seat_over_the_line_mid_turn_waits() {
+        assert_eq!(fresh_line_tick(true, true, OVER, false, 0, false, 0), None);
+    }
+
+    #[test]
+    fn a_seat_over_the_line_with_a_background_task_open_waits() {
+        assert_eq!(fresh_line_tick(true, true, OVER, true, 0, false, 1), None);
+    }
+
+    #[test]
+    fn a_seat_over_the_line_with_a_message_queued_waits() {
+        assert_eq!(fresh_line_tick(true, true, OVER, true, 1, false, 0), None);
+    }
+
+    #[test]
+    fn the_app_leaving_never_sends_a_seat_fresh_at_the_line() {
+        assert_eq!(fresh_line_tick(true, true, OVER, true, 0, true, 0), None);
+    }
+
+    #[test]
+    fn a_seat_under_the_fresh_line_stays() {
+        assert_eq!(fresh_line_tick(true, true, Some(retire::FRESH_LINE - 1), true, 0, false, 0), None);
+    }
+
+    #[test]
+    fn a_seat_with_no_recorded_context_stays() {
+        assert_eq!(fresh_line_tick(true, true, None, true, 0, false, 0), None);
+    }
+
+    #[test]
+    fn the_fresh_line_is_off_with_the_retire_off_or_the_seat_asleep() {
+        assert_eq!(fresh_line_tick(false, true, OVER, true, 0, false, 0), None, "intake full: off");
+        assert_eq!(fresh_line_tick(true, false, OVER, true, 0, false, 0), None, "not in the pane map");
+    }
+
+    /// The watch reads the size from the seat's own transcript, this session's last request only, under the gate, and on a fresh
+    /// line it marks, respawns and says so on the board; a busy or under seat reaches neither the marker nor the respawn.
+    #[test]
+    fn the_watch_reads_the_fresh_line_from_this_sessions_last_request() {
+        let b = body(&src(), "fn start_fixed_seat_lap_close_watch(");
+        for want in [
+            "PaneTranscripts>()",
+            "last_request(&tail).filter(|l| l.started_ms >= since)",
+            "cut_at_handback::open_background_tasks(&tail)",
+            "fresh_line_tick(enabled, awake, context, ready, inbox, leaving, open)",
+            "\"fresh line: context {n}\"",
+            "at the fresh line ({}k)",
+        ] {
+            assert!(b.contains(want), "{want}");
+        }
+        let line = b.find("fresh_line_tick(").unwrap();
+        assert_eq!(b[..line].matches("retire::mark(").count(), 2, "before the size decides, only the lap close's own two marks");
     }
 }
 
