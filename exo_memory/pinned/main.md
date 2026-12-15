@@ -42,3 +42,4 @@
 ## L381 (2026-12-15 05:4x, L): the attic keeps the newest per seat (his 05:41)
 - The librarian opened L381 in LAP.md only. The chair minted it in lap.jsonl (lib entry), VOIDED the guess figure because it was sealed after reading the packet, then recorded map and opened=none, retook it and dispatched it to P alone: packet_l381_attic_P_2026-12-15.md (74c794e53), branch p-l381-attic from e7897d2fa.
 - NEXT: P rings Harmonia (call_librarian); Harmonia lands it; the librarian rings the chair. No restart tonight: it takes effect at his next relaunch. The T-180 night is now L382 (graph/plan still named l381: rename before use).
+- 05:5x L382 (parallel, his 05:48): packet written (2bbeab3a2), graph renamed graph_L382.json (register refuses a lowercase id, graph_register.rs:114; f0d9f2a4f), registered as blob 7df4dd70, roots A/E/C dispatched, row dispatched. Watch: graph-edge rows in data/lap.jsonl as E hands on (the test). Then wait for Harmonia → librarian.
