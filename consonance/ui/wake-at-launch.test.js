@@ -35,7 +35,7 @@ const HAR_SID = '4a000000-0000-4000-8000-0000004a4a01';   // L369 (C): O's HARMO
 /** The seat's spawn command in main.rs, from its name to the backend's refusal of a second one: [the text before it, the words]. */
 function refusalOf(cmd) {
   const body = region(rs, `fn ${cmd}(`, '\n}\n');
-  const m = /if panes\.0\.lock\(\)\.unwrap\(\)\.contains_key\((\w+)\) \{\s*return Err\("([^"]+)"\.into\(\)\);/.exec(body);
+  const m = /let in_map = panes\.0\.lock\(\)\.unwrap\(\)\.contains_key\((\w+)\);\s*if seat_awake\(in_map, exit_gate_for\(&app, \1\)\) \{\s*return Err\("([^"]+)"\.into\(\)\);/.exec(body);
   assert.ok(m, `${cmd}: no refusal of a second seat found in main.rs`);
   return { before: body.slice(0, m.index), guards: m[1], words: m[2] };
 }

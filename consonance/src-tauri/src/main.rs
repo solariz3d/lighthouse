@@ -13269,9 +13269,6 @@ fn pty_kill(panes: State<Panes>, sandboxes: State<PaneSandboxes>, pane: String) 
     retire_capture_unless_kept(&pane);
 }
 
-// crash-recovery: relaunch a dead pane against the SAME session via --resume (same
-// transcript continues, so the still-running tailer keeps catching turns).
-#[tauri::command]
 /// L374 (2): does a reopen ask for `--resume`? Only when the transcript it would resume is on disk. After a retire the old one is
 /// in the attic and the fresh session has written nothing yet, so `--resume` is refused by the vendor ("No conversation found");
 /// the reopen then starts fresh on the same id (`--session-id`), as `spawn_librarian` does with no transcript.
@@ -13285,6 +13282,9 @@ fn seat_awake(in_map: bool, gate: pane_exit::ExitGate) -> bool {
     in_map && !matches!(gate, pane_exit::ExitGate::Refuse(_))
 }
 
+// crash-recovery: relaunch a dead pane against the SAME session via --resume (same
+// transcript continues, so the still-running tailer keeps catching turns).
+#[tauri::command]
 fn pty_reopen(app: AppHandle, panes: State<Panes>, pane: String, cwd: String) -> Result<(), String> {
     let resolved_cwd = if cwd.trim().is_empty() { home() } else { cwd };
     let resume = reopen_resumes(&pane_jsonl(&pane, &resolved_cwd));
