@@ -7,7 +7,7 @@ His words, verbatim: 02:40 "I am so discombobulated by this, like what the fuck 
 2. **The restore after a fresh wake is broken on L.** `required()` in `consonance/hooks/wake-gate.js:77` and `sessionstart-body.js:130` (the same text, compared by `wake-gate.test.js`) matches only `YYYY-MM-DD.md`. L writes `YYYY-MM-DD.laptop.md`, and D writes `YYYY-MM-DD.md` (both kinds are in `exo_memory/librarian/`). At 01:45 the fresh librarian was pointed at `2026-12-14.md`, while tonight's state was in `2026-12-15.laptop.md`.
 3. **A pointer is not a read.** The wake gate holds the librarian to the note only at its first `call_chair`. Its replies to him come before that, so the fresh seat answered him blind.
 4. **The fixed seats retire mid-lap.** This is L374's guard, landing now in L378.
-5. **The cost is down, but not as far as planned.** All-seats median is 112,996 since the 06:32Z launch, against a baseline of 187,583: −40%, short of the halving bar of 93,792. MAIN went up, from 165,869 to 183,827. Cause not yet known.
+5. **The cost is down, but not as far as planned.** All-seats median is 112,996 since the 06:32Z launch, against a baseline of 187,583: −40%, short of the halving bar of 93,792. MAIN went up, from 165,869 to 183,827. Cause not yet known. **Corrected 03:4x from E (`handback/p-l379-read-E_2026-12-15.md` §a):** that figure is MAIN resuming a 19-hour transcript at 06:33Z (median 191,221 before its retire at 07:47:12Z). Fresh, MAIN's median is 79,559 (35 requests).
 
 ## The order (each step waits for the one before it)
 
@@ -112,3 +112,15 @@ After L379 lands, **no Consonance machine laps until the morning verdict.** One 
   - the registration is already in settings.json (PreToolUse), so nothing is registered.
   - Proving row: the librarian's run of `lapCheck` on tonight's LAP.md (03:3x): L379 → ok, L380 → deny, an order with no lap → warn.
 - **Owed, not in this lap:** the `elseif ($f.Hold)` branch should apply only where HoldOn names this machine. Until it is fixed, the next repo change to dispatch-gate.js will HOLD on L again.
+
+## Ruled 03:4x: check 3 fails for the three fixed seats, and it is a stall (E §b)
+- E's figures: builders' first requests are 28,547 to 37,639, under 40k. MAIN 50,729, LIBRARIAN 51,804, Harmonia 51,229: over.
+- **The ruling:** the bar's source says "each seat" (`plan_one_lap_cores_sessions_2026-12-14.md:93`), and :71 here says a fail is fixed before the night. The rules were set before the numbers, so I do not move the bar now that I've seen them. L380 waits for this one.
+- **Step 1, the trace** (E, read only; `loop/stall_trace_fixed_seat_first_request_2026-12-15.md`). On the three fixed seats' first fresh requests (07:45:54Z, 07:47:12Z, from the attic transcripts), split the ~51k into:
+  - the cached prefix: 27,718 read vs a builder's 17,229-19,431 (system prompt, tool set, CLAUDE.md);
+  - the create, 19,830-24,084: start-hook text, first message.
+  - Name each part with bytes. Say which spawn path writes the BUILDER FLOOR (`skillListingBudgetFraction`, `--disallowedTools Artifact`) and why fixed seats skip it.
+- **Step 2, the fix's shape, decided by the trace:**
+  - (i) If the excess is start-hook text, a JS cap or cut for fixed seats lands like L379, with a hooks install and no restart. Then L380.
+  - (ii) If it is the system prompt / tool set, it needs a floor in Rust, a build and a restart. The librarian keeps Artifact (his "show him artifacts"), so the builder floor is not copied whole. Then the librarian brings him the cost, and a second restart tonight is his word.
+- Not moved: the 40k bar. If (ii) and he says no restart, check 3 is recorded as a fail at the morning verdict, not re-scored.
