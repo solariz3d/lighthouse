@@ -253,3 +253,112 @@ test('WG-BAR a build seat\'s row carries no note fields', () => {
   assert.strictEqual(row.note, undefined);
   assert.strictEqual(row.note_lines, undefined);
 });
+
+// The librarian's start context carries the end of its pointed note: whole "## " sections from the end, as many as fit in 6,000 bytes, cut only at
+// a heading, so a fresh seat has read its state before its first reply. A build seat gets nothing new; no note or a read error is one line.
+const RESTORE_CAP = 6000;
+function withNote(text, name = '2026-11-13.md') {
+  const repo = repoAt({ commitAt: '2026-11-11T18:00:00-06:00', syncedAt: '2026-11-11T23:32:51-06:00' });
+  const f = path.join(repo.dir, 'exo_memory', 'librarian', name); fs.mkdirSync(path.dirname(f), { recursive: true });
+  if (text !== null) fs.writeFileSync(f, text); else fs.mkdirSync(f);   // null: a folder where the note should be, so the read fails
+  return repo;
+}
+/** The [restore] label line and the lines under it, up to the next "[" clause line the hook adds after it. */
+function restoreOf(out) {
+  const ls = JSON.parse(out).hookSpecificOutput.additionalContext.split('\n');
+  const i = ls.findIndex((l) => l.startsWith('[restore]'));
+  if (i < 0) return null;
+  let j = i + 1; while (j < ls.length && !/^\[(handoff-check|room|body)\]/.test(ls[j])) j++;
+  return { label: ls[i], body: ls.slice(i + 1, j), all: ls };
+}
+const section = (k, lines, width) => [`## ${String(k).padStart(2, '0')}:00 section ${k}`, ...Array.from({ length: lines }, (_, i) => `s${k} line ${i + 1} `.padEnd(width, 'x'))];
+
+test('RESTORE the librarian\'s wake carries the newest whole sections of its note, as many as fit in 6,000 bytes, cut at a heading', () => {
+  // a preamble, then ten sections of 900 bytes each (9 lines of 99 + the newline, plus a 30-byte heading): six fit, seven do not
+  const lines = ['# the night note', 'a preamble line', ...Array.from({ length: 10 }, (_, k) => section(k + 1, 9, 99)).flat()];
+  const repo = withNote(lines.join('\n') + '\n');
+  const w = wake({ repo, cwd: seat('librarian') });
+  assert.strictEqual(w.status, 0);
+  const r = restoreOf(w.out);
+  assert.ok(r, w.out);
+  assert.match(r.label, /^\[restore\] exo_memory\/librarian\/2026-11-13\.md, last 6 sections\b/, r.label);
+  assert.strictEqual(r.body[0], '## 05:00 section 5', 'the restore starts AT a heading');
+  assert.strictEqual(r.body[r.body.length - 1], lines[lines.length - 1], 'and ends at the note\'s last line');
+  assert.ok(!r.body.includes('## 04:00 section 4') && !r.body.includes('a preamble line'), 'nothing older than the sections that fit');
+  assert.ok(Buffer.byteLength(r.body.join('\n') + '\n') <= RESTORE_CAP, `at most ${RESTORE_CAP} bytes of note: ${Buffer.byteLength(r.body.join('\n') + '\n')}`);
+});
+
+test('RESTORE a whole note under the cap comes in whole, CRLF read as LF', () => {
+  const lines = ['# small', ...section(1, 3, 40), ...section(2, 3, 40)];
+  const repo = withNote(lines.join('\r\n') + '\r\n');
+  const r = restoreOf(wake({ repo, cwd: seat('librarian') }).out);
+  assert.match(r.label, /, last 3 sections\b/, `the preamble counts as the oldest part: ${r.label}`);
+  assert.deepStrictEqual(r.body, lines);
+});
+
+test('RESTORE a newest section alone over 6,000 bytes keeps its heading and its newest whole lines, and says it was cut', () => {
+  const big = section(9, 200, 49);   // 200 lines of 50 bytes: 10,000 bytes
+  const lines = ['# note', ...section(8, 2, 30), ...big];
+  const repo = withNote(lines.join('\n') + '\n');
+  const w = wake({ repo, cwd: seat('librarian') });
+  assert.strictEqual(w.status, 0);
+  const r = restoreOf(w.out);
+  assert.match(r.label, /^\[restore\] exo_memory\/librarian\/2026-11-13\.md, last 1 section\b.*\bcut\b/, r.label);
+  assert.strictEqual(r.body[0], '## 09:00 section 9', 'the heading stays');
+  assert.strictEqual(r.body[r.body.length - 1], big[big.length - 1], 'the newest line stays');
+  assert.ok(!r.body.includes(big[1]), 'the oldest lines of the section are the ones cut');
+  for (const l of r.body) assert.ok(lines.includes(l), `every line is a whole line of the note: ${JSON.stringify(l)}`);
+  assert.ok(Buffer.byteLength(r.body.join('\n') + '\n') <= RESTORE_CAP, `at most ${RESTORE_CAP} bytes`);
+  assert.ok(r.body.length > 100, `it fills toward the cap, not one line: ${r.body.length}`);
+});
+
+test('RESTORE a build seat gets nothing new, with the same note in the room', () => {
+  const repo = withNote(['# note', ...section(1, 3, 40)].join('\n') + '\n');
+  const out = wake({ repo }).out;
+  assert.strictEqual(restoreOf(out), null, out);
+  assert.ok(!out.includes('section 1'), out);
+});
+
+test('RESTORE no dated note gives one line saying so, and the start goes on', () => {
+  const w = wake({ cwd: seat('librarian') });
+  assert.strictEqual(w.status, 0);
+  const r = restoreOf(w.out);
+  assert.ok(r, w.out);
+  assert.match(r.label, /^\[restore\] no dated note\b/, r.label);
+  assert.deepStrictEqual(r.body, [], 'one line, nothing under it');
+});
+
+test('RESTORE a note that cannot be read gives one line naming it, and the start goes on', () => {
+  const repo = withNote(null);
+  const w = wake({ repo, cwd: seat('librarian') });
+  assert.strictEqual(w.status, 0);
+  const r = restoreOf(w.out);
+  assert.ok(r, w.out);
+  assert.match(r.label, /^\[restore\] not read: exo_memory\/librarian\/2026-11-13\.md: E[A-Z]+/, r.label);
+  assert.deepStrictEqual(r.body, []);
+});
+
+// Claude Code caps one hook string at 10,000 characters; over it the WHOLE string is swapped for a file path and a 2,000-character preview the seat
+// is not asked to read. The restore comes last and is held under that cap with everything above it, so it never pushes the start out of view.
+test('RESTORE is held under the hook\'s 10,000-character cap with the lines above it, still whole sections, and says it was held', () => {
+  const lines = ['# note', ...Array.from({ length: 10 }, (_, k) => section(k + 1, 9, 99)).flat()];
+  const repo = withCheck(withNote(lines.join('\n') + '\n'), '[handoff-check] machine D\n' + Array.from({ length: 64 }, (_, i) => `  OWED  line ${i} `.padEnd(99, '.')).join('\n'));
+  const w = wake({ repo, cwd: seat('librarian') });
+  const ctx = JSON.parse(w.out).hookSpecificOutput.additionalContext;
+  assert.ok(ctx.length <= 10000, `the whole start stays under the cap: ${ctx.length}`);
+  assert.ok(ctx.includes('OWED  line 63'), 'the handoff check above it is all still there');
+  const r = restoreOf(w.out);
+  assert.match(r.label, /, last [1-3] sections?\b.*\bheld\b/, r.label);
+  assert.match(r.body[0], /^## \d\d:00 section \d+$/, 'still cut at a heading');
+  assert.strictEqual(r.body[r.body.length - 1], lines[lines.length - 1]);
+});
+
+test('RESTORE with no room left under the cap is one line naming the note', () => {
+  const repo = withCheck(withNote(['# note', ...section(1, 3, 40)].join('\n') + '\n'), Array.from({ length: 100 }, (_, i) => `[handoff-check] ${i} `.padEnd(99, '.')).join('\n'));
+  const w = wake({ repo, cwd: seat('librarian') });
+  assert.strictEqual(w.status, 0);
+  const r = restoreOf(w.out);
+  assert.ok(r, w.out);
+  assert.match(r.label, /^\[restore\] not carried\b.*exo_memory\/librarian\/2026-11-13\.md/, r.label);
+  assert.deepStrictEqual(r.body, []);
+});
