@@ -13,8 +13,8 @@ must not lose anything. If you are unsure whether a change removes something, do
 it may not become a different picture.
 
 ## Where everything is
-Working copy (the only place you write): `G:\consonance-scratch\mts\what_arrives\film\` (Git Bash:
-`/g/consonance-scratch/mts/what_arrives/film`).
+Working copy (the only place you write): `C:\Consonance\films\more_than_something\what_arrives\film\` (Git Bash:
+`/c/Consonance/films/more_than_something/what_arrives/film`).
 Read first, in this order: `GUIDE.md` (whole; the style bible binds you verbatim); `BOARD.md` (the vocabulary table and
 your parts' boards); `kit.py` header and docstrings; `sets.py`; `parts/p01_catch.py` (the reference part);
 `parts/p03_first_night.py` beside `parts_old/p03_first_night_v1_foundation.py` (the part already enriched and the same
