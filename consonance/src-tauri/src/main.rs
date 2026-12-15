@@ -19326,7 +19326,7 @@ fn ring_reply(dest: &str, receipt: Receipt) -> String {
     }
 }
 
-/// A committee pane speaking into the librarian. Row 2 of `ADDRESS_TABLE`; the mirror of
+/// A committee pane's hand-back ring, into Harmonia, the lander (row 2 of `ADDRESS_TABLE` since it moved off the librarian); the mirror of
 /// `librarian_call_exec`, built the same way and for the same reasons.
 ///
 /// No target: the destination is drawn from the address table by (seat, verb), never from the
@@ -19342,7 +19342,7 @@ fn ring_reply(dest: &str, receipt: Receipt) -> String {
 /// self-chosen tag, per the 2026-08-22 incident `librarian_call_exec` cites. A caller on the legacy
 /// unlettered mount has no name to write, so it is refused rather than delivered anonymously: a
 /// second non-human voice in the librarian's context without a name on it is that incident rebuilt.
-fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str) -> String {
+fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str, route: bool) -> String {
     let Some(letter) = from.filter(|l| !l.is_empty()) else {
         let out = "your mount carries no letter — connect through your lettered mcp config; an unnamed voice is not delivered".to_string();
         chair_audit(app, format!("call_librarian REFUSED — {out}"));
@@ -19360,8 +19360,12 @@ fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str) -> 
         chair_audit(app, format!("call_librarian {letter} REFUSED — {out}"));
         return out;
     }
-    // L370 piece 5: a dispute goes to MAIN, not to the librarian, and before this ring's own door.
-    route_premise(app, letter, text);
+    // L370 piece 5: a dispute goes to MAIN, not to the librarian, and before this ring's own door. L377: `route` is false only when
+    // the app makes this ring for a graph's end node (graph.rs `end_ring`): it carries every node's hand-back, the earlier ones were
+    // routed at their edges, and `hand_on` routes the end node's own.
+    if route {
+        route_premise(app, letter, text);
+    }
     let msg = format!("[pane:{letter}] {text}");
     let msg = with_send_stamp(&msg, chrono::Utc::now());
     // Receipt taken BEFORE the write, so only bytes arriving after it can count as this write's
@@ -21801,7 +21805,7 @@ fn main() {
                             } else if from.as_deref() == Some(mcp::HARMONIA_MOUNT) {
                                 let _ = reply.send(harmonia_call_librarian_exec(&chair_handle, &text));
                             } else {
-                                let _ = reply.send(pane_call_librarian_exec(&chair_handle, from.as_deref(), &text));
+                                let _ = reply.send(pane_call_librarian_exec(&chair_handle, from.as_deref(), &text, true));
                             }
                         }
                         mcp::ChairCmd::HandOn { from, handback, reply } => {

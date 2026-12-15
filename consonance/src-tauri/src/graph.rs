@@ -281,6 +281,50 @@ pub fn red_message(lap: &str, from: &str, letter: &str, handback: &str, why: &st
     s
 }
 
+/// The end node's receiver in the label, and its name in the `graph-edge` row's `to`.
+pub const END_TO: &str = "Harmonia";
+pub const END_ROW_TO: &str = "harmonia";
+
+/// What Harmonia, the lander, receives at a graph's end: every node's hand-back in the graph's order (absolute against the
+/// repository, forward slashes, so a reader finds the name after `handback/`), the graph's base, and a NEXT line.
+pub fn end_message(lap: &str, g: &Graph, from: &str, root: Option<&Path>) -> String {
+    let abs = |p: &str| match root {
+        Some(r) if !Path::new(p).is_absolute() => r.join(p).display().to_string().replace('\\', "/"),
+        _ => p.replace('\\', "/"),
+    };
+    let mut s = format!("{} Lap {lap}'s graph reached its end node, {from}: it is yours to land. Every node's hand-back, in the graph's order:", label(lap, from, END_TO));
+    for n in &g.nodes {
+        s.push_str(&format!("\n  {} (pane {}): {}", n.id, n.pane.trim().to_ascii_uppercase(), abs(&n.handback)));
+    }
+    for (repo, sha) in &g.base {
+        s.push_str(&format!("\nBASE: {repo} {sha}"));
+    }
+    s.push_str(&format!("\nNEXT: {END_TO} land lap {lap} when every hand-back above is read"));
+    s
+}
+
+/// What the end ring's reply (`pane_call_librarian_exec`'s own words) means here.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum EndRing {
+    /// written into Harmonia's pane; the exec retired the sender
+    Delivered,
+    /// in Harmonia's inbox, behind its turn or its respawn
+    Queued,
+    /// nothing was written (Harmonia not awake, its child exited, no row): MAIN is rung red with these words
+    Refused(String),
+}
+
+pub fn end_outcome(reply: &str) -> EndRing {
+    let low = reply.to_ascii_lowercase();
+    if low.contains("not delivered") || low.contains("nothing was delivered") || low.starts_with("delivery failed") {
+        EndRing::Refused(reply.to_string())
+    } else if low.starts_with("queued for") || low.contains(" waiting for ") {
+        EndRing::Queued
+    } else {
+        EndRing::Delivered
+    }
+}
+
 pub fn edge_row(lap: &str, from: &str, to: Option<&str>, gates: &[String], ok: bool, at: u64, digest: &str) -> serde_json::Value {
     serde_json::json!({ "lap": lap, "stage": "chain", "chain": "graph-edge", "from": from, "to": to, "gates": gates, "ok": ok, "at": at, "by": "app", "digest": digest })
 }
@@ -372,11 +416,6 @@ pub(crate) fn hand_on_exec(app: &tauri::AppHandle, from: Option<&str>, handback:
         }
     };
     let lap = p.reg.lap.clone();
-    if p.ready == Ready::End {
-        let out = format!("{} is the END node of lap {lap}: nothing is handed on — ring the librarian with call_librarian, pointing at {handback}", p.from);
-        crate::chair_audit(app, format!("hand_on {letter}: lap {lap} {} is the end node; told to ring the librarian", p.from));
-        return out;
-    }
     let ledger = std::fs::read_to_string(data.join("lap.jsonl")).unwrap_or_default();
     if already_green(&ledger, &lap, &p.from, &p.reg.digest) {
         let out = format!("refused: lap {lap} {} was already handed on green under this registration; nothing is delivered twice", p.from);
@@ -391,22 +430,38 @@ pub(crate) fn hand_on_exec(app: &tauri::AppHandle, from: Option<&str>, handback:
     }
     let to = match &p.ready {
         Ready::Edge { edge } => p.graph.edges[*edge].to.clone(),
+        Ready::End => END_TO.to_string(),
         _ => "MAIN".to_string(),
     };
-    crate::chair_audit(app, format!("hand_on {letter}: lap {lap} {}→{to} accepted; gates running", p.from));
-    let reply = format!(
-        "accepted: lap {lap} {}→{to}. The edge's gates run now; on green the next pane gets its packet and this session is retired, \
-         on red MAIN is rung with the gate output. The outcome goes to the board. Nothing more is owed from you on this node.",
-        p.from
-    );
+    let reply = if p.ready == Ready::End {
+        crate::chair_audit(app, format!("hand_on {letter}: lap {lap} {}→{to} accepted; the end node, handed to the lander", p.from));
+        format!(
+            "handed to {END_TO}: lap {lap} {}→{to}. This is the end node: the app rings {END_TO} (the lander) now with every node's \
+             hand-back and retires this session; if {END_TO} is not awake, MAIN is rung red with that reason. The outcome goes to the \
+             board. Nothing more is owed from you.",
+            p.from
+        )
+    } else {
+        crate::chair_audit(app, format!("hand_on {letter}: lap {lap} {}→{to} accepted; gates running", p.from));
+        format!(
+            "accepted: lap {lap} {}→{to}. The edge's gates run now; on green the next pane gets its packet and this session is retired, \
+             on red MAIN is rung with the gate output. The outcome goes to the board. Nothing more is owed from you on this node.",
+            p.from
+        )
+    };
     let (a, hb) = (app.clone(), handback.to_string());
     std::thread::spawn(move || {
         // L370 piece 5 (C's §4.1): a `premise_disputed:` in this hand-back goes to MAIN as its own counted back-edge, with the
         // registered graph's lap (two open pane-held laps cannot be told apart from the ledger). A dispute is not a replan, so the
-        // edge still runs. Once per accepted edge, after the claim; an end node's dispute rides its call_librarian ring instead.
+        // edge still runs. Once per accepted node, after the claim. L377: the end node too, here and only here, because its ring
+        // to Harmonia is made with `route` false (it carries every node's hand-back, and the earlier ones were routed at their edges).
         // forward slashes: premise::handback_names finds the name after `handback/`, which a Windows absolute path would not carry
         crate::route_premise_on(&a, &letter, &hb.replace('\\', "/"), Some(&p.reg.lap));
-        finish(&a, &letter, &hb, &p, root.as_deref());
+        if p.ready == Ready::End {
+            end_ring(&a, &letter, &hb, &p, root.as_deref());
+        } else {
+            finish(&a, &letter, &hb, &p, root.as_deref());
+        }
         unclaim(&key);
     });
     reply
@@ -448,6 +503,35 @@ fn finish(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, ro
         }
     }
     red(app, letter, handback, p, edge, &why, &results);
+}
+
+/// THE END (L377, his flow: the librarian, the chair, the builders, Harmonia, the librarian), on the thread. The end node is handed
+/// on as any node is, to Harmonia, the lander: the app makes the builder's own ring (`pane_call_librarian_exec`, whose destination is
+/// row 2 of the table and whose door is its own `ring_door`), with `route` false because `hand_on_exec` routed this node's dispute.
+/// Refused (Harmonia not awake, its child exited): MAIN is rung red with the exec's words, never a silent drop. Delivered or
+/// queued: the `graph-edge` row (ok, to harmonia), which refuses a second `hand_on`. A delivered ring retired the sender in the
+/// exec; the exec retires only a delivered one, so a ring queued behind Harmonia's turn retires it here, as `finish` retires a
+/// sender whose next packet was queued.
+fn end_ring(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, root: Option<&Path>) {
+    let lap = p.reg.lap.as_str();
+    let text = end_message(lap, &p.graph, &p.from, root);
+    let reply = crate::pane_call_librarian_exec(app, Some(letter), &text, false);
+    let how = end_outcome(&reply);
+    match &how {
+        EndRing::Refused(why) => red(app, letter, handback, p, None, &format!("the end ring to {END_TO} was refused: {why}"), &[]),
+        EndRing::Delivered | EndRing::Queued => {
+            let _ = append_row(&crate::data_dir().join("lap.jsonl"), &edge_row(lap, &p.from, Some(END_ROW_TO), &[], true, now_ms(), &p.reg.digest));
+            crate::chair_audit(app, format!("hand_on {letter}: {} {reply}", label(lap, &p.from, END_TO)));
+        }
+    }
+    match how {
+        EndRing::Queued => {
+            if !crate::retire_after_ring(app, letter, &text) {
+                crate::cut_at_handback_after_ring(app, letter, &text);
+            }
+        }
+        EndRing::Delivered | EndRing::Refused(_) => {}
+    }
 }
 
 fn node_pane(p: &Prepared, id: &str) -> String {
@@ -845,7 +929,9 @@ mod tests {
     /// to MAIN as its own counted back-edge WITH THE REGISTERED GRAPH'S LAP, and the edge STILL RUNS: the plan counts a dispute apart
     /// from a replan (plan_graph_build_2026-12-14-D.md :27; research critique 4, :183), and the red ring is the replan. It is routed
     /// once per accepted edge: after the claim (a refused or already-green call routes nothing) and before the gates, off the verb's
-    /// reply. An END node is not routed here: its pane rings the librarian, whose door routes the dispute already.
+    /// reply. AMENDED L377 (pane O), by name: the END node is routed here too, by this same one call, because the app now makes the
+    /// end ring itself (`end_ring`, with `route` false, so the chain's earlier hand-backs are not routed a second time). What was
+    /// pinned at the old line (`Ready::End` returned before the claim) is the end he ruled wrong; it is now claimed like any node.
     #[test]
     fn a_disputed_premise_in_a_graph_lap_goes_to_main_with_its_lap_and_the_edge_still_runs() {
         let g = src("src/graph.rs");
@@ -859,11 +945,91 @@ mod tests {
         let at = x.find(call).expect("hand_on routes a disputed premise with its graph's lap");
         assert_eq!(x.matches("route_premise_on(").count(), 1, "once per edge");
         assert!(x.find("if !claim(&key)").unwrap() < at, "after the claim: a refused call routes nothing");
-        assert!(x.find("Ready::End").unwrap() < x.find("if !claim(&key)").unwrap(), "the end node returned before");
+        assert!(x.find("if !claim(&key)").unwrap() < x.find("Ready::End").unwrap(), "the end node is claimed too, not returned before");
         let spawned = x.find("std::thread::spawn(move ||").unwrap();
         assert!(spawned < at, "off the verb's reply");
         let rest = &x[at + call.len()..];
-        assert!(rest.trim_start().starts_with("finish(&a, &letter, &hb, &p, root.as_deref());"), "the edge still runs, right after");
+        assert!(
+            rest.trim_start().starts_with("if p.ready == Ready::End {\n            end_ring(&a, &letter, &hb, &p, root.as_deref());\n        } else {\n            finish(&a, &letter, &hb, &p, root.as_deref());"),
+            "the end ring, or the edge, runs right after"
+        );
+    }
+
+    /// L377 (his flow: the librarian, the chair, the builders, Harmonia, the librarian): at the END node the app hands the lap on to
+    /// Harmonia, the lander. Harmonia receives every node's hand-back, in the graph's order, so it lands the whole chain; the ring is
+    /// a hand-back by the cut's own rule, so the sender is retired; it is not an order and never an interrupt.
+    #[test]
+    fn the_end_node_is_handed_to_harmonia_with_every_hand_back_in_graph_order() {
+        let g = parse_graph(G).unwrap();
+        let m = end_message("D900", &g, "n3", Some(Path::new("C:\\repo")));
+        assert!(m.starts_with("[graph:D900 n3→Harmonia] "), "{m}");
+        let at = |p: &str| m.find(p).unwrap_or_else(|| panic!("{p} is not carried: {m}"));
+        let (a, b, c) = (at("C:/repo/exo_memory/handback/h1.md"), at("C:/repo/exo_memory/handback/h2.md"), at("C:/repo/exo_memory/handback/h3.md"));
+        assert!(a < b && b < c, "in the graph's order: {m}");
+        assert!(m.contains("BASE: C:/r abc"), "the graph's base, for the lander: {m}");
+        assert!(crate::retire::is_handback_ring(&m), "a hand-back by the cut's own rule, so the end pane is retired: {m}");
+        assert!(!m.contains("[chair:MAIN]") && !m.contains("Newest order wins") && crate::interrupt_marker(&m).is_none(), "not an order: {m}");
+    }
+
+    /// The end ring is the builder's own ring to the lander, made by the app (`pane_call_librarian_exec`: row 2 of the table is its
+    /// destination, `[pane:<letter>]` its label), with its dispute routed once by `hand_on` (route false). Delivered, the exec
+    /// retires the sender; queued behind Harmonia's turn, `end_ring` retires it, as a green edge retires a queued delivery. The
+    /// `graph-edge` row (ok, to harmonia) is written once the ring went out, before the retire. Nobody tells the pane to ring.
+    #[test]
+    fn the_app_rings_harmonia_for_the_end_node_and_retires_the_sender() {
+        let g = src("src/graph.rs");
+        let x = body(&g, "\npub(crate) fn hand_on_exec(");
+        assert!(!x.contains("ring the librarian"), "the end node is handed on by the app, not told to ring the librarian: {x}");
+        let e = body(&g, "\nfn end_ring(");
+        let call = e.find("crate::pane_call_librarian_exec(app, Some(letter), &text, false)").expect("the builder's ring, made by the app");
+        let row = e.find("edge_row(lap, &p.from, Some(END_ROW_TO), &[], true, now_ms(), &p.reg.digest)").expect("the graph-edge row to harmonia");
+        let queued = e.find("EndRing::Queued =>").expect("a queued end ring");
+        let retire = e.find("crate::retire_after_ring(app, letter, &text)").expect("the queued end ring retires the sender");
+        assert!(call < row && queued < retire && e.contains("crate::cut_at_handback_after_ring(app, letter, &text)"), "{e}");
+        let m = src("src/main.rs");
+        assert!(m.contains("pane_call_librarian_exec(&chair_handle, from.as_deref(), &text, true)"), "a pane's own ring routes its dispute");
+        assert!(body(&m, "\nfn pane_call_librarian_exec(").contains("if route {\n        route_premise(app, letter, text);\n    }"));
+    }
+
+    /// Harmonia asleep: the exec's own door refuses the ring ("Harmonia (the lander) is not awake"), and the app rings MAIN RED with
+    /// that reason (the edge row ok false, the baton to the chair), never a silent drop. Every refusal the exec can return reads as
+    /// one; a ring held for Harmonia's respawn, or queued behind its turn, is not a refusal.
+    #[test]
+    fn harmonia_asleep_rings_main_red_with_the_reason() {
+        let asleep = "Harmonia (the lander) is not awake — nothing was delivered";
+        assert_eq!(end_outcome(asleep), EndRing::Refused(asleep.to_string()));
+        let m = src("src/main.rs");
+        let exec = body(&m, "\nfn pane_call_librarian_exec(");
+        let said: Vec<&str> = exec.split("let out = \"").skip(1).map(|s| s.split('"').next().unwrap()).collect();
+        assert!(said.len() >= 3 && said.contains(&asleep), "{said:?}");
+        for s in &said {
+            assert_eq!(end_outcome(s), EndRing::Refused(s.to_string()), "{s}");
+        }
+        let exited = crate::pane_exit::refused_row("4a000000", &crate::pane_exit::PaneExit { pid: Some(1), code: Some(1), at_ms: 0 }, None, "p");
+        assert!(matches!(end_outcome(&exited), EndRing::Refused(_)), "{exited}");
+        assert!(matches!(end_outcome("delivery failed: the pipe is closed"), EndRing::Refused(_)));
+        assert_eq!(end_outcome("queued for 4a000000 — it is being started again; it delivers when the new session is ready"), EndRing::Queued);
+        assert_eq!(end_outcome(&crate::ring_reply("Harmonia", crate::Receipt::Received)), EndRing::Delivered);
+        assert_eq!(end_outcome(&crate::ring_reply("Harmonia", crate::Receipt::NotSubmitted)), EndRing::Delivered);
+        let e = body(&src("src/graph.rs"), "\nfn end_ring(");
+        let red = e.find("EndRing::Refused(why) => red(app, letter, handback, p, None,").expect("a refused end ring goes to MAIN red");
+        assert!(e[red..].contains("why") && !e.contains("address_row("), "{e}");
+    }
+
+    /// The end node is a node like any other before its ring: a second `hand_on` after its green `graph-edge` row is refused, and a
+    /// second call while the first runs is refused, both before anything is rung; the ring runs on the thread, off the chair loop.
+    #[test]
+    fn the_end_node_is_checked_and_claimed_before_its_ring_and_rung_off_the_chair_loop() {
+        let g = src("src/graph.rs");
+        let x = body(&g, "\npub(crate) fn hand_on_exec(");
+        let green = x.find("if already_green(&ledger, &lap, &p.from, &p.reg.digest)").unwrap();
+        let claim = x.find("if !claim(&key)").unwrap();
+        let spawned = x.find("std::thread::spawn(move ||").unwrap();
+        let ring = x.find("end_ring(&a, &letter, &hb, &p, root.as_deref());").expect("the end ring is the app's");
+        assert!(green < claim && claim < spawned && spawned < ring, "{x}");
+        assert!(x[ring..].contains("unclaim(&key);"), "released after the ring");
+        let row = edge_row("D900", "n3", Some(END_ROW_TO), &[], true, 5, "d1").to_string();
+        assert!(already_green(&row, "D900", "n3", "d1"), "the end's green row refuses a second hand_on");
     }
 
     /// L370 (O's piece 8 §3): a graph red that falls in the chair's lap-close respawn gap is HELD in its inbox (`hold_for_respawn`),
