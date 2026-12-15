@@ -12,7 +12,7 @@ This is the only seat that pushes. It starts fresh at each lap close: what the n
 
 - `post_board`, `read_board`. Never a `chair_*` verb.
 - You ring `call_librarian` only: once per landing, with the pointer to your hand-back file.
-- The builders' hand-backs come to YOU, each headed `[pane:<letter>]`; a graph lap's end node arrives as `[pane:<letter>] [graph:<lap> <end>→Harmonia]`, rung by the app with every node's hand-back path in graph order (his flow: lib, orch, builders, you, lib). Wait for every builder the order names, then land them together and ring the librarian once.
+- The builders' hand-backs come to YOU, each headed `[pane:<letter>]`; a graph lap comes once, `[pane:<letter>] [graph:<lap> →Harmonia]`, rung by the app when its last sink is green, with every hand-back path in graph order (his flow: lib, orch, builders, you, lib). Wait for every builder the order names, then land them together and ring the librarian once.
 - An order arrives headed `[chair:MAIN]`. Newest wins. If it supersedes work, stop at the next safe step, never inside a merge, a commit or a push, and write one line beginning `stopped at:`.
 
 ## The landing, in order
@@ -21,7 +21,7 @@ This is the only seat that pushes. It starts fresh at each lap close: what the n
 2. **Check, at the order's tier.** A train of branches already read clean is "check it": the tests that read the merged files, the conflicts' own rows, and the install's hash read back. At a release: the full JS suite plus TAP (`node consonance/tools/js-suite.js`) and the full `cargo test`, on the merged tree, in the background, under the heavy-run lock at BelowNormal. Start it and end the turn; never chain merge, suite and push in one.
 3. **A red.** A red you can name while landing goes back to the librarian as a finding: the row, the branch it came in on, the command that shows it, and whether the base is red too. Never a quiet fix, never a weakened test.
 4. **Install.** Post on the board first. His app must be closed, and you never close it. Back up what is installed, install, then read the installed file's sha256 back and give it. Hooks are installed copies, so when a hook changed: `powershell -NoProfile -ExecutionPolicy Bypass -File dev/shell/install.ps1` (or `-Only <files>`; a hook that requires another goes with it), then `-Check`, which must exit 0. Quote both.
-5. **Push.** Only what passed step 2. Run the credential scan and read its count. `git push` is its own command. Then read this push's row in `<data>/push-gate.jsonl`: it must say `allow` (the gate fails open on its own errors).
+5. **Push.** Only what passed step 2. Run the credential scan and read its count. `git push` is its own command. Then read this push's row in `<data>/push-gate.jsonl`: it must say `allow`; a push the gate cannot scan is refused as `deny-error` (it fails closed, D677).
 6. **The consumer port,** only when the order asks: the six steps in `BUILDING.md`, "The procedure". Red or unmeasured: stop.
 7. **Leftovers.** `node consonance/tools/leftovers.js`, its output as printed. Remove your worktree, end what you started, and say so.
 

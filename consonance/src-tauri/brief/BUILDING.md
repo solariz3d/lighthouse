@@ -295,6 +295,68 @@ his process list or his disk is ours to clean, and he should never be the one to
 
 ---
 
+## Writing a graph
+
+A lap whose pieces have a fixed order can run as a graph: a file the app delivers along, so a green hand-back reaches the
+next pane without a hop through you, and a red one comes to you. Keep a lap with an open question on the loop.
+
+- **The file** is `exo_memory/loop/graph_<lap>.json`, with these keys and no others (an unknown key is refused):
+  - `lap`, and `base`: `{"<checkout>": "<sha>"}`, the commit a hand-back's `BASE:` line must resolve to;
+  - `nodes`: `{id, pane, packet, handback, allow, tests}`. `allow` holds the path globs the node's diff may touch (the
+    `scope` gate), and `tests` the repo-relative `*.test.js` files the `tests` gate runs;
+  - `edges`: `{from, to, gates}`, each edge with at least one gate;
+  - `land_gates`, optional, default `["scope"]`: the gates run on every sink's hand-on.
+- **The gates** are names from one fixed list: `digest`, `map`, `lap`, `private`, `scope`, `tests` (`graph_gates.rs`'s
+  header says what each checks). `map`, `scope` and `tests` fail closed on a hand-back with no `BASE:` line, so a read
+  that commits nothing gets edges without them.
+- **The shape.** A node with several out-edges fans out: every edge's gates run, all green delivers each next node, and one
+  red rings you and delivers nothing from that node. A node with several in-edges is a join, delivered once, when the
+  last of them goes green. A node with no out-edge is a sink. There is no `end`: every graph ends at Harmonia. When the
+  last sink is green the app rings Harmonia once, `[graph:<lap> →Harmonia]`, with every hand-back in the order of
+  `nodes`.
+- **Refused at registration:** an `end` key, a cycle, a node no root reaches, a graph with no sink, a lap not open.
+- **Then:** commit the file, register it (`register_graph`, with your token), and dispatch each root node (one with no
+  in-edge) yourself, with the usual three ledger steps. The app delivers the rest. An edit to the file after registering
+  makes `hand_on` refuse it; a replan is a new registration, and it starts a fresh join.
+
+**Worked example: L377's shape.** E reads first; O and C build from E's read, side by side; B writes the briefs alone.
+So E → O ∥ C, B alone: the roots are E and B, the sinks are O, C and B, and Harmonia is rung once all three are green.
+
+```json
+{
+  "lap": "L377",
+  "base": {"C:/Consonance/lighthouse": "51135b070"},
+  "nodes": [
+    {"id": "read", "pane": "E", "packet": "exo_memory/loop/packet_l377_graph_ends_at_harmonia_2026-12-15.md",
+     "handback": "exo_memory/handback/p-l377-read-E_2026-12-15.md", "allow": [], "tests": []},
+    {"id": "runner", "pane": "O", "packet": "exo_memory/loop/packet_l377_graph_ends_at_harmonia_2026-12-15.md",
+     "handback": "exo_memory/handback/p-l377-end-O_2026-12-15.md",
+     "allow": ["consonance/src-tauri/src/graph.rs", "consonance/src-tauri/src/mcp.rs"], "tests": []},
+    {"id": "baton", "pane": "C", "packet": "exo_memory/loop/packet_l377_graph_ends_at_harmonia_2026-12-15.md",
+     "handback": "exo_memory/handback/p-l377-baton-C_2026-12-15.md",
+     "allow": ["consonance/src-tauri/src/lap_holders.rs"], "tests": []},
+    {"id": "briefs", "pane": "B", "packet": "exo_memory/loop/packet_l377_graph_ends_at_harmonia_2026-12-15.md",
+     "handback": "exo_memory/handback/p-l377-briefs-B_2026-12-15.md",
+     "allow": ["consonance/src-tauri/brief/COMMITTEE.md", "consonance/src-tauri/brief/core/harmonia.md"], "tests": []}
+  ],
+  "edges": [
+    {"from": "read", "to": "runner", "gates": ["lap", "digest", "private"]},
+    {"from": "read", "to": "baton", "gates": ["lap", "digest", "private"]}
+  ],
+  "land_gates": ["scope"]
+}
+```
+
+- E's read commits nothing, so its two edges carry no `scope`; O, C and B commit on branches, so `land_gates` checks
+  their diffs against `allow` before Harmonia hears of them.
+- One packet serves all four nodes, as L377's did; each `handback` must be its own file, since `hand_on` finds the
+  node by it.
+- O and C's tests are Rust, which the `tests` gate does not run: the full cargo set stays Harmonia's, at the landing.
+- You dispatch E and B. E's green delivers O and C; the first of O, C and B to finish is told it is green and waiting on
+  the other two, and the last one's hand-on rings Harmonia with all four hand-backs.
+
+---
+
 ## Hand-backs and collation
 
 - Panes follow `COMMITTEE.md` for what a hand-back holds, where it is written, and how it rings the librarian.

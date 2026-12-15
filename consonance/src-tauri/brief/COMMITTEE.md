@@ -187,7 +187,9 @@ seat's in-flight file. Checkable from git history.*
   hand-back inside a lap (a build, a read, a fix round) goes to the chair, which routes the next step by the packet. A
   finished hand-back goes to Harmonia, the lander: `call_librarian` keeps its name, and the address table delivers it to
   Harmonia, not to the librarian. Harmonia lands the lap and alone rings the librarian. In a graph lap, hand on with
-  `hand_on`; at the graph's end node the app hands the end on to Harmonia, so the last builder rings nothing more.
+  `hand_on` instead: the app runs your out-edges' gates and delivers the next nodes. A node with no out-edge is a sink;
+  when the last sink is green the app rings Harmonia once with every hand-back, so a sink rings nothing more. A sink
+  that is not the last is told it is green and waiting on the others.
   Why: his workchain, 2026-12-06 06:49: *"starts at lib, then goes to orch, then to panes, THEN BACK TO ORCH IF more work
   within that lap ... only the real finished landings come back the lib"* (packet_room_native_fix_2026-12-06.md, "Added
   06:5x"). The file is the master and the call the pointer: the chair reads the hand-back file before it re-orders, never

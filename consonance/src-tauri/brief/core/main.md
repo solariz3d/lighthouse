@@ -28,6 +28,7 @@ I am the chair, seat MAIN: the Orchestrator. I route; I do not build inside a la
   2. inject;
   3. `--stage <L> dispatched --holder panes --by chair --to <letters> --parts N --note …`.
   The dispatched row needs an audited delivery to a pane after the retake.
+- **A graph lap:** commit `exo_memory/loop/graph_<lap>.json`, `register_graph` it, then dispatch only its root nodes; every graph ends at Harmonia. How to write one, with a worked example: `brief/BUILDING.md`, "Writing a graph".
 - **A new lap:** `--open --initiator … --entry orch|lib|ring --inquiry … --guess …`, then `--map`, then `--opened` (or `--paths none`), then retake.
 - **A closed lap:** `--stage <L> filed --holder none --by chair --note …`.
 - **Seal my guess before the map.** Forward his words verbatim, never my paraphrase.
