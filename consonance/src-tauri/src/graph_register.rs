@@ -570,6 +570,13 @@ mod graph_register_tests {
         assert!(validate(&shaped(4, &[("n1", "n2"), ("n1", "n3")])).is_ok());
     }
 
+    /// L383 (pane O): a one-pane lap registers a one-node graph: one node, no edges, its own root and its own sink.
+    #[test]
+    fn a_one_node_graph_with_no_edges_is_accepted() {
+        let g = validate(&shaped(1, &[])).expect("a one-node graph was refused");
+        assert_eq!((g.nodes.len(), g.edges.len()), (1, 0));
+    }
+
     #[test]
     fn the_lap_the_base_and_the_pane_must_have_their_shapes() {
         let mut v = good();

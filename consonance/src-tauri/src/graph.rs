@@ -151,7 +151,7 @@ pub fn prepare(
     handback: &str,
 ) -> Result<Prepared, String> {
     if regs.is_empty() {
-        return Err("no graph is registered (graph-registry.jsonl is empty or missing): this is not a graph lap — ring the chair with call_chair".to_string());
+        return Err("no graph is registered for this lap: the chair registers one (graph-registry.jsonl is empty or missing)".to_string());
     }
     let mut why: Vec<String> = Vec::new();
     let mut found: Vec<(Registration, Graph, String)> = Vec::new();
@@ -504,6 +504,65 @@ pub(crate) fn join_once(
     }
 }
 
+/// L383 (O): the ROOTS, nodes with no in-edge, in the graph's order. Each is a first step of the lap, delivered at registration.
+pub fn roots(g: &Graph) -> Vec<&Node> {
+    g.nodes.iter().filter(|n| !g.edges.iter().any(|e| e.to == n.id)).collect()
+}
+
+/// L383 (O): what a ROOT's pane receives at registration: the label from no node (`[graph:<lap> →<node>]`), its packet (absolute,
+/// as an edge's is) and the hand-back path it writes and hands on.
+pub fn root_packet_message(lap: &str, to: &Node, root: Option<&Path>) -> String {
+    let packet = match root {
+        Some(r) if !Path::new(&to.packet).is_absolute() => r.join(&to.packet).display().to_string(),
+        _ => to.packet.clone(),
+    };
+    format!(
+        "{} Your packet: {packet}. Yours is a first step of this lap's graph. When you finish, write your hand-back to {} and call hand_on with that path.",
+        label(lap, "", &to.id),
+        to.handback
+    )
+}
+
+/// L383 (O): the record that a root's packet went out under this registration: the join marker of a join of no in-edges (so
+/// `join_fired` reads it, and it is a `graph-edge` EVENT row every baton reader already skips), marked `root`.
+pub fn root_marker_row(lap: &str, to: &str, at: u64, digest: &str) -> serde_json::Value {
+    let mut row = join_marker_row(lap, to, &[], at, digest);
+    row["root"] = serde_json::json!(true);
+    row
+}
+
+/// L383 (O), ROOT DELIVERY: each root of a registered graph is delivered ONCE per (lap, node, digest). Under the join lock, per
+/// root: the ledger is read; a root with its record (or already handed on green: it had its packet, under an older exe) is
+/// `Done`; any other is delivered, and its record is written only when the delivery went out (Ok, which a queued or held one is).
+/// A failed delivery writes nothing, so registering the graph again retries it. A changed digest is a new registration: every
+/// root is delivered again. Non-roots get nothing here.
+pub(crate) fn deliver_roots(
+    ledger: &Path,
+    lap: &str,
+    digest: &str,
+    g: &Graph,
+    at: &dyn Fn() -> u64,
+    deliver: &mut dyn FnMut(&Node) -> Result<String, String>,
+) -> Vec<(String, Joined)> {
+    let mut out = Vec::new();
+    for n in roots(g) {
+        let _held = JOIN.lock().unwrap_or_else(|p| p.into_inner());
+        let done = match std::fs::read_to_string(ledger) {
+            Err(e) => Joined::Failed(format!("the ledger could not be read: {e}")),
+            Ok(t) if join_fired(&t, lap, &n.id, digest) || already_green(&t, lap, &n.id, digest) => Joined::Done,
+            Ok(_) => match deliver(n) {
+                Ok(how) => match append_row(ledger, &root_marker_row(lap, &n.id, at(), digest)) {
+                    Ok(()) => Joined::Fired(Ok(how)),
+                    Err(e) => Joined::Fired(Ok(format!("{how} (its delivery record was NOT written: {e}; a re-registration may deliver it again)"))),
+                },
+                Err(why) => Joined::Fired(Err(why)),
+            },
+        };
+        out.push((n.id.clone(), done));
+    }
+    out
+}
+
 /// The board line for a green that waits on a join: headed `hand_on`, outside lap-row.js `deliveryStation`'s graph shape
 /// (`^graph-(edge|red) <lap> <from>→<to> -> <letter> [`), so it is never read as a delivery (E §3).
 pub fn waiting_line(letter: &str, lap: &str, from: &str, to: &str, left: &[String]) -> String {
@@ -648,11 +707,72 @@ pub(crate) fn hand_on_exec(app: &tauri::AppHandle, from: Option<&str>, handback:
         // L370 piece 5 (C's §4.1): a `premise_disputed:` in this hand-back goes to MAIN as its own counted back-edge, with the
         // registered graph's lap (two open pane-held laps cannot be told apart from the ledger). A dispute is not a replan, so the
         // edge still runs. Once per accepted node, after the claim. L377: a sink too, here and only here, because the ring to
-        // Harmonia is made with `route` false (it carries every node's hand-back, and each was routed at its own hand_on).
+        // Harmonia routes no dispute (it carries every node's hand-back, and each was routed at its own hand_on; L383: the
+        // end ring's executor no longer routes at all).
         // forward slashes: premise::handback_names finds the name after `handback/`, which a Windows absolute path would not carry
         crate::route_premise_on(&a, &letter, &hb.replace('\\', "/"), Some(&p.reg.lap));
         finish(&a, &letter, &hb, &p, root.as_deref());
         unclaim(&key);
+    });
+    reply
+}
+
+/// L383 (O), ROOT DELIVERY's executor, asked by `register_graph` once a registration succeeded: the lap's newest registered graph,
+/// still the registered file (same git blob), its roots delivered on a thread through the doors an edge's packet takes
+/// (`deliver_to_pane`), once per (lap, node, digest) (`deliver_roots`). The reply says what is owed; each outcome posts its own row.
+pub(crate) fn deliver_roots_exec(app: &tauri::AppHandle, lap: &str) -> String {
+    let refuse = |out: String| {
+        crate::chair_audit(app, format!("root delivery {lap} REFUSED — {out}"));
+        format!("root delivery {lap} refused: {out}")
+    };
+    let root = crate::repo_root();
+    let data = crate::data_dir();
+    let regs = registrations(&std::fs::read_to_string(data.join(REGISTRY)).unwrap_or_default());
+    let Some(reg) = regs.into_iter().find(|r| r.lap == lap) else {
+        return refuse(format!("no registration of lap {lap} is in the registry"));
+    };
+    let path = match &root {
+        Some(r) if !Path::new(&reg.path).is_absolute() => r.join(&reg.path),
+        _ => PathBuf::from(&reg.path),
+    };
+    let now = match &root {
+        Some(r) => crate::git_out(r, &["hash-object", "--no-filters", &path.display().to_string()], std::time::Duration::from_secs(10)),
+        None => Err("no repository root".to_string()),
+    };
+    match now {
+        Ok(d) if d.trim().eq_ignore_ascii_case(reg.digest.trim()) => {}
+        Ok(d) => return refuse(format!("{} CHANGED since it was registered ({} registered, {} now); the chair registers it again", reg.path, reg.digest, d.trim())),
+        Err(e) => return refuse(format!("{} could not be hashed ({e})", reg.path)),
+    }
+    let g = match std::fs::read_to_string(&path).map_err(|e| e.to_string()).and_then(|t| parse_graph(&t)) {
+        Ok(g) if g.lap == reg.lap => g,
+        Ok(g) => return refuse(format!("{} says it is lap {}", reg.path, g.lap)),
+        Err(e) => return refuse(format!("{}: {e}", reg.path)),
+    };
+    let owed: Vec<String> = roots(&g).iter().map(|n| format!("{} (pane {})", n.id, n.pane.to_ascii_uppercase())).collect();
+    let reply = format!(
+        "root delivery {lap}: {} root(s), {}; each goes through hand_on's doors once per (lap, node, digest), and posts its own board row",
+        owed.len(),
+        owed.join(", ")
+    );
+    let a = app.clone();
+    std::thread::spawn(move || {
+        let lap = reg.lap.as_str();
+        let ledger = crate::data_dir().join("lap.jsonl");
+        let pane = |id: &str| g.nodes.iter().find(|n| n.id == id).map(|n| n.pane.to_ascii_uppercase()).unwrap_or_default();
+        let sent = deliver_roots(&ledger, lap, &reg.digest, &g, &now_ms, &mut |n| deliver_to_pane(&a, lap, "", n, &root_packet_message(lap, n, root.as_deref())));
+        for (id, done) in sent {
+            let at = label(lap, "", &id);
+            crate::chair_audit(&a, match done {
+                Joined::Fired(Ok(how)) => format!("root delivery {at} -> pane {} {how}", pane(&id)),
+                Joined::Done => format!("root delivery {at}: delivered already under this registration; nothing is delivered twice"),
+                Joined::Fired(Err(why)) | Joined::Failed(why) => {
+                    format!("root delivery {at} -> pane {} FAILED — {why}; no record is written, so registering the graph again retries it", pane(&id))
+                }
+                // `deliver_roots` never waits: a root has no in-edge to wait on
+                Joined::Waiting(left) => format!("root delivery {at}: waiting on {}", left.join(", ")),
+            });
+        }
     });
     reply
 }
@@ -707,8 +827,8 @@ fn finish(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, ro
 
 /// THE END (L378, his flow: the librarian, the chair, the builders, Harmonia, the librarian), on the thread, after the sink's land
 /// gates went green. Every sink joins at Harmonia through `join_once`: this sink's `graph-edge` row to harmonia, then under the lock,
-/// once every sink is green and no marker is there, the app makes the ONE ring (the builder's own, `pane_call_librarian_exec`, row 2
-/// of the table, `route` false because each hand_on routed its own dispute), labelled `[graph:<lap> →Harmonia]` and carrying every
+/// once every sink is green and no marker is there, the app makes the ONE ring (`pane_call_librarian_exec`, the app's own call to
+/// Harmonia since L383 took a pane's row 2 out of the table; it routes no dispute, each hand_on routed its own), labelled `[graph:<lap> →Harmonia]` and carrying every
 /// node's hand-back. A sink that is not the last says "green; waiting on <sinks left>" on the board and is retired at its green. The
 /// ringing sink: delivered, the exec retired it; queued behind Harmonia's turn, it is retired here; refused (Harmonia not awake),
 /// MAIN is rung red with the exec's words and no marker is written (a retry is the chair's replan).
@@ -720,7 +840,7 @@ fn land_sink(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared,
     let ledger = crate::data_dir().join("lap.jsonl");
     let mut how: Option<EndRing> = None;
     let joined = join_once(&ledger, lap, &p.reg.digest, &sinks(&p.graph), END_ROW_TO, &own, &mut || {
-        let reply = crate::pane_call_librarian_exec(app, Some(letter), &text, false);
+        let reply = crate::pane_call_librarian_exec(app, Some(letter), &text);
         let h = end_outcome(&reply);
         how = Some(h.clone());
         match h {
@@ -768,6 +888,14 @@ fn deliver(app: &tauri::AppHandle, lap: &str, p: &Prepared, e: &Edge, froms: &[S
     if backs.len() != froms.len() {
         return Err("an in-edge's from-node vanished".to_string());
     }
+    deliver_to_pane(app, lap, &p.from, to, &join_packet_message(lap, from, &backs, to, root))
+}
+
+/// THE DOORS (L383, O: split out of `deliver`, unchanged, so a ROOT's packet goes through the very doors an edge's does): the pane by
+/// its letter, awake, an addressable seat; a pending cut holds it, a cold large listed pane is cut first, a busy pane queues it; then
+/// the write, its receipt, and the counted row (`from` is empty for a root: `graph-edge <lap> →<to> -> <letter> [..]`).
+fn deliver_to_pane(app: &tauri::AppHandle, lap: &str, from: &str, to: &Node, text: &str) -> Result<String, String> {
+    use tauri::Manager;
     let want = to.pane.trim().to_ascii_uppercase();
     let tid = crate::read_letters().into_iter().find(|(_, l)| l.eq_ignore_ascii_case(&want)).map(|(id, _)| id)
         .ok_or_else(|| format!("no pane has the letter {want}"))?;
@@ -777,7 +905,6 @@ fn deliver(app: &tauri::AppHandle, lap: &str, p: &Prepared, e: &Edge, froms: &[S
     }
     let role = app.state::<crate::PaneRoles>().0.lock().unwrap().get(&tid).cloned().unwrap_or_else(|| "human".to_string());
     crate::chair_target_guard(&tid, &role).map_err(|e| format!("pane {want}: {e}"))?;
-    let text = join_packet_message(lap, from, &backs, to, root);
     let msg = crate::with_send_stamp(&text, chrono::Utc::now());
     let pv = preview(&text);
     if let Some(held) = crate::hold_for_pending_cut(app, &tid, &msg, &pv) {
@@ -794,7 +921,7 @@ fn deliver(app: &tauri::AppHandle, lap: &str, p: &Prepared, e: &Edge, froms: &[S
     let submit = crate::inject_to_pane(&panes, &tid, &msg, &app.state::<crate::PaneEmus>())?;
     let receipt = crate::delivery_receipt(crate::await_render(&cap, before, &crate::receipt_needle(&text), &crate::receipt_needle_tail(&text)), submit);
     // C's §4: the counted row in the one shape, so lap-row's gate and the chip count a direct edge (the drain writes a queued one)
-    crate::chair_audit(app, crate::graph_delivery_row(false, lap, &p.from, &e.to, &want, &format!("{receipt:?}"), &pv));
+    crate::chair_audit(app, crate::graph_delivery_row(false, lap, from, &to.id, &want, &format!("{receipt:?}"), &pv));
     Ok(format!("delivered [{receipt:?}]"))
 }
 
@@ -909,10 +1036,128 @@ mod tests {
         assert!(e.contains("is not open"), "{e}");
     }
 
+    /// AMENDED L383 (pane O), by rule: was `no_registration_refuses_and_says_this_is_not_a_graph_lap`, whose refusal sent the pane to
+    /// the old ring ("ring the chair with call_chair"). That ring is out of the address table: every lap registers a graph, so no
+    /// registration is the chair's to mend, and the refusal names no ring at all.
     #[test]
-    fn no_registration_refuses_and_says_this_is_not_a_graph_lap() {
+    fn no_registration_refuses_and_says_the_chair_registers_one() {
         let e = prep(&[], G, "d1", true, "C", "exo_memory/handback/h1.md").unwrap_err();
-        assert!(e.contains("no graph is registered"), "{e}");
+        assert!(e.contains("no graph is registered for this lap: the chair registers one"), "{e}");
+        assert!(!e.contains("call_chair") && !e.contains("call_librarian"), "the refusal offers the old ring: {e}");
+    }
+
+    /// L383 (pane O): a one-pane lap is a one-node graph. Its node is the root and the sink at once: its hand_on runs the land gates
+    /// as an edge to harmonia, with no onward paths, and the app's end ring is the one that follows (`land_sink`).
+    #[test]
+    fn a_one_node_graph_is_its_own_root_and_sink_and_lands_toward_harmonia() {
+        let one = r#"{"lap":"D902","base":{"C:/r":"abc"},
+          "nodes":[{"id":"n1","pane":"O","packet":"exo_memory/loop/p1.md","handback":"exo_memory/handback/h1.md"}],
+          "edges":[]}"#;
+        let p = prep(&[reg("D902", "d1")], one, "d1", true, "O", "exo_memory/handback/h1.md").unwrap();
+        assert_eq!((p.from.as_str(), &p.ready, sinks(&p.graph)), ("n1", &Ready::Sink, ids(&["n1"])));
+        let seen = std::cell::RefCell::new(Vec::new());
+        let gate = |n: &str, c: &GateCtx| {
+            seen.borrow_mut().push(format!("{n}:{}:{}:{}", c.node.id, c.edge.to, gate_input(c).onward.len()));
+            GateResult { ok: true, name: n.into(), out: String::new() }
+        };
+        assert!(run_edge(&p, "hb", &gate).0);
+        assert_eq!(*seen.borrow(), vec!["scope:n1:harmonia:0"]);
+    }
+
+    // L383 (O), ROOT DELIVERY: three roots (n1 A, n2 C, n3 E) and one edge (n1→n4) into the one non-root (n4 O).
+    const R3: &str = r#"{"lap":"D903","base":{"C:/r":"abc"},
+      "nodes":[{"id":"n1","pane":"A","packet":"exo_memory/loop/p1.md","handback":"exo_memory/handback/h1.md"},
+               {"id":"n2","pane":"C","packet":"exo_memory/loop/p2.md","handback":"exo_memory/handback/h2.md"},
+               {"id":"n3","pane":"E","packet":"exo_memory/loop/p3.md","handback":"exo_memory/handback/h3.md"},
+               {"id":"n4","pane":"O","packet":"exo_memory/loop/p4.md","handback":"exo_memory/handback/h4.md"}],
+      "edges":[{"from":"n1","to":"n4","gates":["scope"]}]}"#;
+
+    /// Registers R3 against `ledger` under `digest`; returns each delivery as (pane, the message's label head).
+    fn register_roots(ledger: &Path, digest: &str, fail: &[&str]) -> Vec<(String, String)> {
+        let g = parse_graph(R3).unwrap();
+        let mut sent = Vec::new();
+        deliver_roots(ledger, "D903", digest, &g, &|| 7, &mut |n| {
+            let msg = root_packet_message("D903", n, None);
+            sent.push((n.pane.clone(), msg[..msg.find(']').unwrap() + 1].to_string()));
+            if fail.contains(&n.id.as_str()) { Err("pane is not awake".into()) } else { Ok("delivered".into()) }
+        });
+        sent
+    }
+    fn delivered(v: &[(&str, &str)]) -> Vec<(String, String)> {
+        v.iter().map(|(p, l)| (p.to_string(), l.to_string())).collect()
+    }
+
+    #[test]
+    fn registration_delivers_each_root_once_to_its_pane_under_its_label() {
+        let f = temp_ledger("roots3");
+        std::fs::write(&f, "").unwrap();
+        let sent = register_roots(&f, "d1", &[]);
+        drop_ledger(&f);
+        assert_eq!(sent, delivered(&[("A", "[graph:D903 →n1]"), ("C", "[graph:D903 →n2]"), ("E", "[graph:D903 →n3]")]), "the non-root n4 gets none");
+    }
+
+    #[test]
+    fn a_second_registration_of_the_same_digest_delivers_nothing() {
+        let f = temp_ledger("roots-same");
+        std::fs::write(&f, "").unwrap();
+        register_roots(&f, "d1", &[]);
+        let again = register_roots(&f, "d1", &[]);
+        drop_ledger(&f);
+        assert_eq!(again, vec![]);
+    }
+
+    #[test]
+    fn a_changed_digest_delivers_every_root_again() {
+        let f = temp_ledger("roots-changed");
+        std::fs::write(&f, "").unwrap();
+        register_roots(&f, "d1", &[]);
+        let changed = register_roots(&f, "d2", &[]);
+        drop_ledger(&f);
+        assert_eq!(changed.len(), 3, "{changed:?}");
+    }
+
+    /// An older exe registered the graph and wrote no delivery record: the first registration under this exe delivers.
+    #[test]
+    fn a_registration_with_no_delivery_record_delivers() {
+        let f = temp_ledger("roots-old");
+        let old = [
+            serde_json::json!({"lap":"D903","stage":"chain","chain":"dispatched","holder":"panes","at":1,"by":"chair"}),
+            join_marker_row("D903", "n4", &ids(&["n1"]), 2, "d0"),
+        ];
+        std::fs::write(&f, old.iter().map(|r| format!("{r}\n")).collect::<String>()).unwrap();
+        let sent = register_roots(&f, "d1", &[]);
+        drop_ledger(&f);
+        assert_eq!(sent.len(), 3, "{sent:?}");
+    }
+
+    /// A root that already handed on green under this registration (it had its packet by the old loop) is not sent it again.
+    #[test]
+    fn a_root_already_handed_on_green_is_not_delivered_again() {
+        let f = temp_ledger("roots-green");
+        std::fs::write(&f, format!("{}\n", edge_row("D903", "n1", Some("n4"), &ids(&["scope"]), true, 3, "d1"))).unwrap();
+        let sent = register_roots(&f, "d1", &[]);
+        drop_ledger(&f);
+        assert_eq!(sent, delivered(&[("C", "[graph:D903 →n2]"), ("E", "[graph:D903 →n3]")]));
+    }
+
+    /// A delivery that did not go out writes no record, so registering the graph again retries that root, and only it.
+    #[test]
+    fn a_failed_root_delivery_is_retried_by_the_next_registration() {
+        let f = temp_ledger("roots-fail");
+        std::fs::write(&f, "").unwrap();
+        register_roots(&f, "d1", &["n2"]);
+        let retry = register_roots(&f, "d1", &[]);
+        drop_ledger(&f);
+        assert_eq!(retry, delivered(&[("C", "[graph:D903 →n2]")]));
+    }
+
+    #[test]
+    fn a_root_packet_carries_its_packet_and_its_hand_back_paths() {
+        let n = &parse_graph(R3).unwrap().nodes[1];
+        let m = root_packet_message("D903", n, Some(Path::new("C:/r")));
+        assert!(m.starts_with("[graph:D903 →n2] "), "{m}");
+        assert!(m.contains(&Path::new("C:/r").join("exo_memory/loop/p2.md").display().to_string()), "{m}");
+        assert!(m.contains("write your hand-back to exo_memory/handback/h2.md and call hand_on"), "{m}");
     }
 
     #[test]
@@ -1355,10 +1600,11 @@ mod tests {
     }
 
     /// Green: the next pane's packet through the dispatch's own doors, never the order note or the interrupt note, never Esc.
+    /// AMENDED L383 (pane O), by move, not by rule: the doors are `deliver_to_pane`'s now (`deliver` and the roots both call it).
     #[test]
     fn the_green_delivery_queues_behind_the_turn_and_carries_no_order_note() {
         let g = src("src/graph.rs");
-        let d = body(&g, "fn deliver(");
+        let d = body(&g, "\nfn deliver_to_pane(");
         for door in ["crate::hold_for_pending_cut(", "crate::cut_before_dispatch(", "crate::gate_or_queue(", "crate::chair_target_guard("] {
             assert!(d.contains(door), "{door}");
         }
@@ -1460,13 +1706,17 @@ mod tests {
         assert!(!m.contains("[chair:MAIN]") && !m.contains("Newest order wins") && crate::interrupt_marker(&m).is_none(), "not an order: {m}");
     }
 
-    /// The end ring is the builder's own ring to the lander, made by the app (`pane_call_librarian_exec`: row 2 of the table is its
-    /// destination, `[pane:<letter>]` its label), with its dispute routed once by `hand_on` (route false). Delivered, the exec
+    /// The end ring is the builder's ring to the lander, made by the app (`pane_call_librarian_exec`: the lander's seat is its
+    /// destination, `[pane:<letter>]` its label), with its dispute routed once by `hand_on`. Delivered, the exec
     /// retires the sender; queued behind Harmonia's turn, `end_ring` retires it, as a green edge retires a queued delivery. The
     /// `graph-edge` row (ok, to harmonia) is written once the ring went out, before the retire. Nobody tells the pane to ring.
     /// AMENDED L378 (pane O), by rule: `end_ring` became `land_sink`. The sink's row to harmonia is written BEFORE the join (inside
     /// `join_once`, ahead of the lock; was: after the ring), the ring is made inside the join, and a sink that waits, or finds the
     /// ring made, is retired at its green.
+    /// AMENDED L383 (pane O), by rule: a pane's own call_librarian is out of the table, so the exec has one caller, this end ring, and
+    /// lost its `route` flag. The last two checks were "a pane's own ring routes its dispute" (the dispatch passing `true`, the exec's
+    /// `if route` block); they are now: the dispatch hands no pane ring to the exec, and the exec routes no dispute (hand_on routes
+    /// every node's, `route_premise_on` once per edge).
     #[test]
     fn the_app_rings_harmonia_for_the_end_node_and_retires_the_sender() {
         let g = src("src/graph.rs");
@@ -1475,7 +1725,7 @@ mod tests {
         let e = body(&g, "\nfn land_sink(");
         let row = e.find("let own = edge_row(lap, &p.from, Some(END_ROW_TO), &e.gates, true, now_ms(), &p.reg.digest);").expect("the sink's graph-edge row to harmonia");
         let join = e.find("join_once(&ledger, lap, &p.reg.digest, &sinks(&p.graph), END_ROW_TO, &own, &mut ||").expect("every sink joins");
-        let call = e.find("crate::pane_call_librarian_exec(app, Some(letter), &text, false)").expect("the builder's ring, made by the app");
+        let call = e.find("crate::pane_call_librarian_exec(app, Some(letter), &text)").expect("the builder's ring, made by the app");
         assert!(row < join && join < call, "{e}");
         let waiting = e.find("Joined::Waiting(left) => {").expect("a sink not the last");
         assert!(e[waiting..].find("crate::retire_after_ring(app, letter, &ring)").is_some(), "retired at its green: {e}");
@@ -1486,8 +1736,8 @@ mod tests {
         let (own, lock, fire, marker) = (o.find("append_row(ledger, own)").unwrap(), o.find("JOIN.lock()").unwrap(), o.find("match fire()").unwrap(), o.find("join_marker_row(").unwrap());
         assert!(own < lock && lock < fire && fire < marker, "own row, then the lock across check, fire and marker: {o}");
         let m = src("src/main.rs");
-        assert!(m.contains("pane_call_librarian_exec(&chair_handle, from.as_deref(), &text, true)"), "a pane's own ring routes its dispute");
-        assert!(body(&m, "\nfn pane_call_librarian_exec(").contains("if route {\n        route_premise(app, letter, text);\n    }"));
+        assert!(!m.contains("pane_call_librarian_exec(&chair_handle"), "the actuator hands a pane's own ring to the end ring's exec");
+        assert!(!body(&m, "\nfn pane_call_librarian_exec(").contains("route_premise"), "the end ring routes a dispute hand_on already routed");
     }
 
     /// Harmonia asleep: the exec's own door refuses the ring ("Harmonia (the lander) is not awake"), and the app rings MAIN RED with
@@ -1500,7 +1750,9 @@ mod tests {
         let m = src("src/main.rs");
         let exec = body(&m, "\nfn pane_call_librarian_exec(");
         let said: Vec<&str> = exec.split("let out = \"").skip(1).map(|s| s.split('"').next().unwrap()).collect();
-        assert!(said.len() >= 3 && said.contains(&asleep), "{said:?}");
+        // AMENDED L383 (pane O), by rule: was `>= 3`. The exec's "no address row" refusal went with row 2 (its destination is the
+        // lander's seat now, not a row that can be absent), leaving two: no mount letter, and Harmonia not awake. Each still reads as one.
+        assert!(said.len() >= 2 && said.contains(&asleep), "{said:?}");
         for s in &said {
             assert_eq!(end_outcome(s), EndRing::Refused(s.to_string()), "{s}");
         }
@@ -1548,17 +1800,35 @@ mod tests {
         assert!(hold < r.find("crate::inject_to_pane(").unwrap(), "held before any direct write");
     }
 
+    /// AMENDED L383 (pane O), by move, not by rule: the doors and the counted row moved out of `deliver` into `deliver_to_pane`
+    /// unchanged, so a root's packet takes them too; the assertions are the same, read where the code now is.
     #[test]
     fn a_direct_delivery_writes_the_counted_graph_row() {
         let g = src("src/graph.rs");
-        let d = body(&g, "\nfn deliver(");
-        let row = d.find(r#"crate::chair_audit(app, crate::graph_delivery_row(false, lap, &p.from, &e.to, &want, &format!("{receipt:?}"), &pv));"#).expect("the edge's counted row");
+        let d = body(&g, "\nfn deliver_to_pane(");
+        let row = d.find(r#"crate::chair_audit(app, crate::graph_delivery_row(false, lap, from, &to.id, &want, &format!("{receipt:?}"), &pv));"#).expect("the edge's counted row");
         assert!(d.find("crate::inject_to_pane(").unwrap() < row && d.find("crate::gate_or_queue(").unwrap() < row, "after the direct write, never for a queued one");
         let r = body(&g, "\nfn red(");
         let row = r.find(r#"crate::chair_audit(app, crate::graph_delivery_row(true, lap, &p.from, "MAIN", letter, &format!("{r:?}"), &pv));"#).expect("the red ring's counted row");
         assert!(r.find("crate::inject_to_pane(").unwrap() < row && r.find("crate::gate_or_queue(").unwrap() < row, "after the direct write, never for a queued one");
         assert_eq!(crate::graph_delivery_row(false, "D716", "n1", "n2", "O", "Received", "p"), r#"graph-edge D716 n1→n2 -> O [Received]: "p""#);
         assert_eq!(crate::graph_delivery_row(true, "D716", "n1", "MAIN", "C", "Received", "p"), r#"graph-red D716 n1→MAIN -> Main [Received]: "p""#);
+    }
+
+    /// L383 (O): a root's packet and an edge's go through the ONE set of doors (a busy pane queues either), and the roots are
+    /// delivered only once a registration succeeded, by the app, asked through the actuator.
+    #[test]
+    fn root_delivery_reuses_the_edge_doors_and_follows_a_good_registration() {
+        let g = src("src/graph.rs");
+        assert!(body(&g, "\nfn deliver(").contains("deliver_to_pane(app, lap, &p.from, to, "), "an edge's delivery");
+        let x = body(&g, "\npub(crate) fn deliver_roots_exec(");
+        assert!(x.contains(r#"deliver_to_pane(&a, lap, "", n, &root_packet_message(lap, n, root.as_deref()))"#), "a root's delivery");
+        assert!(x.contains("deliver_roots(&ledger, lap, &reg.digest, &g,"), "once per (lap, node, digest)");
+        let m = src("src/mcp.rs");
+        let v = body(&m, "    async fn register_graph(");
+        let ask = v.find("ChairCmd::RootDeliver {").expect("register_graph asks for the roots");
+        assert!(v.find("if let (true, Ok(lap)) = (registered, lap)").unwrap() < ask, "only after a registration succeeded");
+        assert!(src("src/main.rs").contains("graph::deliver_roots_exec(&chair_handle, &lap)"), "the actuator runs it");
     }
 
     #[test]

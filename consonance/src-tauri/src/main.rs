@@ -15681,15 +15681,17 @@ mod l370_premise_wiring_tests {
         let awake = exec.find("the Main orchestrator is not awake").unwrap();
         assert!(awake < route && route < collect, "after the checks that deliver nothing, before the round can hold the ring");
     }
+    /// AMENDED L383 (pane O), by rule (L383 retires the pane rings): no pane rings the lander now, so the end ring's executor routes
+    /// nothing. A dispute still reaches MAIN at once: each node's own `hand_on` routes it, on its thread, before any edge runs.
     #[test]
     fn a_ring_to_the_librarian_routes_its_dispute_before_its_own_door() {
         let s = src();
         let exec = body(&s, concat!("fn pane_call_librarian", "_exec("));
-        let route = exec.find(ROUTE).expect("call_librarian routes the dispute");
-        // AMENDED (his flow, 18:30 D): the pane ring now leads to Harmonia, so its refusal names Harmonia; the order is unchanged
-        let awake = exec.find("Harmonia (the lander) is not awake").unwrap();
-        let door = exec.find(concat!("gate_or_", "queue(app, dest")).unwrap();
-        assert!(awake < route && route < door);
+        assert!(!exec.contains(concat!("route_", "premise")), "the app's end ring routes no dispute");
+        let g = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/graph.rs")).unwrap();
+        let h = body(&g, "\npub(crate) fn hand_on_exec(");
+        let route = h.find(concat!("crate::route_", "premise_on(&a, &letter,")).expect("hand_on routes the dispute");
+        assert!(route < h.find("finish(&a, &letter, &hb, &p, root.as_deref());").unwrap(), "before any edge runs");
     }
     #[test]
     fn the_route_writes_the_ledger_row_then_goes_to_main_through_the_door() {
@@ -16660,21 +16662,16 @@ pub struct AddressRow {
 
 pub const ADDRESS_TABLE: &[AddressRow] = &[
     AddressRow { from_seat: "librarian", verb: "call_chair", to: MAIN_SID },
-    // His flow, 2026-12-14 18:30 D: lib -> orch -> builders -> Harmonia -> lib. A builder's hand-back goes to the LANDER, never past it
-    // to the librarian; only Harmonia's landing reaches the librarian (row 5). The verb keeps its name so no builder brief breaks.
-    AddressRow { from_seat: "committee", verb: "call_librarian", to: HARMONIA_SID },
+    // L383 (O): the two committee rows are OUT: a pane's call_librarian to Harmonia (was row 2) and a pane's call_chair to MAIN (was row 4).
+    // A pane hands back through the lap's registered graph (graph.rs), and is refused on either old verb (mcp.rs `USE_HAND_ON`).
+    // The graph's end still reaches Harmonia, by the APP (`pane_call_librarian_exec`, graph.rs `land_sink`), which no mount can call.
     // D476 part 2 (the keeper, 2026-10-26 11:46: "the people go back to work taking what they have learnt from it"): the Third Place's
     // return leg. A way OUT, to the librarian only. There is no row INTO the Third Place from any seat — the rows that are not here
     // are the topology too (third_place_return_tests).
     AddressRow { from_seat: "third_place", verb: "call_librarian", to: LIBRARIAN_SID },
-    // L307 (O), his workchain (2026-12-06 06:49: "starts at lib, then goes to orch, then to panes, THEN BACK TO ORCH IF more work
-    // within that lap ... only the real finished landings come back the lib"): a pane rings the chair with each inner hand-back.
-    // Unlike row 1 this row ROUTES: `call_chair`'s gate admits a committee seat by it, and `pane_call_chair_exec` takes its one
-    // destination from it (workchain_row_tests).
-    AddressRow { from_seat: "committee", verb: "call_chair", to: MAIN_SID },
     // L368 (B): Harmonia, the lander's own seat (named 07:19). The landing is the one ring that comes back to the librarian (his
     // 06:49 workchain: "only the real finished landings come back the lib"); the lander rings it from Harmonia's own seat, not a lettered
-    // pane. One verb, to one seat. Into Harmonia: row 2, a builder's hand-back (his flow, 18:30 D); the chair reaches them by dispatch (harmonia_row_tests).
+    // pane. One verb, to one seat. Into Harmonia: no row since L383 (the graph's end ring is the app's); the chair reaches them by dispatch (harmonia_row_tests).
     AddressRow { from_seat: "harmonia", verb: "call_librarian", to: LIBRARIAN_SID },
 ];
 
@@ -19450,12 +19447,13 @@ fn ring_reply(dest: &str, receipt: Receipt) -> String {
     }
 }
 
-/// A committee pane's hand-back ring, into Harmonia, the lander (row 2 of `ADDRESS_TABLE` since it moved off the librarian); the mirror of
-/// `librarian_call_exec`, built the same way and for the same reasons.
+/// THE GRAPH'S END RING, into Harmonia, the lander, made by the APP (graph.rs `land_sink`) when a lap's last sink goes green; the
+/// mirror of `librarian_call_exec`, built the same way and for the same reasons.
 ///
-/// No target: the destination is drawn from the address table by (seat, verb), never from the
-/// caller, and this does not consult `resolve_pane` at all. Remove the row and this refuses —
-/// the executor and the gate fail together, so the table is the topology at both ends.
+/// L383 (O): this was a committee pane's own call_librarian (row 2 of `ADDRESS_TABLE`). That row is out, so no mount reaches this
+/// executor: the actuator refuses a pane's call_librarian before it ("use hand_on"), and the one caller is the app's end ring. Its
+/// destination is the lander's seat, named here, and no other; it takes no target and does not consult `resolve_pane` at all. It
+/// routes no dispute: every node's `hand_on` routed its own (graph.rs, `route_premise_on`).
 ///
 /// WHY THIS EDGE EXISTS (`6677540`): the hand-back used to travel pane → chair → librarian, and the
 /// middle hop is where findings were re-characterised. On 2026-09-01 the chair relayed *"K1 carries a
@@ -19466,29 +19464,19 @@ fn ring_reply(dest: &str, receipt: Receipt) -> String {
 /// self-chosen tag, per the 2026-08-22 incident `librarian_call_exec` cites. A caller on the legacy
 /// unlettered mount has no name to write, so it is refused rather than delivered anonymously: a
 /// second non-human voice in the librarian's context without a name on it is that incident rebuilt.
-fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str, route: bool) -> String {
+fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str) -> String {
     let Some(letter) = from.filter(|l| !l.is_empty()) else {
         let out = "your mount carries no letter — connect through your lettered mcp config; an unnamed voice is not delivered".to_string();
         chair_audit(app, format!("call_librarian REFUSED — {out}"));
         return out;
     };
-    let Some(dest) = address_row("committee", "call_librarian") else {
-        let out = "no address row for committee -> call_librarian — nothing was delivered".to_string();
-        chair_audit(app, format!("call_librarian {letter} REFUSED — {out}"));
-        return out;
-    };
+    let dest = HARMONIA_SID;
     let panes = app.state::<Panes>();
     let door = ring_door(panes.0.lock().unwrap().contains_key(dest), respawning(dest));
     if door == RingDoor::Refuse {
         let out = "Harmonia (the lander) is not awake — nothing was delivered".to_string();
         chair_audit(app, format!("call_librarian {letter} REFUSED — {out}"));
         return out;
-    }
-    // L370 piece 5: a dispute goes to MAIN, not to the librarian, and before this ring's own door. L377: `route` is false only when
-    // the app makes this ring for a graph's end node (graph.rs `end_ring`): it carries every node's hand-back, the earlier ones were
-    // routed at their edges, and `hand_on` routes the end node's own.
-    if route {
-        route_premise(app, letter, text);
     }
     let msg = format!("[pane:{letter}] {text}");
     let msg = with_send_stamp(&msg, chrono::Utc::now());
@@ -21940,7 +21928,11 @@ fn main() {
                             } else if from.as_deref() == Some(mcp::HARMONIA_MOUNT) {
                                 let _ = reply.send(harmonia_call_librarian_exec(&chair_handle, &text));
                             } else {
-                                let _ = reply.send(pane_call_librarian_exec(&chair_handle, from.as_deref(), &text, true));
+                                // L383 (O): a pane's call_librarian is out of the table and refused at the gate; past it, refused here
+                                // too (fail closed). The end ring's executor is the app's alone (graph.rs `land_sink`).
+                                let who = from.as_deref().unwrap_or("unattributed");
+                                chair_audit(&chair_handle, format!("call_librarian {who} REFUSED at the actuator — {}", mcp::USE_HAND_ON));
+                                let _ = reply.send(format!("refused: {}", mcp::USE_HAND_ON));
                             }
                         }
                         mcp::ChairCmd::HandOn { from, handback, reply } => {
@@ -21951,6 +21943,14 @@ fn main() {
                                 continue;
                             }
                             let _ = reply.send(graph::hand_on_exec(&chair_handle, from.as_deref(), &handback));
+                        }
+                        mcp::ChairCmd::RootDeliver { lap, reply } => {
+                            // L383 (O): root delivery after a registration. Same expiry rule; the deliveries run on their own thread.
+                            if reply.is_closed() {
+                                chair_audit(&chair_handle, format!("root delivery {lap}: EXPIRED unexecuted (caller timed out before the actuator ran)"));
+                                continue;
+                            }
+                            let _ = reply.send(graph::deliver_roots_exec(&chair_handle, &lap));
                         }
                         mcp::ChairCmd::Scrollback { target, reply } => {
                             if reply.is_closed() {
@@ -25659,16 +25659,19 @@ mod address_table_tests {
     #[test]
     fn the_two_rows_lead_to_the_two_fixed_seats() {
         // AMENDED (his flow, 18:30 D, by name): a builder's hand-back leads to Harmonia, the lander, not past it to the librarian
-        assert_eq!(address_row("committee", "call_librarian"), Some(HARMONIA_SID));
+        // AMENDED L383 (pane O), by rule: the committee's call_librarian row is out (a pane hands back by the graph); `old_loop_out_tests`.
+        assert_eq!(address_row("committee", "call_librarian"), None);
         assert_eq!(address_row("librarian", "call_chair"), Some(MAIN_SID));
         assert_eq!(address_row("third_place", "call_librarian"), Some(LIBRARIAN_SID));
         // AMENDED L307 (O), by name: the fourth row is the panes' call_chair (his 06:49 workchain), with its own tests
         // (`workchain_row_tests`).
-        assert_eq!(address_row("committee", "call_chair"), Some(MAIN_SID));
+        // AMENDED L383 (pane O), by rule: and that row is out again (`old_loop_out_tests`).
+        assert_eq!(address_row("committee", "call_chair"), None);
         // AMENDED L368 (B), by name and on purpose: the fifth row is Harmonia's call_librarian (the lander's own seat, named 07:19),
         // and it lands with its own tests (`harmonia_row_tests`). A sixth row still turns this red.
         assert_eq!(address_row("harmonia", "call_librarian"), Some(LIBRARIAN_SID));
-        assert_eq!(ADDRESS_TABLE.len(), 5, "a sixth row lands with its own tests");
+        // AMENDED L383 (pane O), by rule: five less the two committee rows: three. A fourth row lands with its own tests.
+        assert_eq!(ADDRESS_TABLE.len(), 3, "a fourth row lands with its own tests");
         // ui/chain-indicator.js reads `call_chair -> Main` (no actor) as the librarian's ring (D476). AMENDED L307 (O), by name: there
         // are now two call_chair holders, so the check moves from "one holder" to "one UNLETTERED audit row": the pane's row names its
         // letter (`call_chair <letter> -> Main`), which the chip's `^call_chair -> Main \[` does not match (`workchain_row_tests`).
@@ -25685,8 +25688,10 @@ mod address_table_tests {
         let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
         let f = src.split("fn pane_call_librarian_exec(").nth(1).expect("pane_call_librarian_exec moved — re-point this test");
         let body = f.split("\n}\n").next().unwrap_or(f);
-        assert!(body.contains("address_row(\"committee\", \"call_librarian\")"), "the destination must come from the table");
-        assert!(!body.contains("LIBRARIAN_SID"), "a literal destination would survive the row's removal — the mutation must be able to fail");
+        // AMENDED L383 (pane O), by rule: no mount reaches this executor (the row is out and the verb is refused before it); it is the app's end ring, and
+        // its one destination is Harmonia's seat, named. What still holds: never the librarian, and no target.
+        assert!(body.contains("let dest = HARMONIA_SID;") && !body.contains("address_row("), "the end ring's one destination");
+        assert!(!body.contains("LIBRARIAN_SID"), "the end ring never reaches past the lander to the librarian");
         assert!(!body.contains("resolve_pane") && !body.contains("match_prefix"), "no target resolution — a target is the thing it does not have");
     }
 
@@ -25720,10 +25725,11 @@ mod harmonia_row_tests {
     /// the librarian: no committee row leads to the librarian, and the one that leads to Harmonia is the panes' hand-back verb.
     #[test]
     fn a_builders_hand_back_reaches_harmonia_and_never_the_librarian() {
-        assert_eq!(address_row("committee", "call_librarian"), Some(HARMONIA_SID));
+        // AMENDED L383 (pane O), by rule: the hand-back reaches Harmonia by the graph's end ring, made by the app; no committee row remains.
+        assert_eq!(address_row("committee", "call_librarian"), None);
         assert!(!ADDRESS_TABLE.iter().any(|r| r.from_seat == "committee" && r.to == LIBRARIAN_SID), "a builder can still reach the librarian past the lander");
         let exec = body("src/main.rs", "fn pane_call_librarian_exec(");
-        assert!(exec.contains("address_row(\"committee\", \"call_librarian\")"), "the pane executor no longer takes its destination from the table");
+        assert!(exec.contains("let dest = HARMONIA_SID;"), "the end ring leads to the lander and nowhere else");
         assert!(exec.contains("Harmonia (the lander) is not awake"), "a refusal names the wrong seat");
     }
 
@@ -25749,6 +25755,61 @@ mod harmonia_row_tests {
         assert!(!exec.contains("LIBRARIAN_SID") && !exec.contains("resolve_pane"), "no literal destination, no target");
         assert!(exec.contains("format!(\"[harmonia:HAR] {text}\")"), "the system names Harmonia from the mount");
         assert!(exec.find("gate_or_queue(").unwrap() < exec.find("inject_to_pane(").unwrap(), "the idle gate before the write");
+    }
+}
+
+/// L383 (O): THE OLD LOOP OUT. A committee pane's two rings leave the table (row 4, call_chair to MAIN; row 2, call_librarian to
+/// Harmonia, as a pane's verb). What the graph runs on stays: the librarian's ring, the Third Place's, Harmonia's, and the app's own
+/// end ring to Harmonia (`pane_call_librarian_exec`), which no pane can reach.
+#[cfg(test)]
+mod old_loop_out_tests {
+    use super::*;
+
+    fn body(file: &str, head: &str, end: &str) -> String {
+        let src = fs::read_to_string(file).expect("read own source").replace("\r\n", "\n");
+        let f = src.split(head).nth(1).unwrap_or_else(|| panic!("{head} moved — re-point this test")).to_string();
+        f.split(end).next().unwrap_or(&f).to_string()
+    }
+
+    #[test]
+    fn a_committee_pane_has_no_call_chair_row() {
+        assert_eq!(address_row("committee", "call_chair"), None);
+    }
+
+    #[test]
+    fn a_committee_pane_has_no_call_librarian_row() {
+        assert_eq!(address_row("committee", "call_librarian"), None);
+    }
+
+    /// No committee row of any verb: a pane's only way back is hand_on, which the table does not carry.
+    #[test]
+    fn no_row_leaves_a_committee_seat() {
+        assert!(!ADDRESS_TABLE.iter().any(|r| r.from_seat == "committee"));
+    }
+
+    /// The graph's own paths stay, each to its one seat: the librarian's ring (the lap opens), the Third Place's, and Harmonia's (the end).
+    #[test]
+    fn the_rows_the_graph_runs_on_stay() {
+        let rows: Vec<(&str, &str, &str)> = ADDRESS_TABLE.iter().map(|r| (r.from_seat, r.verb, r.to)).collect();
+        assert_eq!(rows, vec![("librarian", "call_chair", MAIN_SID), ("third_place", "call_librarian", LIBRARIAN_SID), ("harmonia", "call_librarian", LIBRARIAN_SID)]);
+    }
+
+    /// The app's end ring reaches Harmonia with no committee row: its destination is the lander's seat, named here, and nothing else.
+    #[test]
+    fn the_app_s_end_ring_reaches_harmonia_without_a_row() {
+        let exec = body("src/main.rs", "fn pane_call_librarian_exec(", "\n}\n");
+        assert!(exec.contains("let dest = HARMONIA_SID;"), "the end ring's destination: {exec}");
+        assert!(!exec.contains("address_row(") && !exec.contains("LIBRARIAN_SID") && !exec.contains("MAIN_SID"), "one destination, the lander's");
+        assert!(!exec.contains("resolve_pane") && !exec.contains("match_prefix"), "no target resolution");
+    }
+
+    /// Fail closed behind the gate: a ring that reached the actuator from any mount but the Third Place's or Harmonia's is refused there
+    /// too, never handed to the end ring's executor.
+    #[test]
+    fn the_actuator_hands_no_pane_ring_to_the_end_ring_executor() {
+        let route = body("src/main.rs", "mcp::ChairCmd::CallLibrarian { from, text, reply } => {", "\n                        }\n");
+        assert!(!route.contains("pane_call_librarian_exec("), "a pane's call_librarian still reaches the end ring's executor: {route}");
+        assert!(route.contains("mcp::USE_HAND_ON"), "the refusal names the one way back: {route}");
     }
 }
 
@@ -25821,10 +25882,13 @@ mod workchain_row_tests {
     /// is the table's committee -> call_chair row, which is MAIN_SID.
     #[test]
     fn a_panes_call_chair_reaches_main() {
-        assert_eq!(address_row("committee", "call_chair"), Some(MAIN_SID));
+        // AMENDED L383 (pane O), by rule: a pane's call_chair reaches MAIN no more: no row, and the gate refuses a committee seat ("use hand_on") before
+        // the actuator is asked. The executor still takes its destination from the table, so it refuses too (fail closed).
+        assert_eq!(address_row("committee", "call_chair"), None);
         let gate = body("src/mcp.rs", "async fn call_chair(", "\n    }\n");
-        assert!(gate.contains("self.auth_address(\"call_chair\")"), "a pane is admitted by its address row");
-        assert!(gate.contains("ChairCmd::PaneCallChair { from: self.identity.clone()"), "a pane's ring goes to the pane executor, with its mount letter");
+        assert!(gate.contains("self.auth_address(\"call_chair\")"), "a pane is admitted only by an address row");
+        let refuse = gate.find("return Ok(self.refuse_retired_ring(\"call_chair\", &text));").expect("a pane is refused and told");
+        assert!(refuse < gate.find("ChairCmd::PaneCallChair { from: self.identity.clone()").unwrap(), "refused before the actuator");
         let exec = body("src/main.rs", "fn pane_call_chair_exec(", "\n}\n");
         assert!(exec.contains("address_row(\"committee\", \"call_chair\")"), "the destination is the table's");
         assert!(exec.contains("format!(\"[pane:{letter}] {text}\")"), "the system names the pane, as call_librarian does");
@@ -25846,9 +25910,8 @@ mod workchain_row_tests {
         let exec = body("src/main.rs", "fn pane_call_chair_exec(", "\n}\n");
         assert!(!exec.contains("MAIN_SID"), "a literal destination would survive the row's removal");
         assert!(!exec.contains("resolve_pane") && !exec.contains("match_prefix"), "no target resolution");
-        let rows: Vec<_> = ADDRESS_TABLE.iter().filter(|r| r.from_seat == "committee" && r.verb == "call_chair").collect();
-        assert_eq!(rows.len(), 1);
-        assert_eq!(rows[0].to, MAIN_SID);
+        // AMENDED L383 (pane O), by rule: the committee -> call_chair row is out: none, so the executor's lookup refuses.
+        assert_eq!(ADDRESS_TABLE.iter().filter(|r| r.from_seat == "committee" && r.verb == "call_chair").count(), 0);
         // The chain chip (ui/chain-indicator.js RE_RING `^call_chair -> Main \[`) reads the unlettered row as the librarian's; the
         // pane's audit row names its letter, so it is never read as LIB.
         assert!(exec.contains("format!(\"call_chair {letter} -> Main [{receipt:?}]"), "the pane's audit row names its letter");
@@ -25872,12 +25935,15 @@ mod workchain_row_tests {
     #[test]
     fn call_librarian_from_a_pane_is_unchanged() {
         // AMENDED (his flow, 18:30 D): the gate and executor are unchanged; the row now leads to Harmonia
-        assert_eq!(address_row("committee", "call_librarian"), Some(HARMONIA_SID));
+        // AMENDED L383 (pane O), by rule: the row is out; the gate refuses a committee seat first ("use hand_on"), then the address branch for any other
+        // seat with no row; the actuator refuses a pane's ring too, and the executor is the app's end ring alone.
+        assert_eq!(address_row("committee", "call_librarian"), None);
         let gate = body("src/mcp.rs", "async fn call_librarian(", "\n    }\n");
-        assert!(gate.contains("if !self.auth_address(\"call_librarian\") {"));
+        let refuse = gate.find("return Ok(self.refuse_retired_ring(\"call_librarian\", &text));").expect("a pane is refused and told");
+        assert!(refuse < gate.find("if !self.auth_address(\"call_librarian\") {").unwrap());
         assert!(gate.contains("ChairCmd::CallLibrarian { from: self.identity.clone(), text, reply: tx }"));
         let exec = body("src/main.rs", "fn pane_call_librarian_exec(", "\n}\n");
-        assert!(exec.contains("address_row(\"committee\", \"call_librarian\")"));
+        assert!(exec.contains("let dest = HARMONIA_SID;"));
     }
 }
 
@@ -25912,8 +25978,10 @@ mod pane_call_tests {
     /// Acting verbs are audited on every path — refusal(s), success, failure.
     #[test]
     fn every_outcome_reaches_the_board() {
+        // AMENDED L383 (pane O), by rule: the no-row refusal is gone (the end ring is the app's, its destination named, not looked up),
+        // so four: no letter, Harmonia not awake, success, failure.
         let b = body();
-        assert!(b.matches("chair_audit(").count() >= 5, "refusals, success and failure must each be audited — found {}", b.matches("chair_audit(").count());
+        assert!(b.matches("chair_audit(").count() >= 4, "refusals, success and failure must each be audited — found {}", b.matches("chair_audit(").count());
     }
 
     /// The audit line's shape is a CONTRACT with `chain-status.js`, which reads it as the letter's
@@ -32564,7 +32632,9 @@ mod harmonia_tests {
         assert!(sp.find("retire_on_spawn(HARMONIA_SID, &cwd);").unwrap() < sp.find("let resume = transcript.exists();").unwrap());
         assert!(body(&s, "fn start_harmonia_lap_close_watch(").contains("retire::filed_after(&rows"));
         for f in ["fn pane_call_chair_exec(", "fn pane_call_librarian_exec(", "fn retire_after_ring("] {
-            assert!(!body(&s, f).contains("HARMONIA"), "{f}: Harmonia's retire must not depend on a builder ring path");
+            // AMENDED L383 (pane O), by rule: the end ring's executor names Harmonia as its one destination (no row to look up); that
+            // line is its destination, not a retire, and nothing else in it may name Harmonia.
+            assert!(!body(&s, f).replace("let dest = HARMONIA_SID;", "").contains("HARMONIA"), "{f}: Harmonia's retire must not depend on a builder ring path");
         }
         assert!(!body(&s, "fn on_pane_exit(").contains("retire"), "crash recovery keeps --resume");
     }
