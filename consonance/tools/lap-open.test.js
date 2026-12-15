@@ -216,3 +216,42 @@ test('handoff-check passes the machine it names: a lap open on the other machine
     for (const [k, v] of [['CONSONANCE_MACHINE', env.m], ['CONSONANCE_DATA', env.d]]) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
   }
 });
+
+// ---- what reading the ledger costs (L378) ---------------------------------------------------------------------------------------------------
+// One git process per landed row, and the ledger read twice by handoff-check and once by every dispatch: 18 processes and 1.1 s on L at nine
+// landed rows. A landed row is added at every lap, so the count of processes must not grow with the rows.
+/** How many git processes `f` starts, and what it returned. Each git process writes one "start" event to the trace file the environment
+ *  names, so the count is git's own and does not depend on how the tool spawns it. */
+function gitStarts(f) {
+  const file = path.join(mkdtemp('git-starts-'), 'trace.jsonl');
+  const was = process.env.GIT_TRACE2_EVENT;
+  process.env.GIT_TRACE2_EVENT = file;
+  let out;
+  try { out = f(); } finally { if (was === undefined) delete process.env.GIT_TRACE2_EVENT; else process.env.GIT_TRACE2_EVENT = was; }
+  const n = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split('\n').filter((l) => l.includes('"event":"start"')).length : 0;
+  return { out, n };
+}
+
+test('L378: the open set starts as many git processes for eleven landed rows as for two, and reads the same laps open', () => {
+  const { work, onMain, localOnly } = room();
+  const landed = (id, sha) => [id, 'a lap', '2026-12-06 04:2x L', `landed ${sha}`, sha];
+  const read = () => ({ lap: openLap(work, 'L'), set: openSet(work, 'L').map((l) => l.id) });
+  ledger(work, [landed('L301', onMain.slice(0, 9)), landed('L302', localOnly.slice(0, 9))]);
+  const two = gitStarts(read);
+  ledger(work, [...[7, 8, 9, 10, 12, 16, 40].map((n, i) => landed(`L31${i}`, onMain.slice(0, n))), landed('L320', 'deadbeef1'), landed('L321', onMain.slice(0, 9)),
+    landed('L322', localOnly.slice(0, 9)), landed('L323', onMain)]);
+  const eleven = gitStarts(read);
+  assert.ok(two.n > 0, 'the counter read no git process at all, so it proves nothing');
+  assert.strictEqual(eleven.n, two.n, `${two.n} git processes for 2 landed rows, ${eleven.n} for 11`);
+  assert.deepStrictEqual(two.out, { lap: { id: 'L302', chunk: 'a lap', opened: '2026-12-06 04:2x L' }, set: ['L302'] });
+  // L320's sha names no commit here (landed on the other machine, not fetched): still open, as before; the newest open row is L322
+  assert.deepStrictEqual(eleven.out, { lap: { id: 'L322', chunk: 'a lap', opened: '2026-12-06 04:2x L' }, set: ['L322'] });
+});
+
+test('GUARD L378: a ledger with no landed row asks git nothing', () => {
+  const { work } = room();
+  ledger(work, [['L306', 'the LAP gate', '2026-12-06 04:2x L', 'open', '-'], ['L305', 'older', '2026-12-06 03:1x L', 'dropped', '-']]);
+  const r = gitStarts(() => openLap(work, 'L'));
+  assert.deepStrictEqual(r.out, { id: 'L306', chunk: 'the LAP gate', opened: '2026-12-06 04:2x L' });
+  assert.strictEqual(r.n, 0);
+});

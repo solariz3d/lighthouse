@@ -59,16 +59,31 @@ function parseLaps(text) {
     });
 }
 
-function onOrigin(repoDir, sha) {
-  if (!SHA.test(sha)) return false;
-  return spawnSync('git', ['-C', repoDir, 'merge-base', '--is-ancestor', sha, ORIGIN], { windowsHide: true }).status === 0;
+/** Which of `shas` are ancestors of origin/main: the Set of those that are. Two git processes however many shas there are, and none when
+ *  there are no shas. One `git merge-base --is-ancestor` a landed row cost 65 ms each on L, at every dispatch and twice in handoff-check, and
+ *  a row is added at every lap (L378). The first process resolves each sha to the commit it names; one that names no commit here (a landing
+ *  on the other machine, not fetched) answers "<what was asked> missing" on its own line and the rest still read. The second lists the
+ *  commits those reach that origin/main does not: a sha is on origin/main exactly when it is not listed. */
+function onOrigin(repoDir, shas) {
+  const want = [...new Set(shas.filter((s) => SHA.test(s)))];
+  if (!want.length) return new Set();
+  const git = (args, input) => { const r = spawnSync('git', ['-C', repoDir, ...args], { encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 28, input }); return r.status === 0 ? r.stdout : null; };
+  const named = (git(['cat-file', '--batch-check=%(objectname)'], want.map((s) => `${s}^{commit}`).join('\n') + '\n') || '').split(/\r?\n/);
+  const full = new Map();   // the sha as the ledger writes it -> the commit id it names
+  want.forEach((s, i) => { if (/^[0-9a-f]{40,64}$/.test(named[i] || '')) full.set(s, named[i]); });
+  if (!full.size) return new Set();
+  const off = git(['rev-list', '--stdin', `^${ORIGIN}`], [...new Set(full.values())].join('\n') + '\n');
+  if (off === null) return new Set();   // git could not answer (no origin/main here): no sha is known to be on it, so each landed row reads open
+  const notOn = new Set(off.split(/\r?\n/).filter(Boolean));
+  return new Set([...full].filter(([, id]) => !notOn.has(id)).map(([s]) => s));
 }
 
-/** The lap reads open (a `parallel` row is not counted here: it joins the open set beside the open lap, see openSet). */
-function isOpen(row, repoDir) {
-  if (row.status === 'open') return true;
-  if (row.status === 'landed') return !onOrigin(repoDir, row.sha);
-  return false;   // `dropped`, `parallel`, or a word the ledger does not define (a fault: ledgerFaults)
+/** The rows of `rows` that read open: status `open`, or `landed` at a sha that is not on origin/main (a `parallel` row is not counted here:
+ *  it joins the open set beside the open lap, see openSet). `dropped`, `parallel` and a word the ledger does not define (a fault:
+ *  ledgerFaults) are not open. Every landed row is asked about together. */
+function isOpen(rows, repoDir) {
+  const on = onOrigin(repoDir, rows.filter((r) => r.status === 'landed').map((r) => r.sha));
+  return rows.filter((r) => r.status === 'open' || (r.status === 'landed' && !on.has(r.sha)));
 }
 
 // The words a status may start with (exo_memory/loop/LAP.md).
@@ -87,7 +102,7 @@ function readRows(repoDir, machine) {
 }
 
 function openLaps(repoDir, machine) {
-  return readRows(repoDir, machine).filter((r) => isOpen(r, repoDir));
+  return isOpen(readRows(repoDir, machine), repoDir);
 }
 
 function openLap(repoDir, machine) {
@@ -102,7 +117,7 @@ function openLap(repoDir, machine) {
  *  because D's row sits lower (B's read of A, B3); a ledger that names no machine is one machine. */
 function openSet(repoDir, machine) {
   const rows = readRows(repoDir, machine);
-  const open = rows.filter((r) => isOpen(r, repoDir));
+  const open = isOpen(rows, repoDir);
   // the machines the rows name (with a machine passed, readRows kept only that one and the rows naming none)
   const machines = [...new Set(rows.map((r) => r.machine).filter(Boolean))];
   const newest = new Set((machines.length ? machines : ['']).map((m) => open.filter((r) => onMachine(r, m)).pop()).filter(Boolean));
