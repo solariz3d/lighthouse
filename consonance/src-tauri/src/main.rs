@@ -19271,6 +19271,12 @@ fn pane_call_chair_exec(app: &AppHandle, from: Option<&str>, text: &str) -> Stri
     }
     // L034: THE GATE. Nothing renders into a pane whose prompt is not idle.
     if let Some(queued) = hold_for_respawn(app, door, dest, &msg, &preview).or_else(|| gate_or_queue(app, dest, &msg, &preview)) {
+        // A queued hand-back has been handed over (the drain delivers it without its sender), so it retires its builder as a
+        // delivered one does, timed from this ring. Only when the ring is in the inbox: the gate's refusal of an exited seat returns
+        // here too, and queues nothing.
+        if app.state::<Inbox>().0.lock().is_ok_and(|m| m.get(dest).is_some_and(|q| q.iter().any(|it| it.text == msg))) {
+            retire_after_ring(app, letter, ring);
+        }
         return queued;
     }
     let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
@@ -19419,7 +19425,11 @@ fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str, rou
     // L034: THE GATE. Nothing renders into a pane whose prompt is not idle.
     if let Some(queued) = hold_for_respawn(app, door, dest, &msg, &preview).or_else(|| gate_or_queue(app, dest, &msg, &preview)) {
         // L295: the queued ring carries its letter, so the drain counts it when it delivers it (and not now)
-        app.state::<Inbox>().mark_ring(dest, &msg, letter);
+        if app.state::<Inbox>().mark_ring(dest, &msg, letter) {
+            // Found in the inbox, so queued and not refused: a queued hand-back retires its builder as a delivered one does, timed
+            // from this ring.
+            retire_after_ring(app, letter, text);
+        }
         return queued;
     }
     let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
@@ -32264,7 +32274,9 @@ mod retire_wiring_tests {
         // AMENDED at the L368 landing (P), by name: the rule changed. Under a fanout round a held hand-back has LANDED (B's seam
         // 2<->3, the librarian's 06:5x ruling), so pane_call_chair_exec retires on the held arm as well as after a delivery: two
         // calls, not one. The delivered call still sits only on the Ok arm.
-        assert_eq!(chair.matches("retire_after_ring(").count(), 2, "one retire on the held arm, one after a delivery");
+        // AMENDED again, by name: the rule changed once more. A hand-back that waits in the inbox has been handed over too, so the
+        // queued arm retires as well (`a_queued_hand_back_retires_its_builder`): three calls. The delivered call is still the last.
+        assert_eq!(chair.matches("retire_after_ring(").count(), 3, "one retire on the held arm, one on the queued arm, one after a delivery");
         let (ok, call, err) = (chair.find("Ok(_) => {").unwrap(), chair.rfind("retire_after_ring(").unwrap(), chair.find("Err(e) => {").unwrap());
         assert!(ok < call && call < err, "the delivered retire only on a delivered ring");
         assert!(chair[call..err].contains("retire_after_ring(app, letter, ring)"), "the delivered retire reads the pane's own ring");
@@ -32286,6 +32298,76 @@ mod retire_wiring_tests {
         let arm = &chair[held..ret];
         assert!(arm.contains("retire_after_ring(app, letter, ring);"), "the held arm retires the builder on its own ring");
         assert!(chair.find("fanout_collect_at(").unwrap() < held + arm.find("retire_after_ring(").unwrap(), "kept first, then retired");
+    }
+
+    /// The queued arm of a ring executor: from the gate that queues the ring to its `return queued;`.
+    fn queued_arm<'a>(b: &'a str, f: &str) -> &'a str {
+        let start = b.find("if let Some(queued) = hold_for_respawn(").unwrap_or_else(|| panic!("{f}: its queued arm moved"));
+        let end = start + b[start..].find("return queued;").unwrap_or_else(|| panic!("{f}: the queued arm no longer returns"));
+        &b[start..end]
+    }
+
+    /// A hand-back that waits in the destination's inbox (the seat mid-turn, or being started again) has been handed over as surely
+    /// as a delivered one: the drain delivers it later, without its sender. So each ring executor's queued arm retires the pane on
+    /// its own ring before it returns, as the delivered arm and the held fanout arm do.
+    #[test]
+    fn a_queued_hand_back_retires_its_builder() {
+        let s = src();
+        for (f, call) in [
+            ("fn pane_call_chair_exec(", "retire_after_ring(app, letter, ring);"),
+            ("fn pane_call_librarian_exec(", "retire_after_ring(app, letter, text);"),
+        ] {
+            assert!(queued_arm(&body(&s, f), f).contains(call), "{f}: a queued hand-back returns without retiring its builder");
+        }
+    }
+
+    /// A queued ring that is not a hand-back (a question, a status line) retires nothing: the queued arm retires only through
+    /// `retire_after_ring`, whose first gate is the hand-back rule, and never writes the marker itself.
+    #[test]
+    fn a_queued_ring_that_is_not_a_hand_back_retires_nothing() {
+        let s = src();
+        for f in ["fn pane_call_chair_exec(", "fn pane_call_librarian_exec("] {
+            let b = body(&s, f);
+            let arm = queued_arm(&b, f);
+            assert!(arm.contains("retire_after_ring(") && !arm.contains("retire::mark("), "{f}: the queued arm retires past the hand-back rule");
+        }
+        assert!(body(&s, "fn retire_after_ring(").contains("|| !retire::is_handback_ring(text) {\n        return false;"), "the hand-back rule no longer gates the retire");
+        assert!(!super::retire::is_handback_ring("is the queue drained yet? nothing to file"), "a question reads as a hand-back");
+        assert!(super::retire::is_handback_ring("done: notes/handback/piece_one.md is the record"), "a hand-back no longer reads as one");
+    }
+
+    /// A refused ring retires nothing. The not-awake door returns before any retire, and the gate's own refusal (a child that
+    /// exited with nothing reopening it) returns `Some` exactly as a queued ring does but puts nothing in the inbox. So the queued
+    /// arm retires only when the ring is found in the destination's inbox.
+    #[test]
+    fn a_refused_ring_retires_nothing() {
+        let s = src();
+        for (f, held) in [
+            ("fn pane_call_chair_exec(", "if app.state::<Inbox>().0.lock().is_ok_and(|m| m.get(dest).is_some_and(|q| q.iter().any(|it| it.text == msg))) {"),
+            ("fn pane_call_librarian_exec(", "if app.state::<Inbox>().mark_ring(dest, &msg, letter) {"),
+        ] {
+            let b = body(&s, f);
+            let door = b.find("if door == RingDoor::Refuse {").unwrap_or_else(|| panic!("{f}: its not-awake door moved"));
+            let door_end = door + b[door..].find("return out;").unwrap();
+            assert!(!b[door..door_end].contains("retire"), "{f}: a ring refused at the door retires its sender");
+            let arm = queued_arm(&b, f);
+            let check = arm.find(held).unwrap_or_else(|| panic!("{f}: the queued arm retires without finding the ring in the inbox"));
+            assert!(check < arm.find("retire_after_ring(").unwrap(), "{f}: the retire comes before the inbox is read");
+        }
+        let gate = body(&s, "fn gate_or_queue(");
+        let refuse = gate.find("pane_exit::ExitGate::Refuse(e) => {").expect("the gate's refusal arm moved");
+        let refuse_end = refuse + gate[refuse..].find("pane_exit::ExitGate::AwaitReopen").unwrap();
+        assert!(!gate[refuse..refuse_end].contains(".push("), "the gate's refusal now queues, so the inbox no longer tells it apart");
+    }
+
+    /// The inbox read the librarian's queued arm retires on: nothing found for a ring that was never queued, found once it is.
+    #[test]
+    fn the_inbox_finds_a_queued_ring_and_not_a_refused_one() {
+        let inbox = super::Inbox::new();
+        let msg = "[pane:Q] done: notes/handback/piece_one.md";
+        assert!(!inbox.mark_ring("dest-pane", msg, "Q"), "a ring that was refused (never queued) was found in the inbox");
+        inbox.push("dest-pane", msg.to_string(), "label".to_string(), std::time::Instant::now());
+        assert!(inbox.mark_ring("dest-pane", msg, "Q"), "a queued ring was not found in the inbox");
     }
 }
 
