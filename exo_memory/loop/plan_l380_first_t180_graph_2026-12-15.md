@@ -1,7 +1,7 @@
-# Plan: L379, the night's first T-180 graph lap (librarian, L, 2026-12-15 02:3x)
+# Plan: L380, the night's first T-180 graph lap (librarian, L, 2026-12-15 02:3x)
 
 His words, verbatim: 01:01 "yes do it the way you seen and then when its done we test the usage over the night building more t-180 hub"; 02:2x "well damn lets get this shit built and finished right".
-Opens as L379 only after: L378's landing is verified on origin, L378 is filed in `loop/LAP.md`, and the ONE restart is done (`plan_l378_graph_split_join_2026-12-15.md` "Amended 01:4x"). The chair writes `loop/graph_l379.json` from this plan in the schema `brief/BUILDING.md` "Writing a graph" (L378, B) gives, registers it, and dispatches the roots.
+Opens as L380 only after: L379 (loop/plan_l379_solid_before_the_night_2026-12-15.md) has landed and the restart is checked. Before that, L378's landing is verified on origin, L378 is filed in `loop/LAP.md`, and the ONE restart is done (`plan_l378_graph_split_join_2026-12-15.md` "Amended 01:4x"). The chair writes `loop/graph_l380.json` from this plan in the schema `brief/BUILDING.md` "Writing a graph" (L378, B) gives, registers it, and dispatches the roots.
 
 ## The restart wakes every fixed seat fresh
 The restart starts this seat and the chair on their cores, without their threads (the 01:45:54 retire, `librarian/2026-12-15.laptop.md` "01:45:54"). This file and that note are the restore point.
