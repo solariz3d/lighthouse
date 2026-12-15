@@ -15568,7 +15568,8 @@ mod l370_premise_wiring_tests {
         let s = src();
         let exec = body(&s, concat!("fn pane_call_librarian", "_exec("));
         let route = exec.find(ROUTE).expect("call_librarian routes the dispute");
-        let awake = exec.find("the librarian is not awake").unwrap();
+        // AMENDED (his flow, 18:30 D): the pane ring now leads to Harmonia, so its refusal names Harmonia; the order is unchanged
+        let awake = exec.find("Harmonia (the lander) is not awake").unwrap();
         let door = exec.find(concat!("gate_or_", "queue(app, dest")).unwrap();
         assert!(awake < route && route < door);
     }
@@ -16541,7 +16542,9 @@ pub struct AddressRow {
 
 pub const ADDRESS_TABLE: &[AddressRow] = &[
     AddressRow { from_seat: "librarian", verb: "call_chair", to: MAIN_SID },
-    AddressRow { from_seat: "committee", verb: "call_librarian", to: LIBRARIAN_SID },
+    // His flow, 2026-12-14 18:30 D: lib -> orch -> builders -> Harmonia -> lib. A builder's hand-back goes to the LANDER, never past it
+    // to the librarian; only Harmonia's landing reaches the librarian (row 5). The verb keeps its name so no builder brief breaks.
+    AddressRow { from_seat: "committee", verb: "call_librarian", to: HARMONIA_SID },
     // D476 part 2 (the keeper, 2026-10-26 11:46: "the people go back to work taking what they have learnt from it"): the Third Place's
     // return leg. A way OUT, to the librarian only. There is no row INTO the Third Place from any seat — the rows that are not here
     // are the topology too (third_place_return_tests).
@@ -16553,7 +16556,7 @@ pub const ADDRESS_TABLE: &[AddressRow] = &[
     AddressRow { from_seat: "committee", verb: "call_chair", to: MAIN_SID },
     // L368 (B): Harmonia, the lander's own seat (named 07:19). The landing is the one ring that comes back to the librarian (his
     // 06:49 workchain: "only the real finished landings come back the lib"); the lander rings it from Harmonia's own seat, not a lettered
-    // pane. One verb, to one seat. No row INTO Harmonia: the chair reaches them by dispatch, as it reaches any seat (harmonia_row_tests).
+    // pane. One verb, to one seat. Into Harmonia: row 2, a builder's hand-back (his flow, 18:30 D); the chair reaches them by dispatch (harmonia_row_tests).
     AddressRow { from_seat: "harmonia", verb: "call_librarian", to: LIBRARIAN_SID },
 ];
 
@@ -19353,7 +19356,7 @@ fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str) -> 
     let panes = app.state::<Panes>();
     let door = ring_door(panes.0.lock().unwrap().contains_key(dest), respawning(dest));
     if door == RingDoor::Refuse {
-        let out = "the librarian is not awake — nothing was delivered".to_string();
+        let out = "Harmonia (the lander) is not awake — nothing was delivered".to_string();
         chair_audit(app, format!("call_librarian {letter} REFUSED — {out}"));
         return out;
     }
@@ -19390,7 +19393,7 @@ fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str) -> 
             if !retire_after_ring(app, letter, text) {
                 cut_at_handback_after_ring(app, letter, text);
             }
-            ring_reply("the librarian", receipt)
+            ring_reply("Harmonia", receipt)
         }
         Err(e) => {
             chair_audit(app, format!("call_librarian {letter} -> LIB FAILED: {e}"));
@@ -25516,7 +25519,8 @@ mod address_table_tests {
     /// (third_place_return_tests). Every row still leads to one of the two fixed seats.
     #[test]
     fn the_two_rows_lead_to_the_two_fixed_seats() {
-        assert_eq!(address_row("committee", "call_librarian"), Some(LIBRARIAN_SID));
+        // AMENDED (his flow, 18:30 D, by name): a builder's hand-back leads to Harmonia, the lander, not past it to the librarian
+        assert_eq!(address_row("committee", "call_librarian"), Some(HARMONIA_SID));
         assert_eq!(address_row("librarian", "call_chair"), Some(MAIN_SID));
         assert_eq!(address_row("third_place", "call_librarian"), Some(LIBRARIAN_SID));
         // AMENDED L307 (O), by name: the fourth row is the panes' call_chair (his 06:49 workchain), with its own tests
@@ -25530,7 +25534,8 @@ mod address_table_tests {
         // are now two call_chair holders, so the check moves from "one holder" to "one UNLETTERED audit row": the pane's row names its
         // letter (`call_chair <letter> -> Main`), which the chip's `^call_chair -> Main \[` does not match (`workchain_row_tests`).
         assert_eq!(ADDRESS_TABLE.iter().filter(|r| r.verb == "call_chair" && r.from_seat == "librarian").count(), 1, "one librarian row");
-        assert!(ADDRESS_TABLE.iter().all(|r| r.to == LIBRARIAN_SID || r.to == MAIN_SID));
+        // AMENDED (his flow, 18:30 D, by name): the builders' row leads to Harmonia, the third fixed seat a row may reach
+        assert!(ADDRESS_TABLE.iter().all(|r| r.to == LIBRARIAN_SID || r.to == MAIN_SID || r.to == HARMONIA_SID));
     }
 
     /// THE MUTATION, in the only form a const table admits: the executor's destination IS the
@@ -25570,6 +25575,17 @@ mod harmonia_row_tests {
         let src = fs::read_to_string(file).expect("read own source").replace("\r\n", "\n");
         let f = src.split(head).nth(1).unwrap_or_else(|| panic!("{head} moved — re-point this test")).to_string();
         f.split("\n}\n").next().unwrap_or(&f).to_string()
+    }
+
+    /// His flow, 2026-12-14 18:30 D: lib -> orch -> builders -> Harmonia -> lib. A builder's hand-back reaches the lander and never
+    /// the librarian: no committee row leads to the librarian, and the one that leads to Harmonia is the panes' hand-back verb.
+    #[test]
+    fn a_builders_hand_back_reaches_harmonia_and_never_the_librarian() {
+        assert_eq!(address_row("committee", "call_librarian"), Some(HARMONIA_SID));
+        assert!(!ADDRESS_TABLE.iter().any(|r| r.from_seat == "committee" && r.to == LIBRARIAN_SID), "a builder can still reach the librarian past the lander");
+        let exec = body("src/main.rs", "fn pane_call_librarian_exec(");
+        assert!(exec.contains("address_row(\"committee\", \"call_librarian\")"), "the pane executor no longer takes its destination from the table");
+        assert!(exec.contains("Harmonia (the lander) is not awake"), "a refusal names the wrong seat");
     }
 
     #[test]
@@ -25716,7 +25732,8 @@ mod workchain_row_tests {
     /// Row 4: call_librarian from a pane is unchanged: its row, its gate and its executor.
     #[test]
     fn call_librarian_from_a_pane_is_unchanged() {
-        assert_eq!(address_row("committee", "call_librarian"), Some(LIBRARIAN_SID));
+        // AMENDED (his flow, 18:30 D): the gate and executor are unchanged; the row now leads to Harmonia
+        assert_eq!(address_row("committee", "call_librarian"), Some(HARMONIA_SID));
         let gate = body("src/mcp.rs", "async fn call_librarian(", "\n    }\n");
         assert!(gate.contains("if !self.auth_address(\"call_librarian\") {"));
         assert!(gate.contains("ChairCmd::CallLibrarian { from: self.identity.clone(), text, reply: tx }"));

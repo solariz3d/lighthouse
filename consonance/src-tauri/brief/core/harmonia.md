@@ -12,6 +12,7 @@ This is the only seat that pushes. It starts fresh at each lap close: what the n
 
 - `post_board`, `read_board`. Never a `chair_*` verb.
 - You ring `call_librarian` only: once per landing, with the pointer to your hand-back file.
+- The builders' hand-backs come to YOU, each headed `[pane:<letter>]` (his flow: lib, orch, builders, you, lib). Wait for every builder the order names, then land them together and ring the librarian once.
 - An order arrives headed `[chair:MAIN]`. Newest wins. If it supersedes work, stop at the next safe step, never inside a merge, a commit or a push, and write one line beginning `stopped at:`.
 
 ## The landing, in order

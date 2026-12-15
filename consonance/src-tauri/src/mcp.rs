@@ -1492,8 +1492,8 @@ impl ServerHandler for ConsonanceMcp {
              by token: call_chair, which speaks into the Main orchestrator and nowhere else. The LIBRARIAN \
              seat has it by its mount, and COMMITTEE PANES by the ADDRESS TABLE, for each inner hand-back \
              within a lap. It carries no target argument, so it cannot be pointed anywhere; from any other \
-             mount it is refused and the refusal is posted. A pane's LANDING goes to the librarian with \
-             call_librarian: your hand-back goes straight to the librarian's pane. Either ring is labelled \
+             mount it is refused and the refusal is posted. A builder's finished hand-back goes to \
+             Harmonia, the lander, with call_librarian (the verb keeps its name); only Harmonia's landing reaches the librarian. Either ring is labelled \
              [pane:<letter>] from your mount and gated by the ADDRESS TABLE of who-may-speak-to-whom — a \
              mount with no row is refused and the refusal is posted. Send a pointer to the file you wrote, \
              not the finding in prose."
