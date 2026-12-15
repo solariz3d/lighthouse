@@ -76,15 +76,65 @@ pub fn on_spawn(data: &Path, home: &Path, encoded_cwd: &str, sid: &str, stamp: &
     }
 }
 
-/// LAP CLOSE, read from the lap ledger: the newest lap with a `stage: chain, chain: filed` row stamped after `since_ms`. Harmonia
-/// retires on it; no ring path is involved.
-pub fn filed_after(rows: &[serde_json::Value], since_ms: u64) -> Option<String> {
-    rows.iter()
-        .filter(|r| r.get("stage").and_then(|v| v.as_str()) == Some("chain") && r.get("chain").and_then(|v| v.as_str()) == Some("filed"))
-        .filter_map(|r| Some((r.get("at")?.as_u64()?, r.get("lap")?.as_str()?.to_string())))
+/// L374: how old a filed row must be before it is read as a lap close. Filing one lap is part of opening the next: the chair's
+/// D717 `filed` row (23:19:38.491Z) and D718's `open` row (23:19:39.260Z) are 769 ms apart in lap.jsonl, and the watches poll every
+/// 5 s, so a tick could fall between them. A minute is far past that gap, and only delays a real lap close by a minute.
+pub const LAP_CLOSE_SETTLE_MS: u64 = 60_000;
+
+fn is_filed(r: &serde_json::Value) -> bool {
+    r.get("stage").and_then(|v| v.as_str()) == Some("chain") && r.get("chain").and_then(|v| v.as_str()) == Some("filed")
+}
+
+/// A lap's end: filed, or voided (`stage: void` or `chain: void`, as baton-wake.js reads it).
+fn is_closed(r: &serde_json::Value) -> bool {
+    is_filed(r) || r.get("stage").and_then(|v| v.as_str()) == Some("void") || r.get("chain").and_then(|v| v.as_str()) == Some("void")
+}
+
+fn is_open(r: &serde_json::Value) -> bool {
+    matches!(r.get("stage").and_then(|v| v.as_str()), Some("open") | Some("opened"))
+}
+
+fn lap_of(r: &serde_json::Value) -> Option<&str> {
+    r.get("lap").and_then(|v| v.as_str())
+}
+
+/// LAP CLOSE, read from the lap ledger: the newest lap with a `stage: chain, chain: filed` row stamped after `since_ms`, settled
+/// (`LAP_CLOSE_SETTLE_MS` old at `now_ms`), with NO OTHER LAP OPEN behind it. Harmonia, the chair and the librarian retire on it;
+/// no ring path is involved.
+///
+/// L374 (his 17:2x: "you broke all the seats"): filing D717 opened D718, and the watch retired all three fixed seats mid-lap. A
+/// lap still open behind the filed one is one opened after the filed lap itself opened (an older, abandoned lap does not count, or
+/// it would hold every seat forever) and not filed or voided since. While one is open, the seat is working in it: no lap close.
+pub fn filed_after(rows: &[serde_json::Value], since_ms: u64, now_ms: u64) -> Option<String> {
+    let (filed_at, lap) = rows
+        .iter()
+        .filter(|r| is_filed(r))
+        .filter_map(|r| Some((r.get("at")?.as_u64()?, lap_of(r)?.to_string())))
         .filter(|(at, _)| *at > since_ms)
-        .max_by_key(|(at, _)| *at)
-        .map(|(_, lap)| lap)
+        .max_by_key(|(at, _)| *at)?;
+    if now_ms < filed_at.saturating_add(LAP_CLOSE_SETTLE_MS) {
+        return None;
+    }
+    // one pass (lap.jsonl is ~19,000 rows and three watches read it every 5 s): each lap's first open, and the laps that ended
+    let mut first_open: HashMap<&str, u64> = HashMap::new();
+    let mut closed: std::collections::HashSet<&str> = std::collections::HashSet::new();
+    for r in rows {
+        let Some(l) = lap_of(r) else { continue };
+        if is_open(r) {
+            if let Some(at) = r.get("at").and_then(|v| v.as_u64()) {
+                first_open.entry(l).and_modify(|a| *a = (*a).min(at)).or_insert(at);
+            }
+        }
+        if is_closed(r) {
+            closed.insert(l);
+        }
+    }
+    let anchor = first_open.get(lap.as_str()).copied().unwrap_or(filed_at);
+    let later_open = first_open.iter().any(|(l, at)| *l != lap && *at > anchor && !closed.contains(l));
+    if later_open {
+        return None;
+    }
+    Some(lap)
 }
 
 #[cfg(test)]
@@ -185,10 +235,76 @@ mod tests {
     fn lap_close_is_a_filed_row_after_the_session_began() {
         let row = |lap: &str, chain: &str, at: u64| serde_json::json!({"lap": lap, "stage": "chain", "chain": chain, "at": at});
         let rows = vec![row("L367", "filed", 100), row("L368", "dispatched", 300), row("L368", "handbacks-in", 400)];
-        assert_eq!(filed_after(&rows, 200), None, "an earlier lap filed before Harmonia's session is not its lap close");
+        let now = 500 + LAP_CLOSE_SETTLE_MS;
+        assert_eq!(filed_after(&rows, 200, now), None, "an earlier lap filed before Harmonia's session is not its lap close");
         let mut rows = rows;
         rows.push(row("L368", "filed", 500));
-        assert_eq!(filed_after(&rows, 200).as_deref(), Some("L368"));
-        assert_eq!(filed_after(&rows, 500), None, "a filed row at the session start is already behind that session");
+        assert_eq!(filed_after(&rows, 200, now).as_deref(), Some("L368"));
+        assert_eq!(filed_after(&rows, 500, now), None, "a filed row at the session start is already behind that session");
+    }
+
+    fn lap_row(lap: &str, stage: &str, chain: Option<&str>, at: u64) -> serde_json::Value {
+        match chain {
+            Some(c) => serde_json::json!({"lap": lap, "stage": stage, "chain": c, "at": at}),
+            None => serde_json::json!({"lap": lap, "stage": stage, "at": at}),
+        }
+    }
+
+    /// L374 (1), red first: the 23:19Z break, from lap.jsonl's own rows. The chair filed D717 at 23:19:38.491 to open D718 at
+    /// 23:19:39.260, then opened D719. Every fixed seat was retired mid-lap. A filed lap with a later lap open behind it is not a
+    /// lap close.
+    #[test]
+    fn a_lap_filed_while_a_later_lap_is_open_closes_nothing() {
+        let rows = vec![
+            lap_row("D717", "open", None, 1_797_271_264_361),
+            lap_row("D717", "opened", None, 1_797_271_267_344),
+            lap_row("D717", "chain", Some("handbacks-in"), 1_797_284_645_107),
+            lap_row("D717", "chain", Some("filed"), 1_797_290_378_491),
+            lap_row("D718", "open", None, 1_797_290_379_260),
+            lap_row("D718", "opened", None, 1_797_290_383_524),
+            lap_row("D719", "open", None, 1_797_290_486_301),
+        ];
+        let since = 1_797_289_916_000; // the chair's session at the 17:11 launch
+        let late = 1_797_290_684_559; // Harmonia's retire, the last of the three
+        assert_eq!(filed_after(&rows, since, late), None, "D717 was filed while D718 and D719 were open");
+        assert_eq!(filed_after(&rows[..4], since, late).as_deref(), Some("D717"), "with nothing opened after it, D717 is a lap close");
+    }
+
+    /// The race inside one command: the filing and the next lap's open are 769 ms apart in the ledger, and the watch polls every
+    /// 5 s. A filed row younger than the settle time is not read yet, so the open that follows it is seen with it.
+    #[test]
+    fn a_filed_row_is_not_read_until_it_has_settled() {
+        let rows = vec![lap_row("D717", "open", None, 100), lap_row("D717", "chain", Some("filed"), 1_000)];
+        assert_eq!(filed_after(&rows, 0, 1_000 + LAP_CLOSE_SETTLE_MS - 1), None, "read inside the gap before the next lap's open row");
+        assert_eq!(filed_after(&rows, 0, 1_000 + LAP_CLOSE_SETTLE_MS).as_deref(), Some("D717"));
+    }
+
+    /// A lap opened BEFORE the filing but still unfiled (D718 and D719 out together, D718 filed first) holds the seat too; one
+    /// that was itself filed or voided does not.
+    #[test]
+    fn an_earlier_lap_still_open_holds_the_seat_and_a_closed_one_does_not() {
+        let now = 10_000 + LAP_CLOSE_SETTLE_MS;
+        let mut rows = vec![
+            lap_row("D718", "open", None, 100),
+            lap_row("D719", "open", None, 200),
+            lap_row("D718", "chain", Some("filed"), 10_000),
+        ];
+        assert_eq!(filed_after(&rows, 0, now), None, "D719 is still open behind D718's filing");
+        rows.insert(2, lap_row("D719", "void", None, 300));
+        assert_eq!(filed_after(&rows, 0, now).as_deref(), Some("D718"), "a voided lap is closed");
+        rows[2] = lap_row("D719", "chain", Some("filed"), 9_000);
+        assert_eq!(filed_after(&rows, 0, now).as_deref(), Some("D718"), "a filed lap is closed");
+    }
+
+    /// A lap opened long before the filed one (an old, never-filed lap) is not a later lap: only laps opened after the filed lap
+    /// itself opened hold the seat, or one abandoned lap would keep every seat from ever retiring.
+    #[test]
+    fn an_abandoned_lap_from_before_the_filed_one_does_not_hold_the_seat() {
+        let rows = vec![
+            lap_row("D600", "open", None, 50),
+            lap_row("D717", "open", None, 100),
+            lap_row("D717", "chain", Some("filed"), 1_000),
+        ];
+        assert_eq!(filed_after(&rows, 0, 1_000 + LAP_CLOSE_SETTLE_MS).as_deref(), Some("D717"));
     }
 }

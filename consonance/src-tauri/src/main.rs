@@ -957,7 +957,25 @@ fn clear_capture(pane: &str) {
 // A durable persistence-lifecycle trace (data_dir/persist.log), so a future "it came back
 // blank/errored" is diagnosable from the record — not reconstructed from file timestamps, which is
 // what burned us on 2026-07-11.
+/// L374 (4): a TEST never writes the live log. Six tests point the global dirs at the live data dir (`set_dirs(&get_state())`,
+/// under `DirsGuard`); a test running beside one of them that logs (the core fallback test logs main, third_place, librarian)
+/// wrote its rows into the live persist.log, where at 23:24:35Z they read as the fixed seats falling back. Same dir, either spelling.
+fn plog_skips(target: &Path, live: &Path) -> bool {
+    let norm = |p: &Path| p.to_string_lossy().replace('\\', "/").trim_end_matches('/').to_lowercase();
+    norm(target) == norm(live)
+}
+
 fn plog(msg: &str) {
+    // the live dir as the config names it, read raw (`get_state` can complain, and a complaint must not come back here); a
+    // config naming none leaves the test's own default dir alone
+    #[cfg(test)]
+    {
+        let raw = fs::read_to_string(config_path()).unwrap_or_default();
+        let live = serde_json::from_str::<serde_json::Value>(raw.trim_start_matches('\u{feff}')).map(|v| stringish(&v, "data_dir")).unwrap_or_default();
+        if !live.is_empty() && plog_skips(&data_dir(), Path::new(&live)) {
+            return;
+        }
+    }
     let ts = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
     if let Ok(mut f) = fs::OpenOptions::new().create(true).append(true).open(data_dir().join("persist.log")) {
         let _ = writeln!(f, "{ts} {msg}");
@@ -7804,7 +7822,15 @@ fn warm_resume_brief(pane: &str, cwd: &str) -> bool {
 /// Measured: a refusal exits inside the first second — `after_ms=0` on the first poll, 3/3, and
 /// that poll came after a 60 s boot wait. A second is several times the needed margin and is paid
 /// once per resumed pane at launch.
-const RESUME_CONFIRM: Duration = Duration::from_millis(1000);
+/// L374 (3): not under load. On 2026-12-14 a refusal took up to 1285 ms (`SLOWEST_RESUME_REFUSAL_MS`) and passed the 1000 ms
+/// window, so a dead pane was taken in as running. 3000 ms is over twice that; the cost is 2 s more per resumed pane.
+const RESUME_CONFIRM: Duration = Duration::from_millis(3000);
+
+/// L374 (3): the slowest `--resume` refusal measured on D (ms, an upper bound). At 23:20:28Z on 2026-12-14 the librarian's resume
+/// read "confirm held after=1002ms window=1000ms" (persist.log, second 1797290429) and its exit was recorded at 1797290429283 ms
+/// (board.jsonl, "pane EXITED -> 0c0c0c0b"), so it exited between 1002 and 1285 ms after the spawn: past the window. The retry's
+/// refusal took 902 ms (persist.log, "RESUME_REFUSED ... after=902ms").
+const SLOWEST_RESUME_REFUSAL_MS: u128 = 1285;
 
 /// **The refusal row, as a value rather than a format string buried in a match arm.**
 ///
@@ -11766,7 +11792,9 @@ fn spawn_third_place(
     board: State<Board>,
     roles: State<PaneRoles>,
 ) -> Result<SiblingInfo, String> {
-    if panes.0.lock().unwrap().contains_key(THIRD_PLACE_SID) {
+    // L374 (2): a dead child in the map is not awake (its exit recorded, nothing reopening it): the spawn takes the seat over
+    let in_map = panes.0.lock().unwrap().contains_key(THIRD_PLACE_SID);
+    if seat_awake(in_map, exit_gate_for(&app, THIRD_PLACE_SID)) {
         return Err("the Third Place is already open".into());
     }
     let mut intake = third_place_intake()
@@ -11836,7 +11864,9 @@ fn spawn_harmonia(
     board: State<Board>,
     roles: State<PaneRoles>,
 ) -> Result<SiblingInfo, String> {
-    if panes.0.lock().unwrap().contains_key(HARMONIA_SID) {
+    // L374 (2): a dead child in the map is not awake (its exit recorded, nothing reopening it): the spawn takes the seat over
+    let in_map = panes.0.lock().unwrap().contains_key(HARMONIA_SID);
+    if seat_awake(in_map, exit_gate_for(&app, HARMONIA_SID)) {
         return Err("Harmonia is already awake".into());
     }
     let intake = harmonia_intake().ok_or("brief/core/harmonia.md is missing or empty -- refusing to open Harmonia with no brief")?;
@@ -12000,7 +12030,7 @@ fn start_fixed_seat_lap_close_watch(app: AppHandle, sid: &'static str) {
         }
         let Ok(text) = fs::read_to_string(data_dir().join("lap.jsonl")) else { continue };
         let rows: Vec<serde_json::Value> = text.lines().filter(|l| !l.trim().is_empty()).filter_map(|l| serde_json::from_str(l).ok()).collect();
-        let filed = retire::filed_after(&rows, fixed_seat_since(sid));
+        let filed = retire::filed_after(&rows, fixed_seat_since(sid), SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0));
         let ready = pane_state(&app.state::<PaneEmus>(), sid).0 == PaneGate::Ready;
         let inbox = app.state::<Inbox>().depth(sid);
         let leaving = LEAVE_PHASE.load(Ordering::SeqCst) != LEAVE_IDLE;
@@ -12089,7 +12119,7 @@ fn start_harmonia_lap_close_watch(app: AppHandle) {
         }
         let Ok(text) = fs::read_to_string(data_dir().join("lap.jsonl")) else { continue };
         let rows: Vec<serde_json::Value> = text.lines().filter(|l| !l.trim().is_empty()).filter_map(|l| serde_json::from_str(l).ok()).collect();
-        let Some(lap) = retire::filed_after(&rows, HARMONIA_SINCE.load(Ordering::SeqCst)) else { continue };
+        let Some(lap) = retire::filed_after(&rows, HARMONIA_SINCE.load(Ordering::SeqCst), SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0)) else { continue };
         let _ = retire::mark(&data_dir(), HARMONIA_SID, &format!("lap close: {lap} filed"));
         if pane_state(&app.state::<PaneEmus>(), HARMONIA_SID).0 != PaneGate::Ready {
             continue; // the marker stands; Harmonia is retired at the first idle tick, or at its next spawn
@@ -12139,7 +12169,9 @@ fn spawn_librarian(
     roles: State<PaneRoles>,
     names: State<PaneNames>,
 ) -> Result<SiblingInfo, String> {
-    if panes.0.lock().unwrap().contains_key(LIBRARIAN_SID) {
+    // L374 (2): a dead child in the map is not awake (its exit recorded, nothing reopening it): the spawn takes the seat over
+    let in_map = panes.0.lock().unwrap().contains_key(LIBRARIAN_SID);
+    if seat_awake(in_map, exit_gate_for(&app, LIBRARIAN_SID)) {
         return Err("the Librarian is already awake".into());
     }
     let mut intake = librarian_intake()
@@ -12206,7 +12238,9 @@ fn spawn_main(
     roles: State<PaneRoles>,
     names: State<PaneNames>,
 ) -> Result<SiblingInfo, String> {
-    if panes.0.lock().unwrap().contains_key(MAIN_SID) {
+    // L374 (2): a dead child in the map is not awake (its exit recorded, nothing reopening it): the spawn takes the seat over
+    let in_map = panes.0.lock().unwrap().contains_key(MAIN_SID);
+    if seat_awake(in_map, exit_gate_for(&app, MAIN_SID)) {
         return Err("the Main instance is already awake".into());
     }
     let cwd = main_cwd();
@@ -13240,6 +13274,12 @@ fn reopen_resumes(pane: &str, cwd: &str) -> bool {
     pane_jsonl(pane, cwd).exists()
 }
 
+/// L374 (2): is a fixed seat awake, for its spawn command? A child in the map is awake unless the exit gate refuses for it (its exit
+/// is recorded under the pid the map holds and nothing is reopening it): a dead child does not answer "already awake".
+fn seat_awake(in_map: bool, gate: pane_exit::ExitGate) -> bool {
+    in_map && !matches!(gate, pane_exit::ExitGate::Refuse(_))
+}
+
 // crash-recovery: relaunch a dead pane against the SAME session via --resume (same
 // transcript continues, so the still-running tailer keeps catching turns) — or fresh on the same id when there is no transcript.
 #[tauri::command]
@@ -13393,7 +13433,8 @@ fn on_pane_exit(app: &AppHandle, pane: &str, pid: Option<u32>, code: Option<u32>
             insert_pane(&app.state::<Panes>(), pane.to_string(), session);
             new_session_for(pane);
             harvest_guard::recover(reopening().lock()).remove(pane);
-            chair_audit(app, format!("pane REOPENED -> {who}: resumed the same session, once, automatically"));
+            let how = if resume { "resumed the same session" } else { "no transcript to resume, so started fresh on the same id" };
+            chair_audit(app, format!("pane REOPENED -> {who}: {how}, once, automatically"));
             let _ = app.emit("pane-reopened", pane);
         }
         Err(e) => {
@@ -20258,7 +20299,7 @@ const LEAVE_PUBLISH_TIMEOUT: Duration = Duration::from_secs(900);
 const SEAT_TEARDOWN_POLLS: u32 = 50;
 const SEAT_TEARDOWN_POLL: Duration = Duration::from_millis(100);
 /// §2.9 B2-1: how long the close waits for spawns already in flight to land in Panes before it drains — 100 checks,
-/// 100 ms apart, 10 s: RESUME_CONFIRM's 1 s, which a healthy resume sits in, plus margin for the spawn around it. A count
+/// 100 ms apart, 10 s: RESUME_CONFIRM's 3 s (1 s before L374), which a healthy resume sits in, plus margin for the spawn around it. A count
 /// above zero at the bound is NOT DONE, naming the count; the save still runs.
 const SPAWN_FLIGHT_POLLS: u32 = 100;
 const SPAWN_FLIGHT_POLL: Duration = Duration::from_millis(100);
@@ -32154,6 +32195,9 @@ mod retire_wiring_tests {
     }
 
     /// Crash: `--resume`. The crash path never reads or writes a marker, and still asks for the same session back.
+    /// AMENDED L374 (pane P): the two pins on a constant `true` are gone, because the rule changed: a reopen resumes when the
+    /// transcript is on disk and starts fresh when it is not (after a retire it is in the attic, and `--resume` is refused). The
+    /// crash case keeps its transcript, so it still resumes; `l374_seat_close_tests` pins the decision and proves it on files.
     #[test]
     fn a_crash_still_resumes_and_never_touches_the_marker() {
         let s = src();
@@ -32425,10 +32469,12 @@ mod l370_fixed_seat_retire_tests {
     }
 
     /// The watch reads the switch, the ledger against the seat's own start, its idle stamp, its inbox and the Leave, through the tick.
+    /// AMENDED L374 (pane P): `filed_after` now also takes the time now, because a filed row is read only once it has settled
+    /// (`retire::LAP_CLOSE_SETTLE_MS`); the pin names the two arguments it had and the clock it gained.
     #[test]
     fn the_watch_decides_by_the_tick_on_the_ledger_and_the_seat() {
         let b = body(&src(), "fn start_fixed_seat_lap_close_watch(");
-        for want in ["retire::enabled(", "retire::filed_after(&rows, fixed_seat_since(sid))", "PaneGate::Ready", "Inbox>().depth(sid)", "LEAVE_PHASE.load(", "lap_close_tick(", "retire::mark(", "fixed_seat_respawn_fresh(&app, sid)", "chair_audit("] {
+        for want in ["retire::enabled(", "retire::filed_after(&rows, fixed_seat_since(sid), SystemTime::now()","PaneGate::Ready", "Inbox>().depth(sid)", "LEAVE_PHASE.load(", "lap_close_tick(", "retire::mark(", "fixed_seat_respawn_fresh(&app, sid)", "chair_audit("] {
             assert!(b.contains(want), "{want}");
         }
     }
@@ -32577,4 +32623,85 @@ mod l370_fixed_seat_retire_tests {
             "it holds exactly what the door holds, in the inbox"
         );
     }
+}
+
+/// L374 (pane P): the lap-close retire, the dead seat's spawn, the resume window and the core fallback rows. The reopen's resume
+/// and the dimmed pane are main's (72ee3427e) and are pinned in `retire_wiring_tests` (rebased at L378).
+/// (packet exo_memory/loop/D720/P.md). Each was seen red at the branch's first commit, against stubs with today's behaviour.
+#[cfg(test)]
+mod l374_seat_close_tests {
+    use super::*;
+
+    fn src() -> String {
+        fs::read_to_string("src/main.rs").expect("read main.rs").replace("\r\n", "\n")
+    }
+    fn body(s: &str, head: &str) -> String {
+        let f = s.split(head).nth(1).unwrap_or_else(|| panic!("{head} moved — re-point this test"));
+        f.split("\n}\n").next().unwrap_or(f).to_string()
+    }
+
+    /// (2) A dead child in the map (its exit recorded under the pid the map holds, nothing reopening it) is not awake, so the seat's
+    /// own spawn command takes the seat over instead of answering "already awake"; a live child, or one being reopened, is awake.
+    #[test]
+    fn a_dead_child_does_not_answer_already_awake() {
+        let exit = pane_exit::PaneExit { pid: Some(7), code: Some(1), at_ms: 1 };
+        assert!(!seat_awake(true, pane_exit::ExitGate::Refuse(exit)), "the 23:20Z librarian: dead in the map, still 'already awake'");
+        assert!(seat_awake(true, pane_exit::ExitGate::Open));
+        assert!(seat_awake(true, pane_exit::ExitGate::AwaitReopen), "its one automatic reopen is running");
+        assert!(!seat_awake(false, pane_exit::ExitGate::Open));
+    }
+
+    /// (2) Every fixed seat's spawn asks `seat_awake` with the exit gate, not `contains_key` alone.
+    #[test]
+    fn every_fixed_seat_spawn_asks_whether_its_child_is_alive() {
+        let s = src();
+        for (f, sid, says) in [
+            ("fn spawn_librarian(", "LIBRARIAN_SID", "the Librarian is already awake"),
+            ("fn spawn_main(", "MAIN_SID", "the Main instance is already awake"),
+            ("fn spawn_harmonia(", "HARMONIA_SID", "Harmonia is already awake"),
+            ("fn spawn_third_place(", "THIRD_PLACE_SID", "the Third Place is already open"),
+        ] {
+            let b = body(&s, f);
+            let ask = format!("seat_awake(in_map, exit_gate_for(&app, {sid}))");
+            let at = b.find(&ask).unwrap_or_else(|| panic!("{f}: no {ask}"));
+            assert!(at < b.find(says).unwrap_or_else(|| panic!("{f}: no {says:?}")), "{f}: asked after it answered");
+        }
+    }
+
+    /// (3) The window covers the slowest refusal measured, with the margin the window was first written with ("several times").
+    #[test]
+    fn the_resume_window_covers_the_slowest_refusal_seen_twice_over() {
+        assert!(
+            RESUME_CONFIRM.as_millis() >= 2 * SLOWEST_RESUME_REFUSAL_MS,
+            "a {} ms window passed a resume the vendor refused up to {} ms in (23:20:28Z): a dead pane read as running",
+            RESUME_CONFIRM.as_millis(),
+            SLOWEST_RESUME_REFUSAL_MS
+        );
+    }
+
+    /// (4) A test's log row is not written into the live data dir, however the path is spelled; any other dir is written.
+    #[test]
+    fn a_test_never_logs_into_the_live_data_dir() {
+        // built under the temp dir, so no machine's own path is written into the test (portable-paths)
+        let root = std::env::temp_dir().join("Consonance");
+        let live_buf = root.join("data");
+        let live = live_buf.as_path();
+        let shown = live.to_string_lossy().to_string();
+        assert!(plog_skips(live, live));
+        assert!(plog_skips(Path::new(&format!("{}/", shown.replace('\\', "/"))), live), "the same dir, slashes and a trailing one");
+        assert!(plog_skips(Path::new(&shown.to_uppercase()), live), "Windows paths are case-blind");
+        assert!(!plog_skips(&std::env::temp_dir().join("consonance-test-data"), live));
+        assert!(!plog_skips(&root.join("data2"), live), "a sibling dir is not the live one");
+    }
+
+    /// (4) `plog` asks it, under test only, against the data dir the live config names.
+    #[test]
+    fn plog_checks_the_live_dir_under_test_only() {
+        let b = body(&src(), "fn plog(msg: &str) {");
+        let at = b.find("#[cfg(test)]").expect("plog has no test-only guard");
+        assert!(b[at..].contains("if !live.is_empty() && plog_skips(&data_dir(), Path::new(&live)) {
+            return;"), "the guard does not return on the live dir");
+        assert!(at < b.find(".open(data_dir().join(\"persist.log\"))").unwrap(), "the guard comes after the write");
+    }
+
 }
