@@ -82,6 +82,15 @@ fn refused_address_row(who: &str, text: &str) -> String {
     refused_row_labelled("call_librarian REFUSED (no address row)", who, text)
 }
 
+/// L383 (O): what a committee pane is told when it rings on either old verb (its rows are out of `ADDRESS_TABLE`). One sentence, so
+/// the gate's reply, the board row and the actuator's fail-closed refusal (main.rs) all say the same thing.
+pub const USE_HAND_ON: &str = "use hand_on: your lap's graph carries your hand-back";
+
+/// The board row for that refusal, KEEPING the pointer as D077/D078's rows do: the attempt was a hand-back, and it is not delivered.
+fn retired_ring_row(verb: &str, who: &str, text: &str) -> String {
+    refused_row_labelled(&format!("{verb} REFUSED ({USE_HAND_ON})"), who, text)
+}
+
 fn refused_row_labelled(label: &str, who: &str, text: &str) -> String {
     let flat = text.trim().replace("\r\n", "\n").replace('\n', " | ");
     let n = flat.chars().count();
@@ -329,6 +338,9 @@ pub enum ChairCmd {
     /// L370 piece 2 (O): a COMMITTEE PANE handing on a finished graph node (`graph::hand_on_exec`). The destination is the REGISTERED
     /// GRAPH's, never carried here and never the ADDRESS_TABLE's (C's amendment (b)); `from` is the mount letter, `handback` the path.
     HandOn { from: Option<String>, handback: String, reply: tokio::sync::oneshot::Sender<String> },
+    /// L383 (O): ROOT DELIVERY, sent by `register_graph` once a registration succeeded (`graph::deliver_roots_exec`). The app delivers
+    /// each ROOT node's packet of the lap's newest registered graph through hand_on's own doors, once per (lap, node, digest).
+    RootDeliver { lap: String, reply: tokio::sync::oneshot::Sender<String> },
 }
 
 #[derive(Clone)]
@@ -754,7 +766,7 @@ impl ConsonanceMcp {
         });
     }
 
-    #[tool(description = "RING THE CHAIR (mount-gated: the librarian seat, and committee panes by the address table): deliver a message into the MAIN ORCHESTRATOR's pane — the one seat this verb can reach. There is no target argument: it addresses Main or nothing. The librarian uses it to hand back a finished map or plan. A committee pane uses it for each inner hand-back within a lap (his workchain, 2026-12-06: loops ring the chair; a FINISHED hand-back goes to Harmonia, the lander, with call_librarian, and only Harmonia's landing reaches the librarian): send a POINTER to the file you wrote, never the finding in prose. Every use and every refusal is audited to the board, and the system marks the message \"[librarian:LIB]\" or \"[pane:<letter>]\" from your mount, so the orchestrator is never unsure who is speaking.")]
+    #[tool(description = "RING THE CHAIR (mount-gated: the librarian seat only): deliver a message into the MAIN ORCHESTRATOR's pane — the one seat this verb can reach. There is no target argument: it addresses Main or nothing. The librarian uses it to hand back a finished map or plan, which is how a lap opens: send a POINTER to the file you wrote, never the finding in prose. A committee pane does not ring the chair: use hand_on, and your lap's graph carries your hand-back (a red edge reaches the chair by the graph's own door). A committee pane calling this is refused, and told so. Every use and every refusal is audited to the board, and the system marks the message \"[librarian:LIB]\" from your mount, so the orchestrator is never unsure who is speaking.")]
     async fn call_chair(
         &self,
         Parameters(CallChairArgs { text }): Parameters<CallChairArgs>,
@@ -764,6 +776,10 @@ impl ConsonanceMcp {
         let pane = self.seat() != "librarian";
         if pane {
             if !self.auth_address("call_chair") {
+                // L383 (O): a committee pane's row is out; it is told its one way back, and its pointer is kept on the board.
+                if self.seat() == "committee" {
+                    return Ok(self.refuse_retired_ring("call_chair", &text));
+                }
                 return Ok(CallToolResult::success(vec![Content::text(
                     "refused: no address row from this mount's seat to the chair (the attempt was posted to the board)",
                 )]));
@@ -828,6 +844,21 @@ impl ConsonanceMcp {
     /// `call_chair` is deliberately NOT routed through this yet (the leg-2 order, 08-25: beside,
     /// never a refactor first); its row exists in the table so the topology is complete in one
     /// place, and a main.rs test pins the row to the live verb's code path.
+    /// L383 (O): the refusal of a committee pane's old ring (call_chair or call_librarian), whose rows are out of the table. Posted on
+    /// EVERY refusal with its pointer kept (not through the one-a-minute throttle `auth_address` uses for its own row), and the pane is
+    /// told `USE_HAND_ON`.
+    fn refuse_retired_ring(&self, verb: &str, text: &str) -> CallToolResult {
+        let who = self.identity.clone().unwrap_or_else(|| "unattributed".to_string());
+        board_push(&self.board, BoardEntry {
+            pane: "chair".to_string(),
+            role: "committee".to_string(),
+            text: retired_ring_row(verb, &who, text),
+            ts: now_ms(),
+            ts_source: crate::TsSource::Push,
+        });
+        CallToolResult::success(vec![Content::text(format!("refused: {USE_HAND_ON} (the attempt was posted to the board)"))])
+    }
+
     fn auth_address(&self, verb: &str) -> bool {
         let seat = self.seat();
         let ok = crate::address_row(&seat, verb).is_some();
@@ -998,11 +1029,15 @@ impl ConsonanceMcp {
         false
     }
 
-    #[tool(description = "PANE VERB (mount-gated by the address table, committee panes only): deliver your finished HAND-BACK into HARMONIA's pane, the lander's (the verb keeps its name; only Harmonia's landing reaches the librarian). There is no target argument: the address table picks the seat, and the ring reaches it or nothing. Send a POINTER to the file you wrote (path, sha), never the finding in prose — the lander reads at source, and this edge exists so the orchestrator no longer re-characterises findings on the way (2026-09-01: a relayed \"VOID\" was NOT-RUN at the cell). Every use and every refusal is audited to the board, and the system marks the message \"[pane:<letter>]\" from your mount, so the lander is never unsure who is speaking. The orchestrator, the librarian and human-driven panes have no row for this verb and are refused. Then say so on the board as before.")]
+    #[tool(description = "RING THE LIBRARIAN (mount-gated by the address table: Harmonia, the lander, and the Third Place): deliver a POINTER to the file you wrote (path, sha) into the LIBRARIAN's pane, never the finding in prose. Harmonia rings it with a finished landing; the Third Place with what a sitting ended on. There is no target argument: the address table picks the seat, and the ring reaches it or nothing. A committee pane does not ring with this: use hand_on, and your lap's graph carries your hand-back to Harmonia (the app rings the lander once the last sink is green). A committee pane calling this is refused, and told so; the orchestrator, the librarian and human-driven panes have no row and are refused. Every use and every refusal is audited to the board, and the system marks the message from your mount, so the librarian is never unsure who is speaking.")]
     async fn call_librarian(
         &self,
         Parameters(CallLibrarianArgs { text }): Parameters<CallLibrarianArgs>,
     ) -> Result<CallToolResult, McpError> {
+        // L383 (O): a committee pane's row is out; it is told its one way back, and its pointer is kept on the board.
+        if self.seat() == "committee" && !self.auth_address("call_librarian") {
+            return Ok(self.refuse_retired_ring("call_librarian", &text));
+        }
         if !self.auth_address("call_librarian") {
             // THE POINTER IS KEPT HERE TOO (D078), for the reason and on the terms of the out-of-turn branch below: every
             // refusal, bounded, not through the one-a-minute throttle `auth_address` uses for its own row.
@@ -1309,10 +1344,20 @@ impl ConsonanceMcp {
         if !self.auth_chair(&token, "register_graph") {
             return Ok(CallToolResult::success(vec![Content::text("refused: bad chair token (the attempt was posted to the board)")]));
         }
+        let lap = crate::graph_register::lap_of_graph_path(&path).map(|(_, lap)| lap);
         let out = tokio::task::spawn_blocking(move || crate::graph_register::register_graph_here(&path, now_ms()))
             .await
             .unwrap_or_else(|e| Err(format!("the registration could not run ({e})")));
-        Ok(CallToolResult::success(vec![Content::text(self.graph_audit(out))]))
+        let registered = out.is_ok();
+        let mut said = self.graph_audit(out);
+        // L383 (O): ROOT DELIVERY. Once registered, the app delivers each
+        // root's packet (`[graph:<lap> →<node>]`), once per (lap, node, digest). Each delivery posts its own board row.
+        if let (true, Ok(lap)) = (registered, lap) {
+            let (tx, rx) = tokio::sync::oneshot::channel();
+            let roots = self.send_chair(ChairCmd::RootDeliver { lap, reply: tx }, rx).await;
+            said = format!("{said}\n{roots}");
+        }
+        Ok(CallToolResult::success(vec![Content::text(said)]))
     }
 
     #[tool(description = "Raise your hand to the committee chair: signal that another instance's thread is novel / wrong / interesting and you want to engage. This NEVER acts — it only enqueues a request the human chair decides on. ONE EXCEPTION, gated by the MOUNT and not by anything you can pass: a pull raised from the LIBRARIAN's seat AT THE ORCHESTRATOR delivers without a click, because that is the librarian's return leg and not a hand raised for attention (the `from` field is yours to compose and buys nothing). A librarian pull at any other target, and every pull from every other seat, still waits for the human — that is the design, and the human deciding it is the point.")]
@@ -1490,10 +1535,12 @@ impl ServerHandler for ConsonanceMcp {
              The chair_* verbs are token-gated to the Main orchestrator and audited to the board — committee \
              members use raise_pull, never chair verbs. One exception, and it is gated by MOUNT rather than \
              by token: call_chair, which speaks into the Main orchestrator and nowhere else. The LIBRARIAN \
-             seat has it by its mount, and COMMITTEE PANES by the ADDRESS TABLE, for each inner hand-back \
-             within a lap. It carries no target argument, so it cannot be pointed anywhere; from any other \
-             mount it is refused and the refusal is posted. A builder's finished hand-back goes to \
-             Harmonia, the lander, with call_librarian (the verb keeps its name); only Harmonia's landing reaches the librarian. Either ring is labelled \
+             seat has it by its mount. It carries no target argument, so it cannot be pointed anywhere; from \
+             any other mount it is refused and the refusal is posted. A COMMITTEE PANE rings neither the chair \
+             nor the lander: it hands back with hand_on, and the lap's registered graph carries the hand-back \
+             (the next pane's packet, MAIN on a red, Harmonia once the last sink is green); a pane's call_chair \
+             or call_librarian is refused, told to use hand_on, and posted. call_librarian is Harmonia's and \
+             the Third Place's (only Harmonia's landing reaches the librarian), labelled \
              [pane:<letter>] from your mount and gated by the ADDRESS TABLE of who-may-speak-to-whom — a \
              mount with no row is refused and the refusal is posted. Send a pointer to the file you wrote, \
              not the finding in prose."
@@ -5327,5 +5374,80 @@ mod register_graph_tests {
         assert_eq!(b[0], "graph|register_graph: L370 ok");
         assert_eq!(b[1], "graph|register_graph REFUSED: lap L370 is filed, not open");
         assert!(b[2].starts_with("graph|register_graph REFUSED") && !b[2].contains("consonance/private"), "{}", b[2]);
+    }
+}
+
+// L383 (O): THE OLD LOOP OUT. A committee pane's two old rings (call_chair to MAIN, row 4; call_librarian to Harmonia, row 2) are out
+// of the address table; its hand-back goes by `hand_on`, through the lap's registered graph. Driven through the verbs themselves: the
+// pane is refused, the refusal tells it the one way back, and the attempt is on the board with its pointer kept.
+#[cfg(test)]
+mod retired_ring_tests {
+    use super::*;
+
+    fn server(identity: Option<&str>) -> ConsonanceMcp {
+        let (p, _) = tokio::sync::mpsc::unbounded_channel();
+        let (c, _) = tokio::sync::mpsc::unbounded_channel();
+        ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), identity.map(|s| s.to_string()),
+            Arc::new(std::sync::atomic::AtomicBool::new(false)))
+    }
+    fn text_of(r: CallToolResult) -> String {
+        r.content.iter().filter_map(|c| c.as_text().map(|t| t.text.clone())).collect::<Vec<_>>().join("\n")
+    }
+    fn board_texts(s: &ConsonanceMcp) -> Vec<String> {
+        s.board.lock().unwrap().iter().map(|e| e.text.clone()).collect()
+    }
+    fn rt() -> tokio::runtime::Runtime {
+        tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap()
+    }
+    const RING: &str = "exo_memory/handback/p-x-O_2026-12-15.md\nNEXT: Harmonia lands it";
+    const HAND_ON: &str = "use hand_on: your lap's graph carries your hand-back";
+
+    #[test]
+    fn a_committee_pane_s_call_chair_is_refused_and_told_to_use_hand_on() {
+        let s = server(None);
+        assert_eq!(s.seat(), "committee", "control: an unlettered mount is a committee seat");
+        let out = text_of(rt().block_on(s.call_chair(Parameters(CallChairArgs { text: RING.into() }))).unwrap());
+        assert!(out.starts_with("refused: ") && out.contains(HAND_ON), "{out}");
+    }
+
+    #[test]
+    fn a_committee_pane_s_call_chair_refusal_is_posted_with_its_pointer() {
+        let s = server(None);
+        let _ = rt().block_on(s.call_chair(Parameters(CallChairArgs { text: RING.into() })));
+        let b = board_texts(&s);
+        assert!(b.iter().any(|t| t.starts_with("call_chair REFUSED") && t.contains(HAND_ON) && t.contains("p-x-O_2026-12-15.md")), "{b:?}");
+    }
+
+    #[test]
+    fn a_committee_pane_s_call_librarian_is_refused_and_told_to_use_hand_on() {
+        let s = server(None);
+        let out = text_of(rt().block_on(s.call_librarian(Parameters(CallLibrarianArgs { text: RING.into() }))).unwrap());
+        assert!(out.starts_with("refused: ") && out.contains(HAND_ON), "{out}");
+    }
+
+    #[test]
+    fn a_committee_pane_s_call_librarian_refusal_is_posted_with_its_pointer() {
+        let s = server(None);
+        let _ = rt().block_on(s.call_librarian(Parameters(CallLibrarianArgs { text: RING.into() })));
+        let b = board_texts(&s);
+        assert!(b.iter().any(|t| t.starts_with("call_librarian REFUSED") && t.contains(HAND_ON) && t.contains("p-x-O_2026-12-15.md")), "{b:?}");
+    }
+
+    /// The two verbs' descriptions no longer offer a committee pane a ring: each names hand_on as its way back.
+    #[test]
+    fn the_verbs_descriptions_send_a_pane_to_hand_on() {
+        let tools = server(None).tool_router.list_all();
+        for verb in ["call_chair", "call_librarian"] {
+            let t = tools.iter().find(|t| t.name == verb).unwrap_or_else(|| panic!("{verb} is not listed"));
+            let d = t.description.as_deref().unwrap_or("");
+            assert!(d.contains("hand_on") && !d.contains("committee panes by the address table") && !d.contains("committee panes only"), "{verb}: {d}");
+        }
+    }
+
+    /// The instructions every mount reads at connect say the same: a pane hands back with hand_on, never by a ring.
+    #[test]
+    fn the_server_instructions_send_a_pane_to_hand_on() {
+        let i = server(None).get_info().instructions.unwrap_or_default();
+        assert!(i.contains("it hands back with hand_on") && !i.contains("COMMITTEE PANES by the ADDRESS TABLE"), "{i}");
     }
 }
