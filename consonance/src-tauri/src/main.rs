@@ -23435,17 +23435,18 @@ mod committee_brief_tests {
     fn the_handback_route_reaches_the_pane_intake() {
         let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
         let b = room_brief("COMMITTEE.md").expect("brief must resolve");
-        assert!(b.contains("call_librarian"), "the brief lost the hand-back route");
+        assert!(b.contains("hand_on"), "the brief lost the hand-back route");
         assert!(
             !b.contains("then say so on the board in the same turn"),
             "the brief still carries the retired board route"
         );
         let intake = assemble_intake();
-        // the route is ONE sentence: ring call_librarian (it reaches Harmonia, the lander), carrying the pointer. Both on the same line, so the pin goes red if the
-        // sentence is deleted even while "call_librarian" survives elsewhere in the brief (4 occurrences) and "the pointer" in another rule
+        // the route is ONE sentence: hand on, with the path of your hand-back file (the lap's registered graph carries it; a pane's
+        // call_librarian and call_chair are refused). Both on the same line, so the pin goes red if the sentence is deleted even while
+        // "hand_on" survives elsewhere in the brief (the verb list, the refusal) and "hand-back file" in another rule
         assert!(
-            intake.lines().any(|l| l.contains("carrying the pointer") && l.contains("call_librarian")),
-            "the hand-back route never reached the pane intake (reworded by D277 B's rule draft (1cff0c86..fe232323); the rule is kept)"
+            intake.lines().any(|l| l.contains("hand_on") && l.contains("the path of your hand-back file")),
+            "the hand-back route never reached the pane intake (the one sentence: hand_on with the path of your hand-back file)"
         );
     }
 
