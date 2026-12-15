@@ -34,3 +34,8 @@ HAND-BACK: P → exo_memory/handback/p-l383-rust-P_2026-12-15.md; B → exo_memo
 BASE: C:/Consonance/lighthouse e7897d2fa (origin/main)
 SOURCES: C:\Consonance\lighthouse\exo_memory\loop\plan_retire_old_loop_2026-12-15.md · C:\Consonance\lighthouse\consonance\src-tauri\src\main.rs (16661-16679)
 NEXT: Harmonia lands L381 + L383 together, then the librarian asks him for the one restart, when both hand-backs are in
+
+AMENDED 06:0x by the librarian, so the landing reads against what was actually sent (the chair's 05:5x / 06:01 orders; pinned/main.md:50):
+- The Rust went to O, not P (P was on L381): branch `o-l383-old-loop-out`. Items 1-5 above are O's.
+6. ROOT DELIVERY (ruled in by the chair, 06:01; read_l382_start_2026-12-15.md §1): `register_graph` delivers each ROOT node's packet to its pane, labelled `[graph:<lap> →<node>]`, idempotent per (lap, node, digest), so a second registration of an unchanged file delivers nothing twice. Tests first; the full bin set (RUN above).
+FALSIFIER (after the landing and his restart, the chair re-registers the L382 graph, blob 7df4dd70): the board shows exactly three deliveries, `[graph:L382 →axle]` to A, `[graph:L382 →reflectread]` to E, `[graph:L382 →desert]` to C, and NO chair_inject to A, C or E for L382. One chat packet to them, or a missing delivery, is red.
