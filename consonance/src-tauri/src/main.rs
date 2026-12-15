@@ -12099,10 +12099,11 @@ fn hold_for_respawn(app: &AppHandle, door: RingDoor, dest: &str, msg: &str, prev
     Some(format!("queued for {} — it is being started again; it delivers when the new session is ready", short_id(dest)))
 }
 
-/// LAP CLOSE retires Harmonia, by the ledger and by nothing else: a `chain: filed` row in `lap.jsonl` newer than Harmonia's session
-/// (`retire::filed_after`). No ring path is involved (`pane_call_chair_exec`, `pane_call_librarian_exec`), so where Harmonia's landing
-/// ring goes, and whether it is delivered or held, cannot stop the retire. One thread per app run. On a filed lap it writes the
-/// marker at once (so a closed app still wakes Harmonia fresh), waits for Harmonia to be idle by its own Stop stamp, and starts it fresh.
+/// LAP CLOSE and Harmonia's own LANDING RING retire Harmonia: a `chain: filed` row in `lap.jsonl` newer than Harmonia's session
+/// (`retire::filed_after`), or the marker its landing ring wrote (`harmonia_call_librarian_exec`, before the queue return). No builder
+/// ring path is involved (`pane_call_chair_exec`, `pane_call_librarian_exec`), so whether the landing ring is delivered or held
+/// cannot stop the retire. One thread per app run. On a filed lap it writes the marker at once (so a closed app still wakes Harmonia
+/// fresh); on either trigger it waits for Harmonia to be idle by its own Stop stamp, and starts it fresh.
 fn start_harmonia_lap_close_watch(app: AppHandle) {
     static STARTED: std::sync::OnceLock<()> = std::sync::OnceLock::new();
     if STARTED.set(()).is_err() {
@@ -12117,15 +12118,24 @@ fn start_harmonia_lap_close_watch(app: AppHandle) {
         if !retire::enabled(fs::read_to_string(config_path()).ok().as_deref()) {
             continue;
         }
-        let Ok(text) = fs::read_to_string(data_dir().join("lap.jsonl")) else { continue };
-        let rows: Vec<serde_json::Value> = text.lines().filter(|l| !l.trim().is_empty()).filter_map(|l| serde_json::from_str(l).ok()).collect();
-        let Some(lap) = retire::filed_after(&rows, HARMONIA_SINCE.load(Ordering::SeqCst), SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0)) else { continue };
-        let _ = retire::mark(&data_dir(), HARMONIA_SID, &format!("lap close: {lap} filed"));
+        // an unreadable ledger is no filed lap, and the landing marker below still counts
+        let rows: Vec<serde_json::Value> = fs::read_to_string(data_dir().join("lap.jsonl"))
+            .map(|text| text.lines().filter(|l| !l.trim().is_empty()).filter_map(|l| serde_json::from_str(l).ok()).collect())
+            .unwrap_or_default();
+        let why = match retire::filed_after(&rows, HARMONIA_SINCE.load(Ordering::SeqCst), SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0)) {
+            Some(lap) => {
+                let _ = retire::mark(&data_dir(), HARMONIA_SID, &format!("lap close: {lap} filed"));
+                format!("at lap close ({lap} filed)")
+            }
+            // written by its own landing ring (`harmonia_call_librarian_exec`)
+            None if retire::marker_path(&data_dir(), HARMONIA_SID).exists() => "after its landing ring".to_string(),
+            None => continue,
+        };
         if pane_state(&app.state::<PaneEmus>(), HARMONIA_SID).0 != PaneGate::Ready {
             continue; // the marker stands; Harmonia is retired at the first idle tick, or at its next spawn
         }
         let outcome = harmonia_respawn_fresh(&app);
-        chair_audit(&app, format!("Harmonia retired at lap close ({lap} filed): {outcome}"));
+        chair_audit(&app, format!("Harmonia retired {why}: {outcome}"));
     });
 }
 
@@ -19507,6 +19517,13 @@ fn harmonia_call_librarian_exec(app: &AppHandle, text: &str) -> String {
         let out = "the librarian is not awake — nothing was delivered".to_string();
         chair_audit(app, format!("call_librarian [harmonia] REFUSED — {out}"));
         return out;
+    }
+    // A landing ring marks Harmonia, and its watch starts it fresh once the ringing turn has ended. Here, before the queue return,
+    // so a ring held or queued at a busy librarian marks it too; a refused ring (above) marks nothing.
+    if retire::enabled(fs::read_to_string(config_path()).ok().as_deref()) && retire::is_handback_ring(text) {
+        if let Err(e) = retire::mark(&data_dir(), HARMONIA_SID, "landing ring") {
+            chair_audit(app, format!("call_librarian [harmonia]: the landing marker could not be written ({e}); Harmonia goes fresh at lap close instead"));
+        }
     }
     let msg = format!("[harmonia:HAR] {text}");
     let msg = with_send_stamp(&msg, chrono::Utc::now());
@@ -32388,18 +32405,72 @@ mod harmonia_tests {
         assert!(matches!(d("no-such-role"), KeepWarm::Skip(_)), "an unknown role must still be skipped");
     }
 
-    /// Fresh at Harmonia's next spawn: the marker is read before the resume decision. The retire hangs on the ledger's filed row,
-    /// and neither ring executor names Harmonia.
+    /// Fresh at Harmonia's next spawn: the marker is read before the resume decision. The retire hangs on the ledger's filed row
+    /// AND on Harmonia's own landing ring. Rule changed: it once hung on the ledger alone; now Harmonia's own executor marks it at a
+    /// hand-back ring too, so it goes fresh after each landing. What still holds: no builder ring path names Harmonia.
     #[test]
-    fn harmonia_retires_at_lap_close_by_the_ledger_and_not_by_a_ring() {
+    fn harmonia_retires_at_lap_close_and_at_its_own_landing_ring_never_by_a_builder_ring_path() {
         let s = src();
         let sp = body(&s, "fn spawn_harmonia(");
         assert!(sp.find("retire_on_spawn(HARMONIA_SID, &cwd);").unwrap() < sp.find("let resume = transcript.exists();").unwrap());
         assert!(body(&s, "fn start_harmonia_lap_close_watch(").contains("retire::filed_after(&rows"));
         for f in ["fn pane_call_chair_exec(", "fn pane_call_librarian_exec(", "fn retire_after_ring("] {
-            assert!(!body(&s, f).contains("HARMONIA"), "{f}: Harmonia's retire must not depend on a ring path");
+            assert!(!body(&s, f).contains("HARMONIA"), "{f}: Harmonia's retire must not depend on a builder ring path");
         }
         assert!(!body(&s, "fn on_pane_exit(").contains("retire"), "crash recovery keeps --resume");
+    }
+
+    /// The landing ring marks Harmonia when the retire is on and the ring is a hand-back, by the one detector the builders use.
+    #[test]
+    fn a_landing_ring_marks_harmonia_when_the_retire_is_on_and_it_is_a_hand_back() {
+        let exec = body(&src(), "fn harmonia_call_librarian_exec(");
+        assert!(
+            exec.contains("if retire::enabled(fs::read_to_string(config_path()).ok().as_deref()) && retire::is_handback_ring(text) {")
+                && exec.contains("retire::mark(&data_dir(), HARMONIA_SID,"),
+            "Harmonia's executor does not mark it at a hand-back ring"
+        );
+    }
+
+    /// A refused ring (the librarian not awake) returns before the mark: nothing was landed with anyone, so nothing is retired.
+    #[test]
+    fn a_refused_landing_ring_marks_nothing() {
+        let exec = body(&src(), "fn harmonia_call_librarian_exec(");
+        let refuse = exec.find("if door == RingDoor::Refuse {").expect("the door moved");
+        let refused_return = refuse + exec[refuse..].find("return out;").expect("the refusal no longer returns");
+        assert!(refused_return < exec.find("retire::mark(").expect("no mark in the executor"), "a refused ring marks Harmonia");
+    }
+
+    /// A ring held or queued at the librarian's door still marks: the mark comes before the queue return, so a busy librarian
+    /// cannot keep Harmonia from going fresh.
+    #[test]
+    fn a_queued_landing_ring_still_marks() {
+        let exec = body(&src(), "fn harmonia_call_librarian_exec(");
+        let mark = exec.find("retire::mark(").expect("no mark in the executor");
+        assert!(mark < exec.find("hold_for_respawn(").unwrap(), "the queue returns before the mark");
+    }
+
+    /// The watch starts Harmonia fresh on its marker as on a filed lap: the marker is a trigger, read before the Ready wait.
+    #[test]
+    fn the_watch_starts_harmonia_fresh_on_its_marker() {
+        let b = body(&src(), "fn start_harmonia_lap_close_watch(");
+        let marker = b.find("retire::marker_path(&data_dir(), HARMONIA_SID).exists()").expect("the watch does not read Harmonia's marker");
+        assert!(marker < b.find("harmonia_respawn_fresh(&app)").unwrap(), "the marker is read after the respawn");
+    }
+
+    /// Not before Ready: whatever the trigger, the respawn waits for Harmonia's own Stop stamp, so the ringing turn ends first.
+    #[test]
+    fn the_watch_waits_for_ready_before_it_starts_harmonia_fresh() {
+        let b = body(&src(), "fn start_harmonia_lap_close_watch(");
+        let marker = b.find("retire::marker_path(&data_dir(), HARMONIA_SID).exists()").expect("the watch does not read Harmonia's marker");
+        let ready = b.find("!= PaneGate::Ready {").expect("the Ready wait moved");
+        assert!(marker < ready && ready < b.find("harmonia_respawn_fresh(&app)").unwrap(), "a respawn can run before Ready");
+    }
+
+    /// The shape of a landing ring passes the detector the executor uses; a ring with no hand-back pointer does not.
+    #[test]
+    fn a_landing_ring_is_a_hand_back_and_a_bare_note_is_not() {
+        assert!(retire::is_handback_ring("landing (Harmonia): hand-back at handback/p-x-land-R.md (pushed; tests green)"));
+        assert!(!retire::is_handback_ring("landed; nothing to file"));
     }
 }
 
