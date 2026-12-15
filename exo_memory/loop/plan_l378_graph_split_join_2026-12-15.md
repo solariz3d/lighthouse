@@ -32,3 +32,13 @@ TIER (for the packet): prove it — seen at once: no (the room's delivery); chea
 - Read in the morning, three numbers:
   - all-seats median per request, bar ≤ 93,792 (`node consonance/tools/usage-median.js --since <launch> --until <end>`);
   - the plan's falsifier (`loop/plan_graph_workchain_2026-12-14.md` "Falsifier"): price-weighted tokens per landed change at least 30% under the 6.06M baseline, and hub turns per landed change at most 12.95. Either one misses: the graph goes back to the loop.
+
+## Amended 01:4x: everything planned lands before the ONE restart
+His words, 01:38: "will we need a restart? If it does we need to fix everything we planned before".
+Yes: L377 and L378 change the hub's Rust (graph.rs, mcp.rs, main.rs); the running exe was built at 06:31Z and launch builds the checkout. Seat briefs (COMMITTEE.md, harmonia.md) reach a seat at its next intake. So the restart is owed, once, after all of these are on origin/main:
+1. **L377**: Harmonia's landing check running (0c405598a, heavy-run slot 1 since 07:23Z).
+2. **L378**: this plan.
+3. **L374, beside L378 as a parallel lap on his 01:38 words** (P, files disjoint from L378's except main.rs regions): P rebases `p-l374-seatclose` 4eae2ca3c onto main, keeps main's 72ee3427e for its pieces (2)/(6), keeps (1) filed_after, (3) RESUME_CONFIRM 1000→3000 ms (L's launch tonight held at 1002 ms against a 1000 ms window: persist.log 1797316323-1797316410), (4) plog_skips; gets cargo to compile, red then green; re-points its two mutant scripts (`handback/p-l374-seatclose-P_2026-12-14_evidence/`, D scratch paths inside). B's `b-l374-landedlive` c8790b790 (+13, one test) lands as is.
+4. **A, the start hook's handoff-check line** (`~/.claude/shell/sessionstart-body.js:52`, source in dev/shell): HANDOFF_CHECK_MS 3500 inside a 6000 watchdog; L's start tonight said "not read: ETIMEDOUT". A hook, no restart needed, but it lands in the same landing.
+Harmonia lands L378 + L374 + A together, pushes; then the one restart; then the measured night.
+Not before the restart, and not needing one: the 53 JS + 2 cargo known reds (their own lap); dispatch-gate on L (his call).
