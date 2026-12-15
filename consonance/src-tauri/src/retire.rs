@@ -187,9 +187,9 @@ mod tests {
         assert!(jsonl.exists());
     }
 
-    /// The second retirement must not destroy the first (the lesson `sync_launch` names from `resume_pane`'s one-deep `.orphaned`).
+    /// The attic keeps one transcript per seat: a second retirement leaves the newest and lets the older one go.
     #[test]
-    fn a_second_retire_keeps_the_first() {
+    fn a_second_retire_keeps_only_the_newest() {
         let (data, home) = (root("twice-data"), root("twice-home"));
         transcript(&home, "C--seat", "sid-3");
         mark(&data, "sid-3", "t").unwrap();
@@ -197,7 +197,7 @@ mod tests {
         transcript(&home, "C--seat", "sid-3");
         mark(&data, "sid-3", "t").unwrap();
         let OnSpawn::Retired(Some(b)) = on_spawn(&data, &home, "C--seat", "sid-3", "20261214-1400") else { panic!() };
-        assert!(a != b && a.exists() && b.exists());
+        assert!(a != b && !a.exists() && b.exists());
     }
 
     /// A marker for a seat that has never run here: retired with nothing to move, and the marker is still spent.
