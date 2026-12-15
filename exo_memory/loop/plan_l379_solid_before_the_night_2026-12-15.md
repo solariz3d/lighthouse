@@ -90,3 +90,16 @@ After L379 lands, **no Consonance machine laps until the morning verdict.** One 
 - The two known cargo reds and the 53 known JS reds: their own lap.
 - D: on 12-14 at 17:58, D's librarian stopped the lap-close retire by setting the intake to full (`librarian/2026-12-14.md`, commit 0026df077). So D may not be running the cores at all. Square this at the next L→D handoff, under "D must apply".
 - The landing check's JS selection (72 of 86 picked by a name in a comment). Applied by hand in this lap's tier; a tool change waits for the freeze to lift.
+
+## Amended 03:2x, after L378's landing (handback/p-l378-land-R_2026-12-15.md, bffca99e1, checked on origin by the librarian)
+- **The restart moves BEFORE L379.** The running exe (started 00:31:57) has the old lap-close watch, which retires the chair and this seat on ANY filed lap. That is what happened at 01:45:54 (librarian) and 01:47:12 (MAIN) after L377 filed. Filing L378 under it would wipe both seats again, with the wake still pointing at the wrong note. The new exe (main bffca99e1) carries L374's guard: a filed lap with a later lap open closes nothing.
+- **The new order:**
+  1. his restart now;
+  2. the four checks, with check 1 changed: this seat RESUMES, and the restore block is tested at L379's close instead;
+  3. open L379, THEN file L378, so the guard holds and no one is retired;
+  4. L379 runs and lands. Its hooks go live at install, with no second restart.
+  5. Filing L379 with no later lap open retires this seat and MAIN at the lap close. **That fresh wake is the restore's real test:** the start line names the `.laptop.md` note and the `[restore]` block carries its end. Then L380 opens.
+- **Rulings on Harmonia's three:**
+  - (1) A's `44b83f485` (`lap-open.js`) lands in L379, merged by Harmonia, run with `lap-open.test.js`, `dispatch-gate.test.js` and `tier-gate.test.js` (both gates load lap-open.js from the checkout). Why: the start hook's check runs 2,656-2,730 ms against 3,500, about 140 ms more per landed lap (p-l378-land-R §2.1).
+  - (2) The dispatch-gate HOLD stays his. L379's install passes when `install.ps1 -Check`'s only not-ok line is that standing `HOLD dispatch-gate.js`, and both of L379's hooks show no DRIFT.
+  - (3) BUILDING.md's worked example gets its first real run at L380's `register_graph`. A refusal names the key.
