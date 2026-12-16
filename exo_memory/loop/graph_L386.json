@@ -1,0 +1,15 @@
+{
+  "lap": "L386",
+  "base": {"C:/Consonance/lighthouse": "0e88f1e1d4f43ea69390b17fdedd277e30bee402"},
+  "nodes": [
+    {"id": "ringtexts", "pane": "A", "packet": "exo_memory/loop/packet_l386_ring_flake_2026-12-16.md",
+     "handback": "exo_memory/handback/p-l386-ringtexts-A_2026-12-16.md",
+     "allow": ["consonance/src-tauri/src/mcp.rs", "consonance/src-tauri/src/MAP.md"],
+     "tests": []},
+    {"id": "sweep", "pane": "E", "packet": "exo_memory/loop/packet_l386_ring_flake_2026-12-16.md",
+     "handback": "exo_memory/handback/p-l386-sweep-E_2026-12-16.md",
+     "allow": [], "tests": []}
+  ],
+  "edges": [],
+  "land_gates": ["lap", "digest", "private", "map", "scope"]
+}
