@@ -3762,6 +3762,15 @@ mod digest_at_ring_tests {
         Ok(GitOut { code: 0, stdout: stdout.to_string() })
     }
 
+    /// A git in which the pointer is in no ref and the fetch worked, so the gate hashes the working file and `hash-object`
+    /// prints BLOB. D732: the gate asks the refs first, and a stub answering every call with BLOB no longer models a git.
+    fn untracked(a: &[&str]) -> Result<GitOut, String> {
+        match a.first().copied() {
+            Some("rev-parse") => Ok(GitOut { code: 1, stdout: String::new() }),
+            _ => ok(BLOB),
+        }
+    }
+
     /// ONE ROOT PER CALL, and the counter is the whole reason it is one. Keyed on pid and the clock alone, two tests
     /// entering in the same millisecond share a directory — so `a_pointer_with_no_readable_file_…` found the "hello\n"
     /// another test had just written, the gate correctly hashed a file that was really there, and the test failed for a
@@ -3859,7 +3868,7 @@ mod digest_at_ring_tests {
         let mut seen: Vec<String> = Vec::new();
         let d = delivered(digest_gate(B_RING, Some(&root), &mut |a| {
             seen = a.iter().map(|s| s.to_string()).collect();
-            ok(BLOB)
+            untracked(a)
         }));
         assert!(seen.get(2).map_or(false, |p| p.ends_with("p-l060-carriers-B_2026-09-21.md")), "hashed the wrong file: {seen:?}");
         let line = d.text.lines().find(|l| l.contains(DIGEST_MARK)).unwrap_or("");
@@ -3869,7 +3878,7 @@ mod digest_at_ring_tests {
     #[test]
     fn the_other_files_a_ring_names_are_listed_as_not_hashed() {
         let root = b_checkout();
-        let d = delivered(digest_gate(B_RING, Some(&root), &mut |_| ok(BLOB)));
+        let d = delivered(digest_gate(B_RING, Some(&root), &mut untracked));
         let line = d.text.lines().find(|l| l.contains(DIGEST_MARK)).unwrap_or("");
         for other in ["exo_memory/handback/p-six-reds-B_2026-09-19.md", "exo_memory/handback/p-ask001-abstain-B_2026-09-20.md"] {
             assert!(line.contains("not hashed: ") && line.contains(other), "{other} must be named as NOT hashed: {line}");
@@ -3947,7 +3956,7 @@ mod digest_at_ring_tests {
     fn a_path_the_ring_names_twice_is_listed_once() {
         let root = fixture("exo_memory/handback/p-y-A_2026-09-21.md", "hello\n");
         let ring = "hand-back at exo_memory/handback/p-y-A_2026-09-21.md; changed dev/NOTES.md, see dev/NOTES.md §2\nNEXT: x";
-        let d = delivered(digest_gate(ring, Some(&root), &mut |_| ok(BLOB)));
+        let d = delivered(digest_gate(ring, Some(&root), &mut untracked));
         let line = d.text.lines().find(|l| l.contains(DIGEST_MARK)).unwrap_or("");
         assert_eq!(line.matches("dev/NOTES.md").count(), 1, "one path, one mention on the digest line: {line}");
     }
@@ -3955,7 +3964,7 @@ mod digest_at_ring_tests {
     #[test]
     fn a_ring_naming_one_file_says_nothing_about_others() {
         let root = fixture("exo_memory/handback/p-x-A_2026-09-20.md", "hello\n");
-        let d = delivered(digest_gate(RING, Some(&root), &mut |_| ok(BLOB)));
+        let d = delivered(digest_gate(RING, Some(&root), &mut untracked));
         assert!(!d.text.contains("not hashed"), "a single pointer must not grow a list: {}", d.text);
     }
 
@@ -3979,7 +3988,7 @@ mod digest_at_ring_tests {
     fn the_pointer_is_the_one_in_the_prose_and_the_sources_paths_are_not_listed_as_also_named() {
         let root = fixture("exo_memory/handback/p-x-A_2026-09-20.md", "hello\n");
         let ring = "hand-back at exo_memory/handback/p-x-A_2026-09-20.md\nSOURCES: /c/Users/n/lighthouse/exo_memory/loop/plan_x.md · C:\\Users\\n\\other.md\nNEXT: librarian x";
-        let d = delivered(digest_gate(ring, Some(&root), &mut |_| ok(BLOB)));
+        let d = delivered(digest_gate(ring, Some(&root), &mut untracked));
         let line = d.text.lines().find(|l| l.contains(DIGEST_MARK)).unwrap_or("");
         assert!(line.contains("exo_memory/handback/p-x-A_2026-09-20.md"), "the digest line must name the prose pointer: {line}");
         assert!(!line.contains("plan_x.md") && !line.contains("not hashed"), "a SOURCES path was listed as named: {line}");
@@ -3991,7 +4000,7 @@ mod digest_at_ring_tests {
         let ring = "hand-back at exo_memory/handback/p-x-A_2026-09-20.md\nSOURCES: exo_memory/handback/p-y-B_2026-09-30.md\nNEXT: librarian x";
         assert_eq!(pointer_in(&without_sources(ring)).as_deref(), Some("exo_memory/handback/p-x-A_2026-09-20.md"));
         assert_eq!(pointer_in(ring).as_deref(), Some("exo_memory/handback/p-y-B_2026-09-30.md"), "control: without the slot taken out the newer date wins, which is the bug");
-        let d = delivered(digest_gate(ring, Some(&root), &mut |_| ok(BLOB)));
+        let d = delivered(digest_gate(ring, Some(&root), &mut untracked));
         assert!(d.text.contains("exo_memory/handback/p-x-A_2026-09-20.md, 6 bytes"), "wrong file hashed: {}", d.text);
     }
 
@@ -4038,7 +4047,7 @@ mod digest_at_ring_tests {
         let mut seen: Vec<String> = Vec::new();
         let d = delivered(digest_gate(RING, Some(&root), &mut |a| {
             seen = a.iter().map(|s| s.to_string()).collect();
-            ok(BLOB)
+            untracked(a)
         }));
         assert_eq!(seen.get(0).map(String::as_str), Some("hash-object"), "args: {seen:?}");
         assert_eq!(seen.get(1).map(String::as_str), Some("--no-filters"), "args: {seen:?}");
@@ -4054,7 +4063,7 @@ mod digest_at_ring_tests {
     #[test]
     fn the_digest_line_leaves_the_next_trailer_last() {
         let root = fixture("exo_memory/handback/p-x-A_2026-09-20.md", "hello\n");
-        let d = delivered(digest_gate(RING, Some(&root), &mut |_| ok(BLOB)));
+        let d = delivered(digest_gate(RING, Some(&root), &mut untracked));
         let last = d.text.lines().rev().find(|l| !l.trim().is_empty()).unwrap_or("");
         assert!(last.starts_with("NEXT:"), "the trailer must stay last: {last:?}");
     }
@@ -4064,7 +4073,7 @@ mod digest_at_ring_tests {
     #[test]
     fn a_pointer_with_no_readable_file_is_refused_with_the_path_in_it() {
         let root = fixture("exo_memory/handback/other.md", "x\n");
-        let m = refused(digest_gate(RING, Some(&root), &mut |_| ok(BLOB)));
+        let m = refused(digest_gate(RING, Some(&root), &mut untracked));
         assert!(m.contains("exo_memory/handback/p-x-A_2026-09-20.md"), "the refusal must name the path: {m}");
         assert!(m.contains("NOT delivered"), "the pane must be told the hand-back did not go: {m}");
     }
