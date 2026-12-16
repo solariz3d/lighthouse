@@ -49,7 +49,7 @@ Then:
 - Wake tips 3 and 4 (map_wake_tips_2026-12-16.md:8-9): a day with sessions gets a digest with rows (this wake's digest said "No session activity recorded" for 12-15 and 12-16); the wake shows the seat's own last map line.
 - TIER just do it (3 is check it: the digest is a hook).
 
-## Lap 5 — the record and the branches (id at open, from the ledger)
+## Lap 5 — D731: the record and the branches (opened 14:0x D)
 - OWED.md: close the rows already done, each with its sha (the 12-05/12-06 D rows D694/D698 look done; the native door row if lap 2 finds it landed).
 - The 17 origin branches not in main (handoff-check `branches` rows): each ruled merge, archive under `archive/`, or declined in OWED.md. Nothing deleted outright.
 - Worktrees (82 on L at 06:4x, laptop.md:178): remove only those that are clean AND whose HEAD is in origin/main (reversible from origin). Dirty or unmerged ones are listed for him, not touched. His 07:2x on L was "save that for another day"; his 08:50 "all of lighthouse work" is read as the go for the reversible part only.
@@ -66,7 +66,7 @@ HIS, 10:56 D: "instead of going back to the orch, wouldnt it make sense to still
 - Falsifier for the route: over the next three reds, the time from red to replan, and whether the librarian's map changed the replan (named in the chair's packet). If the maps change nothing, the hop is cost, so revert to red → MAIN.
 - TIER prove it (delivery).
 
-## Lap 6 — the one closed-app window, last (id at open, from the ledger; "D731" elsewhere means this lap)
+## Lap 6 — the one closed-app window, last (id at open, from the ledger. NAME CLASH, 14:0x D: the ledger minted D731 for lap 5, so "D731" means lap 5 from here; older lines that say "D731" for this lap, the D727 hand-backs (land-R :9, :97; fresh-O :29; gates-E :40; hidden-C :39) and LAP.md D727b "reaching his screen at D731", mean lap 6)
 Only after laps 1-5 are landed and the librarian's all-clear is on disk, and announced to him before the window opens:
 - **Hook part done early, at D729 (13:2x D):** Harmonia installed sessionstart-pinned.js and sessionstart-body.js on D from main (7fcc8ca84, newer than L388's 3a66425de = c9c1fc98), installed sha256 91e568c1… and 91749ecf… = tree; `install.ps1 -Check` rc 0, hooks DRIFT 0 (handback/p-d729-land-R_2026-12-16.md §9). So the c9c1fc98 figure below is superseded; at the window, `-Check` rc 0 and the installed sha = the tree's at that HEAD is the check.
 - Swap in lap 2's exe; L388's hook: `install.ps1 -NoRegister -Only sessionstart-pinned.js`, `-Check` exit 0, sha256 = c9c1fc98684436aeb646c42af1c741ded59e0ab5c7a636f45d304d99a0992ef6 (handoff :6); hooks DRIFT 2 to 0.
