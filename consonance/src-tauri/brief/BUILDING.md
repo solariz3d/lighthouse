@@ -352,7 +352,7 @@ So E → O ∥ C, B alone: the roots are E and B, the sinks are O, C and B, and 
 ```json
 {
   "lap": "L377",
-  "base": {"C:/Consonance/lighthouse": "51135b070"},
+  "base": {"<checkout path>": "51135b070"},
   "nodes": [
     {"id": "read", "pane": "E", "packet": "exo_memory/loop/packet_l377_graph_ends_at_harmonia_2026-12-15.md",
      "handback": "exo_memory/handback/p-l377-read-E_2026-12-15.md", "allow": [], "tests": []},
