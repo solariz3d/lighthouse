@@ -67,5 +67,3 @@ exo_memory/handback/p-l371-trailer-ring-C_2026-12-14.md
 exo_memory/handback/p-l372-frames-E_2026-12-14.md
 exo_memory/handback/p-l373-s3-P_2026-12-14.md
 exo_memory/handback/p-l376-desert-C_2026-12-14.md
-exo_memory/loop/close_commit_list_2026-12-15-D.txt
-exo_memory/loop/handoff_lighthouse_2026-12-15-D.md
