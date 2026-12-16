@@ -1,16 +1,22 @@
 {
   "lap": "L385",
-  "base": {"C:/Consonance/lighthouse": "f3e4442eeb1225e47264f5ce86e25324987c5283"},
+  "base": {"C:/Consonance/lighthouse": "c3ddc4a21abbade4eb1c37feec6970ac5be6e4b1"},
   "nodes": [
-    {"id": "spawn", "pane": "P", "packet": "exo_memory/loop/packet_l384_pane_scroll_2026-12-16.md",
-     "handback": "exo_memory/handback/p-l384-spawn-P_2026-12-16.md",
-     "allow": ["consonance/src-tauri/src/main.rs", "consonance/src-tauri/src/retire.rs", "consonance/src-tauri/src/mcp.rs", "consonance/src-tauri/src/graph.rs", "consonance/src-tauri/src/MAP.md", "consonance/tools/**", "consonance/hooks/**"],
+    {"id": "band-scout", "pane": "A", "packet": "exo_memory/loop/packet_pane_band_resume_2026-12-16.md",
+     "handback": "exo_memory/handback/p-l384-bandscout-A_2026-12-16.md",
+     "allow": [], "tests": []},
+    {"id": "resume-field", "pane": "P", "packet": "exo_memory/loop/packet_pane_band_resume_2026-12-16.md",
+     "handback": "exo_memory/handback/p-l384-resumefield-P_2026-12-16.md",
+     "allow": ["consonance/src-tauri/src/main.rs", "consonance/src-tauri/src/mcp.rs", "consonance/src-tauri/src/MAP.md"],
      "tests": []},
-    {"id": "keptscreen", "pane": "C", "packet": "exo_memory/loop/packet_l384_pane_scroll_2026-12-16.md",
-     "handback": "exo_memory/handback/p-l384-keptscreen-C_2026-12-16.md",
+    {"id": "keptscreen-2", "pane": "C", "packet": "exo_memory/loop/packet_pane_band_resume_2026-12-16.md",
+     "handback": "exo_memory/handback/p-l384-keptscreen2-C_2026-12-16.md",
      "allow": ["consonance/ui/term.js", "consonance/ui/pane-reopen.test.js", "consonance/src-tauri/src/MAP.md"],
      "tests": ["consonance/ui/pane-reopen.test.js"]}
   ],
-  "edges": [],
+  "edges": [
+    {"from": "band-scout", "to": "keptscreen-2", "gates": ["lap", "digest", "private"]},
+    {"from": "resume-field", "to": "keptscreen-2", "gates": ["lap", "digest", "private", "scope"]}
+  ],
   "land_gates": ["lap", "digest", "private", "map", "scope", "tests"]
 }
