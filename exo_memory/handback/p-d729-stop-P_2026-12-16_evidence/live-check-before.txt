@@ -1,0 +1,10 @@
+ok       hooks\stop.js
+DRIFT    sessionstart-body.js
+DRIFT    sessionstart-pinned.js
+                   5 DECLARED UNMANAGED   installable, deliberately not installed; the reason prints below
+                     hooks\stop.js.pre-install-2026-09-21b
+                  0 DECLARED, NOT REGISTERED   the file can be byte-perfect and the hook never fires
+                  7 EXCLUDED BY RULING, correctly absent   declared here so the decision survives the seat that made it
+                  1 EXCLUDED BUT LIVE   a ruling says do not register this and it is registered here. This script does not unregister; resolve by hand.
+                     Stop             hooks\stop.js   keeper 2026-09-06 06:55 - ready pair only (librarian/2026-09-06.md:603)
+                       live as: Stop             C:\Users\nname\.claude\shell\hooks\stop.js

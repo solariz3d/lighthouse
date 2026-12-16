@@ -1,0 +1,15 @@
+✔ stdin that is the literal null exits 0 and writes no row (43.9861ms)
+✔ a real Stop payload exits 0 and appends one session_stop row carrying its cwd and session id (41.1739ms)
+✔ empty, non-JSON, array and number payloads all exit 0 and print {} (168.5186ms)
+✔ on D, stop.js registered reads LIVE HERE BY RULING and -Check is green (1991.303ms)
+✔ on L, stop.js registered reads LIVE HERE BY RULING and -Check is green (1834.2305ms)
+✔ on any other machine, stop.js registered is still EXCLUDED BUT LIVE and -Check is red (1925.6683ms)
+✔ on D, a bare run still does not register stop.js, and -Check says to wire it by hand (1960.409ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8079.542

@@ -259,3 +259,8 @@ the answer to a specific failure, and the comment above the function usually nam
   `HARMLESS` redirects (`/dev/null`, `$null`, `NUL`, `2>&1`) taken out, in a clause that names the graph or can `REACH` it unnamed
   (interpreter, tree-wide git verb even after `git -C <dir>`, variable, glob, recursive flag, directory moved). Fails closed only for a
   call naming a graph file. Ledger `<data>/graph-write-gate.jsonl`. Registration is `dev/shell/install.ps1` (`-Only graph-write-gate.js`).
+- `dev/shell/hooks/stop.js` and `stop.test.js` (D729): the Stop hook, the one writer of `~/.claude/shell/event_log.jsonl` (a
+  `session_stop` row per turn end, read by the day digest). A literal `null` on stdin exits 0 with no row. Its `install.ps1` row stays
+  `Excluded` (no run registers it) with `LiveOn = @('D', 'L')`, so `-Check` reads LIVE HERE BY RULING on those two machines and
+  EXCLUDED BUT LIVE elsewhere; the test drives the installer from a temp copy into a temp USERPROFILE. Run:
+  `node --test dev/shell/hooks/stop.test.js`.

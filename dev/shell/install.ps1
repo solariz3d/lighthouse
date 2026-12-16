@@ -344,8 +344,17 @@ $register = @(
   # machine_tag in ~/.consonance.json, else the hostname.
   # stop.js is NOT covered: it appends a session_stop event and is not an overseer, and the answer
   # named the overseers. On D it still reports EXCLUDED BUT LIVE, which is the true, open state.
+  #
+  # LIVE ON D AND L, 2026-12-16 (D729). The keeper's word on L, 2026-12-16 07:3x, brought the day digest
+  # back in (loop/map_wake_tips_2026-12-16.md:87-90), and stop.js is the one writer of its event log, so it
+  # was registered by hand on L (L391, handback/p-l391-digest-A) and on D (D726, handback/p-d726-stop-A).
+  # The paragraph above is kept as the dated trace it is. `Excluded` stays, so no run registers it on any
+  # machine; `LiveOn` names the two where it is live by that word, so -Check reads LIVE HERE BY RULING there
+  # (and RULED LIVE HERE, NOT REGISTERED if it is ever missing) instead of EXCLUDED BUT LIVE, which the
+  # launch's hook check printed (consonance/launch.ps1 Invoke-HookCheck). Any other machine: the 09-06 exclusion.
   @{ Event = 'Stop';             Rel = 'hooks\stop.js';               Runner = 'node';
-     Excluded = 'keeper 2026-09-06 06:55 - ready pair only (librarian/2026-09-06.md:603)' }
+     Excluded = 'keeper 2026-09-06 06:55 - ready pair only (librarian/2026-09-06.md:603)';
+     LiveOn = @('D', 'L'); LiveOnWhy = 'keeper 2026-12-16 07:3x - the day digest back in; registered on L (L391) and D (D726)' }
   #
   # WITHDRAWN FOR D, 2026-09-22 09:12 (D105; the keeper, verbatim: "Yes switch them off, only jev";
   # exo_memory/librarian/2026-09-22.md "09:1x"). Jev is the only judge on every machine now, so the
