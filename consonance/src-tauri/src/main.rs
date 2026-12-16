@@ -4612,12 +4612,27 @@ enum CoreSeen {
     NotChecked(String),
 }
 
+/// A path in the form git for Windows can open. The resource resolver hands the install copy back verbatim (`\\?\C:\...`), and
+/// git 2.40 cannot open that form: `hash-object` exits 128, "No such file", for a file that is there (D727 item 4, seen in a
+/// builder's header). So the verbatim prefix comes off: `\\?\C:\x` goes as `C:\x`, `\\?\UNC\srv\share\x` as `\\srv\share\x`.
+/// Any other verbatim form (a volume GUID) has no plain spelling and goes as it is, so git refuses it and the row says not checked.
+fn path_for_git(p: &Path) -> String {
+    let s = p.to_string_lossy();
+    if let Some(rest) = s.strip_prefix(r"\\?\UNC\") {
+        return format!(r"\\{rest}");
+    }
+    match s.strip_prefix(r"\\?\") {
+        Some(rest) if rest.as_bytes().get(1) == Some(&b':') => rest.to_string(),
+        _ => s.into_owned(),
+    }
+}
+
 /// One served file against HEAD. The content hash is git's blob id of the bytes on disk, by the room's own digest command
 /// (`git hash-object --no-filters`, as graph_gates runs it); HEAD's is `rev-parse HEAD:<path>`. This is the per-file form of the
 /// usual build-info pair, a commit sha plus a dirty flag (vergen's VERGEN_GIT_SHA / VERGEN_GIT_DIRTY): the stamp has the sha, and
 /// these say whether the text served is that sha's.
 fn core_seen_at(repo: &Path, r: &CoreRead) -> CoreSeen {
-    let blob = match git_out(repo, &["hash-object", "--no-filters", &r.path.to_string_lossy()], STAMP_GIT_BOUND) {
+    let blob = match git_out(repo, &["hash-object", "--no-filters", &path_for_git(&r.path)], STAMP_GIT_BOUND) {
         Ok(b) if !b.trim().is_empty() => b.trim().to_string(),
         Ok(_) => return CoreSeen::NotChecked("git hash-object printed nothing".into()),
         Err(e) => return CoreSeen::NotChecked(e),
@@ -4843,6 +4858,50 @@ mod l391_core_source_tests {
         assert!(served_core_at("builder", Some(&repo), None, from_dir(&inst)).is_none(), "a sharing seat with no shared block");
         install(&inst, &[("main.md", " \n")]);
         assert!(served_core_at("main", Some(&repo), None, from_dir(&inst)).is_none(), "a blank core");
+    }
+
+    /// The same directory, named the way a resolver may hand it back on Windows: `\\?\C:\...`.
+    fn verbatim(p: &Path) -> PathBuf {
+        let s = p.display().to_string();
+        assert!(s.as_bytes().get(1) == Some(&b':'), "the fixture is not a drive path: {s}");
+        PathBuf::from(format!(r"\\?\{s}"))
+    }
+
+    // D727 (P), item 4: a builder's header read `\\?\...\release\core\shared.md: not checked against HEAD (git hash-object
+    // exited 128 ...)` for a file that was there; git cannot open a `\\?\` path.
+    #[test]
+    fn a_core_read_through_a_verbatim_path_is_checked_against_head() {
+        let (_s, repo, inst) = fixture("verbatim");
+        install(&inst, &[("main.md", V2)]);
+        let served = served_core_at("main", Some(&repo), None, from_dir(&verbatim(&inst))).expect("a core");
+        let lines = &served[..served.find(V2).expect("the core text rides")];
+        assert!(lines.contains("the same as HEAD") && !lines.contains("not checked"), "{lines}");
+    }
+
+    #[test]
+    fn an_older_core_read_through_a_verbatim_path_says_behind() {
+        let (_s, repo, inst) = fixture("verbatim-behind");
+        install(&inst, &[("main.md", V1)]);
+        let served = served_core_at("main", Some(&repo), None, from_dir(&verbatim(&inst))).expect("a core");
+        assert!(served.contains("BEHIND HEAD") && !served.contains("not checked"), "{served}");
+    }
+
+    #[test]
+    fn a_verbatim_path_to_no_file_is_still_not_checked() {
+        let (_s, repo, inst) = fixture("verbatim-gone");
+        let r = CoreRead { path: verbatim(&inst.join("core").join("main.md")), in_repo: "consonance/src-tauri/brief/core/main.md".into() };
+        assert!(matches!(core_seen_at(&repo, &r), CoreSeen::NotChecked(_)), "a file that is not there read as checked");
+    }
+
+    #[test]
+    fn a_path_goes_to_git_in_a_form_git_can_open() {
+        let g = |s: &str| path_for_git(Path::new(s));
+        assert_eq!(g(r"\\?\C:\a\core\main.md"), r"C:\a\core\main.md", "a verbatim drive path");
+        assert_eq!(g(r"\\?\UNC\srv\share\core\main.md"), r"\\srv\share\core\main.md", "a verbatim UNC path");
+        assert_eq!(g(r"C:\a\core\main.md"), r"C:\a\core\main.md", "a plain path is untouched");
+        assert_eq!(g(r"\\srv\share\main.md"), r"\\srv\share\main.md", "a plain UNC path is untouched");
+        let guid = r"\\?\Volume{0b0c0d0e-0000-0000-0000-000000000000}\main.md";
+        assert_eq!(g(guid), guid, "a volume path has no plain spelling and goes as it is");
     }
 }
 
