@@ -45,6 +45,10 @@ D ran the test as ONE inquiry built whole (D724, the high desert), not L382's th
 - Scrollback: the strip is dropped at his word (13:5x). cc3f6e1e7 is inert under `"tui": "fullscreen"`; removing it, or seats leaving fullscreen, is his call.
 - 47 `.before-*` builder backups (~1.2 GB) in D's install dir: pruning is his call.
 - Unchanged: the Third Place core, the difficulty slider, the launcher's six questions, the 13 old branches (handoff-check).
+- **Five old t180 branches carry local commits ahead of their upstream** (chair's worktree sweep, 23:2x D): d566-a +4 (Downloads/t180-wt-a566, sector gates on flat road, 10-30), landing-1126-batch +14 (Downloads/t180-wt-p-1126, the 11-26 batch), p-flow-ai +2 (Downloads/t180-wt-p-flow, L217 AI line), d693-flight-model-c +1 (consonance-scratch/c-d693/wt, flight model fitted on his jumps), d567-o +1 (Downloads/t180-wt-o567, kn5-move-gate tool). UNRULED: not yet checked whether t180 main holds each by patch. First on L: `git cherry origin/main <branch>` per branch; a `+` that matters is his to call up, the rest is stale. They live on D's disk only, so check them on D next session. Branches with no upstream were not counted.
+
+## Owed in tooling (small, L)
+- `consonance/tools/lap-open.js:20` reads a landed row's sha against LIGHTHOUSE origin/main, so a t180 lap's t180 sha can never be an ancestor and the row reads open. The chair worked round it in LAP.md (D724 → 92a323016, D725 → c5ab1350f, lighthouse commits; status text keeps the t180 sha). Fix: lap-open accepts a t180 sha for a t180 lap (check it against t180 origin/main).
 
 ## Left on D, not in git (on purpose)
 - 31 untracked `_evidence` folders under `exo_memory/handback/` (213 files, up to 5.1 GB, pictures and renders): they stay on D.
