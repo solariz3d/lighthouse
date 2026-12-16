@@ -357,3 +357,15 @@ test('W5 (iv): a tmp_pack_* left by an earlier fetch does not extend the wait (t
   assert.ok(w.ms < 6000, 'ended at ' + w.ms + ' ms: ' + JSON.stringify(w));
   assert.strictEqual(w.alive, false, 'the child was left running');
 });
+
+test('the pull fetches every origin head, not main alone: a branch pushed to origin has its tracking ref after the launch', () => {
+  const w = world();
+  git(w.d, 'checkout', '-q', '-b', 'side');
+  fs.writeFileSync(path.join(w.d, 'side.txt'), 'side\n');
+  git(w.d, 'add', '--', 'side.txt'); git(w.d, 'commit', '-q', '-m', 'side'); git(w.d, 'push', '-q', 'origin', 'side');
+  git(w.d, 'checkout', '-q', 'main');
+  w.upstream('other.txt', 'new\n');
+  w.launch();
+  assert.strictEqual(w.head(), w.originHead());
+  assert.strictEqual(git(w.l, 'for-each-ref', '--format=%(objectname)', 'refs/remotes/origin/side'), git(w.d, 'rev-parse', 'side'));
+});
