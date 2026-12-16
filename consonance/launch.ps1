@@ -605,7 +605,10 @@ function Update-FromOrigin {
 
     $psi = New-Object System.Diagnostics.ProcessStartInfo
     $psi.FileName = $git
-    $psi.Arguments = "-C `"$repo`" -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=15 -c fetch.unpackLimit=1 fetch --quiet --progress origin main"
+    # Every head, not main alone: tools\handoff-check.js counts each origin branch's commits not in main from refs/remotes/origin/*,
+    # and a main-only fetch left those refs a snapshot (86 tracked against 113 heads on origin). No --prune: a head deleted on origin
+    # keeps its tracking ref here until someone prunes; a ref deletion is not this fetch's call. One fetch, so the ceiling below is unchanged.
+    $psi.Arguments = "-C `"$repo`" -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=15 -c fetch.unpackLimit=1 fetch --quiet --progress origin +refs/heads/*:refs/remotes/origin/*"
     $psi.UseShellExecute = $false
     $psi.CreateNoWindow = $true
     $psi.RedirectStandardError = $true   # drained asynchronously below: an undrained --progress pipe can stall git
