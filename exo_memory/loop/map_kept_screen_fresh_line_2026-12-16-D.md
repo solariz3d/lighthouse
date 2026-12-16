@@ -23,8 +23,11 @@ Falsifier: with a real xterm (headless Edge, as in pane-hidden.test.js), write o
 ## Fix shape (the chair's split)
 Both respawns emit `pane-exit {pane: sid, action: "reopening"}` before the kill (the same payload :13851 sends). The UI then holds output and reads the old screen intact at `pane-reopened`. Rust: the Rust lap 5b or the next Rust build. Pin it with a Rust wiring test (emit before `kill()` in both functions) plus the JS red above.
 
-## Prior attempts
-D143 (term.js:1119) and L384/L390 built the hold for ↻ and the pane-exit reopen; the fresh-line respawn (L370 piece 8) came later and never joined it.
+## Prior attempts (this is being worked out again: read these first)
+- D143 (term.js:1119) and L384/L390 built the hold for ↻ and the pane-exit reopen. The fresh-line respawn (L370 piece 8) came later and never joined it.
+- Filed already: `loop/handoff_lighthouse_2026-12-16-L.md:26` ("the fresh line cuts off a reply he has not read", three times on L) → `loop/map_all_lighthouse_2026-12-16-D.md:23` item 1 → D727 node fresh (O), `loop/packet_d727_rust_lap_2026-12-16.md:24-30`.
+- O's branch d727-fresh-O (9be208cb5, in d727-land-R): the line now waits 10 min after an unread reply and an empty composer, and writes one dim "went fresh" line onto the OLD screen before the spawn. It does NOT send `reopening`, so nothing is held. O's hand-back (`handback/p-d727-fresh-O_2026-12-16.md:25`, `:29`) says its kept-screen check ran on a stub terminal with no new-child bytes before `pane-reopened`, and the real xterm/conpty path is "untested here". His 10:58 report is that path failing live (on the running exe, before D727).
+- So after D727 the line fires less often, but when it does fire, the last screen (the reply plus O's notice) is still at risk. This map is the missing half of D727 item 1, not a new item.
 
 ## Absent
 - On D I have no recorded pty bytes of a seat's first paint. L's stream (`C:\consonance-scratch\a-l384-band\stream2.jsonl`) is on L only.
