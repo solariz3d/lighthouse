@@ -1,0 +1,16 @@
+{
+  "lap": "L384",
+  "base": {"C:/Consonance/lighthouse": "f3e4442eeb1225e47264f5ce86e25324987c5283"},
+  "nodes": [
+    {"id": "spawn", "pane": "P", "packet": "exo_memory/loop/packet_l384_pane_scroll_2026-12-16.md",
+     "handback": "exo_memory/handback/p-l384-spawn-P_2026-12-16.md",
+     "allow": ["consonance/src-tauri/src/main.rs", "consonance/src-tauri/src/retire.rs", "consonance/src-tauri/src/mcp.rs", "consonance/src-tauri/src/graph.rs", "consonance/src-tauri/src/MAP.md", "consonance/tools/**", "consonance/hooks/**"],
+     "tests": []},
+    {"id": "keptscreen", "pane": "C", "packet": "exo_memory/loop/packet_l384_pane_scroll_2026-12-16.md",
+     "handback": "exo_memory/handback/p-l384-keptscreen-C_2026-12-16.md",
+     "allow": ["consonance/ui/term.js", "consonance/ui/pane-reopen.test.js", "consonance/src-tauri/src/MAP.md"],
+     "tests": ["consonance/ui/pane-reopen.test.js"]}
+  ],
+  "edges": [],
+  "land_gates": ["lap", "digest", "private", "map", "scope", "tests"]
+}
