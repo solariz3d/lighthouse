@@ -80,7 +80,7 @@ function ensureListeners() {
   const listen = window.__TAURI__.event.listen;
   listen('pty-output', (e) => {
     const p = panes.get(e.payload.pane);
-    if (p) p.term.write(new Uint8Array(e.payload.data));
+    if (p) paneOutput(p, new Uint8Array(e.payload.data));
   });
   listen('pty-exit', (e) => {
     const p = panes.get(e.payload);
@@ -454,13 +454,37 @@ function attachPane(id, label, cwd, role, container, kept) {
     cursorStyle: 'bar',
     cursorInactiveStyle: 'outline',
     scrollback: 8000,
+    // the view is placed by settleBand, not snapped to the buffer's bottom on each key (that would show the band again
+    // until the next output); a key or a paste puts the view back at the input through backToInput instead
+    scrollOnUserInput: false,
     theme: { background: '#0B0E14', foreground: '#E6EAF2', cursor: '#5EEAD4', cursorAccent: '#0B0E14', selectionBackground: '#2E3A5C' },
   });
   const fit = new FitAddon.FitAddon();
   term.loadAddon(fit);
   const host = el.querySelector('.pterm');
   term.open(host);
-  host.addEventListener('mousedown', () => term.focus());
+  term.write(BAND_FLOOR);
+  host.addEventListener('mousedown', (e) => {
+    const p = panes.get(id);
+    // a press on the scrollbar is the user moving the view; anywhere else, a view the user did not leave up comes back
+    if (p && e.target && e.target.classList && e.target.classList.contains('xterm-viewport')) p.onBar = true;
+    else if (p && !p.byHand) settleBand(p, true);
+    term.focus();
+  });
+  host.addEventListener('mouseup', () => { const p = panes.get(id); if (p && p.onBar) { p.onBar = false; setTimeout(() => readHand(p), 0); } });
+  // capture: these run before xterm's own handlers, which stop a page scroll's keydown from reaching the host
+  host.addEventListener('wheel', (e) => {
+    const p = panes.get(id);
+    if (!p) return;
+    if (e.deltaY < 0) p.byHand = true;   // up: the user is reading back; nothing moves the view until they return
+    else setTimeout(() => readHand(p), 0);
+  }, { passive: true, capture: true });
+  host.addEventListener('keydown', (e) => {
+    const p = panes.get(id);
+    if (p && e.shiftKey && (e.key === 'PageUp' || e.key === 'PageDown')) setTimeout(() => readHand(p), 0);
+  }, true);
+  if (term.textarea) term.textarea.addEventListener('focus', () => { const p = panes.get(id); if (p && !p.byHand) settleBand(p, true); });
+  term.onKey(() => { const p = panes.get(id); if (p) backToInput(p); });
   term.onData((d) => inv('pty_write', { pane: id, data: d }));
 
   // Copy-on-select: write the selection to the NATIVE clipboard the instant it's made,
@@ -479,7 +503,10 @@ function attachPane(id, label, cwd, role, container, kept) {
   // every newline in the clipboard is read as Enter and submits the chunk early. No \r, so it
   // doesn't auto-send: the text lands in the input, the chair reviews and hits Enter.
   function writePaste(t) {
-    if (t) inv('pty_write', { pane: id, data: '\x1b[200~' + t + '\x1b[201~' });
+    if (!t) return;
+    const p = panes.get(id);
+    if (p) backToInput(p);
+    inv('pty_write', { pane: id, data: '\x1b[200~' + t + '\x1b[201~' });
   }
   function pasteInto() {
     inv('clipboard_read').then(writePaste).catch(() => {});
@@ -1013,6 +1040,7 @@ function fitPane(id) {
     // scrollback (the rare "input bar glued to the last output" artifact). Skip unchanged resizes.
     if (rows !== p.sentRows || cols !== p.sentCols) {
       p.sentRows = rows; p.sentCols = cols;
+      p.band = 0;   // the reflow moved the rows; the repaint this resize brings settles the band again
       inv('pty_resize', { pane: id, rows, cols });
     }
   } catch (_) {}
@@ -1082,24 +1110,27 @@ function markDead(id) {
 // FRESH PTY, born at 34x120. Two things made it paint over the dead one's screen at the wrong width: nothing reset the
 // xterm, so the new claude drew over the old buffer; and fitPane sends pty_resize only when the fitted size differs
 // from the last one SENT, which after a reopen it does not — so the new PTY never learned its size. Both are undone
-// here, before the new process can write, and ↻ and the automatic reopen both come through it.
+// here, and ↻ and every pane-reopened come through it.
 //
-// One reopen, one reset: the automatic reopen comes through here twice ('reopening', then 'reopened'), and a failed reopen
-// leaves the pane waiting for the next try. `p.awaitingSession` is set by the reset and cleared when a new session lands
-// (onPaneReopened, or a ↻ that started), so a second call before then neither resets nor draws a second divider.
-function resetForReopen(p) {
+// Resume or fresh: the backend decides whether the new process resumes the session only after it is asked to reopen
+// (pane-reopened's `resume`, pty_reopen's return), and the new process can write before that answer reaches the pane.
+// So the pane's output is HELD from the ask ('reopening', or the ↻ click) to the answer, and the reset happens at the
+// answer, before the held bytes are written: the new process still never draws over the old screen. A resume keeps no
+// block (Claude Code prints the resumed chat itself, so a kept block would show it twice); a fresh start keeps the
+// session before this gap above one divider. A reopen that fails resets nothing, so the old screen stays as it was.
+function resetForReopen(p, resume) {
   p.el.classList.remove('dead');
   const btn = p.el.querySelector('.preopen');
   if (btn) btn.remove();
-  if (!p.awaitingSession) {
-    const kept = keptScreen(p.term);
-    p.term.reset();
-    // The reset alone left a fresh start on a blank pane, and the user could not see where the seat had been. The session
-    // before this gap goes back above a divider, dimmed, as plain text, before the new process writes. It is on screen
-    // only: the new session never reads the terminal.
-    if (kept) p.term.write(`\x1b[2m${kept}\r\n${KEPT_DIVIDER}\x1b[0m\r\n\r\n`);
-    p.awaitingSession = true;
-  }
+  const kept = resume ? '' : keptScreen(p.term);
+  p.term.reset();
+  p.band = 0;
+  p.byHand = false;
+  p.term.write(BAND_FLOOR);
+  // The reset alone left a fresh start on a blank pane, and the user could not see where the seat had been. The session
+  // before this gap goes back above a divider, dimmed, as plain text, before the new process writes. It is on screen
+  // only: the new session never reads the terminal.
+  if (kept) p.term.write(`\x1b[2m${kept}\r\n${KEPT_DIVIDER}\x1b[0m\r\n\r\n`);
   p.sentRows = undefined;
   p.sentCols = undefined;
 }
@@ -1130,35 +1161,50 @@ function keptScreen(term) {
   return seg.join('\r\n');
 }
 
+// Every pty byte for a pane comes through here: written, then the band settled; or held while a reopen is being decided.
+function paneOutput(p, data) {
+  if (p.held) { p.held.push(data); return; }
+  p.term.write(data, () => settleBand(p));
+}
+function holdOutput(p) { if (!p.held) p.held = []; }
+function releaseOutput(p) {
+  const held = p.held;
+  p.held = null;
+  if (held) for (const d of held) paneOutput(p, d);
+}
+
 async function reopenPane(id) {
   const p = panes.get(id);
   if (!p) return;
-  resetForReopen(p);
+  holdOutput(p);
+  let resume;
   try {
-    await inv('pty_reopen', { pane: id, cwd: p.cwd || '' });
+    resume = await inv('pty_reopen', { pane: id, cwd: p.cwd || '' });
   } catch (e) {
+    releaseOutput(p);
     setStatus('reopen failed: ' + e);
     markDead(id);
     return;
   }
-  p.awaitingSession = false;   // the new session started: the next gap keeps it
+  resetForReopen(p, resume === true);
+  releaseOutput(p);
   setSeatWake(p.role, 'awake');
   setTimeout(() => fitPane(id), 80);
   p.term.focus();
 }
 
-// D143: the backend's reading of an exit. 'reopening' — a fixed seat's one automatic reopen is starting, so the
-// terminal is reset BEFORE the new process writes; 'prompt' / 'exited_again' — nothing will reopen it, ↻ is the way;
-// 'reopen_failed' — the automatic reopen was refused, so the pane goes back to dead with its ↻. Never 'awake' here.
+// D143: the backend's reading of an exit. 'reopening' — a fixed seat's one automatic reopen is starting, so the pane's
+// output is held until pane-reopened says resume or fresh; 'prompt' / 'exited_again' — nothing will reopen it, ↻ is the
+// way; 'reopen_failed' — the automatic reopen was refused, so the pane goes back to dead with its ↻. Never 'awake' here.
 function onPaneExit(payload) {
   const p = payload && panes.get(payload.pane);
   if (!p) return;
   if (payload.action === 'reopening') {
     setSeatWake(p.role, 'reopening');
-    resetForReopen(p);
-    p.term.write('\x1b[2m— the process exited; reopening it once, resuming the same session —\x1b[0m\r\n');
+    holdOutput(p);
     return;
   }
+  releaseOutput(p);
   setSeatWake(p.role, 'exited');
   if (payload.action === 'reopen_failed') {
     p.term.write('\r\n\x1b[2m— the automatic reopen failed; ↻ retries it —\x1b[0m\r\n');
@@ -1166,18 +1212,95 @@ function onPaneExit(payload) {
   }
 }
 
-// D143: the automatic reopen landed — the new PTY is in the map, so its size can be sent (resetForReopen cleared the
-// last-sent size, so fitPane sends it even though the pane's own size did not change).
-function onPaneReopened(id) {
+// D143: a new session landed — the automatic reopen, or a respawn (a lap close, or the seat going fresh) that can land
+// after the old child's exit dimmed the pane, or with no exit event at all (the hub killed the old child itself). Either
+// way the new session is live: undim it, reset the screen for it, and let fitPane send the new PTY its size
+// (resetForReopen cleared the last-sent size, so fitPane sends it even though the pane's own size did not change).
+// The payload is { pane, resume }; a bare pane id is read as a fresh start.
+function onPaneReopened(payload) {
+  const obj = payload && typeof payload === 'object';
+  const id = obj ? payload.pane : payload;
+  const resume = obj && payload.resume === true;
   const p = panes.get(id);
   if (!p) return;
-  // a respawn (a lap close, or the seat going fresh) can land after the old child's exit dimmed the pane, or with no exit
-  // event at all (the hub killed the old child itself): either way the new session is live, so undim it, clear the old
-  // screen (unless the 'reopening' before it already did) and let fitPane send the new PTY its size
-  resetForReopen(p);
-  p.awaitingSession = false;   // the new session landed: the next gap keeps it
+  const automatic = !!p.held;   // held since 'reopening': the one automatic reopen, now decided
+  resetForReopen(p, resume);
+  if (automatic) {
+    p.term.write(resume
+      ? '\x1b[2m— the process exited and was reopened once, resuming the same session —\x1b[0m\r\n'
+      : '\x1b[2m— the process exited and was reopened once, as a new session: there was none to resume —\x1b[0m\r\n');
+  }
+  releaseOutput(p);
   setSeatWake(p.role, 'awake');
   setTimeout(() => fitPane(id), 80);
+}
+
+// The blank band under the input. A seat's Claude Code (classic renderer, on the Windows pty) repaints its screen with
+// absolute positions. While its live block (spinner, tip, queued line) is tall the screen scrolls and rows go into the
+// scrollback; when the block shrinks, the shorter repaint leaves blank rows under the input, and no terminal pulls rows
+// back out of the scrollback. So after each write the VIEW is moved up by those blank rows (`p.band`), never the
+// buffer: the pty's next absolute repaint still lands where it would have.
+// - The view is left alone while the user has scrolled up to read (`p.byHand`); a key, a paste, or scrolling back to the
+//   bottom ends that. Focus, a click, or the next output brings back a view the user did not move.
+// - A band that grows (content shrank) is applied only after BAND_SETTLE_MS without output, because a repaint passes
+//   through tall blank states mid-flight; one that shrinks (content grew) is applied at once, so nothing is hidden
+//   under the pane's edge.
+// - BAND_FLOOR, written under every new session, is blank scrollback: a session shorter than the pane still has rows
+//   to move the view into, so its input sits at the pane's bottom too. keptScreen drops those blank lines.
+const BAND_SETTLE_MS = 150;
+const BAND_FLOOR = '\r\n'.repeat(240);
+
+// The blank rows under the last row with text, counted from the bottom of the screen; the cursor's row counts as
+// content. At most baseY: the view cannot move above the top of the scrollback.
+function bandRows(rows, cursorRow, baseY) {
+  let last = rows.length - 1;
+  while (last >= 0 && last > cursorRow && !String(rows[last]).trim()) last--;
+  return Math.max(0, Math.min(rows.length - 1 - last, baseY));
+}
+
+function screenRows(term) {
+  const buf = term.buffer.active;
+  const rows = [];
+  for (let i = 0; i < term.rows; i++) {
+    const line = buf.getLine(buf.baseY + i);
+    rows.push(line ? line.translateToString(true) : '');
+  }
+  return rows;
+}
+
+function placeView(p, k) {
+  const buf = p.term.buffer.active;
+  const move = (buf.baseY - k) - buf.viewportY;
+  if (move) p.term.scrollLines(move);
+  p.band = k;
+}
+
+// `quiet`: no output is pending (the settle timer fired, or the user came back to the pane), so a growing band is applied now.
+function settleBand(p, quiet) {
+  clearTimeout(p.bandTimer);
+  p.bandTimer = null;
+  const buf = p.term.buffer && p.term.buffer.active;
+  if (!buf || buf.type !== 'normal' || p.byHand) return;
+  const k = bandRows(screenRows(p.term), buf.cursorY, buf.baseY);
+  const band = p.band || 0;
+  if (quiet || k <= band) { placeView(p, k); return; }
+  placeView(p, band);
+  p.bandTimer = setTimeout(() => settleBand(p, true), BAND_SETTLE_MS);
+}
+
+// After the user moved the view (wheel, scrollbar, Shift+PageUp/Down): left up is theirs; back at the bottom is the input.
+function readHand(p) {
+  const buf = p.term.buffer && p.term.buffer.active;
+  if (!buf) return;
+  const off = buf.baseY - buf.viewportY;
+  p.byHand = off !== 0 && off !== (p.band || 0);
+  if (!p.byHand) settleBand(p, true);
+}
+
+// A key or a paste: the user is at the input, so the view goes back to it.
+function backToInput(p) {
+  p.byHand = false;
+  settleBand(p, true);
 }
 
 function renderResonance(r) {
