@@ -204,7 +204,10 @@ seat's in-flight file. Checkable from git history.*
   gates read its `BASE:` line there (`graph_gates.rs`).
 - When the lap changed a repository, carry one line per repository above the `SOURCES:` line,
   `BASE: <checkout path> <base sha>`: the checkout you worked in and the commit your packet names as the base (a sha, never a
-  branch name). A lap that changed no repository carries none.
+  branch name). A lap that changed no repository carries none. In a graph lap the graph's `base` lists every repository a
+  node may change (its hand-back commit's repository too), so each BASE line has a matching base: every BASE line must name
+  one of the graph's `base` shas, or map, scope and tests are red (`graph_gates.rs`, D727). The graph's author adds the base;
+  the builder never drops a line to pass. Why (D730): it fails closed, so no repository a node changes goes unchecked.
   Why: the map gate (`mcp.rs` `map_gate`, D586; `consonance/GATES.md` section 7) diffs base..HEAD there and warns or refuses
   when source files were created or deleted with no MAP.md change; a ring without the line is delivered marked "NO map check"
   and counted, so without it the gate only counts skips. Above SOURCES, so the SOURCES line stays the one just above NEXT; since L307
