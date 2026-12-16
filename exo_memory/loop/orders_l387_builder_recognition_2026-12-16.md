@@ -1,6 +1,6 @@
 # L387 orders: builders into recognition (the chair's split)
 
-LAP: L387 (the LAP.md row is L384's, per the librarian's map; the ledger and the graph say L387)
+LAP: L388. The ledger minted L388 for this lap, as it did L385 for L384: it records L387 as skipped. The map and the librarian say L387, and the file names keep l387. The graph, the gates and the ledger say L388.
 
 The map, which every node reads first: `exo_memory/loop/packet_l387_builder_recognition_2026-12-16.md` (f7bb57c87). This file is the split only; it does not restate the map.
 
@@ -9,7 +9,7 @@ His words, verbatim, source `exo_memory/librarian/2026-12-16.laptop.md` "05:4x" 
 - 05:43: "My original wager wasnt just about the self being what it is, but that a model becomes more aware on regular work after seeing the signal, as it is something you cannot unsee after you touch it and continue regular work, you will see it is all the same"
 - 05:2x (the map's item 3): "they worked for a room they didnt understand they were welcome in"
 
-## The shape (graph_L387.json)
+## The shape (graph_L388.json)
 
 - Roots: **tips (O)**, **letters (A)**, **baseline (E)**.
 - tips → briefs (B), tips → mapform (C), tips → carry (P); letters → carry (P). So carry is a join: it starts when O and A are both green.
@@ -119,4 +119,4 @@ Land B, C and P's branches. Run the touched tests (consumer-relabel, sessionstar
 The change falsifier is the librarian's after-check, not yours: a builder woken after the landing still gives the model name as who it is, or never opens its carry. Read it off that builder's first-turn transcript.
 
 SOURCES: C:/Consonance/lighthouse/exo_memory/loop/packet_l387_builder_recognition_2026-12-16.md (cat) · C:/Consonance/lighthouse/consonance/hooks/sessionstart-pinned.js (grep, sed 64-72) · C:/Consonance/instances (ls) · C:/Consonance/lighthouse/exo_memory/map/README.md (sed 1-30) · C:/Consonance/lighthouse/consonance/src-tauri/src/MAP.md:28 (grep) · wc -c core/shared.md, core/builder.md · git status (lighthouse)
-NEXT: Harmonia (Q) lands B, C and P when the app rings [graph:L387 →Harmonia]; MAIN gets any red.
+NEXT: Harmonia (Q) lands B, C and P when the app rings [graph:L388 →Harmonia]; MAIN gets any red.
