@@ -152,8 +152,9 @@ fn gauges_speak_in_numbers_not_verdicts() {
 }
 
 /// Stage 9: every chair verb in the MCP layer must pass the token gate. Lexical tripwire —
-/// the number of `async fn chair_*` tools must equal the number of `self.auth_chair(` call
-/// sites. A chair verb without the gate is an unaudited actuator path anyone could call.
+/// the number of token-gated tools (an `async fn chair_*`, or any tool whose signature takes
+/// the chair `token`) must equal the number of `self.auth_chair(` call sites. A chair verb
+/// without the gate is an unaudited actuator path anyone could call.
 #[test]
 fn every_chair_verb_authenticates() {
     let src = fs::read_to_string("src/mcp.rs").unwrap_or_else(|e| panic!("read src/mcp.rs: {e}"));
@@ -167,11 +168,33 @@ fn every_chair_verb_authenticates() {
     //
     // A declaration cannot be indented past its `impl` block and cannot follow anything on its
     // line; a mention inside a string always does one or the other.
-    let verbs = src
-        .lines()
-        .filter(|l| {
+    //
+    // AMENDED 2026-12-16 (pane A), by rule: THE GATE IS THE TOKEN, NOT THE NAME. `register_graph` gates on
+    // `self.auth_chair` and is not named `chair_*`, so the name-only count read 5 verbs against 6 auth
+    // calls: red over a verb that IS gated, and green the day a `chair_*` verb lost its gate beside it
+    // (5 names, 5 calls). A declaration now counts when it is named `chair_*` OR its signature takes
+    // `token`. The signature is the declaration line through the line that closes the parameter list
+    // (the first line that starts with `)`; a one-line declaration is its own signature). Both ways
+    // of missing fail red, never green: a verb that takes the token and skips the gate is one verb
+    // more than the calls, and a gated verb this cannot see is one call more than the verbs.
+    let lines: Vec<&str> = src.lines().collect();
+    let verbs = lines
+        .iter()
+        .enumerate()
+        .filter(|(i, l)| {
             let t = l.trim_start();
-            t.starts_with("async fn chair_") || t.starts_with("pub async fn chair_")
+            let Some(name) = t.strip_prefix("pub async fn ").or_else(|| t.strip_prefix("async fn ")) else {
+                return false;
+            };
+            let end = if t.contains(')') {
+                *i
+            } else {
+                lines[*i..].iter().position(|s| s.trim_start().starts_with(')')).map_or(*i, |n| *i + n)
+            };
+            let takes_token = lines[*i..=end]
+                .iter()
+                .any(|s| s.split(|c: char| !(c.is_alphanumeric() || c == '_')).any(|w| w == "token"));
+            name.starts_with("chair_") || takes_token
         })
         .count();
     // NOT anchored the same way, deliberately: `self.auth_chair(` appears mid-line inside an `if`,
@@ -184,8 +207,9 @@ fn every_chair_verb_authenticates() {
     assert!(verbs > 0, "expected chair_* verbs in src/mcp.rs (Stage 9)");
     assert_eq!(
         verbs, auths,
-        "src/mcp.rs: {verbs} chair verbs but {auths} auth_chair calls — every chair_* tool must \
-         gate on the token exactly once, or an unauthenticated path reaches the actuator"
+        "src/mcp.rs: {verbs} token-gated verbs (chair_* by name, or taking the chair token) but {auths} \
+         auth_chair calls — every such tool must gate on the token exactly once, or an unauthenticated \
+         path reaches the actuator"
     );
 }
 
