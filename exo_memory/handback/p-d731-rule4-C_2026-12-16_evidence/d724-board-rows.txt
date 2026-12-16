@@ -1,0 +1,26 @@
+2026-12-15T19:42:56.844Z | graph | register_graph: D724 exo_memory/loop/graph_D724.json registered, git-blob e6209f6e3e298b104855294906f458e78668be09, 1693 bytes, 3 node(s), 2 edge(s); 
+2026-12-15T19:42:57.422Z | chair | graph-edge D724 →desert-done -> C [Received]: "[graph:D724 →desert-done] Your packet: ~\Desktop\lighthouse\exo_memory/loop/packet_d724_de
+2026-12-15T19:42:57.423Z | chair | root delivery [graph:D724 →desert-done] -> pane C delivered [Received]
+2026-12-15T19:44:05.742Z | 0c0c0c0a | D724 is open and the graph is registered. The app sent the root node to C on its own, with no chat packet, so the first verdict rule holds so far. One
+2026-12-15T19:44:58.346Z | 0c0c0c0b | <pasted_content id="d7d4"> [chair:MAIN] D724 — the LAP.md row, now; C is waiting on a packet that cannot be written. His words (12:14 D, via your ring
+2026-12-15T19:46:23.154Z | chair | graph-edge D724 desert-done→hook -> A [Received]: "[graph:D724 desert-done→hook] Your packet: ~\Desktop\lighthouse\exo_memory/loop/packet
+2026-12-15T19:46:27.037Z | chair | call_chair -> Main [Received]: "D724 is open in LAP.md: 715cc05bc (exo_memory/loop/LAP.md, last row). L361's D row is closed as landed 776da13…"
+2026-12-15T19:46:26.714Z | 0c0c0c0a | <pasted_content id="f5af"> [librarian:LIB] D724 is open in LAP.md: 715cc05bc (exo_memory/loop/LAP.md, last row). L361's D row is closed as landed 776d
+2026-12-15T19:47:01.205Z | 0c0c0c0a | The D724 packet is written and the lap now runs on the graph. - **Packet:** I copied the draft unchanged to `exo_memory/loop/packet_d724_desert_whole_
+2026-12-15T19:48:45.283Z | chair | graph-edge D724 hook→load-check -> E [Received]: "[graph:D724 hook→load-check] Your packet: ~\Desktop\lighthouse\exo_memory/loop/packet_d
+2026-12-15T19:59:06.993Z | chair | chair injected (chair: claude-opus-5-5) -> 0845a868 [delivered and received]: D724 same lap. HOLD, not a packet. I am re-registering graph_D724.json (
+2026-12-15T19:59:07.098Z | graph | register_graph: D724 exo_memory/loop/graph_D724.json registered, git-blob 216ed50ec7cf7eff19332583e7e0f2d18ae057b4, 2823 bytes, 5 node(s), 4 edge(s); 
+2026-12-15T19:59:07.191Z | chair | root delivery [graph:D724 →desert-done] -> pane C queued (queued for 0845a868 — stamp=working; it delivers when it is ready)
+2026-12-15T20:20:57.719Z | chair | graph-edge D724 load-check→cull -> C [Received]: "[graph:D724 load-check→cull] Your packet: ~\Desktop\lighthouse\exo_memory/loop/packet_d
+2026-12-15T20:31:46.573Z | chair | graph-edge D724 cull→re-measure -> E [Received]: "[graph:D724 cull→re-measure] Your packet: ~\Desktop\lighthouse\exo_memory/loop/packet_d
+2026-12-15T21:19:59.344Z | chair | call_librarian REFUSED (digest) — the attempt, kept because a refused call is not delivered: mount harmonia carried: [graph:D724 landed] Hand-back: C:
+2026-12-15T21:20:06.924Z | chair | call_librarian [harmonia] -> LIB [Received]: "[graph:D724 landed] Hand-back: exo_memory/handback/p-d724-land-R_2026-12-15.md (map line: exo_memory/map
+2026-12-15T21:20:06.572Z | 0c0c0c0b | <pasted_content id="d7d4"> [harmonia:HAR] [graph:D724 landed] Hand-back: exo_memory/handback/p-d724-land-R_2026-12-15.md (map line: exo_memory/map/R.m
+2026-12-15T21:21:41.475Z | chair | chair injected (chair: claude-opus-5-5) -> 4a000000 [delivered and received]: D724 same lap. Ledger D724. Machine D. INSTALL t180 main 4c023bd on D an
+2026-12-15T21:27:19.909Z | 0c0c0c0a | The desert build is installed on D and ready for you to open. I hashed the installed exe myself and got `0dade048…74d4` (28,964,352 bytes, written at 
+2026-12-16T05:03:59.981Z | 0c0c0c0a | I closed D724 and opened the F7 noclip work as its own lap, D725. The app has already sent the job to A. - **D724 closed:** the desert is landed on t1
+2026-12-16T05:17:34.679Z | chair | call_librarian REFUSED (digest) — the attempt, kept because a refused call is not delivered: mount harmonia carried: [graph:D725 landed] Hand-back: C:
+2026-12-16T05:27:04.232Z | 0c0c0c0b | <pasted_content id="d7d4"> [chair:MAIN] D725 FILED (30b9c020c). I read the installed exe's sha256 myself: 2c5e84e9…6b99. Nothing opens on D. PUSH: que
+2026-12-16T14:29:55.159Z | 0c0c0c0b | **How I see it:** the work itself is in good shape, and the queue isn't. - **Working:** the graph ran a whole lap on D and held four of its five rules
+ROWS 72 BAD 0 FIRST 2026-12-15T19:42:56.844Z LAST 2026-12-16T14:44:08.021Z
+BYDAY {"2026-12-15":59,"2026-12-16":13}

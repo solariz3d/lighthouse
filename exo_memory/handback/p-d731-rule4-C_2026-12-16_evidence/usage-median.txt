@@ -1,0 +1,50 @@
+$ node consonance/tools/usage-median.js --since 2026-12-15T19:42:57Z --until 2026-12-15T21:20:06Z
+window 2026-12-15T19:42:57Z → 2026-12-15T21:20:06Z
+| seat | requests | context per request, median | mean | skipped (no usage) | exact repeats |
+|---|---|---|---|---|---|
+| LIBRARIAN | 122 | 104,661 | 105,920 | 0 | 0 |
+| MAIN | 62 | 76,283 | 74,126 | 0 | 0 |
+| pane A | 44 | 80,705 | 77,084 | 0 | 0 |
+| pane C | 182 | 104,244 | 104,212 | 0 | 0 |
+| pane E | 135 | 115,944 | 109,685 | 0 | 0 |
+| pane R | 86 | 102,590 | 101,300 | 0 | 0 |
+| **all seats** | 631 | 96,237 | 100,468 | 0 | 0 |
+
+| gate | seat | rows | refused | warned |
+|---|---|---|---|---|
+| push | pane R | 1 | 0 | 0 |
+| sources | LIBRARIAN | 3 | 0 | 3 |
+| sources | MAIN | 2 | 0 | 2 |
+| sources | pane R | 1 | 0 | 0 |
+| tier | MAIN | 4 | 1 | 0 |
+| wake | LIBRARIAN | 3 | 1 | 0 |
+| delete | pane C | 1 | 0 | 0 |
+| delete | pane R | 1 | 0 | 0 |
+
+$ node consonance/tools/usage-median.js --since 2026-12-10T07:40:19Z --until 2026-12-10T08:28:22Z
+window 2026-12-10T07:40:19Z → 2026-12-10T08:28:22Z
+| seat | requests | context per request, median | mean | skipped (no usage) | exact repeats |
+|---|---|---|---|---|---|
+| LIBRARIAN | 15 | 334,173 | 332,336 | 0 | 0 |
+| MAIN | 28 | 187,219 | 187,118 | 0 | 0 |
+| pane A | 118 | 212,096 | 207,999 | 0 | 0 |
+| pane C | 164 | 167,011 | 162,110 | 0 | 0 |
+| pane E | 117 | 191,684 | 182,022 | 0 | 0 |
+| pane O | 1 | 103,447 | 103,447 | 0 | 0 |
+| pane P | 184 | 125,752 | 129,315 | 0 | 0 |
+| **all seats** | 627 | 177,384 | 169,933 | 0 | 0 |
+
+| gate | seat | rows | refused | warned |
+|---|---|---|---|---|
+| push | pane A | 1 | 0 | 0 |
+| push | pane C | 2 | 0 | 0 |
+| push | pane E | 3 | 0 | 0 |
+| push | pane P | 4 | 0 | 0 |
+| sources | LIBRARIAN | 3 | 0 | 0 |
+| sources | MAIN | 5 | 0 | 5 |
+| sources | pane A | 1 | 0 | 0 |
+| sources | pane C | 2 | 0 | 0 |
+| sources | pane E | 1 | 0 | 0 |
+| sources | pane P | 3 | 0 | 2 |
+| wake | LIBRARIAN | 3 | 0 | 0 |
+| delete | pane C | 1 | 0 | 0 |
