@@ -1,0 +1,13 @@
+{
+  "lap": "D725",
+  "base": {"C:/Users/nname/Downloads/t180-fresh": "4c023bd7ff93a11995753271f057aed847840a8c"},
+  "nodes": [
+    {"id": "noclip", "pane": "A", "packet": "exo_memory/loop/packet_d725_hub_noclip_2026-12-15.md",
+     "handback": "exo_memory/handback/p-d725-noclip-A_2026-12-15.md",
+     "allow": ["app/home/world/world.js", "app/home/world/noclip.js", "app/camera/cameras.js", "app/test/world-noclip.test.js", "CHANGELOG.md", "MAP.md"],
+     "tests": ["app/test/world-noclip.test.js", "app/test/camera.test.js", "app/test/world-orbit.test.js", "app/test/world-idlecam.test.js",
+               "app/test/world-turn.test.js", "app/test/world-loop.test.js", "app/test/world-desert.test.js", "app/test/world-wheelsteer.test.js"]}
+  ],
+  "edges": [],
+  "land_gates": ["lap", "digest", "private", "map", "scope", "tests"]
+}
