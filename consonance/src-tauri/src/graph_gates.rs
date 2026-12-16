@@ -18,10 +18,11 @@
 //            `heavy-run.js --run --priority belownormal`; ok when it exits 0.
 //
 // THE CHECKOUT COMES FROM THE HAND-BACK, THE COMMIT FROM THE GRAPH. A pane works in its own worktree, which only the pane can name, and
-// a hand-back that changed a repository already carries `BASE: <checkout> <sha>` (COMMITTEE.md). A BASE line counts only when its commit
-// is the same commit as one of the graph's `base` shas (both resolved in that checkout), so a pane cannot pick a base that hides its
-// diff. map, scope and tests FAIL CLOSED with no such line: the graph's author chose those gates for the edge, and a node that changed
-// nothing is given an edge without them.
+// a hand-back that changed a repository already carries `BASE: <checkout> <sha>` (COMMITTEE.md). EVERY BASE line must name the same
+// commit as one of the graph's `base` shas (both resolved in that checkout), or map, scope and tests are red, naming the line: one
+// line at any other commit is red even beside one that matches (D727), so a pane cannot pick a base that hides its diff, nor name a
+// checkout that goes unchecked. They FAIL CLOSED with no BASE line too: the graph's author chose those gates for the edge, and a node
+// that changed nothing is given an edge without them.
 //
 // THE SEAM WITH graph.rs: O's `GateCtx` (graph, edge, node, hand-back) is not on main when this lands, so `run_gate` takes the same facts
 // as plain fields (`GateInput`). At the merge O's stub body becomes a call to `run_gate` with those fields (written in the
@@ -519,6 +520,30 @@ mod graph_gates_tests {
             assert!(!r.ok && r.out.contains("malformed"), "{g}: {r:?}");
             let r = run_gate_with(g, &input(), &mut fake("BASE: W 1234567\n"));
             assert!(!r.ok && r.out.contains("is not a commit in W"), "{g}: {r:?}");
+        }
+    }
+
+    /// D727 (pane E): every BASE line must name one of the graph's commits. A second line at any other commit makes map, scope and
+    /// tests red even beside a line that matches, and the red names that line; without it the same hand-back is green.
+    #[test]
+    fn one_base_line_at_another_commit_is_red_even_beside_one_at_the_graphs() {
+        let green = |f: &mut Fake| {
+            diff(f, "consonance/src-tauri/src/graph_gates.rs\n");
+            f.tests = Some((0, "# pass 1\n# fail 0\n".into()));
+        };
+        let mut f = fake(WITH_BASE);
+        green(&mut f);
+        for g in ["scope", "tests"] {
+            let r = run_gate_with(g, &input(), &mut f);
+            assert!(r.ok, "the control, the graph's line alone, is green: {g}: {r:?}");
+        }
+        for g in ["map", "scope", "tests"] {
+            let mut f = fake("# hand-back\nBASE: W 912d7bf\nBASE: V abcdef1\nNEXT: y when z");
+            green(&mut f);
+            f.git.insert("V|rev-parse --verify --quiet abcdef1^{commit}".into(), ok("abcdef1000000000000000000000000000000000\n"));
+            f.git.insert(format!("V|rev-parse --verify --quiet {B7}^{{commit}}"), ok(&format!("{BFULL}\n")));
+            let r = run_gate_with(g, &input(), &mut f);
+            assert!(!r.ok && r.out.contains("BASE V abcdef1 is not one of the graph's base commits"), "{g}: {r:?}");
         }
     }
 
