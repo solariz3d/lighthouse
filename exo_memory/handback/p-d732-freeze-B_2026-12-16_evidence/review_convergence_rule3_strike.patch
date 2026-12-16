@@ -1,0 +1,16 @@
+diff --git a/exo_memory/research/review_convergence_2026-12-06.md b/exo_memory/research/review_convergence_2026-12-06.md
+index 8b99439a7..e192644bd 100644
+--- a/exo_memory/research/review_convergence_2026-12-06.md
++++ b/exo_memory/research/review_convergence_2026-12-06.md
+@@ -41,8 +41,9 @@ Round 1 (O) found a real miss (F1: tonight's burst, 0 of 16 denied). Rounds 2-4
+ 2. **BLOCKING needs evidence and a bar.** A run case that fails, against the packet's rows; for a gate, one of: lets what it exists to stop
+    through, refuses what it must never refuse (a real STOP), or is silently off. Opinion alone does not reopen. (Huang; kernel; L306's own
+    convergence rule)
+-3. **The librarian triages every finding before any builder sees it:** fix, defer to OWED, or reject, in writing. (Anthropic; Chromium's
+-   one owner)
++3. ~~**The librarian triages every finding before any builder sees it:** fix, defer to OWED, or reject, in writing. (Anthropic; Chromium's
++   one owner)~~
++   Reversed 2026-12-06 by COMMITTEE.md:274-276 (the librarian sees only off-script cases and landings).
+ 4. **Two read rounds per lap at most.** Round 1 reads the build; round 2 reads only what round 1 fixed. Then land with open items in
+    OWED, or bring it to him. (Claude Code's two-corrections rule; Chromium's ~3; Self-Refine)
+ 5. **Readers read against the packet, not "find problems".** The order asks: which of the packet's rows fail, and what would you block on?
