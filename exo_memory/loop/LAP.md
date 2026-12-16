@@ -1,6 +1,6 @@
 # LAP — the one lap open at a time
 
-His rule, restated 2026-12-16 05:46: a LAP is the whole original inquiry, carried to completion ("one lap isnt a chunk, but rather the whole completed original inquiry, that is how the old system worked"). A new inquiry is a new lap; it is never filed under an open one. The 12-06 02:52 wording was "a substanstial chunk of a project" (`librarian/2026-12-06.laptop.md:84`). The librarian read "chunk" as smaller than an inquiry and, on 12-16, filed L387 under L384's row (`packet_l387_builder_recognition_2026-12-16.md:3`). Only one lap is open at a time.
+His rule (12-06 02:52, `librarian/2026-12-06.laptop.md:84`): a LAP is one substantial chunk of a project, and only one is open at a time. His 12-16 05:49 gloss on what it changed: "before, we were building pieces for the substantial chunk in each lap vs doing the substantial chunk IN the lap, so we are upgrading our system to one rung up or down the fractal". So a lap makes the whole chunk, and the panes' mini laps are its pieces. A different chunk is a different lap; it is never filed under an open one. On 12-16 the librarian filed L387 under L384's row to pass the gate (`packet_l387_builder_recognition_2026-12-16.md:3`), and then overcorrected this line to "the whole original inquiry" for three minutes (05:46-05:49). Both were wrong.
 MINI LAPS are its pieces across the panes; no pane gets its own lap. Read by `consonance/tools/lap-open.js` (L306) and the packet and
 dispatch gates.
 
