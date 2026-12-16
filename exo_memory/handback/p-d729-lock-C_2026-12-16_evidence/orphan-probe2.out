@@ -1,0 +1,3 @@
+b_via_cmd: holder 18568 killed alone -> conhost.exe(904, parent 18568): dead; cmd.exe(996, parent 18568): dead; conhost.exe(21780, parent 996): ALIVE; node.exe(18296, parent 996): ALIVE
+e_via_powershell: holder 12016 killed alone -> conhost.exe(22304, parent 12016): dead; powershell.exe(17860, parent 12016): dead; conhost.exe(8644, parent 17860): ALIVE; node.exe(1548, parent 17860): ALIVE
+f_spawnSync_cmd: holder 8160 killed alone -> conhost.exe(25472, parent 8160): dead; cmd.exe(22188, parent 8160): dead; conhost.exe(18628, parent 22188): ALIVE; node.exe(23284, parent 22188): ALIVE

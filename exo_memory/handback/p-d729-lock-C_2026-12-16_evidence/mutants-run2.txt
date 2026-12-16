@@ -1,0 +1,18 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+control (unmutated copy)  pass 141 fail 0
+ 1 no young lock: YOUNG_MS is 0 (kill(0) alone takes any lock)                   CAUGHT  pass 135 fail 6  first red: D283 (RED FIRST) the claimed false takeover: kill(0) reads a 5-minute-old holder dead, tasklist reads it RUNNI
+ 2 the second witness ignored (a young lock taken on kill(0) alone)              CAUGHT  pass 132 fail 9  first red: D283 (RED FIRST) the claimed false takeover: kill(0) reads a 5-minute-old holder dead, tasklist reads it RUNNI
+ 3 "cannot tell" read as gone (null takes a young lock)                          CAUGHT  pass 139 fail 2  first red: D283 a young lock the second method CANNOT judge (null) is not taken: unknown is the safe side; it waits and f
+ 4 a lock of unknown age counts as OLD                                           CAUGHT  pass 140 fail 1  first red: D283 a lock whose age cannot be read (no started, or junk) counts as YOUNG: the second witness is asked (23.49
+ 5 the young boundary off by one ms (<=)                                         CAUGHT  pass 140 fail 1  first red: D283 an OLD lock (30 minutes or more) is taken on kill(0) alone: the second method is never asked; to the mill
+ 6 a dead holder is never taken (the TaskStop case parks the room)               SURVIVED  pass NaN fail NaN
+ 7 EPERM read as dead (a holder we may not touch is taken)                       CAUGHT  pass 139 fail 2  first red: D283 pidAlive: EPERM is alive (not allowed to touch it is not dead); ESRCH, any other error and a bad pid are 
+ 8 tasklist always says gone                                                     CAUGHT  pass 139 fail 2  first red: D283 REAL: a live holder in another process is never taken: the real kill(0) and the real tasklist both say ru
+ 9 tasklist failure read as gone                                                 CAUGHT  pass 139 fail 2  first red: D283 pidGone: tasklist is asked for exactly that pid; a listed row means running; no row (exit 0) means gone; 
+10 the race: another runner's fresh lock is kept aside, not put back             CAUGHT  pass 139 fail 2  first red: D283 a race: a LIVE lock created between the read and the takeover is put back, not clobbered, and the waiter 
+11 a reused pid is never noticed (a live stranger parks the slot)                CAUGHT  pass 138 fail 3  first red: PID REUSED by another program (alive, different image): the lock is STALE — taken over, logged as reused, reco
+12 status: a dead young lock reads free on kill(0) alone                         CAUGHT  pass 139 fail 2  first red: STATUS agrees with --run: a dead YOUNG holder that tasklist still sees running is held (2.5452ms)
+13 status: a young lock tasklist cannot judge reads free                         CAUGHT  pass 140 fail 1  first red: STATUS agrees with --run: a dead YOUNG holder the second method cannot judge is held (3.4999ms)
+
+applied 13 / caught 12 / NOT APPLIED 0
+exit 1
