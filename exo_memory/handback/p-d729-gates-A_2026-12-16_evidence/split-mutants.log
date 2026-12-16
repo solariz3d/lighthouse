@@ -1,0 +1,21 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+control (unmutated copy) tier-gate.test.js        pass 72 fail 0
+control (unmutated copy) tier-gate.lap.test.js    pass 10 fail 0
+#1 Set-Location is not followed: caught (tier-gate.test.js 71/1, tier-gate.lap.test.js 10/0)
+#2 sl and chdir are not followed: caught (tier-gate.test.js 71/1, tier-gate.lap.test.js 10/0)
+#3 pushd and Push-Location are not followed: caught (tier-gate.test.js 71/1, tier-gate.lap.test.js 10/0)
+#4 -Path and -LiteralPath are not read: caught (tier-gate.test.js 71/1, tier-gate.lap.test.js 10/0)
+#5 the follow is case-sensitive: caught (tier-gate.test.js 71/1, tier-gate.lap.test.js 10/0)
+#6 a split deny is not refused by the hook: caught (tier-gate.test.js 71/1, tier-gate.lap.test.js 10/0)
+#7 the split rule is not asked by the hook: caught (tier-gate.test.js 71/1, tier-gate.lap.test.js 10/0)
+#8 no SPLIT line is allowed: caught (tier-gate.test.js 68/4, tier-gate.lap.test.js 10/0)
+#9 an empty SPLIT line is allowed: caught (tier-gate.test.js 71/1, tier-gate.lap.test.js 10/0)
+#10 the placeholders are not refused: caught (tier-gate.test.js 71/1, tier-gate.lap.test.js 10/0)
+#11 bold is not stripped from what the line says: caught (tier-gate.test.js 71/1, tier-gate.lap.test.js 10/0)
+#12 a packet written before the gate is re-judged: caught (tier-gate.test.js 70/2, tier-gate.lap.test.js 9/1)
+#13 any existing packet is exempt: caught (tier-gate.test.js 71/1, tier-gate.lap.test.js 10/0)
+#14 a fenced SPLIT line counts: caught (tier-gate.test.js 71/1, tier-gate.lap.test.js 10/0)
+#15 a ">"-quoted SPLIT line counts: caught (tier-gate.test.js 71/1, tier-gate.lap.test.js 10/0)
+#16 a SPLIT mid-sentence counts: caught (tier-gate.test.js 71/1, tier-gate.lap.test.js 10/0)
+
+applied 16 / caught 16 / NOT APPLIED 0   (0 survived)

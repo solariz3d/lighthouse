@@ -1,0 +1,19 @@
+✖ a commit after PowerShell's Set-Location, or its aliases and Push-Location, is judged in the dir it moved to (121.5406ms)
+✖ a new packet without a SPLIT line is refused, and the reason gives the line it needs (0.1488ms)
+✖ a SPLIT line anywhere outside a fence passes: plain, as a list item, or bold (0.0918ms)
+✖ an empty or placeholder SPLIT line is refused, quoting it (0.0539ms)
+✖ a SPLIT line inside a fenced block, behind a ">" quote, or mid-sentence does not count (0.047ms)
+✖ a packet that had no SPLIT line before the gate is not re-judged; removing the line from one that had it is refused (0.0365ms)
+✖ the hook denies a Write or a commit of a new packet without a SPLIT line, and allows one with it (79.3183ms)
+ℹ tests 72
+ℹ pass 65
+ℹ fail 7
+✖ failing tests:
+✖ a commit after PowerShell's Set-Location, or its aliases and Push-Location, is judged in the dir it moved to (121.5406ms)
+  AssertionError [ERR_ASSERTION]: not followed: Set-Location '<root>'
+✖ a new packet without a SPLIT line is refused, and the reason gives the line it needs (0.1488ms)
+✖ a SPLIT line anywhere outside a fence passes: plain, as a list item, or bold (0.0918ms)
+✖ an empty or placeholder SPLIT line is refused, quoting it (0.0539ms)
+✖ a SPLIT line inside a fenced block, behind a ">" quote, or mid-sentence does not count (0.047ms)
+✖ a packet that had no SPLIT line before the gate is not re-judged; removing the line from one that had it is refused (0.0365ms)
+✖ the hook denies a Write or a commit of a new packet without a SPLIT line, and allows one with it (79.3183ms)

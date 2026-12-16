@@ -1,0 +1,3 @@
+packets 247; with a line starting SPLIT 5; denied as new 244; denied as an edit of itself 0
+  has a SPLIT-ish line yet denied: packet_seed_plant_v2_2026-09-07.md: split gate (D729): packet_seed_plant_v2_2026-09-07.md is refused. It has no SPLIT line. Add one, outside any fenced block, naming each idle pane's piece or why it has none: |   SPLIT: <each idle pane: its piece, or why none>
+  has a SPLIT-ish line yet denied: packet_t180_ci_shards_2026-12-03.md: split gate (D729): packet_t180_ci_shards_2026-12-03.md is refused. It has no SPLIT line. Add one, outside any fenced block, naming each idle pane's piece or why it has none: |   SPLIT: <each idle pane: its piece, or why none>
