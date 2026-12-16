@@ -2,7 +2,7 @@
   "_": "Exemption list for portable-paths.js. Every entry is a site that EXISTS today. A site not listed here fails the guard. Removing a site from the code and re-running --update is always welcome; adding one requires a deliberate --update and shows up in the diff.",
   "generated_by": "node consonance/tools/portable-paths.js --update",
   "counts": {
-    "BENIGN-TEST": 482,
+    "BENIGN-TEST": 502,
     "BENIGN-FIXTURE": 12,
     "REVIEW": 8,
     "DISGUISED": 15,
@@ -1635,6 +1635,27 @@
       "file": "consonance/src-tauri/src/graph.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(got.get(\"n1\").map(String::as_str), Some(\"C:/s/e/wt/handback/h1.md\"), \"{got:?}\");",
+      "key": "consonance/src-tauri/src/graph.rs\u0000assert_eq!(got.get(\"n1\").map(String::as_str), Some(\"C:/s/e/wt/handback/h1.md\"), \"{got:?}\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(got.get(\"n2\").map(String::as_str), Some(\"C:/s/o/wt/handback/h2.md\"), \"{got:?}\");",
+      "key": "consonance/src-tauri/src/graph.rs\u0000assert_eq!(got.get(\"n2\").map(String::as_str), Some(\"C:/s/o/wt/handback/h2.md\"), \"{got:?}\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(got.into_iter().collect::<Vec<_>>(), vec![(\"n2\".to_string(), \"C:/s/o/wt2/handback/h2.md\".to_string())]);",
+      "key": "consonance/src-tauri/src/graph.rs\u0000assert_eq!(got.into_iter().collect::<Vec<_>>(), vec![(\"n2\".to_string(), \"C:/s/o/wt2/handback/h2.md\".to_string())]);\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
       "text": "assert_eq!(i.base, vec![(\"C:/r\".to_string(), \"abc\".to_string())]);",
       "key": "consonance/src-tauri/src/graph.rs\u0000assert_eq!(i.base, vec![(\"C:/r\".to_string(), \"abc\".to_string())]);\u0000#1"
     },
@@ -1644,6 +1665,20 @@
       "verdict": "BENIGN-TEST",
       "text": "assert_eq!(i.handback, \"C:/w/exo_memory/handback/h1.md\");",
       "key": "consonance/src-tauri/src/graph.rs\u0000assert_eq!(i.handback, \"C:/w/exo_memory/handback/h1.md\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert!(!m.contains(\"C:/repo/handback/h2.md\"), \"not the room's path, where it is not yet: {m}\");",
+      "key": "consonance/src-tauri/src/graph.rs\u0000assert!(!m.contains(\"C:/repo/handback/h2.md\"), \"not the room's path, where it is not yet: {m}\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert!(e.contains(\"n2 (pane O): C:/s/o/wt/handback/h2.md\") && e.contains(\"n3 (pane C): C:/repo/handback/h3.md\"), \"{e}\");",
+      "key": "consonance/src-tauri/src/graph.rs\u0000assert!(e.contains(\"n2 (pane O): C:/s/o/wt/handback/h2.md\") && e.contains(\"n3 (pane C): C:/repo/handback/h3.md\"), \"{e}\");\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/graph.rs",
@@ -1663,8 +1698,22 @@
       "file": "consonance/src-tauri/src/graph.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
+      "text": "assert!(m.contains(\"handed back C:/s/o/wt/handback/h2.md, C:/repo/handback/h3.md.\"), \"{m}\");",
+      "key": "consonance/src-tauri/src/graph.rs\u0000assert!(m.contains(\"handed back C:/s/o/wt/handback/h2.md, C:/repo/handback/h3.md.\"), \"{m}\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
       "text": "assert!(m.contains(&Path::new(\"C:/r\").join(\"exo_memory/loop/p2.md\").display().to_string()), \"{m}\");",
       "key": "consonance/src-tauri/src/graph.rs\u0000assert!(m.contains(&Path::new(\"C:/r\").join(\"exo_memory/loop/p2.md\").display().to_string()), \"{m}\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert!(none.contains(\"n2 (pane O): C:/repo/handback/h2.md\"), \"no ledger path: the room's, as before: {none}\");",
+      "key": "consonance/src-tauri/src/graph.rs\u0000assert!(none.contains(\"n2 (pane O): C:/repo/handback/h2.md\"), \"no ledger path: the room's, as before: {none}\");\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/graph.rs",
@@ -1705,8 +1754,15 @@
       "file": "consonance/src-tauri/src/graph.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
-      "text": "let m = end_message(\"D900\", &g, Some(Path::new(\"C:\\\\repo\")));",
-      "key": "consonance/src-tauri/src/graph.rs\u0000let m = end_message(\"D900\", &g, Some(Path::new(\"C:\\\\repo\")));\u0000#1"
+      "text": "let given: BTreeMap<String, String> = [(\"n2\".to_string(), \"C:/s/o/wt/handback/h2.md\".to_string())].into_iter().collect();",
+      "key": "consonance/src-tauri/src/graph.rs\u0000let given: BTreeMap<String, String> = [(\"n2\".to_string(), \"C:/s/o/wt/handback/h2.md\".to_string())].into_iter().collect();\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let m = end_message(\"D900\", &g, Some(Path::new(\"C:\\\\repo\")), &BTreeMap::new());",
+      "key": "consonance/src-tauri/src/graph.rs\u0000let m = end_message(\"D900\", &g, Some(Path::new(\"C:\\\\repo\")), &BTreeMap::new());\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/graph.rs",
@@ -1733,6 +1789,27 @@
       "file": "consonance/src-tauri/src/graph.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
+      "text": "let p = prep(&regs, FAN, \"d1\", true, \"E\", \"C:\\\\s\\\\e\\\\wt\\\\handback\\\\h1.md\").unwrap();",
+      "key": "consonance/src-tauri/src/graph.rs\u0000let p = prep(&regs, FAN, \"d1\", true, \"E\", \"C:\\\\s\\\\e\\\\wt\\\\handback\\\\h1.md\").unwrap();\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let p = prep(&regs, FAN, \"d1\", true, \"O\", \"C:/s/o/wt/handback/h2.md\").unwrap();",
+      "key": "consonance/src-tauri/src/graph.rs\u0000let p = prep(&regs, FAN, \"d1\", true, \"O\", \"C:/s/o/wt/handback/h2.md\").unwrap();\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let private = carrying(edge_row(\"D901\", \"n2\", None, &[], true, 1, \"d1\"), \"C:\\\\x\\\\consonance\\\\private\\\\handback\\\\h2.md\");",
+      "key": "consonance/src-tauri/src/graph.rs\u0000let private = carrying(edge_row(\"D901\", \"n2\", None, &[], true, 1, \"d1\"), \"C:\\\\x\\\\consonance\\\\private\\\\handback\\\\h2.md\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
       "text": "let ring = format!(\"hand_on {}\", norm(\"C:\\\\r\\\\exo_memory\\\\handback\\\\h1.md\"));",
       "key": "consonance/src-tauri/src/graph.rs\u0000let ring = format!(\"hand_on {}\", norm(\"C:\\\\r\\\\exo_memory\\\\handback\\\\h1.md\"));\u0000#1"
     },
@@ -1740,8 +1817,50 @@
       "file": "consonance/src-tauri/src/graph.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
+      "text": "let root = Some(Path::new(\"C:\\\\repo\"));",
+      "key": "consonance/src-tauri/src/graph.rs\u0000let root = Some(Path::new(\"C:\\\\repo\"));\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
       "text": "let win = r\"C:\\Users\\x\\Desktop\\lighthouse\\exo_memory\\handback\\p-x_2026-12-14.md\";",
       "key": "consonance/src-tauri/src/graph.rs\u0000let win = r\"C:\\Users\\x\\Desktop\\lighthouse\\exo_memory\\handback\\p-x_2026-12-14.md\";\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "row(\"D901\", \"n2\", true, \"d1\", \"C:/s/o/wt2/handback/h2.md\"),",
+      "key": "consonance/src-tauri/src/graph.rs\u0000row(\"D901\", \"n2\", true, \"d1\", \"C:/s/o/wt2/handback/h2.md\"),\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "row(\"D901\", \"n2\", true, \"d1\", \"C:\\\\s\\\\o\\\\wt\\\\handback\\\\h2.md\"),",
+      "key": "consonance/src-tauri/src/graph.rs\u0000row(\"D901\", \"n2\", true, \"d1\", \"C:\\\\s\\\\o\\\\wt\\\\handback\\\\h2.md\"),\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "row(\"D901\", \"n3\", false, \"d1\", \"C:/red/handback/h3.md\"),",
+      "key": "consonance/src-tauri/src/graph.rs\u0000row(\"D901\", \"n3\", false, \"d1\", \"C:/red/handback/h3.md\"),\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "row(\"D901\", \"n3\", true, \"d0\", \"C:/old/handback/h3.md\"),",
+      "key": "consonance/src-tauri/src/graph.rs\u0000row(\"D901\", \"n3\", true, \"d0\", \"C:/old/handback/h3.md\"),\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "row(\"D999\", \"n3\", true, \"d1\", \"C:/other/handback/h3.md\"),",
+      "key": "consonance/src-tauri/src/graph.rs\u0000row(\"D999\", \"n3\", true, \"d1\", \"C:/other/handback/h3.md\"),\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/main.rs",
@@ -1868,6 +1987,20 @@
       "verdict": "BENIGN-TEST",
       "text": "assert_eq!(encode_cwd(\"C:\\\\Users\\\\nname\\\\Desktop\\\\brain rot\"), \"C--Users-nname-Desktop-brain-rot\");",
       "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(encode_cwd(\"C:\\\\Users\\\\nname\\\\Desktop\\\\brain rot\"), \"C--Users-nname-Desktop-brain-rot\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/main.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(g(r\"\\\\?\\C:\\a\\core\\main.md\"), r\"C:\\a\\core\\main.md\", \"a verbatim drive path\");",
+      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(g(r\"\\\\?\\C:\\a\\core\\main.md\"), r\"C:\\a\\core\\main.md\", \"a verbatim drive path\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/main.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(g(r\"C:\\a\\core\\main.md\"), r\"C:\\a\\core\\main.md\", \"a plain path is untouched\");",
+      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(g(r\"C:\\a\\core\\main.md\"), r\"C:\\a\\core\\main.md\", \"a plain path is untouched\");\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/main.rs",
@@ -2295,6 +2428,13 @@
       "verdict": "BENIGN-TEST",
       "text": "let t = \"see exo_memory/handback/p-l370-premise-C_2026-12-14.md, and (C:/lh/exo_memory/handback/p-b_2026.md). once: handback/p-b_2026.md\";",
       "key": "consonance/src-tauri/src/premise.rs\u0000let t = \"see exo_memory/handback/p-l370-premise-C_2026-12-14.md, and (C:/lh/exo_memory/handback/p-b_2026.md). once: handback/p-b_2026.md\";\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/retire.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "PathBuf::from(\"C:/Users/x/.claude/consonance-attic/C--Consonance-instances-librarian\")",
+      "key": "consonance/src-tauri/src/retire.rs\u0000PathBuf::from(\"C:/Users/x/.claude/consonance-attic/C--Consonance-instances-librarian\")\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/sync_launch.rs",
