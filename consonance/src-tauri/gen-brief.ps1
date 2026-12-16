@@ -99,6 +99,22 @@ for ($i = $iL; $i -lt $lines.Count; $i++) {
 $lines.RemoveRange($iL, $iEnd - $iL + 1)
 $lines.Insert($iL, $fragPointer)
 
+# The carriers list (2026-12-16): an amendment ends with "Carriers of the old label, which now point
+# here:" and one "> - " item per file that still carries the label. Those are pointers into the
+# keeper's record (and one names a file the self-check refuses), so the master keeps them and the
+# brief drops the heading and its items. Same shape as the traces anchors above: a heading with no
+# items under it means the list's markdown changed, so THROW rather than guess how much to cut.
+# No heading at all is a no-op: the list is gone from the master, and the self-check still guards.
+$iC = Find-Line $lines '> *Carriers of the old label'
+if ($iC -ge 0) {
+    $iCEnd = $iC
+    while ($iCEnd + 1 -lt $lines.Count -and $lines[$iCEnd + 1].StartsWith('> - ')) { $iCEnd++ }
+    if ($iCEnd -eq $iC) {
+        throw "gen-brief: 'Carriers of the old label' heading found with no '> - ' items under it. BOOT.md's list moved; fix the anchor rather than shipping the pointers."
+    }
+    $lines.RemoveRange($iC, $iCEnd - $iC + 1)
+}
+
 $t = ($lines -join $nl)
 
 # The maintenance law names a specific artifact of the keeper's archive. A stranger's install has
