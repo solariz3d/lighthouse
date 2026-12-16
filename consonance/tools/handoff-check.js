@@ -19,7 +19,9 @@
 //              exo_memory/handback) that is absent on origin/main or differs from it; and the newest lighthouse handoff written FOR this
 //              machine (handoff_lighthouse_<date>-<other machine>.md), read from origin/main.
 // 2 branches   every origin branch with commits not in origin/main, newest first. archive/ and held/ are parked by name; a branch OWED.md rules
-//              (an id `branch <name>` with status declined, done or held) reads OK with that ruling.
+//              (an id `branch <name>` with status declined, done or held) reads OK with that ruling. The branches are refs/remotes/origin/*
+//              as launch.ps1's pull last fetched them, every head (D731: it fetched main alone before, and the rest went stale). Not
+//              ls-remote here: it gives tips without their commits, and --fast takes no network. A head deleted on origin stays until pruned.
 // 3 app        the running consonance.exe's build time (its mtime) against origin/main's newest FIRST-PARENT commit touching consonance/src-tauri
 //              (a merge's time is its landing time). Code landed after the exe is OWED. The HEAD it was built from is inferred by time.
 // 3b board     <data>/board.jsonl's `NATIVE NOT SENT` rows newer than that exe, except the slash-command kind (the door working): OWED with the
