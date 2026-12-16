@@ -1,0 +1,15 @@
+# green run: cargo test --bin consonance graph (new and amended tests, then the result)
+test graph::tests::a_join_s_packet_carries_every_in_edge_s_hand_back ... ok
+test graph::tests::a_node_handed_on_green_is_not_handed_on_twice_under_the_same_registration ... ok
+test graph::tests::a_packet_says_to_hand_on_the_absolute_path_where_the_pane_wrote_it ... ok
+test graph::tests::a_root_packet_carries_its_packet_and_its_hand_back_paths ... ok
+test graph::tests::green_retires_the_sender_as_a_delivered_hand_back_does ... ok
+test graph::tests::the_end_node_is_handed_to_harmonia_with_every_hand_back_in_graph_order ... ok
+test graph::tests::the_handed_on_paths_are_read_from_this_registrations_green_rows_only ... ok
+test graph::tests::a_hand_ons_green_rows_carry_the_path_the_pane_handed_on ... ok
+test graph::tests::the_rings_name_each_hand_back_where_its_pane_handed_it_on ... ok
+test graph_gates::graph_gates_tests::map_scope_and_tests_are_red_without_a_base_line_naming_the_graphs_commit ... ok
+test graph_gates::graph_gates_tests::one_base_line_at_another_commit_is_red_even_beside_one_at_the_graphs ... ok
+test graph::tests::a_root_already_handed_on_green_is_not_delivered_again ... ok
+test result: ok. 133 passed; 0 failed; 0 ignored; 0 measured; 1648 filtered out; finished in 1.38s
+exit 0

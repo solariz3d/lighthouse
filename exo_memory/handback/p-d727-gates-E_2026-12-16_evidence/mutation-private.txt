@@ -1,0 +1,5 @@
+# mutation: carried() without the private guard: cargo test --bin consonance the_handed_on_paths_are_read
+test graph::tests::the_handed_on_paths_are_read_from_this_registrations_green_rows_only ... FAILED
+thread 'graph::tests::the_handed_on_paths_are_read_from_this_registrations_green_rows_only' (22160) panicked at src\graph.rs:1643:9:
+assertion `left == right` failed: a path into the private folder is never carried into a ring
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1780 filtered out; finished in 0.00s
