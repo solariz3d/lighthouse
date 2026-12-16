@@ -188,7 +188,8 @@ function buildDigest(ymd, events) {
 
   const sessionStops = events.filter(e => e.type === 'session_stop');
   if (sessionStops.length === 0) {
-    lines.push('No session activity recorded.');
+    // no session_stop rows is not proof of no sessions: a Stop hook that is off writes none either, so say what is missing and where it comes from
+    lines.push('No turn ends recorded (hooks/stop.js on Stop writes them; if this day had sessions, check that hook).');
     return lines.join('\n');
   }
 

@@ -64,7 +64,7 @@ test('D292 early morning (the 10-02 case): the part-day an early end writes is c
   const s = shell({ clock: '2026-10-02T10:57:04Z', rows: [stop('2026-10-02T03:00:00Z', 'eve')] });   // at the end, the log holds only what has happened
   end(s);
   fs.appendFileSync(path.join(s.sh, 'event_log.jsonl'), [stop('2026-10-02T15:00:00Z', 'day1'), stop('2026-10-02T20:00:00Z', 'day2'), stop('2026-10-03T01:00:00Z', 'day2')].join('\n') + '\n');   // the rest of local 10-02
-  assert.equal(digest(s, '2026-10-02'), '# 2026-10-02 Digest\n\nNo session activity recorded.', 'at 04:57 local nothing of 10-02 has happened: the part-day is honest');
+  assert.equal(digest(s, '2026-10-02'), '# 2026-10-02 Digest\n\nNo turn ends recorded (hooks/stop.js on Stop writes them; if this day had sessions, check that hook).', 'at 04:57 local nothing of 10-02 has happened: the part-day is honest');
   fs.utimesSync(path.join(s.sh, 'digests', '2026-10-02.md'), new Date('2026-10-02T10:57:04Z'), new Date('2026-10-02T10:57:04Z'));   // written before the day ended
   fs.writeFileSync(path.join(s.root, 'clock.js'), fs.readFileSync(path.join(s.root, 'clock.js'), 'utf8').replace(/F = \d+/, `F = ${Date.parse('2026-10-03T14:00:00Z')}`));
   start(s);
