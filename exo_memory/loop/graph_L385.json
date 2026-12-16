@@ -16,7 +16,19 @@
     {"id": "intake-caps", "pane": "B", "packet": "exo_memory/loop/packet_pane_band_resume_2026-12-16.md",
      "handback": "exo_memory/handback/p-l384-intakecaps-B_2026-12-16.md",
      "allow": ["consonance/src-tauri/src/main.rs", "consonance/src-tauri/src/MAP.md"],
-     "tests": []}
+     "tests": []},
+    {"id": "guards", "pane": "A", "packet": "exo_memory/loop/packet_l384r2_guards_A_2026-12-16.md",
+     "handback": "exo_memory/handback/p-l384-guards-A_2026-12-16.md",
+     "allow": ["consonance/src-tauri/tests/arch_test.rs", "consonance/src-tauri/src/main.rs", "consonance/src-tauri/src/MAP.md"],
+     "tests": ["consonance/ui/chain-indicator.test.js"]},
+    {"id": "portable", "pane": "E", "packet": "exo_memory/loop/packet_l384r2_portable_E_2026-12-16.md",
+     "handback": "exo_memory/handback/p-l384-portable-E_2026-12-16.md",
+     "allow": ["consonance/**"],
+     "tests": ["consonance/tools/portable-paths.test.js"]},
+    {"id": "unaddressed", "pane": "O", "packet": "exo_memory/loop/packet_l384r2_unaddressed_O_2026-12-16.md",
+     "handback": "exo_memory/handback/p-l384-unaddressed-O_2026-12-16.md",
+     "allow": ["consonance/src-tauri/src/main.rs", "consonance/src-tauri/src/mcp.rs", "consonance/src-tauri/src/MAP.md"],
+     "tests": ["consonance/tools/targetless-pull.test.js"]}
   ],
   "edges": [
     {"from": "band-scout", "to": "keptscreen-2", "gates": ["lap", "digest", "private"]},
