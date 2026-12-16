@@ -145,6 +145,10 @@ the answer to a specific failure, and the comment above the function usually nam
 
 ## Beside this folder, not part of the app
 
+- `consonance/tools/core-names.test.js` (L391): each fixed seat's core carries the seat's given name, read from the real files the app
+  serves (`seat_core_name`: `brief/core/<seat>.md`, the librarian's in `exo_memory/librarian`), never a fixture, so a core that loses its
+  name goes red. Its size row mirrors the 12 KB intake test on the real own blocks, shared block prepended for `SHARED_CORE_SEATS`. Run:
+  `node --test consonance/tools/core-names.test.js`.
 - `consonance/tools/handoff-check.js` and `handoff-check.test.js` (L305): what this machine owes the other, read from origin and the disk,
   never from memory. Seven checks, each line OK, OWED or STALE: local main against origin/main plus every handoff file in the working tree
   that origin/main lacks or differs from, and the newest handoff written for this machine; unlanded origin branches; the running exe
