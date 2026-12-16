@@ -1,0 +1,10 @@
+{
+  "lap": "L390",
+  "base": {"C:/Consonance/lighthouse": "1dbb6ce1b465db3d88ff9bc1a3588dd8f1f56a5c"},
+  "nodes": [
+    {"id": "pin", "pane": "C", "packet": "exo_memory/loop/orders_l390_stay_rows_pin_2026-12-16.md", "handback": "exo_memory/handback/p-l390-pin-C_2026-12-16.md",
+     "allow": ["consonance/ui/pane-reopen.test.js"], "tests": ["consonance/ui/pane-reopen.test.js"]}
+  ],
+  "edges": [],
+  "land_gates": ["lap", "digest", "private", "map", "scope", "tests"]
+}
