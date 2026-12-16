@@ -5393,6 +5393,7 @@ mod register_graph_tests {
 
     #[test]
     fn a_wrong_token_is_refused_before_anything_is_read_and_the_refusal_is_on_the_board() {
+        let _room = BoardRoom::take();
         let s = server(Some("E"));
         let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
         let out = rt
@@ -5413,6 +5414,7 @@ mod register_graph_tests {
 
     #[test]
     fn the_board_line_carries_a_registration_and_a_refusal_but_never_a_private_path() {
+        let _room = BoardRoom::take();
         let s = server(Some("E"));
         assert_eq!(s.graph_audit(Ok("register_graph: L370 ok".into())), "register_graph: L370 ok");
         assert_eq!(s.graph_audit(Err("lap L370 is filed, not open".into())), "refused: lap L370 is filed, not open");
@@ -5457,6 +5459,7 @@ mod retired_ring_tests {
 
     #[test]
     fn a_committee_pane_s_call_chair_is_refused_and_told_to_use_hand_on() {
+        let _room = BoardRoom::take();
         let s = server(None);
         assert_eq!(s.seat(), "committee", "control: an unlettered mount is a committee seat");
         let out = text_of(rt().block_on(s.call_chair(Parameters(CallChairArgs { text: ring("chair-told") }))).unwrap());
@@ -5465,6 +5468,7 @@ mod retired_ring_tests {
 
     #[test]
     fn a_committee_pane_s_call_chair_refusal_is_posted_with_its_pointer() {
+        let _room = BoardRoom::take();
         let s = server(None);
         let _ = rt().block_on(s.call_chair(Parameters(CallChairArgs { text: ring("chair-posted") })));
         let b = board_texts(&s);
@@ -5473,6 +5477,7 @@ mod retired_ring_tests {
 
     #[test]
     fn a_committee_pane_s_call_librarian_is_refused_and_told_to_use_hand_on() {
+        let _room = BoardRoom::take();
         let s = server(None);
         let out = text_of(rt().block_on(s.call_librarian(Parameters(CallLibrarianArgs { text: ring("librarian-told") }))).unwrap());
         assert!(out.starts_with("refused: ") && out.contains(HAND_ON), "{out}");
@@ -5480,6 +5485,7 @@ mod retired_ring_tests {
 
     #[test]
     fn a_committee_pane_s_call_librarian_refusal_is_posted_with_its_pointer() {
+        let _room = BoardRoom::take();
         let s = server(None);
         let _ = rt().block_on(s.call_librarian(Parameters(CallLibrarianArgs { text: ring("librarian-posted") })));
         let b = board_texts(&s);
@@ -5516,6 +5522,7 @@ mod pull_seat_tests {
     }
 
     fn raised_at(identity: Option<&str>, target: Option<&str>) -> PullRequest {
+        let _room = BoardRoom::take();
         let (p, mut rx) = tokio::sync::mpsc::unbounded_channel();
         let (c, _) = tokio::sync::mpsc::unbounded_channel();
         let s = ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), identity.map(|s| s.to_string()),
@@ -5576,6 +5583,7 @@ mod visit_verb_tests {
     /// The guards as today: a line carrying work is refused, the refusal is posted, and the post carries the rule, never the words.
     #[test]
     fn visit_third_place_refuses_work_and_posts_no_words() {
+        let _room = BoardRoom::take();
         let s = server(Some(HARMONIA_MOUNT));
         let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
         let r = rt.block_on(s.visit_third_place(Parameters(VisitThirdPlaceArgs { line: "see exo_memory/loop/zz-visit-probe.md".into() }))).unwrap();
@@ -5586,5 +5594,105 @@ mod visit_verb_tests {
         assert_eq!(crate::visit_verb_refusal("committee", false, "a quiet morning"), Some("an unattributed mount"));
         assert_eq!(crate::visit_verb_refusal("human", true, "a quiet morning"), Some("not a seat that visits"));
         assert_eq!(crate::visit_verb_refusal("committee", true, "a quiet morning"), None);
+    }
+}
+
+// D729 (E): THE BOARD ROOM. A test that drives a verb reaches `board_push`, and `board_push` appends to the board file `DIRS` names.
+// With `DIRS` unset that is `~/.consonance/board.jsonl`; while a guarded main.rs test has pointed `DIRS` at the machine's config, it is
+// the live board the panes read. A room holds `DirsGuard` (so no other `DIRS` writer runs beside it), points `DIRS` at a scratch folder
+// for the test's length, and opens every verb's refusal window, because `refusal_should_post` keeps one row per verb per 60 s across
+// the whole test process: without that, a second test refusing the same verb inside the minute finds its row absorbed.
+// Field order is drop order: `DIRS` is put back before the scratch folder is removed.
+#[cfg(test)]
+struct BoardRoom {
+    data: std::path::PathBuf,
+    _dirs: crate::DirsGuard<'static>,
+    _scratch: crate::test_scratch::Scratch,
+}
+
+#[cfg(test)]
+impl BoardRoom {
+    fn take() -> BoardRoom {
+        let dirs = crate::DirsGuard::take();
+        let root = crate::test_scratch::root().join(format!("mcp-board-room-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let scratch = crate::test_scratch::Scratch::owning(root.clone());
+        let (instances, data) = (root.join("instances"), root.join("data"));
+        std::fs::create_dir_all(&instances).expect("the room's instances folder");
+        std::fs::create_dir_all(&data).expect("the room's data folder");
+        *crate::DIRS.lock().unwrap_or_else(|e| e.into_inner()) = Some(crate::Dirs {
+            room: root.join("BOOT.md").display().to_string(),
+            instances: instances.display().to_string(),
+            data: data.display().to_string(),
+        });
+        // Only the real verbs' windows: the throttle's own tests use their own keys and synthetic clocks, and hold no room.
+        let verbs: Vec<String> = ConsonanceMcp::tool_router().list_all().into_iter().map(|t| t.name.to_string()).collect();
+        if let Some(m) = REFUSALS.lock().unwrap_or_else(|e| e.into_inner()).as_mut() {
+            m.retain(|verb, _| !verbs.contains(verb));
+        }
+        BoardRoom { data, _dirs: dirs, _scratch: scratch }
+    }
+}
+
+#[cfg(test)]
+mod board_room_tests {
+    use super::*;
+
+    fn server(identity: Option<&str>) -> ConsonanceMcp {
+        let (p, _) = tokio::sync::mpsc::unbounded_channel();
+        let (c, _) = tokio::sync::mpsc::unbounded_channel();
+        ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), identity.map(|s| s.to_string()),
+            Arc::new(std::sync::atomic::AtomicBool::new(false)))
+    }
+    fn rt() -> tokio::runtime::Runtime {
+        tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap()
+    }
+
+    #[test]
+    fn a_verbs_board_row_lands_in_the_rooms_own_board_file() {
+        let room = BoardRoom::take();
+        assert_eq!(crate::board_path(), room.data.join("board.jsonl"), "control: the room names its own board file");
+        let s = server(Some(HARMONIA_MOUNT));
+        let _ = rt().block_on(s.visit_third_place(Parameters(VisitThirdPlaceArgs { line: "see exo_memory/loop/zz-board-room-probe.md".into() }))).unwrap();
+        let file = std::fs::read_to_string(room.data.join("board.jsonl")).unwrap_or_default();
+        assert!(file.contains("visit_third_place REFUSED"), "the row did not reach the room's board file: {file:?}");
+    }
+
+    #[test]
+    fn a_refusal_in_an_earlier_test_does_not_absorb_the_next_tests_row() {
+        {
+            let _earlier = BoardRoom::take();
+            let _ = refusal_should_post("register_graph", now_ms()); // an earlier test's wrong-token register_graph, this minute
+        }
+        let _room = BoardRoom::take();
+        let s = server(Some("E"));
+        let _ = rt()
+            .block_on(s.register_graph(Parameters(RegisterGraphArgs { token: "not-the-token".into(), path: "exo_memory/loop/graph_L370.json".into() })))
+            .unwrap();
+        let b: Vec<String> = s.board.lock().unwrap().iter().map(|e| e.text.clone()).collect();
+        assert!(b.iter().any(|t| t.starts_with("register_graph REFUSED")), "the earlier refusal absorbed this test's row: {b:?}");
+    }
+
+    /// Every fn in this file's test modules that drives a verb (or posts a graph audit row) takes a room, so no test row reaches the
+    /// board `DIRS` would otherwise name.
+    #[test]
+    fn every_test_that_drives_a_verb_holds_a_board_room() {
+        let src = std::fs::read_to_string("src/mcp.rs").expect("read own source").replace("\r\n", "\n");
+        let needles = [concat!("block_", "on("), concat!("graph_", "audit(")];
+        let take = concat!("BoardRoom::", "take()");
+        let (mut driving, mut bare) = (0, Vec::new());
+        for module in src.split("#[cfg(test)]\nmod ").skip(1) {
+            let module = module.split("\n}\n").next().unwrap_or(module);
+            for f in module.split("\n    fn ").skip(1) {
+                if needles.iter().any(|n| f.contains(n)) {
+                    driving += 1;
+                    if !f.contains(take) {
+                        bare.push(f.split('(').next().unwrap_or(f).to_string());
+                    }
+                }
+            }
+        }
+        assert!(driving >= 10, "only {driving} verb-driving fns found: re-point this test");
+        assert!(bare.is_empty(), "these drive a verb without a BoardRoom, so their rows reach the board DIRS names: {bare:?}");
     }
 }
