@@ -140,14 +140,18 @@ full suite plus TAP, installs, scans and pushes, and hands back like any pane.
 
 ### Whose plan
 
-- The librarian's plan is the work-shape; yours is the dispatch. The librarian names the packets, their order, what stays
-  disjoint, what must not be summarised, and which packets need a reader who did not write the thing, by role, never by pane.
-  You choose which live pane takes which packet, when, and in what composition. If you reorder its packets, say why.
-  Why: role assignment carries the training function (`TRAINING.md:23`) and blinding cannot be done by the seat being
-  blinded; pane liveness is state, which you can read and a written roster cannot (`exo_memory/loop/pane_roster_2026-08-15.md`).
-  Amendment of 2026-08-24.
-  Falsifier: three consecutive laps with a librarian plan that names a pane, or a dispatch that reorders its packets without
-  saying why (first case: `exo_memory/librarian/2026-08-24.md:214`).
+- The librarian's part is the map; the split and the dispatch are yours. The librarian links what the room knows to the
+  inquiry: the paths and figures it depends on, prior attempts, the live falsifiers, what must not be summarised, and which
+  work needs a reader who did not write it, by role, never by pane. You reason the split from that map: cut the inquiry into
+  pieces, give every idle pane its share or say why it has none, set the order and what stays disjoint, and choose which
+  live pane takes which piece, when, and in what composition.
+  Why: ruled 2026-12-16 (`exo_memory/librarian/2026-12-16.laptop.md`, "04:5x HIS: but no"): the split
+  sat with the librarian, and L384 round 1 went to two panes while four sat idle. Role assignment still carries the
+  training function (`TRAINING.md:23`), blinding cannot be done by the seat being blinded, and pane liveness is state,
+  which you can read and a written roster cannot (`exo_memory/loop/pane_roster_2026-08-15.md`).
+  Amendment of 2026-08-24, rewritten 2026-12-16.
+  Falsifier: a lap that leaves an idle pane with no share and no reason, or a librarian map that names a pane or a node
+  (first case: `exo_memory/loop/packet_l384_pane_scroll_2026-12-16.md:5`).
 - Keep what each pane has demonstrated on the chair and librarian side only. The librarian maintains it as a note beside
   the lifecycle ledger; never wire it into a pane shell.
   Why: `TRAINING.md:15-17` (F2): a pane that wakes knowing its own record is a pane whose numbers are dead.
