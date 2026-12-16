@@ -1,0 +1,13 @@
+mutant.out:test mcp::board_room_tests::a_refusal_in_an_earlier_test_does_not_absorb_the_next_tests_row ... FAILED
+mutant.out:test mcp::register_graph_tests::a_wrong_token_is_refused_before_anything_is_read_and_the_refusal_is_on_the_board ... FAILED
+mutant.out:thread 'mcp::board_room_tests::a_refusal_in_an_earlier_test_does_not_absorb_the_next_tests_row' (21132) panicked at src\mcp.rs:5673:9:
+mutant.out:the earlier refusal absorbed this test's row: []
+mutant.out:thread 'mcp::register_graph_tests::a_wrong_token_is_refused_before_anything_is_read_and_the_refusal_is_on_the_board' (18376) panicked at src\mcp.rs:5404:9:
+mutant.out:test result: FAILED. 188 passed; 2 failed; 0 ignored; 0 measured; 1609 filtered out; finished in 4.71s
+c1-room-off.out:test mcp::board_room_tests::a_verbs_board_row_lands_in_the_rooms_own_board_file ... FAILED
+c1-room-off.out:thread 'mcp::board_room_tests::a_verbs_board_row_lands_in_the_rooms_own_board_file' (21360) panicked at src\mcp.rs:5654:9:
+c1-room-off.out:test result: FAILED. 189 passed; 1 failed; 0 ignored; 0 measured; 1609 filtered out; finished in 4.95s
+c2-pin.out:test mcp::board_room_tests::every_test_that_drives_a_verb_holds_a_board_room ... FAILED
+c2-pin.out:thread 'mcp::board_room_tests::every_test_that_drives_a_verb_holds_a_board_room' (1292) panicked at src\mcp.rs:5695:9:
+c2-pin.out:these drive a verb without a BoardRoom, so their rows reach the board DIRS names: ["visit_third_place_refuses_work_and_posts_no_words"]
+c2-pin.out:test result: FAILED. 189 passed; 1 failed; 0 ignored; 0 measured; 1609 filtered out; finished in 4.53s
