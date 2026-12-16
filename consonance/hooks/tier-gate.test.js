@@ -268,7 +268,8 @@ test('the room\'s D689 packet passes its gate', () => {
 // (`lapped`). The tier rule these rows test is unchanged.
 let TIER_ROOM = null;
 const tierRoom = () => (TIER_ROOM = TIER_ROOM || lapRoom(() => ['| L900 | L | the tier rows\' lap | 2026-12-06 | open | - |']));
-const lapped = (text) => text.replace(/^(# [^\n]*\n)/, '$1LAP: L900 — the tier rows\' lap\n');
+// AMENDED (D729, the split rule): a new packet carries a SPLIT line too, so `lapped` adds one; the tier and lap rules these rows test are unchanged
+const lapped = (text) => text.replace(/^(# [^\n]*\n)/, '$1LAP: L900 — the tier rows\' lap\nSPLIT: the fixture\'s one pane builds; none idle.\n');
 function runHook(payload, data) {
   const env = { ...process.env, CONSONANCE_DATA: data, HOME: tierRoom().home, USERPROFILE: tierRoom().home };
   delete env.FERRY_REPO; delete env.CONSONANCE_MACHINE;
@@ -289,7 +290,7 @@ test('the hook denies a Write of a packet without TIER, and allows one with it',
   assert.ok(denied(no));
   assert.match(no.hookSpecificOutput.permissionDecisionReason, /TIER/);
   assert.strictEqual(runHook({ tool_name: 'Write', tool_input: { file_path: file, content: lapped(packet(JUST, '- draw')) } }, root), null);   // AMENDED (B1): lapped
-  const rows = fs.readFileSync(path.join(root, 'tier-gate.jsonl'), 'utf8').trim().split('\n').map(JSON.parse).filter((r) => r.rule !== 'lap');   // AMENDED (B1): the tier rows
+  const rows = fs.readFileSync(path.join(root, 'tier-gate.jsonl'), 'utf8').trim().split('\n').map(JSON.parse).filter((r) => !r.rule);   // AMENDED (B1): the tier rows; (D729) the split rule's rows are not the tier's either
   assert.deepStrictEqual(rows.map((r) => r.decision), ['deny', 'allow']);
 });
 
@@ -347,6 +348,76 @@ test('the hook does not judge a packet named on a commit that leaves it unchange
   assert.strictEqual(runHook({ tool_name: 'Bash', cwd: root, tool_input: { command: `git commit -q -m b -- b.txt ${rel}` } }, root), null);
 });
 
+// D729: a commit through PowerShell after `Set-Location <dir>;` is judged in that dir, as one after `cd <dir> &&` is (p-l306-read-O F9). The
+// payload's cwd is a folder with no repo, so a commit the gate did not follow into the pane's dir would fail open and pass.
+test('a commit after PowerShell\'s Set-Location, or its aliases and Push-Location, is judged in the dir it moved to', () => {
+  const root = tmp('tg sl-'), loop = path.join(root, 'exo_memory', 'loop'), rel = `exo_memory/loop/${NAME}`;
+  git(root, 'init', '-q'); fs.mkdirSync(loop, { recursive: true });
+  fs.writeFileSync(path.join(loop, NAME), packet('', '- draw')); git(root, 'add', rel);
+  const away = tmp('tg-away-');
+  for (const move of [`Set-Location '${root}'`, `Set-Location -Path "${root}"`, `Set-Location -LiteralPath '${root}'`, `set-location '${root}'`,
+    `sl '${root}'`, `chdir '${root}'`, `pushd '${root}'`, `Push-Location -Path '${root}'`, `cd '${root}'`]) {
+    const out = runHook({ tool_name: 'PowerShell', cwd: away, tool_input: { command: `${move}; git commit -q -m x` } }, root);
+    assert.ok(denied(out), `not followed: ${move.replace(root, '<root>')}`);
+  }
+});
+
+test('a Set-Location to a dir that is not a repo, before a commit, fails open rather than refusing', () => {
+  const away = tmp('tg-away-'), plain = tmp('tg-plain-');
+  assert.strictEqual(runHook({ tool_name: 'PowerShell', cwd: away, tool_input: { command: `Set-Location '${plain}'; git commit -q -m x` } }, away), null);
+});
+
+// ── the SPLIT rule (D729): every packet names the split, each idle pane's piece or why none ───────────────────────────────────────
+// The split is the chair's (librarian/2026-12-16.laptop.md:113), so the line is in the chair's packets. Packets written before the gate are not
+// re-judged: a packet whose text before this write had no SPLIT line keeps that, whatever its date; a new one, or one that had the line, needs it.
+const SPLIT = 'SPLIT: B and C build; E idle (its piece waits on the land).';
+const splitDecide = (text, prior = null) => G.decideSplit(text, { name: NAME, prior });
+
+test('a new packet without a SPLIT line is refused, and the reason gives the line it needs', () => {
+  const d = splitDecide(packet(PROVE, '- draw'));
+  assert.strictEqual(d.decision, 'deny');
+  assert.match(d.reason, /SPLIT: <each idle pane: its piece, or why none>/);
+  assert.match(d.reason, new RegExp(NAME));
+});
+
+test('a SPLIT line anywhere outside a fence passes: plain, as a list item, or bold', () => {
+  for (const line of [SPLIT, `- ${SPLIT}`, '**SPLIT:** every pane has a piece.', '- **SPLIT**: none idle; all five build.']) {
+    assert.strictEqual(splitDecide(packet(PROVE, `- draw\n${'\n'.repeat(30)}${line}`)).decision, 'allow', line);
+  }
+});
+
+test('an empty or placeholder SPLIT line is refused, quoting it', () => {
+  for (const line of ['SPLIT:', 'SPLIT: none', '- SPLIT: n/a', 'SPLIT: -', 'SPLIT: <each idle pane: its piece, or why none>', '**SPLIT:** TBD', 'SPLIT: **none**']) {
+    const d = splitDecide(packet(PROVE, `- draw\n${line}`));
+    assert.strictEqual(d.decision, 'deny', line);
+    assert.ok(d.reason.includes(line.trim()), `the reason quotes ${line}`);
+  }
+});
+
+test('a SPLIT line inside a fenced block, behind a ">" quote, or mid-sentence does not count', () => {
+  for (const body of ['```\nSPLIT: B builds\n```', '> SPLIT: B builds', '- the gate refuses a packet without a `SPLIT:` line']) {
+    assert.strictEqual(splitDecide(packet(PROVE, body)).decision, 'deny', body);
+  }
+});
+
+test('a packet that had no SPLIT line before the gate is not re-judged; removing the line from one that had it is refused', () => {
+  const old = packet(PROVE, '- draw');
+  assert.strictEqual(splitDecide(packet(PROVE, '- draw the road'), old).decision, 'allow');
+  assert.strictEqual(splitDecide(packet(PROVE, '- draw the road'), packet(PROVE, `- draw\n${SPLIT}`)).decision, 'deny');
+});
+
+test('the hook denies a Write or a commit of a new packet without a SPLIT line, and allows one with it', () => {
+  const root = tmp('tgs-'), loop = path.join(root, 'exo_memory', 'loop'), rel = `exo_memory/loop/${NAME}`, file = path.join(loop, NAME);
+  git(root, 'init', '-q'); fs.mkdirSync(loop, { recursive: true });
+  const bare = lapped(packet(PROVE, '- draw')).replace(/^SPLIT:.*\n/m, '');
+  const no = runHook({ tool_name: 'Write', tool_input: { file_path: file, content: bare } }, root);
+  assert.ok(denied(no));
+  assert.match(no.hookSpecificOutput.permissionDecisionReason, /split gate/);
+  assert.strictEqual(runHook({ tool_name: 'Write', tool_input: { file_path: file, content: `${bare}${SPLIT}\n` } }, root), null);
+  fs.writeFileSync(file, bare); git(root, 'add', rel);
+  assert.ok(denied(runHook({ tool_name: 'Bash', cwd: root, tool_input: { command: 'git commit -q -m x' } }, root)), 'a staged new packet');
+});
+
 // ── the LAP rule (L306): a packet names its lap, and only a lap in the open set passes ─────────────────────────────────────
 // The gate codes against C's consonance/tools/lap-open.js (openSet, lapLine; packet_room_lap_gate_2026-12-06.md, and the librarian's 05:0x
 // rulings on O's read, librarian/2026-12-06.laptop.md). Where this tree has a lap-open.js with openSet, the rows use it; where it does not yet
@@ -395,7 +466,8 @@ const { LO, LO_IS_REAL } = (() => {
 const LAP_NAME = 'packet_room_next_2026-12-06.md';
 const L306 = { id: 'L306', machine: 'L', chunk: 'the LAP gate', opened: '2026-12-06 04:2x L', status: 'open', sha: '-' };
 const OPEN = [L306];
-const lapPacket = (lapLine, extra = '') => `# Packet: the next chunk (L, 2026-12-06)\n\n${PROVE}\n${lapLine}\n${extra}\n\n## What to build\n- the next chunk\n`;
+// AMENDED (D729, the split rule): the lap rows' packets carry a SPLIT line, so the hook rows judge the lap rule alone
+const lapPacket = (lapLine, extra = '') => `# Packet: the next chunk (L, 2026-12-06)\n\n${PROVE}\n${lapLine}\n${extra}\n\n## What to build\n- the next chunk\nSPLIT: the fixture's one pane builds; none idle.\n`;
 const lapDecide = (text, set, more = {}) => G.decideLap(text, { name: LAP_NAME, set, lapLine: LO.lapLine, ...more });
 const HIS = 'PARALLEL: "run the old branches beside it, they dont touch the gate" (2026-12-06, exo_memory/librarian/2026-12-06.laptop.md)';
 const L308_PARALLEL = { id: 'L308', machine: 'L', chunk: 'the 13 old branches', opened: '2026-12-06', status: 'parallel', sha: '-' };

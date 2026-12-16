@@ -228,8 +228,12 @@ the answer to a specific failure, and the comment above the function usually nam
   `consonance/tools/lap-open.js` (`openSet(repoDir, machine)`, `lapLine`; the machine is `CONSONANCE_MACHINE`, else `machine_tag`, else
   none, which reads each machine's newest open row plus every parallel row, never the host name; while `ledgerFaults` reports a status
   LAP.md does not define, every lap is refused, naming the row and the word), loaded by path from the room's checkout (`repoRoot()`, as dispatch-gate.js: `FERRY_REPO`, else `room_path`), never the
-  pane's cwd; when it cannot load, one visible line says `LAP gate off: cannot load lap-open.js (<path>)`. It fails open
-  on any error and writes `<data>/tier-gate.jsonl` (the lap rule's rows carry `rule: "lap"`). Its mutants are `consonance/tools/tier-gate.mutants.js` (both suites); registration is
+  pane's cwd; when it cannot load, one visible line says `LAP gate off: cannot load lap-open.js (<path>)`. Since D729 (A) it also keeps the SPLIT
+  rule (`decideSplit`): a packet carries `SPLIT: <each idle pane: its piece, or why none>` outside fenced blocks and not `>`-quoted, saying something
+  (a bare none, n/a, -, TBD or `<…>` is refused); a packet whose text before the write had no SPLIT line is not re-judged, whatever its date. A
+  commit is judged in the dir an earlier `cd`, or PowerShell's `Set-Location`/`sl`/`chdir`/`pushd`/`Push-Location` (with or without
+  `-Path`/`-LiteralPath`), moved it to (`packetsInCommit`). It fails open
+  on any error and writes `<data>/tier-gate.jsonl` (the lap rule's rows carry `rule: "lap"`, the split rule's `rule: "split"`). Its mutants are `consonance/tools/tier-gate.mutants.js` (both suites); registration is
   `dev/shell/install.ps1` (`-Only tier-gate.js`). `consonance/tools/tier-time.js` (and its test) reads the board and prints, per just-do-it lap, the
   minutes from his words to the hand-back ring that says the thing is in front of him, and the registered falsifier: per tier, the landed laps a later
   fix came back to (`wrongCounts`, `verdict`; more than 1 in 5 just-do-it laps moves the line, over 30 days by default).
