@@ -22,3 +22,11 @@ Source: Harmonia's reply at 12:51:07Z, transcript ~/.claude/projects/C--Consonan
 ## Absent
 - Why event_log.jsonl stopped on 08-24.
 - Whether this lands with the worktree cleanup (his "go" still open).
+
+## Added 07:0x: no one is visiting the Third Place (his, "i think the routing may be broken since graoh update")
+- Board (C:\Consonance\data\board.jsonl): last `[keep-warm visit]` 08:57Z; last `keep-warm ->` ping 10:09Z; none since the 10:51Z restart on the new exe. Visits/day: 12-14 10, 12-15 6, 12-16 4 (all before 09:00Z). The Third Place's transcript last moved 10:54Z.
+- A visit only rides on a keep-warm (THIRD_PLACE.md:11; keep_warm_send, main.rs ~17552).
+- Mechanism (INFERRED from code + timing, not yet proven on a live seat): keep_warm_decision (main.rs:17191) skips a seat with no request start in its transcript (17221) or not activated since launch (17231). Since 11:17Z every pane goes fresh at hand-back (12 board rows "fresh at hand-back"; the chair, librarian and Harmonia also go fresh at lap close/landing ring), onto a new transcript nobody speaks into. A fresh, unspoken seat therefore never reaches Ping, so it never visits. The missed-window report needs a last request (17525), so it is silent too: nothing surfaced it.
+- So it is not the graph routing as such; it is going fresh, which landed in the same build.
+- Must do (test): a pane that went fresh at hand-back, idle past its threshold, is visited. Lean: a seat that went fresh keeps its activation (same pane id, his "always on during that session" 05:57 rule) and its idle clock starts at the fresh start.
+- First to run: read KeepWarmLastSkip for one fresh pane (not exposed on the board today), or a unit row on keep_warm_decision with since_start=None after fresh.
