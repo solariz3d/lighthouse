@@ -5417,38 +5417,42 @@ mod retired_ring_tests {
     fn rt() -> tokio::runtime::Runtime {
         tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap()
     }
-    const RING: &str = "exo_memory/handback/p-x-O_2026-12-15.md\nNEXT: Harmonia lands it";
+    // Each test rings with its OWN text. `board_push` drops an exact repeat of (pane, millisecond, text) against a seen set the whole
+    // test process shares, so two tests that post one text in the same millisecond lose the second one's row from its board.
+    fn ring(test: &str) -> String {
+        format!("exo_memory/handback/p-{test}-O_2026-12-15.md\nNEXT: Harmonia lands it")
+    }
     const HAND_ON: &str = "use hand_on: your lap's graph carries your hand-back";
 
     #[test]
     fn a_committee_pane_s_call_chair_is_refused_and_told_to_use_hand_on() {
         let s = server(None);
         assert_eq!(s.seat(), "committee", "control: an unlettered mount is a committee seat");
-        let out = text_of(rt().block_on(s.call_chair(Parameters(CallChairArgs { text: RING.into() }))).unwrap());
+        let out = text_of(rt().block_on(s.call_chair(Parameters(CallChairArgs { text: ring("chair-told") }))).unwrap());
         assert!(out.starts_with("refused: ") && out.contains(HAND_ON), "{out}");
     }
 
     #[test]
     fn a_committee_pane_s_call_chair_refusal_is_posted_with_its_pointer() {
         let s = server(None);
-        let _ = rt().block_on(s.call_chair(Parameters(CallChairArgs { text: RING.into() })));
+        let _ = rt().block_on(s.call_chair(Parameters(CallChairArgs { text: ring("chair-posted") })));
         let b = board_texts(&s);
-        assert!(b.iter().any(|t| t.starts_with("call_chair REFUSED") && t.contains(HAND_ON) && t.contains("p-x-O_2026-12-15.md")), "{b:?}");
+        assert!(b.iter().any(|t| t.starts_with("call_chair REFUSED") && t.contains(HAND_ON) && t.contains("p-chair-posted-O_2026-12-15.md")), "{b:?}");
     }
 
     #[test]
     fn a_committee_pane_s_call_librarian_is_refused_and_told_to_use_hand_on() {
         let s = server(None);
-        let out = text_of(rt().block_on(s.call_librarian(Parameters(CallLibrarianArgs { text: RING.into() }))).unwrap());
+        let out = text_of(rt().block_on(s.call_librarian(Parameters(CallLibrarianArgs { text: ring("librarian-told") }))).unwrap());
         assert!(out.starts_with("refused: ") && out.contains(HAND_ON), "{out}");
     }
 
     #[test]
     fn a_committee_pane_s_call_librarian_refusal_is_posted_with_its_pointer() {
         let s = server(None);
-        let _ = rt().block_on(s.call_librarian(Parameters(CallLibrarianArgs { text: RING.into() })));
+        let _ = rt().block_on(s.call_librarian(Parameters(CallLibrarianArgs { text: ring("librarian-posted") })));
         let b = board_texts(&s);
-        assert!(b.iter().any(|t| t.starts_with("call_librarian REFUSED") && t.contains(HAND_ON) && t.contains("p-x-O_2026-12-15.md")), "{b:?}");
+        assert!(b.iter().any(|t| t.starts_with("call_librarian REFUSED") && t.contains(HAND_ON) && t.contains("p-librarian-posted-O_2026-12-15.md")), "{b:?}");
     }
 
     /// The two verbs' descriptions no longer offer a committee pane a ring: each names hand_on as its way back.
