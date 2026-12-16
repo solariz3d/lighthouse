@@ -1,0 +1,8 @@
+$ main_buckets.js D724 5-min
+MAIN 62 bad 0 {"19:42":32,"19:52":15,"19:57":14,"20:42":1}
+$ main_buckets.js L321 5-min
+MAIN 28 bad 0 {"07:40":6,"07:55":7,"08:00":15}
+$ chair_rows.js D724
+2026-12-15T19:42:57Z -> 2026-12-15T21:20:06Z {"inbound":2,"replies":11,"injects":1,"graph":7,"compacted":0,"bad":799}
+$ chair_rows.js L321
+2026-12-10T07:40:19Z -> 2026-12-10T08:28:22Z {"inbound":3,"replies":14,"injects":6,"graph":0,"compacted":0,"bad":799}
