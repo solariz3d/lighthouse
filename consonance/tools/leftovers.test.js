@@ -277,3 +277,25 @@ test('a held app-* folder is listed as held with its reason, not as a stray; a h
     assert.match(L.report(o), /held \(left on purpose\)\s+2: app-gone \(restore read NOT THE SAME\), app-old \(a repro the next lap needs\)/);
   } finally { scratch.rm(f.root); }
 });
+
+test('an orphan of ours (its parent gone, or its parent pid now a younger process) is listed from 15 min; a parented one still waits for --min-age', () => {
+  // L302: two bash shells from a seat's shell snapshot, their parent session gone, were 99 min old at the survey and the 120-min line missed them
+  const now = Date.parse('2026-12-06T08:00:07Z'), ago = (min) => now - min * 60000;
+  const cmd = 'bash -c source /users/x/.claude/shell-snapshots/snapshot-bash-1.sh && eval find / -iname x.lua';
+  const procs = [
+    { pid: 40, ppid: 1, name: 'claude.exe', started: ago(600), cmd: 'claude.exe' },                    // a live session (infrastructure)
+    { pid: 22496, ppid: 30132, name: 'bash.exe', started: ago(99), cmd },                              // parent gone: listed
+    { pid: 32532, ppid: 22496, name: 'bash.exe', started: ago(99), cmd },                              // parent is the orphan above, alive: waits
+    { pid: 41, ppid: 40, name: 'bash.exe', started: ago(99), cmd },                                    // a live session's shell: waits for 120
+    { pid: 42, ppid: 9, name: 'bash.exe', started: ago(10), cmd },                                     // an orphan of 10 min: not yet
+    { pid: 9, ppid: 1, name: 'node.exe', started: ago(5), cmd: 'node unrelated.js' },                  // pid 9 is now a younger process
+    { pid: 43, ppid: 9, name: 'bash.exe', started: ago(30), cmd },                                     // so 43's parent is gone: listed
+    { pid: 44, ppid: 777, name: 'notepad.exe', started: ago(99), cmd: 'notepad.exe c:\\users\\x\\notes.txt' },   // not ours: never
+  ];
+  const got = L.ourLongRunning(procs, now, 120);
+  assert.deepEqual(got.map((p) => [p.pid, p.orphan]), [[22496, true], [43, true]]);
+  assert.deepEqual(L.ourLongRunning(procs, now, 5).map((p) => p.pid).sort((a, b) => a - b), [42, 43, 22496, 32532, 41].sort((a, b) => a - b));
+  const report = L.report({ at: new Date(now).toISOString(), minAgeMin: 120, strays: null, held: null, proxies: { state: 'UNCALIBRATED' }, worktrees: [], fakeRoots: [], processes: got, orphanBrowsers: [] });
+  assert.match(report, /older than 120 min, or 15 min when its parent is gone/);
+  assert.match(report, /pid 22496 .*\(parent gone\)/);
+});

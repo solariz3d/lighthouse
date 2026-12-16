@@ -9,7 +9,7 @@
 //   --repo <dir>        a repository whose worktrees our runs make; repeat it for each (default: the repository this tool is in)
 //   --repo-names <dir>  the same, but read no further than the names in its worktrees/ folder (a checkout that is not ours to open)
 //   --strays <folder> --prefix <name->   where those worktrees are made, and their name prefix (default: not scanned)
-//   --min-age <minutes> what counts as long-running (default 120)
+//   --min-age <minutes> what counts as long-running (default 120; an orphan of ours counts from 15, or from --min-age when that is less)
 //   --reap-browsers     (D504) after the counts, end each headless browser root whose --user-data-dir folder starts t180 and whose parent
 //                       process is gone, with its own processes (taskkill /T); each is checked again, the same pid and start time, just before
 // D454 part 2: the repos and the strays folder are given, not the original room's t180 paths, so the tool fits any machine. The flags
@@ -30,7 +30,7 @@
 //                   L363 part C (D714): an entry scratch.js's holdOf() says is held (a LAP.json hold on it, above it or inside it) is left on
 //                   purpose, so it is not a stray: it is listed under `held` with its reason and left out of the stray count.
 //   fake roots      fake-* at each drive root.
-//   our long-running processes older than --min-age whose command line or executable names one of our places (a seat's Temp\claude
+//   our long-running processes older than --min-age (an orphan, its parent gone, older than 15 min: D729) whose command line or executable names one of our places (a seat's Temp\claude
 //                   folder, the seats' shell snapshots, the scratch root, a given repo or one of its registered worktrees, the strays
 //                   folder's <prefix>* entries) or is a headless browser. Infrastructure is not listed: consonance.exe, claude.exe,
 //                   msedgewebview2.exe, the stick-waiter, the MCP servers.
@@ -54,6 +54,7 @@ const HEADLESS_BROWSER = /^(chrome|msedge|chromium|chrome-headless-shell|headles
 const INFRA_NAMES = new Set(['consonance.exe', 'claude.exe', 'msedgewebview2.exe']);
 const INFRA_CMD = [/stick-waiter\.js/, /\\world-sense\\server\.js/, /\\\.claude\\shell\\mcp\\/];
 const norm = (s) => String(s || '').toLowerCase().replace(/\//g, '\\');
+const ORPHAN_MIN_AGE_MIN = 15;   // D729: an orphan of ours counts from here, not from --min-age (ourLongRunning)
 
 /** Run a PowerShell script (passed encoded, so no quoting reaches the shell) and parse its one line of JSON. */
 function psJson(script) {
@@ -268,16 +269,19 @@ function findFakeRoots(roots) {
   return out.sort();
 }
 
-/** Our processes older than minAgeMin that are not infrastructure, oldest first. */
+/** Our processes older than minAgeMin that are not infrastructure, oldest first. An ORPHAN of ours (its parent pid is in no live process, or in
+ *  one started after it, so the pid was reused) counts from ORPHAN_MIN_AGE_MIN instead: a shell whose session is gone is left behind however
+ *  young it is, and on L302 two such shells were 99 min old when the 120-min line missed them (p-l302-close-P_2026-12-06.md:44-55). */
 function ourLongRunning(procs, now, minAgeMin, ours = OURS_ALWAYS) {
-  const out = [];
+  const out = [], byPid = new Map(procs.map((p) => [p.pid, p]));
   for (const p of procs) {
     const cmd = norm(p.cmd), name = String(p.name || '').toLowerCase();
-    if (!(now - p.started >= minAgeMin * 60000)) continue;
+    const parent = byPid.get(p.ppid), orphan = !parent || parent.started > p.started;
+    if (!(now - p.started >= Math.min(minAgeMin, orphan ? ORPHAN_MIN_AGE_MIN : Infinity) * 60000)) continue;
     if (INFRA_NAMES.has(name) || INFRA_CMD.some((re) => re.test(cmd))) continue;
     if (!ours.some((re) => re.test(cmd)) && !(HEADLESS_BROWSER.test(name) && /--headless/.test(cmd))) continue;
     const seat = (cmd.match(/instances-([^\\]+)\\/) || [])[1] || null;
-    out.push({ pid: p.pid, ppid: p.ppid, name: p.name, started: new Date(p.started).toISOString(), ageMin: Math.floor((now - p.started) / 60000), seat, cmd: String(p.cmd || '').trim() });
+    out.push({ pid: p.pid, ppid: p.ppid, name: p.name, started: new Date(p.started).toISOString(), ageMin: Math.floor((now - p.started) / 60000), seat, orphan, cmd: String(p.cmd || '').trim() });
   }
   return out.sort((a, b) => b.ageMin - a.ageMin);
 }
@@ -342,8 +346,8 @@ function report(o) {
     const by = new Map(); for (const b of o.orphanBrowsers) by.set(b.profile || '(no profile)', (by.get(b.profile || '(no profile)') || 0) + 1);
     L.push(`orphan browsers      ${o.orphanBrowsers.length} headless roots whose parent is gone${by.size ? ': ' + [...by].map(([k, n]) => `${k} ${n}`).join(', ') : ''}`);
   }
-  L.push(`our long-running     ${o.processes.length} (older than ${o.minAgeMin} min, infrastructure left out)`);
-  for (const x of o.processes) L.push(`  pid ${x.pid}  ${age(x.ageMin)}  ${x.name}${x.seat ? `  [${x.seat}]` : ''}  ${x.cmd.length > 140 ? x.cmd.slice(0, 140) + '…' : x.cmd}`);
+  L.push(`our long-running     ${o.processes.length} (older than ${o.minAgeMin} min, or ${Math.min(o.minAgeMin, ORPHAN_MIN_AGE_MIN)} min when its parent is gone; infrastructure left out)`);
+  for (const x of o.processes) L.push(`  pid ${x.pid}  ${age(x.ageMin)}  ${x.name}${x.seat ? `  [${x.seat}]` : ''}${x.orphan ? '  (parent gone)' : ''}  ${x.cmd.length > 140 ? x.cmd.slice(0, 140) + '…' : x.cmd}`);
   return L.join('\n');
 }
 

@@ -230,7 +230,10 @@ function explain(res, row) {
   const p = repoPath(f), dst = path.join(os.homedir(), '.claude', 'shell', row.to);
   let buf; try { buf = fs.readFileSync(dst); } catch (_) { return ' installed = absent'; }
   const b = blobOf(buf);
-  const c = (git(res.repo, ['log', '--all', '--reverse', '--format=%h', `--find-object=${b}`, '--', p]) || '').split('\n').filter(Boolean)[0];
+  // -m: bytes born in a merge show only in its diff. --find-object also lists a commit that changes the blob AWAY, so a commit counts only when
+  // its own tree holds the blob at <p> (D729: sessionstart-body.js's bytes from merge 612e124af read "installed = 7fcc8ca84 (0 behind)")
+  const cands = [...new Set((git(res.repo, ['log', '--all', '--reverse', '-m', '--format=%h', `--find-object=${b}`, '--', p]) || '').split('\n').filter(Boolean))];
+  const c = cands.find((x) => (git(res.repo, ['rev-parse', `${x}:${p}`]) || '').trim() === b);
   if (!c) return ' installed = no commit';
   const n = (git(res.repo, ['rev-list', '--count', `${c}..HEAD`, '--', p]) || '').trim();
   return ` installed = ${c} (${n} behind)`;
