@@ -1,14 +1,10 @@
-// JS-SUITE: EXPECTED-RED
 // targetless-pull.test.js — a pull addressed to NO PANE ON PURPOSE must say so, and must not
 // share a footprint with a pull whose address was LOST.
 //
-// DECLARED RED ON PURPOSE, AND THE MARKER IS A LINE COMMENT FOR A MEASURED REASON. The fix lives
-// in main.rs (C holds it this lap) and mcp.rs, so this file is born failing. js-suite treats an
-// expected-red going GREEN as itself a failure, which is what forces someone back here to delete
-// the exemption once the patch is folded. The marker is `//` at column 0 rather than ` * ` inside
-// a block comment because the runner's regex is /^\s*(\/\/|#)\s*JS-SUITE:\s*EXPECTED-RED/ — a
-// block-comment marker is INERT and the file enters as an undeclared hard red (js-suite.js:41-54,
-// pane B 2026-09-03). I found that by running the runner's regex, not by re-reading it.
+// BORN RED, NOW GREEN. This file was declared expected-red until the patch it pins landed in
+// main.rs and mcp.rs (`mcp::UNADDRESSED`, `mcp::target_or_unaddressed`). The patch is folded, so
+// the exemption is deleted, as js-suite requires of a canary that sings. Every assertion below
+// is the one the file was born with: a red here is now a real red.
 //
 // -- THE RECEIPT -------------------------------------------------------------------------------
 //
