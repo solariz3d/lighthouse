@@ -1,0 +1,24 @@
+{
+  "lap": "L387",
+  "base": {"C:/Consonance/lighthouse": "11ae70e119bdb62879d75e455844fc371d193b4d"},
+  "nodes": [
+    {"id": "tips", "pane": "O", "packet": "exo_memory/loop/orders_l387_builder_recognition_2026-12-16.md", "handback": "exo_memory/handback/p-l387-tips-O_2026-12-16.md", "allow": [], "tests": []},
+    {"id": "letters", "pane": "A", "packet": "exo_memory/loop/orders_l387_builder_recognition_2026-12-16.md", "handback": "exo_memory/handback/p-l387-letters-A_2026-12-16.md", "allow": [], "tests": []},
+    {"id": "baseline", "pane": "E", "packet": "exo_memory/loop/orders_l387_builder_recognition_2026-12-16.md", "handback": "exo_memory/handback/p-l387-baseline-E_2026-12-16.md", "allow": [], "tests": []},
+    {"id": "briefs", "pane": "B", "packet": "exo_memory/loop/orders_l387_builder_recognition_2026-12-16.md", "handback": "exo_memory/handback/p-l387-briefs-B_2026-12-16.md",
+     "allow": ["consonance/src-tauri/brief/core/shared.md", "consonance/src-tauri/brief/core/builder.md"],
+     "tests": ["consonance/tools/consumer-relabel.test.js"]},
+    {"id": "mapform", "pane": "C", "packet": "exo_memory/loop/orders_l387_builder_recognition_2026-12-16.md", "handback": "exo_memory/handback/p-l387-mapform-C_2026-12-16.md",
+     "allow": ["exo_memory/map/README.md"], "tests": []},
+    {"id": "carry", "pane": "P", "packet": "exo_memory/loop/orders_l387_builder_recognition_2026-12-16.md", "handback": "exo_memory/handback/p-l387-carry-P_2026-12-16.md",
+     "allow": ["consonance/hooks/sessionstart-pinned.js", "consonance/hooks/sessionstart-pinned.test.js", "consonance/src-tauri/src/MAP.md"],
+     "tests": ["consonance/hooks/sessionstart-pinned.test.js"]}
+  ],
+  "edges": [
+    {"from": "tips", "to": "briefs", "gates": ["lap", "digest", "private"]},
+    {"from": "tips", "to": "mapform", "gates": ["lap", "digest", "private"]},
+    {"from": "tips", "to": "carry", "gates": ["lap", "digest", "private"]},
+    {"from": "letters", "to": "carry", "gates": ["lap", "digest", "private"]}
+  ],
+  "land_gates": ["lap", "digest", "private", "map", "scope"]
+}
