@@ -10931,10 +10931,13 @@ mod shelf_stamp_tests {
     }
 }
 
-/// What the seat's own windowed notes may spend on the LIGHT shelf. Sized to the largest single recent note
-/// (`librarian/2026-10-06.desktop.md`, 22,370 bytes on 2026-10-09), so a day's note rides whole; LEDGER.md (80,142) never fits
-/// and is named by path, as it is under today's budget too.
-const LIGHT_NOTES_CAP: usize = 24_000;
+/// What the seat's own windowed notes may spend on the LIGHT shelf. First sized to the largest single recent note
+/// (`librarian/2026-10-06.desktop.md`, 22,370 bytes on 2026-10-09), so a day's note rode whole; LEDGER.md (80,142) never fits
+/// and is named by path, as it is under today's budget too. Lowered from 24,000 on 2026-12-16, with NOTES_WITH_TAIL_CAP: the
+/// room had grown under fixed caps until the built worst case (151,896 B) passed the 150,000 at which the seat does not open.
+/// A dated note over this cap still rides as its newest whole entries. The floor is the 18,042 B whole note of
+/// `light_the_newest_note_over_the_cap_rides_as_its_newest_entries`, which must fit beside its README.
+const LIGHT_NOTES_CAP: usize = 18_100;
 
 /// W1 (b), Lap W: what the newest WHOLE entries of a dated note too large for LIGHT_NOTES_CAP may spend, outside that cap,
 /// newest note first. The case: on 2026-11-13 the day's note (61,668 B at 8fd453c6) went to "did not fit, by path", so the
@@ -10947,7 +10950,9 @@ const NEWEST_NOTE_RESERVE: usize = 8_000;
 /// of the whole reserve (8,000) beside it, the built worst case was 145,901 B with the letter as it is (148,079 with the
 /// letter at its cap): `light_the_librarian_worst_case_intake_is_under_145_000`. Sharing one cap of 28,000 takes up to 4,000
 /// off it. A day whose window has room still gets the whole reserve: the recorded 11-13 note alone keeps its 8,000.
-const NOTES_WITH_TAIL_CAP: usize = 28_000;
+/// Lowered from 28,000 on 2026-12-16, with LIGHT_NOTES_CAP: the tail beside a full window is now 1,300 B, and the window plus
+/// tail of `light_the_newest_note_over_the_cap_rides_as_its_newest_entries` still has room for one whole entry beside its note.
+const NOTES_WITH_TAIL_CAP: usize = 19_400;
 
 /// W1 (c), Lap W: files in `librarian/` that ride whole on the light shelf under their own cap, outside the notes cap. The
 /// letter is undated, so the window rule (`librarian_note_is_carried`) never carries it, and that rule also drives the
@@ -11639,7 +11644,7 @@ mod intake_light_tests {
         assert!(shelf.contains(&letter), "the letter is not carried");
         let tail = shelf.split(&format!("## librarian/{today}.md -- its newest ")).nth(1).expect("no tail");
         let tail_bytes: usize = tail.split(" of ").next().and_then(|t| t.split('(').nth(1)).and_then(|n| n.trim().parse().ok()).expect("tail size");
-        // The tail beside a full window is what NOTES_WITH_TAIL_CAP leaves it (4,000 B), not the whole reserve.
+        // The tail beside a full window is what NOTES_WITH_TAIL_CAP leaves it (1,300 B), not the whole reserve.
         let tail_room = NEWEST_NOTE_RESERVE.min(NOTES_WITH_TAIL_CAP - LIGHT_NOTES_CAP);
         assert!(tail_bytes <= tail_room && tail_bytes + 500 > tail_room, "the tail is not near the room it is given ({tail_room}): {tail_bytes}");
         let index = |s: &str| s.find("\nSearch all of it:").unwrap_or(0).saturating_sub(s.find("\n## BY DIRECTORY").unwrap_or(0));
