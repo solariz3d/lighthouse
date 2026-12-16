@@ -483,6 +483,7 @@ function attachPane(id, label, cwd, role, container, kept) {
   // added after xterm's own scroll listener (registered at open), so the view's row is synced when readHand reads it
   const viewport = host.querySelector('.xterm-viewport');
   if (viewport) viewport.addEventListener('scroll', () => { const p = panes.get(id); if (p) readHand(p); }, { passive: true });
+  followWhenShown(host, () => panes.get(id));   // a hidden tab's pane comes back at the present
   // the way back, shown while the pane is not following its chat (setHand)
   const jump = document.createElement('button');
   jump.type = 'button';
@@ -1139,10 +1140,14 @@ function resetForReopen(p, resume) {
   p.term.write(BAND_FLOOR);
   // The reset alone left a fresh start on a blank pane, and the user could not see where the seat had been. The session
   // before this gap goes back above a divider, dimmed, as plain text, before the new process writes. It is on screen
-  // only: the new session never reads the terminal.
-  if (kept) p.term.write(`\x1b[2m${kept}\r\n${KEPT_DIVIDER}\x1b[0m\r\n\r\n`);
+  // only: the new session never reads the terminal. A pane-height of blank lines under the divider moves the kept block
+  // and the divider wholly into the scrollback: a new process's first bytes clear the visible screen (NEW_PROCESS
+  // below), and that clear used to erase the block's last screen, which is the last reply before the gap.
+  if (kept) p.term.write(`\x1b[2m${kept}\r\n${KEPT_DIVIDER}\x1b[0m` + '\r\n'.repeat(p.term.rows + 1));
   p.sentRows = undefined;
   p.sentCols = undefined;
+  p.written = false;
+  endStartHold(p);
 }
 
 // The line between the kept screen and the session after it. keptScreen keeps only what is below the last one, so a
@@ -1172,10 +1177,43 @@ function keptScreen(term) {
 }
 
 // Every pty byte for a pane comes through here: written, then the band settled; or held while a reopen is being decided.
+// A new process on a pane that already has a session's output, before the pane was told of it, is held too (see
+// NEW_PROCESS): a respawn starts the new process before it sends pane-reopened, and with no exit before it.
 function paneOutput(p, data) {
   if (p.held) { p.held.push(data); return; }
+  if (p.written && startsNewProcess(data)) { holdForStart(p, data); return; }
+  p.written = true;
   p.term.write(data, () => settleBand(p));
 }
+
+// The first bytes of every new process on the Windows pty, and never anything after them: win32-input-mode on. The
+// same chunk then clears the visible screen (ESC[2J) and writes a blank row down every row, so on a pane still showing
+// the session before, it erases that session's last screen before keptScreen can read it.
+const NEW_PROCESS = '\x1b[?9001h';
+function startsNewProcess(data) {
+  if (typeof data === 'string') return data.startsWith(NEW_PROCESS);
+  if (!data || data.length < NEW_PROCESS.length) return false;
+  for (let i = 0; i < NEW_PROCESS.length; i++) if (data[i] !== NEW_PROCESS.charCodeAt(i)) return false;
+  return true;
+}
+
+// Held until pane-reopened says resume or fresh (resetForReopen ends the hold, then the held bytes are written over the
+// reset pane). If no word comes, the output is let through after START_WAIT_MS as it was before this hold: over the
+// old screen, never lost.
+const START_WAIT_MS = 3000;
+function holdForStart(p, data) {
+  holdOutput(p);
+  p.held.push(data);
+  const hold = {};
+  p.startHold = hold;
+  setTimeout(() => {
+    if (p.startHold !== hold) return;
+    endStartHold(p);
+    p.written = false;
+    releaseOutput(p);
+  }, START_WAIT_MS);
+}
+function endStartHold(p) { p.startHold = null; }
 function holdOutput(p) { if (!p.held) p.held = []; }
 function releaseOutput(p) {
   const held = p.held;
@@ -1212,6 +1250,7 @@ function onPaneExit(payload) {
   if (payload.action === 'reopening') {
     setSeatWake(p.role, 'reopening');
     holdOutput(p);
+    endStartHold(p);   // a new process held before this word is the automatic reopen's own
     return;
   }
   releaseOutput(p);
@@ -1233,7 +1272,7 @@ function onPaneReopened(payload) {
   const resume = obj && payload.resume === true;
   const p = panes.get(id);
   if (!p) return;
-  const automatic = !!p.held;   // held since 'reopening': the one automatic reopen, now decided
+  const automatic = !!p.held && !p.startHold;   // held since 'reopening': the one automatic reopen, now decided
   resetForReopen(p, resume);
   if (automatic) {
     p.term.write(resume
@@ -1360,6 +1399,32 @@ function backToInput(p) {
 function wheelPane(p, deltaY) {
   p.handAt = Date.now();
   if (deltaY < 0) { p.upAt = p.handAt; setHand(p, true); }   // up: the user is reading back, from this tick
+}
+
+// A pane whose tab comes back. Every tab but the shown one is display:none, and while a pane's viewport is not laid out
+// xterm still moves its view row with the output and the band (so the row is where the follow state says), but the
+// scroll box under it keeps the place it had when the tab was left (and a height worked out for no viewport), and xterm
+// does not look at it again until more output. The user's first scroll then reads the view from that stale box,
+// hundreds of rows up, and the pane stops following. So on the edge from hidden to shown xterm resyncs its scroll box to
+// its view row: a row away and back makes it do so on its next frame. A view the user left up stays where it was.
+function cameIntoView(p) {
+  const buf = p.term.buffer && p.term.buffer.active;
+  if (!buf || !buf.baseY) return;
+  const step = buf.viewportY > 0 ? -1 : 1;
+  p.term.scrollLines(step);
+  p.term.scrollLines(-step);
+}
+
+// `pane()` gives the pane's entry, which openPane stores only after the terminal is open.
+function followWhenShown(host, pane) {
+  if (!window.ResizeObserver) return;
+  let shown = true;
+  new ResizeObserver((entries) => {
+    const now = entries[entries.length - 1].contentRect.height > 0;
+    const p = pane();
+    if (now && !shown && p) cameIntoView(p);
+    shown = now;
+  }).observe(host);
 }
 
 // Mouse down: on the scrollbar it starts the user's drag; elsewhere a view the user did not leave up comes back.

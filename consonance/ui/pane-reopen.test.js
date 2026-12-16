@@ -527,6 +527,91 @@ t('a session shorter than the pane still has its input at the bottom: every new 
   assert.strictEqual(floor.replace(/\r|\n/g, ''), '', 'the floor is not blank');
 });
 
+// The new process's first bytes. Every new process on the Windows pty begins with the same chunk: win32-input-mode and
+// focus reporting on, then a clear of the visible screen (ESC[2J), the cursor home, and a blank row written down every
+// row (the raw capture's first chunk after each spawn seam). The clear wipes whatever is on the visible screen, and on
+// a pane that is the end of the session before the gap: the last reply. These run the bytes through the REAL terminal
+// (the vendored xterm, headless), so a clear acts on a real buffer, as it does in the app.
+const { Terminal } = require('./vendor/xterm.js');
+const conptyStart = (rows) => '\x1b[?9001h\x1b[?1004h\x1b[?25l\x1b[2J\x1b[m\x1b[H' + '\x1b[K\r\n'.repeat(rows - 1) + '\x1b[K\x1b[H';
+function realPane(role, rows = 10, cols = 60) {
+  const pane = makePane(role, rows, cols);
+  pane.p.term = new Terminal({ rows, cols, scrollback: 8000, allowProposedApi: true });
+  return pane;
+}
+const parsed = (term) => new Promise((r) => term.write('', r));
+function bufferText(term) {
+  const b = term.buffer.normal, out = [];
+  for (let i = 0; i < b.length; i++) out.push(b.getLine(i).translateToString(true));
+  return out.join('\n');
+}
+const oldSession = Array.from({ length: 24 }, (_, i) => 'earlier line ' + i).join('\r\n') + '\r\nthe last reply\r\n';
+/** The kept reply, the divider and the new session, each found once and in that order. */
+function assertKeptInOrder(text) {
+  const reply = text.indexOf('the last reply'), divider = text.indexOf('── above: the earlier session'), now = text.indexOf('the new session');
+  assert.ok(reply >= 0, 'the last reply of the session before the gap is gone from the pane');
+  assert.strictEqual(text.split('the last reply').length - 1, 1, 'the last reply is kept more than once');
+  assert.ok(divider > reply, 'the divider is gone, or above the reply it marks');
+  assert.ok(now > divider, 'the new session is not below the divider');
+}
+
+t('a fresh start: the new process clearing its screen does not wipe the last reply of the session before the gap', async () => {
+  const pane = realPane('librarian');
+  const app = load(pane, 'LIB', { later: [] });
+  app.paneOutput(pane.p, oldSession);
+  await parsed(pane.p.term);
+  app.onPaneReopened({ pane: 'LIB', resume: false });
+  app.paneOutput(pane.p, conptyStart(10) + 'the new session');
+  await parsed(pane.p.term);
+  assertKeptInOrder(bufferText(pane.p.term));
+});
+
+t('a new process that writes before the pane is told it went fresh does not wipe the last reply either', async () => {
+  const pane = realPane('librarian');
+  const app = load(pane, 'LIB', { later: [] });
+  app.paneOutput(pane.p, oldSession);
+  await parsed(pane.p.term);
+  app.paneOutput(pane.p, conptyStart(10) + 'the new session');   // the respawn's new process, before pane-reopened
+  await parsed(pane.p.term);
+  app.onPaneReopened({ pane: 'LIB', resume: false });
+  await parsed(pane.p.term);
+  assertKeptInOrder(bufferText(pane.p.term));
+});
+
+t('a respawn whose new process wrote first is not announced as the automatic reopen', async () => {
+  const pane = realPane('librarian');
+  const written = [];
+  const write = pane.p.term.write.bind(pane.p.term);
+  pane.p.term.write = (s, cb) => { written.push(String(s)); return write(s, cb); };   // the new process's clear would hide it on screen
+  const app = load(pane, 'LIB', { later: [] });
+  app.paneOutput(pane.p, oldSession);
+  app.paneOutput(pane.p, conptyStart(10) + 'the new session');
+  app.onPaneReopened({ pane: 'LIB', resume: false });
+  await parsed(pane.p.term);
+  assert.ok(!written.some((s) => s.includes('reopened once')), 'a respawn was told on the pane as an exit and automatic reopen');
+});
+
+t('a new pane\'s first output is written at once, not held for a reopen that will never come', async () => {
+  const pane = realPane('committee');
+  const app = load(pane, 'B', { later: [] });
+  app.paneOutput(pane.p, conptyStart(10) + 'the first session');
+  await parsed(pane.p.term);
+  assert.ok(bufferText(pane.p.term).includes('the first session'), 'a new pane\'s first output was held');
+});
+
+t('a new process the pane is never told about is let through after a wait, not held for ever', async () => {
+  const pane = realPane('committee');
+  const timers = [];
+  const app = load(pane, 'B', { later: timers });
+  app.paneOutput(pane.p, oldSession);
+  app.paneOutput(pane.p, conptyStart(10) + 'the new session');
+  await parsed(pane.p.term);
+  assert.ok(!bufferText(pane.p.term).includes('the new session'), 'the new process wrote over the old screen at once');
+  while (timers.length) timers.shift()();
+  await parsed(pane.p.term);
+  assert.ok(bufferText(pane.p.term).includes('the new session'), 'the new process\'s output is still held with no reopen to wait for');
+});
+
 
 (async () => {
   for (const [name, fn] of queue) {

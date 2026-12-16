@@ -1,0 +1,16 @@
+# base 25eeb2af0 term.js, final pane-hidden.test.js (21a43424a)
+  FAIL a pane in a hidden tab comes back at the present, with no key, click or wheel
+       after the tab came back: the scroll box sits at row 254, xterm's view at 504 ({"shownLast":520,"want":520,"viewportY":504,"baseY":504,"rows":17,"paintedLast":"> ready","wantText":"> ready","rowPx":20,"scrollHeight":10080,"length":521,"clientHeight":340,"scrollTop":5080,"scrollRow":254,"byHand":false})
+
+254 !== 504
+
+  FAIL wheel notches down on a pane whose tab came back leave it at the present
+       after three wheel notches down: the view ends at row 285, the input is at row 520 ({"shownLast":285,"want":520,"viewportY":269,"baseY":504,"rows":17,"paintedLast":"line 45 ---------------","wantText":"> ready","rowPx":20,"scrollHeight":10080,"length":521,"clientHeight":340,"scrollTop":5380,"scrollRow":269,"byHand":true})
+
+285 !== 520
+
+  ok   a pane in view that streams and then goes quiet ends at the present
+  ok   a pane the user scrolled up before leaving its tab is where the user left it when the tab comes back
+
+2 passed, 2 failed
+exit 1
