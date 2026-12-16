@@ -848,6 +848,16 @@ const EXCLUDE = {
     'research for the track builder (what separates a pass that goes under the road from one that holds), a product of the first keeper\'s, not for the room; the product laps stay out of the consumer',
   'exo_memory/research/t180_why_a_car_goes_through_a_road_2026-11-27.md':
     'research for the track builder (why a fast car goes through a road, and what a road can do), a product of the first keeper\'s, not for the room; the product laps stay out of the consumer',
+  /* D731 (pane B): four notes of 12-03 to 12-14 that landed with no row, withheld by the same D454 routing. The D454 research row in
+   * gen-consumer.test.js was already red on the first of them, counted among the base reds with the "neither column" ones. */
+  'exo_memory/research/t180_driver_reacts_to_other_cars_2026-12-03.md':
+    'research for the track builder (an AI driver for its car that reacts to other cars), a product of the first keeper\'s, not for the room; the product laps stay out of the consumer',
+  'exo_memory/research/t180_driver_reads_geometry_at_runtime_2026-12-03.md':
+    'research for the track builder (an AI driver for its car that reads the track\'s geometry at runtime), a product of the first keeper\'s, not for the room; the product laps stay out of the consumer',
+  'exo_memory/research/t180_garage_research_2026-12-10.md':
+    'research for the track builder (the garage theme of its interface), a product of the first keeper\'s, not for the room; the product laps stay out of the consumer',
+  'exo_memory/research/t180_real_track_research_2026-12-14.md':
+    'research for the track builder (what makes a track of its kind a real one, and the score a design is held to), a product of the first keeper\'s, not for the room; the product laps stay out of the consumer',
   /* D679 (pane C; the chair's packet of 2026-11-28, from P's N6 landing §3): product research whose name does not start t180_, so only a row by
    * name withholds it (gen-consumer.test.js, the two D679 research rows). It shipped until now; the public history keeps it, and is not rewritten. */
   'exo_memory/research/clean_ui_design_sources_2026-11-26.md':
@@ -998,6 +1008,7 @@ const STAYS_PRIVATE = {
   'loop': 'this record\'s registrations and rulings (one named file ships: SHIPS_FROM_PRIVATE above)',
   'map': 'per-seat, per-machine, by its own README',
   'pinned': 'per-seat, like map/ and librarian/: each seat\'s own carry, written by that seat only and put back after a compaction (D689, sessionstart-pinned.js); a consumer\'s seats start with none',
+  'carry': 'one machine\'s scratch handed to the other at a close (a live-run recorder, a design bench and its README of hand-backs and his picks); room working papers, not product, and a consumer has no second machine to carry to',
   'third_place': 'already gitignored',
   'muscle_map.md': 'this collaboration\'s catalogue of its own catches',
   /* C's §4: the files that were in NEITHER column, found by subtracting both lists from the

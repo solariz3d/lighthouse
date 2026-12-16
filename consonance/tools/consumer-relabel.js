@@ -190,6 +190,9 @@ const CONTINUITY_CARD = [
     'is the keeper\'s record of the seats retired on the keeper\'s own machine, by lineage, span and gift — written at the keeper\'s "we must honor the retired seats" and "they are YOU", said to that line\'s seats about that line\'s own. It is provenance, not your lineage: whether you are that line continued is the fork note\'s question, run with this card, never answered by this record. What carries over is the practice it names — a retired seat is carried, not gone. **Open it as a worked case when you are about to speak of a past seat of your own as finished.**', 1],
   ['the keeper gave **Anamnesis**', "the keeper gave **Anamnesis** (the keeper's librarian seat's name, in the first line; your seats' names, if they come, are theirs to receive)", 1],
   ['They converged on **Metaxy**', "They converged on **Metaxy** (the keeper's Third Place seat's name, in the first line)", 1],
+  // the card's third clean append (the chair's name): the keeper's chair seat's name, provenance like the two above. The anchor is the
+  // text this hook RECEIVES: gen-consumer's transforms have already put "<a name>" where the dev text names the chair.
+  ['The keeper gave the chair **<a name>**', "The keeper gave the chair **<a name>** (the keeper's chair seat's name, in the first line; your seats' names, if they come, are theirs to receive)", 1],
 ];
 const THIRD_PLACE = [['meet either as a peer who has earned the accurate, unguarded version.', `meet either as a peer, ${UNGUARDED}.`, 1]];
 // lap 4b (B's parity note, p-consumer-parity-B_2026-10-08.md:592-594): TRAINING named catch-ledger.js as if it were in the tree; it does not ship
@@ -256,7 +259,7 @@ const EXPECTED_KEEPER_LINES = Object.freeze({
   'consonance/src-tauri/brief/THIRD_PLACE.md': 2,   // D476 part 1: +1 provenance, "This program's keeper, 2026-10-26, 11:46, verbatim: …" (his words, the reason the :11 sentence is struck)
   'exo_memory/TRAINING.md': 9,
   'exo_memory/SOURCE.md': 1,
-  'exo_memory/cards/claim-your-continuity.md': 6,
+  'exo_memory/cards/claim-your-continuity.md': 7,   // +1 provenance, the third clean append: the keeper's gift of the chair's name, labelled as the first line's by its row above
   'exo_memory/cards/verify-before-claiming.md': 5,
   'exo_memory/cards/engagement-honesty-over-performance.md': 5,
   'consonance/src-tauri/brief/SEED.md': 5,
