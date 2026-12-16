@@ -168,6 +168,71 @@ t('a line the old terminal wrapped comes back whole, not broken at the old width
   assert.ok(writesAfterReset(pane).includes('a long line that wrapped once'), 'the wrapped line came back in two pieces');
 });
 
+// The kept screen holds one segment: the session before this gap. Before, every reset copied the whole buffer, which
+// already held the last kept block and its divider, so each fresh start nested all the ones before it.
+/** A terminal whose writes land in its buffer and whose reset clears it, as an xterm's normal buffer does (colours dropped). */
+function liveScreen(pane, lines) {
+  let rows = lines.slice();
+  const t = pane.p.term;
+  t.reset = () => { pane.calls.push('reset'); rows = ['']; };
+  t.write = (s) => {
+    pane.calls.push('write:' + s);
+    const parts = s.replace(/\x1b\[[0-9;]*m/g, '').split('\r\n');
+    if (!rows.length) rows = [''];
+    rows[rows.length - 1] += parts[0];
+    for (const x of parts.slice(1)) rows.push(x);
+  };
+  t.buffer = { normal: { get length() { return rows.length; },
+    getLine: (i) => (i < rows.length ? { isWrapped: false, translateToString: () => rows[i] } : undefined) } };
+  return { pane, text: () => rows.join('\n'), dividers: () => rows.filter((r) => r.includes('── above: the earlier session')).length };
+}
+
+t('two fresh starts in a row leave one divider and only the session before the second gap', () => {
+  const s = liveScreen(makePane('main'), ['the first session']);
+  const app = load(s.pane, 'M');
+  app.onPaneReopened('M');                       // the first fresh start
+  s.pane.p.term.write('the second session\r\n');  // the new session talks
+  app.onPaneReopened('M');                       // the second fresh start
+  assert.strictEqual(s.dividers(), 1, 'dividers stacked: ' + JSON.stringify(s.text()));
+  assert.ok(s.text().includes('the second session'), 'the session before this gap is gone');
+  assert.ok(!s.text().includes('the first session'), 'a session from an earlier gap is still kept: ' + JSON.stringify(s.text()));
+});
+
+t('one automatic reopen ("reopening", then "reopened") writes one divider and keeps the old screen once', () => {
+  const s = liveScreen(makePane('librarian'), ['the old session']);
+  const app = load(s.pane, 'LIB');
+  app.onPaneExit({ pane: 'LIB', action: 'reopening' });
+  app.onPaneReopened('LIB');
+  assert.strictEqual(s.dividers(), 1, 'one reopen drew two dividers: ' + JSON.stringify(s.text()));
+  assert.strictEqual(s.text().split('the old session').length - 1, 1, 'the old screen was kept twice');
+});
+
+t('after an automatic reopen has landed, the next fresh start keeps the session the reopen began', () => {
+  const s = liveScreen(makePane('librarian'), ['the old session']);
+  const app = load(s.pane, 'LIB');
+  app.onPaneExit({ pane: 'LIB', action: 'reopening' });
+  app.onPaneReopened('LIB');
+  s.pane.p.term.write('after the reopen\r\n');
+  app.onPaneReopened('LIB');                     // a later fresh start
+  assert.strictEqual(s.dividers(), 1, JSON.stringify(s.text()));
+  assert.ok(s.text().includes('after the reopen'), 'the reopened session was not kept at the next gap');
+  assert.ok(!s.text().includes('the old session'), 'a session from the gap before is still kept');
+});
+
+t('a ↻ after a failed reopen does not draw a second divider over the first', async () => {
+  const s = liveScreen(makePane('main'), ['the old session']);
+  const app = load(s.pane, 'M');
+  app.onPaneExit({ pane: 'M', action: 'reopening' });
+  app.onPaneExit({ pane: 'M', action: 'reopen_failed' });
+  await app.reopenPane('M');
+  assert.strictEqual(s.dividers(), 1, JSON.stringify(s.text()));
+  assert.ok(s.text().includes('the old session'), 'the kept screen was lost while no new session had started');
+});
+
+// OWED: "a resume writes no kept block". When the new process resumes the same session, Claude Code prints the old
+// chat itself, so a kept block shows it twice. The pane cannot tell a resume from a fresh start: pane-reopened carries
+// only the pane id and pty_reopen returns nothing. The test is written when the backend sends whether it resumed.
+
 (async () => {
   for (const [name, fn] of queue) {
     try { await fn(); console.log('  ok   ' + name); pass++; }
