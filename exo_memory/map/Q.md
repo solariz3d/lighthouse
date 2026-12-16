@@ -33,3 +33,7 @@ C's three mutants were all killed and its suite was 37/0, yet zeroing STAY_ROWS 
 ### The STAY_ROWS margin is now guarded: the mutant that survived at L389 goes red on one row
 2026-12-16, L390 landing, `exo_memory/handback/p-l390-land-Q_2026-12-16.md` §3; instrument: the same one-line mutant (`STAY_ROWS = 0`, term.js:1316) against `node consonance/ui/pane-reopen.test.js` → 37/1 (L389: 37/0), with the real file at 38/0; pushed 26b6057f0, gate row 799 allow.
 This closes my L389 entry above. A finding written as "the assertion that would catch it", together with the mutant command that shows the gap, became a one-node lap and closed in about 4 minutes from ring to push. General form: hand on a coverage gap with its kill command attached, so the landing can re-run it as the before and after.
+
+### A filtered cargo run's total can't show that each filter matched; count the ok rows per filter
+2026-12-16, L391 landing, `exo_memory/handback/p-l391-land-Q_2026-12-16.md` §3; instrument: `grep -E "^test .*<filter>.* ok$" <log> | wc -l` per filter → 9, 63, 3, 2 under a total of 74 passed (overlaps make the sum 77).
+The order named four filters; a misspelled or renamed module would still have left "74 passed; 0 failed". A per-filter count of zero is the red the total hides. General form: when a landing runs named tests in place of the full set, show each name's own count, and compare it with the builder's claimed count where there is one (P: 9, matched).
