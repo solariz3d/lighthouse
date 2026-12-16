@@ -1,0 +1,17 @@
+test l391_core_source_tests::a_core_equal_to_head_says_so_and_not_behind ... ok
+test l391_core_source_tests::a_core_no_commit_holds_reads_differs_not_behind ... ok
+test l391_core_source_tests::a_core_older_than_head_is_served_with_a_stamp_that_says_behind ... ok
+test l391_core_source_tests::a_core_read_through_a_verbatim_path_is_checked_against_head ... FAILED
+test l391_core_source_tests::a_shared_seat_names_both_files_each_against_head ... ok
+test l391_core_source_tests::a_verbatim_path_to_no_file_is_still_not_checked ... ok
+test l391_core_source_tests::an_older_core_read_through_a_verbatim_path_says_behind ... FAILED
+test l391_core_source_tests::the_reader_gives_none_where_the_old_one_did ... ok
+test l391_core_source_tests::the_served_core_names_its_mtime ... ok
+test l391_core_source_tests::the_served_core_names_its_path_and_content_hash ... ok
+test l391_core_source_tests::the_source_lines_carry_no_built_line_and_end_in_a_blank_line ... ok
+test l391_core_source_tests::with_no_checkout_the_core_says_it_was_not_checked ... ok
+thread 'l391_core_source_tests::a_core_read_through_a_verbatim_path_is_checked_against_head' (16468) panicked at src\main.rs:4863:9:
+- `\\?\C:\Users\nname\AppData\Local\Temp\l391-core-src-25072-verbatim\install\core\main.md`, modified 2026-12-16 09:34:42: not checked against HEAD (git hash-object exited 128: fatal: could not open '\\?\C:\Users\nname\AppData\Local\Temp\l391-core-src-25072-verbatim\install\core\main.md' for reading: No such).
+thread 'l391_core_source_tests::an_older_core_read_through_a_verbatim_path_says_behind' (13020) panicked at src\main.rs:4871:9:
+- `\\?\C:\Users\nname\AppData\Local\Temp\l391-core-src-25072-verbatim-behind\install\core\main.md`, modified 2026-12-16 09:34:49: not checked against HEAD (git hash-object exited 128: fatal: could not open '\\?\C:\Users\nname\AppData\Local\Temp\l391-core-src-25072-verbatim-behind\install\core\main.md' for reading: ).
+test result: FAILED. 10 passed; 2 failed; 0 ignored; 0 measured; 1767 filtered out; finished in 37.09s

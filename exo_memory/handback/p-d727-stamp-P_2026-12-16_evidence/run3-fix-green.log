@@ -1,0 +1,37 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+=== 526bab64a+diff 15:48:13Z
+cargo exit 0
+test l391_core_source_tests::a_core_equal_to_head_says_so_and_not_behind ... ok
+test l391_core_source_tests::a_core_no_commit_holds_reads_differs_not_behind ... ok
+test l391_core_source_tests::a_core_older_than_head_is_served_with_a_stamp_that_says_behind ... ok
+test l391_core_source_tests::a_core_read_through_a_verbatim_path_is_checked_against_head ... ok
+test l391_core_source_tests::a_path_goes_to_git_in_a_form_git_can_open ... ok
+test l391_core_source_tests::a_shared_seat_names_both_files_each_against_head ... ok
+test l391_core_source_tests::a_verbatim_path_to_no_file_is_still_not_checked ... ok
+test l391_core_source_tests::an_older_core_read_through_a_verbatim_path_says_behind ... ok
+test l391_core_source_tests::the_reader_gives_none_where_the_old_one_did ... ok
+test l391_core_source_tests::the_served_core_names_its_mtime ... ok
+test l391_core_source_tests::the_served_core_names_its_path_and_content_hash ... ok
+test l391_core_source_tests::the_source_lines_carry_no_built_line_and_end_in_a_blank_line ... ok
+test l391_core_source_tests::with_no_checkout_the_core_says_it_was_not_checked ... ok
+test shelf_stamp_tests::a_credential_in_a_quoted_url_never_reaches_the_stamp ... ok
+test shelf_stamp_tests::the_launch_id_is_removed_from_the_environment_once_read ... ok
+test shelf_stamp_tests::the_launch_pull_is_named_only_for_this_launch ... ok
+test shelf_stamp_tests::the_restart_line_goes_once_and_only_with_the_flag_and_main_awake ... ok
+test shelf_stamp_tests::the_restart_line_is_fixed_text_to_main_only_through_the_door ... ok
+test shelf_stamp_tests::the_shelf_counts_commits_fetched_and_not_merged ... ok
+test shelf_stamp_tests::the_shelf_names_an_origin_commit_this_checkout_lacks ... ok
+test shelf_stamp_tests::the_stamp_line_has_the_shape_the_body_line_parses ... ok
+test shelf_stamp_tests::the_wake_all_flag_is_on_only_for_1 ... ok
+test shelf_stamp_tests::the_wake_all_flag_is_removed_from_the_environment_once_read ... ok
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 1757 filtered out; finished in 7.55s
+      1 warning: `consonance` (bin "consonance" test) generated 7 warnings (run `cargo fix --bin "consonance" -p consonance --tests` to apply 4 suggestions)
+      1 warning: function `sysdrive` is never used
+      1 warning: method `label` is never used
+      1 warning: unused doc comment
+      1 warning: unused import: `HashMap`
+      1 warning: unused variable: `ratio`
+      1 warning: unused variable: `rows`
+      1 warning: unused variable: `sr`
+=== done 15:48:36Z
+exit 0

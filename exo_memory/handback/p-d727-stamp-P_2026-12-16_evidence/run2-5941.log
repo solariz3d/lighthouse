@@ -1,0 +1,40 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+=== wt-5941: 5941e7d09 15:44:25Z
+--- intake_light
+cargo exit 101
+test intake_light_tests::a_fresh_pane_still_gets_an_empty_intake ... ok
+test intake_light_tests::dump_intakes_for_measure ... ignored
+test intake_light_tests::every_seat_intake_opens_with_the_stamp ... ok
+test intake_light_tests::fork_span_measures_the_note_in_either_form_and_nothing_without_one ... ok
+test intake_light_tests::key_absent_the_librarian_intake_is_todays ... ok
+test intake_light_tests::key_absent_the_pane_intake_is_todays ... ok
+test intake_light_tests::light_a_missing_pin_is_said ... ok
+test intake_light_tests::light_a_pinned_file_rides_whole ... ok
+test intake_light_tests::light_a_tail_never_costs_yesterdays_whole_note ... ok
+test intake_light_tests::light_caps_hold_whatever_the_brief_frees_and_strict_is_unchanged ... ok
+test intake_light_tests::light_every_pointer_resolves_to_a_file_that_exists ... ok
+test intake_light_tests::light_the_ledger_is_never_tailed ... ok
+test intake_light_tests::light_the_librarian_intake_is_under_target_with_the_cards_and_the_room ... LIBRARIAN INTAKE strict 141609 B, light 144398 B
+light 144398 B is more than 2 KB over strict 141609 B
+test intake_light_tests::light_the_librarian_worst_case_intake_is_under_145_000 ... LIBRARIAN WORST CASE (light) 144474 B: head 62379 B (stamp allowed at 400), shelf 81738 B, live index +357 B; window 18100 B, tail 1158 B, letter 5822 B. With the letter grown to its cap: 146652 B.
+test intake_light_tests::light_the_newest_note_over_the_cap_rides_as_its_newest_entries ... ok
+test intake_light_tests::light_the_pane_intake_is_under_target_with_the_cards_and_the_room ... PANE INTAKE strict 49270 B, light 39047 B
+PANE INTAKE light rest 38779 B, map section 268 B, reserve 22966 B
+PANE INTAKE fork note 0 B (set aside; 0 in a dev tree)
+PANE INTAKE rests at the floor reserve: light 38779 B (fork note set aside), strict 49002 B
+test intake_light_tests::light_the_recorded_note_rides_its_newest_entries ... ignored
+test intake_light_tests::light_the_shelf_carries_a_fixed_set_and_never_backfills ... ok
+test intake_light_tests::the_switch_is_the_gates_key_and_absent_is_strict ... ok
+test result: FAILED. 16 passed; 1 failed; 2 ignored; 0 measured; 1757 filtered out; finished in 145.10s
+--- dump
+cargo exit 0
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1775 filtered out; finished in 28.48s
+total 556
+-rw-r--r-- 1 nname 197609 144398 Dec 16 09:47 librarian.light.md
+-rw-r--r-- 1 nname 197609 141609 Dec 16 09:47 librarian.strict.md
+-rw-r--r-- 1 nname 197609  51086 Dec 16 09:47 main.strict.md
+-rw-r--r-- 1 nname 197609  39047 Dec 16 09:47 pane-C.light.md
+-rw-r--r-- 1 nname 197609  49270 Dec 16 09:47 pane-C.strict.md
+-rw-r--r-- 1 nname 197609 127129 Dec 16 09:47 third_place.strict.md
+=== done 15:47:35Z
+exit 0
