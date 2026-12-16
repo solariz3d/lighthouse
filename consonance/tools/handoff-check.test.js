@@ -224,3 +224,32 @@ test('board: run() reads <data>/board.jsonl under --fast and prints the line aft
     assert.ok(at > 0 && r.lines[at].state === 'OWED' && r.lines[at - 1].check === 'app', JSON.stringify(r.lines.map((l) => l.check)));
   } finally { if (was === undefined) delete process.env.CONSONANCE_DATA; else process.env.CONSONANCE_DATA = was; }
 });
+
+test('the branch check costs at most three git processes however many origin branches there are, and still counts each one exactly', () => {
+  // D729: on git 2.40 (no %(ahead-behind:)) the check ran `rev-list --count` for every origin ref, 76 of them on D, and --fast took 5.0-5.7 s
+  // against the start hook's 3.5 s. Three: the %(ahead-behind:) try, the refs not in main with their tips, one rev-list of what they reach.
+  const work = room();
+  for (let i = 0; i < 12; i++) sh(work, ['push', '-q', 'origin', `main:refs/heads/landed-${i}`]);   // in main: nothing to count
+  sh(work, ['checkout', '-q', '-b', 'x-one']); write(work, 'a.txt', 'a\n'); commit(work, 'one', T0 + 60e3);
+  sh(work, ['push', '-q', 'origin', 'x-one']);
+  sh(work, ['checkout', '-q', '-b', 'x-three']); write(work, 'b.txt', 'b\n'); commit(work, 'two', T0 + 70e3);   // x-one's commit, then two more
+  write(work, 'c.txt', 'c\n'); commit(work, 'three', T0 + 80e3);
+  sh(work, ['push', '-q', 'origin', 'x-three']);
+  sh(work, ['checkout', '-q', 'main']); sh(work, ['checkout', '-q', '-b', 'x-merge']); write(work, 'd.txt', 'd\n'); commit(work, 'side', T0 + 85e3);
+  sh(work, ['merge', '-q', '--no-ff', '-m', 'merge one', 'x-one'], T0 + 86e3);                             // side, x-one's commit, the merge: 3
+  sh(work, ['push', '-q', 'origin', 'x-merge']);
+  sh(work, ['checkout', '-q', '-b', 'archive-me']); write(work, 'e.txt', 'e\n'); commit(work, 'parked', T0 + 90e3);
+  sh(work, ['push', '-q', 'origin', 'archive-me:refs/heads/archive/old']);
+  sh(work, ['fetch', '-q', 'origin']);
+  const truth = (b) => Number(sh(work, ['rev-list', '--count', `origin/main..origin/${b}`]));
+  assert.deepStrictEqual(['x-one', 'x-three', 'x-merge'].map(truth), [1, 3, 3]);
+  const trace = path.join(path.dirname(work), 'git-trace.txt'), was = process.env.GIT_TRACE;
+  process.env.GIT_TRACE = trace;
+  let lines;
+  try { lines = hc.checkBranches(work, []); } finally { if (was === undefined) delete process.env.GIT_TRACE; else process.env.GIT_TRACE = was; }
+  const runs = fs.readFileSync(trace, 'utf8').split(/\r?\n/).filter((l) => /trace: built-in: git /.test(l));
+  assert.ok(runs.length <= 3, `${runs.length} git processes for 16 origin refs:\n${runs.join('\n')}`);
+  for (const [b, n] of [['x-one', 1], ['x-three', 3], ['x-merge', 3]]) assert.ok(find(lines, 'branches', 'OWED', `origin/${b} ${n} commit(s) not in main`), JSON.stringify(lines));
+  assert.ok(find(lines, 'branches', 'OK', '1 parked branch(es)'), JSON.stringify(lines));
+  assert.strictEqual(lines.filter((l) => /landed-/.test(l.text)).length, 0, JSON.stringify(lines));
+});

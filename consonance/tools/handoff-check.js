@@ -105,19 +105,42 @@ function checkMain(repo, machine) {
   return out;
 }
 
+/** For each tip, how many commits it reaches that origin/main does not (= rev-list --count origin/main..<tip>), from ONE rev-list: a Map, or
+ *  null when git cannot answer. */
+function notInMain(repo, tips) {
+  const want = [...new Set(tips)];
+  if (!want.length) return new Map();
+  const raw = git(repo, ['rev-list', '--parents', '--stdin', `^${ORIGIN}`], want.join('\n') + '\n');
+  if (raw === null) return null;
+  const parents = new Map();
+  for (const l of raw.split(/\r?\n/)) { const [c, ...p] = l.trim().split(' '); if (c) parents.set(c, p); }
+  const out = new Map();
+  for (const tip of want) {
+    const seen = new Set(), stack = parents.has(tip) ? [tip] : [];
+    while (stack.length) { const c = stack.pop(); if (seen.has(c)) continue; seen.add(c); for (const p of parents.get(c) || []) if (parents.has(p)) stack.push(p); }
+    out.set(tip, seen.size);
+  }
+  return out;
+}
 // ---- 2. branches ------------------------------------------------------------------------------------------------------------------
 function checkBranches(repo, owedRows) {
   const ruled = new Map();
   for (const r of owedRows || []) { const m = /^branch[:\s]+(\S+)$/i.exec(r.id); if (m && RULED.has(r.status)) ruled.set(m[1].replace(/^origin\//, ''), r); }
-  // one call where git has %(ahead-behind:) (2.41+); a rev-list per branch otherwise
+  // one call where git has %(ahead-behind:) (2.41+). Otherwise two: the refs NOT merged into main with their tips, then ONE rev-list of every
+  // commit those reach that main does not, with parents, and each ref's count walked from its tip here; a rev-list per ref only if that fails
+  // (D729: on D's git 2.40 a rev-list for each of 76 refs took --fast to 5.0-5.7 s, past the start hook's 3.5 s)
   const fast = git(repo, ['for-each-ref', '--sort=-committerdate', `--format=%(refname:short)%09%(committerdate:unix)%09%(ahead-behind:${ORIGIN})%09%(subject)`, 'refs/remotes/origin']);
-  const raw = fast !== null ? fast : git(repo, ['for-each-ref', '--sort=-committerdate', '--format=%(refname:short)%09%(committerdate:unix)%09-%09%(subject)', 'refs/remotes/origin']);
+  const raw = fast !== null ? fast : git(repo, ['for-each-ref', '--sort=-committerdate', `--no-merged=${ORIGIN}`, '--format=%(refname:short)%09%(committerdate:unix)%09%(objectname)%09%(subject)', 'refs/remotes/origin']);
   const refs = (raw || '').split('\n').filter(Boolean)
-    .map((l) => { const [name, t, ab, ...s] = l.split('\t'); return { name, t: Number(t) * 1000, ahead: /^\d+ \d+$/.test(ab) ? Number(ab.split(' ')[0]) : null, subject: s.join('\t') }; })
+    .map((l) => { const [name, t, ab, ...s] = l.split('\t'); return { name, t: Number(t) * 1000, ahead: /^\d+ \d+$/.test(ab) ? Number(ab.split(' ')[0]) : null, tip: /^[0-9a-f]{40,64}$/.test(ab) ? ab : null, subject: s.join('\t') }; })
     .filter((r) => r.name && r.name !== 'origin/main' && r.name !== 'origin/HEAD' && r.name !== 'origin');
+  const off = fast === null ? notInMain(repo, refs.filter((r) => r.tip && !PARKED.test(r.name)).map((r) => r.tip)) : null;
+  if (off) for (const r of refs) if (r.tip && off.has(r.tip)) r.ahead = off.get(r.tip);
   const out = [];
   let parked = 0;
   for (const r of refs) {
+    // a parked ref is counted before its rev-list: on the fallback every listed ref is already known to be ahead of main
+    if (r.ahead === null && PARKED.test(r.name)) { parked++; continue; }
     const n = r.ahead !== null ? r.ahead : Number((git(repo, ['rev-list', '--count', `${ORIGIN}..refs/remotes/${r.name}`]) || '0').trim());
     if (!(n > 0)) continue;
     const bare = r.name.replace(/^origin\//, '');
