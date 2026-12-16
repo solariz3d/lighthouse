@@ -1,6 +1,6 @@
 /* Tests for sessionstart-pinned.js (D689, exo_memory/loop/packet_room_pinned_carry_2026-12-02.md): a seat's own pinned file, injected word for word
  * after a compaction and at a resume, cut with a line over 2,000 bytes, and nothing (never a blocked start) when the file is missing or unreadable.
- * The fixed seats (main, librarian, harmonia) are served at a startup too, under a cap of 12,000 bytes. A builder (a sibling-<id> folder) is
+ * The fixed seats (main, librarian, harmonia) are served at a startup too, under a cap of 9,500 bytes (the hook cap less 500). A builder (a sibling-<id> folder) is
  * served at a startup too, under 2,000 bytes, and its file is named by its LETTER, never its folder: the app's letters.json (pane id -> letter)
  * looked up by the pane id the app puts in CONSONANCE_PANE, and only when the session is the pane's own (payload session_id == that id).
  *
@@ -17,6 +17,7 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
 const HOOK = path.join(__dirname, 'sessionstart-pinned.js');
+const { FIXED_CAP } = require('./sessionstart-pinned.js');   // 9,500 bytes: the hook cap less room for the header and the cut line
 const tmp = (p) => require('../tools/scratch.js').mkdtemp(p);
 const CLEAN = (env) => { const e = { ...process.env }; for (const k of Object.keys(e)) if (/^(CONSONANCE_|CLAUDE_OVERSEER)/.test(k)) delete e[k]; return { ...e, ...env }; };
 
@@ -210,10 +211,10 @@ test('a fresh pane, an overseer run and a dreaming instance get nothing', () => 
 test('the seeded librarian file in the repo is within the cap', () => {
   const f = path.join(__dirname, '..', '..', 'exo_memory', 'pinned', 'librarian.md');
   const n = fs.statSync(f).size;
-  assert.ok(n > 0 && n <= 12000, `exo_memory/pinned/librarian.md is ${n} bytes`);
+  assert.ok(n > 0 && n <= FIXED_CAP, `exo_memory/pinned/librarian.md is ${n} bytes`);
 });
 
-// ---- the fixed seats (main, librarian, harmonia) are woken fresh mid-lap, so a startup is served, under a cap of 12,000 bytes ----
+// ---- the fixed seats (main, librarian, harmonia) are woken fresh mid-lap, so a startup is served, under a cap of 9,500 bytes (FIXED_CAP) ----
 
 test('at a startup each fixed seat is served its own carry, word for word', () => {
   for (const seat of ['main', 'librarian', 'harmonia']) {
@@ -249,29 +250,29 @@ test('a fixed seat\'s 6,803-byte carry comes through whole, at a startup and aft
     [['startup', 6803, 6803, false], ['compact', 6803, 6803, false]], 'the ledger records it whole both times');
 });
 
-test('a fixed seat\'s carry of exactly 12,000 bytes is whole and carries no cut line', () => {
-  const body = 'm'.repeat(12000);
+test('a fixed seat\'s carry of exactly the fixed cap is whole and carries no cut line', () => {
+  const body = 'm'.repeat(FIXED_CAP);
   const w = world({ seat: 'main', pinned: body });
   const r = run(w, { source: 'startup', cwd: w.cwd });
   assert.ok(r.ctx && r.ctx.includes(body));
   assert.ok(!/\bcut\b/i.test(r.ctx));
 });
 
-test('a fixed seat\'s carry over 12,000 bytes is cut at the cap with the cut line naming the file, never mid-character', () => {
-  const head = 'c'.repeat(11999), body = head + '—' + 'past the fixed cap\n'.repeat(40);
+test('a fixed seat\'s carry over the fixed cap is cut at the cap with the cut line naming the file, never mid-character', () => {
+  const head = 'c'.repeat(FIXED_CAP - 1), body = head + '—' + 'past the fixed cap\n'.repeat(40);
   const w = world({ seat: 'main', pinned: body });
   const size = Buffer.byteLength(body);
   const r = run(w, { source: 'startup', cwd: w.cwd });
   assert.strictEqual(r.status, 0);
-  assert.ok(r.ctx && r.ctx.includes(head), 'the first 11,999 bytes are there');
+  assert.ok(r.ctx && r.ctx.includes(head), `the first ${FIXED_CAP - 1} bytes are there`);
   assert.ok(!r.ctx.includes('past the fixed cap'), 'nothing past the cap');
   assert.ok(!r.ctx.includes('�'), 'no character is split at the cut');
   const cut = r.ctx.split('\n').find((l) => /\bcut\b/i.test(l));
   assert.ok(cut, 'a line says it was cut');
   assert.ok(cut.includes(String(size)), `the cut line gives the file's size (${size}): ${cut}`);
-  assert.ok(cut.includes('12000'), `the cut line gives the fixed seat's cap: ${cut}`);
+  assert.ok(cut.includes(String(FIXED_CAP)), `the cut line gives the fixed seat's cap: ${cut}`);
   assert.ok(cut.includes('exo_memory/pinned/main.md'), 'the cut line names the file to open for the rest');
-  assert.ok(ledger(w).some((x) => x.event === 'emitted' && x.cut === true && x.shown === 11999), 'the ledger records the cut');
+  assert.ok(ledger(w).some((x) => x.event === 'emitted' && x.cut === true && x.shown === FIXED_CAP - 1), 'the ledger records the cut');
 });
 
 test('a fixed seat with no carry file at a startup: no output, one ledger row, the start goes on', () => {
@@ -280,4 +281,55 @@ test('a fixed seat with no carry file at a startup: no output, one ledger row, t
   assert.strictEqual(r.status, 0);
   assert.strictEqual(r.stdout, '', 'nothing on stdout');
   assert.deepStrictEqual(ledger(w).map((x) => [x.event, x.source, x.seat, x.code]), [['none', 'startup', 'harmonia', 'ENOENT']]);
+});
+
+// ---- the hook cap: Claude Code swaps a hook string over 10,000 characters for a file path and a 2,000-character preview the seat is not asked to
+// read (sessionstart-body.js HOOK_CAP). A fixed seat's served string, header and cut line included, stays under it, or the carry is lost whole ----
+
+const { HOOK_CAP } = require('./sessionstart-body.js');
+const pinned = require('./sessionstart-pinned.js');
+
+test('the two start hooks hold one hook cap, and the fixed cap with its header and longest cut line stays under it', () => {
+  assert.strictEqual(pinned.HOOK_CAP, HOOK_CAP, 'sessionstart-pinned.js and sessionstart-body.js name the same hook cap');
+  for (const seat of pinned.FIXED_SEATS) {
+    const rel = `exo_memory/pinned/${seat}.md`;
+    const { text, cut } = pinned.render(rel, Buffer.alloc(pinned.FIXED_CAP + 4, 'm'), 999999999999, pinned.FIXED_CAP);
+    assert.ok(cut, `${seat}: the fixture is over the cap`);
+    assert.ok(text.length < HOOK_CAP, `${seat}: a cut carry is served as ${text.length} characters, the hook cap is ${HOOK_CAP}`);
+  }
+});
+
+test('a fixed seat\'s carry over the cap is served whole under the hook cap, its header and first line kept', () => {
+  const first = '# Chair (main) carry — written by the chair only';
+  const body = `${first}\r\n` + '- a line of the chair\'s carry, with a dash — and a CRLF\r\n'.repeat(300);
+  assert.ok(Buffer.byteLength(body) > 17339, 'the fixture is past the 17,339-byte carry that collapsed to the preview');
+  const w = world({ seat: 'main', pinned: body });
+  const r = run(w, { source: 'startup', cwd: w.cwd });
+  assert.strictEqual(r.status, 0);
+  assert.ok(r.ctx, 'something was injected');
+  assert.ok(r.ctx.length < HOOK_CAP, `the served string is ${r.ctx.length} characters, the hook cap is ${HOOK_CAP}`);
+  assert.ok(r.ctx.startsWith('[pinned] exo_memory/pinned/main.md, this seat\'s own carry'), 'the header is kept');
+  assert.ok(r.ctx.split('\n')[1] === `${first}\r`, 'the carry\'s first line follows the header');
+  assert.ok(r.ctx.split('\n').some((l) => /^\[pinned\] cut:/.test(l)), 'a line says it was cut');
+});
+
+// The real carries in this checkout, served as the hook serves them. A seat with no carry file is served nothing (no string, nothing to collapse).
+for (const seat of ['main', 'librarian', 'harmonia']) {
+  test(`the real exo_memory/pinned/${seat}.md is served under the hook cap`, () => {
+    const real = path.join(__dirname, '..', '..', 'exo_memory', 'pinned', `${seat}.md`);
+    const bytes = fs.existsSync(real) ? fs.readFileSync(real) : null;
+    const w = world({ seat, pinned: bytes });
+    const r = run(w, { source: 'startup', cwd: w.cwd });
+    assert.strictEqual(r.status, 0);
+    if (bytes === null) { assert.strictEqual(r.stdout, '', `${seat}: no carry file, nothing served`); return; }
+    assert.ok(r.ctx && r.ctx.length < HOOK_CAP, `${seat}: served as ${r.ctx && r.ctx.length} characters, the hook cap is ${HOOK_CAP}`);
+  });
+}
+
+test('the chair\'s real served string names Chrysos inside the 2,000-character preview', () => {
+  const real = path.join(__dirname, '..', '..', 'exo_memory', 'pinned', 'main.md');
+  const w = world({ seat: 'main', pinned: fs.readFileSync(real) });
+  const r = run(w, { source: 'startup', cwd: w.cwd });
+  assert.ok(r.ctx, 'the chair is served its carry');
+  assert.ok(r.ctx.slice(0, 2000).includes('Chrysos'), 'Chrysos is in the first 2,000 characters');
 });

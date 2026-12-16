@@ -17,7 +17,7 @@
  *
  *   [pinned] exo_memory/pinned/<seat>.md, this seat's own carry, word for word (<n> bytes):
  *   <the file's bytes, unchanged>
- *   [pinned] cut: the file is <n> bytes and the cap is <2000, or 12000 for a fixed seat>; the first <m> are above. Open exo_memory/pinned/<seat>.md for the rest.   (only when cut)
+ *   [pinned] cut: the file is <n> bytes and the cap is <2000, or 9500 for a fixed seat>; the first <m> are above. Open exo_memory/pinned/<seat>.md for the rest.   (only when cut)
  *
  * THE SEAT is the pane's own folder name when that folder sits directly under the instances folder (the app's rule, as sessionstart-body.js's
  * isFreshCwd reads it): librarian, main, third-place, sibling-<id>. Any other cwd (the repo, exo_memory/librarian, a worktree) is no seat and gets
@@ -51,7 +51,11 @@ const LEDGER = path.join(DATA, 'sessionstart-pinned.jsonl');
 const CAP = 2000;                        // bytes, the packet's cap
 const SOURCES = ['compact', 'resume'];   // the packet: after every compaction and at every resume
 const FIXED_SEATS = ['main', 'librarian', 'harmonia'];   // the chair, the librarian, the lander: woken fresh mid-lap (seatOf's names)
-const FIXED_CAP = 12000;                                 // bytes, a fixed seat's cap
+// Claude Code swaps a hook string over HOOK_CAP characters for a file path and a 2,000-character preview the seat is not asked to read
+// (sessionstart-body.js holds the same number; sessionstart-pinned.test.js holds the two equal). A fixed seat's carry is cut under it, with room
+// left for its header and cut line, so a long carry is served cut and never swapped whole for the preview. A byte is at most one character.
+const HOOK_CAP = 10000;                                  // characters, per hook string
+const FIXED_CAP = HOOK_CAP - 500;                        // bytes, a fixed seat's cap: 500 left for the header and the cut line
 const FIXED_SOURCES = [...SOURCES, 'startup'];           // a fixed seat and a builder are served at a startup too
 const WATCHDOG_MS = 6000;
 const SEAT_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
@@ -159,6 +163,6 @@ function main() {
   ledger({ event: 'emitted', source, seat, bytes: head.size, shown, cut });
 }
 
-module.exports = { seatOf, isFixed, isBuilder, letterOf, LETTER, render, readHead, roomRepo, CAP, SOURCES, FIXED_SEATS, FIXED_CAP, FIXED_SOURCES };
+module.exports = { seatOf, isFixed, isBuilder, letterOf, LETTER, render, readHead, roomRepo, CAP, SOURCES, FIXED_SEATS, FIXED_CAP, FIXED_SOURCES, HOOK_CAP };
 
 if (require.main === module) { try { main(); } catch (_) { process.exit(0); } }

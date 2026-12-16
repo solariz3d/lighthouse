@@ -284,6 +284,6 @@ function main() {
     ...(noteAt ? { session: payload.session_id || null, note: noteAt.note, note_lines: noteAt.lines } : {}) });   // read by wake-gate.js startLine()
 }
 
-module.exports = { build, required, thirdPlaceNewest, lastReply, originSynced, isLibrarianCwd, machineTag };
+module.exports = { build, required, thirdPlaceNewest, lastReply, originSynced, isLibrarianCwd, machineTag, HOOK_CAP };
 
 if (require.main === module) { try { main(); } catch (_) { process.exit(0); } }
