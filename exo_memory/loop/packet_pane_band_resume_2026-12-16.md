@@ -44,6 +44,13 @@ Do: make both rows green by changing what the fallback carries, not the bars. Th
 Proving rows: the two rows themselves: `cargo test --bin consonance intake_light` and `cargo build`. The full cargo set runs once at Harmonia's landing.
 Shares main.rs with P's node, at different lines (constants :10937-10956; P is at the pane-reopened emits and :16593); Harmonia merges both.
 
+### The rest of the standing reds (added 03:2x, his word): three nodes, a packet each
+HIS 03:2x: "you dont need to always ask me to say yes to the obvious path ... Such as just putting it into round 2". Each red Q's landing named (handback/p-l384-land-Q_2026-12-16.md §3) goes in:
+- guards, pane A, root: exo_memory/loop/packet_l384r2_guards_A_2026-12-16.md
+- unaddressed, pane O, after P's resume-field: exo_memory/loop/packet_l384r2_unaddressed_O_2026-12-16.md
+- portable-paths, pane E, root: exo_memory/loop/packet_l384r2_portable_E_2026-12-16.md
+Left out, with why: D's 12-14 list of 53 JS reds (handoff_lighthouse_2026-12-14-D.md:29) is wider than tonight's landing ran and would hold the restart for hours; its own lap after the restart.
+
 ### keptscreen-2 (pane C, sink; after both roots; term.js)
 1. `onPaneReopened` takes `{ pane, resume }` (a bare id still works); a resume writes no kept block (Claude Code replays the session itself); a fresh start keeps round 1's one segment and one divider. Move the automatic reopen's kept-block write from 'reopening' to 'reopened' (C :31). ↻ uses `pty_reopen`'s bool.
 2. The band, as the scout names it: method (a), "What C builds" steps 1-5 (exo_memory/handback/p-l384-bandscout-A_2026-12-16.md:15-26).
