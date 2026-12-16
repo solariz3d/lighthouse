@@ -1,0 +1,26 @@
+{
+ "lap": "D733",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "43b1423108a55d7e952c29aa7645fd56e0ecbcc9"
+ },
+ "nodes": [
+  {"id": "m3", "pane": "P", "packet": "exo_memory/loop/packet_d733_red_route_now_2026-12-16.md",
+   "handback": "exo_memory/handback/p-d733-m3-P_2026-12-16.md",
+   "allow": ["consonance/src-tauri/src/mcp.rs", "exo_memory/map/P.md"],
+   "tests": []},
+  {"id": "web", "pane": "C", "packet": "exo_memory/loop/packet_d733_red_route_now_2026-12-16.md",
+   "handback": "exo_memory/handback/p-d733-web-C_2026-12-16.md",
+   "allow": ["consonance/tools/carrier-drift.registry.json", "exo_memory/map/C.md"],
+   "tests": ["consonance/tools/carrier-drift.test.js"]},
+  {"id": "mapline-e", "pane": "E", "packet": "exo_memory/loop/packet_d733_red_route_now_2026-12-16.md",
+   "handback": "exo_memory/handback/p-d733-mapline-E_2026-12-16.md",
+   "allow": ["exo_memory/map/E.md"],
+   "tests": []},
+  {"id": "mapline-o", "pane": "O", "packet": "exo_memory/loop/packet_d733_red_route_now_2026-12-16.md",
+   "handback": "exo_memory/handback/p-d733-mapline-O_2026-12-16.md",
+   "allow": ["exo_memory/map/O.md"],
+   "tests": []}
+ ],
+ "edges": [],
+ "land_gates": ["lap", "digest", "private", "map", "scope"]
+}
