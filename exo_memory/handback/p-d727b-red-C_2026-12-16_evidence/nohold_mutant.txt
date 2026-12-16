@@ -1,0 +1,20 @@
+# term.js at 1d2a208ce with startsNewProcess returning false (the NEW_PROCESS hold removed, as in his 08:25 exe f808edd61)
+  ok   a pane in a hidden tab comes back at the present, with no key, click or wheel
+  ok   wheel notches down on a pane whose tab came back leave it at the present
+  ok   a pane in view that streams and then goes quiet ends at the present
+  ok   a pane the user scrolled up before leaving its tab is where the user left it when the tab comes back
+  FAIL a fresh start whose new process writes before the pane is told keeps the last reply above the divider
+       new process first, no "reopening": the kept block ends ["old line 43","the new session"]
+[32m+ actual[39m [31m- expected[39m
+
+[39m  [
+[32m+[39m   'old line 43',
+[32m+[39m   'the new session'
+[31m-[39m   'old line 59',
+[31m-[39m   'the last reply ends here'
+[39m  ]
+
+  ok   a fresh start the pane is told of first ("reopening") keeps the last reply above the divider, whatever the new process clears
+
+5 passed, 1 failed
+exit 1

@@ -1,0 +1,55 @@
+  ok   ↻ with UNCHANGED dims still sends the new PTY its size — the garble's second cause
+  ok   ↻ resets the terminal BEFORE the new process's output is written — the garble's first cause
+  ok   the AUTOMATIC reopen does the same: output before "reopened" lands after the reset, and the size is sent
+  ok   a seat never reads "awake" over an exited child; only a landed reopen makes it awake
+  ok   a failed automatic reopen puts the pane back to dead, with its ↻
+  ok   a failed ↻ also leaves the pane dead with its ↻, not looking alive
+  ok   a respawn that lands after the pane was dimmed undims it and takes its ↻ away
+  ok   a respawn with no exit before it (a lap close starting the seat fresh) clears the old screen and sends the size
+  ok   a fresh start keeps the old screen above a divider instead of going blank
+  ok   a blank old screen writes nothing back
+  ok   a line the old terminal wrapped comes back whole, not broken at the old width
+  ok   two fresh starts in a row leave one divider and only the session before the second gap
+  ok   one automatic reopen ("reopening", then "reopened") writes one divider and keeps the old screen once
+  ok   after an automatic reopen has landed, the next fresh start keeps the session the reopen began
+  ok   a ↻ after a failed reopen does not draw a second divider over the first
+  ok   a resume (pane-reopened says resume) keeps no block and draws no divider
+  ok   a fresh start (pane-reopened says not resumed) keeps one block above one divider
+  ok   ↻ that resumes (pty_reopen answers true) keeps no block; ↻ that starts fresh keeps one
+  ok   the automatic reopen says "resuming" only once the backend has said so
+  ok   a failed automatic reopen leaves the old screen as it was, and lets held output through
+  ok   the band is the blank rows under the last text, at most the scrollback
+  ok   when the content shrinks, the input ends on the pane's last row once the output settles
+  ok   a band that appears mid-repaint moves nothing until the output has gone quiet
+  ok   when the content grows again, nothing is hidden under the pane's edge
+  ok   while the user has scrolled up, output does not move the view; a key brings it back to the input
+  ok   a view left up that the user did not put there comes back at the next output
+  ok   scrolling back down to the bottom by hand returns the view to the input, not to the blank band
+  ok   the pane follows the chat: output that grows past a screen keeps the input on the pane's last row
+  ok   at rest, a scroll down of one row and then output: the view still follows
+  ok   a wheel up, then back to within a row of the input: the next output is followed
+  ok   a scrollbar drag let go near the bottom: the next output is followed
+  ok   a scrollbar drag let go 5 rows above the input, inside the wider margin: the next output is followed
+  ok   truly scrolled back, output does not move the view, and the way back shows
+  ok   a plain click on a pane that is not following brings the input back
+  ok   a drag that selects text while scrolled back leaves the view where it is
+  ok   the way-back sign takes the view to the input and hides itself
+  ok   output that lands between a wheel up and its scroll does not undo the scroll
+  ok   a session shorter than the pane still has its input at the bottom: every new session is written over a blank floor
+  ok   a fresh start: the new process clearing its screen does not wipe the last reply of the session before the gap
+  ok   a new process that writes before the pane is told it went fresh does not wipe the last reply either
+  ok   a respawn whose new process wrote first is not announced as the automatic reopen
+  ok   a new pane's first output is written at once, not held for a reopen that will never come
+  ok   a new process the pane is never told about is let through after a wait, not held for ever
+
+43 passed, 0 failed
+[32m✔ consonance\ui\pane-reopen.test.js [90m(166.6996ms)[39m[39m
+[34mℹ tests 1[39m
+[34mℹ suites 0[39m
+[34mℹ pass 1[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 171.0928[39m
+exit 0

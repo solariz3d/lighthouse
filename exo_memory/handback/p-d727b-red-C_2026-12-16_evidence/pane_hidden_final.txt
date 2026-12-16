@@ -1,0 +1,10 @@
+# worktree d727b-red-C on 1d2a208ce, final test file
+  ok   a pane in a hidden tab comes back at the present, with no key, click or wheel
+  ok   wheel notches down on a pane whose tab came back leave it at the present
+  ok   a pane in view that streams and then goes quiet ends at the present
+  ok   a pane the user scrolled up before leaving its tab is where the user left it when the tab comes back
+  ok   a fresh start whose new process writes before the pane is told keeps the last reply above the divider
+  ok   a fresh start the pane is told of first ("reopening") keeps the last reply above the divider, whatever the new process clears
+
+6 passed, 0 failed
+exit 0
