@@ -1,0 +1,9 @@
+# probes on 1d2a208ce term.js, final test file + scratch PROBE cases (they log, they do not assert)
+PROBE bare-clear-no-reopening {"divider":true,"keptLast":["old line 43","the new session"],"keptCount":45}
+PROBE reopening-first-notice {"keptLast":["old line 59","the last reply ends here"],"saysExitedAndReopened":false}
+PROBE no-reopening-notice {"saysExitedAndReopened":false}
+PROBE start-then-word-after-3.5s {"divider":true,"keptLast":["old line 43","the new session"],"keptCount":45}
+PROBE fresh-notice-then-start {"keptLast":["the last reply ends here","went fresh: the notice"]}
+PROBE reopening-first-tail {"heldAfterWord":true,"automatic":true,"tail":["the last reply ends here","── above: the earlier session, kept on screen only · the session below is new and has not read","it ──","the new session"]}
+12 passed, 0 failed
+exit 0

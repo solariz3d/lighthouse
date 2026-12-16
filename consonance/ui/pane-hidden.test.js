@@ -25,10 +25,12 @@ function region(start, end) {
   return term.slice(i, j);
 }
 
-// The real functions: the follow logic and its band, and the fit a tab's click runs.
+// The real functions: the follow logic and its band, the fit a tab's click runs, and a reopen's hold, reset and kept
+// screen (paneOutput, onPaneExit, onPaneReopened).
 const LIFTED = [
   region('// The blank band under the input. A seat\'s', 'function renderResonance('),
   region('function fitPane(id) {', '// ✕ is destructive'),
+  region('function resetForReopen(p, resume) {', '// The blank band under the input. A seat\'s'),
 ].join('\n');
 
 // The pane, wired as term.js's openPane wires it: the same terminal options, the band floor, the wheel and scroll
@@ -86,6 +88,29 @@ function where(p) {
     rowPx: p.el.querySelector('.xterm-rows > div').getBoundingClientRect().height, scrollHeight: vp.scrollHeight, length: b.length, clientHeight: vp.clientHeight,
     scrollTop: Math.round(vp.scrollTop), scrollRow: Math.round(vp.scrollTop / p.el.querySelector('.xterm-rows > div').getBoundingClientRect().height), byHand: !!p.byHand };
 }
+// A seat going fresh: a session's output past one screen, its last reply at the bottom; then the new process's bytes and
+// the backend's words, in the order a test gives. The first bytes of every new process on the Windows pty clear the
+// visible screen (term.js NEW_PROCESS); a bare clear is a start that does not begin that way.
+const conptyStart = (rows) => '\\x1b[?9001h\\x1b[?1004h\\x1b[?25l\\x1b[2J\\x1b[m\\x1b[H' + '\\x1b[K\\r\\n'.repeat(rows - 1) + '\\x1b[K\\x1b[H';
+const bareClear = '\\x1b[H\\x1b[2J';
+async function oldSession(p) {
+  let s = '';
+  for (let i = 0; i < 60; i++) s += 'old line ' + i + '\\r\\n';
+  paneOutput(p, s + 'the last reply ends here');
+  await sleep(300);
+}
+// The session before the gap as the pane shows it: the lines above the divider (a wrapped row joined to its line).
+function keptBlock(p) {
+  const b = p.term.buffer.normal, lines = [];
+  for (let i = 0; i < b.length; i++) {
+    const line = b.getLine(i), text = line.translateToString(true);
+    if (line.isWrapped && lines.length) lines[lines.length - 1] += text; else lines.push(text);
+  }
+  for (let i = 0; i < lines.length; i++) lines[i] = lines[i].trimEnd();
+  const d = lines.findIndex((l) => l.trim() === KEPT_DIVIDER);
+  const kept = d >= 0 ? lines.slice(0, d).filter((l) => l.trim()) : [];
+  return { divider: d >= 0, keptLast: kept.slice(-2), keptCount: kept.length, text: lines.filter((l) => l.trim()).join('\\n') };
+}
 window.ready = true;
 `;
 
@@ -102,19 +127,20 @@ const PAGE = `<!doctype html><html><head><title>zz-headless-test</title>
 <section class="tab" id="b"><p>another tab</p></section>
 <script src="vendor/xterm.js"></script>
 <script src="vendor/addon-fit.js"></script>
-<script>document.title = 'zz-headless-test'; const panes = new Map(); const inv = () => Promise.resolve();</script>
+<script>document.title = 'zz-headless-test'; const panes = new Map(); const inv = () => Promise.resolve();
+const setSeatWake = () => {}, setStatus = () => {}, markDead = () => {};</script>
 <script src="lifted.js"></script>
 <script src="harness.js"></script>
 </body></html>`;
 
 function serve() {
   const files = {
-    '/': ['text/html', PAGE],
-    '/lifted.js': ['text/javascript', LIFTED],
-    '/harness.js': ['text/javascript', HARNESS],
-    '/vendor/xterm.js': ['text/javascript', fs.readFileSync(path.join(UI, 'vendor/xterm.js'))],
-    '/vendor/addon-fit.js': ['text/javascript', fs.readFileSync(path.join(UI, 'vendor/addon-fit.js'))],
-    '/vendor/xterm.css': ['text/css', fs.readFileSync(path.join(UI, 'vendor/xterm.css'))],
+    '/': ['text/html; charset=utf-8', PAGE],
+    '/lifted.js': ['text/javascript; charset=utf-8', LIFTED],
+    '/harness.js': ['text/javascript; charset=utf-8', HARNESS],
+    '/vendor/xterm.js': ['text/javascript; charset=utf-8', fs.readFileSync(path.join(UI, 'vendor/xterm.js'))],
+    '/vendor/addon-fit.js': ['text/javascript; charset=utf-8', fs.readFileSync(path.join(UI, 'vendor/addon-fit.js'))],
+    '/vendor/xterm.css': ['text/css; charset=utf-8', fs.readFileSync(path.join(UI, 'vendor/xterm.css'))],
   };
   const server = http.createServer((req, res) => {
     const f = files[req.url];
@@ -268,6 +294,38 @@ t('a pane the user scrolled up before leaving its tab is where the user left it 
   assert.strictEqual(after.viewportY, before.viewportY, `the view moved from row ${before.viewportY} to ${after.viewportY} (${JSON.stringify(after)})`);
   assert.strictEqual(after.scrollRow, after.viewportY, `the scroll box sits at row ${after.scrollRow}, xterm's view at ${after.viewportY}`);
   assert.strictEqual(after.byHand, true, 'the pane went back to following though the user had left it up');
+});
+
+// The session before a fresh start keeps its last screen, the last reply, above the divider.
+function keptLastScreen(k, what) {
+  assert.ok(k.divider, `${what}: no divider was drawn (${JSON.stringify(k.keptLast)})`);
+  assert.deepStrictEqual(k.keptLast, ['old line 59', 'the last reply ends here'], `${what}: the kept block ends ${JSON.stringify(k.keptLast)}`);
+  assert.strictEqual(k.keptCount, 61, `${what}: the kept block holds ${k.keptCount} lines of the session's 61`);
+}
+
+t('a fresh start whose new process writes before the pane is told keeps the last reply above the divider', async () => {
+  const k = await run(`
+    const p = makePane('P', 'a');
+    await oldSession(p);
+    paneOutput(p, conptyStart(p.term.rows) + 'the new session');
+    await sleep(100);
+    onPaneReopened({ pane: 'P', resume: false });
+    await sleep(300);
+    return keptBlock(p);`);
+  keptLastScreen(k, 'new process first, no "reopening"');
+});
+
+t('a fresh start the pane is told of first ("reopening") keeps the last reply above the divider, whatever the new process clears', async () => {
+  const k = await run(`
+    const p = makePane('P', 'a');
+    await oldSession(p);
+    onPaneExit({ pane: 'P', action: 'reopening' });
+    paneOutput(p, bareClear + 'the new session');
+    await sleep(100);
+    onPaneReopened({ pane: 'P', resume: false });
+    await sleep(300);
+    return keptBlock(p);`);
+  keptLastScreen(k, '"reopening" first, then a bare clear');
 });
 
 (async () => {
