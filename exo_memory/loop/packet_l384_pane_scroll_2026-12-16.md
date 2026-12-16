@@ -1,5 +1,7 @@
 # Packet L384: a pane's scroll shows the session before the gap, once; fullscreen off at the spawn; "retire" out of the words (graph_L384.json)
 
+LEDGER ID: L385. lap-row skipped L384 (named in commit 22fe648db before it was minted) and minted L385; the graph is graph_L385.json. Branch, worktree and hand-back names below keep "l384".
+
 LAP: L384 — two nodes in parallel: spawn (P, Rust) and keptscreen (C, JS), then Harmonia lands both; one rebuild, then a full Consonance restart (his word given, below).
 TIER: check it — seen at once: yes (he scrolls up in a pane after the restart); cheap to undo: yes (no stored data, no schema; the per-seat settings stay as the backstop).
 Ledger L384. Machine L. Written by the librarian, 2026-12-16 01:0x local.
