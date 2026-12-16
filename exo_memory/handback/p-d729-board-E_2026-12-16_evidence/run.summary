@@ -1,0 +1,9 @@
+seed target from .build/E: robocopy exit=1
+before C:/Consonance/data/board.jsonl: lines=246776 [NEXT: Harmonia lands it]=0 ["text":"register_graph: L370 ok"]=0 [visit_third_place REFUSED]=0 [zz-board-room-probe]=0 [register_graph REFUSED]=4
+before C:\Users\nname\.consonance\board.jsonl: lines=255 [NEXT: Harmonia lands it]=8 ["text":"register_graph: L370 ok"]=49 [visit_third_place REFUSED]=2 [zz-board-room-probe]=0 [register_graph REFUSED]=151
+mutant: exit=101 42.418s test result: FAILED. 188 passed; 2 failed; 0 ignored; 0 measured; 1609 filtered out; finished in 4.71s FAILED: test mcp::board_room_tests::a_refusal_in_an_earlier_test_does_not_absorb_the_next_tests_row ... FAILED ; test mcp::register_graph_tests::a_wrong_token_is_refused_before_anything_is_read_and_the_refusal_is_on_the_board ... FAILED
+restored mcp.rs: true
+fixed: exit=0 15.634s test result: ok. 190 passed; 0 failed; 0 ignored; 0 measured; 1609 filtered out; finished in 4.98s FAILED: none
+after C:/Consonance/data/board.jsonl: lines=246776 [NEXT: Harmonia lands it]=0 ["text":"register_graph: L370 ok"]=0 [visit_third_place REFUSED]=0 [zz-board-room-probe]=0 [register_graph REFUSED]=4
+after C:\Users\nname\.consonance\board.jsonl: lines=255 [NEXT: Harmonia lands it]=8 ["text":"register_graph: L370 ok"]=49 [visit_third_place REFUSED]=2 [zz-board-room-probe]=0 [register_graph REFUSED]=151
+left in CONSONANCE_SCRATCH: []

@@ -1,0 +1,6 @@
+c1-room-off: exit=101 test result: FAILED. 189 passed; 1 failed; 0 ignored; 0 measured; 1609 filtered out; finished in 4.95s FAILED: test mcp::board_room_tests::a_verbs_board_row_lands_in_the_rooms_own_board_file ... FAILED
+c1-room-off: fake default board lines 0 -> 14
+c2-pin: exit=101 test result: FAILED. 189 passed; 1 failed; 0 ignored; 0 measured; 1609 filtered out; finished in 4.53s FAILED: test mcp::board_room_tests::every_test_that_drives_a_verb_holds_a_board_room ... FAILED
+c2-pin: fake default board lines 14 -> 15
+restored mcp.rs: true
+left in CONSONANCE_SCRATCH: []
