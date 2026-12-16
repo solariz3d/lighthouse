@@ -12536,7 +12536,8 @@ fn raise_from_forming(forming: &serde_json::Value, pulls: &tokio::sync::mpsc::Un
         // seat — and an empty seat can never satisfy the librarian channel's test. Written
         // explicitly rather than defaulted so that an unmounted pull is a visible decision.
         seat: String::new(),
-        target: String::new(),
+        // Unaddressed on purpose (the gate card is the delivery), never a blank, which reads as lost.
+        target: mcp::UNADDRESSED.to_string(),
         kind: kind.to_string(),
         intensity: 0.7,
         why,
@@ -16601,6 +16602,10 @@ fn pull_role_allowed(role: &str) -> bool {
 
 fn deliver_pull(app: &AppHandle, pull: &mcp::PullRequest) -> String {
     let target = pull.target.trim();
+    // Neither is delivered, and each says which it was: nobody named on purpose, or an address lost.
+    if target == mcp::UNADDRESSED {
+        return "unaddressed on purpose (no pane named; the card was the delivery)".to_string();
+    }
     if target.is_empty() {
         return "no target to deliver to".to_string();
     }
@@ -26167,6 +26172,15 @@ mod resolve_pane_tests {
         assert_eq!(resolve_from(&names, &live, LIBRARIAN_SID).unwrap(), LIBRARIAN_SID, "exact id");
         assert_eq!(resolve_from(&names, &live, "0c0c0c0b").unwrap(), LIBRARIAN_SID, "unique prefix");
         assert!(resolve_from(&names, &live, "nope").is_err(), "a miss is still a miss");
+    }
+
+    /// An unaddressed pull resolves to no pane, so no channel that skips the click can take it.
+    #[test]
+    fn the_unaddressed_name_never_resolves_to_a_pane() {
+        let mut names = HashMap::new();
+        names.insert("M".to_string(), MAIN_SID.to_string());
+        let live = vec![MAIN_SID.to_string(), LIBRARIAN_SID.to_string()];
+        assert!(resolve_from(&names, &live, mcp::UNADDRESSED).is_err());
     }
 
     /// A name that points at a pane which is no longer live must fall through to the id paths

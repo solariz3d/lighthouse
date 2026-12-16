@@ -304,10 +304,24 @@ pub struct PullRequest {
     /// process. Empty when the pull has no mount at all (`raise_from_forming`, main.rs), which
     /// is not a seat and therefore never privileged.
     pub seat: String,
+    /// A pane name; `UNADDRESSED` when the raiser named none on purpose; blank when an address
+    /// was passed and came through empty (lost). The last two must never collapse into one.
     pub target: String,
     pub kind: String,
     pub intensity: f64,
     pub why: String,
+}
+
+/// The target of a pull addressed to NO pane on purpose: `raise_from_forming` (main.rs), where
+/// the gate card is the delivery, and `raise_pull` with `target` omitted. Named so it cannot
+/// share a footprint with a blank target, which is an address that was lost. Parenthesised so
+/// no pane name or id can resolve to it.
+pub const UNADDRESSED: &str = "(unaddressed)";
+
+/// `raise_pull`'s boundary: an omitted target is UNADDRESSED, and a passed one is kept as passed
+/// (blank included, so `deliver_pull` can still tell a lost address apart).
+pub fn target_or_unaddressed(target: Option<String>) -> String {
+    target.unwrap_or_else(|| UNADDRESSED.to_string())
 }
 
 /// Stage 9: a chair verb crossing from the Control plane to the Actuator (main.rs). This
@@ -1373,7 +1387,7 @@ impl ConsonanceMcp {
             // `from: "librarian"` and deliver into the orchestrator unclicked — the defect
             // `post_board` fixed twenty lines below, walked back in through a different door.
             seat: self.seat(),
-            target: target.unwrap_or_default(),
+            target: target_or_unaddressed(target),
             kind: kind.unwrap_or_else(|| "interesting".to_string()),
             intensity: intensity.unwrap_or(0.5),
             why,
@@ -5463,12 +5477,16 @@ mod pull_seat_tests {
     use super::*;
 
     fn raised(identity: Option<&str>) -> PullRequest {
+        raised_at(identity, Some("M"))
+    }
+
+    fn raised_at(identity: Option<&str>, target: Option<&str>) -> PullRequest {
         let (p, mut rx) = tokio::sync::mpsc::unbounded_channel();
         let (c, _) = tokio::sync::mpsc::unbounded_channel();
         let s = ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), identity.map(|s| s.to_string()),
             Arc::new(std::sync::atomic::AtomicBool::new(false)));
         let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
-        let args = RaisePullArgs { target: Some("M".into()), kind: None, intensity: None, why: "a question for the chair".into(), from: Some("librarian".into()) };
+        let args = RaisePullArgs { target: target.map(|t| t.into()), kind: None, intensity: None, why: "a question for the chair".into(), from: Some("librarian".into()) };
         rt.block_on(s.raise_pull(Parameters(args))).expect("raise_pull refused");
         rx.try_recv().expect("the pull was not queued")
     }
@@ -5484,5 +5502,15 @@ mod pull_seat_tests {
         assert_eq!(pr.from, "librarian", "the typed name is kept for the board");
         assert_ne!(pr.seat, "librarian", "but the seat is the mount's, never what the caller typed");
         assert!(!pr.seat.is_empty(), "a lettered mount is a seat");
+    }
+
+    #[test]
+    fn an_omitted_target_is_named_unaddressed() {
+        assert_eq!(raised_at(Some("Q"), None).target, UNADDRESSED);
+    }
+
+    #[test]
+    fn a_blank_target_stays_blank_and_never_reads_as_unaddressed() {
+        assert_eq!(raised_at(Some("Q"), Some("")).target, "", "a lost address must not pass for a deliberate one");
     }
 }
