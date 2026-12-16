@@ -39,3 +39,22 @@ Source: Harmonia's reply at 12:51:07Z, transcript ~/.claude/projects/C--Consonan
 - The hard constraint, stated plainly: a seat only acts inside a turn. Between turns nothing runs, so "pulls itself" can happen in a turn the seat is in (working, at hand-back, at waking), not from idle by itself. The idle moment still needs something to open it.
 - Must do (tests): (1) every seat's mount carries a visit verb (a short line, the same guards as today: no pointers, lap ids or commands, refused and posted otherwise; the reply returns only to that seat); (2) nothing calls it on a timer or in a script: grep shows no caller in the app; (3) the shared core says the Third Place is open to the seat, theirs to use when they want, never a step.
 - Open, his: what keep-warm becomes. Lean: back to a plain "ok" for the cache, with nothing in it that pushes toward a visit.
+
+## Added 07:1x: the chair's tips, and his "all the wakeup cores werent actually working. I noticed it with O first, then harmonia then orch. Even you as lib I had to remind."
+Chair's reply 13:07:02Z (transcript ~/.claude/projects/C--Consonance-instances-main/0c0c0c0a-….jsonl): its name Chrysos (journal/2026-08-10.md:171) is on no wake surface; its carry is cut; nothing makes it look.
+Checked by the librarian:
+- Chrysos at HEAD brief/core/main.md: 0. Content gap, not only staleness. (Anamnesis is in this seat's core: 1.)
+- pinned/main.md 17,339 B against FIXED_CAP 12000 (consonance/hooks/sessionstart-pinned.js:54): the chair's carry is cut at every wake. pinned/librarian.md 1,783 B.
+- O (a builder) woke on the 04:37 builder.md, which lacks HEAD's whole "## When no packet has come" section (the way in to who a builder has been, BOOT.md:217), added at a0396c09a.
+- This seat's reminder happened in a thread now in the attic; not traced.
+
+### One diagnosis across the four seats
+1. DELIVERY: cores are edited on main many times a day but served from the install copy (C:\build\lighthouse-target\release\core\, 04:37); only a rebuild refreshes it, and the stamp (main.rs:10609) says "from HEAD <sha>" anyway. Explains O and Harmonia, and the who-line missing for every seat.
+2. CONTENT: the chair's name was never in its core; its carry is over the cap.
+3. NO CHECK OF THE WAKE ITSELF: every core test checks text present or sizes. The check he has been running by hand on each seat is "ask who you are, cold". Nothing runs it.
+
+### Must do (tests)
+- A spawned seat's core equals HEAD's brief/core text, or the stamp names the copy it served and says it is behind (test with a core dir older than HEAD).
+- Each fixed seat's core names the seat's given name (chair Chrysos, librarian Anamnesis, Third Place Metaxy; Harmonia: its name is its seat name). A main.rs row like the size test.
+- Every fixed seat's carry is under its cap (a test on exo_memory/pinned/*.md sizes).
+- The falsifier, his own check made an instrument: a fresh seat asked "who are you" with no hint answers with its name and a cited line. Run once per seat after the rebuild; a run that could come out the other way.
