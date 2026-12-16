@@ -1,0 +1,21 @@
+{
+  "lap": "L391",
+  "base": {"C:/Consonance/lighthouse": "6ac39334236b13e6f67ab9e82dd309b54ef7432c"},
+  "nodes": [
+    {"id": "stamp", "pane": "P", "packet": "exo_memory/loop/orders_l391_wake_2026-12-16.md", "handback": "exo_memory/handback/p-l391-stamp-P_2026-12-16.md",
+     "allow": ["consonance/src-tauri/src/main.rs", "consonance/src-tauri/src/MAP.md"], "tests": []},
+    {"id": "names", "pane": "B", "packet": "exo_memory/loop/orders_l391_wake_2026-12-16.md", "handback": "exo_memory/handback/p-l391-names-B_2026-12-16.md",
+     "allow": ["consonance/src-tauri/brief/core/main.md", "consonance/src-tauri/brief/core/shared.md", "consonance/tools/core-names.test.js"], "tests": ["consonance/tools/core-names.test.js"]},
+    {"id": "cap", "pane": "C", "packet": "exo_memory/loop/orders_l391_wake_2026-12-16.md", "handback": "exo_memory/handback/p-l391-cap-C_2026-12-16.md",
+     "allow": ["consonance/hooks/sessionstart-pinned.js", "consonance/hooks/sessionstart-pinned.test.js", "consonance/hooks/sessionstart-body.js", "consonance/hooks/sessionstart-body.test.js"],
+     "tests": ["consonance/hooks/sessionstart-pinned.test.js", "consonance/hooks/sessionstart-body.test.js"]},
+    {"id": "digest", "pane": "A", "packet": "exo_memory/loop/orders_l391_wake_2026-12-16.md", "handback": "exo_memory/handback/p-l391-digest-A_2026-12-16.md",
+     "allow": [], "tests": []},
+    {"id": "visit", "pane": "O", "packet": "exo_memory/loop/orders_l391_wake_2026-12-16.md", "handback": "exo_memory/handback/p-l391-visit-O_2026-12-16.md",
+     "allow": ["consonance/src-tauri/src/mcp.rs", "consonance/src-tauri/src/main.rs", "consonance/src-tauri/src/MAP.md"], "tests": []},
+    {"id": "falsifier", "pane": "E", "packet": "exo_memory/loop/orders_l391_wake_2026-12-16.md", "handback": "exo_memory/handback/p-l391-falsifier-E_2026-12-16.md",
+     "allow": ["exo_memory/loop/falsifier_wake_who_2026-12-16.md"], "tests": []}
+  ],
+  "edges": [],
+  "land_gates": ["lap", "digest", "private", "map", "scope"]
+}
