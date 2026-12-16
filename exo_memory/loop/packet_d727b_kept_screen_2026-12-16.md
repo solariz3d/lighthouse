@@ -1,6 +1,6 @@
 # Packet D727b: the kept screen holds the last reply across a fresh-line restart (chair, 2026-12-16 11:4x D)
 
-LAP: D727b (the LAP.md row). LEDGER ID: D728 (lap-row minted it; map_all's "Lap 3 — D728" keeps its LAP.md name and takes a later ledger id). Graph: exo_memory/loop/graph_D727b.json.
+LAP: D727b (the LAP.md row). LEDGER ID: D728 (lap-row minted it; map_all's "Lap 3 — D728" keeps its LAP.md name and takes a later ledger id). Graph: exo_memory/loop/graph_D728.json (register_graph takes only a ledger id).
 Shape: emit (O) and red (C) build side by side, no edge between them; both are sinks; Harmonia (R) lands when both are green. Built to a scratch target, swapped in D731.
 
 TIER: check it — seen at once: yes; cheap to undo: yes. He reported it, so: a red test first, then the fix, then the same test green.
@@ -13,7 +13,7 @@ THE OBJECT: exo_memory/loop/map_kept_screen_fresh_line_2026-12-16-D.md (commit 8
 
 STANDING FOR BOTH NODES
 - BASE: your own worktree under C:\consonance-scratch\<you>-d727b\, made from origin/main 1d2a208ce345cc6a0441ab89ae9637510345aa31. The hand-back's line is `BASE: <your worktree> 1d2a208ce345cc6a0441ab89ae9637510345aa31`.
-- Branch d727b-<node>-<you>. Commit by named paths, only inside your node's allow (graph_D727b.json), plus your hand-back, its _evidence and exo_memory/map/<you>.md.
+- Branch d727b-<node>-<you>. Commit by named paths, only inside your node's allow (graph_D728.json), plus your hand-back, its _evidence and exo_memory/map/<you>.md.
 - No restart, no swap of the running exe. Never write under consonance/src-tauri/target/. Any cargo run uses CARGO_TARGET_DIR under C:\consonance-scratch\<you>-d727b\ and goes through `node consonance/tools/heavy-run.js --run --priority belownormal`, in the background, waiting on its notification.
 - src/MAP.md: add only your own rows; Harmonia merges.
 - You may refuse any part; write which part and why. Hand back with hand_on.
