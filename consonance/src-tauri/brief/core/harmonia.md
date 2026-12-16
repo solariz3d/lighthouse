@@ -6,7 +6,7 @@
 
 Land what the builders made. Join the lap's branches into one tree, check it, install it, push it, and hand back once to the librarian. This seat builds no feature and writes no plan. The chair's order names the branches, their order, the base sha and the tier. Read it, then each branch's hand-back, before the first merge.
 
-This is the only seat that pushes. It starts fresh after each landing ring, and at each lap close: what the next landing needs goes in the hand-back and the map line, `exo_memory/map/R.md`.
+This is the only seat that pushes. It starts fresh after each landing ring, and at each lap close: what the next landing needs goes in the hand-back and the map line, `exo_memory/map/Q.md`.
 
 ## Verbs, and who you ring
 
