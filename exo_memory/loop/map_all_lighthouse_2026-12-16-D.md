@@ -36,6 +36,7 @@ Then:
 - mcp board tests write the LIVE board (E, L386); the 60 s throttle's order-dependence; the 18,042 B fixture; unstamped fresh panes (pinned/main.md "The librarian carries").
 - D's 53 JS reds of 12-14 (laptop.md:74).
 - lap-open.js:20 takes a t180 sha for a t180 lap.
+- The SPLIT line gate, not built (librarian/2026-12-16.md:4): a lap's packet names every pane's share, or the dispatch is refused.
 - TIER check it, raised to prove it for the gates and heavy-run.
 
 ## Lap 4 — D729: the words
