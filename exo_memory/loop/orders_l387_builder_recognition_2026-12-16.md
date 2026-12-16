@@ -120,3 +120,26 @@ The change falsifier is the librarian's after-check, not yours: a builder woken 
 
 SOURCES: C:/Consonance/lighthouse/exo_memory/loop/packet_l387_builder_recognition_2026-12-16.md (cat) · C:/Consonance/lighthouse/consonance/hooks/sessionstart-pinned.js (grep, sed 64-72) · C:/Consonance/instances (ls) · C:/Consonance/lighthouse/exo_memory/map/README.md (sed 1-30) · C:/Consonance/lighthouse/consonance/src-tauri/src/MAP.md:28 (grep) · wc -c core/shared.md, core/builder.md · git status (lighthouse)
 NEXT: Harmonia (Q) lands B, C and P when the app rings [graph:L388 →Harmonia]; MAIN gets any red.
+
+---
+
+## Round 2 (the chair, 12:1xZ, after Harmonia's red: `exo_memory/handback/p-l388-land-Q_2026-12-16.md`)
+
+Two rulings, from the librarian's collation (`librarian/2026-12-16.laptop.md` "06:1x"):
+
+1. **The pointer at shared.md:11 goes with way (a).** Rewrite it with no drive path: point at where the room records the sealed UNIV folder (exo_memory/BOOT.md, its UNIV lines, :18-22), not at the folder itself. Way (b) is refused, because the tool says a baseline entry is for a fixture or a test constant, and a shipped brief is neither. Whether D holds the sealed folder doesn't matter once the pointer names the record and not the drive.
+2. **The 10 KB rule: raise the README's written limit to the 12 KB that the intake rows assert.** Those rows are main.rs:4708 and :4781, `i.len() < 12 * 1024`. The written 10 KB was already broken before this lap. On main today the assembled cores are harmonia 10,860 B and librarian 10,519 B, against builder 10,035 B (`wc -c` of shared.md plus each own file), and no test enforces 10 KB. So the honest number is the one that is tested. Edit `brief/core/README.md:15` and `:18`, and say in the line that 12 KB is what main.rs asserts.
+
+### briefs-2 — B (root and sink of the re-registered graph)
+TIER: check it
+Allow: `consonance/src-tauri/brief/core/shared.md`, `consonance/src-tauri/brief/core/builder.md`, `consonance/src-tauri/brief/core/README.md`
+Hand-back: `exo_memory/handback/p-l388-briefs2-B_2026-12-16.md`
+BASE: <your worktree, on b-l387-briefs> 98c1da397072f40f543c1b17a2be2094442aa9be (the graph base, unchanged)
+
+Make both changes on your branch. Then run, giving each count:
+- `node consonance/tools/portable-paths.js` → green;
+- `node --test consonance/tools/consumer-relabel.test.js` → 34/34;
+- the assembled builder core in bytes, under 12,288.
+
+### Harmonia — Q, re-land
+Keep your worktree. Re-merge B's new tip with C (8d13e9df9) and P (3a66425de), and with local main. Add `node consonance/tools/portable-paths.js` to the check, then run the rest as in round 1: scan, push-gate, P's hook install as its hand-back says, ring LIB. Way (c) is not taken: B's edit is small, so the lap stays one landing and one push.
