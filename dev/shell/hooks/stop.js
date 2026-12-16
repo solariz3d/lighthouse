@@ -58,6 +58,9 @@ function ambientSnapshot() {
 
 function main() {
   const meta = safeParseJSON(safeReadStdin());
+  // The literal stdin `null` parses to null: there is no session to record, so no row, and exit 0
+  // (reading meta.cwd on it threw, and the hook exited 1). Pinned by stop.test.js.
+  if (meta === null) { process.stdout.write('{}'); return; }
 
   const event = {
     type: 'session_stop',

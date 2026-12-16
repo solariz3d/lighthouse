@@ -246,3 +246,8 @@ the answer to a specific failure, and the comment above the function usually nam
   it cannot load or has no `openSet`, every order carries "LAP gate off: cannot load lap-open.js (<path>)", and with no repo the INERT line
   says "LAP gate off" too. The ledger row is `<data>/dispatch-gate.jsonl` (`lap`, `lap_rule`; outcome `denied`). Registration is
   `dev/shell/install.ps1` (`-Only dispatch-gate.js`).
+- `dev/shell/hooks/stop.js` and `stop.test.js` (D729): the Stop hook, the one writer of `~/.claude/shell/event_log.jsonl` (a
+  `session_stop` row per turn end, read by the day digest). A literal `null` on stdin exits 0 with no row. Its `install.ps1` row stays
+  `Excluded` (no run registers it) with `LiveOn = @('D', 'L')`, so `-Check` reads LIVE HERE BY RULING on those two machines and
+  EXCLUDED BUT LIVE elsewhere; the test drives the installer from a temp copy into a temp USERPROFILE. Run:
+  `node --test dev/shell/hooks/stop.test.js`.
