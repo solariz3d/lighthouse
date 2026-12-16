@@ -1,0 +1,11 @@
+failures:
+
+---- mcp::digest_committed_tests::a_pointer_naming_a_directory_committed_at_origin_main_is_not_hashed_as_a_file stdout ----
+
+thread 'mcp::digest_committed_tests::a_pointer_naming_a_directory_committed_at_origin_main_is_not_hashed_as_a_file' (22964) panicked at src\mcp.rs:4380:9:
+a tree id was delivered as the pointer's digest: [digest at ring: git-blob 04e9c56f7b90823506195b7ca54de1ff71073f84 — exo_memory/handback/p-x-A_2026-09-20.md, 37 bytes, committed at origin/main, computed by call_librarian when the ring fired]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    mcp::digest_committed_tests::a_pointer_naming_a_directory_committed_at_origin_main_is_not_hashed_as_a_file

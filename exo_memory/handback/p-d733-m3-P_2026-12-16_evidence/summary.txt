@@ -1,0 +1,25 @@
+m3-no-type-check applied: 1
+== m3-no-type-check rc=101: test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 1761 filtered out; finished in 2.04s
+test mcp::digest_committed_tests::a_pointer_naming_a_directory_committed_at_origin_main_is_not_hashed_as_a_file ... FAILED
+== base rc=0: test result: ok. 47 passed; 0 failed; 0 ignored; 0 measured; 1761 filtered out; finished in 1.95s
+m1-head-first applied: 1
+== m1-head-first rc=101: test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 1761 filtered out; finished in 2.12s
+test mcp::digest_committed_tests::a_newer_pushed_blob_wins_over_an_older_one_in_the_checkout_s_head ... FAILED
+m2-unfetched-trusted applied: 1
+== m2-unfetched-trusted rc=101: test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 1761 filtered out; finished in 2.04s
+test mcp::digest_committed_tests::when_the_fetch_fails_a_path_in_no_ref_is_not_hashed_from_the_working_file ... FAILED
+m4-fetch-ignored applied: 1
+== m4-fetch-ignored rc=101: test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 1761 filtered out; finished in 1.99s
+test mcp::digest_committed_tests::when_the_fetch_fails_a_path_in_no_ref_is_not_hashed_from_the_working_file ... FAILED
+m5-no-refs applied: 1
+== m5-no-refs rc=101: test result: FAILED. 41 passed; 6 failed; 0 ignored; 0 measured; 1761 filtered out; finished in 1.94s
+test mcp::digest_committed_tests::a_commit_only_in_the_checkout_s_head_is_hashed_over_its_working_copy ... FAILED
+test mcp::digest_committed_tests::a_pointer_whose_file_exists_only_in_a_pushed_commit_is_hashed_not_refused ... FAILED
+test mcp::digest_committed_tests::a_pointer_naming_a_directory_committed_at_origin_main_is_not_hashed_as_a_file ... FAILED
+test mcp::digest_committed_tests::the_size_on_the_line_is_the_committed_blob_s_not_the_working_copy_s ... FAILED
+test mcp::digest_committed_tests::a_stale_untracked_copy_in_the_checkout_does_not_change_the_digest ... FAILED
+test mcp::digest_committed_tests::a_newer_pushed_blob_wins_over_an_older_one_in_the_checkout_s_head ... FAILED
+m6-size-off applied: 1
+== m6-size-off rc=101: test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 1761 filtered out; finished in 2.00s
+test mcp::digest_committed_tests::the_size_on_the_line_is_the_committed_blob_s_not_the_working_copy_s ... FAILED
+restored: yes
