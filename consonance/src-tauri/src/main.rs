@@ -17239,6 +17239,21 @@ fn keep_warm_decision(
     KeepWarm::Ping
 }
 
+/// L391 4a: A SEAT THAT WENT FRESH IS STILL ON. Seats go fresh at hand-back and at lap close (`retire_respawn`): the same pane id,
+/// a new session with nothing said in it yet. Its transcript has no request, so it had no idle clock, and its last Stop stamp is the
+/// dead child's (older than the reopen, `gate_stamp`), so it read Unstamped: it was never pinged, and never visited. Its activation
+/// is the sticky `KeepWarmActivated`, keyed by pane id, so that part survives the respawn untouched. What it gets here, PURE:
+/// - its idle clock starts at the fresh start (`reopened_at`, set by `new_session_for`) when its transcript has no request;
+/// - Unstamped then reads Ready, because every prompt writes a `ready:false` stamp, so no stamp since the reopen means no prompt,
+///   and no turn. A Working stamp stays Working, and a seat with a request in its transcript is read exactly as before.
+fn fresh_seat_reading(gate: PaneGate, last_started_ms: Option<u64>, fresh_ms: Option<u64>) -> (PaneGate, Option<u64>) {
+    match (last_started_ms, fresh_ms) {
+        (Some(s), _) => (gate, Some(s)),
+        (None, Some(f)) => (if gate == PaneGate::Unstamped { PaneGate::Ready } else { gate }, Some(f)),
+        (None, None) => (gate, None),
+    }
+}
+
 /// HAS SOMEONE USED THIS SEAT SINCE THE APP STARTED? (D098, pane E — supersedes "any request since launch".)
 ///
 /// True iff the transcript holds a turn-starting `user` entry timestamped at or after launch that a person or a
@@ -17493,7 +17508,10 @@ fn keep_warm_tick(app: &AppHandle) {
             None
         };
         let last = tail.as_deref().and_then(last_request);
-        let since_start = last.as_ref().map(|l| Duration::from_millis(now_ms.saturating_sub(l.started_ms)));
+        // L391 4a: a seat that went fresh (same pane id, a new session nothing has been said in) is read from its fresh start.
+        let fresh_ms = harvest_guard::recover(reopened_at().lock()).get(&pane).copied();
+        let (gate, start_ms) = fresh_seat_reading(gate, last.as_ref().map(|l| l.started_ms), fresh_ms);
+        let since_start = start_ms.map(|s| Duration::from_millis(now_ms.saturating_sub(s)));
         let since_ping = app.state::<KeepWarmPinged>().0.lock().ok().and_then(|m| m.get(&pane).map(|t| t.elapsed()));
         // STICKY for the session: once a seat is seen used it stays activated, so a long session whose activating
         // prompt has scrolled out of the 4 MB tail is not dropped (D098).
@@ -17522,11 +17540,12 @@ fn keep_warm_tick(app: &AppHandle) {
                 if let Ok(mut m) = app.state::<KeepWarmLastSkip>().0.lock() { m.insert(pane.clone(), why); }
             }
         }
-        // D098: THE MISSED-WINDOW REPORT, once per crossing (keyed to the request start that crossed).
-        if let Some(l) = last.as_ref() {
-            let reported = app.state::<KeepWarmMissed>().0.lock().ok().and_then(|m| m.get(&pane).copied()) == Some(l.started_ms);
+        // D098: THE MISSED-WINDOW REPORT, once per crossing (keyed to the request start that crossed). L391 4a: or to the fresh start,
+        // so a fresh seat that is never pinged is said too.
+        if let Some(started_ms) = start_ms {
+            let reported = app.state::<KeepWarmMissed>().0.lock().ok().and_then(|m| m.get(&pane).copied()) == Some(started_ms);
             if keep_warm_missed(activated, since_start, reported) {
-                if let Ok(mut m) = app.state::<KeepWarmMissed>().0.lock() { m.insert(pane.clone(), l.started_ms); }
+                if let Ok(mut m) = app.state::<KeepWarmMissed>().0.lock() { m.insert(pane.clone(), started_ms); }
                 let why = app.state::<KeepWarmLastSkip>().0.lock().ok().and_then(|m| m.get(&pane).copied());
                 // D138: a seat whose turn is an open AskUserQuestion is waiting on the keeper, and the row says so.
                 let awaiting = tail.as_deref().and_then(awaiting_answer_since);
@@ -29928,6 +29947,23 @@ mod keep_warm_tests {
         // The FNV-1a 64-bit test vectors: the empty string is the offset basis, and "a" is af63dc4c8601ec8c.
         assert_eq!(fnv1a(b""), 0xcbf2_9ce4_8422_2325);
         assert_eq!(fnv1a(b"a"), 0xaf63_dc4c_8601_ec8c);
+    }
+
+    /// L391 4a: A SEAT THAT WENT FRESH (same pane id, nothing said in its new session, its stamp older than the reopen) and stayed
+    /// activated is pinged once it is idle past its threshold FROM THE FRESH START, and not before. Through the real decision.
+    #[test]
+    fn keep_warm_pings_a_seat_that_went_fresh_from_its_fresh_start() {
+        let now = 1_000 * MIN;
+        let decide = |gate, last: Option<u64>, fresh: Option<u64>, activated| {
+            let (g, start) = fresh_seat_reading(gate, last, fresh);
+            keep_warm_decision(true, Z, "committee", g, Composer::Empty, start.map(|s| Duration::from_millis(now - s)), None, activated)
+        };
+        assert_eq!(decide(PaneGate::Unstamped, None, Some(now - 46 * MIN), true), KeepWarm::Ping, "fresh 46 min ago, activated: pinged");
+        assert!(matches!(decide(PaneGate::Unstamped, None, Some(now - 10 * MIN), true), KeepWarm::Skip(_)), "the clock runs from the fresh start");
+        assert!(matches!(decide(PaneGate::Unstamped, None, Some(now - 46 * MIN), false), KeepWarm::Skip(_)), "never activated: still waits");
+        assert!(matches!(decide(PaneGate::Working, None, Some(now - 46 * MIN), true), KeepWarm::Skip(_)), "a prompt since the fresh start: its turn runs");
+        assert!(matches!(decide(PaneGate::Unstamped, None, None, true), KeepWarm::Skip(_)), "no stamp and no fresh start: as strict as before");
+        assert_eq!(fresh_seat_reading(PaneGate::Unstamped, Some(5), Some(9)), (PaneGate::Unstamped, Some(5)), "a request in the transcript: read as before");
     }
 
     // ── L104 step 2: AT MOST ONE PING PER TICK, the most overdue first ─────────────────────────────────────────────
