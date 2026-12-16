@@ -54,3 +54,4 @@
 ## D725 FILED 23:2x D. t180 main b7b840924b, installed 2c5e84e9…6b99 (my sha256sum). LAST lap on D (his 23:11 stop).
 - LAP.md: D725 landed with sha column c5ab1350f, and D724's sha column is now 92a323016. Both are lighthouse commits. Why: lap-open.js:20 reads a landed sha against LIGHTHOUSE origin/main, and the t180 sha 4c023bd never is → the STALE "D724 open" line. Owed on L: lap-open should take a t180 sha for a t180 lap. Clears only after the lighthouse push + fetch.
 - NEXT: R commits the 69 paths (queued) and I ring R to push lighthouse main → I ring LIB with origin/main's sha. Open nothing on D.
+- 23:3x D. Push ringed to R (queued after its close-list commit), R rings LIB with the ls-remote sha. Sweep for LIB's handoff: t180 branches with local commits ahead of upstream: d566-a +4, landing-1126-batch +14, p-flow-ai +2, d693-flight-model-c +1, d567-o +1 (old laps; listed, not routed).
