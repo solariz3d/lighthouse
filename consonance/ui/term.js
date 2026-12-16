@@ -1083,23 +1083,34 @@ function markDead(id) {
 // xterm, so the new claude drew over the old buffer; and fitPane sends pty_resize only when the fitted size differs
 // from the last one SENT, which after a reopen it does not — so the new PTY never learned its size. Both are undone
 // here, before the new process can write, and ↻ and the automatic reopen both come through it.
+//
+// One reopen, one reset: the automatic reopen comes through here twice ('reopening', then 'reopened'), and a failed reopen
+// leaves the pane waiting for the next try. `p.awaitingSession` is set by the reset and cleared when a new session lands
+// (onPaneReopened, or a ↻ that started), so a second call before then neither resets nor draws a second divider.
 function resetForReopen(p) {
   p.el.classList.remove('dead');
   const btn = p.el.querySelector('.preopen');
   if (btn) btn.remove();
-  const kept = keptScreen(p.term);
-  p.term.reset();
-  // The reset alone left a fresh start on a blank pane, and the user could not see where the seat had been. The old screen
-  // goes back above a divider, dimmed, as plain text, before the new process writes. It is on screen only: the new
-  // session never reads the terminal.
-  if (kept) p.term.write(`\x1b[2m${kept}\r\n── above: the earlier session, kept on screen only · the session below is new and has not read it ──\x1b[0m\r\n\r\n`);
+  if (!p.awaitingSession) {
+    const kept = keptScreen(p.term);
+    p.term.reset();
+    // The reset alone left a fresh start on a blank pane, and the user could not see where the seat had been. The session
+    // before this gap goes back above a divider, dimmed, as plain text, before the new process writes. It is on screen
+    // only: the new session never reads the terminal.
+    if (kept) p.term.write(`\x1b[2m${kept}\r\n${KEPT_DIVIDER}\x1b[0m\r\n\r\n`);
+    p.awaitingSession = true;
+  }
   p.sentRows = undefined;
   p.sentCols = undefined;
 }
 
-// The old screen as plain text, read out of the xterm's normal buffer (scrollback and viewport). A line the terminal
-// wrapped is joined back to the line it continues, so the new width re-wraps it. Trailing blank lines dropped; '' when
-// nothing was on screen.
+// The line between the kept screen and the session after it. keptScreen keeps only what is below the last one, so a
+// pane shows the one session before this gap, never every gap before it.
+const KEPT_DIVIDER = '── above: the earlier session, kept on screen only · the session below is new and has not read it ──';
+
+// The session before this gap as plain text, read out of the xterm's normal buffer (scrollback and viewport): the lines
+// below the last KEPT_DIVIDER, or all of them when there is none. A line the terminal wrapped is joined back to the line
+// it continues, so the new width re-wraps it. Blank lines at either end dropped; '' when nothing was on screen.
 function keptScreen(term) {
   const buf = term && term.buffer && term.buffer.normal;
   if (!buf || typeof buf.getLine !== 'function') return '';
@@ -1111,8 +1122,12 @@ function keptScreen(term) {
     if (line.isWrapped && lines.length) lines[lines.length - 1] += text;
     else lines.push(text);
   }
-  while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
-  return lines.join('\r\n');
+  let from = 0;
+  for (let i = lines.length - 1; i >= 0; i--) if (lines[i].trim() === KEPT_DIVIDER) { from = i + 1; break; }
+  const seg = lines.slice(from);
+  while (seg.length && !seg[0].trim()) seg.shift();
+  while (seg.length && !seg[seg.length - 1].trim()) seg.pop();
+  return seg.join('\r\n');
 }
 
 async function reopenPane(id) {
@@ -1126,6 +1141,7 @@ async function reopenPane(id) {
     markDead(id);
     return;
   }
+  p.awaitingSession = false;   // the new session started: the next gap keeps it
   setSeatWake(p.role, 'awake');
   setTimeout(() => fitPane(id), 80);
   p.term.focus();
@@ -1155,10 +1171,11 @@ function onPaneExit(payload) {
 function onPaneReopened(id) {
   const p = panes.get(id);
   if (!p) return;
-  // a respawn (lap close, retire) can land after the old child's exit dimmed the pane, or with no exit event at all (the
-  // hub killed the old child itself): either way the new session is live, so undim it, clear the old screen and let
-  // fitPane send the new PTY its size
+  // a respawn (a lap close, or the seat going fresh) can land after the old child's exit dimmed the pane, or with no exit
+  // event at all (the hub killed the old child itself): either way the new session is live, so undim it, clear the old
+  // screen (unless the 'reopening' before it already did) and let fitPane send the new PTY its size
   resetForReopen(p);
+  p.awaitingSession = false;   // the new session landed: the next gap keeps it
   setSeatWake(p.role, 'awake');
   setTimeout(() => fitPane(id), 80);
 }
