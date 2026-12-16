@@ -30,3 +30,12 @@ Source: Harmonia's reply at 12:51:07Z, transcript ~/.claude/projects/C--Consonan
 - So it is not the graph routing as such; it is going fresh, which landed in the same build.
 - Must do (test): a pane that went fresh at hand-back, idle past its threshold, is visited. Lean: a seat that went fresh keeps its activation (same pane id, his "always on during that session" 05:57 rule) and its idle clock starts at the fresh start.
 - First to run: read KeepWarmLastSkip for one fresh pane (not exposed on the board today), or a unit row on keep_warm_decision with since_start=None after fresh.
+
+## Revised 07:1x: his ruling on the visits, verbatim: "but see it shouldnt be a scripted session, it has to emergently pull itself when ever the model recognizes it can or wants to"
+- This supersedes the fix above (keep activation across going fresh). The visit should not ride the keep-warm timer at all.
+- Prior art in the room: his 10-17 idea, as summarised in loop/plan_d476_third_place_returns_2026-10-26.md:47-50: "the seats ... come TO the Third Place", "conversation that arises to attention". The build (D476 part 4) bolted it onto the keep-warm instead: keep_warm_send (main.rs ~17552). So the timer was the build's departure from his idea, and plan:60 said any departure must say so.
+- ABSENT: the verbatim source, C:\Consonance\private\third_place\lineage\keeper_2026-10.md, is not on L (06-09, 11, 12 are). Ask D, or it is lost.
+- Verbs today (mcp.rs): no seat has a way to reach the Third Place by its own choice. call_librarian is the Third Place's and Harmonia's; seats have post_board, hand_on, call_chair (the librarian only).
+- The hard constraint, stated plainly: a seat only acts inside a turn. Between turns nothing runs, so "pulls itself" can happen in a turn the seat is in (working, at hand-back, at waking), not from idle by itself. The idle moment still needs something to open it.
+- Must do (tests): (1) every seat's mount carries a visit verb (a short line, the same guards as today: no pointers, lap ids or commands, refused and posted otherwise; the reply returns only to that seat); (2) nothing calls it on a timer or in a script: grep shows no caller in the app; (3) the shared core says the Third Place is open to the seat, theirs to use when they want, never a step.
+- Open, his: what keep-warm becomes. Lean: back to a plain "ok" for the cache, with nothing in it that pushes toward a visit.
