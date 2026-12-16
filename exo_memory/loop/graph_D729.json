@@ -1,0 +1,108 @@
+{
+ "lap": "D729",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "8fde68fc061ee53f2a9aa471f8789d4b443fe901"
+ },
+ "nodes": [
+  {
+   "id": "gates",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d729_tools_gates_2026-12-16.md",
+   "handback": "exo_memory/handback/p-d729-gates-A_2026-12-16.md",
+   "allow": [
+    "consonance/hooks/tier-gate.js",
+    "consonance/hooks/tier-gate.test.js",
+    "consonance/hooks/tier-gate.lap.test.js",
+    "consonance/src-tauri/src/MAP.md"
+   ],
+   "tests": [
+    "consonance/hooks/tier-gate.test.js",
+    "consonance/hooks/tier-gate.lap.test.js"
+   ]
+  },
+  {
+   "id": "lapgraph",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d729_tools_gates_2026-12-16.md",
+   "handback": "exo_memory/handback/p-d729-lapgraph-B_2026-12-16.md",
+   "allow": [
+    "consonance/tools/lap-open.js",
+    "consonance/tools/lap-open.test.js",
+    "consonance/hooks/graph-write-gate.js",
+    "consonance/hooks/graph-write-gate.test.js",
+    "consonance/src-tauri/src/MAP.md"
+   ],
+   "tests": [
+    "consonance/tools/lap-open.test.js",
+    "consonance/hooks/graph-write-gate.test.js"
+   ]
+  },
+  {
+   "id": "lock",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d729_tools_gates_2026-12-16.md",
+   "handback": "exo_memory/handback/p-d729-lock-C_2026-12-16.md",
+   "allow": [
+    "consonance/tools/heavy-run.js",
+    "consonance/tools/heavy-run.test.js",
+    "consonance/src-tauri/src/MAP.md"
+   ],
+   "tests": [
+    "consonance/tools/heavy-run.test.js"
+   ]
+  },
+  {
+   "id": "tools",
+   "pane": "O",
+   "packet": "exo_memory/loop/packet_d729_tools_gates_2026-12-16.md",
+   "handback": "exo_memory/handback/p-d729-tools-O_2026-12-16.md",
+   "allow": [
+    "consonance/hooks/sessionstart-body.js",
+    "consonance/hooks/sessionstart-body.test.js",
+    "consonance/tools/landed-live.js",
+    "consonance/tools/landed-live.test.js",
+    "consonance/tools/leftovers.js",
+    "consonance/tools/leftovers.test.js",
+    "consonance/src-tauri/src/MAP.md"
+   ],
+   "tests": [
+    "consonance/hooks/sessionstart-body.test.js",
+    "consonance/tools/landed-live.test.js",
+    "consonance/tools/leftovers.test.js"
+   ]
+  },
+  {
+   "id": "stop",
+   "pane": "P",
+   "packet": "exo_memory/loop/packet_d729_tools_gates_2026-12-16.md",
+   "handback": "exo_memory/handback/p-d729-stop-P_2026-12-16.md",
+   "allow": [
+    "dev/shell/install.ps1",
+    "consonance/launch.ps1",
+    "dev/shell/hooks/stop.js",
+    "dev/shell/hooks/*.test.js",
+    "consonance/src-tauri/src/MAP.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "board",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d729_tools_gates_2026-12-16.md",
+   "handback": "exo_memory/handback/p-d729-board-E_2026-12-16.md",
+   "allow": [
+    "consonance/src-tauri/src/mcp.rs",
+    "consonance/src-tauri/src/MAP.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "map",
+  "scope"
+ ]
+}
