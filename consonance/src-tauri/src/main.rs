@@ -944,11 +944,11 @@ fn retire_capture(pane: &str) {
         let _ = fs::create_dir_all(&adir);
         let _ = fs::rename(&txt, adir.join(format!("{pane}.txt")));
         let _ = fs::rename(&log, adir.join(format!("{pane}.log")));
-        plog(&format!("retire pane={pane} -> ARCHIVED (had history)"));
+        plog(&format!("capture set aside pane={pane} -> ARCHIVED (had history)"));
     } else {
         let _ = fs::remove_file(&txt);
         let _ = fs::remove_file(&log);
-        plog(&format!("retire pane={pane} -> dropped (trivial)"));
+        plog(&format!("capture set aside pane={pane} -> dropped (trivial)"));
     }
 }
 fn clear_capture(pane: &str) {
@@ -1149,6 +1149,23 @@ mod suggestion_off_tests {
         let between = &body[call..spawn];
         assert!(!between.contains("env_clear"), "the environment is cleared after the switch is set");
         assert!(!between.contains("CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION"), "the variable is set again after the switch");
+    }
+
+    /// Every seat is spawned on the main screen, fresh and resume alike: the variable is set at the top level of the
+    /// spawn funnel (not inside a branch), before the command is spawned, and nothing between clears or resets it.
+    /// The anchors are built with `concat!` for the same reason as the test above: this test sits above the function.
+    #[test]
+    fn the_seat_spawn_keeps_every_seat_off_the_alternate_screen() {
+        let src = std::fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let body = src.split(concat!("fn spawn_claude_", "pane(app: AppHandle")).nth(1).expect("spawn_claude_pane moved");
+        let body = body.split("\n}\n").next().unwrap();
+        let line = concat!("\n    cmd.env(\"CLAUDE_CODE_DISABLE_", "ALTERNATE_SCREEN\", \"1\");");
+        let set = body.find(line).expect("the seat spawn never sets the main-screen variable at the funnel's top level");
+        let spawn = body.find("spawn_command(cmd)").expect("the spawn moved");
+        assert!(set < spawn, "the variable is set after the command has already been spawned");
+        let between = &body[set + line.len()..spawn];
+        assert!(!between.contains("env_clear"), "the environment is cleared after the variable is set");
+        assert!(!between.contains(concat!("DISABLE_", "ALTERNATE_SCREEN")), "the variable is set again or removed after it is set");
     }
 
     /// D074's RESIDUE. A hold that ran out on a ready pane with NO readings recorded cannot say its composer "never
@@ -1502,6 +1519,9 @@ fn spawn_claude_pane(app: AppHandle, pane_id: String, cwd: String, resume: bool,
     // whole night lived only in own-capture). Scrub the marker; assert persistence.
     cmd.env_remove("CLAUDE_CODE_CHILD_SESSION");
     cmd.env("CLAUDE_CODE_FORCE_SESSION_PERSIST", "1");
+    // Every seat draws on the terminal's main screen, never the alternate one, on a fresh start and a resume alike: the
+    // pane's own scrollback then keeps what was said, and a resume prints the earlier conversation into it once.
+    cmd.env("CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN", "1");
     // No grey prompt suggestion in any seat's composer, Main included — the keeper's "If it spawns in the bar, it
     // stops the loop" (2026-09-07), switched off per B's `handback/p-suggestion-switch-B_2026-09-19.md`. See the fn.
     suppress_prompt_suggestions(&mut cmd);
@@ -7897,11 +7917,11 @@ fn retire_on_spawn(pane: &str, cwd: &str) -> bool {
     match retire::on_spawn(&data_dir(), Path::new(&home()), &encode_cwd(cwd), pane, &stamp) {
         retire::OnSpawn::Kept => false,
         retire::OnSpawn::Retired(to) => {
-            plog(&format!("retire pane={pane} -> fresh on the same id; transcript {}", to.map(|p| p.display().to_string()).unwrap_or_else(|| "none on disk".into())));
+            plog(&format!("goes fresh pane={pane} -> fresh on the same id; transcript set aside to {}", to.map(|p| p.display().to_string()).unwrap_or_else(|| "none on disk".into())));
             true
         }
         retire::OnSpawn::MoveFailed(e) => {
-            plog(&format!("retire pane={pane} FAILED to move its transcript aside ({e}) -> it resumes"));
+            plog(&format!("goes fresh pane={pane} FAILED to set its transcript aside ({e}) -> it resumes"));
             false
         }
     }
@@ -12065,7 +12085,7 @@ fn start_fixed_seat_lap_close_watch(app: AppHandle, sid: &'static str) {
                 LapCloseTick::Respawn(lap) => {
                     let _ = retire::mark(&data_dir(), sid, &format!("lap close: {lap} filed"));
                     let outcome = fixed_seat_respawn_fresh(&app, sid);
-                    chair_audit(&app, format!("{seat} retired at lap close ({lap} filed): {outcome}"));
+                    chair_audit(&app, format!("{seat} went fresh at lap close ({lap} filed): {outcome}"));
                     continue;
                 }
             }
@@ -12202,7 +12222,7 @@ fn start_harmonia_lap_close_watch(app: AppHandle) {
             continue; // the marker stands; Harmonia is retired at the first tick the gate holds, or at its next spawn
         }
         let outcome = harmonia_respawn_fresh(&app);
-        chair_audit(&app, format!("Harmonia retired {why}: {outcome}"));
+        chair_audit(&app, format!("Harmonia went fresh {why}: {outcome}"));
     });
 }
 
@@ -18603,7 +18623,7 @@ fn cut_at_handback_after_ring(app: &AppHandle, letter: &str, text: &str) {
 /// never ends, or a later turn that begins first, withdraws the marker, with a row. The fixed seats are never retired here: they
 /// retire at lap close and at the end of the sitting (the librarian rings `call_chair` too). Off under `"intake": "full"`.
 fn retire_after_ring(app: &AppHandle, letter: &str, text: &str) -> bool {
-    const HOW: &str = "retire at hand-back";
+    const HOW: &str = "fresh at hand-back";
     if !retire::enabled(fs::read_to_string(config_path()).ok().as_deref()) || !retire::is_handback_ring(text) {
         return false;
     }

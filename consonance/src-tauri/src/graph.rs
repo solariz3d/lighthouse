@@ -687,8 +687,8 @@ pub(crate) fn hand_on_exec(app: &tauri::AppHandle, from: Option<&str>, handback:
     let reply = if p.ready == Ready::Sink {
         crate::chair_audit(app, format!("hand_on {letter}: lap {lap} {}→{to} accepted; a sink, its land gates running", p.from));
         format!(
-            "accepted: lap {lap} {}→{to}. This node is a sink (no edge out): the graph's land gates run now. On green this session is \
-             retired, and once every sink is green the app rings {END_TO} (the lander) once with every node's hand-back; until then \
+            "accepted: lap {lap} {}→{to}. This node is a sink (no edge out): the graph's land gates run now. On green this session \
+             starts fresh (its transcript is set aside), and once every sink is green the app rings {END_TO} (the lander) once with every node's hand-back; until then \
              the board says which sinks are left. On red, or {END_TO} not awake, MAIN is rung red with the reason. The outcome goes \
              to the board. Nothing more is owed from you.",
             p.from
@@ -697,7 +697,7 @@ pub(crate) fn hand_on_exec(app: &tauri::AppHandle, from: Option<&str>, handback:
         crate::chair_audit(app, format!("hand_on {letter}: lap {lap} {}→{to} accepted; gates running", p.from));
         format!(
             "accepted: lap {lap} {}→{to}. Every out-edge's gates run now; when all are green each next pane gets its packet (a node \
-             joining several edges gets it when its last one is green) and this session is retired; on any red MAIN is rung with \
+             joining several edges gets it when its last one is green) and this session starts fresh; on any red MAIN is rung with \
              the gate output and nothing is delivered. The outcome goes to the board. Nothing more is owed from you on this node.",
             p.from
         )

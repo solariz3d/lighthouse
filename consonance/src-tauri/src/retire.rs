@@ -67,7 +67,7 @@ pub fn on_spawn(data: &Path, home: &Path, encoded_cwd: &str, sid: &str, stamp: &
         return OnSpawn::Kept;
     }
     let _ = std::fs::remove_file(&m);
-    let plan = sync_launch::retire_plan(home, &[("retired at a task boundary".to_string(), sid.to_string(), encoded_cwd.to_string())], stamp);
+    let plan = sync_launch::retire_plan(home, &[("set aside at a task boundary".to_string(), sid.to_string(), encoded_cwd.to_string())], stamp);
     let out = sync_launch::apply_retire(&plan, &HashMap::new());
     match out.into_iter().next() {
         Some(o) if o.moved => OnSpawn::Retired(Some(o.to)),
