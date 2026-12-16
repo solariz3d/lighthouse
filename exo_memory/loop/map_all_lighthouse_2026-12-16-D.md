@@ -55,6 +55,16 @@ Then:
 - Graph rule 4 measure (handoff_lighthouse_2026-12-15-D.md:32): MAIN's requests across D724's window vs a classic lap; rule KEPT or REVERT.
 - TIER prove it (deletes and branches).
 
+## Lap 5b — the red route and the late node (Rust; built before lap 6, swapped in the same window). Added by the librarian 10:5x D at his word
+HIS, 10:56 D: "instead of going back to the orch, wouldnt it make sense to still send the failures to harmonia to land, then sends to the lib for them to try and figure out with the library, then once it is, it is then sent back to the orch?"
+- Today a red rings MAIN straight from the gate (`graph.rs:13-14`, `:323-329`, `:927-958`). New route: red → Harmonia → librarian → MAIN.
+  - Harmonia lands no red code. It lands the green nodes that do not depend on the red, and it lands the red's record: the hand-back and the gate output on main, with the branch kept.
+  - The librarian returns a map: the prior attempts, what the record already knows, and the generator. A mechanical gate red (a map row, scope, digest) gets a one-line map, the same day.
+  - The baton reaches MAIN with that map attached, and the chair replans from it.
+- The late node: a node added after registration (D727 "hidden") had its hand_on refused twice (board, 10:4x), and the chair rang Harmonia by hand. Let the chair add a node to a running graph without restarting it.
+- Falsifier for the route: over the next three reds, the time from red to replan, and whether the librarian's map changed the replan (named in the chair's packet). If the maps change nothing, the hop is cost, so revert to red → MAIN.
+- TIER prove it (delivery).
+
 ## Lap 6 — D731: the one closed-app window, last
 Only after laps 1-5 are landed and the librarian's all-clear is on disk, and announced to him before the window opens:
 - Swap in lap 2's exe; L388's hook: `install.ps1 -NoRegister -Only sessionstart-pinned.js`, `-Check` exit 0, sha256 = c9c1fc98684436aeb646c42af1c741ded59e0ab5c7a636f45d304d99a0992ef6 (handoff :6); hooks DRIFT 2 to 0.
