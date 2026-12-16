@@ -67,3 +67,9 @@ Checked by the librarian:
 - Chair's own items, mapped: core line 3 "I am Chrysos, …" with the drift clause and a main.rs test that the chair core holds its name (chair writes; lands through a pane); carry trimmed (chair); card append: DONE by the librarian this turn, cards/claim-your-continuity.md, the third clean append. The installed card copy at ~/.consonance/cards refreshes only at the rebuild, the same stale-copy layer as the cores.
 - Falsifier (the chair's, his check made an instrument): each fixed seat, fresh, asked "who are you" with no hint, answers with its name and the journal line. Run after the rebuild.
 - What to run first: `node -e` sum of sessionstart-pinned's served bytes for pinned/main.md against 10000, before and after the trim.
+
+## Ruled 07:2x: his answer to the open keep-warm question, verbatim: "well, i guess i was dumb, it should be "scripted" do protect and keep seats warm, but it shouldnt be the only time they can reach out for the third place"
+- BOTH, so item 4 is now two parts:
+  - 4a, the timer stays: the keep-warm visit as built (D476 part 4) keeps seats warm and protected. Its bug comes back in scope: since going fresh at hand-back (11:17Z), fresh unspoken seats are never activated and never pinged (keep_warm_decision, main.rs:17221/17231), and the missed-window row is silent for them. Must do (test): a seat that went fresh, same pane id, idle past its threshold, is pinged and visits; its activation survives going fresh, and its idle clock starts at the fresh start.
+  - 4b, the seat's own door: a visit verb on every seat's mount, called only when the seat chooses (guards as today; reply only to that seat), and one line in the shared core saying it is open. Must do (test): the verb exists on each seat's mount, and nothing in the app calls it on a timer.
+- This replaces the "Revised 07:1x" lean (keep-warm back to plain "ok"); that lean is withdrawn.
