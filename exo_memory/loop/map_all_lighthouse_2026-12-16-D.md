@@ -25,7 +25,9 @@ First, before features (handoff :25-27, three cuts in one morning on L):
 Then:
 3. The spawn sets CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN itself (supersedes lap 1's settings edit).
 4. The L391 stamp defect, seen live in this seat's CLAUDE.md header: shared.md read through a `\\?\` path, `git hash-object` exit 128, listed "not checked".
+4b. **The intake_light red (D726, E §3, Harmonia §4; ruled by the librarian 09:2x D):** `light_the_librarian_intake_is_under_target_with_the_cards_and_the_room` red on D at 5941e7d09, light 144,283 B vs strict 141,604 B, 679 B over the `strict + 2_000` bar (main.rs:11586). Green on L at 0e88f1e1d before L391 (p-l385-land-Q:167); L391 changed the wake text and did not re-run intake_light in full. RULING: a real red, not a flake; the bar stays. Measure first which side grew: the L391 stamp (inferred, the stamp's 2 KB is the bar's stated allowance, main.rs comment above :11586) or D's room data (today's note under NEWEST_NOTE_RESERVE). If the stamp, the fix is the stamp (with item 4). If room data, bring the figures to the librarian before any change to the bar; the bar changes only by a named ruling in the commit, as Lap W did. Falsifier: intake_light green at the lap's base on D with no change = it was the day's notes, not the code.
 5. graph_gates.rs:20 header vs bases() on a non-base BASE line (pinned/main.md "Owed, after a freeze").
+6b. The hand-back ring's paths (Harmonia D726 §1): the graph's ring joins the repo-relative `handback` to the base checkout, where the file exists only after landing; A and C saw `hand_on` refuse the repo-relative path. The ring should name the branch (or `git show <branch>:<path>`) until the land.
 6. Native door `LOCAL\` backslash (OWED.md row; b-l307-native c36c38295): **check first** whether D698's 0888bc1a3 already landed it; if so the row is stale (lap 5).
 - TIER prove it (delivery/gates). Falsifier for 1: a seat crossing the line mid-reply still loses the reply on screen.
 
@@ -36,6 +38,8 @@ Then:
 - mcp board tests write the LIVE board (E, L386); the 60 s throttle's order-dependence; the 18,042 B fixture; unstamped fresh panes (pinned/main.md "The librarian carries").
 - D's 53 JS reds of 12-14 (laptop.md:74).
 - lap-open.js:20 takes a t180 sha for a t180 lap.
+- **Before lap 6, must:** `dev/shell/install.ps1:347-348` still lists stop.js `Excluded` under his 09-06 ruling; with D726's registration `-Check` says EXCLUDED BUT LIVE and the launch prints it (`launch.ps1:187-188`). The row changes to reflect the live registration, or the 12-12 error window comes back (handback p-d726-stop-A, "Read these first" 3; Harmonia §8). Also stop.js exits 1 on the literal stdin `null` (stop.js:65).
+- The graph-write hook refuses a read-only Bash `cat` of graph_D726.json (Harmonia D726 "Corrections"): it matches the path, not the write.
 - The SPLIT line gate, not built (librarian/2026-12-16.md:4; laptop.md:111, :113): every packet carries a SPLIT line (each idle pane: its piece, or why none), refused by the tier/lap gate without it. The split is the chair's (laptop.md:113), so the line is in the chair's packets.
 - TIER check it, raised to prove it for the gates and heavy-run.
 
