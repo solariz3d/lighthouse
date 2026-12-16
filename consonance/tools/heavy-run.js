@@ -47,6 +47,12 @@
 // naming it, which is the safe direction. The takeover moves the stale file aside with an atomic rename; if a race moved ANOTHER runner's
 // lock instead, it is put back with linkSync, which cannot overwrite, and the waiter keeps waiting; the next poll judges that lock like any other (D289). That includes
 // an unreadable one younger than the grace: a claim whose write has not landed yet (D289 F1).
+// D729 (C), WHAT A YOUNG TAKEOVER CANNOT SEE. A 0-minute takeover (L306, pid 23600) was the case above: the holder had been stopped by TaskStop; both methods
+// read it gone, and it was. Probed on D, 2026-12-16 (handback p-d729-lock-C): node starts every child it spawns in a job that kills it when node dies, so a
+// holder stopped ALONE (its pid only) takes its direct children with it, and a node child takes its own. OPEN: that job lets a child's own children leave it, so
+// the work a holder starts through cmd /c, powershell or bash (a .cmd given to --run, `-- bash -c ...`) outlives a holder stopped alone. Its parent id names
+// the dead shell, not the holder, so no witness here can link it to the lock, and the lock is taken while that work runs. Stop a run by its whole tree
+// (taskkill /T /PID, as TaskStop does), never its pid alone. Closing it means the holder recording the pid it starts (runCli spawns synchronously today).
 //
 // NESTED RUNS ARE THE SAME RUN. The holder exports its token as CONSONANCE_HEAVY_RUN_TOKEN, which every child inherits;
 // a runner whose environment carries the token of the current lock does not wait (it would wait on its own parent
