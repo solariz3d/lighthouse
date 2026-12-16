@@ -1,0 +1,18 @@
+# red on base 5c4f16acb + the new tests only (cargo test --bin consonance -- digest_committed_tests digest_at_ring_tests)
+test mcp::digest_committed_tests::a_path_in_no_ref_and_no_file_is_still_refused ... ok
+test mcp::digest_committed_tests::a_path_untracked_everywhere_is_hashed_from_the_working_file_and_says_so ... FAILED
+test mcp::digest_committed_tests::when_the_fetch_fails_a_path_in_no_ref_is_not_hashed_from_the_working_file ... FAILED
+test mcp::digest_committed_tests::a_commit_only_in_the_checkout_s_head_is_hashed_over_its_working_copy ... FAILED
+test mcp::digest_committed_tests::a_pointer_whose_file_exists_only_in_a_pushed_commit_is_hashed_not_refused ... FAILED
+test mcp::digest_committed_tests::the_size_on_the_line_is_the_committed_blob_s_not_the_working_copy_s ... FAILED
+test mcp::digest_committed_tests::a_stale_untracked_copy_in_the_checkout_does_not_change_the_digest ... FAILED
+test mcp::digest_committed_tests::a_newer_pushed_blob_wins_over_an_older_one_in_the_checkout_s_head ... FAILED
+the line must say it is the working file, untracked: [digest at ring: git-blob 520d9b0a57b91cce79241603f6f59c3be130b01b — exo_memory/handback/p-x-A_2026-09-20.md, 52 bytes, computed by call_librarian when the ring fired]
+an unfetched origin cannot prove the path untracked: [digest at ring: git-blob 520d9b0a57b91cce79241603f6f59c3be130b01b — exo_memory/handback/p-x-A_2026-09-20.md, 52 bytes, computed by call_librarian when the ring fired]
+an unpushed local commit is still a commit: [digest at ring: git-blob 520d9b0a57b91cce79241603f6f59c3be130b01b — exo_memory/handback/p-x-A_2026-09-20.md, 52 bytes, computed by call_librarian when the ring fired]
+refused, expected delivery: refused: THE RING COULD NOT COMPUTE THE DIGEST — no readable file at that path: exo_memory/handback/p-x-A_2026-09-20.md
+the committed size must be named: [digest at ring: git-blob 520d9b0a57b91cce79241603f6f59c3be130b01b — exo_memory/handback/p-x-A_2026-09-20.md, 52 bytes, computed by call_librarian when the ring fired]
+the stale working copy was hashed (the D729 false pass): [digest at ring: git-blob 520d9b0a57b91cce79241603f6f59c3be130b01b — exo_memory/handback/p-x-A_2026-09-20.md, 52 bytes, computed by call_librarian when the ring fired]
+origin/main, fetched at ring, must win over HEAD: [digest at ring: git-blob 520d9b0a57b91cce79241603f6f59c3be130b01b — exo_memory/handback/p-x-A_2026-09-20.md, 52 bytes, computed by call_librarian when the ring fired]
+test result: FAILED. 39 passed; 7 failed; 0 ignored; 0 measured; 1761 filtered out; finished in 1.60s
+cargo rc=101

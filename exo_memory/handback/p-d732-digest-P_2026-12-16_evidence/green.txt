@@ -1,0 +1,59 @@
+# after the fix, before the stub amendment (1b0da2db1's tree)
+test result: FAILED. 40 passed; 6 failed; 0 ignored; 0 measured; 1761 filtered out; finished in 1.81s
+cargo rc=101
+test mcp::digest_at_ring_tests::a_path_the_ring_names_twice_is_listed_once ... FAILED
+test mcp::digest_at_ring_tests::a_pointer_with_no_readable_file_is_refused_with_the_path_in_it ... FAILED
+test mcp::digest_at_ring_tests::a_newer_dated_hand_back_on_the_sources_line_does_not_outrank_the_ring_s_own_pointer ... FAILED
+test mcp::digest_at_ring_tests::the_other_files_a_ring_names_are_listed_as_not_hashed ... FAILED
+test mcp::digest_at_ring_tests::the_ring_computes_from_the_file_the_pointer_names ... FAILED
+test mcp::digest_at_ring_tests::b_s_l060_ring_is_digested_against_the_delivered_hand_back ... FAILED
+
+# after the stub amendment (249eae995's tree)
+test mcp::digest_at_ring_tests::a_call_with_no_pointer_is_delivered_rather_than_refused ... ok
+test mcp::digest_at_ring_tests::a_four_letter_word_is_not_a_lap_id ... ok
+test mcp::digest_at_ring_tests::a_git_that_cannot_run_marks_the_absence_and_still_delivers ... ok
+test mcp::digest_at_ring_tests::a_handback_path_wins_over_an_earlier_changed_file ... ok
+test mcp::digest_at_ring_tests::a_lap_id_is_one_letter_and_three_digits_no_more ... ok
+test mcp::digest_at_ring_tests::a_lap_id_matches_a_whole_name_segment_not_a_substring ... ok
+test mcp::digest_at_ring_tests::a_newer_dated_hand_back_on_the_sources_line_does_not_outrank_the_ring_s_own_pointer ... ok
+test mcp::digest_at_ring_tests::a_pane_supplied_digest_never_reaches_the_reader ... ok
+test mcp::digest_at_ring_tests::a_path_only_on_the_sources_line_is_not_a_pointer_so_the_ring_is_delivered_not_refused ... ok
+test mcp::digest_at_ring_tests::a_path_the_ring_names_twice_is_listed_once ... ok
+test mcp::digest_at_ring_tests::a_pointer_ending_a_sentence_keeps_its_path_and_loses_the_full_stop ... ok
+test mcp::digest_at_ring_tests::a_pointer_that_climbs_out_of_the_checkout_is_refused_with_the_path_in_it ... ok
+test mcp::digest_at_ring_tests::a_pointer_to_a_real_file_outside_the_checkout_is_still_refused ... ok
+test mcp::digest_at_ring_tests::a_pointer_with_no_readable_file_is_refused_with_the_path_in_it ... ok
+test mcp::digest_at_ring_tests::a_refused_digest_keeps_the_attempt_on_the_board ... ok
+test mcp::digest_at_ring_tests::a_ring_naming_one_file_says_nothing_about_others ... ok
+test mcp::digest_at_ring_tests::a_ring_whose_own_pointer_is_not_repo_relative_is_still_refused_and_the_refusal_says_which_spelling_it_wants ... ok
+test mcp::digest_at_ring_tests::a_zero_exit_with_something_that_is_not_an_object_id_is_no_digest ... ok
+test mcp::digest_at_ring_tests::an_older_hand_back_named_first_loses_to_the_newer_one_delivered ... ok
+test mcp::digest_at_ring_tests::b_s_l060_ring_is_digested_against_the_delivered_hand_back ... ok
+test mcp::digest_at_ring_tests::b_s_l060_ring_points_at_the_hand_back_it_delivered ... ok
+test mcp::digest_at_ring_tests::no_checkout_marks_the_absence_and_still_delivers ... ok
+test mcp::digest_at_ring_tests::on_the_same_date_the_hand_back_carrying_the_ring_s_own_lap_wins ... ok
+test mcp::digest_at_ring_tests::prose_with_no_path_has_no_pointer ... ok
+test mcp::digest_at_ring_tests::the_digest_fixture_leaves_no_folder_behind ... ok
+test mcp::digest_at_ring_tests::the_digest_gate_changes_no_gate_decision ... ok
+test mcp::digest_at_ring_tests::the_digest_line_leaves_the_next_trailer_last ... ok
+test mcp::digest_at_ring_tests::the_other_files_a_ring_names_are_listed_as_not_hashed ... ok
+test mcp::digest_at_ring_tests::the_pointer_is_found_in_a_real_ring_with_its_punctuation_trimmed ... ok
+test mcp::digest_at_ring_tests::the_pointer_is_the_one_in_the_prose_and_the_sources_paths_are_not_listed_as_also_named ... ok
+test mcp::digest_at_ring_tests::the_real_command_returns_the_known_blob_id_of_a_known_file ... ok
+test mcp::digest_at_ring_tests::the_ring_computes_from_the_file_the_pointer_names ... ok
+test mcp::digest_at_ring_tests::the_ring_hashes_before_it_checks_the_trailer_and_before_it_sends ... ok
+test mcp::digest_at_ring_tests::the_ring_s_own_lap_outranks_a_later_date ... ok
+test mcp::digest_at_ring_tests::the_slot_ends_at_a_blank_line_or_the_next_trailer_and_continuation_lines_belong_to_it ... ok
+test mcp::digest_at_ring_tests::the_slot_head_is_the_hooks_head_and_nothing_looser ... ok
+test mcp::digest_at_ring_tests::with_no_handback_path_the_first_md_is_still_the_pointer ... ok
+test mcp::digest_at_ring_tests::with_nothing_to_rank_by_the_first_handback_path_still_wins ... ok
+test mcp::digest_committed_tests::a_commit_only_in_the_checkout_s_head_is_hashed_over_its_working_copy ... ok
+test mcp::digest_committed_tests::a_newer_pushed_blob_wins_over_an_older_one_in_the_checkout_s_head ... ok
+test mcp::digest_committed_tests::a_path_in_no_ref_and_no_file_is_still_refused ... ok
+test mcp::digest_committed_tests::a_path_untracked_everywhere_is_hashed_from_the_working_file_and_says_so ... ok
+test mcp::digest_committed_tests::a_pointer_whose_file_exists_only_in_a_pushed_commit_is_hashed_not_refused ... ok
+test mcp::digest_committed_tests::a_stale_untracked_copy_in_the_checkout_does_not_change_the_digest ... ok
+test mcp::digest_committed_tests::the_size_on_the_line_is_the_committed_blob_s_not_the_working_copy_s ... ok
+test mcp::digest_committed_tests::when_the_fetch_fails_a_path_in_no_ref_is_not_hashed_from_the_working_file ... ok
+test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 1761 filtered out; finished in 1.94s
+cargo rc=0
