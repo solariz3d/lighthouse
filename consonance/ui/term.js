@@ -483,6 +483,7 @@ function attachPane(id, label, cwd, role, container, kept) {
   // added after xterm's own scroll listener (registered at open), so the view's row is synced when readHand reads it
   const viewport = host.querySelector('.xterm-viewport');
   if (viewport) viewport.addEventListener('scroll', () => { const p = panes.get(id); if (p) readHand(p); }, { passive: true });
+  followWhenShown(host, () => panes.get(id));   // a hidden tab's pane comes back at the present
   // the way back, shown while the pane is not following its chat (setHand)
   const jump = document.createElement('button');
   jump.type = 'button';
@@ -1398,6 +1399,32 @@ function backToInput(p) {
 function wheelPane(p, deltaY) {
   p.handAt = Date.now();
   if (deltaY < 0) { p.upAt = p.handAt; setHand(p, true); }   // up: the user is reading back, from this tick
+}
+
+// A pane whose tab comes back. Every tab but the shown one is display:none, and while a pane's viewport is not laid out
+// xterm still moves its view row with the output and the band (so the row is where the follow state says), but the
+// scroll box under it keeps the place it had when the tab was left (and a height worked out for no viewport), and xterm
+// does not look at it again until more output. The user's first scroll then reads the view from that stale box,
+// hundreds of rows up, and the pane stops following. So on the edge from hidden to shown xterm resyncs its scroll box to
+// its view row: a row away and back makes it do so on its next frame. A view the user left up stays where it was.
+function cameIntoView(p) {
+  const buf = p.term.buffer && p.term.buffer.active;
+  if (!buf || !buf.baseY) return;
+  const step = buf.viewportY > 0 ? -1 : 1;
+  p.term.scrollLines(step);
+  p.term.scrollLines(-step);
+}
+
+// `pane()` gives the pane's entry, which openPane stores only after the terminal is open.
+function followWhenShown(host, pane) {
+  if (!window.ResizeObserver) return;
+  let shown = true;
+  new ResizeObserver((entries) => {
+    const now = entries[entries.length - 1].contentRect.height > 0;
+    const p = pane();
+    if (now && !shown && p) cameIntoView(p);
+    shown = now;
+  }).observe(host);
 }
 
 // Mouse down: on the scrollbar it starts the user's drag; elsewhere a view the user did not leave up comes back.
