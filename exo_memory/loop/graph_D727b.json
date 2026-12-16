@@ -1,0 +1,14 @@
+{
+  "lap": "D727b",
+  "base": {"C:/Users/nname/Desktop/lighthouse": "1d2a208ce345cc6a0441ab89ae9637510345aa31"},
+  "nodes": [
+    {"id": "emit", "pane": "O", "packet": "exo_memory/loop/packet_d727b_kept_screen_2026-12-16.md",
+     "handback": "exo_memory/handback/p-d727b-emit-O_2026-12-16.md",
+     "allow": ["consonance/src-tauri/src/main.rs", "consonance/src-tauri/src/MAP.md"], "tests": []},
+    {"id": "red", "pane": "C", "packet": "exo_memory/loop/packet_d727b_kept_screen_2026-12-16.md",
+     "handback": "exo_memory/handback/p-d727b-red-C_2026-12-16.md",
+     "allow": ["consonance/ui/pane-hidden.test.js", "consonance/ui/pane-reopen.test.js", "consonance/src-tauri/src/MAP.md"], "tests": []}
+  ],
+  "edges": [],
+  "land_gates": ["lap", "digest", "private", "map", "scope"]
+}
