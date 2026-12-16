@@ -1,0 +1,67 @@
+{
+ "lap": "D730",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "fa74c3641cd800f69b9668f4e975e32d6e1b7bbf"
+ },
+ "nodes": [
+  {
+   "id": "words",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d730_words_2026-12-16.md",
+   "handback": "exo_memory/handback/p-d730-words-B_2026-12-16.md",
+   "allow": [
+    "consonance/src-tauri/brief/COMMITTEE.md",
+    "consonance/src-tauri/brief/core/harmonia.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "maplines",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d730_words_2026-12-16.md",
+   "handback": "exo_memory/handback/p-d730-maplines-E_2026-12-16.md",
+   "allow": [
+    "exo_memory/map/E.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "digest",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d730_words_2026-12-16.md",
+   "handback": "exo_memory/handback/p-d730-digest-A_2026-12-16.md",
+   "allow": [
+    "dev/shell/hooks/session-end.js",
+    "dev/shell/hooks/digest-repair.test.js",
+    "dev/shell/hooks/session-end.test.js",
+    "consonance/src-tauri/src/MAP.md"
+   ],
+   "tests": [
+    "dev/shell/hooks/digest-repair.test.js",
+    "dev/shell/hooks/session-end.test.js"
+   ]
+  },
+  {
+   "id": "lastline",
+   "pane": "O",
+   "packet": "exo_memory/loop/packet_d730_words_2026-12-16.md",
+   "handback": "exo_memory/handback/p-d730-lastline-O_2026-12-16.md",
+   "allow": [
+    "consonance/hooks/sessionstart-body.js",
+    "consonance/hooks/sessionstart-body.test.js",
+    "consonance/src-tauri/src/MAP.md"
+   ],
+   "tests": [
+    "consonance/hooks/sessionstart-body.test.js"
+   ]
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "map",
+  "scope"
+ ]
+}
