@@ -1,0 +1,5 @@
+heavy-run: waiting on 6fe15f0a pid 21804 (tier-gate.mutants, since 2026-12-16T17:56:03.086Z) and fbf98f8e pid 5708 (P d729 stop mutants, since 2026-12-16T18:01:33.497Z) — all 2 slots are held
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+control (unmutated copy)  pass 140 fail 1
+CONTROL NOT GREEN - no mutant result means anything
+exit 1

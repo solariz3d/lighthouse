@@ -1,0 +1,7 @@
+heavy-run: waiting on c88002b1 pid 5708 (O d729 tools mutants (14 rows), since 2026-12-16T18:20:58.930Z) and 12fb81f6 pid 23868 (D729 B lapgraph mutants (2), since 2026-12-16T18:22:28.239Z) — all 2 slots are held
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+control (unmutated copy)  pass 141 fail 0
+ 6 a dead holder is never taken (the TaskStop case parks the room)               NO RESULT (no summary: 600 s, signal SIGTERM, error ETIMEDOUT, 0 rows passed before)  pass NaN fail NaN
+
+applied 1 / caught 0 / NOT APPLIED 0
+exit 1

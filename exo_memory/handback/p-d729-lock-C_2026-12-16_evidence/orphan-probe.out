@@ -1,0 +1,4 @@
+a_direct: holder 7056 killed alone -> conhost.exe(21008, parent 7056): dead; node.exe(3920, parent 7056): dead; conhost.exe(17336, parent 3920): dead
+b_via_cmd: holder 10696 killed alone -> conhost.exe(26388, parent 10696): dead
+c_via_node: holder 12080 killed alone -> conhost.exe(17656, parent 12080): dead; node.exe(12168, parent 12080): dead; conhost.exe(12800, parent 12168): dead; node.exe(9788, parent 12168): dead; conhost.exe(19428, parent 9788): dead
+d_detached: holder 19428 killed alone -> conhost.exe(3556, parent 19428): dead; node.exe(19004, parent 19428): ALIVE

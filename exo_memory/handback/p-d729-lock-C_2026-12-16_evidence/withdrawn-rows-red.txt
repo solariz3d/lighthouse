@@ -1,0 +1,21 @@
+✖ REAL (Windows): a holder stopped ALONE whose child still runs: its young lock is NOT taken while the child lives, the wait names the child, and once the child ends it is taken (168.5245ms)
+✖ a young lock whose holder is gone but whose CHILD still runs is not taken: said once, naming the child (30.2687ms)
+✖ a young lock is taken once its holder's children have ended, and its children are asked at most every ORPHAN_RECHECK_MS (28.3066ms)
+✖ a young lock whose holder's children CANNOT be listed (null) is not taken: unknown is the safe side (30.9832ms)
+✔ an OLD lock (30 minutes or more) is taken on kill(0) alone: the holder's children are never asked (30.6031ms)
+✖ a young lock with no children left (a TaskStop takes the whole tree) is taken at once, as before (27.6048ms)
+✖ orphansOf: the live children of a dead pid, from one filtered CIM query; strangers created before the holder and conhost are left out; a bad pid, a failure or garbage is "cannot tell"; off Windows nothing to add (0.3
+✔ D663 HOLD: the holder's CHILDREN pass (they carry its token), and only they do (194.549ms)
+✔ STATUS agrees with --run: a live holder is held (3.0734ms)
+✔ STATUS agrees with --run: a dead OLD holder reads free (4.5661ms)
+✔ STATUS agrees with --run: a dead YOUNG holder that tasklist still sees running is held (3.0468ms)
+✔ STATUS agrees with --run: a dead YOUNG holder the second method cannot judge is held (2.6413ms)
+✔ STATUS agrees with --run: a dead YOUNG holder both methods call gone reads free (4.4432ms)
+✖ STATUS agrees with --run: a dead YOUNG holder whose child still runs is held (39.2945ms)
+✖ STATUS agrees with --run: a dead YOUNG holder whose children cannot be listed is held (4.2946ms)
+✔ STATUS agrees with --run: a dead OLD holder reads free whatever its children (4.6589ms)
+✔ STATUS agrees with --run: a live pid now running another program (reused) reads free (4.3149ms)
+ℹ pass 9
+ℹ fail 8
+✖ failing tests:
+  AssertionError [ERR_ASSERTION]: the child outlived its parent
