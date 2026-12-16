@@ -1,0 +1,37 @@
+--- a/consonance/tools/install-only.test.js	2026-12-16 11:54:49.690988400 -0600
++++ b/consonance/tools/install-only.test.js	2026-12-16 11:58:47.160431300 -0600
+@@ -320,9 +320,12 @@
+   assert.ok(!/LIVE HERE BY RULING/.test(r.out), 'no machine is ruled live any more:\n' + r.out);
+ });
+ 
++// D729: stop.js is LiveOn D and L (the day digest's one writer, registered by hand on both 2026-12-16), so on D its absence is now
++// RULED LIVE HERE, NOT REGISTERED. This row is about the overseers, so it wires stop.js as D has it and keeps asserting the overseers.
+ test('ON D (D105), both overseers ABSENT are EXCLUDED BY RULING, correctly absent, and -Check is GREEN', () => {
+   const repo = mkRepo(), home = mkHome();
+   run(repo, home, [], 'D');
++  liveStop(home, ['stop.js']);
+   const r = run(repo, home, ['-Check'], 'D');
+   assert.strictEqual(r.code, 0, 'on D the overseers switched off is the ruled state:\n' + r.out);
+   assert.ok(!/RULED LIVE HERE, NOT REGISTERED/.test(r.out), 'an absent overseer is not a red on D any more:\n' + r.out);
+@@ -332,13 +335,18 @@
+     'and the bare run on D registered NEITHER overseer');
+ });
+ 
+-test('ON D, stop.js live is STILL EXCLUDED BUT LIVE — the answer named the overseers, not stop.js', () => {
++// D729: this row pinned stop.js live on D as EXCLUDED BUT LIVE, the state before 2026-12-16. Under the word that registered it on D and L
++// (loop/map_wake_tips_2026-12-16.md:87-90), the row's rule changed: stop.js live on D is LIVE HERE BY RULING; the overseers stay a red.
++test('ON D (D729), stop.js live is LIVE HERE BY RULING, while the overseers live are still EXCLUDED BUT LIVE', () => {
+   const repo = mkRepo(), home = mkHome();
+   run(repo, home, [], 'D');
+   liveStop(home, ['l2-overseer.js', 'l3-overseer.js', 'stop.js']);
+   const r = run(repo, home, ['-Check'], 'D');
+-  assert.notStrictEqual(r.code, 0, 'stop.js live on D is still against a standing ruling:\n' + r.out);
+-  assert.ok(/EXCLUDED BUT LIVE/.test(r.out) && /stop\.js/.test(r.out), 'naming stop.js as the one contradiction:\n' + r.out);
++  assert.notStrictEqual(r.code, 0, 'the overseers live on D are still against a standing ruling:\n' + r.out);
++  const excludedBlock = (r.out.match(/EXCLUDED BUT LIVE[\s\S]*?(?=\n\s*\n|\n\s+\d+ [A-Z]|$)/) || [''])[0];
++  assert.ok(/l2-overseer\.js/.test(excludedBlock) && /l3-overseer\.js/.test(excludedBlock), 'naming both overseers:\n' + r.out);
++  assert.ok(!/hooks\\stop\.js/.test(excludedBlock), 'stop.js is no longer a contradiction on D:\n' + r.out);
++  assert.ok(/LIVE HERE BY RULING[^\n]*\n(?:\s+[^\n]*\n)*?\s+Stop\s+hooks\\stop\.js/.test(r.out), 'stop.js is listed as live by ruling:\n' + r.out);
+ });
+ 
+ // ── WHICH PYTHON (D101 follow-on, 2026-09-21). install.ps1 falls back to the newest

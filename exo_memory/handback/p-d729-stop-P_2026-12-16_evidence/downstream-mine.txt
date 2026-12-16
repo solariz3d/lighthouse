@@ -1,0 +1,14 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+FILE consonance/tools/install-only.test.js :: pass=0 fail=1
+  FAIL ON D (D105), both overseers ABSENT are EXCLUDED BY RULING, correctly absent, and -Check is GREEN
+✖ consonance\tools\install-only.test.js (54020.0017ms)
+✖ failing tests:
+✖ consonance\tools\install-only.test.js (54020.0017ms)
+FILE consonance/tools/landed-live.test.js :: pass=18 fail=0
+FILE consonance/tools/launch-hookcheck.test.js :: pass=6 fail=0
+FILE consonance/tools/universe-print.test.js :: pass=1 fail=0
+FILE consonance/hooks/jev-flags.test.js :: pass=35 fail=0
+FILE dev/shell/install-failclosed.test.js :: pass=8 fail=0
+FILE dev/shell/install-fresh-home.test.js :: pass=6 fail=0
+FILE dev/shell/install-holds.test.js :: pass=8 fail=0
+FILE dev/shell/install-pulse-machine.test.js :: pass=5 fail=0

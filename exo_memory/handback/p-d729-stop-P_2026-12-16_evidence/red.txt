@@ -1,0 +1,21 @@
+✖ stdin that is the literal null exits 0 and writes no row (39.9947ms)
+✔ a real Stop payload exits 0 and appends one session_stop row carrying its cwd and session id (41.6988ms)
+✔ empty, non-JSON, array and number payloads all exit 0 and print {} (170.3112ms)
+✖ on D, stop.js registered reads LIVE HERE BY RULING and -Check is green (2111.3143ms)
+✖ on L, stop.js registered reads LIVE HERE BY RULING and -Check is green (1950.7246ms)
+✔ on any other machine, stop.js registered is still EXCLUDED BUT LIVE and -Check is red (1983.0777ms)
+✖ on D, a bare run still does not register stop.js, and -Check says to wire it by hand (1951.3908ms)
+ℹ tests 7
+ℹ pass 3
+ℹ fail 4
+✖ failing tests:
+✖ stdin that is the literal null exits 0 and writes no row (39.9947ms)
+  TypeError: Cannot read properties of null (reading 'cwd')
+✖ on D, stop.js registered reads LIVE HERE BY RULING and -Check is green (2111.3143ms)
+                    1 EXCLUDED BUT LIVE   a ruling says do not register this and it is registered here. This script does not unregister; resolve by hand.
+                       Stop             hooks\stop.js   keeper 2026-09-06 06:55 - ready pair only (librarian/2026-09-06.md:603)
+✖ on L, stop.js registered reads LIVE HERE BY RULING and -Check is green (1950.7246ms)
+                    1 EXCLUDED BUT LIVE   a ruling says do not register this and it is registered here. This script does not unregister; resolve by hand.
+                       Stop             hooks\stop.js   keeper 2026-09-06 06:55 - ready pair only (librarian/2026-09-06.md:603)
+✖ on D, a bare run still does not register stop.js, and -Check says to wire it by hand (1951.3908ms)
+                       Stop             hooks\stop.js   keeper 2026-09-06 06:55 - ready pair only (librarian/2026-09-06.md:603)
