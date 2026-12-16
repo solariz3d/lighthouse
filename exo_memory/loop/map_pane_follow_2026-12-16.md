@@ -34,3 +34,8 @@ The latch is set eagerly (any upward tick) and released narrowly (exact offset, 
 - Not reproduced on screen: read from code only. No window opened.
 - Not checked: whether the stuck panes were ever wheel-scrolled. He can answer that in one word, and the answer changes where to look.
 - A fix needs a rebuild and an app restart to reach him; L384's row holds "the one restart" (handoff-check L row).
+
+## Addendum 06:2x: his answer, and a sharper path
+- HIS 06:19: "i can both scroll and drag the side thing". So both release paths are in play: the wheel (`term.js:476-481`) and the scrollbar (`:470` sets onBar, `:474` mouseup → readHand).
+- Read this turn, `term.js:1291-1297`: readHand sets `byHand = off !== 0 && off !== band`, whichever way the user moved. At rest the view sits `band` rows above the buffer's bottom (`placeView`, `:1271-1276`). So a wheel-DOWN at rest (the habit of "scroll to the bottom" while a reply streams) moves the view part of the way into the blank band, lands between 0 and band, and LATCHES. The same happens when a scrollbar drag is let go near the bottom but not on it. Today, trying to get to the bottom can be what makes a pane stop following.
+- The sharpest test for the fix: with the view at rest at band k ≥ 2, scroll down 1 row, then write output. Today the view stays put (red).
