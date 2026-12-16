@@ -25769,6 +25769,10 @@ mod address_table_tests {
         // are now two call_chair holders, so the check moves from "one holder" to "one UNLETTERED audit row": the pane's row names its
         // letter (`call_chair <letter> -> Main`), which the chip's `^call_chair -> Main \[` does not match (`workchain_row_tests`).
         assert_eq!(ADDRESS_TABLE.iter().filter(|r| r.verb == "call_chair" && r.from_seat == "librarian").count(), 1, "one librarian row");
+        // AMENDED 2026-12-16 (pane A), by rule: the panes' call_chair row is out (`old_loop_out_tests`), so call_chair has ONE holder again and the exact
+        // pin is back beside the librarian's. ui/chain-indicator.test.js reads the next line by its text: the chip's RE_RING is
+        // actor-blind, so a second holder of any seat would be shown as the librarian's ring. A second call_chair row turns this red.
+        assert_eq!(ADDRESS_TABLE.iter().filter(|r| r.verb == "call_chair").count(), 1, "call_chair has exactly one holder");
         // AMENDED (his flow, 18:30 D, by name): the builders' row leads to Harmonia, the third fixed seat a row may reach
         assert!(ADDRESS_TABLE.iter().all(|r| r.to == LIBRARIAN_SID || r.to == MAIN_SID || r.to == HARMONIA_SID));
     }
