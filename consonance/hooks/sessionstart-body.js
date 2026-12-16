@@ -190,7 +190,7 @@ function restore(repo, note, cap, held) {
 
 // D730: the seat's own last map line, so a waking sees where its letter left off before it reads anything. The seat and the letter are
 // sessionstart-pinned.js's seatOf and letterOf (installed beside this file), never a third rule: a cwd that is no seat gets no line, and a seat
-// with no letter says why. The chair (seat main) has no letter map; its master is exo_memory/muscle_map.md (map/README.md law 1). The maps
+// with no letter says why. The chair (seat main) has no letter map; its master is the muscle map, per the map README's first law. The maps
 // share no heading shape (some end in "- <date>" bullets, some in a "### " entry and its paragraph), so the line is the file's last non-empty one.
 let PINNED = null, PINNED_ERR = null;
 try { PINNED = require('./sessionstart-pinned.js'); } catch (e) { PINNED_ERR = String((e && e.code) || (e && e.message) || e).slice(0, 80); }
