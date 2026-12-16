@@ -1365,7 +1365,7 @@ impl ConsonanceMcp {
         &self,
         Parameters(RaisePullArgs { target, kind, intensity, why, from }): Parameters<RaisePullArgs>,
     ) -> Result<CallToolResult, McpError> {
-        let pr = PullRequest {
+        let mut pr = PullRequest {
             from: from.unwrap_or_else(|| "unknown".to_string()),
             // THE ONLY IDENTITY ON THIS REQUEST THAT IS EVIDENCE. `from` sits directly above it
             // and is whatever the caller typed; the librarian's no-click channel (main.rs, the
@@ -1378,6 +1378,10 @@ impl ConsonanceMcp {
             intensity: intensity.unwrap_or(0.5),
             why,
         };
+        // A connection with no mount is no seat: `seat()` reads it as "committee", which a channel that skips the click would accept.
+        if self.identity.is_none() {
+            pr.seat.clear();
+        }
         let _ = self.pulls.send(pr);
         Ok(CallToolResult::success(vec![Content::text("hand raised — queued for the chair (this did not act)")]))
     }
@@ -5449,5 +5453,36 @@ mod retired_ring_tests {
     fn the_server_instructions_send_a_pane_to_hand_on() {
         let i = server(None).get_info().instructions.unwrap_or_default();
         assert!(i.contains("it hands back with hand_on") && !i.contains("COMMITTEE PANES by the ADDRESS TABLE"), "{i}");
+    }
+}
+
+// A raised hand carries the seat of the connection it came in on, and a connection with no mount is not a seat: its pull carries an
+// empty seat, which no channel that skips the click accepts (main.rs `pull_delivers_without_a_click`). Driven through the verb itself.
+#[cfg(test)]
+mod pull_seat_tests {
+    use super::*;
+
+    fn raised(identity: Option<&str>) -> PullRequest {
+        let (p, mut rx) = tokio::sync::mpsc::unbounded_channel();
+        let (c, _) = tokio::sync::mpsc::unbounded_channel();
+        let s = ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), identity.map(|s| s.to_string()),
+            Arc::new(std::sync::atomic::AtomicBool::new(false)));
+        let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+        let args = RaisePullArgs { target: Some("M".into()), kind: None, intensity: None, why: "a question for the chair".into(), from: Some("librarian".into()) };
+        rt.block_on(s.raise_pull(Parameters(args))).expect("raise_pull refused");
+        rx.try_recv().expect("the pull was not queued")
+    }
+
+    #[test]
+    fn a_pull_with_no_mount_carries_no_seat() {
+        assert_eq!(raised(None).seat, "", "a connection with no mount must not raise as a committee pane");
+    }
+
+    #[test]
+    fn a_pull_from_a_lettered_mount_carries_the_mount_s_seat_never_the_typed_name() {
+        let pr = raised(Some("Q"));
+        assert_eq!(pr.from, "librarian", "the typed name is kept for the board");
+        assert_ne!(pr.seat, "librarian", "but the seat is the mount's, never what the caller typed");
+        assert!(!pr.seat.is_empty(), "a lettered mount is a seat");
     }
 }

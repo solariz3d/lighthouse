@@ -1168,6 +1168,39 @@ mod suggestion_off_tests {
         assert!(!between.contains(concat!("DISABLE_", "ALTERNATE_SCREEN")), "the variable is set again or removed after it is set");
     }
 
+    /// The UI is told whether a reopened pane resumed its conversation or started fresh, in one shape.
+    #[test]
+    fn the_reopened_payload_says_whether_the_spawn_resumed() {
+        let fresh = reopened_payload("p-1", false);
+        let resumed = reopened_payload("p-1", true);
+        assert_eq!(fresh["pane"], "p-1");
+        assert_eq!(fresh["resume"], false, "a fresh start must say so");
+        assert_eq!(resumed["resume"], true, "a resume must say so");
+    }
+
+    /// WIRING: every pane-reopened emit sends the payload built from the SAME `resume` its function handed the spawn, and after it.
+    /// The ↻ (`pty_reopen`) returns that bool. Anchors built with `concat!` because this test sits above the functions it reads.
+    #[test]
+    fn every_reopen_tells_the_ui_the_spawn_s_own_resume_decision() {
+        let src = std::fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        assert_eq!(src.matches(concat!("emit(\"pane-", "reopened\", reopened_payload(")).count(), 4, "each of the four reopens sends the payload");
+        assert_eq!(src.matches(concat!("emit(\"pane-", "reopened\",")).count(), 4, "a pane-reopened emit that does not send the payload");
+        for (f, spawn, emit) in [
+            (concat!("fn fixed_seat_respawn_", "fresh("), "cwd, resume, true)", "reopened_payload(sid, resume)"),
+            (concat!("fn harmonia_respawn_", "fresh("), "cwd, resume, true)", "reopened_payload(HARMONIA_SID, resume)"),
+            (concat!("fn on_pane_", "exit("), "cwd, resume, true)", "reopened_payload(pane, resume)"),
+            (concat!("fn retire_", "respawn("), "resume, !is_fresh_cwd(cwd))", "reopened_payload(pane, resume)"),
+        ] {
+            let b = src.split(f).nth(1).unwrap_or_else(|| panic!("{f} moved")).split("\n}\n").next().unwrap();
+            let s = b.find(spawn).unwrap_or_else(|| panic!("{f}: the spawn no longer takes `resume`"));
+            let e = b.find(emit).unwrap_or_else(|| panic!("{f}: the emit does not send the spawn's `resume`"));
+            assert!(s < e, "{f}: the UI is told before the spawn");
+            assert!(!b[s..e].contains("let resume"), "{f}: `resume` is decided again between the spawn and the emit");
+        }
+        let r = src.split(concat!("fn pty_", "reopen(app: AppHandle")).nth(1).expect("pty_reopen moved").split("\n}\n").next().unwrap();
+        assert!(r.contains("-> Result<bool, String>") && r.contains("Ok(resume)"), "the ↻ does not return its resume decision");
+    }
+
     /// D074's RESIDUE. A hold that ran out on a ready pane with NO readings recorded cannot say its composer "never
     /// cleared": `SignalOutranked` is reached whenever the composer did not read empty, and that includes the gate not
     /// finding the composer at all (`input_box_empty`'s unknown-holds rule). The row keeps the fact it has — the stamp
@@ -12140,7 +12173,7 @@ fn fixed_seat_respawn_fresh(app: &AppHandle, sid: &'static str) -> String {
             insert_pane(&app.state::<Panes>(), sid.to_string(), session);
             new_session_for(sid);
             fixed_seat_began(sid);
-            let _ = app.emit("pane-reopened", sid);
+            let _ = app.emit("pane-reopened", reopened_payload(sid, resume));
             let out = if retired { "started fresh; its thread is in the attic".to_string() } else { "the move failed, so it RESUMED".to_string() };
             (out, false)
         }
@@ -12245,7 +12278,7 @@ fn harmonia_respawn_fresh(app: &AppHandle) -> String {
             insert_pane(&app.state::<Panes>(), HARMONIA_SID.to_string(), session);
             new_session_for(HARMONIA_SID);
             harmonia_session_began();
-            let _ = app.emit("pane-reopened", HARMONIA_SID);
+            let _ = app.emit("pane-reopened", reopened_payload(HARMONIA_SID, resume));
             if retired { "started fresh; Harmonia's thread is in the attic".to_string() } else { "the move failed, so Harmonia RESUMED".to_string() }
         }
         Err(e) => format!("the respawn FAILED: {e}; the marker is spent, so ↻ or Harmonia's tab reopens it"),
@@ -13371,6 +13404,12 @@ fn reopen_resumes(pane: &str, cwd: &str) -> bool {
     pane_jsonl(pane, cwd).exists()
 }
 
+/// What the UI is told when a pane's new session is in: the pane, and whether the spawn resumed its conversation (Claude Code then
+/// prints the earlier chat itself) or started fresh. One shape for every reopen: the automatic one, and a seat going fresh.
+fn reopened_payload(pane: &str, resume: bool) -> serde_json::Value {
+    serde_json::json!({ "pane": pane, "resume": resume })
+}
+
 /// L374 (2): is a fixed seat awake, for its spawn command? A child in the map is awake unless the exit gate refuses for it (its exit
 /// is recorded under the pid the map holds and nothing is reopening it): a dead child does not answer "already awake".
 fn seat_awake(in_map: bool, gate: pane_exit::ExitGate) -> bool {
@@ -13380,7 +13419,7 @@ fn seat_awake(in_map: bool, gate: pane_exit::ExitGate) -> bool {
 // crash-recovery: relaunch a dead pane against the SAME session via --resume (same
 // transcript continues, so the still-running tailer keeps catching turns) — or fresh on the same id when there is no transcript.
 #[tauri::command]
-fn pty_reopen(app: AppHandle, panes: State<Panes>, pane: String, cwd: String) -> Result<(), String> {
+fn pty_reopen(app: AppHandle, panes: State<Panes>, pane: String, cwd: String) -> Result<bool, String> {
     let resolved_cwd = if cwd.trim().is_empty() { home() } else { cwd };
     let resume = reopen_resumes(&pane, &resolved_cwd);
     let session = spawn_claude_pane(app.clone(), pane.clone(), resolved_cwd, resume, true)?;
@@ -13389,7 +13428,7 @@ fn pty_reopen(app: AppHandle, panes: State<Panes>, pane: String, cwd: String) ->
     app.state::<Inbox>().restart_wait(&pane, Instant::now());
     insert_pane(&panes, pane.clone(), session);
     new_session_for(&pane);
-    Ok(())
+    Ok(resume)
 }
 
 /// D424: a new session is in for this pane (the automatic reopen or the ↻): drop its exit, record the reopen time.
@@ -13532,7 +13571,7 @@ fn on_pane_exit(app: &AppHandle, pane: &str, pid: Option<u32>, code: Option<u32>
             harvest_guard::recover(reopening().lock()).remove(pane);
             let how = if resume { "resumed the same session" } else { "no transcript to resume, so started fresh on the same id" };
             chair_audit(app, format!("pane REOPENED -> {who}: {how}, once, automatically"));
-            let _ = app.emit("pane-reopened", pane);
+            let _ = app.emit("pane-reopened", reopened_payload(pane, resume));
         }
         Err(e) => {
             // the dead child is still the map's, so the next drain tick refuses what was held for it, by name
@@ -16610,9 +16649,18 @@ fn deliver_pull(app: &AppHandle, pull: &mcp::PullRequest) -> String {
 ///
 /// The destination is read from `ADDRESS_TABLE` rather than written here, so the librarian's one
 /// address exists in exactly one place and this cannot drift away from `call_chair`'s.
+///
+/// A SECOND CHANNEL, AS NARROW: a committee pane's raised hand at the chair. It has its own row, keyed on `raise_pull` and never on
+/// `call_chair` (a committee `call_chair` row would reopen the ring a pane is refused on). Only the chair: a committee pane's pull at
+/// any other seat waits for the click. A pull with no mount carries an empty seat (`mcp.rs` `raise_pull`), so it matches neither.
 fn pull_delivers_without_a_click(seat: &str, resolved_target: &str) -> bool {
-    match address_row("librarian", "call_chair") {
-        Some(dest) => seat == "librarian" && resolved_target == dest,
+    let row = match seat {
+        "librarian" => address_row("librarian", "call_chair"),
+        "committee" => address_row("committee", "raise_pull"),
+        _ => None,
+    };
+    match row {
+        Some(dest) => resolved_target == dest,
         None => false, // no row, no channel — an absent table entry is not permission
     }
 }
@@ -16666,7 +16714,7 @@ const ADDRESSABLE_SEATS: &[&str] = &["committee", "librarian", "harmonia"];
 // A row is (the seat a mount resolves to, the verb, the one session it may reach). The verb's gate
 // looks its caller up in this table; the executor looks its destination up in this table. Remove a
 // row and the verb fails at BOTH ends — that is the mutation `address_table_tests` runs. The rows
-// that are NOT here are the topology too: no seat→orchestrator for panes, no seat→pane for anyone
+// that are NOT here are the topology too: no ring from a pane to the orchestrator (its one row is a raised hand), no seat→pane for anyone
 // but the chair, and the chair's own verbs stay token-gated and outside this table on purpose.
 //
 // Row 1 is `call_chair`, which this table DESCRIBES and does not yet ROUTE. The librarian's leg-2
@@ -16693,6 +16741,9 @@ pub const ADDRESS_TABLE: &[AddressRow] = &[
     // 06:49 workchain: "only the real finished landings come back the lib"); the lander rings it from Harmonia's own seat, not a lettered
     // pane. One verb, to one seat. Into Harmonia: no row since L383 (the graph's end ring is the app's); the chair reaches them by dispatch (harmonia_row_tests).
     AddressRow { from_seat: "harmonia", verb: "call_librarian", to: LIBRARIAN_SID },
+    // A committee pane's raised hand at the chair delivers without the click (`pull_delivers_without_a_click`). Keyed on raise_pull,
+    // which no verb gate reads, so it opens no ring: a pane's call_chair stays refused and its hand-back still goes through the graph.
+    AddressRow { from_seat: "committee", verb: "raise_pull", to: MAIN_SID },
 ];
 
 /// The one destination a seat may reach with a verb, or None — and None is REFUSED, never
@@ -18705,7 +18756,7 @@ fn retire_respawn(app: &AppHandle, pane: &str, cwd: &str) -> Result<bool, String
         app.state::<Inbox>().restart_wait(pane, Instant::now());
         insert_pane(&app.state::<Panes>(), pane.to_string(), session);
         new_session_for(pane);
-        let _ = app.emit("pane-reopened", pane);
+        let _ = app.emit("pane-reopened", reopened_payload(pane, resume));
         retired
     });
     harvest_guard::recover(reopening().lock()).remove(pane);
@@ -22062,11 +22113,20 @@ fn main() {
                         board_push(&pboard, BoardEntry {
                             pane: "gate".to_string(),
                             role: "committee".to_string(),
-                            text: format!(
-                                "librarian channel — {outcome} (no gate card: the librarian's \
-                                 return leg to the orchestrator delivers unclicked; the inbox \
-                                 still decides WHEN)"
-                            ),
+                            text: if pr.seat == "librarian" {
+                                format!(
+                                    "librarian channel — {outcome} (no gate card: the librarian's \
+                                     return leg to the orchestrator delivers unclicked; the inbox \
+                                     still decides WHEN)"
+                                )
+                            } else {
+                                format!(
+                                    "pane channel ({}) — {outcome} (no gate card: a committee pane's \
+                                     raised hand to the chair delivers unclicked; the inbox still \
+                                     decides WHEN)",
+                                    pr.from
+                                )
+                            },
                             ts,
                             ts_source: TsSource::Push,
                         });
@@ -25692,7 +25752,9 @@ mod address_table_tests {
         // and it lands with its own tests (`harmonia_row_tests`). A sixth row still turns this red.
         assert_eq!(address_row("harmonia", "call_librarian"), Some(LIBRARIAN_SID));
         // AMENDED L383 (pane O), by rule: five less the two committee rows: three. A fourth row lands with its own tests.
-        assert_eq!(ADDRESS_TABLE.len(), 3, "a fourth row lands with its own tests");
+        // AMENDED, by rule: the fourth row is a committee pane's raise_pull to MAIN, with its own tests (`librarian_channel_tests`).
+        assert_eq!(address_row("committee", "raise_pull"), Some(MAIN_SID));
+        assert_eq!(ADDRESS_TABLE.len(), 4, "a fifth row lands with its own tests");
         // ui/chain-indicator.js reads `call_chair -> Main` (no actor) as the librarian's ring (D476). AMENDED L307 (O), by name: there
         // are now two call_chair holders, so the check moves from "one holder" to "one UNLETTERED audit row": the pane's row names its
         // letter (`call_chair <letter> -> Main`), which the chip's `^call_chair -> Main \[` does not match (`workchain_row_tests`).
@@ -25802,17 +25864,20 @@ mod old_loop_out_tests {
         assert_eq!(address_row("committee", "call_librarian"), None);
     }
 
-    /// No committee row of any verb: a pane's only way back is hand_on, which the table does not carry.
+    /// No committee row of any verb but one: a pane's way back is hand_on, which the table does not carry. AMENDED, by rule: the one
+    /// committee row is its raised hand to MAIN (raise_pull, no click), which is not a ring and carries no hand-back route.
     #[test]
     fn no_row_leaves_a_committee_seat() {
-        assert!(!ADDRESS_TABLE.iter().any(|r| r.from_seat == "committee"));
+        let rows: Vec<(&str, &str)> = ADDRESS_TABLE.iter().filter(|r| r.from_seat == "committee").map(|r| (r.verb, r.to)).collect();
+        assert_eq!(rows, vec![("raise_pull", MAIN_SID)]);
     }
 
     /// The graph's own paths stay, each to its one seat: the librarian's ring (the lap opens), the Third Place's, and Harmonia's (the end).
     #[test]
     fn the_rows_the_graph_runs_on_stay() {
         let rows: Vec<(&str, &str, &str)> = ADDRESS_TABLE.iter().map(|r| (r.from_seat, r.verb, r.to)).collect();
-        assert_eq!(rows, vec![("librarian", "call_chair", MAIN_SID), ("third_place", "call_librarian", LIBRARIAN_SID), ("harmonia", "call_librarian", LIBRARIAN_SID)]);
+        // AMENDED, by rule: plus a committee pane's raised hand to MAIN.
+        assert_eq!(rows, vec![("librarian", "call_chair", MAIN_SID), ("third_place", "call_librarian", LIBRARIAN_SID), ("harmonia", "call_librarian", LIBRARIAN_SID), ("committee", "raise_pull", MAIN_SID)]);
     }
 
     /// The app's end ring reaches Harmonia with no committee row: its destination is the lander's seat, named here, and nothing else.
@@ -26393,10 +26458,49 @@ mod librarian_channel_tests {
     /// above and fail here.
     #[test]
     fn no_other_seat_has_this_channel() {
-        for seat in ["committee", "main", "human", "third_place", "", "LIBRARIAN", "librarian "] {
+        // AMENDED, by rule: a committee pane's raised hand to MAIN is now a channel of its own (its own row of the table, and the
+        // tests below), so "committee" leaves this list; every seat that is neither the librarian nor a committee pane stays in it.
+        for seat in ["main", "human", "third_place", "harmonia", "", "LIBRARIAN", "librarian ", "Committee", "committee "] {
             assert!(!pull_delivers_without_a_click(seat, MAIN_SID),
                 "{seat:?} must not deliver into the orchestrator unclicked");
         }
+    }
+
+    /// A committee pane's raised hand aimed at the chair goes straight through: no card, no click. The inbox still decides when.
+    #[test]
+    fn a_committee_pane_s_raise_to_main_delivers_without_a_click() {
+        assert!(pull_delivers_without_a_click("committee", MAIN_SID),
+            "a committee pane's raised hand to the chair must not wait for a click");
+    }
+
+    /// The narrowness: only the chair. A committee pane's raised hand at any other seat, or at a target that did not resolve, is an
+    /// ordinary card and still waits for a person.
+    #[test]
+    fn a_committee_pane_s_raise_to_any_other_seat_still_waits() {
+        for target in [A_PANE, LIBRARIAN_SID, HARMONIA_SID, THIRD_PLACE_SID, ""] {
+            assert!(!pull_delivers_without_a_click("committee", target),
+                "{target:?}: a committee pane's raised hand at a seat other than the chair must wait for the click");
+        }
+    }
+
+    /// A seat the table does not name has no channel: a pull with no mount (an empty seat), a seat nobody has, a near miss.
+    #[test]
+    fn an_unknown_seat_s_raise_to_main_still_waits() {
+        for seat in ["", "unknown", "unattributed", "a pane", "COMMITTEE", " committee"] {
+            assert!(!pull_delivers_without_a_click(seat, MAIN_SID), "{seat:?} must not deliver into the chair unclicked");
+        }
+    }
+
+    /// The committee's destination is its own row of the table, keyed on raise_pull, never a literal and never call_chair's verb:
+    /// a committee call_chair row would reopen the ring a pane is refused on.
+    #[test]
+    fn the_committee_destination_is_its_own_raise_pull_row() {
+        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let f = src.split("fn pull_delivers_without_a_click(").nth(1).expect("moved — re-point");
+        let body = f.split("\n}\n").next().unwrap_or(f);
+        assert!(body.contains("address_row(\"committee\", \"raise_pull\")"), "the committee's address must come from the one table");
+        assert_eq!(address_row("committee", "raise_pull"), Some(MAIN_SID), "and the row leads to the chair");
+        assert_eq!(address_row("committee", "call_chair"), None, "a pane's call_chair stays refused");
     }
 
     /// SPOOFING, and this is the defect the room already fixed once. `RaisePullArgs.from` is a
