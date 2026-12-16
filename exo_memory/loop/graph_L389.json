@@ -3,7 +3,7 @@
   "base": {"C:/Consonance/lighthouse": "d0fa0aed7190fab7d4bcc9e9a6a7b008e894b5cd"},
   "nodes": [
     {"id": "follow", "pane": "C", "packet": "exo_memory/loop/orders_l389_pane_follow_2026-12-16.md", "handback": "exo_memory/handback/p-l389-follow-C_2026-12-16.md",
-     "allow": ["consonance/ui/term.js", "consonance/ui/pane-reopen.test.js", "consonance/src-tauri/src/MAP.md"],
+     "allow": ["consonance/ui/term.js", "consonance/ui/pane-reopen.test.js", "consonance/ui/app.css", "consonance/src-tauri/src/MAP.md"],
      "tests": ["consonance/ui/pane-reopen.test.js"]},
     {"id": "band", "pane": "E", "packet": "exo_memory/loop/orders_l389_pane_follow_2026-12-16.md", "handback": "exo_memory/handback/p-l389-band-E_2026-12-16.md",
      "allow": [], "tests": []}
