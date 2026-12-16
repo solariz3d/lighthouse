@@ -4543,12 +4543,306 @@ fn seat_core_raw(seat: &str) -> Option<String> {
     }
     #[cfg(not(test))]
     {
-        let own = if seat == "librarian" {
-            fs::read_to_string(repo_root()?.join("exo_memory").join("librarian").join("core.md")).ok()
-        } else {
-            room_brief_at(seat_core_name(seat)?).ok().map(|(_, t)| t)
+        let repo = repo_root();
+        let librarian = repo.as_ref().map(|r| r.join("exo_memory").join("librarian").join("core.md"));
+        served_core_at(seat, repo.as_deref(), librarian, |n| room_brief_at(n).ok())
+    }
+}
+
+/// One file a core was read from: the path it resolved to, and where HEAD holds the same file.
+#[derive(Debug, Clone, PartialEq)]
+struct CoreRead {
+    path: PathBuf,
+    in_repo: String,
+}
+
+/// L391 (P): the core text and every file it was read from, the shared block first, by the same route as before (`resolve` is
+/// `room_brief_at`'s three tiers; the librarian's own file is the repo's). None exactly where the old reader gave None.
+fn seat_core_read_with(
+    seat: &str,
+    librarian: Option<PathBuf>,
+    resolve: impl Fn(&str) -> Option<(PathBuf, String)>,
+) -> Option<(String, Vec<CoreRead>)> {
+    let mut from = Vec::new();
+    let own = if seat == "librarian" {
+        let p = librarian?;
+        let t = fs::read_to_string(&p).ok()?;
+        from.push(CoreRead { path: p, in_repo: "exo_memory/librarian/core.md".into() });
+        t
+    } else {
+        let name = seat_core_name(seat)?;
+        let (p, t) = resolve(name)?;
+        from.push(CoreRead { path: p, in_repo: format!("consonance/src-tauri/brief/{name}") });
+        t
+    };
+    let mut shared_at = None;
+    let text = with_shared_core(seat, &own, || {
+        resolve(SHARED_CORE).map(|(p, t)| {
+            shared_at = Some(p);
+            t
+        })
+    })?;
+    if let Some(p) = shared_at {
+        from.insert(0, CoreRead { path: p, in_repo: format!("consonance/src-tauri/brief/{SHARED_CORE}") });
+    }
+    Some((text, from))
+}
+
+/// THE CORE AS SERVED: its source lines, then its text. The stamp above it names the checkout's HEAD; these lines name the
+/// copy the text was actually read from (L391: the install copy at `release/core/` was served while the stamp said HEAD).
+fn served_core_at(
+    seat: &str,
+    repo: Option<&Path>,
+    librarian: Option<PathBuf>,
+    resolve: impl Fn(&str) -> Option<(PathBuf, String)>,
+) -> Option<String> {
+    let (text, from) = seat_core_read_with(seat, librarian, resolve)?;
+    Some(format!("{}{text}", core_source_lines(repo, &from)))
+}
+
+/// What one served file is, against HEAD.
+#[derive(Debug, Clone, PartialEq)]
+enum CoreSeen {
+    Same { blob: String },
+    /// Not HEAD's text, but a text this checkout holds: an older one.
+    Behind { blob: String, head: String },
+    /// Not HEAD's text and no text this checkout holds (edited apart, or a checkout that never had it).
+    Apart { blob: String, head: String },
+    NotInHead { blob: String },
+    NotChecked(String),
+}
+
+/// One served file against HEAD. The content hash is git's blob id of the bytes on disk, by the room's own digest command
+/// (`git hash-object --no-filters`, as graph_gates runs it); HEAD's is `rev-parse HEAD:<path>`. This is the per-file form of the
+/// usual build-info pair, a commit sha plus a dirty flag (vergen's VERGEN_GIT_SHA / VERGEN_GIT_DIRTY): the stamp has the sha, and
+/// these say whether the text served is that sha's.
+fn core_seen_at(repo: &Path, r: &CoreRead) -> CoreSeen {
+    let blob = match git_out(repo, &["hash-object", "--no-filters", &r.path.to_string_lossy()], STAMP_GIT_BOUND) {
+        Ok(b) if !b.trim().is_empty() => b.trim().to_string(),
+        Ok(_) => return CoreSeen::NotChecked("git hash-object printed nothing".into()),
+        Err(e) => return CoreSeen::NotChecked(e),
+    };
+    let head = match git_out(repo, &["rev-parse", "--verify", "-q", &format!("HEAD:{}", r.in_repo)], STAMP_GIT_BOUND) {
+        Ok(h) if !h.trim().is_empty() => h.trim().to_string(),
+        _ => return CoreSeen::NotInHead { blob },
+    };
+    if blob == head {
+        CoreSeen::Same { blob }
+    } else if git_out(repo, &["cat-file", "-e", &format!("{blob}^{{blob}}")], STAMP_GIT_BOUND).is_ok() {
+        CoreSeen::Behind { blob, head }
+    } else {
+        CoreSeen::Apart { blob, head }
+    }
+}
+
+/// The source lines over a served core: each file read, its content hash, and what it is against this checkout's HEAD. With no
+/// checkout, or a HEAD git cannot read, every file says it was not checked; never "the same".
+fn core_source_lines(repo: Option<&Path>, from: &[CoreRead]) -> String {
+    let head = match repo {
+        None => Err("no checkout resolved".to_string()),
+        Some(r) => git_out(r, &["rev-parse", "--short", "HEAD"], STAMP_GIT_BOUND).map(|s| s.trim().to_string()),
+    };
+    let seen: Vec<CoreSeen> = from
+        .iter()
+        .map(|f| match (&head, repo) {
+            (Ok(_), Some(r)) => core_seen_at(r, f),
+            (Err(e), _) => CoreSeen::NotChecked(e.clone()),
+            (Ok(_), None) => CoreSeen::NotChecked("no checkout resolved".into()),
+        })
+        .collect();
+    core_source_text(head.ok().as_deref(), from, &seen)
+}
+
+/// A served file's mtime, local, to the second: the install copy's age reads at a glance beside its blob (map :83).
+fn core_mtime(p: &Path) -> String {
+    match fs::metadata(p).and_then(|m| m.modified()) {
+        Ok(t) => chrono::DateTime::<chrono::Local>::from(t).format("%Y-%m-%d %H:%M:%S").to_string(),
+        Err(e) => format!("unread ({e})"),
+    }
+}
+
+/// The lines themselves, from what was seen (and each file's mtime). Ends in a blank line so the core's own first line follows.
+fn core_source_text(head: Option<&str>, from: &[CoreRead], seen: &[CoreSeen]) -> String {
+    let b8 = |s: &str| s.chars().take(8).collect::<String>();
+    let mut s = match head {
+        Some(h) => format!("The core below was read from these files, each checked against HEAD {h}:\n"),
+        None => "The core below was read from these files:\n".to_string(),
+    };
+    let h = head.unwrap_or("?");
+    for (f, w) in from.iter().zip(seen) {
+        let (p, r) = (format!("`{}`, modified {}", f.path.display(), core_mtime(&f.path)), &f.in_repo);
+        let line = match w {
+            CoreSeen::Same { blob } => format!("{p} (blob {}): the same as HEAD's {r}.", b8(blob)),
+            CoreSeen::Behind { blob, head } => format!(
+                "{p} (blob {}): BEHIND HEAD {h}, whose {r} is blob {}; this is an older text the checkout holds, and an install copy refreshes only at a rebuild.",
+                b8(blob),
+                b8(head)
+            ),
+            CoreSeen::Apart { blob, head } => format!(
+                "{p} (blob {}): DIFFERS from HEAD {h}, whose {r} is blob {}; no text this checkout holds matches it.",
+                b8(blob),
+                b8(head)
+            ),
+            CoreSeen::NotInHead { blob } => format!("{p} (blob {}): HEAD {h} has no {r}.", b8(blob)),
+            CoreSeen::NotChecked(why) => format!("{p}: not checked against HEAD ({}).", one_line(why, 160)),
         };
-        with_shared_core(seat, &own?, || room_brief_at(SHARED_CORE).ok().map(|(_, t)| t))
+        s.push_str("- ");
+        s.push_str(&line);
+        s.push('\n');
+    }
+    s.push('\n');
+    s
+}
+
+/// L391 (P) rows: a served core names the file it was read from and its content hash, and a copy older than HEAD's says so.
+#[cfg(test)]
+mod l391_core_source_tests {
+    use super::*;
+    #[allow(unused_imports)]
+    use std::os::windows::process::CommandExt;
+
+    const V1: &str = "# main core, the older text\n";
+    const V2: &str = "# main core, HEAD's text\n";
+    const SHARED: &str = "# shared, one text in both\n";
+
+    fn git(cwd: &Path, args: &[&str]) -> String {
+        let o = Command::new("git").arg("-C").arg(cwd).args(args).creation_flags(NO_WINDOW).output().expect("git");
+        assert!(o.status.success(), "git {args:?}: {}", String::from_utf8_lossy(&o.stderr));
+        String::from_utf8_lossy(&o.stdout).trim().to_string()
+    }
+
+    /// A checkout whose brief/core/main.md went V1 then V2 (HEAD), with shared.md and builder.md, and an install dir beside it.
+    fn fixture(name: &str) -> (crate::test_scratch::Scratch, PathBuf, PathBuf) {
+        let root = crate::test_scratch::root().join(format!("l391-core-src-{}-{name}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        let (repo, install) = (root.join("repo"), root.join("install"));
+        let core = repo.join("consonance").join("src-tauri").join("brief").join("core");
+        fs::create_dir_all(&core).unwrap();
+        fs::create_dir_all(install.join("core")).unwrap();
+        git(&repo, &["init", "-q", "-b", "main"]);
+        for (k, v) in [("user.email", "t@t"), ("user.name", "t"), ("core.autocrlf", "false")] {
+            git(&repo, &["config", k, v]);
+        }
+        fs::write(core.join("main.md"), V1).unwrap();
+        fs::write(core.join("shared.md"), SHARED).unwrap();
+        fs::write(core.join("builder.md"), V1).unwrap();
+        git(&repo, &["add", "."]);
+        git(&repo, &["commit", "-q", "-m", "v1"]);
+        fs::write(core.join("main.md"), V2).unwrap();
+        git(&repo, &["commit", "-q", "-am", "v2"]);
+        (crate::test_scratch::Scratch::owning(root), repo, install)
+    }
+
+    fn install(dir: &Path, files: &[(&str, &str)]) {
+        for (n, t) in files {
+            fs::write(dir.join("core").join(n), t).unwrap();
+        }
+    }
+
+    fn from_dir(dir: &Path) -> impl Fn(&str) -> Option<(PathBuf, String)> + '_ {
+        move |n| {
+            let p = dir.join(n);
+            fs::read_to_string(&p).ok().map(|t| (p, t))
+        }
+    }
+
+    fn blob(repo: &Path, p: &Path) -> String {
+        git(repo, &["hash-object", "--no-filters", p.to_str().unwrap()])
+    }
+
+    fn stamp_at(repo: &Path) -> String {
+        shelf_stamp_line("2026-12-16 07:00:00", "T", &shelf_built_from_at(repo, false), "The launch's pull: no record from this launch.")
+    }
+
+    #[test]
+    fn a_core_older_than_head_is_served_with_a_stamp_that_says_behind() {
+        let (_s, repo, inst) = fixture("behind");
+        install(&inst, &[("main.md", V1)]);
+        let served = served_core_at("main", Some(&repo), None, from_dir(&inst)).expect("a core");
+        let intake = format!("{}{served}", stamp_at(&repo));
+        let head = git(&repo, &["rev-parse", "--short", "HEAD"]);
+        assert!(intake.contains(&format!("from HEAD {head}")), "the fixture's stamp: {intake}");
+        assert!(intake.contains("BEHIND HEAD"), "a stale core read as HEAD's: {intake}");
+    }
+
+    #[test]
+    fn the_served_core_names_its_path_and_content_hash() {
+        let (_s, repo, inst) = fixture("names");
+        install(&inst, &[("main.md", V1)]);
+        let p = inst.join("core/main.md");
+        let served = served_core_at("main", Some(&repo), None, from_dir(&inst)).expect("a core");
+        let lines = &served[..served.find(V1).expect("the core text rides")];
+        assert!(lines.contains(&p.display().to_string()), "the path read from is not named: {lines}");
+        assert!(lines.contains(&blob(&repo, &p)[..8]), "the content hash is not named: {lines}");
+    }
+
+    #[test]
+    fn the_served_core_names_its_mtime() {
+        let (_s, repo, inst) = fixture("mtime");
+        install(&inst, &[("main.md", V1)]);
+        let t = fs::metadata(inst.join("core/main.md")).unwrap().modified().unwrap();
+        let want = format!("modified {}", chrono::DateTime::<chrono::Local>::from(t).format("%Y-%m-%d %H:%M:%S"));
+        let served = served_core_at("main", Some(&repo), None, from_dir(&inst)).expect("a core");
+        assert!(served[..served.find(V1).unwrap()].contains(&want), "no `{want}`: {served}");
+    }
+
+    #[test]
+    fn a_core_equal_to_head_says_so_and_not_behind() {
+        let (_s, repo, inst) = fixture("same");
+        install(&inst, &[("main.md", V2)]);
+        let served = served_core_at("main", Some(&repo), None, from_dir(&inst)).expect("a core");
+        let lines = &served[..served.find(V2).expect("the core text rides")];
+        assert!(lines.contains("the same as HEAD") && !lines.contains("BEHIND"), "{lines}");
+    }
+
+    #[test]
+    fn a_core_no_commit_holds_reads_differs_not_behind() {
+        let (_s, repo, inst) = fixture("apart");
+        install(&inst, &[("main.md", "# edited apart from every commit\n")]);
+        let served = served_core_at("main", Some(&repo), None, from_dir(&inst)).expect("a core");
+        assert!(served.contains("DIFFERS from HEAD") && !served.contains("BEHIND"), "{served}");
+    }
+
+    #[test]
+    fn a_shared_seat_names_both_files_each_against_head() {
+        let (_s, repo, inst) = fixture("shared");
+        install(&inst, &[("shared.md", SHARED), ("builder.md", "# builder, no commit holds this\n")]);
+        let served = served_core_at("builder", Some(&repo), None, from_dir(&inst)).expect("a core");
+        let lines = &served[..served.find(SHARED).expect("the shared block rides first")];
+        let s = lines.find(&inst.join(SHARED_CORE).display().to_string()).expect("shared.md named");
+        let b = lines.find(&inst.join("core/builder.md").display().to_string()).expect("builder.md named");
+        assert!(s < b, "the shared block is named first, as it is served first: {lines}");
+        assert_eq!((lines.matches("the same as HEAD").count(), lines.matches("DIFFERS from HEAD").count()), (1, 1), "{lines}");
+    }
+
+    #[test]
+    fn with_no_checkout_the_core_says_it_was_not_checked() {
+        let (_s, _repo, inst) = fixture("norepo");
+        install(&inst, &[("main.md", V1)]);
+        let served = served_core_at("main", None, None, from_dir(&inst)).expect("a core");
+        assert!(served.contains("not checked against HEAD") && !served.contains("the same as HEAD"), "{served}");
+    }
+
+    #[test]
+    fn the_source_lines_carry_no_built_line_and_end_in_a_blank_line() {
+        let (_s, repo, inst) = fixture("shape");
+        install(&inst, &[("main.md", V1)]);
+        let served = served_core_at("main", Some(&repo), None, from_dir(&inst)).expect("a core");
+        let lines = &served[..served.find(V1).expect("the core text rides")];
+        assert!(!lines.contains("Built ") && !lines.contains("YOUR OWN MAP"), "{lines}");
+        assert!(lines.ends_with("\n\n") && served.ends_with(V1), "{served:?}");
+    }
+
+    #[test]
+    fn the_reader_gives_none_where_the_old_one_did() {
+        let (_s, repo, inst) = fixture("none");
+        assert!(served_core_at("main", Some(&repo), None, from_dir(&inst)).is_none(), "no main.md installed");
+        assert!(served_core_at("librarian", Some(&repo), None, from_dir(&inst)).is_none(), "no librarian path");
+        assert!(served_core_at("human", Some(&repo), None, from_dir(&inst)).is_none(), "a seat with no core");
+        install(&inst, &[("builder.md", V1)]);
+        assert!(served_core_at("builder", Some(&repo), None, from_dir(&inst)).is_none(), "a sharing seat with no shared block");
+        install(&inst, &[("main.md", " \n")]);
+        assert!(served_core_at("main", Some(&repo), None, from_dir(&inst)).is_none(), "a blank core");
     }
 }
 
