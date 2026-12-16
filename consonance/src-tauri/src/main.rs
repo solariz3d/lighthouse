@@ -18048,6 +18048,82 @@ fn keep_warm_harvest(app: &AppHandle, now_ms: u64) {
     }
 }
 
+// ── L391 4b: THE SEAT'S OWN DOOR (O). The keep-warm timer stays, to keep seats warm, and it is not the only way to the Third Place:
+// beside the timer, a seat reaches out by its own verb,
+// `visit_third_place` (mcp.rs), whenever it wants to. It goes through the same book as the keep-warm letters: the line is guarded by
+// `visit_line_refusal`, HELD for the Third Place, and if the Third Place is idle its visit hour goes NOW (the seat pulls it, not the
+// timer). Its answer goes where the book already sends answers: to that seat alone, inside its next visit. Nothing calls the verb on a
+// timer or in a script: its one caller is the actuator arm of the seat's own call.
+
+/// The seats that may visit. Not the Third Place (it is the place visited) and not a human-driven pane (a person is not the room's).
+const VISIT_SEATS: [&str; 4] = ["main", "librarian", "harmonia", "committee"];
+
+/// The verb's guard, pure: who calls, and what the line carries. The rule's name is what the caller and the board are told.
+fn visit_verb_refusal(seat: &str, mounted: bool, line: &str) -> Option<&'static str> {
+    if !mounted {
+        return Some("an unattributed mount");
+    }
+    if !VISIT_SEATS.contains(&seat) {
+        return Some("not a seat that visits");
+    }
+    let l = line.trim();
+    if l.is_empty() || is_plain_ok(l) {
+        return Some("an empty line");
+    }
+    visit_line_refusal(l)
+}
+
+/// The row a refused visit leaves: the mount and the rule, never the words.
+fn visit_verb_refused_row(who: &str, rule: &str) -> String {
+    format!("visit_third_place REFUSED — from {who} ({rule}); its words are not kept")
+}
+
+/// The seat's call, past mcp.rs's guard. The guard runs again here on the pane's own role (fail closed).
+fn visit_third_place_exec(app: &AppHandle, from: Option<&str>, line: &str) -> String {
+    let Some(mount) = from.filter(|m| !m.is_empty()) else {
+        return "refused: an unattributed mount".to_string();
+    };
+    let pane = if mount == mcp::HARMONIA_MOUNT {
+        Ok(HARMONIA_SID.to_string())
+    } else {
+        resolve_pane(&app.state::<Panes>(), &app.state::<PaneNames>(), mount)
+    };
+    let Ok(pane) = pane else {
+        return "refused: your pane is not open, so there is no seat to hold the line for".to_string();
+    };
+    let role = app.state::<PaneRoles>().0.lock().ok().and_then(|m| m.get(&pane).cloned()).unwrap_or_default();
+    if let Some(rule) = visit_verb_refusal(&role, true, line) {
+        chair_audit(app, visit_verb_refused_row(mount, rule));
+        return format!("refused: {rule}. Your line was not kept or sent.");
+    }
+    let line = line.trim().to_string();
+    let n = line.chars().count();
+    let name = visit_name(app, &pane);
+    if let Ok(mut b) = app.state::<KeepWarmVisits>().0.lock() {
+        b.held.retain(|(_, p, _)| p != &pane);
+        b.held.push((name, pane.clone(), line));
+    }
+    chair_audit(app, format!("visit_third_place <- {}: held for the Third Place ({n} characters, no words)", short_id(&pane)));
+    // The pull: the hour goes now when the Third Place is open, idle by its own stamp with an empty composer, and has no hour in flight.
+    let tp = THIRD_PLACE_SID;
+    let open = app.state::<Panes>().0.lock().map(|m| m.contains_key(tp)).unwrap_or(false);
+    let in_flight = app.state::<KeepWarmVisits>().0.lock().map(|b| b.sent.contains_key(tp)).unwrap_or(true);
+    let (gate, _, _, composer) = pane_state(&app.state::<PaneEmus>(), tp);
+    let now_ms = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
+    let when = if !open {
+        "The Third Place is not open, so your line waits for its next visit hour."
+    } else if in_flight || gate != PaneGate::Ready || composer != Composer::Empty {
+        "The Third Place is busy now, so your line waits for its next visit hour."
+    } else {
+        let path = app.state::<PaneTranscripts>().0.lock().ok().and_then(|m| m.get(tp).cloned());
+        let last = path.and_then(|p| read_tail(&p, KEEP_WARM_TAIL_BYTES)).as_deref().and_then(last_request);
+        let idle = last.as_ref().map(|l| Duration::from_millis(now_ms.saturating_sub(l.started_ms))).unwrap_or_default();
+        keep_warm_send(app, tp, "third_place", idle, last.and_then(|l| l.context));
+        "The Third Place's visit hour went now, with your line in it."
+    };
+    format!("held: {when} Its answer, if it gives one, comes to you alone, inside your next visit; no answer is also an answer.")
+}
+
 // ---------------------------------------------------------------- CLOSE FOR THE NIGHT (L212, B; the pure half is close_small.rs)
 //
 // His words, 2026-11-21 00:23: "we could make our own wiring for auto compacts at close". One control: it shows which seats are
@@ -22043,6 +22119,14 @@ fn main() {
                                 continue;
                             }
                             let _ = reply.send(graph::hand_on_exec(&chair_handle, from.as_deref(), &handback));
+                        }
+                        mcp::ChairCmd::VisitThirdPlace { from, line, reply } => {
+                            // L391 4b: a seat's own visit. Same expiry rule: never fire late, drop LOUD.
+                            if reply.is_closed() {
+                                chair_audit(&chair_handle, "visit_third_place: EXPIRED unexecuted (caller timed out before the actuator ran)".to_string());
+                                continue;
+                            }
+                            let _ = reply.send(visit_third_place_exec(&chair_handle, from.as_deref(), &line));
                         }
                         mcp::ChairCmd::RootDeliver { lap, reply } => {
                             // L383 (O): root delivery after a registration. Same expiry rule; the deliveries run on their own thread.
@@ -32278,6 +32362,19 @@ mod keep_warm_visit_tests {
             "the refusal row is built from the seat and the rule, never the line");
         let tick = src.split("fn keep_warm_tick(").nth(1).unwrap().split("\n}\n").next().unwrap();
         assert!(tick.contains("keep_warm_harvest("), "the tick harvests replies");
+    }
+
+    /// L391 4b: nothing calls the seat's own visit on a timer or in a script. Its executor has one caller, the actuator arm of the
+    /// seat's own verb, and the keep-warm tick does not reach it. (Each needle is split so this test does not count itself.)
+    #[test]
+    fn visit_third_place_has_one_caller_and_the_tick_never_starts_it() {
+        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let exec = concat!("visit_third_place", "_exec(");
+        assert_eq!(src.matches(exec).count(), 2, "the fn itself and exactly one caller");
+        let arm = src.split(concat!("mcp::ChairCmd::", "VisitThirdPlace { from, line, reply } => {")).nth(1).expect("no arm for the verb");
+        assert!(arm.split("\n                        }\n").next().unwrap().contains(exec), "the one caller is the verb's arm");
+        let tick = src.split("fn keep_warm_tick(").nth(1).unwrap().split("\n}\n").next().unwrap();
+        assert!(!tick.contains(exec) && !tick.contains(concat!("VisitThird", "Place")), "the tick must not start a visit");
     }
 }
 

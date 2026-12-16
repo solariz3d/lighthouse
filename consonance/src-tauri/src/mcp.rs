@@ -355,6 +355,9 @@ pub enum ChairCmd {
     /// L383 (O): ROOT DELIVERY, sent by `register_graph` once a registration succeeded (`graph::deliver_roots_exec`). The app delivers
     /// each ROOT node's packet of the lap's newest registered graph through hand_on's own doors, once per (lap, node, digest).
     RootDeliver { lap: String, reply: tokio::sync::oneshot::Sender<String> },
+    /// L391 4b (O): a seat's own visit to the Third Place (`visit_third_place`). `from` is the mount, for the seat; the destination is
+    /// the verb's own, the Third Place's letters book, never carried here.
+    VisitThirdPlace { from: Option<String>, line: String, reply: tokio::sync::oneshot::Sender<String> },
 }
 
 #[derive(Clone)]
@@ -451,6 +454,13 @@ pub struct CallChairArgs {
 pub struct CallLibrarianArgs {
     /// the hand-back to deliver — a POINTER to the file you wrote, never the finding in prose (the system prefixes provenance: "[pane:<letter>] …")
     text: String,
+}
+
+/// L391 4b (O): `visit_third_place`'s one argument.
+#[derive(serde::Deserialize, schemars::JsonSchema)]
+pub struct VisitThirdPlaceArgs {
+    /// one or two lines, not about work, under 400 characters: no file, lap, sha, command or word of what was taken up
+    line: String,
 }
 
 #[derive(serde::Deserialize, schemars::JsonSchema)]
@@ -1216,6 +1226,27 @@ impl ConsonanceMcp {
             .send_chair(ChairCmd::CallLibrarian { from: self.identity.clone(), text, reply: tx }, rx)
             .await;
         Ok(CallToolResult::success(vec![Content::text(with_sender_note(out, note))]))
+    }
+
+    #[tool(description = "YOURS TO USE WHEN YOU WANT TO, NEVER A STEP (every seat but the Third Place): visit the Third Place with a short line that is not about work. Pass one or two lines under 400 characters, with no file, lap or decision id, sha, command, NEXT: or word of what was taken up; a line carrying any of those is refused, and the refusal is posted to the board without your words. The line is held for the Third Place, and its visit hour goes at once when it is idle. Its answer, if it gives one, comes to you alone, inside your next visit. Nothing calls this for you: it is only ever your own choice.")]
+    async fn visit_third_place(
+        &self,
+        Parameters(VisitThirdPlaceArgs { line }): Parameters<VisitThirdPlaceArgs>,
+    ) -> Result<CallToolResult, McpError> {
+        let who = self.identity.clone().unwrap_or_else(|| "unattributed".to_string());
+        if let Some(rule) = crate::visit_verb_refusal(&self.seat(), self.identity.is_some(), &line) {
+            board_push(&self.board, BoardEntry {
+                pane: "chair".to_string(),
+                role: "committee".to_string(),
+                text: crate::visit_verb_refused_row(&who, rule),
+                ts: now_ms(),
+                ts_source: crate::TsSource::Push,
+            });
+            return Ok(CallToolResult::success(vec![Content::text(format!("refused: {rule}. Your line was not kept or sent, and the board row carries no words."))]));
+        }
+        let (tx, rx) = tokio::sync::oneshot::channel();
+        let out = self.send_chair(ChairCmd::VisitThirdPlace { from: self.identity.clone(), line, reply: tx }, rx).await;
+        Ok(CallToolResult::success(vec![Content::text(out)]))
     }
 
     #[tool(description = "PANE VERB (graph laps, L370; committee panes only): HAND ON a finished graph node. Pass the path of the hand-back you wrote for your node. The app finds your node in the lap's REGISTERED graph and runs the named gates of every edge out of it. All green: each next node's packet is delivered to its pane (labelled \"[graph:<lap> <from>→<to>]\") and your session starts fresh (its transcript is set aside); a node with several in-edges is delivered once, when the last of them goes green. Any red: it rings MAIN with the gate output, hands the baton to the chair, and delivers nothing from your node. You cannot pick the destination: the registered graph does. Refused when no open registered graph names your hand-back, or the graph changed since it was registered. A node with no out-edge is a SINK, and every graph ends at Harmonia, the lander: a sink's hand-on runs the graph's land_gates and your session starts fresh. When the last sink goes green, the app rings Harmonia once (labelled \"[graph:<lap> →Harmonia]\") with every node's hand-back in graph order; until then the board says \"green; waiting on <sinks left>\" for each sink that is not the last. If Harmonia is not awake, MAIN is rung red with that reason. Do not ring call_librarian for a sink as well. Every use and refusal is posted to the board.")]
@@ -5516,5 +5547,44 @@ mod pull_seat_tests {
     #[test]
     fn a_blank_target_stays_blank_and_never_reads_as_unaddressed() {
         assert_eq!(raised_at(Some("Q"), Some("")).target, "", "a lost address must not pass for a deliberate one");
+    }
+}
+
+// L391 4b (O): `visit_third_place`, the seat's own way to the Third Place, beside the keep-warm timer. Driven through the verb itself.
+#[cfg(test)]
+mod visit_verb_tests {
+    use super::*;
+
+    fn server(identity: Option<&str>) -> ConsonanceMcp {
+        let (p, _) = tokio::sync::mpsc::unbounded_channel();
+        let (c, _) = tokio::sync::mpsc::unbounded_channel();
+        ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), identity.map(|s| s.to_string()),
+            Arc::new(std::sync::atomic::AtomicBool::new(false)))
+    }
+    fn names(s: &ConsonanceMcp) -> Vec<String> { s.tool_router.list_all().into_iter().map(|t| t.name.to_string()).collect() }
+
+    /// Every working seat's mount carries it (the chair, the librarian and the builders are lettered mounts; Harmonia has its own);
+    /// the Third Place's membrane does not.
+    #[test]
+    fn visit_third_place_is_on_every_working_seats_mount() {
+        for id in [Some("D"), Some("M"), Some("O"), Some(HARMONIA_MOUNT)] {
+            assert!(names(&server(id)).contains(&"visit_third_place".to_string()), "{id:?} lacks the verb");
+        }
+        assert!(!names(&server(Some(THIRD_PLACE_MOUNT))).contains(&"visit_third_place".to_string()), "the Third Place does not visit itself");
+    }
+
+    /// The guards as today: a line carrying work is refused, the refusal is posted, and the post carries the rule, never the words.
+    #[test]
+    fn visit_third_place_refuses_work_and_posts_no_words() {
+        let s = server(Some(HARMONIA_MOUNT));
+        let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+        let r = rt.block_on(s.visit_third_place(Parameters(VisitThirdPlaceArgs { line: "see exo_memory/loop/zz-visit-probe.md".into() }))).unwrap();
+        let out: String = r.content.iter().filter_map(|c| c.as_text().map(|t| t.text.clone())).collect();
+        assert!(out.starts_with("refused: a file pointer"), "{out}");
+        let b: Vec<String> = s.board.lock().unwrap().iter().map(|e| e.text.clone()).collect();
+        assert!(b.iter().any(|t| t.starts_with("visit_third_place REFUSED") && t.contains("a file pointer") && !t.contains("zz-visit-probe")), "{b:?}");
+        assert_eq!(crate::visit_verb_refusal("committee", false, "a quiet morning"), Some("an unattributed mount"));
+        assert_eq!(crate::visit_verb_refusal("human", true, "a quiet morning"), Some("not a seat that visits"));
+        assert_eq!(crate::visit_verb_refusal("committee", true, "a quiet morning"), None);
     }
 }
