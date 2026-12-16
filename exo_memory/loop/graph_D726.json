@@ -1,0 +1,14 @@
+{
+  "lap": "D726",
+  "base": {"C:/Users/nname/Desktop/lighthouse": "5941e7d09d49900b3d5536d0fff4c4d86adf5dd9"},
+  "nodes": [
+    {"id": "rust", "pane": "E", "packet": "exo_memory/loop/packet_d726_settle_l_handover_2026-12-16.md",
+     "handback": "exo_memory/handback/p-d726-rust-E_2026-12-16.md", "allow": [], "tests": []},
+    {"id": "stop", "pane": "A", "packet": "exo_memory/loop/packet_d726_settle_l_handover_2026-12-16.md",
+     "handback": "exo_memory/handback/p-d726-stop-A_2026-12-16.md", "allow": [], "tests": []},
+    {"id": "scroll", "pane": "C", "packet": "exo_memory/loop/packet_d726_settle_l_handover_2026-12-16.md",
+     "handback": "exo_memory/handback/p-d726-scroll-C_2026-12-16.md", "allow": [], "tests": []}
+  ],
+  "edges": [],
+  "land_gates": ["lap", "digest", "private", "map", "scope"]
+}
