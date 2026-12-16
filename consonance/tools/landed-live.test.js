@@ -127,6 +127,29 @@ test('a library installed from consonance/tools at an OLDER commit\'s bytes is O
   assert.strictEqual(stateOf(r.out, 'gate.js'), 'OWED', r.out);
   assert.match(r.out, /requires lib\.js, not HEAD's/);
 });
+test('--explain names the commit whose tree HOLDS the installed bytes, never the later commit that changed them away, when a merge made them', () => {
+  // the bytes are born in a merge (each side changed one line); a later commit on main changes them. git log --find-object without merge
+  // diffs sees only that later commit, which REMOVES the blob, and printed it as "installed = <it> (0 behind)" beside OWED
+  const HOOK = 'consonance/hooks/gate.js';
+  const files = [String.raw`  @{ From = 'consonance\hooks\gate.js';  To = 'hooks\gate.js' }`];
+  const reg = [String.raw`  @{ Event = 'PreToolUse'; Rel = 'hooks\gate.js'; Runner = 'node' }`];
+  const { repo } = repoWith(manifest(files, reg), [{ files: { [HOOK]: 'a\nb\nc\nd\ne\n' } }]);
+  const put = (b) => fs.writeFileSync(path.join(repo, HOOK), b);
+  git(repo, 'checkout', '-q', '-b', 'side'); put('a\nb\nc\nd\nE\n'); git(repo, 'commit', '-q', '-am', 'side');
+  git(repo, 'checkout', '-q', 'main'); put('A\nb\nc\nd\ne\n'); git(repo, 'commit', '-q', '-am', 'main');
+  git(repo, 'merge', '-q', '--no-edit', 'side');
+  const merged = git(repo, 'rev-parse', '--short', 'HEAD'), bytes = fs.readFileSync(path.join(repo, HOOK));
+  assert.strictEqual(bytes.toString(), 'A\nb\nc\nd\nE\n');
+  put('A\nB\nc\nd\nE\n'); git(repo, 'commit', '-q', '-am', 'after');
+  const after = git(repo, 'rev-parse', '--short', 'HEAD');
+  const home = homeWith(repo, { 'hooks\\gate.js': bytes }, ['hooks\\gate.js']);
+  const r = run(repo, home, ['--all', '--explain']);
+  assert.strictEqual(stateOf(r.out, 'gate.js'), 'OWED', r.out);
+  const m = /installed = (\S+) \((\d+) behind\)/.exec(r.out);
+  assert.ok(m, r.out);
+  assert.ok(merged.startsWith(m[1]) || m[1].startsWith(merged), `named ${m[1]}, the merge is ${merged}, the change away is ${after}`);
+  assert.strictEqual(m[2], '1', r.out);
+});
 
 test('I1 B control: both at HEAD: LIVE, LIVE, exit 0', () => {
   const { repo, shas, home } = fixtureB(real('b0be06f0', BD), real('b0be06f0', BL));
