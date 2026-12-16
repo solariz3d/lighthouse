@@ -134,7 +134,7 @@ Two rulings, from the librarian's collation (`librarian/2026-12-16.laptop.md` "0
 TIER: check it
 Allow: `consonance/src-tauri/brief/core/shared.md`, `consonance/src-tauri/brief/core/builder.md`, `consonance/src-tauri/brief/core/README.md`
 Hand-back: `exo_memory/handback/p-l388-briefs2-B_2026-12-16.md`
-BASE: <your worktree, on b-l387-briefs> <the new commit's sha>
+BASE: <your worktree, on b-l387-briefs> 98c1da397072f40f543c1b17a2be2094442aa9be (the graph base, unchanged)
 
 Make both changes on your branch. Then run, giving each count:
 - `node consonance/tools/portable-paths.js` → green;
