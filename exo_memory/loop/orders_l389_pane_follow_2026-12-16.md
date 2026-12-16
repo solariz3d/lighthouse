@@ -61,3 +61,32 @@ Land C's branch, and run `node --test consonance/ui/pane-reopen.test.js` and the
 
 SOURCES: C:\Consonance\lighthouse\exo_memory\loop\map_pane_follow_2026-12-16.md · C:\Consonance\lighthouse\consonance\ui\term.js (sed 465-490, 1271-1304)
 NEXT: Harmonia (Q) lands C when the app rings [graph:L389 →Harmonia]; MAIN gets any red.
+
+---
+
+## Amendment (the chair, 12:2xZ): build it to the known pattern
+
+Read first: the map's two addenda, "Addendum 06:2x" and "(2)" (ebc37c7d1).
+
+His words, verbatim:
+- 06:19: "i can both scroll and drag the side thing"
+- 06:2x: "damnit how hard is it for you to get the page right, perhaps you should research some basic principles for this type of thing to get right instead of making from scratch"
+
+C's ruling is replaced by the stick-to-bottom pattern (the map's addendum 2, items 1–5):
+1. **Following is a position with a threshold and hysteresis**, never an exact row. A wider band keeps it stuck, and a narrower band re-sticks it. State both numbers in rows, and which source they come from. `readHand`'s exact test (:1296) goes.
+2. **It releases only on a move up, away from the bottom** (wheel or scrollbar). A return within the threshold, from either direction, re-sticks it. A wheel-down at rest must never latch (the map's addendum 1).
+3. **A jump-to-bottom sign shows while the pane is not following.** Clicking it returns to the band and re-sticks. Its style goes in `consonance/ui/app.css`.
+4. **A key returns.** So does a plain click in the pane: mouse down and up, with no selection made. A drag that selects text while the user reads back does not jump, so that selection keeps working.
+5. Keep `settleBand` after each write as the follow hook, gated on rule 1, not on a latched flag.
+
+The tests, red first and then green. The first one is the one that has never existed:
+- (0) **the pane follows the chat:** output grows past a screen, and the view stays at the band;
+- (1) at rest with band k ≥ 2, scroll down 1 row, then write: it follows;
+- (2) wheel up, then back to within the threshold: it follows;
+- (3) scrollbar drag released near the bottom: it follows;
+- (4) truly scrolled back, then a write: it stays, and the sign shows;
+- (5) a plain click on a pane that is not following: it is back at the input;
+- (6) a selecting drag while scrolled back: it stays;
+- (7) the sign's click: it is back, and the sign is hidden.
+
+Allow, widened: `consonance/ui/app.css` is added. The graph is re-registered (graph_L389.json). E's node is unchanged.
