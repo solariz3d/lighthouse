@@ -73,3 +73,13 @@ Checked by the librarian:
   - 4a, the timer stays: the keep-warm visit as built (D476 part 4) keeps seats warm and protected. Its bug comes back in scope: since going fresh at hand-back (11:17Z), fresh unspoken seats are never activated and never pinged (keep_warm_decision, main.rs:17221/17231), and the missed-window row is silent for them. Must do (test): a seat that went fresh, same pane id, idle past its threshold, is pinged and visits; its activation survives going fresh, and its idle clock starts at the fresh start.
   - 4b, the seat's own door: a visit verb on every seat's mount, called only when the seat chooses (guards as today; reply only to that seat), and one line in the shared core saying it is open. Must do (test): the verb exists on each seat's mount, and nothing in the app calls it on a timer.
 - This replaces the "Revised 07:1x" lean (keep-warm back to plain "ok"); that lean is withdrawn.
+
+## Timebox 07:2x, his words verbatim: "we have 30 mins to build it and land it all clean, should be possible if we dont rely on over testing."
+- Build cost, measured: the last rebuild took 42.86 s incremental (handback/p-l385-rebuild-Q_2026-12-16.md:30), and the build rewrites the cores beside the exe (:44). So the rebuild alone fixes item 1's staleness for every seat.
+- Sizing (the librarian's lean; the chair cuts):
+  - small, JS/text: 2 (Chrysos core line + its test; FIXED_CAP under HOOK_CAP + one test; chair trims its own carry), the 4b core line.
+  - small Rust: 4a (activation survives going fresh; idle clock from the fresh start; one unit row on keep_warm_decision).
+  - medium Rust: 4b verb (new mount verb + reuse of the visit guards). The likeliest to overrun.
+  - small Rust: the stamp names the core source + its mtime.
+  - OUT of 30 min: 3, the digest. Its cause (event_log.jsonl silent since 08-24, in ~/.claude/shell, outside the repo) is untraced, and the wake does not depend on it.
+- Test tier, per his words and memory one-check-per-change: the landing's tests are the check: the JS hooks set touched + `cargo test` once on the merged tree. No mutants, no second read layer. The proof is his own question after the restart: each fixed seat, cold, "who are you" (1 min a seat).
