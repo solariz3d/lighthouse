@@ -83,3 +83,9 @@ Checked by the librarian:
   - small Rust: the stamp names the core source + its mtime.
   - OUT of 30 min: 3, the digest. Its cause (event_log.jsonl silent since 08-24, in ~/.claude/shell, outside the repo) is untraced, and the wake does not depend on it.
 - Test tier, per his words and memory one-check-per-change: the landing's tests are the check: the JS hooks set touched + `cargo test` once on the merged tree. No mutants, no second read layer. The proof is his own question after the restart: each fixed seat, cold, "who are you" (1 min a seat).
+
+## 07:3x His "i dont mean the worktree cleanup we can save that for another day, just the other things": item 3 back IN, its cause found
+- The worktree cleanup was never in this lap; it stays out, for another day (his).
+- Item 3's cause, checked: the digest's only event writer is ~/.claude/shell/hooks/stop.js (`fs.appendFileSync(EVENT_LOG, …)`, stop.js:75). ~/.claude/settings.json registers session-end.js (:223, the digest reader/writer) but NOT stop.js; the Stop hooks registered are ready-stop.js, reply-slot.js, ask-ending.js. The 2026-08-18 backup (settings.json.bak-2026-08-18T1248) still names stop.js. So the log went silent when stop.js left settings (last event 08-24). Why it was dropped: not found.
+- Fix: register stop.js on Stop again (one settings line, machine setting). Must do (test): after one turn ends, event_log.jsonl has a new row; the next day's digest has rows. A settings change on L goes into the night's handoff under "D must apply" (memory laptop-changes-go-to-desktop).
+- Size: small, no build. In the 30 minutes.
