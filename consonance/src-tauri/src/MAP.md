@@ -122,7 +122,7 @@ the functions do. Functions marked * are `#[tauri::command]`.
 - **Tests that drive a verb** (D729). Each holds a `BoardRoom` (`BoardRoom::take`, test-only): `DirsGuard` held, `DIRS` pointed at a scratch folder, every verb's refusal window opened, so no test row reaches the live or default board. `board_room_tests::every_test_that_drives_a_verb_holds_a_board_room` pins it.
 - **The return-leg trap** (a hand-back is owed before the next ring). `marks`, `mark_rung`, `mark_owed`, `mark_stands`, `owed_refusal_text`, `handback_refusal_text`, `move_baton_cmd`.
 - **The seal gate.** `parse_seal_blocks`, `seal_gate`, `seal_gate_at`, `seal_refusal`, `seal_recovery_push`, `run_git_for_seal`.
-- **The digest gate** (a pointer's digest is computed at ring, never trusted from the text). `pointers_in`, `strip_supplied_digests`, `digest_gate`, `digest_gate_at`.
+- **The digest gate** (a pointer's digest is computed at ring, never trusted from the text; D732: from the committed blob, origin/main fetched at ring then HEAD, and the working file only when the path is in no ref and the fetch worked). `pointers_in`, `strip_supplied_digests`, `digest_gate`, `committed_blob` (`CommittedBlob`, `DIGEST_REFS`), `digest_gate_at`.
 - **The NEXT-trailer gate.** `gates_mode`, `trailer_gate` (the rule itself is `trailer.rs`).
 
 ## `sync_launch.rs`, by area

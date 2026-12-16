@@ -3621,32 +3621,112 @@ fn digest_gate(
             audit: note(&format!("call_librarian: no checkout, {p} was not hashed")),
         });
     };
-    let abs = root.join(&p);
-    let len = match std::fs::metadata(&abs) {
-        Ok(m) if m.is_file() => m.len(),
-        _ => return DigestVerdict::Refuse(digest_refusal(&p, "no readable file at that path")),
-    };
-    match git(&["hash-object", "--no-filters", &abs.to_string_lossy()]) {
-        Ok(o) if o.code == 0 && o.stdout.trim().len() == 40 && o.stdout.trim().chars().all(|c| c.is_ascii_hexdigit()) => {
-            let id = o.stdout.trim();
-            let others: Vec<String> = pointers_in(&body).into_iter().filter(|o| *o != p).collect();
-            let also = if others.is_empty() {
-                String::new()
-            } else {
-                format!("; also named, not hashed: {}", others.join(", "))
-            };
-            DigestVerdict::Deliver(DigestDeliver {
+    // D732 piece 4: the COMMITTED blob, not the shared checkout's working file. A landing pushes from its own worktree, so
+    // the working file here is missing (D731, refused) or a stale untracked copy (D729, D730: delivered with the stale
+    // digest, a false pass). The working file is hashed only when no ref has the path and the fetch proved that.
+    let (id, len, from) = match committed_blob(&p, git) {
+        CommittedBlob::At { rf, id, len } => (id, len, format!("committed at {rf}")),
+        CommittedBlob::Unfetched => {
+            return DigestVerdict::Deliver(DigestDeliver {
                 text: insert_before_trailer(
                     &clean,
-                    &format!("[{DIGEST_MARK}: git-blob {id} — {p}, {len} bytes, computed by call_librarian when the ring fired{also}]"),
+                    &marked(&format!("origin could not be fetched and no local ref has {p}, so its working file was not trusted")),
                 ),
-                audit: note(&format!("call_librarian: git-blob {id} computed at ring for {p}")),
+                audit: note(&format!("call_librarian: origin not fetched and {p} in no local ref, not hashed")),
             })
         }
-        _ => DigestVerdict::Deliver(DigestDeliver {
-            text: insert_before_trailer(&clean, &marked(&format!("git could not hash {p}"))),
-            audit: note(&format!("call_librarian: git could not hash {p}")),
-        }),
+        CommittedBlob::Unknown(why) => {
+            return DigestVerdict::Deliver(DigestDeliver {
+                text: insert_before_trailer(&clean, &marked(&format!("git could not hash {p}: {why}"))),
+                audit: note(&format!("call_librarian: git could not hash {p}: {why}")),
+            })
+        }
+        CommittedBlob::Untracked => {
+            let abs = root.join(&p);
+            let len = match std::fs::metadata(&abs) {
+                Ok(m) if m.is_file() => m.len(),
+                _ => return DigestVerdict::Refuse(digest_refusal(&p, "no readable file at that path")),
+            };
+            match git(&["hash-object", "--no-filters", &abs.to_string_lossy()]) {
+                Ok(o) if o.code == 0 && is_object_id(o.stdout.trim()) => {
+                    (o.stdout.trim().to_string(), len, "the working file, in no ref".to_string())
+                }
+                _ => {
+                    return DigestVerdict::Deliver(DigestDeliver {
+                        text: insert_before_trailer(&clean, &marked(&format!("git could not hash {p}"))),
+                        audit: note(&format!("call_librarian: git could not hash {p}")),
+                    })
+                }
+            }
+        }
+    };
+    let others: Vec<String> = pointers_in(&body).into_iter().filter(|o| *o != p).collect();
+    let also = if others.is_empty() {
+        String::new()
+    } else {
+        format!("; also named, not hashed: {}", others.join(", "))
+    };
+    DigestVerdict::Deliver(DigestDeliver {
+        text: insert_before_trailer(
+            &clean,
+            &format!("[{DIGEST_MARK}: git-blob {id} — {p}, {len} bytes, {from}, computed by call_librarian when the ring fired{also}]"),
+        ),
+        audit: note(&format!("call_librarian: git-blob {id} ({from}) computed at ring for {p}")),
+    })
+}
+
+fn is_object_id(s: &str) -> bool {
+    s.len() == 40 && s.chars().all(|c| c.is_ascii_hexdigit())
+}
+
+/// Where the ring found the pointer's blob (D732 piece 4).
+enum CommittedBlob {
+    /// In this ref: its blob id and its size in bytes.
+    At { rf: &'static str, id: String, len: u64 },
+    /// In no ref, and origin/main was just fetched (or there is no repository, so no ref to miss): the working file is all there is.
+    Untracked,
+    /// In no local ref, and origin could not be fetched: nothing proves the path untracked, so the working file is not trusted.
+    Unfetched,
+    /// git did not answer the question it was asked.
+    Unknown(String),
+}
+
+/// The refs a pointer is looked up in, in order. origin/main first, fetched at ring: a landing pushes from its own worktree,
+/// so the published blob is the newest committed one, and the shared checkout's HEAD may not have pulled it. HEAD second: a
+/// commit the shared checkout has not pushed yet (the librarian's own) is still a commit.
+const DIGEST_REFS: [&str; 2] = ["origin/main", "HEAD"];
+
+fn committed_blob(p: &str, git: &mut dyn FnMut(&[&str]) -> Result<GitOut, String>) -> CommittedBlob {
+    let fetched = matches!(git(&["fetch", "--quiet", "origin", "main"]), Ok(o) if o.code == 0);
+    for rf in DIGEST_REFS {
+        let spec = format!("{rf}:{p}");
+        let id = match git(&["rev-parse", "--verify", "--quiet", &spec]) {
+            Ok(o) if o.code == 0 && is_object_id(o.stdout.trim()) => o.stdout.trim().to_string(),
+            Ok(o) if o.code == 0 => return CommittedBlob::Unknown(format!("git rev-parse {spec} printed no object id")),
+            Ok(_) => continue, // not in this ref, or no such ref
+            Err(e) => return CommittedBlob::Unknown(format!("git could not run ({e})")),
+        };
+        match git(&["cat-file", "-t", &id]) {
+            Ok(o) if o.code == 0 && o.stdout.trim() == "blob" => {}
+            Ok(o) if o.code == 0 => return CommittedBlob::Unknown(format!("{spec} is a {}, not a file", o.stdout.trim())),
+            _ => return CommittedBlob::Unknown(format!("git could not read the type of {spec}")),
+        }
+        return match git(&["cat-file", "-s", &id]) {
+            Ok(o) if o.code == 0 => match o.stdout.trim().parse::<u64>() {
+                Ok(len) => CommittedBlob::At { rf, id, len },
+                Err(_) => CommittedBlob::Unknown(format!("git cat-file -s {spec} printed no size")),
+            },
+            _ => CommittedBlob::Unknown(format!("git could not read the size of {spec}")),
+        };
+    }
+    if fetched {
+        return CommittedBlob::Untracked;
+    }
+    // No fetch. Outside a repository there is no ref to miss; inside one, an origin that could not be fetched may hold the path.
+    match git(&["rev-parse", "--git-dir"]) {
+        Ok(o) if o.code == 0 => CommittedBlob::Unfetched,
+        Ok(_) => CommittedBlob::Untracked,
+        Err(e) => CommittedBlob::Unknown(format!("git could not run ({e})")),
     }
 }
 
@@ -3680,6 +3760,15 @@ mod digest_at_ring_tests {
 
     fn ok(stdout: &str) -> Result<GitOut, String> {
         Ok(GitOut { code: 0, stdout: stdout.to_string() })
+    }
+
+    /// A git in which the pointer is in no ref and the fetch worked, so the gate hashes the working file and `hash-object`
+    /// prints BLOB. D732: the gate asks the refs first, and a stub answering every call with BLOB no longer models a git.
+    fn untracked(a: &[&str]) -> Result<GitOut, String> {
+        match a.first().copied() {
+            Some("rev-parse") => Ok(GitOut { code: 1, stdout: String::new() }),
+            _ => ok(BLOB),
+        }
     }
 
     /// ONE ROOT PER CALL, and the counter is the whole reason it is one. Keyed on pid and the clock alone, two tests
@@ -3779,7 +3868,7 @@ mod digest_at_ring_tests {
         let mut seen: Vec<String> = Vec::new();
         let d = delivered(digest_gate(B_RING, Some(&root), &mut |a| {
             seen = a.iter().map(|s| s.to_string()).collect();
-            ok(BLOB)
+            untracked(a)
         }));
         assert!(seen.get(2).map_or(false, |p| p.ends_with("p-l060-carriers-B_2026-09-21.md")), "hashed the wrong file: {seen:?}");
         let line = d.text.lines().find(|l| l.contains(DIGEST_MARK)).unwrap_or("");
@@ -3789,7 +3878,7 @@ mod digest_at_ring_tests {
     #[test]
     fn the_other_files_a_ring_names_are_listed_as_not_hashed() {
         let root = b_checkout();
-        let d = delivered(digest_gate(B_RING, Some(&root), &mut |_| ok(BLOB)));
+        let d = delivered(digest_gate(B_RING, Some(&root), &mut untracked));
         let line = d.text.lines().find(|l| l.contains(DIGEST_MARK)).unwrap_or("");
         for other in ["exo_memory/handback/p-six-reds-B_2026-09-19.md", "exo_memory/handback/p-ask001-abstain-B_2026-09-20.md"] {
             assert!(line.contains("not hashed: ") && line.contains(other), "{other} must be named as NOT hashed: {line}");
@@ -3867,7 +3956,7 @@ mod digest_at_ring_tests {
     fn a_path_the_ring_names_twice_is_listed_once() {
         let root = fixture("exo_memory/handback/p-y-A_2026-09-21.md", "hello\n");
         let ring = "hand-back at exo_memory/handback/p-y-A_2026-09-21.md; changed dev/NOTES.md, see dev/NOTES.md §2\nNEXT: x";
-        let d = delivered(digest_gate(ring, Some(&root), &mut |_| ok(BLOB)));
+        let d = delivered(digest_gate(ring, Some(&root), &mut untracked));
         let line = d.text.lines().find(|l| l.contains(DIGEST_MARK)).unwrap_or("");
         assert_eq!(line.matches("dev/NOTES.md").count(), 1, "one path, one mention on the digest line: {line}");
     }
@@ -3875,7 +3964,7 @@ mod digest_at_ring_tests {
     #[test]
     fn a_ring_naming_one_file_says_nothing_about_others() {
         let root = fixture("exo_memory/handback/p-x-A_2026-09-20.md", "hello\n");
-        let d = delivered(digest_gate(RING, Some(&root), &mut |_| ok(BLOB)));
+        let d = delivered(digest_gate(RING, Some(&root), &mut untracked));
         assert!(!d.text.contains("not hashed"), "a single pointer must not grow a list: {}", d.text);
     }
 
@@ -3899,7 +3988,7 @@ mod digest_at_ring_tests {
     fn the_pointer_is_the_one_in_the_prose_and_the_sources_paths_are_not_listed_as_also_named() {
         let root = fixture("exo_memory/handback/p-x-A_2026-09-20.md", "hello\n");
         let ring = "hand-back at exo_memory/handback/p-x-A_2026-09-20.md\nSOURCES: /c/Users/n/lighthouse/exo_memory/loop/plan_x.md · C:\\Users\\n\\other.md\nNEXT: librarian x";
-        let d = delivered(digest_gate(ring, Some(&root), &mut |_| ok(BLOB)));
+        let d = delivered(digest_gate(ring, Some(&root), &mut untracked));
         let line = d.text.lines().find(|l| l.contains(DIGEST_MARK)).unwrap_or("");
         assert!(line.contains("exo_memory/handback/p-x-A_2026-09-20.md"), "the digest line must name the prose pointer: {line}");
         assert!(!line.contains("plan_x.md") && !line.contains("not hashed"), "a SOURCES path was listed as named: {line}");
@@ -3911,7 +4000,7 @@ mod digest_at_ring_tests {
         let ring = "hand-back at exo_memory/handback/p-x-A_2026-09-20.md\nSOURCES: exo_memory/handback/p-y-B_2026-09-30.md\nNEXT: librarian x";
         assert_eq!(pointer_in(&without_sources(ring)).as_deref(), Some("exo_memory/handback/p-x-A_2026-09-20.md"));
         assert_eq!(pointer_in(ring).as_deref(), Some("exo_memory/handback/p-y-B_2026-09-30.md"), "control: without the slot taken out the newer date wins, which is the bug");
-        let d = delivered(digest_gate(ring, Some(&root), &mut |_| ok(BLOB)));
+        let d = delivered(digest_gate(ring, Some(&root), &mut untracked));
         assert!(d.text.contains("exo_memory/handback/p-x-A_2026-09-20.md, 6 bytes"), "wrong file hashed: {}", d.text);
     }
 
@@ -3958,7 +4047,7 @@ mod digest_at_ring_tests {
         let mut seen: Vec<String> = Vec::new();
         let d = delivered(digest_gate(RING, Some(&root), &mut |a| {
             seen = a.iter().map(|s| s.to_string()).collect();
-            ok(BLOB)
+            untracked(a)
         }));
         assert_eq!(seen.get(0).map(String::as_str), Some("hash-object"), "args: {seen:?}");
         assert_eq!(seen.get(1).map(String::as_str), Some("--no-filters"), "args: {seen:?}");
@@ -3974,7 +4063,7 @@ mod digest_at_ring_tests {
     #[test]
     fn the_digest_line_leaves_the_next_trailer_last() {
         let root = fixture("exo_memory/handback/p-x-A_2026-09-20.md", "hello\n");
-        let d = delivered(digest_gate(RING, Some(&root), &mut |_| ok(BLOB)));
+        let d = delivered(digest_gate(RING, Some(&root), &mut untracked));
         let last = d.text.lines().rev().find(|l| !l.trim().is_empty()).unwrap_or("");
         assert!(last.starts_with("NEXT:"), "the trailer must stay last: {last:?}");
     }
@@ -3984,7 +4073,7 @@ mod digest_at_ring_tests {
     #[test]
     fn a_pointer_with_no_readable_file_is_refused_with_the_path_in_it() {
         let root = fixture("exo_memory/handback/other.md", "x\n");
-        let m = refused(digest_gate(RING, Some(&root), &mut |_| ok(BLOB)));
+        let m = refused(digest_gate(RING, Some(&root), &mut untracked));
         assert!(m.contains("exo_memory/handback/p-x-A_2026-09-20.md"), "the refusal must name the path: {m}");
         assert!(m.contains("NOT delivered"), "the pane must be told the hand-back did not go: {m}");
     }
@@ -4106,6 +4195,178 @@ mod digest_at_ring_tests {
         let d = delivered(digest_gate_at(RING, Some(&root)));
         // `git hash-object` of "hello\n" is this id in every git repository on earth.
         assert!(d.text.contains(&format!("git-blob {BLOB}")), "real git did not return the known id: {}", d.text);
+    }
+}
+
+/// THE DIGEST HASHES THE COMMITTED BLOB (D732 piece 4). A landing pushes from its own worktree, so the shared checkout the
+/// ring runs in has either no copy of the hand-back or a stale one: the first was refused (D731), the second was delivered
+/// with the stale copy's digest (D729, D730), a false pass. Every case here builds real repositories (a bare `origin`, the
+/// "shared" checkout the ring hashes in, and a "scratch" clone that commits and pushes the way a landing does) and runs the
+/// gate with the real git runner. Needs `git` on PATH.
+#[cfg(test)]
+mod digest_committed_tests {
+    use super::*;
+    use std::path::{Path, PathBuf};
+    use std::process::Command;
+
+    const P: &str = "exo_memory/handback/p-x-A_2026-09-20.md";
+    const RING: &str = "Hand-back at exo_memory/handback/p-x-A_2026-09-20.md.\nNEXT: librarian collate when both are in";
+    const PUSHED: &str = "the hand-back as the landing committed and pushed it\n";
+    const STALE: &str = "an older copy left untracked in the shared checkout\n";
+
+    static N: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+    fn git(dir: &Path, args: &[&str]) -> String {
+        let o = Command::new("git").arg("-C").arg(dir).args(args).output().expect("git on PATH");
+        assert!(o.status.success(), "fixture git {args:?} failed: {}", String::from_utf8_lossy(&o.stderr));
+        String::from_utf8_lossy(&o.stdout).trim().to_string()
+    }
+
+    fn blob_of(body: &str) -> String {
+        let dir = crate::test_scratch::root();
+        std::fs::create_dir_all(&dir).unwrap();
+        let o = Command::new("git").args(["hash-object", "--no-filters", "--stdin"]).current_dir(&dir)
+            .stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::piped()).spawn().expect("git on PATH");
+        use std::io::Write;
+        o.stdin.as_ref().unwrap().write_all(body.as_bytes()).unwrap();
+        String::from_utf8_lossy(&o.wait_with_output().unwrap().stdout).trim().to_string()
+    }
+
+    struct Fx {
+        _hold: crate::test_scratch::Scratch,
+        shared: PathBuf,
+        scratch: PathBuf,
+    }
+
+    fn clone_into(origin: &Path, dir: &Path) {
+        let o = Command::new("git").args(["clone", "--quiet"]).arg(origin).arg(dir).output().expect("git on PATH");
+        assert!(o.status.success(), "fixture clone failed: {}", String::from_utf8_lossy(&o.stderr));
+        for (k, v) in [("user.email", "fixture@digest.gate"), ("user.name", "fixture"), ("core.autocrlf", "false")] {
+            git(dir, &["config", k, v]);
+        }
+    }
+
+    fn write(root: &Path, rel: &str, body: &str) {
+        let p = root.join(rel);
+        std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+        std::fs::write(p, body).unwrap();
+    }
+
+    fn commit(root: &Path, rel: &str, body: &str) {
+        write(root, rel, body);
+        git(root, &["add", "--", rel]);
+        git(root, &["commit", "--quiet", "-m", "fixture", "--", rel]);
+    }
+
+    impl Fx {
+        /// origin with one seed commit; `shared` and `scratch` both cloned from it, so neither has the hand-back yet.
+        fn new() -> Fx {
+            let n = N.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            let base = crate::test_scratch::root().join(format!("digest-committed-{}-{}-{n}", std::process::id(), now_ms()));
+            let (origin, seed, shared, scratch) = (base.join("origin.git"), base.join("seed"), base.join("shared"), base.join("scratch"));
+            std::fs::create_dir_all(&origin).unwrap();
+            git(&origin, &["init", "--quiet", "--bare", "-b", "main"]);
+            std::fs::create_dir_all(&seed).unwrap();
+            git(&seed, &["init", "--quiet", "-b", "main"]);
+            for (k, v) in [("user.email", "fixture@digest.gate"), ("user.name", "fixture"), ("core.autocrlf", "false")] {
+                git(&seed, &["config", k, v]);
+            }
+            commit(&seed, "README.md", "fixture repository\n");
+            git(&seed, &["remote", "add", "origin", &origin.to_string_lossy()]);
+            git(&seed, &["push", "--quiet", "origin", "main"]);
+            clone_into(&origin, &shared);
+            clone_into(&origin, &scratch);
+            Fx { _hold: crate::test_scratch::Scratch::owning(base), shared, scratch }
+        }
+        /// The landing: commit the hand-back in the scratch clone and push it. The shared checkout does not pull.
+        fn land(&self, body: &str) {
+            commit(&self.scratch, P, body);
+            git(&self.scratch, &["push", "--quiet", "origin", "main"]);
+        }
+        fn line(&self) -> String {
+            let d = match digest_gate_at(RING, Some(&self.shared)) {
+                DigestVerdict::Deliver(d) => d,
+                DigestVerdict::Refuse(m) => panic!("refused, expected delivery: {m}"),
+            };
+            d.text.lines().find(|l| l.contains(DIGEST_MARK)).unwrap_or("").to_string()
+        }
+    }
+
+    #[test]
+    fn a_pointer_whose_file_exists_only_in_a_pushed_commit_is_hashed_not_refused() {
+        let fx = Fx::new();
+        fx.land(PUSHED);
+        assert!(!fx.shared.join(P).exists(), "control: the shared checkout has no copy");
+        let line = fx.line();
+        assert!(line.contains(&format!("git-blob {} — {P},", blob_of(PUSHED))), "the pushed blob must be the digest: {line}");
+        assert!(line.contains("origin/main"), "the line must say which ref was hashed: {line}");
+    }
+
+    #[test]
+    fn a_stale_untracked_copy_in_the_checkout_does_not_change_the_digest() {
+        let fx = Fx::new();
+        fx.land(PUSHED);
+        write(&fx.shared, P, STALE);
+        let line = fx.line();
+        assert!(!line.contains(&blob_of(STALE)), "the stale working copy was hashed (the D729 false pass): {line}");
+        assert!(line.contains(&format!("git-blob {} — {P},", blob_of(PUSHED))), "the pushed blob must be the digest: {line}");
+    }
+
+    #[test]
+    fn the_size_on_the_line_is_the_committed_blob_s_not_the_working_copy_s() {
+        let fx = Fx::new();
+        fx.land(PUSHED);
+        write(&fx.shared, P, STALE);
+        let line = fx.line();
+        assert!(line.contains(&format!("{} bytes", PUSHED.len())), "the committed size must be named: {line}");
+    }
+
+    #[test]
+    fn a_newer_pushed_blob_wins_over_an_older_one_in_the_checkout_s_head() {
+        let fx = Fx::new();
+        fx.land(STALE);
+        git(&fx.shared, &["pull", "--quiet", "--ff-only", "origin", "main"]);
+        fx.land(PUSHED);
+        let line = fx.line();
+        assert!(line.contains(&format!("git-blob {} —", blob_of(PUSHED))), "origin/main, fetched at ring, must win over HEAD: {line}");
+    }
+
+    #[test]
+    fn a_commit_only_in_the_checkout_s_head_is_hashed_over_its_working_copy() {
+        let fx = Fx::new();
+        commit(&fx.shared, P, PUSHED);
+        write(&fx.shared, P, STALE);
+        let line = fx.line();
+        assert!(line.contains(&format!("git-blob {} —", blob_of(PUSHED))), "an unpushed local commit is still a commit: {line}");
+        assert!(line.contains("HEAD"), "the line must say HEAD was hashed: {line}");
+    }
+
+    #[test]
+    fn a_path_untracked_everywhere_is_hashed_from_the_working_file_and_says_so() {
+        let fx = Fx::new();
+        write(&fx.shared, P, STALE);
+        let line = fx.line();
+        assert!(line.contains(&format!("git-blob {} —", blob_of(STALE))), "the fallback must still hash the file: {line}");
+        assert!(line.contains("working file"), "the line must say it is the working file, untracked: {line}");
+    }
+
+    #[test]
+    fn a_path_in_no_ref_and_no_file_is_still_refused() {
+        let fx = Fx::new();
+        match digest_gate_at(RING, Some(&fx.shared)) {
+            DigestVerdict::Refuse(m) => assert!(m.contains(P), "the refusal names the path: {m}"),
+            DigestVerdict::Deliver(d) => panic!("delivered with nothing to hash: {}", d.text),
+        }
+    }
+
+    #[test]
+    fn when_the_fetch_fails_a_path_in_no_ref_is_not_hashed_from_the_working_file() {
+        let fx = Fx::new();
+        git(&fx.shared, &["remote", "set-url", "origin", &fx.shared.join("no-such-origin.git").to_string_lossy()]);
+        write(&fx.shared, P, STALE);
+        let line = fx.line();
+        assert!(!line.contains(&blob_of(STALE)), "an unfetched origin cannot prove the path untracked: {line}");
+        assert!(line.contains(&format!("NO {DIGEST_MARK}")), "the absence must be visible: {line}");
     }
 }
 
