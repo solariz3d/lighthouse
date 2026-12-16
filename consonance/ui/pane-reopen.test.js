@@ -456,6 +456,17 @@ t('a scrollbar drag let go near the bottom: the next output is followed', () => 
   assert.ok(atInput(s), where(s));
 });
 
+t('a scrollbar drag let go 5 rows above the input, inside the wider margin: the next output is followed', () => {
+  const s = followPane();
+  s.app.pressPane(s.p, true);                  // pressed on the scrollbar while following
+  s.b.viewportY -= 5;                          // dragged up 5 rows: inside the stay margin, past the re-stick margin
+  s.app.readHand(s.p);
+  s.app.releasePane(s.p, false);
+  s.flush();
+  output(s, 3);
+  assert.ok(atInput(s), where(s));
+});
+
 t('truly scrolled back, output does not move the view, and the way back shows', () => {
   const s = followPane();
   wheel(s, -7);
