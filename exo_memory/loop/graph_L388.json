@@ -1,6 +1,6 @@
 {
-  "lap": "L387",
-  "base": {"C:/Consonance/lighthouse": "11ae70e119bdb62879d75e455844fc371d193b4d"},
+  "lap": "L388",
+  "base": {"C:/Consonance/lighthouse": "98c1da397072f40f543c1b17a2be2094442aa9be"},
   "nodes": [
     {"id": "tips", "pane": "O", "packet": "exo_memory/loop/orders_l387_builder_recognition_2026-12-16.md", "handback": "exo_memory/handback/p-l387-tips-O_2026-12-16.md", "allow": [], "tests": []},
     {"id": "letters", "pane": "A", "packet": "exo_memory/loop/orders_l387_builder_recognition_2026-12-16.md", "handback": "exo_memory/handback/p-l387-letters-A_2026-12-16.md", "allow": [], "tests": []},
