@@ -1,0 +1,15 @@
+# red-first run (stubs + bases() mutation): cargo test --bin consonance graph
+test graph::tests::a_packet_says_to_hand_on_the_absolute_path_where_the_pane_wrote_it ... FAILED
+test graph::tests::the_handed_on_paths_are_read_from_this_registrations_green_rows_only ... FAILED
+test graph::tests::the_rings_name_each_hand_back_where_its_pane_handed_it_on ... FAILED
+test graph_gates::graph_gates_tests::map_scope_and_tests_are_red_without_a_base_line_naming_the_graphs_commit ... FAILED
+test graph_gates::graph_gates_tests::one_base_line_at_another_commit_is_red_even_beside_one_at_the_graphs ... FAILED
+test graph::tests::a_hand_ons_green_rows_carry_the_path_the_pane_handed_on ... FAILED
+thread 'graph::tests::a_packet_says_to_hand_on_the_absolute_path_where_the_pane_wrote_it' (12392) panicked at src\graph.rs:1636:13:
+thread 'graph::tests::the_handed_on_paths_are_read_from_this_registrations_green_rows_only' (25564) panicked at src\graph.rs:1588:9:
+thread 'graph::tests::the_rings_name_each_hand_back_where_its_pane_handed_it_on' (24860) panicked at src\graph.rs:1601:9:
+thread 'graph_gates::graph_gates_tests::map_scope_and_tests_are_red_without_a_base_line_naming_the_graphs_commit' (10064) panicked at src\graph_gates.rs:517:13:
+thread 'graph_gates::graph_gates_tests::one_base_line_at_another_commit_is_red_even_beside_one_at_the_graphs' (18812) panicked at src\graph_gates.rs:545:13:
+thread 'graph::tests::a_hand_ons_green_rows_carry_the_path_the_pane_handed_on' (22540) panicked at src\graph.rs:1624:9:
+test result: FAILED. 127 passed; 6 failed; 0 ignored; 0 measured; 1648 filtered out; finished in 1.76s
+exit 101

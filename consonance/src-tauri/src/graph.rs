@@ -138,6 +138,8 @@ pub struct Prepared {
     /// the from-node's id
     pub from: String,
     pub ready: Ready,
+    /// the path the pane handed on, as it gave it (D727: carried by its green rows)
+    pub handback: String,
 }
 
 /// Step 1, before the reply: which registered graph names this pane's node by this hand-back, and what the node does next.
@@ -205,7 +207,7 @@ pub fn prepare(
         Some(i) => Ready::NoEdge { why: format!("the edge from {from} goes to {:?}, which is not a node", graph.edges[*i].to) },
         None => Ready::Edges { edges: out },
     };
-    Ok(Prepared { reg, graph, from, ready })
+    Ok(Prepared { reg, graph, from, ready, handback: handback.trim().to_string() })
 }
 
 /// The gate runner's context (the seam): the graph, the edge, the from-node and its hand-back path.
@@ -300,19 +302,19 @@ pub fn label(lap: &str, from: &str, to: &str) -> String {
 
 /// What the next pane receives. The packet path is made absolute against the repository so the pane's map reader finds it.
 pub fn packet_message(lap: &str, from: &Node, to: &Node, root: Option<&Path>) -> String {
-    join_packet_message(lap, from, &[from], to, root)
+    join_packet_message(lap, from, &[from], to, root, &BTreeMap::new())
 }
 
 /// L378: a JOIN's packet, delivered by the in-edge that went green last (`by`, its label), carries every in-edge's hand-back.
-pub fn join_packet_message(lap: &str, by: &Node, froms: &[&Node], to: &Node, root: Option<&Path>) -> String {
+pub fn join_packet_message(lap: &str, by: &Node, froms: &[&Node], to: &Node, root: Option<&Path>, given: &BTreeMap<String, String>) -> String {
     let abs = |p: &str| match root {
         Some(r) if !Path::new(p).is_absolute() => r.join(p).display().to_string(),
         _ => p.to_string(),
     };
-    let backs: Vec<String> = froms.iter().map(|n| abs(&n.handback)).collect();
+    let backs: Vec<String> = froms.iter().map(|n| where_back(n, given, root)).collect();
     let steps = if backs.len() > 1 { "steps" } else { "step" };
     format!(
-        "{} Your packet: {}. The {steps} before yours handed back {}. When you finish, write your hand-back to {} and call hand_on with that path.",
+        "{} Your packet: {}. The {steps} before yours handed back {}. When you finish, write your hand-back to {} and call hand_on with its absolute path where you wrote it (a worktree's file reaches the room's checkout only at the land).",
         label(lap, &by.id, &to.id),
         abs(&to.packet),
         backs.join(", "),
@@ -353,18 +355,14 @@ pub fn end_label(lap: &str) -> String {
 
 /// What Harmonia, the lander, receives once every sink is green: every node's hand-back in the graph's order (absolute against the
 /// repository, forward slashes, so a reader finds the name after `handback/`), the graph's base, and a NEXT line.
-pub fn end_message(lap: &str, g: &Graph, root: Option<&Path>) -> String {
-    let abs = |p: &str| match root {
-        Some(r) if !Path::new(p).is_absolute() => r.join(p).display().to_string().replace('\\', "/"),
-        _ => p.replace('\\', "/"),
-    };
+pub fn end_message(lap: &str, g: &Graph, root: Option<&Path>, given: &BTreeMap<String, String>) -> String {
     let mut s = format!(
-        "{} Lap {lap}'s graph is green at every sink ({}): it is yours to land. Every node's hand-back, in the graph's order:",
+        "{} Lap {lap}'s graph is green at every sink ({}): it is yours to land. Every node's hand-back, in the graph's order, where its pane handed it on (one in a worktree is on that pane's branch until you land it):",
         end_label(lap),
         sinks(g).join(", ")
     );
     for n in &g.nodes {
-        s.push_str(&format!("\n  {} (pane {}): {}", n.id, n.pane.trim().to_ascii_uppercase(), abs(&n.handback)));
+        s.push_str(&format!("\n  {} (pane {}): {}", n.id, n.pane.trim().to_ascii_uppercase(), where_back(n, given, root)));
     }
     for (repo, sha) in &g.base {
         s.push_str(&format!("\nBASE: {repo} {sha}"));
@@ -392,6 +390,59 @@ pub fn end_outcome(reply: &str) -> EndRing {
         EndRing::Queued
     } else {
         EndRing::Delivered
+    }
+}
+
+/// D727 (pane E), Harmonia's D726 §1: the path a pane handed on, as a ring may carry it: forward slashes, never empty, never a path
+/// into the private folder (mcp.rs `points_into_private`; such a node is named by the graph's own path instead).
+fn carried(handback: &str) -> Option<String> {
+    let h = handback.trim().replace('\\', "/");
+    (!h.is_empty() && !crate::mcp::points_into_private(&h)).then_some(h)
+}
+
+/// A green row that carries the path its pane handed on (`handback`), so a ring made later, by another pane's hand_on (a join's
+/// packet, the end ring), names the file where it is before the land: in that pane's worktree, on its branch.
+pub fn carrying(mut row: serde_json::Value, handback: &str) -> serde_json::Value {
+    if let Some(h) = carried(handback) {
+        row["handback"] = serde_json::json!(h);
+    }
+    row
+}
+
+/// The path each node's pane handed on under this registration: node id → path, from the green `graph-edge` rows of this lap and
+/// digest that carry one (the last row wins). The join marker (`from` harmonia) and rows written before rows carried it are not read.
+pub fn handed_back(ledger: &str, lap: &str, digest: &str) -> BTreeMap<String, String> {
+    let mut out = BTreeMap::new();
+    for v in ledger.lines().filter_map(|l| serde_json::from_str::<serde_json::Value>(l).ok()) {
+        let s = |k: &str| v.get(k).and_then(|x| x.as_str());
+        let green = s("chain") == Some("graph-edge") && s("lap") == Some(lap) && s("digest") == Some(digest) && v.get("ok").and_then(|x| x.as_bool()) == Some(true);
+        if let (true, Some(from), Some(h)) = (green, s("from"), s("handback").and_then(carried)) {
+            if from != END_ROW_TO {
+                out.insert(from.to_string(), h);
+            }
+        }
+    }
+    out
+}
+
+/// What a ring made now knows of where each hand-back is: the ledger's paths (read now, so a join's or the end ring's reader sees
+/// every in-edge's row) and this hand_on's own path, whose row may not be written yet. An unreadable ledger is not a failed delivery:
+/// its nodes are named by the graph's path, as before rows carried theirs.
+fn handed_back_now(ledger: &Path, lap: &str, p: &Prepared) -> BTreeMap<String, String> {
+    let mut given = handed_back(&std::fs::read_to_string(ledger).unwrap_or_default(), lap, &p.reg.digest);
+    if let Some(h) = carried(&p.handback) {
+        given.insert(p.from.clone(), h);
+    }
+    given
+}
+
+/// Where a ring names a node's hand-back: the path its pane handed on (`given`), else the graph's repo-relative path against the
+/// room's checkout (where it is after the land). Forward slashes, so a reader finds the name after `handback/`.
+fn where_back(n: &Node, given: &BTreeMap<String, String>, root: Option<&Path>) -> String {
+    let p = given.get(&n.id).map(String::as_str).unwrap_or(&n.handback);
+    match root {
+        Some(r) if !Path::new(p).is_absolute() => r.join(p).display().to_string().replace('\\', "/"),
+        _ => p.replace('\\', "/"),
     }
 }
 
@@ -517,7 +568,7 @@ pub fn root_packet_message(lap: &str, to: &Node, root: Option<&Path>) -> String 
         _ => to.packet.clone(),
     };
     format!(
-        "{} Your packet: {packet}. Yours is a first step of this lap's graph. When you finish, write your hand-back to {} and call hand_on with that path.",
+        "{} Your packet: {packet}. Yours is a first step of this lap's graph. When you finish, write your hand-back to {} and call hand_on with its absolute path where you wrote it (a worktree's file reaches the room's checkout only at the land).",
         label(lap, "", &to.id),
         to.handback
     )
@@ -582,12 +633,12 @@ pub(crate) fn fan_out(ledger: &Path, p: &Prepared, at: &dyn Fn() -> u64, deliver
     for e in out_edges(p) {
         let ins = in_edges(&p.graph, &e.to);
         let done = if ins.len() > 1 {
-            let own = edge_row(lap, &p.from, Some(&e.to), &e.gates, true, at(), &p.reg.digest);
+            let own = carrying(edge_row(lap, &p.from, Some(&e.to), &e.gates, true, at(), &p.reg.digest), &p.handback);
             join_once(ledger, lap, &p.reg.digest, &ins, &e.to, &own, &mut || deliver(&e, &ins))
         } else {
             match deliver(&e, std::slice::from_ref(&p.from)) {
                 Ok(how) => {
-                    let _ = append_row(ledger, &edge_row(lap, &p.from, Some(&e.to), &e.gates, true, at(), &p.reg.digest));
+                    let _ = append_row(ledger, &carrying(edge_row(lap, &p.from, Some(&e.to), &e.gates, true, at(), &p.reg.digest), &p.handback));
                     Joined::Fired(Ok(how))
                 }
                 Err(why) => Joined::Fired(Err(why)),
@@ -647,7 +698,12 @@ pub(crate) fn hand_on_exec(app: &tauri::AppHandle, from: Option<&str>, handback:
         }
     };
     if !resolve(handback).is_file() {
-        let out = format!("refused: {handback} is not a file — write your hand-back first, then hand it on");
+        let hint = if Path::new(handback).is_absolute() {
+            ""
+        } else {
+            " (a repo-relative path is read in the room's checkout, which has a worktree's hand-back only after the land: hand on the absolute path where you wrote it)"
+        };
+        let out = format!("refused: {handback} is not a file — write your hand-back first, then hand it on{hint}");
         crate::chair_audit(app, format!("hand_on {letter} REFUSED — {out}"));
         return out;
     }
@@ -835,11 +891,14 @@ fn finish(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, ro
 fn land_sink(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, root: Option<&Path>) {
     let lap = p.reg.lap.as_str();
     let e = land_edge(&p.graph, &p.from);
-    let text = end_message(lap, &p.graph, root);
+    let mut text = String::new();
     let own = edge_row(lap, &p.from, Some(END_ROW_TO), &e.gates, true, now_ms(), &p.reg.digest);
+    let own = carrying(own, &p.handback);
     let ledger = crate::data_dir().join("lap.jsonl");
     let mut how: Option<EndRing> = None;
     let joined = join_once(&ledger, lap, &p.reg.digest, &sinks(&p.graph), END_ROW_TO, &own, &mut || {
+        // D727: written here, under the join's lock, where every sink's row (and the path it carries) is on the ledger.
+        text = end_message(lap, &p.graph, root, &handed_back_now(&ledger, lap, p));
         let reply = crate::pane_call_librarian_exec(app, Some(letter), &text);
         let h = end_outcome(&reply);
         how = Some(h.clone());
@@ -887,7 +946,8 @@ fn deliver(app: &tauri::AppHandle, lap: &str, p: &Prepared, e: &Edge, froms: &[S
     if backs.len() != froms.len() {
         return Err("an in-edge's from-node vanished".to_string());
     }
-    deliver_to_pane(app, lap, &p.from, to, &join_packet_message(lap, from, &backs, to, root))
+    let given = handed_back_now(&crate::data_dir().join("lap.jsonl"), lap, p);
+    deliver_to_pane(app, lap, &p.from, to, &join_packet_message(lap, from, &backs, to, root, &given))
 }
 
 /// THE DOORS (L383, O: split out of `deliver`, unchanged, so a ROOT's packet goes through the very doors an edge's does): the pane by
@@ -1553,11 +1613,81 @@ mod tests {
     #[test]
     fn a_join_s_packet_carries_every_in_edge_s_hand_back() {
         let g = parse_graph(FAN).unwrap();
-        let m = join_packet_message("D901", &g.nodes[2], &[&g.nodes[1], &g.nodes[2]], &g.nodes[3], None);
+        let m = join_packet_message("D901", &g.nodes[2], &[&g.nodes[1], &g.nodes[2]], &g.nodes[3], None, &BTreeMap::new());
         assert!(m.starts_with("[graph:D901 n3→n4] "), "labelled by the in-edge that went green last: {m}");
         assert!(m.contains("The steps before yours handed back handback/h2.md, handback/h3.md."), "{m}");
         let one = packet_message("D901", &g.nodes[0], &g.nodes[1], None);
         assert!(one.contains("The step before yours handed back handback/h1.md."), "one in-edge reads as before: {one}");
+    }
+
+    /// D727 (pane E): the path each pane handed on is read back only from this registration's green rows (lap, digest, ok), the
+    /// last one winning; a red row, another lap or digest, the join marker and a row written before rows carried it are not read.
+    #[test]
+    fn the_handed_on_paths_are_read_from_this_registrations_green_rows_only() {
+        let row = |lap: &str, from: &str, ok: bool, d: &str, hb: &str| carrying(edge_row(lap, from, Some("n4"), &[], ok, 1, d), hb).to_string();
+        let ledger = [
+            row("D901", "n2", true, "d1", "C:\\s\\o\\wt\\handback\\h2.md"),
+            row("D901", "n3", true, "d0", "C:/old/handback/h3.md"),
+            row("D901", "n3", false, "d1", "C:/red/handback/h3.md"),
+            row("D999", "n3", true, "d1", "C:/other/handback/h3.md"),
+            edge_row("D901", "n5", Some(END_ROW_TO), &[], true, 1, "d1").to_string(),
+            join_marker_row("D901", "n4", &ids(&["n2", "n3"]), 1, "d1").to_string(),
+            row("D901", "n2", true, "d1", "C:/s/o/wt2/handback/h2.md"),
+        ]
+        .join("\n");
+        let got = handed_back(&ledger, "D901", "d1");
+        assert_eq!(got.into_iter().collect::<Vec<_>>(), vec![("n2".to_string(), "C:/s/o/wt2/handback/h2.md".to_string())]);
+        assert!(handed_back("", "D901", "d1").is_empty() && handed_back("not json\n{}", "D901", "d1").is_empty());
+        assert_eq!(carrying(edge_row("D901", "n2", None, &[], true, 1, "d1"), "  ").get("handback"), None, "an empty path is not carried");
+        let private = carrying(edge_row("D901", "n2", None, &[], true, 1, "d1"), "C:\\x\\consonance\\private\\handback\\h2.md");
+        assert_eq!(private.get("handback"), None, "a path into the private folder is never carried into a ring");
+    }
+
+    /// D727 (pane E), Harmonia's D726 §1: before the land a hand-back is only where its pane wrote it. A join's packet and the end
+    /// ring name the path the pane handed on when the ledger has it, and the room's checkout path only when it does not.
+    #[test]
+    fn the_rings_name_each_hand_back_where_its_pane_handed_it_on() {
+        let g = parse_graph(FAN).unwrap();
+        let given: BTreeMap<String, String> = [("n2".to_string(), "C:/s/o/wt/handback/h2.md".to_string())].into_iter().collect();
+        let root = Some(Path::new("C:\\repo"));
+        let m = join_packet_message("D901", &g.nodes[2], &[&g.nodes[1], &g.nodes[2]], &g.nodes[3], root, &given);
+        assert!(m.contains("handed back C:/s/o/wt/handback/h2.md, C:/repo/handback/h3.md."), "{m}");
+        assert!(!m.contains("C:/repo/handback/h2.md"), "not the room's path, where it is not yet: {m}");
+        let e = end_message("D901", &g, root, &given);
+        assert!(e.contains("n2 (pane O): C:/s/o/wt/handback/h2.md") && e.contains("n3 (pane C): C:/repo/handback/h3.md"), "{e}");
+        assert!(crate::retire::is_handback_ring(&e), "still a hand-back by the cut's rule: {e}");
+        let none = end_message("D901", &g, root, &BTreeMap::new());
+        assert!(none.contains("n2 (pane O): C:/repo/handback/h2.md"), "no ledger path: the room's, as before: {none}");
+    }
+
+    /// D727 (pane E): every green row a hand_on writes carries the path the pane gave, a plain edge's and a join's in-edge's alike,
+    /// so the join (fired later, by another pane) and the end ring can name it.
+    #[test]
+    fn a_hand_ons_green_rows_carry_the_path_the_pane_handed_on() {
+        let f = temp_ledger("carry");
+        let regs = [reg("D901", "d1")];
+        let p = prep(&regs, FAN, "d1", true, "E", "C:\\s\\e\\wt\\handback\\h1.md").unwrap();
+        let sent = fan_out(&f, &p, &|| 1, &mut |_, _| Ok("delivered".into()));
+        assert_eq!(sent.len(), 2);
+        let p = prep(&regs, FAN, "d1", true, "O", "C:/s/o/wt/handback/h2.md").unwrap();
+        let joined = fan_out(&f, &p, &|| 1, &mut |_, _| Ok("delivered".into()));
+        assert!(matches!(joined[0].1, Joined::Waiting(_)), "{joined:?}");
+        let got = handed_back(&std::fs::read_to_string(&f).unwrap(), "D901", "d1");
+        drop_ledger(&f);
+        assert_eq!(got.get("n1").map(String::as_str), Some("C:/s/e/wt/handback/h1.md"), "{got:?}");
+        assert_eq!(got.get("n2").map(String::as_str), Some("C:/s/o/wt/handback/h2.md"), "{got:?}");
+    }
+
+    /// D727 (pane E): A and C were refused handing on the repo-relative path from a worktree; the packets say to hand on the
+    /// absolute path where the pane wrote it.
+    #[test]
+    fn a_packet_says_to_hand_on_the_absolute_path_where_the_pane_wrote_it() {
+        let g = parse_graph(FAN).unwrap();
+        let join = join_packet_message("D901", &g.nodes[2], &[&g.nodes[1], &g.nodes[2]], &g.nodes[3], None, &BTreeMap::new());
+        let root = root_packet_message("D903", &parse_graph(R3).unwrap().nodes[1], None);
+        for m in [join, root] {
+            assert!(m.contains("and call hand_on with its absolute path where you wrote it"), "{m}");
+        }
     }
 
     fn src(f: &str) -> String {
@@ -1632,7 +1762,7 @@ mod tests {
         assert_eq!(f.matches("crate::retire_after_ring(").count(), 1, "retired once");
         let fo = body(&g, "pub(crate) fn fan_out(");
         let plain = fo.find("deliver(&e, std::slice::from_ref(&p.from))").expect("a plain edge's delivery");
-        assert!(fo[plain..].contains("append_row(ledger, &edge_row(lap, &p.from, Some(&e.to), &e.gates, true"), "a plain edge's green row after its delivery: {fo}");
+        assert!(fo[plain..].contains("append_row(ledger, &carrying(edge_row(lap, &p.from, Some(&e.to), &e.gates, true"), "a plain edge's green row after its delivery: {fo}");
         let ring = format!("hand_on {}", norm("C:\\r\\exo_memory\\handback\\h1.md"));
         assert!(crate::cut_at_handback::is_handback(&ring), "{ring}");
     }
@@ -1692,10 +1822,10 @@ mod tests {
     #[test]
     fn the_end_node_is_handed_to_harmonia_with_every_hand_back_in_graph_order() {
         let g = parse_graph(G).unwrap();
-        let m = end_message("D900", &g, Some(Path::new("C:\\repo")));
+        let m = end_message("D900", &g, Some(Path::new("C:\\repo")), &BTreeMap::new());
         assert!(m.starts_with("[graph:D900 →Harmonia] "), "{m}");
         assert!(m.contains("green at every sink (n3)"), "{m}");
-        let two = end_message("D901", &parse_graph(FAN).unwrap(), None);
+        let two = end_message("D901", &parse_graph(FAN).unwrap(), None, &BTreeMap::new());
         assert!(two.contains("green at every sink (n4, n5)") && two.contains("handback/h5.md"), "{two}");
         let at = |p: &str| m.find(p).unwrap_or_else(|| panic!("{p} is not carried: {m}"));
         let (a, b, c) = (at("C:/repo/exo_memory/handback/h1.md"), at("C:/repo/exo_memory/handback/h2.md"), at("C:/repo/exo_memory/handback/h3.md"));
