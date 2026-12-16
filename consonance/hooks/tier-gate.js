@@ -27,6 +27,8 @@
 //   date or version>` line, its review of the just-do-it and check-it diffs since the last review (COMMITTEE.md:103).
 //
 // THE LAP RULE (L306, 2026-12-06): the same packets also name their lap, and one whose lap is not in the open set is refused; see decideLap.
+// THE SPLIT RULE (D729, 2026-12-16): and they carry a SPLIT line (each idle pane's piece, or why none); see decideSplit.
+// A commit is judged in the dir it runs in: a `cd`, or PowerShell's Set-Location/Push-Location and their aliases, earlier in the command moves it.
 //
 // DENY, NOT ASK: bypass-permissions mode overrides "ask" (dispatch-gate.js, KNOWN LIMIT), and the deny carries the reason and the line.
 // FAILS OPEN, as dispatch-gate does: an unreadable payload, a file it cannot read, an Edit it cannot apply, a git error, a throw: allow. The gate
@@ -327,6 +329,38 @@ function decideLap(text, { name, set, lapLine, prior, machine, faults } = {}) {
   return refuse(`Its row is parallel, and a parallel lap carries his words (LAP.md). Add, outside any fenced block:\n  ${PARALLEL_FORM}`);
 }
 
+// ── THE SPLIT RULE (D729, 2026-12-16) ──────────────────────────────────────────────────────────────────────────────────
+// WHY. Three times (09-27, 12-06, 12-16) a lap went out to two panes while the rest sat idle; the rule lived in memory and did not fire at dispatch
+// (librarian/2026-12-16.laptop.md:111). The split is the chair's (:113), so the line is in the chair's packets, and this gate keeps it there.
+// THE RULE (decideSplit). A packet carries, anywhere outside a fenced block and not ">"-quoted, `SPLIT: <each idle pane: its piece, or why none>`,
+// with something said: an empty line or a bare placeholder (none, n/a, -, TBD, the form's own <…>) is refused. Packets written before the gate
+// are not re-judged: one whose text before this write (prior on disk, or at HEAD for a commit) had no SPLIT line is allowed. The date is not
+// read, so a new packet given an old date is judged (the lap rule's B1).
+const SPLIT_FORM = 'SPLIT: <each idle pane: its piece, or why none>';
+const SPLIT_START = /^\s*(?:[-*]\s*)?(?:\*\*)?SPLIT(?::(?:\*\*)?|(?:\*\*)?\s*:)\s*/i;
+const SPLIT_EMPTY = /^(?:[-–—?.\s]*|n\/?a|none|tbd|todo|<[^>]*>)\.?$/i;
+/** The packet's SPLIT lines outside fenced blocks: [{ said, line }]. */
+function splitLines(lines) {
+  const at = [];
+  let fence = null;
+  for (const l of lines) {
+    const f = FENCE.exec(l);
+    if (f && !fence) { fence = f[1]; continue; }
+    if (f && f[1][0] === fence[0] && f[1].length >= fence.length) { fence = null; continue; }
+    if (!fence && SPLIT_START.test(l)) at.push({ said: l.replace(SPLIT_START, '').replace(/\*\*/g, '').trim(), line: l.trim() });
+  }
+  return at;
+}
+/** The split rule. text: the packet as it would be; name: its file name; prior: its text before this write (null for a new packet). Pure. */
+function decideSplit(text, { name, prior } = {}) {
+  const refuse = (msg) => ({ decision: 'deny', reason: `split gate (D729): ${name || 'this packet'} is refused. ${msg}\nWhy: librarian/2026-12-16.laptop.md:111-113; every lap is split across the panes, and the chair's packet says how.` });
+  if (prior != null && !splitLines(String(prior).split(/\r?\n/)).length) return { decision: 'allow', why: 'written before the split gate' };
+  const at = splitLines(String(text).split(/\r?\n/));
+  if (!at.length) return refuse(`It has no SPLIT line. Add one, outside any fenced block, naming each idle pane's piece or why it has none:\n  ${SPLIT_FORM}`);
+  if (at.every((s) => SPLIT_EMPTY.test(s.said))) return refuse(`Its SPLIT line says nothing:\n  ${at[0].line}\nName each idle pane's piece, or why it has none:\n  ${SPLIT_FORM}`);
+  return { decision: 'allow' };
+}
+
 // ── the hook ───────────────────────────────────────────────────────────────────────────────────────────────────────
 
 const isPacket = (p) => { const n = String(p || '').replace(/\\/g, '/'); return /(?:^|\/)exo_memory\/loop\/packet_[^/]*\.md$/i.test(n); };
@@ -361,7 +395,8 @@ const gitOut = (cwd, args) => execFileSync('git', args, { cwd, encoding: 'utf8',
 function packetsInCommit(command, cwd) {
   const out = [];
   for (const seg of command.split(/&&|\|\||;|\r?\n/)) {
-    const cd = /^\s*cd\s+(?:"([^"]+)"|'([^']+)'|(\S+))\s*$/.exec(seg);
+    // D729: PowerShell's Set-Location (sl, chdir) and Push-Location (pushd), with or without -Path/-LiteralPath, move it as cd does (F9)
+    const cd = /^\s*(?:cd|chdir|sl|set-location|pushd|push-location)\s+(?:-(?:literal)?path\s+)?(?:"([^"]+)"|'([^']+)'|(\S+))\s*$/i.exec(seg);
     if (cd) { const d = cd[1] || cd[2] || cd[3]; cwd = path.resolve(cwd, d.replace(/^\/([a-z])\//i, '$1:/')); continue; }
     const m = /\bgit\b((?:\s+-C\s+(?:"[^"]+"|'[^']+'|\S+)|\s+-c\s+\S+)*)\s+commit\b(.*)$/.exec(seg);
     if (!m) continue;
@@ -467,6 +502,9 @@ function main() {
     const d = decide(c.text, { name: c.name });
     record({ tool, file: c.name, decision: d.decision, tier: d.tier || null, ...(d.why ? { why: d.why } : {}) });
     if (d.decision === 'deny') denials.push(d.reason);
+    const s = decideSplit(c.text, { name: c.name, prior: c.prior });   // D729
+    record({ tool, file: c.name, rule: 'split', decision: s.decision, ...(s.why ? { why: s.why } : {}) });
+    if (s.decision === 'deny') denials.push(s.reason);
     if (!lapDue(c.name) && c.prior != null) continue;   // B1: an earlier date exempts only an existing packet
     const L = lapState();
     if (L.error) { record({ tool, file: c.name, rule: 'lap', decision: 'allow-error', error: L.error }); OFF_NOTE = L.off; continue; }
@@ -481,4 +519,4 @@ function main() {
 
 if (require.main === module) { try { main(); } catch (e) { record({ decision: 'allow-error', error: String(e && e.message || e).slice(0, 160) }); process.exit(0); } }
 
-module.exports = { decide, decideLap, lapDue, parallelLine, isPacket, applyEdits, packetsInCommit, parseTier, firstHit, FORM, GATE_SINCE, TOP_LINES, LAP_SINCE, PARALLEL_FORM };
+module.exports = { decide, decideLap, decideSplit, SPLIT_FORM, lapDue, parallelLine, isPacket, applyEdits, packetsInCommit, parseTier, firstHit, FORM, GATE_SINCE, TOP_LINES, LAP_SINCE, PARALLEL_FORM };

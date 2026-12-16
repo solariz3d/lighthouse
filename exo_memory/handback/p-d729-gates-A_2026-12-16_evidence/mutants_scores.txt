@@ -1,0 +1,51 @@
+## base (8fde68fc0), copy at C:/consonance-scratch/a-d729/base
+control (unmutated copy) tier-gate.test.js                       pass 64 fail 0
+control (unmutated copy) tier-time.test.js                       pass 9 fail 0
+applied 63 / caught 63 / NOT APPLIED 0   (0 survived)
+tier exit 0
+control (unmutated copy) tier-gate.test.js + tier-gate.lap.test.js     pass 74 fail 0
+control (unmutated copy) dispatch-gate.test.js                         pass 76 fail 0
+24 A the hook does not run the lap rule                                NOT APPLIED (anchor found 0 times)
+33 A an openSet row with no id is trusted                              NOT APPLIED (anchor found 0 times)
+42 B M4 a stop is not exempt                                           NOT APPLIED (anchor found 0 times)
+46 B M8 a LAP line hides the STOP under it                             NOT APPLIED (anchor found 0 times)
+47 B M9 STOP need not be whole                                         NOT APPLIED (anchor found 0 times)
+48 B M10 stop read in any case                                         NOT APPLIED (anchor found 0 times)
+64 B HOLD is not a stop                                                NOT APPLIED (anchor found 0 times)
+65 B a lap id before the STOP hides it                                 NOT APPLIED (anchor found 0 times)
+66 B "same lap" before the STOP hides it                               NOT APPLIED (anchor found 0 times)
+80 A a fenced PARALLEL line counts (F7)                                NOT APPLIED (anchor found 0 times)
+86 B the head id is not read (F1)                                      NOT APPLIED (anchor found 0 times)
+87 B a head id needs no " (", "same lap" or ":" after it (F1)          NOT APPLIED (anchor found 0 times)
+88 B a D lap before the STOP hides it (F5)                             NOT APPLIED (anchor found 0 times)
+89 B the seat in brackets before the STOP hides it (F5)                NOT APPLIED (anchor found 0 times)
+applied 81 / caught 81 / NOT APPLIED 14   (0 survived)
+lap exit 1
+
+## fix (worktree, before commit 5b21742fa; same tree)
+===== tier-gate.mutants.js (fix)
+control (unmutated copy) tier-gate.test.js                       pass 72 fail 0
+control (unmutated copy) tier-time.test.js                       pass 9 fail 0
+applied 63 / caught 63 / NOT APPLIED 0   (0 survived)
+exit 0
+===== lap-gate.mutants.js (fix)
+control (unmutated copy) tier-gate.test.js + tier-gate.lap.test.js     pass 82 fail 0
+control (unmutated copy) dispatch-gate.test.js                         pass 76 fail 0
+24 A the hook does not run the lap rule                                NOT APPLIED (anchor found 0 times)
+33 A an openSet row with no id is trusted                              NOT APPLIED (anchor found 0 times)
+42 B M4 a stop is not exempt                                           NOT APPLIED (anchor found 0 times)
+46 B M8 a LAP line hides the STOP under it                             NOT APPLIED (anchor found 0 times)
+47 B M9 STOP need not be whole                                         NOT APPLIED (anchor found 0 times)
+48 B M10 stop read in any case                                         NOT APPLIED (anchor found 0 times)
+64 B HOLD is not a stop                                                NOT APPLIED (anchor found 0 times)
+65 B a lap id before the STOP hides it                                 NOT APPLIED (anchor found 0 times)
+66 B "same lap" before the STOP hides it                               NOT APPLIED (anchor found 0 times)
+80 A a fenced PARALLEL line counts (F7)                                NOT APPLIED (anchor found 0 times)
+86 B the head id is not read (F1)                                      NOT APPLIED (anchor found 0 times)
+87 B a head id needs no " (", "same lap" or ":" after it (F1)          NOT APPLIED (anchor found 0 times)
+88 B a D lap before the STOP hides it (F5)                             NOT APPLIED (anchor found 0 times)
+89 B the seat in brackets before the STOP hides it (F5)                NOT APPLIED (anchor found 0 times)
+applied 81 / caught 81 / NOT APPLIED 14   (0 survived)
+exit 1
+control (unmutated copy) tier-gate.test.js        pass 70 fail 2
+exit 1
