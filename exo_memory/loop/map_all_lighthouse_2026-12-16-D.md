@@ -7,7 +7,7 @@ This is the librarian's map, not the split. The chair splits each lap across the
 ## Standing facts for every lap (checked 08:5x D)
 - HEAD 09acd2690; origin/main f808edd61; local main is 6 librarian note commits ahead (push owed, the landing pane pushes). `node consonance/tools/handoff-check.js --fast`: 31 OWED, 0 STALE, 13 OK.
 - The app runs: consonance.exe pid 22796, built 14:25Z from f808edd61 (L391 in). **No restart, and no swap of the exe, until the last lap.** Any Rust build goes to a separate target dir (L used `C:\build\lighthouse-target`); the exe is swapped only in lap 6.
-- Weekly usage 94% (`C:\Consonance\data\usage-ledger.jsonl`, newest rows), resets 2026-12-18 16:00 local. Laps are in value order: if the week runs out, what is left is the least.
+- Weekly usage 94% (`C:\Consonance\data\usage-ledger.jsonl`, newest rows), resets 2026-12-18 16:00 local. HIS, 08:54 D: "dont try and be cheap work as normal, our fixes should expand our 6 percent to around 6+ hours of work". So: work at normal quality and the normal tier; no lowered tier, no skipped check, no thinner split to save usage. L's measure agrees with his figure: 0.86-1.20 weekly points an hour with the fresh line (librarian/2026-12-16.laptop.md "07:4x"), so 6 points is about 5-7 hours. The lap order stays by value.
 - Hook on D: `~/.claude/shell/sessionstart-pinned.js` sha256 29702073… (L388's is c9c1fc98…). stop.js not on Stop in `~/.claude/settings.json` (only ask-ending.js, line 80). Scrollback env in no seat's settings.local.json (main, librarian, harmonia: 0 hits).
 - On L, L384 stays `open` (LAP.md, last row): its open half is built here in lap 2. L closes its own row and owes its own rebuild + hook + restart (handoff_lighthouse_2026-12-16-L.md "L owes").
 
