@@ -1,4 +1,4 @@
-# Handoff, lighthouse, D to L, 2026-12-15 (librarian, drafted 23:2x D; final state filled at close)
+# Handoff, lighthouse, D to L, 2026-12-15 (librarian, final 23:2x D)
 
 His words, which closed D for the night:
 - 23:11: "after that work has landed, no more tonight on Desktop, handoff and push everything for the Laptop"
@@ -7,7 +7,7 @@ His words, which closed D for the night:
 The full day is in `librarian/2026-12-15.md`. This file holds only what L needs.
 
 ## Where D stands at close
-- FILL AT CLOSE: lighthouse origin/main = local main sha; t180 origin/main `b7b840924b` (D725 noclip, on top of D724's `4c023bd`).
+- lighthouse origin/main: the commit that carries this file, on top of the close commits 4106dcea5 (the 69 paths), 9aba8d7f1 and 30b9c020c (D725 closed). Check on L with `git ls-remote origin refs/heads/main` against the sha in the librarian's all-clear (`librarian/2026-12-15.md`, last line). t180 origin/main `b7b840924b` (D725 noclip, on top of D724's `4c023bd`).
 - Laps on D today: D723 setup (`handback/p-d723-dsetup-R_2026-12-15.md`), D724 the high desert built whole on the graph (landed `4c023bd`, installed, sha256 0dade048…74d4), D725 F7 noclip (landed `b7b8409`; installed, sha256 2c5e84e9…6b99, `handback/p-d725-install-R_2026-12-15.md`). No lap is open after D725, at his word.
 - D's consonance exe: built 12:57 D from `fff5ddb22` (L380, L381, L383 and the scrollback branch live). Hooks: DRIFT 0 (handoff-check).
 
@@ -49,4 +49,4 @@ D ran the test as ONE inquiry built whole (D724, the high desert), not L382's th
 ## Left on D, not in git (on purpose)
 - 31 untracked `_evidence` folders under `exo_memory/handback/` (213 files, up to 5.1 GB, pictures and renders): they stay on D.
 - `grep.exe.stackdump` in both checkouts: junk, left.
-- FILL AT CLOSE: the committed list.
+- Committed at the close: the 69 paths in `loop/close_commit_list_2026-12-15-D.txt`, as 4106dcea5 (all read back from HEAD, 0 missing). Nothing else is left uncommitted on D.
