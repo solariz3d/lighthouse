@@ -32,3 +32,6 @@ Both respawns emit `pane-exit {pane: sid, action: "reopening"}` before the kill 
 ## Absent
 - On D I have no recorded pty bytes of a seat's first paint. L's stream (`C:\consonance-scratch\a-l384-band\stream2.jsonl`) is on L only.
 - The fix reaches his screen only at a new exe, so at D731's restart under his "no restart till all is done".
+
+## Superseded, 11:5x (librarian)
+CORRECTION, mine: this map was work already done. `61a9fd414` (C, D727 scroll node, 09:36, "a seat that went fresh keeps its last reply on screen") had already found the cause from raw pty captures: every new process's first chunk is `ESC[?9001h` and then `ESC[2J`. It fixed it in term.js alone: a pane-height of blank lines under the divider, plus a hold on a new process's first chunk until pane-reopened (3 s fallback). It was not in my wake HEAD e86af9ada. I checked O's D727 branch and not C's. It landed with D727 (1d2a208ce). His 10:57 report came from the running exe f808edd61, which does not contain it. D727b landed C's two real-xterm cases (told / not told) only; O refused the emit (handback/p-d727b-land-R §5).
