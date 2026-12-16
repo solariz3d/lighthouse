@@ -467,22 +467,32 @@ function attachPane(id, label, cwd, role, container, kept) {
   host.addEventListener('mousedown', (e) => {
     const p = panes.get(id);
     // a press on the scrollbar is the user moving the view; anywhere else, a view the user did not leave up comes back
-    if (p && e.target && e.target.classList && e.target.classList.contains('xterm-viewport')) p.onBar = true;
-    else if (p && !p.byHand) settleBand(p, true);
+    if (p) pressPane(p, !!(e.target && e.target.classList && e.target.classList.contains('xterm-viewport')));
     term.focus();
   });
-  host.addEventListener('mouseup', () => { const p = panes.get(id); if (p && p.onBar) { p.onBar = false; setTimeout(() => readHand(p), 0); } });
+  host.addEventListener('mouseup', () => { const p = panes.get(id); if (p) releasePane(p, term.hasSelection()); });
   // capture: these run before xterm's own handlers, which stop a page scroll's keydown from reaching the host
   host.addEventListener('wheel', (e) => {
     const p = panes.get(id);
-    if (!p) return;
-    if (e.deltaY < 0) p.byHand = true;   // up: the user is reading back; nothing moves the view until they return
-    else setTimeout(() => readHand(p), 0);
+    if (p) wheelPane(p, e.deltaY);
   }, { passive: true, capture: true });
   host.addEventListener('keydown', (e) => {
     const p = panes.get(id);
-    if (p && e.shiftKey && (e.key === 'PageUp' || e.key === 'PageDown')) setTimeout(() => readHand(p), 0);
+    if (p && e.shiftKey && (e.key === 'PageUp' || e.key === 'PageDown')) p.handAt = Date.now();
   }, true);
+  // added after xterm's own scroll listener (registered at open), so the view's row is synced when readHand reads it
+  const viewport = host.querySelector('.xterm-viewport');
+  if (viewport) viewport.addEventListener('scroll', () => { const p = panes.get(id); if (p) readHand(p); }, { passive: true });
+  // the way back, shown while the pane is not following its chat (setHand)
+  const jump = document.createElement('button');
+  jump.type = 'button';
+  jump.className = 'pjump';
+  jump.title = 'not following the chat: back to the input';
+  jump.textContent = '↓';
+  jump.addEventListener('mousedown', (e) => e.stopPropagation());
+  jump.addEventListener('mouseup', (e) => e.stopPropagation());
+  jump.addEventListener('click', () => { const p = panes.get(id); if (p) backToInput(p); term.focus(); });
+  host.appendChild(jump);
   if (term.textarea) term.textarea.addEventListener('focus', () => { const p = panes.get(id); if (p && !p.byHand) settleBand(p, true); });
   term.onKey(() => { const p = panes.get(id); if (p) backToInput(p); });
   term.onData((d) => inv('pty_write', { pane: id, data: d }));
@@ -1125,7 +1135,7 @@ function resetForReopen(p, resume) {
   const kept = resume ? '' : keptScreen(p.term);
   p.term.reset();
   p.band = 0;
-  p.byHand = false;
+  setHand(p, false);
   p.term.write(BAND_FLOOR);
   // The reset alone left a fresh start on a blank pane, and the user could not see where the seat had been. The session
   // before this gap goes back above a divider, dimmed, as plain text, before the new process writes. It is on screen
@@ -1240,8 +1250,9 @@ function onPaneReopened(payload) {
 // scrollback; when the block shrinks, the shorter repaint leaves blank rows under the input, and no terminal pulls rows
 // back out of the scrollback. So after each write the VIEW is moved up by those blank rows (`p.band`), never the
 // buffer: the pty's next absolute repaint still lands where it would have.
-// - The view is left alone while the user has scrolled up to read (`p.byHand`); a key, a paste, or scrolling back to the
-//   bottom ends that. Focus, a click, or the next output brings back a view the user did not move.
+// - The view is left alone while the pane is not following (`p.byHand`, read from the view's place: see STAY_ROWS);
+//   a key, a paste, a plain click, the way-back sign, or a view back near the input ends that. Focus, a click, or the
+//   next output brings back a view the user did not move.
 // - A band that grows (content shrank) is applied only after BAND_SETTLE_MS without output, because a repaint passes
 //   through tall blank states mid-flight; one that shrinks (content grew) is applied at once, so nothing is hidden
 //   under the pane's edge.
@@ -1273,6 +1284,7 @@ function placeView(p, k) {
   const move = (buf.baseY - k) - buf.viewportY;
   if (move) p.term.scrollLines(move);
   p.band = k;
+  p.lastY = buf.viewportY;
 }
 
 // `quiet`: no output is pending (the settle timer fired, or the user came back to the pane), so a growing band is applied now.
@@ -1280,7 +1292,13 @@ function settleBand(p, quiet) {
   clearTimeout(p.bandTimer);
   p.bandTimer = null;
   const buf = p.term.buffer && p.term.buffer.active;
-  if (!buf || buf.type !== 'normal' || p.byHand) return;
+  if (!buf || buf.type !== 'normal') return;
+  // a wheel turned up whose scroll xterm has not landed yet: moving the view now would overwrite the user's scroll
+  if (recent(p.upAt)) { p.bandTimer = setTimeout(() => settleBand(p, quiet), BAND_SETTLE_MS); return; }
+  if (p.byHand) {
+    if (rowsUp(p) > RESTICK_ROWS) return;
+    setHand(p, false);
+  }
   const k = bandRows(screenRows(p.term), buf.cursorY, buf.baseY);
   const band = p.band || 0;
   if (quiet || k <= band) { placeView(p, k); return; }
@@ -1288,19 +1306,73 @@ function settleBand(p, quiet) {
   p.bandTimer = setTimeout(() => settleBand(p, true), BAND_SETTLE_MS);
 }
 
-// After the user moved the view (wheel, scrollbar, Shift+PageUp/Down): left up is theirs; back at the bottom is the input.
+// Following the chat (stick to bottom). Whether a pane follows is read from where its view is, with two margins so it
+// does not fight the user's hand:
+// - a wheel turned up stops following at once; any other move by the user (scrollbar, Shift+PageUp) stops it only when
+//   the view lands more than STAY_ROWS above the input. Output, a resize, or the band's own moves never stop it.
+// - a pane that is not following follows again once its view is within RESTICK_ROWS of the input, from either
+//   direction, read at each scroll and at each output.
+// The margins are a chat view's 160px to stay and 24px to resume, in rows at this pane's font (14px × 1.25 = 17.5px).
+const STAY_ROWS = 9;
+const RESTICK_ROWS = 1;
+const HAND_MS = 250;   // a scroll this soon after the user's wheel, press or key is the user's: xterm lands it a frame later
+
+const recent = (t) => !!t && Date.now() - t < HAND_MS;
+
+// Rows the view sits above the input's place (the band row); below zero is down in the blank band.
+function rowsUp(p) {
+  const buf = p.term.buffer.active;
+  return buf.baseY - buf.viewportY - (p.band || 0);
+}
+
+// Not following shows the way back (the pane's .pjump sign).
+function setHand(p, on) {
+  p.byHand = on;
+  if (p.el) p.el.classList[on ? 'add' : 'remove']('unfollowed');
+}
+
+// Every scroll of the pane's viewport, once xterm has synced the view's row: where did the view land?
 function readHand(p) {
   const buf = p.term.buffer && p.term.buffer.active;
   if (!buf) return;
-  const off = buf.baseY - buf.viewportY;
-  p.byHand = off !== 0 && off !== (p.band || 0);
-  if (!p.byHand) settleBand(p, true);
+  const y = buf.viewportY;
+  const movedUp = p.lastY !== undefined && y < p.lastY;
+  p.lastY = y;
+  p.upAt = 0;
+  const up = rowsUp(p);
+  if (p.byHand) {
+    if (up > RESTICK_ROWS) return;
+    setHand(p, false);
+    if (!p.onBar) settleBand(p, true);   // never moved under a scrollbar drag; its let-go settles it
+    return;
+  }
+  if (movedUp && up > STAY_ROWS && (p.onBar || recent(p.handAt))) { setHand(p, true); return; }
+  if (up < 0 && !p.onBar) settleBand(p, true);   // down into the blank band: back to the input
 }
 
-// A key or a paste: the user is at the input, so the view goes back to it.
+// A key, a paste, a plain click, or the way-back sign: the user is at the input, so the view goes back to it.
 function backToInput(p) {
-  p.byHand = false;
+  p.upAt = 0;
+  setHand(p, false);
   settleBand(p, true);
+}
+
+function wheelPane(p, deltaY) {
+  p.handAt = Date.now();
+  if (deltaY < 0) { p.upAt = p.handAt; setHand(p, true); }   // up: the user is reading back, from this tick
+}
+
+// Mouse down: on the scrollbar it starts the user's drag; elsewhere a view the user did not leave up comes back.
+function pressPane(p, onBar) {
+  if (onBar) { p.onBar = true; p.handAt = Date.now(); }
+  else if (!p.byHand) settleBand(p, true);
+}
+
+// Mouse up: a drag on the scrollbar ends where it was let go; a click that selected nothing goes back to the input,
+// and one that selected text leaves the view where it is, so the selection stays.
+function releasePane(p, selected) {
+  if (p.onBar) { p.onBar = false; p.handAt = Date.now(); readHand(p); return; }
+  if (!selected) backToInput(p);
 }
 
 function renderResonance(r) {

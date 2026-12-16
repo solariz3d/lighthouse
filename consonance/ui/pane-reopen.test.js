@@ -64,7 +64,7 @@ function load(pane, id, { reopenFails = false, resume, duringReopen, later } = {
   const src = region('function fitPane(', 'function fitAll(') + '\n' + region('function markDead(', 'function renderResonance(');
   // eslint-disable-next-line no-new-func
   const fns = new Function('panes', 'inv', 'setStatus', 'setSeatWake', 'setTimeout', 'document',
-    src + '\nreturn { reopenPane, onPaneExit, onPaneReopened, fitPane, paneOutput, bandRows, settleBand, backToInput, readHand };')(
+    src + '\nreturn { reopenPane, onPaneExit, onPaneReopened, fitPane, paneOutput, bandRows, settleBand, backToInput, readHand, wheelPane, pressPane, releasePane };')(
     panes, inv, () => {}, (role, state) => wakes.push(state), later ? (f) => later.push(f) : (f) => f(), document);
   app = { ...fns, log, wakes };
   return app;
@@ -391,6 +391,120 @@ t('scrolling back down to the bottom by hand returns the view to the input, not 
   app.readHand(pane.p);
   assert.strictEqual(pane.p.byHand, false, 'the user is still read as scrolled up');
   assert.strictEqual(lastShown(b, 10), lastContent(b), 'the blank band shows after scrolling down');
+});
+
+// Following the chat (stick to bottom). Following is a position: a pane that follows stays following unless the user
+// moves the view up past a margin; one that does not comes back when the view lands near the input again, from either
+// direction. While it does not follow, a sign shows the way back. Each step below is the real order of events: the
+// user's input event, the view moving, the viewport's scroll event, then any timers.
+function followPane() {
+  const pane = makePane('main');
+  const b = bandTerm(pane, { lastText: 5, cursorY: 4 });     // a band of 4 blank rows under the input
+  const timers = [];
+  const app = load(pane, 'M', { later: timers });
+  const s = { pane, b, app, p: pane.p, flush: () => { while (timers.length) timers.shift()(); } };
+  app.paneOutput(pane.p, 'first');
+  s.flush();
+  return s;
+}
+function wheel(s, rows) {                      // rows < 0: up
+  s.app.wheelPane(s.p, rows < 0 ? -100 : 100);
+  s.b.viewportY += rows;
+  s.app.readHand(s.p);
+  s.flush();
+}
+function output(s, rows) {                     // the chat grows by `rows`; xterm leaves a view that is off the bottom where it is
+  s.b.baseY += rows;
+  s.app.paneOutput(s.p, 'more');
+  s.flush();
+}
+const atInput = (s) => lastShown(s.b, 10) === lastContent(s.b);
+const where = (s) => `view ends at ${lastShown(s.b, 10)}, input at ${lastContent(s.b)}`;
+
+t('the pane follows the chat: output that grows past a screen keeps the input on the pane\'s last row', () => {
+  const s = followPane();
+  for (let i = 0; i < 5; i++) {
+    output(s, 12);
+    assert.ok(atInput(s), `write ${i + 1}: ${where(s)}`);
+  }
+});
+
+t('at rest, a scroll down of one row and then output: the view still follows', () => {
+  const s = followPane();
+  wheel(s, 1);                                 // into the blank band: the habit of scrolling to the bottom while a reply streams
+  output(s, 3);
+  assert.ok(atInput(s), where(s));
+});
+
+t('a wheel up, then back to within a row of the input: the next output is followed', () => {
+  const s = followPane();
+  wheel(s, -6);
+  wheel(s, 5);
+  output(s, 3);
+  assert.ok(atInput(s), where(s));
+});
+
+t('a scrollbar drag let go near the bottom: the next output is followed', () => {
+  const s = followPane();
+  wheel(s, -8);
+  s.app.pressPane(s.p, true);                  // pressed on the scrollbar
+  s.b.viewportY += 7;                          // dragged to one row above the input
+  s.app.readHand(s.p);
+  s.app.releasePane(s.p, false);
+  s.flush();
+  output(s, 3);
+  assert.ok(atInput(s), where(s));
+});
+
+t('truly scrolled back, output does not move the view, and the way back shows', () => {
+  const s = followPane();
+  wheel(s, -7);
+  const held = s.b.viewportY;
+  output(s, 3);
+  assert.strictEqual(s.b.viewportY, held, 'the view was yanked while the user was reading back');
+  assert.ok(s.pane.classes.has('unfollowed'), 'no sign shows that the pane has stopped following');
+});
+
+t('a plain click on a pane that is not following brings the input back', () => {
+  const s = followPane();
+  wheel(s, -7);
+  s.app.pressPane(s.p, false);
+  s.app.releasePane(s.p, false);               // no selection made
+  s.flush();
+  assert.ok(atInput(s), where(s));
+});
+
+t('a drag that selects text while scrolled back leaves the view where it is', () => {
+  const s = followPane();
+  wheel(s, -7);
+  const held = s.b.viewportY;
+  s.app.pressPane(s.p, false);
+  s.app.releasePane(s.p, true);                // a selection was made
+  s.flush();
+  assert.strictEqual(s.b.viewportY, held, 'the view jumped away from the text being selected');
+});
+
+t('the way-back sign takes the view to the input and hides itself', () => {
+  const s = followPane();
+  wheel(s, -7);
+  assert.ok(s.pane.classes.has('unfollowed'), 'no sign showed');
+  s.app.backToInput(s.p);                      // the sign's click
+  s.flush();
+  assert.ok(atInput(s), where(s));
+  assert.ok(!s.pane.classes.has('unfollowed'), 'the sign still shows at the input');
+});
+
+t('output that lands between a wheel up and its scroll does not undo the scroll', () => {
+  const s = followPane();
+  s.app.wheelPane(s.p, -100);                  // the wheel event; xterm moves the view a frame later
+  s.b.baseY += 1;                             // one row: still within the margin that would re-stick it
+  s.app.paneOutput(s.p, 'mid');
+  s.b.viewportY -= 6;                          // the scroll lands
+  s.app.readHand(s.p);
+  s.flush();
+  const held = s.b.viewportY;
+  output(s, 3);
+  assert.strictEqual(s.b.viewportY, held, 'a write in between cancelled the scroll up');
 });
 
 t('a session shorter than the pane still has its input at the bottom: every new session is written over a blank floor', () => {
