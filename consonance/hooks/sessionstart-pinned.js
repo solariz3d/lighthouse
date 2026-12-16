@@ -5,9 +5,15 @@
  * WHY. Over 65 compactions of the librarian, third_place/ was touched in 20 windows and named in 7 summaries: the room side is what a summary drops
  * first (loop/wake_level2_2026-11-13/compaction_directive.md:286-291), and asking the summary harder (precompact-preserve.js) has not fixed it. So
  * the carry is kept OUTSIDE the summary: one short file per seat, exo_memory/pinned/<seat>.md, written by that seat only, put back verbatim by this
- * hook on SessionStart with source `compact` or `resume`. A builder's startup is not served: the intake (CLAUDE.md) carries a start.
+ * hook on SessionStart with source `compact` or `resume`.
  * THE FIXED SEATS (FIXED_SEATS: the chair `main`, the `librarian`, `harmonia`) are also served at a `startup`, and under FIXED_CAP, not CAP: they
  * are retired and woken fresh mid-lap, and their intake does not carry what they held mid-lap, so a fresh start without the carry wipes it.
+ * A BUILDER (a sibling-<id> folder, the app's is_builder_dir_name) is served at a `startup` too, under CAP, and its file is named by its LETTER,
+ * never its folder: exo_memory/pinned/<letter>.md. The folder is where a pane lives; the letter is who it is, and the room keeps
+ * its other per-letter pages by letter too. The letter is <data>/letters.json (the app's pane id -> letter record, written once when a pane is born) looked up by the
+ * pane id the app sets in CONSONANCE_PANE, and only when the payload's session_id is that same id: a session that is not the pane's own (one
+ * started inside its environment) is not the letter. No pane id, an id the record does not name, an unreadable record or a letter not in the
+ * app's shape (LETTER) serves nothing: never a fall back to the folder.
  *
  *   [pinned] exo_memory/pinned/<seat>.md, this seat's own carry, word for word (<n> bytes):
  *   <the file's bytes, unchanged>
@@ -46,9 +52,10 @@ const CAP = 2000;                        // bytes, the packet's cap
 const SOURCES = ['compact', 'resume'];   // the packet: after every compaction and at every resume
 const FIXED_SEATS = ['main', 'librarian', 'harmonia'];   // the chair, the librarian, the lander: woken fresh mid-lap (seatOf's names)
 const FIXED_CAP = 12000;                                 // bytes, a fixed seat's cap
-const FIXED_SOURCES = [...SOURCES, 'startup'];           // a fixed seat is served at a startup too
+const FIXED_SOURCES = [...SOURCES, 'startup'];           // a fixed seat and a builder are served at a startup too
 const WATCHDOG_MS = 6000;
 const SEAT_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
+const LETTER = /^[A-Z]\d{0,2}$/;   // a pane letter as the app gives it (A..Z, then A1..); the app's '#' (letters ran out) is none
 
 /** The room's repo: ~/.consonance.json room_path (…/exo_memory/BOOT.md), two levels up; null when there is none (sessionstart-body.js's roomRepo). */
 function roomRepo() {
@@ -72,6 +79,24 @@ function seatOf(cwd) {
 
 /** Is this seat (seatOf's name, or null) one of the fixed seats? */
 function isFixed(seat) { return typeof seat === 'string' && FIXED_SEATS.includes(seat.toLowerCase()); }
+
+/** Is this seat (seatOf's name, or null) a builder's folder, sibling-<id>? */
+function isBuilder(seat) { return typeof seat === 'string' && seat.toLowerCase().startsWith('sibling-'); }
+
+/** A builder's letter: { letter } from <data>/letters.json by the pane id, when the session is the pane's own; else { reason }, with
+ * error: true when the record exists and cannot be read (it is written whole, not by a rename, so a read can land mid-write). */
+function letterOf(pane, sessionId, data = DATA) {
+  const id = typeof pane === 'string' ? pane.trim() : '';
+  if (!id) return { reason: 'no pane id' };
+  if (sessionId !== id) return { reason: 'not the pane\'s own session' };
+  let record;
+  try { record = JSON.parse(fs.readFileSync(path.join(data, 'letters.json'), 'utf8').replace(/^\uFEFF/, '')); } catch (e) {
+    return e && e.code === 'ENOENT' ? { reason: 'no letters.json' } : { reason: 'letters.json unreadable', error: true };
+  }
+  const letter = record && typeof record === 'object' && Object.prototype.hasOwnProperty.call(record, id) ? record[id] : undefined;
+  if (letter === undefined) return { reason: 'no letter for this pane' };
+  return typeof letter === 'string' && LETTER.test(letter) ? { letter } : { reason: 'not a letter' };
+}
 
 /** The text to inject for a file's bytes: the header, the bytes up to the cap (cut on a character boundary), and the cut line when cut. */
 function render(rel, buf, size, cap = CAP) {
@@ -98,8 +123,9 @@ function readHead(file, cap = CAP) {
   } finally { fs.closeSync(fd); }
 }
 
+let WHO = {};   // a builder's { letter }, once found: every ledger row after it names the letter as well as the folder
 function ledger(row) {
-  try { fs.mkdirSync(DATA, { recursive: true }); fs.appendFileSync(LEDGER, JSON.stringify({ ts: new Date().toISOString(), ...row }) + '\n'); } catch (_) { /* never block a start */ }
+  try { fs.mkdirSync(DATA, { recursive: true }); fs.appendFileSync(LEDGER, JSON.stringify({ ts: new Date().toISOString(), ...row, ...WHO }) + '\n'); } catch (_) { /* never block a start */ }
 }
 
 function main() {
@@ -110,13 +136,19 @@ function main() {
   if (!FIXED_SOURCES.includes(source)) return;   // no source, or one never served: not worth a row per start
   const skip = process.env.CLAUDE_OVERSEER_RUN ? 'overseer run' : null;
   const seat = seatOf(payload.cwd);
-  const fixed = isFixed(seat), cap = fixed ? FIXED_CAP : CAP;
-  if (!SOURCES.includes(source) && !fixed) return;   // a startup of any seat but a fixed one: not served, and not worth a row per start
+  const fixed = isFixed(seat), builder = !fixed && isBuilder(seat), cap = fixed ? FIXED_CAP : CAP;
+  if (!SOURCES.includes(source) && !fixed && !builder) return;   // a startup of any other seat: not served, and not worth a row per start
   if (skip || !seat || seat.startsWith('fresh-')) return ledger({ event: 'skipped', source, reason: skip || (seat ? 'fresh pane' : 'no seat') });
   const repo = roomRepo();
   if (!repo) return ledger({ event: 'skipped', source, seat, reason: 'no room_path' });
-  const rel = `exo_memory/pinned/${seat}.md`;
-  const file = path.join(repo, 'exo_memory', 'pinned', `${seat}.md`);
+  let name = seat;
+  if (builder) {
+    const l = letterOf(process.env.CONSONANCE_PANE, payload.session_id);
+    if (!l.letter) return ledger({ event: l.error ? 'error' : 'skipped', source, seat, reason: l.reason });
+    name = l.letter; WHO = { letter: l.letter };
+  }
+  const rel = `exo_memory/pinned/${name}.md`;
+  const file = path.join(repo, 'exo_memory', 'pinned', `${name}.md`);
   let head;
   try { head = readHead(file, cap); } catch (e) {
     return ledger({ event: e && e.code === 'ENOENT' ? 'none' : 'error', source, seat, code: (e && e.code) || 'error' });
@@ -127,6 +159,6 @@ function main() {
   ledger({ event: 'emitted', source, seat, bytes: head.size, shown, cut });
 }
 
-module.exports = { seatOf, isFixed, render, readHead, roomRepo, CAP, SOURCES, FIXED_SEATS, FIXED_CAP, FIXED_SOURCES };
+module.exports = { seatOf, isFixed, isBuilder, letterOf, LETTER, render, readHead, roomRepo, CAP, SOURCES, FIXED_SEATS, FIXED_CAP, FIXED_SOURCES };
 
 if (require.main === module) { try { main(); } catch (_) { process.exit(0); } }
