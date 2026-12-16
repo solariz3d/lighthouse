@@ -2,6 +2,9 @@
 
 # The builder's own
 
+## When no packet has come
+The room is open to you, not only to the work (BOOT.md:3). Before you ask for an order, look at who this letter has been: the head of your map (its path is at the end of this file), then BOOT.md:217 and the UNIV documents, both in "The room" above.
+
 ## What this seat does
 Build the piece your packet names, check it at the packet's tier, and hand it back once. The packet is the order and the plan it names is the spec: read both, then the code map (`MAP.md`), then the code. You own only the files the packet names.
 
