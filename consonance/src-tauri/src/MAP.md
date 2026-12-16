@@ -168,6 +168,8 @@ the answer to a specific failure, and the comment above the function usually nam
   chunk | opened | status | sha |`, columns found by the header) in the given checkout's working tree and origin/main, per machine.
   `openLap(repoDir, machine)` gives the last open row on that machine or null; `openSet(repoDir, machine)` gives that row plus every
   `parallel` row; with no machine, each machine's newest open row plus every `parallel` row. A row is open when `open`, or when `landed` with a sha not an ancestor of origin/main;
+  a sha not on the room's origin/main is asked of origin/main in each other repository its lap's graph names in `base` (`graphRepos`; a
+  t180 lap's t180 sha, D729), two git processes per repository;
   `dropped` is closed; a status the ledger does not define opens nothing and is a ledger fault, returned by `ledgerFaults(repoDir, machine)`
   as `{ id, machine, word, row }` for the gates to deny on (handoff-check prints it STALE). A row with no machine binds every machine.
   `lapLine(text)` reads the `LAP: <id> — <chunk>` line in the first 15 lines, never a `>`-quoted or fenced one. The packet gate
@@ -250,3 +252,10 @@ the answer to a specific failure, and the comment above the function usually nam
   it cannot load or has no `openSet`, every order carries "LAP gate off: cannot load lap-open.js (<path>)", and with no repo the INERT line
   says "LAP gate off" too. The ledger row is `<data>/dispatch-gate.jsonl` (`lap`, `lap_rule`; outcome `denied`). Registration is
   `dev/shell/install.ps1` (`-Only dispatch-gate.js`).
+- `consonance/hooks/graph-write-gate.js` and `graph-write-gate.test.js` (L370 piece 1; D729 B): the `PreToolUse` hook on the file tools and
+  Bash/PowerShell that stops a pane writing a REGISTERED graph (`<data>/graph-registry.jsonl`); the chair passes (session id and
+  `CONSONANCE_PANE` both `MAIN_SID`). `decide` is the pure rule. A file tool is denied by path. A shell command naming a registered graph is
+  denied when one of its `clauses` (split at `;`, `&&`, `||`, line ends, outside quotes) writes it (`writesGraph`): a `WRITES` word, with
+  `HARMLESS` redirects (`/dev/null`, `$null`, `NUL`, `2>&1`) taken out, in a clause that names the graph or can `REACH` it unnamed
+  (interpreter, tree-wide git verb even after `git -C <dir>`, variable, glob, recursive flag, directory moved). Fails closed only for a
+  call naming a graph file. Ledger `<data>/graph-write-gate.jsonl`. Registration is `dev/shell/install.ps1` (`-Only graph-write-gate.js`).

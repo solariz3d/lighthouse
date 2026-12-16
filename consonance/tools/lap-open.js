@@ -21,6 +21,9 @@
 // closed. `parallel` is not the open lap; it joins the open set beside it (his words on a packet's PARALLEL: line). A status the ledger does
 // not define opens nothing and joins no set: it is a ledger fault, which ledgerFaults returns so the gates can deny on it (F10, ruled 05:5x;
 // read as open before, a misspelt `paralel` let a second lap through and shut the real one).
+// ANOTHER REPOSITORY (D729): a lap based in another repository (a t180 lap) lands there, so its sha is asked of origin/main in each
+// repository its graph names ("base" in exo_memory/loop/graph_<id>.json) once repoDir's origin/main does not have it. A lap with no graph is
+// read against repoDir alone, as before (until D729 the chair wrote a room commit in such a row's sha column: LAP.md D724, D725).
 // "Newer" is the later row in the table: the opened column is the librarian's words ("04:2x L"), not a time to sort by.
 // MACHINE (ruled 05:0x, his to overrule): one lap open at a time per machine. A machine passed in keeps the rows on that machine (letters
 // compared without case) and the rows that name none (blank or `-`), which bind every machine. No machine passed in reads every row; there
@@ -78,11 +81,37 @@ function onOrigin(repoDir, shas) {
   return new Set([...full].filter(([, id]) => !notOn.has(id)).map(([s]) => s));
 }
 
+/** The repositories other than repoDir that the lap's graph is based in: the keys of "base" in exo_memory/loop/graph_<id>.json (the lap id
+ *  matched without case: graph_l382.json is L382's), resolved from repoDir. [] when the lap has no graph, the graph cannot be read or it
+ *  has no base: the row is then read against repoDir alone, as before. `names` is the loop folder's listing, read once by the caller. */
+function graphRepos(repoDir, id, names) {
+  const file = names.find((n) => n.toLowerCase() === `graph_${id}.json`.toLowerCase());
+  if (!file) return [];
+  let base;
+  try { base = JSON.parse(fs.readFileSync(path.join(repoDir, path.dirname(LAP_PATH), file), 'utf8').replace(/^﻿/, '')).base; } catch (_) { return []; }
+  if (!base || typeof base !== 'object') return [];
+  const self = path.resolve(repoDir).toLowerCase();
+  return Object.keys(base).map((k) => path.resolve(repoDir, k)).filter((k) => k.toLowerCase() !== self);
+}
+
 /** The rows of `rows` that read open: status `open`, or `landed` at a sha that is not on origin/main (a `parallel` row is not counted here:
  *  it joins the open set beside the open lap, see openSet). `dropped`, `parallel` and a word the ledger does not define (a fault:
- *  ledgerFaults) are not open. Every landed row is asked about together. */
+ *  ledgerFaults) are not open. Every landed row is asked about together. A landed sha that is not on repoDir's origin/main is asked again of
+ *  origin/main in each other repository the lap's graph is based in (a t180 lap lands on t180's main, D729): the rows for one repository
+ *  together, so each such repository costs two more git processes however many rows name it. */
 function isOpen(rows, repoDir) {
-  const on = onOrigin(repoDir, rows.filter((r) => r.status === 'landed').map((r) => r.sha));
+  const landed = rows.filter((r) => r.status === 'landed');
+  const on = onOrigin(repoDir, landed.map((r) => r.sha));
+  const off = landed.filter((r) => SHA.test(r.sha) && !on.has(r.sha));
+  if (off.length) {
+    let names = [];
+    try { names = fs.readdirSync(path.join(repoDir, path.dirname(LAP_PATH))); } catch (_) { /* no loop folder: no graphs */ }
+    const based = off.map((r) => [r, graphRepos(repoDir, r.id, names)]);
+    const ask = new Map();   // repository -> the shas its rows name
+    for (const [r, repos] of based) for (const repo of repos) ask.set(repo, [...(ask.get(repo) || []), r.sha]);
+    const there = new Map([...ask].map(([repo, shas]) => [repo, onOrigin(repo, shas)]));
+    for (const [r, repos] of based) if (repos.some((repo) => there.get(repo).has(r.sha))) on.add(r.sha);
+  }
   return rows.filter((r) => r.status === 'open' || (r.status === 'landed' && !on.has(r.sha)));
 }
 

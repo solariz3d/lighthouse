@@ -19,14 +19,15 @@ function sh(cwd, args) {
   return r.stdout.trim();
 }
 /** A work clone of a bare origin with main pushed; returns { work, onMain, localOnly }. localOnly is on local main and was never pushed,
- *  as a landing is between its commit and its push. */
-function room() {
+ *  as a landing is between its commit and its push. `name` is the first commit's text: two rooms made in the same second with the same
+ *  name share their first commit's sha. */
+function room(name = 'room') {
   const dir = mkdtemp('lap-open-');
   sh(dir, ['init', '-q', '--bare', '-b', 'main', 'origin.git']);
   sh(dir, ['clone', '-q', 'origin.git', 'work']);
   const work = path.join(dir, 'work');
   sh(work, ['checkout', '-q', '-b', 'main']);
-  fs.writeFileSync(path.join(work, 'README.md'), 'room\n');
+  fs.writeFileSync(path.join(work, 'README.md'), `${name}\n`);
   sh(work, ['add', '-A']); sh(work, ['commit', '-q', '-m', 'first']);
   sh(work, ['push', '-q', 'origin', 'main']);
   const onMain = sh(work, ['rev-parse', 'HEAD']);
@@ -254,4 +255,93 @@ test('GUARD L378: a ledger with no landed row asks git nothing', () => {
   const r = gitStarts(() => openLap(work, 'L'));
   assert.deepStrictEqual(r.out, { id: 'L306', chunk: 'the LAP gate', opened: '2026-12-06 04:2x L' });
   assert.strictEqual(r.n, 0);
+});
+
+// ---- a lap landed in another repository (D729 item 6) -------------------------------------------------------------------------------------
+// A t180 lap lands on t180's main, so its landing sha is never on the room's origin/main and the row read open for ever; the chair wrote a
+// room commit in the sha column instead (LAP.md D724, D725). The lap's graph names the repositories it is based in (graph_<id>.json "base"),
+// so a landed sha that is not on the room's origin/main is asked of each of those repositories' origin/main.
+/** Write the lap's graph into the room, its base naming `repos` (each at a placeholder sha; only the paths are read). */
+function graph(work, id, repos, name = `graph_${id}.json`) {
+  const p = path.join(work, 'exo_memory', 'loop', name);
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, JSON.stringify({ lap: id, base: Object.fromEntries(repos.map((r) => [r.replace(/\\/g, '/'), '0'.repeat(40)])), nodes: [] }, null, 1));
+}
+
+test('a landed row whose sha is on origin/main of the repository its graph is based in is not open', () => {
+  const lh = room(), t180 = room('t180');
+  ledger(lh.work, [['D724', 'D', 'the high desert', '2026-12-15 13:4x D', `landed ${t180.onMain.slice(0, 7)} (t180 main)`, t180.onMain.slice(0, 9)]]);
+  graph(lh.work, 'D724', [t180.work]);
+  assert.strictEqual(openLap(lh.work, 'D'), null);
+  assert.deepStrictEqual(openSet(lh.work, 'D'), []);
+});
+
+test('the graph file is found whatever the case of its lap id, a base path is read from the room, and a sha after the status word is read', () => {
+  const lh = room(), t180 = room('t180');
+  ledger(lh.work, [['L382', 'L', 'the first T-180 graph lap', '2026-12-15 05:5x L', `landed ${t180.onMain.slice(0, 9)} (t180 main)`, '-']]);
+  graph(lh.work, 'L382', [path.relative(lh.work, t180.work)], 'graph_l382.json');
+  const was = process.cwd();
+  process.chdir(path.join(lh.work, 'exo_memory', 'loop'));   // a cwd at another depth: the path is the room's, not the cwd's
+  try { assert.strictEqual(openLap(lh.work, 'L'), null); } finally { process.chdir(was); }
+});
+
+test('GUARD: a landed sha its graph\'s repository has not pushed to its origin/main is still open', () => {
+  const lh = room(), t180 = room('t180');
+  ledger(lh.work, [['D724', 'D', 'the high desert', '2026-12-15 13:4x D', 'landed', t180.localOnly.slice(0, 9)]]);
+  graph(lh.work, 'D724', [lh.work, t180.work]);
+  assert.strictEqual(openLap(lh.work, 'D').id, 'D724');
+});
+
+test('GUARD: another repository\'s sha with no graph, an unreadable graph or a graph whose base is missing reads open, as before', () => {
+  const lh = room(), t180 = room('t180');
+  ledger(lh.work, [['D724', 'D', 'the high desert', '2026-12-15 13:4x D', 'landed', t180.onMain.slice(0, 9)]]);
+  assert.strictEqual(openLap(lh.work, 'D').id, 'D724', 'no graph');
+  const file = path.join(lh.work, 'exo_memory', 'loop', 'graph_D724.json');
+  fs.writeFileSync(file, '{"lap": "D724", "base": ');
+  assert.strictEqual(openLap(lh.work, 'D').id, 'D724', 'a torn graph');
+  fs.writeFileSync(file, JSON.stringify({ lap: 'D724' }));
+  assert.strictEqual(openLap(lh.work, 'D').id, 'D724', 'a graph with no base');
+  graph(lh.work, 'D724', [path.join(path.dirname(t180.work), 'gone')]);
+  assert.strictEqual(openLap(lh.work, 'D').id, 'D724', 'a base repository that is not on this machine');
+  fs.rmSync(file);
+  graph(lh.work, 'D725', [t180.work]);
+  assert.strictEqual(openLap(lh.work, 'D').id, 'D724', 'another lap\'s graph is not this lap\'s');
+});
+
+test('GUARD: the room\'s own landed rows still read against the room\'s origin/main beside a row from another repository', () => {
+  const lh = room(), t180 = room('t180');
+  ledger(lh.work, [['L306', 'L', 'the LAP gate', '2026-12-06 04:2x L', 'landed', lh.onMain.slice(0, 9)],
+    ['D724', 'D', 'the high desert', '2026-12-15 13:4x D', 'landed', t180.onMain.slice(0, 9)],
+    ['L307', 'L', 'the four defects', '2026-12-06 05:10 L', 'landed', lh.localOnly.slice(0, 9)]]);
+  graph(lh.work, 'D724', [t180.work]);
+  graph(lh.work, 'L307', [t180.work]);
+  assert.deepStrictEqual(openSet(lh.work).map((l) => l.id), ['L307']);
+});
+
+test('another repository\'s rows start as many git processes for four rows as for one; a row on the room\'s origin, or a graph based in the room alone, asks nothing more', () => {
+  const lh = room(), t180 = room('t180');
+  const landed = (id, sha) => [id, 'D', 'a lap', '2026-12-15 13:4x D', 'landed', sha];
+  const ids = ['D724', 'D725', 'D726', 'D727'];
+  for (const id of [...ids, 'D728']) graph(lh.work, id, [t180.work]);
+  ledger(lh.work, [landed('D724', t180.onMain.slice(0, 9))]);
+  const one = gitStarts(() => openLap(lh.work, 'D'));
+  ledger(lh.work, ids.map((id, i) => landed(id, t180.onMain.slice(0, 7 + i))));
+  const four = gitStarts(() => openLap(lh.work, 'D'));
+  assert.ok(one.n > 0, 'the counter read no git process at all, so it proves nothing');
+  assert.strictEqual(one.out, null);
+  assert.strictEqual(four.out, null);
+  assert.strictEqual(four.n, one.n, `${one.n} git processes for 1 row landed in t180, ${four.n} for 4`);
+  ledger(lh.work, [landed('D728', lh.onMain.slice(0, 9))]);
+  const withGraph = gitStarts(() => openLap(lh.work, 'D'));
+  fs.rmSync(path.join(lh.work, 'exo_memory', 'loop', 'graph_D728.json'));
+  const noGraph = gitStarts(() => openLap(lh.work, 'D'));
+  assert.strictEqual(withGraph.out, null);
+  assert.strictEqual(withGraph.n, noGraph.n, `a row on the room's origin/main: ${noGraph.n} git processes with no graph, ${withGraph.n} with one`);
+  ledger(lh.work, [landed('D724', t180.localOnly.slice(0, 9))]);
+  graph(lh.work, 'D724', [lh.work]);
+  const self = gitStarts(() => openLap(lh.work, 'D'));
+  fs.rmSync(path.join(lh.work, 'exo_memory', 'loop', 'graph_D724.json'));
+  const none = gitStarts(() => openLap(lh.work, 'D'));
+  assert.strictEqual(self.out.id, 'D724');
+  assert.strictEqual(self.n, none.n, `a graph based in the room alone: ${none.n} git processes with no graph, ${self.n} with it`);
 });

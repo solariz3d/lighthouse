@@ -1,0 +1,4 @@
+sha columns now: ["4c023bd","b7b840924b"]
+base  reader, open on D: ["D724","D725","D729"]
+fixed reader, open on D: ["D729"]
+LAP.md restored: [33mtrue[39m

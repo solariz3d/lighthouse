@@ -73,6 +73,66 @@ test('a shell read of a registered graph, and a command naming no registered gra
   assert.strictEqual(G.decide(bash('rm exo_memory/loop/graph_*.json'), NONE, PANE).decision, 'pass', 'a glob with nothing registered');
 });
 
+// D729 item 8: the shell half matched the path, not the write. The pane refusals in the ledger to 12-16 18:00 that could be read whole
+// were reads: `2>/dev/null` beside a cat, `git merge-base` read as `git merge`, an interpreter reading the JSON. The reads below are from it.
+test('a read of a registered graph is not refused for a redirect that writes no file', () => {
+  for (const [cmd, tool] of [
+    ['cat exo_memory/loop/graph_L370.json 2>/dev/null', 'Bash'],
+    ['cat exo_memory/loop/graph_L370.json > /dev/null 2>&1 && echo inbase', 'Bash'],
+    ['ls ../dev 2>/dev/null | grep -i scratch; cat exo_memory/loop/graph_L370.json | head -80', 'Bash'],
+    ['cat exo_memory/loop/graph_L370.json &>/dev/null || echo missing', 'Bash'],
+    ['Get-Content exo_memory\\loop\\graph_L370.json 2>$null', 'PowerShell'],
+    ['Get-Content exo_memory\\loop\\graph_L370.json *> $null; Write-Output done', 'PowerShell'],
+    ['type exo_memory\\loop\\graph_L370.json 2>NUL', 'PowerShell'],
+  ]) assert.strictEqual(G.decide(bash(cmd, tool), REG, PANE).decision, 'allow', cmd);
+});
+
+test('a read of a registered graph is not refused for git merge-base or for a write in a clause that cannot reach the graph', () => {
+  for (const cmd of [
+    'cat exo_memory/loop/graph_L370.json; git merge-base --is-ancestor b65341114 HEAD && echo yes',
+    'cat exo_memory/loop/graph_L370.json; cp notes.md C:/tmp/notes.md',
+    'cat exo_memory/loop/graph_L370.json && echo done > C:/tmp/out.txt',
+    'grep -n "nodes;edges" exo_memory/loop/graph_L370.json; sed -i s/a/b/ notes.md',
+    'cat exo_memory/loop/graph_L370.json || echo missing > C:/tmp/log.txt',
+    'cat exo_memory/loop/graph_L370.json\ncp notes.md C:/tmp/notes.md',
+  ]) assert.strictEqual(G.decide(bash(cmd), REG, PANE).decision, 'allow', cmd);
+  // PowerShell's escape is the backtick: a backslash before a closing quote closes it, so the copy is its own clause
+  const ps = 'Copy-Item notes.md "C:\\tmp\\"; Get-Content exo_memory\\loop\\graph_L370.json';
+  assert.strictEqual(G.decide(bash(ps, 'PowerShell'), REG, PANE).decision, 'allow', ps);
+});
+
+test('a write to a registered graph is still refused beside a harmless redirect, in another clause, or by a path it never spells', () => {
+  for (const [cmd, tool] of [
+    ['cat exo_memory/loop/graph_L370.json 2>/dev/null; echo {} > exo_memory/loop/graph_L370.json', 'Bash'],
+    ['echo {} 2>/dev/null >exo_memory/loop/graph_L370.json', 'Bash'],
+    ['echo {} >/dev/null.d/../../exo_memory/loop/graph_L370.json', 'Bash'],
+    ['f=exo_memory/loop/graph_L370.json; echo {} > $f', 'Bash'],
+    ['f=exo_memory/loop/graph_L370.json && sed -i s/a/b/ "$f"', 'Bash'],
+    ['cat exo_memory/loop/graph_L370.json; rm exo_memory/loop/*.json', 'Bash'],
+    ['cat exo_memory/loop/graph_L370.json; git checkout -- exo_memory/loop', 'Bash'],
+    ['cat exo_memory/loop/graph_L370.json; git -C C:/w checkout HEAD~1 -- exo_memory/loop/graph_L370.json', 'Bash'],
+    ['cat exo_memory/loop/graph_L370.json; git merge-file exo_memory/loop/graph_L370.json a b', 'Bash'],
+    ['cat exo_memory/loop/graph_L370.json; rm -rf exo_memory/loop', 'Bash'],
+    ['cat exo_memory/loop/graph_L370.json; cp --recursive C:/old/exo_memory .', 'Bash'],
+    ['cat exo_memory/loop/graph_L370.json; rm `cat list.txt`', 'Bash'],
+    ['cat exo_memory/loop/graph_L370.json; cat list.txt | xargs rm', 'Bash'],
+    ['cat exo_memory/loop/graph_L370.json; find exo_memory -name x -exec rm {} +', 'Bash'],
+    ['rm exo_memory/loop/graph_[L]370.json', 'Bash'],
+    ['type exo_memory\\loop\\graph_L370.json; copy C:\\tmp\\g.json %G%', 'PowerShell'],
+    ['cat exo_memory/loop/graph_L370.json; mv exo_memory/loop C:/tmp/old', 'Bash'],
+    ['cat exo_memory/loop/graph_L370.json\nnode fix.js', 'Bash'],
+    ['sed -i "s/n1;n2/n2/" exo_memory/loop/graph_L370.json', 'Bash'],
+    ['cp /tmp/g.json \\\n  exo_memory/loop/graph_L370.json', 'Bash'],
+    ['cat exo_memory/loop/graph_L370.json | tee exo_memory/loop/graph_L370.json', 'Bash'],
+    ['ls exo_memory/loop/graph_L370.json | xargs rm', 'Bash'],
+    ['bash <<\'EOF\'\ncd exo_memory/loop; rm graph_L370.json\nEOF', 'Bash'],
+    ['Get-Content exo_memory\\loop\\graph_L370.json; Remove-Item exo_memory\\loop -Recurse', 'PowerShell'],
+    ['Get-ChildItem exo_memory\\loop\\graph_L370.json | Remove-Item', 'PowerShell'],
+    ['$p = \'exo_memory\\loop\\graph_L370.json\'; Set-Content $p \'{}\'', 'PowerShell'],
+    ['Get-Content exo_memory\\loop\\graph_L370.json; del exo_memory\\loop', 'PowerShell'],
+  ]) assert.strictEqual(G.decide(bash(cmd, tool), REG, PANE).decision, 'deny', JSON.stringify(cmd));
+});
+
 test('a registry that cannot be read refuses a graph-file call and passes every other call', () => {
   const broken = new Error('EACCES');
   assert.strictEqual(G.decide(write('exo_memory/loop/graph_L370.json'), broken, PANE).decision, 'deny');

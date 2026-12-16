@@ -11,14 +11,21 @@
 //   Write / Edit / MultiEdit / NotebookEdit   denied when the target path ends in a REGISTERED graph's repo-relative path (any checkout or
 //                                             worktree, either slash, any case). An unregistered graph_*.json is the chair's draft: passed.
 //   Bash / PowerShell                         denied when the command names a registered graph's file name (or a graph_* glob while any
-//                                             graph is registered) AND carries a write-shaped word from WRITES (a redirect, cp/mv/rm, sed -i,
-//                                             tee, an interpreter, a git verb that rewrites the tree, the PowerShell file cmdlets). A command
-//                                             that only names the file (cat, grep, git show) is a read and passes.
+//                                             graph is registered) AND one of its clauses writes it (writesGraph): a clause carries a
+//                                             write-shaped word from WRITES (a redirect, cp/mv/rm, sed -i, tee, an interpreter, a git verb that
+//                                             rewrites the tree, the PowerShell file cmdlets) and names the graph, or can REACH it unnamed (an
+//                                             interpreter, a tree-wide git verb, a variable or glob, a recursive flag, a directory moved). A
+//                                             redirect to /dev/null, $null or NUL or into another stream writes nothing. A command that only
+//                                             names the file (cat, grep, git show, git merge-base) is a read and passes. Until D729 any write word
+//                                             anywhere in the command refused it, and `cat graph_D726.json` was refused for a clause it did not
+//                                             share.
 //   the chair                                 allowed: the hook input's session_id AND the env CONSONANCE_PANE are both MAIN_SID (the app passes
 //                                             both at spawn, main.rs spawn_claude_pane; either alone is not the chair). The chair replans by
 //                                             rewriting the graph and registering it again.
 // HONEST LIMIT: the shell half reads words. A write that never spells the file's name (a variable, a path built at run time) passes it;
-// the digest belt still refuses that graph at hand_on. It leans to refusing: `cat graph_L370.json 2>/dev/null` is refused for its `>`.
+// the digest belt still refuses that graph at hand_on. It leans to refusing: a write word in the graph's own clause refuses it whatever
+// the word's target (`cat graph_L370.json > copy.json`, a `>` inside quotes), an interpreter anywhere in the command refuses it (`node -e`
+// reading the JSON), and so does a clause that writes through a variable (`cp $f ...`). Read a graph with the Read tool or `git show`.
 //
 // FAILS CLOSED FOR A GRAPH FILE, OPEN FOR EVERYTHING ELSE. It sits on every Write and every shell call, so a fault that blocked them all
 // would stop every seat; a fault only refuses a call that names a graph file. A registry that cannot be read (not missing: missing is
@@ -43,12 +50,54 @@ const SHELL_TOOLS = new Set(['Bash', 'PowerShell']);
 const MAIN_SID = '0c0c0c0a-0000-4000-8000-000000000a01';   // main.rs MAIN_SID; a test row pins it to the source
 const GRAPH_FILE = /(^|\/)exo_memory\/loop\/graph_[^/]*\.json$/i;
 const GRAPH_GLOB = /graph_[^\s'"]*[*?[]/i;
+// The interpreters and the git verbs that rewrite the tree: each can reach a graph in a clause that never spells its name (D729).
+const INTERPRETERS = '\\b(perl|python\\d*|py|node|ruby|deno|bun)\\b';
+// git's own options may come before the verb (`git -C <dir> checkout`, passed until D729); merge-base and merge-tree are reads.
+const GIT_TREE = '\\bgit(?:\\s+-\\S+(?:\\s+[^-\\s]\\S*)?)*\\s+(checkout|restore|reset|stash|apply|am|cherry-pick|merge(?!-(?:base|tree)\\b)|rebase|pull|mv|rm|revert|switch)\\b';
 const WRITES = new RegExp([
-  '>', '\\btee\\b', '\\bsed\\b[^|;&]*\\s-i', '\\b(cp|mv|rm|touch|truncate|dd|ln|install)\\b', '\\b(perl|python\\d*|py|node|ruby|deno|bun)\\b',
-  '\\bgit\\s+(checkout|restore|reset|stash|apply|am|cherry-pick|merge|rebase|pull|mv|rm|revert|switch)\\b',
+  '>', '\\btee\\b', '\\bsed\\b[^|;&]*\\s-i', '\\b(cp|mv|rm|touch|truncate|dd|ln|install)\\b', INTERPRETERS, GIT_TREE,
   '\\b(Set-Content|Add-Content|Out-File|Clear-Content|Remove-Item|Move-Item|Copy-Item|New-Item|Rename-Item)\\b', '\\[(System\\.)?IO\\.File\\]',
   '\\b(sc|ac|ri|del|erase|copy|move|ren|rni|mi|cpi|ni)\\b',
 ].join('|'), 'i');
+// A redirect that writes no file: to /dev/null, PowerShell's $null, cmd's NUL, or into another stream (2>&1, >&2). Taken out before WRITES
+// is read, so `cat graph_L370.json 2>/dev/null` is a read (D729). Nothing may follow the null name that would make it a path.
+const HARMLESS = /[0-9*&]?>>?\s*(?:\/dev\/null|\$null|nul)(?![\w.\/\\:-])|[0-9*]?>&[0-9-]/gi;
+// A write in a clause that does not name the graph still counts when it can reach one without naming it: an interpreter, a git verb that
+// rewrites the tree, a variable, a command substitution or a glob, xargs or -exec, a recursive flag, a directory moved or deleted whole.
+const REACH = new RegExp([
+  INTERPRETERS, GIT_TREE, '\\[(System\\.)?IO\\.File\\]', '[$`*?]', '%\\w+%', '\\bxargs\\b', '\\s-exec\\b',
+  '(?:^|\\s)(?:-[a-z]*r[a-z]*|--recursive)(?=\\s|$)', '\\b(mv|move|mi|ren|rni|Move-Item|Rename-Item|del|erase)\\b',
+].join('|'), 'i');
+
+/** The command's top-level clauses: split at `;`, `&&`, `||` and line ends outside quotes; a pipeline stays one clause, and an escaped line
+ *  end (\ in Bash, ` in PowerShell) does not split. A here-document's body is split as its lines: each write there keeps its target. */
+function clauses(cmd, tool) {
+  const esc = tool === 'PowerShell' ? '`' : '\\';
+  const out = [];
+  let cur = '', q = null;
+  for (let i = 0; i < cmd.length; i++) {
+    const c = cmd[i], two = cmd.slice(i, i + 2);
+    if (c === esc && q !== "'" && i + 1 < cmd.length) { cur += two; i++; continue; }
+    if (q) { if (c === q) q = null; cur += c; continue; }
+    if (c === "'" || c === '"') { q = c; cur += c; continue; }
+    if (two === '&&' || two === '||') { out.push(cur); cur = ''; i++; continue; }
+    if (c === ';' || c === '\n') { out.push(cur); cur = ''; continue; }
+    cur += c;
+  }
+  out.push(cur);
+  return out.filter((s) => s.trim());
+}
+
+/** Does the shell command write a registered graph? A clause writes one when, with its harmless redirects taken out, it carries a word from
+ *  WRITES and either names one of `names` (the registered graphs' file names it was found to name) or a graph_ glob, or can REACH one. */
+function writesGraph(cmd, tool, names) {
+  return clauses(cmd, tool).some((c) => {
+    const s = c.replace(HARMLESS, ' ');
+    if (!WRITES.test(s)) return false;
+    const lc = norm(s);
+    return names.some((n) => lc.includes(n)) || GRAPH_GLOB.test(lc) || REACH.test(s);
+  });
+}
 
 function dataDir() {
   const env = (process.env.CONSONANCE_DATA || '').trim();
@@ -110,7 +159,8 @@ function decide(payload, registry, env) {
     if (!hits.length && reg.rows.length && GRAPH_GLOB.test(lc)) hits = reg.rows.slice(0, 1);
     if (!hits.length) return { decision: 'pass', why: 'names no registered graph' };
     target = cmd;
-    if (!WRITES.test(cmd)) return { decision: 'allow', why: 'a read of a registered graph', lap: hits[0].lap, target };
+    const named = hits.map((r) => path.posix.basename(r.path));
+    if (!writesGraph(cmd, tool, named)) return { decision: 'allow', why: 'a read of a registered graph', lap: hits[0].lap, target };
   } else {
     return { decision: 'pass', why: 'not a gated tool' };
   }
@@ -158,4 +208,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { LEDGER, REGISTRY, MATCHER, MAIN_SID, WRITES, readRegistry, decide, reasonOf };
+module.exports = { LEDGER, REGISTRY, MATCHER, MAIN_SID, WRITES, readRegistry, decide, reasonOf, clauses, writesGraph };

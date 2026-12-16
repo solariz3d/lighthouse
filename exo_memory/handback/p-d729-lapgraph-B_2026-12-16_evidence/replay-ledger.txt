@@ -1,0 +1,22 @@
+2026-12-14T23:21:57 cut   base deny fixed allow | cd C:/Users/nname/Desktop/lighthouse && cat exo_memory/loop/graph_D719.json; echo; git log -1 --format=%h HEAD
+2026-12-14T23:22:30 cut   base allow fixed allow | cd /c/Users/nname/Desktop/lighthouse && cat exo_memory/loop/graph_D719/s1.md; echo ---; cat exo_memory/loop/gr
+2026-12-15T19:43:59 cut   base pass fixed pass | cd /c/Users/nname/Desktop/lighthouse; cat >> exo_memory/pinned/main.md <<'EOF'\n\n## D724 (2026-12-15 13:4x, D
+2026-12-15T19:58:58 cut   base deny fixed deny | cd C:/Users/nname/Desktop/lighthouse && node -e "const g=JSON.parse(require('fs').readFileSync('exo_memory/loo
+2026-12-16T05:03:53 cut   base pass fixed pass | cd C:/Users/nname/Desktop/lighthouse && f=exo_memory/pinned/main.md && head -38 $f > $f.new && cat >> $f.new <
+2026-12-16T15:48:37 cut   base pass fixed pass | cd /c/Users/nname/Desktop/lighthouse && git log -1 --format='%h %s' a7d1b0b7f && wc -c exo_memory/loop/map_pan
+2026-12-16T17:55:19 whole base deny fixed allow | cd /c/consonance-scratch/B-d729/lighthouse/consonance && grep -rln "t180" tools/*.js hooks/*.js | head -30; ec
+2026-12-16T17:56:29 whole base deny fixed deny | cd /c/Consonance/lighthouse 2>/dev/null || cd /c/Users/nname/Desktop/lighthouse; pwd; git log -1 --format=%h; 
+2026-12-16T17:56:36 whole base deny fixed deny | cd /c/Users/nname/Desktop/lighthouse; grep -rn "just the other things" exo_memory/loop/*.md | head -5; node -e
+2026-12-16T17:57:16 whole base deny fixed allow | cd /c/Consonance/data/attic && du -sh . 2>/dev/null | tail -1; grep -rl --include=*.jsonl "graph_D726.json; ec
+2026-12-16T17:57:23 whole base deny fixed deny | cd /c/Users/nname/Desktop/lighthouse; grep -n "handoff-check" exo_memory/loop/graph_D729.json; node -e "const 
+{
+  'deny  (registered) base pass -> fixed pass': 7,
+  'allow (a read of a registered) base pass -> fixed pass': 7,
+  'deny  (registered) base deny -> fixed allow': 3,
+  'allow (the chair rewrites a r) base allow -> fixed allow': 1,
+  'allow (the chair rewrites a r) base pass -> fixed pass': 3,
+  'allow (a read of a registered) base allow -> fixed allow': 10,
+  'allow (the chair rewrites a r) base deny -> fixed deny': 4,
+  'deny  (registered) base allow -> fixed allow': 4,
+  'deny  (registered) base deny -> fixed deny': 5
+}

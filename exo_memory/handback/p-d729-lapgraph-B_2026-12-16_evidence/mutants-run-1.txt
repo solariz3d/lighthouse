@@ -1,0 +1,54 @@
+heavy-run: waiting on 6fe15f0a pid 24508 (lap-gate.mutants, since 2026-12-16T18:03:18.226Z) and 0845a868 pid 19932 (C d729 heavy-run mutants (2), since 2026-12-16T18:04:29.585Z) — all 2 slots are held
+heavy-run: waiting on 6fe15f0a pid 24508 (lap-gate.mutants, since 2026-12-16T18:03:18.226Z) and 0845a868 pid 19932 (C d729 heavy-run mutants (2), since 2026-12-16T18:04:29.585Z) — all 2 slots are held
+heavy-run: waiting on 6fe15f0a pid 24508 (lap-gate.mutants, since 2026-12-16T18:03:18.226Z) and 0845a868 pid 19932 (C d729 heavy-run mutants (2), since 2026-12-16T18:04:29.585Z) — all 2 slots are held
+heavy-run: waiting on 6fe15f0a pid 24508 (lap-gate.mutants, since 2026-12-16T18:03:18.226Z) and 0845a868 pid 19932 (C d729 heavy-run mutants (2), since 2026-12-16T18:04:29.585Z) — all 2 slots are held
+heavy-run: waiting on 6fe15f0a pid 24508 (lap-gate.mutants, since 2026-12-16T18:03:18.226Z) and 0845a868 pid 19932 (C d729 heavy-run mutants (2), since 2026-12-16T18:04:29.585Z) — all 2 slots are held
+heavy-run: IDLE HOLDER — 0845a868 pid 19932 (C d729 heavy-run mutants (2), since 2026-12-16T18:04:29.585Z): its whole process tree (node.exe, conhost.exe) used 0.06 s of CPU in the last 5 min. An idle shell that Git Bash started with its `cmd /c` rewritten into a drive argument looks like this. Reported only: nothing is stopped or released (L202).
+heavy-run: waiting on 6fe15f0a pid 24508 (lap-gate.mutants, since 2026-12-16T18:03:18.226Z) and 0845a868 pid 19932 (C d729 heavy-run mutants (2), since 2026-12-16T18:04:29.585Z) — all 2 slots are held
+heavy-run: waiting on 6fe15f0a pid 24508 (lap-gate.mutants, since 2026-12-16T18:03:18.226Z) and 0845a868 pid 19932 (C d729 heavy-run mutants (2), since 2026-12-16T18:04:29.585Z) — all 2 slots are held
+heavy-run: waiting on 6fe15f0a pid 24508 (lap-gate.mutants, since 2026-12-16T18:03:18.226Z) and 0845a868 pid 19932 (C d729 heavy-run mutants (2), since 2026-12-16T18:04:29.585Z) — all 2 slots are held
+heavy-run: waiting on 6fe15f0a pid 24508 (lap-gate.mutants, since 2026-12-16T18:03:18.226Z) and 0845a868 pid 19932 (C d729 heavy-run mutants (2), since 2026-12-16T18:04:29.585Z) — all 2 slots are held
+heavy-run: waiting on 6fe15f0a pid 24508 (lap-gate.mutants, since 2026-12-16T18:03:18.226Z) and 0845a868 pid 19932 (C d729 heavy-run mutants (2), since 2026-12-16T18:04:29.585Z) — all 2 slots are held
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+control lap-open.test.js (unmutated copy)                                                            pass 23 fail 0
+control graph-write-gate.test.js (unmutated copy)                                                    pass 15 fail 0
+ 1 LO the other repositories are never asked                                                         pass 19 fail 4  CAUGHT
+ 2 LO the graph file matched with case                                                               pass 22 fail 1  CAUGHT
+ 3 LO a graph with no base throws                                                                    pass 22 fail 1  CAUGHT
+ 4 LO a base path resolved from the cwd, not the room                                                pass 23 fail 0  SURVIVED
+ 5 LO the room itself asked again                                                                    pass 22 fail 1  CAUGHT
+ 6 LO a row on the room's origin asked of the others too                                             pass 22 fail 1  CAUGHT
+ 7 LO each row asks its repository alone                                                             pass 22 fail 1  CAUGHT
+ 8 LO the answer is not kept                                                                         pass 19 fail 4  CAUGHT
+ 9 LO another repository's answer closes every row                                                   pass 22 fail 1  CAUGHT
+10 GW harmless redirects not taken out                                                               pass 14 fail 1  CAUGHT
+11 GW a null name that goes on into a path is taken out                                              pass 14 fail 1  CAUGHT
+12 GW a redirect into another stream is a write                                                      pass 14 fail 1  CAUGHT
+13 GW no clauses: the whole command                                                                  pass 14 fail 1  CAUGHT
+14 GW quotes not followed                                                                            pass 14 fail 1  CAUGHT
+15 GW an escaped line end splits                                                                     pass 14 fail 1  CAUGHT
+16 GW && and || do not split                                                                         pass 14 fail 1  CAUGHT
+17 GW || does not split                                                                              pass 14 fail 1  CAUGHT
+18 GW a line end does not split                                                                      pass 14 fail 1  CAUGHT
+19 GW the PowerShell escape is a backslash                                                           pass 15 fail 0  SURVIVED
+20 GW a write naming the graph is not counted                                                        pass 13 fail 2  CAUGHT
+21 GW a write to a graph_ glob is not counted                                                        pass 14 fail 1  CAUGHT
+22 GW REACH not counted                                                                              pass 14 fail 1  CAUGHT
+23 GW REACH: a variable reaches nothing                                                              pass 14 fail 1  CAUGHT
+24 GW REACH: a glob reaches nothing                                                                  pass 14 fail 1  CAUGHT
+25 GW REACH: a command substitution reaches nothing                                                  pass 14 fail 1  CAUGHT
+26 GW REACH: %VAR% reaches nothing                                                                   pass 14 fail 1  CAUGHT
+27 GW REACH: xargs reaches nothing                                                                   pass 14 fail 1  CAUGHT
+28 GW REACH: -exec reaches nothing                                                                   pass 15 fail 0  SURVIVED
+29 GW REACH: a recursive short flag reaches nothing                                                  pass 14 fail 1  CAUGHT
+30 GW REACH: --recursive reaches nothing                                                             pass 14 fail 1  CAUGHT
+31 GW REACH: a directory moved reaches nothing                                                       pass 14 fail 1  CAUGHT
+32 GW REACH: a directory deleted by del reaches nothing                                              pass 14 fail 1  CAUGHT
+33 GW REACH: an interpreter reaches nothing                                                          pass 14 fail 1  CAUGHT
+34 GW REACH: a tree-wide git verb reaches nothing                                                    pass 14 fail 1  CAUGHT
+35 GW git options before the verb not followed                                                       pass 14 fail 1  CAUGHT
+36 GW git merge-base is a write again                                                                pass 14 fail 1  CAUGHT
+37 GW every git merge-* is a read                                                                    pass 14 fail 1  CAUGHT
+38 GW the read check judges the whole command (the base)                                             pass 13 fail 2  CAUGHT
+
+38 applied · 35 caught · 3 survived · 0 NOT APPLIED

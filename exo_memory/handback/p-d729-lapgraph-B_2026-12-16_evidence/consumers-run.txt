@@ -1,0 +1,261 @@
+heavy-run: waiting on 6fe15f0a pid 24508 (lap-gate.mutants, since 2026-12-16T18:03:18.226Z) and 0845a868 pid 19932 (C d729 heavy-run mutants (2), since 2026-12-16T18:04:29.585Z) — all 2 slots are held
+heavy-run: waiting on 6fe15f0a pid 24508 (lap-gate.mutants, since 2026-12-16T18:03:18.226Z) and 0845a868 pid 19932 (C d729 heavy-run mutants (2), since 2026-12-16T18:04:29.585Z) — all 2 slots are held
+heavy-run: waiting on 6fe15f0a pid 24508 (lap-gate.mutants, since 2026-12-16T18:03:18.226Z) and 0845a868 pid 19932 (C d729 heavy-run mutants (2), since 2026-12-16T18:04:29.585Z) — all 2 slots are held
+heavy-run: waiting on 6fe15f0a pid 24508 (lap-gate.mutants, since 2026-12-16T18:03:18.226Z) and 0845a868 pid 19932 (C d729 heavy-run mutants (2), since 2026-12-16T18:04:29.585Z) — all 2 slots are held
+heavy-run: waiting on 6fe15f0a pid 24508 (lap-gate.mutants, since 2026-12-16T18:03:18.226Z) and 0845a868 pid 19932 (C d729 heavy-run mutants (2), since 2026-12-16T18:04:29.585Z) — all 2 slots are held
+heavy-run: IDLE HOLDER — 0845a868 pid 19932 (C d729 heavy-run mutants (2), since 2026-12-16T18:04:29.585Z): its whole process tree (node.exe, conhost.exe) used 0.08 s of CPU in the last 5 min. An idle shell that Git Bash started with its `cmd /c` rewritten into a drive argument looks like this. Reported only: nothing is stopped or released (L202).
+heavy-run: waiting on 6fe15f0a pid 24508 (lap-gate.mutants, since 2026-12-16T18:03:18.226Z) and 0845a868 pid 19932 (C d729 heavy-run mutants (2), since 2026-12-16T18:04:29.585Z) — all 2 slots are held
+heavy-run: waiting on 6fe15f0a pid 24508 (lap-gate.mutants, since 2026-12-16T18:03:18.226Z) and 0845a868 pid 19932 (C d729 heavy-run mutants (2), since 2026-12-16T18:04:29.585Z) — all 2 slots are held
+heavy-run: waiting on 6fe15f0a pid 24508 (lap-gate.mutants, since 2026-12-16T18:03:18.226Z) and 0845a868 pid 19932 (C d729 heavy-run mutants (2), since 2026-12-16T18:04:29.585Z) — all 2 slots are held
+heavy-run: waiting on 6fe15f0a pid 24508 (lap-gate.mutants, since 2026-12-16T18:03:18.226Z) and 0845a868 pid 19932 (C d729 heavy-run mutants (2), since 2026-12-16T18:04:29.585Z) — all 2 slots are held
+heavy-run: waiting on 12fb81f6 pid 15904 (D729 B lapgraph mutants, since 2026-12-16T18:17:49.148Z) — it holds this tree
+heavy-run: waiting on 12fb81f6 pid 15904 (D729 B lapgraph mutants, since 2026-12-16T18:17:49.148Z) — it holds this tree
+heavy-run: waiting on 12fb81f6 pid 15904 (D729 B lapgraph mutants, since 2026-12-16T18:17:49.148Z) — it holds this tree
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+    GATE MODE ARMS: flip via env
+    MUTATION (classifier): applied 4 / caught 4 / NOT APPLIED 0
+    MUTATION (contract): applied 7 / caught 7 / NOT APPLIED 0   (items 1, 2a, 2b, 3, 4, 5, 6)
+[32m✔ SETUP — both gate-mode arms were constructed (a suite that cannot build its arms says so HERE, in red) [90m(0.8175ms)[39m[39m
+[32m✔ a dispatch citing a real commit routes an object [90m(0.2137ms)[39m[39m
+[32m✔ a dispatch citing a repo path routes an object [90m(0.1047ms)[39m[39m
+[32m✔ the path:line citation format counts [90m(0.0875ms)[39m[39m
+[32m✔ prose with no citation is caught, however long and however confident [90m(0.0672ms)[39m[39m
+[32m✔ a sha-shaped string that does not resolve is not a citation [90m(0.0506ms)[39m[39m
+[32m✔ a path-shaped string that does not exist is not a citation [90m(0.0605ms)[39m[39m
+[32m✔ the interrupt carve-out is explicit and lands in the text the receiver reads [90m(0.059ms)[39m[39m
+[32m✔ empty and non-string text never throw [90m(0.0549ms)[39m[39m
+[32m✔ an uncited dispatch is QUESTIONED in both modes, and STOPPED only in ask [90m(104.3166ms)[39m[39m
+[32m✔ the question names the cost rather than reciting a rule — on the channel each mode emits [90m(101.3247ms)[39m[39m
+[32m✔ the librarian's verb is gated too, and the question addresses the right seat, in both modes [90m(103.9066ms)[39m[39m
+[32m✔ every other tool passes untouched — this gate has exactly two verbs [90m(114.2528ms)[39m[39m
+[32m✔ raise_pull is deliberately not a dispatch verb [90m(0.0717ms)[39m[39m
+[32m✔ malformed stdin fails OPEN — a gate that breaks a dispatch is worse than none [90m(29.673ms)[39m[39m
+[32m✔ a payload with no tool_input fails OPEN in both modes [90m(111.3205ms)[39m[39m
+[32m✔ CONTRACT 1 — the question text is byte-identical across modes, and equals the one source [90m(98.5819ms)[39m[39m
+[32m✔ CONTRACT 2 — print: systemMessage present and permissionDecision ABSENT; ask: both present [90m(103.3889ms)[39m[39m
+[32m✔ CONTRACT 3 — the row's mode reports what was EMITTED, not what the constant says [90m(176.1765ms)[39m[39m
+[32m✔ CONTRACT 4 — the mode is read from ONE place, and both values are exercised [90m(104.8626ms)[39m[39m
+[32m✔ CONTRACT 5 — the report splits the cited-rate BY MODE and refuses a pooled figure [90m(63.1556ms)[39m[39m
+[32m✔ CONTRACT 6 — [interrupt] is exempt in BOTH modes, unchanged [90m(58.0978ms)[39m[39m
+[32m✔ findCitationDetail returns the token, and findCitation still returns only the kind [90m(0.1423ms)[39m[39m
+[32m✔ a gated dispatch records the target and the citation, and NEVER the token or the text [90m(50.855ms)[39m[39m
+[32m✔ a test run is quarantined whole, and real rows around it are kept [90m(0.3283ms)[39m[39m
+[32m✔ the values alone are not enough — a quadruple spread over minutes is KEPT, and reported [90m(0.0723ms)[39m[39m
+[32m✔ a partial test run is left in place and reported as an orphan [90m(0.053ms)[39m[39m
+[32m✔ a real uncited dispatch that happens to be 43 chars is NOT quarantined on its own [90m(0.0479ms)[39m[39m
+[32m✔ MUTATION — deleting the CONSONANCE_DATA line makes the ledger rows reappear [90m(7047.6632ms)[39m[39m
+[32m✔ MUTATION — every guard in the classifier is load-bearing [90m(7.2217ms)[39m[39m
+[32m✔ MUTATION — the six contract clauses are load-bearing [90m(3087.3855ms)[39m[39m
+[32m✔ lap row: an order naming another lap while one is open is DENIED, and the reason names both [90m(0.4151ms)[39m[39m
+[32m✔ lap row: an order naming the open lap passes with nothing said [90m(0.1119ms)[39m[39m
+[32m✔ lap row: the ids are compared as ids, not as raw strings [90m(0.111ms)[39m[39m
+[32m✔ lap row: an order with no LAP line WARNS and is never denied [90m(0.1215ms)[39m[39m
+[32m✔ lap row: a STOP or an [interrupt] with no LAP line warns and passes [90m(0.0956ms)[39m[39m
+[32m✔ lap row: a STOP or an [interrupt] that names another lap is never denied [90m(0.0652ms)[39m[39m
+[32m✔ lap row: with no lap open, an order naming a lap is DENIED until its row is opened; one naming none warns [90m(0.0931ms)[39m[39m
+[32m✔ lap row: with no LAP line, the lap id at the head of the order is its lap [90m(0.1298ms)[39m[39m
+[32m✔ lap row: any lap in the open set passes, and one outside it is denied, naming the set [90m(0.0635ms)[39m[39m
+[32m✔ a stop order: the head form with its seat, and a D id, are stops, in any case; STOP not first after the head is not [90m(0.0613ms)[39m[39m
+[32m✔ a stop order is read at the head, as the app reads its STOP and HOLD [90m(0.0419ms)[39m[39m
+[32m✔ lap hook: an order naming another lap is DENIED on the deny channel in both modes, and the row says so [90m(57.2737ms)[39m[39m
+[32m✔ lap hook: a cited order naming the open lap passes with no output at all [90m(28.6414ms)[39m[39m
+[32m✔ lap hook: a cited order with no LAP line warns on the channel that survives bypass, and is not stopped [90m(29.1663ms)[39m[39m
+[32m✔ lap hook: an uncited order with no LAP line keeps its question whole and adds the warning after it [90m(95.4939ms)[39m[39m
+[32m✔ lap hook: a STOP naming another lap goes through [90m(47.0811ms)[39m[39m
+[32m✔ lap hook: the librarian's call to the chair is not an order to a pane, and the lap rule does not read it [90m(28.1153ms)[39m[39m
+[32m✔ lap hook: a reader that throws fails OPEN and says the lap was not checked [90m(30.3422ms)[39m[39m
+[32m✔ lap hook: a reader that cannot be loaded turns the rule off, and every order says so in one line [90m(85.9274ms)[39m[39m
+[32m✔ lap hook: the rule reads the room the gate resolves, not the cwd it runs in [90m(71.0668ms)[39m[39m
+[32m✔ lap hook: an order in the head form, with no LAP line, naming another lap is DENIED [90m(67.0368ms)[39m[39m
+[32m✔ lap hook: with no lap open, an order naming a lap is DENIED, and a stop naming one is sent [90m(85.2894ms)[39m[39m
+[32m✔ lap hook: the open set asked for is this machine's, named as the hand-off check names it [90m(149.7502ms)[39m[39m
+[32m✔ lap hook: with no machine tag set, the open set is read room-wide, never by the host name [90m(90.6797ms)[39m[39m
+[32m✔ lap hook: an open set that is not a list fails OPEN and says the lap was not checked [90m(28.6174ms)[39m[39m
+[32m✔ lap hook: a reader with no openSet turns the rule off, and says so in one line [90m(29.5675ms)[39m[39m
+[32m✔ lap hook: a four-lap burst in the head form is refused, but for the open lap's orders and the stop [90m(477.4684ms)[39m[39m
+[32m✔ lap hook: with the room's own reader, on fixture ledgers, the three rows hold [90m(157.0103ms)[39m[39m
+[32m✔ lap hook: the installed copy, alone in a folder, reads the reader from the repo it resolves [90m(32.3274ms)[39m[39m
+[32m✔ lap row: with no machine set, the deny says the open set was read room-wide; with one set, it does not [90m(0.1685ms)[39m[39m
+[32m✔ lap hook: with no machine set, the refusal the chair reads carries the room-wide note [90m(58.4235ms)[39m[39m
+[32m✔ lap row: a [[withdraw-queued N]] line and blank lines above the head do not hide its lap id [90m(0.1933ms)[39m[39m
+[32m✔ lap hook: an order behind a [[withdraw-queued N]] line, naming another lap, is DENIED [90m(29.443ms)[39m[39m
+[32m✔ a stop order: a STOP behind a [[withdraw-queued N]] line is a stop, also under a LAP line for another lap [90m(47.8465ms)[39m[39m
+[32m✔ lap row: any L or D id at the start of the head is its lap id, whatever follows it [90m(0.1743ms)[39m[39m
+[32m✔ a stop order: a [tag], two seat groups, bold, and stop or hold in any case are stops; not first after the head is not [90m(0.0656ms)[39m[39m
+[32m✔ lap row: the lap is the LAP line, then the head id, then the verb's own lap field; a field that disagrees is DENIED, naming both [90m(0.1004ms)[39m[39m
+[32m✔ lap hook: the order's lap field is read, and a field that disagrees with the text is refused [90m(125.1464ms)[39m[39m
+[32m✔ lap row: while the ledger has a fault, every lap id is DENIED, naming the row and the bad word; a stop still passes [90m(0.2014ms)[39m[39m
+[32m✔ lap hook: a reader with openSet but no lapLine turns the rule off, and says so in one line [90m(30.9532ms)[39m[39m
+[32m✔ lap hook: a reader that reports a ledger fault makes the gate refuse the open lap too; a reader without the export is read as before [90m(174.8186ms)[39m[39m
+[32m✔ lap hook: when the gate cannot find the repo, its INERT line also says "LAP gate off" [90m(30.3862ms)[39m[39m
+[32m✔ lap hook: with the room's own reader and no machine set, each machine's newest open row passes and nothing else [90m(160.1956ms)[39m[39m
+[32m✔ lap hook: with the room's own reader, a status the ledger does not define refuses every lap id, the open one too; a stop passes [90m(148.56ms)[39m[39m
+[32m✔ RESTORED — the gate source is byte-identical to what was loaded; no mutant touched it [90m(0.2835ms)[39m[39m
+[32m✔ DENY CONTRACT: a ring with no SOURCES line is denied with exit 0 and the documented JSON, naming the fix and the format [90m(33.9556ms)[39m[39m
+[32m✔ MISSING: a ring with an empty SOURCES line is denied [90m(33.915ms)[39m[39m
+[32m✔ UNMATCHED: an item that matches no call of the turn is denied, and the reason names exactly that item and no matched one [90m(32.0067ms)[39m[39m
+[32m✔ ALLOW: a Read path of this turn matches; the hook prints nothing and exits 0 [90m(28.5925ms)[39m[39m
+[32m✔ ALLOW: a relative item matches an absolute Read path by its tail, and the same item matches a Bash command that names it [90m(60.7824ms)[39m[39m
+[32m✔ ALLOW: an absolute item matches a Bash command that opened it by a shorter tail (after a cd), and a relative Read path resolves against the call's cwd [90m(58.3295ms)[39m[39m
+[32m✔ ALLOW: a WebFetch of the item URL counts; a different URL does not [90m(58.4028ms)[39m[39m
+[32m✔ ALLOW: the allow row carries the items, redacted [90m(29.2557ms)[39m[39m
+[32m✔ SCOPE: a tool that is not a hand-back verb or the dispatch verb is never gated, even with a text argument and no SOURCES line [90m(76.0048ms)[39m[39m
+[32m✔ TURN: a tool-result message that carries a reminder text block is still a tool result, not a prompt [90m(29.0042ms)[39m[39m
+[32m✔ D214 NOTIFICATION: a task notification between the Read and the ring is NOT a boundary: the read still counts (the live false deny) [90m(29.0296ms)[39m[39m
+[32m✔ D214 NOTIFICATION: a KEEPER message between the Read and the ring IS a boundary: the read is stale and the ring is denied [90m(59.5993ms)[39m[39m
+[32m✔ D214 NOTIFICATION: a PANE or CHAIR ring between the Read and the ring IS a boundary, and so is a keep-warm [90m(88.7843ms)[39m[39m
+[32m✔ D214 NOTIFICATION: a message that MIXES a notification with keeper text is the keeper's, a boundary; an unterminated notification is too [90m(173.8507ms)[39m[39m
+[32m✔ D214 NOTIFICATION: a message Claude Code records as typed by a human is a boundary even if it contains only a notification-shaped paste [90m(32.0928ms)[39m[39m
+[32m✔ D214 NOTIFICATION: the recognised machine-only forms are not boundaries: a bare text notification, the reminder-wrapped system form, hook output beside one, and a banner line [90m(147.6797ms)[39m[39m
+[32m✔ D214 NOTIFICATION: narrow on purpose: a message with no notification marker (a bare reminder) is still a boundary, while one the harness marks as a task notification and that holds only wrappers is not [90m(60.2334ms)[39m[39m
+[32m✔ D214 NOTIFICATION: a notification does not hide a stale source: read, then a keeper prompt, then a notification, then the ring is denied; read after the prompt and before the notification is allowed [90m(61.2705ms)[39m[39m
+[32m✔ D214 NOTIFICATION: a long notification-only tail does not stop the backward read early (the real prompt is further back than the first window) [90m(40.2376ms)[39m[39m
+[32m✔ TURN: a subagent (sidechain) read does not count, and a sidechain or meta user message does not start a new turn [90m(94.0587ms)[39m[39m
+[32m✔ ALLOW: a quoted command item matches the Bash and the PowerShell call that ran it (case and spacing normalised) [90m(61.2824ms)[39m[39m
+[32m✔ ALLOW: "SOURCES: none (no state claims)" is allowed and logged as none [90m(29.6119ms)[39m[39m
+[32m✔ ALLOW: the same ring through call_chair is gated the same way [90m(61.7444ms)[39m[39m
+[32m✔ TURN BOUNDARY: an item read in a PREVIOUS turn is denied; read again in this turn it is allowed [90m(61.0251ms)[39m[39m
+[32m✔ TURN BOUNDARY: a tool result is not a prompt, so a long turn keeps its early reads [90m(28.7597ms)[39m[39m
+[32m✔ TURN BOUNDARY: a boundary further back than the first read window is still found (the tail doubles) [90m(45.4954ms)[39m[39m
+[32m✔ GAMING: a path merely mentioned in a Bash echo does not count as opened; an echo of it before a real read in another segment does not hide the read [90m(96.8191ms)[39m[39m
+[32m✔ D214 METADATA: every metadata-only leader (ls, stat, test, [, file, dir, Get-Item, Test-Path ...) is refused as having opened a path, leader by leader [90m(502.2066ms)[39m[39m
+[32m✔ D214 METADATA: an ls does not hide a real read in another segment, and wc (which reads the bytes) and a plain cat DO open [90m(123.692ms)[39m[39m
+[32m✔ D214 REASON: an unmatched deny names the same-message race, the later-message fix and the read-back after a write [90m(31.3346ms)[39m[39m
+[32m✔ D214 SPELLING: the guidance says ONE thing (repo-relative or C:\ for items, a repo-relative pointer), and a /c/ item still matches a call spelled either way [90m(87.6869ms)[39m[39m
+[32m✔ GAMING: a comment line in a script does not count as opened [90m(32.6687ms)[39m[39m
+[32m✔ OPENED MEANS COMPLETED: an errored call, and a call with no recorded result, do not count [90m(93.9132ms)[39m[39m
+[32m✔ GREP / GLOB: a Grep on the file counts; a Grep over a directory counts only when its result names the item; a Glob counts when its result names it [90m(127.2544ms)[39m[39m
+[32m✔ ITEM FORMS: path:line, a trailing (annotation), markdown emphasis and a backticked path all parse to the path [90m(29.8061ms)[39m[39m
+[32m✔ PARSE: the slot is its one line, and a `·` inside backticks does not split [90m(0.4954ms)[39m[39m
+[32m✔ LEDGER: a deny writes the seat, the pointer line and the pointer paths BEFORE it denies, and never the message [90m(31.4176ms)[39m[39m
+[32m✔ LEDGER: a key shape in the pointer line or an item is redacted in the row [90m(30.3974ms)[39m[39m
+[32m✔ D418 LEDGER: in light, a key shape in an unmatched item is redacted in the warn row too [90m(31.4303ms)[39m[39m
+[32m✔ LEDGER: the secret shapes are the second reader worker's, byte for byte (drift guard) [90m(0.1166ms)[39m[39m
+[32m✔ NEVER LOSE A HAND-BACK: with no data dir, or a ledger that cannot be written, a ring that would be denied is ALLOWED [90m(61.2518ms)[39m[39m
+[32m✔ FAIL OPEN: a malformed transcript, a missing transcript path and a missing file allow, each with an error row [90m(90.6775ms)[39m[39m
+[32m✔ FAIL OPEN: unparseable stdin, a non-ring tool, a ring with no text, and the reentrancy and dream guards all exit 0 with no decision [90m(192.4238ms)[39m[39m
+[32m✔ IN-TURN: a denied ring, then the read, then the re-send in the SAME turn is allowed (the deny came back as an errored tool result) [90m(63.9213ms)[39m[39m
+[32m✔ THE SECOND READER STILL FIRES: both hooks run on the same denied ring in parallel; the gate denies and the second reader still starts its worker and prints nothing [90m(58.6369ms)[39m[39m
+[32m✔ REGISTERED: install.ps1 registers the gate on the two hand-back verbs PLUS chair_inject (D215), the second reader's matcher is UNCHANGED, and the gate registers after it [90m(0.5767ms)[39m[39m
+[32m✔ D215 DISPATCH: chair_inject with no SOURCES line is denied, in-turn, and the reason says it is a DISPATCH that was not delivered [90m(30.2329ms)[39m[39m
+[32m✔ D215 DISPATCH: chair_inject with matched items is allowed (a command and a path), and the ring-shaped form to a pane works the same [90m(31.6484ms)[39m[39m
+[32m✔ D215 DISPATCH: a pane's hand-back read in the same turn, then a dispatch citing it, is allowed; an unmatched item is denied naming exactly it [90m(63.7923ms)[39m[39m
+[32m✔ D215 DISPATCH: "SOURCES: none (no state claims)" stays valid for a dispatch that only routes work, and is logged as none [90m(30.6183ms)[39m[39m
+[32m✔ D215 DISPATCH: the dispatch obeys the turn rules: a source read before a KEEPER message is stale, and a notification between is not a boundary [90m(58.9094ms)[39m[39m
+[32m✔ D215 SECOND READER: chair_inject does NOT trigger the second reader (its tool set and its registered matcher are unchanged); a hand-back ring still does [90m(893.0279ms)[39m[39m
+[32m✔ D215 TOKEN: the chair_inject token never appears in sources-gate.jsonl, in the deny reason, on stdout or on stderr: not on a deny, an allow, a none, an empty text or an error, nor when the token is pasted into the text or an item [90m(261.7894ms)[39m[39m
+[32m✔ D215 TOKEN: the ring sha is of the TEXT alone (the token is not in what is hashed), and the hook source never reads tool_input.token into a row [90m(58.44ms)[39m[39m
+[32m✔ D215 TOKEN: redactToken takes every occurrence out, leaves short or absent tokens alone, and a missing token is a no-op [90m(0.0754ms)[39m[39m
+[32m✔ PLAN: the plan the hook cites exists [90m(0.1351ms)[39m[39m
+[32m✔ HOOK SOURCE: it never writes the message text anywhere, never spawns a process, and never calls the network [90m(0.2842ms)[39m[39m
+[32m✔ D273: each deny names GATES.md section 1, at the path it is given; an allow carries no pointer [90m(0.382ms)[39m[39m
+[32m✔ D273: gatesDocFrom resolves <repo>/consonance/GATES.md from room_path when the file is there, and names it relative otherwise [90m(0.1344ms)[39m[39m
+[32m✔ D287 LIGHT: with gates_mode light in the home, the hook allows a quoted cd-chain that ran (strict denies it), marks the row light, and still denies an item nothing touched [90m(92.6544ms)[39m[39m
+[32m✔ D418 part 5 WARN: in light, a ring with NO SOURCES line is delivered and logged as warn; in strict it is still refused [90m(58.3903ms)[39m[39m
+[32m✔ D288 F1 TOO LOOSE: in light, a path that was only echoed, printed, ls'd, stat'd or in a comment is refused, as in strict [90m(0.9108ms)[39m[39m
+[32m✔ D288 F1 TOO LOOSE: in light, a COMMAND item is matched only by a segment that ran it, never by an echo of its text [90m(0.2256ms)[39m[39m
+[32m✔ D288 F1 TOO STRICT (the librarian's ring 2eb8b2bdd226): a relative grep after a cd matches the absolute item in BOTH modes, when the call completed [90m(0.1081ms)[39m[39m
+[32m✔ D288 F1 THE REAL CAUSE of ring 2eb8b2bdd226: the same read inside a Bash call that ended non-zero (is_error) is refused in both modes, by the failed-call rule [90m(0.1296ms)[39m[39m
+[32m✔ D288 strict is unchanged: a bare path is still matched by any opening segment that names it, after a cd, by its tail [90m(0.3238ms)[39m[39m
+[32m✔ D309 STAMP: a PANE or CHAIR ring that ends on the send line is still a boundary between the Read and the ring [90m(60.7186ms)[39m[39m
+[32m✔ APP RULE (D454): with CONSONANCE_DATA unset and data_dir empty or absent, the ledger is USERPROFILE/.consonance and a ring with no SOURCES line is denied [90m(60.8452ms)[39m[39m
+[32m✔ L307 1(a): the trailer and the prose line under SOURCES are not items (rings c77f89228392, 331aa5729e09, 9a3c5cd29c41) [90m(0.1766ms)[39m[39m
+[32m✔ L307 1(a): the 331aa5729e09 ring, both paths read, is delivered; a one-line list is still checked item by item [90m(57.1469ms)[39m[39m
+[32m✔ L307 1(b): under strict a piped item matches when its opening command ran (fc40a2a55841, 7c58cfdb9c32), and verbatim [90m(28.7844ms)[39m[39m
+[32m✔ L307 1(b): a piped item is still refused when its opening command did not run, or opens nothing [90m(30.1468ms)[39m[39m
+[32m✔ a note after a closed backtick is dropped, so the command matches as it ran (the keeper, 2026-12-14: blocked replies came twice) [90m(0.0956ms)[39m[39m
+[32m✔ text after a closed backtick that is not a whole (note) stays with the item [90m(0.0361ms)[39m[39m
+[32m✔ an undated packet with no LAP line is refused, as a dated one is [90m(1.2423ms)[39m[39m
+[32m✔ the refusal of a packet with no LAP line names the lap that is open, so the writer knows what to write [90m(0.1258ms)[39m[39m
+[32m✔ a packet naming the open lap in lower case ("LAP: l306") passes [90m(0.1097ms)[39m[39m
+[32m✔ a parallel row's PARALLEL line whose second slot is not a path ("(2026-12-06, his words)") is refused [90m(0.2967ms)[39m[39m
+[32m✔ a parallel row's PARALLEL line whose quotes hold no letter ("...") is refused, with that line quoted [90m(0.173ms)[39m[39m
+[32m✔ a malformed PARALLEL line is refused with that line quoted and the form the gate reads [90m(0.0924ms)[39m[39m
+[32m✔ the hook allows an Edit of an L306 packet that keeps its lap id, after L306 has landed and L307 is open [90m(281.6661ms)[39m[39m
+[32m✔ the hook refuses an Edit that moves an existing undated packet to a second lap while L306 is open [90m(195.6687ms)[39m[39m
+[32m✔ with the reader unloadable, a packet refused by the tier rule is denied AND carries the visible off line [90m(183.6049ms)[39m[39m
+[32m✔ a reader whose openSet returns a row with no id refuses every lap, naming "a row with no id" as a ledger fault [90m(187.8706ms)[39m[39m
+[32m✔ a packet without a TIER line is refused, and the reason gives the line it needs [90m(1.3376ms)[39m[39m
+[32m✔ a TIER line in the wrong form is refused, quoting the line [90m(0.2471ms)[39m[39m
+[32m✔ a TIER line far below the top does not count as near the top [90m(0.1126ms)[39m[39m
+[32m✔ a just-do-it packet with a check set is refused, with the line that tripped it [90m(2.876ms)[39m[39m
+[32m✔ a just-do-it packet is refused for each heavy check: a picture round, mutants, a full suite, a wait on a review [90m(0.8514ms)[39m[39m
+[32m✔ a just-do-it packet that says it carries no check set, or quotes his words about suites, is allowed [90m(0.4019ms)[39m[39m
+[32m✔ the landing's own suite is not this lap's check: "the whole suite once at the landing" is allowed in just do it and check it [90m(0.6588ms)[39m[39m
+[32m✔ a clause wrapped across a line break is read whole: "the whole suite once at the / landing" is allowed [90m(0.2178ms)[39m[39m
+[32m✔ a check-it packet's rows taken from a reader's hand-back evidence do not count as test files it runs [90m(0.223ms)[39m[39m
+[32m✔ a line that only starts with the word "tier" is not a TIER line [90m(0.1616ms)[39m[39m
+[32m✔ a prove-it packet with a harness, mutants and the full suite is allowed [90m(0.0914ms)[39m[39m
+[32m✔ a check-it packet may name two touched test files, and is refused at three or with a harness [90m(0.5112ms)[39m[39m
+[32m✔ a mistake not seen at once, or not cheap to undo, makes it prove it: a lower tier with a "no" is refused [90m(0.0972ms)[39m[39m
+[32m✔ prove it by default is refused: seen at once and cheap to undo raises only after a miss, in an Amended section [90m(0.0668ms)[39m[39m
+[32m✔ prove it with "yes; yes" is allowed when it names its prove-it category, and refused when the name is not one (ruled 11:0x) [90m(0.7205ms)[39m[39m
+[32m✔ an Amended section that says what went wrong may raise the tier, and its heavier checks are allowed [90m(0.3164ms)[39m[39m
+[32m✔ an Amended raise that does not say what went wrong is refused [90m(0.0652ms)[39m[39m
+[32m✔ an Amended cut-down to just do it is checked as just do it: a check set left in the body is refused [90m(0.1341ms)[39m[39m
+[32m✔ an Amended section may not lower the tier while it says a mistake is not seen at once [90m(0.0582ms)[39m[39m
+[32m✔ a cut-down to just do it that strikes its old heavy steps through is allowed [90m(0.2394ms)[39m[39m
+[32m✔ a packet dated before the gate is not held to it [90m(0.0399ms)[39m[39m
+[32m✔ the room's own D688 packet passes its gate [90m(1.0563ms)[39m[39m
+[32m✔ under-tiering is refused: a just-do-it or check-it packet whose named files or subject touch a prove-it area, with the area named [90m(0.4798ms)[39m[39m
+[32m✔ a prove-it area only cited, or named as not touched, is not under-tiering: a path:line citation, a BASE line, a "do not touch" [90m(0.2712ms)[39m[39m
+[32m✔ this is wrong, found by calibration: a title that only dates the work by an install, and a saved track used as an input, are not under-tiering [90m(0.2037ms)[39m[39m
+[32m✔ the Amended override allows under-tiering only for the area it names, and only with both reasons [90m(0.3178ms)[39m[39m
+[32m✔ a release packet without its review of the just-do-it and check-it diffs is refused; naming it is allowed (COMMITTEE.md:103) [90m(0.1237ms)[39m[39m
+[32m✔ the room's D689 packet passes its gate [90m(0.6234ms)[39m[39m
+[32m✔ the hook denies a Write of a packet without TIER, and allows one with it [90m(252.8568ms)[39m[39m
+[32m✔ the hook leaves every other file alone [90m(71.2959ms)[39m[39m
+[32m✔ the hook judges an Edit by the file it would leave: removing the TIER line is refused [90m(75.3147ms)[39m[39m
+[32m✔ the hook fails open: an unreadable payload, an Edit of a missing file, an Edit whose old text is not there [90m(141.6732ms)[39m[39m
+[32m✔ the hook denies a git commit that carries a packet without TIER, and allows other commits [90m(882.2909ms)[39m[39m
+[32m✔ the hook does not judge a packet named on a commit that leaves it unchanged [90m(259.4519ms)[39m[39m
+[32m✔ the lap rule: a packet for a second lap while L306 is open is refused, and the reason names the open lap [90m(0.5925ms)[39m[39m
+[32m✔ the lap rule: a mini-lap packet for the open lap passes [90m(0.0663ms)[39m[39m
+[32m✔ the lap rule: a packet for a `parallel` row passes with his quoted words on its PARALLEL line, and is refused without them [90m(0.4396ms)[39m[39m
+[32m✔ the lap rule: with L306 landed and no row for L307, a packet for L307 is refused; with L307's row open, it passes [90m(0.0791ms)[39m[39m
+[32m✔ the lap rule: a packet dated 2026-12-06 or later needs a LAP line in its first 15 lines, whether a lap is open or not [90m(0.149ms)[39m[39m
+[32m✔ the lap rule: an existing packet dated before 2026-12-06 by its file name is not held to it [90m(0.0786ms)[39m[39m
+[32m✔ the lap rule: an edit that keeps the lap id the packet already had passes after its lap closed; a changed id is judged anew [90m(0.0928ms)[39m[39m
+[32m✔ F3: a lap id not in the open set is refused, also when none is open, and a PARALLEL line does not open it [90m(0.0894ms)[39m[39m
+[32m✔ F2 (openSet): every lap in the open set passes, the open one and a `parallel` one, so the first lap is not shut out by the second [90m(0.0539ms)[39m[39m
+[32m✔ F6: PARALLEL accepts any quote pair that closes right before " (", so his words may hold straight quotes [90m(0.1062ms)[39m[39m
+[32m✔ F7: a PARALLEL line inside a fenced block does not count [90m(0.0584ms)[39m[39m
+[32m✔ the hook refuses a Write of a second lap's packet, reading the open lap from the room's LAP.md, and passes a mini-lap packet [90m(229.0928ms)[39m[39m
+[32m✔ the hook passes a packet for L307 once L306 has landed on origin/main and L307's row is open, and refuses it while L306's landed sha is not on origin/main [90m(788.6052ms)[39m[39m
+[32m✔ the hook judges a commit: a staged packet for a second lap is refused; an amended packet keeping the lap id it had at HEAD passes [90m(705.2004ms)[39m[39m
+[32m✔ the hook fails open when it cannot load lap-open.js, and says so in one visible line naming the path, and in the ledger [90m(219.313ms)[39m[39m
+[32m✔ the hook as installed, from a folder with no tools folder beside it, still loads lap-open.js from the room [90m(198.0233ms)[39m[39m
+[32m✔ a pane's worktree whose LAP.md differs from the room's still reads the room's, by room_path and by FERRY_REPO [90m(536.2578ms)[39m[39m
+[32m✔ openSet through the hook: the open set is this machine's (machine_tag), and a reader without openSet turns the gate off visibly [90m(659.4936ms)[39m[39m
+[32m✔ the machine: with no CONSONANCE_MACHINE and no machine_tag, openSet gets no machine and reads room-wide (never the host name); the env wins over the tag [90m(508.9834ms)[39m[39m
+[32m✔ B1: a NEW packet whose name carries an earlier date is judged; the date exempts only a file that already exists (on disk or at HEAD) [90m(465.3388ms)[39m[39m
+[32m✔ B3: with no machine set, the refusal says the read was room-wide and how to set one; with a machine set it does not [90m(196.6694ms)[39m[39m
+[32m✔ B4: a ">"-quoted PARALLEL line does not count, as F4 skips ">"-quoted LAP lines [90m(0.1269ms)[39m[39m
+[32m✔ B5: "**PARALLEL:**" with the colon inside the bold is read, as TIER_RE reads TIER [90m(0.0512ms)[39m[39m
+[32m✔ B6: fences pair by kind: a ``` fence is not closed by ~~~ (nor ~~~ by ```), and a closing fence is at least as long as its opener [90m(0.0462ms)[39m[39m
+[32m✔ F10: while the reader reports a ledger fault (a status the ledger does not define), every lap id is refused, naming the row and the word [90m(597.4488ms)[39m[39m
+[32m✔ A1: a reader with openSet and ledgerFaults but no lapLine turns the gate off with the visible line, never silently [90m(196.4035ms)[39m[39m
+[32m✔ A5: a lower-case "parallel:" line is read [90m(0.1153ms)[39m[39m
+[32m✔ A6: his words may hold " (date, path)"; the last one on the line closes them [90m(0.0409ms)[39m[39m
+[32m✔ A7: the second-lap hint names the row whose status is open, not the first row of the set [90m(0.0715ms)[39m[39m
+[32m✔ a row with no id is a ledger fault: every lap is refused, as the dispatch gate refuses (C §4) [90m(192.9287ms)[39m[39m
+[32m✔ an origin branch with commits not in main is listed, as OWED [90m(773.4245ms)[39m[39m
+[32m✔ a handoff present in the working tree but absent on origin/main reads OWED [90m(528.2378ms)[39m[39m
+[32m✔ GUARD: a handoff that is on origin/main and unchanged in the working tree is not OWED [90m(815.3578ms)[39m[39m
+[32m✔ an exe older than the newest landed app commit reads OWED [90m(799.7884ms)[39m[39m
+[32m✔ GUARD: an exe built after the newest landed app commit reads OK [90m(719.3187ms)[39m[39m
+[32m✔ an OWED.md line marked done with a sha not on origin/main reads STALE, and one on origin/main does not [90m(1027.9088ms)[39m[39m
+[32m✔ L378: the owed check starts as many git processes for twelve done rows as for two [90m(1331.6914ms)[39m[39m
+[32m✔ L378: a done row whose sha names no commit here, or carries no sha, reads STALE beside rows that are on origin/main [90m(777.7076ms)[39m[39m
+[32m✔ GUARD L378: a table with no done row reads "0 done row(s)" and its open rows as OWED [90m(678.6141ms)[39m[39m
+[32m✔ board: failure rows newer than the running exe read OWED with the count, the kind and the newest time; older rows are not counted [90m(4.4388ms)[39m[39m
+[32m✔ GUARD board: the slash-command kind alone, rows older than the exe, no exe and no board each read OK [90m(4.4405ms)[39m[39m
+[32m✔ board: run() reads <data>/board.jsonl under --fast and prints the line after app [90m(701.5349ms)[39m[39m
+[34mℹ tests 236[39m
+[34mℹ suites 0[39m
+[34mℹ pass 236[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 35912.7136[39m
