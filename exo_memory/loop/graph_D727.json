@@ -1,0 +1,30 @@
+{
+  "lap": "D727",
+  "base": {"C:/Users/nname/Desktop/lighthouse": "526bab64ac12b1633f268202b76c3711a51692a3"},
+  "nodes": [
+    {"id": "fresh", "pane": "O", "packet": "exo_memory/loop/packet_d727_rust_lap_2026-12-16.md",
+     "handback": "exo_memory/handback/p-d727-fresh-O_2026-12-16.md",
+     "allow": ["consonance/src-tauri/src/main.rs", "consonance/src-tauri/src/retire.rs", "consonance/src-tauri/src/MAP.md"], "tests": []},
+    {"id": "stamp", "pane": "P", "packet": "exo_memory/loop/packet_d727_rust_lap_2026-12-16.md",
+     "handback": "exo_memory/handback/p-d727-stamp-P_2026-12-16.md",
+     "allow": ["consonance/src-tauri/src/main.rs", "consonance/src-tauri/src/MAP.md"], "tests": []},
+    {"id": "gates", "pane": "E", "packet": "exo_memory/loop/packet_d727_rust_lap_2026-12-16.md",
+     "handback": "exo_memory/handback/p-d727-gates-E_2026-12-16.md",
+     "allow": ["consonance/src-tauri/src/graph_gates.rs", "consonance/src-tauri/src/graph.rs", "consonance/src-tauri/src/MAP.md"], "tests": []},
+    {"id": "scroll", "pane": "C", "packet": "exo_memory/loop/packet_d727_rust_lap_2026-12-16.md",
+     "handback": "exo_memory/handback/p-d727-scroll-C_2026-12-16.md",
+     "allow": ["consonance/ui/term.js", "consonance/ui/pane-reopen.test.js", "consonance/src-tauri/src/MAP.md"],
+     "tests": ["consonance/ui/pane-reopen.test.js"]},
+    {"id": "check", "pane": "B", "packet": "exo_memory/loop/packet_d727_rust_lap_2026-12-16.md",
+     "handback": "exo_memory/handback/p-d727-check-B_2026-12-16.md", "allow": [], "tests": []},
+    {"id": "review", "pane": "A", "packet": "exo_memory/loop/packet_d727_rust_lap_2026-12-16.md",
+     "handback": "exo_memory/handback/p-d727-review-A_2026-12-16.md", "allow": [], "tests": []}
+  ],
+  "edges": [
+    {"from": "fresh", "to": "review", "gates": ["lap", "digest", "private", "map", "scope"]},
+    {"from": "stamp", "to": "review", "gates": ["lap", "digest", "private", "map", "scope"]},
+    {"from": "gates", "to": "review", "gates": ["lap", "digest", "private", "map", "scope"]},
+    {"from": "scroll", "to": "review", "gates": ["lap", "digest", "private", "map", "scope", "tests"]}
+  ],
+  "land_gates": ["lap", "digest", "private", "map", "scope"]
+}

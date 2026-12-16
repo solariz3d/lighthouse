@@ -31,7 +31,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Worktree cleanup (82 linked): with him via LIB; nothing moves until he says go.
 
 ## D, 12-16 08:5x: six laps D726-D731 (his 08:50 "No restart till all is done"; map loop/map_all_lighthouse_2026-12-16-D.md)
-- D726 registered (graph blob 1586c43e, packet 91f3bcc4f, base 5941e7d09). The app delivered roots rust E, stop A, scroll C; the dispatched row is refused (root deliveries aren't audited injects, known), so the ledger shows working/chair. NEXT: Harmonia lands and pushes; LIB verifies; then D727 opens.
+- D726 FILED (origin 63dab2331). D727 the Rust lap: graph_D727 (base 526bab64a): fresh O, stamp P, gates E, scroll C -> review A (join); check B alone (items 3 and 6 look already landed: 189d59e40, c36c38295). Root deliveries are the record; the dispatched row is refused (known). NEXT: Harmonia lands + full cargo + push; LIB verifies; D728 opens.
 
 ## State, 12-16 ~07:2x local
 - 13:48Z L391 FILED. This supersedes the 13:33Z hold below. Q landed it on L, and origin has 7a56396dc; the librarian pushed 3a10bb1c9. I checked: all 5 branches are ancestors of origin/main, and the 5 cores in C:\build\lighthouse-target\release\core\ are blob-equal to origin/main. The librarian copied them at his word; an install outside P, told after. So the core text is live on L now. The stamp (P) and visit (O) code go live only with the rebuild. D owes: pull, rebuild, the full Rust set (targeted only on L), the L388 hook, stop.js on Stop, the restart, then the falsifier.
