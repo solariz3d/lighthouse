@@ -8,7 +8,7 @@ The full day is in `librarian/2026-12-15.md`. This file holds only what L needs.
 
 ## Where D stands at close
 - FILL AT CLOSE: lighthouse origin/main = local main sha; t180 origin/main `b7b840924b` (D725 noclip, on top of D724's `4c023bd`).
-- Laps on D today: D723 setup (`handback/p-d723-dsetup-R_2026-12-15.md`), D724 the high desert built whole on the graph (landed `4c023bd`, installed, sha256 0dade048…74d4), D725 F7 noclip (landed `b7b8409`; install FILL AT CLOSE). No lap is open after D725, at his word.
+- Laps on D today: D723 setup (`handback/p-d723-dsetup-R_2026-12-15.md`), D724 the high desert built whole on the graph (landed `4c023bd`, installed, sha256 0dade048…74d4), D725 F7 noclip (landed `b7b8409`; installed, sha256 2c5e84e9…6b99, `handback/p-d725-install-R_2026-12-15.md`). No lap is open after D725, at his word.
 - D's consonance exe: built 12:57 D from `fff5ddb22` (L380, L381, L383 and the scrollback branch live). Hooks: DRIFT 0 (handoff-check).
 
 ## The 12-15-L handoff's "D must apply": all done on D
@@ -17,7 +17,7 @@ The full day is in `librarian/2026-12-15.md`. This file holds only what L needs.
 ## L must apply, in order
 1. **Pull lighthouse main.** It carries D723-D725's hand-backs, packets, graphs, and the uncommitted ring copies since 12-05 committed at this close (list below).
 2. **Rebuild and relaunch L's consonance once.** L's exe was 53fa5134 (L380) at L's close (`handoff_lighthouse_2026-12-15-L.md:14`); L381, L383 and cc3f6e1e7 go live on L only with this build. No new Rust landed on D today.
-3. **Install the track builder at t180 main `b7b840924b`** (D724 desert + D725 noclip) and read its sha256 back. D's install hash: FILL AT CLOSE. A fresh worktree needs `src-tauri/dist` made before `release.cjs` (R's trap, `librarian/2026-12-15.md:16`).
+3. **Install the track builder at t180 main `b7b840924b`** (D724 desert + D725 noclip) and read its sha256 back. D's installed hash: 2c5e84e9…6b99 (install-local stamps 3 bytes, so it differs from the built exe 903396ab…656b; R §3). A fresh worktree needs `src-tauri/dist` made before `release.cjs` (R's trap, `librarian/2026-12-15.md:16`).
 4. `dev/shell/install.ps1 -Check` (hooks); exit 0 expected.
 
 ## The graph verdict (the five rules, fixed 07:04 L, `handoff_lighthouse_2026-12-15-L.md:33-38`)
