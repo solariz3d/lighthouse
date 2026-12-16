@@ -4368,6 +4368,19 @@ mod digest_committed_tests {
         assert!(!line.contains(&blob_of(STALE)), "an unfetched origin cannot prove the path untracked: {line}");
         assert!(line.contains(&format!("NO {DIGEST_MARK}")), "the absence must be visible: {line}");
     }
+
+    #[test]
+    fn a_pointer_naming_a_directory_committed_at_origin_main_is_not_hashed_as_a_file() {
+        let fx = Fx::new();
+        commit(&fx.scratch, &format!("{P}/inside.md"), PUSHED);
+        git(&fx.scratch, &["push", "--quiet", "origin", "main"]);
+        let tree = git(&fx.scratch, &["rev-parse", &format!("origin/main:{P}")]);
+        assert_eq!(git(&fx.scratch, &["cat-file", "-t", &tree]), "tree", "control: the pointer names a tree at origin/main");
+        let line = fx.line();
+        assert!(!line.contains(&tree), "a tree id was delivered as the pointer's digest: {line}");
+        assert!(line.contains(&format!("NO {DIGEST_MARK}")), "the absence must be visible: {line}");
+        assert!(line.contains("is a tree, not a file"), "the line must say the pointer names a tree: {line}");
+    }
 }
 
 // ── THE MAP GATE (D586, plan_consonance_learns_from_the_reader_2026-10-30.md Part 3, pane E) ────────────────────────
