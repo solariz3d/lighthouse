@@ -1,6 +1,8 @@
 /* Tests for sessionstart-pinned.js (D689, exo_memory/loop/packet_room_pinned_carry_2026-12-02.md): a seat's own pinned file, injected word for word
  * after a compaction and at a resume, cut with a line over 2,000 bytes, and nothing (never a blocked start) when the file is missing or unreadable.
- * The fixed seats (main, librarian, harmonia) are served at a startup too, under a cap of 12,000 bytes; a builder's startup stays unserved.
+ * The fixed seats (main, librarian, harmonia) are served at a startup too, under a cap of 12,000 bytes. A builder (a sibling-<id> folder) is
+ * served at a startup too, under 2,000 bytes, and its file is named by its LETTER, never its folder: the app's letters.json (pane id -> letter)
+ * looked up by the pane id the app puts in CONSONANCE_PANE, and only when the session is the pane's own (payload session_id == that id).
  *
  * Every row runs the hook as Claude Code does: a SessionStart payload on stdin, the output read from stdout. The seat is the pane's own folder
  * directly under the instances folder (~/.consonance.json instances_dir), the room is ~/.consonance.json room_path two levels up.
@@ -19,15 +21,18 @@ const tmp = (p) => require('../tools/scratch.js').mkdtemp(p);
 const CLEAN = (env) => { const e = { ...process.env }; for (const k of Object.keys(e)) if (/^(CONSONANCE_|CLAUDE_OVERSEER)/.test(k)) delete e[k]; return { ...e, ...env }; };
 
 /** A room (exo_memory/BOOT.md, exo_memory/pinned/), an instances folder with the seat's own folder, a data folder, and a home whose
- * ~/.consonance.json names all three. `pinned` is the seat file's content (a Buffer or string), or null for no file. */
-function world({ seat = 'librarian', pinned = null } = {}) {
+ * ~/.consonance.json names all three. `pinned` is the content (a Buffer or string) of exo_memory/pinned/<name>.md, or null for no file;
+ * `name` is the seat by default. `letters` is the app's pane id -> letter record, written to <data>/letters.json (a string is written as is),
+ * or null for none. */
+function world({ seat = 'librarian', pinned = null, name = seat, letters = null } = {}) {
   const root = tmp('pinned-');
   const repo = path.join(root, 'repo'), inst = path.join(root, 'instances'), data = path.join(root, 'data'), home = path.join(root, 'home');
   for (const d of [path.join(repo, 'exo_memory', 'pinned'), path.join(inst, seat), data, home]) fs.mkdirSync(d, { recursive: true });
   fs.writeFileSync(path.join(repo, 'exo_memory', 'BOOT.md'), 'room\n');
   fs.writeFileSync(path.join(home, '.consonance.json'), JSON.stringify({ room_path: path.join(repo, 'exo_memory', 'BOOT.md'), instances_dir: inst, data_dir: data }));
-  const file = path.join(repo, 'exo_memory', 'pinned', `${seat}.md`);
+  const file = path.join(repo, 'exo_memory', 'pinned', `${name}.md`);
   if (pinned !== null) fs.writeFileSync(file, pinned);
+  if (letters !== null) fs.writeFileSync(path.join(data, 'letters.json'), typeof letters === 'string' ? letters : JSON.stringify(letters));
   return { root, repo, inst, data, home, file, cwd: path.join(inst, seat) };
 }
 function run(w, payload, env = {}) {
@@ -52,23 +57,92 @@ test('after a compact start, the seat file\'s exact bytes are in the injected co
   assert.ok(r.ctx.includes('exo_memory/pinned/librarian.md'), 'the injection names the file it carries');
 });
 
-// A builder's seat: its startup is not served and its cap is 2,000 bytes (the fixed seats' rows are at the end).
+// A builder's seat: its folder is sibling-<id>, its file is named by its letter, its cap is 2,000 bytes (the fixed seats' rows are at the end).
+// The folder name and the pane id differ on purpose: the app mints the folder's id apart from the pane's.
 const BUILDER = 'sibling-0845a868';
+const PANE = '6fe15f0a-1111-4222-8333-444455556666', LETTER = 'C';
+const builderWorld = (pinned, { letters = { [PANE]: LETTER }, name = LETTER } = {}) => world({ seat: BUILDER, pinned, name, letters });
+/** Run the hook as the builder pane PANE: the app's env id and a payload whose session id is the same pane. */
+const runAsPane = (w, source, { pane = PANE, session = pane } = {}) => run(w, { source, cwd: w.cwd, session_id: session }, pane === null ? {} : { CONSONANCE_PANE: pane });
 
-test('at a resume the seat file is injected too, and at a builder\'s startup it is not (the intake carries a start)', () => {
-  const w = world({ seat: BUILDER, pinned: CARRY });
-  assert.ok(run(w, { source: 'resume', cwd: w.cwd }).ctx.includes(CARRY), 'resume');
-  const s = run(w, { source: 'startup', cwd: w.cwd });
-  assert.strictEqual(s.status, 0);
-  assert.strictEqual(s.stdout, '', 'startup: nothing on stdout');
+test('a builder is served its letter\'s carry at a startup, a resume and a compaction', () => {
+  const w = builderWorld(CARRY);
+  for (const source of ['startup', 'resume', 'compact']) {
+    const r = runAsPane(w, source);
+    assert.strictEqual(r.status, 0, source);
+    assert.ok(r.ctx && r.ctx.includes(CARRY), `${source}: the carry, word for word`);
+    assert.ok(r.ctx.includes(`exo_memory/pinned/${LETTER}.md`), `${source}: the injection names the letter's file`);
+  }
+  assert.deepStrictEqual(ledger(w).filter((x) => x.event === 'emitted').map((x) => [x.source, x.seat, x.letter]),
+    [['startup', BUILDER, LETTER], ['resume', BUILDER, LETTER], ['compact', BUILDER, LETTER]], 'the ledger names the folder and the letter');
+});
+
+test('a builder with no carry file gets nothing, no error, and the start goes on', () => {
+  const w = builderWorld(null);
+  const r = runAsPane(w, 'startup');
+  assert.strictEqual(r.status, 0);
+  assert.strictEqual(r.stdout, '', 'nothing on stdout');
+  assert.deepStrictEqual(ledger(w).map((x) => [x.event, x.letter, x.code]), [['none', LETTER, 'ENOENT']], 'one row: no file, not an error');
+});
+
+test('a builder is never served a file named by its folder', () => {
+  const w = builderWorld('the folder\'s carry', { name: BUILDER });   // pinned/sibling-0845a868.md exists; pinned/C.md does not
+  for (const source of ['startup', 'compact']) assert.strictEqual(runAsPane(w, source).stdout, '', source);
+});
+
+test('a builder folder whose pane has no letter gets nothing (no pane id, an id not in the record, no record)', () => {
+  const unknown = builderWorld(CARRY, { letters: { 'another-pane': 'B' } });
+  assert.strictEqual(runAsPane(unknown, 'startup').stdout, '', 'an id the record does not name');
+  assert.strictEqual(runAsPane(builderWorld(CARRY), 'startup', { pane: null, session: PANE }).stdout, '', 'no CONSONANCE_PANE, though the session id has a letter');
+  const none = world({ seat: BUILDER, pinned: CARRY, name: LETTER });   // no letters.json at all
+  const r = runAsPane(none, 'compact');
+  assert.strictEqual(r.status, 0);
+  assert.strictEqual(r.stdout, '', 'no letters.json');
+  assert.ok(ledger(unknown).every((x) => x.event === 'skipped'), 'each is a skipped row');
+});
+
+test('a session that is not the pane\'s own gets nothing, even in the builder\'s folder', () => {
+  const w = builderWorld(CARRY);
+  assert.strictEqual(runAsPane(w, 'startup', { session: 'some-other-session' }).stdout, '', 'a different session id');
+  assert.strictEqual(run(w, { source: 'startup', cwd: w.cwd }, { CONSONANCE_PANE: PANE }).stdout, '', 'no session id');
+});
+
+test('a record that is half written, or a letter not in the letter\'s shape, serves nothing and exits 0', () => {
+  const torn = builderWorld(CARRY, { letters: `{"${PANE}":"C","9f` });
+  const r = runAsPane(torn, 'startup');
+  assert.strictEqual(r.status, 0);
+  assert.strictEqual(r.stdout, '', 'a torn letters.json');
+  assert.ok(ledger(torn).some((x) => x.event === 'error'), 'the torn record is an error row');
+  for (const bad of ['#', '../librarian', 'c', 'main', '']) {
+    // a file waits where the bad letter would point, so only the shape check stands between it and the context
+    const w = world({ seat: BUILDER, pinned: null, letters: { [PANE]: bad } });
+    const at = path.join(w.repo, 'exo_memory', 'pinned', `${bad}.md`);
+    fs.mkdirSync(path.dirname(at), { recursive: true });
+    fs.writeFileSync(at, CARRY);
+    assert.strictEqual(runAsPane(w, 'startup').stdout, '', `letter ${JSON.stringify(bad)}`);
+  }
+});
+
+test('a fixed seat is served its own file even when its pane id has a letter', () => {
+  const w = world({ seat: 'main', pinned: CARRY, letters: { [PANE]: 'D' } });
+  fs.writeFileSync(path.join(w.repo, 'exo_memory', 'pinned', 'D.md'), 'the letter D\'s file');
+  const r = runAsPane(w, 'startup');
+  assert.ok(r.ctx && r.ctx.includes(CARRY), 'main.md, word for word');
+  assert.ok(!r.ctx.includes('the letter D\'s file'), 'never D.md');
+});
+
+test('a seat that is neither fixed nor a builder is served as before: after a compaction, not at a startup', () => {
+  const w = world({ seat: 'third-place', pinned: CARRY });
+  assert.ok(run(w, { source: 'compact', cwd: w.cwd }).ctx.includes(CARRY), 'compact');
+  assert.strictEqual(run(w, { source: 'startup', cwd: w.cwd }).stdout, '', 'startup');
 });
 
 test('a file over 2,000 bytes is injected up to the cap with a line saying it was cut, never dropped', () => {
   // 1,999 ASCII bytes and then a 3-byte character straddling the cap: the cut must not split it.
   const head = 'a'.repeat(1999), body = head + '—' + 'tail that is past the cap\n'.repeat(40);
-  const w = world({ seat: BUILDER, pinned: body });
+  const w = builderWorld(body);
   const size = Buffer.byteLength(body);
-  const r = run(w, { source: 'compact', cwd: w.cwd });
+  const r = runAsPane(w, 'compact');
   assert.strictEqual(r.status, 0);
   assert.ok(r.ctx.includes(head), 'the first 1,999 bytes are there');
   assert.ok(!r.ctx.includes('tail that is past the cap'), 'nothing past the cap');
@@ -76,14 +150,14 @@ test('a file over 2,000 bytes is injected up to the cap with a line saying it wa
   const cut = r.ctx.split('\n').find((l) => /\bcut\b/i.test(l));
   assert.ok(cut, 'a line says it was cut');
   assert.ok(cut.includes(String(size)) || cut.includes(size.toLocaleString('en-US')), `the cut line gives the file's size (${size}): ${cut}`);
-  assert.ok(cut.includes(`exo_memory/pinned/${BUILDER}.md`), 'the cut line names the file to open for the rest');
+  assert.ok(cut.includes(`exo_memory/pinned/${LETTER}.md`), 'the cut line names the file to open for the rest');
   assert.ok(ledger(w).some((x) => x.event === 'emitted' && x.cut === true), 'the ledger records the cut');
 });
 
 test('a file of exactly 2,000 bytes is whole and carries no cut line', () => {
   const body = 'b'.repeat(2000);
-  const w = world({ seat: BUILDER, pinned: body });
-  const r = run(w, { source: 'compact', cwd: w.cwd });
+  const w = builderWorld(body);
+  const r = runAsPane(w, 'compact');
   assert.ok(r.ctx.includes(body));
   assert.ok(!/\bcut\b/i.test(r.ctx));
   assert.deepStrictEqual(ledger(w).filter((x) => x.event === 'emitted').map((x) => [x.bytes, x.cut]), [[2000, false]], 'the ledger records it whole, not cut');
@@ -117,12 +191,12 @@ test('a payload that is not JSON, or a cwd that is not a seat, injects nothing a
 });
 
 test('each seat gets its own file only', () => {
-  const w = world({ seat: 'sibling-0845a868', pinned: 'C carry' });
+  const w = builderWorld('C carry');
   fs.writeFileSync(path.join(w.repo, 'exo_memory', 'pinned', 'librarian.md'), 'the librarian\'s carry');
-  const r = run(w, { source: 'compact', cwd: w.cwd });
+  const r = runAsPane(w, 'compact');
   assert.ok(r.ctx.includes('C carry'));
   assert.ok(!r.ctx.includes('the librarian\'s carry'));
-  assert.ok(r.ctx.includes('exo_memory/pinned/sibling-0845a868.md'));
+  assert.ok(r.ctx.includes(`exo_memory/pinned/${LETTER}.md`));
 });
 
 test('a fresh pane, an overseer run and a dreaming instance get nothing', () => {
@@ -152,8 +226,8 @@ test('at a startup each fixed seat is served its own carry, word for word', () =
   }
 });
 
-test('at a startup a builder is still not served and leaves no ledger row', () => {
-  const w = world({ seat: BUILDER, pinned: CARRY });
+test('at a startup a folder that is neither fixed nor a builder is not served and leaves no ledger row', () => {
+  const w = world({ seat: 'third-place', pinned: CARRY });
   const r = run(w, { source: 'startup', cwd: w.cwd });
   assert.strictEqual(r.status, 0);
   assert.strictEqual(r.stdout, '', 'nothing on stdout');
