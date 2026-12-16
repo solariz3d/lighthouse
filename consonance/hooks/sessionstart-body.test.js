@@ -66,7 +66,7 @@ const lineOf = (out) => JSON.parse(out).hookSpecificOutput.additionalContext.spl
 function wake(over = {}) {
   const repo = over.repo || repoAt({ commitAt: '2026-11-11T18:00:00-06:00', syncedAt: '2026-11-11T23:32:51-06:00' });
   const home = over.home || homeFor(repo.dir);
-  const data = tmp('body-data-');
+  const data = over.data || tmp('body-data-');
   const cwd = over.cwd || seat();
   const payload = { source: 'resume', transcript_path: over.transcript === undefined ? transcript([REPLY, SYNTH]) : over.transcript, cwd, ...(over.payload || {}) };
   const r = run(payload, { USERPROFILE: home, HOME: home, CONSONANCE_DATA: data, BODY_NOW: '2026-11-13T08:42:47-06:00', ...(over.env || {}) });
@@ -361,4 +361,88 @@ test('RESTORE with no room left under the cap is one line naming the note', () =
   assert.ok(r, w.out);
   assert.match(r.label, /^\[restore\] not carried\b.*exo_memory\/librarian\/2026-11-13\.md/, r.label);
   assert.deepStrictEqual(r.body, []);
+});
+
+// ── D730: the seat's own last map line (wake tip 4, exo_memory/loop/map_wake_tips_2026-12-16.md:9) ──
+// The seat and its letter come from sessionstart-pinned.js (seatOf: the cwd's folder directly under the instances folder; letterOf: <data>/letters.json
+// by the pane id, only for the pane's own session). The line is the map file's last non-empty line, numbered, at most 1,000 characters.
+/** A seat folder `name` under an instances folder, a home naming both, and a data folder whose letters.json gives `pane` the letter `letter`. */
+function mapSeat({ name = 'sibling-1234', pane = 'pane-o-1', letter = 'O', map = {} } = {}) {
+  const repo = repoAt({ commitAt: '2026-11-11T18:00:00-06:00', syncedAt: '2026-11-11T23:32:51-06:00' });
+  for (const [rel, text] of Object.entries(map)) { const f = path.join(repo.dir, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); }
+  const inst = tmp('body-instances-'), cwd = path.join(inst, name); fs.mkdirSync(cwd, { recursive: true });
+  const data = tmp('body-data-'); fs.writeFileSync(path.join(data, 'letters.json'), JSON.stringify({ [pane]: letter }));
+  return { repo, home: homeFor(repo.dir, { instances: inst }), cwd, data, pane };
+}
+const mapWake = (s, over = {}) => wake({ repo: s.repo, home: s.home, cwd: s.cwd, data: s.data, env: { CONSONANCE_PANE: s.pane },
+  payload: { session_id: s.pane, ...(over.payload || {}) } });
+const ctxOf = (w) => JSON.parse(w.out).hookSpecificOutput.additionalContext.split('\n');
+
+test('D730 a builder seat\'s wake shows its own map\'s last non-empty line, numbered, under the body line', () => {
+  const s = mapSeat({ map: { 'exo_memory/map/O.md': '# O\r\n\r\n### O, D729 tools: an older entry\r\nits paragraph\r\n- 2026-12-16 D730 lastline: the newest line\r\n\r\n\r\n' } });
+  const w = mapWake(s);
+  assert.strictEqual(w.status, 0, w.err);
+  const ls = ctxOf(w);
+  assert.match(ls[0], /^\[body\] /);
+  assert.strictEqual(ls[1], '[map] exo_memory/map/O.md, your last line (line 5):');
+  assert.strictEqual(ls[2], '- 2026-12-16 D730 lastline: the newest line', 'CRLF read as LF, trailing blank lines skipped');
+});
+
+test('D730 the letter is the pane\'s from letters.json, never the folder: pane P in folder sibling-1234 reads map/P.md', () => {
+  const s = mapSeat({ letter: 'P', map: { 'exo_memory/map/O.md': 'not this one\n', 'exo_memory/map/P.md': 'P\'s line\n' } });
+  const ls = ctxOf(mapWake(s));
+  assert.strictEqual(ls[1], '[map] exo_memory/map/P.md, your last line (line 1):');
+  assert.strictEqual(ls[2], 'P\'s line');
+});
+
+test('D730 a session that is not the pane\'s own gets no map line read, and says why', () => {
+  const s = mapSeat({ map: { 'exo_memory/map/O.md': 'line\n' } });
+  const ls = ctxOf(mapWake(s, { payload: { session_id: 'someone-else' } }));
+  assert.strictEqual(ls[1], '[map] not read: no letter for this seat (not the pane\'s own session)');
+  assert.ok(!ls.includes('line'));
+});
+
+test('D730 a cwd that is no seat (not directly under the instances folder) gets no map line at all', () => {
+  const s = mapSeat({ map: { 'exo_memory/map/O.md': 'line\n' } });
+  const deeper = path.join(s.cwd, 'worktree'); fs.mkdirSync(deeper);
+  const ctx = JSON.parse(wake({ repo: s.repo, home: s.home, cwd: deeper, data: s.data, env: { CONSONANCE_PANE: s.pane }, payload: { session_id: s.pane } }).out).hookSpecificOutput.additionalContext;
+  assert.ok(!ctx.includes('[map]'), ctx);
+});
+
+test('D730 the chair (seat main) reads exo_memory/muscle_map.md, its master, not a letter map', () => {
+  const s = mapSeat({ name: 'main', letter: 'D', map: { 'exo_memory/muscle_map.md': '# muscle\nthe chair\'s line\n', 'exo_memory/map/D.md': 'not the chair\'s\n' } });
+  const ls = ctxOf(mapWake(s));
+  assert.strictEqual(ls[1], '[map] exo_memory/muscle_map.md, your last line (line 2):');
+  assert.strictEqual(ls[2], 'the chair\'s line');
+});
+
+test('D730 a missing map, an empty map and an over-long line each say so in one line, and the start goes on', () => {
+  const none = ctxOf(mapWake(mapSeat()));
+  assert.strictEqual(none[1], '[map] not read: exo_memory/map/O.md: ENOENT');
+  const empty = ctxOf(mapWake(mapSeat({ map: { 'exo_memory/map/O.md': '\n  \n' } })));
+  assert.strictEqual(empty[1], '[map] exo_memory/map/O.md has no lines yet');
+  const long = 'x'.repeat(1500);
+  const cut = ctxOf(mapWake(mapSeat({ map: { 'exo_memory/map/O.md': `a\n${long}\n` } })));
+  assert.strictEqual(cut[2], `${'x'.repeat(1000)} [cut at 1000 of 1500 characters; open line 2]`);
+});
+
+test('D730 the ledger row names whose map was read (map_src); a cwd that is no seat carries no map_src', () => {
+  const s = mapSeat({ map: { 'exo_memory/map/O.md': 'line\n' } });
+  mapWake(s);
+  const row = JSON.parse(fs.readFileSync(path.join(s.data, 'sessionstart-body.jsonl'), 'utf8').trim().split('\n').pop());
+  assert.strictEqual(row.map_src, 'O');
+  const w = wake({ payload: { session_id: 'sess-x' } });
+  assert.strictEqual(JSON.parse(fs.readFileSync(path.join(w.data, 'sessionstart-body.jsonl'), 'utf8').trim().split('\n').pop()).map_src, undefined);
+});
+
+test('D730 the librarian (letter M) gets its map line above [room], and the whole start still stays under the 10,000-character cap', () => {
+  const lines = ['# note', ...Array.from({ length: 10 }, (_, k) => section(k + 1, 9, 99)).flat()];
+  const s = mapSeat({ name: 'librarian', pane: 'lib-pane', letter: 'M', map: { 'exo_memory/map/M.md': `- ${'m'.repeat(1400)}\n`, 'exo_memory/librarian/2026-11-13.md': lines.join('\n') + '\n' } });
+  withCheck(s.repo, '[handoff-check] machine D\n' + Array.from({ length: 40 }, (_, i) => `  OWED  line ${i} `.padEnd(99, '.')).join('\n'));
+  const w = mapWake(s);
+  const ctx = JSON.parse(w.out).hookSpecificOutput.additionalContext, ls = ctx.split('\n');
+  assert.strictEqual(ls[1], '[map] exo_memory/map/M.md, your last line (line 1):');
+  assert.match(ls[3], /^\[room\] /);
+  assert.ok(ctx.length <= 10000, `the whole start stays under the cap: ${ctx.length}`);
+  assert.match(restoreOf(w.out).label, /\bheld\b/, 'the restore gave way to the map line, not the cap');
 });

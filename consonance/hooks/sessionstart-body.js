@@ -9,6 +9,8 @@
  *   [body] machine <tag> · model <id>[ (last reply)] · effort <level> (<env|last reply|saved>)|not readable · context <N>k <to resend|at last reply
  *   HH:MM|before compaction> · HEAD <sha> · origin/main last synced <age> ago, <b> behind by that copy · shelf built at <sha>[, <n> commits behind HEAD]
  *   · source <source>
+ *   [map] exo_memory/map/<letter>.md, your last line (line <n>):   (D730: a seat only, by sessionstart-pinned.js's seatOf and letterOf)
+ *   <that line, at most 1,000 characters>
  *
  * For the LIBRARIAN's cwd only, a second line: its newest dated note, the Third Place's newest file and the other machine's newest handoffs, each
  * picked by the DATE IN ITS NAME (a pull stamps every file with one mtime), read at HEAD <sha>. required() is the list W4's wake gate holds the seat to;
@@ -186,6 +188,36 @@ function restore(repo, note, cap, held) {
     lines[s], ...lines.slice(a)].join('\n');
 }
 
+// D730: the seat's own last map line, so a waking sees where its letter left off before it reads anything. The seat and the letter are
+// sessionstart-pinned.js's seatOf and letterOf (installed beside this file), never a third rule: a cwd that is no seat gets no line, and a seat
+// with no letter says why. The chair (seat main) has no letter map; its master is exo_memory/muscle_map.md (map/README.md law 1). The maps
+// share no heading shape (some end in "- <date>" bullets, some in a "### " entry and its paragraph), so the line is the file's last non-empty one.
+let PINNED = null, PINNED_ERR = null;
+try { PINNED = require('./sessionstart-pinned.js'); } catch (e) { PINNED_ERR = String((e && e.code) || (e && e.message) || e).slice(0, 80); }
+const MAP_LINE_CAP = 1000;   // characters of the line at most; the rest is one open away
+/** { text, who } for a seat, null for a cwd that is no seat. `who` is the letter (or 'main') when read, else the reason, for the ledger. */
+function mapLine(repo, payload) {
+  if (!PINNED) return { text: `[map] not read: sessionstart-pinned.js did not load (${PINNED_ERR})`, who: 'no seatOf' };
+  const seat = PINNED.seatOf(payload.cwd);
+  if (!seat) return null;
+  let rel, who;
+  if (seat.toLowerCase() === 'main') { rel = 'exo_memory/muscle_map.md'; who = 'main'; } else {
+    const l = PINNED.letterOf(process.env.CONSONANCE_PANE, payload.session_id, DATA);
+    if (!l.letter) return { text: `[map] not read: no letter for this seat (${l.reason})`, who: l.reason };
+    rel = `exo_memory/map/${l.letter}.md`; who = l.letter;
+  }
+  if (!repo) return { text: `[map] not read: ${rel}: the room is not readable`, who };
+  let raw;
+  try { raw = fs.readFileSync(path.join(repo, rel), 'utf8'); } catch (e) { return { text: `[map] not read: ${rel}: ${e.code || e.message}`, who }; }
+  const lines = raw.replace(/^﻿/, '').replace(/\r\n/g, '\n').split('\n');
+  let i = lines.length - 1;
+  while (i >= 0 && !lines[i].trim()) i--;
+  if (i < 0) return { text: `[map] ${rel} has no lines yet`, who };
+  const last = lines[i];
+  const shown = last.length > MAP_LINE_CAP ? `${last.slice(0, MAP_LINE_CAP)} [cut at ${MAP_LINE_CAP} of ${last.length} characters; open line ${i + 1}]` : last;
+  return { text: `[map] ${rel}, your last line (line ${i + 1}):\n${shown}`, who };
+}
+
 /** The body line and the librarian's clause, each field caught on its own. Returns { text, srcs }. */
 function build(payload, t) {
   const src = { model: 'none', effort: 'none', ctx: 'none' };
@@ -233,6 +265,8 @@ function build(payload, t) {
 
   const line = `[body] machine ${machine} · model ${modelText} · effort ${effortText} · context ${ctxText} · HEAD ${head || 'not readable'} · origin/main ${originText} · shelf ${shelfText} · source ${source}`;
   let text = line;
+  const map = field(() => mapLine(repo, payload));
+  if (map) { text += '\n' + map.text; src.map = map.who; }
   let noteAt = null;   // the wake gate's ruled bar: which dated note, and how many lines it had at this wake (its S at the next wake is that + 1)
   if (isLibrarianCwd(payload.cwd)) {
     let req = null;   // required()'s answer, read again by the restore below
@@ -281,6 +315,7 @@ function main() {
   const { text, src, noteAt } = build(payload, now());
   process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: text } }));
   ledger({ event: 'emitted', source, bytes: Buffer.byteLength(text), ms: Date.now() - t0, model_src: src.model, effort_src: src.effort, ctx_src: src.ctx,
+    ...(src.map ? { map_src: src.map } : {}),
     ...(noteAt ? { session: payload.session_id || null, note: noteAt.note, note_lines: noteAt.lines } : {}) });   // read by wake-gate.js startLine()
 }
 
