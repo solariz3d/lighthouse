@@ -146,6 +146,32 @@ pub fn fresh_line_due(context: Option<u64>, line: u64) -> bool {
     context.is_some_and(|n| n >= line)
 }
 
+/// THE READ GRACE (D727): how long a seat's last reply stays on its pane, from the turn's end (its Stop stamp), before the fresh line
+/// may start the seat fresh. On L on 12-16 the line fired 2-3 s after each of three replies ended, and he lost every one of them on
+/// screen ("couldnt read your last output again before it reset"). Nothing in the app knows whether he has read a reply, so the line
+/// waits long enough to read it; a reply he answers inside the grace starts a new turn, and the grace starts again at its end.
+pub const FRESH_LINE_READ_GRACE_MS: u64 = 10 * 60_000;
+
+/// May the fresh line take a seat that is over the line and idle? Only when its last reply has been on screen for the read grace
+/// (`turn_ended_ms`, the turn's Stop stamp) and his hand is not in the composer: a reply he is answering is a reply he is reading. A
+/// turn end that is unknown, or later than now, is never read as old enough.
+pub fn fresh_line_read(composer_empty: bool, turn_ended_ms: Option<u64>, now_ms: u64) -> bool {
+    composer_empty && turn_ended_ms.is_some_and(|t| t <= now_ms && now_ms - t >= FRESH_LINE_READ_GRACE_MS)
+}
+
+/// The line the app writes on a seat's pane when it starts the seat fresh, before the new session writes: dim, on a line of its own,
+/// naming why (the retire marker's own text) and where the thread went, so the pane says the line fired and the reply above it is
+/// not the new session's. The reason is the app's own marker text, still treated as untrusted: control characters (an escape would
+/// restyle the pane) are dropped and it is cut to `NOTICE_WHY_MAX` characters.
+pub fn fresh_notice(why: &str, attic_dir: &Path) -> String {
+    let clean: String = why.chars().filter(|c| !c.is_control()).collect();
+    let clean = clean.trim();
+    let why: String = if clean.is_empty() { "no reason recorded".to_string() } else { clean.chars().take(NOTICE_WHY_MAX).collect() };
+    format!("\r\n\x1b[2m— the app started this seat fresh: it went fresh ({why}). Its whole thread is kept in the attic: {} —\x1b[0m\r\n", attic_dir.display())
+}
+
+const NOTICE_WHY_MAX: usize = 120;
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -336,5 +362,81 @@ mod tests {
     #[test]
     fn no_recorded_context_is_never_due() {
         assert!(!fresh_line_due(None, FRESH_LINE));
+    }
+
+    // D727: the read grace. NOW is any clock reading; the turn ends are placed against it.
+    const NOW: u64 = 1_797_432_250_581;
+
+    /// THE DEFECT (L, 12-16, three times): the line fired 2-3 s after the reply ended, and the reply was gone before he read it.
+    #[test]
+    fn a_reply_that_ended_seconds_ago_is_not_cut() {
+        assert!(!fresh_line_read(true, Some(NOW - 2_000), NOW), "2 s after the reply, as on L at 07:23");
+        assert!(!fresh_line_read(true, Some(NOW - 3_000), NOW), "3 s after, as at 07:49");
+    }
+
+    #[test]
+    fn a_reply_one_second_short_of_the_grace_still_waits() {
+        assert!(!fresh_line_read(true, Some(NOW - (FRESH_LINE_READ_GRACE_MS - 1_000)), NOW));
+    }
+
+    #[test]
+    fn a_reply_on_screen_for_the_whole_grace_may_go_fresh() {
+        assert!(fresh_line_read(true, Some(NOW - FRESH_LINE_READ_GRACE_MS), NOW), "exactly the grace");
+        assert!(fresh_line_read(true, Some(NOW - 3 * FRESH_LINE_READ_GRACE_MS), NOW), "long past it");
+    }
+
+    /// His hand in the composer is him answering the reply: never cut over his typing, however long the reply has been up.
+    #[test]
+    fn his_typing_in_the_composer_holds_the_line() {
+        assert!(!fresh_line_read(false, Some(NOW - 3 * FRESH_LINE_READ_GRACE_MS), NOW));
+    }
+
+    /// An unknown turn end, or one stamped after now (a clock step), is never read as old enough.
+    #[test]
+    fn an_unknown_or_future_turn_end_holds_the_line() {
+        assert!(!fresh_line_read(true, None, NOW), "no Stop stamp");
+        assert!(!fresh_line_read(true, Some(NOW + 60_000), NOW), "a stamp from the future");
+    }
+
+    /// The grace is minutes, not seconds: a pin on the figure, so a later edit to it is a decision, not a slip.
+    #[test]
+    fn the_read_grace_is_ten_minutes() {
+        assert_eq!(FRESH_LINE_READ_GRACE_MS, 600_000);
+    }
+
+    fn attic() -> PathBuf {
+        PathBuf::from("C:/Users/x/.claude/consonance-attic/C--Consonance-instances-librarian")
+    }
+
+    /// The pane says the line fired, why, and where the whole thread is kept, on a dim line of its own (the pane's divider under it
+    /// already says the new session has not read what is above).
+    #[test]
+    fn the_notice_says_why_the_seat_went_fresh_and_where_its_thread_is() {
+        let n = fresh_notice("fresh line: context 161000", &attic());
+        assert!(n.starts_with("\r\n\x1b[2m") && n.ends_with("\x1b[0m\r\n"), "a dim line of its own: {n:?}");
+        let inner = &n["\r\n\x1b[2m".len()..n.len() - "\x1b[0m\r\n".len()];
+        assert!(!inner.contains('\n') && !inner.contains('\r'), "one line: {inner:?}");
+        assert!(inner.contains("went fresh (fresh line: context 161000)"), "{inner}");
+        assert!(inner.contains(&format!("kept in the attic: {}", attic().display())), "names the attic folder: {inner}");
+    }
+
+    /// Edge: a marker with no text still yields a notice, and says it has no reason rather than an empty pair of brackets.
+    #[test]
+    fn a_notice_with_no_recorded_reason_says_so() {
+        let n = fresh_notice("  \n", &attic());
+        assert!(n.contains("went fresh (no reason recorded)"), "{n}");
+    }
+
+    /// Edge: the reason is printed onto his pane, so an escape or a line break in it cannot restyle or break the line, and a long one
+    /// is cut.
+    #[test]
+    fn the_notice_drops_control_characters_and_cuts_a_long_reason() {
+        let n = fresh_notice("lap close\x1b[31m: D726\r\nfiled", &attic());
+        let inner = &n["\r\n\x1b[2m".len()..n.len() - "\x1b[0m\r\n".len()];
+        assert!(!inner.chars().any(|c| c.is_control()), "{inner:?}");
+        assert!(inner.contains("lap close[31m: D726filed"), "{inner:?}");
+        let long = "x".repeat(500);
+        let n = fresh_notice(&long, &attic());
+        assert!(n.contains(&format!("({})", "x".repeat(NOTICE_WHY_MAX))) && !n.contains(&"x".repeat(NOTICE_WHY_MAX + 1)), "cut at the max");
     }
 }

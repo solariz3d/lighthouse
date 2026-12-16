@@ -12437,7 +12437,12 @@ fn start_fixed_seat_lap_close_watch(app: AppHandle, sid: &'static str) {
                 sized = Some((key, context, open));
             }
             let Some((_, context, open)) = sized.clone() else { continue };
-            if let Some(n) = fresh_line_tick(enabled, awake, context, ready, inbox, leaving, open) {
+            // D727: over the line and idle is not enough. The last reply stays on his screen for the read grace from this seat's own
+            // Stop stamp, and the line never fires over his typing (`retire::fresh_line_read`); the screen is read only when due.
+            let now_ms = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
+            if let Some(n) = fresh_line_tick(enabled, awake, context, ready, inbox, leaving, open)
+                .filter(|_| retire::fresh_line_read(pane_state(&app.state::<PaneEmus>(), sid).1, stamp_written_at(sid), now_ms))
+            {
                 let _ = retire::mark(&data_dir(), sid, &format!("fresh line: context {n}"));
                 let outcome = fixed_seat_respawn_fresh(&app, sid);
                 chair_audit(&app, format!("{seat} went fresh at the fresh line ({}k): {outcome}", n / 1000));
@@ -12464,7 +12469,15 @@ fn fixed_seat_respawn_fresh(app: &AppHandle, sid: &'static str) -> String {
     }
     std::thread::sleep(Duration::from_millis(500)); // the killed child lets go of its transcript before the move
     let _ = fs::write(PathBuf::from(&cwd).join("CLAUDE.md"), intake);
+    // D727: why it goes fresh, read before `retire_on_spawn` spends the marker
+    let why = fs::read_to_string(retire::marker_path(&data_dir(), sid)).unwrap_or_default();
     let retired = retire_on_spawn(sid, &cwd);
+    if retired {
+        // D727: the pane says it went fresh, why, and where the thread is: written onto the old screen before the new child exists,
+        // so the pane's kept screen (ui/term.js `resetForReopen`) holds it above the divider, under the last reply
+        let attic = sync_launch::attic_for(Path::new(&home()), &encode_cwd(&cwd), sid, "").parent().map(Path::to_path_buf).unwrap_or_default();
+        let _ = app.emit("pty-output", PtyChunk { pane: sid.to_string(), data: retire::fresh_notice(&why, &attic).into_bytes() });
+    }
     let resume = transcript.exists();
     let (out, failed) = match spawn_claude_pane(app.clone(), sid.to_string(), cwd, resume, true) {
         Ok(session) => {
@@ -33575,6 +33588,33 @@ mod l370_fixed_seat_retire_tests {
         }
         let line = b.find("fresh_line_tick(").unwrap();
         assert_eq!(b[..line].matches("retire::mark(").count(), 2, "before the size decides, only the lap close's own two marks");
+    }
+
+    /// D727 (L, 12-16: three replies cut 2-3 s after they ended): the size alone never sends a seat fresh. The tick's answer passes
+    /// the read gate (`retire::fresh_line_read`, pinned in retire.rs) on the composer and this seat's own Stop stamp before the marker
+    /// is written, so a seat over the line keeps its last reply on screen for the read grace, and never goes fresh over his typing.
+    #[test]
+    fn the_fresh_line_waits_for_the_read_grace_and_his_typing() {
+        let b = body(&src(), "fn start_fixed_seat_lap_close_watch(");
+        let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("{n}"));
+        assert!(b.contains("fresh_line_tick(enabled, awake, context, ready, inbox, leaving, open)\n                .filter(|_| retire::fresh_line_read("), "the tick passes the read gate");
+        assert!(b.contains("pane_state(&app.state::<PaneEmus>(), sid).1"), "the composer is read");
+        assert!(b.contains("stamp_written_at(sid)"), "the turn's end is this seat's own Stop stamp");
+        assert!(at("retire::fresh_line_read(") < at("\"fresh line: context {n}\""), "the gate before the marker");
+    }
+
+    /// D727: a respawn says on the pane that it went fresh and why. The marker's reason is read before the spawn spends the marker;
+    /// the line is written only for a real retire (a failed move RESUMES, and the resume's reset clears the pane anyway), and before
+    /// the new child is started, so the pane's kept screen holds it above the divider and no new output can come before it.
+    #[test]
+    fn the_respawn_says_on_the_pane_that_it_went_fresh() {
+        let b = body(&src(), "fn fixed_seat_respawn_fresh(");
+        let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("{n}"));
+        assert!(at("retire::marker_path(&data_dir(), sid)") < at("retire_on_spawn(sid, &cwd)"), "the reason, before the marker is spent");
+        assert!(at("retire_on_spawn(sid, &cwd)") < at("if retired {"));
+        assert!(at("if retired {") < at("app.emit(\"pty-output\", PtyChunk {"));
+        assert!(b.contains("data: retire::fresh_notice(&why, "), "the notice is retire.rs's");
+        assert!(at("app.emit(\"pty-output\", PtyChunk {") < at("spawn_claude_pane("), "before the new child can write");
     }
 }
 
