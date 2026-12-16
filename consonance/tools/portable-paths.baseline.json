@@ -2,7 +2,7 @@
   "_": "Exemption list for portable-paths.js. Every entry is a site that EXISTS today. A site not listed here fails the guard. Removing a site from the code and re-running --update is always welcome; adding one requires a deliberate --update and shows up in the diff.",
   "generated_by": "node consonance/tools/portable-paths.js --update",
   "counts": {
-    "BENIGN-TEST": 502,
+    "BENIGN-TEST": 513,
     "BENIGN-FIXTURE": 12,
     "REVIEW": 8,
     "DISGUISED": 15,
@@ -207,6 +207,62 @@
       "file": "consonance/hooks/graph-write-gate.test.js",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
+      "text": "'cat exo_memory/loop/graph_L370.json && echo done > C:/tmp/out.txt',",
+      "key": "consonance/hooks/graph-write-gate.test.js\u0000'cat exo_memory/loop/graph_L370.json && echo done > C:/tmp/out.txt',\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/graph-write-gate.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "'cat exo_memory/loop/graph_L370.json || echo missing > C:/tmp/log.txt',",
+      "key": "consonance/hooks/graph-write-gate.test.js\u0000'cat exo_memory/loop/graph_L370.json || echo missing > C:/tmp/log.txt',\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/graph-write-gate.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "'cat exo_memory/loop/graph_L370.json; cp notes.md C:/tmp/notes.md',",
+      "key": "consonance/hooks/graph-write-gate.test.js\u0000'cat exo_memory/loop/graph_L370.json; cp notes.md C:/tmp/notes.md',\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/graph-write-gate.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "'cat exo_memory/loop/graph_L370.json\\ncp notes.md C:/tmp/notes.md',",
+      "key": "consonance/hooks/graph-write-gate.test.js\u0000'cat exo_memory/loop/graph_L370.json\\ncp notes.md C:/tmp/notes.md',\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/graph-write-gate.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "['cat exo_memory/loop/graph_L370.json; cp --recursive C:/old/exo_memory .', 'Bash'],",
+      "key": "consonance/hooks/graph-write-gate.test.js\u0000['cat exo_memory/loop/graph_L370.json; cp --recursive C:/old/exo_memory .', 'Bash'],\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/graph-write-gate.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "['cat exo_memory/loop/graph_L370.json; git -C C:/w checkout HEAD~1 -- exo_memory/loop/graph_L370.json', 'Bash'],",
+      "key": "consonance/hooks/graph-write-gate.test.js\u0000['cat exo_memory/loop/graph_L370.json; git -C C:/w checkout HEAD~1 -- exo_memory/loop/graph_L370.json', 'Bash'],\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/graph-write-gate.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "['cat exo_memory/loop/graph_L370.json; mv exo_memory/loop C:/tmp/old', 'Bash'],",
+      "key": "consonance/hooks/graph-write-gate.test.js\u0000['cat exo_memory/loop/graph_L370.json; mv exo_memory/loop C:/tmp/old', 'Bash'],\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/graph-write-gate.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "['type exo_memory\\\\loop\\\\graph_L370.json; copy C:\\\\tmp\\\\g.json %G%', 'PowerShell'],",
+      "key": "consonance/hooks/graph-write-gate.test.js\u0000['type exo_memory\\\\loop\\\\graph_L370.json; copy C:\\\\tmp\\\\g.json %G%', 'PowerShell'],\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/graph-write-gate.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
       "text": "call('Edit', { file_path: 'C:\\\\consonance-scratch\\\\e-l370\\\\exo_memory\\\\loop\\\\GRAPH_L370.json', old_string: 'a', new_string: 'b' }),",
       "key": "consonance/hooks/graph-write-gate.test.js\u0000call('Edit', { file_path: 'C:\\\\consonance-scratch\\\\e-l370\\\\exo_memory\\\\loop\\\\GRAPH_L370.json', old_string: 'a', new_string: 'b' }),\u0000#1"
     },
@@ -216,6 +272,13 @@
       "verdict": "BENIGN-TEST",
       "text": "const d = G.decide(write('C:/Users/x/Desktop/lighthouse/exo_memory/loop/graph_L370.json'), REG, PANE);",
       "key": "consonance/hooks/graph-write-gate.test.js\u0000const d = G.decide(write('C:/Users/x/Desktop/lighthouse/exo_memory/loop/graph_L370.json'), REG, PANE);\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/graph-write-gate.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "const ps = 'Copy-Item notes.md \"C:\\\\tmp\\\\\"; Get-Content exo_memory\\\\loop\\\\graph_L370.json';",
+      "key": "consonance/hooks/graph-write-gate.test.js\u0000const ps = 'Copy-Item notes.md \"C:\\\\tmp\\\\\"; Get-Content exo_memory\\\\loop\\\\graph_L370.json';\u0000#1"
     },
     {
       "file": "consonance/hooks/precompact-preserve.test.js",
@@ -2930,6 +2993,13 @@
       "file": "consonance/tools/install-only.test.js",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
+      "text": "assert.ok(!/hooks\\\\stop\\.js/.test(excludedBlock), 'stop.js is no longer a contradiction on D:\\n' + r.out);",
+      "key": "consonance/tools/install-only.test.js\u0000assert.ok(!/hooks\\\\stop\\.js/.test(excludedBlock), 'stop.js is no longer a contradiction on D:\\n' + r.out);\u0000#1"
+    },
+    {
+      "file": "consonance/tools/install-only.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
       "text": "const stray = commands(home).filter((c) => /X:\\\\old/.test(c));",
       "key": "consonance/tools/install-only.test.js\u0000const stray = commands(home).filter((c) => /X:\\\\old/.test(c));\u0000#1"
     },
@@ -3079,6 +3149,13 @@
       "verdict": "BENIGN-TEST",
       "text": "{ pid: 106, ppid: 996, name: 'chrome.exe', started: 7, cmd: '\"c:\\\\program files\\\\google\\\\chrome\\\\application\\\\chrome.exe\" --user-data-dir=c:\\\\users\\\\x\\\\appdata\\\\local\\\\temp\\\\t180menu-Ab1234' },",
       "key": "consonance/tools/leftovers.test.js\u0000{ pid: 106, ppid: 996, name: 'chrome.exe', started: 7, cmd: '\"c:\\\\program files\\\\google\\\\chrome\\\\application\\\\chrome.exe\" --user-data-dir=c:\\\\users\\\\x\\\\appdata\\\\local\\\\temp\\\\t180menu-Ab1234' },\u0000#1"
+    },
+    {
+      "file": "consonance/tools/leftovers.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "{ pid: 44, ppid: 777, name: 'notepad.exe', started: ago(99), cmd: 'notepad.exe c:\\\\users\\\\x\\\\notes.txt' }, // not ours: never",
+      "key": "consonance/tools/leftovers.test.js\u0000{ pid: 44, ppid: 777, name: 'notepad.exe', started: ago(99), cmd: 'notepad.exe c:\\\\users\\\\x\\\\notes.txt' }, // not ours: never\u0000#1"
     },
     {
       "file": "consonance/tools/live-follow.test.js",
