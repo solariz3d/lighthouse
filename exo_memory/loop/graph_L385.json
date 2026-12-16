@@ -12,7 +12,11 @@
     {"id": "keptscreen-2", "pane": "C", "packet": "exo_memory/loop/packet_pane_band_resume_2026-12-16.md",
      "handback": "exo_memory/handback/p-l384-keptscreen2-C_2026-12-16.md",
      "allow": ["consonance/ui/term.js", "consonance/ui/pane-reopen.test.js", "consonance/src-tauri/src/MAP.md"],
-     "tests": ["consonance/ui/pane-reopen.test.js"]}
+     "tests": ["consonance/ui/pane-reopen.test.js"]},
+    {"id": "intake-caps", "pane": "B", "packet": "exo_memory/loop/packet_pane_band_resume_2026-12-16.md",
+     "handback": "exo_memory/handback/p-l384-intakecaps-B_2026-12-16.md",
+     "allow": ["consonance/src-tauri/src/main.rs", "consonance/src-tauri/src/MAP.md"],
+     "tests": []}
   ],
   "edges": [
     {"from": "band-scout", "to": "keptscreen-2", "gates": ["lap", "digest", "private"]},
