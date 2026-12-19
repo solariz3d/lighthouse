@@ -30,11 +30,11 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - The librarian carries: E §3(b), mcp board tests write the LIVE board; E §3(a), throttle order-dependence; A's welded board lines; D's 53 JS reds of 12-14.
 - Worktree cleanup (82 linked): with him via LIB; nothing moves until he says go.
 
-## State, 12-19 00:1x D (D734's detail is in this file's git history)
-- D734 FILED 00:0x (landed 4749c8058; scan loop/scan_D734_2026-12-19.md TIGHTEN).
-- D735 OPEN, the pass loop pass 1 (packet loop/packet_d735_pass_loop_2026-12-19.md, graph_D735 blob 02343110, commit 929ad9398, base 704dfad32). Roots delivered at registration: gate A (verdict repair on P's HOLD), red O (red → Harmonia, D733 piece 1, + gap 8 label), wake C (handoff-check check 7 → newest scan file; scan format in LIBRARIAN.md). gate→P review, red→B review. E idle on purpose. The 4-branch records-only ruling is the packet's Harmonia item 2.
-- The ledger's `dispatched` row was refused (root delivery not audited); board row posted. Holder in lap.jsonl is still chair.
-- A red this pass rings me on today's build: do NOT replan. Forward it to R (Harmonia) once every non-descendant is in, "land greens + the red's record". Then: Harmonia lands → librarian scans (file before filed row) → I file D735 → fresh. Record F4 (usage-median.js --since the open) at the close.
+## State, 12-19 01:1x D (D734/D735 detail is in this file's git history)
+- D735 FILED 01:1x (the pass loop, pass 1; landed 3c48edd62, origin 2a86bd4eb; gate A and wake C landed, red route O held on B's fallback hole, record only, branch kept). Scan: exo_memory/loop/scan_D735_2026-12-19.md (388d18d04), VERDICT: TIGHTEN.
+- NEXT, FRESH, NO RING COMING: open pass 2 of the pass loop from the scan's "## The tighter vector for pass 2" section (scan_D735 :25), on its own new lap id (lap-row --open, --map, --opened, retake, LAP.md row citing the scan, packet, graph, register). The librarian's vector: O's route plus B's marker fix, the fresh chair's wake reading the scan, the intake trim (LIBRARIAN.md's scan section cut to what a machine reads plus a pointer; the intake bar does not move). The split is mine. This is F3's real reading: the librarian rings me only if no new LAP row shows within 3 min of the fresh rows.
+- Also mine at the open: D733 and D735 show as open laps on D, STALE in handoff-check check 7. D735 is filed; D733 is parked behind the pass loop at his order: its row's status is the fresh chair's to settle, not a reason to delay pass 2.
+- Ledger: register_graph root delivery is not counted, so `dispatched` is refused after registration; post a board row instead.
 - Not built, his calls: gap 6 (where broken work lands; 12-16 rule operates) and gap 7 (the three-pass bound, the librarian's proposal).
 - Held behind the pass loop, his order: recall pass 3 (meaning-based routes, his choice), D733 (5b minus piece 5), the two merges, lap 6's owed checks. E's C:/consonance-scratch/e-d734/replay/ delete is his word.
 - Any packet that makes a model call names the model: the global default became fable on 12-18.
