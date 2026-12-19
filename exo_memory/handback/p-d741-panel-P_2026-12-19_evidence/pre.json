@@ -1,0 +1,123 @@
+{
+ "label": "pre-port",
+ "browser": "msedge.exe",
+ "pid": 10752,
+ "lists": {
+  "mixed": {
+   "title": "zz-headless-test",
+   "hidden": false,
+   "summary": null,
+   "buttons": [
+    "cs-go:Cut these 1 seat",
+    "cs-cancel:Cancel"
+   ],
+   "rows": [
+    {
+     "cls": "cs-cut",
+     "name": "Hot",
+     "context": "400k",
+     "label": "CUT",
+     "why": "warm (10 min) and large (400k)",
+     "color": "rgb(94, 234, 212)",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "cls": "cs-skip",
+     "name": "Old",
+     "context": "935k",
+     "label": "skip",
+     "why": "cold: last call 120 min ago (a cut would read its whole context uncached)",
+     "color": "rgb(216, 221, 230)",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "cls": "cs-skip",
+     "name": "Nap",
+     "context": "500k",
+     "label": "skip",
+     "why": "cold: last call 200 min ago (a cut would read its whole context uncached)",
+     "color": "rgb(216, 221, 230)",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "cls": "cs-skip",
+     "name": "Tiny",
+     "context": "21k",
+     "label": "skip",
+     "why": "small: 21k is not over 300k",
+     "color": "rgb(216, 221, 230)",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "cls": "cs-skip",
+     "name": "Gone",
+     "context": "?",
+     "label": "skip",
+     "why": "no transcript found",
+     "color": "rgb(216, 221, 230)",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ]
+  },
+  "no-cut": {
+   "title": "zz-headless-test",
+   "hidden": false,
+   "summary": null,
+   "buttons": [
+    "cs-go:Cut these 0 seats",
+    "cs-cancel:Cancel"
+   ],
+   "rows": [
+    {
+     "cls": "cs-skip",
+     "name": "Old",
+     "context": "935k",
+     "label": "skip",
+     "why": "cold: last call 120 min ago (a cut would read its whole context uncached)",
+     "color": "rgb(216, 221, 230)",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "cls": "cs-skip",
+     "name": "Tiny",
+     "context": "21k",
+     "label": "skip",
+     "why": "small: 21k is not over 300k",
+     "color": "rgb(216, 221, 230)",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ]
+  },
+  "nothing": {
+   "title": "zz-headless-test",
+   "hidden": false,
+   "summary": null,
+   "buttons": [
+    "cs-go:Cut these 0 seats",
+    "cs-cancel:Cancel"
+   ],
+   "rows": [
+    {
+     "cls": "cs-skip",
+     "name": "Tiny",
+     "context": "21k",
+     "label": "skip",
+     "why": "small: 21k is not over 300k",
+     "color": "rgb(216, 221, 230)",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "cls": "cs-skip",
+     "name": "Gone",
+     "context": "?",
+     "label": "skip",
+     "why": "no transcript found",
+     "color": "rgb(216, 221, 230)",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ]
+  }
+ },
+ "launcherExit": 0,
+ "browserExitedByItself": true
+}
