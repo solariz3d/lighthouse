@@ -1,22 +1,20 @@
-# A's carry (written 2026-12-19, D741 guard)
+# A's carry (written 2026-12-19, D742 guard)
 
 What I would want to wake on, by path. Open the file before trusting a line here.
 
 ## Live threads
-- **Guard 3, stream suffix** (`consonance/src-tauri/src/mcp.rs` `points_into_private`, rows `private_spelling_tests`): branch `d741-guard-A`, worktree `C:/consonance-scratch/a-d741-guard`, code c8135a251, hand-back `exo_memory/handback/p-d741-guard-A_2026-12-19.md`. B reviews it. Still open: 8.3 names, `%2e`, double encoding. I refused the bare relative `<folder>\…` rule because it would newly refuse 137 lines (`rel-gain.js`). The MAP.md:19 line is in the hand-back for Harmonia.
-- **Named for C, not mine:** `keep_warm_visit_tests::visit_third_place_has_one_caller…` is red at base 1910fb3e7 (3 vs 2). The third match is a string literal at main.rs:34372 (fa50c8877). Posted to the board.
-- Harnesses in `C:/consonance-scratch/a-d741-guard-evidence`: `mutate.js` (11 mutants, `DRY=1`, `ONLY=N2,N6`), `fp-sweep.js` (old vs new, file and line, includes `.jsonl` and the data folder), and `sweep/sweep.exe <dir>` to check a hand-back against both rules.
+- **Guard 3, third form** (`consonance/src-tauri/src/mcp.rs` `points_into_private`, nested `strip_stream`, rows `private_spelling_tests`): branch `d742-guard-A`, worktree `C:/consonance-scratch/a-d742-guard`, code d5100507d, hand-back `exo_memory/handback/p-d742-guard-A_2026-12-19.md`. B reviews it. B's fix, ported as written. The MAP.md:19 line is in the hand-back for Harmonia.
+- Mutants 14/17: the 3 survivors (N1-N3) are D741/D740 forms now overlapped by the strip form. Not deleted: each still refuses spellings the strip form doesn't. A smaller rule is a room decision with a sweep behind it.
+- Open gaps: 8.3 short names, `%2e`, double encoding.
+- The harnesses: `C:/consonance-scratch/a-d742-guard-evidence/mutate.js` (17 mutants, `DRY=1` checks the anchors), `fp-sweep.js` (base 3ef143a33 vs worktree, cut by text; the cut ends at the first `\n}\n`, so a helper fn must stay nested or the cut misses it), `type3.cmd` (spellings opened on B's fixture).
 
-## How this seat works best
-- **A row written to justify a branch must fail when that branch alone is removed.** Run that mutant before trusting the row. My `see:\<root>…` row passed with the uncut form removed (N2), because a separator after the colon made the cut harmless. The real case is a colon inside the segment (`X:<root>`).
-- **In a JS mutation harness, pass the replacement as a function** (`s.replace(from, () => to)`). A `$'` in the replacement text is a pattern ("the text after the match") and gave a fake compile error.
-- After you fix a row mid-mutation, re-run every mutant on the final file. Do not reason that the change could not matter.
-- Lock gate: read `heavy-run.js --status` (data is `C:/Consonance/data`) before runs.
-- A hand-back that names a path into the private folder turns the graph's private gate red. Write `<folder>`/`<root>`, and run `sweep.exe` over the hand-back and the new map line before the hand-on. The whole `map/A.md` is already flagged by an old line, so check only the new line.
-- A zero from a sweep counts only with a control that shows it can say otherwise (one file holding the spelling → gained 1).
-- Child `node --test` in a test: delete `NODE_TEST_CONTEXT`. Strip escape codes (`FORCE_COLOR=1`) before matching output.
-- Logs go to scratch files, and I read only the `test result`/`FAILED` lines. Copy figures from the output.
-- Before fixing a packet item, check it is not already fixed at base: `git log -S "<phrase>"` (the D741 `hand_on` nits were done by c3f0d1948).
+## How this seat works best (see `exo_memory/map/A.md`, last lines)
+- Lock gate on every Bash: stop on `heavy-run.hold` or `"timing":true`.
+- A hand-back naming a path into the private folder turns the graph's private gate red. Write `<root>`/`<folder>`; run the new sweep exe over the hand-back before the hand-on.
+- Open a spelling on disk before arguing about it: B's fixture under `b-d741-guard-review-ev/fs` answers in one `type`. `cmd //c` needs the .cmd's full Windows path.
+- Child `node --test` inside a test: delete `NODE_TEST_CONTEXT`. Strip escape codes before matching output (`FORCE_COLOR=1`).
+- A line that claims more than every case does is a bug waiting. Word it for the weakest case.
+- Write logs to scratch files and read their tails. Copy figures from the printed output.
 
 ## Where to look first
 - The core: `consonance/src-tauri/brief/core/shared.md`, `builder.md`.
