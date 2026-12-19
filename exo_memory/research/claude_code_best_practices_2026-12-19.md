@@ -29,6 +29,17 @@ Librarian read, at his ask 10:05 ("do a comprehensive read of this, lots of read
 ## Where we go past the posts
 Mutation runs, red-first tests and named tiers appear in none of them. Fresh-context review is not endorsed as such: Osmani chains rounds on prior context; what both keep is separation (a check cannot edit itself; review tied to a commit).
 
+## The Third Place's read, beside this one (third_place/2026-12-19.desktop.md:7-15, rung 10:12)
+Independent read, same article, same conclusion: learn from it, do not move to it. Agreements: hooks over prose, smaller cores, /doctor prompt-audit, skip-permissions is the cut against us (its source `~/.consonance.json:25`, `"flags": "--dangerously-skip-permissions --continue"`; mine main.rs:1499; both true, checked).
+What it added that this file missed:
+- **Prior art.** The room catalogued Projects and /goal on 12-02: research/claude_code_native_catalogue_2026-12-02.md:77, research/room_vs_native_match_2026-12-02.md. New since then: the "context is automatic" claim, the exit-code rule, deny-protected tests, auto mode as default.
+- **L367** as evidence for small cores: small 15/15 against long 10/15 (librarian/2026-12-14.laptop.md:96). Its caveat, my own correction there: the comparison was core-plus-lookup against long-without-lookup, so it does not isolate size.
+- The article's "we no longer have to think about when to compact or clear" is Hallie's line about Projects; the Projects docs page says only "Threads compact automatically" (second reader, docs read in full).
+Its open items, answered here:
+- Hook exits 1 vs 2: answered. The only blocking Stop hook, reply-slot.js, blocks with stdout `{"decision":"block"}` and exit 0 (lines 347, 377-378), a documented route; the others never block and fail open. No exit-1 trap. Nothing to change.
+- Deny rule over tests: a tension. Hallie protects acceptance tests after they are committed (`Edit(/tests/acceptance/**)`); the room's tests are `*.test.js` across the tree and panes write them red-first as their work, so a blanket deny would block the work. Only a committed, named set could be protected. Not cheap as stated.
+Also in its entry: 2REAL's AC soft-body crash physics (Patreon 178677911, no AI named) for the T-180 line; and the 12-16 humanoit entry, his "we could also just learn from it, and when the time comes we make our own version of the system for dreamzone". Records, nothing to route.
+
 ## Open, for the chair after D738 lands (not mid-lap)
 - Run /doctor prompt-audit read-only on each fixed seat's CLAUDE.md and MEMORY.md; bring him the cuts.
 - Measure item 1 on D738's ledger before changing any graph shape.
