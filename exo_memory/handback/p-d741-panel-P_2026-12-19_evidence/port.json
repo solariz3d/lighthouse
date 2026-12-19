@@ -1,0 +1,121 @@
+{
+ "label": "port",
+ "browser": "msedge.exe",
+ "pid": 3596,
+ "lists": {
+  "mixed": {
+   "title": "zz-headless-test",
+   "hidden": false,
+   "summary": "1 seat will be cut: Hot (400k). 2 seats are over the limit and cold: Old (935k), Nap (500k). Old is handled before its next job; Nap stays large until it is next used.",
+   "buttons": [
+    "cs-go:Cut this seat",
+    "cs-cancel:Cancel"
+   ],
+   "rows": [
+    {
+     "cls": "cs-cut",
+     "name": "Hot",
+     "context": "400k",
+     "label": "CUT",
+     "why": "warm (10 min) and large (400k)",
+     "color": "rgb(94, 234, 212)",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "cls": "cs-cold",
+     "name": "Old",
+     "context": "935k",
+     "label": "over, cold",
+     "why": "Over the limit (935k), but cold. This button leaves it alone: cutting it now would re-read all of it at full price. The app cuts it by itself just before its next job.",
+     "color": "rgb(242, 184, 128)",
+     "bg": "rgba(242, 184, 128, 0.08)"
+    },
+    {
+     "cls": "cs-cold",
+     "name": "Nap",
+     "context": "500k",
+     "label": "over, cold",
+     "why": "Over the limit (500k), but cold. This button leaves it alone: cutting it now would re-read all of it at full price. It stays large until it is next used.",
+     "color": "rgb(242, 184, 128)",
+     "bg": "rgba(242, 184, 128, 0.08)"
+    },
+    {
+     "cls": "cs-fine",
+     "name": "Tiny",
+     "context": "21k",
+     "label": "fine",
+     "why": "21k, not over the 300k limit",
+     "color": "rgb(139, 149, 167)",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "cls": "cs-fine",
+     "name": "Gone",
+     "context": "?",
+     "label": "-",
+     "why": "no transcript found",
+     "color": "rgb(139, 149, 167)",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ]
+  },
+  "no-cut": {
+   "title": "zz-headless-test",
+   "hidden": false,
+   "summary": "No seat will be cut now. 1 seat is over the limit and cold: Old (935k). It is handled before its next job.",
+   "buttons": [
+    "cs-cancel:Close"
+   ],
+   "rows": [
+    {
+     "cls": "cs-cold",
+     "name": "Old",
+     "context": "935k",
+     "label": "over, cold",
+     "why": "Over the limit (935k), but cold. This button leaves it alone: cutting it now would re-read all of it at full price. The app cuts it by itself just before its next job.",
+     "color": "rgb(242, 184, 128)",
+     "bg": "rgba(242, 184, 128, 0.08)"
+    },
+    {
+     "cls": "cs-fine",
+     "name": "Tiny",
+     "context": "21k",
+     "label": "fine",
+     "why": "21k, not over the 300k limit",
+     "color": "rgb(139, 149, 167)",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ]
+  },
+  "nothing": {
+   "title": "zz-headless-test",
+   "hidden": false,
+   "summary": "Nothing needs compacting.",
+   "buttons": [
+    "cs-cancel:Close"
+   ],
+   "rows": [
+    {
+     "cls": "cs-fine",
+     "name": "Tiny",
+     "context": "21k",
+     "label": "fine",
+     "why": "21k, not over the 300k limit",
+     "color": "rgb(139, 149, 167)",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "cls": "cs-fine",
+     "name": "Gone",
+     "context": "?",
+     "label": "-",
+     "why": "no transcript found",
+     "color": "rgb(139, 149, 167)",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ]
+  }
+ },
+ "launcherExit": 0,
+ "browserExitedByItself": true
+}
