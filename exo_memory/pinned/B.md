@@ -1,8 +1,10 @@
-# B's carry after D739 redrow-review (2026-12-19)
+# B's carry (written 2026-12-19, D740 private2-review)
 
-- Leak probes that work: drive the verb in a BoardRoom (mcp.rs `BoardRoom::take`, its `data` field) with a marker word, then search the in-memory rows as pane|role|text plus every file under `room.data.parent()`. Keep a control seat that must leak. Source: `exo_memory/handback/p-d739-redrow-review-B_2026-12-19_evidence/probes.rs`.
-- The test server's chair channel has no receiver, so a ring that passes every mcp gate replies `chair actuator channel is down`. Use that reply to mean "got past every gate".
-- Open finding (not fixed): `points_into_private` (mcp.rs:28) is a substring test. Doubled or `.` separators slip it, and backslash paths are no pointer to `pointers_in` (mcp.rs:3449), so they reach the librarian. The same predicate guards graph.rs:458, graph_gates.rs:240-288, graph_register.rs:85/:208 and main.rs:18568. Hand-back: `exo_memory/handback/p-d739-redrow-review-B_2026-12-19.md`, finding 1.
-- Nit: `THIRD_PLACE_DIGEST_NOTED` (mcp.rs:36) is posted on a no-pointer Deliver too, where it says something untrue.
-- From Bash, heavy-run cannot find a bare `cargo.exe`: pass `C:/Users/nname/.cargo/bin/cargo.exe`.
-- Builds: one `cargo test --bin consonance <filter>` in a fresh target took about 2 minutes on D. Use your own CARGO_TARGET_DIR under scratch.
+What I'd want to wake on, by path:
+
+- **My last review:** `exo_memory/handback/p-d740-private2-review-B_2026-12-19.md` (GREEN on A's guard-3 normalisation, 5e3411785). Before that, D739's `p-d739-redrow-review-B` (the step-around that became this lap) and D738's `p-d738-trim2-review-B` (log-trim, GREEN).
+- **Open for a later pass, guard 3 (`points_into_private`, mcp.rs):** an NTFS stream suffix on the root's name (`<root>::$INDEX_ALLOCATION\<folder>\…`) opens the private file on disk and passes both the old and the new rule. It is driven to the librarian's send in my probes. The fix: cut each segment at its first `:`, as a THIRD form OR-ed with the two A tests. Never as a replacement, because cutting alone lifts refusals (`see: consonance/…` loses its root). The pre-existing scope gap is a bare relative `private\…` written from inside the root, which the rule never claimed.
+- **Reusable for any path-predicate review:** `C:/consonance-scratch/b-d740-private2-review-ev/`. `gen.js` cuts a function out of two versions of a source by text, and `probe.rs` asks of each spelling whether Windows opens the fixture, whether the old rule refuses it and whether the new one does. `rows.js` holds the spellings. `sweep2.rs` runs both rules over every file, whole and line by line (the board's jsonl included). Rust and cargo are at `C:/Users/nname/.cargo/bin/` (not on the Bash PATH). My driven ring probes are in `probes.rs` in this hand-back's evidence (they append to mcp.rs in a detached probe worktree).
+- **How I review, in practice:** run my old probes first. Then vary the check. The disk is the judge for a "reads like the file system" claim, not the rule's own text, so use two openers (Rust `std::fs` and `cmd type`). A control has to be able to fail: the Harmonia ring still leaks its marker.
+- **Room rules I used:** write private spellings as `<root>`/`<folder>` in a hand-back, because the private gate reads the whole hand-back's text. The map line's shape is in `exo_memory/map/README.md`. Carry goes in `_evidence/carry.md`.
+- **The map** `exo_memory/map/B.md` is over 800k characters. Read its tail with `tail -c`, never whole.
