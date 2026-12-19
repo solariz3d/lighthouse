@@ -18,14 +18,27 @@ const { CAP_BYTES } = require('./recall.js');
 
 const FILLER = (n) => Array.from({ length: n }, (_, i) => `- note ${i}: the build ran, the tests were read, the seat handed back.`).join('\n');
 
-// The stand-in for `claude -p --output-format json`. MOCK_MODE: pick (labels whose excerpt matches MOCK_PICK), all, none, empty,
-// fail (exit 1, though its JSON names the picks), error (exit 0, is_error true, naming the picks: the real CLI's not-logged-in
-// shape is exit 1 with is_error true), garbage, sleep, bogus (a path the room never held, plus the picks). It logs its arguments,
-// stdin, guard and home to MOCK_LOG.
+// The stand-in for `claude -p --output-format json`. Two kinds of call reach it, told apart by their stdin: the SCOUT (his message
+// alone) and the READER (his message and the CANDIDATES). MOCK_SCOUT is the scout's answer: a line of words (the default is a word
+// no fixture holds), NONE, fail (exit 1) or sleep. MOCK_MODE is the reader's: pick (labels whose excerpt matches MOCK_PICK), all,
+// none, empty, fail (exit 1, though its JSON names the picks), error (exit 0, is_error true, naming the picks: the real CLI's
+// not-logged-in shape is exit 1 with is_error true), garbage, sleep, bogus (a path the room never held, plus the picks), wrapped
+// (each pick as a model may write it: a list mark and a backtick, a quote, a number and a bracket, a bullet with no space), prose (a
+// sentence, no label), mixed (each pick followed by words of its own).
+// It logs the call's kind, arguments, stdin, guard and home to MOCK_LOG.
 const READER = `'use strict';
 const fs = require('fs');
 const input = fs.readFileSync(0, 'utf8');
-if (process.env.MOCK_LOG) fs.appendFileSync(process.env.MOCK_LOG, JSON.stringify({ args: process.argv.slice(2), input, guard: process.env.RECALL_READER || null, home: process.env.USERPROFILE || null }) + '\\n');
+const scout = !input.includes('CANDIDATES:');
+if (process.env.MOCK_LOG) fs.appendFileSync(process.env.MOCK_LOG, JSON.stringify({ kind: scout ? 'scout' : 'reader', args: process.argv.slice(2), input, guard: process.env.RECALL_READER || null, home: process.env.USERPROFILE || null }) + '\\n');
+const out = (result, is_error = false) => process.stdout.write(JSON.stringify({ type: 'result', subtype: 'success', is_error, result,
+  usage: { input_tokens: 11, output_tokens: 7, cache_read_input_tokens: 0, cache_creation_input_tokens: 700 }, total_cost_usd: 0.0001 }));
+if (scout) {
+  const s = process.env.MOCK_SCOUT || 'zzqxv';
+  if (s === 'fail') { out('harbour'); process.exit(1); }
+  if (s === 'sleep') { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 15000); out('NONE'); process.exit(0); }
+  out(s); process.exit(0);
+}
 const mode = process.env.MOCK_MODE || 'pick';
 const labels = []; const picks = []; let cur = null;
 for (const l of input.split('\\n')) {
@@ -33,8 +46,6 @@ for (const l of input.split('\\n')) {
   if (m) { cur = m[1]; labels.push(cur); continue; }
   if (cur && process.env.MOCK_PICK && new RegExp(process.env.MOCK_PICK, 'i').test(l) && !picks.includes(cur)) picks.push(cur);
 }
-const out = (result, is_error = false) => process.stdout.write(JSON.stringify({ type: 'result', subtype: 'success', is_error, result,
-  usage: { input_tokens: 11, output_tokens: 7, cache_read_input_tokens: 0, cache_creation_input_tokens: 700 }, total_cost_usd: 0.0001 }));
 if (mode === 'fail') { out(picks.join('\\n')); process.exit(1); }
 if (mode === 'error') { out(picks.join('\\n'), true); process.exit(0); }
 if (mode === 'garbage') { process.stdout.write('this is not json'); process.exit(0); }
@@ -43,6 +54,9 @@ if (mode === 'none') out('NONE');
 else if (mode === 'empty') out('');
 else if (mode === 'all') out(labels.join('\\n'));
 else if (mode === 'bogus') out(['exo_memory/journal/never-written.md:3', ...picks].join('\\n'));
+else if (mode === 'wrapped') out(picks.map((p, i) => ['- \\x60' + p + '\\x60', '"' + p + '"', (i + 1) + '. [' + p + ']', '\u2022' + p][i % 4]).join('\\n'));
+else if (mode === 'mixed') out(picks.map((p) => p + ' because it speaks of the harbour').join('\\n'));
+else if (mode === 'prose') out('I think the message is about the harbour, and the nearest note is the one about the gulls.');
 else out(picks.length ? picks.join('\\n') : 'NONE');
 `;
 
@@ -81,7 +95,9 @@ function fire(h, prompt, mock) {
 }
 const replay = (h, msg, mock) => spawnSync(process.execPath, [HOOK, '--replay', msg], { env: env(h, mock), encoding: 'utf8' });
 const rows = (ledger) => fs.existsSync(ledger) ? fs.readFileSync(ledger, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
-const calls = (log) => rows(log);
+// The reader's calls and the scout's, apart: D743 put a scout call before the reader, so "the reader was asked once" counts readers.
+const calls = (log) => rows(log).filter((c) => c.kind === 'reader');
+const scouts = (log) => rows(log).filter((c) => c.kind === 'scout');
 
 const LANTERN = {
   'journal/2026-01-01.md': `# 2026-01-01\n\n${FILLER(6)}\nThe lantern keeper counted seventeen gulls on the breakwater at dusk.\n${FILLER(6)}\n`,
@@ -304,4 +320,132 @@ test('inside the reader\'s own session the hook says nothing, writes nothing and
   assert.strictEqual(r.stdout, '');
   assert.strictEqual(rows(ledger).length, 0);
   assert.strictEqual(calls(log).length, 0);
+});
+
+// D743: the scout (a first call that sees his message alone), the second lane of the pool its words fill, and the reader's raw answer.
+const VANES = () => { const f = {}; for (let i = 0; i < 6; i++) f[`journal/w${i}.md`] = `# w${i}\n\nThe copper weathervane on the granary turned ${i}.\n`; return f; };
+const VANE = 'which way did the copper weathervane on the granary turn?';
+const named = (ctx) => (ctx.match(/exo_memory\/[^\s:]+\.md:\d+/g) || []).length;
+
+test('a label the reader wraps in a list mark and a backtick, a quote, a number and a bracket, or a bullet is kept, not dropped', () => {
+  const { h, ledger } = home(VANES());
+  const r = fire(h, VANE, { MOCK_MODE: 'wrapped', MOCK_PICK: 'weathervane' });
+  assert.strictEqual(r.status, 0);
+  assert.strictEqual(named(r.ctx), 3, `injected: ${r.ctx}`);
+  assert.strictEqual(rows(ledger)[0].reader.dropped, 0);
+});
+
+test('the row keeps the reader\'s raw answer, line for line, when it is labels', () => {
+  const { h, ledger } = home(VANES());
+  fire(h, VANE, { MOCK_MODE: 'wrapped', MOCK_PICK: 'weathervane' });
+  const a = rows(ledger)[0].reader.answer;
+  assert.ok(Array.isArray(a) && a.length === 6, `answer: ${JSON.stringify(a)}`);
+  assert.ok(a.some((l) => /^- `exo_memory\/journal\/w\d\.md:\d+`$/.test(l)), 'the backtick line is kept as written');
+});
+
+test('a reader answer that is not labels is kept on the row as a digest only, never its text', () => {
+  const { h, ledger } = home(LANTERN);
+  const r = fire(h, GULLS, { MOCK_MODE: 'prose' });
+  assert.strictEqual(r.out, '');
+  const rd = rows(ledger)[0].reader;
+  assert.strictEqual(rd.answer, undefined);
+  assert.match(rd.answer_sha256, /^[0-9a-f]{16}$/);
+  assert.ok(rd.answer_bytes > 0);
+  assert.ok(!JSON.stringify(rows(ledger)[0]).includes('harbour'), 'the answer\'s text reached the row');
+});
+
+test('a source that shares no stem with his message reaches the reader through the scout\'s words', () => {
+  const files = { ...LANTERN, 'research/r.md': '# r\n\nThe copper weathervane on the granary turned north.\n' };
+  const a = home(files);
+  fire(a.h, GULLS, { MOCK_MODE: 'none' });
+  assert.ok(!calls(a.log)[0].input.includes('research/r.md'), 'without the scout\'s words the source is not in the pool (the control)');
+  const b = home(files);
+  fire(b.h, GULLS, { MOCK_MODE: 'none', MOCK_SCOUT: 'weathervane granary' });
+  assert.match(calls(b.log)[0].input, /\[exo_memory\/research\/r\.md:\d+\]/);
+});
+
+test('a file gives a second passage, found by the scout\'s words, when it lies apart from the first', () => {
+  const body = `# k\n\nThe lantern keeper counted gulls on the breakwater.\n${FILLER(20)}\nThe copper weathervane on the granary turned north.\n`;
+  const { h, log } = home({ 'journal/k.md': body });
+  fire(h, GULLS, { MOCK_MODE: 'none', MOCK_SCOUT: 'weathervane' });
+  const got = (calls(log)[0].input.match(/\[exo_memory\/journal\/k\.md:\d+\]/g) || []);
+  assert.strictEqual(got.length, 2, `labels: ${got.join(' ')}`);
+});
+
+test('when the scout says the message reaches for nothing, at most one passage is shown', () => {
+  const { h, ledger } = home(VANES());
+  const r = fire(h, VANE, { MOCK_MODE: 'all', MOCK_SCOUT: 'NONE' });
+  assert.strictEqual(r.status, 0);
+  assert.strictEqual(named(r.ctx), 1, `injected: ${r.ctx}`);
+  assert.strictEqual(rows(ledger)[0].scout.verdict, 'none');
+});
+
+test('the scout is the claude-haiku-5-5 model, sees his message and no candidates, and runs with the recursion guard set', () => {
+  const { h, log } = home(LANTERN);
+  fire(h, GULLS, { MOCK_MODE: 'none' });
+  const s = scouts(log);
+  assert.strictEqual(s.length, 1);
+  const i = s[0].args.indexOf('--model');
+  assert.ok(i >= 0 && s[0].args[i + 1] === 'claude-haiku-5-5', `args: ${s[0].args.join(' ')}`);
+  assert.ok(s[0].input.includes(GULLS));
+  assert.ok(!s[0].input.includes('exo_memory/'), 'the scout saw the room');
+  assert.strictEqual(s[0].guard, '1');
+});
+
+test('the scout\'s words never reach the row, only their digest and count', () => {
+  const { h, ledger } = home(LANTERN);
+  fire(h, GULLS, { MOCK_MODE: 'none', MOCK_SCOUT: 'zzqxv orchard' });
+  const row = rows(ledger)[0];
+  assert.strictEqual(row.scout.n_words, 2);
+  assert.match(row.scout.words_sha256, /^[0-9a-f]{16}$/);
+  assert.ok(!JSON.stringify(row).includes('orchard'));
+});
+
+test('a scout that fails leaves the pool to his own words, the reader still runs, and the row says so', () => {
+  const { h, ledger } = home(LANTERN);
+  const r = fire(h, GULLS, { MOCK_SCOUT: 'fail', MOCK_PICK: 'seventeen gulls' });
+  assert.match(r.ctx, /seventeen gulls/);
+  assert.match(rows(ledger)[0].scout.status, /^failed/);
+});
+
+test('a scout that hangs is cut at its share of the budget, and the reader still runs', () => {
+  const { h, ledger } = home(LANTERN);
+  const r = fire(h, GULLS, { MOCK_SCOUT: 'sleep', MOCK_PICK: 'seventeen gulls', RECALL_BUDGET_MS: '6000' });
+  assert.match(r.ctx, /seventeen gulls/);
+  assert.strictEqual(rows(ledger)[0].scout.status, 'timeout');
+});
+
+test('a one-word message asks no scout either', () => {
+  const { h, log } = home(LANTERN);
+  fire(h, 'gulls', { MOCK_MODE: 'all' });
+  assert.strictEqual(scouts(log).length, 0);
+});
+
+test('a label line with words of the reader\'s own around it is kept on the row as a digest, though the label is still read', () => {
+  const { h, ledger } = home(LANTERN);
+  const r = fire(h, GULLS, { MOCK_MODE: 'mixed', MOCK_PICK: 'seventeen gulls' });
+  assert.match(r.ctx, /seventeen gulls/);
+  const rd = rows(ledger)[0].reader;
+  assert.strictEqual(rd.answer, undefined);
+  assert.match(rd.answer_sha256, /^[0-9a-f]{16}$/);
+  assert.ok(!JSON.stringify(rows(ledger)[0]).includes('harbour'));
+});
+
+test('a passage the scout\'s words found sits near the front of the pool, not after every passage of his words', () => {
+  const files = { 'research/r.md': '# r\n\nThe copper weathervane on the granary turned north.\n' };
+  for (let i = 0; i < 60; i++) files[`loop/g${i}.md`] = `# g${i}\n\nThe lantern keeper counted gulls on the breakwater, ${i}.\n`;
+  const { h, log } = home(files);
+  fire(h, GULLS, { MOCK_MODE: 'none', MOCK_SCOUT: 'weathervane' });
+  const order = (calls(log)[0].input.match(/^\[[^\]]+\]/gm) || []);
+  assert.ok(order.length > 48, `pool of ${order.length}`);
+  const at = order.findIndex((l) => l.includes('research/r.md'));
+  assert.ok(at >= 0 && at < 4, `the scout's passage is candidate ${at + 1} of ${order.length}`);
+});
+
+test('a file gives no second passage that overlaps its first, though the scout\'s words sit beside his', () => {
+  const body = `# k\n\nThe lantern keeper counted gulls on the breakwater.\nThe copper weathervane on the granary turned north.\n${FILLER(20)}\n`;
+  const { h, log } = home({ 'journal/k.md': body });
+  fire(h, GULLS, { MOCK_MODE: 'none', MOCK_SCOUT: 'weathervane' });
+  const got = (calls(log)[0].input.match(/\[exo_memory\/journal\/k\.md:\d+\]/g) || []);
+  assert.strictEqual(got.length, 1, `labels: ${got.join(' ')}`);
 });

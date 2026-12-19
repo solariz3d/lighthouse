@@ -9,25 +9,39 @@
 // row per firing, injected or silent; silence as a scoreable output (R6). Pass 1 and 2 of this hook matched by plain words and
 // found 1 of 4 sources in the sealed exam: the sources he meant shared 2-3 of his words. Pass 3 (this file) matches by meaning.
 //
-// HOW IT CHOOSES, in two steps, one model call per message:
+// HOW IT CHOOSES, in three steps, two model calls per message (pass 4, D743, the first step and the pool's second lane):
+//   0. THE SCOUT: one `claude -p` call that sees his message alone, no candidates. It answers NONE (the message reaches back for
+//      nothing) or one line of the words the earlier notes would likely use for what he means. Its words fill the pool's second
+//      lane, so a source that shares not one stem with his message can still reach the reader (D742's control: two of four sources
+//      never entered the pool). Its NONE holds the reader to QUIET_K passages: two judges must agree before more than one is shown,
+//      and the one that says "nothing" saw no candidates to be pulled toward. A scout that fails or times out (it has SCOUT_SHARE of
+//      the budget) leaves the pool to his words alone, as D742. Its words never reach the ledger: their count and a digest do.
 //   1. THE POOL, by words, wide (no model). Every .md under the room is read, as before. His content words are cut to a stem (a
 //      plural s; words of 8 letters or more to their first 7, so remembered/remembering and transcript/transcripts meet). Each file
 //      gives its best passage of POOL_WINDOW lines by the idf-weighted share of his stems in it (ONE stem is enough to enter), plus
 //      recency and the shelf's carry flag at 0.1 each as before. The best POOL_N passages, one per file, are the pool. There is no
 //      places gate and no two-word floor in a passage any more: those were the word matcher's way of guessing which one he meant,
 //      and they are what kept the sources out (D734 replay: absent of 33/197/128). That guess is now the reader's.
+//      That is lane A. Lane B is the same scan over the scout's stems that are not his: SCOUT_POOL_N passages more, one per file,
+//      and a file already in lane A may give a second passage here when it lies apart from its first. The lanes alternate.
 //   2. THE READER, by meaning: one `claude -p` call on READER_MODEL with his message and the pool (each passage under its
 //      path:line label and its age), no tools, no hooks, no MCP, no session file. It answers with at most K labels, or NONE.
+//      A label is read up to its .md and line, with any backtick, quote, bracket or list mark before the path cut off, so
+//      the wrapping is not taken for part of it. The row keeps the raw answer: its lines as written when they are labels
+//      only, else a digest and a length.
 //   Why this shape and not the reader searching the room itself with tools: one model turn keeps the wait bounded (the hook waits
 //   on every message), the reader sees only what the hook read from the room it was pointed at (so a time-correct room stays
 //   time-correct: no tool can reach git history or another folder), and the reader never writes what the seat reads: every
 //   injected line is read back from the room's own file; a label the pool did not hold is dropped and counted.
-//   The cost of the shape: a source that shares not one stem with his message never reaches the reader.
+//   The cost of the shape: a source that shares not one stem with his message, nor with the scout's words, never reaches the reader.
+//   NOT DETERMINISTIC: both calls are a model's, and the CLI has no temperature or seed flag (claude 2.1.353 --help), so two replays
+//   of one message can differ. The row keeps what each run was told and answered, so a run can be read after the fact.
 //
 // SILENCE IS THE DEFAULT (ask-surface.js:9-10: "answering a REACHING problem with MORE SURFACE"). Nothing is shown when
 //   - his message has fewer than MIN_TERMS content words (no reader is asked), or no passage holds any of them (none asked), or
 //   - a passage is his message quoted back (a run of ECHO_RUN of his words in order): it never enters the pool, or
 //   - the reader answers NONE, fails, times out, answers nothing, or names only labels the pool did not hold.
+//   And when the scout answers NONE, at most QUIET_K passage is shown, whatever the reader names.
 //
 // THE CAP: CAP_BYTES per firing, header included. Why this number: three passages of a few lines, about 550 bytes each, is what a
 // seat can read before it composes without the block crowding the turn; the room's own measure of what an unchanging block
@@ -40,7 +54,7 @@
 // The ledger: <data_dir>/recall_ledger.jsonl, one row per firing. It carries a digest and the length of his message, never its
 // words, and the reader's time, tokens and what it picked or dropped. The seat does not edit it.
 //
-// THE READER'S OWN SESSION fires no hook: it runs with --setting-sources "" (no settings, so no hooks), and with RECALL_READER=1 in
+// THE READER'S OWN SESSION (and the scout's) fires no hook: it runs with --setting-sources "" (no settings, so no hooks), and with RECALL_READER=1 in
 // its env, which this file checks first, beside the dream gate, so a recall can never call a recall.
 // RECALL_CLAUDE names another reader executable (a .js runs under node): the tests' stand-in at the `claude -p` boundary.
 //
@@ -57,6 +71,10 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const K = 3;                      // passages injected at most (R5's k)
+const QUIET_K = 1;                // passages injected at most when the scout judged that the message reaches for nothing
+const SCOUT_POOL_N = 24;          // passages the scout's words add to the pool (the second lane)
+const SCOUT_SHARE = 0.4;          // of the budget, the most the scout may take, so the reader keeps the rest
+const SCOUT_MAX_WORDS = 40;       // of the scout's words, the most kept
 const MIN_TERMS = 2;              // content words his message must hold before anything is searched
 const POOL_WINDOW = 4;            // lines in one passage
 const POOL_N = 48;                // passages the reader chooses from, one per file
@@ -79,6 +97,16 @@ const READER_SYSTEM = [
   'A passage that only shares words with the message is not a match. A note that only records this same message, or the last few minutes of this same conversation, is not a memory: skip it.',
   'Many messages (an instruction, a thanks, a short reply) reach for nothing in the notes: then answer NONE.',
   'Answer with the chosen labels only, exactly as written inside the brackets, one per line, best first; or the single word NONE. No other text.',
+].join(' ');
+
+// The scout sees his message alone: no candidates in view to pull it toward a match. Its two jobs, in one short answer: say whether
+// the message reaches back at all, and give the words the earlier notes would use for what it means (which his own may not share).
+const SCOUT_SYSTEM = [
+  'You help find memories for an assistant. A person has just sent the MESSAGE below to an assistant that works in a long-running shared room of notes (journals, handoffs, plans, rulings, past conversations).',
+  'Decide whether the message reaches back for something earlier in those notes, or builds on it: an earlier thought, decision, ruling or conversation, or something the person said before.',
+  'Many messages reach for nothing: an instruction, a go-ahead, a thanks, a short logistics reply. For those, answer the single word NONE.',
+  'Otherwise answer with one line of 10 to 30 search words that the earlier notes would likely use for what the message means: other words for its ideas and the names of the concepts it touches, not the message\'s own words.',
+  'Lowercase words separated by spaces, no other text.',
 ].join(' ');
 
 const STOP = new Set(('the and for are but not you all any can had her was one our out has him his how its may new now old see two way who did '
@@ -131,39 +159,43 @@ function budgetMs() { const v = Number(process.env.RECALL_BUDGET_MS); return Num
 
 const age = (ms) => { const m = Math.max(0, ms) / 60000; return m < 90 ? `${Math.round(m)}m` : m < 2880 ? `${Math.round(m / 60)}h` : `${Math.round(m / 1440)}d`; };
 
-/** The pool: his stems against every .md in the room, one best passage per file. Returns { pool, n_terms, n_files, reason }. */
-function buildPool(room, message, now, deadline) {
-  const out = { pool: [], n_terms: 0, n_files: 0, reason: '' };
-  const repo = path.dirname(room);
+/** His message as the pool reads it: every word in order (for the echo check), his content words, and their stems. */
+function hisTerms(message) {
   const msgWords = words(message);
   const uniq = [...new Set(msgWords.filter((w) => !STOP.has(w) && !/^\d+$/.test(w)))];
+  return { msgWords, uniq, stems: [...new Set(uniq.map(stem))] };
+}
+
+/** The pool, in two lanes over one read of the room. Lane A: his stems, the best POOL_N passages, one per file (as D742). Lane B:
+ *  the scout's stems that are not his, the best SCOUT_POOL_N passages more, one per file; a file already in lane A may give a second
+ *  passage here when it lies apart from its first. The lanes alternate in the pool (their scores are over different words, so they
+ *  do not compare). Returns { pool, n_terms, n_terms_b, n_a, n_b, n_files, reason }. */
+function buildPool(room, message, scoutStems, now, deadline) {
+  const out = { pool: [], n_terms: 0, n_terms_b: 0, n_a: 0, n_b: 0, n_files: 0, reason: '' };
+  const repo = path.dirname(room);
+  const { msgWords, uniq, stems } = hisTerms(message);
   if (uniq.length < MIN_TERMS) { out.reason = `fewer than ${MIN_TERMS} content words`; return out; }
-  const stems = [...new Set(uniq.map(stem))];
+  const mine = new Set(stems);
+  const theirs = [...new Set(scoutStems || [])].filter((w) => !mine.has(w));
+  const all = [...stems, ...theirs];
 
   const files = []; walk(room, files);
   out.n_files = files.length;
   if (!files.length) { out.reason = 'no corpus: no .md files'; return out; }
 
-  // Pass 1: document frequency by substring, per file, for every stem of his; the text kept for pass 2.
-  const df = new Map(stems.map((w) => [w, 0]));
+  // Pass 1: document frequency by substring, per file, for every stem of either lane; the text kept for pass 2.
+  const df = new Map(all.map((w) => [w, 0]));
   const docs = [];
   for (const f of files) {
     if (Date.now() > deadline) { out.reason = 'timeout reading the room'; return out; }
     let text; try { text = fs.readFileSync(f, 'utf8'); } catch (_) { continue; }
     const low = text.toLowerCase();
-    const has = stems.filter((w) => low.includes(w));
+    const has = all.filter((w) => low.includes(w));
     for (const w of has) df.set(w, df.get(w) + 1);
     if (has.length) docs.push({ f, text, has });
   }
   const N = files.length;
-  const idfMap = new Map(stems.map((w) => [w, Math.log((N + 1) / (df.get(w) + 0.5))]));
-  const terms = stems.filter((w) => df.get(w) > 0).sort((a, b) => idfMap.get(b) - idfMap.get(a)).slice(0, MAX_TERMS);
-  out.n_terms = terms.length;
-  if (!terms.length) { out.reason = 'none of his words are in the room'; return out; }
-  const termSet = new Set(terms);
-  const totalIdf = terms.reduce((a, w) => a + idfMap.get(w), 0);
-  const fileScore = (d) => d.has.reduce((a, w) => a + (termSet.has(w) ? idfMap.get(w) : 0), 0);
-  docs.sort((a, b) => fileScore(b) - fileScore(a));
+  const idfMap = new Map(all.map((w) => [w, Math.log((N + 1) / (df.get(w) + 0.5))]));
 
   const isEcho = (text) => {
     const pw = ' ' + words(text).join(' ') + ' ';
@@ -172,33 +204,55 @@ function buildPool(room, message, now, deadline) {
   };
   const tierOf = (p) => { const r = path.relative(room, p).replace(/\\/g, '/'); const top = r.includes('/') ? r.split('/')[0] : ''; return CARRIED.includes(top) ? 1 : 0; };
 
-  // Pass 2: per file (the best PRE_N by their share of his stems), its best passage of POOL_WINDOW lines that is not a quote of him.
-  const cands = [];
-  for (const d of docs.slice(0, PRE_N)) {
-    if (Date.now() > deadline) { out.reason = 'timeout matching'; return out; }
-    const lines = d.text.split('\n');
-    const ls = lines.map((l) => new Set(words(l).map(stem).filter((w) => termSet.has(w))));
-    const wins = [];
-    for (let i = 0; i < lines.length; i++) {
-      if (!ls[i].size) continue;
-      const got = new Set(); for (let j = i; j < Math.min(lines.length, i + POOL_WINDOW); j++) for (const w of ls[j]) got.add(w);
-      let s = 0; for (const w of got) s += idfMap.get(w);
-      wins.push({ i, rel: s / totalIdf, n: got.size });
+  // Pass 2, per lane: per file (the best PRE_N by their share of the lane's stems), its best passage of POOL_WINDOW lines that is
+  // not a quote of him and does not overlap a passage the file already gave. Returns { terms, cands } or null past the deadline.
+  const taken = new Map();   // file -> start lines already in the pool
+  const lane = (laneStems, n) => {
+    const terms = laneStems.filter((w) => df.get(w) > 0).sort((a, b) => idfMap.get(b) - idfMap.get(a)).slice(0, MAX_TERMS);
+    if (!terms.length) return { terms, cands: [] };
+    const termSet = new Set(terms);
+    const totalIdf = terms.reduce((a, w) => a + idfMap.get(w), 0);
+    const fileScore = (d) => d.has.reduce((a, w) => a + (termSet.has(w) ? idfMap.get(w) : 0), 0);
+    const ds = docs.filter((d) => d.has.some((w) => termSet.has(w))).sort((a, b) => fileScore(b) - fileScore(a));
+    const cands = [];
+    for (const d of ds.slice(0, PRE_N)) {
+      if (Date.now() > deadline) return null;
+      const lines = d.text.split('\n');
+      const ls = lines.map((l) => new Set(words(l).map(stem).filter((w) => termSet.has(w))));
+      const wins = [];
+      for (let i = 0; i < lines.length; i++) {
+        if (!ls[i].size) continue;
+        const got = new Set(); for (let j = i; j < Math.min(lines.length, i + POOL_WINDOW); j++) for (const w of ls[j]) got.add(w);
+        let s = 0; for (const w of got) s += idfMap.get(w);
+        wins.push({ i, rel: s / totalIdf, n: got.size });
+      }
+      wins.sort((a, b) => b.rel - a.rel || a.i - b.i);
+      const had = taken.get(d.f) || [];
+      for (const w of wins.slice(0, 8)) {
+        if (had.some((s) => Math.abs(s - w.i) < POOL_WINDOW)) continue;
+        let e = Math.min(lines.length, w.i + POOL_WINDOW); while (e > w.i + 1 && !lines[e - 1].trim()) e--;
+        const text = lines.slice(w.i, e).join('\n');
+        if (isEcho(text)) continue;
+        let mtime = now; try { mtime = fs.statSync(d.f).mtimeMs; } catch (_) { /* gone since the walk: no recency */ }
+        const rec = Math.pow(0.995, Math.max(0, (now - mtime) / 3.6e6));
+        const label = `${path.relative(repo, d.f).replace(/\\/g, '/')}:${w.i + 1}`;
+        cands.push({ f: d.f, label, path: label.replace(/:\d+$/, ''), s: w.i, e, text, rel: w.rel, terms: w.n, mtime, score: W.rel * w.rel + W.rec * rec + W.tier * tierOf(d.f) });
+        break;
+      }
     }
-    wins.sort((a, b) => b.rel - a.rel || a.i - b.i);
-    for (const w of wins.slice(0, 8)) {
-      let e = Math.min(lines.length, w.i + POOL_WINDOW); while (e > w.i + 1 && !lines[e - 1].trim()) e--;
-      const text = lines.slice(w.i, e).join('\n');
-      if (isEcho(text)) continue;
-      let mtime = now; try { mtime = fs.statSync(d.f).mtimeMs; } catch (_) { /* gone since the walk: no recency */ }
-      const rec = Math.pow(0.995, Math.max(0, (now - mtime) / 3.6e6));
-      const label = `${path.relative(repo, d.f).replace(/\\/g, '/')}:${w.i + 1}`;
-      cands.push({ f: d.f, label, path: label.replace(/:\d+$/, ''), s: w.i, e, text, rel: w.rel, terms: w.n, mtime, score: W.rel * w.rel + W.rec * rec + W.tier * tierOf(d.f) });
-      break;
-    }
-  }
-  cands.sort((a, b) => b.score - a.score);
-  out.pool = cands.slice(0, POOL_N);
+    cands.sort((a, b) => b.score - a.score);
+    const kept = cands.slice(0, n);
+    for (const c of kept) taken.set(c.f, [...(taken.get(c.f) || []), c.s]);
+    return { terms, cands: kept };
+  };
+
+  const a = lane(stems, POOL_N);
+  if (!a) { out.reason = 'timeout matching'; return out; }
+  const b = lane(theirs, SCOUT_POOL_N);
+  if (!b) { out.reason = 'timeout matching'; return out; }
+  Object.assign(out, { n_terms: a.terms.length, n_terms_b: b.terms.length, n_a: a.cands.length, n_b: b.cands.length });
+  if (!a.terms.length && !b.terms.length) { out.reason = 'none of his words are in the room'; return out; }
+  for (let i = 0; i < Math.max(a.cands.length, b.cands.length); i++) { if (a.cands[i]) out.pool.push(a.cands[i]); if (b.cands[i]) out.pool.push(b.cands[i]); }
   if (!out.pool.length) out.reason = 'no passage held his words outside a quote of him';
   return out;
 }
@@ -210,13 +264,13 @@ function excerpt(text) {
   return t;
 }
 
-/** The reader: one `claude -p` call. Returns { status, labels, ms, tokens, cost }; status is ok | timeout | failed: <why> | empty. */
-function readerCall(message, pool, now, timeoutMs) {
+/** One `claude -p` call on READER_MODEL with a fixed system text. Returns { status, text, ms, tokens, cost }; status is
+ *  ok | timeout | failed: <why> | empty. Used by the scout and the reader alike. */
+function claudeCall(system, prompt, timeoutMs) {
   const t0 = Date.now();
-  const r = { status: '', labels: [], ms: 0, tokens: null, cost: null };
-  const prompt = `MESSAGE:\n${message}\n\nCANDIDATES:\n` + pool.map((c) => `[${c.label}] (age ${age(now - c.mtime)})\n${excerpt(c.text)}`).join('\n\n') + '\n';
+  const r = { status: '', text: '', ms: 0, tokens: null, cost: null };
   const args = ['-p', '--model', READER_MODEL, '--output-format', 'json', '--setting-sources', '', '--strict-mcp-config', '--tools', '',
-    '--no-session-persistence', '--disable-slash-commands', '--system-prompt', READER_SYSTEM];
+    '--no-session-persistence', '--disable-slash-commands', '--system-prompt', system];
   const alt = process.env.RECALL_CLAUDE;
   const [cmd, argv] = alt ? (alt.toLowerCase().endsWith('.js') ? [process.execPath, [alt, ...args]] : [alt, args]) : ['claude', args];
   // The reader runs as the account's own home (the OS profile, which a USERPROFILE override does not move), so it finds his login
@@ -240,17 +294,74 @@ function readerCall(message, pool, now, timeoutMs) {
   const text = typeof j.result === 'string' ? j.result.trim() : '';
   if (!text) { r.status = 'empty'; return r; }
   r.status = 'ok';
-  r.labels = text.split(/\r?\n/).map((l) => (l.match(/(\S+?\.md):(\d+)/) || [])).filter((m) => m.length).map((m) => `${m[1].replace(/^\[/, '')}:${m[2]}`);
+  r.text = text;
+  return r;
+}
+
+const sha16 = (s) => crypto.createHash('sha256').update(String(s)).digest('hex').slice(0, 16);
+
+/** The scout: his message alone, one call. Returns the call's figures plus verdict (none | words | ''), its stems, and the count
+ *  and digest of its words (never the words: they come from his message). */
+function scoutCall(message, timeoutMs) {
+  const c = claudeCall(SCOUT_SYSTEM, `MESSAGE:\n${message}\n`, timeoutMs);
+  const s = { status: c.status, verdict: '', stems: [], n_words: 0, words_sha256: null, ms: c.ms, tokens: c.tokens, cost: c.cost };
+  if (c.status !== 'ok') return s;
+  s.words_sha256 = sha16(c.text);
+  if (/^none\b/i.test(c.text)) { s.verdict = 'none'; return s; }
+  const ws = [...new Set(words(c.text).filter((w) => !STOP.has(w) && !/^\d+$/.test(w)))].slice(0, SCOUT_MAX_WORDS);
+  s.n_words = ws.length;
+  s.stems = [...new Set(ws.map(stem))];
+  s.verdict = ws.length ? 'words' : '';
+  return s;
+}
+
+// A label as the reader may write it: up to the first .md and its line. Whatever sits before the path on the line (a backtick, a
+// quote, a bracket, a bold or list mark) is cut off in parseAnswer; every label in the pool starts with a letter
+// (exo_memory/...), so nothing a path needs is cut. Global, so two labels on one line are both read.
+const LABEL_RE = /(\S+?\.md):(\d+)/g;
+// What may sit around a label on a line that is "labels only": wrapping and list marks, a line range, nothing else.
+const WRAP_ONLY = /^[\s`'"\u2018\u2019\u201C\u201D[\](){}<>*\-\u2013\u2022.,;:|#\d]*$/;
+
+/** The reader's answer read: its labels (wrappers stripped, backslashes made slashes), and whether every line was a label or NONE. */
+function parseAnswer(text) {
+  const lines = String(text).split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const labels = []; let onlyLabels = true;
+  for (const l of lines) {
+    const ms = [...l.matchAll(LABEL_RE)];
+    if (!ms.length) { if (!/^none\.?$/i.test(l)) onlyLabels = false; continue; }
+    for (const m of ms) labels.push(`${m[1].replace(/\\/g, '/').replace(/^[^A-Za-z0-9_]+/, '')}:${m[2]}`);
+    if (!WRAP_ONLY.test(l.replace(LABEL_RE, ''))) onlyLabels = false;
+  }
+  return { lines, labels, onlyLabels };
+}
+
+/** The reader: his message and the pool, one call. Returns the call's figures plus its labels, and its raw answer for the row:
+ *  the lines as written when they are labels only, else a digest and a length. */
+function readerCall(message, pool, now, timeoutMs) {
+  const prompt = `MESSAGE:\n${message}\n\nCANDIDATES:\n` + pool.map((c) => `[${c.label}] (age ${age(now - c.mtime)})\n${excerpt(c.text)}`).join('\n\n') + '\n';
+  const c = claudeCall(READER_SYSTEM, prompt, timeoutMs);
+  const r = { status: c.status, labels: [], ms: c.ms, tokens: c.tokens, cost: c.cost, raw: {} };
+  if (c.status !== 'ok') return r;
+  const a = parseAnswer(c.text);
+  r.labels = a.labels;
+  r.raw = a.onlyLabels ? { answer: a.lines.slice(0, 20).map((l) => l.slice(0, 300)) } : { answer_sha256: sha16(c.text), answer_bytes: Buffer.byteLength(c.text) };
   return r;
 }
 
 /** The search itself. Returns { action, reason, ctx, top3, n_terms, n_files, n_candidates, reader }. */
 function recall(message, now = Date.now()) {
   const deadline = Date.now() + budgetMs();
-  const res = { action: 'silent', reason: '', ctx: '', top3: [], n_terms: 0, n_files: 0, n_candidates: 0, reader: null };
+  const res = { action: 'silent', reason: '', ctx: '', top3: [], n_terms: 0, n_files: 0, n_candidates: 0, scout: null, reader: null };
   const room = roomDir();
   if (!room) { res.reason = 'no corpus: room_path missing or not a folder'; return res; }
-  const b = buildPool(room, message, now, deadline);
+  if (hisTerms(message).uniq.length < MIN_TERMS) { res.reason = `fewer than ${MIN_TERMS} content words`; return res; }
+
+  // The scout first, on its share of the budget. A scout that fails or times out leaves the pool to his words (lane A), as D742.
+  const sc = scoutCall(message, Math.min(Math.floor(budgetMs() * SCOUT_SHARE), deadline - Date.now()));
+  res.scout = { model: READER_MODEL, status: sc.status, verdict: sc.verdict, n_words: sc.n_words, words_sha256: sc.words_sha256, ms: sc.ms, tokens: sc.tokens, cost_usd: sc.cost };
+  const k = sc.verdict === 'none' ? QUIET_K : K;
+
+  const b = buildPool(room, message, sc.stems, now, deadline);
   Object.assign(res, { n_terms: b.n_terms, n_files: b.n_files, n_candidates: b.pool.length });
   const margin = () => b.pool.slice(0, K).map((c) => ({ path: c.path, line: c.s + 1, rel: +c.rel.toFixed(3), terms: c.terms, gate: 'pool' }));
   if (!b.pool.length) { res.reason = b.reason; return res; }
@@ -259,8 +370,8 @@ function recall(message, now = Date.now()) {
   const byLabel = new Map(b.pool.map((c) => [c.label, c]));
   const picked = []; let dropped = 0;
   for (const l of rd.labels) { const c = byLabel.get(l); if (!c) { dropped++; continue; } if (!picked.includes(c)) picked.push(c); }
-  const top = picked.slice(0, K);
-  res.reader = { model: READER_MODEL, status: rd.status, ms: rd.ms, n_pool: b.pool.length, named: rd.labels.length, dropped, tokens: rd.tokens, cost_usd: rd.cost };
+  const top = picked.slice(0, k);
+  res.reader = { model: READER_MODEL, status: rd.status, ms: rd.ms, n_pool: b.pool.length, n_pool_a: b.n_a, n_pool_b: b.n_b, n_terms_b: b.n_terms_b, k, named: rd.labels.length, dropped, ...rd.raw, tokens: rd.tokens, cost_usd: rd.cost };
   if (rd.status !== 'ok' || !top.length) {
     res.top3 = margin();
     res.reason = rd.status === 'timeout' ? 'reader timeout' : rd.status === 'empty' ? 'reader returned nothing'
@@ -313,14 +424,14 @@ function ledger(row) {
 function fire(message, mode, payload) {
   const t0 = Date.now();
   let r;
-  try { r = recall(message); } catch (e) { r = { action: 'silent', reason: `threw: ${e && e.message}`, ctx: '', top3: [], n_terms: 0, n_files: 0, n_candidates: 0, reader: null }; }
+  try { r = recall(message); } catch (e) { r = { action: 'silent', reason: `threw: ${e && e.message}`, ctx: '', top3: [], n_terms: 0, n_files: 0, n_candidates: 0, scout: null, reader: null }; }
   const msg = String(message || '');
   ledger({
     ts: new Date().toISOString(), mode, session_id: payload.session_id || null, cwd: payload.cwd || null,
     msg_sha256: crypto.createHash('sha256').update(msg).digest('hex').slice(0, 16), msg_len: msg.length,
-    n_terms: r.n_terms, n_files: r.n_files, n_candidates: r.n_candidates, top3: r.top3, action: r.action, reason: r.reason, reader: r.reader,
+    n_terms: r.n_terms, n_files: r.n_files, n_candidates: r.n_candidates, top3: r.top3, action: r.action, reason: r.reason, scout: r.scout, reader: r.reader,
     bytes: Buffer.byteLength(r.ctx || ''), ms: Date.now() - t0,
-    params: { k: K, min_terms: MIN_TERMS, pool_window: POOL_WINDOW, pool_n: POOL_N, pre_n: PRE_N, excerpt: EXCERPT_BYTES, echo_run: ECHO_RUN, cap: CAP_BYTES, budget_ms: budgetMs(), model: READER_MODEL, w: W, tier_sha: TIER_SHA },
+    params: { k: K, quiet_k: QUIET_K, min_terms: MIN_TERMS, pool_window: POOL_WINDOW, pool_n: POOL_N, scout_pool_n: SCOUT_POOL_N, scout_share: SCOUT_SHARE, pre_n: PRE_N, excerpt: EXCERPT_BYTES, echo_run: ECHO_RUN, cap: CAP_BYTES, budget_ms: budgetMs(), model: READER_MODEL, w: W, tier_sha: TIER_SHA },
   });
   return r.ctx || '';
 }

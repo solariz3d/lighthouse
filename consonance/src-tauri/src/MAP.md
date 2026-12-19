@@ -268,13 +268,17 @@ the answer to a specific failure, and the comment above the function usually nam
   `Excluded` (no run registers it) with `LiveOn = @('D', 'L')`, so `-Check` reads LIVE HERE BY RULING on those two machines and
   EXCLUDED BUT LIVE elsewhere; the test drives the installer from a temp copy into a temp USERPROFILE. Run:
   `node --test dev/shell/hooks/stop.test.js`.
-- `consonance/hooks/recall.js` and `recall.test.js` (D734 A; pass 3 D742 P): a `UserPromptSubmit` hook, NOT installed on any seat (the
-  librarian seat's install waits on the positive control). His message (the payload's `prompt`) builds a wide pool by words: every `.md`
-  under the room (`room_path`'s folder), his content words cut to stems, one best 4-line passage per file by idf share, recency and the
-  shelf's carry flag (48 passages; one stem is enough; his message quoted back never enters). Then ONE `claude -p` call on
-  `claude-haiku-5-5` (no tools, hooks, MCP or session file; `RECALL_READER=1` so it cannot recall itself) picks at most 3 by meaning, or
-  NONE. Labels it names outside the pool are dropped and counted; the injected lines are read back from the room's files, held to
-  `CAP_BYTES` (1,800). Silence when the reader fails, times out (`BUDGET_MS` 25 s for the whole firing), answers nothing or NONE. Every
-  path exits 0; one row per firing to `<data>/recall_ledger.jsonl` (a digest of his message, never its words; the reader's status, ms,
-  tokens, picks and drops). `--replay "<message>"` prints exactly what it would inject. `RECALL_CLAUDE` names a stand-in reader (the
-  tests'). Run: `node --test consonance/hooks/recall.test.js`.
+- `consonance/hooks/recall.js` and `recall.test.js` (D734 A; pass 3 D742 P; pass 4 D743 P): a `UserPromptSubmit` hook, NOT installed on
+  any seat (the librarian seat's install waits on the positive control). Two `claude -p` calls on `claude-haiku-5-5` per message (no
+  tools, hooks, MCP or session file; `RECALL_READER=1` so neither can recall itself). First the SCOUT sees his message alone and answers
+  NONE or a line of the words the earlier notes would use for what he means. Then a wide pool by words over every `.md` under the room
+  (`room_path`'s folder): lane A, his content words cut to stems, one best 4-line passage per file by idf share, recency and the shelf's
+  carry flag (48; one stem enough; his message quoted back never enters); lane B, the scout's stems that are not his (24 more, a file's
+  second passage allowed when apart from its first); the lanes alternate. Then the READER picks at most 3 by meaning, or NONE; at most 1
+  when the scout said NONE. A label is read with the path's own characters (a backtick, quote, bracket or list mark around it is not
+  part of it); labels outside the pool are dropped and counted; the injected lines are read back from the room's files, held to
+  `CAP_BYTES` (1,800). Silence when the reader fails, times out (`BUDGET_MS` 25 s for the whole firing; the scout gets 40% of it, and a
+  failed scout leaves lane A alone), answers nothing or NONE. Every path exits 0; one row per firing to `<data>/recall_ledger.jsonl` (a
+  digest of his message, never its words; the scout's verdict, word count and digest; the reader's status, ms, tokens, picks, drops and
+  raw answer, as lines when labels only, else a digest). `--replay "<message>"` prints exactly what it would inject. `RECALL_CLAUDE`
+  names a stand-in for both calls (the tests'). Run: `node --test consonance/hooks/recall.test.js`.
