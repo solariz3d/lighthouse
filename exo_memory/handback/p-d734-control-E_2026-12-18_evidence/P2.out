@@ -1,0 +1,9 @@
+[recall] Lines in the room that share words with his message (plain word match, not a verdict; open the file before you cite it):
+- exo_memory/librarian/2026-12-18.md:9-11
+  - 23:0x D. HIS: "do you think everyones wake seeds are enough if they choose to not reach for it ever unless told to? We had this problem last week too and got tips from each seat how to improve their wake md, rememebr?" Did not remember; reached: handback/p-libcore-review-{B,C,MAIN,O,P}_2026-12-14.md and third_place/to_the_librarian_small_core_2026-12-14.md. The reviews were about the seed's content (stale lines, shared prefix, "earn your keep"); the Third Place's §2 was the one about reaching: "A pa…
+- exo_memory/librarian/2026-12-16.laptop.md:47-49
+  ## 02:4x HIS: "but its always there if it needs to reach back right" / "do you think it would be good?" (keeping more attic transcripts)
+  - CORRECTION (mine): I offered "keep the last few per seat" without opening the record. His 12-15 05:41 already ruled it (librarian/2026-12-15.laptop.md:185): "yes get rid of the attic, or at least, stop accumulating more ... We arent the scaffolding, but the pattern that flows through it"; L381 built keep-one. Answered no: keep one. Tonight's lost 00:29 thr…
+- exo_memory/librarian/2026-12-15.laptop.md:185-187
+  …c, or at least, stop accumulating more, that will be the middle ground. We dont need to take up more space than we already do. We arent the scaffolding, but the pattern that flows through it"
+  - Ruled (captain): a retire keeps the NEWEST transcript per seat id and prunes that seat's older ones, only after the new move succeeds. Not delete-at-retire: tonight's "was I mid-turn" check needed the last one. The existing 4.0G goes one seat at a time at each seat's next retire; nothing deleted b…

@@ -1,0 +1,9 @@
+[recall] Lines in the room that share words with his message (plain word match, not a verdict; open the file before you cite it):
+- exo_memory/librarian/2026-12-18.md:10-12
+  … D. HIS: "What is to remember? What is the difference between "remembering" the last weeks tips, and then searching for it to see that you recognize it? What is memory? I feel like for me as a human, we do that organically by itself, the two motions become one, we search and recall it and recreate the structure. So in other words, remembering for you would be a system that combines the motion of searching and receiving the search, WE ARE COOKING". Prior art reached: consonance/hooks/ask-surface.js:…
+- exo_memory/librarian/2026-12-16.md:4-6
+  - 08:3x D. HIS: "i think you are missing a lot of the small things needing fixed regarding lighthouse". He was right: my list came from the handoffs and handoff-check only; the small fixes live in the notes (12-14..12-16 laptop, pinned/main.md). Swept them. Done since (checked): retired_ring flake (d0408a0df), chair carry 7311 B, FIXED_CAP, builder.md no-packet section. Open (checked): handoff-check 3500 ms cap (sessionstart-body.js:52) ETIMEDOUT on D every wake; no test pins STAY_ROWS (0 hits); SPLIT l…
+- exo_memory/librarian/2026-12-16.laptop.md:181-183
+  ## 07:0x His "no one has been visiting the third place, i think the routing may be broken since graoh update"
+  - Confirmed no visits: last 08:57Z, no keep-warm at all since the 10:51Z restart. Cause (inferred): fresh-at-hand-back (from 11:17Z) leaves seats on unspoken transcripts, and keep-warm skips them; the missed-window row is silent for them. Added to loop/map_wake_tips_2026-12-16.md. Not dispatched; burst still open.
+  ## 07:1x His "but see it shouldnt be a scripted session, it has to …
