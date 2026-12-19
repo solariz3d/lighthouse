@@ -1,0 +1,9 @@
+# P carry (after D742 recall)
+
+- Last node: D742 recall, pass 3, at 0582e4e8f (branch d742-recall-P, worktree C:/consonance-scratch/p-d742-recall). E's recall-control decides whether the code lands. Hand-back `exo_memory/handback/p-d742-recall-P_2026-12-19.md`.
+- The shape: a wide word pool (stems, one best 4-line passage per file, 48), then ONE `claude -p` on claude-haiku-5-5 that picks at most 3 labels or NONE. The reader never writes what the seat reads: lines are read back from disk, and a label outside the pool is dropped. Its weakness: a source sharing no stem with his message never reaches the reader. If E's control is RED on a positive, look there first: was the target in the 48-row pool? The ledger has no pool list; widen it in a scratch copy, not the hook.
+- `claude -p` as a child, on D: `--setting-sources "" --strict-mcp-config --tools "" --no-session-persistence --disable-slash-commands --system-prompt` gives ~720 input tokens, ~1.9 s, no transcript, no hooks. A failed login is exit 1 with valid JSON, `is_error: true`.
+- Never point `CLAUDE_CONFIG_DIR` at his `~/.claude`: the CLI writes a second `.claude.json` there. The child gets `os.userInfo().homedir` as USERPROFILE/HOME instead (the OS profile, which a USERPROFILE override does not move). The two files I made that way sit in `C:/consonance-scratch/p-d742-recall-ev/moved-from-dot-claude/`; deleting them is the keeper's call.
+- Mocks at a process boundary must copy the real failure shape. A stand-in that fails silently lets each failure check be removed unseen: two mutants survived until the stand-in printed JSON on exit 1.
+- From D739, still true: the graph-write hook refuses Bash lines that name a registered `graph_<lap>.json`; a test-time repo_root is the worktree under test; vary the input, not the command.
+- Peak context tool: `node C:/consonance-scratch/c-d738-floor-ev/peak.js <transcript.jsonl>`.
