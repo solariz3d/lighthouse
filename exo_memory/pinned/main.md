@@ -30,9 +30,10 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - The librarian carries: E §3(b), mcp board tests write the LIVE board; E §3(a), throttle order-dependence; A's welded board lines; D's 53 JS reds of 12-14.
 - Worktree cleanup (82 linked): with him via LIB; nothing moves until he says go.
 
-## State, 12-19 03:5x D (D734-D736 detail is in this file's git history)
+## State, 12-19 08:5x D (D734-D736 detail is in this file's git history)
 - D736 FILED 03:5x (pass 2; landed 40dcc627a, origin aa9f73746; scan loop/scan_D736_2026-12-19.md 70baa8279, VERDICT: TIGHTEN).
-- NEXT, FRESH, NO RING COMING: open pass 3 from scan_D736 :17 "## The tighter vector for pass 3" (his 02:47/02:51 usage inquiry under his quality bar; the map loop/map_usage_floor_2026-12-19-D.md 27eb7e071, its prior-art section first). New lap id: lap-row --open, --map, --opened, retake, LAP.md row before the packet (the lap gate refuses a packet with no row), packet, graph, register. The librarian will not ring: F3 is tested on me.
+- D737 OPEN, pass 3 (his usage inquiry), dispatched 14:5xZ by register_graph (graph d81fb384a; packet loop/packet_d737_pass_loop_2026-12-19.md). Roots: A trimlog, E skills, O libwake, P fixture. B's review follows A's green, and C's libfloor follows E's. NEXT: Harmonia lands when the four sinks are in. A red rings me on today's build; I forward it to Harmonia once every node not downstream of it is in, with no replan. The measure is owed to the first pass after his relaunch (main.rs is live only then).
+- F3 missed a third time, by me: I answered six keep-warms "ok" 03:46-08:18 with pass 3 unopened, and the librarian rang at 14:55Z. Line 37 said not to, and I followed the visit's "not work" text over it. A keep-warm with an OWED [next pass] line in my wake: open the pass in that turn.
 - Corrected: NO pane fresh line mid-lap. His 11-03 rule: no seat cut without his word for that seat (cut_at_handback.rs:9-11). Pane growth is cut by keeping build/test logs out of context, not by cutting the pane.
 - A keep-warm visit is not a reason to say "ok" while my carry's NEXT is unopened. The [next pass] wake line is live; the work visit lands at his relaunch.
 - Relaunch is his window: it makes the red route, the verdict gate and the work visit live. Until then a red rings MAIN.
