@@ -204,8 +204,10 @@ seat's in-flight file. Checkable from git history.*
   `VERDICT: RED`. Write it in upper case at the start of the line, with no bold, bullet, quote mark or backticks and nothing
   after the word, and write only one. An edge or a `land_gates` list that names the `verdict` gate reads this line
   (`graph_gates.rs`) and fails closed. Only GREEN passes. HOLD and RED are red, and so are a missing line, a second line,
-  and a near miss such as `**VERDICT:** GREEN`, `verdict: green` or an indented line. Write the line even when your edge
-  does not list the gate. Mid-sentence prose is not read.
+  and a near miss such as `**VERDICT:** GREEN`, `verdict: green` or an indented line. Any line that begins with the word
+  verdict and a colon, in any case or markdown dress, counts as a verdict line, so a prose heading such as
+  `## Verdict: no blocker` is red too. Say a prose verdict mid-sentence, where it is not read. Write the line even when your
+  edge does not list the gate.
   Why (D734, the gate gap of D733 piece 5): no gate could see a HOLD, so an edge went green on a hand-back that held, and
   two RED hand-backs passed green.
 - `hand_on` carries only the path, so the three lines below end the hand-back file itself; the graph's `map` and `scope`
