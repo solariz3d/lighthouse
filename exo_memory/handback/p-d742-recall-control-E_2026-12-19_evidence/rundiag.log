@@ -1,0 +1,6 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+{"445a233e9":[],"29d87ab14":[],"f7e2e63c3":[],"0a3cb3319":[],"3320df6d5":[],"8d99bc04d":[]} {"D-P2":{"set":5458,"unknown":0},"D-P3":{"set":5458,"unknown":0},"D-P4":{"set":5458,"unknown":0},"D-Q1":{"set":5457,"unknown":0}}
+D P2 29d87ab14 exit [33m0[39m out [33m1754[39m err [33m0[39m 9803ms
+D P3 f7e2e63c3 exit [33m0[39m out [33m1797[39m err [33m0[39m 7192ms
+D P4 0a3cb3319 exit [33m0[39m out [33m1797[39m err [33m0[39m 5424ms
+D Q1 3320df6d5 exit [33m0[39m out [33m1797[39m err [33m0[39m 7000ms
