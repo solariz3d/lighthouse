@@ -1,0 +1,33 @@
+{
+ "lap": "D739",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "ea7010df0cc10c5f4b2d46ecda8bb3f323a19040"
+ },
+ "nodes": [
+  {"id": "floor", "pane": "C", "packet": "exo_memory/loop/packet_d739_pass5_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d739-floor-C_2026-12-19.md",
+   "allow": ["consonance/src-tauri/src/main.rs", "consonance/src-tauri/src/headlap_shapes.json", "consonance/src-tauri/src/MAP.md"], "tests": []},
+  {"id": "fresh", "pane": "C", "packet": "exo_memory/loop/packet_d739_pass5_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d739-fresh-C_2026-12-19.md",
+   "allow": ["consonance/src-tauri/src/main.rs", "consonance/src-tauri/src/headlap_shapes.json", "consonance/src-tauri/src/MAP.md", "consonance/src-tauri/src/retire.rs", "consonance/ui/term.js", "consonance/ui/term-kept-screen.test.js"], "tests": []},
+  {"id": "fresh-review", "pane": "E", "packet": "exo_memory/loop/packet_d739_pass5_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d739-fresh-review-E_2026-12-19.md", "allow": [], "tests": []},
+  {"id": "gate", "pane": "O", "packet": "exo_memory/loop/packet_d739_pass5_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d739-gate-O_2026-12-19.md",
+   "allow": ["consonance/src-tauri/src/graph.rs", "consonance/src-tauri/src/graph_gates.rs", "consonance/src-tauri/src/graph_register.rs"], "tests": []},
+  {"id": "gate-review", "pane": "P", "packet": "exo_memory/loop/packet_d739_pass5_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d739-gate-review-P_2026-12-19.md", "allow": [], "tests": []},
+  {"id": "redrow", "pane": "A", "packet": "exo_memory/loop/packet_d739_pass5_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d739-redrow-A_2026-12-19.md",
+   "allow": ["consonance/src-tauri/src/mcp.rs"], "tests": []},
+  {"id": "redrow-review", "pane": "B", "packet": "exo_memory/loop/packet_d739_pass5_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d739-redrow-review-B_2026-12-19.md", "allow": [], "tests": []}
+ ],
+ "edges": [
+  {"from": "floor", "to": "fresh", "gates": ["lap", "digest", "private", "map", "scope"]},
+  {"from": "fresh", "to": "fresh-review", "gates": ["lap", "digest", "private", "map", "scope"]},
+  {"from": "gate", "to": "gate-review", "gates": ["lap", "digest", "private", "map", "scope"]},
+  {"from": "redrow", "to": "redrow-review", "gates": ["lap", "digest", "private", "map", "scope"]}
+ ],
+ "land_gates": ["lap", "digest", "private", "map", "scope"]
+}
