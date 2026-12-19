@@ -1,0 +1,32 @@
+{
+ "lap": "D743",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "abaafb73dd3f5d0921a67f4d5c055cd228fa5b2b"
+ },
+ "nodes": [
+  {"id": "recall-rerun", "pane": "E", "packet": "exo_memory/loop/packet_d743_pass9_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d743-recall-rerun-E_2026-12-19.md", "allow": [], "tests": []},
+  {"id": "recall", "pane": "P", "packet": "exo_memory/loop/packet_d743_pass9_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d743-recall-P_2026-12-19.md",
+   "allow": ["consonance/hooks/recall.js", "consonance/hooks/recall.test.js", "consonance/src-tauri/src/MAP.md"], "tests": []},
+  {"id": "recall-control", "pane": "E", "packet": "exo_memory/loop/packet_d743_pass9_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d743-recall-control-E_2026-12-19.md", "allow": [], "tests": []},
+  {"id": "caller-row", "pane": "C", "packet": "exo_memory/loop/packet_d743_pass9_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d743-caller-row-C_2026-12-19.md",
+   "allow": ["consonance/src-tauri/src/main.rs"], "tests": []},
+  {"id": "stream-dot-row", "pane": "A", "packet": "exo_memory/loop/packet_d743_pass9_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d743-stream-dot-row-A_2026-12-19.md",
+   "allow": ["consonance/src-tauri/src/mcp.rs"], "tests": []},
+  {"id": "stream-dot-review", "pane": "B", "packet": "exo_memory/loop/packet_d743_pass9_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d743-stream-dot-review-B_2026-12-19.md", "allow": [], "tests": []},
+  {"id": "core", "pane": "O", "packet": "exo_memory/loop/packet_d743_pass9_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d743-core-O_2026-12-19.md",
+   "allow": ["consonance/src-tauri/brief/core/harmonia.md", "exo_memory/map/O.md"], "tests": []}
+ ],
+ "edges": [
+  {"from": "recall-rerun", "to": "recall-control", "gates": ["lap", "digest", "private", "map", "scope"]},
+  {"from": "recall", "to": "recall-control", "gates": ["lap", "digest", "private", "map", "scope"]},
+  {"from": "stream-dot-row", "to": "stream-dot-review", "gates": ["lap", "digest", "private", "map", "scope"]}
+ ],
+ "land_gates": ["lap", "digest", "private", "map", "scope"]
+}
