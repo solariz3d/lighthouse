@@ -288,14 +288,13 @@ pub fn head_line(text: &str) -> String {
     unwrapped(text).lines().next().unwrap_or("").trim_end().chars().take(200).collect()
 }
 
-/// A row that carries no one's words: a background task's notice, a slash command's echo, an interrupt's note, a compact preamble.
-/// It continues the work begun before it, so it is never the turn's opening prompt.
+/// A row that carries no one's words: a background task's notice, a local command's output, an interrupt's note, a compact preamble,
+/// the echo of a bare `/compact`. It continues the work begun before it, so it is never the turn's opening prompt. Any other slash
+/// command's echo is his: he typed it, and a prompt command opens a turn of his.
 fn machine_prompt(v: &serde_json::Value, text: &str) -> bool {
-    const MACHINE: [&str; 7] = [
+    const MACHINE: [&str; 5] = [
         "<task-notification",
         "<local-command",
-        "<command-name",
-        "<command-message",
         "Caveat: The messages below",
         "[Request interrupted",
         "This session is being continued",
@@ -303,6 +302,28 @@ fn machine_prompt(v: &serde_json::Value, text: &str) -> bool {
     let t = text.trim_start();
     v.get("origin").and_then(|o| o.get("kind")).and_then(|k| k.as_str()) == Some("task-notification")
         || MACHINE.iter().any(|m| t.starts_with(m))
+        || bare_compact_echo(t)
+}
+
+/// The echo of a bare `/compact`, the one command the app writes into a seat (`close_small::COMPACT`): only the command's own tags,
+/// its name `/compact` and no args. It carries no words and starts no turn of its own. Words after it, or anything outside the tags,
+/// make it his.
+fn bare_compact_echo(text: &str) -> bool {
+    let mut rest = text.trim();
+    let (mut name, mut args) = (None, "");
+    while !rest.is_empty() {
+        let Some(tag) = ["command-name", "command-message", "command-args"].into_iter().find(|t| rest.starts_with(&format!("<{t}>"))) else {
+            return false;
+        };
+        let Some((value, after)) = rest[tag.len() + 2..].split_once(&format!("</{tag}>")) else { return false };
+        match tag {
+            "command-name" => name = Some(value.trim()),
+            "command-args" => args = value.trim(),
+            _ => {}
+        }
+        rest = after.trim_start();
+    }
+    name == Some(crate::close_small::COMPACT) && args.is_empty()
 }
 
 /// The prompts of a transcript tail, oldest first, as (ms, text): a main-thread user row with text (sidechains, tool results, meta
@@ -943,5 +964,62 @@ mod tests {
         assert!(begun_by_delivery(&[delivery, notice].join("\n"), at, &d), "a task notice");
         assert!(!begun_by_delivery(&[delivery, his].join("\n"), at, &d), "his message");
         assert!(!begun_by_delivery(delivery, ms("2026-12-19T15:59:00Z"), &d), "a prompt after the hand-off");
+    }
+
+    /// A slash command he types opens a turn of his: its echo is his words, so a hand-off in that turn is talk, whatever the app
+    /// delivered before it. Both echo shapes Claude Code writes (the name first, and a prompt command's message first), and
+    /// `/compact` with words after it.
+    #[test]
+    fn his_slash_command_opening_a_turn_is_his_words() {
+        let ms = |t: &str| chrono::DateTime::parse_from_rfc3339(t).unwrap().timestamp_millis() as u64;
+        let row = |at: &str, text: &str| serde_json::json!({"type": "user", "timestamp": at, "message": {"content": text}}).to_string();
+        let delivery = row("2026-12-19T16:00:00Z", "[pane:A] the hand-back");
+        let d = [(ms("2026-12-19T15:59:59Z"), head_line("[pane:A] the hand-back"))];
+        let at = ms("2026-12-19T16:06:00Z");
+        for his in [
+            "<command-name>/review</command-name>\n            <command-message>review</command-message>\n            <command-args>the diff</command-args>",
+            "<command-message>track-equations is running…</command-message>\n<command-name>/track-equations</command-name>",
+            "<command-name>/compact</command-name>\n            <command-message>compact</command-message>\n            <command-args>keep the plan</command-args>",
+            "<command-name>/model</command-name>\n            <command-message>model</command-message>\n            <command-args></command-args>",
+        ] {
+            let tail = [delivery.clone(), row("2026-12-19T16:05:00Z", his)].join("\n");
+            assert!(!begun_by_delivery(&tail, at, &d), "his command read as a machine row: {his}");
+        }
+    }
+
+    /// The echo of the bare `/compact` the app sends carries no words and starts no turn of its own, so it is still stepped over:
+    /// the work it sits inside is the delivery's. Words outside its tags make it his.
+    #[test]
+    fn the_bare_compact_echo_is_still_stepped_over() {
+        let ms = |t: &str| chrono::DateTime::parse_from_rfc3339(t).unwrap().timestamp_millis() as u64;
+        let row = |at: &str, text: &str| serde_json::json!({"type": "user", "timestamp": at, "message": {"content": text}}).to_string();
+        let delivery = row("2026-12-19T16:00:00Z", "[pane:A] the hand-back");
+        let d = [(ms("2026-12-19T15:59:59Z"), head_line("[pane:A] the hand-back"))];
+        let at = ms("2026-12-19T16:06:00Z");
+        let bare = "<command-name>/compact</command-name>\n            <command-message>compact</command-message>\n            <command-args></command-args>";
+        let notice = r#"{"type":"user","timestamp":"2026-12-19T16:05:30Z","origin":{"kind":"task-notification"},"message":{"content":"done"}}"#;
+        let tail = [delivery.clone(), row("2026-12-19T16:05:00Z", bare), notice.to_string()].join("\n");
+        assert!(begun_by_delivery(&tail, at, &d), "the bare echo");
+        let no_args = "<command-name>/compact</command-name><command-message>compact</command-message>";
+        assert!(begun_by_delivery(&[delivery.clone(), row("2026-12-19T16:05:00Z", no_args)].join("\n"), at, &d), "no args tag");
+        let words_after = format!("{bare}\nand then look at the plan");
+        assert!(!begun_by_delivery(&[delivery.clone(), row("2026-12-19T16:05:00Z", &words_after)].join("\n"), at, &d), "his words after it");
+        let unclosed = "<command-name>/compact</command-name>\n<command-args>keep the plan";
+        assert!(!begun_by_delivery(&[delivery, row("2026-12-19T16:05:00Z", unclosed)].join("\n"), at, &d), "an unclosed tag is not the echo");
+    }
+
+    /// A delivery is recorded at the moment its write began, so the seat's row matches it however long the submit check then took.
+    /// The same row against a record taken when the write returned, after a slow check, does not match: that was the miss.
+    #[test]
+    fn a_record_taken_before_the_write_matches_a_slow_submit() {
+        let ms = |t: &str| chrono::DateTime::parse_from_rfc3339(t).unwrap().timestamp_millis() as u64;
+        let write_began = ms("2026-12-19T16:00:00Z");
+        let delivery = r#"{"type":"user","timestamp":"2026-12-19T16:00:00.300Z","message":{"content":"[pane:A] the hand-back"}}"#;
+        let head = head_line("[pane:A] the hand-back");
+        let at = ms("2026-12-19T16:06:00Z");
+        // the paste waited up to 1.5 s to be drawn, then the Enter, then the last composer reading at +2.3 s
+        let returned = write_began + 1_500 + 900 + 2_300;
+        assert!(begun_by_delivery(delivery, at, &[(write_began, head.clone())]), "stamped before the write");
+        assert!(!begun_by_delivery(delivery, at, &[(returned, head)]), "stamped after a slow submit check");
     }
 }
