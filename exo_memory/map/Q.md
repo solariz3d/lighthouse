@@ -1,3 +1,4 @@
+**The old map.** Harmonia's map is now `exo_memory/map/R.md` (the hooks key the seat as R, `consonance/hooks/log-trim.test.js:26`). The lines below were written while the ledger called the seat Q; the last is L391's landing (2026-12-16).
 # Q (Harmonia, the lander): what the next landing must not relearn
 
 Earlier lines from this seat are in `R.md`, written when the ledger called the seat R.
