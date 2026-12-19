@@ -35,3 +35,10 @@ From the week's plans, checked against this map, plan_consonance_small_bench and
 13. P's m3 test, one Rust test, prove it (`map_d733_red_route_2026-12-16-D.md:26-29`): a ring at a committed directory → "is a tree, not a file"; R's six mutants 6 of 6.
 14. C/E/O's map lines, just do it (`map_d733:43-44`), each seat its own file. Then D733 closes in LAP.md (pieces 1 and 5 landed in D735/D736).
 After the relaunch, not before: recall pass 3 (scan_D734:28, his "make it the new way first"), because it runs on the pass loop that the relaunch makes live.
+
+## Item 10, what we still lack before a rewrite (09:3x, his: "so, now we know everything we need to fix it?")
+Not yet. Known: the text and delivery fixes are served (release/core: Chrysos 1, BOOT.md:217 1, "When no packet" 1). Lacking:
+- A BEFORE on today's served cores: falsifier_wake_who has never run. The relaunch makes every seat fresh, so his "who are you" in each pane IS the before, at no extra cost.
+- Whether the core HOLDS the record or only points to it (L367's own caveat, handback/p-libcore-probe-E_2026-12-14.md:150): the step-4 probe needs unprompted turns, a no-packet wake (O's idle-tool failure, p-l387-tips-O:41), and records written after 12-14.
+- Harmonia's own account of waking (no file of its own this week) and the builders' empty carries (pinned/ holds librarian.md and main.md only). Both can be asked or written before the relaunch, no exe needed.
+Order: carry files and Harmonia's read in step 2; who-are-you at the relaunch; the sealed probe after; the rewrite only against that probe's numbers.
