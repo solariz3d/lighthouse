@@ -1,0 +1,23 @@
+{
+ "lap": "D740",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "f221986f9d3a9828e901643a1c1229dde520b570"
+ },
+ "nodes": [
+  {"id": "fresh2", "pane": "C", "packet": "exo_memory/loop/packet_d740_pass6_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d740-fresh2-C_2026-12-19.md",
+   "allow": ["consonance/src-tauri/src/main.rs", "consonance/src-tauri/src/retire.rs", "consonance/src-tauri/src/cut_at_handback.rs", "consonance/src-tauri/src/MAP.md", "consonance/ui/term.js", "consonance/ui/term-kept-screen.test.js"], "tests": []},
+  {"id": "fresh2-review", "pane": "E", "packet": "exo_memory/loop/packet_d740_pass6_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d740-fresh2-review-E_2026-12-19.md", "allow": [], "tests": []},
+  {"id": "private2", "pane": "A", "packet": "exo_memory/loop/packet_d740_pass6_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d740-private2-A_2026-12-19.md",
+   "allow": ["consonance/src-tauri/src/mcp.rs"], "tests": []},
+  {"id": "private2-review", "pane": "B", "packet": "exo_memory/loop/packet_d740_pass6_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d740-private2-review-B_2026-12-19.md", "allow": [], "tests": []}
+ ],
+ "edges": [
+  {"from": "fresh2", "to": "fresh2-review", "gates": ["lap", "digest", "private", "map", "scope"]},
+  {"from": "private2", "to": "private2-review", "gates": ["lap", "digest", "private", "map", "scope"]}
+ ],
+ "land_gates": ["lap", "digest", "private", "map", "scope"]
+}
