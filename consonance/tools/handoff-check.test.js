@@ -336,12 +336,113 @@ test('scan: the newest is picked by the date in its name, then the lap number, a
   assert.ok(!lines.some((l) => /scan_D734|scan_D9_/.test(l.text)), JSON.stringify(lines));
 });
 
+/** A ledger of several rows, top to bottom: [id, status, sha?, machine?]. */
+function ledgerRows(work, rows) {
+  write(work, 'exo_memory/loop/LAP.md', ['# LAP — fixture', '', '| id | machine | chunk | opened | status | sha |', '|---|---|---|---|---|---|',
+    ...rows.map(([id, status, sha, machine = 'D']) => `| ${id} | ${machine} | the pass | 2026-12-19 00:1x D | ${status} | ${sha || '-'} |`)].join('\n') + '\n');
+}
+
+// (D737: the ledger here holds the scanned lap's row too. Under the chair's wake's rule a lap open SINCE the scan is what makes it OK, and a
+// TIGHTEN whose lap the ledger does not hold is STALE; the fixture before D737 held only D735.)
 test('scan: with a lap open, a TIGHTEN scan is shown OK, since the pass it asks for is under way', () => {
   const work = room();
-  ledgerRow(work, 'D735', 'open');
+  ledgerRows(work, [['D734', 'landed', sh(work, ['rev-parse', 'HEAD'])], ['D735', 'open']]);
   write(work, 'exo_memory/loop/scan_D734_2026-12-19.md', scan('VERDICT: TIGHTEN'));
   commit(work, 'scan', T0 + 60e3);
   const lines = lapLines(work);
   assert.ok(find(lines, 'lap', 'OWED', 'D735'), JSON.stringify(lines));
   assert.ok(find(lines, 'lap', 'OK', 'scan_D734_2026-12-19.md: VERDICT: TIGHTEN'), JSON.stringify(lines));
+});
+
+// ---- D737: check 7 and the chair's wake give one answer on "open since" (R finding 5, p-d736-land-R_2026-12-19.md:72) ------------------
+const body = require('../hooks/sessionstart-body.js');
+/** checkScan's answer through checkLap, and nextPass's, as one word each: owed, none, or other. */
+function bothReaders(work) {
+  const scanLine = lapLines(work).find((l) => /scan_/.test(l.text));
+  const hc7 = !scanLine ? 'no line' : scanLine.state === 'OWED' ? 'owed' : scanLine.state === 'OK' ? 'none' : 'other';
+  // nextPass loads lap-open.js from the room it reads, so the fixture room carries this checkout's copy (untracked: scans are read by ls-tree)
+  fs.mkdirSync(path.join(work, 'consonance', 'tools'), { recursive: true });
+  fs.copyFileSync(path.join(__dirname, 'lap-open.js'), path.join(work, 'consonance', 'tools', 'lap-open.js'));
+  const np = body.nextPass(work, 'D');
+  return { hc7, wake: np.state, why: np.why, scanLine };
+}
+
+test('D737 scan: a TIGHTEN scan with a lap parked open ABOVE it reads owed from check 7 and from the chair\'s wake alike', () => {
+  const work = room();
+  const base = sh(work, ['rev-parse', 'HEAD']);
+  ledgerRows(work, [['D733', 'open'], ['D735', 'landed', base]]);
+  write(work, 'exo_memory/loop/scan_D735_2026-12-19.md', scan('VERDICT: TIGHTEN'));
+  commit(work, 'scan', T0 + 60e3);
+  const r = bothReaders(work);
+  assert.deepStrictEqual({ hc7: r.hc7, wake: r.wake }, { hc7: 'owed', wake: 'owed' }, JSON.stringify(r.scanLine));
+  assert.match(r.scanLine.text, /no lap on D is open since D735/);
+});
+
+test('D737 scan: the same TIGHTEN scan with a LATER lap open reads none from both readers', () => {
+  const work = room();
+  const base = sh(work, ['rev-parse', 'HEAD']);
+  ledgerRows(work, [['D733', 'open'], ['D735', 'landed', base], ['D736', 'open']]);
+  write(work, 'exo_memory/loop/scan_D735_2026-12-19.md', scan('VERDICT: TIGHTEN'));
+  commit(work, 'scan', T0 + 60e3);
+  const r = bothReaders(work);
+  assert.deepStrictEqual({ hc7: r.hc7, wake: r.wake }, { hc7: 'none', wake: 'none' }, JSON.stringify(r.scanLine));
+  assert.match(r.scanLine.text, /a lap is open since D735: D736/);
+});
+
+test('D737 scan: another machine\'s newer scan is not this machine\'s pointer, in check 7 as in the wake', () => {
+  const work = room();
+  const base = sh(work, ['rev-parse', 'HEAD']);
+  ledgerRows(work, [['D735', 'landed', base], ['L400', 'landed', base, 'L']]);
+  write(work, 'exo_memory/loop/scan_D735_2026-12-19.md', scan('VERDICT: TIGHTEN'));
+  write(work, 'exo_memory/loop/scan_L400_2026-12-20.md', scan('VERDICT: MATCH', { vector: '## Nothing missed' }));
+  commit(work, 'scans', T0 + 60e3);
+  const r = bothReaders(work);
+  assert.deepStrictEqual({ hc7: r.hc7, wake: r.wake }, { hc7: 'owed', wake: 'owed' }, JSON.stringify(r.scanLine));
+  assert.match(r.scanLine.text, /scan_D735_2026-12-19\.md/);
+});
+
+// ---- D737: held branch rows fold into one count line --------------------------------------------------------------------------------
+function owedRows(work, rows) {
+  write(work, 'exo_memory/loop/OWED.md', ['| id | his word | machine | status | sha |', '|---|---|---|---|---|',
+    ...rows.map(([id, status]) => `| ${id} | same | - | ${status} | - |`)].join('\n') + '\n');
+  commit(work, 'owed', T0 + 120e3);
+  sh(work, ['push', '-q', 'origin', 'main']);
+}
+
+test('D737 owed: branch rows ruled held fold into one count line that names the command listing them; a live row is never folded', () => {
+  const work = room();
+  owedRows(work, [['branch l238-A', 'held: archive after carry. 19/20 files on main'], ['branch m1-evidence', 'held: archive. All on main'],
+    ['branch:l241-A', 'held: archive'], ['branch l282-app-floor-o', 'owed: merge, re-ported onto current main by a later lap'],
+    ['heavy-run lock row', 'held: read at 260'], ['item-o', 'open']]);
+  const lines = hc.checkOwed(work);
+  const owed = lines.filter((l) => l.state === 'OWED').map((l) => l.text.split(' (')[0]).sort();
+  assert.deepStrictEqual(owed, ['branch l282-app-floor-o', 'heavy-run lock row', 'item-o'], JSON.stringify(lines));
+  assert.ok(!lines.some((l) => /l238-A|m1-evidence|l241-A/.test(l.text)), 'no folded branch is a row of its own: ' + JSON.stringify(lines));
+  const fold = lines.filter((l) => l.folded);
+  assert.strictEqual(fold.length, 1, JSON.stringify(lines));
+  assert.strictEqual(fold[0].folded, 3, 'the count is what was folded');
+  assert.strictEqual(fold[0].state, 'OK');
+  assert.match(fold[0].text, /^3 branch row\(s\) ruled held \(parked\)/);
+  // the command it names lists exactly the folded rows
+  const cmd = /list them: (.+)$/.exec(fold[0].text)[1];
+  const listed = spawnSync('bash', ['-c', cmd], { cwd: work, encoding: 'utf8', windowsHide: true }).stdout.trim().split(/\r?\n/).map((l) => l.split('|')[1].trim()).sort();
+  assert.deepStrictEqual(listed, ['branch l238-A', 'branch m1-evidence', 'branch:l241-A']);
+});
+
+test('D737 owed: the fold\'s count line shows under --not-ok, and the other OK lines still do not', () => {
+  const work = room();
+  owedRows(work, [['branch l238-A', 'held: archive'], ['item-o', 'open']]);
+  const lines = hc.checkOwed(work);
+  const text = hc.render({ head: 'head', lines, owed: 1, stale: 0, ok: lines.filter((l) => l.state === 'OK').length }, { onlyNotOk: true });
+  assert.match(text, /OK {4}owed {5}1 branch row\(s\) ruled held/);
+  assert.doesNotMatch(text, /done row\(s\)/);
+  assert.match(text, /OWED {2}owed {5}item-o/);
+});
+
+test('GUARD D737 owed: with no held branch row there is no fold line', () => {
+  const work = room();
+  owedRows(work, [['branch compact-panel-states', 'owed: merge'], ['branch l299-close', 'declined: not to be merged']]);
+  const lines = hc.checkOwed(work);
+  assert.ok(!lines.some((l) => l.folded || /ruled held/.test(l.text)), JSON.stringify(lines));
+  assert.ok(find(lines, 'owed', 'OWED', 'branch compact-panel-states'), JSON.stringify(lines));
 });

@@ -28,12 +28,14 @@
 //              count by kind and the newest time. Tail-read, so it runs under --fast too (L307).
 // 4 hooks      dev/shell/install.ps1 -Check, read only: DRIFT, ABSENT, DECLARED NOT REGISTERED and EXCLUDED BUT LIVE.
 // 5 owed       exo_memory/loop/OWED.md on origin/main, a table `| id | his word (date, path) | machine | status | sha |`. Every row not done is
-//              listed; a done row whose sha is not an ancestor of origin/main is STALE.
+//              listed, except `branch <name>` rows ruled held: those are parked, and fold into one OK count line with the command that
+//              lists them, shown under --not-ok too (D737). A done row whose sha is not an ancestor of origin/main is STALE.
 // 7 lap        the open lap on this machine, by lap-open.js from exo_memory/loop/LAP.md (L306): OWED while one is open, with its id, chunk
 //              and date, and one OWED per `parallel` lap; OK when none is; STALE when more than one is open on this machine, since only one
 //              may be (his rule, 12-06 02:52; per machine, ruled 05:0x). The machine is machineTag(), the one the head line names.
-//              Then the newest exo_memory/loop/scan_<lap>_<date>.md at local HEAD or origin/main (D735): TIGHTEN with no lap open is
-//              OWED with its tighter vector's heading, the next pass's pointer; MATCH, or a lap open, is OK; a malformed line 3 is STALE.
+//              Then the newest exo_memory/loop/scan_<lap>_<date>.md of a lap on this machine, at local HEAD or origin/main (D735): TIGHTEN
+//              with no lap open since it (at or below its LAP.md row; D737, the chair's wake's rule) is OWED with its tighter vector's
+//              heading, the next pass's pointer; MATCH, or a lap open since, is OK; a malformed line 3 is STALE.
 // 6 releases   each private release the two newest handoffs name (`<tag>` on <repo>), its named assets and its "(N assets" count, by gh release view.
 //
 // LIMITS. It does not fetch: origin/main is as of the last fetch, and the header says how old that is. A branch landed by fast-forward keeps
@@ -237,8 +239,11 @@ function checkOwed(repo) {
   const rows = parseOwed(text);
   const shaOf = (r) => (/^[0-9a-f]{7,40}$/i.exec(r.sha) || [])[0];
   const onMain = onOriginMain(repo, rows.filter((r) => r.status === 'done').map(shaOf).filter(Boolean));
-  let done = 0;
+  let done = 0, parked = 0;
   for (const r of rows) {
+    // D737: a branch row OWED.md rules held is parked (check 2 reads the same ruling as OK). One count line for all of them, not one row
+    // each: 16 such rows were half the librarian's wake list. A row with any other status that is not done or declined stays a row.
+    if (r.status === 'held' && /^branch[:\s]+(\S+)$/i.test(r.id)) { parked++; continue; }
     if (r.status === 'done') {
       const sha = shaOf(r);
       const ok = sha && onMain.has(sha);
@@ -246,6 +251,7 @@ function checkOwed(repo) {
     } else if (r.status === 'declined') out.push(L('OK', 'owed', `${r.id} (${r.machine}) declined: ${short(r.statusText, 90)}; his to overrule`));
     else out.push(L('OWED', 'owed', `${r.id} (${r.machine}) ${short(r.statusText, 60)} · ${short(r.word, 90)}`));
   }
+  if (parked) out.push({ ...L('OK', 'owed', `${parked} branch row(s) ruled held (parked) in ${OWED_PATH}, folded; list them: git show origin/main:${OWED_PATH} | grep -E '^\\| *branch[: ][^|]*\\|[^|]*\\|[^|]*\\| *held'`), folded: parked });
   out.push(L('OK', 'owed', `${done} done row(s), each sha on origin/main; ${rows.length} row(s) in ${OWED_PATH}`));
   return out;
 }
@@ -258,7 +264,7 @@ function checkLap(repo, machine) {
   const laps = reader.openLaps(repo, machine);
   const parallel = reader.openSet(repo, machine).filter((l) => l.status === 'parallel');
   const faults = reader.ledgerFaults(repo, machine);
-  const scanLines = checkScan(repo, laps.length + parallel.length > 0);
+  const scanLines = checkScan(repo, machine);
   if (!laps.length && !parallel.length && !faults.length) return [L('OK', 'lap', `no lap open on ${machine || 'any machine'} (exo_memory/loop/LAP.md)`), ...scanLines];
   const out = [];
   // F10: a status the ledger does not define opens nothing, so without this line a typo would make its lap vanish from here unseen
@@ -273,8 +279,13 @@ function checkLap(repo, machine) {
 // The pass loop's next-pass pointer (D735, gap 4 of loop/map_pass_loop_2026-12-18-D.md): the newest exo_memory/loop/scan_<lap>_<date>.md,
 // newest by the date in its name, then the lap's number. Read from the local HEAD AND origin/main, since a scan is committed before the lap's
 // `filed` row and may not be pushed yet. Line 3 must be `VERDICT: MATCH` or `VERDICT: TIGHTEN` (brief/LIBRARIAN.md, "The scan file"); on
-// TIGHTEN the line carries the heading naming the tighter vector. TIGHTEN with no lap open is OWED: a fresh chair opens the next pass from it.
-// With a lap open, or on MATCH, the line is OK. A malformed line 3, or a TIGHTEN with no tighter-vector heading, is STALE. No scan, no line.
+// TIGHTEN the line carries the heading naming the tighter vector. TIGHTEN with no lap open SINCE it is OWED: a fresh chair opens the next pass
+// from it. With a lap open since, or on MATCH, the line is OK. A malformed line 3, or a TIGHTEN with no tighter-vector heading, is STALE. No
+// scan of a lap on this machine, no line.
+// D737: "open since" is consonance/hooks/sessionstart-body.js nextPass's rule (D736), so check 7 and the chair's wake give one answer: only
+// this machine's scans (a scan whose lap the ledger does not hold counts, as there), and only an open row at or below the scanned lap's row in
+// LAP.md. A lap parked open above it does not count. A TIGHTEN whose lap the ledger does not hold is STALE: "open since" cannot be read. Before
+// D737 any open lap made the scan OK, so D733, parked open above D735, hid an owed pass from check 7 while the chair's wake said OWED.
 const SCAN = /^exo_memory\/loop\/scan_([^_/]+)_(\d{4}-\d{2}-\d{2})\.md$/;
 const VERDICT = /^VERDICT: (MATCH|TIGHTEN)$/;
 function scansAt(repo, ref) {
@@ -285,11 +296,17 @@ function scansAt(repo, ref) {
   }
   return m;
 }
-function checkScan(repo, lapOpen) {
+function checkScan(repo, machine) {
+  const reader = require('./lap-open.js');
+  let rows = [];
+  try { rows = reader.parseLaps(fs.readFileSync(path.join(repo, reader.LAP_PATH), 'utf8')); } catch (_) { /* no ledger: no scan's lap is held, as nextPass reads it */ }
+  const at = (id) => rows.findIndex((r) => r.id.toLowerCase() === String(id).toLowerCase());
+  const want = String(machine || '').trim().toLowerCase();
+  const mine = (r) => !want || !r.machine || r.machine.toLowerCase() === want;   // lap-open.js onMachine, text for text
   const local = scansAt(repo, 'HEAD'), origin = scansAt(repo, ORIGIN);
   const key = (p) => { const [, lap, date] = SCAN.exec(p); return [date, Number((/\d+/.exec(lap) || [])[0] || 0), p]; };
   const newer = (a, b) => { const x = key(a), y = key(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i] ? a : b; return a; };
-  const all = [...new Set([...local.keys(), ...origin.keys()])];
+  const all = [...new Set([...local.keys(), ...origin.keys()])].filter((p) => { const i = at(SCAN.exec(p)[1]); return i < 0 || mine(rows[i]); });
   if (!all.length) return [];
   const p = all.reduce(newer);
   const ref = local.has(p) ? 'HEAD' : ORIGIN, refName = local.has(p) ? 'HEAD' : 'origin/main';
@@ -306,8 +323,11 @@ function checkScan(repo, lapOpen) {
   const vector = lines.find((l) => /^#{1,6}\s+.*\btighter vector\b/i.test(l));
   if (!vector) return [L('STALE', 'lap', `${p}${where}: VERDICT: TIGHTEN with no heading naming the tighter vector: fix the scan file`)];
   const head = vector.replace(/^#+\s+/, '').trim();
-  if (lapOpen) return [L('OK', 'lap', `${p}: VERDICT: TIGHTEN · "${short(head, 90)}"${where}; a lap is open`)];
-  return [L('OWED', 'lap', `next pass owed: ${p}: VERDICT: TIGHTEN · "${short(head, 90)}"${where}; open the next pass from it (${read})`)];
+  const lap = SCAN.exec(p)[1], si = at(lap);
+  if (si < 0) return [L('STALE', 'lap', `${p}${where}: VERDICT: TIGHTEN, and its lap ${lap} is not in ${reader.LAP_PATH}, so "open since" cannot be read: fix the ledger row or the scan's name`)];
+  const since = reader.openLaps(repo, machine).filter((r) => at(r.id) >= si);
+  if (since.length) return [L('OK', 'lap', `${p}: VERDICT: TIGHTEN · "${short(head, 90)}"${where}; a lap is open since ${lap}: ${since.map((r) => r.id).join(', ')}`)];
+  return [L('OWED', 'lap', `next pass owed: ${p}: VERDICT: TIGHTEN · "${short(head, 90)}"${where}; no lap on ${machine || 'this machine'} is open since ${lap}; open the next pass from it (${read})`)];
 }
 
 // ---- 6. releases ------------------------------------------------------------------------------------------------------------------
@@ -429,7 +449,7 @@ function run({ repo = REPO_DEFAULT, fast = false, exe } = {}) {
   return result;
 }
 function render(result, { onlyNotOk = false } = {}) {
-  const shown = onlyNotOk ? result.lines.filter((l) => l.state !== 'OK') : result.lines;
+  const shown = onlyNotOk ? result.lines.filter((l) => l.state !== 'OK' || l.folded) : result.lines;   // a fold's count line shows in --not-ok: nothing folds unseen
   return [result.head, ...shown.map((l) => `${l.state.padEnd(5)} ${l.check.padEnd(8)} ${l.text}`),
     `handoff-check: ${result.owed} OWED · ${result.stale} STALE · ${result.ok} OK${onlyNotOk && result.ok ? ' (OK lines not shown)' : ''}`].join('\n');
 }

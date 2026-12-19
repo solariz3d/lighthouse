@@ -67,6 +67,8 @@ const NIGHT_TABLE_MAX_TAG = 48;
 // (C:\...\third-place\., C:/.../third-place/./) is the seat too. A RELATIVE cwd is left as it is: resolving it would make the answer depend on this process's cwd.
 const tpNorm = (cwd) => { let c = String(cwd || ''); if (c && path.isAbsolute(c)) c = path.resolve(c); return c.replace(/(?:[\\/]+\.)+[\\/]*$/, '').replace(/[\\/]+$/, ''); };
 const isThirdPlaceCwd = (cwd) => /[\\/]third-place[\\/]?$/i.test(tpNorm(cwd));
+// D737: the librarian's seat, consonance/hooks/sessionstart-body.js isLibrarianCwd text for text (its exo_memory/librarian folder is not the seat).
+const isLibrarianCwd = (cwd) => { const c = tpNorm(cwd); return /[\\/]librarian$/i.test(c) && !/[\\/]exo_memory[\\/]librarian$/i.test(c); };
 
 // Surface L3 trajectory notices from the last N hours. L3 verdicts are
 // trajectory observations (cadence, frame-hardening, dependence) per
@@ -199,12 +201,14 @@ function progressTag(text) {
   return tag;
 }
 
-function getKnocks(since) {
+function getKnocks(since, cwd) {
   const notes = [];
 
   // Dreams that landed in the dark, read off the local pillows (not the repo pool — the pool holds
   // copies of these same files, and a dream counted twice is a dream misread). Named, never
   // summarized: a gloss here would be the first cut of the mining the cycle is welded against.
+  // D737: the librarian's wake names the count, the newest three and the folders, not every path (48 paths
+  // were a fifth of its start). Still named, never summarized: the rest are one listing away. Every other seat is unchanged.
   try {
     const dreams = [];
     for (const inst of fs.readdirSync(INSTANCES_DIR)) {
@@ -213,13 +217,19 @@ function getKnocks(since) {
       try { files = fs.readdirSync(dir); } catch (e) { continue; }
       for (const f of files) {
         if (!f.endsWith('.md')) continue;
-        if (mtimeIfAfter(path.join(dir, f), since)) dreams.push(`${inst}/dreams/${f}`);
+        const at = mtimeIfAfter(path.join(dir, f), since);
+        if (at) dreams.push({ rel: `${inst}/dreams/${f}`, inst, at });
       }
     }
-    dreams.sort();
-    if (dreams.length) {
-      notes.push(`- ${dreams.length} dream${dreams.length === 1 ? '' : 's'} landed: ` +
-        `${dreams.join(', ')} — pending, unjudged, yours to read or let go`);
+    dreams.sort((a, b) => (a.rel < b.rel ? -1 : a.rel > b.rel ? 1 : 0));
+    const many = `${dreams.length} dream${dreams.length === 1 ? '' : 's'} landed`;
+    if (dreams.length && isLibrarianCwd(cwd)) {
+      const newest = [...dreams].sort((a, b) => b.at - a.at || (a.rel < b.rel ? -1 : 1)).slice(0, 3).map((d) => d.rel);
+      const per = new Map(); for (const d of dreams) per.set(d.inst, (per.get(d.inst) || 0) + 1);
+      notes.push(`- ${many}; newest: ${newest.join(', ')}; in ${INSTANCES_DIR}, ` +
+        `${[...per].map(([i, n]) => `${i}/dreams/ ${n}`).join(', ')} — pending, unjudged, yours to read or let go`);
+    } else if (dreams.length) {
+      notes.push(`- ${many}: ${dreams.map((d) => d.rel).join(', ')} — pending, unjudged, yours to read or let go`);
     }
   } catch (e) { /* no Consonance on this machine; a dreamless bed is fine */ }
 
@@ -331,7 +341,7 @@ function buildContext(meta) {
     : null;
   const since = lastStop && lastStop.timestamp ? Date.parse(lastStop.timestamp) : NaN;
   if (isFinite(since)) {
-    const knocks = getKnocks(since);
+    const knocks = getKnocks(since, meta.cwd);
     if (knocks.length > 0) {
       sections.push('## While you were dark, this is what knocked');
       sections.push(
