@@ -12743,10 +12743,10 @@ fn now_ms() -> u64 {
     SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0)
 }
 
-fn note_delivered(pane: &str, text: &str) {
+fn note_delivered(pane: &str, at: u64, text: &str) {
     let mut map = harvest_guard::recover(DELIVERED.get_or_init(|| Mutex::new(HashMap::new())).lock());
     let q = map.entry(pane.to_string()).or_default();
-    q.push_back((now_ms(), cut_at_handback::head_line(text)));
+    q.push_back((at, cut_at_handback::head_line(text)));
     while q.len() > DELIVERED_KEPT {
         q.pop_front();
     }
@@ -17040,10 +17040,12 @@ fn inject_to_pane(panes: &State<Panes>, pane_id: &str, text: &str, emus: &PaneEm
     // His ruling 1 (L299, 11:08): a STOP or HOLD that L295's Esc has just preceded goes at `now`; every other ring is plain.
     let stop = interrupt_marker(text).is_some();
     let priority = native_door::priority_for(stop, stop && native_door::take_esc(pane_id));
+    // the record's time is the write's start: a slow submit check must not push it past the row the seat writes when it takes it
+    let wrote_at = now_ms();
     let first = native_door::native_first(letter.as_deref(), token, native_door::open_pipe, text, priority);
     // D740: the app's own record of what it wrote into the seat; a native post is written whole
     if matches!(first, native_door::Outcome::Posted) {
-        note_delivered(pane_id, text);
+        note_delivered(pane_id, wrote_at, text);
     }
     match first {
         native_door::Outcome::Posted => return Ok(Submit::Posted(priority)),
@@ -17075,7 +17077,7 @@ fn inject_to_pane(panes: &State<Panes>, pane_id: &str, text: &str, emus: &PaneEm
     .inspect(|s| {
         // D740: the app's own record of what it wrote; a composer holding his typing took nothing of ours
         if *s != Submit::NotOurs {
-            note_delivered(pane_id, text);
+            note_delivered(pane_id, wrote_at, text);
         }
     })
 }
@@ -34221,24 +34223,36 @@ mod d740_talk_wiring_tests {
     fn every_write_into_a_seat_is_recorded() {
         let b = body(&src(), "fn inject_to_pane(");
         let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("{n}"));
-        assert!(at("if matches!(first, native_door::Outcome::Posted) {\n        note_delivered(pane_id, text);\n    }") < at("match first {"), "the native door");
+        assert!(at("if matches!(first, native_door::Outcome::Posted) {\n        note_delivered(pane_id, wrote_at, text);\n    }") < at("match first {"), "the native door");
         assert!(at("    deliver(") < at(".inspect(|s| {"), "the paste");
-        assert!(b.contains("if *s != Submit::NotOurs {\n            note_delivered(pane_id, text);"), "the paste, never his typing");
+        assert!(b.contains("if *s != Submit::NotOurs {\n            note_delivered(pane_id, wrote_at, text);"), "the paste, never his typing");
     }
 
-    /// The record keeps each write's time and first line, per seat, newest last, and only the last few.
+    /// A write is stamped before either door writes, so a slow submit check cannot push the record past the seat's own row.
+    #[test]
+    fn a_write_is_stamped_before_either_door_writes() {
+        let b = body(&src(), "fn inject_to_pane(");
+        let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("{n}"));
+        let stamp = at("let wrote_at = now_ms();");
+        assert!(stamp < at("native_door::native_first("), "before the native post");
+        assert!(stamp < at("    deliver("), "before the paste");
+        assert_eq!(b.matches("note_delivered(pane_id, wrote_at, text);").count(), 2, "both records carry the stamp");
+        assert_eq!(b.matches("now_ms()").count(), 1, "one clock reading");
+    }
+
+    /// The record keeps each write's time (the one it is given, taken when the write began) and first line, per seat, newest last,
+    /// and only the last few.
     #[test]
     fn the_record_keeps_each_writes_time_and_head_per_seat() {
         let (a, b) = ("d740-record-a", "d740-record-b");
-        let before = now_ms();
-        note_delivered(a, "\n[harmonia:HAR] one\nsecond line");
+        note_delivered(a, 1_234, "\n[harmonia:HAR] one\nsecond line");
         let got = delivered_into(a);
         assert_eq!(got.len(), 1);
         assert_eq!(got[0].1, "[harmonia:HAR] one");
-        assert!(got[0].0 >= before && got[0].0 <= now_ms());
+        assert_eq!(got[0].0, 1_234, "the write's own time, not the clock when it was recorded");
         assert!(delivered_into(b).is_empty(), "another seat's record");
         for i in 0..(DELIVERED_KEPT + 5) {
-            note_delivered(a, &format!("[pane:A] {i}"));
+            note_delivered(a, i as u64, &format!("[pane:A] {i}"));
         }
         let got = delivered_into(a);
         assert_eq!(got.len(), DELIVERED_KEPT);
