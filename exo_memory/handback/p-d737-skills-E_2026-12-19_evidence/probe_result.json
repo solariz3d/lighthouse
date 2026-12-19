@@ -1,0 +1,347 @@
+[
+ {
+  "name": "pane today (BUILDER_LAUNCH_SETTINGS + --disallowedTools Artifact)",
+  "settings": {
+   "permissions": {
+    "denyInsteadOfPrompting": true
+   },
+   "skillListingBudgetFraction": 0.001
+  },
+  "disallowed": "Artifact",
+  "rc": 0,
+  "settingsLoaded": true,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 15843,
+   "cache_read_input_tokens": 17625,
+   "output_tokens": 4,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 15843,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 4,
+     "cache_read_input_tokens": 17625,
+     "cache_creation_input_tokens": 15843,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 15843
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "total": 33470,
+  "skillsListingBytes": 11315,
+  "skillNames": [
+   "track-equations",
+   "duration-status",
+   "dataviz:",
+   "update-config:",
+   "keybindings-help:",
+   "code-review:",
+   "simplify:",
+   "fewer-permission-prompts:",
+   "claude-approvals:",
+   "loop:",
+   "schedule:",
+   "eval-builder:",
+   "claude-api:",
+   "workflow-authoring:",
+   "run:",
+   "plugin-authoring:",
+   "init",
+   "security-review",
+   "anthropic-skills:android-widget-builder",
+   "anthropic-skills:built-in-browser",
+   "anthropic-skills:chrome-browser",
+   "anthropic-skills:computer-use",
+   "anthropic-skills:deep-research",
+   "anthropic-skills:docs",
+   "anthropic-skills:docx",
+   "anthropic-skills:google-workspace",
+   "anthropic-skills:import-memory",
+   "anthropic-skills:iphone-widget-builder",
+   "anthropic-skills:morning",
+   "anthropic-skills:pdf",
+   "anthropic-skills:pptx",
+   "anthropic-skills:skill-creator",
+   "anthropic-skills:xlsx"
+  ],
+  "agentListingBytes": 20084,
+  "agentNames": []
+ },
+ {
+  "name": "pane proposed (+ skillOverrides user-invocable-only on bundled+synced names, + Agent denies)",
+  "settings": {
+   "permissions": {
+    "denyInsteadOfPrompting": true,
+    "deny": [
+     "Agent(claude)",
+     "Agent(critic)",
+     "Agent(general-purpose)",
+     "Agent(Plan)",
+     "Agent(statusline-setup)"
+    ]
+   },
+   "skillListingBudgetFraction": 0.001,
+   "skillOverrides": {
+    "dataviz": "user-invocable-only",
+    "artifact-design": "user-invocable-only",
+    "artifact-diagramming": "user-invocable-only",
+    "artifact-capabilities": "user-invocable-only",
+    "update-config": "user-invocable-only",
+    "keybindings-help": "user-invocable-only",
+    "code-review": "user-invocable-only",
+    "simplify": "user-invocable-only",
+    "ship-local": "user-invocable-only",
+    "steward": "user-invocable-only",
+    "fewer-permission-prompts": "user-invocable-only",
+    "claude-approvals": "user-invocable-only",
+    "loop": "user-invocable-only",
+    "schedule": "user-invocable-only",
+    "eval-builder": "user-invocable-only",
+    "workflow-authoring": "user-invocable-only",
+    "run": "user-invocable-only",
+    "plugin-authoring": "user-invocable-only",
+    "init": "user-invocable-only",
+    "security-review": "user-invocable-only",
+    "duration-status": "user-invocable-only",
+    "anthropic-skills:android-widget-builder": "user-invocable-only",
+    "anthropic-skills:built-in-browser": "user-invocable-only",
+    "anthropic-skills:chrome-browser": "user-invocable-only",
+    "anthropic-skills:computer-use": "user-invocable-only",
+    "anthropic-skills:deep-research": "user-invocable-only",
+    "anthropic-skills:docs": "user-invocable-only",
+    "anthropic-skills:docx": "user-invocable-only",
+    "anthropic-skills:google-workspace": "user-invocable-only",
+    "anthropic-skills:import-memory": "user-invocable-only",
+    "anthropic-skills:iphone-widget-builder": "user-invocable-only",
+    "anthropic-skills:morning": "user-invocable-only",
+    "anthropic-skills:pdf": "user-invocable-only",
+    "anthropic-skills:pptx": "user-invocable-only",
+    "anthropic-skills:skill-creator": "user-invocable-only",
+    "anthropic-skills:xlsx": "user-invocable-only"
+   }
+  },
+  "disallowed": "Artifact",
+  "rc": 0,
+  "settingsLoaded": true,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 37312,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 4,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 37312,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 4,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 37312,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 37312
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "total": 37314,
+  "skillsListingBytes": 4592,
+  "skillNames": [
+   "track-equations:",
+   "claude-api:"
+  ],
+  "agentListingBytes": 20084,
+  "agentNames": []
+ },
+ {
+  "name": "LIB today (no --settings, Artifact kept)",
+  "settings": null,
+  "disallowed": null,
+  "rc": 0,
+  "settingsLoaded": null,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 19746,
+   "cache_read_input_tokens": 17625,
+   "output_tokens": 4,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 19746,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 4,
+     "cache_read_input_tokens": 17625,
+     "cache_creation_input_tokens": 19746,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 19746
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "total": 37373,
+  "skillsListingBytes": 22773,
+  "skillNames": [
+   "track-equations:",
+   "duration-status:",
+   "dataviz:",
+   "update-config:",
+   "keybindings-help:",
+   "code-review:",
+   "simplify:",
+   "fewer-permission-prompts:",
+   "claude-approvals:",
+   "loop:",
+   "schedule:",
+   "eval-builder:",
+   "claude-api:",
+   "workflow-authoring:",
+   "run:",
+   "plugin-authoring:",
+   "init:",
+   "security-review:",
+   "anthropic-skills:android-widget-builder:",
+   "anthropic-skills:built-in-browser:",
+   "anthropic-skills:chrome-browser:",
+   "anthropic-skills:computer-use:",
+   "anthropic-skills:deep-research:",
+   "anthropic-skills:docs:",
+   "anthropic-skills:docx:",
+   "anthropic-skills:google-workspace:",
+   "anthropic-skills:import-memory:",
+   "anthropic-skills:iphone-widget-builder:",
+   "anthropic-skills:morning:",
+   "anthropic-skills:pdf:",
+   "anthropic-skills:pptx:",
+   "anthropic-skills:skill-creator:",
+   "anthropic-skills:xlsx:"
+  ],
+  "agentListingBytes": 20084,
+  "agentNames": []
+ },
+ {
+  "name": "LIB proposed (fraction 0.001 + syncClaudeAiSkills false + skillOverrides on unused bundled + Agent denies; Artifact kept)",
+  "settings": {
+   "permissions": {
+    "deny": [
+     "Agent(claude)",
+     "Agent(critic)",
+     "Agent(room-reader)",
+     "Agent(Plan)",
+     "Agent(statusline-setup)"
+    ]
+   },
+   "skillListingBudgetFraction": 0.001,
+   "syncClaudeAiSkills": false,
+   "skillOverrides": {
+    "update-config": "user-invocable-only",
+    "keybindings-help": "user-invocable-only",
+    "code-review": "user-invocable-only",
+    "simplify": "user-invocable-only",
+    "ship-local": "user-invocable-only",
+    "steward": "user-invocable-only",
+    "fewer-permission-prompts": "user-invocable-only",
+    "claude-approvals": "user-invocable-only",
+    "loop": "user-invocable-only",
+    "schedule": "user-invocable-only",
+    "eval-builder": "user-invocable-only",
+    "run": "user-invocable-only",
+    "plugin-authoring": "user-invocable-only",
+    "init": "user-invocable-only",
+    "security-review": "user-invocable-only",
+    "duration-status": "user-invocable-only"
+   }
+  },
+  "disallowed": null,
+  "rc": 0,
+  "settingsLoaded": true,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 13711,
+   "cache_read_input_tokens": 17625,
+   "output_tokens": 4,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 13711,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 4,
+     "cache_read_input_tokens": 17625,
+     "cache_creation_input_tokens": 13711,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 13711
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "total": 31338,
+  "skillsListingBytes": 6131,
+  "skillNames": [
+   "track-equations:",
+   "dataviz:",
+   "claude-api:",
+   "workflow-authoring:"
+  ],
+  "agentListingBytes": 20084,
+  "agentNames": []
+ }
+]
