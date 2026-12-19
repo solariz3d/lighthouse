@@ -5836,6 +5836,18 @@ mod private_spelling_tests {
         }
     }
 
+    /// A dot after the stream's type (`X:Consonance::$INDEX_ALLOCATION.\…`) opens the root too: Windows drops the trailing dot and
+    /// then reads the suffix. This is a different spelling from the dot before the stream, which does not open. The drive-relative
+    /// form passed the rule before the trailing-suffix strip; the absolute form is its twin.
+    #[test]
+    fn a_dot_after_the_stream_type_is_read_as_the_root() {
+        let missed: Vec<&str> = [
+            r"X:Consonance::$INDEX_ALLOCATION.\private\x.md",            // drive-relative
+            r"X:\Consonance::$INDEX_ALLOCATION.\private\x.md",           // its absolute twin
+        ].into_iter().filter(|p| !points_into_private(p)).collect();
+        assert!(missed.is_empty(), "read as outside the private folder: {missed:?}");
+    }
+
     /// Driven: a Third Place ring with a drive-relative stream spelling of the root is refused at guard 3, its words kept off the board.
     #[test]
     fn a_third_place_ring_into_private_spelled_drive_relative_with_a_stream_suffix_is_refused_at_guard_3() {
