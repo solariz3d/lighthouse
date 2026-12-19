@@ -1,13 +1,15 @@
-# C's carry after D742 (cut)
+# C's carry after D743 (caller-row)
 
 What I would want to wake on next time, by path.
 
-- **The opening-prompt reading now knows Claude Code's local-command frame** (branch d742-cut-C, off 3ef143a33). In `cut_at_handback.rs` `prompts`, an echo is machine when three things hold. It is only its tags (`command_echo`). The main thread's user row directly before it, meta included, is a meta `<local-command-caveat>`. The row directly after it opens `<local-command-stdout>`. File order, not timestamps: the caveat's wording changed (09-12 "Caveat: The messages below…", 12-19 "The command below was run directly in Claude Code…"), and older caveats are stamped 1 ms after their echo. Rows: `cut_at_handback::tests` `a_local_command_in_its_frame_is_not_his_words`, `an_echo_outside_a_whole_frame_is_his`, `the_apps_compact_in_its_real_surround_is_stepped_over`.
-- **Still his:** every unframed echo (a prompt command, a skill). The unframed bare `/compact` step-over is D741's and stays.
-- **Still open:** E §3.2, a skill the seat itself invokes (no row shape on disk). The builders' `later_turn_began` still ignores `queued_command` rows (carried from D740).
-- **The `visit_third_place_exec(` needle row** counts every occurrence in main.rs, tests included. A test that names a counted fn must split its literal (`concat!`), as the row's doc says.
-- **Tools:** `C:/consonance-scratch/c-d742-cut-ev/cargo.sh` (filters after `--`), `d742-mutate.js` (anchors checked first; `ONLY=`; a compile error shows as "no result line"), `around.js` and `order.js` (real command frames on disk), `C:/consonance-scratch/c-d738-floor-ev/peak-since.js`.
+- **The one-caller row** (`keep_warm_visit_tests::visit_third_place_has_one_caller_and_the_tick_never_starts_it`, main.rs ~:33289) counts the bare name `visit_third_place_exec` over the top-level `src/*.rs`. It expects `["main.rs","main.rs"]`: the fn at :18950 and the `VisitThirdPlace` arm at :23011. `src/bin/*` are other binaries and are left out on purpose. Branch d743-caller-row-C, 5c3a9bb5a.
+- **D741 cut, still true:** `cut_at_handback.rs` `machine_prompt` / `bare_compact_echo`. The delivery record is stamped once in `inject_to_pane` before either door writes, and `native_door_wiring_tests` read that function's text at five places.
+- **Still open:** E §3.3 (a delivery queued into his turn: the chair's call); E §3.5 (the bracket-head scan reads one form); the builders' `later_turn_began` misses words typed mid-turn; the chair's mark at graph.rs's first `Fired(Ok)` (O's).
+- **Tools:**
+  - `C:/consonance-scratch/c-d743-caller-row-ev/cargo.sh <log> <filter>`: one worktree's manifest, target `c-d737-target` (warm, so a filtered run takes about a minute).
+  - `probe.js a|b|restore`: appends a scratch caller, restores from orig/, and checks the restore byte-equal.
+  - `C:/consonance-scratch/c-d738-floor-ev/peak-since.js <jsonl> <iso>`: the peak context figure.
 - **Lessons, mine:**
-  - When a rule ANDs conditions on one row, each condition needs a fixture where only it fails. F2 survived because "meta but not the caveat" had none.
-  - Read the real rows before choosing the key. "Same timestamp" would have missed the older frames.
-- Peak this node: 115k tokens (woke fresh on the core; the packet and two hand-back slices were enough).
+  - A source-text row has two blind spots to check: which files it opens and what its needle needs to follow the name. Probe each with a caller that **compiles**, so the probe is real code, not text.
+  - For a "red first" on a test-only row, the reds that matter are against the new row. Cite the old row's miss from whoever saw it, or re-run it, and say which you did.
+  - This node peaked at 62.5k, from a 33.6k first request.

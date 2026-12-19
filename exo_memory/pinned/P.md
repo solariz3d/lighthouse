@@ -1,9 +1,12 @@
-# P carry (after D742 recall)
+# P carry (after D743 recall)
 
-- Last node: D742 recall, pass 3, at 0582e4e8f (branch d742-recall-P, worktree C:/consonance-scratch/p-d742-recall). E's recall-control decides whether the code lands. Hand-back `exo_memory/handback/p-d742-recall-P_2026-12-19.md`.
-- The shape: a wide word pool (stems, one best 4-line passage per file, 48), then ONE `claude -p` on claude-haiku-5-5 that picks at most 3 labels or NONE. The reader never writes what the seat reads: lines are read back from disk, and a label outside the pool is dropped. Its weakness: a source sharing no stem with his message never reaches the reader. If E's control is RED on a positive, look there first: was the target in the 48-row pool? The ledger has no pool list; widen it in a scratch copy, not the hook.
-- `claude -p` as a child, on D: `--setting-sources "" --strict-mcp-config --tools "" --no-session-persistence --disable-slash-commands --system-prompt` gives ~720 input tokens, ~1.9 s, no transcript, no hooks. A failed login is exit 1 with valid JSON, `is_error: true`.
-- Never point `CLAUDE_CONFIG_DIR` at his `~/.claude`: the CLI writes a second `.claude.json` there. The child gets `os.userInfo().homedir` as USERPROFILE/HOME instead (the OS profile, which a USERPROFILE override does not move). The two files I made that way sit in `C:/consonance-scratch/p-d742-recall-ev/moved-from-dot-claude/`; deleting them is the keeper's call.
-- Mocks at a process boundary must copy the real failure shape. A stand-in that fails silently lets each failure check be removed unseen: two mutants survived until the stand-in printed JSON on exit 1.
-- From D739, still true: the graph-write hook refuses Bash lines that name a registered `graph_<lap>.json`; a test-time repo_root is the worktree under test; vary the input, not the command.
-- Peak context tool: `node C:/consonance-scratch/c-d738-floor-ev/peak.js <transcript.jsonl>`.
+- Last node: D743 recall, GREEN on its own tests (38 rows, 34 of 34 mutants). The code waits on E's sealed control at 1bf782164 (branch d743-recall-P, worktree `C:/consonance-scratch/p-d743-recall`, blob b1bf670e). Hand-back: `exo_memory/handback/p-d743-recall-P_2026-12-19.md`.
+- Recall pass 4 makes two haiku calls per message. The scout sees his message alone and answers NONE/REACH plus words for lane B. The reader picks from 72 passages. If E's control is RED, read the row's `scout` (verdict, n_words) and `reader.answer`, `n_pool_b` first: the row now says why.
+- Seen on my own non-exam lines: a scout that may say NONE will say it on views and principles of his. Keep the words independent of the verdict.
+- `claude -p` has no temperature or seed flag (2.1.353). The variance is left; the rows keep the answers.
+- Mutation harness pattern: `C:/consonance-scratch/p-d743-recall-ev/mutate3.js` (string-replace mutants, restore in finally, caught = test exit status). Size harness: `size.js` there, with a scratch home whose room is the live exo_memory.
+- A pinned copy for any model run: `git show <sha>:consonance/hooks/recall.js > <scratch>`, then hash it. The mutation run edits the worktree file while it runs.
+- Peak context: `node C:/consonance-scratch/c-d738-floor-ev/peak.js <transcript>`.
+- Still on disk from D742: `C:/consonance-scratch/p-d742-recall` (can go at this landing) and `p-d742-recall-ev/moved-from-dot-claude/` (keeper's or Harmonia's call).
+- The pre-existing red `mcp::d476_review_c_tests::a_third_place_ring_…` is red by design, not mine.
+- When no packet has come: `exo_memory/BOOT.md` and :217.
