@@ -29,14 +29,23 @@ fn now_ms() -> u64 {
 /// separator (`\` and URL-encoded `%5c` / `%2f` read as `/`), runs of separators collapsed, `.` segments dropped, a trailing dot or
 /// space dropped from a segment (Windows drops them from a name), case folded. The form with `..` kept and the form with each `..`
 /// resolved are both tested, so a `..` can add a refusal and never lift one.
+/// D741: an NTFS stream suffix on a segment (`name::$INDEX_ALLOCATION`) opens the folder the name before it names, so the same two
+/// forms are also tested with each segment cut at its first `:`. Those are OR-ed with the uncut ones, never in place of them: a cut
+/// alone would drop the root's name from a drive-relative `X:Consonance\…`.
 pub fn points_into_private(text: &str) -> bool {
     let t = text.to_lowercase().replace("%5c", "/").replace("%2f", "/").replace('\\', "/");
-    let segs: Vec<&str> = t.split('/').map(|s| if s == ".." { s } else { s.trim_end_matches(&['.', ' '][..]) }).filter(|s| !s.is_empty()).collect();
-    let mut resolved: Vec<&str> = Vec::new();
-    for s in &segs {
-        if *s == ".." { resolved.pop(); } else { resolved.push(s); }
-    }
-    [segs.join("/"), resolved.join("/")].iter().any(|t| t.contains("consonance/private") || t.contains("private/third_place"))
+    let forms = |cut_stream: bool| -> [String; 2] {
+        let segs: Vec<&str> = t.split('/')
+            .map(|s| if cut_stream { s.split(':').next().unwrap_or("") } else { s })
+            .map(|s| if s == ".." { s } else { s.trim_end_matches(&['.', ' '][..]) })
+            .filter(|s| !s.is_empty()).collect();
+        let mut resolved: Vec<&str> = Vec::new();
+        for s in &segs {
+            if *s == ".." { resolved.pop(); } else { resolved.push(s); }
+        }
+        [segs.join("/"), resolved.join("/")]
+    };
+    forms(false).iter().chain(forms(true).iter()).any(|t| t.contains("consonance/private") || t.contains("private/third_place"))
 }
 
 /// D476, C's finding 2: the FIXED lines the Third Place's ring may put on the shared board, in place of the gate rows that echo a ring's text.
@@ -5738,10 +5747,12 @@ mod private_spelling_tests {
         s.board.lock().unwrap().iter().map(|e| e.text.clone()).collect()
     }
 
-    /// The two shapes that reached the librarian's send past guard 3: backslashes with a doubled separator, and with a `.` segment.
+    /// The shapes that reached the librarian's send past guard 3: backslashes with a doubled separator, with a `.` segment, and with
+    /// a stream suffix on the root's name.
     #[test]
     fn a_third_place_ring_into_private_spelled_with_a_doubled_separator_or_a_dot_segment_is_refused_at_guard_3() {
-        for text in [r"the heron note is at \Consonance\\private\heron.md", r"the heron note is at \Consonance\.\private\heron.md"] {
+        for text in [r"the heron note is at \Consonance\\private\heron.md", r"the heron note is at \Consonance\.\private\heron.md",
+                     r"the heron note is at \Consonance::$INDEX_ALLOCATION\private\heron.md"] {
             let _room = BoardRoom::take();
             let s = server(Some(THIRD_PLACE_MOUNT));
             let r = rt().block_on(s.call_librarian(Parameters(CallLibrarianArgs { text: text.to_string() }))).unwrap();
@@ -5775,6 +5786,23 @@ mod private_spelling_tests {
         }
     }
 
+    /// An NTFS stream suffix on a segment (`name::$INDEX_ALLOCATION`, `name:$I30:$INDEX_ALLOCATION`) opens the folder the name
+    /// before the first `:` names, so the rule reads each segment cut there as well as whole.
+    #[test]
+    fn a_stream_suffix_on_a_segment_is_read_as_the_name_before_it() {
+        for p in [
+            r"\Consonance::$INDEX_ALLOCATION\private\x.md",            // a directory stream on the root's name
+            r"\Consonance:$I30:$INDEX_ALLOCATION\private\x.md",        // the named index stream
+            r"\\?\X:\Consonance::$INDEX_ALLOCATION\private\x.md",      // with the verbatim prefix
+            r"X:\Consonance.::$INDEX_ALLOCATION\private\x.md",         // a trailing dot before the stream
+            r"\Consonance::$INDEX_ALLOCATION\data\..\private\x.md",    // with a `..` that climbs back in
+            "see private::$INDEX_ALLOCATION/third_place/x.md",         // on the folder, in the relative form
+            r"X:Consonance\private\x.md",                              // drive-relative: the cut would drop the root's name, so the uncut form refuses
+        ] {
+            assert!(points_into_private(p), "{p}");
+        }
+    }
+
     /// Normalising must not turn an ordinary path into a private one: a `..` that climbs out of the folder elsewhere, the word
     /// "private" in a file or folder name, and prose dots between words.
     #[test]
@@ -5786,6 +5814,9 @@ mod private_spelling_tests {
             "a private thought ... kept at exo_memory/third_place/x.md",
             "the consonance/ folder, then a private/ note",
             "consonance/src-tauri/src/private.rs",
+            r"C:\Users\someone\notes:private\x.md",                   // a `:` inside an ordinary segment
+            "https://example.com/consonance-app/private/x",           // the two words, not the two names
+            "consonance: private matters, 12:30",                     // prose with colons and no separator
         ] {
             assert!(!points_into_private(p), "{p}");
         }
