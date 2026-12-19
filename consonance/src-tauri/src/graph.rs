@@ -467,13 +467,44 @@ pub fn carrying(mut row: serde_json::Value, handback: &str) -> serde_json::Value
     row
 }
 
+/// D738 (O), THE LATE NODE: every digest whose ledger rows a registration reads as its own: its own, and each one an extension row
+/// (`extend_row`) says it extends, back to the first registration. A registration that extends none reads only its own, as before.
+pub fn digests_of(ledger: &str, lap: &str, digest: &str) -> HashSet<String> {
+    let mut mine: HashSet<String> = HashSet::from([digest.to_string()]);
+    if !ledger.contains("\"extends\"") {
+        return mine;
+    }
+    let links: Vec<(String, String)> = ledger
+        .lines()
+        .filter(|l| l.contains("\"extends\""))
+        .filter_map(|l| serde_json::from_str::<serde_json::Value>(l).ok())
+        .filter_map(|v| {
+            let s = |k: &str| v.get(k).and_then(|x| x.as_str()).map(str::to_string);
+            let ours = s("chain").as_deref() == Some("graph-edge") && s("lap").as_deref() == Some(lap) && s("from").as_deref() == Some(END_ROW_TO);
+            if ours { Some((s("digest")?, s("extends")?)) } else { None }
+        })
+        .collect();
+    loop {
+        let before = mine.len();
+        for (d, old) in &links {
+            if mine.contains(d) {
+                mine.insert(old.clone());
+            }
+        }
+        if mine.len() == before {
+            return mine;
+        }
+    }
+}
+
 /// The path each node's pane handed on under this registration: node id → path, from the green `graph-edge` rows of this lap and
 /// digest that carry one (the last row wins). The join marker (`from` harmonia) and rows written before rows carried it are not read.
 pub fn handed_back(ledger: &str, lap: &str, digest: &str) -> BTreeMap<String, String> {
+    let mine = digests_of(ledger, lap, digest);
     let mut out = BTreeMap::new();
     for v in ledger.lines().filter_map(|l| serde_json::from_str::<serde_json::Value>(l).ok()) {
         let s = |k: &str| v.get(k).and_then(|x| x.as_str());
-        let green = s("chain") == Some("graph-edge") && s("lap") == Some(lap) && s("digest") == Some(digest) && v.get("ok").and_then(|x| x.as_bool()) == Some(true);
+        let green = s("chain") == Some("graph-edge") && s("lap") == Some(lap) && s("digest").is_some_and(|d| mine.contains(d)) && v.get("ok").and_then(|x| x.as_bool()) == Some(true);
         if let (true, Some(from), Some(h)) = (green, s("from"), s("handback").and_then(carried)) {
             if from != END_ROW_TO {
                 out.insert(from.to_string(), h);
@@ -521,27 +552,31 @@ pub fn main_baton_row(lap: &str, note: &str, at: u64) -> serde_json::Value {
     serde_json::json!({ "lap": lap, "stage": "chain", "chain": "handbacks-in", "holder": "chair", "at": at, "to": null, "note": note, "by": "panes", "gate": "rung" })
 }
 
-/// A node already handed on GREEN under this registration (same lap, node and digest): a second call delivers nothing.
+/// A node already handed on GREEN under this registration (same lap, node and digest, or a digest it extends): a second call
+/// delivers nothing.
 pub fn already_green(ledger: &str, lap: &str, from: &str, digest: &str) -> bool {
+    let mine = digests_of(ledger, lap, digest);
     ledger.lines().filter_map(|l| serde_json::from_str::<serde_json::Value>(l).ok()).any(|v| {
         let s = |k: &str| v.get(k).and_then(|x| x.as_str()).map(|x| x.to_string());
         s("chain").as_deref() == Some("graph-edge")
             && s("lap").as_deref() == Some(lap)
             && s("from").as_deref() == Some(from)
-            && s("digest").as_deref() == Some(digest)
+            && s("digest").is_some_and(|d| mine.contains(&d))
             && v.get("ok").and_then(|x| x.as_bool()) == Some(true)
     })
 }
 
-/// E's seam 4: the join reader. The edge `from`→`to` is green under this registration (lap, from, to, digest, ok true).
+/// E's seam 4: the join reader. The edge `from`→`to` is green under this registration (lap, from, to, digest or a digest it
+/// extends, ok true).
 pub fn edge_green(ledger: &str, lap: &str, from: &str, to: &str, digest: &str) -> bool {
+    let mine = digests_of(ledger, lap, digest);
     ledger.lines().filter_map(|l| serde_json::from_str::<serde_json::Value>(l).ok()).any(|v| {
         let s = |k: &str| v.get(k).and_then(|x| x.as_str()).map(|x| x.to_string());
         s("chain").as_deref() == Some("graph-edge")
             && s("lap").as_deref() == Some(lap)
             && s("from").as_deref() == Some(from)
             && s("to").as_deref() == Some(to)
-            && s("digest").as_deref() == Some(digest)
+            && s("digest").is_some_and(|d| mine.contains(&d))
             && v.get("ok").and_then(|x| x.as_bool()) == Some(true)
     })
 }
@@ -591,10 +626,11 @@ pub fn red_row(lap: &str, from: &str, edge: Option<&Edge>, why: &str, results: &
 /// D735 (O): every red under this registration (lap, digest, ok false, from a node, never the join marker), node id → its record,
 /// the last row winning.
 pub fn red_records(ledger: &str, lap: &str, digest: &str) -> BTreeMap<String, RedRecord> {
+    let mine = digests_of(ledger, lap, digest);
     let mut out = BTreeMap::new();
     for v in ledger.lines().filter_map(|l| serde_json::from_str::<serde_json::Value>(l).ok()) {
         let s = |k: &str| v.get(k).and_then(|x| x.as_str());
-        let red = s("chain") == Some("graph-edge") && s("lap") == Some(lap) && s("digest") == Some(digest) && v.get("ok").and_then(|x| x.as_bool()) == Some(false);
+        let red = s("chain") == Some("graph-edge") && s("lap") == Some(lap) && s("digest").is_some_and(|d| mine.contains(d)) && v.get("ok").and_then(|x| x.as_bool()) == Some(false);
         if let (true, Some(from)) = (red, s("from")) {
             if from != END_ROW_TO {
                 let rec = RedRecord { handback: s("handback").and_then(carried), why: s("why").unwrap_or("red").to_string(), out: s("out").unwrap_or("").to_string() };
@@ -866,6 +902,210 @@ pub(crate) fn deliver_roots(
     out
 }
 
+// ── D738 (O), the batch's item 11 (D733 piece 2): THE LATE NODE ─────────────────────────────────────────────────────────────────
+// The chair adds nodes to a running graph: `register_graph` with `extend: true` (mcp.rs). The file grows; nothing in it changes.
+// The new registration names the digest it extends twice: on the ledger (`extend_row`, a `graph-edge` EVENT row from the reserved
+// id with no `to`, which no reader of a node, an edge, a join or a red can match), so every ledger reader here reads the rows of the
+// digests a registration extends as its own (`digests_of`): green is carried forward, a node green under the old file is not
+// delivered again, a join counts an in-edge's earlier green, and a pass already rung stays rung; and on the registry row
+// (`extends`), for the record. Refused: a changed or removed node or edge, base or land gates; a new edge INTO an existing node (its
+// in-edges decide when it is delivered); a new edge OUT of a node already handed on (green or red: its hand_on ran its edges' gates
+// once, and the new edge's would never run); any hand_on of the lap in flight; a lap that is not open; a pass already rung; an
+// extension that adds no node; an old file git cannot read back. A new root is delivered as a registration's roots are.
+
+/// The schema's graph (graph_register.rs), which carries every field a node and an edge have, so "unchanged" means unchanged.
+type Schema = crate::graph_register::Graph;
+
+/// The roots of a schema graph (no in-edge), in the file's order.
+fn schema_roots(g: &Schema) -> Vec<&crate::graph_register::Node> {
+    g.nodes.iter().filter(|n| !g.edges.iter().any(|e| e.to == n.id)).collect()
+}
+
+/// D738 (O), the batch's item 12 (handoff_lighthouse_2026-12-15-D.md rule 1: D724's root went out before its packet): a root's packet
+/// must be a file on disk inside the checkout before the graph is registered, since registration delivers it at once. Each root's
+/// problem, or None: missing, a directory, or a path that resolves outside the checkout (a link or junction).
+pub fn root_packet_problem(root: &Path, g: &Schema) -> Option<String> {
+    let inside = std::fs::canonicalize(root);
+    for n in schema_roots(g) {
+        let at = root.join(&n.packet);
+        let why = match std::fs::metadata(&at) {
+            Err(_) => Some("is not on disk: write it (and commit it) before the graph is registered".to_string()),
+            Ok(m) if !m.is_file() => Some("is a directory, not a file".to_string()),
+            Ok(_) => match (inside.as_ref(), std::fs::canonicalize(&at).as_ref()) {
+                (Ok(r), Ok(p)) if p.starts_with(r) => None,
+                (Ok(_), Ok(_)) => Some("resolves outside the checkout".to_string()),
+                (Err(e), _) | (_, Err(e)) => Some(format!("could not be resolved ({e})")),
+            },
+        };
+        if let Some(why) = why {
+            return Some(format!("root {}'s packet {} {why}; a registration delivers each root's packet at once", n.id, n.packet));
+        }
+    }
+    None
+}
+
+/// Item 12 on the machine's own checkout, before `graph_register::register_graph_here`. A file that cannot be read or parsed is
+/// left to the registration, which refuses it in its own words.
+pub fn root_packets_here(rel: &str) -> Result<(), String> {
+    let (rel, _) = crate::graph_register::lap_of_graph_path(rel)?;
+    let Some(root) = crate::repo_root() else { return Ok(()) };
+    let Ok(g) = std::fs::read_to_string(root.join(&rel)).map_err(|e| e.to_string()).and_then(|t| crate::graph_register::parse(&t)) else {
+        return Ok(());
+    };
+    root_packet_problem(&root, &g).map_or(Ok(()), Err)
+}
+
+/// The ledger's record of an extension: `new` extends `old`, adding `added`. A `graph-edge` EVENT row (every baton reader skips it)
+/// from the reserved id `harmonia` with no `to`, so it is never a node's green or red, an edge's green, or a join's marker.
+pub fn extend_row(lap: &str, old: &str, new: &str, added: &[String], at: u64) -> serde_json::Value {
+    let mut row = edge_row(lap, END_ROW_TO, None, &[], true, at, new);
+    row["extends"] = serde_json::json!(old);
+    row["added"] = serde_json::json!(added);
+    row
+}
+
+/// The new file against the registered one, by the schema alone: Ok(the added node ids, in the new file's order), or why it is not
+/// an extension. Nothing registered may change; only nodes, and edges into them, are added.
+pub fn extension_problem(old: &Schema, new: &Schema) -> Result<Vec<String>, String> {
+    if new.lap != old.lap {
+        return Err(format!("the file says lap {}, the registered graph lap {}", new.lap, old.lap));
+    }
+    if new.base != old.base {
+        return Err("\"base\" changed: an extension only adds nodes and edges into them".to_string());
+    }
+    if new.land_gates != old.land_gates {
+        return Err("\"land_gates\" changed: an extension only adds nodes and edges into them".to_string());
+    }
+    for o in &old.nodes {
+        match new.nodes.iter().find(|n| n.id == o.id) {
+            None => return Err(format!("node {} is gone: an extension only adds", o.id)),
+            Some(n) if n != o => return Err(format!("node {} changed: a registered node cannot be changed, only added to", o.id)),
+            Some(_) => {}
+        }
+    }
+    for o in &old.edges {
+        match new.edges.iter().find(|e| e.from == o.from && e.to == o.to) {
+            None => return Err(format!("the edge {}→{} is gone: an extension only adds", o.from, o.to)),
+            Some(e) if e != o => return Err(format!("the edge {}→{} changed its gates: a registered edge cannot be changed", o.from, o.to)),
+            Some(_) => {}
+        }
+    }
+    let added: Vec<String> = new.nodes.iter().filter(|n| !old.nodes.iter().any(|o| o.id == n.id)).map(|n| n.id.clone()).collect();
+    if added.is_empty() {
+        return Err("it adds no node: an extension adds at least one".to_string());
+    }
+    for e in new.edges.iter().filter(|e| !old.edges.iter().any(|o| o.from == e.from && o.to == e.to)) {
+        if !added.contains(&e.to) {
+            return Err(format!(
+                "the new edge {}→{} goes into registered node {}: a node's in-edges decide when it is delivered, so they cannot change",
+                e.from, e.to, e.to
+            ));
+        }
+    }
+    Ok(added)
+}
+
+/// The extension against the ledger, under the locks: None, or why not now. `flying`: this lap's nodes being handed on now.
+pub fn extension_ledger_problem(old: &Schema, new: &Schema, ledger: &str, lap: &str, old_digest: &str, flying: &[String]) -> Option<String> {
+    if !flying.is_empty() {
+        return Some(format!("a hand_on of lap {lap} is running its gates now ({}): extend once it has settled (the board says when)", flying.join(", ")));
+    }
+    if join_fired(ledger, lap, END_ROW_TO, old_digest) {
+        return Some(format!("the pass's one ring went out already ({END_TO}, or MAIN): a late node cannot join a pass that is rung"));
+    }
+    let reds = red_records(ledger, lap, old_digest);
+    for e in new.edges.iter().filter(|e| !old.edges.iter().any(|o| o.from == e.from && o.to == e.to)) {
+        if !old.nodes.iter().any(|n| n.id == e.from) {
+            continue;
+        }
+        let done = if already_green(ledger, lap, &e.from, old_digest) {
+            "green"
+        } else if reds.contains_key(&e.from) {
+            "red"
+        } else {
+            continue;
+        };
+        return Some(format!(
+            "the new edge {}→{} leaves node {}, already handed on {done}: its hand_on ran its edges' gates once, and this edge's would never \
+             run. Hang {} off a node not yet in, or make it a root",
+            e.from, e.to, e.from, e.to
+        ));
+    }
+    None
+}
+
+/// The extension itself, with the outside facts passed in: the checkout, the data dir (`lap.jsonl` and the registry), the clock and
+/// git. The checks that read only files run first; then, holding the hand_on claims and the join lock (so no hand_on of the lap can
+/// start and no join or pass can fire between the check and the rows), the ledger checks, the ledger's row, the registry's row.
+pub fn extend_at(root: Option<&Path>, rel: &str, data: &Path, now: u64, git: &mut dyn FnMut(&[&str]) -> Result<String, String>) -> Result<String, String> {
+    let (rel, lap) = crate::graph_register::lap_of_graph_path(rel)?;
+    let root = root.ok_or("no checkout resolves on this machine (~/.consonance.json room_path)")?;
+    let regs = registrations(&std::fs::read_to_string(data.join(REGISTRY)).unwrap_or_default());
+    let reg = regs.into_iter().find(|r| r.lap == lap).ok_or_else(|| format!("lap {lap} has no registered graph to extend: register it without extend first"))?;
+    if !same_path(&reg.path, &rel) {
+        return Err(format!("lap {lap}'s registered graph is {}, not {rel}", reg.path));
+    }
+    let text = std::fs::read_to_string(root.join(&rel)).map_err(|_| format!("no readable file at {rel}"))?;
+    let new = crate::graph_register::parse(&text)?;
+    let blob = crate::graph_register::blob_of(root, &rel, git)?;
+    if blob.eq_ignore_ascii_case(reg.digest.trim()) {
+        return Err(format!("{rel} is the registered graph unchanged (git-blob {blob}): there is nothing to extend"));
+    }
+    let old_text = git(&["cat-file", "blob", reg.digest.trim()]).map_err(|e| {
+        format!("the registered graph (git-blob {}) cannot be read back from git ({e}): commit a graph before registering it, so an extension can be checked against it", reg.digest)
+    })?;
+    let old = crate::graph_register::parse(&old_text).map_err(|e| format!("the registered graph (git-blob {}) does not parse now ({e})", reg.digest))?;
+    let added = extension_problem(&old, &new)?;
+    if let Some(why) = root_packet_problem(root, &new) {
+        return Err(why);
+    }
+    let claims = IN_FLIGHT.lock().unwrap_or_else(|p| p.into_inner());
+    let at = format!("{lap}/");
+    let flying: Vec<String> = claims.iter().flatten().filter_map(|k| k.strip_prefix(&at).map(str::to_string)).collect();
+    let _held = JOIN.lock().unwrap_or_else(|p| p.into_inner());
+    let ledger_path = data.join("lap.jsonl");
+    let ledger = std::fs::read_to_string(&ledger_path).map_err(|e| format!("the lap ledger could not be read, so the lap cannot be shown open ({e})"))?;
+    let rows: Vec<serde_json::Value> = ledger.lines().filter_map(|l| serde_json::from_str(l).ok()).collect();
+    match crate::lap_holders::lap_state(&rows, &lap) {
+        crate::lap_holders::LapState::Open(_) => {}
+        crate::lap_holders::LapState::Filed => return Err(format!("lap {lap} is filed, not open")),
+        crate::lap_holders::LapState::Unknown => return Err(format!("lap {lap} has no baton row: it is not open")),
+    }
+    if let Some(why) = extension_ledger_problem(&old, &new, &ledger, &lap, reg.digest.trim(), &flying) {
+        return Err(why);
+    }
+    append_row(&ledger_path, &extend_row(&lap, reg.digest.trim(), &blob, &added, now)).map_err(|e| format!("the ledger's extension row could not be written ({e}); nothing is extended"))?;
+    let row = serde_json::json!({ "lap": lap, "path": rel, "digest": blob, "at": now, "by": "chair", "extends": reg.digest.trim() });
+    append_row(&data.join(REGISTRY), &row).map_err(|e| {
+        format!("the registry row could not be written ({e}): the ledger's extension row is written, and only a registration of git-blob {blob} reads it")
+    })?;
+    drop(claims);
+    Ok(format!(
+        "register_graph (extend): {lap} {rel} extended, git-blob {} → {blob}: {} node(s) added ({}); every green, red and delivery under the \
+         registered file is carried forward; hand_on refuses it if the file changes",
+        reg.digest.trim(),
+        added.len(),
+        added.join(", ")
+    ))
+}
+
+/// The extension with the machine's own facts: the room's checkout and `<data>`.
+pub fn extend_graph_here(rel: &str, now: u64) -> Result<String, String> {
+    let root = crate::repo_root();
+    let data = crate::data_dir();
+    let mut git = |a: &[&str]| match root.as_deref() {
+        Some(r) => crate::graph_register::real_git(r)(a),
+        None => Err("no checkout".to_string()),
+    };
+    extend_at(root.as_deref(), rel, &data, now, &mut git)
+}
+
+/// D738 (O): the registration a hand_on read is still the lap's newest. A hand_on reads the registry before it claims its node, so
+/// an extension written between the two would leave it running the older file: after its claim it checks again, and is refused.
+pub fn still_registered(regs: &[Registration], reg: &Registration) -> bool {
+    regs.iter().find(|r| r.lap == reg.lap).is_some_and(|r| r.digest.trim().eq_ignore_ascii_case(reg.digest.trim()))
+}
+
 /// The board line for a green that waits on a join: headed `hand_on`, outside lap-row.js `deliveryStation`'s graph shape
 /// (`^graph-(edge|red) <lap> <from>→<to> -> <letter> [`), so it is never read as a delivery (E §3).
 pub fn waiting_line(letter: &str, lap: &str, from: &str, to: &str, left: &[String]) -> String {
@@ -984,6 +1224,14 @@ pub(crate) fn hand_on_exec(app: &tauri::AppHandle, from: Option<&str>, handback:
     let key = format!("{lap}/{}", p.from);
     if !claim(&key) {
         let out = format!("refused: lap {lap} {} is being handed on now (an earlier call is running its gates)", p.from);
+        crate::chair_audit(app, format!("hand_on {letter} REFUSED — {out}"));
+        return out;
+    }
+    // D738 (O): an extension (or a new registration) written between the read above and this claim would leave this call running
+    // the older file; `extend_at` holds the claims while it writes, so this read sees it.
+    if !still_registered(&registrations(&std::fs::read_to_string(data.join(REGISTRY)).unwrap_or_default()), &p.reg) {
+        unclaim(&key);
+        let out = format!("refused: lap {lap}'s graph was registered again (extended) while this hand_on was read; hand on again");
         crate::chair_audit(app, format!("hand_on {letter} REFUSED — {out}"));
         return out;
     }
@@ -2565,5 +2813,356 @@ mod tests {
         drop_ledger(&f);
         assert!(matches!(second, Passed::Harmonia { .. }), "{second:?}");
         assert_eq!(to_h, 1);
+    }
+
+    // ── D738 (O): THE LATE NODE (item 11) and THE ROOT'S PACKET (item 12) ──────────────────────────────────────────────────────────
+    // A real checkout (git init, the graph committed so its blob can be read back), a data dir with an open lap and one registration.
+
+    const V1: &str = r#"{"lap":"LAP","base":{"C:/w/lighthouse":"912d7bf23"},
+      "nodes":[{"id":"n1","pane":"E","packet":"exo_memory/loop/p1.md","handback":"exo_memory/handback/h1.md","allow":[],"tests":[]},
+               {"id":"n2","pane":"P","packet":"exo_memory/loop/p2.md","handback":"exo_memory/handback/h2.md","allow":[],"tests":[]},
+               {"id":"n3","pane":"C","packet":"exo_memory/loop/p3.md","handback":"exo_memory/handback/h3.md","allow":[],"tests":[]}],
+      "edges":[{"from":"n1","to":"n3","gates":["scope"]},{"from":"n2","to":"n3","gates":["scope"]}]}"#;
+    /// The node a late extension adds: n4, pane A.
+    const N4: &str = r#"{"id":"n4","pane":"A","packet":"exo_memory/loop/p4.md","handback":"exo_memory/handback/h4.md","allow":[],"tests":[]}"#;
+
+    /// V1 with n4 added, and `extra` (",{an edge}" or "") after its edges.
+    fn v2(extra: &str) -> String {
+        V1.replacen("\"tests\":[]}],", &format!("\"tests\":[]}},{N4}],"), 1)
+            .replacen(r#"{"from":"n2","to":"n3","gates":["scope"]}]"#, &format!(r#"{{"from":"n2","to":"n3","gates":["scope"]}}{extra}]"#), 1)
+    }
+
+    struct Ext {
+        _s: crate::test_scratch::Scratch,
+        repo: PathBuf,
+        data: PathBuf,
+        lap: String,
+        d1: String,
+    }
+
+    fn sh(repo: &Path, args: &[&str]) -> String {
+        let o = std::process::Command::new("git").args(args).current_dir(repo).output().unwrap();
+        assert!(o.status.success(), "git {args:?}: {}", String::from_utf8_lossy(&o.stderr));
+        String::from_utf8(o.stdout).unwrap().trim().to_string()
+    }
+
+    impl Ext {
+        /// `lap` is the test's own (the claims and the join lock are process-wide). The graph is V1 with LAP replaced.
+        fn new(lap: &str) -> Ext {
+            let dir = crate::test_scratch::root().join(format!("graph-ext-{lap}-{}-{}", std::process::id(), now_ms()));
+            let (repo, data) = (dir.join("repo"), dir.join("data"));
+            std::fs::create_dir_all(repo.join("exo_memory/loop")).unwrap();
+            std::fs::create_dir_all(&data).unwrap();
+            for p in 1..=5 {
+                std::fs::write(repo.join(format!("exo_memory/loop/p{p}.md")), "a packet\n").unwrap();
+            }
+            let s = crate::test_scratch::Scratch::owning(dir);
+            let x = Ext { _s: s, repo, data, lap: lap.to_string(), d1: String::new() };
+            x.write(V1);
+            sh(&x.repo, &["init", "-q"]);
+            sh(&x.repo, &["add", "-A"]);
+            sh(&x.repo, &["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "v1"]);
+            let d1 = sh(&x.repo, &["hash-object", "--no-filters", &x.rel()]);
+            std::fs::write(x.data.join("lap.jsonl"), format!("{{\"stage\":\"chain\",\"lap\":\"{lap}\",\"chain\":\"dispatch\",\"holder\":\"panes\",\"at\":10}}\n")).unwrap();
+            std::fs::write(x.data.join(REGISTRY), format!("{}\n", serde_json::json!({"lap": lap, "path": x.rel(), "digest": d1, "at": 1, "by": "chair"}))).unwrap();
+            Ext { d1, ..x }
+        }
+        fn rel(&self) -> String {
+            format!("exo_memory/loop/graph_{}.json", self.lap)
+        }
+        fn write(&self, g: &str) {
+            std::fs::write(self.repo.join(self.rel()), g.replace("LAP", &self.lap)).unwrap();
+        }
+        fn row(&self, v: serde_json::Value) {
+            append_row(&self.data.join("lap.jsonl"), &v).unwrap();
+        }
+        fn extend(&self) -> Result<String, String> {
+            extend_at(Some(&self.repo), &self.rel(), &self.data, 99, &mut crate::graph_register::real_git(&self.repo))
+        }
+        fn ledger(&self) -> String {
+            std::fs::read_to_string(self.data.join("lap.jsonl")).unwrap()
+        }
+        fn registry(&self) -> String {
+            std::fs::read_to_string(self.data.join(REGISTRY)).unwrap()
+        }
+        fn d2(&self) -> String {
+            registrations(&self.registry()).into_iter().find(|r| r.lap == self.lap).unwrap().digest
+        }
+        /// A refusal names `want`, and writes neither a ledger row nor a registry row.
+        fn refused(&self, want: &str) {
+            let (l, r) = (self.ledger(), self.registry());
+            let e = self.extend().expect_err("extended");
+            assert!(e.contains(want), "{e}");
+            assert_eq!((self.ledger(), self.registry()), (l, r), "a refusal wrote a row");
+        }
+    }
+
+    #[test]
+    fn the_v2_fixture_is_v1_with_n4_after_n3() {
+        let g = crate::graph_register::parse(&v2(r#",{"from":"n3","to":"n4","gates":["scope"]}"#).replace("LAP", "D960")).unwrap();
+        assert_eq!(g.nodes.iter().map(|n| n.id.as_str()).collect::<Vec<_>>(), ["n1", "n2", "n3", "n4"]);
+        assert_eq!(g.edges.len(), 3);
+    }
+
+    #[test]
+    fn an_extension_registers_the_new_file_naming_the_one_it_extends() {
+        let x = Ext::new("D961");
+        x.write(&v2(r#",{"from":"n3","to":"n4","gates":["scope"]}"#));
+        let out = x.extend().expect("refused");
+        assert!(out.contains("n4"), "{out}");
+        let d2 = x.d2();
+        assert_ne!(d2, x.d1, "the registry's newest row is the new file");
+        let newest: serde_json::Value = serde_json::from_str(x.registry().lines().last().unwrap()).unwrap();
+        assert_eq!(newest["extends"], serde_json::json!(x.d1));
+        assert_eq!(digests_of(&x.ledger(), "D961", &d2), HashSet::from([d2.clone(), x.d1.clone()]));
+    }
+
+    #[test]
+    fn a_node_green_under_the_extended_file_is_green_under_the_new_one() {
+        let x = Ext::new("D962");
+        x.row(edge_row("D962", "n1", Some("n3"), &[], true, 20, &x.d1));
+        x.write(&v2(r#",{"from":"n3","to":"n4","gates":["scope"]}"#));
+        x.extend().expect("refused");
+        assert!(already_green(&x.ledger(), "D962", "n1", &x.d2()), "n1's green was not carried forward");
+        assert!(!already_green(&x.ledger(), "D962", "n1", "another-digest"), "control: a digest the new one does not extend reads nothing");
+    }
+
+    #[test]
+    fn a_join_counts_an_in_edge_green_under_the_extended_file() {
+        let x = Ext::new("D963");
+        x.row(edge_row("D963", "n1", Some("n3"), &[], true, 20, &x.d1));
+        x.write(&v2(r#",{"from":"n3","to":"n4","gates":["scope"]}"#));
+        x.extend().expect("refused");
+        assert_eq!(join_left(&x.ledger(), "D963", &ids(&["n1", "n2"]), "n3", &x.d2()), ids(&["n2"]));
+    }
+
+    #[test]
+    fn a_root_delivered_under_the_extended_file_is_not_delivered_again_and_a_new_root_is() {
+        let x = Ext::new("D964");
+        for n in ["n1", "n2"] {
+            x.row(root_marker_row("D964", n, 15, &x.d1));
+        }
+        x.write(&v2(""));
+        x.extend().expect("refused: n4 is a new root and a sink");
+        let g = parse_graph(&std::fs::read_to_string(x.repo.join(x.rel())).unwrap()).unwrap();
+        let mut sent = Vec::new();
+        deliver_roots(&x.data.join("lap.jsonl"), "D964", &x.d2(), &g, &|| 30, &mut |n| {
+            sent.push(n.id.clone());
+            Ok("delivered".into())
+        });
+        assert_eq!(sent, ids(&["n4"]));
+    }
+
+    #[test]
+    fn a_red_under_the_extended_file_is_red_under_the_new_one() {
+        let x = Ext::new("D965");
+        x.row(red_row("D965", "n2", None, "1 of 1 gates red", &[], 20, &x.d1, "h2.md"));
+        x.write(&v2(r#",{"from":"n3","to":"n4","gates":["scope"]}"#));
+        x.extend().expect("refused");
+        assert!(red_records(&x.ledger(), "D965", &x.d2()).contains_key("n2"));
+    }
+
+    #[test]
+    fn the_extension_row_is_no_nodes_green_no_edges_green_no_join_and_no_red() {
+        let l = format!("{}\n", extend_row("D966", "d1", "d2", &ids(&["n4"]), 5));
+        assert!(!already_green(&l, "D966", "n4", "d2") && !edge_green(&l, "D966", END_ROW_TO, "n4", "d2"));
+        assert!(!join_fired(&l, "D966", END_ROW_TO, "d2") && !join_fired(&l, "D966", "n4", "d2"));
+        assert!(red_records(&l, "D966", "d2").is_empty() && handed_back(&l, "D966", "d2").is_empty());
+        let v: serde_json::Value = serde_json::from_str(l.trim()).unwrap();
+        assert_eq!(v["chain"], "graph-edge", "an EVENT row: every baton reader skips it");
+    }
+
+    #[test]
+    fn another_laps_extension_row_is_not_read_as_this_laps() {
+        let l = format!("{}\n", extend_row("D990", "d1", "d2", &ids(&["n4"]), 5));
+        assert_eq!(digests_of(&l, "D991", "d2"), HashSet::from(["d2".to_string()]));
+        assert_eq!(digests_of(&l, "D990", "d2"), HashSet::from(["d2".to_string(), "d1".to_string()]), "control: its own lap reads it");
+    }
+
+    #[test]
+    fn an_extension_that_changes_a_registered_node_is_refused() {
+        let x = Ext::new("D967");
+        x.write(&v2(r#",{"from":"n3","to":"n4","gates":["scope"]}"#).replacen("\"pane\":\"E\"", "\"pane\":\"B\"", 1));
+        x.refused("node n1 changed");
+    }
+
+    #[test]
+    fn an_extension_that_changes_a_registered_edge_s_gates_is_refused() {
+        let x = Ext::new("D968");
+        x.write(&v2(r#",{"from":"n3","to":"n4","gates":["scope"]}"#).replacen(r#"{"from":"n1","to":"n3","gates":["scope"]}"#, r#"{"from":"n1","to":"n3","gates":["digest"]}"#, 1));
+        x.refused("the edge n1→n3 changed");
+    }
+
+    #[test]
+    fn an_extension_that_removes_a_registered_edge_is_refused() {
+        let x = Ext::new("D969");
+        x.write(&v2(r#",{"from":"n3","to":"n4","gates":["scope"]}"#).replacen(r#"{"from":"n1","to":"n3","gates":["scope"]},"#, r#"{"from":"n1","to":"n4","gates":["scope"]},"#, 1));
+        x.refused("the edge n1→n3 is gone");
+    }
+
+    #[test]
+    fn a_new_edge_into_a_registered_node_is_refused() {
+        let x = Ext::new("D970");
+        x.write(&v2(r#",{"from":"n4","to":"n3","gates":["scope"]}"#));
+        x.refused("goes into registered node n3");
+    }
+
+    #[test]
+    fn a_new_edge_out_of_a_node_already_green_is_refused() {
+        let x = Ext::new("D971");
+        x.row(edge_row("D971", "n1", Some("n3"), &[], true, 20, &x.d1));
+        x.write(&v2(r#",{"from":"n1","to":"n4","gates":["scope"]}"#));
+        x.refused("already handed on green");
+    }
+
+    #[test]
+    fn a_new_edge_out_of_a_node_already_red_is_refused() {
+        let x = Ext::new("D972");
+        x.row(red_row("D972", "n2", None, "red", &[], 20, &x.d1, "h2.md"));
+        x.write(&v2(r#",{"from":"n2","to":"n4","gates":["scope"]}"#));
+        x.refused("already handed on red");
+    }
+
+    #[test]
+    fn a_new_edge_out_of_a_node_not_yet_in_is_accepted() {
+        let x = Ext::new("D973");
+        x.write(&v2(r#",{"from":"n2","to":"n4","gates":["scope"]}"#));
+        x.extend().expect("n2 is not in yet: refused");
+    }
+
+    #[test]
+    fn an_extension_while_a_hand_on_of_the_lap_runs_is_refused() {
+        let x = Ext::new("D974");
+        x.write(&v2(r#",{"from":"n3","to":"n4","gates":["scope"]}"#));
+        assert!(claim("D974/n2"));
+        let (l, r) = (x.ledger(), x.registry());
+        let e = x.extend();
+        unclaim("D974/n2");
+        let e = e.expect_err("extended under a running hand_on");
+        assert!(e.contains("running its gates now (n2)"), "{e}");
+        assert_eq!((x.ledger(), x.registry()), (l, r), "a refusal wrote a row");
+        x.extend().expect("control: refused once the hand_on settled");
+    }
+
+    #[test]
+    fn an_extension_after_the_pass_is_rung_is_refused() {
+        let x = Ext::new("D975");
+        x.row(join_marker_row("D975", END_ROW_TO, &ids(&["n3"]), 40, &x.d1));
+        x.write(&v2(r#",{"from":"n3","to":"n4","gates":["scope"]}"#));
+        x.refused("the pass's one ring went out already");
+    }
+
+    #[test]
+    fn an_extension_of_a_lap_that_is_not_open_is_refused() {
+        let x = Ext::new("D976");
+        x.row(serde_json::json!({"stage": "chain", "lap": "D976", "chain": "filed", "at": 20}));
+        x.write(&v2(r#",{"from":"n3","to":"n4","gates":["scope"]}"#));
+        x.refused("is filed, not open");
+    }
+
+    #[test]
+    fn an_extension_that_adds_no_node_is_refused() {
+        let x = Ext::new("D977");
+        x.write(&format!("{V1}\n"));
+        x.refused("adds no node");
+    }
+
+    #[test]
+    fn the_registered_file_unchanged_is_not_an_extension() {
+        let x = Ext::new("D978");
+        x.refused("there is nothing to extend");
+    }
+
+    #[test]
+    fn an_extension_of_a_file_git_cannot_read_back_is_refused() {
+        let x = Ext::new("D979");
+        let ghost = "0123456789abcdef0123456789abcdef01234567";
+        std::fs::write(x.data.join(REGISTRY), format!("{}\n", serde_json::json!({"lap": "D979", "path": x.rel(), "digest": ghost, "at": 1, "by": "chair"}))).unwrap();
+        x.write(&v2(r#",{"from":"n3","to":"n4","gates":["scope"]}"#));
+        x.refused("cannot be read back from git");
+    }
+
+    #[test]
+    fn an_extension_with_no_registration_to_extend_is_refused() {
+        let x = Ext::new("D980");
+        std::fs::write(x.data.join(REGISTRY), "").unwrap();
+        x.write(&v2(r#",{"from":"n3","to":"n4","gates":["scope"]}"#));
+        x.refused("has no registered graph to extend");
+    }
+
+    #[test]
+    fn an_extension_whose_new_root_has_no_packet_on_disk_is_refused() {
+        let x = Ext::new("D981");
+        std::fs::remove_file(x.repo.join("exo_memory/loop/p4.md")).unwrap();
+        x.write(&v2(""));
+        x.refused("root n4's packet exo_memory/loop/p4.md is not on disk");
+    }
+
+    #[test]
+    fn a_hand_on_read_before_an_extension_is_not_still_registered_after_it() {
+        let x = Ext::new("D982");
+        let before = registrations(&x.registry()).remove(0);
+        assert!(still_registered(&registrations(&x.registry()), &before), "control");
+        x.write(&v2(r#",{"from":"n3","to":"n4","gates":["scope"]}"#));
+        x.extend().expect("refused");
+        assert!(!still_registered(&registrations(&x.registry()), &before));
+    }
+
+    #[test]
+    fn hand_on_checks_its_registration_again_after_its_claim() {
+        let g = src("src/graph.rs");
+        let x = body(&g, "\npub(crate) fn hand_on_exec(");
+        let (claimed, again) = (x.find("if !claim(&key)").unwrap(), x.find("if !still_registered(").expect("the second read"));
+        assert!(claimed < again, "the second read must follow the claim, which extend_at holds while it writes");
+        assert!(x[again..].find("unclaim(&key);").unwrap() < x[again..].find("return out;").unwrap(), "a refused call gives its claim back");
+    }
+
+    #[test]
+    fn a_root_whose_packet_is_missing_is_named() {
+        let x = Ext::new("D983");
+        std::fs::remove_file(x.repo.join("exo_memory/loop/p2.md")).unwrap();
+        let g = crate::graph_register::parse(&V1.replace("LAP", "D983")).unwrap();
+        let why = root_packet_problem(&x.repo, &g).expect("a missing packet passed");
+        assert!(why.contains("root n2's packet exo_memory/loop/p2.md is not on disk"), "{why}");
+    }
+
+    #[test]
+    fn a_root_whose_packet_is_a_directory_is_named() {
+        let x = Ext::new("D984");
+        std::fs::remove_file(x.repo.join("exo_memory/loop/p1.md")).unwrap();
+        std::fs::create_dir_all(x.repo.join("exo_memory/loop/p1.md")).unwrap();
+        let g = crate::graph_register::parse(&V1.replace("LAP", "D984")).unwrap();
+        assert!(root_packet_problem(&x.repo, &g).expect("a directory passed").contains("is a directory, not a file"));
+    }
+
+    #[test]
+    fn only_roots_need_their_packet_on_disk() {
+        let x = Ext::new("D985");
+        std::fs::remove_file(x.repo.join("exo_memory/loop/p3.md")).unwrap();
+        let g = crate::graph_register::parse(&V1.replace("LAP", "D985")).unwrap();
+        assert_eq!(root_packet_problem(&x.repo, &g), None, "n3 is not a root: its packet comes later");
+    }
+
+    #[test]
+    fn a_root_packet_through_a_junction_out_of_the_checkout_is_named() {
+        let x = Ext::new("D986");
+        let outside = x.repo.parent().unwrap().join("outside");
+        std::fs::create_dir_all(&outside).unwrap();
+        std::fs::write(outside.join("p.md"), "elsewhere\n").unwrap();
+        let link = x.repo.join("exo_memory/loop/out");
+        let ok = std::process::Command::new("cmd").args(["/C", "mklink", "/J"]).arg(link.to_string_lossy().replace('/', "\\")).arg(outside.to_string_lossy().replace('/', "\\")).output().map(|o| o.status.success()).unwrap_or(false);
+        assert!(ok, "control: the junction was made");
+        let g = crate::graph_register::parse(&V1.replace("LAP", "D986").replacen("exo_memory/loop/p1.md", "exo_memory/loop/out/p.md", 1)).unwrap();
+        let why = root_packet_problem(&x.repo, &g);
+        let _ = std::fs::remove_dir(&link); // the link alone, before anything can panic: the scratch folder is removed after
+        let why = why.expect("a packet outside the checkout passed");
+        assert!(why.contains("resolves outside the checkout"), "{why}");
+    }
+
+    #[test]
+    fn register_graph_checks_the_roots_packets_before_it_registers() {
+        let m = src("src/mcp.rs");
+        let at = m.find("crate::graph::root_packets_here(&path).and_then(|()| crate::graph_register::register_graph_here(").expect("the check, then the registration");
+        assert!(m[..at].rfind("if extend {").is_some(), "an extension takes its own path, which checks its roots too");
     }
 }
