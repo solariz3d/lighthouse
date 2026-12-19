@@ -1,0 +1,85 @@
+{
+ "per": {
+  "P2": {
+   "N": 30,
+   "target_pool": 0,
+   "target_A": 0,
+   "target_B": 0,
+   "file_pool": 30,
+   "file_A": 30,
+   "file_B": 9,
+   "distinct_B_sets": 30,
+   "distinct_B_ordered": 30,
+   "distinct_A": 1,
+   "laneB_len": [
+    24,
+    24
+   ],
+   "file_ranks_B": [
+    9,
+    15,
+    15,
+    15,
+    16,
+    18,
+    20,
+    21,
+    22
+   ]
+  },
+  "P3": {
+   "N": 30,
+   "target_pool": 0,
+   "target_A": 0,
+   "target_B": 0,
+   "file_pool": 0,
+   "file_A": 0,
+   "file_B": 0,
+   "distinct_B_sets": 30,
+   "distinct_B_ordered": 30,
+   "distinct_A": 2,
+   "laneB_len": [
+    24,
+    24
+   ],
+   "file_ranks_B": []
+  },
+  "P4": {
+   "N": 30,
+   "target_pool": 0,
+   "target_A": 0,
+   "target_B": 0,
+   "file_pool": 0,
+   "file_A": 0,
+   "file_B": 0,
+   "distinct_B_sets": 30,
+   "distinct_B_ordered": 30,
+   "distinct_A": 1,
+   "laneB_len": [
+    24,
+    24
+   ],
+   "file_ranks_B": []
+  }
+ },
+ "reach": 0,
+ "samples": 90,
+ "scout": {
+  "rows": 90,
+  "status": {
+   "ok": 90
+  },
+  "verdict": {
+   "words": 90
+  },
+  "distinct_words_sha": 90,
+  "n_words": [
+   19,
+   40
+  ],
+  "ms": [
+   1745,
+   6014
+  ]
+ }
+}
