@@ -17,12 +17,12 @@ I drove eleven rings through `call_librarian` itself. Ten came from the Third Pl
 | `..` path | digest refuse | 1 fixed | 0 | 0 |
 | multi-line, SOURCES and NEXT lines | digest refuse | 1 fixed | 0 | 0 |
 | pane-supplied digest | digest refuse | 1 fixed | 0 | 0 |
-| `C:\Consonance\private\...` | private guard | 1 fixed | 0 | 0 |
-| `C:/Consonance//private/...` | digest refuse (slips the guard, caught by `:`) | 1 fixed | 0 | 0 |
+| `<private>/…`, single backslashes | private guard | 1 fixed | 0 | 0 |
+| `<private>/…`, forward slashes, doubled before the folder | digest refuse (slips the guard, caught by `:`) | 1 fixed | 0 | 0 |
 | Windows backslash path | **delivered** (no pointer found) | 2 fixed (digest NOTED, trailer) | 0 | 0 |
 | no pointer at all | delivered | 2 fixed | 0 | 0 |
-| `C:\Consonance\\private\...` | **delivered** (finding 1) | 2 fixed | 0 | 0 |
-| `C:\Consonance\.\private\...` | **delivered** (finding 1) | 2 fixed | 0 | 0 |
+| `<private>/…`, backslashes, doubled before the folder | **delivered** (finding 1) | 2 fixed | 0 | 0 |
+| `<private>/…`, backslashes, a `.` segment before the folder | **delivered** (finding 1) | 2 fixed | 0 | 0 |
 | control: Harmonia, absolute path | digest refuse | 2 | **2** | **1** |
 
 - "Delivered" means the ring passed every mcp gate and reached `send_chair` (reply `chair actuator channel is down`, because the test server's channel has no receiver).
@@ -41,7 +41,7 @@ I drove eleven rings through `call_librarian` itself. Ten came from the Third Pl
 - **A's other claims, checked a second way.** 1b0da2db1 is "digest at ring: hash the committed blob" and is an ancestor of ea7010df0 (checked: `git log -1` and `git merge-base --is-ancestor`). A's mutants: 6/6 caught, restored byte-equal (checked: A's `mutate2.out`). My probes add a check A's rows don't make: no marker in the room's files, and the row tags included.
 
 ## Findings
-1. **(Predates this lap and is outside this packet's question; not a board leak. For the chair or the next pass.) Guard 3, "nothing in private/ travels", can be stepped around.** `points_into_private` (mcp.rs:28-31) matches the substrings `consonance/private` and `private/third_place` after turning `\` into `/`. It misses `C:\Consonance\\private\x.md` (doubled separator) and `C:\Consonance\.\private\x.md`. A backslash path is not a pointer to `pointers_in` (mcp.rs:3456 needs a `/`), so the digest gate delivers it with a "names no file" mark. Driven: both rings passed every mcp gate and reached `send_chair` (`probe-run2.log`:83-91). The actuator re-checks nothing (checked: no "private" in `third_place_call_librarian_exec`'s body, node scan → `false`). So the Third Place could deliver a pointer into private/ to the librarian. The private file's contents never travel, and nothing reaches the board (0 marker rows). The same predicate guards graph.rs:458, graph_gates.rs:240-288, graph_register.rs:85 and :208, and main.rs:18568, so the same shapes would pass those too (inferred, from the shared call; not driven). Suggested shape for whoever owns it: normalise the path (collapse repeated separators, drop `.` segments) before the substring test. Add a row for each of the two shapes.
+1. **(Predates this lap and is outside this packet's question; not a board leak. For the chair or the next pass.) Guard 3, "nothing in private/ travels", can be stepped around.** `points_into_private` (mcp.rs:28-31) matches two fixed substrings (the private folder under the Consonance root, and its Third Place subfolder, each joined by one `/`) after turning `\` into `/`. It misses `<private>/x.md` written with backslashes and either a doubled separator or a `.` segment before the folder name. The literal inputs are in `probes.rs` in this hand-back's evidence folder. A backslash path is not a pointer to `pointers_in` (mcp.rs:3456 needs a `/`), so the digest gate delivers it with a "names no file" mark. Driven: both rings passed every mcp gate and reached `send_chair` (`probe-run2.log`:83-91). The actuator re-checks nothing (checked: no "private" in `third_place_call_librarian_exec`'s body, node scan → `false`). So the Third Place could deliver a pointer into private/ to the librarian. The private file's contents never travel, and nothing reaches the board (0 marker rows). The same predicate guards graph.rs:458, graph_gates.rs:240-288, graph_register.rs:85 and :208, and main.rs:18568, so the same shapes would pass those too (inferred, from the shared call; not driven). Suggested shape for whoever owns it: normalise the path (collapse repeated separators, drop `.` segments) before the substring test. Add a row for each of the two shapes.
 2. **(Nit, predates this lap.) `THIRD_PLACE_DIGEST_NOTED` says "its pointer's digest was computed at ring" when no pointer was found.** checked: the no-pointer and backslash probes post it (`probe-run2.log`:85, :103), but the gate's real audit there is "no pointer to hash" (mcp.rs:3621-3624). It is a fixed line, so it leaks nothing, but it tells a board reader something false. A neutral wording ("the digest gate noted its ring") would be true for every Deliver.
 
 ## Corrections (mine)
