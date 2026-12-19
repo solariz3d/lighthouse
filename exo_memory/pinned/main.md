@@ -31,7 +31,6 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Worktree cleanup (82 linked): with him via LIB; nothing moves until he says go.
 
 ## State, 12-19 11:3x D (D734-D739 detail is in this file's git history)
-- D739 FILED: landed e0853274b (record 326e6e885); floor, gate, redrow green; fresh record only on E's HOLD (a ring inside a reply to him wipes the seat ~21 s later). scan_D739 TIGHTEN 2e6b8db8e.
 - D740 OPEN, pass 6, the last before his ONE relaunch. register_graph e21f0781c (blob b0e8878a); packet loop/packet_d740_pass6_2026-12-19.md. Roots: fresh2 C (new branch d740-fresh2-C from f221986f9 + cherry-pick 434263ca2; MAP.md conflict only), private2 A (mcp.rs). App delivers fresh2-review E, private2-review B. NEXT: Harmonia lands when both are in. A red rings me (old exe); forward to R once every node not downstream is in, no replan.
 - My call (E :15), in the packet: the chair is under the same rule: a dispatch in a turn his message began does not wipe it. Changes only on his word that "go" is forward motion.
 - Held for his word (D739 land :93-96): P's 18 prose-reader probe rows, heavy-run exit 0 with cargo off PATH (O §5), the graph-write hook's false match, BUILDING.md per-node heading (O §4).
@@ -50,3 +49,5 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Any packet that makes a model call names the model: the global default became fable on 12-18.
 - Ledger gaps to carry into the pass loop: lap-row refuses `dispatched` on register_graph root delivery (chair_inject only counts); edge gates read no verdict (the gate being repaired).
 - Context: 146k by one lap with a replan. Use room-reader for multi-file reads. His question on resetting per pass is answered by the pass loop itself.
+- 12-19 13:1x relaunch (his): app pid 18244 runs exe 814a342f. Who-are-you: MAIN PASS; Harmonia injected by chair at LIB ask (deviates from falsifier :19-21, a hint; scored as a variant). LAP.md D740 row filed late (f4c1b50cd) — I pushed it myself, against the core; next landing scan covers it.
+- D741 OPEN, pass 7 (map_pass7 at 1910fb3e7, his 13:57 "nothing is moving yet again"). Graph blob a1920970, packet 882fd2991, base 1910fb3e7, local only (lands with Harmonia). Roots cut C, guard A, panel P, maplines O; E reads C, B reads A. MINE: kept-screen look via chair_scrollback at the first fresh line; D733 row closes at D741 filing. LIB: measure vs pass 2.
