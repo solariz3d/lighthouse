@@ -5634,9 +5634,13 @@ mod harmonia_mount_tests {
     }
 }
 
-// RED ROW (pane C, D476 part 2 review; no fix). A Third Place ring the digest gate refuses (a pointer that is not repo-relative, or no
-// file at that path) is posted to the shared board WITH its text: the Refuse arm of call_librarian builds refused_digest_row(&who, &text)
-// for every seat, the Third Place's included, so up to REFUSED_ATTEMPT_MAX_CHARS of its words reach the board its audit row keeps them off.
+// RED ROW (pane C, D476 part 2 review). A Third Place ring the digest gate refuses (a pointer that is not repo-relative, or no
+// file at that path) was posted to the shared board WITH its text: the Refuse arm of call_librarian built refused_digest_row(&who, &text)
+// for every seat. D476's return gave the arm its Third Place branch (one fixed line, then return).
+// D739 (A): the row stood red from 1b0da2db1 on, at its first CONTROL, not at the leak. Its stub git answered Err, and since the gate
+// hashes the committed blob first, a git that cannot run is CommittedBlob::Unknown, which delivers with a mark by design. The stub now
+// answers as a fetched origin with the path in no ref, so the gate reaches the working-file check and refuses, as the control says.
+// The two rows after it drive the verb itself and read the board.
 #[cfg(test)]
 mod d476_review_c_tests {
     use super::*;
@@ -5646,7 +5650,14 @@ mod d476_review_c_tests {
         let dir = std::env::temp_dir().join("d476-review-c-no-such-entry");
         let _ = std::fs::create_dir_all(&dir);
         let ring = "what the sitting ended on is written at third_place/2026-10-26.md";
-        let mut git = |_a: &[&str]| -> Result<GitOut, String> { Err("not reached".to_string()) };
+        // origin fetched, the path in no ref: the gate trusts the working file, and there is none
+        let mut git = |a: &[&str]| -> Result<GitOut, String> {
+            match a.first().copied() {
+                Some("fetch") => Ok(GitOut { code: 0, stdout: String::new() }),
+                Some("rev-parse") => Ok(GitOut { code: 1, stdout: String::new() }),
+                _ => Err("not reached".to_string()),
+            }
+        };
         assert!(matches!(digest_gate(ring, Some(&dir), &mut git), DigestVerdict::Refuse(_)), "control: the gate refuses a pointer with no file at the checkout root");
         assert!(refused_digest_row(THIRD_PLACE_MOUNT, ring).contains("what the sitting ended on"), "control: the row the arm builds carries the text");
         let src = std::fs::read_to_string("src/mcp.rs").expect("read own source").replace("\r\n", "\n");
@@ -5655,6 +5666,46 @@ mod d476_review_c_tests {
         let arm = &arm[..arm.find("return Ok(").expect("the arm returns")];
         assert!(!arm.contains("refused_digest_row(&who, &text)") || arm.contains("third_place"),
             "the digest refusal posts the Third Place's words to the shared board: the arm has no Third Place branch");
+    }
+
+    fn server(identity: Option<&str>) -> ConsonanceMcp {
+        let (p, _) = tokio::sync::mpsc::unbounded_channel();
+        let (c, _) = tokio::sync::mpsc::unbounded_channel();
+        ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), identity.map(|s| s.to_string()),
+            Arc::new(std::sync::atomic::AtomicBool::new(false)))
+    }
+    fn rt() -> tokio::runtime::Runtime {
+        tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap()
+    }
+    fn reply_and_board(s: &ConsonanceMcp, r: CallToolResult) -> (String, Vec<String>) {
+        let reply = r.content.iter().filter_map(|c| c.as_text().map(|t| t.text.clone())).collect::<Vec<_>>().join("\n");
+        (reply, s.board.lock().unwrap().iter().map(|e| e.text.clone()).collect())
+    }
+
+    /// Driven through the verb: a pointer that is not repo-relative is refused before git runs, so this is the arm on any machine.
+    #[test]
+    fn a_third_place_ring_refused_by_the_digest_gate_leaves_one_fixed_line_and_none_of_its_words() {
+        let _room = BoardRoom::take();
+        let s = server(Some(THIRD_PLACE_MOUNT));
+        let text = "the sitting closed on the lantern question, kept at /elsewhere/lantern/2026-12-19.md".to_string();
+        let (reply, board) = reply_and_board(&s, rt().block_on(s.call_librarian(Parameters(CallLibrarianArgs { text }))).unwrap());
+        assert!(reply.starts_with("refused: THE RING COULD NOT COMPUTE THE DIGEST") && reply.contains(THIRD_PLACE_NOT_ECHOED), "{reply}");
+        assert_eq!(board.iter().filter(|t| t.as_str() == THIRD_PLACE_DIGEST_REFUSED).count(), 1, "one fixed row: {board:?}");
+        assert!(!board.iter().any(|t| t.contains("lantern") || t.contains("/elsewhere/")), "the ring's words reached the board: {board:?}");
+    }
+
+    /// Another seat's refusal is unchanged: its attempt is kept on the board with its pointer and words (D077), and audited.
+    #[test]
+    fn another_seats_ring_refused_by_the_digest_gate_is_still_kept_with_its_pointer() {
+        let _room = BoardRoom::take();
+        let s = server(Some(HARMONIA_MOUNT));
+        let text = "the landing of the harbour lap, kept at /elsewhere/harbour/2026-12-19.md".to_string();
+        let (reply, board) = reply_and_board(&s, rt().block_on(s.call_librarian(Parameters(CallLibrarianArgs { text }))).unwrap());
+        assert!(reply.starts_with("refused: THE RING COULD NOT COMPUTE THE DIGEST") && !reply.contains(THIRD_PLACE_NOT_ECHOED), "{reply}");
+        assert!(board.iter().any(|t| t.starts_with("call_librarian REFUSED (digest)") && t.contains(&format!("mount {HARMONIA_MOUNT}"))
+            && t.contains("the landing of the harbour lap") && t.contains("/elsewhere/harbour/2026-12-19.md")), "the attempt is kept: {board:?}");
+        assert!(board.iter().any(|t| t.starts_with(&format!("call_librarian from {HARMONIA_MOUNT} REFUSED BY THE DIGEST GATE"))), "audited: {board:?}");
+        assert!(!board.iter().any(|t| t == THIRD_PLACE_DIGEST_REFUSED), "not the Third Place's line: {board:?}");
     }
 }
 

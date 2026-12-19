@@ -1,0 +1,8 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+M1 the Third Place branch falls through (no return): CAUGHT (exit 101) test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 1898 filtered out; finished in 0.01s by a_third_place_ring_refused_by_the_digest_gate_leaves_one_fixed_line_and_none_of_its_words
+M2 the Third Place branch never taken: CAUGHT (exit 101) test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 1898 filtered out; finished in 0.01s by a_third_place_ring_refused_by_the_digest_gate_leaves_one_fixed_line_and_none_of_its_words
+M3 the branch posts the ring (refused_digest_row) in place of the fixed line: CAUGHT (exit 101) test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 1898 filtered out; finished in 0.01s by a_third_place_ring_refused_by_the_digest_gate_leaves_one_fixed_line_and_none_of_its_words
+M4 the fixed line dropped: CAUGHT (exit 101) test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 1898 filtered out; finished in 0.01s by a_third_place_ring_refused_by_the_digest_gate_leaves_one_fixed_line_and_none_of_its_words
+M5 every seat takes the Third Place branch: CAUGHT (exit 101) test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 1898 filtered out; finished in 0.01s by another_seats_ring_refused_by_the_digest_gate_is_still_kept_with_its_pointer
+M6 another seat's attempt no longer kept on the board: CAUGHT (exit 101) test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 1898 filtered out; finished in 0.01s by another_seats_ring_refused_by_the_digest_gate_is_still_kept_with_its_pointer
+restored: byte-equal sha256 50df85c01804071f9be09306b38c4a9873c04897c9b95d6fffaab770bb611ed7

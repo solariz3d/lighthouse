@@ -1,0 +1,21 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 36s
+     Running unittests src\main.rs (C:/consonance-scratch/a-d739-target\debug\deps\consonance-99995e0d7afe289f.exe)
+
+running 1 test
+test mcp::d476_review_c_tests::a_third_place_ring_the_digest_gate_refuses_does_not_post_its_words_to_the_board ... FAILED
+
+failures:
+
+---- mcp::d476_review_c_tests::a_third_place_ring_the_digest_gate_refuses_does_not_post_its_words_to_the_board stdout ----
+
+thread 'mcp::d476_review_c_tests::a_third_place_ring_the_digest_gate_refuses_does_not_post_its_words_to_the_board' (9824) panicked at src\mcp.rs:5650:9:
+control: the gate refuses a pointer with no file at the checkout root
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    mcp::d476_review_c_tests::a_third_place_ring_the_digest_gate_refuses_does_not_post_its_words_to_the_board
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1898 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin consonance`

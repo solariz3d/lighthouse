@@ -1,0 +1,2 @@
+80:test mcp::board_room_tests::every_test_that_drives_a_verb_holds_a_board_room ... FAILED
+283:test result: FAILED. 201 passed; 1 failed; 0 ignored; 0 measured; 1699 filtered out; finished in 9.70s

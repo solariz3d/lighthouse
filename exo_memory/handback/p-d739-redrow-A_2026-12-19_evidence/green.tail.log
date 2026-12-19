@@ -1,0 +1,8 @@
+
+running 3 tests
+test mcp::d476_review_c_tests::a_third_place_ring_the_digest_gate_refuses_does_not_post_its_words_to_the_board ... ok
+test mcp::d476_review_c_tests::a_third_place_ring_refused_by_the_digest_gate_leaves_one_fixed_line_and_none_of_its_words ... ok
+test mcp::d476_review_c_tests::another_seats_ring_refused_by_the_digest_gate_is_still_kept_with_its_pointer ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 1898 filtered out; finished in 0.01s
+
