@@ -1,0 +1,38 @@
+test mcp::b_d739_probe::probe_control_another_seat_does_leak ... PROBE control-harmonia: rows 2 leaked_rows 2 leaked_files 1 | reply_head "refused: THE RING COULD NOT COMPUTE THE DIGEST — the pointer is not a repo-relative path inside the checkout: /elsewhere/zebra/2026-12-19.md"
+test mcp::b_d739_probe::probe_d740_private_ads_named_i30 ... PROBE ads-i30 reply: refused: that pointer is into private/, and nothing in private/ travels — write what can travel to a file outside it, and point at that
+PROBE ads-i30: rows 1 leaked_rows 0 leaked_files 0 | reply_head "refused: that pointer is into private/, and nothing in private/ travels — write what can travel to a file outside it, and point at that"
+PROBE ads-i30   row: chair|committee|call_librarian REFUSED — from the Third Place: a pointer into private/ (nothing in private/ travels; the text is not kept)
+test mcp::b_d739_probe::probe_d740_private_ads_stream_on_root ... PROBE ads-root reply: chair actuator channel is down
+PROBE ads-root: rows 2 leaked_rows 0 leaked_files 0 | reply_head "chair actuator channel is down"
+PROBE ads-root   row: digest-gate|committee|call_librarian from the Third Place: the digest gate noted its ring (its words are not echoed)
+PROBE ads-root   row: trailer-gate|committee|call_librarian from the Third Place: the NEXT-trailer gate noted its ring (its words are not echoed)
+test mcp::b_d739_probe::probe_d740_private_trailing_dot_root ... PROBE dot-root reply: refused: that pointer is into private/, and nothing in private/ travels — write what can travel to a file outside it, and point at that
+PROBE dot-root: rows 1 leaked_rows 0 leaked_files 0 | reply_head "refused: that pointer is into private/, and nothing in private/ travels — write what can travel to a file outside it, and point at that"
+PROBE dot-root   row: chair|committee|call_librarian REFUSED — from the Third Place: a pointer into private/ (nothing in private/ travels; the text is not kept)
+test mcp::b_d739_probe::probe_dotdot_path_refused ... PROBE dotdot: rows 1 leaked_rows 0 leaked_files 0 | reply_head "refused: THE RING COULD NOT COMPUTE THE DIGEST — the pointer is not a repo-relative path inside the checkout: ../zebra/notes/2026-12-19.md"
+PROBE dotdot   row: digest-gate|committee|call_librarian REFUSED BY THE DIGEST GATE — from the Third Place (its pointer is not echoed: the Third Place's words stay off the shared board)
+test mcp::b_d739_probe::probe_long_text_refused ... PROBE long: rows 1 leaked_rows 0 leaked_files 0 | reply_head "refused: THE RING COULD NOT COMPUTE THE DIGEST — the pointer is not a repo-relative path inside the checkout: /elsewhere/zebra/2026-12-19.md"
+PROBE long   row: digest-gate|committee|call_librarian REFUSED BY THE DIGEST GATE — from the Third Place (its pointer is not echoed: the Third Place's words stay off the shared board)
+test mcp::b_d739_probe::probe_multiline_with_trailer_and_sources_refused ... PROBE multiline: rows 1 leaked_rows 0 leaked_files 0 | reply_head "refused: THE RING COULD NOT COMPUTE THE DIGEST — the pointer is not a repo-relative path inside the checkout: /abs/zebra.md"
+PROBE multiline   row: digest-gate|committee|call_librarian REFUSED BY THE DIGEST GATE — from the Third Place (its pointer is not echoed: the Third Place's words stay off the shared board)
+test mcp::b_d739_probe::probe_no_pointer_delivered_path ... PROBE no-pointer-deliver: rows 2 leaked_rows 0 leaked_files 0 | reply_head "chair actuator channel is down"
+PROBE no-pointer-deliver   row: digest-gate|committee|call_librarian from the Third Place: the digest gate noted its ring (its words are not echoed)
+PROBE no-pointer-deliver   row: trailer-gate|committee|call_librarian from the Third Place: the NEXT-trailer gate noted its ring (its words are not echoed)
+test mcp::b_d739_probe::probe_private_backslash_dot_is_delivered_past_guard_3 ... PROBE private-bs-dot reply: refused: that pointer is into private/, and nothing in private/ travels — write what can travel to a file outside it, and point at that
+PROBE private-bs-dot: rows 1 leaked_rows 0 leaked_files 0 | reply_head "refused: that pointer is into private/, and nothing in private/ travels — write what can travel to a file outside it, and point at that"
+PROBE private-bs-dot   row: chair|committee|call_librarian REFUSED — from the Third Place: a pointer into private/ (nothing in private/ travels; the text is not kept)
+test mcp::b_d739_probe::probe_private_backslash_doubled_is_delivered_past_guard_3 ... PROBE private-bs-doubled reply: refused: that pointer is into private/, and nothing in private/ travels — write what can travel to a file outside it, and point at that
+PROBE private-bs-doubled: rows 1 leaked_rows 0 leaked_files 0 | reply_head "refused: that pointer is into private/, and nothing in private/ travels — write what can travel to a file outside it, and point at that"
+PROBE private-bs-doubled   row: chair|committee|call_librarian REFUSED — from the Third Place: a pointer into private/ (nothing in private/ travels; the text is not kept)
+test mcp::b_d739_probe::probe_private_pointer_refused ... PROBE private: rows 1 leaked_rows 0 leaked_files 0 | reply_head "refused: that pointer is into private/, and nothing in private/ travels — write what can travel to a file outside it, and point at that"
+PROBE private   row: chair|committee|call_librarian REFUSED — from the Third Place: a pointer into private/ (nothing in private/ travels; the text is not kept)
+test mcp::b_d739_probe::probe_private_pointer_with_doubled_slash ... PROBE private-doubled: rows 1 leaked_rows 0 leaked_files 0 | reply_head "refused: that pointer is into private/, and nothing in private/ travels — write what can travel to a file outside it, and point at that"
+PROBE private-doubled   row: chair|committee|call_librarian REFUSED — from the Third Place: a pointer into private/ (nothing in private/ travels; the text is not kept)
+test mcp::b_d739_probe::probe_supplied_digest_refused ... PROBE supplied-digest: rows 1 leaked_rows 0 leaked_files 0 | reply_head "refused: THE RING COULD NOT COMPUTE THE DIGEST — the pointer is not a repo-relative path inside the checkout: /abs/zebra.md"
+PROBE supplied-digest   row: digest-gate|committee|call_librarian REFUSED BY THE DIGEST GATE — from the Third Place (its pointer is not echoed: the Third Place's words stay off the shared board)
+test mcp::b_d739_probe::probe_windows_path_refused ... PROBE winpath: rows 2 leaked_rows 0 leaked_files 0 | reply_head "chair actuator channel is down"
+PROBE winpath   row: digest-gate|committee|call_librarian from the Third Place: the digest gate noted its ring (its words are not echoed)
+PROBE winpath   row: trailer-gate|committee|call_librarian from the Third Place: the NEXT-trailer gate noted its ring (its words are not echoed)
+PROBE winpath reply: chair actuator channel is down
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 1944 filtered out; finished in 0.16s
+EXIT=0

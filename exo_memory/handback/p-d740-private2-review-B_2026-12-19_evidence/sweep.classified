@@ -1,0 +1,26 @@
+{
+ "escaped or doubled separator": {
+  "board.jsonl": 194,
+  "delete-gate.jsonl": 8,
+  "push-gate.jsonl": 1,
+  "reply-slot.jsonl": 2,
+  "atoms.jsonl": 90,
+  "second-reader.jsonl": 6,
+  "sourced_ledger.jsonl": 17,
+  "sources-gate.jsonl": 15,
+  "vantage_findings.jsonl": 1,
+  "portable-paths.baseline.json": 4,
+  "dry1.json": 1,
+  "run1.json": 1,
+  "run2.json": 1,
+  "p-d696-wake-E_2026-12-05.md": 1,
+  "probe-run2.log": 1,
+  "B.md": 1
+ },
+ "other": {
+  "0c0c0c0b-0000-4000-8000-00000000115b.log": 1,
+  "12fb81f6-f4c0-4ef8-aad8-f0cdce091925.log": 3,
+  "6fe15f0a-634b-4a04-b5de-8bd96b6b5a4f.log": 19,
+  "a2122153-a37e-41a6-a86f-534267ec0565.log": 2
+ }
+}

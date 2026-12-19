@@ -1,0 +1,12 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+files 11986 old 69 new 78 | lines 8225789 old 2750 new 3119
+EXIT=0
+delete-gate.jsonl
+push-gate.jsonl
+vantage_findings.jsonl
+portable-paths.baseline.json
+dry1.json
+run1.json
+run2.json
+p-d696-wake-E_2026-12-05.md
+probe-run2.log
