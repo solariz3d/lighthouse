@@ -1,0 +1,32 @@
+{
+ "lap": "D734",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "cfbdb9fd56c2aee372a8e6173170717af9273dfc"
+ },
+ "nodes": [
+  {"id": "hook", "pane": "A", "packet": "exo_memory/loop/packet_d734_recall_2026-12-18.md",
+   "handback": "exo_memory/handback/p-d734-hook-A_2026-12-18.md",
+   "allow": ["consonance/hooks/recall.js", "consonance/hooks/recall.test.js", "consonance/src-tauri/src/MAP.md"],
+   "tests": ["consonance/hooks/recall.test.js"]},
+  {"id": "count", "pane": "B", "packet": "exo_memory/loop/packet_d734_recall_2026-12-18.md",
+   "handback": "exo_memory/handback/p-d734-count-B_2026-12-18.md",
+   "allow": ["exo_memory/loop/recall_population_2026-12-18.md"], "tests": []},
+  {"id": "prereg", "pane": "C", "packet": "exo_memory/loop/packet_d734_recall_2026-12-18.md",
+   "handback": "exo_memory/handback/p-d734-prereg-C_2026-12-18.md",
+   "allow": ["exo_memory/loop/recall_registration_2026-12-18.md"], "tests": []},
+  {"id": "control", "pane": "E", "packet": "exo_memory/loop/packet_d734_recall_2026-12-18.md",
+   "handback": "exo_memory/handback/p-d734-control-E_2026-12-18.md", "allow": [], "tests": []},
+  {"id": "measure", "pane": "O", "packet": "exo_memory/loop/packet_d734_recall_2026-12-18.md",
+   "handback": "exo_memory/handback/p-d734-measure-O_2026-12-18.md", "allow": [], "tests": []},
+  {"id": "score", "pane": "P", "packet": "exo_memory/loop/packet_d734_recall_2026-12-18.md",
+   "handback": "exo_memory/handback/p-d734-score-P_2026-12-18.md", "allow": [], "tests": []}
+ ],
+ "edges": [
+  {"from": "hook", "to": "control", "gates": ["lap", "digest", "private", "map", "scope", "tests"]},
+  {"from": "count", "to": "prereg", "gates": ["lap", "digest", "private", "map", "scope"]},
+  {"from": "control", "to": "measure", "gates": ["lap", "digest", "private", "map", "scope"]},
+  {"from": "prereg", "to": "measure", "gates": ["lap", "digest", "private", "map", "scope"]},
+  {"from": "measure", "to": "score", "gates": ["lap", "digest", "private", "map", "scope"]}
+ ],
+ "land_gates": ["lap", "digest", "private", "map", "scope"]
+}
