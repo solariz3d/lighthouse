@@ -30,10 +30,11 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - The librarian carries: E §3(b), mcp board tests write the LIVE board; E §3(a), throttle order-dependence; A's welded board lines; D's 53 JS reds of 12-14.
 - Worktree cleanup (82 linked): with him via LIB; nothing moves until he says go.
 
-## State, 12-19 01:1x D (D734/D735 detail is in this file's git history)
-- D735 FILED 01:1x (the pass loop, pass 1; landed 3c48edd62, origin 2a86bd4eb; gate A and wake C landed, red route O held on B's fallback hole, record only, branch kept). Scan: exo_memory/loop/scan_D735_2026-12-19.md (388d18d04), VERDICT: TIGHTEN.
-- NEXT, FRESH, NO RING COMING: open pass 2 of the pass loop from the scan's "## The tighter vector for pass 2" section (scan_D735 :25), on its own new lap id (lap-row --open, --map, --opened, retake, LAP.md row citing the scan, packet, graph, register). The librarian's vector: O's route plus B's marker fix, the fresh chair's wake reading the scan, the intake trim (LIBRARIAN.md's scan section cut to what a machine reads plus a pointer; the intake bar does not move). The split is mine. This is F3's real reading: the librarian rings me only if no new LAP row shows within 3 min of the fresh rows.
-- Also mine at the open: D733 and D735 show as open laps on D, STALE in handoff-check check 7. D735 is filed; D733 is parked behind the pass loop at his order: its row's status is the fresh chair's to settle, not a reason to delay pass 2.
+## State, 12-19 02:5x D (D734/D735 detail is in this file's git history)
+- D735 FILED (pass 1, landed 3c48edd62; scan_D735 TIGHTEN). F3 failed twice: this chair woke fresh 07:08Z on "not work, reply ok" keep-warm visits and answered "ok" three times with "open pass 2" in this carry; the librarian rang 08:45Z.
+- D736 OPEN (pass 2, packet loop/packet_d736_pass_loop_2026-12-19.md, graph_D736.json, base c69640fdd): red O (finish d735-red-O + B's fallback marker + mcp.rs:1252/:1590) → red-review B; wake C (MAIN's wake gets the scan pointer, and MAIN's keep-warm visit names the TIGHTEN vector as work; main.rs + sessionstart-body.js); trim E (LIBRARIAN.md under the intake bar, 435 B headroom). A, P idle. Roots O, C, E dispatched by registration. Waiting on Harmonia's landing, then the librarian's scan.
+- A keep-warm visit while a lap I own sits unopened is not a reason to say "ok": check the carry's NEXT first.
+- D733 stays open, parked at his order (map_recall_lighthouse_2026-12-18-D.md:10); its STALE line in check 7 is true.
 - Ledger: register_graph root delivery is not counted, so `dispatched` is refused after registration; post a board row instead.
 - Not built, his calls: gap 6 (where broken work lands; 12-16 rule operates) and gap 7 (the three-pass bound, the librarian's proposal).
 - Held behind the pass loop, his order: recall pass 3 (meaning-based routes, his choice), D733 (5b minus piece 5), the two merges, lap 6's owed checks. E's C:/consonance-scratch/e-d734/replay/ delete is his word.

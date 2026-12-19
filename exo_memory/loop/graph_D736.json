@@ -1,0 +1,25 @@
+{
+ "lap": "D736",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "c69640fdd939f65b0a88ae08c8b349c089782856"
+ },
+ "nodes": [
+  {"id": "red", "pane": "O", "packet": "exo_memory/loop/packet_d736_pass_loop_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d736-red-O_2026-12-19.md",
+   "allow": ["consonance/src-tauri/src/graph.rs", "consonance/src-tauri/src/mcp.rs", "consonance/tools/lap-row.js", "consonance/tools/lap-row.test.js", "consonance/src-tauri/brief/core/harmonia.md", "consonance/src-tauri/brief/BUILDING.md", "consonance/src-tauri/src/MAP.md"],
+   "tests": ["consonance/tools/lap-row.test.js"]},
+  {"id": "red-review", "pane": "B", "packet": "exo_memory/loop/packet_d736_pass_loop_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d736-red-review-B_2026-12-19.md", "allow": [], "tests": []},
+  {"id": "wake", "pane": "C", "packet": "exo_memory/loop/packet_d736_pass_loop_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d736-wake-C_2026-12-19.md",
+   "allow": ["consonance/hooks/sessionstart-body.js", "consonance/hooks/sessionstart-body.test.js", "consonance/src-tauri/src/main.rs"],
+   "tests": ["consonance/hooks/sessionstart-body.test.js"]},
+  {"id": "trim", "pane": "E", "packet": "exo_memory/loop/packet_d736_pass_loop_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d736-trim-E_2026-12-19.md",
+   "allow": ["consonance/src-tauri/brief/LIBRARIAN.md"], "tests": []}
+ ],
+ "edges": [
+  {"from": "red", "to": "red-review", "gates": ["lap", "digest", "private", "map", "scope", "tests"]}
+ ],
+ "land_gates": ["lap", "digest", "private", "map", "scope"]
+}
