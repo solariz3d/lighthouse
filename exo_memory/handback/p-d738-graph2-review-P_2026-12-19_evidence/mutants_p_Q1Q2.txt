@@ -1,0 +1,2 @@
+Q1 base change unchecked [graph::tests #1]: test result: FAILED. 123 passed; 1 failed; 0 ignored; 0 measured; 1775 filtered out; finished in 2.42s | failed by O's or older rows: none | by P's probes: graph::tests::p_an_extension_that_changes_base_is_refused
+Q2 land_gates change unchecked [graph::tests #1]: test result: FAILED. 123 passed; 1 failed; 0 ignored; 0 measured; 1775 filtered out; finished in 2.56s | failed by O's or older rows: none | by P's probes: graph::tests::p_an_extension_that_adds_land_gates_other_than_the_default_is_refused
