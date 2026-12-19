@@ -131,3 +131,39 @@ test('row 6: a digest light cannot read is left as it is (nothing is hidden by a
   }
   const noDir = fresh({ config: LIGHT, digests: false }); assert.doesNotThrow(() => ctxOf(run(noDir, 'startup', LIB)), 'no digests dir at all');
 });
+
+// ---- D737: the librarian's dreams line is the count, the newest three and the folders; every other seat keeps every path ----------------
+const MAIN = CWDS[2];
+/** A fixture with dream files [inst, name, minutes before FIXED] and a stop by an earlier session at 13:00 for LIB and MAIN (the dark began then). */
+function dreamy(dreams) {
+  const stops = [LIB, MAIN].map((cwd) => JSON.stringify({ type: 'session_stop', timestamp: '2026-10-09T13:00:00.000Z', cwd, session_id: 'earlier' })).join('\n') + '\n';
+  const e = fresh({ extra: { 'event_log.jsonl': stops } }), inst = path.join(e.root, 'instances');
+  for (const [i, name, minsAgo] of dreams) { const f = path.join(inst, i, 'dreams', name); mk(f, 'a dream\n'); const t = new Date(FIXED - minsAgo * 60e3); fs.utimesSync(f, t, t); }
+  return { e, inst };
+}
+const DREAMS = [['main', '2026-10-09_1400.md', 180], ['main', '2026-10-09_1500.md', 120], ['third-place', '2026-10-09_1430.md', 150], ['third-place', '2026-10-09_1630.md', 30], ['librarian', '2026-10-09_1600.md', 60],
+  ['main', 'before-the-dark.md', 300]];   // 12:00Z: older than the 13:00 stop, so not a knock
+const dreamLine = (ctx) => ctx.split('\n').filter((l) => /dreams? landed/.test(l));
+
+test('row 7 (D737): the librarian\'s wake names the dream count, the newest three by time and each folder with its count, not every path', () => {
+  const { e, inst } = dreamy(DREAMS), lines = dreamLine(ctxOf(run(e, 'startup', LIB)));
+  assert.strictEqual(lines.length, 1, JSON.stringify(lines));
+  assert.strictEqual(lines[0], `- 5 dreams landed; newest: third-place/dreams/2026-10-09_1630.md, librarian/dreams/2026-10-09_1600.md, main/dreams/2026-10-09_1500.md; ` +
+    `in ${inst}, librarian/dreams/ 1, main/dreams/ 2, third-place/dreams/ 2 — pending, unjudged, yours to read or let go`);
+  assert.doesNotMatch(lines[0], /_1400|_1430|before-the-dark/, 'the older two and the one before the dark are not named');
+});
+
+test('row 8 (D737): every other seat keeps the full list, in name order, exactly as before', () => {
+  const { e } = dreamy(DREAMS), lines = dreamLine(ctxOf(run(e, 'startup', MAIN)));
+  assert.deepStrictEqual(lines, ['- 5 dreams landed: librarian/dreams/2026-10-09_1600.md, main/dreams/2026-10-09_1400.md, main/dreams/2026-10-09_1500.md, ' +
+    'third-place/dreams/2026-10-09_1430.md, third-place/dreams/2026-10-09_1630.md — pending, unjudged, yours to read or let go']);
+  const one = dreamLine(ctxOf(run(dreamy([['main', 'x.md', 10]]).e, 'startup', MAIN)));
+  assert.deepStrictEqual(one, ['- 1 dream landed: main/dreams/x.md — pending, unjudged, yours to read or let go']);
+});
+
+test('row 9 (D737): one dream reads "1 dream", fewer than three are all named, and no dream in the dark gives no line', () => {
+  const { e, inst } = dreamy([['librarian', 'only.md', 10]]);
+  assert.deepStrictEqual(dreamLine(ctxOf(run(e, 'startup', LIB))), [`- 1 dream landed; newest: librarian/dreams/only.md; in ${inst}, librarian/dreams/ 1 — pending, unjudged, yours to read or let go`]);
+  const none = ctxOf(run(dreamy([['main', 'before-the-dark.md', 300]]).e, 'startup', LIB));
+  assert.doesNotMatch(none, /dream/i, 'no dream since the dark: no line at all');
+});
