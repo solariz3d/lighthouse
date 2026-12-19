@@ -253,3 +253,95 @@ test('the branch check costs at most three git processes however many origin bra
   assert.ok(find(lines, 'branches', 'OK', '1 parked branch(es)'), JSON.stringify(lines));
   assert.strictEqual(lines.filter((l) => /landed-/.test(l.text)).length, 0, JSON.stringify(lines));
 });
+
+// ---- 7. lap: the newest scan file (D735, the pass loop's gap 4) ----------------------------------------------------------------------
+// After a close with nothing open, check 7 names the newest exo_memory/loop/scan_<lap>_<date>.md, read from the local HEAD as well as
+// origin/main, so a fresh chair opens the next pass from it with no ring.
+function ledgerRow(work, id, status, sha) {
+  write(work, 'exo_memory/loop/LAP.md', ['# LAP — fixture', '', '| id | machine | chunk | opened | status | sha |', '|---|---|---|---|---|---|',
+    `| ${id} | D | the pass | 2026-12-19 00:1x D | ${status} | ${sha || '-'} |`].join('\n') + '\n');
+}
+function scan(verdictLine, { vector = '## The tighter vector for pass 2' } = {}) {
+  return ['# Scan D734: the landing against his inquiry', '', verdictLine, '', '## His inquiry, verbatim', '"the words"', '', vector, '- match by meaning', ''].join('\n');
+}
+const lapLines = (work) => hc.checkLap(work, 'D');
+
+test('scan: a closed lap and a TIGHTEN scan committed only to local HEAD read OWED with its path, verdict and tighter vector', () => {
+  const work = room();
+  ledgerRow(work, 'D734', 'landed', sh(work, ['rev-parse', 'HEAD']));
+  write(work, 'exo_memory/loop/scan_D734_2026-12-19.md', scan('VERDICT: TIGHTEN'));
+  commit(work, 'scan, not pushed', T0 + 60e3);
+  const lines = lapLines(work);
+  const owed = find(lines, 'lap', 'OWED', 'exo_memory/loop/scan_D734_2026-12-19.md');
+  assert.ok(owed, JSON.stringify(lines));
+  assert.match(owed.text, /VERDICT: TIGHTEN/);
+  assert.match(owed.text, /The tighter vector for pass 2/);
+  assert.match(owed.text, /not on origin\/main/);
+});
+
+test('scan: a closed lap and a MATCH scan on origin/main read OK, with nothing OWED or STALE', () => {
+  const work = room();
+  ledgerRow(work, 'D734', 'landed', sh(work, ['rev-parse', 'HEAD']));
+  write(work, 'exo_memory/loop/scan_D734_2026-12-19.md', scan('VERDICT: MATCH', { vector: '## Nothing missed' }));
+  commit(work, 'scan', T0 + 60e3);
+  sh(work, ['push', '-q', 'origin', 'main']);
+  const lines = lapLines(work);
+  assert.ok(find(lines, 'lap', 'OK', 'exo_memory/loop/scan_D734_2026-12-19.md: VERDICT: MATCH'), JSON.stringify(lines));
+  assert.ok(!lines.some((l) => l.state !== 'OK'), JSON.stringify(lines));
+});
+
+test('GUARD scan: no scan file (a file merely named *scan*.js beside it) adds no line, so a closed lap reads one OK line', () => {
+  const work = room();
+  ledgerRow(work, 'D734', 'landed', sh(work, ['rev-parse', 'HEAD']));
+  write(work, 'exo_memory/loop/boot_usage_scan.js', '// not a scan file\n');
+  write(work, 'exo_memory/loop/scan_D734.md', 'VERDICT: TIGHTEN\n');   // no date in the name: not the pattern
+  commit(work, 'no scan', T0 + 60e3);
+  const lines = lapLines(work);
+  assert.strictEqual(lines.length, 1, JSON.stringify(lines));
+  assert.strictEqual(lines[0].state, 'OK');
+});
+
+test('scan: a malformed VERDICT line on line 3 reads STALE naming the file and what line 3 says, never silently', () => {
+  for (const bad of ['VERDICT: MATCHES', 'verdict: match', 'VERDICT: TIGHTEN or MATCH', '']) {
+    const work = room();
+    ledgerRow(work, 'D734', 'landed', sh(work, ['rev-parse', 'HEAD']));
+    write(work, 'exo_memory/loop/scan_D734_2026-12-19.md', scan(bad));
+    commit(work, 'scan', T0 + 60e3);
+    const lines = lapLines(work);
+    const stale = find(lines, 'lap', 'STALE', 'exo_memory/loop/scan_D734_2026-12-19.md');
+    assert.ok(stale, `${JSON.stringify(bad)}: ${JSON.stringify(lines)}`);
+    assert.ok(stale.text.includes('line 3') && stale.text.includes(JSON.stringify(bad)), stale.text);
+  }
+});
+
+test('scan: a TIGHTEN scan with no heading naming its tighter vector reads STALE', () => {
+  const work = room();
+  ledgerRow(work, 'D734', 'landed', sh(work, ['rev-parse', 'HEAD']));
+  write(work, 'exo_memory/loop/scan_D734_2026-12-19.md', scan('VERDICT: TIGHTEN', { vector: '## What next' }));
+  commit(work, 'scan', T0 + 60e3);
+  assert.ok(find(lapLines(work), 'lap', 'STALE', 'tighter vector'), JSON.stringify(lapLines(work)));
+});
+
+test('scan: the newest is picked by the date in its name, then the lap number, across origin/main and local HEAD', () => {
+  const work = room();
+  ledgerRow(work, 'D736', 'landed', sh(work, ['rev-parse', 'HEAD']));
+  write(work, 'exo_memory/loop/scan_D734_2026-12-19.md', scan('VERDICT: TIGHTEN'));
+  write(work, 'exo_memory/loop/scan_D9_2026-12-18.md', scan('VERDICT: TIGHTEN'));
+  commit(work, 'older scans', T0 + 60e3);
+  sh(work, ['push', '-q', 'origin', 'main']);
+  write(work, 'exo_memory/loop/scan_D736_2026-12-19.md', scan('VERDICT: MATCH'));
+  commit(work, 'newest scan, local', T0 + 120e3);
+  const lines = lapLines(work);
+  assert.ok(find(lines, 'lap', 'OK', 'scan_D736_2026-12-19.md: VERDICT: MATCH'), JSON.stringify(lines));
+  assert.ok(!lines.some((l) => /scan_D734|scan_D9_/.test(l.text)), JSON.stringify(lines));
+});
+
+test('scan: with a lap open, a TIGHTEN scan is shown OK, since the pass it asks for is under way', () => {
+  const work = room();
+  ledgerRow(work, 'D735', 'open');
+  write(work, 'exo_memory/loop/scan_D734_2026-12-19.md', scan('VERDICT: TIGHTEN'));
+  commit(work, 'scan', T0 + 60e3);
+  const lines = lapLines(work);
+  assert.ok(find(lines, 'lap', 'OWED', 'D735'), JSON.stringify(lines));
+  assert.ok(find(lines, 'lap', 'OK', 'scan_D734_2026-12-19.md: VERDICT: TIGHTEN'), JSON.stringify(lines));
+});

@@ -32,6 +32,8 @@
 // 7 lap        the open lap on this machine, by lap-open.js from exo_memory/loop/LAP.md (L306): OWED while one is open, with its id, chunk
 //              and date, and one OWED per `parallel` lap; OK when none is; STALE when more than one is open on this machine, since only one
 //              may be (his rule, 12-06 02:52; per machine, ruled 05:0x). The machine is machineTag(), the one the head line names.
+//              Then the newest exo_memory/loop/scan_<lap>_<date>.md at local HEAD or origin/main (D735): TIGHTEN with no lap open is
+//              OWED with its tighter vector's heading, the next pass's pointer; MATCH, or a lap open, is OK; a malformed line 3 is STALE.
 // 6 releases   each private release the two newest handoffs name (`<tag>` on <repo>), its named assets and its "(N assets" count, by gh release view.
 //
 // LIMITS. It does not fetch: origin/main is as of the last fetch, and the header says how old that is. A branch landed by fast-forward keeps
@@ -250,13 +252,14 @@ function checkOwed(repo) {
 
 // ---- 7. lap ----------------------------------------------------------------------------------------------------------------------
 // The laps on the machine this check names (one lap open at a time per machine, ruled 05:0x on 12-06): the open lap, each `parallel` lap
-// beside it, and STALE when two rows read open at once on this machine.
+// beside it, and STALE when two rows read open at once on this machine. Then the newest scan file (checkScan).
 function checkLap(repo, machine) {
   const reader = require('./lap-open.js');
   const laps = reader.openLaps(repo, machine);
   const parallel = reader.openSet(repo, machine).filter((l) => l.status === 'parallel');
   const faults = reader.ledgerFaults(repo, machine);
-  if (!laps.length && !parallel.length && !faults.length) return [L('OK', 'lap', `no lap open on ${machine || 'any machine'} (exo_memory/loop/LAP.md)`)];
+  const scanLines = checkScan(repo, laps.length + parallel.length > 0);
+  if (!laps.length && !parallel.length && !faults.length) return [L('OK', 'lap', `no lap open on ${machine || 'any machine'} (exo_memory/loop/LAP.md)`), ...scanLines];
   const out = [];
   // F10: a status the ledger does not define opens nothing, so without this line a typo would make its lap vanish from here unseen
   for (const f of faults) out.push(L('STALE', 'lap', `${f.id}'s status "${f.word}" is not open, parallel, landed or dropped; it opens nothing and the gates refuse while it stands: fix its row in exo_memory/loop/LAP.md`));
@@ -264,7 +267,47 @@ function checkLap(repo, machine) {
   if (newest) out.push(L('OWED', 'lap', `${newest.id} ${newest.chunk} open since ${newest.opened}`));
   for (const p of parallel) out.push(L('OWED', 'lap', `${p.id} ${p.chunk} parallel since ${p.opened}`));
   if (laps.length > 1) out.push(L('STALE', 'lap', `${laps.length} laps open at once on ${machine || 'any machine'} (${laps.map((l) => l.id).join(', ')}); the gates read the newer, ${newest.id}; land or drop the rest in exo_memory/loop/LAP.md`));
-  return out;
+  return [...out, ...scanLines];
+}
+
+// The pass loop's next-pass pointer (D735, gap 4 of loop/map_pass_loop_2026-12-18-D.md): the newest exo_memory/loop/scan_<lap>_<date>.md,
+// newest by the date in its name, then the lap's number. Read from the local HEAD AND origin/main, since a scan is committed before the lap's
+// `filed` row and may not be pushed yet. Line 3 must be `VERDICT: MATCH` or `VERDICT: TIGHTEN` (brief/LIBRARIAN.md, "The scan file"); on
+// TIGHTEN the line carries the heading naming the tighter vector. TIGHTEN with no lap open is OWED: a fresh chair opens the next pass from it.
+// With a lap open, or on MATCH, the line is OK. A malformed line 3, or a TIGHTEN with no tighter-vector heading, is STALE. No scan, no line.
+const SCAN = /^exo_memory\/loop\/scan_([^_/]+)_(\d{4}-\d{2}-\d{2})\.md$/;
+const VERDICT = /^VERDICT: (MATCH|TIGHTEN)$/;
+function scansAt(repo, ref) {
+  const m = new Map();
+  for (const row of (git(repo, ['ls-tree', ref, 'exo_memory/loop/']) || '').split(/\r?\n/)) {
+    const t = /^\d+ blob ([0-9a-f]+)\t(.+)$/.exec(row);
+    if (t && SCAN.test(t[2])) m.set(t[2], t[1]);
+  }
+  return m;
+}
+function checkScan(repo, lapOpen) {
+  const local = scansAt(repo, 'HEAD'), origin = scansAt(repo, ORIGIN);
+  const key = (p) => { const [, lap, date] = SCAN.exec(p); return [date, Number((/\d+/.exec(lap) || [])[0] || 0), p]; };
+  const newer = (a, b) => { const x = key(a), y = key(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i] ? a : b; return a; };
+  const all = [...new Set([...local.keys(), ...origin.keys()])];
+  if (!all.length) return [];
+  const p = all.reduce(newer);
+  const ref = local.has(p) ? 'HEAD' : ORIGIN, refName = local.has(p) ? 'HEAD' : 'origin/main';
+  const where = !origin.has(p) ? ' (local HEAD, not on origin/main)' : !local.has(p) ? ' (origin/main, not on local HEAD)'
+    : local.get(p) !== origin.get(p) ? ' (local HEAD; differs from origin/main)' : '';
+  const text = git(repo, ['show', `${ref}:${p}`]);
+  if (text === null || text === undefined) return [L('STALE', 'lap', `${p}${where}: not readable at ${refName}`)];
+  const lines = text.replace(/\r\n/g, '\n').split('\n');
+  const third = lines[2] === undefined ? '' : lines[2];
+  const v = VERDICT.exec(third.trim());
+  if (!v) return [L('STALE', 'lap', `${p}${where}: line 3 is not "VERDICT: MATCH" or "VERDICT: TIGHTEN"; it reads ${JSON.stringify(third)}: fix the scan file`)];
+  const read = `read it with git show ${refName}:${p}`;
+  if (v[1] === 'MATCH') return [L('OK', 'lap', `${p}: VERDICT: MATCH${where}; the all-clear is his`)];
+  const vector = lines.find((l) => /^#{1,6}\s+.*\btighter vector\b/i.test(l));
+  if (!vector) return [L('STALE', 'lap', `${p}${where}: VERDICT: TIGHTEN with no heading naming the tighter vector: fix the scan file`)];
+  const head = vector.replace(/^#+\s+/, '').trim();
+  if (lapOpen) return [L('OK', 'lap', `${p}: VERDICT: TIGHTEN · "${short(head, 90)}"${where}; a lap is open`)];
+  return [L('OWED', 'lap', `next pass owed: ${p}: VERDICT: TIGHTEN · "${short(head, 90)}"${where}; open the next pass from it (${read})`)];
 }
 
 // ---- 6. releases ------------------------------------------------------------------------------------------------------------------
