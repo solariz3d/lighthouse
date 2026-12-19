@@ -218,6 +218,73 @@ function mapLine(repo, payload) {
   return { text: `[map] ${rel}, your last line (line ${i + 1}):\n${shown}`, who };
 }
 
+// D736 wake: the chair's next-pass pointer. After a lap is filed, the newest exo_memory/loop/scan_<lap>_<date>.md of a lap on THIS machine,
+// read from local HEAD or origin/main (a scan is committed before the lap's `filed` row and may not be pushed yet). It is OWED when line 3 is
+// `VERDICT: TIGHTEN` and no lap on this machine is open SINCE it: no open row (lap-open.js's rule, a landed row off origin/main included) at
+// or below the scanned lap's row in LAP.md. A lap parked open above it does not count (12-19: D733, parked since 12-16, made check 7 read
+// "a lap is open" while the chair was owed pass 2). MATCH or a lap open since is `none`; anything unreadable is `not-read`, with why.
+// One reader for the chair's wake (below) and for main.rs's keep-warm visit (`--next-pass-json`), so the two cannot disagree.
+// The scan path, line-3 and heading patterns are handoff-check.js checkScan's (D735), text for text.
+const SCAN_PATH = /^exo_memory\/loop\/scan_([^_/]+)_(\d{4}-\d{2}-\d{2})\.md$/;
+const SCAN_VERDICT = /^VERDICT: (MATCH|TIGHTEN)$/;
+const SCAN_VECTOR = /^#{1,6}\s+.*\btighter vector\b/i;
+function scansAt(repo, ref) {
+  const m = new Map();
+  for (const row of (git(repo, ['ls-tree', ref, 'exo_memory/loop/']) || '').split(/\r?\n/)) {
+    const t = /^\d+ blob ([0-9a-f]+)\t(.+)$/.exec(row);
+    if (t && SCAN_PATH.test(t[2])) m.set(t[2], t[1]);
+  }
+  return m;
+}
+/** { state: 'owed'|'none'|'not-read', why, machine, and when read: scan, ref, verdict, lap, line, heading }. Never throws. */
+function nextPass(repo, machine) {
+  const out = (state, why, more = {}) => ({ state, why, machine, ...more });
+  try {
+    if (!repo) return out('not-read', 'the room is not readable');
+    let lapOpen;
+    try { lapOpen = require(path.join(repo, 'consonance', 'tools', 'lap-open.js')); } catch (e) { return out('not-read', `consonance/tools/lap-open.js did not load (${String(e.code || e.message).slice(0, 80)})`); }
+    let ledger;
+    try { ledger = fs.readFileSync(path.join(repo, lapOpen.LAP_PATH), 'utf8'); } catch (e) { return out('not-read', `${lapOpen.LAP_PATH}: ${e.code || e.message}`); }
+    const rows = lapOpen.parseLaps(ledger);
+    const at = (id) => rows.findIndex((r) => r.id.toLowerCase() === String(id).toLowerCase());
+    const want = String(machine || '').trim().toLowerCase();
+    const mine = (r) => !want || !r.machine || r.machine.toLowerCase() === want;   // lap-open.js onMachine, text for text
+    const local = scansAt(repo, 'HEAD'), origin = scansAt(repo, 'refs/remotes/origin/main');
+    const all = [...new Set([...local.keys(), ...origin.keys()])];
+    if (!all.length) return out('not-read', 'no scan file (exo_memory/loop/scan_<lap>_<date>.md) at local HEAD or origin/main');
+    // this machine's scans, and any whose lap the ledger does not hold (said loud below, never guessed onto a machine)
+    const ours = all.filter((p) => { const i = at(SCAN_PATH.exec(p)[1]); return i < 0 || mine(rows[i]); });
+    if (!ours.length) return out('not-read', `no scan file of a lap on ${machine || 'this machine'} (${all.length} of other machines)`);
+    const key = (p) => { const [, lap, date] = SCAN_PATH.exec(p); return [date, Number((/\d+/.exec(lap) || [])[0] || 0), p]; };
+    const p = ours.reduce((a, b) => { const x = key(a), y = key(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i] ? a : b; return a; });
+    const lap = SCAN_PATH.exec(p)[1];
+    const ref = local.has(p) ? 'HEAD' : 'origin/main';
+    const text = git(repo, ['show', `${local.has(p) ? 'HEAD' : 'refs/remotes/origin/main'}:${p}`]);
+    if (text === null) return out('not-read', `${p}: not readable at ${ref}`, { scan: p, ref, lap });
+    const lines = text.replace(/\r\n/g, '\n').split('\n');
+    const v = SCAN_VERDICT.exec((lines[2] || '').trim());
+    if (!v) return out('not-read', `${p}: line 3 is not "VERDICT: MATCH" or "VERDICT: TIGHTEN"; it reads ${JSON.stringify((lines[2] || '').slice(0, 80))}`, { scan: p, ref, lap });
+    if (v[1] === 'MATCH') return out('none', `${p} says VERDICT: MATCH; the all-clear is his`, { scan: p, ref, lap, verdict: 'MATCH' });
+    const vi = lines.findIndex((l) => SCAN_VECTOR.test(l));
+    if (vi < 0) return out('not-read', `${p}: VERDICT: TIGHTEN with no heading naming the tighter vector`, { scan: p, ref, lap, verdict: 'TIGHTEN' });
+    const found = { scan: p, ref, lap, verdict: 'TIGHTEN', line: vi + 1, heading: lines[vi].replace(/^#+\s+/, '').trim() };
+    const si = at(lap);
+    if (si < 0) return out('not-read', `${p}: its lap ${lap} is not in ${lapOpen.LAP_PATH}, so "open since it" cannot be read`, found);
+    const since = lapOpen.openLaps(repo, machine).filter((r) => at(r.id) >= si);
+    if (since.length) return out('none', `a lap is open on ${machine || 'this machine'} since ${lap}: ${since.map((r) => r.id).join(', ')}`, found);
+    return out('owed', `${p} says VERDICT: TIGHTEN and no lap on ${machine || 'this machine'} is open since ${lap}`, found);
+  } catch (e) { return out('not-read', `the reader failed: ${String(e && e.message || e).slice(0, 120)}`); }
+}
+/** The chair's wake line: the pointer when owed, one loud line when not readable, nothing on `none` (the packet's "neither"). */
+function nextPassLine(np) {
+  if (np.state === 'owed') {
+    const head = np.heading.length > 120 ? `${np.heading.slice(0, 120)}…` : np.heading;
+    return `[next pass] OWED: ${np.scan} says VERDICT: TIGHTEN, and no lap on ${np.machine} is open since ${np.lap}. Its tighter vector is line ${np.line}: "${head}"${np.ref === 'HEAD' ? '' : ` (${np.ref} only)`}. Open the next pass from it: git show ${np.ref}:${np.scan}`;
+  }
+  if (np.state === 'not-read') return `[next pass] not read: ${np.why}`;
+  return null;
+}
+
 /** The body line and the librarian's clause, each field caught on its own. Returns { text, srcs }. */
 function build(payload, t) {
   const src = { model: 'none', effort: 'none', ctx: 'none' };
@@ -267,6 +334,13 @@ function build(payload, t) {
   let text = line;
   const map = field(() => mapLine(repo, payload));
   if (map) { text += '\n' + map.text; src.map = map.who; }
+  // D736 wake: the chair's (seat main's) next-pass pointer; no other seat's wake changes
+  if (field(() => PINNED && String(PINNED.seatOf(payload.cwd) || '').toLowerCase() === 'main')) {
+    const np = field(() => nextPass(repo, machine)) || { state: 'not-read', why: 'the reader failed' };
+    const l = nextPassLine(np);
+    if (l) text += '\n' + l;
+    src.nextPass = np.state;
+  }
   let noteAt = null;   // the wake gate's ruled bar: which dated note, and how many lines it had at this wake (its S at the next wake is that + 1)
   if (isLibrarianCwd(payload.cwd)) {
     let req = null;   // required()'s answer, read again by the restore below
@@ -316,9 +390,16 @@ function main() {
   process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: text } }));
   ledger({ event: 'emitted', source, bytes: Buffer.byteLength(text), ms: Date.now() - t0, model_src: src.model, effort_src: src.effort, ctx_src: src.ctx,
     ...(src.map ? { map_src: src.map } : {}),
+    ...(src.nextPass ? { next_pass: src.nextPass } : {}),
     ...(noteAt ? { session: payload.session_id || null, note: noteAt.note, note_lines: noteAt.lines } : {}) });   // read by wake-gate.js startLine()
 }
 
-module.exports = { build, required, thirdPlaceNewest, lastReply, originSynced, isLibrarianCwd, machineTag, HOOK_CAP };
+module.exports = { build, required, thirdPlaceNewest, lastReply, originSynced, isLibrarianCwd, machineTag, nextPass, HOOK_CAP };
 
-if (require.main === module) { try { main(); } catch (_) { process.exit(0); } }
+// D736: `--next-pass-json` is main.rs's keep-warm asking whether the chair's visit is a work turn: one JSON line, nextPass's answer for the
+// room and this machine, exit 0. No stdin read, no ledger row.
+if (require.main === module && process.argv.includes('--next-pass-json')) {
+  let r;
+  try { r = nextPass(roomRepo(), machineTag()); } catch (e) { r = { state: 'not-read', why: `the reader failed: ${String(e && e.message || e).slice(0, 120)}` }; }
+  process.stdout.write(JSON.stringify(r) + '\n');
+} else if (require.main === module) { try { main(); } catch (_) { process.exit(0); } }

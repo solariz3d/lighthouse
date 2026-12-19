@@ -17963,6 +17963,20 @@ fn keep_warm_send(app: &AppHandle, pane: &str, role: &str, idle: Duration, conte
                 None
             }
         }
+    } else if role == "main" {
+        // D736 wake: the chair is owed the next pass when the newest scan says TIGHTEN and no lap is open since it
+        match read_next_pass() {
+            Ok(n) => {
+                if n.state == "not-read" {
+                    chair_audit(app, format!("keep-warm -> {}: the next pass was not read ({}); the usual visit goes", short_id(pane), n.why));
+                }
+                next_pass_work_for(role, &n)
+            }
+            Err(why) => {
+                chair_audit(app, format!("keep-warm -> {}: the next pass was not read ({why}); the usual visit goes", short_id(pane)));
+                None
+            }
+        }
     } else {
         None
     };
@@ -18001,7 +18015,9 @@ fn keep_warm_send(app: &AppHandle, pane: &str, role: &str, idle: Duration, conte
         }
     }
     chair_audit(app, keep_warm_row(short_id(pane), role, idle, context, ok));
-    if owed && ok {
+    if owed && ok && role == "main" {
+        chair_audit(app, format!("keep-warm -> {}: the next pass is OWED, so this visit went as a work turn naming the scan (D736)", short_id(pane)));
+    } else if owed && ok {
         chair_audit(app, format!("keep-warm -> {}: OWED, so this visit went as a work turn naming the action (D628)", short_id(pane)));
     }
     // D415: a ping left in the box is in the keeper's way, so it gets its own row.
@@ -18181,6 +18197,93 @@ fn read_owed_state() -> Result<OwedState, String> {
     let mut out = String::new();
     child.stdout.take().ok_or("no stdout")?.read_to_string(&mut out).map_err(|e| format!("reading its output failed: {e}"))?;
     owed_state_from_json(&out).ok_or_else(|| "its output is not an owed state".to_string())
+}
+
+// ── D736 wake: THE CHAIR'S NEXT PASS (C; packet loop/packet_d736_pass_loop_2026-12-19.md, "wake"; scan_D735 "the fresh chair reads the scan") ──
+//
+// After a lap is filed and the fresh chair has no lap open, its only turns are keep-warm visits, and a visit tells it "not work … reply ok"
+// (12-19: three of them, answered ok, while its carry said to open pass 2). A fresh respawn sends no first prompt (`fixed_seat_respawn_fresh`
+// only writes the intake and spawns), so the visit IS the fresh chair's first turn: the seam is here, beside D628. When the newest scan of a
+// lap on this machine says VERDICT: TIGHTEN and no lap is open since it, the chair's visit becomes a work turn naming the scan and its
+// tighter vector. Every other seat's visit, and the chair's with a lap open or on MATCH, is today's byte for byte. Who is visited and when
+// is unchanged. THE GUARD is D628's: nothing here compacts, clears, restarts or writes anything; the answer is READ from the hook that puts
+// the same pointer on the chair's wake (`sessionstart-body.js --next-pass-json`), never re-derived here. Unreadable means no change: the
+// usual visit goes, and a row says why.
+
+/// The hook's answer, as `sessionstart-body.js --next-pass-json` prints it. `state` is `owed`, `none` or `not-read`.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+struct NextPass {
+    state: String,
+    why: String,
+    machine: String,
+    scan: String,
+    git_ref: String,
+    lap: String,
+    line: u64,
+    heading: String,
+}
+
+/// None for anything that is not one JSON object carrying a `state`.
+fn next_pass_from_json(raw: &str) -> Option<NextPass> {
+    let v: serde_json::Value = serde_json::from_str(raw.trim()).ok()?;
+    let o = v.as_object()?;
+    let s = |k: &str| o.get(k).and_then(|x| x.as_str()).map(str::to_string);
+    Some(NextPass {
+        state: s("state")?,
+        why: s("why").unwrap_or_default(),
+        machine: s("machine").unwrap_or_default(),
+        scan: s("scan").unwrap_or_default(),
+        git_ref: s("ref").unwrap_or_default(),
+        lap: s("lap").unwrap_or_default(),
+        line: o.get("line").and_then(|x| x.as_u64()).unwrap_or(0),
+        heading: s("heading").unwrap_or_default(),
+    })
+}
+
+/// THE DECISION, pure: the chair's work turn when the next pass is owed, else None (its visit is today's). Only `main`; an owed answer
+/// missing a field it needs is not guessed into a work turn.
+fn next_pass_work_for(role: &str, n: &NextPass) -> Option<String> {
+    if role != "main" || n.state != "owed" || n.scan.is_empty() || n.lap.is_empty() || n.git_ref.is_empty() || n.line == 0 || n.heading.is_empty() {
+        return None;
+    }
+    let machine = if n.machine.is_empty() { "this machine" } else { n.machine.as_str() };
+    Some(format!(
+        "[work turn — from the room, not the keeper, and not a keep-warm] The pass loop: {scan} says VERDICT: TIGHTEN, and no lap on \
+         {machine} is open since {lap}. Its tighter vector is line {line}: \"{heading}\". Read it (git show {r}:{scan}) and open the next \
+         pass from it. If it cannot be opened now, post why on the board.",
+        scan = n.scan, lap = n.lap, line = n.line, heading = n.heading, r = n.git_ref,
+    ))
+}
+
+/// Ask the hook whether the chair's next pass is owed: `node consonance/hooks/sessionstart-body.js --next-pass-json`, hidden, bounded,
+/// read-only. One small JSON line, far under a pipe's buffer, so the piped stdout cannot block the child.
+fn read_next_pass() -> Result<NextPass, String> {
+    let script = repo_root().ok_or("the repo root is not known")?.join("consonance").join("hooks").join("sessionstart-body.js");
+    let mut child = Command::new("node")
+        .arg(&script)
+        .arg("--next-pass-json")
+        .creation_flags(NO_WINDOW)
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .spawn()
+        .map_err(|e| format!("could not start node: {e}"))?;
+    let started = Instant::now();
+    loop {
+        match child.try_wait() {
+            Ok(Some(_)) => break,
+            Ok(None) if started.elapsed() > OWED_STATE_TIMEOUT => {
+                let _ = child.kill();
+                let _ = child.wait();
+                return Err(format!("sessionstart-body --next-pass-json did not answer within {}s", OWED_STATE_TIMEOUT.as_secs()));
+            }
+            Ok(None) => std::thread::sleep(Duration::from_millis(50)),
+            Err(e) => return Err(format!("waiting on node failed: {e}")),
+        }
+    }
+    let mut out = String::new();
+    child.stdout.take().ok_or("no stdout")?.read_to_string(&mut out).map_err(|e| format!("reading its output failed: {e}"))?;
+    next_pass_from_json(&out).ok_or_else(|| "its output is not a next-pass answer".to_string())
 }
 
 /// The visit hour the Third Place receives in place of "ok": every held line, by name, in one message.
@@ -32830,6 +32933,102 @@ mod owed_visit_tests {
         for t in [owed_work_text("O", "committee", &owed(OWING), NOW).unwrap(), owed_work_text("M", "librarian", &owed(ALL_IN), NOW).unwrap()] {
             assert!(!t.trim_start().starts_with('/') && !t.contains("/compact") && !t.contains("/clear"), "a work turn is never a command: {t}");
         }
+    }
+}
+
+// ── D736 wake: the chair's keep-warm visit becomes a work turn when the next pass is owed (C, 2026-12-19) ───────────────────────────────
+// The 12-19 miss: after D735 filed, the fresh chair's only turns were three visits saying "not work … reply ok" (07:08Z, 07:54Z, 08:40Z); it
+// answered ok to each while its own carry said to open pass 2. The answer is the hook's (`sessionstart-body.js --next-pass-json`), the same
+// reader as the chair's wake line, so the visit and the wake cannot disagree.
+#[cfg(test)]
+mod next_pass_visit_tests {
+    use super::*;
+
+    fn np(json: &str) -> NextPass { next_pass_from_json(json).expect("the fixture parses") }
+    // The hook's own answers, as it printed them on the room at c69640fdd (owed) and at 87a80abb5 with D736 open (none).
+    const OWED: &str = r#"{"state":"owed","why":"exo_memory/loop/scan_D735_2026-12-19.md says VERDICT: TIGHTEN and no lap on D is open since D735","machine":"D","scan":"exo_memory/loop/scan_D735_2026-12-19.md","ref":"HEAD","lap":"D735","verdict":"TIGHTEN","line":25,"heading":"The tighter vector for pass 2 of the pass loop"}"#;
+    const LAP_SINCE: &str = r#"{"state":"none","why":"a lap is open on D since D735: D736","machine":"D","scan":"exo_memory/loop/scan_D735_2026-12-19.md","ref":"HEAD","lap":"D735","verdict":"TIGHTEN","line":25,"heading":"The tighter vector for pass 2 of the pass loop"}"#;
+    const MATCH: &str = r#"{"state":"none","why":"exo_memory/loop/scan_D737_2026-12-20.md says VERDICT: MATCH; the all-clear is his","machine":"D","scan":"exo_memory/loop/scan_D737_2026-12-20.md","ref":"HEAD","lap":"D737","verdict":"MATCH"}"#;
+    const NO_SCAN: &str = r#"{"state":"not-read","why":"no scan file (exo_memory/loop/scan_<lap>_<date>.md) at local HEAD or origin/main","machine":"D"}"#;
+
+    #[test]
+    fn a_tighten_scan_with_no_lap_since_gives_the_chair_a_work_turn_naming_the_scan_and_its_vector() {
+        let t = next_pass_work_for("main", &np(OWED)).expect("the next pass is owed");
+        for want in ["exo_memory/loop/scan_D735_2026-12-19.md", "VERDICT: TIGHTEN", "since D735", "line 25",
+                     "\"The tighter vector for pass 2 of the pass loop\"", "git show HEAD:exo_memory/loop/scan_D735_2026-12-19.md", "open the next pass"] {
+            assert!(t.contains(want), "missing {want:?} in {t}");
+        }
+        assert!(t.starts_with("[work turn"), "a work turn, not the keep-warm frame (the tailer would hide it as a letter): {t}");
+        assert!(!t.contains("not work") && !t.contains("reply: ok"), "it must not tell the chair not to work: {t}");
+        let (text, visiting) = owed_visit_choice(visit_text(None), Some(t.clone()));
+        assert_eq!(text, t, "the chair is sent the work turn, not the visit");
+        assert!(!visiting, "not a Third Place letter: its reply is not harvested as one");
+    }
+
+    #[test]
+    fn a_match_scan_gives_the_chair_its_visit_unchanged() {
+        assert_eq!(next_pass_work_for("main", &np(MATCH)), None);
+    }
+
+    #[test]
+    fn a_lap_open_since_the_scan_gives_the_chair_its_visit_unchanged() {
+        assert_eq!(next_pass_work_for("main", &np(LAP_SINCE)), None);
+        let v = visit_text(Some("the snow held"));
+        assert_eq!(owed_visit_choice(v.clone(), None), (v, true), "the chair's visit is today's, and still a letter");
+    }
+
+    #[test]
+    fn only_the_chair_is_given_the_next_pass() {
+        for role in ["committee", "librarian", "third_place", "human", ""] {
+            assert_eq!(next_pass_work_for(role, &np(OWED)), None, "{role:?}");
+        }
+    }
+
+    #[test]
+    fn an_unreadable_next_pass_changes_nothing_and_says_why() {
+        for raw in ["", "not json", "{}", r#"{"why":"x"}"#, "[1,2]"] {
+            assert_eq!(next_pass_from_json(raw), None, "{raw:?} must not read as an answer");
+        }
+        let n = np(NO_SCAN);
+        assert_eq!(next_pass_work_for("main", &n), None);
+        assert_eq!(n.why, "no scan file (exo_memory/loop/scan_<lap>_<date>.md) at local HEAD or origin/main", "the why is kept for the audit row");
+        // owed, but a field it names is missing: not guessed into a work turn
+        assert_eq!(next_pass_work_for("main", &np(r#"{"state":"owed","why":"x","machine":"D","scan":"exo_memory/loop/scan_D1_2026-12-19.md"}"#)), None);
+    }
+
+    /// The hook's real answer parses: the shape is the hook's, read through node as keep-warm reads it, on this checkout's own room.
+    #[test]
+    fn the_hooks_own_answer_on_this_checkout_parses() {
+        let root = repo_root().expect("this checkout carries the room");
+        let home = std::env::temp_dir().join(format!("d736-np-home-{}", std::process::id()));
+        fs::create_dir_all(&home).unwrap();
+        let boot = root.join("exo_memory").join("BOOT.md");
+        fs::write(home.join(".consonance.json"), serde_json::json!({ "room_path": boot.to_string_lossy(), "machine_tag": "D" }).to_string()).unwrap();
+        let out = Command::new("node").arg(root.join("consonance").join("hooks").join("sessionstart-body.js")).arg("--next-pass-json")
+            .env("USERPROFILE", &home).env("HOME", &home).env_remove("CONSONANCE_MACHINE").env_remove("CONSONANCE_DREAM")
+            .creation_flags(NO_WINDOW).output().expect("node runs");
+        let _ = fs::remove_dir_all(&home);
+        let raw = String::from_utf8_lossy(&out.stdout);
+        let n = next_pass_from_json(&raw).unwrap_or_else(|| panic!("the hook's answer parses: {raw}"));
+        assert!(["owed", "none", "not-read"].contains(&n.state.as_str()), "{raw}");
+        assert_eq!(n.machine, "D", "{raw}");
+        assert!(n.state == "not-read" || n.scan.starts_with("exo_memory/loop/scan_"), "{raw}");
+    }
+
+    /// The D628 guard, held for this path too: the chair's work turn changes only what the one inject SAYS.
+    #[test]
+    fn the_guard_the_next_pass_path_only_changes_what_the_chairs_visit_says() {
+        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let body = |sig: &str| src.split(sig).nth(1).unwrap_or_else(|| panic!("{sig} moved")).split("\n}\n").next().unwrap().to_string();
+        let path = [body("fn next_pass_work_for("), body("fn next_pass_from_json("), body("fn read_next_pass(")].join("\n");
+        for banned in ["/compact", "/clear", "/resume", "restart", "respawn", "relaunch", "kill_pane", "close_pane", "spawn_claude_pane",
+                       "remove_file", "fs::write", "truncate", "CLAUDE.md", "MEMORY.md", "shelf", "inject_to_pane"] {
+            assert!(!path.contains(banned), "the next-pass path must not touch {banned:?}");
+        }
+        let reader = body("fn read_next_pass(");
+        assert!(reader.contains("\"--next-pass-json\"") && reader.contains("creation_flags(NO_WINDOW)"), "it only asks the hook, hidden");
+        let send = body("fn keep_warm_send(");
+        assert!(send.contains("} else if role == \"main\" {"), "the hook is asked for the chair only");
     }
 }
 
