@@ -34,3 +34,7 @@ The way he wants, his words: "who you are isnt storage" (12-14 05:22); "it shoul
 - **Quality, his bar:** a review that should HOLD still HOLDs; no hand-back misses a rule a cut removed; the full suite runs at landing.
 
 TIER: check it — seen at once: no; cheap to undo: yes (each build piece carries its own tier in the packet)
+
+## RULED, his 09:23 D: "yes, chair, but also, shouldnt you also become fresh too? The whole point of the graph was to carry it forward, we dont need to carry the scaffolding with us if we carry the product. Just like the original plan, after each lap, all seats and builders become wiped to start fresh??"
+- The chair goes fresh after dispatch, once the graph is registered and its carry is written. The librarian goes fresh after each ring, once its note is filed, at a safe turn end (the kept-screen rule: never cut a reply he has not read). Both are now step 2 build items, his word given per seat (the 11-03 rule satisfied).
+- Already true and unchanged: all three fixed seats go fresh at each lap close (this morning's 09:46Z wake after D736 was filed), and panes go fresh at their hand-back. The growth he saw happened inside one lap.
