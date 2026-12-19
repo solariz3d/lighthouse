@@ -1,0 +1,26 @@
+{
+ "lap": "D744",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "5a331775aefbbfc457c24838b4b31c7ee3e17797"
+ },
+ "nodes": [
+  {"id": "lane-reach", "pane": "E", "packet": "exo_memory/loop/packet_d744_pass10_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d744-lane-reach-E_2026-12-19.md", "allow": [], "tests": []},
+  {"id": "scout-none", "pane": "E", "packet": "exo_memory/loop/packet_d744_pass10_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d744-scout-none-E_2026-12-19.md", "allow": [], "tests": []},
+  {"id": "cut-prefix", "pane": "P", "packet": "exo_memory/loop/packet_d744_pass10_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d744-cut-prefix-P_2026-12-19.md",
+   "allow": ["consonance/hooks/recall.js", "consonance/hooks/recall.test.js", "consonance/src-tauri/src/MAP.md"], "tests": []},
+  {"id": "cut-prefix-review", "pane": "B", "packet": "exo_memory/loop/packet_d744_pass10_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d744-cut-prefix-review-B_2026-12-19.md", "allow": [], "tests": []},
+  {"id": "q-heading", "pane": "O", "packet": "exo_memory/loop/packet_d744_pass10_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d744-q-heading-O_2026-12-19.md",
+   "allow": ["exo_memory/map/Q.md", "exo_memory/map/O.md"], "tests": []}
+ ],
+ "edges": [
+  {"from": "lane-reach", "to": "cut-prefix", "gates": ["lap", "digest", "private", "map", "scope"]},
+  {"from": "lane-reach", "to": "scout-none", "gates": ["lap", "digest", "private", "map", "scope"]},
+  {"from": "cut-prefix", "to": "cut-prefix-review", "gates": ["lap", "digest", "private", "map", "scope"]}
+ ],
+ "land_gates": ["lap", "digest", "private", "map", "scope"]
+}
