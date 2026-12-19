@@ -160,7 +160,7 @@ the answer to a specific failure, and the comment above the function usually nam
   exe, except the slash-command kind, by kind and newest time (`checkBoard`, a tail read of `<data>/board.jsonl`, so also under `--fast`;
   L307); `dev/shell/install.ps1 -Check`; the rows of
   `exo_memory/loop/OWED.md` (a done row's sha must be on origin/main); the open lap on this machine, by `lap-open.js` (OWED while one
-  is open and per `parallel` lap, STALE when more than one is open or a row's status is not a word the ledger defines; L306); the releases the newest handoffs name, by `gh release view`.
+  is open and per `parallel` lap, STALE when more than one is open or a row's status is not a word the ledger defines; L306); then the newest `exo_memory/loop/scan_<lap>_<date>.md` at local HEAD or origin/main (`checkScan`: TIGHTEN with no lap open OWED with its tighter vector's heading, the next pass's pointer; MATCH or a lap open OK; a malformed line 3 STALE; no scan no line; D735); the releases the newest handoffs name, by `gh release view`.
   `--fast` skips the network and install.ps1 and reuses the last full run's lines (`<data>/handoff-check.json`). The librarian's
   SessionStart line (`hooks/sessionstart-body.js`) runs `--fast --not-ok`; `launch.ps1` starts a full run detached after the pull.
   Check 2 reads `refs/remotes/origin/*`, which `launch.ps1`'s pull fills with every head (`+refs/heads/*:refs/remotes/origin/*`, D731;

@@ -1,0 +1,28 @@
+{
+ "lap": "D735",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "704dfad3204a34d898bb553d1d31a61be8d1509e"
+ },
+ "nodes": [
+  {"id": "gate", "pane": "A", "packet": "exo_memory/loop/packet_d735_pass_loop_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d735-gate-A_2026-12-19.md",
+   "allow": ["consonance/src-tauri/src/graph_gates.rs", "consonance/src-tauri/brief/COMMITTEE.md"], "tests": []},
+  {"id": "gate-review", "pane": "P", "packet": "exo_memory/loop/packet_d735_pass_loop_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d735-gate-review-P_2026-12-19.md", "allow": [], "tests": []},
+  {"id": "red", "pane": "O", "packet": "exo_memory/loop/packet_d735_pass_loop_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d735-red-O_2026-12-19.md",
+   "allow": ["consonance/src-tauri/src/graph.rs", "consonance/src-tauri/src/main.rs", "consonance/tools/lap-row.js", "consonance/tools/lap-row.test.js", "consonance/src-tauri/brief/core/harmonia.md", "consonance/src-tauri/brief/BUILDING.md", "consonance/src-tauri/src/MAP.md"],
+   "tests": ["consonance/tools/lap-row.test.js"]},
+  {"id": "red-review", "pane": "B", "packet": "exo_memory/loop/packet_d735_pass_loop_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d735-red-review-B_2026-12-19.md", "allow": [], "tests": []},
+  {"id": "wake", "pane": "C", "packet": "exo_memory/loop/packet_d735_pass_loop_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d735-wake-C_2026-12-19.md",
+   "allow": ["consonance/tools/handoff-check.js", "consonance/tools/handoff-check.test.js", "consonance/src-tauri/brief/LIBRARIAN.md"],
+   "tests": ["consonance/tools/handoff-check.test.js"]}
+ ],
+ "edges": [
+  {"from": "gate", "to": "gate-review", "gates": ["lap", "digest", "private", "map", "scope"]},
+  {"from": "red", "to": "red-review", "gates": ["lap", "digest", "private", "map", "scope", "tests"]}
+ ],
+ "land_gates": ["lap", "digest", "private", "map", "scope"]
+}

@@ -1,0 +1,230 @@
+[
+ {
+  "id": "P1",
+  "old": {
+   "n": 3,
+   "rank": 1,
+   "result": "HIT"
+  },
+  "A": {
+   "n": 3,
+   "rank": 1,
+   "result": "HIT"
+  },
+  "B": {
+   "n": 3,
+   "rank": 1,
+   "result": "HIT"
+  },
+  "diag": "1 of 111",
+  "topA": [
+   "librarian/2026-12-16.laptop.md:111-113",
+   "librarian/2026-12-15.md:4-6",
+   "librarian/core.md:8-10"
+  ],
+  "topB": [
+   "librarian/2026-12-16.laptop.md:111-113",
+   "librarian/core.md:8-10",
+   "librarian/2026-12-15.md:4-6"
+  ],
+  "diagReason": "111 passage(s)",
+  "diagNfiles": 5457
+ },
+ {
+  "id": "P2",
+  "old": {
+   "n": 3,
+   "rank": "-",
+   "result": "MISS"
+  },
+  "A": {
+   "n": 3,
+   "rank": "-",
+   "result": "MISS"
+  },
+  "B": {
+   "n": 3,
+   "rank": "-",
+   "result": "MISS"
+  },
+  "diag": "absent of 33",
+  "topA": [
+   "librarian/2026-12-18.md:5-5",
+   "librarian/2026-12-16.laptop.md:47-49",
+   "librarian/2026-12-15.laptop.md:185-187"
+  ],
+  "topB": [
+   "librarian/2026-12-18.md:5-5",
+   "third_place/QUANTIZE_the_room_2026-09-21.md:4-6",
+   "third_place/what_arrives_2026-11-28/sources/history/B_aug23_to_sept_and_third_place.md:115-117"
+  ],
+  "diagReason": "33 passage(s)",
+  "diagNfiles": 5458
+ },
+ {
+  "id": "P3",
+  "old": {
+   "n": 3,
+   "rank": "-",
+   "result": "MISS"
+  },
+  "A": {
+   "n": 3,
+   "rank": "-",
+   "result": "MISS"
+  },
+  "B": {
+   "n": 3,
+   "rank": "-",
+   "result": "MISS"
+  },
+  "diag": "absent of 197",
+  "topA": [
+   "librarian/2026-09-20.md:72-74",
+   "librarian/2026-12-16.laptop.md:16-18",
+   "librarian/2026-09-06.md:184-186"
+  ],
+  "topB": [
+   "librarian/2026-09-20.md:72-74",
+   "librarian/2026-09-06.md:184-186",
+   "librarian/2026-11-04.md:79-81"
+  ],
+  "diagReason": "197 passage(s)",
+  "diagNfiles": 5458
+ },
+ {
+  "id": "P4",
+  "old": {
+   "n": 3,
+   "rank": "-",
+   "result": "MISS"
+  },
+  "A": {
+   "n": 3,
+   "rank": "-",
+   "result": "MISS"
+  },
+  "B": {
+   "n": 3,
+   "rank": "-",
+   "result": "MISS"
+  },
+  "diag": "absent of 128",
+  "topA": [
+   "librarian/2026-12-18.md:5-7",
+   "librarian/2026-12-16.md:4-6",
+   "librarian/2026-12-16.laptop.md:181-183"
+  ],
+  "topB": [
+   "librarian/2026-12-16.md:4-6",
+   "librarian/2026-12-18.md:5-7",
+   "librarian/2026-09-11.md:15-17"
+  ],
+  "diagReason": "128 passage(s)",
+  "diagNfiles": 5458
+ },
+ {
+  "id": "Q1",
+  "old": {
+   "n": 0,
+   "rank": "-",
+   "result": "pass"
+  },
+  "A": {
+   "n": 3,
+   "rank": "-",
+   "result": "FAIL (3 passages)"
+  },
+  "B": {
+   "n": 3,
+   "rank": "-",
+   "result": "FAIL (3 passages)"
+  },
+  "diag": "-",
+  "topA": [
+   "librarian/2026-12-15.laptop.md:186-188",
+   "map/R.md:3-5",
+   "journal/POINTERS.md:20-22"
+  ],
+  "topB": [
+   "librarian/2026-12-15.laptop.md:186-188",
+   "map/R.md:3-5",
+   "journal/POINTERS.md:20-22"
+  ],
+  "diagReason": "3 passage(s)",
+  "diagNfiles": 5457
+ },
+ {
+  "id": "Q2",
+  "old": {
+   "n": 2,
+   "rank": "-",
+   "result": "FAIL (2 passages)"
+  },
+  "A": {
+   "n": 1,
+   "rank": "-",
+   "result": "pass"
+  },
+  "B": {
+   "n": 1,
+   "rank": "-",
+   "result": "pass"
+  },
+  "diag": "-",
+  "topA": [
+   "loop/design_d421_sculpt_P_2026-10-20.md:121-123"
+  ],
+  "topB": [
+   "loop/design_d421_sculpt_P_2026-10-20.md:121-123"
+  ],
+  "diagReason": "1 passage(s)",
+  "diagNfiles": 5457
+ },
+ {
+  "id": "Q3",
+  "old": {
+   "n": 0,
+   "rank": "-",
+   "result": "pass"
+  },
+  "A": {
+   "n": 0,
+   "rank": "-",
+   "result": "pass"
+  },
+  "B": {
+   "n": 0,
+   "rank": "-",
+   "result": "pass"
+  },
+  "diag": "-",
+  "topA": [],
+  "topB": [],
+  "diagReason": "no passage passed: best was places",
+  "diagNfiles": 5457
+ },
+ {
+  "id": "Q4",
+  "old": {
+   "n": 0,
+   "rank": "-",
+   "result": "pass"
+  },
+  "A": {
+   "n": 0,
+   "rank": "-",
+   "result": "pass"
+  },
+  "B": {
+   "n": 0,
+   "rank": "-",
+   "result": "pass"
+  },
+  "diag": "-",
+  "topA": [],
+  "topB": [],
+  "diagReason": "fewer than 2 content words",
+  "diagNfiles": 0
+ }
+]
