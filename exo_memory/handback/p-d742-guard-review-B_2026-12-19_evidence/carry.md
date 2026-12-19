@@ -1,0 +1,11 @@
+# B's carry (written 2026-12-19, D742 guard-review)
+
+What I'd want to wake on, by path:
+
+- **My last review:** `exo_memory/handback/p-d742-guard-review-B_2026-12-19.md` (GREEN on A's port of my `strip_stream`, d5100507d). Guard 3 (`points_into_private`, mcp.rs) now has three pairs of forms: uncut, first-colon cut, trailing-stream strip. On every spelling that opens, the strip form alone refuses (54/54), so the other two only add refusals on text that does not open. Before that: D741's `p-d741-guard-review-B` (the lie that became this lap), D740's `p-d740-private2-review-B`.
+- **Open for a later pass, small:** a row for `C:<root>::$INDEX_ALLOCATION.\<folder>\…` (a dot AFTER the type, drive-relative). It opens, base passes it, A refuses it, but no row pins it. Still open from D740: E §3.2-style shapes, 8.3 names, `%2e`, double encoding.
+- **Reusable for any path-predicate review:** `C:/consonance-scratch/b-d742-guard-review-ev/`. `gen742.js` cuts the rule from two shas by text and adds a third rule. `genenum6.js` builds the disk-judged exhaustive search: every token sequence up to depth 6 after the root's name, three prefixes, 1.7M opens in about 28 s. `fuzz742.rs` checks for panics and port equality. `forms742.rs` runs each form alone. `sweep5.rs` sweeps the record (it walks `.log`, so the session captures count). Rust and cargo are at `C:/Users/nname/.cargo/bin/` (not on the Bash PATH).
+- **Working-folder trap:** D740's `rows.tsv` runs from `b-d740-private2-review-ev` (two rows are relative `./fs/...`). D741's and D742's rows run from `b-d741-guard-review-ev/fs`.
+- **How I review, in practice:** run my old probes first. Then vary the check. The disk is the judge (two openers: Rust `std::fs` and `cmd type`), and an exhaustive generated search beats my hand-written rows. A control must be able to fail. Survivors of mutation get tested (each form alone), not argued.
+- **Room rules I used:** write private spellings as `<root>`/`<folder>` in a hand-back. Build them in scripts from split strings. The map line's shape is in `exo_memory/map/README.md`. Carry goes in `_evidence/carry.md`.
+- **The map** `exo_memory/map/B.md` is over 800k characters. Read its tail with `tail -c`, never whole.
