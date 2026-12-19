@@ -7,7 +7,8 @@
 //   digest   the node's hand-back is a repo-relative file that exists, and git hashes it (`git hash-object --no-filters`, the digest
 //            gate's command); the out line carries the git-blob.
 //   map      for each BASE: line in the hand-back whose commit is the graph's base: mcp.rs `map_one`, the map gate's own rule (source
-//            files created or deleted under the gated folders with no MAP.md in the diff is red).
+//            files created or deleted under the gated folders with no MAP.md in the diff is red), except that a node whose allow
+//            holds no MAP.md beside them may carry the lines in its hand-back for Harmonia instead (D739, `map_by_hand_back`).
 //   lap      the graph's lap is open in <data>/lap.jsonl (a precondition: a filed or unknown lap is red).
 //   private  no path the edge carries points into the private folder (the hand-back path, the next node's packet and hand-back), and the
 //            hand-back's own text names none (mcp.rs `points_into_private`, the ring's refusal rule).
@@ -218,11 +219,92 @@ fn map(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
         let mut git = |c: &str, a: &[&str]| env.git(c, a);
         match crate::mcp::map_one(&checkout, &base, &mut git) {
             Ok(crate::mcp::MapOne::Clean(l)) | Ok(crate::mcp::MapOne::Updated(l)) => lines.push(l),
-            Ok(crate::mcp::MapOne::Stale(l)) => return Err(format!("{l}]")),
+            Ok(crate::mcp::MapOne::Stale(l)) => lines.push(map_by_hand_back(input, env, &l)?),
             Err(why) => return Err(format!("the map gate could not run: {checkout} {base}: {why}")),
         }
     }
     Ok(lines.join("; "))
+}
+
+// D739 (O): THE MAP LINE GOES WHERE THE NODE MAY WRITE. The packet's rule since D738 (packet_d738 :101, packet_d739 "Every builder")
+// is that a node whose allow holds no MAP.md carries its MAP.md line in the hand-back for Harmonia, so one seat owns MAP.md per lap;
+// the gate wanted MAP.md in the diff, and L391 names and D738 floor went red on it (loop/cause_d738_stall_2026-12-19.md :15). Now:
+// files created or deleted with no MAP.md in the diff are red, as before, when the node may write a MAP.md beside one of them (its
+// allow matches `<an ancestor folder>/MAP.md`): it owns the map, so the row goes in its commit. When it may not, the hand-back must
+// carry a section whose heading names both MAP.md and Harmonia, and that section must name every file created or deleted (by file
+// name). Anything less is red and says which. The diff's file list comes from the map gate's own line; a list it cut short
+// ("+N more") is red, since the files it did not name cannot be checked.
+
+/// The files the map gate's stale line names, or None when it cut the list short.
+fn stale_files(line: &str) -> Option<Vec<String>> {
+    let list = line.split_once("no MAP.md in the diff: ")?.1;
+    if list.rsplit(", ").next().is_some_and(|t| t.starts_with('+') && t.ends_with(" more")) {
+        return None;
+    }
+    Some(list.split(", ").filter_map(|s| s.get(2..)).map(str::to_string).filter(|p| !p.is_empty()).collect())
+}
+
+/// The node may write a MAP.md in a folder that holds `path` (the file's own folder up to the checkout's root).
+fn may_write_map(allow: &[String], path: &str) -> bool {
+    let mut dir = path;
+    loop {
+        dir = match dir.rfind('/') {
+            Some(i) => &dir[..i],
+            None => "",
+        };
+        let map = if dir.is_empty() { "MAP.md".to_string() } else { format!("{dir}/MAP.md") };
+        if allow.iter().any(|g| glob_match(g, &map)) {
+            return true;
+        }
+        if dir.is_empty() {
+            return false;
+        }
+    }
+}
+
+/// The text under every heading of the hand-back that names both MAP.md and Harmonia, to the next heading; None when there is none.
+fn map_lines_for_harmonia(text: &str) -> Option<String> {
+    let mut out: Option<String> = None;
+    let mut inside = false;
+    for line in text.lines() {
+        let t = line.trim_start();
+        if t.starts_with('#') {
+            inside = t.contains("MAP.md") && t.to_ascii_lowercase().contains("harmonia");
+            if inside {
+                out.get_or_insert_with(String::new);
+            }
+            continue;
+        }
+        if let (true, Some(o)) = (inside, out.as_mut()) {
+            o.push_str(line);
+            o.push('\n');
+        }
+    }
+    out.filter(|o| !o.trim().is_empty())
+}
+
+fn map_by_hand_back(input: &GateInput, env: &mut dyn Env, line: &str) -> Result<String, String> {
+    let Some(files) = stale_files(line) else {
+        return Err(format!("{line}]; the list is cut short, so the hand-back's MAP.md lines cannot be checked against every file"));
+    };
+    if let Some(f) = files.iter().find(|f| may_write_map(&input.allow, f)) {
+        return Err(format!("{line}]; node {} may write the MAP.md beside {f} (its allow), so the row goes in that commit", input.node_id));
+    }
+    let (_, text) = handback_file(input, env)?;
+    let how = "under a heading that names MAP.md and Harmonia (`## MAP.md lines for Harmonia`), one line per file, naming it";
+    let Some(section) = map_lines_for_harmonia(&text) else {
+        return Err(format!("{line}]; MAP.md is outside node {}'s allow, so its line(s) go in the hand-back for Harmonia, {how}", input.node_id));
+    };
+    let name = |p: &str| p.rsplit('/').next().unwrap_or(p).to_string();
+    let missing: Vec<String> = files.iter().filter(|f| !section.contains(&name(f))).cloned().collect();
+    if !missing.is_empty() {
+        return Err(format!("{line}]; the hand-back's MAP.md section for Harmonia names none of: {} ({how})", missing.join(", ")));
+    }
+    Ok(format!(
+        "[map gate: {} file(s) created or deleted; MAP.md is outside node {}'s allow, and the hand-back's MAP.md section for Harmonia names each]",
+        files.len(),
+        input.node_id
+    ))
 }
 
 fn lap(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
@@ -296,10 +378,19 @@ fn clean_tree(checkout: &str, env: &mut dyn Env) -> Result<(), String> {
     Err(format!("{checkout} has {k} uncommitted change(s) to tracked files, so what runs there is not the commit handed on: {list}"))
 }
 
+/// D739 (O): what a node may write, as globs: its `allow`, its own hand-back, the hand-back's `_evidence` folder and its seat's map
+/// line file. The scope gate reads its diff against this list, and registration (graph_register.rs `packet_write_problem`) reads the
+/// packet's write paths against the same list, so the two cannot disagree.
+pub fn write_set(node_handback: &str, pane: &str, allow: &[String]) -> Vec<String> {
+    let stem = node_handback.strip_suffix(".md").unwrap_or(node_handback);
+    let mut out = allow.to_vec();
+    out.extend([node_handback.to_string(), format!("{stem}_evidence/**"), format!("exo_memory/map/{pane}.md")]);
+    out
+}
+
 fn scope(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
-    let stem = input.node_handback.strip_suffix(".md").unwrap_or(&input.node_handback);
-    let own = [input.node_handback.clone(), format!("{stem}_evidence/**"), format!("exo_memory/map/{}.md", input.pane)];
-    let allowed = |p: &str| input.allow.iter().chain(own.iter()).any(|g| glob_match(g, p));
+    let set = write_set(&input.node_handback, &input.pane, &input.allow);
+    let allowed = |p: &str| set.iter().any(|g| glob_match(g, p));
     let mut outside = Vec::new();
     let mut n = 0usize;
     for (checkout, base) in bases(input, env)? {
@@ -696,6 +787,95 @@ mod graph_gates_tests {
         f.git.insert(format!("W|-c core.quotePath=false diff --no-renames --name-status {BFULL} {HEAD}"), ok("A\tconsonance/src-tauri/src/new.rs\nM\tconsonance/src-tauri/src/MAP.md\n"));
         let r = run_gate_with("map", &input(), &mut f);
         assert!(r.ok, "{r:?}");
+    }
+
+    // ── D739 (O): the map line goes where the node may write ───────────────────────────────────────────────────────────────────
+    const NAME_STATUS: &str = "W|-c core.quotePath=false diff --no-renames --name-status 912d7bf23aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa cccccccccccccccccccccccccccccccccccccccc";
+
+    fn repo_git(args: &[&str]) -> String {
+        let o = std::process::Command::new("git").args(args).current_dir(env!("CARGO_MANIFEST_DIR")).output().unwrap();
+        assert!(o.status.success(), "git {args:?}: {}", String::from_utf8_lossy(&o.stderr));
+        String::from_utf8(o.stdout).unwrap()
+    }
+
+    /// A real node: its graph at `graph_at`, its hand-back at `hb_at` (BASE lines pointed at the fake checkout W), and its real diff
+    /// `base..head` as the map gate's name-status.
+    fn real_node(lap: &str, graph_at: &str, id: &str, hb_at: &str, base: &str, head: &str) -> (GateInput, Fake) {
+        let g = crate::graph_register::parse(&repo_git(&["show", &format!("{graph_at}:exo_memory/loop/graph_{lap}.json")])).unwrap();
+        let n = g.nodes.iter().find(|n| n.id == id).unwrap();
+        let text = repo_git(&["show", &format!("{hb_at}:{}", n.handback)]);
+        let text: String = text.lines().filter(|l| crate::mcp::base_line_rest(l).is_none()).map(|l| format!("{l}\n")).collect();
+        let mut f = fake(&format!("BASE: W 912d7bf\n{text}"));
+        f.git.insert(NAME_STATUS.to_string(), ok(&repo_git(&["diff", "--no-renames", "--name-status", base, head])));
+        let i = GateInput { node_id: n.id.clone(), pane: n.pane.clone(), allow: n.allow.clone(), ..input() };
+        (i, f)
+    }
+
+    #[test]
+    fn d738_floor_its_map_lines_for_harmonia_pass_the_map_gate_since_map_md_was_outside_its_allow() {
+        let (i, mut f) = real_node("D738", "90ff3215f", "floor", "f27797cc8", "86dabb251", "f27797cc8");
+        let r = run_gate_with("map", &i, &mut f);
+        assert!(r.ok && r.out.contains("MAP.md is outside node floor's allow"), "{r:?}");
+    }
+
+    #[test]
+    fn l391_names_carried_no_map_line_so_the_map_gate_is_red_and_says_where_the_line_goes() {
+        let (i, mut f) = real_node("L391", "a8587ead3", "names", "fc31b7c28", "6ac393342", "6bf325cb4");
+        let r = run_gate_with("map", &i, &mut f);
+        assert!(!r.ok && r.out.contains("MAP NOT UPDATED") && r.out.contains("A consonance/tools/core-names.test.js"), "{r:?}");
+        assert!(r.out.contains("MAP.md is outside node names's allow, so its line(s) go in the hand-back for Harmonia"), "{r:?}");
+        let hb = Path::new("R").join(HB);
+        let with = format!("{}\n## MAP.md line for Harmonia\n- `consonance/tools/core-names.test.js`: the names test.\n", f.files[&hb]);
+        f.files.insert(hb, with);
+        assert!(run_gate_with("map", &i, &mut f).ok);
+    }
+
+    /// A node allowed `allow`, whose diff is `name_status` and whose hand-back carries `section` after its BASE line.
+    fn map_case(allow: &[&str], name_status: &str, section: &str) -> GateOut {
+        let mut f = fake(&format!("{WITH_BASE}\n{section}"));
+        f.git.insert(NAME_STATUS.to_string(), ok(name_status));
+        let i = GateInput { allow: allow.iter().map(|s| s.to_string()).collect(), ..input() };
+        run_gate_with("map", &i, &mut f)
+    }
+    const NEW: &str = "A\tconsonance/src-tauri/src/new.rs\nM\tconsonance/src-tauri/src/main.rs\n";
+    const FOR_R: &str = "## MAP.md lines for Harmonia\n- `new.rs`: the new piece.\n";
+
+    #[test]
+    fn a_node_that_may_write_map_md_puts_the_row_in_its_own_commit() {
+        for allow in [&["consonance/src-tauri/src/**"][..], &["consonance/src-tauri/src/new.rs", "consonance/src-tauri/src/MAP.md"], &["consonance/src-tauri/src/new.rs", "MAP.md"]] {
+            let r = map_case(allow, NEW, FOR_R);
+            assert!(!r.ok && r.out.contains("node n1 may write the MAP.md beside consonance/src-tauri/src/new.rs"), "{allow:?}: {r:?}");
+        }
+        assert!(map_case(&["consonance/src-tauri/src/new.rs"], NEW, FOR_R).ok, "control");
+    }
+
+    #[test]
+    fn the_hand_backs_section_must_name_every_file_created_or_deleted() {
+        let r = map_case(&["consonance/src-tauri/src/*.rs"], "A\tconsonance/src-tauri/src/new.rs\nD\tconsonance/src-tauri/src/old.rs\n", FOR_R);
+        assert!(!r.ok && r.out.contains("names none of: consonance/src-tauri/src/old.rs") && !r.out.contains("none of: consonance/src-tauri/src/new.rs"), "{r:?}");
+    }
+
+    #[test]
+    fn only_a_heading_that_names_map_md_and_harmonia_carries_the_line() {
+        for section in ["## MAP.md\n- `new.rs`\n", "## For Harmonia\n- `new.rs`\n", "- `new.rs` goes in MAP.md for Harmonia\n", "## MAP.md lines for Harmonia\n\n## Next\n- `new.rs`\n"] {
+            let r = map_case(&["consonance/src-tauri/src/new.rs"], NEW, section);
+            assert!(!r.ok && r.out.contains("go in the hand-back for Harmonia"), "{section:?}: {r:?}");
+        }
+        assert!(map_case(&["consonance/src-tauri/src/new.rs"], NEW, "### For Harmonia: the MAP.md line (nobody owns MAP.md)\n`new.rs` row\n").ok);
+    }
+
+    #[test]
+    fn a_file_list_the_map_gate_cut_short_is_red() {
+        let many: String = (0..41).map(|k| format!("A\tconsonance/src-tauri/src/n{k}.rs\n")).collect();
+        let names: String = (0..41).map(|k| format!("- `n{k}.rs`\n")).collect();
+        let r = map_case(&["consonance/src-tauri/src/n*.rs"], &many, &format!("## MAP.md lines for Harmonia\n{names}"));
+        assert!(!r.ok && r.out.contains("+1 more") && r.out.contains("cut short"), "{r:?}");
+    }
+
+    #[test]
+    fn scope_and_registration_read_one_write_set() {
+        let set = write_set("exo_memory/handback/p-x-E_2026-12-14.md", "E", &["src/a.rs".to_string()]);
+        assert_eq!(set, ["src/a.rs", "exo_memory/handback/p-x-E_2026-12-14.md", "exo_memory/handback/p-x-E_2026-12-14_evidence/**", "exo_memory/map/E.md"]);
     }
 
     #[test]

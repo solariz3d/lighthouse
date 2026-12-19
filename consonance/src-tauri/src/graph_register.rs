@@ -389,6 +389,257 @@ pub fn register_graph_here(rel: &str, now: u64) -> Result<String, String> {
     register_at(root.as_deref(), rel, ledger.as_deref(), &data, now, &mut git)
 }
 
+// ── D739 (O): A PACKET ASKS A NODE TO WRITE ONLY WHAT ITS GATES LET IT WRITE ─────────────────────────────────────────────────────
+// Three reds of one class (loop/cause_d738_stall_2026-12-19.md :15): L391 names and D738 floor (a new source file, MAP.md in no
+// allow; graph_gates.rs `map_by_hand_back` answers those) and D738 trim2 (the packet at 90ff3215f told every builder to write
+// `exo_memory/pinned/<your letter>.md`, which no allow held, so the scope gate went red after the work was done). Registration now
+// reads each node's packet and refuses the graph when the packet asks the node to write a path outside graph_gates `write_set` (its
+// allow, its hand-back, the hand-back's _evidence folder, exo_memory/map/<pane>.md): the scope gate's own list, so the two agree.
+//
+// HOW A PACKET'S WRITE PATHS ARE READ. A path is a backticked repo-relative path (it has a "/", no space outside <…>, not absolute, no
+// "://"); a trailing ":<line>" is dropped. It is a write when it stands on an `Allow:` or `Hand-back:` line (until the sentence ends),
+// or when its clause (the text before it, back to the last , ; : . ! ? or (, with "a, b and c" lists kept whole) holds a write verb
+// that no "never", "not", "no", "don't", "nor" or "without" precedes. Which text applies to which node: a section whose heading
+// starts with a node's id (`### gate, pane O`) is that node's alone, with its deeper headings; any other section applies to every node
+// that reads the packet, except one whose heading names Harmonia or his words (Harmonia's steps and his verbatim lines are not a
+// node's orders); fenced blocks are skipped. A packet shared by several nodes must have a heading for each, or what a node may write
+// cannot be told from what its neighbours may. Placeholders resolve per node: <…letter…>/<…pane…>/<…seat…> to the pane,
+// <…hand-back…> to the hand-back's file name without .md, <…node…>/<id> to the node id, <…lap…> to the lap; any other stays as
+// written, so it matches no allow and is refused (fail closed). A packet not on disk is skipped here: a root's is refused by
+// graph.rs `root_packet_problem`, and a later node's may be written before its delivery.
+// WHY THIS READ, and not the Allow: line alone: trim2's write was in prose, in a section every builder reads, so the Allow: lines
+// would have passed it. Not read: a bare file name with no folder (`retire.rs`), a path outside backticks, and a verb that follows
+// its path; a review that finds a packet writing that way names it, and the scope gate still stands behind this check.
+
+const WRITE_VERBS: [&str; 14] = ["write", "commit", "append", "create", "add", "edit", "update", "put", "save", "copy", "move", "overwrite", "modify", "apply"];
+const NEGATIONS: [&str; 7] = ["never", "not", "no", "don't", "dont", "nor", "without"];
+
+/// A backticked span read as a repo-relative path, or None.
+fn packet_path(code: &str) -> Option<String> {
+    let mut t = code.trim().trim_start_matches("./").replace('\\', "/");
+    if let Some((head, tail)) = t.rsplit_once(':') {
+        if !tail.is_empty() && tail.chars().all(|c| c.is_ascii_digit() || c == '-') {
+            t = head.to_string();
+        }
+    }
+    let mut depth = 0i32;
+    for c in t.chars() {
+        match c {
+            '<' => depth += 1,
+            '>' => depth -= 1,
+            c if c.is_whitespace() && depth <= 0 => return None,
+            _ => {}
+        }
+    }
+    let bad_start = t.starts_with(['/', '~', '$', '-']) || t.chars().nth(1) == Some(':');
+    if t.is_empty() || bad_start || !t.contains('/') || t.contains("://") || t.contains(['=', '|', '"', '\'', '(', ')', '{', '}', ';']) {
+        return None;
+    }
+    Some(t)
+}
+
+fn words(s: &str) -> Vec<String> {
+    s.replace('\u{2019}', "'").split(|c: char| !(c.is_alphanumeric() || c == '\'')).filter(|w| !w.is_empty()).map(|w| w.to_lowercase()).collect()
+}
+
+/// The clause asks for a write: it holds a write verb, and no negation stands before the last one.
+fn asks_write(clause: &str) -> bool {
+    let w = words(clause);
+    match w.iter().rposition(|x| WRITE_VERBS.contains(&x.as_str())) {
+        Some(at) => !w[..at].iter().any(|x| NEGATIONS.contains(&x.as_str())),
+        None => false,
+    }
+}
+
+/// The write paths one line of a packet names (see the block above), in order.
+fn line_writes(line: &str) -> Vec<String> {
+    let pieces: Vec<&str> = line.split('`').collect();
+    let n = pieces.len();
+    let (mut label, mut clause, mut out) = (false, String::new(), Vec::new());
+    for (k, piece) in pieces.iter().enumerate() {
+        let code = k % 2 == 1 && !(n % 2 == 0 && k == n - 1);
+        if code {
+            if let Some(p) = packet_path(piece) {
+                if label || asks_write(&clause) {
+                    out.push(p);
+                }
+            }
+            continue;
+        }
+        let glue = piece.trim().trim_start_matches(',').trim();
+        if k > 0 && k + 1 < n && ["", "and", "or", "/", "+", "plus"].contains(&glue) {
+            continue; // `a`, `b` and `c`: one list, one clause
+        }
+        let chars: Vec<char> = piece.chars().collect();
+        for (i, &c) in chars.iter().enumerate() {
+            let soft = match chars.get(i + 1) {
+                None => true,
+                Some(&x) => !(x.is_alphanumeric() || x == '/' || x == '\\' || x == '.'),
+            };
+            if soft && matches!(c, '.' | ';' | '!' | '?') {
+                label = false;
+                clause.clear();
+            } else if c == '(' {
+                clause.clear(); // a parenthesis names, it does not order: "Name the test O should write (`app/test/x.test.js`)"
+            } else if soft && matches!(c, ',' | ':') {
+                if c == ':' {
+                    let w = clause.trim_end_matches(|x: char| x == '*' || x == '_' || x.is_whitespace());
+                    if w.ends_with("Allow") || w.ends_with("Hand-back") || w.ends_with("Handback") {
+                        label = true;
+                    }
+                }
+                clause.clear();
+            } else {
+                clause.push(c);
+            }
+        }
+    }
+    out
+}
+
+/// A packet's sections: (the heading's text after any `#`, emphasis and a leading "Node ", its level), whether it is Harmonia's or his
+/// words, and its lines (1-based line number, text). The text before the first heading has no heading.
+struct Section {
+    head: Option<(String, usize)>,
+    not_a_node: bool,
+    lines: Vec<(usize, String)>,
+}
+
+/// The heading is node `id`'s: it starts with the id, then ends or goes on with a mark that cannot be part of an id's word
+/// (`### gate, pane O`, `## Node rust (E): …`), so `gate-review` is not `gate`'s.
+fn heads_node(head: &str, id: &str) -> bool {
+    head.strip_prefix(id).is_some_and(|r| r.is_empty() || r.starts_with([',', ' ', '(', ':', '*', '`', '_', '.']))
+}
+
+fn heading(line: &str) -> Option<(usize, &str)> {
+    let t = line.trim_start();
+    let level = t.chars().take_while(|&c| c == '#').count();
+    let rest = &t[level..];
+    (level > 0 && rest.starts_with(char::is_whitespace)).then(|| (level, rest.trim()))
+}
+
+fn sections(text: &str) -> Vec<Section> {
+    let mut out = vec![Section { head: None, not_a_node: false, lines: Vec::new() }];
+    let mut fence = false;
+    for (i, line) in text.lines().enumerate() {
+        let t = line.trim_start();
+        if t.starts_with("```") || t.starts_with("~~~") {
+            fence = !fence;
+            continue;
+        }
+        if fence {
+            continue;
+        }
+        if let Some((level, h)) = heading(line) {
+            let mut first = h.trim_start_matches(['*', '`', '_']);
+            // `get`, not a slice: a heading may hold a character wider than a byte where "node " would end (the scan's panic)
+            if first.get(..5).is_some_and(|p| p.eq_ignore_ascii_case("node ")) {
+                first = first[5..].trim_start().trim_start_matches(['*', '`', '_']);
+            }
+            let first = first.to_string();
+            let low = h.to_lowercase();
+            let not_a_node = low.contains("harmonia") || low.contains("his words") || low.contains("verbatim");
+            out.push(Section { head: Some((first, level)), not_a_node, lines: Vec::new() });
+            continue;
+        }
+        out.last_mut().unwrap().lines.push((i + 1, line.to_string()));
+    }
+    out
+}
+
+/// The placeholders of a write path resolved for one node; an unknown one stays as written.
+fn resolve(p: &str, n: &Node, lap: &str) -> String {
+    let stem = n.handback.rsplit('/').next().unwrap_or(&n.handback);
+    let stem = stem.strip_suffix(".md").unwrap_or(stem);
+    let mut out = String::new();
+    let mut rest = p;
+    while let Some(a) = rest.find('<') {
+        let Some(b) = rest[a..].find('>') else { break };
+        let inner = rest[a + 1..a + b].to_lowercase();
+        out.push_str(&rest[..a]);
+        let v = if inner.contains("hand-back") || inner.contains("handback") {
+            stem
+        } else if inner.contains("letter") || inner.contains("pane") || inner.contains("seat") {
+            n.pane.as_str()
+        } else if inner.contains("node") || inner == "id" {
+            n.id.as_str()
+        } else if inner.contains("lap") {
+            lap
+        } else {
+            &rest[a..a + b + 1]
+        };
+        out.push_str(v);
+        rest = &rest[a + b + 1..];
+    }
+    out.push_str(rest);
+    out
+}
+
+/// Each node's packet (read through `read`, repo-relative path → text, None when it is not a file) against the node's write set.
+/// `only`: the node ids to check (an extension checks the nodes it adds); None checks all. Returns why the graph is refused, or None.
+pub fn packet_write_problem(g: &Graph, only: Option<&[String]>, read: &mut dyn FnMut(&str) -> Option<String>) -> Option<String> {
+    let ids: Vec<&str> = g.nodes.iter().map(|n| n.id.as_str()).collect();
+    let mut problems = Vec::new();
+    for n in g.nodes.iter().filter(|n| only.map_or(true, |o| o.contains(&n.id))) {
+        let Some(text) = read(&n.packet) else { continue };
+        let secs = sections(&text.replace("\r\n", "\n"));
+        let shared = g.nodes.iter().filter(|m| m.packet == n.packet).count();
+        let own = |s: &Section| s.head.as_ref().is_some_and(|(h, _)| heads_node(h, &n.id));
+        if shared > 1 && !secs.iter().any(own) {
+            problems.push(format!(
+                "node {}: its packet {} is shared by {shared} nodes and has no heading for it (`### {}, pane {}` or `## Node {} ({})`), so what it may write cannot be read",
+                n.id, n.packet, n.id, n.pane, n.id, n.pane
+            ));
+            continue;
+        }
+        let set = crate::graph_gates::write_set(&n.handback, &n.pane, &n.allow);
+        let allowed = |p: &str| {
+            let probe = if p.ends_with('/') { format!("{p}x") } else { p.to_string() };
+            [probe.clone(), format!("exo_memory/{probe}")].iter().any(|q| set.iter().any(|g| crate::graph_gates::glob_match(g, q)))
+        };
+        // Whose section each one is: a node's heading holds through its deeper headings.
+        let mut whose: Option<(bool, usize)> = None; // (this node's, its level) while inside some node's section
+        for s in &secs {
+            let mine = match &s.head {
+                None => !s.not_a_node,
+                Some((h, level)) => {
+                    if whose.is_some_and(|(_, l)| *level <= l) {
+                        whose = None;
+                    }
+                    if let Some(id) = ids.iter().find(|id| heads_node(h, id)) {
+                        whose = Some((*id == n.id, *level));
+                    }
+                    match whose {
+                        Some((m, _)) => m,
+                        None => !s.not_a_node,
+                    }
+                }
+            };
+            if !mine {
+                continue;
+            }
+            for (at, line) in &s.lines {
+                for p in line_writes(line) {
+                    let r = resolve(&p, n, &g.lap);
+                    if !allowed(&r) {
+                        problems.push(format!("node {}: {}:{at} asks it to write {r}", n.id, n.packet));
+                    }
+                }
+            }
+        }
+    }
+    if problems.is_empty() {
+        return None;
+    }
+    let k = problems.len();
+    let shown = problems.iter().take(8).cloned().collect::<Vec<_>>().join("; ");
+    Some(format!(
+        "{k} problem(s) between the packet and what the gates let a node write (its allow, its hand-back, the hand-back's _evidence \
+         folder, exo_memory/map/<pane>.md): {shown}{}. Add the path to the node's allow in the graph, or change the packet, then register again",
+        if k > 8 { "; …" } else { "" }
+    ))
+}
+
 #[cfg(test)]
 mod graph_register_tests {
     use super::*;
@@ -758,5 +1009,194 @@ mod graph_register_tests {
         }
         let e = blob_of(Path::new("C:/w"), "x", &mut |_| Err("git could not run: x".to_string())).unwrap_err();
         assert!(e.contains("could not run"), "{e}");
+    }
+
+    // ── D739 (O): the packet's write paths against each node's write set ──────────────────────────────────────────────────────────
+
+    /// A file at a commit of this repository, or None (the real inputs of the packet-vs-gate class).
+    pub(crate) fn at(sha: &str, rel: &str) -> Option<String> {
+        let o = std::process::Command::new("git").args(["show", &format!("{sha}:{rel}")]).current_dir(env!("CARGO_MANIFEST_DIR")).output().unwrap();
+        o.status.success().then(|| String::from_utf8(o.stdout).unwrap())
+    }
+    /// The lap's graph at `graph_sha`, its packets at `packet_sha`, through the registration's check.
+    fn real(lap: &str, graph_sha: &str, packet_sha: &str) -> Option<String> {
+        let g = parse(&at(graph_sha, &format!("exo_memory/loop/graph_{lap}.json")).expect("the graph at that commit")).unwrap();
+        packet_write_problem(&g, None, &mut |rel| at(packet_sha, rel))
+    }
+
+    const TWO: &str = r#"{"lap":"D990","base":{"C:/w/lighthouse":"912d7bf23"},"nodes":[
+      {"id":"a","pane":"A","packet":"exo_memory/loop/p.md","handback":"exo_memory/handback/p-a-A_2026-12-19.md","allow":["src/a.rs"],"tests":[]},
+      {"id":"b","pane":"B","packet":"exo_memory/loop/p.md","handback":"exo_memory/handback/p-b-B_2026-12-19.md","allow":[],"tests":[]}],
+      "edges":[{"from":"a","to":"b","gates":["scope"]}]}"#;
+    const PACKET: &str = "# Packet D990\n## Read first\n- `exo_memory/loop/scan.md` :9-21.\n### a, pane A\nDo the thing.\nAllow: `src/a.rs`. Hand-back: `exo_memory/handback/p-a-A_2026-12-19.md`.\n### b, pane B\nRead a.\nAllow: none outside your evidence folder. Hand-back: `exo_memory/handback/p-b-B_2026-12-19.md`.\n";
+
+    fn check(packet: &str) -> Option<String> {
+        packet_write_problem(&parse(TWO).unwrap(), None, &mut |_| Some(packet.to_string()))
+    }
+    /// PACKET with `text` added at the end of node a's section.
+    fn in_a(text: &str) -> String {
+        PACKET.replace("### b, pane B", &format!("{text}\n### b, pane B"))
+    }
+
+    #[test]
+    fn d739_this_laps_graph_and_packet_register() {
+        assert_eq!(real("D739", "b4e9f4595", "b4e9f4595"), None);
+    }
+
+    #[test]
+    fn d738_trim2_the_packet_that_sent_every_builders_carry_to_pinned_is_refused() {
+        let why = real("D738", "90ff3215f", "90ff3215f").expect("the packet at 90ff3215f registered");
+        assert!(why.contains("node trim2: exo_memory/loop/packet_d738_step2_2026-12-19.md:89 asks it to write exo_memory/pinned/A.md"), "{why}");
+    }
+
+    #[test]
+    fn d738_the_corrected_packet_at_9a69f15c7_registers() {
+        assert_eq!(real("D738", "90ff3215f", "9a69f15c7"), None);
+    }
+
+    #[test]
+    fn l382_a_path_in_parentheses_after_write_names_another_seats_file_and_registers() {
+        assert_eq!(real("L382", "b4e9f4595", "b4e9f4595"), None);
+        assert_eq!(check(&in_a("**Name the test O should write** (`exo_memory/pinned/A.md`): what it can pin.")), None);
+    }
+
+    #[test]
+    fn a_heading_with_a_wide_character_where_node_would_end_does_not_panic() {
+        for h in ["### abcd—x", "## Node—a", "#### é"] {
+            assert_eq!(check(&in_a(h)), None, "{h}");
+        }
+    }
+
+    #[test]
+    fn a_packet_whose_writes_are_all_inside_each_nodes_allow_registers() {
+        assert_eq!(check(PACKET), None);
+    }
+
+    #[test]
+    fn a_write_in_prose_outside_the_nodes_allow_is_refused_naming_the_node_the_line_and_the_path() {
+        let why = check(&in_a("When it is done, write `exo_memory/pinned/A.md` and commit it.")).expect("passed");
+        assert!(why.contains("node a: exo_memory/loop/p.md:7 asks it to write exo_memory/pinned/A.md"), "{why}");
+        assert!(why.contains("Add the path to the node's allow in the graph, or change the packet"), "{why}");
+    }
+
+    #[test]
+    fn a_write_the_packet_forbids_is_not_asked() {
+        for t in [
+            "Never write it to `exo_memory/pinned/A.md`.",
+            "**Write it to `exo_memory/handback/p-a-A_2026-12-19_evidence/carry.md`, NOT to `exo_memory/pinned/`** (pinned is no one's).",
+            "Do not commit `exo_memory/pinned/A.md`.",
+            "Don't edit `src/b.rs`.",
+        ] {
+            assert_eq!(check(&in_a(t)), None, "{t}");
+        }
+    }
+
+    #[test]
+    fn a_negation_after_the_write_verb_does_not_cancel_it() {
+        assert!(check(&in_a("Write with no delay `exo_memory/pinned/A.md`.")).is_some());
+    }
+
+    #[test]
+    fn a_path_named_without_a_write_verb_is_not_a_write() {
+        for t in ["Read `exo_memory/pinned/main.md` first.", "The chair's carry `exo_memory/pinned/main.md` has been committed after that.", "Cite `src/b.rs:12`, written by B."] {
+            assert_eq!(check(&in_a(t)), None, "{t}");
+        }
+    }
+
+    #[test]
+    fn an_allow_line_path_the_graph_does_not_hold_is_refused() {
+        let why = check(&PACKET.replace("Allow: `src/a.rs`.", "Allow: `src/a.rs`, `src/MAP.md`.")).expect("passed");
+        assert!(why.contains("node a") && why.contains("src/MAP.md"), "{why}");
+    }
+
+    #[test]
+    fn a_hand_back_line_that_is_not_the_graphs_hand_back_is_refused() {
+        let why = check(&PACKET.replace("Hand-back: `exo_memory/handback/p-b-B_2026-12-19.md`", "Hand-back: `exo_memory/handback/p-b-B_2026-12-20.md`")).expect("passed");
+        assert!(why.contains("node b") && why.contains("p-b-B_2026-12-20.md"), "{why}");
+    }
+
+    #[test]
+    fn a_write_in_a_section_every_node_reads_is_checked_for_every_node() {
+        let why = check(&format!("{PACKET}## Every builder\nAfter your hand-back, write `exo_memory/pinned/<your letter>.md`, under 4,000 B.\n")).expect("passed");
+        assert!(why.contains("node a") && why.contains("exo_memory/pinned/A.md") && why.contains("node b") && why.contains("exo_memory/pinned/B.md"), "{why}");
+        assert!(why.starts_with("2 problem(s) between the packet"), "{why}");
+    }
+
+    #[test]
+    fn harmonias_steps_and_his_words_are_not_a_nodes_orders() {
+        let p = format!("{PACKET}## His words, verbatim\n\"write `exo_memory/pinned/x.md` now\"\n## For Harmonia, at the landing\n0. Copy each carry to `exo_memory/pinned/<letter>.md` and commit `src/MAP.md`.\n");
+        assert_eq!(check(&p), None);
+    }
+
+    #[test]
+    fn a_fenced_block_is_not_read() {
+        assert_eq!(check(&in_a("```\nwrite `exo_memory/pinned/A.md`\n```")), None);
+    }
+
+    #[test]
+    fn a_write_in_one_nodes_section_is_not_another_nodes() {
+        assert_eq!(check(&in_a("Write `src/a.rs` with the fix.")), None, "src/a.rs is a's, and only a reads a's section");
+        assert!(check(&PACKET.replace("Read a.", "Write `src/a.rs` with the fix.")).expect("b may not write src/a.rs").contains("node b"));
+    }
+
+    #[test]
+    fn a_deeper_heading_inside_a_nodes_section_stays_that_nodes() {
+        assert_eq!(check(&in_a("#### The fix\nWrite `src/a.rs`.")), None);
+        let p = format!("{PACKET}## Every builder\nWrite `src/a.rs`.\n");
+        assert!(check(&p).expect("b may not").contains("node b"), "a heading at the section's own level ends it");
+    }
+
+    #[test]
+    fn the_nodes_own_hand_back_evidence_and_map_line_are_writable_with_placeholders_resolved() {
+        let p = format!("{PACKET}## Every builder\nWrite your carry to `exo_memory/handback/<your hand-back's name>_evidence/carry.md` and commit `exo_memory/map/<letter>.md`. Evidence goes to `exo_memory/handback/<your hand-back's name>_evidence/`; write there.\n");
+        assert_eq!(check(&p), None);
+    }
+
+    #[test]
+    fn an_unknown_placeholder_stays_as_written_and_is_refused() {
+        assert!(check(&in_a("Write `exo_memory/handback/<packet>_<YYYY-MM-DD>.md`.")).is_some());
+    }
+
+    #[test]
+    fn a_list_after_a_write_verb_is_written_whole() {
+        let why = check(&in_a("Write `src/a.rs`, `exo_memory/pinned/A.md` and `src/c.rs`.")).expect("passed");
+        assert!(why.contains("exo_memory/pinned/A.md") && why.contains("src/c.rs") && why.starts_with("2 problem(s)"), "{why}");
+    }
+
+    #[test]
+    fn a_folder_and_a_line_suffix_are_read_as_paths() {
+        assert!(check(&in_a("Write into `exo_memory/pinned/`.")).expect("a folder passed").contains("exo_memory/pinned/"));
+        assert_eq!(check(&in_a("Edit `src/a.rs:12-20`.")), None);
+    }
+
+    #[test]
+    fn a_packet_shared_by_several_nodes_with_no_heading_for_one_is_refused() {
+        let why = check(&PACKET.replace("### b, pane B", "### the review")).expect("passed");
+        assert!(why.contains("node b: its packet exo_memory/loop/p.md is shared by 2 nodes and has no heading for it"), "{why}");
+    }
+
+    #[test]
+    fn a_heading_may_read_node_id_and_a_longer_id_is_not_the_shorter_ids_heading() {
+        assert_eq!(check(&PACKET.replace("### a, pane A", "## Node a (A): the thing")), None);
+        let why = check(&PACKET.replace("### b, pane B", "### b2, pane B")).expect("b2 was read as b");
+        assert!(why.contains("node b: its packet exo_memory/loop/p.md is shared by 2 nodes and has no heading for it"), "{why}");
+    }
+
+    #[test]
+    fn a_packet_for_one_node_alone_is_read_whole_with_no_heading() {
+        let g = parse(&TWO.replacen("exo_memory/loop/p.md", "exo_memory/loop/pa.md", 1)).unwrap();
+        let mut read = |rel: &str| Some(if rel.ends_with("pa.md") { "Write `src/a.rs`.\n".to_string() } else { PACKET.to_string() });
+        assert_eq!(packet_write_problem(&g, None, &mut read), None);
+        let mut read = |rel: &str| Some(if rel.ends_with("pa.md") { "Write `src/z.rs`.\n".to_string() } else { PACKET.to_string() });
+        assert!(packet_write_problem(&g, None, &mut read).expect("passed").contains("node a: exo_memory/loop/pa.md:1 asks it to write src/z.rs"));
+    }
+
+    #[test]
+    fn a_packet_not_on_disk_is_left_to_its_delivery_and_only_names_the_nodes_checked() {
+        let g = parse(TWO).unwrap();
+        assert_eq!(packet_write_problem(&g, None, &mut |_| None), None);
+        let p = PACKET.replace("Read a.", "Write `exo_memory/pinned/B.md`.");
+        assert_eq!(packet_write_problem(&g, Some(&["a".to_string()]), &mut |_| Some(p.clone())), None);
+        assert!(packet_write_problem(&g, Some(&["b".to_string()]), &mut |_| Some(p.clone())).is_some());
     }
 }

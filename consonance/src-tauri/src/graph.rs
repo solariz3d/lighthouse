@@ -952,7 +952,21 @@ pub fn root_packets_here(rel: &str) -> Result<(), String> {
     let Ok(g) = std::fs::read_to_string(root.join(&rel)).map_err(|e| e.to_string()).and_then(|t| crate::graph_register::parse(&t)) else {
         return Ok(());
     };
-    root_packet_problem(&root, &g).map_or(Ok(()), Err)
+    root_packet_problem(&root, &g).or_else(|| packet_writes_problem(&root, &g, None)).map_or(Ok(()), Err)
+}
+
+/// D739 (O): each node's packet, read from the checkout, against what the node's gates let it write (graph_register.rs
+/// `packet_write_problem`); `only` limits it to the nodes an extension adds.
+pub fn packet_writes_problem(root: &Path, g: &Schema, only: Option<&[String]>) -> Option<String> {
+    let mut read = |rel: &str| {
+        let at = root.join(rel);
+        if at.is_file() {
+            std::fs::read_to_string(at).ok()
+        } else {
+            None
+        }
+    };
+    crate::graph_register::packet_write_problem(g, only, &mut read)
 }
 
 /// The ledger's record of an extension: `new` extends `old`, adding `added`. A `graph-edge` EVENT row (every baton reader skips it)
@@ -1056,7 +1070,7 @@ pub fn extend_at(root: Option<&Path>, rel: &str, data: &Path, now: u64, git: &mu
     })?;
     let old = crate::graph_register::parse(&old_text).map_err(|e| format!("the registered graph (git-blob {}) does not parse now ({e})", reg.digest))?;
     let added = extension_problem(&old, &new)?;
-    if let Some(why) = root_packet_problem(root, &new) {
+    if let Some(why) = root_packet_problem(root, &new).or_else(|| packet_writes_problem(root, &new, Some(&added))) {
         return Err(why);
     }
     let claims = IN_FLIGHT.lock().unwrap_or_else(|p| p.into_inner());
@@ -3157,6 +3171,29 @@ mod tests {
         let _ = std::fs::remove_dir(&link); // the link alone, before anything can panic: the scratch folder is removed after
         let why = why.expect("a packet outside the checkout passed");
         assert!(why.contains("resolves outside the checkout"), "{why}");
+    }
+
+    #[test]
+    fn d739_registration_reads_each_packets_writes_from_the_checkout() {
+        let x = Ext::new("D987");
+        let g = crate::graph_register::parse(&V1.replace("LAP", "D987")).unwrap();
+        assert_eq!(packet_writes_problem(&x.repo, &g, None), None, "control");
+        std::fs::write(x.repo.join("exo_memory/loop/p3.md"), "Then write `exo_memory/pinned/C.md`.\n").unwrap();
+        let why = packet_writes_problem(&x.repo, &g, None).expect("a non-root's write outside its allow passed");
+        assert!(why.contains("node n3: exo_memory/loop/p3.md:1 asks it to write exo_memory/pinned/C.md"), "{why}");
+        let body = body(&src("src/graph.rs"), "\npub fn root_packets_here(");
+        assert!(body.contains("root_packet_problem(&root, &g).or_else(|| packet_writes_problem(&root, &g, None))"), "{body}");
+    }
+
+    #[test]
+    fn d739_an_extension_is_refused_when_an_added_nodes_packet_writes_outside_its_allow() {
+        let x = Ext::new("D988");
+        std::fs::write(x.repo.join("exo_memory/loop/p4.md"), "Write `exo_memory/pinned/A.md`.\n").unwrap();
+        x.write(&v2(r#",{"from":"n3","to":"n4","gates":["scope"]}"#));
+        let why = x.extend().expect_err("an added node's write outside its allow was extended");
+        assert!(why.contains("node n4") && why.contains("exo_memory/pinned/A.md"), "{why}");
+        std::fs::write(x.repo.join("exo_memory/loop/p4.md"), "Write `exo_memory/handback/h4_evidence/carry.md`.\n").unwrap();
+        x.extend().expect("a write inside its own evidence folder was refused");
     }
 
     #[test]
