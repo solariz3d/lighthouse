@@ -45,3 +45,8 @@ Any packet that makes a model call names the model: `/model` saved fable as the 
 
 ## Absent
 No scan file exists for any lap. No count of passes per inquiry exists. Nothing measures a pass's cost on its own; F4 starts it.
+
+## Added 12-19 00:0x D: the seed and the recall are this loop's other two parts
+His, 12-18 23:5x D, asked whether the new way is good and answered with its weak points (the librarian's check at the end, each pass writing why it missed): "thats also where the other fix comes in where we mix the memorycore seed thingy mabobs".
+- **The seed is gap 5.** The scan file is the pass condensed before the threads dissolve, his 12-18 23:0x: "we need to take the transcript before it dissolves and condense it into an elegant artifact that quantizes the pattern of the context into a seed" (`librarian/2026-12-18.md:6`). It is what every fresh seat wakes into for the next pass. Built inside this lap.
+- **The recall covers the check.** A fresh librarian scanning a landing is the case the recall hook is for: the room's lines in front of the seat before it answers (`loop/map_recall_lighthouse_2026-12-18-D.md`). The scan is also the recall's exam B as it stands (the same check on fresh seats, with and without). The recall's build stays behind this lap at his order; the loop is where it gets measured.
