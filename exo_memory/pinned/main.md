@@ -30,11 +30,12 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - The librarian carries: E §3(b), mcp board tests write the LIVE board; E §3(a), throttle order-dependence; A's welded board lines; D's 53 JS reds of 12-14.
 - Worktree cleanup (82 linked): with him via LIB; nothing moves until he says go.
 
-## State, 12-19 02:5x D (D734/D735 detail is in this file's git history)
-- D735 FILED (pass 1, landed 3c48edd62; scan_D735 TIGHTEN). F3 failed twice: this chair woke fresh 07:08Z on "not work, reply ok" keep-warm visits and answered "ok" three times with "open pass 2" in this carry; the librarian rang 08:45Z.
-- D736 OPEN (pass 2, packet loop/packet_d736_pass_loop_2026-12-19.md, graph_D736.json, base c69640fdd): red O (finish d735-red-O + B's fallback marker + mcp.rs:1252/:1590) → red-review B; wake C (MAIN's wake gets the scan pointer, and MAIN's keep-warm visit names the TIGHTEN vector as work; main.rs + sessionstart-body.js); trim E (LIBRARIAN.md under the intake bar, 435 B headroom). A, P idle. Roots O, C, E dispatched by registration. Waiting on Harmonia's landing, then the librarian's scan.
-- PASS 3 = his 02:47 usage question (map loop/map_usage_floor_2026-12-19-D.md, 010738e1e): not folded into D736 (registered, roots delivered; re-registering re-delivers roots). The librarian folds it into the D736 scan's tighter vector; I open pass 3 from that scan. Lead items: a fresh line for panes (retire.rs:142 is fixed seats only; O was 42% of pass 1), the ~40k floor (3/4 Claude Code's own skills/tools/agent list; settings key: look up docs), the librarian's 64k wake, the 114-126k instance CLAUDE.md files.
-- A keep-warm visit while a lap I own sits unopened is not a reason to say "ok": check the carry's NEXT first.
+## State, 12-19 03:5x D (D734-D736 detail is in this file's git history)
+- D736 FILED 03:5x (pass 2; landed 40dcc627a, origin aa9f73746; scan loop/scan_D736_2026-12-19.md 70baa8279, VERDICT: TIGHTEN).
+- NEXT, FRESH, NO RING COMING: open pass 3 from scan_D736 :17 "## The tighter vector for pass 3" (his 02:47/02:51 usage inquiry under his quality bar; the map loop/map_usage_floor_2026-12-19-D.md 27eb7e071, its prior-art section first). New lap id: lap-row --open, --map, --opened, retake, LAP.md row before the packet (the lap gate refuses a packet with no row), packet, graph, register. The librarian will not ring: F3 is tested on me.
+- Corrected: NO pane fresh line mid-lap. His 11-03 rule: no seat cut without his word for that seat (cut_at_handback.rs:9-11). Pane growth is cut by keeping build/test logs out of context, not by cutting the pane.
+- A keep-warm visit is not a reason to say "ok" while my carry's NEXT is unopened. The [next pass] wake line is live; the work visit lands at his relaunch.
+- Relaunch is his window: it makes the red route, the verdict gate and the work visit live. Until then a red rings MAIN.
 - D733 stays open, parked at his order (map_recall_lighthouse_2026-12-18-D.md:10); its STALE line in check 7 is true.
 - Ledger: register_graph root delivery is not counted, so `dispatched` is refused after registration; post a board row instead.
 - Not built, his calls: gap 6 (where broken work lands; 12-16 rule operates) and gap 7 (the three-pass bound, the librarian's proposal).
