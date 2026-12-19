@@ -138,12 +138,15 @@ test('a seat that is neither fixed nor a builder is served as before: after a co
   assert.strictEqual(run(w, { source: 'startup', cwd: w.cwd }).stdout, '', 'startup');
 });
 
+// AMENDED BY NAME (D738, pane E): these two rows ran as a builder; a builder now has its own cap (BUILDER_CAP, rows below), so they run
+// on a seat that is neither fixed nor a builder, where the 2,000-byte rule still holds. Same assertions.
+const otherWorld = (pinned) => world({ seat: 'third-place', pinned });
 test('a file over 2,000 bytes is injected up to the cap with a line saying it was cut, never dropped', () => {
   // 1,999 ASCII bytes and then a 3-byte character straddling the cap: the cut must not split it.
   const head = 'a'.repeat(1999), body = head + '—' + 'tail that is past the cap\n'.repeat(40);
-  const w = builderWorld(body);
+  const w = otherWorld(body);
   const size = Buffer.byteLength(body);
-  const r = runAsPane(w, 'compact');
+  const r = run(w, { source: 'compact', cwd: w.cwd });
   assert.strictEqual(r.status, 0);
   assert.ok(r.ctx.includes(head), 'the first 1,999 bytes are there');
   assert.ok(!r.ctx.includes('tail that is past the cap'), 'nothing past the cap');
@@ -151,14 +154,14 @@ test('a file over 2,000 bytes is injected up to the cap with a line saying it wa
   const cut = r.ctx.split('\n').find((l) => /\bcut\b/i.test(l));
   assert.ok(cut, 'a line says it was cut');
   assert.ok(cut.includes(String(size)) || cut.includes(size.toLocaleString('en-US')), `the cut line gives the file's size (${size}): ${cut}`);
-  assert.ok(cut.includes(`exo_memory/pinned/${LETTER}.md`), 'the cut line names the file to open for the rest');
+  assert.ok(cut.includes('exo_memory/pinned/third-place.md'), 'the cut line names the file to open for the rest');
   assert.ok(ledger(w).some((x) => x.event === 'emitted' && x.cut === true), 'the ledger records the cut');
 });
 
 test('a file of exactly 2,000 bytes is whole and carries no cut line', () => {
   const body = 'b'.repeat(2000);
-  const w = builderWorld(body);
-  const r = runAsPane(w, 'compact');
+  const w = otherWorld(body);
+  const r = run(w, { source: 'compact', cwd: w.cwd });
   assert.ok(r.ctx.includes(body));
   assert.ok(!/\bcut\b/i.test(r.ctx));
   assert.deepStrictEqual(ledger(w).filter((x) => x.event === 'emitted').map((x) => [x.bytes, x.cut]), [[2000, false]], 'the ledger records it whole, not cut');
@@ -288,6 +291,29 @@ test('a fixed seat with no carry file at a startup: no output, one ledger row, t
 
 const { HOOK_CAP } = require('./sessionstart-body.js');
 const pinned = require('./sessionstart-pinned.js');
+
+// D738 (pane E): a builder is told to keep its carry under 4,000 bytes (the packet's "Every builder: your carry"); at the old 2,000 it came back
+// cut at half. A builder has its own cap, BUILDER_CAP; other seats keep CAP and the fixed seats FIXED_CAP.
+test('a builder\'s carry of exactly 4,000 bytes comes through whole, with no cut line, at a startup', () => {
+  const body = 'e'.repeat(4000);
+  const w = builderWorld(body);
+  const r = runAsPane(w, 'startup');
+  assert.strictEqual(r.status, 0);
+  assert.ok(r.ctx && r.ctx.includes(body), 'all 4,000 bytes');
+  assert.ok(!/\bcut\b/i.test(r.ctx), 'no cut line');
+  assert.deepStrictEqual(ledger(w).filter((x) => x.event === 'emitted').map((x) => [x.bytes, x.cut, x.letter]), [[4000, false, LETTER]]);
+});
+
+test('a builder\'s carry over 4,000 bytes is cut at 4,000 with the cut line naming its letter\'s file, never mid-character', () => {
+  const head = 'e'.repeat(3999), body = head + '—' + 'past the builder cap\n'.repeat(40);
+  const w = builderWorld(body);
+  const r = runAsPane(w, 'startup');
+  assert.ok(r.ctx.includes(head), 'the first 3,999 bytes');
+  assert.ok(!r.ctx.includes('past the builder cap') && !r.ctx.includes('�'), 'nothing past the cap, no split character');
+  const cut = r.ctx.split('\n').find((l) => /\bcut\b/i.test(l));
+  assert.ok(cut && cut.includes('4000') && cut.includes(`exo_memory/pinned/${LETTER}.md`), `the cut line gives the cap and the file: ${cut}`);
+  assert.ok(pinned.BUILDER_CAP === 4000 && pinned.BUILDER_CAP + 500 < pinned.HOOK_CAP, 'the builder cap with its header and cut line stays under the hook cap');
+});
 
 test('the two start hooks hold one hook cap, and the fixed cap with its header and longest cut line stays under it', () => {
   assert.strictEqual(pinned.HOOK_CAP, HOOK_CAP, 'sessionstart-pinned.js and sessionstart-body.js name the same hook cap');
