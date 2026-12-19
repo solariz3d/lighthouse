@@ -509,6 +509,10 @@ pub struct RegisterGraphArgs {
     token: String,
     /// the graph file, repo-relative: exo_memory/loop/graph_<lap>.json
     path: String,
+    /// D738: true to EXTEND the lap's running graph (add nodes, and edges into them) and carry its green forward; false or absent
+    /// registers the file afresh, as before
+    #[serde(default)]
+    extend: bool,
 }
 
 #[derive(serde::Deserialize, schemars::JsonSchema)]
@@ -1249,7 +1253,7 @@ impl ConsonanceMcp {
         Ok(CallToolResult::success(vec![Content::text(out)]))
     }
 
-    #[tool(description = "PANE VERB (graph laps, L370; committee panes only): HAND ON a finished graph node. Pass the path of the hand-back you wrote for your node. The app finds your node in the lap's REGISTERED graph and runs the named gates of every edge out of it. All green: each next node's packet is delivered to its pane (labelled \"[graph:<lap> <from>→<to>]\") and your session starts fresh (its transcript is set aside); a node with several in-edges is delivered once, when the last of them goes green. Any red: nothing is delivered from your node; its red and gate output go to the board and the ledger, and the pass goes on without it and its descendants. You cannot pick the destination: the registered graph does. Refused when no open registered graph names your hand-back, or the graph changed since it was registered. A node with no out-edge is a SINK, and every graph ends at Harmonia, the lander: a sink's hand-on runs the graph's land_gates and your session starts fresh. When every node is in that is neither red nor downstream of a red, the app rings Harmonia once (labelled \"[graph:<lap> →Harmonia]\") with every node's hand-back in graph order, naming each red and its descendants not to land; until then the board says \"green; waiting on <nodes left>\" for each sink that is not the last. If Harmonia is not awake, MAIN is rung red once instead, with that reason and the ring Harmonia should have had, and the baton is the chair's. Do not ring call_librarian for a sink as well. Every use and refusal is posted to the board.")]
+    #[tool(description = "PANE VERB (graph laps, L370; committee panes only): HAND ON a finished graph node. Pass the path of the hand-back you wrote for your node. The app finds your node in the lap's REGISTERED graph and runs the named gates of every edge out of it. All green: each next node's packet is delivered to its pane (labelled \"[graph:<lap> <from>→<to>]\") and your session starts fresh (its transcript is set aside); a node with several in-edges is delivered once, when the last of them goes green. Any red gate: nothing is delivered from your node (a packet that cannot be delivered after the gates were green is a red too, and the packets that did go out stay delivered); its red and gate output go to the board and the ledger, and the pass goes on without it and its descendants. You cannot pick the destination: the registered graph does. Refused when no open registered graph names your hand-back, or the graph changed since it was registered. A node with no out-edge is a SINK, and every graph ends at Harmonia, the lander: a sink's hand-on runs the graph's land_gates and your session starts fresh. When every node is in that is neither red nor downstream of a red, the app rings Harmonia once (labelled \"[graph:<lap> →Harmonia]\") with every node's hand-back in graph order, naming each red and its descendants not to land; until then the board says \"green; waiting on <nodes left>\" for each sink that is not the last. If Harmonia cannot take the ring (not awake, or the write to it failed), MAIN is rung red once instead, with that reason and the ring Harmonia should have had, and the baton is the chair's. Do not ring call_librarian for a sink as well. Every use and refusal is posted to the board.")]
     async fn hand_on(
         &self,
         Parameters(HandOnArgs { handback }): Parameters<HandOnArgs>,
@@ -1381,16 +1385,23 @@ impl ConsonanceMcp {
         Ok(CallToolResult::success(vec![Content::text(out)]))
     }
 
-    #[tool(description = "CHAIR VERB (token-gated, Main orchestrator only): register a lap's graph, exo_memory/loop/graph_<lap>.json (L370). The file is validated against the graph schema (unknown keys, unknown gate names and command-shaped test entries are refused), the lap must be open in the ledger, and the file's git-blob is recorded; hand_on refuses a graph whose file has changed since. A node may have several out-edges (the app delivers each) and several in-edges (a join, delivered on the last green one). There is no \"end\": every graph ends at Harmonia, the lander, and a file that still names one is refused, saying: the end is always Harmonia: remove \"end\". A node with no out-edge is a sink; the optional \"land_gates\" (names from the same gate list, default [\"scope\"]) run on each sink's hand-on. Refused too: a cycle, a node no root reaches, a graph with no sink. You dispatch the root nodes (no in-edge) yourself; the app delivers the rest. How to write one: brief/BUILDING.md, \"Writing a graph\". Every registration and every refusal is audited to the board.")]
+    #[tool(description = "CHAIR VERB (token-gated, Main orchestrator only): register a lap's graph, exo_memory/loop/graph_<lap>.json (L370). The file is validated against the graph schema (unknown keys, unknown gate names and command-shaped test entries are refused), the lap must be open in the ledger, and the file's git-blob is recorded; hand_on refuses a graph whose file has changed since. A node may have several out-edges (the app delivers each) and several in-edges (a join, delivered on the last green one). There is no \"end\": every graph ends at Harmonia, the lander, and a file that still names one is refused, saying: the end is always Harmonia: remove \"end\". A node with no out-edge is a sink; the optional \"land_gates\" (names from the same gate list, default [\"scope\"]) run on each sink's hand-on. Refused too: a cycle, a node no root reaches, a graph with no sink, and a root whose packet is not a file on disk in the checkout (D738). The app delivers each root node's packet (no in-edge) at registration, and the rest along the edges. EXTEND (D738, extend: true): to add a node to a running graph, edit the registered file by adding only nodes and edges into them, then register it with extend: true. Every green, red and delivery under the registered file is carried forward, and a new root is delivered. Refused: a changed or removed node, edge, base or land_gates; a new edge into a registered node; a new edge out of a node already handed on (green or red); any hand_on of the lap running now (try again once it settles); a pass already rung; a file git cannot read the registered version of (commit a graph before registering it). Without extend, a registration starts the lap's graph afresh. How to write one: brief/BUILDING.md, \"Writing a graph\". Every registration and every refusal is audited to the board.")]
     async fn register_graph(
         &self,
-        Parameters(RegisterGraphArgs { token, path }): Parameters<RegisterGraphArgs>,
+        Parameters(RegisterGraphArgs { token, path, extend }): Parameters<RegisterGraphArgs>,
     ) -> Result<CallToolResult, McpError> {
         if !self.auth_chair(&token, "register_graph") {
             return Ok(CallToolResult::success(vec![Content::text("refused: bad chair token (the attempt was posted to the board)")]));
         }
         let lap = crate::graph_register::lap_of_graph_path(&path).map(|(_, lap)| lap);
-        let out = tokio::task::spawn_blocking(move || crate::graph_register::register_graph_here(&path, now_ms()))
+        // D738 (O): an extension is its own registration (graph::extend_at); a fresh one first refuses a root whose packet is not on disk
+        let out = tokio::task::spawn_blocking(move || {
+            if extend {
+                crate::graph::extend_graph_here(&path, now_ms())
+            } else {
+                crate::graph::root_packets_here(&path).and_then(|()| crate::graph_register::register_graph_here(&path, now_ms()))
+            }
+        })
             .await
             .unwrap_or_else(|e| Err(format!("the registration could not run ({e})")));
         let registered = out.is_ok();
@@ -5672,7 +5683,7 @@ mod register_graph_tests {
         let s = server(Some("E"));
         let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
         let out = rt
-            .block_on(s.register_graph(Parameters(RegisterGraphArgs { token: "not-the-token".into(), path: "exo_memory/loop/graph_L370.json".into() })))
+            .block_on(s.register_graph(Parameters(RegisterGraphArgs { token: "not-the-token".into(), path: "exo_memory/loop/graph_L370.json".into(), extend: false })))
             .unwrap();
         assert!(text_of(out).starts_with("refused: bad chair token"), "a wrong token was not refused");
         let b = board_texts(&s);
@@ -5888,8 +5899,13 @@ struct BoardRoom {
 #[cfg(test)]
 impl BoardRoom {
     fn take() -> BoardRoom {
+        // D738 (O): one folder per ROOM, not per process. `_dirs` drops before `_scratch` (above), so the next room can take the
+        // guard while this one's folder is still being removed; on one shared name that removal raced the next room's create
+        // (AlreadyExists, PermissionDenied) under a parallel run.
+        static ROOMS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+        let n = ROOMS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
         let dirs = crate::DirsGuard::take();
-        let root = crate::test_scratch::root().join(format!("mcp-board-room-{}", std::process::id()));
+        let root = crate::test_scratch::root().join(format!("mcp-board-room-{}-{n}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let scratch = crate::test_scratch::Scratch::owning(root.clone());
         let (instances, data) = (root.join("instances"), root.join("data"));
@@ -5923,6 +5939,21 @@ mod board_room_tests {
         tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap()
     }
 
+    /// D738 (O), the batch's item 4 (R, p-d736-land-R §2): rooms taken back to back on two threads, as a parallel run takes them,
+    /// never trip on each other's folder (was: AlreadyExists or PermissionDenied creating the room's folders).
+    #[test]
+    fn rooms_taken_back_to_back_on_two_threads_never_trip_on_each_others_folder() {
+        let run = || {
+            for _ in 0..40 {
+                let room = BoardRoom::take();
+                std::fs::write(room.data.join("board.jsonl"), "{}\n").expect("the room's board file");
+            }
+        };
+        let (a, b) = (std::thread::spawn(run), std::thread::spawn(run));
+        let (a, b) = (a.join(), b.join());
+        assert!(a.is_ok() && b.is_ok(), "a room could not be made while another was being put away");
+    }
+
     #[test]
     fn a_verbs_board_row_lands_in_the_rooms_own_board_file() {
         let room = BoardRoom::take();
@@ -5942,7 +5973,7 @@ mod board_room_tests {
         let _room = BoardRoom::take();
         let s = server(Some("E"));
         let _ = rt()
-            .block_on(s.register_graph(Parameters(RegisterGraphArgs { token: "not-the-token".into(), path: "exo_memory/loop/graph_L370.json".into() })))
+            .block_on(s.register_graph(Parameters(RegisterGraphArgs { token: "not-the-token".into(), path: "exo_memory/loop/graph_L370.json".into(), extend: false })))
             .unwrap();
         let b: Vec<String> = s.board.lock().unwrap().iter().map(|e| e.text.clone()).collect();
         assert!(b.iter().any(|t| t.starts_with("register_graph REFUSED")), "the earlier refusal absorbed this test's row: {b:?}");
