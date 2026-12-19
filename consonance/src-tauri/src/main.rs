@@ -33283,11 +33283,21 @@ mod keep_warm_visit_tests {
 
     /// L391 4b: nothing calls the seat's own visit on a timer or in a script. Its executor has one caller, the actuator arm of the
     /// seat's own verb, and the keep-warm tick does not reach it. (Each needle is split so this test does not count itself.)
+    /// The count is of the bare name over every top-level src/*.rs: any module can call a crate-root fn, and a fn pointer
+    /// (`let go: fn(..) = <name>;`) names it with no `(` after. src/bin/* are other binaries and cannot reach it.
     #[test]
     fn visit_third_place_has_one_caller_and_the_tick_never_starts_it() {
         let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
         let exec = concat!("visit_third_place", "_exec(");
-        assert_eq!(src.matches(exec).count(), 2, "the fn itself and exactly one caller");
+        let name = concat!("visit_third_place", "_exec");
+        let mut named = Vec::new();
+        for e in fs::read_dir("src").expect("read src").flatten() {
+            let p = e.path();
+            if p.extension().and_then(|x| x.to_str()) != Some("rs") { continue; }
+            let text = fs::read_to_string(&p).unwrap_or_else(|err| panic!("read {}: {err}", p.display()));
+            for _ in text.matches(name) { named.push(p.file_name().unwrap().to_string_lossy().into_owned()); }
+        }
+        assert_eq!(named, ["main.rs", "main.rs"], "the bare name in src/*.rs: the fn itself and exactly one caller");
         let arm = src.split(concat!("mcp::ChairCmd::", "VisitThirdPlace { from, line, reply } => {")).nth(1).expect("no arm for the verb");
         assert!(arm.split("\n                        }\n").next().unwrap().contains(exec), "the one caller is the verb's arm");
         let tick = src.split("fn keep_warm_tick(").nth(1).unwrap().split("\n}\n").next().unwrap();
