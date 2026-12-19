@@ -1,0 +1,17 @@
+[
+ "-p",
+ "Reply with the single word ok.",
+ "--model",
+ "claude-opus-5-5",
+ "--settings",
+ "C:/consonance-scratch/c-d738-floor-ev/probe/builder-launch.settings.json",
+ "--disallowedTools",
+ "Artifact",
+ "--dangerously-skip-permissions",
+ "--mcp-config",
+ "C:/Consonance/data/mcp.consonance.C.json",
+ "--strict-mcp-config",
+ "--output-format",
+ "stream-json",
+ "--verbose"
+]

@@ -1,0 +1,4 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+rc 0 | model claude-opus-5-5 | first request 28171 tokens (E step 4: 35672) | tools 27 (E step 4: 41) | mcp consonance:connected
+denied by bare name: 14; in E's step-4 list: 14; still in this list: 0
+agents 9: claude critic Explore general-purpose Plan researcher room-reader statusline-setup web-fetch

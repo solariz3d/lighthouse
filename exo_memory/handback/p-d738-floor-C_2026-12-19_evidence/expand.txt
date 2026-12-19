@@ -1,0 +1,13 @@
+equal  FLOOR_LAUNCH_SETTINGS deny = E panes deny (19)
+equal  FLOOR_LAUNCH_SETTINGS skillOverrides = E panes
+equal  BUILDER_LAUNCH_SETTINGS deny = E panes deny (19)
+equal  BUILDER_LAUNCH_SETTINGS skillOverrides = E panes
+equal  LIBRARIAN_LAUNCH_SETTINGS deny = E LIB deny (18)
+equal  LIBRARIAN_LAUNCH_SETTINGS skillOverrides = E LIB
+equal  LIB keeps Workflow
+equal  HOUSED_LAUNCH_SETTINGS deny = E MAIN deny (0)
+equal  HOUSED_LAUNCH_SETTINGS skillOverrides = E MAIN
+equal  HOUSED_LAUNCH_SETTINGS deny = E Harmonia deny (0)
+equal  HOUSED_LAUNCH_SETTINGS skillOverrides = E Harmonia
+tool denies: panes 14, LIB 13, MAIN/Harmonia 0
+all equal
