@@ -337,9 +337,12 @@ the plan, register again.
     `scope` gate), and `tests` the repo-relative `*.test.js` files the `tests` gate runs;
   - `edges`: `{from, to, gates}`, each edge with at least one gate;
   - `land_gates`, optional, default `["scope"]`: the gates run on every sink's hand-on.
-- **The gates** are names from one fixed list: `digest`, `map`, `lap`, `private`, `scope`, `tests` (`graph_gates.rs`'s
-  header says what each checks). `map`, `scope` and `tests` fail closed on a hand-back with no `BASE:` line, so a read
-  that commits nothing gets edges without them.
+- **The gates** are names from one fixed list: `digest`, `map`, `lap`, `private`, `scope`, `tests`, `verdict`
+  (`graph_gates.rs`'s header says what each checks). `map`, `scope` and `tests` fail closed on a hand-back with no `BASE:`
+  line, so a read that commits nothing gets edges without them. `verdict` reads the hand-back's one `VERDICT:` line
+  (COMMITTEE.md, "The hand-back") and is green only on `VERDICT: GREEN`. A HOLD, a RED, a missing line or a malformed one
+  is red. List it on an edge, or in `land_gates`, to stop a held hand-back going on. An edge that does not list it never
+  reads the line.
 - **The shape.** A node with several out-edges fans out: every edge's gates run, all green delivers each next node, and one
   red rings you and delivers nothing from that node. A node with several in-edges is a join, delivered once, when the
   last of them goes green. A node with no out-edge is a sink. There is no `end`: every graph ends at Harmonia. When the

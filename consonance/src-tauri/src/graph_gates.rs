@@ -16,6 +16,10 @@
 //            own hand-back, the hand-back's _evidence folder, or its seat's map line file (exo_memory/map/<pane>.md).
 //   tests    the node's `tests` (repo-relative *.test.js files, checked again here) run as `node --test` in the BASE checkout, through
 //            `heavy-run.js --run --priority belownormal`; ok when it exits 0.
+//   verdict  D734 (D733 piece 5, the gate gap): the hand-back's one machine line, `VERDICT: GREEN | HOLD | RED`, upper case at the
+//            line's start with nothing after the word. Ok only on GREEN. Fails closed: HOLD, RED, no line, two lines, or a near miss
+//            (a line that reads as a verdict line in any case or markdown dress, `**VERDICT:** HOLD`, `verdict: green`, indented) is
+//            red, so a held hand-back cannot pass behind a GREEN line. Only an edge that lists it reads the line; no other gate does.
 //
 // THE CHECKOUT COMES FROM THE HAND-BACK, THE COMMIT FROM THE GRAPH. A pane works in its own worktree, which only the pane can name, and
 // a hand-back that changed a repository already carries `BASE: <checkout> <sha>` (COMMITTEE.md). EVERY BASE line must name the same
@@ -112,6 +116,7 @@ pub fn run_gate_with(name: &str, input: &GateInput, env: &mut dyn Env) -> GateOu
         "private" => private(input, env),
         "scope" => scope(input, env),
         "tests" => tests(input, env),
+        "verdict" => verdict(input, env),
         _ => Err(format!("no such gate: {name} (the gates are: {})", crate::graph_register::GATES.join(", "))),
     };
     match r {
@@ -341,6 +346,87 @@ fn tests(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
     let line = format!("node --test {} in {checkout}: exit {code}; {}{}", input.tests.join(" "), summary.join(", "),
         if fails.is_empty() { String::new() } else { format!("; {}", fails.join("; ")) });
     if code == 0 { Ok(line) } else { Err(line) }
+}
+
+/// The three words the machine line may carry; only the first passes.
+pub const VERDICTS: [&str; 3] = ["GREEN", "HOLD", "RED"];
+
+/// A line that reads as a verdict line: past any blanks and markdown marks (`* _ > # - + | \``) and one list number (`1.` or `1)`),
+/// the word "verdict" in any case, then any marks or blanks, then a colon. The machine line is one; so is every near miss, which the
+/// gate reads as red, never skips.
+fn verdict_shaped(line: &str) -> bool {
+    let marks = |c: char| c.is_whitespace() || "*_>#-+|`".contains(c);
+    let mut t = line.trim_start_matches(marks);
+    let digits = t.len() - t.trim_start_matches(|c: char| c.is_ascii_digit()).len();
+    if digits > 0 && matches!(t[digits..].chars().next(), Some('.' | ')')) {
+        t = t[digits + 1..].trim_start_matches(marks);
+    }
+    match t.get(..7) {
+        Some(head) if head.eq_ignore_ascii_case("verdict") => t[7..].trim_start_matches(|c: char| c.is_whitespace() || "*_`".contains(c)).starts_with(':'),
+        _ => false,
+    }
+}
+
+/// The machine line's word: `VERDICT:` at the line's start, blanks, one of `VERDICTS`, then only blanks. None for anything else.
+fn verdict_word(line: &str) -> Option<&'static str> {
+    let w = line.strip_prefix("VERDICT:")?.trim_matches(|c: char| c == ' ' || c == '\t');
+    VERDICTS.iter().copied().find(|v| *v == w)
+}
+
+/// The verdict gate's text: the file `hand_on` named when that is an absolute path (a worktree's hand-back), read there or red; and
+/// when the room's checkout also holds a copy at the node's hand-back path, that copy must read the same, or red, because a stale
+/// room copy must never decide the verdict (D735). A relative hand-back is read as every gate reads it (`handback_file`).
+fn verdict_text(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
+    let given = PathBuf::from(&input.handback);
+    if !given.is_absolute() {
+        return handback_file(input, env).map(|(_, t)| t.replace("\r\n", "\n"));
+    }
+    if let Some(why) = crate::graph_register::rel_path_problem(&input.node_handback) {
+        return Err(format!("the node's hand-back {} {why}", input.node_handback));
+    }
+    let text = match env.is_file(&given).then(|| env.read(&given)).flatten() {
+        Some(t) => t.replace("\r\n", "\n"),
+        None => return Err(format!("the hand-back handed on, {}, is not a readable file (fail closed)", input.handback)),
+    };
+    if let Some(room) = env.root().map(|r| r.join(&input.node_handback)).filter(|p| *p != given && env.is_file(p)) {
+        let same = env.read(&room).map(|t| t.replace("\r\n", "\n")) == Some(text.clone());
+        if !same {
+            return Err(format!(
+                "two copies disagree: the hand-back handed on, {}, and the room's copy, {}, differ, so the verdict is not read (fail closed)",
+                input.handback,
+                room.display()
+            ));
+        }
+    }
+    Ok(text)
+}
+
+fn verdict(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
+    let text = verdict_text(input, env)?;
+    let hb = &input.node_handback;
+    let found: Vec<(usize, Option<&str>)> = text
+        .trim_start_matches('\u{feff}')
+        .split('\n')
+        .enumerate()
+        .filter(|(_, l)| verdict_shaped(l))
+        .map(|(i, l)| (i + 1, verdict_word(l)))
+        .collect();
+    if let Some((n, _)) = found.iter().find(|(_, w)| w.is_none()) {
+        return Err(format!(
+            "line {n} of {hb} reads as a verdict line but is not the machine form `VERDICT: GREEN|HOLD|RED` (upper case, at the line's \
+             start, no marks, nothing after the word), so the verdict cannot be read (fail closed)"
+        ));
+    }
+    match found.as_slice() {
+        [] => Err(format!("{hb} carries no VERDICT: line; on an edge gated verdict a missing line is red (fail closed)")),
+        [(n, Some("GREEN"))] => Ok(format!("VERDICT: GREEN at line {n} of {hb}")),
+        [(n, Some(w))] => Err(format!("{hb} says VERDICT: {w} at line {n}; only GREEN passes an edge gated verdict")),
+        many => Err(format!(
+            "{hb} carries {} VERDICT: lines (lines {}); a hand-back carries one, so the verdict is not read (fail closed)",
+            many.len(),
+            many.iter().map(|(n, _)| n.to_string()).collect::<Vec<_>>().join(", ")
+        )),
+    }
 }
 
 #[cfg(test)]
@@ -659,6 +745,168 @@ mod graph_gates_tests {
         }
         for (g, p) in [("a/*.rs", "a/b/c.rs"), ("a/**", "b/a/c"), ("a/?.rs", "a/bc.rs"), ("x.md", "X.md"), ("a/b", "a/b/c"), ("a/*", "a"), ("a/*.rs", "a/b.txt")] {
             assert!(!glob_match(g, p), "{g} should not match {p}");
+        }
+    }
+
+    // ── the verdict gate (D734) ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    fn verdict_of(text: &str) -> GateOut {
+        run_gate_with("verdict", &input(), &mut fake(text))
+    }
+
+    #[test]
+    fn verdict_green_is_green_and_names_its_line() {
+        let r = verdict_of("# hand-back\n\nVERDICT: GREEN\n\nBASE: W 912d7bf\nNEXT: y when z\n");
+        assert!(r.ok && r.out.contains("GREEN") && r.out.contains("line 3"), "{r:?}");
+        let r = verdict_of("\u{feff}VERDICT: GREEN\r\nNEXT: y when z\r\n");
+        assert!(r.ok, "a BOM or CRLF hid the line: {r:?}");
+    }
+
+    #[test]
+    fn verdict_hold_or_red_on_a_gated_edge_is_red() {
+        for w in ["HOLD", "RED"] {
+            let r = verdict_of(&format!("# hand-back\nVERDICT: {w}\nNEXT: y when z\n"));
+            assert!(!r.ok && r.out.contains(&format!("VERDICT: {w}")) && r.out.contains("line 2"), "{w}: {r:?}");
+        }
+    }
+
+    #[test]
+    fn a_missing_verdict_line_is_red_and_so_is_a_missing_hand_back() {
+        let r = verdict_of(WITH_BASE);
+        assert!(!r.ok && r.out.contains("no VERDICT:"), "{r:?}");
+        let r = run_gate_with("verdict", &input(), &mut Fake::default());
+        assert!(!r.ok && r.out.contains("no readable hand-back"), "{r:?}");
+    }
+
+    #[test]
+    fn a_lower_case_bolded_or_decorated_verdict_line_is_red_alone_and_beside_a_green_one() {
+        for bad in ["verdict: green", "Verdict: GREEN", "**VERDICT:** GREEN", "**VERDICT**: GREEN", "- VERDICT: GREEN", "> VERDICT: GREEN",
+                    "  VERDICT: GREEN", "`VERDICT: GREEN`", "## VERDICT: GREEN", "| VERDICT: GREEN |", "VERDICT : GREEN"] {
+            let r = verdict_of(&format!("# hand-back\n{bad}\nNEXT: y when z\n"));
+            assert!(!r.ok && r.out.contains("line 2"), "{bad:?} alone: {r:?}");
+            let r = verdict_of(&format!("# hand-back\nVERDICT: GREEN\n\n{}\nNEXT: y when z\n", bad.replace("GREEN", "HOLD").replace("green", "hold")));
+            assert!(!r.ok && r.out.contains("line 4"), "{bad:?} beside a GREEN line: {r:?}");
+        }
+    }
+
+    #[test]
+    fn a_verdict_word_outside_the_three_or_with_trailing_text_is_red() {
+        for bad in ["VERDICT: GREEN | HOLD | RED", "VERDICT: GREENISH", "VERDICT: green", "VERDICT: GREEN, mostly", "VERDICT: GREEN (HOLD on x)", "VERDICT:", "VERDICT: "] {
+            let r = verdict_of(&format!("# hand-back\n{bad}\nNEXT: y when z\n"));
+            assert!(!r.ok && r.out.contains("line 2"), "{bad:?}: {r:?}");
+        }
+        assert!(verdict_of("VERDICT:GREEN\n").ok, "no space after the colon is still the machine line");
+        assert!(verdict_of("VERDICT: GREEN \t\n").ok, "trailing blanks are not text");
+    }
+
+    #[test]
+    fn more_than_one_verdict_line_is_red_even_when_they_agree() {
+        let r = verdict_of("VERDICT: GREEN\nbody\nVERDICT: HOLD\n");
+        assert!(!r.ok && r.out.contains("2 VERDICT: lines"), "{r:?}");
+        let r = verdict_of("VERDICT: GREEN\nbody\nVERDICT: GREEN\n");
+        assert!(!r.ok && r.out.contains("2 VERDICT: lines"), "{r:?}");
+    }
+
+    #[test]
+    fn prose_that_mentions_a_verdict_mid_line_is_not_a_verdict_line() {
+        let r = verdict_of("# hand-back\nVERDICT: GREEN\nThe gate reads the `VERDICT: HOLD` line; a verdict: hold is red.\nThe verdicts: none.\n");
+        assert!(r.ok, "{r:?}");
+    }
+
+    #[test]
+    fn a_numbered_or_plus_list_mark_does_not_hide_a_verdict_line() {
+        for bad in ["1. VERDICT: HOLD", "+ VERDICT: HOLD", "2) verdict: hold", "10. **Verdict:** hold", "- 3. VERDICT: HOLD", "+1.VERDICT: HOLD"] {
+            let r = verdict_of(&format!("# hand-back\nVERDICT: GREEN\n\n{bad}\nNEXT: y when z\n"));
+            assert!(!r.ok && r.out.contains("line 4"), "{bad:?} beside a GREEN line: {r:?}");
+            let r = verdict_of(&format!("# hand-back\n{}\nNEXT: y when z\n", bad.replace("HOLD", "GREEN").replace("hold", "green")));
+            assert!(!r.ok && r.out.contains("line 2"), "{bad:?} alone: {r:?}");
+        }
+        let r = verdict_of("# hand-back\nVERDICT: GREEN\n1. The verdict: none.\n2026-12-19: verdict pending\n2026 verdict: pending\n+ a plus line\n");
+        assert!(r.ok, "a numbered prose line that is not a verdict line went red: {r:?}");
+    }
+
+    /// The absolute path the pane handed on, in a worktree; the room copy is `R/<HB>`.
+    const ABS: &str = if cfg!(windows) { "C:/w/exo_memory/handback/p-x-E_2026-12-14.md" } else { "/w/exo_memory/handback/p-x-E_2026-12-14.md" };
+    fn verdict_handed_on(room: Option<&str>, handed_on: Option<&str>) -> GateOut {
+        let mut f = Fake::default();
+        if let Some(t) = room {
+            f.files.insert(Path::new("R").join(HB), t.into());
+        }
+        if let Some(t) = handed_on {
+            f.files.insert(PathBuf::from(ABS), t.into());
+        }
+        let mut i = input();
+        i.handback = ABS.into();
+        run_gate_with("verdict", &i, &mut f)
+    }
+    const SAYS_GREEN: &str = "# hand-back\nVERDICT: GREEN\nNEXT: y when z\n";
+    const SAYS_HOLD: &str = "# hand-back\nVERDICT: HOLD\nNEXT: y when z\n";
+
+    #[test]
+    fn the_handed_on_file_is_read_when_the_room_has_no_copy() {
+        let r = verdict_handed_on(None, Some(SAYS_HOLD));
+        assert!(!r.ok && r.out.contains("VERDICT: HOLD"), "{r:?}");
+        let r = verdict_handed_on(None, Some(SAYS_GREEN));
+        assert!(r.ok, "{r:?}");
+    }
+
+    #[test]
+    fn a_room_copy_that_differs_from_the_handed_on_file_is_red_whichever_says_green() {
+        for (room, handed_on) in [(SAYS_GREEN, SAYS_HOLD), (SAYS_HOLD, SAYS_GREEN), (SAYS_GREEN, "# hand-back, edited\nVERDICT: GREEN\nNEXT: y when z\n")] {
+            let r = verdict_handed_on(Some(room), Some(handed_on));
+            assert!(!r.ok && r.out.contains("two copies disagree"), "room {room:?}, handed on {handed_on:?}: {r:?}");
+        }
+    }
+
+    #[test]
+    fn a_room_copy_that_matches_the_handed_on_file_is_read_as_one() {
+        let r = verdict_handed_on(Some(SAYS_GREEN), Some(SAYS_GREEN));
+        assert!(r.ok, "{r:?}");
+        let r = verdict_handed_on(Some(&SAYS_GREEN.replace('\n', "\r\n")), Some(SAYS_GREEN));
+        assert!(r.ok, "copies that differ only in line endings read the same, so they agree: {r:?}");
+        let r = verdict_handed_on(Some(SAYS_GREEN), Some(&SAYS_GREEN.replace('\n', "\r\n")));
+        assert!(r.ok, "a CRLF file handed on reads the same as its LF room copy: {r:?}");
+        let r = verdict_handed_on(Some(SAYS_HOLD), Some(SAYS_HOLD));
+        assert!(!r.ok && r.out.contains("VERDICT: HOLD"), "{r:?}");
+    }
+
+    #[test]
+    fn an_absolute_hand_back_that_is_not_a_readable_file_is_red_even_beside_a_green_room_copy() {
+        let r = verdict_handed_on(Some(SAYS_GREEN), None);
+        assert!(!r.ok && r.out.contains(ABS), "{r:?}");
+    }
+
+    #[test]
+    fn a_node_hand_back_path_that_climbs_out_is_red_when_the_file_handed_on_is_absolute() {
+        let mut f = Fake::default();
+        f.files.insert(PathBuf::from(ABS), SAYS_GREEN.into());
+        let mut i = input();
+        i.handback = ABS.into();
+        i.node_handback = "../exo_memory/handback/p-x-E_2026-12-14.md".into();
+        let r = run_gate_with("verdict", &i, &mut f);
+        assert!(!r.ok && r.out.contains("climbs out"), "{r:?}");
+    }
+
+    /// An edge that does not list `verdict` is unchanged: every other gate gives the same answer, word for word, whatever the
+    /// hand-back's verdict line says or whether it has one (each variant is the same length, so even digest's byte count agrees).
+    #[test]
+    fn every_other_gate_answers_the_same_whatever_the_verdict_line_says() {
+        let variants = ["VERDICT: GREEN", "VERDICT: HOLD ", "VERDICT: RED  ", "**VERDICT:** X", "no verdict ...", "              "];
+        for g in crate::graph_register::GATES.iter().filter(|g| **g != "verdict") {
+            let answers: Vec<GateOut> = variants
+                .iter()
+                .map(|v| {
+                    let mut f = fake(&format!("# hand-back\n{v}\nBASE: W 912d7bf\nSOURCES: x\nNEXT: y when z"));
+                    let p = Path::new("R").join(HB);
+                    f.git.insert(format!("{}|hash-object --no-filters {}", p.parent().unwrap().to_string_lossy(), p.to_string_lossy()), ok(&format!("{BLOB}\n")));
+                    f.git.insert(format!("W|-c core.quotePath=false diff --no-renames --name-status {BFULL} {HEAD}"), ok("M\tconsonance/src-tauri/src/graph_gates.rs\n"));
+                    diff(&mut f, "consonance/src-tauri/src/graph_gates.rs\n");
+                    f.tests = Some((0, "# pass 1\n".into()));
+                    run_gate_with(g, &input(), &mut f)
+                })
+                .collect();
+            assert!(answers[0].ok, "{g} is not green in the control, so the comparison shows little: {:?}", answers[0]);
+            assert!(answers.iter().all(|a| *a == answers[0]), "{g} changed with the verdict line: {answers:?}");
         }
     }
 

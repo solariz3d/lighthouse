@@ -200,6 +200,19 @@ seat's in-flight file. Checkable from git history.*
   06:5x"). The file is the master and the call the pointer: the chair reads the hand-back file before it re-orders, never
   the ring's prose, because on 2026-09-01 a relay hop re-characterised a finding (`6677540`), and a summary in the call is
   the same copy.
+- Near the top of the hand-back, carry your verdict as one line of its own: `VERDICT: GREEN`, `VERDICT: HOLD` or
+  `VERDICT: RED`. Write it in upper case at the start of the line, with no bold, bullet, quote mark or backticks and nothing
+  after the word, and write only one. An edge or a `land_gates` list that names the `verdict` gate reads this line
+  (`graph_gates.rs`) and fails closed. Only GREEN passes. HOLD and RED are red, and so are a missing line, a second line,
+  and a near miss such as `**VERDICT:** GREEN`, `verdict: green` or an indented line. Any line that begins with the word
+  verdict and a colon, in any case or markdown dress (a list mark such as `-`, `+`, `1.` or `1)` included), counts as a
+  verdict line, so a prose heading such as `## Verdict: no blocker` is red too. A verdict written any other way is not read
+  at all. Say a prose verdict mid-sentence, where it is not read. Write the line even when your edge does not list the gate.
+  The gate reads the file you handed on. When that is a worktree's file and the room's checkout also holds a copy at the
+  hand-back's path, the two must read the same, or the gate is red ("two copies disagree").
+  Why (D734, the gate gap of D733 piece 5): no gate could see a HOLD, so an edge went green on a hand-back that held, and
+  two RED hand-backs passed green. Why the copies (D735): P's review made a stale GREEN copy in the room pass a HOLD that
+  was handed on from a worktree.
 - `hand_on` carries only the path, so the three lines below end the hand-back file itself; the graph's `map` and `scope`
   gates read its `BASE:` line there (`graph_gates.rs`).
 - When the lap changed a repository, carry one line per repository above the `SOURCES:` line,
