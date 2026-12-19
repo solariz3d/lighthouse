@@ -826,17 +826,20 @@ mod graph_gates_tests {
     }
 
     /// The absolute path the pane handed on, in a worktree; the room copy is `R/<HB>`.
-    const ABS: &str = if cfg!(windows) { "C:/w/exo_memory/handback/p-x-E_2026-12-14.md" } else { "/w/exo_memory/handback/p-x-E_2026-12-14.md" };
+    fn abs() -> String {
+        let t = std::env::temp_dir().display().to_string().replace('\\', "/");
+        format!("{}/graph-gates-test-w/exo_memory/handback/p-x-E_2026-12-14.md", t.trim_end_matches('/'))
+    }
     fn verdict_handed_on(room: Option<&str>, handed_on: Option<&str>) -> GateOut {
         let mut f = Fake::default();
         if let Some(t) = room {
             f.files.insert(Path::new("R").join(HB), t.into());
         }
         if let Some(t) = handed_on {
-            f.files.insert(PathBuf::from(ABS), t.into());
+            f.files.insert(PathBuf::from(abs()), t.into());
         }
         let mut i = input();
-        i.handback = ABS.into();
+        i.handback = abs();
         run_gate_with("verdict", &i, &mut f)
     }
     const SAYS_GREEN: &str = "# hand-back\nVERDICT: GREEN\nNEXT: y when z\n";
@@ -873,15 +876,15 @@ mod graph_gates_tests {
     #[test]
     fn an_absolute_hand_back_that_is_not_a_readable_file_is_red_even_beside_a_green_room_copy() {
         let r = verdict_handed_on(Some(SAYS_GREEN), None);
-        assert!(!r.ok && r.out.contains(ABS), "{r:?}");
+        assert!(!r.ok && r.out.contains(&abs()), "{r:?}");
     }
 
     #[test]
     fn a_node_hand_back_path_that_climbs_out_is_red_when_the_file_handed_on_is_absolute() {
         let mut f = Fake::default();
-        f.files.insert(PathBuf::from(ABS), SAYS_GREEN.into());
+        f.files.insert(PathBuf::from(abs()), SAYS_GREEN.into());
         let mut i = input();
-        i.handback = ABS.into();
+        i.handback = abs();
         i.node_handback = "../exo_memory/handback/p-x-E_2026-12-14.md".into();
         let r = run_gate_with("verdict", &i, &mut f);
         assert!(!r.ok && r.out.contains("climbs out"), "{r:?}");
