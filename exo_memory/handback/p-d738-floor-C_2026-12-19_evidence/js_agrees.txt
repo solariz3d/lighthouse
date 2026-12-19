@@ -1,0 +1,10 @@
+ok   F1 filed over within 24 h: stays head: want X, got X
+ok   F2 abandoned days ago: skipped: want null, got null
+ok   F3 last row exactly 24 h old: stays head: want X, got X
+ok   F3b 24 h - 1 ms: stays head: want X, got X
+ok   F4 24 h + 1 ms: skipped: want null, got null
+ok   F5 last row 50 h old, the filing 10 h after it: skipped against now: want null, got null
+ok   L262 five days on, L276 filed after it: skipped: want null, got null
+ok   L262 12 h old, L276 filed at 6 h: stays head (the floor's cost): want L262, got L262
+ok   an old lap nothing was filed after: stays head: want X, got X
+agree 9/9
