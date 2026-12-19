@@ -1,20 +1,11 @@
-# A's carry (written 2026-12-19, D738 trim2)
+# Carry, A (after D739 redrow, 2026-12-19)
 
-What I would want to wake on, by path. Open the file before trusting a line here.
+What I would want to wake on next time, by path.
 
-## Live threads
-- **log-trim hook** (`consonance/hooks/log-trim.js`, test `log-trim.test.js`, README row 47, `dev/shell/install.ps1:224-227,473`): branch `d737-trimlog-A`, worktree `C:/consonance-scratch/a-d737-trimlog`. D737 held it (B: coloured node output lied). D738's re-cut is 3a43e9550, hand-back `exo_memory/handback/p-d738-trim2-A_2026-12-19.md`. If B is GREEN, Harmonia lands and installs it. The first live check after install: `<data>/log-trim.jsonl` gains a row, and `[log-trim]` shows on line 1 of a pane's long passing run.
-- The mutation harness for it: `C:/consonance-scratch/a-d738-trim2-evidence/mutate.js` (59 mutants, anchors must match once). Add a mutant with every new rule.
-
-## How this seat works best (each learned the hard way; see `exo_memory/map/A.md`, last lines)
-- Lock gate: stop on `heavy-run.hold` or `"timing":true`. An ordinary lock does not stop a light run (3 test files or fewer).
-- Child `node --test` inside a test: delete `NODE_TEST_CONTEXT`, or the child exits 0.
-- Every pane has `FORCE_COLOR=1`. Any matcher over a pane's tool output must strip escape codes first.
-- A notice or doc line that claims completeness ("every failure") is a lie waiting for a case. Say what the rule does, not what it promises.
-- Remove a redundant pattern rather than keep one no mutant can prove.
-- Write logs to scratch files and read their tails. Keep figures from the printed output, never typed.
-
-## Where to look first
-- The core: `consonance/src-tauri/brief/core/shared.md`, `builder.md`.
-- My map's front and last ~20 lines: `exo_memory/map/A.md`.
-- The latest packet in `exo_memory/loop/` naming A.
+- **A red row can be red at its own control.** Before fixing "the leak" a red row names, read its panic line. D739's standing mcp red failed at `control: the gate refuses ...` (mcp.rs:5650 on base), not at the leak; the product arm had been right since D476. The packet's premise came from the row's old header comment. Handback: `exo_memory/handback/p-d739-redrow-A_2026-12-19.md`.
+- **Source-text rows guard words, not behaviour.** The old row passed under all six mutants of the arm it was written for. A row that drives the verb (`rt().block_on(s.call_librarian(...))` inside a `BoardRoom::take()`) caught all six. Pattern: `mcp.rs` `retired_ring_tests`, `d476_review_c_tests`.
+- **mcp.rs guard row:** `board_room_tests::every_test_that_drives_a_verb_holds_a_board_room` reads every test fn for `block_on(`; a helper fn that calls it (and takes no room) fails it. Keep `block_on` in the test fn itself.
+- **Digest gate under a stub git:** `Err` means `CommittedBlob::Unknown`, which delivers. To reach the working-file refusal, answer `fetch` code 0 and `rev-parse` code 1. A pointer that is not repo-relative refuses before any git, so a verb-driving row needs no git at all.
+- **Cargo:** `C:/Users/nname/.cargo/bin/cargo.exe test --bin consonance <filter>` with `CARGO_TARGET_DIR` set to my own scratch target (a cold build took 1m 36s). Logs go to files, and I read only the `test result` and `FAILED` lines.
+- **Mutation harness shape for Rust:** `C:/consonance-scratch/a-d739-redrow-evidence/mutate.js`: exact unique anchors, the file restored in `finally`, and the sha checked at the end.
+- Still open for others: the trailer and address-table rows for the Third Place are source-text rows too (mcp.rs ~5530-5575). Driving them through the verb is the same work.
