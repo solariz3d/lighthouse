@@ -5902,7 +5902,7 @@ mod builder_floor_tests {
 /* D737 (C), the floor widened per seat from E's read of every seat's use, all history (handback/p-d737-skills-E_2026-12-19.md and
  * its proposed_settings.json): a skill no seat's history shows Claude calling leaves the listing Claude reads and stays in his `/`
  * menu ("user-invocable-only"); a subagent type the seat never used is denied, which also takes it out of the agent listing (E's
- * probe: 9,941 to 7,133 B). Kept on in every seat: workflow-authoring (hidden, Claude Code inlines its reference into the Workflow
+ * probe: 4,667 to 3,328 B of text sent; the 9,941 to 7,133 first written here were whole transcript rows). Kept on in every seat: workflow-authoring (hidden, Claude Code inlines its reference into the Workflow
  * tool, 5,774 to 23,595 B), claude-api, track-equations, update-config, duration-status, dataviz. The housed seats' files are
  * `housed_launch_settings`'s. Rows: seat_launch_floor_tests. */
 macro_rules! bundled_skills_unused {
@@ -5937,6 +5937,24 @@ macro_rules! pane_agents_unused {
         r#""Agent(claude)","Agent(critic)","Agent(general-purpose)","Agent(Plan)","Agent(statusline-setup)""#
     };
 }
+/* D738 (C), E's rule 6 (handback/p-d737-skills-E_2026-12-19.md, "For C, first"): the tools with 0 calls in every seat's surviving
+ * transcripts, subagents and records, denied by bare name, which takes the tool out of what Claude is sent. The librarian keeps
+ * Workflow (it ran 7); the panes deny it too. The chair and Harmonia deny none. WebFetch, WebSearch, Monitor, SendMessage and
+ * TaskStop show use and stay. Probed in this settings form on the pane launch: all 14 left the tool list (41 to 27 tools), tool
+ * schemas 46,236 to 31,489 B, first request 35,672 to 28,171 tokens with D737's skill and agent cuts (handback/p-d738-floor-C). */
+macro_rules! tools_unused_by_every_seat {
+    () => {
+        concat!(
+            r#""ScheduleWakeup","ReportFindings","ListAgents","CronCreate","CronDelete","CronList","RemoteTrigger","#,
+            r#""PushNotification","SavePlugin","NotebookEdit","EnterWorktree","ExitWorktree","McpTaskCheck""#
+        )
+    };
+}
+macro_rules! pane_tools_unused {
+    () => {
+        concat!(r#""Workflow","#, tools_unused_by_every_seat!())
+    };
+}
 const FLOOR_LAUNCH_SETTINGS: &str = concat!(
     r#"{"skillListingBudgetFraction":0.001,"skillOverrides":{"#,
     bundled_skills_unused!(),
@@ -5944,6 +5962,8 @@ const FLOOR_LAUNCH_SETTINGS: &str = concat!(
     artifact_and_synced_skills!(),
     r#"},"permissions":{"deny":["#,
     pane_agents_unused!(),
+    ",",
+    pane_tools_unused!(),
     "]}}"
 );
 const FLOOR_DISALLOWED: &str = "Artifact";
@@ -5960,6 +5980,8 @@ fn floor_launch_for(managed: bool, builder_name: bool, raw_config: Option<&str>)
 const BUILDER_LAUNCH_SETTINGS: &str = concat!(
     r#"{"permissions":{"denyInsteadOfPrompting":true,"deny":["#,
     pane_agents_unused!(),
+    ",",
+    pane_tools_unused!(),
     r#"]},"skillListingBudgetFraction":0.001,"skillOverrides":{"#,
     bundled_skills_unused!(),
     ",",
@@ -5994,7 +6016,9 @@ fn launch_settings_file(name: &str, text: &str) -> Result<String, String> {
 const LIBRARIAN_LAUNCH_SETTINGS: &str = concat!(
     r#"{"skillListingBudgetFraction":0.001,"syncClaudeAiSkills":false,"skillOverrides":{"#,
     bundled_skills_unused!(),
-    r#"},"permissions":{"deny":["Agent(claude)","Agent(critic)","Agent(room-reader)","Agent(Plan)","Agent(statusline-setup)"]}}"#
+    r#"},"permissions":{"deny":["Agent(claude)","Agent(critic)","Agent(room-reader)","Agent(Plan)","Agent(statusline-setup)","#,
+    tools_unused_by_every_seat!(),
+    "]}}"
 );
 const HOUSED_LAUNCH_SETTINGS: &str = concat!(r#"{"skillOverrides":{"#, bundled_skills_unused!(), ",", artifact_and_synced_skills!(), "}}");
 
@@ -6037,6 +6061,29 @@ mod seat_launch_floor_tests {
     const USED_SKILLS: [&str; 6] = ["workflow-authoring", "claude-api", "track-equations", "update-config", "duration-status", "dataviz"];
     const PANE_AGENTS_USED: [&str; 5] = ["web-fetch", "researcher", "room-reader", "Explore", "claude-code-guide"];
     const LIB_AGENTS_USED: [&str; 6] = ["general-purpose", "workflow-subagent", "researcher", "web-fetch", "Explore", "claude-code-guide"];
+    // D738 (E's rule 6): the tools with 0 calls in every seat's surviving history, denied by bare name. The librarian ran Workflow
+    // (7 runs), so it keeps it; the panes deny it too.
+    const TOOLS_UNUSED_LIB: [&str; 13] = [
+        "ScheduleWakeup", "ReportFindings", "ListAgents", "CronCreate", "CronDelete", "CronList", "RemoteTrigger", "PushNotification",
+        "SavePlugin", "NotebookEdit", "EnterWorktree", "ExitWorktree", "McpTaskCheck",
+    ];
+    // Tools some seat calls: never denied anywhere.
+    const TOOLS_USED: [&str; 17] = [
+        "Bash", "PowerShell", "Read", "Edit", "Write", "Grep", "Glob", "Agent", "Skill", "ToolSearch", "WebFetch", "WebSearch",
+        "Monitor", "SendMessage", "TaskStop", "mcp__consonance__hand_on", "mcp__consonance__post_board",
+    ];
+    fn pane_tools_unused() -> Vec<String> {
+        let mut v = TOOLS_UNUSED_LIB.to_vec();
+        v.push("Workflow");
+        sorted(&v)
+    }
+    /// The bare tool names a file denies (the Agent(<type>) rules are `denied_agents`).
+    fn denied_tools(v: &serde_json::Value) -> Vec<String> {
+        denied(v).into_iter().filter(|r| !r.starts_with("Agent(")).collect()
+    }
+    fn denied_agents(v: &serde_json::Value) -> Vec<String> {
+        denied(v).into_iter().filter(|r| r.starts_with("Agent(")).collect()
+    }
     fn sorted(names: &[&str]) -> Vec<String> {
         let mut v: Vec<String> = names.iter().map(|s| s.to_string()).collect();
         v.sort();
@@ -6082,7 +6129,7 @@ mod seat_launch_floor_tests {
         assert_eq!(v["skillListingBudgetFraction"], serde_json::json!(0.001), "the panes' floor since L225");
         assert_eq!(v["syncClaudeAiSkills"], serde_json::json!(false), "the fifteen synced skills, none ever called");
         assert_eq!(hidden(&v), sorted(&BUNDLED_UNUSED));
-        assert_eq!(denied(&v), agents(&["claude", "critic", "room-reader", "Plan", "statusline-setup"]));
+        assert_eq!(denied_agents(&v), agents(&["claude", "critic", "room-reader", "Plan", "statusline-setup"]));
         assert_eq!(keys(&v["permissions"]), sorted(&["deny"]), "never denyInsteadOfPrompting: the librarian keeps its prompts");
         // The Artifact tool and its three skills stay: no deny names it, and the floor's --disallowedTools never reaches this folder.
         assert!(!text.contains("\"Artifact"), "no Artifact deny");
@@ -6111,7 +6158,7 @@ mod seat_launch_floor_tests {
         for (what, text) in [("floor", FLOOR_LAUNCH_SETTINGS), ("launch", BUILDER_LAUNCH_SETTINGS)] {
             let v = json(text);
             assert_eq!(hidden(&v), sorted(&all), "{what}");
-            assert_eq!(denied(&v), agents(&["claude", "critic", "general-purpose", "Plan", "statusline-setup"]), "{what}");
+            assert_eq!(denied_agents(&v), agents(&["claude", "critic", "general-purpose", "Plan", "statusline-setup"]), "{what}");
             assert_eq!(v["skillListingBudgetFraction"], serde_json::json!(0.001), "{what}");
         }
         assert_eq!(json(BUILDER_LAUNCH_SETTINGS)["permissions"]["denyInsteadOfPrompting"], serde_json::json!(true));
@@ -6160,8 +6207,40 @@ mod seat_launch_floor_tests {
                 assert!(f > 0.0 && f <= 0.001, "{what}: 0 is refused with the whole file");
             }
             for rule in denied(&v) {
-                assert!(rule.starts_with("Agent(") && rule.ends_with(')') && rule.len() > 7, "{what}: {rule}");
+                let agent = rule.starts_with("Agent(") && rule.ends_with(')') && rule.len() > 7;
+                // D738: a bare tool name, the whole tool (no specifier, no wildcard): one word of letters.
+                let bare = !rule.is_empty() && rule.chars().all(|c| c.is_ascii_alphabetic());
+                assert!(agent || bare, "{what}: {rule}");
             }
+        }
+    }
+    #[test]
+    fn a_builder_pane_denies_the_unused_tools_by_bare_name_workflow_included() {
+        for (what, text) in [("floor", FLOOR_LAUNCH_SETTINGS), ("launch", BUILDER_LAUNCH_SETTINGS)] {
+            assert_eq!(denied_tools(&json(text)), pane_tools_unused(), "{what}");
+        }
+    }
+    #[test]
+    fn the_librarian_denies_the_unused_tools_and_keeps_workflow() {
+        let v = json(housed_launch_settings(LIBRARIAN_SID, None).expect("file").1);
+        assert_eq!(denied_tools(&v), sorted(&TOOLS_UNUSED_LIB));
+        assert!(!denied(&v).contains(&"Workflow".to_string()), "the librarian ran 7 workflows");
+    }
+    #[test]
+    fn the_chair_harmonia_and_the_third_place_deny_no_tool() {
+        for sid in [MAIN_SID, HARMONIA_SID] {
+            let v = json(housed_launch_settings(sid, None).expect("file").1);
+            assert!(denied(&v).is_empty(), "{sid}: too little surviving history to deny on");
+        }
+        assert_eq!(housed_launch_settings(THIRD_PLACE_SID, None), None);
+    }
+    #[test]
+    fn no_seat_denies_a_tool_some_seat_calls() {
+        for (what, v) in all_seat_files() {
+            for t in TOOLS_USED {
+                assert!(!denied(&v).contains(&t.to_string()), "{what} denies {t}");
+            }
+            assert!(!denied(&v).iter().any(|r| r.starts_with("mcp__")), "{what}: the room's MCP stays");
         }
     }
     #[test]
@@ -13226,6 +13305,10 @@ struct ChainState {
 /// of the stream and then taking the newest of what is left resurrects a finished lap from its own
 /// second-to-last row, and does it silently: that row can never stop being the newest non-filed
 /// one, so the lap reads as open forever.
+/// L282: the head-lap floor, `chain-status.js` `STALE_MS`: a lap is passed over as the position only when its last row is more
+/// than this old (and another lap was filed after it). Copied, not shared: the JS side is its master.
+const HEAD_FLOOR_MS: u64 = 24 * 60 * 60 * 1000;
+
 fn chain_state_from(rows: &[serde_json::Value], unreadable: usize, now_ms: u64) -> ChainState {
     let mut newest: Vec<(String, &serde_json::Value)> = Vec::new();
     let mut any_chain_row = false;
@@ -13251,14 +13334,12 @@ fn chain_state_from(rows: &[serde_json::Value], unreadable: usize, now_ms: u64) 
             None => newest.push((lap.to_string(), r)),
         }
     }
-    let mut open: Vec<&serde_json::Value> = newest
-        .into_iter()
-        .map(|(_, r)| r)
-        .filter(|r| r.get("chain").and_then(|v| v.as_str()) != Some("filed"))
-        .collect();
+    let is_filed = |r: &&serde_json::Value| r.get("chain").and_then(|v| v.as_str()) == Some("filed");
+    let newest: Vec<&serde_json::Value> = newest.into_iter().map(|(_, r)| r).collect();
+    let mut open: Vec<&serde_json::Value> = newest.iter().copied().filter(|r| !is_filed(r)).collect();
     open.sort_by_key(|r| std::cmp::Reverse(r.get("at").and_then(|v| v.as_u64()).unwrap_or(0)));
 
-    let Some(row) = open.first() else {
+    if open.is_empty() {
         return ChainState {
             open: false,
             reason: Some(
@@ -13269,7 +13350,53 @@ fn chain_state_from(rows: &[serde_json::Value], unreadable: usize, now_ms: u64) 
             unreadable,
             ..Default::default()
         };
+    }
+
+    // L282, THE HEAD-LAP FLOOR, ported from `chain-status.js` `headLap` (L277, landed bec13fcc) so the app's indicator and the
+    // pulse name the same lap: the position is the newest open lap that no OTHER lap has been filed after its last row, unless
+    // that row is a day old or less at now. A lap's LAST ROW is its newest row of ANY stage that carries an `at`; FILED is a
+    // lap whose newest chain row is `filed`, at that row's `at`. A lap with no `at` is never skipped, and the age must be
+    // strictly over a day, both as in the JS. Without it one unfiled lap (L262, five days) held the position against every lap
+    // filed after it. The shapes both sides are tested on are `headlap_shapes.json`.
+    let mut last: Vec<(&str, u64)> = Vec::new();
+    for r in rows {
+        let (Some(lap), Some(at)) = (r.get("lap").and_then(|v| v.as_str()), r.get("at").and_then(|v| v.as_u64())) else {
+            continue;
+        };
+        match last.iter_mut().find(|(l, _)| *l == lap) {
+            Some(slot) => {
+                if at > slot.1 {
+                    slot.1 = at;
+                }
+            }
+            None => last.push((lap, at)),
+        }
+    }
+    let filings: Vec<(&str, u64)> = newest
+        .iter()
+        .filter(|r| is_filed(r))
+        .filter_map(|r| Some((r.get("lap")?.as_str()?, r.get("at")?.as_u64()?)))
+        .collect();
+    let head = open.iter().copied().find(|o| {
+        let lap = o.get("lap").and_then(|v| v.as_str()).unwrap_or("");
+        let Some(&(_, t)) = last.iter().find(|(l, _)| *l == lap) else { return true };
+        if now_ms.saturating_sub(t) <= HEAD_FLOOR_MS {
+            return true;
+        }
+        !filings.iter().any(|(l, f)| *l != lap && *f > t)
+    });
+    let Some(row) = head else {
+        // Open laps exist and none may lead. Said in the JS side's own words; `also_open` counts them all, none leading.
+        return ChainState {
+            open: false,
+            reason: Some("no live open lap: every open lap has a later lap filed after its last row, which is over a day old".to_string()),
+            also_open: open.len(),
+            self_reported: true,
+            unreadable,
+            ..Default::default()
+        };
     };
+    let row = &row;
     let str_at = |k: &str| row.get(k).and_then(|v| v.as_str()).map(|s| s.to_string());
     let at = row.get("at").and_then(|v| v.as_u64());
     ChainState {
@@ -27231,6 +27358,35 @@ mod chain_state_tests {
         assert!(!none.open);
         assert_eq!(none.reason.as_deref(), Some("no ledger on this machine"));
         fs::remove_dir_all(&root).ok();
+    }
+
+    /// L282, THE HEAD-LAP FLOOR, the same rule as `chain-status.js` `headLap` (L277, landed bec13fcc), on the same shapes:
+    /// `headlap_shapes.json` is read by this test and by the JS side alike (pane B's L277 shapes F1-F5 and L262). A lap is
+    /// skipped as the position only when another lap was filed after its last row AND that row is more than 24 h old at
+    /// now. When no open lap may lead, `open` is false and the reason says why, in the JS side's own words.
+    #[test]
+    fn the_head_lap_floor_agrees_with_chain_status_js_on_the_shared_shapes() {
+        let fixture: serde_json::Value = serde_json::from_str(include_str!("headlap_shapes.json")).unwrap();
+        let shapes = fixture["shapes"].as_array().expect("the fixture carries shapes");
+        assert!(shapes.len() >= 9, "the shared shapes went missing");
+        let mut wrong = Vec::new();
+        for s in shapes {
+            let name = s["name"].as_str().unwrap();
+            let rows: Vec<serde_json::Value> = s["rows"].as_array().unwrap().clone();
+            let now = s["now"].as_u64().unwrap();
+            let want = s["head"].as_str().map(|x| x.to_string());
+            let got = chain_state_from(&rows, 0, now);
+            if got.lap != want || got.open != want.is_some() {
+                wrong.push(format!("{name}: want {want:?}, got open={} lap={:?}", got.open, got.lap));
+            }
+            if want.is_none()
+                && got.reason.as_deref()
+                    != Some("no live open lap: every open lap has a later lap filed after its last row, which is over a day old")
+            {
+                wrong.push(format!("{name}: the reason was {:?}", got.reason));
+            }
+        }
+        assert!(wrong.is_empty(), "the app's head disagrees with chain-status.js:\n{}", wrong.join("\n"));
     }
 
     /// It is a sensor. `chain-status`'s own ledger refutes the axis a verdict would need: L009 sat
