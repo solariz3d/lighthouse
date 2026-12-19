@@ -20,4 +20,5 @@ HIS, 02:47 D: "lets fix that, but also, why does each seat start with so much co
 - No prior lap on the floor or on a pane fresh line turned up in the search I ran (an `rg` over loop/ research/ librarian/ brief/ for "starting context|context floor|enabledPlugins"; the matches were unrelated).
 
 ## What to run first
-`usage-median.js` again over pass 2's window, read against these figures. Wrong if: pass 2 reads as many context tokens per landed piece as pass 1 did (87.4M over its 7 merges), or more. Then the cut did not hold.
+`usage-median.js` again over pass 3's window (the pass that carries the cut), read against these figures and against pass 2 as the baseline. Wrong if: pass 3 reads as many context tokens per landed piece as the baseline, or more. Then the cut did not hold.
+- Correction, 02:5x, the chair's catch (carry fa2ec37d8): this section first said pass 2. Pass 2 lands no usage cut, so it would have measured the baseline, not the cut. The chair ruled this map pass 3's vector, folded into scan_D736.
