@@ -290,7 +290,8 @@ pub fn head_line(text: &str) -> String {
 
 /// A row that carries no one's words: a background task's notice, a local command's output, an interrupt's note, a compact preamble,
 /// the echo of a bare `/compact`. It continues the work begun before it, so it is never the turn's opening prompt. Any other slash
-/// command's echo is his: he typed it, and a prompt command opens a turn of his.
+/// command's echo is his: he typed it, and a prompt command opens a turn of his (a local command's echo inside its frame aside, which
+/// `prompts` reads, since the frame is in the rows around it).
 fn machine_prompt(v: &serde_json::Value, text: &str) -> bool {
     const MACHINE: [&str; 5] = [
         "<task-notification",
@@ -309,13 +310,16 @@ fn machine_prompt(v: &serde_json::Value, text: &str) -> bool {
 /// its name `/compact` and no args. It carries no words and starts no turn of its own. Words after it, or anything outside the tags,
 /// make it his.
 fn bare_compact_echo(text: &str) -> bool {
+    command_echo(text) == Some((crate::close_small::COMPACT, ""))
+}
+
+/// A command's echo that is only the command's own tags, as (name, args). Words outside the tags, an unclosed tag, or no name: None.
+fn command_echo(text: &str) -> Option<(&str, &str)> {
     let mut rest = text.trim();
     let (mut name, mut args) = (None, "");
     while !rest.is_empty() {
-        let Some(tag) = ["command-name", "command-message", "command-args"].into_iter().find(|t| rest.starts_with(&format!("<{t}>"))) else {
-            return false;
-        };
-        let Some((value, after)) = rest[tag.len() + 2..].split_once(&format!("</{tag}>")) else { return false };
+        let tag = ["command-name", "command-message", "command-args"].into_iter().find(|t| rest.starts_with(&format!("<{t}>")))?;
+        let (value, after) = rest[tag.len() + 2..].split_once(&format!("</{tag}>"))?;
         match tag {
             "command-name" => name = Some(value.trim()),
             "command-args" => args = value.trim(),
@@ -323,13 +327,38 @@ fn bare_compact_echo(text: &str) -> bool {
         }
         rest = after.trim_start();
     }
-    name == Some(crate::close_small::COMPACT) && args.is_empty()
+    Some((name?, args))
+}
+
+/// A user row's text: its string content, or its text parts joined. None for a row with no text (a tool result).
+fn user_text(v: &serde_json::Value) -> Option<String> {
+    match v.get("message")?.get("content")? {
+        serde_json::Value::String(t) => Some(t.clone()),
+        serde_json::Value::Array(a) => {
+            let texts: Vec<&str> = a
+                .iter()
+                .filter(|b| b.get("type").and_then(|x| x.as_str()) == Some("text"))
+                .filter_map(|b| b.get("text").and_then(|x| x.as_str()))
+                .collect();
+            if texts.is_empty() {
+                None
+            } else {
+                Some(texts.join("\n"))
+            }
+        }
+        _ => None,
+    }
 }
 
 /// The prompts of a transcript tail, oldest first, as (ms, text): a main-thread user row with text (sidechains, tool results, meta
 /// rows and compact summaries are not prompts), and a message typed while the seat was mid-turn, which the transcript keeps as a
 /// `queued_command` attachment rather than a user row (and an `enqueue` row when he pressed Enter). Machine rows are kept, flagged,
 /// so a caller can step over them.
+///
+/// D742: a local command he runs (`/model`, `/effort`, `/compact` ...) sits in Claude Code's own frame: a meta row opening
+/// `<local-command-caveat>` ("not sent to you as a message"), the echo, then a row opening `<local-command-stdout>`. An echo that is
+/// only its command's tags, with that caveat as the main thread's user row just before it and that output just after, carries no
+/// words to the seat and is flagged machine. Anything short of the whole frame leaves the echo his.
 fn prompts(jsonl: &str) -> Vec<(u64, String, bool)> {
     let ms = |v: &serde_json::Value| {
         v.get("timestamp")
@@ -338,27 +367,25 @@ fn prompts(jsonl: &str) -> Vec<(u64, String, bool)> {
             .map(|t| t.timestamp_millis() as u64)
     };
     let flag = |b: Option<&serde_json::Value>| b.and_then(|x| x.as_bool()) == Some(true);
-    jsonl
+    let rows: Vec<serde_json::Value> = jsonl
         .lines()
         .filter_map(|l| serde_json::from_str::<serde_json::Value>(l).ok())
-        .filter(|v| !flag(v.get("isSidechain")) && !flag(v.get("isMeta")) && !flag(v.get("isCompactSummary")))
-        .filter_map(|v| {
+        .filter(|v| !flag(v.get("isSidechain")))
+        .collect();
+    // the main thread's user rows in file order, meta rows included: a local command's frame is read on these
+    let users: Vec<usize> = (0..rows.len()).filter(|&i| rows[i].get("type").and_then(|x| x.as_str()) == Some("user")).collect();
+    let opens = |i: usize, tag: &str| user_text(&rows[i]).is_some_and(|t| t.trim_start().starts_with(tag));
+    let framed = |i: usize| {
+        let Ok(p) = users.binary_search(&i) else { return false };
+        let (Some(&before), Some(&after)) = (p.checked_sub(1).and_then(|q| users.get(q)), users.get(p + 1)) else { return false };
+        flag(rows[before].get("isMeta")) && opens(before, "<local-command-caveat>") && opens(after, "<local-command-stdout>")
+    };
+    rows.iter()
+        .enumerate()
+        .filter(|(_, v)| !flag(v.get("isMeta")) && !flag(v.get("isCompactSummary")))
+        .filter_map(|(i, v)| {
             let text = match v.get("type").and_then(|x| x.as_str())? {
-                "user" => match v.get("message")?.get("content")? {
-                    serde_json::Value::String(t) => t.clone(),
-                    serde_json::Value::Array(a) => {
-                        let texts: Vec<&str> = a
-                            .iter()
-                            .filter(|b| b.get("type").and_then(|x| x.as_str()) == Some("text"))
-                            .filter_map(|b| b.get("text").and_then(|x| x.as_str()))
-                            .collect();
-                        if texts.is_empty() {
-                            return None;
-                        }
-                        texts.join("\n")
-                    }
-                    _ => return None,
-                },
+                "user" => user_text(v)?,
                 "attachment" => {
                     let a = v.get("attachment")?;
                     if a.get("type").and_then(|x| x.as_str()) != Some("queued_command") {
@@ -375,8 +402,8 @@ fn prompts(jsonl: &str) -> Vec<(u64, String, bool)> {
                 }
                 _ => return None,
             };
-            let at = ms(&v).or_else(|| v.get("attachment").and_then(ms))?;
-            let machine = machine_prompt(&v, &text);
+            let at = ms(v).or_else(|| v.get("attachment").and_then(ms))?;
+            let machine = machine_prompt(v, &text) || (command_echo(&text).is_some() && framed(i));
             Some((at, text, machine))
         })
         .collect()
@@ -1006,6 +1033,88 @@ mod tests {
         assert!(!begun_by_delivery(&[delivery.clone(), row("2026-12-19T16:05:00Z", &words_after)].join("\n"), at, &d), "his words after it");
         let unclosed = "<command-name>/compact</command-name>\n<command-args>keep the plan";
         assert!(!begun_by_delivery(&[delivery, row("2026-12-19T16:05:00Z", unclosed)].join("\n"), at, &d), "an unclosed tag is not the echo");
+    }
+
+    // A local command's frame as Claude Code writes it (real rows, the Third Place 12-19 and 09-02): a meta caveat row, the echo, the
+    // command's output. The caveat's wording changed between those dates, and the older one is stamped 1 ms after its echo.
+    const CAVEAT_NEW: &str = "<local-command-caveat>The command below was run directly in Claude Code, not sent to you as a message.</local-command-caveat>";
+    const CAVEAT_OLD: &str = "<local-command-caveat>Caveat: The messages below were generated by the user while running local commands. DO NOT respond to these messages or otherwise consider them in your response unless the user explicitly asks you to.</local-command-caveat>";
+    const MODEL_ECHO: &str = "<command-name>/model</command-name>\n            <command-message>model</command-message>\n            <command-args></command-args>";
+    const MODEL_OUT: &str = "<local-command-stdout>Set model to `Opus 5.5` and saved as your default for new sessions</local-command-stdout>";
+    fn frame_ms(t: &str) -> u64 {
+        chrono::DateTime::parse_from_rfc3339(t).unwrap().timestamp_millis() as u64
+    }
+    fn frame_row(at: &str, text: &str) -> String {
+        serde_json::json!({"type": "user", "isSidechain": false, "timestamp": at, "message": {"role": "user", "content": text}}).to_string()
+    }
+    fn frame_meta(at: &str, text: &str) -> String {
+        serde_json::json!({"type": "user", "isSidechain": false, "isMeta": true, "timestamp": at, "message": {"role": "user", "content": [{"type": "text", "text": text}]}}).to_string()
+    }
+    /// A delivery's turn ends; `between`; a task's notice begins the turn that hands off at 16:10. True when the delivery began it.
+    fn begun_around(between: &[String]) -> bool {
+        let ring = "[pane:A] the hand-back";
+        let mut rows = vec![frame_row("2026-12-19T16:00:00Z", ring)];
+        rows.extend(between.iter().cloned());
+        rows.push(r#"{"type":"user","timestamp":"2026-12-19T16:09:00Z","origin":{"kind":"task-notification"},"message":{"content":"<task-notification>done</task-notification>"}}"#.to_string());
+        begun_by_delivery(&rows.join("\n"), frame_ms("2026-12-19T16:10:00Z"), &[(frame_ms("2026-12-19T15:59:59Z"), head_line(ring))])
+    }
+
+    /// A local command he runs between turns (`/model`, `/effort`, `/context` ...) sits in Claude Code's own frame and carries no
+    /// words to the seat, so the work around it is still the delivery's: either caveat wording, args, the text-parts shape, two in a row.
+    #[test]
+    fn a_local_command_in_its_frame_is_not_his_words() {
+        let t = "2026-12-19T16:05:00.000Z";
+        assert!(begun_around(&[frame_meta(t, CAVEAT_NEW), frame_row(t, MODEL_ECHO), frame_row(t, MODEL_OUT)]), "the /model frame");
+        let older = [frame_meta("2026-12-19T16:05:00.001Z", CAVEAT_OLD), frame_row(t, MODEL_ECHO), frame_row(t, MODEL_OUT)];
+        assert!(begun_around(&older), "the older caveat, stamped after its echo");
+        let args = MODEL_ECHO.replace("<command-args></command-args>", "<command-args>opus</command-args>");
+        assert!(begun_around(&[frame_meta(t, CAVEAT_NEW), frame_row(t, &args), frame_row(t, MODEL_OUT)]), "with args");
+        let parts = serde_json::json!({"type": "user", "timestamp": t, "message": {"content": [{"type": "text", "text": MODEL_ECHO}]}}).to_string();
+        assert!(begun_around(&[frame_meta(t, CAVEAT_NEW), parts, frame_row(t, MODEL_OUT)]), "the echo as text parts");
+        let effort = "<command-name>/effort</command-name>\n            <command-message>effort</command-message>\n            <command-args>high</command-args>";
+        let u = "2026-12-19T16:06:00.000Z";
+        let two = [
+            frame_meta(t, CAVEAT_NEW), frame_row(t, MODEL_ECHO), frame_row(t, MODEL_OUT),
+            frame_meta(u, CAVEAT_NEW), frame_row(u, effort), frame_row(u, "<local-command-stdout>Set effort level to high</local-command-stdout>"),
+        ];
+        assert!(begun_around(&two), "two local commands back to back");
+    }
+
+    /// Only the whole frame steps an echo over: without the caveat before it, without the output after it, with another row
+    /// between, or with words outside its tags, the echo is his and the seat keeps its thread.
+    #[test]
+    fn an_echo_outside_a_whole_frame_is_his() {
+        let t = "2026-12-19T16:05:00.000Z";
+        assert!(!begun_around(&[frame_row(t, MODEL_ECHO), frame_row(t, MODEL_OUT)]), "no caveat");
+        assert!(!begun_around(&[frame_meta(t, CAVEAT_NEW), frame_row(t, MODEL_ECHO)]), "no output");
+        assert!(!begun_around(&[frame_meta(t, CAVEAT_NEW), frame_row(t, MODEL_ECHO), frame_row(t, "his words")]), "his words after it");
+        assert!(!begun_around(&[frame_row(t, CAVEAT_NEW), frame_row(t, MODEL_ECHO), frame_row(t, MODEL_OUT)]), "a caveat that is not meta");
+        assert!(!begun_around(&[frame_meta(t, "a hook's context"), frame_row(t, MODEL_ECHO), frame_row(t, MODEL_OUT)]), "a meta row that is not the caveat");
+        let notice = r#"{"type":"user","timestamp":"2026-12-19T16:05:00Z","origin":{"kind":"task-notification"},"message":{"content":"<task-notification>x</task-notification>"}}"#;
+        assert!(!begun_around(&[frame_meta(t, CAVEAT_NEW), notice.to_string(), frame_row(t, MODEL_ECHO), frame_row(t, MODEL_OUT)]), "a row between the caveat and the echo");
+        assert!(!begun_around(&[frame_meta(t, CAVEAT_NEW), frame_row(t, MODEL_ECHO), notice.to_string(), frame_row(t, MODEL_OUT)]), "a row between the echo and the output");
+        let words = format!("{MODEL_ECHO}\nand look at the plan");
+        assert!(!begun_around(&[frame_meta(t, CAVEAT_NEW), frame_row(t, &words), frame_row(t, MODEL_OUT)]), "words outside its tags");
+        let only_message = "<command-message>model</command-message>";
+        assert!(!begun_around(&[frame_meta(t, CAVEAT_NEW), frame_row(t, only_message), frame_row(t, MODEL_OUT)]), "no command name");
+        let side = serde_json::json!({"type": "user", "isSidechain": true, "isMeta": true, "timestamp": t, "message": {"content": CAVEAT_NEW}}).to_string();
+        assert!(!begun_around(&[side, frame_row(t, MODEL_ECHO), frame_row(t, MODEL_OUT)]), "a subagent's caveat");
+    }
+
+    /// The app's own `/compact` in its real surround (caveat, echo, the output 46 s later, the compaction's attachments and its
+    /// summary) is stepped over as before.
+    #[test]
+    fn the_apps_compact_in_its_real_surround_is_stepped_over() {
+        let t = "2026-12-19T16:05:00.000Z";
+        let echo = "<command-name>/compact</command-name>\n            <command-message>compact</command-message>\n            <command-args></command-args>";
+        let rows = [
+            frame_meta(t, CAVEAT_NEW),
+            frame_row(t, echo),
+            frame_row("2026-12-19T16:05:46.000Z", "<local-command-stdout>\u{1b}[2mCompacted (ctrl+o to see full summary)\u{1b}[22m</local-command-stdout>"),
+            r#"{"type":"attachment","timestamp":"2026-12-19T16:05:45.500Z","attachment":{"type":"compact_file_reference"}}"#.to_string(),
+            serde_json::json!({"type": "user", "isCompactSummary": true, "timestamp": "2026-12-19T16:05:45.000Z", "message": {"content": "This session is being continued from a previous conversation."}}).to_string(),
+        ];
+        assert!(begun_around(&rows));
     }
 
     /// A delivery is recorded at the moment its write began, so the seat's row matches it however long the submit check then took.

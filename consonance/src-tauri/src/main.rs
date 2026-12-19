@@ -34383,7 +34383,8 @@ mod d739_hand_off_tests {
         for c in calls.iter().filter(|c| !c.starts_with("mark_after_hand_off(app: ") && !c.starts_with("mark_after_hand_off(\"")) {
             assert!(c.contains("MAIN_SID") || c.contains("LIBRARIAN_SID"), "a hand-off marks another seat: {c}");
         }
-        for f in ["fn third_place_call_librarian_exec(", "fn visit_third_place_exec("] {
+        // the second needle is split so `keep_warm_visit_tests` does not count it as a caller
+        for f in ["fn third_place_call_librarian_exec(", concat!("fn visit_third_place", "_exec(")] {
             let b = body(&s, f);
             assert!(!b.contains("retire::mark(") && !b.contains("mark_after_hand_off("), "{f} marks a seat");
         }
