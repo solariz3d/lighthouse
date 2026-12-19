@@ -25,15 +25,24 @@ fn now_ms() -> u64 {
 /// D476, Metaxy's guard 3: does this ring point into the private folder? Case-insensitive, either slash: `C:\Consonance\private\…`,
 /// `consonance/private/…`, the folder itself, or a `private/third_place/` path written relative. A false positive refuses one ring and
 /// says why; a false negative publishes a private file's name, so the rule leans to refusing.
+/// D740: the text is read the way the file system would open a path in it, so a second spelling of the folder is the folder: one
+/// separator (`\` and URL-encoded `%5c` / `%2f` read as `/`), runs of separators collapsed, `.` segments dropped, a trailing dot or
+/// space dropped from a segment (Windows drops them from a name), case folded. The form with `..` kept and the form with each `..`
+/// resolved are both tested, so a `..` can add a refusal and never lift one.
 pub fn points_into_private(text: &str) -> bool {
-    let t = text.replace('\\', "/").to_lowercase();
-    t.contains("consonance/private") || t.contains("private/third_place")
+    let t = text.to_lowercase().replace("%5c", "/").replace("%2f", "/").replace('\\', "/");
+    let segs: Vec<&str> = t.split('/').map(|s| if s == ".." { s } else { s.trim_end_matches(&['.', ' '][..]) }).filter(|s| !s.is_empty()).collect();
+    let mut resolved: Vec<&str> = Vec::new();
+    for s in &segs {
+        if *s == ".." { resolved.pop(); } else { resolved.push(s); }
+    }
+    [segs.join("/"), resolved.join("/")].iter().any(|t| t.contains("consonance/private") || t.contains("private/third_place"))
 }
 
 /// D476, C's finding 2: the FIXED lines the Third Place's ring may put on the shared board, in place of the gate rows that echo a ring's text.
 /// None has a place for its words.
 const THIRD_PLACE_DIGEST_REFUSED: &str = "call_librarian REFUSED BY THE DIGEST GATE — from the Third Place (its pointer is not echoed: the Third Place's words stay off the shared board)";
-const THIRD_PLACE_DIGEST_NOTED: &str = "call_librarian from the Third Place: its pointer's digest was computed at ring (the path is not echoed)";
+const THIRD_PLACE_DIGEST_NOTED: &str = "call_librarian from the Third Place: the digest gate noted its ring (its words are not echoed)";
 const THIRD_PLACE_ADDRESS_REFUSED: &str = "call_librarian REFUSED (no address row) — from the Third Place (its pointer is not echoed: the Third Place's words stay off the shared board)";
 const THIRD_PLACE_TRAILER_ROW: &str = "call_librarian from the Third Place: the NEXT-trailer gate noted its ring (its words are not echoed)";
 /// What the Third Place is told, after the gate's own reason, when its ring is refused: why its words were not put on the board.
@@ -5706,6 +5715,93 @@ mod d476_review_c_tests {
             && t.contains("the landing of the harbour lap") && t.contains("/elsewhere/harbour/2026-12-19.md")), "the attempt is kept: {board:?}");
         assert!(board.iter().any(|t| t.starts_with(&format!("call_librarian from {HARMONIA_MOUNT} REFUSED BY THE DIGEST GATE"))), "audited: {board:?}");
         assert!(!board.iter().any(|t| t == THIRD_PLACE_DIGEST_REFUSED), "not the Third Place's line: {board:?}");
+    }
+}
+
+// Guard 3's spellings: a path is read the way the file system would open it before the private test, so a second spelling of the
+// private folder is the folder. Every caller (the ring, the graph's private gate, registration, visit lines) reads it through
+// `points_into_private`. Strings carry no drive letter, as in `a_pointer_into_private_is_refused_and_one_outside_it_is_not`.
+#[cfg(test)]
+mod private_spelling_tests {
+    use super::*;
+
+    fn server(identity: Option<&str>) -> ConsonanceMcp {
+        let (p, _) = tokio::sync::mpsc::unbounded_channel();
+        let (c, _) = tokio::sync::mpsc::unbounded_channel();
+        ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), identity.map(|s| s.to_string()),
+            Arc::new(std::sync::atomic::AtomicBool::new(false)))
+    }
+    fn rt() -> tokio::runtime::Runtime {
+        tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap()
+    }
+    fn board_of(s: &ConsonanceMcp) -> Vec<String> {
+        s.board.lock().unwrap().iter().map(|e| e.text.clone()).collect()
+    }
+
+    /// The two shapes that reached the librarian's send past guard 3: backslashes with a doubled separator, and with a `.` segment.
+    #[test]
+    fn a_third_place_ring_into_private_spelled_with_a_doubled_separator_or_a_dot_segment_is_refused_at_guard_3() {
+        for text in [r"the heron note is at \Consonance\\private\heron.md", r"the heron note is at \Consonance\.\private\heron.md"] {
+            let _room = BoardRoom::take();
+            let s = server(Some(THIRD_PLACE_MOUNT));
+            let r = rt().block_on(s.call_librarian(Parameters(CallLibrarianArgs { text: text.to_string() }))).unwrap();
+            let reply = r.content.iter().filter_map(|c| c.as_text().map(|t| t.text.clone())).collect::<Vec<_>>().join("\n");
+            let board = board_of(&s);
+            assert!(reply.starts_with("refused: that pointer is into private/"), "{text}: {reply}");
+            assert!(board.iter().any(|t| t.starts_with("call_librarian REFUSED — from the Third Place: a pointer into private/")), "{text}: {board:?}");
+            assert!(!board.iter().any(|t| t.contains("heron")), "{text}: the ring's words reached the board: {board:?}");
+        }
+    }
+
+    /// Each is the private folder, or a file in it, as the file system would open it.
+    #[test]
+    fn every_spelling_of_a_path_into_private_is_read_as_the_private_folder() {
+        for p in [
+            r"\Consonance\\private\x.md",                // a doubled separator
+            r"\Consonance\.\private\x.md",               // a `.` segment
+            r"\Consonance\data\..\private\x.md",         // a `..` segment that climbs back into it
+            r"\Consonance\data\notes\..\..\private",     // two of them
+            r"/Consonance\private/x.md",                 // mixed separators
+            r"\\?\X:\Consonance\private\x.md",           // the verbatim prefix
+            "see ./private/./third_place/x.md",          // `.` segments in the relative form
+            "see private//third_place/x.md",             // a doubled separator in the relative form
+            r"\Consonance.\private\x.md",                // a trailing dot, which Windows drops from a folder name
+            r"\Consonance \private\x.md",                // a trailing space, likewise
+            "%5CConsonance%5Cprivate%5Cx.md",            // URL-encoded backslashes
+            "/consonance%2Fprivate%2fx.md",              // URL-encoded slashes, either case
+            r"\Consonance\private\..\x.md",              // names the folder itself: the rule before D740 refused it, and a `..` does not lift that
+        ] {
+            assert!(points_into_private(p), "{p}");
+        }
+    }
+
+    /// Normalising must not turn an ordinary path into a private one: a `..` that climbs out of the folder elsewhere, the word
+    /// "private" in a file or folder name, and prose dots between words.
+    #[test]
+    fn paths_that_only_resemble_the_private_folder_are_not_refused() {
+        for p in [
+            "exo_memory/private_notes/2026-12-19.md",
+            r"\Users\someone\lighthouse\exo_memory\third_place\private.md",
+            "consonance/src-tauri/src/../../exo_memory/third_place/x.md",
+            "a private thought ... kept at exo_memory/third_place/x.md",
+            "the consonance/ folder, then a private/ note",
+            "consonance/src-tauri/src/private.rs",
+        ] {
+            assert!(!points_into_private(p), "{p}");
+        }
+    }
+
+    /// The Deliver arm's fixed line is posted for every audited Deliver, including a ring that names no file, so it may not say a digest
+    /// was computed. Driven with a ring that names no file: the gate's audit there is "no pointer to hash".
+    #[test]
+    fn a_third_place_ring_naming_no_file_is_not_said_to_have_had_a_digest_computed() {
+        let _room = BoardRoom::take();
+        let s = server(Some(THIRD_PLACE_MOUNT));
+        let _ = rt().block_on(s.call_librarian(Parameters(CallLibrarianArgs { text: "the heron stood still and nothing else was said".to_string() })));
+        let board = board_of(&s);
+        assert_eq!(board.iter().filter(|t| t.as_str() == THIRD_PLACE_DIGEST_NOTED).count(), 1, "the Deliver arm's fixed line: {board:?}");
+        assert!(!THIRD_PLACE_DIGEST_NOTED.contains("computed"), "the line claims a digest that was not computed: {THIRD_PLACE_DIGEST_NOTED}");
+        assert!(!board.iter().any(|t| t.contains("heron")), "the ring's words reached the board: {board:?}");
     }
 }
 
