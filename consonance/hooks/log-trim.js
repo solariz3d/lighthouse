@@ -15,9 +15,11 @@
 //   - the command runs a build or test runner at a command position (cargo, npm, node --test, a *.test.js, heavy-run.js, ...), so a file a
 //     pane reads through sed, cat, grep or git is never cut;
 //   - the response has the shell shape (string stdout), not interrupted, not an image, not a background start;
-//   - stdout and stderr together run over TRIM_OVER lines.
+//   - stdout and stderr together run over TRIM_OVER lines;
+//   - no line reports a failure count above zero (a masked failing run is left whole).
 // WHAT IT KEEPS: the first HEAD and last TAIL lines of each stream; every line with a failure word, with CONTEXT_BEFORE lines above and
 // CONTEXT_AFTER below (an assertion diff, a compiler's arrow and snippet); every summary line. Each gap is one marker line with its count.
+// Lines are matched on the text a terminal shows (escape codes removed, each carriage-return segment), and kept as they came.
 // The first line the pane sees names the full log, written first under <scratch>/trimlog/. A pane that reads that log through the shell gets
 // it whole (a command naming trimlog/ is never trimmed).
 // FAILS OPEN: no log written means no trim, and any error leaves the output whole and says so on stderr. It always exits 0.
@@ -42,10 +44,15 @@ const TRIM_OVER = 150, HEAD = 10, TAIL = 60, CONTEXT_BEFORE = 4, CONTEXT_AFTER =
 
 // A failure word. `error` only as a whole word, so a test named error_handling is not one; case-insensitive where tools vary. An MSVC
 // linker line (`fatal error LNK1104`) carries `error`, so it needs no pattern of its own.
+// node --test's spec reporter marks a failing test with `✖` and no failure word, and `\berror\b` cannot see TypeError or RangeError.
 const FAILURE = [
   /\berror\b/i, /\bFAILED\b/, /\bFAIL\b/, /\bfailures?:/, /panicked/, /^\s*not ok\b/, /\bassert/i, /^\s*(left|right|expected|actual)\s*:/,
   /\bfatal\b/i, /\bexception\b/i, /Traceback/, /FullyQualifiedErrorId|CategoryInfo/, /\bundefined reference\b/,
+  /^\s*✖/, /\b[A-Z]\w*Error\b/,
 ];
+// A run that says it failed: a count above zero (libtest's `test result: FAILED` line always carries "N failed"). Such a run is left
+// whole (see decide).
+const REPORTS_FAILURE = [/\b[1-9]\d* failed\b/, /^\s*[ℹ#]\s*(fail|cancelled)\s+[1-9]/];
 // A summary line: libtest's (its `test result:` line always carries "N passed"), node --test's spec and TAP reporters, and the common
 // "N passed / N failed".
 const SUMMARY = [
@@ -76,7 +83,17 @@ function paneLetter(seat, dir) {
 }
 
 const isRunner = (command) => typeof command === 'string' && RUNS.test(command) && !READS_LOG.test(command);
-const keeps = (line) => FAILURE.some((r) => r.test(line)) || SUMMARY.some((r) => r.test(line));
+
+// Every pattern is matched on the text a terminal would show, never on the raw line. Every pane runs with FORCE_COLOR=1, so node's
+// `✖` and `ℹ fail N` rows and cargo's `error` arrive wrapped in escape codes (`\x1b[31m✖`, where `merror` has no word boundary).
+// Removed: CSI sequences (colour, cursor moves, line erase), OSC sequences (titles, hyperlinks; BEL- or ST-ended), other two-byte
+// escapes, and the 8-bit CSI. Then a line a carriage return overwrote is read as each of its segments, since a progress line can end in
+// the failure that overwrote it, and a CRLF line's text is its first segment. The line kept is always the original, codes and all.
+const ESCAPES = /\u001b\[[0-?]*[ -/]*[@-~]|\u001b\][^\u0007\u001b]*(?:\u0007|\u001b\\)|\u001b[ -/]*[0-~]|\u009b[0-?]*[ -/]*[@-~]/g;
+const segments = (line) => line.replace(ESCAPES, '').split('\r');
+const matches = (patterns, line) => segments(line).some((s) => patterns.some((r) => r.test(s)));
+const keeps = (line) => matches(FAILURE, line) || matches(SUMMARY, line);
+const reportsFailure = (text) => text.split('\n').some((l) => matches(REPORTS_FAILURE, l));
 
 /** One stream's kept text: head, tail, failure lines with their context, summary lines; each gap one marker line. */
 function trimStream(text) {
@@ -86,8 +103,8 @@ function trimStream(text) {
   for (let i = 0; i < HEAD; i++) keep[i] = 1;
   for (let i = ls.length - TAIL; i < ls.length; i++) keep[i] = 1;
   for (let i = 0; i < ls.length; i++) {
-    if (FAILURE.some((r) => r.test(ls[i]))) { for (let j = Math.max(0, i - CONTEXT_BEFORE); j <= Math.min(ls.length - 1, i + CONTEXT_AFTER); j++) keep[j] = 1; }
-    else if (SUMMARY.some((r) => r.test(ls[i]))) keep[i] = 1;
+    if (matches(FAILURE, ls[i])) { for (let j = Math.max(0, i - CONTEXT_BEFORE); j <= Math.min(ls.length - 1, i + CONTEXT_AFTER); j++) keep[j] = 1; }
+    else if (matches(SUMMARY, ls[i])) keep[i] = 1;
   }
   const out = [];
   for (let i = 0; i < ls.length;) {
@@ -125,6 +142,9 @@ function decide(payload, env = process.env) {
   const stdout = tr.stdout, stderr = typeof tr.stderr === 'string' ? tr.stderr : '';
   const count = stdout.split('\n').length + (stderr ? stderr.split('\n').length : 0);
   if (count <= TRIM_OVER) return null;
+  // A failing run reaches this hook only when something after it masked its exit (`; echo $?`, `| tail`, `|| true`). It is rare, and it is
+  // where a line the patterns miss costs the most, so it is left whole: the patterns only ever decide what a passing run keeps.
+  if (reportsFailure(stdout) || reportsFailure(stderr)) return null;
   const dir = dataDir();
   const letter = paneLetter((env.CONSONANCE_PANE || '').trim(), dir);
   if (!letter) return null;
@@ -132,7 +152,7 @@ function decide(payload, env = process.env) {
   const logPath = writeLog(scratch.scratchRoot(env), letter, payload.tool_use_id, stdout, stderr).replace(/\\/g, '/');
   const outLines = stdout.split('\n').length, errLines = stderr ? stderr.split('\n').length : 0;
   const keptOut = trimStream(stdout), keptErr = stderr ? trimStream(stderr) : stderr;
-  const notice = `[log-trim] ${outLines + errLines} lines (stdout ${outLines}, stderr ${errLines}) cut to the head, the tail, every failure line with its context and every summary line; full log: ${logPath}`
+  const notice = `[log-trim] ${outLines + errLines} lines (stdout ${outLines}, stderr ${errLines}) cut to the head, the tail, and the lines matching its failure and summary patterns with their context; anything else, a failure in a form the patterns do not know included, is only in the full log: ${logPath}`
     + ' (open it by section with the Read tool)';
   const shown = { ...tr, stdout: `${notice}\n${keptOut}`, stderr: keptErr };
   const before = Buffer.byteLength(stdout) + Buffer.byteLength(stderr), after = Buffer.byteLength(shown.stdout) + Buffer.byteLength(shown.stderr);

@@ -151,6 +151,9 @@ test('every failure word keeps its line: panicked, FAILED, an indented not ok, a
     'graph.o: undefined reference to `row_count\'',
     '    + FullyQualifiedErrorId : NativeCommandFailed',
     '    expected: 2',
+    "  TypeError: Cannot read properties of undefined (reading 'field3')",
+    '✖ a widget renders its rows (1.2ms)',
+    '  ✖ a nested subtest inside a describe (0.3ms)',
   ];
   // spread far apart, so the context window of one never carries another
   const body = lines(10000, (i) => `test graph::tests::row_${i} ... ok`);
@@ -181,6 +184,87 @@ test('every summary line is kept wherever it falls: libtest, node --test spec an
   const r = run(w, { stdin: payload({ stdout: body.join('\n') }) });
   for (const s of sums) assert.ok(r.shown.stdout.includes(s), `kept: ${s}`);
   assert.ok(!r.shown.stdout.includes('step 3000 done'), 'and a plain middle line is not');
+}));
+
+// Every pane runs with FORCE_COLOR=1, so the hook sees the escape codes a terminal would hide.
+const plainText = (s) => s.replace(/\u001b\[[0-9;]*[A-Za-z]/g, '');
+
+test('a coloured node --test run with failures, its exit masked, shows the pane every failure and the fail count', () => withWorld((w) => {
+  // A real run, as a pane gets it: FORCE_COLOR=1, node's spec reporter, eight TypeError failures among 280 passing rows, so the closing
+  // "failing tests" section outgrows the tail. `; echo EXIT=$?` masks the exit, so the call reaches PostToolUse.
+  const fx = path.join(w.base, 'many.test.js');
+  fs.writeFileSync(fx, "'use strict';\nconst test = require('node:test');\nfor (let k = 0; k < 8; k++) {\n"
+    + '  for (let i = 0; i < 35; i++) test(`passing row ${k}.${i}`, () => {});\n'
+    + '  test(`failure number ${k} reads a missing field`, () => { const o = undefined; return o[`field${k}`]; });\n}\n');
+  const env = { ...process.env, FORCE_COLOR: '1' }; delete env.NODE_TEST_CONTEXT; delete env.NO_COLOR;
+  const child = spawnSync(process.execPath, ['--test', '--test-reporter=spec', fx], { env, encoding: 'utf8', timeout: 60000 });
+  const stdout = child.stdout;
+  assert.ok(stdout.includes('\u001b['), 'the run is coloured, so this row is not vacuous');
+  const must = stdout.split('\n').filter((l) => /failure number \d|TypeError|ℹ fail \d/.test(plainText(l)));
+  assert.ok(must.filter((l) => /ℹ fail 8/.test(plainText(l))).length === 1 && must.length >= 16, `the run failed as built: ${must.length}`);
+  const r = run(w, { stdin: payload({ command: `node --test ${fx}; echo EXIT=$?`, stdout }) });
+  assert.strictEqual(r.status, 0);
+  const seen = r.shown ? r.shown.stdout : stdout;   // no replacement means the pane sees the output whole
+  for (const l of must) assert.ok(seen.split('\n').includes(l), `the pane sees: ${JSON.stringify(plainText(l))}`);
+}));
+
+test('failure and summary lines are matched on the text a terminal shows: colour, cursor moves and OSC sequences removed', () => withWorld((w) => {
+  const marked = [
+    '\u001b[0m\u001b[1m\u001b[38;5;9merror[E0425]\u001b[0m\u001b[0m\u001b[1m: cannot find value `rows` in this scope\u001b[0m',   // cargo's coloured error
+    '\u001b[31m✖ a widget renders its rows \u001b[90m(1.2ms)\u001b[39m\u001b[39m',                                               // node's coloured fail mark
+    '\u001b[2K\u001b[1G\u001b[31m✖ a second widget\u001b[39m',                                                                // after a line erase and a column move
+    '\u001b[31m  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\u001b[39m',
+    '\u001b[38;2;255;0;0mTypeError\u001b[0m: o is undefined',                                                            // 24-bit colour
+    '\u001b]8;;file:///C:/x/graph.rs\u001b\\\u001b[31merror\u001b[0m\u001b]8;;\u001b\\: in a linked span',                     // an OSC 8 hyperlink
+    '\u001b]0;cargo test\u0007\u001b[31mFAILED\u001b[0m graph::tests::row_9',                                             // an OSC title, BEL-ended
+    '\u001b(B\u001b[mFAILED\u001b(B\u001b[m graph::tests::row_7',                                                         // tput's charset reset
+    '\u009b31m✖ an 8-bit coloured widget\u009b39m',                                                                       // the one-byte CSI
+    '\u001b[34mℹ pass 280\u001b[39m', '\u001b[34mℹ fail 0\u001b[39m', '\u001b[34mℹ tests 280\u001b[39m',                  // node's coloured summary
+  ];
+  const body = lines(10000, (i) => `test graph::tests::row_${i} ... ok`);
+  marked.forEach((m, k) => body.splice(300 + k * 700, 0, m));   // the last near line 8000, well above the tail
+  const r = run(w, { stdin: payload({ command: 'node --test; echo EXIT=$?', stdout: body.join('\n') }) });
+  assert.ok(r.shown, 'a passing run (fail 0) is trimmed');
+  for (const m of marked) assert.ok(r.shown.stdout.split('\n').includes(m), `kept: ${JSON.stringify(plainText(m))}`);
+  assert.ok(!r.shown.stdout.includes('row_4000 ... ok'), 'and a plain middle line is not');
+}));
+
+test('a line a carriage return overwrote is matched on each of its segments, and a CRLF line on its text', () => withWorld((w) => {
+  const marked = [
+    'building 3/40\rbuilding 4/40\r    not ok 3 - a subtest inside a suite',
+    '50%\r\u001b[31m✖ a third widget\u001b[39m',
+    'progress\r---- graph::tests::row_9 stdout ----',
+    '---- graph::tests::row_8 stdout ----\r',
+    'step\r\u001b[34mℹ tests 17\u001b[39m',
+  ];
+  const body = lines(6000, (i) => `test graph::tests::row_${i} ... ok`);
+  marked.forEach((m, k) => body.splice(300 + k * 900, 0, m));
+  const r = run(w, { stdin: payload({ command: 'cargo test 2>&1 | tee x.log', stdout: body.join('\n') }) });
+  for (const m of marked) assert.ok(r.shown.stdout.split('\n').includes(m), `kept: ${JSON.stringify(m)}`);
+}));
+
+test('a run that reports a failure count above zero is left whole, even when its failure lines match no pattern', () => withWorld((w) => {
+  // jest's `●` mark and a custom message carry no failure word; the count line is what says the run failed.
+  const unknown = ['  ● widget › renders its rows', '    Received: 3', '  ● widget › keeps its header', '    Received: "x"'];
+  for (const count of ['Tests:       2 failed, 300 passed, 302 total', '\u001b[34mℹ fail 2\u001b[39m', '# fail 2', 'ℹ cancelled 1',
+    'test result: FAILED. 300 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out']) {
+    const body = lines(3000, (i) => `step ${i} done`);
+    body.splice(1500, 0, ...unknown);
+    body.push(count);
+    const r = run(w, { stdin: payload({ command: 'npx jest; echo EXIT=$?', stdout: body.join('\n') }) });
+    assert.strictEqual(r.status, 0);
+    assert.strictEqual(r.out, '', `left whole for: ${JSON.stringify(count)}`);
+  }
+  const onErr = run(w, { stdin: payload({ command: 'npx jest', stdout: lines(3000, (i) => `step ${i} done`).join('\n'), stderr: unknown.concat(['Tests: 2 failed']).join('\n') }) });
+  assert.strictEqual(onErr.out, '', 'a count on stderr leaves the run whole too');
+  const zero = lines(3000, (i) => `step ${i} done`).concat(['Tests:       0 failed, 300 passed, 300 total', 'ℹ fail 0', '# fail 0', 'ℹ cancelled 0']);
+  assert.ok(run(w, { stdin: payload({ command: 'npx jest', stdout: zero.join('\n') }) }).shown, 'a zero count is a passing run, and it is trimmed');
+}));
+
+test('the first line does not claim every failure was kept: it says what the patterns kept and that the rest is in the full log', () => withWorld((w) => {
+  const first = run(w, { stdin: payload({ stdout: cargoLog(2000) }) }).shown.stdout.split('\n')[0];
+  assert.ok(!/every failure/i.test(first), first);
+  assert.ok(/pattern/.test(first) && /full log: /.test(first), first);
 }));
 
 test('a test name that only contains a failure word as part of a name is not kept for it', () => withWorld((w) => {

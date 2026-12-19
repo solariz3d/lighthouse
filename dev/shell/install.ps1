@@ -223,7 +223,7 @@ $files = @(
   # Added 2026-12-19 (D737, pass 3 of the pass loop, his usage inquiry) with its registration below, same commit. LOG-TRIM: a PostToolUse hook on the two shell
   # tools that, for a lettered committee pane only, replaces a long build or test log (over 150 lines) with its head, tail, failure and summary lines through
   # updatedToolOutput, after writing the full log under <scratch>\trimlog\. It requires ..\tools\scratch.js (the row above, By delete-gate.js). Install with
-  # -Only log-trim.js, and only on the adversarial review's GREEN (exo_memory/handback/p-d737-trimlog-review-B_2026-12-19.md).
+  # -Only log-trim.js, and only on the adversarial review's GREEN (exo_memory/handback/p-d738-trim2-review-B_2026-12-19.md; D737's held it).
   @{ From = 'consonance\hooks\log-trim.js';                To = 'hooks\log-trim.js' }
   # Added 2026-10-02 (D212, the keeper's approval 13:42) with its registration below, same commit, same reason as the entries above. THE SOURCES GATE: a PreToolUse hook
   # on the same two hand-back verbs that DENIES a ring with no SOURCES: line or an item no call of this turn backs, fails open, logs every decision. Plan:
