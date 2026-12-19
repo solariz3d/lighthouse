@@ -1,32 +1,29 @@
 {
  "lap": "D734",
  "base": {
-  "C:/Users/nname/Desktop/lighthouse": "cfbdb9fd56c2aee372a8e6173170717af9273dfc"
+  "C:/Users/nname/Desktop/lighthouse": "b341e729d3cb5e56620839991a21874c38dd4a46"
  },
  "nodes": [
-  {"id": "hook", "pane": "A", "packet": "exo_memory/loop/packet_d734_recall_2026-12-18.md",
-   "handback": "exo_memory/handback/p-d734-hook-A_2026-12-18.md",
-   "allow": ["consonance/hooks/recall.js", "consonance/hooks/recall.test.js", "consonance/src-tauri/src/MAP.md"],
-   "tests": ["consonance/hooks/recall.test.js"]},
-  {"id": "count", "pane": "B", "packet": "exo_memory/loop/packet_d734_recall_2026-12-18.md",
-   "handback": "exo_memory/handback/p-d734-count-B_2026-12-18.md",
-   "allow": ["exo_memory/loop/recall_population_2026-12-18.md"], "tests": []},
-  {"id": "prereg", "pane": "C", "packet": "exo_memory/loop/packet_d734_recall_2026-12-18.md",
-   "handback": "exo_memory/handback/p-d734-prereg-C_2026-12-18.md",
-   "allow": ["exo_memory/loop/recall_registration_2026-12-18.md"], "tests": []},
-  {"id": "control", "pane": "E", "packet": "exo_memory/loop/packet_d734_recall_2026-12-18.md",
-   "handback": "exo_memory/handback/p-d734-control-E_2026-12-18.md", "allow": [], "tests": []},
-  {"id": "measure", "pane": "O", "packet": "exo_memory/loop/packet_d734_recall_2026-12-18.md",
-   "handback": "exo_memory/handback/p-d734-measure-O_2026-12-18.md", "allow": [], "tests": []},
-  {"id": "score", "pane": "P", "packet": "exo_memory/loop/packet_d734_recall_2026-12-18.md",
-   "handback": "exo_memory/handback/p-d734-score-P_2026-12-18.md", "allow": [], "tests": []}
+  {"id": "replay", "pane": "E", "packet": "exo_memory/loop/packet_d734_replan_2026-12-18.md",
+   "handback": "exo_memory/handback/p-d734-replay-E_2026-12-18.md", "allow": [], "tests": []},
+  {"id": "verdict", "pane": "A", "packet": "exo_memory/loop/packet_d734_replan_2026-12-18.md",
+   "handback": "exo_memory/handback/p-d734-verdict-A_2026-12-18.md",
+   "allow": ["consonance/src-tauri/src/graph_gates.rs", "consonance/src-tauri/src/graph_register.rs", "consonance/src-tauri/src/graph.rs", "consonance/src-tauri/src/MAP.md", "consonance/src-tauri/brief/COMMITTEE.md", "consonance/src-tauri/brief/BUILDING.md"],
+   "tests": []},
+  {"id": "review", "pane": "P", "packet": "exo_memory/loop/packet_d734_replan_2026-12-18.md",
+   "handback": "exo_memory/handback/p-d734-review-P_2026-12-18.md", "allow": [], "tests": []},
+  {"id": "label-b", "pane": "B", "packet": "exo_memory/loop/packet_d734_replan_2026-12-18.md",
+   "handback": "exo_memory/handback/p-d734-label-B_2026-12-18.md",
+   "allow": ["exo_memory/loop/recall_labels_2026-12-18-B.md"], "tests": []},
+  {"id": "label-c", "pane": "C", "packet": "exo_memory/loop/packet_d734_replan_2026-12-18.md",
+   "handback": "exo_memory/handback/p-d734-label-C_2026-12-18.md",
+   "allow": ["exo_memory/loop/recall_labels_2026-12-18-C.md"], "tests": []},
+  {"id": "label-o", "pane": "O", "packet": "exo_memory/loop/packet_d734_replan_2026-12-18.md",
+   "handback": "exo_memory/handback/p-d734-label-O_2026-12-18.md",
+   "allow": ["exo_memory/loop/recall_labels_2026-12-18-O.md"], "tests": []}
  ],
  "edges": [
-  {"from": "hook", "to": "control", "gates": ["lap", "digest", "private", "map", "scope", "tests"]},
-  {"from": "count", "to": "prereg", "gates": ["lap", "digest", "private", "map", "scope"]},
-  {"from": "control", "to": "measure", "gates": ["lap", "digest", "private", "map", "scope"]},
-  {"from": "prereg", "to": "measure", "gates": ["lap", "digest", "private", "map", "scope"]},
-  {"from": "measure", "to": "score", "gates": ["lap", "digest", "private", "map", "scope"]}
+  {"from": "verdict", "to": "review", "gates": ["lap", "digest", "private", "map", "scope"]}
  ],
  "land_gates": ["lap", "digest", "private", "map", "scope"]
 }
