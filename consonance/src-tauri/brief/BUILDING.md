@@ -48,9 +48,9 @@ second orchestrator nobody needs.
   target is ready with an empty prompt line). With no open lap, nothing is gated.
   Falsifier: `node consonance/tools/chain-status.js` prints `OUT OF TURN`.
 - On a hand-back, you route; you do not relay. Hand-backs go from the pane along the lap's registered graph by `hand_on`
-  with a pointer; the app rings Harmonia when the last sink is green, and only a red edge comes to you. Every lap has a
-  graph, so register it before you dispatch ("Writing a graph"). Your inbound role is to name a landing pane for what the
-  librarian collated, quoting its leg.
+  with a pointer; the app rings Harmonia once the pass is in, a red included, and only a ring Harmonia cannot take comes to
+  you. Every lap has a graph, so register it before you dispatch ("Writing a graph"). Your inbound role is to name a
+  landing pane for what the librarian collated, quoting its leg.
   Why: the hop through the chair is where findings got re-characterised; the keeper's decision of 2026-08-31, landed
   2026-09-01 (`6677540`), after the chair relayed "a VOID, n=39" where the cell read NOT-RUN, n=40.
   Panes follow `COMMITTEE.md` for writing the hand-back and handing it on.
@@ -326,7 +326,9 @@ his process list or his disk is ours to clean, and he should never be the one to
 ## Writing a graph
 
 Every lap runs as a graph (L383): a file the app delivers along, so a green hand-back reaches the next pane without a hop
-through you, and a red one comes to you. A pane's old rings are refused, so `hand_on` is a builder's one way back, and a
+through you, and a red one goes to Harmonia with the rest of the pass (D735, the red route): the pass runs to its end with
+no replan in the middle, Harmonia lands the greens and the red's record, and the librarian maps the red for your next pass.
+A pane's old rings are refused, so `hand_on` is a builder's one way back, and a
 lap with no registered graph leaves its panes none. A one-pane lap is a one-node graph: one node, no edges, root and sink
 at once, whose hand-on rings Harmonia. A lap with an open question registers what is known now; when the answer changes
 the plan, register again.
@@ -344,10 +346,12 @@ the plan, register again.
   is red. List it on an edge, or in `land_gates`, to stop a held hand-back going on. An edge that does not list it never
   reads the line.
 - **The shape.** A node with several out-edges fans out: every edge's gates run, all green delivers each next node, and one
-  red rings you and delivers nothing from that node. A node with several in-edges is a join, delivered once, when the
-  last of them goes green. A node with no out-edge is a sink. There is no `end`: every graph ends at Harmonia. When the
-  last sink is green the app rings Harmonia once, `[graph:<lap> →Harmonia]`, with every hand-back in the order of
-  `nodes`.
+  red delivers nothing from that node. A node with several in-edges is a join, delivered once, when the
+  last of them goes green. A node with no out-edge is a sink. There is no `end`: every graph ends at Harmonia. Once every
+  node is in that is neither red nor downstream of a red, the app rings Harmonia once, `[graph:<lap> →Harmonia]`, with
+  every hand-back in the order of `nodes`, the gates that read each, and the red nodes and their descendants named not
+  to land (their record only, branch kept). Harmonia not awake: that ring comes to you, red, with the reason, and the
+  baton is yours. It comes once: the pass is settled, and a later hand_on under that registration rings no one.
 - **Refused at registration:** an `end` key, a cycle, a node no root reaches, a graph with no sink, a lap not open.
 - **Then:** commit the file, register it (`register_graph`, with your token), and dispatch each root node (one with no
   in-edge) yourself, with the usual three ledger steps. The app delivers the rest. An edit to the file after registering
