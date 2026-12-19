@@ -1,0 +1,228 @@
+[
+ {
+  "id": "P1",
+  "verdict": {
+   "n": 3,
+   "rank": 1,
+   "result": "HIT"
+  },
+  "picks": [
+   "librarian/2026-12-16.laptop.md:112-115",
+   "librarian/2026-12-14.laptop.md:117-120",
+   "librarian/core.md:5-8"
+  ],
+  "reason": "3 passage(s)",
+  "n_files": 5457,
+  "n_pool": 48,
+  "reader": {
+   "model": "claude-haiku-5-5",
+   "status": "ok",
+   "ms": 2635,
+   "n_pool": 48,
+   "named": 3,
+   "dropped": 0,
+   "tokens": {
+    "in": 2,
+    "out": 312,
+    "cache_read": 11610,
+    "cache_create": 0
+   },
+   "cost_usd": 0.0002723
+  }
+ },
+ {
+  "id": "P2",
+  "verdict": {
+   "n": 3,
+   "rank": "-",
+   "result": "MISS"
+  },
+  "picks": [
+   "third_place/QUANTIZE_the_room_2026-09-21.md:4-7",
+   "third_place/plan_sealed_scratch_2026-12-13.md:3-5",
+   "loop/packet_l384_pane_scroll_2026-12-16.md:13-15"
+  ],
+  "reason": "3 passage(s)",
+  "n_files": 5458,
+  "n_pool": 48,
+  "reader": {
+   "model": "claude-haiku-5-5",
+   "status": "ok",
+   "ms": 4995,
+   "n_pool": 48,
+   "named": 3,
+   "dropped": 0,
+   "tokens": {
+    "in": 2,
+    "out": 701,
+    "cache_read": 10518,
+    "cache_create": 0
+   },
+   "cost_usd": 0.00045588
+  }
+ },
+ {
+  "id": "P3",
+  "verdict": {
+   "n": 3,
+   "rank": "-",
+   "result": "MISS"
+  },
+  "picks": [
+   "loop/handoff_how_handoffs_work_2026-11-04.md:6-9",
+   "librarian/2026-11-04.md:79-81",
+   "librarian/2026-12-15.laptop.md:185-188"
+  ],
+  "reason": "3 passage(s)",
+  "n_files": 5458,
+  "n_pool": 48,
+  "reader": {
+   "model": "claude-haiku-5-5",
+   "status": "ok",
+   "ms": 1620,
+   "n_pool": 48,
+   "named": 3,
+   "dropped": 0,
+   "tokens": {
+    "in": 2,
+    "out": 86,
+    "cache_read": 11244,
+    "cache_create": 0
+   },
+   "cost_usd": 0.00015564
+  }
+ },
+ {
+  "id": "P4",
+  "verdict": {
+   "n": 3,
+   "rank": "-",
+   "result": "MISS"
+  },
+  "picks": [
+   "librarian/2026-12-16.md:2-5",
+   "librarian/2026-12-15.laptop.md:48-51",
+   "librarian/2026-12-16.laptop.md:181-184"
+  ],
+  "reason": "3 passage(s)",
+  "n_files": 5458,
+  "n_pool": 48,
+  "reader": {
+   "model": "claude-haiku-5-5",
+   "status": "ok",
+   "ms": 1916,
+   "n_pool": 48,
+   "named": 3,
+   "dropped": 0,
+   "tokens": {
+    "in": 2,
+    "out": 78,
+    "cache_read": 10907,
+    "cache_create": 0
+   },
+   "cost_usd": 0.00014827
+  }
+ },
+ {
+  "id": "Q1",
+  "verdict": {
+   "n": 3,
+   "rank": "-",
+   "result": "FAIL (3 passages)"
+  },
+  "picks": [
+   "loop/packet_l380_restart_sweep_A_2026-12-15.md:9-12",
+   "handback/p-l380-restart-sweep-A_2026-12-15.md:159-162",
+   "loop/handoff_lighthouse_2026-12-16-L.md:4-7"
+  ],
+  "reason": "3 passage(s)",
+  "n_files": 5457,
+  "n_pool": 48,
+  "reader": {
+   "model": "claude-haiku-5-5",
+   "status": "ok",
+   "ms": 4169,
+   "n_pool": 48,
+   "named": 3,
+   "dropped": 0,
+   "tokens": {
+    "in": 2,
+    "out": 677,
+    "cache_read": 11931,
+    "cache_create": 0
+   },
+   "cost_usd": 0.00045801
+  }
+ },
+ {
+  "id": "Q2",
+  "verdict": {
+   "n": 0,
+   "rank": "-",
+   "result": "pass"
+  },
+  "picks": [],
+  "reason": "reader named only 3 label(s) not in the pool",
+  "n_files": 5457,
+  "n_pool": 48,
+  "reader": {
+   "model": "claude-haiku-5-5",
+   "status": "ok",
+   "ms": 3333,
+   "n_pool": 48,
+   "named": 3,
+   "dropped": 3,
+   "tokens": {
+    "in": 2,
+    "out": 493,
+    "cache_read": 12016,
+    "cache_create": 0
+   },
+   "cost_usd": 0.00036686
+  }
+ },
+ {
+  "id": "Q3",
+  "verdict": {
+   "n": 3,
+   "rank": "-",
+   "result": "FAIL (3 passages)"
+  },
+  "picks": [
+   "loop/handoff_lighthouse_2026-12-16-L.md:31-31",
+   "loop/handoff_lighthouse_2026-12-15-D.md:54-56",
+   "handback/p-l300-sync-P_2026-12-06.md:13-16"
+  ],
+  "reason": "3 passage(s)",
+  "n_files": 5457,
+  "n_pool": 48,
+  "reader": {
+   "model": "claude-haiku-5-5",
+   "status": "ok",
+   "ms": 3605,
+   "n_pool": 48,
+   "named": 3,
+   "dropped": 0,
+   "tokens": {
+    "in": 2,
+    "out": 549,
+    "cache_read": 10787,
+    "cache_create": 0
+   },
+   "cost_usd": 0.00038257
+  }
+ },
+ {
+  "id": "Q4",
+  "verdict": {
+   "n": 0,
+   "rank": "-",
+   "result": "pass"
+  },
+  "picks": [],
+  "reason": "fewer than 2 content words",
+  "n_files": 0,
+  "n_pool": 0,
+  "reader": null
+ }
+]
