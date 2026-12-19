@@ -267,3 +267,12 @@ the answer to a specific failure, and the comment above the function usually nam
   `Excluded` (no run registers it) with `LiveOn = @('D', 'L')`, so `-Check` reads LIVE HERE BY RULING on those two machines and
   EXCLUDED BUT LIVE elsewhere; the test drives the installer from a temp copy into a temp USERPROFILE. Run:
   `node --test dev/shell/hooks/stop.test.js`.
+- `consonance/hooks/recall.js` and `recall.test.js` (D734, A): a `UserPromptSubmit` hook, NOT installed (the install is the librarian
+  seat's, at Harmonia's landing). His message (the payload's `prompt`) is matched by plain words against every `.md` under the room
+  (`room_path`'s folder, `journal/` and `third_place/` included), and at most 3 passages of 3 lines go into the seat's context with
+  their `path:line`, held to `CAP_BYTES` (1,800, header included), or nothing. Silent unless 2 or more of his words meet in one passage,
+  that word set meets in at most 3 files, and the passage is not his message quoted back (6 of his words in a row). Ranked by the
+  idf-weighted share of his words, then recency and the shelf's carry flag at weight 0.1 each (R1 of the 08-30 retriever registration,
+  weights changed and why in the header). Every path exits 0; one row per firing to `<data>/recall_ledger.jsonl` (a digest of his
+  message, never its words; the top 3 with their gate, injected or not). `--replay "<message>"` prints exactly what it would inject.
+  Run: `node --test consonance/hooks/recall.test.js`.
