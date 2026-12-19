@@ -271,7 +271,7 @@ the answer to a specific failure, and the comment above the function usually nam
 - `consonance/hooks/recall.js` and `recall.test.js` (D734 A; pass 3 D742 P; pass 4 D743 P): a `UserPromptSubmit` hook, NOT installed on
   any seat (the librarian seat's install waits on the positive control). Two `claude -p` calls on `claude-haiku-5-5` per message (no
   tools, hooks, MCP or session file; `RECALL_READER=1` so neither can recall itself). First the SCOUT sees his message alone and answers
-  NONE or a line of the words the earlier notes would use for what he means. Then a wide pool by words over every `.md` under the room
+  NONE or REACH, then always a line of the words the earlier notes would use for what he means. Then a wide pool by words over every `.md` under the room
   (`room_path`'s folder): lane A, his content words cut to stems, one best 4-line passage per file by idf share, recency and the shelf's
   carry flag (48; one stem enough; his message quoted back never enters); lane B, the scout's stems that are not his (24 more, a file's
   second passage allowed when apart from its first); the lanes alternate. Then the READER picks at most 3 by meaning, or NONE; at most 1

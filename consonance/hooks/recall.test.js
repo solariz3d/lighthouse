@@ -449,3 +449,20 @@ test('a file gives no second passage that overlaps its first, though the scout\'
   const got = (calls(log)[0].input.match(/\[exo_memory\/journal\/k\.md:\d+\]/g) || []);
   assert.strictEqual(got.length, 1, `labels: ${got.join(' ')}`);
 });
+
+test('the scout\'s words fill the pool even when its verdict is NONE, and the reader is then held to one passage', () => {
+  const files = { ...VANES(), 'research/r.md': '# r\n\nThe lantern keeper counted gulls on the breakwater.\n' };
+  const { h, log, ledger } = home(files);
+  const r = fire(h, VANE, { MOCK_MODE: 'all', MOCK_SCOUT: 'NONE\nlantern keeper' });
+  assert.match(calls(log)[0].input, /\[exo_memory\/research\/r\.md:\d+\]/);
+  assert.strictEqual(named(r.ctx), 1);
+  assert.strictEqual(rows(ledger)[0].scout.verdict, 'none');
+});
+
+test('a scout that answers REACH and its words fills the pool with the words, not the verdict', () => {
+  const { h, log, ledger } = home({ ...LANTERN, 'research/r.md': '# r\n\nThe copper weathervane on the granary turned north.\n' });
+  fire(h, GULLS, { MOCK_MODE: 'none', MOCK_SCOUT: 'REACH\nweathervane' });
+  assert.match(calls(log)[0].input, /\[exo_memory\/research\/r\.md:\d+\]/);
+  assert.strictEqual(rows(ledger)[0].scout.verdict, 'words');
+  assert.strictEqual(rows(ledger)[0].scout.n_words, 1);
+});

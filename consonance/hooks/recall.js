@@ -11,9 +11,9 @@
 //
 // HOW IT CHOOSES, in three steps, two model calls per message (pass 4, D743, the first step and the pool's second lane):
 //   0. THE SCOUT: one `claude -p` call that sees his message alone, no candidates. It answers NONE (the message reaches back for
-//      nothing) or one line of the words the earlier notes would likely use for what he means. Its words fill the pool's second
-//      lane, so a source that shares not one stem with his message can still reach the reader (D742's control: two of four sources
-//      never entered the pool). Its NONE holds the reader to QUIET_K passages: two judges must agree before more than one is shown,
+//      nothing) or REACH, then always a line of the words the earlier notes would likely use for what he means. Its words fill the
+//      pool's second lane whichever its verdict, so a source that shares not one stem with his message can still reach the
+//      reader (D742's control: two of four sources never entered the pool). Its NONE holds the reader to QUIET_K passages: two judges must agree before more than one is shown,
 //      and the one that says "nothing" saw no candidates to be pulled toward. A scout that fails or times out (it has SCOUT_SHARE of
 //      the budget) leaves the pool to his words alone, as D742. Its words never reach the ledger: their count and a digest do.
 //   1. THE POOL, by words, wide (no model). Every .md under the room is read, as before. His content words are cut to a stem (a
@@ -104,9 +104,10 @@ const READER_SYSTEM = [
 const SCOUT_SYSTEM = [
   'You help find memories for an assistant. A person has just sent the MESSAGE below to an assistant that works in a long-running shared room of notes (journals, handoffs, plans, rulings, past conversations).',
   'Decide whether the message reaches back for something earlier in those notes, or builds on it: an earlier thought, decision, ruling or conversation, or something the person said before.',
-  'Many messages reach for nothing: an instruction, a go-ahead, a thanks, a short logistics reply. For those, answer the single word NONE.',
-  'Otherwise answer with one line of 10 to 30 search words that the earlier notes would likely use for what the message means: other words for its ideas and the names of the concepts it touches, not the message\'s own words.',
-  'Lowercase words separated by spaces, no other text.',
+  'First line: the single word NONE if it reaches for nothing earlier, else the single word REACH.',
+  'Answer NONE only when the message is purely an instruction about what to do next, a go-ahead, a thanks, or a short logistics reply. A view, a principle, a correction, a question about an idea, a feeling, or anything that may echo something said before is REACH.',
+  'Second line, always, whichever the first: 10 to 30 search words that the earlier notes would likely use for what the message means: other words for its ideas and the names of the concepts it touches, not the message\'s own words.',
+  'Lowercase words separated by spaces. No other text.',
 ].join(' ');
 
 const STOP = new Set(('the and for are but not you all any can had her was one our out has him his how its may new now old see two way who did '
@@ -307,11 +308,14 @@ function scoutCall(message, timeoutMs) {
   const s = { status: c.status, verdict: '', stems: [], n_words: 0, words_sha256: null, ms: c.ms, tokens: c.tokens, cost: c.cost };
   if (c.status !== 'ok') return s;
   s.words_sha256 = sha16(c.text);
-  if (/^none\b/i.test(c.text)) { s.verdict = 'none'; return s; }
-  const ws = [...new Set(words(c.text).filter((w) => !STOP.has(w) && !/^\d+$/.test(w)))].slice(0, SCOUT_MAX_WORDS);
+  // The verdict word first, then the words; the words fill lane B whichever the verdict (a NONE on a message that does reach back
+  // then costs passages shown, not the pool). A bare line of words, with no verdict word, is read as REACH.
+  const none = /^\s*none\b/i.test(c.text);
+  const rest = c.text.replace(/^\s*(none|reach(es)?)\b[\s:.,-]*/i, '');
+  const ws = [...new Set(words(rest).filter((w) => !STOP.has(w) && !/^\d+$/.test(w)))].slice(0, SCOUT_MAX_WORDS);
   s.n_words = ws.length;
   s.stems = [...new Set(ws.map(stem))];
-  s.verdict = ws.length ? 'words' : '';
+  s.verdict = none ? 'none' : ws.length ? 'words' : '';
   return s;
 }
 
