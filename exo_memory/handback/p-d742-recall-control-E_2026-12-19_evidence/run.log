@@ -1,0 +1,11 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+{"445a233e9":[],"29d87ab14":[],"f7e2e63c3":[],"0a3cb3319":[],"3320df6d5":[],"8d99bc04d":[]} {"A-P1":{"set":5457,"unknown":0},"A-P2":{"set":5458,"unknown":0},"A-P3":{"set":5458,"unknown":0},"A-P4":{"set":5458,"unknown":0},"A-Q1":{"set":5457,"unknown":0},"A-Q2":{"set":5457,"unknown":0},"A-Q3":{"set":5457,"unknown":0},"A-Q4":{"set":5458,"unknown":0}}
+A P1 445a233e9 exit [33m0[39m out [33m1798[39m err [33m0[39m 7207ms
+A P2 29d87ab14 exit [33m0[39m out [33m0[39m err [33m0[39m 8809ms
+A P3 f7e2e63c3 exit [33m0[39m out [33m1797[39m err [33m0[39m 7622ms
+A P4 0a3cb3319 exit [33m0[39m out [33m1797[39m err [33m0[39m 5348ms
+A Q1 3320df6d5 exit [33m0[39m out [33m0[39m err [33m0[39m 7093ms
+A Q2 3320df6d5 exit [33m0[39m out [33m1759[39m err [33m0[39m 7741ms
+A Q3 445a233e9 exit [33m0[39m out [33m1301[39m err [33m0[39m 7509ms
+A Q4 8d99bc04d exit [33m0[39m out [33m0[39m err [33m0[39m 57ms
+rc=0
