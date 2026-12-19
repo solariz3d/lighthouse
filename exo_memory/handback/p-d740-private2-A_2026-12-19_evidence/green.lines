@@ -1,0 +1,10 @@
+test mcp::private_spelling_tests::paths_that_only_resemble_the_private_folder_are_not_refused ... ok
+test mcp::third_place_mount_tests::a_pointer_into_private_is_refused_and_one_outside_it_is_not ... ok
+test mcp::private_spelling_tests::every_spelling_of_a_path_into_private_is_read_as_the_private_folder ... ok
+test mcp::third_place_mount_tests::every_gate_row_a_third_place_ring_triggers_is_fixed_text ... ok
+test mcp::d476_review_c_tests::a_third_place_ring_the_digest_gate_refuses_does_not_post_its_words_to_the_board ... ok
+test mcp::d476_review_c_tests::a_third_place_ring_refused_by_the_digest_gate_leaves_one_fixed_line_and_none_of_its_words ... ok
+test mcp::d476_review_c_tests::another_seats_ring_refused_by_the_digest_gate_is_still_kept_with_its_pointer ... ok
+test mcp::private_spelling_tests::a_third_place_ring_naming_no_file_is_not_said_to_have_had_a_digest_computed ... ok
+test mcp::private_spelling_tests::a_third_place_ring_into_private_spelled_with_a_doubled_separator_or_a_dot_segment_is_refused_at_guard_3 ... ok
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 1935 filtered out; finished in 0.02s
