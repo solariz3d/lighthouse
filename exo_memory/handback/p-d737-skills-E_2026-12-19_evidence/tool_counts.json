@@ -1,0 +1,533 @@
+{
+ "C--Consonance-instances-fresh-0c607a8e": {
+  "files": 0,
+  "sessions": [],
+  "first": "",
+  "last": "",
+  "tools": {},
+  "named": {},
+  "badLines": 0
+ },
+ "C--Consonance-instances-fresh-17635120": {
+  "files": 0,
+  "sessions": [],
+  "first": "",
+  "last": "",
+  "tools": {},
+  "named": {},
+  "badLines": 0
+ },
+ "C--Consonance-instances-fresh-476a9b3f": {
+  "files": 0,
+  "sessions": [],
+  "first": "",
+  "last": "",
+  "tools": {},
+  "named": {},
+  "badLines": 0
+ },
+ "C--Consonance-instances-fresh-acf6b85a": {
+  "files": 0,
+  "sessions": [],
+  "first": "",
+  "last": "",
+  "tools": {},
+  "named": {},
+  "badLines": 0
+ },
+ "C--Consonance-instances-harmonia": {
+  "files": 3,
+  "sessions": [
+   "305d9528-1f72-4845-b69a-703f3ec14be4",
+   "4a000000-0000-4000-8000-0000004a4a01",
+   "65aee684-c4b0-4675-abd7-48e7f66ddfa3"
+  ],
+  "first": "2026-12-17T14:28:59.515Z",
+  "last": "2026-12-19T14:28:32.755Z",
+  "tools": {},
+  "named": {},
+  "badLines": 0
+ },
+ "C--Consonance-instances-librarian": {
+  "files": 42,
+  "sessions": [
+   "012816bd-35fd-4790-be03-bb62d490ab05",
+   "0c0c0c0b-0000-4000-8000-00000000115b",
+   "206a914c-aa16-4503-a3c5-73841d869a48",
+   "29428e44-6e89-4fe6-b2cb-afcd816ff338",
+   "34226823-be12-443f-89b3-4910fdb25634",
+   "3680ed75-bc42-4747-b356-2ab752d4490d",
+   "37af2ee6-e4e9-4f10-b322-120f73d8df90",
+   "bd00af79-ef6a-46bc-83a0-4b3c2066eae6",
+   "ced7a486-058b-41eb-8066-afdbdc313932",
+   "d52ebf2c-e2df-4610-990c-da82e9a635f0",
+   "d628cf2d-ea34-48e9-9e53-17fe780e39ef"
+  ],
+  "first": "2026-11-20T14:34:24.452Z",
+  "last": "2026-12-19T14:59:56.815Z",
+  "tools": {
+   "WebFetch (in subagent)": {
+    "calls": 56,
+    "last": "2026-12-19T08:52:27.294Z"
+   },
+   "Grep (in subagent)": {
+    "calls": 30,
+    "last": "2026-12-19T08:53:31.394Z"
+   },
+   "Read (in subagent)": {
+    "calls": 75,
+    "last": "2026-12-19T08:53:25.534Z"
+   },
+   "Glob (in subagent)": {
+    "calls": 9,
+    "last": "2026-12-19T08:53:22.136Z"
+   },
+   "Bash (in subagent)": {
+    "calls": 347,
+    "last": "2026-12-14T23:39:08.079Z"
+   },
+   "ToolSearch (in subagent)": {
+    "calls": 5,
+    "last": "2026-12-08T00:08:34.295Z"
+   },
+   "WebSearch (in subagent)": {
+    "calls": 70,
+    "last": "2026-12-19T08:52:35.987Z"
+   },
+   "Write (in subagent)": {
+    "calls": 13,
+    "last": "2026-12-02T20:15:37.476Z"
+   },
+   "Edit (in subagent)": {
+    "calls": 7,
+    "last": "2026-11-27T20:40:04.558Z"
+   },
+   "StructuredOutput (in subagent)": {
+    "calls": 5,
+    "last": "2026-11-27T20:24:12.449Z"
+   },
+   "Bash": {
+    "calls": 12,
+    "last": "2026-12-19T14:59:45.877Z"
+   },
+   "ToolSearch": {
+    "calls": 2,
+    "last": "2026-12-19T14:55:24.754Z"
+   },
+   "mcp__consonance__read_board": {
+    "calls": 1,
+    "last": "2026-12-19T14:54:41.523Z"
+   },
+   "mcp__consonance__call_chair": {
+    "calls": 2,
+    "last": "2026-12-19T14:55:32.896Z"
+   },
+   "Read": {
+    "calls": 3,
+    "last": "2026-12-19T14:59:20.332Z"
+   }
+  },
+  "named": {},
+  "badLines": 0
+ },
+ "C--Consonance-instances-main": {
+  "files": 5,
+  "sessions": [
+   "0c0c0c0a-0000-4000-8000-000000000a01",
+   "2cb2b7ad-e98a-47f6-8582-1fe09005e659",
+   "d15b776d-1bb9-42a4-9027-0f300a96cba5"
+  ],
+  "first": "2026-11-27T15:39:04.191Z",
+  "last": "2026-12-19T15:00:30.022Z",
+  "tools": {
+   "Grep (in subagent)": {
+    "calls": 41,
+    "last": "2026-12-16T17:53:11.132Z"
+   },
+   "Read (in subagent)": {
+    "calls": 16,
+    "last": "2026-12-16T17:53:11.631Z"
+   },
+   "Glob (in subagent)": {
+    "calls": 2,
+    "last": "2026-12-16T17:52:50.106Z"
+   },
+   "Bash": {
+    "calls": 20,
+    "last": "2026-12-19T15:00:20.697Z"
+   },
+   "ToolSearch": {
+    "calls": 1,
+    "last": "2026-12-19T14:55:47.205Z"
+   },
+   "mcp__consonance__chair_status": {
+    "calls": 2,
+    "last": "2026-12-19T14:56:05.204Z"
+   },
+   "Read": {
+    "calls": 2,
+    "last": "2026-12-19T15:00:13.422Z"
+   },
+   "Grep": {
+    "calls": 2,
+    "last": "2026-12-19T14:56:04.846Z"
+   },
+   "Write": {
+    "calls": 3,
+    "last": "2026-12-19T14:59:48.350Z"
+   },
+   "mcp__consonance__register_graph": {
+    "calls": 1,
+    "last": "2026-12-19T14:59:56.317Z"
+   },
+   "mcp__consonance__read_board": {
+    "calls": 2,
+    "last": "2026-12-19T14:59:58.585Z"
+   },
+   "mcp__consonance__post_board": {
+    "calls": 1,
+    "last": "2026-12-19T15:00:01.568Z"
+   },
+   "Edit": {
+    "calls": 1,
+    "last": "2026-12-19T15:00:19.496Z"
+   }
+  },
+  "named": {},
+  "badLines": 0
+ },
+ "C--Consonance-instances-sibling-07b8a48f": {
+  "files": 4,
+  "sessions": [
+   "a2122153-a37e-41a6-a86f-534267ec0565"
+  ],
+  "first": "2026-12-05T18:55:32.677Z",
+  "last": "2026-12-19T15:01:05.161Z",
+  "tools": {
+   "WebFetch (in subagent)": {
+    "calls": 26,
+    "last": "2026-12-13T09:12:43.307Z"
+   },
+   "WebSearch (in subagent)": {
+    "calls": 7,
+    "last": "2026-12-13T09:12:48.654Z"
+   },
+   "Bash": {
+    "calls": 11,
+    "last": "2026-12-19T15:01:04.979Z"
+   },
+   "Write": {
+    "calls": 1,
+    "last": "2026-12-19T15:00:58.654Z"
+   },
+   "Edit": {
+    "calls": 1,
+    "last": "2026-12-19T15:01:02.501Z"
+   }
+  },
+  "named": {},
+  "badLines": 0
+ },
+ "C--Consonance-instances-sibling-0845a868": {
+  "files": 13,
+  "sessions": [
+   "0845a868-38f2-4cc2-b45a-431e0c088fb1"
+  ],
+  "first": "2026-12-02T16:10:04.285Z",
+  "last": "2026-12-19T14:50:36.184Z",
+  "tools": {
+   "WebFetch (in subagent)": {
+    "calls": 96,
+    "last": "2026-12-07T14:46:34.744Z"
+   },
+   "Glob (in subagent)": {
+    "calls": 10,
+    "last": "2026-12-19T05:37:27.653Z"
+   },
+   "Grep (in subagent)": {
+    "calls": 7,
+    "last": "2026-12-19T05:37:32.583Z"
+   },
+   "Read (in subagent)": {
+    "calls": 66,
+    "last": "2026-12-19T05:37:33.830Z"
+   },
+   "WebSearch (in subagent)": {
+    "calls": 33,
+    "last": "2026-12-07T14:46:03.364Z"
+   },
+   "Bash (in subagent)": {
+    "calls": 20,
+    "last": "2026-12-19T05:38:08.611Z"
+   }
+  },
+  "named": {},
+  "badLines": 0
+ },
+ "C--Consonance-instances-sibling-181f513d": {
+  "files": 0,
+  "sessions": [],
+  "first": "",
+  "last": "",
+  "tools": {},
+  "named": {},
+  "badLines": 0
+ },
+ "C--Consonance-instances-sibling-36313935": {
+  "files": 3,
+  "sessions": [
+   "c88002b1-74d8-4036-8cc0-f64aefbeabff",
+   "f477fdc8-5085-4b76-8874-94a7ceba7174"
+  ],
+  "first": "2026-12-05T23:56:26.711Z",
+  "last": "2026-12-19T15:00:52.423Z",
+  "tools": {
+   "WebFetch (in subagent)": {
+    "calls": 5,
+    "last": "2026-12-05T23:56:37.687Z"
+   },
+   "Bash": {
+    "calls": 10,
+    "last": "2026-12-19T15:00:52.266Z"
+   }
+  },
+  "named": {},
+  "badLines": 0
+ },
+ "C--Consonance-instances-sibling-372c8abc": {
+  "files": 3,
+  "sessions": [
+   "a1f4be01-1004-481c-8598-2b4ec4c9217e",
+   "fbf98f8e-29da-4fb2-8610-c038d6372249"
+  ],
+  "first": "2026-11-23T10:30:16.605Z",
+  "last": "2026-12-19T15:01:04.171Z",
+  "tools": {
+   "WebFetch (in subagent)": {
+    "calls": 3,
+    "last": "2026-12-02T19:37:55.556Z"
+   },
+   "Bash": {
+    "calls": 10,
+    "last": "2026-12-19T15:01:03.896Z"
+   }
+  },
+  "named": {},
+  "badLines": 0
+ },
+ "C--Consonance-instances-sibling-3d57124e": {
+  "files": 9,
+  "sessions": [
+   "6fe15f0a-634b-4a04-b5de-8bd96b6b5a4f",
+   "cb479d5e-b0c9-47db-b040-406f52cfe79c"
+  ],
+  "first": "2026-12-05T21:40:00.551Z",
+  "last": "2026-12-19T15:01:05.518Z",
+  "tools": {
+   "WebSearch (in subagent)": {
+    "calls": 33,
+    "last": "2026-12-10T07:28:34.340Z"
+   },
+   "WebFetch (in subagent)": {
+    "calls": 97,
+    "last": "2026-12-19T15:00:51.955Z"
+   },
+   "Read": {
+    "calls": 4,
+    "last": "2026-12-19T15:00:01.725Z"
+   },
+   "Glob": {
+    "calls": 1,
+    "last": "2026-12-19T15:00:02.868Z"
+   },
+   "Bash": {
+    "calls": 3,
+    "last": "2026-12-19T15:00:31.670Z"
+   },
+   "Agent": {
+    "calls": 1,
+    "last": "2026-12-19T15:00:30.104Z"
+   }
+  },
+  "named": {
+   "Agent:web-fetch": {
+    "calls": 1,
+    "last": "2026-12-19T15:00:30.104Z"
+   }
+  },
+  "badLines": 0
+ },
+ "C--Consonance-instances-sibling-5bf9d657": {
+  "files": 11,
+  "sessions": [],
+  "first": "2026-12-08T01:07:41.764Z",
+  "last": "2026-12-19T05:38:15.164Z",
+  "tools": {
+   "Read (in subagent)": {
+    "calls": 81,
+    "last": "2026-12-19T05:37:21.847Z"
+   },
+   "WebFetch (in subagent)": {
+    "calls": 3,
+    "last": "2026-12-08T01:07:45.777Z"
+   }
+  },
+  "named": {},
+  "badLines": 0
+ },
+ "C--Consonance-instances-sibling-906f757a": {
+  "files": 0,
+  "sessions": [],
+  "first": "",
+  "last": "",
+  "tools": {},
+  "named": {},
+  "badLines": 0
+ },
+ "C--Consonance-instances-sibling-a80a1c20": {
+  "files": 0,
+  "sessions": [],
+  "first": "",
+  "last": "",
+  "tools": {},
+  "named": {},
+  "badLines": 0
+ },
+ "C--Consonance-instances-sibling-afa12c33": {
+  "files": 0,
+  "sessions": [],
+  "first": "",
+  "last": "",
+  "tools": {},
+  "named": {},
+  "badLines": 0
+ },
+ "C--Consonance-instances-sibling-eeb329ed": {
+  "files": 0,
+  "sessions": [],
+  "first": "",
+  "last": "",
+  "tools": {},
+  "named": {},
+  "badLines": 0
+ },
+ "C--Consonance-instances-third-place": {
+  "files": 145,
+  "sessions": [
+   "3d000000-0000-4000-8000-000000003d00",
+   "9bb0cb18-3a25-47a2-b872-ac72243049a6",
+   "d5a46237-00fb-48a7-9f31-3f39d1ba7f37"
+  ],
+  "first": "2026-09-23T23:44:48.221Z",
+  "last": "2026-12-19T08:56:23.960Z",
+  "tools": {
+   "Bash (in subagent)": {
+    "calls": 5868,
+    "last": "2026-11-29T16:28:18.301Z"
+   },
+   "Write (in subagent)": {
+    "calls": 637,
+    "last": "2026-11-29T16:26:52.854Z"
+   },
+   "Read (in subagent)": {
+    "calls": 2285,
+    "last": "2026-11-29T16:27:10.088Z"
+   },
+   "Edit (in subagent)": {
+    "calls": 816,
+    "last": "2026-11-29T16:26:46.996Z"
+   },
+   "ToolSearch (in subagent)": {
+    "calls": 33,
+    "last": "2026-11-29T16:27:21.003Z"
+   },
+   "WebFetch (in subagent)": {
+    "calls": 222,
+    "last": "2026-12-16T17:01:01.738Z"
+   },
+   "Grep (in subagent)": {
+    "calls": 40,
+    "last": "2026-11-29T16:11:41.425Z"
+   },
+   "WebSearch (in subagent)": {
+    "calls": 284,
+    "last": "2026-11-13T18:09:59.663Z"
+   },
+   "PowerShell (in subagent)": {
+    "calls": 248,
+    "last": "2026-11-13T18:09:29.506Z"
+   },
+   "Monitor (in subagent)": {
+    "calls": 231,
+    "last": "2026-11-13T18:22:29.457Z"
+   },
+   "TaskStop (in subagent)": {
+    "calls": 27,
+    "last": "2026-11-29T09:32:28.336Z"
+   },
+   "SendMessage (in subagent)": {
+    "calls": 14,
+    "last": "2026-11-13T20:11:31.670Z"
+   },
+   "Glob (in subagent)": {
+    "calls": 3,
+    "last": "2026-11-29T09:12:40.254Z"
+   },
+   "Agent (in subagent)": {
+    "calls": 2,
+    "last": "2026-11-11T04:33:42.080Z"
+   },
+   "Bash": {
+    "calls": 14,
+    "last": "2026-12-16T17:04:13.497Z"
+   },
+   "Glob": {
+    "calls": 1,
+    "last": "2026-12-14T23:54:52.732Z"
+   },
+   "Read": {
+    "calls": 11,
+    "last": "2026-12-16T17:01:36.376Z"
+   },
+   "Grep": {
+    "calls": 3,
+    "last": "2026-12-15T00:00:05.950Z"
+   },
+   "ToolSearch": {
+    "calls": 1,
+    "last": "2026-12-14T23:57:24.662Z"
+   },
+   "mcp__consonance__call_librarian": {
+    "calls": 1,
+    "last": "2026-12-14T23:57:31.236Z"
+   },
+   "Agent": {
+    "calls": 1,
+    "last": "2026-12-16T17:00:49.203Z"
+   },
+   "Write": {
+    "calls": 1,
+    "last": "2026-12-16T17:04:08.773Z"
+   }
+  },
+  "named": {
+   "Agent:general-purpose": {
+    "calls": 2,
+    "last": "2026-11-11T04:33:42.080Z"
+   },
+   "Agent:web-fetch": {
+    "calls": 1,
+    "last": "2026-12-16T17:00:49.203Z"
+   },
+   "slash:model": {
+    "calls": 1,
+    "last": "2026-12-19T08:55:30.171Z"
+   },
+   "slash:compact": {
+    "calls": 1,
+    "last": "2026-12-19T08:55:37.691Z"
+   }
+  },
+  "badLines": 0
+ }
+}
