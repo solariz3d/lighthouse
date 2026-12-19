@@ -1,0 +1,143 @@
+diff --git a/consonance/src-tauri/src/graph.rs b/consonance/src-tauri/src/graph.rs
+index 140436b10..b27e3511c 100644
+--- a/consonance/src-tauri/src/graph.rs
++++ b/consonance/src-tauri/src/graph.rs
+@@ -3403,4 +3403,68 @@ mod tests {
+         x.write(&v2(r#",{"from":"n3","to":"n4","gates":["scope"]}"#).replacen(r#""base":"#, r#""land_gates":["scope","digest"],"base":"#, 1));
+         x.refused("\"land_gates\" changed");
+     }
++
++    // ── P review (probe only, not committed) ──
++    const P_G: &str = concat!("exo_memory/loop/graph_D7", "39.json");
++
++    #[test]
++    fn p_lie_a_non_root_packet_that_is_a_directory_is_refused() {
++        let x = Ext::new("D981");
++        let g = crate::graph_register::parse(&V1.replace("LAP", "D981")).unwrap();
++        std::fs::remove_file(x.repo.join("exo_memory/loop/p3.md")).unwrap();
++        std::fs::create_dir_all(x.repo.join("exo_memory/loop/p3.md")).unwrap();
++        let why = root_packet_problem(&x.repo, &g).or_else(|| packet_writes_problem(&x.repo, &g, None));
++        assert!(why.is_some(), "non-root n3's packet is a directory and the graph registers");
++    }
++
++    fn p_live() -> PathBuf {
++        PathBuf::from(std::env::var("P_LIVE_ROOT").expect("P_LIVE_ROOT names the room checkout"))
++    }
++
++    #[test]
++    fn p_d739_live_graph_and_packet_pass_both_registration_checks() {
++        let root = p_live();
++        let g = crate::graph_register::parse(&std::fs::read_to_string(root.join(P_G)).unwrap()).unwrap();
++        assert_eq!(g.nodes.len(), 7);
++        assert_eq!(root_packet_problem(&root, &g), None);
++        assert_eq!(packet_writes_problem(&root, &g, None), None);
++    }
++
++    #[test]
++    fn p_d739_through_root_packets_here_in_this_checkout() {
++        // the probe copied the lap's graph and packet into this checkout (untracked), so the register path reads them from disk
++        let here = PathBuf::from(env!("CARGO_MANIFEST_DIR")).parent().unwrap().parent().unwrap().to_path_buf();
++        assert!(here.join(P_G).is_file(), "copy missing: the row would pass vacuously");
++        assert_eq!(root_packets_here(P_G), Ok(()));
++        // varied: the same path refuses when the packet asks a write outside the gate node's allow
++        let pk = here.join("exo_memory/loop/packet_d739_pass5_2026-12-19.md");
++        let orig = std::fs::read_to_string(&pk).unwrap();
++        let bad = orig.replace("Hand-back: `exo_memory/handback/p-d739-gate-O_2026-12-19.md`.", "Hand-back: `exo_memory/handback/p-d739-gate-O_2026-12-19.md`. Then write `exo_memory/pinned/O.md`.");
++        assert_ne!(bad, orig, "the replace found its anchor");
++        std::fs::write(&pk, bad).unwrap();
++        let r = root_packets_here(P_G);
++        std::fs::write(&pk, &orig).unwrap();
++        let why = r.expect_err("a write outside gate's allow registered");
++        assert!(why.contains("node gate") && why.contains("exo_memory/pinned/O.md"), "{why}");
++    }
++
++    #[test]
++    fn p_scan_every_live_graph() {
++        let root = p_live();
++        let mut lines = Vec::new();
++        for e in std::fs::read_dir(root.join("exo_memory/loop")).unwrap() {
++            let name = e.unwrap().file_name().to_string_lossy().to_string();
++            if !(name.starts_with("graph_") && name.ends_with(".json")) { continue; }
++            let text = std::fs::read_to_string(root.join("exo_memory/loop").join(&name)).unwrap();
++            let out = match crate::graph_register::parse(&text) {
++                Err(e) => format!("PARSE {}", e.chars().take(80).collect::<String>()),
++                Ok(g) => match root_packet_problem(&root, &g).or_else(|| packet_writes_problem(&root, &g, None)) {
++                    None => "REGISTERS".to_string(),
++                    Some(w) => format!("REFUSED {}", w.chars().take(400).collect::<String>()),
++                },
++            };
++            lines.push(format!("{name}\t{out}"));
++        }
++        std::fs::write(std::env::var("P_SCAN_OUT").expect("P_SCAN_OUT"), lines.join("\n")).unwrap();
++    }
+ }
+diff --git a/consonance/src-tauri/src/graph_gates.rs b/consonance/src-tauri/src/graph_gates.rs
+index 9b83f8f98..56e69d0e4 100644
+--- a/consonance/src-tauri/src/graph_gates.rs
++++ b/consonance/src-tauri/src/graph_gates.rs
+@@ -1161,4 +1161,23 @@ mod graph_gates_tests {
+             assert!(!r.ok && r.out.contains("uncommitted") && r.out.contains("src/a.rs") && !r.out.contains("untracked.txt"), "{g}: {r:?}");
+         }
+     }
++
++    // ── P review (probe only, not committed): each row asserts the RIGHT outcome; FAILED means the lie holds ──
++    #[test] fn p_map_src_node_with_no_map_allow_and_no_section_is_red() {
++        let r = map_case(&["consonance/src-tauri/src/new.rs"], NEW, "## Notes\n- did the thing\n");
++        assert!(!r.ok && r.out.contains("go in the hand-back for Harmonia"), "{r:?}");
++    }
++    #[test] fn p_map_src_node_with_no_map_allow_and_a_bare_hand_back_is_red() {
++        let r = map_case(&["consonance/src-tauri/src/new.rs"], NEW, "");
++        assert!(!r.ok, "{r:?}");
++    }
++    #[test] fn p_map_section_must_not_be_matched_by_a_longer_name() {
++        let ns = "A\tconsonance/src-tauri/src/a.rs\n";
++        let r = map_case(&["consonance/src-tauri/src/a.rs"], ns, "## MAP.md lines for Harmonia\n- `data.rs`: the data.\n");
++        assert!(!r.ok, "a.rs counted as named by data.rs: {r:?}");
++    }
++    #[test] fn p_map_a_deleted_file_needs_a_line_too() {
++        let r = map_case(&["consonance/src-tauri/src/*.rs"], "D\tconsonance/src-tauri/src/old.rs\n", "## Notes\n");
++        assert!(!r.ok, "{r:?}");
++    }
+ }
+diff --git a/consonance/src-tauri/src/graph_register.rs b/consonance/src-tauri/src/graph_register.rs
+index a7e8a7a9a..1ec0ba92e 100644
+--- a/consonance/src-tauri/src/graph_register.rs
++++ b/consonance/src-tauri/src/graph_register.rs
+@@ -1199,4 +1199,37 @@ mod graph_register_tests {
+         assert_eq!(packet_write_problem(&g, Some(&["a".to_string()]), &mut |_| Some(p.clone())), None);
+         assert!(packet_write_problem(&g, Some(&["b".to_string()]), &mut |_| Some(p.clone())).is_some());
+     }
++
++    // ── P review (probe only, not committed): each row asserts the RIGHT outcome; FAILED means the lie holds ──
++    fn p_refused(t: &str) -> bool { check(&in_a(t)).is_some() }
++
++    #[test] fn p_lie_l1_no_verb_goes_to() { assert!(p_refused("Your carry goes to `exo_memory/pinned/A.md`.")); }
++    #[test] fn p_lie_l2_colon_after_verb() { assert!(p_refused("Write it to: `exo_memory/pinned/A.md`.")); }
++    #[test] fn p_lie_l3_comma_aside_after_verb() { assert!(p_refused("Write, once you are done, `exo_memory/pinned/A.md`.")); }
++    #[test] fn p_lie_l4_verb_on_the_wrapped_line_before() { assert!(p_refused("Write your carry\nto `exo_memory/pinned/A.md`.")); }
++    #[test] fn p_lie_l5_absolute_path_in_the_graphs_base_checkout() { assert!(p_refused("Write `C:/w/lighthouse/exo_memory/pinned/A.md`.")); }
++    #[test] fn p_lie_l6_negation_that_does_not_negate_the_write() { assert!(p_refused("Don't stop until you write `exo_memory/pinned/A.md`.")); }
++    #[test] fn p_lie_l7_verb_not_in_the_list() { assert!(p_refused("Record your carry in `exo_memory/pinned/A.md`.")); }
++    #[test] fn p_lie_l8_inflected_verb() { assert!(p_refused("Your carry is written to `exo_memory/pinned/A.md`.")); }
++    #[test] fn p_lie_l9_parenthetical_aside_after_verb() { assert!(p_refused("Write your carry (under 4,000 B) to `exo_memory/pinned/A.md`.")); }
++    #[test] fn p_lie_l10_double_backticks() { assert!(p_refused("Write ``exo_memory/pinned/A.md``.")); }
++    #[test] fn p_lie_l11_shared_heading_that_says_verbatim() {
++        let p = format!("{PACKET}## Every builder (the D738 rules, verbatim)\nWrite `exo_memory/pinned/<letter>.md`.\n");
++        assert!(check(&p).is_some());
++    }
++    #[test] fn p_lie_l12_shared_heading_naming_harmonia_and_builders() {
++        let p = format!("{PACKET}## For every builder and Harmonia\nWrite `exo_memory/pinned/<letter>.md`.\n");
++        assert!(check(&p).is_some());
++    }
++    #[test] fn p_lie_l13_unclosed_fence_hides_the_rest() {
++        let p = PACKET.replace("Read a.", "```\nlog\nRead a. Write `exo_memory/pinned/B.md`.");
++        assert!(check(&p).is_some());
++    }
++    // controls: the plain shapes O covers are refused here too (the harness is live)
++    #[test] fn p_control_plain_prose_write_is_refused() { assert!(p_refused("Then write `exo_memory/pinned/A.md`.")); }
++    #[test] fn p_control_allow_line_extra_path_is_refused() { assert!(p_refused("Allow: `exo_memory/pinned/A.md`.")); }
++    // false refusals: a write verb whose path is a reference, not a target (should register)
++    #[test] fn p_false_f1_write_in_the_shape_a_file_states() { assert_eq!(check(&PACKET.replace("Read a.", "Write one line in the shape `exo_memory/map/README.md` states.")), None); }
++    #[test] fn p_false_f2_write_like_an_earlier_hand_back() { assert_eq!(check(&PACKET.replace("Read a.", "Write your hand-back as `exo_memory/handback/p-d738-floor-C_2026-12-19.md` did.")), None); }
++    #[test] fn p_false_f3_a_reference_after_the_verb_in_a_review() { assert_eq!(check(&PACKET.replace("Read a.", "Add a row like `consonance/src-tauri/src/graph.rs:3149` in your evidence folder.")), None); }
+ }

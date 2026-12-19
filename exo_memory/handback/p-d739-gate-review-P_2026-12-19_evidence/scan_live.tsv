@@ -1,0 +1,25 @@
+graph_D718.json	PARSE the end is always Harmonia: remove "end"
+graph_D719.json	PARSE the end is always Harmonia: remove "end"
+graph_D724.json	REGISTERS
+graph_D725.json	REGISTERS
+graph_D726.json	REGISTERS
+graph_D727.json	REGISTERS
+graph_D728.json	REGISTERS
+graph_D729.json	REGISTERS
+graph_D730.json	REFUSED 4 problem(s) between the packet and what the gates let a node write (its allow, its hand-back, the hand-back's _evidence folder, exo_memory/map/<pane>.md): node words: its packet exo_memory/loop/packet_d730_words_2026-12-16.md is shared by 4 nodes and has no heading for it (`### words, pane B` or `## Node words (B)`), so what it may write cannot be read; node maplines: its packet exo_memory/loop/p
+graph_D731.json	REFUSED 5 problem(s) between the packet and what the gates let a node write (its allow, its hand-back, the hand-back's _evidence folder, exo_memory/map/<pane>.md): node record: its packet exo_memory/loop/packet_d731_record_branches_2026-12-16.md is shared by 5 nodes and has no heading for it (`### record, pane A` or `## Node record (A)`), so what it may write cannot be read; node reds: its packet exo_memo
+graph_D732.json	REFUSED 6 problem(s) between the packet and what the gates let a node write (its allow, its hand-back, the hand-back's _evidence folder, exo_memory/map/<pane>.md): node genbrief: its packet exo_memory/loop/packet_d732_base_reds_2026-12-16.md is shared by 6 nodes and has no heading for it (`### genbrief, pane A` or `## Node genbrief (A)`), so what it may write cannot be read; node digest: its packet exo_me
+graph_D733.json	REFUSED 4 problem(s) between the packet and what the gates let a node write (its allow, its hand-back, the hand-back's _evidence folder, exo_memory/map/<pane>.md): node m3: its packet exo_memory/loop/packet_d733_red_route_now_2026-12-16.md is shared by 4 nodes and has no heading for it (`### m3, pane P` or `## Node m3 (P)`), so what it may write cannot be read; node web: its packet exo_memory/loop/packet_
+graph_D734.json	REFUSED 2 problem(s) between the packet and what the gates let a node write (its allow, its hand-back, the hand-back's _evidence folder, exo_memory/map/<pane>.md): node label-c: its packet exo_memory/loop/packet_d734_replan_2026-12-18.md is shared by 6 nodes and has no heading for it (`### label-c, pane C` or `## Node label-c (C)`), so what it may write cannot be read; node label-o: its packet exo_memory/
+graph_D735.json	REGISTERS
+graph_D736.json	REGISTERS
+graph_D737.json	REGISTERS
+graph_D738.json	REGISTERS
+graph_D739.json	REGISTERS
+graph_L382.json	REGISTERS
+graph_L385.json	REGISTERS
+graph_L386.json	REFUSED 2 problem(s) between the packet and what the gates let a node write (its allow, its hand-back, the hand-back's _evidence folder, exo_memory/map/<pane>.md): node ringtexts: its packet exo_memory/loop/packet_l386_ring_flake_2026-12-16.md is shared by 2 nodes and has no heading for it (`### ringtexts, pane A` or `## Node ringtexts (A)`), so what it may write cannot be read; node sweep: its packet exo
+graph_L388.json	REFUSED 10 problem(s) between the packet and what the gates let a node write (its allow, its hand-back, the hand-back's _evidence folder, exo_memory/map/<pane>.md): node briefs-2: exo_memory/loop/orders_l387_builder_recognition_2026-12-16.md:35 asks it to write exo_memory/handback/p-l387-tips-O_2026-12-16.md; node briefs-2: exo_memory/loop/orders_l387_builder_recognition_2026-12-16.md:48 asks it to write 
+graph_L389.json	REGISTERS
+graph_L390.json	REGISTERS
+graph_L391.json	REGISTERS
