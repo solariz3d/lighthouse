@@ -32,11 +32,24 @@ fn now_ms() -> u64 {
 /// D741: an NTFS stream suffix on a segment (`name::$INDEX_ALLOCATION`) opens the folder the name before it names, so the same two
 /// forms are also tested with each segment cut at its first `:`. Those are OR-ed with the uncut ones, never in place of them: a cut
 /// alone would drop the root's name from a drive-relative `X:Consonance\…`.
+/// D742: a first-colon cut also drops the name when a colon comes earlier in the segment: a drive-relative `X:Consonance::$…`, or
+/// prose such as `see: Consonance::$…`. So a third pair of forms drops only a trailing stream suffix from each segment (`:$name`,
+/// `::$type`, `:$name:$type`), whatever precedes it, OR-ed with the four above.
 pub fn points_into_private(text: &str) -> bool {
+    fn strip_stream(s: &str) -> &str {
+        let Some(i) = s.rfind(':') else { return s };
+        if !s[i + 1..].starts_with('$') { return s; }
+        let head = &s[..i];
+        if let Some(j) = head.rfind(':') {
+            let mid = &head[j + 1..];
+            if mid.is_empty() || mid.starts_with('$') { return &s[..j]; }
+        }
+        head
+    }
     let t = text.to_lowercase().replace("%5c", "/").replace("%2f", "/").replace('\\', "/");
-    let forms = |cut_stream: bool| -> [String; 2] {
+    let forms = |cut: u8| -> [String; 2] {
         let segs: Vec<&str> = t.split('/')
-            .map(|s| if cut_stream { s.split(':').next().unwrap_or("") } else { s })
+            .map(|s| match cut { 1 => s.split(':').next().unwrap_or(""), 2 => strip_stream(s), _ => s })
             .map(|s| if s == ".." { s } else { s.trim_end_matches(&['.', ' '][..]) })
             .filter(|s| !s.is_empty()).collect();
         let mut resolved: Vec<&str> = Vec::new();
@@ -45,7 +58,7 @@ pub fn points_into_private(text: &str) -> bool {
         }
         [segs.join("/"), resolved.join("/")]
     };
-    forms(false).iter().chain(forms(true).iter()).any(|t| t.contains("consonance/private") || t.contains("private/third_place"))
+    forms(0).iter().chain(forms(1).iter()).chain(forms(2).iter()).any(|t| t.contains("consonance/private") || t.contains("private/third_place"))
 }
 
 /// D476, C's finding 2: the FIXED lines the Third Place's ring may put on the shared board, in place of the gate rows that echo a ring's text.
@@ -5803,6 +5816,42 @@ mod private_spelling_tests {
         }
     }
 
+    /// A drive-relative root with a stream suffix (`X:Consonance::$INDEX_ALLOCATION\…`) opens the folder too, and a cut at the first
+    /// `:` keeps only the drive letter; so does any colon earlier in the segment, such as prose before the path. Only the trailing
+    /// suffix is dropped for these.
+    #[test]
+    fn a_drive_relative_or_prose_led_root_with_a_stream_suffix_is_read_as_the_root() {
+        for p in [
+            r"X:Consonance::$INDEX_ALLOCATION\private\x.md",             // the directory stream, drive-relative
+            r"X:Consonance:$I30:$INDEX_ALLOCATION\private\x.md",         // the named index stream with its type
+            "X:Consonance::$INDEX_ALLOCATION/private/x.md",              // forward separators
+            r"X:Consonance:$I30\private\x.md",                           // the named index stream alone
+            r"X:consonance::$index_allocation\private:$i30:$index_allocation\x.md", // lower case, on the root and on the folder
+            r"X:Consonance.::$INDEX_ALLOCATION\private\x.md",            // a trailing dot before the stream: the rule leans to refusing
+            r"the note is at X:Consonance::$INDEX_ALLOCATION\private\x.md", // prose before the drive-relative path
+            r"see: Consonance::$INDEX_ALLOCATION\private\x.md",          // a prose colon in the same segment
+            r"note: Consonance:$I30\private\x.md",                       // likewise, the named stream alone
+        ] {
+            assert!(points_into_private(p), "{p}");
+        }
+    }
+
+    /// Driven: a Third Place ring with a drive-relative stream spelling of the root is refused at guard 3, its words kept off the board.
+    #[test]
+    fn a_third_place_ring_into_private_spelled_drive_relative_with_a_stream_suffix_is_refused_at_guard_3() {
+        for text in [r"the heron note is at X:Consonance::$INDEX_ALLOCATION\private\heron.md",
+                     r"the heron note is at X:Consonance:$I30:$INDEX_ALLOCATION\private\heron.md"] {
+            let _room = BoardRoom::take();
+            let s = server(Some(THIRD_PLACE_MOUNT));
+            let r = rt().block_on(s.call_librarian(Parameters(CallLibrarianArgs { text: text.to_string() }))).unwrap();
+            let reply = r.content.iter().filter_map(|c| c.as_text().map(|t| t.text.clone())).collect::<Vec<_>>().join("\n");
+            let board = board_of(&s);
+            assert!(reply.starts_with("refused: that pointer is into private/"), "{text}: {reply}");
+            assert!(board.iter().any(|t| t.starts_with("call_librarian REFUSED — from the Third Place: a pointer into private/")), "{text}: {board:?}");
+            assert!(!board.iter().any(|t| t.contains("heron")), "{text}: the ring's words reached the board: {board:?}");
+        }
+    }
+
     /// Normalising must not turn an ordinary path into a private one: a `..` that climbs out of the folder elsewhere, the word
     /// "private" in a file or folder name, and prose dots between words.
     #[test]
@@ -5817,6 +5866,7 @@ mod private_spelling_tests {
             r"C:\Users\someone\notes:private\x.md",                   // a `:` inside an ordinary segment
             "https://example.com/consonance-app/private/x",           // the two words, not the two names
             "consonance: private matters, 12:30",                     // prose with colons and no separator
+            "at 12:30 the host consonance:8080/private/x answered",   // a trailing `:` with no `$` after it is not a stream suffix
         ] {
             assert!(!points_into_private(p), "{p}");
         }
