@@ -251,6 +251,144 @@ pub fn later_turn_began(jsonl: &str, ring_ms: u64) -> bool {
     })
 }
 
+/// D740: the labels the app opens a message with when it writes it into the chair's or the librarian's composer, each named by its
+/// writer. A turn whose opening prompt carries none of them was begun by him. Left out on purpose, because each is his own act: the
+/// warm-seat close's question (`close_small::ASK`, his click), its `/compact`, and a dyad spot (his click in the UI).
+pub const DELIVERY_LABELS: [&str; 10] = [
+    "[graph:",                                       // graph.rs `label` and `end_label`: a graph packet, and a red ring into the chair
+    "[harmonia:HAR]",                                // main.rs `harmonia_call_librarian_exec`
+    "[third-place]",                                 // main.rs `third_place_call_librarian_exec`
+    "[pane:",                                        // main.rs `pane_call_chair_exec`, `pane_call_librarian_exec`; premise.rs `message`
+    "[librarian:LIB]",                               // main.rs `librarian_call_exec` (call_chair)
+    "[chair:MAIN]",                                  // main.rs `chair_inject_exec`, and the actuator's chair_inject arm
+    "[delivery, from the app — not the keeper]",     // pane_exit.rs `refusal_notice`; main.rs `failed_respawn_notice`
+    "[committee]",                                   // main.rs `deliver_pull`
+    "[keep-warm, from the chair — not the keeper]",  // main.rs `KEEP_WARM_TEXT`
+    "[restart]",                                     // main.rs `RESTART_LINE`
+];
+
+/// The text a prompt opens with, out of the paste wrapper a seat's transcript may hold it in.
+fn unwrapped(text: &str) -> &str {
+    let t = text.trim_start();
+    let t = match t.strip_prefix("<pasted_content") {
+        Some(rest) => rest.split_once('>').map_or(rest, |(_, r)| r),
+        None => t,
+    };
+    t.trim_start()
+}
+
+/// Does this prompt open with one of the app's labels?
+pub fn opens_with_delivery_label(text: &str) -> bool {
+    let t = unwrapped(text);
+    DELIVERY_LABELS.iter().any(|l| t.starts_with(l))
+}
+
+/// The first line of a prompt as the app wrote it: the key a delivery is matched by.
+pub fn head_line(text: &str) -> String {
+    unwrapped(text).lines().next().unwrap_or("").trim_end().chars().take(200).collect()
+}
+
+/// A row that carries no one's words: a background task's notice, a slash command's echo, an interrupt's note, a compact preamble.
+/// It continues the work begun before it, so it is never the turn's opening prompt.
+fn machine_prompt(v: &serde_json::Value, text: &str) -> bool {
+    const MACHINE: [&str; 7] = [
+        "<task-notification",
+        "<local-command",
+        "<command-name",
+        "<command-message",
+        "Caveat: The messages below",
+        "[Request interrupted",
+        "This session is being continued",
+    ];
+    let t = text.trim_start();
+    v.get("origin").and_then(|o| o.get("kind")).and_then(|k| k.as_str()) == Some("task-notification")
+        || MACHINE.iter().any(|m| t.starts_with(m))
+}
+
+/// The prompts of a transcript tail, oldest first, as (ms, text): a main-thread user row with text (sidechains, tool results, meta
+/// rows and compact summaries are not prompts), and a message typed while the seat was mid-turn, which the transcript keeps as a
+/// `queued_command` attachment rather than a user row (and an `enqueue` row when he pressed Enter). Machine rows are kept, flagged,
+/// so a caller can step over them.
+fn prompts(jsonl: &str) -> Vec<(u64, String, bool)> {
+    let ms = |v: &serde_json::Value| {
+        v.get("timestamp")
+            .and_then(|x| x.as_str())
+            .and_then(|t| chrono::DateTime::parse_from_rfc3339(t).ok())
+            .map(|t| t.timestamp_millis() as u64)
+    };
+    let flag = |b: Option<&serde_json::Value>| b.and_then(|x| x.as_bool()) == Some(true);
+    jsonl
+        .lines()
+        .filter_map(|l| serde_json::from_str::<serde_json::Value>(l).ok())
+        .filter(|v| !flag(v.get("isSidechain")) && !flag(v.get("isMeta")) && !flag(v.get("isCompactSummary")))
+        .filter_map(|v| {
+            let text = match v.get("type").and_then(|x| x.as_str())? {
+                "user" => match v.get("message")?.get("content")? {
+                    serde_json::Value::String(t) => t.clone(),
+                    serde_json::Value::Array(a) => {
+                        let texts: Vec<&str> = a
+                            .iter()
+                            .filter(|b| b.get("type").and_then(|x| x.as_str()) == Some("text"))
+                            .filter_map(|b| b.get("text").and_then(|x| x.as_str()))
+                            .collect();
+                        if texts.is_empty() {
+                            return None;
+                        }
+                        texts.join("\n")
+                    }
+                    _ => return None,
+                },
+                "attachment" => {
+                    let a = v.get("attachment")?;
+                    if a.get("type").and_then(|x| x.as_str()) != Some("queued_command") {
+                        return None;
+                    }
+                    a.get("prompt")?.as_str()?.to_string()
+                }
+                // the moment he pressed Enter on a message queued behind a running turn
+                "queue-operation" => {
+                    if v.get("operation").and_then(|x| x.as_str()) != Some("enqueue") {
+                        return None;
+                    }
+                    v.get("content")?.as_str()?.to_string()
+                }
+                _ => return None,
+            };
+            let at = ms(&v).or_else(|| v.get("attachment").and_then(ms))?;
+            let machine = machine_prompt(&v, &text);
+            Some((at, text, machine))
+        })
+        .collect()
+}
+
+/// Did anyone speak into the seat after `ms`, his words typed mid-turn included? `later_turn_began` reads user rows only, and a
+/// message he types while the seat is working is kept as a `queued_command` attachment, so the hand-off watch reads both.
+pub fn spoken_after(jsonl: &str, ms: u64) -> bool {
+    later_turn_began(jsonl, ms) || prompts(jsonl).iter().any(|(at, _, _)| *at > ms)
+}
+
+/// The window in which a delivery the app wrote is matched to the prompt row it became (the row is written when the seat takes it,
+/// which an inbox hold can put some minutes after the write).
+pub const DELIVERY_MATCH_MS: u64 = 30 * 60 * 1000;
+/// The clock slack between the app's write stamp and the transcript's row stamp (one machine, two writers).
+pub const DELIVERY_SLACK_MS: u64 = 2_000;
+
+/// D740: was the work that ended in the hand-off at `marked_ms` begun by an app delivery into this seat? The last prompt at or before
+/// the hand-off, stepping over machine rows, decides: it must open with one of the app's labels AND be one the app wrote into this seat
+/// (`delivered`: (write ms, head line)), so a label he types or pastes himself does not pass. His message, a prompt the app did not
+/// write, or no prompt in the tail at all, is talk: false, and the seat keeps its thread.
+pub fn begun_by_delivery(jsonl: &str, marked_ms: u64, delivered: &[(u64, String)]) -> bool {
+    let all = prompts(jsonl);
+    let Some((at, text, _)) = all.iter().rev().find(|(at, _, machine)| *at <= marked_ms && !*machine) else { return false };
+    if !opens_with_delivery_label(text) {
+        return false;
+    }
+    let head = head_line(text);
+    delivered
+        .iter()
+        .any(|(w, h)| *h == head && *w <= at + DELIVERY_SLACK_MS && at.saturating_sub(*w) <= DELIVERY_MATCH_MS)
+}
+
 /// The window Claude Code itself cuts at (`autoCompactWindow` in each builder's settings.local.json, 600,000 since L235's note). A pane
 /// over it is never helped by the same-lap exception: past the hard window the pane is cut whatever the lap.
 pub const HARD_WINDOW: u64 = 600_000;
@@ -700,5 +838,110 @@ mod tests {
         assert_eq!(last_graph_lap(&row).as_deref(), Some("D716"));
         let summary = serde_json::json!({"type": "user", "isCompactSummary": true, "message": {"content": "[graph:D715 n1→n2] quoted"}}).to_string();
         assert_eq!(last_graph_lap(&[row, summary].join("\n")).as_deref(), Some("D716"), "a compact summary is not a delivery");
+    }
+
+    // D740: the app's labels, and the prompts a hand-off's turn is read from.
+
+    /// Each label is the head its writer writes, read from the writer's own source: a writer that changes its label turns this red.
+    #[test]
+    fn every_delivery_label_is_the_head_its_writer_writes() {
+        let main = include_str!("main.rs");
+        let graph = include_str!("graph.rs");
+        let premise = include_str!("premise.rs");
+        let exit = include_str!("pane_exit.rs");
+        let writers: [(&str, &str, &str); 13] = [
+            ("[graph:", graph, "format!(\"[graph:{lap} {from}→{to}]\")"),
+            ("[graph:", graph, "format!(\"[graph:{lap} →{END_TO}]\")"),
+            ("[harmonia:HAR]", main, "let msg = format!(\"[harmonia:HAR] {text}\");"),
+            ("[third-place]", main, "let msg = format!(\"[third-place] {text}\");"),
+            ("[pane:", main, "let msg = format!(\"[pane:{letter}] {text}\");"),
+            ("[pane:", premise, "format!(\"[pane:{letter}] premise_disputed ({lap}): {note}\")"),
+            ("[librarian:LIB]", main, "let msg = format!(\"[librarian:LIB] {text}\");"),
+            ("[chair:MAIN]", main, "let msg = format!(\"[chair:MAIN] {text}\");"),
+            ("[delivery, from the app — not the keeper]", exit, "\"[delivery, from the app — not the keeper] REFUSED: your message to {to_short}"),
+            ("[delivery, from the app — not the keeper]", main, "format!(\"[delivery, from the app — not the keeper] REFUSED: your message to {short}"),
+            ("[committee]", main, "\"[committee] {} raised re: your thread"),
+            ("[keep-warm, from the chair — not the keeper]", main, "const KEEP_WARM_TEXT: &str = \"[keep-warm, from the chair — not the keeper]"),
+            ("[restart]", main, "const RESTART_LINE: &str = r\"[restart] "),
+        ];
+        for (label, src, needle) in writers {
+            assert!(src.contains(needle), "the writer of {label} no longer writes: {needle}");
+            assert!(DELIVERY_LABELS.contains(&label), "{label} is written but not a delivery label");
+        }
+        for label in DELIVERY_LABELS {
+            assert!(writers.iter().any(|(l, _, _)| *l == label), "{label} has no writer");
+        }
+    }
+
+    /// Every message main.rs builds with a bracketed head is a delivery label, or one of the heads left out by name: a new writer
+    /// with a new head turns this red until it is sorted.
+    #[test]
+    fn every_bracketed_message_head_is_sorted() {
+        let left_out = ["[consonance]", "[dyad-spot]"]; // a settings line printed, never written to a seat; his dyad click
+        let main = include_str!("main.rs");
+        let mut seen = 0;
+        for (i, _) in main.match_indices("let msg = format!(\"[") {
+            let rest = &main[i + "let msg = format!(\"".len()..];
+            let end = rest.find(|c| c == ']' || c == '{').unwrap();
+            let head = &rest[..=end];
+            seen += 1;
+            assert!(
+                DELIVERY_LABELS.iter().any(|l| l.starts_with(head) || head.starts_with(l)) || left_out.contains(&head),
+                "an unsorted head: {head}"
+            );
+        }
+        assert!(seen >= 7, "{seen}: the scan found the writers");
+        assert!(!DELIVERY_LABELS.iter().any(|l| crate::close_small::ASK.starts_with(l)), "his warm-seat click is not a delivery");
+    }
+
+    /// A label counts only where the prompt opens, a paste wrapper and leading blank lines aside.
+    #[test]
+    fn a_label_counts_only_where_the_prompt_opens() {
+        assert!(opens_with_delivery_label("[pane:A] the hand-back"));
+        assert!(opens_with_delivery_label("\n\n<pasted_content id=\"d7d4\">\n[harmonia:HAR] landed\n</pasted_content id=\"d7d4\">"));
+        assert!(!opens_with_delivery_label("see [pane:A] above"), "a label inside his sentence");
+        assert!(!opens_with_delivery_label("[compact warm seats] His click"));
+        assert!(!opens_with_delivery_label(""));
+        assert!(!opens_with_delivery_label("<pasted_content id=\"x\">\nhis own paste"));
+        assert_eq!(head_line("\n<pasted_content id=\"d7d4\">\n[librarian:LIB] one\ntwo"), "[librarian:LIB] one");
+        assert_eq!(head_line(""), "");
+    }
+
+    /// Words reaching the seat after a time: a user row, and a message typed mid-turn (a `queued_command` attachment), which
+    /// `later_turn_began` alone does not see. Other attachments and the turn's own tool results are not words.
+    #[test]
+    fn words_typed_mid_turn_count_as_spoken_after() {
+        let t = chrono::DateTime::parse_from_rfc3339("2026-12-19T16:34:21Z").unwrap().timestamp_millis() as u64;
+        let typed = r#"{"type":"attachment","timestamp":"2026-12-19T16:34:24Z","attachment":{"type":"queued_command","prompt":"one more thing","commandMode":"prompt"}}"#;
+        let hook = r#"{"type":"attachment","timestamp":"2026-12-19T16:34:24Z","attachment":{"type":"hook_success","content":"ok"}}"#;
+        let result = r#"{"type":"user","timestamp":"2026-12-19T16:34:25Z","message":{"content":[{"type":"tool_result","content":"ok"}]}}"#;
+        assert!(!later_turn_began(typed, t), "the builders' reading misses it");
+        assert!(spoken_after(typed, t));
+        assert!(!spoken_after(typed, t + 10_000), "typed before the time");
+        assert!(!spoken_after(&[hook, result].join("\n"), t));
+        let side = r#"{"type":"attachment","isSidechain":true,"timestamp":"2026-12-19T16:34:24Z","attachment":{"type":"queued_command","prompt":"a subagent's"}}"#;
+        assert!(!spoken_after(side, t));
+        let enqueued = r#"{"type":"queue-operation","operation":"enqueue","timestamp":"2026-12-19T16:34:23Z","content":"one more thing"}"#;
+        let dequeued = r#"{"type":"queue-operation","operation":"dequeue","timestamp":"2026-12-19T16:34:23Z"}"#;
+        assert!(spoken_after(enqueued, t), "the Enter itself");
+        assert!(!spoken_after(dequeued, t));
+    }
+
+    /// The opening prompt steps over rows that are no one's words: a hook's meta row, a background task's notice. His message is
+    /// not stepped over, and a prompt after the hand-off is never its opening.
+    #[test]
+    fn the_opening_prompt_steps_over_rows_that_are_no_ones_words() {
+        let ms = |t: &str| chrono::DateTime::parse_from_rfc3339(t).unwrap().timestamp_millis() as u64;
+        let ring = "[pane:A] the hand-back";
+        let delivery = r#"{"type":"user","timestamp":"2026-12-19T16:00:00Z","message":{"content":"[pane:A] the hand-back"}}"#;
+        let meta = r#"{"type":"user","isMeta":true,"timestamp":"2026-12-19T16:00:01Z","message":{"content":"a hook's context"}}"#;
+        let notice = r#"{"type":"user","timestamp":"2026-12-19T16:05:00Z","origin":{"kind":"task-notification"},"message":{"content":"the task is done"}}"#;
+        let his = r#"{"type":"user","timestamp":"2026-12-19T16:05:00Z","message":{"content":"a question of his"}}"#;
+        let d = [(ms("2026-12-19T15:59:59Z"), head_line(ring))];
+        let at = ms("2026-12-19T16:06:00Z");
+        assert!(begun_by_delivery(&[delivery, meta].join("\n"), at, &d), "a meta row");
+        assert!(begun_by_delivery(&[delivery, notice].join("\n"), at, &d), "a task notice");
+        assert!(!begun_by_delivery(&[delivery, his].join("\n"), at, &d), "his message");
+        assert!(!begun_by_delivery(delivery, ms("2026-12-19T15:59:00Z"), &d), "a prompt after the hand-off");
     }
 }

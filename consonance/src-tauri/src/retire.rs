@@ -152,19 +152,19 @@ pub enum AfterHandOff {
     /// Nothing yet: no hand-off, or the turn that sent it has not ended, or his hand is in the composer, a message is waiting, a
     /// background task is still open, or the app is leaving. The marker stands.
     Wait,
-    /// A turn began after the hand-off (his message, or a ring delivered to it): talking with him never wipes a seat, so the marker
-    /// is withdrawn and the seat goes fresh after its next hand-off instead.
+    /// The hand-off was not forward motion: his own message began the turn that sent it, or words reached the seat after it (his,
+    /// or a ring). Talking with him never wipes a seat, so the marker is withdrawn and the seat goes fresh after a later hand-off
+    /// from work a delivery began.
     Withdraw,
     /// The turn that sent the hand-off has ended and nothing else is under way: start it fresh.
     Fresh,
 }
 
 /// The hand-off watch's decision, pure. `marked`: the hand-off's time (`marked_at`). `ended`: the seat's own Stop stamp while its
-/// gate reads Ready, else None. `later_turn`: a prompt stamped after the hand-off is in its transcript
-/// (`cut_at_handback::later_turn_began`, the builders' rule).
-pub fn after_hand_off(marked: Option<u64>, ended: Option<u64>, later_turn: bool, composer_empty: bool, inbox: usize, leaving: bool, open_tasks: usize) -> AfterHandOff {
+/// gate reads Ready, else None. `talk`: the hand-off was not forward motion (`after_hand_off_in` reads it from the transcript).
+pub fn after_hand_off(marked: Option<u64>, ended: Option<u64>, talk: bool, composer_empty: bool, inbox: usize, leaving: bool, open_tasks: usize) -> AfterHandOff {
     let Some(marked) = marked else { return AfterHandOff::Wait };
-    if later_turn {
+    if talk {
         return AfterHandOff::Withdraw;
     }
     let turn_ended = ended.is_some_and(|e| e >= marked);
@@ -173,6 +173,16 @@ pub fn after_hand_off(marked: Option<u64>, ended: Option<u64>, later_turn: bool,
     } else {
         AfterHandOff::Wait
     }
+}
+
+/// D740: the hand-off watch's whole decision, read from the seat's transcript tail. `delivered`: what the app wrote into this seat,
+/// as (write ms, head line) (main.rs `delivered_into`). The hand-off is talk, and withdrawn, when the work that ended in it was not
+/// begun by an app delivery into the seat (his message began it, or a label he typed himself, or the tail shows no opening prompt),
+/// or when words reached the seat after it, his typed mid-turn included. Only a delivery's own work goes fresh.
+pub fn after_hand_off_in(tail: &str, marked: u64, ended: Option<u64>, composer_empty: bool, inbox: usize, leaving: bool, delivered: &[(u64, String)]) -> AfterHandOff {
+    let talk = crate::cut_at_handback::spoken_after(tail, marked) || !crate::cut_at_handback::begun_by_delivery(tail, marked, delivered);
+    let open = crate::cut_at_handback::open_background_tasks(tail).len();
+    after_hand_off(Some(marked), ended, talk, composer_empty, inbox, leaving, open)
 }
 
 /// The line the app writes on a seat's pane when it starts the seat fresh, before the new session writes: dim, on a line of its own,
@@ -464,5 +474,185 @@ mod tests {
         let long = "x".repeat(500);
         let n = fresh_notice(&long, &attic());
         assert!(n.contains(&format!("({})", "x".repeat(NOTICE_WHY_MAX))) && !n.contains(&"x".repeat(NOTICE_WHY_MAX + 1)), "cut at the max");
+    }
+}
+
+/// D740: a hand-off goes fresh only from work an app delivery began. The rows are the shapes of the seats' own transcripts (a
+/// delivery pasted into the composer; his message as a user row; his message typed while the seat works, kept as a `queued_command`
+/// attachment; a background task's notice), with neutral text in place of his.
+#[cfg(test)]
+mod d740_talk_tests {
+    use super::*;
+    use crate::cut_at_handback::head_line;
+    use AfterHandOff::{Fresh, Withdraw};
+
+    fn ms(t: &str) -> u64 {
+        chrono::DateTime::parse_from_rfc3339(t).unwrap().timestamp_millis() as u64
+    }
+    fn his(t: &str, text: &str) -> String {
+        serde_json::json!({"type": "user", "isSidechain": false, "timestamp": t, "origin": {"kind": "human"}, "message": {"role": "user", "content": text}}).to_string()
+    }
+    fn pasted(t: &str, text: &str) -> String {
+        his(t, &format!("\n\n<pasted_content id=\"d7d4\">\n{text}\n</pasted_content id=\"d7d4\">\n"))
+    }
+    fn typed_mid_turn(t: &str, text: &str) -> String {
+        serde_json::json!({"type": "attachment", "isSidechain": false, "timestamp": t, "attachment": {"type": "queued_command", "prompt": text, "commandMode": "prompt", "origin": {"kind": "human"}, "timestamp": t}}).to_string()
+    }
+    fn tool(t: &str, name: &str) -> String {
+        serde_json::json!({"type": "assistant", "isSidechain": false, "timestamp": t, "message": {"role": "assistant", "content": [{"type": "tool_use", "id": "x", "name": name, "input": {}}]}}).to_string()
+    }
+    fn result(t: &str) -> String {
+        serde_json::json!({"type": "user", "isSidechain": false, "timestamp": t, "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "x", "content": "ok"}]}}).to_string()
+    }
+    fn reply(t: &str) -> String {
+        serde_json::json!({"type": "assistant", "isSidechain": false, "timestamp": t, "message": {"role": "assistant", "content": [{"type": "text", "text": "the reply"}]}}).to_string()
+    }
+    fn task_notice(t: &str) -> String {
+        serde_json::json!({"type": "user", "isSidechain": false, "timestamp": t, "origin": {"kind": "task-notification"}, "message": {"role": "user", "content": "<task-notification>\n<task-id>b1</task-id>\n<status>completed</status>\n</task-notification>"}}).to_string()
+    }
+    /// What the watch decides for a seat whose turn ended at `ended`, composer empty, nothing waiting, the app staying.
+    fn decide(rows: &[String], marked: &str, ended: &str, delivered: &[(u64, String)]) -> AfterHandOff {
+        after_hand_off_in(&rows.join("\n"), ms(marked), Some(ms(ended)), true, 0, false, delivered)
+    }
+
+    const LANDING: &str = "[harmonia:HAR] the landing hand-back: exo_memory/handback/p-land.md at 8a49131cd\n[sent 2026-12-19T16:33:40Z · Dec 19, 10:33 AM local]";
+
+    /// E's red row, on the shape of the librarian's own turn: his message began it, the ring to the chair was part of the answer.
+    #[test]
+    fn e_a_ring_inside_a_reply_to_him_is_not_a_fresh_start() {
+        let rows = [
+            his("2026-12-19T16:17:16.595Z", "a question of his"),
+            tool("2026-12-19T16:17:17.952Z", "mcp__consonance__read_board"),
+            result("2026-12-19T16:17:17.971Z"),
+            tool("2026-12-19T16:18:12.391Z", "mcp__consonance__call_chair"),
+            result("2026-12-19T16:18:12.491Z"),
+            tool("2026-12-19T16:18:18.311Z", "mcp__consonance__call_chair"),
+            result("2026-12-19T16:18:19.000Z"),
+            reply("2026-12-19T16:18:28.566Z"),
+        ];
+        let earlier = [(ms("2026-12-19T15:00:00Z"), head_line(LANDING))];
+        assert_eq!(decide(&rows, "2026-12-19T16:18:18.400Z", "2026-12-19T16:18:28.758Z", &earlier), Withdraw);
+    }
+
+    /// E's row: his next message, once in, withdraws too.
+    #[test]
+    fn e_his_next_message_withdraws_only_after_the_fact() {
+        let rows = [
+            pasted("2026-12-19T16:17:16.595Z", LANDING),
+            tool("2026-12-19T16:18:18.311Z", "mcp__consonance__call_chair"),
+            result("2026-12-19T16:18:19.000Z"),
+            reply("2026-12-19T16:18:28.566Z"),
+            his("2026-12-19T16:18:54.000Z", "a second question of his"),
+        ];
+        let d = [(ms("2026-12-19T16:17:16.400Z"), head_line(LANDING))];
+        assert_eq!(decide(&rows, "2026-12-19T16:18:18.400Z", "2026-12-19T16:18:28.758Z", &d), Withdraw);
+    }
+
+    /// E's control: Harmonia's landing began the turn, the ring to the chair is the hand-off forward.
+    #[test]
+    fn e_control_a_ring_after_the_landing_goes_fresh() {
+        let rows = [
+            pasted("2026-12-19T16:33:41.113Z", LANDING),
+            tool("2026-12-19T16:34:20.000Z", "mcp__consonance__call_chair"),
+            result("2026-12-19T16:34:21.618Z"),
+            reply("2026-12-19T16:34:27.000Z"),
+        ];
+        let d = [(ms("2026-12-19T16:33:40.950Z"), head_line(LANDING))];
+        assert_eq!(decide(&rows, "2026-12-19T16:34:21.000Z", "2026-12-19T16:34:27.407Z", &d), Fresh);
+    }
+
+    /// The chair's pair. His "go" began the turn that dispatched: the chair keeps its thread.
+    #[test]
+    fn the_chairs_dispatch_on_his_go_keeps_its_thread() {
+        let rows = [his("2026-12-19T17:00:00.000Z", "go"), tool("2026-12-19T17:00:05.000Z", "mcp__consonance__register_graph"), result("2026-12-19T17:00:06.500Z"), reply("2026-12-19T17:00:10.000Z")];
+        assert_eq!(decide(&rows, "2026-12-19T17:00:06.100Z", "2026-12-19T17:00:10.500Z", &[]), Withdraw);
+    }
+
+    /// …and a librarian's ring began it: the dispatch is forward motion, the chair goes fresh.
+    #[test]
+    fn the_chairs_dispatch_on_a_librarians_ring_goes_fresh() {
+        let ring = "[librarian:LIB] the scan is in: exo_memory/loop/scan.md\n[sent 2026-12-19T17:10:00Z · Dec 19, 11:10 AM local]";
+        let rows = [pasted("2026-12-19T17:10:00.400Z", ring), tool("2026-12-19T17:10:30.000Z", "mcp__consonance__register_graph"), result("2026-12-19T17:10:31.500Z"), reply("2026-12-19T17:10:40.000Z")];
+        let d = [(ms("2026-12-19T17:10:00.100Z"), head_line(ring))];
+        assert_eq!(decide(&rows, "2026-12-19T17:10:31.100Z", "2026-12-19T17:10:40.500Z", &d), Fresh);
+    }
+
+    /// A label he types or pastes himself is still his message: the app wrote nothing like it into the seat.
+    #[test]
+    fn a_label_he_types_himself_is_still_talk() {
+        let rows = [pasted("2026-12-19T17:20:00.000Z", LANDING), tool("2026-12-19T17:20:10.000Z", "mcp__consonance__call_chair"), result("2026-12-19T17:20:11.000Z"), reply("2026-12-19T17:20:15.000Z")];
+        assert_eq!(decide(&rows, "2026-12-19T17:20:10.500Z", "2026-12-19T17:20:15.500Z", &[]), Withdraw, "nothing written");
+        let other = [(ms("2026-12-19T17:19:59.000Z"), "[harmonia:HAR] another landing".to_string())];
+        assert_eq!(decide(&rows, "2026-12-19T17:20:10.500Z", "2026-12-19T17:20:15.500Z", &other), Withdraw, "a different delivery");
+    }
+
+    /// A delivery held in the seat's inbox is taken minutes after the app wrote it, and still matches; one copied long after does not.
+    #[test]
+    fn a_delivery_is_matched_to_its_write_within_the_window() {
+        let rows = |at: &str| [pasted(at, LANDING), tool("2026-12-19T18:00:00.000Z", "mcp__consonance__call_chair"), result("2026-12-19T18:00:01.000Z"), reply("2026-12-19T18:00:05.000Z")];
+        let d = [(ms("2026-12-19T17:25:00.000Z"), head_line(LANDING))];
+        assert_eq!(decide(&rows("2026-12-19T17:54:00.000Z"), "2026-12-19T18:00:00.500Z", "2026-12-19T18:00:05.500Z", &d), Fresh, "29 min held");
+        assert_eq!(decide(&rows("2026-12-19T17:56:00.000Z"), "2026-12-19T18:00:00.500Z", "2026-12-19T18:00:05.500Z", &d), Withdraw, "31 min after");
+        let late = [(ms("2026-12-19T17:54:03.000Z"), head_line(LANDING))];
+        assert_eq!(decide(&rows("2026-12-19T17:54:00.000Z"), "2026-12-19T18:00:00.500Z", "2026-12-19T18:00:05.500Z", &late), Withdraw, "a write after the row is not its write");
+    }
+
+    /// His words typed while the seat works on a delivery, after its ring: he is talking, the seat keeps its thread.
+    #[test]
+    fn his_words_typed_mid_turn_after_the_ring_keep_the_thread() {
+        let rows = [
+            pasted("2026-12-19T16:33:41.113Z", LANDING),
+            tool("2026-12-19T16:34:20.000Z", "mcp__consonance__call_chair"),
+            result("2026-12-19T16:34:21.618Z"),
+            typed_mid_turn("2026-12-19T16:34:24.000Z", "one more thing"),
+            reply("2026-12-19T16:34:27.000Z"),
+        ];
+        let d = [(ms("2026-12-19T16:33:40.950Z"), head_line(LANDING))];
+        assert_eq!(decide(&rows, "2026-12-19T16:34:21.000Z", "2026-12-19T16:34:27.407Z", &d), Withdraw);
+    }
+
+    /// …and before its ring: the ring is then part of an answer to him.
+    #[test]
+    fn his_words_typed_mid_turn_before_the_ring_keep_the_thread() {
+        let rows = [
+            pasted("2026-12-19T16:33:41.113Z", LANDING),
+            typed_mid_turn("2026-12-19T16:34:00.000Z", "one more thing"),
+            tool("2026-12-19T16:34:20.000Z", "mcp__consonance__call_chair"),
+            result("2026-12-19T16:34:21.618Z"),
+            reply("2026-12-19T16:34:27.000Z"),
+        ];
+        let d = [(ms("2026-12-19T16:33:40.950Z"), head_line(LANDING))];
+        assert_eq!(decide(&rows, "2026-12-19T16:34:21.000Z", "2026-12-19T16:34:27.407Z", &d), Withdraw);
+    }
+
+    /// A background task's notice starts a turn but is no one's words: the delivery before it began the work, and the seat goes fresh.
+    #[test]
+    fn a_task_notice_continues_the_work_the_delivery_began() {
+        let rows = [
+            pasted("2026-12-19T16:33:41.113Z", LANDING),
+            reply("2026-12-19T16:33:50.000Z"),
+            task_notice("2026-12-19T16:40:00.000Z"),
+            tool("2026-12-19T16:40:05.000Z", "mcp__consonance__call_chair"),
+            result("2026-12-19T16:40:06.000Z"),
+            reply("2026-12-19T16:40:10.000Z"),
+        ];
+        let d = [(ms("2026-12-19T16:33:40.950Z"), head_line(LANDING))];
+        assert_eq!(decide(&rows, "2026-12-19T16:40:05.500Z", "2026-12-19T16:40:10.500Z", &d), Fresh);
+    }
+
+    /// No prompt in the tail at all: nothing says a delivery began it, so the seat keeps its thread.
+    #[test]
+    fn a_tail_with_no_prompt_keeps_the_thread() {
+        let rows = [tool("2026-12-19T16:34:20.000Z", "mcp__consonance__call_chair"), result("2026-12-19T16:34:21.618Z"), reply("2026-12-19T16:34:27.000Z")];
+        assert_eq!(decide(&rows, "2026-12-19T16:34:21.000Z", "2026-12-19T16:34:27.407Z", &[]), Withdraw);
+    }
+
+    /// His click asking a warm seat where it stands is his act, not a delivery, even though the app writes it.
+    #[test]
+    fn his_warm_seat_click_is_not_a_delivery() {
+        let ask = crate::close_small::ASK;
+        let rows = [pasted("2026-12-19T16:33:41.113Z", ask), tool("2026-12-19T16:34:20.000Z", "mcp__consonance__call_chair"), result("2026-12-19T16:34:21.618Z"), reply("2026-12-19T16:34:27.000Z")];
+        let d = [(ms("2026-12-19T16:33:40.950Z"), head_line(ask))];
+        assert_eq!(decide(&rows, "2026-12-19T16:34:21.000Z", "2026-12-19T16:34:27.407Z", &d), Withdraw);
     }
 }

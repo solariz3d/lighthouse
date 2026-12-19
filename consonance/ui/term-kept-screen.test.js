@@ -175,6 +175,42 @@ t('after a fresh start whose spawn failed, a later automatic reopen is still ann
   assert.ok(await automaticReopenAnnounced(pane, app, 'M'), 'a failed respawn still hides the next exit and reopen');
 });
 
+t('a seat gone fresh after work a delivery began keeps the reply that answered it readable above the divider', async () => {
+  // The librarian's turn: the landing delivered into its composer, its reply ending in the ring to the chair, then the fresh start
+  // at the worst of both gaps (a start without the watched bytes, the word late).
+  const pane = realPane('librarian');
+  const app = load(pane, 'LIB');
+  app.paneOutput(pane.p, '> [harmonia:HAR] the landing hand-back\r\n' + oldSession.replace('the last reply: D739 fresh handed on', 'the last reply: D739 scanned, rang the chair'));
+  await parsed(pane.p.term);
+  app.paneOutput(pane.p, notice.replace('hand-off: D739 dispatched', 'hand-off: its ring to the chair'));
+  app.respawning({ pane: 'LIB' });
+  app.paneOutput(pane.p, bareStart(10) + 'the new session');
+  await parsed(pane.p.term);
+  app.waitPasses();
+  app.onPaneReopened({ pane: 'LIB', resume: false });
+  await parsed(pane.p.term);
+  const text = bufferText(pane.p.term);
+  const reply = text.indexOf('the last reply: D739 scanned, rang the chair'), why = text.indexOf('its ring to the chair). Its whole thread');
+  const divider = text.indexOf('── above: the earlier session'), now = text.indexOf('the new session');
+  assert.ok(reply >= 0, 'the reply that answered the delivery is gone');
+  assert.ok(reply < why && why < divider && divider < now, 'not reply, note, divider, new session in that order');
+});
+
+t('a builder gone fresh keeps its last reply above the divider, with no note before the new child', async () => {
+  const pane = realPane('builder');
+  const app = load(pane, 'B');
+  app.paneOutput(pane.p, oldSession);
+  await parsed(pane.p.term);
+  app.respawning({ pane: 'B' });                     // the builder's fresh start sends no note, only the word
+  app.paneOutput(pane.p, bareStart(10) + 'the new session');
+  await parsed(pane.p.term);
+  app.waitPasses();
+  app.onPaneReopened({ pane: 'B', resume: false });
+  await parsed(pane.p.term);
+  assertKeptInOrder(bufferText(pane.p.term));
+  assert.ok(!pane.written.some((s) => s.includes('reopened once')), 'told as an exit and reopen');
+});
+
 t('the pane listens for the backend telling it a seat is being started again', () => {
   assert.ok(/listen\('pane-respawning', \(e\) => onPaneRespawning\(e\.payload\)\);/.test(term), 'no listener for pane-respawning');
 });
