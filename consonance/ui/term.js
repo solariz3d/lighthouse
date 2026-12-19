@@ -91,6 +91,7 @@ function ensureListeners() {
   // D143: what the backend decided the exit means (pane_exit.rs), and the one automatic reopen of a fixed seat.
   listen('pane-exit', (e) => onPaneExit(e.payload));
   listen('pane-reopened', (e) => onPaneReopened(e.payload));
+  listen('pane-respawning', (e) => onPaneRespawning(e.payload));
   listen('sysmeter', (e) => {
     const m = e.payload;
     const hud = document.getElementById('hud');
@@ -1147,6 +1148,7 @@ function resetForReopen(p, resume) {
   p.sentRows = undefined;
   p.sentCols = undefined;
   p.written = false;
+  p.respawn = false;
   endStartHold(p);
 }
 
@@ -1253,12 +1255,26 @@ function onPaneExit(payload) {
     endStartHold(p);   // a new process held before this word is the automatic reopen's own
     return;
   }
+  p.respawn = false;
   releaseOutput(p);
   setSeatWake(p.role, 'exited');
   if (payload.action === 'reopen_failed') {
     p.term.write('\r\n\x1b[2m— the automatic reopen failed; ↻ retries it —\x1b[0m\r\n');
     markDead(payload.pane);
   }
+}
+
+// D739: a respawn the app started itself (a seat going fresh after its hand-off, Harmonia after its landing). The backend says so
+// after its notice is on the old screen and before the new child exists, so the pane holds everything from here until
+// pane-reopened resets it: the new child's first bytes, which clear the visible screen, never land on the last reply, however
+// late that word comes and whatever bytes the child begins with. Not an exit: pane-reopened does not announce it as the automatic
+// reopen. A spawn that fails is told as 'reopen_failed' (onPaneExit), which lets the hold go.
+function onPaneRespawning(payload) {
+  const p = payload && panes.get(payload.pane);
+  if (!p) return;
+  holdOutput(p);
+  endStartHold(p);
+  p.respawn = true;
 }
 
 // D143: a new session landed — the automatic reopen, or a respawn (a lap close, or the seat going fresh) that can land
@@ -1272,7 +1288,7 @@ function onPaneReopened(payload) {
   const resume = obj && payload.resume === true;
   const p = panes.get(id);
   if (!p) return;
-  const automatic = !!p.held && !p.startHold;   // held since 'reopening': the one automatic reopen, now decided
+  const automatic = !!p.held && !p.startHold && !p.respawn;   // held since 'reopening': the one automatic reopen, now decided
   resetForReopen(p, resume);
   if (automatic) {
     p.term.write(resume

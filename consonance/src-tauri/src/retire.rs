@@ -137,30 +137,46 @@ pub fn filed_after(rows: &[serde_json::Value], since_ms: u64, now_ms: u64) -> Op
     Some(lap)
 }
 
-/// THE FRESH LINE: the context, in tokens, at or over which the chair and the librarian start fresh at their next safe turn end,
-/// beside the lap close. The context is the seat's own last request (input + cache read + cache creation), read from its transcript.
-pub const FRESH_LINE: u64 = 150_000;
-
-/// Is a seat's context at or over the line? No recorded figure is never read as over.
-pub fn fresh_line_due(context: Option<u64>, line: u64) -> bool {
-    context.is_some_and(|n| n >= line)
+/// D739: ONE TRIGGER for the chair and the librarian, the hand-off. A fixed seat goes fresh after it sends its own hand-off forward
+/// (the chair's dispatch, the librarian's ring to the chair), at the end of the turn that sent it; never on a token count, and never
+/// on talk: the next hand-off that reaches it, or a message, wakes it. Each hand-off writes the seat's marker as it is sent, so the
+/// marker's write time is the hand-off's time. None when there is no marker, or its time cannot be read.
+pub fn marked_at(data: &Path, pane: &str) -> Option<u64> {
+    let t = std::fs::metadata(marker_path(data, pane)).ok()?.modified().ok()?;
+    t.duration_since(std::time::UNIX_EPOCH).ok().map(|d| d.as_millis() as u64)
 }
 
-/// THE READ GRACE (D727): how long a seat's last reply stays on its pane, from the turn's end (its Stop stamp), before the fresh line
-/// may start the seat fresh. On L on 12-16 the line fired 2-3 s after each of three replies ended, and he lost every one of them on
-/// screen ("couldnt read your last output again before it reset"). Nothing in the app knows whether he has read a reply, so the line
-/// waits long enough to read it; a reply he answers inside the grace starts a new turn, and the grace starts again at its end.
-pub const FRESH_LINE_READ_GRACE_MS: u64 = 10 * 60_000;
+/// What the hand-off watch does with a seat on one tick.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AfterHandOff {
+    /// Nothing yet: no hand-off, or the turn that sent it has not ended, or his hand is in the composer, a message is waiting, a
+    /// background task is still open, or the app is leaving. The marker stands.
+    Wait,
+    /// A turn began after the hand-off (his message, or a ring delivered to it): talking with him never wipes a seat, so the marker
+    /// is withdrawn and the seat goes fresh after its next hand-off instead.
+    Withdraw,
+    /// The turn that sent the hand-off has ended and nothing else is under way: start it fresh.
+    Fresh,
+}
 
-/// May the fresh line take a seat that is over the line and idle? Only when its last reply has been on screen for the read grace
-/// (`turn_ended_ms`, the turn's Stop stamp) and his hand is not in the composer: a reply he is answering is a reply he is reading. A
-/// turn end that is unknown, or later than now, is never read as old enough.
-pub fn fresh_line_read(composer_empty: bool, turn_ended_ms: Option<u64>, now_ms: u64) -> bool {
-    composer_empty && turn_ended_ms.is_some_and(|t| t <= now_ms && now_ms - t >= FRESH_LINE_READ_GRACE_MS)
+/// The hand-off watch's decision, pure. `marked`: the hand-off's time (`marked_at`). `ended`: the seat's own Stop stamp while its
+/// gate reads Ready, else None. `later_turn`: a prompt stamped after the hand-off is in its transcript
+/// (`cut_at_handback::later_turn_began`, the builders' rule).
+pub fn after_hand_off(marked: Option<u64>, ended: Option<u64>, later_turn: bool, composer_empty: bool, inbox: usize, leaving: bool, open_tasks: usize) -> AfterHandOff {
+    let Some(marked) = marked else { return AfterHandOff::Wait };
+    if later_turn {
+        return AfterHandOff::Withdraw;
+    }
+    let turn_ended = ended.is_some_and(|e| e >= marked);
+    if turn_ended && composer_empty && inbox == 0 && !leaving && open_tasks == 0 {
+        AfterHandOff::Fresh
+    } else {
+        AfterHandOff::Wait
+    }
 }
 
 /// The line the app writes on a seat's pane when it starts the seat fresh, before the new session writes: dim, on a line of its own,
-/// naming why (the retire marker's own text) and where the thread went, so the pane says the line fired and the reply above it is
+/// naming why (the retire marker's own text) and where the thread went, so the pane says it went fresh and the reply above it is
 /// not the new session's. The reason is the app's own marker text, still treated as untrusted: control characters (an escape would
 /// restyle the pane) are dropped and it is cut to `NOTICE_WHY_MAX` characters.
 pub fn fresh_notice(why: &str, attic_dir: &Path) -> String {
@@ -343,65 +359,75 @@ mod tests {
         assert_eq!(filed_after(&rows, 0, 1_000 + LAP_CLOSE_SETTLE_MS).as_deref(), Some("D717"));
     }
 
+    // D739: the hand-off trigger. AMENDED (the rule changed, his 10:28 and 10:3x words): the fresh line's rows (150,000) and the read
+    // grace's rows (D727, 10 min) are gone with the line and the grace; neither is a trigger any more. HAND is any hand-off time.
+    const HAND: u64 = 1_797_432_250_581;
+    use AfterHandOff::{Fresh, Wait, Withdraw};
+
+    /// The one way fresh: the turn that sent the hand-off has ended, the composer is empty, nothing waits, nothing runs.
     #[test]
-    fn a_context_over_the_fresh_line_is_due() {
-        assert!(fresh_line_due(Some(FRESH_LINE + 1), FRESH_LINE));
+    fn a_seat_whose_hand_off_turn_has_ended_goes_fresh() {
+        assert_eq!(after_hand_off(Some(HAND), Some(HAND + 4_000), false, true, 0, false, 0), Fresh);
+    }
+
+    /// Edge: the Stop stamp in the same millisecond as the hand-off still ends that turn.
+    #[test]
+    fn a_turn_end_in_the_hand_offs_own_millisecond_counts() {
+        assert_eq!(after_hand_off(Some(HAND), Some(HAND), false, true, 0, false, 0), Fresh);
+    }
+
+    /// No hand-off, no fresh start, however idle the seat is or however long its thread.
+    #[test]
+    fn a_seat_that_has_not_handed_off_never_goes_fresh() {
+        assert_eq!(after_hand_off(None, Some(HAND + 4_000), false, true, 0, false, 0), Wait);
+    }
+
+    /// Never mid-turn: the gate is not Ready (no turn end read) or its last Stop is from before the hand-off.
+    #[test]
+    fn a_seat_mid_turn_after_its_hand_off_waits() {
+        assert_eq!(after_hand_off(Some(HAND), None, false, true, 0, false, 0), Wait, "not Ready");
+        assert_eq!(after_hand_off(Some(HAND), Some(HAND - 1), false, true, 0, false, 0), Wait, "the Stop before the hand-off");
+    }
+
+    /// Talking with him never wipes a seat: a turn begun after the hand-off withdraws the marker, even once that turn has ended.
+    #[test]
+    fn a_turn_begun_after_the_hand_off_withdraws_it() {
+        assert_eq!(after_hand_off(Some(HAND), Some(HAND + 90_000), true, true, 0, false, 0), Withdraw, "his message, answered");
+        assert_eq!(after_hand_off(Some(HAND), None, true, true, 0, false, 0), Withdraw, "his message, being answered");
+    }
+
+    /// His hand in the composer holds it: he is answering what is on screen.
+    #[test]
+    fn his_hand_in_the_composer_holds_the_fresh_start() {
+        assert_eq!(after_hand_off(Some(HAND), Some(HAND + 4_000), false, false, 0, false, 0), Wait);
     }
 
     #[test]
-    fn a_context_exactly_at_the_fresh_line_is_due() {
-        assert!(fresh_line_due(Some(150_000), FRESH_LINE));
+    fn a_message_waiting_for_the_seat_holds_the_fresh_start() {
+        assert_eq!(after_hand_off(Some(HAND), Some(HAND + 4_000), false, true, 1, false, 0), Wait);
     }
 
     #[test]
-    fn a_context_under_the_fresh_line_is_not_due() {
-        assert!(!fresh_line_due(Some(FRESH_LINE - 1), FRESH_LINE));
+    fn an_open_background_task_holds_the_fresh_start() {
+        assert_eq!(after_hand_off(Some(HAND), Some(HAND + 4_000), false, true, 0, false, 1), Wait);
     }
 
-    /// No figure is never a guess: a transcript with no recorded usage is not over the line.
+    /// The app leaving never respawns; the marker stands, so the next launch wakes the seat fresh.
     #[test]
-    fn no_recorded_context_is_never_due() {
-        assert!(!fresh_line_due(None, FRESH_LINE));
+    fn the_app_leaving_never_starts_a_seat_fresh() {
+        assert_eq!(after_hand_off(Some(HAND), Some(HAND + 4_000), false, true, 0, true, 0), Wait);
     }
 
-    // D727: the read grace. NOW is any clock reading; the turn ends are placed against it.
-    const NOW: u64 = 1_797_432_250_581;
-
-    /// THE DEFECT (L, 12-16, three times): the line fired 2-3 s after the reply ended, and the reply was gone before he read it.
+    /// The hand-off's time is the marker's write time; no marker is no time.
     #[test]
-    fn a_reply_that_ended_seconds_ago_is_not_cut() {
-        assert!(!fresh_line_read(true, Some(NOW - 2_000), NOW), "2 s after the reply, as on L at 07:23");
-        assert!(!fresh_line_read(true, Some(NOW - 3_000), NOW), "3 s after, as at 07:49");
-    }
-
-    #[test]
-    fn a_reply_one_second_short_of_the_grace_still_waits() {
-        assert!(!fresh_line_read(true, Some(NOW - (FRESH_LINE_READ_GRACE_MS - 1_000)), NOW));
-    }
-
-    #[test]
-    fn a_reply_on_screen_for_the_whole_grace_may_go_fresh() {
-        assert!(fresh_line_read(true, Some(NOW - FRESH_LINE_READ_GRACE_MS), NOW), "exactly the grace");
-        assert!(fresh_line_read(true, Some(NOW - 3 * FRESH_LINE_READ_GRACE_MS), NOW), "long past it");
-    }
-
-    /// His hand in the composer is him answering the reply: never cut over his typing, however long the reply has been up.
-    #[test]
-    fn his_typing_in_the_composer_holds_the_line() {
-        assert!(!fresh_line_read(false, Some(NOW - 3 * FRESH_LINE_READ_GRACE_MS), NOW));
-    }
-
-    /// An unknown turn end, or one stamped after now (a clock step), is never read as old enough.
-    #[test]
-    fn an_unknown_or_future_turn_end_holds_the_line() {
-        assert!(!fresh_line_read(true, None, NOW), "no Stop stamp");
-        assert!(!fresh_line_read(true, Some(NOW + 60_000), NOW), "a stamp from the future");
-    }
-
-    /// The grace is minutes, not seconds: a pin on the figure, so a later edit to it is a decision, not a slip.
-    #[test]
-    fn the_read_grace_is_ten_minutes() {
-        assert_eq!(FRESH_LINE_READ_GRACE_MS, 600_000);
+    fn the_hand_offs_time_is_its_markers_write_time() {
+        let data = root("marked-at");
+        assert_eq!(marked_at(&data, "sid-h"), None, "no marker");
+        let before = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_millis() as u64;
+        mark(&data, "sid-h", "hand-off").unwrap();
+        let at = marked_at(&data, "sid-h").expect("a marker has a time");
+        assert!(at + 2_000 >= before && at <= before + 60_000, "{at} vs {before}");
+        let _ = std::fs::remove_dir_all(&data);
     }
 
     fn attic() -> PathBuf {

@@ -12644,45 +12644,6 @@ fn harmonia_session_began() {
     HARMONIA_SINCE.store(now, Ordering::SeqCst);
 }
 
-/// L370 piece 8 (O): what a fixed seat's lap-close watch does on one tick. Off under `"intake": "full"` (`retire::enabled`) and while
-/// the seat is not in the pane map; nothing without a `chain: filed` row newer than the seat's session (`retire::filed_after`). A filed
-/// lap MARKS the seat at once (so a closed app still wakes it fresh); it is RESPAWNED only when it is idle by its own Stop stamp, its
-/// inbox is empty (a ring or a dispatch already queued for it is delivered to the session it was meant for), and the app is not leaving.
-#[derive(Debug, Clone, PartialEq)]
-enum LapCloseTick {
-    Wait,
-    Mark(String),
-    Respawn(String),
-}
-
-fn lap_close_tick(enabled: bool, awake: bool, filed: Option<String>, ready: bool, inbox: usize, leaving: bool) -> LapCloseTick {
-    if !enabled || !awake {
-        return LapCloseTick::Wait;
-    }
-    let Some(lap) = filed else { return LapCloseTick::Wait };
-    if ready && inbox == 0 && !leaving {
-        LapCloseTick::Respawn(lap)
-    } else {
-        LapCloseTick::Mark(lap)
-    }
-}
-
-/// THE FRESH LINE, the second trigger beside the lap close: the seat's last request this session (`context`) at or over
-/// `retire::FRESH_LINE`. It respawns only at a safe turn end: the lap close's gate (idle by its own Stop stamp, inbox empty, the
-/// app not leaving) and no background task still open in its transcript. Over and busy, it WAITS and writes no marker, so a seat is
-/// never retired mid-task and a closed app does not wake it fresh on a size it may have since carried past. Returns the context it
-/// went fresh at.
-fn fresh_line_tick(enabled: bool, awake: bool, context: Option<u64>, ready: bool, inbox: usize, leaving: bool, open_tasks: usize) -> Option<u64> {
-    if !enabled || !awake || !retire::fresh_line_due(context, retire::FRESH_LINE) {
-        return None;
-    }
-    if ready && inbox == 0 && !leaving && open_tasks == 0 {
-        context
-    } else {
-        None
-    }
-}
-
 /// L370 piece 8: is this seat being started again (`reopening`: a D424 reopen, a retire, a lap-close respawn)? Its rings are then
 /// HELD in its inbox (`hold_for_respawn`), not refused as "not awake": it is out of the pane map for a second or two, and the
 /// librarian files a lap and rings the chair in the same turn.
@@ -12714,12 +12675,12 @@ fn ring_door(in_map: bool, respawning: bool) -> RingDoor {
 /// L371 (A's read §4): the board row for a ring held through a fresh start that FAILED. It begins `REFUSED NOT DELIVERED -> <id8>`
 /// as `pane_exit::refused_row` does, so chain-status.js pairs it with its QUEUED row; it names the failed start, not an exit.
 fn failed_respawn_refused_row(short: &str, queued_s: u64, label: &str) -> String {
-    format!("REFUSED NOT DELIVERED -> {short} (queued {queued_s}s ago; its fresh start at lap close FAILED and it is not being reopened, so nothing was written into it — ↻ on its pane reopens it): {label}")
+    format!("REFUSED NOT DELIVERED -> {short} (queued {queued_s}s ago; its fresh start FAILED and it is not being reopened, so nothing was written into it — ↻ on its pane reopens it): {label}")
 }
 
 /// L371: the note its sender is told, in `pane_exit::refusal_notice`'s shape (so `refusal_recipient` reads it as Nobody's).
 fn failed_respawn_notice(short: &str, label: &str) -> String {
-    format!("[delivery, from the app — not the keeper] REFUSED: your message to {short} was not delivered. Its fresh start at lap close failed, and it is not being reopened, so nothing was written into it. ↻ on its pane reopens it. The message: {label}")
+    format!("[delivery, from the app — not the keeper] REFUSED: your message to {short} was not delivered. Its fresh start failed, and it is not being reopened, so nothing was written into it. ↻ on its pane reopens it. The message: {label}")
 }
 
 /// L371: what becomes of each message held for a seat whose fresh start failed: a withdrawn one is named WITHDRAWN, as the drain
@@ -12767,83 +12728,63 @@ fn refuse_held_after_failed_respawn(app: &AppHandle, sid: &str) {
     }
 }
 
-/// L370 piece 8: when each fixed seat's current session began (ms), read by its lap-close watch against `chain: filed` rows.
-static FIXED_SINCE: std::sync::OnceLock<Mutex<HashMap<String, u64>>> = std::sync::OnceLock::new();
-fn fixed_seat_began(sid: &str) {
-    let now = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
-    harvest_guard::recover(FIXED_SINCE.get_or_init(|| Mutex::new(HashMap::new())).lock()).insert(sid.to_string(), now);
-}
-fn fixed_seat_since(sid: &str) -> u64 {
-    // no stamp is "now": a seat whose start was never stamped is not retired by a lap filed before this app run
-    harvest_guard::recover(FIXED_SINCE.get_or_init(|| Mutex::new(HashMap::new())).lock()).get(sid).copied().unwrap_or(u64::MAX)
+/// D739 (C), his 10:28 model: THE HAND-OFF marks the chair and the librarian. The chair's dispatch (a graph it registered whose roots
+/// went out, `dispatched`, in the RootDeliver arm) and the librarian's ring to the chair (`librarian_call_exec`) write the seat's retire
+/// marker as they are sent, and `start_fixed_seat_hand_off_watch` starts it fresh once that turn has ended. Off under
+/// `"intake": "full"`, as every retire is. A marker that cannot be written is said on the board, and the seat carries on as it is.
+fn mark_after_hand_off(app: &AppHandle, sid: &str, why: &str) {
+    if !retire::enabled(fs::read_to_string(config_path()).ok().as_deref()) {
+        return;
+    }
+    if let Err(e) = retire::mark(&data_dir(), sid, why) {
+        chair_audit(app, format!("{}: the hand-off marker could not be written ({e}); it does not go fresh after this hand-off", short_id(sid)));
+    }
 }
 
-/// L370 piece 8 (O): LAP CLOSE retires the chair and the librarian, by the ledger, as `start_harmonia_lap_close_watch` retires Harmonia,
-/// instead of only at the next launch. One thread per seat per app run; each tick is `lap_close_tick`. On a respawn the board says so.
-fn start_fixed_seat_lap_close_watch(app: AppHandle, sid: &'static str) {
+/// D739: did a root delivery's reply dispatch the lap? Everything but its refusal (`graph::deliver_roots_exec`'s `refuse`).
+fn dispatched(reply: &str, lap: &str) -> bool {
+    !reply.starts_with(&format!("root delivery {lap} refused"))
+}
+
+/// D739 (C): THE HAND-OFF WATCH, one thread per seat per app run, for the chair and the librarian. It replaces, for these two, L370's
+/// lap close and L380's fresh line with its D727 read grace (his 10:28 and 10:3x words); Harmonia's own watch and a builder's ring are
+/// unchanged. With the seat's marker standing and its gate Ready, it reads the seat's own transcript tail and decides by
+/// `retire::after_hand_off`: a turn begun after the hand-off WITHDRAWS the marker (talk never wipes a seat); the hand-off's own turn
+/// ended, his composer empty, nothing waiting, nothing running and the app staying starts it FRESH; anything else waits. A busy seat's
+/// tail is not read; an unreadable tail is not a clear one, so the marker stands.
+fn start_fixed_seat_hand_off_watch(app: AppHandle, sid: &'static str) {
     static STARTED: std::sync::OnceLock<Mutex<HashSet<&'static str>>> = std::sync::OnceLock::new();
     if !harvest_guard::recover(STARTED.get_or_init(|| Mutex::new(HashSet::new())).lock()).insert(sid) {
         return;
     }
     let seat = if sid == MAIN_SID { "the chair" } else { "the librarian" };
-    std::thread::spawn(move || {
-        // The fresh line's last read, keyed by (transcript, its length, the session start): an idle seat's transcript does not grow,
-        // so an idle tick costs one stat, not a 4 MiB parse. Holds (context this session, open background tasks).
-        let mut sized: Option<((PathBuf, u64, u64), Option<u64>, usize)> = None;
-        loop {
-            std::thread::sleep(CLOSE_SMALL_POLL);
-            let awake = app.state::<Panes>().0.lock().map(|m| m.contains_key(sid)).unwrap_or(false);
-            let enabled = retire::enabled(fs::read_to_string(config_path()).ok().as_deref());
-            if !awake || !enabled {
-                continue;
+    std::thread::spawn(move || loop {
+        std::thread::sleep(CLOSE_SMALL_POLL);
+        let awake = app.state::<Panes>().0.lock().map(|m| m.contains_key(sid)).unwrap_or(false);
+        let enabled = retire::enabled(fs::read_to_string(config_path()).ok().as_deref());
+        if !awake || !enabled {
+            continue;
+        }
+        let Some(marked) = retire::marked_at(&data_dir(), sid) else { continue };
+        let (gate, composer_empty, _, _) = pane_state(&app.state::<PaneEmus>(), sid);
+        if gate != PaneGate::Ready {
+            continue; // mid-turn: the marker stands, and a busy turn's tail is not read
+        }
+        let ended = stamp_written_at(sid);
+        let inbox = app.state::<Inbox>().depth(sid);
+        let leaving = LEAVE_PHASE.load(Ordering::SeqCst) != LEAVE_IDLE;
+        let Some(tail) = close_small_tail(&app, sid) else { continue };
+        let later = cut_at_handback::later_turn_began(&tail, marked);
+        let open = cut_at_handback::open_background_tasks(&tail).len();
+        match retire::after_hand_off(Some(marked), ended, later, composer_empty, inbox, leaving, open) {
+            retire::AfterHandOff::Wait => {}
+            retire::AfterHandOff::Withdraw => {
+                retire::unmark(&data_dir(), sid);
+                chair_audit(&app, format!("{seat} stays: a turn began after its hand-off (a message or a ring), so its marker is withdrawn; it goes fresh after its next hand-off"));
             }
-            // no ledger is no lap close, and the fresh line is still read
-            let text = fs::read_to_string(data_dir().join("lap.jsonl")).unwrap_or_default();
-            let rows: Vec<serde_json::Value> = text.lines().filter(|l| !l.trim().is_empty()).filter_map(|l| serde_json::from_str(l).ok()).collect();
-            let since = fixed_seat_since(sid);
-            let filed = retire::filed_after(&rows, fixed_seat_since(sid), SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0));
-            let ready = pane_state(&app.state::<PaneEmus>(), sid).0 == PaneGate::Ready;
-            let inbox = app.state::<Inbox>().depth(sid);
-            let leaving = LEAVE_PHASE.load(Ordering::SeqCst) != LEAVE_IDLE;
-            match lap_close_tick(enabled, awake, filed, ready, inbox, leaving) {
-                LapCloseTick::Wait => {}
-                LapCloseTick::Mark(lap) => {
-                    let _ = retire::mark(&data_dir(), sid, &format!("lap close: {lap} filed"));
-                    continue;
-                }
-                LapCloseTick::Respawn(lap) => {
-                    let _ = retire::mark(&data_dir(), sid, &format!("lap close: {lap} filed"));
-                    let outcome = fixed_seat_respawn_fresh(&app, sid);
-                    chair_audit(&app, format!("{seat} went fresh at lap close ({lap} filed): {outcome}"));
-                    continue;
-                }
-            }
-            // THE FRESH LINE, read only when the turn-end gate already holds (a busy seat's tail is not read at all).
-            if !(ready && inbox == 0 && !leaving) {
-                continue;
-            }
-            let Some(path) = app.state::<PaneTranscripts>().0.lock().ok().and_then(|m| m.get(sid).cloned()) else { continue };
-            let Ok(len) = fs::metadata(&path).map(|m| m.len()) else { continue };
-            let key = (path, len, since);
-            if sized.as_ref().map(|s| &s.0) != Some(&key) {
-                let Some(tail) = read_tail(&key.0, KEEP_WARM_TAIL_BYTES) else { continue };
-                // only a request made in THIS session counts: a respawned seat's old transcript, or a resumed one's last request
-                // from before this app run, is never read as the new session's size
-                let context = last_request(&tail).filter(|l| l.started_ms >= since).and_then(|l| l.context);
-                let open = cut_at_handback::open_background_tasks(&tail).len();
-                sized = Some((key, context, open));
-            }
-            let Some((_, context, open)) = sized.clone() else { continue };
-            // D727: over the line and idle is not enough. The last reply stays on his screen for the read grace from this seat's own
-            // Stop stamp, and the line never fires over his typing (`retire::fresh_line_read`); the screen is read only when due.
-            let now_ms = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
-            if let Some(n) = fresh_line_tick(enabled, awake, context, ready, inbox, leaving, open)
-                .filter(|_| retire::fresh_line_read(pane_state(&app.state::<PaneEmus>(), sid).1, stamp_written_at(sid), now_ms))
-            {
-                let _ = retire::mark(&data_dir(), sid, &format!("fresh line: context {n}"));
+            retire::AfterHandOff::Fresh => {
                 let outcome = fixed_seat_respawn_fresh(&app, sid);
-                chair_audit(&app, format!("{seat} went fresh at the fresh line ({}k): {outcome}", n / 1000));
-                sized = None;
+                chair_audit(&app, format!("{seat} went fresh after its hand-off: {outcome}"));
             }
         }
     });
@@ -12875,13 +12816,15 @@ fn fixed_seat_respawn_fresh(app: &AppHandle, sid: &'static str) -> String {
         let attic = sync_launch::attic_for(Path::new(&home()), &encode_cwd(&cwd), sid, "").parent().map(Path::to_path_buf).unwrap_or_default();
         let _ = app.emit("pty-output", PtyChunk { pane: sid.to_string(), data: retire::fresh_notice(&why, &attic).into_bytes() });
     }
+    // D739: the kept screen. The pane holds the new child's first bytes from here until pane-reopened resets it, so the clear those
+    // bytes begin with never lands on the last reply (ui/term.js `onPaneRespawning`); after the notice, which belongs above the divider.
+    let _ = app.emit("pane-respawning", serde_json::json!({ "pane": sid }));
     let resume = transcript.exists();
     let (out, failed) = match spawn_claude_pane(app.clone(), sid.to_string(), cwd, resume, true) {
         Ok(session) => {
             app.state::<Inbox>().restart_wait(sid, Instant::now());
             insert_pane(&app.state::<Panes>(), sid.to_string(), session);
             new_session_for(sid);
-            fixed_seat_began(sid);
             let _ = app.emit("pane-reopened", reopened_payload(sid, resume));
             let out = if retired { "started fresh; its thread is in the attic".to_string() } else { "the move failed, so it RESUMED".to_string() };
             (out, false)
@@ -12890,6 +12833,8 @@ fn fixed_seat_respawn_fresh(app: &AppHandle, sid: &'static str) -> String {
     };
     harvest_guard::recover(reopening().lock()).remove(sid);
     if failed {
+        // D739: the pane let go of its hold, back to dead with its ↻ (ui/term.js `onPaneExit`), so nothing stays held for a child that never came
+        let _ = app.emit("pane-exit", serde_json::json!({ "pane": sid, "code": serde_json::Value::Null, "action": "reopen_failed" }));
         // L371 (A's read §4): cleared first, so a ring arriving now is refused at its door; then what was held is refused and told
         refuse_held_after_failed_respawn(app, sid);
     }
@@ -12914,7 +12859,7 @@ fn hold_for_respawn(app: &AppHandle, door: RingDoor, dest: &str, msg: &str, prev
 /// cannot stop the retire. One thread per app run. On a filed lap it writes the marker at once (so a closed app still wakes Harmonia
 /// fresh); on either trigger it waits for Harmonia's turn-end gate (`harmonia_respawn_gate`), and starts it fresh.
 ///
-/// THE GATE, the fixed seats' turn-end gate (`lap_close_tick`, plus the open-task check `cut_at_handback` makes): idle by its own
+/// THE GATE, the fixed seats' turn-end gate (as the chair's and the librarian's hand-off watch reads it, less the composer): idle by its own
 /// Stop stamp, nothing waiting in its inbox, and no background task still open in its transcript. A hand-back that drains into
 /// Harmonia after the marker starts the next landing, whose background run outlives the turn; not met, the marker stands and the
 /// next tick looks again.
@@ -12980,6 +12925,8 @@ fn harmonia_respawn_fresh(app: &AppHandle) -> String {
     std::thread::sleep(Duration::from_millis(500));
     let _ = fs::write(PathBuf::from(&cwd).join("CLAUDE.md"), intake);
     let retired = retire_on_spawn(HARMONIA_SID, &cwd);
+    // D739: the kept screen, as `fixed_seat_respawn_fresh` tells it: the pane holds the new child's first bytes until pane-reopened
+    let _ = app.emit("pane-respawning", serde_json::json!({ "pane": HARMONIA_SID }));
     let resume = pane_jsonl(HARMONIA_SID, &cwd).exists();
     let out = match spawn_claude_pane(app.clone(), HARMONIA_SID.to_string(), cwd, resume, true) {
         Ok(session) => {
@@ -12990,7 +12937,10 @@ fn harmonia_respawn_fresh(app: &AppHandle) -> String {
             let _ = app.emit("pane-reopened", reopened_payload(HARMONIA_SID, resume));
             if retired { "started fresh; Harmonia's thread is in the attic".to_string() } else { "the move failed, so Harmonia RESUMED".to_string() }
         }
-        Err(e) => format!("the respawn FAILED: {e}; the marker is spent, so ↻ or Harmonia's tab reopens it"),
+        Err(e) => {
+            let _ = app.emit("pane-exit", serde_json::json!({ "pane": HARMONIA_SID, "code": serde_json::Value::Null, "action": "reopen_failed" }));
+            format!("the respawn FAILED: {e}; the marker is spent, so ↻ or Harmonia's tab reopens it")
+        }
     };
     harvest_guard::recover(reopening().lock()).remove(HARMONIA_SID);
     out
@@ -13035,8 +12985,7 @@ fn spawn_librarian(
     insert_pane(&panes, LIBRARIAN_SID.to_string(), session);
     roles.0.lock().unwrap().insert(LIBRARIAN_SID.to_string(), "librarian".to_string());
     names.0.lock().unwrap().insert("LIB".to_string(), LIBRARIAN_SID.to_string());
-    fixed_seat_began(LIBRARIAN_SID); // L370 piece 8: lap close starts the librarian fresh, as it does Harmonia
-    start_fixed_seat_lap_close_watch(app, LIBRARIAN_SID);
+    start_fixed_seat_hand_off_watch(app, LIBRARIAN_SID); // D739: it goes fresh after its own hand-off (its ring to the chair)
     Ok(SiblingInfo { pane: LIBRARIAN_SID.to_string(), cwd, role: "librarian".to_string() })
 }
 /// The chair's intake with its pulse and night table: written at `spawn_main` and at a lap-close respawn
@@ -13104,8 +13053,7 @@ fn spawn_main(
     insert_pane(&panes, MAIN_SID.to_string(), session);
     roles.0.lock().unwrap().insert(MAIN_SID.to_string(), "main".to_string());
     names.0.lock().unwrap().insert("M".to_string(), MAIN_SID.to_string()); // committee can target 'M'
-    fixed_seat_began(MAIN_SID); // L370 piece 8: lap close starts the chair fresh, as it does Harmonia
-    start_fixed_seat_lap_close_watch(app, MAIN_SID);
+    start_fixed_seat_hand_off_watch(app, MAIN_SID); // D739: it goes fresh after its own hand-off (its dispatch)
     Ok(SiblingInfo { pane: MAIN_SID.to_string(), cwd, role: "main".to_string() })
 }
 
@@ -20219,6 +20167,9 @@ fn librarian_call_exec(app: &AppHandle, text: &str) -> String {
         chair_audit(app, format!("call_chair REFUSED — {out}"));
         return out;
     }
+    // D739: the librarian's ring to the chair is its hand-off forward; its watch starts it fresh once this turn has ended. Here,
+    // before the queue return, so a ring held or queued at a busy chair is a hand-off too; a refused ring (above) marks nothing.
+    mark_after_hand_off(app, LIBRARIAN_SID, "hand-off: its ring to the chair");
     let msg = format!("[librarian:LIB] {text}");
     let msg = with_interrupt_note(msg); // L295: a STOP or HOLD asks the chair to say what was cut
     let msg = with_send_stamp(&msg, chrono::Utc::now());
@@ -22989,7 +22940,13 @@ fn main() {
                                 chair_audit(&chair_handle, format!("root delivery {lap}: EXPIRED unexecuted (caller timed out before the actuator ran)"));
                                 continue;
                             }
-                            let _ = reply.send(graph::deliver_roots_exec(&chair_handle, &lap));
+                            let out = graph::deliver_roots_exec(&chair_handle, &lap);
+                            // D739: a registration whose roots went out is the chair's dispatch, its hand-off forward; its watch
+                            // starts it fresh once the registering turn has ended. A refused delivery is no dispatch: the chair registers again.
+                            if dispatched(&out, &lap) {
+                                mark_after_hand_off(&chair_handle, MAIN_SID, &format!("hand-off: {lap} dispatched"));
+                            }
+                            let _ = reply.send(out);
                         }
                         mcp::ChairCmd::Scrollback { target, reply } => {
                             if reply.is_closed() {
@@ -33987,37 +33944,6 @@ mod l370_fixed_seat_retire_tests {
         let f = s.split(&format!("\n{header}")).nth(1).unwrap_or_else(|| panic!("{header} is not defined")).to_string();
         f.split("\n}\n").next().unwrap_or(&f).to_string()
     }
-    fn lap() -> Option<String> {
-        Some("D716".to_string())
-    }
-
-    #[test]
-    fn a_filed_lap_respawns_an_idle_seat_with_an_empty_inbox() {
-        assert_eq!(lap_close_tick(true, true, lap(), true, 0, false), LapCloseTick::Respawn("D716".into()));
-    }
-
-    #[test]
-    fn a_busy_seat_is_marked_and_waits_for_its_turn_to_end() {
-        assert_eq!(lap_close_tick(true, true, lap(), false, 0, false), LapCloseTick::Mark("D716".into()));
-    }
-
-    #[test]
-    fn a_queued_message_is_delivered_to_the_session_it_was_meant_for_first() {
-        assert_eq!(lap_close_tick(true, true, lap(), true, 1, false), LapCloseTick::Mark("D716".into()));
-    }
-
-    #[test]
-    fn the_app_leaving_marks_and_never_respawns() {
-        assert_eq!(lap_close_tick(true, true, lap(), true, 0, true), LapCloseTick::Mark("D716".into()));
-    }
-
-    #[test]
-    fn nothing_happens_with_no_filed_lap_the_retire_off_or_the_seat_asleep() {
-        assert_eq!(lap_close_tick(true, true, None, true, 0, false), LapCloseTick::Wait);
-        assert_eq!(lap_close_tick(false, true, lap(), true, 0, false), LapCloseTick::Wait, "intake full: off");
-        assert_eq!(lap_close_tick(true, false, lap(), true, 0, false), LapCloseTick::Wait, "not in the pane map");
-    }
-
     #[test]
     fn a_seat_being_started_again_is_respawning() {
         let p = "l370-test-respawning-seat";
@@ -34028,40 +33954,17 @@ mod l370_fixed_seat_retire_tests {
         assert!(!respawning(p));
     }
 
-    /// Both seats start their own watch at spawn, with their session's start time, as Harmonia does.
-    #[test]
-    fn the_chair_and_the_librarian_start_their_lap_close_watch_at_spawn() {
-        let s = src();
-        for (f, sid) in [("fn spawn_main(", "MAIN_SID"), ("fn spawn_librarian(", "LIBRARIAN_SID")] {
-            let b = body(&s, f);
-            let began = b.find(&format!("fixed_seat_began({sid});")).unwrap_or_else(|| panic!("{f}: no session start"));
-            let watch = b.find(&format!("start_fixed_seat_lap_close_watch(app, {sid});")).unwrap_or_else(|| panic!("{f}: no watch"));
-            assert!(b.find("insert_pane(").unwrap() < began && began < watch, "{f}: the start is stamped after the pane is in, before the watch");
-        }
-    }
-
-    /// The watch reads the switch, the ledger against the seat's own start, its idle stamp, its inbox and the Leave, through the tick.
-    /// AMENDED L374 (pane P): `filed_after` now also takes the time now, because a filed row is read only once it has settled
-    /// (`retire::LAP_CLOSE_SETTLE_MS`); the pin names the two arguments it had and the clock it gained.
-    #[test]
-    fn the_watch_decides_by_the_tick_on_the_ledger_and_the_seat() {
-        let b = body(&src(), "fn start_fixed_seat_lap_close_watch(");
-        for want in ["retire::enabled(", "retire::filed_after(&rows, fixed_seat_since(sid), SystemTime::now()","PaneGate::Ready", "Inbox>().depth(sid)", "LEAVE_PHASE.load(", "lap_close_tick(", "retire::mark(", "fixed_seat_respawn_fresh(&app, sid)", "chair_audit("] {
-            assert!(b.contains(want), "{want}");
-        }
-    }
-
     /// The respawn is Harmonia's sequence: held from before the kill until the new session is in, the transcript to the attic before
-    /// the resume decision, and the session's start stamped so the same filed row does not fire again.
+    /// the resume decision. AMENDED D739 (the rule changed): no session start is stamped any more; it existed so the same filed row
+    /// would not fire again, and neither the lap close nor a session start is read by the hand-off watch.
     #[test]
-    fn the_respawn_holds_the_seat_from_kill_to_insert_and_stamps_its_start() {
+    fn the_respawn_holds_the_seat_from_kill_to_insert() {
         let b = body(&src(), "fn fixed_seat_respawn_fresh(");
         let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("{n}"));
         assert!(at("reopening().lock()).insert(") < at(".remove(sid)"));
         assert!(at(".remove(sid)") < at("retire_on_spawn(sid, &cwd)"));
         assert!(at("retire_on_spawn(sid, &cwd)") < at("let resume = transcript.exists();"));
-        assert!(at("insert_pane(") < at("fixed_seat_began(sid);"));
-        assert!(at("fixed_seat_began(sid);") < at("reopening().lock()).remove(sid)"));
+        assert!(at("insert_pane(") < at("reopening().lock()).remove(sid)"));
         assert!(b.contains("MAIN_SID => Some(main_intake_with_pulse(&cwd, &transcript))") && b.contains("LIBRARIAN_SID => librarian_intake()"));
     }
 
@@ -34135,7 +34038,8 @@ mod l370_fixed_seat_retire_tests {
         assert_eq!(steps.len(), 3, "{steps:?}");
         let HeldAfterFailure::Refused { row, text, note } = &steps[0] else { panic!("{:?}", steps[0]) };
         assert!(row.starts_with(&format!("REFUSED NOT DELIVERED -> {short} (queued 3s ago;")), "{row}");
-        assert!(row.contains("fresh start at lap close FAILED") && row.ends_with(": L371 filed"), "{row}");
+        // AMENDED D739 (the rule changed): a fresh start is no longer a lap close's, so the row no longer says "at lap close"
+        assert!(row.contains("its fresh start FAILED") && row.ends_with(": L371 filed"), "{row}");
         assert_eq!(pane_exit::refusal_recipient(text), pane_exit::Recipient::Tell("LIB"), "its sender is told");
         assert!(note.starts_with(&format!("[delivery, from the app — not the keeper] REFUSED: your message to {short} was not delivered.")), "{note}");
         assert!(note.ends_with("The message: L371 filed"), "{note}");
@@ -34196,86 +34100,6 @@ mod l370_fixed_seat_retire_tests {
         );
     }
 
-    const OVER: Option<u64> = Some(160_000);
-
-    #[test]
-    fn a_seat_over_the_fresh_line_and_idle_goes_fresh() {
-        assert_eq!(fresh_line_tick(true, true, OVER, true, 0, false, 0), Some(160_000));
-    }
-
-    #[test]
-    fn a_seat_exactly_at_the_fresh_line_and_idle_goes_fresh() {
-        assert_eq!(fresh_line_tick(true, true, Some(retire::FRESH_LINE), true, 0, false, 0), Some(retire::FRESH_LINE));
-    }
-
-    #[test]
-    fn a_seat_over_the_line_mid_turn_waits() {
-        assert_eq!(fresh_line_tick(true, true, OVER, false, 0, false, 0), None);
-    }
-
-    #[test]
-    fn a_seat_over_the_line_with_a_background_task_open_waits() {
-        assert_eq!(fresh_line_tick(true, true, OVER, true, 0, false, 1), None);
-    }
-
-    #[test]
-    fn a_seat_over_the_line_with_a_message_queued_waits() {
-        assert_eq!(fresh_line_tick(true, true, OVER, true, 1, false, 0), None);
-    }
-
-    #[test]
-    fn the_app_leaving_never_sends_a_seat_fresh_at_the_line() {
-        assert_eq!(fresh_line_tick(true, true, OVER, true, 0, true, 0), None);
-    }
-
-    #[test]
-    fn a_seat_under_the_fresh_line_stays() {
-        assert_eq!(fresh_line_tick(true, true, Some(retire::FRESH_LINE - 1), true, 0, false, 0), None);
-    }
-
-    #[test]
-    fn a_seat_with_no_recorded_context_stays() {
-        assert_eq!(fresh_line_tick(true, true, None, true, 0, false, 0), None);
-    }
-
-    #[test]
-    fn the_fresh_line_is_off_with_the_retire_off_or_the_seat_asleep() {
-        assert_eq!(fresh_line_tick(false, true, OVER, true, 0, false, 0), None, "intake full: off");
-        assert_eq!(fresh_line_tick(true, false, OVER, true, 0, false, 0), None, "not in the pane map");
-    }
-
-    /// The watch reads the size from the seat's own transcript, this session's last request only, under the gate, and on a fresh
-    /// line it marks, respawns and says so on the board; a busy or under seat reaches neither the marker nor the respawn.
-    #[test]
-    fn the_watch_reads_the_fresh_line_from_this_sessions_last_request() {
-        let b = body(&src(), "fn start_fixed_seat_lap_close_watch(");
-        for want in [
-            "PaneTranscripts>()",
-            "last_request(&tail).filter(|l| l.started_ms >= since)",
-            "cut_at_handback::open_background_tasks(&tail)",
-            "fresh_line_tick(enabled, awake, context, ready, inbox, leaving, open)",
-            "\"fresh line: context {n}\"",
-            "at the fresh line ({}k)",
-        ] {
-            assert!(b.contains(want), "{want}");
-        }
-        let line = b.find("fresh_line_tick(").unwrap();
-        assert_eq!(b[..line].matches("retire::mark(").count(), 2, "before the size decides, only the lap close's own two marks");
-    }
-
-    /// D727 (L, 12-16: three replies cut 2-3 s after they ended): the size alone never sends a seat fresh. The tick's answer passes
-    /// the read gate (`retire::fresh_line_read`, pinned in retire.rs) on the composer and this seat's own Stop stamp before the marker
-    /// is written, so a seat over the line keeps its last reply on screen for the read grace, and never goes fresh over his typing.
-    #[test]
-    fn the_fresh_line_waits_for_the_read_grace_and_his_typing() {
-        let b = body(&src(), "fn start_fixed_seat_lap_close_watch(");
-        let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("{n}"));
-        assert!(b.contains("fresh_line_tick(enabled, awake, context, ready, inbox, leaving, open)\n                .filter(|_| retire::fresh_line_read("), "the tick passes the read gate");
-        assert!(b.contains("pane_state(&app.state::<PaneEmus>(), sid).1"), "the composer is read");
-        assert!(b.contains("stamp_written_at(sid)"), "the turn's end is this seat's own Stop stamp");
-        assert!(at("retire::fresh_line_read(") < at("\"fresh line: context {n}\""), "the gate before the marker");
-    }
-
     /// D727: a respawn says on the pane that it went fresh and why. The marker's reason is read before the spawn spends the marker;
     /// the line is written only for a real retire (a failed move RESUMES, and the resume's reset clears the pane anyway), and before
     /// the new child is started, so the pane's kept screen holds it above the divider and no new output can come before it.
@@ -34288,6 +34112,172 @@ mod l370_fixed_seat_retire_tests {
         assert!(at("if retired {") < at("app.emit(\"pty-output\", PtyChunk {"));
         assert!(b.contains("data: retire::fresh_notice(&why, "), "the notice is retire.rs's");
         assert!(at("app.emit(\"pty-output\", PtyChunk {") < at("spawn_claude_pane("), "before the new child can write");
+    }
+}
+
+/// D739 (C): his 10:28 model. The chair and the librarian go fresh after their own hand-off (the chair's dispatch, the librarian's
+/// ring to the chair), at the end of the turn that sent it; talk never wipes them, the size never does, and the Third Place is never
+/// cut. The decision is `retire::after_hand_off` (its rows are in retire.rs); these pin who writes the marker and what the watch reads.
+#[cfg(test)]
+mod d739_hand_off_tests {
+    use super::*;
+
+    fn src() -> String {
+        fs::read_to_string("src/main.rs").expect("read main.rs").replace("\r\n", "\n")
+    }
+    fn body(s: &str, header: &str) -> String {
+        let f = s.split(&format!("\n{header}")).nth(1).unwrap_or_else(|| panic!("{header} is not defined")).to_string();
+        f.split("\n}\n").next().unwrap_or(&f).to_string()
+    }
+    /// The chair's actuator arm for a root delivery, up to the next arm.
+    fn root_deliver_arm(s: &str) -> String {
+        let head = "mcp::ChairCmd::RootDeliver { lap, reply } => {";
+        let i = s.find(head).expect("the RootDeliver arm");
+        let rest = &s[i + head.len()..];
+        rest[..rest.find("mcp::ChairCmd::").unwrap_or(rest.len())].to_string()
+    }
+
+    #[test]
+    fn a_root_delivery_that_went_out_is_the_chairs_dispatch() {
+        assert!(dispatched("root delivery D739: 3 root(s), floor (pane C), gate (pane O), redrow (pane A); each goes through", "D739"));
+    }
+
+    #[test]
+    fn a_refused_root_delivery_is_not_a_dispatch() {
+        assert!(!dispatched("root delivery D739 refused: no registration of lap D739 is in the registry", "D739"));
+    }
+
+    /// The chair's hand-off: its registration's roots went out. Marked in the actuator, before the reply returns to its turn.
+    #[test]
+    fn the_chairs_dispatch_marks_the_chair() {
+        let arm = root_deliver_arm(&src());
+        let at = |n: &str| arm.find(n).unwrap_or_else(|| panic!("the arm has no {n}: {arm}"));
+        assert!(at("graph::deliver_roots_exec(&chair_handle, &lap)") < at("if dispatched(&out, &lap) {"));
+        assert!(at("if dispatched(&out, &lap) {") < at("mark_after_hand_off(&chair_handle, MAIN_SID,"));
+        assert!(at("mark_after_hand_off(&chair_handle, MAIN_SID,") < at("reply.send(out)"));
+    }
+
+    /// The librarian's hand-off: its ring to the chair, past the door (a refused ring marks nothing), before the queue return (a ring
+    /// queued at a busy chair is sent too).
+    #[test]
+    fn the_librarians_ring_to_the_chair_marks_the_librarian() {
+        let b = body(&src(), "fn librarian_call_exec(");
+        let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("no {n}"));
+        assert!(at("if door == RingDoor::Refuse {") < at("mark_after_hand_off(app, LIBRARIAN_SID,"));
+        assert!(at("mark_after_hand_off(app, LIBRARIAN_SID,") < at("hold_for_respawn("));
+    }
+
+    /// The switch: under `"intake": "full"` no hand-off marks a seat, as no ring marks a builder or Harmonia.
+    #[test]
+    fn a_hand_off_marks_nothing_with_the_retire_off() {
+        let b = body(&src(), "fn mark_after_hand_off(");
+        let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("no {n}"));
+        // the whole guard (mutant M4, `if false && !retire::enabled(`, survived a pin on the call alone)
+        let guard = "    if !retire::enabled(fs::read_to_string(config_path()).ok().as_deref()) {\n        return;\n    }";
+        assert!(at(guard) < at("retire::mark("), "the switch does not stop the mark");
+    }
+
+    /// Only the chair and the librarian are marked by a hand-off: every call names one of them, and the Third Place's ring and visit
+    /// write no marker at all.
+    #[test]
+    fn the_third_place_is_never_marked() {
+        let s = src();
+        let calls: Vec<&str> = s.match_indices("mark_after_hand_off(").map(|(i, _)| &s[i..(i + 80).min(s.len())]).collect();
+        assert!(calls.len() >= 3, "{calls:?}");
+        // a call's window holds its seat; the definition (`app: &AppHandle`) and this module's quoted needles are not calls
+        for c in calls.iter().filter(|c| !c.starts_with("mark_after_hand_off(app: ") && !c.starts_with("mark_after_hand_off(\"")) {
+            assert!(c.contains("MAIN_SID") || c.contains("LIBRARIAN_SID"), "a hand-off marks another seat: {c}");
+        }
+        for f in ["fn third_place_call_librarian_exec(", "fn visit_third_place_exec("] {
+            let b = body(&s, f);
+            assert!(!b.contains("retire::mark(") && !b.contains("mark_after_hand_off("), "{f} marks a seat");
+        }
+    }
+
+    /// The watch: the hand-off's time from the marker, a later turn from the seat's own transcript, its Ready gate and Stop stamp,
+    /// his composer, its inbox, the Leave and its open tasks, decided by `retire::after_hand_off`; a withdraw unmarks, a fresh respawns.
+    #[test]
+    fn the_watch_decides_on_the_hand_off_and_the_seat() {
+        let b = body(&src(), "fn start_fixed_seat_hand_off_watch(");
+        for want in [
+            "retire::enabled(",
+            "retire::marked_at(&data_dir(), sid)",
+            "cut_at_handback::later_turn_began(&tail, marked)",
+            "cut_at_handback::open_background_tasks(&tail)",
+            "PaneGate::Ready",
+            "stamp_written_at(sid)",
+            "Inbox>().depth(sid)",
+            "LEAVE_PHASE.load(",
+            // the composer is this seat's own live screen, and every reading goes into the decision (mutant W3 survived without these)
+            "let (gate, composer_empty, _, _) = pane_state(&app.state::<PaneEmus>(), sid);",
+            "retire::after_hand_off(Some(marked), ended, later, composer_empty, inbox, leaving, open)",
+            "retire::AfterHandOff::Withdraw => {",
+            "retire::unmark(&data_dir(), sid)",
+            "fixed_seat_respawn_fresh(&app, sid)",
+            "chair_audit(",
+        ] {
+            assert!(b.contains(want), "{want}");
+        }
+    }
+
+    /// The lap close and the size are not triggers for these two any more: the watch reads no ledger and no context figure.
+    #[test]
+    fn neither_a_lap_close_nor_a_size_starts_the_chair_or_the_librarian_fresh() {
+        let b = body(&src(), "fn start_fixed_seat_hand_off_watch(");
+        for gone in ["filed_after(", "lap.jsonl", "last_request(", "retire::mark("] {
+            assert!(!b.contains(gone), "the watch still reads {gone}");
+        }
+    }
+
+    /// The 150,000 line is gone from the app, not only unread: no constant left for a later edit to wire back.
+    #[test]
+    fn the_fresh_line_figure_is_gone() {
+        let retire_rs = fs::read_to_string("src/retire.rs").expect("read retire.rs");
+        for (f, t) in [("main.rs", src()), ("retire.rs", retire_rs)] {
+            for gone in [concat!("FRESH", "_LINE"), concat!("fresh_line", "_read"), concat!("fresh_line", "_tick")] {
+                assert!(!t.contains(gone), "{f} still has {gone}");
+            }
+        }
+    }
+
+    /// Both seats start the hand-off watch at spawn, and only they do.
+    #[test]
+    fn the_chair_and_the_librarian_start_the_hand_off_watch_at_spawn() {
+        let s = src();
+        for (f, sid) in [("fn spawn_main(", "MAIN_SID"), ("fn spawn_librarian(", "LIBRARIAN_SID")] {
+            let b = body(&s, f);
+            let watch = b.find(&format!("start_fixed_seat_hand_off_watch(app, {sid});")).unwrap_or_else(|| panic!("{f}: no watch"));
+            assert!(b.find("insert_pane(").unwrap() < watch, "{f}: the watch starts once the pane is in");
+        }
+        // calls at a line's start (this needle sits inside a string, after a quote)
+        assert_eq!(s.matches("\n    start_fixed_seat_hand_off_watch(app, ").count(), 2, "a third seat is watched");
+    }
+
+    /// Harmonia and the builders are live and left as they were: Harmonia's landing ring and lap close, a builder's hand-back ring.
+    #[test]
+    fn harmonia_and_the_builders_are_unchanged() {
+        let s = src();
+        assert!(body(&s, "fn harmonia_call_librarian_exec(").contains("retire::mark(&data_dir(), HARMONIA_SID, \"landing ring\")"));
+        assert!(body(&s, "fn start_harmonia_lap_close_watch(").contains("retire::filed_after(&rows, HARMONIA_SINCE.load("));
+        let r = body(&s, "fn retire_after_ring(");
+        assert!(r.contains("if fixed_seat_cwd(&pane).is_some() {\n        return false;\n    }"), "a builder's ring now retires a fixed seat");
+    }
+
+    /// THE KEPT SCREEN, the Rust half (`ui/term-kept-screen.test.js` is the screen's): both respawns tell the pane it is being started
+    /// again after the notice is on the old screen and before the new child exists, so the pane holds the new child's first bytes
+    /// for the reset; a failed spawn tells it the reopen failed, so nothing stays held.
+    #[test]
+    fn both_respawns_tell_the_pane_before_the_new_child_and_after_the_notice() {
+        let s = src();
+        for f in ["fn fixed_seat_respawn_fresh(", "fn harmonia_respawn_fresh("] {
+            let b = body(&s, f);
+            let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("{f}: no {n}"));
+            assert!(at("retire_on_spawn(") < at("app.emit(\"pane-respawning\""), "{f}: told before the move is decided (the D727 notice would be held under the divider)");
+            assert!(at("app.emit(\"pane-respawning\"") < at("spawn_claude_pane("), "{f}: told only once the new child could already write");
+            assert!(at("Err(e) =>") < at("\"reopen_failed\""), "{f}: a failed spawn leaves the pane held");
+        }
+        let b = body(&s, "fn fixed_seat_respawn_fresh(");
+        assert!(b.find("app.emit(\"pty-output\", PtyChunk {").unwrap() < b.find("app.emit(\"pane-respawning\"").unwrap(), "the notice is held below the divider");
     }
 }
 
