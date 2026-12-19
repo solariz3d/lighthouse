@@ -1,0 +1,42 @@
+{
+ "lap": "D738",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "86dabb251067d20f752b36748849fbc60ee62e03"
+ },
+ "nodes": [
+  {"id": "floor", "pane": "C", "packet": "exo_memory/loop/packet_d738_step2_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d738-floor-C_2026-12-19.md",
+   "allow": ["consonance/src-tauri/src/main.rs", "consonance/src-tauri/src/headlap_shapes.json"], "tests": []},
+  {"id": "fresh", "pane": "C", "packet": "exo_memory/loop/packet_d738_step2_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d738-fresh-C_2026-12-19.md",
+   "allow": ["consonance/src-tauri/src/main.rs", "consonance/src-tauri/src/headlap_shapes.json", "consonance/src-tauri/src/retire.rs", "consonance/ui/term.js"], "tests": []},
+  {"id": "fresh-review", "pane": "E", "packet": "exo_memory/loop/packet_d738_step2_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d738-fresh-review-E_2026-12-19.md", "allow": [], "tests": []},
+  {"id": "trim2", "pane": "A", "packet": "exo_memory/loop/packet_d738_step2_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d738-trim2-A_2026-12-19.md",
+   "allow": ["consonance/hooks/log-trim.js", "consonance/hooks/log-trim.test.js", "dev/shell/install.ps1", "consonance/hooks/README.md"],
+   "tests": ["consonance/hooks/log-trim.test.js"]},
+  {"id": "trim2-review", "pane": "B", "packet": "exo_memory/loop/packet_d738_step2_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d738-trim2-review-B_2026-12-19.md", "allow": [], "tests": []},
+  {"id": "graph2", "pane": "O", "packet": "exo_memory/loop/packet_d738_step2_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d738-graph2-O_2026-12-19.md",
+   "allow": ["consonance/src-tauri/src/mcp.rs", "consonance/src-tauri/src/graph.rs", "consonance/src-tauri/src/graph_gates.rs"], "tests": []},
+  {"id": "graph2-review", "pane": "P", "packet": "exo_memory/loop/packet_d738_step2_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d738-graph2-review-P_2026-12-19.md", "allow": [], "tests": []},
+  {"id": "ui", "pane": "P", "packet": "exo_memory/loop/packet_d738_step2_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d738-ui-P_2026-12-19.md",
+   "allow": ["consonance/ui/app.css", "consonance/ui/close-small.js"],
+   "tests": ["consonance/tools/close-small.test.js"]},
+  {"id": "tools", "pane": "E", "packet": "exo_memory/loop/packet_d738_step2_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d738-tools-E_2026-12-19.md",
+   "allow": ["consonance/tools/heavy-run.js", "consonance/tools/heavy-run.test.js", "consonance/hooks/sessionstart-pinned.js", "consonance/hooks/sessionstart-pinned.test.js"],
+   "tests": ["consonance/tools/heavy-run.test.js", "consonance/hooks/sessionstart-pinned.test.js"]}
+ ],
+ "edges": [
+  {"from": "floor", "to": "fresh", "gates": ["lap", "digest", "private", "map", "scope"]},
+  {"from": "fresh", "to": "fresh-review", "gates": ["lap", "digest", "private", "map", "scope"]},
+  {"from": "trim2", "to": "trim2-review", "gates": ["lap", "digest", "private", "map", "scope", "tests"]},
+  {"from": "graph2", "to": "graph2-review", "gates": ["lap", "digest", "private", "map", "scope"]}
+ ],
+ "land_gates": ["lap", "digest", "private", "map", "scope"]
+}
