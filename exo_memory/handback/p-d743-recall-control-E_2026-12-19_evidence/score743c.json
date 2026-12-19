@@ -1,0 +1,291 @@
+[
+ {
+  "id": "P1",
+  "verdict": {
+   "n": 3,
+   "rank": 1,
+   "result": "HIT"
+  },
+  "picks": [
+   "librarian/2026-12-16.laptop.md:112-115",
+   "librarian/2026-12-14.laptop.md:117-120",
+   "librarian/core.md:5-8"
+  ],
+  "reason": "3 passage(s)",
+  "n_files": 5457,
+  "n_pool": 72,
+  "reader": {
+   "model": "claude-haiku-5-5",
+   "status": "ok",
+   "ms": 3074,
+   "n_pool": 72,
+   "n_pool_a": 48,
+   "n_pool_b": 24,
+   "n_terms_b": 20,
+   "k": 3,
+   "named": 3,
+   "dropped": 0,
+   "answer": [
+    "[exo_memory/librarian/2026-12-16.laptop.md:112]",
+    "[exo_memory/librarian/2026-12-14.laptop.md:117]",
+    "[exo_memory/librarian/core.md:5]"
+   ],
+   "tokens": {
+    "in": 2,
+    "out": 377,
+    "cache_read": 0,
+    "cache_create": 17092
+   },
+   "cost_usd": 0.0036071000000000002
+  }
+ },
+ {
+  "id": "P2",
+  "verdict": {
+   "n": 3,
+   "rank": "-",
+   "result": "MISS"
+  },
+  "picks": [
+   "third_place/QUANTIZE_the_room_2026-09-21.md:4-7",
+   "librarian/2026-11-21.laptop.md:384-387",
+   "loop/packet_l384_pane_scroll_2026-12-16.md:13-15"
+  ],
+  "reason": "3 passage(s)",
+  "n_files": 5458,
+  "n_pool": 72,
+  "reader": {
+   "model": "claude-haiku-5-5",
+   "status": "ok",
+   "ms": 4205,
+   "n_pool": 72,
+   "n_pool_a": 48,
+   "n_pool_b": 24,
+   "n_terms_b": 18,
+   "k": 3,
+   "named": 3,
+   "dropped": 0,
+   "answer": [
+    "[exo_memory/third_place/QUANTIZE_the_room_2026-09-21.md:4]",
+    "[exo_memory/librarian/2026-11-21.laptop.md:384]",
+    "[exo_memory/loop/packet_l384_pane_scroll_2026-12-16.md:13]"
+   ],
+   "tokens": {
+    "in": 2,
+    "out": 682,
+    "cache_read": 0,
+    "cache_create": 15825
+   },
+   "cost_usd": 0.0035061999999999997
+  }
+ },
+ {
+  "id": "P3",
+  "verdict": {
+   "n": 3,
+   "rank": "-",
+   "result": "MISS"
+  },
+  "picks": [
+   "librarian/2026-11-04.md:79-81",
+   "loop/handoff_how_handoffs_work_2026-11-04.md:6-9",
+   "librarian/2026-12-16.laptop.md:16-19"
+  ],
+  "reason": "3 passage(s)",
+  "n_files": 5458,
+  "n_pool": 72,
+  "reader": {
+   "model": "claude-haiku-5-5",
+   "status": "ok",
+   "ms": 4266,
+   "n_pool": 72,
+   "n_pool_a": 48,
+   "n_pool_b": 24,
+   "n_terms_b": 22,
+   "k": 3,
+   "named": 3,
+   "dropped": 0,
+   "answer": [
+    "[exo_memory/librarian/2026-11-04.md:79]",
+    "[exo_memory/loop/handoff_how_handoffs_work_2026-11-04.md:6]",
+    "[exo_memory/librarian/2026-12-16.laptop.md:16]"
+   ],
+   "tokens": {
+    "in": 2,
+    "out": 556,
+    "cache_read": 0,
+    "cache_create": 16933
+   },
+   "cost_usd": 0.0036648
+  }
+ },
+ {
+  "id": "P4",
+  "verdict": {
+   "n": 1,
+   "rank": "-",
+   "result": "MISS"
+  },
+  "picks": [
+   "handback/p-l387-tips-O_2026-12-16.md:55-58"
+  ],
+  "reason": "1 passage(s)",
+  "n_files": 5458,
+  "n_pool": 72,
+  "reader": {
+   "model": "claude-haiku-5-5",
+   "status": "ok",
+   "ms": 4962,
+   "n_pool": 72,
+   "n_pool_a": 48,
+   "n_pool_b": 24,
+   "n_terms_b": 18,
+   "k": 3,
+   "named": 1,
+   "dropped": 0,
+   "answer": [
+    "exo_memory/handback/p-l387-tips-O_2026-12-16.md:55"
+   ],
+   "tokens": {
+    "in": 2,
+    "out": 735,
+    "cache_read": 0,
+    "cache_create": 16317
+   },
+   "cost_usd": 0.0036311000000000004
+  }
+ },
+ {
+  "id": "Q1",
+  "verdict": {
+   "n": 3,
+   "rank": "-",
+   "result": "FAIL (3 passages)"
+  },
+  "picks": [
+   "pinned/main.md:37-40",
+   "librarian/2026-12-16.laptop.md:25-28",
+   "loop/handoff_lighthouse_2026-12-16-L.md:4-7"
+  ],
+  "reason": "3 passage(s)",
+  "n_files": 5457,
+  "n_pool": 72,
+  "reader": {
+   "model": "claude-haiku-5-5",
+   "status": "ok",
+   "ms": 1852,
+   "n_pool": 72,
+   "n_pool_a": 48,
+   "n_pool_b": 24,
+   "n_terms_b": 24,
+   "k": 3,
+   "named": 3,
+   "dropped": 0,
+   "answer": [
+    "[exo_memory/pinned/main.md:37]",
+    "[exo_memory/librarian/2026-12-16.laptop.md:25]",
+    "[exo_memory/loop/handoff_lighthouse_2026-12-16-L.md:4]"
+   ],
+   "tokens": {
+    "in": 2,
+    "out": 80,
+    "cache_read": 0,
+    "cache_create": 17747
+   },
+   "cost_usd": 0.0035896
+  }
+ },
+ {
+  "id": "Q2",
+  "verdict": {
+   "n": 3,
+   "rank": "-",
+   "result": "FAIL (3 passages)"
+  },
+  "picks": [
+   "librarian/2026-11-26.laptop.md:16-19",
+   "librarian/2026-09-20.md:8-10",
+   "librarian/2026-08-31.md:892-894"
+  ],
+  "reason": "3 passage(s)",
+  "n_files": 5457,
+  "n_pool": 72,
+  "reader": {
+   "model": "claude-haiku-5-5",
+   "status": "ok",
+   "ms": 6169,
+   "n_pool": 72,
+   "n_pool_a": 48,
+   "n_pool_b": 24,
+   "n_terms_b": 16,
+   "k": 3,
+   "named": 3,
+   "dropped": 0,
+   "answer": [
+    "[exo_memory/librarian/2026-11-26.laptop.md:16]",
+    "[exo_memory/librarian/2026-09-20.md:8]",
+    "[exo_memory/librarian/2026-08-31.md:892]"
+   ],
+   "tokens": {
+    "in": 2,
+    "out": 1089,
+    "cache_read": 0,
+    "cache_create": 17691
+   },
+   "cost_usd": 0.0040829
+  }
+ },
+ {
+  "id": "Q3",
+  "verdict": {
+   "n": 3,
+   "rank": "-",
+   "result": "FAIL (3 passages)"
+  },
+  "picks": [
+   "librarian/2026-12-06.laptop.md:125-128",
+   "handback/p-l300-sync-P_2026-12-06.md:13-16",
+   "loop/handoff_lighthouse_2026-12-16-L.md:31-31"
+  ],
+  "reason": "3 passage(s)",
+  "n_files": 5457,
+  "n_pool": 72,
+  "reader": {
+   "model": "claude-haiku-5-5",
+   "status": "ok",
+   "ms": 2233,
+   "n_pool": 72,
+   "n_pool_a": 48,
+   "n_pool_b": 24,
+   "n_terms_b": 25,
+   "k": 3,
+   "named": 3,
+   "dropped": 0,
+   "answer": [
+    "[exo_memory/librarian/2026-12-06.laptop.md:125]",
+    "[exo_memory/handback/p-l300-sync-P_2026-12-06.md:13]",
+    "[exo_memory/loop/handoff_lighthouse_2026-12-16-L.md:31]"
+   ],
+   "tokens": {
+    "in": 2,
+    "out": 94,
+    "cache_read": 0,
+    "cache_create": 16413
+   },
+   "cost_usd": 0.0033298
+  }
+ },
+ {
+  "id": "Q4",
+  "verdict": {
+   "n": 0,
+   "rank": "-",
+   "result": "pass"
+  },
+  "picks": [],
+  "reason": "fewer than 2 content words",
+  "n_files": 0,
+  "n_pool": 0,
+  "reader": null
+ }
+]
