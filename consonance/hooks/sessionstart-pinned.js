@@ -8,7 +8,8 @@
  * hook on SessionStart with source `compact` or `resume`.
  * THE FIXED SEATS (FIXED_SEATS: the chair `main`, the `librarian`, `harmonia`) are also served at a `startup`, and under FIXED_CAP, not CAP: they
  * are retired and woken fresh mid-lap, and their intake does not carry what they held mid-lap, so a fresh start without the carry wipes it.
- * A BUILDER (a sibling-<id> folder, the app's is_builder_dir_name) is served at a `startup` too, under CAP, and its file is named by its LETTER,
+ * A BUILDER (a sibling-<id> folder, the app's is_builder_dir_name) is served at a `startup` too, under BUILDER_CAP (D738: 4,000 B, the size
+ * every builder is told to keep its carry under; at CAP a carry came back cut at half), and its file is named by its LETTER,
  * never its folder: exo_memory/pinned/<letter>.md. The folder is where a pane lives; the letter is who it is, and the room keeps
  * its other per-letter pages by letter too. The letter is <data>/letters.json (the app's pane id -> letter record, written once when a pane is born) looked up by the
  * pane id the app sets in CONSONANCE_PANE, and only when the payload's session_id is that same id: a session that is not the pane's own (one
@@ -17,7 +18,7 @@
  *
  *   [pinned] exo_memory/pinned/<seat>.md, this seat's own carry, word for word (<n> bytes):
  *   <the file's bytes, unchanged>
- *   [pinned] cut: the file is <n> bytes and the cap is <2000, or 9500 for a fixed seat>; the first <m> are above. Open exo_memory/pinned/<seat>.md for the rest.   (only when cut)
+ *   [pinned] cut: the file is <n> bytes and the cap is <2000, 4000 for a builder, or 9500 for a fixed seat>; the first <m> are above. Open exo_memory/pinned/<seat>.md for the rest.   (only when cut)
  *
  * THE SEAT is the pane's own folder name when that folder sits directly under the instances folder (the app's rule, as sessionstart-body.js's
  * isFreshCwd reads it): librarian, main, third-place, sibling-<id>. Any other cwd (the repo, exo_memory/librarian, a worktree) is no seat and gets
@@ -56,6 +57,7 @@ const FIXED_SEATS = ['main', 'librarian', 'harmonia'];   // the chair, the libra
 // left for its header and cut line, so a long carry is served cut and never swapped whole for the preview. A byte is at most one character.
 const HOOK_CAP = 10000;                                  // characters, per hook string
 const FIXED_CAP = HOOK_CAP - 500;                        // bytes, a fixed seat's cap: 500 left for the header and the cut line
+const BUILDER_CAP = 4000;                                // bytes, a builder's cap (D738): its carry is to stay under 4,000 B
 const FIXED_SOURCES = [...SOURCES, 'startup'];           // a fixed seat and a builder are served at a startup too
 const WATCHDOG_MS = 6000;
 const SEAT_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
@@ -140,7 +142,7 @@ function main() {
   if (!FIXED_SOURCES.includes(source)) return;   // no source, or one never served: not worth a row per start
   const skip = process.env.CLAUDE_OVERSEER_RUN ? 'overseer run' : null;
   const seat = seatOf(payload.cwd);
-  const fixed = isFixed(seat), builder = !fixed && isBuilder(seat), cap = fixed ? FIXED_CAP : CAP;
+  const fixed = isFixed(seat), builder = !fixed && isBuilder(seat), cap = fixed ? FIXED_CAP : builder ? BUILDER_CAP : CAP;
   if (!SOURCES.includes(source) && !fixed && !builder) return;   // a startup of any other seat: not served, and not worth a row per start
   if (skip || !seat || seat.startsWith('fresh-')) return ledger({ event: 'skipped', source, reason: skip || (seat ? 'fresh pane' : 'no seat') });
   const repo = roomRepo();
@@ -163,6 +165,6 @@ function main() {
   ledger({ event: 'emitted', source, seat, bytes: head.size, shown, cut });
 }
 
-module.exports = { seatOf, isFixed, isBuilder, letterOf, LETTER, render, readHead, roomRepo, CAP, SOURCES, FIXED_SEATS, FIXED_CAP, FIXED_SOURCES, HOOK_CAP };
+module.exports = { seatOf, isFixed, isBuilder, letterOf, LETTER, render, readHead, roomRepo, CAP, BUILDER_CAP, SOURCES, FIXED_SEATS, FIXED_CAP, FIXED_SOURCES, HOOK_CAP };
 
 if (require.main === module) { try { main(); } catch (_) { process.exit(0); } }

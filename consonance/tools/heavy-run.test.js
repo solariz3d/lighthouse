@@ -1544,6 +1544,16 @@ test('RUN A SCRIPT: the usage line names the Git Bash limit it cannot remove', (
   assert.match(r.stderr, /begins with a slash/);
 });
 
+// D738 batch item 7: a program that cannot start was reported to exit 0. Measured at this base it exits 2; the 0 was a shell pipe's status
+// (`| tail` gives tail's). This row keeps a failed start from ever reading as a done build.
+test('A PROGRAM THAT CANNOT START: --run exits non-zero (2), names the program, and leaves no lock behind', () => {
+  const d = tmp();
+  const r = spawnSync(process.execPath, [HELPER, '--run', '--cmd', 'a missing program', '--', 'no-such-program-d738-e'], { cwd: tmp(), env: cleanEnv({ CONSONANCE_DATA: d }), encoding: 'utf8', windowsHide: true, timeout: 60000 });
+  assert.strictEqual(r.status, 2, `a failed start is a failure\n${r.stdout}${r.stderr}`);
+  assert.match(r.stderr, /could not start no-such-program-d738-e/);
+  assert.deepStrictEqual(fs.readdirSync(d).filter((n) => /^heavy-run.*\.lock$/.test(n)), [], 'the hold (its lock or slot file) is released');
+});
+
 // D675 lock lap, part 3: A PAUSE HELD AS THE EXCLUSIVE HOLD. On 11-14 at 13:22 the chair paused the panes by message; one sat queued
 // across a compaction and a build ran at 13:27 while he played, after asking the lock. A pause written as the hold stops that run there.
 const cliIn = (d, args, extra = {}) => spawnSync(process.execPath, [HELPER, ...args], { cwd: d, env: cleanEnv({ CONSONANCE_DATA: d, ...extra }), encoding: 'utf8', windowsHide: true, timeout: 60000 });   // cwd on the scratch drive (D677)
