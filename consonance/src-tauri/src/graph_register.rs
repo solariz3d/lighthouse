@@ -23,7 +23,7 @@ use std::path::Path;
 
 /// The fixed list of edge gates (C's amendment (c)). `graph_gates::run_gate` dispatches on exactly these; a name outside it is refused
 /// here at registration and answered "no such gate" there.
-pub const GATES: [&str; 6] = ["digest", "map", "lap", "private", "scope", "tests"];
+pub const GATES: [&str; 7] = ["digest", "map", "lap", "private", "scope", "tests", "verdict"];
 
 /// The registry, one JSON row per registration, under the data dir. The newest row for a lap is the one in force.
 pub const REGISTRY: &str = "graph-registry.jsonl";
@@ -459,6 +459,16 @@ mod graph_register_tests {
         let mut v = good();
         v["edges"][0]["gates"] = serde_json::json!(GATES);
         assert_eq!(validate(&v).unwrap().edges[0].gates.len(), GATES.len());
+    }
+
+    #[test]
+    fn verdict_is_a_gate_an_edge_and_the_land_gates_may_name() {
+        let mut v = good();
+        v["edges"][0]["gates"] = serde_json::json!(["digest", "verdict"]);
+        v["land_gates"] = serde_json::json!(["scope", "verdict"]);
+        let g = validate(&v).expect("a graph naming the verdict gate is refused");
+        assert_eq!(g.edges[0].gates, vec!["digest", "verdict"]);
+        assert_eq!(g.land_gates, vec!["scope", "verdict"]);
     }
 
     #[test]
