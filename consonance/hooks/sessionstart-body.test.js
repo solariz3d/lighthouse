@@ -446,3 +446,114 @@ test('D730 the librarian (letter M) gets its map line above [room], and the whol
   assert.ok(ctx.length <= 10000, `the whole start stays under the cap: ${ctx.length}`);
   assert.match(restoreOf(w.out).label, /\bheld\b/, 'the restore gave way to the map line, not the cap');
 });
+
+// ── D736 wake: the chair's next-pass pointer (packet loop/packet_d736_pass_loop_2026-12-19.md, "wake") ──
+// After a lap is filed the fresh chair's wake names the newest scan file when it says TIGHTEN and no lap on this machine is open SINCE it (a row
+// at or below the scanned lap's row in LAP.md). The 12-19 case: D735 filed and scanned TIGHTEN, D733 parked open ABOVE it since 12-16; handoff-
+// check's check 7 read "a lap is open" there and said OK, and the chair's wake carried no pointer at all. The same reader answers main.rs's visit
+// (--next-pass-json), so the wake and the visit cannot disagree.
+const LAP_HEAD = '| id | machine | chunk | opened | status | sha |\n|---|---|---|---|---|---|\n';
+const SCAN_TIGHTEN = '# Scan D735: pass 1\n\nVERDICT: TIGHTEN\n\n## His inquiry\nx\n\n## The tighter vector for pass 2 of the pass loop\n- one\n';
+/** A room repo for the chair: `files` committed at HEAD = origin/main, LAP.md written from `laps` (rows; `{sha}` is replaced by HEAD's sha, so a
+ *  landed row is on origin/main), and the real lap-open.js the hook requires from the room. */
+function passRoom({ files = {}, laps = [], machine = 'D', name = 'main' } = {}) {
+  const repo = repoAt({ commitAt: '2026-11-11T18:00:00-06:00', syncedAt: '2026-11-11T23:32:51-06:00' });
+  const tools = path.join(repo.dir, 'consonance', 'tools'); fs.mkdirSync(tools, { recursive: true });
+  fs.copyFileSync(path.join(REPO, 'consonance', 'tools', 'lap-open.js'), path.join(tools, 'lap-open.js'));
+  for (const [rel, text] of Object.entries(files)) { const f = path.join(repo.dir, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); }
+  const who = { GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t' };
+  git(repo.dir, ['add', '-A']); git(repo.dir, ['commit', '-q', '-m', 'room'], who);
+  const sha = git(repo.dir, ['rev-parse', 'HEAD']);
+  git(repo.dir, ['update-ref', 'refs/remotes/origin/main', sha], who);
+  fs.mkdirSync(path.join(repo.dir, 'exo_memory', 'loop'), { recursive: true });
+  fs.writeFileSync(path.join(repo.dir, 'exo_memory', 'loop', 'LAP.md'), LAP_HEAD + laps.map((r) => r.replace('{sha}', sha.slice(0, 9))).join('\n') + '\n');
+  const inst = tmp('body-instances-'), cwd = path.join(inst, name); fs.mkdirSync(cwd, { recursive: true });
+  return { repo, home: homeFor(repo.dir, { instances: inst, machine }), cwd, data: tmp('body-data-') };
+}
+const passWake = (s) => wake({ repo: s.repo, home: s.home, cwd: s.cwd, data: s.data, payload: { session_id: 'chair-sess' } });
+const nextPassOf = (w) => ctxOf(w).filter((l) => l.startsWith('[next pass]'));
+const passJson = (s) => {
+  const r = spawnSync(process.execPath, [HOOK, '--next-pass-json'], { encoding: 'utf8', env: CLEAN({ USERPROFILE: s.home, HOME: s.home, CONSONANCE_DATA: s.data }), windowsHide: true, timeout: 30000 });
+  assert.strictEqual(r.status, 0, r.stderr);
+  return JSON.parse(r.stdout);
+};
+const PARKED = '| D733 | D | the parked lap | 2026-12-16 15:3x D | open | - |';
+const FILED = '| D735 | D | pass 1 | 2026-12-19 00:1x D | landed {sha} (scan TIGHTEN) | {sha} |';
+
+test('D736 (RED FIRST) the 12-19 case: scan TIGHTEN, its lap filed, an older lap parked open above it: the chair\'s wake names the scan, the verdict and the vector\'s line', () => {
+  const s = passRoom({ files: { 'exo_memory/loop/scan_D735_2026-12-19.md': SCAN_TIGHTEN }, laps: [PARKED, FILED] });
+  const w = passWake(s);
+  assert.strictEqual(w.status, 0, w.err);
+  const np = nextPassOf(w);
+  assert.strictEqual(np.length, 1, ctxOf(w).join('\n'));
+  for (const must of ['OWED', 'exo_memory/loop/scan_D735_2026-12-19.md', 'VERDICT: TIGHTEN', 'line 8', '"The tighter vector for pass 2 of the pass loop"', 'since D735'])
+    assert.ok(np[0].includes(must), `the line has "${must}": ${np[0]}`);
+  const j = passJson(s);
+  assert.deepStrictEqual([j.state, j.scan, j.verdict, j.line, j.heading, j.lap, j.machine],
+    ['owed', 'exo_memory/loop/scan_D735_2026-12-19.md', 'TIGHTEN', 8, 'The tighter vector for pass 2 of the pass loop', 'D735', 'D']);
+});
+
+test('D736 a scan that says MATCH gives the chair no pointer, and the visit reader says none', () => {
+  const s = passRoom({ files: { 'exo_memory/loop/scan_D735_2026-12-19.md': '# Scan\n\nVERDICT: MATCH\n' }, laps: [PARKED, FILED] });
+  assert.deepStrictEqual(nextPassOf(passWake(s)), []);
+  assert.strictEqual(passJson(s).state, 'none');
+});
+
+test('D736 a lap open since the scan (a row below the scanned lap\'s) gives the chair no pointer, and the visit reader says none', () => {
+  const s = passRoom({ files: { 'exo_memory/loop/scan_D735_2026-12-19.md': SCAN_TIGHTEN }, laps: [PARKED, FILED, '| D736 | D | pass 2 | 2026-12-19 02:5x D | open | - |'] });
+  assert.deepStrictEqual(nextPassOf(passWake(s)), []);
+  const j = passJson(s);
+  assert.strictEqual(j.state, 'none');
+  assert.match(j.why, /D736/);
+});
+
+test('D736 the scanned lap landed but not yet on origin/main reads open, so no pointer yet', () => {
+  const s = passRoom({ files: { 'exo_memory/loop/scan_D735_2026-12-19.md': SCAN_TIGHTEN }, laps: [PARKED, '| D735 | D | pass 1 | x | landed 1234567 | 1234567 |'] });
+  assert.deepStrictEqual(nextPassOf(passWake(s)), []);
+  assert.strictEqual(passJson(s).state, 'none');
+});
+
+test('D736 the newest scan is this machine\'s: a later scan of an L lap does not hide D\'s owed pass', () => {
+  const s = passRoom({ files: { 'exo_memory/loop/scan_D735_2026-12-19.md': SCAN_TIGHTEN, 'exo_memory/loop/scan_L390_2026-12-20.md': '# s\n\nVERDICT: MATCH\n' },
+    laps: [PARKED, FILED, '| L390 | L | l lap | x | landed {sha} | {sha} |'] });
+  const j = passJson(s);
+  assert.deepStrictEqual([j.state, j.scan], ['owed', 'exo_memory/loop/scan_D735_2026-12-19.md']);
+});
+
+test('D736 the librarian\'s wake is unchanged: no next-pass line, with the same owed scan in the room', () => {
+  const s = passRoom({ files: { 'exo_memory/loop/scan_D735_2026-12-19.md': SCAN_TIGHTEN }, laps: [PARKED, FILED], name: 'librarian' });
+  const ctx = ctxOf(passWake(s));
+  assert.deepStrictEqual(ctx.filter((l) => l.startsWith('[next pass]')), []);
+  assert.ok(ctx.some((l) => l.startsWith('[room]')), 'the librarian\'s own clause is still there');
+});
+
+test('D736 a builder seat\'s wake carries no next-pass line', () => {
+  const s = passRoom({ files: { 'exo_memory/loop/scan_D735_2026-12-19.md': SCAN_TIGHTEN }, laps: [PARKED, FILED], name: 'sibling-1234' });
+  assert.deepStrictEqual(nextPassOf(passWake(s)), []);
+});
+
+test('D736 no scan file is loud on the chair\'s wake, never silent, and the visit reader says not read', () => {
+  const s = passRoom({ laps: [PARKED, FILED] });
+  const np = nextPassOf(passWake(s));
+  assert.strictEqual(np.length, 1);
+  assert.match(np[0], /^\[next pass\] not read: no scan file .*exo_memory\/loop\//);
+  assert.strictEqual(passJson(s).state, 'not-read');
+});
+
+test('D736 a malformed scan (line 3, or TIGHTEN with no vector heading) is loud, and the visit reader says not read', () => {
+  for (const [text, why] of [['# s\nVERDICT: TIGHTEN\n\n', /line 3/], ['# s\n\nVERDICT: TIGHTEN\n\n## Something else\n', /tighter vector/]]) {
+    const s = passRoom({ files: { 'exo_memory/loop/scan_D735_2026-12-19.md': text }, laps: [PARKED, FILED] });
+    const np = nextPassOf(passWake(s));
+    assert.strictEqual(np.length, 1);
+    assert.match(np[0], /^\[next pass\] not read: /);
+    assert.match(np[0], why);
+    assert.strictEqual(passJson(s).state, 'not-read');
+  }
+});
+
+test('D736 a scan whose lap is not in LAP.md is loud, not guessed', () => {
+  const s = passRoom({ files: { 'exo_memory/loop/scan_D735_2026-12-19.md': SCAN_TIGHTEN }, laps: [PARKED] });
+  const np = nextPassOf(passWake(s));
+  assert.strictEqual(np.length, 1);
+  assert.match(np[0], /^\[next pass\] not read: .*D735.*LAP\.md/);
+});
