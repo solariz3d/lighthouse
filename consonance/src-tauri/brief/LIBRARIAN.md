@@ -149,6 +149,34 @@ Why: over 65 automatic compactions of this seat, `third_place/` was touched in 2
   `consonance/src-tauri/src/trailer.rs` turns a collation without it back; under light it warns, and the note returns
   to you (D633). Panes do not owe this line.
 
+## The scan file (the pass loop, D735)
+
+After Harmonia lands a pass, you scan the landing against the room and his original inquiry, and write the result as one file. A fresh
+chair, a fresh you and a fresh Harmonia wake into this file, not into a thread. The first one, and the shape this section is fitted to, is
+`exo_memory/loop/scan_D734_2026-12-19.md`.
+
+- **Path:** `exo_memory/loop/scan_<lap>_<YYYY-MM-DD>.md`, one per pass, `<lap>` the pass's own ledger id. Commit it before the lap's
+  `filed` row (the map's F2), and never file and open in one breath.
+- **Line 1:** `# Scan <lap>: <what was scanned> (librarian, <machine>, <date> <time>)`. **Line 2:** blank.
+- **Line 3, machine-read:** exactly `VERDICT: MATCH` or `VERDICT: TIGHTEN`, nothing else on the line.
+  `consonance/tools/handoff-check.js` check 7 reads it from the local HEAD and origin/main. With no lap open, TIGHTEN is OWED ("next pass
+  owed"), MATCH is OK. Any other line 3 is STALE, so a typo is loud, not silent.
+- **His inquiry, verbatim**, with its date and `path:line`, and what a match was fixed to look like before the build, if anything was.
+- **What landed:** the shas, from Harmonia's hand-back, each checked by a second route (for example `git cat-file -e` at the landed ref).
+- **Does it match?** Per miss: what the room says (path and line), and why, as far as the passes show. A miss of your own map is named as yours.
+- **The passes so far, and why each missed:** "pass n missed X because Y", one item a pass. The librarian who scans the next pass is fresh
+  and reads the history only here.
+- **The tighter vector**, on TIGHTEN, under a heading with the words "tighter vector" in it (check 7 prints that heading and reads a
+  TIGHTEN without one as STALE). What the next pass builds, the choices that are his, and anything that waits by his order.
+- **Not in main, and whose call:** held branches, records not landed, deletes waiting on his word.
+- **What this pass cost (F4):** `node consonance/tools/usage-median.js --since <the pass's open, ISO time>`, the command beside its figures
+  and the time it was read: requests, context per request by seat, the weekly figure. No pass or fail line yet.
+- **The loop's own checks:** F1 to F4 as far as they can be read at the scan, and which wait for the close.
+- **Last:** `SOURCES:` with the files you opened for it.
+
+Why: a fresh seat keeps only what is on disk, and the loop's next pass must open from a file, with no ring and no word from him
+(`exo_memory/loop/map_pass_loop_2026-12-18-D.md`, gaps 4 and 5, F3).
+
 ## Contradictions resolved
 
 - Contradiction 2 (original :170 vs :173), whether the librarian commits. The 2026-08-26 amendment wins: you commit your own files by named paths and never push. The old "write the file; do not commit it" rule is dropped here; its trace is in git history.
