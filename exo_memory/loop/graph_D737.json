@@ -1,0 +1,31 @@
+{
+ "lap": "D737",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "f3464cffdeb4abaf91055e381363dafedfcc9acd"
+ },
+ "nodes": [
+  {"id": "trimlog", "pane": "A", "packet": "exo_memory/loop/packet_d737_pass_loop_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d737-trimlog-A_2026-12-19.md",
+   "allow": ["consonance/hooks/log-trim.js", "consonance/hooks/log-trim.test.js", "dev/shell/install.ps1", "consonance/hooks/README.md"],
+   "tests": ["consonance/hooks/log-trim.test.js"]},
+  {"id": "trimlog-review", "pane": "B", "packet": "exo_memory/loop/packet_d737_pass_loop_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d737-trimlog-review-B_2026-12-19.md", "allow": [], "tests": []},
+  {"id": "skills", "pane": "E", "packet": "exo_memory/loop/packet_d737_pass_loop_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d737-skills-E_2026-12-19.md", "allow": [], "tests": []},
+  {"id": "libfloor", "pane": "C", "packet": "exo_memory/loop/packet_d737_pass_loop_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d737-libfloor-C_2026-12-19.md",
+   "allow": ["consonance/src-tauri/src/main.rs"], "tests": []},
+  {"id": "libwake", "pane": "O", "packet": "exo_memory/loop/packet_d737_pass_loop_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d737-libwake-O_2026-12-19.md",
+   "allow": ["dev/shell/hooks/session-start.js", "dev/shell/hooks/session-start-light.test.js", "consonance/tools/handoff-check.js", "consonance/tools/handoff-check.test.js"],
+   "tests": ["consonance/tools/handoff-check.test.js", "dev/shell/hooks/session-start-light.test.js"]},
+  {"id": "fixture", "pane": "P", "packet": "exo_memory/loop/packet_d737_pass_loop_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d737-fixture-P_2026-12-19.md",
+   "allow": ["consonance/src-tauri/src/graph.rs", "consonance/src-tauri/src/graph_gates.rs"], "tests": []}
+ ],
+ "edges": [
+  {"from": "trimlog", "to": "trimlog-review", "gates": ["lap", "digest", "private", "map", "scope", "tests"]},
+  {"from": "skills", "to": "libfloor", "gates": ["lap", "digest", "private", "map", "scope"]}
+ ],
+ "land_gates": ["lap", "digest", "private", "map", "scope"]
+}
