@@ -30,10 +30,12 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - The librarian carries: E §3(b), mcp board tests write the LIVE board; E §3(a), throttle order-dependence; A's welded board lines; D's 53 JS reds of 12-14.
 - Worktree cleanup (82 linked): with him via LIB; nothing moves until he says go.
 
-## State, 12-19 00:0x D (D734's detail is in this file's git history)
-- D734 FILED 00:0x (landed 4749c8058, origin de3cad756; scan loop/scan_D734_2026-12-19.md, 6898099dc, TIGHTEN: plain-word recall finds 1 of 4 with the leak gone).
-- NEXT, FRESH: open the pass-loop lap from exo_memory/loop/map_pass_loop_2026-12-18-D.md (9d0c0321d), on its own id (lap-row --open, --map, --opened, retake, LAP.md row, packet, graph). His 23:5x: "fuck it lets make it the new way first before any other real work". One pass = one lap id, runs to Harmonia with no replan mid-pass, the librarian scans, the lap closes, the chair/librarian/Harmonia go fresh, a fresh chair opens the next pass from the scan. Its first piece: repair A's held verdict gate (branch d734-verdict-A 704dfad32; P's stale-room-copy finding, handback/p-d734-review-P_2026-12-18.md; graph_gates.rs:135-147 on A's branch). The split is mine.
-- MY RULING, the first graph's 4 branches (d734-control-E 93f82b415, d734-hook-A b5f095a33, d734-count-B a7b5ef9fb, d734-prereg-C 6f10a498f): records only to main (the four hand-backs + C's recall_registration_2026-12-18.md and B's recall_population), the hook's code stays on its branch (12-16 ruling); branches kept. Put it in the pass-loop lap's first graph as a Harmonia landing item.
+## State, 12-19 00:1x D (D734's detail is in this file's git history)
+- D734 FILED 00:0x (landed 4749c8058; scan loop/scan_D734_2026-12-19.md TIGHTEN).
+- D735 OPEN, the pass loop pass 1 (packet loop/packet_d735_pass_loop_2026-12-19.md, graph_D735 blob 02343110, commit 929ad9398, base 704dfad32). Roots delivered at registration: gate A (verdict repair on P's HOLD), red O (red → Harmonia, D733 piece 1, + gap 8 label), wake C (handoff-check check 7 → newest scan file; scan format in LIBRARIAN.md). gate→P review, red→B review. E idle on purpose. The 4-branch records-only ruling is the packet's Harmonia item 2.
+- The ledger's `dispatched` row was refused (root delivery not audited); board row posted. Holder in lap.jsonl is still chair.
+- A red this pass rings me on today's build: do NOT replan. Forward it to R (Harmonia) once every non-descendant is in, "land greens + the red's record". Then: Harmonia lands → librarian scans (file before filed row) → I file D735 → fresh. Record F4 (usage-median.js --since the open) at the close.
+- Not built, his calls: gap 6 (where broken work lands; 12-16 rule operates) and gap 7 (the three-pass bound, the librarian's proposal).
 - Held behind the pass loop, his order: recall pass 3 (meaning-based routes, his choice), D733 (5b minus piece 5), the two merges, lap 6's owed checks. E's C:/consonance-scratch/e-d734/replay/ delete is his word.
 - Any packet that makes a model call names the model: the global default became fable on 12-18.
 - Ledger gaps to carry into the pass loop: lap-row refuses `dispatched` on register_graph root delivery (chair_inject only counts); edge gates read no verdict (the gate being repaired).
