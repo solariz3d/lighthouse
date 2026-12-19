@@ -12,7 +12,7 @@ This is the only seat that pushes. It starts fresh after each landing ring, and 
 
 - `post_board`, `read_board`. Never a `chair_*` verb.
 - You ring `call_librarian` only: once per landing, with the pointer to your hand-back file.
-- The builders' hand-backs come to YOU by the app's ring, once per lap, labelled `[pane:<letter>] [graph:<lap> →Harmonia]` (the last green sink's letter): every lap has a graph, and the app rings when its last sink is green, with every hand-back path in graph order (his flow: lib, orch, builders, you, lib). No builder rings you itself. Land them together and ring the librarian once.
+- The builders' hand-backs come to YOU by the app's ring, once per lap, labelled `[pane:<letter>] [graph:<lap> →Harmonia]` (the letter of the hand-on that completed the pass): every lap has a graph, and the app rings once every node is in that is neither red nor downstream of a red, with every hand-back path in graph order (his flow: lib, orch, builders, you, lib). No builder rings you itself. Land them together and ring the librarian once.
 - An order arrives headed `[chair:MAIN]`. Newest wins. If it supersedes work, stop at the next safe step, never inside a merge, a commit or a push, and write one line beginning `stopped at:`.
 
 ## The landing, in order
@@ -24,6 +24,14 @@ This is the only seat that pushes. It starts fresh after each landing ring, and 
 5. **Push.** Only what passed step 2. Run the credential scan and read its count. `git push` is its own command. Then read this push's row in `<data>/push-gate.jsonl`: it must say `allow`; a push the gate cannot scan is refused as `deny-error` (it fails closed, D677).
 6. **The consumer port,** only when the order asks: the six steps in `BUILDING.md`, "The procedure". Red or unmeasured: stop.
 7. **Leftovers.** `node consonance/tools/leftovers.js`, its output as printed. Remove your worktree, end what you started, and say so.
+
+## A pass with a red in it
+
+A red no longer stops at the chair: the ring brings it with the rest of the pass ("pass is in, with a red at <nodes>") and names each node NOT to land: the reds and every node downstream of one.
+
+- Land the others as usual. From a node not to land, land NO code: only its record (the hand-back, and the gate output under its line) goes to main, branch kept. The same for a hand-back whose own `VERDICT:` is HOLD or RED.
+- Each line names the gates that read it. A gate reads files, not whether the work is good: read each verdict before you merge.
+- Your hand-back names each red node, its branch and sha, and its gate output, for the librarian to map. Ring the librarian once; the app gave your station the baton.
 
 ## The hand-back
 

@@ -10,12 +10,15 @@
 //!      no `with_order_note`: it is not an order), posts the board, writes the `graph-edge` row, and retires the sender once, as a
 //!      delivered hand-back does (`retire_after_ring`, else `cut_at_handback_after_ring`). A node with several in-edges (a JOIN) is
 //!      delivered once, when its LAST in-edge goes green; the state is the ledger's `graph-edge` rows under the registration's digest;
-//!   4. RED, or an edge to nowhere: rings MAIN with the gate output, then writes the `graph-edge` row (ok false) and the
-//!      `handbacks-in` row that moves the baton to the chair (`--by panes`), so MAIN's replan is not refused out of turn (amendment (d));
-//!   5. THE END (L378): every sink joins at Harmonia, the lander. A sink's green writes its `graph-edge` row to harmonia and retires
-//!      it; once every sink is green the app makes ONE ring to Harmonia with every node's hand-back (`land_sink`, through the
-//!      builder's own ring executor) and writes the join marker. Harmonia not awake rings MAIN red with that reason. Harmonia's
-//!      landing then rings the librarian.
+//!   4. RED, or an edge to nowhere (D735, D733 piece 1; was: rings MAIN and hands the chair the baton): the red's text goes to the
+//!      board and its `graph-edge` row (ok false, carrying its record) to the ledger, and the pass goes on without it. No replan in
+//!      the middle of a pass;
+//!   5. THE END (L378, D735): THE PASS joins at Harmonia, the lander. A sink's green writes its `graph-edge` row to harmonia and
+//!      retires it; once every node is in that is neither red nor downstream of a red, the app makes ONE ring to Harmonia with every
+//!      node's hand-back and the gates that read each, naming the red nodes and their descendants NOT to land (`pass_once`, through
+//!      the builder's own ring executor), and writes the join marker; with a red in the pass it writes the baton row to the panes'
+//!      station (Harmonia's), so Harmonia's landing ring is not refused out of turn. Harmonia not awake rings MAIN red with that
+//!      reason and the pass's text, and the baton goes to the chair. Harmonia's landing then rings the librarian, who maps the red.
 //! The pane cannot pick the destination: it names only its own hand-back. The seams are fixed in plan_graph_build_2026-12-14-D.md.
 //!
 //! The gates and the delivery run on their own thread after the reply: the chair actuator is one serial loop and its caller waits
@@ -322,13 +325,15 @@ pub fn join_packet_message(lap: &str, by: &Node, froms: &[&Node], to: &Node, roo
     )
 }
 
-/// What MAIN receives on red: the gate output, whole, under the label to MAIN.
+/// D735 (O), seam (c): the red's own text, the gate output whole, under the label to Harmonia (was: to MAIN, ending "The baton is
+/// the chair's: replan"). It goes on the board at the red; its `why` and gate output ride the red's row into the pass's one ring.
 pub fn red_message(lap: &str, from: &str, letter: &str, handback: &str, why: &str, results: &[GateResult]) -> String {
-    let mut s = format!("{} RED — pane {letter}'s hand-back {handback} was not handed on: {why}.", label(lap, from, "MAIN"));
-    for r in results {
-        s.push_str(&format!("\n  gate {}: {} — {}", r.name, if r.ok { "green" } else { "RED" }, r.out.trim()));
-    }
-    s.push_str("\nThe baton is the chair's: replan (a new registered graph, or a dispatch).");
+    let mut s = format!("{} RED — pane {letter}'s hand-back {handback} was not handed on: {why}.", label(lap, from, END_TO));
+    s.push_str(&gate_lines(results));
+    s.push_str(&format!(
+        "\n{END_TO} lands the pass without this node and every node downstream of it (their record only, branch kept), once the \
+         rest is in; the librarian maps the red."
+    ));
     s
 }
 
@@ -354,20 +359,73 @@ pub fn end_label(lap: &str) -> String {
 }
 
 /// What Harmonia, the lander, receives once every sink is green: every node's hand-back in the graph's order (absolute against the
-/// repository, forward slashes, so a reader finds the name after `handback/`), the graph's base, and a NEXT line.
+/// repository, forward slashes, so a reader finds the name after `handback/`), the gates that read each (D735, gap 8), the graph's
+/// base, and a NEXT line. A pass with no red: `pass_message` with no records.
 pub fn end_message(lap: &str, g: &Graph, root: Option<&Path>, given: &BTreeMap<String, String>) -> String {
-    let mut s = format!(
-        "{} Lap {lap}'s graph is green at every sink ({}): it is yours to land. Every node's hand-back, in the graph's order, where its pane handed it on (one in a worktree is on that pane's branch until you land it):",
-        end_label(lap),
-        sinks(g).join(", ")
-    );
+    pass_message(lap, g, root, given, &BTreeMap::new())
+}
+
+/// D735 (O), gap 8: the gates that read a node's hand-back at its hand_on, from the graph: each out-edge's (`n1→n2: digest, scope`),
+/// or a sink's land gates (`→Harmonia: scope`). Never a bare "green": a gate reads files, not whether the work is good.
+fn gates_named(g: &Graph, id: &str) -> String {
+    let outs: Vec<&Edge> = g.edges.iter().filter(|e| e.from == id).collect();
+    if outs.is_empty() {
+        return format!("→{END_TO}: {}", land_edge(g, id).gates.join(", "));
+    }
+    outs.iter().map(|e| format!("→{}: {}", e.to, e.gates.join(", "))).collect::<Vec<_>>().join("; ")
+}
+
+/// D735 (O): the pass's one ring to Harmonia. All green, it is `end_message` (gap 8: each node's line names the gates that read it).
+/// With a red: which nodes are red and which are downstream of one, each named NOT TO LAND (their record only: the hand-back and the
+/// gate output, branch kept), the red's gate output under its line, and every hand-back in the graph's order.
+pub fn pass_message(lap: &str, g: &Graph, root: Option<&Path>, given: &BTreeMap<String, String>, reds: &BTreeMap<String, RedRecord>) -> String {
+    let red: Vec<String> = g.nodes.iter().filter(|n| reds.contains_key(&n.id)).map(|n| n.id.clone()).collect();
+    let below = downstream(g, &red);
+    let mut given = given.clone();
+    for (id, r) in reds {
+        if let Some(h) = &r.handback {
+            given.entry(id.clone()).or_insert_with(|| h.clone());
+        }
+    }
+    let read = "Each line names the gates that read its hand-back; a gate reads files, not whether the work is good, so read each \
+                hand-back's own verdict.";
+    let mut s = if red.is_empty() {
+        format!(
+            "{} Lap {lap}'s graph passed its gates at every sink ({}): it is yours to land. {read} Every node's hand-back, in the graph's \
+             order, where its pane handed it on (one in a worktree is on that pane's branch until you land it):",
+            end_label(lap),
+            sinks(g).join(", ")
+        )
+    } else {
+        let not: Vec<String> = g.nodes.iter().filter(|n| red.contains(&n.id) || below.contains(&n.id)).map(|n| n.id.clone()).collect();
+        format!(
+            "{} Lap {lap}'s pass is in, with a red at {}: it is yours to land. Land the nodes whose gates passed. From {} land NO code: \
+             their record only (the hand-back and the gate output below), each branch kept. {read} Every node's hand-back, in the \
+             graph's order, where its pane handed it on (one in a worktree is on that pane's branch until you land it):",
+            end_label(lap),
+            red.join(", "),
+            not.join(", ")
+        )
+    };
     for n in &g.nodes {
-        s.push_str(&format!("\n  {} (pane {}): {}", n.id, n.pane.trim().to_ascii_uppercase(), where_back(n, given, root)));
+        let state = match reds.get(&n.id) {
+            Some(r) => format!("RED, not to land: {}{}", r.why, r.out.replace("\n  ", "\n      ")),
+            None if below.contains(&n.id) => "downstream of a red, not to land".to_string(),
+            None => format!("gates passed ({})", gates_named(g, &n.id)),
+        };
+        s.push_str(&format!("\n  {} (pane {}): {} — {state}", n.id, n.pane.trim().to_ascii_uppercase(), where_back(n, &given, root)));
     }
     for (repo, sha) in &g.base {
         s.push_str(&format!("\nBASE: {repo} {sha}"));
     }
-    s.push_str(&format!("\nNEXT: {END_TO} land lap {lap} when every hand-back above is read"));
+    if red.is_empty() {
+        s.push_str(&format!("\nNEXT: {END_TO} land lap {lap} when every hand-back above is read"));
+    } else {
+        s.push_str(&format!(
+            "\nNEXT: {END_TO} land lap {lap}'s passed nodes and the red's record, then ring the librarian (the red is its to map), when \
+             every hand-back above is read"
+        ));
+    }
     s
 }
 
@@ -450,9 +508,16 @@ pub fn edge_row(lap: &str, from: &str, to: Option<&str>, gates: &[String], ok: b
     serde_json::json!({ "lap": lap, "stage": "chain", "chain": "graph-edge", "from": from, "to": to, "gates": gates, "ok": ok, "at": at, "by": "app", "digest": digest })
 }
 
-/// The existing chain row that hands the baton to the chair, written by the app for the panes (`lap-row.js --stage <lap>
-/// handbacks-in --holder chair --by panes`), after its ring to MAIN went out (`gate: rung`).
+/// D735 (O), seam (a): the chain row a pass with a red writes once its ring to Harmonia went out (`gate: rung`): the baton to the
+/// panes' station, Harmonia's (`lap-row.js --stage <lap> handbacks-in --holder panes --by panes`; was `--holder chair`, written at
+/// the red after its ring to MAIN). Harmonia's landing ring (`call_librarian`, station panes) is then not refused out of turn, even
+/// on a lap the chair held through the pass, and Harmonia's own row handing the baton to the librarian is one it rang for.
 pub fn red_baton_row(lap: &str, note: &str, at: u64) -> serde_json::Value {
+    serde_json::json!({ "lap": lap, "stage": "chain", "chain": "handbacks-in", "holder": "panes", "at": at, "to": null, "note": note, "by": "panes", "gate": "rung" })
+}
+
+/// D735 (O): the fallback's row, after the pass's ring went to MAIN because Harmonia refused it: the baton is the chair's.
+pub fn main_baton_row(lap: &str, note: &str, at: u64) -> serde_json::Value {
     serde_json::json!({ "lap": lap, "stage": "chain", "chain": "handbacks-in", "holder": "chair", "at": at, "to": null, "note": note, "by": "panes", "gate": "rung" })
 }
 
@@ -500,6 +565,78 @@ pub fn join_fired(ledger: &str, lap: &str, to: &str, digest: &str) -> bool {
     edge_green(ledger, lap, END_ROW_TO, to, digest)
 }
 
+/// D735 (O), D733 piece 1: what a red left on the ledger, read back by the pass's one ring (made later, maybe by another pane's
+/// hand_on): the path its pane handed on, why it went red, and its gate output.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RedRecord {
+    pub handback: Option<String>,
+    pub why: String,
+    pub out: String,
+}
+
+/// The gate output, one line a gate, as the red ring has always carried it.
+fn gate_lines(results: &[GateResult]) -> String {
+    results.iter().map(|r| format!("\n  gate {}: {} — {}", r.name, if r.ok { "green" } else { "RED" }, r.out.trim())).collect()
+}
+
+/// D735 (O): a red's own `graph-edge` row (ok false), carrying the path its pane handed on and its record (`why`, `out`).
+pub fn red_row(lap: &str, from: &str, edge: Option<&Edge>, why: &str, results: &[GateResult], at: u64, digest: &str, handback: &str) -> serde_json::Value {
+    let gates: Vec<String> = edge.map(|e| e.gates.clone()).unwrap_or_default();
+    let mut row = carrying(edge_row(lap, from, edge.map(|e| e.to.as_str()), &gates, false, at, digest), handback);
+    row["why"] = serde_json::json!(why);
+    row["out"] = serde_json::json!(gate_lines(results));
+    row
+}
+
+/// D735 (O): every red under this registration (lap, digest, ok false, from a node, never the join marker), node id → its record,
+/// the last row winning.
+pub fn red_records(ledger: &str, lap: &str, digest: &str) -> BTreeMap<String, RedRecord> {
+    let mut out = BTreeMap::new();
+    for v in ledger.lines().filter_map(|l| serde_json::from_str::<serde_json::Value>(l).ok()) {
+        let s = |k: &str| v.get(k).and_then(|x| x.as_str());
+        let red = s("chain") == Some("graph-edge") && s("lap") == Some(lap) && s("digest") == Some(digest) && v.get("ok").and_then(|x| x.as_bool()) == Some(false);
+        if let (true, Some(from)) = (red, s("from")) {
+            if from != END_ROW_TO {
+                let rec = RedRecord { handback: s("handback").and_then(carried), why: s("why").unwrap_or("red").to_string(), out: s("out").unwrap_or("").to_string() };
+                out.insert(from.to_string(), rec);
+            }
+        }
+    }
+    out
+}
+
+/// D735 (O): the red nodes, in the graph's order.
+pub fn red_nodes(ledger: &str, lap: &str, g: &Graph, digest: &str) -> Vec<String> {
+    let reds = red_records(ledger, lap, digest);
+    g.nodes.iter().filter(|n| reds.contains_key(&n.id)).map(|n| n.id.clone()).collect()
+}
+
+/// D735 (O): every node reachable along the edges from `of`, less `of` itself, in the graph's order.
+pub fn downstream(g: &Graph, of: &[String]) -> Vec<String> {
+    let mut seen: HashSet<&str> = HashSet::new();
+    let mut todo: Vec<&str> = of.iter().map(String::as_str).collect();
+    while let Some(id) = todo.pop() {
+        for e in g.edges.iter().filter(|e| e.from == id) {
+            if seen.insert(e.to.as_str()) {
+                todo.push(e.to.as_str());
+            }
+        }
+    }
+    g.nodes.iter().filter(|n| seen.contains(n.id.as_str()) && !of.contains(&n.id)).map(|n| n.id.clone()).collect()
+}
+
+/// D735 (O), seam (b): the nodes the pass's ring still waits for: not red, not downstream of a red, and not yet handed on green
+/// (a sink's green is its row to harmonia). Never a partial train: a node still running that no red is upstream of is waited for.
+pub fn pass_left(ledger: &str, lap: &str, g: &Graph, digest: &str) -> Vec<String> {
+    let red = red_nodes(ledger, lap, g, digest);
+    let below = downstream(g, &red);
+    g.nodes
+        .iter()
+        .filter(|n| !red.contains(&n.id) && !below.contains(&n.id) && !already_green(ledger, lap, &n.id, digest))
+        .map(|n| n.id.clone())
+        .collect()
+}
+
 /// What one caller of a join did.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Joined {
@@ -531,8 +668,25 @@ pub(crate) fn join_once(
     own: &serde_json::Value,
     fire: &mut dyn FnMut() -> Result<String, String>,
 ) -> Joined {
-    if let Err(e) = append_row(ledger, own) {
-        return Joined::Failed(format!("this edge's green row was not written: {e}"));
+    once(ledger, lap, digest, to, ins, Some(own), &|text| join_left(text, lap, ins, to, digest), fire)
+}
+
+/// The join's body (D735, O: moved out of `join_once` unchanged, so the pass's ring takes the same lock and order): the caller's
+/// row (when it has one) BEFORE the lock; then under the lock read, marker check, `left`, fire, marker. `joined` goes on the marker.
+fn once(
+    ledger: &Path,
+    lap: &str,
+    digest: &str,
+    to: &str,
+    joined: &[String],
+    own: Option<&serde_json::Value>,
+    left: &dyn Fn(&str) -> Vec<String>,
+    fire: &mut dyn FnMut() -> Result<String, String>,
+) -> Joined {
+    if let Some(own) = own {
+        if let Err(e) = append_row(ledger, own) {
+            return Joined::Failed(format!("this edge's row was not written: {e}"));
+        }
     }
     let _held = JOIN.lock().unwrap_or_else(|p| p.into_inner());
     let text = match std::fs::read_to_string(ledger) {
@@ -542,17 +696,98 @@ pub(crate) fn join_once(
     if join_fired(&text, lap, to, digest) {
         return Joined::Done;
     }
-    let left = join_left(&text, lap, ins, to, digest);
+    let left = left(&text);
     if !left.is_empty() {
         return Joined::Waiting(left);
     }
     match fire() {
-        Ok(how) => match append_row(ledger, &join_marker_row(lap, to, ins, now_ms(), digest)) {
+        Ok(how) => match append_row(ledger, &join_marker_row(lap, to, joined, now_ms(), digest)) {
             Ok(()) => Joined::Fired(Ok(how)),
             Err(e) => Joined::Fired(Ok(format!("{how} (the join marker was NOT written: {e}; a later caller may fire it again)"))),
         },
         Err(why) => Joined::Fired(Err(why)),
     }
+}
+
+/// What the pass's one ring did (D735, O).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Passed {
+    /// these nodes (none red, none downstream of a red) are not in yet: no ring
+    Waiting(Vec<String>),
+    /// another caller rang already (the marker is on the ledger)
+    Done,
+    /// Harmonia was rung with `text`; `queued` behind its turn or its respawn
+    Harmonia { reply: String, text: String, queued: bool },
+    /// Harmonia refused (`why`): MAIN was rung red with that reason and the pass's text (`rung`: how, or why not)
+    Main { why: String, rung: Result<String, String> },
+    /// the ledger could not be written or read, so the pass cannot be decided: said, never a silent wait
+    Failed(String),
+}
+
+/// THE PASS (D735, O; D733 piece 1, his 12-16 and 12-18 words): one ring to Harmonia per registration, made by whichever caller
+/// finds every node in that is neither red nor downstream of a red (`pass_left`). A red does not stop the pass and does not ring
+/// MAIN: its row (`own`) goes on the ledger and the pass goes on. The ring carries every hand-back and names what is not to land.
+/// The join's lock and marker (`once`), so it is made once, never twice and never zero. Harmonia refusing (not awake) is the one
+/// way to MAIN: rung red with the reason and the pass's text, the baton to the chair once that ring went out. A ring to Harmonia
+/// on a pass with a red writes the baton row to the panes' station (Harmonia's), so its landing ring is not refused out of turn.
+pub(crate) fn pass_once(
+    ledger: &Path,
+    p: &Prepared,
+    letter: &str,
+    root: Option<&Path>,
+    own: Option<&serde_json::Value>,
+    harmonia: &mut dyn FnMut(&str) -> String,
+    main: &mut dyn FnMut(&str) -> Result<String, String>,
+) -> Passed {
+    let (lap, digest, g) = (p.reg.lap.as_str(), p.reg.digest.as_str(), &p.graph);
+    let mut text = String::new();
+    let mut queued = false;
+    let mut reds: Vec<String> = Vec::new();
+    let joined = once(ledger, lap, digest, END_ROW_TO, &sinks(g), own, &|t| pass_left(t, lap, g, digest), &mut || {
+        let now = std::fs::read_to_string(ledger).unwrap_or_default();
+        let records = red_records(&now, lap, digest);
+        reds = red_nodes(&now, lap, g, digest);
+        text = pass_message(lap, g, root, &handed_back_now(ledger, lap, p), &records);
+        let reply = harmonia(&text);
+        match end_outcome(&reply) {
+            EndRing::Refused(why) => Err(why),
+            h => {
+                queued = h == EndRing::Queued;
+                Ok(reply)
+            }
+        }
+    });
+    match joined {
+        Joined::Waiting(left) => Passed::Waiting(left),
+        Joined::Done => Passed::Done,
+        Joined::Failed(why) => Passed::Failed(why),
+        Joined::Fired(Ok(reply)) => {
+            if !reds.is_empty() {
+                let note = format!("graph red: {}; {END_TO} lands the rest", reds.join(", "));
+                if let Err(e) = append_row(ledger, &red_baton_row(lap, &note, now_ms())) {
+                    return Passed::Harmonia { reply: format!("{reply} (the baton row was NOT written: {e})"), text, queued };
+                }
+            }
+            Passed::Harmonia { reply, text, queued }
+        }
+        Joined::Fired(Err(why)) => {
+            let rung = main(&fallback_message(lap, &p.from, letter, &why, &text));
+            if rung.is_ok() {
+                let _ = append_row(ledger, &main_baton_row(lap, &format!("graph: {END_TO} was not rung ({why})"), now_ms()));
+            }
+            Passed::Main { why, rung }
+        }
+    }
+}
+
+/// The pass's ring to MAIN when Harmonia refused it: labelled from the node whose hand_on made it, the reason, and the ring Harmonia
+/// should have had, whole.
+pub fn fallback_message(lap: &str, from: &str, letter: &str, why: &str, pass: &str) -> String {
+    format!(
+        "{} RED — pane {letter}'s hand_on settled the pass, but {END_TO} (the lander) was not rung: {why}. The baton is the chair's: \
+         land it by hand or replan. The ring {END_TO} should have had:\n{pass}",
+        label(lap, from, "MAIN")
+    )
 }
 
 /// L383 (O): the ROOTS, nodes with no in-edge, in the graph's order. Each is a first step of the lap, delivered at registration.
@@ -738,23 +973,25 @@ pub(crate) fn hand_on_exec(app: &tauri::AppHandle, from: Option<&str>, handback:
     let to = match &p.ready {
         Ready::Edges { edges } => edges.iter().map(|i| p.graph.edges[*i].to.clone()).collect::<Vec<_>>().join(", "),
         Ready::Sink => END_TO.to_string(),
-        Ready::NoEdge { .. } => "MAIN".to_string(),
+        Ready::NoEdge { .. } => END_TO.to_string(),
     };
     let reply = if p.ready == Ready::Sink {
         crate::chair_audit(app, format!("hand_on {letter}: lap {lap} {}→{to} accepted; a sink, its land gates running", p.from));
         format!(
             "accepted: lap {lap} {}→{to}. This node is a sink (no edge out): the graph's land gates run now. On green this session \
-             starts fresh (its transcript is set aside), and once every sink is green the app rings {END_TO} (the lander) once with every node's hand-back; until then \
-             the board says which sinks are left. On red, or {END_TO} not awake, MAIN is rung red with the reason. The outcome goes \
-             to the board. Nothing more is owed from you.",
+             starts fresh (its transcript is set aside), and once every node not downstream of a red is in the app rings {END_TO} (the \
+             lander) once with every node's hand-back; until then the board says which nodes are left. On red the pass goes on without \
+             this node: its record goes to {END_TO} in that ring, not to land. Only {END_TO} not awake rings MAIN, red, with the \
+             reason. The outcome goes to the board. Nothing more is owed from you.",
             p.from
         )
     } else {
         crate::chair_audit(app, format!("hand_on {letter}: lap {lap} {}→{to} accepted; gates running", p.from));
         format!(
             "accepted: lap {lap} {}→{to}. Every out-edge's gates run now; when all are green each next pane gets its packet (a node \
-             joining several edges gets it when its last one is green) and this session starts fresh; on any red MAIN is rung with \
-             the gate output and nothing is delivered. The outcome goes to the board. Nothing more is owed from you on this node.",
+             joining several edges gets it when its last one is green) and this session starts fresh; on any red nothing is \
+             delivered from this node and the pass goes on without it: its record (the gate output) goes to {END_TO} in the pass's \
+             one ring, not to land. The outcome goes to the board. Nothing more is owed from you on this node.",
             p.from
         )
     };
@@ -833,9 +1070,10 @@ pub(crate) fn deliver_roots_exec(app: &tauri::AppHandle, lap: &str) -> String {
     reply
 }
 
-/// Steps 2-4, on the thread. Every edge's gates first (a sink's land gates); any red → MAIN and nothing is delivered from this
-/// node. Then a sink joins at Harmonia (`land_sink`); any other node delivers each edge (`fan_out`) and retires once, or rings MAIN
-/// red naming every edge that was not delivered.
+/// Steps 2-4, on the thread. Every edge's gates first (a sink's land gates); any red → `red` (the pass goes on without this node)
+/// and nothing is delivered from it. Then a sink joins at Harmonia (`land_sink`); any other node delivers each edge (`fan_out`)
+/// and retires once, or goes `red` naming every edge that was not delivered. D735: a green node in a pass that already has a red
+/// may be the last one in, so it asks the pass (`settle`) before it retires.
 fn finish(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, root: Option<&Path>) {
     let lap = p.reg.lap.as_str();
     let runs = run_each(p, handback, &run_gate);
@@ -849,7 +1087,7 @@ fn finish(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, ro
             }
             _ => format!("{} of {} gates red", results.iter().filter(|r| !r.ok).count(), results.len()),
         };
-        red(app, letter, handback, p, red_edge, &why, &results);
+        red(app, letter, handback, p, red_edge, &why, &results, root);
         return;
     }
     if p.ready == Ready::Sink {
@@ -872,8 +1110,14 @@ fn finish(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, ro
     if let Some((first, _)) = failed.first() {
         let each: Vec<String> = failed.iter().map(|(e, why)| format!("{}→{}: {why}", e.from, e.to)).collect();
         let why = format!("the gates were green but {} of {} packets were not delivered ({})", failed.len(), sent.len(), each.join("; "));
-        red(app, letter, handback, p, Some(*first), &why, &results);
+        red(app, letter, handback, p, Some(*first), &why, &results, root);
         return;
+    }
+    // D735: with a red on the ledger this green may be the last node not downstream of it (its join waits on the red for ever)
+    if !red_nodes(&std::fs::read_to_string(&ledger).unwrap_or_default(), lap, &p.graph, &p.reg.digest).is_empty()
+        && matches!(settle(app, letter, p, root, None), Passed::Harmonia { .. })
+    {
+        return; // the ring retired the sender (delivered: the exec; queued: `settle`)
     }
     let ring = format!("hand_on {}", norm(handback));
     if !crate::retire_after_ring(app, letter, &ring) {
@@ -881,54 +1125,68 @@ fn finish(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, ro
     }
 }
 
+/// D735 (O): THE PASS's ring for this hand_on (`pass_once`), through the app's doors: Harmonia by the end ring's executor
+/// (`pane_call_librarian_exec`), MAIN only when Harmonia refuses it (`ring_main`). Posts what the ring did; a Waiting or Done is
+/// the caller's to say. The sender: delivered, the exec retired it; queued behind Harmonia's turn, it is retired here.
+fn settle(app: &tauri::AppHandle, letter: &str, p: &Prepared, root: Option<&Path>, own: Option<&serde_json::Value>) -> Passed {
+    let lap = p.reg.lap.as_str();
+    let ledger = crate::data_dir().join("lap.jsonl");
+    let out = pass_once(&ledger, p, letter, root, own, &mut |text| crate::pane_call_librarian_exec(app, Some(letter), text), &mut |text| ring_main(app, letter, p, text));
+    let to_main = label(lap, &p.from, "MAIN");
+    match &out {
+        Passed::Harmonia { reply, text, queued } => {
+            crate::chair_audit(app, format!("hand_on {letter}: {} {reply}", end_label(lap)));
+            if *queued && !crate::retire_after_ring(app, letter, text) {
+                crate::cut_at_handback_after_ring(app, letter, text);
+            }
+        }
+        Passed::Main { why, rung: Ok(how) } => {
+            crate::chair_audit(app, format!("hand_on {letter}: {to_main} RED ({END_TO} was not rung: {why}) -> Main {how}; the baton is the chair's"));
+        }
+        Passed::Main { why, rung: Err(e) } => {
+            crate::chair_audit(app, format!("hand_on {letter}: {to_main} RED ({END_TO} was not rung: {why}) and MAIN was NOT rung ({e}); the baton is not moved"));
+        }
+        Passed::Failed(why) => {
+            let why = format!("the pass could not be decided: {why}");
+            let said = match ring_main(app, letter, p, &fallback_message(lap, &p.from, letter, &why, "(none was made)")) {
+                Ok(how) => format!("-> Main {how}"),
+                Err(e) => format!("and MAIN was NOT rung ({e})"),
+            };
+            crate::chair_audit(app, format!("hand_on {letter}: {to_main} RED ({why}) {said}"));
+        }
+        Passed::Waiting(_) | Passed::Done => {}
+    }
+    out
+}
+
 /// THE END (L378, his flow: the librarian, the chair, the builders, Harmonia, the librarian), on the thread, after the sink's land
-/// gates went green. Every sink joins at Harmonia through `join_once`: this sink's `graph-edge` row to harmonia, then under the lock,
-/// once every sink is green and no marker is there, the app makes the ONE ring (`pane_call_librarian_exec`, the app's own call to
-/// Harmonia since L383 took a pane's row 2 out of the table; it routes no dispute, each hand_on routed its own), labelled `[graph:<lap> →Harmonia]` and carrying every
-/// node's hand-back. A sink that is not the last says "green; waiting on <sinks left>" on the board and is retired at its green. The
-/// ringing sink: delivered, the exec retired it; queued behind Harmonia's turn, it is retired here; refused (Harmonia not awake),
-/// MAIN is rung red with the exec's words and no marker is written (a retry is the chair's replan).
+/// gates went green. This sink's `graph-edge` row to harmonia, then THE PASS (`settle` → `pass_once`, D735: was `join_once` over the
+/// sinks): under the join's lock, once every node is in that is neither red nor downstream of a red and no marker is there, the app
+/// makes the ONE ring (`pane_call_librarian_exec`, the app's own call to Harmonia since L383 took a pane's row 2 out of the table;
+/// it routes no dispute, each hand_on routed its own), labelled `[graph:<lap> →Harmonia]` and carrying every node's hand-back. A
+/// sink that is not the last says "green; waiting on <nodes left>" on the board and is retired at its green. The ringing sink:
+/// delivered, the exec retired it; queued behind Harmonia's turn, `settle` retires it; refused (Harmonia not awake), MAIN is rung
+/// red with the exec's words and the pass's text, and no marker is written (a retry is the chair's replan).
 fn land_sink(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, root: Option<&Path>) {
     let lap = p.reg.lap.as_str();
     let e = land_edge(&p.graph, &p.from);
-    let mut text = String::new();
     let own = edge_row(lap, &p.from, Some(END_ROW_TO), &e.gates, true, now_ms(), &p.reg.digest);
     let own = carrying(own, &p.handback);
-    let ledger = crate::data_dir().join("lap.jsonl");
-    let mut how: Option<EndRing> = None;
-    let joined = join_once(&ledger, lap, &p.reg.digest, &sinks(&p.graph), END_ROW_TO, &own, &mut || {
-        // D727: written here, under the join's lock, where every sink's row (and the path it carries) is on the ledger.
-        text = end_message(lap, &p.graph, root, &handed_back_now(&ledger, lap, p));
-        let reply = crate::pane_call_librarian_exec(app, Some(letter), &text);
-        let h = end_outcome(&reply);
-        how = Some(h.clone());
-        match h {
-            EndRing::Refused(why) => Err(why),
-            EndRing::Delivered | EndRing::Queued => Ok(reply),
-        }
-    });
     let ring = format!("hand_on {}", norm(handback));
-    match joined {
-        Joined::Waiting(left) => {
+    match settle(app, letter, p, root, Some(&own)) {
+        Passed::Waiting(left) => {
             crate::chair_audit(app, waiting_line(letter, lap, &p.from, END_TO, &left));
             if !crate::retire_after_ring(app, letter, &ring) {
                 crate::cut_at_handback_after_ring(app, letter, &ring);
             }
         }
-        Joined::Done => {
+        Passed::Done => {
             crate::chair_audit(app, format!("hand_on {letter}: {} green; {END_TO} was rung already", label(lap, &p.from, END_TO)));
             if !crate::retire_after_ring(app, letter, &ring) {
                 crate::cut_at_handback_after_ring(app, letter, &ring);
             }
         }
-        Joined::Fired(Ok(reply)) => {
-            crate::chair_audit(app, format!("hand_on {letter}: {} {reply}", end_label(lap)));
-            if how == Some(EndRing::Queued) && !crate::retire_after_ring(app, letter, &text) {
-                crate::cut_at_handback_after_ring(app, letter, &text);
-            }
-        }
-        Joined::Fired(Err(why)) => red(app, letter, handback, p, Some(&e), &format!("the ring to {END_TO} was refused: {why}"), &[]),
-        Joined::Failed(why) => red(app, letter, handback, p, Some(&e), &format!("the join at {END_TO} could not be decided: {why}"), &[]),
+        Passed::Harmonia { .. } | Passed::Main { .. } | Passed::Failed(_) => {}
     }
 }
 
@@ -984,14 +1242,36 @@ fn deliver_to_pane(app: &tauri::AppHandle, lap: &str, from: &str, to: &Node, tex
     Ok(format!("delivered [{receipt:?}]"))
 }
 
-/// Red or no edge: MAIN is rung with the output; once the ring went out (delivered or queued) the graph-edge row (ok false) and the
-/// baton row are written. If MAIN cannot be reached, the board says so and the baton is not moved.
-fn red(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, edge: Option<&Edge>, why: &str, results: &[GateResult]) {
+/// Red or no edge (D735, O; D733 piece 1: was "MAIN is rung with the output"): the red is the PASS's, not the chair's. The board
+/// gets the red's own text (`red_message`, gate output whole); the red's row (ok false, carrying its path, `why` and gate output)
+/// goes on the ledger; then the pass is asked (`settle`): the ring to Harmonia goes once every node not downstream of a red is in,
+/// and names this node and its descendants not to land. The sender is retired at its red, as a green sink is at its green, unless
+/// the ring retired it. MAIN hears of it only when Harmonia cannot take the ring (`settle` → `ring_main`).
+fn red(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, edge: Option<&Edge>, why: &str, results: &[GateResult], root: Option<&Path>) {
+    let lap = p.reg.lap.as_str();
+    crate::chair_audit(app, format!("hand_on {letter}: {}", red_message(lap, &p.from, letter, handback, why, results)));
+    let own = red_row(lap, &p.from, edge, why, results, now_ms(), &p.reg.digest, handback);
+    let at = label(lap, &p.from, END_TO);
+    let said = match settle(app, letter, p, root, Some(&own)) {
+        Passed::Waiting(left) => format!("hand_on {letter}: {at} RED; the pass goes on: {END_TO} is rung once {} {} in", left.join(", "), if left.len() == 1 { "is" } else { "are" }),
+        Passed::Done => format!("hand_on {letter}: {at} RED after {END_TO} was rung: its record is on the ledger and the board, not in that ring"),
+        Passed::Harmonia { .. } | Passed::Main { .. } | Passed::Failed(_) => return,
+    };
+    crate::chair_audit(app, said);
+    let ring = format!("hand_on {}", norm(handback));
+    if !crate::retire_after_ring(app, letter, &ring) {
+        crate::cut_at_handback_after_ring(app, letter, &ring);
+    }
+}
+
+/// The one way to MAIN left on a graph (D735): the pass's ring when Harmonia refused it, or a pass that could not be decided. The
+/// doors are the old red ring's, moved here unchanged: a chair being started again is held for, a busy one queued, else the write,
+/// its receipt and the counted `graph-red` row. Ok(how it went), or Err(why MAIN was not rung).
+fn ring_main(app: &tauri::AppHandle, letter: &str, p: &Prepared, text: &str) -> Result<String, String> {
     use tauri::Manager;
     let lap = p.reg.lap.as_str();
-    let text = red_message(lap, &p.from, letter, handback, why, results);
-    let msg = crate::with_send_stamp(&text, chrono::Utc::now());
-    let pv = preview(&text);
+    let msg = crate::with_send_stamp(text, chrono::Utc::now());
+    let pv = preview(text);
     let panes = app.state::<crate::Panes>();
     // L370 piece 8: a chair being started again at lap close is out of the pane map for a second or two; its ring is held, not refused
     let door = crate::ring_door(panes.0.lock().unwrap().contains_key(crate::MAIN_SID), crate::respawning(crate::MAIN_SID));
@@ -1003,24 +1283,13 @@ fn red(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, edge:
         let cap = crate::capture_path(crate::MAIN_SID);
         let before = std::fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
         crate::inject_to_pane(&panes, crate::MAIN_SID, &msg, &app.state::<crate::PaneEmus>()).map(|submit| {
-            let r = crate::delivery_receipt(crate::await_render(&cap, before, &crate::receipt_needle(&text), &crate::receipt_needle_tail(&text)), submit);
+            let r = crate::delivery_receipt(crate::await_render(&cap, before, &crate::receipt_needle(text), &crate::receipt_needle_tail(text)), submit);
             // C's §4: the red ring's counted row in the one shape (the drain writes a queued one)
             crate::chair_audit(app, crate::graph_delivery_row(true, lap, &p.from, "MAIN", letter, &format!("{r:?}"), &pv));
             format!("delivered [{r:?}]")
         })
     };
-    match rung {
-        Ok(how) => {
-            let ledger = crate::data_dir().join("lap.jsonl");
-            let gates: Vec<String> = edge.map(|e| e.gates.clone()).unwrap_or_default();
-            let _ = append_row(&ledger, &edge_row(lap, &p.from, edge.map(|e| e.to.as_str()), &gates, false, now_ms(), &p.reg.digest));
-            let _ = append_row(&ledger, &red_baton_row(lap, &format!("graph red: {} {}: {why}", p.from, letter), now_ms()));
-            crate::chair_audit(app, format!("hand_on {letter}: {} RED ({why}) -> Main {how}; the baton is the chair's", label(lap, &p.from, "MAIN")));
-        }
-        Err(e) => {
-            crate::chair_audit(app, format!("hand_on {letter}: {} RED ({why}) and MAIN was NOT rung ({e}); the baton is not moved", label(lap, &p.from, "MAIN")));
-        }
-    }
+    rung
 }
 
 #[cfg(test)]
@@ -1407,11 +1676,13 @@ mod tests {
         assert!(crate::interrupt_marker("[chair:MAIN] STOP now").is_some(), "control: the chair's STOP is one");
     }
 
+    /// AMENDED D735 (pane O), by rule: the red's text is labelled to Harmonia, not MAIN (D733 piece 1, seam (c)); renamed from
+    /// `the_red_ring_to_main_carries_every_gate_output`. The gate output it carries is unchanged.
     #[test]
-    fn the_red_ring_to_main_carries_every_gate_output() {
+    fn the_red_s_text_carries_every_gate_output() {
         let r = vec![GateResult { ok: false, name: "tests".into(), out: "1 failed\n".into() }, GateResult { ok: true, name: "scope".into(), out: "ok".into() }];
         let m = red_message("D900", "n1", "C", "handback/h1.md", "1 of 2 gates red", &r);
-        assert!(m.starts_with("[graph:D900 n1→MAIN] RED"), "{m}");
+        assert!(m.starts_with("[graph:D900 n1→Harmonia] RED"), "{m}");
         assert!(m.contains("gate tests: RED — 1 failed") && m.contains("gate scope: green — ok"), "{m}");
     }
 
@@ -1419,8 +1690,12 @@ mod tests {
     fn the_rows_have_the_seam_shapes() {
         let e = edge_row("D900", "n1", Some("n2"), &["digest".into()], true, 5, "d1");
         assert_eq!(e, serde_json::json!({"lap":"D900","stage":"chain","chain":"graph-edge","from":"n1","to":"n2","gates":["digest"],"ok":true,"at":5,"by":"app","digest":"d1"}));
+        // AMENDED D735 (pane O), by rule (seam (a)): the red's baton row passes to Harmonia's station, `panes`; was `chair`. The
+        // chair's row is now the fallback's, `main_baton_row`, written only when Harmonia could not take the ring.
         let b = red_baton_row("D900", "graph red", 6);
-        assert_eq!((b["chain"].as_str(), b["holder"].as_str(), b["by"].as_str()), (Some("handbacks-in"), Some("chair"), Some("panes")));
+        assert_eq!((b["chain"].as_str(), b["holder"].as_str(), b["by"].as_str()), (Some("handbacks-in"), Some("panes"), Some("panes")));
+        let m = main_baton_row("D900", "graph: Harmonia was not rung", 7);
+        assert_eq!((m["chain"].as_str(), m["holder"].as_str(), m["by"].as_str()), (Some("handbacks-in"), Some("chair"), Some("panes")));
     }
 
     #[test]
@@ -1748,6 +2023,8 @@ mod tests {
     /// hand-back by the cut's own rule, even from a Windows path.
     /// AMENDED L378 (pane O), by rule: the green row moved from `finish` into `fan_out` (written per delivered edge, pinned by
     /// behaviour in `a_half_delivered_fan_out_…`), and the sender is retired ONCE, after every edge went, never on a red.
+    /// AMENDED D735 (pane O), by rule: `red` takes the room's root (the pass's ring names hand-backs against it) and no longer
+    /// rings MAIN; a green that ends the pass is retired by that ring, so `finish` asks the pass before its one retire.
     #[test]
     fn green_retires_the_sender_as_a_delivered_hand_back_does() {
         let g = src("src/graph.rs");
@@ -1756,8 +2033,12 @@ mod tests {
         let c = f.find("crate::cut_at_handback_after_ring(app, letter, &ring)").expect("cut");
         assert!(r < c && f.contains("if !crate::retire_after_ring("), "{f}");
         let fan = f.find("fan_out(&ledger, p, &now_ms,").expect("every edge delivered through fan_out");
-        let gates_red = f.find("red(app, letter, handback, p, red_edge, &why, &results);").expect("a red gate rings MAIN");
-        let failed = f.find("red(app, letter, handback, p, Some(*first), &why, &results);").expect("a failed delivery rings MAIN");
+        let gates_red = f.find("red(app, letter, handback, p, red_edge, &why, &results, root);").expect("a red gate goes red");
+        let failed = f.find("red(app, letter, handback, p, Some(*first), &why, &results, root);").expect("a failed delivery goes red");
+        let pass = f.find("matches!(settle(app, letter, p, root, None), Passed::Harmonia { .. })").expect("a green asks the pass");
+        assert!(failed < pass && pass < r, "the pass is asked after every edge went, before the retire: {f}");
+        let asked = "if !red_nodes(&std::fs::read_to_string(&ledger).unwrap_or_default(), lap, &p.graph, &p.reg.digest).is_empty()";
+        assert!(f.find(asked).is_some_and(|a| a < pass), "asked only when this registration has a red (an all-green pass rings at its last sink): {f}");
         assert!(gates_red < fan && fan < failed && failed < r, "gates before any delivery; the retire once, after every edge went: {f}");
         assert_eq!(f.matches("crate::retire_after_ring(").count(), 1, "retired once");
         let fo = body(&g, "pub(crate) fn fan_out(");
@@ -1768,15 +2049,20 @@ mod tests {
     }
 
     /// Red: the rows are written only once MAIN's ring went out, so the baton is never handed to a chair that was not told.
+    /// AMENDED D735 (pane O), by rule: a red no longer rings MAIN or moves the baton; the pass does (`pass_once`), and its baton rows
+    /// follow a ring that went out, pinned by behaviour (`harmonia_asleep_and_main_unreachable_moves_no_baton`, `…lets_harmonia_s_
+    /// landing_ring_through`). What stays pinned here: `red` has no door of its own to MAIN, and the one door left is not an order.
     #[test]
     fn red_moves_the_baton_only_after_main_is_rung() {
         let g = src("src/graph.rs");
-        let f = body(&g, "fn red(");
-        let ok = f.find("Ok(how) => {").unwrap();
-        let err = f.find("Err(e) => {").unwrap();
-        let baton = f.find("red_baton_row(").unwrap();
-        assert!(ok < baton && baton < err, "the baton row is in the rung arm only");
-        assert!(f.contains("crate::MAIN_SID") && !f.contains("with_order_note"), "{f}");
+        let f = body(&g, "\nfn red(");
+        assert!(!f.contains("crate::MAIN_SID") && !f.contains("_baton_row(") && f.contains("settle(app, letter, p, root, Some(&own))"), "{f}");
+        // a red pane that waited or came after the ring is retired like a green one (its record is on the ledger and the board)
+        let said = f.find("crate::chair_audit(app, said);").expect("the red's outcome is posted");
+        let retire = f.find("    if !crate::retire_after_ring(app, letter, &ring) {").expect("the red pane is retired");
+        assert!(said < retire && f.contains("crate::cut_at_handback_after_ring(app, letter, &ring)"), "{f}");
+        let m = body(&g, "\nfn ring_main(");
+        assert!(m.contains("crate::MAIN_SID") && !m.contains("with_order_note"), "{m}");
     }
 
     /// C's §4 (handback/p-l370-fixes-C_2026-12-14.md:71): a DIRECT delivery (not queued; the drain writes the queued one) writes the
@@ -1824,9 +2110,11 @@ mod tests {
         let g = parse_graph(G).unwrap();
         let m = end_message("D900", &g, Some(Path::new("C:\\repo")), &BTreeMap::new());
         assert!(m.starts_with("[graph:D900 →Harmonia] "), "{m}");
-        assert!(m.contains("green at every sink (n3)"), "{m}");
+        // AMENDED D735 (pane O), by rule (gap 8): "green at every sink" became "passed its gates at every sink", and each line
+        // names the gates that read it (`the_end_ring_names_the_gates_that_read_each_hand_back`)
+        assert!(m.contains("passed its gates at every sink (n3)"), "{m}");
         let two = end_message("D901", &parse_graph(FAN).unwrap(), None, &BTreeMap::new());
-        assert!(two.contains("green at every sink (n4, n5)") && two.contains("handback/h5.md"), "{two}");
+        assert!(two.contains("passed its gates at every sink (n4, n5)") && two.contains("handback/h5.md"), "{two}");
         let at = |p: &str| m.find(p).unwrap_or_else(|| panic!("{p} is not carried: {m}"));
         let (a, b, c) = (at("C:/repo/exo_memory/handback/h1.md"), at("C:/repo/exo_memory/handback/h2.md"), at("C:/repo/exo_memory/handback/h3.md"));
         assert!(a < b && b < c, "in the graph's order: {m}");
@@ -1851,17 +2139,20 @@ mod tests {
         let g = src("src/graph.rs");
         let x = body(&g, "\npub(crate) fn hand_on_exec(");
         assert!(!x.contains("ring the librarian"), "the end node is handed on by the app, not told to ring the librarian: {x}");
+        // AMENDED D735 (pane O), by move: the sink's ring is the pass's (`settle` → `pass_once`, whose join over every node not
+        // downstream of a red is pinned by behaviour in the D735 rows below); the exec call and the queued retire moved into
+        // `settle`, and the join's body (own row, lock, fire, marker) into `once`, which `join_once` and `pass_once` share.
         let e = body(&g, "\nfn land_sink(");
         let row = e.find("let own = edge_row(lap, &p.from, Some(END_ROW_TO), &e.gates, true, now_ms(), &p.reg.digest);").expect("the sink's graph-edge row to harmonia");
-        let join = e.find("join_once(&ledger, lap, &p.reg.digest, &sinks(&p.graph), END_ROW_TO, &own, &mut ||").expect("every sink joins");
-        let call = e.find("crate::pane_call_librarian_exec(app, Some(letter), &text)").expect("the builder's ring, made by the app");
-        assert!(row < join && join < call, "{e}");
-        let waiting = e.find("Joined::Waiting(left) => {").expect("a sink not the last");
+        let join = e.find("settle(app, letter, p, root, Some(&own))").expect("every sink joins the pass");
+        assert!(row < join, "{e}");
+        let waiting = e.find("Passed::Waiting(left) => {").expect("a sink not the last");
         assert!(e[waiting..].find("crate::retire_after_ring(app, letter, &ring)").is_some(), "retired at its green: {e}");
-        let queued = e.find("how == Some(EndRing::Queued)").expect("a queued end ring");
-        let retire = e.find("crate::retire_after_ring(app, letter, &text)").expect("the queued end ring retires the sender");
-        assert!(queued < retire && e.contains("crate::cut_at_handback_after_ring(app, letter, &text)"), "{e}");
-        let o = body(&g, "\npub(crate) fn join_once(");
+        let s = body(&g, "\nfn settle(");
+        assert!(s.contains("crate::pane_call_librarian_exec(app, Some(letter), text)"), "the builder's ring, made by the app: {s}");
+        let queued = s.find("if *queued && !crate::retire_after_ring(app, letter, text)").expect("the queued end ring retires the sender");
+        assert!(s[queued..].contains("crate::cut_at_handback_after_ring(app, letter, text)"), "{s}");
+        let o = body(&g, "\nfn once(");
         let (own, lock, fire, marker) = (o.find("append_row(ledger, own)").unwrap(), o.find("JOIN.lock()").unwrap(), o.find("match fire()").unwrap(), o.find("join_marker_row(").unwrap());
         assert!(own < lock && lock < fire && fire < marker, "own row, then the lock across check, fire and marker: {o}");
         let m = src("src/main.rs");
@@ -1892,10 +2183,12 @@ mod tests {
         assert_eq!(end_outcome(&crate::ring_reply("Harmonia", crate::Receipt::Received)), EndRing::Delivered);
         assert_eq!(end_outcome(&crate::ring_reply("Harmonia", crate::Receipt::NotSubmitted)), EndRing::Delivered);
         // AMENDED L378 (pane O), by rule: the refusal now leaves the join as Err (no marker) and `land_sink` rings MAIN red with it
-        let e = body(&src("src/graph.rs"), "\nfn land_sink(");
+        // AMENDED D735 (pane O), by move: the refusal is read in `pass_once`, which rings MAIN with the reason and the pass's text
+        // (pinned by behaviour: `harmonia_asleep_falls_back_to_main_red_with_the_reason`)
+        let e = body(&src("src/graph.rs"), "\npub(crate) fn pass_once(");
         assert!(e.contains("EndRing::Refused(why) => Err(why),"), "a refused ring is no fire: {e}");
-        let red = e.find("Joined::Fired(Err(why)) => red(app, letter, handback, p, Some(&e),").expect("a refused end ring goes to MAIN red");
-        assert!(e[red..].contains("why") && !e.contains("address_row("), "{e}");
+        let red = e.find("Joined::Fired(Err(why)) => {").expect("a refused end ring goes to MAIN red");
+        assert!(e[red..].contains("main(&fallback_message(lap, &p.from, letter, &why, &text))") && !e.contains("address_row("), "{e}");
     }
 
     /// The end node is a node like any other before its ring: a second `hand_on` after its green `graph-edge` row is refused, and a
@@ -1920,7 +2213,7 @@ mod tests {
     #[test]
     fn a_graph_red_in_the_respawn_gap_is_held_not_refused() {
         let g = src("src/graph.rs");
-        let r = body(&g, "\nfn red(");
+        let r = body(&g, "\nfn ring_main("); // AMENDED D735 (pane O), by move: the door to MAIN moved from `red` into `ring_main` unchanged
         // AMENDED L371: the door is `crate::ring_door`, and the hold takes it (the order 18:04Z)
         assert!(r.contains("let door = crate::ring_door(panes.0.lock().unwrap().contains_key(crate::MAIN_SID), crate::respawning(crate::MAIN_SID));\n    let rung: Result<String, String> = if door == crate::RingDoor::Refuse {"), "a respawning chair is not 'not awake'");
         let hold = r
@@ -1937,7 +2230,7 @@ mod tests {
         let d = body(&g, "\nfn deliver_to_pane(");
         let row = d.find(r#"crate::chair_audit(app, crate::graph_delivery_row(false, lap, from, &to.id, &want, &format!("{receipt:?}"), &pv));"#).expect("the edge's counted row");
         assert!(d.find("crate::inject_to_pane(").unwrap() < row && d.find("crate::gate_or_queue(").unwrap() < row, "after the direct write, never for a queued one");
-        let r = body(&g, "\nfn red(");
+        let r = body(&g, "\nfn ring_main("); // AMENDED D735 (pane O), by move: the red ring's counted row moved with the door into `ring_main`
         let row = r.find(r#"crate::chair_audit(app, crate::graph_delivery_row(true, lap, &p.from, "MAIN", letter, &format!("{r:?}"), &pv));"#).expect("the red ring's counted row");
         assert!(r.find("crate::inject_to_pane(").unwrap() < row && r.find("crate::gate_or_queue(").unwrap() < row, "after the direct write, never for a queued one");
         assert_eq!(crate::graph_delivery_row(false, "D716", "n1", "n2", "O", "Received", "p"), r#"graph-edge D716 n1→n2 -> O [Received]: "p""#);
@@ -1958,6 +2251,218 @@ mod tests {
         let ask = v.find("ChairCmd::RootDeliver {").expect("register_graph asks for the roots");
         assert!(v.find("if let (true, Ok(lap)) = (registered, lap)").unwrap() < ask, "only after a registration succeeded");
         assert!(src("src/main.rs").contains("graph::deliver_roots_exec(&chair_handle, &lap)"), "the actuator runs it");
+    }
+
+    // ---- D735 (pane O): the red route, D733 piece 1. A red is the pass's, not the chair's. ----
+
+    /// A ledger's rows, as the hand_ons write them: a green row carrying its path, or a red row with its record.
+    fn green_row(lap: &str, from: &str, to: &str, d: &str) -> serde_json::Value {
+        carrying(edge_row(lap, from, Some(to), &["scope".into()], true, 1, d), &format!("C:/wt/exo_memory/handback/h{}.md", &from[1..]))
+    }
+    fn red_of(lap: &str, from: &str, to: &str, d: &str) -> serde_json::Value {
+        let e = Edge { from: from.into(), to: to.into(), gates: vec!["tests".into()] };
+        let r = [GateResult { ok: false, name: "tests".into(), out: "1 failed: the_route\n".into() }];
+        red_row(lap, from, Some(&e), "1 of 1 gates red", &r, 1, d, &format!("C:/wt/exo_memory/handback/h{}.md", &from[1..]))
+    }
+    fn write(f: &Path, rows: &[serde_json::Value]) {
+        for r in rows {
+            append_row(f, r).unwrap();
+        }
+    }
+    const ASLEEP: &str = "Harmonia (the lander) is not awake — nothing was delivered";
+
+    #[test]
+    fn a_red_s_descendants_are_downstream_of_it_and_the_pass_does_not_wait_for_them() {
+        let g = parse_graph(FAN).unwrap();
+        assert_eq!(downstream(&g, &ids(&["n2"])), ids(&["n4"]));
+        assert_eq!(downstream(&g, &ids(&["n1"])), ids(&["n2", "n3", "n4"]), "in the graph's order, the red itself not counted");
+        assert!(downstream(&g, &ids(&["n5"])).is_empty() && downstream(&g, &[]).is_empty());
+        let rows = [green_row("D901", "n1", "n2", "d1"), green_row("D901", "n1", "n3", "d1"), red_of("D901", "n2", "n4", "d1"), green_row("D901", "n3", "n4", "d1")];
+        let t: String = rows.iter().map(|r| format!("{r}\n")).collect();
+        assert_eq!(red_nodes(&t, "D901", &g, "d1"), ids(&["n2"]));
+        assert_eq!(pass_left(&t, "D901", &g, "d1"), ids(&["n5"]), "n4 is downstream of the red: only n5 is waited for");
+        let all = format!("{t}{}\n", green_row("D901", "n5", END_ROW_TO, "d1"));
+        assert!(pass_left(&all, "D901", &g, "d1").is_empty(), "every node not downstream of the red is in");
+        assert!(red_nodes(&all, "D901", &g, "d2").is_empty() && red_nodes(&all, "D999", &g, "d1").is_empty(), "keyed on lap and digest");
+    }
+
+    #[test]
+    fn a_red_edge_rings_harmonia_not_main_with_every_hand_back_and_the_red_s_record() {
+        let f = temp_ledger("red-harmonia");
+        let p = prep(&[reg("D900", "d1")], G, "d1", true, "C", "C:/wt/exo_memory/handback/h1.md").unwrap();
+        let (mut h, mut m) = (Vec::new(), 0);
+        let out = pass_once(&f, &p, "C", None, Some(&red_of("D900", "n1", "n2", "d1")), &mut |t| { h.push(t.to_string()); "Harmonia: Received".into() }, &mut |_| { m += 1; Ok("x".into()) });
+        assert!(matches!(out, Passed::Harmonia { queued: false, .. }), "{out:?}");
+        assert_eq!((h.len(), m), (1, 0), "Harmonia once, MAIN never");
+        let t = &h[0];
+        assert!(t.starts_with("[graph:D900 →Harmonia] "), "{t}");
+        assert!(t.contains("n1 (pane C): C:/wt/exo_memory/handback/h1.md — RED, not to land: 1 of 1 gates red"), "the red's hand-back and why: {t}");
+        assert!(t.contains("gate tests: RED — 1 failed: the_route"), "the red's gate output: {t}");
+        assert!(t.contains("n2 (pane O): exo_memory/handback/h2.md — downstream of a red, not to land"), "{t}");
+        assert!(t.contains("n3 (pane A): exo_memory/handback/h3.md — downstream of a red, not to land"), "{t}");
+        assert!(t.contains("From n1, n2, n3 land NO code"), "{t}");
+        assert!(crate::retire::is_handback_ring(t) && crate::interrupt_marker(t).is_none(), "a hand-back, not an order: {t}");
+        let l = std::fs::read_to_string(&f).unwrap();
+        drop_ledger(&f);
+        assert!(join_fired(&l, "D900", END_ROW_TO, "d1"), "the marker: the pass is rung once");
+    }
+
+    /// The red handed on before another pane's green completed the pass: the ring still names the red's hand-back where its pane
+    /// handed it on (its worktree), not the room's path, since a red's hand-back is not on main until Harmonia lands its record.
+    #[test]
+    fn a_red_handed_on_earlier_is_named_where_its_pane_handed_it_on() {
+        let f = temp_ledger("red-earlier");
+        let regs = [reg("D901", "d1")];
+        write(&f, &[green_row("D901", "n1", "n2", "d1"), green_row("D901", "n1", "n3", "d1"), green_row("D901", "n2", "n4", "d1"), green_row("D901", "n3", "n4", "d1")]);
+        write(&f, &[red_of("D901", "n5", END_ROW_TO, "d1")]);
+        let p4 = prep(&regs, FAN, "d1", true, "B", "C:/wt/exo_memory/handback/h4.md").unwrap();
+        let own = carrying(edge_row("D901", "n4", Some(END_ROW_TO), &["scope".into()], true, 1, "d1"), "C:/wt/exo_memory/handback/h4.md");
+        let mut rings = Vec::new();
+        let out = pass_once(&f, &p4, "B", None, Some(&own), &mut |t| { rings.push(t.to_string()); "Harmonia: Received".into() }, &mut |_| panic!("MAIN"));
+        drop_ledger(&f);
+        assert!(matches!(out, Passed::Harmonia { .. }), "{out:?}");
+        let t = &rings[0];
+        assert!(t.contains("n5 (pane P): C:/wt/exo_memory/handback/h5.md — RED, not to land"), "the red's own path, from its row: {t}");
+    }
+
+    #[test]
+    fn harmonia_asleep_falls_back_to_main_red_with_the_reason() {
+        let f = temp_ledger("red-asleep");
+        let p = prep(&[reg("D900", "d1")], G, "d1", true, "C", "C:/wt/exo_memory/handback/h1.md").unwrap();
+        let mut to_main = Vec::new();
+        let out = pass_once(&f, &p, "C", None, Some(&red_of("D900", "n1", "n2", "d1")), &mut |_| ASLEEP.into(), &mut |t| { to_main.push(t.to_string()); Ok("delivered".into()) });
+        assert_eq!(out, Passed::Main { why: ASLEEP.into(), rung: Ok("delivered".into()) });
+        assert_eq!(to_main.len(), 1);
+        let m = &to_main[0];
+        assert!(m.starts_with("[graph:D900 n1→MAIN] RED") && m.contains(ASLEEP) && m.contains("[graph:D900 →Harmonia]"), "the reason and the pass's ring: {m}");
+        let l = std::fs::read_to_string(&f).unwrap();
+        drop_ledger(&f);
+        assert!(!join_fired(&l, "D900", END_ROW_TO, "d1"), "no marker on a refused ring");
+        let rows: Vec<serde_json::Value> = l.lines().filter_map(|x| serde_json::from_str(x).ok()).collect();
+        assert_eq!(crate::lap_holders::lap_state(&rows, "D900"), crate::lap_holders::LapState::Open(Some("chair".into())), "the baton is the chair's");
+    }
+
+    #[test]
+    fn harmonia_asleep_and_main_unreachable_moves_no_baton() {
+        let f = temp_ledger("red-nowhere");
+        let p = prep(&[reg("D900", "d1")], G, "d1", true, "C", "C:/wt/exo_memory/handback/h1.md").unwrap();
+        let out = pass_once(&f, &p, "C", None, Some(&red_of("D900", "n1", "n2", "d1")), &mut |_| ASLEEP.into(), &mut |_| Err("the Main orchestrator is not awake".into()));
+        assert_eq!(out, Passed::Main { why: ASLEEP.into(), rung: Err("the Main orchestrator is not awake".into()) });
+        let l = std::fs::read_to_string(&f).unwrap();
+        drop_ledger(&f);
+        assert!(!l.contains("handbacks-in"), "no baton row when no one was told: {l}");
+    }
+
+    #[test]
+    fn a_join_still_waiting_when_the_red_fires_waits_for_every_non_descendant() {
+        let f = temp_ledger("red-join");
+        let regs = [reg("D901", "d1")];
+        let g1 = prep(&regs, FAN, "d1", true, "E", "C:/wt/exo_memory/handback/h1.md").unwrap();
+        fan_out(&f, &g1, &|| 1, &mut |_, _| Ok("delivered".into()));
+        let g2 = prep(&regs, FAN, "d1", true, "O", "C:/wt/exo_memory/handback/h2.md").unwrap();
+        assert!(matches!(fan_out(&f, &g2, &|| 1, &mut |_, _| Ok("delivered".into()))[0].1, Joined::Waiting(_)), "the join n4 waits on n3");
+        let mut rings = Vec::new();
+        let p3 = prep(&regs, FAN, "d1", true, "C", "C:/wt/exo_memory/handback/h3.md").unwrap();
+        let out = pass_once(&f, &p3, "C", None, Some(&red_of("D901", "n3", "n4", "d1")), &mut |t| { rings.push(t.to_string()); "Harmonia: Received".into() }, &mut |_| panic!("MAIN"));
+        assert_eq!(out, Passed::Waiting(ids(&["n5"])), "n4 is downstream of the red; n5 is not, and is not in");
+        assert!(rings.is_empty(), "no ring while a non-descendant is out");
+        let p5 = prep(&regs, FAN, "d1", true, "P", "C:/wt/exo_memory/handback/h5.md").unwrap();
+        let own = carrying(edge_row("D901", "n5", Some(END_ROW_TO), &["scope".into()], true, 1, "d1"), "C:/wt/exo_memory/handback/h5.md");
+        let out = pass_once(&f, &p5, "P", None, Some(&own), &mut |t| { rings.push(t.to_string()); "Harmonia: Received".into() }, &mut |_| panic!("MAIN"));
+        assert!(matches!(out, Passed::Harmonia { .. }), "{out:?}");
+        assert_eq!(rings.len(), 1);
+        let t = &rings[0];
+        assert!(t.contains("with a red at n3") && t.contains("From n3, n4 land NO code"), "{t}");
+        assert!(t.contains("n2 (pane O): C:/wt/exo_memory/handback/h2.md — gates passed (→n4: scope)"), "n2 is not downstream of the red: {t}");
+        assert!(t.contains("n4 (pane B): handback/h4.md — downstream of a red, not to land"), "{t}");
+        let again = pass_once(&f, &p5, "P", None, None, &mut |_| panic!("a second ring"), &mut |_| panic!("MAIN"));
+        drop_ledger(&f);
+        assert_eq!(again, Passed::Done, "never twice");
+    }
+
+    #[test]
+    fn a_red_and_the_last_green_in_the_same_second_ring_harmonia_exactly_once() {
+        use std::sync::atomic::{AtomicUsize, Ordering::SeqCst};
+        let regs = [reg("D901", "d1")];
+        for round in 0..30 {
+            let f = temp_ledger(&format!("red-race{round}"));
+            write(&f, &[green_row("D901", "n1", "n2", "d1"), green_row("D901", "n1", "n3", "d1"), green_row("D901", "n2", "n4", "d1"), green_row("D901", "n3", "n4", "d1")]);
+            let rings = AtomicUsize::new(0);
+            let start = std::sync::Barrier::new(2);
+            let p4 = prep(&regs, FAN, "d1", true, "B", "C:/wt/exo_memory/handback/h4.md").unwrap();
+            let p5 = prep(&regs, FAN, "d1", true, "P", "C:/wt/exo_memory/handback/h5.md").unwrap();
+            let red4 = red_of("D901", "n4", END_ROW_TO, "d1");
+            let green5 = green_row("D901", "n5", END_ROW_TO, "d1");
+            let outs: Vec<Passed> = std::thread::scope(|s| {
+                let a = s.spawn(|| { start.wait(); pass_once(&f, &p4, "B", None, Some(&red4), &mut |_| { rings.fetch_add(1, SeqCst); std::thread::sleep(std::time::Duration::from_millis(5)); "Harmonia: Received".into() }, &mut |_| panic!("MAIN")) });
+                let b = s.spawn(|| { start.wait(); pass_once(&f, &p5, "P", None, Some(&green5), &mut |_| { rings.fetch_add(1, SeqCst); std::thread::sleep(std::time::Duration::from_millis(5)); "Harmonia: Received".into() }, &mut |_| panic!("MAIN")) });
+                vec![a.join().unwrap(), b.join().unwrap()]
+            });
+            drop_ledger(&f);
+            assert_eq!(rings.load(SeqCst), 1, "round {round}: {outs:?}");
+            assert_eq!(outs.iter().filter(|o| matches!(o, Passed::Harmonia { .. })).count(), 1, "round {round}: {outs:?}");
+            assert_eq!(outs.iter().filter(|o| **o == Passed::Done).count(), 1, "round {round}: {outs:?}");
+        }
+    }
+
+    #[test]
+    fn an_all_green_pass_rings_harmonia_once_at_its_last_sink_and_moves_no_baton() {
+        let f = temp_ledger("green-pass");
+        let regs = [reg("D901", "d1")];
+        write(&f, &[green_row("D901", "n1", "n2", "d1"), green_row("D901", "n1", "n3", "d1"), green_row("D901", "n2", "n4", "d1"), green_row("D901", "n3", "n4", "d1")]);
+        let mut rings = Vec::new();
+        let p4 = prep(&regs, FAN, "d1", true, "B", "C:/wt/exo_memory/handback/h4.md").unwrap();
+        let out = pass_once(&f, &p4, "B", None, Some(&green_row("D901", "n4", END_ROW_TO, "d1")), &mut |t| { rings.push(t.to_string()); "x".into() }, &mut |_| panic!("MAIN"));
+        assert_eq!(out, Passed::Waiting(ids(&["n5"])));
+        let p5 = prep(&regs, FAN, "d1", true, "P", "C:/wt/exo_memory/handback/h5.md").unwrap();
+        let out = pass_once(&f, &p5, "P", None, Some(&green_row("D901", "n5", END_ROW_TO, "d1")), &mut |t| { rings.push(t.to_string()); "queued for 4a000000 — it is being started again".into() }, &mut |_| panic!("MAIN"));
+        assert!(matches!(out, Passed::Harmonia { queued: true, .. }), "{out:?}");
+        assert_eq!(rings.len(), 1);
+        assert!(rings[0].contains("passed its gates at every sink (n4, n5)") && !rings[0].contains("land NO code"), "{}", rings[0]);
+        let l = std::fs::read_to_string(&f).unwrap();
+        drop_ledger(&f);
+        assert!(!l.contains("handbacks-in"), "an all-green pass moves no baton, as before: {l}");
+    }
+
+    /// Seam (a): Harmonia's own landing ring (`call_librarian`, station `panes`, mcp.rs `required_station`) must not be refused out
+    /// of turn after a red, even when the chair held the baton through the pass (D734's rows).
+    #[test]
+    fn the_baton_row_at_a_red_lets_harmonia_s_landing_ring_through() {
+        let open = serde_json::json!({"lap":"D900","stage":"open","at":1});
+        let chair = serde_json::json!({"lap":"D900","stage":"chain","chain":"working","holder":"chair","at":2,"by":"chair","gate":"retake"});
+        let f = temp_ledger("red-baton");
+        write(&f, &[open, chair]);
+        let p = prep(&[reg("D900", "d1")], G, "d1", true, "C", "C:/wt/exo_memory/handback/h1.md").unwrap();
+        pass_once(&f, &p, "C", None, Some(&red_of("D900", "n1", "n2", "d1")), &mut |_| "Harmonia: Received".into(), &mut |_| panic!("MAIN"));
+        let rows: Vec<serde_json::Value> = std::fs::read_to_string(&f).unwrap().lines().filter_map(|x| serde_json::from_str(x).ok()).collect();
+        drop_ledger(&f);
+        let holders = crate::lap_holders::open_holders(&rows);
+        assert!(crate::lap_holders::station_allows(Some("panes"), true, &holders), "Harmonia's call_librarian passes: {holders:?}");
+        assert_eq!(crate::lap_holders::lap_state(&rows, "D900"), crate::lap_holders::LapState::Open(Some("panes".into())));
+        let b = red_baton_row("D900", "graph red", 6);
+        assert_eq!((b["chain"].as_str(), b["holder"].as_str(), b["by"].as_str()), (Some("handbacks-in"), Some("panes"), Some("panes")));
+    }
+
+    #[test]
+    fn the_red_s_own_text_names_harmonia_and_never_hands_the_chair_the_baton() {
+        let r = vec![GateResult { ok: false, name: "tests".into(), out: "1 failed\n".into() }];
+        let m = red_message("D900", "n1", "C", "handback/h1.md", "1 of 1 gates red", &r);
+        assert!(m.starts_with("[graph:D900 n1→Harmonia] RED"), "{m}");
+        assert!(!m.contains("The baton is the chair's") && !m.contains("replan"), "{m}");
+        assert!(m.contains("Harmonia lands the pass without"), "{m}");
+    }
+
+    /// Gap 8: the ring says which gates read each hand-back, never a bare "green at every sink".
+    #[test]
+    fn the_end_ring_names_the_gates_that_read_each_hand_back() {
+        let g = parse_graph(G).unwrap();
+        let m = end_message("D900", &g, None, &BTreeMap::new());
+        assert!(!m.contains("green at every sink"), "{m}");
+        assert!(m.contains("n1 (pane C): exo_memory/handback/h1.md — gates passed (→n2: digest, scope)"), "{m}");
+        assert!(m.contains("n3 (pane A): exo_memory/handback/h3.md — gates passed (→Harmonia: scope)"), "{m}");
+        assert!(m.contains("a gate reads files, not whether the work is good"), "{m}");
+        let fan = end_message("D901", &parse_graph(FAN).unwrap(), None, &BTreeMap::new());
+        assert!(fan.contains("n1 (pane E): handback/h1.md — gates passed (→n2: scope; →n3: digest)"), "every out-edge's gates: {fan}");
     }
 
     #[test]
