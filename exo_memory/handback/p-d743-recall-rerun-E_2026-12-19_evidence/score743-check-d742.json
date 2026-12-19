@@ -1,0 +1,223 @@
+[
+ {
+  "id": "P1",
+  "verdict": {
+   "n": 2,
+   "rank": 2,
+   "result": "HIT"
+  },
+  "picks": [
+   "librarian/2026-12-14.laptop.md:117-120",
+   "librarian/core.md:5-8"
+  ],
+  "reason": "2 passage(s)",
+  "n_files": 5457,
+  "n_pool": 48,
+  "reader": {
+   "model": "claude-haiku-5-5",
+   "status": "ok",
+   "ms": 3007,
+   "n_pool": 48,
+   "named": 3,
+   "dropped": 1,
+   "tokens": {
+    "in": 2,
+    "out": 299,
+    "cache_read": 0,
+    "cache_create": 11610
+   },
+   "cost_usd": 0.0024717000000000003
+  }
+ },
+ {
+  "id": "P2",
+  "verdict": {
+   "n": 0,
+   "rank": "-",
+   "result": "MISS"
+  },
+  "picks": [],
+  "reason": "reader named only 3 label(s) not in the pool",
+  "n_files": 5458,
+  "n_pool": 48,
+  "reader": {
+   "model": "claude-haiku-5-5",
+   "status": "ok",
+   "ms": 5222,
+   "n_pool": 48,
+   "named": 3,
+   "dropped": 3,
+   "tokens": {
+    "in": 2,
+    "out": 705,
+    "cache_read": 0,
+    "cache_create": 10518
+   },
+   "cost_usd": 0.0024563000000000002
+  }
+ },
+ {
+  "id": "P3",
+  "verdict": {
+   "n": 3,
+   "rank": "-",
+   "result": "MISS"
+  },
+  "picks": [
+   "librarian/2026-11-04.md:79-81",
+   "loop/handoff_how_handoffs_work_2026-11-04.md:6-9",
+   "librarian/2026-12-16.laptop.md:16-19"
+  ],
+  "reason": "3 passage(s)",
+  "n_files": 5458,
+  "n_pool": 48,
+  "reader": {
+   "model": "claude-haiku-5-5",
+   "status": "ok",
+   "ms": 3995,
+   "n_pool": 48,
+   "named": 3,
+   "dropped": 0,
+   "tokens": {
+    "in": 2,
+    "out": 590,
+    "cache_read": 0,
+    "cache_create": 11244
+   },
+   "cost_usd": 0.0025440000000000003
+  }
+ },
+ {
+  "id": "P4",
+  "verdict": {
+   "n": 3,
+   "rank": "-",
+   "result": "MISS"
+  },
+  "picks": [
+   "librarian/2026-12-16.md:2-5",
+   "librarian/2026-12-16.laptop.md:181-184",
+   "briefs/lighthouse_the_room.md:608-611"
+  ],
+  "reason": "3 passage(s)",
+  "n_files": 5458,
+  "n_pool": 48,
+  "reader": {
+   "model": "claude-haiku-5-5",
+   "status": "ok",
+   "ms": 1958,
+   "n_pool": 48,
+   "named": 3,
+   "dropped": 0,
+   "tokens": {
+    "in": 2,
+    "out": 77,
+    "cache_read": 0,
+    "cache_create": 10907
+   },
+   "cost_usd": 0.0022201
+  }
+ },
+ {
+  "id": "Q1",
+  "verdict": {
+   "n": 0,
+   "rank": "-",
+   "result": "pass"
+  },
+  "picks": [],
+  "reason": "reader named only 3 label(s) not in the pool",
+  "n_files": 5457,
+  "n_pool": 48,
+  "reader": {
+   "model": "claude-haiku-5-5",
+   "status": "ok",
+   "ms": 4203,
+   "n_pool": 48,
+   "named": 3,
+   "dropped": 3,
+   "tokens": {
+    "in": 2,
+    "out": 562,
+    "cache_read": 0,
+    "cache_create": 11931
+   },
+   "cost_usd": 0.0026674000000000003
+  }
+ },
+ {
+  "id": "Q2",
+  "verdict": {
+   "n": 3,
+   "rank": "-",
+   "result": "FAIL (3 passages)"
+  },
+  "picks": [
+   "librarian/2026-11-26.laptop.md:16-19",
+   "loop/packet_pane_band_resume_2026-12-16.md:59-62",
+   "librarian/2026-12-16.md:8-11"
+  ],
+  "reason": "3 passage(s)",
+  "n_files": 5457,
+  "n_pool": 48,
+  "reader": {
+   "model": "claude-haiku-5-5",
+   "status": "ok",
+   "ms": 4923,
+   "n_pool": 48,
+   "named": 3,
+   "dropped": 0,
+   "tokens": {
+    "in": 2,
+    "out": 707,
+    "cache_read": 0,
+    "cache_create": 12016
+   },
+   "cost_usd": 0.0027569000000000005
+  }
+ },
+ {
+  "id": "Q3",
+  "verdict": {
+   "n": 3,
+   "rank": "-",
+   "result": "FAIL (3 passages)"
+  },
+  "picks": [
+   "loop/handoff_lighthouse_2026-12-16-L.md:31-31",
+   "loop/handoff_lighthouse_2026-12-15-D.md:54-56",
+   "librarian/2026-12-06.laptop.md:125-128"
+  ],
+  "reason": "3 passage(s)",
+  "n_files": 5457,
+  "n_pool": 48,
+  "reader": {
+   "model": "claude-haiku-5-5",
+   "status": "ok",
+   "ms": 4718,
+   "n_pool": 48,
+   "named": 3,
+   "dropped": 0,
+   "tokens": {
+    "in": 2,
+    "out": 701,
+    "cache_read": 0,
+    "cache_create": 10787
+   },
+   "cost_usd": 0.0025081
+  }
+ },
+ {
+  "id": "Q4",
+  "verdict": {
+   "n": 0,
+   "rank": "-",
+   "result": "pass"
+  },
+  "picks": [],
+  "reason": "fewer than 2 content words",
+  "n_files": 0,
+  "n_pool": 0,
+  "reader": null
+ }
+]
