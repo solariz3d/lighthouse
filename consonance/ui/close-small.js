@@ -22,24 +22,68 @@
 
   function hide() { if (!clicked) root.hidden = true; }
 
+  // THREE ROW STATES. The tool decides (close-small.js `decide`, untouched here) and says "cut" or "skip" with its reason; this only
+  // says what that means for the seat. His catch: a 935k seat showed the same grey "skip" as a 21k one, and nothing said it was over
+  // the limit. So a skipped seat over the limit is its own row, and the tool's note (`coldNote`: listed to be cut before its next
+  // dispatch, or not) picks its plain sentence. The tool's words are not changed; other code reads them.
+  function rowState(s, big) {
+    if (s.action === 'cut') return 'cut';
+    if (s.note || (s.context != null && s.context > big)) return 'cold';
+    return 'fine';
+  }
+  const beforeNextJob = (s) => /before its next dispatch/.test(s.note || '');
+  const overSentence = (s) => `Over the limit (${k(s.context)}), but cold. This button leaves it alone: cutting it now would re-read all of `
+    + `it at full price. ${beforeNextJob(s) ? 'The app cuts it by itself just before its next job.' : 'It stays large until it is next used.'}`;
+  const named = (a) => a.map((s) => `${s.name} (${k(s.context)})`).join(', ');
+  const seatsWord = (n) => `${n} seat${n === 1 ? '' : 's'}`;
+
+  // The line above the table, always: what the button will do, and what happens to a seat over the limit that it leaves alone.
+  function summary(cut, cold) {
+    const head = cut.length ? `${seatsWord(cut.length)} will be cut: ${named(cut)}.`
+      : (cold.length ? 'No seat will be cut now.' : 'Nothing needs compacting.');
+    if (!cold.length) return head;
+    const one = cold.length === 1;
+    const soon = cold.filter(beforeNextJob), later = cold.filter((s) => !beforeNextJob(s));
+    let fate;
+    if (!later.length) fate = one ? 'It is handled before its next job.' : 'They are handled before their next jobs.';
+    else if (!soon.length) fate = one ? 'It stays large until it is next used.' : 'They stay large until they are next used.';
+    else {
+      const names = (a) => a.map((s) => s.name).join(', ');
+      fate = `${names(soon)} ${soon.length === 1 ? 'is handled before its next job' : 'are handled before their next jobs'}; `
+        + `${names(later)} ${later.length === 1 ? 'stays large until it is next used' : 'stay large until they are next used'}.`;
+    }
+    return `${head} ${seatsWord(cold.length)} ${one ? 'is' : 'are'} over the limit and cold: ${named(cold)}. ${fate}`;
+  }
+
   function show(list) {
     const seats = list.seats || [];
-    const cut = seats.filter((s) => s.action === 'cut');
-    const rows = seats.map((s) => `<tr class="${s.action === 'cut' ? 'cs-cut' : 'cs-skip'}">
+    const big = Number(list.big) || 300000;
+    const cut = seats.filter((s) => rowState(s, big) === 'cut');
+    const cold = seats.filter((s) => rowState(s, big) === 'cold');
+    const rows = seats.map((s) => {
+      const st = rowState(s, big);
+      const known = s.context != null;
+      const label = st === 'cut' ? 'CUT' : st === 'cold' ? 'over, cold' : (known ? 'fine' : '-');
+      const why = st === 'cut' ? s.reason : st === 'cold' ? overSentence(s)
+        : (known ? `${k(s.context)}, not over the ${k(big)} limit` : s.reason);
+      return `<tr class="cs-${st}">
         <td><b>${E(s.name)}</b></td><td>${s.ageMin == null ? '-' : `${E(s.ageMin)} min ago`}</td><td>${E(k(s.context))}</td>
-        <td>${s.action === 'cut' ? 'CUT' : 'skip'}</td><td class="stick-muted">${E(s.reason)}</td></tr>`).join('');
+        <td>${E(label)}</td><td>${E(why)}</td></tr>`;
+    }).join('');
     body.innerHTML = `
       <h2>Compact warm seats</h2>
+      <p id="cs-summary-line" class="cs-summary"><b>${E(summary(cut, cold))}</b></p>
       <p class="stick-muted">A seat is cut only when its last call is under ${E(list.warmMin)} minutes old AND its context is over ${E(k(list.big))}.
-        A cold seat is never cut: compacting it would read its whole context uncached. Each cut seat is first asked to write where it stands.</p>
-      <table class="cs-table"><tr><th>seat</th><th>last call</th><th>context</th><th></th><th>why</th></tr>${rows}</table>
+        A cold seat is never cut here: cutting it would re-read its whole context at full price. Each cut seat is first asked to write where it stands.</p>
+      <table class="cs-table"><tr><th>seat</th><th>last call</th><th>context</th><th></th><th>what happens</th></tr>${rows}</table>
       <p>
-        <button id="cs-go" class="btn accent" ${cut.length ? '' : 'disabled'}>Cut these ${cut.length} seat${cut.length === 1 ? '' : 's'}</button>
-        <button id="cs-cancel" class="btn">Cancel</button>
+        ${cut.length ? `<button id="cs-go" class="btn accent">Cut ${cut.length === 1 ? 'this seat' : `these ${cut.length} seats`}</button>` : ''}
+        <button id="cs-cancel" class="btn">${cut.length ? 'Cancel' : 'Close'}</button>
       </p>
       <p id="cs-note" class="stick-muted"></p>`;
     body.querySelector('#cs-cancel').onclick = hide;
     const go = body.querySelector('#cs-go');
+    if (!go) return;   // nothing to cut: no button to press
     go.onclick = async () => {
       if (clicked) return;
       clicked = true;
