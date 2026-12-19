@@ -1,0 +1,160 @@
+'use strict';
+// LOG-TRIM: a PostToolUse hook on the two shell tools (Bash, PowerShell) that
+// keeps a committee pane's long build and test output out of its context.
+// Every later request re-reads every earlier tool result, so a cargo or node test log a pane reads once is paid for on every turn after.
+//
+// THE MECHANISM, from the Claude Code hooks reference (code.claude.com/docs/en/hooks, PostToolUse decision control; CLI 2.1.353):
+// `hookSpecificOutput.updatedToolOutput` "Replaces the tool's output with the provided value before it is sent to Claude", and it "also works for
+// built-in tools". The command itself is never touched: the tool has already run, so its exit code, pipes, quoting and heredocs are its own.
+// PostToolUse runs only after a call that succeeded. A failed call goes to PostToolUseFailure, which has no field that replaces the output, and
+// Claude Code already cuts a failure to a head-and-tail excerpt of about 10,000 characters. So a failed call is never this hook's to trim.
+//
+// WHAT IT TRIMS, all of these, else it prints nothing and the output is untouched:
+//   - the seat is a lettered committee pane: CONSONANCE_PANE names a seat in <data>/letters.json with a letter, and it is none of the four
+//     fixed seats (MAIN, the librarian, the Third Place, Harmonia), which carry letters in that registry too;
+//   - the command runs a build or test runner at a command position (cargo, npm, node --test, a *.test.js, heavy-run.js, ...), so a file a
+//     pane reads through sed, cat, grep or git is never cut;
+//   - the response has the shell shape (string stdout), not interrupted, not an image, not a background start;
+//   - stdout and stderr together run over TRIM_OVER lines.
+// WHAT IT KEEPS: the first HEAD and last TAIL lines of each stream; every line with a failure word, with CONTEXT_BEFORE lines above and
+// CONTEXT_AFTER below (an assertion diff, a compiler's arrow and snippet); every summary line. Each gap is one marker line with its count.
+// The first line the pane sees names the full log, written first under <scratch>/trimlog/. A pane that reads that log through the shell gets
+// it whole (a command naming trimlog/ is never trimmed).
+// FAILS OPEN: no log written means no trim, and any error leaves the output whole and says so on stderr. It always exits 0.
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+
+const SHELL_TOOLS = new Set(['Bash', 'PowerShell']);
+const FIXED_SEATS = new Set([
+  '0c0c0c0a-0000-4000-8000-000000000a01',   // MAIN (main.rs MAIN_SID)
+  '0c0c0c0b-0000-4000-8000-00000000115b',   // the librarian (LIBRARIAN_SID)
+  '3d000000-0000-4000-8000-000000003d00',   // the Third Place (THIRD_PLACE_SID)
+  '4a000000-0000-4000-8000-0000004a4a01',   // Harmonia (HARMONIA_SID)
+]);
+const LETTER = /^[A-Z]\d{0,2}$/;
+const LOG_DIR = 'trimlog';
+const LEDGER = 'log-trim.jsonl';
+// 150 lines is about 6-10k characters of cargo output. Under it the saving is small against the cost of a pane missing a line it needed.
+// The docs' own example keeps the last 100 lines; the tail here is 60 because the failure and summary lines are kept wherever they are.
+// CONTEXT_BEFORE is 4 so a PowerShell error record's message line, four lines above its `+ CategoryInfo`, is kept with it.
+const TRIM_OVER = 150, HEAD = 10, TAIL = 60, CONTEXT_BEFORE = 4, CONTEXT_AFTER = 10;
+
+// A failure word. `error` only as a whole word, so a test named error_handling is not one; case-insensitive where tools vary. An MSVC
+// linker line (`fatal error LNK1104`) carries `error`, so it needs no pattern of its own.
+const FAILURE = [
+  /\berror\b/i, /\bFAILED\b/, /\bFAIL\b/, /\bfailures?:/, /panicked/, /^\s*not ok\b/, /\bassert/i, /^\s*(left|right|expected|actual)\s*:/,
+  /\bfatal\b/i, /\bexception\b/i, /Traceback/, /FullyQualifiedErrorId|CategoryInfo/, /\bundefined reference\b/,
+];
+// A summary line: libtest's (its `test result:` line always carries "N passed"), node --test's spec and TAP reporters, and the common
+// "N passed / N failed".
+const SUMMARY = [
+  /^\s*Running\b/, /^\s*Doc-tests\b/, /^---- .* ----$/, /^#\s*(tests|suites|pass|fail|cancelled|skipped|todo|duration_ms)\b/,
+  /^\s*ℹ\s*(tests|suites|pass|fail|cancelled|skipped|todo|duration_ms)\b/, /\b\d+ (passed|failed)\b/,
+];
+
+// A runner at a command position: the start, after ; & | ( or a newline, or after a bare `--` (heavy-run.js's own separator), past any
+// VAR=value prefixes and PowerShell's call operator.
+const POS = String.raw`(?:^|[;&|(\n]|\s--\s)\s*(?:[A-Za-z_][A-Za-z0-9_]*=\S*\s+)*(?:&\s*)?`;
+const RUNNER = String.raw`(?:cargo|rustc|npm|npx|pnpm|yarn|tsc|vitest|jest|mocha|pytest|go\s+test|dotnet|msbuild|make|gradle|mvn|Invoke-Pester)\b`;
+const NODE = String.raw`node(?:\.exe)?\b[^;&|\n]*?(?:--test\b|\.test\.[cm]?js\b|heavy-run\.js\b)`;
+const RUNS = new RegExp(`${POS}(?:${RUNNER}|${NODE})`, 'i');
+const READS_LOG = new RegExp(`${LOG_DIR}[\\\\/]`, 'i');
+
+function dataDir() {
+  const env = (process.env.CONSONANCE_DATA || '').trim();
+  if (env) return env;
+  try { const d = String((JSON.parse(fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^\uFEFF/, '')) || {}).data_dir || '').trim(); if (d) return d; } catch (_) { /* no config */ }
+  return path.join(os.homedir(), '.consonance');
+}
+
+/** The pane's letter, or null for any seat that is not a lettered committee pane. */
+function paneLetter(seat, dir) {
+  if (!seat || FIXED_SEATS.has(seat)) return null;
+  let letter; try { letter = JSON.parse(fs.readFileSync(path.join(dir, 'letters.json'), 'utf8').replace(/^\uFEFF/, ''))[seat]; } catch (_) { return null; }
+  return typeof letter === 'string' && LETTER.test(letter) ? letter : null;
+}
+
+const isRunner = (command) => typeof command === 'string' && RUNS.test(command) && !READS_LOG.test(command);
+const keeps = (line) => FAILURE.some((r) => r.test(line)) || SUMMARY.some((r) => r.test(line));
+
+/** One stream's kept text: head, tail, failure lines with their context, summary lines; each gap one marker line. */
+function trimStream(text) {
+  const ls = text.split('\n');
+  if (ls.length <= HEAD + TAIL) return text;
+  const keep = new Uint8Array(ls.length);
+  for (let i = 0; i < HEAD; i++) keep[i] = 1;
+  for (let i = ls.length - TAIL; i < ls.length; i++) keep[i] = 1;
+  for (let i = 0; i < ls.length; i++) {
+    if (FAILURE.some((r) => r.test(ls[i]))) { for (let j = Math.max(0, i - CONTEXT_BEFORE); j <= Math.min(ls.length - 1, i + CONTEXT_AFTER); j++) keep[j] = 1; }
+    else if (SUMMARY.some((r) => r.test(ls[i]))) keep[i] = 1;
+  }
+  const out = [];
+  for (let i = 0; i < ls.length;) {
+    if (keep[i]) { out.push(ls[i]); i++; continue; }
+    let j = i; while (j < ls.length && !keep[j]) j++;
+    out.push(`[log-trim] ${j - i} line${j - i === 1 ? '' : 's'} dropped`);
+    i = j;
+  }
+  return out.join('\n');
+}
+
+/** Write the full log first; its path, or throws. */
+function writeLog(root, letter, id, stdout, stderr) {
+  const dir = path.join(root, LOG_DIR);
+  fs.mkdirSync(dir, { recursive: true });
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+  const safeId = String(id || process.pid).replace(/[^A-Za-z0-9_-]/g, '').slice(-24) || String(process.pid);
+  const p = path.join(dir, `${letter.toLowerCase()}-${stamp}-${safeId}.log`);
+  fs.writeFileSync(p, stderr ? `${stdout}\n----- stderr -----\n${stderr}` : stdout);
+  return p;
+}
+
+function record(dir, row) {
+  try { fs.appendFileSync(path.join(dir, LEDGER), JSON.stringify({ t: new Date().toISOString(), ...row }) + '\n'); } catch (_) { /* bookkeeping must not break a turn */ }
+}
+
+/** The replacement tool response, or null to leave the output untouched. */
+function decide(payload, env = process.env) {
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return null;
+  if (payload.hook_event_name !== 'PostToolUse' || !SHELL_TOOLS.has(payload.tool_name)) return null;
+  const tr = payload.tool_response;
+  if (!tr || typeof tr !== 'object' || Array.isArray(tr) || typeof tr.stdout !== 'string') return null;
+  if (tr.interrupted || tr.isImage || tr.backgroundTaskId) return null;
+  if (!isRunner(payload.tool_input && payload.tool_input.command)) return null;
+  const stdout = tr.stdout, stderr = typeof tr.stderr === 'string' ? tr.stderr : '';
+  const count = stdout.split('\n').length + (stderr ? stderr.split('\n').length : 0);
+  if (count <= TRIM_OVER) return null;
+  const dir = dataDir();
+  const letter = paneLetter((env.CONSONANCE_PANE || '').trim(), dir);
+  if (!letter) return null;
+  const scratch = require('../tools/scratch.js');   // a literal, so install.ps1's require check sees it
+  const logPath = writeLog(scratch.scratchRoot(env), letter, payload.tool_use_id, stdout, stderr).replace(/\\/g, '/');
+  const outLines = stdout.split('\n').length, errLines = stderr ? stderr.split('\n').length : 0;
+  const keptOut = trimStream(stdout), keptErr = stderr ? trimStream(stderr) : stderr;
+  const notice = `[log-trim] ${outLines + errLines} lines (stdout ${outLines}, stderr ${errLines}) cut to the head, the tail, every failure line with its context and every summary line; full log: ${logPath}`
+    + ' (open it by section with the Read tool)';
+  const shown = { ...tr, stdout: `${notice}\n${keptOut}`, stderr: keptErr };
+  const before = Buffer.byteLength(stdout) + Buffer.byteLength(stderr), after = Buffer.byteLength(shown.stdout) + Buffer.byteLength(shown.stderr);
+  if (after >= before) return null;
+  record(dir, { seat: env.CONSONANCE_PANE, letter, tool: payload.tool_name, tool_use_id: payload.tool_use_id, before, after, log: logPath });
+  return shown;
+}
+
+function main() {
+  let payload; try { payload = JSON.parse(fs.readFileSync(0, 'utf8')); } catch (_) { return; }
+  let shown;
+  try { shown = decide(payload); } catch (e) {
+    process.stderr.write(`[log-trim] error, output left whole: ${e && e.message ? e.message : e}\n`);
+    return;
+  }
+  if (!shown) return;
+  process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PostToolUse', updatedToolOutput: shown } }));
+}
+
+if (require.main === module) {
+  try { main(); } catch (e) { try { process.stderr.write(`[log-trim] error, output left whole: ${e && e.message ? e.message : e}\n`); } catch (_) { /* nothing left to say it on */ } }
+  process.exit(0);
+}
+
+module.exports = { decide, trimStream, isRunner, paneLetter, keeps, TRIM_OVER, HEAD, TAIL };

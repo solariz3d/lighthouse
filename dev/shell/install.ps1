@@ -220,6 +220,11 @@ $files = @(
   # Added 2026-12-14 (L363, the chair 03:18Z; plan_sealed_scratch_2026-12-13.md §8: remind, don't gate) with its registration below, same commit. THE SEAL
   # REMINDER: a PostToolUse note on both hand-back rings naming the ringing seat's open, unsealed laps. It requires ..\tools\scratch.js (the row above, By delete-gate.js).
   @{ From = 'consonance\hooks\seal-reminder.js';           To = 'hooks\seal-reminder.js' }
+  # Added 2026-12-19 (D737, pass 3 of the pass loop, his usage inquiry) with its registration below, same commit. LOG-TRIM: a PostToolUse hook on the two shell
+  # tools that, for a lettered committee pane only, replaces a long build or test log (over 150 lines) with its head, tail, failure and summary lines through
+  # updatedToolOutput, after writing the full log under <scratch>\trimlog\. It requires ..\tools\scratch.js (the row above, By delete-gate.js). Install with
+  # -Only log-trim.js, and only on the adversarial review's GREEN (exo_memory/handback/p-d737-trimlog-review-B_2026-12-19.md).
+  @{ From = 'consonance\hooks\log-trim.js';                To = 'hooks\log-trim.js' }
   # Added 2026-10-02 (D212, the keeper's approval 13:42) with its registration below, same commit, same reason as the entries above. THE SOURCES GATE: a PreToolUse hook
   # on the same two hand-back verbs that DENIES a ring with no SOURCES: line or an item no call of this turn backs, fails open, logs every decision. Plan:
   # exo_memory/loop/plan_sources_gate_d212_2026-10-02.md. Install it with -Only sources-gate.js.
@@ -463,6 +468,10 @@ $register = @(
   # The seal reminder (L363): a note on both hand-back rings, never a block. One readdir of the scratch root; the default 10 s.
   @{ Event = 'PostToolUse';      Rel = 'hooks\seal-reminder.js';    Runner = 'node';
      Matcher = 'mcp__consonance__call_librarian|mcp__consonance__call_chair' }
+  # LOG-TRIM (D737): after a Bash or PowerShell call that succeeded. It exits at once with no output unless the seat is a lettered pane, the command runs a
+  # build or test runner and the output runs over 150 lines; it never blocks and fails open (output whole, a line on stderr). The default 10 s.
+  @{ Event = 'PostToolUse';      Rel = 'hooks\log-trim.js';         Runner = 'node';
+     Matcher = 'Bash|PowerShell' }
 )
 
 # DELIBERATELY UNMANAGED -- the THIRD STATE, named. A file in a manifest source directory that is
