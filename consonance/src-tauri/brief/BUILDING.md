@@ -351,7 +351,7 @@ the plan, register again.
   node is in that is neither red nor downstream of a red, the app rings Harmonia once, `[graph:<lap> →Harmonia]`, with
   every hand-back in the order of `nodes`, the gates that read each, and the red nodes and their descendants named not
   to land (their record only, branch kept). Harmonia not awake: that ring comes to you, red, with the reason, and the
-  baton is yours.
+  baton is yours. It comes once: the pass is settled, and a later hand_on under that registration rings no one.
 - **Refused at registration:** an `end` key, a cycle, a node no root reaches, a graph with no sink, a lap not open.
 - **Then:** commit the file, register it (`register_graph`, with your token), and dispatch each root node (one with no
   in-edge) yourself, with the usual three ledger steps. The app delivers the rest. An edit to the file after registering

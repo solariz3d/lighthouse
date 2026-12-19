@@ -728,7 +728,9 @@ pub enum Passed {
 /// finds every node in that is neither red nor downstream of a red (`pass_left`). A red does not stop the pass and does not ring
 /// MAIN: its row (`own`) goes on the ledger and the pass goes on. The ring carries every hand-back and names what is not to land.
 /// The join's lock and marker (`once`), so it is made once, never twice and never zero. Harmonia refusing (not awake) is the one
-/// way to MAIN: rung red with the reason and the pass's text, the baton to the chair once that ring went out. A ring to Harmonia
+/// way to MAIN: rung red with the reason and the pass's text, inside the fire (under the lock), the baton to the chair once that ring
+/// went out. A fallback that reached MAIN writes the marker too, so a late hand_on finds the pass Done (D736, O: B's hole); one that
+/// reached no one writes none, and the next caller rings again. A ring to Harmonia
 /// on a pass with a red writes the baton row to the panes' station (Harmonia's), so its landing ring is not refused out of turn.
 pub(crate) fn pass_once(
     ledger: &Path,
@@ -743,6 +745,7 @@ pub(crate) fn pass_once(
     let mut text = String::new();
     let mut queued = false;
     let mut reds: Vec<String> = Vec::new();
+    let mut fell: Option<(String, Result<String, String>)> = None;
     let joined = once(ledger, lap, digest, END_ROW_TO, &sinks(g), own, &|t| pass_left(t, lap, g, digest), &mut || {
         let now = std::fs::read_to_string(ledger).unwrap_or_default();
         let records = red_records(&now, lap, digest);
@@ -750,7 +753,17 @@ pub(crate) fn pass_once(
         text = pass_message(lap, g, root, &handed_back_now(ledger, lap, p), &records);
         let reply = harmonia(&text);
         match end_outcome(&reply) {
-            EndRing::Refused(why) => Err(why),
+            // D736 (O): MAIN is rung here, under the lock, so its ring is settled with the marker (B's hole: a late hand_on rang
+            // the pass again). Reached, the marker is written and a later caller is Done; not reached, no marker, the door open.
+            EndRing::Refused(why) => {
+                let rung = main(&fallback_message(lap, &p.from, letter, &why, &text));
+                let out = match &rung {
+                    Ok(how) => Ok(how.clone()),
+                    Err(_) => Err(why.clone()),
+                };
+                fell = Some((why, rung));
+                out
+            }
             h => {
                 queued = h == EndRing::Queued;
                 Ok(reply)
@@ -761,6 +774,13 @@ pub(crate) fn pass_once(
         Joined::Waiting(left) => Passed::Waiting(left),
         Joined::Done => Passed::Done,
         Joined::Failed(why) => Passed::Failed(why),
+        Joined::Fired(Ok(reply)) if fell.is_some() => {
+            let why = fell.map(|f| f.0).unwrap_or_default();
+            if let Err(e) = append_row(ledger, &main_baton_row(lap, &format!("graph: {END_TO} was not rung ({why})"), now_ms())) {
+                return Passed::Main { why, rung: Ok(format!("{reply} (the baton row was NOT written: {e})")) };
+            }
+            Passed::Main { why, rung: Ok(reply) }
+        }
         Joined::Fired(Ok(reply)) => {
             if !reds.is_empty() {
                 let note = format!("graph red: {}; {END_TO} lands the rest", reds.join(", "));
@@ -770,13 +790,10 @@ pub(crate) fn pass_once(
             }
             Passed::Harmonia { reply, text, queued }
         }
-        Joined::Fired(Err(why)) => {
-            let rung = main(&fallback_message(lap, &p.from, letter, &why, &text));
-            if rung.is_ok() {
-                let _ = append_row(ledger, &main_baton_row(lap, &format!("graph: {END_TO} was not rung ({why})"), now_ms()));
-            }
-            Passed::Main { why, rung }
-        }
+        Joined::Fired(Err(why)) => match fell {
+            Some((why, rung)) => Passed::Main { why, rung },
+            None => Passed::Main { why, rung: Err("MAIN was not tried".into()) },
+        },
     }
 }
 
@@ -1166,7 +1183,7 @@ fn settle(app: &tauri::AppHandle, letter: &str, p: &Prepared, root: Option<&Path
 /// it routes no dispute, each hand_on routed its own), labelled `[graph:<lap> →Harmonia]` and carrying every node's hand-back. A
 /// sink that is not the last says "green; waiting on <nodes left>" on the board and is retired at its green. The ringing sink:
 /// delivered, the exec retired it; queued behind Harmonia's turn, `settle` retires it; refused (Harmonia not awake), MAIN is rung
-/// red with the exec's words and the pass's text, and no marker is written (a retry is the chair's replan).
+/// red with the exec's words and the pass's text, and the marker is written once MAIN has it (a retry is the chair's replan).
 fn land_sink(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, root: Option<&Path>) {
     let lap = p.reg.lap.as_str();
     let e = land_edge(&p.graph, &p.from);
@@ -1181,7 +1198,7 @@ fn land_sink(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared,
             }
         }
         Passed::Done => {
-            crate::chair_audit(app, format!("hand_on {letter}: {} green; {END_TO} was rung already", label(lap, &p.from, END_TO)));
+            crate::chair_audit(app, format!("hand_on {letter}: {} green; the pass's one ring went out already ({END_TO}, or MAIN when {END_TO} was not awake)", label(lap, &p.from, END_TO)));
             if !crate::retire_after_ring(app, letter, &ring) {
                 crate::cut_at_handback_after_ring(app, letter, &ring);
             }
@@ -1254,7 +1271,7 @@ fn red(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, edge:
     let at = label(lap, &p.from, END_TO);
     let said = match settle(app, letter, p, root, Some(&own)) {
         Passed::Waiting(left) => format!("hand_on {letter}: {at} RED; the pass goes on: {END_TO} is rung once {} {} in", left.join(", "), if left.len() == 1 { "is" } else { "are" }),
-        Passed::Done => format!("hand_on {letter}: {at} RED after {END_TO} was rung: its record is on the ledger and the board, not in that ring"),
+        Passed::Done => format!("hand_on {letter}: {at} RED after the pass's one ring went out ({END_TO}, or MAIN when {END_TO} was not awake): its record is on the ledger and the board, not in that ring"),
         Passed::Harmonia { .. } | Passed::Main { .. } | Passed::Failed(_) => return,
     };
     crate::chair_audit(app, said);
@@ -2185,10 +2202,13 @@ mod tests {
         // AMENDED L378 (pane O), by rule: the refusal now leaves the join as Err (no marker) and `land_sink` rings MAIN red with it
         // AMENDED D735 (pane O), by move: the refusal is read in `pass_once`, which rings MAIN with the reason and the pass's text
         // (pinned by behaviour: `harmonia_asleep_falls_back_to_main_red_with_the_reason`)
+        // AMENDED D736 (pane O), by rule: MAIN is rung inside the fire, under the pass's lock, so a fallback that reached MAIN writes
+        // the marker (pinned by behaviour: `a_pass_that_fell_back_to_main_is_not_rung_again_by_a_late_descendant`)
         let e = body(&src("src/graph.rs"), "\npub(crate) fn pass_once(");
-        assert!(e.contains("EndRing::Refused(why) => Err(why),"), "a refused ring is no fire: {e}");
-        let red = e.find("Joined::Fired(Err(why)) => {").expect("a refused end ring goes to MAIN red");
-        assert!(e[red..].contains("main(&fallback_message(lap, &p.from, letter, &why, &text))") && !e.contains("address_row("), "{e}");
+        let refused = e.find("EndRing::Refused(why) => {").expect("a refused ring is read in the fire");
+        let main = e.find("main(&fallback_message(lap, &p.from, letter, &why, &text))").expect("a refused end ring goes to MAIN red");
+        let settled = e.find("match joined {").expect("the pass is settled after the lock");
+        assert!(refused < main && main < settled && !e.contains("address_row("), "{e}");
     }
 
     /// The end node is a node like any other before its ring: a second `hand_on` after its green `graph-edge` row is refused, and a
@@ -2337,7 +2357,8 @@ mod tests {
         assert!(m.starts_with("[graph:D900 n1→MAIN] RED") && m.contains(ASLEEP) && m.contains("[graph:D900 →Harmonia]"), "the reason and the pass's ring: {m}");
         let l = std::fs::read_to_string(&f).unwrap();
         drop_ledger(&f);
-        assert!(!join_fired(&l, "D900", END_ROW_TO, "d1"), "no marker on a refused ring");
+        // AMENDED D736 (pane O), by rule: a fallback that reached MAIN settles the pass (B's hole: no marker let a late hand_on ring again)
+        assert!(join_fired(&l, "D900", END_ROW_TO, "d1"), "the marker: the pass is settled at MAIN");
         let rows: Vec<serde_json::Value> = l.lines().filter_map(|x| serde_json::from_str(x).ok()).collect();
         assert_eq!(crate::lap_holders::lap_state(&rows, "D900"), crate::lap_holders::LapState::Open(Some("chair".into())), "the baton is the chair's");
     }
@@ -2351,6 +2372,7 @@ mod tests {
         let l = std::fs::read_to_string(&f).unwrap();
         drop_ledger(&f);
         assert!(!l.contains("handbacks-in"), "no baton row when no one was told: {l}");
+        assert!(!join_fired(&l, "D900", END_ROW_TO, "d1"), "no marker when no one was told");
     }
 
     #[test]
@@ -2401,7 +2423,9 @@ mod tests {
             drop_ledger(&f);
             assert_eq!(rings.load(SeqCst), 1, "round {round}: {outs:?}");
             assert_eq!(outs.iter().filter(|o| matches!(o, Passed::Harmonia { .. })).count(), 1, "round {round}: {outs:?}");
-            assert_eq!(outs.iter().filter(|o| **o == Passed::Done).count(), 1, "round {round}: {outs:?}");
+            // AMENDED D736 (pane O), the test was wrong: a loser that takes the lock before the winner's row is written reads
+            // Waiting (the winner's later read sees both rows and rings), so the loser is Done OR Waiting; the ring is still one.
+            assert!(outs.iter().all(|o| matches!(o, Passed::Harmonia { .. } | Passed::Done | Passed::Waiting(_))), "round {round}: {outs:?}");
         }
     }
 
@@ -2475,5 +2499,65 @@ mod tests {
         append_row(&f, &serde_json::json!({"b":2})).unwrap();
         assert_eq!(std::fs::read_to_string(&f).unwrap(), "{\"a\":1}\n{\"b\":2}\n");
         let _ = std::fs::remove_dir_all(&d);
+    }
+
+    // ---- D736 (O): a pass that fell back to MAIN is settled. B's two probes (D735 red-review), red first, then the fix. ----
+
+    /// Harmonia asleep at the pass, so MAIN is told the baton is the chair's. A red's descendant delivered before its parent's other
+    /// edge failed (a half fan-out) hands on later, Harmonia now awake: the pass was settled, so nobody is rung again.
+    #[test]
+    fn a_pass_that_fell_back_to_main_is_not_rung_again_by_a_late_descendant() {
+        let f = temp_ledger("fell-refire");
+        let regs = [reg("D901", "d1")];
+        write(&f, &[green_row("D901", "n1", "n2", "d1"), green_row("D901", "n5", END_ROW_TO, "d1")]);
+        let p1 = prep(&regs, FAN, "d1", true, "E", "C:/wt/exo_memory/handback/h1.md").unwrap();
+        let (mut to_h, mut to_m) = (Vec::<String>::new(), Vec::<String>::new());
+        let first = pass_once(&f, &p1, "E", None, Some(&red_of("D901", "n1", "n3", "d1")), &mut |_| ASLEEP.into(), &mut |t| { to_m.push(t.to_string()); Ok("delivered".into()) });
+        assert!(matches!(first, Passed::Main { rung: Ok(_), .. }), "{first:?}");
+        let p2 = prep(&regs, FAN, "d1", true, "O", "C:/wt/exo_memory/handback/h2.md").unwrap();
+        let sent = fan_out(&f, &p2, &|| 2, &mut |_, _| panic!("the join n4 waits on n3 for ever"));
+        assert!(matches!(sent[0].1, Joined::Waiting(_)), "{sent:?}");
+        let second = pass_once(&f, &p2, "O", None, None, &mut |t| { to_h.push(t.to_string()); "Harmonia: Received".into() }, &mut |t| { to_m.push(t.to_string()); Ok("delivered".into()) });
+        let l = std::fs::read_to_string(&f).unwrap();
+        drop_ledger(&f);
+        let rows: Vec<serde_json::Value> = l.lines().filter_map(|x| serde_json::from_str(x).ok()).collect();
+        assert_eq!(second, Passed::Done, "the pass was settled at MAIN");
+        assert_eq!((to_m.len(), to_h.len()), (1, 0), "one ring for one pass: MAIN once, Harmonia never");
+        assert_eq!(crate::lap_holders::lap_state(&rows, "D901"), crate::lap_holders::LapState::Open(Some("chair".into())), "the baton stays the chair's");
+    }
+
+    /// The same, Harmonia still asleep: MAIN is not rung red a second time for the same pass.
+    #[test]
+    fn a_pass_that_fell_back_to_main_does_not_ring_main_twice() {
+        let f = temp_ledger("fell-main-twice");
+        let regs = [reg("D901", "d1")];
+        write(&f, &[green_row("D901", "n1", "n2", "d1"), green_row("D901", "n5", END_ROW_TO, "d1")]);
+        let p1 = prep(&regs, FAN, "d1", true, "E", "C:/wt/exo_memory/handback/h1.md").unwrap();
+        let mut to_m = 0;
+        pass_once(&f, &p1, "E", None, Some(&red_of("D901", "n1", "n3", "d1")), &mut |_| ASLEEP.into(), &mut |_| { to_m += 1; Ok("delivered".into()) });
+        let p2 = prep(&regs, FAN, "d1", true, "O", "C:/wt/exo_memory/handback/h2.md").unwrap();
+        fan_out(&f, &p2, &|| 2, &mut |_, _| panic!("the join n4 waits on n3 for ever"));
+        let second = pass_once(&f, &p2, "O", None, None, &mut |_| ASLEEP.into(), &mut |_| { to_m += 1; Ok("delivered".into()) });
+        drop_ledger(&f);
+        assert_eq!(to_m, 1, "MAIN rung red for one pass {to_m} times: second={second:?}");
+    }
+
+    /// The edge: Harmonia asleep AND MAIN unreachable, so no one was told. The door stays open: the next caller, with Harmonia
+    /// awake, rings it.
+    #[test]
+    fn a_pass_that_reached_no_one_is_rung_by_the_next_caller() {
+        let f = temp_ledger("fell-nowhere");
+        let regs = [reg("D901", "d1")];
+        write(&f, &[green_row("D901", "n1", "n2", "d1"), green_row("D901", "n5", END_ROW_TO, "d1")]);
+        let p1 = prep(&regs, FAN, "d1", true, "E", "C:/wt/exo_memory/handback/h1.md").unwrap();
+        let first = pass_once(&f, &p1, "E", None, Some(&red_of("D901", "n1", "n3", "d1")), &mut |_| ASLEEP.into(), &mut |_| Err("the Main orchestrator is not awake".into()));
+        assert!(matches!(first, Passed::Main { rung: Err(_), .. }), "{first:?}");
+        let p2 = prep(&regs, FAN, "d1", true, "O", "C:/wt/exo_memory/handback/h2.md").unwrap();
+        fan_out(&f, &p2, &|| 2, &mut |_, _| panic!("the join n4 waits on n3 for ever"));
+        let mut to_h = 0;
+        let second = pass_once(&f, &p2, "O", None, None, &mut |_| { to_h += 1; "Harmonia: Received".into() }, &mut |_| panic!("Harmonia is awake"));
+        drop_ledger(&f);
+        assert!(matches!(second, Passed::Harmonia { .. }), "{second:?}");
+        assert_eq!(to_h, 1);
     }
 }
