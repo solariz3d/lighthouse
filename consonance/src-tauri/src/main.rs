@@ -1472,7 +1472,8 @@ fn spawn_claude_pane(app: AppHandle, pane_id: String, cwd: String, resume: bool,
     let raw_config = fs::read_to_string(config_path()).ok();
     let no_prompt = no_prompt_for(skip_perms, is_managed_cwd(&cwd), is_builder_dir_name(&cwd), raw_config.as_deref());
     let floor = floor_launch_for(is_managed_cwd(&cwd), is_builder_dir_name(&cwd), raw_config.as_deref());
-    if let Some((name, text)) = launch_settings(no_prompt, floor) {
+    // D737 (C): the librarian, the chair and Harmonia name their own seat's file at this same site (housed_launch_settings).
+    if let Some((name, text)) = launch_settings(no_prompt, floor).or_else(|| housed_launch_settings(&pane_id, raw_config.as_deref())) {
         match launch_settings_file(name, text) {
             Ok(p) => {
                 cmd.args(["--settings", &p]);
@@ -1480,7 +1481,10 @@ fn spawn_claude_pane(app: AppHandle, pane_id: String, cwd: String, resume: bool,
                     plog(&format!("NO PROMPT pane={pane_id}: --settings {p} (denyInsteadOfPrompting; \"builder_no_prompt\": false in the config turns it off)"));
                 }
                 if floor {
-                    plog(&format!("BUILDER FLOOR pane={pane_id}: --settings {p} (skillListingBudgetFraction 0.001; \"builder_floor\": false in the config puts it back)"));
+                    plog(&format!("BUILDER FLOOR pane={pane_id}: --settings {p} (skillListingBudgetFraction 0.001, unused skills and subagents hidden; \"builder_floor\": false in the config puts it back)"));
+                }
+                if !no_prompt && !floor {
+                    plog(&format!("SEAT FLOOR pane={pane_id}: --settings {p} (unused skills hidden; \"builder_floor\": false in the config puts it back)"));
                 }
             }
             Err(e) => plog(&format!("NO PROMPT / BUILDER FLOOR pane={pane_id}: the settings file {name} was not written ({e}); this pane prompts and lists skills as before")),
@@ -5895,7 +5899,53 @@ mod builder_floor_tests {
  * Monitor, SendMessage and Agent are used, so they stay. Same gate as the intake floor (a `sibling-` folder) plus the instances root
  * (a keeper's "+ Pane" folder is not touched, as L216), and the same switch: `"builder_floor": false` puts all of it back at the next
  * spawn, no rebuild. */
-const FLOOR_LAUNCH_SETTINGS: &str = r#"{"skillListingBudgetFraction":0.001}"#;
+/* D737 (C), the floor widened per seat from E's read of every seat's use, all history (handback/p-d737-skills-E_2026-12-19.md and
+ * its proposed_settings.json): a skill no seat's history shows Claude calling leaves the listing Claude reads and stays in his `/`
+ * menu ("user-invocable-only"); a subagent type the seat never used is denied, which also takes it out of the agent listing (E's
+ * probe: 9,941 to 7,133 B). Kept on in every seat: workflow-authoring (hidden, Claude Code inlines its reference into the Workflow
+ * tool, 5,774 to 23,595 B), claude-api, track-equations, update-config, duration-status, dataviz. The housed seats' files are
+ * `housed_launch_settings`'s. Rows: seat_launch_floor_tests. */
+macro_rules! bundled_skills_unused {
+    () => {
+        concat!(
+            r#""keybindings-help":"user-invocable-only","code-review":"user-invocable-only","simplify":"user-invocable-only","#,
+            r#""ship-local":"user-invocable-only","steward":"user-invocable-only","fewer-permission-prompts":"user-invocable-only","#,
+            r#""claude-approvals":"user-invocable-only","loop":"user-invocable-only","schedule":"user-invocable-only","#,
+            r#""eval-builder":"user-invocable-only","run":"user-invocable-only","plugin-authoring":"user-invocable-only","#,
+            r#""init":"user-invocable-only","security-review":"user-invocable-only""#
+        )
+    };
+}
+macro_rules! artifact_and_synced_skills {
+    () => {
+        concat!(
+            r#""artifact-design":"user-invocable-only","artifact-diagramming":"user-invocable-only","#,
+            r#""artifact-capabilities":"user-invocable-only","#,
+            r#""anthropic-skills:android-widget-builder":"user-invocable-only","anthropic-skills:built-in-browser":"user-invocable-only","#,
+            r#""anthropic-skills:chrome-browser":"user-invocable-only","anthropic-skills:computer-use":"user-invocable-only","#,
+            r#""anthropic-skills:deep-research":"user-invocable-only","anthropic-skills:docs":"user-invocable-only","#,
+            r#""anthropic-skills:docx":"user-invocable-only","anthropic-skills:google-workspace":"user-invocable-only","#,
+            r#""anthropic-skills:import-memory":"user-invocable-only","anthropic-skills:iphone-widget-builder":"user-invocable-only","#,
+            r#""anthropic-skills:morning":"user-invocable-only","anthropic-skills:pdf":"user-invocable-only","#,
+            r#""anthropic-skills:pptx":"user-invocable-only","anthropic-skills:skill-creator":"user-invocable-only","#,
+            r#""anthropic-skills:xlsx":"user-invocable-only""#
+        )
+    };
+}
+macro_rules! pane_agents_unused {
+    () => {
+        r#""Agent(claude)","Agent(critic)","Agent(general-purpose)","Agent(Plan)","Agent(statusline-setup)""#
+    };
+}
+const FLOOR_LAUNCH_SETTINGS: &str = concat!(
+    r#"{"skillListingBudgetFraction":0.001,"skillOverrides":{"#,
+    bundled_skills_unused!(),
+    ",",
+    artifact_and_synced_skills!(),
+    r#"},"permissions":{"deny":["#,
+    pane_agents_unused!(),
+    "]}}"
+);
 const FLOOR_DISALLOWED: &str = "Artifact";
 
 /// Does this spawn get the floor's launch flags? Pure: the caller hands in what it read.
@@ -5907,7 +5957,15 @@ fn floor_launch_for(managed: bool, builder_name: bool, raw_config: Option<&str>)
  * the first file is dropped), so a builder with both rules lost its no-prompt file to the floor's. A spawn now passes ONE file:
  * the no-prompt keys, the floor's key, or, when both rules apply, one file holding both. A pane with one rule gets that rule's file,
  * as before. */
-const BUILDER_LAUNCH_SETTINGS: &str = r#"{"permissions":{"denyInsteadOfPrompting":true},"skillListingBudgetFraction":0.001}"#;
+const BUILDER_LAUNCH_SETTINGS: &str = concat!(
+    r#"{"permissions":{"denyInsteadOfPrompting":true,"deny":["#,
+    pane_agents_unused!(),
+    r#"]},"skillListingBudgetFraction":0.001,"skillOverrides":{"#,
+    bundled_skills_unused!(),
+    ",",
+    artifact_and_synced_skills!(),
+    "}}"
+);
 
 /// Which one settings file this spawn names, and its fixed text; None for a spawn neither rule reaches. Pure.
 fn launch_settings(no_prompt: bool, floor: bool) -> Option<(&'static str, &'static str)> {
@@ -5928,6 +5986,196 @@ fn launch_settings_file(name: &str, text: &str) -> Result<String, String> {
     p.to_str().map(str::to_string).ok_or_else(|| "a non-UTF-8 data path".to_string())
 }
 
+/* D737 (C): the housed seats' launch. The librarian's floor was left out at L379; its first request was 37,373 tokens in E's probe
+ * and 31,338 with this file (handback/p-d737-skills-E_2026-12-19.md, arm 2 against arm 3). It keeps the Artifact tool and the three
+ * artifact skills (it publishes for him), and never gets denyInsteadOfPrompting. The chair and Harmonia hide the unused skills only:
+ * their surviving subagent history is too short to deny a type on. The Third Place has no row (its launch is its own). One file per
+ * spawn, at the one `--settings` site; `"builder_floor": false` puts all three back at the next spawn. */
+const LIBRARIAN_LAUNCH_SETTINGS: &str = concat!(
+    r#"{"skillListingBudgetFraction":0.001,"syncClaudeAiSkills":false,"skillOverrides":{"#,
+    bundled_skills_unused!(),
+    r#"},"permissions":{"deny":["Agent(claude)","Agent(critic)","Agent(room-reader)","Agent(Plan)","Agent(statusline-setup)"]}}"#
+);
+const HOUSED_LAUNCH_SETTINGS: &str = concat!(r#"{"skillOverrides":{"#, bundled_skills_unused!(), ",", artifact_and_synced_skills!(), "}}");
+
+/// The one settings file a housed seat's spawn names (the librarian, the chair, Harmonia), and its fixed text; None for any other id,
+/// or when the config's `"builder_floor": false` is set. Pure: the caller hands in what it read.
+fn housed_launch_settings(pane_id: &str, raw_config: Option<&str>) -> Option<(&'static str, &'static str)> {
+    if !builder_floor_on_from(raw_config.unwrap_or("")) {
+        return None;
+    }
+    match pane_id {
+        LIBRARIAN_SID => Some(("librarian-launch.settings.json", LIBRARIAN_LAUNCH_SETTINGS)),
+        MAIN_SID => Some(("main-launch.settings.json", HOUSED_LAUNCH_SETTINGS)),
+        HARMONIA_SID => Some(("harmonia-launch.settings.json", HOUSED_LAUNCH_SETTINGS)),
+        _ => None,
+    }
+}
+
+#[cfg(test)]
+mod seat_launch_floor_tests {
+    use super::*;
+    fn json(s: &str) -> serde_json::Value {
+        serde_json::from_str(s).expect("json")
+    }
+    // The fourteen bundled skills no seat's history shows Claude calling (E's table, all history).
+    const BUNDLED_UNUSED: [&str; 14] = [
+        "keybindings-help", "code-review", "simplify", "ship-local", "steward", "fewer-permission-prompts", "claude-approvals",
+        "loop", "schedule", "eval-builder", "run", "plugin-authoring", "init", "security-review",
+    ];
+    // The three artifact skills (the librarian's, kept there) and the fifteen claude.ai-synced skills.
+    const ARTIFACT_AND_SYNCED: [&str; 18] = [
+        "artifact-design", "artifact-diagramming", "artifact-capabilities",
+        "anthropic-skills:android-widget-builder", "anthropic-skills:built-in-browser", "anthropic-skills:chrome-browser",
+        "anthropic-skills:computer-use", "anthropic-skills:deep-research", "anthropic-skills:docs", "anthropic-skills:docx",
+        "anthropic-skills:google-workspace", "anthropic-skills:import-memory", "anthropic-skills:iphone-widget-builder",
+        "anthropic-skills:morning", "anthropic-skills:pdf", "anthropic-skills:pptx", "anthropic-skills:skill-creator",
+        "anthropic-skills:xlsx",
+    ];
+    // A name some seat has used: never hidden anywhere. workflow-authoring also because hiding it inlines its reference into the
+    // Workflow tool (5,774 to 23,595 B in E's probe).
+    const USED_SKILLS: [&str; 6] = ["workflow-authoring", "claude-api", "track-equations", "update-config", "duration-status", "dataviz"];
+    const PANE_AGENTS_USED: [&str; 5] = ["web-fetch", "researcher", "room-reader", "Explore", "claude-code-guide"];
+    const LIB_AGENTS_USED: [&str; 6] = ["general-purpose", "workflow-subagent", "researcher", "web-fetch", "Explore", "claude-code-guide"];
+    fn sorted(names: &[&str]) -> Vec<String> {
+        let mut v: Vec<String> = names.iter().map(|s| s.to_string()).collect();
+        v.sort();
+        v
+    }
+    /// The names a file hides, each checked to be hidden from Claude and kept in his menu.
+    fn hidden(v: &serde_json::Value) -> Vec<String> {
+        let Some(o) = v.get("skillOverrides").and_then(|o| o.as_object()) else { return vec![] };
+        for (k, val) in o {
+            assert_eq!(val, "user-invocable-only", "{k}: hidden from Claude, kept in his / menu");
+        }
+        let mut names: Vec<String> = o.keys().cloned().collect();
+        names.sort();
+        names
+    }
+    fn denied(v: &serde_json::Value) -> Vec<String> {
+        let mut d: Vec<String> = v["permissions"]["deny"].as_array().map(|a| a.iter().map(|x| x.as_str().expect("a rule").to_string()).collect()).unwrap_or_default();
+        d.sort();
+        d
+    }
+    fn keys(v: &serde_json::Value) -> Vec<String> {
+        let mut k: Vec<String> = v.as_object().expect("an object").keys().cloned().collect();
+        k.sort();
+        k
+    }
+    fn agents(names: &[&str]) -> Vec<String> {
+        sorted(&names.iter().map(|n| format!("Agent({n})")).collect::<Vec<_>>().iter().map(|s| s.as_str()).collect::<Vec<_>>())
+    }
+    fn all_seat_files() -> Vec<(&'static str, serde_json::Value)> {
+        let mut out = vec![("pane floor", json(FLOOR_LAUNCH_SETTINGS)), ("pane launch", json(BUILDER_LAUNCH_SETTINGS))];
+        for sid in [LIBRARIAN_SID, MAIN_SID, HARMONIA_SID] {
+            out.push((sid, json(housed_launch_settings(sid, None).expect("a housed seat's file").1)));
+        }
+        out
+    }
+
+    #[test]
+    fn the_librarian_launch_gets_its_floor_and_keeps_artifact() {
+        let (name, text) = housed_launch_settings(LIBRARIAN_SID, None).expect("the librarian's file");
+        assert_eq!(name, "librarian-launch.settings.json");
+        let v = json(text);
+        assert_eq!(keys(&v), sorted(&["permissions", "skillListingBudgetFraction", "skillOverrides", "syncClaudeAiSkills"]));
+        assert_eq!(v["skillListingBudgetFraction"], serde_json::json!(0.001), "the panes' floor since L225");
+        assert_eq!(v["syncClaudeAiSkills"], serde_json::json!(false), "the fifteen synced skills, none ever called");
+        assert_eq!(hidden(&v), sorted(&BUNDLED_UNUSED));
+        assert_eq!(denied(&v), agents(&["claude", "critic", "room-reader", "Plan", "statusline-setup"]));
+        assert_eq!(keys(&v["permissions"]), sorted(&["deny"]), "never denyInsteadOfPrompting: the librarian keeps its prompts");
+        // The Artifact tool and its three skills stay: no deny names it, and the floor's --disallowedTools never reaches this folder.
+        assert!(!text.contains("\"Artifact"), "no Artifact deny");
+        for a in ["artifact-design", "artifact-diagramming", "artifact-capabilities"] {
+            assert!(!hidden(&v).contains(&a.to_string()), "{a} stays listed for the librarian");
+        }
+        let lib = std::env::temp_dir().join("Consonance").join("instances").join("librarian").to_string_lossy().into_owned();
+        assert!(!floor_launch_for(true, is_builder_dir_name(&lib), None), "no --disallowedTools Artifact for the librarian");
+    }
+    #[test]
+    fn the_chair_and_harmonia_hide_only_the_unused_skills() {
+        let mut all = BUNDLED_UNUSED.to_vec();
+        all.extend(ARTIFACT_AND_SYNCED);
+        for (sid, file) in [(MAIN_SID, "main-launch.settings.json"), (HARMONIA_SID, "harmonia-launch.settings.json")] {
+            let (name, text) = housed_launch_settings(sid, None).expect("a file");
+            assert_eq!(name, file);
+            let v = json(text);
+            assert_eq!(keys(&v), sorted(&["skillOverrides"]), "{file}: no agent denies (too little surviving history), no budget");
+            assert_eq!(hidden(&v), sorted(&all), "{file}");
+        }
+    }
+    #[test]
+    fn a_builder_pane_hides_the_unused_skills_and_subagents() {
+        let mut all = BUNDLED_UNUSED.to_vec();
+        all.extend(ARTIFACT_AND_SYNCED);
+        for (what, text) in [("floor", FLOOR_LAUNCH_SETTINGS), ("launch", BUILDER_LAUNCH_SETTINGS)] {
+            let v = json(text);
+            assert_eq!(hidden(&v), sorted(&all), "{what}");
+            assert_eq!(denied(&v), agents(&["claude", "critic", "general-purpose", "Plan", "statusline-setup"]), "{what}");
+            assert_eq!(v["skillListingBudgetFraction"], serde_json::json!(0.001), "{what}");
+        }
+        assert_eq!(json(BUILDER_LAUNCH_SETTINGS)["permissions"]["denyInsteadOfPrompting"], serde_json::json!(true));
+        assert!(json(FLOOR_LAUNCH_SETTINGS)["permissions"].get("denyInsteadOfPrompting").is_none(), "the floor alone carries no no-prompt key");
+    }
+    #[test]
+    fn no_seat_hides_a_name_some_seat_has_used() {
+        for (what, v) in all_seat_files() {
+            for s in USED_SKILLS {
+                assert!(!hidden(&v).contains(&s.to_string()), "{what} hides {s}");
+            }
+        }
+        for text in [FLOOR_LAUNCH_SETTINGS, BUILDER_LAUNCH_SETTINGS] {
+            for a in agents(&PANE_AGENTS_USED) {
+                assert!(!denied(&json(text)).contains(&a), "a pane denies {a}, which panes use");
+            }
+        }
+        let lib = json(housed_launch_settings(LIBRARIAN_SID, None).expect("file").1);
+        for a in agents(&LIB_AGENTS_USED) {
+            assert!(!denied(&lib).contains(&a), "the librarian denies {a}, which it uses");
+        }
+    }
+    #[test]
+    fn a_seat_with_no_row_is_unchanged() {
+        assert_eq!(housed_launch_settings(THIRD_PLACE_SID, None), None, "the Third Place: its launch is its own");
+        assert_eq!(housed_launch_settings("5bf9d657-0000-4000-8000-000000000000", None), None, "a builder pane's file comes from launch_settings");
+        assert_eq!(housed_launch_settings("", None), None);
+        assert_eq!(launch_settings(false, false), None, "a fresh pane, a body, a keeper's + Pane");
+    }
+    #[test]
+    fn the_one_switch_puts_every_seat_back() {
+        let off = Some(r#"{"builder_floor": false}"#);
+        for sid in [LIBRARIAN_SID, MAIN_SID, HARMONIA_SID] {
+            assert_eq!(housed_launch_settings(sid, off), None, "{sid}: \"builder_floor\": false");
+            assert!(housed_launch_settings(sid, Some("{}")).is_some(), "{sid}: a config without the switch");
+            assert!(housed_launch_settings(sid, Some("not json")).is_some(), "{sid}: an unreadable config is not the switch");
+        }
+        let pane = launch_settings(no_prompt_for(true, true, true, off), floor_launch_for(true, true, off));
+        assert_eq!(pane, Some(("builder-no-prompt.settings.json", NO_PROMPT_SETTINGS)), "a pane keeps only its no-prompt key");
+    }
+    #[test]
+    fn every_seat_file_is_one_claude_code_loads() {
+        for (what, v) in all_seat_files() {
+            if let Some(f) = v.get("skillListingBudgetFraction") {
+                let f = f.as_f64().expect("a number");
+                assert!(f > 0.0 && f <= 0.001, "{what}: 0 is refused with the whole file");
+            }
+            for rule in denied(&v) {
+                assert!(rule.starts_with("Agent(") && rule.ends_with(')') && rule.len() > 7, "{what}: {rule}");
+            }
+        }
+    }
+    #[test]
+    fn the_spawn_names_the_housed_seats_file_at_its_one_settings_site() {
+        let s = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/main.rs")).unwrap();
+        let spawn = &s[s.find("fn spawn_claude_pane(").expect("the spawn")..];
+        let spawn = &spawn[..spawn.find("\n}\n").unwrap()];
+        assert_eq!(spawn.matches("\"--settings\"").count(), 1, "one site: the last --settings given is the only one applied");
+        let pick = "launch_settings(no_prompt, floor).or_else(|| housed_launch_settings(&pane_id, raw_config.as_deref()))";
+        assert!(spawn.contains(pick), "a pane's rules first, then the housed seat's, from the config the spawn read");
+        assert_eq!(spawn.matches("housed_launch_settings(").count(), 1, "asked once");
+    }
+}
+
 #[cfg(test)]
 mod one_settings_tests {
     use super::*;
@@ -5937,8 +6185,12 @@ mod one_settings_tests {
     #[test]
     fn a_builder_with_both_rules_gets_one_file_holding_both() {
         let (name, text) = launch_settings(true, true).expect("a file");
-        let mut both = json(NO_PROMPT_SETTINGS);
-        both.as_object_mut().unwrap().extend(json(FLOOR_LAUNCH_SETTINGS).as_object().unwrap().clone());
+        // AMENDED BY NAME (D737, C): the floor now carries `permissions.deny` too, so a shallow merge would drop one rule's
+        // `permissions`; the two rules' `permissions` keys are merged into one object, as the combined file holds them.
+        let mut both = json(FLOOR_LAUNCH_SETTINGS);
+        let mut perms = both.get("permissions").cloned().unwrap_or_else(|| serde_json::json!({}));
+        perms.as_object_mut().unwrap().extend(json(NO_PROMPT_SETTINGS)["permissions"].as_object().unwrap().clone());
+        both.as_object_mut().unwrap().insert("permissions".into(), perms);
         assert_eq!(json(text), both, "the no-prompt keys and the floor's key, nothing else");
         assert_eq!(json(text)["permissions"]["denyInsteadOfPrompting"], serde_json::json!(true));
         assert_eq!(json(text)["skillListingBudgetFraction"], json(FLOOR_LAUNCH_SETTINGS)["skillListingBudgetFraction"]);
@@ -5975,7 +6227,8 @@ mod one_settings_tests {
         let spawn = &s[s.find("fn spawn_claude_pane(").expect("the spawn")..];
         let spawn = &spawn[..spawn.find("\n}\n").unwrap()];
         assert_eq!(spawn.matches("\"--settings\"").count(), 1, "one --settings site: the last one given is the only one applied");
-        let block = "    if let Some((name, text)) = launch_settings(no_prompt, floor) {\n        match launch_settings_file(name, text) {\n            Ok(p) => {\n                cmd.args([\"--settings\", &p]);";
+        // AMENDED BY NAME (D737, C): the one site now also names a housed seat's file (seat_launch_floor_tests pins the pick).
+        let block = "    if let Some((name, text)) = launch_settings(no_prompt, floor).or_else(|| housed_launch_settings(&pane_id, raw_config.as_deref())) {\n        match launch_settings_file(name, text) {\n            Ok(p) => {\n                cmd.args([\"--settings\", &p]);";
         assert!(spawn.contains(block), "the one file, named by launch_settings from both rules");
         let file = &s[s.find("fn launch_settings_file(").expect("the writer")..];
         let file = &file[..file.find("\n}\n").unwrap()];
@@ -6013,7 +6266,13 @@ mod floor_launch_tests {
         assert_eq!(FLOOR_DISALLOWED, "Artifact", "Monitor, SendMessage and Agent are used; leaving Skill out grows Workflow");
         let v: serde_json::Value = serde_json::from_str(FLOOR_LAUNCH_SETTINGS).expect("json");
         // AMENDED BY NAME (L225, the repair): it pinned 0, which Claude Code refuses with the whole file (one_settings_tests).
-        assert_eq!(v, serde_json::json!({ "skillListingBudgetFraction": 0.001 }), "the listing budget and nothing else");
+        // AMENDED BY NAME (D737, C): the floor now also hides the skills and denies the subagents no pane has used (E's read, all
+        // history); their names are pinned in seat_launch_floor_tests. The budget is unchanged, and nothing else rides the file.
+        assert_eq!(v["skillListingBudgetFraction"], serde_json::json!(0.001), "the listing budget");
+        let mut k: Vec<&String> = v.as_object().unwrap().keys().collect();
+        k.sort();
+        assert_eq!(k, ["permissions", "skillListingBudgetFraction", "skillOverrides"], "and nothing else");
+        assert_eq!(v["permissions"].as_object().unwrap().keys().collect::<Vec<_>>(), ["deny"], "only the subagent denies");
     }
     #[test]
     fn r1_the_spawn_passes_the_floor_rule_exactly_what_it_read() {
