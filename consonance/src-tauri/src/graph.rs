@@ -2275,14 +2275,20 @@ mod tests {
 
     // ---- D735 (pane O): the red route, D733 piece 1. A red is the pass's, not the chair's. ----
 
+    /// A worktree's absolute hand-back path, as a pane hands it on. Rooted in the temp dir, forward slashes,
+    /// so it is absolute on every platform and the file carries no drive-letter literal.
+    fn wt(n: &str) -> String {
+        let t = std::env::temp_dir().display().to_string().replace('\\', "/");
+        format!("{}/graph-test-wt/exo_memory/handback/h{n}.md", t.trim_end_matches('/'))
+    }
     /// A ledger's rows, as the hand_ons write them: a green row carrying its path, or a red row with its record.
     fn green_row(lap: &str, from: &str, to: &str, d: &str) -> serde_json::Value {
-        carrying(edge_row(lap, from, Some(to), &["scope".into()], true, 1, d), &format!("C:/wt/exo_memory/handback/h{}.md", &from[1..]))
+        carrying(edge_row(lap, from, Some(to), &["scope".into()], true, 1, d), &wt(&from[1..]))
     }
     fn red_of(lap: &str, from: &str, to: &str, d: &str) -> serde_json::Value {
         let e = Edge { from: from.into(), to: to.into(), gates: vec!["tests".into()] };
         let r = [GateResult { ok: false, name: "tests".into(), out: "1 failed: the_route\n".into() }];
-        red_row(lap, from, Some(&e), "1 of 1 gates red", &r, 1, d, &format!("C:/wt/exo_memory/handback/h{}.md", &from[1..]))
+        red_row(lap, from, Some(&e), "1 of 1 gates red", &r, 1, d, &wt(&from[1..]))
     }
     fn write(f: &Path, rows: &[serde_json::Value]) {
         for r in rows {
@@ -2309,14 +2315,14 @@ mod tests {
     #[test]
     fn a_red_edge_rings_harmonia_not_main_with_every_hand_back_and_the_red_s_record() {
         let f = temp_ledger("red-harmonia");
-        let p = prep(&[reg("D900", "d1")], G, "d1", true, "C", "C:/wt/exo_memory/handback/h1.md").unwrap();
+        let p = prep(&[reg("D900", "d1")], G, "d1", true, "C", &wt("1")).unwrap();
         let (mut h, mut m) = (Vec::new(), 0);
         let out = pass_once(&f, &p, "C", None, Some(&red_of("D900", "n1", "n2", "d1")), &mut |t| { h.push(t.to_string()); "Harmonia: Received".into() }, &mut |_| { m += 1; Ok("x".into()) });
         assert!(matches!(out, Passed::Harmonia { queued: false, .. }), "{out:?}");
         assert_eq!((h.len(), m), (1, 0), "Harmonia once, MAIN never");
         let t = &h[0];
         assert!(t.starts_with("[graph:D900 →Harmonia] "), "{t}");
-        assert!(t.contains("n1 (pane C): C:/wt/exo_memory/handback/h1.md — RED, not to land: 1 of 1 gates red"), "the red's hand-back and why: {t}");
+        assert!(t.contains(&format!("n1 (pane C): {} — RED, not to land: 1 of 1 gates red", wt("1"))), "the red's hand-back and why: {t}");
         assert!(t.contains("gate tests: RED — 1 failed: the_route"), "the red's gate output: {t}");
         assert!(t.contains("n2 (pane O): exo_memory/handback/h2.md — downstream of a red, not to land"), "{t}");
         assert!(t.contains("n3 (pane A): exo_memory/handback/h3.md — downstream of a red, not to land"), "{t}");
@@ -2335,20 +2341,20 @@ mod tests {
         let regs = [reg("D901", "d1")];
         write(&f, &[green_row("D901", "n1", "n2", "d1"), green_row("D901", "n1", "n3", "d1"), green_row("D901", "n2", "n4", "d1"), green_row("D901", "n3", "n4", "d1")]);
         write(&f, &[red_of("D901", "n5", END_ROW_TO, "d1")]);
-        let p4 = prep(&regs, FAN, "d1", true, "B", "C:/wt/exo_memory/handback/h4.md").unwrap();
-        let own = carrying(edge_row("D901", "n4", Some(END_ROW_TO), &["scope".into()], true, 1, "d1"), "C:/wt/exo_memory/handback/h4.md");
+        let p4 = prep(&regs, FAN, "d1", true, "B", &wt("4")).unwrap();
+        let own = carrying(edge_row("D901", "n4", Some(END_ROW_TO), &["scope".into()], true, 1, "d1"), &wt("4"));
         let mut rings = Vec::new();
         let out = pass_once(&f, &p4, "B", None, Some(&own), &mut |t| { rings.push(t.to_string()); "Harmonia: Received".into() }, &mut |_| panic!("MAIN"));
         drop_ledger(&f);
         assert!(matches!(out, Passed::Harmonia { .. }), "{out:?}");
         let t = &rings[0];
-        assert!(t.contains("n5 (pane P): C:/wt/exo_memory/handback/h5.md — RED, not to land"), "the red's own path, from its row: {t}");
+        assert!(t.contains(&format!("n5 (pane P): {} — RED, not to land", wt("5"))), "the red's own path, from its row: {t}");
     }
 
     #[test]
     fn harmonia_asleep_falls_back_to_main_red_with_the_reason() {
         let f = temp_ledger("red-asleep");
-        let p = prep(&[reg("D900", "d1")], G, "d1", true, "C", "C:/wt/exo_memory/handback/h1.md").unwrap();
+        let p = prep(&[reg("D900", "d1")], G, "d1", true, "C", &wt("1")).unwrap();
         let mut to_main = Vec::new();
         let out = pass_once(&f, &p, "C", None, Some(&red_of("D900", "n1", "n2", "d1")), &mut |_| ASLEEP.into(), &mut |t| { to_main.push(t.to_string()); Ok("delivered".into()) });
         assert_eq!(out, Passed::Main { why: ASLEEP.into(), rung: Ok("delivered".into()) });
@@ -2366,7 +2372,7 @@ mod tests {
     #[test]
     fn harmonia_asleep_and_main_unreachable_moves_no_baton() {
         let f = temp_ledger("red-nowhere");
-        let p = prep(&[reg("D900", "d1")], G, "d1", true, "C", "C:/wt/exo_memory/handback/h1.md").unwrap();
+        let p = prep(&[reg("D900", "d1")], G, "d1", true, "C", &wt("1")).unwrap();
         let out = pass_once(&f, &p, "C", None, Some(&red_of("D900", "n1", "n2", "d1")), &mut |_| ASLEEP.into(), &mut |_| Err("the Main orchestrator is not awake".into()));
         assert_eq!(out, Passed::Main { why: ASLEEP.into(), rung: Err("the Main orchestrator is not awake".into()) });
         let l = std::fs::read_to_string(&f).unwrap();
@@ -2379,23 +2385,23 @@ mod tests {
     fn a_join_still_waiting_when_the_red_fires_waits_for_every_non_descendant() {
         let f = temp_ledger("red-join");
         let regs = [reg("D901", "d1")];
-        let g1 = prep(&regs, FAN, "d1", true, "E", "C:/wt/exo_memory/handback/h1.md").unwrap();
+        let g1 = prep(&regs, FAN, "d1", true, "E", &wt("1")).unwrap();
         fan_out(&f, &g1, &|| 1, &mut |_, _| Ok("delivered".into()));
-        let g2 = prep(&regs, FAN, "d1", true, "O", "C:/wt/exo_memory/handback/h2.md").unwrap();
+        let g2 = prep(&regs, FAN, "d1", true, "O", &wt("2")).unwrap();
         assert!(matches!(fan_out(&f, &g2, &|| 1, &mut |_, _| Ok("delivered".into()))[0].1, Joined::Waiting(_)), "the join n4 waits on n3");
         let mut rings = Vec::new();
-        let p3 = prep(&regs, FAN, "d1", true, "C", "C:/wt/exo_memory/handback/h3.md").unwrap();
+        let p3 = prep(&regs, FAN, "d1", true, "C", &wt("3")).unwrap();
         let out = pass_once(&f, &p3, "C", None, Some(&red_of("D901", "n3", "n4", "d1")), &mut |t| { rings.push(t.to_string()); "Harmonia: Received".into() }, &mut |_| panic!("MAIN"));
         assert_eq!(out, Passed::Waiting(ids(&["n5"])), "n4 is downstream of the red; n5 is not, and is not in");
         assert!(rings.is_empty(), "no ring while a non-descendant is out");
-        let p5 = prep(&regs, FAN, "d1", true, "P", "C:/wt/exo_memory/handback/h5.md").unwrap();
-        let own = carrying(edge_row("D901", "n5", Some(END_ROW_TO), &["scope".into()], true, 1, "d1"), "C:/wt/exo_memory/handback/h5.md");
+        let p5 = prep(&regs, FAN, "d1", true, "P", &wt("5")).unwrap();
+        let own = carrying(edge_row("D901", "n5", Some(END_ROW_TO), &["scope".into()], true, 1, "d1"), &wt("5"));
         let out = pass_once(&f, &p5, "P", None, Some(&own), &mut |t| { rings.push(t.to_string()); "Harmonia: Received".into() }, &mut |_| panic!("MAIN"));
         assert!(matches!(out, Passed::Harmonia { .. }), "{out:?}");
         assert_eq!(rings.len(), 1);
         let t = &rings[0];
         assert!(t.contains("with a red at n3") && t.contains("From n3, n4 land NO code"), "{t}");
-        assert!(t.contains("n2 (pane O): C:/wt/exo_memory/handback/h2.md — gates passed (→n4: scope)"), "n2 is not downstream of the red: {t}");
+        assert!(t.contains(&format!("n2 (pane O): {} — gates passed (→n4: scope)", wt("2"))), "n2 is not downstream of the red: {t}");
         assert!(t.contains("n4 (pane B): handback/h4.md — downstream of a red, not to land"), "{t}");
         let again = pass_once(&f, &p5, "P", None, None, &mut |_| panic!("a second ring"), &mut |_| panic!("MAIN"));
         drop_ledger(&f);
@@ -2411,8 +2417,8 @@ mod tests {
             write(&f, &[green_row("D901", "n1", "n2", "d1"), green_row("D901", "n1", "n3", "d1"), green_row("D901", "n2", "n4", "d1"), green_row("D901", "n3", "n4", "d1")]);
             let rings = AtomicUsize::new(0);
             let start = std::sync::Barrier::new(2);
-            let p4 = prep(&regs, FAN, "d1", true, "B", "C:/wt/exo_memory/handback/h4.md").unwrap();
-            let p5 = prep(&regs, FAN, "d1", true, "P", "C:/wt/exo_memory/handback/h5.md").unwrap();
+            let p4 = prep(&regs, FAN, "d1", true, "B", &wt("4")).unwrap();
+            let p5 = prep(&regs, FAN, "d1", true, "P", &wt("5")).unwrap();
             let red4 = red_of("D901", "n4", END_ROW_TO, "d1");
             let green5 = green_row("D901", "n5", END_ROW_TO, "d1");
             let outs: Vec<Passed> = std::thread::scope(|s| {
@@ -2435,10 +2441,10 @@ mod tests {
         let regs = [reg("D901", "d1")];
         write(&f, &[green_row("D901", "n1", "n2", "d1"), green_row("D901", "n1", "n3", "d1"), green_row("D901", "n2", "n4", "d1"), green_row("D901", "n3", "n4", "d1")]);
         let mut rings = Vec::new();
-        let p4 = prep(&regs, FAN, "d1", true, "B", "C:/wt/exo_memory/handback/h4.md").unwrap();
+        let p4 = prep(&regs, FAN, "d1", true, "B", &wt("4")).unwrap();
         let out = pass_once(&f, &p4, "B", None, Some(&green_row("D901", "n4", END_ROW_TO, "d1")), &mut |t| { rings.push(t.to_string()); "x".into() }, &mut |_| panic!("MAIN"));
         assert_eq!(out, Passed::Waiting(ids(&["n5"])));
-        let p5 = prep(&regs, FAN, "d1", true, "P", "C:/wt/exo_memory/handback/h5.md").unwrap();
+        let p5 = prep(&regs, FAN, "d1", true, "P", &wt("5")).unwrap();
         let out = pass_once(&f, &p5, "P", None, Some(&green_row("D901", "n5", END_ROW_TO, "d1")), &mut |t| { rings.push(t.to_string()); "queued for 4a000000 — it is being started again".into() }, &mut |_| panic!("MAIN"));
         assert!(matches!(out, Passed::Harmonia { queued: true, .. }), "{out:?}");
         assert_eq!(rings.len(), 1);
@@ -2456,7 +2462,7 @@ mod tests {
         let chair = serde_json::json!({"lap":"D900","stage":"chain","chain":"working","holder":"chair","at":2,"by":"chair","gate":"retake"});
         let f = temp_ledger("red-baton");
         write(&f, &[open, chair]);
-        let p = prep(&[reg("D900", "d1")], G, "d1", true, "C", "C:/wt/exo_memory/handback/h1.md").unwrap();
+        let p = prep(&[reg("D900", "d1")], G, "d1", true, "C", &wt("1")).unwrap();
         pass_once(&f, &p, "C", None, Some(&red_of("D900", "n1", "n2", "d1")), &mut |_| "Harmonia: Received".into(), &mut |_| panic!("MAIN"));
         let rows: Vec<serde_json::Value> = std::fs::read_to_string(&f).unwrap().lines().filter_map(|x| serde_json::from_str(x).ok()).collect();
         drop_ledger(&f);
@@ -2510,11 +2516,11 @@ mod tests {
         let f = temp_ledger("fell-refire");
         let regs = [reg("D901", "d1")];
         write(&f, &[green_row("D901", "n1", "n2", "d1"), green_row("D901", "n5", END_ROW_TO, "d1")]);
-        let p1 = prep(&regs, FAN, "d1", true, "E", "C:/wt/exo_memory/handback/h1.md").unwrap();
+        let p1 = prep(&regs, FAN, "d1", true, "E", &wt("1")).unwrap();
         let (mut to_h, mut to_m) = (Vec::<String>::new(), Vec::<String>::new());
         let first = pass_once(&f, &p1, "E", None, Some(&red_of("D901", "n1", "n3", "d1")), &mut |_| ASLEEP.into(), &mut |t| { to_m.push(t.to_string()); Ok("delivered".into()) });
         assert!(matches!(first, Passed::Main { rung: Ok(_), .. }), "{first:?}");
-        let p2 = prep(&regs, FAN, "d1", true, "O", "C:/wt/exo_memory/handback/h2.md").unwrap();
+        let p2 = prep(&regs, FAN, "d1", true, "O", &wt("2")).unwrap();
         let sent = fan_out(&f, &p2, &|| 2, &mut |_, _| panic!("the join n4 waits on n3 for ever"));
         assert!(matches!(sent[0].1, Joined::Waiting(_)), "{sent:?}");
         let second = pass_once(&f, &p2, "O", None, None, &mut |t| { to_h.push(t.to_string()); "Harmonia: Received".into() }, &mut |t| { to_m.push(t.to_string()); Ok("delivered".into()) });
@@ -2532,10 +2538,10 @@ mod tests {
         let f = temp_ledger("fell-main-twice");
         let regs = [reg("D901", "d1")];
         write(&f, &[green_row("D901", "n1", "n2", "d1"), green_row("D901", "n5", END_ROW_TO, "d1")]);
-        let p1 = prep(&regs, FAN, "d1", true, "E", "C:/wt/exo_memory/handback/h1.md").unwrap();
+        let p1 = prep(&regs, FAN, "d1", true, "E", &wt("1")).unwrap();
         let mut to_m = 0;
         pass_once(&f, &p1, "E", None, Some(&red_of("D901", "n1", "n3", "d1")), &mut |_| ASLEEP.into(), &mut |_| { to_m += 1; Ok("delivered".into()) });
-        let p2 = prep(&regs, FAN, "d1", true, "O", "C:/wt/exo_memory/handback/h2.md").unwrap();
+        let p2 = prep(&regs, FAN, "d1", true, "O", &wt("2")).unwrap();
         fan_out(&f, &p2, &|| 2, &mut |_, _| panic!("the join n4 waits on n3 for ever"));
         let second = pass_once(&f, &p2, "O", None, None, &mut |_| ASLEEP.into(), &mut |_| { to_m += 1; Ok("delivered".into()) });
         drop_ledger(&f);
@@ -2549,10 +2555,10 @@ mod tests {
         let f = temp_ledger("fell-nowhere");
         let regs = [reg("D901", "d1")];
         write(&f, &[green_row("D901", "n1", "n2", "d1"), green_row("D901", "n5", END_ROW_TO, "d1")]);
-        let p1 = prep(&regs, FAN, "d1", true, "E", "C:/wt/exo_memory/handback/h1.md").unwrap();
+        let p1 = prep(&regs, FAN, "d1", true, "E", &wt("1")).unwrap();
         let first = pass_once(&f, &p1, "E", None, Some(&red_of("D901", "n1", "n3", "d1")), &mut |_| ASLEEP.into(), &mut |_| Err("the Main orchestrator is not awake".into()));
         assert!(matches!(first, Passed::Main { rung: Err(_), .. }), "{first:?}");
-        let p2 = prep(&regs, FAN, "d1", true, "O", "C:/wt/exo_memory/handback/h2.md").unwrap();
+        let p2 = prep(&regs, FAN, "d1", true, "O", &wt("2")).unwrap();
         fan_out(&f, &p2, &|| 2, &mut |_, _| panic!("the join n4 waits on n3 for ever"));
         let mut to_h = 0;
         let second = pass_once(&f, &p2, "O", None, None, &mut |_| { to_h += 1; "Harmonia: Received".into() }, &mut |_| panic!("Harmonia is awake"));

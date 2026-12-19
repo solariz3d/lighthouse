@@ -1,0 +1,13 @@
+{
+ "panes_skills": true,
+ "MAIN_skills": true,
+ "Harmonia_skills": true,
+ "LIB_skills": true,
+ "all_values_user_invocable_only": true,
+ "panes_deny": "[\"Agent(claude)\",\"Agent(critic)\",\"Agent(general-purpose)\",\"Agent(Plan)\",\"Agent(statusline-setup)\"]",
+ "LIB_deny": "[\"Agent(claude)\",\"Agent(critic)\",\"Agent(room-reader)\",\"Agent(Plan)\",\"Agent(statusline-setup)\"]",
+ "LIB_other": "{\"f\":0.001,\"sync\":false}",
+ "MAIN_keys": "skillOverrides",
+ "Harmonia_keys": "skillOverrides",
+ "ThirdPlace": null
+}

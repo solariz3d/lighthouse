@@ -1,0 +1,105 @@
+[
+ {
+  "name": "pane today (BUILDER_LAUNCH_SETTINGS + --disallowedTools Artifact)",
+  "settings": {
+   "permissions": {
+    "denyInsteadOfPrompting": true
+   },
+   "skillListingBudgetFraction": 0.001
+  },
+  "disallowed": "Artifact"
+ },
+ {
+  "name": "pane proposed (+ skillOverrides user-invocable-only on bundled+synced names, + Agent denies)",
+  "settings": {
+   "permissions": {
+    "denyInsteadOfPrompting": true,
+    "deny": [
+     "Agent(claude)",
+     "Agent(critic)",
+     "Agent(general-purpose)",
+     "Agent(Plan)",
+     "Agent(statusline-setup)"
+    ]
+   },
+   "skillListingBudgetFraction": 0.001,
+   "skillOverrides": {
+    "dataviz": "user-invocable-only",
+    "artifact-design": "user-invocable-only",
+    "artifact-diagramming": "user-invocable-only",
+    "artifact-capabilities": "user-invocable-only",
+    "update-config": "user-invocable-only",
+    "keybindings-help": "user-invocable-only",
+    "code-review": "user-invocable-only",
+    "simplify": "user-invocable-only",
+    "ship-local": "user-invocable-only",
+    "steward": "user-invocable-only",
+    "fewer-permission-prompts": "user-invocable-only",
+    "claude-approvals": "user-invocable-only",
+    "loop": "user-invocable-only",
+    "schedule": "user-invocable-only",
+    "eval-builder": "user-invocable-only",
+    "workflow-authoring": "user-invocable-only",
+    "run": "user-invocable-only",
+    "plugin-authoring": "user-invocable-only",
+    "init": "user-invocable-only",
+    "security-review": "user-invocable-only",
+    "duration-status": "user-invocable-only",
+    "anthropic-skills:android-widget-builder": "user-invocable-only",
+    "anthropic-skills:built-in-browser": "user-invocable-only",
+    "anthropic-skills:chrome-browser": "user-invocable-only",
+    "anthropic-skills:computer-use": "user-invocable-only",
+    "anthropic-skills:deep-research": "user-invocable-only",
+    "anthropic-skills:docs": "user-invocable-only",
+    "anthropic-skills:docx": "user-invocable-only",
+    "anthropic-skills:google-workspace": "user-invocable-only",
+    "anthropic-skills:import-memory": "user-invocable-only",
+    "anthropic-skills:iphone-widget-builder": "user-invocable-only",
+    "anthropic-skills:morning": "user-invocable-only",
+    "anthropic-skills:pdf": "user-invocable-only",
+    "anthropic-skills:pptx": "user-invocable-only",
+    "anthropic-skills:skill-creator": "user-invocable-only",
+    "anthropic-skills:xlsx": "user-invocable-only"
+   }
+  },
+  "disallowed": "Artifact"
+ },
+ {
+  "name": "LIB today (no --settings, Artifact kept)",
+  "settings": null
+ },
+ {
+  "name": "LIB proposed (fraction 0.001 + syncClaudeAiSkills false + skillOverrides on unused bundled + Agent denies; Artifact kept)",
+  "settings": {
+   "permissions": {
+    "deny": [
+     "Agent(claude)",
+     "Agent(critic)",
+     "Agent(room-reader)",
+     "Agent(Plan)",
+     "Agent(statusline-setup)"
+    ]
+   },
+   "skillListingBudgetFraction": 0.001,
+   "syncClaudeAiSkills": false,
+   "skillOverrides": {
+    "update-config": "user-invocable-only",
+    "keybindings-help": "user-invocable-only",
+    "code-review": "user-invocable-only",
+    "simplify": "user-invocable-only",
+    "ship-local": "user-invocable-only",
+    "steward": "user-invocable-only",
+    "fewer-permission-prompts": "user-invocable-only",
+    "claude-approvals": "user-invocable-only",
+    "loop": "user-invocable-only",
+    "schedule": "user-invocable-only",
+    "eval-builder": "user-invocable-only",
+    "run": "user-invocable-only",
+    "plugin-authoring": "user-invocable-only",
+    "init": "user-invocable-only",
+    "security-review": "user-invocable-only",
+    "duration-status": "user-invocable-only"
+   }
+  }
+ }
+]

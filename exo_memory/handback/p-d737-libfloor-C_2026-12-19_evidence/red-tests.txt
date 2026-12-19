@@ -1,0 +1,35 @@
+test no_prompt_tests::a_builder_pane_gets_the_no_prompt_settings ... ok
+test no_prompt_tests::the_builder_name_is_the_sibling_folder ... ok
+test floor_launch_tests::r1_the_housed_seats_and_a_keepers_pane_keep_their_launch ... ok
+test one_settings_tests::a_housed_seat_and_a_keepers_pane_get_no_settings ... ok
+test floor_launch_tests::r1_a_builder_pane_gets_the_floor_launch ... ok
+test no_prompt_tests::the_config_switch_turns_it_off_and_nothing_else_does ... ok
+test no_prompt_tests::the_housed_seats_a_keepers_pane_and_a_prompted_pane_do_not ... ok
+test floor_launch_tests::r1_the_one_switch_restores_the_launch_with_the_intake ... ok
+test one_settings_tests::a_builder_with_both_rules_gets_one_file_holding_both ... ok
+test one_settings_tests::a_pane_with_one_rule_gets_that_rules_file_as_before ... ok
+test floor_launch_tests::r1_only_what_is_unused_is_left_out ... FAILED
+test one_settings_tests::every_launch_file_holds_a_listing_budget_claude_code_loads ... ok
+test seat_launch_floor_tests::a_seat_with_no_row_is_unchanged ... ok
+test seat_launch_floor_tests::every_seat_file_is_one_claude_code_loads ... FAILED
+test seat_launch_floor_tests::a_builder_pane_hides_the_unused_skills_and_subagents ... FAILED
+test seat_launch_floor_tests::no_seat_hides_a_name_some_seat_has_used ... FAILED
+test seat_launch_floor_tests::the_librarian_launch_gets_its_floor_and_keeps_artifact ... FAILED
+test no_prompt_tests::the_spawn_passes_the_rule_exactly_what_it_read ... ok
+test no_prompt_tests::the_spawn_asks_the_rule_and_settings_is_passed_from_one_place ... ok
+test seat_launch_floor_tests::the_chair_and_harmonia_hide_only_the_unused_skills ... FAILED
+test one_settings_tests::a_builder_spawn_passes_exactly_one_settings ... FAILED
+test floor_launch_tests::r1_the_spawn_passes_the_floor_rule_exactly_what_it_read ... ok
+test seat_launch_floor_tests::the_one_switch_puts_every_seat_back ... FAILED
+test seat_launch_floor_tests::the_spawn_names_the_housed_seats_file_at_its_one_settings_site ... FAILED
+thread 'floor_launch_tests::r1_only_what_is_unused_is_left_out' (18600) panicked at src\main.rs:6198:9:
+thread 'seat_launch_floor_tests::every_seat_file_is_one_claude_code_loads' (12252) panicked at src\main.rs:5995:67:
+thread 'seat_launch_floor_tests::a_builder_pane_hides_the_unused_skills_and_subagents' (1616) panicked at src\main.rs:6037:13:
+thread 'seat_launch_floor_tests::no_seat_hides_a_name_some_seat_has_used' (12928) panicked at src\main.rs:5995:67:
+thread 'seat_launch_floor_tests::the_librarian_launch_gets_its_floor_and_keeps_artifact' (26352) panicked at src\main.rs:6002:72:
+thread 'seat_launch_floor_tests::the_chair_and_harmonia_hide_only_the_unused_skills' (16788) panicked at src\main.rs:6024:66:
+thread 'one_settings_tests::a_builder_spawn_passes_exactly_one_settings' (20596) panicked at src\main.rs:6156:9:
+thread 'seat_launch_floor_tests::the_one_switch_puts_every_seat_back' (4668) panicked at src\main.rs:6073:13:
+thread 'seat_launch_floor_tests::the_spawn_names_the_housed_seats_file_at_its_one_settings_site' (10956) panicked at src\main.rs:6098:9:
+test result: FAILED. 15 passed; 9 failed; 0 ignored; 0 measured; 1828 filtered out; finished in 0.00s
+rc=101
