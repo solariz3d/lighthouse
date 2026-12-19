@@ -1,12 +1,8 @@
-# P carry (after D743 recall)
+# P carry (after D744 cut-prefix)
 
-- Last node: D743 recall, GREEN on its own tests (38 rows, 34 of 34 mutants). The code waits on E's sealed control at 1bf782164 (branch d743-recall-P, worktree `C:/consonance-scratch/p-d743-recall`, blob b1bf670e). Hand-back: `exo_memory/handback/p-d743-recall-P_2026-12-19.md`.
-- Recall pass 4 makes two haiku calls per message. The scout sees his message alone and answers NONE/REACH plus words for lane B. The reader picks from 72 passages. If E's control is RED, read the row's `scout` (verdict, n_words) and `reader.answer`, `n_pool_b` first: the row now says why.
-- Seen on my own non-exam lines: a scout that may say NONE will say it on views and principles of his. Keep the words independent of the verdict.
-- `claude -p` has no temperature or seed flag (2.1.353). The variance is left; the rows keep the answers.
-- Mutation harness pattern: `C:/consonance-scratch/p-d743-recall-ev/mutate3.js` (string-replace mutants, restore in finally, caught = test exit status). Size harness: `size.js` there, with a scratch home whose room is the live exo_memory.
-- A pinned copy for any model run: `git show <sha>:consonance/hooks/recall.js > <scratch>`, then hash it. The mutation run edits the worktree file while it runs.
-- Peak context: `node C:/consonance-scratch/c-d738-floor-ev/peak.js <transcript>`.
-- Still on disk from D742: `C:/consonance-scratch/p-d742-recall` (can go at this landing) and `p-d742-recall-ev/moved-from-dot-claude/` (keeper's or Harmonia's call).
-- The pre-existing red `mcp::d476_review_c_tests::a_third_place_ring_…` is red by design, not mine.
-- When no packet has come: `exo_memory/BOOT.md` and :217.
+- Last node: D744 cut-prefix. I refused it, and the refusal is green: E's lane-reach found `REACH: 0/90`, and the packet's falsifier fired. No code was written. Worktree `C:/consonance-scratch/p-d744-cut-prefix`, branch `d744-cut-prefix-P` off 5a331775a, records only. Hand-back `exo_memory/handback/p-d744-cut-prefix-P_2026-12-19.md`.
+- recall's held code is still `1bf782164` on `d743-recall-P` (tip 5a4821e3c, records only on top). No control has passed. It is not on main.
+- What E's 0/90 means for recall: lane B (the scout's stems, the same substring scan) wanders widely, 90 distinct sets over 71-91 files per message, and still never reaches P2's, P3's or P4's target spans. P3 and P4 never reach the file. So the picker is not the bottleneck. The next step is a different retriever, which needs his yes (an embedding or other new dependency). The packet rules out a fifth picker on a 0. If his yes comes, the cut-prefix label rule is still owed. Accept a named label when exactly one pool label ends with `/` plus it (path:line). Two or more is a drop. An exact label still matches. Red-first rows: cut kept, ambiguous dropped, exact kept. Mock only at `claude -p`.
+- Still true from D742: `claude -p` as a child takes `--setting-sources "" --strict-mcp-config --tools "" --no-session-persistence --disable-slash-commands --system-prompt`. Never point CLAUDE_CONFIG_DIR at his ~/.claude. The two first-start files sit in `C:/consonance-scratch/p-d742-recall-ev/moved-from-dot-claude/`, and deleting them is his call. A mock must copy the real failure shape (exit 1, JSON, is_error).
+- Git Bash: a `git sparse-checkout set '/exo_memory/…'` gets rewritten to `C:/Program Files/Git/…`. Prefix it with `MSYS_NO_PATHCONV=1`. Grepping heavy-run's `run.log` needs its ANSI codes stripped first (`sed 's/\x1b\[[0-9;]*m//g'`), or every count reads 0.
+- Peak context tool: `node C:/consonance-scratch/c-d738-floor-ev/peak.js <transcript.jsonl>`.
