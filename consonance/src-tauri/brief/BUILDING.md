@@ -362,7 +362,8 @@ the plan, register again.
   with none naming HOLD or RED, a missing or unparsable `BASE:` line, the wrong hand-back path, the hand-back's MAP.md
   section for Harmonia missing or short), `hand_on` returns it to the pane with what to fix, records no red and delivers
   nothing; the pane fixes the line and hands on again. After 2 returns per node and registration, a form red takes the red
-  route. Every other red takes it at once (`COMMITTEE.md`, "The hand-back"). Why (D751, lever 1,
+  route. Every other red takes it at once, except a `tests` red: the `tests` gate does not run before the return, so that
+  red shows one hand_on later, on the hand-on after the fix (`COMMITTEE.md`, "The hand-back"). Why (D751, lever 1,
   `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:19): at D749 two panes' verdict-line form reds cost a pass and its full
   check (map :9-10).
 - **The shape.** A node with several out-edges fans out: every edge's gates run, all green delivers each next node, and one

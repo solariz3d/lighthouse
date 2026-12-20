@@ -1,0 +1,16 @@
+touched-tests: ff275775ec4930ab2290c1c42ff43e0b73adf90d..HEAD in C:\consonance-scratch\b-d752-briefs
+changed  M  consonance/src-tauri/brief/BUILDING.md
+changed  M  consonance/src-tauri/brief/core/harmonia.md
+changed  M  consonance/src-tauri/src/MAP.md
+changed  M  exo_memory/loop/packet_d751_2026-12-20.md
+run  consonance/tools/consumer-relabel.test.js  <- names consonance/src-tauri/brief/BUILDING.md
+run  consonance/tools/core-names.test.js  <- names consonance/src-tauri/brief/core/harmonia.md
+run  consonance/tools/gen-consumer.test.js  <- names consonance/src-tauri/brief/BUILDING.md
+run  consonance/tools/identity-diff.test.js  <- names consonance/src-tauri/brief/BUILDING.md
+run  consonance/tools/lap-row.test.js  <- names consonance/src-tauri/brief/BUILDING.md
+run  consonance/tools/whats-live.test.js  <- names consonance/src-tauri/brief/BUILDING.md
+unread  exo_memory/loop/packet_d751_2026-12-20.md
+cargo  test --manifest-path C:\consonance-scratch\b-d752-briefs\consonance\src-tauri\Cargo.toml --bin consonance -- graph_gates:: graph_register:: lap_holders:: mcp:: trailer::
+
+touched-tests: 4 files changed · 6 test files selected of 229 · 1 cargo command · 1 changed file read by no test
+  This is the named check before the full one, not the full check: a test that sweeps a directory without naming a file is not selected.
