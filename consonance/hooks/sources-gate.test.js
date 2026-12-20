@@ -761,3 +761,30 @@ test('GUARD: the cd-relative match needs the cd in the same command, a file of t
   assert.strictEqual(G.itemMatches(item, ran('cd /c/Consonance/data && echo ./panes.json'), '', 'strict'), null, 'an echo opens nothing');
   assert.strictEqual(G.itemMatches(item, ran('cd /c/Consonance/data && ls panes.json'), '', 'strict'), null, 'a listing opens nothing');
 });
+
+// The cd-relative match's shapes and edges for a ring, pinned in this suite (reply-slot.js takes the match from this file): a later cd moves the base, a relative cd
+// resolves against it, flags, redirections and quotes around the directory are not the directory, a PowerShell call is read, and popd, a subfolder, ../ or a cd -
+// leave the file unknown.
+test('the cd-relative match reads the directory a cd chain left the shell in: a relative cd, a flag, a redirection, a quoted directory, a PowerShell call', () => {
+  const D = 'C' + ':';
+  const ran = (command, name = 'Bash') => [{ name, input: { command }, result: '' }];
+  const at = (item, calls) => G.itemMatches(item, calls, '', 'strict');
+  assert.strictEqual(at(D + '\\scratch\\c-l315\\rerun.log', ran('cd /c/scratch && cd c-l315 && cat rerun.log')), 'cd-relative', 'a relative cd after an absolute one');
+  assert.strictEqual(at(D + '\\scratch\\c-l315\\rerun.log', ran('cd /c/elsewhere && cd /c/scratch/c-l315 && cat rerun.log')), 'cd-relative', 'the later cd is the base');
+  assert.strictEqual(at(D + '\\work\\logs\\rerun.log', ran('Set-Location -Path ' + D + '\\work\\logs; Get-Content rerun.log -Tail 5', 'PowerShell')), 'cd-relative', 'a PowerShell call with -Path');
+  assert.strictEqual(at(D + '\\scratch\\b-l311\\rerun.log', ran('cd /c/scratch/b-l311 2>/dev/null && grep -c x rerun.log')), 'cd-relative', 'a redirection after the directory');
+  assert.strictEqual(at(D + '\\scratch\\c-l315\\rerun.log', ran('cd 2>/dev/null /c/scratch/c-l315 && grep -c x rerun.log')), 'cd-relative', 'a redirection before the directory');
+  assert.strictEqual(at(D + '\\Program Files (x86)\\x y\\rerun.log', ran('cd "/c/Program Files (x86)/x y" && cat rerun.log')), 'cd-relative', 'a quoted directory');
+});
+
+test('GUARD: the cd-relative match leaves the file unknown after a later cd elsewhere, cd -, popd, under a subfolder, or by ../', () => {
+  const item = 'C' + ':\\scratch\\c-l315\\rerun.log';
+  const ran = (command) => [{ name: 'Bash', input: { command }, result: '' }];
+  for (const cmd of [
+    'cd /c/scratch/c-l315 && cd /c/elsewhere && cat rerun.log',   // a later cd moved the base
+    'cd /c/scratch/c-l315 && cd - && cat rerun.log',             // a cd to an unknown place
+    'pushd /c/scratch/c-l315 && popd && cat rerun.log',          // after popd the directory is not known
+    'cd /c/scratch/c-l315 && cat old/rerun.log',                 // a different file under the cd
+    'cd /c/scratch/c-l315/sub && cat ../rerun.log',              // a ../ name is not resolved
+  ]) assert.strictEqual(G.itemMatches(item, ran(cmd), '', 'strict'), null, cmd);
+});

@@ -2103,6 +2103,8 @@ mod tests {
         assert!(returns.len() >= 3, "the debt, seal and trailer gates' returns were not found ({} returns)", returns.len());
         for r in &returns {
             assert!(r.contains("hand_back_after_ring(&crate::data_dir().join(\"lap.jsonl\"), "), "a return after the retake does not hand the lap back: {r}");
+            // The call alone is not the hand-back: given None in place of the retake, it drops the lap (and the debt gate has no behaviour test).
+            assert!(r.contains(", retaken, now_ms())"), "a return after the retake hands back without the retake: {r}");
         }
         assert!(!span.contains("retake_line") && b.find("if let Some(text) = retake_line {").map_or(false, |k| k > to),
             "the retake's board line goes out only once the dispatch has gone out");
