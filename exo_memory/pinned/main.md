@@ -37,7 +37,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - D740 FILED 13:0x local. Landed 764a393c3; R's build GREEN, and I hashed it: the exe at the path is 814a342f (12:12 local), the same as R's build output; the old one is aside as a0a6bc5c (.running-before-d740). Scan TIGHTEN met. Next is step 3, HIS relaunch (his window, not mine): "who are you" in each pane (loop/falsifier_wake_who_2026-12-16.md), then measure start, peak and tokens per landed piece against pass 2. D733 stays parked (line below).
 - The small bench (plan :22) is my practice and the librarian's, not code: wide reads go to room-reader. Measured at step 3 against parent growth.
 - F3 missed a third time, by me: I answered six keep-warms "ok" 03:46-08:18 with pass 3 unopened, and the librarian rang at 14:55Z. Line 37 said not to, and I followed the visit's "not work" text over it. A keep-warm with an OWED [next pass] line in my wake: open the pass in that turn.
-- Corrected: NO pane fresh line mid-lap. His 11-03 rule: no seat cut without his word for that seat (cut_at_handback.rs:9-11). Pane growth is cut by keeping build/test logs out of context, not by cutting the pane.
+- Going fresh at BUILDING.md:177-189’s triggers is his standing word (12-19 09:42; again 12-20 02:4x). Only a cut outside them (mid-lap, /compact, a test) needs his word for that seat.
 - A keep-warm visit is not a reason to say "ok" while my carry's NEXT is unopened. The [next pass] wake line is live; the work visit lands at his relaunch.
 - Relaunch is his window: it makes the red route, the verdict gate and the work visit live. Until then a red rings MAIN.
 - D733 stays open, parked at his order (map_recall_lighthouse_2026-12-18-D.md:10); its STALE line in check 7 is true.
