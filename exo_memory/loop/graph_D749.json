@@ -1,0 +1,113 @@
+{
+  "lap": "D749",
+  "base": {
+    "C:/Users/nname/Desktop/lighthouse": "9dd9584d5f4af7627f30d52dfad8491975b339bf"
+  },
+  "nodes": [
+    {
+      "id": "text",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_d749_pass2_2026-12-20.md",
+      "handback": "exo_memory/handback/p-d749-text-B-pass2_2026-12-20.md",
+      "allow": [
+        "consonance/src-tauri/brief/COMMITTEE.md",
+        "consonance/src-tauri/brief/BUILDING.md",
+        "consonance/src-tauri/brief/core/main.md",
+        "consonance/src-tauri/brief/core/builder.md",
+        "dev/shell/hooks/session-start.js",
+        "dev/shell/hooks/session-start-light.test.js",
+        "dev/shell/hooks/third-place-gate.test.js",
+        "dev/shell/hooks/digest-repair.test.js",
+        "exo_memory/handback/p-d749-text-B_2026-12-20.md",
+        "exo_memory/handback/p-d749-text-B_2026-12-20_evidence/**",
+        "exo_memory/handback/p-d749-text-B-pass2_2026-12-20.md",
+        "exo_memory/handback/p-d749-text-B-pass2_2026-12-20_evidence/**",
+        "exo_memory/map/B.md"
+      ],
+      "tests": [
+        "dev/shell/hooks/session-start-light.test.js",
+        "dev/shell/hooks/third-place-gate.test.js",
+        "dev/shell/hooks/digest-repair.test.js"
+      ]
+    },
+    {
+      "id": "digest",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_d749_pass2_2026-12-20.md",
+      "handback": "exo_memory/handback/p-d749-digest-A-pass2_2026-12-20.md",
+      "allow": [
+        "consonance/src-tauri/src/mcp.rs",
+        "exo_memory/handback/p-d749-digest-A_2026-12-20.md",
+        "exo_memory/handback/p-d749-digest-A_2026-12-20_evidence/**",
+        "exo_memory/handback/p-d749-digest-A-pass2_2026-12-20.md",
+        "exo_memory/map/A.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "graphwrite",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_d749_pass2_2026-12-20.md",
+      "handback": "exo_memory/handback/p-d749-graphwrite-P-pass2_2026-12-20.md",
+      "allow": [
+        "consonance/hooks/graph-write-gate.js",
+        "consonance/hooks/graph-write-gate.test.js",
+        "exo_memory/handback/p-d749-graphwrite-P_2026-12-20.md",
+        "exo_memory/handback/p-d749-graphwrite-P_2026-12-20_evidence/**",
+        "exo_memory/handback/p-d749-graphwrite-P-pass2_2026-12-20.md",
+        "exo_memory/map/P.md"
+      ],
+      "tests": [
+        "consonance/hooks/graph-write-gate.test.js"
+      ]
+    },
+    {
+      "id": "baton",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_d749_pass2_2026-12-20.md",
+      "handback": "exo_memory/handback/p-d749-baton-C-pass2_2026-12-20.md",
+      "allow": [
+        "consonance/src-tauri/src/lap_holders.rs",
+        "consonance/src-tauri/src/mcp.rs",
+        "exo_memory/handback/p-d749-baton-C_2026-12-20.md",
+        "exo_memory/handback/p-d749-baton-C_2026-12-20_evidence/**",
+        "exo_memory/handback/p-d749-baton-C-pass2_2026-12-20.md",
+        "exo_memory/handback/p-d749-baton-C-pass2_2026-12-20_evidence/**",
+        "exo_memory/map/C.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "review",
+      "pane": "E",
+      "packet": "exo_memory/loop/packet_d749_pass2_2026-12-20.md",
+      "handback": "exo_memory/handback/p-d749-review-E_2026-12-20.md",
+      "allow": [
+        "consonance/GATES.md",
+        "consonance/src-tauri/src/MAP.md",
+        "exo_memory/handback/p-d749-review-E_2026-12-20.md",
+        "exo_memory/handback/p-d749-review-E_2026-12-20_evidence/**",
+        "exo_memory/map/E.md"
+      ],
+      "tests": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "digest",
+      "to": "review",
+      "gates": ["lap", "digest", "private", "map", "scope", "verdict"]
+    },
+    {
+      "from": "graphwrite",
+      "to": "review",
+      "gates": ["lap", "digest", "private", "map", "scope", "verdict", "tests"]
+    },
+    {
+      "from": "baton",
+      "to": "review",
+      "gates": ["lap", "digest", "private", "map", "scope", "verdict"]
+    }
+  ],
+  "land_gates": ["lap", "digest", "private", "map", "scope", "verdict"]
+}
