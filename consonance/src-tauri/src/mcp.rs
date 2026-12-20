@@ -708,19 +708,15 @@ impl ConsonanceMcp {
         let lap_arg = lap.as_ref().map(|(l, s)| (l.as_str(), *s));
         let lap_now = lap_arg.and_then(|(l, src)| crate::chain_lap_state(l).map(|st| (l, st, src)));
         let mut retaken: Option<(String, String)> = None;
+        let mut retake_line: Option<String> = None;
         match crate::lap_holders::chair_dispatch(crate::chain_state().open, &crate::chain_holders(), lap_now.as_ref().map(|(l, st, src)| (*l, st, *src))) {
             crate::lap_holders::ChairDispatch::Deliver => {}
             crate::lap_holders::ChairDispatch::Retake { lap: l, from } => {
                 if let Err(refusal) = write_retake(&crate::data_dir().join("lap.jsonl"), &l, from.as_deref(), now_ms()) {
                     return Ok(CallToolResult::success(vec![Content::text(refusal)]));
                 }
-                board_push(&self.board, BoardEntry {
-                    pane: "chair".to_string(),
-                    role: "committee".to_string(),
-                    text: format!("chair_inject -> {target}: lap {l} was held by {}; the app retook its baton for the chair and delivers", from.as_deref().unwrap_or("nobody")),
-                    ts: now_ms(),
-                    ts_source: crate::TsSource::Push,
-                });
+                // D749 pass 3: the board line waits for the delivery; a gate below may still refuse, and then the lap is handed back.
+                retake_line = Some(format!("chair_inject -> {target}: lap {l} was held by {}; the app retook its baton for the chair and delivers", from.as_deref().unwrap_or("nobody")));
                 retaken = from.map(|f| (l, f));
             }
             crate::lap_holders::ChairDispatch::Refuse => {
@@ -743,7 +739,8 @@ impl ConsonanceMcp {
         let served = lap.as_ref().and_then(|(l, _)| crate::chain_lap_state(l));
         if debt_gate_applies(served.as_ref(), crate::chain_state().holder.as_deref()) {
             if let Some(msg) = self.owed_handback_refusal() {
-                return Ok(CallToolResult::success(vec![Content::text(msg)]));
+                // D749 pass 3: every refusal after a retake hands the lap back first, so a refused dispatch moves no baton.
+                return Ok(CallToolResult::success(vec![Content::text(hand_back_after_ring(&crate::data_dir().join("lap.jsonl"), msg, retaken, now_ms()))]));
             }
         }
         // THE SEAL GATE (P-SEAL-GATE, D068). After the station and debt gates and narrower than both, on the debt
@@ -760,7 +757,7 @@ impl ConsonanceMcp {
         match verdict {
             SealVerdict::Refuse(msg) => {
                 self.seal_audit(format!("chair_inject -> {target} REFUSED BY THE SEAL GATE: {}", msg.lines().next().unwrap_or("")));
-                return Ok(CallToolResult::success(vec![Content::text(msg)]));
+                return Ok(CallToolResult::success(vec![Content::text(hand_back_after_ring(&crate::data_dir().join("lap.jsonl"), msg, retaken, now_ms()))]));
             }
             SealVerdict::Allow(Some(line)) => self.seal_audit(format!("chair_inject -> {target}: {line}")),
             SealVerdict::Allow(None) => {}
@@ -777,7 +774,7 @@ impl ConsonanceMcp {
             }
             TrailerDecision::Refuse { reply, audit } => {
                 self.trailer_audit(audit);
-                return Ok(CallToolResult::success(vec![Content::text(reply)]));
+                return Ok(CallToolResult::success(vec![Content::text(hand_back_after_ring(&crate::data_dir().join("lap.jsonl"), reply, retaken, now_ms()))]));
             }
         };
         let (tx, rx) = tokio::sync::oneshot::channel();
@@ -786,6 +783,16 @@ impl ConsonanceMcp {
         // Stamped whatever the actuator reported, because a delivery that FAILED still means the
         // chair believes it woke someone, and the refusal it produces downstream is the same one.
         mark_rung(&target, now_ms());
+        // D749 pass 3: the retake's board line, once the dispatch has gone out.
+        if let Some(text) = retake_line {
+            board_push(&self.board, BoardEntry {
+                pane: "chair".to_string(),
+                role: "committee".to_string(),
+                text,
+                ts: now_ms(),
+                ts_source: crate::TsSource::Push,
+            });
+        }
         // D749: the second row of the chair's hand pair, once the dispatch went out: the lap goes back to the station it was taken from.
         // A failed write is said in the chair's own result, with the row to write by hand; the delivery already happened.
         let out = hand_back_after_ring(&crate::data_dir().join("lap.jsonl"), out, retaken, now_ms());
@@ -2011,9 +2018,10 @@ mod tests {
         assert!(b.contains("crate::lap_holders::ChairDispatch::Deliver => {}"), "an allowed dispatch goes on untouched");
         assert!(gate < write && write < fail && fail < keep && keep < send && send < back,
             "order must be chair_dispatch < write_retake < its refusal < retaken kept < delivery < hand back");
-        let post = &b[fail..keep];
-        assert!(post.contains("board_push(&self.board, BoardEntry {") && post.contains("the app retook its baton for the chair and delivers"),
-            "a retake is posted to the board before the delivery");
+        // D749 pass 3 (rule changed): the retake's board line goes out once the dispatch has, no longer before the gates.
+        let post = &b[send..back];
+        assert!(post.contains("board_push(&self.board, BoardEntry {") && b[fail..keep].contains("the app retook its baton for the chair and delivers"),
+            "a retake is posted to the board once the delivery went out");
         assert!(refuse_arm < refuse && refuse < send, "the old refusal is asked in the Refuse arm only, before the delivery");
     }
 
@@ -2078,6 +2086,86 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
         assert!(out.starts_with("delivered\n\nWARNING: lap D9 could not be handed back to panes"), "{out}");
         assert!(out.contains("node consonance/tools/lap-row.js --stage D9 working --holder panes --by chair"), "{out}");
+    }
+
+    /// D749 pass 3: after the retake row, every early `return` before the delivery hands the lap back first, so a refused dispatch
+    /// leaves the baton where it was. The retake's own write failure and the Refuse arm come before the row exists and are not read.
+    #[test]
+    fn d749_every_return_after_the_retake_hands_the_lap_back_first() {
+        let b = body_of("async fn chair_inject(");
+        // From the first statement after the station gate's match (so the Retake arm's write is behind it, and the Refuse arm's
+        // own OUT OF TURN return, which no retake precedes, is not in it) to the delivery.
+        let from = b.find("let served = lap.as_ref().and_then(|(l, _)| crate::chain_lap_state(l));").expect("chair_inject lost the debt gate's read");
+        let to = b.find("self.send_chair(").expect("chair_inject lost its delivery");
+        assert!(b.find("retaken = ").map_or(false, |k| k < from), "control: the retake is bound before the span");
+        let span = &b[from..to];
+        let returns: Vec<&str> = span.match_indices("return ").map(|(i, _)| span[i..].split(';').next().unwrap_or("")).collect();
+        assert!(returns.len() >= 3, "the debt, seal and trailer gates' returns were not found ({} returns)", returns.len());
+        for r in &returns {
+            assert!(r.contains("hand_back_after_ring(&crate::data_dir().join(\"lap.jsonl\"), "), "a return after the retake does not hand the lap back: {r}");
+        }
+        assert!(!span.contains("retake_line") && b.find("if let Some(text) = retake_line {").map_or(false, |k| k > to),
+            "the retake's board line goes out only once the dispatch has gone out");
+    }
+
+    /// D749 pass 3: in a scratch room whose ledger has `lap` open and held by `holder`, the chair (token "t") dispatches `text` on
+    /// `lap`. Returns the room, still held so its ledger and board can be read, and the chair's reply.
+    fn d749_inject_in_room(lap: &str, holder: &str, text: &str, seal: Option<&str>) -> (super::BoardRoom, String) {
+        let room = super::BoardRoom::take();
+        std::fs::write(room.data.join("lap.jsonl"), format!("{}\n", crate::lap_holders::return_row(lap, holder, 1000))).expect("the room's ledger");
+        let (p, _) = tokio::sync::mpsc::unbounded_channel();
+        let (c, _) = tokio::sync::mpsc::unbounded_channel();
+        let s = ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), None, Arc::new(std::sync::atomic::AtomicBool::new(false)));
+        let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+        let r = rt
+            .block_on(s.chair_inject(Parameters(ChairInjectArgs {
+                token: "t".into(),
+                target: "zz-d749".into(),
+                text: text.into(),
+                seal: seal.map(|x| x.to_string()),
+                lap: Some(lap.into()),
+            })))
+            .unwrap();
+        let out = r.content.iter().filter_map(|c| c.as_text().map(|t| t.text.clone())).collect::<Vec<_>>().join("\n");
+        (room, out)
+    }
+
+    fn d749_retakes(room: &super::BoardRoom) -> usize {
+        std::fs::read_to_string(room.data.join("lap.jsonl")).unwrap_or_default().lines().filter(|l| l.contains("\"gate\":\"retake\"")).count()
+    }
+
+    #[test]
+    fn d749_a_trailer_refusal_after_a_retake_leaves_the_laps_holder_as_it_was() {
+        let (room, out) = d749_inject_in_room("D9749", "panes", "zz-d749 probe, no trailer", None);
+        assert!(out.starts_with("refused by the NEXT-trailer gate"), "control: the trailer gate refused: {out}");
+        assert_eq!(d749_retakes(&room), 1, "control: the app retook the baton before the trailer gate");
+        assert_eq!(crate::chain_lap_state("D9749"), Some(crate::lap_holders::LapState::Open(Some("panes".to_string()))), "the lap is still the panes'");
+    }
+
+    #[test]
+    fn d749_a_seal_refusal_after_a_retake_leaves_the_laps_holder_as_it_was() {
+        let (room, out) = d749_inject_in_room("D9749", "panes", "zz-d749 probe\nNEXT: A hand_on when done", Some("none"));
+        assert!(out.contains("CARRIES NO REASON"), "control: the seal gate refused: {out}");
+        assert_eq!(d749_retakes(&room), 1, "control: the app retook the baton before the seal gate");
+        assert_eq!(crate::chain_lap_state("D9749"), Some(crate::lap_holders::LapState::Open(Some("panes".to_string()))), "the lap is still the panes'");
+    }
+
+    #[test]
+    fn d749_a_dispatch_refused_after_a_retake_posts_no_line_that_it_was_delivered() {
+        let (room, _) = d749_inject_in_room("D9749", "panes", "zz-d749 probe, no trailer", None);
+        let board = std::fs::read_to_string(room.data.join("board.jsonl")).unwrap_or_default();
+        assert!(board.contains("REFUSED BY THE NEXT-TRAILER GATE"), "control: the refusal reached the room's board: {board}");
+        assert!(!board.contains("retook its baton"), "a refused dispatch was posted as delivered: {board}");
+    }
+
+    /// Control for the three above: a retaken dispatch that passes every gate goes out, posts the retake's line, and hands the lap back.
+    #[test]
+    fn d749_a_retaken_dispatch_that_goes_out_posts_its_line_and_hands_the_lap_back() {
+        let (room, _) = d749_inject_in_room("D9749", "panes", "zz-d749 probe\nNEXT: A hand_on when done", None);
+        let board = std::fs::read_to_string(room.data.join("board.jsonl")).unwrap_or_default();
+        assert_eq!(d749_retakes(&room), 1, "the app retook the baton");
+        assert!(board.contains("lap D9749 was held by panes; the app retook its baton for the chair"), "the retake's line: {board}");
+        assert_eq!(crate::chain_lap_state("D9749"), Some(crate::lap_holders::LapState::Open(Some("panes".to_string()))), "the lap went back to the panes");
     }
 
     #[test]
