@@ -1,0 +1,19 @@
+{
+ "lap": "D745",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "b9c2f607da0a5d865264b9e94d83a22dce6d5570"
+ },
+ "nodes": [
+  {"id": "encoder-probe", "pane": "E", "packet": "exo_memory/loop/packet_d745_encoder_probe_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d745-encoder-probe-E_2026-12-19.md", "allow": [], "tests": []},
+  {"id": "probe-review", "pane": "C", "packet": "exo_memory/loop/packet_d745_encoder_probe_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d745-probe-review-C_2026-12-19.md", "allow": [], "tests": []},
+  {"id": "host-design", "pane": "A", "packet": "exo_memory/loop/packet_d745_encoder_probe_2026-12-19.md",
+   "handback": "exo_memory/handback/p-d745-host-design-A_2026-12-19.md", "allow": [], "tests": []}
+ ],
+ "edges": [
+  {"from": "encoder-probe", "to": "probe-review", "gates": ["lap", "digest", "private", "map", "scope"]},
+  {"from": "encoder-probe", "to": "host-design", "gates": ["lap", "digest", "private", "map", "scope"]}
+ ],
+ "land_gates": ["lap", "digest", "private", "map", "scope"]
+}
