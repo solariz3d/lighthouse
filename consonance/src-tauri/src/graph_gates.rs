@@ -29,6 +29,13 @@
 // checkout that goes unchecked. They FAIL CLOSED with no BASE line too: the graph's author chose those gates for the edge, and a node
 // that changed nothing is given an edge without them.
 //
+// D751 (C), A FORM RED: a red the pane can fix in its own hand-back without touching its work. Its out starts with `FORM`, so
+// `hand_on` (graph.rs `form_return`) can hand it straight back to the pane instead of down the red route. Form: no VERDICT: line, a
+// near-miss verdict line, or several (unless any of them says HOLD or RED: that is the pane's own hold, the red route); no BASE:
+// line, or an unparsable one; hand_on given a path other than the node's hand-back; the MAP.md section for Harmonia missing or
+// short of a file. Everything else stays a plain red: a HOLD or RED verdict, a BASE at another commit, scope, tests, private, lap,
+// a dirty tree, a MAP.md row the node must commit itself.
+//
 // THE SEAM WITH graph.rs: O's `GateCtx` (graph, edge, node, hand-back) is not on main when this lands, so `run_gate` takes the same facts
 // as plain fields (`GateInput`). At the merge O's stub body becomes a call to `run_gate` with those fields (written in the
 // hand-back, handback/p-l370-gates-E_2026-12-14.md, as the adapter from GateCtx to GateInput).
@@ -105,6 +112,18 @@ impl Env for RealEnv {
 }
 
 /// The fixed list's runner. An unknown name is ok false, "no such gate".
+/// The mark at the start of a form red's out (see the header, "A FORM RED").
+pub const FORM: &str = "[form] ";
+
+fn form(why: String) -> String {
+    format!("{FORM}{why}")
+}
+
+/// A red the pane can fix in its own hand-back: the gate was red and its out carries the form mark.
+pub fn is_form(ok: bool, out: &str) -> bool {
+    !ok && out.starts_with(FORM)
+}
+
 pub fn run_gate(name: &str, input: &GateInput) -> GateOut {
     run_gate_with(name, input, &mut RealEnv)
 }
@@ -157,7 +176,7 @@ fn sha_of(o: &GitOut) -> Option<String> {
 
 fn digest(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
     if !same_file(&input.handback, &input.node_handback) {
-        return Err(format!("hand_on was given {}, and the node's hand-back is {}", input.handback, input.node_handback));
+        return Err(form(format!("hand_on was given {}, and the node's hand-back is {}", input.handback, input.node_handback)));
     }
     let (path, text) = handback_file(input, env)?;
     let dir = path.parent().map(|p| p.to_string_lossy().into_owned()).unwrap_or_default();
@@ -185,9 +204,9 @@ fn bases(input: &GateInput, env: &mut dyn Env) -> Result<Vec<(String, String)>, 
         .filter_map(crate::mcp::base_line_rest)
         .map(|r| crate::mcp::parse_base_line(r))
         .collect::<Result<_, _>>()
-        .map_err(|e| format!("a BASE: line in the hand-back is malformed: {e}"))?;
+        .map_err(|e| form(format!("a BASE: line in the hand-back is malformed: {e}")))?;
     if lines.is_empty() {
-        return Err(format!("the hand-back {} names no BASE: line, so there is no checkout to check", input.node_handback));
+        return Err(form(format!("the hand-back {} names no BASE: line, so there is no checkout to check", input.node_handback)));
     }
     let mut out = Vec::new();
     for (checkout, base) in lines {
@@ -293,12 +312,12 @@ fn map_by_hand_back(input: &GateInput, env: &mut dyn Env, line: &str) -> Result<
     let (_, text) = handback_file(input, env)?;
     let how = "under a heading that names MAP.md and Harmonia (`## MAP.md lines for Harmonia`), one line per file, naming it";
     let Some(section) = map_lines_for_harmonia(&text) else {
-        return Err(format!("{line}]; MAP.md is outside node {}'s allow, so its line(s) go in the hand-back for Harmonia, {how}", input.node_id));
+        return Err(form(format!("{line}]; MAP.md is outside node {}'s allow, so its line(s) go in the hand-back for Harmonia, {how}", input.node_id)));
     };
     let name = |p: &str| p.rsplit('/').next().unwrap_or(p).to_string();
     let missing: Vec<String> = files.iter().filter(|f| !section.contains(&name(f))).cloned().collect();
     if !missing.is_empty() {
-        return Err(format!("{line}]; the hand-back's MAP.md section for Harmonia names none of: {} ({how})", missing.join(", ")));
+        return Err(form(format!("{line}]; the hand-back's MAP.md section for Harmonia names none of: {} ({how})", missing.join(", "))));
     }
     Ok(format!(
         "[map gate: {} file(s) created or deleted; MAP.md is outside node {}'s allow, and the hand-back's MAP.md section for Harmonia names each]",
@@ -495,29 +514,37 @@ fn verdict_text(input: &GateInput, env: &mut dyn Env) -> Result<String, String> 
 fn verdict(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
     let text = verdict_text(input, env)?;
     let hb = &input.node_handback;
+    let text = text.trim_start_matches('\u{feff}');
     let found: Vec<(usize, Option<&str>)> = text
-        .trim_start_matches('\u{feff}')
         .split('\n')
         .enumerate()
         .filter(|(_, l)| verdict_shaped(l))
         .map(|(i, l)| (i + 1, verdict_word(l)))
         .collect();
+    // D751: a verdict line that says HOLD or RED in any dress is the pane's own hold, never a form red
+    let held = text.split('\n').filter(|l| verdict_shaped(l)).any(says_hold);
+    let fix = |why: String| if held { why } else { form(why) };
     if let Some((n, _)) = found.iter().find(|(_, w)| w.is_none()) {
-        return Err(format!(
+        return Err(fix(format!(
             "line {n} of {hb} reads as a verdict line but is not the machine form `VERDICT: GREEN|HOLD|RED` (upper case, at the line's \
              start, no marks, nothing after the word), so the verdict cannot be read (fail closed)"
-        ));
+        )));
     }
     match found.as_slice() {
-        [] => Err(format!("{hb} carries no VERDICT: line; on an edge gated verdict a missing line is red (fail closed)")),
+        [] => Err(form(format!("{hb} carries no VERDICT: line; on an edge gated verdict a missing line is red (fail closed)"))),
         [(n, Some("GREEN"))] => Ok(format!("VERDICT: GREEN at line {n} of {hb}")),
         [(n, Some(w))] => Err(format!("{hb} says VERDICT: {w} at line {n}; only GREEN passes an edge gated verdict")),
-        many => Err(format!(
+        many => Err(fix(format!(
             "{hb} carries {} VERDICT: lines (lines {}); a hand-back carries one, so the verdict is not read (fail closed)",
             many.len(),
             many.iter().map(|(n, _)| n.to_string()).collect::<Vec<_>>().join(", ")
-        )),
+        ))),
     }
+}
+
+/// D751: the line names HOLD or RED as a word, in any case (`**Verdict:** hold`, `VERDICT: GREEN (RED on x)`).
+fn says_hold(line: &str) -> bool {
+    line.split(|c: char| !c.is_ascii_alphanumeric()).any(|w| w.eq_ignore_ascii_case("HOLD") || w.eq_ignore_ascii_case("RED"))
 }
 
 #[cfg(test)]
@@ -1003,6 +1030,71 @@ mod graph_gates_tests {
         }
         let r = verdict_of("# hand-back\nVERDICT: GREEN\n1. The verdict: none.\n2026-12-19: verdict pending\n2026 verdict: pending\n+ a plus line\n");
         assert!(r.ok, "a numbered prose line that is not a verdict line went red: {r:?}");
+    }
+
+    // ── D751: which reds are form (the pane fixes them in its hand-back) ─────────────────────────────────────────────────────────
+
+    fn form_red(r: &GateOut) -> bool {
+        is_form(r.ok, &r.out)
+    }
+
+    #[test]
+    fn a_missing_malformed_or_doubled_green_verdict_line_is_a_form_red() {
+        for text in ["# hand-back\nNEXT: y when z\n", "verdict: green\n", "**VERDICT:** GREEN\n", "  VERDICT: GREEN\n", "VERDICT: GREEN\nVERDICT: GREEN\n", "VERDICT:\n"] {
+            let r = verdict_of(text);
+            assert!(form_red(&r), "{text:?}: {r:?}");
+        }
+    }
+
+    #[test]
+    fn a_verdict_line_that_says_hold_or_red_in_any_dress_is_never_a_form_red() {
+        for text in ["VERDICT: HOLD\n", "VERDICT: RED\n", "**VERDICT:** HOLD\n", "verdict: red\n", "VERDICT: GREEN\nVERDICT: HOLD\n",
+                     "\u{feff}VERDICT: HOLD\nVERDICT: GREEN\n", "VERDICT: GREEN (HOLD on x)\n", "VERDICT: GREEN\n- verdict: hold\n"] {
+            let r = verdict_of(text);
+            assert!(!r.ok && !form_red(&r), "{text:?}: {r:?}");
+        }
+    }
+
+    #[test]
+    fn a_missing_or_unparsable_base_line_is_a_form_red_and_a_base_at_another_commit_is_not() {
+        for g in ["map", "scope", "tests"] {
+            assert!(form_red(&run_gate_with(g, &input(), &mut fake("# hand-back\nNEXT: x when y"))), "{g}: no BASE line");
+            assert!(form_red(&run_gate_with(g, &input(), &mut fake("BASE: W main\n"))), "{g}: an unparsable BASE line");
+            let mut f = fake("BASE: W abcdef1\n");
+            f.git.insert("W|rev-parse --verify --quiet abcdef1^{commit}".into(), ok("abcdef1000000000000000000000000000000000\n"));
+            let r = run_gate_with(g, &input(), &mut f);
+            assert!(!r.ok && !form_red(&r), "{g}: a BASE at another commit is the work's base, not form: {r:?}");
+        }
+    }
+
+    #[test]
+    fn a_hand_back_handed_on_from_another_path_is_a_form_red() {
+        let mut i = input();
+        i.handback = "exo_memory/handback/other.md".into();
+        assert!(form_red(&run_gate_with("digest", &i, &mut fake(WITH_BASE))));
+    }
+
+    #[test]
+    fn a_missing_or_short_map_section_for_harmonia_is_a_form_red_and_a_row_the_node_must_commit_is_not() {
+        assert!(form_red(&map_case(&["consonance/src-tauri/src/new.rs"], NEW, "")), "no section");
+        let r = map_case(&["consonance/src-tauri/src/*.rs"], "A\tconsonance/src-tauri/src/new.rs\nD\tconsonance/src-tauri/src/old.rs\n", FOR_R);
+        assert!(form_red(&r), "a section short of a file: {r:?}");
+        let r = map_case(&["consonance/src-tauri/src/**"], NEW, FOR_R);
+        assert!(!r.ok && !form_red(&r), "the node may write MAP.md, so the row is a commit: {r:?}");
+    }
+
+    #[test]
+    fn scope_private_and_a_dirty_tree_reds_are_never_form() {
+        let mut f = fake(WITH_BASE);
+        diff(&mut f, "consonance/tools/lap-row.js\n");
+        let r = run_gate_with("scope", &input(), &mut f);
+        assert!(!r.ok && !form_red(&r), "{r:?}");
+        let r = run_gate_with("private", &input(), &mut fake("see C:\\Consonance\\private\\notes.md\n"));
+        assert!(!r.ok && !form_red(&r), "{r:?}");
+        let mut f = fake(WITH_BASE);
+        f.git.insert(STATUS.to_string(), ok(" M consonance/src-tauri/src/graph.rs\n"));
+        let r = run_gate_with("scope", &input(), &mut f);
+        assert!(!r.ok && !form_red(&r), "{r:?}");
     }
 
     /// The absolute path the pane handed on, in a worktree; the room copy is `R/<HB>`.

@@ -1177,6 +1177,51 @@ fn unclaim(key: &str) {
     }
 }
 
+/// D751 (C), lever 1: A FORM-ONLY RED GOES BACK TO THE PANE. Before its reply `hand_on` runs every out-edge's gates but `tests`
+/// (`quick_gate`; tests can take 45 min and run on the thread as before). When there is a red and every red is a form red
+/// (graph_gates.rs, "A FORM RED"), the reply is the refusal, naming each line to fix: no row is written, nothing goes down the graph,
+/// the pane stays awake and hands on again. Any other red beside a form red takes the red route, as before. A node is handed back at
+/// most `FORM_RETURNS` times per registration; past that a form red takes the red route too, so a pane that cannot fix it still
+/// reaches Harmonia. The count lives in memory, so an app restart starts it again.
+pub(crate) const FORM_RETURNS: u32 = 2;
+
+static FORM_RETURNED: Mutex<Option<std::collections::HashMap<String, u32>>> = Mutex::new(None);
+
+/// The gates hand_on runs before its reply: every gate but `tests`, which counts as passed here (the thread runs it).
+pub(crate) fn quick_gate(name: &str, ctx: &GateCtx) -> GateResult {
+    if name == "tests" {
+        return GateResult { ok: true, name: name.to_string(), out: "not run before the reply".to_string() };
+    }
+    run_gate(name, ctx)
+}
+
+/// The refusal to hand back, when there is a red, every red is a form red, and the node has been handed back fewer than
+/// `FORM_RETURNS` times (`returned`). None: the hand_on goes on as before (green, or the red route).
+pub(crate) fn form_return(lap: &str, from: &str, results: &[GateResult], returned: u32) -> Option<String> {
+    let reds: Vec<&GateResult> = results.iter().filter(|r| !r.ok).collect();
+    if reds.is_empty() || returned >= FORM_RETURNS || !reds.iter().all(|r| crate::graph_gates::is_form(r.ok, &r.out)) {
+        return None;
+    }
+    let each: Vec<String> = reds.iter().map(|r| format!("- {}: {}", r.name, r.out)).collect();
+    Some(format!(
+        "returned to you (form only, {} of {FORM_RETURNS}): lap {lap} {from}'s hand-back is red only on its form, so nothing was recorded \
+         and nothing went down the graph. Fix these in the hand-back (not the work), then hand_on again:\n{}\nPast {FORM_RETURNS} \
+         returns a form red takes the red route.",
+        returned + 1,
+        each.join("\n")
+    ))
+}
+
+fn form_returned(key: &str) -> u32 {
+    let g = FORM_RETURNED.lock().unwrap_or_else(|p| p.into_inner());
+    g.as_ref().and_then(|m| m.get(key).copied()).unwrap_or(0)
+}
+
+fn count_form_return(key: &str) {
+    let mut g = FORM_RETURNED.lock().unwrap_or_else(|p| p.into_inner());
+    *g.get_or_insert_with(Default::default).entry(key.to_string()).or_insert(0) += 1;
+}
+
 fn now_ms() -> u64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0)
 }
@@ -1247,6 +1292,15 @@ pub(crate) fn hand_on_exec(app: &tauri::AppHandle, from: Option<&str>, handback:
         unclaim(&key);
         let out = format!("refused: lap {lap}'s graph was registered again (extended) while this hand_on was read; hand on again");
         crate::chair_audit(app, format!("hand_on {letter} REFUSED — {out}"));
+        return out;
+    }
+    // D751 lever 1: a form-only red goes back to this pane now, with no record (`form_return`)
+    let quick: Vec<GateResult> = run_each(&p, handback, &quick_gate).into_iter().flat_map(|(_, _, r)| r).collect();
+    let fkey = format!("{key}/{}", p.reg.digest);
+    if let Some(out) = form_return(&lap, &p.from, &quick, form_returned(&fkey)) {
+        count_form_return(&fkey);
+        unclaim(&key);
+        crate::chair_audit(app, format!("hand_on {letter} RETURNED (form only) — {}", out.lines().next().unwrap_or_default()));
         return out;
     }
     let to = match &p.ready {
@@ -3402,5 +3456,69 @@ mod tests {
         let x = Ext::new("D9002");
         x.write(&v2(r#",{"from":"n3","to":"n4","gates":["scope"]}"#).replacen(r#""base":"#, r#""land_gates":["scope","digest"],"base":"#, 1));
         x.refused("\"land_gates\" changed");
+    }
+
+    // ── D751 lever 1: a form-only red goes back to the pane ──────────────────────────────────────────────────────────────────────
+
+    fn gr(ok: bool, name: &str, out: &str) -> GateResult {
+        GateResult { ok, name: name.to_string(), out: out.to_string() }
+    }
+    fn form_out(why: &str) -> String {
+        format!("{}{why}", crate::graph_gates::FORM)
+    }
+
+    #[test]
+    fn a_form_only_red_is_returned_to_the_pane_naming_what_to_fix() {
+        let results = [gr(true, "scope", "3 changed path(s)"), gr(false, "verdict", &form_out("h1.md carries no VERDICT: line"))];
+        let out = form_return("D900", "n1", &results, 0).expect("a form-only red goes back to the pane");
+        assert!(out.starts_with("returned to you (form only, 1 of 2)"), "{out}");
+        assert!(out.contains("- verdict: ") && out.contains("carries no VERDICT: line"), "names the line to fix: {out}");
+        assert!(!out.contains("scope"), "a green gate is not listed: {out}");
+    }
+
+    #[test]
+    fn a_form_red_beside_a_real_red_takes_the_red_route() {
+        let form = gr(false, "verdict", &form_out("no VERDICT: line"));
+        for real in [gr(false, "scope", "1 of 3 changed path(s) outside node n1's allow-list"), gr(false, "verdict", "h1.md says VERDICT: HOLD at line 3"),
+                     gr(false, "private", "the hand-back names a path into the private folder")] {
+            assert_eq!(form_return("D900", "n1", &[form.clone(), real.clone()], 0), None, "{real:?}");
+        }
+    }
+
+    #[test]
+    fn a_node_is_returned_at_most_form_returns_times_then_takes_the_red_route() {
+        let results = [gr(false, "map", &form_out("names no BASE: line"))];
+        assert!(form_return("D900", "n1", &results, FORM_RETURNS - 1).is_some_and(|o| o.contains(&format!("{FORM_RETURNS} of {FORM_RETURNS}"))));
+        assert_eq!(form_return("D900", "n1", &results, FORM_RETURNS), None, "past the bound the red route takes it");
+        assert_eq!(FORM_RETURNS, 2);
+    }
+
+    #[test]
+    fn a_green_hand_back_is_not_returned() {
+        assert_eq!(form_return("D900", "n1", &[gr(true, "verdict", "VERDICT: GREEN at line 3")], 0), None);
+        assert_eq!(form_return("D900", "n1", &[], 0), None, "no gate ran (no edge): the thread decides, as before");
+    }
+
+    #[test]
+    fn the_check_before_the_reply_does_not_run_the_tests_gate() {
+        let g = parse_graph(G).unwrap();
+        let ctx = GateCtx { graph: &g, edge: &g.edges[0], node: &g.nodes[0], handback: "hb" };
+        let r = quick_gate("tests", &ctx);
+        assert!(r.ok && r.out == "not run before the reply", "{r:?}");
+        assert!(!quick_gate("no-such-gate", &ctx).ok, "every other name runs the real gate");
+    }
+
+    /// The wiring, read from the source as this module's other `hand_on_exec` checks are (it takes an AppHandle): the form check runs
+    /// after the claim, returns before the thread, releases the claim, and writes no row (it neither calls `red` nor spawns).
+    #[test]
+    fn hand_on_returns_a_form_red_before_its_thread_and_releases_the_claim() {
+        let g = src("src/graph.rs");
+        let x = body(&g, "\npub(crate) fn hand_on_exec(");
+        let at = x.find("run_each(&p, handback, &quick_gate)").expect("hand_on runs the quick gates");
+        assert!(x.find("if !claim(&key)").unwrap() < at, "after the claim");
+        assert!(at < x.find("std::thread::spawn(move ||").unwrap(), "before the thread");
+        let ret = &x[at..x.find("let to = match &p.ready").unwrap()];
+        assert!(ret.contains("unclaim(&key);") && ret.contains("count_form_return(&fkey);") && ret.contains("return out;"), "{ret}");
+        assert!(!ret.contains("red(") && !ret.contains("chair_audit(app, crate::graph_delivery_row"), "no record: {ret}");
     }
 }
