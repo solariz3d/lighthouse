@@ -52,4 +52,4 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 
 - Relaunched 02:46 12-20 on a rebuild from HEAD (exe 00442d4e, carries D745). E’s L391 who-are-you falsifier owed after D748; the librarian rules when.
 - D747 FILED 02:2x 12-20: items 1-10 all closed. Harmonia 61ea6cd97, pushed 416121f3d; installed cores main + harmonia = origin, hashed by me. My MEMORY 46→38 (backup instances/main/notes/memory_backup_2026-12-20). His rows: MEMORY :20 (no-compaction vs 150k fresh), :4 :10 :17; the librarian’s 02:1x rows. Filed, not a lap: records-only commits in the shared checkout.
-- D748 04:2x 12-20, the ceremony measure: graph registered (blob 5b161ab2; packet 1efc0955e); roots gates E, turns B, records C; sinks to Harmonia, then the librarian’s cut list for him. LAP.md: D745 landed 11f5d71e5, D748 open. The token changed at the relaunch.
+- D748 FILED 04:3x 12-20: measure landed 43afac990; cut list loop/cut_list_ceremony_2026-12-20-D.md (b726a19be) waits on his word; then items 1-8 one lap (5-8 gates, prove it), 9 a keep-warm trial. Then E’s wake falsifier, the librarian rules when.
