@@ -1,0 +1,192 @@
+{
+  "lap": "D752",
+  "base": {
+    "C:/Users/nname/Desktop/lighthouse": "ff275775ec4930ab2290c1c42ff43e0b73adf90d"
+  },
+  "nodes": [
+    {
+      "id": "reds-a",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_d752_2026-12-20.md",
+      "handback": "exo_memory/handback/p-d752-reds-a-A_2026-12-20.md",
+      "allow": [
+        "consonance/tools/scratch*",
+        "consonance/tools/gen-consumer*",
+        "consonance/tools/consumer-*",
+        "consonance/tools/carrier-drift*",
+        "consonance/hooks/dream-gate*",
+        "exo_memory/handback/p-d752-reds-a-A_2026-12-20.md",
+        "exo_memory/handback/p-d752-reds-a-A_2026-12-20_evidence/**",
+        "exo_memory/map/A.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "reds-p",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_d752_2026-12-20.md",
+      "handback": "exo_memory/handback/p-d752-reds-p-P_2026-12-20.md",
+      "allow": [
+        "consonance/tools/identity-diff*",
+        "consonance/tools/install-manifest*",
+        "consonance/tools/landed-live*",
+        "consonance/tools/portable-paths*",
+        "consonance/tools/forget-rate*",
+        "dev/shell/install-holds*",
+        "exo_memory/handback/p-d752-reds-p-P_2026-12-20.md",
+        "exo_memory/handback/p-d752-reds-p-P_2026-12-20_evidence/**",
+        "exo_memory/map/P.md"
+      ],
+      "tests": [
+        "dev/shell/install-holds.test.js"
+      ]
+    },
+    {
+      "id": "gates",
+      "pane": "O",
+      "packet": "exo_memory/loop/packet_d752_2026-12-20.md",
+      "handback": "exo_memory/handback/p-d752-gates-O_2026-12-20.md",
+      "allow": [
+        "consonance/hooks/delete-gate.js",
+        "consonance/hooks/delete-gate.test.js",
+        "consonance/hooks/push-gate.js",
+        "consonance/tools/touched-tests.js",
+        "consonance/tools/touched-tests.test.js",
+        "exo_memory/handback/p-d752-gates-O_2026-12-20.md",
+        "exo_memory/handback/p-d752-gates-O_2026-12-20_evidence/**",
+        "exo_memory/map/O.md"
+      ],
+      "tests": [
+        "consonance/hooks/delete-gate.test.js",
+        "consonance/tools/touched-tests.test.js"
+      ]
+    },
+    {
+      "id": "folds",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_d752_2026-12-20.md",
+      "handback": "exo_memory/handback/p-d752-folds-C_2026-12-20.md",
+      "allow": [
+        "consonance/hooks/reply-slot.js",
+        "consonance/hooks/reply-slot.test.js",
+        "consonance/hooks/sources-gate.js",
+        "consonance/hooks/sources-gate.test.js",
+        "consonance/tools/reply-slot.mutants.js",
+        "consonance/tools/sources-gate.mutants.js",
+        "consonance/src-tauri/src/mcp.rs",
+        "consonance/src-tauri/src/graph.rs",
+        "exo_memory/handback/p-d752-folds-C_2026-12-20.md",
+        "exo_memory/handback/p-d752-folds-C_2026-12-20_evidence/**",
+        "exo_memory/map/C.md"
+      ],
+      "tests": [
+        "consonance/hooks/reply-slot.test.js",
+        "consonance/hooks/sources-gate.test.js"
+      ]
+    },
+    {
+      "id": "briefs",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_d752_2026-12-20.md",
+      "handback": "exo_memory/handback/p-d752-briefs-B_2026-12-20.md",
+      "allow": [
+        "consonance/src-tauri/brief/core/harmonia.md",
+        "consonance/src-tauri/brief/BUILDING.md",
+        "consonance/src-tauri/src/MAP.md",
+        "exo_memory/loop/packet_d751_2026-12-20.md",
+        "exo_memory/handback/p-d752-briefs-B_2026-12-20.md",
+        "exo_memory/handback/p-d752-briefs-B_2026-12-20_evidence/**",
+        "exo_memory/map/B.md"
+      ],
+      "tests": [
+        "consonance/tools/core-names.test.js"
+      ]
+    },
+    {
+      "id": "review",
+      "pane": "E",
+      "packet": "exo_memory/loop/packet_d752_2026-12-20.md",
+      "handback": "exo_memory/handback/p-d752-review-E_2026-12-20.md",
+      "allow": [
+        "exo_memory/handback/p-d752-review-E_2026-12-20.md",
+        "exo_memory/handback/p-d752-review-E_2026-12-20_evidence/**",
+        "exo_memory/map/E.md"
+      ],
+      "tests": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "reds-a",
+      "to": "review",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "map",
+        "scope",
+        "verdict"
+      ]
+    },
+    {
+      "from": "reds-p",
+      "to": "review",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "map",
+        "scope",
+        "tests",
+        "verdict"
+      ]
+    },
+    {
+      "from": "gates",
+      "to": "review",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "map",
+        "scope",
+        "tests",
+        "verdict"
+      ]
+    },
+    {
+      "from": "folds",
+      "to": "review",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "map",
+        "scope",
+        "tests",
+        "verdict"
+      ]
+    },
+    {
+      "from": "briefs",
+      "to": "review",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "map",
+        "scope",
+        "tests",
+        "verdict"
+      ]
+    }
+  ],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "map",
+    "scope",
+    "verdict"
+  ]
+}
