@@ -48,7 +48,6 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Any packet that makes a model call names the model: the global default became fable on 12-18.
 - Ledger gaps to carry into the pass loop: lap-row refuses `dispatched` on register_graph root delivery (chair_inject only counts); edge gates read no verdict (the gate being repaired).
 - 12-19 13:1x relaunch (his): exe 814a342f; who-are-you MAIN PASS. LAP.md D740 row f4c1b50cd pushed by me, against the core.
-- D741 FILED 14:3x (e94fe8966; exe 435190e9 at the path, unrun). D733 landed/closed (status word must be one of open|parallel|landed|dropped or the lap gate refuses every packet). No ⟳ for D741 (LIB 3ef143a33): one relaunch after D742.
 - D744 FILED (620ca0397). His 22:3x D: "(i) Encoder (Recommended)". My ruling: 0.55 stands (reg 08-30 :135-137). MINE: origin/compact-panel-states delete asked 15:1x.
 
 - Relaunched 02:46 12-20 on a rebuild from HEAD (exe 00442d4e, carries D745). E’s L391 who-are-you falsifier owed after D748; the librarian rules when.
