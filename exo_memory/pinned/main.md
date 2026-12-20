@@ -43,11 +43,9 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Held behind the pass loop, his order: recall pass 3 (meaning-based routes, his choice), D733 (5b minus piece 5), the two merges, lap 6's owed checks. E's C:/consonance-scratch/e-d734/replay/ delete is his word.
 - Any packet that makes a model call names the model: the global default became fable on 12-18.
 - Ledger gaps to carry into the pass loop: lap-row refuses `dispatched` on register_graph root delivery (chair_inject only counts); edge gates read no verdict (the gate being repaired).
-- 12-19 13:1x relaunch (his): exe 814a342f; who-are-you MAIN PASS. LAP.md D740 row f4c1b50cd pushed by me, against the core.
 
 - Relaunched 02:46 12-20 on a rebuild from HEAD (exe 00442d4e, carries D745). E’s L391 who-are-you falsifier owed after D748; the librarian rules when.
 - D747 FILED 02:2x 12-20: items 1-10 all closed. Harmonia 61ea6cd97, pushed 416121f3d; installed cores main + harmonia = origin, hashed by me. My MEMORY 46→38 (backup instances/main/notes/memory_backup_2026-12-20). His rows: MEMORY :20 (no-compaction vs 150k fresh), :4 :10 :17; the librarian’s 02:1x rows. Filed, not a lap: records-only commits in the shared checkout.
-- D748 FILED: measure landed 43afac990; cut list b726a19be. E’s wake falsifier after D749, the librarian rules when.
 - D749 FILED 09:2x 12-20 (librarian all-clear 15:19Z): items 1-8 on origin c3b2d6b26; staged exe f9350050, hashed by me; the Rust of 5 and 8 goes live at his relaunch. Filed, not routed: mutant E1 (the structural test should assert the argument), the 11 base JS reds. Close: loop/map_d749_red_2026-12-20-D.md "Close". Next pass from scan_D745 is his word; E's wake falsifier, the librarian rules when.
 - D750 FILED 11:5x 12-20: tailer (item 10) landed e7befe146; 11 struck at the librarian’s ruling (12c318216), four files blob-equal to base, checked by me; exe .incoming-d750 089f4926 hashed by me, live at his restart. My slip: I pushed 93eae2f68..0b5b56d0a records-only, against the core. 9 withdrawn (747f70d6e).
 - NEXT (his 11:22 "yes do it"): the speed lap, levers 1-5 of loop/map_lap_speed_2026-12-20-D.md (64ead6b1d), opened after his restart. Tiers: 1,4 prove; 2,3 just do; 5 check.
