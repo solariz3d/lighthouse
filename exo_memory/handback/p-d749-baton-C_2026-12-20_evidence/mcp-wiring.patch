@@ -1,0 +1,87 @@
+diff --git a/consonance/src-tauri/src/mcp.rs b/consonance/src-tauri/src/mcp.rs
+index e035843c5..879e5db77 100644
+--- a/consonance/src-tauri/src/mcp.rs
++++ b/consonance/src-tauri/src/mcp.rs
+@@ -684,10 +684,36 @@ impl ConsonanceMcp {
+             .filter(|l| !l.trim().is_empty())
+             .map(|l| (l, crate::lap_holders::LapSource::Named))
+             .or_else(|| crate::lap_holders::lap_of_text(&text));
+-        if !self.auth_station_for("chair_inject", lap.as_ref().map(|(l, s)| (l.as_str(), *s))) {
+-            return Ok(CallToolResult::success(vec![Content::text(
+-                "refused: OUT OF TURN — a lap is open and the chair is not the holder (the attempt was posted to the board). Nothing renders into a working pane; wait for the loop, or move the baton with lap-row.js if it is stuck.",
+-            )]));
++        // D749: the chair's own dispatch on an OPEN lap another station holds retakes that lap's baton (the row the chair wrote by
++        // hand after all 11 of a month's refusals) and delivers. Every other refusal is auth_station_for's, unchanged, board line too.
++        let lap_arg = lap.as_ref().map(|(l, s)| (l.as_str(), *s));
++        let lap_now = lap_arg.and_then(|(l, src)| crate::chain_lap_state(l).map(|st| (l, st, src)));
++        let mut retaken: Option<(String, String)> = None;
++        match crate::lap_holders::chair_dispatch(crate::chain_state().open, &crate::chain_holders(), lap_now.as_ref().map(|(l, st, src)| (*l, st, *src))) {
++            crate::lap_holders::ChairDispatch::Deliver => {}
++            crate::lap_holders::ChairDispatch::Retake { lap: l, from } => {
++                let row = crate::lap_holders::retake_row(&l, from.as_deref(), now_ms());
++                if let Err(e) = crate::graph::append_row(&crate::data_dir().join("lap.jsonl"), &row) {
++                    return Ok(CallToolResult::success(vec![Content::text(format!(
++                        "refused: OUT OF TURN on lap {l}, and the app could not write its retake row ({e}); nothing was delivered. Retake by hand: node consonance/tools/lap-row.js --stage {l} working --holder chair --by chair"
++                    ))]));
++                }
++                board_push(&self.board, BoardEntry {
++                    pane: "chair".to_string(),
++                    role: "committee".to_string(),
++                    text: format!("chair_inject -> {target}: lap {l} was held by {}; the app retook its baton for the chair and delivers", from.as_deref().unwrap_or("nobody")),
++                    ts: now_ms(),
++                    ts_source: crate::TsSource::Push,
++                });
++                retaken = from.map(|f| (l, f));
++            }
++            crate::lap_holders::ChairDispatch::Refuse => {
++                if !self.auth_station_for("chair_inject", lap.as_ref().map(|(l, s)| (l.as_str(), *s))) {
++                    return Ok(CallToolResult::success(vec![Content::text(
++                        "refused: OUT OF TURN — a lap is open and the chair is not the holder (the attempt was posted to the board). Nothing renders into a working pane; wait for the loop, or move the baton with lap-row.js if it is stuck.",
++                    )]));
++                }
++            }
+         }
+         // THE DEBT GATE (L050). Deliberately AFTER the station gate and narrower than it: nothing
+         // more renders into a room where somebody who already finished cannot speak. It fires only
+@@ -744,6 +770,17 @@ impl ConsonanceMcp {
+         // Stamped whatever the actuator reported, because a delivery that FAILED still means the
+         // chair believes it woke someone, and the refusal it produces downstream is the same one.
+         mark_rung(&target, now_ms());
++        // D749: the second row of the chair's hand pair, once the dispatch went out: the lap goes back to the station it was taken from.
++        // A failed write is said in the chair's own result, with the row to write by hand; the delivery already happened.
++        let out = match retaken {
++            Some((l, from)) => match crate::graph::append_row(&crate::data_dir().join("lap.jsonl"), &crate::lap_holders::return_row(&l, &from, now_ms())) {
++                Ok(()) => out,
++                Err(e) => format!("{out}
++
++WARNING: lap {l} could not be handed back to {from} ({e}); the baton is still the chair's. By hand: node consonance/tools/lap-row.js --stage {l} working --holder {from} --by chair"),
++            },
++            None => out,
++        };
+         Ok(CallToolResult::success(vec![Content::text(with_sender_note(out, note))]))
+     }
+ 
+@@ -1948,6 +1985,23 @@ mod tests {
+         assert!(b.contains(".map(|l| (l, crate::lap_holders::LapSource::Named))"), "an explicit lap argument is Named, never Inferred");
+     }
+ 
++    /// D749 WIRING: the chair's own out-of-turn dispatch asks `chair_dispatch` first, writes `retake_row` to the ledger and posts
++    /// a board line before it goes on, and refuses with nothing delivered when the row cannot be written. Every other refusal
++    /// is `auth_station_for`'s (the test above).
++    #[test]
++    fn d749_chair_inject_retakes_the_baton_before_it_delivers() {
++        let b = body_of("async fn chair_inject(");
++        let gate = b.find("crate::lap_holders::chair_dispatch(").expect("chair_inject must ask chair_dispatch");
++        let row = b.find("crate::lap_holders::retake_row(").expect("the retake row");
++        let write = b.find("crate::graph::append_row(").expect("the retake row is written to the ledger");
++        let fail = b.find("could not write its retake row").expect("a failed write refuses, it does not deliver");
++        let refuse = b.find("auth_station_for(\"chair_inject\"").expect("the old refusal for every other case");
++        let send = b.find("self.send_chair(").expect("the delivery");
++        let back = b.find("crate::lap_holders::return_row(").expect("the lap is handed back after the ring");
++        assert!(gate < row && row < write && write < fail && fail < send && refuse < send && send < back,
++            "order must be chair_dispatch < retake_row < append_row < its refusal < delivery < return_row");
++    }
++
+     #[test]
+     fn call_librarian_is_gated_on_the_station() {
+         let b = body_of("async fn call_librarian(");
