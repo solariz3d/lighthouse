@@ -1,0 +1,40 @@
+✔ E1 (RED on the recorded case) at 8e85ff11^ board-digest.js requires ./blind.js and blind.js is no manifest row; at 8e85ff11 it is (588.2215ms)
+✖ E1 every literal relative require of an installed source resolves to an installed file, today (18.5507ms)
+✔ E1 the parse sees double-quoted requires and a require of a parent folder (the critic's probe took single quotes only) (0.1183ms)
+✔ E3 every installed file that no $register row runs carries a reason: a `Wiring` field citing path:line (1.7555ms)
+✔ E3 a row without its reason is caught; Lib rows and registered rows are not asked for one (0.2639ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 687.1603
+
+✖ failing tests:
+
+test at consonance\tools\install-manifest.test.js:51:1
+✖ E1 every literal relative require of an installed source resolves to an installed file, today (18.5507ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'hooks\\sources-gate.js -> hooks\\x.js'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (C:\consonance-scratch\o-d752-gates\consonance\tools\install-manifest.test.js:54:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'hooks\\sources-gate.js -> hooks\\x.js' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

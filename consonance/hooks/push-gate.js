@@ -250,4 +250,4 @@ function main() {
 // A throw anywhere: a push is refused (fails CLOSED, D677); anything else passes, since there is nothing to gate.
 if (require.main === module) { try { main(); } catch (e) { if (pushSeen) emitDeny(errorReasonOf('the gate itself failed: ' + String(e && e.message || e).slice(0, 120))); else process.exit(0); } }
 
-module.exports = { KEYS, LEDGER, MAX_FILE_BYTES, pushTargets, segments, stripHeredocs, words, remoteOf, findKeys, largeFiles, decide, reasonOf, largeReasonOf, nativePath, cygpathCandidates, expandEnv };
+module.exports = { KEYS, LEDGER, MAX_FILE_BYTES, pushTargets, segments, splitOutsideQuotes, stripHeredocs, words, remoteOf, findKeys, largeFiles, decide, reasonOf, largeReasonOf, nativePath, cygpathCandidates, expandEnv };

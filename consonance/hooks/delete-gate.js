@@ -70,11 +70,12 @@ function stripHeredocs(command) {
 /**
  * The command's segments in order, each with the directory it runs in (A's F1: the Bash tool resets its cwd every call, so `cd <dir> && rm -rf build` is how a
  * seat deletes, and `build` is the cd's, not the session's). A `cd` / `pushd` / `Set-Location` / `sl` / `chdir` moves the segments after it. Split on && || ; |
- * and newlines. The same function as push-gate.js.
+ * and newlines that stand OUTSIDE quotes, by push-gate.js's own splitOutsideQuotes (D752: split inside quotes, `grep -n "x; rm -rf build" notes.md` was read
+ * as a delete of build and refused). A quote it cannot close is split everywhere, as before. Otherwise the same function as push-gate.js.
  */
 function segments(command, cwd) {
   const out = []; let dir = path.resolve(cwd || process.cwd());
-  for (const seg of stripHeredocs(command).split(/&&|\|\||[;|\n]/)) {
+  for (const seg of splitOutsideQuotes(stripHeredocs(command))) {
     const w = words(seg.trim()); if (!w.length) continue;
     const lead = w[0].toLowerCase();
     if (['cd', 'pushd', 'set-location', 'sl', 'chdir'].includes(lead)) {
@@ -185,6 +186,12 @@ function nativePath(p) {
  */
 const expandEnv = (p) => String(p).replace(/\$env:([A-Za-z_][A-Za-z0-9_]*)|\$\{([A-Za-z_][A-Za-z0-9_]*)\}|\$([A-Za-z_][A-Za-z0-9_]*)/gi, (m, a, b, c) => { const k = a || b || c, v = process.env[k] !== undefined ? process.env[k] : process.env[Object.keys(process.env).find((x) => x.toLowerCase() === k.toLowerCase())]; return v !== undefined ? v : m; });
 
+/**
+ * push-gate.js's quote-aware split, one function and not a copy (D752). Required on use, inside main's try, never at load: a push-gate.js missing or too old to
+ * export it is then this gate's own error (recorded, the gate fails open, as on any error of its own), not a crash at load that a -FailClosed install would turn
+ * into a refusal of every command. Install the two together.
+ */
+function splitOutsideQuotes(text) { return require('./push-gate.js').splitOutsideQuotes(text); }
 /** L363 C: scratch.js's holdOf, or null when it is not beside this hook (then no hold is checked, and that is recorded). */
 function holdCheckFn() { try { return require('../tools/scratch.js').holdOf; } catch (_) { return null; } }
 /** opts.holdCap: the hold walk's entry limit (default WALK_MAX); a test passes a small one to reach the limit. */
