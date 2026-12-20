@@ -228,8 +228,8 @@ seat's in-flight file. Checkable from git history.*
 - A hand-back FILE carries no `SOURCES:` line. Why (D749, the ceremony cut): 77 trailers, 739 B each, and no gate parsed
   one, no file cited one, no tool call opened one (`exo_memory/handback/p-d748-records-C_2026-12-20.md`, "SOURCES in
   hand-backs"); `sources-gate.js` reads rings, not `hand_on`.
-- A RING (`call_chair`, `call_librarian`, `chair_inject`) lists what you read or ran for this message on a `SOURCES:` line
-  above the last line, or `SOURCES: none (no state claims)`.
+- A RING (a message sent by a ring verb; the verbs are in the control plane's list) lists what you read or ran for this
+  message on a `SOURCES:` line above the last line, or `SOURCES: none (no state claims)`.
   Why: it lets the reader open what you opened. `consonance/hooks/sources-gate.js` reads it, by `gates_mode`: under strict
   it refuses the ring when an item matches no call completed this turn (fix the line and re-send, nothing is lost); under
   light it writes a warn row to its ledger and prints nothing, so getting the line right is yours alone.
