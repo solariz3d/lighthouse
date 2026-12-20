@@ -133,6 +133,32 @@ test('pass: a heredoc that only MENTIONS git push is not a push', () => {
   fs.writeFileSync(path.join(work, 'x.txt'), `${FAKE_VCK}\n`); git(work, 'add', 'x.txt'); git(work, 'commit', '-q', '-m', 'x');
   assert.equal(runHook(push(work, "cat > notes.md <<'EOF'\nthen git push\nEOF"), data).out, '', 'the heredoc body is text, not a command');
 });
+// D745 (O): a search whose QUOTED pattern spells a push was read as one. The segments were split at | ; && || and newlines inside quotes, so
+// `grep -n "Push\|git push" x.md` gave a segment `git push" x.md`, a push to a remote named x.md; with no refs for it the scan was the whole
+// history, git log passed its timeout, and the gate refused a grep (fail closed, as built). The split now honours quotes.
+test('pass (D745): a read command whose quoted pattern spells a push is not a push (grep, rg, git log, git grep, a commit message)', () => {
+  for (const c of [String.raw`grep -n "Push\|git push" x.md`, 'grep -nE "fetch|git push" x.md', 'grep -n "a && git push" f', 'rg "x; git push origin main" .',
+    'git log --grep="b|git push" --oneline', "git grep -n 'a;git push'", "git log -S 'x || git push' --oneline", 'git commit -m "one\ngit push later"',
+    String.raw`echo "a\" ; git push"`, 'Write-Output "a`" ; git push"']) {   // an escaped quote inside a string does not close it (bash \", PowerShell `")
+    assert.deepEqual(G.pushTargets(c, 'C:/x'), [], c);
+  }
+  const { work } = repo(), data = tmp('pgd-');
+  fs.writeFileSync(path.join(work, 'x.txt'), `${FAKE_VCK}\n`); git(work, 'add', 'x.txt'); git(work, 'commit', '-q', '-m', 'x');
+  assert.equal(runHook(push(work, String.raw`grep -n "Push\|git push" notes.md`), data).out, '', 'the hook passes the grep, silently');
+  assert.ok(!fs.existsSync(path.join(data, G.LEDGER)), 'and writes no row: it was not a push');
+});
+test('FAILS CLOSED (D745): a real push beside a quoted pattern, after an escaped quote, or after a quote left open is still a push', () => {
+  const one = (c) => G.pushTargets(c, 'C:/x').length;
+  assert.equal(one('grep -c "git push" x.md && git push'), 1, 'a grep, then a real push');
+  assert.equal(one(String.raw`echo \" && git push && echo \"`), 1, 'an escaped quote opens nothing (bash)');
+  assert.equal(one(String.raw`echo "a\"" ; git push`), 1, 'an escaped quote inside a string does not close it');
+  assert.equal(one('echo "a`"" ; git push'), 1, 'a PowerShell backtick escape inside a string');
+  assert.equal(one("Write-Host 'it''s'; git push"), 1, "PowerShell's doubled single quote");
+  assert.equal(one('echo "never closed && git push'), 1, 'a quote the reading cannot close: read as before, unquoted');
+  const { work } = repo(), data = tmp('pgd-');
+  fs.writeFileSync(path.join(work, 'k.txt'), `${FAKE_VCK}\n`); git(work, 'add', 'k.txt'); git(work, 'commit', '-q', '-m', 'k');
+  assert.equal(runHook(push(work, 'grep -c "git push" k.txt && git push'), data).deny, true, 'the hook still refuses the push that follows the grep');
+});
 // AMENDED 2026-11-15 (P, D677, the chair's order of 13:43Z): this row read "fails OPEN: not a git repo …". The gate let pane O's push
 // through UNSCANNED on that error; a push gate FAILS CLOSED. A push it cannot scan is now refused with the reason; what is not a push (a
 // malformed payload, another tool) still passes, since there is nothing to gate.
