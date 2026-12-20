@@ -187,7 +187,8 @@ seat's in-flight file. Checkable from git history.*
   *Falsifier (the librarian's, 2026-09-02): `git log -- exo_memory/map/*.md` shows no pane-authored append three laps on.*
 - Then hand on, in the same turn: `hand_on` with the path of your hand-back file, and nothing else. Every lap has a
   registered graph (a one-pane lap is one node, root and sink at once), and the graph, not you, picks where it goes: the
-  app runs your out-edges' gates and delivers the next nodes, and a red edge rings the chair with the gate output. A node
+  app runs your out-edges' gates and delivers the next nodes, and a red edge takes the red route: its gate output goes to
+  Harmonia with the rest of the pass (D735; `BUILDING.md`, "Writing a graph"). A node
   with no out-edge is a sink; when the last sink is green the app rings Harmonia once with every hand-back, so a sink
   rings nothing more. Until then the board names the sinks still owed. Harmonia lands the lap and alone rings the
   librarian. A pane's `call_chair` and `call_librarian` are refused (L383): use `hand_on`. To ask the chair mid-work, raise
@@ -213,6 +214,16 @@ seat's in-flight file. Checkable from git history.*
   Why (D734, the gate gap of D733 piece 5): no gate could see a HOLD, so an edge went green on a hand-back that held, and
   two RED hand-backs passed green. Why the copies (D735): P's review made a stale GREEN copy in the room pass a HOLD that
   was handed on from a worktree.
+- A form-only red comes back to you at `hand_on`: fix the line and hand on again. Form is a missing or malformed
+  `VERDICT:` line (two lines included) when no verdict line names HOLD or RED, a missing or unparsable `BASE:` line, a
+  path other than your node's hand-back, and the hand-back's MAP.md section for Harmonia missing or short. When every red
+  is one of these, `hand_on` refuses with what to fix, records no red and delivers nothing. After 2 returns per node and
+  registration, a form red takes the red route. Any other red takes it at once: a HOLD or RED verdict, a `BASE:` at
+  another commit, scope, tests, private, lap, a dirty tree. The `tests` gate does not run before the return, so a tests
+  red shows on the hand-on after your fix.
+  Why (D751, lever 1, `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:19): at D749 two panes' verdict-line form reds went
+  down the graph and cost a pass and its full check, for fixes of one line each (map :9-10). The set and the bound are
+  `graph_gates.rs` `is_form` and `graph.rs` `form_return` (`exo_memory/handback/p-d751-form-C_2026-12-20.md`).
 - `hand_on` carries only the path, so the BASE and NEXT lines below end the hand-back file itself; the graph's `map` and
   `scope` gates read its `BASE:` line there (`graph_gates.rs`).
 - When the lap changed a repository, carry one line per repository above the `NEXT:` line,

@@ -312,6 +312,13 @@ his process list or his disk is ours to clean, and he should never be the one to
   message that outranks its master is the copy-of-a-copy's first step (the original grounds 1–3; `exo_memory/loop/handoff_desktop_2026-08-24.md:183`). Falsifier: ten dispatches in this order and the miss rate unmoved, `node consonance/tools/ferry.js --report`.
 - Send a genuine interrupt at once. "Stop, you are about to clobber something" is not a deliverable and claims nothing.
   Keep this exception that narrow.
+- Dispatch a red's fixes as soon as the red is known. When a red map names fixes, register their graph and dispatch them
+  at once, beside any land in flight, unless a fix edits a file that land is merging or needs its result; then name which
+  file or result it waits on. Never "when the land is in" on a fix that does not depend on the land. Your dispatch into a
+  lap Harmonia holds is not refused: the app retakes the baton, then hands it back, so Harmonia's landing ring still goes
+  (`lap_holders.rs`, `chair_dispatch` and `return_row`).
+  Why (D751, lever 2, `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:20): at D749 two one-line fixes waited 1 h 15 for a
+  land that did not touch their files, because the ring said to wait for it (map :10).
 - Ring before the row. Send the dispatch before `lap-row.js --stage … --holder <them>`; writing the row hands the baton
   away and revokes your standing to send.
   Why: two of the nine out-of-turn refusals on the board came from this inversion, one the chair's own on 2026-09-04
@@ -330,6 +337,9 @@ his process list or his disk is ours to clean, and he should never be the one to
 Every lap runs as a graph (L383): a file the app delivers along, so a green hand-back reaches the next pane without a hop
 through you, and a red one goes to Harmonia with the rest of the pass (D735, the red route): the pass runs to its end with
 no replan in the middle, Harmonia lands the greens and the red's record, and the librarian maps the red for your next pass.
+Dispatch that pass's fixes as soon as the map names them ("The order of a dispatch"). When the greens are one item, or most
+nodes are red, Harmonia holds the land, with no full check, until the fix pass is in, then lands both with one full check
+(`core/harmonia.md`, "A pass with a red in it"). Why (D751, lever 3, `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:21): at D749 a full check ran to land one item.
 A pane's old rings are refused, so `hand_on` is a builder's one way back, and a
 lap with no registered graph leaves its panes none. A one-pane lap is a one-node graph: one node, no edges, root and sink
 at once, whose hand-on rings Harmonia. A lap with an open question registers what is known now; when the answer changes
@@ -347,6 +357,12 @@ the plan, register again.
   (COMMITTEE.md, "The hand-back") and is green only on `VERDICT: GREEN`. A HOLD, a RED, a missing line or a malformed one
   is red. List it on an edge, or in `land_gates`, to stop a held hand-back going on. An edge that does not list it never
   reads the line.
+- **A form-only red goes back to the pane.** When every red at `hand_on` is form (a missing or malformed `VERDICT:` line
+  with none naming HOLD or RED, a missing or unparsable `BASE:` line, the wrong hand-back path, the hand-back's MAP.md
+  section for Harmonia missing or short), `hand_on` returns it to the pane with what to fix, records no red and delivers
+  nothing; the pane fixes the line and hands on again. After 2 returns per node and registration, a form red takes the red
+  route. Every other red takes it at once (`COMMITTEE.md`, "The hand-back"). Why (D751, lever 1, `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:19):
+  at D749 two panes' verdict-line form reds cost a pass and its full check (map :9-10).
 - **The shape.** A node with several out-edges fans out: every edge's gates run, all green delivers each next node, and one
   red delivers nothing from that node. A node with several in-edges is a join, delivered once, when the
   last of them goes green. A node with no out-edge is a sink. There is no `end`: every graph ends at Harmonia. Once every
