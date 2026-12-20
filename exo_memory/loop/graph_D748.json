@@ -1,0 +1,11 @@
+{
+  "lap": "D748",
+  "base": {"C:/Users/nname/Desktop/lighthouse": "c4b6d4281194f02785c6c71b9c883f2bf19c168c"},
+  "nodes": [
+    {"id": "gates", "pane": "E", "packet": "exo_memory/loop/packet_d748_ceremony_2026-12-20.md", "handback": "exo_memory/handback/p-d748-gates-E_2026-12-20.md", "allow": [], "tests": []},
+    {"id": "turns", "pane": "B", "packet": "exo_memory/loop/packet_d748_ceremony_2026-12-20.md", "handback": "exo_memory/handback/p-d748-turns-B_2026-12-20.md", "allow": [], "tests": []},
+    {"id": "records", "pane": "C", "packet": "exo_memory/loop/packet_d748_ceremony_2026-12-20.md", "handback": "exo_memory/handback/p-d748-records-C_2026-12-20.md", "allow": [], "tests": []}
+  ],
+  "edges": [],
+  "land_gates": ["lap", "digest", "private"]
+}
