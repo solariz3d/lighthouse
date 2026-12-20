@@ -1,0 +1,91 @@
+# base-clean — node --test <file> (dream-gate: node --test runs its own script), ANSI stripped; counts and failing rows copied from the run's output
+
+## carrier-drift.test
+✖ THE BAR, half one: the shipped registry is GREEN against the working tree (9003.4054ms)
+✖ the shipped frozen CH-4 list still matches a live walk — the registry is self-consistent (15.4843ms)
+✖ MUTATION over the REAL tree: the shipped cant-lose entry is ARMED and green; break its marker and it fires, disarm it and the same findings go PENDING (10177.9389ms)
+ℹ tests 60
+ℹ pass 57
+ℹ fail 3
+  AssertionError [ERR_ASSERTION]: CARRIER DRIFT — registered withdrawals vs the carriers that still assert them
+      CH4-DRIFT-ADDED  exo_memory/research/claude_code_best_practices_2026-12-19.md   [CH-4]
+  AssertionError [ERR_ASSERTION]: walk and frozen list disagree — re-run --ch4-walk and re-freeze AFTER reading what changed
+
+## consumer-fork-wiring.test
+✖ a generated tree carries the fork note at all three sites, naming HEAD, and the relabel table applied (10390.5162ms)
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+  AssertionError [ERR_ASSERTION]: refused: 1 exo_memory/ entr(ies) are in neither column
+
+## dream-gate.test
+dream-gate: 97 passed, 2 failed
+  FAIL  log-trim.js: the guard is in the source — no executable CONSONANCE_DREAM guard — a hook the dream runner cannot switch off
+  FAIL  log-trim.js: the guard precedes the entry point — no entry marker registered for log-trim.js — add one rather than skipping
+✖ consonance\hooks\dream-gate.test.js (23841.5703ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+
+## gen-consumer.fixture-scope.test
+✖ the repaired generator still BUILDS — no leak refuses it (0.415ms)
+ℹ tests 7
+ℹ pass 6
+ℹ fail 1
+  AssertionError [ERR_ASSERTION]: the generator refused: "1 exo_memory/ entr(ies) are in neither column" — leaks in []
+
+## gen-consumer.test
+✖ a full dry run over the real tree is clean and refuses nothing (12058.8112ms)
+✖ RE-POINT: restoring the UNREACHABLE: prefix REFUSES the build (7017.7981ms)
+✖ SEED: the registry ships and the private bytes do not (2396.798ms)
+✖ L038 · every exo_memory/ entry is in exactly one column (10.3415ms)
+✖ L038/A · and the produced tree carries no $<digit> that is not regex source (3196.8564ms)
+✖ L038/A · a dirty tree is REFUSED, because the sha it would stamp is not earned (10961.8644ms)
+✖ L038 · no [[wiki-link]] in the produced tree points at a card that is not there (2683.9419ms)
+✖ D273: the output is a FRESH-HISTORY git repository: one commit, a neutral author, a clean tree, no remote, and a push goes nowhere (2801.6483ms)
+✖ D273: generating into a directory that already holds a history is REFUSED before anything is written (fresh history means fresh) (2882.7937ms)
+✖ D273/A: the six composer screens ship SCRUBBED, byte for byte A's acceptance hashes, each the length of its source (2912.0213ms)
+✖ D273/A: the declared JS rows (26 of A + 1 Jev) and 12 Rust tests are declared in the OUTPUT, and plain in the SOURCE so the source suite still runs them (2829.2266ms)
+✖ D273 lap 3: METHOD.md, INSTRUMENTS.md, dev/SPINE.md and consonance/AUTONOMY.md ship through the scan, and the README links no excluded jev/README.md (3011.5827ms)
+✖ D273 lap 3 (A's catch): the GENERATED corrections-gate.js guards exactly what the source one guards (the muscle_map rule had emptied its regex) (2950.7842ms)
+✖ D273: consonance/GATES.md ships, and the gate refusals' pointer resolves to it in the generated tree (2989.06ms)
+✖ D273 lap 4 (A13): the USB mode ships, scanned: the stick scripts, launch.ps1 and their tests, finding the repo the way the app does (2873.3147ms)
+✖ D273 lap 4 (A14): the docs that name catch-ledger.js say this copy does not carry it; tools/README names resonance/atoms.jsonl as the data folder's (2966.4897ms)
+✖ D273 lap 4 (C, the cold read C3/C4): a new user's memory starts blank: the generated memory/ holds only MEMORY.md, with no entries (2963.0983ms)
+✖ D273 lap 5 (C4): the keeper's two record files ship in inheritance/, not record/, and no shipped text points at their old place (2945.6541ms)
+✖ D273 lap 5 (A2): CONSUMER-STATUS.md ships only MEASURED (parity, identity-diff, cold read), for this commit; unmeasured it does not ship (6318.2863ms)
+✖ D273 lap 5 (E): both launch files ship, launch.vbs beside launch.ps1, scanned, and launch.vbs finds launch.ps1 beside itself (no machine path) (3400.2395ms)
+✖ D273 lap 5b: dev/dream/ ships as system (librarian ruling): its four files, scanned with no leak, and the runner sets the variable dream-gate checks (3272.0813ms)
+✖ D273 lap 6 (A3): the PreCompact hook finds its script: exo_memory/loop/checkpoint.py ships (the scan passes it), so the registered hook is not silently dead (3082.2724ms)
+✖ D273 lap 6 (A4): what the docs say about jev-flags.js is true in a generated copy: not "in the repo", and the README counts the hooks by a command, not a fixed number (3108.3627ms)
+✖ D273 lap 6 (A5): the unshipped names the cold read listed are linked to the public record or say where they live (3119.6166ms)
+✖ D273 lap 6 (LICENSE): the MIT LICENSE ships at the consumer root byte for byte, the copyright holder intact (the keeper's choice) (3001.0268ms)
+✖ D273 lap 7: the NSIS installer images ship byte for byte, SCANNED (kind image), and the build is not refused (2953.6039ms)
+✖ D273 lap 7 GUARD: every path the GENERATED tauri.conf.json references (frontendDist, resources, icons, nsis images, any other path-valued field) exists in the generated tree (2971.4376ms)
+✖ D273 lap 7 (CRLF): under a global core.autocrlf=true the generated repo's HEAD carries every screen fixture byte for byte (2921.69ms)
+✖ D273 lap 7 (CRLF): the consumer ships its own .gitattributes: eol pinned, the binary list, *.bin and screens/** binary, and none of our two-machine merge rules (2907.8587ms)
+✖ D454 PRIVATE: a run that requires the guard refuses with PRIV_PATTERN unset, dry or real, before it writes anything (2929.6371ms)
+✖ D454 PRIVATE: the command line requires the guard: gen-consumer.js --dry with PRIV_PATTERN unset exits non-zero, naming PRIV_PATTERN (10534.0405ms)
+✖ D454 (E §7): the consumer ships its own .gitignore keeping the build output out of git, and it ignores no shipped file (2968.0089ms)
+ℹ tests 119
+ℹ pass 87
+ℹ fail 32
+  AssertionError [ERR_ASSERTION]: the generator refused: 1 exo_memory/ entr(ies) are in neither column
+  AssertionError [ERR_ASSERTION]: and clean once the prefix is dropped
+  AssertionError [ERR_ASSERTION]: exo_memory/harmonia is in NEITHER column. C §4 measured 17 files that accumulated in exactly this gap with nothing complaining.
+  AssertionError [ERR_ASSERTION]: the build refused: 1 exo_memory/ entr(ies) are in neither column
+  AssertionError [ERR_ASSERTION]: --allow-dirty did not lift the refusal: 1 exo_memory/ entr(ies) are in neither column
+  AssertionError [ERR_ASSERTION]: refused: 1 exo_memory/ entr(ies) are in neither column
+  AssertionError [ERR_ASSERTION]: not refused: 1 exo_memory/ entr(ies) are in neither column
+  AssertionError [ERR_ASSERTION]: 1 exo_memory/ entr(ies) are in neither column
+  AssertionError [ERR_ASSERTION]: a dry run without the guard reported a tree: 1 exo_memory/ entr(ies) are in neither column
+  AssertionError [ERR_ASSERTION]: the refusal does not name what is missing
+
+## scratch.test
+✖ gen-consumer: a REFUSED real run (output already holds a history) leaves no staging folder (11828.3882ms)
+✖ gen-consumer build(): a THROW after staging was made removes the staging folder (10964.1586ms)
+ℹ tests 63
+ℹ pass 61
+ℹ fail 2
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /already holds a git history/. Input:
+  AssertionError [ERR_ASSERTION]: Missing expected exception.

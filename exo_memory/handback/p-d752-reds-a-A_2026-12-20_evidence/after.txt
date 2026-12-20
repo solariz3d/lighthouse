@@ -1,0 +1,35 @@
+# after — node --test <file> (dream-gate: node --test runs its own script), ANSI stripped; counts and failing rows copied from the run's output
+
+## carrier-drift.test
+ℹ tests 60
+ℹ pass 60
+ℹ fail 0
+
+## consumer-fork-wiring.test
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+
+## dream-gate.test
+dream-gate: 97 passed, 2 failed
+  FAIL  log-trim.js: the guard is in the source — no executable CONSONANCE_DREAM guard — a hook the dream runner cannot switch off
+  FAIL  log-trim.js: the guard precedes the entry point — the guard sits at or after the entry point, so the work runs before it
+✖ consonance\hooks\dream-gate.test.js (21536.5473ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+
+## gen-consumer.fixture-scope.test
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+
+## gen-consumer.test
+ℹ tests 119
+ℹ pass 119
+ℹ fail 0
+
+## scratch.test
+ℹ tests 63
+ℹ pass 63
+ℹ fail 0
