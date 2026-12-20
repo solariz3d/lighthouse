@@ -33,3 +33,10 @@ Measured by D748, landed at 35115f060 (p-d748-land-R_2026-12-20.md). Rows cite t
 Items 1-8 are one lap. 5-8 change a system's own gates, so TIER: prove it — seen at once: no; cheap to undo: yes (each gate's test red before its change, the gates' tests and the full suite at landing). 1-4 are brief and hook text, TIER: just do it. 9 is a one-lap trial, read-only on the ledgers.
 
 Written by the librarian seat.
+
+## His word on 10 and 11, 2026-12-20 10:18 D
+HIS: "yes i only read your replies in the app window. idk what that is sources line lol, but yes after that we can restart"
+- **10, keep the board copy of the librarian's replies, and fix its gaps.** Read as his yes to "do you read my replies on the board inside the app". The gaps are records-C :116-120: the copy stops when the librarian goes fresh and starts again only at the next app launch (inferred: the transcript tailer stays on the old session, main.rs `start_tailer` via spawn_librarian). Fix: the tailer follows the librarian's new session after it goes fresh. It is Rust, so it rides the restart. TIER: prove it (a system's own delivery) — seen at once: no; cheap to undo: yes. The test: going fresh, then a reply, puts the reply on the board.
+- **11, cut the `Sources:` line at the end of replies to him.** He doesn't use it. Turn the reply-slot gate off the documented way (GATES.md :90, `SHADOW = true` in consonance/hooks/reply-slot.js, then reinstall). Drop the rule from the librarian core (core.md "A reply to him ends on `Sources:`") and the chair's, and fix GATES.md §2 to match. SOURCES in rings stays: the chair reads it. TIER: check it — seen at once: yes; cheap to undo: yes. reply-slot.test.js stays green or is changed to match shadow mode, and the hand-back says which.
+- The restart follows this lap's landing, so one restart carries D745's Rust, D749's 5 and 8, and item 10.
+- 9 (the keep-warm trial) and 12 (the chair's graph card): no word yet; not in this lap.
