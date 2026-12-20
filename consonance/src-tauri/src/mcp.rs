@@ -219,6 +219,25 @@ fn mark_owed(who: &str, now: u64) {
     m.owed_by = who.to_string();
 }
 
+/// D749: the first row of the app's retake, written to `ledger` BEFORE the chair's dispatch goes on. Err is the refusal the
+/// chair is given: the row could not be written, so nothing is delivered (fail closed) and the hand command is named.
+fn write_retake(ledger: &std::path::Path, lap: &str, from: Option<&str>, at: u64) -> Result<(), String> {
+    crate::graph::append_row(ledger, &crate::lap_holders::retake_row(lap, from, at)).map_err(|e| format!(
+        "refused: OUT OF TURN on lap {lap}, and the app could not write its retake row ({e}); nothing was delivered. Retake by hand: node consonance/tools/lap-row.js --stage {lap} working --holder chair --by chair"
+    ))
+}
+
+/// D749: the second row of the pair, once the dispatch went out: the lap goes back to the station it was taken from. The
+/// delivery already happened, so a failed write is not a refusal: it is said in the chair's own result, with the hand command.
+/// `retaken` None (no retake, or a lap whose row named no holder) writes nothing and returns `out` as it was.
+fn hand_back_after_ring(ledger: &std::path::Path, out: String, retaken: Option<(String, String)>, at: u64) -> String {
+    let Some((l, from)) = retaken else { return out };
+    match crate::graph::append_row(ledger, &crate::lap_holders::return_row(&l, &from, at)) {
+        Ok(()) => out,
+        Err(e) => format!("{out}\n\nWARNING: lap {l} could not be handed back to {from} ({e}); the baton is still the chair's. By hand: node consonance/tools/lap-row.js --stage {l} working --holder {from} --by chair"),
+    }
+}
+
 /// PURE. Does a mark still stand, or has the baton moved past it?
 ///
 /// `baton_at` is the `at` of the newest chain row across all OPEN laps — the moment the baton last
@@ -684,10 +703,33 @@ impl ConsonanceMcp {
             .filter(|l| !l.trim().is_empty())
             .map(|l| (l, crate::lap_holders::LapSource::Named))
             .or_else(|| crate::lap_holders::lap_of_text(&text));
-        if !self.auth_station_for("chair_inject", lap.as_ref().map(|(l, s)| (l.as_str(), *s))) {
-            return Ok(CallToolResult::success(vec![Content::text(
-                "refused: OUT OF TURN — a lap is open and the chair is not the holder (the attempt was posted to the board). Nothing renders into a working pane; wait for the loop, or move the baton with lap-row.js if it is stuck.",
-            )]));
+        // D749: the chair's own dispatch on an OPEN lap another station holds retakes that lap's baton (the row the chair wrote by
+        // hand after all 11 of a month's refusals) and delivers. Every other refusal is auth_station_for's, unchanged, board line too.
+        let lap_arg = lap.as_ref().map(|(l, s)| (l.as_str(), *s));
+        let lap_now = lap_arg.and_then(|(l, src)| crate::chain_lap_state(l).map(|st| (l, st, src)));
+        let mut retaken: Option<(String, String)> = None;
+        match crate::lap_holders::chair_dispatch(crate::chain_state().open, &crate::chain_holders(), lap_now.as_ref().map(|(l, st, src)| (*l, st, *src))) {
+            crate::lap_holders::ChairDispatch::Deliver => {}
+            crate::lap_holders::ChairDispatch::Retake { lap: l, from } => {
+                if let Err(refusal) = write_retake(&crate::data_dir().join("lap.jsonl"), &l, from.as_deref(), now_ms()) {
+                    return Ok(CallToolResult::success(vec![Content::text(refusal)]));
+                }
+                board_push(&self.board, BoardEntry {
+                    pane: "chair".to_string(),
+                    role: "committee".to_string(),
+                    text: format!("chair_inject -> {target}: lap {l} was held by {}; the app retook its baton for the chair and delivers", from.as_deref().unwrap_or("nobody")),
+                    ts: now_ms(),
+                    ts_source: crate::TsSource::Push,
+                });
+                retaken = from.map(|f| (l, f));
+            }
+            crate::lap_holders::ChairDispatch::Refuse => {
+                if !self.auth_station_for("chair_inject", lap.as_ref().map(|(l, s)| (l.as_str(), *s))) {
+                    return Ok(CallToolResult::success(vec![Content::text(
+                        "refused: OUT OF TURN — a lap is open and the chair is not the holder (the attempt was posted to the board). Nothing renders into a working pane; wait for the loop, or move the baton with lap-row.js if it is stuck.",
+                    )]));
+                }
+            }
         }
         // THE DEBT GATE (L050). Deliberately AFTER the station gate and narrower than it: nothing
         // more renders into a room where somebody who already finished cannot speak. It fires only
@@ -744,6 +786,9 @@ impl ConsonanceMcp {
         // Stamped whatever the actuator reported, because a delivery that FAILED still means the
         // chair believes it woke someone, and the refusal it produces downstream is the same one.
         mark_rung(&target, now_ms());
+        // D749: the second row of the chair's hand pair, once the dispatch went out: the lap goes back to the station it was taken from.
+        // A failed write is said in the chair's own result, with the row to write by hand; the delivery already happened.
+        let out = hand_back_after_ring(&crate::data_dir().join("lap.jsonl"), out, retaken, now_ms());
         Ok(CallToolResult::success(vec![Content::text(with_sender_note(out, note))]))
     }
 
@@ -1946,6 +1991,93 @@ mod tests {
             "chair_inject must refuse out of turn — nothing renders into a working pane");
         assert!(b.contains("crate::lap_holders::lap_of_text(&text)"), "with no lap argument, the lap is read from the packet");
         assert!(b.contains(".map(|l| (l, crate::lap_holders::LapSource::Named))"), "an explicit lap argument is Named, never Inferred");
+    }
+
+    /// D749 WIRING: the chair's own out-of-turn dispatch asks `chair_dispatch` on the ledger's state first; a Retake writes its
+    /// row to lap.jsonl (and refuses, delivering nothing, when it cannot) before the delivery; only a Refuse asks the old gate;
+    /// after the delivery the lap is handed back. The two writes' behaviour is the `d749_` helper tests below.
+    #[test]
+    fn d749_chair_inject_retakes_the_baton_before_it_delivers() {
+        let b = body_of("async fn chair_inject(");
+        let at = |s: &str| b.find(s).unwrap_or_else(|| panic!("chair_inject lost: {s}"));
+        let gate = at("crate::lap_holders::chair_dispatch(crate::chain_state().open, &crate::chain_holders(), lap_now.as_ref()");
+        let write = at("if let Err(refusal) = write_retake(&crate::data_dir().join(\"lap.jsonl\"), &l, from.as_deref(), now_ms()) {");
+        let fail = at("return Ok(CallToolResult::success(vec![Content::text(refusal)]));");
+        let keep = at("retaken = from.map(|f| (l, f));");
+        let refuse_arm = at("crate::lap_holders::ChairDispatch::Refuse => {");
+        let refuse = at("if !self.auth_station_for(\"chair_inject\", lap.as_ref().map(|(l, s)| (l.as_str(), *s))) {");
+        let send = at("self.send_chair(");
+        let back = at("let out = hand_back_after_ring(&crate::data_dir().join(\"lap.jsonl\"), out, retaken, now_ms());");
+        assert!(b.contains("crate::lap_holders::ChairDispatch::Deliver => {}"), "an allowed dispatch goes on untouched");
+        assert!(gate < write && write < fail && fail < keep && keep < send && send < back,
+            "order must be chair_dispatch < write_retake < its refusal < retaken kept < delivery < hand back");
+        let post = &b[fail..keep];
+        assert!(post.contains("board_push(&self.board, BoardEntry {") && post.contains("the app retook its baton for the chair and delivers"),
+            "a retake is posted to the board before the delivery");
+        assert!(refuse_arm < refuse && refuse < send, "the old refusal is asked in the Refuse arm only, before the delivery");
+    }
+
+    fn d749_ledger(name: &str) -> std::path::PathBuf {
+        let dir = std::env::temp_dir().join(format!("d749-{name}-{}-{}", std::process::id(), now_ms()));
+        std::fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    fn d749_rows(path: &std::path::Path) -> Vec<serde_json::Value> {
+        std::fs::read_to_string(path).unwrap().lines().map(|l| serde_json::from_str(l).unwrap()).collect()
+    }
+
+    #[test]
+    fn d749_write_retake_puts_the_chairs_retake_row_in_the_ledger() {
+        let dir = d749_ledger("retake");
+        let ledger = dir.join("lap.jsonl");
+        assert_eq!(write_retake(&ledger, "D9", Some("panes"), 7), Ok(()));
+        let rows = d749_rows(&ledger);
+        let _ = std::fs::remove_dir_all(&dir);
+        assert_eq!(rows.len(), 1, "one row");
+        assert_eq!(rows[0], crate::lap_holders::retake_row("D9", Some("panes"), 7), "the retake row, holder chair, gate retake");
+        assert_eq!(rows[0]["holder"], "chair");
+    }
+
+    #[test]
+    fn d749_write_retake_refuses_and_names_the_hand_command_when_the_ledger_cannot_be_written() {
+        let dir = d749_ledger("retake-fail");
+        let e = write_retake(&dir, "D9", Some("panes"), 7).expect_err("a directory is not a writable ledger");
+        let _ = std::fs::remove_dir_all(&dir);
+        assert!(e.starts_with("refused: OUT OF TURN on lap D9"), "{e}");
+        assert!(e.contains("nothing was delivered"), "{e}");
+        assert!(e.contains("node consonance/tools/lap-row.js --stage D9 working --holder chair --by chair"), "{e}");
+    }
+
+    #[test]
+    fn d749_hand_back_after_ring_returns_the_lap_to_the_station_it_was_taken_from() {
+        let dir = d749_ledger("back");
+        let ledger = dir.join("lap.jsonl");
+        let out = hand_back_after_ring(&ledger, "delivered".to_string(), Some(("D9".to_string(), "panes".to_string())), 8);
+        let rows = d749_rows(&ledger);
+        let _ = std::fs::remove_dir_all(&dir);
+        assert_eq!(out, "delivered", "the chair's result is the delivery's, unchanged");
+        assert_eq!(rows, vec![crate::lap_holders::return_row("D9", "panes", 8)], "one return row, holder panes");
+    }
+
+    #[test]
+    fn d749_hand_back_after_ring_writes_nothing_without_a_retake() {
+        let dir = d749_ledger("none");
+        let ledger = dir.join("lap.jsonl");
+        let out = hand_back_after_ring(&ledger, "delivered".to_string(), None, 8);
+        let written = ledger.exists();
+        let _ = std::fs::remove_dir_all(&dir);
+        assert_eq!(out, "delivered");
+        assert!(!written, "no retake, no row");
+    }
+
+    #[test]
+    fn d749_hand_back_after_ring_reports_a_failed_write_without_undoing_the_delivery() {
+        let dir = d749_ledger("back-fail");
+        let out = hand_back_after_ring(&dir, "delivered".to_string(), Some(("D9".to_string(), "panes".to_string())), 8);
+        let _ = std::fs::remove_dir_all(&dir);
+        assert!(out.starts_with("delivered\n\nWARNING: lap D9 could not be handed back to panes"), "{out}");
+        assert!(out.contains("node consonance/tools/lap-row.js --stage D9 working --holder panes --by chair"), "{out}");
     }
 
     #[test]
