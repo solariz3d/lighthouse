@@ -1,0 +1,8 @@
+test interrupted_status_tests::the_live_paths_read_it_the_tailer_notes_the_line_and_pane_state_relabels ... ok
+test keep_warm_visit_tests::the_send_carries_a_nonce_and_the_harvest_reads_by_it ... ok
+test shelf_tests::the_third_place_transcript_never_reaches_the_board ... ok
+test tailer_fresh_tests::a_closed_pane_whose_transcript_is_gone_still_ends_its_tailer ... ok
+test tailer_fresh_tests::a_second_fresh_before_the_first_new_transcript_still_reaches_the_board_whole ... ok
+test tailer_fresh_tests::a_tailer_waiting_for_a_first_transcript_does_not_end ... ok
+test tailer_fresh_tests::after_going_fresh_a_reply_written_past_the_reaper_reaches_the_board ... ok
+test result: ok. 1998 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 899.45s
