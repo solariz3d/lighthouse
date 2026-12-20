@@ -1,0 +1,4 @@
+blind.js old-only: [ [32m'blind.js'[39m ] new-only: []
+hooks\sources-gate.js old-only: [ [32m'hooks\\x.js'[39m ] new-only: []
+hooks\reply-slot.js old-only: [] new-only: []
+sources read [33m48[39m differing [33m3[39m

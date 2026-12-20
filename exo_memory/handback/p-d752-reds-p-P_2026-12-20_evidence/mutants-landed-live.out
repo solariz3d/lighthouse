@@ -1,0 +1,8 @@
+CAUGHT   ll: requiresOf reads the raw text again
+CAUGHT   ll: a // line is code
+CAUGHT   ll: an indented // line is code (no trim)
+CAUGHT   ll: an unclosed block line is code
+CAUGHT   ll: code after a closed block is dropped
+CAUGHT   ll: a block never closes
+CAUGHT   ll: a block is never opened
+7 of 7 caught

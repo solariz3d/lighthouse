@@ -1,0 +1,33 @@
+[32m✔ E1 (RED on the recorded case) at 8e85ff11^ board-digest.js requires ./blind.js and blind.js is no manifest row; at 8e85ff11 it is [90m(592.5978ms)[39m[39m
+[32m✔ E1 every literal relative require of an installed source resolves to an installed file, today [90m(9.505ms)[39m[39m
+[32m✔ E1 the parse sees double-quoted requires and a require of a parent folder (the critic's probe took single quotes only) [90m(0.1672ms)[39m[39m
+[32m✔ E1 a require named in a comment is no require; a real one beside or after a comment still is [90m(0.1159ms)[39m[39m
+[32m✔ E3 every installed file that no $register row runs carries a reason: a `Wiring` field citing path:line [90m(1.5228ms)[39m[39m
+[32m✔ E3 a row without its reason is caught; Lib rows and registered rows are not asked for one [90m(0.245ms)[39m[39m
+[32m✔ I1 (RED FIRST) A, D635's push: the two second-reader files run here and are older than HEAD (OWED), the note is declared and absent (NEW); exit 1 [90m(787.9051ms)[39m[39m
+[32m✔ I1 (RED FIRST) B: board-digest.js runs here, older than HEAD, and so is the blind.js it requires: OWED, installed together; exit 1 [90m(789.6612ms)[39m[39m
+[32m✔ I1 B2, the L0020 trap: board-digest.js synced ALONE, the blind.js it requires still old: still OWED, naming blind.js [90m(725.5188ms)[39m[39m
+[32m✔ a library installed from OUTSIDE dev/shell and consonance/hooks (consonance/tools), at HEAD, is LIVE, and so is the hook that requires it [90m(489.873ms)[39m[39m
+[32m✔ a library installed from consonance/tools at an OLDER commit's bytes is OWED, and so is the hook that requires it, never LIVE [90m(574.3787ms)[39m[39m
+[32m✔ --explain names the commit whose tree HOLDS the installed bytes, never the later commit that changed them away, when a merge made them [90m(1017.1447ms)[39m[39m
+[32m✔ I1 B control: both at HEAD: LIVE, LIVE, exit 0 [90m(835.7297ms)[39m[39m
+[32m✔ I1 a hook settings.json runs whose installed file is MISSING is OWED, never LIVE (the mutant run found no row for it) [90m(757.6974ms)[39m[39m
+[32m✔ I1 C, the false green: the same stale files with nothing registered to run them: NOT RUN HERE, exit 0, never LIVE [90m(728.7011ms)[39m[39m
+[32m✔ I1 D: ruled states never fail, and a key on a row's SECOND line is read (Excluded, Conflicts) [90m(492.4599ms)[39m[39m
+[32m✔ I1 E, the endless hold: HoldUntil 2026-11-17 is HELD on 11-13 (exit 0) and HOLD EXPIRED on 11-18 (exit 1) [90m(1123.0661ms)[39m[39m
+[32m✔ I1 edge: an empty range exits 0 with "nothing in range" [90m(717.0795ms)[39m[39m
+[32m✔ I1 edge: settings.json missing or not JSON: UNKNOWN, exit 2, no guess [90m(624.6774ms)[39m[39m
+[32m✔ I1 edge: a CRLF-only difference is LIVE (the repo pins eol=lf) [90m(1108.4943ms)[39m[39m
+[32m✔ I1 edge: installed bytes that match no object in the repo are a LOCAL EDIT [90m(1041.7293ms)[39m[39m
+[32m✔ I1 edge: an install.ps1 with no $files block exits 2, "changed shape" [90m(678.6874ms)[39m[39m
+[32m✔ I1 the exact path, never the leaf: a command running the same leaf from another folder is WIRED ELSEWHERE, not LIVE [90m(969.1179ms)[39m[39m
+[32m✔ I1 the node blob is git's: equal to `git hash-object --path=<From> <installed>` for every installed manifest file on this machine [90m(1652.9574ms)[39m[39m
+[32m✔ I1 agrees with install.ps1 -Check on every file's bytes (ok / DRIFT / ABSENT), run on the fixture with the REAL script body [90m(1191.9307ms)[39m[39m
+[34mℹ tests 25[39m
+[34mℹ suites 0[39m
+[34mℹ pass 25[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 16646.1687[39m

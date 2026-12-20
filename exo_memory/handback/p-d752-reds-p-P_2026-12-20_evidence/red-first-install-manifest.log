@@ -1,0 +1,38 @@
+[31m✖ E1 a require named in a comment is no require; a real one beside or after a comment still is [90m(2.1506ms)[39m[39m
+[34mℹ tests 1[39m
+[34mℹ suites 0[39m
+[34mℹ pass 0[39m
+[34mℹ fail 1[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 78.8298[39m
+
+[31m✖ failing tests:[39m
+
+test at consonance\tools\install-manifest.test.js:61:1
+[31m✖ E1 a require named in a comment is no require; a real one beside or after a comment still is [90m(2.1506ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  [32m+ actual[39m [31m- expected[39m
+  
+  [39m  [
+  [32m+[39m   'hooks\\x.js',
+  [39m    'hooks\\a.js',
+  [32m+[39m   'hooks\\in-block.js',
+  [32m+[39m   'hooks\\bare-in-block.js',
+  [39m    'hooks\\b.js',
+  [32m+[39m   'hooks\\indented-line-comment.js'
+  [39m  ]
+  
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\p-d752-reds-p\[39mconsonance\tools\install-manifest.test.js:72:10[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.start (node:internal/test_runner/test:1015:17)[39m
+  [90m    at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)[39m {
+    generatedMessage: [33mtrue[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [ [32m'hooks\\x.js'[39m, [32m'hooks\\a.js'[39m, [32m'hooks\\in-block.js'[39m, [32m'hooks\\bare-in-block.js'[39m, [32m'hooks\\b.js'[39m, [32m'hooks\\indented-line-comment.js'[39m ],
+    expected: [ [32m'hooks\\a.js'[39m, [32m'hooks\\b.js'[39m ],
+    operator: [32m'deepStrictEqual'[39m,
+    diff: [32m'simple'[39m
+  }

@@ -1,0 +1,40 @@
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+[32m✔ lineDiff: kept lines are not reported; an added and a removed line are, with their line numbers [90m(0.7666ms)[39m[39m
+[32m✔ a REGISTERED generator rewrite passes, attributed to its named step [90m(23.628ms)[39m[39m
+[32m✔ a PLANTED UNREGISTERED edit fails, named by its line, even inside a file the generator also rewrote [90m(0.2344ms)[39m[39m
+[32m✔ the keeper relabel and the fork note are registered under the fork step, line by line [90m(447.3346ms)[39m[39m
+[32m✔ the wake set: briefs, cards, record/, GATES.md and hook files are in; tests and mutant harnesses are out [90m(0.4267ms)[39m[39m
+[32m✔ an empty or refused generation is refused as a comparison (exit 2), never reported as a diff of every dev file [90m(99.1744ms)[39m[39m
+[31m✖ on a REAL generation: one planted edit in a shipped card adds exactly one unregistered line, named path:line, and the CLI exits 1 [90m(10441.5928ms)[39m[39m
+[32m✔ D273 lap 5: a wake file the MANIFEST MOVES out of the wake set is reported absent with where it went; one that did not arrive is still unregistered [90m(46.1748ms)[39m[39m
+[32m✔ D273 lap 5: the generated-from commit is read from exo_memory/CUTOFF.md when CONSUMER-STATUS.md does not ship (unmeasured) [90m(29.0689ms)[39m[39m
+[34mℹ tests 9[39m
+[34mℹ suites 0[39m
+[34mℹ pass 8[39m
+[34mℹ fail 1[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 11216.6226[39m
+
+[31m✖ failing tests:[39m
+
+test at consonance\tools\identity-diff.test.js:73:1
+[31m✖ on a REAL generation: one planted edit in a shipped card adds exactly one unregistered line, named path:line, and the CLI exits 1 [90m(10441.5928ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: refused: 1 exo_memory/ entr(ies) are in neither column
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\p-d752-reds-p\[39mconsonance\tools\identity-diff.test.js:77:12[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [33mfalse[39m,
+    expected: [33mtrue[39m,
+    operator: [32m'=='[39m,
+    diff: [32m'simple'[39m
+  }

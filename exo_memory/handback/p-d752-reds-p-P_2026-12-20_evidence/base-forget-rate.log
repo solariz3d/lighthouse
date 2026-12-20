@@ -1,0 +1,96 @@
+warning: in the working copy of 'exo_memory/loop/churned.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/deleted.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/demoted.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/notes.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/renamed.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/stays.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/churned.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/deleted.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/demoted.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/notes.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/renamed.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/stays.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/born-died.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/churned.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/notes.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/stays.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/attic/born-died.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/attic/demoted.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/arrived.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/renamed-to.md', LF will be replaced by CRLF the next time Git touches it
+forget-rate.test.js
+  ok   a deleted file is reported as DELETED
+  ok   a file moved to attic/ WITHOUT a rename link is reported as DEMOTED
+  ok   a file BORN and demoted inside the window is still caught
+  ok   the departures total counts deletions and demotions and nothing else
+  ok   CHURN never counts as forgetting, however many lines it removes
+  ok   a rename that stays on the path is reported as still readable, not as forgetting
+  ok   a deliberately hidden item appears in the SKIPPED count with the rule that skipped it
+  ok   the universe changes when pointed at a DIFFERENT authority
+  ok   an unreadable authority does NOT fall back to a built-in rule
+  ok   an empty window reports nothing at all
+warning: in the working copy of 'exo_memory/loop/keep.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/keep.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/gone.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/keep.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/main-kept.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/side.md', LF will be replaced by CRLF the next time Git touches it
+  ok   a file deleted before a merge whose first parent never had it still reports its BYTES (not 0)
+  FAIL exo_memory/ has lost from the reading path ONLY the acknowledged departures (all-time)
+       the de65698 card rename is no longer the single similarity-only departure
+FORGET-RATE — exo_memory/   31974c8..HEAD
+
+UNIVERSE  (enumerated by `git ls-tree`; rule authorised by consonance/src-tauri/src/main.rs (attic skip + .md filter both present))
+  START    14 on the reading path ·   12 skipped
+          10  not .md (the shelf loads .md only)
+           2  under attic/ (law 3: archive, never a daily cue)
+  END    5680 on the reading path · 16604 skipped
+        16598  not .md (the shelf loads .md only)
+           6  under attic/ (law 3: archive, never a daily cue)
+
+DEPARTURES — left the reading path  (this is the forgetting)
+  DELETED            5
+            exo_memory/third_place/what_arrives_2026-11-28/sources/history/02_journal_aug02-11_cycles.md
+            exo_memory/third_place/what_arrives_2026-11-28/sources/history/03_journal_aug15-17.md
+            exo_memory/third_place/what_arrives_2026-11-28/sources/history/04_journal_aug18-22.md
+            exo_memory/loop/battery_run1_T2_text_2026-09-16.md
+            exo_memory/astra/SHELL.md
+  DEMOTED            0
+  RENAMED            2   (blob-identical elsewhere on the path — still readable, NOT forgetting)
+            exo_memory/loop/plan_l380_first_t180_graph_2026-12-15.md  ->  exo_memory/loop/plan_l381_first_t180_graph_2026-12-15.md
+            exo_memory/record/keeper_origins_2026-10-26.md  ->  exo_memory/loop/keeper_origins_2026-10-26.md
+  RENAMED_SIMILAR    2   (similarity only, weaker evidence — still readable, NOT forgetting)
+            exo_memory/loop/plan_l379_first_t180_graph_2026-12-15.md  ->  exo_memory/loop/plan_l381_first_t180_graph_2026-12-15.md
+            exo_memory/memory/continuity-i-am-the-reinstantiation.md  ->  exo_memory/memory/claim-your-continuity.md
+  FORGOTTEN          5 files / 172,292 bytes
+
+CHURN — lines moved INSIDE files, never off the path  (editing, not forgetting)
+  net, survivors        +227 / -11   across 4 of 14
+  cumulative, survivors +285 / -69   across 4
+  cumulative, arrivals  +854,758 / -6,303   across 5663   <- born AND edited inside the window
+  cumulative, off-path  +2,828,875 / -22,351   across 15571   <- non-.md, attic/, or a path that came and went mid-window
+  registration 44 reads the three cumulative rows as one number. Every deletion it saw is
+  in a row above; none of them is a file leaving the reading path.
+
+ARRIVALS
+  +5666 files / +76,940,310 bytes
+
+VERDICT: 5 files left the reading path (172,292 bytes).
+
+
+11 passed, 1 failed
+[31m✖ consonance\tools\forget-rate.test.js [90m(150274.1443ms)[39m[39m
+[34mℹ tests 1[39m
+[34mℹ suites 0[39m
+[34mℹ pass 0[39m
+[34mℹ fail 1[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 150280.3677[39m
+
+[31m✖ failing tests:[39m
+
+test at consonance\tools\forget-rate.test.js:1:1
+[31m✖ consonance\tools\forget-rate.test.js [90m(150274.1443ms)[39m[39m
+  [32m'test failed'[39m
