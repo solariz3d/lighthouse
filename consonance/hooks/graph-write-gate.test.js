@@ -120,17 +120,83 @@ test('a write to a registered graph is still refused beside a harmless redirect,
     ['rm exo_memory/loop/graph_[L]370.json', 'Bash'],
     ['type exo_memory\\loop\\graph_L370.json; copy C:\\tmp\\g.json %G%', 'PowerShell'],
     ['cat exo_memory/loop/graph_L370.json; mv exo_memory/loop C:/tmp/old', 'Bash'],
-    ['cat exo_memory/loop/graph_L370.json\nnode fix.js', 'Bash'],
     ['sed -i "s/n1;n2/n2/" exo_memory/loop/graph_L370.json', 'Bash'],
     ['cp /tmp/g.json \\\n  exo_memory/loop/graph_L370.json', 'Bash'],
     ['cat exo_memory/loop/graph_L370.json | tee exo_memory/loop/graph_L370.json', 'Bash'],
     ['ls exo_memory/loop/graph_L370.json | xargs rm', 'Bash'],
+    ["echo '{}' > $(echo exo_memory/loop/graph_L370.json)", 'Bash'],
     ['bash <<\'EOF\'\ncd exo_memory/loop; rm graph_L370.json\nEOF', 'Bash'],
     ['Get-Content exo_memory\\loop\\graph_L370.json; Remove-Item exo_memory\\loop -Recurse', 'PowerShell'],
     ['Get-ChildItem exo_memory\\loop\\graph_L370.json | Remove-Item', 'PowerShell'],
     ['$p = \'exo_memory\\loop\\graph_L370.json\'; Set-Content $p \'{}\'', 'PowerShell'],
     ['Get-Content exo_memory\\loop\\graph_L370.json; del exo_memory\\loop', 'PowerShell'],
   ]) assert.strictEqual(G.decide(bash(cmd, tool), REG, PANE).decision, 'deny', JSON.stringify(cmd));
+});
+
+// The ceremony cut, item 6: 44 refusals in the ledger to 12-20, 0 of them writes. Every command below is the shape of a refused one,
+// with its paths made relative: an interpreter reading the JSON, a read sent to another file, a grep pattern that looks like a glob.
+test('an interpreter that reads a registered graph is not refused', () => {
+  for (const cmd of [
+    'node -e "const g=JSON.parse(require(\'fs\').readFileSync(\'exo_memory/loop/graph_L370.json\',\'utf8\'));console.log(g.nodes.length)"',
+    'node -e \'const g=require("./exo_memory/loop/graph_L370.json");console.log(JSON.stringify(g,null,1).slice(0,2500))\'; ls exo_memory/loop',
+    'cat exo_memory/loop/graph_L370.json | node -e "const g=JSON.parse(require(\'fs\').readFileSync(0,\'utf8\'));console.log(g.nodes.length)"',
+    'python -c "import json;g=json.load(open(\'exo_memory/loop/graph_L370.json\'));print([n for n in g[\'nodes\'] if n[\'id\']==\'board\'])"',
+    'cd exo_memory/loop && for g in graph_L37*.json; do node -e \'const g=JSON.parse(require("fs").readFileSync(process.argv[1]));console.log(g.lap)\' $g; done',
+    'git worktree add ../c-wt -b d749-baton 9dd9584d5 2>&1 | tail -3; cat exo_memory/loop/graph_L370.json | node -e "console.log(1)"',
+    'cat exo_memory/loop/graph_L370.json\nnode fix.js',
+    'cat exo_memory/loop/graph_L370.json | head -80; echo; node -e \'const c=require(require("os").homedir()+"/.consonance.json");console.log(c.scratch_dir)\'',
+    'node -e "const g=require(\'./exo_memory/loop/graph_L370.json\');require(\'fs\').writeFileSync(\'/tmp/out.json\',JSON.stringify(g))"',
+  ]) assert.strictEqual(G.decide(bash(cmd), REG, PANE).decision, 'allow', cmd);
+});
+
+test('a registered graph read into another file, or beside a write whose file is named, is not refused', () => {
+  for (const cmd of [
+    'git show HEAD:exo_memory/loop/graph_L370.json > /tmp/graph-copy.json 2>&1; node -e "console.log(1)"',
+    'cat exo_memory/loop/graph_L370.json > copy.json',
+    'f=exo_memory/loop/LAP.md && cp $f "$TMP/lap-copy.md"; cat exo_memory/loop/graph_L370.json',
+    'ev=wt/exo_memory/handback/x_evidence && mkdir -p $ev && cat exo_memory/loop/graph_L370.json > $ev/graph.json',
+    'cat exo_memory/loop/graph_L370.json 2>/de',
+  ]) assert.strictEqual(G.decide(bash(cmd), REG, PANE).decision, 'allow', cmd);
+});
+
+test('a glob-like token that cannot match a registered graph names none', () => {
+  for (const cmd of [
+    'git grep -n "graph_gates.rs:2[0-4]" -- exo_memory > /tmp/hits.txt',
+    'wc -c exo_memory/loop/graph_D718/*.md; cat exo_memory/loop/graph_D718/h5.md > /tmp/h5.md',
+  ]) assert.strictEqual(G.decide(bash(cmd), REG, PANE).decision, 'pass', cmd);
+});
+
+test('a here-document fed to a file is data, so the graph it mentions is not written', () => {
+  const cmd = 'cat > notes.md <<\'EOF\'\nthe graph is `exo_memory/loop/graph_L370.json`; $x -> y > z\nrm it? no\nEOF\nnode notes-check.js';
+  assert.strictEqual(G.decide(bash(cmd), REG, PANE).decision, 'allow');
+});
+
+test('an interpreter is refused when a write call it makes names a registered graph, or writes a path it is handed one', () => {
+  for (const cmd of [
+    'node -e "const p=\'exo_memory/loop/graph_L370.json\';require(\'fs\').writeFileSync(p,\'{}\')"',
+    'python -c "import json;json.dump({},open(\'exo_memory/loop/graph_L370.json\',\'w\'))"',
+    'node - <<\'EOF\'\nconst fs = require(\'fs\');\nfs.writeFileSync(\'exo_memory/loop/graph_L370.json\', \'{}\');\nEOF',
+    'perl -pi -e s/n1/n2/ exo_memory/loop/graph_L370.json',
+    'cp /tmp/graph_L370.json exo_memory/loop/',
+    'node -e "require(\'fs\').writeFileSync(process.argv[1],\'{}\')" exo_memory/loop/graph_L370.json',
+    'cat exo_memory/loop/graph_L370.json | python -c "import sys;open(sys.argv[1],\'w\').write(sys.stdin.read())" exo_memory/loop/graph_L370.json',
+  ]) assert.strictEqual(G.decide(bash(cmd), REG, PANE).decision, 'deny', cmd);
+});
+
+test('a write through a variable the command sets to another file is not refused', () => {
+  for (const [cmd, tool] of [
+    ['f=notes.md; echo x > $f; cat exo_memory/loop/graph_L370.json', 'Bash'],
+    ['$p = \'notes.md\'; Set-Content $p \'x\'; Get-Content exo_memory\\loop\\graph_L370.json', 'PowerShell'],
+    ['for f in a.md b.md; do cp $f exo_memory/loop/; done; cat exo_memory/loop/graph_L370.json', 'Bash'],
+  ]) assert.strictEqual(G.decide(bash(cmd, tool), REG, PANE).decision, 'allow', cmd);
+});
+
+test('a write reached through bash -c, a loop variable or the whole tree from . is refused', () => {
+  for (const cmd of [
+    'bash -c "rm exo_memory/loop/graph_L370.json"',
+    'for f in exo_memory/loop/graph_*.json; do rm $f; done',
+    'cat exo_memory/loop/graph_L370.json; git checkout -- .',
+  ]) assert.strictEqual(G.decide(bash(cmd), REG, PANE).decision, 'deny', cmd);
 });
 
 test('a registry that cannot be read refuses a graph-file call and passes every other call', () => {
