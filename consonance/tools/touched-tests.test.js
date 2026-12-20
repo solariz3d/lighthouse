@@ -59,10 +59,10 @@ const BASE = {
   'consonance/src-tauri/tests/arch.rs': 'const G: &str = include_str!("../src/graph_gates.rs");\n',
 };
 // Returns { root, base } with the change committed on top of the base.
-function repo(change) {
+function repo(change, baseExtra) {
   const root = require('./scratch.js').mkdtemp('touched-');
   git(root, 'init', '-q');
-  write(root, BASE);
+  write(root, { ...BASE, ...(baseExtra || {}) });
   git(root, 'add', '-A'); git(root, 'commit', '-q', '-m', 'base');
   const base = git(root, 'rev-parse', 'HEAD');
   if (change) { write(root, change); git(root, 'add', '-A'); git(root, 'commit', '-q', '--allow-empty', '-m', 'change'); }
@@ -230,6 +230,87 @@ test('a changed main.rs is reported as the whole crate, not narrowed', () => {
   const { root, base } = repo({ 'consonance/src-tauri/src/main.rs': 'mod graph_gates; mod cut; // changed\n' });
   const r = run(root, ['--base', base, '--list']);
   assert.match(r.out, /^whole crate\s+consonance\/src-tauri\/src\/main\.rs/m, r.out);
+});
+
+// A main.rs with two test modules (lines 4-8 and 11-19), production code at line 2, at line 9 (right after a module closes)
+// and in a production module (lines 21-23), for the per-module rows.
+const MAIN_LINES = [
+  'mod graph_gates; mod cut;',
+  'fn helper() -> &\'static str { "docs/top.md" }',
+  '',
+  '#[cfg(test)]',
+  'mod brief_tests {',
+  '    #[test]',
+  '    fn reads() { let _ = std::fs::read_to_string("docs/room.md"); }',
+  '}',
+  'fn more() {}',
+  '#[cfg(test)]',
+  'mod other_tests {',
+  '    // cites `room.md` and `top.md` in a doc span only',
+  '    #[test]',
+  '    fn x() {',
+  '        assert_eq!(super::helper().len(), 11);',
+  '    }',
+  '    #[test]',
+  '    fn y() { assert!(true); }',
+  '}',
+  '',
+  'mod helpers {',
+  '    pub fn n() -> u32 { 1 }',
+  '}',
+];
+const MAIN = { 'consonance/src-tauri/src/main.rs': MAIN_LINES.join('\n') + '\n', 'docs/room.md': 'read by brief_tests only\n', 'docs/top.md': 'named by main.rs outside a test module\n' };
+const mainWith = (edit) => { const l = [...MAIN_LINES]; edit(l); return { 'consonance/src-tauri/src/main.rs': l.join('\n') + '\n' }; };
+const cargoLine = (out) => (out.match(/^cargo\s+.*--bin consonance.*$/m) || [''])[0];
+
+test('a main.rs test module that names a changed file in a string literal adds its own filter, and only its own', () => {
+  const { root, base } = repo({ 'docs/room.md': 'changed\n' }, MAIN);
+  const r = run(root, ['--base', base, '--list']);
+  assert.strictEqual(r.code, 0, r.out + r.err);
+  assert.match(cargoLine(r.out), / -- brief_tests::$/, r.out);
+  assert.doesNotMatch(r.out, /^unread\s+docs\/room\.md/m, r.out);
+});
+
+test('a main.rs change inside a test module adds that module\'s filter and is not the whole crate', () => {
+  const { root, base } = repo(mainWith((l) => { l[14] = '        assert_eq!(super::helper().len(), 12);'; }), MAIN);
+  const r = run(root, ['--base', base, '--list']);
+  assert.strictEqual(r.code, 0, r.out + r.err);
+  assert.match(cargoLine(r.out), / -- other_tests::$/, r.out);
+  assert.doesNotMatch(r.out, /^whole crate/m, r.out);
+  assert.doesNotMatch(r.out, /^unread\s+consonance\/src-tauri\/src\/main\.rs/m, r.out);
+});
+
+test('a main.rs line deleted inside a test module adds that module\'s filter', () => {
+  const { root, base } = repo(mainWith((l) => { l.splice(17, 1); }), MAIN);
+  const r = run(root, ['--base', base, '--list']);
+  assert.match(cargoLine(r.out), / -- other_tests::$/, r.out);
+  assert.doesNotMatch(r.out, /^whole crate/m, r.out);
+});
+
+test('a main.rs line deleted just after a test module closes is outside it: the whole crate', () => {
+  const { root, base } = repo(mainWith((l) => { l.splice(8, 1); }), MAIN);
+  const r = run(root, ['--base', base, '--list']);
+  assert.match(r.out, /^whole crate\s+consonance\/src-tauri\/src\/main\.rs\s.*:8\b/m, r.out);
+});
+
+test('a main.rs change outside every test module stays the whole crate, beside the filter of a test module also changed', () => {
+  const { root, base } = repo(mainWith((l) => { l[1] = 'fn helper() -> &\'static str { "docs/top2.md" }'; l[14] = '        assert_eq!(super::helper().len(), 12);'; l[21] = '    pub fn n() -> u32 { 2 }'; }), MAIN);
+  const r = run(root, ['--base', base, '--list']);
+  assert.match(r.out, /^whole crate\s+consonance\/src-tauri\/src\/main\.rs\s.*:2 :22\b/m, r.out);
+  assert.match(cargoLine(r.out), / -- other_tests::$/, r.out);
+});
+
+test('a main.rs hunk that runs from inside a test module past its end adds the module and is the whole crate too', () => {
+  const { root, base } = repo(mainWith((l) => { l[6] = '    fn reads() { let _ = std::fs::read("docs/room.md"); }'; l[7] = '} '; l[8] = 'fn more() { let _ = 1; }'; }), MAIN);
+  const r = run(root, ['--base', base, '--list']);
+  assert.match(cargoLine(r.out), / -- brief_tests::$/, r.out);
+  assert.match(r.out, /^whole crate\s+consonance\/src-tauri\/src\/main\.rs\s.*:7\b/m, r.out);
+});
+
+test('a changed file main.rs names outside a test module is said to be not narrowed, with the line', () => {
+  const { root, base } = repo({ 'docs/top.md': 'changed\n' }, MAIN);
+  const r = run(root, ['--base', base, '--list']);
+  assert.match(r.out, /^not narrowed\s+docs\/top\.md\s.*main\.rs:2\b/m, r.out);
 });
 
 test('a Rust-only change is not "checked nothing": the cargo filter is its check', () => {

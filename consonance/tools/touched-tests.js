@@ -35,11 +35,20 @@
 // RUST (consonance/src-tauri). A changed src/<m>.rs gives the libtest filter `<m>::` for `--bin consonance`; a src
 // file other than main.rs that names a changed file's basename (an include_str!, a path) adds its own filter. A changed
 // src/bin/<b>.rs, or one that names a changed file (its #[path]), gives `--bin <b>`; tests/<t>.rs gives `--test <t>`.
-// main.rs, Cargo.toml and build.rs are not narrowed: those are the whole crate, and the full cargo test covers them.
+// main.rs is narrowed by its top-level test modules (`#[cfg(test)] mod <name> {`, where most of the crate's tests live):
+//   - a test module that names a changed file in a string literal ("COMMITTEE.md", "brief/COMMITTEE.md") adds `<name>::`;
+//   - a changed main.rs adds `<name>::` for each test module whose line range holds a changed hunk (head-side lines).
+// What main.rs cannot be narrowed to is said, not dropped: a changed hunk outside every test module (production code,
+// whose tests may sit in any module) keeps the `whole crate` line with its lines, and a changed file that main.rs names
+// outside a test module gets a `not narrowed` line with main.rs's lines. A module is read as rustfmt lays it out: `mod`
+// in column 0, closed by the first `}` alone in column 0; a raw string that ends a block early leaves the rest of it
+// outside every module, which reads as the whole crate: more, never fewer. lib.rs, Cargo.toml and build.rs are not
+// narrowed: those are the whole crate, and the full cargo test covers them.
 // A filter is a substring of the test path, so it may also match a nested module of the same name: more, never fewer.
 //
 // OUTPUT. One line per changed file, one `run <test>  <- <chain>` line per selected test, one `unread <file>` line for
-// each changed file no test and no cargo filter reads, one `cargo ...` line per cargo command. Then js-suite's own
+// each changed file no test and no cargo filter reads, one `whole crate` or `not narrowed` line for each main.rs
+// reading this could not narrow (RUST, above), one `cargo ...` line per cargo command. Then js-suite's own
 // report for the selection (js-suite.js --files-from) and each cargo command's `test result` lines.
 //
 // EXIT. 0 every selected test green (unread files are listed, not failed: hand-backs and maps have no tests). 1 a
@@ -209,6 +218,39 @@ function rustTarget(rel) {
   return null;
 }
 
+// main.rs's top-level test modules, [{ name, start, end }] with 1-based inclusive line ranges: `mod <name> {` in column 0
+// under a #[cfg(test)] attribute, closed by the first line that is `}` alone in column 0. A block that never closes ends
+// the reading: nothing after it is placed in a module.
+function testModules(src) {
+  const lines = src.split('\n'), out = [];
+  for (let i = 0; i < lines.length; i++) {
+    const m = /^(?:pub(?:\([a-z]+\))? )?mod ([A-Za-z_][A-Za-z0-9_]*)\s*\{/.exec(lines[i]);
+    if (!m) continue;
+    let test = false;
+    for (let k = i - 1; k >= 0 && /^\s*(?:#\[|\/\/)/.test(lines[k]); k--) if (/^#\[cfg\(test\)\]/.test(lines[k].trim())) test = true;
+    let j = i + 1;
+    while (j < lines.length && !/^\}\s*$/.test(lines[j])) j++;
+    if (j >= lines.length) break;
+    if (test) out.push({ name: m[1], start: i + 1, end: j + 1 });
+    i = j;
+  }
+  return out;
+}
+// The head-side lines each hunk of one file's diff touches, [[lo, hi]]: a pure deletion is the gap [c, c+1] it sits in.
+function hunks(base, head, rel) {
+  const out = [];
+  for (const m of git(['diff', '-U0', '--no-renames', '--no-color', base, head, '--', rel]).matchAll(/^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/gm)) {
+    const c = Number(m[1]), d = m[2] === undefined ? 1 : Number(m[2]);
+    out.push(d === 0 ? [c, c + 1] : [c, c + d - 1]);
+  }
+  return out;
+}
+// A Rust string literal that IS the basename or ends in /basename or \basename. Double quotes only: a backtick in Rust
+// is a doc comment's code span, not a read.
+function rustLiteral(rel) {
+  return new RegExp('"(?:[^"\\n]*[/\\\\])?' + esc(path.posix.basename(rel)) + '"');
+}
+
 function cargoExe() {
   if (process.env.CARGO) return process.env.CARGO;
   const home = path.join(os.homedir(), '.cargo', 'bin', process.platform === 'win32' ? 'cargo.exe' : 'cargo');
@@ -264,18 +306,45 @@ function main() {
   const rsFiles = all.filter((f) => f.startsWith(CRATE + '/') && f.endsWith('.rs') && f !== CRATE + '/src/main.rs');
   const cargo = new Map();   // target args joined -> { args, filters:Set|null }
   const rustCovered = new Set();
-  const notNarrowed = [];
+  const notNarrowed = [];   // [{ path, why }]
+  const namedOutside = [];  // [{ path, lines }]: changed files main.rs names outside its test modules
   const addTarget = (t) => {
     const key = t.args.join(' ');
     if (!cargo.has(key)) cargo.set(key, { args: t.args, filters: t.filter ? new Set() : null });
     const e = cargo.get(key);
     if (t.filter && e.filters) e.filters.add(t.filter);
   };
+  // main.rs as it is at the head, the side the hunks' line numbers are on; none in a tree without it.
+  const MAIN_RS = CRATE + '/src/main.rs';
+  const mainLines = git(['ls-tree', '--name-only', opts.head, '--', MAIN_RS]).trim() ? git(['show', `${opts.head}:${MAIN_RS}`]).split('\n') : null;
+  const mods = mainLines ? testModules(mainLines.join('\n')) : [];
+  const modAt = (n) => mods.find((m) => m.start <= n && n <= m.end);
+  const WHOLE = '(its own tests are not narrowed here: the full cargo test covers them)';
   for (const c of changed) {
     if (isSkipped(c.path)) continue;
     const t = rustTarget(c.path);
     if (t && c.status !== 'D') { addTarget(t); rustCovered.add(c.path); }
-    else if (c.path.startsWith(CRATE + '/') && /(^|\/)(src\/main\.rs|src\/lib\.rs|Cargo\.toml|build\.rs)$/.test(c.path)) notNarrowed.push(c.path);
+    else if (c.path === MAIN_RS && c.status !== 'D' && mainLines) {
+      const outside = [];
+      for (const [lo, hi] of hunks(opts.base, opts.head, c.path)) {
+        for (const m of mods) if (m.start <= hi && lo <= m.end) addTarget({ args: ['--bin', CRATE_BIN], filter: m.name + '::' });
+        const m = modAt(lo);
+        if (!m || hi > m.end) outside.push(lo);
+      }
+      if (outside.length) notNarrowed.push({ path: c.path, why: `(${outside.length} changed hunk${outside.length === 1 ? '' : 's'} outside every test module, at ${outside.slice(0, 8).map((n) => ':' + n).join(' ')}${outside.length > 8 ? ' …' : ''}: the tests of that code are not narrowed here; the full cargo test covers them)` });
+      else rustCovered.add(c.path);
+    }
+    else if (c.path.startsWith(CRATE + '/') && /(^|\/)(src\/main\.rs|src\/lib\.rs|Cargo\.toml|build\.rs)$/.test(c.path)) notNarrowed.push({ path: c.path, why: WHOLE });
+    if (mainLines && c.path !== MAIN_RS) {
+      const lit = rustLiteral(c.path), outsideLines = [];
+      for (let i = 0; i < mainLines.length; i++) {
+        if (!lit.test(mainLines[i])) continue;
+        const m = modAt(i + 1);
+        if (m) { addTarget({ args: ['--bin', CRATE_BIN], filter: m.name + '::' }); rustCovered.add(c.path); }
+        else outsideLines.push(i + 1);
+      }
+      if (outsideLines.length) namedOutside.push({ path: c.path, lines: outsideLines });
+    }
     const re = namePattern(c.path);
     for (const f of rsFiles) {
       if (f === c.path) continue;
@@ -290,7 +359,8 @@ function main() {
   for (const t of tests) console.log(`run  ${t}  ${selected.get(t)}`);
   for (const t of deletedTests) console.log(`deleted test  ${t}  (not run: it is gone at ${opts.head})`);
   for (const u of unread) console.log(`unread  ${u.path}`);
-  for (const n of notNarrowed) console.log(`whole crate  ${n}  (its own tests are not narrowed here: the full cargo test covers them)`);
+  for (const n of notNarrowed) console.log(`whole crate  ${n.path}  ${n.why}`);
+  for (const n of namedOutside) console.log(`not narrowed  ${n.path}  (main.rs names it outside every test module, at ${n.lines.slice(0, 8).map((l) => 'main.rs:' + l).join(' ')}${n.lines.length > 8 ? ' …' : ''}: the tests of that code are not selected here; the full cargo test covers them)`);
   // Two commands at most: --bin consonance with its module filters, and every unfiltered target (a probe bin, an
   // integration test) in one invocation, since a filter applies to every target in a command.
   const manifest = path.join(ROOT, CRATE, 'Cargo.toml');
