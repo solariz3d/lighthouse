@@ -5,11 +5,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 ## Standing
 - After any restart, re-read C:\Consonance\instances\main\.chair-token before any inject. Every send has three steps: retake, inject, hand back (lap-row.js; the core's three-step ledger).
 - Tier check before every dispatch, mine and not only the librarian's: visible work is "just do it"; raise the tier only after a miss. Prove it stays for export, core geometry, saved formats, installs, pushes, releases, credentials, hooks/gates (consonance/hooks/tier-gate.js).
-- USAGE, every packet carries these three lines (loop/plan_usage_rereads_2026-12-12.md):
-  USAGE: read files by section (grep, sed -n), never whole long files.
-  USAGE: wait on the GPU hold with a background run and its notification, never a check-again loop.
-  USAGE: prefer a command that returns a number to one that returns pages.
-  And batch my own steps: every chair call re-sends the whole context.
+- Batch my own steps: every chair call re-sends the whole context. (The USAGE packet block was dropped at D749's close, item 2.)
 - No busywork: leftovers outside the keeper's ask are held for his word, not routed to an idle pane.
 - His game never pauses a run. Take no frame-time figure while it runs, and never close it. G: is read-only. Scratch and worktrees go under C:\consonance-scratch.
 - Report in plain words: judgment first, never end on "want me to…", and no remarks on his hours or rest. Check a figure before relaying it; correct my own wrong statement out loud.
@@ -52,4 +48,4 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Relaunched 02:46 12-20 on a rebuild from HEAD (exe 00442d4e, carries D745). E’s L391 who-are-you falsifier owed after D748; the librarian rules when.
 - D747 FILED 02:2x 12-20: items 1-10 all closed. Harmonia 61ea6cd97, pushed 416121f3d; installed cores main + harmonia = origin, hashed by me. My MEMORY 46→38 (backup instances/main/notes/memory_backup_2026-12-20). His rows: MEMORY :20 (no-compaction vs 150k fresh), :4 :10 :17; the librarian’s 02:1x rows. Filed, not a lap: records-only commits in the shared checkout.
 - D748 FILED: measure landed 43afac990; cut list b726a19be. E’s wake falsifier after D749, the librarian rules when.
-- D749 OPEN, items 1-8 (his 04:39). Pass 1 red: R2 lands O + records. Pass 2 (his 06:33 "make sure all are done"): graph 8ea77e5c, efc02b33c, -pass2 hand-backs; B, A, P, C roots, E joins; R lands with O's train. At landing, drop my USAGE block (item 2).
+- D749 FILED 09:2x 12-20 (librarian all-clear 15:19Z): items 1-8 on origin c3b2d6b26; staged exe f9350050, hashed by me; the Rust of 5 and 8 goes live at his relaunch. Filed, not routed: mutant E1 (the structural test should assert the argument), the 11 base JS reds. Close: loop/map_d749_red_2026-12-20-D.md "Close". Next pass from scan_D745 is his word; E's wake falsifier, the librarian rules when.
