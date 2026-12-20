@@ -221,8 +221,10 @@ makes it warn instead of refuse; turning it off means removing its call from `ca
 **What.** When the librarian wakes (a resume, a fresh start or a compaction), its **first** `call_chair` is refused until it has
 opened, **whole**, since that wake:
 - its newest dated note, `exo_memory/librarian/<date>.md` (picked by the date in the name, no more than a day ahead of today);
-- every handoff the other machine wrote on its newest date, `exo_memory/loop/handoff_*_<date>-<L or D>.md` (the other machine is
-  read from `machine_tag` in `%USERPROFILE%\.consonance.json`).
+- off D only: every handoff the other machine wrote on its newest date, `exo_memory/loop/handoff_*_<date>-<L or D>.md` (the other
+  machine is read from `machine_tag` in `%USERPROFILE%\.consonance.json`). Since D749 the gate on D asks for the dated note alone; off D
+  it warns, with those handoffs on the list. The list is `required().need`, shared with `sessionstart-body.js`, whose `[room]` line
+  still points to the other machine's handoffs.
 
 "Whole" means one `Read` with no offset and no limit (`allow_large` is fine), or a shell command whose stage is only `cat`, `type`,
 `Get-Content` or `gc` naming the file, with no pipe after it, no redirect and no `-TotalCount`/`-Head`/`-Tail`. A result Claude Code
@@ -438,6 +440,13 @@ in the background holds a wait too.
 - A lap is open on the ledger (`lap.jsonl`, written by `consonance/tools/lap-row.js`), and its newest row names a **holder**, a station: `chair`, `panes`, `librarian`, `none` or `fanout`.
 - `chair_inject` needs the chair to hold the lap it serves. A pane's `call_librarian` needs the panes.
 - The refusal is `refused: OUT OF TURN …`, posted to the board.
+- Since D749 the chair's own dispatch on an **open** lap another station holds is not refused: the app writes the retake row the chair
+  used to write by hand (`gate: retake`, holder `chair`), delivers, posts the retake to the board, and then hands the lap back to the
+  station it took it from (`gate: rung`). If the retake row cannot be written, nothing is delivered and the refusal names the
+  `lap-row.js` command. If the debt, seal or NEXT-trailer gate refuses the dispatch after the retake, the lap is handed back the
+  same way before the refusal returns, and no retake line goes to the board (the refusal's own line still does). A lap open with
+  no holder is retaken but has no one to go back to, so it stays the chair's. A dispatch that names no open lap is refused as
+  before, and no other station's ring is ever retaken.
 - `call_chair` has no turn: a pane's ring to the chair is always delivered.
 - A second refusal, the **debt gate**, stops the chair dispatching while a pane's hand-back has been refused since the baton last moved. Nothing more renders into a room where someone who finished cannot speak.
 
@@ -478,6 +487,43 @@ seat, not typed by the person at the keyboard. In these labels "the keeper" is t
 **How to answer it:** reopen the seat (↻ on its pane) and send the message again. A running seat is never refused this way.
 
 **To turn it off:** there is nothing to turn off; it is part of the app (`consonance/src-tauri/src/pane_exit.rs`).
+
+## The digest at ring
+
+**What.** `call_librarian` hashes the hand-back its ring points at, and never carries a digest the ring supplies. The pointer may be a
+repo-relative path, read in the checkout (the committed blob first, D732) and then in the checkout's own worktrees (`git worktree list`),
+or the absolute `X:/…` path where the seat wrote it, inside the checkout or one of those worktrees. "Inside" is decided on the resolved
+path, so a junction that leads out of a worktree does not count. Since D749: until then the gate read the shared checkout alone, and 67 of
+its 68 "no readable file" refusals were files that sat in a worktree and landed later.
+- A pointer naming no file anywhere, a file outside the checkout and every worktree, a second colon after the drive, or `..` is refused
+  with its path, and the attempt is posted to the board.
+- The same path holding different files in two worktrees is delivered with `NO digest at ring` and the worktrees named, because the text
+  cannot say which was meant. A git that cannot answer is delivered marked, never refused.
+
+**How to answer it:** write the file where the pointer says, or correct the pointer, then ring again.
+
+**To turn it off:** there is nothing to turn off; it is part of the app (`consonance/src-tauri/src/mcp.rs`, `digest_gate`).
+
+## The graph-write hook — a pane writing a registered graph
+
+**What.** A `PreToolUse` hook (`consonance/hooks/graph-write-gate.js`) refuses a pane's write to a lap graph the chair has registered.
+A file tool is refused by path. A shell command naming a registered graph (or a glob that can match one) is refused when one of its
+clauses writes one: a redirect's file; tee, touch, `sed -i`, `perl -i` and the PowerShell content cmdlets' files; cp's destination; what
+rm, mv, del and Remove-Item take; the paths of git checkout, restore, rm, mv, merge-file and clean; `bash -c` and here-documents fed
+to a shell; an inline interpreter's write call whose file names the graph. A write whose file cannot be read from the words (xargs,
+`find -exec`, `$(…)`, an unset variable) is refused too. Since D749 a read passes, `node -e` and `python -c` included, and so does a
+mention: until then 42 refusals to 12-20 were all reads.
+
+**What it does not see.** It reads words, and leans to passing what it cannot show is a write: a script file's code (`node fix.js`), a
+write path built at run time, a tree-wide git verb with no path (stash, `reset --hard`, pull), a write through `eval`, `cmd /c` or
+`Invoke-Expression`, and write calls it does not parse (Python `open(p, mode='w')`, `os.open`, an aliased `Path`, a destructured
+`writeFileSync`). The first belt still holds for all of these: `hand_on` refuses a registered graph whose file CHANGED since it was
+registered (`graph.rs`).
+
+**How to answer it:** read a graph with the Read tool, `cat`, `git show` or `node -e`. If the graph is wrong for your node, say so in
+your hand-back; the chair rewrites it and registers it again.
+
+**To turn it off:** remove the `graph-write-gate.js` entry from `%USERPROFILE%\.claude\settings.json` (under `hooks` → `PreToolUse`).
 
 ## Rules that are not gates
 
