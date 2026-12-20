@@ -142,6 +142,30 @@ test('a changed file no test reads is named as unread beside the tests that were
   assert.match(r.out, /1 changed file read by no test/, r.out);
 });
 
+test('a changed tool whose test also changed is read, not listed as unread', () => {
+  const { root, base } = repo({ 'tools/alpha.js': 'module.exports = 3;\n', 'tools/alpha.test.js': `require('./alpha.js');\n// edited\n${GREEN}\n` });
+  const r = run(root, ['--base', base, '--list']);
+  assert.doesNotMatch(r.out, /^unread\s+tools\/alpha\.js/m, r.out);
+});
+
+test('a changed file a test reads only by name is not listed as unread', () => {
+  const { root, base } = repo({ 'docs/brief.md': 'a new brief\n' });
+  assert.doesNotMatch(run(root, ['--base', base, '--list']).out, /^unread\s+docs\/brief\.md/m);
+});
+
+test('two changed modules one test requires are both read', () => {
+  const { root } = repo({
+    'lib/p.js': 'module.exports = 1;\n',
+    'lib/q.js': 'module.exports = 1;\n',
+    'tools/pq.js': "require('../lib/p.js');\nrequire('../lib/q.js');\n",
+    'tools/pq.test.js': `require('./pq.js');\n${GREEN}\n`,
+  });
+  write(root, { 'lib/p.js': 'module.exports = 2;\n', 'lib/q.js': 'module.exports = 2;\n' });
+  git(root, 'add', '-A'); git(root, 'commit', '-q', '-m', 'both');
+  const r = run(root, ['--base', git(root, 'rev-parse', 'HEAD~1'), '--list']);
+  assert.doesNotMatch(r.out, /^unread\s/m, r.out);
+});
+
 test('a change that no test reads selects nothing and does not exit 0', () => {
   const { root, base } = repo({ 'notes/lonely.txt': 'still alone\n' });
   const r = run(root, ['--base', base, '--list']);

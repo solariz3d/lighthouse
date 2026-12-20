@@ -165,7 +165,14 @@ function affectedBy(sources, jsFiles, exists) {
       seen.add(dep); via.set(dep, cur); queue.push(dep);
     }
   }
-  return { affected: [...seen], via };
+  return { affected: [...seen], via, dependents };
+}
+// One source's own dependents, to any depth, itself included.
+function dependentsOf(source, dependents) {
+  const seen = new Set([source]);
+  const queue = [source];
+  while (queue.length) for (const d of dependents.get(queue.shift()) || []) if (!seen.has(d)) { seen.add(d); queue.push(d); }
+  return seen;
 }
 function chain(f, via) {
   const out = [];
@@ -173,7 +180,7 @@ function chain(f, via) {
   return out;
 }
 
-// Each test file that names an affected file -> the affected file it names. One combined pass per test first, so a
+// Each test file that names an affected file -> every affected file it names. One combined pass per test first, so a
 // test that names nothing costs one regex.
 function testsNaming(affected, testFiles) {
   const pats = affected.map((a) => [a, namePattern(a)]);
@@ -183,8 +190,8 @@ function testsNaming(affected, testFiles) {
   for (const t of testFiles) {
     const body = text(t);
     if (!any.test(body)) continue;
-    const hit = pats.find(([a, re]) => a !== t && re.test(body));
-    if (hit) out.set(t, hit[0]);
+    const hits = pats.filter(([a, re]) => a !== t && re.test(body)).map(([a]) => a);
+    if (hits.length) out.set(t, hits);
   }
   return out;
 }
@@ -222,31 +229,35 @@ function main() {
   const testFiles = jsFiles.filter((f) => f.endsWith('.test.js'));
   const isSkipped = (p) => p.split('/').some((d) => SKIP_DIRS.has(d) || d.endsWith(EVIDENCE_SUFFIX));
   const selected = new Map();   // test -> reason
-  const readBy = new Set();     // changed files some selected test reads
   const deletedTests = [];
   for (const c of changed) {
     console.log(`changed  ${c.status}  ${c.path}${c.status === 'D' ? '  (deleted)' : ''}${isSkipped(c.path) ? '  (a record under a skipped directory: selects nothing)' : ''}`);
     if (c.path.endsWith('.test.js')) {
       if (c.status === 'D') deletedTests.push(c.path);
-      else if (!isSkipped(c.path)) { selected.set(c.path, 'changed'); readBy.add(c.path); }
+      else if (!isSkipped(c.path)) selected.set(c.path, 'changed');
     }
   }
   // A deleted file is still a source: whoever still requires or names it is the likeliest red.
   const exists = new Set([...all, ...changed.filter((c) => c.status === 'D').map((c) => c.path)]);
   const sources = changed.map((c) => c.path).filter((p) => !isSkipped(p));
-  const { affected, via } = affectedBy(sources, jsFiles, exists);
+  const { affected, via, dependents } = affectedBy(sources, jsFiles, exists);
   for (const f of affected) {
     if (f.endsWith('.test.js') && via.has(f) && !selected.has(f)) {
-      const c = chain(f, via);
-      selected.set(f, '<- requires ' + c.join(' <- requires '));
-      c.forEach((m) => readBy.add(m));
+      selected.set(f, '<- requires ' + chain(f, via).join(' <- requires '));
     }
   }
-  for (const [t, a] of testsNaming(affected, testFiles)) {
+  const named = testsNaming(affected, testFiles);
+  for (const [t, hits] of named) {
     if (selected.has(t)) continue;
-    const c = chain(a, via);
-    selected.set(t, '<- names ' + [a, ...c].join(' <- requires '));
-    [a, ...c].forEach((m) => readBy.add(m));
+    selected.set(t, '<- names ' + [hits[0], ...chain(hits[0], via)].join(' <- requires '));
+  }
+  // What the selected tests read, counted per changed file from ITS OWN dependents and every name a selected test
+  // carries, not from the one chain printed beside a test: a test that changed, or that requires two changed modules,
+  // reads every one of them.
+  const readBy = new Set();
+  for (const s of sources) {
+    const deps = dependentsOf(s, dependents);
+    if ([...selected.keys()].some((t) => deps.has(t) || (named.get(t) || []).some((a) => deps.has(a)))) readBy.add(s);
   }
 
   // Rust: the changed files' own targets, and the src/tests files that name a changed file.
