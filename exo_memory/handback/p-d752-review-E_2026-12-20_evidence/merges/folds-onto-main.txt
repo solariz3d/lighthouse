@@ -1,0 +1,10 @@
+== folds code files changed on origin/main since base?
+(end)
+== merge-tree of 7313e1beb onto origin/main
+01530086ad68678c27d557d4140b4d76483bd31a
+exo_memory/handback/p-d752-folds-C_2026-12-20.md
+
+Auto-merging exo_memory/handback/p-d752-folds-C_2026-12-20.md
+CONFLICT (add/add): Merge conflict in exo_memory/handback/p-d752-folds-C_2026-12-20.md
+Auto-merging exo_memory/map/C.md
+exit 1

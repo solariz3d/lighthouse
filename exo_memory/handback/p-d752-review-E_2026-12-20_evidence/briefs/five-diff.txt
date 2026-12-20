@@ -1,0 +1,2 @@
+$ diff <base not-ok> <branch not-ok>
+identical: 33 failing rows on both

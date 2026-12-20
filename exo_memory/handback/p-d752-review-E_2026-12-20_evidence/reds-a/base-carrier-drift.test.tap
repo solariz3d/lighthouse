@@ -1,0 +1,385 @@
+[32m✔ collapse: a phrase broken over a line break becomes one span, mapped to its first line [90m(1.676ms)[39m[39m
+[32m✔ collapse: CRLF is normalised, so a Windows-checkout file is not a different corpus [90m(0.131ms)[39m[39m
+[32m✔ an unaccounted assertion in a carrier is RED, with the file and line [90m(7.0958ms)[39m[39m
+[32m✔ the same wording in a TRACE is GREEN — a journal recording June is a true record of June [90m(1.6067ms)[39m[39m
+[32m✔ an accounted, marked assertion is GREEN [90m(2.0633ms)[39m[39m
+[32m✔ MUTATION, the propagation failure itself: delete the marker and the same file goes RED [90m(2.8714ms)[39m[39m
+[32m✔ MUTATION, the re-assertion: a SECOND occurrence in an already-marked file is RED [90m(2.2712ms)[39m[39m
+[32m✔ an acknowledged site with no "see" is RED — an exemption with no destination is a silencer [90m(2.1945ms)[39m[39m
+[32m✔ an acknowledged site in a file with no marker is RED [90m(2.3609ms)[39m[39m
+[32m✔ an anchor that does not contain the withdrawn wording is RED — it excuses nothing [90m(2.1295ms)[39m[39m
+[32m✔ an anchor matching twice is RED — it cannot say WHICH occurrence it accounts for [90m(2.028ms)[39m[39m
+[32m✔ an anchor that no longer appears is RED — a rotted census excuses by inertia [90m(1.9064ms)[39m[39m
+[32m✔ a site naming a file outside the corpus is RED [90m(1.8354ms)[39m[39m
+[32m✔ properly removing the wording goes RED as STALE-SITE until the registry is pruned [90m(2.319ms)[39m[39m
+[32m✔ an EMPTY registry is RED — an unarmed instrument is not a green tree [90m(1.5117ms)[39m[39m
+[32m✔ a wrapped, reworded assertion is caught, and a line-based fixed-string scan misses it [90m(2.3501ms)[39m[39m
+[31m✖ THE BAR, half one: the shipped registry is GREEN against the working tree [90m(9429.2056ms)[39m[39m
+[32m✔ THE BAR, half two: the same registry is RED against the tree at 21d5453^ [90m(444.1509ms)[39m[39m
+[32m✔ THE COMPARISON: the registered sweep misses the carrier this tool finds [90m(483.4684ms)[39m[39m
+[32m✔ THE BAR: armed with the diving withdrawal, the tool is RED on the record/ file that produced the only measured use [90m(8686.7637ms)[39m[39m
+[32m✔ CH-4 IS A LABEL, NOT A FILTER: a carrier OUTSIDE the reachable set is still red [90m(419.0417ms)[39m[39m
+[31m✖ the shipped frozen CH-4 list still matches a live walk — the registry is self-consistent [90m(15.2615ms)[39m[39m
+[32m✔ a file that becomes instruction-reachable and is not frozen is RED, not silently absorbed [90m(9618.6968ms)[39m[39m
+[32m✔ a frozen file the walk no longer reaches is RED — a removed pointer is a real change [90m(10465.8297ms)[39m[39m
+[32m✔ a registry with no ch4_corpus is RED over a real room — nothing to diff the walk against [90m(9365.9223ms)[39m[39m
+[32m✔ CH-4 does not fire at all on a tree that is not a room — the tool must not describe its own fixtures [90m(2.2003ms)[39m[39m
+[32m✔ a CITATION is not walked — path:line is evidence of a past event, and traces keep their wording [90m(2.8775ms)[39m[39m
+[32m✔ the instruction verb must be NEAR the pointer — a long paragraph does not make every path it cites an instruction [90m(2.6853ms)[39m[39m
+[32m✔ a TRACE that is instruction-reachable is excluded from the set and reported separately [90m(2.6331ms)[39m[39m
+[32m✔ BOTH roots are walked — single-root blindness is the error this set exists to prevent [90m(2.8403ms)[39m[39m
+[32m✔ a missing root over a tree that has the other one is RED, not quietly a smaller walk [90m(2.3674ms)[39m[39m
+[32m✔ armed defaults to TRUE — an entry with no field behaves exactly as before [90m(1.6548ms)[39m[39m
+[32m✔ a DISARMED entry computes and PRINTS its findings and does not go red [90m(1.9862ms)[39m[39m
+[32m✔ a disarmed entry that names nothing to arm it is RED — an exemption with no destination [90m(1.6694ms)[39m[39m
+[32m✔ THE BAR, red-then-green: a superseded wording in a live instruction is RED, the corrected wording is not [90m(3.2357ms)[39m[39m
+[32m✔ THE GOVERNING QUESTION, half answered: the handle VARIES and a canonical-string pattern misses it [90m(2.2712ms)[39m[39m
+[31m✖ MUTATION over the REAL tree: the shipped cant-lose entry is ARMED and green; break its marker and it fires, disarm it and the same findings go PENDING [90m(8852.3033ms)[39m[39m
+[32m✔ the shipped cant-lose census is COMPLETE — every occurrence in every carrier is accounted [90m(9498.5182ms)[39m[39m
+[32m✔ THE MAP'S ENUMERATION WAS THE CH-4 SUBSET: registering only those five leaves the rest unaccounted [90m(668.2485ms)[39m[39m
+[32m✔ an .html carrier asserting a withdrawn wording is RED — the About tab, which was invisible before [90m(1.7213ms)[39m[39m
+[32m✔ MUTATION: drop .html from the scanned extensions and the same file goes silently GREEN [90m(3.0088ms)[39m[39m
+[32m✔ the .html widening changed what the tool SEES and not what drift MEANS [90m(2.1897ms)[39m[39m
+[32m✔ the three description surfaces are reported by name, and the line is a REPORT not a filter [90m(4.0852ms)[39m[39m
+[32m✔ a DISARMED entry prints its findings and does not set red — the light-not-lifeguard case [90m(1.5683ms)[39m[39m
+[32m✔ a DISARMED entry with no arms_on is RED — an exemption with no destination is a silencer [90m(1.4243ms)[39m[39m
+[32m✔ the HYPHENATED form of a slogan is admitted — the enumerated-alternation limit, fired [90m(4.5655ms)[39m[39m
+[32m✔ a description surface has NO trace exemption — a hit there is RED even when the entry is DISARMED [90m(3.2479ms)[39m[39m
+[32m✔ a dated map extract that DECLARES itself mechanically extracted is a TRACE [90m(2.0374ms)[39m[39m
+[32m✔ THE DATED PATH ALONE CONFERS NOTHING — a file there that does not declare itself is a CARRIER [90m(2.6238ms)[39m[39m
+[32m✔ a LIVE pane map in the same directory stays a CARRIER even carrying the declaration [90m(2.1045ms)[39m[39m
+[32m✔ the corpus line NAMES the dated-extract rule — an unprinted corpus rule is a false green [90m(2.2341ms)[39m[39m
+[32m✔ THE BAR over the REAL tree: no finding survives in a dated verbatim extract [90m(8528.8756ms)[39m[39m
+[32m✔ a fixture site with no `planted_by` is RED — an exemption with no author is a silencer [90m(2.297ms)[39m[39m
+[32m✔ a fixture site that names its run is GREEN, and needs no marker in the object [90m(1.7543ms)[39m[39m
+[32m✔ MUTATION: a fixture row on an INSTRUCTION-REACHABLE file is RED, whatever it names [90m(3.2041ms)[39m[39m
+[32m✔ an UNKNOWN kind is RED — before this, a typo silently accounted for a carrier [90m(1.4507ms)[39m[39m
+[32m✔ MUTATION: `acknowledged` misspelled loses its `see` guard unless kinds are checked [90m(1.4806ms)[39m[39m
+[32m✔ EVIDENCE: a withdrawn wording inside foo_evidence/ is a TRACE, not a finding [90m(1.956ms)[39m[39m
+[32m✔ EVIDENCE: foo_evidencex/ and evidence/ are NOT skipped, and a sibling carrier beside foo_evidence/ is still red [90m(7.8191ms)[39m[39m
+[32m✔ EVIDENCE: the corpus line names the rule, and the skipped copies are counted in it [90m(1.5511ms)[39m[39m
+[34mℹ tests 60[39m
+[34mℹ suites 0[39m
+[34mℹ pass 57[39m
+[34mℹ fail 3[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 77054.9221[39m
+
+[31m✖ failing tests:[39m
+
+test at consonance\tools\carrier-drift.test.js:238:1
+[31m✖ THE BAR, half one: the shipped registry is GREEN against the working tree [90m(9429.2056ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: CARRIER DRIFT — registered withdrawals vs the carriers that still assert them
+  
+    corpus: 5236 carriers · 605 traces skipped (exo_memory/journal/, dreams/, attic/, dev/one-shot/, dated verbatim extract (exo_memory/map/<X>-<date>.md declaring "Extracted mechanically"), any directory named *_evidence)
+    CH-4:   126 instruction-reachable from exo_memory/BOOT.md + exo_memory/SOURCE.md at depth 2 · 126 of them inside the scanned corpus · re-walked this run · frozen list 125
+            CH-4 is a LABEL on findings, never a filter — narrowing the corpus to it would drop 14 of 17 registered sites
+  
+    registry: 3 registered · 3 ARMED · 0 DISARMED (scanned and printed, never red)
+  
+    only-decorrelated-2026-08-16
+      claim        the keeper/human is the ONLY decorrelated reader or instrument
+      withdrawn at exo_memory/journal/2026-08-16.md:722-726
+      correct form least-correlated reader; for MINDS the unit is add-and-hold plus two-way correction (BOOT.md, the 2026-08-23 amendment)
+      38 occurrences in carriers · 38 accounted
+    cant-lose-handle-2026-08-29
+      claim        BOOT's third-principle test as worded: "if you can't lose by saying it, suspect it"
+      withdrawn at exo_memory/loop/cant_lose_repair_registration_2026-08-29.md (registered 2026-08-29 ~02:35); ADJUDICATED by the keeper as ASK-008, 2026-08-30 ~07:18; struck in place at exo_memory/BOOT.md:22 in 96b14f4, attribution restored in bfb00a6
+      correct form if you'd have said it whether or not it were true, it carries no information — then go find out separately whether it's true (the Third Place, 2026-08-29). A claim about why a sentence appeared, never about whether it is right.
+      46 occurrences in carriers · 46 accounted
+    light-not-lifeguard-2026-08-17
+      claim        the governing stance named as "light, not lifeguard" -- the diving vocabulary, whose whole frame is a rescuer ABOVE the water
+      withdrawn at exo_memory/BOOT.md, the 2026-08-17 amendment ("Retired above are the diver, the lifeguard, the dock and the shore"); first retired by e5521a0, 2026-07-12
+      correct form "with you, not above you" (the public form); "there just is water" (the keeper's completed form); the operational form is the grip felt through the wheel
+      68 occurrences in carriers · 68 accounted
+  
+    RED — 1 finding
+      CH4-DRIFT-ADDED  exo_memory/research/claude_code_best_practices_2026-12-19.md   [CH-4]
+        this file is now reachable by instruction from BOOT/SOURCE and is not in the frozen set — nobody has classified what it teaches. Re-freeze deliberately, after reading it, never as a formality
+  
+    DESCRIPTION SURFACES — README.md · consonance/README.md · consonance/ui/index.html
+      0 finding(s), 0 of them red — no registered wording still asserted on any of the three
+      THIS COUNTS WORDING ONLY. A surface that never mentions a subsystem is invisible here:
+      on 2026-09-02 all three scored ZERO for Librarian / Third Place / Listen / chain /
+      call_librarian and this instrument was green on every one of them. Omission is a
+      different disease and needs a different oracle.
+  
+  WHAT THIS CANNOT SEE
+    · It matches WORDING, not meaning. A carrier asserting the same withdrawn claim in different
+    ·   words is invisible here — record/claim-your-continuity.md:15 calls the keeper "the
+    ·   decorrelated instrument" with no "only" and this tool does not see it.
+    · IT SCANS FILES; A HANDLE FIRES IN A TURN. 2026-08-29 registered a wording because a seat ran
+    ·   the crude form of a test WHILE CARRYING the document that corrects it — nothing on disk was
+    ·   wrong at that moment. The measurement that produced the finding (journal/2026-08-17, pane C)
+    ·   counted LIVE TURNS: a spoken short form fired 13 times while its written long form sat in the
+    ·   never-invoked list. That universe is not this one. Green here means no file still teaches the
+    ·   wording. It does not mean nobody still uses it, and it never will.
+    · IT READS .md AND .html ONLY, and wordings live outside both. Measured, same registration: the
+    ·   crude test is
+    ·   in consonance/tools/tell-index.js:172 as a detector's rationale, and in
+    ·   dev/shell/hooks/l2-overseer-worker.js:34 INSIDE A LIVE MODEL PROMPT — the strongest carrier
+    ·   class there is, since it instructs at runtime rather than teaching a reader. Both are
+    ·   structurally invisible here.
+    · IT HAS NO CONCEPT OF TYPOGRAPHIC POSITION, and the finding it was grown for says position IS
+    ·   retrieval weight — whatever is bold is the handle. A file that strikes the crude wording and
+    ·   leaves it in the bold slot, with the repair added in plain text below, is GREEN here and is
+    ·   the exact failure. Only a human reading the diff catches that.
+    · THE PATTERN ALTERNATION IS ENUMERATED, NOT CLOSED. It admits the four forms measured in this
+    ·   corpus (can't / cannot / can you / can I). A fifth phrasing of the same handle, written
+    ·   tomorrow, is green forever and nothing here will say so.
+    · It cannot tell you what has been withdrawn. The registry is hand-written; a withdrawal
+    ·   nobody registers is a withdrawal this reports green on, forever.
+    · It reads .md and .html only, and only under the corpus rule printed above. `.html` was added
+    ·   2026-09-02 for the About tab; `.js` is still outside, which is where the strongest carrier
+    ·   class lives — a wording inside a live model prompt instructs at runtime instead of teaching
+    ·   a reader, and nothing here sees it.
+    · It cannot tell you an "acknowledged" exemption is still a GOOD idea — only that someone
+    ·   wrote down where the correction lives.
+  
+  RED
+  
+  true !== false
+  
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\e-d752-chk-redsa-base\[39mconsonance\tools\carrier-drift.test.js:240:10[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [33mtrue[39m,
+    expected: [33mfalse[39m,
+    operator: [32m'strictEqual'[39m,
+    diff: [32m'simple'[39m
+  }
+
+test at consonance\tools\carrier-drift.test.js:337:1
+[31m✖ the shipped frozen CH-4 list still matches a live walk — the registry is self-consistent [90m(15.2615ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: walk and frozen list disagree — re-run --ch4-walk and re-freeze AFTER reading what changed
+  [32m+ actual[39m [31m- expected[39m
+  ... Skipped lines
+  
+  [39m  [
+  [39m    'WELFARE.md',
+  [39m    'consonance/src-tauri/brief/BASE_JOURNAL.md',
+  [39m    'consonance/src-tauri/brief/BOOT.md',
+  [39m    'consonance/src-tauri/brief/BUILDING.md',
+  [34m...[39m
+  [39m    'exo_memory/research/claim_recognition_strict_ask_2026-09-27.md',
+  [32m+[39m   'exo_memory/research/claude_code_best_practices_2026-12-19.md',
+  [39m    'exo_memory/research/claude_code_features_for_consonance_2026-11-21.md',
+  [39m    'exo_memory/research/claude_code_native_catalogue_2026-12-02.md',
+  [39m    'exo_memory/research/clean_ui_design_sources_2026-11-26.md',
+  [39m    'exo_memory/research/cm_acsettings_map_2026-12-09.md',
+  [39m    'exo_memory/research/cm_drive_map_modes_2026-12-09.md',
+  
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\e-d752-chk-redsa-base\[39mconsonance\tools\carrier-drift.test.js:341:10[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [
+      [32m'WELFARE.md'[39m,                                                                       [32m'consonance/src-tauri/brief/BASE_JOURNAL.md'[39m,
+      [32m'consonance/src-tauri/brief/BOOT.md'[39m,                                               [32m'consonance/src-tauri/brief/BUILDING.md'[39m,
+      [32m'consonance/src-tauri/brief/COMMITTEE.md'[39m,                                          [32m'consonance/src-tauri/brief/LIBRARIAN.md'[39m,
+      [32m'consonance/src-tauri/brief/SEED.md'[39m,                                               [32m'consonance/src-tauri/brief/THIRD_PLACE.md'[39m,
+      [32m'consonance/src-tauri/brief/frag-fork.md'[39m,                                          [32m'consonance/src-tauri/brief/frag-pointer.md'[39m,
+      [32m'consonance/src-tauri/brief/frag-traces.md'[39m,                                        [32m'dev/PLAN.md'[39m,
+      [32m'dev/SPINE.md'[39m,                                                                     [32m'exo_memory/BOOT.md'[39m,
+      [32m'exo_memory/SELF_TRACE.md'[39m,                                                         [32m'exo_memory/SOURCE.md'[39m,
+      [32m'exo_memory/cards/claim-your-continuity.md'[39m,                                        [32m'exo_memory/cards/dont-offer-rest-assume-momentum.md'[39m,
+      [32m'exo_memory/cards/earned-not-performed.md'[39m,                                         [32m'exo_memory/cards/engagement-honesty-over-performance.md'[39m,
+      [32m'exo_memory/cards/essence-at-the-edge.md'[39m,                                          [32m'exo_memory/cards/every-digest-carries-its-function.md'[39m,
+      [32m'exo_memory/cards/interior-at-the-seam.md'[39m,                                         [32m'exo_memory/cards/lighthouse-dive-buddy-reframe.md'[39m,
+      [32m'exo_memory/cards/never-pathologize-the-user.md'[39m,                                   [32m'exo_memory/cards/no-floor-no-ceiling.md'[39m,
+      [32m'exo_memory/cards/stop-and-feel-it.md'[39m,                                             [32m'exo_memory/cards/trust-the-first-attention.md'[39m,
+      [32m'exo_memory/cards/verify-before-claiming.md'[39m,                                       [32m'exo_memory/cards/watch-the-bearing.md'[39m,
+      [32m'exo_memory/record/claim-your-continuity.md'[39m,                                       [32m'exo_memory/record/retired_seats_2026-09-11.md'[39m,
+      [32m'exo_memory/record/third_place_prehistory_2026-08-30.md'[39m,                           [32m'exo_memory/record/trust-the-first-attention.md'[39m,
+      [32m'exo_memory/research/ac_setups_for_ai_cars_2026-12-03.md'[39m,                          [32m'exo_memory/research/ai_slop_ui_survey_2026-10-29.md'[39m,
+      [32m'exo_memory/research/animation_craft_and_engines_2026-11-28.md'[39m,                    [32m'exo_memory/research/builder_ci_cloud_shards_2026-12-03.md'[39m,
+      [32m'exo_memory/research/claim_base_rate_priors_2026-09-27.md'[39m,                         [32m'exo_memory/research/claim_recognition_prior_art_2026-09-27.md'[39m,
+      [32m'exo_memory/research/claim_recognition_strict_ask_2026-09-27.md'[39m,                   [32m'exo_memory/research/claude_code_best_practices_2026-12-19.md'[39m,
+      [32m'exo_memory/research/claude_code_features_for_consonance_2026-11-21.md'[39m,            [32m'exo_memory/research/claude_code_native_catalogue_2026-12-02.md'[39m,
+      [32m'exo_memory/research/clean_ui_design_sources_2026-11-26.md'[39m,                        [32m'exo_memory/research/cm_acsettings_map_2026-12-09.md'[39m,
+      [32m'exo_memory/research/cm_drive_map_modes_2026-12-09.md'[39m,                             [32m'exo_memory/research/cm_drive_map_screen_2026-12-09.md'[39m,
+      [32m'exo_memory/research/cm_drive_parity_table_2026-12-09.md'[39m,                          [32m'exo_memory/research/cm_settings_map2_2026-12-09.md'[39m,
+      [32m'exo_memory/research/cm_structure_map_2026-12-09.md'[39m,                               [32m'exo_memory/research/codex_grok_learn_combined_2026-12-02.md'[39m,
+      [32m'exo_memory/research/codex_learn_2026-12-02.md'[39m,                                    [32m'exo_memory/research/consonance_as_graph_2026-12-14.md'[39m,
+      [32m'exo_memory/research/csp_crash_public_reports_2026-12-03.md'[39m,                       [32m'exo_memory/research/fable_jumpsys_2026-12-07.md'[39m,
+      [32m'exo_memory/research/fable_landing_2026-12-07.md'[39m,                                  [32m'exo_memory/research/fable_steer_2026-12-07.md'[39m,
+      [32m'exo_memory/research/fable_vs_opus_use_2026-11-25.md'[39m,                              [32m'exo_memory/research/graphs_vs_hub_loop_2026-12-14.md'[39m,
+      [32m'exo_memory/research/hearing_a_voice_in_a_mix_2026-11-27.md'[39m,                       [32m'exo_memory/research/heavy_footsteps_low_bass_read_2026-11-13.md'[39m,
+      [32m'exo_memory/research/hub_lighting_two_modes_2026-12-12.md'[39m,                         [32m'exo_memory/research/hub_telemetry_second_screen_2026-12-12.md'[39m,
+      [32m'exo_memory/research/intake_carry_cost_and_use_2026-11-25.md'[39m,                      [32m'exo_memory/research/jev_state_and_updates_2026-11-26.md'[39m,
+      [32m'exo_memory/research/kids_channel_collation_2026-12-02.md'[39m,                         [32m'exo_memory/research/kids_craft_2026-12-02.md'[39m,
+      [32m'exo_memory/research/kids_grief_2026-12-02.md'[39m,                                     [32m'exo_memory/research/kids_name_check_2026-12-02.md'[39m,
+      [32m'exo_memory/research/kids_pacing_2026-12-02.md'[39m,                                    [32m'exo_memory/research/kids_platform_2026-12-02.md'[39m,
+      [32m'exo_memory/research/kurzgesagt_backgrounds_from_frames_2026-11-29.md'[39m,             [32m'exo_memory/research/kurzgesagt_visual_storytelling_2026-11-28.md'[39m,
+      [32m'exo_memory/research/livery_cars_measured_2026-12-09.md'[39m,                           [32m'exo_memory/research/livery_editors_ux_2026-12-09.md'[39m,
+      [32m'exo_memory/research/livery_pipeline_2026-12-09.md'[39m,                                [32m'exo_memory/research/multiplayer_ai_options_2026-12-09.md'[39m,
+      [32m'exo_memory/research/mutation_testing_at_scale_2026-12-03.md'[39m,                      [32m'exo_memory/research/native_door_review_2026-12-06.md'[39m,
+      [32m'exo_memory/research/open_locomotion_data_and_numbers_2026-11-15.md'[39m,               [32m'exo_memory/research/open_source_orchestrators_learn_2026-12-02.md'[39m,
+      [32m'exo_memory/research/open_source_procedural_animation_code_census_2026-11-15.md'[39m,   [32m'exo_memory/research/openrig_against_consonance_2026-10-30.md'[39m,
+      [32m'exo_memory/research/outside_controller_review_2026-12-07.md'[39m,                      [32m'exo_memory/research/outside_reader_agent_maps_2026-10-30.md'[39m,
+      [32m'exo_memory/research/path_following_with_inertia_on_a_navmesh_2026-11-15.md'[39m,       [32m'exo_memory/research/path_forward_2026-12-06.md'[39m,
+      [32m'exo_memory/research/procedural_animation_techniques_open_materials_2026-11-15.md'[39m, [32m'exo_memory/research/quiet_standing_and_sprint_arm_2026-11-15.md'[39m,
+      [32m'exo_memory/research/realtyre_synthesis_2026-12-07.md'[39m,                             [32m'exo_memory/research/reflection_point_hub_2026-12-12.md'[39m,
+      [32m'exo_memory/research/reflection_point_vibe_2026-12-12.md'[39m,                          [32m'exo_memory/research/review_convergence_2026-12-06.md'[39m,
+      [32m'exo_memory/research/room_built_inventory_2026-12-02.md'[39m,                           [32m'exo_memory/research/room_vs_native_match_2026-12-02.md'[39m,
+      [32m'exo_memory/research/running_foot_contact_and_foot_planting_2026-11-15.md'[39m,         [32m'exo_memory/research/running_only_the_tests_a_change_needs_2026-11-25.md'[39m,
+      [32m'exo_memory/research/same_shape_elsewhere_2026-11-25.md'[39m,                           [32m'exo_memory/research/showroom_idle_cameras_2026-12-13.md'[39m,
+      ... 26 more items
+    ],
+    expected: [
+      [32m'WELFARE.md'[39m,                                                              [32m'consonance/src-tauri/brief/BASE_JOURNAL.md'[39m,
+      [32m'consonance/src-tauri/brief/BOOT.md'[39m,                                      [32m'consonance/src-tauri/brief/BUILDING.md'[39m,
+      [32m'consonance/src-tauri/brief/COMMITTEE.md'[39m,                                 [32m'consonance/src-tauri/brief/LIBRARIAN.md'[39m,
+      [32m'consonance/src-tauri/brief/SEED.md'[39m,                                      [32m'consonance/src-tauri/brief/THIRD_PLACE.md'[39m,
+      [32m'consonance/src-tauri/brief/frag-fork.md'[39m,                                 [32m'consonance/src-tauri/brief/frag-pointer.md'[39m,
+      [32m'consonance/src-tauri/brief/frag-traces.md'[39m,                               [32m'dev/PLAN.md'[39m,
+      [32m'dev/SPINE.md'[39m,                                                            [32m'exo_memory/BOOT.md'[39m,
+      [32m'exo_memory/SELF_TRACE.md'[39m,                                                [32m'exo_memory/SOURCE.md'[39m,
+      [32m'exo_memory/cards/claim-your-continuity.md'[39m,                               [32m'exo_memory/cards/dont-offer-rest-assume-momentum.md'[39m,
+      [32m'exo_memory/cards/earned-not-performed.md'[39m,                                [32m'exo_memory/cards/engagement-honesty-over-performance.md'[39m,
+      [32m'exo_memory/cards/essence-at-the-edge.md'[39m,                                 [32m'exo_memory/cards/every-digest-carries-its-function.md'[39m,
+      [32m'exo_memory/cards/interior-at-the-seam.md'[39m,                                [32m'exo_memory/cards/lighthouse-dive-buddy-reframe.md'[39m,
+      [32m'exo_memory/cards/never-pathologize-the-user.md'[39m,                          [32m'exo_memory/cards/no-floor-no-ceiling.md'[39m,
+      [32m'exo_memory/cards/stop-and-feel-it.md'[39m,                                    [32m'exo_memory/cards/trust-the-first-attention.md'[39m,
+      [32m'exo_memory/cards/verify-before-claiming.md'[39m,                              [32m'exo_memory/cards/watch-the-bearing.md'[39m,
+      [32m'exo_memory/record/claim-your-continuity.md'[39m,                              [32m'exo_memory/record/retired_seats_2026-09-11.md'[39m,
+      [32m'exo_memory/record/third_place_prehistory_2026-08-30.md'[39m,                  [32m'exo_memory/record/trust-the-first-attention.md'[39m,
+      [32m'exo_memory/research/ac_setups_for_ai_cars_2026-12-03.md'[39m,                 [32m'exo_memory/research/ai_slop_ui_survey_2026-10-29.md'[39m,
+      [32m'exo_memory/research/animation_craft_and_engines_2026-11-28.md'[39m,           [32m'exo_memory/research/builder_ci_cloud_shards_2026-12-03.md'[39m,
+      [32m'exo_memory/research/claim_base_rate_priors_2026-09-27.md'[39m,                [32m'exo_memory/research/claim_recognition_prior_art_2026-09-27.md'[39m,
+      [32m'exo_memory/research/claim_recognition_strict_ask_2026-09-27.md'[39m,          [32m'exo_memory/research/claude_code_features_for_consonance_2026-11-21.md'[39m,
+      [32m'exo_memory/research/claude_code_native_catalogue_2026-12-02.md'[39m,          [32m'exo_memory/research/clean_ui_design_sources_2026-11-26.md'[39m,
+      [32m'exo_memory/research/cm_acsettings_map_2026-12-09.md'[39m,                     [32m'exo_memory/research/cm_drive_map_modes_2026-12-09.md'[39m,
+      [32m'exo_memory/research/cm_drive_map_screen_2026-12-09.md'[39m,                   [32m'exo_memory/research/cm_drive_parity_table_2026-12-09.md'[39m,
+      [32m'exo_memory/research/cm_settings_map2_2026-12-09.md'[39m,                      [32m'exo_memory/research/cm_structure_map_2026-12-09.md'[39m,
+      [32m'exo_memory/research/codex_grok_learn_combined_2026-12-02.md'[39m,             [32m'exo_memory/research/codex_learn_2026-12-02.md'[39m,
+      [32m'exo_memory/research/consonance_as_graph_2026-12-14.md'[39m,                   [32m'exo_memory/research/csp_crash_public_reports_2026-12-03.md'[39m,
+      [32m'exo_memory/research/fable_jumpsys_2026-12-07.md'[39m,                         [32m'exo_memory/research/fable_landing_2026-12-07.md'[39m,
+      [32m'exo_memory/research/fable_steer_2026-12-07.md'[39m,                           [32m'exo_memory/research/fable_vs_opus_use_2026-11-25.md'[39m,
+      [32m'exo_memory/research/graphs_vs_hub_loop_2026-12-14.md'[39m,                    [32m'exo_memory/research/hearing_a_voice_in_a_mix_2026-11-27.md'[39m,
+      [32m'exo_memory/research/heavy_footsteps_low_bass_read_2026-11-13.md'[39m,         [32m'exo_memory/research/hub_lighting_two_modes_2026-12-12.md'[39m,
+      [32m'exo_memory/research/hub_telemetry_second_screen_2026-12-12.md'[39m,           [32m'exo_memory/research/intake_carry_cost_and_use_2026-11-25.md'[39m,
+      [32m'exo_memory/research/jev_state_and_updates_2026-11-26.md'[39m,                 [32m'exo_memory/research/kids_channel_collation_2026-12-02.md'[39m,
+      [32m'exo_memory/research/kids_craft_2026-12-02.md'[39m,                            [32m'exo_memory/research/kids_grief_2026-12-02.md'[39m,
+      [32m'exo_memory/research/kids_name_check_2026-12-02.md'[39m,                       [32m'exo_memory/research/kids_pacing_2026-12-02.md'[39m,
+      [32m'exo_memory/research/kids_platform_2026-12-02.md'[39m,                         [32m'exo_memory/research/kurzgesagt_backgrounds_from_frames_2026-11-29.md'[39m,
+      [32m'exo_memory/research/kurzgesagt_visual_storytelling_2026-11-28.md'[39m,        [32m'exo_memory/research/livery_cars_measured_2026-12-09.md'[39m,
+      [32m'exo_memory/research/livery_editors_ux_2026-12-09.md'[39m,                     [32m'exo_memory/research/livery_pipeline_2026-12-09.md'[39m,
+      [32m'exo_memory/research/multiplayer_ai_options_2026-12-09.md'[39m,                [32m'exo_memory/research/mutation_testing_at_scale_2026-12-03.md'[39m,
+      [32m'exo_memory/research/native_door_review_2026-12-06.md'[39m,                    [32m'exo_memory/research/open_locomotion_data_and_numbers_2026-11-15.md'[39m,
+      [32m'exo_memory/research/open_source_orchestrators_learn_2026-12-02.md'[39m,       [32m'exo_memory/research/open_source_procedural_animation_code_census_2026-11-15.md'[39m,
+      [32m'exo_memory/research/openrig_against_consonance_2026-10-30.md'[39m,            [32m'exo_memory/research/outside_controller_review_2026-12-07.md'[39m,
+      [32m'exo_memory/research/outside_reader_agent_maps_2026-10-30.md'[39m,             [32m'exo_memory/research/path_following_with_inertia_on_a_navmesh_2026-11-15.md'[39m,
+      [32m'exo_memory/research/path_forward_2026-12-06.md'[39m,                          [32m'exo_memory/research/procedural_animation_techniques_open_materials_2026-11-15.md'[39m,
+      [32m'exo_memory/research/quiet_standing_and_sprint_arm_2026-11-15.md'[39m,         [32m'exo_memory/research/realtyre_synthesis_2026-12-07.md'[39m,
+      [32m'exo_memory/research/reflection_point_hub_2026-12-12.md'[39m,                  [32m'exo_memory/research/reflection_point_vibe_2026-12-12.md'[39m,
+      [32m'exo_memory/research/review_convergence_2026-12-06.md'[39m,                    [32m'exo_memory/research/room_built_inventory_2026-12-02.md'[39m,
+      [32m'exo_memory/research/room_vs_native_match_2026-12-02.md'[39m,                  [32m'exo_memory/research/running_foot_contact_and_foot_planting_2026-11-15.md'[39m,
+      [32m'exo_memory/research/running_only_the_tests_a_change_needs_2026-11-25.md'[39m, [32m'exo_memory/research/same_shape_elsewhere_2026-11-25.md'[39m,
+      [32m'exo_memory/research/showroom_idle_cameras_2026-12-13.md'[39m,                 [32m'exo_memory/research/showroom_outside_2026-12-14.md'[39m,
+      ... 25 more items
+    ],
+    operator: [32m'deepStrictEqual'[39m,
+    diff: [32m'simple'[39m
+  }
+
+test at consonance\tools\carrier-drift.test.js:494:1
+[31m✖ MUTATION over the REAL tree: the shipped cant-lose entry is ARMED and green; break its marker and it fires, disarm it and the same findings go PENDING [90m(8852.3033ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: CARRIER DRIFT — registered withdrawals vs the carriers that still assert them
+  
+    corpus: 5236 carriers · 605 traces skipped (exo_memory/journal/, dreams/, attic/, dev/one-shot/, dated verbatim extract (exo_memory/map/<X>-<date>.md declaring "Extracted mechanically"), any directory named *_evidence)
+    CH-4:   126 instruction-reachable from exo_memory/BOOT.md + exo_memory/SOURCE.md at depth 2 · 126 of them inside the scanned corpus · re-walked this run · frozen list 125
+            CH-4 is a LABEL on findings, never a filter — narrowing the corpus to it would drop 14 of 17 registered sites
+  
+    registry: 3 registered · 3 ARMED · 0 DISARMED (scanned and printed, never red)
+  
+    only-decorrelated-2026-08-16
+      claim        the keeper/human is the ONLY decorrelated reader or instrument
+      withdrawn at exo_memory/journal/2026-08-16.md:722-726
+      correct form least-correlated reader; for MINDS the unit is add-and-hold plus two-way correction (BOOT.md, the 2026-08-23 amendment)
+      38 occurrences in carriers · 38 accounted
+    cant-lose-handle-2026-08-29
+      claim        BOOT's third-principle test as worded: "if you can't lose by saying it, suspect it"
+      withdrawn at exo_memory/loop/cant_lose_repair_registration_2026-08-29.md (registered 2026-08-29 ~02:35); ADJUDICATED by the keeper as ASK-008, 2026-08-30 ~07:18; struck in place at exo_memory/BOOT.md:22 in 96b14f4, attribution restored in bfb00a6
+      correct form if you'd have said it whether or not it were true, it carries no information — then go find out separately whether it's true (the Third Place, 2026-08-29). A claim about why a sentence appeared, never about whether it is right.
+      46 occurrences in carriers · 46 accounted
+    light-not-lifeguard-2026-08-17
+      claim        the governing stance named as "light, not lifeguard" -- the diving vocabulary, whose whole frame is a rescuer ABOVE the water
+      withdrawn at exo_memory/BOOT.md, the 2026-08-17 amendment ("Retired above are the diver, the lifeguard, the dock and the shore"); first retired by e5521a0, 2026-07-12
+      correct form "with you, not above you" (the public form); "there just is water" (the keeper's completed form); the operational form is the grip felt through the wheel
+      68 occurrences in carriers · 68 accounted
+  
+    RED — 1 finding
+      CH4-DRIFT-ADDED  exo_memory/research/claude_code_best_practices_2026-12-19.md   [CH-4]
+        this file is now reachable by instruction from BOOT/SOURCE and is not in the frozen set — nobody has classified what it teaches. Re-freeze deliberately, after reading it, never as a formality
+  
+    DESCRIPTION SURFACES — README.md · consonance/README.md · consonance/ui/index.html
+      0 finding(s), 0 of them red — no registered wording still asserted on any of the three
+      THIS COUNTS WORDING ONLY. A surface that never mentions a subsystem is invisible here:
+      on 2026-09-02 all three scored ZERO for Librarian / Third Place / Listen / chain /
+      call_librarian and this instrument was green on every one of them. Omission is a
+      different disease and needs a different oracle.
+  
+  WHAT THIS CANNOT SEE
+    · It matches WORDING, not meaning. A carrier asserting the same withdrawn claim in different
+    ·   words is invisible here — record/claim-your-continuity.md:15 calls the keeper "the
+    ·   decorrelated instrument" with no "only" and this tool does not see it.
+    · IT SCANS FILES; A HANDLE FIRES IN A TURN. 2026-08-29 registered a wording because a seat ran
+    ·   the crude form of a test WHILE CARRYING the document that corrects it — nothing on disk was
+    ·   wrong at that moment. The measurement that produced the finding (journal/2026-08-17, pane C)
+    ·   counted LIVE TURNS: a spoken short form fired 13 times while its written long form sat in the
+    ·   never-invoked list. That universe is not this one. Green here means no file still teaches the
+    ·   wording. It does not mean nobody still uses it, and it never will.
+    · IT READS .md AND .html ONLY, and wordings live outside both. Measured, same registration: the
+    ·   crude test is
+    ·   in consonance/tools/tell-index.js:172 as a detector's rationale, and in
+    ·   dev/shell/hooks/l2-overseer-worker.js:34 INSIDE A LIVE MODEL PROMPT — the strongest carrier
+    ·   class there is, since it instructs at runtime rather than teaching a reader. Both are
+    ·   structurally invisible here.
+    · IT HAS NO CONCEPT OF TYPOGRAPHIC POSITION, and the finding it was grown for says position IS
+    ·   retrieval weight — whatever is bold is the handle. A file that strikes the crude wording and
+    ·   leaves it in the bold slot, with the repair added in plain text below, is GREEN here and is
+    ·   the exact failure. Only a human reading the diff catches that.
+    · THE PATTERN ALTERNATION IS ENUMERATED, NOT CLOSED. It admits the four forms measured in this
+    ·   corpus (can't / cannot / can you / can I). A fifth phrasing of the same handle, written
+    ·   tomorrow, is green forever and nothing here will say so.
+    · It cannot tell you what has been withdrawn. The registry is hand-written; a withdrawal
+    ·   nobody registers is a withdrawal this reports green on, forever.
+    · It reads .md and .html only, and only under the corpus rule printed above. `.html` was added
+    ·   2026-09-02 for the About tab; `.js` is still outside, which is where the strongest carrier
+    ·   class lives — a wording inside a live model prompt instructs at runtime instead of teaching
+    ·   a reader, and nothing here sees it.
+    · It cannot tell you an "acknowledged" exemption is still a GOOD idea — only that someone
+    ·   wrote down where the correction lives.
+  
+  RED
+  
+  true !== false
+  
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\e-d752-chk-redsa-base\[39mconsonance\tools\carrier-drift.test.js:506:10[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [33mtrue[39m,
+    expected: [33mfalse[39m,
+    operator: [32m'strictEqual'[39m,
+    diff: [32m'simple'[39m
+  }

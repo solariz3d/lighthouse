@@ -1,0 +1,24 @@
+== base HEAD ff275775e dirty=0
+  consonance/tools/scratch.test.js exit=1 ℹ pass 61 ℹ fail 2 
+  consonance/tools/gen-consumer.test.js exit=1 ℹ pass 87 ℹ fail 32 
+  consonance/tools/gen-consumer.fixture-scope.test.js exit=1 ℹ pass 6 ℹ fail 1 
+  consonance/tools/consumer-fork-wiring.test.js exit=1 ℹ pass 1 ℹ fail 1 
+  consonance/tools/carrier-drift.test.js exit=1 ℹ pass 57 ℹ fail 3 
+  dream-gate exit=1 dream-gate: 96 passed, 2 failed
+FAIL  log-trim.js: the guard is in the source
+FAIL  log-trim.js: the guard precedes the entry point
+  FAIL  log-trim.js: the guard is in the source — no executable CONSONANCE_DREAM guard — a hook the dream runner cannot switch off
+  FAIL  log-trim.js: the guard precedes the entry point — no entry marker registered for log-trim.js — add one rather than skipping
+  dirty after=0
+== branch HEAD da6726737 dirty=0
+  consonance/tools/scratch.test.js exit=0 ℹ pass 63 ℹ fail 0 
+  consonance/tools/gen-consumer.test.js exit=0 ℹ pass 119 ℹ fail 0 
+  consonance/tools/gen-consumer.fixture-scope.test.js exit=0 ℹ pass 7 ℹ fail 0 
+  consonance/tools/consumer-fork-wiring.test.js exit=0 ℹ pass 2 ℹ fail 0 
+  consonance/tools/carrier-drift.test.js exit=0 ℹ pass 60 ℹ fail 0 
+  dream-gate exit=1 dream-gate: 96 passed, 2 failed
+FAIL  log-trim.js: the guard is in the source
+FAIL  log-trim.js: the guard precedes the entry point
+  FAIL  log-trim.js: the guard is in the source — no executable CONSONANCE_DREAM guard — a hook the dream runner cannot switch off
+  FAIL  log-trim.js: the guard precedes the entry point — the guard sits at or after the entry point, so the work runs before it
+  dirty after=0

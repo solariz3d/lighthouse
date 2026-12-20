@@ -1,0 +1,2 @@
+$ (BASE ff275775e) node --test consonance/tools/core-names.test.js
+  AssertionError [ERR_ASSERTION]: harmonia: 12745 B is not under 12 KB

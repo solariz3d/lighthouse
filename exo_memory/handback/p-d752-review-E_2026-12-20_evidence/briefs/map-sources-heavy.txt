@@ -1,0 +1,99 @@
+## sources-gate.js at BASE
+1:// sources-gate.js - the SOURCES gate (D212, plan: exo_memory/loop/plan_sources_gate_d212_2026-10-02.md; the keeper approved it 2026-10-02 13:42).
+3:// A PreToolUse hook on mcp__consonance__call_librarian and mcp__consonance__call_chair, the two hand-back channels (and, since D215, on the chair's DISPATCH verb
+9:// THE DENY CONTRACT (Claude Code hooks reference, code.claude.com/docs/en/hooks, read 2026-10-02): a PreToolUse hook that exits 0 with
+10://   {"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"..."}}
+16:// must never trap a seat. And it DENIES ONLY AFTER ITS LEDGER ROW IS ON DISK: a deny it could not record would lose the pointer (the 09-19 return-leg
+39:const RING_TOOLS = new Set(['mcp__consonance__call_librarian', 'mcp__consonance__call_chair', DISPATCH_TOOL]);
+41:const LEDGER = 'sources-gate.jsonl';
+44:// Leading words that do NOT open a source (D212, D214). PRINTERS only print what they are given; METADATA leaders ask about a file (does it exist, how big, when,
+117:  try { fs.appendFileSync(path.join(dir, LEDGER), JSON.stringify({ ts: new Date().toISOString(), ...row }) + '\n'); return true; } catch (_) { return false; }
+150:    // L316 (class 3, the reply slot's 09:18 and 09:22 false blocks): a quote that ends a backticked item stays, unless the same kind of quote opens it (a pair around the whole item), so
+291:// ------------------------------------------------------------------ L316's class 1, for rings too (D745)
+293:// has had it since L316; rings had not (OWED: a node -e "require('./x')" after a cd counted as no read). A TWIN of reply-slot.js's
+300:function splitTop(command, pipes = false) {
+340:function cdTarget(sub, base) {
+358:function cdRelativeMatch(item, calls) {
+451:  process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: reason } }), () => process.exit(0));
+462:  if (!RING_TOOLS.has(tool)) return process.exit(0);
+479:  try { d = decide(text, calls, payload.cwd || '', path.join(dir, LEDGER), ringSha, what, gatesDoc(), mode); }
+498:module.exports = { cdRelativeMatch, DISPATCH_TOOL, redactToken, RING_TOOLS, LEDGER, SECRET_SHAPES, PRINTERS, METADATA, NON_OPENING, isPrompt, isNotificationOnly, parseSources, norm, tails, leadingWord, opensInSegment, turnCalls, itemMatches, lightMatch, gatesModeFrom, gatesMode, decide, readTurnEntries, scrub, GATES_REL, gatesDocFrom, gatesDoc };
+## install.ps1 registration
+230:  # exo_memory/loop/plan_sources_gate_d212_2026-10-02.md. Install it with -Only sources-gate.js.
+231:  @{ From = 'consonance\hooks\sources-gate.js';            To = 'hooks\sources-gate.js' }
+234:  # hand-back file that does not exist; it fails open and follows gates_mode. It requires ./sources-gate.js, so it installs into the SAME directory.
+235:  # Install with -Only sources-gate.js,ring-status.js.
+245:  # not end with a Sources: line the turn backs; it fails open on any error. It requires ./sources-gate.js, so it installs into the SAME directory. Plan: exo_memory/loop/plan_finish_retrieval_2026-10-03.md. Install with -Only reply-slot.js,sources-gate.js:
+## sources-gate.test.js exists?
+blob
+## heavy-run.js at BASE
+3:// heavy-run.js — ONE HEAVY RUNNER PER TREE (L098, stall fix 3 of exo_memory/loop/stall_trace_2026-09-23.md).
+169:  if (!low) return null;
+218:  if (platform !== 'win32' || cpus > 64) return null;
+219:  let r; try { r = run('powershell', ['-NoProfile', '-NonInteractive', '-Command', TOPOLOGY_PS], { encoding: 'utf8', timeout: 30000, windowsHide: true }); } catch (_) { return null; }
+220:  if (!r || r.error || r.status !== 0 || typeof r.stdout !== 'string') return null;
+225:    if (!m) return null;
+229:  for (const c of out) { if (c === 0n || (all & c) !== 0n) return null; all |= c; }
+234:  if (!Array.isArray(cores) || !cores.length) return null;
+235:  let all = 0n; for (const c of cores) { if (typeof c !== 'bigint' || c === 0n || (all & c) !== 0n) return null; all |= c; }
+238:  if (lowest === null) return null;
+253:  if (raw === undefined || raw === null || raw === '') return null;
+254:  if (typeof raw === 'string' && !/^[0-9]+$/.test(raw.trim())) return null;
+256:  if (!Number.isInteger(n) || n < 1 || !Number.isInteger(cpus) || cpus > 64 || n >= cpus) return null;
+293:  let r; try { r = run('tasklist', ['/FI', `PID eq ${pid}`, '/FO', 'CSV', '/NH'], { encoding: 'utf8', timeout: 8000, windowsHide: true }); } catch (_) { return null; }
+294:  if (!r || r.error || r.status !== 0 || typeof r.stdout !== 'string') return null;
+316:  if (!Number.isInteger(pid) || pid <= 0 || platform !== 'win32') return null;
+321:  } catch (_) { return null; }
+322:  if (!r || r.error || r.status !== 0 || typeof r.stdout !== 'string') return null;
+324:  if (i <= 0) return null;
+337:function startedWork(h, run = spawnSync, platform = process.platform) {
+blob
+// is the child's and which was created after the work began, is running: that is a grandchild the job let leave (cmd /c, powershell, bash).
+// FAILS CLOSED: a record that is not a pid and a time, or a process list that cannot be read, holds the lock; the waiter's 30-minute give-up
+// names it. A lock with no `child` (hold() from node, a lock from before D745) is judged as before. NOT SEEN: a great-grandchild whose own
+// parent (the grandchild) has exited too; off Windows, anything but the child itself; work started in the instant between the spawn and the
+// record. A pid Windows has reused for a stranger after the work began reads as the work: the safe side, a wait.
+const WORK_SLACK_MS = 2000;   // the OS's creation stamp and node's clock, read a moment apart
+/** The processes still running of the work lock `h` records: [{ pid, name }] ([] = none, or none recorded), or null when it cannot be told. */
+function startedWork(h, run = spawnSync, platform = process.platform) {
+  if (!h || !Object.prototype.hasOwnProperty.call(h, 'child')) return [];
+  const pid = h.child, since = Date.parse(h.child_started);
+  if (!Number.isInteger(pid) || pid <= 0 || !Number.isFinite(since)) return null;   // the pid is interpolated into PowerShell: only an integer reaches it
+  if (platform !== 'win32') return pidAlive(pid) ? [{ pid, name: null }] : [];
+  let r; try {
+    r = run('powershell', ['-NoProfile', '-NonInteractive', '-Command',
+      `Get-CimInstance Win32_Process -Filter "ProcessId=${pid} OR ParentProcessId=${pid}" -ErrorAction Stop | ForEach-Object { '{0}|{1}|{2}|{3}' -f $_.ProcessId, $_.ParentProcessId, $_.Name, $(if ($_.CreationDate) { $_.CreationDate.ToUniversalTime().ToString('o') } else { '' }) }`],
+    { encoding: 'utf8', timeout: 20000, windowsHide: true });
+  } catch (_) { return null; }
+  if (!r || r.error || r.status !== 0 || typeof r.stdout !== 'string') return null;
+  const out = [];
+  for (const line of r.stdout.split(/\r?\n/)) {
+    const [p, , name, created] = line.trim().split('|');
+    if (!p) continue;
+    const t = Date.parse(created);
+    if (Number.isFinite(t) && t < since - WORK_SLACK_MS) continue;   // created before the work began: a stranger carrying a reused pid as its parent id
+    out.push({ pid: Number(p), name: name || null });
+  }
+  return out;
+}
+const workText = (w) => (w === null ? 'whether the work it started still runs cannot be read' : `the work it started runs on: ${w.slice(0, 4).map((p) => `pid ${p.pid}${p.name ? ` (${p.name})` : ''}`).join(', ')}`);
+/** D745: after the holder is judged gone, its lock is held while the work it started runs, or when that cannot be told. */
+const workHolds = (w) => w === null || w.length > 0;
+/** D745: --run writes the pid it started into its own lock (atomically, only while the lock is still its own). False when it could not. */
+function recordStarted(lock, pid, started, sleep = sleepSync) {
+  if (!lock || lock.reentrant || !Number.isInteger(pid)) return false;
+  const tmp = `${lock.file}.child-${process.pid}`;
+  for (let i = 0; i < 3; i++) {
+    const cur = readLock(lock.file);
+    if (!cur || cur.unreadable || cur.token !== lock.holder.token) return false;
+    try { fs.writeFileSync(tmp, JSON.stringify({ ...cur, child: pid, child_started: started })); fs.renameSync(tmp, lock.file); return true; } catch (_) { try { fs.unlinkSync(tmp); } catch (__) { /* not written */ } sleep(50); }   // a reader holding the file open: try again
+  }
+  return false;
+}
+const hasIdentity = (h) => Boolean(h && (h.image || h.holder_start));
+/** Is the process `id` (from processIdentity) the one that took lock `h`? Unknown (null) counts as the same. */
+function sameHolder(h, id) {
+  if (!id) return true;
+38:const DISPATCH_TOOL = 'mcp__consonance__chair_inject';   // D215: the chair's DISPATCH verb. Its input is { target, text, token }: the message is `text`; the TOKEN is a secret and is never read, hashed, logged or echoed (see redactToken)
+startedWork
+recordStarted

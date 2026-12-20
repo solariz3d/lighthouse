@@ -1,0 +1,2 @@
+cargo  test --manifest-path C:\consonance-scratch\e-d752-chk-landed\consonance\src-tauri\Cargo.toml --bin consonance -- cut_at_handback:: graph:: harvest_guard:: intake_light_tests:: mcp:: native_door:: premise:: seat_alias:: sync_launch:: trailer::
+cargo  test --manifest-path C:\consonance-scratch\e-d752-chk-landed\consonance\src-tauri\Cargo.toml --test arch_test

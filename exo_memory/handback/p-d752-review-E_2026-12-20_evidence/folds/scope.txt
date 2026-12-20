@@ -1,0 +1,44 @@
+$ git diff --stat ff275775e b44d1cb1d
+ consonance/hooks/reply-slot.js           | 85 ++------------------------------
+ consonance/hooks/sources-gate.js         |  6 +--
+ consonance/hooks/sources-gate.test.js    | 27 ++++++++++
+ consonance/src-tauri/src/graph.rs        |  2 +
+ consonance/src-tauri/src/mcp.rs          |  2 +
+ consonance/tools/reply-slot.mutants.js   | 41 +++++++--------
+ consonance/tools/sources-gate.mutants.js | 12 +++++
+ 7 files changed, 71 insertions(+), 104 deletions(-)
+$ git show --stat --format=%H%n%s 8e2c9589e 98c7d83eb 7313e1beb
+8e2c9589e348c5a3f6fbfe62b5e1236fbf3316de pane C: D752 folds hand-back, evidence and map line
+
+ exo_memory/handback/p-d752-folds-C_2026-12-20.md   |  90 +++++++++++++
+ .../after-consumers.txt                            |  43 ++++++
+ .../after-js.txt                                   | 143 ++++++++++++++++++++
+ .../after-rs-mutants.txt                           | 100 ++++++++++++++
+ .../after-rust-mut.txt                             |   4 +
+ .../after-sg-mutants.txt                           | 107 +++++++++++++++
+ .../p-d752-folds-C_2026-12-20_evidence/base-js.txt | 145 +++++++++++++++++++++
+ .../base-rs-mut59-78.txt                           |  60 +++++++++
+ .../base-rs-mut86.txt                              |   5 +
+ .../base-rust-mut.txt                              |   4 +
+ .../p-d752-folds-C_2026-12-20_evidence/fold.js     |  12 ++
+ .../p-d752-folds-C_2026-12-20_evidence/gaterows.js |  20 +++
+ .../pretest-sg-mut88-98.txt                        |  33 +++++
+ .../p-d752-folds-C_2026-12-20_evidence/repoint.js  |  22 ++++
+ .../p-d752-folds-C_2026-12-20_evidence/rmut.cjs    |  43 ++++++
+ exo_memory/map/C.md                                |   1 +
+ 16 files changed, 832 insertions(+)
+98c7d83eb3c5f0d3d652c8257229cb39ad957d1e Hand-back D752 folds: reword two result lines that the gate read as BASE lines
+
+ exo_memory/handback/p-d752-folds-C_2026-12-20.md | 5 +++--
+ exo_memory/map/C.md                              | 1 +
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+7313e1bebca4130811ad3fb1f8ccda5e9cfd19ae Hand-back D752 folds: record the re-hand_on's red and why
+
+ exo_memory/handback/p-d752-folds-C_2026-12-20.md | 1 +
+ exo_memory/map/C.md                              | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+$ git log --format=%H%x20%P ff275775e..7313e1beb
+7313e1bebca4130811ad3fb1f8ccda5e9cfd19ae 98c7d83eb3c5f0d3d652c8257229cb39ad957d1e
+98c7d83eb3c5f0d3d652c8257229cb39ad957d1e 8e2c9589e348c5a3f6fbfe62b5e1236fbf3316de
+8e2c9589e348c5a3f6fbfe62b5e1236fbf3316de b44d1cb1dd93e93277b68b5b4accd67ce6b9ddc9
+b44d1cb1dd93e93277b68b5b4accd67ce6b9ddc9 ff275775ec4930ab2290c1c42ff43e0b73adf90d

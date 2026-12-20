@@ -1,0 +1,56 @@
+$ (branch tests, BASE delete-gate.js + push-gate.js) node --test --test-concurrency=1 consonance/hooks/delete-gate.test.js
+✔ RED: every packet form of a recursive delete of a tree holding a junction is refused, naming the junction and where it points (305.4013ms)
+✔ RED: a relative target is read from the cwd, and from `git -C <dir>`; a wildcard is checked at its parent (129.9414ms)
+✔ RED: the Bash tool's MSYS paths are read as Git Bash means them: /c/Users/... and /tmp/... (the push gate's live failure, 2026-10-06) (108.6408ms)
+✔ RED: an environment variable in the target is expanded ($env:NAME, ${NAME}, $NAME) (found live: "$env:TEMP\x" was read as a literal path) (44.5583ms)
+✔ RED (A F1): a relative target after `cd <dir> &&` is read against the cd, not the session cwd (133.0136ms)
+✔ pass (A F2): a wildcard checks the entries it MATCHES, not the whole folder (126.7672ms)
+✔ pass (A F3): a heredoc BODY is text being written, not a command (109.3153ms)
+✖ RED: a delete spelled inside a quoted argument (a search pattern) is text, not a command, and is allowed silently (46.3686ms)
+✔ RED (edge): a real delete AFTER a quoted segment holding ; | or && is still refused (211.055ms)
+✔ fails CLOSED on a quote it cannot close: the command is split everywhere, as before, so a delete after the open quote is still refused (45.6583ms)
+✔ RED: the target itself being a junction is refused (a recursive delete of the link can empty what it points to) (45.3909ms)
+✔ pass: the same deletes of a tree with no junction are allowed, silently (130.1588ms)
+✔ pass: removing the LINK itself without recursing is what the reason asks for, and is allowed (94.0316ms)
+✔ fails OPEN: a missing target, a malformed payload, another tool, a non-delete command: allowed with no output (157.6653ms)
+✔ the parser: recursive deletes are found, non-recursive ones are not (1.4284ms)
+✔ cygpath is looked for on PATH, then under this machine's own Program Files folders, never a drive letter written into the hook (0.2762ms)
+✔ APP RULE (D454): with CONSONANCE_DATA unset and data_dir empty, a delete through a junction is still refused and recorded under USERPROFILE/.consonance (46.1384ms)
+✔ RED (L363): a recursive delete of a HELD folder is refused, in every packet form, naming the reason and the LAP.json (132.1601ms)
+✔ RED (L363): a held PARENT refuses the delete of a folder inside it (46.3316ms)
+✔ RED (L363): a NESTED hold refuses the delete of the folder holding it (47.5186ms)
+✔ RED (L363): a LAP.json that is not valid fails CLOSED: the delete is refused and says the file is not valid (43.6221ms)
+✔ pass (L363): a lap with no hold, and a held folder's unheld SIBLING, are deleted as before (allowed, no output); the refusal is recorded (129.8221ms)
+✔ pass (L369): a worktree holding picture data named lap.json (not a LAP.json) is removed as before; a real bad LAP.json beside it still refuses (143.8501ms)
+✔ L363: a hold walk past its limit is UNFINISHED, allowed and recorded as such, as G2's own walk is (the gate fails open on its own limits) (11.7885ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 23
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2395.1227
+
+✖ failing tests:
+
+test at consonance\hooks\delete-gate.test.js:92:1
+✖ RED: a delete spelled inside a quoted argument (a search pattern) is text, not a command, and is allowed silently (46.3686ms)
+  AssertionError [ERR_ASSERTION]: grep -n "x; rm -rf worktree" notes.md
+  delete refused (G2, junctions before a delete): the tree being removed holds 1 junction(s) or symlink(s). A recursive delete or `git worktree remove` can follow one and empty what it points to (memory worktree-remove-follows-junctions: the shared t180 reads/ was wiped this way on 2026-09-28):
+    C:\Users\nname\AppData\Local\Temp\dg-LE2MIb\worktree\reads  ->  C:\Users\nname\AppData\Local\Temp\dg-LE2MIb\precious
+  Remove each LINK first, in its OWN command and without recursing (cmd /c rmdir "<link>", or Remove-Item "<link>" with no -Recurse; the target stays untouched), then delete the tree in the next command. (A chain like `rmdir link && rm -rf tree` is checked before any of it runs, while the link is still there, so it is refused too.)
+      at TestContext.<anonymous> (C:\consonance-scratch\e-d752-chk-gates\consonance\hooks\delete-gate.test.js:97:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: '==',
+    diff: 'simple'
+  }

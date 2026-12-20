@@ -1,0 +1,18 @@
+## P's forget-rate mutants, re-run in E's checkout
+GREEN RUN exit 0: 12 passed, 0 failed
+CAUGHT   the de65698 card is no longer acknowledged (11 passed, 1 failed)
+CAUGHT   a rename that is not in the output is acknowledged (11 passed, 1 failed)
+## E's tool mutants
+CAUGHT   F1 a similarity rename is filed as a blob rename (11 passed, 1 failed)
+CAUGHT   F2 a similarity rename is filed as a deletion (11 passed, 1 failed)
+CAUGHT   F3 the printed rename names the wrong side (9 passed, 3 failed)
+## portable-paths on the LANDED tree fb5e663a7 (does a later node's test path turn it red after the merge, as P warned?)
+fb5e663a7d4e81afd627d025c49653c9512a7485
+portable-paths: RED — 1 machine-specific path(s) not in the baseline
+portable-paths: RED — 1 machine-specific path(s) not in the baseline
+portable-paths: RED — 1 machine-specific path(s) not in the baseline
+portable-paths: RED — 1 machine-specific path(s) not in the baseline
+portable-paths: RED — 1 machine-specific path(s) not in the baseline
+portable-paths: RED — 1 machine-specific path(s) not in the baseline
+ℹ pass 43
+ℹ fail 0

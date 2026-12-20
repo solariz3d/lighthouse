@@ -1,0 +1,14 @@
+$ git merge-tree --write-tree --name-only origin/main d752-folds-C
+b9b9b30363fd71dad9084b935869e1aeb481951e
+exo_memory/handback/p-d752-folds-C_2026-12-20.md
+
+Auto-merging exo_memory/handback/p-d752-folds-C_2026-12-20.md
+CONFLICT (add/add): Merge conflict in exo_memory/handback/p-d752-folds-C_2026-12-20.md
+Auto-merging exo_memory/map/C.md
+rc=1
+$ git rev-parse origin/main d752-folds-C
+fb5e663a7d4e81afd627d025c49653c9512a7485
+7313e1bebca4130811ad3fb1f8ccda5e9cfd19ae
+$ git ls-tree origin/main exo_memory/handback/p-d752-folds-C_2026-12-20.md ; git ls-tree d752-folds-C <same>
+100644 blob 796cc83a246f572b350b119944958b2c5b0f1107	exo_memory/handback/p-d752-folds-C_2026-12-20.md
+100644 blob 403d3389ccba46e8eb5d991eb9c7e7f033ba1e7f	exo_memory/handback/p-d752-folds-C_2026-12-20.md

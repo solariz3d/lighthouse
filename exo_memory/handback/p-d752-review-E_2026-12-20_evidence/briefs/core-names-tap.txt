@@ -1,0 +1,10 @@
+== e-d752-review ff275775e
+not ok 5 - each seat core, with the shared block where it rides, stays under 12 KB
+  error: 'harmonia: 12745 B is not under 12 KB'
+# tests 5
+# pass 4
+# fail 1
+== e-d752-chk-briefs 684a2326b
+# tests 5
+# pass 5
+# fail 0

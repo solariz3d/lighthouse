@@ -1,0 +1,19 @@
+fb5e663a7d4e81afd627d025c49653c9512a7485
+[32m✔ I7 (RED FIRST) a BARE run on D neither copies nor registers the two held hooks, and says HELD with the ruling and the date [90m(816.8096ms)[39m[39m
+[32m✔ I7 the same bare run on L copies and registers them: the hold names D only [90m(829.8028ms)[39m[39m
+[32m✔ I7 -Check on D prints HELD in place of ABSENT and of DECLARED NOT REGISTERED [90m(647.531ms)[39m[39m
+[32m✔ I7 an EXPIRED hold: -Check prints HOLD EXPIRED (the line, not the exit code), and a bare run still writes nothing for it [90m(1353.1009ms)[39m[39m
+[32m✔ K3 (RED FIRST) the real data on D: both hooks HELD on the :252 ruling with no date, and never HOLD EXPIRED, years on [90m(1949.3525ms)[39m[39m
+[32m✔ D745 (RED FIRST) a string Hold whose HoldOn leaves this machine out is no conflict: on L a differing copy reads DRIFT, never HOLD, and a bare run updates it [90m(1404.7888ms)[39m[39m
+[32m✔ I7 every Lib row says which hooks need it (By), and each named hook is a $files row [90m(3.0978ms)[39m[39m
+[32m✔ SUMMARY (RED FIRST) one dated hold and no conflict: the summary names the dated hold with its date, and says nothing of a conflict or of dropping Hold [90m(638.5181ms)[39m[39m
+[32m✔ SUMMARY one of each: two lines, each with its own count [90m(683.1454ms)[39m[39m
+[34mℹ tests 9[39m
+[34mℹ suites 0[39m
+[34mℹ pass 9[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 8472.4524[39m
+exit=0

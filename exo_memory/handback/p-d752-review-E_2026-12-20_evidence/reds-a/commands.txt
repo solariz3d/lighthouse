@@ -1,0 +1,5 @@
+E review of reds-a (d752-reds-a-A da6726737), 2026-12-20 ~22:40-23:10Z. Base checkout: detached ff275775e at C:/consonance-scratch/e-d752-chk-redsa-base (clean, 0 porcelain before and after). Branch checkout: detached da6726737 at C:/consonance-scratch/e-d752-chk-redsa (clean). Both removed after.
+summary.txt: per side, `node --test <file>` for the five tools tests (TAP in base-*.tap / branch-*.tap) and `node consonance/hooks/dream-gate.test.js` (base-dream-gate.txt / branch-dream-gate.txt).
+mutants-E.sh -> mutants-E.out: A's M1, M2, V re-run; E-M4 (an untracked note added on disk), E-M5 (guard after the call site), E-M6 (ENTRY marker not in the file). Each restored by git checkout; tree 0 changed at end.
+dream-gate count note: base 96 passed here vs A's 97; the difference is the row "carrier-drift-watch.js: speaks without the variable, silent with it", run only when that hook speaks ungated on the live machine (dream-gate.test.js:406-411). Machine state, not the tree.
+log-trim.js blob: base = branch = fb5e663a7 = 839b05a871 (git rev-parse); the guard is not on main.

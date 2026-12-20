@@ -1,0 +1,9 @@
+$ grep -rnE "^\s*[^/ *].*require\(\s*['\"]\.{1,2}/[^)]*\).*(//|/\*)" consonance/hooks consonance/tools dev/shell --include=*.js | grep -v test
+consonance/hooks/log-trim.js:151:  const scratch = require('../tools/scratch.js');   // a literal, so install.ps1's require check sees it
+consonance/hooks/seal-reminder.js:104:  let scratch; try { scratch = require('../tools/scratch.js'); } catch (_) { return; }   // a literal, so install.ps1's require chec
+consonance/tools/gen-consumer.js:478:FORK_HOOK.apply = require('./consumer-relabel.js').forkHook({ repo: REPO });   // D273 lap 3 (C): the keeper split and the fork note
+consonance/tools/heavy-run.js:152:  try { out.push(require('./scratch.js').scratchRoot(env)); } catch (_) { /* no scratch.js beside this copy: the cwd still counts */ }
+consonance/tools/janitor.js:68:const { holdOf, readLap } = require('./scratch.js');   // L363 C: no scratch.js beside this copy means no hold check, so the janitor does n
+consonance/tools/whats-live.js:148:    let bundle = []; try { bundle = require('./open-items.js').bundleResources(path.join(exeTauri, 'tauri.conf.json')).entries || []; }
+dev/shell/hooks/session-end.js:273:  try { require('../lib/inbox-token.js').remove(meta); } catch (e) { /* the app removes it at the child's exit */ }
+dev/shell/hooks/session-start.js:339:  try { require('../lib/inbox-token.js').write(meta); } catch (e) { /* the app pastes, as before */ }

@@ -1,0 +1,5 @@
+$ (branch 684a2326b) node --test consonance/tools/core-names.test.js
+684a2326b7d1eb5c99e5b595430e1c4b4fc2c3c6
+ 5450 consonance/src-tauri/brief/core/shared.md
+ 6808 consonance/src-tauri/brief/core/harmonia.md
+12258 total

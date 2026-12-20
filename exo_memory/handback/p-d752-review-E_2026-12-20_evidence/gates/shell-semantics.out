@@ -1,0 +1,12 @@
+$ powershell -NoProfile -Command (dq path ending in \ ; second statement runs?)
+True
+SECOND-STATEMENT-RAN
+True
+$ powershell -NoProfile -Command (apostrophes in # comments; middle line runs?)
+a
+MIDDLE-LINE-RAN
+b
+$ bash -c (apostrophes in # comments; middle line runs?)
+start
+MIDDLE-LINE-RAN
+end

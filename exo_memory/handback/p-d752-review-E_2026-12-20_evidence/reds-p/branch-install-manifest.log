@@ -1,0 +1,17 @@
+$ cd C:/consonance-scratch/e-d752-chk-redsp && git rev-parse HEAD && node --test consonance/tools/install-manifest.test.js
+4cac549006f2b2b1772f79500455ebaefa2c8e3f
+[32m✔ E1 (RED on the recorded case) at 8e85ff11^ board-digest.js requires ./blind.js and blind.js is no manifest row; at 8e85ff11 it is [90m(661.683ms)[39m[39m
+[32m✔ E1 every literal relative require of an installed source resolves to an installed file, today [90m(20.0354ms)[39m[39m
+[32m✔ E1 the parse sees double-quoted requires and a require of a parent folder (the critic's probe took single quotes only) [90m(0.1213ms)[39m[39m
+[32m✔ E1 a require named in a comment is no require; a real one beside or after a comment still is [90m(0.0995ms)[39m[39m
+[32m✔ E3 every installed file that no $register row runs carries a reason: a `Wiring` field citing path:line [90m(1.7734ms)[39m[39m
+[32m✔ E3 a row without its reason is caught; Lib rows and registered rows are not asked for one [90m(0.3722ms)[39m[39m
+[34mℹ tests 6[39m
+[34mℹ suites 0[39m
+[34mℹ pass 6[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 767.8697[39m
+exit=0

@@ -1,0 +1,9 @@
+$ node anchors.cjs e-d752-chk-folds consonance/tools/sources-gate.mutants.js
+consonance/tools/sources-gate.mutants.js: 101 rows, 98 on sources-gate.js, 0 not once
+$ node anchors.cjs e-d752-chk-folds consonance/tools/reply-slot.mutants.js
+consonance/tools/reply-slot.mutants.js: 95 rows, 21 on sources-gate.js, 0 not once
+$ node anchors.cjs e-d752-review consonance/tools/sources-gate.mutants.js
+consonance/tools/sources-gate.mutants.js: 90 rows, 87 on sources-gate.js, 0 not once
+$ node anchors.cjs e-d752-review consonance/tools/reply-slot.mutants.js
+row 11 live: the block reason has no way out without a source: anchor found 0 times in reply-slot.js
+consonance/tools/reply-slot.mutants.js: 95 rows, 2 on sources-gate.js, 1 not once

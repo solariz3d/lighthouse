@@ -1,0 +1,15 @@
+[32m✔ the 2026-08-23 casualties survive the REAL build byte-intact, apart from their WORKSHOP-BOUND declarations [90m(6.5232ms)[39m[39m
+[32m✔ the generated Rust carries no MACHINE-class path [90m(4.9572ms)[39m[39m
+[32m✔ a MACHINE hit in a Rust file is refused OR reported -- never silent [90m(5.1143ms)[39m[39m
+[32m✔ a MACHINE path in live Rust is scanned; in a path-fixture it is waived [90m(0.3385ms)[39m[39m
+[32m✔ a DANGLING reference in live Rust is still waived, and reported instead [90m(0.1672ms)[39m[39m
+[32m✔ the repaired generator still BUILDS — no leak refuses it [90m(0.1006ms)[39m[39m
+[32m✔ the module header does not call the source tree private [90m(0.8584ms)[39m[39m
+[34mℹ tests 7[39m
+[34mℹ suites 0[39m
+[34mℹ pass 7[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 10538.2098[39m

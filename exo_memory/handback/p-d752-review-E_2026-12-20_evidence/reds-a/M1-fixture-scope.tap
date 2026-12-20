@@ -1,0 +1,35 @@
+[32m✔ the 2026-08-23 casualties survive the REAL build byte-intact, apart from their WORKSHOP-BOUND declarations [90m(5.6809ms)[39m[39m
+[32m✔ the generated Rust carries no MACHINE-class path [90m(4.7087ms)[39m[39m
+[32m✔ a MACHINE hit in a Rust file is refused OR reported -- never silent [90m(5.093ms)[39m[39m
+[32m✔ a MACHINE path in live Rust is scanned; in a path-fixture it is waived [90m(0.317ms)[39m[39m
+[32m✔ a DANGLING reference in live Rust is still waived, and reported instead [90m(0.1408ms)[39m[39m
+[31m✖ the repaired generator still BUILDS — no leak refuses it [90m(0.427ms)[39m[39m
+[32m✔ the module header does not call the source tree private [90m(0.8791ms)[39m[39m
+[34mℹ tests 7[39m
+[34mℹ suites 0[39m
+[34mℹ pass 6[39m
+[34mℹ fail 1[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 10476.5668[39m
+
+[31m✖ failing tests:[39m
+
+test at consonance\tools\gen-consumer.fixture-scope.test.js:237:1
+[31m✖ the repaired generator still BUILDS — no leak refuses it [90m(0.427ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: the generator refused: "1 exo_memory/ entr(ies) are in neither column" — leaks in []
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\e-d752-chk-redsa\[39mconsonance\tools\gen-consumer.fixture-scope.test.js:243:10[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [33mfalse[39m,
+    expected: [33mtrue[39m,
+    operator: [32m'=='[39m,
+    diff: [32m'simple'[39m
+  }

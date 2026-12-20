@@ -1,0 +1,3 @@
+SURVIVED V1 a line with // anywhere is a comment line
+SURVIVED V2 a block opened mid-line blanks the code before it
+CAUGHT   V3 the whole line holding a block close is blanked
