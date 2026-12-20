@@ -1,0 +1,42 @@
+warning: in the working copy of 'consonance/ui/chain-indicator.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/packet_aura_arrow_2026-09-02.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'consonance/ui/chain-indicator.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/packet_aura_arrow_2026-09-02.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'consonance/ui/chain-indicator.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/packet_aura_arrow_2026-09-02.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'consonance/ui/chain-indicator.js', LF will be replaced by CRLF the next time Git touches it
+[32m✔ BAR 1a — E's file, no hand-back: REFUSED, and the refusal names E [90m(6.8761ms)[39m[39m
+[32m✔ BAR 1b — the same file after the hand-back is filed: ALLOWED [90m(2.8035ms)[39m[39m
+[32m✔ BAR 3 — a hand-back OLDER than the dispatch releases nothing [90m(2.5569ms)[39m[39m
+[32m✔ BAR 4 — a refusal is a refusal, not a warning [90m(2.2414ms)[39m[39m
+[32m✔ BAR 5 — the chair still lands a packet or a ledger row in one step [90m(2.2272ms)[39m[39m
+[32m✔ BAR 2 — `git add -A` stages E's file and the gate refuses it [90m(184.0004ms)[39m[39m
+[32m✔ BAR 2 — the NAMED-PATH form is refused identically; better manners, same capture [90m(172.7317ms)[39m[39m
+[32m✔ a dispatched lap with no parseable packet REFUSES everything [90m(1.9448ms)[39m[39m
+[32m✔ an unreadable lap.jsonl fails closed rather than waving the commit through [90m(1.4082ms)[39m[39m
+[32m✔ with no lap dispatched the gate is inactive and says so [90m(1.969ms)[39m[39m
+[32m✔ a packet from ANOTHER lap holds nothing in this one [90m(2.4269ms)[39m[39m
+[32m✔ parsePacket reads a REAL packet: addressee, owned paths, hand-back [90m(0.4063ms)[39m[39m
+[32m✔ a trailing slash owns the directory; a bare name owns only itself [90m(0.0671ms)[39m[39m
+[32m✔ a packet path written relative to a subdirectory still matches the staged path [90m(0.0508ms)[39m[39m
+[32m✔ a live packet that claims NO paths fails closed and names itself [90m(2.8231ms)[39m[39m
+[32m✔ REPLAY — e6215a8's four captured paths, against tonight's real packets [90m(75.2353ms)[39m[39m
+[32m✔ armed() reports NOT ARMED when no pre-commit hook runs the gate [90m(52.8307ms)[39m[39m
+[32m✔ the shipped githooks/pre-commit runs commit-gate.js [90m(0.4854ms)[39m[39m
+[32m✔ the tool carries no hardcoded machine path [90m(0.5967ms)[39m[39m
+[32m✔ an unresolvable data dir REFUSES; it does not fall back to a guess [90m(31.0954ms)[39m[39m
+[32m✔ ANCHOR: a packet that QUOTES the phrase before its real block still parses the real block [90m(0.15ms)[39m[39m
+[32m✔ ANCHOR: the real packet that caused the outage parses its 7 owned paths [90m(0.506ms)[39m[39m
+[32m✔ ANCHOR: a quote AFTER the block does not truncate it either [90m(0.057ms)[39m[39m
+[32m✔ ANCHOR: with two real headings the FIRST block wins, not the last [90m(0.2239ms)[39m[39m
+[32m✔ ANCHOR: a heading QUOTED inside a blockquote is still not the block [90m(0.0497ms)[39m[39m
+[32m✔ DIAGNOSTIC: "no heading found" and "heading found, block empty" are different refusals [90m(0.104ms)[39m[39m
+[32m✔ DIAGNOSTIC: the fail-closed refusal carries the parse cause, not just the packet name [90m(2.2668ms)[39m[39m
+[34mℹ tests 27[39m
+[34mℹ suites 0[39m
+[34mℹ pass 27[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 552.172[39m

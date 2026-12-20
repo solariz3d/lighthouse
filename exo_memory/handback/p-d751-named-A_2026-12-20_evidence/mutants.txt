@@ -1,0 +1,25 @@
+M1 require edges carry nothing: CAUGHT exit 1 self: 22 passed, 3 failed restored=true
+    red: a test that reads the changed file through another module is selected, and says through which
+    red: two changed modules one test requires are both read
+    red: a deleted file still selects the tests that name it
+M2 a comment mention counts as a read: CAUGHT exit 1 self: 23 passed, 2 failed restored=true
+    red: a test that only cites a changed file in a comment is not selected
+    red: a changed Rust module gives a cargo filter for it and for the modules that name its file
+M3 unread files are not listed: CAUGHT exit 1 self: 23 passed, 2 failed restored=true
+    red: a changed file no test reads is named as unread beside the tests that were selected
+    red: a change that no test reads selects nothing and does not exit 0
+M4 an empty selection exits 0: CAUGHT exit 1 self: 23 passed, 2 failed restored=true
+    red: a changed file under a *_evidence directory is a record and selects nothing
+    red: a change that no test reads selects nothing and does not exit 0
+M6 a read by name is not counted as a read: CAUGHT exit 1 self: 24 passed, 1 failed restored=true
+    red: a changed file a test reads only by name is not listed as unread
+M7 reads counted from the printed chain only (the bug fixed at 20:0x): CAUGHT exit 1 self: 23 passed, 2 failed restored=true
+    red: a changed tool whose test also changed is read, not listed as unread
+    red: two changed modules one test requires are both read
+M5 js-suite ignores --files-from: CAUGHT exit 1 self: 46 passed, 3 failed restored=true
+    red: --files-from runs only the named files, and says the run is a selection
+    red: a thing
+    red: --files-from naming a file that is not a test file here exits 2 and names it
+    red: --files-from with an empty list is refused, not reported green
+
+mutants: 7 caught of 7
