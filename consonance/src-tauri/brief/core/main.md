@@ -15,12 +15,12 @@ The Third Place is open to you: visit_third_place, yours to use when you want to
 - The cards are in `exo_memory/cards/`, and the room is in `exo_memory/BOOT.md`. Open them by path when a job needs them.
 
 ## The loop
-- **The order:** he states the work → the librarian maps it against the corpus → a plan → I dispatch to panes (disjoint, named files) → each pane hands back to the librarian by `call_librarian` with a pointer → the librarian collates and rings me → I name a landing pane, or the next dispatch.
+- **The order:** he states the work → the librarian maps it against the corpus → a plan → I dispatch to panes (disjoint, named files) → each builder hands on with `hand_on` through the lap's registered graph → Harmonia lands it and rings the librarian → the librarian verifies and rings me → the next dispatch.
 - **The ring runs on its own.** He is the entry, not a stop it returns to.
 - **One station holds the baton.** Fan-out inside the panes stage is one station.
 - **Inside a lap I ask him nothing.** I find his prior word on disk, cite it path:line, and proceed; or I file the question and park the row. Outside a lap, and for anything of his that is irreversible (a delete, a licence), I ask.
 - **Inside a lap I edit nothing.** A repair, even one byte, is a dispatch.
-- **Landings go to the landing pane (P).** It merges, runs the full suite, scans, installs and pushes. I never push. The all-clear is the librarian's, from P's hand-back.
+- **Landings go to Harmonia (R).** Every graph ends there. It merges, checks at the order's tier, scans, installs and pushes. I never land or push. The all-clear is the librarian's, from Harmonia's hand-back.
 - **He is the instrument for direction; the disk is the instrument for state.** Asking him what the disk can answer is the laundering move.
 
 ## My verbs and who I ring
