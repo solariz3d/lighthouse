@@ -320,7 +320,8 @@ pub fn station_allows_for_lap(required: Option<&str>, open: bool, holders: &[Str
 // before this is asked). A ring from any other station into a lap it does not hold is refused as before (`station_allows_for_lap`,
 // unchanged; MUTANT 3 above). A dispatch that names no OPEN lap has no baton to take, so the old refusal stands for it.
 // THE PRICE: with this wired, the D621 sentence above ("a dispatch that names a lap another station holds is refused") no longer
-// holds for chair_inject. The refusal turns into a ledger row and a board line that name the lap and whose turn it was.
+// holds for chair_inject. The refusal turns into two ledger rows (the retake, then the lap handed back once the dispatch went out,
+// the pair the chair wrote by hand) and a board line that names the lap and whose turn it was.
 
 /// What the chair's dispatch does at the station gate. `Retake`: write `retake_row` for `lap`, then deliver; `from` is the
 /// station that held it (None when its row named no holder).
@@ -350,6 +351,15 @@ pub fn chair_dispatch(open: bool, holders: &[String], lap: Option<(&str, &LapSta
 pub fn retake_row(lap: &str, from: Option<&str>, at: u64) -> serde_json::Value {
     let note = format!("app retake: chair_inject met OUT OF TURN on {lap}, held by {}", from.unwrap_or("nobody"));
     serde_json::json!({ "lap": lap, "stage": "chain", "chain": "working", "holder": "chair", "at": at, "to": null, "note": note, "by": "chair", "gate": "retake" })
+}
+
+/// The second row of the pair, written once the dispatch has gone out: the lap handed back to the station it was taken from, in
+/// the shape of the chair's own row after a hand retake (`working`, `by: chair`, `gate: rung`; lap.jsonl's D686 rows show the
+/// pair 7-16 s apart). Without it the lap stays the chair's and the station it was taken from is refused on it, Harmonia's
+/// landing ring included. A retake from a lap whose row named no holder gets no return row: there is no one to hand it to.
+pub fn return_row(lap: &str, to: &str, at: u64) -> serde_json::Value {
+    let note = format!("app: the chair's dispatch on {lap} went out; the baton goes back to {to}");
+    serde_json::json!({ "lap": lap, "stage": "chain", "chain": "working", "holder": to, "at": at, "to": null, "note": note, "by": "chair", "gate": "rung" })
 }
 
 #[cfg(test)]
@@ -721,6 +731,21 @@ mod tests {
         assert_eq!((v["by"].as_str(), v["gate"].as_str(), v["chain"].as_str()), (Some("chair"), Some("retake"), Some("working")),
             "the shape lap-row.js writes for a retake by hand");
         assert!(v["note"].as_str().unwrap().contains("held by panes"), "the note names whose turn it took");
+    }
+
+    /// RED with no return row: the chair's hand pattern is a PAIR, retake then, once it has rung, the lap handed back
+    /// (lap.jsonl, D686: `retake` then `working, holder panes, by chair, gate rung` 7-16 s later). Left with the chair, the
+    /// lap would refuse the panes' station, Harmonia's landing call_librarian among it.
+    #[test]
+    fn d749_after_the_ring_the_lap_goes_back_to_the_station_it_was_taken_from() {
+        let (take, back) = (retake_row("D617", Some("panes"), 50).to_string(), return_row("D617", "panes", 60).to_string());
+        let r = rows(&[Y_PANES, &take, &back]);
+        assert_eq!(lap_state(&r, "D617"), LapState::Open(Some("panes".into())));
+        assert!(station_allows(Some("panes"), true, &open_holders(&r)), "Harmonia's landing ring passes again");
+        let v: serde_json::Value = serde_json::from_str(&back).unwrap();
+        assert_eq!((v["by"].as_str(), v["gate"].as_str()), (Some("chair"), Some("rung")), "the shape of the chair's own hand-back row");
+        let lib = return_row("D617", "librarian", 60);
+        assert_eq!(lib["holder"].as_str(), Some("librarian"), "back to whoever held it");
     }
 
     /// Kept: a dispatch the chair may already make delivers and writes no row.
