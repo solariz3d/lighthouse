@@ -446,3 +446,66 @@ test('GUARD D737 owed: with no held branch row there is no fold line', () => {
   assert.ok(!lines.some((l) => l.folded || /ruled held/.test(l.text)), JSON.stringify(lines));
   assert.ok(find(lines, 'owed', 'OWED', 'branch compact-panel-states'), JSON.stringify(lines));
 });
+
+// Check 8, worktrees: work left in a git worktree (often under the scratch folder) is owed to the push like a branch is. Read only.
+function worktreeOf(work, name, branch) {
+  const wt = path.join(path.dirname(work), name);
+  sh(work, ['worktree', 'add', '-q', '-b', branch, wt, 'main']);
+  return wt;
+}
+
+test('a worktree with a changed tracked file reads OWED, and the check changes nothing in it', () => {
+  const work = room();
+  const wt = worktreeOf(work, 'wt-dirty', 'x-dirty');
+  write(wt, 'README.md', 'room, edited and never committed\n');
+  const lines = hc.checkWorktrees([work]);
+  const owed = find(lines, 'worktrees', 'OWED', 'wt-dirty');
+  assert.ok(owed, JSON.stringify(lines));
+  assert.match(owed.text, /1 tracked file/, owed.text);
+  assert.strictEqual(fs.readFileSync(path.join(wt, 'README.md'), 'utf8'), 'room, edited and never committed\n', 'the edit is still there');
+  assert.ok(sh(work, ['worktree', 'list']).includes('wt-dirty'), 'the worktree is still listed');
+});
+
+test('a worktree whose commit is not on origin reads OWED; a clean one on origin, or with only untracked files, does not', () => {
+  const work = room();
+  const ahead = worktreeOf(work, 'wt-ahead', 'x-ahead');
+  write(ahead, 'b.txt', 'b\n');
+  commit(ahead, 'kept only in a worktree', T0 + 60e3);
+  worktreeOf(work, 'wt-clean', 'x-clean');
+  const loose = worktreeOf(work, 'wt-loose', 'x-loose');
+  write(loose, 'scratch-only.log', 'untracked\n');
+  const lines = hc.checkWorktrees([work]);
+  assert.ok(find(lines, 'worktrees', 'OWED', 'wt-ahead'), JSON.stringify(lines));
+  assert.match(find(lines, 'worktrees', 'OWED', 'wt-ahead').text, /not on origin/);
+  assert.ok(!lines.some((l) => l.state !== 'OK' && /wt-clean|wt-loose/.test(l.text)), JSON.stringify(lines));
+  assert.ok(find(lines, 'worktrees', 'OK', '3 worktree'), 'the count line names every worktree read: ' + JSON.stringify(lines));
+});
+
+test('past the cap, owing worktrees fold into one OWED count line that carries each path', () => {
+  const work = room();
+  for (const n of ['wt-a', 'wt-b', 'wt-c']) { const wt = worktreeOf(work, n, 'x-' + n); write(wt, 'README.md', n + '\n'); }
+  const lines = hc.checkWorktrees([work], { cap: 1 });
+  assert.strictEqual(lines.filter((l) => l.state === 'OWED' && !l.folded).length, 1, JSON.stringify(lines));
+  const fold = lines.find((l) => l.folded);
+  assert.ok(fold && fold.state === 'OWED', JSON.stringify(lines));
+  assert.strictEqual(fold.folded, 2);
+  assert.strictEqual(fold.items.length, 2, 'the folded paths ride in the line, for --json');
+});
+
+test('a repo with no origin remote reads OWED as not read, never as all clear', () => {
+  const dir = mkdtemp('handoff-check-');
+  const lone = path.join(dir, 'lone');
+  fs.mkdirSync(lone); sh(lone, ['init', '-q', '-b', 'main']); write(lone, 'a.txt', 'a\n'); commit(lone, 'first', T0);
+  const lines = hc.checkWorktrees([lone]);
+  assert.ok(find(lines, 'worktrees', 'OWED', 'no origin'), JSON.stringify(lines));
+});
+
+test('the repos a scratch folder holds worktrees of are found from each worktree\'s .git file', () => {
+  const work = room();
+  const scratch = mkdtemp('handoff-check-scratch-');
+  sh(work, ['worktree', 'add', '-q', '-b', 'x-s', path.join(scratch, 'wt-s'), 'main']);
+  fs.mkdirSync(path.join(scratch, 'not-a-worktree'));
+  const repos = hc.reposOfScratch(scratch);
+  assert.deepStrictEqual(repos.map((r) => path.resolve(r).toLowerCase()), [path.resolve(work).toLowerCase()]);
+  assert.deepStrictEqual(hc.reposOfScratch(path.join(scratch, 'absent')), [], 'a scratch folder that is not there gives no repos');
+});

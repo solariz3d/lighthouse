@@ -42,11 +42,13 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Relaunch is his window: it makes the red route, the verdict gate and the work visit live. Until then a red rings MAIN.
 - D733 stays open, parked at his order (map_recall_lighthouse_2026-12-18-D.md:10); its STALE line in check 7 is true.
 - Ledger: register_graph root delivery is not counted, so `dispatched` is refused after registration; post a board row instead.
+- A widening given on the board re-registers the graph in the same turn: the scope gate reads the graph, not the board (D745).
 - Not built, his calls: gap 6 (where broken work lands; 12-16 rule operates) and gap 7 (the three-pass bound, the librarian's proposal).
 - Held behind the pass loop, his order: recall pass 3 (meaning-based routes, his choice), D733 (5b minus piece 5), the two merges, lap 6's owed checks. E's C:/consonance-scratch/e-d734/replay/ delete is his word.
 - Any packet that makes a model call names the model: the global default became fable on 12-18.
 - Ledger gaps to carry into the pass loop: lap-row refuses `dispatched` on register_graph root delivery (chair_inject only counts); edge gates read no verdict (the gate being repaired).
-- Context: 146k by one lap with a replan. Use room-reader for multi-file reads. His question on resetting per pass is answered by the pass loop itself.
-- 12-19 13:1x relaunch (his): app pid 18244 runs exe 814a342f. Who-are-you: MAIN PASS; Harmonia injected by chair at LIB ask (deviates from falsifier :19-21, a hint; scored as a variant). LAP.md D740 row filed late (f4c1b50cd) — I pushed it myself, against the core; next landing scan covers it.
+- 12-19 13:1x relaunch (his): exe 814a342f; who-are-you MAIN PASS. LAP.md D740 row f4c1b50cd pushed by me, against the core.
 - D741 FILED 14:3x (e94fe8966; exe 435190e9 at the path, unrun). D733 landed/closed (status word must be one of open|parallel|landed|dropped or the lap gate refuses every packet). No ⟳ for D741 (LIB 3ef143a33): one relaunch after D742.
-- D743 FILED (ac752e46b; recall RED 3 runs, branch d743-recall-P 1bf782164). D744 FILED 16:3x (landed 620ca0397, scan ab444709a, LAP.md 9ad46b740; local main 3 ahead, next landing pushes): both falsifiers fired, lane B 0/90, scout NONE 0/30. Recall HOLDS on HIS retriever pick (scan_D744 :25-29): (i) frozen embedding encoder, new dep, package+version named before install (LIB lean, mine too); (ii) claude -p over a curated index. On his answer: LIB maps the pass. Owed at his relaunch: scored Harmonia wake check. MINE: origin/compact-panel-states delete asked 15:1x.
+- D744 FILED (620ca0397). His 22:3x D: "(i) Encoder (Recommended)". My ruling: 0.55 stands (reg 08-30 :135-137). MINE: origin/compact-panel-states delete asked 15:1x.
+
+- D745 00:5x 12-20: six nodes landed 367bf2a91; recall STOPS (REACH 0/3, scan_D745). p-rust red = MY record gap: board widenings never re-registered. Re-registered p-rust alone (graph 30bbbe72, d2e04b9ed; extend refused after a rung pass). Next: P hand_on, Harmonia lands (cargo, exe unrun) = his relaunch gate; then the ceremony-cut measure (scan :50-53).

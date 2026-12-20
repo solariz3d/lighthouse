@@ -741,3 +741,23 @@ test('text after a closed backtick that is not a whole (note) stays with the ite
   const G = require('./sources-gate.js');
   assert.deepStrictEqual(G.parseSources('SOURCES: `git log` and more').items, ['git log and more']);
 });
+
+// D745 (OWED: a read through node -e "require('./x')" after a cd counted as no read). A ring's full-path item matches the file named relative to
+// the directory a cd in the SAME command left the shell in, in a segment that opens something; the reply slot has matched this since L316.
+test('a full-path item matches node -e require of the file by its path relative to a cd in the same command', () => {
+  const item = 'C:\\Consonance\\data\\panes.json';
+  const ran = (command) => [{ name: 'Bash', input: { command }, result: '' }];
+  assert.strictEqual(G.itemMatches(item, ran(`cd /c/Consonance/data && node -e "const p=require('./panes.json');console.log(Object.keys(p))"`), '', 'strict'), 'cd-relative');
+  assert.strictEqual(G.itemMatches(item, ran('Set-Location C:\\Consonance\\data; node -e "require(\'./panes.json\')"'), '', 'strict'), 'cd-relative');
+  assert.strictEqual(G.decide(`ring\nSOURCES: ${item}`, ran(`cd /c/Consonance/data && node -e "require('./panes.json')"`), '').decision, 'allow');
+});
+
+test('GUARD: the cd-relative match needs the cd in the same command, a file of that exact name, and a segment that opens it', () => {
+  const item = 'C:\\Consonance\\data\\panes.json';
+  const ran = (command) => [{ name: 'Bash', input: { command }, result: '' }];
+  assert.strictEqual(G.itemMatches(item, ran(`node -e "require('./panes.json')"`), '', 'strict'), null, 'no cd: the directory is not known');
+  assert.strictEqual(G.itemMatches(item, ran(`cd /c/Consonance/other && node -e "require('./panes.json')"`), '', 'strict'), null, 'another directory');
+  assert.strictEqual(G.itemMatches(item, ran(`cd /c/Consonance/data && node -e "require('./panes.json.bak')"`), '', 'strict'), null, 'another file');
+  assert.strictEqual(G.itemMatches(item, ran('cd /c/Consonance/data && echo ./panes.json'), '', 'strict'), null, 'an echo opens nothing');
+  assert.strictEqual(G.itemMatches(item, ran('cd /c/Consonance/data && ls panes.json'), '', 'strict'), null, 'a listing opens nothing');
+});

@@ -1,20 +1,21 @@
-# E's carry (written 2026-12-19, after D744 lane-reach REACH 0/90 and scout-none)
+# E's carry (written 2026-12-20, D745 encoder-probe GREEN, REACH 0/3)
 
 ## Owed to me next
-- Nothing named. If recall comes back to me, the runners are in scratch: lane-B sampling `e-d744-lane-reach-ev/run744.js` + `mkdiag744.js` + `lanes744.js`; scout alone `e-d744-scout-none-ev/run-scout.js` (recall-scout.js = pinned hook + one export line; `RECALL_CLAUDE` -> `tee-claude.js` keeps the raw answer).
-- Cut worktrees are REMOVED. Rebuild as in D743's rerun hand-back (worktree add --no-checkout --detach; MSYS_NO_PATHCONV=1 sparse-checkout set --no-cone '/exo_memory/**/*.md'; checkout; .md count = ls-tree). Cuts: P1 445a233e9, P2 29d87ab14, P3 f7e2e63c3, P4 0a3cb3319, Q1/Q2 3320df6d5, Q3 445a233e9, Q4 8d99bc04d.
-- Worktrees `e-d744-lane-reach` and `e-d744-scout-none` hold my two hand-backs until Harmonia lands; remove after.
+- Nothing named. If C's probe-review raises a line, it is mine to answer. A's host-design reads my lines 4 and 7.
+- The install, model and index stay at `C:/consonance-scratch/e-d745-gte/` (node_modules 381 MB, models 141 MB, idx 660 MB) until his word on cleanup. Run anything there as `node --require ./block-net.cjs <script>` from that folder.
+- My worktree `C:/consonance-scratch/e-d745-encoder-probe` (branch `d745-encoder-probe-E`) is removed after Harmonia lands it.
 
-## What D744 found
-- Lane B never reaches the missing sources: 0 of 90 samples hold a target span (P2-P4, N=30); P3/P4 files never appear; lane B differs every sample (90/90).
-- The scout CAN say NONE (planted 18/20, one bare go-ahead of his 10/10) but says it 0/41 on the exam's quiet set and 21/140 on his plain go-aheads; never on a go-ahead that names its object.
-- His typed transcript (D734's source, librarian 0c0c0c0b...115b.jsonl) is no longer on disk; his words survive as verbatim quotes in exo_memory/librarian/*.md. messages.json and goaheads.json live in scratch only.
+## What D745 says
+- gte, under the hook's 4-line window at k 3 and 0.55: positives 0/4. Targets rank 179-2,003 raw at cosine 0.47-0.53. Quiet silent: Q 0/3, G 1/14.
+- Cold load is under 1 s (median 842 ms), so per-message cost is not the block. A 4-line unit is short for this encoder. Trying another unit on this exam would be tuning on a seen exam, so it needs a fresh split.
+- The lexical lane B (D744) and gte (D745) both give 0 on P2-P4. Recall stops at the map's falsifier 2 unless he opens a new split.
 
 ## Traps that caught me
-- The PreToolUse hook refuses a command naming a registered graph file: build the name by concatenation.
-- A `find` over Z: or any big tree needs low I/O priority; I ran one bare for 2 min in D744.
-- Printing D734's rules.md or score.js shows target paths: grep around them.
-- Git Bash rewrites /exo_memory/... in sparse-checkout args: MSYS_NO_PATHCONV=1. cargo not on PATH; no python.
+- gte's hub `config.json` changed on 2026-11-21. The 09-15 file is at revision a829fd0e (1,348 B, 238854…), and the loader checks only the onnx. Take a revision id from the API's own `id`, never from memory.
+- `Math.max(...arr)` over 200k values overflows the stack.
+- `package.json` with "type": "module" in the scratch folder makes `.js` files ESM. Use `.cjs`.
+- heavy-run caps a run to 8 of 16 CPUs. Unheld, the probe ran 42 windows/s; held, the build did 200,967 windows in 72 min (about 47/s, short windows first).
+- From D744: the repo's PreToolUse hook refuses a command whose text names a registered graph file. MSYS_NO_PATHCONV=1 for sparse-checkout args.
 
 ## Open, not mine
-- recall (P / his yes): a different retriever for lane B; a different quiet judge (the scout's NONE gates nothing on Q1-Q3). P's cut-prefix refusal stands on REACH 0.
+- The hook (prove it) waits on the scan. The threshold change needs a new registration on a fresh split. scan_D743 item 5 and the worktree cleanup wait for his word.

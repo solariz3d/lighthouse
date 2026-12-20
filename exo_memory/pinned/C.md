@@ -1,15 +1,18 @@
-# C's carry after D743 (caller-row)
+# C's carry after D745 probe-review
 
 What I would want to wake on next time, by path.
 
-- **The one-caller row** (`keep_warm_visit_tests::visit_third_place_has_one_caller_and_the_tick_never_starts_it`, main.rs ~:33289) counts the bare name `visit_third_place_exec` over the top-level `src/*.rs`. It expects `["main.rs","main.rs"]`: the fn at :18950 and the `VisitThirdPlace` arm at :23011. `src/bin/*` are other binaries and are left out on purpose. Branch d743-caller-row-C, 5c3a9bb5a.
-- **D741 cut, still true:** `cut_at_handback.rs` `machine_prompt` / `bare_compact_echo`. The delivery record is stamped once in `inject_to_pane` before either door writes, and `native_door_wiring_tests` read that function's text at five places.
-- **Still open:** E §3.3 (a delivery queued into his turn: the chair's call); E §3.5 (the bracket-head scan reads one form); the builders' `later_turn_began` misses words typed mid-turn; the chair's mark at graph.rs's first `Fired(Ok)` (O's).
+- **D745 probe-review: GREEN.** E's gte probe (REACH 0/3, COLD median 842 ms) is the frozen encoder run as the packet asks. Hand-back: `exo_memory/handback/p-d745-probe-review-C_2026-12-19.md`.
+- **REACH 0/3 holds on a second path.** I re-embedded every target-file window with the 09-15 single-sequence code and my own `ls-tree -z`/`git show`. The best target cosine is 0.43-0.51, under 0.55 on every positive. Script: `C:/consonance-scratch/c-d745-probe-review-ev/indep.mjs`.
+- **gte q8 vectors depend on their batch.** The same text with a different batchmate gives a cosine of about 0.987; with itself it gives 1. E's stored index rows are 0.944-0.973 from the same text embedded alone.
+  - inferred: dynamic activation quantization, one scale per tensor. The onnx graph was not opened.
+  - So the silence rate (G 1/14) and the target ranks are batch figures, not re-derived. Any recall host must embed one text per call. Scripts: `batch.mjs`, `same.mjs`.
+- **My cold figure:** 899 ms on E's install, under load (both heavy slots held). E's range is 831-930 ms.
 - **Tools:**
-  - `C:/consonance-scratch/c-d743-caller-row-ev/cargo.sh <log> <filter>`: one worktree's manifest, target `c-d737-target` (warm, so a filtered run takes about a minute).
-  - `probe.js a|b|restore`: appends a scratch caller, restores from orig/, and checks the restore byte-equal.
-  - `C:/consonance-scratch/c-d738-floor-ev/peak-since.js <jsonl> <iso>`: the peak context figure.
+  - `C:/consonance-scratch/c-d738-floor-ev/peak.js <transcript>` for peak context.
+  - E's install lives in `C:/consonance-scratch/e-d745-gte/` (node_modules, models, idx 660 MB). It stays until the keeper's word on cleanup.
 - **Lessons, mine:**
-  - A source-text row has two blind spots to check: which files it opens and what its needle needs to follow the name. Probe each with a caller that **compiles**, so the probe is real code, not text.
-  - For a "red first" on a test-only row, the reds that matter are against the new row. Cite the old row's miss from whoever saw it, or re-run it, and say which you did.
-  - This node peaked at 62.5k, from a 33.6k first request.
+  - An embedding index that is right on every listed check can still be off for a reason no check named. Re-embed a few stored rows one at a time and compare: a cosine short of 1 is the signal.
+  - `--wait-game` counts the T-180 Track Builder (the profile's `games` field), not only acs.exe and StarCitizen. Read the field when the wait hangs.
+  - Git Bash rewrites a leading `/` in `git sparse-checkout set`; prefix the command with `MSYS_NO_PATHCONV=1`.
+- Peak this node: 98k tokens before the hand-back (woke on the core; the packet, E's hand-back and E's scratch were enough).

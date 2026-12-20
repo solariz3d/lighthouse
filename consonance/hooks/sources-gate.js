@@ -288,6 +288,89 @@ function lightMatch(item, calls) {
   return null;
 }
 
+// ------------------------------------------------------------------ L316's class 1, for rings too (D745)
+// A full-path item matches the file a command names relative to the directory a cd in the SAME command left the shell in. The reply slot
+// has had it since L316; rings had not (OWED: a node -e "require('./x')" after a cd counted as no read). A TWIN of reply-slot.js's
+// splitTop / cdTarget / cdRelativeMatch, copied with G. dropped: reply-slot.mutants.js anchors on that file's copy, so it stays. Change both.
+const CD_WORDS = /^(?:cd|set-location|pushd|sl|chdir)$/;
+/**
+ * A command cut into its sub-commands at ; && || and line ends (and, with `pipes`, at a single | as well). Never inside quotes, never at an escaped \; and never in a
+ * comment, which is dropped; the body of a heredoc is data, not commands, and is dropped up to its terminator line. Each piece is trimmed; empty pieces are dropped.
+ */
+function splitTop(command, pipes = false) {
+  const s = String(command == null ? '' : command), out = [], docs = [];
+  let cur = '', q = '';
+  const cut = () => { const t = cur.trim(); if (t) out.push(t); cur = ''; };
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (q) { cur += ch; if (ch === '\\' && q === '"' && i + 1 < s.length) cur += s[++i]; else if (ch === q) q = ''; continue; }
+    if (ch === '\\' && s[i + 1] === '\n') { cur += ' '; i++; continue; }   // a continued line is one command
+    if (ch === '\\' && i + 1 < s.length) { cur += ch + s[++i]; continue; }
+    if (ch === "'" || ch === '"') { q = ch; cur += ch; continue; }
+    if (ch === '#' && /(^|\s)$/.test(cur)) { while (i + 1 < s.length && s[i + 1] !== '\n') i++; continue; }
+    if (ch === '<' && s[i + 1] === '<' && s[i + 2] === '<') { cur += '<<<'; i += 2; continue; }   // a here-string opens no body
+    if (ch === '<' && s[i + 1] === '<') {
+      const m = s.slice(i).match(/^<<(-?)\s*(['"]?)([A-Za-z_][\w-]*)\2/);
+      if (m) { docs.push({ word: m[3], tabs: m[1] === '-' }); cur += m[0]; i += m[0].length - 1; continue; }
+    }
+    if (ch === '\n' || ch === '\r') {
+      cut();
+      if (ch === '\r' && s[i + 1] === '\n') i++;
+      while (docs.length) {   // each heredoc opened on this line: skip its body, up to and including its terminator line
+        const d = docs.shift();
+        for (;;) {
+          if (i + 1 >= s.length) { i = s.length; break; }
+          let nl = s.indexOf('\n', i + 1); if (nl < 0) nl = s.length;
+          const line = s.slice(i + 1, nl).replace(/\r$/, '');
+          i = nl;
+          if ((d.tabs ? line.replace(/^\t+/, '') : line) === d.word) break;
+        }
+      }
+      continue;
+    }
+    if (ch === ';') { cut(); continue; }
+    if (ch === '&' && s[i + 1] === '&') { cut(); i++; continue; }
+    if (ch === '|') { if (s[i + 1] === '|') { cut(); i++; continue; } if (pipes) { cut(); continue; } }
+    cur += ch;
+  }
+  cut();
+  return out;
+}
+/** Where a cd sub-command leaves the shell: an absolute directory, one under `base` (. and .. resolved), or null when it cannot be known (no directory, -, ~, a variable, relative with no base). */
+function cdTarget(sub, base) {
+  const args = (sub.match(/"[^"]*"|'[^']*'|\S+/g) || []).slice(1).filter((t) => !(/^-./.test(t)) && !/^\d*[<>]/.test(t));   // flags (-Path) and redirections (2>/dev/null) are not the directory
+  const raw = args[0];
+  if (!raw || raw === '-') return null;
+  const dir = norm(raw.replace(/^(["'])([\s\S]*)\1$/, '$2'));
+  if (!dir || dir === '~' || /[$`%]/.test(dir)) return null;
+  if (/^[a-z]:(\/|$)/.test(dir) || dir.startsWith('/')) return dir.replace(/\/+$/, '');
+  if (!base) return null;
+  const parts = base.split('/');
+  for (const p of dir.split('/')) { if (p === '..') { if (parts.length > 1) parts.pop(); } else if (p && p !== '.') parts.push(p); }
+  return parts.join('/');
+}
+const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const shellCalls = (calls) => calls.filter((c) => (c.name === 'Bash' || c.name === 'PowerShell') && c.input && typeof c.input.command === 'string');
+/**
+ * Class 1. A FULL-path item (C:\...) matches a sub-command that names the file by its path relative to the directory a cd in the SAME command left the shell in. The
+ * name must stand as a word of its own (so sub/x.log and x.log.bak are other files), in a segment that opens something (never an echo, ls or stat: the gate's NON_OPENING).
+ */
+function cdRelativeMatch(item, calls) {
+  const itemN = norm(item);
+  if (!/^[a-z]:\//.test(itemN)) return null;   // a relative item is the sources gate's, by its tails
+  for (const c of shellCalls(calls)) {
+    let base = null;
+    for (const sub of splitTop(c.input.command)) {
+      const lead = leadingWord(sub);
+      if (CD_WORDS.test(lead)) { base = cdTarget(sub, base); continue; }
+      if (lead === 'popd') { base = null; continue; }
+      if (!base || !itemN.startsWith(base + '/')) continue;
+      const re = new RegExp('(?:^|[\\s"\'=<>(])(?:\\./)?' + escRe(itemN.slice(base.length + 1)) + '(?=$|[\\s"\'<>|;&)])');
+      for (const seg of splitTop(sub, true)) if (!NON_OPENING.has(leadingWord(seg)) && re.test(norm(seg))) return 'cd-relative';
+    }
+  }
+  return null;
+}
 /** Does this item match a completed call of the turn? Returns the kind of match, or null. `mode` "light" adds lightMatch after the strict match. */
 function itemMatches(item, calls, cwd, mode = 'strict') {
   const strict = itemMatchesStrict(item, calls, cwd);
@@ -321,6 +404,7 @@ function itemMatchesStrict(item, calls, cwd) {
       if (u === itemN || u.replace(/^https?:\/\//, '') === itemN.replace(/^https?:\/\//, '')) return 'webfetch';
     } else if ((c.name === 'Bash' || c.name === 'PowerShell') && inp.command) {
       if (opensInSegment(inp.command, openingOf(itemN))) return c.name.toLowerCase();
+      if (cdRelativeMatch(item, [c])) return 'cd-relative';
     }
   }
   return null;
@@ -411,4 +495,4 @@ function main() {
 
 if (require.main === module) { try { main(); } catch (_) { process.exit(0); } }   // fail OPEN, without exception
 
-module.exports = { DISPATCH_TOOL, redactToken, RING_TOOLS, LEDGER, SECRET_SHAPES, PRINTERS, METADATA, NON_OPENING, isPrompt, isNotificationOnly, parseSources, norm, tails, leadingWord, opensInSegment, turnCalls, itemMatches, lightMatch, gatesModeFrom, gatesMode, decide, readTurnEntries, scrub, GATES_REL, gatesDocFrom, gatesDoc };
+module.exports = { cdRelativeMatch, DISPATCH_TOOL, redactToken, RING_TOOLS, LEDGER, SECRET_SHAPES, PRINTERS, METADATA, NON_OPENING, isPrompt, isNotificationOnly, parseSources, norm, tails, leadingWord, opensInSegment, turnCalls, itemMatches, lightMatch, gatesModeFrom, gatesMode, decide, readTurnEntries, scrub, GATES_REL, gatesDocFrom, gatesDoc };

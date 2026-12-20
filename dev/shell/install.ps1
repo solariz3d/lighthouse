@@ -666,7 +666,9 @@ foreach ($f in $syncFiles) {
       Write-Host ("installed {0}" -f $f.To) -ForegroundColor Green
       $absent++
     }
-  } elseif ($f.Hold) {
+  } elseif ($f.Hold -is [bool] -and $f.Hold) {
+    # D745: the boolean `Hold = $true` only. A dated hold's ruling is a STRING, and a non-empty string is truthy, so on a machine its
+    # HoldOn leaves out (L, for dispatch-gate.js's `HoldOn = @('D')`) this branch read it as a two-way conflict and never installed it.
     # Differs, and declared unresolvable by this script. Say so loudly every run, in both modes,
     # and change nothing. A conflict that stops being mentioned is a conflict that gets resolved
     # by whoever happens to run the installer next, in whichever direction they happen to run it.

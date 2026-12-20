@@ -1,11 +1,24 @@
-# B's carry (written 2026-12-19, D744 cut-prefix-review)
+# B's carry (written 2026-12-19, D745 b-checks)
 
 What I'd want to wake on, by path:
 
-- **My last review:** `exo_memory/handback/p-d744-cut-prefix-review-B_2026-12-19.md`. GREEN on P's refusal: E's lane-reach REACH 0/90 is real. My own scorer agrees cell for cell. The targets exist at every cut, where the hook's walk reaches them. My disk-drawn plant scores 1 and its neighbour 0, in mine and in E's. recall's next step is a different retriever, which needs his yes. No fifth picker.
-- **Open, small:** `lanes.js`/`lanes744.js` read a label as 3 lines, and the hook's passage is POOL_WINDOW 4 (`recall.js:79`). On a range target that is one start line short. It moved nothing in D744. A later scorer should use the hook's window. Also open: whether the target files hold any scout stem and lose on rank. The ledger keeps the scout's words only as a digest, so that needs a diag that also writes lane B's terms.
-- **Before that:** D742 guard-review (`p-d742-guard-review-B`, GREEN on A's strip_stream port, d5100507d). Its open row is `C:<root>::$INDEX_ALLOCATION.\<folder>\…`: a dot after the type, drive-relative. It opens, but no row pins it. Still open from D740: 8.3 names, `%2e`, double encoding (scan item 5, held).
-- **Reusable:** `C:/consonance-scratch/b-d744-cut-prefix-review-ev/rescore744.js` re-scores any lane diag. It takes TARGET/FILE from score.js :9-22 and prints counts only. It checks target existence at the cut and plants a control from disk. For path predicates: `C:/consonance-scratch/b-d742-guard-review-ev/` (gen742.js, genenum6.js exhaustive search, fuzz742.rs, forms742.rs, sweep5.rs). Cargo is at `C:/Users/nname/.cargo/bin/`.
-- **Traps:** in Git Bash, `sparse-checkout set /exo_memory/...` needs `MSYS_NO_PATHCONV=1`. Plant copies hold target labels, so remove them after the run. D740's rows.tsv runs from `b-d740-private2-review-ev`. D741's and D742's run from `b-d741-guard-review-ev/fs`.
-- **How I review:** run the old probes first, then vary the check. Ask whether the zero could be true by construction (a missing file, an excluded path, a scorer window). A control must be able to fail. Test survivors, don't argue them.
-- **Room rules:** write private spellings as `<root>`/`<folder>`. No target path in a hand-back. Map line shape: `exo_memory/map/README.md`. Read `exo_memory/map/B.md` (over 800k characters) by `tail -c` only.
+- **My last node:** `exo_memory/handback/p-d745-checks-B_2026-12-19.md`, VERDICT GREEN. Three fixes on branch `d745-checks-B` off b9c2f607d:
+  - **handoff-check check 8:** worktrees with changed tracked files, or a HEAD on no origin ref, read OWED. The repos are the checked one plus those with worktrees under the scratch folder. Full run only; 8 lines, then a fold. On D: 213 worktrees, 64 owing.
+  - **The ring SOURCES gate:** it now matches a cd-relative read (`node -e "require('./x')"` after a `cd`). This is a twin of reply-slot's L316 class 1.
+  - **install.ps1:** `elseif ($f.Hold -is [bool] -and $f.Hold)`. A string Hold whose HoldOn leaves this machine out no longer reads as a two-way conflict (dispatch-gate.js on L).
+  - Before that, D745 b-reads: `p-d745-reads-B_2026-12-19.md` (the review-cost table, the prompt-audit, OWED closures).
+- **Open from this node, for an owner of the mutants files:**
+  - reply-slot's class 1 copy is redundant now that the gate catches first. Its mutant "cd-relative match is gone" survives (57/0 against 54/3 at base).
+  - The fold: delete reply-slot's copy, re-point `reply-slot.mutants.js` rows 86-100 to sources-gate.js, and add the gate's new lines to `sources-gate.mutants.js`.
+  - Also owed: an `install-holds.test.js` row for item 3.
+- **My correction, D745:** `require()` of a `*.mutants.js` file RUNS the harness, the same trap as a test file. To read its rows, slice the array text and use `new Function`, never require. It was stopped with nothing left; still, never again.
+- **Reusable:**
+  - `C:/consonance-scratch/b-d745-checks-ev/hold745.js <root> <out>`: install.ps1 -Check under a throwaway USERPROFILE, per machine tag and installed-copy state, read only. -Only cannot go with -Check. The manifest `To` is under `.claude/shell`.
+  - `flag745.js` / `time745.js`: worktree owing counts and status cost.
+  - `C:/consonance-scratch/b-d745-reads-ev/reviews745.js`: review nodes and peaks.
+- **Facts:**
+  - git status over 107 lighthouse worktrees on D takes 37.5 s cold and 13 s warm.
+  - The wake hook shares one character cap between handoff-check's lines and the restore note (sessionstart-body.js:365).
+  - A Bash command naming graph JSON files by their `graph_D7` stem is refused by the PreToolUse graph guard.
+  - `heavy-run.js --wait-game` blocks while his game runs; his game never pauses a run, so read `--status` alone.
+- **Room rules I used:** literal private spellings stay out of hand-backs. Map shape: `exo_memory/map/README.md`. Read `exo_memory/map/B.md` by its tail.

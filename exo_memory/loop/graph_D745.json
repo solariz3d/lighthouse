@@ -1,0 +1,45 @@
+{
+ "lap": "D745",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "b9c2f607da0a5d865264b9e94d83a22dce6d5570"
+ },
+ "nodes": [
+  {
+   "id": "p-rust",
+   "pane": "P",
+   "packet": "exo_memory/loop/packet_d745_prust_land_2026-12-20.md",
+   "handback": "exo_memory/handback/p-d745-rust-P_2026-12-19.md",
+   "allow": [
+    "consonance/src-tauri/src/main.rs",
+    "consonance/src-tauri/src/retire.rs",
+    "consonance/src-tauri/src/native_door.rs",
+    "consonance/src-tauri/src/MAP.md",
+    "consonance/tools/chain-status.js",
+    "consonance/tools/chain-status.test.js",
+    "consonance/tools/lap-row.js",
+    "consonance/tools/lap-row.test.js",
+    "consonance/tools/tier-time.js",
+    "consonance/tools/tier-time.test.js",
+    "consonance/tools/baton-wake.js",
+    "consonance/tools/baton-wake.test.js",
+    "consonance/ui/chain-indicator.js",
+    "consonance/ui/chain-indicator.test.js"
+   ],
+   "tests": [
+    "consonance/tools/chain-status.test.js",
+    "consonance/tools/lap-row.test.js",
+    "consonance/tools/tier-time.test.js",
+    "consonance/tools/baton-wake.test.js",
+    "consonance/ui/chain-indicator.test.js"
+   ]
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "map",
+  "scope"
+ ]
+}
