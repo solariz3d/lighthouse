@@ -93,13 +93,16 @@ test('D292 label: the headline says what it counts, N turn ends from M distinct 
   assert.doesNotMatch(E.buildDigest('2026-10-10', rows), /^## \d+ sessions?$/m, 'the old headline, which counted turn ends as sessions');
 });
 
-test('D292 light mode reads the new headline and says it back; the old headline is still read', () => {
+// The ceremony cut (item 3) took the digest block out of the wake: no reply or tool call read it. This row pinned the light form of
+// that block; it now pins its absence, and that the day is still caught up on disk for whatever reads the files.
+test('D292 light mode: the wake injects no digest block, and the missing day is still caught up on disk', () => {
   const s = shell({ clock: '2026-10-11T16:00:00Z', rows: [stop('2026-10-10T15:00:00Z', 'a'), stop('2026-10-10T16:00:00Z', 'b'), stop('2026-10-10T17:00:00Z', 'b')],
     digests: { '2026-10-09': { text: '# 2026-10-09 Digest\n\n## 5 sessions\n\n### C:\\w\n- 01:00:00 UTC\n', mtime: '2026-10-10T07:00:00Z' } } });
   fs.writeFileSync(path.join(s.home, '.consonance.json'), JSON.stringify({ ambient_lat: '12.3456', ambient_lon: '-65.4321', ambient_tz: 'America/Regina', gates_mode: 'light' }));
   const ctx = JSON.parse(start(s)).hookSpecificOutput.additionalContext;
-  assert.match(ctx, /### 2026-10-10\n3 turn ends from 2 sessions\n/, 'the caught-up day, in light, with its honest count');
-  assert.match(ctx, /### 2026-10-09\n5 sessions\n/, 'an old-format day is still read (said back as it was written)');
+  assert.match(digest(s, '2026-10-10'), /^## 3 turn ends from 2 sessions$/m, 'control: the wake ran its catch-up, so the day is on disk to be injected');
+  assert.doesNotMatch(ctx, /Recent session digests/, 'the digest block is back in the wake');
+  assert.doesNotMatch(ctx, /turn ends from|### 2026-10-(09|10)/, 'a digest day reached the wake under another heading');
 });
 
 test('D292 cost: a wake with every day in place reads no event log; the catch-up never throws', () => {

@@ -183,7 +183,9 @@ full suite plus TAP, installs, scans and pushes, and hands back like any pane.
     (`retire.rs` `FRESH_LINE`), once Ready with nothing waiting, the app not leaving, and for the 150k line no background task;
   - Harmonia, after each landing ring and at each lap close, once Ready.
   What carries: the intake, the seat's map, the librarian's notes and [restore], and the chair's carry
-  (`exo_memory/pinned/main.md`, served at the start whole up to 12,000 B), so the chair keeps its carry current before each turn ends.
+  (`exo_memory/pinned/main.md`, served at the start whole up to 12,000 B). The chair writes its carry at each lap close and
+  before going fresh (as its context nears the 150k line), not after every landing. Why (D749, the ceremony cut): 25 of 39
+  versions of the carry, 178 KB, were overwritten before any wake loaded them (`exo_memory/handback/p-d748-records-C_2026-12-20.md`).
   Why: on 2026-12-15 the chair, the librarian and Harmonia rode to about 215k, while builders, fresh at each hand-back, stayed
   under 160k at about half the cost (`exo_memory/librarian/2026-12-15.laptop.md`, "03:5x"). 150k leaves about 90k of work over a
   fresh start near 60k, and the line is the seat's to set, since it is its own window (same note, "04:07").
@@ -273,7 +275,7 @@ his process list or his disk is ours to clean, and he should never be the one to
 9. Every "where" as a map anchor. Each place a packet points at (a file, a module, a function) is an anchor in that
    repository's code map (`consonance/src-tauri/src/MAP.md`, or the `MAP.md` at another repository's root) or a path the librarian supplied, never the
    chair's memory; and a packet for a repository names its checkout by path and its base sha beside it, as a line
-   `BASE: <checkout path> <base sha>`, which the pane carries back above SOURCES on its ring for the map gate (`mcp.rs`
+   `BASE: <checkout path> <base sha>`, which the pane carries back at the end of its hand-back, above NEXT, for the map gate (`mcp.rs`
    `map_gate`, D586; `consonance/GATES.md` section 7).
    Why: the orchestrator's view is as small as any agent's (the outside reader's point 4,
    `exo_memory/loop/plan_consonance_learns_from_the_reader_2026-10-30.md` Part 2), and figures briefed from memory were wrong

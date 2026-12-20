@@ -213,9 +213,9 @@ seat's in-flight file. Checkable from git history.*
   Why (D734, the gate gap of D733 piece 5): no gate could see a HOLD, so an edge went green on a hand-back that held, and
   two RED hand-backs passed green. Why the copies (D735): P's review made a stale GREEN copy in the room pass a HOLD that
   was handed on from a worktree.
-- `hand_on` carries only the path, so the three lines below end the hand-back file itself; the graph's `map` and `scope`
-  gates read its `BASE:` line there (`graph_gates.rs`).
-- When the lap changed a repository, carry one line per repository above the `SOURCES:` line,
+- `hand_on` carries only the path, so the BASE and NEXT lines below end the hand-back file itself; the graph's `map` and
+  `scope` gates read its `BASE:` line there (`graph_gates.rs`).
+- When the lap changed a repository, carry one line per repository above the `NEXT:` line,
   `BASE: <checkout path> <base sha>`: the checkout you worked in and the commit your packet names as the base (a sha, never a
   branch name). A lap that changed no repository carries none. In a graph lap the graph's `base` lists every repository a
   node may change (its hand-back commit's repository too), so each BASE line has a matching base: every BASE line must name
@@ -223,10 +223,13 @@ seat's in-flight file. Checkable from git history.*
   the builder never drops a line to pass. Why (D730): it fails closed, so no repository a node changes goes unchecked.
   Why: the map gate (`mcp.rs` `map_gate`, D586; `consonance/GATES.md` section 7) diffs base..HEAD there and warns or refuses
   when source files were created or deleted with no MAP.md change; a ring without the line is delivered marked "NO map check"
-  and counted, so without it the gate only counts skips. Above SOURCES, so the SOURCES line stays the one just above NEXT; since L307
-  the slot is that one line, and anything written under it is not read.
-- List what you read or ran for this message on a `SOURCES:` line above the last line, or
-  `SOURCES: none (no state claims)`.
+  and counted, so without it the gate only counts skips. In a ring, BASE goes above SOURCES, so the SOURCES line stays the one
+  just above NEXT; since L307 the slot is that one line, and anything written under it is not read.
+- A hand-back FILE carries no `SOURCES:` line. Why (D749, the ceremony cut): 77 trailers, 739 B each, and no gate parsed
+  one, no file cited one, no tool call opened one (`exo_memory/handback/p-d748-records-C_2026-12-20.md`, "SOURCES in
+  hand-backs"); `sources-gate.js` reads rings, not `hand_on`.
+- A RING (a message sent by a ring verb; the verbs are in the control plane's list) lists what you read or ran for this
+  message on a `SOURCES:` line above the last line, or `SOURCES: none (no state claims)`.
   Why: it lets the reader open what you opened. `consonance/hooks/sources-gate.js` reads it, by `gates_mode`: under strict
   it refuses the ring when an item matches no call completed this turn (fix the line and re-send, nothing is lost); under
   light it writes a warn row to its ledger and prints nothing, so getting the line right is yours alone.

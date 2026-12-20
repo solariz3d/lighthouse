@@ -103,7 +103,7 @@ test('row 2: it keeps the time: the ambient block, the pulse date line (with the
 test('row 3: every other cwd gets what it got before: the build\'s text is there (controls) and the strings are exactly the old ones under a fixed clock', () => {
   for (const k of ['main', 'librarian', 'pane']) {
     const s = ctx(H.sessionStart(k)), p = ctx(H.prompt(k));
-    assert.match(s, /## Recent session digests\n### 2026-10-04\n# 2026-10-04 Digest\n\n## 12 sessions\n\n### C:\\Consonance\\instances\\main\n- 01:00:00 UTC\n\n### 2026-10-03\n# 2026-10-03 Digest\n\n## 9 sessions\n/, `${k}: the digests`);
+    assert.doesNotMatch(s, /Recent session digests|# 2026-10-0[34] Digest/, `${k}: no digests for any seat (D749)`);
     assert.equal(p, `[pulse] Mon, 10/05/2026, 11:00 AM\nchain: STUB D999 DISPATCHED · holder panes\n\n## The interval, witnessed\n\nThe last exchange in this room settled Monday, October 5 at 10:40 AM. It is now Monday, October 5 at 11:00 AM — **20 minutes** passed in between.\n`, `${k}: the pulse, byte for byte`);
     assert.equal(ctx(H.state(k)), '[room state at session start, source=compact]\nREPO  HEAD stub1234 dirty 3 files (STATE BLOCK STUB)', `${k}: the state block`);
     assert.equal(ctx(H.ask(k)), 'ASK-999 stub question for the keeper, 3 days old', `${k}: the ask`);
@@ -113,7 +113,7 @@ test('row 3: every other cwd gets what it got before: the build\'s text is there
 
 test('row 4: a cwd that only looks like the seat is not the seat: third-place-x, third-place\\sub, a middle component, and no cwd at all keep everything', () => {
   for (const k of ['tpPrefix', 'tpGlued', 'tpSub', 'tpMid', 'none']) {
-    assert.match(ctx(H.sessionStart(k)), /Recent session digests/, `${k}: digests`); assert.match(ctx(H.prompt(k)), /chain: STUB D999/, `${k}: chain`);
+    assert.doesNotMatch(ctx(H.sessionStart(k)), /Recent session digests/, `${k}: no digests for any seat (D749)`); assert.match(ctx(H.prompt(k)), /chain: STUB D999/, `${k}: chain`);
     assert.match(ctx(H.state(k)), /STATE BLOCK STUB/, `${k}: state`); assert.match(ctx(H.ask(k)), /ASK-999/, `${k}: ask`);
     assert.match(H.compact(k), /Checkpoint STUB/, `${k}: checkpoint`);
   }
@@ -136,7 +136,7 @@ test('row 6: the seat spelled with a "." segment (.../third-place/., .../third-p
 
 test('row 7: nine names that only LOOK like the seat keep everything (third-placement, third_place_old, third_place, third-place.bak, third-place2, "my third-place", x-third-place, third-place/../main, a relative "third-place")', () => {
   for (const k of LOOKALIKE) {
-    assert.match(ctx(H.sessionStart(k)), /Recent session digests/, `${k}: digests`); assert.match(ctx(H.prompt(k)), /chain: STUB D999/, `${k}: chain`);
+    assert.doesNotMatch(ctx(H.sessionStart(k)), /Recent session digests/, `${k}: no digests for any seat (D749)`); assert.match(ctx(H.prompt(k)), /chain: STUB D999/, `${k}: chain`);
     assert.match(ctx(H.state(k)), /STATE BLOCK STUB/, `${k}: state`); assert.match(ctx(H.ask(k)), /ASK-999/, `${k}: ask`); assert.match(H.compact(k), /Checkpoint STUB/, `${k}: checkpoint`);
   }
 });

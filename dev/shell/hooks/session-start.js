@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// SessionStart hook — injects recent digest into session context so a new
-// session opens with awareness of what happened recently, not cold.
+// SessionStart hook — injects the ambient time, L3 notices, what knocked in the dark and the
+// seat's own recent sessions, so a new session opens with awareness, not cold. (The session
+// digests were injected here until D749; nothing a seat did read them.)
 //
 // Output format follows Claude Code hook spec:
 //   { hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: '...' } }
@@ -42,7 +43,6 @@ const // CONSONANCE_SHELL_DIR first. Hardcoded, these six wrote their ledgers in
 // workers do not exist in the data dir, so stamps, ambient and both overseers went silently off
 // (D: 210 L2 + 297 L3 jobs never drained). Pinned by dev/shell/hooks/shell-dir-seam.test.js.
 SHELL_DIR = process.env.CONSONANCE_SHELL_DIR || path.join(os.homedir(), '.claude', 'shell');
-const DIGESTS_DIR = path.join(SHELL_DIR, 'digests');
 const EVENT_LOG = path.join(SHELL_DIR, 'event_log.jsonl');
 const AMBIENT_PATH = path.join(SHELL_DIR, 'lib', 'ambient.js');
 const L3_OVERSEER_LOG = path.join(SHELL_DIR, 'l3_overseer.jsonl');
@@ -94,23 +94,6 @@ function safeParseJSON(s) {
   // native process, the parse fails silently, and meta.cwd blanks. Same fix as
   // userprompt-submit.js, whose comment counts this codebase's fifth bite.
   try { return JSON.parse(s.replace(/^﻿/, '')); } catch (e) { return {}; }
-}
-
-function getRecentDigests(n = 2) {
-  if (!fs.existsSync(DIGESTS_DIR)) return [];
-  try {
-    const files = fs.readdirSync(DIGESTS_DIR)
-      .filter(f => /^\d{4}-\d{2}-\d{2}\.md$/.test(f))
-      .sort()
-      .reverse()
-      .slice(0, n);
-    return files.map(f => ({
-      date: f.replace('.md', ''),
-      content: fs.readFileSync(path.join(DIGESTS_DIR, f), 'utf8').trim()
-    }));
-  } catch (e) {
-    return [];
-  }
 }
 
 // Pull recent non-stable L3 verdicts so the model in the loop can read what
@@ -251,39 +234,6 @@ function getKnocks(since, cwd) {
   return notes;
 }
 
-// D277 part 5 (plan: exo_memory/loop/plan_lighten_the_load_2026-10-09.md): the digests behind ONE switch, `gates_mode` in ~/.consonance.json, the switch of the three paperwork gates.
-// Absent, unreadable, or anything but "light" (trimmed, any case) is "strict": TODAY's output, byte for byte (dev/shell/hooks/session-start-light.test.js pins it by sha256).
-// "light": the digests are what a waking seat has been seen to use. Measured by reading 1,381 session starts of the six committee seats (exo_memory/loop/startdigest_evidence/):
-// not one quoted a digest time or a listed session time back in 1,360 sessions that did anything, and the digest-word hits were other digests (the board's, the pulse's, a sha). So
-// each day keeps its total and, per folder, the session count; the newest day also keeps the last three start times, unless this is a thread that was never dark (resume, compact).
-// gatesModeFrom is the master's text (consonance/hooks/sources-gate.js): keep them the same.
-function gatesModeFrom(raw) {
-  try {
-    const v = (JSON.parse(String(raw == null ? '' : raw).replace(/^\uFEFF/, '')) || {}).gates_mode;
-    return typeof v === 'string' && v.trim().toLowerCase() === 'light' ? 'light' : 'strict';
-  } catch (_) { return 'strict'; }
-}
-function gatesMode() {
-  try { return gatesModeFrom(fs.readFileSync(path.join(process.env.USERPROFILE || os.homedir(), '.consonance.json'), 'utf8')); } catch (_) { return 'strict'; }
-}
-/** The light form of ONE day's digest, or null when it cannot be read (then the caller keeps the digest as it is: a parse failure hides nothing).
- *  Layout (dev/shell/hooks/session-end.js): "## N turn ends from M sessions" (D292; before it, "## N sessions", which counted turn ends too), then per folder
- *  "### <cwd>" and one "- HH:MM:SS UTC[ — text]" line per turn end. Both headlines are read; each is said back as it was written. */
-function lightDigest(content, withTimes) {
-  const now = /^## (\d+) turn ends? from (\d+) sessions?\s*$/m.exec(content), old = now ? null : /^## (\d+) sessions\s*$/m.exec(content), groups = [];
-  const total = now || old;
-  for (const line of String(content).split(/\r?\n/)) {
-    const g = /^### (.+?)\s*$/.exec(line);
-    if (g) { groups.push({ cwd: g[1], n: 0, times: [] }); continue; }
-    if (!groups.length || !/^- /.test(line)) continue;
-    const grp = groups[groups.length - 1], t = /^- ([0-9]{2}:[0-9]{2}:[0-9]{2}) UTC\b/.exec(line);   // (the digits are spelled out: the portable-paths guard misreads the short form as a drive path)
-    grp.n++; if (t) grp.times.push(t[1]);
-  }
-  if (!total || !groups.length) return null;
-  const rows = groups.map((g) => `- ${g.cwd}: ${g.n}${withTimes && g.times.length ? ` · last ${g.times.slice(-3).reverse().join(', ')} UTC` : ''}`);
-  return [now ? `${now[1]} turn ends from ${now[2]} sessions` : `${total[1]} sessions`, ...rows].join('\n');
-}
-
 function buildContext(meta) {
   const sections = [];
 
@@ -356,19 +306,11 @@ function buildContext(meta) {
     }
   }
 
-  // D292: before the digests are read, any missing or part-day digest of the last 14 local days is rebuilt from the event log (session-end.js catchUp;
+  // D292: any missing or part-day digest of the last 14 local days is rebuilt from the event log (session-end.js catchUp;
   // the one builder, so the two hooks cannot disagree on a day). Guarded: without session-end.js beside this file, or on any error, the wake goes on as before.
+  // D749 (the ceremony cut, item 3): the "Recent session digests" block is no longer injected (149 wakes, 0 mentions in any reply or tool call);
+  // the digest files on disk are still kept current here for whatever reads them.
   if (!isThirdPlaceCwd(meta.cwd)) { try { require(path.join(__dirname, 'session-end.js')).catchUp(); } catch (e) { /* the wake is never blocked by its digests */ } }
-  const digests = isThirdPlaceCwd(meta.cwd) ? [] : getRecentDigests(2);
-  if (digests.length > 0) {
-    sections.push('## Recent session digests');
-    const light = gatesMode() === 'light';   // D277 part 5: see lightDigest
-    digests.forEach((d, i) => {
-      sections.push(`### ${d.date}`);
-      sections.push((light && lightDigest(d.content, i === 0 && !continuing)) || d.content);
-      sections.push('');
-    });
-  }
 
   if (meta.cwd) {
     const recent = getRecentSessionsForCwd(meta.cwd, 3);
