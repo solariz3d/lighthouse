@@ -3460,6 +3460,15 @@ mod seal_gate_tests {
 // this verb is the one that loses work when it refuses (D069's reason, and D077's), so a machine with no checkout, a
 // git that cannot run, and a call carrying no pointer at all are MARKED and delivered, never refused. In every one of
 // those the reader still sees no digest rather than an unchecked one, which is the whole point.
+//
+// WHERE THE POINTER IS READ (D749). A pane writes its hand-back in its own worktree, and the file reaches this checkout
+// only at the land; reading the checkout alone refused real hand-backs as "no readable file" (67 of 68 such refusals were
+// files that landed later) and every absolute pointer as "not repo-relative". So, as hand_on reads an absolute path where
+// it was written: an absolute `X:/…` pointer is read where it is, if it resolves inside the checkout (then as the
+// repo-relative path, committed blob first, as below) or inside one of the checkout's own worktrees (`git worktree list`;
+// then the file where it was written). A repo-relative pointer in no ref and not in the checkout is looked for in those
+// worktrees. "Inside" is decided on the resolved path, so a junction or a link that leads out of a worktree does not count.
+// Two worktrees holding different files at the pointer deliver with no digest, since text cannot say which was meant.
 const DIGEST_MARK: &str = "digest at ring";
 
 struct DigestDeliver {
@@ -3629,8 +3638,48 @@ fn digest_refusal(path: &str, why: &str) -> String {
     format!(
         "refused: THE RING COULD NOT COMPUTE THE DIGEST — {why}: {path}\n\
          The hand-back was NOT delivered, and the attempt was posted to the board.\n\
-         Recovery: write the file at that path, or correct the pointer, then ring again. The pointer is a repo-relative path in the ring's prose (exo_memory/handback/<packet>_<date>.md); a path on the SOURCES: line is never taken as the pointer."
+         Recovery: write the file at that path, or correct the pointer, then ring again. The pointer is a repo-relative path in the ring's prose (exo_memory/handback/<packet>_<date>.md), read in the checkout and its worktrees, or the absolute X:/ path where you wrote it inside one of them; a path on the SOURCES: line is never taken as the pointer."
     )
+}
+
+/// The checkout's worktrees, itself among them (`git worktree list --porcelain`). A git that cannot answer gives none, so
+/// a pointer found nowhere else is refused, as it was before worktrees were read.
+fn worktrees_of(git: &mut dyn FnMut(&[&str]) -> Result<GitOut, String>) -> Vec<std::path::PathBuf> {
+    match git(&["worktree", "list", "--porcelain"]) {
+        Ok(o) if o.code == 0 => o
+            .stdout
+            .lines()
+            .filter_map(|l| l.strip_prefix("worktree "))
+            .map(|p| std::path::PathBuf::from(p.trim()))
+            .collect(),
+        _ => Vec::new(),
+    }
+}
+
+/// `file`'s path inside `dir`, `/`-joined, when `file` exists and lies inside `dir` once BOTH are resolved: a junction,
+/// a link or a short name that leads out of `dir` is not inside it. Whether it is a FILE is `hash_working`'s question.
+fn resolved_inside(file: &std::path::Path, dir: &std::path::Path) -> Option<String> {
+    let (f, d) = (std::fs::canonicalize(file).ok()?, std::fs::canonicalize(dir).ok()?);
+    let r = f.strip_prefix(&d).ok()?;
+    Some(r.components().map(|c| c.as_os_str().to_string_lossy().into_owned()).collect::<Vec<_>>().join("/"))
+}
+
+enum Working {
+    Hashed(String, u64),
+    NoFile,
+    GitFailed,
+}
+
+/// A working file's git-blob id and size, as the gate has always hashed one.
+fn hash_working(abs: &std::path::Path, git: &mut dyn FnMut(&[&str]) -> Result<GitOut, String>) -> Working {
+    let len = match std::fs::metadata(abs) {
+        Ok(m) if m.is_file() => m.len(),
+        _ => return Working::NoFile,
+    };
+    match git(&["hash-object", "--no-filters", &abs.to_string_lossy()]) {
+        Ok(o) if o.code == 0 && is_object_id(o.stdout.trim()) => Working::Hashed(o.stdout.trim().to_string(), len),
+        _ => Working::GitFailed,
+    }
 }
 
 /// The gate, pure but for the injected `git` — the seal gate's shape (`seal_gate`), for the same reason: a test must be
@@ -3655,8 +3704,14 @@ fn digest_gate(
             })
         }
     };
-    if p.starts_with('/') || p.contains(':') || p.split('/').any(|c| c == "..") {
-        return DigestVerdict::Refuse(digest_refusal(&p, "the pointer is not a repo-relative path inside the checkout"));
+    // D749: an absolute pointer is a drive path, `X:/…`, with no other colon (a second one is a stream name).
+    let drive_abs = p.as_bytes().first().map_or(false, |b| b.is_ascii_alphabetic()) && p.as_bytes().get(1..3) == Some(b":/");
+    let bad_form = if drive_abs { p[3..].contains(':') } else { p.starts_with('/') || p.contains(':') };
+    if bad_form || p.split('/').any(|c| c == "..") {
+        return DigestVerdict::Refuse(digest_refusal(
+            &p,
+            "the pointer is not a repo-relative path inside the checkout, nor an absolute X:/ path inside it or one of its worktrees",
+        ));
     }
     let Some(root) = repo else {
         return DigestVerdict::Deliver(DigestDeliver {
@@ -3664,10 +3719,36 @@ fn digest_gate(
             audit: note(&format!("call_librarian: no checkout, {p} was not hashed")),
         });
     };
+    // D749: an absolute pointer into the checkout is its repo-relative path; one into a worktree is hashed where it was written.
+    let rel = if drive_abs {
+        let abs = std::path::Path::new(&p);
+        match resolved_inside(abs, root) {
+            Some(r) => r,
+            None => {
+                let wt = worktrees_of(git).into_iter().find(|w| resolved_inside(abs, w).is_some());
+                let Some(w) = wt else {
+                    return DigestVerdict::Refuse(digest_refusal(&p, "no readable file at that path inside the checkout or any of its worktrees"));
+                };
+                let (id, len) = match hash_working(abs, git) {
+                    Working::Hashed(id, len) => (id, len),
+                    Working::NoFile => return DigestVerdict::Refuse(digest_refusal(&p, "no readable file at that path")),
+                    Working::GitFailed => {
+                        return DigestVerdict::Deliver(DigestDeliver {
+                            text: insert_before_trailer(&clean, &marked(&format!("git could not hash {p}"))),
+                            audit: note(&format!("call_librarian: git could not hash {p}")),
+                        })
+                    }
+                };
+                return digest_line(&clean, &body, &p, &id, len, &format!("the working file where it was written, in worktree {}", w.display()), note);
+            }
+        }
+    } else {
+        p.clone()
+    };
     // D732 piece 4: the COMMITTED blob, not the shared checkout's working file. A landing pushes from its own worktree, so
     // the working file here is missing (D731, refused) or a stale untracked copy (D729, D730: delivered with the stale
     // digest, a false pass). The working file is hashed only when no ref has the path and the fetch proved that.
-    let (id, len, from) = match committed_blob(&p, git) {
+    let (id, len, from) = match committed_blob(&rel, git) {
         CommittedBlob::At { rf, id, len } => (id, len, format!("committed at {rf}")),
         CommittedBlob::Unfetched => {
             return DigestVerdict::Deliver(DigestDeliver {
@@ -3685,25 +3766,54 @@ fn digest_gate(
             })
         }
         CommittedBlob::Untracked => {
-            let abs = root.join(&p);
-            let len = match std::fs::metadata(&abs) {
-                Ok(m) if m.is_file() => m.len(),
-                _ => return DigestVerdict::Refuse(digest_refusal(&p, "no readable file at that path")),
+            let git_failed = |clean: &str| {
+                DigestVerdict::Deliver(DigestDeliver {
+                    text: insert_before_trailer(clean, &marked(&format!("git could not hash {p}"))),
+                    audit: note(&format!("call_librarian: git could not hash {p}")),
+                })
             };
-            match git(&["hash-object", "--no-filters", &abs.to_string_lossy()]) {
-                Ok(o) if o.code == 0 && is_object_id(o.stdout.trim()) => {
-                    (o.stdout.trim().to_string(), len, "the working file, in no ref".to_string())
-                }
-                _ => {
-                    return DigestVerdict::Deliver(DigestDeliver {
-                        text: insert_before_trailer(&clean, &marked(&format!("git could not hash {p}"))),
-                        audit: note(&format!("call_librarian: git could not hash {p}")),
-                    })
+            match hash_working(&root.join(&rel), git) {
+                Working::Hashed(id, len) => (id, len, "the working file, in no ref".to_string()),
+                Working::GitFailed => return git_failed(&clean),
+                Working::NoFile => {
+                    // D749: not in the checkout, so where the pane wrote it, in one of the checkout's worktrees.
+                    let mut found: Vec<(std::path::PathBuf, String, u64)> = Vec::new();
+                    for w in worktrees_of(git) {
+                        let f = w.join(&rel);
+                        if resolved_inside(&f, &w).is_none() {
+                            continue;
+                        }
+                        match hash_working(&f, git) {
+                            Working::Hashed(id, len) => found.push((w, id, len)),
+                            Working::NoFile => {}
+                            Working::GitFailed => return git_failed(&clean),
+                        }
+                    }
+                    let Some((w, id, len)) = found.first().cloned() else {
+                        return DigestVerdict::Refuse(digest_refusal(&p, "no readable file at that path, in the checkout or any of its worktrees"));
+                    };
+                    if found.iter().any(|(_, i, _)| *i != id) {
+                        let list: Vec<String> = found.iter().map(|(w, _, _)| w.display().to_string()).collect();
+                        return DigestVerdict::Deliver(DigestDeliver {
+                            text: insert_before_trailer(
+                                &clean,
+                                &marked(&format!("{p} is a different file in {} worktrees ({}), so none was hashed", found.len(), list.join(", "))),
+                            ),
+                            audit: note(&format!("call_librarian: {p} differs across {} worktrees, not hashed", found.len())),
+                        });
+                    }
+                    let more = if found.len() > 1 { format!(" (the same file in {} worktrees)", found.len()) } else { String::new() };
+                    (id, len, format!("the working file in worktree {}{more}, in no ref", w.display()))
                 }
             }
         }
     };
-    let others: Vec<String> = pointers_in(&body).into_iter().filter(|o| *o != p).collect();
+    digest_line(&clean, &body, &p, &id, len, &from, note)
+}
+
+/// The delivered text with the ring's digest line, and its audit line.
+fn digest_line(clean: &str, body: &str, p: &str, id: &str, len: u64, from: &str, note: impl Fn(&str) -> Option<String>) -> DigestVerdict {
+    let others: Vec<String> = pointers_in(body).into_iter().filter(|o| *o != p).collect();
     let also = if others.is_empty() {
         String::new()
     } else {
@@ -3711,7 +3821,7 @@ fn digest_gate(
     };
     DigestVerdict::Deliver(DigestDeliver {
         text: insert_before_trailer(
-            &clean,
+            clean,
             &format!("[{DIGEST_MARK}: git-blob {id} — {p}, {len} bytes, {from}, computed by call_librarian when the ring fired{also}]"),
         ),
         audit: note(&format!("call_librarian: git-blob {id} ({from}) computed at ring for {p}")),
@@ -4423,6 +4533,165 @@ mod digest_committed_tests {
         assert!(!line.contains(&tree), "a tree id was delivered as the pointer's digest: {line}");
         assert!(line.contains(&format!("NO {DIGEST_MARK}")), "the absence must be visible: {line}");
         assert!(line.contains("is a tree, not a file"), "the line must say the pointer names a tree: {line}");
+    }
+
+    // ── THE POINTER IS READ WHERE THE PANE WROTE IT ──────────────────────────────────────────────────────────────
+    // A pane writes its hand-back in its own worktree, and the file reaches the shared checkout only at the land. The gate
+    // read the shared checkout alone, so a real hand-back was refused as "no readable file", and an absolute pointer to it
+    // as "not repo-relative". The worktrees are the checkout's own (`git worktree list`), so a file outside every one of
+    // them is still refused, and so is a path that leaves one through a junction.
+
+    const WT_BODY: &str = "the hand-back as the pane wrote it in its worktree\n";
+
+    impl Fx {
+        fn base(&self) -> PathBuf {
+            self.shared.parent().unwrap().to_path_buf()
+        }
+        /// A worktree of the shared checkout, as a pane makes one off the base.
+        fn worktree(&self, name: &str) -> PathBuf {
+            let wt = self.base().join(name);
+            git(&self.shared, &["worktree", "add", "--quiet", "-b", name, &wt.to_string_lossy()]);
+            wt
+        }
+        fn verdict(&self, ring: &str) -> DigestVerdict {
+            digest_gate_at(ring, Some(&self.shared))
+        }
+    }
+
+    /// The path as a ring writes it: forward slashes, so the pointer scan sees one token with a `/`.
+    fn fwd(p: &Path) -> String {
+        p.to_string_lossy().replace('\\', "/")
+    }
+
+    fn ring_at(pointer: &str) -> String {
+        format!("Hand-back at {pointer}.\nNEXT: librarian collate when both are in")
+    }
+
+    fn line_of(v: DigestVerdict) -> String {
+        match v {
+            DigestVerdict::Deliver(d) => d.text.lines().find(|l| l.contains(DIGEST_MARK)).unwrap_or("").to_string(),
+            DigestVerdict::Refuse(m) => panic!("refused, expected delivery: {m}"),
+        }
+    }
+
+    #[test]
+    fn a_repo_relative_pointer_whose_file_is_only_in_a_worktree_is_hashed_there() {
+        let fx = Fx::new();
+        let wt = fx.worktree("pane-a");
+        write(&wt, P, WT_BODY);
+        assert!(!fx.shared.join(P).exists(), "control: the shared checkout has no copy");
+        let line = line_of(fx.verdict(RING));
+        assert!(line.contains(&format!("git-blob {} — {P},", blob_of(WT_BODY))), "the worktree's file must be the digest: {line}");
+        assert!(line.contains(&fwd(&wt)) || line.contains(&*wt.to_string_lossy()), "the line must name the worktree it read: {line}");
+    }
+
+    #[test]
+    fn an_absolute_pointer_to_a_hand_back_in_a_worktree_is_hashed_where_it_was_written() {
+        let fx = Fx::new();
+        let wt = fx.worktree("pane-a");
+        write(&wt, P, WT_BODY);
+        let abs = fwd(&wt.join(P));
+        let line = line_of(fx.verdict(&ring_at(&abs)));
+        assert!(line.contains(&format!("git-blob {} — {abs},", blob_of(WT_BODY))), "the file where it was written must be the digest: {line}");
+        assert!(line.contains(&format!("{} bytes", WT_BODY.len())), "the line must carry its size: {line}");
+    }
+
+    #[test]
+    fn an_absolute_pointer_into_the_checkout_itself_is_hashed_as_its_committed_blob() {
+        let fx = Fx::new();
+        fx.land(PUSHED);
+        write(&fx.shared, P, STALE);
+        let line = line_of(fx.verdict(&ring_at(&fwd(&fx.shared.join(P)))));
+        assert!(line.contains(&format!("git-blob {} —", blob_of(PUSHED))), "an absolute path into the checkout must keep D732's committed blob: {line}");
+        assert!(!line.contains(&blob_of(STALE)), "the stale working copy was hashed: {line}");
+    }
+
+    #[test]
+    fn a_relative_pointer_in_two_worktrees_with_different_files_gets_no_digest_and_is_still_delivered() {
+        let fx = Fx::new();
+        let (a, b) = (fx.worktree("pane-a"), fx.worktree("pane-b"));
+        write(&a, P, WT_BODY);
+        write(&b, P, STALE);
+        let line = line_of(fx.verdict(RING));
+        assert!(line.contains(&format!("NO {DIGEST_MARK}")), "with two different files the gate cannot say which was delivered: {line}");
+        assert!(!line.contains(&blob_of(WT_BODY)) && !line.contains(&blob_of(STALE)), "neither file may be certified: {line}");
+    }
+
+    #[test]
+    fn a_relative_pointer_in_no_ref_no_checkout_and_no_worktree_is_still_refused_with_its_path() {
+        let fx = Fx::new();
+        let wt = fx.worktree("pane-a");
+        write(&wt, "exo_memory/handback/other.md", WT_BODY);
+        match fx.verdict(RING) {
+            DigestVerdict::Refuse(m) => assert!(m.contains(P), "the refusal names the path: {m}"),
+            DigestVerdict::Deliver(d) => panic!("delivered with nothing to hash: {}", d.text),
+        }
+    }
+
+    #[test]
+    fn an_absolute_pointer_naming_no_file_is_refused_with_its_path() {
+        let fx = Fx::new();
+        let wt = fx.worktree("pane-a");
+        let abs = fwd(&wt.join(P));
+        match fx.verdict(&ring_at(&abs)) {
+            DigestVerdict::Refuse(m) => assert!(m.contains(&abs), "the refusal names the path: {m}"),
+            DigestVerdict::Deliver(d) => panic!("delivered with nothing to hash: {}", d.text),
+        }
+    }
+
+    #[test]
+    fn an_absolute_pointer_to_a_real_file_outside_the_checkout_and_its_worktrees_is_refused() {
+        let fx = Fx::new();
+        fx.worktree("pane-a");
+        let outside = fx.base().join("elsewhere").join("p-x-A_2026-09-20.md");
+        write(&fx.base(), "elsewhere/p-x-A_2026-09-20.md", WT_BODY);
+        let abs = fwd(&outside);
+        match fx.verdict(&ring_at(&abs)) {
+            DigestVerdict::Refuse(m) => assert!(m.contains(&abs), "the refusal names the path: {m}"),
+            DigestVerdict::Deliver(d) => panic!("a file outside every worktree was hashed: {}", d.text),
+        }
+    }
+
+    /// The stream is really there, so only the colon rule can refuse it (a pointer to nothing is refused anyway).
+    #[cfg(windows)]
+    #[test]
+    fn an_absolute_pointer_with_a_second_colon_is_refused() {
+        let fx = Fx::new();
+        let wt = fx.worktree("pane-a");
+        write(&wt, P, WT_BODY);
+        let abs = format!("{}:x.md", fwd(&wt.join(P)));
+        std::fs::write(&abs, STALE).unwrap();
+        assert_eq!(std::fs::read_to_string(&abs).unwrap(), STALE, "control: the stream reads back");
+        match fx.verdict(&ring_at(&abs)) {
+            DigestVerdict::Refuse(m) => assert!(m.contains(&abs), "the refusal names the path: {m}"),
+            DigestVerdict::Deliver(d) => panic!("a stream spelling was hashed: {}", d.text),
+        }
+    }
+
+    /// A junction inside a worktree that leads out of it: the path is spelled inside the worktree, the file is not.
+    #[cfg(windows)]
+    #[test]
+    fn a_pointer_that_leaves_a_worktree_through_a_junction_is_refused_in_both_spellings() {
+        let fx = Fx::new();
+        let wt = fx.worktree("pane-a");
+        let outside = fx.base().join("elsewhere");
+        write(&outside, "p-x-A_2026-09-20.md", WT_BODY);
+        let link = wt.join("exo_memory").join("handback");
+        std::fs::create_dir_all(link.parent().unwrap()).unwrap();
+        // Backslashes: cmd reads a `/` in a path as a switch.
+        let back = |p: &Path| p.to_string_lossy().replace('/', "\\");
+        let o = Command::new("cmd").arg("/c").arg("mklink").arg("/J").arg(back(&link)).arg(back(&outside)).output().expect("cmd");
+        assert!(o.status.success(), "fixture junction failed: {}", String::from_utf8_lossy(&o.stderr));
+        assert!(wt.join(P).is_file(), "control: the file reads through the junction");
+        let mut missed = Vec::new();
+        for ring in [RING.to_string(), ring_at(&fwd(&wt.join(P)))] {
+            if let DigestVerdict::Deliver(d) = fx.verdict(&ring) {
+                if d.text.contains(&blob_of(WT_BODY)) {
+                    missed.push(d.text);
+                }
+            }
+        }
+        assert!(missed.is_empty(), "a file outside the worktree was hashed through a junction: {missed:?}");
     }
 }
 
