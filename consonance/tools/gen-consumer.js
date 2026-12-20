@@ -1008,6 +1008,9 @@ const STAYS_PRIVATE = {
   'loop': 'this record\'s registrations and rulings (one named file ships: SHIPS_FROM_PRIVATE above)',
   'map': 'per-seat, per-machine, by its own README',
   'pinned': 'per-seat, like map/ and librarian/: each seat\'s own carry, written by that seat only and put back after a compaction (D689, sessionstart-pinned.js); a consumer\'s seats start with none',
+  /* D752 (pane A): landed at D738 (9f4900d0b) in neither column, and every real build refused on it from then on; columned private for the
+   * L046 reason, since withholding changes nothing about what ships, and one line here overturns it. */
+  'harmonia': 'per-seat, like map/, librarian/ and pinned/: the landing seat\'s own account of its wakes, in its own words; room working papers, and a consumer\'s lander starts with none',
   'carry': 'one machine\'s scratch handed to the other at a close (a live-run recorder, a design bench and its README of hand-backs and his picks); room working papers, not product, and a consumer has no second machine to carry to',
   'third_place': 'already gitignored',
   'muscle_map.md': 'this collaboration\'s catalogue of its own catches',
