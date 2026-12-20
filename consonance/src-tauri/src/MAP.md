@@ -155,14 +155,14 @@ the answer to a specific failure, and the comment above the function usually nam
   name goes red. Its size row mirrors the 12 KB intake test on the real own blocks, shared block prepended for `SHARED_CORE_SEATS`. Run:
   `node --test consonance/tools/core-names.test.js`.
 - `consonance/tools/handoff-check.js` and `handoff-check.test.js` (L305): what this machine owes the other, read from origin and the disk,
-  never from memory. Seven checks, each line OK, OWED or STALE: local main against origin/main plus every handoff file in the working tree
+  never from memory. Eight checks, each line OK, OWED or STALE: local main against origin/main plus every handoff file in the working tree
   that origin/main lacks or differs from, and the newest handoff written for this machine; unlanded origin branches; the running exe
   against origin/main's newest first-parent commit touching `consonance/src-tauri`; the board's `NATIVE NOT SENT` rows newer than that
   exe, except the slash-command kind, by kind and newest time (`checkBoard`, a tail read of `<data>/board.jsonl`, so also under `--fast`;
   L307); `dev/shell/install.ps1 -Check`; the rows of
   `exo_memory/loop/OWED.md` (a done row's sha must be on origin/main; `branch <name>` rows ruled held fold into one OK count line naming the command that lists them, shown under `--not-ok` too; D737); the open lap on this machine, by `lap-open.js` (OWED while one
-  is open and per `parallel` lap, STALE when more than one is open or a row's status is not a word the ledger defines; L306); then the newest `exo_memory/loop/scan_<lap>_<date>.md` at local HEAD or origin/main (`checkScan`: this machine's scans only; TIGHTEN with no lap open at or below the scanned lap's LAP.md row OWED with its tighter vector's heading, the next pass's pointer, which is `hooks/sessionstart-body.js` nextPass's rule, pinned equal by test, D737; MATCH or a lap open since OK; a malformed line 3, or a TIGHTEN whose lap the ledger lacks, STALE; no scan no line; D735); the releases the newest handoffs name, by `gh release view`.
-  `--fast` skips the network and install.ps1 and reuses the last full run's lines (`<data>/handoff-check.json`). The librarian's
+  is open and per `parallel` lap, STALE when more than one is open or a row's status is not a word the ledger defines; L306); then the newest `exo_memory/loop/scan_<lap>_<date>.md` at local HEAD or origin/main (`checkScan`: this machine's scans only; TIGHTEN with no lap open at or below the scanned lap's LAP.md row OWED with its tighter vector's heading, the next pass's pointer, which is `hooks/sessionstart-body.js` nextPass's rule, pinned equal by test, D737; MATCH or a lap open since OK; a malformed line 3, or a TIGHTEN whose lap the ledger lacks, STALE; no scan no line; D735); the releases the newest handoffs name, by `gh release view`; every git worktree of this repo and of each repo with a worktree under the scratch folder, main checkouts aside: changed tracked files or a HEAD on no origin ref read OWED, 8 a line and the rest folded into one OWED count line (`checkWorktrees`, `reposOfScratch`, full run only; D745).
+  `--fast` skips the network, install.ps1 and the worktree check, and reuses the last full run's lines (`<data>/handoff-check.json`). The librarian's
   SessionStart line (`hooks/sessionstart-body.js`) runs `--fast --not-ok`; `launch.ps1` starts a full run detached after the pull.
   Check 2 reads `refs/remotes/origin/*`, which `launch.ps1`'s pull fills with every head (`+refs/heads/*:refs/remotes/origin/*`, D731;
   it fetched main alone before, and the other heads went stale). No prune: a head deleted on origin stays listed until its tracking ref is pruned.
@@ -272,3 +272,11 @@ the answer to a specific failure, and the comment above the function usually nam
   `Excluded` (no run registers it) with `LiveOn = @('D', 'L')`, so `-Check` reads LIVE HERE BY RULING on those two machines and
   EXCLUDED BUT LIVE elsewhere; the test drives the installer from a temp copy into a temp USERPROFILE. Run:
   `node --test dev/shell/hooks/stop.test.js`.
+- `consonance/hooks/sources-gate.js` and `sources-gate.test.js` (D212): the `PreToolUse` hook on `call_librarian`, `call_chair` and
+  `chair_inject` that denies a ring whose `SOURCES:` line names an item no call completed this turn opened (the rules: its header and
+  `consonance/GATES.md` §1). A full-path item also matches a cd-relative read in the same command (`cdRelativeMatch`, `splitTop`,
+  `cdTarget`: L316's class 1, which the reply slot had first; D745). Ledger `<data>/sources-gate.jsonl`; registration
+  `dev/shell/install.ps1` (`-Only sources-gate.js`).
+- `consonance/tools/heavy-run.js` and `heavy-run.test.js` (L098): one heavy runner per tree (`consonance/GATES.md`, "The heavy-run
+  lock"). Since D745 `--run` writes the pid it starts and when into its own lock (`recordStarted`), and a lock whose holder is gone stays
+  held while that work, or a child of it created after it began, still runs, or when that cannot be read (`startedWork`; fails closed).
