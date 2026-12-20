@@ -151,6 +151,7 @@ test('FAILS CLOSED (D745): a real push beside a quoted pattern, after an escaped
   const one = (c) => G.pushTargets(c, 'C:/x').length;
   assert.equal(one('grep -c "git push" x.md && git push'), 1, 'a grep, then a real push');
   assert.equal(one(String.raw`echo \" && git push && echo \"`), 1, 'an escaped quote opens nothing (bash)');
+  assert.equal(one(String.raw`echo \' ; git push ; echo \'`), 1, 'two escaped single quotes open nothing: read as a pair, they would hide the push');
   assert.equal(one(String.raw`echo "a\"" ; git push`), 1, 'an escaped quote inside a string does not close it');
   assert.equal(one('echo "a`"" ; git push'), 1, 'a PowerShell backtick escape inside a string');
   assert.equal(one("Write-Host 'it''s'; git push"), 1, "PowerShell's doubled single quote");
