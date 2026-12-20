@@ -1,0 +1,31 @@
+touched-tests: 9dd9584d5..b2cc81d4c in C:/Users/nname/Desktop/lighthouse
+changed  M  consonance/src-tauri/brief/BUILDING.md
+changed  M  consonance/src-tauri/brief/COMMITTEE.md
+changed  M  consonance/src-tauri/brief/core/builder.md
+changed  M  consonance/src-tauri/brief/core/main.md
+changed  M  dev/shell/hooks/session-start-light.test.js
+changed  M  dev/shell/hooks/session-start.js
+changed  M  dev/shell/hooks/third-place-gate.test.js
+changed  A  exo_memory/handback/p-d749-text-B_2026-12-20.md
+changed  M  exo_memory/map/B.md
+run  consonance/hooks/dirs.test.js  <- names dev/shell/hooks/session-start.js
+run  consonance/hooks/dream-gate.test.js  <- names dev/shell/hooks/session-start.js
+run  consonance/hooks/sessionstart-pinned.test.js  <- names consonance/src-tauri/brief/core/main.md
+run  consonance/tools/consumer-relabel.test.js  <- names consonance/src-tauri/brief/BUILDING.md
+run  consonance/tools/core-names.test.js  <- names consonance/src-tauri/brief/core/builder.md
+run  consonance/tools/gen-consumer.test.js  <- names consonance/src-tauri/brief/BUILDING.md
+run  consonance/tools/identity-diff.test.js  <- names consonance/src-tauri/brief/BUILDING.md
+run  consonance/tools/install-only.test.js  <- names dev/shell/hooks/session-start.js
+run  consonance/tools/lap-row.test.js  <- names consonance/src-tauri/brief/BUILDING.md
+run  consonance/tools/launch-hookcheck.test.js  <- names dev/shell/hooks/session-start.js
+run  consonance/tools/text-census.test.js  <- names exo_memory/map/B.md
+run  consonance/tools/whats-live.test.js  <- names consonance/src-tauri/brief/BUILDING.md
+run  dev/shell/hooks/digest-repair.test.js  <- names dev/shell/hooks/session-start.js
+run  dev/shell/hooks/session-start-light.test.js  changed
+run  dev/shell/hooks/third-place-gate.test.js  changed
+run  dev/shell/install-holds.test.js  <- names dev/shell/hooks/session-start.js
+unread  exo_memory/handback/p-d749-text-B_2026-12-20.md
+cargo  test --manifest-path C:\Users\nname\Desktop\lighthouse\consonance\src-tauri\Cargo.toml --bin consonance -- graph_register:: lap_holders:: trailer::
+
+touched-tests: 9 files changed · 16 test files selected of 228 · 1 cargo command · 1 changed file read by no test
+  This is the named check before the full one, not the full check: a test that sweeps a directory without naming a file is not selected.
