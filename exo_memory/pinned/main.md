@@ -44,7 +44,6 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Any packet that makes a model call names the model: the global default became fable on 12-18.
 - Ledger gaps to carry into the pass loop: lap-row refuses `dispatched` on register_graph root delivery (chair_inject only counts); edge gates read no verdict (the gate being repaired).
 
-- Relaunched 02:46 12-20 on a rebuild from HEAD (exe 00442d4e, carries D745). E’s L391 who-are-you falsifier owed after D748; the librarian rules when.
 - D747 FILED 02:2x 12-20 (pushed 416121f3d; detail in this file's git history).
 - D749 FILED 09:2x 12-20 (librarian all-clear 15:19Z): items 1-8 on origin c3b2d6b26; staged exe f9350050, hashed by me; the Rust of 5 and 8 goes live at his relaunch. Filed, not routed: mutant E1 (the structural test should assert the argument), the 11 base JS reds. Close: loop/map_d749_red_2026-12-20-D.md "Close". Next pass from scan_D745 is his word; E's wake falsifier, the librarian rules when.
 - D750 FILED 11:5x 12-20: tailer (item 10) landed e7befe146; 11 struck at the librarian’s ruling (12c318216), four files blob-equal to base, checked by me; exe .incoming-d750 089f4926 hashed by me, live at his restart. My slip: I pushed 93eae2f68..0b5b56d0a records-only, against the core. 9 withdrawn (747f70d6e).
