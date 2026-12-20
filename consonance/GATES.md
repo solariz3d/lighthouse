@@ -440,6 +440,10 @@ in the background holds a wait too.
 - A lap is open on the ledger (`lap.jsonl`, written by `consonance/tools/lap-row.js`), and its newest row names a **holder**, a station: `chair`, `panes`, `librarian`, `none` or `fanout`.
 - `chair_inject` needs the chair to hold the lap it serves. A pane's `call_librarian` needs the panes.
 - The refusal is `refused: OUT OF TURN …`, posted to the board.
+- Since D749 the chair's own dispatch on an **open** lap another station holds is not refused: the app writes the retake row the chair
+  used to write by hand (`gate: retake`, holder `chair`), posts the retake to the board, delivers, and then hands the lap back to the
+  station it took it from (`gate: rung`). If the retake row cannot be written, nothing is delivered and the refusal names the
+  `lap-row.js` command. A dispatch that names no open lap is refused as before, and no other station's ring is ever retaken.
 - `call_chair` has no turn: a pane's ring to the chair is always delivered.
 - A second refusal, the **debt gate**, stops the chair dispatching while a pane's hand-back has been refused since the baton last moved. Nothing more renders into a room where someone who finished cannot speak.
 
