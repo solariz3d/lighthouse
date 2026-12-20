@@ -1,0 +1,213 @@
+  FAIL a change to a tool selects the test that reads it, and not the others
+       node:internal/modules/cjs/loader:1459
+  throw err;
+  ^
+
+Error: Cannot find module 'C:\consonance-scratch\a-d751-named\consonance\tools\touched-tests.js'
+[90m    at Module._resolveFilename (node:internal/modules/cjs/loader:1456:15)[39m
+[90m    at defaultResolveImpl (node:internal/modules/cjs/loader:1066:19)[39m
+[90m    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1071:22)[39m
+[90m    at Module._load (node:internal/modules/cjs/loader:1242:25)[39m
+[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)[39m
+[90m    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)[39m
+[90m    at node:internal/main/run_main_module:33:47[39m {
+  code: [32m'MODULE_NOT_FOUND'[39m,
+  requireStack: []
+}
+
+Node.js v24.14.1
+
+
+1 !== 0
+
+  ok   a test that names a different file with a similar name is not selected
+  FAIL a test that reads the changed file through another module is selected, and says through which
+       Expected values to be strictly deep-equal:
+[32m+ actual[39m [31m- expected[39m
+
+[32m+[39m []
+[31m-[39m [
+[31m-[39m   'tools/mid.test.js'
+[31m-[39m ]
+
+  FAIL a test that reads a changed non-JS file by name is selected
+       Expected values to be strictly deep-equal:
+[32m+ actual[39m [31m- expected[39m
+
+[32m+[39m []
+[31m-[39m [
+[31m-[39m   'tools/brief.test.js'
+[31m-[39m ]
+
+  FAIL a changed test file selects itself
+       Expected values to be strictly deep-equal:
+[32m+ actual[39m [31m- expected[39m
+
+[32m+[39m []
+[31m-[39m [
+[31m-[39m   'tools/other.test.js'
+[31m-[39m ]
+
+  ok   a test under a *_evidence directory is never selected
+  FAIL a changed file no test reads is named as unread beside the tests that were selected
+       node:internal/modules/cjs/loader:1459
+  throw err;
+  ^
+
+Error: Cannot find module 'C:\consonance-scratch\a-d751-named\consonance\tools\touched-tests.js'
+[90m    at Module._resolveFilename (node:internal/modules/cjs/loader:1456:15)[39m
+[90m    at defaultResolveImpl (node:internal/modules/cjs/loader:1066:19)[39m
+[90m    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1071:22)[39m
+[90m    at Module._load (node:internal/modules/cjs/loader:1242:25)[39m
+[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)[39m
+[90m    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)[39m
+[90m    at node:internal/main/run_main_module:33:47[39m {
+  code: [32m'MODULE_NOT_FOUND'[39m,
+  requireStack: []
+}
+
+Node.js v24.14.1
+
+
+1 !== 0
+
+  FAIL a change that no test reads selects nothing and does not exit 0
+       a run that checks nothing must not pass:
+node:internal/modules/cjs/loader:1459
+  throw err;
+  ^
+
+Error: Cannot find module 'C:\consonance-scratch\a-d751-named\consonance\tools\touched-tests.js'
+[90m    at Module._resolveFilename (node:internal/modules/cjs/loader:1456:15)[39m
+[90m    at defaultResolveImpl (node:internal/modules/cjs/loader:1066:19)[39m
+[90m    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1071:22)[39m
+[90m    at Module._load (node:internal/modules/cjs/loader:1242:25)[39m
+[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)[39m
+[90m    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)[39m
+[90m    at node:internal/main/run_main_module:33:47[39m {
+  code: [32m'MODULE_NOT_FOUND'[39m,
+  requireStack: []
+}
+
+Node.js v24.14.1
+
+
+1 !== 3
+
+  FAIL an empty diff selects nothing and does not exit 0
+       node:internal/modules/cjs/loader:1459
+  throw err;
+  ^
+
+Error: Cannot find module 'C:\consonance-scratch\a-d751-named\consonance\tools\touched-tests.js'
+[90m    at Module._resolveFilename (node:internal/modules/cjs/loader:1456:15)[39m
+[90m    at defaultResolveImpl (node:internal/modules/cjs/loader:1066:19)[39m
+[90m    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1071:22)[39m
+[90m    at Module._load (node:internal/modules/cjs/loader:1242:25)[39m
+[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)[39m
+[90m    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)[39m
+[90m    at node:internal/main/run_main_module:33:47[39m {
+  code: [32m'MODULE_NOT_FOUND'[39m,
+  requireStack: []
+}
+
+Node.js v24.14.1
+
+
+1 !== 3
+
+  FAIL a deleted file still selects the tests that name it
+       Expected values to be strictly deep-equal:
+[32m+ actual[39m [31m- expected[39m
+
+[32m+[39m []
+[31m-[39m [
+[31m-[39m   'tools/mid.test.js'
+[31m-[39m ]
+
+  FAIL a deleted test file is reported, not run
+       The input did not match the regular expression /^deleted test\s+tools\/other\.test\.js/m. Input:
+
+''
+
+  FAIL a base that is not a commit fails loudly with exit 2
+       node:internal/modules/cjs/loader:1459
+  throw err;
+  ^
+
+Error: Cannot find module 'C:\consonance-scratch\a-d751-named\consonance\tools\touched-tests.js'
+[90m    at Module._resolveFilename (node:internal/modules/cjs/loader:1456:15)[39m
+[90m    at defaultResolveImpl (node:internal/modules/cjs/loader:1066:19)[39m
+[90m    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1071:22)[39m
+[90m    at Module._load (node:internal/modules/cjs/loader:1242:25)[39m
+[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)[39m
+[90m    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)[39m
+[90m    at node:internal/main/run_main_module:33:47[39m {
+  code: [32m'MODULE_NOT_FOUND'[39m,
+  requireStack: []
+}
+
+Node.js v24.14.1
+
+
+1 !== 2
+
+  FAIL no --base is a usage error, exit 2
+       Expected values to be strictly equal:
+
+1 !== 2
+
+  FAIL a changed Rust module gives a cargo filter for it and for the modules that name its file
+       no cargo line:
+
+  FAIL a Rust-only change is not "checked nothing": the cargo filter is its check
+       node:internal/modules/cjs/loader:1459
+  throw err;
+  ^
+
+Error: Cannot find module 'C:\consonance-scratch\a-d751-named\consonance\tools\touched-tests.js'
+[90m    at Module._resolveFilename (node:internal/modules/cjs/loader:1456:15)[39m
+[90m    at defaultResolveImpl (node:internal/modules/cjs/loader:1066:19)[39m
+[90m    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1071:22)[39m
+[90m    at Module._load (node:internal/modules/cjs/loader:1242:25)[39m
+[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)[39m
+[90m    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)[39m
+[90m    at node:internal/main/run_main_module:33:47[39m {
+  code: [32m'MODULE_NOT_FOUND'[39m,
+  requireStack: []
+}
+
+Node.js v24.14.1
+
+
+1 !== 0
+
+  FAIL a run executes exactly the selected tests through js-suite and exits 0 when they are green
+       node:internal/modules/cjs/loader:1459
+  throw err;
+  ^
+
+Error: Cannot find module 'C:\consonance-scratch\a-d751-named\consonance\tools\touched-tests.js'
+[90m    at Module._resolveFilename (node:internal/modules/cjs/loader:1456:15)[39m
+[90m    at defaultResolveImpl (node:internal/modules/cjs/loader:1066:19)[39m
+[90m    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1071:22)[39m
+[90m    at Module._load (node:internal/modules/cjs/loader:1242:25)[39m
+[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)[39m
+[90m    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)[39m
+[90m    at node:internal/main/run_main_module:33:47[39m {
+  code: [32m'MODULE_NOT_FOUND'[39m,
+  requireStack: []
+}
+
+Node.js v24.14.1
+
+
+1 !== 0
+
+  FAIL a run whose selected test is red exits 1
+       The input did not match the regular expression /1 failed/. Input:
+
+''
+
+
+touched-tests-self: 2 passed, 15 failed

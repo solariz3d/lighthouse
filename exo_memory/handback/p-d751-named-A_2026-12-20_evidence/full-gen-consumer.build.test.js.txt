@@ -1,0 +1,24 @@
+BUILD-GATE: cargo absent — the build oracle was NOT exercised
+BUILD-GATE: THE LAUNCH PROBE WAS NOT EXERCISED — 4 tests skipped, off by default.
+BUILD-GATE:   CONSONANCE_LAUNCH_PROBE=1 node consonance/tools/gen-consumer.build.test.js
+BUILD-GATE:   run it where a window appearing is nobody's interruption.
+[32m✔ the derived constants still exist in the sources they are read from [90m(7.454ms)[39m[39m
+[90m﹣ a process that starts and exits 0 is DIED, not launched [90m(0.0562ms)[39m # CONSONANCE_LAUNCH_PROBE is not 1 — the probe opens windows and launches binaries, and every seat here runs on the keeper's desktop (his instruction, 2026-09-06 01:16)[39m
+[90m﹣ a process that stays alive without the app window is not launched [90m(0.0346ms)[39m # CONSONANCE_LAUNCH_PROBE is not 1 — the probe opens windows and launches binaries, and every seat here runs on the keeper's desktop (his instruction, 2026-09-06 01:16)[39m
+[90m﹣ the probe CAN say LAUNCHED — the positive control [90m(0.0299ms)[39m # CONSONANCE_LAUNCH_PROBE is not 1 — the probe opens windows and launches binaries, and every seat here runs on the keeper's desktop (his instruction, 2026-09-06 01:16)[39m
+[90m﹣ the second-instance REFUSAL DIALOG is not a launch [90m(0.0401ms)[39m # CONSONANCE_LAUNCH_PROBE is not 1 — the probe opens windows and launches binaries, and every seat here runs on the keeper's desktop (his instruction, 2026-09-06 01:16)[39m
+[90m﹣ the oracle is `cargo build`, and check is not it [90m(0.0403ms)[39m # cargo is not on PATH[39m
+[32m✔ a binary from another tree is refused, however green the build was [90m(1.6511ms)[39m[39m
+[32m✔ CONSUMER-STATUS.md must print the LIST, not the count [90m(0.4278ms)[39m[39m
+[32m✔ CONSUMER-STATUS.md accepts a real one — the checker is not merely strict [90m(0.5339ms)[39m[39m
+BUILD-GATE: Local\ConsonanceSingleInstance is HELD — the real-app launch probe is BLOCKED on this machine right now (close Consonance to run --gate)
+[32m✔ the single-instance detector answers both ways [90m(495.0113ms)[39m[39m
+[32m✔ the gate declares its own precondition rather than reporting a green it cannot have [90m(172.6192ms)[39m[39m
+[34mℹ tests 11[39m
+[34mℹ suites 0[39m
+[34mℹ pass 6[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 5[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 681.1189[39m

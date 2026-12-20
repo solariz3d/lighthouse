@@ -137,6 +137,7 @@
 //   node js-suite.js              run everything, exit non-zero if anything is not green
 //   node js-suite.js --list       show what would run, run nothing
 //   node js-suite.js --quiet      summary only
+//   node js-suite.js --files-from <list>   run only the .test.js files the list names (touched-tests.js writes it)
 
 'use strict';
 const fs = require('fs');
@@ -186,17 +187,55 @@ function discover(dir, out = []) {
   return out;
 }
 
-const files = discover(ROOT).sort();
+// --files-from <list> (D751): run ONLY the test files the list names, one per line, relative to ROOT or absolute, through
+// the same classifier. touched-tests.js writes the list. A named file that is not a .test.js file under ROOT is an error
+// (exit 2), never a quiet skip, and an empty list is refused like an empty tree: rule 2 holds for a selection too.
+// The summary says the run was a selection, so it cannot be read as the full suite.
+const filesFromAt = process.argv.indexOf('--files-from');
+const filesFrom = filesFromAt === -1 ? null : process.argv[filesFromAt + 1];
+if (filesFromAt !== -1 && !filesFrom) {
+  console.error('js-suite: --files-from needs a list file');
+  process.exit(2);
+}
+function namedFiles(listPath) {
+  let text;
+  try { text = fs.readFileSync(listPath, 'utf8'); } catch (e) {
+    console.error(`js-suite: cannot read --files-from ${listPath}: ${e.message}`);
+    process.exit(2);
+  }
+  const out = new Set(), bad = [];
+  for (const line of text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)) {
+    const abs = path.resolve(ROOT, line);
+    const rel = path.relative(ROOT, abs);
+    let isFile = false;
+    try { isFile = fs.statSync(abs).isFile(); } catch { isFile = false; }
+    if (!isFile || !abs.endsWith('.test.js') || rel.startsWith('..') || path.isAbsolute(rel)) bad.push(line);
+    else out.add(abs);
+  }
+  if (bad.length) {
+    console.error(`js-suite: --files-from names ${bad.length} path(s) that are not .test.js files under ${ROOT}:`);
+    bad.forEach((b) => console.error('  ' + b));
+    process.exit(2);
+  }
+  return [...out];
+}
+const files = (filesFrom ? namedFiles(filesFrom) : discover(ROOT)).sort();
+const SOURCE = filesFrom ? `named by --files-from ${filesFrom}` : 'discovered';
 
 if (process.argv.includes('--list')) {
   files.forEach((f) => console.log(path.relative(ROOT, f)));
-  console.log(`\n${files.length} test files (${evidenceSkipped} test files skipped under *${EVIDENCE_SUFFIX})`);
+  console.log(`\n${files.length} test files${filesFrom ? ' ' + SOURCE : ''} (${evidenceSkipped} test files skipped under *${EVIDENCE_SUFFIX})`);
   process.exit(files.length ? 0 : 1);
 }
 
 // A green run over an empty set is strictly worse than no runner at all: it reports confidence
 // that was never measured. This is the same vacuity lesson arch_test and dream-gate both record.
 if (!files.length) {
+  if (filesFrom) {
+    console.error(`js-suite: --files-from ${filesFrom} named ZERO test files.`);
+    console.error('A selection of nothing checks nothing. Refusing to report a passing suite.');
+    process.exit(2);
+  }
   console.error('js-suite: discovered ZERO test files under ' + ROOT);
   console.error('That is a broken walker, not a clean repo. Refusing to report a passing suite.');
   process.exit(2);
@@ -480,7 +519,7 @@ if (buckets !== files.length) {
 const ranCount = [...green, ...failed, ...canary, ...canarySang, ...classErr, ...silent, ...crashed]
   .filter((e) => e.completed).length;
 const neither = files.length - ranCount - notRunFiles.length;
-console.log(`\nuniverse: ${files.length} test files discovered · ${ranCount} ran assertions to a summary · ` +
+console.log(`\nuniverse: ${files.length} test files ${SOURCE} · ${ranCount} ran assertions to a summary · ` +
             `${notRunFiles.length} declared NOT-RUN · ${neither} neither`);
 console.log(`  ${evidenceSkipped} test files skipped under *${EVIDENCE_SUFFIX} directories (copies kept as records, not run).`);
 console.log('  rule: every discovered file runs unconditionally, EXCEPT a file whose header declares');

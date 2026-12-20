@@ -1,0 +1,85 @@
+  ok   a tree with NO test files is refused, not reported green
+  ok   a passing file is green and the run exits 0
+  ok   a file that reaches its summary and fails is FAILED, not crashed
+  ok   a file that prints assertions then DIES is CRASHED, not failed
+  ok   exit 0 with no summary is SILENT — indistinguishable from testing nothing
+  ok   a declared EXPECTED-RED file that is red does not fail the run
+  ok   a declared EXPECTED-RED file that goes GREEN fails the run
+  ok   a file that only QUOTES the marker mid-line does not declare itself
+  ok   the marker below the header window does not declare the file
+  ok   a declared canary that CRASHES is reported as crashed, not excused
+  ok   a summary counting ZERO passes is SILENT, not green
+  ok   the middle-dot summary with passes is GREEN, not silent (L058 R2)
+  ok   the middle-dot summary with a failure is FAILED, not crashed
+  ok   the middle-dot summary with ZERO passes but a failure is FAILED, not silent
+  ok   the middle-dot summary counting ZERO of everything is still SILENT
+  ok   the same words with an UNMEASURED separator are not a summary — still SILENT
+  ok   a SILENT file fails the run — rule 2 holds per file, not just per tree
+  ok   node_modules is not walked
+  ok   a *_evidence directory is not walked, and a near-miss name still is
+  ok   the run prints how many evidence files it skipped, and a failing one does not fail the run
+  ok   all three real summary shapes count as completed
+  ok   a MACHINE-BOUND file whose universe is present runs and is an ordinary green
+  ok   a MACHINE-BOUND file whose universe is absent is NOT-RUN and does not fail the run
+  ok   the run prints how many files ran, how many were NOT-RUN, and the rule that decided
+  ok   a file that CRASHED is not counted among the files that ran
+  ok   every discovered file appears in exactly one bucket on the counting line
+  ok   a MACHINE-BOUND file that RUNS and fails is FAILED, not excused
+  ok   a MACHINE-BOUND file that CRASHES is CRASHED, not excused
+  ok   a MACHINE-BOUND file with no gate at all fails as GATE INERT
+  ok   a gate that only honours the runner's flag, and reads no corpus, fails as GATE INERT
+  ok   a NOT-RUN whose assertions PASS under force fails as GATE TOO STRICT
+  ok   a NOT-RUN whose forced run is RED is still NOT-RUN, and the forced result is printed
+  ok   a NOT-RUN on the machine the file calls home is a class error
+  ok   the same file away from home is an ordinary NOT-RUN
+  ok   a MACHINE-BOUND declaration missing root= or home= is a class error
+  ok   a MACHINE-BOUND file that prints no UNIVERSE line is a class error
+  ok   a NOT-RUN with an empty reason is a class error
+  ok   claiming NOT-RUN while ALSO completing a run is a class error
+  ok   declaring BOTH classes is refused rather than resolved by precedence
+  ok   a file that only QUOTES the MACHINE-BOUND marker does not declare itself
+  ok   the MACHINE-BOUND marker below the header window does not declare the file
+  ok   a NOT-RUN mentioned mid-line in output is prose, not a declaration
+  ok   an UNDECLARED file printing NOT-RUN gets no exemption from it
+  ok   CARRIER: the header describes the marker rule the code actually enforces
+  ok   CARRIER: the two narrowings the paragraph names are the two the runner applies
+  ok   --files-from runs only the named files, and says the run is a selection
+  ok   --files-from classifies a named red as FAILED and fails the run
+  ok   --files-from naming a file that is not a test file here exits 2 and names it
+  ok   --files-from with an empty list is refused, not reported green
+
+js-suite-self: 49 passed, 0 failed
+[32m✔ consonance\tools\js-suite.test.js [90m(4529.4646ms)[39m[39m
+  ok   a change to a tool selects the test that reads it, and not the others
+  ok   a test that names a different file with a similar name is not selected
+  ok   a test that reads the changed file through another module is selected, and says through which
+  ok   a module that only mentions a changed file, without requiring it, does not carry the change to its test
+  ok   a test that reads a changed non-JS file by name is selected
+  ok   a test that only cites a changed file in a comment is not selected
+  ok   a changed test file selects itself
+  ok   a test under a *_evidence directory is never selected
+  ok   a changed file under a *_evidence directory is a record and selects nothing
+  ok   a changed file no test reads is named as unread beside the tests that were selected
+  ok   a change that no test reads selects nothing and does not exit 0
+  ok   an empty diff selects nothing and does not exit 0
+  ok   a deleted file still selects the tests that name it
+  ok   a deleted test file is reported, not run
+  ok   a base that is not a commit fails loudly with exit 2
+  ok   no --base is a usage error, exit 2
+  ok   a changed Rust module gives a cargo filter for it and for the modules that name its file
+  ok   the probe bins and integration tests that read a changed Rust file run together in one unfiltered command
+  ok   a changed main.rs is reported as the whole crate, not narrowed
+  ok   a Rust-only change is not "checked nothing": the cargo filter is its check
+  ok   a run executes exactly the selected tests through js-suite and exits 0 when they are green
+  ok   a run whose selected test is red exits 1
+
+touched-tests-self: 22 passed, 0 failed
+[32m✔ consonance\tools\touched-tests.test.js [90m(9505.7891ms)[39m[39m
+[34mℹ tests 2[39m
+[34mℹ suites 0[39m
+[34mℹ pass 2[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 9517.0669[39m
