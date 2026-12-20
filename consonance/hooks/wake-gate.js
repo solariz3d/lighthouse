@@ -12,7 +12,9 @@
  * nothing. Other seats are never gated.
  *
  * THE WAKE: the last `compact_boundary` system row, or SessionStart `hook_success` attachment, in FILE order. The FIRST dispatch: no call_chair since
- * the wake already delivered. REQUIRED: required() below, the same list sessionstart-body.js (W3) prints for the librarian. OPENED WHOLE: a Read with
+ * the wake already delivered. REQUIRED: required()'s `need` below (the block sessionstart-body.js (W3) shares): on D the dated note alone, the
+ * other machine's handoffs not asked for there (the ceremony cut, 2026-12-20: 45 of 51 refusals named them, none caught); off D the note and the
+ * other machine's newest handoffs. OPENED WHOLE: a Read with
  * no offset and no limit (allow_large fine), or a shell segment that is one stage (no `|`, no stdout redirect) of cat / type / Get-Content / gc naming
  * the file with no -TotalCount, -Head, -Tail, -First or -Last; in both cases a result without the <persisted-output> tag. Paths are compared with
  * backslashes as slashes, case-folded. On a RESUME wake an open after the last compaction counts when the file's mtime is older than the open (the
@@ -72,7 +74,8 @@ function machineTag() {
 /** What the librarian is held to at a wake (W4) and pointed at (W3), by the date in each name, none more than a day ahead of `today`. A note is
  * YYYY-MM-DD.md or YYYY-MM-DD.<machine word>.md; the newest date wins, and on a tie this machine's own (L writes .laptop.md; D's plain name, and its
  * older .desktop.md, are D's), then a plain name, then by name. The same text is
- * in wake-gate.js and sessionstart-body.js; wake-gate.test.js compares the two and feeds both one repo. */
+ * in wake-gate.js and sessionstart-body.js; wake-gate.test.js compares the two and feeds both one repo. `need` is what the gate holds the seat
+ * to: on D, D's files only (the note; the other machine's handoffs stay a pointer, never a requirement there); elsewhere the note and handoffs. */
 function required(repo, machine, today) {
   const dated = (dir, re) => { try { return fs.readdirSync(path.join(repo, dir)).map((n) => ({ n, m: re.exec(n) })).filter((x) => x.m); } catch (_) { return []; } };
   const limit = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate() + 1)).toISOString().slice(0, 10);
@@ -86,8 +89,9 @@ function required(repo, machine, today) {
   const skips = [];
   if (!notes.length) skips.push('no-note');
   if (!other) skips.push('no-machine'); else if (!newest) skips.push('no-handoff');
-  return { note: notes.length ? `exo_memory/librarian/${notes[0].n}` : null, other,
-    handoffs: offs.filter((x) => x.m[1] === newest).map((x) => `exo_memory/loop/${x.n}`).sort(), skips };
+  const note = notes.length ? `exo_memory/librarian/${notes[0].n}` : null;
+  const handoffs = offs.filter((x) => x.m[1] === newest).map((x) => `exo_memory/loop/${x.n}`).sort();
+  return { note, other, handoffs, need: [note, ...(machine === 'D' ? [] : handoffs)].filter(Boolean), skips };
 }
 // W3/W4 required: end
 
@@ -251,7 +255,7 @@ function main() {
   let d;
   try {
     const r = required(repo, machine, now());
-    const need = [r.note, ...r.handoffs].filter(Boolean);
+    const need = r.need;
     const rows = rowsOf(readEntries(payload.transcript_path)), w = wakeIndex(rows);
     const files = {};
     for (const rel of need) {
@@ -281,7 +285,7 @@ function replay(file, repo, machine) {
     const ring = m && Array.isArray(m.content) && m.content.find((p) => p && p.type === 'tool_use' && p.name === GATED_TOOL);
     if (!ring || e.isSidechain) return;
     const r = required(repo, machine, new Date(e.timestamp || Date.now()));
-    const need = [r.note, ...r.handoffs].filter(Boolean), files = {};
+    const need = r.need, files = {};
     for (const rel of need) { try { files[rel] = { lines: fileLines(path.join(repo, rel)), mtime: null, start: 1 }; } catch (_) { files[rel] = { lines: [], mtime: null, start: 1 }; } }   // the replay has no ledger: whole
     const d = decide({ rows: rowsOf(entries), need, skips: r.skips, files, toolUseId: ring.id, text: String((ring.input && ring.input.text) || '') });
     const k = `${d.decision} ${d.kind}`; tally[k] = (tally[k] || 0) + 1; seen.push({ t: e.timestamp, decision: d.decision, kind: d.kind, missing: d.missing.length });

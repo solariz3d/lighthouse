@@ -13,7 +13,8 @@
  *   <that line, at most 1,000 characters>
  *
  * For the LIBRARIAN's cwd only, a second line: its newest dated note, the Third Place's newest file and the other machine's newest handoffs, each
- * picked by the DATE IN ITS NAME (a pull stamps every file with one mtime), read at HEAD <sha>. required() is the list W4's wake gate holds the seat to;
+ * picked by the DATE IN ITS NAME (a pull stamps every file with one mtime), read at HEAD <sha>. required()'s `need` is what W4's wake gate holds the
+ * seat to (on D the note alone; the handoffs printed here are a pointer there);
  * wake-gate.js carries the same function and a test feeds both one repo.
  * L305: then the not-OK lines of `consonance/tools/handoff-check.js --fast --not-ok` (git only, no network; its hooks and releases lines are
  * the last full run's, dated), so what this machine owes the other is in front of the librarian at every wake. Bounded at 3.5 s.
@@ -127,7 +128,8 @@ function originSynced(repo) {
 /** What the librarian is held to at a wake (W4) and pointed at (W3), by the date in each name, none more than a day ahead of `today`. A note is
  * YYYY-MM-DD.md or YYYY-MM-DD.<machine word>.md; the newest date wins, and on a tie this machine's own (L writes .laptop.md; D's plain name, and its
  * older .desktop.md, are D's), then a plain name, then by name. The same text is
- * in wake-gate.js and sessionstart-body.js; wake-gate.test.js compares the two and feeds both one repo. */
+ * in wake-gate.js and sessionstart-body.js; wake-gate.test.js compares the two and feeds both one repo. `need` is what the gate holds the seat
+ * to: on D, D's files only (the note; the other machine's handoffs stay a pointer, never a requirement there); elsewhere the note and handoffs. */
 function required(repo, machine, today) {
   const dated = (dir, re) => { try { return fs.readdirSync(path.join(repo, dir)).map((n) => ({ n, m: re.exec(n) })).filter((x) => x.m); } catch (_) { return []; } };
   const limit = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate() + 1)).toISOString().slice(0, 10);
@@ -141,8 +143,9 @@ function required(repo, machine, today) {
   const skips = [];
   if (!notes.length) skips.push('no-note');
   if (!other) skips.push('no-machine'); else if (!newest) skips.push('no-handoff');
-  return { note: notes.length ? `exo_memory/librarian/${notes[0].n}` : null, other,
-    handoffs: offs.filter((x) => x.m[1] === newest).map((x) => `exo_memory/loop/${x.n}`).sort(), skips };
+  const note = notes.length ? `exo_memory/librarian/${notes[0].n}` : null;
+  const handoffs = offs.filter((x) => x.m[1] === newest).map((x) => `exo_memory/loop/${x.n}`).sort();
+  return { note, other, handoffs, need: [note, ...(machine === 'D' ? [] : handoffs)].filter(Boolean), skips };
 }
 // W3/W4 required: end
 /** The Third Place's newest file, by the date in its name (ties: the later name). */

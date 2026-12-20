@@ -21,6 +21,9 @@ const REPO = path.join(__dirname, '..', '..');
 const tmp = (p) => require('../tools/scratch.js').mkdtemp(p);
 const SID = '0c0c0c0b-0000-4000-8000-00000000115b';
 const NOTE = 'exo_memory/librarian/2026-11-13.md', LH = 'exo_memory/loop/handoff_lighthouse_2026-11-13-L.md', DZ = 'exo_memory/loop/handoff_dreamzone3_2026-11-13-L.md';
+// AMENDED (the ceremony cut, 2026-12-20): on D the gate no longer asks for the other machine's handoffs, so the handoff rows run on L, where it
+// still does (and warns): the same two handoffs, written by D.
+const LHD = LH.replace(/-L\.md$/, '-D.md'), DZD = DZ.replace(/-L\.md$/, '-D.md');
 
 /** A room repo holding `files` (repo-relative -> a size in bytes, one line of x; or the file's own text), each with mtime `at`. */
 const textOf = (n) => Array.from({ length: n }, (_, i) => `line ${i + 1} of the note`).join('\n') + '\n';
@@ -107,11 +110,14 @@ test('W4 (RED FIRST) the recorded 14:46:27Z ring is refused: the note (grep and 
   const g = gate(recorded1446(), { repo: R1446() });
   assert.strictEqual(g.status, 0);
   assert.ok(g.deny, 'denied');
-  assert.deepStrictEqual(g.row.missing.sort(), [DZ, NOTE].sort());
-  assert.deepStrictEqual(g.row.satisfied, [LH], 'the one-stage cat of the lighthouse handoff counts');
+  // AMENDED (the ceremony cut, 2026-12-20): on D only the note is asked for; L's two handoffs are neither missing nor satisfied. The one-stage
+  // cat this ring made of the lighthouse handoff is counted in the ALLOW row below, on L.
+  assert.deepStrictEqual(g.row.missing, [NOTE]);
+  assert.deepStrictEqual(g.row.satisfied, []);
   assert.strictEqual(g.row.decision, 'deny');
   assert.strictEqual(g.row.wake.kind, 'resume');
-  for (const m of [NOTE, DZ]) assert.ok(g.reason.includes(m), `the refusal names ${m}`);
+  assert.ok(g.reason.includes(NOTE), 'the refusal names the note');
+  assert.ok(!g.reason.includes(DZ), 'and not L\'s handoff');
   // AMENDED (the wake gate's ruled bar, pane P, 2026-11-13): the refusal used to say "one Read, no offset or limit, allow_large"; what counts now
   // is the lines a read returned, so it names the missing LINES and says an offset and a limit are fine.
   assert.match(g.reason, new RegExp(`${NOTE.replace(/[./]/g, '\\$&')}: lines 1`));
@@ -132,15 +138,22 @@ test('W4 the recorded 2026-11-11 ring: three plain Reads with BACKSLASH paths sa
   const g = gate(rows, { repo, now: '2026-11-11T09:13:22-06:00' });
   assert.ok(g.deny);
   assert.deepStrictEqual(g.row.missing, ['exo_memory/librarian/2026-11-11.md']);
-  assert.strictEqual(g.row.satisfied.length, 3, 'all three handoffs, read by backslash paths');
+  // AMENDED (the ceremony cut, 2026-12-20): on D the three -L handoffs are not asked for, so (b) is held on the note: a plain Read of it by a
+  // BACKSLASH path is what lets the ring through.
+  assert.strictEqual(g.row.satisfied.length, 0, 'the handoffs are not asked for on D');
+  const ok = gate([...rows, call('2026-11-11T15:00:00Z', 'Read', { file_path: win('exo_memory/librarian/2026-11-11.md') }, { lines: [1, 1] })], { repo, now: '2026-11-11T09:13:22-06:00' });
+  assert.ok(!ok.deny, ok.reason);
+  assert.strictEqual(ok.row.kind, 'opened');
 });
 
 test('W4 ALLOW: every required file opened whole since the wake (a Read with allow_large, a one-stage cat, a Get-Content)', () => {
   n = 0;
-  const repo = R1446();
+  // AMENDED (the ceremony cut, 2026-12-20): on L, where the handoffs are still asked for; on D the cat and the Get-Content would count nothing.
+  const repo = room({ [NOTE]: 61668, [LHD]: 7612, [DZD]: 13826 });
   const rows = [wakeRow('2026-11-13T14:42:47.130Z', 'resume'), call('2026-11-13T14:43:00Z', 'Read', { file_path: path.join(repo, NOTE), allow_large: true }, { lines: [1, 1] }),
-    sh('2026-11-13T14:43:10Z', `cd R && cat ${LH}`, 7612), call('2026-11-13T14:43:20Z', 'PowerShell', { command: `Get-Content ${DZ}` }, { len: 13826 })];
-  const g = gate(rows, { repo });
+    sh('2026-11-13T14:43:10Z', `cd R && cat ${LHD}`, 7612), call('2026-11-13T14:43:20Z', 'PowerShell', { command: `Get-Content ${DZD}` }, { len: 13826 })];
+  const g = gate(rows, { repo, machine: 'L' });
+  assert.deepStrictEqual(g.row.satisfied.sort(), [DZD, LHD, NOTE].sort(), 'all three counted');
   assert.ok(!g.deny, g.reason);
   assert.strictEqual(g.row.decision, 'allow');
   assert.strictEqual(g.row.kind, 'opened');
@@ -225,11 +238,12 @@ test('W4 skips are recorded: no note and no machine tag fails open with nothing 
   assert.deepStrictEqual(g.row.skips.sort(), ['no-machine', 'no-note']);
 });
 
-test('W4 two handoffs on the newest date are both required; the other machine\'s older ones and this machine\'s are not', () => {
+// AMENDED (the ceremony cut, 2026-12-20): run on L, where the other machine's handoffs are still the list (D's); on D they no longer are.
+test('W4 off D, two handoffs on the newest date are both required; the other machine\'s older ones and this machine\'s are not', () => {
   n = 0;
-  const repo = room({ [NOTE]: 10, [LH]: 10, [DZ]: 10, 'exo_memory/loop/handoff_t180_2026-11-11-L.md': 10, 'exo_memory/loop/handoff_lighthouse_2026-11-13-D.md': 10 });
-  const g = gate([wakeRow('2026-11-13T14:42:47Z', 'resume')], { repo });
-  assert.deepStrictEqual(g.row.missing.sort(), [DZ, LH, NOTE].sort());
+  const repo = room({ [NOTE]: 10, [LHD]: 10, [DZD]: 10, 'exo_memory/loop/handoff_t180_2026-11-11-D.md': 10, [LH]: 10 });
+  const g = gate([wakeRow('2026-11-13T14:42:47Z', 'resume')], { repo, machine: 'L' });
+  assert.deepStrictEqual(g.row.missing.sort(), [DZD, LHD, NOTE].sort());
 });
 
 test('W4 [interrupt] in the ring passes and is recorded', () => {
@@ -309,8 +323,8 @@ function wakeAt1646(extra = []) {
     call('2026-11-13T22:47:30Z', 'Read', { file_path: '', offset: 690 }, { lines: [690, 754] }),
     call('2026-11-13T22:47:40Z', 'Read', { file_path: '' }, { lines: [1, 3] }), call('2026-11-13T22:47:41Z', 'Read', { file_path: '' }, { lines: [1, 3] }), ...extra];
 }
-function bind(rows, repo) {   // point each Read at its file, in order: note, note, handoff, handoff, then any extra Reads of the note
-  const files = [NOTE, NOTE, LH, DZ];
+function bind(rows, repo, [h1, h2] = [LH, DZ]) {   // point each Read at its file, in order: note, note, handoff, handoff, then any extra Reads of the note
+  const files = [NOTE, NOTE, h1, h2];
   let k = 0;
   for (const r of rows.flat()) { const u = r.message && r.message.content && r.message.content[0]; if (u && u.type === 'tool_use' && u.name === 'Read' && !u.input.file_path) u.input.file_path = path.join(repo, files[k++] || NOTE); }
   return rows;
@@ -350,11 +364,12 @@ test('WG-BAR the previous wake is the same SESSION and the same NOTE, more than 
   assert.strictEqual(gate(rows(), { repo, now: NOW1646, ledger: [PREV(900)] }).row.start[NOTE], 1, 'a recorded count beyond the note now (it shrank): whole');
 });
 test('WG-BAR the handoffs stay whole: a handoff read in part is named, with its missing lines', () => {
-  const repo = room({ [NOTE]: N754, [LH]: textOf(10), [DZ]: textOf(3) });
-  const g = gate(bind(wakeAt1646([call('2026-11-13T22:48:00Z', 'Read', { file_path: '', offset: 543 }, { lines: [543, 754] })]), repo), { repo, now: NOW1646, ledger: [PREV(542)] });
-  assert.ok(g.deny);
-  assert.deepStrictEqual(g.row.missing, [LH]);
-  assert.strictEqual(g.row.ranges[LH], '4-10');
+  // AMENDED (the ceremony cut, 2026-12-20): on L, where the handoffs are still asked for (and the gate warns); on D they no longer are.
+  const repo = room({ [NOTE]: N754, [LHD]: textOf(10), [DZD]: textOf(3) });
+  const g = gate(bind(wakeAt1646([call('2026-11-13T22:48:00Z', 'Read', { file_path: '', offset: 543 }, { lines: [543, 754] })]), repo, [LHD, DZD]), { repo, machine: 'L', now: NOW1646, ledger: [PREV(542)] });
+  assert.strictEqual(g.row.decision, 'warn');
+  assert.deepStrictEqual(g.row.missing, [LHD]);
+  assert.strictEqual(g.row.ranges[LHD], '4-10');
 });
 test('WG-BAR a shell cat covers the lines of the file its result actually holds, in order from line 1; a cut result covers only what came back', () => {
   const repo = room({ [NOTE]: textOf(5), [LH]: textOf(3), [DZ]: textOf(3) });
@@ -414,4 +429,48 @@ test('W3/W4 a note dated two days ahead is passed over, whatever machine wrote i
 test('W3/W4 a folder with no dated note is the no-note skip', () => {
   const r = require('./wake-gate.js').required(room({ [LIB + 'README.md']: 1, [LIB + '2026-12-15.laptop.notes.txt']: 1 }), 'L', NIGHT);
   assert.deepStrictEqual([r.note, r.skips.includes('no-note')], [null, true]);
+});
+
+// ── On D, D's files only (the ceremony cut, item 7): the wake gate's ledger showed 58 refusals and no catch, 45 of the 51 "missing" ones naming the
+// other machine's handoff while the seat sat on D. On D it holds the seat to the note alone; the other machine's handoffs stay in the [room] pointer
+// (sessionstart-body.js) and are still the gate's list off D, where it only warns. ──
+const LH16 = 'exo_memory/loop/handoff_lighthouse_2026-12-16-L.md', NOTE20 = 'exo_memory/librarian/2026-12-20.md';
+const DAWN = '2026-12-20T04:39:00-06:00';
+const roomD = () => room({ [NOTE20]: textOf(4), [LH16]: textOf(31) }, '2026-12-20T03:00:00-06:00');
+
+test('D-ONLY on D, the note returned whole lets the first ring through though the other machine\'s newest handoff was never read', () => {
+  n = 0;
+  const repo = roomD();
+  const g = gate([wakeRow('2026-12-20T10:30:00Z', 'resume'), call('2026-12-20T10:31:00Z', 'Read', { file_path: path.join(repo, NOTE20) }, { lines: [1, 4] })], { repo, now: DAWN });
+  assert.ok(!g.deny, `allowed (row: ${JSON.stringify(g.row && g.row.missing)})`);
+  assert.strictEqual(g.row.decision, 'allow');
+  assert.strictEqual(g.row.kind, 'opened');
+  assert.deepStrictEqual(g.row.satisfied, [NOTE20]);
+});
+
+test('D-ONLY on D, the note unread is still refused, and the refusal names the note and not the other machine\'s handoff', () => {
+  n = 0;
+  const g = gate([wakeRow('2026-12-20T10:30:00Z', 'resume')], { repo: roomD(), now: DAWN });
+  assert.ok(g.deny);
+  assert.deepStrictEqual(g.row.missing, [NOTE20]);
+  assert.ok(!g.reason.includes(LH16), 'the handoff is not asked for');
+});
+
+test('D-ONLY off D the other machine\'s handoffs are still the list: on L an unread D handoff is named in the warning row', () => {
+  n = 0;
+  const HD = 'exo_memory/loop/handoff_lighthouse_2026-12-19-D.md';
+  const repo = room({ [NOTE20]: textOf(4), [HD]: textOf(5) }, '2026-12-20T03:00:00-06:00');
+  const g = gate([wakeRow('2026-12-20T10:30:00Z', 'resume'), call('2026-12-20T10:31:00Z', 'Read', { file_path: path.join(repo, NOTE20) }, { lines: [1, 4] })], { repo, machine: 'L', now: DAWN });
+  assert.ok(!g.deny);
+  assert.strictEqual(g.row.decision, 'warn');
+  assert.deepStrictEqual(g.row.missing, [HD]);
+});
+
+test('D-ONLY --replay on D judges by D\'s list: the note returned whole is an allow', async () => {
+  n = 0;
+  const repo = roomD();
+  const rows = [wakeRow('2026-12-20T10:30:00Z', 'resume'), call('2026-12-20T10:31:00Z', 'Read', { file_path: path.join(repo, NOTE20) }, { lines: [1, 4] }),
+    [{ type: 'assistant', timestamp: '2026-12-20T10:39:00Z', message: { role: 'assistant', content: [{ type: 'tool_use', id: 'toolu_ring', name: 'mcp__consonance__call_chair', input: { text: 'x' } }] } }]];
+  const out = await require('./wake-gate.js').replay(transcriptFile(rows), repo, 'D');
+  assert.deepStrictEqual(out.tally, { 'allow opened': 1 });
 });
