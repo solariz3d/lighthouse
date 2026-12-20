@@ -1,0 +1,99 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+   Compiling consonance v0.2.0 (C:\consonance-scratch\c-d750-tailer\consonance\src-tauri)
+warning: unused doc comment
+     --> src\main.rs:10134:1
+      |
+10134 | / /// L237 call 1 (packet_intake_ceiling_BC_2026-11-25.md): THE GLOBAL FILE COUNTS. Claude Code loads `~/.claude/CLAUDE.md`
+10135 | | /// beside a seat's own CLAUDE.md and now warns on the two together, so a shelf budgeted to the single-file cap landed over it
+10136 | | /// at every launch (the Third Place at 152,320 with the global file's 7,479 B). Both shelves subtract this from their budget.
+10137 | | /// Read at each build, 0 when absent. Bytes, so it is never smaller than the host's character count.
+10138 | | /// Under `cargo test` the host's file is NOT read (as `~/.consonance.json` is not, `intake_light`): a row sets the size it means.
+      | |_---------------------------------------------------------------------------------------------------------------------------------^
+      |   |
+      |   rustdoc does not generate documentation for macro invocations
+      |
+      = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+      = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `HashMap`
+     --> src\main.rs:23516:28
+      |
+23516 |     use std::collections::{HashMap, HashSet};
+      |                            ^^^^^^^
+      |
+      = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `ratio`
+    --> src\cochlea.rs:3004:13
+     |
+3004 |         let ratio = |track: &[Option<f32>]| -> (f32, f32) {
+     |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_ratio`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `sr`
+    --> src\cochlea.rs:3157:13
+     |
+3157 |         let sr = 46.875;
+     |             ^^ help: if this is intentional, prefix it with an underscore: `_sr`
+
+warning: unused variable: `live`
+    --> src\main.rs:3072:84
+     |
+3072 |     fn look(&mut self, path: &Path, stored: impl FnOnce() -> Option<OffsetRecord>, live: impl FnOnce() -> bool) -> TailLook {
+     |                                                                                    ^^^^ help: if this is intentional, prefix it with an underscore: `_live`
+
+warning: unused variable: `rows`
+     --> src\main.rs:23774:14
+      |
+23774 |         let (rows, flags) = render(&format!("❯ {msg}"));
+      |              ^^^^ help: if this is intentional, prefix it with an underscore: `_rows`
+
+warning: function `sysdrive` is never used
+   --> src\main.rs:552:4
+    |
+552 | fn sysdrive() -> String {
+    |    ^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `label` is never used
+    --> src\main.rs:7118:8
+     |
+7111 | impl MapTier {
+     | ------------ method in this implementation
+...
+7118 |     fn label(&self) -> &'static str {
+     |        ^^^^^
+
+warning: `consonance` (bin "consonance" test) generated 8 warnings (run `cargo fix --bin "consonance" -p consonance --tests` to apply 5 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 33.32s
+     Running unittests src\main.rs (C:\consonance-scratch\.build\C\debug\deps\consonance-99995e0d7afe289f.exe)
+
+running 4 tests
+test tailer_fresh_tests::a_closed_pane_whose_transcript_is_gone_still_ends_its_tailer ... ok
+test tailer_fresh_tests::after_going_fresh_a_reply_written_past_the_reaper_reaches_the_board ... FAILED
+test tailer_fresh_tests::a_second_fresh_before_the_first_new_transcript_still_reaches_the_board_whole ... FAILED
+test tailer_fresh_tests::a_tailer_waiting_for_a_first_transcript_does_not_end ... ok
+
+failures:
+
+---- tailer_fresh_tests::after_going_fresh_a_reply_written_past_the_reaper_reaches_the_board stdout ----
+
+thread 'tailer_fresh_tests::after_going_fresh_a_reply_written_past_the_reaper_reaches_the_board' (28676) panicked at src\main.rs:3190:9:
+the tailer ended while its seat was live
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tailer_fresh_tests::a_second_fresh_before_the_first_new_transcript_still_reaches_the_board_whole stdout ----
+
+thread 'tailer_fresh_tests::a_second_fresh_before_the_first_new_transcript_still_reaches_the_board_whole' (24748) panicked at src\main.rs:3203:9:
+assertion failed: go_fresh_and_wait(&mut c, &path, &attic, TAIL_REAP_MISSES + 10, &mut visit)
+
+
+failures:
+    tailer_fresh_tests::a_second_fresh_before_the_first_new_transcript_still_reaches_the_board_whole
+    tailer_fresh_tests::after_going_fresh_a_reply_written_past_the_reaper_reaches_the_board
+
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 2002 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `--bin consonance`

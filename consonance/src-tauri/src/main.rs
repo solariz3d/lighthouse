@@ -3040,9 +3040,212 @@ fn read_before(path: &Path, offset: u64) -> String {
     if start > 0 { s.split_once('\n').map(|(_, r)| r.to_string()).unwrap_or_default() } else { s }
 }
 
+/// Looks at a missing transcript, once the file has existed, before the tailer may end (250 ms each: about 3 min).
+const TAIL_REAP_MISSES: u32 = 720;
+
+/// The tailer's place in one pane's transcript, and its watch for the file going away. `look` is one 250 ms tick of `start_tailer`,
+/// taken out of the thread so a test can drive it over a real file: what to post, and when the tailer ends.
+#[derive(Default)]
+struct TailCursor {
+    offset: u64,
+    resolved: bool,
+    head: u64,
+    misses: u32,
+    seen: bool, // has the transcript ever existed?
+}
+
+/// What one look found: the tailer ends, or the complete new lines (maybe none), with the first sighting's resume point and length.
+enum TailLook {
+    Stop,
+    Read { first: Option<(u64, u64)>, data: Vec<u8> },
+}
+
+/// Is the seat's session still one that can write its transcript: its child is in the pane map, or it is being started again
+/// (`reopening`, held from before the kill until the new child is in).
+fn seat_still_live(in_map: bool, restarting: bool) -> bool {
+    in_map || restarting
+}
+
+impl TailCursor {
+    /// `stored` is the persisted offset, asked once at the first sighting. `live` is asked only when the file has been gone past
+    /// the reaper.
+    fn look(&mut self, path: &Path, stored: impl FnOnce() -> Option<OffsetRecord>, live: impl FnOnce() -> bool) -> TailLook {
+        let none = TailLook::Read { first: None, data: Vec::new() };
+        let len = match fs::metadata(path) {
+            Ok(m) => m.len(),
+            Err(_) => {
+                self.misses = self.misses.saturating_add(1);
+                if self.seen && self.misses > TAIL_REAP_MISSES && !live() {
+                    return TailLook::Stop;
+                }
+                return none;
+            }
+        };
+        self.seen = true;
+        self.misses = 0;
+        let mut first = None;
+        if !self.resolved {
+            self.head = read_head(path);
+            self.offset = resume_offset(stored().as_ref(), len, self.head);
+            self.resolved = true;
+            first = Some((self.offset, len));
+        }
+        if len < self.offset {
+            self.offset = 0; // truncated out from under us; re-read rather than skip
+        }
+        if len <= self.offset {
+            return TailLook::Read { first, data: Vec::new() };
+        }
+        // A file that shrank and regrew, or was replaced, is a different file: re-fingerprint
+        // and let resume_offset decide again rather than trusting a stale head forever.
+        let now_head = read_head(path);
+        if now_head != self.head {
+            self.head = now_head;
+            self.offset = 0;
+        }
+        let Ok(mut f) = fs::File::open(path) else { return TailLook::Read { first, data: Vec::new() } };
+        if f.seek(SeekFrom::Start(self.offset)).is_err() {
+            return TailLook::Read { first, data: Vec::new() };
+        }
+        let mut data = Vec::new();
+        if f.read_to_end(&mut data).is_err() {
+            return TailLook::Read { first, data: Vec::new() };
+        }
+        match data.iter().rposition(|&b| b == b'\n') {
+            Some(pos) => {
+                self.offset += (pos + 1) as u64;
+                data.truncate(pos + 1);
+                TailLook::Read { first, data }
+            }
+            None => TailLook::Read { first, data: Vec::new() },
+        }
+    }
+}
+
+#[cfg(test)]
+mod tailer_fresh_tests {
+    use super::*;
+
+    const SID: &str = "0c0c0c0b-0000-4000-8000-0000000000aa";
+
+    /// A transcript as a session writes it: its own head line, then a ring and the seat's reply.
+    fn session(leaf: &str, ring: &str, reply: &str) -> String {
+        [
+            serde_json::json!({"type":"last-prompt","leafUuid":leaf,"sessionId":SID}).to_string(),
+            serde_json::json!({"type":"user","message":{"role":"user","content":ring}}).to_string(),
+            serde_json::json!({"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":reply}]}}).to_string(),
+        ]
+        .join("\n")
+            + "\n"
+    }
+
+    /// The scratch transcript at its fixed path, and the attic a fresh start moves it to.
+    fn layout(tag: &str) -> (crate::test_scratch::Scratch, PathBuf, PathBuf) {
+        let root = crate::test_scratch::root().join(format!("d750-tailer-{}-{tag}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("projects")).unwrap();
+        fs::create_dir_all(root.join("attic")).unwrap();
+        let path = root.join("projects").join(format!("{SID}.jsonl"));
+        let attic = root.join("attic").join(format!("{SID}.stamp.jsonl"));
+        (crate::test_scratch::Scratch::owning(root), path, attic)
+    }
+
+    /// One tick of the tailer: None when it ends, else the turns it would post (the tailer's own extract_turn_tracked).
+    fn tick(c: &mut TailCursor, path: &Path, in_map: bool, restarting: bool, visit: &mut TailVisit) -> Option<Vec<String>> {
+        match c.look(path, || None, || seat_still_live(in_map, restarting)) {
+            TailLook::Stop => None,
+            TailLook::Read { data, .. } => Some(
+                data.split(|&b| b == b'\n')
+                    .filter_map(|l| serde_json::from_slice::<serde_json::Value>(l).ok())
+                    .filter_map(|v| extract_turn_tracked(&v, visit).map(|(_, t)| t))
+                    .collect(),
+            ),
+        }
+    }
+
+    /// The respawn as `fixed_seat_respawn_fresh` runs it: the seat is marked restarting and leaves the map, its transcript goes to
+    /// the attic, then the new child is in the map; the tailer looks the whole time. Returns false if the tailer ended.
+    fn go_fresh_and_wait(c: &mut TailCursor, path: &Path, attic: &Path, ticks: u32, visit: &mut TailVisit) -> bool {
+        if tick(c, path, false, true, visit).is_none() {
+            return false;
+        }
+        fs::rename(path, attic).unwrap();
+        for _ in 0..ticks {
+            match tick(c, path, true, false, visit) {
+                None => return false,
+                Some(t) => assert!(t.is_empty(), "nothing to post while no transcript is on disk"),
+            }
+        }
+        true
+    }
+
+    #[test]
+    fn after_going_fresh_a_reply_written_past_the_reaper_reaches_the_board() {
+        let (_s, path, attic) = layout("primary");
+        let mut c = TailCursor::default();
+        let mut visit = TailVisit::default();
+        fs::write(&path, session("leaf-old", "[chair:MAIN] the first ring", "the old reply")).unwrap();
+        assert_eq!(tick(&mut c, &path, true, false, &mut visit).unwrap(), vec!["[chair:MAIN] the first ring", "the old reply"]);
+        // the new session writes nothing until its first exchange, here well past the ~3 min reaper
+        assert!(go_fresh_and_wait(&mut c, &path, &attic, TAIL_REAP_MISSES * 3, &mut visit), "the tailer ended while its seat was live");
+        fs::write(&path, session("leaf-new", "[graph:D1] a ring after the fresh start", "the reply after going fresh")).unwrap();
+        let posted = tick(&mut c, &path, true, false, &mut visit).expect("the tailer is still running");
+        assert_eq!(posted, vec!["[graph:D1] a ring after the fresh start", "the reply after going fresh"]);
+    }
+
+    #[test]
+    fn a_second_fresh_before_the_first_new_transcript_still_reaches_the_board_whole() {
+        let (_s, path, attic) = layout("second");
+        let mut c = TailCursor::default();
+        let mut visit = TailVisit::default();
+        fs::write(&path, session("leaf-a", "[chair:MAIN] a", "a short old reply")).unwrap();
+        tick(&mut c, &path, true, false, &mut visit).unwrap();
+        assert!(go_fresh_and_wait(&mut c, &path, &attic, TAIL_REAP_MISSES + 10, &mut visit));
+        // goes fresh again with no transcript written in between: out of the map, restarting, the file still absent
+        assert!(go_fresh_and_wait_no_file(&mut c, &path, &mut visit), "the second respawn's window ended the tailer");
+        // the new transcript is LONGER than where the old one was read to, so only its head tells it apart
+        let long = "x".repeat(4000);
+        fs::write(&path, session("leaf-b", "[chair:MAIN] b", &format!("the reply after the second fresh {long}"))).unwrap();
+        let posted = tick(&mut c, &path, true, false, &mut visit).expect("the tailer is still running");
+        assert_eq!(posted.len(), 2, "both turns of the new session, from its first byte");
+        assert!(posted[1].starts_with("the reply after the second fresh"));
+    }
+
+    /// The second respawn when there is no file to move: a tick out of the map while restarting, then back in.
+    fn go_fresh_and_wait_no_file(c: &mut TailCursor, path: &Path, visit: &mut TailVisit) -> bool {
+        tick(c, path, false, true, visit).is_some() && tick(c, path, true, false, visit).is_some()
+    }
+
+    #[test]
+    fn a_closed_pane_whose_transcript_is_gone_still_ends_its_tailer() {
+        let (_s, path, attic) = layout("closed");
+        let mut c = TailCursor::default();
+        let mut visit = TailVisit::default();
+        fs::write(&path, session("leaf-c", "[chair:MAIN] c", "a reply")).unwrap();
+        tick(&mut c, &path, true, false, &mut visit).unwrap();
+        fs::rename(&path, &attic).unwrap();
+        for i in 0..TAIL_REAP_MISSES {
+            assert!(tick(&mut c, &path, false, false, &mut visit).is_some(), "ended early, at look {i}");
+        }
+        assert!(tick(&mut c, &path, false, false, &mut visit).is_none(), "a closed pane's tailer ends once the reaper is past");
+    }
+
+    #[test]
+    fn a_tailer_waiting_for_a_first_transcript_does_not_end() {
+        let (_s, path, _attic) = layout("unborn");
+        let mut c = TailCursor::default();
+        let mut visit = TailVisit::default();
+        for _ in 0..TAIL_REAP_MISSES * 2 {
+            assert!(tick(&mut c, &path, false, false, &mut visit).is_some());
+        }
+    }
+}
+
 // poll the transcript (250ms + a size watermark) and emit each new complete turn.
-// v1 simplification: the tailer thread runs until the file is gone for ~3 min; it does
-// not yet stop on pane close (a sleeping loop, negligible for a handful of panes).
+// v1 simplification: the tailer thread runs until the file is gone for ~3 min and its pane is
+// closed (`seat_still_live`); it does not yet stop on pane close while the file stays (a
+// sleeping loop, negligible for a handful of panes). A seat started again on its own id (going
+// fresh, a retire, a ↻) keeps this one tailer: its new transcript is the same path.
 // The 3-min reaper only arms AFTER the file has existed once: a fresh spawn writes its
 // transcript on the first exchange, which can come minutes after launch — a tailer that
 // died waiting for the birth left the pane invisible to the board/committee (2026-07-13).
@@ -3072,28 +3275,21 @@ fn start_tailer(
         // Cycle 3b: resolved from the persisted map on the first sighting, not assumed to be 0.
         // Deferred until the file exists so the fingerprint is taken from the real transcript
         // rather than from an absent one.
-        let mut offset: u64 = 0;
-        let mut resolved = false;
-        let mut head: u64 = 0;
-        let mut misses = 0u32;
-        let mut seen = false; // has the transcript ever existed?
+        let mut cursor = TailCursor::default();
         let mut visit_state = TailVisit::default(); // D476: is the last prompt a keep-warm visit?
         loop {
             std::thread::sleep(Duration::from_millis(250));
-            let len = match fs::metadata(&path) {
-                Ok(m) => m.len(),
-                Err(_) => {
-                    misses += 1;
-                    if seen && misses > 720 { break; }
-                    continue;
-                }
+            // A seat going fresh moves its transcript to the attic, and the new session writes the same path only at its first
+            // record, often past the reaper: so the tailer ends only for a pane that is closed, not for one being started again.
+            let live = || {
+                let in_map = app.state::<Panes>().0.lock().map(|m| m.contains_key(&pane_id)).unwrap_or(false);
+                seat_still_live(in_map, harvest_guard::recover(reopening().lock()).contains(&pane_id))
             };
-            seen = true;
-            misses = 0;
-            if !resolved {
-                head = read_head(&path);
-                offset = resume_offset(offsets.lock().unwrap().get(&pane_id), len, head);
-                resolved = true;
+            let (first, data) = match cursor.look(&path, || offsets.lock().unwrap().get(&pane_id).cloned(), live) {
+                TailLook::Stop => break,
+                TailLook::Read { first, data } => (first, data),
+            };
+            if let Some((offset, len)) = first {
                 // D476: a tailer resuming mid-transcript derives whether its last prompt was a keep-warm visit (the restart fold)
                 if offset > 0 {
                     visit_state = tail_visit_resume(&read_before(&path, offset));
@@ -3104,42 +3300,17 @@ fn start_tailer(
                     backfill_note_pane(&pane_id);
                 }
             }
-            if len < offset {
-                offset = 0; // truncated out from under us; re-read rather than skip
-            }
-            if len <= offset {
-                continue;
-            }
-            // A file that shrank and regrew, or was replaced, is a different file: re-fingerprint
-            // and let resume_offset decide again rather than trusting a stale head forever.
-            let now_head = read_head(&path);
-            if now_head != head {
-                head = now_head;
-                offset = 0;
-            }
-            let mut f = match fs::File::open(&path) {
-                Ok(f) => f,
-                Err(_) => continue,
-            };
-            if f.seek(SeekFrom::Start(offset)).is_err() {
-                continue;
-            }
-            let mut data = Vec::new();
-            if f.read_to_end(&mut data).is_err() {
-                continue;
-            }
-            if let Some(pos) = data.iter().rposition(|&b| b == b'\n') {
-                offset += (pos + 1) as u64;
+            if !data.is_empty() {
                 // Persist BEFORE the turns are pushed. If the process dies mid-batch the worst
                 // case is turns lost from the board, which is visible; persisting after would
                 // make the worst case a re-push of the batch on next launch, which is the
                 // silent duplication this whole change exists to end.
                 {
                     let mut m = offsets.lock().unwrap();
-                    m.insert(pane_id.clone(), OffsetRecord { offset, head });
+                    m.insert(pane_id.clone(), OffsetRecord { offset: cursor.offset, head: cursor.head });
                     save_offsets(&m);
                 }
-                for line in data[..=pos].split(|&b| b == b'\n') {
+                for line in data.split(|&b| b == b'\n') {
                     if line.is_empty() {
                         continue;
                     }
