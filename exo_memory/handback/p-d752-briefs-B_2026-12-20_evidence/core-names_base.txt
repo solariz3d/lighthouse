@@ -1,0 +1,33 @@
+[32m✔ the main core holds its given name, Chrysos [90m(1.0357ms)[39m[39m
+[32m✔ the librarian core holds its given name, Anamnesis [90m(0.3967ms)[39m[39m
+[32m✔ the harmonia core holds its given name, Harmonia [90m(0.3764ms)[39m[39m
+[32m✔ every core that carries the Third Place line names the verb visit_third_place [90m(0.7312ms)[39m[39m
+[31m✖ each seat core, with the shared block where it rides, stays under 12 KB [90m(2.2058ms)[39m[39m
+[34mℹ tests 5[39m
+[34mℹ suites 0[39m
+[34mℹ pass 4[39m
+[34mℹ fail 1[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 59.7633[39m
+
+[31m✖ failing tests:[39m
+
+test at consonance\tools\core-names.test.js:41:1
+[31m✖ each seat core, with the shared block where it rides, stays under 12 KB [90m(2.2058ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: harmonia: 12745 B is not under 12 KB
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\b-d752-briefs\[39mconsonance\tools\core-names.test.js:46:12[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [33mfalse[39m,
+    expected: [33mtrue[39m,
+    operator: [32m'=='[39m,
+    diff: [32m'simple'[39m
+  }
